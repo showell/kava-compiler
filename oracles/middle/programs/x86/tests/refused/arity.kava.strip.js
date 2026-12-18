@@ -2,4 +2,4 @@
 function f(a, b) {
   return a;
 }
-console.log(f(1));
+console.log(`${f(1)}`);

@@ -9,7 +9,7 @@ strip_edits	4	{start=326, end=331, text=""}
 strip_edits	5	{start=342, end=347, text=""}
 strip_edits	6	{start=364, end=369, text=""}
 strip_edits	7	{start=402, end=407, text=""}
-strip_edits	8	{start=484, end=491, text=""}
+strip_edits	8	{start=488, end=495, text=""}
 checked_edits	14
 checked_edits	0	{start=288, end=295, text=""}
 checked_edits	1	{start=300, end=305, text=""}
@@ -21,12 +21,12 @@ checked_edits	6	{start=352, end=352, text=" if (!($kava_is_i32(sum))) $kava_fail
 checked_edits	7	{start=364, end=369, text=""}
 checked_edits	8	{start=402, end=407, text=""}
 checked_edits	9	{start=422, end=422, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (span-past-end.kava, line 8)\");"}
-checked_edits	10	{start=462, end=468, text="{ const result ="}
-checked_edits	11	{start=473, end=473, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (span-past-end.kava, line 5)\"); return result; }"}
-checked_edits	12	{start=484, end=491, text=""}
-checked_edits	13	{start=513, end=513, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (span-past-end.kava, line 14)\");"}
+checked_edits	10	{start=466, end=472, text="{ const result ="}
+checked_edits	11	{start=477, end=477, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (span-past-end.kava, line 5)\"); return result; }"}
+checked_edits	12	{start=488, end=495, text=""}
+checked_edits	13	{start=517, end=517, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: i32[] failed (span-past-end.kava, line 14)\");"}
 body_wraps	0
-uses	31
+uses	28
 uses	0	{name="span_sum", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="px", index=3, line=5, column=19, role=Bound, code=Ordinary}
 uses	2	{name="row", index=9, line=5, column=30, role=Bound, code=Ordinary}
@@ -42,22 +42,19 @@ uses	11	{name="d", index=49, line=8, column=9, role=Bound, code=Ordinary}
 uses	12	{name="px", index=53, line=8, column=18, role=Read, code=Ordinary}
 uses	13	{name="row", index=55, line=8, column=21, role=Read, code=Ordinary}
 uses	14	{name="x", index=57, line=8, column=27, role=Read, code=Ordinary}
-uses	15	{name="console", index=60, line=9, column=3, role=Read, code=Ordinary}
-uses	16	{name="log", index=62, line=9, column=11, role=Field, code=Ordinary}
-uses	17	{name="d", index=64, line=9, column=15, role=Read, code=Ordinary}
-uses	18	{name="sum", index=67, line=10, column=3, role=Assigned, code=Ordinary}
-uses	19	{name="sum", index=69, line=10, column=9, role=Read, code=Ordinary}
-uses	20	{name="d", index=71, line=10, column=15, role=Read, code=Ordinary}
-uses	21	{name="sum", index=75, line=12, column=9, role=Read, code=Ordinary}
-uses	22	{name="px", index=79, line=14, column=7, role=Bound, code=Ordinary}
-uses	23	{name="console", index=99, line=15, column=1, role=Read, code=Ordinary}
-uses	24	{name="log", index=101, line=15, column=9, role=Field, code=Ordinary}
-uses	25	{name="span_sum", index=103, line=15, column=13, role=Read, code=Ordinary}
-uses	26	{name="px", index=105, line=15, column=22, role=Read, code=Ordinary}
-uses	27	{name="console", index=115, line=16, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=117, line=16, column=9, role=Field, code=Ordinary}
-uses	29	{name="span_sum", index=119, line=16, column=13, role=Read, code=Ordinary}
-uses	30	{name="px", index=121, line=16, column=22, role=Read, code=Ordinary}
+uses	15	{name="print_line", index=60, line=9, column=3, role=Read, code=Ordinary}
+uses	16	{name="d", index=63, line=9, column=17, role=Read, code=Ordinary}
+uses	17	{name="sum", index=67, line=10, column=3, role=Assigned, code=Ordinary}
+uses	18	{name="sum", index=69, line=10, column=9, role=Read, code=Ordinary}
+uses	19	{name="d", index=71, line=10, column=15, role=Read, code=Ordinary}
+uses	20	{name="sum", index=75, line=12, column=9, role=Read, code=Ordinary}
+uses	21	{name="px", index=79, line=14, column=7, role=Bound, code=Ordinary}
+uses	22	{name="print_line", index=99, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="span_sum", index=102, line=15, column=15, role=Read, code=Ordinary}
+uses	24	{name="px", index=104, line=15, column=24, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=115, line=16, column=1, role=Read, code=Ordinary}
+uses	26	{name="span_sum", index=118, line=16, column=15, role=Read, code=Ordinary}
+uses	27	{name="px", index=120, line=16, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	49
 constants	1	79
@@ -69,11 +66,8 @@ bodies	1
 bodies	0	{first=24, past=77}
 loop_bodies	1
 loop_bodies	0	{line=7, first=47, past=74}
-sites	4
-sites	0	{index=62, kind=Called("log")}
-sites	1	{index=69, kind=GrownBy("sum")}
-sites	2	{index=101, kind=Called("log")}
-sites	3	{index=117, kind=Called("log")}
+sites	1
+sites	0	{index=69, kind=GrownBy("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -11,18 +11,16 @@ checked_edits	2	{start=154, end=159, text=""}
 checked_edits	3	{start=164, end=170, text="{ const result ="}
 checked_edits	4	{start=177, end=177, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-index.kava, line 3)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	9
 uses	0	{name="at", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=13, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=3, column=24, role=Bound, code=Ordinary}
 uses	3	{name="xs", index=17, line=4, column=10, role=Read, code=Ordinary}
 uses	4	{name="i", index=19, line=4, column=13, role=Read, code=Ordinary}
-uses	5	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="at", index=27, line=6, column=13, role=Read, code=Ordinary}
-uses	8	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
-uses	10	{name="at", index=45, line=7, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="at", index=26, line=6, column=15, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="at", index=44, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -30,9 +28,7 @@ loops	0
 bodies	1
 bodies	0	{first=16, past=22}
 loop_bodies	0
-sites	2
-sites	0	{index=25, kind=Called("log")}
-sites	1	{index=43, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

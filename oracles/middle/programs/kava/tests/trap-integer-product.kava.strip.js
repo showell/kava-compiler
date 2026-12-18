@@ -5,8 +5,8 @@ function kept(x) {
 }
 const under = kept(94906265);
 const over = kept(94906267);
-console.log(under * under);
+console.log(`${under * under}`);
 let product = kept(1);
 product *= over;
 product *= over;
-console.log(product);
+console.log(`${product}`);

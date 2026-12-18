@@ -29,7 +29,7 @@ checked_edits	13	{start=598, end=598, text=" if (!($kava_is_i64(result))) $kava_
 checked_edits	14	{start=612, end=623, text=""}
 checked_edits	15	{start=671, end=671, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (trap-hoisted-product.kava, line 15)\");"}
 body_wraps	0
-uses	33
+uses	30
 uses	0	{name="kept", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="x", index=9, line=6, column=33, role=Bound, code=Ordinary}
@@ -51,18 +51,15 @@ uses	17	{name="j", index=74, line=11, column=23, role=Read, code=Ordinary}
 uses	18	{name="count", index=77, line=11, column=27, role=Updated, code=Ordinary}
 uses	19	{name="count", index=82, line=13, column=10, role=Read, code=Ordinary}
 uses	20	{name="cells", index=86, line=15, column=7, role=Bound, code=Ordinary}
-uses	21	{name="console", index=108, line=16, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=110, line=16, column=9, role=Field, code=Ordinary}
-uses	23	{name="kept", index=112, line=16, column=13, role=Read, code=Ordinary}
-uses	24	{name="cells", index=114, line=16, column=18, role=Read, code=Ordinary}
-uses	25	{name="console", index=124, line=17, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=126, line=17, column=9, role=Field, code=Ordinary}
-uses	27	{name="kept", index=128, line=17, column=13, role=Read, code=Ordinary}
-uses	28	{name="cells", index=130, line=17, column=18, role=Read, code=Ordinary}
-uses	29	{name="console", index=140, line=18, column=1, role=Read, code=Ordinary}
-uses	30	{name="log", index=142, line=18, column=9, role=Field, code=Ordinary}
-uses	31	{name="kept", index=144, line=18, column=13, role=Read, code=Ordinary}
-uses	32	{name="cells", index=146, line=18, column=18, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=108, line=16, column=1, role=Read, code=Ordinary}
+uses	22	{name="kept", index=111, line=16, column=15, role=Read, code=Ordinary}
+uses	23	{name="cells", index=113, line=16, column=20, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=124, line=17, column=1, role=Read, code=Ordinary}
+uses	25	{name="kept", index=127, line=17, column=15, role=Read, code=Ordinary}
+uses	26	{name="cells", index=129, line=17, column=20, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=140, line=18, column=1, role=Read, code=Ordinary}
+uses	28	{name="kept", index=143, line=18, column=15, role=Read, code=Ordinary}
+uses	29	{name="cells", index=145, line=18, column=20, role=Read, code=Ordinary}
 constants	3
 constants	0	25
 constants	1	34
@@ -75,10 +72,7 @@ bodies	1
 bodies	0	{first=24, past=84}
 loop_bodies	1
 loop_bodies	0	{line=10, first=65, past=81}
-sites	3
-sites	0	{index=110, kind=Called("log")}
-sites	1	{index=126, kind=Called("log")}
-sites	2	{index=142, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

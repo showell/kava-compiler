@@ -22,7 +22,7 @@ checked_edits	9	{start=258, end=258, text=" if (!(typeof sum === \"number\")) $k
 checked_edits	10	{start=289, end=295, text="{ const result ="}
 checked_edits	11	{start=298, end=298, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (fib-remainder.kava, line 3)\"); return result; }"}
 body_wraps	0
-uses	30
+uses	26
 uses	0	{name="fib_remainder", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=24, role=Bound, code=Ordinary}
 uses	2	{name="m", index=7, line=3, column=32, role=Bound, code=Ordinary}
@@ -41,18 +41,14 @@ uses	14	{name="b", index=60, line=8, column=9, role=Read, code=Ordinary}
 uses	15	{name="b", index=62, line=9, column=5, role=Assigned, code=Ordinary}
 uses	16	{name="sum", index=64, line=9, column=9, role=Read, code=Ordinary}
 uses	17	{name="a", index=68, line=11, column=10, role=Read, code=Ordinary}
-uses	18	{name="console", index=71, line=13, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=73, line=13, column=9, role=Field, code=Ordinary}
-uses	20	{name="fib_remainder", index=75, line=13, column=13, role=Read, code=Ordinary}
-uses	21	{name="console", index=83, line=14, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=85, line=14, column=9, role=Field, code=Ordinary}
-uses	23	{name="fib_remainder", index=87, line=14, column=13, role=Read, code=Ordinary}
-uses	24	{name="console", index=95, line=15, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=97, line=15, column=9, role=Field, code=Ordinary}
-uses	26	{name="fib_remainder", index=99, line=15, column=13, role=Read, code=Ordinary}
-uses	27	{name="console", index=107, line=16, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=109, line=16, column=9, role=Field, code=Ordinary}
-uses	29	{name="fib_remainder", index=111, line=16, column=13, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=71, line=13, column=1, role=Read, code=Ordinary}
+uses	19	{name="fib_remainder", index=74, line=13, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=83, line=14, column=1, role=Read, code=Ordinary}
+uses	21	{name="fib_remainder", index=86, line=14, column=15, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=95, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="fib_remainder", index=98, line=15, column=15, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=107, line=16, column=1, role=Read, code=Ordinary}
+uses	25	{name="fib_remainder", index=110, line=16, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	46
 ghost_names	0
@@ -63,11 +59,7 @@ bodies	1
 bodies	0	{first=14, past=70}
 loop_bodies	1
 loop_bodies	0	{line=6, first=44, past=67}
-sites	4
-sites	0	{index=73, kind=Called("log")}
-sites	1	{index=85, kind=Called("log")}
-sites	2	{index=97, kind=Called("log")}
-sites	3	{index=109, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

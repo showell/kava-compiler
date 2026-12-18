@@ -5,4 +5,4 @@ function g() {
   a[3] = 1;
   return 0;
 }
-console.log(g());
+console.log(`${g()}`);

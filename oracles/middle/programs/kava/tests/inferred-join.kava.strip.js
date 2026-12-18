@@ -10,4 +10,4 @@ function pick(word, c) {
   const b = word.length > 5 ? word : tmp;
   return out + kept + b;
 }
-console.log(pick("w", false), pick("w", true));
+console.log(`${pick("w", false)} ${pick("w", true)}`);

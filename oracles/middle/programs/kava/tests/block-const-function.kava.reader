@@ -22,11 +22,11 @@ checked_edits	8	{start=367, end=367, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	9	{start=387, end=392, text=""}
 checked_edits	10	{start=393, end=398, text=""}
 checked_edits	11	{start=436, end=441, text=""}
-checked_edits	12	{start=481, end=487, text="{ const result ="}
-checked_edits	13	{start=505, end=505, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 12)\"); return result; }"}
+checked_edits	12	{start=485, end=491, text="{ const result ="}
+checked_edits	13	{start=509, end=509, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 12)\"); return result; }"}
 body_wraps	1
 body_wraps	0	{opened={start=445, end=445, text="{  const result = ("}, ended={start=447, end=447, text="); if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 14)\"); return result; }"}}
-uses	20
+uses	18
 uses	0	{name="digit16", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="d", index=3, line=4, column=18, role=Bound, code=Ordinary}
 uses	2	{name="d", index=12, line=4, column=45, role=Read, code=Clausal}
@@ -39,14 +39,12 @@ uses	8	{name="outer", index=42, line=12, column=10, role=Bound, code=Ordinary}
 uses	9	{name="n", index=44, line=12, column=16, role=Bound, code=Ordinary}
 uses	10	{name="n", index=53, line=13, column=7, role=Read, code=Ordinary}
 uses	11	{name="small", index=59, line=14, column=11, role=Bound, code=Ordinary}
-uses	12	{name="console", index=68, line=15, column=5, role=Read, code=Ordinary}
-uses	13	{name="log", index=70, line=15, column=13, role=Field, code=Ordinary}
-uses	14	{name="small", index=72, line=15, column=17, role=Read, code=Ordinary}
-uses	15	{name="digit16", index=79, line=17, column=10, role=Read, code=Ordinary}
-uses	16	{name="small", index=81, line=17, column=18, role=Read, code=Ordinary}
-uses	17	{name="console", index=87, line=20, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=89, line=20, column=9, role=Field, code=Ordinary}
-uses	19	{name="outer", index=91, line=20, column=13, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=68, line=15, column=5, role=Read, code=Ordinary}
+uses	13	{name="small", index=71, line=15, column=19, role=Read, code=Ordinary}
+uses	14	{name="digit16", index=79, line=17, column=10, role=Read, code=Ordinary}
+uses	15	{name="small", index=81, line=17, column=18, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=87, line=20, column=1, role=Read, code=Ordinary}
+uses	17	{name="outer", index=90, line=20, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	59
 ghost_names	0
@@ -58,9 +56,7 @@ bodies	1	{first=37, past=40}
 bodies	2	{first=66, past=67}
 bodies	3	{first=51, past=86}
 loop_bodies	0
-sites	2
-sites	0	{index=70, kind=Called("log")}
-sites	1	{index=89, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

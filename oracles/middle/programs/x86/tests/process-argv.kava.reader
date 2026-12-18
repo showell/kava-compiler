@@ -3,37 +3,33 @@ file	"process-argv.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	19
-uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
-uses	2	{name="process", index=4, line=4, column=13, role=Read, code=Ordinary}
-uses	3	{name="argv", index=6, line=4, column=21, role=Field, code=Ordinary}
-uses	4	{name="length", index=8, line=4, column=26, role=Field, code=Ordinary}
-uses	5	{name="console", index=11, line=5, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=13, line=5, column=9, role=Field, code=Ordinary}
-uses	7	{name="process", index=16, line=5, column=20, role=Read, code=Ordinary}
-uses	8	{name="argv", index=18, line=5, column=28, role=Field, code=Ordinary}
-uses	9	{name="process", index=24, line=5, column=44, role=Read, code=Ordinary}
-uses	10	{name="argv", index=26, line=5, column=52, role=Field, code=Ordinary}
-uses	11	{name="console", index=32, line=6, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=34, line=6, column=9, role=Field, code=Ordinary}
-uses	13	{name="process", index=36, line=6, column=13, role=Read, code=Ordinary}
-uses	14	{name="argv", index=38, line=6, column=21, role=Field, code=Ordinary}
-uses	15	{name="slice", index=40, line=6, column=26, role=Field, code=Ordinary}
-uses	16	{name="process", index=44, line=6, column=35, role=Read, code=Ordinary}
-uses	17	{name="argv", index=46, line=6, column=43, role=Field, code=Ordinary}
-uses	18	{name="length", index=48, line=6, column=48, role=Field, code=Ordinary}
+uses	17
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="process", index=3, line=4, column=15, role=Read, code=Ordinary}
+uses	2	{name="argv", index=5, line=4, column=23, role=Field, code=Ordinary}
+uses	3	{name="length", index=7, line=4, column=28, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="process", index=15, line=5, column=22, role=Read, code=Ordinary}
+uses	6	{name="argv", index=17, line=5, column=30, role=Field, code=Ordinary}
+uses	7	{name="process", index=23, line=5, column=48, role=Read, code=Ordinary}
+uses	8	{name="argv", index=25, line=5, column=56, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=32, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="process", index=34, line=6, column=12, role=Read, code=Ordinary}
+uses	11	{name="argv", index=36, line=6, column=20, role=Field, code=Ordinary}
+uses	12	{name="slice", index=38, line=6, column=25, role=Field, code=Ordinary}
+uses	13	{name="process", index=42, line=6, column=34, role=Read, code=Ordinary}
+uses	14	{name="argv", index=44, line=6, column=42, role=Field, code=Ordinary}
+uses	15	{name="length", index=46, line=6, column=47, role=Field, code=Ordinary}
+uses	16	{name="join", index=49, line=6, column=55, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	4
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=13, kind=Called("log")}
-sites	2	{index=34, kind=Called("log")}
-sites	3	{index=40, kind=Called("slice")}
+sites	2
+sites	0	{index=38, kind=Called("slice")}
+sites	1	{index=49, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

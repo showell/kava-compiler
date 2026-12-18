@@ -3,61 +3,53 @@ file	"array-literal.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	54
+uses	46
 uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=15, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=17, line=4, column=9, role=Field, code=Ordinary}
-uses	3	{name="a", index=19, line=4, column=13, role=Read, code=Ordinary}
-uses	4	{name="length", index=21, line=4, column=15, role=Field, code=Ordinary}
-uses	5	{name="a", index=23, line=4, column=23, role=Read, code=Ordinary}
-uses	6	{name="a", index=28, line=4, column=29, role=Read, code=Ordinary}
-uses	7	{name="a", index=34, line=5, column=1, role=Read, code=Ordinary}
-uses	8	{name="a", index=41, line=6, column=1, role=Read, code=Ordinary}
-uses	9	{name="console", index=48, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=50, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="a", index=52, line=7, column=13, role=Read, code=Ordinary}
-uses	12	{name="length", index=54, line=7, column=15, role=Field, code=Ordinary}
-uses	13	{name="a", index=56, line=7, column=23, role=Read, code=Ordinary}
-uses	14	{name="a", index=61, line=7, column=29, role=Read, code=Ordinary}
-uses	15	{name="e", index=68, line=8, column=7, role=Bound, code=Ordinary}
-uses	16	{name="console", index=73, line=9, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=75, line=9, column=9, role=Field, code=Ordinary}
-uses	18	{name="e", index=77, line=9, column=13, role=Read, code=Ordinary}
-uses	19	{name="length", index=79, line=9, column=15, role=Field, code=Ordinary}
-uses	20	{name="e", index=82, line=10, column=1, role=Read, code=Ordinary}
-uses	21	{name="console", index=90, line=11, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=92, line=11, column=9, role=Field, code=Ordinary}
-uses	23	{name="e", index=94, line=11, column=13, role=Read, code=Ordinary}
-uses	24	{name="length", index=96, line=11, column=15, role=Field, code=Ordinary}
-uses	25	{name="e", index=98, line=11, column=23, role=Read, code=Ordinary}
-uses	26	{name="e", index=103, line=11, column=29, role=Read, code=Ordinary}
-uses	27	{name="b", index=111, line=12, column=7, role=Bound, code=Ordinary}
-uses	28	{name="console", index=134, line=13, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=136, line=13, column=9, role=Field, code=Ordinary}
-uses	30	{name="b", index=138, line=13, column=13, role=Read, code=Ordinary}
-uses	31	{name="b", index=143, line=13, column=19, role=Read, code=Ordinary}
-uses	32	{name="b", index=148, line=13, column=25, role=Read, code=Ordinary}
-uses	33	{name="b", index=153, line=13, column=31, role=Read, code=Ordinary}
-uses	34	{name="b", index=158, line=13, column=37, role=Read, code=Ordinary}
-uses	35	{name="i", index=165, line=14, column=5, role=Bound, code=Ordinary}
-uses	36	{name="console", index=169, line=15, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=171, line=15, column=9, role=Field, code=Ordinary}
-uses	38	{name="a", index=173, line=15, column=13, role=Read, code=Ordinary}
-uses	39	{name="i", index=175, line=15, column=15, role=Read, code=Ordinary}
-uses	40	{name="a", index=180, line=15, column=23, role=Read, code=Ordinary}
-uses	41	{name="a", index=182, line=15, column=25, role=Read, code=Ordinary}
-uses	42	{name="length", index=184, line=15, column=27, role=Field, code=Ordinary}
-uses	43	{name="console", index=190, line=16, column=1, role=Read, code=Ordinary}
-uses	44	{name="log", index=192, line=16, column=9, role=Field, code=Ordinary}
-uses	45	{name="a", index=194, line=16, column=13, role=Read, code=Ordinary}
-uses	46	{name="a", index=196, line=16, column=19, role=Read, code=Ordinary}
-uses	47	{name="a", index=202, line=16, column=41, role=Read, code=Ordinary}
-uses	48	{name="b", index=204, line=16, column=47, role=Read, code=Ordinary}
-uses	49	{name="a", index=210, line=16, column=69, role=Read, code=Ordinary}
-uses	50	{name="b", index=212, line=16, column=75, role=Read, code=Ordinary}
-uses	51	{name="e", index=221, line=17, column=5, role=Read, code=Ordinary}
-uses	52	{name="console", index=223, line=17, column=8, role=Read, code=Ordinary}
-uses	53	{name="log", index=225, line=17, column=16, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=15, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="a", index=18, line=4, column=15, role=Read, code=Ordinary}
+uses	3	{name="length", index=20, line=4, column=17, role=Field, code=Ordinary}
+uses	4	{name="a", index=22, line=4, column=27, role=Read, code=Ordinary}
+uses	5	{name="a", index=27, line=4, column=35, role=Read, code=Ordinary}
+uses	6	{name="a", index=34, line=5, column=1, role=Read, code=Ordinary}
+uses	7	{name="a", index=41, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=48, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="a", index=51, line=7, column=15, role=Read, code=Ordinary}
+uses	10	{name="length", index=53, line=7, column=17, role=Field, code=Ordinary}
+uses	11	{name="a", index=55, line=7, column=27, role=Read, code=Ordinary}
+uses	12	{name="a", index=60, line=7, column=35, role=Read, code=Ordinary}
+uses	13	{name="e", index=68, line=8, column=7, role=Bound, code=Ordinary}
+uses	14	{name="print_line", index=73, line=9, column=1, role=Read, code=Ordinary}
+uses	15	{name="e", index=76, line=9, column=15, role=Read, code=Ordinary}
+uses	16	{name="length", index=78, line=9, column=17, role=Field, code=Ordinary}
+uses	17	{name="e", index=82, line=10, column=1, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=90, line=11, column=1, role=Read, code=Ordinary}
+uses	19	{name="e", index=93, line=11, column=15, role=Read, code=Ordinary}
+uses	20	{name="length", index=95, line=11, column=17, role=Field, code=Ordinary}
+uses	21	{name="e", index=97, line=11, column=27, role=Read, code=Ordinary}
+uses	22	{name="e", index=102, line=11, column=35, role=Read, code=Ordinary}
+uses	23	{name="b", index=111, line=12, column=7, role=Bound, code=Ordinary}
+uses	24	{name="print_line", index=134, line=13, column=1, role=Read, code=Ordinary}
+uses	25	{name="b", index=137, line=13, column=15, role=Read, code=Ordinary}
+uses	26	{name="b", index=142, line=13, column=23, role=Read, code=Ordinary}
+uses	27	{name="b", index=147, line=13, column=31, role=Read, code=Ordinary}
+uses	28	{name="b", index=152, line=13, column=39, role=Read, code=Ordinary}
+uses	29	{name="b", index=157, line=13, column=47, role=Read, code=Ordinary}
+uses	30	{name="i", index=165, line=14, column=5, role=Bound, code=Ordinary}
+uses	31	{name="print_line", index=169, line=15, column=1, role=Read, code=Ordinary}
+uses	32	{name="a", index=172, line=15, column=15, role=Read, code=Ordinary}
+uses	33	{name="i", index=174, line=15, column=17, role=Read, code=Ordinary}
+uses	34	{name="a", index=179, line=15, column=27, role=Read, code=Ordinary}
+uses	35	{name="a", index=181, line=15, column=29, role=Read, code=Ordinary}
+uses	36	{name="length", index=183, line=15, column=31, role=Field, code=Ordinary}
+uses	37	{name="print_line", index=190, line=16, column=1, role=Read, code=Ordinary}
+uses	38	{name="a", index=193, line=16, column=15, role=Read, code=Ordinary}
+uses	39	{name="a", index=195, line=16, column=21, role=Read, code=Ordinary}
+uses	40	{name="a", index=201, line=16, column=45, role=Read, code=Ordinary}
+uses	41	{name="b", index=203, line=16, column=51, role=Read, code=Ordinary}
+uses	42	{name="a", index=209, line=16, column=75, role=Read, code=Ordinary}
+uses	43	{name="b", index=211, line=16, column=81, role=Read, code=Ordinary}
+uses	44	{name="e", index=221, line=17, column=5, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=223, line=17, column=8, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	68
@@ -67,15 +59,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	8
-sites	0	{index=17, kind=Called("log")}
-sites	1	{index=50, kind=Called("log")}
-sites	2	{index=75, kind=Called("log")}
-sites	3	{index=92, kind=Called("log")}
-sites	4	{index=136, kind=Called("log")}
-sites	5	{index=171, kind=Called("log")}
-sites	6	{index=192, kind=Called("log")}
-sites	7	{index=225, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

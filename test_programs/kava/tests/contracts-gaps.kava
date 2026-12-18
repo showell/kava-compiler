@@ -39,4 +39,4 @@ function low_bytes(ds: i32[]): i32 {
   return total;
 }
 
-console.log(gap(3, 7), first_clipped([-5, 2]), first_clipped([9]), steps(), low_bytes([256 + 7, -1]));
+print_line(`${gap(3, 7)} ${first_clipped([-5, 2])} ${first_clipped([9])} ${steps()} ${low_bytes([256 + 7, -1])}`);

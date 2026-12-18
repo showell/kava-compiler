@@ -10,6 +10,6 @@ binding	2	7	14	i64
 expressions	3
 expression	0	5	24	ArrayLit	Items(i64)
 expression	1	7	36	Binary	i64
-expression	2	8	25	Member	i64
+expression	2	8	29	Member	i64
 signatures	1
 signature	0	4	1	"main"	Unknown	[]

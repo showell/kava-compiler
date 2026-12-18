@@ -10,7 +10,7 @@ binding	1	5	9	Items(i64)
 expressions	4
 expression	0	5	23	Call	Items(i64)
 expression	1	8	11	Member	i64
-expression	2	10	20	Call	i64
-expression	3	10	21	ArrayLit	Items(i64)
+expression	2	10	22	Call	i64
+expression	3	10	23	ArrayLit	Items(i64)
 signatures	1
 signature	0	4	1	"flipped"	Proved(i64)	[("xs", Proved(Items(i64)))]

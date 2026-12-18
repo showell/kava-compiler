@@ -7,6 +7,6 @@ function f(a: i64[]): i64 {
   return g();
 }
 function main(): void {
-  console.log(f([3, -4]));
+  print_line(`${f([3, -4])}`);
 }
 main();

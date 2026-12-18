@@ -21,4 +21,4 @@ function rows(k: i32, n: i32): i32 requires 0 <= k cost linear(n) {
 size rows(n) {
   return [n, n];
 }
-console.log(scan(3), helper(), rows(9, 4));
+print_line(`${scan(3)} ${helper()} ${rows(9, 4)}`);

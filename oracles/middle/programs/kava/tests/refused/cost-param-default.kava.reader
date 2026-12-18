@@ -8,7 +8,7 @@ checked_edits	0	{start=389, end=389, text="/* "}
 checked_edits	1	{start=402, end=402, text=" */"}
 checked_edits	2	{start=424, end=433, text="function $kava_size_main"}
 body_wraps	0
-uses	17
+uses	16
 uses	0	{name="h", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="c", index=5, line=4, column=15, role=Bound, code=Ordinary}
@@ -23,9 +23,8 @@ uses	10	{name="n", index=37, line=12, column=11, role=Bound, code=Ordinary}
 uses	11	{name="Array", index=42, line=13, column=11, role=Read, code=Ordinary}
 uses	12	{name="from", index=44, line=13, column=17, role=Field, code=Ordinary}
 uses	13	{name="n", index=49, line=13, column=32, role=Read, code=Ordinary}
-uses	14	{name="console", index=60, line=15, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=62, line=15, column=9, role=Field, code=Ordinary}
-uses	16	{name="main", index=64, line=15, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=60, line=15, column=1, role=Read, code=Ordinary}
+uses	15	{name="main", index=63, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -36,10 +35,9 @@ bodies	1	{first=27, past=33}
 bodies	2	{first=55, past=56}
 bodies	3	{first=40, past=59}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=8, kind=Spread}
 sites	1	{index=44, kind=Called("from")}
-sites	2	{index=62, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Constant, token=24, line=8, column=19}, body=Framed({open=404, close=421}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=8, index=22}], result_said=false, bound_to=""}
 loop_claims	0

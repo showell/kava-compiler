@@ -4,4 +4,4 @@ function u(a = R.xs) {
   a.length = 9;
 }
 u();
-console.log(R.xs.length);
+print_line(`${R.xs.length}`);

@@ -25,7 +25,7 @@ checked_edits	11	{start=705, end=711, text="{ const result ="}
 checked_edits	12	{start=715, end=715, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 4)\"); return result; }"}
 checked_edits	13	{start=719, end=732, text="function $kava_size_searched"}
 body_wraps	0
-uses	39
+uses	38
 uses	0	{name="searched", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=19, role=Bound, code=Ordinary}
 uses	2	{name="x", index=9, line=4, column=33, role=Bound, code=Ordinary}
@@ -62,9 +62,8 @@ uses	32	{name="push", index=120, line=17, column=34, role=Field, code=Ordinary}
 uses	33	{name="i", index=122, line=17, column=39, role=Read, code=Ordinary}
 uses	34	{name="xs", index=127, line=18, column=11, role=Read, code=Ordinary}
 uses	35	{name="n", index=129, line=18, column=15, role=Read, code=Ordinary}
-uses	36	{name="console", index=135, line=20, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=137, line=20, column=9, role=Field, code=Ordinary}
-uses	38	{name="searched", index=139, line=20, column=13, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=135, line=20, column=1, role=Read, code=Ordinary}
+uses	37	{name="searched", index=138, line=20, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	50
 constants	1	99
@@ -79,10 +78,9 @@ bodies	1	{first=98, past=134}
 loop_bodies	2
 loop_bodies	0	{line=7, first=48, past=88}
 loop_bodies	1	{line=17, first=118, past=125}
-sites	3
+sites	2
 sites	0	{index=67, kind=Called("indexOf")}
 sites	1	{index=120, kind=Called("push")}
-sites	2	{index=137, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=49}, body=Framed({open=516, close=716}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
 loop_claims	0

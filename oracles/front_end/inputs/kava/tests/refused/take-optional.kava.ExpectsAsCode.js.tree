@@ -18,28 +18,29 @@ a	7	3	2	15
 a	3	at	2	11
 n	1	statements	Expression
 n	9	1	Call
-n	10	1	Member
-n	11	1	Name
-a	12	1	console
-a	12	2	Global	0
-a	12	3	3	1
-a	11	2	log
-a	11	3	3	8
+n	10	1	Name
+a	11	1	print_line
+a	11	2	Global	19
+a	11	3	3	1
 n	10	2	Single
-n	13	1	Chain
+n	12	1	Template
+a	13	1	
+a	13	1	
+n	13	2	Chain
 n	14	1	OptionalCall
 n	15	1	Member
 n	16	1	Name
 a	17	1	m
 a	17	2	Local	0	0
-a	17	3	3	13
+a	17	3	3	15
 a	16	2	take
-a	16	3	3	14
+a	16	3	3	16
 n	15	2	Single
 n	18	1	Text
 a	19	1	a
-a	15	3	3	19
-a	10	3	3	12
+a	15	3	3	21
+a	13	3	3	13
+a	10	3	3	11
 n	1	scoping	Scoped
 a	20	1	m
 a	1	capture	CapturesNothing

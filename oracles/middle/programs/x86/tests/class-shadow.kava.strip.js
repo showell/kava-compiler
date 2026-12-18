@@ -14,11 +14,11 @@ class Greeter {
 
 const a = new Greeter("ada");
 const b = new Greeter("bob");
-console.log(a.greet(), b.greet());
+console.log(`${a.greet()} ${b.greet()}`);
 
 const key = "gre" + "et";
 b[key] = () => "own greet";
-console.log(a.greet(), b.greet(), b[key](), a[key]());
+console.log(`${a.greet()} ${b.greet()} ${b[key]()} ${a[key]()}`);
 
 // A new instance after the shadowing still reads its class's method.
-console.log(new Greeter("cy").greet());
+console.log(`${new Greeter("cy").greet()}`);

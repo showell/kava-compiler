@@ -33,9 +33,9 @@ function moved(a) {
 function run() {
   const a = [1, 2, 3, 4];
   bump(a);
-  console.log(a);
+  console.log(`${a}`);
   const b = [0, 0, 0];
-  console.log(moved(b), b.length, b);
+  console.log(`${moved(b)} ${b.length} ${b}`);
 }
 
 run();

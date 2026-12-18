@@ -5,6 +5,6 @@
 function main()       {
   const few        = [1, -2, 3];
   few.push(4);
-  console.log(few, few.length, few[3]);
+  print_line(`${few.join(",")} ${few.length} ${few[3]}`);
 }
 main();

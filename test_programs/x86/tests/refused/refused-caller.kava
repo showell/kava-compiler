@@ -6,4 +6,4 @@ function wrap(xs) {
   xs.push(1);
   return xs;
 }
-console.log(wrap([]).flat());
+print_line(`${wrap([]).flat()}`);

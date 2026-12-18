@@ -11,4 +11,4 @@ function scoped(kind) {
   }
   return "neither";
 }
-console.log(scoped("x"));
+print_line(`${scoped("x")}`);

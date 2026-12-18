@@ -21,7 +21,7 @@ checked_edits	8	{start=737, end=743, text="{ const result ="}
 checked_edits	9	{start=750, end=750, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-length-record.kava, line 4)\"); return result; }"}
 checked_edits	10	{start=754, end=763, text="function $kava_size_spin"}
 body_wraps	0
-uses	20
+uses	19
 uses	0	{name="spin", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
 uses	2	{name="o", index=7, line=4, column=23, role=Bound, code=Ordinary}
@@ -39,9 +39,8 @@ uses	13	{name="n", index=58, line=10, column=11, role=Bound, code=Ordinary}
 uses	14	{name="n", index=63, line=11, column=11, role=Read, code=Ordinary}
 uses	15	{name="n", index=70, line=11, column=28, role=Read, code=Ordinary}
 uses	16	{name="n", index=72, line=11, column=32, role=Read, code=Ordinary}
-uses	17	{name="console", index=77, line=14, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=79, line=14, column=9, role=Field, code=Ordinary}
-uses	19	{name="spin", index=81, line=14, column=13, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=77, line=14, column=1, role=Read, code=Ordinary}
+uses	18	{name="spin", index=80, line=14, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -52,8 +51,7 @@ bodies	0	{first=23, past=54}
 bodies	1	{first=61, past=76}
 loop_bodies	1
 loop_bodies	0	{line=6, first=48, past=51}
-sites	1
-sites	0	{index=79, kind=Called("log")}
+sites	0
 cost_claims	1
 cost_claims	0	{name="spin", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=17, line=4, column=48}, body=Framed({open=661, close=751}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=4, index=3}, {name=Named("o"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=4, index=7}], result_said=true, bound_to=""}
 loop_claims	0

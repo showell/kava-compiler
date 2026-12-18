@@ -4,5 +4,5 @@ class Point {
     this.x = x;
   }
 }
-console.log(new Point(1).x);
-console.log(new Point(1));
+console.log(`${new Point(1).x}`);
+console.log(`${new Point(1)}`);

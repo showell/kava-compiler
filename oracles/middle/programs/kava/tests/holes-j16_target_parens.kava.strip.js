@@ -4,4 +4,4 @@ function g() {
   ((xs[2])) = 5;
   return xs.length;
 }
-console.log(g());
+console.log(`${g()}`);

@@ -3,7 +3,7 @@ file	"carried-registers.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	90
+uses	87
 uses	0	{name="mix", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=9, column=14, role=Bound, code=Ordinary}
 uses	2	{name="a", index=7, line=10, column=7, role=Bound, code=Ordinary}
@@ -77,23 +77,20 @@ uses	69	{name="i", index=231, line=44, column=5, role=Assigned, code=Ordinary}
 uses	70	{name="i", index=233, line=44, column=9, role=Read, code=Ordinary}
 uses	71	{name="total", index=239, line=46, column=10, role=Read, code=Ordinary}
 uses	72	{name="run", index=243, line=49, column=10, role=Bound, code=Ordinary}
-uses	73	{name="console", index=247, line=50, column=3, role=Read, code=Ordinary}
-uses	74	{name="log", index=249, line=50, column=11, role=Field, code=Ordinary}
-uses	75	{name="mix", index=251, line=50, column=15, role=Read, code=Ordinary}
-uses	76	{name="x", index=258, line=51, column=9, role=Bound, code=Ordinary}
-uses	77	{name="y", index=273, line=52, column=9, role=Bound, code=Ordinary}
-uses	78	{name="z", index=288, line=53, column=9, role=Bound, code=Ordinary}
-uses	79	{name="console", index=302, line=54, column=3, role=Read, code=Ordinary}
-uses	80	{name="log", index=304, line=54, column=11, role=Field, code=Ordinary}
-uses	81	{name="sum3", index=306, line=54, column=15, role=Read, code=Ordinary}
-uses	82	{name="x", index=308, line=54, column=20, role=Read, code=Ordinary}
-uses	83	{name="y", index=310, line=54, column=23, role=Read, code=Ordinary}
-uses	84	{name="z", index=312, line=54, column=26, role=Read, code=Ordinary}
-uses	85	{name="console", index=316, line=55, column=3, role=Read, code=Ordinary}
-uses	86	{name="log", index=318, line=55, column=11, role=Field, code=Ordinary}
-uses	87	{name="shifted", index=320, line=55, column=15, role=Read, code=Ordinary}
-uses	88	{name="x", index=322, line=55, column=23, role=Read, code=Ordinary}
-uses	89	{name="run", index=327, line=58, column=1, role=Read, code=Ordinary}
+uses	73	{name="print_line", index=247, line=50, column=3, role=Read, code=Ordinary}
+uses	74	{name="mix", index=250, line=50, column=17, role=Read, code=Ordinary}
+uses	75	{name="x", index=258, line=51, column=9, role=Bound, code=Ordinary}
+uses	76	{name="y", index=273, line=52, column=9, role=Bound, code=Ordinary}
+uses	77	{name="z", index=288, line=53, column=9, role=Bound, code=Ordinary}
+uses	78	{name="print_line", index=302, line=54, column=3, role=Read, code=Ordinary}
+uses	79	{name="sum3", index=305, line=54, column=17, role=Read, code=Ordinary}
+uses	80	{name="x", index=307, line=54, column=22, role=Read, code=Ordinary}
+uses	81	{name="y", index=309, line=54, column=25, role=Read, code=Ordinary}
+uses	82	{name="z", index=311, line=54, column=28, role=Read, code=Ordinary}
+uses	83	{name="print_line", index=316, line=55, column=3, role=Read, code=Ordinary}
+uses	84	{name="shifted", index=319, line=55, column=17, role=Read, code=Ordinary}
+uses	85	{name="x", index=321, line=55, column=25, role=Read, code=Ordinary}
+uses	86	{name="run", index=327, line=58, column=1, role=Read, code=Ordinary}
 constants	5
 constants	0	44
 constants	1	120
@@ -115,15 +112,12 @@ loop_bodies	3
 loop_bodies	0	{line=16, first=42, past=95}
 loop_bodies	1	{line=32, first=142, past=173}
 loop_bodies	2	{line=42, first=203, past=238}
-sites	8
+sites	5
 sites	0	{index=90, kind=GrownBy("i")}
 sites	1	{index=145, kind=GrownBy("total")}
 sites	2	{index=168, kind=GrownBy("i")}
 sites	3	{index=206, kind=GrownBy("total")}
 sites	4	{index=233, kind=GrownBy("i")}
-sites	5	{index=249, kind=Called("log")}
-sites	6	{index=304, kind=Called("log")}
-sites	7	{index=318, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

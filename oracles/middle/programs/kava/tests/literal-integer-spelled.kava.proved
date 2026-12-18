@@ -13,12 +13,12 @@ binding	4	16	7	i32
 expressions	8
 expression	0	5	7	Binary	i64
 expression	1	15	19	ArrayLit	Items(i32)
-expression	2	17	20	Call	i32
-expression	3	17	25	Call	Instance("C")
-expression	4	17	32	Member	i32
-expression	5	17	37	Call	i32
-expression	6	17	43	Member	i64
-expression	7	17	54	Binary	boolean
+expression	2	17	26	Call	i32
+expression	3	17	33	Call	Instance("C")
+expression	4	17	40	Member	i32
+expression	5	17	47	Call	i32
+expression	6	17	55	Member	i64
+expression	7	17	68	Binary	boolean
 signatures	3
 signature	0	6	1	"f"	Proved(i32)	[("n", Proved(i32))]
 signature	1	9	1	""	Unknown	[("this", Proved(Instance("C")))]

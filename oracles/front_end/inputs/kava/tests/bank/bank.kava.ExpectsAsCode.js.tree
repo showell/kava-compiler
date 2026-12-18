@@ -1568,53 +1568,52 @@ a	606	3	151	19
 a	604	4	151	3
 n	502	statements	Expression
 n	614	1	Call
-n	615	1	Member
-n	616	1	Name
-a	617	1	console
-a	617	2	Global	0
-a	617	3	153	3
-a	616	2	log
-a	616	3	153	10
+n	615	1	Name
+a	616	1	print_line
+a	616	2	Global	19
+a	616	3	153	3
 n	615	2	Single
-n	618	1	Conditional
-n	619	1	Binary
-a	620	1	StrictEqual
-n	620	2	Name
-a	621	1	early
-a	621	2	Local	0	4
-a	621	3	153	15
-n	620	3	Name
-a	622	1	CHECKSUM_AT
-a	622	2	Local	1	8
-a	622	3	153	25
-a	620	4	153	21
-n	619	2	Binary
+n	617	1	Conditional
+n	618	1	Binary
+a	619	1	StrictEqual
+n	619	2	Name
+a	620	1	early
+a	620	2	Local	0	4
+a	620	3	153	14
+n	619	3	Name
+a	621	1	CHECKSUM_AT
+a	621	2	Local	1	8
+a	621	3	153	24
+a	619	4	153	20
+n	618	2	Binary
+a	622	1	Add
+n	622	2	Binary
 a	623	1	Add
 n	623	2	Binary
 a	624	1	Add
 n	624	2	Binary
 a	625	1	Add
-n	625	2	Binary
-a	626	1	Add
-n	626	2	Text
-a	627	1	checksum after 
-n	626	3	Name
-a	628	1	CHECK_AT
-a	628	2	Local	1	7
-a	628	3	153	59
-a	626	4	153	57
-n	625	3	Text
-a	629	1	 transfers 
-a	625	4	153	68
-n	624	3	Name
-a	630	1	early
-a	630	2	Local	0	4
-a	630	3	153	86
-a	624	4	153	84
-n	623	3	Text
-a	631	1	, as expected
-a	623	4	153	92
-n	619	3	Binary
+n	625	2	Text
+a	626	1	checksum after 
+n	625	3	Name
+a	627	1	CHECK_AT
+a	627	2	Local	1	7
+a	627	3	153	58
+a	625	4	153	56
+n	624	3	Text
+a	628	1	 transfers 
+a	624	4	153	67
+n	623	3	Name
+a	629	1	early
+a	629	2	Local	0	4
+a	629	3	153	85
+a	623	4	153	83
+n	622	3	Text
+a	630	1	, as expected
+a	622	4	153	91
+n	618	3	Binary
+a	631	1	Add
+n	631	2	Binary
 a	632	1	Add
 n	632	2	Binary
 a	633	1	Add
@@ -1622,151 +1621,143 @@ n	633	2	Binary
 a	634	1	Add
 n	634	2	Binary
 a	635	1	Add
-n	635	2	Binary
-a	636	1	Add
-n	636	2	Text
-a	637	1	checksum after 
-n	636	3	Name
-a	638	1	CHECK_AT
-a	638	2	Local	1	7
-a	638	3	153	132
-a	636	4	153	130
-n	635	3	Text
-a	639	1	 transfers 
-a	635	4	153	141
-n	634	3	Name
-a	640	1	early
-a	640	2	Local	0	4
-a	640	3	153	159
-a	634	4	153	157
-n	633	3	Text
-a	641	1	, not 
-a	633	4	153	165
-n	632	3	Name
-a	642	1	CHECKSUM_AT
-a	642	2	Local	1	8
-a	642	3	153	178
-a	632	4	153	176
-a	615	3	153	14
+n	635	2	Text
+a	636	1	checksum after 
+n	635	3	Name
+a	637	1	CHECK_AT
+a	637	2	Local	1	7
+a	637	3	153	131
+a	635	4	153	129
+n	634	3	Text
+a	638	1	 transfers 
+a	634	4	153	140
+n	633	3	Name
+a	639	1	early
+a	639	2	Local	0	4
+a	639	3	153	158
+a	633	4	153	156
+n	632	3	Text
+a	640	1	, not 
+a	632	4	153	164
+n	631	3	Name
+a	641	1	CHECKSUM_AT
+a	641	2	Local	1	8
+a	641	3	153	177
+a	631	4	153	175
+a	615	3	153	13
 n	502	statements	Expression
-n	643	1	Call
-n	644	1	Member
-n	645	1	Name
-a	646	1	console
-a	646	2	Global	0
-a	646	3	154	3
-a	645	2	log
-a	645	3	154	10
-n	644	2	Single
-n	647	1	Binary
+n	642	1	Call
+n	643	1	Name
+a	644	1	print_line
+a	644	2	Global	19
+a	644	3	154	3
+n	643	2	Single
+n	645	1	Binary
+a	646	1	Add
+n	646	2	Binary
+a	647	1	Add
+n	647	2	Binary
 a	648	1	Add
-n	648	2	Binary
-a	649	1	Add
-n	649	2	Binary
-a	650	1	Add
-n	650	2	Text
-a	651	1	audits 
-n	650	3	Member
-n	652	1	Member
-n	653	1	Name
-a	654	1	bank
-a	654	2	Local	0	3
-a	654	3	154	27
-a	653	2	ledger
-a	653	3	154	31
-a	652	2	audits
-a	652	3	154	38
-a	650	4	154	25
-n	649	3	Text
-a	655	1	, unbalanced 
-a	649	4	154	46
+n	648	2	Text
+a	649	1	audits 
 n	648	3	Member
-n	656	1	Member
-n	657	1	Name
-a	658	1	bank
-a	658	2	Local	0	3
-a	658	3	154	66
-a	657	2	ledger
-a	657	3	154	70
-a	656	2	unbalanced
-a	656	3	154	77
-a	648	4	154	64
-a	644	3	154	14
+n	650	1	Member
+n	651	1	Name
+a	652	1	bank
+a	652	2	Local	0	3
+a	652	3	154	26
+a	651	2	ledger
+a	651	3	154	30
+a	650	2	audits
+a	650	3	154	37
+a	648	4	154	24
+n	647	3	Text
+a	653	1	, unbalanced 
+a	647	4	154	45
+n	646	3	Member
+n	654	1	Member
+n	655	1	Name
+a	656	1	bank
+a	656	2	Local	0	3
+a	656	3	154	65
+a	655	2	ledger
+a	655	3	154	69
+a	654	2	unbalanced
+a	654	3	154	76
+a	646	4	154	63
+a	643	3	154	13
 n	502	statements	Expression
-n	659	1	Call
-n	660	1	Member
-n	661	1	Name
-a	662	1	console
-a	662	2	Global	0
-a	662	3	155	3
-a	661	2	log
-a	661	3	155	10
-n	660	2	Single
-n	663	1	Binary
-a	664	1	Add
-n	664	2	Binary
-a	665	1	Add
-n	665	2	Binary
-a	666	1	Add
-n	666	2	Text
-a	667	1	made 
-n	666	3	Name
-a	668	1	TRANSFERS
-a	668	2	Local	1	0
-a	668	3	155	25
-a	666	4	155	23
-n	665	3	Text
-a	669	1	 transfers, final checksum 
-a	665	4	155	35
-n	664	3	Call
+n	657	1	Call
+n	658	1	Name
+a	659	1	print_line
+a	659	2	Global	19
+a	659	3	155	3
+n	658	2	Single
+n	660	1	Binary
+a	661	1	Add
+n	661	2	Binary
+a	662	1	Add
+n	662	2	Binary
+a	663	1	Add
+n	663	2	Text
+a	664	1	made 
+n	663	3	Name
+a	665	1	TRANSFERS
+a	665	2	Local	1	0
+a	665	3	155	24
+a	663	4	155	22
+n	662	3	Text
+a	666	1	 transfers, final checksum 
+a	662	4	155	34
+n	661	3	Call
+n	667	1	Name
+a	668	1	checksum
+a	668	2	Local	1	18
+a	668	3	155	68
+n	667	2	Single
+n	669	1	Member
 n	670	1	Name
-a	671	1	checksum
-a	671	2	Local	1	18
-a	671	3	155	69
-n	670	2	Single
-n	672	1	Member
-n	673	1	Name
-a	674	1	bank
-a	674	2	Local	0	3
-a	674	3	155	83
-a	673	2	accounts
-a	673	3	155	87
-a	670	3	155	77
-a	664	4	155	67
-a	660	3	155	14
+a	671	1	bank
+a	671	2	Local	0	3
+a	671	3	155	82
+a	670	2	accounts
+a	670	3	155	86
+a	667	3	155	76
+a	661	4	155	66
+a	658	3	155	13
 a	502	capture	CapturesNothing
 a	502	form	Ordinary
 a	502	at	140	1
 a	501	2	Local	0	22
 n	1	statements	Expression
-n	675	1	Call
-n	676	1	Name
-a	677	1	race
-a	677	2	Local	0	22
-a	677	3	158	1
-a	676	3	158	5
+n	672	1	Call
+n	673	1	Name
+a	674	1	race
+a	674	2	Local	0	22
+a	674	3	158	1
+a	673	3	158	5
 n	1	scoping	Scoped
-a	678	1	TRANSFERS
-a	678	1	COUNT
-a	678	1	SEED
-a	678	1	MULTIPLIER
-a	678	1	MODULUS
-a	678	1	MAX_AMOUNT
-a	678	1	AUDIT_EVERY
-a	678	1	CHECK_AT
-a	678	1	CHECKSUM_AT
-a	678	1	PRIME
-a	678	1	#methods Account
-a	678	1	#construct Account
-a	678	1	Account
-a	678	1	#methods Random
-a	678	1	#construct Random
-a	678	1	Random
-a	678	1	opening
-a	678	1	audit
-a	678	1	checksum
-a	678	1	withdrawn
-a	678	1	deposited
-a	678	1	transfers
-a	678	1	race
+a	675	1	TRANSFERS
+a	675	1	COUNT
+a	675	1	SEED
+a	675	1	MULTIPLIER
+a	675	1	MODULUS
+a	675	1	MAX_AMOUNT
+a	675	1	AUDIT_EVERY
+a	675	1	CHECK_AT
+a	675	1	CHECKSUM_AT
+a	675	1	PRIME
+a	675	1	#methods Account
+a	675	1	#construct Account
+a	675	1	Account
+a	675	1	#methods Random
+a	675	1	#construct Random
+a	675	1	Random
+a	675	1	opening
+a	675	1	audit
+a	675	1	checksum
+a	675	1	withdrawn
+a	675	1	deposited
+a	675	1	transfers
+a	675	1	race
 a	1	capture	Captures

@@ -30,4 +30,4 @@ function kept(): number {
   }
   return t;
 }
-console.log(renewed(), kept());
+print_line(`${renewed()} ${kept()}`);

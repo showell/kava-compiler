@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	31	18	type: kava doesn't know `fee_N`'s types yet: write what it does with the built-ins it knows, or out of typed code
+refused	typing	31	20	type: kava doesn't know `fee_N`'s types yet: write what it does with the built-ins it knows, or out of typed code

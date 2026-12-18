@@ -57,7 +57,7 @@ checked_edits	30	{start=2439, end=2439, text=" if (!($kava_is_i64(density))) $ka
 checked_edits	31	{start=2450, end=2455, text=""}
 checked_edits	32	{start=2493, end=2493, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
 body_wraps	0
-uses	82
+uses	80
 uses	0	{name="seeded_cells", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="size", index=3, line=10, column=23, role=Bound, code=Ordinary}
 uses	2	{name="density", index=7, line=10, column=34, role=Bound, code=Ordinary}
@@ -131,15 +131,13 @@ uses	69	{name="maps", index=297, line=48, column=10, role=Read, code=Ordinary}
 uses	70	{name="size", index=301, line=48, column=23, role=Read, code=Ordinary}
 uses	71	{name="density", index=305, line=48, column=36, role=Read, code=Ordinary}
 uses	72	{name="seed", index=309, line=48, column=52, role=Read, code=Ordinary}
-uses	73	{name="console", index=311, line=48, column=58, role=Read, code=Ordinary}
-uses	74	{name="log", index=313, line=48, column=66, role=Field, code=Ordinary}
-uses	75	{name="race_line", index=315, line=48, column=70, role=Read, code=Ordinary}
-uses	76	{name="maps", index=317, line=48, column=80, role=Read, code=Ordinary}
-uses	77	{name="size", index=319, line=48, column=86, role=Read, code=Ordinary}
-uses	78	{name="density", index=321, line=48, column=92, role=Read, code=Ordinary}
-uses	79	{name="seed", index=323, line=48, column=101, role=Read, code=Ordinary}
-uses	80	{name="console", index=328, line=49, column=6, role=Read, code=Ordinary}
-uses	81	{name="log", index=330, line=49, column=14, role=Field, code=Ordinary}
+uses	73	{name="print_line", index=311, line=48, column=58, role=Read, code=Ordinary}
+uses	74	{name="race_line", index=314, line=48, column=72, role=Read, code=Ordinary}
+uses	75	{name="maps", index=316, line=48, column=82, role=Read, code=Ordinary}
+uses	76	{name="size", index=318, line=48, column=88, role=Read, code=Ordinary}
+uses	77	{name="density", index=320, line=48, column=94, role=Read, code=Ordinary}
+uses	78	{name="seed", index=322, line=48, column=103, role=Read, code=Ordinary}
+uses	79	{name="print_line", index=328, line=49, column=6, role=Read, code=Ordinary}
 constants	6
 constants	0	25
 constants	1	42
@@ -158,11 +156,9 @@ bodies	1	{first=136, past=198}
 loop_bodies	2
 loop_bodies	0	{line=14, first=66, past=89}
 loop_bodies	1	{line=28, first=159, past=177}
-sites	4
+sites	2
 sites	0	{index=79, kind=Called("push")}
 sites	1	{index=159, kind=Grown("total")}
-sites	2	{index=313, kind=Called("log")}
-sites	3	{index=330, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

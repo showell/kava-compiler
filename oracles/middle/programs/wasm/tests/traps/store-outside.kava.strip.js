@@ -7,6 +7,6 @@ function put(xs, i, v) {
   return xs.length;
 }
 const xs = [4, 5];
-console.log(put(xs, 0, 7));
-console.log(put(xs, 2, 8));
-console.log(put(xs, 4, 9));
+console.log(`${put(xs, 0, 7)}`);
+console.log(`${put(xs, 2, 8)}`);
+console.log(`${put(xs, 4, 9)}`);

@@ -9,6 +9,6 @@ function main()       {
   for (const row of rows) {
     for (const x of row) sum = sum + x;
   }
-  console.log(sum, rows.length);
+  print_line(`${sum} ${rows.length}`);
 }
 main();

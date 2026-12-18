@@ -48,7 +48,7 @@ function settled(m, n) {
 const a = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
 const b = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
 const c = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
-console.log(drain(a, 3), nested(b, 3), settled(c, 3));
+console.log(`${drain(a, 3)} ${nested(b, 3)} ${settled(c, 3)}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

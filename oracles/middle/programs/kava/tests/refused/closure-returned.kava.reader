@@ -6,7 +6,7 @@ checked_edits	2
 checked_edits	0	{start=741, end=748, text=""}
 checked_edits	1	{start=754, end=754, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (closure-returned.kava, line 16)\");"}
 body_wraps	0
-uses	23
+uses	22
 uses	0	{name="makeChecksum", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="sum", index=6, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="text", index=14, line=7, column=9, role=Bound, code=Ordinary}
@@ -26,10 +26,9 @@ uses	15	{name="sums", index=77, line=17, column=1, role=Read, code=Ordinary}
 uses	16	{name="push", index=79, line=17, column=6, role=Field, code=Ordinary}
 uses	17	{name="checksum", index=81, line=17, column=11, role=Read, code=Ordinary}
 uses	18	{name="value", index=83, line=17, column=20, role=Field, code=Ordinary}
-uses	19	{name="console", index=88, line=18, column=1, role=Read, code=Ordinary}
-uses	20	{name="log", index=90, line=18, column=9, role=Field, code=Ordinary}
-uses	21	{name="sums", index=92, line=18, column=13, role=Read, code=Ordinary}
-uses	22	{name="join", index=94, line=18, column=18, role=Field, code=Ordinary}
+uses	19	{name="print_line", index=88, line=18, column=1, role=Read, code=Ordinary}
+uses	20	{name="sums", index=91, line=18, column=15, role=Read, code=Ordinary}
+uses	21	{name="join", index=93, line=18, column=20, role=Field, code=Ordinary}
 constants	3
 constants	0	20
 constants	1	54
@@ -44,13 +43,12 @@ bodies	1	{first=48, past=49}
 bodies	2	{first=5, past=52}
 loop_bodies	1
 loop_bodies	0	{line=8, first=24, past=41}
-sites	6
+sites	5
 sites	0	{index=33, kind=Called("charCodeAt")}
 sites	1	{index=62, kind=Called("add")}
 sites	2	{index=79, kind=Called("push")}
 sites	3	{index=83, kind=Called("value")}
-sites	4	{index=90, kind=Called("log")}
-sites	5	{index=94, kind=Called("join")}
+sites	4	{index=93, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

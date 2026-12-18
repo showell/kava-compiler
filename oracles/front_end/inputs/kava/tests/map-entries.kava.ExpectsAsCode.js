@@ -15,4 +15,4 @@ for (const [key, row] of shelves.entries()) {
   if (width > widest) widest = width;
 }
 const taken           = shelves.take("a");
-console.log(total, widest, taken.join(","), shelves.has("a"), shelves.size);
+print_line(`${total} ${widest} ${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);

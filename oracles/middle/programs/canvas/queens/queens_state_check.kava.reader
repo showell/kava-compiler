@@ -8,22 +8,20 @@ checked_edits	0	{start=344, end=350, text=""}
 checked_edits	1	{start=365, end=375, text=""}
 checked_edits	2	{start=470, end=470, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (queens_state_check.kava, line 8)\");"}
 body_wraps	0
-uses	15
+uses	13
 uses	0	{name="state_main", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="times", index=8, line=8, column=8, role=Bound, code=Ordinary}
 uses	2	{name="t", index=63, line=9, column=13, role=Bound, code=Ordinary}
 uses	3	{name="times", index=65, line=9, column=18, role=Read, code=Ordinary}
-uses	4	{name="console", index=67, line=9, column=25, role=Read, code=Ordinary}
-uses	5	{name="log", index=69, line=9, column=33, role=Field, code=Ordinary}
-uses	6	{name="t", index=73, line=9, column=44, role=Read, code=Ordinary}
-uses	7	{name="numbers_joined", index=77, line=9, column=54, role=Read, code=Ordinary}
-uses	8	{name="state_numbers", index=79, line=9, column=69, role=Read, code=Ordinary}
-uses	9	{name="t", index=81, line=9, column=83, role=Read, code=Ordinary}
-uses	10	{name="console", index=88, line=10, column=2, role=Read, code=Ordinary}
-uses	11	{name="log", index=90, line=10, column=10, role=Field, code=Ordinary}
-uses	12	{name="numbers_joined", index=94, line=10, column=24, role=Read, code=Ordinary}
-uses	13	{name="plan_numbers", index=96, line=10, column=39, role=Read, code=Ordinary}
-uses	14	{name="state_main", index=105, line=13, column=1, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=67, line=9, column=25, role=Read, code=Ordinary}
+uses	5	{name="t", index=72, line=9, column=46, role=Read, code=Ordinary}
+uses	6	{name="numbers_joined", index=76, line=9, column=56, role=Read, code=Ordinary}
+uses	7	{name="state_numbers", index=78, line=9, column=71, role=Read, code=Ordinary}
+uses	8	{name="t", index=80, line=9, column=85, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=88, line=10, column=2, role=Read, code=Ordinary}
+uses	10	{name="numbers_joined", index=93, line=10, column=26, role=Read, code=Ordinary}
+uses	11	{name="plan_numbers", index=95, line=10, column=41, role=Read, code=Ordinary}
+uses	12	{name="state_main", index=105, line=13, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	63
@@ -35,9 +33,7 @@ bodies	1
 bodies	0	{first=7, past=104}
 loop_bodies	1
 loop_bodies	0	{line=9, first=67, past=88}
-sites	2
-sites	0	{index=69, kind=Called("log")}
-sites	1	{index=90, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

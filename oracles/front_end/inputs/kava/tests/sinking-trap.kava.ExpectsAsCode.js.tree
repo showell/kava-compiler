@@ -403,19 +403,19 @@ a	155	2	Integer
 a	151	at	28	7
 n	1	statements	Expression
 n	156	1	Call
-n	157	1	Member
-n	158	1	Name
-a	159	1	console
-a	159	2	Global	0
-a	159	3	29	1
-a	158	2	log
-a	158	3	29	8
+n	157	1	Name
+a	158	1	print_line
+a	158	2	Global	19
+a	158	3	29	1
 n	157	2	Single
-n	160	1	Call
+n	159	1	Template
+a	160	1	
+a	160	1	
+n	160	2	Call
 n	161	1	Name
 a	162	1	count_squares
 a	162	2	Local	0	0
-a	162	3	29	13
+a	162	3	29	15
 n	161	2	Single
 n	163	1	ArrayLit
 n	164	1	Single
@@ -445,7 +445,7 @@ a	180	1	True
 n	164	1	Single
 n	181	1	Boolean
 a	182	1	True
-a	164	2	29	27
+a	164	2	29	29
 n	161	2	Single
 n	183	1	Number
 a	184	1	4008000000000000
@@ -454,24 +454,25 @@ n	161	2	Single
 n	185	1	Name
 a	186	1	step
 a	186	2	Local	0	1
-a	186	3	29	86
-a	161	3	29	26
-a	157	3	29	12
+a	186	3	29	88
+a	161	3	29	28
+a	160	3	29	13
+a	157	3	29	11
 n	1	statements	Expression
 n	187	1	Call
-n	188	1	Member
-n	189	1	Name
-a	190	1	console
-a	190	2	Global	0
-a	190	3	30	1
-a	189	2	log
-a	189	3	30	8
+n	188	1	Name
+a	189	1	print_line
+a	189	2	Global	19
+a	189	3	30	1
 n	188	2	Single
-n	191	1	Call
+n	190	1	Template
+a	191	1	
+a	191	1	
+n	191	2	Call
 n	192	1	Name
 a	193	1	count_squares
 a	193	2	Local	0	0
-a	193	3	30	13
+a	193	3	30	15
 n	192	2	Single
 n	194	1	ArrayLit
 n	195	1	Single
@@ -492,7 +493,7 @@ a	205	1	True
 n	195	1	Single
 n	206	1	Boolean
 a	207	1	True
-a	195	2	30	27
+a	195	2	30	29
 n	192	2	Single
 n	208	1	Number
 a	209	1	4008000000000000
@@ -501,24 +502,25 @@ n	192	2	Single
 n	210	1	Name
 a	211	1	step
 a	211	2	Local	0	1
-a	211	3	30	68
-a	192	3	30	26
-a	188	3	30	12
+a	211	3	30	70
+a	192	3	30	28
+a	191	3	30	13
+a	188	3	30	11
 n	1	statements	Expression
 n	212	1	Call
-n	213	1	Member
-n	214	1	Name
-a	215	1	console
-a	215	2	Global	0
-a	215	3	31	1
-a	214	2	log
-a	214	3	31	8
+n	213	1	Name
+a	214	1	print_line
+a	214	2	Global	19
+a	214	3	31	1
 n	213	2	Single
-n	216	1	Call
+n	215	1	Template
+a	216	1	
+a	216	1	
+n	216	2	Call
 n	217	1	Name
 a	218	1	count_squares
 a	218	2	Local	0	0
-a	218	3	31	13
+a	218	3	31	15
 n	217	2	Single
 n	219	1	ArrayLit
 n	220	1	Single
@@ -557,7 +559,7 @@ a	242	1	False
 n	220	1	Single
 n	243	1	Boolean
 a	244	1	False
-a	220	2	31	27
+a	220	2	31	29
 n	217	2	Single
 n	245	1	Number
 a	246	1	4028000000000000
@@ -566,9 +568,10 @@ n	217	2	Single
 n	247	1	Name
 a	248	1	step
 a	248	2	Local	0	1
-a	248	3	31	116
-a	217	3	31	26
-a	213	3	31	12
+a	248	3	31	118
+a	217	3	31	28
+a	216	3	31	13
+a	213	3	31	11
 n	1	scoping	Scoped
 a	249	1	count_squares
 a	249	1	step

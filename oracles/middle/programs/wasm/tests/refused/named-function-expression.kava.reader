@@ -9,14 +9,13 @@ checked_edits	1	{start=192, end=200, text=""}
 checked_edits	2	{start=203, end=209, text="{ const result ="}
 checked_edits	3	{start=216, end=216, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (named-function-expression.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="g", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="inner", index=4, line=2, column=20, role=Bound, code=Ordinary}
 uses	2	{name="n", index=6, line=2, column=26, role=Bound, code=Ordinary}
 uses	3	{name="n", index=14, line=2, column=54, role=Read, code=Ordinary}
-uses	4	{name="console", index=20, line=3, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=22, line=3, column=9, role=Field, code=Ordinary}
-uses	6	{name="g", index=24, line=3, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=20, line=3, column=1, role=Read, code=Ordinary}
+uses	5	{name="g", index=23, line=3, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -25,8 +24,7 @@ loops	0
 bodies	1
 bodies	0	{first=13, past=18}
 loop_bodies	0
-sites	1
-sites	0	{index=22, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

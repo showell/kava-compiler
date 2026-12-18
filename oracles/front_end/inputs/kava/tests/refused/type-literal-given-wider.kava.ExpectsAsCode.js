@@ -8,4 +8,4 @@ function run(i     , j     )      {
   t += j;
   return t;
 }
-console.log(run(1, 2));
+print_line(`${run(1, 2)}`);

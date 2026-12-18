@@ -6,4 +6,4 @@ class B {
   m: number = 0;
 }
 const a: A = new B();
-console.log(a);
+print_line(`${a}`);

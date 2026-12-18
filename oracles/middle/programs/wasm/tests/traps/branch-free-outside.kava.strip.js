@@ -10,5 +10,5 @@ function counted(xs, flags, n) {
   }
   return count;
 }
-console.log(counted([true, true], [true, true, false, false], 4));
-console.log(counted([true, true], [true, true, true, false], 4));
+console.log(`${counted([true, true], [true, true, false, false], 4)}`);
+console.log(`${counted([true, true], [true, true, true, false], 4)}`);

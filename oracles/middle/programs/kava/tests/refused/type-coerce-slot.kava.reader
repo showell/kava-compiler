@@ -9,13 +9,12 @@ checked_edits	1	{start=187, end=195, text=""}
 checked_edits	2	{start=200, end=206, text="{ const result ="}
 checked_edits	3	{start=222, end=222, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-slot.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=3, column=20, role=Read, code=Ordinary}
-uses	3	{name="console", index=18, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=20, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="f", index=22, line=5, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=18, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="f", index=21, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -23,8 +22,7 @@ loops	0
 bodies	1
 bodies	0	{first=12, past=17}
 loop_bodies	0
-sites	1
-sites	0	{index=20, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,5 +3,5 @@ function got(m, k) {
 }
 const m = new Map();
 m.set("a", 7);
-console.log(got(m, "a"));
-console.log(got(m, "b"));
+console.log(`${got(m, "a")}`);
+console.log(`${got(m, "b")}`);

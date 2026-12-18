@@ -26,7 +26,7 @@ expression	11	15	34	Call	i64
 expression	12	16	20	ArrayLit	Items(i64)
 expression	13	17	33	Call	i64
 expression	14	17	35	Member	i64
-expression	15	18	21	Call	string
+expression	15	18	20	Call	string
 signatures	2
 signature	0	9	1	"byAgeThenId"	Proved(i64)	[("a", Proved(Record([("id", i64), ("age", i32)]))), ("b", Proved(Record([("id", i64), ("age", i32)])))]
 signature	1	15	13	""	Proved(number)	[("a", Proved(Record([("id", i64), ("age", i32)]))), ("b", Proved(Record([("id", i64), ("age", i32)])))]

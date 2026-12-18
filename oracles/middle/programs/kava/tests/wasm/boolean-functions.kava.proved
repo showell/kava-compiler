@@ -26,20 +26,20 @@ expression	4	21	24	Binary	boolean
 expression	5	21	30	Step	i32
 expression	6	22	32	Call	boolean
 expression	7	23	13	Step	i32
-expression	8	25	27	Call	boolean
-expression	9	25	39	Call	boolean
-expression	10	26	19	Call	i32
-expression	11	26	39	Call	i32
-expression	12	26	60	Call	i32
-expression	13	26	68	Call	boolean
-expression	14	27	17	Call	boolean
-expression	15	27	35	Call	boolean
-expression	16	27	56	Call	boolean
-expression	17	27	71	Call	boolean
-expression	18	27	78	Call	boolean
-expression	19	28	22	Call	boolean
-expression	20	28	26	Unary	boolean
-expression	21	28	36	Call	boolean
+expression	8	25	31	Call	boolean
+expression	9	25	45	Call	boolean
+expression	10	26	21	Call	i32
+expression	11	26	43	Call	i32
+expression	12	26	66	Call	i32
+expression	13	26	74	Call	boolean
+expression	14	27	19	Call	boolean
+expression	15	27	39	Call	boolean
+expression	16	27	62	Call	boolean
+expression	17	27	79	Call	boolean
+expression	18	27	86	Call	boolean
+expression	19	28	24	Call	boolean
+expression	20	28	30	Unary	boolean
+expression	21	28	40	Call	boolean
 signatures	5
 signature	0	3	1	"is_even"	Proved(boolean)	[("n", Proved(i32))]
 signature	1	6	1	"choose"	Proved(i32)	[("flag", Proved(boolean)), ("a", Proved(i32)), ("b", Proved(i32))]

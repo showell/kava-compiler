@@ -4,4 +4,4 @@ function g(): i64 {
   const v: i64 = xs.take(5);
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

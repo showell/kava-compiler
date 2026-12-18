@@ -9,7 +9,7 @@ let t = "x";
 for (let i = 0; i < 200; i++) {
   t += "ab";
 }
-console.log(t.length);
+console.log(`${t.length}`);
 let u = "";
 let n = 0;
 while (n < 5) {
@@ -18,5 +18,5 @@ while (n < 5) {
   n++;
 }
 console.log(u);
-console.log(1 + "a", "a" + 1, 0.1 + 0.2 + "!", "" + -0, "" + 1e21, "" + 1 / 0);
+console.log(`${1 + "a"} ${"a" + 1} ${0.1 + 0.2 + "!"} ${"" + -0} ${"" + 1e21} ${"" + 1 / 0}`);
 console.log(1 + 2 + "3" + 4 + 5);

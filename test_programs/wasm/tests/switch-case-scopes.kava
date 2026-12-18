@@ -19,4 +19,4 @@ function pick(k: i64): i64 {
     }
   }
 }
-console.log(pick(0), pick(1), pick(5));
+print_line(`${pick(0)} ${pick(1)} ${pick(5)}`);

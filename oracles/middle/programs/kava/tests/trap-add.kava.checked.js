@@ -5,7 +5,7 @@ function add(a, b) {
 }
 
 const most = 2147483647; if (!($kava_is_i32(most))) $kava_fail("kava: type most: i32 failed (trap-add.kava, line 7)");
-console.log(add($kava_i32(most - 1, "`-`", "trap-add.kava, line 8, column 22"), 1));
+console.log(add($kava_i32(most - 1, "`-`", "trap-add.kava, line 8, column 24"), 1));
 console.log(add(most, 1));
 function $kava_fail(message) {
   throw new Error(message);

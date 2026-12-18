@@ -19,7 +19,7 @@ checked_edits	7	{start=480, end=480, text=" if (!(($kava_is_record(opened, [\"id
 checked_edits	8	{start=492, end=501, text=""}
 checked_edits	9	{start=540, end=540, text=" if (!(($kava_is_record(later, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(later.id) && $kava_is_i64(later.balance) && $kava_is_i64(later.deposits)))) $kava_fail(\"kava: type later: Account failed (updates.kava, line 11)\");"}
 body_wraps	0
-uses	19
+uses	23
 uses	0	{name="deposited", index=18, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=20, line=6, column=20, role=Bound, code=Ordinary}
 uses	2	{name="amount", index=24, line=6, column=32, role=Bound, code=Ordinary}
@@ -34,11 +34,15 @@ uses	10	{name="later", index=74, line=11, column=7, role=Bound, code=Ordinary}
 uses	11	{name="deposited", index=78, line=11, column=24, role=Read, code=Ordinary}
 uses	12	{name="deposited", index=80, line=11, column=34, role=Read, code=Ordinary}
 uses	13	{name="opened", index=82, line=11, column=44, role=Read, code=Ordinary}
-uses	14	{name="console", index=90, line=12, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=92, line=12, column=9, role=Field, code=Ordinary}
-uses	16	{name="later", index=94, line=12, column=13, role=Read, code=Ordinary}
-uses	17	{name="opened", index=96, line=12, column=20, role=Read, code=Ordinary}
-uses	18	{name="balance", index=98, line=12, column=27, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=90, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="later", index=93, line=12, column=15, role=Read, code=Ordinary}
+uses	16	{name="id", index=95, line=12, column=21, role=Field, code=Ordinary}
+uses	17	{name="later", index=97, line=12, column=27, role=Read, code=Ordinary}
+uses	18	{name="balance", index=99, line=12, column=33, role=Field, code=Ordinary}
+uses	19	{name="later", index=101, line=12, column=44, role=Read, code=Ordinary}
+uses	20	{name="deposits", index=103, line=12, column=50, role=Field, code=Ordinary}
+uses	21	{name="opened", index=105, line=12, column=62, role=Read, code=Ordinary}
+uses	22	{name="balance", index=107, line=12, column=69, role=Field, code=Ordinary}
 constants	2
 constants	0	55
 constants	1	74
@@ -48,9 +52,8 @@ loops	0
 bodies	1
 bodies	0	{first=31, past=53}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=33, kind=Spread}
-sites	1	{index=92, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -30,8 +30,8 @@ trap	25	111	67	Indexed	-
 trap	26	111	42	Converted(i32)	i32
 trap	27	127	23	Overflow	i64
 trap	28	129	12	Remainder	i64
-trap	29	137	58	Overflow	i64
-trap	30	139	101	Overflow	i64
+trap	29	137	57	Overflow	i64
+trap	30	139	100	Overflow	i64
 declared-fields	0
 bindings	30
 binding	0	41	7	i32
@@ -132,30 +132,30 @@ expression	63	127	23	Binary	i64
 expression	64	129	12	Binary	i64
 expression	65	129	16	Binary	boolean
 expression	66	135	34	Call	string
-expression	67	136	20	Binary	boolean
-expression	68	136	44	Binary	string
-expression	69	136	51	Binary	string
-expression	70	136	84	Binary	string
-expression	71	136	91	Binary	string
-expression	72	136	102	Binary	string
-expression	73	137	31	Binary	string
-expression	74	137	44	Call	string
-expression	75	137	50	Member	i64
-expression	76	137	58	Binary	i64
-expression	77	137	69	Member	i64
-expression	78	138	20	Binary	string
-expression	79	138	24	Binary	string
-expression	80	138	32	Binary	string
-expression	81	138	44	Call	i64
-expression	82	138	49	Binary	string
-expression	83	139	31	Binary	string
-expression	84	139	45	Call	string
-expression	85	139	53	Binary	string
-expression	86	139	72	Binary	string
-expression	87	139	86	Call	string
-expression	88	139	93	Member	i64
-expression	89	139	101	Binary	i64
-expression	90	139	113	Member	i64
+expression	67	136	19	Binary	boolean
+expression	68	136	43	Binary	string
+expression	69	136	50	Binary	string
+expression	70	136	83	Binary	string
+expression	71	136	90	Binary	string
+expression	72	136	101	Binary	string
+expression	73	137	30	Binary	string
+expression	74	137	43	Call	string
+expression	75	137	49	Member	i64
+expression	76	137	57	Binary	i64
+expression	77	137	68	Member	i64
+expression	78	138	19	Binary	string
+expression	79	138	23	Binary	string
+expression	80	138	31	Binary	string
+expression	81	138	43	Call	i64
+expression	82	138	48	Binary	string
+expression	83	139	30	Binary	string
+expression	84	139	44	Call	string
+expression	85	139	52	Binary	string
+expression	86	139	71	Binary	string
+expression	87	139	85	Call	string
+expression	88	139	92	Member	i64
+expression	89	139	100	Binary	i64
+expression	90	139	112	Member	i64
 signatures	6
 signature	0	48	1	"addInto"	Unknown	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
 signature	1	69	1	"seven"	Proved(string)	[("limb", Proved(i64))]

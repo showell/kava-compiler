@@ -26,5 +26,5 @@ function day(n) {
   return out;
 }
 
-console.log(day(1));
-console.log(day(3));
+console.log(`${day(1)}`);
+console.log(`${day(3)}`);

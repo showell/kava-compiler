@@ -14,8 +14,8 @@ strip_edits	9	{start=417, end=425, text=""}
 strip_edits	10	{start=428, end=436, text=""}
 strip_edits	11	{start=439, end=447, text=""}
 strip_edits	12	{start=448, end=456, text=""}
-strip_edits	13	{start=645, end=650, text=""}
-strip_edits	14	{start=651, end=656, text=""}
+strip_edits	13	{start=665, end=670, text=""}
+strip_edits	14	{start=671, end=676, text=""}
 checked_edits	31
 checked_edits	0	{start=119, end=124, text=""}
 checked_edits	1	{start=125, end=130, text=""}
@@ -44,12 +44,12 @@ checked_edits	23	{start=439, end=447, text=""}
 checked_edits	24	{start=448, end=456, text=""}
 checked_edits	25	{start=461, end=467, text="{ const result ="}
 checked_edits	26	{start=484, end=484, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (calls.kava, line 17)\"); return result; }"}
-checked_edits	27	{start=645, end=650, text=""}
-checked_edits	28	{start=651, end=656, text=""}
-checked_edits	29	{start=661, end=667, text="{ const result ="}
-checked_edits	30	{start=674, end=674, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 24)\"); return result; }"}
+checked_edits	27	{start=665, end=670, text=""}
+checked_edits	28	{start=671, end=676, text=""}
+checked_edits	29	{start=681, end=687, text="{ const result ="}
+checked_edits	30	{start=694, end=694, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 24)\"); return result; }"}
 body_wraps	0
-uses	45
+uses	41
 uses	0	{name="square", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="x", index=11, line=4, column=10, role=Read, code=Ordinary}
@@ -78,23 +78,19 @@ uses	24	{name="c", index=109, line=17, column=37, role=Bound, code=Ordinary}
 uses	25	{name="a", index=118, line=18, column=11, role=Read, code=Ordinary}
 uses	26	{name="b", index=120, line=18, column=15, role=Read, code=Ordinary}
 uses	27	{name="c", index=122, line=18, column=19, role=Read, code=Ordinary}
-uses	28	{name="console", index=128, line=20, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=130, line=20, column=9, role=Field, code=Ordinary}
-uses	30	{name="hypotenuse_squared", index=132, line=20, column=13, role=Read, code=Ordinary}
-uses	31	{name="console", index=140, line=21, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=142, line=21, column=9, role=Field, code=Ordinary}
-uses	33	{name="is_even", index=144, line=21, column=13, role=Read, code=Ordinary}
-uses	34	{name="is_odd", index=149, line=21, column=26, role=Read, code=Ordinary}
-uses	35	{name="is_even", index=154, line=21, column=37, role=Read, code=Ordinary}
-uses	36	{name="console", index=160, line=22, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=162, line=22, column=9, role=Field, code=Ordinary}
-uses	38	{name="mean", index=164, line=22, column=13, role=Read, code=Ordinary}
-uses	39	{name="console", index=174, line=23, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=176, line=23, column=9, role=Field, code=Ordinary}
-uses	41	{name="triple", index=178, line=23, column=13, role=Read, code=Ordinary}
-uses	42	{name="triple", index=185, line=24, column=10, role=Bound, code=Ordinary}
-uses	43	{name="x", index=187, line=24, column=17, role=Bound, code=Ordinary}
-uses	44	{name="x", index=197, line=25, column=14, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=128, line=20, column=1, role=Read, code=Ordinary}
+uses	29	{name="hypotenuse_squared", index=131, line=20, column=15, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=140, line=21, column=1, role=Read, code=Ordinary}
+uses	31	{name="is_even", index=143, line=21, column=15, role=Read, code=Ordinary}
+uses	32	{name="is_odd", index=148, line=21, column=30, role=Read, code=Ordinary}
+uses	33	{name="is_even", index=153, line=21, column=43, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=160, line=22, column=1, role=Read, code=Ordinary}
+uses	35	{name="mean", index=163, line=22, column=15, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=174, line=23, column=1, role=Read, code=Ordinary}
+uses	37	{name="triple", index=177, line=23, column=15, role=Read, code=Ordinary}
+uses	38	{name="triple", index=185, line=24, column=10, role=Bound, code=Ordinary}
+uses	39	{name="x", index=187, line=24, column=17, role=Bound, code=Ordinary}
+uses	40	{name="x", index=197, line=25, column=14, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -107,11 +103,7 @@ bodies	3	{first=80, past=97}
 bodies	4	{first=116, past=127}
 bodies	5	{first=194, past=199}
 loop_bodies	0
-sites	4
-sites	0	{index=130, kind=Called("log")}
-sites	1	{index=142, kind=Called("log")}
-sites	2	{index=162, kind=Called("log")}
-sites	3	{index=176, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

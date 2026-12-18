@@ -7,7 +7,7 @@ bindings	1
 binding	0	3	16	number
 expressions	3
 expression	0	4	15	Call	i64
-expression	1	7	18	Call	i64
-expression	2	8	18	Call	i64
+expression	1	7	20	Call	i64
+expression	2	8	20	Call	i64
 signatures	1
 signature	0	3	1	"whole"	Proved(i64)	[("v", Proved(number))]

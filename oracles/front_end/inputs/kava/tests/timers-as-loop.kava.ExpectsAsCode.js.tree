@@ -59,37 +59,34 @@ a	22	3	Postfix
 a	22	4	7	38
 n	10	body	Expression
 n	24	1	Call
-n	25	1	Member
-n	26	1	Name
-a	27	1	console
-a	27	2	Global	0
-a	27	3	7	46
-a	26	2	log
-a	26	3	7	53
+n	25	1	Name
+a	26	1	print_line
+a	26	2	Global	19
+a	26	3	7	46
 n	25	2	Single
-n	28	1	Template
-a	29	1	
-a	29	1	:00, 
-a	29	1	 homes
-n	29	2	Name
-a	30	1	hour
-a	30	2	Local	0	0
-a	30	3	7	61
-n	29	2	Call
-n	31	1	Name
-a	32	1	lit
-a	32	2	Local	1	0
-a	32	3	7	73
-n	31	2	Single
-n	33	1	Name
-a	34	1	hour
-a	34	2	Local	0	0
-a	34	3	7	77
-a	31	3	7	76
-a	29	3	7	59
-a	29	3	7	71
-a	25	3	7	57
+n	27	1	Template
+a	28	1	
+a	28	1	:00, 
+a	28	1	 homes
+n	28	2	Name
+a	29	1	hour
+a	29	2	Local	0	0
+a	29	3	7	60
+n	28	2	Call
+n	30	1	Name
+a	31	1	lit
+a	31	2	Local	1	0
+a	31	3	7	72
+n	30	2	Single
+n	32	1	Name
+a	33	1	hour
+a	33	2	Local	0	0
+a	33	3	7	76
+a	30	3	7	75
+a	28	3	7	58
+a	28	3	7	70
+a	25	3	7	56
 a	10	capture	CapturesNothing
 n	1	scoping	Scoped
-a	35	1	lit
+a	34	1	lit
 a	1	capture	Captures

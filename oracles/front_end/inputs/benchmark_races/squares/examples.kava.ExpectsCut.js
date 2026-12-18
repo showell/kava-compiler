@@ -64,4 +64,4 @@ function squares_in(text        )      {
 // Example 10: a full 5 by 5 map, 16 + 9 + 4 + 1 squares of sides 1 to 4.
                                                               
 
-for (const map of MAPS) console.log(squares_in(map));
+for (const map of MAPS) print_line(`${squares_in(map)}`);

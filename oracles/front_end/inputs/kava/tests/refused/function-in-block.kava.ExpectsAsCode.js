@@ -16,9 +16,9 @@ function outer(n     )      {
     function small()      {
       return 99;
     }
-    console.log(small());
+    print_line(`${small()}`);
   }
   return digit16(small());
 }
 
-console.log(outer(1));
+print_line(`${outer(1)}`);

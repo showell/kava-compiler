@@ -56,7 +56,7 @@ function other(a, b) {
 
 const big = [];
 for (let i = 0; i < 100; i++) big.push((i * 7) % 100);
-console.log(proved(big), proved([]), proved([0.5, -2.5, 3]));
-console.log(popped());
-console.log(through([3, 4, 5]), through([]));
-console.log(other([1, 2, 3, 4], [10, 20]), other([5, 6], [1, 2]));
+console.log(`${proved(big)} ${proved([])} ${proved([0.5, -2.5, 3])}`);
+console.log(`${popped()}`);
+console.log(`${through([3, 4, 5])} ${through([])}`);
+console.log(`${other([1, 2, 3, 4], [10, 20])} ${other([5, 6], [1, 2])}`);

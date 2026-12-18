@@ -7,4 +7,4 @@ function g()      {
   f(    xs);
   return 0;
 }
-console.log(g());
+print_line(`${g()}`);

@@ -3,4 +3,4 @@
 const room: i32 = area(3, 4);
 expect room === 12;
 expect area(room, 2) === 25;
-console.log(room);
+print_line(`${room}`);

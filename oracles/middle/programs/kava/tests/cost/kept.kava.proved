@@ -51,12 +51,12 @@ expression	17	39	29	Binary	i64
 expression	18	41	26	Binary	boolean
 expression	19	41	31	Step	i64
 expression	20	41	36	Binary	i64
-expression	21	49	20	Call	i64
-expression	22	49	21	ArrayLit	Items(i64)
-expression	23	49	39	Call	i64
-expression	24	49	40	ArrayLit	Items(i64)
-expression	25	49	56	Call	i64
-expression	26	49	57	ArrayLit	Items(i64)
+expression	21	49	22	Call	i64
+expression	22	49	23	ArrayLit	Items(i64)
+expression	23	49	43	Call	i64
+expression	24	49	44	ArrayLit	Items(i64)
+expression	25	49	62	Call	i64
+expression	26	49	63	ArrayLit	Items(i64)
 signatures	4
 signature	0	7	1	"counted"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	21	1	"first"	Proved(i64)	[("vs", Proved(Items(i64)))]

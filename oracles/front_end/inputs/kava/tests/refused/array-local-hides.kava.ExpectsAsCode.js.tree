@@ -42,19 +42,20 @@ a	19	1	s
 a	17	4	4	1
 n	1	statements	Expression
 n	20	1	Call
-n	21	1	Member
-n	22	1	Name
-a	23	1	console
-a	23	2	Global	0
-a	23	3	5	1
-a	22	2	log
-a	22	3	5	8
+n	21	1	Name
+a	22	1	print_line
+a	22	2	Global	19
+a	22	3	5	1
 n	21	2	Single
-n	24	1	Name
+n	23	1	Template
+a	24	1	
+a	24	1	
+n	24	2	Name
 a	25	1	a
 a	25	2	Local	0	1
-a	25	3	5	13
-a	21	3	5	12
+a	25	3	5	15
+a	24	3	5	13
+a	21	3	5	11
 n	1	scoping	Scoped
 a	26	1	xs
 a	26	1	a

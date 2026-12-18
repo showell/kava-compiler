@@ -3,14 +3,14 @@
 const a = []; if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type a: number[] failed (array-push.kava, line 3)");
 console.log(a.push(7), a.push(8));
 for (let i = 0; i < 1000; (i = $kava_i32(i + 1, "`++`", "array-push.kava, line 5, column 33"), i - 1)) a.push((i) * 0.5);
-console.log(a.length, $kava_item(a, (0), "`[]`", "array-push.kava, line 6, column 24"), $kava_item(a, (1), "`[]`", "array-push.kava, line 6, column 30"), $kava_item(a, (2), "`[]`", "array-push.kava, line 6, column 36"), $kava_item(a, (501), "`[]`", "array-push.kava, line 6, column 42"), $kava_item(a, (1001), "`[]`", "array-push.kava, line 6, column 50"));
+console.log(a.length, $kava_item(a, (0), "`[]`", "array-push.kava, line 6, column 28"), $kava_item(a, (1), "`[]`", "array-push.kava, line 6, column 36"), $kava_item(a, (2), "`[]`", "array-push.kava, line 6, column 44"), $kava_item(a, (501), "`[]`", "array-push.kava, line 6, column 52"), $kava_item(a, (1001), "`[]`", "array-push.kava, line 6, column 62"));
 let t = 0; if (!(typeof t === "number")) $kava_fail("kava: type t: number failed (array-push.kava, line 7)");
 for (const x of a) t = t + x;
 console.log(t);
 const b = [1, 2, 3, 4]; if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type b: i32[] failed (array-push.kava, line 10)");
 b.push(5);
 $kava_slot(b, (5), "`[]`", "array-push.kava, line 12, column 2").item = 6;
-console.log(b.length, $kava_item(b, (4), "`[]`", "array-push.kava, line 13, column 24"), $kava_item(b, (5), "`[]`", "array-push.kava, line 13, column 30"));
+console.log(b.length, $kava_item(b, (4), "`[]`", "array-push.kava, line 13, column 28"), $kava_item(b, (5), "`[]`", "array-push.kava, line 13, column 36"));
 function $kava_fail(message) {
   throw new Error(message);
 }

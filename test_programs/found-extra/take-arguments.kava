@@ -3,4 +3,4 @@ function both(own a, own b) {
   return a.length + b.length;
 }
 own const xs = [[1], [2]];
-console.log(both(xs.take(0), xs.take(0)));
+print_line(`${both(xs.take(0), xs.take(0))}`);

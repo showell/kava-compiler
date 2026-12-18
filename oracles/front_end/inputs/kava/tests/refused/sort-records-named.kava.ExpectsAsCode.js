@@ -9,4 +9,4 @@ function byAge(a, b) {
 
 const people           = [{ id: 2, age: 30 }, { id: 1, age: 40 }];
 people.sort(byAge);
-console.log(people.length);
+print_line(`${people.length}`);

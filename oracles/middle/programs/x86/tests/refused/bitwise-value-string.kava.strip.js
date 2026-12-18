@@ -6,5 +6,5 @@ function f(n) {
   if (n > 1) return "two";
   return n;
 }
-console.log(f(1) >>> 0);
-console.log(f(2) & 1);
+console.log(`${f(1) >>> 0}`);
+console.log(`${f(2) & 1}`);

@@ -11,7 +11,7 @@ function main() {
   const o = { f: grown(5) }; if (!(($kava_is_record(o, ["f"]) && (Array.isArray(o.f) && o.f.every(($kava_item_1) => typeof $kava_item_1 === "boolean"))))) $kava_fail("kava: type o: { f: boolean[] } failed (bytes-fallback-field.kava, line 11)");
   o.f.push(false);
   $kava_slot(o.f, (0), "`[]`", "bytes-fallback-field.kava, line 13, column 6").item = false;
-  console.log(o.f.length, $kava_item(o.f, (0), "`[]`", "bytes-fallback-field.kava, line 14, column 30"), $kava_item(o.f, (3), "`[]`", "bytes-fallback-field.kava, line 14, column 38"), o.f.join(""), o);
+  console.log(o.f.length, $kava_item(o.f, (0), "`[]`", "bytes-fallback-field.kava, line 14, column 34"), $kava_item(o.f, (3), "`[]`", "bytes-fallback-field.kava, line 14, column 44"), o.f.join(""), o);
 }
 main();
 function $kava_fail(message) {

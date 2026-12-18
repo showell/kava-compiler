@@ -15,5 +15,5 @@ function fib(n: i32): i64 {
   }
   return b;
 }
-console.log(fib(78));
-console.log(fib(79));
+print_line(`${fib(78)}`);
+print_line(`${fib(79)}`);

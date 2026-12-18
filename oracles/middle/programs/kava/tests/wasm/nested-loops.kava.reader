@@ -4,27 +4,27 @@ strip_edits	8
 strip_edits	0	{start=291, end=296, text=""}
 strip_edits	1	{start=319, end=324, text=""}
 strip_edits	2	{start=357, end=362, text=""}
-strip_edits	3	{start=528, end=533, text=""}
-strip_edits	4	{start=548, end=553, text=""}
-strip_edits	5	{start=660, end=665, text=""}
-strip_edits	6	{start=729, end=734, text=""}
-strip_edits	7	{start=750, end=755, text=""}
+strip_edits	3	{start=532, end=537, text=""}
+strip_edits	4	{start=552, end=557, text=""}
+strip_edits	5	{start=670, end=675, text=""}
+strip_edits	6	{start=743, end=748, text=""}
+strip_edits	7	{start=764, end=769, text=""}
 checked_edits	13
 checked_edits	0	{start=291, end=296, text=""}
 checked_edits	1	{start=301, end=301, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (nested-loops.kava, line 5)\");"}
 checked_edits	2	{start=319, end=324, text=""}
 checked_edits	3	{start=357, end=362, text=""}
-checked_edits	4	{start=528, end=533, text=""}
-checked_edits	5	{start=538, end=538, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (nested-loops.kava, line 15)\");"}
-checked_edits	6	{start=548, end=553, text=""}
-checked_edits	7	{start=558, end=558, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (nested-loops.kava, line 16)\");"}
-checked_edits	8	{start=660, end=665, text=""}
-checked_edits	9	{start=671, end=671, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (nested-loops.kava, line 23)\");"}
-checked_edits	10	{start=729, end=734, text=""}
-checked_edits	11	{start=739, end=739, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (nested-loops.kava, line 28)\");"}
-checked_edits	12	{start=750, end=755, text=""}
+checked_edits	4	{start=532, end=537, text=""}
+checked_edits	5	{start=542, end=542, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (nested-loops.kava, line 15)\");"}
+checked_edits	6	{start=552, end=557, text=""}
+checked_edits	7	{start=562, end=562, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (nested-loops.kava, line 16)\");"}
+checked_edits	8	{start=670, end=675, text=""}
+checked_edits	9	{start=681, end=681, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: i32 failed (nested-loops.kava, line 23)\");"}
+checked_edits	10	{start=743, end=748, text=""}
+checked_edits	11	{start=753, end=753, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (nested-loops.kava, line 28)\");"}
+checked_edits	12	{start=764, end=769, text=""}
 body_wraps	0
-uses	49
+uses	45
 uses	0	{name="total", index=1, line=5, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=12, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="i", index=18, line=6, column=29, role=Read, code=Ordinary}
@@ -41,39 +41,35 @@ uses	12	{name="j", index=67, line=10, column=14, role=Read, code=Ordinary}
 uses	13	{name="total", index=76, line=11, column=5, role=Updated, code=Ordinary}
 uses	14	{name="i", index=78, line=11, column=14, role=Read, code=Ordinary}
 uses	15	{name="j", index=80, line=11, column=18, role=Read, code=Ordinary}
-uses	16	{name="console", index=84, line=14, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=86, line=14, column=9, role=Field, code=Ordinary}
-uses	18	{name="total", index=88, line=14, column=13, role=Read, code=Ordinary}
-uses	19	{name="k", index=92, line=15, column=5, role=Bound, code=Ordinary}
-uses	20	{name="steps", index=99, line=16, column=5, role=Bound, code=Ordinary}
-uses	21	{name="k", index=107, line=17, column=8, role=Read, code=Ordinary}
-uses	22	{name="k", index=112, line=18, column=3, role=Assigned, code=Ordinary}
-uses	23	{name="k", index=114, line=18, column=7, role=Read, code=Ordinary}
-uses	24	{name="steps", index=120, line=19, column=3, role=Updated, code=Ordinary}
-uses	25	{name="steps", index=125, line=20, column=7, role=Read, code=Ordinary}
-uses	26	{name="console", index=132, line=22, column=1, role=Read, code=Ordinary}
-uses	27	{name="log", index=134, line=22, column=9, role=Field, code=Ordinary}
-uses	28	{name="k", index=136, line=22, column=13, role=Read, code=Ordinary}
-uses	29	{name="steps", index=138, line=22, column=16, role=Read, code=Ordinary}
-uses	30	{name="d", index=142, line=23, column=5, role=Bound, code=Ordinary}
-uses	31	{name="d", index=150, line=25, column=3, role=Updated, code=Ordinary}
-uses	32	{name="d", index=157, line=26, column=10, role=Read, code=Ordinary}
-uses	33	{name="console", index=162, line=27, column=1, role=Read, code=Ordinary}
-uses	34	{name="log", index=164, line=27, column=9, role=Field, code=Ordinary}
-uses	35	{name="d", index=166, line=27, column=13, role=Read, code=Ordinary}
-uses	36	{name="count", index=170, line=28, column=5, role=Bound, code=Ordinary}
-uses	37	{name="i", index=179, line=29, column=10, role=Bound, code=Ordinary}
-uses	38	{name="i", index=185, line=29, column=22, role=Read, code=Ordinary}
-uses	39	{name="i", index=189, line=29, column=30, role=Updated, code=Ordinary}
-uses	40	{name="i", index=195, line=30, column=7, role=Read, code=Ordinary}
-uses	41	{name="i", index=201, line=30, column=22, role=Read, code=Ordinary}
-uses	42	{name="i", index=211, line=31, column=7, role=Read, code=Ordinary}
-uses	43	{name="i", index=215, line=31, column=16, role=Read, code=Ordinary}
-uses	44	{name="count", index=219, line=31, column=23, role=Updated, code=Ordinary}
-uses	45	{name="count", index=223, line=32, column=3, role=Updated, code=Ordinary}
-uses	46	{name="console", index=228, line=34, column=1, role=Read, code=Ordinary}
-uses	47	{name="log", index=230, line=34, column=9, role=Field, code=Ordinary}
-uses	48	{name="count", index=232, line=34, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=84, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="total", index=87, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="k", index=92, line=15, column=5, role=Bound, code=Ordinary}
+uses	19	{name="steps", index=99, line=16, column=5, role=Bound, code=Ordinary}
+uses	20	{name="k", index=107, line=17, column=8, role=Read, code=Ordinary}
+uses	21	{name="k", index=112, line=18, column=3, role=Assigned, code=Ordinary}
+uses	22	{name="k", index=114, line=18, column=7, role=Read, code=Ordinary}
+uses	23	{name="steps", index=120, line=19, column=3, role=Updated, code=Ordinary}
+uses	24	{name="steps", index=125, line=20, column=7, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=132, line=22, column=1, role=Read, code=Ordinary}
+uses	26	{name="k", index=135, line=22, column=15, role=Read, code=Ordinary}
+uses	27	{name="steps", index=137, line=22, column=20, role=Read, code=Ordinary}
+uses	28	{name="d", index=142, line=23, column=5, role=Bound, code=Ordinary}
+uses	29	{name="d", index=150, line=25, column=3, role=Updated, code=Ordinary}
+uses	30	{name="d", index=157, line=26, column=10, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=162, line=27, column=1, role=Read, code=Ordinary}
+uses	32	{name="d", index=165, line=27, column=15, role=Read, code=Ordinary}
+uses	33	{name="count", index=170, line=28, column=5, role=Bound, code=Ordinary}
+uses	34	{name="i", index=179, line=29, column=10, role=Bound, code=Ordinary}
+uses	35	{name="i", index=185, line=29, column=22, role=Read, code=Ordinary}
+uses	36	{name="i", index=189, line=29, column=30, role=Updated, code=Ordinary}
+uses	37	{name="i", index=195, line=30, column=7, role=Read, code=Ordinary}
+uses	38	{name="i", index=201, line=30, column=22, role=Read, code=Ordinary}
+uses	39	{name="i", index=211, line=31, column=7, role=Read, code=Ordinary}
+uses	40	{name="i", index=215, line=31, column=16, role=Read, code=Ordinary}
+uses	41	{name="count", index=219, line=31, column=23, role=Updated, code=Ordinary}
+uses	42	{name="count", index=223, line=32, column=3, role=Updated, code=Ordinary}
+uses	43	{name="print_line", index=228, line=34, column=1, role=Read, code=Ordinary}
+uses	44	{name="count", index=231, line=34, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -90,14 +86,10 @@ loop_bodies	1	{line=6, first=25, past=84}
 loop_bodies	2	{line=17, first=111, past=132}
 loop_bodies	3	{line=24, first=149, past=155}
 loop_bodies	4	{line=29, first=192, past=228}
-sites	7
+sites	3
 sites	0	{index=76, kind=Grown("total")}
-sites	1	{index=86, kind=Called("log")}
-sites	2	{index=134, kind=Called("log")}
-sites	3	{index=164, kind=Called("log")}
-sites	4	{index=219, kind=Grown("count")}
-sites	5	{index=223, kind=Grown("count")}
-sites	6	{index=230, kind=Called("log")}
+sites	1	{index=219, kind=Grown("count")}
+sites	2	{index=223, kind=Grown("count")}
 cost_claims	0
 loop_claims	0
 sizes	0

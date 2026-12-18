@@ -10,4 +10,4 @@ function total(xs       , label)                             {
                                                        
  
 
-console.log(total([1, 2], "w"));
+print_line(`${total([1, 2], "w")}`);

@@ -9,4 +9,4 @@ class Bag {
   }
 }
 
-console.log(new Bag().total([1, 2]));
+print_line(`${new Bag().total([1, 2])}`);

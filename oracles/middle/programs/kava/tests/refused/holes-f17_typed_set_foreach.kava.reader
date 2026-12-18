@@ -10,7 +10,7 @@ checked_edits	2	{start=264, end=264, text=" if (!((s instanceof Set && Array.fro
 checked_edits	3	{start=332, end=338, text="{ const result ="}
 checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f17_typed_set_foreach.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	17
+uses	16
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=8, line=3, column=9, role=Bound, code=Ordinary}
 uses	2	{name="Set", index=16, line=3, column=27, role=Read, code=Ordinary}
@@ -25,9 +25,8 @@ uses	10	{name="set", index=40, line=6, column=5, role=Read, code=Ordinary}
 uses	11	{name="add", index=42, line=6, column=9, role=Field, code=Ordinary}
 uses	12	{name="s", index=51, line=8, column=10, role=Read, code=Ordinary}
 uses	13	{name="size", index=53, line=8, column=12, role=Field, code=Ordinary}
-uses	14	{name="console", index=56, line=10, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=58, line=10, column=9, role=Field, code=Ordinary}
-uses	16	{name="g", index=60, line=10, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=56, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="g", index=59, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0
@@ -37,11 +36,10 @@ bodies	2
 bodies	0	{first=40, past=47}
 bodies	1	{first=7, past=55}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=22, kind=Called("add")}
 sites	1	{index=29, kind=Called("forEach")}
 sites	2	{index=42, kind=Called("add")}
-sites	3	{index=58, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

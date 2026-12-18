@@ -6,15 +6,14 @@ checked_edits	2
 checked_edits	0	{start=131, end=136, text=""}
 checked_edits	1	{start=150, end=150, text=" if (!($kava_is_i32(room))) $kava_fail(\"kava: type room: i32 failed (main.kava, line 3)\");"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="room", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="area", index=5, line=3, column=19, role=Read, code=Ordinary}
 uses	2	{name="room", index=13, line=4, column=8, role=Read, code=Ordinary}
 uses	3	{name="area", index=18, line=5, column=8, role=Read, code=Ordinary}
 uses	4	{name="room", index=20, line=5, column=13, role=Read, code=Ordinary}
-uses	5	{name="console", index=27, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=29, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="room", index=31, line=6, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=27, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="room", index=30, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -22,8 +21,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=29, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -18,4 +18,4 @@ function pairs(cells           , width     )                                    
                         
  
 
-console.log(pairs([true, true, true, true, true, true], 3));
+print_line(`${pairs([true, true, true, true, true, true], 3)}`);

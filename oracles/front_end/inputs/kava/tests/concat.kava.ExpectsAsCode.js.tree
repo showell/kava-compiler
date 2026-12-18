@@ -166,89 +166,93 @@ a	65	2	22	19
 a	61	at	22	7
 n	1	statements	Expression
 n	68	1	Call
-n	69	1	Member
-n	70	1	Name
-a	71	1	console
-a	71	2	Global	0
-a	71	3	23	1
-a	70	2	log
-a	70	3	23	8
+n	69	1	Name
+a	70	1	print_line
+a	70	2	Global	19
+a	70	3	23	1
 n	69	2	Single
-n	72	1	Call
+n	71	1	Template
+a	72	1	
+a	72	1	 
+a	72	1	 
+a	72	1	 
+a	72	1	
+n	72	2	Call
 n	73	1	Member
 n	74	1	Call
 n	75	1	Name
 a	76	1	joined
 a	76	2	Local	0	0
-a	76	3	23	13
+a	76	3	23	15
 n	75	2	Single
 n	77	1	Name
 a	78	1	xs
 a	78	2	Local	0	3
-a	78	3	23	20
+a	78	3	23	22
 n	75	2	Single
 n	79	1	ArrayLit
 n	80	1	Single
 n	81	1	Number
 a	82	1	4008000000000000
 a	82	2	Integer
-a	80	2	23	24
-a	75	3	23	19
+a	80	2	23	26
+a	75	3	23	21
 a	74	2	join
-a	74	3	23	28
+a	74	3	23	30
 n	73	2	Single
 n	83	1	Text
 a	84	1	,
-a	73	3	23	33
-n	69	2	Single
-n	85	1	Call
-n	86	1	Name
-a	87	1	counted
-a	87	2	Local	0	1
-a	87	3	23	40
-n	86	2	Single
-n	88	1	ArrayLit
-n	89	1	Single
-n	90	1	Text
-a	91	1	a
-n	89	1	Single
-n	92	1	Text
-a	93	1	b
-a	89	2	23	48
-a	86	3	23	47
-n	69	2	Single
+a	73	3	23	35
+n	72	2	Call
+n	85	1	Name
+a	86	1	counted
+a	86	2	Local	0	1
+a	86	3	23	44
+n	85	2	Single
+n	87	1	ArrayLit
+n	88	1	Single
+n	89	1	Text
+a	90	1	a
+n	88	1	Single
+n	91	1	Text
+a	92	1	b
+a	88	2	23	52
+a	85	3	23	51
+n	72	2	Call
+n	93	1	Member
 n	94	1	Call
-n	95	1	Member
-n	96	1	Call
-n	97	1	Name
-a	98	1	grown
-a	98	2	Local	0	2
-a	98	3	23	61
-n	97	2	Single
-n	99	1	Name
-a	100	1	ns
-a	100	2	Local	0	4
-a	100	3	23	67
-a	97	3	23	66
-a	96	2	join
-a	96	3	23	70
+n	95	1	Name
+a	96	1	grown
+a	96	2	Local	0	2
+a	96	3	23	67
 n	95	2	Single
-n	101	1	Text
-a	102	1	,
-a	95	3	23	75
-n	69	2	Single
-n	103	1	Member
-n	104	1	Name
-a	105	1	ns
-a	105	2	Local	0	4
-a	105	3	23	82
-a	104	2	length
-a	104	3	23	84
-a	69	3	23	12
+n	97	1	Name
+a	98	1	ns
+a	98	2	Local	0	4
+a	98	3	23	73
+a	95	3	23	72
+a	94	2	join
+a	94	3	23	76
+n	93	2	Single
+n	99	1	Text
+a	100	1	,
+a	93	3	23	81
+n	72	2	Member
+n	101	1	Name
+a	102	1	ns
+a	102	2	Local	0	4
+a	102	3	23	90
+a	101	2	length
+a	101	3	23	92
+a	72	3	23	13
+a	72	3	23	42
+a	72	3	23	65
+a	72	3	23	88
+a	69	3	23	11
 n	1	scoping	Scoped
-a	106	1	joined
-a	106	1	counted
-a	106	1	grown
-a	106	1	xs
-a	106	1	ns
+a	103	1	joined
+a	103	1	counted
+a	103	1	grown
+a	103	1	xs
+a	103	1	ns
 a	1	capture	Captures

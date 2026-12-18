@@ -18,13 +18,13 @@ function upto(n) {
 const words = ["one", "two", "three"];
 words.push("four");
 words[1] = "TWO";
-console.log(words.length, words[0], words[1], words[3].length);
+console.log(`${words.length} ${words[0]} ${words[1]} ${words[3].length}`);
 console.log(joined(words, ", "));
-console.log(words[0] === "one", words[1] === "two", words[2] < words[3]);
+console.log(`${words[0] === "one"} ${words[1] === "two"} ${words[2] < words[3]}`);
 let n = 0;
 for (const w of words) n = n + w.length;
-console.log(n);
+console.log(`${n}`);
 const many = upto(9);
-console.log(many.length, joined(many, "-"));
+console.log(`${many.length} ${joined(many, "-")}`);
 const odd = ["é", "日本", "😀", ""];
-for (const w of odd) console.log(w, w.length);
+for (const w of odd) console.log(`${w} ${w.length}`);

@@ -11,4 +11,4 @@ function g()      {
   b?.put(XS);
   return XS.length;
 }
-console.log(g());
+print_line(`${g()}`);

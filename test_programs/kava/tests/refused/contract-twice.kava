@@ -9,4 +9,4 @@ function byte(b: i32): i32 {
   return b;
 }
 
-console.log(byte(7));
+print_line(`${byte(7)}`);

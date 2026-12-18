@@ -14,7 +14,7 @@ checked_edits	4	{start=907, end=912, text=""}
 checked_edits	5	{start=1055, end=1061, text="{ const result ="}
 checked_edits	6	{start=1068, end=1068, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (nesting.kava, line 17)\"); return result; }"}
 body_wraps	0
-uses	17
+uses	16
 uses	0	{name="search", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="limit", index=3, line=17, column=17, role=Bound, code=Ordinary}
 uses	2	{name="found", index=11, line=18, column=7, role=Bound, code=Ordinary}
@@ -29,9 +29,8 @@ uses	10	{name="i_K", index=47, line=22, column=23, role=Read, code=Ordinary}
 uses	11	{name="found", index=49, line=24, column=7, role=Assigned, code=Ordinary}
 uses	12	{name="found", index=51, line=24, column=15, role=Read, code=Ordinary}
 uses	13	{name="found", index=58, line=29, column=10, role=Read, code=Ordinary}
-uses	14	{name="console", index=61, line=32, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=63, line=32, column=9, role=Field, code=Ordinary}
-uses	16	{name="search", index=65, line=32, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=61, line=32, column=1, role=Read, code=Ordinary}
+uses	15	{name="search", index=64, line=32, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -41,9 +40,8 @@ bodies	1
 bodies	0	{first=10, past=60}
 loop_bodies	1
 loop_bodies	0	{line=20, first=33, past=57}
-sites	2
+sites	1
 sites	0	{index=45, kind=GrownBy("found")}
-sites	1	{index=63, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

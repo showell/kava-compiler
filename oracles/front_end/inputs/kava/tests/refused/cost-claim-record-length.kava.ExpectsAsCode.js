@@ -11,4 +11,4 @@ function total(r                 )                            {
                          
  
 
-console.log(total({ length: 3 }));
+print_line(`${total({ length: 3 })}`);

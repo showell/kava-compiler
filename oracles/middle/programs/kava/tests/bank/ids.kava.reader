@@ -59,7 +59,7 @@ strip_edits	54	{start=3826, end=3831, text=""}
 strip_edits	55	{start=3865, end=3869, text=""}
 strip_edits	56	{start=3879, end=3885, text=""}
 strip_edits	57	{start=3893, end=3899, text=""}
-strip_edits	58	{start=4278, end=4283, text=""}
+strip_edits	58	{start=4275, end=4280, text=""}
 checked_edits	100
 checked_edits	0	{start=364, end=369, text=""}
 checked_edits	1	{start=382, end=382, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (ids.kava, line 7)\");"}
@@ -159,10 +159,10 @@ checked_edits	94	{start=3841, end=3841, text=" if (!($kava_is_i64(early))) $kava
 checked_edits	95	{start=3865, end=3877, text="((v) => (accounts = $kava_poison(\"kava: accounts is spent: it was handed over (ids.kava, line 100)\"), v))($kava_live(accounts))"}
 checked_edits	96	{start=3879, end=3885, text=""}
 checked_edits	97	{start=3893, end=3899, text=""}
-checked_edits	98	{start=4278, end=4283, text="$kava_lend("}
-checked_edits	99	{start=4291, end=4291, text=", \"kava: lent accounts failed: it was written (ids.kava, line 104)\")"}
+checked_edits	98	{start=4275, end=4280, text="$kava_lend("}
+checked_edits	99	{start=4288, end=4288, text=", \"kava: lent accounts failed: it was written (ids.kava, line 104)\")"}
 body_wraps	0
-uses	211
+uses	208
 uses	0	{name="TRANSFERS", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=8, column=7, role=Bound, code=Ordinary}
 uses	2	{name="SEED", index=15, line=9, column=7, role=Bound, code=Ordinary}
@@ -353,27 +353,24 @@ uses	186	{name="ledger", index=833, line=100, column=44, role=Read, code=Ordinar
 uses	187	{name="random", index=836, line=100, column=58, role=Read, code=Ordinary}
 uses	188	{name="CHECK_AT", index=838, line=100, column=66, role=Read, code=Ordinary}
 uses	189	{name="TRANSFERS", index=840, line=100, column=76, role=Read, code=Ordinary}
-uses	190	{name="console", index=843, line=102, column=3, role=Read, code=Ordinary}
-uses	191	{name="log", index=845, line=102, column=11, role=Field, code=Ordinary}
-uses	192	{name="early", index=847, line=102, column=15, role=Read, code=Ordinary}
-uses	193	{name="CHECKSUM_AT", index=849, line=102, column=25, role=Read, code=Ordinary}
-uses	194	{name="CHECK_AT", index=853, line=102, column=59, role=Read, code=Ordinary}
-uses	195	{name="early", index=857, line=102, column=86, role=Read, code=Ordinary}
-uses	196	{name="CHECK_AT", index=863, line=102, column=132, role=Read, code=Ordinary}
-uses	197	{name="early", index=867, line=102, column=159, role=Read, code=Ordinary}
-uses	198	{name="CHECKSUM_AT", index=871, line=102, column=178, role=Read, code=Ordinary}
-uses	199	{name="console", index=874, line=103, column=3, role=Read, code=Ordinary}
-uses	200	{name="log", index=876, line=103, column=11, role=Field, code=Ordinary}
-uses	201	{name="ledger", index=880, line=103, column=27, role=Read, code=Ordinary}
-uses	202	{name="audits", index=882, line=103, column=34, role=Field, code=Ordinary}
-uses	203	{name="ledger", index=886, line=103, column=61, role=Read, code=Ordinary}
-uses	204	{name="unbalanced", index=888, line=103, column=68, role=Field, code=Ordinary}
-uses	205	{name="console", index=891, line=104, column=3, role=Read, code=Ordinary}
-uses	206	{name="log", index=893, line=104, column=11, role=Field, code=Ordinary}
-uses	207	{name="TRANSFERS", index=897, line=104, column=25, role=Read, code=Ordinary}
-uses	208	{name="checksum", index=901, line=104, column=69, role=Read, code=Ordinary}
-uses	209	{name="accounts", index=904, line=104, column=83, role=Read, code=Ordinary}
-uses	210	{name="race", index=909, line=107, column=1, role=Read, code=Ordinary}
+uses	190	{name="print_line", index=843, line=102, column=3, role=Read, code=Ordinary}
+uses	191	{name="early", index=845, line=102, column=14, role=Read, code=Ordinary}
+uses	192	{name="CHECKSUM_AT", index=847, line=102, column=24, role=Read, code=Ordinary}
+uses	193	{name="CHECK_AT", index=851, line=102, column=58, role=Read, code=Ordinary}
+uses	194	{name="early", index=855, line=102, column=85, role=Read, code=Ordinary}
+uses	195	{name="CHECK_AT", index=861, line=102, column=131, role=Read, code=Ordinary}
+uses	196	{name="early", index=865, line=102, column=158, role=Read, code=Ordinary}
+uses	197	{name="CHECKSUM_AT", index=869, line=102, column=177, role=Read, code=Ordinary}
+uses	198	{name="print_line", index=872, line=103, column=3, role=Read, code=Ordinary}
+uses	199	{name="ledger", index=876, line=103, column=26, role=Read, code=Ordinary}
+uses	200	{name="audits", index=878, line=103, column=33, role=Field, code=Ordinary}
+uses	201	{name="ledger", index=882, line=103, column=60, role=Read, code=Ordinary}
+uses	202	{name="unbalanced", index=884, line=103, column=67, role=Field, code=Ordinary}
+uses	203	{name="print_line", index=887, line=104, column=3, role=Read, code=Ordinary}
+uses	204	{name="TRANSFERS", index=891, line=104, column=24, role=Read, code=Ordinary}
+uses	205	{name="checksum", index=895, line=104, column=68, role=Read, code=Ordinary}
+uses	206	{name="accounts", index=898, line=104, column=82, role=Read, code=Ordinary}
+uses	207	{name="race", index=903, line=107, column=1, role=Read, code=Ordinary}
 constants	17
 constants	0	1
 constants	1	8
@@ -407,14 +404,14 @@ bodies	2	{first=168, past=179}
 bodies	3	{first=193, past=216}
 bodies	4	{first=230, past=305}
 bodies	5	{first=340, past=696}
-bodies	6	{first=702, past=908}
+bodies	6	{first=702, past=902}
 loop_bodies	5
 loop_bodies	0	{line=40, first=207, past=213}
 loop_bodies	1	{line=46, first=244, past=302}
 loop_bodies	2	{line=68, first=462, past=535}
 loop_bodies	3	{line=57, first=353, past=693}
 loop_bodies	4	{line=92, first=726, past=760}
-sites	10
+sites	7
 sites	0	{index=207, kind=Grown("total")}
 sites	1	{index=361, kind=Called("next")}
 sites	2	{index=374, kind=Called("next")}
@@ -422,9 +419,6 @@ sites	3	{index=387, kind=Called("next")}
 sites	4	{index=654, kind=GrownBy("step")}
 sites	5	{index=729, kind=Called("push")}
 sites	6	{index=755, kind=GrownBy("i")}
-sites	7	{index=845, kind=Called("log")}
-sites	8	{index=876, kind=Called("log")}
-sites	9	{index=893, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -433,7 +427,7 @@ functions	0	{name="opening", first=168, past=179}
 functions	1	{name="audit", first=193, past=216}
 functions	2	{name="checksum", first=230, past=305}
 functions	3	{name="transfers", first=340, past=696}
-functions	4	{name="race", first=702, past=908}
+functions	4	{name="race", first=702, past=902}
 bodies_typed	7
 bodies_typed	0	{first=86, past=92, typed=false}
 bodies_typed	1	{first=99, past=118, typed=true}
@@ -441,7 +435,7 @@ bodies_typed	2	{first=168, past=179, typed=true}
 bodies_typed	3	{first=193, past=216, typed=true}
 bodies_typed	4	{first=230, past=305, typed=true}
 bodies_typed	5	{first=340, past=696, typed=true}
-bodies_typed	6	{first=702, past=908, typed=false}
+bodies_typed	6	{first=702, past=902, typed=false}
 edge_guards	4
 edge_guards	0	{name="opening", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=34}]}
 edge_guards	1	{name="audit", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && $kava_is_i64($kava_item_1.balance) && $kava_is_i64($kava_item_1.deposits) && $kava_is_i64($kava_item_1.withdrawals) && $kava_is_i64($kava_item_1.declined))))", what="type accounts: Account[]", line=38}]}
@@ -465,7 +459,7 @@ argument_holds	5	{index=822, hold=Lent}
 argument_holds	6	{index=830, hold=Owned}
 argument_holds	7	{index=833, hold=InOut}
 argument_holds	8	{index=836, hold=InOut}
-argument_holds	9	{index=904, hold=Lent}
+argument_holds	9	{index=898, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

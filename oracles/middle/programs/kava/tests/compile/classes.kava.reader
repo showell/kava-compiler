@@ -7,12 +7,11 @@ checked_edits	2
 checked_edits	0	{start=1520, end=1525, text=""}
 checked_edits	1	{start=1539, end=1545, text=""}
 body_wraps	0
-uses	5
+uses	4
 uses	0	{name="Box_K", index=1, line=27, column=7, role=Bound, code=Ordinary}
 uses	1	{name="level", index=17, line=29, column=23, role=FieldWritten, code=Ordinary}
 uses	2	{name="level", index=21, line=29, column=36, role=Field, code=Ordinary}
-uses	3	{name="console", index=27, line=32, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=29, line=32, column=9, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=27, line=32, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -20,8 +19,7 @@ loops	0
 bodies	1
 bodies	0	{first=15, past=25}
 loop_bodies	0
-sites	1
-sites	0	{index=29, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

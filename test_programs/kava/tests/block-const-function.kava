@@ -12,9 +12,9 @@ function small(): i32 ensures 0 <= result && result <= 10 {
 function outer(n: i32): i32 {
   if (n > 0) {
     const small = (): i32 => 99;
-    console.log(small());
+    print_line(`${small()}`);
   }
   return digit16(small());
 }
 
-console.log(outer(1));
+print_line(`${outer(1)}`);

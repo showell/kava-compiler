@@ -3,7 +3,7 @@ function first(q) {
   return q[$kava_take()](0);
 }
 const q = [[1], [2]];
-console.log(first(q).length, q.length);
+console.log(`${first(q).length} ${q.length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

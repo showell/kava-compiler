@@ -29,7 +29,7 @@ function main() {
   const empty = []; if (!((Array.isArray(empty) && empty.every(($kava_item_1) => typeof $kava_item_1 === "boolean")))) $kava_fail("kava: type empty: boolean[] failed (bytes-booleans.kava, line 29)");
   console.log(empty, empty.length, empty.join(","));
   const few = [true, false, true]; if (!((Array.isArray(few) && few.every(($kava_item_1) => typeof $kava_item_1 === "boolean")))) $kava_fail("kava: type few: boolean[] failed (bytes-booleans.kava, line 31)");
-  console.log(few, few.length, $kava_item(few, (0), "`[]`", "bytes-booleans.kava, line 32, column 35"), $kava_item(few, (1), "`[]`", "bytes-booleans.kava, line 32, column 43"), $kava_item(few, (2), "`[]`", "bytes-booleans.kava, line 32, column 51"));
+  console.log(few, few.length, $kava_item(few, (0), "`[]`", "bytes-booleans.kava, line 32, column 51"), $kava_item(few, (1), "`[]`", "bytes-booleans.kava, line 32, column 61"), $kava_item(few, (2), "`[]`", "bytes-booleans.kava, line 32, column 71"));
   $kava_slot(few, (1), "`[]`", "bytes-booleans.kava, line 33, column 6").item = true;
   $kava_slot(few, (3), "`[]`", "bytes-booleans.kava, line 34, column 6").item = false;
   $kava_slot(few, (few.length), "`[]`", "bytes-booleans.kava, line 35, column 6").item = true;
@@ -37,7 +37,7 @@ function main() {
   const sizes = [7, 8, 9, 16, 17, 64, 65]; if (!((Array.isArray(sizes) && sizes.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type sizes: i64[] failed (bytes-booleans.kava, line 37)");
   for (const n of sizes) {
     const g = grown(n); if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === "boolean")))) $kava_fail("kava: type g: boolean[] failed (bytes-booleans.kava, line 39)");
-    console.log(n, g.length, ones(g), pairs(g), g.push(true), g.length, $kava_item(g, (n), "`[]`", "bytes-booleans.kava, line 40, column 74"));
+    console.log(n, g.length, ones(g), pairs(g), g.push(true), g.length, $kava_item(g, (n), "`[]`", "bytes-booleans.kava, line 40, column 88"));
   }
   console.log(grown(40));
   console.log(grown(12).join(""));

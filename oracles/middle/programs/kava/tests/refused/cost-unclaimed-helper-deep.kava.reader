@@ -33,7 +33,7 @@ checked_edits	16	{start=442, end=448, text="{ const result ="}
 checked_edits	17	{start=459, end=459, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-unclaimed-helper-deep.kava, line 10)\"); return result; }"}
 checked_edits	18	{start=462, end=471, text="function $kava_size_main"}
 body_wraps	0
-uses	30
+uses	29
 uses	0	{name="k", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="t", index=13, line=3, column=7, role=Bound, code=Ordinary}
@@ -61,9 +61,8 @@ uses	23	{name="n", index=107, line=14, column=32, role=Read, code=Ordinary}
 uses	24	{name="Array", index=116, line=14, column=47, role=Read, code=Ordinary}
 uses	25	{name="from", index=118, line=14, column=53, role=Field, code=Ordinary}
 uses	26	{name="n", index=123, line=14, column=68, role=Read, code=Ordinary}
-uses	27	{name="console", index=134, line=16, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=136, line=16, column=9, role=Field, code=Ordinary}
-uses	29	{name="main", index=138, line=16, column=13, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=134, line=16, column=1, role=Read, code=Ordinary}
+uses	28	{name="main", index=137, line=16, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	0
@@ -79,10 +78,9 @@ bodies	4	{first=129, past=130}
 bodies	5	{first=98, past=133}
 loop_bodies	1
 loop_bodies	0	{line=4, first=26, past=29}
-sites	3
+sites	2
 sites	0	{index=102, kind=Called("from")}
 sites	1	{index=118, kind=Called("from")}
-sites	2	{index=136, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=75, line=10, column=42}, body=Framed({open=439, close=460}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=10, index=61}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=10, index=67}], result_said=true, bound_to=""}
 loop_claims	0

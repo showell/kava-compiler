@@ -1,5 +1,5 @@
 // Lengths count UTF-16 units: é and € are one, 😀 is two.
 const t: string = "aé€😀";
-console.log(t.length, "😀".length, (t + t).length, `${t}${"😀"}`.length);
-console.log(t.charCodeAt(0), t.charCodeAt(1), t.charCodeAt(2), t.charCodeAt(3), t.charCodeAt(4), t.charCodeAt(5));
-console.log(t.indexOf("😀"), t.indexOf("€"), t.includes("é€"), t.includes("x"));
+print_line(`${t.length} ${"😀".length} ${(t + t).length} ${`${t}${"😀"}`.length}`);
+print_line(`${t.charCodeAt(0)} ${t.charCodeAt(1)} ${t.charCodeAt(2)} ${t.charCodeAt(3)} ${t.charCodeAt(4)} ${t.charCodeAt(5)}`);
+print_line(`${t.indexOf("😀")} ${t.indexOf("€")} ${t.includes("é€")} ${t.includes("x")}`);

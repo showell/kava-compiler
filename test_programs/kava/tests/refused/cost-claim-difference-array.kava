@@ -9,4 +9,4 @@ function f(xs: i64[], k: i64[]): i64 cost linear(xs.length - k) requires k.lengt
 size f(n) {
   return [Array.from({ length: n }, (_, i) => i), []];
 }
-console.log(f([1, 2, 3], [1]));
+print_line(`${f([1, 2, 3], [1])}`);

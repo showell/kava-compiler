@@ -7,5 +7,5 @@ function split(a     , b     )         {
   return q + " " + r;
 }
 
-console.log(split(-7, 2));
-console.log(split(7, 0));
+print_line(split(-7, 2));
+print_line(split(7, 0));

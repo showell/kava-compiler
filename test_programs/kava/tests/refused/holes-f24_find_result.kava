@@ -4,4 +4,4 @@ function u() {
   const r = GRID.find((row) => true);
 }
 u();
-console.log(GRID.length);
+print_line(`${GRID.length}`);

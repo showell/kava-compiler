@@ -30,4 +30,4 @@ function label(word, count) {
     ;
 }
 
-console.log(score(3, 4), label("kava", 2));
+console.log(`${score(3, 4)} ${label("kava", 2)}`);

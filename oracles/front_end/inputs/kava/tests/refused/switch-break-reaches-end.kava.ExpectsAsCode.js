@@ -10,4 +10,4 @@ function sectorOf(job        )         {
   }
 }
 
-console.log(sectorOf("nurse"));
+print_line(`${sectorOf("nurse")}`);

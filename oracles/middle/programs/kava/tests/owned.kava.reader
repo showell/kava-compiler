@@ -5,24 +5,24 @@ strip_edits	0	{start=278, end=284, text=""}
 strip_edits	1	{start=322, end=327, text=""}
 strip_edits	2	{start=405, end=409, text=""}
 strip_edits	3	{start=464, end=468, text=""}
-strip_edits	4	{start=672, end=676, text=""}
-strip_edits	5	{start=704, end=710, text=""}
-strip_edits	6	{start=736, end=741, text=""}
-strip_edits	7	{start=781, end=785, text=""}
+strip_edits	4	{start=690, end=694, text=""}
+strip_edits	5	{start=722, end=728, text=""}
+strip_edits	6	{start=756, end=761, text=""}
+strip_edits	7	{start=807, end=811, text=""}
 checked_edits	11
 checked_edits	0	{start=278, end=284, text=""}
 checked_edits	1	{start=322, end=327, text=""}
 checked_edits	2	{start=332, end=332, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (owned.kava, line 9)\");"}
 checked_edits	3	{start=405, end=409, text=""}
 checked_edits	4	{start=464, end=468, text=""}
-checked_edits	5	{start=672, end=676, text=""}
-checked_edits	6	{start=676, end=681, text="let"}
-checked_edits	7	{start=704, end=710, text=""}
-checked_edits	8	{start=736, end=741, text="$kava_lend("}
-checked_edits	9	{start=746, end=746, text=", \"kava: lent items failed: it was written (owned.kava, line 32)\")"}
-checked_edits	10	{start=781, end=790, text="((v) => (items = $kava_poison(\"kava: items is spent: it was handed over (owned.kava, line 33)\"), v))($kava_live(items))"}
+checked_edits	5	{start=690, end=694, text=""}
+checked_edits	6	{start=694, end=699, text="let"}
+checked_edits	7	{start=722, end=728, text=""}
+checked_edits	8	{start=756, end=761, text="$kava_lend("}
+checked_edits	9	{start=766, end=766, text=", \"kava: lent items failed: it was written (owned.kava, line 32)\")"}
+checked_edits	10	{start=807, end=816, text="((v) => (items = $kava_poison(\"kava: items is spent: it was handed over (owned.kava, line 33)\"), v))($kava_live(items))"}
 body_wraps	0
-uses	60
+uses	55
 uses	0	{name="push3", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=5, column=22, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=7, line=6, column=3, role=Read, code=Ordinary}
@@ -49,40 +49,35 @@ uses	22	{name="i", index=78, line=21, column=26, role=Updated, code=Ordinary}
 uses	23	{name="s", index=81, line=21, column=31, role=Assigned, code=Ordinary}
 uses	24	{name="s", index=83, line=21, column=35, role=Read, code=Ordinary}
 uses	25	{name="s", index=87, line=22, column=3, role=Updated, code=Ordinary}
-uses	26	{name="console", index=91, line=23, column=3, role=Read, code=Ordinary}
-uses	27	{name="log", index=93, line=23, column=11, role=Field, code=Ordinary}
-uses	28	{name="s", index=95, line=23, column=15, role=Read, code=Ordinary}
-uses	29	{name="length", index=97, line=23, column=17, role=Field, code=Ordinary}
-uses	30	{name="s", index=99, line=23, column=25, role=Read, code=Ordinary}
-uses	31	{name="s", index=104, line=23, column=31, role=Read, code=Ordinary}
-uses	32	{name="indexOf", index=106, line=23, column=33, role=Field, code=Ordinary}
-uses	33	{name="s", index=113, line=23, column=57, role=Read, code=Ordinary}
-uses	34	{name="t", index=117, line=24, column=9, role=Bound, code=Ordinary}
-uses	35	{name="s", index=119, line=24, column=13, role=Read, code=Ordinary}
-uses	36	{name="s", index=121, line=25, column=3, role=Assigned, code=Ordinary}
-uses	37	{name="console", index=125, line=26, column=3, role=Read, code=Ordinary}
-uses	38	{name="log", index=127, line=26, column=11, role=Field, code=Ordinary}
-uses	39	{name="t", index=129, line=26, column=15, role=Read, code=Ordinary}
-uses	40	{name="length", index=131, line=26, column=17, role=Field, code=Ordinary}
-uses	41	{name="t", index=133, line=26, column=25, role=Read, code=Ordinary}
-uses	42	{name="s", index=135, line=26, column=28, role=Read, code=Ordinary}
-uses	43	{name="s", index=139, line=27, column=10, role=Read, code=Ordinary}
-uses	44	{name="items", index=144, line=30, column=11, role=Bound, code=Ordinary}
-uses	45	{name="push3", index=152, line=31, column=1, role=Read, code=Ordinary}
-uses	46	{name="items", index=155, line=31, column=13, role=Read, code=Ordinary}
-uses	47	{name="console", index=158, line=32, column=1, role=Read, code=Ordinary}
-uses	48	{name="log", index=160, line=32, column=9, role=Field, code=Ordinary}
-uses	49	{name="total", index=162, line=32, column=13, role=Read, code=Ordinary}
-uses	50	{name="items", index=165, line=32, column=24, role=Read, code=Ordinary}
-uses	51	{name="items", index=168, line=32, column=32, role=Read, code=Ordinary}
-uses	52	{name="length", index=170, line=32, column=38, role=Field, code=Ordinary}
-uses	53	{name="console", index=173, line=33, column=1, role=Read, code=Ordinary}
-uses	54	{name="log", index=175, line=33, column=9, role=Field, code=Ordinary}
-uses	55	{name="keep", index=177, line=33, column=13, role=Read, code=Ordinary}
-uses	56	{name="items", index=180, line=33, column=22, role=Handed, code=Ordinary}
-uses	57	{name="console", index=184, line=34, column=1, role=Read, code=Ordinary}
-uses	58	{name="log", index=186, line=34, column=9, role=Field, code=Ordinary}
-uses	59	{name="built", index=188, line=34, column=13, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=91, line=23, column=3, role=Read, code=Ordinary}
+uses	27	{name="s", index=94, line=23, column=17, role=Read, code=Ordinary}
+uses	28	{name="length", index=96, line=23, column=19, role=Field, code=Ordinary}
+uses	29	{name="s", index=98, line=23, column=29, role=Read, code=Ordinary}
+uses	30	{name="s", index=103, line=23, column=37, role=Read, code=Ordinary}
+uses	31	{name="indexOf", index=105, line=23, column=39, role=Field, code=Ordinary}
+uses	32	{name="s", index=112, line=23, column=65, role=Read, code=Ordinary}
+uses	33	{name="t", index=117, line=24, column=9, role=Bound, code=Ordinary}
+uses	34	{name="s", index=119, line=24, column=13, role=Read, code=Ordinary}
+uses	35	{name="s", index=121, line=25, column=3, role=Assigned, code=Ordinary}
+uses	36	{name="print_line", index=125, line=26, column=3, role=Read, code=Ordinary}
+uses	37	{name="t", index=128, line=26, column=17, role=Read, code=Ordinary}
+uses	38	{name="length", index=130, line=26, column=19, role=Field, code=Ordinary}
+uses	39	{name="t", index=132, line=26, column=29, role=Read, code=Ordinary}
+uses	40	{name="s", index=134, line=26, column=34, role=Read, code=Ordinary}
+uses	41	{name="s", index=139, line=27, column=10, role=Read, code=Ordinary}
+uses	42	{name="items", index=144, line=30, column=11, role=Bound, code=Ordinary}
+uses	43	{name="push3", index=152, line=31, column=1, role=Read, code=Ordinary}
+uses	44	{name="items", index=155, line=31, column=13, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=158, line=32, column=1, role=Read, code=Ordinary}
+uses	46	{name="total", index=161, line=32, column=15, role=Read, code=Ordinary}
+uses	47	{name="items", index=164, line=32, column=26, role=Read, code=Ordinary}
+uses	48	{name="items", index=167, line=32, column=36, role=Read, code=Ordinary}
+uses	49	{name="length", index=169, line=32, column=42, role=Field, code=Ordinary}
+uses	50	{name="print_line", index=173, line=33, column=1, role=Read, code=Ordinary}
+uses	51	{name="keep", index=176, line=33, column=15, role=Read, code=Ordinary}
+uses	52	{name="items", index=179, line=33, column=24, role=Handed, code=Ordinary}
+uses	53	{name="print_line", index=184, line=34, column=1, role=Read, code=Ordinary}
+uses	54	{name="built", index=187, line=34, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	30
 constants	1	117
@@ -99,17 +94,12 @@ bodies	3	{first=61, past=141}
 loop_bodies	2
 loop_bodies	0	{line=11, first=34, past=38}
 loop_bodies	1	{line=21, first=81, past=87}
-sites	10
+sites	5
 sites	0	{index=9, kind=Called("push")}
 sites	1	{index=34, kind=Grown("t")}
 sites	2	{index=83, kind=GrownBy("s")}
 sites	3	{index=87, kind=Grown("s")}
-sites	4	{index=93, kind=Called("log")}
-sites	5	{index=106, kind=Called("indexOf")}
-sites	6	{index=127, kind=Called("log")}
-sites	7	{index=160, kind=Called("log")}
-sites	8	{index=175, kind=Called("log")}
-sites	9	{index=186, kind=Called("log")}
+sites	4	{index=105, kind=Called("indexOf")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -133,8 +123,8 @@ parameter_holds	1	{site=15, holds=[{name="xs", hold=Lent}]}
 parameter_holds	2	{site=42, holds=[{name="list", hold=Owned}]}
 argument_holds	3
 argument_holds	0	{index=155, hold=InOut}
-argument_holds	1	{index=165, hold=Lent}
-argument_holds	2	{index=180, hold=Owned}
+argument_holds	1	{index=164, hold=Lent}
+argument_holds	2	{index=179, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0

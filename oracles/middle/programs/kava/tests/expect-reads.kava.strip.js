@@ -23,4 +23,7 @@ m.set("a", 1);
 
 
 
-console.log(x, total, n, kept(s), xs.length, m.size);
+print_untyped(x, total, n, kept(s), xs.length, m.size);
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

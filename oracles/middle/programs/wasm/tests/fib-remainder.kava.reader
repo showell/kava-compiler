@@ -3,7 +3,7 @@ file	"fib-remainder.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	30
+uses	26
 uses	0	{name="fib_remainder", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=24, role=Bound, code=Ordinary}
 uses	2	{name="m", index=5, line=3, column=27, role=Bound, code=Ordinary}
@@ -22,18 +22,14 @@ uses	14	{name="b", index=46, line=8, column=9, role=Read, code=Ordinary}
 uses	15	{name="b", index=48, line=9, column=5, role=Assigned, code=Ordinary}
 uses	16	{name="sum", index=50, line=9, column=9, role=Read, code=Ordinary}
 uses	17	{name="a", index=54, line=11, column=10, role=Read, code=Ordinary}
-uses	18	{name="console", index=57, line=13, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=59, line=13, column=9, role=Field, code=Ordinary}
-uses	20	{name="fib_remainder", index=61, line=13, column=13, role=Read, code=Ordinary}
-uses	21	{name="console", index=69, line=14, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=71, line=14, column=9, role=Field, code=Ordinary}
-uses	23	{name="fib_remainder", index=73, line=14, column=13, role=Read, code=Ordinary}
-uses	24	{name="console", index=81, line=15, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=83, line=15, column=9, role=Field, code=Ordinary}
-uses	26	{name="fib_remainder", index=85, line=15, column=13, role=Read, code=Ordinary}
-uses	27	{name="console", index=93, line=16, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=95, line=16, column=9, role=Field, code=Ordinary}
-uses	29	{name="fib_remainder", index=97, line=16, column=13, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=57, line=13, column=1, role=Read, code=Ordinary}
+uses	19	{name="fib_remainder", index=60, line=13, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=69, line=14, column=1, role=Read, code=Ordinary}
+uses	21	{name="fib_remainder", index=72, line=14, column=15, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=81, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="fib_remainder", index=84, line=15, column=15, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=93, line=16, column=1, role=Read, code=Ordinary}
+uses	25	{name="fib_remainder", index=96, line=16, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	34
 ghost_names	0
@@ -44,11 +40,7 @@ bodies	1
 bodies	0	{first=8, past=56}
 loop_bodies	1
 loop_bodies	0	{line=6, first=32, past=53}
-sites	4
-sites	0	{index=59, kind=Called("log")}
-sites	1	{index=71, kind=Called("log")}
-sites	2	{index=83, kind=Called("log")}
-sites	3	{index=95, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

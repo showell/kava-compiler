@@ -9,6 +9,6 @@ function twice(x) {
   return plusK(plusK(x));
 }
 const f = plusK;
-console.log(plusK(1), twice(1), f(2));
-console.log([1, 2, 3].map(plusK));
-console.log(typeof plusK, plusK, [plusK]);
+console.log(`${plusK(1)} ${twice(1)} ${f(2)}`);
+console.log(`${[1, 2, 3].map(plusK)}`);
+console.log(`${typeof plusK} ${plusK} ${[plusK]}`);

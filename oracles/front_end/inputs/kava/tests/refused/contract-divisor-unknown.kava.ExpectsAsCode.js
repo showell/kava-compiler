@@ -5,4 +5,4 @@ function small(q     )                        {
 function share(a     , b     )                                  {
   return small(divTrunc(a, b));
 }
-console.log(share(50, 2));
+print_line(`${share(50, 2)}`);

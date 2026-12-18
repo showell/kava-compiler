@@ -8,5 +8,5 @@ function longQuotient(a, b) {
 }
 
 const least = -2147483648;
-console.log(longQuotient(9007199254740991, 2));
-console.log(quotient(least, -1));
+console.log(`${longQuotient(9007199254740991, 2)}`);
+console.log(`${quotient(least, -1)}`);

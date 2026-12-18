@@ -14,21 +14,21 @@ const pick = (i) => ["abc", { charCodeAt: (a, b, c) => `own ${a} ${b} ${c}` }, u
 for (let i = 0; i < 4; i++) {
   const v = pick(i);
   if (typeof v === "string") {
-    console.log(v.charCodeAt(), v.charCodeAt(noted("one", 1)), v.charCodeAt(noted("a", 2), noted("b", 0)));
-    console.log(v.charCodeAt(noted("x", 0), noted("y", 1), noted("z", 2)), v.charCodeAt(v.charCodeAt(0) - 97));
-    console.log(v.padStart(noted("w", 6), noted("f", "-")), v.substring(noted("s", 1), v.length), v.replace("b", "B", noted("extra", 9)));
+    print_line(`${v.charCodeAt()} ${v.charCodeAt(noted("one", 1))} ${v.charCodeAt(noted("a", 2), noted("b", 0))}`);
+    print_line(`${v.charCodeAt(noted("x", 0), noted("y", 1), noted("z", 2))} ${v.charCodeAt(v.charCodeAt(0) - 97)}`);
+    print_line(`${v.padStart(noted("w", 6), noted("f", "-"))} ${v.substring(noted("s", 1), v.length)} ${v.replace("b", "B", noted("extra", 9))}`);
   } else if (i === 1) {
-    console.log(v.charCodeAt(), v.charCodeAt(noted("one", 1)), v.charCodeAt(noted("a", 2), noted("b", 3)));
-    console.log(v.charCodeAt(noted("x", 4), noted("y", 5), noted("z", 6)), v.charCodeAt(v.charCodeAt(7)));
+    print_line(`${v.charCodeAt()} ${v.charCodeAt(noted("one", 1))} ${v.charCodeAt(noted("a", 2), noted("b", 3))}`);
+    print_line(`${v.charCodeAt(noted("x", 4), noted("y", 5), noted("z", 6))} ${v.charCodeAt(v.charCodeAt(7))}`);
   } else {
     try {
-      console.log(v.charCodeAt(noted("before the throw", 0)));
+      print_line(`${v.charCodeAt(noted("before the throw", 0))}`);
     } catch (e) {
-      console.log(e.name, e.message);
+      print_line(`${e.name} ${e.message}`);
     }
   }
 }
-console.log(seen.join(" "));
+print_line(`${seen.join(" ")}`);
 
 class Words {
   constructor(text) {
@@ -45,7 +45,7 @@ class Words {
   }
 }
 const both = [new Words("w"), "a b c"];
-for (const w of both) console.log(w.startsWith(noted("from", "a")), w.replace(" ", "_"), w.replace(" ", "_", 3), w.trim());
+for (const w of both) print_line(`${w.startsWith(noted("from", "a"))} ${w.replace(" ", "_")} ${w.replace(" ", "_", 3)} ${w.trim()}`);
 
 // A string reached as a value in a loop, as the text race reads its bytes.
 const lines = ["line one", "two", 7];
@@ -54,4 +54,4 @@ for (const line of lines) {
   if (typeof line !== "string") continue;
   for (let i = 0; i < line.length; i++) sum += line.charCodeAt(i);
 }
-console.log(sum);
+print_line(`${sum}`);

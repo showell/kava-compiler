@@ -103,18 +103,18 @@ function grid(st) {
   return sum_of({ a: cells });
 }
 
-console.log(sum_of({ a: [1, 2, 3, 4] }), sum_of({ a: [] }), sum_of({ a: [2147483647, 1] }));
-console.log(sum_of({ a: [1, 2.5, 3.5] }), sum_of({ a: ["a", "b"] }));
-console.log(past_end({ a: [1, 2, 3] }), past_end({ a: [1, 2, 3, 4, 5, 6, 7] }));
-console.log(stores({ a: [1, 2, 3, 4] }, 7));
-console.log(stores({ a: [1, 2, 3, 4] }, 2147483648));
-console.log(stores({ a: [1, 2, 3, 4] }, "s"));
+print_line(`${sum_of({ a: [1, 2, 3, 4] })} ${sum_of({ a: [] })} ${sum_of({ a: [2147483647, 1] })}`);
+print_line(`${sum_of({ a: [1, 2.5, 3.5] })} ${sum_of({ a: ["a", "b"] })}`);
+print_line(`${past_end({ a: [1, 2, 3] })} ${past_end({ a: [1, 2, 3, 4, 5, 6, 7] })}`);
+print_line(`${stores({ a: [1, 2, 3, 4] }, 7)}`);
+print_line(`${stores({ a: [1, 2, 3, 4] }, 2147483648)}`);
+print_line(`${stores({ a: [1, 2, 3, 4] }, "s")}`);
 const halves = stores({ a: [1, 2, 3, 4] }, 0.5);
-console.log(halves[0], halves[1], halves[2] * 2, halves[3]);
+print_line(`${halves[0]} ${halves[1]} ${halves[2] * 2} ${halves[3]}`);
 const zeros = stores({ a: [1, 2, 3, 4] }, -0);
-console.log(zeros[0], zeros[1], zeros[2] === 0, zeros[3]);
-console.log(called({ a: [1, 2, 3] }));
+print_line(`${zeros[0]} ${zeros[1]} ${zeros[2] === 0} ${zeros[3]}`);
+print_line(`${called({ a: [1, 2, 3] })}`);
 const shared = [1, 2, 3, 4];
-console.log(aliased({ a: shared, b: shared }), aliased({ a: [1, 2, 3], b: [5, 6, 7] }));
-console.log(swapped({ a: [1, 2, 3], b: [4, 5, 6], c: ["x", "y", "z"] }));
-console.log(grid({ rows: 3, cells: [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2] }));
+print_line(`${aliased({ a: shared, b: shared })} ${aliased({ a: [1, 2, 3], b: [5, 6, 7] })}`);
+print_line(`${swapped({ a: [1, 2, 3], b: [4, 5, 6], c: ["x", "y", "z"] })}`);
+print_line(`${grid({ rows: 3, cells: [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2] })}`);

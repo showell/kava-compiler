@@ -1,18 +1,18 @@
 // Array literals of numbers: their length, items read and written by
 // index, a write at the length that appends, and the empty array.
 const a = [3, 1, 4, 1, 5]; if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type a: number[] failed (array-literal.kava, line 3)");
-console.log(a.length, $kava_item(a, (0), "`[]`", "array-literal.kava, line 4, column 24"), $kava_item(a, (4), "`[]`", "array-literal.kava, line 4, column 30"));
+console.log(a.length, $kava_item(a, (0), "`[]`", "array-literal.kava, line 4, column 28"), $kava_item(a, (4), "`[]`", "array-literal.kava, line 4, column 36"));
 $kava_slot(a, (2), "`[]`", "array-literal.kava, line 5, column 2").item = 9;
 $kava_slot(a, (5), "`[]`", "array-literal.kava, line 6, column 2").item = 2.5;
-console.log(a.length, $kava_item(a, (2), "`[]`", "array-literal.kava, line 7, column 24"), $kava_item(a, (5), "`[]`", "array-literal.kava, line 7, column 30"));
+console.log(a.length, $kava_item(a, (2), "`[]`", "array-literal.kava, line 7, column 28"), $kava_item(a, (5), "`[]`", "array-literal.kava, line 7, column 36"));
 const e = []; if (!((Array.isArray(e) && e.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type e: number[] failed (array-literal.kava, line 8)");
 console.log(e.length);
 $kava_slot(e, (0), "`[]`", "array-literal.kava, line 10, column 2").item = -0;
-console.log(e.length, $kava_item(e, (0), "`[]`", "array-literal.kava, line 11, column 24"), $kava_item(e, (-0), "`[]`", "array-literal.kava, line 11, column 30"));
+console.log(e.length, $kava_item(e, (0), "`[]`", "array-literal.kava, line 11, column 28"), $kava_item(e, (-0), "`[]`", "array-literal.kava, line 11, column 36"));
 const b = [0.1 + 0.2, 1 / 0, -1 / 0, 0 / 0, 1e21]; if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type b: number[] failed (array-literal.kava, line 12)");
-console.log($kava_item(b, (0), "`[]`", "array-literal.kava, line 13, column 14"), $kava_item(b, (1), "`[]`", "array-literal.kava, line 13, column 20"), $kava_item(b, (2), "`[]`", "array-literal.kava, line 13, column 26"), $kava_item(b, (3), "`[]`", "array-literal.kava, line 13, column 32"), $kava_item(b, (4), "`[]`", "array-literal.kava, line 13, column 38"));
+console.log($kava_item(b, (0), "`[]`", "array-literal.kava, line 13, column 16"), $kava_item(b, (1), "`[]`", "array-literal.kava, line 13, column 24"), $kava_item(b, (2), "`[]`", "array-literal.kava, line 13, column 32"), $kava_item(b, (3), "`[]`", "array-literal.kava, line 13, column 40"), $kava_item(b, (4), "`[]`", "array-literal.kava, line 13, column 48"));
 let i = 1; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (array-literal.kava, line 14)");
-console.log($kava_item(a, ($kava_i64(i + 1, "`+`", "array-literal.kava, line 15, column 17")), "`[]`", "array-literal.kava, line 15, column 14"), $kava_item(a, ($kava_i64(a.length - 1, "`-`", "array-literal.kava, line 15, column 34")), "`[]`", "array-literal.kava, line 15, column 24"));
+console.log($kava_item(a, ($kava_i64(i + 1, "`+`", "array-literal.kava, line 15, column 19")), "`[]`", "array-literal.kava, line 15, column 16"), $kava_item(a, ($kava_i64(a.length - 1, "`-`", "array-literal.kava, line 15, column 38")), "`[]`", "array-literal.kava, line 15, column 28"));
 console.log(a === a ? "same" : "other", a !== b ? "other" : "same", a === b ? "same" : "other");
 if (e) console.log("an array is truthy");
 function $kava_fail(message) {

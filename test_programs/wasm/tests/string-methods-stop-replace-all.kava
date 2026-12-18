@@ -1,5 +1,5 @@
 // replaceAll of the empty string stops, as the VM stops (JavaScript puts
 // the replacement between every UTF-16 unit, a pair's halves too).
 const sought: string = "";
-console.log("abc".replaceAll("b", "-"));
-console.log("abc".replaceAll(sought, "-"));
+print_line("abc".replaceAll("b", "-"));
+print_line("abc".replaceAll(sought, "-"));

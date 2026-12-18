@@ -12,16 +12,15 @@ checked_edits	3	{start=220, end=220, text=" if (!((m instanceof Map && Array.fro
 checked_edits	4	{start=230, end=240, text=""}
 checked_edits	5	{start=253, end=253, text=" if (!((Array.isArray(row) && row.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type row: number[] failed (type-map-take-wrong-key.kava, line 3)\");"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=14, line=2, column=42, role=Read, code=Ordinary}
 uses	2	{name="row", index=19, line=3, column=7, role=Bound, code=Ordinary}
 uses	3	{name="m", index=25, line=3, column=23, role=Read, code=Ordinary}
 uses	4	{name="take", index=27, line=3, column=25, role=Field, code=Ordinary}
-uses	5	{name="console", index=32, line=4, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=34, line=4, column=9, role=Field, code=Ordinary}
-uses	7	{name="row", index=36, line=4, column=13, role=Read, code=Ordinary}
-uses	8	{name="length", index=38, line=4, column=17, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=32, line=4, column=1, role=Read, code=Ordinary}
+uses	6	{name="row", index=35, line=4, column=15, role=Read, code=Ordinary}
+uses	7	{name="length", index=37, line=4, column=19, role=Field, code=Ordinary}
 constants	1
 constants	0	19
 ghost_names	0
@@ -29,9 +28,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=27, kind=Called("take")}
-sites	1	{index=34, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

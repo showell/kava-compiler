@@ -3,5 +3,5 @@
 function powI32(b, e) {
 	return b ** e;
 }
-console.log(powI32(-2, 31));
-console.log(powI32(-2, 33));
+console.log(`${powI32(-2, 31)}`);
+console.log(`${powI32(-2, 33)}`);

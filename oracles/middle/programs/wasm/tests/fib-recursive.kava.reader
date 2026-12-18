@@ -3,7 +3,7 @@ file	"fib-recursive.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	20
+uses	16
 uses	0	{name="fib", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=14, role=Bound, code=Ordinary}
 uses	2	{name="n", index=8, line=3, column=7, role=Read, code=Ordinary}
@@ -12,18 +12,14 @@ uses	4	{name="fib", index=16, line=4, column=10, role=Read, code=Ordinary}
 uses	5	{name="n", index=18, line=4, column=14, role=Read, code=Ordinary}
 uses	6	{name="fib", index=23, line=4, column=23, role=Read, code=Ordinary}
 uses	7	{name="n", index=25, line=4, column=27, role=Read, code=Ordinary}
-uses	8	{name="console", index=31, line=6, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=33, line=6, column=9, role=Field, code=Ordinary}
-uses	10	{name="fib", index=35, line=6, column=13, role=Read, code=Ordinary}
-uses	11	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
-uses	13	{name="fib", index=45, line=7, column=13, role=Read, code=Ordinary}
-uses	14	{name="console", index=51, line=8, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=53, line=8, column=9, role=Field, code=Ordinary}
-uses	16	{name="fib", index=55, line=8, column=13, role=Read, code=Ordinary}
-uses	17	{name="console", index=61, line=9, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=63, line=9, column=9, role=Field, code=Ordinary}
-uses	19	{name="fib", index=65, line=9, column=13, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=31, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="fib", index=34, line=6, column=15, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="fib", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=51, line=8, column=1, role=Read, code=Ordinary}
+uses	13	{name="fib", index=54, line=8, column=15, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=61, line=9, column=1, role=Read, code=Ordinary}
+uses	15	{name="fib", index=64, line=9, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -31,11 +27,7 @@ loops	0
 bodies	1
 bodies	0	{first=6, past=30}
 loop_bodies	0
-sites	4
-sites	0	{index=33, kind=Called("log")}
-sites	1	{index=43, kind=Called("log")}
-sites	2	{index=53, kind=Called("log")}
-sites	3	{index=63, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

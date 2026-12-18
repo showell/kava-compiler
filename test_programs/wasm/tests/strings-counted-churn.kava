@@ -20,6 +20,6 @@ function main(): void {
     const t = `${i}-${i + 1}-${i + 2}`;
     total = total + t.length + label(i).length;
   }
-  console.log(total, m.size, r.name);
+  print_line(`${total} ${m.size} ${r.name}`);
 }
 main();

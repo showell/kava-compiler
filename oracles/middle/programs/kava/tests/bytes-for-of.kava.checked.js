@@ -13,7 +13,7 @@ function main() {
   for (const f of a) {
     if (f) (count = $kava_i64(count + 1, "`++`", "bytes-for-of.kava, line 14, column 17"), count - 1);
   }
-  console.log(a.length, count, $kava_item(a, (0), "`[]`", "bytes-for-of.kava, line 16, column 33"), $kava_item(a, (1), "`[]`", "bytes-for-of.kava, line 16, column 39"), a);
+  console.log(a.length, count, $kava_item(a, (0), "`[]`", "bytes-for-of.kava, line 16, column 39"), $kava_item(a, (1), "`[]`", "bytes-for-of.kava, line 16, column 47"), a);
 }
 main();
 function $kava_fail(message) {

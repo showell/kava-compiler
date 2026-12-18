@@ -45,4 +45,4 @@ function counted(path: Path): Count {
 const steps: Step[] = [{ dx: 1, dy: 0 }, { dx: 0, dy: 2 }, { dx: -3, dy: 1 }];
 const path: Path = walk({ x: 0, y: 0 }, steps);
 const whole: Segment = span(path);
-console.log(path.length, whole.from.x, whole.from.y, whole.to.x, whole.to.y, counted(path));
+print_line(`${path.length} ${whole.from.x} ${whole.from.y} ${whole.to.x} ${whole.to.y} ${counted(path)}`);

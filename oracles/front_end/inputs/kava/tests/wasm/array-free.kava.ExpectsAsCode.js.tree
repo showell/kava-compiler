@@ -2372,172 +2372,180 @@ a	757	at	112	1
 a	756	2	Local	0	10
 n	1	statements	Expression
 n	924	1	Call
-n	925	1	Member
-n	926	1	Name
-a	927	1	console
-a	927	2	Global	0
-a	927	3	128	1
-a	926	2	log
-a	926	3	128	8
+n	925	1	Name
+a	926	1	print_line
+a	926	2	Global	19
+a	926	3	128	1
 n	925	2	Single
-n	928	1	Call
+n	927	1	Template
+a	928	1	
+a	928	1	
+n	928	2	Call
 n	929	1	Name
 a	930	1	interleaved
 a	930	2	Local	0	1
-a	930	3	128	13
+a	930	3	128	15
 n	929	2	Single
 n	931	1	Number
 a	932	1	408f400000000000
 a	932	2	Integer
-a	929	3	128	24
-a	925	3	128	12
+a	929	3	128	26
+a	928	3	128	13
+a	925	3	128	11
 n	1	statements	Expression
 n	933	1	Call
-n	934	1	Member
-n	935	1	Name
-a	936	1	console
-a	936	2	Global	0
-a	936	3	129	1
-a	935	2	log
-a	935	3	129	8
+n	934	1	Name
+a	935	1	print_line
+a	935	2	Global	19
+a	935	3	129	1
 n	934	2	Single
-n	937	1	Call
+n	936	1	Template
+a	937	1	
+a	937	1	
+n	937	2	Call
 n	938	1	Name
 a	939	1	aliased
 a	939	2	Local	0	2
-a	939	3	129	13
+a	939	3	129	15
 n	938	2	Single
 n	940	1	Number
 a	941	1	4085e00000000000
 a	941	2	Integer
-a	938	3	129	20
-a	934	3	129	12
+a	938	3	129	22
+a	937	3	129	13
+a	934	3	129	11
 n	1	statements	Expression
 n	942	1	Call
-n	943	1	Member
-n	944	1	Name
-a	945	1	console
-a	945	2	Global	0
-a	945	3	130	1
-a	944	2	log
-a	944	3	130	8
+n	943	1	Name
+a	944	1	print_line
+a	944	2	Global	19
+a	944	3	130	1
 n	943	2	Single
-n	946	1	Call
+n	945	1	Template
+a	946	1	
+a	946	1	
+n	946	2	Call
 n	947	1	Name
 a	948	1	held
 a	948	2	Local	0	3
-a	948	3	130	13
+a	948	3	130	15
 n	947	2	Single
 n	949	1	Number
 a	950	1	407f400000000000
 a	950	2	Integer
-a	947	3	130	17
-a	943	3	130	12
+a	947	3	130	19
+a	946	3	130	13
+a	943	3	130	11
 n	1	statements	Expression
 n	951	1	Call
-n	952	1	Member
-n	953	1	Name
-a	954	1	console
-a	954	2	Global	0
-a	954	3	131	1
-a	953	2	log
-a	953	3	131	8
+n	952	1	Name
+a	953	1	print_line
+a	953	2	Global	19
+a	953	3	131	1
 n	952	2	Single
-n	955	1	Call
+n	954	1	Template
+a	955	1	
+a	955	1	
+n	955	2	Call
 n	956	1	Name
 a	957	1	passed
 a	957	2	Local	0	5
-a	957	3	131	13
+a	957	3	131	15
 n	956	2	Single
 n	958	1	Number
 a	959	1	4072c00000000000
 a	959	2	Integer
-a	956	3	131	19
-a	952	3	131	12
+a	956	3	131	21
+a	955	3	131	13
+a	952	3	131	11
 n	1	statements	Expression
 n	960	1	Call
-n	961	1	Member
-n	962	1	Name
-a	963	1	console
-a	963	2	Global	0
-a	963	3	132	1
-a	962	2	log
-a	962	3	132	8
+n	961	1	Name
+a	962	1	print_line
+a	962	2	Global	19
+a	962	3	132	1
 n	961	2	Single
-n	964	1	Call
+n	963	1	Template
+a	964	1	
+a	964	1	
+n	964	2	Call
 n	965	1	Name
 a	966	1	flags
 a	966	2	Local	0	6
-a	966	3	132	13
+a	966	3	132	15
 n	965	2	Single
 n	967	1	Number
 a	968	1	409f400000000000
 a	968	2	Integer
-a	965	3	132	18
-a	961	3	132	12
+a	965	3	132	20
+a	964	3	132	13
+a	961	3	132	11
 n	1	statements	Expression
 n	969	1	Call
-n	970	1	Member
-n	971	1	Name
-a	972	1	console
-a	972	2	Global	0
-a	972	3	133	1
-a	971	2	log
-a	971	3	133	8
+n	970	1	Name
+a	971	1	print_line
+a	971	2	Global	19
+a	971	3	133	1
 n	970	2	Single
-n	973	1	Call
+n	972	1	Template
+a	973	1	
+a	973	1	
+n	973	2	Call
 n	974	1	Name
 a	975	1	small
 a	975	2	Local	0	7
-a	975	3	133	13
+a	975	3	133	15
 n	974	2	Single
 n	976	1	Number
 a	977	1	4069000000000000
 a	977	2	Integer
-a	974	3	133	18
-a	970	3	133	12
+a	974	3	133	20
+a	973	3	133	13
+a	970	3	133	11
 n	1	statements	Expression
 n	978	1	Call
-n	979	1	Member
-n	980	1	Name
-a	981	1	console
-a	981	2	Global	0
-a	981	3	134	1
-a	980	2	log
-a	980	3	134	8
+n	979	1	Name
+a	980	1	print_line
+a	980	2	Global	19
+a	980	3	134	1
 n	979	2	Single
-n	982	1	Call
+n	981	1	Template
+a	982	1	
+a	982	1	
+n	982	2	Call
 n	983	1	Name
 a	984	1	objects
 a	984	2	Local	0	9
-a	984	3	134	13
+a	984	3	134	15
 n	983	2	Single
 n	985	1	Number
 a	986	1	4059000000000000
 a	986	2	Integer
-a	983	3	134	20
-a	979	3	134	12
+a	983	3	134	22
+a	982	3	134	13
+a	979	3	134	11
 n	1	statements	Expression
 n	987	1	Call
-n	988	1	Member
-n	989	1	Name
-a	990	1	console
-a	990	2	Global	0
-a	990	3	135	1
-a	989	2	log
-a	989	3	135	8
+n	988	1	Name
+a	989	1	print_line
+a	989	2	Global	19
+a	989	3	135	1
 n	988	2	Single
-n	991	1	Call
+n	990	1	Template
+a	991	1	
+a	991	1	
+n	991	2	Call
 n	992	1	Name
 a	993	1	passes
 a	993	2	Local	0	10
-a	993	3	135	13
+a	993	3	135	15
 n	992	2	Single
 n	994	1	Number
 a	995	1	407f400000000000
 a	995	2	Integer
-a	992	3	135	19
-a	988	3	135	12
+a	992	3	135	21
+a	991	3	135	13
+a	988	3	135	11
 n	1	scoping	Scoped
 a	996	1	weighed
 a	996	1	interleaved

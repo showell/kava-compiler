@@ -4,4 +4,4 @@ class Account {
     return n;
   }
 }
-console.log(new Account().take(1));
+print_line(`${new Account().take(1)}`);

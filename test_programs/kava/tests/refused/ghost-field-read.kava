@@ -1,4 +1,4 @@
-// refused: ordinary code may not read the ghost field `total` (line 10, column 20)
+// refused: ordinary code may not read the ghost field `total` (line 10, column 22)
 class Ledger {
   ghost total = 0;
   constructor() { this.balance = 0; }
@@ -7,4 +7,4 @@ class Ledger {
 const ledger = new Ledger();
 ledger.post(3);
 // Ordinary code reading a ghost field: stripped, it would print undefined.
-console.log(ledger.total);
+print_line(`${ledger.total}`);

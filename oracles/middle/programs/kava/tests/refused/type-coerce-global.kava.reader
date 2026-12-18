@@ -9,15 +9,14 @@ checked_edits	1	{start=169, end=178, text=""}
 checked_edits	2	{start=206, end=212, text="{ const result ="}
 checked_edits	3	{start=218, end=218, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (type-coerce-global.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="z", index=13, line=3, column=9, role=Bound, code=Ordinary}
 uses	3	{name="isNaN", index=15, line=3, column=13, role=Read, code=Ordinary}
 uses	4	{name="xs", index=17, line=3, column=19, role=Read, code=Ordinary}
-uses	5	{name="console", index=24, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=26, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="f", index=28, line=6, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=24, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="f", index=27, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	13
 ghost_names	0
@@ -26,8 +25,7 @@ loops	0
 bodies	1
 bodies	0	{first=12, past=23}
 loop_bodies	0
-sites	1
-sites	0	{index=26, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

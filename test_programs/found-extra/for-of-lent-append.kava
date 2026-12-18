@@ -7,4 +7,4 @@ function joined(lent rows) {
   return out;
 }
 own const rows = [[1], [2, 3]];
-console.log(joined(lent rows));
+print_line(`${joined(lent rows)}`);

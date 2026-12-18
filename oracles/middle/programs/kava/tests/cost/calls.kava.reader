@@ -67,7 +67,7 @@ checked_edits	38	{start=1229, end=1235, text="{ const result ="}
 checked_edits	39	{start=1242, end=1242, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (calls.kava, line 45)\"); return result; }"}
 checked_edits	40	{start=1246, end=1259, text="function $kava_size_weighted"}
 body_wraps	0
-uses	83
+uses	82
 uses	0	{name="isVowel", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=7, column=18, role=Bound, code=Ordinary}
 uses	2	{name="includes", index=13, line=8, column=18, role=Field, code=Ordinary}
@@ -145,12 +145,11 @@ uses	73	{name="n", index=314, line=52, column=32, role=Read, code=Ordinary}
 uses	74	{name="_", index=318, line=52, column=38, role=Bound, code=Ordinary}
 uses	75	{name="i", index=320, line=52, column=41, role=Bound, code=Ordinary}
 uses	76	{name="i", index=323, line=52, column=47, role=Read, code=Ordinary}
-uses	77	{name="console", index=330, line=55, column=1, role=Read, code=Ordinary}
-uses	78	{name="log", index=332, line=55, column=9, role=Field, code=Ordinary}
-uses	79	{name="vowels", index=334, line=55, column=13, role=Read, code=Ordinary}
-uses	80	{name="firstThree", index=339, line=55, column=35, role=Read, code=Ordinary}
-uses	81	{name="sum", index=352, line=55, column=61, role=Read, code=Ordinary}
-uses	82	{name="weighted", index=361, line=55, column=74, role=Read, code=Ordinary}
+uses	77	{name="print_line", index=330, line=55, column=1, role=Read, code=Ordinary}
+uses	78	{name="vowels", index=333, line=55, column=15, role=Read, code=Ordinary}
+uses	79	{name="firstThree", index=338, line=55, column=39, role=Read, code=Ordinary}
+uses	80	{name="sum", index=351, line=55, column=67, role=Read, code=Ordinary}
+uses	81	{name="weighted", index=360, line=55, column=82, role=Read, code=Ordinary}
 constants	3
 constants	0	46
 constants	1	212
@@ -182,7 +181,7 @@ loop_bodies	1	{line=21, first=91, past=100}
 loop_bodies	2	{line=27, first=143, past=150}
 loop_bodies	3	{line=37, first=216, past=220}
 loop_bodies	4	{line=47, first=286, past=295}
-sites	9
+sites	8
 sites	0	{index=13, kind=Called("includes")}
 sites	1	{index=91, kind=Grown("s")}
 sites	2	{index=143, kind=Grown("t")}
@@ -191,7 +190,6 @@ sites	4	{index=216, kind=Grown("s")}
 sites	5	{index=234, kind=Called("from")}
 sites	6	{index=286, kind=Grown("count")}
 sites	7	{index=309, kind=Called("from")}
-sites	8	{index=332, kind=Called("log")}
 cost_claims	4
 cost_claims	0	{name="vowels", claim={over=Over({class=Linear, size={text="s.length", terms=[Plain({root="s", measure=Length})]}}), token=28, line=11, column=33}, body=Framed({open=511, close=606}), kind=Function, parameters=[{name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, line=11, index=22}], result_said=true, bound_to=""}
 cost_claims	1	{name="firstThree", claim={over=Constant, token=117, line=25, column=37}, body=Framed({open=758, close=836}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=25, index=109}], result_said=true, bound_to=""}

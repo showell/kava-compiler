@@ -6,16 +6,15 @@ checked_edits	2
 checked_edits	0	{start=350, end=361, text=""}
 checked_edits	1	{start=378, end=378, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (join-untyped-local.kava, line 4)\");"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="u", index=14, line=5, column=5, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=17, line=6, column=7, role=Bound, code=Ordinary}
 uses	3	{name="xs", index=21, line=6, column=19, role=Read, code=Ordinary}
 uses	4	{name="u", index=23, line=6, column=24, role=Read, code=Ordinary}
-uses	5	{name="console", index=25, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=27, line=7, column=9, role=Field, code=Ordinary}
-uses	7	{name="ys", index=29, line=7, column=13, role=Read, code=Ordinary}
-uses	8	{name="length", index=31, line=7, column=16, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=25, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="ys", index=28, line=7, column=15, role=Read, code=Ordinary}
+uses	7	{name="length", index=30, line=7, column=18, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	17
@@ -24,8 +23,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=27, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

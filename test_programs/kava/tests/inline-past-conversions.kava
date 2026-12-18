@@ -58,9 +58,12 @@ function divided(n: i64): i64 {
   return total;
 }
 
-console.log(quarters([1024, 256, 64, 16, 4, 1], 2730), quarters([64, 16, 4, 1], 255));
-console.log(widened(0), widened(1), widened(9));
-console.log(threes(0), threes(1), threes(5));
-console.log(chosen(0), chosen(3), chosen(6));
-console.log(passed(added, 7));
-console.log(divided(1), divided(10));
+print_line(`${quarters([1024, 256, 64, 16, 4, 1], 2730)} ${quarters([64, 16, 4, 1], 255)}`);
+print_line(`${widened(0)} ${widened(1)} ${widened(9)}`);
+print_line(`${threes(0)} ${threes(1)} ${threes(5)}`);
+print_line(`${chosen(0)} ${chosen(3)} ${chosen(6)}`);
+print_untyped(passed(added, 7));
+print_line(`${divided(1)} ${divided(10)}`);
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

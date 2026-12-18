@@ -21,7 +21,7 @@ checked_edits	8	{start=511, end=511, text=" if (!(typeof order === \"number\")) 
 checked_edits	9	{start=519, end=527, text=""}
 checked_edits	10	{start=532, end=532, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 12)\");"}
 body_wraps	0
-uses	48
+uses	47
 uses	0	{name="print_digest", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=3, line=8, column=23, role=Bound, code=Ordinary}
 uses	2	{name="polys", index=7, line=8, column=34, role=Bound, code=Ordinary}
@@ -56,20 +56,19 @@ uses	30	{name="p", index=108, line=17, column=27, role=Read, code=Ordinary}
 uses	31	{name="layer", index=110, line=17, column=29, role=Field, code=Ordinary}
 uses	32	{name="p", index=113, line=17, column=38, role=Read, code=Ordinary}
 uses	33	{name="depth", index=115, line=17, column=40, role=Field, code=Ordinary}
-uses	34	{name="console", index=119, line=19, column=2, role=Read, code=Ordinary}
-uses	35	{name="log", index=121, line=19, column=10, role=Field, code=Ordinary}
-uses	36	{name="t", index=125, line=19, column=21, role=Read, code=Ordinary}
-uses	37	{name="polys", index=129, line=19, column=40, role=Read, code=Ordinary}
-uses	38	{name="length", index=131, line=19, column=46, role=Field, code=Ordinary}
-uses	39	{name="Math", index=135, line=19, column=68, role=Read, code=Ordinary}
-uses	40	{name="round", index=137, line=19, column=73, role=Field, code=Ordinary}
-uses	41	{name="coords", index=139, line=19, column=79, role=Read, code=Ordinary}
-uses	42	{name="Math", index=146, line=19, column=110, role=Read, code=Ordinary}
-uses	43	{name="round", index=148, line=19, column=115, role=Field, code=Ordinary}
-uses	44	{name="colours", index=150, line=19, column=121, role=Read, code=Ordinary}
-uses	45	{name="Math", index=157, line=19, column=151, role=Read, code=Ordinary}
-uses	46	{name="round", index=159, line=19, column=156, role=Field, code=Ordinary}
-uses	47	{name="order", index=161, line=19, column=162, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=119, line=19, column=2, role=Read, code=Ordinary}
+uses	35	{name="t", index=124, line=19, column=23, role=Read, code=Ordinary}
+uses	36	{name="polys", index=128, line=19, column=42, role=Read, code=Ordinary}
+uses	37	{name="length", index=130, line=19, column=48, role=Field, code=Ordinary}
+uses	38	{name="Math", index=134, line=19, column=70, role=Read, code=Ordinary}
+uses	39	{name="round", index=136, line=19, column=75, role=Field, code=Ordinary}
+uses	40	{name="coords", index=138, line=19, column=81, role=Read, code=Ordinary}
+uses	41	{name="Math", index=145, line=19, column=112, role=Read, code=Ordinary}
+uses	42	{name="round", index=147, line=19, column=117, role=Field, code=Ordinary}
+uses	43	{name="colours", index=149, line=19, column=123, role=Read, code=Ordinary}
+uses	44	{name="Math", index=156, line=19, column=153, role=Read, code=Ordinary}
+uses	45	{name="round", index=158, line=19, column=158, role=Field, code=Ordinary}
+uses	46	{name="order", index=160, line=19, column=164, role=Read, code=Ordinary}
 constants	2
 constants	0	47
 constants	1	55
@@ -83,14 +82,13 @@ bodies	0	{first=16, past=165}
 loop_bodies	2
 loop_bodies	0	{line=14, first=61, past=65}
 loop_bodies	1	{line=13, first=51, past=119}
-sites	7
+sites	6
 sites	0	{index=61, kind=Grown("coords")}
 sites	1	{index=65, kind=Grown("colours")}
 sites	2	{index=101, kind=Grown("order")}
-sites	3	{index=121, kind=Called("log")}
-sites	4	{index=137, kind=Called("round")}
-sites	5	{index=148, kind=Called("round")}
-sites	6	{index=159, kind=Called("round")}
+sites	3	{index=136, kind=Called("round")}
+sites	4	{index=147, kind=Called("round")}
+sites	5	{index=158, kind=Called("round")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -10,4 +10,4 @@ function tail(xs       , k     , width     )                             {
                                                         
  
 
-console.log(tail([1, 2, 3], 0, 3));
+print_line(`${tail([1, 2, 3], 0, 3)}`);

@@ -223,7 +223,7 @@ checked_edits	139	{start=4816, end=4824, text=""}
 checked_edits	140	{start=4829, end=4829, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (string-owned.kava, line 160)\");"}
 checked_edits	141	{start=4840, end=4848, text=""}
 body_wraps	0
-uses	293
+uses	285
 uses	0	{name="joined", index=14, line=13, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=13, column=17, role=Bound, code=Ordinary}
 uses	2	{name="out", index=26, line=14, column=7, role=Bound, code=Ordinary}
@@ -484,39 +484,31 @@ uses	256	{name="toNumber", index=1086, line=162, column=42, role=Read, code=Ordi
 uses	257	{name="returned", index=1088, line=162, column=51, role=Read, code=Ordinary}
 uses	258	{name="i", index=1090, line=162, column=60, role=Read, code=Ordinary}
 uses	259	{name="length", index=1093, line=162, column=63, role=Field, code=Ordinary}
-uses	260	{name="console", index=1097, line=164, column=1, role=Read, code=Ordinary}
-uses	261	{name="log", index=1099, line=164, column=9, role=Field, code=Ordinary}
-uses	262	{name="total", index=1101, line=164, column=13, role=Read, code=Ordinary}
-uses	263	{name="box", index=1103, line=164, column=20, role=Read, code=Ordinary}
-uses	264	{name="label", index=1105, line=164, column=24, role=Field, code=Ordinary}
-uses	265	{name="joined", index=1107, line=164, column=31, role=Read, code=Ordinary}
-uses	266	{name="into", index=1109, line=164, column=38, role=Read, code=Ordinary}
-uses	267	{name="length", index=1112, line=164, column=44, role=Field, code=Ordinary}
-uses	268	{name="console", index=1115, line=165, column=1, role=Read, code=Ordinary}
-uses	269	{name="log", index=1117, line=165, column=9, role=Field, code=Ordinary}
-uses	270	{name="returned", index=1119, line=165, column=13, role=Read, code=Ordinary}
-uses	271	{name="passed", index=1124, line=165, column=26, role=Read, code=Ordinary}
-uses	272	{name="console", index=1130, line=166, column=1, role=Read, code=Ordinary}
-uses	273	{name="log", index=1132, line=166, column=9, role=Field, code=Ordinary}
-uses	274	{name="aliased", index=1134, line=166, column=13, role=Read, code=Ordinary}
-uses	275	{name="console", index=1140, line=167, column=1, role=Read, code=Ordinary}
-uses	276	{name="log", index=1142, line=167, column=9, role=Field, code=Ordinary}
-uses	277	{name="constants", index=1144, line=167, column=13, role=Read, code=Ordinary}
-uses	278	{name="console", index=1150, line=168, column=1, role=Read, code=Ordinary}
-uses	279	{name="log", index=1152, line=168, column=9, role=Field, code=Ordinary}
-uses	280	{name="templates", index=1154, line=168, column=13, role=Read, code=Ordinary}
-uses	281	{name="console", index=1160, line=169, column=1, role=Read, code=Ordinary}
-uses	282	{name="log", index=1162, line=169, column=9, role=Field, code=Ordinary}
-uses	283	{name="broken", index=1164, line=169, column=13, role=Read, code=Ordinary}
-uses	284	{name="broken", index=1169, line=169, column=24, role=Read, code=Ordinary}
-uses	285	{name="console", index=1175, line=170, column=1, role=Read, code=Ordinary}
-uses	286	{name="log", index=1177, line=170, column=9, role=Field, code=Ordinary}
-uses	287	{name="carried", index=1179, line=170, column=13, role=Read, code=Ordinary}
-uses	288	{name="carriedOut", index=1184, line=170, column=26, role=Read, code=Ordinary}
-uses	289	{name="console", index=1190, line=171, column=1, role=Read, code=Ordinary}
-uses	290	{name="log", index=1192, line=171, column=9, role=Field, code=Ordinary}
-uses	291	{name="carriedPushed", index=1194, line=171, column=13, role=Read, code=Ordinary}
-uses	292	{name="carriedHanded", index=1199, line=171, column=32, role=Read, code=Ordinary}
+uses	260	{name="print_line", index=1097, line=164, column=1, role=Read, code=Ordinary}
+uses	261	{name="total", index=1100, line=164, column=15, role=Read, code=Ordinary}
+uses	262	{name="box", index=1102, line=164, column=24, role=Read, code=Ordinary}
+uses	263	{name="label", index=1104, line=164, column=28, role=Field, code=Ordinary}
+uses	264	{name="joined", index=1106, line=164, column=37, role=Read, code=Ordinary}
+uses	265	{name="into", index=1108, line=164, column=44, role=Read, code=Ordinary}
+uses	266	{name="length", index=1111, line=164, column=50, role=Field, code=Ordinary}
+uses	267	{name="print_line", index=1115, line=165, column=1, role=Read, code=Ordinary}
+uses	268	{name="returned", index=1118, line=165, column=15, role=Read, code=Ordinary}
+uses	269	{name="passed", index=1123, line=165, column=30, role=Read, code=Ordinary}
+uses	270	{name="print_line", index=1130, line=166, column=1, role=Read, code=Ordinary}
+uses	271	{name="aliased", index=1132, line=166, column=12, role=Read, code=Ordinary}
+uses	272	{name="print_line", index=1138, line=167, column=1, role=Read, code=Ordinary}
+uses	273	{name="constants", index=1140, line=167, column=12, role=Read, code=Ordinary}
+uses	274	{name="print_line", index=1146, line=168, column=1, role=Read, code=Ordinary}
+uses	275	{name="templates", index=1148, line=168, column=12, role=Read, code=Ordinary}
+uses	276	{name="print_line", index=1154, line=169, column=1, role=Read, code=Ordinary}
+uses	277	{name="broken", index=1157, line=169, column=15, role=Read, code=Ordinary}
+uses	278	{name="broken", index=1162, line=169, column=28, role=Read, code=Ordinary}
+uses	279	{name="print_line", index=1169, line=170, column=1, role=Read, code=Ordinary}
+uses	280	{name="carried", index=1172, line=170, column=15, role=Read, code=Ordinary}
+uses	281	{name="carriedOut", index=1177, line=170, column=30, role=Read, code=Ordinary}
+uses	282	{name="print_line", index=1184, line=171, column=1, role=Read, code=Ordinary}
+uses	283	{name="carriedPushed", index=1187, line=171, column=15, role=Read, code=Ordinary}
+uses	284	{name="carriedHanded", index=1192, line=171, column=36, role=Read, code=Ordinary}
 constants	26
 constants	0	35
 constants	1	62
@@ -591,7 +583,7 @@ loop_bodies	10	{line=136, first=875, past=911}
 loop_bodies	11	{line=142, first=925, past=931}
 loop_bodies	12	{line=150, first=982, past=1016}
 loop_bodies	13	{line=161, first=1072, past=1097}
-sites	33
+sites	25
 sites	0	{index=41, kind=GrownBy("out")}
 sites	1	{index=156, kind=Called("push")}
 sites	2	{index=165, kind=Called("push")}
@@ -617,14 +609,6 @@ sites	21	{index=896, kind=Called("push")}
 sites	22	{index=927, kind=GrownBy("w")}
 sites	23	{index=997, kind=Called("push")}
 sites	24	{index=1075, kind=GrownBy("total")}
-sites	25	{index=1099, kind=Called("log")}
-sites	26	{index=1117, kind=Called("log")}
-sites	27	{index=1132, kind=Called("log")}
-sites	28	{index=1142, kind=Called("log")}
-sites	29	{index=1152, kind=Called("log")}
-sites	30	{index=1162, kind=Called("log")}
-sites	31	{index=1177, kind=Called("log")}
-sites	32	{index=1192, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

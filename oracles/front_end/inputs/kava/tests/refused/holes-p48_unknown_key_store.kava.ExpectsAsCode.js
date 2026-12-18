@@ -4,4 +4,4 @@ function g(k)      {
   xs[k] = 1;
   return xs.length;
 }
-console.log(g("length"));
+print_line(`${g("length")}`);

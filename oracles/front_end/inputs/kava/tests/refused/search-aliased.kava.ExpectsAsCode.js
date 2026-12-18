@@ -2,4 +2,4 @@
 // `indexOfFrom` has no JavaScript of its own but a call's, so a read of it
 // as a value is refused.
 const f = indexOfFrom;
-console.log(f("abcabc", "b", 2));
+print_line(`${f("abcabc", "b", 2)}`);

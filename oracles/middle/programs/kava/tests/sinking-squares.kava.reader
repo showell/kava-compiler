@@ -36,7 +36,7 @@ checked_edits	18	{start=897, end=897, text=" if (!($kava_is_i64(bottom_right))) 
 checked_edits	19	{start=1025, end=1031, text="{ const result ="}
 checked_edits	20	{start=1038, end=1038, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-squares.kava, line 6)\"); return result; }"}
 body_wraps	0
-uses	58
+uses	55
 uses	0	{name="count_squares", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=6, column=24, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=6, column=42, role=Bound, code=Ordinary}
@@ -86,15 +86,12 @@ uses	45	{name="cells", index=155, line=18, column=68, role=Read, code=Ordinary}
 uses	46	{name="bottom_right", index=157, line=18, column=74, role=Read, code=Ordinary}
 uses	47	{name="count", index=160, line=18, column=89, role=Updated, code=Ordinary}
 uses	48	{name="count", index=168, line=23, column=10, role=Read, code=Ordinary}
-uses	49	{name="console", index=171, line=26, column=1, role=Read, code=Ordinary}
-uses	50	{name="log", index=173, line=26, column=9, role=Field, code=Ordinary}
-uses	51	{name="count_squares", index=175, line=26, column=13, role=Read, code=Ordinary}
-uses	52	{name="console", index=201, line=27, column=1, role=Read, code=Ordinary}
-uses	53	{name="log", index=203, line=27, column=9, role=Field, code=Ordinary}
-uses	54	{name="count_squares", index=205, line=27, column=13, role=Read, code=Ordinary}
-uses	55	{name="console", index=231, line=28, column=1, role=Read, code=Ordinary}
-uses	56	{name="log", index=233, line=28, column=9, role=Field, code=Ordinary}
-uses	57	{name="count_squares", index=235, line=28, column=13, role=Read, code=Ordinary}
+uses	49	{name="print_line", index=171, line=26, column=1, role=Read, code=Ordinary}
+uses	50	{name="count_squares", index=174, line=26, column=15, role=Read, code=Ordinary}
+uses	51	{name="print_line", index=201, line=27, column=1, role=Read, code=Ordinary}
+uses	52	{name="count_squares", index=204, line=27, column=15, role=Read, code=Ordinary}
+uses	53	{name="print_line", index=231, line=28, column=1, role=Read, code=Ordinary}
+uses	54	{name="count_squares", index=234, line=28, column=15, role=Read, code=Ordinary}
 constants	6
 constants	0	24
 constants	1	58
@@ -112,10 +109,7 @@ bodies	0	{first=16, past=170}
 loop_bodies	2
 loop_bodies	0	{line=13, first=96, past=165}
 loop_bodies	1	{line=9, first=48, past=167}
-sites	3
-sites	0	{index=173, kind=Called("log")}
-sites	1	{index=203, kind=Called("log")}
-sites	2	{index=233, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -4,5 +4,5 @@ function whole(v) {
   return (v);
 }
 
-console.log(whole(4096));
-console.log(whole(9007199254740992));
+console.log(`${whole(4096)}`);
+console.log(`${whole(9007199254740992)}`);

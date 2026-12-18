@@ -7,9 +7,9 @@ strip_edits	2	{start=295, end=300, text=""}
 strip_edits	3	{start=338, end=343, text=""}
 strip_edits	4	{start=346, end=351, text=""}
 strip_edits	5	{start=352, end=357, text=""}
-strip_edits	6	{start=1108, end=1113, text=""}
-strip_edits	7	{start=1130, end=1135, text=""}
-strip_edits	8	{start=1154, end=1159, text=""}
+strip_edits	6	{start=1154, end=1159, text=""}
+strip_edits	7	{start=1176, end=1181, text=""}
+strip_edits	8	{start=1200, end=1205, text=""}
 checked_edits	16
 checked_edits	0	{start=281, end=286, text=""}
 checked_edits	1	{start=289, end=294, text=""}
@@ -21,14 +21,14 @@ checked_edits	6	{start=346, end=351, text=""}
 checked_edits	7	{start=352, end=357, text=""}
 checked_edits	8	{start=361, end=367, text="{ const result ="}
 checked_edits	9	{start=375, end=375, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-power.kava, line 8)\"); return result; }"}
-checked_edits	10	{start=1108, end=1113, text=""}
-checked_edits	11	{start=1118, end=1118, text=" if (!($kava_is_i32(two))) $kava_fail(\"kava: type two: i32 failed (integer-power.kava, line 21)\");"}
-checked_edits	12	{start=1130, end=1135, text=""}
-checked_edits	13	{start=1140, end=1140, text=" if (!($kava_is_i64(three))) $kava_fail(\"kava: type three: i64 failed (integer-power.kava, line 22)\");"}
-checked_edits	14	{start=1154, end=1159, text=""}
-checked_edits	15	{start=1170, end=1170, text=" if (!($kava_is_i32(literal))) $kava_fail(\"kava: type literal: i32 failed (integer-power.kava, line 23)\");"}
+checked_edits	10	{start=1154, end=1159, text=""}
+checked_edits	11	{start=1164, end=1164, text=" if (!($kava_is_i32(two))) $kava_fail(\"kava: type two: i32 failed (integer-power.kava, line 21)\");"}
+checked_edits	12	{start=1176, end=1181, text=""}
+checked_edits	13	{start=1186, end=1186, text=" if (!($kava_is_i64(three))) $kava_fail(\"kava: type three: i64 failed (integer-power.kava, line 22)\");"}
+checked_edits	14	{start=1200, end=1205, text=""}
+checked_edits	15	{start=1216, end=1216, text=" if (!($kava_is_i32(literal))) $kava_fail(\"kava: type literal: i32 failed (integer-power.kava, line 23)\");"}
 body_wraps	0
-uses	48
+uses	43
 uses	0	{name="powI32", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="e", index=7, line=5, column=25, role=Bound, code=Ordinary}
@@ -39,44 +39,39 @@ uses	6	{name="b", index=23, line=8, column=17, role=Bound, code=Ordinary}
 uses	7	{name="e", index=27, line=8, column=25, role=Bound, code=Ordinary}
 uses	8	{name="b", index=35, line=9, column=9, role=Read, code=Ordinary}
 uses	9	{name="e", index=37, line=9, column=14, role=Read, code=Ordinary}
-uses	10	{name="console", index=40, line=13, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=42, line=13, column=9, role=Field, code=Ordinary}
-uses	12	{name="powI32", index=44, line=13, column=13, role=Read, code=Ordinary}
-uses	13	{name="powI32", index=51, line=13, column=28, role=Read, code=Ordinary}
-uses	14	{name="powI32", index=58, line=13, column=42, role=Read, code=Ordinary}
-uses	15	{name="powI32", index=65, line=13, column=56, role=Read, code=Ordinary}
-uses	16	{name="powI32", index=72, line=13, column=70, role=Read, code=Ordinary}
-uses	17	{name="console", index=81, line=14, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=83, line=14, column=9, role=Field, code=Ordinary}
-uses	19	{name="powI32", index=85, line=14, column=13, role=Read, code=Ordinary}
-uses	20	{name="powI32", index=92, line=14, column=28, role=Read, code=Ordinary}
-uses	21	{name="powI32", index=99, line=14, column=46, role=Read, code=Ordinary}
-uses	22	{name="powI32", index=107, line=14, column=62, role=Read, code=Ordinary}
-uses	23	{name="console", index=117, line=16, column=1, role=Read, code=Ordinary}
-uses	24	{name="log", index=119, line=16, column=9, role=Field, code=Ordinary}
-uses	25	{name="powI32", index=121, line=16, column=13, role=Read, code=Ordinary}
-uses	26	{name="powI32", index=129, line=16, column=28, role=Read, code=Ordinary}
-uses	27	{name="powI32", index=138, line=16, column=44, role=Read, code=Ordinary}
-uses	28	{name="powI64", index=147, line=16, column=60, role=Read, code=Ordinary}
-uses	29	{name="powI64", index=155, line=16, column=75, role=Read, code=Ordinary}
-uses	30	{name="console", index=165, line=18, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=167, line=18, column=9, role=Field, code=Ordinary}
-uses	32	{name="powI64", index=169, line=18, column=13, role=Read, code=Ordinary}
-uses	33	{name="powI64", index=176, line=18, column=28, role=Read, code=Ordinary}
-uses	34	{name="powI64", index=183, line=18, column=43, role=Read, code=Ordinary}
-uses	35	{name="powI64", index=191, line=18, column=59, role=Read, code=Ordinary}
-uses	36	{name="powI64", index=198, line=18, column=75, role=Read, code=Ordinary}
-uses	37	{name="two", index=208, line=21, column=7, role=Bound, code=Ordinary}
-uses	38	{name="three", index=215, line=22, column=7, role=Bound, code=Ordinary}
-uses	39	{name="literal", index=222, line=23, column=7, role=Bound, code=Ordinary}
-uses	40	{name="console", index=230, line=24, column=1, role=Read, code=Ordinary}
-uses	41	{name="log", index=232, line=24, column=9, role=Field, code=Ordinary}
-uses	42	{name="two", index=234, line=24, column=13, role=Read, code=Ordinary}
-uses	43	{name="two", index=240, line=24, column=28, role=Read, code=Ordinary}
-uses	44	{name="three", index=242, line=24, column=33, role=Read, code=Ordinary}
-uses	45	{name="three", index=248, line=24, column=50, role=Read, code=Ordinary}
-uses	46	{name="literal", index=250, line=24, column=57, role=Read, code=Ordinary}
-uses	47	{name="two", index=256, line=24, column=76, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=40, line=13, column=1, role=Read, code=Ordinary}
+uses	11	{name="powI32", index=43, line=13, column=15, role=Read, code=Ordinary}
+uses	12	{name="powI32", index=50, line=13, column=32, role=Read, code=Ordinary}
+uses	13	{name="powI32", index=57, line=13, column=48, role=Read, code=Ordinary}
+uses	14	{name="powI32", index=64, line=13, column=64, role=Read, code=Ordinary}
+uses	15	{name="powI32", index=71, line=13, column=80, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=81, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="powI32", index=84, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="powI32", index=91, line=14, column=32, role=Read, code=Ordinary}
+uses	19	{name="powI32", index=98, line=14, column=52, role=Read, code=Ordinary}
+uses	20	{name="powI32", index=106, line=14, column=70, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=117, line=16, column=1, role=Read, code=Ordinary}
+uses	22	{name="powI32", index=120, line=16, column=15, role=Read, code=Ordinary}
+uses	23	{name="powI32", index=128, line=16, column=32, role=Read, code=Ordinary}
+uses	24	{name="powI32", index=137, line=16, column=50, role=Read, code=Ordinary}
+uses	25	{name="powI64", index=146, line=16, column=68, role=Read, code=Ordinary}
+uses	26	{name="powI64", index=154, line=16, column=85, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=165, line=18, column=1, role=Read, code=Ordinary}
+uses	28	{name="powI64", index=168, line=18, column=15, role=Read, code=Ordinary}
+uses	29	{name="powI64", index=175, line=18, column=32, role=Read, code=Ordinary}
+uses	30	{name="powI64", index=182, line=18, column=49, role=Read, code=Ordinary}
+uses	31	{name="powI64", index=190, line=18, column=67, role=Read, code=Ordinary}
+uses	32	{name="powI64", index=197, line=18, column=85, role=Read, code=Ordinary}
+uses	33	{name="two", index=208, line=21, column=7, role=Bound, code=Ordinary}
+uses	34	{name="three", index=215, line=22, column=7, role=Bound, code=Ordinary}
+uses	35	{name="literal", index=222, line=23, column=7, role=Bound, code=Ordinary}
+uses	36	{name="print_line", index=230, line=24, column=1, role=Read, code=Ordinary}
+uses	37	{name="two", index=233, line=24, column=15, role=Read, code=Ordinary}
+uses	38	{name="two", index=239, line=24, column=32, role=Read, code=Ordinary}
+uses	39	{name="three", index=241, line=24, column=39, role=Read, code=Ordinary}
+uses	40	{name="three", index=247, line=24, column=58, role=Read, code=Ordinary}
+uses	41	{name="literal", index=249, line=24, column=67, role=Read, code=Ordinary}
+uses	42	{name="two", index=255, line=24, column=88, role=Read, code=Ordinary}
 constants	3
 constants	0	208
 constants	1	215
@@ -88,12 +83,7 @@ bodies	2
 bodies	0	{first=14, past=19}
 bodies	1	{first=34, past=39}
 loop_bodies	0
-sites	5
-sites	0	{index=42, kind=Called("log")}
-sites	1	{index=83, kind=Called("log")}
-sites	2	{index=119, kind=Called("log")}
-sites	3	{index=167, kind=Called("log")}
-sites	4	{index=232, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

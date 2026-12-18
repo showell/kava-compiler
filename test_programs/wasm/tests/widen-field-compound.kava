@@ -3,4 +3,4 @@
 const i: i32 = 3;
 const o: { n: number } = { n: 1.5 };
 o.n += i;
-console.log(o.n);
+print_line(`${o.n}`);

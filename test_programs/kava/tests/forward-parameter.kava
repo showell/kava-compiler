@@ -11,4 +11,4 @@ const LIMIT: i32 = 3;
 function draw(): i32 {
   return LIMIT;
 }
-console.log(SHOWN, draw());
+print_line(`${SHOWN} ${draw()}`);

@@ -14,16 +14,15 @@ checked_edits	5	{start=371, end=377, text="{ const result ="}
 checked_edits	6	{start=380, end=380, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-try.kava, line 3)\"); return result; }"}
 checked_edits	7	{start=385, end=385, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-try.kava, line 3)\"); } "}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="add", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=14, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=3, column=22, role=Bound, code=Ordinary}
 uses	3	{name="a", index=17, line=5, column=12, role=Read, code=Ordinary}
 uses	4	{name="b", index=19, line=5, column=16, role=Read, code=Ordinary}
 uses	5	{name="e", index=24, line=6, column=12, role=Bound, code=Ordinary}
-uses	6	{name="console", index=32, line=10, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=34, line=10, column=9, role=Field, code=Ordinary}
-uses	8	{name="add", index=36, line=10, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=32, line=10, column=1, role=Read, code=Ordinary}
+uses	7	{name="add", index=35, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -31,8 +30,7 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=31}
 loop_bodies	0
-sites	1
-sites	0	{index=34, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

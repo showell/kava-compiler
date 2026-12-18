@@ -39,7 +39,7 @@ function low_bytes(ds) {
   { const result = total; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (contracts-gaps.kava, line 36)"); return result; }
 }
 
-console.log(gap(3, 7), first_clipped([-5, 2]), first_clipped([9]), steps(), low_bytes([$kava_i32(256 + 7, "`+`", "contracts-gaps.kava, line 42, column 92"), -1]));
+console.log(gap(3, 7), first_clipped([-5, 2]), first_clipped([9]), steps(), low_bytes([$kava_i32(256 + 7, "`+`", "contracts-gaps.kava, line 42, column 102"), -1]));
 function $kava_fail(message) {
   throw new Error(message);
 }

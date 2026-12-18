@@ -3,4 +3,4 @@
 // the allocator's own bound stops it, before the pages are sought.
 console.log("before");
 const xs = Array.from({ length: 268435455 });
-console.log(xs.length);
+console.log(`${xs.length}`);

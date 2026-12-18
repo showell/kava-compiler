@@ -55,19 +55,19 @@ function times(z, n) {
 function main() {
   let all = 0;
   for (let r = 0; r < 5; r++) all = all + steps(r * 4);
-  console.log(all, steps(10));
-  console.log(half(7), half(8), half(2.5) * 2);
-  console.log(down(10), down(200));
-  console.log(captured(21));
-  console.log(demoted(8), demoted(16));
+  console.log(`${all} ${steps(10)}`);
+  console.log(`${half(7)} ${half(8)} ${half(2.5) * 2}`);
+  console.log(`${down(10)} ${down(200)}`);
+  console.log(`${captured(21)}`);
+  console.log(`${demoted(8)} ${demoted(16)}`);
   const a = [5, 6, 7, 8, 9, 10];
   let picked = 0;
   for (let i = 0; i < a.length; i++) picked = picked + pick(a, i, 2);
-  console.log(picked);
-  console.log(product(4194304, 2147483647), product(-3, 7));
-  console.log(times(0, -5), times(0, 5), times(3, -2));
+  console.log(`${picked}`);
+  console.log(`${product(4194304, 2147483647)} ${product(-3, 7)}`);
+  console.log(`${times(0, -5)} ${times(0, 5)} ${times(3, -2)}`);
   const big = 9007199254740991;
-  console.log(product(big, 1), times(big, -1));
+  console.log(`${product(big, 1)} ${times(big, -1)}`);
 }
 
 main();

@@ -35,7 +35,7 @@ checked_edits	17	{start=613, end=613, text=" if (!($kava_is_i64(width))) $kava_f
 checked_edits	18	{start=665, end=675, text=""}
 checked_edits	19	{start=696, end=696, text=" if (!((Array.isArray(taken) && taken.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type taken: number[] failed (map-entries.kava, line 17)\");"}
 body_wraps	0
-uses	46
+uses	45
 uses	0	{name="shelves", index=2, line=5, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=14, line=5, column=48, role=Read, code=Ordinary}
 uses	2	{name="a", index=20, line=6, column=9, role=Bound, code=Ordinary}
@@ -72,16 +72,15 @@ uses	32	{name="width", index=140, line=15, column=32, role=Read, code=Ordinary}
 uses	33	{name="taken", index=144, line=17, column=7, role=Bound, code=Ordinary}
 uses	34	{name="shelves", index=150, line=17, column=25, role=Read, code=Ordinary}
 uses	35	{name="take", index=152, line=17, column=33, role=Field, code=Ordinary}
-uses	36	{name="console", index=157, line=18, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=159, line=18, column=9, role=Field, code=Ordinary}
-uses	38	{name="total", index=161, line=18, column=13, role=Read, code=Ordinary}
-uses	39	{name="widest", index=163, line=18, column=20, role=Read, code=Ordinary}
-uses	40	{name="taken", index=165, line=18, column=28, role=Read, code=Ordinary}
-uses	41	{name="join", index=167, line=18, column=34, role=Field, code=Ordinary}
-uses	42	{name="shelves", index=172, line=18, column=45, role=Read, code=Ordinary}
-uses	43	{name="has", index=174, line=18, column=53, role=Field, code=Ordinary}
-uses	44	{name="shelves", index=179, line=18, column=63, role=Read, code=Ordinary}
-uses	45	{name="size", index=181, line=18, column=71, role=Field, code=Ordinary}
+uses	36	{name="print_line", index=157, line=18, column=1, role=Read, code=Ordinary}
+uses	37	{name="total", index=160, line=18, column=15, role=Read, code=Ordinary}
+uses	38	{name="widest", index=162, line=18, column=24, role=Read, code=Ordinary}
+uses	39	{name="taken", index=164, line=18, column=34, role=Read, code=Ordinary}
+uses	40	{name="join", index=166, line=18, column=40, role=Field, code=Ordinary}
+uses	41	{name="shelves", index=171, line=18, column=53, role=Read, code=Ordinary}
+uses	42	{name="has", index=173, line=18, column=61, role=Field, code=Ordinary}
+uses	43	{name="shelves", index=178, line=18, column=73, role=Read, code=Ordinary}
+uses	44	{name="size", index=180, line=18, column=81, role=Field, code=Ordinary}
 constants	6
 constants	0	79
 constants	1	81
@@ -98,15 +97,14 @@ bodies	0
 loop_bodies	2
 loop_bodies	0	{line=11, first=86, past=96}
 loop_bodies	1	{line=13, first=118, past=143}
-sites	8
+sites	7
 sites	0	{index=50, kind=Called("set")}
 sites	1	{index=60, kind=Called("set")}
 sites	2	{index=86, kind=Grown("total")}
 sites	3	{index=114, kind=Called("entries")}
 sites	4	{index=152, kind=Called("take")}
-sites	5	{index=159, kind=Called("log")}
-sites	6	{index=167, kind=Called("join")}
-sites	7	{index=174, kind=Called("has")}
+sites	5	{index=166, kind=Called("join")}
+sites	6	{index=173, kind=Called("has")}
 cost_claims	0
 loop_claims	0
 sizes	0

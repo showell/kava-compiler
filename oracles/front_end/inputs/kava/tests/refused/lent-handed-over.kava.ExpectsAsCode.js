@@ -3,4 +3,4 @@ function copy(     xs) {
   const ys = xs;
   return ys.length;
 }
-console.log(copy([1]));
+print_line(`${copy([1])}`);

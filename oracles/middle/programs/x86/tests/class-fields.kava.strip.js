@@ -48,47 +48,47 @@ function show(o) {
 }
 
 const p = new Point(1, 2);
-console.log(p.moved(3), p.x, p.y);
+console.log(`${p.moved(3)} ${p.x} ${p.y}`);
 p.later = 7;
 p.x = 10;
-console.log(p.x, p.later, show(p));
+console.log(`${p.x} ${p.later} ${show(p)}`);
 
 const q = new Point3(1, 2, 3);
-console.log(q.sum(), q.moved(1), q.z, show(q));
+console.log(`${q.sum()} ${q.moved(1)} ${q.z} ${show(q)}`);
 q.z = 30;
-console.log(q.z, q.sum());
+console.log(`${q.z} ${q.sum()}`);
 
 const plain = { x: 5, y: 6 };
 plain.x = plain.x + 1;
-console.log(show(plain), plain.x, plain.y);
+console.log(`${show(plain)} ${plain.x} ${plain.y}`);
 
 const reversed = { y: 8, x: 9 };
 reversed.x = reversed.x + 1;
-console.log(show(reversed));
+console.log(`${show(reversed)}`);
 
 const marked = { a: 1, b: 2, c: 3, x: 4 };
 marked.x = 40;
-console.log(marked.x, show(marked));
+console.log(`${marked.x} ${show(marked)}`);
 
 const made = {};
 made["x" + ""] = 11;
 made.y = 12;
 made.x = made.x + 1;
-console.log(show(made));
+console.log(`${show(made)}`);
 
 const one = new Either(false);
 const two = new Either(true);
 one.a = one.a + 10;
 two.a = two.a + 20;
 two.b = two.b + 30;
-console.log(one.a, one.b, two.a, two.b);
+console.log(`${one.a} ${one.b} ${two.a} ${two.b}`);
 
 const indexed = new Point(3, 4);
 indexed[0] = "zero";
 indexed.x = indexed.x + 1;
-console.log(indexed.x, indexed.y, indexed[0]);
+console.log(`${indexed.x} ${indexed.y} ${indexed[0]}`);
 
 const values = [p, q, plain, made, marked, one];
 let total = "";
 for (const v of values) total = total + v.x + ";";
-console.log(total);
+console.log(`${total}`);

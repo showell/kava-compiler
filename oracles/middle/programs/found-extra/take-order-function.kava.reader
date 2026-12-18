@@ -3,14 +3,14 @@ file	"take-order-function.kava"
 strip_edits	3
 strip_edits	0	{start=126, end=130, text=""}
 strip_edits	1	{start=193, end=199, text=""}
-strip_edits	2	{start=252, end=258, text=""}
+strip_edits	2	{start=256, end=262, text=""}
 checked_edits	4
 checked_edits	0	{start=126, end=130, text=""}
 checked_edits	1	{start=130, end=135, text="let"}
 checked_edits	2	{start=193, end=199, text=""}
-checked_edits	3	{start=252, end=258, text=""}
+checked_edits	3	{start=256, end=262, text=""}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="xs", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="a", index=19, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=21, line=3, column=11, role=Read, code=Ordinary}
@@ -19,13 +19,12 @@ uses	4	{name="pop", index=29, line=4, column=10, role=Bound, code=Ordinary}
 uses	5	{name="q", index=32, line=4, column=20, role=Bound, code=Ordinary}
 uses	6	{name="q", index=36, line=5, column=10, role=Read, code=Ordinary}
 uses	7	{name="take", index=38, line=5, column=12, role=Field, code=Ordinary}
-uses	8	{name="console", index=44, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=46, line=7, column=9, role=Field, code=Ordinary}
-uses	10	{name="a", index=48, line=7, column=13, role=Read, code=Ordinary}
-uses	11	{name="length", index=50, line=7, column=15, role=Field, code=Ordinary}
-uses	12	{name="pop", index=52, line=7, column=23, role=Read, code=Ordinary}
-uses	13	{name="xs", index=55, line=7, column=33, role=Read, code=Ordinary}
-uses	14	{name="length", index=58, line=7, column=37, role=Field, code=Ordinary}
+uses	8	{name="print_line", index=44, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="a", index=47, line=7, column=15, role=Read, code=Ordinary}
+uses	10	{name="length", index=49, line=7, column=17, role=Field, code=Ordinary}
+uses	11	{name="pop", index=51, line=7, column=27, role=Read, code=Ordinary}
+uses	12	{name="xs", index=54, line=7, column=37, role=Read, code=Ordinary}
+uses	13	{name="length", index=57, line=7, column=41, role=Field, code=Ordinary}
 constants	1
 constants	0	19
 ghost_names	0
@@ -34,10 +33,9 @@ loops	0
 bodies	1
 bodies	0	{first=35, past=43}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=23, kind=Called("take")}
 sites	1	{index=38, kind=Called("take")}
-sites	2	{index=46, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -51,7 +49,7 @@ owned_declared	0	{index=2, fixed=true}
 parameter_holds	1
 parameter_holds	0	{site=28, holds=[{name="q", hold=InOut}]}
 argument_holds	1
-argument_holds	0	{index=55, hold=InOut}
+argument_holds	0	{index=54, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0

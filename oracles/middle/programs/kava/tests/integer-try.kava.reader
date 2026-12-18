@@ -17,7 +17,7 @@ checked_edits	6	{start=424, end=429, text=""}
 checked_edits	7	{start=434, end=434, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (integer-try.kava, line 17)\");"}
 checked_edits	8	{start=445, end=450, text=""}
 body_wraps	0
-uses	27
+uses	31
 uses	0	{name="squared", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=4, column=18, role=Bound, code=Ordinary}
 uses	2	{name="y", index=11, line=5, column=7, role=Bound, code=Ordinary}
@@ -40,34 +40,41 @@ uses	18	{name="sum", index=87, line=18, column=34, role=Assigned, code=Ordinary}
 uses	19	{name="sum", index=89, line=18, column=40, role=Read, code=Ordinary}
 uses	20	{name="squared", index=91, line=18, column=46, role=Read, code=Ordinary}
 uses	21	{name="i", index=93, line=18, column=54, role=Read, code=Ordinary}
-uses	22	{name="console", index=96, line=19, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=98, line=19, column=9, role=Field, code=Ordinary}
-uses	24	{name="sum", index=100, line=19, column=13, role=Read, code=Ordinary}
-uses	25	{name="guarded", index=102, line=19, column=18, role=Read, code=Ordinary}
-uses	26	{name="guarded", index=107, line=19, column=31, role=Read, code=Ordinary}
+uses	22	{name="print_untyped", index=96, line=19, column=1, role=Read, code=Ordinary}
+uses	23	{name="sum", index=98, line=19, column=15, role=Read, code=Ordinary}
+uses	24	{name="guarded", index=100, line=19, column=20, role=Read, code=Ordinary}
+uses	25	{name="guarded", index=105, line=19, column=33, role=Read, code=Ordinary}
+uses	26	{name="print_untyped", index=112, line=20, column=10, role=Bound, code=Ordinary}
+uses	27	{name="values", index=115, line=20, column=27, role=Bound, code=Ordinary}
+uses	28	{name="print_line", index=118, line=21, column=3, role=Read, code=Ordinary}
+uses	29	{name="values", index=120, line=21, column=14, role=Read, code=Ordinary}
+uses	30	{name="join", index=122, line=21, column=21, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=71, past=96}
-bodies	2
+bodies	3
 bodies	0	{first=10, past=28}
 bodies	1	{first=35, past=63}
+bodies	2	{first=118, past=128}
 loop_bodies	1
 loop_bodies	0	{line=18, first=87, past=96}
 sites	3
 sites	0	{index=21, kind=GrownBy("y")}
 sites	1	{index=89, kind=GrownBy("sum")}
-sites	2	{index=98, kind=Called("log")}
+sites	2	{index=122, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	2
+functions	3
 functions	0	{name="squared", first=10, past=28}
 functions	1	{name="guarded", first=35, past=63}
-bodies_typed	2
+functions	2	{name="print_untyped", first=118, past=128}
+bodies_typed	3
 bodies_typed	0	{first=10, past=28, typed=true}
 bodies_typed	1	{first=35, past=63, typed=false}
+bodies_typed	2	{first=118, past=128, typed=false}
 edge_guards	1
 edge_guards	0	{name="squared", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=4}]}
 owned_declared	0

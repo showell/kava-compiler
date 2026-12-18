@@ -6,7 +6,7 @@
 // read-only image). Each line node's over the strip.
 const GREETING = "héllo";
 function named(s: string, n: i64): string {
-  console.log("named", s, n);
+  print_line(`named ${s} ${n}`);
   return s;
 }
 function main(): void {
@@ -14,7 +14,7 @@ function main(): void {
   const b: string = named("bé😀", 3);
   a = b;
   const seven: i64 = 7;
-  console.log(a, GREETING, true, seven, "end");
-  console.log(named(GREETING, 1));
+  print_line(`${a} ${GREETING} ${true} ${seven} end`);
+  print_line(named(GREETING, 1));
 }
 main();

@@ -11,7 +11,7 @@ checked_edits	2	{start=563, end=563, text=" if (!((byDistrict instanceof Map && 
 checked_edits	3	{start=628, end=633, text=""}
 checked_edits	4	{start=638, end=638, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (map-entry-taken-apart.kava, line 9)\");"}
 body_wraps	0
-uses	20
+uses	19
 uses	0	{name="byDistrict", index=14, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=24, line=7, column=44, role=Read, code=Ordinary}
 uses	2	{name="byDistrict", index=28, line=8, column=1, role=Read, code=Ordinary}
@@ -29,9 +29,8 @@ uses	13	{name="totalAge", index=78, line=11, column=33, role=Bound, code=Ordinar
 uses	14	{name="byDistrict", index=82, line=11, column=48, role=Read, code=Ordinary}
 uses	15	{name="total", index=84, line=11, column=60, role=Updated, code=Ordinary}
 uses	16	{name="people", index=86, line=11, column=69, role=Read, code=Ordinary}
-uses	17	{name="console", index=88, line=12, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=90, line=12, column=9, role=Field, code=Ordinary}
-uses	19	{name="total", index=92, line=12, column=13, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=88, line=12, column=1, role=Read, code=Ordinary}
+uses	18	{name="total", index=91, line=12, column=15, role=Read, code=Ordinary}
 constants	6
 constants	0	14
 constants	1	56
@@ -48,11 +47,10 @@ bodies	0
 loop_bodies	2
 loop_bodies	0	{line=10, first=63, past=69}
 loop_bodies	1	{line=11, first=84, past=88}
-sites	4
+sites	3
 sites	0	{index=30, kind=Called("set")}
 sites	1	{index=63, kind=Grown("total")}
 sites	2	{index=84, kind=Grown("total")}
-sites	3	{index=90, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

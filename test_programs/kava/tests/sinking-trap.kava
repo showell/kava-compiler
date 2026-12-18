@@ -26,6 +26,6 @@ function count_squares(cells: boolean[], width: i64, step: i64): i64 {
 }
 
 const step: i64 = 4000000000000000;
-console.log(count_squares([true, true, true, true, true, true, true, true, true], 3, step));
-console.log(count_squares([true, true, true, true, true, true], 3, step));
-console.log(count_squares([true, false, false, false, false, false, false, false, false, false, false, false], 12, step));
+print_line(`${count_squares([true, true, true, true, true, true, true, true, true], 3, step)}`);
+print_line(`${count_squares([true, true, true, true, true, true], 3, step)}`);
+print_line(`${count_squares([true, false, false, false, false, false, false, false, false, false, false, false], 12, step)}`);

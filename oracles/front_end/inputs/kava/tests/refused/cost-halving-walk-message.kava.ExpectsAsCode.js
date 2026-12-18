@@ -17,4 +17,4 @@ function searched(xs          , x        )                                  {
                                          
                        
  
-console.log(searched([1, 3, 5, 7], 5));
+print_line(`${searched([1, 3, 5, 7], 5)}`);

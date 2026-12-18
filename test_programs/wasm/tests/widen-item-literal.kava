@@ -2,4 +2,4 @@
 // (Lower.known, the one home), held to node.
 const i: i32 = 3;
 const xs: number[] = [i];
-console.log(xs[0]);
+print_line(`${xs[0]}`);

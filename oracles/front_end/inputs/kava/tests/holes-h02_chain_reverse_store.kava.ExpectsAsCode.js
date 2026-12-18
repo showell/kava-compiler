@@ -3,4 +3,4 @@ function g()      {
   (xs?.reverse())[5] = 1;
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

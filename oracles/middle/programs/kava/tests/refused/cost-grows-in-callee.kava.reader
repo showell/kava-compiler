@@ -30,7 +30,7 @@ checked_edits	14	{start=545, end=551, text="{ const result ="}
 checked_edits	15	{start=554, end=554, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-grows-in-callee.kava, line 9)\"); return result; }"}
 checked_edits	16	{start=557, end=563, text="function $kava_size_f"}
 body_wraps	0
-uses	37
+uses	36
 uses	0	{name="grow", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="vs", index=14, line=3, column=3, role=Read, code=Ordinary}
@@ -65,9 +65,8 @@ uses	30	{name="n", index=130, line=19, column=32, role=Read, code=Ordinary}
 uses	31	{name="_", index=134, line=19, column=38, role=Bound, code=Ordinary}
 uses	32	{name="i", index=136, line=19, column=41, role=Bound, code=Ordinary}
 uses	33	{name="i", index=139, line=19, column=47, role=Read, code=Ordinary}
-uses	34	{name="console", index=144, line=21, column=1, role=Read, code=Ordinary}
-uses	35	{name="log", index=146, line=21, column=9, role=Field, code=Ordinary}
-uses	36	{name="f", index=148, line=21, column=13, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=144, line=21, column=1, role=Read, code=Ordinary}
+uses	35	{name="f", index=147, line=21, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	59
 ghost_names	0
@@ -82,11 +81,10 @@ bodies	3	{first=139, past=140}
 bodies	4	{first=121, past=143}
 loop_bodies	1
 loop_bodies	0	{line=12, first=90, past=111}
-sites	4
+sites	3
 sites	0	{index=16, kind=Called("push")}
 sites	1	{index=91, kind=Grown("s")}
 sites	2	{index=125, kind=Called("from")}
-sites	3	{index=146, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="grow", claim={over=Constant, token=11, line=2, column=31}, body=Framed({open=287, close=314}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=50, line=9, column=28}, body=Framed({open=400, close=555}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=9, index=42}], result_said=true, bound_to=""}

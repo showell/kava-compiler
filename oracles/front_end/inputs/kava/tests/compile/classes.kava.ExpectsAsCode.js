@@ -29,4 +29,4 @@ class Box_K {
   bump()       { this.level = this.level + 1; }
 }
 //@ end
-console.log(1);
+print_line(`${1}`);

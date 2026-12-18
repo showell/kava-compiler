@@ -205,97 +205,131 @@ a	84	3	19	11
 a	80	at	19	7
 n	1	statements	Expression
 n	86	1	Call
-n	87	1	Member
-n	88	1	Name
-a	89	1	console
-a	89	2	Global	0
-a	89	3	20	1
-a	88	2	log
-a	88	3	20	8
+n	87	1	Name
+a	88	1	print_untyped
+a	88	2	Local	0	5
+a	88	3	20	1
 n	87	2	Single
-n	90	1	Call
-n	91	1	Member
-n	92	1	Name
-a	93	1	a
-a	93	2	Local	0	4
-a	93	3	20	13
-a	92	2	h
-a	92	3	20	14
+n	89	1	Call
+n	90	1	Member
+n	91	1	Name
+a	92	1	a
+a	92	2	Local	0	4
+a	92	3	20	15
+a	91	2	h
 a	91	3	20	16
+a	90	3	20	18
 n	87	2	Single
-n	94	1	Call
-n	95	1	Member
-n	96	1	Name
-a	97	1	a
-a	97	2	Local	0	4
-a	97	3	20	20
-a	96	2	twice
-a	96	3	20	21
-a	95	3	20	27
+n	93	1	Call
+n	94	1	Member
+n	95	1	Name
+a	96	1	a
+a	96	2	Local	0	4
+a	96	3	20	22
+a	95	2	twice
+a	95	3	20	23
+a	94	3	20	29
 n	87	2	Single
-n	98	1	Call
-n	99	1	Name
-a	100	1	run
-a	100	2	Local	0	3
-a	100	3	20	31
-n	99	2	Single
-n	101	1	Function
-n	102	1	FunctionDefinition
-a	103	name	
-n	103	binding	Plain
-n	103	statements	Return
-n	105	1	Call
-n	106	1	Member
-n	107	1	Name
-a	108	1	a
-a	108	2	Local	1	4
-a	108	3	20	41
-a	107	2	h
-a	107	3	20	42
+n	97	1	Call
+n	98	1	Name
+a	99	1	run
+a	99	2	Local	0	3
+a	99	3	20	33
+n	98	2	Single
+n	100	1	Function
+n	101	1	FunctionDefinition
+a	102	name	
+n	102	binding	Plain
+n	102	statements	Return
+n	104	1	Call
+n	105	1	Member
+n	106	1	Name
+a	107	1	a
+a	107	2	Local	1	4
+a	107	3	20	43
+a	106	2	h
 a	106	3	20	44
-a	103	capture	CapturesNothing
-a	103	form	Ordinary
-a	103	at	20	35
-a	99	3	20	34
+a	105	3	20	46
+a	102	capture	CapturesNothing
+a	102	form	Ordinary
+a	102	at	20	37
+a	98	3	20	36
 n	87	2	Single
-n	109	1	Call
-n	110	1	Member
-n	111	1	ArrayLit
-n	112	1	Single
-n	113	1	Number
-a	114	1	3ff0000000000000
-a	114	2	Integer
-n	112	1	Single
-n	115	1	Number
-a	116	1	4000000000000000
-a	116	2	Integer
-a	112	2	20	49
-a	111	2	map
-a	111	3	20	55
-n	110	2	Single
-n	117	1	Function
-n	118	1	FunctionDefinition
-a	119	name	
-n	119	binding	Plain
-n	119	statements	Return
-n	121	1	Call
-n	122	1	Member
-n	123	1	Name
-a	124	1	a
-a	124	2	Local	1	4
-a	124	3	20	66
-a	123	2	h
-a	123	3	20	67
+n	108	1	Call
+n	109	1	Member
+n	110	1	ArrayLit
+n	111	1	Single
+n	112	1	Number
+a	113	1	3ff0000000000000
+a	113	2	Integer
+n	111	1	Single
+n	114	1	Number
+a	115	1	4000000000000000
+a	115	2	Integer
+a	111	2	20	51
+a	110	2	map
+a	110	3	20	57
+n	109	2	Single
+n	116	1	Function
+n	117	1	FunctionDefinition
+a	118	name	
+n	118	binding	Plain
+n	118	statements	Return
+n	120	1	Call
+n	121	1	Member
+n	122	1	Name
+a	123	1	a
+a	123	2	Local	1	4
+a	123	3	20	68
+a	122	2	h
 a	122	3	20	69
-a	119	capture	CapturesNothing
-a	119	form	Ordinary
-a	119	at	20	60
-a	110	3	20	59
-a	87	3	20	12
+a	121	3	20	71
+a	118	capture	CapturesNothing
+a	118	form	Ordinary
+a	118	at	20	62
+a	109	3	20	61
+a	87	3	20	14
+n	1	statements	FunctionDeclaration
+n	124	1	FunctionDefinition
+a	125	name	print_untyped
+a	125	parameters	values
+n	125	binding	Patterned
+n	126	rest	RestOf
+n	127	1	Leaf
+n	128	1	ToName
+a	129	1	values
+a	129	2	Local	0	0
+a	129	3	21	27
+a	125	names	values
+n	125	statements	Expression
+n	130	1	Call
+n	131	1	Name
+a	132	1	print_line
+a	132	2	Global	19
+a	132	3	22	3
+n	131	2	Single
+n	133	1	Call
+n	134	1	Member
+n	135	1	Name
+a	136	1	values
+a	136	2	Local	0	0
+a	136	3	22	14
+a	135	2	join
+a	135	3	22	20
+n	134	2	Single
+n	137	1	Text
+a	138	1	 
+a	134	3	22	25
+a	131	3	22	13
+a	125	capture	CapturesNothing
+a	125	form	Ordinary
+a	125	at	21	1
+a	124	2	Local	0	5
 n	1	scoping	Scoped
-a	125	1	#methods A
-a	125	1	#construct A
-a	125	1	A
-a	125	1	run
-a	125	1	a
+a	139	1	#methods A
+a	139	1	#construct A
+a	139	1	A
+a	139	1	run
+a	139	1	a
+a	139	1	print_untyped
 a	1	capture	Captures

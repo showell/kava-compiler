@@ -8,4 +8,4 @@ function main(xs, c = [...xs])               {
               
                                               
  
-console.log(main([1, 2]));
+print_line(`${main([1, 2])}`);

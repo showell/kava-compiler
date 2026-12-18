@@ -21,7 +21,7 @@ checked_edits	8	{start=444, end=450, text="{ const result ="}
 checked_edits	9	{start=453, end=453, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-callback-recursion-named.kava, line 3)\"); return result; }"}
 checked_edits	10	{start=457, end=466, text="function $kava_size_main"}
 body_wraps	0
-uses	40
+uses	39
 uses	0	{name="helper", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=3, line=2, column=17, role=Bound, code=Ordinary}
 uses	2	{name="main", index=7, line=2, column=29, role=Read, code=Ordinary}
@@ -59,9 +59,8 @@ uses	33	{name="n", index=136, line=12, column=72, role=Read, code=Ordinary}
 uses	34	{name="_", index=140, line=12, column=78, role=Bound, code=Ordinary}
 uses	35	{name="i", index=142, line=12, column=81, role=Bound, code=Ordinary}
 uses	36	{name="i", index=145, line=12, column=87, role=Read, code=Ordinary}
-uses	37	{name="console", index=150, line=14, column=1, role=Read, code=Ordinary}
-uses	38	{name="log", index=152, line=14, column=9, role=Field, code=Ordinary}
-uses	39	{name="main", index=154, line=14, column=13, role=Read, code=Ordinary}
+uses	37	{name="print_line", index=150, line=14, column=1, role=Read, code=Ordinary}
+uses	38	{name="main", index=153, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	77
 ghost_names	0
@@ -76,11 +75,10 @@ bodies	3	{first=145, past=146}
 bodies	4	{first=108, past=149}
 loop_bodies	1
 loop_bodies	0	{line=5, first=73, past=76}
-sites	4
+sites	3
 sites	0	{index=93, kind=Called("forEach")}
 sites	1	{index=112, kind=Called("from")}
 sites	2	{index=131, kind=Called("from")}
-sites	3	{index=152, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=36, line=3, column=42}, body=Framed({open=312, close=454}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=22}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=28}], result_said=true, bound_to=""}
 loop_claims	0

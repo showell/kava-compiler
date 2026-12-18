@@ -5,5 +5,5 @@ declared-fields	0
 bindings	1
 binding	0	3	7	string
 expressions	1
-expression	0	4	25	Call	string
+expression	0	4	24	Call	string
 signatures	0

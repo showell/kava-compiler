@@ -3,7 +3,7 @@ file	"array-booleans.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	64
+uses	61
 uses	0	{name="sieve", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
 uses	2	{name="prime", index=7, line=4, column=9, role=Bound, code=Ordinary}
@@ -47,27 +47,24 @@ uses	39	{name="count", index=135, line=19, column=5, role=Updated, code=Ordinary
 uses	40	{name="list", index=138, line=20, column=5, role=Assigned, code=Ordinary}
 uses	41	{name="list", index=140, line=20, column=12, role=Read, code=Ordinary}
 uses	42	{name="i", index=142, line=20, column=19, role=Read, code=Ordinary}
-uses	43	{name="console", index=148, line=23, column=1, role=Read, code=Ordinary}
-uses	44	{name="log", index=150, line=23, column=9, role=Field, code=Ordinary}
-uses	45	{name="count", index=152, line=23, column=13, role=Read, code=Ordinary}
-uses	46	{name="list", index=154, line=23, column=20, role=Read, code=Ordinary}
-uses	47	{name="flags", index=158, line=24, column=7, role=Bound, code=Ordinary}
-uses	48	{name="flags", index=168, line=25, column=1, role=Read, code=Ordinary}
-uses	49	{name="push", index=170, line=25, column=7, role=Field, code=Ordinary}
-uses	50	{name="flags", index=173, line=25, column=13, role=Read, code=Ordinary}
-uses	51	{name="flags", index=179, line=26, column=1, role=Read, code=Ordinary}
-uses	52	{name="flags", index=184, line=26, column=12, role=Read, code=Ordinary}
-uses	53	{name="flags", index=189, line=26, column=24, role=Read, code=Ordinary}
-uses	54	{name="f", index=197, line=27, column=12, role=Bound, code=Ordinary}
-uses	55	{name="flags", index=199, line=27, column=17, role=Read, code=Ordinary}
-uses	56	{name="console", index=201, line=27, column=24, role=Read, code=Ordinary}
-uses	57	{name="log", index=203, line=27, column=32, role=Field, code=Ordinary}
-uses	58	{name="f", index=205, line=27, column=36, role=Read, code=Ordinary}
-uses	59	{name="console", index=208, line=28, column=1, role=Read, code=Ordinary}
-uses	60	{name="log", index=210, line=28, column=9, role=Field, code=Ordinary}
-uses	61	{name="flags", index=212, line=28, column=13, role=Read, code=Ordinary}
-uses	62	{name="flags", index=219, line=28, column=32, role=Read, code=Ordinary}
-uses	63	{name="length", index=221, line=28, column=38, role=Field, code=Ordinary}
+uses	43	{name="print_line", index=148, line=23, column=1, role=Read, code=Ordinary}
+uses	44	{name="count", index=151, line=23, column=15, role=Read, code=Ordinary}
+uses	45	{name="list", index=153, line=23, column=24, role=Read, code=Ordinary}
+uses	46	{name="flags", index=158, line=24, column=7, role=Bound, code=Ordinary}
+uses	47	{name="flags", index=168, line=25, column=1, role=Read, code=Ordinary}
+uses	48	{name="push", index=170, line=25, column=7, role=Field, code=Ordinary}
+uses	49	{name="flags", index=173, line=25, column=13, role=Read, code=Ordinary}
+uses	50	{name="flags", index=179, line=26, column=1, role=Read, code=Ordinary}
+uses	51	{name="flags", index=184, line=26, column=12, role=Read, code=Ordinary}
+uses	52	{name="flags", index=189, line=26, column=24, role=Read, code=Ordinary}
+uses	53	{name="f", index=197, line=27, column=12, role=Bound, code=Ordinary}
+uses	54	{name="flags", index=199, line=27, column=17, role=Read, code=Ordinary}
+uses	55	{name="print_line", index=201, line=27, column=24, role=Read, code=Ordinary}
+uses	56	{name="f", index=204, line=27, column=38, role=Read, code=Ordinary}
+uses	57	{name="print_line", index=208, line=28, column=1, role=Read, code=Ordinary}
+uses	58	{name="flags", index=211, line=28, column=15, role=Read, code=Ordinary}
+uses	59	{name="flags", index=218, line=28, column=36, role=Read, code=Ordinary}
+uses	60	{name="length", index=220, line=28, column=42, role=Field, code=Ordinary}
 constants	4
 constants	0	7
 constants	1	93
@@ -89,14 +86,11 @@ loop_bodies	1	{line=8, first=79, past=86}
 loop_bodies	2	{line=6, first=51, past=88}
 loop_bodies	3	{line=17, first=126, past=148}
 loop_bodies	4	{line=27, first=201, past=208}
-sites	7
+sites	4
 sites	0	{index=28, kind=Called("push")}
 sites	1	{index=75, kind=GrownBy("j")}
 sites	2	{index=140, kind=GrownBy("list")}
-sites	3	{index=150, kind=Called("log")}
-sites	4	{index=170, kind=Called("push")}
-sites	5	{index=203, kind=Called("log")}
-sites	6	{index=210, kind=Called("log")}
+sites	3	{index=170, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0

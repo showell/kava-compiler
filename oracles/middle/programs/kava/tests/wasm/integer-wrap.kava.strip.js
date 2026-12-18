@@ -24,4 +24,4 @@ for (const a of tops) {
 console.log(quotients);
 let h = 0;
 for (let i = 0; i < 1000; i++) h = (((h) * 31 + (i)) | 0);
-console.log(h);
+console.log(`${h}`);

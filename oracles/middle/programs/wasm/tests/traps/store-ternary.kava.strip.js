@@ -4,4 +4,4 @@ function g(c) {
   c ? (xs[1] = 2) : (xs[5] = 3);
   return xs.length;
 }
-console.log(g(false));
+console.log(`${g(false)}`);

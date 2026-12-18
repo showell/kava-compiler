@@ -3,6 +3,6 @@ function main() {
   let s = "";
   for (let i = 0; i < 3; i++) s = s + "a";
   const f = () => 1;
-  console.log(s, f());
+  console.log(`${s} ${f()}`);
 }
 main();

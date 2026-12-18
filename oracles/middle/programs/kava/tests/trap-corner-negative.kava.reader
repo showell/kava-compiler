@@ -37,7 +37,7 @@ checked_edits	19	{start=749, end=749, text=" if (!($kava_is_i64(result))) $kava_
 checked_edits	20	{start=760, end=771, text=""}
 checked_edits	21	{start=794, end=794, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (trap-corner-negative.kava, line 17)\");"}
 body_wraps	0
-uses	40
+uses	36
 uses	0	{name="below", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=16, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=8, column=31, role=Bound, code=Ordinary}
@@ -62,22 +62,18 @@ uses	20	{name="xs", index=79, line=14, column=11, role=Read, code=Ordinary}
 uses	21	{name="length", index=81, line=14, column=14, role=Field, code=Ordinary}
 uses	22	{name="t", index=84, line=14, column=29, role=Read, code=Ordinary}
 uses	23	{name="xs", index=92, line=17, column=7, role=Bound, code=Ordinary}
-uses	24	{name="console", index=106, line=18, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=108, line=18, column=9, role=Field, code=Ordinary}
-uses	26	{name="below", index=110, line=18, column=13, role=Read, code=Ordinary}
-uses	27	{name="xs", index=112, line=18, column=19, role=Read, code=Ordinary}
-uses	28	{name="console", index=124, line=19, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=126, line=19, column=9, role=Field, code=Ordinary}
-uses	30	{name="below", index=128, line=19, column=13, role=Read, code=Ordinary}
-uses	31	{name="xs", index=130, line=19, column=19, role=Read, code=Ordinary}
-uses	32	{name="console", index=142, line=20, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=144, line=20, column=9, role=Field, code=Ordinary}
-uses	34	{name="below", index=146, line=20, column=13, role=Read, code=Ordinary}
-uses	35	{name="xs", index=148, line=20, column=19, role=Read, code=Ordinary}
-uses	36	{name="console", index=160, line=21, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=162, line=21, column=9, role=Field, code=Ordinary}
-uses	38	{name="below", index=164, line=21, column=13, role=Read, code=Ordinary}
-uses	39	{name="xs", index=166, line=21, column=19, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=106, line=18, column=1, role=Read, code=Ordinary}
+uses	25	{name="below", index=109, line=18, column=15, role=Read, code=Ordinary}
+uses	26	{name="xs", index=111, line=18, column=21, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=124, line=19, column=1, role=Read, code=Ordinary}
+uses	28	{name="below", index=127, line=19, column=15, role=Read, code=Ordinary}
+uses	29	{name="xs", index=129, line=19, column=21, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=142, line=20, column=1, role=Read, code=Ordinary}
+uses	31	{name="below", index=145, line=20, column=15, role=Read, code=Ordinary}
+uses	32	{name="xs", index=147, line=20, column=21, role=Read, code=Ordinary}
+uses	33	{name="print_line", index=160, line=21, column=1, role=Read, code=Ordinary}
+uses	34	{name="below", index=163, line=21, column=15, role=Read, code=Ordinary}
+uses	35	{name="xs", index=165, line=21, column=21, role=Read, code=Ordinary}
 constants	6
 constants	0	29
 constants	1	38
@@ -91,11 +87,7 @@ loops	0
 bodies	1
 bodies	0	{first=28, past=90}
 loop_bodies	0
-sites	4
-sites	0	{index=108, kind=Called("log")}
-sites	1	{index=126, kind=Called("log")}
-sites	2	{index=144, kind=Called("log")}
-sites	3	{index=162, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

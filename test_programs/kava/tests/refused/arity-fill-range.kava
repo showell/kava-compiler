@@ -2,4 +2,4 @@
 // `fill` fills the whole array; a part is a loop.
 const xs: i64[] = [0, 0, 0];
 xs.fill(7, 1, 2);
-console.log(xs.join(","));
+print_line(`${xs.join(",")}`);

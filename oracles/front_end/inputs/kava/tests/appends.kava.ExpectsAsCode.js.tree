@@ -347,61 +347,66 @@ a	131	3	28	40
 a	124	3	28	17
 n	116	statements	Expression
 n	136	1	Call
-n	137	1	Member
-n	138	1	Name
-a	139	1	console
-a	139	2	Global	0
-a	139	3	29	7
-a	138	2	log
-a	138	3	29	14
+n	137	1	Name
+a	138	1	print_line
+a	138	2	Global	19
+a	138	3	29	7
 n	137	2	Single
-n	140	1	Name
+n	139	1	Template
+a	140	1	
+a	140	1	 
+a	140	1	 
+a	140	1	 
+a	140	1	 
+a	140	1	
+n	140	2	Name
 a	141	1	i
 a	141	2	Local	0	0
-a	141	3	29	19
-n	137	2	Single
-n	142	1	Member
-n	143	1	Name
-a	144	1	s
-a	144	2	Local	1	0
-a	144	3	29	22
-a	143	2	length
-a	143	3	29	23
-n	137	2	Single
-n	145	1	Index
-n	146	1	Name
-a	147	1	s
-a	147	2	Local	1	0
-a	147	3	29	32
-n	146	2	Number
-a	148	1	0000000000000000
-a	148	2	Integer
-a	146	3	29	33
-n	137	2	Single
-n	149	1	Index
-n	150	1	Name
-a	151	1	s
-a	151	2	Local	1	0
-a	151	3	29	38
-n	150	2	Name
-a	152	1	i
-a	152	2	Local	0	0
-a	152	3	29	40
-a	150	3	29	39
-n	137	2	Single
-n	153	1	Call
-n	154	1	Member
-n	155	1	Name
-a	156	1	s
-a	156	2	Local	1	0
-a	156	3	29	44
-a	155	2	indexOf
-a	155	3	29	45
-n	154	2	Single
-n	157	1	Text
-a	158	1	z
-a	154	3	29	53
-a	137	3	29	18
+a	141	3	29	21
+n	140	2	Member
+n	142	1	Name
+a	143	1	s
+a	143	2	Local	1	0
+a	143	3	29	26
+a	142	2	length
+a	142	3	29	27
+n	140	2	Index
+n	144	1	Name
+a	145	1	s
+a	145	2	Local	1	0
+a	145	3	29	38
+n	144	2	Number
+a	146	1	0000000000000000
+a	146	2	Integer
+a	144	3	29	39
+n	140	2	Index
+n	147	1	Name
+a	148	1	s
+a	148	2	Local	1	0
+a	148	3	29	46
+n	147	2	Name
+a	149	1	i
+a	149	2	Local	0	0
+a	149	3	29	48
+a	147	3	29	47
+n	140	2	Call
+n	150	1	Member
+n	151	1	Name
+a	152	1	s
+a	152	2	Local	1	0
+a	152	3	29	54
+a	151	2	indexOf
+a	151	3	29	55
+n	150	2	Single
+n	153	1	Text
+a	154	1	z
+a	150	3	29	63
+a	140	3	29	19
+a	140	3	29	24
+a	140	3	29	36
+a	140	3	29	44
+a	140	3	29	52
+a	137	3	29	17
 n	116	scoping	Unscoped
 a	116	capture	CapturesNothing
 n	109	3	Empty
@@ -409,524 +414,541 @@ n	94	scoping	Unscoped
 a	94	capture	CapturesNothing
 a	79	capture	CapturesNothing
 n	57	statements	Expression
+n	158	1	Assign
+n	159	1	ToName
+a	160	1	s
+a	160	2	Local	0	0
+a	160	3	32	3
+a	159	2	Combine	Add
+n	159	3	Number
+a	161	1	401c000000000000
+a	161	2	Integer
+a	159	4	32	3
+n	57	statements	Expression
 n	162	1	Assign
 n	163	1	ToName
 a	164	1	s
 a	164	2	Local	0	0
-a	164	3	32	3
+a	164	3	33	3
 a	163	2	Combine	Add
-n	163	3	Number
-a	165	1	401c000000000000
-a	165	2	Integer
-a	163	4	32	3
+n	163	3	Text
+a	165	1	!
+a	163	4	33	3
 n	57	statements	Expression
-n	166	1	Assign
-n	167	1	ToName
-a	168	1	s
-a	168	2	Local	0	0
-a	168	3	33	3
-a	167	2	Combine	Add
-n	167	3	Text
-a	169	1	!
-a	167	4	33	3
+n	166	1	Call
+n	167	1	Name
+a	168	1	print_line
+a	168	2	Global	19
+a	168	3	34	3
+n	167	2	Single
+n	169	1	Template
+a	170	1	
+a	170	1	 
+a	170	1	 
+a	170	1	 
+a	170	1	
+n	170	2	Member
+n	171	1	Name
+a	172	1	s
+a	172	2	Local	0	0
+a	172	3	34	17
+a	171	2	length
+a	171	3	34	18
+n	170	2	Index
+n	173	1	Name
+a	174	1	s
+a	174	2	Local	0	0
+a	174	3	34	29
+n	173	2	Binary
+a	175	1	Subtract
+n	175	2	Member
+n	176	1	Name
+a	177	1	s
+a	177	2	Local	0	0
+a	177	3	34	31
+a	176	2	length
+a	176	3	34	32
+n	175	3	Number
+a	178	1	4000000000000000
+a	178	2	Integer
+a	175	4	34	40
+a	173	3	34	30
+n	170	2	Index
+n	179	1	Name
+a	180	1	s
+a	180	2	Local	0	0
+a	180	3	34	48
+n	179	2	Binary
+a	181	1	Subtract
+n	181	2	Member
+n	182	1	Name
+a	183	1	s
+a	183	2	Local	0	0
+a	183	3	34	50
+a	182	2	length
+a	182	3	34	51
+n	181	3	Number
+a	184	1	3ff0000000000000
+a	184	2	Integer
+a	181	4	34	59
+a	179	3	34	49
+n	170	2	Binary
+a	185	1	Add
+n	185	2	Text
+a	186	1	s ends 
+n	185	3	Index
+n	187	1	Name
+a	188	1	s
+a	188	2	Local	0	0
+a	188	3	34	79
+n	187	2	Binary
+a	189	1	Subtract
+n	189	2	Member
+n	190	1	Name
+a	191	1	s
+a	191	2	Local	0	0
+a	191	3	34	81
+a	190	2	length
+a	190	3	34	82
+n	189	3	Number
+a	192	1	3ff0000000000000
+a	192	2	Integer
+a	189	4	34	90
+a	187	3	34	80
+a	185	4	34	77
+a	170	3	34	15
+a	170	3	34	27
+a	170	3	34	46
+a	170	3	34	65
+a	167	3	34	13
 n	57	statements	Expression
-n	170	1	Call
-n	171	1	Member
-n	172	1	Name
-a	173	1	console
-a	173	2	Global	0
-a	173	3	34	3
-a	172	2	log
-a	172	3	34	10
-n	171	2	Single
-n	174	1	Member
-n	175	1	Name
-a	176	1	s
-a	176	2	Local	0	0
-a	176	3	34	15
-a	175	2	length
-a	175	3	34	16
-n	171	2	Single
-n	177	1	Index
-n	178	1	Name
-a	179	1	s
-a	179	2	Local	0	0
-a	179	3	34	25
-n	178	2	Binary
-a	180	1	Subtract
-n	180	2	Member
-n	181	1	Name
-a	182	1	s
-a	182	2	Local	0	0
-a	182	3	34	27
-a	181	2	length
-a	181	3	34	28
-n	180	3	Number
-a	183	1	4000000000000000
-a	183	2	Integer
-a	180	4	34	36
-a	178	3	34	26
-n	171	2	Single
-n	184	1	Index
-n	185	1	Name
-a	186	1	s
-a	186	2	Local	0	0
-a	186	3	34	42
-n	185	2	Binary
-a	187	1	Subtract
-n	187	2	Member
-n	188	1	Name
-a	189	1	s
-a	189	2	Local	0	0
-a	189	3	34	44
-a	188	2	length
-a	188	3	34	45
-n	187	3	Number
-a	190	1	3ff0000000000000
-a	190	2	Integer
-a	187	4	34	53
-a	185	3	34	43
-n	171	2	Single
-n	191	1	Binary
-a	192	1	Add
-n	192	2	Text
-a	193	1	s ends 
-n	192	3	Index
+n	193	1	Call
 n	194	1	Name
-a	195	1	s
-a	195	2	Local	0	0
-a	195	3	34	71
-n	194	2	Binary
-a	196	1	Subtract
-n	196	2	Member
-n	197	1	Name
-a	198	1	s
-a	198	2	Local	0	0
-a	198	3	34	73
-a	197	2	length
-a	197	3	34	74
-n	196	3	Number
-a	199	1	3ff0000000000000
-a	199	2	Integer
-a	196	4	34	82
-a	194	3	34	72
-a	192	4	34	69
-a	171	3	34	14
+a	195	1	print_line
+a	195	2	Global	19
+a	195	3	35	3
+n	194	2	Single
+n	196	1	Template
+a	197	1	
+a	197	1	
+n	197	2	Call
+n	198	1	Name
+a	199	1	lengths
+a	199	2	Local	1	2
+a	199	3	35	17
+n	198	2	Single
+n	200	1	Name
+a	201	1	seen
+a	201	2	Local	0	1
+a	201	3	35	25
+a	198	3	35	24
+a	197	3	35	15
+a	194	3	35	13
 n	57	statements	Expression
-n	200	1	Call
-n	201	1	Member
-n	202	1	Name
-a	203	1	console
-a	203	2	Global	0
-a	203	3	35	3
-a	202	2	log
-a	202	3	35	10
-n	201	2	Single
-n	204	1	Call
-n	205	1	Name
-a	206	1	lengths
-a	206	2	Local	1	2
-a	206	3	35	15
-n	205	2	Single
+n	202	1	Call
+n	203	1	Name
+a	204	1	print_line
+a	204	2	Global	19
+a	204	3	36	3
+n	203	2	Single
+n	205	1	Template
+a	206	1	
+a	206	1	 
+a	206	1	 
+a	206	1	
+n	206	2	Index
 n	207	1	Name
 a	208	1	seen
 a	208	2	Local	0	1
-a	208	3	35	23
-a	205	3	35	22
-a	201	3	35	14
-n	57	statements	Expression
-n	209	1	Call
-n	210	1	Member
+a	208	3	36	17
+n	207	2	Text
+a	209	1	a
+a	207	3	36	21
+n	206	2	Binary
+a	210	1	StrictEqual
+n	210	2	Index
 n	211	1	Name
-a	212	1	console
-a	212	2	Global	0
-a	212	3	36	3
-a	211	2	log
-a	211	3	36	10
-n	210	2	Single
-n	213	1	Index
-n	214	1	Name
-a	215	1	seen
-a	215	2	Local	0	1
-a	215	3	36	15
-n	214	2	Text
-a	216	1	a
-a	214	3	36	19
-n	210	2	Single
-n	217	1	Binary
-a	218	1	StrictEqual
-n	218	2	Index
-n	219	1	Name
-a	220	1	seen
-a	220	2	Local	0	1
-a	220	3	36	26
-n	219	2	Name
-a	221	1	s
-a	221	2	Local	0	0
-a	221	3	36	31
-a	219	3	36	30
-n	218	3	Undefined
-a	218	4	36	34
-n	210	2	Single
-n	223	1	Member
-n	224	1	Name
-a	225	1	counts
-a	225	2	Local	0	2
-a	225	3	36	49
-a	224	2	size
-a	224	3	36	55
-a	210	3	36	14
+a	212	1	seen
+a	212	2	Local	0	1
+a	212	3	36	30
+n	211	2	Name
+a	213	1	s
+a	213	2	Local	0	0
+a	213	3	36	35
+a	211	3	36	34
+n	210	3	Undefined
+a	210	4	36	38
+n	206	2	Member
+n	215	1	Name
+a	216	1	counts
+a	216	2	Local	0	2
+a	216	3	36	55
+a	215	2	size
+a	215	3	36	61
+a	206	3	36	15
+a	206	3	36	28
+a	206	3	36	53
+a	203	3	36	13
 n	57	statements	Declare
-a	226	1	Const
-n	226	2	Declarator
-n	227	pattern	Leaf
-n	228	1	ToName
-a	229	1	literal
-a	229	2	Local	0	3
-a	229	3	37	9
-n	227	init	Initialized
-n	230	1	Text
-a	231	1	kept
-a	227	at	37	9
+a	217	1	Const
+n	217	2	Declarator
+n	218	pattern	Leaf
+n	219	1	ToName
+a	220	1	literal
+a	220	2	Local	0	3
+a	220	3	37	9
+n	218	init	Initialized
+n	221	1	Text
+a	222	1	kept
+a	218	at	37	9
 n	57	statements	Declare
-a	232	1	Let
-n	232	2	Declarator
-n	233	pattern	Leaf
-n	234	1	ToName
-a	235	1	t
-a	235	2	Local	0	4
-a	235	3	38	11
-n	233	init	Initialized
+a	223	1	Let
+n	223	2	Declarator
+n	224	pattern	Leaf
+n	225	1	ToName
+a	226	1	t
+a	226	2	Local	0	4
+a	226	3	38	11
+n	224	init	Initialized
+n	227	1	Name
+a	228	1	literal
+a	228	2	Local	0	3
+a	228	3	38	23
+a	224	at	38	11
+n	57	statements	Expression
+n	229	1	Assign
+n	230	1	ToName
+a	231	1	t
+a	231	2	Local	0	4
+a	231	3	39	3
+a	230	2	Set
+n	230	3	Binary
+a	232	1	Add
+n	232	2	Name
+a	233	1	t
+a	233	2	Local	0	4
+a	233	3	39	7
+n	232	3	Text
+a	234	1	s
+a	232	4	39	9
+a	230	4	39	3
+n	57	statements	Expression
+n	235	1	Call
 n	236	1	Name
-a	237	1	literal
-a	237	2	Local	0	3
-a	237	3	38	23
-a	233	at	38	11
-n	57	statements	Expression
-n	238	1	Assign
-n	239	1	ToName
-a	240	1	t
-a	240	2	Local	0	4
-a	240	3	39	3
-a	239	2	Set
-n	239	3	Binary
-a	241	1	Add
-n	241	2	Name
-a	242	1	t
-a	242	2	Local	0	4
-a	242	3	39	7
-n	241	3	Text
-a	243	1	s
-a	241	4	39	9
-a	239	4	39	3
-n	57	statements	Expression
-n	244	1	Call
-n	245	1	Member
-n	246	1	Name
-a	247	1	console
-a	247	2	Global	0
-a	247	3	40	3
-a	246	2	log
-a	246	3	40	10
-n	245	2	Single
-n	248	1	Name
-a	249	1	literal
-a	249	2	Local	0	3
-a	249	3	40	15
-n	245	2	Single
-n	250	1	Name
-a	251	1	t
-a	251	2	Local	0	4
-a	251	3	40	24
-a	245	3	40	14
+a	237	1	print_line
+a	237	2	Global	19
+a	237	3	40	3
+n	236	2	Single
+n	238	1	Template
+a	239	1	
+a	239	1	 
+a	239	1	
+n	239	2	Name
+a	240	1	literal
+a	240	2	Local	0	3
+a	240	3	40	17
+n	239	2	Name
+a	241	1	t
+a	241	2	Local	0	4
+a	241	3	40	28
+a	239	3	40	15
+a	239	3	40	26
+a	236	3	40	13
 n	57	statements	Declare
-a	252	1	Const
-n	252	2	Declarator
-n	253	pattern	Leaf
-n	254	1	ToName
-a	255	1	n
-a	255	2	Local	0	5
-a	255	3	41	9
-n	253	init	Initialized
-n	256	1	Call
-n	257	1	Name
-a	258	1	keep
-a	258	2	Local	1	0
-a	258	3	41	13
-n	257	2	Single
-n	259	1	Name
-a	260	1	s
-a	260	2	Local	0	0
-a	260	3	41	22
-a	257	3	41	17
-a	253	at	41	9
+a	242	1	Const
+n	242	2	Declarator
+n	243	pattern	Leaf
+n	244	1	ToName
+a	245	1	n
+a	245	2	Local	0	5
+a	245	3	41	9
+n	243	init	Initialized
+n	246	1	Call
+n	247	1	Name
+a	248	1	keep
+a	248	2	Local	1	0
+a	248	3	41	13
+n	247	2	Single
+n	249	1	Name
+a	250	1	s
+a	250	2	Local	0	0
+a	250	3	41	22
+a	247	3	41	17
+a	243	at	41	9
 n	57	statements	Expression
-n	261	1	Assign
-n	262	1	ToName
-a	263	1	s
-a	263	2	Local	0	0
-a	263	3	42	3
-a	262	2	Set
-n	262	3	Text
-a	264	1	again
-a	262	4	42	3
+n	251	1	Assign
+n	252	1	ToName
+a	253	1	s
+a	253	2	Local	0	0
+a	253	3	42	3
+a	252	2	Set
+n	252	3	Text
+a	254	1	again
+a	252	4	42	3
 n	57	statements	Expression
-n	265	1	Assign
-n	266	1	ToName
+n	255	1	Assign
+n	256	1	ToName
+a	257	1	s
+a	257	2	Local	0	0
+a	257	3	43	3
+a	256	2	Set
+n	256	3	Binary
+a	258	1	Add
+n	258	2	Name
+a	259	1	s
+a	259	2	Local	0	0
+a	259	3	43	7
+n	258	3	Text
+a	260	1	!
+a	258	4	43	9
+a	256	4	43	3
+n	57	statements	Expression
+n	261	1	Call
+n	262	1	Name
+a	263	1	print_line
+a	263	2	Global	19
+a	263	3	44	3
+n	262	2	Single
+n	264	1	Template
+a	265	1	
+a	265	1	 
+a	265	1	 
+a	265	1	
+n	265	2	Name
+a	266	1	n
+a	266	2	Local	0	5
+a	266	3	44	17
+n	265	2	Name
 a	267	1	s
 a	267	2	Local	0	0
-a	267	3	43	3
-a	266	2	Set
-n	266	3	Binary
-a	268	1	Add
-n	268	2	Name
-a	269	1	s
-a	269	2	Local	0	0
-a	269	3	43	7
-n	268	3	Text
-a	270	1	!
-a	268	4	43	9
-a	266	4	43	3
-n	57	statements	Expression
-n	271	1	Call
-n	272	1	Member
-n	273	1	Name
-a	274	1	console
-a	274	2	Global	0
-a	274	3	44	3
-a	273	2	log
-a	273	3	44	10
-n	272	2	Single
-n	275	1	Name
-a	276	1	n
-a	276	2	Local	0	5
-a	276	3	44	15
-n	272	2	Single
-n	277	1	Name
-a	278	1	s
-a	278	2	Local	0	0
-a	278	3	44	18
-n	272	2	Single
-n	279	1	Name
-a	280	1	literal
-a	280	2	Local	0	3
-a	280	3	44	21
-a	272	3	44	14
+a	267	3	44	22
+n	265	2	Name
+a	268	1	literal
+a	268	2	Local	0	3
+a	268	3	44	27
+a	265	3	44	15
+a	265	3	44	20
+a	265	3	44	25
+a	262	3	44	13
 n	57	statements	Declare
-a	281	1	Const
-n	281	2	Declarator
-n	282	pattern	Leaf
-n	283	1	ToName
-a	284	1	g
-a	284	2	Local	0	6
-a	284	3	45	9
-n	282	init	Initialized
-n	285	1	Call
-n	286	1	Name
-a	287	1	grown
-a	287	2	Local	1	1
-a	287	3	45	13
-n	286	2	Single
-n	288	1	Text
-a	289	1	ab
-n	286	2	Single
-n	290	1	Number
-a	291	1	40a7700000000000
-a	291	2	Integer
-a	286	3	45	18
-a	282	at	45	9
+a	269	1	Const
+n	269	2	Declarator
+n	270	pattern	Leaf
+n	271	1	ToName
+a	272	1	g
+a	272	2	Local	0	6
+a	272	3	45	9
+n	270	init	Initialized
+n	273	1	Call
+n	274	1	Name
+a	275	1	grown
+a	275	2	Local	1	1
+a	275	3	45	13
+n	274	2	Single
+n	276	1	Text
+a	277	1	ab
+n	274	2	Single
+n	278	1	Number
+a	279	1	40a7700000000000
+a	279	2	Integer
+a	274	3	45	18
+a	270	at	45	9
 n	57	statements	Expression
-n	292	1	Call
-n	293	1	Member
-n	294	1	Name
-a	295	1	console
-a	295	2	Global	0
-a	295	3	46	3
-a	294	2	log
-a	294	3	46	10
-n	293	2	Single
-n	296	1	Member
-n	297	1	Name
-a	298	1	g
-a	298	2	Local	0	6
-a	298	3	46	15
-a	297	2	length
-a	297	3	46	16
-n	293	2	Single
-n	299	1	Call
+n	280	1	Call
+n	281	1	Name
+a	282	1	print_line
+a	282	2	Global	19
+a	282	3	46	3
+n	281	2	Single
+n	283	1	Template
+a	284	1	
+a	284	1	 
+a	284	1	 
+a	284	1	
+n	284	2	Member
+n	285	1	Name
+a	286	1	g
+a	286	2	Local	0	6
+a	286	3	46	17
+a	285	2	length
+a	285	3	46	18
+n	284	2	Call
+n	287	1	Member
+n	288	1	Name
+a	289	1	g
+a	289	2	Local	0	6
+a	289	3	46	29
+a	288	2	slice
+a	288	3	46	30
+n	287	2	Single
+n	290	1	Number
+a	291	1	0000000000000000
+a	291	2	Integer
+n	287	2	Single
+n	292	1	Number
+a	293	1	4018000000000000
+a	293	2	Integer
+a	287	3	46	36
+n	284	2	Call
+n	294	1	Member
+n	295	1	Name
+a	296	1	g
+a	296	2	Local	0	6
+a	296	3	46	46
+a	295	2	slice
+a	295	3	46	47
+n	294	2	Single
+n	297	1	Unary
+a	298	1	Negate
+n	298	2	Number
+a	299	1	4010000000000000
+a	299	2	Integer
+a	298	3	46	54
+n	294	2	Single
 n	300	1	Member
 n	301	1	Name
 a	302	1	g
 a	302	2	Local	0	6
-a	302	3	46	25
-a	301	2	slice
-a	301	3	46	26
-n	300	2	Single
-n	303	1	Number
-a	304	1	0000000000000000
-a	304	2	Integer
-n	300	2	Single
-n	305	1	Number
-a	306	1	4018000000000000
-a	306	2	Integer
-a	300	3	46	32
-n	293	2	Single
-n	307	1	Call
-n	308	1	Member
-n	309	1	Name
-a	310	1	g
-a	310	2	Local	0	6
-a	310	3	46	40
-a	309	2	slice
-a	309	3	46	41
-n	308	2	Single
-n	311	1	Unary
-a	312	1	Negate
-n	312	2	Number
-a	313	1	4010000000000000
-a	313	2	Integer
-a	312	3	46	48
-n	308	2	Single
-n	314	1	Member
-n	315	1	Name
-a	316	1	g
-a	316	2	Local	0	6
-a	316	3	46	52
-a	315	2	length
-a	315	3	46	53
-a	308	3	46	47
-a	293	3	46	14
+a	302	3	46	58
+a	301	2	length
+a	301	3	46	59
+a	294	3	46	53
+a	284	3	46	15
+a	284	3	46	27
+a	284	3	46	44
+a	281	3	46	13
 n	57	statements	Declare
-a	317	1	Let
-n	317	2	Declarator
-n	318	pattern	Leaf
-n	319	1	ToName
-a	320	1	sum
-a	320	2	Local	0	7
-a	320	3	47	7
-n	318	init	Initialized
-n	321	1	Number
-a	322	1	0000000000000000
-a	322	2	Integer
-a	318	at	47	7
+a	303	1	Let
+n	303	2	Declarator
+n	304	pattern	Leaf
+n	305	1	ToName
+a	306	1	sum
+a	306	2	Local	0	7
+a	306	3	47	7
+n	304	init	Initialized
+n	307	1	Number
+a	308	1	0000000000000000
+a	308	2	Integer
+a	304	at	47	7
 n	57	statements	For
-n	323	1	ForLoop
-a	324	names	i
-n	324	init	Declare
-a	325	1	Let
-n	325	2	Declarator
-n	326	pattern	Leaf
-n	327	1	ToName
-a	328	1	i
-a	328	2	Local	0	0
-a	328	3	48	12
-n	326	init	Initialized
-n	329	1	Number
-a	330	1	0000000000000000
-a	330	2	Integer
-a	326	at	48	12
-n	324	test	Tested
-n	331	1	Binary
-a	332	1	Less
-n	332	2	Name
-a	333	1	i
-a	333	2	Local	0	0
-a	333	3	48	19
-n	332	3	Member
-n	334	1	Name
-a	335	1	g
-a	335	2	Local	1	6
-a	335	3	48	23
-a	334	2	length
-a	334	3	48	24
-a	332	4	48	21
-n	324	update	Updated
-n	336	1	Update
-n	337	1	ToName
+n	309	1	ForLoop
+a	310	names	i
+n	310	init	Declare
+a	311	1	Let
+n	311	2	Declarator
+n	312	pattern	Leaf
+n	313	1	ToName
+a	314	1	i
+a	314	2	Local	0	0
+a	314	3	48	12
+n	312	init	Initialized
+n	315	1	Number
+a	316	1	0000000000000000
+a	316	2	Integer
+a	312	at	48	12
+n	310	test	Tested
+n	317	1	Binary
+a	318	1	Less
+n	318	2	Name
+a	319	1	i
+a	319	2	Local	0	0
+a	319	3	48	19
+n	318	3	Member
+n	320	1	Name
+a	321	1	g
+a	321	2	Local	1	6
+a	321	3	48	23
+a	320	2	length
+a	320	3	48	24
+a	318	4	48	21
+n	310	update	Updated
+n	322	1	Update
+n	323	1	ToName
+a	324	1	i
+a	324	2	Local	0	0
+a	324	3	48	33
+a	323	2	Increment
+a	323	3	Postfix
+a	323	4	48	33
+n	310	body	Expression
+n	325	1	Assign
+n	326	1	ToName
+a	327	1	sum
+a	327	2	Local	1	7
+a	327	3	48	38
+a	326	2	Set
+n	326	3	Binary
+a	328	1	Remainder
+n	328	2	Binary
+a	329	1	Add
+n	329	2	Name
+a	330	1	sum
+a	330	2	Local	1	7
+a	330	3	48	45
+n	329	3	Binary
+a	331	1	Multiply
+n	331	2	Call
+n	332	1	Member
+n	333	1	Name
+a	334	1	g
+a	334	2	Local	1	6
+a	334	3	48	51
+a	333	2	charCodeAt
+a	333	3	48	52
+n	332	2	Single
+n	335	1	Name
+a	336	1	i
+a	336	2	Local	0	0
+a	336	3	48	64
+a	332	3	48	63
+n	331	3	Binary
+a	337	1	Remainder
+n	337	2	Name
 a	338	1	i
 a	338	2	Local	0	0
-a	338	3	48	33
-a	337	2	Increment
-a	337	3	Postfix
-a	337	4	48	33
-n	324	body	Expression
-n	339	1	Assign
-n	340	1	ToName
-a	341	1	sum
-a	341	2	Local	1	7
-a	341	3	48	38
-a	340	2	Set
-n	340	3	Binary
-a	342	1	Remainder
-n	342	2	Binary
-a	343	1	Add
-n	343	2	Name
-a	344	1	sum
-a	344	2	Local	1	7
-a	344	3	48	45
-n	343	3	Binary
-a	345	1	Multiply
-n	345	2	Call
-n	346	1	Member
-n	347	1	Name
-a	348	1	g
-a	348	2	Local	1	6
-a	348	3	48	51
-a	347	2	charCodeAt
-a	347	3	48	52
-n	346	2	Single
-n	349	1	Name
-a	350	1	i
-a	350	2	Local	0	0
-a	350	3	48	64
-a	346	3	48	63
-n	345	3	Binary
-a	351	1	Remainder
-n	351	2	Name
-a	352	1	i
-a	352	2	Local	0	0
-a	352	3	48	70
-n	351	3	Number
-a	353	1	401c000000000000
-a	353	2	Integer
-a	351	4	48	72
-a	345	4	48	67
-a	343	4	48	49
-n	342	3	Number
-a	354	1	412e848600000000
-a	354	2	Integer
-a	342	4	48	78
-a	340	4	48	38
-a	324	capture	CapturesNothing
+a	338	3	48	70
+n	337	3	Number
+a	339	1	401c000000000000
+a	339	2	Integer
+a	337	4	48	72
+a	331	4	48	67
+a	329	4	48	49
+n	328	3	Number
+a	340	1	412e848600000000
+a	340	2	Integer
+a	328	4	48	78
+a	326	4	48	38
+a	310	capture	CapturesNothing
 n	57	statements	Expression
-n	355	1	Call
-n	356	1	Member
-n	357	1	Name
-a	358	1	console
-a	358	2	Global	0
-a	358	3	49	3
-a	357	2	log
-a	357	3	49	10
-n	356	2	Single
-n	359	1	Name
-a	360	1	sum
-a	360	2	Local	0	7
-a	360	3	49	15
-a	356	3	49	14
+n	341	1	Call
+n	342	1	Name
+a	343	1	print_line
+a	343	2	Global	19
+a	343	3	49	3
+n	342	2	Single
+n	344	1	Template
+a	345	1	
+a	345	1	
+n	345	2	Name
+a	346	1	sum
+a	346	2	Local	0	7
+a	346	3	49	17
+a	345	3	49	15
+a	342	3	49	13
 a	57	capture	CapturesNothing
 a	57	form	Ordinary
 a	57	at	20	1
 a	56	2	Local	0	3
 n	1	statements	Expression
-n	361	1	Call
-n	362	1	Name
-a	363	1	main
-a	363	2	Local	0	3
-a	363	3	52	1
-a	362	3	52	5
+n	347	1	Call
+n	348	1	Name
+a	349	1	main
+a	349	2	Local	0	3
+a	349	3	52	1
+a	348	3	52	5
 n	1	scoping	Scoped
-a	364	1	keep
-a	364	1	grown
-a	364	1	lengths
-a	364	1	main
+a	350	1	keep
+a	350	1	grown
+a	350	1	lengths
+a	350	1	main
 a	1	capture	Captures

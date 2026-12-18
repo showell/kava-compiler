@@ -4,4 +4,4 @@ const f = (a = XS) => {
   a.length = 9;
 };
 f();
-console.log(XS.length);
+print_line(`${XS.length}`);

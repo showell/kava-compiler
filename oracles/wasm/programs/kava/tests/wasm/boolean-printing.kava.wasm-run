@@ -2,7 +2,7 @@ true
 false
 true false
 true 1 a false
-x true -0 true y
+x true 0 true y
 0 false
 true false true false
 [exit 0]

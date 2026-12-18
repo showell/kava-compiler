@@ -21,4 +21,7 @@ function plain(cells) {
   return cells[0] ? 1 : 0;
 }
 
-console.log(trees([true, false, true], 3), first([4], [{ a: 5 }]), plain([true]));
+print_untyped(trees([true, false, true], 3), first([4], [{ a: 5 }]), plain([true]));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

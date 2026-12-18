@@ -12,7 +12,7 @@ function main() {
   const places = [1024, 256, 64, 16, 4, 1]; if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type places: i64[] failed (words-ranged.kava, line 12)");
   let total = 0; if (!($kava_is_i64(total))) $kava_fail("kava: type total: i64 failed (words-ranged.kava, line 13)");
   for (let p = 0; p < 4096; p = $kava_i64(p + 7, "`+`", "words-ranged.kava, line 14, column 40")) total = $kava_i64(total + quarters(places, p), "`+`", "words-ranged.kava, line 14, column 59");
-  console.log(total, $kava_item(places, (0), "`[]`", "words-ranged.kava, line 15, column 28"), $kava_item(places, (5), "`[]`", "words-ranged.kava, line 15, column 39"), places.length);
+  console.log(total, $kava_item(places, (0), "`[]`", "words-ranged.kava, line 15, column 32"), $kava_item(places, (5), "`[]`", "words-ranged.kava, line 15, column 45"), places.length);
 }
 main();
 function $kava_fail(message) {

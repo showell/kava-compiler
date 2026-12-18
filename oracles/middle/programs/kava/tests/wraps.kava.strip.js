@@ -16,7 +16,7 @@ function longCell(x, size) {
 
 let h = 7;
 for (let i = 0; i < 20; i++) h = mix(h, i);
-console.log(h, ((4294967296 + 5) | 0), ((2147483648) | 0), ((-1.5) | 0));
+console.log(`${h} ${((4294967296 + 5) | 0)} ${((2147483648) | 0)} ${((-1.5) | 0)}`);
 const minusSeven = -7;
-console.log(cell(-7, 2), cell(7, 2), Math.trunc((minusSeven) / ( 2)), longCell(-9007199254740991, 2));
-console.log(cell(7, 0));
+console.log(`${cell(-7, 2)} ${cell(7, 2)} ${Math.trunc((minusSeven) / ( 2))} ${longCell(-9007199254740991, 2)}`);
+console.log(`${cell(7, 0)}`);

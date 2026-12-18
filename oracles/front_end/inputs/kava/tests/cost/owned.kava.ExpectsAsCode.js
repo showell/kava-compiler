@@ -22,4 +22,4 @@ function copied(n     )                     {
              
  
 
-console.log(owned(4), copied(4));
+print_line(`${owned(4)} ${copied(4)}`);

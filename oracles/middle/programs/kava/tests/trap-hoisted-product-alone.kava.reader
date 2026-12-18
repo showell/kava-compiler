@@ -24,7 +24,7 @@ checked_edits	10	{start=294, end=299, text=""}
 checked_edits	11	{start=352, end=358, text="{ const result ="}
 checked_edits	12	{start=365, end=365, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-hoisted-product-alone.kava, line 3)\"); return result; }"}
 body_wraps	0
-uses	24
+uses	22
 uses	0	{name="alone", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=16, role=Bound, code=Ordinary}
 uses	2	{name="y", index=7, line=3, column=24, role=Bound, code=Ordinary}
@@ -43,12 +43,10 @@ uses	14	{name="total", index=62, line=8, column=13, role=Read, code=Ordinary}
 uses	15	{name="a", index=64, line=8, column=21, role=Read, code=Ordinary}
 uses	16	{name="b", index=66, line=8, column=25, role=Read, code=Ordinary}
 uses	17	{name="total", index=70, line=10, column=10, role=Read, code=Ordinary}
-uses	18	{name="console", index=73, line=12, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=75, line=12, column=9, role=Field, code=Ordinary}
-uses	20	{name="alone", index=77, line=12, column=13, role=Read, code=Ordinary}
-uses	21	{name="console", index=87, line=13, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=89, line=13, column=9, role=Field, code=Ordinary}
-uses	23	{name="alone", index=91, line=13, column=13, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=73, line=12, column=1, role=Read, code=Ordinary}
+uses	19	{name="alone", index=76, line=12, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=87, line=13, column=1, role=Read, code=Ordinary}
+uses	21	{name="alone", index=90, line=13, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	19
 constants	1	28
@@ -60,10 +58,8 @@ bodies	1
 bodies	0	{first=18, past=72}
 loop_bodies	1
 loop_bodies	0	{line=7, first=59, past=69}
-sites	3
+sites	1
 sites	0	{index=62, kind=GrownBy("total")}
-sites	1	{index=75, kind=Called("log")}
-sites	2	{index=89, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

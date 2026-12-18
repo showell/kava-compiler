@@ -6,14 +6,13 @@ checked_edits	2
 checked_edits	0	{start=200, end=205, text=""}
 checked_edits	1	{start=214, end=214, text=" if (!($kava_is_i32(limit))) $kava_fail(\"kava: type limit: i32 failed (type-local-disagrees.kava, line 4)\");"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="count", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="count", index=5, line=3, column=1, role=Assigned, code=Ordinary}
 uses	2	{name="limit", index=10, line=4, column=7, role=Bound, code=Ordinary}
 uses	3	{name="count", index=14, line=4, column=20, role=Read, code=Ordinary}
-uses	4	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
-uses	6	{name="limit", index=20, line=5, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="limit", index=19, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	10
 ghost_names	0
@@ -21,8 +20,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=18, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

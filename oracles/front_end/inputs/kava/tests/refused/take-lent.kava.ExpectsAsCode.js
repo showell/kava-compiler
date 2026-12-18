@@ -2,4 +2,4 @@
 function peek(     m) {
   return m.take("a");
 }
-console.log(peek(new Map()));
+print_line(`${peek(new Map())}`);

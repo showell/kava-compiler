@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	19	type: `words` is an array written with no type, which untyped code may change, and `first`'s parameter `xs` is string[]: give it its type where it is written: `const words: string[] = ...`
+refused	typing	8	21	type: `words` is an array written with no type, which untyped code may change, and `first`'s parameter `xs` is string[]: give it its type where it is written: `const words: string[] = ...`

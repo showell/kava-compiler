@@ -16,7 +16,7 @@ checked_edits	5	{start=785, end=785, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	6	{start=795, end=802, text=""}
 checked_edits	7	{start=818, end=818, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 15)\");"}
 body_wraps	0
-uses	18
+uses	17
 uses	0	{name="shrink", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=17, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=8, column=27, role=Bound, code=Ordinary}
@@ -31,10 +31,9 @@ uses	10	{name="pop", index=42, line=11, column=7, role=Field, code=Ordinary}
 uses	11	{name="a", index=48, line=13, column=10, role=Read, code=Ordinary}
 uses	12	{name="length", index=50, line=13, column=12, role=Field, code=Ordinary}
 uses	13	{name="a", index=54, line=15, column=7, role=Bound, code=Ordinary}
-uses	14	{name="console", index=70, line=16, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=72, line=16, column=9, role=Field, code=Ordinary}
-uses	16	{name="shrink", index=74, line=16, column=13, role=Read, code=Ordinary}
-uses	17	{name="a", index=76, line=16, column=20, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=70, line=16, column=1, role=Read, code=Ordinary}
+uses	15	{name="shrink", index=73, line=16, column=15, role=Read, code=Ordinary}
+uses	16	{name="a", index=75, line=16, column=22, role=Read, code=Ordinary}
 constants	1
 constants	0	54
 ghost_names	0
@@ -45,9 +44,8 @@ bodies	1
 bodies	0	{first=16, past=52}
 loop_bodies	1
 loop_bodies	0	{line=9, first=32, past=47}
-sites	2
+sites	1
 sites	0	{index=42, kind=Called("pop")}
-sites	1	{index=72, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -21,25 +21,28 @@ function rem32(a: i32, b: i32): i32 {
 }
 const zero: i64 = 0;
 const one: i64 = -1;
-console.log(times(0, -1), times(-5, 0), rem(-4, 2), rem(-9007199254740991, -1));
-console.log(negated(0), negated32(0), rem32(-2147483648, -1));
-console.log(divTrunc(one, 2), divTrunc(zero, -3), divFloor(zero, -3), divTrunc(one, -3), divFloor(one, 3));
+print_line(`${times(0, -1)} ${times(-5, 0)} ${rem(-4, 2)} ${rem(-9007199254740991, -1)}`);
+print_line(`${negated(0)} ${negated32(0)} ${rem32(-2147483648, -1)}`);
+print_line(`${divTrunc(one, 2)} ${divTrunc(zero, -3)} ${divFloor(zero, -3)} ${divTrunc(one, -3)} ${divFloor(one, 3)}`);
 let x: i64 = 0;
 x = -x;
-console.log(x, 1 / toNumber(x));
+print_line(`${x} ${1 / toNumber(x)}`);
 let m: i64 = -5;
 m *= 0;
-console.log(m);
+print_line(`${m}`);
 let r: i64 = -6;
 r %= 3;
-console.log(r);
+print_line(`${r}`);
 const n: number = -0;
-console.log(toI64(n), toI32(n), toI64(-0));
-console.log(Math.min(0, times(0, -1)), Math.max(rem(-4, 2), 0));
+print_line(`${toI64(n)} ${toI32(n)} ${toI64(-0)}`);
+print_line(`${Math.min(0, times(0, -1))} ${Math.max(rem(-4, 2), 0)}`);
 const items: i64[] = [times(0, -7), rem(-8, 4), negated(0)];
-console.log(items, items[0] + items[1]);
+print_line(`${items.join(",")} ${items[0] + items[1]}`);
 const small: i32 = 0;
 const near: i64 = 0;
-console.log(small, near, -1, n, -0);
+print_line(`${small} ${near} ${-1} ${n} ${-0}`);
 const u = -0;
-console.log(u, 1 / n);
+print_untyped(u, 1 / n);
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

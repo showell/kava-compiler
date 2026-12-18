@@ -4,4 +4,4 @@ function g()      {
   m?.set("a", "s");
   return 0;
 }
-console.log(g());
+print_line(`${g()}`);

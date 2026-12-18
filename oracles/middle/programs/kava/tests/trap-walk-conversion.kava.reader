@@ -11,10 +11,10 @@ checked_edits	1	{start=262, end=267, text=""}
 checked_edits	2	{start=268, end=273, text=""}
 checked_edits	3	{start=287, end=292, text=""}
 checked_edits	4	{start=297, end=297, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (trap-walk-conversion.kava, line 5)\");"}
-checked_edits	5	{start=406, end=412, text="{ const result ="}
-checked_edits	6	{start=419, end=419, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-walk-conversion.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=410, end=416, text="{ const result ="}
+checked_edits	6	{start=423, end=423, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-walk-conversion.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	18
+uses	16
 uses	0	{name="quartered", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=4, column=20, role=Bound, code=Ordinary}
 uses	2	{name="program", index=9, line=4, column=35, role=Bound, code=Ordinary}
@@ -26,13 +26,11 @@ uses	7	{name="total", index=33, line=7, column=13, role=Read, code=Ordinary}
 uses	8	{name="divTrunc", index=35, line=7, column=21, role=Read, code=Ordinary}
 uses	9	{name="program", index=37, line=7, column=30, role=Read, code=Ordinary}
 uses	10	{name="place", index=39, line=7, column=39, role=Read, code=Ordinary}
-uses	11	{name="console", index=42, line=8, column=5, role=Read, code=Ordinary}
-uses	12	{name="log", index=44, line=8, column=13, role=Field, code=Ordinary}
-uses	13	{name="total", index=46, line=8, column=17, role=Read, code=Ordinary}
-uses	14	{name="total", index=51, line=10, column=10, role=Read, code=Ordinary}
-uses	15	{name="console", index=54, line=13, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=56, line=13, column=9, role=Field, code=Ordinary}
-uses	17	{name="quartered", index=58, line=13, column=13, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=42, line=8, column=5, role=Read, code=Ordinary}
+uses	12	{name="total", index=45, line=8, column=19, role=Read, code=Ordinary}
+uses	13	{name="total", index=51, line=10, column=10, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=54, line=13, column=1, role=Read, code=Ordinary}
+uses	15	{name="quartered", index=57, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	26
 ghost_names	0
@@ -43,10 +41,8 @@ bodies	1
 bodies	0	{first=16, past=53}
 loop_bodies	1
 loop_bodies	0	{line=6, first=30, past=50}
-sites	3
+sites	1
 sites	0	{index=33, kind=GrownBy("total")}
-sites	1	{index=44, kind=Called("log")}
-sites	2	{index=56, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

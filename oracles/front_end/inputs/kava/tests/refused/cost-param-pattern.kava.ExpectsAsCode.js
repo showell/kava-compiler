@@ -12,4 +12,4 @@ function main(xs        , ys       )                             {
               
                                                              
  
-console.log(main("ab", [3]));
+print_line(`${main("ab", [3])}`);

@@ -11,4 +11,4 @@ class A {
   }
 }
 const { h } = new A();
-console.log(h.call({ get: () => 2.5 }));
+print_line(`${h.call({ get: () => 2.5 })}`);

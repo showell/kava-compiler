@@ -26,7 +26,7 @@ checked_edits	12	{start=414, end=414, text=" if (!($kava_is_i64(j))) $kava_fail(
 checked_edits	13	{start=591, end=597, text="{ const result ="}
 checked_edits	14	{start=604, end=604, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (shared-head-product.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	29
+uses	28
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=5, column=27, role=Bound, code=Ordinary}
@@ -53,9 +53,8 @@ uses	22	{name="xs", index=99, line=17, column=13, role=Read, code=Ordinary}
 uses	23	{name="j", index=101, line=18, column=5, role=Assigned, code=Ordinary}
 uses	24	{name="a", index=107, line=19, column=9, role=Read, code=Ordinary}
 uses	25	{name="count", index=115, line=21, column=10, role=Read, code=Ordinary}
-uses	26	{name="console", index=118, line=23, column=1, role=Read, code=Ordinary}
-uses	27	{name="log", index=120, line=23, column=9, role=Field, code=Ordinary}
-uses	28	{name="f", index=122, line=23, column=13, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=118, line=23, column=1, role=Read, code=Ordinary}
+uses	27	{name="f", index=121, line=23, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	33
 ghost_names	0
@@ -68,10 +67,9 @@ bodies	0	{first=16, past=117}
 loop_bodies	2
 loop_bodies	0	{line=12, first=65, past=91}
 loop_bodies	1	{line=11, first=58, past=114}
-sites	3
+sites	2
 sites	0	{index=79, kind=GrownBy("count")}
 sites	1	{index=93, kind=GrownBy("a")}
-sites	2	{index=120, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

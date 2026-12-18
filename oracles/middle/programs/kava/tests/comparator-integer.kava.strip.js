@@ -10,4 +10,4 @@ const ids = [2, 9, 4];
 ids.sort((a, b) => descending(a, b));
 const ages = [30, 18, 52];
 ages.sort((a, b) => a - b);
-console.log(ids.join(","), ages.join(","));
+console.log(`${ids.join(",")} ${ages.join(",")}`);

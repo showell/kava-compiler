@@ -3,4 +3,4 @@ function scale(items          , k        )           {
   for (let i = 0; i < items.length; i++) items[i] = items[i] * k;
   return items;
 }
-console.log(scale([1, 2], 3));
+print_line(`${scale([1, 2], 3)}`);

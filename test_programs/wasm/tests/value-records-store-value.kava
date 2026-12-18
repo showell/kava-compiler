@@ -12,7 +12,7 @@ function main(): void {
   const v: V = { x: 5, y: 6 };
   const w: V = (vs[0] = v);
   const r: R = { v: (ws[0] = { x: 7, y: 8 }), s: "r" };
-  console.log(vs[0].x, ws[0].y, w.x, r.v.y, r.s, ws[0].x);
+  print_line(`${vs[0].x} ${ws[0].y} ${w.x} ${r.v.y} ${r.s} ${ws[0].x}`);
 }
 
 main();

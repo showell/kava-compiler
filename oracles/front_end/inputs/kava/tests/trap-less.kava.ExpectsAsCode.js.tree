@@ -39,19 +39,19 @@ a	14	2	Integer
 a	10	at	7	7
 n	1	statements	Expression
 n	15	1	Call
-n	16	1	Member
-n	17	1	Name
-a	18	1	console
-a	18	2	Global	0
-a	18	3	8	1
-a	17	2	log
-a	17	3	8	8
+n	16	1	Name
+a	17	1	print_line
+a	17	2	Global	19
+a	17	3	8	1
 n	16	2	Single
-n	19	1	Call
+n	18	1	Template
+a	19	1	
+a	19	1	
+n	19	2	Call
 n	20	1	Name
 a	21	1	less
 a	21	2	Local	0	0
-a	21	3	8	13
+a	21	3	8	15
 n	20	2	Single
 n	22	1	Binary
 a	23	1	Add
@@ -60,47 +60,49 @@ a	24	1	Negate
 n	24	2	Name
 a	25	1	safest
 a	25	2	Local	0	1
-a	25	3	8	19
-a	24	3	8	18
+a	25	3	8	21
+a	24	3	8	20
 n	23	3	Number
 a	26	1	3ff0000000000000
 a	26	2	Integer
-a	23	4	8	26
+a	23	4	8	28
 n	20	2	Single
 n	27	1	Number
 a	28	1	3ff0000000000000
 a	28	2	Integer
-a	20	3	8	17
-a	16	3	8	12
+a	20	3	8	19
+a	19	3	8	13
+a	16	3	8	11
 n	1	statements	Expression
 n	29	1	Call
-n	30	1	Member
-n	31	1	Name
-a	32	1	console
-a	32	2	Global	0
-a	32	3	9	1
-a	31	2	log
-a	31	3	9	8
+n	30	1	Name
+a	31	1	print_line
+a	31	2	Global	19
+a	31	3	9	1
 n	30	2	Single
-n	33	1	Call
+n	32	1	Template
+a	33	1	
+a	33	1	
+n	33	2	Call
 n	34	1	Name
 a	35	1	less
 a	35	2	Local	0	0
-a	35	3	9	13
+a	35	3	9	15
 n	34	2	Single
 n	36	1	Unary
 a	37	1	Negate
 n	37	2	Name
 a	38	1	safest
 a	38	2	Local	0	1
-a	38	3	9	19
-a	37	3	9	18
+a	38	3	9	21
+a	37	3	9	20
 n	34	2	Single
 n	39	1	Number
 a	40	1	3ff0000000000000
 a	40	2	Integer
-a	34	3	9	17
-a	30	3	9	12
+a	34	3	9	19
+a	33	3	9	13
+a	30	3	9	11
 n	1	scoping	Scoped
 a	41	1	less
 a	41	1	safest

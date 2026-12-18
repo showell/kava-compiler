@@ -24,7 +24,7 @@ function draw() {
 
 onClick((x, y) => {
   dots.push([Math.round(x), Math.round(y)]);
-  console.log("dot", dots.length, "at", Math.round(x), Math.round(y));
+  console.log(`dot ${dots.length} at ${Math.round(x)} ${Math.round(y)}`);
   draw();
 });
 draw();

@@ -2,5 +2,5 @@
 // item read's trap, its text and place the branch form's.
 function hit(ok: boolean, flags: boolean[], i: i64): boolean { return ok && flags[i]; }
 const flags: boolean[] = [true, false, true];
-console.log(hit(true, flags, 2));
-console.log(hit(true, flags, 3));
+print_line(`${hit(true, flags, 2)}`);
+print_line(`${hit(true, flags, 3)}`);

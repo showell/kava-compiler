@@ -5,4 +5,4 @@ function distinct(xs       )      {
   const seen           = new Set(xs);
   return seen.size;
 }
-console.log(distinct([1, 2]));
+print_line(`${distinct([1, 2])}`);

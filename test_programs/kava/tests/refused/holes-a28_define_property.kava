@@ -4,4 +4,4 @@ function g(): i64 {
   Object.defineProperty(xs, "length", { value: 4 });
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

@@ -120,57 +120,61 @@ a	33	at	25	1
 a	32	2	Local	0	4
 n	1	statements	Expression
 n	46	1	Call
-n	47	1	Member
-n	48	1	Name
-a	49	1	console
-a	49	2	Global	0
-a	49	3	32	1
-a	48	2	log
-a	48	3	32	8
+n	47	1	Name
+a	48	1	print_line
+a	48	2	Global	19
+a	48	3	32	1
 n	47	2	Single
-n	50	1	Call
+n	49	1	Template
+a	50	1	
+a	50	1	 
+a	50	1	 
+a	50	1	 
+a	50	1	
+n	50	2	Call
 n	51	1	Name
 a	52	1	wide
 a	52	2	Local	0	3
-a	52	3	32	13
-a	51	3	32	17
-n	47	2	Single
-n	53	1	Call
-n	54	1	Name
-a	55	1	inner
-a	55	2	Local	0	4
-a	55	3	32	21
-a	54	3	32	26
-n	47	2	Single
-n	56	1	Call
-n	57	1	Name
-a	58	1	byte
-a	58	2	Local	0	0
-a	58	3	32	30
-n	57	2	Single
-n	59	1	Number
-a	60	1	401c000000000000
-a	60	2	Integer
-a	57	3	32	34
-n	47	2	Single
+a	52	3	32	15
+a	51	3	32	19
+n	50	2	Call
+n	53	1	Name
+a	54	1	inner
+a	54	2	Local	0	4
+a	54	3	32	25
+a	53	3	32	30
+n	50	2	Call
+n	55	1	Name
+a	56	1	byte
+a	56	2	Local	0	0
+a	56	3	32	36
+n	55	2	Single
+n	57	1	Number
+a	58	1	401c000000000000
+a	58	2	Integer
+a	55	3	32	40
+n	50	2	Call
+n	59	1	Name
+a	60	1	digit16
+a	60	2	Local	0	2
+a	60	3	32	47
+n	59	2	Single
 n	61	1	Call
 n	62	1	Name
-a	63	1	digit16
-a	63	2	Local	0	2
-a	63	3	32	39
-n	62	2	Single
-n	64	1	Call
-n	65	1	Name
-a	66	1	small
-a	66	2	Local	0	1
-a	66	3	32	47
-a	65	3	32	52
-a	62	3	32	46
-a	47	3	32	12
+a	63	1	small
+a	63	2	Local	0	1
+a	63	3	32	55
+a	62	3	32	60
+a	59	3	32	54
+a	50	3	32	13
+a	50	3	32	23
+a	50	3	32	34
+a	50	3	32	45
+a	47	3	32	11
 n	1	scoping	Scoped
-a	67	1	byte
-a	67	1	small
-a	67	1	digit16
-a	67	1	wide
-a	67	1	inner
+a	64	1	byte
+a	64	1	small
+a	64	1	digit16
+a	64	1	wide
+a	64	1	inner
 a	1	capture	Captures

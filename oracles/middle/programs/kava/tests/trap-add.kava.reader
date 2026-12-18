@@ -14,21 +14,19 @@ checked_edits	4	{start=208, end=208, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	5	{start=222, end=227, text=""}
 checked_edits	6	{start=241, end=241, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (trap-add.kava, line 7)\");"}
 body_wraps	0
-uses	14
+uses	12
 uses	0	{name="add", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=14, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=3, column=22, role=Bound, code=Ordinary}
 uses	3	{name="a", index=15, line=4, column=10, role=Read, code=Ordinary}
 uses	4	{name="b", index=17, line=4, column=14, role=Read, code=Ordinary}
 uses	5	{name="most", index=21, line=7, column=7, role=Bound, code=Ordinary}
-uses	6	{name="console", index=27, line=8, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=8, column=9, role=Field, code=Ordinary}
-uses	8	{name="add", index=31, line=8, column=13, role=Read, code=Ordinary}
-uses	9	{name="most", index=33, line=8, column=17, role=Read, code=Ordinary}
-uses	10	{name="console", index=41, line=9, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=43, line=9, column=9, role=Field, code=Ordinary}
-uses	12	{name="add", index=45, line=9, column=13, role=Read, code=Ordinary}
-uses	13	{name="most", index=47, line=9, column=17, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=27, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="add", index=30, line=8, column=15, role=Read, code=Ordinary}
+uses	8	{name="most", index=32, line=8, column=19, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=41, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="add", index=44, line=9, column=15, role=Read, code=Ordinary}
+uses	11	{name="most", index=46, line=9, column=19, role=Read, code=Ordinary}
 constants	1
 constants	0	21
 ghost_names	0
@@ -37,9 +35,7 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=19}
 loop_bodies	0
-sites	2
-sites	0	{index=29, kind=Called("log")}
-sites	1	{index=43, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

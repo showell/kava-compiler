@@ -221,21 +221,18 @@ a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	93	1	Call
-n	94	1	Member
-n	95	1	Name
-a	96	1	console
-a	96	2	Global	0
-a	96	3	20	1
-a	95	2	log
-a	95	3	20	8
+n	94	1	Name
+a	95	1	print_line
+a	95	2	Global	19
+a	95	3	20	1
 n	94	2	Single
-n	97	1	Call
-n	98	1	Name
-a	99	1	fixed
-a	99	2	Local	0	0
-a	99	3	20	13
-a	98	3	20	18
-a	94	3	20	12
+n	96	1	Call
+n	97	1	Name
+a	98	1	fixed
+a	98	2	Local	0	0
+a	98	3	20	12
+a	97	3	20	17
+a	94	3	20	11
 n	1	scoping	Scoped
-a	100	1	fixed
+a	99	1	fixed
 a	1	capture	Captures

@@ -16,21 +16,21 @@ function step(run: i64, op: i64): i64 {
 function divides(n: i64, d: i64): boolean { return d !== 0 && n % d === 0; }
 function either(t: boolean, u: boolean): boolean { return t || u; }
 function each(t: boolean, x: i64): void {
-  console.log(t && x === 0, t || x === 0, either(t, x > 0), step(x, 1), step(x, 2), step(x, 3));
+  print_line(`${t && x === 0} ${t || x === 0} ${either(t, x > 0)} ${step(x, 1)} ${step(x, 2)} ${step(x, 3)}`);
 }
 each(true, 0);
 each(true, 1);
 each(false, 0);
 each(false, 1);
-console.log(divides(6, 3), divides(6, 4), divides(6, 0));
+print_line(`${divides(6, 3)} ${divides(6, 4)} ${divides(6, 0)}`);
 const flags: boolean[] = [true, false];
-console.log(flags[0] || flags.length > 5, flags[1] || flags.length > 5, flags[1] || flags.length > 1);
+print_line(`${flags[0] || flags.length > 5} ${flags[1] || flags.length > 5} ${flags[1] || flags.length > 1}`);
 const cell: Cell = { on: false, size: 2 };
-console.log(cell.on || cell.size > 1, cell.on || cell.size > 2, cell.on && cell.size > 1);
+print_line(`${cell.on || cell.size > 1} ${cell.on || cell.size > 2} ${cell.on && cell.size > 1}`);
 function fields(on: boolean, x: i64, y: i64): void {
   const c: Cell = { on: on, size: x };
   const bits: boolean[] = [!on, on];
-  console.log(c.on || x > 1, c.on && x > 1, c.on ? 1 : 0, bits[1] || x < y);
+  print_line(`${c.on || x > 1} ${c.on && x > 1} ${c.on ? 1 : 0} ${bits[1] || x < y}`);
 }
 fields(true, 0, 1);
 fields(true, 2, 1);
@@ -39,6 +39,6 @@ fields(false, 2, 1);
 function not_number(t: boolean, a: number): boolean { return t && !a; }
 function not_number_arm(t: boolean, a: number): boolean { return t ? !a : false; }
 function chain(t: boolean, a: number, b: number): boolean { return t && a * b * a * b - a > 0; }
-console.log(not_number(true, NaN), not_number(false, NaN), not_number(true, 0), not_number(true, 2));
-console.log(not_number_arm(true, NaN), not_number_arm(false, NaN), not_number_arm(true, 0), not_number_arm(true, 2));
-console.log(chain(true, 2, 3), chain(false, 2, 3), chain(true, 0, 0));
+print_line(`${not_number(true, NaN)} ${not_number(false, NaN)} ${not_number(true, 0)} ${not_number(true, 2)}`);
+print_line(`${not_number_arm(true, NaN)} ${not_number_arm(false, NaN)} ${not_number_arm(true, 0)} ${not_number_arm(true, 2)}`);
+print_line(`${chain(true, 2, 3)} ${chain(false, 2, 3)} ${chain(true, 0, 0)}`);

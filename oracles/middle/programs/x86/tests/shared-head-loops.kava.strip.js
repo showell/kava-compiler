@@ -18,5 +18,5 @@ function f(xs, ys, n) {
   }
   return count;
 }
-console.log(f([true, true, true], [false, false, false], 3));
-console.log(f([1, 2, 3], [0, 0, 0], 3));
+console.log(`${f([true, true, true], [false, false, false], 3)}`);
+console.log(`${f([1, 2, 3], [0, 0, 0], 3)}`);

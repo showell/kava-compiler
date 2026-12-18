@@ -2,4 +2,4 @@
 function gap(a: i32, b: i32): i32 ensures 0 <= result {
   return b - a;
 }
-console.log(gap(3, 7));
+print_line(`${gap(3, 7)}`);

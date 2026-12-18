@@ -7,31 +7,31 @@
 function doubled(...xs       )      {
   return xs[0] * 2 + toI32(xs.length);
 }
-console.log(doubled(3), doubled(3, 4, 5));
+print_line(`${doubled(3)} ${doubled(3, 4, 5)}`);
 
 function counted(...xs       )      {
   return toI32(xs.length);
 }
-console.log(counted(), counted(7));
+print_line(`${counted()} ${counted(7)}`);
 
 function after(n     , ...xs       )      {
   return n + toI32(xs.length);
 }
-console.log(after(2), after(2, 3, 4));
+print_line(`${after(2)} ${after(2, 3, 4)}`);
 
 function total(...xs       )      {
   let s      = 0;
   for (const x of xs) s += x;
   return s;
 }
-console.log(total(1, 2, 3), total(), total(9007199254740991, -9007199254740991));
+print_line(`${total(1, 2, 3)} ${total()} ${total(9007199254740991, -9007199254740991)}`);
 
 function sum(...xs          )         {
   let s         = 0;
   for (const x of xs) s += x;
   return s;
 }
-console.log(sum(1.5, 2), sum());
+print_line(`${sum(1.5, 2)} ${sum()}`);
 
 class A {
   f(...xs       )      {
@@ -46,9 +46,12 @@ class B extends A {
 function k(a   )      {
   return a.f(3, 4);
 }
-console.log(k(new A()), k(new B()));
+print_line(`${k(new A())} ${k(new B())}`);
 
 function untyped() {
   return doubled(5, 6);
 }
-console.log(untyped());
+print_untyped(untyped());
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

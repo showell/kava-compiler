@@ -16,9 +16,9 @@ strip_edits	11	{start=561, end=566, text=""}
 strip_edits	12	{start=567, end=575, text=""}
 strip_edits	13	{start=623, end=630, text=""}
 strip_edits	14	{start=667, end=672, text=""}
-strip_edits	15	{start=947, end=986, text=""}
-strip_edits	16	{start=998, end=1006, text=""}
-strip_edits	17	{start=1073, end=1078, text=""}
+strip_edits	15	{start=972, end=1011, text=""}
+strip_edits	16	{start=1023, end=1031, text=""}
+strip_edits	17	{start=1098, end=1103, text=""}
 checked_edits	30
 checked_edits	0	{start=246, end=256, text=""}
 checked_edits	1	{start=259, end=267, text=""}
@@ -45,13 +45,13 @@ checked_edits	21	{start=623, end=630, text=""}
 checked_edits	22	{start=655, end=655, text=" if (!((Array.isArray(big) && big.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type big: i64[] failed (reads.kava, line 17)\");"}
 checked_edits	23	{start=667, end=672, text=""}
 checked_edits	24	{start=700, end=700, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (reads.kava, line 18)\");"}
-checked_edits	25	{start=947, end=986, text=""}
-checked_edits	26	{start=998, end=1006, text=""}
-checked_edits	27	{start=1065, end=1065, text=" if (!((Array.isArray(TURNS) && TURNS.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"rot\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.rot)))))) $kava_fail(\"kava: type TURNS: Turn[] failed (reads.kava, line 25)\");"}
-checked_edits	28	{start=1073, end=1078, text=""}
-checked_edits	29	{start=1083, end=1083, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (reads.kava, line 26)\");"}
+checked_edits	25	{start=972, end=1011, text=""}
+checked_edits	26	{start=1023, end=1031, text=""}
+checked_edits	27	{start=1090, end=1090, text=" if (!((Array.isArray(TURNS) && TURNS.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"rot\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.rot)))))) $kava_fail(\"kava: type TURNS: Turn[] failed (reads.kava, line 25)\");"}
+checked_edits	28	{start=1098, end=1103, text=""}
+checked_edits	29	{start=1108, end=1108, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (reads.kava, line 26)\");"}
 body_wraps	0
-uses	60
+uses	56
 uses	0	{name="scale", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="items", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=4, column=33, role=Bound, code=Ordinary}
@@ -88,35 +88,31 @@ uses	32	{name="total", index=150, line=18, column=7, role=Bound, code=Ordinary}
 uses	33	{name="big", index=154, line=18, column=20, role=Read, code=Ordinary}
 uses	34	{name="big", index=159, line=18, column=29, role=Read, code=Ordinary}
 uses	35	{name="big", index=164, line=18, column=38, role=Read, code=Ordinary}
-uses	36	{name="console", index=169, line=19, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=171, line=19, column=9, role=Field, code=Ordinary}
-uses	38	{name="scale", index=173, line=19, column=13, role=Read, code=Ordinary}
-uses	39	{name="console", index=185, line=20, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=187, line=20, column=9, role=Field, code=Ordinary}
-uses	41	{name="both", index=189, line=20, column=13, role=Read, code=Ordinary}
-uses	42	{name="both", index=198, line=20, column=34, role=Read, code=Ordinary}
-uses	43	{name="console", index=208, line=21, column=1, role=Read, code=Ordinary}
-uses	44	{name="log", index=210, line=21, column=9, role=Field, code=Ordinary}
-uses	45	{name="corner", index=212, line=21, column=13, role=Read, code=Ordinary}
-uses	46	{name="console", index=234, line=22, column=1, role=Read, code=Ordinary}
-uses	47	{name="log", index=236, line=22, column=9, role=Field, code=Ordinary}
-uses	48	{name="word", index=238, line=22, column=13, role=Read, code=Ordinary}
-uses	49	{name="total", index=249, line=22, column=35, role=Read, code=Ordinary}
-uses	50	{name="TURNS", index=266, line=25, column=7, role=Bound, code=Ordinary}
-uses	51	{name="k", index=295, line=26, column=7, role=Bound, code=Ordinary}
-uses	52	{name="console", index=301, line=27, column=1, role=Read, code=Ordinary}
-uses	53	{name="log", index=303, line=27, column=9, role=Field, code=Ordinary}
-uses	54	{name="TURNS", index=305, line=27, column=13, role=Read, code=Ordinary}
-uses	55	{name="k", index=307, line=27, column=19, role=Read, code=Ordinary}
-uses	56	{name="name", index=310, line=27, column=22, role=Field, code=Ordinary}
-uses	57	{name="TURNS", index=312, line=27, column=28, role=Read, code=Ordinary}
-uses	58	{name="k", index=314, line=27, column=34, role=Read, code=Ordinary}
-uses	59	{name="rot", index=317, line=27, column=37, role=Field, code=Ordinary}
+uses	36	{name="print_line", index=169, line=19, column=1, role=Read, code=Ordinary}
+uses	37	{name="scale", index=171, line=19, column=12, role=Read, code=Ordinary}
+uses	38	{name="join", index=182, line=19, column=29, role=Field, code=Ordinary}
+uses	39	{name="print_line", index=188, line=20, column=1, role=Read, code=Ordinary}
+uses	40	{name="both", index=191, line=20, column=15, role=Read, code=Ordinary}
+uses	41	{name="both", index=200, line=20, column=38, role=Read, code=Ordinary}
+uses	42	{name="print_line", index=211, line=21, column=1, role=Read, code=Ordinary}
+uses	43	{name="corner", index=214, line=21, column=15, role=Read, code=Ordinary}
+uses	44	{name="print_line", index=237, line=22, column=1, role=Read, code=Ordinary}
+uses	45	{name="word", index=240, line=22, column=15, role=Read, code=Ordinary}
+uses	46	{name="total", index=251, line=22, column=39, role=Read, code=Ordinary}
+uses	47	{name="TURNS", index=269, line=25, column=7, role=Bound, code=Ordinary}
+uses	48	{name="k", index=298, line=26, column=7, role=Bound, code=Ordinary}
+uses	49	{name="print_line", index=304, line=27, column=1, role=Read, code=Ordinary}
+uses	50	{name="TURNS", index=307, line=27, column=15, role=Read, code=Ordinary}
+uses	51	{name="k", index=309, line=27, column=21, role=Read, code=Ordinary}
+uses	52	{name="name", index=312, line=27, column=24, role=Field, code=Ordinary}
+uses	53	{name="TURNS", index=314, line=27, column=32, role=Read, code=Ordinary}
+uses	54	{name="k", index=316, line=27, column=38, role=Read, code=Ordinary}
+uses	55	{name="rot", index=319, line=27, column=41, role=Field, code=Ordinary}
 constants	4
 constants	0	137
 constants	1	150
-constants	2	266
-constants	3	295
+constants	2	269
+constants	3	298
 ghost_names	0
 ghost_fields	0
 loops	1
@@ -128,13 +124,9 @@ bodies	2	{first=96, past=108}
 bodies	3	{first=125, past=135}
 loop_bodies	1
 loop_bodies	0	{line=5, first=36, past=48}
-sites	6
+sites	2
 sites	0	{index=131, kind=Called("toUpperCase")}
-sites	1	{index=171, kind=Called("log")}
-sites	2	{index=187, kind=Called("log")}
-sites	3	{index=210, kind=Called("log")}
-sites	4	{index=236, kind=Called("log")}
-sites	5	{index=303, kind=Called("log")}
+sites	1	{index=182, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -163,8 +155,8 @@ typed_names	5
 typed_names	0	{index=21, shape=i32, text="i32"}
 typed_names	1	{index=137, shape=Items(i64), text="i64[]"}
 typed_names	2	{index=150, shape=i64, text="i64"}
-typed_names	3	{index=266, shape=Items(Record([("name", string), ("rot", i32)])), text="Turn[]"}
-typed_names	4	{index=295, shape=i32, text="i32"}
+typed_names	3	{index=269, shape=Items(Record([("name", string), ("rot", i32)])), text="Turn[]"}
+typed_names	4	{index=298, shape=i32, text="i32"}
 signatures	4
 signatures	0	{site=0, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "number[]")}
 signatures	1	{site=52, parameters=[{name="flags", shape=Typed(Items(boolean), "boolean[]"), rest=false}], result=Typed(boolean, "boolean")}

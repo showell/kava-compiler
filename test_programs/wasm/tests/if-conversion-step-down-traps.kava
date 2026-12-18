@@ -4,6 +4,6 @@ function f(): void {
   const c: boolean = true;
   let x: i64 = -9007199254740991;
   if (c) x--;
-  console.log(x);
+  print_line(`${x}`);
 }
 f();

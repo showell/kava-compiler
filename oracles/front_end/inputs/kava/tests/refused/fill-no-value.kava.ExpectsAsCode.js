@@ -3,4 +3,4 @@
 // a `fill` with its value, is holes-p21_fill_range.kava.
 const xs            = [true, false];
 xs.fill();
-console.log(xs[0]);
+print_line(`${xs[0]}`);

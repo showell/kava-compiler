@@ -59,82 +59,85 @@ a	22	2	Integer
 a	18	at	10	7
 n	1	statements	Expression
 n	23	1	Call
-n	24	1	Member
-n	25	1	Name
-a	26	1	console
-a	26	2	Global	0
-a	26	3	11	1
-a	25	2	log
-a	25	3	11	8
+n	24	1	Name
+a	25	1	print_line
+a	25	2	Global	19
+a	25	3	11	1
 n	24	2	Single
-n	27	1	Call
+n	26	1	Template
+a	27	1	
+a	27	1	 
+a	27	1	
+n	27	2	Call
 n	28	1	Name
 a	29	1	grow
 a	29	2	Local	0	0
-a	29	3	11	13
+a	29	3	11	15
 n	28	2	Single
 n	30	1	Binary
 a	31	1	Subtract
 n	31	2	Name
 a	32	1	top
 a	32	2	Local	0	1
-a	32	3	11	18
+a	32	3	11	20
 n	31	3	Number
 a	33	1	3ff0000000000000
 a	33	2	Integer
-a	31	4	11	22
+a	31	4	11	24
 n	28	2	Single
 n	34	1	Number
 a	35	1	3ff0000000000000
 a	35	2	Integer
-a	28	3	11	17
-n	24	2	Single
-n	36	1	Call
-n	37	1	Name
-a	38	1	grow
-a	38	2	Local	0	0
-a	38	3	11	31
-n	37	2	Single
-n	39	1	Unary
-a	40	1	Negate
-n	40	2	Name
-a	41	1	top
-a	41	2	Local	0	1
-a	41	3	11	37
-a	40	3	11	36
-n	37	2	Single
-n	42	1	Number
-a	43	1	0000000000000000
-a	43	2	Integer
+a	28	3	11	19
+n	27	2	Call
+n	36	1	Name
+a	37	1	grow
+a	37	2	Local	0	0
 a	37	3	11	35
-a	24	3	11	12
+n	36	2	Single
+n	38	1	Unary
+a	39	1	Negate
+n	39	2	Name
+a	40	1	top
+a	40	2	Local	0	1
+a	40	3	11	41
+a	39	3	11	40
+n	36	2	Single
+n	41	1	Number
+a	42	1	0000000000000000
+a	42	2	Integer
+a	36	3	11	39
+a	27	3	11	13
+a	27	3	11	33
+a	24	3	11	11
 n	1	statements	Expression
-n	44	1	Call
-n	45	1	Member
-n	46	1	Name
-a	47	1	console
-a	47	2	Global	0
-a	47	3	12	1
-a	46	2	log
-a	46	3	12	8
-n	45	2	Single
-n	48	1	Call
-n	49	1	Name
-a	50	1	grow
-a	50	2	Local	0	0
-a	50	3	12	13
-n	49	2	Single
-n	51	1	Name
-a	52	1	top
-a	52	2	Local	0	1
-a	52	3	12	18
-n	49	2	Single
-n	53	1	Number
-a	54	1	3ff0000000000000
-a	54	2	Integer
-a	49	3	12	17
-a	45	3	12	12
+n	43	1	Call
+n	44	1	Name
+a	45	1	print_line
+a	45	2	Global	19
+a	45	3	12	1
+n	44	2	Single
+n	46	1	Template
+a	47	1	
+a	47	1	
+n	47	2	Call
+n	48	1	Name
+a	49	1	grow
+a	49	2	Local	0	0
+a	49	3	12	15
+n	48	2	Single
+n	50	1	Name
+a	51	1	top
+a	51	2	Local	0	1
+a	51	3	12	20
+n	48	2	Single
+n	52	1	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+a	48	3	12	19
+a	47	3	12	13
+a	44	3	12	11
 n	1	scoping	Scoped
-a	55	1	grow
-a	55	1	top
+a	54	1	grow
+a	54	1	top
 a	1	capture	Captures

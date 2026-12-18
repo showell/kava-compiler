@@ -6,20 +6,18 @@ checked_edits	2
 checked_edits	0	{start=82, end=87, text=""}
 checked_edits	1	{start=92, end=92, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (expect-assigns.kava, line 2)\");"}
 body_wraps	0
-uses	5
+uses	4
 uses	0	{name="x", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="x", index=9, line=3, column=9, role=Assigned, code=Ordinary}
-uses	2	{name="console", index=16, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="log", index=18, line=4, column=9, role=Field, code=Ordinary}
-uses	4	{name="x", index=20, line=4, column=13, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=16, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="x", index=19, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=18, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -4,7 +4,7 @@ const word: string = "ab";
 const xs: i32[] = [1, 2, 3];
 let out: string = "";
 for (const x of xs) for (const c of word) out = out + x + c + " ";
-console.log(out);
+print_line(out);
 let rounds: i32 = 0;
 let letters: i32 = 0;
 let items: i32 = 0;
@@ -13,4 +13,4 @@ while (rounds < 3) {
   for (const x of xs) items = items + x;
   rounds++;
 }
-console.log(rounds, letters, items);
+print_line(`${rounds} ${letters} ${items}`);

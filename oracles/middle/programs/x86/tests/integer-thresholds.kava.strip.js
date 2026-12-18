@@ -137,10 +137,10 @@ function crossings() {
   return [x, y, y | 0, y >>> 0, w, z === 18014398509481984, z + 1 === z, Math.floor(z / 1024), s];
 }
 
-console.log(fibonacci(100000, 1000000007), fibonacci(1000, 65536), fibonacci(50, 1));
-console.log(fibonacci_words(5000));
-console.log(hashes("the quick brown fox jumps over the lazy dog"), hashes(""));
-console.log(near_limit(80));
-console.log(negatives());
-console.log(products());
-console.log(crossings());
+console.log(`${fibonacci(100000, 1000000007)} ${fibonacci(1000, 65536)} ${fibonacci(50, 1)}`);
+console.log(`${fibonacci_words(5000)}`);
+console.log(`${hashes("the quick brown fox jumps over the lazy dog")} ${hashes("")}`);
+console.log(`${near_limit(80)}`);
+console.log(`${negatives()}`);
+console.log(`${products()}`);
+console.log(`${crossings()}`);

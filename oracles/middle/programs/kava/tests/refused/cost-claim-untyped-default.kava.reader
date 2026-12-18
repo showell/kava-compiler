@@ -8,7 +8,7 @@ checked_edits	0	{start=474, end=474, text="/* "}
 checked_edits	1	{start=496, end=496, text=" */"}
 checked_edits	2	{start=566, end=576, text="function $kava_size_total"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=11, line=5, column=37, role=Read, code=Clausal}
@@ -22,9 +22,8 @@ uses	9	{name="s", index=35, line=7, column=32, role=Updated, code=Ordinary}
 uses	10	{name="s", index=40, line=8, column=10, role=Read, code=Ordinary}
 uses	11	{name="n", index=46, line=11, column=12, role=Bound, code=Ordinary}
 uses	12	{name="n", index=52, line=12, column=12, role=Read, code=Ordinary}
-uses	13	{name="console", index=57, line=15, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=59, line=15, column=9, role=Field, code=Ordinary}
-uses	15	{name="total", index=61, line=15, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=57, line=15, column=1, role=Read, code=Ordinary}
+uses	14	{name="total", index=60, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -35,9 +34,8 @@ bodies	0	{first=16, past=42}
 bodies	1	{first=49, past=56}
 loop_bodies	1
 loop_bodies	0	{line=7, first=35, past=39}
-sites	2
+sites	1
 sites	0	{index=35, kind=Grown("s")}
-sites	1	{index=59, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=8, line=5, column=25}, body=Framed({open=498, close=563}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=5, index=3}], result_said=false, bound_to=""}
 loop_claims	0

@@ -9,7 +9,7 @@ binding	1	6	7	i64
 expressions	4
 expression	0	7	9	Binary	boolean
 expression	1	8	12	Binary	i64
-expression	2	10	18	Call	i64
-expression	3	11	18	Call	i64
+expression	2	10	20	Call	i64
+expression	3	11	20	Call	i64
 signatures	1
 signature	0	5	1	"grown"	Proved(i64)	[("k", Proved(i64))]

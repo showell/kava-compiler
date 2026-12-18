@@ -9,4 +9,4 @@ function at(xs              , k     )             {
 }
 const s         = "0";
 at(pair, s).x = 9;
-console.log(pair[0].x);
+print_line(`${pair[0].x}`);

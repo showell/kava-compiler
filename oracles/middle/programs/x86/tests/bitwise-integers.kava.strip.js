@@ -18,7 +18,7 @@ for (let i = 0; i < 1000; i++) {
   wrapped = (wrapped + (i << 24)) | 0;
   product = product + (((i * 2654435761) >>> 0) & 0xFFFF);
 }
-console.log(sum, folded, wrapped, product);
+console.log(`${sum} ${folded} ${wrapped} ${product}`);
 
 // The classic string hash: `h << 5` of any 32-bit integer, less `h`, plus
 // a code, made 32 bits again by `| 0`.
@@ -30,7 +30,7 @@ function hash(text) {
   }
   return h;
 }
-console.log(hash("hello"), hash("the quick brown fox jumps over the lazy dog"), hash("") >>> 0);
+console.log(`${hash("hello")} ${hash("the quick brown fox jumps over the lazy dog")} ${hash("") >>> 0}`);
 
 // Unsigned words whose product passes 2^53: a double, rounded as node rounds.
 let words = 0;
@@ -38,23 +38,23 @@ for (let i = 1; i < 6; i++) {
   const a = (i * 0x9E3779B9) >>> 0;
   const b = (a ^ (a >>> 16)) >>> 0;
   words = words + (a & 0xFF) * (b & 0xFF);
-  console.log(a, b, a >>> 16, b >> 3, ~b, (a * b) | 0, (a * b * 4096) >>> 0);
+  console.log(`${a} ${b} ${a >>> 16} ${b >> 3} ${~b} ${(a * b) | 0} ${(a * b * 4096) >>> 0}`);
 }
-console.log(words);
+console.log(`${words}`);
 
 // Counts that change: past 31 and negative, modulo 32.
 const shifted = [];
 for (let k = -2; k < 70; k += 9) {
   shifted.push([k, 1 << k, -1 >>> k, -2147483648 >> k, 12345 << k]);
 }
-console.log(shifted);
+console.log(`${shifted}`);
 
 // `~` of an integer, and `~~` as the truncation it is.
 let flips = 0;
 for (let i = -5; i < 5; i++) {
   flips = flips + ~i + ~~(i / 2);
 }
-console.log(flips, ~~2147483648, ~~-2147483649, ~~4294967297);
+console.log(`${flips} ${~~2147483648} ${~~-2147483649} ${~~4294967297}`);
 
 // A bitset over a loop: set every third bit, clear every fifth, count.
 const set = [0, 0, 0, 0];
@@ -68,4 +68,4 @@ let count = 0;
 for (let v = 0; v < 128; v++) {
   if ((set[v >> 5] >>> (v & 31)) & 1) count++;
 }
-console.log(set, count);
+console.log(`${set} ${count}`);

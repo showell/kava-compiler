@@ -5,5 +5,5 @@ const x: number = 0.1 + 0.2;
 let s: string = "n=" + big;
 s += "," + small;
 s += "," + x + "," + -0 + "," + (1 / 0) + "," + 1e21 + "," + (0 / 0);
-console.log(s, s.length);
-console.log(big + "!", "" + true + false, `${small}|${x}|${big > 0}`);
+print_line(`${s} ${s.length}`);
+print_line(`${big + "!"} ${"" + true + false} ${small}|${x}|${big > 0}`);

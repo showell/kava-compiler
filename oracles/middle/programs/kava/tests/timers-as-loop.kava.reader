@@ -11,29 +11,27 @@ checked_edits	2	{start=182, end=188, text="{ const result ="}
 checked_edits	3	{start=199, end=199, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (timers-as-loop.kava, line 3)\"); return result; }"}
 checked_edits	4	{start=216, end=221, text=""}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="lit", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="hour", index=3, line=3, column=14, role=Bound, code=Ordinary}
 uses	2	{name="hour", index=11, line=4, column=10, role=Read, code=Ordinary}
 uses	3	{name="hour", index=19, line=7, column=10, role=Bound, code=Ordinary}
 uses	4	{name="hour", index=25, line=7, column=26, role=Read, code=Ordinary}
 uses	5	{name="hour", index=29, line=7, column=38, role=Updated, code=Ordinary}
-uses	6	{name="console", index=32, line=7, column=46, role=Read, code=Ordinary}
-uses	7	{name="log", index=34, line=7, column=54, role=Field, code=Ordinary}
-uses	8	{name="hour", index=37, line=7, column=61, role=Read, code=Ordinary}
-uses	9	{name="lit", index=39, line=7, column=73, role=Read, code=Ordinary}
-uses	10	{name="hour", index=41, line=7, column=77, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=32, line=7, column=46, role=Read, code=Ordinary}
+uses	7	{name="hour", index=35, line=7, column=60, role=Read, code=Ordinary}
+uses	8	{name="lit", index=37, line=7, column=72, role=Read, code=Ordinary}
+uses	9	{name="hour", index=39, line=7, column=76, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=16, past=46}
+loops	0	{first=16, past=44}
 bodies	1
 bodies	0	{first=10, past=15}
 loop_bodies	1
-loop_bodies	0	{line=7, first=32, past=46}
-sites	1
-sites	0	{index=34, kind=Called("log")}
+loop_bodies	0	{line=7, first=32, past=44}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

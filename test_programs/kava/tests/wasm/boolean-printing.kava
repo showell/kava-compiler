@@ -1,9 +1,9 @@
 // Booleans printed alone and mixed with numbers and strings, first, last
 // and between.
-console.log(true);
-console.log(false);
-console.log(1 < 2, 2 < 1);
-console.log(true, 1, "a", false);
-console.log("x", 1 === 1, -0, !0, "y");
-console.log(0, !1);
-console.log(!"", !"s", "s" === "s", [1] === [1]);
+print_line(`${true}`);
+print_line(`${false}`);
+print_line(`${1 < 2} ${2 < 1}`);
+print_line(`${true} ${1} a ${false}`);
+print_line(`x ${1 === 1} ${-0} ${!0} y`);
+print_line(`${0} ${!1}`);
+print_line(`${!""} ${!"s"} ${"s" === "s"} ${[1] === [1]}`);

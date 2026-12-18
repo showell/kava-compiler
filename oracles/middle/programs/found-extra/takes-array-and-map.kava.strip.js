@@ -3,7 +3,7 @@ const xs = [[1], [2], [3]];
 const a = xs[$kava_take()](2);
 const m = new Map([["k", [4]]]);
 const b = m[$kava_take()]("k");
-console.log(a.length, b.length, xs.length);
+console.log(`${a.length} ${b.length} ${xs.length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

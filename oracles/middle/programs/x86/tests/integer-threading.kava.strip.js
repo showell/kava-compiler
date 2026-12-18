@@ -82,10 +82,10 @@ function main() {
       total = total + run;
     }
   }
-  console.log(accepted, total);
-  console.log(decrements([2, 2, 1, 2, 2, 0, 2]), decrements([0, 2, 2]));
-  console.log(near([2, 3, 2, 3, 1, 2]), near([3, 3, 2]));
-  console.log(landed([1, 1, 7, 2, 1], [true, false, true, true, false]));
+  console.log(`${accepted} ${total}`);
+  console.log(`${decrements([2, 2, 1, 2, 2, 0, 2])} ${decrements([0, 2, 2])}`);
+  console.log(`${near([2, 3, 2, 3, 1, 2])} ${near([3, 3, 2])}`);
+  console.log(`${landed([1, 1, 7, 2, 1], [true, false, true, true, false])}`);
 }
 
 main();

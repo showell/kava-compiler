@@ -5,4 +5,4 @@ function g(): i64 {
   xs[2] = "a";
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

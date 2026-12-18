@@ -102,24 +102,25 @@ a	25	at	2	1
 a	20	at	2	1
 n	1	statements	Expression
 n	43	1	Call
-n	44	1	Member
-n	45	1	Name
-a	46	1	console
-a	46	2	Global	0
-a	46	3	8	1
-a	45	2	log
-a	45	3	8	8
+n	44	1	Name
+a	45	1	print_line
+a	45	2	Global	19
+a	45	3	8	1
 n	44	2	Single
-n	47	1	Call
+n	46	1	Template
+a	47	1	
+a	47	1	
+n	47	2	Call
 n	48	1	Name
 a	49	1	C
 a	49	2	Local	0	2
-a	49	3	8	17
+a	49	3	8	19
 n	48	2	Single
 n	50	1	Text
 a	51	1	x
-a	48	3	8	13
-a	44	3	8	12
+a	48	3	8	15
+a	47	3	8	13
+a	44	3	8	11
 n	1	scoping	Scoped
 a	52	1	#methods C
 a	52	1	#construct C

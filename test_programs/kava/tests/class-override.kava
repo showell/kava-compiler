@@ -24,7 +24,7 @@ class B extends A {
 function f(a: A): i64 {
   return toI64(a.get()) + a.scaled(5);
 }
-console.log(f(new A()), f(new B()));
+print_line(`${f(new A())} ${f(new B())}`);
 
 class Plain {
   say() {
@@ -36,4 +36,7 @@ class Loud extends Plain {
     return 2.5;
   }
 }
-console.log(new Plain().say(), new Loud().say());
+print_untyped(new Plain().say(), new Loud().say());
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

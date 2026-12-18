@@ -19,7 +19,7 @@ function main(size: i64): void {
       for (let i: i64 = 0; i < 4; i++) sum = (sum + m * 7 + i * round) % 1000000007;
     }
   }
-  console.log("outlined_few_rounds checksum: " + sum + " after 3 rounds of " + size);
+  print_line("outlined_few_rounds checksum: " + sum + " after 3 rounds of " + size);
 }
 
 main(size);

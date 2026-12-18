@@ -3,7 +3,7 @@ file	"walks-counted.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	85
+uses	83
 uses	0	{name="walks", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="ws", index=7, line=7, column=9, role=Bound, code=Ordinary}
@@ -82,13 +82,11 @@ uses	74	{name="half", index=310, line=42, column=33, role=Assigned, code=Ordinar
 uses	75	{name="half", index=312, line=42, column=40, role=Read, code=Ordinary}
 uses	76	{name="half", index=317, line=43, column=10, role=Read, code=Ordinary}
 uses	77	{name="main", index=321, line=45, column=10, role=Bound, code=Ordinary}
-uses	78	{name="console", index=325, line=46, column=3, role=Read, code=Ordinary}
-uses	79	{name="log", index=327, line=46, column=11, role=Field, code=Ordinary}
-uses	80	{name="walks", index=329, line=46, column=15, role=Read, code=Ordinary}
-uses	81	{name="console", index=335, line=47, column=3, role=Read, code=Ordinary}
-uses	82	{name="log", index=337, line=47, column=11, role=Field, code=Ordinary}
-uses	83	{name="after", index=339, line=47, column=15, role=Read, code=Ordinary}
-uses	84	{name="main", index=345, line=49, column=1, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=325, line=46, column=3, role=Read, code=Ordinary}
+uses	79	{name="walks", index=328, line=46, column=17, role=Read, code=Ordinary}
+uses	80	{name="print_line", index=335, line=47, column=3, role=Read, code=Ordinary}
+uses	81	{name="after", index=338, line=47, column=17, role=Read, code=Ordinary}
+uses	82	{name="main", index=345, line=49, column=1, role=Read, code=Ordinary}
 constants	14
 constants	0	7
 constants	1	21
@@ -130,7 +128,7 @@ loop_bodies	5	{line=23, first=156, past=181}
 loop_bodies	6	{line=31, first=202, past=227}
 loop_bodies	7	{line=40, first=285, past=291}
 loop_bodies	8	{line=42, first=310, past=316}
-sites	11
+sites	9
 sites	0	{index=77, kind=GrownBy("w")}
 sites	1	{index=98, kind=GrownBy("f")}
 sites	2	{index=120, kind=GrownBy("t")}
@@ -140,8 +138,6 @@ sites	5	{index=213, kind=Called("push")}
 sites	6	{index=222, kind=GrownBy("seen")}
 sites	7	{index=287, kind=GrownBy("sum")}
 sites	8	{index=312, kind=GrownBy("half")}
-sites	9	{index=327, kind=Called("log")}
-sites	10	{index=337, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

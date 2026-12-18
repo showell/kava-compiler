@@ -13,7 +13,7 @@ function shrinking(o) {
   }
   return i;
 }
-console.log(shrinking({ n: 9 }));
+print_line(`${shrinking({ n: 9 })}`);
 
 // A closure made in the loop captures its variable.
 function closures(o) {
@@ -24,7 +24,7 @@ function closures(o) {
   for (const f of made) total = total + f();
   return total;
 }
-console.log(closures({ n: 5 }));
+print_line(`${closures({ n: 5 })}`);
 
 // A `for ... of`, whose item is read as a number.
 function walked(o) {
@@ -33,7 +33,7 @@ function walked(o) {
   for (const item of o.items) total = total + item * scale;
   return total;
 }
-console.log(walked({ scale: 3, items: [1, 2, 3] }));
+print_line(`${walked({ scale: 3, items: [1, 2, 3] })}`);
 
 // The bound is a known number, not a value: a parameter every call passes
 // a number.
@@ -42,7 +42,7 @@ function counted(n) {
   for (let i = 0; i < n; i++) total = total + i;
   return total;
 }
-console.log(counted(10));
+print_line(`${counted(10)}`);
 
 // The value the loop never writes is read, but not as a number.
 function named(o) {
@@ -51,4 +51,4 @@ function named(o) {
   for (let i = 0; i < 3; i++) out.push(label);
   return out.join(",");
 }
-console.log(named({ label: "x" }));
+print_line(`${named({ label: "x" })}`);

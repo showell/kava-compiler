@@ -12,7 +12,7 @@ zs[1] = true;
 const ws = xs || [];
 let u = [];
 const vs = xs.length > 5 ? u : xs;
-console.log(ws.length, vs.length);
+console.log(`${ws.length} ${vs.length}`);
 const rs = [{ a: 1 }];
 const others = [{ a: 5 }];
 const qs = rs ?? others;
@@ -22,4 +22,4 @@ const k = xs[1] ? n : 4;
 for (const c of xs) {
   if (c) console.log("yes"); else console.log("no");
 }
-console.log(rs[0].a, k);
+console.log(`${rs[0].a} ${k}`);

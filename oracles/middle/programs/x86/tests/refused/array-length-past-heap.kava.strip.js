@@ -5,4 +5,4 @@
 // that throw; the bound itself is no longer reached from here.)
 console.log("before");
 const xs = Array.from({ length: 35184372088832 });
-console.log(xs.length);
+console.log(`${xs.length}`);

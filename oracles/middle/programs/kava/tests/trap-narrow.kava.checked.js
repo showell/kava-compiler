@@ -4,8 +4,8 @@ function narrow(v) {
   { const result = $kava_to_i32(v, "trap-narrow.kava, line 4, column 10"); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (trap-narrow.kava, line 3)"); return result; }
 }
 
-console.log(narrow($kava_to_i64(-2147483648, "trap-narrow.kava, line 7, column 20")));
-console.log(narrow($kava_i64($kava_to_i64(2147483647, "trap-narrow.kava, line 8, column 20") + 1, "`+`", "trap-narrow.kava, line 8, column 38")));
+console.log(narrow($kava_to_i64(-2147483648, "trap-narrow.kava, line 7, column 22")));
+console.log(narrow($kava_i64($kava_to_i64(2147483647, "trap-narrow.kava, line 8, column 22") + 1, "`+`", "trap-narrow.kava, line 8, column 40")));
 function $kava_fail(message) {
   throw new Error(message);
 }

@@ -6,5 +6,5 @@ function kept32(x) {
 const under = kept32(46340);
 const over = kept32(46341);
 const most = kept32(2147483647);
-console.log(under * under, most + kept32(0));
-console.log(over * over);
+console.log(`${under * under} ${most + kept32(0)}`);
+console.log(`${over * over}`);

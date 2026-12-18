@@ -1,199 +1,195 @@
 kava-reader 1
 file	"violations.kava"
 strip_edits	15
-strip_edits	0	{start=460, end=468, text=""}
-strip_edits	1	{start=476, end=484, text=""}
-strip_edits	2	{start=485, end=493, text=""}
-strip_edits	3	{start=494, end=515, text=""}
-strip_edits	4	{start=516, end=537, text=""}
-strip_edits	5	{start=538, end=580, text=""}
-strip_edits	6	{start=677, end=685, text=""}
-strip_edits	7	{start=686, end=694, text=""}
-strip_edits	8	{start=725, end=741, text=""}
-strip_edits	9	{start=788, end=818, text=""}
-strip_edits	10	{start=969, end=974, text=""}
-strip_edits	11	{start=975, end=980, text=""}
-strip_edits	12	{start=1020, end=1053, text=""}
-strip_edits	13	{start=1054, end=1062, text=""}
-strip_edits	14	{start=1783, end=1788, text=""}
+strip_edits	0	{start=466, end=474, text=""}
+strip_edits	1	{start=482, end=490, text=""}
+strip_edits	2	{start=491, end=499, text=""}
+strip_edits	3	{start=500, end=521, text=""}
+strip_edits	4	{start=522, end=543, text=""}
+strip_edits	5	{start=544, end=586, text=""}
+strip_edits	6	{start=683, end=691, text=""}
+strip_edits	7	{start=692, end=700, text=""}
+strip_edits	8	{start=731, end=747, text=""}
+strip_edits	9	{start=794, end=824, text=""}
+strip_edits	10	{start=975, end=980, text=""}
+strip_edits	11	{start=981, end=986, text=""}
+strip_edits	12	{start=1026, end=1059, text=""}
+strip_edits	13	{start=1060, end=1068, text=""}
+strip_edits	14	{start=1789, end=1794, text=""}
 checked_edits	30
-checked_edits	0	{start=460, end=468, text=""}
-checked_edits	1	{start=476, end=484, text=""}
-checked_edits	2	{start=485, end=493, text=""}
-checked_edits	3	{start=494, end=515, text=""}
-checked_edits	4	{start=516, end=537, text=""}
-checked_edits	5	{start=538, end=580, text=""}
-checked_edits	6	{start=602, end=608, text="{ const result ="}
-checked_edits	7	{start=630, end=630, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 13)\"); return result; }"}
-checked_edits	8	{start=633, end=639, text="{ const result ="}
-checked_edits	9	{start=657, end=657, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 13)\"); return result; }"}
-checked_edits	10	{start=677, end=685, text=""}
-checked_edits	11	{start=686, end=694, text=""}
-checked_edits	12	{start=725, end=741, text=""}
-checked_edits	13	{start=743, end=743, text=" if (!(i < 3)) $kava_fail(\"kava: invariant i < 3 failed (violations.kava, line 24)\");"}
-checked_edits	14	{start=759, end=765, text="{ const result ="}
-checked_edits	15	{start=768, end=768, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 22)\"); return result; }"}
-checked_edits	16	{start=788, end=818, text=""}
-checked_edits	17	{start=874, end=874, text="{ const result = undefined; if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 31)\"); } "}
-checked_edits	18	{start=926, end=932, text="{ const result ="}
-checked_edits	19	{start=946, end=946, text=" if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 31)\"); return result; }"}
-checked_edits	20	{start=969, end=974, text=""}
-checked_edits	21	{start=975, end=980, text=""}
-checked_edits	22	{start=985, end=991, text="{ const result ="}
-checked_edits	23	{start=998, end=998, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (violations.kava, line 41)\"); return result; }"}
-checked_edits	24	{start=1020, end=1053, text=""}
-checked_edits	25	{start=1054, end=1062, text=""}
-checked_edits	26	{start=1067, end=1073, text="{ const result ="}
-checked_edits	27	{start=1101, end=1101, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (violations.kava, line 45)\"); return result; }"}
-checked_edits	28	{start=1783, end=1788, text=""}
-checked_edits	29	{start=1805, end=1805, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (violations.kava, line 62)\");"}
+checked_edits	0	{start=466, end=474, text=""}
+checked_edits	1	{start=482, end=490, text=""}
+checked_edits	2	{start=491, end=499, text=""}
+checked_edits	3	{start=500, end=521, text=""}
+checked_edits	4	{start=522, end=543, text=""}
+checked_edits	5	{start=544, end=586, text=""}
+checked_edits	6	{start=608, end=614, text="{ const result ="}
+checked_edits	7	{start=636, end=636, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 13)\"); return result; }"}
+checked_edits	8	{start=639, end=645, text="{ const result ="}
+checked_edits	9	{start=663, end=663, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 13)\"); return result; }"}
+checked_edits	10	{start=683, end=691, text=""}
+checked_edits	11	{start=692, end=700, text=""}
+checked_edits	12	{start=731, end=747, text=""}
+checked_edits	13	{start=749, end=749, text=" if (!(i < 3)) $kava_fail(\"kava: invariant i < 3 failed (violations.kava, line 24)\");"}
+checked_edits	14	{start=765, end=771, text="{ const result ="}
+checked_edits	15	{start=774, end=774, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (violations.kava, line 22)\"); return result; }"}
+checked_edits	16	{start=794, end=824, text=""}
+checked_edits	17	{start=880, end=880, text="{ const result = undefined; if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 31)\"); } "}
+checked_edits	18	{start=932, end=938, text="{ const result ="}
+checked_edits	19	{start=952, end=952, text=" if (!(this.balance >= 0)) $kava_fail(\"kava: invariant this.balance >= 0 failed (violations.kava, line 31)\"); return result; }"}
+checked_edits	20	{start=975, end=980, text=""}
+checked_edits	21	{start=981, end=986, text=""}
+checked_edits	22	{start=991, end=997, text="{ const result ="}
+checked_edits	23	{start=1004, end=1004, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (violations.kava, line 41)\"); return result; }"}
+checked_edits	24	{start=1026, end=1059, text=""}
+checked_edits	25	{start=1060, end=1068, text=""}
+checked_edits	26	{start=1073, end=1079, text="{ const result ="}
+checked_edits	27	{start=1107, end=1107, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (violations.kava, line 45)\"); return result; }"}
+checked_edits	28	{start=1789, end=1794, text=""}
+checked_edits	29	{start=1811, end=1811, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (violations.kava, line 62)\");"}
 body_wraps	0
-uses	82
+uses	80
 uses	0	{name="attempt", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="what", index=3, line=5, column=18, role=Bound, code=Ordinary}
 uses	2	{name="run", index=5, line=5, column=24, role=Bound, code=Ordinary}
-uses	3	{name="console", index=10, line=7, column=5, role=Read, code=Ordinary}
-uses	4	{name="log", index=12, line=7, column=13, role=Field, code=Ordinary}
-uses	5	{name="what", index=14, line=7, column=17, role=Read, code=Ordinary}
-uses	6	{name="run", index=18, line=7, column=31, role=Read, code=Ordinary}
-uses	7	{name="e", index=26, line=8, column=12, role=Bound, code=Ordinary}
-uses	8	{name="console", index=29, line=9, column=5, role=Read, code=Ordinary}
-uses	9	{name="log", index=31, line=9, column=13, role=Field, code=Ordinary}
-uses	10	{name="what", index=33, line=9, column=17, role=Read, code=Ordinary}
-uses	11	{name="e", index=37, line=9, column=33, role=Read, code=Ordinary}
-uses	12	{name="message", index=39, line=9, column=35, role=Field, code=Ordinary}
-uses	13	{name="withdraw", index=45, line=13, column=10, role=Bound, code=Ordinary}
-uses	14	{name="balance", index=47, line=13, column=19, role=Bound, code=Ordinary}
-uses	15	{name="amount", index=51, line=13, column=36, role=Bound, code=Ordinary}
-uses	16	{name="amount", index=58, line=14, column=12, role=Read, code=Clausal}
-uses	17	{name="result", index=62, line=15, column=11, role=Read, code=Clausal}
-uses	18	{name="result", index=66, line=16, column=11, role=Read, code=Clausal}
-uses	19	{name="old", index=68, line=16, column=22, role=Read, code=Clausal}
-uses	20	{name="balance", index=70, line=16, column=26, role=Read, code=Clausal}
-uses	21	{name="amount", index=73, line=16, column=37, role=Read, code=Clausal}
-uses	22	{name="amount", index=77, line=18, column=7, role=Read, code=Ordinary}
-uses	23	{name="balance", index=82, line=18, column=27, role=Read, code=Ordinary}
-uses	24	{name="amount", index=84, line=18, column=37, role=Read, code=Ordinary}
-uses	25	{name="balance", index=89, line=19, column=10, role=Read, code=Ordinary}
-uses	26	{name="amount", index=91, line=19, column=20, role=Read, code=Ordinary}
-uses	27	{name="steps", index=95, line=22, column=10, role=Bound, code=Ordinary}
-uses	28	{name="n", index=97, line=22, column=16, role=Bound, code=Ordinary}
-uses	29	{name="i", index=105, line=23, column=7, role=Bound, code=Ordinary}
-uses	30	{name="i", index=111, line=24, column=10, role=Read, code=Ordinary}
-uses	31	{name="n", index=113, line=24, column=14, role=Read, code=Ordinary}
-uses	32	{name="i", index=116, line=24, column=27, role=Read, code=Clausal}
-uses	33	{name="i", index=120, line=25, column=5, role=Updated, code=Ordinary}
-uses	34	{name="i", index=125, line=27, column=10, role=Read, code=Ordinary}
-uses	35	{name="Account", index=129, line=30, column=7, role=Bound, code=Ordinary}
-uses	36	{name="balance", index=134, line=31, column=18, role=Field, code=Clausal}
-uses	37	{name="balance", index=140, line=32, column=15, role=Bound, code=Ordinary}
-uses	38	{name="balance", index=145, line=33, column=10, role=FieldWritten, code=Ordinary}
-uses	39	{name="balance", index=147, line=33, column=20, role=Read, code=Ordinary}
-uses	40	{name="amount", index=152, line=35, column=9, role=Bound, code=Ordinary}
-uses	41	{name="balance", index=157, line=36, column=10, role=FieldWritten, code=Ordinary}
-uses	42	{name="amount", index=159, line=36, column=21, role=Read, code=Ordinary}
-uses	43	{name="balance", index=164, line=37, column=17, role=Field, code=Ordinary}
-uses	44	{name="half", index=169, line=41, column=10, role=Bound, code=Ordinary}
-uses	45	{name="n", index=171, line=41, column=15, role=Bound, code=Ordinary}
-uses	46	{name="n", index=179, line=42, column=10, role=Read, code=Ordinary}
-uses	47	{name="named", index=185, line=45, column=10, role=Bound, code=Ordinary}
-uses	48	{name="who", index=187, line=45, column=16, role=Bound, code=Ordinary}
-uses	49	{name="who", index=203, line=46, column=10, role=Read, code=Ordinary}
-uses	50	{name="first", index=205, line=46, column=14, role=Field, code=Ordinary}
-uses	51	{name="who", index=209, line=46, column=28, role=Read, code=Ordinary}
-uses	52	{name="last", index=211, line=46, column=32, role=Field, code=Ordinary}
-uses	53	{name="attempt", index=214, line=49, column=1, role=Read, code=Ordinary}
-uses	54	{name="withdraw", index=221, line=49, column=27, role=Read, code=Ordinary}
-uses	55	{name="attempt", index=230, line=50, column=1, role=Read, code=Ordinary}
-uses	56	{name="withdraw", index=237, line=50, column=26, role=Read, code=Ordinary}
-uses	57	{name="attempt", index=245, line=51, column=1, role=Read, code=Ordinary}
-uses	58	{name="withdraw", index=252, line=51, column=22, role=Read, code=Ordinary}
-uses	59	{name="attempt", index=260, line=52, column=1, role=Read, code=Ordinary}
-uses	60	{name="withdraw", index=267, line=52, column=25, role=Read, code=Ordinary}
-uses	61	{name="attempt", index=275, line=53, column=1, role=Read, code=Ordinary}
-uses	62	{name="steps", index=282, line=53, column=33, role=Read, code=Ordinary}
-uses	63	{name="attempt", index=288, line=54, column=1, role=Read, code=Ordinary}
-uses	64	{name="Account", index=296, line=54, column=38, role=Read, code=Ordinary}
-uses	65	{name="debit", index=301, line=54, column=49, role=Field, code=Ordinary}
-uses	66	{name="attempt", index=307, line=55, column=1, role=Read, code=Ordinary}
-uses	67	{name="Account", index=315, line=55, column=44, role=Read, code=Ordinary}
-uses	68	{name="balance", index=321, line=55, column=56, role=Field, code=Ordinary}
-uses	69	{name="attempt", index=324, line=56, column=1, role=Read, code=Ordinary}
-uses	70	{name="half", index=331, line=56, column=32, role=Read, code=Ordinary}
-uses	71	{name="attempt", index=337, line=57, column=1, role=Read, code=Ordinary}
-uses	72	{name="half", index=344, line=57, column=29, role=Read, code=Ordinary}
-uses	73	{name="attempt", index=350, line=58, column=1, role=Read, code=Ordinary}
-uses	74	{name="withdraw", index=357, line=58, column=35, role=Read, code=Ordinary}
-uses	75	{name="attempt", index=365, line=59, column=1, role=Read, code=Ordinary}
-uses	76	{name="named", index=372, line=59, column=31, role=Read, code=Ordinary}
-uses	77	{name="attempt", index=390, line=60, column=1, role=Read, code=Ordinary}
-uses	78	{name="named", index=397, line=60, column=31, role=Read, code=Ordinary}
-uses	79	{name="attempt", index=411, line=61, column=1, role=Read, code=Ordinary}
-uses	80	{name="big", index=420, line=62, column=9, role=Bound, code=Ordinary}
-uses	81	{name="big", index=427, line=63, column=10, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=10, line=7, column=5, role=Read, code=Ordinary}
+uses	4	{name="what", index=13, line=7, column=19, role=Read, code=Ordinary}
+uses	5	{name="run", index=15, line=7, column=32, role=Read, code=Ordinary}
+uses	6	{name="e", index=24, line=8, column=12, role=Bound, code=Ordinary}
+uses	7	{name="print_line", index=27, line=9, column=5, role=Read, code=Ordinary}
+uses	8	{name="what", index=30, line=9, column=19, role=Read, code=Ordinary}
+uses	9	{name="e", index=32, line=9, column=34, role=Read, code=Ordinary}
+uses	10	{name="message", index=34, line=9, column=36, role=Field, code=Ordinary}
+uses	11	{name="withdraw", index=41, line=13, column=10, role=Bound, code=Ordinary}
+uses	12	{name="balance", index=43, line=13, column=19, role=Bound, code=Ordinary}
+uses	13	{name="amount", index=47, line=13, column=36, role=Bound, code=Ordinary}
+uses	14	{name="amount", index=54, line=14, column=12, role=Read, code=Clausal}
+uses	15	{name="result", index=58, line=15, column=11, role=Read, code=Clausal}
+uses	16	{name="result", index=62, line=16, column=11, role=Read, code=Clausal}
+uses	17	{name="old", index=64, line=16, column=22, role=Read, code=Clausal}
+uses	18	{name="balance", index=66, line=16, column=26, role=Read, code=Clausal}
+uses	19	{name="amount", index=69, line=16, column=37, role=Read, code=Clausal}
+uses	20	{name="amount", index=73, line=18, column=7, role=Read, code=Ordinary}
+uses	21	{name="balance", index=78, line=18, column=27, role=Read, code=Ordinary}
+uses	22	{name="amount", index=80, line=18, column=37, role=Read, code=Ordinary}
+uses	23	{name="balance", index=85, line=19, column=10, role=Read, code=Ordinary}
+uses	24	{name="amount", index=87, line=19, column=20, role=Read, code=Ordinary}
+uses	25	{name="steps", index=91, line=22, column=10, role=Bound, code=Ordinary}
+uses	26	{name="n", index=93, line=22, column=16, role=Bound, code=Ordinary}
+uses	27	{name="i", index=101, line=23, column=7, role=Bound, code=Ordinary}
+uses	28	{name="i", index=107, line=24, column=10, role=Read, code=Ordinary}
+uses	29	{name="n", index=109, line=24, column=14, role=Read, code=Ordinary}
+uses	30	{name="i", index=112, line=24, column=27, role=Read, code=Clausal}
+uses	31	{name="i", index=116, line=25, column=5, role=Updated, code=Ordinary}
+uses	32	{name="i", index=121, line=27, column=10, role=Read, code=Ordinary}
+uses	33	{name="Account", index=125, line=30, column=7, role=Bound, code=Ordinary}
+uses	34	{name="balance", index=130, line=31, column=18, role=Field, code=Clausal}
+uses	35	{name="balance", index=136, line=32, column=15, role=Bound, code=Ordinary}
+uses	36	{name="balance", index=141, line=33, column=10, role=FieldWritten, code=Ordinary}
+uses	37	{name="balance", index=143, line=33, column=20, role=Read, code=Ordinary}
+uses	38	{name="amount", index=148, line=35, column=9, role=Bound, code=Ordinary}
+uses	39	{name="balance", index=153, line=36, column=10, role=FieldWritten, code=Ordinary}
+uses	40	{name="amount", index=155, line=36, column=21, role=Read, code=Ordinary}
+uses	41	{name="balance", index=160, line=37, column=17, role=Field, code=Ordinary}
+uses	42	{name="half", index=165, line=41, column=10, role=Bound, code=Ordinary}
+uses	43	{name="n", index=167, line=41, column=15, role=Bound, code=Ordinary}
+uses	44	{name="n", index=175, line=42, column=10, role=Read, code=Ordinary}
+uses	45	{name="named", index=181, line=45, column=10, role=Bound, code=Ordinary}
+uses	46	{name="who", index=183, line=45, column=16, role=Bound, code=Ordinary}
+uses	47	{name="who", index=199, line=46, column=10, role=Read, code=Ordinary}
+uses	48	{name="first", index=201, line=46, column=14, role=Field, code=Ordinary}
+uses	49	{name="who", index=205, line=46, column=28, role=Read, code=Ordinary}
+uses	50	{name="last", index=207, line=46, column=32, role=Field, code=Ordinary}
+uses	51	{name="attempt", index=210, line=49, column=1, role=Read, code=Ordinary}
+uses	52	{name="withdraw", index=217, line=49, column=27, role=Read, code=Ordinary}
+uses	53	{name="attempt", index=226, line=50, column=1, role=Read, code=Ordinary}
+uses	54	{name="withdraw", index=233, line=50, column=26, role=Read, code=Ordinary}
+uses	55	{name="attempt", index=241, line=51, column=1, role=Read, code=Ordinary}
+uses	56	{name="withdraw", index=248, line=51, column=22, role=Read, code=Ordinary}
+uses	57	{name="attempt", index=256, line=52, column=1, role=Read, code=Ordinary}
+uses	58	{name="withdraw", index=263, line=52, column=25, role=Read, code=Ordinary}
+uses	59	{name="attempt", index=271, line=53, column=1, role=Read, code=Ordinary}
+uses	60	{name="steps", index=278, line=53, column=33, role=Read, code=Ordinary}
+uses	61	{name="attempt", index=284, line=54, column=1, role=Read, code=Ordinary}
+uses	62	{name="Account", index=292, line=54, column=38, role=Read, code=Ordinary}
+uses	63	{name="debit", index=297, line=54, column=49, role=Field, code=Ordinary}
+uses	64	{name="attempt", index=303, line=55, column=1, role=Read, code=Ordinary}
+uses	65	{name="Account", index=311, line=55, column=44, role=Read, code=Ordinary}
+uses	66	{name="balance", index=317, line=55, column=56, role=Field, code=Ordinary}
+uses	67	{name="attempt", index=320, line=56, column=1, role=Read, code=Ordinary}
+uses	68	{name="half", index=327, line=56, column=32, role=Read, code=Ordinary}
+uses	69	{name="attempt", index=333, line=57, column=1, role=Read, code=Ordinary}
+uses	70	{name="half", index=340, line=57, column=29, role=Read, code=Ordinary}
+uses	71	{name="attempt", index=346, line=58, column=1, role=Read, code=Ordinary}
+uses	72	{name="withdraw", index=353, line=58, column=35, role=Read, code=Ordinary}
+uses	73	{name="attempt", index=361, line=59, column=1, role=Read, code=Ordinary}
+uses	74	{name="named", index=368, line=59, column=31, role=Read, code=Ordinary}
+uses	75	{name="attempt", index=386, line=60, column=1, role=Read, code=Ordinary}
+uses	76	{name="named", index=393, line=60, column=31, role=Read, code=Ordinary}
+uses	77	{name="attempt", index=407, line=61, column=1, role=Read, code=Ordinary}
+uses	78	{name="big", index=416, line=62, column=9, role=Bound, code=Ordinary}
+uses	79	{name="big", index=423, line=63, column=10, role=Read, code=Ordinary}
 constants	1
-constants	0	420
+constants	0	416
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=109, past=124}
+loops	0	{first=105, past=120}
 bodies	20
-bodies	0	{first=8, past=43}
-bodies	1	{first=75, past=93}
-bodies	2	{first=104, past=127}
-bodies	3	{first=143, past=149}
-bodies	4	{first=155, past=166}
-bodies	5	{first=178, past=183}
-bodies	6	{first=202, past=213}
-bodies	7	{first=221, past=228}
-bodies	8	{first=237, past=243}
-bodies	9	{first=252, past=258}
-bodies	10	{first=267, past=273}
-bodies	11	{first=282, past=286}
-bodies	12	{first=295, past=305}
-bodies	13	{first=314, past=322}
-bodies	14	{first=331, past=335}
-bodies	15	{first=344, past=348}
-bodies	16	{first=357, past=363}
-bodies	17	{first=372, past=388}
-bodies	18	{first=397, past=409}
-bodies	19	{first=419, past=429}
+bodies	0	{first=8, past=39}
+bodies	1	{first=71, past=89}
+bodies	2	{first=100, past=123}
+bodies	3	{first=139, past=145}
+bodies	4	{first=151, past=162}
+bodies	5	{first=174, past=179}
+bodies	6	{first=198, past=209}
+bodies	7	{first=217, past=224}
+bodies	8	{first=233, past=239}
+bodies	9	{first=248, past=254}
+bodies	10	{first=263, past=269}
+bodies	11	{first=278, past=282}
+bodies	12	{first=291, past=301}
+bodies	13	{first=310, past=318}
+bodies	14	{first=327, past=331}
+bodies	15	{first=340, past=344}
+bodies	16	{first=353, past=359}
+bodies	17	{first=368, past=384}
+bodies	18	{first=393, past=405}
+bodies	19	{first=415, past=425}
 loop_bodies	1
-loop_bodies	0	{line=24, first=119, past=124}
-sites	3
-sites	0	{index=12, kind=Called("log")}
-sites	1	{index=31, kind=Called("log")}
-sites	2	{index=301, kind=Called("debit")}
+loop_bodies	0	{line=24, first=115, past=120}
+sites	1
+sites	0	{index=297, kind=Called("debit")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	5
-functions	0	{name="attempt", first=8, past=43}
-functions	1	{name="withdraw", first=75, past=93}
-functions	2	{name="steps", first=104, past=127}
-functions	3	{name="half", first=178, past=183}
-functions	4	{name="named", first=202, past=213}
+functions	0	{name="attempt", first=8, past=39}
+functions	1	{name="withdraw", first=71, past=89}
+functions	2	{name="steps", first=100, past=123}
+functions	3	{name="half", first=174, past=179}
+functions	4	{name="named", first=198, past=209}
 bodies_typed	20
-bodies_typed	0	{first=8, past=43, typed=false}
-bodies_typed	1	{first=75, past=93, typed=true}
-bodies_typed	2	{first=104, past=127, typed=true}
-bodies_typed	3	{first=143, past=149, typed=false}
-bodies_typed	4	{first=155, past=166, typed=false}
-bodies_typed	5	{first=178, past=183, typed=true}
-bodies_typed	6	{first=202, past=213, typed=true}
-bodies_typed	7	{first=221, past=228, typed=false}
-bodies_typed	8	{first=237, past=243, typed=false}
-bodies_typed	9	{first=252, past=258, typed=false}
-bodies_typed	10	{first=267, past=273, typed=false}
-bodies_typed	11	{first=282, past=286, typed=false}
-bodies_typed	12	{first=295, past=305, typed=false}
-bodies_typed	13	{first=314, past=322, typed=false}
-bodies_typed	14	{first=331, past=335, typed=false}
-bodies_typed	15	{first=344, past=348, typed=false}
-bodies_typed	16	{first=357, past=363, typed=false}
-bodies_typed	17	{first=372, past=388, typed=false}
-bodies_typed	18	{first=397, past=409, typed=false}
-bodies_typed	19	{first=419, past=429, typed=false}
+bodies_typed	0	{first=8, past=39, typed=false}
+bodies_typed	1	{first=71, past=89, typed=true}
+bodies_typed	2	{first=100, past=123, typed=true}
+bodies_typed	3	{first=139, past=145, typed=false}
+bodies_typed	4	{first=151, past=162, typed=false}
+bodies_typed	5	{first=174, past=179, typed=true}
+bodies_typed	6	{first=198, past=209, typed=true}
+bodies_typed	7	{first=217, past=224, typed=false}
+bodies_typed	8	{first=233, past=239, typed=false}
+bodies_typed	9	{first=248, past=254, typed=false}
+bodies_typed	10	{first=263, past=269, typed=false}
+bodies_typed	11	{first=278, past=282, typed=false}
+bodies_typed	12	{first=291, past=301, typed=false}
+bodies_typed	13	{first=310, past=318, typed=false}
+bodies_typed	14	{first=327, past=331, typed=false}
+bodies_typed	15	{first=340, past=344, typed=false}
+bodies_typed	16	{first=353, past=359, typed=false}
+bodies_typed	17	{first=368, past=384, typed=false}
+bodies_typed	18	{first=393, past=405, typed=false}
+bodies_typed	19	{first=415, past=425, typed=false}
 edge_guards	4
 edge_guards	0	{name="withdraw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type balance: number", line=13}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type amount: number", line=13}]}
 edge_guards	1	{name="steps", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=22}]}
@@ -203,24 +199,24 @@ owned_declared	0
 parameter_holds	0
 argument_holds	0
 drafted	2
-drafted	0	{what="`invariant`", index=115}
-drafted	1	{what="`invariant`", index=131}
+drafted	0	{what="`invariant`", index=111}
+drafted	1	{what="`invariant`", index=127}
 contracts	Proved
 contracted_functions	1
-contracted_functions	0	{site=44, name="withdraw", parameters=[{name="balance", shape=Typed(number, "number")}, {name="amount", shape=Typed(number, "number")}], clauses=[{word=Requires, text="amount > 0", at=57}, {word=Ensures, text="result >= 0", at=61}, {word=Ensures, text="result === old(balance) - amount", at=65}]}
+contracted_functions	0	{site=40, name="withdraw", parameters=[{name="balance", shape=Typed(number, "number")}, {name="amount", shape=Typed(number, "number")}], clauses=[{word=Requires, text="amount > 0", at=53}, {word=Ensures, text="result >= 0", at=57}, {word=Ensures, text="result === old(balance) - amount", at=61}]}
 typed_names	1
-typed_names	0	{index=420, shape=i32, text="i32"}
+typed_names	0	{index=416, shape=i32, text="i32"}
 signatures	4
-signatures	0	{site=44, parameters=[{name="balance", shape=Typed(number, "number"), rest=false}, {name="amount", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=94, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=168, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	3	{site=184, parameters=[{name="who", shape=Typed(Record([("first", string), ("last", string)]), "{ first: string, last: string }"), rest=false}], result=Typed(string, "string")}
+signatures	0	{site=40, parameters=[{name="balance", shape=Typed(number, "number"), rest=false}, {name="amount", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	1	{site=90, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	2	{site=164, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	3	{site=180, parameters=[{name="who", shape=Typed(Record([("first", string), ("last", string)]), "{ first: string, last: string }"), rest=false}], result=Typed(string, "string")}
 typed_parameters	5
-typed_parameters	0	{index=47, shape=number}
-typed_parameters	1	{index=51, shape=number}
-typed_parameters	2	{index=97, shape=number}
-typed_parameters	3	{index=171, shape=i32}
-typed_parameters	4	{index=187, shape=Record([("first", string), ("last", string)])}
+typed_parameters	0	{index=43, shape=number}
+typed_parameters	1	{index=47, shape=number}
+typed_parameters	2	{index=93, shape=number}
+typed_parameters	3	{index=167, shape=i32}
+typed_parameters	4	{index=183, shape=Record([("first", string), ("last", string)])}
 typed_fields	0
 tree_cuts	0
 expects	0

@@ -142,64 +142,98 @@ a	62	2	Integer
 a	56	3	17	6
 n	1	statements	Expression
 n	63	1	Call
-n	64	1	Member
-n	65	1	Name
-a	66	1	console
-a	66	2	Global	0
-a	66	3	26	1
-a	65	2	log
-a	65	3	26	8
+n	64	1	Name
+a	65	1	print_untyped
+a	65	2	Local	0	8
+a	65	3	26	1
 n	64	2	Single
-n	67	1	Name
-a	68	1	x
-a	68	2	Local	0	2
-a	68	3	26	13
+n	66	1	Name
+a	67	1	x
+a	67	2	Local	0	2
+a	67	3	26	15
 n	64	2	Single
-n	69	1	Name
-a	70	1	total
-a	70	2	Local	0	3
-a	70	3	26	16
+n	68	1	Name
+a	69	1	total
+a	69	2	Local	0	3
+a	69	3	26	18
 n	64	2	Single
-n	71	1	Name
-a	72	1	n
-a	72	2	Local	0	4
-a	72	3	26	23
+n	70	1	Name
+a	71	1	n
+a	71	2	Local	0	4
+a	71	3	26	25
 n	64	2	Single
-n	73	1	Call
-n	74	1	Name
-a	75	1	kept
-a	75	2	Local	0	0
-a	75	3	26	26
-n	74	2	Single
-n	76	1	Name
-a	77	1	s
-a	77	2	Local	0	5
-a	77	3	26	35
-a	74	3	26	30
+n	72	1	Call
+n	73	1	Name
+a	74	1	kept
+a	74	2	Local	0	0
+a	74	3	26	28
+n	73	2	Single
+n	75	1	Name
+a	76	1	s
+a	76	2	Local	0	5
+a	76	3	26	37
+a	73	3	26	32
 n	64	2	Single
-n	78	1	Member
-n	79	1	Name
-a	80	1	xs
-a	80	2	Local	0	6
-a	80	3	26	39
-a	79	2	length
+n	77	1	Member
+n	78	1	Name
+a	79	1	xs
+a	79	2	Local	0	6
 a	79	3	26	41
+a	78	2	length
+a	78	3	26	43
 n	64	2	Single
-n	81	1	Member
-n	82	1	Name
-a	83	1	m
-a	83	2	Local	0	7
-a	83	3	26	50
-a	82	2	size
-a	82	3	26	51
-a	64	3	26	12
+n	80	1	Member
+n	81	1	Name
+a	82	1	m
+a	82	2	Local	0	7
+a	82	3	26	52
+a	81	2	size
+a	81	3	26	53
+a	64	3	26	14
+n	1	statements	FunctionDeclaration
+n	83	1	FunctionDefinition
+a	84	name	print_untyped
+a	84	parameters	values
+n	84	binding	Patterned
+n	85	rest	RestOf
+n	86	1	Leaf
+n	87	1	ToName
+a	88	1	values
+a	88	2	Local	0	0
+a	88	3	27	27
+a	84	names	values
+n	84	statements	Expression
+n	89	1	Call
+n	90	1	Name
+a	91	1	print_line
+a	91	2	Global	19
+a	91	3	28	3
+n	90	2	Single
+n	92	1	Call
+n	93	1	Member
+n	94	1	Name
+a	95	1	values
+a	95	2	Local	0	0
+a	95	3	28	14
+a	94	2	join
+a	94	3	28	20
+n	93	2	Single
+n	96	1	Text
+a	97	1	 
+a	93	3	28	25
+a	90	3	28	13
+a	84	capture	CapturesNothing
+a	84	form	Ordinary
+a	84	at	27	1
+a	83	2	Local	0	8
 n	1	scoping	Scoped
-a	84	1	kept
-a	84	1	measured
-a	84	1	x
-a	84	1	total
-a	84	1	n
-a	84	1	s
-a	84	1	xs
-a	84	1	m
+a	98	1	kept
+a	98	1	measured
+a	98	1	x
+a	98	1	total
+a	98	1	n
+a	98	1	s
+a	98	1	xs
+a	98	1	m
+a	98	1	print_untyped
 a	1	capture	Captures

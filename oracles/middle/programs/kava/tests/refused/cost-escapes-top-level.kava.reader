@@ -28,7 +28,7 @@ checked_edits	12	{start=591, end=597, text="{ const result ="}
 checked_edits	13	{start=600, end=600, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-escapes-top-level.kava, line 9)\"); return result; }"}
 checked_edits	14	{start=603, end=609, text="function $kava_size_f"}
 body_wraps	0
-uses	40
+uses	39
 uses	0	{name="G", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="stash", index=11, line=3, column=10, role=Bound, code=Ordinary}
 uses	2	{name="a", index=13, line=3, column=16, role=Bound, code=Ordinary}
@@ -66,9 +66,8 @@ uses	33	{name="n", index=137, line=20, column=32, role=Read, code=Ordinary}
 uses	34	{name="_", index=141, line=20, column=38, role=Bound, code=Ordinary}
 uses	35	{name="i", index=143, line=20, column=41, role=Bound, code=Ordinary}
 uses	36	{name="i", index=146, line=20, column=47, role=Read, code=Ordinary}
-uses	37	{name="console", index=151, line=22, column=1, role=Read, code=Ordinary}
-uses	38	{name="log", index=153, line=22, column=9, role=Field, code=Ordinary}
-uses	39	{name="f", index=155, line=22, column=13, role=Read, code=Ordinary}
+uses	37	{name="print_line", index=151, line=22, column=1, role=Read, code=Ordinary}
+uses	38	{name="f", index=154, line=22, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	62
 ghost_names	0
@@ -83,11 +82,10 @@ bodies	3	{first=146, past=147}
 bodies	4	{first=128, past=150}
 loop_bodies	1
 loop_bodies	0	{line=13, first=98, past=118}
-sites	4
+sites	3
 sites	0	{index=36, kind=Called("push")}
 sites	1	{index=99, kind=Grown("s")}
 sites	2	{index=132, kind=Called("from")}
-sites	3	{index=153, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=53, line=9, column=28}, body=Framed({open=434, close=601}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=9, index=45}], result_said=true, bound_to=""}
 loop_claims	0

@@ -113,5 +113,5 @@ function rows(k     , n     )                                               {
                 
  
 
-console.log(shadowed([1, 2]), declarators([3, 4]), countdown([5, 6]), chained([7]), joined([8, 9]));
-console.log(stepped(6, 2), floored(5, 1), scan(3), helper(), rows(2, 4));
+print_line(`${shadowed([1, 2])} ${declarators([3, 4])} ${countdown([5, 6])} ${chained([7])} ${joined([8, 9])}`);
+print_line(`${stepped(6, 2)} ${floored(5, 1)} ${scan(3)} ${helper()} ${rows(2, 4)}`);

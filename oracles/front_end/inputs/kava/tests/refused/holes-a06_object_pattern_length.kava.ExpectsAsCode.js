@@ -4,4 +4,4 @@ function g()      {
   ({ n: xs.length } = { n: 4 });
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

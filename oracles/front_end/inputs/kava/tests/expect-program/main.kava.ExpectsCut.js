@@ -3,4 +3,4 @@
 const room      = area(3, 4);
                    
                             
-console.log(room);
+print_line(`${room}`);

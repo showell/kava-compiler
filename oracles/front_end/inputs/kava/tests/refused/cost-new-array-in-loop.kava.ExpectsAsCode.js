@@ -12,4 +12,4 @@ function main(xs       , k     )                             {
               
                                                      
  
-console.log(main([1, 2, 3], 2));
+print_line(`${main([1, 2, 3], 2)}`);

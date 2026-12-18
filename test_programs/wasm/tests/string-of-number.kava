@@ -3,12 +3,12 @@
 // NaN, the infinities, fractions that round, exponents both ways, 1e21 and
 // past, and integers at the i32's and the safe range's edges; held to node.
 const numbers: number[] = [0, -0, 1, -1, 0.5, -0.5, 0.30000000000000004, 0.3333333333333333, 123456789.125, 1e20, 1e21, 1.5e21, -1e21, 1e-6, 1e-7, 1.25e-7, 5e-324, 1.7976931348623157e308, 9007199254740992, NaN, Infinity, -Infinity];
-for (const n of numbers) console.log(String(n), String(n).length);
+for (const n of numbers) print_line(`${String(n)} ${String(n).length}`);
 const wholes: i64[] = [0, 7, -7, 9007199254740991, -9007199254740991];
-for (const k of wholes) console.log(String(k));
+for (const k of wholes) print_line(String(k));
 const least: i32 = -2147483648;
-console.log(String(least), String(least) === "-2147483648" ? 1 : 0);
+print_line(`${String(least)} ${String(least) === "-2147483648" ? 1 : 0}`);
 let joined: string = "";
 for (let i: i32 = 0; i < 5; i++) joined = joined + String(toNumber(i) * 0.25) + ",";
-console.log(joined);
-console.log("1" === String(1) ? 1 : 0, String(1) !== "1" ? 1 : 0);
+print_line(joined);
+print_line(`${"1" === String(1) ? 1 : 0} ${String(1) !== "1" ? 1 : 0}`);

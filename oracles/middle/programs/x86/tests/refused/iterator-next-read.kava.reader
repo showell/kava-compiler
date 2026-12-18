@@ -3,18 +3,16 @@ file	"iterator-next-read.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	11
+uses	9
 uses	0	{name="it", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=4, line=4, column=16, role=Read, code=Ordinary}
 uses	2	{name="keys", index=8, line=4, column=22, role=Field, code=Ordinary}
-uses	3	{name="console", index=12, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=14, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="it", index=18, line=5, column=23, role=Read, code=Ordinary}
-uses	6	{name="size", index=20, line=5, column=26, role=Field, code=Ordinary}
-uses	7	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
-uses	9	{name="it", index=28, line=6, column=20, role=Read, code=Ordinary}
-uses	10	{name="next", index=30, line=6, column=23, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=12, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="it", index=15, line=5, column=22, role=Read, code=Ordinary}
+uses	5	{name="size", index=17, line=5, column=25, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=21, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="it", index=24, line=6, column=19, role=Read, code=Ordinary}
+uses	8	{name="next", index=26, line=6, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -22,10 +20,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	3
+sites	1
 sites	0	{index=8, kind=Called("keys")}
-sites	1	{index=14, kind=Called("log")}
-sites	2	{index=25, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

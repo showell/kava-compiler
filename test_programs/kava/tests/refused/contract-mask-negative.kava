@@ -5,4 +5,4 @@ function byte(b: i32): i32 requires 0 <= b && b <= 255 {
 function low(d: i32): i32 {
   return byte(d & -1);
 }
-console.log(low(7));
+print_line(`${low(7)}`);

@@ -3,26 +3,25 @@ file	"take-lent-near-miss.kava"
 strip_edits	3
 strip_edits	0	{start=94, end=100, text=""}
 strip_edits	1	{start=127, end=131, text=""}
-strip_edits	2	{start=171, end=177, text=""}
+strip_edits	2	{start=173, end=179, text=""}
 checked_edits	4
 checked_edits	0	{start=94, end=100, text=""}
 checked_edits	1	{start=127, end=131, text=""}
 checked_edits	2	{start=131, end=136, text="let"}
-checked_edits	3	{start=171, end=177, text=""}
+checked_edits	3	{start=173, end=179, text=""}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="q", index=4, line=2, column=22, role=Bound, code=Ordinary}
 uses	2	{name="q", index=8, line=3, column=10, role=Read, code=Ordinary}
 uses	3	{name="take", index=10, line=3, column=12, role=Field, code=Ordinary}
 uses	4	{name="q", index=18, line=5, column=11, role=Bound, code=Ordinary}
-uses	5	{name="console", index=30, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=32, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="first", index=34, line=6, column=13, role=Read, code=Ordinary}
-uses	8	{name="q", index=37, line=6, column=25, role=Read, code=Ordinary}
-uses	9	{name="length", index=40, line=6, column=28, role=Field, code=Ordinary}
-uses	10	{name="q", index=42, line=6, column=36, role=Read, code=Ordinary}
-uses	11	{name="length", index=44, line=6, column=38, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=30, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="first", index=33, line=6, column=15, role=Read, code=Ordinary}
+uses	7	{name="q", index=36, line=6, column=27, role=Read, code=Ordinary}
+uses	8	{name="length", index=39, line=6, column=30, role=Field, code=Ordinary}
+uses	9	{name="q", index=41, line=6, column=40, role=Read, code=Ordinary}
+uses	10	{name="length", index=43, line=6, column=42, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -30,9 +29,8 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=15}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=10, kind=Called("take")}
-sites	1	{index=32, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -46,7 +44,7 @@ owned_declared	0	{index=18, fixed=true}
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="q", hold=InOut}]}
 argument_holds	1
-argument_holds	0	{index=37, hold=InOut}
+argument_holds	0	{index=36, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0

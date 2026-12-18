@@ -4,4 +4,4 @@ class Point {
     this.x = x;
   }
 }
-console.log(Object.keys(new Point(1)));
+console.log(`${Object.keys(new Point(1))}`);

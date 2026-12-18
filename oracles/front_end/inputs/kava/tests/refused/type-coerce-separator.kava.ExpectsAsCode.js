@@ -2,4 +2,4 @@
 function f(xs          , sep        )         {
   return xs.join(sep);
 }
-console.log(f([1, 2], 0));
+print_line(`${f([1, 2], 0)}`);

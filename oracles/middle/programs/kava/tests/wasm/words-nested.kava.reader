@@ -21,7 +21,7 @@ checked_edits	9	{start=484, end=484, text=" if (!((Array.isArray(rows) && rows.e
 checked_edits	10	{start=493, end=498, text=""}
 checked_edits	11	{start=503, end=503, text=" if (!($kava_is_i64(sums))) $kava_fail(\"kava: type sums: i64 failed (words-nested.kava, line 14)\");"}
 body_wraps	0
-uses	30
+uses	29
 uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="sum", index=13, line=6, column=7, role=Bound, code=Ordinary}
@@ -45,13 +45,12 @@ uses	19	{name="sums", index=104, line=15, column=25, role=Assigned, code=Ordinar
 uses	20	{name="sums", index=106, line=15, column=32, role=Read, code=Ordinary}
 uses	21	{name="total", index=110, line=15, column=45, role=Read, code=Ordinary}
 uses	22	{name="row", index=112, line=15, column=51, role=Read, code=Ordinary}
-uses	23	{name="console", index=115, line=16, column=1, role=Read, code=Ordinary}
-uses	24	{name="log", index=117, line=16, column=9, role=Field, code=Ordinary}
-uses	25	{name="sums", index=119, line=16, column=13, role=Read, code=Ordinary}
-uses	26	{name="xs", index=121, line=16, column=19, role=Read, code=Ordinary}
-uses	27	{name="length", index=123, line=16, column=22, role=Field, code=Ordinary}
-uses	28	{name="rows", index=125, line=16, column=30, role=Read, code=Ordinary}
-uses	29	{name="length", index=127, line=16, column=35, role=Field, code=Ordinary}
+uses	23	{name="print_line", index=115, line=16, column=1, role=Read, code=Ordinary}
+uses	24	{name="sums", index=118, line=16, column=15, role=Read, code=Ordinary}
+uses	25	{name="xs", index=120, line=16, column=23, role=Read, code=Ordinary}
+uses	26	{name="length", index=122, line=16, column=26, role=Field, code=Ordinary}
+uses	27	{name="rows", index=124, line=16, column=36, role=Read, code=Ordinary}
+uses	28	{name="length", index=126, line=16, column=41, role=Field, code=Ordinary}
 constants	4
 constants	0	22
 constants	1	37
@@ -67,10 +66,9 @@ bodies	0	{first=12, past=35}
 loop_bodies	2
 loop_bodies	0	{line=7, first=26, past=32}
 loop_bodies	1	{line=15, first=104, past=115}
-sites	3
+sites	2
 sites	0	{index=28, kind=GrownBy("sum")}
 sites	1	{index=54, kind=Called("push")}
-sites	2	{index=117, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

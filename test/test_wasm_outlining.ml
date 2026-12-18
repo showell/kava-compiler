@@ -168,7 +168,7 @@ let () =
     (added "../benchmark_kava_programs/nibble_machine.kava")
     "main_outlined_1 (4 in, 3 out)";
   same "written on some paths: last and every, in and out, with r"
-    (added (pin "outlining-written-some-paths.kava")) "_start_outlined_1 (3 in, 2 out)";
+    (added (pin "outlining-written-some-paths.kava")) "main_outlined_1 (3 in, 2 out)";
   same "branches: inner's and outerContinue's rounds move, outerBreak's (a break of the outer loop) stays"
     (added (pin "outlining-branches.kava")) "_start_outlined_1 (1 in, 1 out), _start_outlined_2 (2 in, 1 out)";
   same "return: after's round moves, inside's (a return in the inner loop) stays"
@@ -176,5 +176,5 @@ let () =
   same "trap: the round holding the item read moves" (added (pin "outlining-trap.kava")) "main_outlined_1 (2 in, 0 out)";
   same "runs once: the program's own _start_outlined_1, deep's round, the top-level nest, deep's middle loop; twice stays"
     (added (pin "outlining-runs-once.kava"))
-    "_start_outlined_1 (1 in, 1 out), _start_outlined_2 (2 in, 1 out), _start_outlined_3 (2 in, 1 out), _start_outlined_4 (3 in, 1 out)";
+    "_start_outlined_1 (1 in, 1 out), _start_outlined_2 (2 in, 1 out), main_outlined_1 (2 in, 1 out), main_outlined_2 (3 in, 1 out)";
   finish "WASM OUTLINING"

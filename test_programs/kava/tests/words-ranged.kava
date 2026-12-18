@@ -12,6 +12,6 @@ function main(): void {
   const places: i64[] = [1024, 256, 64, 16, 4, 1];
   let total: i64 = 0;
   for (let p: i64 = 0; p < 4096; p = p + 7) total = total + quarters(places, p);
-  console.log(total, places[0], places[5], places.length);
+  print_line(`${total} ${places[0]} ${places[5]} ${places.length}`);
 }
 main();

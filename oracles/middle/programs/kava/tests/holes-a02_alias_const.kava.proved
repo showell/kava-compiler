@@ -9,6 +9,6 @@ binding	1	3	9	Items(i64)
 expressions	3
 expression	0	2	21	ArrayLit	Items(i64)
 expression	1	5	12	Member	i64
-expression	2	7	14	Call	i64
+expression	2	7	16	Call	i64
 signatures	1
 signature	0	1	1	"g"	Proved(i64)	[]

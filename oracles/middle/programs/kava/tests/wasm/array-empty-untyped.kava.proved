@@ -13,4 +13,5 @@ expression	1	5	42	Binary	string
 expression	2	7	24	Binary	boolean
 expression	3	7	29	Step	i32
 expression	4	7	48	Binary	number
-signatures	0
+signatures	1
+signature	0	9	1	"print_untyped"	Unknown	[("values", Unknown)]

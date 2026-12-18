@@ -3,7 +3,7 @@
 [007] 7 0.14285714285714285
 [+5] 5 0.2
 [-5] -5 -0.2
-[-0] -0 -Infinity
+[-0] 0 -Infinity
 [+0] 0 Infinity
 [] 0 Infinity
 [   ] 0 Infinity

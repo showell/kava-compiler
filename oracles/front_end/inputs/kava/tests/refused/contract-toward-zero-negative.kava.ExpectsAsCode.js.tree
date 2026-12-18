@@ -126,28 +126,29 @@ a	8	at	5	1
 a	7	2	Local	0	1
 n	1	statements	Expression
 n	50	1	Call
-n	51	1	Member
-n	52	1	Name
-a	53	1	console
-a	53	2	Global	0
-a	53	3	14	1
-a	52	2	log
-a	52	3	14	8
+n	51	1	Name
+a	52	1	print_line
+a	52	2	Global	19
+a	52	3	14	1
 n	51	2	Single
-n	54	1	Call
+n	53	1	Template
+a	54	1	
+a	54	1	
+n	54	2	Call
 n	55	1	Name
 a	56	1	digit_sum
 a	56	2	Local	0	1
-a	56	3	14	13
+a	56	3	14	15
 n	55	2	Single
 n	57	1	Unary
 a	58	1	Negate
 n	58	2	Number
 a	59	1	406fe00000000000
 a	59	2	Integer
-a	58	3	14	23
-a	55	3	14	22
-a	51	3	14	12
+a	58	3	14	25
+a	55	3	14	24
+a	54	3	14	13
+a	51	3	14	11
 n	1	scoping	Scoped
 a	60	1	digit16
 a	60	1	digit_sum

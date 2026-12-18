@@ -12,7 +12,7 @@ expression	0	4	9	Member	Items(i64)
 expression	1	8	18	Call	Instance("Box")
 expression	2	10	11	Member	Items(i64)
 expression	3	10	17	Member	i64
-expression	4	12	14	Call	i64
+expression	4	12	16	Call	i64
 signatures	3
 signature	0	1	1	""	Unknown	[("this", Proved(Instance("Box")))]
 signature	1	3	3	"put"	Unknown	[("this", Proved(Instance("Box"))), ("k", Proved(i64))]

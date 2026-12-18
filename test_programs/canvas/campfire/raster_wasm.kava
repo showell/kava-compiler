@@ -56,4 +56,4 @@ function render(stream: number[], inout px: Pixel[], w: i64, h: i64): i64 {
 own let warm: Pixel[] = buffer(0, 0);
 const warmed: i64 = render(input(0), inout warm, 0, 0);
 const lines: string[] = hand_cases();
-for (const l of lines) console.log(l);
+for (const l of lines) print_line(`${l}`);

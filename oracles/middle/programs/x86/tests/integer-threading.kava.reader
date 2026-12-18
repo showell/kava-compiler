@@ -3,7 +3,7 @@ file	"integer-threading.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	153
+uses	149
 uses	0	{name="step", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=10, column=15, role=Bound, code=Ordinary}
 uses	2	{name="op", index=5, line=10, column=20, role=Bound, code=Ordinary}
@@ -141,22 +141,18 @@ uses	133	{name="accepted", index=541, line=81, column=33, role=Read, code=Ordina
 uses	134	{name="total", index=545, line=82, column=7, role=Assigned, code=Ordinary}
 uses	135	{name="total", index=547, line=82, column=15, role=Read, code=Ordinary}
 uses	136	{name="run", index=549, line=82, column=23, role=Read, code=Ordinary}
-uses	137	{name="console", index=553, line=85, column=3, role=Read, code=Ordinary}
-uses	138	{name="log", index=555, line=85, column=11, role=Field, code=Ordinary}
-uses	139	{name="accepted", index=557, line=85, column=15, role=Read, code=Ordinary}
-uses	140	{name="total", index=559, line=85, column=25, role=Read, code=Ordinary}
-uses	141	{name="console", index=562, line=86, column=3, role=Read, code=Ordinary}
-uses	142	{name="log", index=564, line=86, column=11, role=Field, code=Ordinary}
-uses	143	{name="decrements", index=566, line=86, column=15, role=Read, code=Ordinary}
-uses	144	{name="decrements", index=585, line=86, column=50, role=Read, code=Ordinary}
-uses	145	{name="console", index=597, line=87, column=3, role=Read, code=Ordinary}
-uses	146	{name="log", index=599, line=87, column=11, role=Field, code=Ordinary}
-uses	147	{name="near", index=601, line=87, column=15, role=Read, code=Ordinary}
-uses	148	{name="near", index=618, line=87, column=41, role=Read, code=Ordinary}
-uses	149	{name="console", index=630, line=88, column=3, role=Read, code=Ordinary}
-uses	150	{name="log", index=632, line=88, column=11, role=Field, code=Ordinary}
-uses	151	{name="landed", index=634, line=88, column=15, role=Read, code=Ordinary}
-uses	152	{name="main", index=663, line=91, column=1, role=Read, code=Ordinary}
+uses	137	{name="print_line", index=553, line=85, column=3, role=Read, code=Ordinary}
+uses	138	{name="accepted", index=556, line=85, column=17, role=Read, code=Ordinary}
+uses	139	{name="total", index=558, line=85, column=29, role=Read, code=Ordinary}
+uses	140	{name="print_line", index=562, line=86, column=3, role=Read, code=Ordinary}
+uses	141	{name="decrements", index=565, line=86, column=17, role=Read, code=Ordinary}
+uses	142	{name="decrements", index=584, line=86, column=54, role=Read, code=Ordinary}
+uses	143	{name="print_line", index=597, line=87, column=3, role=Read, code=Ordinary}
+uses	144	{name="near", index=600, line=87, column=17, role=Read, code=Ordinary}
+uses	145	{name="near", index=617, line=87, column=45, role=Read, code=Ordinary}
+uses	146	{name="print_line", index=630, line=88, column=3, role=Read, code=Ordinary}
+uses	147	{name="landed", index=633, line=88, column=17, role=Read, code=Ordinary}
+uses	148	{name="main", index=663, line=91, column=1, role=Read, code=Ordinary}
 constants	8
 constants	0	85
 constants	1	109
@@ -189,7 +185,7 @@ loop_bodies	2	{line=45, first=217, past=349}
 loop_bodies	3	{line=66, first=393, past=437}
 loop_bodies	4	{line=79, first=522, past=552}
 loop_bodies	5	{line=77, first=474, past=553}
-sites	19
+sites	15
 sites	0	{index=147, kind=GrownBy("t")}
 sites	1	{index=160, kind=GrownBy("t")}
 sites	2	{index=175, kind=GrownBy("i")}
@@ -205,10 +201,6 @@ sites	11	{index=419, kind=GrownBy("first")}
 sites	12	{index=432, kind=GrownBy("second")}
 sites	13	{index=541, kind=GrownBy("accepted")}
 sites	14	{index=547, kind=GrownBy("total")}
-sites	15	{index=555, kind=Called("log")}
-sites	16	{index=564, kind=Called("log")}
-sites	17	{index=599, kind=Called("log")}
-sites	18	{index=632, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

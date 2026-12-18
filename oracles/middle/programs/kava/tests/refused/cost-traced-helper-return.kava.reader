@@ -25,7 +25,7 @@ checked_edits	11	{start=415, end=421, text="{ const result ="}
 checked_edits	12	{start=436, end=436, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-traced-helper-return.kava, line 3)\"); return result; }"}
 checked_edits	13	{start=439, end=445, text="function $kava_size_f"}
 body_wraps	0
-uses	35
+uses	34
 uses	0	{name="id", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=2, column=13, role=Bound, code=Ordinary}
 uses	2	{name="a", index=15, line=2, column=39, role=Read, code=Ordinary}
@@ -58,9 +58,8 @@ uses	28	{name="n", index=111, line=10, column=72, role=Read, code=Ordinary}
 uses	29	{name="_", index=115, line=10, column=78, role=Bound, code=Ordinary}
 uses	30	{name="i", index=117, line=10, column=81, role=Bound, code=Ordinary}
 uses	31	{name="i", index=120, line=10, column=87, role=Read, code=Ordinary}
-uses	32	{name="console", index=125, line=12, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=127, line=12, column=9, role=Field, code=Ordinary}
-uses	34	{name="f", index=129, line=12, column=13, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=125, line=12, column=1, role=Read, code=Ordinary}
+uses	33	{name="f", index=128, line=12, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	44
 constants	1	61
@@ -76,11 +75,10 @@ bodies	3	{first=120, past=121}
 bodies	4	{first=83, past=124}
 loop_bodies	1
 loop_bodies	0	{line=6, first=65, past=69}
-sites	4
+sites	3
 sites	0	{index=65, kind=Grown("s")}
 sites	1	{index=87, kind=Called("from")}
 sites	2	{index=106, kind=Called("from")}
-sites	3	{index=127, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=35, line=3, column=39}, body=Framed({open=343, close=437}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=21}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=27}], result_said=true, bound_to=""}
 loop_claims	0

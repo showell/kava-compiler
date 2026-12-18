@@ -4,5 +4,5 @@ function narrow(v     )      {
   return toI32(v);
 }
 
-console.log(narrow(toI64(-2147483648)));
-console.log(narrow(toI64(2147483647) + 1));
+print_line(`${narrow(toI64(-2147483648))}`);
+print_line(`${narrow(toI64(2147483647) + 1)}`);

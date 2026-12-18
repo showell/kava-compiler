@@ -3,4 +3,4 @@
                                         
 const one      = { items: [1], count: 1 };
 const two      = { ...one, count: 2 };
-console.log(two);
+print_line(`${two}`);

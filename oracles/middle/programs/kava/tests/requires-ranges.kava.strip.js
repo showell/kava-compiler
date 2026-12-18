@@ -52,11 +52,11 @@ function leaves(n) {
   return total;
 }
 
-console.log(quarter(0), quarter(7), quarter(9007199254740991));
-console.log(quarterUnproved(-7), quarterUnproved(7));
-console.log(narrow(0, 1), narrow(999, 7), narrow(998, 999));
-console.log(narrowHalf(-7, 3), narrowHalf(999, 7));
-console.log(either(-7), either(7));
-console.log(below(-7, 0), below(7, 8));
-console.log(rewritten(3), rewritten(14));
-console.log(leaves(9), leaf(6));
+console.log(`${quarter(0)} ${quarter(7)} ${quarter(9007199254740991)}`);
+console.log(`${quarterUnproved(-7)} ${quarterUnproved(7)}`);
+console.log(`${narrow(0, 1)} ${narrow(999, 7)} ${narrow(998, 999)}`);
+console.log(`${narrowHalf(-7, 3)} ${narrowHalf(999, 7)}`);
+console.log(`${either(-7)} ${either(7)}`);
+console.log(`${below(-7, 0)} ${below(7, 8)}`);
+console.log(`${rewritten(3)} ${rewritten(14)}`);
+console.log(`${leaves(9)} ${leaf(6)}`);

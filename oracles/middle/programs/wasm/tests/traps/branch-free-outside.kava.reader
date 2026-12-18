@@ -21,7 +21,7 @@ checked_edits	8	{start=368, end=368, text=" if (!(typeof on === \"boolean\")) $k
 checked_edits	9	{start=405, end=411, text="{ const result ="}
 checked_edits	10	{start=418, end=418, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free-outside.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	23
+uses	21
 uses	0	{name="counted", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=18, role=Bound, code=Ordinary}
 uses	2	{name="flags", index=9, line=5, column=33, role=Bound, code=Ordinary}
@@ -39,12 +39,10 @@ uses	13	{name="xs", index=60, line=9, column=15, role=Read, code=Ordinary}
 uses	14	{name="k", index=62, line=9, column=18, role=Read, code=Ordinary}
 uses	15	{name="count", index=65, line=9, column=22, role=Updated, code=Ordinary}
 uses	16	{name="count", index=70, line=11, column=10, role=Read, code=Ordinary}
-uses	17	{name="console", index=73, line=13, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=75, line=13, column=9, role=Field, code=Ordinary}
-uses	19	{name="counted", index=77, line=13, column=13, role=Read, code=Ordinary}
-uses	20	{name="console", index=99, line=14, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=101, line=14, column=9, role=Field, code=Ordinary}
-uses	22	{name="counted", index=103, line=14, column=13, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=73, line=13, column=1, role=Read, code=Ordinary}
+uses	18	{name="counted", index=76, line=13, column=15, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=99, line=14, column=1, role=Read, code=Ordinary}
+uses	20	{name="counted", index=102, line=14, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	47
 ghost_names	0
@@ -55,9 +53,7 @@ bodies	1
 bodies	0	{first=22, past=72}
 loop_bodies	1
 loop_bodies	0	{line=7, first=45, past=69}
-sites	2
-sites	0	{index=75, kind=Called("log")}
-sites	1	{index=101, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

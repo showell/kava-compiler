@@ -8,7 +8,7 @@ function unwritten(n) {
   const p = { x: n };
   return [p.y === undefined, p.y];
 }
-console.log(unwritten(1));
+console.log(`${unwritten(1)}`);
 
 // A key added after the literal.
 function added(n) {
@@ -16,7 +16,7 @@ function added(n) {
   p.w = 1;
   return p.x + p.w;
 }
-console.log(added(2));
+console.log(`${added(2)}`);
 
 // Read by an index.
 function indexed(n) {
@@ -24,7 +24,7 @@ function indexed(n) {
   p["x"]++;
   return p["x"];
 }
-console.log(indexed(3));
+console.log(`${indexed(3)}`);
 
 // Asked which object it is.
 function identity(n) {
@@ -32,7 +32,7 @@ function identity(n) {
   const q = p;
   return [q === p, p !== q];
 }
-console.log(identity(4));
+console.log(`${identity(4)}`);
 
 // Tested itself: a condition, a conditional, `!`, `typeof`, `??`, `?.`, `||`.
 function tests(n, c) {
@@ -46,7 +46,7 @@ function tests(n, c) {
   if (p) return [a, b, t, d, e, f];
   return [];
 }
-console.log(tests(5, null));
+console.log(`${tests(5, null)}`);
 
 // Tested by a skip whose answer is dropped: the object is truthy, so
 // `bump` is never called (a placeholder `undefined` would call it).
@@ -60,7 +60,7 @@ function skipped(n) {
   p || bump();
   return [p.x, calls];
 }
-console.log(skipped(12));
+console.log(`${skipped(12)}`);
 
 // A spread of it.
 function spread(n) {
@@ -68,14 +68,14 @@ function spread(n) {
   const q = { ...p, y: 1 };
   return q.x + q.y;
 }
-console.log(spread(6));
+console.log(`${spread(6)}`);
 
 // A field holding another literal: the inner one is stored, the outer kept.
 function nested(n) {
   const p = { inner: { x: n } };
   return p.inner.x;
 }
-console.log(nested(7));
+console.log(`${nested(7)}`);
 
 // Pushed: it escapes.
 function pushed(n) {
@@ -84,7 +84,7 @@ function pushed(n) {
   out.push(p);
   return out[0] === p;
 }
-console.log(pushed(8));
+console.log(`${pushed(8)}`);
 
 // Its last object still read after it is made again (merged).
 function made_again(n) {
@@ -97,14 +97,14 @@ function made_again(n) {
   }
   return s;
 }
-console.log(made_again(5));
+console.log(`${made_again(5)}`);
 
 // A method call on a field holding a function (a receiver is handed to it).
 function method(n) {
   const p = { n, f: (v) => v * 2 };
   return p.f(p.n);
 }
-console.log(method(9));
+console.log(`${method(9)}`);
 
 // Read in a closure made in its own scope: its variable is a cell.
 function same_scope(n) {
@@ -112,7 +112,7 @@ function same_scope(n) {
   const g = () => p.x;
   return g();
 }
-console.log(same_scope(10));
+console.log(`${same_scope(10)}`);
 
 // In a function with a `try`: left as it is.
 function trying(n) {
@@ -123,4 +123,4 @@ function trying(n) {
     return -1;
   }
 }
-console.log(trying(11));
+console.log(`${trying(11)}`);

@@ -9,4 +9,4 @@ function total(n: i32): i32 {
   return s;
 }
 
-console.log(total(N));
+print_line(`${total(N)}`);

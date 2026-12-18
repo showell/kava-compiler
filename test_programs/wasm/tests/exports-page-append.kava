@@ -20,4 +20,4 @@ function sum(t: number): number {
 	for (const v of G) s += v;
 	return s + t;
 }
-console.log(sum(0));
+print_line(`${sum(0)}`);

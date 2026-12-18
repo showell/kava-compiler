@@ -5,9 +5,9 @@
 // owned container are lent to them.
 function attempt(what, run) {
   try {
-    console.log(what, "gave", run());
+    console.log(`${what} gave ${run()}`);
   } catch (e) {
-    console.log(what, "threw:", e.message);
+    console.log(`${what} threw: ${e.message}`);
   }
 }
 
@@ -33,29 +33,29 @@ let a = [1, 2];
 let b = [3, 4, 5];
 shelves.set("a", a);
 shelves.set("b", b);
-console.log(shelves.get("a").length, shelves.get("b")[2], shelves.has("a"));
+console.log(`${shelves.get("a").length} ${shelves.get("b")[2]} ${shelves.has("a")}`);
 shelves.get("a").push(9);
-console.log(shelves.get("a").join(","));
+console.log(`${shelves.get("a").join(",")}`);
 const taken = shelves[$kava_take()]("a");
-console.log(taken.join(","), shelves.has("a"), shelves.size);
+console.log(`${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);
 let c = [7];
 shelves.set("c", c);
 let total = 0;
 for (const [key, row] of shelves) total += row.length + key.length;
-console.log(total);
+console.log(`${total}`);
 
 const queue = [];
 let first = ["x", "y"];
 let second = ["z"];
 queue.push(first);
 queue.push(second);
-console.log(longest(queue), lengths_joined(queue));
-console.log(drain(queue), queue.length, first_joined(queue));
+print_untyped(longest(queue), lengths_joined(queue));
+print_untyped(drain(queue), queue.length, first_joined(queue));
 
 const box = { items: [1, 2, 3], label: "box" };
 let more = [4];
 box.items = more;
-console.log(box.items.length, box.label.length);
+print_untyped(box.items.length, box.label.length);
 attempt("a use after `= own`", () => more.length);
 
 const point = { x: 1, y: 2 };
@@ -64,11 +64,11 @@ const counts = [3, 1, 2];
 const smallest = counts[1];
 let sum = 0;
 for (const n of counts) sum += n;
-console.log(px, smallest, sum);
+console.log(`${px} ${smallest} ${sum}`);
 
 let word = "kava";
 const letter = word[0];
-console.log(letter);
+print_untyped(letter);
 
 attempt("a take of a lent Map", () => peek(new Map([["a", [1]]])));
 attempt("a take of an object", () => ({ k: 1 })[$kava_take()]("k"));
@@ -81,6 +81,9 @@ function lengths_joined(rows) {
 
 function first_joined(rows) {
   return rows[0].join("");
+}
+function print_untyped(...values) {
+  console.log(values.join(" "));
 }
 function $kava_take() {
   if ($kava_take.key === undefined) {

@@ -57,6 +57,6 @@ function main(): void {
       c = c + toNumber(ys.length);
     }
   }
-  console.log(t, c);
+  print_line(`${t} ${c}`);
 }
 main();

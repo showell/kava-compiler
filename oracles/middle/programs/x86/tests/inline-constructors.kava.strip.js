@@ -70,19 +70,19 @@ function main() {
     seen.push(w);
     sum = sum + dot(w, u);
   }
-  console.log(v, sum);
+  console.log(`${v} ${sum}`);
   // A new object each trip: changing one leaves the others.
   seen[0].x = 99;
-  console.log(seen[0] === seen[1], seen[0].x, seen[1].x, Object.keys(seen[2]));
+  console.log(`${seen[0] === seen[1]} ${seen[0].x} ${seen[1].x} ${Object.keys(seen[2])}`);
   const p = pair(u, v);
   const q = pair(u, v);
-  console.log(p === q, p.first === q.first, Object.keys(p));
+  console.log(`${p === q} ${p.first === q.first} ${Object.keys(p)}`);
   p.third = 3;
-  console.log(p, q);
-  console.log(nested(u), indexed(u), twice(u), branchy({ x: -4 }), unreturned(u));
+  console.log(`${p} ${q}`);
+  console.log(`${nested(u)} ${indexed(u)} ${twice(u)} ${branchy({ x: -4 })} ${unreturned(u)}`);
   const k = scale({ x: 1, y: 1, z: 1 }, 3);
   k.w = 4;
-  console.log(k, Object.keys(k), Object.values(add(k, k)));
+  console.log(`${k} ${Object.keys(k)} ${Object.values(add(k, k))}`);
 }
 
 main();

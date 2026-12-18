@@ -17,7 +17,7 @@ trap	12	36	64	Overflow	i32
 trap	13	39	29	Stepped(Increment, Postfix)	i32
 trap	14	39	57	Kept	number
 trap	15	42	30	Stepped(Increment, Postfix)	i32
-trap	16	43	40	Kept	number
+trap	16	43	44	Kept	number
 trap	17	46	38	Stepped(Increment, Postfix)	i32
 declared-fields	0
 bindings	20
@@ -64,9 +64,9 @@ expression	18	33	30	Step	i32
 expression	19	33	49	Binary	i32
 expression	20	33	57	Call	i32
 expression	21	33	60	Binary	i32
-expression	22	34	26	Call	i32
-expression	23	34	27	Unary	i32
-expression	24	34	41	Call	i32
+expression	22	34	30	Call	i32
+expression	23	34	31	Unary	i32
+expression	24	34	47	Call	i32
 expression	25	36	24	Binary	boolean
 expression	26	36	30	Step	i32
 expression	27	36	53	Binary	number
@@ -82,14 +82,14 @@ expression	36	39	56	Call	number
 expression	37	39	65	Call	number
 expression	38	42	24	Binary	boolean
 expression	39	42	30	Step	i32
-expression	40	43	19	Call	i32
-expression	41	43	39	Call	number
-expression	42	43	48	Call	number
-expression	43	43	66	Call	number
-expression	44	44	17	Call	i32
-expression	45	44	27	Call	i32
-expression	46	44	36	Call	i32
-expression	47	44	37	Unary	i32
+expression	40	43	21	Call	i32
+expression	41	43	43	Call	number
+expression	42	43	52	Call	number
+expression	43	43	72	Call	number
+expression	44	44	19	Call	i32
+expression	45	44	31	Call	i32
+expression	46	44	42	Call	i32
+expression	47	44	43	Unary	i32
 expression	48	46	30	Binary	boolean
 expression	49	46	38	Step	i32
 expression	50	46	62	Binary	number

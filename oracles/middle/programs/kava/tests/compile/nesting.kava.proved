@@ -17,6 +17,6 @@ expression	2	21	13	Binary	i32
 expression	3	21	17	Binary	boolean
 expression	4	22	21	Binary	i32
 expression	5	24	21	Binary	i32
-expression	6	32	19	Call	i32
+expression	6	32	21	Call	i32
 signatures	1
 signature	0	17	1	"search"	Proved(i32)	[("limit", Proved(i32))]

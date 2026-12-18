@@ -38,19 +38,20 @@ n	19	binding	Plain
 a	19	names	r
 n	19	statements	Return
 n	21	1	Call
-n	22	1	Member
-n	23	1	Name
-a	24	1	console
-a	24	2	Global	0
-a	24	3	3	19
-a	23	2	log
-a	23	3	3	26
+n	22	1	Name
+a	23	1	print_line
+a	23	2	Global	19
+a	23	3	3	19
 n	22	2	Single
-n	25	1	Name
+n	24	1	Template
+a	25	1	
+a	25	1	
+n	25	2	Name
 a	26	1	r
 a	26	2	Local	0	0
-a	26	3	3	31
-a	22	3	3	30
+a	26	3	3	33
+a	25	3	3	31
+a	22	3	3	29
 a	19	capture	CapturesNothing
 a	19	form	Ordinary
 a	19	at	3	12

@@ -2,14 +2,14 @@ kava-reader 1
 file	"expect-runs.kava"
 strip_edits	3
 strip_edits	0	{start=588, end=592, text=""}
-strip_edits	1	{start=846, end=850, text=""}
+strip_edits	1	{start=847, end=851, text=""}
 strip_edits	2	{start=926, end=930, text=""}
 checked_edits	3
 checked_edits	0	{start=588, end=592, text=""}
-checked_edits	1	{start=846, end=850, text=""}
+checked_edits	1	{start=847, end=851, text=""}
 checked_edits	2	{start=926, end=934, text="((v) => (word = $kava_poison(\"kava: word is spent: it was handed over (expect-runs.kava, line 31)\"), v))($kava_live(word))"}
 body_wraps	0
-uses	36
+uses	34
 uses	0	{name="count", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=7, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=7, line=8, column=10, role=Read, code=Ordinary}
@@ -25,27 +25,25 @@ uses	11	{name="t", index=44, line=16, column=19, role=Bound, code=Ordinary}
 uses	12	{name="t", index=48, line=17, column=10, role=Read, code=Ordinary}
 uses	13	{name="length", index=50, line=17, column=12, role=Field, code=Ordinary}
 uses	14	{name="seen", index=54, line=20, column=5, role=Bound, code=Ordinary}
-uses	15	{name="console", index=64, line=21, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=66, line=21, column=9, role=Field, code=Ordinary}
-uses	17	{name="count", index=70, line=21, column=55, role=Read, code=Ordinary}
-uses	18	{name="seen", index=72, line=21, column=61, role=Read, code=Ordinary}
-uses	19	{name="count", index=77, line=23, column=8, role=Read, code=Ordinary}
-uses	20	{name="seen", index=79, line=23, column=14, role=Read, code=Ordinary}
-uses	21	{name="count", index=85, line=24, column=8, role=Read, code=Ordinary}
-uses	22	{name="first", index=94, line=25, column=8, role=Read, code=Ordinary}
-uses	23	{name="seen", index=102, line=26, column=1, role=Read, code=Ordinary}
-uses	24	{name="push", index=104, line=26, column=6, role=Field, code=Ordinary}
-uses	25	{name="count", index=110, line=27, column=8, role=Read, code=Ordinary}
-uses	26	{name="seen", index=112, line=27, column=14, role=Read, code=Ordinary}
-uses	27	{name="first", index=117, line=27, column=29, role=Read, code=Ordinary}
-uses	28	{name="seen", index=119, line=27, column=35, role=Read, code=Ordinary}
-uses	29	{name="word", index=126, line=29, column=9, role=Bound, code=Ordinary}
-uses	30	{name="word", index=131, line=30, column=8, role=Read, code=Ordinary}
-uses	31	{name="length", index=133, line=30, column=13, role=Field, code=Ordinary}
-uses	32	{name="console", index=137, line=31, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=139, line=31, column=9, role=Field, code=Ordinary}
-uses	34	{name="kept", index=143, line=31, column=29, role=Read, code=Ordinary}
-uses	35	{name="word", index=146, line=31, column=38, role=Handed, code=Ordinary}
+uses	15	{name="print_line", index=64, line=21, column=1, role=Read, code=Ordinary}
+uses	16	{name="count", index=67, line=21, column=54, role=Read, code=Ordinary}
+uses	17	{name="seen", index=69, line=21, column=60, role=Read, code=Ordinary}
+uses	18	{name="count", index=75, line=23, column=8, role=Read, code=Ordinary}
+uses	19	{name="seen", index=77, line=23, column=14, role=Read, code=Ordinary}
+uses	20	{name="count", index=83, line=24, column=8, role=Read, code=Ordinary}
+uses	21	{name="first", index=92, line=25, column=8, role=Read, code=Ordinary}
+uses	22	{name="seen", index=100, line=26, column=1, role=Read, code=Ordinary}
+uses	23	{name="push", index=102, line=26, column=6, role=Field, code=Ordinary}
+uses	24	{name="count", index=108, line=27, column=8, role=Read, code=Ordinary}
+uses	25	{name="seen", index=110, line=27, column=14, role=Read, code=Ordinary}
+uses	26	{name="first", index=115, line=27, column=29, role=Read, code=Ordinary}
+uses	27	{name="seen", index=117, line=27, column=35, role=Read, code=Ordinary}
+uses	28	{name="word", index=124, line=29, column=9, role=Bound, code=Ordinary}
+uses	29	{name="word", index=129, line=30, column=8, role=Read, code=Ordinary}
+uses	30	{name="length", index=131, line=30, column=13, role=Field, code=Ordinary}
+uses	31	{name="print_line", index=135, line=31, column=1, role=Read, code=Ordinary}
+uses	32	{name="kept", index=138, line=31, column=28, role=Read, code=Ordinary}
+uses	33	{name="word", index=141, line=31, column=37, role=Handed, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -55,10 +53,8 @@ bodies	0	{first=6, past=11}
 bodies	1	{first=18, past=39}
 bodies	2	{first=47, past=52}
 loop_bodies	0
-sites	3
-sites	0	{index=66, kind=Called("log")}
-sites	1	{index=104, kind=Called("push")}
-sites	2	{index=139, kind=Called("log")}
+sites	1
+sites	0	{index=102, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -72,11 +68,11 @@ bodies_typed	1	{first=18, past=39, typed=false}
 bodies_typed	2	{first=47, past=52, typed=false}
 edge_guards	0
 owned_declared	1
-owned_declared	0	{index=126, fixed=false}
+owned_declared	0	{index=124, fixed=false}
 parameter_holds	1
 parameter_holds	0	{site=40, holds=[{name="t", hold=Owned}]}
 argument_holds	1
-argument_holds	0	{index=146, hold=Owned}
+argument_holds	0	{index=141, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0
@@ -86,8 +82,8 @@ typed_parameters	0
 typed_fields	0
 tree_cuts	0
 expects	5
-expects	0	{keyword=76, past=84, span={start=710, end=735, first={line=23, column=1}, past={line=23, column=26}}}
-expects	1	{keyword=84, past=93, span={start=736, end=759, first={line=24, column=1}, past={line=24, column=24}}}
-expects	2	{keyword=93, past=102, span={start=760, end=783, first={line=25, column=1}, past={line=25, column=24}}}
-expects	3	{keyword=109, past=124, span={start=798, end=844, first={line=27, column=1}, past={line=27, column=47}}}
-expects	4	{keyword=130, past=137, span={start=867, end=892, first={line=30, column=1}, past={line=30, column=26}}}
+expects	0	{keyword=74, past=82, span={start=711, end=736, first={line=23, column=1}, past={line=23, column=26}}}
+expects	1	{keyword=82, past=91, span={start=737, end=760, first={line=24, column=1}, past={line=24, column=24}}}
+expects	2	{keyword=91, past=100, span={start=761, end=784, first={line=25, column=1}, past={line=25, column=24}}}
+expects	3	{keyword=107, past=122, span={start=799, end=845, first={line=27, column=1}, past={line=27, column=47}}}
+expects	4	{keyword=128, past=135, span={start=868, end=893, first={line=30, column=1}, past={line=30, column=26}}}

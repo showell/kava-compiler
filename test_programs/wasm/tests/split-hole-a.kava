@@ -11,6 +11,6 @@ function main(): void {
     a = p[0];
     bad = bad + q.length - q.length;
   }
-  console.log(bad, a);
+  print_line(`${bad} ${a}`);
 }
 main();

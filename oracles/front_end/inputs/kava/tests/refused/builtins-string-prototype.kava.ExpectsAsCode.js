@@ -3,4 +3,4 @@
 String.prototype.slice = function (a) {
   return a;
 };
-console.log("ab".slice(1));
+print_line(`${"ab".slice(1)}`);

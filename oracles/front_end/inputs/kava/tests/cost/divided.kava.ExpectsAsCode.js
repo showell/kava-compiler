@@ -24,4 +24,4 @@ function thirds(xs       )                             {
                                                   
  
 
-console.log(halved([4, 5, 6]), thirds([7, 8, 9]));
+print_line(`${halved([4, 5, 6])} ${thirds([7, 8, 9])}`);

@@ -4,4 +4,7 @@
 function half(n) { return n; }
 function half(n) { return Math.trunc((n) / ( 2)); }
 function other() { return half(8); }
-console.log(other());
+print_untyped(other());
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

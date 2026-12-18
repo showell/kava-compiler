@@ -172,21 +172,21 @@ strip_edits	167	{start=11317, end=11323, text=""}
 strip_edits	168	{start=11340, end=11345, text=""}
 strip_edits	169	{start=11383, end=11388, text=""}
 strip_edits	170	{start=11426, end=11431, text=""}
-strip_edits	171	{start=11591, end=11595, text=""}
-strip_edits	172	{start=11605, end=11612, text=""}
-strip_edits	173	{start=11769, end=11773, text=""}
-strip_edits	174	{start=11785, end=11793, text=""}
-strip_edits	175	{start=11802, end=11806, text=""}
-strip_edits	176	{start=11818, end=11826, text=""}
-strip_edits	177	{start=11845, end=11850, text=""}
-strip_edits	178	{start=11897, end=11902, text=""}
-strip_edits	179	{start=11943, end=11948, text=""}
-strip_edits	180	{start=11979, end=11987, text=""}
-strip_edits	181	{start=12005, end=12010, text=""}
-strip_edits	182	{start=12057, end=12063, text=""}
-strip_edits	183	{start=12071, end=12077, text=""}
-strip_edits	184	{start=12085, end=12090, text=""}
-strip_edits	185	{start=12203, end=12208, text=""}
+strip_edits	171	{start=11590, end=11594, text=""}
+strip_edits	172	{start=11604, end=11611, text=""}
+strip_edits	173	{start=11768, end=11772, text=""}
+strip_edits	174	{start=11784, end=11792, text=""}
+strip_edits	175	{start=11801, end=11805, text=""}
+strip_edits	176	{start=11817, end=11825, text=""}
+strip_edits	177	{start=11844, end=11849, text=""}
+strip_edits	178	{start=11896, end=11901, text=""}
+strip_edits	179	{start=11942, end=11947, text=""}
+strip_edits	180	{start=11978, end=11986, text=""}
+strip_edits	181	{start=12004, end=12009, text=""}
+strip_edits	182	{start=12056, end=12062, text=""}
+strip_edits	183	{start=12070, end=12076, text=""}
+strip_edits	184	{start=12084, end=12089, text=""}
+strip_edits	185	{start=12202, end=12207, text=""}
 checked_edits	333
 checked_edits	0	{start=1870, end=1875, text=""}
 checked_edits	1	{start=1884, end=1884, text=" if (!($kava_is_i64(ROUNDS))) $kava_fail(\"kava: type ROUNDS: i64 failed (rocco.kava, line 30)\");"}
@@ -495,34 +495,34 @@ checked_edits	303	{start=11383, end=11388, text=""}
 checked_edits	304	{start=11411, end=11411, text=" if (!($kava_is_i64(nodes))) $kava_fail(\"kava: type nodes: i64 failed (rocco.kava, line 259)\");"}
 checked_edits	305	{start=11426, end=11431, text=""}
 checked_edits	306	{start=11455, end=11455, text=" if (!($kava_is_i64(points))) $kava_fail(\"kava: type points: i64 failed (rocco.kava, line 260)\");"}
-checked_edits	307	{start=11591, end=11595, text=""}
-checked_edits	308	{start=11595, end=11600, text="let"}
-checked_edits	309	{start=11605, end=11612, text=""}
-checked_edits	310	{start=11636, end=11636, text=" if (!(($kava_is_record(made, [\"locals\", \"spins\", \"axes\", \"points\"]) && (Array.isArray(made.locals) && made.locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))) && (Array.isArray(made.spins) && made.spins.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\" && typeof $kava_item_1.w === \"number\"))) && (Array.isArray(made.axes) && made.axes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))) && (Array.isArray(made.points) && made.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\")))))) $kava_fail(\"kava: type made: Scene failed (rocco.kava, line 265)\");"}
-checked_edits	311	{start=11769, end=11773, text=""}
-checked_edits	312	{start=11773, end=11778, text="let"}
-checked_edits	313	{start=11785, end=11793, text=""}
-checked_edits	314	{start=11799, end=11799, text=" if (!((Array.isArray(locals) && locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type locals: Pose[] failed (rocco.kava, line 268)\");"}
-checked_edits	315	{start=11802, end=11806, text=""}
-checked_edits	316	{start=11806, end=11811, text="let"}
-checked_edits	317	{start=11818, end=11826, text=""}
-checked_edits	318	{start=11832, end=11832, text=" if (!((Array.isArray(worlds) && worlds.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type worlds: Pose[] failed (rocco.kava, line 269)\");"}
-checked_edits	319	{start=11845, end=11850, text=""}
-checked_edits	320	{start=11897, end=11902, text="$kava_lend("}
-checked_edits	321	{start=11916, end=11916, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 271)\")"}
-checked_edits	322	{start=11943, end=11948, text="$kava_lend("}
-checked_edits	323	{start=11962, end=11962, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 272)\")"}
-checked_edits	324	{start=11979, end=11987, text=""}
-checked_edits	325	{start=11992, end=11992, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (rocco.kava, line 274)\");"}
-checked_edits	326	{start=12005, end=12010, text=""}
-checked_edits	327	{start=12057, end=12063, text=""}
-checked_edits	328	{start=12071, end=12077, text=""}
-checked_edits	329	{start=12085, end=12090, text="$kava_lend("}
-checked_edits	330	{start=12094, end=12094, text=", \"kava: lent made failed: it was written (rocco.kava, line 276)\")"}
-checked_edits	331	{start=12203, end=12208, text=""}
-checked_edits	332	{start=12244, end=12244, text=" if (!($kava_is_i64(checksum))) $kava_fail(\"kava: type checksum: i64 failed (rocco.kava, line 279)\");"}
+checked_edits	307	{start=11590, end=11594, text=""}
+checked_edits	308	{start=11594, end=11599, text="let"}
+checked_edits	309	{start=11604, end=11611, text=""}
+checked_edits	310	{start=11635, end=11635, text=" if (!(($kava_is_record(made, [\"locals\", \"spins\", \"axes\", \"points\"]) && (Array.isArray(made.locals) && made.locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))) && (Array.isArray(made.spins) && made.spins.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\" && typeof $kava_item_1.w === \"number\"))) && (Array.isArray(made.axes) && made.axes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))) && (Array.isArray(made.points) && made.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\")))))) $kava_fail(\"kava: type made: Scene failed (rocco.kava, line 265)\");"}
+checked_edits	311	{start=11768, end=11772, text=""}
+checked_edits	312	{start=11772, end=11777, text="let"}
+checked_edits	313	{start=11784, end=11792, text=""}
+checked_edits	314	{start=11798, end=11798, text=" if (!((Array.isArray(locals) && locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type locals: Pose[] failed (rocco.kava, line 268)\");"}
+checked_edits	315	{start=11801, end=11805, text=""}
+checked_edits	316	{start=11805, end=11810, text="let"}
+checked_edits	317	{start=11817, end=11825, text=""}
+checked_edits	318	{start=11831, end=11831, text=" if (!((Array.isArray(worlds) && worlds.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type worlds: Pose[] failed (rocco.kava, line 269)\");"}
+checked_edits	319	{start=11844, end=11849, text=""}
+checked_edits	320	{start=11896, end=11901, text="$kava_lend("}
+checked_edits	321	{start=11915, end=11915, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 271)\")"}
+checked_edits	322	{start=11942, end=11947, text="$kava_lend("}
+checked_edits	323	{start=11961, end=11961, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 272)\")"}
+checked_edits	324	{start=11978, end=11986, text=""}
+checked_edits	325	{start=11991, end=11991, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (rocco.kava, line 274)\");"}
+checked_edits	326	{start=12004, end=12009, text=""}
+checked_edits	327	{start=12056, end=12062, text=""}
+checked_edits	328	{start=12070, end=12076, text=""}
+checked_edits	329	{start=12084, end=12089, text="$kava_lend("}
+checked_edits	330	{start=12093, end=12093, text=", \"kava: lent made failed: it was written (rocco.kava, line 276)\")"}
+checked_edits	331	{start=12202, end=12207, text=""}
+checked_edits	332	{start=12243, end=12243, text=" if (!($kava_is_i64(checksum))) $kava_fail(\"kava: type checksum: i64 failed (rocco.kava, line 279)\");"}
 body_wraps	0
-uses	617
+uses	614
 uses	0	{name="ROUNDS", index=1, line=30, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NODES", index=8, line=31, column=7, role=Bound, code=Ordinary}
 uses	2	{name="POINTS", index=15, line=32, column=7, role=Bound, code=Ordinary}
@@ -1089,57 +1089,54 @@ uses	562	{name="POINTS", index=2106, line=260, column=36, role=Read, code=Ordina
 uses	563	{name="rounds", index=2111, line=261, column=7, role=Read, code=Ordinary}
 uses	564	{name="nodes", index=2115, line=261, column=21, role=Read, code=Ordinary}
 uses	565	{name="points", index=2119, line=261, column=34, role=Read, code=Ordinary}
-uses	566	{name="console", index=2124, line=262, column=5, role=Read, code=Ordinary}
-uses	567	{name="log", index=2126, line=262, column=13, role=Field, code=Ordinary}
-uses	568	{name="made", index=2136, line=265, column=13, role=Bound, code=Ordinary}
-uses	569	{name="scene", index=2140, line=265, column=27, role=Read, code=Ordinary}
-uses	570	{name="nodes", index=2142, line=265, column=33, role=Read, code=Ordinary}
-uses	571	{name="points", index=2144, line=265, column=40, role=Read, code=Ordinary}
-uses	572	{name="locals", index=2149, line=268, column=13, role=Bound, code=Ordinary}
-uses	573	{name="worlds", index=2160, line=269, column=13, role=Bound, code=Ordinary}
-uses	574	{name="i", index=2172, line=270, column=12, role=Bound, code=Ordinary}
-uses	575	{name="i", index=2178, line=270, column=24, role=Read, code=Ordinary}
-uses	576	{name="nodes", index=2180, line=270, column=28, role=Read, code=Ordinary}
-uses	577	{name="i", index=2182, line=270, column=35, role=Updated, code=Ordinary}
-uses	578	{name="locals", index=2186, line=271, column=5, role=Read, code=Ordinary}
-uses	579	{name="push", index=2188, line=271, column=12, role=Field, code=Ordinary}
-uses	580	{name="copied", index=2190, line=271, column=17, role=Read, code=Ordinary}
-uses	581	{name="made", index=2193, line=271, column=29, role=Read, code=Ordinary}
-uses	582	{name="locals", index=2195, line=271, column=34, role=Field, code=Ordinary}
-uses	583	{name="i", index=2197, line=271, column=41, role=Read, code=Ordinary}
-uses	584	{name="worlds", index=2202, line=272, column=5, role=Read, code=Ordinary}
-uses	585	{name="push", index=2204, line=272, column=12, role=Field, code=Ordinary}
-uses	586	{name="copied", index=2206, line=272, column=17, role=Read, code=Ordinary}
-uses	587	{name="made", index=2209, line=272, column=29, role=Read, code=Ordinary}
-uses	588	{name="locals", index=2211, line=272, column=34, role=Field, code=Ordinary}
-uses	589	{name="i", index=2213, line=272, column=41, role=Read, code=Ordinary}
-uses	590	{name="sum", index=2220, line=274, column=7, role=Bound, code=Ordinary}
-uses	591	{name="r", index=2229, line=275, column=12, role=Bound, code=Ordinary}
-uses	592	{name="r", index=2235, line=275, column=24, role=Read, code=Ordinary}
-uses	593	{name="rounds", index=2237, line=275, column=28, role=Read, code=Ordinary}
-uses	594	{name="r", index=2239, line=275, column=36, role=Updated, code=Ordinary}
-uses	595	{name="sum", index=2243, line=276, column=5, role=Assigned, code=Ordinary}
-uses	596	{name="sum", index=2245, line=276, column=11, role=Read, code=Ordinary}
-uses	597	{name="frame", index=2247, line=276, column=17, role=Read, code=Ordinary}
-uses	598	{name="locals", index=2250, line=276, column=29, role=Read, code=Ordinary}
-uses	599	{name="worlds", index=2253, line=276, column=43, role=Read, code=Ordinary}
-uses	600	{name="made", index=2256, line=276, column=56, role=Read, code=Ordinary}
-uses	601	{name="nodes", index=2258, line=276, column=62, role=Read, code=Ordinary}
-uses	602	{name="points", index=2260, line=276, column=69, role=Read, code=Ordinary}
-uses	603	{name="checksum", index=2265, line=279, column=9, role=Bound, code=Ordinary}
-uses	604	{name="toI64", index=2269, line=279, column=25, role=Read, code=Ordinary}
-uses	605	{name="Math", index=2271, line=279, column=31, role=Read, code=Ordinary}
-uses	606	{name="trunc", index=2273, line=279, column=36, role=Field, code=Ordinary}
-uses	607	{name="sum", index=2275, line=279, column=42, role=Read, code=Ordinary}
-uses	608	{name="console", index=2281, line=280, column=3, role=Read, code=Ordinary}
-uses	609	{name="log", index=2283, line=280, column=11, role=Field, code=Ordinary}
-uses	610	{name="rounds", index=2286, line=280, column=18, role=Read, code=Ordinary}
-uses	611	{name="nodes", index=2288, line=280, column=38, role=Read, code=Ordinary}
-uses	612	{name="points", index=2290, line=280, column=57, role=Read, code=Ordinary}
-uses	613	{name="console", index=2294, line=281, column=3, role=Read, code=Ordinary}
-uses	614	{name="log", index=2296, line=281, column=11, role=Field, code=Ordinary}
-uses	615	{name="checksum", index=2299, line=281, column=27, role=Read, code=Ordinary}
-uses	616	{name="main", index=2304, line=284, column=1, role=Read, code=Ordinary}
+uses	566	{name="print_line", index=2124, line=262, column=5, role=Read, code=Ordinary}
+uses	567	{name="made", index=2134, line=265, column=13, role=Bound, code=Ordinary}
+uses	568	{name="scene", index=2138, line=265, column=27, role=Read, code=Ordinary}
+uses	569	{name="nodes", index=2140, line=265, column=33, role=Read, code=Ordinary}
+uses	570	{name="points", index=2142, line=265, column=40, role=Read, code=Ordinary}
+uses	571	{name="locals", index=2147, line=268, column=13, role=Bound, code=Ordinary}
+uses	572	{name="worlds", index=2158, line=269, column=13, role=Bound, code=Ordinary}
+uses	573	{name="i", index=2170, line=270, column=12, role=Bound, code=Ordinary}
+uses	574	{name="i", index=2176, line=270, column=24, role=Read, code=Ordinary}
+uses	575	{name="nodes", index=2178, line=270, column=28, role=Read, code=Ordinary}
+uses	576	{name="i", index=2180, line=270, column=35, role=Updated, code=Ordinary}
+uses	577	{name="locals", index=2184, line=271, column=5, role=Read, code=Ordinary}
+uses	578	{name="push", index=2186, line=271, column=12, role=Field, code=Ordinary}
+uses	579	{name="copied", index=2188, line=271, column=17, role=Read, code=Ordinary}
+uses	580	{name="made", index=2191, line=271, column=29, role=Read, code=Ordinary}
+uses	581	{name="locals", index=2193, line=271, column=34, role=Field, code=Ordinary}
+uses	582	{name="i", index=2195, line=271, column=41, role=Read, code=Ordinary}
+uses	583	{name="worlds", index=2200, line=272, column=5, role=Read, code=Ordinary}
+uses	584	{name="push", index=2202, line=272, column=12, role=Field, code=Ordinary}
+uses	585	{name="copied", index=2204, line=272, column=17, role=Read, code=Ordinary}
+uses	586	{name="made", index=2207, line=272, column=29, role=Read, code=Ordinary}
+uses	587	{name="locals", index=2209, line=272, column=34, role=Field, code=Ordinary}
+uses	588	{name="i", index=2211, line=272, column=41, role=Read, code=Ordinary}
+uses	589	{name="sum", index=2218, line=274, column=7, role=Bound, code=Ordinary}
+uses	590	{name="r", index=2227, line=275, column=12, role=Bound, code=Ordinary}
+uses	591	{name="r", index=2233, line=275, column=24, role=Read, code=Ordinary}
+uses	592	{name="rounds", index=2235, line=275, column=28, role=Read, code=Ordinary}
+uses	593	{name="r", index=2237, line=275, column=36, role=Updated, code=Ordinary}
+uses	594	{name="sum", index=2241, line=276, column=5, role=Assigned, code=Ordinary}
+uses	595	{name="sum", index=2243, line=276, column=11, role=Read, code=Ordinary}
+uses	596	{name="frame", index=2245, line=276, column=17, role=Read, code=Ordinary}
+uses	597	{name="locals", index=2248, line=276, column=29, role=Read, code=Ordinary}
+uses	598	{name="worlds", index=2251, line=276, column=43, role=Read, code=Ordinary}
+uses	599	{name="made", index=2254, line=276, column=56, role=Read, code=Ordinary}
+uses	600	{name="nodes", index=2256, line=276, column=62, role=Read, code=Ordinary}
+uses	601	{name="points", index=2258, line=276, column=69, role=Read, code=Ordinary}
+uses	602	{name="checksum", index=2263, line=279, column=9, role=Bound, code=Ordinary}
+uses	603	{name="toI64", index=2267, line=279, column=25, role=Read, code=Ordinary}
+uses	604	{name="Math", index=2269, line=279, column=31, role=Read, code=Ordinary}
+uses	605	{name="trunc", index=2271, line=279, column=36, role=Field, code=Ordinary}
+uses	606	{name="sum", index=2273, line=279, column=42, role=Read, code=Ordinary}
+uses	607	{name="print_line", index=2279, line=280, column=3, role=Read, code=Ordinary}
+uses	608	{name="rounds", index=2282, line=280, column=17, role=Read, code=Ordinary}
+uses	609	{name="nodes", index=2284, line=280, column=37, role=Read, code=Ordinary}
+uses	610	{name="points", index=2286, line=280, column=56, role=Read, code=Ordinary}
+uses	611	{name="print_line", index=2290, line=281, column=3, role=Read, code=Ordinary}
+uses	612	{name="checksum", index=2293, line=281, column=26, role=Read, code=Ordinary}
+uses	613	{name="main", index=2298, line=284, column=1, role=Read, code=Ordinary}
 constants	15
 constants	0	1
 constants	1	8
@@ -1155,7 +1152,7 @@ constants	10	948
 constants	11	2074
 constants	12	2086
 constants	13	2098
-constants	14	2265
+constants	14	2263
 ghost_names	0
 ghost_fields	0
 loops	9
@@ -1166,8 +1163,8 @@ loops	3	{first=1800, past=1840}
 loops	4	{first=1854, past=1899}
 loops	5	{first=1899, past=1960}
 loops	6	{first=1960, past=2019}
-loops	7	{first=2169, past=2219}
-loops	8	{first=2226, past=2264}
+loops	7	{first=2167, past=2217}
+loops	8	{first=2224, past=2262}
 bodies	23
 bodies	0	{first=55, past=88}
 bodies	1	{first=105, past=132}
@@ -1191,7 +1188,7 @@ bodies	18	{first=1704, past=1724}
 bodies	19	{first=1742, past=1759}
 bodies	20	{first=1793, past=2022}
 bodies	21	{first=2037, past=2065}
-bodies	22	{first=2073, past=2303}
+bodies	22	{first=2073, past=2297}
 loop_bodies	9
 loop_bodies	0	{line=159, first=1148, past=1167}
 loop_bodies	1	{line=176, first=1308, past=1470}
@@ -1200,9 +1197,9 @@ loop_bodies	3	{line=230, first=1816, past=1840}
 loop_bodies	4	{line=234, first=1870, past=1899}
 loop_bodies	5	{line=237, first=1915, past=1960}
 loop_bodies	6	{line=241, first=1976, past=2019}
-loop_bodies	7	{line=270, first=2185, past=2219}
-loop_bodies	8	{line=275, first=2242, past=2264}
-sites	18
+loop_bodies	7	{line=270, first=2183, past=2217}
+loop_bodies	8	{line=275, first=2240, past=2262}
+sites	15
 sites	0	{index=265, kind=Called("sqrt")}
 sites	1	{index=559, kind=Called("abs")}
 sites	2	{index=689, kind=Called("sqrt")}
@@ -1214,13 +1211,10 @@ sites	7	{index=1453, kind=Called("push")}
 sites	8	{index=1508, kind=Called("push")}
 sites	9	{index=1941, kind=GrownBy("sum")}
 sites	10	{index=2004, kind=GrownBy("sum")}
-sites	11	{index=2126, kind=Called("log")}
-sites	12	{index=2188, kind=Called("push")}
-sites	13	{index=2204, kind=Called("push")}
-sites	14	{index=2245, kind=GrownBy("sum")}
-sites	15	{index=2273, kind=Called("trunc")}
-sites	16	{index=2283, kind=Called("log")}
-sites	17	{index=2296, kind=Called("log")}
+sites	11	{index=2186, kind=Called("push")}
+sites	12	{index=2202, kind=Called("push")}
+sites	13	{index=2243, kind=GrownBy("sum")}
+sites	14	{index=2271, kind=Called("trunc")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -1247,7 +1241,7 @@ functions	18	{name="worldTurn", first=1704, past=1724}
 functions	19	{name="movedPoint", first=1742, past=1759}
 functions	20	{name="frame", first=1793, past=2022}
 functions	21	{name="sizeGiven", first=2037, past=2065}
-functions	22	{name="main", first=2073, past=2303}
+functions	22	{name="main", first=2073, past=2297}
 bodies_typed	23
 bodies_typed	0	{first=55, past=88, typed=true}
 bodies_typed	1	{first=105, past=132, typed=true}
@@ -1271,7 +1265,7 @@ bodies_typed	18	{first=1704, past=1724, typed=true}
 bodies_typed	19	{first=1742, past=1759, typed=true}
 bodies_typed	20	{first=1793, past=2022, typed=true}
 bodies_typed	21	{first=2037, past=2065, typed=true}
-bodies_typed	22	{first=2073, past=2303, typed=true}
+bodies_typed	22	{first=2073, past=2297, typed=true}
 edge_guards	22
 edge_guards	0	{name="vectorAdd", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type left: Vector", line=39}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type right: Vector", line=39}]}
 edge_guards	1	{name="vectorScale", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type vector: Vector", line=43}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type factor: number", line=43}]}
@@ -1313,9 +1307,9 @@ owned_declared	13	{index=1425, fixed=true}
 owned_declared	14	{index=1489, fixed=true}
 owned_declared	15	{index=1918, fixed=true}
 owned_declared	16	{index=1979, fixed=true}
-owned_declared	17	{index=2136, fixed=true}
-owned_declared	18	{index=2149, fixed=true}
-owned_declared	19	{index=2160, fixed=true}
+owned_declared	17	{index=2134, fixed=true}
+owned_declared	18	{index=2147, fixed=true}
+owned_declared	19	{index=2158, fixed=true}
 parameter_holds	17
 parameter_holds	0	{site=38, holds=[{name="left", hold=Lent}, {name="right", hold=Lent}]}
 parameter_holds	1	{site=89, holds=[{name="vector", hold=Lent}, {name="factor", hold=Shared}]}
@@ -1350,11 +1344,11 @@ argument_holds	11	{index=1925, hold=Lent}
 argument_holds	12	{index=1931, hold=Lent}
 argument_holds	13	{index=1986, hold=Lent}
 argument_holds	14	{index=1994, hold=Lent}
-argument_holds	15	{index=2193, hold=Lent}
-argument_holds	16	{index=2209, hold=Lent}
-argument_holds	17	{index=2250, hold=InOut}
-argument_holds	18	{index=2253, hold=InOut}
-argument_holds	19	{index=2256, hold=Lent}
+argument_holds	15	{index=2191, hold=Lent}
+argument_holds	16	{index=2207, hold=Lent}
+argument_holds	17	{index=2248, hold=InOut}
+argument_holds	18	{index=2251, hold=InOut}
+argument_holds	19	{index=2254, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0
@@ -1400,13 +1394,13 @@ typed_names	37	{index=1979, shape=Record([("x", number), ("y", number), ("z", nu
 typed_names	38	{index=2074, shape=i64, text="i64"}
 typed_names	39	{index=2086, shape=i64, text="i64"}
 typed_names	40	{index=2098, shape=i64, text="i64"}
-typed_names	41	{index=2136, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), text="Scene"}
-typed_names	42	{index=2149, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
-typed_names	43	{index=2160, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
-typed_names	44	{index=2172, shape=i64, text="i64"}
-typed_names	45	{index=2220, shape=number, text="number"}
-typed_names	46	{index=2229, shape=i64, text="i64"}
-typed_names	47	{index=2265, shape=i64, text="i64"}
+typed_names	41	{index=2134, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), text="Scene"}
+typed_names	42	{index=2147, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
+typed_names	43	{index=2158, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
+typed_names	44	{index=2170, shape=i64, text="i64"}
+typed_names	45	{index=2218, shape=number, text="number"}
+typed_names	46	{index=2227, shape=i64, text="i64"}
+typed_names	47	{index=2263, shape=i64, text="i64"}
 signatures	23
 signatures	0	{site=38, parameters=[{name="left", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="right", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
 signatures	1	{site=89, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="factor", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}

@@ -3,17 +3,15 @@ file	"type-power-untyped-program.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	2
-uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
+uses	1
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=2, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

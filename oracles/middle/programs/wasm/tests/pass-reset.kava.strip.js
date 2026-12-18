@@ -22,7 +22,7 @@ function keptOut(n) {
     if (junk[0] < 0) return junk;
   }
   const after = [7, 8, 9];
-  console.log(last[0], last[1], after[0], after[2]);
+  console.log(`${last[0]} ${last[1]} ${after[0]} ${after[2]}`);
   return last;
 }
 
@@ -113,17 +113,17 @@ function spanSum(px, from, to) {
   return t;
 }
 
-console.log(safeSum(20000));
+console.log(`${safeSum(20000)}`);
 const k = keptOut(500);
 const k2 = [41, 42];
-console.log(k[0], k[1], k2[1]);
-console.log(outer(300));
+console.log(`${k[0]} ${k[1]} ${k2[1]}`);
+console.log(`${outer(300)}`);
 const f = found(10);
 const g = [5, 5, 5, 5];
-console.log(f[0], f[1], g[0]);
-console.log(nested(40));
-console.log(keeper(200));
-console.log(joined(12));
-console.log(lengths(1000));
+console.log(`${f[0]} ${f[1]} ${g[0]}`);
+console.log(`${nested(40)}`);
+console.log(`${keeper(200)}`);
+console.log(`${joined(12)}`);
+console.log(`${lengths(1000)}`);
 const px = [3, 1, 4, 1, 5, 9, 2, 6];
-console.log(spanSum(px, 0, 8), spanSum(px, 2, 5));
+console.log(`${spanSum(px, 0, 8)} ${spanSum(px, 2, 5)}`);

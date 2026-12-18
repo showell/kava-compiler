@@ -12,13 +12,13 @@ trap	7	24	14	Indexed	-
 trap	8	24	30	Overflow	i64
 trap	9	24	27	Indexed	-
 trap	10	24	36	Stepped(Increment, Postfix)	i64
-trap	11	32	35	Indexed	-
-trap	12	32	43	Indexed	-
-trap	13	32	51	Indexed	-
+trap	11	32	51	Indexed	-
+trap	12	32	61	Indexed	-
+trap	13	32	71	Indexed	-
 trap	14	33	3	Stored	-
 trap	15	34	3	Stored	-
 trap	16	35	3	Stored	-
-trap	17	40	74	Indexed	-
+trap	17	40	88	Indexed	-
 declared-fields	0
 bindings	15
 binding	0	8	16	i64
@@ -36,7 +36,7 @@ binding	11	31	9	Items(boolean)
 binding	12	37	9	Items(i64)
 binding	13	38	14	i64
 binding	14	39	11	Items(boolean)
-expressions	42
+expressions	45
 expression	0	9	28	ArrayLit	Items(boolean)
 expression	1	10	26	Binary	boolean
 expression	2	10	31	Step	i64
@@ -58,27 +58,30 @@ expression	17	24	27	Index	boolean
 expression	18	24	30	Binary	i64
 expression	19	24	36	Step	i64
 expression	20	29	28	ArrayLit	Items(boolean)
-expression	21	30	27	Member	i64
-expression	22	30	46	Call	string
+expression	21	30	22	Member	i64
+expression	22	30	43	Call	string
 expression	23	31	26	ArrayLit	Items(boolean)
-expression	24	32	23	Member	i64
-expression	25	32	35	Index	boolean
-expression	26	32	43	Index	boolean
-expression	27	32	51	Index	boolean
-expression	28	35	10	Member	i64
-expression	29	36	23	Member	i64
-expression	30	36	40	Call	string
-expression	31	37	24	ArrayLit	Items(i64)
-expression	32	39	31	Call	Items(boolean)
-expression	33	40	21	Member	i64
-expression	34	40	34	Call	i64
-expression	35	40	44	Call	i64
-expression	36	40	55	Call	i64
-expression	37	40	64	Member	i64
-expression	38	40	74	Index	boolean
-expression	39	42	20	Call	Items(boolean)
-expression	40	43	20	Call	Items(boolean)
-expression	41	43	29	Call	string
+expression	24	32	25	Call	string
+expression	25	32	37	Member	i64
+expression	26	32	51	Index	boolean
+expression	27	32	61	Index	boolean
+expression	28	32	71	Index	boolean
+expression	29	35	10	Member	i64
+expression	30	36	25	Call	string
+expression	31	36	37	Member	i64
+expression	32	36	56	Call	string
+expression	33	37	24	ArrayLit	Items(i64)
+expression	34	39	31	Call	Items(boolean)
+expression	35	40	25	Member	i64
+expression	36	40	40	Call	i64
+expression	37	40	52	Call	i64
+expression	38	40	65	Call	i64
+expression	39	40	76	Member	i64
+expression	40	40	88	Index	boolean
+expression	41	42	19	Call	Items(boolean)
+expression	42	42	28	Call	string
+expression	43	43	19	Call	Items(boolean)
+expression	44	43	28	Call	string
 signatures	4
 signature	0	8	1	"grown"	Proved(Items(boolean))	[("n", Proved(i64))]
 signature	1	13	1	"ones"	Proved(i64)	[("flags", Proved(Items(boolean)))]

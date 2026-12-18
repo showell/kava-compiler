@@ -2,4 +2,4 @@
 let n = 1;
 expect n === 1
 -1 === 0;
-console.log(n);
+print_line(`${n}`);

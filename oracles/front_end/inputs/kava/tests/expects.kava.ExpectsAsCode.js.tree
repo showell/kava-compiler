@@ -165,88 +165,90 @@ a	60	4	16	30
 a	56	at	16	7
 n	1	statements	Expression
 n	66	1	Call
-n	67	1	Member
-n	68	1	Name
-a	69	1	console
-a	69	2	Global	0
-a	69	3	17	1
-a	68	2	log
-a	68	3	17	8
+n	67	1	Name
+a	68	1	print_line
+a	68	2	Global	19
+a	68	3	17	1
 n	67	2	Single
-n	70	1	Name
+n	69	1	Template
+a	70	1	
+a	70	1	 
+a	70	1	
+n	70	2	Name
 a	71	1	total
 a	71	2	Local	0	2
-a	71	3	17	13
-n	67	2	Single
-n	72	1	Call
-n	73	1	Name
-a	74	1	label
-a	74	2	Local	0	1
-a	74	3	17	20
-n	73	2	Single
-n	75	1	Name
-a	76	1	total
-a	76	2	Local	0	2
-a	76	3	17	26
-a	73	3	17	25
-a	67	3	17	12
+a	71	3	17	15
+n	70	2	Call
+n	72	1	Name
+a	73	1	label
+a	73	2	Local	0	1
+a	73	3	17	24
+n	72	2	Single
+n	74	1	Name
+a	75	1	total
+a	75	2	Local	0	2
+a	75	3	17	30
+a	72	3	17	29
+a	70	3	17	13
+a	70	3	17	22
+a	67	3	17	11
 n	1	statements	Expression
-n	77	1	Binary
-a	78	1	StrictEqual
-n	78	2	Name
-a	79	1	total
-a	79	2	Local	0	2
-a	79	3	18	8
-n	78	3	Number
-a	80	1	4031000000000000
-a	80	2	Integer
-a	78	4	18	14
+n	76	1	Binary
+a	77	1	StrictEqual
+n	77	2	Name
+a	78	1	total
+a	78	2	Local	0	2
+a	78	3	18	8
+n	77	3	Number
+a	79	1	4031000000000000
+a	79	2	Integer
+a	77	4	18	14
 n	1	statements	Expression
-n	81	1	Binary
-a	82	1	StrictEqual
-n	82	2	Call
-n	83	1	Name
-a	84	1	square
-a	84	2	Local	0	0
-a	84	3	21	8
-n	83	2	Single
-n	85	1	Unary
-a	86	1	Negate
-n	86	2	Number
-a	87	1	4010000000000000
-a	87	2	Integer
-a	86	3	22	3
-a	83	3	21	14
-n	82	3	Binary
-a	88	1	Subtract
-n	88	2	Name
-a	89	1	total
-a	89	2	Local	0	2
-a	89	3	22	11
-n	88	3	Number
-a	90	1	3ff0000000000000
-a	90	2	Integer
-a	88	4	22	17
-a	82	4	22	7
+n	80	1	Binary
+a	81	1	StrictEqual
+n	81	2	Call
+n	82	1	Name
+a	83	1	square
+a	83	2	Local	0	0
+a	83	3	21	8
+n	82	2	Single
+n	84	1	Unary
+a	85	1	Negate
+n	85	2	Number
+a	86	1	4010000000000000
+a	86	2	Integer
+a	85	3	22	3
+a	82	3	21	14
+n	81	3	Binary
+a	87	1	Subtract
+n	87	2	Name
+a	88	1	total
+a	88	2	Local	0	2
+a	88	3	22	11
+n	87	3	Number
+a	89	1	3ff0000000000000
+a	89	2	Integer
+a	87	4	22	17
+a	81	4	22	7
 n	1	statements	Expression
-n	91	1	Binary
-a	92	1	StrictEqual
-n	92	2	Call
-n	93	1	Name
-a	94	1	label
-a	94	2	Local	0	1
-a	94	3	23	8
-n	93	2	Single
-n	95	1	Name
-a	96	1	total
-a	96	2	Local	0	2
-a	96	3	23	14
-a	93	3	23	13
-n	92	3	Text
-a	97	1	odd
-a	92	4	24	3
+n	90	1	Binary
+a	91	1	StrictEqual
+n	91	2	Call
+n	92	1	Name
+a	93	1	label
+a	93	2	Local	0	1
+a	93	3	23	8
+n	92	2	Single
+n	94	1	Name
+a	95	1	total
+a	95	2	Local	0	2
+a	95	3	23	14
+a	92	3	23	13
+n	91	3	Text
+a	96	1	odd
+a	91	4	24	3
 n	1	scoping	Scoped
-a	98	1	square
-a	98	1	label
-a	98	1	total
+a	97	1	square
+a	97	1	label
+a	97	1	total
 a	1	capture	Captures

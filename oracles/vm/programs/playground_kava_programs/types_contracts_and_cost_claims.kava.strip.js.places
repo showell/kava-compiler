@@ -18,11 +18,14 @@ declaration 8 24:12
 code 1: form Ordinary
 2  Binary 31:13
 5  MethodLookup 32:16
-8  LoadBoxed 32:43
-11  Call 32:47
-13  CallMethod 32:16
-17  MethodLookup 34:16
-20  CallMethod 34:16
+8  TemplatePart 32:18
+9  LoadBoxed 32:45
+12  Call 32:49
+13  TemplatePart 32:43
+14  CallMethod 32:16
+18  MethodLookup 34:16
+21  TemplatePart 34:18
+22  CallMethod 34:16
 code 2 (main): form Ordinary
 declaration 2 45:7
 0  MakeClosure 9:1

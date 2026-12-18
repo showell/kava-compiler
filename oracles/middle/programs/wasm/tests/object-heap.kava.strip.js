@@ -13,4 +13,4 @@ for (let i = 0; i < 400000; i++) {
   const p = point(i);
   sum = sum + p.x + p.y + p.z;
 }
-console.log("after", sum);
+console.log(`after ${sum}`);

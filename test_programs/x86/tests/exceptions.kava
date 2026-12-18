@@ -6,30 +6,30 @@ function attempt(f) {
     return `caught ${typeof e}`;
   }
 }
-console.log(attempt(() => 1));
-console.log(attempt(() => {
+print_line(`${attempt(() => 1)}`);
+print_line(`${attempt(() => {
   throw 42;
-}));
-console.log(attempt(() => {
+})}`);
+print_line(`${attempt(() => {
   throw "words";
-}));
-console.log(attempt(() => {
+})}`);
+print_line(`${attempt(() => {
   throw null;
-}));
+})}`);
 try {
   throw { code: 7, why: "an object" };
 } catch ({ code, why }) {
-  console.log(code, why);
+  print_line(`${code} ${why}`);
 }
 try {
   throw [1, 2, 3];
 } catch (e) {
-  console.log(e, e.length);
+  print_line(`${e} ${e.length}`);
 }
 try {
   throw 1;
 } catch {
-  console.log("caught without a binding");
+  print_line("caught without a binding");
 }
 const order = [];
 function withFinally(kind) {
@@ -45,8 +45,8 @@ function withFinally(kind) {
     order.push(`finally ${kind}`);
   }
 }
-console.log(withFinally("return"), withFinally("throw"), withFinally("plain"));
-console.log(order.join("; "));
+print_line(`${withFinally("return")} ${withFinally("throw")} ${withFinally("plain")}`);
+print_line(`${order.join("; ")}`);
 function finallyWins() {
   try {
     return "try";
@@ -54,7 +54,7 @@ function finallyWins() {
     return "finally";
   }
 }
-console.log(finallyWins());
+print_line(`${finallyWins()}`);
 function finallySwallows() {
   for (let i = 0; i < 3; i++) {
     try {
@@ -66,7 +66,7 @@ function finallySwallows() {
   }
   return "swallowed";
 }
-console.log(finallySwallows());
+print_line(`${finallySwallows()}`);
 function rethrows() {
   try {
     try {
@@ -74,13 +74,13 @@ function rethrows() {
     } catch (e) {
       throw new Error(`${e.message}, again`);
     } finally {
-      console.log("inner finally");
+      print_line("inner finally");
     }
   } catch (e) {
     return e.message;
   }
 }
-console.log(rethrows());
+print_line(`${rethrows()}`);
 function deep(n) {
   if (n === 0) throw new RangeError("at the bottom");
   return deep(n - 1) + 1;
@@ -88,7 +88,7 @@ function deep(n) {
 try {
   deep(50);
 } catch (e) {
-  console.log(e.name, e.message);
+  print_line(`${e.name} ${e.message}`);
 }
 const total = [1, 2, 3].reduce((sum, n) => {
   try {
@@ -98,23 +98,23 @@ const total = [1, 2, 3].reduce((sum, n) => {
     return sum + two * 100;
   }
 }, 0);
-console.log(total);
+print_line(`${total}`);
 try {
   [1, 2, 3].forEach((n) => {
     if (n === 2) throw new Error(`stopped at ${n}`);
-    console.log("visited", n);
+    print_line(`visited ${n}`);
   });
 } catch (e) {
-  console.log(e.message);
+  print_line(`${e.message}`);
 }
 let kind = 1;
 try {
   kind = "changed";
   throw 0;
 } catch (e) {
-  console.log(kind, e);
+  print_line(`${kind} ${e}`);
 }
-console.log(new Error(5).message, new Error(undefined).message === "", new Error().message === "", new SyntaxError("s").name);
+print_line(`${new Error(5).message} ${new Error(undefined).message === ""} ${new Error().message === ""} ${new SyntaxError("s").name}`);
 function forever(n) {
   return forever(n + 1) + 1;
 }
@@ -122,14 +122,14 @@ for (let round = 0; round < 2; round++) {
   try {
     forever(0);
   } catch (e) {
-    console.log(round, e.name, e.message);
+    print_line(`${round} ${e.name} ${e.message}`);
   }
 }
 function inner() {
   try {
     return 1;
   } catch (e) {
-    console.log("inner caught", e);
+    print_line(`inner caught ${e}`);
     return 2;
   }
 }
@@ -137,6 +137,6 @@ try {
   inner();
   throw "outer";
 } catch (e) {
-  console.log("outer caught", e);
+  print_line(`outer caught ${e}`);
 }
-console.log("done");
+print_line("done");

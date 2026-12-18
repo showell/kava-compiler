@@ -161,97 +161,101 @@ a	57	2	18	21
 a	53	at	18	9
 n	50	statements	Expression
 n	64	1	Call
-n	65	1	Member
-n	66	1	Name
-a	67	1	console
-a	67	2	Global	0
-a	67	3	19	3
-a	66	2	log
-a	66	3	19	10
+n	65	1	Name
+a	66	1	print_line
+a	66	2	Global	19
+a	66	3	19	3
 n	65	2	Single
-n	68	1	Call
+n	67	1	Template
+a	68	1	
+a	68	1	 
+a	68	1	 
+a	68	1	
+n	68	2	Call
 n	69	1	Name
 a	70	1	at
 a	70	2	Local	1	0
-a	70	3	19	15
+a	70	3	19	17
 n	69	2	Single
 n	71	1	Name
 a	72	1	xs
 a	72	2	Local	0	0
-a	72	3	19	18
+a	72	3	19	20
 n	69	2	Single
 n	73	1	Number
 a	74	1	0000000000000000
 a	74	2	Integer
-a	69	3	19	17
-n	65	2	Single
-n	75	1	Call
-n	76	1	Name
-a	77	1	at
-a	77	2	Local	1	0
-a	77	3	19	26
-n	76	2	Single
-n	78	1	Name
-a	79	1	xs
-a	79	2	Local	0	0
-a	79	3	19	29
-n	76	2	Single
-n	80	1	Number
-a	81	1	4000000000000000
-a	81	2	Integer
-a	76	3	19	28
-n	65	2	Single
-n	82	1	Call
+a	69	3	19	19
+n	68	2	Call
+n	75	1	Name
+a	76	1	at
+a	76	2	Local	1	0
+a	76	3	19	30
+n	75	2	Single
+n	77	1	Name
+a	78	1	xs
+a	78	2	Local	0	0
+a	78	3	19	33
+n	75	2	Single
+n	79	1	Number
+a	80	1	4000000000000000
+a	80	2	Integer
+a	75	3	19	32
+n	68	2	Call
+n	81	1	Name
+a	82	1	sum
+a	82	2	Local	1	1
+a	82	3	19	43
+n	81	2	Single
 n	83	1	Name
-a	84	1	sum
-a	84	2	Local	1	1
-a	84	3	19	37
-n	83	2	Single
-n	85	1	Name
-a	86	1	xs
-a	86	2	Local	0	0
-a	86	3	19	41
-a	83	3	19	40
-a	65	3	19	14
+a	84	1	xs
+a	84	2	Local	0	0
+a	84	3	19	47
+a	81	3	19	46
+a	68	3	19	15
+a	68	3	19	28
+a	68	3	19	41
+a	65	3	19	13
 n	50	statements	Expression
-n	87	1	Call
-n	88	1	Member
-n	89	1	Name
-a	90	1	console
-a	90	2	Global	0
-a	90	3	20	3
-a	89	2	log
-a	89	3	20	10
-n	88	2	Single
-n	91	1	Call
+n	85	1	Call
+n	86	1	Name
+a	87	1	print_line
+a	87	2	Global	19
+a	87	3	20	3
+n	86	2	Single
+n	88	1	Template
+a	89	1	
+a	89	1	
+n	89	2	Call
+n	90	1	Name
+a	91	1	at
+a	91	2	Local	1	0
+a	91	3	20	17
+n	90	2	Single
 n	92	1	Name
-a	93	1	at
-a	93	2	Local	1	0
-a	93	3	20	15
-n	92	2	Single
-n	94	1	Name
-a	95	1	xs
-a	95	2	Local	0	0
-a	95	3	20	18
-n	92	2	Single
-n	96	1	Number
-a	97	1	4008000000000000
-a	97	2	Integer
-a	92	3	20	17
-a	88	3	20	14
+a	93	1	xs
+a	93	2	Local	0	0
+a	93	3	20	20
+n	90	2	Single
+n	94	1	Number
+a	95	1	4008000000000000
+a	95	2	Integer
+a	90	3	20	19
+a	89	3	20	15
+a	86	3	20	13
 a	50	capture	CapturesNothing
 a	50	form	Ordinary
 a	50	at	17	1
 a	49	2	Local	0	2
 n	1	statements	Expression
-n	98	1	Call
-n	99	1	Name
-a	100	1	main
-a	100	2	Local	0	2
-a	100	3	22	1
-a	99	3	22	5
+n	96	1	Call
+n	97	1	Name
+a	98	1	main
+a	98	2	Local	0	2
+a	98	3	22	1
+a	97	3	22	5
 n	1	scoping	Scoped
-a	101	1	at
-a	101	1	sum
-a	101	1	main
+a	99	1	at
+a	99	1	sum
+a	99	1	main
 a	1	capture	Captures

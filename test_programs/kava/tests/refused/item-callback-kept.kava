@@ -2,4 +2,4 @@
 own const rows = [[1], [2]];
 const out = [];
 rows.forEach((row) => out.push(row));
-console.log(out);
+print_line(`${out}`);

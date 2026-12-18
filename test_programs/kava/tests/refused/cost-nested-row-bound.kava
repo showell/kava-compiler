@@ -9,4 +9,4 @@ function cells(grid: i64[][]): i64 cost quadratic(grid.length) {
 size cells(n) {
   return [Array.from({ length: n }, () => [1, 2])];
 }
-console.log(cells([[1, 2], [3]]));
+print_line(`${cells([[1, 2], [3]])}`);

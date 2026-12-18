@@ -274,28 +274,29 @@ a	111	at	14	1
 a	110	2	Local	0	7
 n	1	statements	Expression
 n	117	1	Call
-n	118	1	Member
-n	119	1	Name
-a	120	1	console
-a	120	2	Global	0
-a	120	3	17	1
-a	119	2	log
-a	119	3	17	8
+n	118	1	Name
+a	119	1	print_line
+a	119	2	Global	19
+a	119	3	17	1
 n	118	2	Single
-n	121	1	Call
+n	120	1	Template
+a	121	1	
+a	121	1	
+n	121	2	Call
 n	122	1	Name
 a	123	1	f
 a	123	2	Local	0	7
-a	123	3	17	13
+a	123	3	17	15
 n	122	2	Single
 n	124	1	Call
 n	125	1	Name
 a	126	1	B
 a	126	2	Local	0	6
-a	126	3	17	19
-a	125	3	17	15
-a	122	3	17	14
-a	118	3	17	12
+a	126	3	17	21
+a	125	3	17	17
+a	122	3	17	16
+a	121	3	17	13
+a	118	3	17	11
 n	1	scoping	Scoped
 a	127	1	#methods A
 a	127	1	#construct A

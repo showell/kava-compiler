@@ -4,6 +4,6 @@
 function low(x        )         {
   return x;
 }
-console.log(low(Infinity), low(NaN));
+print_line(`${low(Infinity)} ${low(NaN)}`);
 const n      = Infinity;
-console.log(n);
+print_line(`${n}`);

@@ -3,4 +3,4 @@ function half(x) requires x >= 0 {
   return x;
 }
 const f = half;
-console.log(f(4));
+print_line(`${f(4)}`);

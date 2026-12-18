@@ -19,7 +19,7 @@ checked_edits	8	{start=474, end=479, text=""}
 checked_edits	9	{start=484, end=490, text="{ const result ="}
 checked_edits	10	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 11)\"); return result; }"}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="show", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="draw", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="draw", index=11, line=7, column=10, role=Read, code=Ordinary}
@@ -28,10 +28,9 @@ uses	4	{name="show", index=21, line=9, column=20, role=Read, code=Ordinary}
 uses	5	{name="LIMIT", index=27, line=10, column=7, role=Bound, code=Ordinary}
 uses	6	{name="draw", index=34, line=11, column=10, role=Bound, code=Ordinary}
 uses	7	{name="LIMIT", index=41, line=12, column=10, role=Read, code=Ordinary}
-uses	8	{name="console", index=44, line=14, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=46, line=14, column=9, role=Field, code=Ordinary}
-uses	10	{name="SHOWN", index=48, line=14, column=13, role=Read, code=Ordinary}
-uses	11	{name="draw", index=50, line=14, column=20, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=44, line=14, column=1, role=Read, code=Ordinary}
+uses	9	{name="SHOWN", index=47, line=14, column=15, role=Read, code=Ordinary}
+uses	10	{name="draw", index=49, line=14, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	17
 constants	1	27
@@ -42,8 +41,7 @@ bodies	2
 bodies	0	{first=10, past=15}
 bodies	1	{first=40, past=43}
 loop_bodies	0
-sites	1
-sites	0	{index=46, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

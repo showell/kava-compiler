@@ -22,5 +22,5 @@ function swapped(cells, x, y, n) {
   }
   return count;
 }
-console.log(sums([true, false, true, true, false], 3));
-console.log(swapped([true, false, true, true, false, true], 2, 2, 2));
+console.log(`${sums([true, false, true, true, false], 3)}`);
+console.log(`${swapped([true, false, true, true, false, true], 2, 2, 2)}`);

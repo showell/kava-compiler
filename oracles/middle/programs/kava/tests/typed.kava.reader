@@ -48,7 +48,7 @@ checked_edits	26	{start=840, end=840, text=" if (!(typeof word === \"string\")) 
 checked_edits	27	{start=850, end=859, text=""}
 checked_edits	28	{start=877, end=877, text=" if (!(typeof yes === \"boolean\")) $kava_fail(\"kava: type yes: boolean failed (typed.kava, line 27)\");"}
 body_wraps	0
-uses	42
+uses	40
 uses	0	{name="sumTo", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="total", index=11, line=7, column=7, role=Bound, code=Ordinary}
@@ -79,18 +79,16 @@ uses	26	{name="small", index=113, line=25, column=7, role=Bound, code=Ordinary}
 uses	27	{name="word", index=121, line=26, column=7, role=Bound, code=Ordinary}
 uses	28	{name="yes", index=128, line=27, column=7, role=Bound, code=Ordinary}
 uses	29	{name="sumTo", index=132, line=27, column=22, role=Read, code=Ordinary}
-uses	30	{name="console", index=139, line=28, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=141, line=28, column=9, role=Field, code=Ordinary}
-uses	32	{name="sumTo", index=143, line=28, column=13, role=Read, code=Ordinary}
-uses	33	{name="half", index=148, line=28, column=24, role=Read, code=Ordinary}
-uses	34	{name="half", index=153, line=28, column=33, role=Read, code=Ordinary}
-uses	35	{name="mean", index=159, line=28, column=43, role=Read, code=Ordinary}
-uses	36	{name="label", index=166, line=28, column=56, role=Read, code=Ordinary}
-uses	37	{name="word", index=168, line=28, column=62, role=Read, code=Ordinary}
-uses	38	{name="yes", index=173, line=28, column=72, role=Read, code=Ordinary}
-uses	39	{name="console", index=176, line=29, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=178, line=29, column=9, role=Field, code=Ordinary}
-uses	41	{name="sumTo", index=180, line=29, column=13, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=139, line=28, column=1, role=Read, code=Ordinary}
+uses	31	{name="sumTo", index=142, line=28, column=15, role=Read, code=Ordinary}
+uses	32	{name="half", index=147, line=28, column=28, role=Read, code=Ordinary}
+uses	33	{name="half", index=152, line=28, column=39, role=Read, code=Ordinary}
+uses	34	{name="mean", index=158, line=28, column=51, role=Read, code=Ordinary}
+uses	35	{name="label", index=165, line=28, column=66, role=Read, code=Ordinary}
+uses	36	{name="word", index=167, line=28, column=72, role=Read, code=Ordinary}
+uses	37	{name="yes", index=172, line=28, column=84, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=176, line=29, column=1, role=Read, code=Ordinary}
+uses	39	{name="sumTo", index=179, line=29, column=15, role=Read, code=Ordinary}
 constants	4
 constants	0	106
 constants	1	113
@@ -107,10 +105,8 @@ bodies	2	{first=74, past=82}
 bodies	3	{first=97, past=104}
 loop_bodies	1
 loop_bodies	0	{line=8, first=33, past=37}
-sites	3
+sites	1
 sites	0	{index=33, kind=Grown("total")}
-sites	1	{index=141, kind=Called("log")}
-sites	2	{index=178, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,7 +3,7 @@ function both(a, b) {
   return a.length + b.length;
 }
 const xs = [[1], [2]];
-console.log(both(xs[$kava_take()](0), xs[$kava_take()](0)));
+console.log(`${both(xs[$kava_take()](0), xs[$kava_take()](0))}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

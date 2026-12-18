@@ -21,12 +21,12 @@ for (const n of [63, 64, 65, 130]) {
     for (let j = 1; j < sorted.length; j++) {
       if (sorted[j - 1].k === sorted[j].k && sorted[j - 1].i > sorted[j].i) stable = false;
     }
-    console.log(n, seed, stable, sorted.map((p) => p.k + "." + p.i).join(" "));
+    console.log(`${n} ${seed} ${stable} ${sorted.map((p) => p.k + "." + p.i).join(" ")}`);
   }
   // Descending keys by a comparator that answers booleans, and numbers by
   // their texts with no comparator.
   const down = made(n, 3).sort((a, b) => a.k < b.k);
-  console.log(n, down.map((p) => p.i).join(","));
+  console.log(`${n} ${down.map((p) => p.i).join(",")}`);
   const texts = made(n, 9).map((p) => p.i * 3 + p.k);
-  console.log(n, texts.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(","));
+  console.log(`${n} ${texts.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(",")}`);
 }

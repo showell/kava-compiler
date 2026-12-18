@@ -4,4 +4,4 @@ function kept(    t) {
 }
     let s = "a";
                          
-console.log(s);
+print_line(`${s}`);

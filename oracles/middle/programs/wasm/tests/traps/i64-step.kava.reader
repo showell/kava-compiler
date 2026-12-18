@@ -8,15 +8,14 @@ checked_edits	0	{start=158, end=163, text=""}
 checked_edits	1	{start=183, end=183, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (i64-step.kava, line 4)\");"}
 checked_edits	2	{start=194, end=199, text=""}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="n", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=5, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=16, line=5, column=22, role=Read, code=Ordinary}
 uses	3	{name="i", index=20, line=5, column=29, role=Updated, code=Ordinary}
 uses	4	{name="n", index=24, line=6, column=3, role=Updated, code=Ordinary}
-uses	5	{name="console", index=27, line=7, column=3, role=Read, code=Ordinary}
-uses	6	{name="log", index=29, line=7, column=11, role=Field, code=Ordinary}
-uses	7	{name="n", index=31, line=7, column=15, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=27, line=7, column=3, role=Read, code=Ordinary}
+uses	6	{name="n", index=30, line=7, column=17, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -25,8 +24,7 @@ loops	0	{first=7, past=35}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=5, first=23, past=35}
-sites	1
-sites	0	{index=29, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,4 +3,4 @@ let s = "ab";
 s += "c";
 const o = { k: "" };
 o.k = s;
-console.log(o.k);
+console.log(`${o.k}`);

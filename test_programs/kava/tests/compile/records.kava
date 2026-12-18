@@ -48,4 +48,4 @@ function histories(seed: i32): i32 {
   return kept;
 }
 
-console.log(summed(reading(4)), histories(2));
+print_line(`${summed(reading(4))} ${histories(2)}`);

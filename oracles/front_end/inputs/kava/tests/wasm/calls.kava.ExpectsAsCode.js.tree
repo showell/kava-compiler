@@ -189,19 +189,19 @@ a	57	at	17	1
 a	56	2	Local	0	4
 n	1	statements	Expression
 n	67	1	Call
-n	68	1	Member
-n	69	1	Name
-a	70	1	console
-a	70	2	Global	0
-a	70	3	20	1
-a	69	2	log
-a	69	3	20	8
+n	68	1	Name
+a	69	1	print_line
+a	69	2	Global	19
+a	69	3	20	1
 n	68	2	Single
-n	71	1	Call
+n	70	1	Template
+a	71	1	
+a	71	1	
+n	71	2	Call
 n	72	1	Name
 a	73	1	hypotenuse_squared
 a	73	2	Local	0	1
-a	73	3	20	13
+a	73	3	20	15
 n	72	2	Single
 n	74	1	Number
 a	75	1	4008000000000000
@@ -210,127 +210,133 @@ n	72	2	Single
 n	76	1	Number
 a	77	1	4010000000000000
 a	77	2	Integer
-a	72	3	20	31
-a	68	3	20	12
+a	72	3	20	33
+a	71	3	20	13
+a	68	3	20	11
 n	1	statements	Expression
 n	78	1	Call
-n	79	1	Member
-n	80	1	Name
-a	81	1	console
-a	81	2	Global	0
-a	81	3	21	1
-a	80	2	log
-a	80	3	21	8
+n	79	1	Name
+a	80	1	print_line
+a	80	2	Global	19
+a	80	3	21	1
 n	79	2	Single
-n	82	1	Call
+n	81	1	Template
+a	82	1	
+a	82	1	 
+a	82	1	 
+a	82	1	
+n	82	2	Call
 n	83	1	Name
 a	84	1	is_even
 a	84	2	Local	0	2
-a	84	3	21	13
+a	84	3	21	15
 n	83	2	Single
 n	85	1	Number
 a	86	1	4024000000000000
 a	86	2	Integer
-a	83	3	21	20
-n	79	2	Single
-n	87	1	Call
-n	88	1	Name
-a	89	1	is_odd
-a	89	2	Local	0	3
-a	89	3	21	26
-n	88	2	Single
-n	90	1	Number
-a	91	1	401c000000000000
-a	91	2	Integer
-a	88	3	21	32
-n	79	2	Single
-n	92	1	Call
-n	93	1	Name
-a	94	1	is_even
-a	94	2	Local	0	2
-a	94	3	21	37
-n	93	2	Single
-n	95	1	Number
-a	96	1	401c000000000000
-a	96	2	Integer
-a	93	3	21	44
-a	79	3	21	12
+a	83	3	21	22
+n	82	2	Call
+n	87	1	Name
+a	88	1	is_odd
+a	88	2	Local	0	3
+a	88	3	21	30
+n	87	2	Single
+n	89	1	Number
+a	90	1	401c000000000000
+a	90	2	Integer
+a	87	3	21	36
+n	82	2	Call
+n	91	1	Name
+a	92	1	is_even
+a	92	2	Local	0	2
+a	92	3	21	43
+n	91	2	Single
+n	93	1	Number
+a	94	1	401c000000000000
+a	94	2	Integer
+a	91	3	21	50
+a	82	3	21	13
+a	82	3	21	28
+a	82	3	21	41
+a	79	3	21	11
 n	1	statements	Expression
-n	97	1	Call
-n	98	1	Member
-n	99	1	Name
-a	100	1	console
-a	100	2	Global	0
-a	100	3	22	1
-a	99	2	log
-a	99	3	22	8
-n	98	2	Single
-n	101	1	Call
-n	102	1	Name
-a	103	1	mean
-a	103	2	Local	0	4
-a	103	3	22	13
-n	102	2	Single
+n	95	1	Call
+n	96	1	Name
+a	97	1	print_line
+a	97	2	Global	19
+a	97	3	22	1
+n	96	2	Single
+n	98	1	Template
+a	99	1	
+a	99	1	
+n	99	2	Call
+n	100	1	Name
+a	101	1	mean
+a	101	2	Local	0	4
+a	101	3	22	15
+n	100	2	Single
+n	102	1	Number
+a	103	1	3ff0000000000000
+a	103	2	Integer
+n	100	2	Single
 n	104	1	Number
-a	105	1	3ff0000000000000
+a	105	1	4000000000000000
 a	105	2	Integer
-n	102	2	Single
+n	100	2	Single
 n	106	1	Number
-a	107	1	4000000000000000
+a	107	1	4010000000000000
 a	107	2	Integer
-n	102	2	Single
-n	108	1	Number
-a	109	1	4010000000000000
-a	109	2	Integer
-a	102	3	22	17
-a	98	3	22	12
+a	100	3	22	19
+a	99	3	22	13
+a	96	3	22	11
 n	1	statements	Expression
-n	110	1	Call
-n	111	1	Member
-n	112	1	Name
-a	113	1	console
-a	113	2	Global	0
-a	113	3	23	1
-a	112	2	log
-a	112	3	23	8
-n	111	2	Single
-n	114	1	Call
-n	115	1	Name
-a	116	1	triple
-a	116	2	Local	0	5
-a	116	3	23	13
-n	115	2	Single
-n	117	1	Number
-a	118	1	402c000000000000
-a	118	2	Integer
-a	115	3	23	19
-a	111	3	23	12
+n	108	1	Call
+n	109	1	Name
+a	110	1	print_line
+a	110	2	Global	19
+a	110	3	23	1
+n	109	2	Single
+n	111	1	Template
+a	112	1	
+a	112	1	
+n	112	2	Call
+n	113	1	Name
+a	114	1	triple
+a	114	2	Local	0	5
+a	114	3	23	15
+n	113	2	Single
+n	115	1	Number
+a	116	1	402c000000000000
+a	116	2	Integer
+a	113	3	23	21
+a	112	3	23	13
+a	109	3	23	11
 n	1	statements	FunctionDeclaration
-n	119	1	FunctionDefinition
-a	120	name	triple
-a	120	parameters	x
-n	120	binding	Plain
-a	120	names	x
-n	120	statements	Return
-n	122	1	Binary
-a	123	1	Multiply
-n	123	2	Number
-a	124	1	4008000000000000
-a	124	2	Integer
-n	123	3	Name
-a	125	1	x
-a	125	2	Local	0	0
-a	125	3	25	14
-a	123	4	25	12
-a	120	capture	CapturesNothing
-a	120	form	Ordinary
-a	120	at	24	1
-a	119	2	Local	0	5
+n	117	1	FunctionDefinition
+a	118	name	triple
+a	118	parameters	x
+n	118	binding	Plain
+a	118	names	x
+n	118	statements	Return
+n	120	1	Binary
+a	121	1	Multiply
+n	121	2	Number
+a	122	1	4008000000000000
+a	122	2	Integer
+n	121	3	Name
+a	123	1	x
+a	123	2	Local	0	0
+a	123	3	25	14
+a	121	4	25	12
+a	118	capture	CapturesNothing
+a	118	form	Ordinary
+a	118	at	24	1
+a	117	2	Local	0	5
 n	1	scoping	Scoped
-a	126	1	square
-a	126	1	hypotenuse_squared
-a	126	1	is_even
-a	126	1	is_odd
-a	126	1	mean
-a	126	1	triple
+a	124	1	square
+a	124	1	hypotenuse_squared
+a	124	1	is_even
+a	124	1	is_odd
+a	124	1	mean
+a	124	1	triple
 a	1	capture	Captures

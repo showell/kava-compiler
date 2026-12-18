@@ -29,4 +29,4 @@ function stashed(xs) {
 
 
 
-console.log(stashed([1, 2, 3]));
+console.log(`${stashed([1, 2, 3])}`);

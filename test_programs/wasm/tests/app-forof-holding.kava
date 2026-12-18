@@ -7,6 +7,6 @@ function main(): void {
     const pad = "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP" + c;
     s += c + pad.length;
   }
-  console.log(s);
+  print_line(s);
 }
 main();

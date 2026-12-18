@@ -4,7 +4,7 @@ let s = "outer";
   own let s = "inner";
   s += "!";
   const t = s;
-  console.log(t);
+  print_line(`${t}`);
 }
 const u = s;
-console.log(u);
+print_line(`${u}`);

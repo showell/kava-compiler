@@ -17,7 +17,7 @@ checked_edits	6	{start=421, end=427, text="{ const result ="}
 checked_edits	7	{start=430, end=430, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-row-walk.kava, line 2)\"); return result; }"}
 checked_edits	8	{start=433, end=443, text="function $kava_size_cells"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="cells", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="grid", index=16, line=2, column=51, role=Read, code=Clausal}
@@ -34,9 +34,8 @@ uses	12	{name="n", index=55, line=9, column=12, role=Bound, code=Ordinary}
 uses	13	{name="Array", index=60, line=10, column=11, role=Read, code=Ordinary}
 uses	14	{name="from", index=62, line=10, column=17, role=Field, code=Ordinary}
 uses	15	{name="n", index=67, line=10, column=32, role=Read, code=Ordinary}
-uses	16	{name="console", index=82, line=12, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=84, line=12, column=9, role=Field, code=Ordinary}
-uses	18	{name="cells", index=86, line=12, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=82, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="cells", index=85, line=12, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	31
 constants	1	39
@@ -52,10 +51,9 @@ bodies	2	{first=58, past=81}
 loop_bodies	2
 loop_bodies	0	{line=5, first=43, past=47}
 loop_bodies	1	{line=4, first=35, past=48}
-sites	3
+sites	2
 sites	0	{index=43, kind=Grown("t")}
 sites	1	{index=62, kind=Called("from")}
-sites	2	{index=84, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=2, column=36}, body=Framed({open=335, close=431}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0

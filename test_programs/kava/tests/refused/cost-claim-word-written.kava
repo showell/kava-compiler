@@ -8,4 +8,4 @@ function f(n: i32): i32 requires 0 <= n && n <= 1000 cost linear(n) {
 size f(n) {
   return [n];
 }
-console.log(f(4));
+print_line(`${f(4)}`);

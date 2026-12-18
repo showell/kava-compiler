@@ -6,7 +6,7 @@ function printed() {
   const o = { data: { inner: { deep: [] } } };
   for (let i = 0; i < 2000; i++) o.data.inner.deep.push(i * 1.5);
   o.self = o;
-  console.log(o);
+  console.log(`${o}`);
 }
 printed();
 console.log("done");

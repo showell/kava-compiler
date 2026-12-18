@@ -17,8 +17,8 @@ expression	1	5	31	Step	i32
 expression	2	6	28	Binary	number
 expression	3	12	24	Binary	boolean
 expression	4	12	32	Binary	i32
-expression	5	13	21	Call	number
-expression	6	15	16	Call	number
-expression	7	15	27	Call	number
+expression	5	13	25	Call	number
+expression	6	15	18	Call	number
+expression	7	15	31	Call	number
 signatures	1
 signature	0	2	1	"fib"	Proved(number)	[("n", Proved(i32))]

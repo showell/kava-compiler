@@ -6,8 +6,8 @@ function kept32(x) {
 const under = kept32(46340); if (!($kava_is_i32(under))) $kava_fail("kava: type under: i32 failed (trap-integer-i32.kava, line 6)");
 const over = kept32(46341); if (!($kava_is_i32(over))) $kava_fail("kava: type over: i32 failed (trap-integer-i32.kava, line 7)");
 const most = kept32(2147483647); if (!($kava_is_i32(most))) $kava_fail("kava: type most: i32 failed (trap-integer-i32.kava, line 8)");
-console.log($kava_i32(under * under, "`*`", "trap-integer-i32.kava, line 9, column 19"), $kava_i32(most + kept32(0), "`+`", "trap-integer-i32.kava, line 9, column 33"));
-console.log($kava_i32(over * over, "`*`", "trap-integer-i32.kava, line 10, column 18"));
+console.log($kava_i32(under * under, "`*`", "trap-integer-i32.kava, line 9, column 21"), $kava_i32(most + kept32(0), "`+`", "trap-integer-i32.kava, line 9, column 37"));
+console.log($kava_i32(over * over, "`*`", "trap-integer-i32.kava, line 10, column 20"));
 function $kava_fail(message) {
   throw new Error(message);
 }

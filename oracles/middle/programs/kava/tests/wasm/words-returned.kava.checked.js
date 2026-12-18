@@ -23,17 +23,17 @@ function pick(c, a, b) {
 }
 function main() {
   const xs = mk(); if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type xs: i64[] failed (words-returned.kava, line 25)");
-  console.log($kava_item(xs, (1), "`[]`", "words-returned.kava, line 26, column 17"), xs.length);
+  console.log($kava_item(xs, (1), "`[]`", "words-returned.kava, line 26, column 19"), xs.length);
   const ys = id(xs); if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type ys: i64[] failed (words-returned.kava, line 27)");
   ys.push(6);
-  console.log($kava_item(ys, (2), "`[]`", "words-returned.kava, line 29, column 17"), xs.length);
+  console.log($kava_item(ys, (2), "`[]`", "words-returned.kava, line 29, column 19"), xs.length);
   const zs = made(); if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type zs: i64[] failed (words-returned.kava, line 30)");
-  console.log($kava_item(zs, (2), "`[]`", "words-returned.kava, line 31, column 17"), zs.length);
+  console.log($kava_item(zs, (2), "`[]`", "words-returned.kava, line 31, column 19"), zs.length);
   const b = build(40); if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type b: i64[] failed (words-returned.kava, line 32)");
-  console.log(b.length, $kava_item(b, (0), "`[]`", "words-returned.kava, line 33, column 26"), $kava_item(b, (39), "`[]`", "words-returned.kava, line 33, column 32"));
+  console.log(b.length, $kava_item(b, (0), "`[]`", "words-returned.kava, line 33, column 30"), $kava_item(b, (39), "`[]`", "words-returned.kava, line 33, column 38"));
   const h = pick(b.length > 100, b, id([7, 8, 9])); if (!((Array.isArray(h) && h.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type h: i64[] failed (words-returned.kava, line 34)");
   h.push(10);
-  console.log($kava_item(h, (3), "`[]`", "words-returned.kava, line 36, column 16"), h.length);
+  console.log($kava_item(h, (3), "`[]`", "words-returned.kava, line 36, column 18"), h.length);
 }
 main();
 function $kava_fail(message) {

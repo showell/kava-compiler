@@ -16,4 +16,4 @@ function dedupe(xs) {
 
 
 
-console.log(dedupe(["kava", "java", "kava", "roc"]));
+console.log(dedupe(["kava", "java", "kava", "roc"]).join(","));

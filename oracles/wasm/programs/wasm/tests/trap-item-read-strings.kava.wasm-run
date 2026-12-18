@@ -1,3 +1,3 @@
 bo
-kava: item read outside the array: `[]` (trap-item-read-strings.kava, line 4, column 18)
+kava: item read outside the array: `[]` (trap-item-read-strings.kava, line 4, column 17)
 [exit 1]

@@ -5,4 +5,4 @@ function g(c) {
   (xs || ys)[5] = 1;
   return xs.length;
 }
-console.log(g(true));
+console.log(`${g(true)}`);

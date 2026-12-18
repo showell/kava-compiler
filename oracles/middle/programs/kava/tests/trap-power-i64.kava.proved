@@ -8,7 +8,7 @@ binding	0	3	17	i64
 binding	1	3	25	i64
 expressions	3
 expression	0	4	11	Binary	i64
-expression	1	6	19	Call	i64
-expression	2	7	19	Call	i64
+expression	1	6	21	Call	i64
+expression	2	7	21	Call	i64
 signatures	1
 signature	0	3	1	"powI64"	Proved(i64)	[("b", Proved(i64)), ("e", Proved(i64))]

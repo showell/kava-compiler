@@ -9,13 +9,12 @@ checked_edits	1	{start=399, end=399, text=" if (!($kava_is_i64(n))) $kava_fail(\
 checked_edits	2	{start=407, end=415, text=""}
 checked_edits	3	{start=420, end=420, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-i64-number.kava, line 6)\");"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="n", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=8, line=6, column=7, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=6, column=19, role=Read, code=Ordinary}
-uses	3	{name="console", index=14, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=16, line=7, column=9, role=Field, code=Ordinary}
-uses	5	{name="x", index=18, line=7, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=14, line=7, column=1, role=Read, code=Ordinary}
+uses	4	{name="x", index=17, line=7, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8
@@ -24,8 +23,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=16, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

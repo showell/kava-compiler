@@ -10,4 +10,4 @@ function add(inout checksum: Checksum, text: string): void {
 
 const ledgers: Checksum[] = [{ sum: 7 }];
 add(ledgers[0], "harbor");
-console.log(ledgers[0].sum);
+print_line(`${ledgers[0].sum}`);

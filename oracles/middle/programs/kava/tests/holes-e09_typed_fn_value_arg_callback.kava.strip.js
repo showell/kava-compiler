@@ -6,4 +6,4 @@ function u() {
   });
 }
 u();
-console.log(XS.length);
+console.log(`${XS.length}`);

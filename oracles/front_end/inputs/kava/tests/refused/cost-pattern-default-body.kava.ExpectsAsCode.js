@@ -14,4 +14,4 @@ function heads(words          )                                {
                
                                                
  
-console.log(heads(["", ""]));
+print_line(`${heads(["", ""])}`);

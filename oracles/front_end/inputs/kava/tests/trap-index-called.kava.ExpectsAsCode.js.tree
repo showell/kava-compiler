@@ -134,19 +134,19 @@ a	11	at	6	1
 a	10	2	Local	0	1
 n	1	statements	Expression
 n	52	1	Call
-n	53	1	Member
-n	54	1	Name
-a	55	1	console
-a	55	2	Global	0
-a	55	3	13	1
-a	54	2	log
-a	54	3	13	8
+n	53	1	Name
+a	54	1	print_line
+a	54	2	Global	19
+a	54	3	13	1
 n	53	2	Single
-n	56	1	Call
+n	55	1	Template
+a	56	1	
+a	56	1	
+n	56	2	Call
 n	57	1	Name
 a	58	1	count_from
 a	58	2	Local	0	1
-a	58	3	13	13
+a	58	3	13	15
 n	57	2	Single
 n	59	1	ArrayLit
 n	60	1	Single
@@ -155,28 +155,29 @@ a	62	1	False
 n	60	1	Single
 n	63	1	Boolean
 a	64	1	True
-a	60	2	13	24
+a	60	2	13	26
 n	57	2	Single
 n	65	1	Number
 a	66	1	3ff0000000000000
 a	66	2	Integer
-a	57	3	13	23
-a	53	3	13	12
+a	57	3	13	25
+a	56	3	13	13
+a	53	3	13	11
 n	1	statements	Expression
 n	67	1	Call
-n	68	1	Member
-n	69	1	Name
-a	70	1	console
-a	70	2	Global	0
-a	70	3	14	1
-a	69	2	log
-a	69	3	14	8
+n	68	1	Name
+a	69	1	print_line
+a	69	2	Global	19
+a	69	3	14	1
 n	68	2	Single
-n	71	1	Call
+n	70	1	Template
+a	71	1	
+a	71	1	
+n	71	2	Call
 n	72	1	Name
 a	73	1	count_from
 a	73	2	Local	0	1
-a	73	3	14	13
+a	73	3	14	15
 n	72	2	Single
 n	74	1	ArrayLit
 n	75	1	Single
@@ -185,13 +186,14 @@ a	77	1	False
 n	75	1	Single
 n	78	1	Boolean
 a	79	1	True
-a	75	2	14	24
+a	75	2	14	26
 n	72	2	Single
 n	80	1	Number
 a	81	1	0000000000000000
 a	81	2	Integer
-a	72	3	14	23
-a	68	3	14	12
+a	72	3	14	25
+a	71	3	14	13
+a	68	3	14	11
 n	1	scoping	Scoped
 a	82	1	at_end
 a	82	1	count_from

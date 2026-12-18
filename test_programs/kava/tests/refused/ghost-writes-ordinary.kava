@@ -2,4 +2,4 @@
 let balance = 10;
 ghost let audited = 0;
 ghost { balance = 0; audited = 1; }
-console.log(balance);
+print_line(`${balance}`);

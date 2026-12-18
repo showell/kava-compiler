@@ -23,11 +23,11 @@ function edges(big: i64): i64[] {
 function fractions(d: number, n: i64): number {
   return d + toNumber(divTrunc(n, 3));
 }
-console.log(walked(2023, [1024, 256, 64, 16, 4, 1]), walked(5, [4, 1]), walked(0, [1]));
-console.log(summed(10, 17, 4), summed(-10, -17, 4), summed(7, 9007199254740991, 9007199254740991));
+print_line(`${walked(2023, [1024, 256, 64, 16, 4, 1])} ${walked(5, [4, 1])} ${walked(0, [1])}`);
+print_line(`${summed(10, 17, 4)} ${summed(-10, -17, 4)} ${summed(7, 9007199254740991, 9007199254740991)}`);
 const e: i64[] = edges(9007199254740991);
 const o: i64[] = edges(1);
-console.log(e[0], e[1], e[2], o[0], o[1], o[2]);
-console.log(fractions(0.25, 10), fractions(-1.5, -10));
+print_line(`${e[0]} ${e[1]} ${e[2]} ${o[0]} ${o[1]} ${o[2]}`);
+print_line(`${fractions(0.25, 10)} ${fractions(-1.5, -10)}`);
 const seven: i64 = 7;
-console.log(process.argv.length > 99 ? 1 : 3 + divTrunc(seven, 2));
+print_line(`${process.argv.length > 99 ? 1 : 3 + divTrunc(seven, 2)}`);

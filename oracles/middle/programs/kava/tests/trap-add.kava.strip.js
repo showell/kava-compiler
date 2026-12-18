@@ -5,5 +5,5 @@ function add(a, b) {
 }
 
 const most = 2147483647;
-console.log(add(most - 1, 1));
-console.log(add(most, 1));
+console.log(`${add(most - 1, 1)}`);
+console.log(`${add(most, 1)}`);

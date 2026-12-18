@@ -3,8 +3,8 @@ function grow(n: i32): i32 {
   const o: { n: i32 } = { n: 2147483640 };
   for (let i: i32 = 0; i < n; i++) {
     o.n += 2;
-    console.log(o.n);
+    print_line(`${o.n}`);
   }
   return o.n;
 }
-console.log(grow(10));
+print_line(`${grow(10)}`);

@@ -14,25 +14,25 @@ const never = setTimeout(() => console.log("never: cleared"), 150);
 clearTimeout(never);
 clearTimeout(undefined);
 clearInterval(null);
-console.log("the program's end comes first;", typeof never, typeof setTimeout);
+console.log(`the program's end comes first; ${typeof never} ${typeof setTimeout}`);
 
 let ticks = 0;
 const id = setInterval(() => {
   ticks++;
-  console.log("tick", ticks);
+  console.log(`tick ${ticks}`);
   if (ticks === 4) {
     clearInterval(id);
-    console.log("cleared after", ticks, "ticks");
+    console.log(`cleared after ${ticks} ticks`);
   }
 }, 100);
 setTimeout(() => console.log("between ticks 2 and 3"), 250);
-setTimeout(() => console.log("long after the last tick:", ticks), 700);
+setTimeout(() => console.log(`long after the last tick: ${ticks}`), 700);
 
 const seen = [];
 function link(depth) {
   seen.push(depth);
   if (depth < 3) setTimeout(() => link(depth + 1), 200);
-  else console.log("the chain:", seen);
+  else console.log(`the chain: ${seen}`);
 }
 setTimeout(() => link(1), 10);
 const inner = setInterval(() => {

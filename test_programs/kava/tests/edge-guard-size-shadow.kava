@@ -11,4 +11,4 @@ size scan(n) {
   const half = (m) => m;
   return [half(n)];
 }
-console.log(half(8), scan(3));
+print_line(`${half(8)} ${scan(3)}`);

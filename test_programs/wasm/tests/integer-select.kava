@@ -83,7 +83,7 @@ function sums() {
   addInto(x, [1, 0, 4]);
   const z = [9999999, 9999999];
   addInto(z, [9999999, 9999999]);
-  console.log(limbs(x), limbs(z));
+  print_line(`${limbs(x)} ${limbs(z)}`);
 }
 // The carry's variable is written with a parameter too, so its product
 // keeps its test.
@@ -98,17 +98,17 @@ function scaled(k, n) {
   return total + c * BASE;
 }
 
-console.log(carry(9999999), carry(10000000), carry(10000001), carry(-5));
-console.log(notCarry(9999999), notCarry(10000000), notCarry(10000001));
-console.log(pick(1, 2), pick(2, 2), pick(3, 2), pick(-9007199254740991, 9007199254740991));
-console.log(above(3, 2, 11, 12), above(2, 2, 11, 12), above(1, 2, 11, 12));
-console.log(above(5, 4, -9007199254740991, 9007199254740991), above(4, 5, -9007199254740991, 9007199254740991));
-console.log(same(4, 4, 5, 6), same(4, 3, 5, 6), same(-1, -1, 0, 1));
-console.log(apart(4, 4, 8), apart(4, 5, 8), apart(5, 4, -8));
-console.log(small(1, 2), small(2, 2), small(-2147483648, 2147483647));
-console.log(halved(1, 2), halved(2, 1));
-console.log(called(1, 2), called(2, 1), fraction(1, 2), fraction(2, 1), doubled(1, 2, 0.5), doubled(2, 1, 0.5));
-console.log(past(1, 2), past(2, 1), upTo(1, 2), upTo(3, 2));
-console.log(negativeZero(1, 2), negativeZero(2, 1), 1 / negativeZero(1, 2));
+print_line(`${carry(9999999)} ${carry(10000000)} ${carry(10000001)} ${carry(-5)}`);
+print_line(`${notCarry(9999999)} ${notCarry(10000000)} ${notCarry(10000001)}`);
+print_line(`${pick(1, 2)} ${pick(2, 2)} ${pick(3, 2)} ${pick(-9007199254740991, 9007199254740991)}`);
+print_line(`${above(3, 2, 11, 12)} ${above(2, 2, 11, 12)} ${above(1, 2, 11, 12)}`);
+print_line(`${above(5, 4, -9007199254740991, 9007199254740991)} ${above(4, 5, -9007199254740991, 9007199254740991)}`);
+print_line(`${same(4, 4, 5, 6)} ${same(4, 3, 5, 6)} ${same(-1, -1, 0, 1)}`);
+print_line(`${apart(4, 4, 8)} ${apart(4, 5, 8)} ${apart(5, 4, -8)}`);
+print_line(`${small(1, 2)} ${small(2, 2)} ${small(-2147483648, 2147483647)}`);
+print_line(`${halved(1, 2)} ${halved(2, 1)}`);
+print_line(`${called(1, 2)} ${called(2, 1)} ${fraction(1, 2)} ${fraction(2, 1)} ${doubled(1, 2, 0.5)} ${doubled(2, 1, 0.5)}`);
+print_line(`${past(1, 2)} ${past(2, 1)} ${upTo(1, 2)} ${upTo(3, 2)}`);
+print_line(`${negativeZero(1, 2)} ${negativeZero(2, 1)} ${1 / negativeZero(1, 2)}`);
 sums();
-console.log(scaled(3, 4), scaled(900719925, 0));
+print_line(`${scaled(3, 4)} ${scaled(900719925, 0)}`);

@@ -150,9 +150,9 @@ function race() {
   const early      = checksum(     bank.accounts);
   bank = transfers(    bank, CHECK_AT, TRANSFERS);
 
-  console.log(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
-  console.log("audits " + bank.ledger.audits + ", unbalanced " + bank.ledger.unbalanced);
-  console.log("made " + TRANSFERS + " transfers, final checksum " + checksum(     bank.accounts));
+  print_line(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
+  print_line("audits " + bank.ledger.audits + ", unbalanced " + bank.ledger.unbalanced);
+  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(     bank.accounts));
 }
 
 race();

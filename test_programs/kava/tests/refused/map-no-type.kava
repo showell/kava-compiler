@@ -4,4 +4,4 @@ function made(): Map<string, i32> {
   const m = new Map();
   return m;
 }
-console.log(made().size);
+print_line(`${made().size}`);

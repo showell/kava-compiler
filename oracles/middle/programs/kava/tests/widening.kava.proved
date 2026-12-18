@@ -4,7 +4,7 @@ traps	6
 trap	0	11	12	Overflow	i64
 trap	1	16	40	Stepped(Increment, Postfix)	i32
 trap	2	17	3	Compound("+=")	i32
-trap	3	23	21	Powered	i32
+trap	3	23	25	Powered	i32
 trap	4	27	23	Overflow	i64
 trap	5	30	23	Overflow	i64
 declared-fields	0
@@ -31,10 +31,10 @@ expression	4	16	31	Member	i64
 expression	5	16	40	Step	i32
 expression	6	17	3	Binary	i32
 expression	7	22	24	Binary	number
-expression	8	23	21	Binary	i32
+expression	8	23	25	Binary	i32
 expression	9	24	25	Binary	number
-expression	10	25	25	Call	number
-expression	11	25	39	Call	i64
+expression	10	25	29	Call	number
+expression	11	25	45	Call	i64
 expression	12	27	23	Binary	i64
 expression	13	30	23	Binary	i64
 expression	14	30	30	Member	i64

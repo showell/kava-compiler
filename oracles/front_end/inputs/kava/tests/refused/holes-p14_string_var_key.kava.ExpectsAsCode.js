@@ -6,4 +6,4 @@ function g()      {
   const v      = xs[2];
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

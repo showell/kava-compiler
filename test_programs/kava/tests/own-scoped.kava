@@ -16,4 +16,4 @@ function handed() {
   return count(own edges);
 }
 
-console.log(sorted(), handed());
+print_line(`${sorted()} ${handed()}`);

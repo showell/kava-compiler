@@ -35,7 +35,7 @@ function shadowedLocal(a) {
 }
 
 function main() {
-  console.log(walked([1024, 256, 64, 16, 4, 1], 2730), counted([1, 4, 9, 16]));
+  console.log(`${walked([1024, 256, 64, 16, 4, 1], 2730)} ${counted([1, 4, 9, 16])}`);
   const grown = [1, 2, 3];
   const grower = {
     floor(x) {
@@ -43,9 +43,9 @@ function main() {
       return x;
     },
   };
-  console.log(shadowedParameter(grower, grown), grown);
+  console.log(`${shadowedParameter(grower, grown)} ${grown}`);
   const local = [5, 6];
-  console.log(shadowedLocal(local), local);
+  console.log(`${shadowedLocal(local)} ${local}`);
 }
 
 main();

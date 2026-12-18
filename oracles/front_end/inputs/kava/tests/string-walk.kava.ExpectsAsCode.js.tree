@@ -123,24 +123,25 @@ a	41	at	12	1
 a	40	2	Local	0	1
 n	1	statements	Expression
 n	49	1	Call
-n	50	1	Member
-n	51	1	Name
-a	52	1	console
-a	52	2	Global	0
-a	52	3	16	1
-a	51	2	log
-a	51	3	16	8
+n	50	1	Name
+a	51	1	print_line
+a	51	2	Global	19
+a	51	3	16	1
 n	50	2	Single
-n	53	1	Call
+n	52	1	Template
+a	53	1	
+a	53	1	
+n	53	2	Call
 n	54	1	Name
 a	55	1	vowels
 a	55	2	Local	0	0
-a	55	3	16	13
+a	55	3	16	15
 n	54	2	Single
 n	56	1	Text
 a	57	1	javascript
-a	54	3	16	19
-a	50	3	16	12
+a	54	3	16	21
+a	53	3	16	13
+a	50	3	16	11
 n	1	scoping	Scoped
 a	58	1	vowels
 a	58	1	isVowel

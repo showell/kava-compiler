@@ -3,4 +3,4 @@ function q(x     )                      {
   return x % 4;
 }
 const h = (a = q(-7)) => a;
-console.log(h());
+print_line(`${h()}`);

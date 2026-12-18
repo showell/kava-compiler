@@ -46,20 +46,20 @@ function main() {
   const places = [1024, 256, 64, 16, 4, 1];
   let all = 0;
   for (let bits = 0; bits < 4096; bits += 7) all = all + ops(bits, places);
-  console.log(all, ops(4095, places), places);
+  print_line(`${all} ${ops(4095, places)} ${places}`);
   const signed = [3, -4, 5];
-  console.log(squares(signed), signed);
+  print_line(`${squares(signed)} ${signed}`);
   const zero = [5, 0, 2];
-  console.log(divided(zero, 9), divided(zero, -9));
+  print_line(`${divided(zero, 9)} ${divided(zero, -9)}`);
   const low = [0, 2];
-  console.log(negatives(low, -3), negatives(low, 3));
+  print_line(`${negatives(low, -3)} ${negatives(low, 3)}`);
   const three = [1, 2, 3];
-  console.log(written(three), three);
+  print_line(`${written(three)} ${three}`);
   const two = [7, 9];
-  console.log(pushed(two), two);
+  print_line(`${pushed(two)} ${two}`);
   let sum = 0;
   for (const item of two) sum = sum + item % 4;
-  console.log(sum, two.length);
+  print_line(`${sum} ${two.length}`);
 }
 
 main();

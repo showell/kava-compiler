@@ -18,7 +18,7 @@ expression	2	9	33	Step	i64
 expression	3	9	38	Binary	i64
 expression	4	11	32	Binary	i64
 expression	5	11	38	Member	i64
-expression	6	15	18	Call	i64
-expression	7	15	19	ArrayLit	Items(i64)
+expression	6	15	20	Call	i64
+expression	7	15	21	ArrayLit	Items(i64)
 signatures	1
 signature	0	6	1	"total"	Proved(i64)	[("xs", Proved(Items(i64)))]

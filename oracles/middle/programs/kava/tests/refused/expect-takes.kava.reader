@@ -3,17 +3,16 @@ file	"expect-takes.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	10
+uses	9
 uses	0	{name="m", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=4, line=2, column=15, role=Read, code=Ordinary}
 uses	2	{name="m", index=8, line=3, column=1, role=Read, code=Ordinary}
 uses	3	{name="set", index=10, line=3, column=3, role=Field, code=Ordinary}
 uses	4	{name="m", index=18, line=4, column=8, role=Read, code=Ordinary}
 uses	5	{name="take", index=20, line=4, column=10, role=Field, code=Ordinary}
-uses	6	{name="console", index=27, line=5, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=5, column=9, role=Field, code=Ordinary}
-uses	8	{name="m", index=31, line=5, column=13, role=Read, code=Ordinary}
-uses	9	{name="size", index=33, line=5, column=15, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=27, line=5, column=1, role=Read, code=Ordinary}
+uses	7	{name="m", index=30, line=5, column=15, role=Read, code=Ordinary}
+uses	8	{name="size", index=32, line=5, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -21,10 +20,9 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=10, kind=Called("set")}
 sites	1	{index=20, kind=Called("take")}
-sites	2	{index=29, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

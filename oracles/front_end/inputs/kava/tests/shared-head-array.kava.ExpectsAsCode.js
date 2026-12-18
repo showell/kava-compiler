@@ -18,4 +18,4 @@ function f(xs           , ys           , n     )      {
   }
   return count;
 }
-console.log(f([true, true, true], [false, false, false], 3));
+print_line(`${f([true, true, true], [false, false, false], 3)}`);

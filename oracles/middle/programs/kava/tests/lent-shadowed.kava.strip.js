@@ -12,4 +12,4 @@ function f(rows) {
 }
 
 const table = [[1]];
-console.log(f(table));
+console.log(`${f(table)}`);

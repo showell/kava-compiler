@@ -2,6 +2,6 @@
 // A loop's `i64` counter that its body writes keeps its step's range trap
 // (wasm/roc/LowerLoops.roc, `bounded_step`), though its test is `<`.
 for (let i = 0; i < 10; i++) {
-  console.log(i);
+  console.log(`${i}`);
   if (i === 2) i = 9007199254740991;
 }

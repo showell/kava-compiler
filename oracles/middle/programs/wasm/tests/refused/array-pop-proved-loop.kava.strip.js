@@ -13,4 +13,4 @@ function shrink(a, n) {
   return a.length;
 }
 const a = [1, 2, 3, 4];
-console.log(shrink(a, 4));
+console.log(`${shrink(a, 4)}`);

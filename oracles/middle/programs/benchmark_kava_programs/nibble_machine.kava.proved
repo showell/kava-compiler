@@ -73,16 +73,16 @@ expression	30	53	11	Binary	boolean
 expression	31	54	15	Binary	boolean
 expression	32	54	39	Binary	i64
 expression	33	55	19	Binary	i64
-expression	34	57	28	Binary	string
-expression	35	57	36	Binary	string
-expression	36	57	45	Binary	string
-expression	37	57	54	Binary	string
-expression	38	58	22	Binary	string
-expression	39	58	36	Binary	string
-expression	40	58	44	Binary	string
-expression	41	59	21	Binary	boolean
-expression	42	59	47	Binary	string
-expression	43	59	55	Binary	string
+expression	34	57	27	Binary	string
+expression	35	57	35	Binary	string
+expression	36	57	44	Binary	string
+expression	37	57	53	Binary	string
+expression	38	58	21	Binary	string
+expression	39	58	35	Binary	string
+expression	40	58	43	Binary	string
+expression	41	59	20	Binary	boolean
+expression	42	59	46	Binary	string
+expression	43	59	54	Binary	string
 signatures	3
 signature	0	23	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
 signature	1	35	1	"f"	Proved(boolean)	[("bits", Proved(i64)), ("places", Proved(Items(i64)))]

@@ -12,27 +12,27 @@ binding	3	10	26	i64
 expressions	23
 expression	0	8	18	Call	i64
 expression	1	11	18	Call	i64
-expression	2	13	22	Call	i64
-expression	3	13	41	Unary	i64
-expression	4	13	55	Call	i64
-expression	5	13	56	Unary	i64
-expression	6	13	75	Unary	i64
-expression	7	13	89	Call	i64
-expression	8	13	90	Unary	i64
-expression	9	14	20	Call	i64
-expression	10	14	21	Unary	i64
-expression	11	14	51	Call	i64
-expression	12	14	70	Unary	i64
-expression	13	14	82	Call	i64
-expression	14	14	83	Unary	i64
-expression	15	14	102	Unary	i64
-expression	16	15	20	Call	i64
-expression	17	15	21	Unary	i64
-expression	18	15	36	Call	i64
-expression	19	15	40	Unary	i64
-expression	20	15	52	Call	i64
-expression	21	15	99	Call	i64
-expression	22	15	100	Unary	i64
+expression	2	13	24	Call	i64
+expression	3	13	43	Unary	i64
+expression	4	13	59	Call	i64
+expression	5	13	60	Unary	i64
+expression	6	13	79	Unary	i64
+expression	7	13	95	Call	i64
+expression	8	13	96	Unary	i64
+expression	9	14	22	Call	i64
+expression	10	14	23	Unary	i64
+expression	11	14	55	Call	i64
+expression	12	14	74	Unary	i64
+expression	13	14	88	Call	i64
+expression	14	14	89	Unary	i64
+expression	15	14	108	Unary	i64
+expression	16	15	22	Call	i64
+expression	17	15	23	Unary	i64
+expression	18	15	40	Call	i64
+expression	19	15	44	Unary	i64
+expression	20	15	58	Call	i64
+expression	21	15	107	Call	i64
+expression	22	15	108	Unary	i64
 signatures	2
 signature	0	7	1	"truncated"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
 signature	1	10	1	"floored"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

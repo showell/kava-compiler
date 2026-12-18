@@ -4,5 +4,5 @@ function negated(a) {
   return -a;
 }
 
-console.log(negated(2147483647));
-console.log(negated(-2147483648));
+console.log(`${negated(2147483647)}`);
+console.log(`${negated(-2147483648)}`);

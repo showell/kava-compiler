@@ -314,19 +314,19 @@ a	87	at	18	1
 a	86	2	Local	0	2
 n	1	statements	Expression
 n	123	1	Call
-n	124	1	Member
-n	125	1	Name
-a	126	1	console
-a	126	2	Global	0
-a	126	3	25	1
-a	125	2	log
-a	125	3	25	8
+n	124	1	Name
+a	125	1	print_line
+a	125	2	Global	19
+a	125	3	25	1
 n	124	2	Single
-n	127	1	Call
+n	126	1	Template
+a	127	1	
+a	127	1	
+n	127	2	Call
 n	128	1	Name
 a	129	1	edges
 a	129	2	Local	0	0
-a	129	3	25	13
+a	129	3	25	15
 n	128	2	Single
 n	130	1	ArrayLit
 n	131	1	Single
@@ -338,28 +338,29 @@ a	135	1	False
 n	131	1	Single
 n	136	1	Boolean
 a	137	1	False
-a	131	2	25	19
+a	131	2	25	21
 n	128	2	Single
 n	138	1	Number
 a	139	1	4008000000000000
 a	139	2	Integer
-a	128	3	25	18
-a	124	3	25	12
+a	128	3	25	20
+a	127	3	25	13
+a	124	3	25	11
 n	1	statements	Expression
 n	140	1	Call
-n	141	1	Member
-n	142	1	Name
-a	143	1	console
-a	143	2	Global	0
-a	143	3	26	1
-a	142	2	log
-a	142	3	26	8
+n	141	1	Name
+a	142	1	print_line
+a	142	2	Global	19
+a	142	3	26	1
 n	141	2	Single
-n	144	1	Call
+n	143	1	Template
+a	144	1	
+a	144	1	
+n	144	2	Call
 n	145	1	Name
 a	146	1	upto
 a	146	2	Local	0	2
-a	146	3	26	13
+a	146	3	26	15
 n	145	2	Single
 n	147	1	ArrayLit
 n	148	1	Single
@@ -371,28 +372,29 @@ a	152	1	True
 n	148	1	Single
 n	153	1	Boolean
 a	154	1	False
-a	148	2	26	18
+a	148	2	26	20
 n	145	2	Single
 n	155	1	Number
 a	156	1	4000000000000000
 a	156	2	Integer
-a	145	3	26	17
-a	141	3	26	12
+a	145	3	26	19
+a	144	3	26	13
+a	141	3	26	11
 n	1	statements	Expression
 n	157	1	Call
-n	158	1	Member
-n	159	1	Name
-a	160	1	console
-a	160	2	Global	0
-a	160	3	27	1
-a	159	2	log
-a	159	3	27	8
+n	158	1	Name
+a	159	1	print_line
+a	159	2	Global	19
+a	159	3	27	1
 n	158	2	Single
-n	161	1	Call
+n	160	1	Template
+a	161	1	
+a	161	1	
+n	161	2	Call
 n	162	1	Name
 a	163	1	upto
 a	163	2	Local	0	2
-a	163	3	27	13
+a	163	3	27	15
 n	162	2	Single
 n	164	1	ArrayLit
 n	165	1	Single
@@ -404,13 +406,14 @@ a	169	1	True
 n	165	1	Single
 n	170	1	Boolean
 a	171	1	False
-a	165	2	27	18
+a	165	2	27	20
 n	162	2	Single
 n	172	1	Number
 a	173	1	4008000000000000
 a	173	2	Integer
-a	162	3	27	17
-a	158	3	27	12
+a	162	3	27	19
+a	161	3	27	13
+a	158	3	27	11
 n	1	scoping	Scoped
 a	174	1	edges
 a	174	1	last

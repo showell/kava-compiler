@@ -185,7 +185,7 @@ checked_edits	109	{start=2708, end=2714, text="{ const result ="}
 checked_edits	110	{start=2721, end=2721, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (floors.kava, line 99)\"); return result; }"}
 checked_edits	111	{start=2725, end=2734, text="function $kava_size_down"}
 body_wraps	0
-uses	202
+uses	200
 uses	0	{name="remainder", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=6, column=20, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=6, column=38, role=Bound, code=Ordinary}
@@ -376,18 +376,16 @@ uses	186	{name="count", index=776, line=102, column=38, role=Updated, code=Ordin
 uses	187	{name="count", index=780, line=103, column=10, role=Read, code=Ordinary}
 uses	188	{name="n", index=786, line=106, column=11, role=Bound, code=Ordinary}
 uses	189	{name="n", index=791, line=107, column=11, role=Read, code=Ordinary}
-uses	190	{name="console", index=795, line=110, column=1, role=Read, code=Ordinary}
-uses	191	{name="log", index=797, line=110, column=9, role=Field, code=Ordinary}
-uses	192	{name="remainder", index=799, line=110, column=13, role=Read, code=Ordinary}
-uses	193	{name="required", index=818, line=110, column=65, role=Read, code=Ordinary}
-uses	194	{name="held", index=831, line=110, column=89, role=Read, code=Ordinary}
-uses	195	{name="console", index=843, line=111, column=1, role=Read, code=Ordinary}
-uses	196	{name="log", index=845, line=111, column=9, role=Field, code=Ordinary}
-uses	197	{name="divisor", index=847, line=111, column=13, role=Read, code=Ordinary}
-uses	198	{name="fraction", index=866, line=111, column=63, role=Read, code=Ordinary}
-uses	199	{name="chained", index=875, line=111, column=84, role=Read, code=Ordinary}
-uses	200	{name="stepped", index=880, line=111, column=96, role=Read, code=Ordinary}
-uses	201	{name="down", index=885, line=111, column=108, role=Read, code=Ordinary}
+uses	190	{name="print_line", index=795, line=110, column=1, role=Read, code=Ordinary}
+uses	191	{name="remainder", index=798, line=110, column=15, role=Read, code=Ordinary}
+uses	192	{name="required", index=817, line=110, column=69, role=Read, code=Ordinary}
+uses	193	{name="held", index=830, line=110, column=95, role=Read, code=Ordinary}
+uses	194	{name="print_line", index=843, line=111, column=1, role=Read, code=Ordinary}
+uses	195	{name="divisor", index=846, line=111, column=15, role=Read, code=Ordinary}
+uses	196	{name="fraction", index=865, line=111, column=67, role=Read, code=Ordinary}
+uses	197	{name="chained", index=874, line=111, column=90, role=Read, code=Ordinary}
+uses	198	{name="stepped", index=879, line=111, column=104, role=Read, code=Ordinary}
+uses	199	{name="down", index=884, line=111, column=118, role=Read, code=Ordinary}
 constants	14
 constants	0	33
 constants	1	59
@@ -454,14 +452,12 @@ loop_bodies	10	{line=79, first=630, past=633}
 loop_bodies	11	{line=90, first=705, past=708}
 loop_bodies	12	{line=89, first=688, past=709}
 loop_bodies	13	{line=102, first=776, past=779}
-sites	7
+sites	5
 sites	0	{index=130, kind=Called("push")}
 sites	1	{index=214, kind=Called("from")}
 sites	2	{index=328, kind=Called("from")}
 sites	3	{index=481, kind=Called("push")}
 sites	4	{index=684, kind=Grown("i")}
-sites	5	{index=797, kind=Called("log")}
-sites	6	{index=845, kind=Called("log")}
 cost_claims	8
 cost_claims	0	{name="remainder", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=6, column=55}, body=Framed({open=440, close=671}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=6, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=6, index=9}], result_said=true, bound_to=""}
 cost_claims	1	{name="required", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=162, line=23, column=59}, body=Framed({open=903, close=998}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=23, index=146}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=23, index=152}], result_said=true, bound_to=""}

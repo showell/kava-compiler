@@ -4,4 +4,4 @@ let s = 0;
 for (const x of xs)               {
   s += x;
 }
-console.log(s);
+print_line(`${s}`);

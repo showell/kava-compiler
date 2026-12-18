@@ -3,81 +3,73 @@ file	"sort-answers.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	74
+uses	66
 uses	0	{name="distinct", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=15, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=17, line=6, column=9, role=Field, code=Ordinary}
-uses	3	{name="distinct", index=21, line=6, column=17, role=Read, code=Ordinary}
-uses	4	{name="sort", index=24, line=6, column=27, role=Field, code=Ordinary}
-uses	5	{name="a", index=27, line=6, column=33, role=Bound, code=Ordinary}
-uses	6	{name="b", index=29, line=6, column=36, role=Bound, code=Ordinary}
-uses	7	{name="a", index=33, line=6, column=43, role=Read, code=Ordinary}
-uses	8	{name="b", index=35, line=6, column=47, role=Read, code=Ordinary}
-uses	9	{name="repeated", index=46, line=7, column=7, role=Bound, code=Ordinary}
-uses	10	{name="console", index=60, line=8, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=62, line=8, column=9, role=Field, code=Ordinary}
-uses	12	{name="repeated", index=66, line=8, column=17, role=Read, code=Ordinary}
-uses	13	{name="sort", index=69, line=8, column=27, role=Field, code=Ordinary}
-uses	14	{name="a", index=72, line=8, column=33, role=Bound, code=Ordinary}
-uses	15	{name="b", index=74, line=8, column=36, role=Bound, code=Ordinary}
-uses	16	{name="a", index=78, line=8, column=43, role=Read, code=Ordinary}
-uses	17	{name="b", index=80, line=8, column=47, role=Read, code=Ordinary}
-uses	18	{name="a", index=84, line=8, column=55, role=Read, code=Ordinary}
-uses	19	{name="b", index=86, line=8, column=59, role=Read, code=Ordinary}
-uses	20	{name="console", index=96, line=9, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=98, line=9, column=9, role=Field, code=Ordinary}
-uses	22	{name="repeated", index=102, line=9, column=17, role=Read, code=Ordinary}
-uses	23	{name="sort", index=105, line=9, column=27, role=Field, code=Ordinary}
-uses	24	{name="a", index=108, line=9, column=33, role=Bound, code=Ordinary}
-uses	25	{name="b", index=110, line=9, column=36, role=Bound, code=Ordinary}
-uses	26	{name="a", index=114, line=9, column=43, role=Read, code=Ordinary}
-uses	27	{name="b", index=116, line=9, column=47, role=Read, code=Ordinary}
-uses	28	{name="a", index=120, line=9, column=55, role=Read, code=Ordinary}
-uses	29	{name="b", index=122, line=9, column=59, role=Read, code=Ordinary}
-uses	30	{name="console", index=132, line=10, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=134, line=10, column=9, role=Field, code=Ordinary}
-uses	32	{name="repeated", index=138, line=10, column=17, role=Read, code=Ordinary}
-uses	33	{name="sort", index=141, line=10, column=27, role=Field, code=Ordinary}
-uses	34	{name="a", index=144, line=10, column=33, role=Bound, code=Ordinary}
-uses	35	{name="b", index=146, line=10, column=36, role=Bound, code=Ordinary}
-uses	36	{name="a", index=150, line=10, column=43, role=Read, code=Ordinary}
-uses	37	{name="b", index=152, line=10, column=47, role=Read, code=Ordinary}
-uses	38	{name="a", index=156, line=10, column=55, role=Read, code=Ordinary}
-uses	39	{name="b", index=158, line=10, column=59, role=Read, code=Ordinary}
-uses	40	{name="NaN", index=163, line=10, column=68, role=Read, code=Ordinary}
-uses	41	{name="pairs", index=169, line=12, column=7, role=Bound, code=Ordinary}
-uses	42	{name="console", index=191, line=13, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=193, line=13, column=9, role=Field, code=Ordinary}
-uses	44	{name="pairs", index=197, line=13, column=17, role=Read, code=Ordinary}
-uses	45	{name="sort", index=200, line=13, column=24, role=Field, code=Ordinary}
-uses	46	{name="undefined", index=205, line=13, column=35, role=Read, code=Ordinary}
-uses	47	{name="map", index=208, line=13, column=46, role=Field, code=Ordinary}
-uses	48	{name="p", index=211, line=13, column=51, role=Bound, code=Ordinary}
-uses	49	{name="p", index=214, line=13, column=57, role=Read, code=Ordinary}
-uses	50	{name="join", index=220, line=13, column=63, role=Field, code=Ordinary}
-uses	51	{name="console", index=226, line=14, column=1, role=Read, code=Ordinary}
-uses	52	{name="log", index=228, line=14, column=9, role=Field, code=Ordinary}
-uses	53	{name="pairs", index=232, line=14, column=17, role=Read, code=Ordinary}
-uses	54	{name="sort", index=235, line=14, column=24, role=Field, code=Ordinary}
-uses	55	{name="map", index=243, line=14, column=42, role=Field, code=Ordinary}
-uses	56	{name="p", index=246, line=14, column=47, role=Bound, code=Ordinary}
-uses	57	{name="p", index=249, line=14, column=53, role=Read, code=Ordinary}
-uses	58	{name="join", index=255, line=14, column=59, role=Field, code=Ordinary}
-uses	59	{name="console", index=261, line=15, column=1, role=Read, code=Ordinary}
-uses	60	{name="log", index=263, line=15, column=9, role=Field, code=Ordinary}
-uses	61	{name="pairs", index=267, line=15, column=17, role=Read, code=Ordinary}
-uses	62	{name="sort", index=270, line=15, column=24, role=Field, code=Ordinary}
-uses	63	{name="map", index=278, line=15, column=41, role=Field, code=Ordinary}
-uses	64	{name="p", index=281, line=15, column=46, role=Bound, code=Ordinary}
-uses	65	{name="p", index=284, line=15, column=52, role=Read, code=Ordinary}
-uses	66	{name="join", index=290, line=15, column=58, role=Field, code=Ordinary}
-uses	67	{name="console", index=296, line=17, column=1, role=Read, code=Ordinary}
-uses	68	{name="log", index=298, line=17, column=9, role=Field, code=Ordinary}
-uses	69	{name="sort", index=310, line=17, column=26, role=Field, code=Ordinary}
-uses	70	{name="a", index=313, line=17, column=32, role=Bound, code=Ordinary}
-uses	71	{name="b", index=315, line=17, column=35, role=Bound, code=Ordinary}
-uses	72	{name="a", index=318, line=17, column=41, role=Read, code=Ordinary}
-uses	73	{name="b", index=320, line=17, column=45, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=15, line=6, column=1, role=Read, code=Ordinary}
+uses	2	{name="distinct", index=20, line=6, column=19, role=Read, code=Ordinary}
+uses	3	{name="sort", index=23, line=6, column=29, role=Field, code=Ordinary}
+uses	4	{name="a", index=26, line=6, column=35, role=Bound, code=Ordinary}
+uses	5	{name="b", index=28, line=6, column=38, role=Bound, code=Ordinary}
+uses	6	{name="a", index=32, line=6, column=45, role=Read, code=Ordinary}
+uses	7	{name="b", index=34, line=6, column=49, role=Read, code=Ordinary}
+uses	8	{name="repeated", index=46, line=7, column=7, role=Bound, code=Ordinary}
+uses	9	{name="print_line", index=60, line=8, column=1, role=Read, code=Ordinary}
+uses	10	{name="repeated", index=65, line=8, column=19, role=Read, code=Ordinary}
+uses	11	{name="sort", index=68, line=8, column=29, role=Field, code=Ordinary}
+uses	12	{name="a", index=71, line=8, column=35, role=Bound, code=Ordinary}
+uses	13	{name="b", index=73, line=8, column=38, role=Bound, code=Ordinary}
+uses	14	{name="a", index=77, line=8, column=45, role=Read, code=Ordinary}
+uses	15	{name="b", index=79, line=8, column=49, role=Read, code=Ordinary}
+uses	16	{name="a", index=83, line=8, column=57, role=Read, code=Ordinary}
+uses	17	{name="b", index=85, line=8, column=61, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=96, line=9, column=1, role=Read, code=Ordinary}
+uses	19	{name="repeated", index=101, line=9, column=19, role=Read, code=Ordinary}
+uses	20	{name="sort", index=104, line=9, column=29, role=Field, code=Ordinary}
+uses	21	{name="a", index=107, line=9, column=35, role=Bound, code=Ordinary}
+uses	22	{name="b", index=109, line=9, column=38, role=Bound, code=Ordinary}
+uses	23	{name="a", index=113, line=9, column=45, role=Read, code=Ordinary}
+uses	24	{name="b", index=115, line=9, column=49, role=Read, code=Ordinary}
+uses	25	{name="a", index=119, line=9, column=57, role=Read, code=Ordinary}
+uses	26	{name="b", index=121, line=9, column=61, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=132, line=10, column=1, role=Read, code=Ordinary}
+uses	28	{name="repeated", index=137, line=10, column=19, role=Read, code=Ordinary}
+uses	29	{name="sort", index=140, line=10, column=29, role=Field, code=Ordinary}
+uses	30	{name="a", index=143, line=10, column=35, role=Bound, code=Ordinary}
+uses	31	{name="b", index=145, line=10, column=38, role=Bound, code=Ordinary}
+uses	32	{name="a", index=149, line=10, column=45, role=Read, code=Ordinary}
+uses	33	{name="b", index=151, line=10, column=49, role=Read, code=Ordinary}
+uses	34	{name="a", index=155, line=10, column=57, role=Read, code=Ordinary}
+uses	35	{name="b", index=157, line=10, column=61, role=Read, code=Ordinary}
+uses	36	{name="NaN", index=162, line=10, column=70, role=Read, code=Ordinary}
+uses	37	{name="pairs", index=169, line=12, column=7, role=Bound, code=Ordinary}
+uses	38	{name="print_line", index=191, line=13, column=1, role=Read, code=Ordinary}
+uses	39	{name="pairs", index=196, line=13, column=19, role=Read, code=Ordinary}
+uses	40	{name="sort", index=199, line=13, column=26, role=Field, code=Ordinary}
+uses	41	{name="undefined", index=204, line=13, column=37, role=Read, code=Ordinary}
+uses	42	{name="map", index=207, line=13, column=48, role=Field, code=Ordinary}
+uses	43	{name="p", index=210, line=13, column=53, role=Bound, code=Ordinary}
+uses	44	{name="p", index=213, line=13, column=59, role=Read, code=Ordinary}
+uses	45	{name="join", index=219, line=13, column=65, role=Field, code=Ordinary}
+uses	46	{name="print_line", index=226, line=14, column=1, role=Read, code=Ordinary}
+uses	47	{name="pairs", index=231, line=14, column=19, role=Read, code=Ordinary}
+uses	48	{name="sort", index=234, line=14, column=26, role=Field, code=Ordinary}
+uses	49	{name="map", index=242, line=14, column=44, role=Field, code=Ordinary}
+uses	50	{name="p", index=245, line=14, column=49, role=Bound, code=Ordinary}
+uses	51	{name="p", index=248, line=14, column=55, role=Read, code=Ordinary}
+uses	52	{name="join", index=254, line=14, column=61, role=Field, code=Ordinary}
+uses	53	{name="print_line", index=261, line=15, column=1, role=Read, code=Ordinary}
+uses	54	{name="pairs", index=266, line=15, column=19, role=Read, code=Ordinary}
+uses	55	{name="sort", index=269, line=15, column=26, role=Field, code=Ordinary}
+uses	56	{name="map", index=277, line=15, column=43, role=Field, code=Ordinary}
+uses	57	{name="p", index=280, line=15, column=48, role=Bound, code=Ordinary}
+uses	58	{name="p", index=283, line=15, column=54, role=Read, code=Ordinary}
+uses	59	{name="join", index=289, line=15, column=60, role=Field, code=Ordinary}
+uses	60	{name="print_line", index=296, line=17, column=1, role=Read, code=Ordinary}
+uses	61	{name="sort", index=309, line=17, column=28, role=Field, code=Ordinary}
+uses	62	{name="a", index=312, line=17, column=34, role=Bound, code=Ordinary}
+uses	63	{name="b", index=314, line=17, column=37, role=Bound, code=Ordinary}
+uses	64	{name="a", index=317, line=17, column=43, role=Read, code=Ordinary}
+uses	65	{name="b", index=319, line=17, column=47, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	46
@@ -86,64 +78,56 @@ ghost_names	0
 ghost_fields	0
 loops	0
 bodies	11
-bodies	0	{first=32, past=42}
-bodies	1	{first=77, past=93}
-bodies	2	{first=113, past=129}
-bodies	3	{first=149, past=165}
-bodies	4	{first=205, past=206}
-bodies	5	{first=214, past=218}
-bodies	6	{first=240, past=241}
-bodies	7	{first=249, past=253}
-bodies	8	{first=275, past=276}
-bodies	9	{first=284, past=288}
-bodies	10	{first=318, past=321}
+bodies	0	{first=31, past=41}
+bodies	1	{first=76, past=92}
+bodies	2	{first=112, past=128}
+bodies	3	{first=148, past=164}
+bodies	4	{first=204, past=205}
+bodies	5	{first=213, past=217}
+bodies	6	{first=239, past=240}
+bodies	7	{first=248, past=252}
+bodies	8	{first=274, past=275}
+bodies	9	{first=283, past=287}
+bodies	10	{first=317, past=320}
 loop_bodies	0
-sites	29
-sites	0	{index=17, kind=Called("log")}
-sites	1	{index=20, kind=Spread}
-sites	2	{index=24, kind=Called("sort")}
-sites	3	{index=62, kind=Called("log")}
-sites	4	{index=65, kind=Spread}
-sites	5	{index=69, kind=Called("sort")}
-sites	6	{index=98, kind=Called("log")}
-sites	7	{index=101, kind=Spread}
-sites	8	{index=105, kind=Called("sort")}
-sites	9	{index=134, kind=Called("log")}
-sites	10	{index=137, kind=Spread}
-sites	11	{index=141, kind=Called("sort")}
-sites	12	{index=193, kind=Called("log")}
-sites	13	{index=196, kind=Spread}
-sites	14	{index=200, kind=Called("sort")}
-sites	15	{index=208, kind=Called("map")}
-sites	16	{index=220, kind=Called("join")}
-sites	17	{index=228, kind=Called("log")}
-sites	18	{index=231, kind=Spread}
-sites	19	{index=235, kind=Called("sort")}
-sites	20	{index=243, kind=Called("map")}
-sites	21	{index=255, kind=Called("join")}
-sites	22	{index=263, kind=Called("log")}
-sites	23	{index=266, kind=Spread}
-sites	24	{index=270, kind=Called("sort")}
-sites	25	{index=278, kind=Called("map")}
-sites	26	{index=290, kind=Called("join")}
-sites	27	{index=298, kind=Called("log")}
-sites	28	{index=310, kind=Called("sort")}
+sites	21
+sites	0	{index=19, kind=Spread}
+sites	1	{index=23, kind=Called("sort")}
+sites	2	{index=64, kind=Spread}
+sites	3	{index=68, kind=Called("sort")}
+sites	4	{index=100, kind=Spread}
+sites	5	{index=104, kind=Called("sort")}
+sites	6	{index=136, kind=Spread}
+sites	7	{index=140, kind=Called("sort")}
+sites	8	{index=195, kind=Spread}
+sites	9	{index=199, kind=Called("sort")}
+sites	10	{index=207, kind=Called("map")}
+sites	11	{index=219, kind=Called("join")}
+sites	12	{index=230, kind=Spread}
+sites	13	{index=234, kind=Called("sort")}
+sites	14	{index=242, kind=Called("map")}
+sites	15	{index=254, kind=Called("join")}
+sites	16	{index=265, kind=Spread}
+sites	17	{index=269, kind=Called("sort")}
+sites	18	{index=277, kind=Called("map")}
+sites	19	{index=289, kind=Called("join")}
+sites	20	{index=309, kind=Called("sort")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	11
-bodies_typed	0	{first=32, past=42, typed=false}
-bodies_typed	1	{first=77, past=93, typed=false}
-bodies_typed	2	{first=113, past=129, typed=false}
-bodies_typed	3	{first=149, past=165, typed=false}
-bodies_typed	4	{first=205, past=206, typed=false}
-bodies_typed	5	{first=214, past=218, typed=false}
-bodies_typed	6	{first=240, past=241, typed=false}
-bodies_typed	7	{first=249, past=253, typed=false}
-bodies_typed	8	{first=275, past=276, typed=false}
-bodies_typed	9	{first=284, past=288, typed=false}
-bodies_typed	10	{first=318, past=321, typed=false}
+bodies_typed	0	{first=31, past=41, typed=false}
+bodies_typed	1	{first=76, past=92, typed=false}
+bodies_typed	2	{first=112, past=128, typed=false}
+bodies_typed	3	{first=148, past=164, typed=false}
+bodies_typed	4	{first=204, past=205, typed=false}
+bodies_typed	5	{first=213, past=217, typed=false}
+bodies_typed	6	{first=239, past=240, typed=false}
+bodies_typed	7	{first=248, past=252, typed=false}
+bodies_typed	8	{first=274, past=275, typed=false}
+bodies_typed	9	{first=283, past=287, typed=false}
+bodies_typed	10	{first=317, past=320, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

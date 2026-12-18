@@ -3,37 +3,33 @@ file	"map-shrinking.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	11
+uses	9
 uses	0	{name="f", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=13, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=15, line=3, column=9, role=Field, code=Ordinary}
-uses	3	{name="console", index=20, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=22, line=4, column=9, role=Field, code=Ordinary}
-uses	5	{name="f", index=24, line=4, column=13, role=Read, code=Ordinary}
-uses	6	{name="map", index=26, line=4, column=15, role=Field, code=Ordinary}
-uses	7	{name="x", index=29, line=4, column=20, role=Bound, code=Ordinary}
-uses	8	{name="f", index=33, line=4, column=28, role=Read, code=Ordinary}
-uses	9	{name="pop", index=35, line=4, column=30, role=Field, code=Ordinary}
-uses	10	{name="x", index=40, line=4, column=44, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=13, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=18, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="f", index=21, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="map", index=23, line=4, column=17, role=Field, code=Ordinary}
+uses	5	{name="x", index=26, line=4, column=22, role=Bound, code=Ordinary}
+uses	6	{name="f", index=30, line=4, column=30, role=Read, code=Ordinary}
+uses	7	{name="pop", index=32, line=4, column=32, role=Field, code=Ordinary}
+uses	8	{name="x", index=37, line=4, column=46, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	1
-bodies	0	{first=33, past=42}
+bodies	0	{first=30, past=39}
 loop_bodies	0
-sites	4
-sites	0	{index=15, kind=Called("log")}
-sites	1	{index=22, kind=Called("log")}
-sites	2	{index=26, kind=Called("map")}
-sites	3	{index=35, kind=Called("pop")}
+sites	2
+sites	0	{index=23, kind=Called("map")}
+sites	1	{index=32, kind=Called("pop")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
-bodies_typed	0	{first=33, past=42, typed=false}
+bodies_typed	0	{first=30, past=39, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

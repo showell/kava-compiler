@@ -20,4 +20,4 @@ function grown(xs: i32[]): i32[] {
 
 const xs: i64[] = [1, 2];
 const ns: i32[] = [5];
-console.log(joined(xs, [3]).join(","), counted(["a", "b"]), grown(ns).join(","), ns.length);
+print_line(`${joined(xs, [3]).join(",")} ${counted(["a", "b"])} ${grown(ns).join(",")} ${ns.length}`);

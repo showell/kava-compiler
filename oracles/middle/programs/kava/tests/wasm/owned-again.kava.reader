@@ -129,7 +129,7 @@ checked_edits	78	{start=3161, end=3169, text=""}
 checked_edits	79	{start=3174, end=3174, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (owned-again.kava, line 102)\");"}
 checked_edits	80	{start=3185, end=3193, text=""}
 body_wraps	0
-uses	192
+uses	190
 uses	0	{name="weighed", index=14, line=13, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=13, column=18, role=Bound, code=Ordinary}
 uses	2	{name="t", index=26, line=14, column=7, role=Bound, code=Ordinary}
@@ -312,16 +312,14 @@ uses	178	{name="nested", index=751, line=104, column=76, role=Read, code=Ordinar
 uses	179	{name="i", index=753, line=104, column=83, role=Read, code=Ordinary}
 uses	180	{name="churn", index=758, line=104, column=92, role=Read, code=Ordinary}
 uses	181	{name="i", index=760, line=104, column=98, role=Read, code=Ordinary}
-uses	182	{name="console", index=764, line=106, column=1, role=Read, code=Ordinary}
-uses	183	{name="log", index=766, line=106, column=9, role=Field, code=Ordinary}
-uses	184	{name="chained", index=768, line=106, column=13, role=Read, code=Ordinary}
-uses	185	{name="gathered", index=773, line=106, column=26, role=Read, code=Ordinary}
-uses	186	{name="broken", index=778, line=106, column=40, role=Read, code=Ordinary}
-uses	187	{name="skipping", index=783, line=106, column=52, role=Read, code=Ordinary}
-uses	188	{name="nested", index=788, line=106, column=66, role=Read, code=Ordinary}
-uses	189	{name="console", index=794, line=107, column=1, role=Read, code=Ordinary}
-uses	190	{name="log", index=796, line=107, column=9, role=Field, code=Ordinary}
-uses	191	{name="total", index=798, line=107, column=13, role=Read, code=Ordinary}
+uses	182	{name="print_line", index=764, line=106, column=1, role=Read, code=Ordinary}
+uses	183	{name="chained", index=767, line=106, column=15, role=Read, code=Ordinary}
+uses	184	{name="gathered", index=772, line=106, column=30, role=Read, code=Ordinary}
+uses	185	{name="broken", index=777, line=106, column=46, role=Read, code=Ordinary}
+uses	186	{name="skipping", index=782, line=106, column=60, role=Read, code=Ordinary}
+uses	187	{name="nested", index=787, line=106, column=76, role=Read, code=Ordinary}
+uses	188	{name="print_line", index=794, line=107, column=1, role=Read, code=Ordinary}
+uses	189	{name="total", index=797, line=107, column=15, role=Read, code=Ordinary}
 constants	13
 constants	0	103
 constants	1	170
@@ -367,7 +365,7 @@ loop_bodies	5	{line=70, first=486, past=534}
 loop_bodies	6	{line=86, first=610, past=631}
 loop_bodies	7	{line=84, first=582, past=642}
 loop_bodies	8	{line=103, first=724, past=764}
-sites	12
+sites	10
 sites	0	{index=52, kind=GrownBy("t")}
 sites	1	{index=186, kind=Called("push")}
 sites	2	{index=283, kind=Called("push")}
@@ -378,8 +376,6 @@ sites	6	{index=520, kind=Called("push")}
 sites	7	{index=625, kind=Called("push")}
 sites	8	{index=633, kind=Called("push")}
 sites	9	{index=727, kind=GrownBy("total")}
-sites	10	{index=766, kind=Called("log")}
-sites	11	{index=796, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

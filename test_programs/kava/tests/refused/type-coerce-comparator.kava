@@ -2,4 +2,4 @@
 function f(xs: number[]): string {
   return xs.slice(0, xs.length).sort((p, q) => p > q).join(",");
 }
-console.log(f([5, 1, 4]));
+print_line(`${f([5, 1, 4])}`);

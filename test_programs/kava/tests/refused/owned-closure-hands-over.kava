@@ -2,6 +2,6 @@
 function main() {
   own let s = "kava";
   const f = () => { return s; };
-  console.log(f());
+  print_line(`${f()}`);
 }
 main();

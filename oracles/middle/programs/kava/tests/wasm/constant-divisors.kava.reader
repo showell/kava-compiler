@@ -15,10 +15,10 @@ strip_edits	10	{start=1015, end=1020, text=""}
 strip_edits	11	{start=1058, end=1063, text=""}
 strip_edits	12	{start=1180, end=1187, text=""}
 strip_edits	13	{start=1301, end=1311, text=""}
-strip_edits	14	{start=1423, end=1428, text=""}
-strip_edits	15	{start=1536, end=1543, text=""}
-strip_edits	16	{start=1563, end=1568, text=""}
-strip_edits	17	{start=1587, end=1592, text=""}
+strip_edits	14	{start=1422, end=1427, text=""}
+strip_edits	15	{start=1545, end=1552, text=""}
+strip_edits	16	{start=1572, end=1577, text=""}
+strip_edits	17	{start=1596, end=1601, text=""}
 checked_edits	41
 checked_edits	0	{start=519, end=524, text=""}
 checked_edits	1	{start=525, end=533, text=""}
@@ -54,15 +54,15 @@ checked_edits	30	{start=1180, end=1187, text=""}
 checked_edits	31	{start=1289, end=1289, text=" if (!((Array.isArray(near) && near.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type near: i64[] failed (constant-divisors.kava, line 27)\");"}
 checked_edits	32	{start=1301, end=1311, text=""}
 checked_edits	33	{start=1317, end=1317, text=" if (!((Array.isArray(parts) && parts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type parts: string[] failed (constant-divisors.kava, line 28)\");"}
-checked_edits	34	{start=1423, end=1428, text=""}
-checked_edits	35	{start=1448, end=1448, text=" if (!($kava_is_i64(edge))) $kava_fail(\"kava: type edge: i64 failed (constant-divisors.kava, line 31)\");"}
-checked_edits	36	{start=1536, end=1543, text=""}
-checked_edits	37	{start=1553, end=1553, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (constant-divisors.kava, line 33)\");"}
-checked_edits	38	{start=1563, end=1568, text=""}
-checked_edits	39	{start=1573, end=1573, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (constant-divisors.kava, line 34)\");"}
-checked_edits	40	{start=1587, end=1592, text=""}
+checked_edits	34	{start=1422, end=1427, text=""}
+checked_edits	35	{start=1447, end=1447, text=" if (!($kava_is_i64(edge))) $kava_fail(\"kava: type edge: i64 failed (constant-divisors.kava, line 31)\");"}
+checked_edits	36	{start=1545, end=1552, text=""}
+checked_edits	37	{start=1562, end=1562, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (constant-divisors.kava, line 33)\");"}
+checked_edits	38	{start=1572, end=1577, text=""}
+checked_edits	39	{start=1582, end=1582, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (constant-divisors.kava, line 34)\");"}
+checked_edits	40	{start=1596, end=1601, text=""}
 body_wraps	0
-uses	86
+uses	83
 uses	0	{name="rests", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=8, column=16, role=Bound, code=Ordinary}
 uses	2	{name="x", index=11, line=9, column=10, role=Read, code=Ordinary}
@@ -121,48 +121,45 @@ uses	54	{name="rests", index=308, line=29, column=34, role=Read, code=Ordinary}
 uses	55	{name="x", index=310, line=29, column=40, role=Read, code=Ordinary}
 uses	56	{name="quotients", index=315, line=29, column=51, role=Read, code=Ordinary}
 uses	57	{name="x", index=317, line=29, column=61, role=Read, code=Ordinary}
-uses	58	{name="console", index=321, line=30, column=1, role=Read, code=Ordinary}
-uses	59	{name="log", index=323, line=30, column=9, role=Field, code=Ordinary}
-uses	60	{name="parts", index=325, line=30, column=13, role=Read, code=Ordinary}
-uses	61	{name="join", index=327, line=30, column=19, role=Field, code=Ordinary}
-uses	62	{name="edge", index=334, line=31, column=7, role=Bound, code=Ordinary}
-uses	63	{name="console", index=340, line=32, column=1, role=Read, code=Ordinary}
-uses	64	{name="log", index=342, line=32, column=9, role=Field, code=Ordinary}
-uses	65	{name="rests", index=344, line=32, column=13, role=Read, code=Ordinary}
-uses	66	{name="edge", index=346, line=32, column=19, role=Read, code=Ordinary}
-uses	67	{name="rests", index=349, line=32, column=26, role=Read, code=Ordinary}
-uses	68	{name="edge", index=352, line=32, column=33, role=Read, code=Ordinary}
-uses	69	{name="quotients", index=355, line=32, column=40, role=Read, code=Ordinary}
-uses	70	{name="edge", index=357, line=32, column=50, role=Read, code=Ordinary}
-uses	71	{name="quotients", index=360, line=32, column=57, role=Read, code=Ordinary}
-uses	72	{name="edge", index=363, line=32, column=68, role=Read, code=Ordinary}
-uses	73	{name="places", index=368, line=33, column=7, role=Bound, code=Ordinary}
-uses	74	{name="total", index=381, line=34, column=5, role=Bound, code=Ordinary}
-uses	75	{name="bits", index=390, line=35, column=10, role=Bound, code=Ordinary}
-uses	76	{name="bits", index=397, line=35, column=27, role=Read, code=Ordinary}
-uses	77	{name="bits", index=401, line=35, column=38, role=Updated, code=Ordinary}
-uses	78	{name="total", index=404, line=35, column=46, role=Assigned, code=Ordinary}
-uses	79	{name="total", index=407, line=35, column=55, role=Read, code=Ordinary}
-uses	80	{name="machine", index=414, line=35, column=78, role=Read, code=Ordinary}
-uses	81	{name="bits", index=416, line=35, column=86, role=Read, code=Ordinary}
-uses	82	{name="places", index=418, line=35, column=92, role=Read, code=Ordinary}
-uses	83	{name="console", index=421, line=36, column=1, role=Read, code=Ordinary}
-uses	84	{name="log", index=423, line=36, column=9, role=Field, code=Ordinary}
-uses	85	{name="total", index=425, line=36, column=13, role=Read, code=Ordinary}
+uses	58	{name="print_line", index=321, line=30, column=1, role=Read, code=Ordinary}
+uses	59	{name="parts", index=323, line=30, column=12, role=Read, code=Ordinary}
+uses	60	{name="join", index=325, line=30, column=18, role=Field, code=Ordinary}
+uses	61	{name="edge", index=332, line=31, column=7, role=Bound, code=Ordinary}
+uses	62	{name="print_line", index=338, line=32, column=1, role=Read, code=Ordinary}
+uses	63	{name="rests", index=341, line=32, column=15, role=Read, code=Ordinary}
+uses	64	{name="edge", index=343, line=32, column=21, role=Read, code=Ordinary}
+uses	65	{name="rests", index=346, line=32, column=30, role=Read, code=Ordinary}
+uses	66	{name="edge", index=349, line=32, column=37, role=Read, code=Ordinary}
+uses	67	{name="quotients", index=352, line=32, column=46, role=Read, code=Ordinary}
+uses	68	{name="edge", index=354, line=32, column=56, role=Read, code=Ordinary}
+uses	69	{name="quotients", index=357, line=32, column=65, role=Read, code=Ordinary}
+uses	70	{name="edge", index=360, line=32, column=76, role=Read, code=Ordinary}
+uses	71	{name="places", index=366, line=33, column=7, role=Bound, code=Ordinary}
+uses	72	{name="total", index=379, line=34, column=5, role=Bound, code=Ordinary}
+uses	73	{name="bits", index=388, line=35, column=10, role=Bound, code=Ordinary}
+uses	74	{name="bits", index=395, line=35, column=27, role=Read, code=Ordinary}
+uses	75	{name="bits", index=399, line=35, column=38, role=Updated, code=Ordinary}
+uses	76	{name="total", index=402, line=35, column=46, role=Assigned, code=Ordinary}
+uses	77	{name="total", index=405, line=35, column=55, role=Read, code=Ordinary}
+uses	78	{name="machine", index=412, line=35, column=78, role=Read, code=Ordinary}
+uses	79	{name="bits", index=414, line=35, column=86, role=Read, code=Ordinary}
+uses	80	{name="places", index=416, line=35, column=92, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=419, line=36, column=1, role=Read, code=Ordinary}
+uses	82	{name="total", index=422, line=36, column=15, role=Read, code=Ordinary}
 constants	7
 constants	0	186
 constants	1	197
 constants	2	222
 constants	3	288
 constants	4	300
-constants	5	334
-constants	6	368
+constants	5	332
+constants	6	366
 ghost_names	0
 ghost_fields	0
 loops	3
 loops	0	{first=194, past=217}
 loops	1	{first=297, past=321}
-loops	2	{first=387, past=421}
+loops	2	{first=385, past=419}
 bodies	4
 bodies	0	{first=10, past=39}
 bodies	1	{first=50, past=94}
@@ -171,13 +168,10 @@ bodies	3	{first=173, past=220}
 loop_bodies	3
 loop_bodies	0	{line=24, first=201, past=217}
 loop_bodies	1	{line=29, first=304, past=321}
-loop_bodies	2	{line=35, first=404, past=421}
-sites	5
+loop_bodies	2	{line=35, first=402, past=419}
+sites	2
 sites	0	{index=306, kind=Called("push")}
-sites	1	{index=323, kind=Called("log")}
-sites	2	{index=327, kind=Called("join")}
-sites	3	{index=342, kind=Called("log")}
-sites	4	{index=423, kind=Called("log")}
+sites	1	{index=325, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -207,10 +201,10 @@ typed_names	0	{index=174, shape=i64, text="i64"}
 typed_names	1	{index=186, shape=i64, text="i64"}
 typed_names	2	{index=222, shape=Items(i64), text="i64[]"}
 typed_names	3	{index=288, shape=Items(string), text="string[]"}
-typed_names	4	{index=334, shape=i64, text="i64"}
-typed_names	5	{index=368, shape=Items(i64), text="i64[]"}
-typed_names	6	{index=381, shape=i64, text="i64"}
-typed_names	7	{index=390, shape=i64, text="i64"}
+typed_names	4	{index=332, shape=i64, text="i64"}
+typed_names	5	{index=366, shape=Items(i64), text="i64[]"}
+typed_names	6	{index=379, shape=i64, text="i64"}
+typed_names	7	{index=388, shape=i64, text="i64"}
 signatures	4
 signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
 signatures	1	{site=40, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}

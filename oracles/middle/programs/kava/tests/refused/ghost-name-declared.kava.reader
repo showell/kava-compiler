@@ -7,7 +7,7 @@ checked_edits	2
 checked_edits	0	{start=95, end=101, text=""}
 checked_edits	1	{start=138, end=144, text=""}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="seen", index=2, line=2, column=11, role=Bound, code=Ghostly}
 uses	1	{name="count", index=7, line=3, column=10, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=9, line=3, column=16, role=Bound, code=Ordinary}
@@ -16,10 +16,9 @@ uses	4	{name="xs", index=15, line=4, column=17, role=Read, code=Ghostly}
 uses	5	{name="length", index=17, line=4, column=20, role=Field, code=Ghostly}
 uses	6	{name="seen", index=22, line=5, column=14, role=Bound, code=Ordinary}
 uses	7	{name="xs", index=24, line=5, column=22, role=Read, code=Ordinary}
-uses	8	{name="console", index=26, line=5, column=26, role=Read, code=Ordinary}
-uses	9	{name="log", index=28, line=5, column=34, role=Field, code=Ordinary}
-uses	10	{name="seen", index=30, line=5, column=38, role=Read, code=Ordinary}
-uses	11	{name="count", index=34, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=26, line=5, column=26, role=Read, code=Ordinary}
+uses	9	{name="seen", index=29, line=5, column=40, role=Read, code=Ordinary}
+uses	10	{name="count", index=34, line=7, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	1
@@ -31,8 +30,7 @@ bodies	1
 bodies	0	{first=12, past=33}
 loop_bodies	1
 loop_bodies	0	{line=5, first=26, past=33}
-sites	1
-sites	0	{index=28, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

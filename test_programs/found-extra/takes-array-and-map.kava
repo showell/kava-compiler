@@ -3,4 +3,4 @@ own const xs = [[1], [2], [3]];
 const a = xs.take(2);
 own const m = new Map([["k", [4]]]);
 const b = m.take("k");
-console.log(a.length, b.length, xs.length);
+print_line(`${a.length} ${b.length} ${xs.length}`);

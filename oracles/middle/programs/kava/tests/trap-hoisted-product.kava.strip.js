@@ -13,6 +13,6 @@ function kept(cells, x, y, n) {
   return count;
 }
 const cells = [true, false, true, true, false, true, true];
-console.log(kept(cells, 1000000000, 10000000, 0));
-console.log(kept(cells, 2, 1, 2));
-console.log(kept(cells, 1000000000, 10000000, 2));
+console.log(`${kept(cells, 1000000000, 10000000, 0)}`);
+console.log(`${kept(cells, 2, 1, 2)}`);
+console.log(`${kept(cells, 1000000000, 10000000, 2)}`);

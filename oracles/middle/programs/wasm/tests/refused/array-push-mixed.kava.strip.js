@@ -3,4 +3,4 @@
 // no static kind of its items says.
 const a = [1, 2];
 a.push("three");
-console.log(a.length);
+console.log(`${a.length}`);

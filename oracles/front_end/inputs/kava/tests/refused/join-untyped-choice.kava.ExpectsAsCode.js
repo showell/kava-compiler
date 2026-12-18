@@ -4,4 +4,4 @@
 const rs               = [{ a: 1 }];
 const n      = rs.length;
 const qs = n > 0 ? rs : [5];
-console.log(qs.length);
+print_line(`${qs.length}`);

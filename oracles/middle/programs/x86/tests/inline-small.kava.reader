@@ -3,7 +3,7 @@ file	"inline-small.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	139
+uses	137
 uses	0	{name="heavy", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=9, column=16, role=Bound, code=Ordinary}
 uses	2	{name="y", index=7, line=10, column=7, role=Bound, code=Ordinary}
@@ -131,18 +131,16 @@ uses	123	{name="n", index=356, line=60, column=15, role=Read, code=Ordinary}
 uses	124	{name="i", index=358, line=60, column=19, role=Read, code=Ordinary}
 uses	125	{name="n", index=363, line=62, column=10, role=Read, code=Ordinary}
 uses	126	{name="main", index=367, line=65, column=10, role=Bound, code=Ordinary}
-uses	127	{name="console", index=371, line=66, column=3, role=Read, code=Ordinary}
-uses	128	{name="log", index=373, line=66, column=11, role=Field, code=Ordinary}
-uses	129	{name="fold", index=375, line=66, column=15, role=Read, code=Ordinary}
-uses	130	{name="fold", index=380, line=66, column=25, role=Read, code=Ordinary}
-uses	131	{name="spin", index=385, line=66, column=34, role=Read, code=Ordinary}
-uses	132	{name="spin", index=390, line=66, column=43, role=Read, code=Ordinary}
-uses	133	{name="console", index=396, line=67, column=3, role=Read, code=Ordinary}
-uses	134	{name="log", index=398, line=67, column=11, role=Field, code=Ordinary}
-uses	135	{name="heavy", index=400, line=67, column=15, role=Read, code=Ordinary}
-uses	136	{name="nudge", index=405, line=67, column=27, role=Read, code=Ordinary}
-uses	137	{name="nudge", index=410, line=67, column=37, role=Read, code=Ordinary}
-uses	138	{name="main", index=417, line=70, column=1, role=Read, code=Ordinary}
+uses	127	{name="print_line", index=371, line=66, column=3, role=Read, code=Ordinary}
+uses	128	{name="fold", index=374, line=66, column=17, role=Read, code=Ordinary}
+uses	129	{name="fold", index=379, line=66, column=29, role=Read, code=Ordinary}
+uses	130	{name="spin", index=384, line=66, column=40, role=Read, code=Ordinary}
+uses	131	{name="spin", index=389, line=66, column=51, role=Read, code=Ordinary}
+uses	132	{name="print_line", index=396, line=67, column=3, role=Read, code=Ordinary}
+uses	133	{name="heavy", index=399, line=67, column=17, role=Read, code=Ordinary}
+uses	134	{name="nudge", index=404, line=67, column=31, role=Read, code=Ordinary}
+uses	135	{name="nudge", index=409, line=67, column=43, role=Read, code=Ordinary}
+uses	136	{name="main", index=417, line=70, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -158,11 +156,9 @@ bodies	4	{first=371, past=416}
 loop_bodies	2
 loop_bodies	0	{line=27, first=140, past=158}
 loop_bodies	1	{line=36, first=190, past=362}
-sites	4
+sites	2
 sites	0	{index=136, kind=GrownBy("i")}
 sites	1	{index=186, kind=GrownBy("i")}
-sites	2	{index=373, kind=Called("log")}
-sites	3	{index=398, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

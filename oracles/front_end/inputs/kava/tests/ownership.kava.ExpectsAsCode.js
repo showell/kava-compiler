@@ -4,9 +4,9 @@
 // through a `lent` parameter is refused statically: refused/lent-changed.kava).
 function attempt(what, run) {
   try {
-    console.log(what, "gave", run());
+    print_line(`${what} gave ${run()}`);
   } catch (e) {
-    console.log(what, "threw:", e.message);
+    print_line(`${what} threw: ${e.message}`);
   }
 }
 
@@ -56,4 +56,4 @@ attempt("lent argument written", () => grow(     new Map([["a", 1]])));
 const ada = { name: "ada" };
 attempt("lent nested write", () => rename(     ada));
 attempt("lent map read", () => count(new Map([["a", 1]])));
-console.log(handed, items);
+print_line(`${handed} ${items}`);

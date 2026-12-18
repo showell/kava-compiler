@@ -221,38 +221,41 @@ a	74	capture	CapturesNothing
 a	74	at	15	12
 n	1	statements	Expression
 n	89	1	Call
-n	90	1	Member
-n	91	1	Name
-a	92	1	console
-a	92	2	Global	0
-a	92	3	16	1
-a	91	2	log
-a	91	3	16	8
+n	90	1	Name
+a	91	1	print_line
+a	91	2	Global	19
+a	91	3	16	1
 n	90	2	Single
-n	93	1	Name
+n	92	1	Template
+a	93	1	
+a	93	1	 
+a	93	1	 
+a	93	1	
+n	93	2	Name
 a	94	1	sums
 a	94	2	Local	0	3
-a	94	3	16	13
-n	90	2	Single
-n	95	1	Member
-n	96	1	Name
-a	97	1	xs
-a	97	2	Local	0	1
-a	97	3	16	19
-a	96	2	length
-a	96	3	16	21
-n	90	2	Single
-n	98	1	Member
-n	99	1	Name
-a	100	1	rows
-a	100	2	Local	0	2
-a	100	3	16	30
-a	99	2	length
-a	99	3	16	34
-a	90	3	16	12
+a	94	3	16	15
+n	93	2	Member
+n	95	1	Name
+a	96	1	xs
+a	96	2	Local	0	1
+a	96	3	16	23
+a	95	2	length
+a	95	3	16	25
+n	93	2	Member
+n	97	1	Name
+a	98	1	rows
+a	98	2	Local	0	2
+a	98	3	16	36
+a	97	2	length
+a	97	3	16	40
+a	93	3	16	13
+a	93	3	16	21
+a	93	3	16	34
+a	90	3	16	11
 n	1	scoping	Scoped
-a	101	1	total
-a	101	1	xs
-a	101	1	rows
-a	101	1	sums
+a	99	1	total
+a	99	1	xs
+a	99	1	rows
+a	99	1	sums
 a	1	capture	Captures

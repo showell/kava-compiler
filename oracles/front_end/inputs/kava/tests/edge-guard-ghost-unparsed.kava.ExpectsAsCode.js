@@ -8,4 +8,7 @@ function u(x) {
                                 
   return 1;
 }
-console.log(u(4));
+print_untyped(u(4));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

@@ -25,7 +25,7 @@ const flags = [true, false, true]; if (!((Array.isArray(flags) && flags.every(($
 flags.push(!$kava_item(flags, (1), "`[]`", "array-booleans.kava, line 25, column 18"));
 $kava_slot(flags, (0), "`[]`", "array-booleans.kava, line 26, column 6").item = $kava_item(flags, (0), "`[]`", "array-booleans.kava, line 26, column 17") === true && $kava_item(flags, (1), "`[]`", "array-booleans.kava, line 26, column 38") === true;
 for (const f of flags) console.log(f);
-console.log($kava_item(flags, (3), "`[]`", "array-booleans.kava, line 28, column 18") === true, flags.length);
+console.log($kava_item(flags, (3), "`[]`", "array-booleans.kava, line 28, column 20") === true, flags.length);
 function $kava_fail(message) {
   throw new Error(message);
 }

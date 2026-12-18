@@ -56,4 +56,4 @@ function render(stream          ,       px         , w     , h     )      {
     let warm          = buffer(0, 0);
 const warmed      = render(input(0),       warm, 0, 0);
 const lines           = hand_cases();
-for (const l of lines) console.log(l);
+for (const l of lines) print_line(`${l}`);

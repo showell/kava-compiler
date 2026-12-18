@@ -17,6 +17,6 @@ function main(): void {
     for (const r of rs) t = t + r.n + toNumber(r.parts.length + r.tags.length);
     if (i % 1000 === 0) kept.push(t);
   }
-  console.log(t, kept.length);
+  print_line(`${t} ${kept.length}`);
 }
 main();

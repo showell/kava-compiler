@@ -2,4 +2,4 @@
 own let s = "ab";
 s += "c";
 const t = own s;
-console.log(t);
+print_line(`${t}`);

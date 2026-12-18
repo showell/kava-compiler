@@ -50,12 +50,12 @@ expression	18	20	26	Binary	boolean
 expression	19	20	32	Step	i64
 expression	20	21	14	Index	boolean
 expression	21	21	19	Step	i64
-expression	22	25	18	Call	i64
-expression	23	25	19	ArrayLit	Items(boolean)
-expression	24	26	17	Call	i64
-expression	25	26	18	ArrayLit	Items(boolean)
-expression	26	27	17	Call	i64
-expression	27	27	18	ArrayLit	Items(boolean)
+expression	22	25	20	Call	i64
+expression	23	25	21	ArrayLit	Items(boolean)
+expression	24	26	19	Call	i64
+expression	25	26	20	ArrayLit	Items(boolean)
+expression	26	27	19	Call	i64
+expression	27	27	20	ArrayLit	Items(boolean)
 signatures	3
 signature	0	4	1	"edges"	Proved(i64)	[("cells", Proved(Items(boolean))), ("n", Proved(i64))]
 signature	1	15	1	"last"	Proved(i64)	[("cells", Proved(Items(boolean)))]

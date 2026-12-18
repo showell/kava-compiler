@@ -3,7 +3,7 @@ file	"loops-many-heads.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	190
+uses	188
 uses	0	{name="day", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=14, role=Bound, code=Ordinary}
 uses	2	{name="out", index=7, line=5, column=7, role=Bound, code=Ordinary}
@@ -188,12 +188,10 @@ uses	180	{name="v", index=741, line=25, column=59, role=Assigned, code=Ordinary}
 uses	181	{name="out", index=747, line=25, column=72, role=Updated, code=Ordinary}
 uses	182	{name="v", index=749, line=25, column=79, role=Read, code=Ordinary}
 uses	183	{name="out", index=752, line=26, column=10, role=Read, code=Ordinary}
-uses	184	{name="console", index=755, line=29, column=1, role=Read, code=Ordinary}
-uses	185	{name="log", index=757, line=29, column=9, role=Field, code=Ordinary}
-uses	186	{name="day", index=759, line=29, column=13, role=Read, code=Ordinary}
-uses	187	{name="console", index=765, line=30, column=1, role=Read, code=Ordinary}
-uses	188	{name="log", index=767, line=30, column=9, role=Field, code=Ordinary}
-uses	189	{name="day", index=769, line=30, column=13, role=Read, code=Ordinary}
+uses	184	{name="print_line", index=755, line=29, column=1, role=Read, code=Ordinary}
+uses	185	{name="day", index=758, line=29, column=15, role=Read, code=Ordinary}
+uses	186	{name="print_line", index=765, line=30, column=1, role=Read, code=Ordinary}
+uses	187	{name="day", index=768, line=30, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -241,7 +239,7 @@ loop_bodies	16	{line=22, first=622, past=636}
 loop_bodies	17	{line=23, first=659, past=673}
 loop_bodies	18	{line=24, first=696, past=710}
 loop_bodies	19	{line=25, first=733, past=747}
-sites	22
+sites	20
 sites	0	{index=44, kind=Grown("out")}
 sites	1	{index=81, kind=Grown("out")}
 sites	2	{index=118, kind=Grown("out")}
@@ -262,8 +260,6 @@ sites	16	{index=636, kind=Grown("out")}
 sites	17	{index=673, kind=Grown("out")}
 sites	18	{index=710, kind=Grown("out")}
 sites	19	{index=747, kind=Grown("out")}
-sites	20	{index=757, kind=Called("log")}
-sites	21	{index=767, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -9,4 +9,4 @@ people.sort((a, b) => {
   a.age = 0;
   return a.age - b.age;
 });
-console.log(people.length);
+print_line(`${people.length}`);

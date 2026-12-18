@@ -3,4 +3,4 @@
 const SIZE      = 2;
 let text         = "";
 for (let i      = 0; i < SIZE; i++) text += "a. b ";
-console.log(text.slice(0, text.indexOf(".") + 1));
+print_line(text.slice(0, text.indexOf(".") + 1));

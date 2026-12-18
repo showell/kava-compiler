@@ -9,7 +9,7 @@ function greet(name) {
 
 const people = [{ name: "ada", age: 40 }]; if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["name", "age"]) && typeof $kava_item_1.name === "string" && $kava_is_i32($kava_item_1.age)))))) $kava_fail("kava: type people: Person[] failed (record-index.kava, line 10)");
 const stats = { oldestAt: 0 }; if (!(($kava_is_record(stats, ["oldestAt"]) && $kava_is_i32(stats.oldestAt)))) $kava_fail("kava: type stats: Stats failed (record-index.kava, line 11)");
-console.log(greet($kava_item(people, (stats.oldestAt), "`[]`", "record-index.kava, line 12, column 25").name));
+console.log(greet($kava_item(people, (stats.oldestAt), "`[]`", "record-index.kava, line 12, column 24").name));
 function $kava_fail(message) {
   throw new Error(message);
 }

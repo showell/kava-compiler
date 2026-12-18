@@ -35,20 +35,20 @@ function at(ps: { x: number, y: number }[], k: i64): { x: number, y: number } {
 
 const ps: { x: number, y: number }[] = [];
 for (let i: i32 = 0; i < 11; i++) ps.push(point(toNumber(i), toNumber(i * i)));
-console.log(ps.length, at(ps, 0).x, at(ps, 10).y, total(ps));
+print_line(`${ps.length} ${at(ps, 0).x} ${at(ps, 10).y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);
-console.log(ps.length, at(ps, 3).x, at(ps, 3).y, at(ps, 11).x, total(ps));
+print_line(`${ps.length} ${at(ps, 3).x} ${at(ps, 3).y} ${at(ps, 11).x} ${total(ps)}`);
 const qs: { x: number, y: number }[] = shifted(ps, 0.5);
-console.log(qs.length, at(qs, 11).x, at(qs, 11).y, total(qs));
+print_line(`${qs.length} ${at(qs, 11).x} ${at(qs, 11).y} ${total(qs)}`);
 const pair: { x: number, y: number }[] = [point(1, 2), point(3, 4)];
 at(pair, 0).x = 9;
-console.log(at(pair, 0).x, at(pair, 1).y, at(pair, 0) === at(pair, 1), at(pair, 0) === at(pair, 0));
+print_line(`${at(pair, 0).x} ${at(pair, 1).y} ${at(pair, 0) === at(pair, 1)} ${at(pair, 0) === at(pair, 0)}`);
 const scene: { name: string, points: { x: number, y: number }[], count: i32 } = { name: "s", points: pair, count: 2 };
 scene.points.push(point(5, 6));
-console.log(scene.points.length, at(scene.points, 2).y, pair.length);
+print_line(`${scene.points.length} ${at(scene.points, 2).y} ${pair.length}`);
 let last: number = 0;
 for (const p of scene.points) {
   last = p.x;
 }
-console.log(last);
+print_line(`${last}`);

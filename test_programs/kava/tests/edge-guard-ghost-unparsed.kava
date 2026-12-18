@@ -8,4 +8,7 @@ function u(x) {
   ghost { if (8 == 8) half(4); }
   return 1;
 }
-console.log(u(4));
+print_untyped(u(4));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

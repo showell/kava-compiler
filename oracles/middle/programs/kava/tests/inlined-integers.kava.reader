@@ -107,7 +107,7 @@ checked_edits	66	{start=1723, end=1723, text=" if (!(typeof result === \"number\
 checked_edits	67	{start=1739, end=1746, text=""}
 checked_edits	68	{start=1775, end=1775, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (inlined-integers.kava, line 64)\");"}
 body_wraps	0
-uses	120
+uses	116
 uses	0	{name="step", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=9, column=15, role=Bound, code=Ordinary}
 uses	2	{name="op", index=7, line=9, column=25, role=Bound, code=Ordinary}
@@ -203,31 +203,27 @@ uses	91	{name="i", index=382, line=60, column=60, role=Read, code=Ordinary}
 uses	92	{name="total", index=386, line=60, column=66, role=Read, code=Ordinary}
 uses	93	{name="total", index=389, line=61, column=10, role=Read, code=Ordinary}
 uses	94	{name="places", index=393, line=64, column=7, role=Bound, code=Ordinary}
-uses	95	{name="console", index=413, line=65, column=1, role=Read, code=Ordinary}
-uses	96	{name="log", index=415, line=65, column=9, role=Field, code=Ordinary}
-uses	97	{name="walked", index=417, line=65, column=13, role=Read, code=Ordinary}
-uses	98	{name="places", index=419, line=65, column=20, role=Read, code=Ordinary}
-uses	99	{name="walked", index=426, line=65, column=38, role=Read, code=Ordinary}
-uses	100	{name="places", index=428, line=65, column=45, role=Read, code=Ordinary}
-uses	101	{name="walked", index=435, line=65, column=63, role=Read, code=Ordinary}
-uses	102	{name="places", index=437, line=65, column=70, role=Read, code=Ordinary}
-uses	103	{name="walked", index=444, line=65, column=88, role=Read, code=Ordinary}
-uses	104	{name="console", index=456, line=66, column=1, role=Read, code=Ordinary}
-uses	105	{name="log", index=458, line=66, column=9, role=Field, code=Ordinary}
-uses	106	{name="narrowed", index=460, line=66, column=13, role=Read, code=Ordinary}
-uses	107	{name="narrowed", index=465, line=66, column=26, role=Read, code=Ordinary}
-uses	108	{name="narrowed", index=470, line=66, column=39, role=Read, code=Ordinary}
-uses	109	{name="console", index=476, line=67, column=1, role=Read, code=Ordinary}
-uses	110	{name="log", index=478, line=67, column=9, role=Field, code=Ordinary}
-uses	111	{name="edges", index=480, line=67, column=13, role=Read, code=Ordinary}
-uses	112	{name="edges", index=487, line=67, column=41, role=Read, code=Ordinary}
-uses	113	{name="edges", index=494, line=67, column=69, role=Read, code=Ordinary}
-uses	114	{name="console", index=503, line=68, column=1, role=Read, code=Ordinary}
-uses	115	{name="log", index=505, line=68, column=9, role=Field, code=Ordinary}
-uses	116	{name="halves", index=507, line=68, column=13, role=Read, code=Ordinary}
-uses	117	{name="halves", index=512, line=68, column=24, role=Read, code=Ordinary}
-uses	118	{name="wholes", index=517, line=68, column=35, role=Read, code=Ordinary}
-uses	119	{name="wholes", index=522, line=68, column=46, role=Read, code=Ordinary}
+uses	95	{name="print_line", index=413, line=65, column=1, role=Read, code=Ordinary}
+uses	96	{name="walked", index=416, line=65, column=15, role=Read, code=Ordinary}
+uses	97	{name="places", index=418, line=65, column=22, role=Read, code=Ordinary}
+uses	98	{name="walked", index=425, line=65, column=42, role=Read, code=Ordinary}
+uses	99	{name="places", index=427, line=65, column=49, role=Read, code=Ordinary}
+uses	100	{name="walked", index=434, line=65, column=69, role=Read, code=Ordinary}
+uses	101	{name="places", index=436, line=65, column=76, role=Read, code=Ordinary}
+uses	102	{name="walked", index=443, line=65, column=96, role=Read, code=Ordinary}
+uses	103	{name="print_line", index=456, line=66, column=1, role=Read, code=Ordinary}
+uses	104	{name="narrowed", index=459, line=66, column=15, role=Read, code=Ordinary}
+uses	105	{name="narrowed", index=464, line=66, column=30, role=Read, code=Ordinary}
+uses	106	{name="narrowed", index=469, line=66, column=45, role=Read, code=Ordinary}
+uses	107	{name="print_line", index=476, line=67, column=1, role=Read, code=Ordinary}
+uses	108	{name="edges", index=479, line=67, column=15, role=Read, code=Ordinary}
+uses	109	{name="edges", index=486, line=67, column=45, role=Read, code=Ordinary}
+uses	110	{name="edges", index=493, line=67, column=75, role=Read, code=Ordinary}
+uses	111	{name="print_line", index=503, line=68, column=1, role=Read, code=Ordinary}
+uses	112	{name="halves", index=506, line=68, column=15, role=Read, code=Ordinary}
+uses	113	{name="halves", index=511, line=68, column=28, role=Read, code=Ordinary}
+uses	114	{name="wholes", index=516, line=68, column=41, role=Read, code=Ordinary}
+uses	115	{name="wholes", index=521, line=68, column=54, role=Read, code=Ordinary}
 constants	2
 constants	0	92
 constants	1	393
@@ -256,11 +252,7 @@ loop_bodies	1	{line=29, first=171, past=187}
 loop_bodies	2	{line=39, first=244, past=261}
 loop_bodies	3	{line=50, first=314, past=323}
 loop_bodies	4	{line=60, first=376, past=388}
-sites	4
-sites	0	{index=415, kind=Called("log")}
-sites	1	{index=458, kind=Called("log")}
-sites	2	{index=478, kind=Called("log")}
-sites	3	{index=505, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

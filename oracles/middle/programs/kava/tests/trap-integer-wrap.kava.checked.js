@@ -5,8 +5,8 @@ function kept(x) {
 }
 const big = kept(4294967296); if (!($kava_is_i64(big))) $kava_fail("kava: type big: i64 failed (trap-integer-wrap.kava, line 6)");
 const small = kept(67108864); if (!($kava_is_i64(small))) $kava_fail("kava: type small: i64 failed (trap-integer-wrap.kava, line 7)");
-console.log($kava_i64(small * small, "`*`", "trap-integer-wrap.kava, line 8, column 19"));
-console.log($kava_i64(big * big, "`*`", "trap-integer-wrap.kava, line 9, column 17"));
+console.log($kava_i64(small * small, "`*`", "trap-integer-wrap.kava, line 8, column 21"));
+console.log($kava_i64(big * big, "`*`", "trap-integer-wrap.kava, line 9, column 19"));
 function $kava_fail(message) {
   throw new Error(message);
 }

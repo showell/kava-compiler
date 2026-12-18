@@ -23,16 +23,16 @@ function pick(c         , a       , b       )        {
 }
 function main()       {
   const xs        = mk();
-  console.log(xs[1], xs.length);
+  print_line(`${xs[1]} ${xs.length}`);
   const ys        = id(xs);
   ys.push(6);
-  console.log(ys[2], xs.length);
+  print_line(`${ys[2]} ${xs.length}`);
   const zs        = made();
-  console.log(zs[2], zs.length);
+  print_line(`${zs[2]} ${zs.length}`);
   const b        = build(40);
-  console.log(b.length, b[0], b[39]);
+  print_line(`${b.length} ${b[0]} ${b[39]}`);
   const h        = pick(b.length > 100, b, id([7, 8, 9]));
   h.push(10);
-  console.log(h[3], h.length);
+  print_line(`${h[3]} ${h.length}`);
 }
 main();

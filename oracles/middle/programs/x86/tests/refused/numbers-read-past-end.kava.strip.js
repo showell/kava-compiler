@@ -3,7 +3,7 @@
 // numbers, so a read past its end, `undefined` in node, stops.
 function main() {
   const xs = [1, 2];
-  console.log(xs[0] + xs[1]);
-  console.log(xs[2]);
+  console.log(`${xs[0] + xs[1]}`);
+  console.log(`${xs[2]}`);
 }
 main();

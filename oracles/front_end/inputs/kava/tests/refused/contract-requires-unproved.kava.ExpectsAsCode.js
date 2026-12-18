@@ -5,4 +5,4 @@ function half(n     )                      {
 function twice(n     )      {
   return half(n) + half(n);
 }
-console.log(twice(4));
+print_line(`${twice(4)}`);

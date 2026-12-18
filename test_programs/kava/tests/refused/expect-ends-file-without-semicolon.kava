@@ -1,4 +1,4 @@
 // refused: an `expect` ends with `;`, not the end of the program (line 5, column 1)
 let n = 1;
-console.log(n);
+print_line(`${n}`);
 expect n === 1

@@ -2,4 +2,4 @@
 function f(): number {
   return;
 }
-console.log(f());
+print_line(`${f()}`);

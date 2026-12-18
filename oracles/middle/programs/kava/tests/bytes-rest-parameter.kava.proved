@@ -2,19 +2,20 @@ kava-proved 1
 judged	true
 traps	2
 trap	0	12	12	Indexed	-
-trap	1	16	20	Indexed	-
+trap	1	16	22	Indexed	-
 declared-fields	0
 bindings	2
 binding	0	8	19	Items(boolean)
 binding	1	15	9	Items(boolean)
-expressions	7
+expressions	8
 expression	0	9	10	Call	i64
 expression	1	10	10	Call	i64
-expression	2	12	12	Index	boolean
-expression	3	15	28	ArrayLit	Items(boolean)
-expression	4	16	20	Index	boolean
-expression	5	16	30	Member	i64
-expression	6	16	44	Call	boolean
+expression	2	11	21	Call	string
+expression	3	12	12	Index	boolean
+expression	4	15	28	ArrayLit	Items(boolean)
+expression	5	16	22	Index	boolean
+expression	6	16	34	Member	i64
+expression	7	16	50	Call	boolean
 signatures	2
 signature	0	8	1	"first"	Proved(boolean)	[("xs", Proved(Items(boolean)))]
 signature	1	14	1	"main"	Unknown	[]

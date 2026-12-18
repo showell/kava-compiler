@@ -17,7 +17,7 @@ checked_edits	6	{start=436, end=442, text="{ const result ="}
 checked_edits	7	{start=445, end=445, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callback-row.kava, line 2)\"); return result; }"}
 checked_edits	8	{start=448, end=457, text="function $kava_size_main"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="grid", index=14, line=2, column=51, role=Read, code=Clausal}
@@ -34,9 +34,8 @@ uses	12	{name="n", index=55, line=9, column=11, role=Bound, code=Ordinary}
 uses	13	{name="Array", index=60, line=10, column=11, role=Read, code=Ordinary}
 uses	14	{name="from", index=62, line=10, column=17, role=Field, code=Ordinary}
 uses	15	{name="n", index=67, line=10, column=32, role=Read, code=Ordinary}
-uses	16	{name="console", index=78, line=12, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=80, line=12, column=9, role=Field, code=Ordinary}
-uses	18	{name="main", index=82, line=12, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=78, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="main", index=81, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	38
 ghost_names	0
@@ -50,10 +49,9 @@ bodies	2	{first=73, past=74}
 bodies	3	{first=58, past=77}
 loop_bodies	1
 loop_bodies	0	{line=5, first=42, past=45}
-sites	3
+sites	2
 sites	0	{index=28, kind=Called("forEach")}
 sites	1	{index=62, kind=Called("from")}
-sites	2	{index=80, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=11, line=2, column=36}, body=Framed({open=353, close=446}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0

@@ -18,7 +18,7 @@ let h = 7; if (!($kava_is_i32(h))) $kava_fail("kava: type h: i32 failed (wraps.k
 for (let i = 0; i < 20; (i = $kava_i32(i + 1, "`++`", "wraps.kava, line 18, column 31"), i - 1)) h = mix(h, i);
 console.log(h, $kava_wrap_i32(4294967296 + 5), $kava_wrap_i32(2147483648), $kava_wrap_i32(-1.5));
 const minusSeven = -7; if (!($kava_is_i32(minusSeven))) $kava_fail("kava: type minusSeven: i32 failed (wraps.kava, line 20)");
-console.log(cell(-7, 2), cell(7, 2), $kava_div_i32(minusSeven, 2, "`divTrunc`", "wraps.kava, line 21, column 38"), longCell(-9007199254740991, 2));
+console.log(cell(-7, 2), cell(7, 2), $kava_div_i32(minusSeven, 2, "`divTrunc`", "wraps.kava, line 21, column 44"), longCell(-9007199254740991, 2));
 console.log(cell(7, 0));
 function $kava_fail(message) {
   throw new Error(message);

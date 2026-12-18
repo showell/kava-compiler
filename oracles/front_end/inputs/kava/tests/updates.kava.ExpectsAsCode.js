@@ -9,4 +9,4 @@ function deposited(a         , amount     )          {
 
 const opened          = { id: 7, balance: 100, deposits: 0 };
 const later          = deposited(deposited(opened, 5), 20);
-console.log(later, opened.balance);
+print_line(`${later.id} ${later.balance} ${later.deposits} ${opened.balance}`);

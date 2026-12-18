@@ -3,7 +3,7 @@ file	"integer-under-conversion.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	94
+uses	89
 uses	0	{name="step", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=7, column=15, role=Bound, code=Ordinary}
 uses	2	{name="op", index=5, line=7, column=20, role=Bound, code=Ordinary}
@@ -63,41 +63,36 @@ uses	55	{name="d", index=175, line=24, column=10, role=Read, code=Ordinary}
 uses	56	{name="Math", index=177, line=24, column=14, role=Read, code=Ordinary}
 uses	57	{name="trunc", index=179, line=24, column=19, role=Field, code=Ordinary}
 uses	58	{name="n", index=181, line=24, column=25, role=Read, code=Ordinary}
-uses	59	{name="console", index=187, line=26, column=1, role=Read, code=Ordinary}
-uses	60	{name="log", index=189, line=26, column=9, role=Field, code=Ordinary}
-uses	61	{name="walked", index=191, line=26, column=13, role=Read, code=Ordinary}
-uses	62	{name="walked", index=210, line=26, column=54, role=Read, code=Ordinary}
-uses	63	{name="walked", index=221, line=26, column=73, role=Read, code=Ordinary}
-uses	64	{name="console", index=231, line=27, column=1, role=Read, code=Ordinary}
-uses	65	{name="log", index=233, line=27, column=9, role=Field, code=Ordinary}
-uses	66	{name="summed", index=235, line=27, column=13, role=Read, code=Ordinary}
-uses	67	{name="summed", index=244, line=27, column=32, role=Read, code=Ordinary}
-uses	68	{name="summed", index=255, line=27, column=53, role=Read, code=Ordinary}
-uses	69	{name="e", index=266, line=28, column=7, role=Bound, code=Ordinary}
-uses	70	{name="edges", index=268, line=28, column=11, role=Read, code=Ordinary}
-uses	71	{name="o", index=274, line=29, column=7, role=Bound, code=Ordinary}
-uses	72	{name="edges", index=276, line=29, column=11, role=Read, code=Ordinary}
-uses	73	{name="console", index=281, line=30, column=1, role=Read, code=Ordinary}
-uses	74	{name="log", index=283, line=30, column=9, role=Field, code=Ordinary}
-uses	75	{name="e", index=285, line=30, column=13, role=Read, code=Ordinary}
-uses	76	{name="e", index=290, line=30, column=19, role=Read, code=Ordinary}
-uses	77	{name="e", index=295, line=30, column=25, role=Read, code=Ordinary}
-uses	78	{name="o", index=300, line=30, column=31, role=Read, code=Ordinary}
-uses	79	{name="o", index=305, line=30, column=37, role=Read, code=Ordinary}
-uses	80	{name="o", index=310, line=30, column=43, role=Read, code=Ordinary}
-uses	81	{name="console", index=316, line=31, column=1, role=Read, code=Ordinary}
-uses	82	{name="log", index=318, line=31, column=9, role=Field, code=Ordinary}
-uses	83	{name="fractions", index=320, line=31, column=13, role=Read, code=Ordinary}
-uses	84	{name="fractions", index=327, line=31, column=34, role=Read, code=Ordinary}
-uses	85	{name="seven", index=338, line=32, column=7, role=Bound, code=Ordinary}
-uses	86	{name="console", index=342, line=33, column=1, role=Read, code=Ordinary}
-uses	87	{name="log", index=344, line=33, column=9, role=Field, code=Ordinary}
-uses	88	{name="process", index=346, line=33, column=13, role=Read, code=Ordinary}
-uses	89	{name="argv", index=348, line=33, column=21, role=Field, code=Ordinary}
-uses	90	{name="length", index=350, line=33, column=26, role=Field, code=Ordinary}
-uses	91	{name="Math", index=358, line=33, column=48, role=Read, code=Ordinary}
-uses	92	{name="trunc", index=360, line=33, column=53, role=Field, code=Ordinary}
-uses	93	{name="seven", index=362, line=33, column=59, role=Read, code=Ordinary}
+uses	59	{name="print_line", index=187, line=26, column=1, role=Read, code=Ordinary}
+uses	60	{name="walked", index=190, line=26, column=15, role=Read, code=Ordinary}
+uses	61	{name="walked", index=209, line=26, column=58, role=Read, code=Ordinary}
+uses	62	{name="walked", index=220, line=26, column=79, role=Read, code=Ordinary}
+uses	63	{name="print_line", index=231, line=27, column=1, role=Read, code=Ordinary}
+uses	64	{name="summed", index=234, line=27, column=15, role=Read, code=Ordinary}
+uses	65	{name="summed", index=243, line=27, column=36, role=Read, code=Ordinary}
+uses	66	{name="summed", index=254, line=27, column=59, role=Read, code=Ordinary}
+uses	67	{name="e", index=266, line=28, column=7, role=Bound, code=Ordinary}
+uses	68	{name="edges", index=268, line=28, column=11, role=Read, code=Ordinary}
+uses	69	{name="o", index=274, line=29, column=7, role=Bound, code=Ordinary}
+uses	70	{name="edges", index=276, line=29, column=11, role=Read, code=Ordinary}
+uses	71	{name="print_line", index=281, line=30, column=1, role=Read, code=Ordinary}
+uses	72	{name="e", index=284, line=30, column=15, role=Read, code=Ordinary}
+uses	73	{name="e", index=289, line=30, column=23, role=Read, code=Ordinary}
+uses	74	{name="e", index=294, line=30, column=31, role=Read, code=Ordinary}
+uses	75	{name="o", index=299, line=30, column=39, role=Read, code=Ordinary}
+uses	76	{name="o", index=304, line=30, column=47, role=Read, code=Ordinary}
+uses	77	{name="o", index=309, line=30, column=55, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=316, line=31, column=1, role=Read, code=Ordinary}
+uses	79	{name="fractions", index=319, line=31, column=15, role=Read, code=Ordinary}
+uses	80	{name="fractions", index=326, line=31, column=38, role=Read, code=Ordinary}
+uses	81	{name="seven", index=338, line=32, column=7, role=Bound, code=Ordinary}
+uses	82	{name="print_line", index=342, line=33, column=1, role=Read, code=Ordinary}
+uses	83	{name="process", index=345, line=33, column=15, role=Read, code=Ordinary}
+uses	84	{name="argv", index=347, line=33, column=23, role=Field, code=Ordinary}
+uses	85	{name="length", index=349, line=33, column=28, role=Field, code=Ordinary}
+uses	86	{name="Math", index=357, line=33, column=50, role=Read, code=Ordinary}
+uses	87	{name="trunc", index=359, line=33, column=55, role=Field, code=Ordinary}
+uses	88	{name="seven", index=361, line=33, column=61, role=Read, code=Ordinary}
 constants	4
 constants	0	54
 constants	1	266
@@ -115,7 +110,7 @@ bodies	3	{first=126, past=165}
 bodies	4	{first=174, past=186}
 loop_bodies	1
 loop_bodies	0	{line=14, first=58, past=76}
-sites	13
+sites	8
 sites	0	{index=66, kind=Called("trunc")}
 sites	1	{index=95, kind=Called("trunc")}
 sites	2	{index=104, kind=Called("floor")}
@@ -123,12 +118,7 @@ sites	3	{index=132, kind=Called("trunc")}
 sites	4	{index=144, kind=Called("floor")}
 sites	5	{index=155, kind=Called("trunc")}
 sites	6	{index=179, kind=Called("trunc")}
-sites	7	{index=189, kind=Called("log")}
-sites	8	{index=233, kind=Called("log")}
-sites	9	{index=283, kind=Called("log")}
-sites	10	{index=318, kind=Called("log")}
-sites	11	{index=344, kind=Called("log")}
-sites	12	{index=360, kind=Called("trunc")}
+sites	7	{index=359, kind=Called("trunc")}
 cost_claims	0
 loop_claims	0
 sizes	0

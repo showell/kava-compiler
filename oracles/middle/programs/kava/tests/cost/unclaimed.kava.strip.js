@@ -16,4 +16,4 @@ function main(xs, ys) {
 
 
 
-console.log(main([1], [2]));
+console.log(`${main([1], [2])}`);

@@ -5,5 +5,5 @@
 function total(xs) {
   return xs.reduce((a, b) => a + b);
 }
-console.log(total([1]));
-console.log(total([]));
+console.log(`${total([1])}`);
+console.log(`${total([])}`);

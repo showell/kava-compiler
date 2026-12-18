@@ -8,4 +8,4 @@ function f(): void {
 let x = 1.5;
 f();
 const y: number = x;
-console.log(y);
+print_line(`${y}`);

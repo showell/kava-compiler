@@ -29,4 +29,4 @@ function search(limit) {
   return found;
 }
 
-console.log(search(2));
+console.log(`${search(2)}`);

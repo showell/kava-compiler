@@ -15,10 +15,10 @@ expressions	7
 expression	0	4	23	Binary	i32
 expression	1	12	27	Binary	i32
 expression	2	12	37	Call	i32
-expression	3	18	18	Call	i32
-expression	4	18	19	ArrayLit	Items(Items(i32))
-expression	5	18	20	ArrayLit	Items(i32)
-expression	6	18	28	ArrayLit	Items(i32)
+expression	3	18	20	Call	i32
+expression	4	18	21	ArrayLit	Items(Items(i32))
+expression	5	18	22	ArrayLit	Items(i32)
+expression	6	18	30	ArrayLit	Items(i32)
 signatures	2
 signature	0	2	1	"total"	Proved(i32)	[("vs", Proved(Items(i32)))]
 signature	1	10	1	"cells"	Proved(i32)	[("grid", Proved(Items(Items(i32))))]

@@ -91,11 +91,11 @@ function backward(n) {
   return a * 1000 + b;
 }
 
-console.log(copies(3, 4), copies(-5, 0.5));
-console.log(meets(true, 10), meets(false, 10));
-console.log(carried(0), carried(1), carried(10));
-console.log(depth(0), depth(5), depth(100));
-console.log(twice((v) => v * v, 3), twice((v) => -v, 9));
-console.log(sums({ a: [1, 2, 3] }), sums({ a: [1, 2, 3, 4, 5, 6, 7, 8, 9] }), sums({ a: [] }));
-console.log(sums({ a: [1, 2.5, 3] }), sums({ a: [7] }));
-console.log(backward(0), backward(1), backward(20));
+print_line(`${copies(3, 4)} ${copies(-5, 0.5)}`);
+print_line(`${meets(true, 10)} ${meets(false, 10)}`);
+print_line(`${carried(0)} ${carried(1)} ${carried(10)}`);
+print_line(`${depth(0)} ${depth(5)} ${depth(100)}`);
+print_line(`${twice((v) => v * v, 3)} ${twice((v) => -v, 9)}`);
+print_line(`${sums({ a: [1, 2, 3] })} ${sums({ a: [1, 2, 3, 4, 5, 6, 7, 8, 9] })} ${sums({ a: [] })}`);
+print_line(`${sums({ a: [1, 2.5, 3] })} ${sums({ a: [7] })}`);
+print_line(`${backward(0)} ${backward(1)} ${backward(20)}`);

@@ -2,4 +2,4 @@
 own let s = "a";
 s = "x" + s;
 s += "b";
-console.log(s);
+print_line(s);

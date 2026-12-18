@@ -113,18 +113,18 @@ expression	67	21	78	Unary	i64
 expression	68	21	91	Unary	i64
 expression	69	22	39	Unary	i64
 expression	70	22	58	Unary	i64
-expression	71	24	21	Call	string
-expression	72	24	34	Call	string
-expression	73	24	42	Call	string
-expression	74	24	50	Call	string
-expression	75	24	58	Call	string
-expression	76	24	71	Call	string
-expression	77	24	80	Call	string
-expression	78	24	90	Call	string
+expression	71	24	25	Call	string
+expression	72	24	40	Call	string
+expression	73	24	50	Call	string
+expression	74	24	60	Call	string
+expression	75	24	70	Call	string
+expression	76	24	85	Call	string
+expression	77	24	96	Call	string
+expression	78	24	108	Call	string
 expression	79	25	11	Call	string
-expression	80	25	27	Call	string
-expression	81	25	39	Call	string
-expression	82	25	50	Call	string
+expression	80	25	29	Call	string
+expression	81	25	43	Call	string
+expression	82	25	56	Call	string
 signatures	12
 signature	0	7	1	"by1"	Proved(string)	[("n", Proved(i64))]
 signature	1	8	1	"byMinus1"	Proved(string)	[("n", Proved(i64))]

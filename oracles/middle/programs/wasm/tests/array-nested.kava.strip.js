@@ -17,14 +17,14 @@ let s = 0;
 for (const row of g) {
   for (const x of row) s = s + x;
 }
-console.log(g.length, g[3].length, g[2][3], g[3][4], s);
+console.log(`${g.length} ${g[3].length} ${g[2][3]} ${g[3][4]} ${s}`);
 const rows = [[1, 2], [3], []];
 rows[2].push(4);
 rows.push([5, 6, 7]);
-console.log(rows.length, rows[2][0], rows[3][2]);
+console.log(`${rows.length} ${rows[2][0]} ${rows[3][2]}`);
 const names = [["a", "b"], ["c"]];
 names[1].push("d");
-console.log(names[1][1] + names[0][0]);
+console.log(`${names[1][1] + names[0][0]}`);
 const trees = [];
 for (let i = 0; i < 3; i++) {
   const kids = [];
@@ -35,4 +35,4 @@ let ids = 0;
 for (const t of trees) {
   for (const k of t.kids) ids = ids + k.id + t.id;
 }
-console.log(trees.length, trees[2].kids.length, trees[2].kids[2].id, ids);
+console.log(`${trees.length} ${trees[2].kids.length} ${trees[2].kids[2].id} ${ids}`);

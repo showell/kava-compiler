@@ -17,10 +17,10 @@ function is_odd(n: i32): i32 {
 function mean(a: number, b: number, c: number): number {
   return (a + b + c) / 3;
 }
-console.log(hypotenuse_squared(3, 4));
-console.log(is_even(10), is_odd(7), is_even(7));
-console.log(mean(1, 2, 4));
-console.log(triple(14));
+print_line(`${hypotenuse_squared(3, 4)}`);
+print_line(`${is_even(10)} ${is_odd(7)} ${is_even(7)}`);
+print_line(`${mean(1, 2, 4)}`);
+print_line(`${triple(14)}`);
 function triple(x: i32): i32 {
   return 3 * x;
 }

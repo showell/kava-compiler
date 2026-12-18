@@ -5,5 +5,5 @@ function add(a: i32, b: i32): i32 {
 }
 
 const most: i32 = 2147483647;
-console.log(add(most - 1, 1));
-console.log(add(most, 1));
+print_line(`${add(most - 1, 1)}`);
+print_line(`${add(most, 1)}`);

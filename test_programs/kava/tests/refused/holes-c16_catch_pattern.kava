@@ -8,4 +8,4 @@ function u() {
   }
 }
 u();
-console.log(XS.length);
+print_line(`${XS.length}`);

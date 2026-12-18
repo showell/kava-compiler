@@ -4,5 +4,5 @@ function times(a, b) {
   return a * b;
 }
 
-console.log(times(46340, 46340));
-console.log(times(46341, 46341));
+console.log(`${times(46340, 46340)}`);
+console.log(`${times(46341, 46341)}`);

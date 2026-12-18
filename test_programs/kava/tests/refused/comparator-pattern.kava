@@ -6,4 +6,4 @@ type Person = { id: i64, age: i32 };
 
 const people: Person[] = [{ id: 2, age: 30 }, { id: 1, age: 40 }];
 people.sort(({ age }, b) => age - b.age);
-console.log(people.length);
+print_line(`${people.length}`);

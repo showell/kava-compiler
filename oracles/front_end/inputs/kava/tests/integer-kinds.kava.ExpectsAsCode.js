@@ -13,16 +13,16 @@ const top      = kept(9007199254740991);
 const zero      = kept(0);
 const one      = kept(1);
 const half      = kept(4503599627370496);
-console.log(top + zero, top - one + one, half + (half - one), -top, zero - top);
+print_line(`${top + zero} ${top - one + one} ${half + (half - one)} ${-top} ${zero - top}`);
 const root      = kept(94906265);
-console.log(root * root, -root * root);
+print_line(`${root * root} ${-root * root}`);
 let product      = kept(3);
 product *= root;
 product -= one;
-console.log(product);
+print_line(`${product}`);
 const small      = kept32(46340);
 const least      = kept32(-2147483648);
-console.log(small * small, least % kept32(-1), least + kept32(2147483647));
+print_line(`${small * small} ${least % kept32(-1)} ${least + kept32(2147483647)}`);
 
 // A typed `let` a closure captures stays a value in its cell.
 function captured()      {
@@ -34,7 +34,7 @@ function captured()      {
   count = count * 2;
   return count;
 }
-console.log(captured());
+print_line(`${captured()}`);
 
 // A typed `let` in a scope that holds a closure, which none captures: a
 // box of the frame, stepped and written as an integer.
@@ -45,7 +45,7 @@ function boxed()      {
   const f = ()      => 1;
   return n + f();
 }
-console.log(boxed());
+print_line(`${boxed()}`);
 
 // A `for ... of` over an i64[], its item typed: the walk's hidden places
 // stay as they are.
@@ -54,7 +54,7 @@ let total      = 0;
 for (const item of items) {
   total = total + item - one;
 }
-console.log(total);
+print_line(`${total}`);
 
 // A typed counter in a loop js-x86 places twice (Versioning), its fast copy's
 // slots twins of the integer slots; x86/kava.shale runs this program in
@@ -68,7 +68,7 @@ function scaled(values       , by     )      {
   }
   return sum + steps;
 }
-console.log(scaled([kept(1), kept(2), kept(3), kept(4), kept(5), kept(6), kept(7), kept(8), kept(9), kept(10)], kept(1000)));
+print_line(`${scaled([kept(1), kept(2), kept(3), kept(4), kept(5), kept(6), kept(7), kept(8), kept(9), kept(10)], kept(1000))}`);
 
 // Integer parameters (x86/INTEGERS.md, §4): an ordinary function's take
 // Integers from every call, a literal's and a double's alike; an arrow's
@@ -84,14 +84,14 @@ function countdown(n     , by     )      {
   }
   return steps * 100 + n;
 }
-console.log(twice(half - one), countdown(10, 3), countdown(top, kept(3002399751580331)));
+print_line(`${twice(half - one)} ${countdown(10, 3)} ${countdown(top, kept(3002399751580331))}`);
 
 // A constructor's and a method's i64 parameters take no Integer from their
 // calls (only an ordinary function's do); a typed `let` in the method is
 // an integer slot all the same.
 class Scale {
   constructor(by     ) {
-    console.log(by * kept(2));
+    print_line(`${by * kept(2)}`);
   }
   times(x     )      {
     let y      = x * kept(3);
@@ -100,4 +100,4 @@ class Scale {
   }
 }
 const scale = new Scale(kept(5));
-console.log(scale.times(kept(7)), scale.times(1000), scale.times(kept(3002399751580330)));
+print_line(`${scale.times(kept(7))} ${scale.times(1000)} ${scale.times(kept(3002399751580330))}`);

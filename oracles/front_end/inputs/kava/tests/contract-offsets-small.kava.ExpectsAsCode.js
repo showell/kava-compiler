@@ -12,4 +12,4 @@ function atMost(w     )                                      {
 function caller(v     )      {
   return less(v) + greater(v) + atMost(v);
 }
-console.log(caller(1));
+print_line(`${caller(1)}`);

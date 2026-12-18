@@ -13,7 +13,7 @@ checked_edits	3	{start=271, end=271, text=" if (!(typeof k === \"number\")) $kav
 checked_edits	4	{start=302, end=305, text=""}
 checked_edits	5	{start=316, end=316, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (class-method-value.kava, line 8)\");"}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="k", index=11, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="n", index=20, line=5, column=10, role=FieldWritten, code=Ordinary}
@@ -23,9 +23,8 @@ uses	5	{name="C", index=32, line=8, column=18, role=Read, code=Ordinary}
 uses	6	{name="f", index=37, line=9, column=7, role=Bound, code=Ordinary}
 uses	7	{name="c", index=39, line=9, column=11, role=Read, code=Ordinary}
 uses	8	{name="add", index=41, line=9, column=13, role=Field, code=Ordinary}
-uses	9	{name="console", index=43, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=45, line=10, column=9, role=Field, code=Ordinary}
-uses	11	{name="f", index=47, line=10, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=43, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="f", index=46, line=10, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	27
 constants	1	37
@@ -35,8 +34,7 @@ loops	0
 bodies	1
 bodies	0	{first=18, past=24}
 loop_bodies	0
-sites	1
-sites	0	{index=45, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

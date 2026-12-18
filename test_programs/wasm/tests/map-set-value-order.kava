@@ -8,11 +8,11 @@ function fill(m: Map<string, i64>): i64 {
 function main(): void {
   const m: Map<string, i64> = new Map();
   m.set("a", m.size);
-  console.log(m.get("a"), m.size);
+  print_line(`${m.get("a")} ${m.size}`);
   m.set("x", fill(m));
-  console.log(m.get("x"), m.size, m.get("f39"));
+  print_line(`${m.get("x")} ${m.size} ${m.get("f39")}`);
   let last = "";
   for (const k of m.keys()) last = k;
-  console.log(last);
+  print_line(last);
 }
 main();

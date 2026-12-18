@@ -28,4 +28,4 @@ function measured(xs       )                             {
                                                   
  
 
-console.log(measured([1, 2, 3]));
+print_line(`${measured([1, 2, 3])}`);

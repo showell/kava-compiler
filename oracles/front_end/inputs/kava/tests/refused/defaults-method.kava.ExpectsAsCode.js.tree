@@ -116,30 +116,31 @@ a	37	at	2	1
 a	32	at	2	1
 n	1	statements	Expression
 n	53	1	Call
-n	54	1	Member
-n	55	1	Name
-a	56	1	console
-a	56	2	Global	0
-a	56	3	7	1
-a	55	2	log
-a	55	3	7	8
+n	54	1	Name
+a	55	1	print_line
+a	55	2	Global	19
+a	55	3	7	1
 n	54	2	Single
-n	57	1	Call
+n	56	1	Template
+a	57	1	
+a	57	1	
+n	57	2	Call
 n	58	1	Member
 n	59	1	Call
 n	60	1	Name
 a	61	1	C
 a	61	2	Local	0	2
-a	61	3	7	17
-a	60	3	7	13
+a	61	3	7	19
+a	60	3	7	15
 a	59	2	f
-a	59	3	7	20
+a	59	3	7	22
 n	58	2	Single
 n	62	1	Number
 a	63	1	4000000000000000
 a	63	2	Integer
-a	58	3	7	22
-a	54	3	7	12
+a	58	3	7	24
+a	57	3	7	13
+a	54	3	7	11
 n	1	scoping	Scoped
 a	64	1	#methods C
 a	64	1	#construct C

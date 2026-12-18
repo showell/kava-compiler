@@ -11,4 +11,4 @@ function digit_sum(n     )      {
   }
   return sum;
 }
-console.log(digit_sum(-255));
+print_line(`${digit_sum(-255)}`);

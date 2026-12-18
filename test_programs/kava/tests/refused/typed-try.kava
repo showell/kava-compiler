@@ -7,4 +7,4 @@ function add(a: i32, b: i32): i32 {
     return 0;
   }
 }
-console.log(add(1, 2));
+print_line(`${add(1, 2)}`);

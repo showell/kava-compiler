@@ -433,19 +433,21 @@ a	123	at	39	1
 a	122	2	Local	0	3
 n	1	statements	Expression
 n	166	1	Call
-n	167	1	Member
-n	168	1	Name
-a	169	1	console
-a	169	2	Global	0
-a	169	3	53	1
-a	168	2	log
-a	168	3	53	8
+n	167	1	Name
+a	168	1	print_line
+a	168	2	Global	19
+a	168	3	53	1
 n	167	2	Single
-n	170	1	Call
+n	169	1	Template
+a	170	1	
+a	170	1	 
+a	170	1	 
+a	170	1	
+n	170	2	Call
 n	171	1	Name
 a	172	1	reads
 a	172	2	Local	0	1
-a	172	3	53	13
+a	172	3	53	15
 n	171	2	Single
 n	173	1	ArrayLit
 n	174	1	Single
@@ -460,55 +462,56 @@ n	174	1	Single
 n	179	1	Number
 a	180	1	4008000000000000
 a	180	2	Integer
-a	174	2	53	19
-a	171	3	53	18
-n	167	2	Single
-n	181	1	Call
-n	182	1	Name
-a	183	1	pair
-a	183	2	Local	0	2
-a	183	3	53	31
-n	182	2	Single
-n	184	1	ArrayLit
-n	185	1	Single
-n	186	1	Number
-a	187	1	4010000000000000
-a	187	2	Integer
-n	185	1	Single
-n	188	1	Number
-a	189	1	4014000000000000
-a	189	2	Integer
-a	185	2	53	36
-n	182	2	Single
-n	190	1	ArrayLit
-n	191	1	Single
-n	192	1	Number
-a	193	1	4018000000000000
-a	193	2	Integer
-a	191	2	53	44
+a	174	2	53	21
+a	171	3	53	20
+n	170	2	Call
+n	181	1	Name
+a	182	1	pair
+a	182	2	Local	0	2
 a	182	3	53	35
-n	167	2	Single
-n	194	1	Call
-n	195	1	Name
-a	196	1	collected
-a	196	2	Local	0	3
-a	196	3	53	50
-n	195	2	Single
-n	197	1	ArrayLit
-n	198	1	Single
+n	181	2	Single
+n	183	1	ArrayLit
+n	184	1	Single
+n	185	1	Number
+a	186	1	4010000000000000
+a	186	2	Integer
+n	184	1	Single
+n	187	1	Number
+a	188	1	4014000000000000
+a	188	2	Integer
+a	184	2	53	40
+n	181	2	Single
+n	189	1	ArrayLit
+n	190	1	Single
+n	191	1	Number
+a	192	1	4018000000000000
+a	192	2	Integer
+a	190	2	53	48
+a	181	3	53	39
+n	170	2	Call
+n	193	1	Name
+a	194	1	collected
+a	194	2	Local	0	3
+a	194	3	53	56
+n	193	2	Single
+n	195	1	ArrayLit
+n	196	1	Single
+n	197	1	Number
+a	198	1	401c000000000000
+a	198	2	Integer
+n	196	1	Single
 n	199	1	Number
-a	200	1	401c000000000000
+a	200	1	4020000000000000
 a	200	2	Integer
-n	198	1	Single
-n	201	1	Number
-a	202	1	4020000000000000
-a	202	2	Integer
-a	198	2	53	60
-a	195	3	53	59
-a	167	3	53	12
+a	196	2	53	66
+a	193	3	53	65
+a	170	3	53	13
+a	170	3	53	33
+a	170	3	53	54
+a	167	3	53	11
 n	1	scoping	Scoped
-a	203	1	length_of
-a	203	1	reads
-a	203	1	pair
-a	203	1	collected
+a	201	1	length_of
+a	201	1	reads
+a	201	1	pair
+a	201	1	collected
 a	1	capture	Captures

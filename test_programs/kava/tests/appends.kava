@@ -26,27 +26,27 @@ function main() {
     if (i % 50 === 0) {
       seen[s] = i;
       counts.set(s.length, s.charCodeAt(i));
-      console.log(i, s.length, s[0], s[i], s.indexOf("z"));
+      print_line(`${i} ${s.length} ${s[0]} ${s[i]} ${s.indexOf("z")}`);
     }
   }
   s += 7;
   s += "!";
-  console.log(s.length, s[s.length - 2], s[s.length - 1], "s ends " + s[s.length - 1]);
-  console.log(lengths(seen));
-  console.log(seen["a"], seen[s] === undefined, counts.size);
+  print_line(`${s.length} ${s[s.length - 2]} ${s[s.length - 1]} ${"s ends " + s[s.length - 1]}`);
+  print_line(`${lengths(seen)}`);
+  print_line(`${seen["a"]} ${seen[s] === undefined} ${counts.size}`);
   const literal = "kept";
   own let t: string = literal;
   t = t + "s";
-  console.log(literal, t);
+  print_line(`${literal} ${t}`);
   const n = keep(own s);
   s = "again";
   s = s + "!";
-  console.log(n, s, literal);
+  print_line(`${n} ${s} ${literal}`);
   const g = grown("ab", 3000);
-  console.log(g.length, g.slice(0, 6), g.slice(-4, g.length));
+  print_line(`${g.length} ${g.slice(0, 6)} ${g.slice(-4, g.length)}`);
   let sum = 0;
   for (let i = 0; i < g.length; i++) sum = (sum + g.charCodeAt(i) * (i % 7)) % 1000003;
-  console.log(sum);
+  print_line(`${sum}`);
 }
 
 main();

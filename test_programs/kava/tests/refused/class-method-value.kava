@@ -7,4 +7,4 @@ class C {
 }
 const c: C = new C();
 const f = c.add;
-console.log(f);
+print_line(`${f}`);

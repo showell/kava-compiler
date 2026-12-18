@@ -5,8 +5,8 @@ function less(a, b) {
 }
 
 const safest = 9007199254740991; if (!($kava_is_i64(safest))) $kava_fail("kava: type safest: i64 failed (trap-less.kava, line 7)");
-console.log(less($kava_i64($kava_i64(-safest, "`-`", "trap-less.kava, line 8, column 18") + 1, "`+`", "trap-less.kava, line 8, column 26"), 1));
-console.log(less($kava_i64(-safest, "`-`", "trap-less.kava, line 9, column 18"), 1));
+console.log(less($kava_i64($kava_i64(-safest, "`-`", "trap-less.kava, line 8, column 20") + 1, "`+`", "trap-less.kava, line 8, column 28"), 1));
+console.log(less($kava_i64(-safest, "`-`", "trap-less.kava, line 9, column 20"), 1));
 function $kava_fail(message) {
   throw new Error(message);
 }

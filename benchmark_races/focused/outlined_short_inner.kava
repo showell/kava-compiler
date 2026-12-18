@@ -16,7 +16,7 @@ function main(rounds: i64): void {
   for (let r: i64 = 0; r < rounds; r++) {
     for (let i: i64 = 0; i < 2; i++) sum = (sum + r * 3 + i) % 1000000007;
   }
-  console.log("outlined_short_inner checksum: " + sum + " after " + rounds + " rounds");
+  print_line("outlined_short_inner checksum: " + sum + " after " + rounds + " rounds");
 }
 
 main(rounds);

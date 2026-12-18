@@ -1,6 +1,6 @@
-oracles/middle/programs/benchmark_kava_programs/bank.kava	strip text once the proved conversions are erased
+oracles/middle/programs/benchmark_kava_programs/bank.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_kava_programs/city.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava	strip text once the proved conversions are erased
+oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_kava_programs/rocco.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_races/squares/examples.kava	refused at typing
@@ -22,39 +22,39 @@ oracles/middle/programs/canvas/queens/queens_check.kava	refused at typing
 oracles/middle/programs/canvas/queens/queens_state_check.kava	refused at typing
 oracles/middle/programs/canvas/queens/queens_wasm.kava	refused at typing
 oracles/middle/programs/found-extra/all-four.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/found-extra/append-in-closure.kava	strip text
-oracles/middle/programs/found-extra/append-owned-const-near-miss.kava	strip text
+oracles/middle/programs/found-extra/append-in-closure.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/append-owned-const-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/append-owned-const.kava	refused at an earlier step
-oracles/middle/programs/found-extra/append-places.kava	strip text
-oracles/middle/programs/found-extra/append-plain-beside-owned.kava	strip text
-oracles/middle/programs/found-extra/append-prepend.kava	strip text
-oracles/middle/programs/found-extra/append-while.kava	strip text
-oracles/middle/programs/found-extra/block-shadow.kava	strip text
-oracles/middle/programs/found-extra/capture-not-move.kava	strip text
+oracles/middle/programs/found-extra/append-places.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/append-plain-beside-owned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/append-prepend.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/append-while.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/block-shadow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/capture-not-move.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/expect-takes-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/expect-takes.kava	refused at an earlier step
-oracles/middle/programs/found-extra/for-of-lent-append.kava	strip text
-oracles/middle/programs/found-extra/handed-field-store.kava	strip text
-oracles/middle/programs/found-extra/handed-let.kava	strip text
-oracles/middle/programs/found-extra/handed-then-moved.kava	strip text
-oracles/middle/programs/found-extra/move-array-literal.kava	strip text
-oracles/middle/programs/found-extra/move-assign.kava	strip text
-oracles/middle/programs/found-extra/move-conditional.kava	strip text
-oracles/middle/programs/found-extra/move-field-store.kava	strip text
-oracles/middle/programs/found-extra/move-if-arms.kava	strip text
-oracles/middle/programs/found-extra/move-let.kava	strip text
-oracles/middle/programs/found-extra/move-object-literal.kava	strip text
-oracles/middle/programs/found-extra/move-order.kava	strip text
-oracles/middle/programs/found-extra/move-return-param.kava	strip text
-oracles/middle/programs/found-extra/order-function-and-top.kava	strip text
+oracles/middle/programs/found-extra/for-of-lent-append.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/handed-field-store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/handed-let.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/handed-then-moved.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-array-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-assign.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-conditional.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-field-store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-if-arms.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-let.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-object-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/move-return-param.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/order-function-and-top.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/push-shared-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/push-shared.kava	refused at an earlier step
-oracles/middle/programs/found-extra/reader-escapes.kava	strip text
-oracles/middle/programs/found-extra/spent-after-if-near-miss.kava	strip text
+oracles/middle/programs/found-extra/reader-escapes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/spent-after-if-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/spent-after-if.kava	refused at an earlier step
-oracles/middle/programs/found-extra/spent-in-loop-near-miss.kava	strip text
+oracles/middle/programs/found-extra/spent-in-loop-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/spent-in-loop.kava	refused at an earlier step
-oracles/middle/programs/found-extra/switch-moves.kava	strip text
+oracles/middle/programs/found-extra/switch-moves.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/take-arguments.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/take-chained.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/take-in-closure.kava	strip text but for lines calling a later layer's edits
@@ -63,8 +63,8 @@ oracles/middle/programs/found-extra/take-lent-near-miss.kava	strip text but for 
 oracles/middle/programs/found-extra/take-lent.kava	refused at an earlier step
 oracles/middle/programs/found-extra/take-order-function.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/takes-array-and-map.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/found-extra/try-move.kava	strip text
-oracles/middle/programs/found-extra/var-move-near-miss.kava	strip text
+oracles/middle/programs/found-extra/try-move.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/found-extra/var-move-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/var-move.kava	refused at an earlier step
 oracles/middle/programs/js/tests/65-named-function-expressions.js	strip text
 oracles/middle/programs/js/tests/70-sort-order.js	strip text
@@ -80,97 +80,97 @@ oracles/middle/programs/kava/lib/scene.kava	strip text
 oracles/middle/programs/kava/lib/sky.kava	refused at typing
 oracles/middle/programs/kava/lib/vec.kava	refused at typing
 oracles/middle/programs/kava/lib/view.kava	the reader's refusal
-oracles/middle/programs/kava/tests/absolute.kava	strip text
-oracles/middle/programs/kava/tests/aliases.kava	strip text
-oracles/middle/programs/kava/tests/appends.kava	strip text
+oracles/middle/programs/kava/tests/absolute.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/aliases.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/appends.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/arity-replacements.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/arity-typed-receivers.kava	strip text
-oracles/middle/programs/kava/tests/arity-untyped-receivers.kava	strip text
-oracles/middle/programs/kava/tests/arrow-results.kava	strip text
-oracles/middle/programs/kava/tests/bank/bank.kava	strip text
-oracles/middle/programs/kava/tests/bank/ids.kava	strip text
-oracles/middle/programs/kava/tests/bank/inout.kava	strip text
-oracles/middle/programs/kava/tests/bank/map.kava	strip text
-oracles/middle/programs/kava/tests/bank/shared.kava	strip text
-oracles/middle/programs/kava/tests/block-const-function.kava	strip text
-oracles/middle/programs/kava/tests/builtins.kava	strip text
-oracles/middle/programs/kava/tests/bytes-booleans.kava	strip text
-oracles/middle/programs/kava/tests/bytes-fallback-capture.kava	strip text
-oracles/middle/programs/kava/tests/bytes-fallback-captured.kava	strip text
-oracles/middle/programs/kava/tests/bytes-fallback-field.kava	strip text
-oracles/middle/programs/kava/tests/bytes-fallback-pop.kava	strip text
-oracles/middle/programs/kava/tests/bytes-fallback-same.kava	strip text
-oracles/middle/programs/kava/tests/bytes-for-of.kava	strip text
-oracles/middle/programs/kava/tests/bytes-rest-parameter.kava	strip text
-oracles/middle/programs/kava/tests/class-method-calls.kava	strip text
-oracles/middle/programs/kava/tests/class-override.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/classes.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/closure-state.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/coercions.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/collections.kava	strip text
-oracles/middle/programs/kava/tests/comparator-integer.kava	strip text
+oracles/middle/programs/kava/tests/arity-typed-receivers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/arity-untyped-receivers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/arrow-results.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bank/bank.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bank/ids.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bank/inout.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bank/map.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bank/shared.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/block-const-function.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/builtins.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-booleans.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-fallback-capture.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-fallback-captured.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-fallback-field.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-fallback-pop.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-fallback-same.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-for-of.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/bytes-rest-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/class-method-calls.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/class-override.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/classes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/closure-state.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/coercions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/collections.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/comparator-integer.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/calls.kava	refused at typing
-oracles/middle/programs/kava/tests/compile/classes.kava	strip text
+oracles/middle/programs/kava/tests/compile/classes.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/cost_chain.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/compile/cost_claims.kava	refused at typing
-oracles/middle/programs/kava/tests/compile/empty_functions.kava	strip text
+oracles/middle/programs/kava/tests/compile/empty_functions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/fanout.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/compile/functions.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/locals.kava	refused at typing
-oracles/middle/programs/kava/tests/compile/long_body.kava	strip text
-oracles/middle/programs/kava/tests/compile/long_expression.kava	strip text
-oracles/middle/programs/kava/tests/compile/methods.kava	strip text
-oracles/middle/programs/kava/tests/compile/nesting.kava	strip text
-oracles/middle/programs/kava/tests/compile/ownership.kava	strip text
-oracles/middle/programs/kava/tests/compile/records.kava	strip text
-oracles/middle/programs/kava/tests/concat.kava	strip text
-oracles/middle/programs/kava/tests/conditional.kava	strip text
+oracles/middle/programs/kava/tests/compile/long_body.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/compile/long_expression.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/compile/methods.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/compile/nesting.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/compile/ownership.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/compile/records.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/concat.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/conditional.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/containers.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/contract-defaults.kava	strip text
-oracles/middle/programs/kava/tests/contract-offsets-large.kava	strip text
-oracles/middle/programs/kava/tests/contract-offsets-small.kava	strip text
+oracles/middle/programs/kava/tests/contract-defaults.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/contract-offsets-large.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/contract-offsets-small.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/contracts-gaps.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/contracts-shadowed.kava	strip text
+oracles/middle/programs/kava/tests/contracts-shadowed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/contracts.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/conversion-edges.kava	strip text
+oracles/middle/programs/kava/tests/conversion-edges.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/conversion-walks.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/corner-chain.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/corner-kept.kava	strip text
-oracles/middle/programs/kava/tests/cost/allowed.kava	strip text
-oracles/middle/programs/kava/tests/cost/array_length.kava	strip text
-oracles/middle/programs/kava/tests/cost/bound.kava	strip text
-oracles/middle/programs/kava/tests/cost/by_binding.kava	strip text
-oracles/middle/programs/kava/tests/cost/by_binding_unique.kava	strip text
-oracles/middle/programs/kava/tests/cost/callback_named.kava	strip text
-oracles/middle/programs/kava/tests/cost/calls.kava	strip text
-oracles/middle/programs/kava/tests/cost/claim_typed.kava	strip text
+oracles/middle/programs/kava/tests/corner-kept.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/allowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/array_length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/bound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/by_binding.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/by_binding_unique.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/callback_named.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/calls.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/claim_typed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/cliff.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/cost/composed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/cost/dedupe.kava	strip text
-oracles/middle/programs/kava/tests/cost/difference_number.kava	strip text
+oracles/middle/programs/kava/tests/cost/dedupe.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/difference_number.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/divided.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/cost/doubling.kava	strip text
-oracles/middle/programs/kava/tests/cost/floors.kava	strip text
-oracles/middle/programs/kava/tests/cost/fresh.kava	strip text
+oracles/middle/programs/kava/tests/cost/doubling.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/floors.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/fresh.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/halving.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/halving_cliff.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/cost/kept.kava	strip text
-oracles/middle/programs/kava/tests/cost/length_read.kava	strip text
-oracles/middle/programs/kava/tests/cost/lengths.kava	strip text
-oracles/middle/programs/kava/tests/cost/nested.kava	strip text
+oracles/middle/programs/kava/tests/cost/kept.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/length_read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/lengths.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/nested.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/owned.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/cost/reached.kava	strip text
-oracles/middle/programs/kava/tests/cost/required.kava	strip text
-oracles/middle/programs/kava/tests/cost/resolved.kava	strip text
-oracles/middle/programs/kava/tests/cost/shapes.kava	strip text
-oracles/middle/programs/kava/tests/cost/sorted.kava	strip text
-oracles/middle/programs/kava/tests/cost/spread_named.kava	strip text
-oracles/middle/programs/kava/tests/cost/traced.kava	strip text
+oracles/middle/programs/kava/tests/cost/reached.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/required.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/resolved.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/shapes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/sorted.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/spread_named.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/traced.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/traced_open.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/typed_cliff.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/cost/typed_counted.kava	strip text
-oracles/middle/programs/kava/tests/cost/unclaimed.kava	strip text
-oracles/middle/programs/kava/tests/dedupe.kava	strip text
+oracles/middle/programs/kava/tests/cost/typed_counted.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/unclaimed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/dedupe.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/drafts/contracts.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/drafts/violations.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/edge-guard-ghost-shadow.kava	strip text but for lines calling a later layer's edits
@@ -186,91 +186,91 @@ oracles/middle/programs/kava/tests/edge-guard-size.kava	strip text but for lines
 oracles/middle/programs/kava/tests/edge-guard-twice-in-scope.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/expect-program/main.kava	refused at typing
 oracles/middle/programs/kava/tests/expect-program/shapes.kava	strip text
-oracles/middle/programs/kava/tests/expect-reads.kava	strip text
-oracles/middle/programs/kava/tests/expect-runs.kava	strip text
-oracles/middle/programs/kava/tests/expect-same-line.kava	strip text
-oracles/middle/programs/kava/tests/expects.kava	strip text
-oracles/middle/programs/kava/tests/fib-i32-edge.kava	strip text
-oracles/middle/programs/kava/tests/fib-i64-edge.kava	strip text
-oracles/middle/programs/kava/tests/field-compound-item-trap.kava	strip text
-oracles/middle/programs/kava/tests/field-logical-item-trap.kava	strip text
-oracles/middle/programs/kava/tests/field-set-item-trap.kava	strip text
-oracles/middle/programs/kava/tests/field-set-object.kava	strip text
-oracles/middle/programs/kava/tests/flows.kava	strip text
-oracles/middle/programs/kava/tests/forward-parameter.kava	strip text
-oracles/middle/programs/kava/tests/ghosts.kava	strip text
-oracles/middle/programs/kava/tests/hoisted-after-return.kava	strip text
-oracles/middle/programs/kava/tests/hoisted-products.kava	strip text
-oracles/middle/programs/kava/tests/hoisting.kava	strip text
-oracles/middle/programs/kava/tests/holes-a02_alias_const.kava	strip text
-oracles/middle/programs/kava/tests/holes-a04_logical_object.kava	strip text
-oracles/middle/programs/kava/tests/holes-a11_closure_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-a12_this_field_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-a16_index_then_shrink.kava	strip text
-oracles/middle/programs/kava/tests/holes-a23_assign_expr_object.kava	strip text
-oracles/middle/programs/kava/tests/holes-e09_typed_fn_value_arg_callback.kava	strip text
-oracles/middle/programs/kava/tests/holes-h02_chain_reverse_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-h03_chain_map_get_alias.kava	strip text
-oracles/middle/programs/kava/tests/holes-j16_target_parens.kava	strip text
-oracles/middle/programs/kava/tests/holes-p01_store_past_end.kava	strip text
-oracles/middle/programs/kava/tests/holes-p02_store_at_length.kava	strip text
-oracles/middle/programs/kava/tests/holes-p18_record_field.kava	strip text
-oracles/middle/programs/kava/tests/holes-p21_fill_range.kava	strip text
-oracles/middle/programs/kava/tests/holes-p22_negative_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-p23_untyped_fn_writes.kava	strip text
-oracles/middle/programs/kava/tests/holes-p25_class_field.kava	strip text
-oracles/middle/programs/kava/tests/holes-p28_map_value_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-p31_loop_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-p32_param_store.kava	strip text
-oracles/middle/programs/kava/tests/holes-p33_top_level.kava	strip text
-oracles/middle/programs/kava/tests/holes-p34_string_items.kava	strip text
-oracles/middle/programs/kava/tests/holes-p35_record_items.kava	strip text
-oracles/middle/programs/kava/tests/holes-p41_row_of_grid.kava	strip text
-oracles/middle/programs/kava/tests/holes-p42_assign_value.kava	strip text
-oracles/middle/programs/kava/tests/holes-p43_hole_no_guard.kava	strip text
-oracles/middle/programs/kava/tests/holes-q01_chain_index_trap.kava	strip text
-oracles/middle/programs/kava/tests/holes-q02_chain_get_trap.kava	strip text
-oracles/middle/programs/kava/tests/holes-q03_chain_methods.kava	strip text
+oracles/middle/programs/kava/tests/expect-reads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/expect-runs.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/expect-same-line.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/expects.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/fib-i32-edge.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/fib-i64-edge.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/field-compound-item-trap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/field-logical-item-trap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/field-set-item-trap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/field-set-object.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/flows.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/forward-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/ghosts.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/hoisted-after-return.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/hoisted-products.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/hoisting.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a02_alias_const.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a04_logical_object.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a11_closure_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a12_this_field_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a16_index_then_shrink.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-a23_assign_expr_object.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-e09_typed_fn_value_arg_callback.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-h02_chain_reverse_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-h03_chain_map_get_alias.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-j16_target_parens.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p01_store_past_end.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p02_store_at_length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p18_record_field.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p21_fill_range.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p22_negative_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p23_untyped_fn_writes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p25_class_field.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p28_map_value_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p31_loop_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p32_param_store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p33_top_level.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p34_string_items.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p35_record_items.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p41_row_of_grid.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p42_assign_value.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-p43_hole_no_guard.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-q01_chain_index_trap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-q02_chain_get_trap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/holes-q03_chain_methods.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/index-of-from-wide.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/index-of-from.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/index-sums.kava	strip text
-oracles/middle/programs/kava/tests/inferred-array.kava	strip text
-oracles/middle/programs/kava/tests/inferred-join.kava	strip text
+oracles/middle/programs/kava/tests/index-sums.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/inferred-array.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/inferred-join.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/inline-past-conversions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/inlined-integers.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/integer-compound.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/integer-compound.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/integer-constant-divisions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/integer-divisions.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/integer-kinds.kava	strip text
+oracles/middle/programs/kava/tests/integer-kinds.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/integer-narrow-divisions.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/integer-negate.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/integer-power.kava	strip text
+oracles/middle/programs/kava/tests/integer-negate.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/integer-power.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/integer-reads.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/integer-select.kava	strip text
-oracles/middle/programs/kava/tests/integer-try.kava	strip text
+oracles/middle/programs/kava/tests/integer-select.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/integer-try.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/integer-zero.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/joins.kava	strip text
-oracles/middle/programs/kava/tests/jumps.kava	strip text
-oracles/middle/programs/kava/tests/labelled-return.kava	strip text
-oracles/middle/programs/kava/tests/lengths.kava	strip text
-oracles/middle/programs/kava/tests/lent-shadowed.kava	strip text
-oracles/middle/programs/kava/tests/literal-integer-spelled.kava	strip text
-oracles/middle/programs/kava/tests/loop-head-array.kava	strip text
-oracles/middle/programs/kava/tests/loop-head-default.kava	strip text
+oracles/middle/programs/kava/tests/joins.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/jumps.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/labelled-return.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/lengths.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/lent-shadowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/literal-integer-spelled.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/loop-head-array.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/loop-head-default.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/loop-take.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/map-entries.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/maps.kava	strip text
-oracles/middle/programs/kava/tests/math-members.kava	strip text
-oracles/middle/programs/kava/tests/math.kava	strip text
-oracles/middle/programs/kava/tests/method-typed-receiver.kava	strip text
-oracles/middle/programs/kava/tests/names-bound.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/number-to-string.kava	strip text
-oracles/middle/programs/kava/tests/own-scoped.kava	strip text
-oracles/middle/programs/kava/tests/owned.kava	strip text
-oracles/middle/programs/kava/tests/ownership.kava	strip text
-oracles/middle/programs/kava/tests/pattern-places.kava	strip text
-oracles/middle/programs/kava/tests/reads.kava	strip text
-oracles/middle/programs/kava/tests/record-index.kava	strip text
+oracles/middle/programs/kava/tests/maps.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/math-members.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/math.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/method-typed-receiver.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/names-bound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/number-to-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/own-scoped.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/owned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/ownership.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/pattern-places.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/reads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/record-index.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/alias-builtin.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/alias-class.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/alias-duplicate.kava	the reader's refusal
@@ -999,600 +999,600 @@ oracles/middle/programs/kava/tests/refused/unenforced-loop-cost-cubic.kava	refus
 oracles/middle/programs/kava/tests/refused/unenforced-loop-cost.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/unenforced-loop-invariant.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/unenforced-type.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/replace-all.kava	strip text
-oracles/middle/programs/kava/tests/requires-ranges.kava	strip text
-oracles/middle/programs/kava/tests/rest-copied.kava	strip text
-oracles/middle/programs/kava/tests/rest-parameters.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/replace-all.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/requires-ranges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/rest-copied.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/rest-parameters.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/search-property.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/searches-from-a-position.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/set-of-array.kava	strip text
+oracles/middle/programs/kava/tests/set-of-array.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/shared-division.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/shared-head-array.kava	strip text
-oracles/middle/programs/kava/tests/shared-head-product.kava	strip text
+oracles/middle/programs/kava/tests/shared-head-array.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/shared-head-product.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/sinking-after.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/sinking-squares.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/sinking-trap.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/sort-records-writes.kava	strip text
-oracles/middle/programs/kava/tests/sort-records.kava	strip text
-oracles/middle/programs/kava/tests/spread-literals.kava	strip text
-oracles/middle/programs/kava/tests/string-append.kava	strip text
-oracles/middle/programs/kava/tests/string-local-typed.kava	strip text
-oracles/middle/programs/kava/tests/string-order.kava	strip text
-oracles/middle/programs/kava/tests/string-walk.kava	strip text
-oracles/middle/programs/kava/tests/switch-returns.kava	strip text
-oracles/middle/programs/kava/tests/timers-as-loop.kava	strip text
-oracles/middle/programs/kava/tests/trap-add.kava	strip text
-oracles/middle/programs/kava/tests/trap-append-long.kava	strip text
-oracles/middle/programs/kava/tests/trap-compound.kava	strip text
-oracles/middle/programs/kava/tests/trap-corner-left.kava	strip text
-oracles/middle/programs/kava/tests/trap-corner-negative.kava	strip text
-oracles/middle/programs/kava/tests/trap-corner-overflow.kava	strip text
-oracles/middle/programs/kava/tests/trap-corner-product.kava	strip text
-oracles/middle/programs/kava/tests/trap-corner-side.kava	strip text
-oracles/middle/programs/kava/tests/trap-field.kava	strip text
+oracles/middle/programs/kava/tests/sort-records-writes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/sort-records.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/spread-literals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/string-append.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/string-local-typed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/string-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/string-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/switch-returns.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/timers-as-loop.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-add.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-append-long.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-compound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-corner-left.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-corner-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-corner-overflow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-corner-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-corner-side.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-field.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-floor-past.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-hoisted-product-alone.kava	strip text
-oracles/middle/programs/kava/tests/trap-hoisted-product.kava	strip text
-oracles/middle/programs/kava/tests/trap-in-literal-sum.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-called.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-difference-below.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-edges.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-negative.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-numbers-length.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-numbers-negative.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-numbers-past.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-shrunk.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-sum-at.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-sum-negative.kava	strip text
-oracles/middle/programs/kava/tests/trap-index-sum-past.kava	strip text
-oracles/middle/programs/kava/tests/trap-index.kava	strip text
-oracles/middle/programs/kava/tests/trap-inlined-i32-product.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/trap-inlined-i64-edge.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/trap-inlined-integer.kava	strip text
-oracles/middle/programs/kava/tests/trap-inlined-parameter-written.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-chain.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-difference.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-i32.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-product.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-sum.kava	strip text
-oracles/middle/programs/kava/tests/trap-integer-wrap.kava	strip text
-oracles/middle/programs/kava/tests/trap-less.kava	strip text
-oracles/middle/programs/kava/tests/trap-missing.kava	strip text
-oracles/middle/programs/kava/tests/trap-narrow.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/trap-negated.kava	strip text
-oracles/middle/programs/kava/tests/trap-nested-conversion.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/trap-hoisted-product-alone.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-hoisted-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-in-literal-sum.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-called.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-difference-below.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-numbers-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-numbers-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-numbers-past.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-shrunk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-sum-at.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-sum-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index-sum-past.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-index.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-inlined-i32-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-inlined-i64-edge.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-inlined-integer.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-inlined-parameter-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-chain.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-difference.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-i32.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-sum.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-integer-wrap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-less.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-missing.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-narrow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-negated.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-nested-conversion.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-nested-divisor.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-power-i32-low.kava	strip text
-oracles/middle/programs/kava/tests/trap-power-i32.kava	strip text
-oracles/middle/programs/kava/tests/trap-power-i64.kava	strip text
-oracles/middle/programs/kava/tests/trap-power-negative.kava	strip text
+oracles/middle/programs/kava/tests/trap-power-i32-low.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-power-i32.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-power-i64.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-power-negative.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-quotient-past.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-quotient-zero.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-remainder.kava	strip text
+oracles/middle/programs/kava/tests/trap-remainder.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-shared-division-joined.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-shared-division-zero.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-shared-head-product.kava	strip text
-oracles/middle/programs/kava/tests/trap-step-places.kava	strip text
-oracles/middle/programs/kava/tests/trap-step.kava	strip text
-oracles/middle/programs/kava/tests/trap-store-numbers-length.kava	strip text
-oracles/middle/programs/kava/tests/trap-store-numbers-negative.kava	strip text
-oracles/middle/programs/kava/tests/trap-store-parens.kava	strip text
-oracles/middle/programs/kava/tests/trap-store-receiver.kava	strip text
-oracles/middle/programs/kava/tests/trap-store.kava	strip text
+oracles/middle/programs/kava/tests/trap-shared-head-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-step-places.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-step.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-store-numbers-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-store-numbers-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-store-parens.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-store-receiver.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/trap-store.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-take-missing.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-times.kava	strip text
+oracles/middle/programs/kava/tests/trap-times.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/trap-walk-conversion.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/trap-whole.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/trap-whole.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/typed.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/updates.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-arguments.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-booleans.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-bytes.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-empty-untyped.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-free.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-join.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-kinds.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-literal.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-nested.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-objects.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-push.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/array-span.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-strings.kava	strip text
-oracles/middle/programs/kava/tests/wasm/array-walk.kava	strip text
-oracles/middle/programs/kava/tests/wasm/bitwise.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/boolean-functions.kava	strip text
-oracles/middle/programs/kava/tests/wasm/boolean-locals.kava	strip text
-oracles/middle/programs/kava/tests/wasm/boolean-printing.kava	strip text
-oracles/middle/programs/kava/tests/wasm/branch-free.kava	strip text
-oracles/middle/programs/kava/tests/wasm/calls.kava	strip text
+oracles/middle/programs/kava/tests/updates.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-arguments.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-booleans.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-bytes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-empty-untyped.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-join.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-objects.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-span.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/array-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/bitwise.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/boolean-functions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/boolean-locals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/boolean-printing.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/branch-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/calls.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/constant-divisors.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/div-rem-pairs.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/fib-iterative.kava	strip text
-oracles/middle/programs/kava/tests/wasm/fib-recursive.kava	strip text
-oracles/middle/programs/kava/tests/wasm/fib-remainder.kava	strip text
-oracles/middle/programs/kava/tests/wasm/header-reads.kava	strip text
-oracles/middle/programs/kava/tests/wasm/hoisted-product-fits.kava	strip text
+oracles/middle/programs/kava/tests/wasm/fib-iterative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/fib-recursive.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/fib-remainder.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/header-reads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/hoisted-product-fits.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/integer-checked.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/integer-edges.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/integer-floor.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/integer-ops.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/integer-parameters.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/integer-product.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/integer-select.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/wasm/integer-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/integer-floor.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/integer-ops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/integer-parameters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/integer-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/integer-select.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/integer-under-conversion.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/integer-wrap.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/loop-invariant.kava	strip text
-oracles/middle/programs/kava/tests/wasm/math-edges.kava	strip text
-oracles/middle/programs/kava/tests/wasm/nested-loops.kava	strip text
-oracles/middle/programs/kava/tests/wasm/number-sweep.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/number-text-joined.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/number-text.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-fields.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-functions.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-heap.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-literal.kava	strip text
+oracles/middle/programs/kava/tests/wasm/loop-invariant.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/math-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/nested-loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/number-sweep.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/number-text-joined.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/number-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-functions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-heap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-literal.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/object-sat-push.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/object-scalar-branch.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-scalar-identity.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-scalar-written.kava	strip text
-oracles/middle/programs/kava/tests/wasm/object-scalar.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/owned-again.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/owned-free.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/pass-reset.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/pattern-item-read.kava	strip text
-oracles/middle/programs/kava/tests/wasm/printing.kava	strip text
-oracles/middle/programs/kava/tests/wasm/process-argv.kava	strip text
+oracles/middle/programs/kava/tests/wasm/object-scalar-branch.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-scalar-identity.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-scalar-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/object-scalar.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/owned-again.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/owned-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/pass-reset.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/pattern-item-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/printing.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/process-argv.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/quotient-edges.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/quotient-remainder.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/string-calls.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-char-codes.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-compare.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-concat.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/string-grow.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-length.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-order.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-owned.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/string-printing.kava	strip text
+oracles/middle/programs/kava/tests/wasm/string-calls.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-char-codes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-compare.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-concat.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-grow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-owned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-printing.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/string-search.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/wasm/string-slice-beside-pair.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-slice.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-utf16.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string-walk.kava	strip text
-oracles/middle/programs/kava/tests/wasm/string.kava	strip text
-oracles/middle/programs/kava/tests/wasm/template-literals.kava	strip text once the proved conversions are erased
-oracles/middle/programs/kava/tests/wasm/top-level-constants.kava	strip text
-oracles/middle/programs/kava/tests/wasm/walks-counted.kava	strip text
-oracles/middle/programs/kava/tests/wasm/words-nested.kava	strip text
-oracles/middle/programs/kava/tests/wasm/words-returned.kava	strip text
-oracles/middle/programs/kava/tests/wasm/words.kava	strip text
-oracles/middle/programs/kava/tests/widening.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-call.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-capture.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-field.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-printed.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-spread.kava	strip text
-oracles/middle/programs/kava/tests/words-fallback-walked-rows.kava	strip text
-oracles/middle/programs/kava/tests/words-for-of-sum.kava	strip text
-oracles/middle/programs/kava/tests/words-for-of.kava	strip text
-oracles/middle/programs/kava/tests/words-i64.kava	strip text
-oracles/middle/programs/kava/tests/words-ranged-parameter.kava	strip text
+oracles/middle/programs/kava/tests/wasm/string-slice-beside-pair.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-slice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-utf16.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/template-literals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/top-level-constants.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/walks-counted.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/words-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/words-returned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/wasm/words.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/widening.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-call.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-capture.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-field.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-printed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-spread.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-fallback-walked-rows.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-for-of-sum.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-for-of.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-i64.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-ranged-parameter.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/words-ranged-widened.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/words-ranged.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/words-rest-parameter.kava	strip text
-oracles/middle/programs/kava/tests/words-swap.kava	strip text
+oracles/middle/programs/kava/tests/words-rest-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/words-swap.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wraps.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/all_features_city_day.kava	refused at typing
-oracles/middle/programs/playground_kava_programs/arrow_keys_coin_game.kava	strip text
+oracles/middle/programs/playground_kava_programs/arrow_keys_coin_game.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava	refused at an earlier step
 oracles/middle/programs/playground_kava_programs/bouncing_ball.kava	strip text
-oracles/middle/programs/playground_kava_programs/click_to_place_dots.kava	strip text
-oracles/middle/programs/playground_kava_programs/closures.kava	strip text
-oracles/middle/programs/playground_kava_programs/countdown_on_timers.kava	strip text
-oracles/middle/programs/playground_kava_programs/fib.kava	strip text
-oracles/middle/programs/playground_kava_programs/garbage_collection.kava	strip text
-oracles/middle/programs/playground_kava_programs/garbage_collection_heard.kava	strip text
-oracles/middle/programs/playground_kava_programs/maps_patterns_and_errors.kava	strip text
-oracles/middle/programs/playground_kava_programs/quicksort.kava	strip text
-oracles/middle/programs/playground_kava_programs/shopping_cart_ownership.kava	strip text
+oracles/middle/programs/playground_kava_programs/click_to_place_dots.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/closures.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/countdown_on_timers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/fib.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/garbage_collection.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/garbage_collection_heard.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/maps_patterns_and_errors.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/quicksort.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/shopping_cart_ownership.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/starfield.kava	strip text
-oracles/middle/programs/playground_kava_programs/timers.kava	strip text
-oracles/middle/programs/playground_kava_programs/turtle_spiral.kava	strip text
-oracles/middle/programs/playground_kava_programs/types_contracts_and_cost_claims.kava	strip text
-oracles/middle/programs/playground_kava_programs/word_count.kava	strip text
-oracles/middle/programs/wasm/tests/array-arguments.kava	strip text
-oracles/middle/programs/wasm/tests/array-booleans.kava	strip text
-oracles/middle/programs/wasm/tests/array-bytes.kava	strip text
-oracles/middle/programs/wasm/tests/array-empty-untyped.kava	strip text
-oracles/middle/programs/wasm/tests/array-free.kava	strip text
-oracles/middle/programs/wasm/tests/array-join.kava	strip text
-oracles/middle/programs/wasm/tests/array-kinds.kava	strip text
-oracles/middle/programs/wasm/tests/array-literal.kava	strip text
-oracles/middle/programs/wasm/tests/array-nested.kava	strip text
-oracles/middle/programs/wasm/tests/array-objects.kava	strip text
-oracles/middle/programs/wasm/tests/array-push.kava	strip text
-oracles/middle/programs/wasm/tests/array-span.kava	strip text
-oracles/middle/programs/wasm/tests/array-strings.kava	strip text
-oracles/middle/programs/wasm/tests/array-walk.kava	strip text
-oracles/middle/programs/wasm/tests/bitwise.kava	strip text
-oracles/middle/programs/wasm/tests/boolean-functions.kava	strip text
-oracles/middle/programs/wasm/tests/boolean-locals.kava	strip text
-oracles/middle/programs/wasm/tests/branch-free.kava	strip text
-oracles/middle/programs/wasm/tests/calls.kava	strip text
-oracles/middle/programs/wasm/tests/class-fields.kava	strip text
-oracles/middle/programs/wasm/tests/classes.kava	strip text
-oracles/middle/programs/wasm/tests/constant-divisors.kava	strip text
-oracles/middle/programs/wasm/tests/div-rem-pairs.kava	strip text
-oracles/middle/programs/wasm/tests/fib-iterative.kava	strip text
-oracles/middle/programs/wasm/tests/fib-recursive.kava	strip text
-oracles/middle/programs/wasm/tests/fib-remainder.kava	strip text
-oracles/middle/programs/wasm/tests/header-reads.kava	strip text
-oracles/middle/programs/wasm/tests/hoisted-product-fits.kava	strip text
-oracles/middle/programs/wasm/tests/integer-checked.kava	strip text
-oracles/middle/programs/wasm/tests/integer-edges.kava	strip text
-oracles/middle/programs/wasm/tests/integer-floor.kava	strip text
-oracles/middle/programs/wasm/tests/integer-ops.kava	strip text
-oracles/middle/programs/wasm/tests/integer-parameters.kava	strip text
-oracles/middle/programs/wasm/tests/integer-product.kava	strip text
-oracles/middle/programs/wasm/tests/integer-select.kava	strip text
-oracles/middle/programs/wasm/tests/integer-under-conversion.kava	strip text
-oracles/middle/programs/wasm/tests/integer-wrap.kava	strip text
-oracles/middle/programs/wasm/tests/loop-invariant.kava	strip text
-oracles/middle/programs/wasm/tests/math-edges.kava	strip text
-oracles/middle/programs/wasm/tests/nested-loops.kava	strip text
-oracles/middle/programs/wasm/tests/new-map.kava	strip text
-oracles/middle/programs/wasm/tests/number-sweep.kava	strip text
-oracles/middle/programs/wasm/tests/number-text-joined.kava	strip text
-oracles/middle/programs/wasm/tests/number-text.kava	strip text
-oracles/middle/programs/wasm/tests/object-fields.kava	strip text
-oracles/middle/programs/wasm/tests/object-functions.kava	strip text
-oracles/middle/programs/wasm/tests/object-heap.kava	strip text
-oracles/middle/programs/wasm/tests/object-literal.kava	strip text
-oracles/middle/programs/wasm/tests/object-scalar-branch.kava	strip text
-oracles/middle/programs/wasm/tests/object-scalar-identity.kava	strip text
-oracles/middle/programs/wasm/tests/object-scalar-written.kava	strip text
-oracles/middle/programs/wasm/tests/object-scalar.kava	strip text
-oracles/middle/programs/wasm/tests/owned-again.kava	strip text
-oracles/middle/programs/wasm/tests/owned-free.kava	strip text
-oracles/middle/programs/wasm/tests/pass-reset.kava	strip text
-oracles/middle/programs/wasm/tests/pattern-item-read.kava	strip text
-oracles/middle/programs/wasm/tests/process-argv.kava	strip text
-oracles/middle/programs/wasm/tests/quotient-edges.kava	strip text
-oracles/middle/programs/wasm/tests/quotient-remainder.kava	strip text
+oracles/middle/programs/playground_kava_programs/timers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/turtle_spiral.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/types_contracts_and_cost_claims.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/playground_kava_programs/word_count.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-arguments.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-booleans.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-bytes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-empty-untyped.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-join.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-objects.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-span.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/array-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/bitwise.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/boolean-functions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/boolean-locals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/branch-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/calls.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/class-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/classes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/constant-divisors.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/div-rem-pairs.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/fib-iterative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/fib-recursive.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/fib-remainder.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/header-reads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/hoisted-product-fits.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-checked.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-floor.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-ops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-parameters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-select.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-under-conversion.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/integer-wrap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/loop-invariant.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/math-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/nested-loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/new-map.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/number-sweep.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/number-text-joined.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/number-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-functions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-heap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-scalar-branch.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-scalar-identity.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-scalar-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/object-scalar.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/owned-again.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/owned-free.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/pass-reset.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/pattern-item-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/process-argv.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/quotient-edges.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/quotient-remainder.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/array-join-default.kava	refused at typing
-oracles/middle/programs/wasm/tests/refused/array-join-numbers.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-literal-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-parameter-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-pop-proved-loop.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-printed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-push-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-push-number-first.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-shapes.kava	strip text
-oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	strip text
-oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/class-extends.kava	strip text
-oracles/middle/programs/wasm/tests/refused/class-fields.kava	strip text
-oracles/middle/programs/wasm/tests/refused/classes.kava	strip text
-oracles/middle/programs/wasm/tests/refused/closure.kava	strip text
-oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	strip text
-oracles/middle/programs/wasm/tests/refused/constant-changed.kava	strip text
+oracles/middle/programs/wasm/tests/refused/array-join-numbers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-literal-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-parameter-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-pop-proved-loop.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-printed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-push-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-push-number-first.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-shapes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/class-extends.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/class-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/classes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/closure.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/constant-changed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/loop-bound-number-length.kava	refused at typing
-oracles/middle/programs/wasm/tests/refused/math-random.kava	strip text
+oracles/middle/programs/wasm/tests/refused/math-random.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/named-function-expression.kava	refused at typing
-oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-key-added.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-key-missing.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-method.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-printed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-shapes.kava	strip text
-oracles/middle/programs/wasm/tests/refused/object-spread.kava	strip text
-oracles/middle/programs/wasm/tests/refused/pattern-name-unproved.kava	strip text
-oracles/middle/programs/wasm/tests/refused/set-untyped.kava	strip text
+oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-key-added.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-key-missing.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-method.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-printed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-shapes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/object-spread.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/pattern-name-unproved.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/set-untyped.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/string-lone-surrogate.kava	the reader's refusal
-oracles/middle/programs/wasm/tests/refused/string-mixed.kava	strip text
-oracles/middle/programs/wasm/tests/refused/string-order-mixed.kava	strip text
+oracles/middle/programs/wasm/tests/refused/string-mixed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/string-order-mixed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/string-slice-index.kava	refused at arity
 oracles/middle/programs/wasm/tests/refused/string-slice-many.kava	refused at arity
-oracles/middle/programs/wasm/tests/refused/template-array.kava	strip text
-oracles/middle/programs/wasm/tests/string-calls.kava	strip text
-oracles/middle/programs/wasm/tests/string-char-codes.kava	strip text
-oracles/middle/programs/wasm/tests/string-compare.kava	strip text
-oracles/middle/programs/wasm/tests/string-concat.kava	strip text
-oracles/middle/programs/wasm/tests/string-grow.kava	strip text
-oracles/middle/programs/wasm/tests/string-length.kava	strip text
-oracles/middle/programs/wasm/tests/string-order.kava	strip text
-oracles/middle/programs/wasm/tests/string-owned.kava	strip text
-oracles/middle/programs/wasm/tests/string-printing.kava	strip text
+oracles/middle/programs/wasm/tests/refused/template-array.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-calls.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-char-codes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-compare.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-concat.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-grow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-owned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-printing.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/string-search.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/wasm/tests/string-slice-beside-pair.kava	strip text
-oracles/middle/programs/wasm/tests/string-slice.kava	strip text
-oracles/middle/programs/wasm/tests/string-utf16.kava	strip text
-oracles/middle/programs/wasm/tests/string-walk.kava	strip text
-oracles/middle/programs/wasm/tests/template-literals.kava	strip text
-oracles/middle/programs/wasm/tests/top-level-constants.kava	strip text
-oracles/middle/programs/wasm/tests/traps/branch-free-outside.kava	strip text
-oracles/middle/programs/wasm/tests/traps/bytes-outside.kava	strip text
+oracles/middle/programs/wasm/tests/string-slice-beside-pair.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-slice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-utf16.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/string-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/template-literals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/top-level-constants.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/branch-free-outside.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/bytes-outside.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/div-floor-i32.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/div-floor-zero.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/div-rem-zero.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/div-trunc-i32.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/div-trunc-zero.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/wasm/tests/traps/hoisted-product.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i32-add.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i32-product.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i32-step.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-add.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-product-later.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-product-wrap.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-product.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-step-at-most.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-step-written.kava	strip text
-oracles/middle/programs/wasm/tests/traps/i64-step.kava	strip text
-oracles/middle/programs/wasm/tests/traps/index-difference-below.kava	strip text
-oracles/middle/programs/wasm/tests/traps/index-difference-past-range.kava	strip text
-oracles/middle/programs/wasm/tests/traps/index-sum-outside.kava	strip text
-oracles/middle/programs/wasm/tests/traps/index-sum-past-range.kava	strip text
-oracles/middle/programs/wasm/tests/traps/item-outside.kava	strip text
-oracles/middle/programs/wasm/tests/traps/number-text.kava	strip text
+oracles/middle/programs/wasm/tests/traps/hoisted-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i32-add.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i32-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i32-step.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-add.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-product-later.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-product-wrap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-step-at-most.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-step-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/i64-step.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/index-difference-below.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/index-difference-past-range.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/index-sum-outside.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/index-sum-past-range.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/item-outside.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/number-text.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/rem-div-zero.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/wasm/tests/traps/remainder-literal-zero.kava	strip text
-oracles/middle/programs/wasm/tests/traps/remainder-zero.kava	strip text
-oracles/middle/programs/wasm/tests/traps/select-product.kava	strip text
-oracles/middle/programs/wasm/tests/traps/slice-inside-pair.kava	strip text
-oracles/middle/programs/wasm/tests/traps/span-below-zero.kava	strip text
-oracles/middle/programs/wasm/tests/traps/span-past-end.kava	strip text
-oracles/middle/programs/wasm/tests/traps/store-chained.kava	strip text
-oracles/middle/programs/wasm/tests/traps/store-key-read.kava	strip text
-oracles/middle/programs/wasm/tests/traps/store-literal.kava	strip text
-oracles/middle/programs/wasm/tests/traps/store-outside.kava	strip text
-oracles/middle/programs/wasm/tests/traps/store-ternary.kava	strip text
+oracles/middle/programs/wasm/tests/traps/remainder-literal-zero.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/remainder-zero.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/select-product.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/slice-inside-pair.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/span-below-zero.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/span-past-end.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/store-chained.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/store-key-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/store-literal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/store-outside.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/store-ternary.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/traps/sum-under-conversion.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/wasm/tests/traps/to-i32.kava	strip text once the proved conversions are erased
-oracles/middle/programs/wasm/tests/traps/words-read-outside.kava	strip text
-oracles/middle/programs/wasm/tests/walks-counted.kava	strip text
-oracles/middle/programs/wasm/tests/words-nested.kava	strip text
-oracles/middle/programs/wasm/tests/words-returned.kava	strip text
-oracles/middle/programs/wasm/tests/words.kava	strip text
-oracles/middle/programs/x86/tests/alloc-classes.kava	strip text
-oracles/middle/programs/x86/tests/argv-constants-call.kava	strip text
-oracles/middle/programs/x86/tests/argv-constants.kava	strip text
-oracles/middle/programs/x86/tests/array-callbacks-length.kava	strip text
-oracles/middle/programs/x86/tests/array-fill.kava	strip text
-oracles/middle/programs/x86/tests/array-from-length-kinds.kava	strip text
-oracles/middle/programs/x86/tests/array-from-length.kava	strip text
-oracles/middle/programs/x86/tests/array-methods.kava	strip text
-oracles/middle/programs/x86/tests/array-walks.kava	strip text
-oracles/middle/programs/x86/tests/arrays-objects.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-integers.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-try.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-value-words.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-values.kava	strip text
-oracles/middle/programs/x86/tests/builtins.kava	strip text
-oracles/middle/programs/x86/tests/carried-registers.kava	strip text
-oracles/middle/programs/x86/tests/class-fields.kava	strip text
-oracles/middle/programs/x86/tests/class-methods.kava	strip text
-oracles/middle/programs/x86/tests/class-shadow.kava	strip text
-oracles/middle/programs/x86/tests/classes.kava	strip text
-oracles/middle/programs/x86/tests/closures.kava	strip text
+oracles/middle/programs/wasm/tests/traps/to-i32.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/traps/words-read-outside.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/walks-counted.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/words-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/words-returned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/words.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/alloc-classes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/argv-constants-call.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/argv-constants.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-callbacks-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-fill.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-from-length-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-from-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-methods.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/array-walks.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/arrays-objects.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/bitwise-integers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/bitwise-try.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/bitwise-value-words.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/bitwise-values.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/builtins.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/carried-registers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/class-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/class-methods.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/class-shadow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/classes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/closures.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/coercion.kava	refused at an earlier step
-oracles/middle/programs/x86/tests/collections-big.kava	strip text
-oracles/middle/programs/x86/tests/collections-fast.kava	strip text
-oracles/middle/programs/x86/tests/collections-hashed.kava	strip text
-oracles/middle/programs/x86/tests/collections.kava	strip text
-oracles/middle/programs/x86/tests/columns.kava	strip text
-oracles/middle/programs/x86/tests/console-percent.kava	strip text
-oracles/middle/programs/x86/tests/constant-capture.kava	strip text
-oracles/middle/programs/x86/tests/conversion-passed-over.kava	strip text
-oracles/middle/programs/x86/tests/conversions.kava	strip text
-oracles/middle/programs/x86/tests/counted-walks.kava	strip text
-oracles/middle/programs/x86/tests/cycles.kava	strip text
-oracles/middle/programs/x86/tests/date-now.kava	strip text
-oracles/middle/programs/x86/tests/element-kinds.kava	strip text
-oracles/middle/programs/x86/tests/equal-jumps.kava	strip text
-oracles/middle/programs/x86/tests/equal-values.kava	strip text
-oracles/middle/programs/x86/tests/exceptions.kava	strip text
-oracles/middle/programs/x86/tests/fib.kava	strip text
-oracles/middle/programs/x86/tests/frame-values.kava	strip text
-oracles/middle/programs/x86/tests/fround.kava	strip text
-oracles/middle/programs/x86/tests/guarded-arrays.kava	strip text
-oracles/middle/programs/x86/tests/heap-large-blocks.kava	strip text
-oracles/middle/programs/x86/tests/index-checks.kava	strip text
-oracles/middle/programs/x86/tests/index-kinds.kava	strip text
-oracles/middle/programs/x86/tests/index-strings.kava	strip text
-oracles/middle/programs/x86/tests/index-update.kava	strip text
-oracles/middle/programs/x86/tests/inline-as-value.kava	strip text
-oracles/middle/programs/x86/tests/inline-constructors.kava	strip text
-oracles/middle/programs/x86/tests/inline-leaf.kava	strip text
-oracles/middle/programs/x86/tests/inline-result-double.kava	strip text
-oracles/middle/programs/x86/tests/inline-result-integer.kava	strip text
-oracles/middle/programs/x86/tests/inline-share.kava	strip text
-oracles/middle/programs/x86/tests/inline-small.kava	strip text
-oracles/middle/programs/x86/tests/inline-too-big.kava	strip text
-oracles/middle/programs/x86/tests/inline-try.kava	strip text
-oracles/middle/programs/x86/tests/inline-two-kinds.kava	strip text
-oracles/middle/programs/x86/tests/int32-items-loops.kava	strip text
-oracles/middle/programs/x86/tests/int32-items.kava	strip text
-oracles/middle/programs/x86/tests/integer-arrays-missed.kava	strip text
-oracles/middle/programs/x86/tests/integer-arrays.kava	strip text
-oracles/middle/programs/x86/tests/integer-compared.kava	strip text
-oracles/middle/programs/x86/tests/integer-counters.kava	strip text
-oracles/middle/programs/x86/tests/integer-division-32.kava	strip text
-oracles/middle/programs/x86/tests/integer-division.kava	strip text
-oracles/middle/programs/x86/tests/integer-length-bounds.kava	strip text
-oracles/middle/programs/x86/tests/integer-not-equal.kava	strip text
-oracles/middle/programs/x86/tests/integer-parameters.kava	strip text
-oracles/middle/programs/x86/tests/integer-select.kava	strip text
-oracles/middle/programs/x86/tests/integer-threading.kava	strip text
-oracles/middle/programs/x86/tests/integer-thresholds.kava	strip text
-oracles/middle/programs/x86/tests/integers.kava	strip text
-oracles/middle/programs/x86/tests/join-deep-caught.kava	strip text
-oracles/middle/programs/x86/tests/join.kava	strip text
-oracles/middle/programs/x86/tests/kava/boxed-owned.kava	strip text
+oracles/middle/programs/x86/tests/collections-big.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/collections-fast.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/collections-hashed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/collections.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/columns.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/console-percent.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/constant-capture.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/conversion-passed-over.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/conversions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/counted-walks.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/cycles.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/date-now.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/element-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/equal-jumps.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/equal-values.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/exceptions.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/fib.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/frame-values.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/fround.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/guarded-arrays.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/heap-large-blocks.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/index-checks.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/index-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/index-strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/index-update.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-as-value.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-constructors.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-leaf.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-result-double.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-result-integer.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-share.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-small.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-too-big.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-try.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/inline-two-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/int32-items-loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/int32-items.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-arrays-missed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-arrays.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-compared.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-counters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-division-32.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-division.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-length-bounds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-not-equal.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-parameters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-select.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-threading.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integer-thresholds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/integers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/join-deep-caught.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/join.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kava/boxed-owned.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/kava/integer-count-nested.kava	refused at typing
 oracles/middle/programs/x86/tests/kava/integer-count.kava	refused at typing
-oracles/middle/programs/x86/tests/kept-hashes.kava	strip text
-oracles/middle/programs/x86/tests/kinds-many-callers.kava	strip text
-oracles/middle/programs/x86/tests/kinds-result-into-parameter.kava	strip text
-oracles/middle/programs/x86/tests/kinds-settle-to-number.kava	strip text
-oracles/middle/programs/x86/tests/kinds-two-function-cycle.kava	strip text
-oracles/middle/programs/x86/tests/kinds-widen-to-value.kava	strip text
-oracles/middle/programs/x86/tests/lazy-sweep-churn.kava	strip text
-oracles/middle/programs/x86/tests/lazy-sweep.kava	strip text
-oracles/middle/programs/x86/tests/loop-bounds.kava	strip text
-oracles/middle/programs/x86/tests/loop-invariant-fields.kava	strip text
-oracles/middle/programs/x86/tests/loop-invariants.kava	strip text
-oracles/middle/programs/x86/tests/loop-kind.kava	strip text
-oracles/middle/programs/x86/tests/loops-many-heads.kava	strip text
-oracles/middle/programs/x86/tests/loops.kava	strip text
-oracles/middle/programs/x86/tests/many-lines.kava	strip text
-oracles/middle/programs/x86/tests/math-pure.kava	strip text
-oracles/middle/programs/x86/tests/math-rounding.kava	strip text
-oracles/middle/programs/x86/tests/member-compound.kava	strip text
-oracles/middle/programs/x86/tests/method-lookup-nullish.kava	strip text
-oracles/middle/programs/x86/tests/method_near_misses.kava	strip text
-oracles/middle/programs/x86/tests/methods.kava	strip text
-oracles/middle/programs/x86/tests/negate-zero.kava	strip text
-oracles/middle/programs/x86/tests/number-arrays-missed.kava	strip text
-oracles/middle/programs/x86/tests/number-arrays.kava	strip text
-oracles/middle/programs/x86/tests/number-reading.kava	strip text
-oracles/middle/programs/x86/tests/number-text-many.kava	strip text
-oracles/middle/programs/x86/tests/number-text.kava	strip text
-oracles/middle/programs/x86/tests/numbers.kava	strip text
-oracles/middle/programs/x86/tests/object-keys-order.kava	strip text
-oracles/middle/programs/x86/tests/object-literals.kava	strip text
-oracles/middle/programs/x86/tests/object-table.kava	strip text
-oracles/middle/programs/x86/tests/odd-places.kava	strip text
-oracles/middle/programs/x86/tests/one-byte-concat.kava	strip text
-oracles/middle/programs/x86/tests/one-byte-strings.kava	strip text
-oracles/middle/programs/x86/tests/operators.kava	strip text
-oracles/middle/programs/x86/tests/parameters.kava	strip text
-oracles/middle/programs/x86/tests/places-made-numbers.kava	strip text
-oracles/middle/programs/x86/tests/printed-cycle-dropped.kava	strip text
-oracles/middle/programs/x86/tests/process-argv-given.kava	strip text
-oracles/middle/programs/x86/tests/process-argv.kava	strip text
-oracles/middle/programs/x86/tests/property-update.kava	strip text
-oracles/middle/programs/x86/tests/prototype-names.kava	strip text
-oracles/middle/programs/x86/tests/push-fast.kava	strip text
-oracles/middle/programs/x86/tests/refused/anonymous-function-named-by-place.kava	strip text
-oracles/middle/programs/x86/tests/refused/arity.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	strip text
-oracles/middle/programs/x86/tests/refused/array-method.kava	strip text
+oracles/middle/programs/x86/tests/kept-hashes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kinds-many-callers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kinds-result-into-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kinds-settle-to-number.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kinds-two-function-cycle.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/kinds-widen-to-value.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/lazy-sweep-churn.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/lazy-sweep.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loop-bounds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loop-invariant-fields.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loop-invariants.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loop-kind.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loops-many-heads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/many-lines.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/math-pure.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/math-rounding.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/member-compound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/method-lookup-nullish.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/method_near_misses.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/methods.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/negate-zero.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/number-arrays-missed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/number-arrays.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/number-reading.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/number-text-many.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/number-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/numbers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/object-keys-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/object-literals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/object-table.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/odd-places.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/one-byte-concat.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/one-byte-strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/operators.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/parameters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/places-made-numbers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/printed-cycle-dropped.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/process-argv-given.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/process-argv.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/property-update.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/prototype-names.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/push-fast.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/anonymous-function-named-by-place.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/arity.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/array-method.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused at an earlier step
-oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	strip text
-oracles/middle/programs/x86/tests/refused/bitwise-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/bitwise-value-boolean.kava	strip text
-oracles/middle/programs/x86/tests/refused/bitwise-value-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/bitwise-value-undefined.kava	strip text
-oracles/middle/programs/x86/tests/refused/call-not-function.kava	strip text
-oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	strip text
-oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	strip text
-oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	strip text
-oracles/middle/programs/x86/tests/refused/class-instance-printed.kava	strip text
+oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/bitwise-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/bitwise-value-boolean.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/bitwise-value-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/bitwise-value-undefined.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/call-not-function.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/class-instance-printed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/console-format-spread.kava	strip text
-oracles/middle/programs/x86/tests/refused/console-format.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-join.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-plus.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-template.kava	strip text
-oracles/middle/programs/x86/tests/refused/conversion-value-of-after.kava	strip text
-oracles/middle/programs/x86/tests/refused/date-new.kava	strip text
-oracles/middle/programs/x86/tests/refused/date-property.kava	strip text
-oracles/middle/programs/x86/tests/refused/error-written.kava	strip text
-oracles/middle/programs/x86/tests/refused/function-plus.kava	strip text
-oracles/middle/programs/x86/tests/refused/function-text.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-key-fraction.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-key-leading-zero.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-key-negative.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-of-number.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-update-missing.kava	strip text
-oracles/middle/programs/x86/tests/refused/index-update-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	strip text
-oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	strip text
-oracles/middle/programs/x86/tests/refused/integer-key.kava	strip text
+oracles/middle/programs/x86/tests/refused/console-format.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-join.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-plus.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-template.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/conversion-value-of-after.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/date-new.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/date-property.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/error-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/function-plus.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/function-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-key-fraction.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-key-leading-zero.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-key-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-of-number.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-update-missing.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/index-update-string.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/integer-key.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	strip text
-oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	strip text
-oracles/middle/programs/x86/tests/refused/join-deep.kava	strip text
-oracles/middle/programs/x86/tests/refused/join-separator.kava	strip text
-oracles/middle/programs/x86/tests/refused/loop-widenings.kava	strip text
-oracles/middle/programs/x86/tests/refused/many-items.kava	strip text
-oracles/middle/programs/x86/tests/refused/map-get-read.kava	strip text
-oracles/middle/programs/x86/tests/refused/map-shrinking.kava	strip text
-oracles/middle/programs/x86/tests/refused/math-value-of.kava	strip text
-oracles/middle/programs/x86/tests/refused/not-ascii.kava	strip text
-oracles/middle/programs/x86/tests/refused/number-digits.kava	strip text
-oracles/middle/programs/x86/tests/refused/number-fraction.kava	strip text
-oracles/middle/programs/x86/tests/refused/number-to-string-fraction.kava	strip text
-oracles/middle/programs/x86/tests/refused/number-to-string-radix.kava	strip text
-oracles/middle/programs/x86/tests/refused/numbers-read-loop-stop.kava	strip text
-oracles/middle/programs/x86/tests/refused/numbers-read-past-end.kava	strip text
-oracles/middle/programs/x86/tests/refused/object-pattern-null.kava	strip text
-oracles/middle/programs/x86/tests/refused/parse-int-number.kava	strip text
-oracles/middle/programs/x86/tests/refused/parse-int-past.kava	strip text
-oracles/middle/programs/x86/tests/refused/place-number-text.kava	strip text
-oracles/middle/programs/x86/tests/refused/process-argv-wide.kava	strip text
+oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/join-deep.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/join-separator.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/loop-widenings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/many-items.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/map-get-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/map-shrinking.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/math-value-of.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/not-ascii.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/number-digits.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/number-fraction.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/number-to-string-fraction.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/number-to-string-radix.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/numbers-read-loop-stop.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/numbers-read-past-end.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/object-pattern-null.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/parse-int-number.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/parse-int-past.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/place-number-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/process-argv-wide.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/process-exit.kava	strip text
-oracles/middle/programs/x86/tests/refused/property-update-undefined.kava	strip text
-oracles/middle/programs/x86/tests/refused/prototype-name-constructor.kava	strip text
+oracles/middle/programs/x86/tests/refused/property-update-undefined.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/prototype-name-constructor.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/prototype-name-read.kava	refused at an earlier step
-oracles/middle/programs/x86/tests/refused/reduce-empty.kava	strip text
-oracles/middle/programs/x86/tests/refused/refused-caller.kava	strip text
-oracles/middle/programs/x86/tests/refused/remainder.kava	strip text
-oracles/middle/programs/x86/tests/refused/sort-answer-text.kava	strip text
-oracles/middle/programs/x86/tests/refused/sort-length-write.kava	strip text
-oracles/middle/programs/x86/tests/refused/stack-overflow.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-affix-place.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-at-read.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-concat-value.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-method-array.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-pad-fill.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-repeat-fraction.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-repeat-long.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-repeat-negative.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-replace-all-empty.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-slice-place.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-split-limit.kava	strip text
-oracles/middle/programs/x86/tests/refused/timer-arguments.kava	strip text
-oracles/middle/programs/x86/tests/refused/typeof-date.kava	strip text
-oracles/middle/programs/x86/tests/refused/typeof-json.kava	strip text
-oracles/middle/programs/x86/tests/refused/uncaught.kava	strip text
-oracles/middle/programs/x86/tests/refused/undeclared-read.kava	strip text
-oracles/middle/programs/x86/tests/refused/value-arithmetic.kava	strip text
-oracles/middle/programs/x86/tests/remainder-constant.kava	strip text
-oracles/middle/programs/x86/tests/remainder-for-of.kava	strip text
-oracles/middle/programs/x86/tests/result-to-parameter.kava	strip text
-oracles/middle/programs/x86/tests/scalar-refused.kava	strip text
-oracles/middle/programs/x86/tests/scalar-replaced.kava	strip text
-oracles/middle/programs/x86/tests/scalar-versioned.kava	strip text
-oracles/middle/programs/x86/tests/select.kava	strip text
-oracles/middle/programs/x86/tests/shape-guards.kava	strip text
-oracles/middle/programs/x86/tests/shared-head-loops.kava	strip text
-oracles/middle/programs/x86/tests/sort-answers.kava	strip text
-oracles/middle/programs/x86/tests/sort-runs.kava	strip text
-oracles/middle/programs/x86/tests/sort-sizes.kava	strip text
-oracles/middle/programs/x86/tests/sort-throws.kava	strip text
-oracles/middle/programs/x86/tests/sort-write-back.kava	strip text
-oracles/middle/programs/x86/tests/spare-registers-callbacks.kava	strip text
-oracles/middle/programs/x86/tests/spreads.kava	strip text
-oracles/middle/programs/x86/tests/stack-places-forwarded.kava	strip text
-oracles/middle/programs/x86/tests/string-methods-dynamic.kava	strip text
-oracles/middle/programs/x86/tests/string-methods-value-receiver.kava	strip text
-oracles/middle/programs/x86/tests/string-methods.kava	strip text
-oracles/middle/programs/x86/tests/strings.kava	strip text
-oracles/middle/programs/x86/tests/timers.kava	strip text
-oracles/middle/programs/x86/tests/top-level-arguments.kava	strip text
-oracles/middle/programs/x86/tests/two-kinds.kava	strip text
-oracles/middle/programs/x86/tests/typeof-undeclared.kava	strip text
-oracles/middle/programs/x86/tests/versioned-live-copies.kava	strip text
-oracles/middle/programs/x86/tests/versioned-loops.kava	strip text
-oracles/middle/programs/x86/tests/versioned-near-misses.kava	strip text
-oracles/middle/programs/x86/tests/versioning-refused.kava	strip text
-oracles/middle/programs/x86/tests/whole-counters.kava	strip text
-oracles/middle/programs/x86/tests/xmm-places.kava	strip text
+oracles/middle/programs/x86/tests/refused/reduce-empty.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/refused-caller.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/remainder.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/sort-answer-text.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/sort-length-write.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/stack-overflow.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-affix-place.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-at-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-concat-value.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-method-array.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-pad-fill.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-repeat-fraction.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-repeat-long.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-repeat-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-replace-all-empty.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-slice-place.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/string-split-limit.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/timer-arguments.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/typeof-date.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/typeof-json.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/uncaught.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/undeclared-read.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/value-arithmetic.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/remainder-constant.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/remainder-for-of.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/result-to-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/scalar-refused.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/scalar-replaced.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/scalar-versioned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/select.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/shape-guards.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/shared-head-loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/sort-answers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/sort-runs.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/sort-sizes.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/sort-throws.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/sort-write-back.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/spare-registers-callbacks.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/spreads.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/stack-places-forwarded.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/string-methods-dynamic.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/string-methods-value-receiver.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/string-methods.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/timers.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/top-level-arguments.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/two-kinds.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/typeof-undeclared.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/versioned-live-copies.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/versioned-loops.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/versioned-near-misses.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/versioning-refused.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/whole-counters.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/xmm-places.kava	strip text but for lines calling a later layer's edits

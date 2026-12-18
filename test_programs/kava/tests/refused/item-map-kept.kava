@@ -6,4 +6,4 @@ own const m = new Map();
 own let row = [1];
 m.set("a", own row);
 const got = m.get("a");
-console.log(got, first(lent m));
+print_line(`${got} ${first(lent m)}`);

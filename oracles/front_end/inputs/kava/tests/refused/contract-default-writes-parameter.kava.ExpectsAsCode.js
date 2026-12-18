@@ -5,4 +5,4 @@ function q(x     )                      {
 function m(n     , g = (n = -1))                      {
   return q(n);
 }
-console.log(m(6));
+print_line(`${m(6)}`);

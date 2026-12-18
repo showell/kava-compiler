@@ -31,7 +31,7 @@ checked_edits	14	{start=541, end=547, text="{ const result ="}
 checked_edits	15	{start=557, end=557, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (owned.kava, line 15)\"); return result; }"}
 checked_edits	16	{start=561, end=572, text="function $kava_size_copied"}
 body_wraps	0
-uses	32
+uses	31
 uses	0	{name="owned", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="n", index=12, line=5, column=41, role=Read, code=Clausal}
@@ -60,10 +60,9 @@ uses	24	{name="s", index=104, line=18, column=10, role=Read, code=Ordinary}
 uses	25	{name="length", index=106, line=18, column=12, role=Field, code=Ordinary}
 uses	26	{name="n", index=112, line=21, column=13, role=Bound, code=Ordinary}
 uses	27	{name="n", index=117, line=22, column=11, role=Read, code=Ordinary}
-uses	28	{name="console", index=121, line=25, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=123, line=25, column=9, role=Field, code=Ordinary}
-uses	30	{name="owned", index=125, line=25, column=13, role=Read, code=Ordinary}
-uses	31	{name="copied", index=130, line=25, column=23, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=121, line=25, column=1, role=Read, code=Ordinary}
+uses	29	{name="owned", index=124, line=25, column=15, role=Read, code=Ordinary}
+uses	30	{name="copied", index=129, line=25, column=27, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -78,10 +77,9 @@ bodies	3	{first=115, past=120}
 loop_bodies	2
 loop_bodies	0	{line=7, first=37, past=43}
 loop_bodies	1	{line=17, first=97, past=103}
-sites	3
+sites	2
 sites	0	{index=39, kind=GrownBy("s")}
 sites	1	{index=99, kind=GrownBy("s")}
-sites	2	{index=123, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="owned", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=5, column=29}, body=Framed({open=307, close=394}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="copied", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=70, line=15, column=30}, body=Framed({open=475, close=558}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=15, index=64}], result_said=true, bound_to=""}

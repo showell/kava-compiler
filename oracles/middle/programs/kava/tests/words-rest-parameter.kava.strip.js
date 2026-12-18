@@ -10,6 +10,6 @@ function first(...xs) {
 }
 function main() {
   const items = [4, 5];
-  console.log(items[0], items.length, first());
+  console.log(`${items[0]} ${items.length} ${first()}`);
 }
 main();

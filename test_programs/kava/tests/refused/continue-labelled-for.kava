@@ -6,4 +6,4 @@ outer: for (let i: i32 = 0; i < 4; i++) {
     total += j;
   }
 }
-console.log(total);
+print_line(`${total}`);

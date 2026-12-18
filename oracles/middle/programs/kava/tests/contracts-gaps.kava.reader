@@ -63,7 +63,7 @@ checked_edits	36	{start=1151, end=1151, text=" if (!($kava_is_i32(total))) $kava
 checked_edits	37	{start=1230, end=1236, text="{ const result ="}
 checked_edits	38	{start=1243, end=1243, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 36)\"); return result; }"}
 body_wraps	0
-uses	56
+uses	55
 uses	0	{name="STEP", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TWICE", index=8, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="STEP", index=12, line=5, column=20, role=Read, code=Ordinary}
@@ -113,13 +113,12 @@ uses	45	{name="byte", index=193, line=38, column=48, role=Read, code=Ordinary}
 uses	46	{name="divTrunc", index=195, line=38, column=53, role=Read, code=Ordinary}
 uses	47	{name="d", index=197, line=38, column=62, role=Read, code=Ordinary}
 uses	48	{name="total", index=206, line=39, column=10, role=Read, code=Ordinary}
-uses	49	{name="console", index=209, line=42, column=1, role=Read, code=Ordinary}
-uses	50	{name="log", index=211, line=42, column=9, role=Field, code=Ordinary}
-uses	51	{name="gap", index=213, line=42, column=13, role=Read, code=Ordinary}
-uses	52	{name="first_clipped", index=220, line=42, column=24, role=Read, code=Ordinary}
-uses	53	{name="first_clipped", index=230, line=42, column=48, role=Read, code=Ordinary}
-uses	54	{name="steps", index=237, line=42, column=68, role=Read, code=Ordinary}
-uses	55	{name="low_bytes", index=241, line=42, column=77, role=Read, code=Ordinary}
+uses	49	{name="print_line", index=209, line=42, column=1, role=Read, code=Ordinary}
+uses	50	{name="gap", index=212, line=42, column=15, role=Read, code=Ordinary}
+uses	51	{name="first_clipped", index=219, line=42, column=28, role=Read, code=Ordinary}
+uses	52	{name="first_clipped", index=229, line=42, column=54, role=Read, code=Ordinary}
+uses	53	{name="steps", index=236, line=42, column=76, role=Read, code=Ordinary}
+uses	54	{name="low_bytes", index=240, line=42, column=87, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	8
@@ -137,9 +136,8 @@ bodies	4	{first=154, past=157}
 bodies	5	{first=170, past=208}
 loop_bodies	1
 loop_bodies	0	{line=38, first=184, past=205}
-sites	2
+sites	1
 sites	0	{index=184, kind=Grown("total")}
-sites	1	{index=211, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

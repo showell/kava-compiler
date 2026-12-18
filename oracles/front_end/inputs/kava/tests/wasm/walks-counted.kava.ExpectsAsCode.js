@@ -43,7 +43,7 @@ function after()         {
   return half;
 }
 function main()       {
-  console.log(walks(6));
-  console.log(after());
+  print_line(walks(6));
+  print_line(`${after()}`);
 }
 main();

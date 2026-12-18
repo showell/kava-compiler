@@ -20,4 +20,4 @@ function grown(xs) {
 
 const xs = [1, 2];
 const ns = [5];
-console.log(joined(xs, [3]).join(","), counted(["a", "b"]), grown(ns).join(","), ns.length);
+console.log(`${joined(xs, [3]).join(",")} ${counted(["a", "b"])} ${grown(ns).join(",")} ${ns.length}`);

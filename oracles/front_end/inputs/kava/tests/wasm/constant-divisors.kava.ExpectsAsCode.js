@@ -27,10 +27,10 @@ function machine(bits     , places       )      {
 const near        = [-4097, -4096, -4095, -9, -8, -7, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 7, 8, 9, 4095, 4096, 4097];
 const parts           = [];
 for (const x of near) parts.push(rests(x) + "/" + quotients(x));
-console.log(parts.join(" "));
+print_line(parts.join(" "));
 const edge      = 9007199254740991;
-console.log(rests(edge), rests(-edge), quotients(edge), quotients(-edge));
+print_line(`${rests(edge)} ${rests(-edge)} ${quotients(edge)} ${quotients(-edge)}`);
 const places        = [4, 1];
 let total      = 0;
 for (let bits      = -64; bits < 64; bits++) total = (total * 3) % 1000003 + machine(bits, places);
-console.log(total);
+print_line(`${total}`);

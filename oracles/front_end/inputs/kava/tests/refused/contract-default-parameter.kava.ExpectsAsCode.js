@@ -5,4 +5,4 @@ function q(x     )                      {
 function h(a = q(-7)) {
   return a;
 }
-console.log(h());
+print_line(`${h()}`);

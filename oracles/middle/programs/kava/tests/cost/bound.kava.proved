@@ -95,21 +95,21 @@ expression	32	93	36	Step	i32
 expression	33	103	14	Binary	i32
 expression	34	105	14	Call	i32
 expression	35	109	14	Call	i32
-expression	36	116	21	Call	i64
-expression	37	116	22	ArrayLit	Items(i64)
-expression	38	116	42	Call	i64
-expression	39	116	43	ArrayLit	Items(i64)
-expression	40	116	61	Call	i64
-expression	41	116	62	ArrayLit	Items(i64)
-expression	42	116	78	Call	i64
-expression	43	116	79	ArrayLit	Items(i64)
-expression	44	116	91	Call	i64
-expression	45	116	92	ArrayLit	Items(i64)
-expression	46	117	20	Call	i32
-expression	47	117	35	Call	i32
-expression	48	117	47	Call	i32
-expression	49	117	58	Call	i32
-expression	50	117	66	Call	i32
+expression	36	116	23	Call	i64
+expression	37	116	24	ArrayLit	Items(i64)
+expression	38	116	46	Call	i64
+expression	39	116	47	ArrayLit	Items(i64)
+expression	40	116	67	Call	i64
+expression	41	116	68	ArrayLit	Items(i64)
+expression	42	116	86	Call	i64
+expression	43	116	87	ArrayLit	Items(i64)
+expression	44	116	101	Call	i64
+expression	45	116	102	ArrayLit	Items(i64)
+expression	46	117	22	Call	i32
+expression	47	117	39	Call	i32
+expression	48	117	53	Call	i32
+expression	49	117	66	Call	i32
+expression	50	117	76	Call	i32
 signatures	12
 signature	0	8	1	"shadowed"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	9	3	"inner"	Proved(i64)	[]

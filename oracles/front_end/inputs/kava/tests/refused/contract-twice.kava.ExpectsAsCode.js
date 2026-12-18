@@ -9,4 +9,4 @@ function byte(b     )      {
   return b;
 }
 
-console.log(byte(7));
+print_line(`${byte(7)}`);

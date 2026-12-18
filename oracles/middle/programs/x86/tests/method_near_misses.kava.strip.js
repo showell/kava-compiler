@@ -44,25 +44,25 @@ let total = 0;
 for (let i = 0; i < 3; i++) {
   total += a.deposit(1) + s.deposit(1) + c.deposit(1);
 }
-console.log(total, a.balance, s.balance, c.balance);
-console.log(a.describe(), s.describe(), c.describe());
+console.log(`${total} ${a.balance} ${s.balance} ${c.balance}`);
+console.log(`${a.describe()} ${s.describe()} ${c.describe()}`);
 
 // A plain object with a function of the same name.
 const plain = { deposit: (amount) => amount * 100, describe: () => "plain" };
-console.log(plain.deposit(5), plain.describe());
+console.log(`${plain.deposit(5)} ${plain.describe()}`);
 
 // A receiver whose kind is not known: each of them in turn.
 const receivers = [a, s, c, plain];
-for (const r of receivers) console.log(r.deposit(1), r.describe());
+for (const r of receivers) console.log(`${r.deposit(1)} ${r.describe()}`);
 
 // Fewer and more arguments than the method's parameters.
-console.log(a.pair(1), a.pair(1, 2, 3), a.pair());
+console.log(`${a.pair(1)} ${a.pair(1, 2, 3)} ${a.pair()}`);
 
 // A method taken out and called through a value: `this` is undefined.
 const describe = a.describe;
-console.log(describe());
+console.log(`${describe()}`);
 const pair = s.pair;
-console.log(pair("x", "y"));
+console.log(`${pair("x", "y")}`);
 
 // A class declared each time a function runs: each table's method closes
 // over that run's own variable.
@@ -82,11 +82,11 @@ const byOne = counterClass(1);
 const byTen = counterClass(10);
 byOne.bump();
 byTen.bump();
-console.log(byOne.bump(), byTen.bump());
+console.log(`${byOne.bump()} ${byTen.bump()}`);
 
 // A method overwritten on one instance: that instance's own property wins,
 // for it alone.
 a.deposit = (amount) => "overwritten " + amount;
-console.log(a.deposit(7), s.deposit(7), c.deposit(7));
-for (const r of receivers) console.log(r.deposit(2));
-console.log(byOne.bump(), a.describe());
+console.log(`${a.deposit(7)} ${s.deposit(7)} ${c.deposit(7)}`);
+for (const r of receivers) console.log(`${r.deposit(2)}`);
+console.log(`${byOne.bump()} ${a.describe()}`);

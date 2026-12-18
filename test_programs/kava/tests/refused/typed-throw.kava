@@ -4,4 +4,4 @@ function first(xs: i32[]): i32 {
   for (const x of xs) return x;
   throw new Error("empty");
 }
-console.log(first([1]));
+print_line(`${first([1])}`);

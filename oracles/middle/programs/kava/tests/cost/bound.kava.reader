@@ -182,7 +182,7 @@ checked_edits	109	{start=2613, end=2619, text="{ const result ="}
 checked_edits	110	{start=2628, end=2628, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 108)\"); return result; }"}
 checked_edits	111	{start=2632, end=2641, text="function $kava_size_rows"}
 body_wraps	0
-uses	201
+uses	199
 uses	0	{name="shadowed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=19, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=8, column=47, role=Read, code=Clausal}
@@ -370,20 +370,18 @@ uses	183	{name="k", index=764, line=109, column=15, role=Read, code=Ordinary}
 uses	184	{name="n", index=771, line=112, column=11, role=Bound, code=Ordinary}
 uses	185	{name="n", index=776, line=113, column=11, role=Read, code=Ordinary}
 uses	186	{name="n", index=778, line=113, column=14, role=Read, code=Ordinary}
-uses	187	{name="console", index=782, line=116, column=1, role=Read, code=Ordinary}
-uses	188	{name="log", index=784, line=116, column=9, role=Field, code=Ordinary}
-uses	189	{name="shadowed", index=786, line=116, column=13, role=Read, code=Ordinary}
-uses	190	{name="declarators", index=795, line=116, column=31, role=Read, code=Ordinary}
-uses	191	{name="countdown", index=804, line=116, column=52, role=Read, code=Ordinary}
-uses	192	{name="chained", index=813, line=116, column=71, role=Read, code=Ordinary}
-uses	193	{name="joined", index=820, line=116, column=85, role=Read, code=Ordinary}
-uses	194	{name="console", index=830, line=117, column=1, role=Read, code=Ordinary}
-uses	195	{name="log", index=832, line=117, column=9, role=Field, code=Ordinary}
-uses	196	{name="stepped", index=834, line=117, column=13, role=Read, code=Ordinary}
-uses	197	{name="floored", index=841, line=117, column=28, role=Read, code=Ordinary}
-uses	198	{name="scan", index=848, line=117, column=43, role=Read, code=Ordinary}
-uses	199	{name="helper", index=853, line=117, column=52, role=Read, code=Ordinary}
-uses	200	{name="rows", index=857, line=117, column=62, role=Read, code=Ordinary}
+uses	187	{name="print_line", index=782, line=116, column=1, role=Read, code=Ordinary}
+uses	188	{name="shadowed", index=785, line=116, column=15, role=Read, code=Ordinary}
+uses	189	{name="declarators", index=794, line=116, column=35, role=Read, code=Ordinary}
+uses	190	{name="countdown", index=803, line=116, column=58, role=Read, code=Ordinary}
+uses	191	{name="chained", index=812, line=116, column=79, role=Read, code=Ordinary}
+uses	192	{name="joined", index=819, line=116, column=95, role=Read, code=Ordinary}
+uses	193	{name="print_line", index=830, line=117, column=1, role=Read, code=Ordinary}
+uses	194	{name="stepped", index=833, line=117, column=15, role=Read, code=Ordinary}
+uses	195	{name="floored", index=840, line=117, column=32, role=Read, code=Ordinary}
+uses	196	{name="scan", index=847, line=117, column=49, role=Read, code=Ordinary}
+uses	197	{name="helper", index=852, line=117, column=60, role=Read, code=Ordinary}
+uses	198	{name="rows", index=856, line=117, column=72, role=Read, code=Ordinary}
 constants	6
 constants	0	27
 constants	1	52
@@ -442,7 +440,7 @@ loop_bodies	6	{line=60, first=429, past=453}
 loop_bodies	7	{line=73, first=537, past=540}
 loop_bodies	8	{line=83, first=608, past=611}
 loop_bodies	9	{line=93, first=671, past=674}
-sites	16
+sites	14
 sites	0	{index=56, kind=Grown("s")}
 sites	1	{index=78, kind=Called("from")}
 sites	2	{index=134, kind=Grown("a")}
@@ -457,8 +455,6 @@ sites	10	{index=441, kind=Grown("t")}
 sites	11	{index=445, kind=Called("concat")}
 sites	12	{index=467, kind=Called("from")}
 sites	13	{index=533, kind=Grown("i")}
-sites	14	{index=784, kind=Called("log")}
-sites	15	{index=832, kind=Called("log")}
 cost_claims	9
 cost_claims	0	{name="shadowed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=8, column=35}, body=Framed({open=565, close=714}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="declarators", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=108, line=22, column=38}, body=Framed({open=851, close=921}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=22, index=100}], result_said=true, bound_to=""}

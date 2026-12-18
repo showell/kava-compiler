@@ -166,7 +166,7 @@ checked_edits	101	{start=3320, end=3326, text="{ const result ="}
 checked_edits	102	{start=3337, end=3337, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (shapes.kava, line 136)\"); return result; }"}
 checked_edits	103	{start=3341, end=3358, text="function $kava_size_unnamed_rest"}
 body_wraps	0
-uses	200
+uses	204
 uses	0	{name="rest_of", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=9, column=18, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=9, column=46, role=Read, code=Clausal}
@@ -353,20 +353,24 @@ uses	182	{name="n", index=873, line=141, column=19, role=Bound, code=Ordinary}
 uses	183	{name="Array", index=878, line=142, column=11, role=Read, code=Ordinary}
 uses	184	{name="from", index=880, line=142, column=17, role=Field, code=Ordinary}
 uses	185	{name="n", index=885, line=142, column=32, role=Read, code=Ordinary}
-uses	186	{name="console", index=896, line=145, column=1, role=Read, code=Ordinary}
-uses	187	{name="log", index=898, line=145, column=9, role=Field, code=Ordinary}
-uses	188	{name="literal_default", index=900, line=146, column=3, role=Read, code=Ordinary}
-uses	189	{name="unnamed_rest", index=912, line=147, column=3, role=Read, code=Ordinary}
-uses	190	{name="unnamed_default", index=923, line=148, column=3, role=Read, code=Ordinary}
-uses	191	{name="tested_default", index=934, line=149, column=3, role=Read, code=Ordinary}
-uses	192	{name="rest_of", index=946, line=150, column=3, role=Read, code=Ordinary}
-uses	193	{name="rows_by_name", index=957, line=151, column=3, role=Read, code=Ordinary}
-uses	194	{name="copies", index=968, line=152, column=3, role=Read, code=Ordinary}
-uses	195	{name="nested_first", index=979, line=153, column=3, role=Read, code=Ordinary}
-uses	196	{name="object_named", index=994, line=154, column=3, role=Read, code=Ordinary}
-uses	197	{name="first_item", index=1005, line=155, column=3, role=Read, code=Ordinary}
-uses	198	{name="passes", index=1014, line=156, column=3, role=Read, code=Ordinary}
-uses	199	{name="given", index=1023, line=157, column=3, role=Read, code=Ordinary}
+uses	186	{name="print_untyped", index=896, line=145, column=1, role=Read, code=Ordinary}
+uses	187	{name="literal_default", index=898, line=146, column=3, role=Read, code=Ordinary}
+uses	188	{name="unnamed_rest", index=910, line=147, column=3, role=Read, code=Ordinary}
+uses	189	{name="unnamed_default", index=921, line=148, column=3, role=Read, code=Ordinary}
+uses	190	{name="tested_default", index=932, line=149, column=3, role=Read, code=Ordinary}
+uses	191	{name="rest_of", index=944, line=150, column=3, role=Read, code=Ordinary}
+uses	192	{name="rows_by_name", index=955, line=151, column=3, role=Read, code=Ordinary}
+uses	193	{name="copies", index=966, line=152, column=3, role=Read, code=Ordinary}
+uses	194	{name="nested_first", index=977, line=153, column=3, role=Read, code=Ordinary}
+uses	195	{name="object_named", index=992, line=154, column=3, role=Read, code=Ordinary}
+uses	196	{name="first_item", index=1003, line=155, column=3, role=Read, code=Ordinary}
+uses	197	{name="passes", index=1012, line=156, column=3, role=Read, code=Ordinary}
+uses	198	{name="given", index=1021, line=157, column=3, role=Read, code=Ordinary}
+uses	199	{name="print_untyped", index=1034, line=159, column=10, role=Bound, code=Ordinary}
+uses	200	{name="values", index=1037, line=159, column=27, role=Bound, code=Ordinary}
+uses	201	{name="print_line", index=1040, line=160, column=3, role=Read, code=Ordinary}
+uses	202	{name="values", index=1042, line=160, column=14, role=Read, code=Ordinary}
+uses	203	{name="join", index=1044, line=160, column=21, role=Field, code=Ordinary}
 constants	10
 constants	0	22
 constants	1	150
@@ -386,7 +390,7 @@ loops	1	{first=492, past=521}
 loops	2	{first=625, past=640}
 loops	3	{first=706, past=728}
 loops	4	{first=787, past=803}
-bodies	41
+bodies	42
 bodies	0	{first=19, past=36}
 bodies	1	{first=58, past=59}
 bodies	2	{first=43, past=62}
@@ -428,6 +432,7 @@ bodies	37	{first=813, past=833}
 bodies	38	{first=853, past=869}
 bodies	39	{first=891, past=892}
 bodies	40	{first=876, past=895}
+bodies	41	{first=1040, past=1050}
 loop_bodies	5
 loop_bodies	0	{line=48, first=271, past=278}
 loop_bodies	1	{line=85, first=510, past=521}
@@ -454,7 +459,7 @@ sites	15	{index=742, kind=Called("from")}
 sites	16	{index=799, kind=Grown("t")}
 sites	17	{index=817, kind=Called("from")}
 sites	18	{index=880, kind=Called("from")}
-sites	19	{index=898, kind=Called("log")}
+sites	19	{index=1044, kind=Called("join")}
 cost_claims	12
 cost_claims	0	{name="rest_of", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=9, column=34}, body=Framed({open=595, close=648}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=9, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="rows_by_name", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=74, line=18, column=39}, body=Framed({open=781, close=854}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=18, index=66}], result_said=true, bound_to=""}
@@ -482,7 +487,7 @@ sizes	8	"literal_default"
 sizes	9	"tested_default"
 sizes	10	"unnamed_default"
 sizes	11	"unnamed_rest"
-functions	16
+functions	17
 functions	0	{name="rest_of", first=19, past=36}
 functions	1	{name="rows_by_name", first=82, past=108}
 functions	2	{name="copied", first=147, past=160}
@@ -499,7 +504,8 @@ functions	12	{name="literal_default", first=618, past=643}
 functions	13	{name="tested_default", first=692, past=731}
 functions	14	{name="unnamed_default", first=780, past=806}
 functions	15	{name="unnamed_rest", first=853, past=869}
-bodies_typed	41
+functions	16	{name="print_untyped", first=1040, past=1050}
+bodies_typed	42
 bodies_typed	0	{first=19, past=36, typed=true}
 bodies_typed	1	{first=58, past=59, typed=false}
 bodies_typed	2	{first=43, past=62, typed=false}
@@ -541,6 +547,7 @@ bodies_typed	37	{first=813, past=833, typed=false}
 bodies_typed	38	{first=853, past=869, typed=true}
 bodies_typed	39	{first=891, past=892, typed=false}
 bodies_typed	40	{first=876, past=895, typed=false}
+bodies_typed	41	{first=1040, past=1050, typed=false}
 edge_guards	13
 edge_guards	0	{name="rest_of", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=9}]}
 edge_guards	1	{name="rows_by_name", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=18}]}

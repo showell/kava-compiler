@@ -2,7 +2,7 @@
 // goes (`for ... of` sees the items pushed), `break` and `continue`, and
 // nested walks.
 const a = [5, 6, 7]; if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type a: i32[] failed (array-walk.kava, line 4)");
-for (let i = 0; i < a.length; (i = $kava_i64(i + 1, "`++`", "array-walk.kava, line 5, column 37"), i - 1)) console.log(i, $kava_item(a, (i), "`[]`", "array-walk.kava, line 5, column 57"));
+for (let i = 0; i < a.length; (i = $kava_i64(i + 1, "`++`", "array-walk.kava, line 5, column 37"), i - 1)) console.log(i, $kava_item(a, (i), "`[]`", "array-walk.kava, line 5, column 61"));
 for (const x of a) console.log(x);
 let n = 0; if (!($kava_is_i32(n))) $kava_fail("kava: type n: i32 failed (array-walk.kava, line 7)");
 for (const x of a) {

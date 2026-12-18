@@ -144,83 +144,95 @@ a	57	3	11	29
 a	53	at	11	9
 n	41	statements	Expression
 n	61	1	Call
-n	62	1	Member
-n	63	1	Name
-a	64	1	console
-a	64	2	Global	0
-a	64	3	12	3
-a	63	2	log
-a	63	3	12	10
+n	62	1	Name
+a	63	1	print_line
+a	63	2	Global	19
+a	63	3	12	3
 n	62	2	Single
-n	65	1	Binary
+n	64	1	Template
+a	65	1	
+a	65	1	 
+a	65	1	 
+a	65	1	 
+a	65	1	
+n	65	2	Binary
 a	66	1	StrictEqual
 n	66	2	Name
 a	67	1	a
 a	67	2	Local	0	0
-a	67	3	12	15
+a	67	3	12	17
 n	66	3	Name
 a	68	1	a
 a	68	2	Local	0	0
-a	68	3	12	21
-a	66	4	12	17
-n	62	2	Single
-n	69	1	Binary
-a	70	1	StrictEqual
-n	70	2	Name
-a	71	1	a
-a	71	2	Local	0	0
-a	71	3	12	24
-n	70	3	Name
-a	72	1	b
-a	72	2	Local	0	1
-a	72	3	12	30
-a	70	4	12	26
-n	62	2	Single
-n	73	1	Binary
-a	74	1	StrictEqual
-n	74	2	Call
-n	75	1	Member
-n	76	1	Name
-a	77	1	a
-a	77	2	Local	0	0
-a	77	3	12	33
-a	76	2	join
-a	76	3	12	34
-n	75	2	Single
-n	78	1	Text
-a	79	1	,
+a	68	3	12	23
+a	66	4	12	19
+n	65	2	Binary
+a	69	1	StrictEqual
+n	69	2	Name
+a	70	1	a
+a	70	2	Local	0	0
+a	70	3	12	28
+n	69	3	Name
+a	71	1	b
+a	71	2	Local	0	1
+a	71	3	12	34
+a	69	4	12	30
+n	65	2	Binary
+a	72	1	StrictEqual
+n	72	2	Call
+n	73	1	Member
+n	74	1	Name
+a	75	1	a
+a	75	2	Local	0	0
 a	75	3	12	39
-n	74	3	Call
-n	80	1	Member
-n	81	1	Name
-a	82	1	b
-a	82	2	Local	0	1
-a	82	3	12	49
-a	81	2	join
-a	81	3	12	50
-n	80	2	Single
-n	83	1	Text
-a	84	1	,
+a	74	2	join
+a	74	3	12	40
+n	73	2	Single
+n	76	1	Text
+a	77	1	,
+a	73	3	12	45
+n	72	3	Call
+n	78	1	Member
+n	79	1	Name
+a	80	1	b
+a	80	2	Local	0	1
 a	80	3	12	55
-a	74	4	12	45
-n	62	2	Single
-n	85	1	Name
-a	86	1	a
-a	86	2	Local	0	0
-a	86	3	12	62
-a	62	3	12	14
+a	79	2	join
+a	79	3	12	56
+n	78	2	Single
+n	81	1	Text
+a	82	1	,
+a	78	3	12	61
+a	72	4	12	51
+n	65	2	Call
+n	83	1	Member
+n	84	1	Name
+a	85	1	a
+a	85	2	Local	0	0
+a	85	3	12	70
+a	84	2	join
+a	84	3	12	71
+n	83	2	Single
+n	86	1	Text
+a	87	1	,
+a	83	3	12	76
+a	65	3	12	15
+a	65	3	12	26
+a	65	3	12	37
+a	65	3	12	68
+a	62	3	12	13
 a	41	capture	CapturesNothing
 a	41	form	Ordinary
 a	41	at	9	1
 a	40	2	Local	0	1
 n	1	statements	Expression
-n	87	1	Call
-n	88	1	Name
-a	89	1	main
-a	89	2	Local	0	1
-a	89	3	14	1
-a	88	3	14	5
-n	1	scoping	Scoped
-a	90	1	grown
+n	88	1	Call
+n	89	1	Name
 a	90	1	main
+a	90	2	Local	0	1
+a	90	3	14	1
+a	89	3	14	5
+n	1	scoping	Scoped
+a	91	1	grown
+a	91	1	main
 a	1	capture	Captures

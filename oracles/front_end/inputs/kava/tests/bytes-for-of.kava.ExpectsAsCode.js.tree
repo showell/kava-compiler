@@ -171,52 +171,65 @@ a	59	capture	CapturesNothing
 a	59	at	13	14
 n	41	statements	Expression
 n	72	1	Call
-n	73	1	Member
-n	74	1	Name
-a	75	1	console
-a	75	2	Global	0
-a	75	3	16	3
-a	74	2	log
-a	74	3	16	10
+n	73	1	Name
+a	74	1	print_line
+a	74	2	Global	19
+a	74	3	16	3
 n	73	2	Single
-n	76	1	Member
+n	75	1	Template
+a	76	1	
+a	76	1	 
+a	76	1	 
+a	76	1	 
+a	76	1	 
+a	76	1	
+n	76	2	Member
 n	77	1	Name
 a	78	1	a
 a	78	2	Local	0	0
-a	78	3	16	15
+a	78	3	16	17
 a	77	2	length
-a	77	3	16	16
-n	73	2	Single
-n	79	1	Name
-a	80	1	count
-a	80	2	Local	0	1
-a	80	3	16	25
-n	73	2	Single
-n	81	1	Index
-n	82	1	Name
-a	83	1	a
-a	83	2	Local	0	0
-a	83	3	16	32
-n	82	2	Number
-a	84	1	0000000000000000
-a	84	2	Integer
-a	82	3	16	33
-n	73	2	Single
-n	85	1	Index
-n	86	1	Name
-a	87	1	a
-a	87	2	Local	0	0
-a	87	3	16	38
-n	86	2	Number
-a	88	1	3ff0000000000000
-a	88	2	Integer
-a	86	3	16	39
-n	73	2	Single
-n	89	1	Name
-a	90	1	a
-a	90	2	Local	0	0
-a	90	3	16	44
-a	73	3	16	14
+a	77	3	16	18
+n	76	2	Name
+a	79	1	count
+a	79	2	Local	0	1
+a	79	3	16	29
+n	76	2	Index
+n	80	1	Name
+a	81	1	a
+a	81	2	Local	0	0
+a	81	3	16	38
+n	80	2	Number
+a	82	1	0000000000000000
+a	82	2	Integer
+a	80	3	16	39
+n	76	2	Index
+n	83	1	Name
+a	84	1	a
+a	84	2	Local	0	0
+a	84	3	16	46
+n	83	2	Number
+a	85	1	3ff0000000000000
+a	85	2	Integer
+a	83	3	16	47
+n	76	2	Call
+n	86	1	Member
+n	87	1	Name
+a	88	1	a
+a	88	2	Local	0	0
+a	88	3	16	54
+a	87	2	join
+a	87	3	16	55
+n	86	2	Single
+n	89	1	Text
+a	90	1	,
+a	86	3	16	60
+a	76	3	16	15
+a	76	3	16	27
+a	76	3	16	36
+a	76	3	16	44
+a	76	3	16	52
+a	73	3	16	13
 a	41	capture	CapturesNothing
 a	41	form	Ordinary
 a	41	at	10	1

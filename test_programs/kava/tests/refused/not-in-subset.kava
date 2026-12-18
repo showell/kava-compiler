@@ -3,4 +3,4 @@ function f(x: number): number requires x > 0 {
   var y = x;
   return y;
 }
-console.log(f(1));
+print_line(`${f(1)}`);

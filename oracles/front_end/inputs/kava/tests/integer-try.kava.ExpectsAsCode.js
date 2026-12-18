@@ -16,4 +16,7 @@ function guarded(text) {
 }
 let sum      = 0;
 for (let i      = 0; i < 5; i++) sum = sum + squared(i);
-console.log(sum, guarded(""), guarded("x"));
+print_untyped(sum, guarded(""), guarded("x"));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

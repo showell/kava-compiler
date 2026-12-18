@@ -3,7 +3,7 @@ file	"click_to_place_dots.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	72
+uses	71
 uses	0	{name="DOT_COLORS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="DOT_RADIUS", index=16, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="LINE_COLOR", index=21, line=5, column=7, role=Bound, code=Ordinary}
@@ -64,18 +64,17 @@ uses	56	{name="x", index=222, line=26, column=25, role=Read, code=Ordinary}
 uses	57	{name="Math", index=225, line=26, column=29, role=Read, code=Ordinary}
 uses	58	{name="round", index=227, line=26, column=34, role=Field, code=Ordinary}
 uses	59	{name="y", index=229, line=26, column=40, role=Read, code=Ordinary}
-uses	60	{name="console", index=234, line=27, column=3, role=Read, code=Ordinary}
-uses	61	{name="log", index=236, line=27, column=11, role=Field, code=Ordinary}
-uses	62	{name="dots", index=240, line=27, column=22, role=Read, code=Ordinary}
-uses	63	{name="length", index=242, line=27, column=27, role=Field, code=Ordinary}
-uses	64	{name="Math", index=246, line=27, column=41, role=Read, code=Ordinary}
-uses	65	{name="round", index=248, line=27, column=46, role=Field, code=Ordinary}
-uses	66	{name="x", index=250, line=27, column=52, role=Read, code=Ordinary}
-uses	67	{name="Math", index=253, line=27, column=56, role=Read, code=Ordinary}
-uses	68	{name="round", index=255, line=27, column=61, role=Field, code=Ordinary}
-uses	69	{name="y", index=257, line=27, column=67, role=Read, code=Ordinary}
-uses	70	{name="draw", index=261, line=28, column=3, role=Read, code=Ordinary}
-uses	71	{name="draw", index=268, line=30, column=1, role=Read, code=Ordinary}
+uses	60	{name="print_line", index=234, line=27, column=3, role=Read, code=Ordinary}
+uses	61	{name="dots", index=237, line=27, column=21, role=Read, code=Ordinary}
+uses	62	{name="length", index=239, line=27, column=26, role=Field, code=Ordinary}
+uses	63	{name="Math", index=241, line=27, column=39, role=Read, code=Ordinary}
+uses	64	{name="round", index=243, line=27, column=44, role=Field, code=Ordinary}
+uses	65	{name="x", index=245, line=27, column=50, role=Read, code=Ordinary}
+uses	66	{name="Math", index=248, line=27, column=56, role=Read, code=Ordinary}
+uses	67	{name="round", index=250, line=27, column=61, role=Field, code=Ordinary}
+uses	68	{name="y", index=252, line=27, column=67, role=Read, code=Ordinary}
+uses	69	{name="draw", index=257, line=28, column=3, role=Read, code=Ordinary}
+uses	70	{name="draw", index=264, line=30, column=1, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	16
@@ -88,17 +87,16 @@ loops	0	{first=53, past=110}
 loops	1	{first=114, past=165}
 bodies	2
 bodies	0	{first=41, past=203}
-bodies	1	{first=213, past=265}
+bodies	1	{first=213, past=261}
 loop_bodies	2
 loop_bodies	0	{line=13, first=69, past=110}
 loop_bodies	1	{line=17, first=130, past=165}
-sites	6
+sites	5
 sites	0	{index=215, kind=Called("push")}
 sites	1	{index=220, kind=Called("round")}
 sites	2	{index=227, kind=Called("round")}
-sites	3	{index=236, kind=Called("log")}
-sites	4	{index=248, kind=Called("round")}
-sites	5	{index=255, kind=Called("round")}
+sites	3	{index=243, kind=Called("round")}
+sites	4	{index=250, kind=Called("round")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -106,7 +104,7 @@ functions	1
 functions	0	{name="draw", first=41, past=203}
 bodies_typed	2
 bodies_typed	0	{first=41, past=203, typed=false}
-bodies_typed	1	{first=213, past=265, typed=false}
+bodies_typed	1	{first=213, past=261, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

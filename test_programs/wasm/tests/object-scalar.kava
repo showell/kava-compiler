@@ -25,4 +25,4 @@ for (let i = 0; i < 100; i++) {
   if (i < 3) names = names + q.name + i;
   total = total + area(i, 3);
 }
-console.log(total, names);
+print_line(`${total} ${names}`);

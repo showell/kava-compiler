@@ -8,4 +8,4 @@ function g()      {
   const xs        = mk();
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

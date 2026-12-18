@@ -2,4 +2,4 @@
 // refused/locale-compare.kava.
 const words: string[] = ["c", "a", "b"];
 words.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-console.log(words.join(","));
+print_line(words.join(","));

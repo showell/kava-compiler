@@ -7,4 +7,4 @@ class Box {
 }
 const XS        = [];
 Box.put(XS);
-console.log(XS.length);
+print_line(`${XS.length}`);

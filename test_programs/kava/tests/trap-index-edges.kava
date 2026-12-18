@@ -22,6 +22,6 @@ function upto(cells: boolean[], n: i64): i64 {
   }
   return count;
 }
-console.log(edges([true, false, false], 3));
-console.log(upto([true, true, false], 2));
-console.log(upto([true, true, false], 3));
+print_line(`${edges([true, false, false], 3)}`);
+print_line(`${upto([true, true, false], 2)}`);
+print_line(`${upto([true, true, false], 3)}`);

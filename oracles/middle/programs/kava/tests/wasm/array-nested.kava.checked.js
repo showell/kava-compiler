@@ -56,14 +56,14 @@ let s = 0; if (!($kava_is_i32(s))) $kava_fail("kava: type s: i32 failed (array-n
 for (const r of g) {
   for (const x of r) s = $kava_i32(s + x, "`+`", "array-nested.kava, line 57, column 28");
 }
-console.log(g.length, row(g, 3).length, $kava_item(row(g, 2), (3), "`[]`", "array-nested.kava, line 59, column 50"), $kava_item(row(g, 3), (4), "`[]`", "array-nested.kava, line 59, column 64"), s);
+console.log(g.length, row(g, 3).length, $kava_item(row(g, 2), (3), "`[]`", "array-nested.kava, line 59, column 56"), $kava_item(row(g, 3), (4), "`[]`", "array-nested.kava, line 59, column 72"), s);
 const rows = [[1, 2], [3], []]; if (!((Array.isArray(rows) && rows.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i32($kava_item_2))))))) $kava_fail("kava: type rows: i32[][] failed (array-nested.kava, line 60)");
 row(rows, 2).push(4);
 rows.push([5, 6, 7]);
-console.log(rows.length, $kava_item(row(rows, 2), (0), "`[]`", "array-nested.kava, line 63, column 38"), $kava_item(row(rows, 3), (2), "`[]`", "array-nested.kava, line 63, column 55"));
+console.log(rows.length, $kava_item(row(rows, 2), (0), "`[]`", "array-nested.kava, line 63, column 42"), $kava_item(row(rows, 3), (2), "`[]`", "array-nested.kava, line 63, column 61"));
 const names = [["a", "b"], ["c"]]; if (!((Array.isArray(names) && names.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === "string")))))) $kava_fail("kava: type names: string[][] failed (array-nested.kava, line 64)");
 words(names, 1).push("d");
-console.log($kava_item(words(names, 1), (1), "`[]`", "array-nested.kava, line 66, column 28") + $kava_item(words(names, 0), (0), "`[]`", "array-nested.kava, line 66, column 49"));
+console.log($kava_item(words(names, 1), (1), "`[]`", "array-nested.kava, line 66, column 27") + $kava_item(words(names, 0), (0), "`[]`", "array-nested.kava, line 66, column 48"));
 const trees = []; if (!((Array.isArray(trees) && trees.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["id", "kids"]) && $kava_is_i32($kava_item_1.id) && (Array.isArray($kava_item_1.kids) && $kava_item_1.kids.every(($kava_item_2) => ($kava_is_record($kava_item_2, ["id"]) && $kava_is_i32($kava_item_2.id))))))))) $kava_fail("kava: type trees: { id: i32, kids: { id: i32 }[] }[] failed (array-nested.kava, line 67)");
 for (let i = 0; i < 3; (i = $kava_i32(i + 1, "`++`", "array-nested.kava, line 68, column 30"), i - 1)) {
   const kids = []; if (!((Array.isArray(kids) && kids.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["id"]) && $kava_is_i32($kava_item_1.id)))))) $kava_fail("kava: type kids: { id: i32 }[] failed (array-nested.kava, line 69)");

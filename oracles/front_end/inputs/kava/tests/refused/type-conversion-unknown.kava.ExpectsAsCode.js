@@ -2,4 +2,4 @@
 function f(x) {
   return toI32(x);
 }
-console.log(f(1));
+print_line(`${f(1)}`);

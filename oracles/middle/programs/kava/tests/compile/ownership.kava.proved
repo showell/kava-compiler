@@ -17,8 +17,8 @@ expression	3	27	19	Binary	i64
 expression	4	27	28	Call	i64
 expression	5	29	19	Binary	i64
 expression	6	29	27	Member	i64
-expression	7	35	19	Call	i64
-expression	8	35	33	Call	i64
+expression	7	35	21	Call	i64
+expression	8	35	37	Call	i64
 signatures	2
 signature	0	16	1	"written"	Proved(i64)	[("text", Proved(string))]
 signature	1	20	1	"report"	Proved(i64)	[("flag", Proved(boolean))]

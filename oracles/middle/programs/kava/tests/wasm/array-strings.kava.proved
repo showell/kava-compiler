@@ -5,13 +5,13 @@ trap	0	5	42	Stepped(Increment, Postfix)	i64
 trap	1	7	18	Indexed	-
 trap	2	14	31	Stepped(Increment, Postfix)	i32
 trap	3	20	1	Stored	-
-trap	4	21	32	Indexed	-
-trap	5	21	42	Indexed	-
-trap	6	21	52	Indexed	-
-trap	7	23	18	Indexed	-
-trap	8	23	38	Indexed	-
-trap	9	23	58	Indexed	-
-trap	10	23	69	Indexed	-
+trap	4	21	36	Indexed	-
+trap	5	21	48	Indexed	-
+trap	6	21	60	Indexed	-
+trap	7	23	20	Indexed	-
+trap	8	23	42	Indexed	-
+trap	9	23	64	Indexed	-
+trap	10	23	75	Indexed	-
 trap	11	25	30	Overflow	i64
 declared-fields	0
 bindings	13
@@ -43,26 +43,26 @@ expression	10	14	44	Call	i64
 expression	11	14	49	Binary	string
 expression	12	18	25	ArrayLit	Items(string)
 expression	13	19	11	Call	i64
-expression	14	21	18	Member	i64
-expression	15	21	32	Index	string
-expression	16	21	42	Index	string
-expression	17	21	52	Index	string
-expression	18	21	55	Member	i64
-expression	19	22	19	Call	string
-expression	20	23	18	Index	string
-expression	21	23	22	Binary	boolean
-expression	22	23	38	Index	string
-expression	23	23	42	Binary	boolean
-expression	24	23	58	Index	string
-expression	25	23	62	Binary	boolean
-expression	26	23	69	Index	string
+expression	14	21	20	Member	i64
+expression	15	21	36	Index	string
+expression	16	21	48	Index	string
+expression	17	21	60	Index	string
+expression	18	21	63	Member	i64
+expression	19	22	18	Call	string
+expression	20	23	20	Index	string
+expression	21	23	24	Binary	boolean
+expression	22	23	42	Index	string
+expression	23	23	46	Binary	boolean
+expression	24	23	64	Index	string
+expression	25	23	68	Binary	boolean
+expression	26	23	75	Index	string
 expression	27	25	30	Binary	i64
 expression	28	25	33	Member	i64
 expression	29	27	28	Call	Items(string)
-expression	30	28	17	Member	i64
-expression	31	28	32	Call	string
+expression	30	28	19	Member	i64
+expression	31	28	36	Call	string
 expression	32	29	23	ArrayLit	Items(string)
-expression	33	30	38	Member	i64
+expression	33	30	42	Member	i64
 signatures	2
 signature	0	3	1	"joined"	Proved(string)	[("words", Proved(Items(string))), ("gap", Proved(string))]
 signature	1	12	1	"upto"	Proved(Items(string))	[("n", Proved(i32))]

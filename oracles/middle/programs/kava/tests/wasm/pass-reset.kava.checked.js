@@ -22,7 +22,7 @@ function keptOut(n) {
     if ($kava_item(junk, (0), "`[]`", "pass-reset.kava, line 22, column 13") < 0) { const result = junk; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (pass-reset.kava, line 17)"); return result; }
   }
   const after = [7, 8, 9]; if (!((Array.isArray(after) && after.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type after: number[] failed (pass-reset.kava, line 24)");
-  console.log($kava_item(last, (0), "`[]`", "pass-reset.kava, line 25, column 19"), $kava_item(last, (1), "`[]`", "pass-reset.kava, line 25, column 28"), $kava_item(after, (0), "`[]`", "pass-reset.kava, line 25, column 38"), $kava_item(after, (2), "`[]`", "pass-reset.kava, line 25, column 48"));
+  console.log($kava_item(last, (0), "`[]`", "pass-reset.kava, line 25, column 21"), $kava_item(last, (1), "`[]`", "pass-reset.kava, line 25, column 32"), $kava_item(after, (0), "`[]`", "pass-reset.kava, line 25, column 44"), $kava_item(after, (2), "`[]`", "pass-reset.kava, line 25, column 56"));
   { const result = last; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (pass-reset.kava, line 17)"); return result; }
 }
 
@@ -116,11 +116,11 @@ function spanSum(px, from, to) {
 console.log(safeSum(20000));
 const k = keptOut(500); if (!((Array.isArray(k) && k.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type k: number[] failed (pass-reset.kava, line 117)");
 const k2 = [41, 42]; if (!((Array.isArray(k2) && k2.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type k2: number[] failed (pass-reset.kava, line 118)");
-console.log($kava_item(k, (0), "`[]`", "pass-reset.kava, line 119, column 14"), $kava_item(k, (1), "`[]`", "pass-reset.kava, line 119, column 20"), $kava_item(k2, (1), "`[]`", "pass-reset.kava, line 119, column 27"));
+console.log($kava_item(k, (0), "`[]`", "pass-reset.kava, line 119, column 16"), $kava_item(k, (1), "`[]`", "pass-reset.kava, line 119, column 24"), $kava_item(k2, (1), "`[]`", "pass-reset.kava, line 119, column 33"));
 console.log(outer(300));
 const f = found(10); if (!((Array.isArray(f) && f.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type f: number[] failed (pass-reset.kava, line 121)");
 const g = [5, 5, 5, 5]; if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type g: number[] failed (pass-reset.kava, line 122)");
-console.log($kava_item(f, (0), "`[]`", "pass-reset.kava, line 123, column 14"), $kava_item(f, (1), "`[]`", "pass-reset.kava, line 123, column 20"), $kava_item(g, (0), "`[]`", "pass-reset.kava, line 123, column 26"));
+console.log($kava_item(f, (0), "`[]`", "pass-reset.kava, line 123, column 16"), $kava_item(f, (1), "`[]`", "pass-reset.kava, line 123, column 24"), $kava_item(g, (0), "`[]`", "pass-reset.kava, line 123, column 32"));
 console.log(nested(40));
 console.log(keeper(200));
 console.log(joined(12));

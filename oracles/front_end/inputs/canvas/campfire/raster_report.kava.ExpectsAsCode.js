@@ -15,4 +15,4 @@ function report()           {
 }
 
 const lines           = report();
-for (const l of lines) console.log(l);
+for (const l of lines) print_line(`${l}`);

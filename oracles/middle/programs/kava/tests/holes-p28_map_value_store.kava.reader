@@ -13,7 +13,7 @@ checked_edits	4	{start=133, end=133, text=" if (!($kava_is_i64(v))) $kava_fail(\
 checked_edits	5	{start=136, end=142, text="{ const result ="}
 checked_edits	6	{start=145, end=145, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p28_map_value_store.kava, line 1)\"); return result; }"}
 body_wraps	0
-uses	14
+uses	13
 uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=8, line=2, column=9, role=Bound, code=Ordinary}
 uses	2	{name="Map", index=20, line=2, column=37, role=Read, code=Ordinary}
@@ -25,9 +25,8 @@ uses	7	{name="v", index=47, line=5, column=9, role=Bound, code=Ordinary}
 uses	8	{name="m", index=51, line=5, column=18, role=Read, code=Ordinary}
 uses	9	{name="get", index=53, line=5, column=20, role=Field, code=Ordinary}
 uses	10	{name="v", index=62, line=6, column=10, role=Read, code=Ordinary}
-uses	11	{name="console", index=65, line=8, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=67, line=8, column=9, role=Field, code=Ordinary}
-uses	13	{name="g", index=69, line=8, column=13, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=65, line=8, column=1, role=Read, code=Ordinary}
+uses	12	{name="g", index=68, line=8, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	8
 constants	1	47
@@ -37,11 +36,10 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=64}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=26, kind=Called("set")}
 sites	1	{index=36, kind=Called("get")}
 sites	2	{index=53, kind=Called("get")}
-sites	3	{index=67, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

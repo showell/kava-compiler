@@ -25,21 +25,21 @@ strip_edits	20	{start=1088, end=1093, text=""}
 strip_edits	21	{start=1110, end=1115, text=""}
 strip_edits	22	{start=1133, end=1138, text=""}
 strip_edits	23	{start=1336, end=1347, text=""}
-strip_edits	24	{start=1744, end=1755, text=""}
-strip_edits	25	{start=1761, end=1770, text=""}
-strip_edits	26	{start=1776, end=1781, text=""}
-strip_edits	27	{start=1784, end=1789, text=""}
-strip_edits	28	{start=1790, end=1795, text=""}
-strip_edits	29	{start=1809, end=1814, text=""}
-strip_edits	30	{start=1832, end=1837, text=""}
-strip_edits	31	{start=1941, end=1951, text=""}
-strip_edits	32	{start=1957, end=1966, text=""}
-strip_edits	33	{start=1969, end=1974, text=""}
-strip_edits	34	{start=1975, end=1980, text=""}
-strip_edits	35	{start=1994, end=1999, text=""}
-strip_edits	36	{start=2017, end=2022, text=""}
-strip_edits	37	{start=2115, end=2125, text=""}
-strip_edits	38	{start=2186, end=2197, text=""}
+strip_edits	24	{start=1770, end=1781, text=""}
+strip_edits	25	{start=1787, end=1796, text=""}
+strip_edits	26	{start=1802, end=1807, text=""}
+strip_edits	27	{start=1810, end=1815, text=""}
+strip_edits	28	{start=1816, end=1821, text=""}
+strip_edits	29	{start=1835, end=1840, text=""}
+strip_edits	30	{start=1858, end=1863, text=""}
+strip_edits	31	{start=1967, end=1977, text=""}
+strip_edits	32	{start=1983, end=1992, text=""}
+strip_edits	33	{start=1995, end=2000, text=""}
+strip_edits	34	{start=2001, end=2006, text=""}
+strip_edits	35	{start=2020, end=2025, text=""}
+strip_edits	36	{start=2043, end=2048, text=""}
+strip_edits	37	{start=2141, end=2151, text=""}
+strip_edits	38	{start=2216, end=2227, text=""}
 checked_edits	64
 checked_edits	0	{start=492, end=503, text=""}
 checked_edits	1	{start=509, end=518, text=""}
@@ -82,31 +82,31 @@ checked_edits	37	{start=1282, end=1288, text="{ const result ="}
 checked_edits	38	{start=1325, end=1325, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 30)\"); return result; }"}
 checked_edits	39	{start=1336, end=1347, text=""}
 checked_edits	40	{start=1389, end=1389, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (branch-free.kava, line 41)\");"}
-checked_edits	41	{start=1744, end=1755, text=""}
-checked_edits	42	{start=1761, end=1770, text=""}
-checked_edits	43	{start=1776, end=1781, text=""}
-checked_edits	44	{start=1784, end=1789, text=""}
-checked_edits	45	{start=1790, end=1795, text=""}
-checked_edits	46	{start=1809, end=1814, text=""}
-checked_edits	47	{start=1819, end=1819, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 49)\");"}
-checked_edits	48	{start=1832, end=1837, text=""}
-checked_edits	49	{start=1905, end=1911, text="{ const result ="}
-checked_edits	50	{start=1918, end=1918, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 48)\"); return result; }"}
-checked_edits	51	{start=1941, end=1951, text=""}
-checked_edits	52	{start=1957, end=1966, text=""}
-checked_edits	53	{start=1969, end=1974, text=""}
-checked_edits	54	{start=1975, end=1980, text=""}
-checked_edits	55	{start=1994, end=1999, text=""}
-checked_edits	56	{start=2004, end=2004, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 56)\");"}
-checked_edits	57	{start=2017, end=2022, text=""}
-checked_edits	58	{start=2084, end=2090, text="{ const result ="}
-checked_edits	59	{start=2097, end=2097, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 55)\"); return result; }"}
-checked_edits	60	{start=2115, end=2125, text=""}
-checked_edits	61	{start=2131, end=2131, text=" if (!((Array.isArray(noNumbers) && noNumbers.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type noNumbers: number[] failed (branch-free.kava, line 62)\");"}
-checked_edits	62	{start=2186, end=2197, text=""}
-checked_edits	63	{start=2203, end=2203, text=" if (!((Array.isArray(last) && last.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type last: boolean[] failed (branch-free.kava, line 64)\");"}
+checked_edits	41	{start=1770, end=1781, text=""}
+checked_edits	42	{start=1787, end=1796, text=""}
+checked_edits	43	{start=1802, end=1807, text=""}
+checked_edits	44	{start=1810, end=1815, text=""}
+checked_edits	45	{start=1816, end=1821, text=""}
+checked_edits	46	{start=1835, end=1840, text=""}
+checked_edits	47	{start=1845, end=1845, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 49)\");"}
+checked_edits	48	{start=1858, end=1863, text=""}
+checked_edits	49	{start=1931, end=1937, text="{ const result ="}
+checked_edits	50	{start=1944, end=1944, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 48)\"); return result; }"}
+checked_edits	51	{start=1967, end=1977, text=""}
+checked_edits	52	{start=1983, end=1992, text=""}
+checked_edits	53	{start=1995, end=2000, text=""}
+checked_edits	54	{start=2001, end=2006, text=""}
+checked_edits	55	{start=2020, end=2025, text=""}
+checked_edits	56	{start=2030, end=2030, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (branch-free.kava, line 56)\");"}
+checked_edits	57	{start=2043, end=2048, text=""}
+checked_edits	58	{start=2110, end=2116, text="{ const result ="}
+checked_edits	59	{start=2123, end=2123, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (branch-free.kava, line 55)\"); return result; }"}
+checked_edits	60	{start=2141, end=2151, text=""}
+checked_edits	61	{start=2157, end=2157, text=" if (!((Array.isArray(noNumbers) && noNumbers.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type noNumbers: number[] failed (branch-free.kava, line 62)\");"}
+checked_edits	62	{start=2216, end=2227, text=""}
+checked_edits	63	{start=2233, end=2233, text=" if (!((Array.isArray(last) && last.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type last: boolean[] failed (branch-free.kava, line 64)\");"}
 body_wraps	0
-uses	139
+uses	133
 uses	0	{name="bounded", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=18, role=Bound, code=Ordinary}
 uses	2	{name="flag", index=9, line=8, column=33, role=Bound, code=Ordinary}
@@ -181,71 +181,65 @@ uses	70	{name="called", index=296, line=39, column=10, role=Read, code=Ordinary}
 uses	71	{name="next", index=300, line=39, column=27, role=Read, code=Ordinary}
 uses	72	{name="twice", index=304, line=39, column=40, role=Read, code=Ordinary}
 uses	73	{name="xs", index=308, line=41, column=7, role=Bound, code=Ordinary}
-uses	74	{name="console", index=328, line=42, column=1, role=Read, code=Ordinary}
-uses	75	{name="log", index=330, line=42, column=9, role=Field, code=Ordinary}
-uses	76	{name="bounded", index=332, line=42, column=13, role=Read, code=Ordinary}
-uses	77	{name="xs", index=334, line=42, column=21, role=Read, code=Ordinary}
-uses	78	{name="bounded", index=341, line=42, column=35, role=Read, code=Ordinary}
-uses	79	{name="xs", index=343, line=42, column=43, role=Read, code=Ordinary}
-uses	80	{name="bounded", index=350, line=42, column=58, role=Read, code=Ordinary}
-uses	81	{name="xs", index=352, line=42, column=66, role=Read, code=Ordinary}
-uses	82	{name="console", index=360, line=43, column=1, role=Read, code=Ordinary}
-uses	83	{name="log", index=362, line=43, column=9, role=Field, code=Ordinary}
-uses	84	{name="between", index=364, line=43, column=13, role=Read, code=Ordinary}
-uses	85	{name="between", index=371, line=43, column=28, role=Read, code=Ordinary}
-uses	86	{name="between", index=378, line=43, column=43, role=Read, code=Ordinary}
-uses	87	{name="console", index=386, line=44, column=1, role=Read, code=Ordinary}
-uses	88	{name="log", index=388, line=44, column=9, role=Field, code=Ordinary}
-uses	89	{name="trees", index=390, line=44, column=13, role=Read, code=Ordinary}
-uses	90	{name="xs", index=392, line=44, column=19, role=Read, code=Ordinary}
-uses	91	{name="trees", index=395, line=44, column=24, role=Read, code=Ordinary}
-uses	92	{name="console", index=402, line=45, column=1, role=Read, code=Ordinary}
-uses	93	{name="log", index=404, line=45, column=9, role=Field, code=Ordinary}
-uses	94	{name="kept", index=406, line=45, column=13, role=Read, code=Ordinary}
-uses	95	{name="xs", index=408, line=45, column=18, role=Read, code=Ordinary}
-uses	96	{name="guarded", index=413, line=48, column=10, role=Bound, code=Ordinary}
-uses	97	{name="xs", index=415, line=48, column=18, role=Bound, code=Ordinary}
-uses	98	{name="flag", index=421, line=48, column=33, role=Bound, code=Ordinary}
-uses	99	{name="from", index=425, line=48, column=48, role=Bound, code=Ordinary}
-uses	100	{name="n", index=429, line=48, column=59, role=Bound, code=Ordinary}
-uses	101	{name="count", index=437, line=49, column=7, role=Bound, code=Ordinary}
-uses	102	{name="k", index=446, line=50, column=12, role=Bound, code=Ordinary}
-uses	103	{name="from", index=450, line=50, column=21, role=Read, code=Ordinary}
-uses	104	{name="k", index=452, line=50, column=27, role=Read, code=Ordinary}
-uses	105	{name="from", index=454, line=50, column=31, role=Read, code=Ordinary}
-uses	106	{name="n", index=456, line=50, column=38, role=Read, code=Ordinary}
-uses	107	{name="k", index=458, line=50, column=41, role=Updated, code=Ordinary}
-uses	108	{name="flag", index=464, line=51, column=9, role=Read, code=Ordinary}
-uses	109	{name="xs", index=466, line=51, column=17, role=Read, code=Ordinary}
-uses	110	{name="k", index=468, line=51, column=20, role=Read, code=Ordinary}
-uses	111	{name="count", index=471, line=51, column=24, role=Updated, code=Ordinary}
-uses	112	{name="count", index=476, line=53, column=10, role=Read, code=Ordinary}
-uses	113	{name="positive", index=480, line=55, column=10, role=Bound, code=Ordinary}
-uses	114	{name="ys", index=482, line=55, column=19, role=Bound, code=Ordinary}
-uses	115	{name="flag", index=488, line=55, column=33, role=Bound, code=Ordinary}
-uses	116	{name="n", index=492, line=55, column=48, role=Bound, code=Ordinary}
-uses	117	{name="count", index=500, line=56, column=7, role=Bound, code=Ordinary}
-uses	118	{name="k", index=509, line=57, column=12, role=Bound, code=Ordinary}
-uses	119	{name="k", index=515, line=57, column=24, role=Read, code=Ordinary}
-uses	120	{name="n", index=517, line=57, column=28, role=Read, code=Ordinary}
-uses	121	{name="k", index=519, line=57, column=31, role=Updated, code=Ordinary}
-uses	122	{name="flag", index=525, line=58, column=9, role=Read, code=Ordinary}
-uses	123	{name="ys", index=527, line=58, column=17, role=Read, code=Ordinary}
-uses	124	{name="k", index=529, line=58, column=20, role=Read, code=Ordinary}
-uses	125	{name="count", index=534, line=58, column=28, role=Updated, code=Ordinary}
-uses	126	{name="count", index=539, line=60, column=10, role=Read, code=Ordinary}
-uses	127	{name="noNumbers", index=543, line=62, column=7, role=Bound, code=Ordinary}
-uses	128	{name="console", index=552, line=63, column=1, role=Read, code=Ordinary}
-uses	129	{name="log", index=554, line=63, column=9, role=Field, code=Ordinary}
-uses	130	{name="positive", index=556, line=63, column=13, role=Read, code=Ordinary}
-uses	131	{name="noNumbers", index=558, line=63, column=22, role=Read, code=Ordinary}
-uses	132	{name="last", index=567, line=64, column=7, role=Bound, code=Ordinary}
-uses	133	{name="console", index=576, line=65, column=1, role=Read, code=Ordinary}
-uses	134	{name="log", index=578, line=65, column=9, role=Field, code=Ordinary}
-uses	135	{name="guarded", index=580, line=65, column=13, role=Read, code=Ordinary}
-uses	136	{name="last", index=582, line=65, column=21, role=Read, code=Ordinary}
-uses	137	{name="guarded", index=591, line=65, column=41, role=Read, code=Ordinary}
-uses	138	{name="last", index=593, line=65, column=49, role=Read, code=Ordinary}
+uses	74	{name="print_line", index=328, line=42, column=1, role=Read, code=Ordinary}
+uses	75	{name="bounded", index=331, line=42, column=15, role=Read, code=Ordinary}
+uses	76	{name="xs", index=333, line=42, column=23, role=Read, code=Ordinary}
+uses	77	{name="bounded", index=340, line=42, column=39, role=Read, code=Ordinary}
+uses	78	{name="xs", index=342, line=42, column=47, role=Read, code=Ordinary}
+uses	79	{name="bounded", index=349, line=42, column=64, role=Read, code=Ordinary}
+uses	80	{name="xs", index=351, line=42, column=72, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=360, line=43, column=1, role=Read, code=Ordinary}
+uses	82	{name="between", index=363, line=43, column=15, role=Read, code=Ordinary}
+uses	83	{name="between", index=370, line=43, column=32, role=Read, code=Ordinary}
+uses	84	{name="between", index=377, line=43, column=49, role=Read, code=Ordinary}
+uses	85	{name="print_line", index=386, line=44, column=1, role=Read, code=Ordinary}
+uses	86	{name="trees", index=389, line=44, column=15, role=Read, code=Ordinary}
+uses	87	{name="xs", index=391, line=44, column=21, role=Read, code=Ordinary}
+uses	88	{name="trees", index=394, line=44, column=28, role=Read, code=Ordinary}
+uses	89	{name="print_line", index=402, line=45, column=1, role=Read, code=Ordinary}
+uses	90	{name="kept", index=405, line=45, column=15, role=Read, code=Ordinary}
+uses	91	{name="xs", index=407, line=45, column=20, role=Read, code=Ordinary}
+uses	92	{name="guarded", index=413, line=48, column=10, role=Bound, code=Ordinary}
+uses	93	{name="xs", index=415, line=48, column=18, role=Bound, code=Ordinary}
+uses	94	{name="flag", index=421, line=48, column=33, role=Bound, code=Ordinary}
+uses	95	{name="from", index=425, line=48, column=48, role=Bound, code=Ordinary}
+uses	96	{name="n", index=429, line=48, column=59, role=Bound, code=Ordinary}
+uses	97	{name="count", index=437, line=49, column=7, role=Bound, code=Ordinary}
+uses	98	{name="k", index=446, line=50, column=12, role=Bound, code=Ordinary}
+uses	99	{name="from", index=450, line=50, column=21, role=Read, code=Ordinary}
+uses	100	{name="k", index=452, line=50, column=27, role=Read, code=Ordinary}
+uses	101	{name="from", index=454, line=50, column=31, role=Read, code=Ordinary}
+uses	102	{name="n", index=456, line=50, column=38, role=Read, code=Ordinary}
+uses	103	{name="k", index=458, line=50, column=41, role=Updated, code=Ordinary}
+uses	104	{name="flag", index=464, line=51, column=9, role=Read, code=Ordinary}
+uses	105	{name="xs", index=466, line=51, column=17, role=Read, code=Ordinary}
+uses	106	{name="k", index=468, line=51, column=20, role=Read, code=Ordinary}
+uses	107	{name="count", index=471, line=51, column=24, role=Updated, code=Ordinary}
+uses	108	{name="count", index=476, line=53, column=10, role=Read, code=Ordinary}
+uses	109	{name="positive", index=480, line=55, column=10, role=Bound, code=Ordinary}
+uses	110	{name="ys", index=482, line=55, column=19, role=Bound, code=Ordinary}
+uses	111	{name="flag", index=488, line=55, column=33, role=Bound, code=Ordinary}
+uses	112	{name="n", index=492, line=55, column=48, role=Bound, code=Ordinary}
+uses	113	{name="count", index=500, line=56, column=7, role=Bound, code=Ordinary}
+uses	114	{name="k", index=509, line=57, column=12, role=Bound, code=Ordinary}
+uses	115	{name="k", index=515, line=57, column=24, role=Read, code=Ordinary}
+uses	116	{name="n", index=517, line=57, column=28, role=Read, code=Ordinary}
+uses	117	{name="k", index=519, line=57, column=31, role=Updated, code=Ordinary}
+uses	118	{name="flag", index=525, line=58, column=9, role=Read, code=Ordinary}
+uses	119	{name="ys", index=527, line=58, column=17, role=Read, code=Ordinary}
+uses	120	{name="k", index=529, line=58, column=20, role=Read, code=Ordinary}
+uses	121	{name="count", index=534, line=58, column=28, role=Updated, code=Ordinary}
+uses	122	{name="count", index=539, line=60, column=10, role=Read, code=Ordinary}
+uses	123	{name="noNumbers", index=543, line=62, column=7, role=Bound, code=Ordinary}
+uses	124	{name="print_line", index=552, line=63, column=1, role=Read, code=Ordinary}
+uses	125	{name="positive", index=555, line=63, column=15, role=Read, code=Ordinary}
+uses	126	{name="noNumbers", index=557, line=63, column=24, role=Read, code=Ordinary}
+uses	127	{name="last", index=567, line=64, column=7, role=Bound, code=Ordinary}
+uses	128	{name="print_line", index=576, line=65, column=1, role=Read, code=Ordinary}
+uses	129	{name="guarded", index=579, line=65, column=15, role=Read, code=Ordinary}
+uses	130	{name="last", index=581, line=65, column=23, role=Read, code=Ordinary}
+uses	131	{name="guarded", index=590, line=65, column=45, role=Read, code=Ordinary}
+uses	132	{name="last", index=592, line=65, column=53, role=Read, code=Ordinary}
 constants	3
 constants	0	308
 constants	1	543
@@ -274,14 +268,8 @@ loop_bodies	2	{line=24, first=164, past=174}
 loop_bodies	3	{line=34, first=247, past=295}
 loop_bodies	4	{line=50, first=461, past=475}
 loop_bodies	5	{line=57, first=522, past=538}
-sites	7
+sites	1
 sites	0	{index=290, kind=Grown("twice")}
-sites	1	{index=330, kind=Called("log")}
-sites	2	{index=362, kind=Called("log")}
-sites	3	{index=388, kind=Called("log")}
-sites	4	{index=404, kind=Called("log")}
-sites	5	{index=554, kind=Called("log")}
-sites	6	{index=578, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

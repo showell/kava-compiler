@@ -2,4 +2,4 @@
 let s = "ab";
 const o = { k: "" };
 o.k = s;
-console.log(o.k);
+console.log(`${o.k}`);

@@ -34,14 +34,14 @@ function text(s, n, w, a) {
   return -1;
 }
 const xs = [true, false, true];
-console.log(wide(xs, 1, 1, 1));
-console.log(wide(xs, 1, 1, 9007199254740990));
-console.log(written(xs, 1, 1, 1));
-console.log(written(xs, 1, 2, -3));
-console.log(back(xs, 1, 1, 1));
-console.log(back(xs, 2, 2, -2));
-console.log(most(xs, 1, 2, 1));
-console.log(most(xs, 2, 2, 0));
-console.log(text("abc", 1, 1, 0));
-console.log(text("abc", 2, 2, 0));
-console.log(most(xs, 1000000000, 1000000000, 0));
+console.log(`${wide(xs, 1, 1, 1)}`);
+console.log(`${wide(xs, 1, 1, 9007199254740990)}`);
+console.log(`${written(xs, 1, 1, 1)}`);
+console.log(`${written(xs, 1, 2, -3)}`);
+console.log(`${back(xs, 1, 1, 1)}`);
+console.log(`${back(xs, 2, 2, -2)}`);
+console.log(`${most(xs, 1, 2, 1)}`);
+console.log(`${most(xs, 2, 2, 0)}`);
+console.log(`${text("abc", 1, 1, 0)}`);
+console.log(`${text("abc", 2, 2, 0)}`);
+console.log(`${most(xs, 1000000000, 1000000000, 0)}`);

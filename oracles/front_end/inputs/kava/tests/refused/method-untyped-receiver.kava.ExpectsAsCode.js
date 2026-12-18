@@ -4,4 +4,4 @@
 // method-typed-receiver.kava.
 const arr = JSON.parse("[1, 2, 3]");
 const n      = arr.indexOf(2);
-console.log(n);
+print_line(`${n}`);

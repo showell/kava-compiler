@@ -16,13 +16,13 @@ while (i < 300) {
   sum = sum + big["key-" + i];
   i = i + 1;
 }
-console.log(sum, big["key-0"], big["key-299"], big["key-300"], big.missing);
+console.log(`${sum} ${big["key-0"]} ${big["key-299"]} ${big["key-300"]} ${big.missing}`);
 
 // Written again: the value changes, the place and the count don't.
 big["key-7"] = "seven";
 big["key-150"] = -1;
-console.log(big["key-7"], big["key-150"], Object.keys(big).length);
-console.log(Object.keys(big).slice(0, 5).join(","), Object.keys(big)[299]);
+console.log(`${big["key-7"]} ${big["key-150"]} ${Object.keys(big).length}`);
+console.log(`${Object.keys(big).slice(0, 5).join(",")} ${Object.keys(big)[299]}`);
 
 // An object that grows past the threshold one key at a time, read between
 // every write.
@@ -32,24 +32,24 @@ for (const name of ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"])
   grown[name] = name + name;
   seen.push(grown.a + grown[name]);
 }
-console.log(seen.join(" "));
-console.log(grown);
+console.log(`${seen.join(" ")}`);
+console.log(`${grown}`);
 
 // Index keys put in among the entries after the table is made: node puts
 // them first, ascending, and every key is still found.
 grown[5] = "five";
 grown["2"] = "two";
 grown.z = "last";
-console.log(Object.keys(grown).join(","));
-console.log(grown[5], grown["2"], grown.a, grown.l, grown.z, grown[3]);
-console.log(grown);
+console.log(`${Object.keys(grown).join(",")}`);
+console.log(`${grown[5]} ${grown["2"]} ${grown.a} ${grown.l} ${grown.z} ${grown[3]}`);
+console.log(`${grown}`);
 
 // Keys alike in all but their last byte.
 const alike = {};
 for (const c of ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]) alike["same-prefix-" + c] = c;
 let found = "";
 for (const c of ["j", "i", "h", "g", "f", "e", "d", "c", "b", "a", "z"]) found = found + alike["same-prefix-" + c];
-console.log(found);
+console.log(`${found}`);
 
 // A class instance with many fields, read and written by its methods.
 class Wide {
@@ -71,9 +71,9 @@ class Wide {
   }
 }
 const w = new Wide();
-console.log(w.total(), w.total(), w.f9);
+console.log(`${w.total()} ${w.total()} ${w.f9}`);
 
 // A spread of a big object, and its entries.
 const copy = { ...grown, extra: true };
-console.log(copy.extra, copy.k, copy[5], Object.entries(copy).length);
-console.log(Object.values(copy).slice(0, 4).join("|"));
+console.log(`${copy.extra} ${copy.k} ${copy[5]} ${Object.entries(copy).length}`);
+console.log(`${Object.values(copy).slice(0, 4).join("|")}`);

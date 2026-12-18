@@ -28,7 +28,7 @@ function numbers() {
   const c = a;
   b = c;
   c[1] = c[1] + b[2];
-  console.log(sum(a), a.length, a, b[1]);
+  console.log(`${sum(a)} ${a.length} ${a} ${b[1]}`);
 }
 
 

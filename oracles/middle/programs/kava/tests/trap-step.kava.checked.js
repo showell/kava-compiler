@@ -7,8 +7,8 @@ function count(from, steps) {
 }
 
 const most = 2147483647; if (!($kava_is_i32(most))) $kava_fail("kava: type most: i32 failed (trap-step.kava, line 9)");
-console.log(count($kava_i32(most - 3, "`-`", "trap-step.kava, line 10, column 24"), 3));
-console.log(count($kava_i32(most - 3, "`-`", "trap-step.kava, line 11, column 24"), 4));
+console.log(count($kava_i32(most - 3, "`-`", "trap-step.kava, line 10, column 26"), 3));
+console.log(count($kava_i32(most - 3, "`-`", "trap-step.kava, line 11, column 26"), 4));
 function $kava_fail(message) {
   throw new Error(message);
 }

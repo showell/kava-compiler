@@ -16,7 +16,7 @@ checked_edits	6	{start=117, end=117, text=" if (!((Array.isArray(xs) && xs.every
 checked_edits	7	{start=154, end=160, text="{ const result ="}
 checked_edits	8	{start=171, end=171, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a16_index_then_shrink.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="shrink", index=1, line=1, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=1, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=12, line=2, column=3, role=Read, code=Ordinary}
@@ -30,9 +30,8 @@ uses	9	{name="shrink", index=56, line=7, column=23, role=Read, code=Ordinary}
 uses	10	{name="xs", index=58, line=7, column=30, role=Read, code=Ordinary}
 uses	11	{name="xs", index=62, line=8, column=10, role=Read, code=Ordinary}
 uses	12	{name="length", index=64, line=8, column=13, role=Field, code=Ordinary}
-uses	13	{name="console", index=67, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=69, line=10, column=9, role=Field, code=Ordinary}
-uses	15	{name="g", index=71, line=10, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=67, line=10, column=1, role=Read, code=Ordinary}
+uses	14	{name="g", index=70, line=10, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	33
 ghost_names	0
@@ -42,9 +41,8 @@ bodies	2
 bodies	0	{first=12, past=24}
 bodies	1	{first=32, past=66}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=14, kind=Called("splice")}
-sites	1	{index=69, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

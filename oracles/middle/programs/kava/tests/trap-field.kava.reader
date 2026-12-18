@@ -12,7 +12,7 @@ checked_edits	2	{start=240, end=246, text=""}
 checked_edits	3	{start=294, end=327, text=""}
 checked_edits	4	{start=359, end=359, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (trap-field.kava, line 7)\");"}
 body_wraps	0
-uses	19
+uses	17
 uses	0	{name="credit", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="account", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="amount", index=15, line=3, column=59, role=Bound, code=Ordinary}
@@ -22,16 +22,14 @@ uses	5	{name="amount", index=26, line=4, column=22, role=Read, code=Ordinary}
 uses	6	{name="account", index=30, line=7, column=7, role=Bound, code=Ordinary}
 uses	7	{name="credit", index=52, line=8, column=1, role=Read, code=Ordinary}
 uses	8	{name="account", index=54, line=8, column=8, role=Read, code=Ordinary}
-uses	9	{name="console", index=59, line=9, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=61, line=9, column=9, role=Field, code=Ordinary}
-uses	11	{name="account", index=63, line=9, column=13, role=Read, code=Ordinary}
-uses	12	{name="balance", index=65, line=9, column=21, role=Field, code=Ordinary}
-uses	13	{name="credit", index=68, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="account", index=70, line=10, column=8, role=Read, code=Ordinary}
-uses	15	{name="console", index=75, line=11, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=77, line=11, column=9, role=Field, code=Ordinary}
-uses	17	{name="account", index=79, line=11, column=13, role=Read, code=Ordinary}
-uses	18	{name="balance", index=81, line=11, column=21, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=59, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="account", index=62, line=9, column=15, role=Read, code=Ordinary}
+uses	11	{name="balance", index=64, line=9, column=23, role=Field, code=Ordinary}
+uses	12	{name="credit", index=68, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="account", index=70, line=10, column=8, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=75, line=11, column=1, role=Read, code=Ordinary}
+uses	15	{name="account", index=78, line=11, column=15, role=Read, code=Ordinary}
+uses	16	{name="balance", index=80, line=11, column=23, role=Field, code=Ordinary}
 constants	1
 constants	0	30
 ghost_names	0
@@ -40,9 +38,7 @@ loops	0
 bodies	1
 bodies	0	{first=22, past=28}
 loop_bodies	0
-sites	2
-sites	0	{index=61, kind=Called("log")}
-sites	1	{index=77, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -20,15 +20,15 @@ expression	2	19	30	Rest	Items(string)
 expression	3	19	55	Binary	string
 expression	4	19	62	Binary	string
 expression	5	19	68	Member	i64
-expression	6	23	19	Call	i64
-expression	7	23	20	ArrayLit	Items(Items(i64))
-expression	8	23	21	ArrayLit	Items(i64)
-expression	9	23	25	ArrayLit	Items(i64)
-expression	10	23	30	ArrayLit	Items(i64)
-expression	11	23	46	Call	string
-expression	12	23	47	ArrayLit	Items(Items(string))
-expression	13	23	48	ArrayLit	Items(string)
-expression	14	23	60	ArrayLit	Items(string)
+expression	6	23	21	Call	i64
+expression	7	23	22	ArrayLit	Items(Items(i64))
+expression	8	23	23	ArrayLit	Items(i64)
+expression	9	23	27	ArrayLit	Items(i64)
+expression	10	23	32	ArrayLit	Items(i64)
+expression	11	23	50	Call	string
+expression	12	23	51	ArrayLit	Items(Items(string))
+expression	13	23	52	ArrayLit	Items(string)
+expression	14	23	64	ArrayLit	Items(string)
 signatures	2
 signature	0	11	1	"firsts"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
 signature	1	17	1	"labels"	Proved(string)	[("rows", Proved(Items(Items(string))))]

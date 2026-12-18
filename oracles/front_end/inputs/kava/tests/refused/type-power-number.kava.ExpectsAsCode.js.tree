@@ -15,25 +15,26 @@ a	7	2	Decimal
 a	3	at	3	7
 n	1	statements	Expression
 n	8	1	Call
-n	9	1	Member
-n	10	1	Name
-a	11	1	console
-a	11	2	Global	0
-a	11	3	4	1
-a	10	2	log
-a	10	3	4	8
+n	9	1	Name
+a	10	1	print_line
+a	10	2	Global	19
+a	10	3	4	1
 n	9	2	Single
-n	12	1	Binary
+n	11	1	Template
+a	12	1	
+a	12	1	
+n	12	2	Binary
 a	13	1	Power
 n	13	2	Name
 a	14	1	x
 a	14	2	Local	0	0
-a	14	3	4	13
+a	14	3	4	15
 n	13	3	Number
 a	15	1	4000000000000000
 a	15	2	Integer
-a	13	4	4	15
-a	9	3	4	12
+a	13	4	4	17
+a	12	3	4	13
+a	9	3	4	11
 n	1	scoping	Scoped
 a	16	1	x
 a	1	capture	CapturesNothing

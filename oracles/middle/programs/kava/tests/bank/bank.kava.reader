@@ -72,7 +72,7 @@ strip_edits	67	{start=4531, end=4535, text=""}
 strip_edits	68	{start=4568, end=4573, text=""}
 strip_edits	69	{start=4585, end=4590, text=""}
 strip_edits	70	{start=4625, end=4629, text=""}
-strip_edits	71	{start=5016, end=5021, text=""}
+strip_edits	71	{start=5013, end=5018, text=""}
 checked_edits	127
 checked_edits	0	{start=1202, end=1207, text=""}
 checked_edits	1	{start=1220, end=1220, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (bank.kava, line 22)\");"}
@@ -199,10 +199,10 @@ checked_edits	121	{start=4585, end=4590, text="$kava_lend("}
 checked_edits	122	{start=4603, end=4603, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 150)\")"}
 checked_edits	123	{start=4605, end=4605, text=" if (!($kava_is_i64(early))) $kava_fail(\"kava: type early: i64 failed (bank.kava, line 150)\");"}
 checked_edits	124	{start=4625, end=4633, text="((v) => (bank = $kava_poison(\"kava: bank is spent: it was handed over (bank.kava, line 151)\"), v))($kava_live(bank))"}
-checked_edits	125	{start=5016, end=5021, text="$kava_lend("}
-checked_edits	126	{start=5034, end=5034, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 155)\")"}
+checked_edits	125	{start=5013, end=5018, text="$kava_lend("}
+checked_edits	126	{start=5031, end=5031, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 155)\")"}
 body_wraps	0
-uses	211
+uses	208
 uses	0	{name="TRANSFERS", index=1, line=22, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=23, column=7, role=Bound, code=Ordinary}
 uses	2	{name="SEED", index=15, line=24, column=7, role=Bound, code=Ordinary}
@@ -390,30 +390,27 @@ uses	183	{name="transfers", index=837, line=151, column=10, role=Read, code=Ordi
 uses	184	{name="bank", index=840, line=151, column=24, role=Handed, code=Ordinary}
 uses	185	{name="CHECK_AT", index=842, line=151, column=30, role=Read, code=Ordinary}
 uses	186	{name="TRANSFERS", index=844, line=151, column=40, role=Read, code=Ordinary}
-uses	187	{name="console", index=847, line=153, column=3, role=Read, code=Ordinary}
-uses	188	{name="log", index=849, line=153, column=11, role=Field, code=Ordinary}
-uses	189	{name="early", index=851, line=153, column=15, role=Read, code=Ordinary}
-uses	190	{name="CHECKSUM_AT", index=853, line=153, column=25, role=Read, code=Ordinary}
-uses	191	{name="CHECK_AT", index=857, line=153, column=59, role=Read, code=Ordinary}
-uses	192	{name="early", index=861, line=153, column=86, role=Read, code=Ordinary}
-uses	193	{name="CHECK_AT", index=867, line=153, column=132, role=Read, code=Ordinary}
-uses	194	{name="early", index=871, line=153, column=159, role=Read, code=Ordinary}
-uses	195	{name="CHECKSUM_AT", index=875, line=153, column=178, role=Read, code=Ordinary}
-uses	196	{name="console", index=878, line=154, column=3, role=Read, code=Ordinary}
-uses	197	{name="log", index=880, line=154, column=11, role=Field, code=Ordinary}
-uses	198	{name="bank", index=884, line=154, column=27, role=Read, code=Ordinary}
-uses	199	{name="ledger", index=886, line=154, column=32, role=Field, code=Ordinary}
-uses	200	{name="audits", index=888, line=154, column=39, role=Field, code=Ordinary}
-uses	201	{name="bank", index=892, line=154, column=66, role=Read, code=Ordinary}
-uses	202	{name="ledger", index=894, line=154, column=71, role=Field, code=Ordinary}
-uses	203	{name="unbalanced", index=896, line=154, column=78, role=Field, code=Ordinary}
-uses	204	{name="console", index=899, line=155, column=3, role=Read, code=Ordinary}
-uses	205	{name="log", index=901, line=155, column=11, role=Field, code=Ordinary}
-uses	206	{name="TRANSFERS", index=905, line=155, column=25, role=Read, code=Ordinary}
-uses	207	{name="checksum", index=909, line=155, column=69, role=Read, code=Ordinary}
-uses	208	{name="bank", index=912, line=155, column=83, role=Read, code=Ordinary}
-uses	209	{name="accounts", index=914, line=155, column=88, role=Field, code=Ordinary}
-uses	210	{name="race", index=919, line=158, column=1, role=Read, code=Ordinary}
+uses	187	{name="print_line", index=847, line=153, column=3, role=Read, code=Ordinary}
+uses	188	{name="early", index=849, line=153, column=14, role=Read, code=Ordinary}
+uses	189	{name="CHECKSUM_AT", index=851, line=153, column=24, role=Read, code=Ordinary}
+uses	190	{name="CHECK_AT", index=855, line=153, column=58, role=Read, code=Ordinary}
+uses	191	{name="early", index=859, line=153, column=85, role=Read, code=Ordinary}
+uses	192	{name="CHECK_AT", index=865, line=153, column=131, role=Read, code=Ordinary}
+uses	193	{name="early", index=869, line=153, column=158, role=Read, code=Ordinary}
+uses	194	{name="CHECKSUM_AT", index=873, line=153, column=177, role=Read, code=Ordinary}
+uses	195	{name="print_line", index=876, line=154, column=3, role=Read, code=Ordinary}
+uses	196	{name="bank", index=880, line=154, column=26, role=Read, code=Ordinary}
+uses	197	{name="ledger", index=882, line=154, column=31, role=Field, code=Ordinary}
+uses	198	{name="audits", index=884, line=154, column=38, role=Field, code=Ordinary}
+uses	199	{name="bank", index=888, line=154, column=65, role=Read, code=Ordinary}
+uses	200	{name="ledger", index=890, line=154, column=70, role=Field, code=Ordinary}
+uses	201	{name="unbalanced", index=892, line=154, column=77, role=Field, code=Ordinary}
+uses	202	{name="print_line", index=895, line=155, column=3, role=Read, code=Ordinary}
+uses	203	{name="TRANSFERS", index=899, line=155, column=24, role=Read, code=Ordinary}
+uses	204	{name="checksum", index=903, line=155, column=68, role=Read, code=Ordinary}
+uses	205	{name="bank", index=906, line=155, column=82, role=Read, code=Ordinary}
+uses	206	{name="accounts", index=908, line=155, column=87, role=Field, code=Ordinary}
+uses	207	{name="race", index=913, line=158, column=1, role=Read, code=Ordinary}
 constants	19
 constants	0	1
 constants	1	8
@@ -455,7 +452,7 @@ bodies	7	{first=352, past=427}
 bodies	8	{first=447, past=485}
 bodies	9	{first=505, past=547}
 bodies	10	{first=568, past=707}
-bodies	11	{first=713, past=918}
+bodies	11	{first=713, past=912}
 loop_bodies	6
 loop_bodies	0	{line=85, first=329, past=335}
 loop_bodies	1	{line=91, first=366, past=424}
@@ -463,7 +460,7 @@ loop_bodies	2	{line=103, first=463, past=482}
 loop_bodies	3	{line=112, first=521, past=544}
 loop_bodies	4	{line=126, first=581, past=704}
 loop_bodies	5	{line=143, first=737, past=763}
-sites	12
+sites	9
 sites	0	{index=329, kind=Grown("total")}
 sites	1	{index=473, kind=Called("withdraw")}
 sites	2	{index=531, kind=Called("deposit")}
@@ -473,9 +470,6 @@ sites	5	{index=621, kind=Called("next")}
 sites	6	{index=657, kind=GrownBy("step")}
 sites	7	{index=740, kind=Called("push")}
 sites	8	{index=758, kind=GrownBy("i")}
-sites	9	{index=849, kind=Called("log")}
-sites	10	{index=880, kind=Called("log")}
-sites	11	{index=901, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -486,7 +480,7 @@ functions	2	{name="checksum", first=352, past=427}
 functions	3	{name="withdrawn", first=447, past=485}
 functions	4	{name="deposited", first=505, past=547}
 functions	5	{name="transfers", first=568, past=707}
-functions	6	{name="race", first=713, past=918}
+functions	6	{name="race", first=713, past=912}
 bodies_typed	12
 bodies_typed	0	{first=114, past=126, typed=false}
 bodies_typed	1	{first=136, past=148, typed=true}
@@ -499,7 +493,7 @@ bodies_typed	7	{first=352, past=427, typed=true}
 bodies_typed	8	{first=447, past=485, typed=true}
 bodies_typed	9	{first=505, past=547, typed=true}
 bodies_typed	10	{first=568, past=707, typed=true}
-bodies_typed	11	{first=713, past=918, typed=false}
+bodies_typed	11	{first=713, past=912, typed=false}
 edge_guards	6
 edge_guards	0	{name="opening", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=79}]}
 edge_guards	1	{name="audit", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=83}]}
@@ -524,7 +518,7 @@ argument_holds	3	{index=771, hold=Lent}
 argument_holds	4	{index=815, hold=Owned}
 argument_holds	5	{index=830, hold=Lent}
 argument_holds	6	{index=840, hold=Owned}
-argument_holds	7	{index=912, hold=Lent}
+argument_holds	7	{index=906, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

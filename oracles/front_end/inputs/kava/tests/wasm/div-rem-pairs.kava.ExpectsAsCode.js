@@ -48,11 +48,11 @@ function walk(n     , w     )      {
   }
   return sum;
 }
-console.log(forward(17, 5), forward(-17, 5), forward(17, -5), forward(-17, -5), forward(3, 5), forward(-3, 5), forward(0, 7), forward(-15, 5));
-console.log(forward(9007199254740991, 9007199254740), forward(-9007199254740991, 9007199254740), forward(-9007199254740991, -9007199254740));
-console.log(reverse(17, 5), reverse(-17, 5), reverse(17, -5), reverse(-17, -5), reverse(-3, 5), reverse(0, 7), reverse(-9007199254740991, 9007199254740));
-console.log(floored(17, 5), floored(-17, 5), floored(17, -5), floored(-17, -5), floored(-3, 5), floored(-15, 5));
-console.log(flooredAfter(17, 5), flooredAfter(-17, 5), flooredAfter(17, -5), flooredAfter(-17, -5), flooredAfter(-3, 5));
-console.log(narrow(2147483647, 2147483), narrow(-2147483648, 2147483), narrow(-17, 5), narrow(17, -5));
-console.log(written(17, 5), written(-17, 5), written(14, 5), crossed(17, 5), crossed(-17, 5), crossed(5, 17));
-console.log(walk(30, 7), walk(30, -4), walk(0, 3));
+print_line(`${forward(17, 5)} ${forward(-17, 5)} ${forward(17, -5)} ${forward(-17, -5)} ${forward(3, 5)} ${forward(-3, 5)} ${forward(0, 7)} ${forward(-15, 5)}`);
+print_line(`${forward(9007199254740991, 9007199254740)} ${forward(-9007199254740991, 9007199254740)} ${forward(-9007199254740991, -9007199254740)}`);
+print_line(`${reverse(17, 5)} ${reverse(-17, 5)} ${reverse(17, -5)} ${reverse(-17, -5)} ${reverse(-3, 5)} ${reverse(0, 7)} ${reverse(-9007199254740991, 9007199254740)}`);
+print_line(`${floored(17, 5)} ${floored(-17, 5)} ${floored(17, -5)} ${floored(-17, -5)} ${floored(-3, 5)} ${floored(-15, 5)}`);
+print_line(`${flooredAfter(17, 5)} ${flooredAfter(-17, 5)} ${flooredAfter(17, -5)} ${flooredAfter(-17, -5)} ${flooredAfter(-3, 5)}`);
+print_line(`${narrow(2147483647, 2147483)} ${narrow(-2147483648, 2147483)} ${narrow(-17, 5)} ${narrow(17, -5)}`);
+print_line(`${written(17, 5)} ${written(-17, 5)} ${written(14, 5)} ${crossed(17, 5)} ${crossed(-17, 5)} ${crossed(5, 17)}`);
+print_line(`${walk(30, 7)} ${walk(30, -4)} ${walk(0, 3)}`);

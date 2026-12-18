@@ -36,6 +36,6 @@ function dedupeSlowly(xs          )                                     {
  
 
 const words           = ["kava", "java", "kava", "roc", "java", "node"];
-console.log(dedupe(words));
-console.log(dedupeSlowly(words));
-console.log(dedupe([]).length, dedupeSlowly(["a", "a", "a"]));
+print_line(dedupe(words).join(","));
+print_line(dedupeSlowly(words).join(","));
+print_line(`${dedupe([]).length} ${dedupeSlowly(["a", "a", "a"]).join(",")}`);

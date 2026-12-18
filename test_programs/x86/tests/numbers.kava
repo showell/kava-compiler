@@ -25,15 +25,15 @@ function quiet(x) {
 }
 const big = 9007199254740992;
 let t = true;
-console.log(fact(10), fact(18), count(10));
-console.log(both(1, 2), both(1, -2), !t, !0, !7);
-console.log(-0, 0 - 0, -5, 3 - 10, NaN, Infinity, -Infinity, 1 / 0, 0 / 0);
-console.log(big, -big, quiet(1), undefined);
-console.log();
-console.log(2 >= 2, 2 <= 1, NaN === NaN, NaN !== NaN, 1 === 1, true === false);
+print_line(`${fact(10)} ${fact(18)} ${count(10)}`);
+print_line(`${both(1, 2)} ${both(1, -2)} ${!t} ${!0} ${!7}`);
+print_line(`${-0} ${0 - 0} ${-5} ${3 - 10} ${NaN} ${Infinity} ${-Infinity} ${1 / 0} ${0 / 0}`);
+print_line(`${big} ${-big} ${quiet(1)} ${undefined}`);
+print_line("");
+print_line(`${2 >= 2} ${2 <= 1} ${NaN === NaN} ${NaN !== NaN} ${1 === 1} ${true === false}`);
 let x = 10;
 x++;
 ++x;
 x--;
-console.log(x, x++, ++x, x);
-console.log(fact(25) > 0, 100 / 4);
+print_line(`${x} ${x++} ${++x} ${x}`);
+print_line(`${fact(25) > 0} ${100 / 4}`);

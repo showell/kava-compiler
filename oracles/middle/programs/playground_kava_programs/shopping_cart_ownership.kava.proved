@@ -22,8 +22,8 @@ expression	2	20	41	Step	i64
 expression	3	27	25	Binary	string
 expression	4	27	38	Binary	string
 expression	5	31	26	ArrayLit	Items(string)
-expression	6	35	29	Call	i64
-expression	7	36	35	Member	i64
+expression	6	35	28	Call	i64
+expression	7	36	34	Member	i64
 expression	8	39	33	Call	string
 signatures	3
 signature	0	11	1	"add"	Unknown	[("cart", Proved(Items(string))), ("item", Proved(string))]

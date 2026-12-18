@@ -4,4 +4,4 @@
     let a           = [1];
 m.set("a",     a);
 const row           = m.take("b");
-console.log(row);
+print_line(row.join(","));

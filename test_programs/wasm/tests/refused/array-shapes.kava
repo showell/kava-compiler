@@ -4,4 +4,4 @@
 const points = [];
 points.push({ x: 1, y: 2 });
 points.push({ x: 1, z: 2 });
-console.log(points.length);
+print_line(`${points.length}`);

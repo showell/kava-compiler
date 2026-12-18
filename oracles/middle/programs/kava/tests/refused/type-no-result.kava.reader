@@ -6,13 +6,12 @@ checked_edits	2
 checked_edits	0	{start=266, end=274, text=""}
 checked_edits	1	{start=284, end=284, text=" if (!(typeof rows === \"number\")) $kava_fail(\"kava: type rows: number failed (type-no-result.kava, line 5)\");"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="load", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=10, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="load", index=14, line=5, column=22, role=Read, code=Ordinary}
-uses	3	{name="console", index=18, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=20, line=6, column=9, role=Field, code=Ordinary}
-uses	5	{name="rows", index=22, line=6, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=18, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="rows", index=21, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	10
 ghost_names	0
@@ -21,8 +20,7 @@ loops	0
 bodies	1
 bodies	0	{first=5, past=8}
 loop_bodies	0
-sites	1
-sites	0	{index=20, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

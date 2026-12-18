@@ -3,7 +3,7 @@ const queue = [];
 let first = ["x"];
 queue.push(first);
 const back = queue[$kava_take()](0);
-console.log(back.length);
+console.log(`${back.length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

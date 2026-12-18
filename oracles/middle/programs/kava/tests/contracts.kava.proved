@@ -70,21 +70,21 @@ expression	24	67	5	Binary	i32
 expression	25	67	19	Call	i32
 expression	26	67	22	Binary	i32
 expression	27	68	17	Call	i32
-expression	28	73	18	Call	i32
-expression	29	73	34	Call	i32
-expression	30	73	35	Unary	i32
-expression	31	73	50	Call	i32
-expression	32	73	66	Call	i32
-expression	33	74	19	Call	i32
-expression	34	74	32	Call	i32
-expression	35	74	43	Call	i32
-expression	36	74	53	Call	i32
-expression	37	75	20	Call	i32
-expression	38	75	39	Call	i32
-expression	39	75	40	Unary	i32
-expression	40	75	60	Call	i32
-expression	41	76	22	Call	i32
-expression	42	76	38	Call	i32
+expression	28	73	20	Call	i32
+expression	29	73	38	Call	i32
+expression	30	73	39	Unary	i32
+expression	31	73	56	Call	i32
+expression	32	73	74	Call	i32
+expression	33	74	21	Call	i32
+expression	34	74	36	Call	i32
+expression	35	74	49	Call	i32
+expression	36	74	61	Call	i32
+expression	37	75	22	Call	i32
+expression	38	75	43	Call	i32
+expression	39	75	44	Unary	i32
+expression	40	75	66	Call	i32
+expression	41	76	24	Call	i32
+expression	42	76	42	Call	i32
 signatures	9
 signature	0	5	1	"clamp"	Proved(i32)	[("x", Proved(i32)), ("lo", Proved(i32)), ("hi", Proved(i32))]
 signature	1	13	1	"fill"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32)), ("width", Proved(i32))]

@@ -1488,92 +1488,98 @@ a	559	capture	CapturesNothing
 a	544	capture	CapturesNothing
 n	1	statements	Expression
 n	599	1	Call
-n	600	1	Member
-n	601	1	Name
-a	602	1	console
-a	602	2	Global	0
-a	602	3	106	1
-a	601	2	log
-a	601	3	106	8
+n	600	1	Name
+a	601	1	print_line
+a	601	2	Global	19
+a	601	3	106	1
 n	600	2	Single
-n	603	1	Call
+n	602	1	Template
+a	603	1	
+a	603	1	 
+a	603	1	 
+a	603	1	 
+a	603	1	 
+a	603	1	
+n	603	2	Call
 n	604	1	Name
 a	605	1	chained
 a	605	2	Local	0	2
-a	605	3	106	13
+a	605	3	106	15
 n	604	2	Single
 n	606	1	Number
 a	607	1	4049000000000000
 a	607	2	Integer
-a	604	3	106	20
-n	600	2	Single
-n	608	1	Call
-n	609	1	Name
-a	610	1	gathered
-a	610	2	Local	0	3
-a	610	3	106	26
-n	609	2	Single
-n	611	1	Number
-a	612	1	4049000000000000
-a	612	2	Integer
-a	609	3	106	34
-n	600	2	Single
-n	613	1	Call
-n	614	1	Name
-a	615	1	broken
-a	615	2	Local	0	4
-a	615	3	106	40
-n	614	2	Single
-n	616	1	Number
-a	617	1	4034000000000000
-a	617	2	Integer
-a	614	3	106	46
-n	600	2	Single
-n	618	1	Call
-n	619	1	Name
-a	620	1	skipping
-a	620	2	Local	0	5
-a	620	3	106	52
-n	619	2	Single
-n	621	1	Number
-a	622	1	4049000000000000
-a	622	2	Integer
-a	619	3	106	60
-n	600	2	Single
-n	623	1	Call
-n	624	1	Name
-a	625	1	nested
-a	625	2	Local	0	6
-a	625	3	106	66
-n	624	2	Single
-n	626	1	Number
-a	627	1	401c000000000000
-a	627	2	Integer
-a	624	3	106	72
-a	600	3	106	12
+a	604	3	106	22
+n	603	2	Call
+n	608	1	Name
+a	609	1	gathered
+a	609	2	Local	0	3
+a	609	3	106	30
+n	608	2	Single
+n	610	1	Number
+a	611	1	4049000000000000
+a	611	2	Integer
+a	608	3	106	38
+n	603	2	Call
+n	612	1	Name
+a	613	1	broken
+a	613	2	Local	0	4
+a	613	3	106	46
+n	612	2	Single
+n	614	1	Number
+a	615	1	4034000000000000
+a	615	2	Integer
+a	612	3	106	52
+n	603	2	Call
+n	616	1	Name
+a	617	1	skipping
+a	617	2	Local	0	5
+a	617	3	106	60
+n	616	2	Single
+n	618	1	Number
+a	619	1	4049000000000000
+a	619	2	Integer
+a	616	3	106	68
+n	603	2	Call
+n	620	1	Name
+a	621	1	nested
+a	621	2	Local	0	6
+a	621	3	106	76
+n	620	2	Single
+n	622	1	Number
+a	623	1	401c000000000000
+a	623	2	Integer
+a	620	3	106	82
+a	603	3	106	13
+a	603	3	106	28
+a	603	3	106	44
+a	603	3	106	58
+a	603	3	106	74
+a	600	3	106	11
 n	1	statements	Expression
-n	628	1	Call
-n	629	1	Member
-n	630	1	Name
-a	631	1	console
-a	631	2	Global	0
-a	631	3	107	1
-a	630	2	log
-a	630	3	107	8
-n	629	2	Single
-n	632	1	Name
-a	633	1	total
-a	633	2	Local	0	8
-a	633	3	107	13
-a	629	3	107	12
+n	624	1	Call
+n	625	1	Name
+a	626	1	print_line
+a	626	2	Global	19
+a	626	3	107	1
+n	625	2	Single
+n	627	1	Template
+a	628	1	
+a	628	1	
+n	628	2	Name
+a	629	1	total
+a	629	2	Local	0	8
+a	629	3	107	15
+a	628	3	107	13
+a	625	3	107	11
 n	1	scoping	Scoped
-a	634	1	weighed
-a	634	1	sumPair
-a	634	1	chained
-a	634	1	gathered
-a	634	1	broken
-a	634	1	skipping
-a	634	1	nested
-a	634	1	churn
-a	634	1	total
+a	630	1	weighed
+a	630	1	sumPair
+a	630	1	chained
+a	630	1	gathered
+a	630	1	broken
+a	630	1	skipping
+a	630	1	nested
+a	630	1	churn
+a	630	1	total
 a	1	capture	Captures

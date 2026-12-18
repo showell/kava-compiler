@@ -11,6 +11,6 @@ function main(): void {
     if (i > 0 && q !== "QQx" + (i - 1)) bad = bad + 1;
     prev = p[0];
   }
-  console.log(bad, prev);
+  print_line(`${bad} ${prev}`);
 }
 main();

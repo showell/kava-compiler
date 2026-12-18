@@ -3,16 +3,15 @@ file	"array-shapes.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="points", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="points", index=6, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="push", index=8, line=5, column=8, role=Field, code=Ordinary}
 uses	3	{name="points", index=21, line=6, column=1, role=Read, code=Ordinary}
 uses	4	{name="push", index=23, line=6, column=8, role=Field, code=Ordinary}
-uses	5	{name="console", index=36, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=38, line=7, column=9, role=Field, code=Ordinary}
-uses	7	{name="points", index=40, line=7, column=13, role=Read, code=Ordinary}
-uses	8	{name="length", index=42, line=7, column=20, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=36, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="points", index=39, line=7, column=15, role=Read, code=Ordinary}
+uses	7	{name="length", index=41, line=7, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -20,10 +19,9 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=8, kind=Called("push")}
 sites	1	{index=23, kind=Called("push")}
-sites	2	{index=38, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

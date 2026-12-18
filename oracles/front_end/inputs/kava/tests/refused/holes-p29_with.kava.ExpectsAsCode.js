@@ -5,4 +5,4 @@ function g()      {
   const v      = ys[0];
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

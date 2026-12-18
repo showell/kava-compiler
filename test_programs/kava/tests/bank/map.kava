@@ -115,9 +115,9 @@ function race() {
   const early: i64 = checksum(accounts, names);
   transfers(accounts, names, ledger, random, CHECK_AT, TRANSFERS);
 
-  console.log(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
-  console.log("audits " + ledger.audits + ", unbalanced " + ledger.unbalanced);
-  console.log("made " + TRANSFERS + " transfers, final checksum " + checksum(accounts, names));
+  print_line(early === CHECKSUM_AT ? "checksum after " + CHECK_AT + " transfers " + early + ", as expected" : "checksum after " + CHECK_AT + " transfers " + early + ", not " + CHECKSUM_AT);
+  print_line("audits " + ledger.audits + ", unbalanced " + ledger.unbalanced);
+  print_line("made " + TRANSFERS + " transfers, final checksum " + checksum(accounts, names));
 }
 
 race();

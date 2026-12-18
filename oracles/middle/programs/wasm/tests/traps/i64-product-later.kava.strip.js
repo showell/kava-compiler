@@ -3,5 +3,5 @@
 // where i64.mul would wrap: 2^32 · 2^32 is 2^64, 0 in i64 (wasm/roc/LowerOperators.roc,
 // `integer_product` and `checked_product_instructions`).
 function f(r, w, c) { return r * w + c; }
-console.log(f(199, 200, 199));
-console.log(f(4294967296, 4294967296, 1));
+console.log(`${f(199, 200, 199)}`);
+console.log(`${f(4294967296, 4294967296, 1)}`);

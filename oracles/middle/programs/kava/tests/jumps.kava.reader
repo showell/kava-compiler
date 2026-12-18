@@ -4,23 +4,23 @@ strip_edits	7
 strip_edits	0	{start=371, end=376, text=""}
 strip_edits	1	{start=399, end=404, text=""}
 strip_edits	2	{start=436, end=441, text=""}
-strip_edits	3	{start=584, end=589, text=""}
-strip_edits	4	{start=605, end=610, text=""}
-strip_edits	5	{start=640, end=649, text=""}
-strip_edits	6	{start=671, end=676, text=""}
+strip_edits	3	{start=588, end=593, text=""}
+strip_edits	4	{start=609, end=614, text=""}
+strip_edits	5	{start=644, end=653, text=""}
+strip_edits	6	{start=675, end=680, text=""}
 checked_edits	10
 checked_edits	0	{start=371, end=376, text=""}
 checked_edits	1	{start=381, end=381, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (jumps.kava, line 7)\");"}
 checked_edits	2	{start=399, end=404, text=""}
 checked_edits	3	{start=436, end=441, text=""}
-checked_edits	4	{start=584, end=589, text=""}
-checked_edits	5	{start=594, end=594, text=" if (!($kava_is_i32(kept))) $kava_fail(\"kava: type kept: i32 failed (jumps.kava, line 16)\");"}
-checked_edits	6	{start=605, end=610, text=""}
-checked_edits	7	{start=640, end=649, text=""}
-checked_edits	8	{start=658, end=658, text=" if (!(typeof skip === \"boolean\")) $kava_fail(\"kava: type skip: boolean failed (jumps.kava, line 18)\");"}
-checked_edits	9	{start=671, end=676, text=""}
+checked_edits	4	{start=588, end=593, text=""}
+checked_edits	5	{start=598, end=598, text=" if (!($kava_is_i32(kept))) $kava_fail(\"kava: type kept: i32 failed (jumps.kava, line 16)\");"}
+checked_edits	6	{start=609, end=614, text=""}
+checked_edits	7	{start=644, end=653, text=""}
+checked_edits	8	{start=662, end=662, text=" if (!(typeof skip === \"boolean\")) $kava_fail(\"kava: type skip: boolean failed (jumps.kava, line 18)\");"}
+checked_edits	9	{start=675, end=680, text=""}
 body_wraps	0
-uses	34
+uses	32
 uses	0	{name="total", index=1, line=7, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=12, line=8, column=17, role=Bound, code=Ordinary}
 uses	2	{name="i", index=18, line=8, column=29, role=Read, code=Ordinary}
@@ -35,26 +35,24 @@ uses	10	{name="j", index=61, line=11, column=13, role=Read, code=Ordinary}
 uses	11	{name="total", index=68, line=12, column=5, role=Updated, code=Ordinary}
 uses	12	{name="i", index=70, line=12, column=14, role=Read, code=Ordinary}
 uses	13	{name="j", index=72, line=12, column=18, role=Read, code=Ordinary}
-uses	14	{name="console", index=76, line=15, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=78, line=15, column=9, role=Field, code=Ordinary}
-uses	16	{name="total", index=80, line=15, column=13, role=Read, code=Ordinary}
-uses	17	{name="kept", index=84, line=16, column=5, role=Bound, code=Ordinary}
-uses	18	{name="i", index=93, line=17, column=10, role=Bound, code=Ordinary}
-uses	19	{name="i", index=99, line=17, column=22, role=Read, code=Ordinary}
-uses	20	{name="i", index=103, line=17, column=29, role=Updated, code=Ordinary}
-uses	21	{name="skip", index=108, line=18, column=7, role=Bound, code=Ordinary}
-uses	22	{name="j", index=117, line=19, column=12, role=Bound, code=Ordinary}
-uses	23	{name="j", index=123, line=19, column=24, role=Read, code=Ordinary}
-uses	24	{name="j", index=127, line=19, column=31, role=Updated, code=Ordinary}
-uses	25	{name="j", index=133, line=20, column=9, role=Read, code=Ordinary}
-uses	26	{name="i", index=135, line=20, column=13, role=Read, code=Ordinary}
-uses	27	{name="skip", index=138, line=21, column=7, role=Assigned, code=Ordinary}
-uses	28	{name="skip", index=148, line=25, column=7, role=Read, code=Ordinary}
-uses	29	{name="kept", index=152, line=26, column=3, role=Updated, code=Ordinary}
-uses	30	{name="i", index=154, line=26, column=11, role=Read, code=Ordinary}
-uses	31	{name="console", index=157, line=28, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=159, line=28, column=9, role=Field, code=Ordinary}
-uses	33	{name="kept", index=161, line=28, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=76, line=15, column=1, role=Read, code=Ordinary}
+uses	15	{name="total", index=79, line=15, column=15, role=Read, code=Ordinary}
+uses	16	{name="kept", index=84, line=16, column=5, role=Bound, code=Ordinary}
+uses	17	{name="i", index=93, line=17, column=10, role=Bound, code=Ordinary}
+uses	18	{name="i", index=99, line=17, column=22, role=Read, code=Ordinary}
+uses	19	{name="i", index=103, line=17, column=29, role=Updated, code=Ordinary}
+uses	20	{name="skip", index=108, line=18, column=7, role=Bound, code=Ordinary}
+uses	21	{name="j", index=117, line=19, column=12, role=Bound, code=Ordinary}
+uses	22	{name="j", index=123, line=19, column=24, role=Read, code=Ordinary}
+uses	23	{name="j", index=127, line=19, column=31, role=Updated, code=Ordinary}
+uses	24	{name="j", index=133, line=20, column=9, role=Read, code=Ordinary}
+uses	25	{name="i", index=135, line=20, column=13, role=Read, code=Ordinary}
+uses	26	{name="skip", index=138, line=21, column=7, role=Assigned, code=Ordinary}
+uses	27	{name="skip", index=148, line=25, column=7, role=Read, code=Ordinary}
+uses	28	{name="kept", index=152, line=26, column=3, role=Updated, code=Ordinary}
+uses	29	{name="i", index=154, line=26, column=11, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=157, line=28, column=1, role=Read, code=Ordinary}
+uses	31	{name="kept", index=160, line=28, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -69,11 +67,9 @@ loop_bodies	0	{line=9, first=42, past=75}
 loop_bodies	1	{line=8, first=25, past=76}
 loop_bodies	2	{line=19, first=130, past=146}
 loop_bodies	3	{line=17, first=106, past=157}
-sites	4
+sites	2
 sites	0	{index=68, kind=Grown("total")}
-sites	1	{index=78, kind=Called("log")}
-sites	2	{index=152, kind=Grown("kept")}
-sites	3	{index=159, kind=Called("log")}
+sites	1	{index=152, kind=Grown("kept")}
 cost_claims	0
 loop_claims	0
 sizes	0

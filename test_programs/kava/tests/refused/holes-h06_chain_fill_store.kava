@@ -4,4 +4,4 @@ function g(): i64 {
   xs?.fill(0)[7] = 1;
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

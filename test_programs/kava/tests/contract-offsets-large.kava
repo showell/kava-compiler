@@ -10,4 +10,4 @@ function caller(v: i64): i64 {
 function g(w: i64): i64 ensures result - 3000 * 3000 <= result + 3000 * 3000 {
   return w;
 }
-console.log(caller(1), g(2));
+print_line(`${caller(1)} ${g(2)}`);

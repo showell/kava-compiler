@@ -4,7 +4,7 @@ b
 c` {
   return s;
 }
-console.log("label");
+print_line("label");
 own let said = "";
 said += "label";
-console.log(said);
+print_line(said);

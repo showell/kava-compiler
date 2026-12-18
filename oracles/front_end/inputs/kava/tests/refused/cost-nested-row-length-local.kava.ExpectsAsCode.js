@@ -9,4 +9,4 @@ function widest(grid         )                               {
                 
                                                    
  
-console.log(widest([[1, 2], [3]]));
+print_line(`${widest([[1, 2], [3]])}`);

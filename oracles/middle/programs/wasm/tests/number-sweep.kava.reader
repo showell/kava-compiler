@@ -3,7 +3,7 @@ file	"number-sweep.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	43
+uses	42
 uses	0	{name="m", index=1, line=9, column=7, role=Bound, code=Ordinary}
 uses	1	{name="seed", index=6, line=10, column=5, role=Bound, code=Ordinary}
 uses	2	{name="count", index=11, line=11, column=5, role=Bound, code=Ordinary}
@@ -40,13 +40,12 @@ uses	32	{name="seed", index=122, line=28, column=16, role=Read, code=Ordinary}
 uses	33	{name="seed", index=133, line=29, column=3, role=Assigned, code=Ordinary}
 uses	34	{name="seed", index=136, line=29, column=11, role=Read, code=Ordinary}
 uses	35	{name="m", index=141, line=29, column=27, role=Read, code=Ordinary}
-uses	36	{name="console", index=143, line=30, column=3, role=Read, code=Ordinary}
-uses	37	{name="log", index=145, line=30, column=11, role=Field, code=Ordinary}
-uses	38	{name="sign", index=147, line=30, column=15, role=Read, code=Ordinary}
-uses	39	{name="x", index=149, line=30, column=22, role=Read, code=Ordinary}
-uses	40	{name="x", index=151, line=30, column=25, role=Read, code=Ordinary}
-uses	41	{name="seed", index=156, line=30, column=37, role=Read, code=Ordinary}
-uses	42	{name="count", index=162, line=31, column=3, role=Updated, code=Ordinary}
+uses	36	{name="print_line", index=143, line=30, column=3, role=Read, code=Ordinary}
+uses	37	{name="sign", index=146, line=30, column=17, role=Read, code=Ordinary}
+uses	38	{name="x", index=148, line=30, column=24, role=Read, code=Ordinary}
+uses	39	{name="x", index=150, line=30, column=29, role=Read, code=Ordinary}
+uses	40	{name="seed", index=155, line=30, column=41, role=Read, code=Ordinary}
+uses	41	{name="count", index=162, line=31, column=3, role=Updated, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	33
@@ -62,9 +61,8 @@ loop_bodies	3
 loop_bodies	0	{line=19, first=81, past=92}
 loop_bodies	1	{line=23, first=98, past=109}
 loop_bodies	2	{line=12, first=21, past=167}
-sites	2
-sites	0	{index=145, kind=Called("log")}
-sites	1	{index=162, kind=Grown("count")}
+sites	1
+sites	0	{index=162, kind=Grown("count")}
 cost_claims	0
 loop_claims	0
 sizes	0

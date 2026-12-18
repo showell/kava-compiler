@@ -5,4 +5,4 @@ function grow(      xs) {
 }
 let ys = [];
        grow(      ys) === 1;
-console.log(ys.length);
+print_line(`${ys.length}`);

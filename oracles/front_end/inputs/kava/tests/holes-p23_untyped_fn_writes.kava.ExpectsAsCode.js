@@ -7,4 +7,4 @@ function g()      {
   const v      = XS[0];
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

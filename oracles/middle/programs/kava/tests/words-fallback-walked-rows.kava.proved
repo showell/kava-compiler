@@ -13,6 +13,6 @@ expression	0	7	25	ArrayLit	Items(Items(i64))
 expression	1	7	26	ArrayLit	Items(i64)
 expression	2	7	34	ArrayLit	Items(i64)
 expression	3	10	36	Binary	i64
-expression	4	12	24	Member	i64
+expression	4	12	28	Member	i64
 signatures	1
 signature	0	6	1	"main"	Unknown	[]

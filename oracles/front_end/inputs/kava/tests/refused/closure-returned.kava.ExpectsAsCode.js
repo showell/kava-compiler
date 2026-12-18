@@ -15,4 +15,4 @@ const checksum = makeChecksum();
 checksum.add("harbor");
 const sums        = [];
 sums.push(checksum.value());
-console.log(sums.join(","));
+print_line(`${sums.join(",")}`);

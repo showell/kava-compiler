@@ -2,5 +2,5 @@
 // A value that is not a string, which node makes text first ("1"): the
 // routine takes only a string. (A place to start from, the other case, is
 // refused by kava first: `startsWith` takes exactly one argument.)
-console.log("before");
-console.log("a1c".startsWith(1));
+print_line("before");
+print_line(`${"a1c".startsWith(1)}`);

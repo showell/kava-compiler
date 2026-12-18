@@ -17,8 +17,8 @@ expression	2	7	43	Step	i64
 expression	3	7	48	Binary	number
 expression	4	7	61	Index	number
 expression	5	7	65	Binary	number
-expression	6	18	24	Call	number
-expression	7	18	25	ArrayLit	Items(number)
-expression	8	18	36	ArrayLit	Items(number)
+expression	6	18	26	Call	number
+expression	7	18	27	ArrayLit	Items(number)
+expression	8	18	38	ArrayLit	Items(number)
 signatures	1
 signature	0	4	1	"window_sums"	Proved(number)	[("xs", Proved(Items(number))), ("runs", Proved(Items(number)))]

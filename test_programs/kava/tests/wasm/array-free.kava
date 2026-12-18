@@ -125,11 +125,11 @@ function passes(n: number): number {
   return t + weighed(before) + weighed(after);
 }
 
-console.log(interleaved(1000));
-console.log(aliased(700));
-console.log(held(500));
-console.log(passed(300));
-console.log(flags(2000));
-console.log(small(200));
-console.log(objects(100));
-console.log(passes(500));
+print_line(`${interleaved(1000)}`);
+print_line(`${aliased(700)}`);
+print_line(`${held(500)}`);
+print_line(`${passed(300)}`);
+print_line(`${flags(2000)}`);
+print_line(`${small(200)}`);
+print_line(`${objects(100)}`);
+print_line(`${passes(500)}`);

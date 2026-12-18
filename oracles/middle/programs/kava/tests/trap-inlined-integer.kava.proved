@@ -15,8 +15,8 @@ expression	0	5	14	Binary	i64
 expression	1	10	26	Binary	boolean
 expression	2	10	31	Step	i64
 expression	3	11	15	Call	i64
-expression	4	17	20	Call	i64
-expression	5	17	21	Unary	i64
+expression	4	17	22	Call	i64
+expression	5	17	23	Unary	i64
 signatures	2
 signature	0	4	1	"down"	Proved(i64)	[("run", Proved(i64))]
 signature	1	8	1	"stepped"	Proved(i64)	[("start", Proved(i64)), ("n", Proved(i64))]

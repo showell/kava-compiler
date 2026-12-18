@@ -41,7 +41,7 @@ checked_edits	21	{start=1183, end=1183, text=" if (!($kava_is_i64(result))) $kav
 checked_edits	22	{start=1197, end=1202, text=""}
 checked_edits	23	{start=1222, end=1222, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (sinking-trap.kava, line 28)\");"}
 body_wraps	0
-uses	66
+uses	63
 uses	0	{name="count_squares", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=8, column=24, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=8, column=42, role=Bound, code=Ordinary}
@@ -96,18 +96,15 @@ uses	50	{name="count", index=172, line=21, column=26, role=Read, code=Ordinary}
 uses	51	{name="step", index=174, line=21, column=34, role=Read, code=Ordinary}
 uses	52	{name="count", index=181, line=25, column=10, role=Read, code=Ordinary}
 uses	53	{name="step", index=185, line=28, column=7, role=Bound, code=Ordinary}
-uses	54	{name="console", index=191, line=29, column=1, role=Read, code=Ordinary}
-uses	55	{name="log", index=193, line=29, column=9, role=Field, code=Ordinary}
-uses	56	{name="count_squares", index=195, line=29, column=13, role=Read, code=Ordinary}
-uses	57	{name="step", index=219, line=29, column=86, role=Read, code=Ordinary}
-uses	58	{name="console", index=223, line=30, column=1, role=Read, code=Ordinary}
-uses	59	{name="log", index=225, line=30, column=9, role=Field, code=Ordinary}
-uses	60	{name="count_squares", index=227, line=30, column=13, role=Read, code=Ordinary}
-uses	61	{name="step", index=245, line=30, column=68, role=Read, code=Ordinary}
-uses	62	{name="console", index=249, line=31, column=1, role=Read, code=Ordinary}
-uses	63	{name="log", index=251, line=31, column=9, role=Field, code=Ordinary}
-uses	64	{name="count_squares", index=253, line=31, column=13, role=Read, code=Ordinary}
-uses	65	{name="step", index=283, line=31, column=116, role=Read, code=Ordinary}
+uses	54	{name="print_line", index=191, line=29, column=1, role=Read, code=Ordinary}
+uses	55	{name="count_squares", index=194, line=29, column=15, role=Read, code=Ordinary}
+uses	56	{name="step", index=218, line=29, column=88, role=Read, code=Ordinary}
+uses	57	{name="print_line", index=223, line=30, column=1, role=Read, code=Ordinary}
+uses	58	{name="count_squares", index=226, line=30, column=15, role=Read, code=Ordinary}
+uses	59	{name="step", index=244, line=30, column=70, role=Read, code=Ordinary}
+uses	60	{name="print_line", index=249, line=31, column=1, role=Read, code=Ordinary}
+uses	61	{name="count_squares", index=252, line=31, column=15, role=Read, code=Ordinary}
+uses	62	{name="step", index=282, line=31, column=118, role=Read, code=Ordinary}
 constants	7
 constants	0	28
 constants	1	62
@@ -126,11 +123,8 @@ bodies	0	{first=20, past=183}
 loop_bodies	2
 loop_bodies	0	{line=15, first=100, past=178}
 loop_bodies	1	{line=11, first=52, past=180}
-sites	4
+sites	1
 sites	0	{index=172, kind=GrownBy("count")}
-sites	1	{index=193, kind=Called("log")}
-sites	2	{index=225, kind=Called("log")}
-sites	3	{index=251, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

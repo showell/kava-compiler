@@ -3,7 +3,7 @@ file	"class-shadow.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	32
+uses	29
 uses	0	{name="Greeter", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="name", index=5, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="name", index=10, line=7, column=10, role=FieldWritten, code=Ordinary}
@@ -13,29 +13,26 @@ uses	5	{name="a", index=29, line=15, column=7, role=Bound, code=Ordinary}
 uses	6	{name="Greeter", index=32, line=15, column=15, role=Read, code=Ordinary}
 uses	7	{name="b", index=38, line=16, column=7, role=Bound, code=Ordinary}
 uses	8	{name="Greeter", index=41, line=16, column=15, role=Read, code=Ordinary}
-uses	9	{name="console", index=46, line=17, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=48, line=17, column=9, role=Field, code=Ordinary}
-uses	11	{name="a", index=50, line=17, column=13, role=Read, code=Ordinary}
-uses	12	{name="greet", index=52, line=17, column=15, role=Field, code=Ordinary}
-uses	13	{name="b", index=56, line=17, column=24, role=Read, code=Ordinary}
-uses	14	{name="greet", index=58, line=17, column=26, role=Field, code=Ordinary}
-uses	15	{name="key", index=64, line=19, column=7, role=Bound, code=Ordinary}
-uses	16	{name="b", index=70, line=20, column=1, role=Read, code=Ordinary}
-uses	17	{name="key", index=72, line=20, column=3, role=Read, code=Ordinary}
-uses	18	{name="console", index=80, line=21, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=82, line=21, column=9, role=Field, code=Ordinary}
-uses	20	{name="a", index=84, line=21, column=13, role=Read, code=Ordinary}
-uses	21	{name="greet", index=86, line=21, column=15, role=Field, code=Ordinary}
-uses	22	{name="b", index=90, line=21, column=24, role=Read, code=Ordinary}
-uses	23	{name="greet", index=92, line=21, column=26, role=Field, code=Ordinary}
-uses	24	{name="b", index=96, line=21, column=35, role=Read, code=Ordinary}
-uses	25	{name="key", index=98, line=21, column=37, role=Read, code=Ordinary}
-uses	26	{name="a", index=103, line=21, column=45, role=Read, code=Ordinary}
-uses	27	{name="key", index=105, line=21, column=47, role=Read, code=Ordinary}
-uses	28	{name="console", index=111, line=24, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=113, line=24, column=9, role=Field, code=Ordinary}
-uses	30	{name="Greeter", index=116, line=24, column=17, role=Read, code=Ordinary}
-uses	31	{name="greet", index=121, line=24, column=31, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=46, line=17, column=1, role=Read, code=Ordinary}
+uses	10	{name="a", index=49, line=17, column=15, role=Read, code=Ordinary}
+uses	11	{name="greet", index=51, line=17, column=17, role=Field, code=Ordinary}
+uses	12	{name="b", index=55, line=17, column=28, role=Read, code=Ordinary}
+uses	13	{name="greet", index=57, line=17, column=30, role=Field, code=Ordinary}
+uses	14	{name="key", index=64, line=19, column=7, role=Bound, code=Ordinary}
+uses	15	{name="b", index=70, line=20, column=1, role=Read, code=Ordinary}
+uses	16	{name="key", index=72, line=20, column=3, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=80, line=21, column=1, role=Read, code=Ordinary}
+uses	18	{name="a", index=83, line=21, column=15, role=Read, code=Ordinary}
+uses	19	{name="greet", index=85, line=21, column=17, role=Field, code=Ordinary}
+uses	20	{name="b", index=89, line=21, column=28, role=Read, code=Ordinary}
+uses	21	{name="greet", index=91, line=21, column=30, role=Field, code=Ordinary}
+uses	22	{name="b", index=95, line=21, column=41, role=Read, code=Ordinary}
+uses	23	{name="key", index=97, line=21, column=43, role=Read, code=Ordinary}
+uses	24	{name="a", index=102, line=21, column=53, role=Read, code=Ordinary}
+uses	25	{name="key", index=104, line=21, column=55, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=111, line=24, column=1, role=Read, code=Ordinary}
+uses	27	{name="Greeter", index=115, line=24, column=19, role=Read, code=Ordinary}
+uses	28	{name="greet", index=120, line=24, column=33, role=Field, code=Ordinary}
 constants	3
 constants	0	29
 constants	1	38
@@ -48,15 +45,12 @@ bodies	0	{first=8, past=14}
 bodies	1	{first=19, past=26}
 bodies	2	{first=78, past=79}
 loop_bodies	0
-sites	8
-sites	0	{index=48, kind=Called("log")}
-sites	1	{index=52, kind=Called("greet")}
-sites	2	{index=58, kind=Called("greet")}
-sites	3	{index=82, kind=Called("log")}
-sites	4	{index=86, kind=Called("greet")}
-sites	5	{index=92, kind=Called("greet")}
-sites	6	{index=113, kind=Called("log")}
-sites	7	{index=121, kind=Called("greet")}
+sites	5
+sites	0	{index=51, kind=Called("greet")}
+sites	1	{index=57, kind=Called("greet")}
+sites	2	{index=85, kind=Called("greet")}
+sites	3	{index=91, kind=Called("greet")}
+sites	4	{index=120, kind=Called("greet")}
 cost_claims	0
 loop_claims	0
 sizes	0

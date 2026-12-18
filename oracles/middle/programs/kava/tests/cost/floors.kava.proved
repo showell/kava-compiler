@@ -118,18 +118,18 @@ expression	41	101	22	Binary	i64
 expression	42	102	26	Binary	boolean
 expression	43	102	33	Step	i64
 expression	44	102	38	Step	i64
-expression	45	110	22	Call	i64
-expression	46	110	23	ArrayLit	Items(boolean)
-expression	47	110	73	Call	i64
-expression	48	110	74	ArrayLit	Items(i64)
-expression	49	110	93	Call	i64
-expression	50	110	94	ArrayLit	Items(i64)
-expression	51	111	20	Call	i64
-expression	52	111	21	ArrayLit	Items(boolean)
-expression	53	111	71	Call	number
-expression	54	111	91	Call	i64
-expression	55	111	103	Call	i64
-expression	56	111	112	Call	i64
+expression	45	110	24	Call	i64
+expression	46	110	25	ArrayLit	Items(boolean)
+expression	47	110	77	Call	i64
+expression	48	110	78	ArrayLit	Items(i64)
+expression	49	110	99	Call	i64
+expression	50	110	100	ArrayLit	Items(i64)
+expression	51	111	22	Call	i64
+expression	52	111	23	ArrayLit	Items(boolean)
+expression	53	111	75	Call	number
+expression	54	111	97	Call	i64
+expression	55	111	111	Call	i64
+expression	56	111	122	Call	i64
 signatures	8
 signature	0	6	1	"remainder"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
 signature	1	23	1	"required"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64))]

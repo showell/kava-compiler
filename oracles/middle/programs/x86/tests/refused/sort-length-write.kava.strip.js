@@ -4,4 +4,4 @@
 console.log("before");
 const b = [3, 1, 2];
 b.sort((x, y) => { b.length = 0; return x - y; });
-console.log(b.length, b.join(","));
+console.log(`${b.length} ${b.join(",")}`);

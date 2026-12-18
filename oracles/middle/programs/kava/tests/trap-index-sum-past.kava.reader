@@ -16,7 +16,7 @@ checked_edits	5	{start=264, end=264, text=" if (!($kava_is_i64(count))) $kava_fa
 checked_edits	6	{start=296, end=302, text="{ const result ="}
 checked_edits	7	{start=309, end=309, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-sum-past.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	16
+uses	14
 uses	0	{name="at", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=4, column=13, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=4, column=31, role=Bound, code=Ordinary}
@@ -27,12 +27,10 @@ uses	6	{name="i", index=31, line=6, column=13, role=Read, code=Ordinary}
 uses	7	{name="j", index=33, line=6, column=17, role=Read, code=Ordinary}
 uses	8	{name="count", index=36, line=6, column=21, role=Updated, code=Ordinary}
 uses	9	{name="count", index=40, line=7, column=10, role=Read, code=Ordinary}
-uses	10	{name="console", index=43, line=9, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=45, line=9, column=9, role=Field, code=Ordinary}
-uses	12	{name="at", index=47, line=9, column=13, role=Read, code=Ordinary}
-uses	13	{name="console", index=63, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=65, line=10, column=9, role=Field, code=Ordinary}
-uses	15	{name="at", index=67, line=10, column=13, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=43, line=9, column=1, role=Read, code=Ordinary}
+uses	11	{name="at", index=46, line=9, column=15, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=63, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="at", index=66, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -40,9 +38,7 @@ loops	0
 bodies	1
 bodies	0	{first=20, past=42}
 loop_bodies	0
-sites	2
-sites	0	{index=45, kind=Called("log")}
-sites	1	{index=65, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

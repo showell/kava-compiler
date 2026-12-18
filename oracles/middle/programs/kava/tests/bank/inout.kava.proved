@@ -162,25 +162,25 @@ expression	68	120	11	Binary	i64
 expression	69	122	42	Call	i64
 expression	70	123	28	Call	Instance("Random")
 expression	71	125	30	Call	i64
-expression	72	128	21	Binary	boolean
-expression	73	128	57	Binary	string
-expression	74	128	68	Binary	string
-expression	75	128	84	Binary	string
-expression	76	128	92	Binary	string
-expression	77	128	130	Binary	string
-expression	78	128	141	Binary	string
-expression	79	128	157	Binary	string
-expression	80	128	165	Binary	string
-expression	81	128	176	Binary	string
-expression	82	129	25	Binary	string
-expression	83	129	33	Member	i64
-expression	84	129	41	Binary	string
-expression	85	129	59	Binary	string
-expression	86	129	67	Member	i64
-expression	87	130	23	Binary	string
-expression	88	130	35	Binary	string
-expression	89	130	67	Binary	string
-expression	90	130	77	Call	i64
+expression	72	128	20	Binary	boolean
+expression	73	128	56	Binary	string
+expression	74	128	67	Binary	string
+expression	75	128	83	Binary	string
+expression	76	128	91	Binary	string
+expression	77	128	129	Binary	string
+expression	78	128	140	Binary	string
+expression	79	128	156	Binary	string
+expression	80	128	164	Binary	string
+expression	81	128	175	Binary	string
+expression	82	129	24	Binary	string
+expression	83	129	32	Member	i64
+expression	84	129	40	Binary	string
+expression	85	129	58	Binary	string
+expression	86	129	66	Member	i64
+expression	87	130	22	Binary	string
+expression	88	130	34	Binary	string
+expression	89	130	66	Binary	string
+expression	90	130	76	Call	i64
 signatures	12
 signature	0	24	3	""	Unknown	[("this", Proved(Instance("Account"))), ("name", Proved(string)), ("balance", Proved(i64))]
 signature	1	29	3	"deposit"	Unknown	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]

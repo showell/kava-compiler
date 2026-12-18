@@ -21,26 +21,26 @@ const data = [];
 for (let k = 0; k < 40; k++) data.push((k * 7) % 11);
 
 // The guards hold: both are whole numbers of 32 bits.
-console.log(sum_from({ base: 3, count: 10, data }));
-console.log(sum_from({ base: 0, count: 0, data }));
+console.log(`${sum_from({ base: 3, count: 10, data })}`);
+console.log(`${sum_from({ base: 0, count: 0, data })}`);
 // A guard fails at the entry: a fraction, -0, past 32 bits, NaN, an
 // infinity. Each takes the generic copy, as node does.
-console.log(sum_from({ base: 1.5, count: 3, data }));
-console.log(sum_from({ base: -0, count: 4, data }));
-console.log(sum_from({ base: 0, count: 2.5, data }));
-console.log(sum_from({ base: 2147483648, count: 2, data }));
-console.log(sum_from({ base: 2147483647, count: 1, data }));
-console.log(sum_from({ base: -2147483648, count: 1, data }));
-console.log(sum_from({ base: 0, count: NaN, data }));
-console.log(sum_from({ base: 0, count: -Infinity, data }));
+console.log(`${sum_from({ base: 1.5, count: 3, data })}`);
+console.log(`${sum_from({ base: -0, count: 4, data })}`);
+console.log(`${sum_from({ base: 0, count: 2.5, data })}`);
+console.log(`${sum_from({ base: 2147483648, count: 2, data })}`);
+console.log(`${sum_from({ base: 2147483647, count: 1, data })}`);
+console.log(`${sum_from({ base: -2147483648, count: 1, data })}`);
+console.log(`${sum_from({ base: 0, count: NaN, data })}`);
+console.log(`${sum_from({ base: 0, count: -Infinity, data })}`);
 // Past the end, both copies read `undefined`.
-console.log(sum_from({ base: 38, count: 3, data }));
+console.log(`${sum_from({ base: 38, count: 3, data })}`);
 
 // An array that changes kind before the loop: a string among its items.
 const mixed = [1, 2, 3, 4];
 mixed.push("x");
 mixed[1] = -7;
-console.log(sum_from({ base: 0, count: 5, data: mixed }));
+console.log(`${sum_from({ base: 0, count: 5, data: mixed })}`);
 
 // A counter that starts as a fraction, so its guard fails; one written in
 // the loop and read after it; a `break`; a `return` from inside.
@@ -56,10 +56,10 @@ function counters(o) {
   }
   return [i * 2, hits];
 }
-console.log(counters({ start: 0, limit: 30, step: 4 }));
-console.log(counters({ start: 0.5, limit: 6, step: 2 }));
-console.log(counters({ start: -3, limit: 3, step: 3 }));
-console.log(counters({ start: 0, limit: 1e10, step: 1 }));
+console.log(`${counters({ start: 0, limit: 30, step: 4 })}`);
+console.log(`${counters({ start: 0.5, limit: 6, step: 2 })}`);
+console.log(`${counters({ start: -3, limit: 3, step: 3 })}`);
+console.log(`${counters({ start: 0, limit: 1e10, step: 1 })}`);
 
 function first_at_least(o) {
   const wanted = o.wanted;
@@ -69,9 +69,9 @@ function first_at_least(o) {
   }
   return -1;
 }
-console.log(first_at_least({ wanted: 9, items: data }));
-console.log(first_at_least({ wanted: 99, items: data }));
-console.log(first_at_least({ wanted: 9.5, items: [1, 9, 10] }));
+console.log(`${first_at_least({ wanted: 9, items: data })}`);
+console.log(`${first_at_least({ wanted: 99, items: data })}`);
+console.log(`${first_at_least({ wanted: 9.5, items: [1, 9, 10] })}`);
 
 // A versioned loop with a loop inside it, which is copied with it.
 function grid(o) {
@@ -89,8 +89,8 @@ function grid(o) {
   }
   return out;
 }
-console.log(grid({ rows: 4, cols: 5 }));
-console.log(grid({ rows: 3, cols: 1.5 }));
+console.log(`${grid({ rows: 4, cols: 5 })}`);
+console.log(`${grid({ rows: 3, cols: 1.5 })}`);
 
 // A call inside a versioned loop: the guarded variables are the frame's,
 // which no call can write.
@@ -109,5 +109,5 @@ function calls(o) {
   }
   return last + a[n - 1];
 }
-console.log(calls({ n: 6 }));
-console.log(calls({ n: 6.0 }));
+console.log(`${calls({ n: 6 })}`);
+console.log(`${calls({ n: 6.0 })}`);

@@ -9,4 +9,4 @@ function spans(xs       )                                {
                
                                               
  
-console.log(spans([1, 2]));
+print_line(`${spans([1, 2])}`);

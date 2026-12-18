@@ -11,4 +11,4 @@ function scan(k     )                     {
                         
                    
  
-console.log(half(8), scan(3));
+print_line(`${half(8)} ${scan(3)}`);

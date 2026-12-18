@@ -9,4 +9,4 @@ function g()      {
   b.put(3);
   return b.items.length;
 }
-console.log(g());
+print_line(`${g()}`);

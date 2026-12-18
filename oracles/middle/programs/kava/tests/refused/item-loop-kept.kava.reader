@@ -6,7 +6,7 @@ checked_edits	2
 checked_edits	0	{start=154, end=158, text=""}
 checked_edits	1	{start=158, end=163, text="let"}
 body_wraps	0
-uses	10
+uses	9
 uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="out", index=15, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="row", index=23, line=4, column=12, role=Bound, code=Ordinary}
@@ -14,9 +14,8 @@ uses	3	{name="rows", index=25, line=4, column=19, role=Read, code=Ordinary}
 uses	4	{name="out", index=27, line=4, column=25, role=Read, code=Ordinary}
 uses	5	{name="push", index=29, line=4, column=29, role=Field, code=Ordinary}
 uses	6	{name="row", index=31, line=4, column=34, role=Read, code=Ordinary}
-uses	7	{name="console", index=34, line=5, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=36, line=5, column=9, role=Field, code=Ordinary}
-uses	9	{name="out", index=38, line=5, column=13, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=34, line=5, column=1, role=Read, code=Ordinary}
+uses	8	{name="out", index=37, line=5, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	15
 constants	1	23
@@ -27,9 +26,8 @@ loops	0	{first=20, past=34}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=4, first=27, past=34}
-sites	2
+sites	1
 sites	0	{index=29, kind=Called("push")}
-sites	1	{index=36, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

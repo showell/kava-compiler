@@ -5,4 +5,4 @@ function g() {
   const v = m.get("a")[0];
   return v;
 }
-console.log(g());
+console.log(`${g()}`);

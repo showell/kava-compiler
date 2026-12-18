@@ -5,4 +5,4 @@ function g()      {
   ({ a: { b: xs[5] } } = { a: { b: 1 } });
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

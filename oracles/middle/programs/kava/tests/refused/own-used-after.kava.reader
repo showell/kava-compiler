@@ -17,7 +17,7 @@ checked_edits	5	{start=160, end=160, text=" if (!((Array.isArray(result) && resu
 checked_edits	6	{start=164, end=168, text=""}
 checked_edits	7	{start=200, end=205, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (own-used-after.kava, line 8)\"), v))($kava_live(a))"}
 body_wraps	0
-uses	17
+uses	15
 uses	0	{name="push", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=2, column=19, role=Bound, code=Ordinary}
 uses	2	{name="x", index=10, line=2, column=33, role=Bound, code=Ordinary}
@@ -29,12 +29,10 @@ uses	7	{name="a", index=33, line=7, column=9, role=Bound, code=Ordinary}
 uses	8	{name="b", index=44, line=8, column=5, role=Bound, code=Ordinary}
 uses	9	{name="push", index=46, line=8, column=9, role=Read, code=Ordinary}
 uses	10	{name="a", index=49, line=8, column=18, role=Handed, code=Ordinary}
-uses	11	{name="console", index=54, line=9, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=56, line=9, column=9, role=Field, code=Ordinary}
-uses	13	{name="a", index=58, line=9, column=13, role=Read, code=Ordinary}
-uses	14	{name="console", index=61, line=10, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=63, line=10, column=9, role=Field, code=Ordinary}
-uses	16	{name="b", index=65, line=10, column=13, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=54, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="a", index=57, line=9, column=15, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=61, line=10, column=1, role=Read, code=Ordinary}
+uses	14	{name="b", index=64, line=10, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -42,10 +40,8 @@ loops	0
 bodies	1
 bodies	0	{first=20, past=30}
 loop_bodies	0
-sites	3
+sites	1
 sites	0	{index=22, kind=Called("push")}
-sites	1	{index=56, kind=Called("log")}
-sites	2	{index=63, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

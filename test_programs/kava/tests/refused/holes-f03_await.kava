@@ -5,4 +5,4 @@ async function u() {
   a[0] = "s";
   a.length = 9;
 }
-u().then(() => console.log(XS.length));
+u().then(() => print_line(`${XS.length}`));

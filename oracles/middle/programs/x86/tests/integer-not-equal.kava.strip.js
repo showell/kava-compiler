@@ -29,7 +29,7 @@ function main() {
     if (j === -2) continue;
     negative.push((j + 1) % 2);
   }
-  console.log(low, high, inside, apart, seen, negative);
+  console.log(`${low} ${high} ${inside} ${apart} ${seen} ${negative}`);
 }
 
 main();

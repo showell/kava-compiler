@@ -69,747 +69,782 @@ a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	19	1	Call
-n	20	1	Member
-n	21	1	Name
-a	22	1	console
-a	22	2	Global	0
-a	22	3	9	1
-a	21	2	log
-a	21	3	9	8
+n	20	1	Name
+a	21	1	print_line
+a	21	2	Global	19
+a	21	3	9	1
 n	20	2	Single
-n	23	1	Call
+n	22	1	Template
+a	23	1	
+a	23	1	 
+a	23	1	 
+a	23	1	
+n	23	2	Call
 n	24	1	Name
 a	25	1	all
 a	25	2	Local	0	0
-a	25	3	9	13
+a	25	3	9	15
 n	24	2	Single
 n	26	1	Text
 a	27	1	a
 n	24	2	Single
 n	28	1	Text
 a	29	1	b
-a	24	3	9	16
-n	20	2	Single
-n	30	1	Call
-n	31	1	Name
-a	32	1	all
-a	32	2	Local	0	0
-a	32	3	9	28
-n	31	2	Single
-n	33	1	Text
-a	34	1	b
-n	31	2	Single
-n	35	1	Text
-a	36	1	a
-a	31	3	9	31
-n	20	2	Single
-n	37	1	Call
-n	38	1	Name
-a	39	1	all
-a	39	2	Local	0	0
-a	39	3	9	43
-n	38	2	Single
+a	24	3	9	18
+n	23	2	Call
+n	30	1	Name
+a	31	1	all
+a	31	2	Local	0	0
+a	31	3	9	32
+n	30	2	Single
+n	32	1	Text
+a	33	1	b
+n	30	2	Single
+n	34	1	Text
+a	35	1	a
+a	30	3	9	35
+n	23	2	Call
+n	36	1	Name
+a	37	1	all
+a	37	2	Local	0	0
+a	37	3	9	49
+n	36	2	Single
+n	38	1	Text
+a	39	1	a
+n	36	2	Single
 n	40	1	Text
 a	41	1	a
-n	38	2	Single
-n	42	1	Text
-a	43	1	a
-a	38	3	9	46
-a	20	3	9	12
+a	36	3	9	52
+a	23	3	9	13
+a	23	3	9	30
+a	23	3	9	47
+a	20	3	9	11
 n	1	statements	Expression
-n	44	1	Call
-n	45	1	Member
-n	46	1	Name
-a	47	1	console
-a	47	2	Global	0
-a	47	3	10	1
-a	46	2	log
-a	46	3	10	8
-n	45	2	Single
-n	48	1	Call
-n	49	1	Name
-a	50	1	all
-a	50	2	Local	0	0
-a	50	3	10	13
-n	49	2	Single
+n	42	1	Call
+n	43	1	Name
+a	44	1	print_line
+a	44	2	Global	19
+a	44	3	10	1
+n	43	2	Single
+n	45	1	Template
+a	46	1	
+a	46	1	 
+a	46	1	 
+a	46	1	
+n	46	2	Call
+n	47	1	Name
+a	48	1	all
+a	48	2	Local	0	0
+a	48	3	10	15
+n	47	2	Single
+n	49	1	Text
+a	50	1	
+n	47	2	Single
 n	51	1	Text
 a	52	1	
-n	49	2	Single
-n	53	1	Text
-a	54	1	
-a	49	3	10	16
-n	45	2	Single
-n	55	1	Call
-n	56	1	Name
-a	57	1	all
-a	57	2	Local	0	0
-a	57	3	10	26
-n	56	2	Single
-n	58	1	Text
-a	59	1	
-n	56	2	Single
-n	60	1	Text
-a	61	1	a
-a	56	3	10	29
-n	45	2	Single
-n	62	1	Call
-n	63	1	Name
-a	64	1	all
-a	64	2	Local	0	0
-a	64	3	10	40
-n	63	2	Single
-n	65	1	Text
-a	66	1	a
-n	63	2	Single
-n	67	1	Text
-a	68	1	
-a	63	3	10	43
-a	45	3	10	12
+a	47	3	10	18
+n	46	2	Call
+n	53	1	Name
+a	54	1	all
+a	54	2	Local	0	0
+a	54	3	10	30
+n	53	2	Single
+n	55	1	Text
+a	56	1	
+n	53	2	Single
+n	57	1	Text
+a	58	1	a
+a	53	3	10	33
+n	46	2	Call
+n	59	1	Name
+a	60	1	all
+a	60	2	Local	0	0
+a	60	3	10	46
+n	59	2	Single
+n	61	1	Text
+a	62	1	a
+n	59	2	Single
+n	63	1	Text
+a	64	1	
+a	59	3	10	49
+a	46	3	10	13
+a	46	3	10	28
+a	46	3	10	44
+a	43	3	10	11
 n	1	statements	Expression
-n	69	1	Call
-n	70	1	Member
-n	71	1	Name
-a	72	1	console
-a	72	2	Global	0
-a	72	3	11	1
-a	71	2	log
-a	71	3	11	8
+n	65	1	Call
+n	66	1	Name
+a	67	1	print_line
+a	67	2	Global	19
+a	67	3	11	1
+n	66	2	Single
+n	68	1	Template
+a	69	1	
+a	69	1	 
+a	69	1	 
+a	69	1	
+n	69	2	Call
+n	70	1	Name
+a	71	1	all
+a	71	2	Local	0	0
+a	71	3	11	15
 n	70	2	Single
-n	73	1	Call
-n	74	1	Name
-a	75	1	all
-a	75	2	Local	0	0
-a	75	3	11	13
-n	74	2	Single
-n	76	1	Text
-a	77	1	abc
-n	74	2	Single
+n	72	1	Text
+a	73	1	abc
+n	70	2	Single
+n	74	1	Text
+a	75	1	abd
+a	70	3	11	18
+n	69	2	Call
+n	76	1	Name
+a	77	1	all
+a	77	2	Local	0	0
+a	77	3	11	36
+n	76	2	Single
 n	78	1	Text
-a	79	1	abd
-a	74	3	11	16
-n	70	2	Single
-n	80	1	Call
-n	81	1	Name
-a	82	1	all
-a	82	2	Local	0	0
-a	82	3	11	32
-n	81	2	Single
-n	83	1	Text
-a	84	1	ab
-n	81	2	Single
-n	85	1	Text
-a	86	1	abc
-a	81	3	11	35
-n	70	2	Single
-n	87	1	Call
-n	88	1	Name
-a	89	1	all
-a	89	2	Local	0	0
-a	89	3	11	50
-n	88	2	Single
-n	90	1	Text
-a	91	1	abc
-n	88	2	Single
-n	92	1	Text
-a	93	1	ab
-a	88	3	11	53
-a	70	3	11	12
+a	79	1	ab
+n	76	2	Single
+n	80	1	Text
+a	81	1	abc
+a	76	3	11	39
+n	69	2	Call
+n	82	1	Name
+a	83	1	all
+a	83	2	Local	0	0
+a	83	3	11	56
+n	82	2	Single
+n	84	1	Text
+a	85	1	abc
+n	82	2	Single
+n	86	1	Text
+a	87	1	ab
+a	82	3	11	59
+a	69	3	11	13
+a	69	3	11	34
+a	69	3	11	54
+a	66	3	11	11
 n	1	statements	Expression
-n	94	1	Call
-n	95	1	Member
-n	96	1	Name
-a	97	1	console
-a	97	2	Global	0
-a	97	3	12	1
-a	96	2	log
-a	96	3	12	8
-n	95	2	Single
-n	98	1	Call
+n	88	1	Call
+n	89	1	Name
+a	90	1	print_line
+a	90	2	Global	19
+a	90	3	12	1
+n	89	2	Single
+n	91	1	Template
+a	92	1	
+a	92	1	 
+a	92	1	 
+a	92	1	
+n	92	2	Call
+n	93	1	Name
+a	94	1	all
+a	94	2	Local	0	0
+a	94	3	12	15
+n	93	2	Single
+n	95	1	Text
+a	96	1	Z
+n	93	2	Single
+n	97	1	Text
+a	98	1	a
+a	93	3	12	18
+n	92	2	Call
 n	99	1	Name
 a	100	1	all
 a	100	2	Local	0	0
-a	100	3	12	13
+a	100	3	12	32
 n	99	2	Single
 n	101	1	Text
-a	102	1	Z
+a	102	1	10
 n	99	2	Single
 n	103	1	Text
-a	104	1	a
-a	99	3	12	16
-n	95	2	Single
-n	105	1	Call
-n	106	1	Name
-a	107	1	all
-a	107	2	Local	0	0
-a	107	3	12	28
-n	106	2	Single
-n	108	1	Text
-a	109	1	10
-n	106	2	Single
-n	110	1	Text
-a	111	1	9
-a	106	3	12	31
-n	95	2	Single
-n	112	1	Call
-n	113	1	Name
-a	114	1	all
-a	114	2	Local	0	0
-a	114	3	12	44
-n	113	2	Single
-n	115	1	Text
-a	116	1	a
-n	113	2	Single
-n	117	1	Text
-a	118	1	B
-a	113	3	12	47
-a	95	3	12	12
+a	104	1	9
+a	99	3	12	35
+n	92	2	Call
+n	105	1	Name
+a	106	1	all
+a	106	2	Local	0	0
+a	106	3	12	50
+n	105	2	Single
+n	107	1	Text
+a	108	1	a
+n	105	2	Single
+n	109	1	Text
+a	110	1	B
+a	105	3	12	53
+a	92	3	12	13
+a	92	3	12	30
+a	92	3	12	48
+a	89	3	12	11
 n	1	statements	Expression
-n	119	1	Call
-n	120	1	Member
-n	121	1	Name
-a	122	1	console
-a	122	2	Global	0
-a	122	3	13	1
-a	121	2	log
-a	121	3	13	8
-n	120	2	Single
-n	123	1	Call
-n	124	1	Name
-a	125	1	all
-a	125	2	Local	0	0
-a	125	3	13	13
-n	124	2	Single
+n	111	1	Call
+n	112	1	Name
+a	113	1	print_line
+a	113	2	Global	19
+a	113	3	13	1
+n	112	2	Single
+n	114	1	Template
+a	115	1	
+a	115	1	 
+a	115	1	 
+a	115	1	 
+a	115	1	
+n	115	2	Call
+n	116	1	Name
+a	117	1	all
+a	117	2	Local	0	0
+a	117	3	13	15
+n	116	2	Single
+n	118	1	Text
+a	119	1	é
+n	116	2	Single
+n	120	1	Text
+a	121	1	e
+a	116	3	13	18
+n	115	2	Call
+n	122	1	Name
+a	123	1	all
+a	123	2	Local	0	0
+a	123	3	13	33
+n	122	2	Single
+n	124	1	Text
+a	125	1	é
+n	122	2	Single
 n	126	1	Text
-a	127	1	é
-n	124	2	Single
-n	128	1	Text
-a	129	1	e
-a	124	3	13	16
-n	120	2	Single
-n	130	1	Call
-n	131	1	Name
-a	132	1	all
-a	132	2	Local	0	0
-a	132	3	13	29
-n	131	2	Single
-n	133	1	Text
-a	134	1	é
-n	131	2	Single
-n	135	1	Text
-a	136	1	f
-a	131	3	13	32
-n	120	2	Single
-n	137	1	Call
-n	138	1	Name
-a	139	1	all
-a	139	2	Local	0	0
-a	139	3	13	45
-n	138	2	Single
-n	140	1	Text
-a	141	1	éa
-n	138	2	Single
-n	142	1	Text
-a	143	1	éb
-a	138	3	13	48
-n	120	2	Single
-n	144	1	Call
+a	127	1	f
+a	122	3	13	36
+n	115	2	Call
+n	128	1	Name
+a	129	1	all
+a	129	2	Local	0	0
+a	129	3	13	51
+n	128	2	Single
+n	130	1	Text
+a	131	1	éa
+n	128	2	Single
+n	132	1	Text
+a	133	1	éb
+a	128	3	13	54
+n	115	2	Call
+n	134	1	Name
+a	135	1	all
+a	135	2	Local	0	0
+a	135	3	13	72
+n	134	2	Single
+n	136	1	Text
+a	137	1	é
+n	134	2	Single
+n	138	1	Text
+a	139	1	ê
+a	134	3	13	75
+a	115	3	13	13
+a	115	3	13	31
+a	115	3	13	49
+a	115	3	13	70
+a	112	3	13	11
+n	1	statements	Expression
+n	140	1	Call
+n	141	1	Name
+a	142	1	print_line
+a	142	2	Global	19
+a	142	3	14	1
+n	141	2	Single
+n	143	1	Template
+a	144	1	
+a	144	1	 
+a	144	1	 
+a	144	1	
+n	144	2	Call
 n	145	1	Name
 a	146	1	all
 a	146	2	Local	0	0
-a	146	3	13	64
+a	146	3	14	15
 n	145	2	Single
 n	147	1	Text
-a	148	1	é
+a	148	1	日本
 n	145	2	Single
 n	149	1	Text
-a	150	1	ê
-a	145	3	13	67
-a	120	3	13	12
+a	150	1	中国
+a	145	3	14	18
+n	144	2	Call
+n	151	1	Name
+a	152	1	all
+a	152	2	Local	0	0
+a	152	3	14	42
+n	151	2	Single
+n	153	1	Text
+a	154	1	日
+n	151	2	Single
+n	155	1	Text
+a	156	1	日本
+a	151	3	14	45
+n	144	2	Call
+n	157	1	Name
+a	158	1	all
+a	158	2	Local	0	0
+a	158	3	14	66
+n	157	2	Single
+n	159	1	Text
+a	160	1	a日
+n	157	2	Single
+n	161	1	Text
+a	162	1	a中
+a	157	3	14	69
+a	144	3	14	13
+a	144	3	14	40
+a	144	3	14	64
+a	141	3	14	11
 n	1	statements	Expression
-n	151	1	Call
-n	152	1	Member
-n	153	1	Name
-a	154	1	console
-a	154	2	Global	0
-a	154	3	14	1
-a	153	2	log
-a	153	3	14	8
-n	152	2	Single
-n	155	1	Call
-n	156	1	Name
-a	157	1	all
-a	157	2	Local	0	0
-a	157	3	14	13
-n	156	2	Single
-n	158	1	Text
-a	159	1	日本
-n	156	2	Single
-n	160	1	Text
-a	161	1	中国
-a	156	3	14	16
-n	152	2	Single
-n	162	1	Call
-n	163	1	Name
-a	164	1	all
-a	164	2	Local	0	0
-a	164	3	14	38
-n	163	2	Single
-n	165	1	Text
-a	166	1	日
-n	163	2	Single
-n	167	1	Text
-a	168	1	日本
-a	163	3	14	41
-n	152	2	Single
-n	169	1	Call
-n	170	1	Name
-a	171	1	all
-a	171	2	Local	0	0
-a	171	3	14	60
-n	170	2	Single
+n	163	1	Call
+n	164	1	Name
+a	165	1	print_line
+a	165	2	Global	19
+a	165	3	17	1
+n	164	2	Single
+n	166	1	Template
+a	167	1	
+a	167	1	 
+a	167	1	 
+a	167	1	 
+a	167	1	
+n	167	2	Call
+n	168	1	Name
+a	169	1	all
+a	169	2	Local	0	0
+a	169	3	17	15
+n	168	2	Single
+n	170	1	Text
+a	171	1	😀
+n	168	2	Single
 n	172	1	Text
-a	173	1	a日
-n	170	2	Single
-n	174	1	Text
-a	175	1	a中
-a	170	3	14	63
-a	152	3	14	12
-n	1	statements	Expression
-n	176	1	Call
-n	177	1	Member
-n	178	1	Name
-a	179	1	console
-a	179	2	Global	0
-a	179	3	17	1
-a	178	2	log
-a	178	3	17	8
-n	177	2	Single
-n	180	1	Call
-n	181	1	Name
-a	182	1	all
-a	182	2	Local	0	0
-a	182	3	17	13
-n	181	2	Single
-n	183	1	Text
-a	184	1	😀
-n	181	2	Single
-n	185	1	Text
-a	186	1	Ａ
-a	181	3	17	16
-n	177	2	Single
-n	187	1	Call
-n	188	1	Name
-a	189	1	all
-a	189	2	Local	0	0
-a	189	3	17	33
-n	188	2	Single
+a	173	1	Ａ
+a	168	3	17	18
+n	167	2	Call
+n	174	1	Name
+a	175	1	all
+a	175	2	Local	0	0
+a	175	3	17	37
+n	174	2	Single
+n	176	1	Text
+a	177	1	Ａ
+n	174	2	Single
+n	178	1	Text
+a	179	1	😀
+a	174	3	17	40
+n	167	2	Call
+n	180	1	Name
+a	181	1	all
+a	181	2	Local	0	0
+a	181	3	17	59
+n	180	2	Single
+n	182	1	Text
+a	183	1	😀
+n	180	2	Single
+n	184	1	Text
+a	185	1	
+a	180	3	17	62
+n	167	2	Call
+n	186	1	Name
+a	187	1	all
+a	187	2	Local	0	0
+a	187	3	17	81
+n	186	2	Single
+n	188	1	Text
+a	189	1	�
+n	186	2	Single
 n	190	1	Text
-a	191	1	Ａ
-n	188	2	Single
-n	192	1	Text
-a	193	1	😀
-a	188	3	17	36
-n	177	2	Single
-n	194	1	Call
-n	195	1	Name
-a	196	1	all
-a	196	2	Local	0	0
-a	196	3	17	53
-n	195	2	Single
-n	197	1	Text
-a	198	1	😀
-n	195	2	Single
-n	199	1	Text
-a	200	1	
-a	195	3	17	56
-n	177	2	Single
-n	201	1	Call
-n	202	1	Name
-a	203	1	all
-a	203	2	Local	0	0
-a	203	3	17	73
-n	202	2	Single
-n	204	1	Text
-a	205	1	�
-n	202	2	Single
-n	206	1	Text
-a	207	1	😀
-a	202	3	17	76
-a	177	3	17	12
+a	191	1	😀
+a	186	3	17	84
+a	167	3	17	13
+a	167	3	17	35
+a	167	3	17	57
+a	167	3	17	79
+a	164	3	17	11
 n	1	statements	Expression
-n	208	1	Call
-n	209	1	Member
+n	192	1	Call
+n	193	1	Name
+a	194	1	print_line
+a	194	2	Global	19
+a	194	3	18	1
+n	193	2	Single
+n	195	1	Template
+a	196	1	
+a	196	1	 
+a	196	1	
+n	196	2	Call
+n	197	1	Name
+a	198	1	all
+a	198	2	Local	0	0
+a	198	3	18	15
+n	197	2	Single
+n	199	1	Text
+a	200	1	x😀
+n	197	2	Single
+n	201	1	Text
+a	202	1	x￿
+a	197	3	18	18
+n	196	2	Call
+n	203	1	Name
+a	204	1	all
+a	204	2	Local	0	0
+a	204	3	18	39
+n	203	2	Single
+n	205	1	Text
+a	206	1	x￿
+n	203	2	Single
+n	207	1	Text
+a	208	1	x😀
+a	203	3	18	42
+a	196	3	18	13
+a	196	3	18	37
+a	193	3	18	11
+n	1	statements	Expression
+n	209	1	Call
 n	210	1	Name
-a	211	1	console
-a	211	2	Global	0
-a	211	3	18	1
-a	210	2	log
-a	210	3	18	8
-n	209	2	Single
-n	212	1	Call
-n	213	1	Name
-a	214	1	all
-a	214	2	Local	0	0
-a	214	3	18	13
-n	213	2	Single
-n	215	1	Text
-a	216	1	x😀
-n	213	2	Single
-n	217	1	Text
-a	218	1	x￿
-a	213	3	18	16
-n	209	2	Single
-n	219	1	Call
+a	211	1	print_line
+a	211	2	Global	19
+a	211	3	20	1
+n	210	2	Single
+n	212	1	Template
+a	213	1	
+a	213	1	 
+a	213	1	 
+a	213	1	
+n	213	2	Call
+n	214	1	Name
+a	215	1	all
+a	215	2	Local	0	0
+a	215	3	20	15
+n	214	2	Single
+n	216	1	Text
+a	217	1	😀
+n	214	2	Single
+n	218	1	Text
+a	219	1	日
+a	214	3	20	18
+n	213	2	Call
 n	220	1	Name
 a	221	1	all
 a	221	2	Local	0	0
-a	221	3	18	35
+a	221	3	20	37
 n	220	2	Single
 n	222	1	Text
-a	223	1	x￿
+a	223	1	日
 n	220	2	Single
 n	224	1	Text
-a	225	1	x😀
-a	220	3	18	38
-a	209	3	18	12
+a	225	1	😀
+a	220	3	20	40
+n	213	2	Call
+n	226	1	Name
+a	227	1	all
+a	227	2	Local	0	0
+a	227	3	20	59
+n	226	2	Single
+n	228	1	Text
+a	229	1	😀
+n	226	2	Single
+n	230	1	Text
+a	231	1	z
+a	226	3	20	62
+a	213	3	20	13
+a	213	3	20	35
+a	213	3	20	57
+a	210	3	20	11
 n	1	statements	Expression
-n	226	1	Call
-n	227	1	Member
-n	228	1	Name
-a	229	1	console
-a	229	2	Global	0
-a	229	3	20	1
-a	228	2	log
-a	228	3	20	8
-n	227	2	Single
-n	230	1	Call
-n	231	1	Name
-a	232	1	all
-a	232	2	Local	0	0
-a	232	3	20	13
-n	231	2	Single
-n	233	1	Text
-a	234	1	😀
-n	231	2	Single
-n	235	1	Text
-a	236	1	日
-a	231	3	20	16
-n	227	2	Single
-n	237	1	Call
-n	238	1	Name
-a	239	1	all
-a	239	2	Local	0	0
-a	239	3	20	33
-n	238	2	Single
-n	240	1	Text
-a	241	1	日
-n	238	2	Single
-n	242	1	Text
-a	243	1	😀
-a	238	3	20	36
-n	227	2	Single
-n	244	1	Call
-n	245	1	Name
-a	246	1	all
-a	246	2	Local	0	0
-a	246	3	20	53
-n	245	2	Single
+n	232	1	Call
+n	233	1	Name
+a	234	1	print_line
+a	234	2	Global	19
+a	234	3	22	1
+n	233	2	Single
+n	235	1	Template
+a	236	1	
+a	236	1	 
+a	236	1	 
+a	236	1	 
+a	236	1	
+n	236	2	Call
+n	237	1	Name
+a	238	1	all
+a	238	2	Local	0	0
+a	238	3	22	15
+n	237	2	Single
+n	239	1	Text
+a	240	1	😀
+n	237	2	Single
+n	241	1	Text
+a	242	1	😁
+a	237	3	22	18
+n	236	2	Call
+n	243	1	Name
+a	244	1	all
+a	244	2	Local	0	0
+a	244	3	22	38
+n	243	2	Single
+n	245	1	Text
+a	246	1	😁
+n	243	2	Single
 n	247	1	Text
 a	248	1	😀
-n	245	2	Single
-n	249	1	Text
-a	250	1	z
-a	245	3	20	56
-a	227	3	20	12
-n	1	statements	Expression
-n	251	1	Call
-n	252	1	Member
-n	253	1	Name
-a	254	1	console
-a	254	2	Global	0
-a	254	3	22	1
-a	253	2	log
-a	253	3	22	8
-n	252	2	Single
-n	255	1	Call
-n	256	1	Name
-a	257	1	all
-a	257	2	Local	0	0
-a	257	3	22	13
-n	256	2	Single
-n	258	1	Text
-a	259	1	😀
-n	256	2	Single
-n	260	1	Text
-a	261	1	😁
-a	256	3	22	16
-n	252	2	Single
-n	262	1	Call
-n	263	1	Name
-a	264	1	all
-a	264	2	Local	0	0
-a	264	3	22	34
-n	263	2	Single
-n	265	1	Text
-a	266	1	😁
-n	263	2	Single
-n	267	1	Text
-a	268	1	😀
-a	263	3	22	37
-n	252	2	Single
-n	269	1	Call
-n	270	1	Name
-a	271	1	all
-a	271	2	Local	0	0
-a	271	3	22	55
-n	270	2	Single
-n	272	1	Text
-a	273	1	𝄞
-n	270	2	Single
-n	274	1	Text
-a	275	1	😀
-a	270	3	22	58
-n	252	2	Single
-n	276	1	Call
-n	277	1	Name
-a	278	1	all
-a	278	2	Local	0	0
-a	278	3	22	76
-n	277	2	Single
-n	279	1	Text
-a	280	1	😀
-n	277	2	Single
-n	281	1	Text
-a	282	1	😀a
-a	277	3	22	79
-a	252	3	22	12
+a	243	3	22	41
+n	236	2	Call
+n	249	1	Name
+a	250	1	all
+a	250	2	Local	0	0
+a	250	3	22	61
+n	249	2	Single
+n	251	1	Text
+a	252	1	𝄞
+n	249	2	Single
+n	253	1	Text
+a	254	1	😀
+a	249	3	22	64
+n	236	2	Call
+n	255	1	Name
+a	256	1	all
+a	256	2	Local	0	0
+a	256	3	22	84
+n	255	2	Single
+n	257	1	Text
+a	258	1	😀
+n	255	2	Single
+n	259	1	Text
+a	260	1	😀a
+a	255	3	22	87
+a	236	3	22	13
+a	236	3	22	36
+a	236	3	22	59
+a	236	3	22	82
+a	233	3	22	11
 n	1	statements	FunctionDeclaration
-n	283	1	FunctionDefinition
-a	284	name	least
-a	284	parameters	a
-a	284	parameters	b
-n	284	binding	Plain
-a	284	names	a
-a	284	names	b
-n	284	statements	Return
-n	286	1	Conditional
-n	287	1	Binary
-a	288	1	LessOrEqual
-n	288	2	Name
-a	289	1	a
-a	289	2	Local	0	0
-a	289	3	25	10
-n	288	3	Name
-a	290	1	b
+n	261	1	FunctionDefinition
+a	262	name	least
+a	262	parameters	a
+a	262	parameters	b
+n	262	binding	Plain
+a	262	names	a
+a	262	names	b
+n	262	statements	Return
+n	264	1	Conditional
+n	265	1	Binary
+a	266	1	LessOrEqual
+n	266	2	Name
+a	267	1	a
+a	267	2	Local	0	0
+a	267	3	25	10
+n	266	3	Name
+a	268	1	b
+a	268	2	Local	0	1
+a	268	3	25	15
+a	266	4	25	12
+n	265	2	Name
+a	269	1	a
+a	269	2	Local	0	0
+a	269	3	25	19
+n	265	3	Name
+a	270	1	b
+a	270	2	Local	0	1
+a	270	3	25	23
+a	262	capture	CapturesNothing
+a	262	form	Ordinary
+a	262	at	24	1
+a	261	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	271	1	FunctionDefinition
+a	272	name	most
+a	272	parameters	a
+a	272	parameters	b
+n	272	binding	Plain
+a	272	names	a
+a	272	names	b
+n	272	statements	Return
+n	274	1	Conditional
+n	275	1	Binary
+a	276	1	GreaterOrEqual
+n	276	2	Name
+a	277	1	a
+a	277	2	Local	0	0
+a	277	3	28	10
+n	276	3	Name
+a	278	1	b
+a	278	2	Local	0	1
+a	278	3	28	15
+a	276	4	28	12
+n	275	2	Name
+a	279	1	a
+a	279	2	Local	0	0
+a	279	3	28	19
+n	275	3	Name
+a	280	1	b
+a	280	2	Local	0	1
+a	280	3	28	23
+a	272	capture	CapturesNothing
+a	272	form	Ordinary
+a	272	at	27	1
+a	271	2	Local	0	2
+n	1	statements	Declare
+a	281	1	Let
+n	281	2	Declarator
+n	282	pattern	Leaf
+n	283	1	ToName
+a	284	1	low
+a	284	2	Local	0	3
+a	284	3	30	5
+n	282	init	Initialized
+n	285	1	Call
+n	286	1	Name
+a	287	1	least
+a	287	2	Local	0	1
+a	287	3	30	19
+n	286	2	Single
+n	288	1	Call
+n	289	1	Name
+a	290	1	least
 a	290	2	Local	0	1
-a	290	3	25	15
-a	288	4	25	12
-n	287	2	Name
-a	291	1	a
-a	291	2	Local	0	0
-a	291	3	25	19
-n	287	3	Name
-a	292	1	b
-a	292	2	Local	0	1
-a	292	3	25	23
-a	284	capture	CapturesNothing
-a	284	form	Ordinary
-a	284	at	24	1
-a	283	2	Local	0	1
-n	1	statements	FunctionDeclaration
-n	293	1	FunctionDefinition
-a	294	name	most
-a	294	parameters	a
-a	294	parameters	b
-n	294	binding	Plain
-a	294	names	a
-a	294	names	b
-n	294	statements	Return
-n	296	1	Conditional
-n	297	1	Binary
-a	298	1	GreaterOrEqual
-n	298	2	Name
-a	299	1	a
-a	299	2	Local	0	0
-a	299	3	28	10
-n	298	3	Name
-a	300	1	b
+a	290	3	30	25
+n	289	2	Single
+n	291	1	Call
+n	292	1	Name
+a	293	1	least
+a	293	2	Local	0	1
+a	293	3	30	31
+n	292	2	Single
+n	294	1	Text
+a	295	1	pear
+n	292	2	Single
+n	296	1	Text
+a	297	1	Apple
+a	292	3	30	36
+n	289	2	Single
+n	298	1	Call
+n	299	1	Name
+a	300	1	least
 a	300	2	Local	0	1
-a	300	3	28	15
-a	298	4	28	12
-n	297	2	Name
-a	301	1	a
-a	301	2	Local	0	0
-a	301	3	28	19
-n	297	3	Name
-a	302	1	b
-a	302	2	Local	0	1
-a	302	3	28	23
-a	294	capture	CapturesNothing
-a	294	form	Ordinary
-a	294	at	27	1
-a	293	2	Local	0	2
+a	300	3	30	55
+n	299	2	Single
+n	301	1	Text
+a	302	1	fig
+n	299	2	Single
+n	303	1	Text
+a	304	1	äpfel
+a	299	3	30	60
+a	289	3	30	30
+n	286	2	Single
+n	305	1	Call
+n	306	1	Name
+a	307	1	least
+a	307	2	Local	0	1
+a	307	3	30	80
+n	306	2	Single
+n	308	1	Text
+a	309	1	😀
+n	306	2	Single
+n	310	1	Text
+a	311	1	￿
+a	306	3	30	85
+a	286	3	30	24
+a	282	at	30	5
 n	1	statements	Declare
-a	303	1	Let
-n	303	2	Declarator
-n	304	pattern	Leaf
-n	305	1	ToName
-a	306	1	low
-a	306	2	Local	0	3
-a	306	3	30	5
-n	304	init	Initialized
-n	307	1	Call
-n	308	1	Name
-a	309	1	least
-a	309	2	Local	0	1
-a	309	3	30	19
-n	308	2	Single
-n	310	1	Call
-n	311	1	Name
-a	312	1	least
-a	312	2	Local	0	1
-a	312	3	30	25
-n	311	2	Single
-n	313	1	Call
-n	314	1	Name
-a	315	1	least
-a	315	2	Local	0	1
-a	315	3	30	31
-n	314	2	Single
-n	316	1	Text
-a	317	1	pear
-n	314	2	Single
-n	318	1	Text
-a	319	1	Apple
-a	314	3	30	36
-n	311	2	Single
-n	320	1	Call
-n	321	1	Name
-a	322	1	least
-a	322	2	Local	0	1
-a	322	3	30	55
-n	321	2	Single
-n	323	1	Text
-a	324	1	fig
-n	321	2	Single
+a	312	1	Let
+n	312	2	Declarator
+n	313	pattern	Leaf
+n	314	1	ToName
+a	315	1	high
+a	315	2	Local	0	4
+a	315	3	31	5
+n	313	init	Initialized
+n	316	1	Call
+n	317	1	Name
+a	318	1	most
+a	318	2	Local	0	2
+a	318	3	31	20
+n	317	2	Single
+n	319	1	Call
+n	320	1	Name
+a	321	1	most
+a	321	2	Local	0	2
+a	321	3	31	25
+n	320	2	Single
+n	322	1	Call
+n	323	1	Name
+a	324	1	most
+a	324	2	Local	0	2
+a	324	3	31	30
+n	323	2	Single
 n	325	1	Text
-a	326	1	äpfel
-a	321	3	30	60
-a	311	3	30	30
-n	308	2	Single
-n	327	1	Call
-n	328	1	Name
-a	329	1	least
-a	329	2	Local	0	1
-a	329	3	30	80
-n	328	2	Single
-n	330	1	Text
-a	331	1	😀
-n	328	2	Single
+a	326	1	pear
+n	323	2	Single
+n	327	1	Text
+a	328	1	Apple
+a	323	3	31	34
+n	320	2	Single
+n	329	1	Call
+n	330	1	Name
+a	331	1	most
+a	331	2	Local	0	2
+a	331	3	31	53
+n	330	2	Single
 n	332	1	Text
-a	333	1	￿
-a	328	3	30	85
-a	308	3	30	24
-a	304	at	30	5
-n	1	statements	Declare
-a	334	1	Let
-n	334	2	Declarator
-n	335	pattern	Leaf
-n	336	1	ToName
-a	337	1	high
-a	337	2	Local	0	4
-a	337	3	31	5
-n	335	init	Initialized
-n	338	1	Call
-n	339	1	Name
-a	340	1	most
-a	340	2	Local	0	2
-a	340	3	31	20
-n	339	2	Single
-n	341	1	Call
-n	342	1	Name
-a	343	1	most
-a	343	2	Local	0	2
-a	343	3	31	25
-n	342	2	Single
-n	344	1	Call
-n	345	1	Name
-a	346	1	most
-a	346	2	Local	0	2
-a	346	3	31	30
-n	345	2	Single
-n	347	1	Text
-a	348	1	pear
-n	345	2	Single
-n	349	1	Text
-a	350	1	Apple
-a	345	3	31	34
-n	342	2	Single
-n	351	1	Call
-n	352	1	Name
-a	353	1	most
-a	353	2	Local	0	2
-a	353	3	31	53
-n	352	2	Single
-n	354	1	Text
-a	355	1	fig
-n	352	2	Single
-n	356	1	Text
-a	357	1	äpfel
-a	352	3	31	57
-a	342	3	31	29
-n	339	2	Single
-n	358	1	Call
-n	359	1	Name
-a	360	1	most
-a	360	2	Local	0	2
-a	360	3	31	77
-n	359	2	Single
-n	361	1	Text
-a	362	1	😀
-n	359	2	Single
-n	363	1	Text
-a	364	1	￿
-a	359	3	31	81
-a	339	3	31	24
-a	335	at	31	5
+a	333	1	fig
+n	330	2	Single
+n	334	1	Text
+a	335	1	äpfel
+a	330	3	31	57
+a	320	3	31	29
+n	317	2	Single
+n	336	1	Call
+n	337	1	Name
+a	338	1	most
+a	338	2	Local	0	2
+a	338	3	31	77
+n	337	2	Single
+n	339	1	Text
+a	340	1	😀
+n	337	2	Single
+n	341	1	Text
+a	342	1	￿
+a	337	3	31	81
+a	317	3	31	24
+a	313	at	31	5
 n	1	statements	Expression
-n	365	1	Call
-n	366	1	Member
-n	367	1	Name
-a	368	1	console
-a	368	2	Global	0
-a	368	3	32	1
-a	367	2	log
-a	367	3	32	8
-n	366	2	Single
-n	369	1	Name
-a	370	1	low
-a	370	2	Local	0	3
-a	370	3	32	13
-n	366	2	Single
-n	371	1	Name
-a	372	1	high
-a	372	2	Local	0	4
-a	372	3	32	18
-n	366	2	Single
-n	373	1	Call
-n	374	1	Name
-a	375	1	most
-a	375	2	Local	0	2
-a	375	3	32	24
-n	374	2	Single
-n	376	1	Text
-a	377	1	😀
-n	374	2	Single
-n	378	1	Text
-a	379	1	zebra
-a	374	3	32	28
-a	366	3	32	12
+n	343	1	Call
+n	344	1	Name
+a	345	1	print_line
+a	345	2	Global	19
+a	345	3	32	1
+n	344	2	Single
+n	346	1	Template
+a	347	1	
+a	347	1	 
+a	347	1	 
+a	347	1	
+n	347	2	Name
+a	348	1	low
+a	348	2	Local	0	3
+a	348	3	32	15
+n	347	2	Name
+a	349	1	high
+a	349	2	Local	0	4
+a	349	3	32	22
+n	347	2	Call
+n	350	1	Name
+a	351	1	most
+a	351	2	Local	0	2
+a	351	3	32	30
+n	350	2	Single
+n	352	1	Text
+a	353	1	😀
+n	350	2	Single
+n	354	1	Text
+a	355	1	zebra
+a	350	3	32	34
+a	347	3	32	13
+a	347	3	32	20
+a	347	3	32	28
+a	344	3	32	11
 n	1	scoping	Scoped
-a	380	1	all
-a	380	1	least
-a	380	1	most
-a	380	1	low
-a	380	1	high
+a	356	1	all
+a	356	1	least
+a	356	1	most
+a	356	1	low
+a	356	1	high
 a	1	capture	Captures

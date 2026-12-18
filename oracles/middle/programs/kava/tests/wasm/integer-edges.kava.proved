@@ -1,21 +1,21 @@
 kava-proved 1
 judged	true
 traps	28
-trap	0	13	17	Overflow	i64
-trap	1	13	22	Negated	i64
-trap	2	13	27	Overflow	i64
-trap	3	13	32	Negated	i64
-trap	4	13	37	Overflow	i64
-trap	5	13	46	Overflow	i64
-trap	6	17	18	Overflow	i64
-trap	7	17	27	Overflow	i64
-trap	8	17	40	Overflow	i64
-trap	9	17	45	Overflow	i64
-trap	10	17	52	Overflow	i64
-trap	11	19	17	Kept	number
-trap	12	19	38	Kept	number
-trap	13	19	54	Kept	number
-trap	14	19	71	Kept	number
+trap	0	13	19	Overflow	i64
+trap	1	13	26	Negated	i64
+trap	2	13	31	Overflow	i64
+trap	3	13	38	Negated	i64
+trap	4	13	43	Overflow	i64
+trap	5	13	54	Overflow	i64
+trap	6	17	20	Overflow	i64
+trap	7	17	31	Overflow	i64
+trap	8	17	46	Overflow	i64
+trap	9	17	51	Overflow	i64
+trap	10	17	60	Overflow	i64
+trap	11	19	19	Kept	number
+trap	12	19	42	Kept	number
+trap	13	19	60	Kept	number
+trap	14	19	77	Kept	number
 trap	15	23	3	Stepped(Increment, Postfix)	i64
 trap	16	24	3	Stepped(Increment, Postfix)	i32
 trap	17	29	3	Compound("-=")	i64
@@ -27,8 +27,8 @@ trap	22	47	15	Overflow	i32
 trap	23	47	20	Remainder	i32
 trap	24	51	29	Stepped(Increment, Postfix)	i32
 trap	25	52	15	Overflow	i32
-trap	26	54	24	Remainder	i32
-trap	27	54	34	Overflow	i32
+trap	26	54	28	Remainder	i32
+trap	27	54	40	Overflow	i32
 declared-fields	0
 bindings	14
 binding	0	12	5	i64
@@ -46,35 +46,35 @@ binding	11	46	10	i32
 binding	12	50	5	i32
 binding	13	51	10	i32
 expressions	52
-expression	0	13	17	Binary	i64
-expression	1	13	22	Unary	i64
-expression	2	13	27	Binary	i64
-expression	3	13	32	Unary	i64
-expression	4	13	37	Binary	i64
-expression	5	13	46	Binary	i64
-expression	6	15	18	Binary	number
-expression	7	15	28	Binary	number
-expression	8	15	33	Unary	number
-expression	9	15	39	Binary	number
-expression	10	15	44	Unary	number
-expression	11	15	50	Binary	number
-expression	12	17	18	Binary	i64
-expression	13	17	20	Unary	i64
-expression	14	17	24	Unary	i64
-expression	15	17	27	Binary	i64
-expression	16	17	40	Binary	i64
-expression	17	17	42	Unary	i64
-expression	18	17	45	Binary	i64
-expression	19	17	52	Binary	i64
-expression	20	19	15	Binary	number
-expression	21	19	25	Call	number
-expression	22	19	33	Unary	number
-expression	23	19	36	Binary	number
-expression	24	19	46	Call	number
-expression	25	19	62	Call	number
-expression	26	19	69	Binary	number
-expression	27	19	79	Call	number
-expression	28	19	89	Binary	number
+expression	0	13	19	Binary	i64
+expression	1	13	26	Unary	i64
+expression	2	13	31	Binary	i64
+expression	3	13	38	Unary	i64
+expression	4	13	43	Binary	i64
+expression	5	13	54	Binary	i64
+expression	6	15	20	Binary	number
+expression	7	15	32	Binary	number
+expression	8	15	39	Unary	number
+expression	9	15	45	Binary	number
+expression	10	15	52	Unary	number
+expression	11	15	58	Binary	number
+expression	12	17	20	Binary	i64
+expression	13	17	22	Unary	i64
+expression	14	17	28	Unary	i64
+expression	15	17	31	Binary	i64
+expression	16	17	46	Binary	i64
+expression	17	17	48	Unary	i64
+expression	18	17	51	Binary	i64
+expression	19	17	60	Binary	i64
+expression	20	19	17	Binary	number
+expression	21	19	27	Call	number
+expression	22	19	37	Unary	number
+expression	23	19	40	Binary	number
+expression	24	19	50	Call	number
+expression	25	19	68	Call	number
+expression	26	19	75	Binary	number
+expression	27	19	85	Call	number
+expression	28	19	97	Binary	number
 expression	29	22	10	Binary	boolean
 expression	30	23	3	Step	i64
 expression	31	24	3	Step	i32
@@ -96,6 +96,6 @@ expression	46	47	20	Binary	i32
 expression	47	51	24	Binary	boolean
 expression	48	51	29	Step	i32
 expression	49	52	15	Binary	i32
-expression	50	54	24	Binary	i32
-expression	51	54	34	Binary	i32
+expression	50	54	28	Binary	i32
+expression	51	54	40	Binary	i32
 signatures	0

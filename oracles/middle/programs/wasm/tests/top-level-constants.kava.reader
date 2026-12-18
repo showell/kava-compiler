@@ -3,7 +3,7 @@ file	"top-level-constants.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	56
+uses	53
 uses	0	{name="LIMIT", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TWICE", index=6, line=6, column=7, role=Bound, code=Ordinary}
 uses	2	{name="LIMIT", index=8, line=6, column=15, role=Read, code=Ordinary}
@@ -40,26 +40,23 @@ uses	32	{name="scaled", index=123, line=31, column=25, role=Read, code=Ordinary}
 uses	33	{name="n", index=125, line=31, column=32, role=Read, code=Ordinary}
 uses	34	{name="n", index=129, line=32, column=10, role=Read, code=Ordinary}
 uses	35	{name="named", index=133, line=35, column=10, role=Bound, code=Ordinary}
-uses	36	{name="console", index=137, line=36, column=3, role=Read, code=Ordinary}
-uses	37	{name="log", index=139, line=36, column=11, role=Field, code=Ordinary}
-uses	38	{name="NAME", index=141, line=36, column=15, role=Read, code=Ordinary}
-uses	39	{name="NAME", index=145, line=36, column=32, role=Read, code=Ordinary}
-uses	40	{name="length", index=147, line=36, column=37, role=Field, code=Ordinary}
-uses	41	{name="console", index=153, line=39, column=1, role=Read, code=Ordinary}
-uses	42	{name="log", index=155, line=39, column=9, role=Field, code=Ordinary}
-uses	43	{name="scaled", index=157, line=39, column=13, role=Read, code=Ordinary}
-uses	44	{name="shadowed", index=162, line=39, column=24, role=Read, code=Ordinary}
-uses	45	{name="sum_places", index=167, line=39, column=38, role=Read, code=Ordinary}
-uses	46	{name="outer", index=171, line=39, column=52, role=Read, code=Ordinary}
-uses	47	{name="outer", index=176, line=39, column=62, role=Read, code=Ordinary}
-uses	48	{name="console", index=182, line=40, column=1, role=Read, code=Ordinary}
-uses	49	{name="log", index=184, line=40, column=9, role=Field, code=Ordinary}
-uses	50	{name="grown", index=186, line=40, column=13, role=Read, code=Ordinary}
-uses	51	{name="sum_places", index=190, line=40, column=22, role=Read, code=Ordinary}
-uses	52	{name="PLACES", index=194, line=40, column=36, role=Read, code=Ordinary}
-uses	53	{name="LIMIT", index=199, line=40, column=47, role=Read, code=Ordinary}
-uses	54	{name="TWICE", index=201, line=40, column=54, role=Read, code=Ordinary}
-uses	55	{name="named", index=204, line=41, column=1, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=137, line=36, column=3, role=Read, code=Ordinary}
+uses	37	{name="NAME", index=139, line=36, column=14, role=Read, code=Ordinary}
+uses	38	{name="NAME", index=143, line=36, column=31, role=Read, code=Ordinary}
+uses	39	{name="length", index=145, line=36, column=36, role=Field, code=Ordinary}
+uses	40	{name="print_line", index=151, line=39, column=1, role=Read, code=Ordinary}
+uses	41	{name="scaled", index=154, line=39, column=15, role=Read, code=Ordinary}
+uses	42	{name="shadowed", index=159, line=39, column=28, role=Read, code=Ordinary}
+uses	43	{name="sum_places", index=164, line=39, column=44, role=Read, code=Ordinary}
+uses	44	{name="outer", index=168, line=39, column=60, role=Read, code=Ordinary}
+uses	45	{name="outer", index=173, line=39, column=72, role=Read, code=Ordinary}
+uses	46	{name="print_line", index=180, line=40, column=1, role=Read, code=Ordinary}
+uses	47	{name="grown", index=183, line=40, column=15, role=Read, code=Ordinary}
+uses	48	{name="sum_places", index=187, line=40, column=26, role=Read, code=Ordinary}
+uses	49	{name="PLACES", index=191, line=40, column=42, role=Read, code=Ordinary}
+uses	50	{name="LIMIT", index=196, line=40, column=55, role=Read, code=Ordinary}
+uses	51	{name="TWICE", index=198, line=40, column=64, role=Read, code=Ordinary}
+uses	52	{name="named", index=202, line=41, column=1, role=Read, code=Ordinary}
 constants	5
 constants	0	1
 constants	1	6
@@ -76,15 +73,12 @@ bodies	1	{first=59, past=64}
 bodies	2	{first=70, past=91}
 bodies	3	{first=97, past=109}
 bodies	4	{first=116, past=131}
-bodies	5	{first=137, past=152}
+bodies	5	{first=137, past=150}
 loop_bodies	1
 loop_bodies	0	{line=21, first=82, past=88}
-sites	5
+sites	2
 sites	0	{index=84, kind=GrownBy("total")}
 sites	1	{index=99, kind=Called("push")}
-sites	2	{index=139, kind=Called("log")}
-sites	3	{index=155, kind=Called("log")}
-sites	4	{index=184, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -94,14 +88,14 @@ functions	1	{name="shadowed", first=59, past=64}
 functions	2	{name="sum_places", first=70, past=91}
 functions	3	{name="grown", first=97, past=109}
 functions	4	{name="outer", first=116, past=131}
-functions	5	{name="named", first=137, past=152}
+functions	5	{name="named", first=137, past=150}
 bodies_typed	6
 bodies_typed	0	{first=45, past=52, typed=false}
 bodies_typed	1	{first=59, past=64, typed=false}
 bodies_typed	2	{first=70, past=91, typed=false}
 bodies_typed	3	{first=97, past=109, typed=false}
 bodies_typed	4	{first=116, past=131, typed=false}
-bodies_typed	5	{first=137, past=152, typed=false}
+bodies_typed	5	{first=137, past=150, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

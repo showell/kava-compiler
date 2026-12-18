@@ -14,6 +14,6 @@ function main(): void {
     const pad = "padding-padding-" + i;
     total = total + pad.length;
   }
-  console.log(total, m.size, s.size);
+  print_line(`${total} ${m.size} ${s.size}`);
 }
 main();

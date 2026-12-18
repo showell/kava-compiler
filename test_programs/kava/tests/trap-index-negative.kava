@@ -7,5 +7,5 @@ function down(cells: boolean[], from: i64, low: i64): i64 {
   }
   return count;
 }
-console.log(down([true, false, true], 2, 0));
-console.log(down([true, false, true], 2, -1));
+print_line(`${down([true, false, true], 2, 0)}`);
+print_line(`${down([true, false, true], 2, -1)}`);

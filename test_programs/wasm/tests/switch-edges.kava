@@ -3,7 +3,7 @@
 // default, a case's test run only until one holds, strings and integers,
 // and `break` and `continue` inside a loop inside a case; held to node.
 function probe(n: i32): i32 {
-  console.log("probe", n);
+  print_line(`probe ${n}`);
   return n;
 }
 function named(k: i32): string {
@@ -27,30 +27,30 @@ function named(k: i32): string {
   }
   return out + "|";
 }
-for (let k: i32 = 0; k < 7; k++) console.log(k, named(k));
+for (let k: i32 = 0; k < 7; k++) print_line(`${k} ${named(k)}`);
 const word: string = "b";
 switch (word) {
   case "a":
-    console.log("a");
+    print_line("a");
     break;
   case "b":
-    console.log("b");
+    print_line("b");
   case "c":
-    console.log("c, fallen into");
+    print_line("c, fallen into");
 }
 switch (9) {
   case 1:
-    console.log("never");
+    print_line("never");
 }
 switch (2) {
   case probe(1):
-    console.log("matched 1");
+    print_line("matched 1");
     break;
   case probe(2):
-    console.log("matched 2");
+    print_line("matched 2");
     break;
   case probe(3):
-    console.log("matched 3");
+    print_line("matched 3");
 }
 let total: i32 = 0;
 for (let i: i32 = 0; i < 6; i++) {
@@ -71,4 +71,4 @@ for (let i: i32 = 0; i < 6; i++) {
   }
   total += 10000;
 }
-console.log(total);
+print_line(`${total}`);

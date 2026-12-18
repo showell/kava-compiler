@@ -14,4 +14,4 @@ class A {
 const a = new A();
 const g = a.h;
 const o = { get: () => 2.5, g: g };
-console.log(o.g());
+print_line(`${o.g()}`);

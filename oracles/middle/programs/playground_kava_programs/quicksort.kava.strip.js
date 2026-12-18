@@ -9,4 +9,4 @@ function quicksort(xs) {
     .concat([pivot])
     .concat(quicksort(rest.filter((x) => x >= pivot)));
 }
-console.log(quicksort(NUMBERS));
+console.log(quicksort(NUMBERS).join(", "));

@@ -58,28 +58,28 @@ expression	20	58	12	Binary	boolean
 expression	21	58	35	Call	boolean
 expression	22	66	22	Call	Instance("Account")
 expression	23	67	22	Call	Instance("Account")
-expression	24	68	22	Call	string
-expression	25	68	33	Call	string
-expression	26	69	20	Call	boolean
-expression	27	69	37	Call	boolean
-expression	28	69	55	Call	boolean
-expression	29	70	22	Call	string
-expression	30	70	33	Call	string
-expression	31	71	16	Member	i32
-expression	32	71	28	Member	i32
-expression	33	71	43	Member	i32
-expression	34	71	55	Member	i32
-expression	35	71	67	Member	i32
-expression	36	71	79	Member	boolean
+expression	24	68	24	Call	string
+expression	25	68	37	Call	string
+expression	26	69	22	Call	boolean
+expression	27	69	41	Call	boolean
+expression	28	69	61	Call	boolean
+expression	29	70	24	Call	string
+expression	30	70	37	Call	string
+expression	31	71	18	Member	i32
+expression	32	71	32	Member	i32
+expression	33	71	49	Member	i32
+expression	34	71	63	Member	i32
+expression	35	71	77	Member	i32
+expression	36	71	91	Member	boolean
 expression	37	72	22	Call	Instance("Counter")
 expression	38	74	26	Binary	boolean
 expression	39	74	31	Step	i32
 expression	40	74	51	Binary	i64
 expression	41	74	59	Call	i64
 expression	42	74	63	Binary	i64
-expression	43	75	16	Member	i64
-expression	44	76	17	Binary	boolean
-expression	45	76	26	Binary	boolean
+expression	43	75	18	Member	i64
+expression	44	76	19	Binary	boolean
+expression	45	76	30	Binary	boolean
 signatures	8
 signature	0	15	3	""	Unknown	[("this", Proved(Instance("Account"))), ("name", Proved(string)), ("balance", Proved(i32))]
 signature	1	24	3	"deposit"	Unknown	[("this", Proved(Instance("Account"))), ("amount", Proved(i32))]

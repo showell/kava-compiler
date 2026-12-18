@@ -40,11 +40,11 @@ function compacted(o) {
 const pool = [];
 for (let k = 0; k < 24; k++) pool.push(k % 5);
 const keep = [1, 0, 1, 1, 0, 1, 0, 1, 1, 1];
-console.log(compacted({ rows: 4, width: 6, pool, keep }));
-console.log(pool.join(","));
+console.log(`${compacted({ rows: 4, width: 6, pool, keep })}`);
+console.log(`${pool.join(",")}`);
 // The guard fails: `keep` holds a string, so its header doesn't say Int32,
 // and the generic copy runs.
-console.log(compacted({ rows: 2, width: 6, pool, keep: [1, 0, 1, 1, 0, "x"] }));
+console.log(`${compacted({ rows: 2, width: 6, pool, keep: [1, 0, 1, 1, 0, "x"] })}`);
 
 // `last` is set before each read in the loop, but the exit reads it, and a
 // loop of no trips leaves it as it was: it is live at the head.
@@ -60,8 +60,8 @@ function last_of(o) {
   return last;
 }
 const data = [5, 6, 7, 8];
-console.log(last_of({ n: 3, data }));
-console.log(last_of({ n: 0, data }));
+console.log(`${last_of({ n: 3, data })}`);
+console.log(`${last_of({ n: 0, data })}`);
 
 // `seen` is set before each read in the loop, and read past it on both ways
 // out, its `break` and its running out.
@@ -83,9 +83,9 @@ function found(o) {
   if (at >= 0) return at * 10;
   return seen;
 }
-console.log(found({ n: 4, data, wanted: 7 }));
-console.log(found({ n: 4, data, wanted: 9 }));
-console.log(found({ n: 0, data, wanted: 9 }));
+console.log(`${found({ n: 4, data, wanted: 7 })}`);
+console.log(`${found({ n: 4, data, wanted: 9 })}`);
+console.log(`${found({ n: 0, data, wanted: 9 })}`);
 
 // `x` is dead at the head and past the exit, but the store of a fraction
 // into the Int32 array `out` leaves the fast copy mid-iteration, and the
@@ -104,5 +104,5 @@ function scaled(o) {
   }
   return total;
 }
-console.log(scaled({ n: 5, out: [1, 2, 3, 4, 5], odd: 2 }));
-console.log(scaled({ n: 5, out: [1, 2, 3, 4, 5], odd: 9 }));
+console.log(`${scaled({ n: 5, out: [1, 2, 3, 4, 5], odd: 2 })}`);
+console.log(`${scaled({ n: 5, out: [1, 2, 3, 4, 5], odd: 9 })}`);

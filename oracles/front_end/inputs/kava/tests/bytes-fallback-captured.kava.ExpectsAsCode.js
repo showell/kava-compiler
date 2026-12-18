@@ -8,8 +8,8 @@ function flip(i     )          {
   return t[i];
 }
 function main()       {
-  console.log(flip(0), flip(1), t.length, t);
+  print_line(`${flip(0)} ${flip(1)} ${t.length} ${t.join(",")}`);
   t.push(true);
-  console.log(t[3], t.length, t.join("/"));
+  print_line(`${t[3]} ${t.length} ${t.join("/")}`);
 }
 main();

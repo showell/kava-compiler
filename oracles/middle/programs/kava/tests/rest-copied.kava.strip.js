@@ -17,4 +17,4 @@ function widths(grid) {
   return t;
 }
 
-console.log(tail([1, 2, 3]), widths([[1, 2], [3]]));
+console.log(`${tail([1, 2, 3])} ${widths([[1, 2], [3]])}`);

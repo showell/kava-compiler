@@ -10,11 +10,11 @@
 // (kava/LANGUAGE.md, "No -0"), so its product's and its remainder's -0 are 0,
 // and the port is held to its checked build (integer-edges.checked.out).
 let big = 2147483647; if (!($kava_is_i64(big))) $kava_fail("kava: type big: i64 failed (integer-edges.kava, line 12)");
-console.log($kava_i64(big + 1, "`+`", "integer-edges.kava, line 13, column 17"), $kava_i64($kava_i64(-big, "`-`", "integer-edges.kava, line 13, column 22") - 1, "`-`", "integer-edges.kava, line 13, column 27"), $kava_i64($kava_i64(-big, "`-`", "integer-edges.kava, line 13, column 32") - 2, "`-`", "integer-edges.kava, line 13, column 37"), $kava_i64(big * 2, "`*`", "integer-edges.kava, line 13, column 46"));
+console.log($kava_i64(big + 1, "`+`", "integer-edges.kava, line 13, column 19"), $kava_i64($kava_i64(-big, "`-`", "integer-edges.kava, line 13, column 26") - 1, "`-`", "integer-edges.kava, line 13, column 31"), $kava_i64($kava_i64(-big, "`-`", "integer-edges.kava, line 13, column 38") - 2, "`-`", "integer-edges.kava, line 13, column 43"), $kava_i64(big * 2, "`*`", "integer-edges.kava, line 13, column 54"));
 let edge = 9007199254740991; if (!(typeof edge === "number")) $kava_fail("kava: type edge: number failed (integer-edges.kava, line 14)");
 console.log(edge + 1, edge + 2, -edge - 1, -edge - 2);
 let zero = 0; if (!($kava_is_i64(zero))) $kava_fail("kava: type zero: i64 failed (integer-edges.kava, line 16)");
-console.log($kava_i64(zero * -1, "`*`", "integer-edges.kava, line 17, column 18"), $kava_i64(-1 * zero, "`*`", "integer-edges.kava, line 17, column 27"), $kava_i64($kava_i64(zero * -5, "`*`", "integer-edges.kava, line 17, column 40") + 0, "`+`", "integer-edges.kava, line 17, column 45"), $kava_i64(0 - zero, "`-`", "integer-edges.kava, line 17, column 52"));
+console.log($kava_i64(zero * -1, "`*`", "integer-edges.kava, line 17, column 20"), $kava_i64(-1 * zero, "`*`", "integer-edges.kava, line 17, column 31"), $kava_i64($kava_i64(zero * -5, "`*`", "integer-edges.kava, line 17, column 46") + 0, "`+`", "integer-edges.kava, line 17, column 51"), $kava_i64(0 - zero, "`-`", "integer-edges.kava, line 17, column 60"));
 console.log(-7 % 3, -6 % 3, 7 % -3, -0 % 5, 5 % -5);
 console.log(1 / (zero), -1 / (zero), (zero) / (zero), 7 / 2);
 let i = 2147483640; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (integer-edges.kava, line 20)");
@@ -51,7 +51,7 @@ let down = 0; if (!($kava_is_i32(down))) $kava_fail("kava: type down: i32 failed
 for (let s = 0; s < 5; (s = $kava_i32(s + 1, "`++`", "integer-edges.kava, line 51, column 30"), s - 1)) {
   down = $kava_i32(down - s, "`-`", "integer-edges.kava, line 52, column 15");
 }
-console.log(down, $kava_rem_i32(down , 4, "`%`", "integer-edges.kava, line 54, column 24"), $kava_i32(down * 0, "`*`", "integer-edges.kava, line 54, column 34"));
+console.log(down, $kava_rem_i32(down , 4, "`%`", "integer-edges.kava, line 54, column 28"), $kava_i32(down * 0, "`*`", "integer-edges.kava, line 54, column 40"));
 function $kava_fail(message) {
   throw new Error(message);
 }

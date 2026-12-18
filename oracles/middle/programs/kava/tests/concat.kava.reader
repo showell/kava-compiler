@@ -35,7 +35,7 @@ checked_edits	18	{start=669, end=669, text=" if (!((Array.isArray(xs) && xs.ever
 checked_edits	19	{start=678, end=685, text=""}
 checked_edits	20	{start=692, end=692, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ns: i32[] failed (concat.kava, line 22)\");"}
 body_wraps	0
-uses	36
+uses	35
 uses	0	{name="joined", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=9, line=6, column=28, role=Bound, code=Ordinary}
@@ -61,17 +61,16 @@ uses	21	{name="push", index=94, line=17, column=8, role=Field, code=Ordinary}
 uses	22	{name="copy", index=100, line=18, column=10, role=Read, code=Ordinary}
 uses	23	{name="xs", index=104, line=21, column=7, role=Bound, code=Ordinary}
 uses	24	{name="ns", index=117, line=22, column=7, role=Bound, code=Ordinary}
-uses	25	{name="console", index=127, line=23, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=129, line=23, column=9, role=Field, code=Ordinary}
-uses	27	{name="joined", index=131, line=23, column=13, role=Read, code=Ordinary}
-uses	28	{name="xs", index=133, line=23, column=20, role=Read, code=Ordinary}
-uses	29	{name="join", index=140, line=23, column=29, role=Field, code=Ordinary}
-uses	30	{name="counted", index=145, line=23, column=40, role=Read, code=Ordinary}
-uses	31	{name="grown", index=154, line=23, column=61, role=Read, code=Ordinary}
-uses	32	{name="ns", index=156, line=23, column=67, role=Read, code=Ordinary}
-uses	33	{name="join", index=159, line=23, column=71, role=Field, code=Ordinary}
-uses	34	{name="ns", index=164, line=23, column=82, role=Read, code=Ordinary}
-uses	35	{name="length", index=166, line=23, column=85, role=Field, code=Ordinary}
+uses	25	{name="print_line", index=127, line=23, column=1, role=Read, code=Ordinary}
+uses	26	{name="joined", index=130, line=23, column=15, role=Read, code=Ordinary}
+uses	27	{name="xs", index=132, line=23, column=22, role=Read, code=Ordinary}
+uses	28	{name="join", index=139, line=23, column=31, role=Field, code=Ordinary}
+uses	29	{name="counted", index=144, line=23, column=44, role=Read, code=Ordinary}
+uses	30	{name="grown", index=153, line=23, column=67, role=Read, code=Ordinary}
+uses	31	{name="ns", index=155, line=23, column=73, role=Read, code=Ordinary}
+uses	32	{name="join", index=158, line=23, column=77, role=Field, code=Ordinary}
+uses	33	{name="ns", index=163, line=23, column=90, role=Read, code=Ordinary}
+uses	34	{name="length", index=165, line=23, column=93, role=Field, code=Ordinary}
 constants	4
 constants	0	47
 constants	1	81
@@ -85,15 +84,14 @@ bodies	0	{first=20, past=33}
 bodies	1	{first=46, past=65}
 bodies	2	{first=80, past=102}
 loop_bodies	0
-sites	8
+sites	7
 sites	0	{index=23, kind=Called("concat")}
 sites	1	{index=28, kind=Called("concat")}
 sites	2	{index=55, kind=Called("concat")}
 sites	3	{index=88, kind=Spread}
 sites	4	{index=94, kind=Called("push")}
-sites	5	{index=129, kind=Called("log")}
-sites	6	{index=140, kind=Called("join")}
-sites	7	{index=159, kind=Called("join")}
+sites	5	{index=139, kind=Called("join")}
+sites	6	{index=158, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

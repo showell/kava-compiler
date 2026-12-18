@@ -34,7 +34,7 @@ function main() {
     met.push(chosen);
     met.push(joined);
   }
-  console.log(kept.length, trues, literals.join(","), met.join(","));
+  console.log(`${kept.length} ${trues} ${literals.join(",")} ${met.join(",")}`);
 }
 
 main();

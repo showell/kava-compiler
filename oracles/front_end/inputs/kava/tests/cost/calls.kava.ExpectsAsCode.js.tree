@@ -305,94 +305,98 @@ a	92	at	45	1
 a	91	2	Local	0	4
 n	1	statements	Expression
 n	116	1	Call
-n	117	1	Member
-n	118	1	Name
-a	119	1	console
-a	119	2	Global	0
-a	119	3	55	1
-a	118	2	log
-a	118	3	55	8
+n	117	1	Name
+a	118	1	print_line
+a	118	2	Global	19
+a	118	3	55	1
 n	117	2	Single
-n	120	1	Call
+n	119	1	Template
+a	120	1	
+a	120	1	 
+a	120	1	 
+a	120	1	 
+a	120	1	
+n	120	2	Call
 n	121	1	Name
 a	122	1	vowels
 a	122	2	Local	0	1
-a	122	3	55	13
+a	122	3	55	15
 n	121	2	Single
 n	123	1	Text
 a	124	1	javascript
-a	121	3	55	19
-n	117	2	Single
-n	125	1	Call
-n	126	1	Name
-a	127	1	firstThree
-a	127	2	Local	0	2
-a	127	3	55	35
-n	126	2	Single
-n	128	1	ArrayLit
-n	129	1	Single
-n	130	1	Number
-a	131	1	4010000000000000
-a	131	2	Integer
-n	129	1	Single
-n	132	1	Number
-a	133	1	4014000000000000
-a	133	2	Integer
-n	129	1	Single
-n	134	1	Number
-a	135	1	4018000000000000
-a	135	2	Integer
-n	129	1	Single
-n	136	1	Number
-a	137	1	401c000000000000
-a	137	2	Integer
-a	129	2	55	46
-a	126	3	55	45
-n	117	2	Single
-n	138	1	Call
-n	139	1	Name
-a	140	1	sum
-a	140	2	Local	0	3
-a	140	3	55	61
-n	139	2	Single
-n	141	1	ArrayLit
-n	142	1	Single
+a	121	3	55	21
+n	120	2	Call
+n	125	1	Name
+a	126	1	firstThree
+a	126	2	Local	0	2
+a	126	3	55	39
+n	125	2	Single
+n	127	1	ArrayLit
+n	128	1	Single
+n	129	1	Number
+a	130	1	4010000000000000
+a	130	2	Integer
+n	128	1	Single
+n	131	1	Number
+a	132	1	4014000000000000
+a	132	2	Integer
+n	128	1	Single
+n	133	1	Number
+a	134	1	4018000000000000
+a	134	2	Integer
+n	128	1	Single
+n	135	1	Number
+a	136	1	401c000000000000
+a	136	2	Integer
+a	128	2	55	50
+a	125	3	55	49
+n	120	2	Call
+n	137	1	Name
+a	138	1	sum
+a	138	2	Local	0	3
+a	138	3	55	67
+n	137	2	Single
+n	139	1	ArrayLit
+n	140	1	Single
+n	141	1	Number
+a	142	1	3ff0000000000000
+a	142	2	Integer
+n	140	1	Single
 n	143	1	Number
-a	144	1	3ff0000000000000
+a	144	1	4000000000000000
 a	144	2	Integer
-n	142	1	Single
-n	145	1	Number
-a	146	1	4000000000000000
-a	146	2	Integer
-a	142	2	55	65
-a	139	3	55	64
-n	117	2	Single
-n	147	1	Call
-n	148	1	Name
-a	149	1	weighted
-a	149	2	Local	0	4
-a	149	3	55	74
-n	148	2	Single
-n	150	1	ArrayLit
-n	151	1	Single
-n	152	1	Number
-a	153	1	3ff0000000000000
-a	153	2	Integer
-n	151	1	Single
-n	154	1	Number
-a	155	1	4000000000000000
-a	155	2	Integer
-n	151	1	Single
-n	156	1	Number
-a	157	1	4008000000000000
-a	157	2	Integer
-a	151	2	55	83
-a	148	3	55	82
-a	117	3	55	12
+a	140	2	55	71
+a	137	3	55	70
+n	120	2	Call
+n	145	1	Name
+a	146	1	weighted
+a	146	2	Local	0	4
+a	146	3	55	82
+n	145	2	Single
+n	147	1	ArrayLit
+n	148	1	Single
+n	149	1	Number
+a	150	1	3ff0000000000000
+a	150	2	Integer
+n	148	1	Single
+n	151	1	Number
+a	152	1	4000000000000000
+a	152	2	Integer
+n	148	1	Single
+n	153	1	Number
+a	154	1	4008000000000000
+a	154	2	Integer
+a	148	2	55	91
+a	145	3	55	90
+a	120	3	55	13
+a	120	3	55	37
+a	120	3	55	65
+a	120	3	55	80
+a	117	3	55	11
 n	1	scoping	Scoped
-a	158	1	isVowel
-a	158	1	vowels
-a	158	1	firstThree
-a	158	1	sum
-a	158	1	weighted
+a	155	1	isVowel
+a	155	1	vowels
+a	155	1	firstThree
+a	155	1	sum
+a	155	1	weighted
 a	1	capture	Captures

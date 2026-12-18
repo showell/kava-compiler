@@ -4,4 +4,4 @@
                     
 const b    = { x: 1 };
 const a    = { ...b, y: 2 };
-console.log(a);
+print_line(`${a}`);

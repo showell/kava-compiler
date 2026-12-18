@@ -3,27 +3,25 @@ file	"handover-const-hidden.kava"
 strip_edits	3
 strip_edits	0	{start=270, end=274, text=""}
 strip_edits	1	{start=328, end=332, text=""}
-strip_edits	2	{start=391, end=395, text=""}
+strip_edits	2	{start=397, end=401, text=""}
 checked_edits	3
 checked_edits	0	{start=270, end=274, text=""}
 checked_edits	1	{start=328, end=332, text=""}
-checked_edits	2	{start=391, end=396, text="((v) => (x = $kava_poison(\"kava: x is spent: it was handed over (handover-const-hidden.kava, line 12)\"), v))($kava_live(x))"}
+checked_edits	2	{start=397, end=402, text="((v) => (x = $kava_poison(\"kava: x is spent: it was handed over (handover-const-hidden.kava, line 12)\"), v))($kava_live(x))"}
 body_wraps	0
-uses	14
+uses	12
 uses	0	{name="keep", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=3, column=19, role=Bound, code=Ordinary}
 uses	2	{name="text", index=8, line=4, column=10, role=Read, code=Ordinary}
 uses	3	{name="length", index=10, line=4, column=15, role=Field, code=Ordinary}
 uses	4	{name="x", index=14, line=7, column=7, role=Bound, code=Ordinary}
 uses	5	{name="x", index=23, line=9, column=11, role=Bound, code=Ordinary}
-uses	6	{name="console", index=29, line=10, column=3, role=Read, code=Ordinary}
-uses	7	{name="log", index=31, line=10, column=11, role=Field, code=Ordinary}
-uses	8	{name="x", index=33, line=10, column=15, role=Read, code=Ordinary}
-uses	9	{name="length", index=35, line=10, column=17, role=Field, code=Ordinary}
-uses	10	{name="console", index=39, line=12, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=41, line=12, column=9, role=Field, code=Ordinary}
-uses	12	{name="keep", index=43, line=12, column=13, role=Read, code=Ordinary}
-uses	13	{name="x", index=46, line=12, column=22, role=Handed, code=Ordinary}
+uses	6	{name="print_line", index=29, line=10, column=3, role=Read, code=Ordinary}
+uses	7	{name="x", index=32, line=10, column=17, role=Read, code=Ordinary}
+uses	8	{name="length", index=34, line=10, column=19, role=Field, code=Ordinary}
+uses	9	{name="print_line", index=39, line=12, column=1, role=Read, code=Ordinary}
+uses	10	{name="keep", index=42, line=12, column=15, role=Read, code=Ordinary}
+uses	11	{name="x", index=45, line=12, column=24, role=Handed, code=Ordinary}
 constants	1
 constants	0	14
 ghost_names	0
@@ -32,9 +30,7 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=12}
 loop_bodies	0
-sites	2
-sites	0	{index=31, kind=Called("log")}
-sites	1	{index=41, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -48,7 +44,7 @@ owned_declared	0	{index=23, fixed=false}
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="text", hold=Owned}]}
 argument_holds	1
-argument_holds	0	{index=46, hold=Owned}
+argument_holds	0	{index=45, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -94,7 +94,7 @@ checked_edits	56	{start=1158, end=1158, text=" if (!($kava_is_i64(result))) $kav
 checked_edits	57	{start=1169, end=1180, text=""}
 checked_edits	58	{start=1203, end=1203, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (corner-kept.kava, line 36)\");"}
 body_wraps	0
-uses	114
+uses	103
 uses	0	{name="wide", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=15, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=8, column=30, role=Bound, code=Ordinary}
@@ -167,48 +167,37 @@ uses	68	{name="s", index=258, line=33, column=11, role=Read, code=Ordinary}
 uses	69	{name="length", index=260, line=33, column=13, role=Field, code=Ordinary}
 uses	70	{name="t", index=263, line=33, column=28, role=Read, code=Ordinary}
 uses	71	{name="xs", index=271, line=36, column=7, role=Bound, code=Ordinary}
-uses	72	{name="console", index=285, line=37, column=1, role=Read, code=Ordinary}
-uses	73	{name="log", index=287, line=37, column=9, role=Field, code=Ordinary}
-uses	74	{name="wide", index=289, line=37, column=13, role=Read, code=Ordinary}
-uses	75	{name="xs", index=291, line=37, column=18, role=Read, code=Ordinary}
-uses	76	{name="console", index=301, line=38, column=1, role=Read, code=Ordinary}
-uses	77	{name="log", index=303, line=38, column=9, role=Field, code=Ordinary}
-uses	78	{name="wide", index=305, line=38, column=13, role=Read, code=Ordinary}
-uses	79	{name="xs", index=307, line=38, column=18, role=Read, code=Ordinary}
-uses	80	{name="console", index=317, line=39, column=1, role=Read, code=Ordinary}
-uses	81	{name="log", index=319, line=39, column=9, role=Field, code=Ordinary}
-uses	82	{name="written", index=321, line=39, column=13, role=Read, code=Ordinary}
-uses	83	{name="xs", index=323, line=39, column=21, role=Read, code=Ordinary}
-uses	84	{name="console", index=333, line=40, column=1, role=Read, code=Ordinary}
-uses	85	{name="log", index=335, line=40, column=9, role=Field, code=Ordinary}
-uses	86	{name="written", index=337, line=40, column=13, role=Read, code=Ordinary}
-uses	87	{name="xs", index=339, line=40, column=21, role=Read, code=Ordinary}
-uses	88	{name="console", index=350, line=41, column=1, role=Read, code=Ordinary}
-uses	89	{name="log", index=352, line=41, column=9, role=Field, code=Ordinary}
-uses	90	{name="back", index=354, line=41, column=13, role=Read, code=Ordinary}
-uses	91	{name="xs", index=356, line=41, column=18, role=Read, code=Ordinary}
-uses	92	{name="console", index=366, line=42, column=1, role=Read, code=Ordinary}
-uses	93	{name="log", index=368, line=42, column=9, role=Field, code=Ordinary}
-uses	94	{name="back", index=370, line=42, column=13, role=Read, code=Ordinary}
-uses	95	{name="xs", index=372, line=42, column=18, role=Read, code=Ordinary}
-uses	96	{name="console", index=383, line=43, column=1, role=Read, code=Ordinary}
-uses	97	{name="log", index=385, line=43, column=9, role=Field, code=Ordinary}
-uses	98	{name="most", index=387, line=43, column=13, role=Read, code=Ordinary}
-uses	99	{name="xs", index=389, line=43, column=18, role=Read, code=Ordinary}
-uses	100	{name="console", index=399, line=44, column=1, role=Read, code=Ordinary}
-uses	101	{name="log", index=401, line=44, column=9, role=Field, code=Ordinary}
-uses	102	{name="most", index=403, line=44, column=13, role=Read, code=Ordinary}
-uses	103	{name="xs", index=405, line=44, column=18, role=Read, code=Ordinary}
-uses	104	{name="console", index=415, line=45, column=1, role=Read, code=Ordinary}
-uses	105	{name="log", index=417, line=45, column=9, role=Field, code=Ordinary}
-uses	106	{name="text", index=419, line=45, column=13, role=Read, code=Ordinary}
-uses	107	{name="console", index=431, line=46, column=1, role=Read, code=Ordinary}
-uses	108	{name="log", index=433, line=46, column=9, role=Field, code=Ordinary}
-uses	109	{name="text", index=435, line=46, column=13, role=Read, code=Ordinary}
-uses	110	{name="console", index=447, line=47, column=1, role=Read, code=Ordinary}
-uses	111	{name="log", index=449, line=47, column=9, role=Field, code=Ordinary}
-uses	112	{name="most", index=451, line=47, column=13, role=Read, code=Ordinary}
-uses	113	{name="xs", index=453, line=47, column=18, role=Read, code=Ordinary}
+uses	72	{name="print_line", index=285, line=37, column=1, role=Read, code=Ordinary}
+uses	73	{name="wide", index=288, line=37, column=15, role=Read, code=Ordinary}
+uses	74	{name="xs", index=290, line=37, column=20, role=Read, code=Ordinary}
+uses	75	{name="print_line", index=301, line=38, column=1, role=Read, code=Ordinary}
+uses	76	{name="wide", index=304, line=38, column=15, role=Read, code=Ordinary}
+uses	77	{name="xs", index=306, line=38, column=20, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=317, line=39, column=1, role=Read, code=Ordinary}
+uses	79	{name="written", index=320, line=39, column=15, role=Read, code=Ordinary}
+uses	80	{name="xs", index=322, line=39, column=23, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=333, line=40, column=1, role=Read, code=Ordinary}
+uses	82	{name="written", index=336, line=40, column=15, role=Read, code=Ordinary}
+uses	83	{name="xs", index=338, line=40, column=23, role=Read, code=Ordinary}
+uses	84	{name="print_line", index=350, line=41, column=1, role=Read, code=Ordinary}
+uses	85	{name="back", index=353, line=41, column=15, role=Read, code=Ordinary}
+uses	86	{name="xs", index=355, line=41, column=20, role=Read, code=Ordinary}
+uses	87	{name="print_line", index=366, line=42, column=1, role=Read, code=Ordinary}
+uses	88	{name="back", index=369, line=42, column=15, role=Read, code=Ordinary}
+uses	89	{name="xs", index=371, line=42, column=20, role=Read, code=Ordinary}
+uses	90	{name="print_line", index=383, line=43, column=1, role=Read, code=Ordinary}
+uses	91	{name="most", index=386, line=43, column=15, role=Read, code=Ordinary}
+uses	92	{name="xs", index=388, line=43, column=20, role=Read, code=Ordinary}
+uses	93	{name="print_line", index=399, line=44, column=1, role=Read, code=Ordinary}
+uses	94	{name="most", index=402, line=44, column=15, role=Read, code=Ordinary}
+uses	95	{name="xs", index=404, line=44, column=20, role=Read, code=Ordinary}
+uses	96	{name="print_line", index=415, line=45, column=1, role=Read, code=Ordinary}
+uses	97	{name="text", index=418, line=45, column=15, role=Read, code=Ordinary}
+uses	98	{name="print_line", index=431, line=46, column=1, role=Read, code=Ordinary}
+uses	99	{name="text", index=434, line=46, column=15, role=Read, code=Ordinary}
+uses	100	{name="print_line", index=447, line=47, column=1, role=Read, code=Ordinary}
+uses	101	{name="most", index=450, line=47, column=15, role=Read, code=Ordinary}
+uses	102	{name="xs", index=452, line=47, column=20, role=Read, code=Ordinary}
 constants	5
 constants	0	25
 constants	1	83
@@ -225,18 +214,7 @@ bodies	2	{first=139, past=169}
 bodies	3	{first=194, past=220}
 bodies	4	{first=243, past=269}
 loop_bodies	0
-sites	11
-sites	0	{index=287, kind=Called("log")}
-sites	1	{index=303, kind=Called("log")}
-sites	2	{index=319, kind=Called("log")}
-sites	3	{index=335, kind=Called("log")}
-sites	4	{index=352, kind=Called("log")}
-sites	5	{index=368, kind=Called("log")}
-sites	6	{index=385, kind=Called("log")}
-sites	7	{index=401, kind=Called("log")}
-sites	8	{index=417, kind=Called("log")}
-sites	9	{index=433, kind=Called("log")}
-sites	10	{index=449, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

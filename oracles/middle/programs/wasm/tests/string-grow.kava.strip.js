@@ -5,4 +5,4 @@ let big = "";
 for (let i = 0; i < 2000; i++) {
   big += "abcdefgh";
 }
-console.log(big.length, big === big + "" ? "same" : "differs");
+console.log(`${big.length} ${big === big + "" ? "same" : "differs"}`);

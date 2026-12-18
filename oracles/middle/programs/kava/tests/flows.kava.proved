@@ -18,12 +18,12 @@ expression	4	55	11	Call	i64
 expression	5	56	12	Member	i64
 expression	6	61	19	ArrayLit	Items(i64)
 expression	7	67	11	Member	i64
-expression	8	70	18	Call	i64
-expression	9	70	19	ArrayLit	Items(i64)
-expression	10	71	30	Call	i64
-expression	11	71	31	ArrayLit	Items(i64)
-expression	12	71	46	Call	i64
-signatures	12
+expression	8	70	20	Call	i64
+expression	9	70	21	ArrayLit	Items(i64)
+expression	10	71	32	Call	i64
+expression	11	71	33	ArrayLit	Items(i64)
+expression	12	71	48	Call	i64
+signatures	13
 signature	0	8	1	"first"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	11	1	"scaled"	Unknown	[("k", Unknown)]
 signature	2	16	1	"unpacked"	Unknown	[]
@@ -36,3 +36,4 @@ signature	8	40	20	""	Unknown	[("acc", Unknown), ("v", Unknown)]
 signature	9	44	1	"thrown"	Unknown	[]
 signature	10	54	1	"chained"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	11	62	1	"joined"	Proved(i64)	[]
+signature	12	72	1	"print_untyped"	Unknown	[("values", Unknown)]

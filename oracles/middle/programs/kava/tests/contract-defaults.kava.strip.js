@@ -7,22 +7,25 @@ function q(x) {
 function h(a) {
   return a;
 }
-console.log(h(q(7)));
+print_untyped(h(q(7)));
 const [b = 7] = [];
-console.log(b);
+print_untyped(b);
 const { c = 7 } = {};
-console.log(c);
+print_untyped(c);
 let d = 0;
 [d = 7] = [];
-console.log(d);
+print_untyped(d);
 const k = (e) => e;
-console.log(k(q(7)));
+print_untyped(k(q(7)));
 const [[g = 7]] = [[]];
-console.log(g);
+print_untyped(g);
 for (const [f = 7] of [[]]) {
-  console.log(f);
+  print_untyped(f);
 }
 function m(n, g) {
   return g + q(n);
 }
-console.log(m(6, q(6)));
+console.log(`${m(6, q(6))}`);
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

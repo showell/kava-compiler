@@ -3,31 +3,29 @@ file	"math-members.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	24
+uses	22
 uses	0	{name="x", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=5, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=7, line=5, column=9, role=Field, code=Ordinary}
-uses	3	{name="Math", index=9, line=5, column=13, role=Read, code=Ordinary}
-uses	4	{name="sqrt", index=11, line=5, column=18, role=Field, code=Ordinary}
-uses	5	{name="x", index=13, line=5, column=23, role=Read, code=Ordinary}
-uses	6	{name="Math", index=16, line=5, column=27, role=Read, code=Ordinary}
-uses	7	{name="floor", index=18, line=5, column=32, role=Field, code=Ordinary}
-uses	8	{name="Math", index=20, line=5, column=38, role=Read, code=Ordinary}
-uses	9	{name="PI", index=22, line=5, column=43, role=Field, code=Ordinary}
-uses	10	{name="Math", index=25, line=5, column=48, role=Read, code=Ordinary}
-uses	11	{name="max", index=27, line=5, column=53, role=Field, code=Ordinary}
-uses	12	{name="x", index=31, line=5, column=60, role=Read, code=Ordinary}
-uses	13	{name="ownMath", index=36, line=6, column=10, role=Bound, code=Ordinary}
-uses	14	{name="Math", index=41, line=7, column=9, role=Bound, code=Ordinary}
-uses	15	{name="a", index=47, line=7, column=24, role=Bound, code=Ordinary}
-uses	16	{name="b", index=49, line=7, column=27, role=Bound, code=Ordinary}
-uses	17	{name="a", index=52, line=7, column=33, role=Read, code=Ordinary}
-uses	18	{name="b", index=54, line=7, column=37, role=Read, code=Ordinary}
-uses	19	{name="Math", index=58, line=8, column=10, role=Read, code=Ordinary}
-uses	20	{name="pow", index=60, line=8, column=15, role=Field, code=Ordinary}
-uses	21	{name="console", index=68, line=10, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=70, line=10, column=9, role=Field, code=Ordinary}
-uses	23	{name="ownMath", index=72, line=10, column=13, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=5, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="Math", index=8, line=5, column=15, role=Read, code=Ordinary}
+uses	3	{name="sqrt", index=10, line=5, column=20, role=Field, code=Ordinary}
+uses	4	{name="x", index=12, line=5, column=25, role=Read, code=Ordinary}
+uses	5	{name="Math", index=15, line=5, column=31, role=Read, code=Ordinary}
+uses	6	{name="floor", index=17, line=5, column=36, role=Field, code=Ordinary}
+uses	7	{name="Math", index=19, line=5, column=42, role=Read, code=Ordinary}
+uses	8	{name="PI", index=21, line=5, column=47, role=Field, code=Ordinary}
+uses	9	{name="Math", index=24, line=5, column=54, role=Read, code=Ordinary}
+uses	10	{name="max", index=26, line=5, column=59, role=Field, code=Ordinary}
+uses	11	{name="x", index=30, line=5, column=66, role=Read, code=Ordinary}
+uses	12	{name="ownMath", index=36, line=6, column=10, role=Bound, code=Ordinary}
+uses	13	{name="Math", index=41, line=7, column=9, role=Bound, code=Ordinary}
+uses	14	{name="a", index=47, line=7, column=24, role=Bound, code=Ordinary}
+uses	15	{name="b", index=49, line=7, column=27, role=Bound, code=Ordinary}
+uses	16	{name="a", index=52, line=7, column=33, role=Read, code=Ordinary}
+uses	17	{name="b", index=54, line=7, column=37, role=Read, code=Ordinary}
+uses	18	{name="Math", index=58, line=8, column=10, role=Read, code=Ordinary}
+uses	19	{name="pow", index=60, line=8, column=15, role=Field, code=Ordinary}
+uses	20	{name="print_line", index=68, line=10, column=1, role=Read, code=Ordinary}
+uses	21	{name="ownMath", index=71, line=10, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	41
@@ -38,13 +36,11 @@ bodies	2
 bodies	0	{first=52, past=55}
 bodies	1	{first=40, past=67}
 loop_bodies	0
-sites	6
-sites	0	{index=7, kind=Called("log")}
-sites	1	{index=11, kind=Called("sqrt")}
-sites	2	{index=18, kind=Called("floor")}
-sites	3	{index=27, kind=Called("max")}
-sites	4	{index=60, kind=Called("pow")}
-sites	5	{index=70, kind=Called("log")}
+sites	4
+sites	0	{index=10, kind=Called("sqrt")}
+sites	1	{index=17, kind=Called("floor")}
+sites	2	{index=26, kind=Called("max")}
+sites	3	{index=60, kind=Called("pow")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -29,7 +29,7 @@ function main() {
     total = total + c * 2 - 1;
     if (c === 40) total = total + 1000;
   }
-  console.log(counts, odd, total, names[bucket(5)], names[bucket(5000)]);
+  console.log(`${counts} ${odd} ${total} ${names[bucket(5)]} ${names[bucket(5000)]}`);
 }
 
 main();

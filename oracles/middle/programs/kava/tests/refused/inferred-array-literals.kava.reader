@@ -7,14 +7,13 @@ checked_edits	0	{start=518, end=523, text=""}
 checked_edits	1	{start=551, end=557, text="{ const result ="}
 checked_edits	2	{start=567, end=567, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inferred-array-literals.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="sized", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=8, line=6, column=9, role=Bound, code=Ordinary}
 uses	2	{name="v", index=19, line=7, column=10, role=Read, code=Ordinary}
 uses	3	{name="length", index=21, line=7, column=12, role=Field, code=Ordinary}
-uses	4	{name="console", index=24, line=9, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=26, line=9, column=9, role=Field, code=Ordinary}
-uses	6	{name="sized", index=28, line=9, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=24, line=9, column=1, role=Read, code=Ordinary}
+uses	5	{name="sized", index=27, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0
@@ -23,8 +22,7 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=23}
 loop_bodies	0
-sites	1
-sites	0	{index=26, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

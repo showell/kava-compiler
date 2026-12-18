@@ -33,7 +33,7 @@ checked_edits	19	{start=481, end=487, text="{ const result ="}
 checked_edits	20	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisted-after-return.kava, line 13)\"); return result; }"}
 checked_edits	21	{start=597, end=597, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisted-after-return.kava, line 13)\"); } "}
 body_wraps	0
-uses	22
+uses	21
 uses	0	{name="measured", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=6, column=19, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=13, line=7, column=10, role=Read, code=Ordinary}
@@ -51,11 +51,10 @@ uses	13	{name="twice", index=62, line=16, column=12, role=Bound, code=Ordinary}
 uses	14	{name="y", index=64, line=16, column=18, role=Bound, code=Ordinary}
 uses	15	{name="y", index=72, line=17, column=12, role=Read, code=Ordinary}
 uses	16	{name="unused", index=78, line=19, column=12, role=Bound, code=Ordinary}
-uses	17	{name="console", index=89, line=24, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=91, line=24, column=9, role=Field, code=Ordinary}
-uses	19	{name="measured", index=93, line=24, column=13, role=Read, code=Ordinary}
-uses	20	{name="chosen", index=104, line=24, column=34, role=Read, code=Ordinary}
-uses	21	{name="chosen", index=109, line=24, column=45, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=89, line=24, column=1, role=Read, code=Ordinary}
+uses	18	{name="measured", index=92, line=24, column=15, role=Read, code=Ordinary}
+uses	19	{name="chosen", index=103, line=24, column=38, role=Read, code=Ordinary}
+uses	20	{name="chosen", index=108, line=24, column=51, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -67,8 +66,7 @@ bodies	2	{first=71, past=76}
 bodies	3	{first=84, past=87}
 bodies	4	{first=46, past=88}
 loop_bodies	0
-sites	1
-sites	0	{index=91, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

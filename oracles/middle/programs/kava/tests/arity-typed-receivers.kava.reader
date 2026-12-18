@@ -2,37 +2,33 @@ kava-reader 1
 file	"arity-typed-receivers.kava"
 strip_edits	2
 strip_edits	0	{start=222, end=227, text=""}
-strip_edits	1	{start=271, end=279, text=""}
+strip_edits	1	{start=270, end=278, text=""}
 checked_edits	4
 checked_edits	0	{start=222, end=227, text=""}
 checked_edits	1	{start=234, end=234, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (arity-typed-receivers.kava, line 4)\");"}
-checked_edits	2	{start=271, end=279, text=""}
-checked_edits	3	{start=287, end=287, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-typed-receivers.kava, line 6)\");"}
+checked_edits	2	{start=270, end=278, text=""}
+checked_edits	3	{start=286, end=286, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-typed-receivers.kava, line 6)\");"}
 body_wraps	0
-uses	10
+uses	8
 uses	0	{name="n", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=7, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=9, line=5, column=9, role=Field, code=Ordinary}
-uses	3	{name="n", index=11, line=5, column=13, role=Read, code=Ordinary}
-uses	4	{name="toString", index=13, line=5, column=15, role=Field, code=Ordinary}
-uses	5	{name="s", index=20, line=6, column=7, role=Bound, code=Ordinary}
-uses	6	{name="console", index=26, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=28, line=7, column=9, role=Field, code=Ordinary}
-uses	8	{name="s", index=30, line=7, column=13, role=Read, code=Ordinary}
-uses	9	{name="toString", index=32, line=7, column=15, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=7, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=9, line=5, column=12, role=Read, code=Ordinary}
+uses	3	{name="toString", index=11, line=5, column=14, role=Field, code=Ordinary}
+uses	4	{name="s", index=18, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="print_line", index=24, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="s", index=26, line=7, column=12, role=Read, code=Ordinary}
+uses	7	{name="toString", index=28, line=7, column=14, role=Field, code=Ordinary}
 constants	2
 constants	0	1
-constants	1	20
+constants	1	18
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	4
-sites	0	{index=9, kind=Called("log")}
-sites	1	{index=13, kind=Called("toString")}
-sites	2	{index=28, kind=Called("log")}
-sites	3	{index=32, kind=Called("toString")}
+sites	2
+sites	0	{index=11, kind=Called("toString")}
+sites	1	{index=28, kind=Called("toString")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -47,7 +43,7 @@ contracts	Proved
 contracted_functions	0
 typed_names	2
 typed_names	0	{index=1, shape=i64, text="i64"}
-typed_names	1	{index=20, shape=string, text="string"}
+typed_names	1	{index=18, shape=string, text="string"}
 signatures	0
 typed_parameters	0
 typed_fields	0

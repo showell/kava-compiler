@@ -5,13 +5,13 @@
 const c = { n: 2147483645 };
 c.n++;
 ++c.n;
-console.log(c.n);
+console.log(`${c.n}`);
 let count = -2147483647;
 const down = () => {
   count--;
 };
 down();
-console.log(count);
+console.log(`${count}`);
 c.n--;
-console.log(c.n);
+console.log(`${c.n}`);
 down();

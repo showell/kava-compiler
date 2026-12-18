@@ -29,7 +29,7 @@ const parts = []; if (!((Array.isArray(parts) && parts.every(($kava_item_1) => t
 for (const x of near) parts.push(rests(x) + "/" + quotients(x));
 console.log(parts.join(" "));
 const edge = 9007199254740991; if (!($kava_is_i64(edge))) $kava_fail("kava: type edge: i64 failed (constant-divisors.kava, line 31)");
-console.log(rests(edge), rests($kava_i64(-edge, "`-`", "constant-divisors.kava, line 32, column 32")), quotients(edge), quotients($kava_i64(-edge, "`-`", "constant-divisors.kava, line 32, column 67")));
+console.log(rests(edge), rests($kava_i64(-edge, "`-`", "constant-divisors.kava, line 32, column 36")), quotients(edge), quotients($kava_i64(-edge, "`-`", "constant-divisors.kava, line 32, column 75")));
 const places = [4, 1]; if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type places: i64[] failed (constant-divisors.kava, line 33)");
 let total = 0; if (!($kava_is_i64(total))) $kava_fail("kava: type total: i64 failed (constant-divisors.kava, line 34)");
 for (let bits = -64; bits < 64; (bits = $kava_i64(bits + 1, "`++`", "constant-divisors.kava, line 35, column 42"), bits - 1)) total = $kava_i64($kava_rem_i64(($kava_i64(total * 3, "`*`", "constant-divisors.kava, line 35, column 61")) , 1000003, "`%`", "constant-divisors.kava, line 35, column 66") + machine(bits, places), "`+`", "constant-divisors.kava, line 35, column 76");

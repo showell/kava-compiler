@@ -4,4 +4,4 @@ function kept(    t) {
 }
     let s = "a";
        kept(    s) === 1;
-console.log(s);
+print_line(`${s}`);

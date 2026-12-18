@@ -6,4 +6,4 @@
 
 const ledgers = [1, 2].map(() => ({ sum: 7 }));
 const first           = { sum: ledgers[0].sum };
-console.log(first.sum);
+print_line(`${first.sum}`);

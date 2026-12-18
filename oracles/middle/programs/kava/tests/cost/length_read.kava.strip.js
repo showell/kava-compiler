@@ -21,4 +21,4 @@ function main(xs, k) {
 
 
 
-console.log(main([1, 2, 3], 2));
+console.log(`${main([1, 2, 3], 2)}`);

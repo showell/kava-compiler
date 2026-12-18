@@ -23,6 +23,6 @@ function count_squares(cells           , width     )      {
   return count;
 }
 
-console.log(count_squares([true, true, true, true, true, true, true, true, true], 3));
-console.log(count_squares([true, false, true, true, true, true, true, true, true], 3));
-console.log(count_squares([true, true, true, true, true, true], 3));
+print_line(`${count_squares([true, true, true, true, true, true, true, true, true], 3)}`);
+print_line(`${count_squares([true, false, true, true, true, true, true, true, true], 3)}`);
+print_line(`${count_squares([true, true, true, true, true, true], 3)}`);

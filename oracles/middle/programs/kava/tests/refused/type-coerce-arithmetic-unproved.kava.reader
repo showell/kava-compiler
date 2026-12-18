@@ -9,7 +9,7 @@ checked_edits	1	{start=207, end=212, text=""}
 checked_edits	2	{start=272, end=278, text="{ const result ="}
 checked_edits	3	{start=281, end=281, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-coerce-arithmetic-unproved.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	17
+uses	16
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="a", index=7, line=3, column=10, role=Read, code=Ordinary}
@@ -24,9 +24,8 @@ uses	10	{name="n", index=33, line=7, column=15, role=Read, code=Ordinary}
 uses	11	{name="w", index=37, line=8, column=9, role=Bound, code=Ordinary}
 uses	12	{name="u", index=39, line=8, column=13, role=Read, code=Ordinary}
 uses	13	{name="v", index=41, line=8, column=17, role=Read, code=Ordinary}
-uses	14	{name="console", index=47, line=11, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=49, line=11, column=9, role=Field, code=Ordinary}
-uses	16	{name="f", index=51, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=47, line=11, column=1, role=Read, code=Ordinary}
+uses	15	{name="f", index=50, line=11, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	21
 constants	1	29
@@ -38,8 +37,7 @@ bodies	2
 bodies	0	{first=6, past=9}
 bodies	1	{first=20, past=46}
 loop_bodies	0
-sites	1
-sites	0	{index=49, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

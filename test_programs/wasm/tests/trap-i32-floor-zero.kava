@@ -1,4 +1,4 @@
 // An i32's divFloor by 0 traps with its zero message, after its answers by 3 and -1.
 function f(a: i32, b: i32): i32 { return divFloor(a, b); }
-console.log(f(-7, 3), f(-2147483647, -1));
-console.log(f(-7, 0));
+print_line(`${f(-7, 3)} ${f(-2147483647, -1)}`);
+print_line(`${f(-7, 0)}`);

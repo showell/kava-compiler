@@ -75,8 +75,8 @@ expression	35	40	33	Binary	i64
 expression	36	42	26	Binary	boolean
 expression	37	42	33	Step	i64
 expression	38	42	50	Binary	number
-expression	39	46	20	Call	string
-expression	40	47	20	Call	number
+expression	39	46	19	Call	string
+expression	40	47	22	Call	number
 signatures	3
 signature	0	6	1	"walks"	Proved(string)	[("n", Proved(i64))]
 signature	1	37	1	"after"	Proved(number)	[]

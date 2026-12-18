@@ -5,4 +5,4 @@ let c = "c";
 const z = c;
 const x = a;
 const y = b;
-console.log(x, y, z);
+console.log(`${x} ${y} ${z}`);

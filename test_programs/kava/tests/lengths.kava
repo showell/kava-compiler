@@ -14,4 +14,4 @@ function passed(xs: i64[]): i64 {
 
 const ys: i64[] = [1, 2, 3];
 const s: string = "ab";
-console.log(from(5, ys.length), from(5, s.length), passed([1]));
+print_line(`${from(5, ys.length)} ${from(5, s.length)} ${passed([1])}`);

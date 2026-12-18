@@ -8,7 +8,7 @@ function grow(total, by) {
 }
 
 const top = 9007199254740991; if (!($kava_is_i64(top))) $kava_fail("kava: type top: i64 failed (trap-append-long.kava, line 10)");
-console.log(grow($kava_i64(top - 1, "`-`", "trap-append-long.kava, line 11, column 22"), 1), grow($kava_i64(-top, "`-`", "trap-append-long.kava, line 11, column 36"), 0));
+console.log(grow($kava_i64(top - 1, "`-`", "trap-append-long.kava, line 11, column 24"), 1), grow($kava_i64(-top, "`-`", "trap-append-long.kava, line 11, column 40"), 0));
 console.log(grow(top, 1));
 function $kava_fail(message) {
   throw new Error(message);

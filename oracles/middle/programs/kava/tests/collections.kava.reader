@@ -18,7 +18,7 @@ strip_edits	13	{start=844, end=879, text=""}
 strip_edits	14	{start=880, end=890, text=""}
 strip_edits	15	{start=904, end=914, text=""}
 strip_edits	16	{start=1012, end=1022, text=""}
-strip_edits	17	{start=1179, end=1212, text=""}
+strip_edits	17	{start=1200, end=1233, text=""}
 checked_edits	31
 checked_edits	0	{start=311, end=321, text=""}
 checked_edits	1	{start=322, end=330, text=""}
@@ -49,8 +49,8 @@ checked_edits	25	{start=989, end=995, text="{ const result ="}
 checked_edits	26	{start=1000, end=1000, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (collections.kava, line 25)\"); return result; }"}
 checked_edits	27	{start=1012, end=1022, text=""}
 checked_edits	28	{start=1037, end=1037, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (collections.kava, line 31)\");"}
-checked_edits	29	{start=1179, end=1212, text=""}
-checked_edits	30	{start=1246, end=1246, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (collections.kava, line 36)\");"}
+checked_edits	29	{start=1200, end=1233, text=""}
+checked_edits	30	{start=1267, end=1267, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (collections.kava, line 36)\");"}
 body_wraps	0
 uses	84
 uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -102,48 +102,48 @@ uses	45	{name="xs", index=220, line=31, column=7, role=Bound, code=Ordinary}
 uses	46	{name="xs", index=234, line=32, column=1, role=Read, code=Ordinary}
 uses	47	{name="push", index=236, line=32, column=4, role=Field, code=Ordinary}
 uses	48	{name="xs", index=241, line=33, column=1, role=Read, code=Ordinary}
-uses	49	{name="console", index=248, line=34, column=1, role=Read, code=Ordinary}
-uses	50	{name="log", index=250, line=34, column=9, role=Field, code=Ordinary}
-uses	51	{name="total", index=252, line=34, column=13, role=Read, code=Ordinary}
-uses	52	{name="xs", index=254, line=34, column=19, role=Read, code=Ordinary}
-uses	53	{name="xs", index=257, line=34, column=24, role=Read, code=Ordinary}
-uses	54	{name="length", index=259, line=34, column=27, role=Field, code=Ordinary}
-uses	55	{name="xs", index=261, line=34, column=35, role=Read, code=Ordinary}
-uses	56	{name="includes", index=263, line=34, column=38, role=Field, code=Ordinary}
-uses	57	{name="xs", index=268, line=34, column=51, role=Read, code=Ordinary}
-uses	58	{name="indexOf", index=270, line=34, column=54, role=Field, code=Ordinary}
-uses	59	{name="xs", index=275, line=34, column=66, role=Read, code=Ordinary}
-uses	60	{name="join", index=277, line=34, column=69, role=Field, code=Ordinary}
-uses	61	{name="console", index=283, line=35, column=1, role=Read, code=Ordinary}
-uses	62	{name="log", index=285, line=35, column=9, role=Field, code=Ordinary}
-uses	63	{name="evens", index=287, line=35, column=13, role=Read, code=Ordinary}
-uses	64	{name="account", index=294, line=36, column=7, role=Bound, code=Ordinary}
-uses	65	{name="console", index=316, line=37, column=1, role=Read, code=Ordinary}
-uses	66	{name="log", index=318, line=37, column=9, role=Field, code=Ordinary}
-uses	67	{name="withdraw", index=320, line=37, column=13, role=Read, code=Ordinary}
-uses	68	{name="account", index=322, line=37, column=22, role=Read, code=Ordinary}
-uses	69	{name="deposit", index=328, line=38, column=1, role=Read, code=Ordinary}
-uses	70	{name="account", index=330, line=38, column=9, role=Read, code=Ordinary}
-uses	71	{name="console", index=335, line=39, column=1, role=Read, code=Ordinary}
-uses	72	{name="log", index=337, line=39, column=9, role=Field, code=Ordinary}
-uses	73	{name="account", index=339, line=39, column=13, role=Read, code=Ordinary}
-uses	74	{name="balance", index=341, line=39, column=21, role=Field, code=Ordinary}
-uses	75	{name="console", index=344, line=40, column=1, role=Read, code=Ordinary}
-uses	76	{name="log", index=346, line=40, column=9, role=Field, code=Ordinary}
-uses	77	{name="names", index=348, line=40, column=13, role=Read, code=Ordinary}
-uses	78	{name="deposit", index=374, line=41, column=1, role=Read, code=Ordinary}
-uses	79	{name="account", index=376, line=41, column=9, role=Read, code=Ordinary}
-uses	80	{name="console", index=381, line=42, column=1, role=Read, code=Ordinary}
-uses	81	{name="log", index=383, line=42, column=9, role=Field, code=Ordinary}
-uses	82	{name="account", index=385, line=42, column=13, role=Read, code=Ordinary}
-uses	83	{name="balance", index=387, line=42, column=21, role=Field, code=Ordinary}
+uses	49	{name="print_line", index=248, line=34, column=1, role=Read, code=Ordinary}
+uses	50	{name="total", index=251, line=34, column=15, role=Read, code=Ordinary}
+uses	51	{name="xs", index=253, line=34, column=21, role=Read, code=Ordinary}
+uses	52	{name="xs", index=256, line=34, column=28, role=Read, code=Ordinary}
+uses	53	{name="length", index=258, line=34, column=31, role=Field, code=Ordinary}
+uses	54	{name="xs", index=260, line=34, column=41, role=Read, code=Ordinary}
+uses	55	{name="includes", index=262, line=34, column=44, role=Field, code=Ordinary}
+uses	56	{name="xs", index=267, line=34, column=59, role=Read, code=Ordinary}
+uses	57	{name="indexOf", index=269, line=34, column=62, role=Field, code=Ordinary}
+uses	58	{name="xs", index=274, line=34, column=76, role=Read, code=Ordinary}
+uses	59	{name="join", index=276, line=34, column=79, role=Field, code=Ordinary}
+uses	60	{name="print_line", index=283, line=35, column=1, role=Read, code=Ordinary}
+uses	61	{name="evens", index=285, line=35, column=12, role=Read, code=Ordinary}
+uses	62	{name="join", index=290, line=35, column=21, role=Field, code=Ordinary}
+uses	63	{name="account", index=297, line=36, column=7, role=Bound, code=Ordinary}
+uses	64	{name="print_line", index=319, line=37, column=1, role=Read, code=Ordinary}
+uses	65	{name="withdraw", index=322, line=37, column=15, role=Read, code=Ordinary}
+uses	66	{name="account", index=324, line=37, column=24, role=Read, code=Ordinary}
+uses	67	{name="owner", index=329, line=37, column=37, role=Field, code=Ordinary}
+uses	68	{name="withdraw", index=331, line=37, column=46, role=Read, code=Ordinary}
+uses	69	{name="account", index=333, line=37, column=55, role=Read, code=Ordinary}
+uses	70	{name="balance", index=338, line=37, column=68, role=Field, code=Ordinary}
+uses	71	{name="deposit", index=342, line=38, column=1, role=Read, code=Ordinary}
+uses	72	{name="account", index=344, line=38, column=9, role=Read, code=Ordinary}
+uses	73	{name="print_line", index=349, line=39, column=1, role=Read, code=Ordinary}
+uses	74	{name="account", index=352, line=39, column=15, role=Read, code=Ordinary}
+uses	75	{name="balance", index=354, line=39, column=23, role=Field, code=Ordinary}
+uses	76	{name="print_line", index=358, line=40, column=1, role=Read, code=Ordinary}
+uses	77	{name="names", index=360, line=40, column=12, role=Read, code=Ordinary}
+uses	78	{name="join", index=385, line=40, column=91, role=Field, code=Ordinary}
+uses	79	{name="deposit", index=391, line=41, column=1, role=Read, code=Ordinary}
+uses	80	{name="account", index=393, line=41, column=9, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=398, line=42, column=1, role=Read, code=Ordinary}
+uses	82	{name="account", index=401, line=42, column=15, role=Read, code=Ordinary}
+uses	83	{name="balance", index=403, line=42, column=23, role=Field, code=Ordinary}
 constants	6
 constants	0	22
 constants	1	47
 constants	2	184
 constants	3	196
 constants	4	220
-constants	5	294
+constants	5	297
 ghost_names	0
 ghost_fields	0
 loops	3
@@ -160,21 +160,17 @@ loop_bodies	3
 loop_bodies	0	{line=7, first=26, past=30}
 loop_bodies	1	{line=13, first=73, past=80}
 loop_bodies	2	{line=27, first=200, past=215}
-sites	14
+sites	10
 sites	0	{index=26, kind=Grown("sum")}
 sites	1	{index=69, kind=Grown("i")}
 sites	2	{index=75, kind=Called("push")}
 sites	3	{index=202, kind=Called("push")}
 sites	4	{index=236, kind=Called("push")}
-sites	5	{index=250, kind=Called("log")}
-sites	6	{index=263, kind=Called("includes")}
-sites	7	{index=270, kind=Called("indexOf")}
-sites	8	{index=277, kind=Called("join")}
-sites	9	{index=285, kind=Called("log")}
-sites	10	{index=318, kind=Called("log")}
-sites	11	{index=337, kind=Called("log")}
-sites	12	{index=346, kind=Called("log")}
-sites	13	{index=383, kind=Called("log")}
+sites	5	{index=262, kind=Called("includes")}
+sites	6	{index=269, kind=Called("indexOf")}
+sites	7	{index=276, kind=Called("join")}
+sites	8	{index=290, kind=Called("join")}
+sites	9	{index=385, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -208,7 +204,7 @@ typed_names	1	{index=47, shape=Items(i32), text="i32[]"}
 typed_names	2	{index=59, shape=i32, text="i32"}
 typed_names	3	{index=184, shape=Items(string), text="string[]"}
 typed_names	4	{index=220, shape=Items(number), text="number[]"}
-typed_names	5	{index=294, shape=Record([("owner", string), ("balance", i64)]), text="{ owner: string, balance: i64 }"}
+typed_names	5	{index=297, shape=Record([("owner", string), ("balance", i64)]), text="{ owner: string, balance: i64 }"}
 signatures	5
 signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
 signatures	1	{site=34, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(i32), "i32[]")}

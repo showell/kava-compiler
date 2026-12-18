@@ -50,4 +50,4 @@ function passed(ys) {
 
 
 
-console.log(difference([5]), sum([5]), bound([5]), passed([5]));
+console.log(`${difference([5])} ${sum([5])} ${bound([5])} ${passed([5])}`);

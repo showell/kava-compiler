@@ -7,4 +7,4 @@ function g()      {
   [c.n] = ["s"];
   return c.n + 1;
 }
-console.log(g());
+print_line(`${g()}`);

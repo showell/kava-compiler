@@ -11,4 +11,4 @@ for (let i = 0; i < 10; i = step(i)) {
 }
 let h = 1024;
 while (h > 1) h = half(h);
-console.log(total, h);
+print_line(`${total} ${h}`);

@@ -3,7 +3,7 @@ file	"inline-try.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	27
+uses	26
 uses	0	{name="twice", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="x", index=7, line=5, column=10, role=Read, code=Ordinary}
@@ -27,10 +27,9 @@ uses	19	{name="total", index=84, line=21, column=5, role=Assigned, code=Ordinary
 uses	20	{name="total", index=86, line=21, column=13, role=Read, code=Ordinary}
 uses	21	{name="safe", index=88, line=21, column=21, role=Read, code=Ordinary}
 uses	22	{name="i", index=90, line=21, column=26, role=Read, code=Ordinary}
-uses	23	{name="console", index=94, line=23, column=3, role=Read, code=Ordinary}
-uses	24	{name="log", index=96, line=23, column=11, role=Field, code=Ordinary}
-uses	25	{name="total", index=98, line=23, column=15, role=Read, code=Ordinary}
-uses	26	{name="main", index=102, line=26, column=1, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=94, line=23, column=3, role=Read, code=Ordinary}
+uses	24	{name="total", index=97, line=23, column=17, role=Read, code=Ordinary}
+uses	25	{name="main", index=102, line=26, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -42,11 +41,10 @@ bodies	1	{first=18, past=46}
 bodies	2	{first=52, past=101}
 loop_bodies	1
 loop_bodies	0	{line=19, first=74, past=94}
-sites	4
+sites	3
 sites	0	{index=70, kind=GrownBy("i")}
 sites	1	{index=77, kind=GrownBy("total")}
 sites	2	{index=86, kind=GrownBy("total")}
-sites	3	{index=96, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

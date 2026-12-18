@@ -15,4 +15,4 @@ function k(a   )      {
   const xs        = [3];
   return a.f(xs);
 }
-console.log(k(new A()), k(new B()));
+print_line(`${k(new A())} ${k(new B())}`);

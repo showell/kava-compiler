@@ -10,7 +10,7 @@ binding	2	7	7	Record([("owner", string), ("balance", i64)])
 expressions	4
 expression	0	4	3	Binary	i64
 expression	1	4	3	Member	i64
-expression	2	9	20	Member	i64
-expression	3	11	20	Member	i64
+expression	2	9	22	Member	i64
+expression	3	11	22	Member	i64
 signatures	1
 signature	0	3	1	"credit"	Unknown	[("account", Proved(Record([("owner", string), ("balance", i64)]))), ("amount", Proved(i64))]

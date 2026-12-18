@@ -6,7 +6,7 @@ function h(): i64 { return 4; }
 let top: i64 = 1;
 function bump(): i64 { top = top + 1; return top; }
 function main(): void {
-  console.log(g(top, bump()), g(top, bump()));
+  print_line(`${g(top, bump())} ${g(top, bump())}`);
 }
 main();
-console.log(g(top, bump()), top);
+print_line(`${g(top, bump())} ${top}`);

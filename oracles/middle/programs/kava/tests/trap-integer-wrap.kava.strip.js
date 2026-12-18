@@ -5,5 +5,5 @@ function kept(x) {
 }
 const big = kept(4294967296);
 const small = kept(67108864);
-console.log(small * small);
-console.log(big * big);
+console.log(`${small * small}`);
+console.log(`${big * big}`);

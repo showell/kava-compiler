@@ -3,7 +3,7 @@ file	"number-arrays.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	51
+uses	50
 uses	0	{name="sum", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=14, role=Bound, code=Ordinary}
 uses	2	{name="t", index=7, line=5, column=7, role=Bound, code=Ordinary}
@@ -46,15 +46,14 @@ uses	38	{name="c", index=132, line=29, column=7, role=Read, code=Ordinary}
 uses	39	{name="c", index=134, line=30, column=3, role=Read, code=Ordinary}
 uses	40	{name="c", index=139, line=30, column=10, role=Read, code=Ordinary}
 uses	41	{name="b", index=144, line=30, column=17, role=Read, code=Ordinary}
-uses	42	{name="console", index=149, line=31, column=3, role=Read, code=Ordinary}
-uses	43	{name="log", index=151, line=31, column=11, role=Field, code=Ordinary}
-uses	44	{name="sum", index=153, line=31, column=15, role=Read, code=Ordinary}
-uses	45	{name="a", index=155, line=31, column=19, role=Read, code=Ordinary}
-uses	46	{name="a", index=158, line=31, column=23, role=Read, code=Ordinary}
-uses	47	{name="length", index=160, line=31, column=25, role=Field, code=Ordinary}
-uses	48	{name="a", index=162, line=31, column=33, role=Read, code=Ordinary}
-uses	49	{name="b", index=164, line=31, column=36, role=Read, code=Ordinary}
-uses	50	{name="numbers", index=171, line=35, column=1, role=Read, code=Ordinary}
+uses	42	{name="print_line", index=149, line=31, column=3, role=Read, code=Ordinary}
+uses	43	{name="sum", index=152, line=31, column=17, role=Read, code=Ordinary}
+uses	44	{name="a", index=154, line=31, column=21, role=Read, code=Ordinary}
+uses	45	{name="a", index=157, line=31, column=27, role=Read, code=Ordinary}
+uses	46	{name="length", index=159, line=31, column=29, role=Field, code=Ordinary}
+uses	47	{name="a", index=161, line=31, column=39, role=Read, code=Ordinary}
+uses	48	{name="b", index=163, line=31, column=44, role=Read, code=Ordinary}
+uses	49	{name="numbers", index=171, line=35, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	88
 constants	1	126
@@ -70,12 +69,11 @@ bodies	2	{first=87, past=170}
 loop_bodies	2
 loop_bodies	0	{line=7, first=24, past=41}
 loop_bodies	1	{line=16, first=64, past=81}
-sites	5
+sites	4
 sites	0	{index=27, kind=GrownBy("t")}
 sites	1	{index=36, kind=GrownBy("i")}
 sites	2	{index=67, kind=Called("push")}
 sites	3	{index=76, kind=GrownBy("i")}
-sites	4	{index=151, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

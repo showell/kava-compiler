@@ -35,20 +35,20 @@ function at(ps, k) {
 
 const ps = [];
 for (let i = 0; i < 11; i++) ps.push(point((i), (i * i)));
-console.log(ps.length, at(ps, 0).x, at(ps, 10).y, total(ps));
+console.log(`${ps.length} ${at(ps, 0).x} ${at(ps, 10).y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);
-console.log(ps.length, at(ps, 3).x, at(ps, 3).y, at(ps, 11).x, total(ps));
+console.log(`${ps.length} ${at(ps, 3).x} ${at(ps, 3).y} ${at(ps, 11).x} ${total(ps)}`);
 const qs = shifted(ps, 0.5);
-console.log(qs.length, at(qs, 11).x, at(qs, 11).y, total(qs));
+console.log(`${qs.length} ${at(qs, 11).x} ${at(qs, 11).y} ${total(qs)}`);
 const pair = [point(1, 2), point(3, 4)];
 at(pair, 0).x = 9;
-console.log(at(pair, 0).x, at(pair, 1).y, at(pair, 0) === at(pair, 1), at(pair, 0) === at(pair, 0));
+console.log(`${at(pair, 0).x} ${at(pair, 1).y} ${at(pair, 0) === at(pair, 1)} ${at(pair, 0) === at(pair, 0)}`);
 const scene = { name: "s", points: pair, count: 2 };
 scene.points.push(point(5, 6));
-console.log(scene.points.length, at(scene.points, 2).y, pair.length);
+console.log(`${scene.points.length} ${at(scene.points, 2).y} ${pair.length}`);
 let last = 0;
 for (const p of scene.points) {
   last = p.x;
 }
-console.log(last);
+console.log(`${last}`);

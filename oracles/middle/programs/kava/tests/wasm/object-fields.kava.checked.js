@@ -10,8 +10,8 @@ o.a.push(7);
 $kava_slot(o.a, (0), "`[]`", "object-fields.kava, line 10, column 4").item = 9;
 o.p = { q: 10 };
 o.p.q = $kava_i32(o.p.q + ( 5), "`+=`", "object-fields.kava, line 12, column 7");
-console.log(o.n, o.ok ? "ok" : "not ok", o.s, o.a.length, $kava_item(o.a, (0), "`[]`", "object-fields.kava, line 13, column 62"), $kava_item(o.a, (2), "`[]`", "object-fields.kava, line 13, column 70"), o.p.q);
-console.log((o.n = $kava_i32(o.n + 1, "`++`", "object-fields.kava, line 14, column 16"), o.n - 1), o.n, (o.n = $kava_i32(o.n + 1, "`++`", "object-fields.kava, line 14, column 25")), (o.n = $kava_i32(o.n - 1, "`--`", "object-fields.kava, line 14, column 35"), o.n + 1), (o.n = $kava_i32(o.n - 1, "`--`", "object-fields.kava, line 14, column 39")));
+console.log(o.n, o.ok ? "ok" : "not ok", o.s, o.a.length, $kava_item(o.a, (0), "`[]`", "object-fields.kava, line 13, column 72"), $kava_item(o.a, (2), "`[]`", "object-fields.kava, line 13, column 82"), o.p.q);
+console.log((o.n = $kava_i32(o.n + 1, "`++`", "object-fields.kava, line 14, column 18"), o.n - 1), o.n, (o.n = $kava_i32(o.n + 1, "`++`", "object-fields.kava, line 14, column 31")), (o.n = $kava_i32(o.n - 1, "`--`", "object-fields.kava, line 14, column 43"), o.n + 1), (o.n = $kava_i32(o.n - 1, "`--`", "object-fields.kava, line 14, column 49")));
 let total = 0; if (!($kava_is_i32(total))) $kava_fail("kava: type total: i32 failed (object-fields.kava, line 15)");
 for (let i = 0; i < 10; (i = $kava_i32(i + 1, "`++`", "object-fields.kava, line 16, column 31"), i - 1)) {
   o.n = $kava_i32(o.n + ( i), "`+=`", "object-fields.kava, line 17, column 7");

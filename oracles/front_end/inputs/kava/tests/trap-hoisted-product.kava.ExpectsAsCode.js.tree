@@ -189,24 +189,24 @@ a	64	2	15	26
 a	60	at	15	7
 n	1	statements	Expression
 n	79	1	Call
-n	80	1	Member
-n	81	1	Name
-a	82	1	console
-a	82	2	Global	0
-a	82	3	16	1
-a	81	2	log
-a	81	3	16	8
+n	80	1	Name
+a	81	1	print_line
+a	81	2	Global	19
+a	81	3	16	1
 n	80	2	Single
-n	83	1	Call
+n	82	1	Template
+a	83	1	
+a	83	1	
+n	83	2	Call
 n	84	1	Name
 a	85	1	kept
 a	85	2	Local	0	0
-a	85	3	16	13
+a	85	3	16	15
 n	84	2	Single
 n	86	1	Name
 a	87	1	cells
 a	87	2	Local	0	1
-a	87	3	16	18
+a	87	3	16	20
 n	84	2	Single
 n	88	1	Number
 a	89	1	41cdcd6500000000
@@ -219,28 +219,29 @@ n	84	2	Single
 n	92	1	Number
 a	93	1	0000000000000000
 a	93	2	Integer
-a	84	3	16	17
-a	80	3	16	12
+a	84	3	16	19
+a	83	3	16	13
+a	80	3	16	11
 n	1	statements	Expression
 n	94	1	Call
-n	95	1	Member
-n	96	1	Name
-a	97	1	console
-a	97	2	Global	0
-a	97	3	17	1
-a	96	2	log
-a	96	3	17	8
+n	95	1	Name
+a	96	1	print_line
+a	96	2	Global	19
+a	96	3	17	1
 n	95	2	Single
-n	98	1	Call
+n	97	1	Template
+a	98	1	
+a	98	1	
+n	98	2	Call
 n	99	1	Name
 a	100	1	kept
 a	100	2	Local	0	0
-a	100	3	17	13
+a	100	3	17	15
 n	99	2	Single
 n	101	1	Name
 a	102	1	cells
 a	102	2	Local	0	1
-a	102	3	17	18
+a	102	3	17	20
 n	99	2	Single
 n	103	1	Number
 a	104	1	4000000000000000
@@ -253,28 +254,29 @@ n	99	2	Single
 n	107	1	Number
 a	108	1	4000000000000000
 a	108	2	Integer
-a	99	3	17	17
-a	95	3	17	12
+a	99	3	17	19
+a	98	3	17	13
+a	95	3	17	11
 n	1	statements	Expression
 n	109	1	Call
-n	110	1	Member
-n	111	1	Name
-a	112	1	console
-a	112	2	Global	0
-a	112	3	18	1
-a	111	2	log
-a	111	3	18	8
+n	110	1	Name
+a	111	1	print_line
+a	111	2	Global	19
+a	111	3	18	1
 n	110	2	Single
-n	113	1	Call
+n	112	1	Template
+a	113	1	
+a	113	1	
+n	113	2	Call
 n	114	1	Name
 a	115	1	kept
 a	115	2	Local	0	0
-a	115	3	18	13
+a	115	3	18	15
 n	114	2	Single
 n	116	1	Name
 a	117	1	cells
 a	117	2	Local	0	1
-a	117	3	18	18
+a	117	3	18	20
 n	114	2	Single
 n	118	1	Number
 a	119	1	41cdcd6500000000
@@ -287,8 +289,9 @@ n	114	2	Single
 n	122	1	Number
 a	123	1	4000000000000000
 a	123	2	Integer
-a	114	3	18	17
-a	110	3	18	12
+a	114	3	18	19
+a	113	3	18	13
+a	110	3	18	11
 n	1	scoping	Scoped
 a	124	1	kept
 a	124	1	cells

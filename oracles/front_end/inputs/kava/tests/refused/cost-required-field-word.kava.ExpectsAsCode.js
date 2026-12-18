@@ -13,4 +13,4 @@ function rows(xs       , k     , length     )                                   
               
                                                         
  
-console.log(scan(3), rows([1, 2], 2, 4));
+print_line(`${scan(3)} ${rows([1, 2], 2, 4)}`);

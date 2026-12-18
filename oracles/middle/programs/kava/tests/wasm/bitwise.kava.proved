@@ -38,14 +38,14 @@ expression	10	14	18	Binary	boolean
 expression	11	14	36	Binary	number
 expression	12	18	22	Call	i32
 expression	13	19	22	Call	i32
-expression	14	20	17	Binary	i32
-expression	15	20	24	Binary	i32
-expression	16	20	31	Binary	i32
-expression	17	20	38	Binary	i32
-expression	18	20	46	Binary	i32
-expression	19	20	54	Binary	i64
-expression	20	20	61	Unary	i32
-expression	21	20	65	Unary	i32
+expression	14	20	19	Binary	i32
+expression	15	20	28	Binary	i32
+expression	16	20	37	Binary	i32
+expression	17	20	46	Binary	i32
+expression	18	20	56	Binary	i32
+expression	19	20	66	Binary	i64
+expression	20	20	75	Unary	i32
+expression	21	20	81	Unary	i32
 expression	22	24	6	Unary	number
 expression	23	25	6	Unary	number
 expression	24	26	11	Unary	number
@@ -68,19 +68,19 @@ expression	40	45	22	Call	i32
 expression	41	45	25	Binary	number
 expression	42	45	37	Binary	i64
 expression	43	46	11	Binary	i32
-expression	44	50	17	Call	number
-expression	45	50	27	Call	number
+expression	44	50	19	Call	number
+expression	45	50	31	Call	number
 expression	46	54	20	Call	i32
 expression	47	55	12	Binary	boolean
 expression	48	56	19	Binary	i32
 expression	49	56	24	Binary	i32
 expression	50	57	14	Call	i32
 expression	51	57	17	Binary	i64
-expression	52	61	17	Call	i32
-expression	53	61	26	Call	i32
-expression	54	61	37	Call	i32
-expression	55	61	38	Unary	number
-expression	56	61	47	Call	i32
+expression	52	61	19	Call	i32
+expression	53	61	30	Call	i32
+expression	54	61	43	Call	i32
+expression	55	61	44	Unary	number
+expression	56	61	55	Call	i32
 expression	57	63	1	Binary	i32
 expression	58	64	1	Binary	i32
 expression	59	65	1	Binary	i32
@@ -88,11 +88,11 @@ expression	60	65	10	Unary	i32
 expression	61	66	1	Binary	i32
 expression	62	67	1	Binary	i32
 expression	63	68	1	Binary	i32
-expression	64	69	26	Binary	i64
-expression	65	69	33	Unary	i32
-expression	66	69	34	Unary	i32
-expression	67	69	39	Call	i32
-expression	68	69	40	Unary	number
+expression	64	69	30	Binary	i64
+expression	65	69	39	Unary	i32
+expression	66	69	40	Unary	i32
+expression	67	69	45	Call	i32
+expression	68	69	46	Unary	number
 signatures	4
 signature	0	10	1	"wrap"	Proved(i32)	[("x", Proved(number))]
 signature	1	17	1	"show"	Unknown	[("x", Proved(number)), ("y", Proved(number))]

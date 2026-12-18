@@ -2,4 +2,4 @@
 let count = 1.5;
 count = "a";
 const limit      = count;
-console.log(limit);
+print_line(`${limit}`);

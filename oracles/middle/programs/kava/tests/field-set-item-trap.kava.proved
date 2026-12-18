@@ -3,7 +3,7 @@ judged	true
 traps	3
 trap	0	12	12	Indexed	-
 trap	1	15	12	Indexed	-
-trap	2	16	15	Indexed	-
+trap	2	16	17	Indexed	-
 declared-fields	0
 bindings	5
 binding	0	8	7	Items(Record([("f", i32)]))
@@ -17,7 +17,7 @@ expression	1	9	19	ArrayLit	Items(i32)
 expression	2	12	12	Index	Record([("f", i32)])
 expression	3	15	5	Call	Record([("f", i32)])
 expression	4	15	12	Index	i32
-expression	5	16	15	Index	Record([("f", i32)])
-expression	6	16	18	Member	i32
+expression	5	16	17	Index	Record([("f", i32)])
+expression	6	16	20	Member	i32
 signatures	1
 signature	0	10	1	"pick"	Proved(Record([("f", i32)]))	[("ys", Proved(Items(Record([("f", i32)])))), ("k", Proved(i32))]

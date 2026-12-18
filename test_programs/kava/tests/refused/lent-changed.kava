@@ -4,4 +4,4 @@ function count(lent cart: string[], item: string): i64 {
   return cart.length;
 }
 own let cart: string[] = [];
-console.log(count(lent cart, "apples"));
+print_line(`${count(lent cart, "apples")}`);

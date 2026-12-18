@@ -6,5 +6,5 @@ function floor32(a     , b     )      {
 }
 
 const least      = -2147483648;
-console.log(floor32(least + 1, -1), floor32(least, 1));
-console.log(floor32(least, -1));
+print_line(`${floor32(least + 1, -1)} ${floor32(least, 1)}`);
+print_line(`${floor32(least, -1)}`);

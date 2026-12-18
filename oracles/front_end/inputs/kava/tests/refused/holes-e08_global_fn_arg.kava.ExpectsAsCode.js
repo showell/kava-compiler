@@ -2,5 +2,5 @@
 const XS        = [];
 setTimeout((a) => {
   a.length = 9;
-  console.log(XS.length);
+  print_line(`${XS.length}`);
 }, 0, XS);

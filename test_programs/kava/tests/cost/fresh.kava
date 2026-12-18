@@ -123,11 +123,11 @@ size looked_up(n) {
   return [Array.from({ length: n }, (_, i) => i)];
 }
 
-console.log(pairs([1, 2, 3]));
-console.log(rows([1, 2, 3]));
-console.log(counted([1, 2, 3]));
-console.log(joined([1, 2, 3]));
-console.log(reset([1, 2, 3]));
-console.log(overwritten([1, 2, 3]));
-console.log(spread([1, 2, 3]));
-console.log(looked_up([1, 2, 3]));
+print_line(`${pairs([1, 2, 3])}`);
+print_line(`${rows([1, 2, 3])}`);
+print_line(`${counted([1, 2, 3])}`);
+print_line(`${joined([1, 2, 3])}`);
+print_line(`${reset([1, 2, 3])}`);
+print_line(`${overwritten([1, 2, 3])}`);
+print_line(`${spread([1, 2, 3])}`);
+print_line(`${looked_up([1, 2, 3])}`);

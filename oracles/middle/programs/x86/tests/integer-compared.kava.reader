@@ -3,7 +3,7 @@ file	"integer-compared.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	89
+uses	88
 uses	0	{name="main", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="kept", index=6, line=8, column=9, role=Bound, code=Ordinary}
 uses	2	{name="i", index=14, line=9, column=12, role=Bound, code=Ordinary}
@@ -83,16 +83,15 @@ uses	75	{name="chosen", index=267, line=34, column=14, role=Read, code=Ordinary}
 uses	76	{name="met", index=270, line=35, column=5, role=Read, code=Ordinary}
 uses	77	{name="push", index=272, line=35, column=9, role=Field, code=Ordinary}
 uses	78	{name="joined", index=274, line=35, column=14, role=Read, code=Ordinary}
-uses	79	{name="console", index=278, line=37, column=3, role=Read, code=Ordinary}
-uses	80	{name="log", index=280, line=37, column=11, role=Field, code=Ordinary}
-uses	81	{name="kept", index=282, line=37, column=15, role=Read, code=Ordinary}
-uses	82	{name="length", index=284, line=37, column=20, role=Field, code=Ordinary}
-uses	83	{name="trues", index=286, line=37, column=28, role=Read, code=Ordinary}
-uses	84	{name="literals", index=288, line=37, column=35, role=Read, code=Ordinary}
-uses	85	{name="join", index=290, line=37, column=44, role=Field, code=Ordinary}
-uses	86	{name="met", index=295, line=37, column=55, role=Read, code=Ordinary}
-uses	87	{name="join", index=297, line=37, column=59, role=Field, code=Ordinary}
-uses	88	{name="main", index=304, line=40, column=1, role=Read, code=Ordinary}
+uses	79	{name="print_line", index=278, line=37, column=3, role=Read, code=Ordinary}
+uses	80	{name="kept", index=281, line=37, column=17, role=Read, code=Ordinary}
+uses	81	{name="length", index=283, line=37, column=22, role=Field, code=Ordinary}
+uses	82	{name="trues", index=285, line=37, column=32, role=Read, code=Ordinary}
+uses	83	{name="literals", index=287, line=37, column=41, role=Read, code=Ordinary}
+uses	84	{name="join", index=289, line=37, column=50, role=Field, code=Ordinary}
+uses	85	{name="met", index=294, line=37, column=63, role=Read, code=Ordinary}
+uses	86	{name="join", index=296, line=37, column=67, role=Field, code=Ordinary}
+uses	87	{name="main", index=304, line=40, column=1, role=Read, code=Ordinary}
 constants	9
 constants	0	6
 constants	1	44
@@ -121,7 +120,7 @@ loop_bodies	2	{line=22, first=121, past=128}
 loop_bodies	3	{line=25, first=182, past=189}
 loop_bodies	4	{line=24, first=149, past=190}
 loop_bodies	5	{line=28, first=210, past=278}
-sites	13
+sites	12
 sites	0	{index=59, kind=Called("push")}
 sites	1	{index=66, kind=Called("push")}
 sites	2	{index=73, kind=Called("push")}
@@ -132,9 +131,8 @@ sites	6	{index=184, kind=Called("push")}
 sites	7	{index=258, kind=Called("push")}
 sites	8	{index=265, kind=Called("push")}
 sites	9	{index=272, kind=Called("push")}
-sites	10	{index=280, kind=Called("log")}
-sites	11	{index=290, kind=Called("join")}
-sites	12	{index=297, kind=Called("join")}
+sites	10	{index=289, kind=Called("join")}
+sites	11	{index=296, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

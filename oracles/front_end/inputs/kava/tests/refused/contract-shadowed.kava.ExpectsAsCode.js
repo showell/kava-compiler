@@ -18,4 +18,4 @@ function outer()      {
   return digit16(small());
 }
 
-console.log(outer(), small());
+print_line(`${outer()} ${small()}`);

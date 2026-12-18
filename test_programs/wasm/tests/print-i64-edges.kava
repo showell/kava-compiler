@@ -2,5 +2,5 @@
 const a: i64 = 9007199254740991;
 const b: i64 = -9007199254740991;
 const small: i64 = 0;
-console.log(a, b, small);
-console.log(a === 9007199254740991, b < small);
+print_line(`${a} ${b} ${small}`);
+print_line(`${a === 9007199254740991} ${b < small}`);

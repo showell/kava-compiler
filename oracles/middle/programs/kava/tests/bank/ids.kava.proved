@@ -161,25 +161,25 @@ expression	80	97	28	Call	Instance("Random")
 expression	81	98	23	Call	Items(Record([("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]))
 expression	82	99	30	Call	i64
 expression	83	100	23	Call	Items(Record([("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]))
-expression	84	102	21	Binary	boolean
-expression	85	102	57	Binary	string
-expression	86	102	68	Binary	string
-expression	87	102	84	Binary	string
-expression	88	102	92	Binary	string
-expression	89	102	130	Binary	string
-expression	90	102	141	Binary	string
-expression	91	102	157	Binary	string
-expression	92	102	165	Binary	string
-expression	93	102	176	Binary	string
-expression	94	103	25	Binary	string
-expression	95	103	33	Member	i64
-expression	96	103	41	Binary	string
-expression	97	103	59	Binary	string
-expression	98	103	67	Member	i64
-expression	99	104	23	Binary	string
-expression	100	104	35	Binary	string
-expression	101	104	67	Binary	string
-expression	102	104	77	Call	i64
+expression	84	102	20	Binary	boolean
+expression	85	102	56	Binary	string
+expression	86	102	67	Binary	string
+expression	87	102	83	Binary	string
+expression	88	102	91	Binary	string
+expression	89	102	129	Binary	string
+expression	90	102	140	Binary	string
+expression	91	102	156	Binary	string
+expression	92	102	164	Binary	string
+expression	93	102	175	Binary	string
+expression	94	103	24	Binary	string
+expression	95	103	32	Member	i64
+expression	96	103	40	Binary	string
+expression	97	103	58	Binary	string
+expression	98	103	66	Member	i64
+expression	99	104	22	Binary	string
+expression	100	104	34	Binary	string
+expression	101	104	66	Binary	string
+expression	102	104	76	Call	i64
 signatures	7
 signature	0	21	3	""	Unknown	[("this", Proved(Instance("Random"))), ("seed", Proved(i64))]
 signature	1	25	3	"next"	Proved(i64)	[("this", Proved(Instance("Random")))]

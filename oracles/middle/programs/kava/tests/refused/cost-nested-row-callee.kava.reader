@@ -31,7 +31,7 @@ checked_edits	15	{start=593, end=599, text="{ const result ="}
 checked_edits	16	{start=602, end=602, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-nested-row-callee.kava, line 10)\"); return result; }"}
 checked_edits	17	{start=605, end=615, text="function $kava_size_cells"}
 body_wraps	0
-uses	32
+uses	31
 uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="vs", index=14, line=2, column=44, role=Read, code=Clausal}
@@ -61,9 +61,8 @@ uses	25	{name="n", index=116, line=15, column=12, role=Bound, code=Ordinary}
 uses	26	{name="Array", index=121, line=16, column=11, role=Read, code=Ordinary}
 uses	27	{name="from", index=123, line=16, column=17, role=Field, code=Ordinary}
 uses	28	{name="n", index=128, line=16, column=32, role=Read, code=Ordinary}
-uses	29	{name="console", index=143, line=18, column=1, role=Read, code=Ordinary}
-uses	30	{name="log", index=145, line=18, column=9, role=Field, code=Ordinary}
-uses	31	{name="cells", index=147, line=18, column=13, role=Read, code=Ordinary}
+uses	29	{name="print_line", index=143, line=18, column=1, role=Read, code=Ordinary}
+uses	30	{name="cells", index=146, line=18, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	29
 constants	1	98
@@ -82,12 +81,11 @@ bodies	5	{first=119, past=142}
 loop_bodies	2
 loop_bodies	0	{line=4, first=33, past=37}
 loop_bodies	1	{line=12, first=102, past=109}
-sites	5
+sites	4
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=51, kind=Called("from")}
 sites	2	{index=102, kind=Grown("t")}
 sites	3	{index=123, kind=Called("from")}
-sites	4	{index=145, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=2, column=32}, body=Framed({open=337, close=398}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=80, line=10, column=36}, body=Framed({open=529, close=603}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i32)), "i32[][]"), hold=Shared, rest=false, line=10, index=70}], result_said=true, bound_to=""}

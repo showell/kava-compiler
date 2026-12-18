@@ -104,38 +104,40 @@ a	28	capture	CapturesNothing
 a	28	at	9	14
 n	3	statements	Expression
 n	46	1	Call
-n	47	1	Member
-n	48	1	Name
-a	49	1	console
-a	49	2	Global	0
-a	49	3	12	3
-a	48	2	log
-a	48	3	12	10
+n	47	1	Name
+a	48	1	print_line
+a	48	2	Global	19
+a	48	3	12	3
 n	47	2	Single
-n	50	1	Name
+n	49	1	Template
+a	50	1	
+a	50	1	 
+a	50	1	
+n	50	2	Name
 a	51	1	sum
 a	51	2	Local	0	1
-a	51	3	12	15
-n	47	2	Single
-n	52	1	Member
-n	53	1	Name
-a	54	1	rows
-a	54	2	Local	0	0
-a	54	3	12	20
-a	53	2	length
+a	51	3	12	17
+n	50	2	Member
+n	52	1	Name
+a	53	1	rows
+a	53	2	Local	0	0
 a	53	3	12	24
-a	47	3	12	14
+a	52	2	length
+a	52	3	12	28
+a	50	3	12	15
+a	50	3	12	22
+a	47	3	12	13
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	55	1	Call
-n	56	1	Name
-a	57	1	main
-a	57	2	Local	0	0
-a	57	3	14	1
-a	56	3	14	5
+n	54	1	Call
+n	55	1	Name
+a	56	1	main
+a	56	2	Local	0	0
+a	56	3	14	1
+a	55	3	14	5
 n	1	scoping	Scoped
-a	58	1	main
+a	57	1	main
 a	1	capture	Captures

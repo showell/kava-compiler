@@ -17,7 +17,7 @@ checked_edits	6	{start=250, end=250, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	7	{start=265, end=270, text=""}
 checked_edits	8	{start=285, end=285, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-compound.kava, line 9)\");"}
 body_wraps	0
-uses	17
+uses	15
 uses	0	{name="grow", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="total", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="by", index=7, line=3, column=27, role=Bound, code=Ordinary}
@@ -27,14 +27,12 @@ uses	5	{name="sum", index=21, line=5, column=3, role=Updated, code=Ordinary}
 uses	6	{name="by", index=23, line=5, column=10, role=Read, code=Ordinary}
 uses	7	{name="sum", index=26, line=6, column=10, role=Read, code=Ordinary}
 uses	8	{name="least", index=30, line=9, column=7, role=Bound, code=Ordinary}
-uses	9	{name="console", index=37, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=39, line=10, column=9, role=Field, code=Ordinary}
-uses	11	{name="grow", index=41, line=10, column=13, role=Read, code=Ordinary}
-uses	12	{name="least", index=43, line=10, column=18, role=Read, code=Ordinary}
-uses	13	{name="console", index=49, line=11, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=51, line=11, column=9, role=Field, code=Ordinary}
-uses	15	{name="grow", index=53, line=11, column=13, role=Read, code=Ordinary}
-uses	16	{name="least", index=55, line=11, column=18, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=37, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="grow", index=40, line=10, column=15, role=Read, code=Ordinary}
+uses	11	{name="least", index=42, line=10, column=20, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=49, line=11, column=1, role=Read, code=Ordinary}
+uses	13	{name="grow", index=52, line=11, column=15, role=Read, code=Ordinary}
+uses	14	{name="least", index=54, line=11, column=20, role=Read, code=Ordinary}
 constants	1
 constants	0	30
 ghost_names	0
@@ -43,10 +41,8 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=28}
 loop_bodies	0
-sites	3
+sites	1
 sites	0	{index=21, kind=Grown("sum")}
-sites	1	{index=39, kind=Called("log")}
-sites	2	{index=51, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

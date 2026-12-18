@@ -2,4 +2,4 @@
 function toI32(x) {
   return x;
 }
-console.log(toI32(1));
+print_line(`${toI32(1)}`);

@@ -7,8 +7,8 @@ trap	2	16	35	Stepped(Increment, Postfix)	i32
 trap	3	17	11	Remainder	i32
 trap	4	17	22	Stepped(Increment, Postfix)	i32
 trap	5	23	38	Stepped(Increment, Postfix)	i32
-trap	6	26	47	Overflow	i64
-trap	7	26	51	Overflow	i64
+trap	6	26	53	Overflow	i64
+trap	7	26	57	Overflow	i64
 trap	8	30	30	Stepped(Increment, Postfix)	i32
 trap	9	31	13	Overflow	i32
 trap	10	31	9	Overflow	i32
@@ -17,8 +17,8 @@ trap	12	33	9	Remainder	i32
 trap	13	33	39	Overflow	i32
 trap	14	37	31	Stepped(Increment, Postfix)	i32
 trap	15	37	36	Stepped(Increment, Postfix)	i64
-trap	16	38	24	Overflow	i64
-trap	17	38	43	Overflow	i64
+trap	16	38	28	Overflow	i64
+trap	17	38	49	Overflow	i64
 trap	18	41	29	Stepped(Increment, Postfix)	i32
 trap	19	43	3	Compound("+=")	i32
 trap	20	47	29	Stepped(Increment, Postfix)	i32
@@ -68,13 +68,13 @@ expression	11	23	30	Binary	boolean
 expression	12	23	38	Step	i32
 expression	13	24	41	Binary	number
 expression	14	24	48	Call	number
-expression	15	26	24	Member	i64
-expression	16	26	39	Member	i64
-expression	17	26	47	Binary	i64
-expression	18	26	51	Binary	i64
-expression	19	27	24	Call	i32
-expression	20	27	42	Call	i32
-expression	21	27	58	Call	i32
+expression	15	26	28	Member	i64
+expression	16	26	45	Member	i64
+expression	17	26	53	Binary	i64
+expression	18	26	57	Binary	i64
+expression	19	27	26	Call	i32
+expression	20	27	46	Call	i32
+expression	21	27	64	Call	i32
 expression	22	30	24	Binary	boolean
 expression	23	30	30	Step	i32
 expression	24	31	9	Binary	i32
@@ -85,15 +85,15 @@ expression	28	33	13	Binary	boolean
 expression	29	33	24	Binary	boolean
 expression	30	33	26	Unary	i32
 expression	31	33	39	Binary	i32
-expression	32	35	21	Binary	boolean
-expression	33	35	28	Binary	boolean
-expression	34	35	36	Binary	boolean
-expression	35	35	45	Binary	boolean
+expression	32	35	27	Binary	boolean
+expression	33	35	36	Binary	boolean
+expression	34	35	46	Binary	boolean
+expression	35	35	57	Binary	boolean
 expression	36	37	24	Binary	boolean
 expression	37	37	31	Step	i32
 expression	38	37	36	Step	i64
-expression	39	38	24	Binary	i64
-expression	40	38	43	Binary	i64
+expression	39	38	28	Binary	i64
+expression	40	38	49	Binary	i64
 expression	41	41	24	Binary	boolean
 expression	42	41	29	Step	i32
 expression	43	42	15	Binary	number
@@ -102,8 +102,8 @@ expression	45	47	24	Binary	boolean
 expression	46	47	29	Step	i32
 expression	47	47	40	Binary	number
 expression	48	47	42	Unary	number
-expression	49	48	26	Binary	number
-expression	50	48	28	Unary	number
+expression	49	48	32	Binary	number
+expression	50	48	34	Unary	number
 expression	51	50	19	Unary	i32
 expression	52	50	25	Binary	boolean
 expression	53	50	31	Binary	i32
@@ -116,12 +116,12 @@ expression	59	53	46	Binary	number
 expression	60	53	58	Call	number
 expression	61	53	67	Call	number
 expression	62	53	71	Binary	number
-expression	63	54	26	Call	number
-expression	64	54	30	Binary	number
-expression	65	54	46	Call	number
-expression	66	54	49	Binary	number
-expression	67	54	66	Call	number
-expression	68	54	70	Binary	number
+expression	63	54	30	Call	number
+expression	64	54	34	Binary	number
+expression	65	54	52	Call	number
+expression	66	54	55	Binary	number
+expression	67	54	74	Call	number
+expression	68	54	78	Binary	number
 signatures	2
 signature	0	11	1	"digit"	Proved(number)	[("bits", Proved(i32)), ("place", Proved(i32))]
 signature	1	14	1	"count_below"	Proved(i32)	[("limit", Proved(i32))]

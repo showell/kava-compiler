@@ -37,4 +37,4 @@ for (let i = 0; i < 300; i++) {
   const k = `${i}.${i * 0.5}/` + i;
   t = t + (k.length);
 }
-console.log(t);
+console.log(`${t}`);

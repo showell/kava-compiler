@@ -14,9 +14,9 @@ expressions	7
 expression	0	6	12	Index	boolean
 expression	1	6	15	Binary	i64
 expression	2	6	21	Step	i64
-expression	3	9	15	Call	i64
-expression	4	9	16	ArrayLit	Items(boolean)
-expression	5	10	15	Call	i64
-expression	6	10	16	ArrayLit	Items(boolean)
+expression	3	9	17	Call	i64
+expression	4	9	18	ArrayLit	Items(boolean)
+expression	5	10	17	Call	i64
+expression	6	10	18	ArrayLit	Items(boolean)
 signatures	1
 signature	0	4	1	"at"	Proved(i64)	[("cells", Proved(Items(boolean))), ("i", Proved(i64)), ("j", Proved(i64))]

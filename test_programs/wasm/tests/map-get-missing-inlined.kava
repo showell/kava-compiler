@@ -6,7 +6,7 @@ function at(m: Map<string, i64>, k: string): i64 {
 function main(): void {
   const m: Map<string, i64> = new Map();
   m.set("a", 7);
-  console.log(at(m, "a"));
-  console.log(at(m, "b"));
+  print_line(`${at(m, "a")}`);
+  print_line(`${at(m, "b")}`);
 }
 main();

@@ -12,7 +12,7 @@ outer: for (let i      = 0; i < 6; i++) {
     total += i * j;
   }
 }
-console.log(total);
+print_line(`${total}`);
 let kept      = 0;
 for (let i      = 0; i < 5; i++) {
   let skip          = false;
@@ -25,4 +25,4 @@ for (let i      = 0; i < 5; i++) {
   if (skip) continue;
   kept += i;
 }
-console.log(kept);
+print_line(`${kept}`);

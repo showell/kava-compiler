@@ -15,6 +15,6 @@ function main(): void {
     const s = h(r.name, rename(r)); total = total + s.length; last = s;
     total = total + pad.length - pad.length;
   }
-  console.log(total, last, r.name);
+  print_line(`${total} ${last} ${r.name}`);
 }
 main();

@@ -17,26 +17,28 @@ function main(): void {
   const grown: i64[] = [1, 2];
   let t: i64 = 0;
   for (const p of ps) t = t * 4 + divTrunc(3000, p) % 4;
-  console.log(t);
+  print_line(`${t}`);
   let u: i32 = 0;
   for (const k of small) u = u * 3 + k;
-  console.log(u);
-  for (const v of signs) console.log(v, v * v - 1);
-  console.log(walk(ps, 4095), walk(ps, 1234567));
+  print_line(`${u}`);
+  let q: i64 = 0;
+  for (const v of signs) q = q * 100 + v * v;
+  print_line(`${q}`);
+  print_line(`${walk(ps, 4095)} ${walk(ps, 1234567)}`);
   let w: i64 = 0;
   for (const a of small) { for (const b of signs) w = w + a * b + a; }
-  console.log(w);
+  print_line(`${w}`);
   let z: i64 = 0;
   for (const g of grown) z = z + g;
   grown.push(3);
   for (const g of grown) z = z + g;
-  console.log(z);
+  print_line(`${z}`);
   let y: i64 = 0;
   for (const e of nine) { if (e > 6) break; y = y + e; }
   for (const e of nine) y = y + e;
-  console.log(y);
+  print_line(`${y}`);
   let x: i64 = 0;
   for (const n of negs) x = x * 10 + n;
-  console.log(x);
+  print_line(`${x}`);
 }
 main();

@@ -22,7 +22,7 @@ checked_edits	9	{start=240, end=246, text="{ const result ="}
 checked_edits	10	{start=249, end=249, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (fib-iterative.kava, line 2)\"); return result; }"}
 checked_edits	11	{start=262, end=267, text=""}
 body_wraps	0
-uses	28
+uses	26
 uses	0	{name="fib", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=14, role=Bound, code=Ordinary}
 uses	2	{name="a", index=11, line=3, column=7, role=Bound, code=Ordinary}
@@ -42,15 +42,13 @@ uses	15	{name="a", index=60, line=10, column=10, role=Read, code=Ordinary}
 uses	16	{name="n", index=66, line=12, column=10, role=Bound, code=Ordinary}
 uses	17	{name="n", index=72, line=12, column=22, role=Read, code=Ordinary}
 uses	18	{name="n", index=76, line=12, column=32, role=Updated, code=Ordinary}
-uses	19	{name="console", index=81, line=13, column=3, role=Read, code=Ordinary}
-uses	20	{name="log", index=83, line=13, column=11, role=Field, code=Ordinary}
-uses	21	{name="n", index=85, line=13, column=15, role=Read, code=Ordinary}
-uses	22	{name="fib", index=87, line=13, column=18, role=Read, code=Ordinary}
-uses	23	{name="n", index=89, line=13, column=22, role=Read, code=Ordinary}
-uses	24	{name="console", index=94, line=15, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=96, line=15, column=9, role=Field, code=Ordinary}
-uses	26	{name="fib", index=98, line=15, column=13, role=Read, code=Ordinary}
-uses	27	{name="fib", index=103, line=15, column=24, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=81, line=13, column=3, role=Read, code=Ordinary}
+uses	20	{name="n", index=84, line=13, column=17, role=Read, code=Ordinary}
+uses	21	{name="fib", index=86, line=13, column=22, role=Read, code=Ordinary}
+uses	22	{name="n", index=88, line=13, column=26, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=94, line=15, column=1, role=Read, code=Ordinary}
+uses	24	{name="fib", index=97, line=15, column=15, role=Read, code=Ordinary}
+uses	25	{name="fib", index=102, line=15, column=28, role=Read, code=Ordinary}
 constants	1
 constants	0	42
 ghost_names	0
@@ -63,10 +61,8 @@ bodies	0	{first=10, past=62}
 loop_bodies	2
 loop_bodies	0	{line=5, first=40, past=59}
 loop_bodies	1	{line=12, first=80, past=94}
-sites	3
+sites	1
 sites	0	{index=76, kind=Grown("n")}
-sites	1	{index=83, kind=Called("log")}
-sites	2	{index=96, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -32,7 +32,7 @@ function main(rounds: i64): void {
   for (let r: i64 = 0; r < rounds; r++) addInto(a, b);
   let checksum: i64 = 0;
   for (let i: i64 = 0; i < LENGTH; i++) checksum = (checksum + a[i] * (i + 1)) % 1000000007;
-  console.log("array_stores checksum: " + checksum + " after " + rounds + " rounds of " + LENGTH);
+  print_line("array_stores checksum: " + checksum + " after " + rounds + " rounds of " + LENGTH);
 }
 
 main(rounds);

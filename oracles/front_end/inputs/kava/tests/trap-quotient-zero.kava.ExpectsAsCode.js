@@ -4,5 +4,5 @@ function quotient(a     , b     )      {
   return divTrunc(a, b);
 }
 
-console.log(quotient(-7, 2));
-console.log(quotient(7, 0));
+print_line(`${quotient(-7, 2)}`);
+print_line(`${quotient(7, 0)}`);

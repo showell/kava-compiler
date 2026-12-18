@@ -9,4 +9,4 @@ function w() {
   u.bind(null, XS)();
 }
 w();
-console.log(XS.length);
+print_line(`${XS.length}`);

@@ -3,7 +3,7 @@ file	"integer-counters.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	198
+uses	193
 uses	0	{name="counted", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=11, column=18, role=Bound, code=Ordinary}
 uses	2	{name="n", index=7, line=12, column=9, role=Bound, code=Ordinary}
@@ -185,23 +185,18 @@ uses	177	{name="j", index=634, line=103, column=47, role=Read, code=Ordinary}
 uses	178	{name="t", index=636, line=103, column=50, role=Read, code=Ordinary}
 uses	179	{name="j", index=640, line=103, column=59, role=Read, code=Ordinary}
 uses	180	{name="main", index=647, line=106, column=10, role=Bound, code=Ordinary}
-uses	181	{name="console", index=651, line=107, column=3, role=Read, code=Ordinary}
-uses	182	{name="log", index=653, line=107, column=11, role=Field, code=Ordinary}
-uses	183	{name="counted", index=655, line=107, column=15, role=Read, code=Ordinary}
-uses	184	{name="console", index=671, line=108, column=3, role=Read, code=Ordinary}
-uses	185	{name="log", index=673, line=108, column=11, role=Field, code=Ordinary}
-uses	186	{name="grid", index=675, line=108, column=15, role=Read, code=Ordinary}
-uses	187	{name="console", index=683, line=109, column=3, role=Read, code=Ordinary}
-uses	188	{name="log", index=685, line=109, column=11, role=Field, code=Ordinary}
-uses	189	{name="edges", index=687, line=109, column=15, role=Read, code=Ordinary}
-uses	190	{name="console", index=692, line=110, column=3, role=Read, code=Ordinary}
-uses	191	{name="log", index=694, line=110, column=11, role=Field, code=Ordinary}
-uses	192	{name="demoted", index=696, line=110, column=15, role=Read, code=Ordinary}
-uses	193	{name="demoted", index=701, line=110, column=30, role=Read, code=Ordinary}
-uses	194	{name="console", index=707, line=111, column=3, role=Read, code=Ordinary}
-uses	195	{name="log", index=709, line=111, column=11, role=Field, code=Ordinary}
-uses	196	{name="edgesOfArrays", index=711, line=111, column=15, role=Read, code=Ordinary}
-uses	197	{name="main", index=722, line=114, column=1, role=Read, code=Ordinary}
+uses	181	{name="print_line", index=651, line=107, column=3, role=Read, code=Ordinary}
+uses	182	{name="counted", index=654, line=107, column=17, role=Read, code=Ordinary}
+uses	183	{name="print_line", index=671, line=108, column=3, role=Read, code=Ordinary}
+uses	184	{name="grid", index=674, line=108, column=17, role=Read, code=Ordinary}
+uses	185	{name="print_line", index=683, line=109, column=3, role=Read, code=Ordinary}
+uses	186	{name="edges", index=686, line=109, column=17, role=Read, code=Ordinary}
+uses	187	{name="print_line", index=692, line=110, column=3, role=Read, code=Ordinary}
+uses	188	{name="demoted", index=695, line=110, column=17, role=Read, code=Ordinary}
+uses	189	{name="demoted", index=700, line=110, column=34, role=Read, code=Ordinary}
+uses	190	{name="print_line", index=707, line=111, column=3, role=Read, code=Ordinary}
+uses	191	{name="edgesOfArrays", index=710, line=111, column=17, role=Read, code=Ordinary}
+uses	192	{name="main", index=722, line=114, column=1, role=Read, code=Ordinary}
 constants	12
 constants	0	7
 constants	1	157
@@ -256,7 +251,7 @@ loop_bodies	10	{line=78, first=434, past=448}
 loop_bodies	11	{line=83, first=468, past=478}
 loop_bodies	12	{line=92, first=545, past=555}
 loop_bodies	13	{line=97, first=587, past=607}
-sites	20
+sites	15
 sites	0	{index=34, kind=GrownBy("sum")}
 sites	1	{index=126, kind=GrownBy("k")}
 sites	2	{index=193, kind=Called("push")}
@@ -272,11 +267,6 @@ sites	11	{index=494, kind=Called("map")}
 sites	12	{index=547, kind=Called("push")}
 sites	13	{index=590, kind=GrownBy("letters")}
 sites	14	{index=602, kind=GrownBy("j")}
-sites	15	{index=653, kind=Called("log")}
-sites	16	{index=673, kind=Called("log")}
-sites	17	{index=685, kind=Called("log")}
-sites	18	{index=694, kind=Called("log")}
-sites	19	{index=709, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -22,53 +22,53 @@ uses	14	{name="out", index=53, line=9, column=34, role=Read, code=Ordinary}
 uses	15	{name="push", index=55, line=9, column=38, role=Field, code=Ordinary}
 uses	16	{name="fib", index=57, line=9, column=43, role=Read, code=Ordinary}
 uses	17	{name="i", index=59, line=9, column=47, role=Read, code=Ordinary}
-uses	18	{name="console", index=63, line=10, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=65, line=10, column=9, role=Field, code=Ordinary}
-uses	20	{name="out", index=69, line=10, column=27, role=Read, code=Ordinary}
-uses	21	{name="pairs", index=73, line=14, column=7, role=Bound, code=Ordinary}
-uses	22	{name="a", index=80, line=15, column=6, role=Bound, code=Ordinary}
-uses	23	{name="b", index=82, line=15, column=9, role=Bound, code=Ordinary}
-uses	24	{name="pairs", index=93, line=16, column=8, role=Read, code=Ordinary}
-uses	25	{name="length", index=95, line=16, column=14, role=Field, code=Ordinary}
-uses	26	{name="UP_TO", index=97, line=16, column=24, role=Read, code=Ordinary}
-uses	27	{name="pairs", index=100, line=17, column=3, role=Read, code=Ordinary}
-uses	28	{name="push", index=102, line=17, column=9, role=Field, code=Ordinary}
-uses	29	{name="a", index=104, line=17, column=14, role=Read, code=Ordinary}
-uses	30	{name="pairs", index=107, line=18, column=3, role=Read, code=Ordinary}
-uses	31	{name="push", index=109, line=18, column=9, role=Field, code=Ordinary}
-uses	32	{name="b", index=111, line=18, column=14, role=Read, code=Ordinary}
-uses	33	{name="a", index=115, line=19, column=4, role=Read, code=Ordinary}
-uses	34	{name="b", index=117, line=19, column=7, role=Read, code=Ordinary}
-uses	35	{name="a", index=121, line=19, column=13, role=Read, code=Ordinary}
-uses	36	{name="b", index=123, line=19, column=17, role=Read, code=Ordinary}
-uses	37	{name="a", index=125, line=19, column=20, role=Read, code=Ordinary}
-uses	38	{name="b", index=129, line=19, column=28, role=Read, code=Ordinary}
-uses	39	{name="console", index=133, line=21, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=135, line=21, column=9, role=Field, code=Ordinary}
-uses	41	{name="pairs", index=139, line=21, column=27, role=Read, code=Ordinary}
-uses	42	{name="slice", index=141, line=21, column=33, role=Field, code=Ordinary}
-uses	43	{name="UP_TO", index=145, line=21, column=42, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=63, line=10, column=1, role=Read, code=Ordinary}
+uses	19	{name="out", index=66, line=10, column=26, role=Read, code=Ordinary}
+uses	20	{name="join", index=68, line=10, column=30, role=Field, code=Ordinary}
+uses	21	{name="pairs", index=76, line=14, column=7, role=Bound, code=Ordinary}
+uses	22	{name="a", index=83, line=15, column=6, role=Bound, code=Ordinary}
+uses	23	{name="b", index=85, line=15, column=9, role=Bound, code=Ordinary}
+uses	24	{name="pairs", index=96, line=16, column=8, role=Read, code=Ordinary}
+uses	25	{name="length", index=98, line=16, column=14, role=Field, code=Ordinary}
+uses	26	{name="UP_TO", index=100, line=16, column=24, role=Read, code=Ordinary}
+uses	27	{name="pairs", index=103, line=17, column=3, role=Read, code=Ordinary}
+uses	28	{name="push", index=105, line=17, column=9, role=Field, code=Ordinary}
+uses	29	{name="a", index=107, line=17, column=14, role=Read, code=Ordinary}
+uses	30	{name="pairs", index=110, line=18, column=3, role=Read, code=Ordinary}
+uses	31	{name="push", index=112, line=18, column=9, role=Field, code=Ordinary}
+uses	32	{name="b", index=114, line=18, column=14, role=Read, code=Ordinary}
+uses	33	{name="a", index=118, line=19, column=4, role=Read, code=Ordinary}
+uses	34	{name="b", index=120, line=19, column=7, role=Read, code=Ordinary}
+uses	35	{name="a", index=124, line=19, column=13, role=Read, code=Ordinary}
+uses	36	{name="b", index=126, line=19, column=17, role=Read, code=Ordinary}
+uses	37	{name="a", index=128, line=19, column=20, role=Read, code=Ordinary}
+uses	38	{name="b", index=132, line=19, column=28, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=136, line=21, column=1, role=Read, code=Ordinary}
+uses	40	{name="pairs", index=139, line=21, column=26, role=Read, code=Ordinary}
+uses	41	{name="slice", index=141, line=21, column=32, role=Field, code=Ordinary}
+uses	42	{name="UP_TO", index=145, line=21, column=41, role=Read, code=Ordinary}
+uses	43	{name="join", index=150, line=21, column=52, role=Field, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	34
-constants	2	73
+constants	2	76
 ghost_names	0
 ghost_fields	0
 loops	2
 loops	0	{first=39, past=63}
-loops	1	{first=91, past=133}
+loops	1	{first=94, past=136}
 bodies	1
 bodies	0	{first=11, past=32}
 loop_bodies	2
 loop_bodies	0	{line=9, first=53, past=63}
-loop_bodies	1	{line=16, first=99, past=133}
+loop_bodies	1	{line=16, first=102, past=136}
 sites	6
 sites	0	{index=55, kind=Called("push")}
-sites	1	{index=65, kind=Called("log")}
-sites	2	{index=102, kind=Called("push")}
-sites	3	{index=109, kind=Called("push")}
-sites	4	{index=135, kind=Called("log")}
-sites	5	{index=141, kind=Called("slice")}
+sites	1	{index=68, kind=Called("join")}
+sites	2	{index=105, kind=Called("push")}
+sites	3	{index=112, kind=Called("push")}
+sites	4	{index=141, kind=Called("slice")}
+sites	5	{index=150, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

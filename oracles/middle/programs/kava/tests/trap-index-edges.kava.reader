@@ -35,7 +35,7 @@ checked_edits	17	{start=671, end=676, text=""}
 checked_edits	18	{start=730, end=736, text="{ const result ="}
 checked_edits	19	{start=743, end=743, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-index-edges.kava, line 18)\"); return result; }"}
 body_wraps	0
-uses	50
+uses	47
 uses	0	{name="edges", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=4, column=34, role=Bound, code=Ordinary}
@@ -77,15 +77,12 @@ uses	37	{name="cells", index=165, line=21, column=9, role=Read, code=Ordinary}
 uses	38	{name="i", index=167, line=21, column=15, role=Read, code=Ordinary}
 uses	39	{name="count", index=170, line=21, column=19, role=Updated, code=Ordinary}
 uses	40	{name="count", index=175, line=23, column=10, role=Read, code=Ordinary}
-uses	41	{name="console", index=178, line=25, column=1, role=Read, code=Ordinary}
-uses	42	{name="log", index=180, line=25, column=9, role=Field, code=Ordinary}
-uses	43	{name="edges", index=182, line=25, column=13, role=Read, code=Ordinary}
-uses	44	{name="console", index=196, line=26, column=1, role=Read, code=Ordinary}
-uses	45	{name="log", index=198, line=26, column=9, role=Field, code=Ordinary}
-uses	46	{name="upto", index=200, line=26, column=13, role=Read, code=Ordinary}
-uses	47	{name="console", index=214, line=27, column=1, role=Read, code=Ordinary}
-uses	48	{name="log", index=216, line=27, column=9, role=Field, code=Ordinary}
-uses	49	{name="upto", index=218, line=27, column=13, role=Read, code=Ordinary}
+uses	41	{name="print_line", index=178, line=25, column=1, role=Read, code=Ordinary}
+uses	42	{name="edges", index=181, line=25, column=15, role=Read, code=Ordinary}
+uses	43	{name="print_line", index=196, line=26, column=1, role=Read, code=Ordinary}
+uses	44	{name="upto", index=199, line=26, column=15, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=214, line=27, column=1, role=Read, code=Ordinary}
+uses	46	{name="upto", index=217, line=27, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -99,11 +96,8 @@ bodies	2	{first=139, past=177}
 loop_bodies	2
 loop_bodies	0	{line=6, first=39, past=99}
 loop_bodies	1	{line=20, first=162, past=174}
-sites	4
+sites	1
 sites	0	{index=66, kind=Called("push")}
-sites	1	{index=180, kind=Called("log")}
-sites	2	{index=198, kind=Called("log")}
-sites	3	{index=216, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

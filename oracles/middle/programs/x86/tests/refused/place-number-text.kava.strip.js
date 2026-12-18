@@ -3,5 +3,5 @@
 // 1.5 (a place of 1): x86 reads only a sign and up to 15 digits exactly, so
 // it stops by name; places given as such digits, null, a boolean or
 // undefined are made numbers (x86/tests/odd-places.kava).
-console.log("abcd".substring("1", 4));
-console.log("abcd".substring("1.5", 4));
+console.log(`${"abcd".substring("1", 4)}`);
+console.log(`${"abcd".substring("1.5", 4)}`);

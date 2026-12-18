@@ -11,4 +11,4 @@ function makeRandom(seed) {
 
 const random = makeRandom(2026);
 const drawn      = random(10);
-console.log(drawn);
+print_line(`${drawn}`);

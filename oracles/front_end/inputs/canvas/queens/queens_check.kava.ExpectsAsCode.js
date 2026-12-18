@@ -32,12 +32,12 @@ function ledger_text(l        )         {
 function main()       {
 	const times           = [0, 2, 5, 9, 14, 21, 30, 38, 41, 44, 47, 52, 58, 66, 70, 75, 90, 110, 130, 170, 175.5, 200];
 	for (const t of times) {
-		console.log("t=" + t);
-		for (const q of frame(t, 960, 600)) console.log(poly_text(q));
-		for (const q of frame(t, 400, 800)) console.log(poly_text(q));
-		console.log(hud_text(hud(t)));
-		console.log(strip_text(strip(t)));
-		console.log(ledger_text(ledger(t)));
+		print_line(`${"t=" + t}`);
+		for (const q of frame(t, 960, 600)) print_line(`${poly_text(q)}`);
+		for (const q of frame(t, 400, 800)) print_line(`${poly_text(q)}`);
+		print_line(`${hud_text(hud(t))}`);
+		print_line(`${strip_text(strip(t))}`);
+		print_line(`${ledger_text(ledger(t))}`);
 	}
 }
 

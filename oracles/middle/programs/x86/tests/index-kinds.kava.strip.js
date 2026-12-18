@@ -3,4 +3,4 @@
 // leading zero, a sign or a fraction, stop in refused/index-key-*.kava).
 const d = [10, 20, 30];
 console.log("before");
-console.log(d["1"]);
+console.log(`${d["1"]}`);

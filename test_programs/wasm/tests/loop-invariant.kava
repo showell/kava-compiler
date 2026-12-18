@@ -31,4 +31,4 @@ function changing(a, n) {
   }
   return sum;
 }
-console.log(grid(4, 5), sevens(6, 4), never(9007199254740991, 9007199254740991, 0), changing(2, 3));
+print_line(`${grid(4, 5)} ${sevens(6, 4)} ${never(9007199254740991, 9007199254740991, 0)} ${changing(2, 3)}`);

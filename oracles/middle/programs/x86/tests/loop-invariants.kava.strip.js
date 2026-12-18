@@ -10,7 +10,7 @@ function sum(a) {
   for (let i = 0; i < a.length; i++) s = s + a[i];
   return s;
 }
-console.log(sum([3, 1, 4, 1, 5, 9, 2, 6]), sum([]), sum([0.5, 0.25]) * 4, sum([-0]));
+console.log(`${sum([3, 1, 4, 1, 5, 9, 2, 6])} ${sum([])} ${sum([0.5, 0.25]) * 4} ${sum([-0])}`);
 
 // Kept by the outer loop for both inner loops: two arrays, read together.
 function dot(x, y) {
@@ -21,7 +21,7 @@ function dot(x, y) {
   }
   return d;
 }
-console.log(dot([1, 2, 3], [4, 5, 6]), dot([], []));
+console.log(`${dot([1, 2, 3], [4, 5, 6])} ${dot([], [])}`);
 
 // Kept, and read past its end: the item read's slow way gives `undefined`.
 function past(a) {
@@ -29,7 +29,7 @@ function past(a) {
   for (let i = 0; i <= a.length; i++) s = s + a[i] + ",";
   return s;
 }
-console.log(past(["x", "y"]), past([]));
+console.log(`${past(["x", "y"])} ${past([])}`);
 
 // Nested: the outer loop keeps the matrix, and each inner loop keeps the
 // row the outer one set before it, loaded again at each way in.
@@ -41,7 +41,7 @@ function total(m) {
   }
   return s;
 }
-console.log(total([[1, 2], [], [3, 4, 5], [6]]));
+console.log(`${total([[1, 2], [], [3, 4, 5], [6]])}`);
 
 // A `while` whose `continue` jumps back to its head, past the loads.
 function evens(a) {
@@ -55,7 +55,7 @@ function evens(a) {
   }
   return n;
 }
-console.log(evens([1, 2, 3, 4, 5, 6, 8]));
+console.log(`${evens([1, 2, 3, 4, 5, 6, 8])}`);
 
 // Resized in the loop by a push: not kept, so each trip reads the length
 // the push left.
@@ -67,7 +67,7 @@ function grow(a) {
   }
   return n;
 }
-console.log(grow([3, 1]));
+console.log(`${grow([3, 1])}`);
 
 // Resized by a write one past the end, and shrunk by `pop` in a call.
 function append(a) {
@@ -85,7 +85,7 @@ function shrink(a) {
   }
   return s;
 }
-console.log(append([7]), shrink([1, 2, 3, 4, 5, 6]));
+console.log(`${append([7])} ${shrink([1, 2, 3, 4, 5, 6])}`);
 
 // Reassigned in the loop: the slot is written, so nothing is kept.
 function swapping(a, b) {
@@ -97,7 +97,7 @@ function swapping(a, b) {
   }
   return s;
 }
-console.log(swapping([1, 2, 3], [9]));
+console.log(`${swapping([1, 2, 3], [9])}`);
 
 // A loop whose head a jump from before reaches (the `&&`'s skip lands on
 // the condition the loop tests again).
@@ -110,7 +110,7 @@ function guarded(a, go) {
   }
   return s;
 }
-console.log(guarded([5, 6, 7], true), guarded([5, 6, 7], false));
+console.log(`${guarded([5, 6, 7], true)} ${guarded([5, 6, 7], false)}`);
 
 // Versioned loops: an array held in an object, guarded Int32 in the fast
 // copy, which keeps its facts. A fraction fails the guard at the entry; a
@@ -122,11 +122,11 @@ function held(st) {
   for (let i = 0; i < st.n; i++) s = s + a[i];
   return s;
 }
-console.log(held({ a: [1, 2, 3, 4], n: 4 }), held({ a: [1, 2.5, 3.5], n: 3 }), held({ a: [1, 2], n: 4 }));
+console.log(`${held({ a: [1, 2, 3, 4], n: 4 })} ${held({ a: [1, 2.5, 3.5], n: 3 })} ${held({ a: [1, 2], n: 4 })}`);
 function scaled(st) {
   const a = st.a;
   for (let i = 0; i < st.n; i++) a[i] = a[i] * st.k;
   return a;
 }
-console.log(scaled({ a: [1, 2, 3], n: 3, k: 2 }), scaled({ a: [2, 4, 6], n: 3, k: 2.5 }));
-console.log(scaled({ a: [1, 2, 3], n: 3, k: 2147483648 }));
+console.log(`${scaled({ a: [1, 2, 3], n: 3, k: 2 })} ${scaled({ a: [2, 4, 6], n: 3, k: 2.5 })}`);
+console.log(`${scaled({ a: [1, 2, 3], n: 3, k: 2147483648 })}`);

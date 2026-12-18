@@ -20,9 +20,9 @@ for (let i = 0; i < prime.length; i++) {
     list = list + i + " ";
   }
 }
-console.log(count, list);
+console.log(`${count} ${list}`);
 const flags = [true, false, true];
 flags.push(!flags[1]);
 flags[0] = flags[0] === true && flags[1] === true;
-for (const f of flags) console.log(f);
-console.log(flags[3] === true, flags.length);
+for (const f of flags) console.log(`${f}`);
+console.log(`${flags[3] === true} ${flags.length}`);

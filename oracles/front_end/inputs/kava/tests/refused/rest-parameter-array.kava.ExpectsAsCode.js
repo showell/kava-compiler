@@ -1,4 +1,4 @@
-// refused: type: `a` is i32[], and an item of `g`'s rest parameter `xs` is i32: each argument there is one item: pass its items one by one (line 10, column 15)
+// refused: type: `a` is i32[], and an item of `g`'s rest parameter `xs` is i32: each argument there is one item: pass its items one by one (line 10, column 17)
 // A rest parameter takes each argument as an item: `g(a)` makes `xs` the
 // array `[a]`, so `xs[0]` is an array, not the i32 its type says. The fix,
 // `g(a[0])`, passes the items one by one (a spread into typed parameters is
@@ -7,4 +7,4 @@ function g(...xs       )      {
   return xs[0] * 2;
 }
 const a        = [3];
-console.log(g(a));
+print_line(`${g(a)}`);

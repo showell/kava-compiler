@@ -3,31 +3,29 @@ file	"string-char-codes.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	24
+uses	22
 uses	0	{name="t", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=5, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=7, line=5, column=9, role=Field, code=Ordinary}
-uses	3	{name="t", index=9, line=5, column=13, role=Read, code=Ordinary}
-uses	4	{name="charCodeAt", index=11, line=5, column=15, role=Field, code=Ordinary}
-uses	5	{name="t", index=16, line=5, column=30, role=Read, code=Ordinary}
-uses	6	{name="charCodeAt", index=18, line=5, column=32, role=Field, code=Ordinary}
-uses	7	{name="t", index=23, line=5, column=47, role=Read, code=Ordinary}
-uses	8	{name="charCodeAt", index=25, line=5, column=49, role=Field, code=Ordinary}
-uses	9	{name="t", index=30, line=5, column=64, role=Read, code=Ordinary}
-uses	10	{name="charCodeAt", index=32, line=5, column=66, role=Field, code=Ordinary}
-uses	11	{name="t", index=37, line=5, column=81, role=Read, code=Ordinary}
-uses	12	{name="charCodeAt", index=39, line=5, column=83, role=Field, code=Ordinary}
-uses	13	{name="t", index=44, line=5, column=98, role=Read, code=Ordinary}
-uses	14	{name="charCodeAt", index=46, line=5, column=100, role=Field, code=Ordinary}
-uses	15	{name="console", index=52, line=6, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=54, line=6, column=9, role=Field, code=Ordinary}
-uses	17	{name="t", index=56, line=6, column=13, role=Read, code=Ordinary}
-uses	18	{name="charCodeAt", index=58, line=6, column=15, role=Field, code=Ordinary}
-uses	19	{name="t", index=63, line=6, column=30, role=Read, code=Ordinary}
-uses	20	{name="charCodeAt", index=65, line=6, column=32, role=Field, code=Ordinary}
-uses	21	{name="charCodeAt", index=73, line=6, column=51, role=Field, code=Ordinary}
-uses	22	{name="charCodeAt", index=80, line=6, column=72, role=Field, code=Ordinary}
-uses	23	{name="charCodeAt", index=87, line=6, column=93, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=5, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="t", index=8, line=5, column=15, role=Read, code=Ordinary}
+uses	3	{name="charCodeAt", index=10, line=5, column=17, role=Field, code=Ordinary}
+uses	4	{name="t", index=15, line=5, column=34, role=Read, code=Ordinary}
+uses	5	{name="charCodeAt", index=17, line=5, column=36, role=Field, code=Ordinary}
+uses	6	{name="t", index=22, line=5, column=53, role=Read, code=Ordinary}
+uses	7	{name="charCodeAt", index=24, line=5, column=55, role=Field, code=Ordinary}
+uses	8	{name="t", index=29, line=5, column=72, role=Read, code=Ordinary}
+uses	9	{name="charCodeAt", index=31, line=5, column=74, role=Field, code=Ordinary}
+uses	10	{name="t", index=36, line=5, column=91, role=Read, code=Ordinary}
+uses	11	{name="charCodeAt", index=38, line=5, column=93, role=Field, code=Ordinary}
+uses	12	{name="t", index=43, line=5, column=110, role=Read, code=Ordinary}
+uses	13	{name="charCodeAt", index=45, line=5, column=112, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=52, line=6, column=1, role=Read, code=Ordinary}
+uses	15	{name="t", index=55, line=6, column=15, role=Read, code=Ordinary}
+uses	16	{name="charCodeAt", index=57, line=6, column=17, role=Field, code=Ordinary}
+uses	17	{name="t", index=62, line=6, column=34, role=Read, code=Ordinary}
+uses	18	{name="charCodeAt", index=64, line=6, column=36, role=Field, code=Ordinary}
+uses	19	{name="charCodeAt", index=72, line=6, column=57, role=Field, code=Ordinary}
+uses	20	{name="charCodeAt", index=79, line=6, column=80, role=Field, code=Ordinary}
+uses	21	{name="charCodeAt", index=86, line=6, column=103, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -35,20 +33,18 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	13
-sites	0	{index=7, kind=Called("log")}
-sites	1	{index=11, kind=Called("charCodeAt")}
-sites	2	{index=18, kind=Called("charCodeAt")}
-sites	3	{index=25, kind=Called("charCodeAt")}
-sites	4	{index=32, kind=Called("charCodeAt")}
-sites	5	{index=39, kind=Called("charCodeAt")}
-sites	6	{index=46, kind=Called("charCodeAt")}
-sites	7	{index=54, kind=Called("log")}
-sites	8	{index=58, kind=Called("charCodeAt")}
-sites	9	{index=65, kind=Called("charCodeAt")}
-sites	10	{index=73, kind=Called("charCodeAt")}
-sites	11	{index=80, kind=Called("charCodeAt")}
-sites	12	{index=87, kind=Called("charCodeAt")}
+sites	11
+sites	0	{index=10, kind=Called("charCodeAt")}
+sites	1	{index=17, kind=Called("charCodeAt")}
+sites	2	{index=24, kind=Called("charCodeAt")}
+sites	3	{index=31, kind=Called("charCodeAt")}
+sites	4	{index=38, kind=Called("charCodeAt")}
+sites	5	{index=45, kind=Called("charCodeAt")}
+sites	6	{index=57, kind=Called("charCodeAt")}
+sites	7	{index=64, kind=Called("charCodeAt")}
+sites	8	{index=72, kind=Called("charCodeAt")}
+sites	9	{index=79, kind=Called("charCodeAt")}
+sites	10	{index=86, kind=Called("charCodeAt")}
 cost_claims	0
 loop_claims	0
 sizes	0

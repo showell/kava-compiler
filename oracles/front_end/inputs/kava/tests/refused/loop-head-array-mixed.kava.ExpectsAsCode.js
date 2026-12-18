@@ -7,4 +7,4 @@ function total(a     , b     )      {
   for (const k of [a, b]) t = t + k;
   return t;
 }
-console.log(total(1, 2));
+print_line(`${total(1, 2)}`);

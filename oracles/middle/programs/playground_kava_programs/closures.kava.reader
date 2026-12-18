@@ -3,7 +3,7 @@ file	"closures.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	30
+uses	29
 uses	0	{name="counter", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="count", index=6, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="count", index=18, line=4, column=24, role=Updated, code=Ordinary}
@@ -16,48 +16,46 @@ uses	8	{name="c", index=42, line=7, column=9, role=Read, code=Ordinary}
 uses	9	{name="up", index=44, line=7, column=11, role=Field, code=Ordinary}
 uses	10	{name="c", index=48, line=7, column=17, role=Read, code=Ordinary}
 uses	11	{name="up", index=50, line=7, column=19, role=Field, code=Ordinary}
-uses	12	{name="console", index=54, line=8, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=56, line=8, column=9, role=Field, code=Ordinary}
-uses	14	{name="c", index=60, line=8, column=23, role=Read, code=Ordinary}
-uses	15	{name="get", index=62, line=8, column=25, role=Field, code=Ordinary}
-uses	16	{name="fs", index=68, line=10, column=7, role=Bound, code=Ordinary}
-uses	17	{name="i", index=76, line=11, column=10, role=Bound, code=Ordinary}
-uses	18	{name="i", index=80, line=11, column=17, role=Read, code=Ordinary}
-uses	19	{name="i", index=84, line=11, column=24, role=Updated, code=Ordinary}
-uses	20	{name="fs", index=87, line=11, column=29, role=Read, code=Ordinary}
-uses	21	{name="push", index=89, line=11, column=32, role=Field, code=Ordinary}
-uses	22	{name="i", index=94, line=11, column=43, role=Read, code=Ordinary}
-uses	23	{name="i", index=96, line=11, column=47, role=Read, code=Ordinary}
-uses	24	{name="console", index=99, line=12, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=101, line=12, column=9, role=Field, code=Ordinary}
-uses	26	{name="fs", index=103, line=12, column=13, role=Read, code=Ordinary}
-uses	27	{name="map", index=105, line=12, column=16, role=Field, code=Ordinary}
-uses	28	{name="f", index=108, line=12, column=21, role=Bound, code=Ordinary}
-uses	29	{name="f", index=111, line=12, column=27, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=54, line=8, column=1, role=Read, code=Ordinary}
+uses	13	{name="c", index=57, line=8, column=22, role=Read, code=Ordinary}
+uses	14	{name="get", index=59, line=8, column=24, role=Field, code=Ordinary}
+uses	15	{name="fs", index=66, line=10, column=7, role=Bound, code=Ordinary}
+uses	16	{name="i", index=74, line=11, column=10, role=Bound, code=Ordinary}
+uses	17	{name="i", index=78, line=11, column=17, role=Read, code=Ordinary}
+uses	18	{name="i", index=82, line=11, column=24, role=Updated, code=Ordinary}
+uses	19	{name="fs", index=85, line=11, column=29, role=Read, code=Ordinary}
+uses	20	{name="push", index=87, line=11, column=32, role=Field, code=Ordinary}
+uses	21	{name="i", index=92, line=11, column=43, role=Read, code=Ordinary}
+uses	22	{name="i", index=94, line=11, column=47, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=97, line=12, column=1, role=Read, code=Ordinary}
+uses	24	{name="fs", index=99, line=12, column=12, role=Read, code=Ordinary}
+uses	25	{name="map", index=101, line=12, column=15, role=Field, code=Ordinary}
+uses	26	{name="f", index=104, line=12, column=20, role=Bound, code=Ordinary}
+uses	27	{name="f", index=107, line=12, column=26, role=Read, code=Ordinary}
+uses	28	{name="join", index=112, line=12, column=31, role=Field, code=Ordinary}
 constants	2
 constants	0	30
-constants	1	68
+constants	1	66
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=73, past=99}
+loops	0	{first=71, past=97}
 bodies	5
 bodies	0	{first=17, past=19}
 bodies	1	{first=25, past=26}
 bodies	2	{first=5, past=28}
-bodies	3	{first=94, past=97}
-bodies	4	{first=111, past=114}
+bodies	3	{first=92, past=95}
+bodies	4	{first=107, past=110}
 loop_bodies	1
-loop_bodies	0	{line=11, first=87, past=99}
-sites	8
+loop_bodies	0	{line=11, first=85, past=97}
+sites	7
 sites	0	{index=38, kind=Called("up")}
 sites	1	{index=44, kind=Called("up")}
 sites	2	{index=50, kind=Called("up")}
-sites	3	{index=56, kind=Called("log")}
-sites	4	{index=62, kind=Called("get")}
-sites	5	{index=89, kind=Called("push")}
-sites	6	{index=101, kind=Called("log")}
-sites	7	{index=105, kind=Called("map")}
+sites	3	{index=59, kind=Called("get")}
+sites	4	{index=87, kind=Called("push")}
+sites	5	{index=101, kind=Called("map")}
+sites	6	{index=112, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -67,8 +65,8 @@ bodies_typed	5
 bodies_typed	0	{first=17, past=19, typed=false}
 bodies_typed	1	{first=25, past=26, typed=false}
 bodies_typed	2	{first=5, past=28, typed=false}
-bodies_typed	3	{first=94, past=97, typed=false}
-bodies_typed	4	{first=111, past=114, typed=false}
+bodies_typed	3	{first=92, past=95, typed=false}
+bodies_typed	4	{first=107, past=110, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

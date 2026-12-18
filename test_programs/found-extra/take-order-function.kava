@@ -4,4 +4,4 @@ const a = xs.take(0);
 function pop(inout q) {
   return q.take(0);
 }
-console.log(a.length, pop(inout xs).length);
+print_line(`${a.length} ${pop(inout xs).length}`);

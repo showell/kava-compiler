@@ -3,35 +3,21 @@ file	"boolean-printing.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	14
-uses	0	{name="console", index=0, line=3, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=3, column=9, role=Field, code=Ordinary}
-uses	2	{name="console", index=7, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="log", index=9, line=4, column=9, role=Field, code=Ordinary}
-uses	4	{name="console", index=14, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=16, line=5, column=9, role=Field, code=Ordinary}
-uses	6	{name="console", index=27, line=6, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=6, column=9, role=Field, code=Ordinary}
-uses	8	{name="console", index=40, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=42, line=7, column=9, role=Field, code=Ordinary}
-uses	10	{name="console", index=59, line=8, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=61, line=8, column=9, role=Field, code=Ordinary}
-uses	12	{name="console", index=69, line=9, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=71, line=9, column=9, role=Field, code=Ordinary}
+uses	7
+uses	0	{name="print_line", index=0, line=3, column=1, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=7, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=14, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=27, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=38, line=7, column=1, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=53, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=63, line=9, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	7
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=9, kind=Called("log")}
-sites	2	{index=16, kind=Called("log")}
-sites	3	{index=29, kind=Called("log")}
-sites	4	{index=42, kind=Called("log")}
-sites	5	{index=61, kind=Called("log")}
-sites	6	{index=71, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

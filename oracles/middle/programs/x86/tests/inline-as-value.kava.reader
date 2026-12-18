@@ -3,7 +3,7 @@ file	"inline-as-value.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	25
+uses	24
 uses	0	{name="inc", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=14, role=Bound, code=Ordinary}
 uses	2	{name="x", index=7, line=6, column=10, role=Read, code=Ordinary}
@@ -20,15 +20,14 @@ uses	12	{name="inc", index=46, line=11, column=51, role=Read, code=Ordinary}
 uses	13	{name="i", index=48, line=11, column=55, role=Read, code=Ordinary}
 uses	14	{name="holder", index=52, line=12, column=9, role=Bound, code=Ordinary}
 uses	15	{name="inc", index=57, line=12, column=23, role=Read, code=Ordinary}
-uses	16	{name="console", index=60, line=13, column=3, role=Read, code=Ordinary}
-uses	17	{name="log", index=62, line=13, column=11, role=Field, code=Ordinary}
-uses	18	{name="n", index=64, line=13, column=15, role=Read, code=Ordinary}
-uses	19	{name="map", index=74, line=13, column=28, role=Field, code=Ordinary}
-uses	20	{name="inc", index=76, line=13, column=32, role=Read, code=Ordinary}
-uses	21	{name="holder", index=79, line=13, column=38, role=Read, code=Ordinary}
-uses	22	{name="f", index=81, line=13, column=45, role=Field, code=Ordinary}
-uses	23	{name="inc", index=86, line=13, column=52, role=Read, code=Ordinary}
-uses	24	{name="main", index=90, line=16, column=1, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=60, line=13, column=3, role=Read, code=Ordinary}
+uses	17	{name="n", index=63, line=13, column=17, role=Read, code=Ordinary}
+uses	18	{name="map", index=73, line=13, column=32, role=Field, code=Ordinary}
+uses	19	{name="inc", index=75, line=13, column=36, role=Read, code=Ordinary}
+uses	20	{name="holder", index=78, line=13, column=44, role=Read, code=Ordinary}
+uses	21	{name="f", index=80, line=13, column=51, role=Field, code=Ordinary}
+uses	22	{name="inc", index=85, line=13, column=60, role=Read, code=Ordinary}
+uses	23	{name="main", index=90, line=16, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	52
 ghost_names	0
@@ -40,11 +39,10 @@ bodies	0	{first=6, past=11}
 bodies	1	{first=17, past=89}
 loop_bodies	1
 loop_bodies	0	{line=11, first=39, past=51}
-sites	4
+sites	3
 sites	0	{index=35, kind=GrownBy("i")}
-sites	1	{index=62, kind=Called("log")}
-sites	2	{index=74, kind=Called("map")}
-sites	3	{index=81, kind=Called("f")}
+sites	1	{index=73, kind=Called("map")}
+sites	2	{index=80, kind=Called("f")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -14,8 +14,8 @@ expression	0	5	26	Call	i64
 expression	1	6	20	Binary	i64
 expression	2	7	12	Binary	string
 expression	3	7	18	Binary	string
-expression	4	10	18	Call	string
-expression	5	10	19	Unary	i64
-expression	6	11	18	Call	string
+expression	4	10	17	Call	string
+expression	5	10	18	Unary	i64
+expression	6	11	17	Call	string
 signatures	1
 signature	0	4	1	"split"	Proved(string)	[("a", Proved(i64)), ("b", Proved(i64))]

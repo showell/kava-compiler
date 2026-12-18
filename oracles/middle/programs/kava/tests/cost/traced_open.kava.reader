@@ -163,7 +163,7 @@ checked_edits	97	{start=2933, end=2939, text="{ const result ="}
 checked_edits	98	{start=2943, end=2943, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (traced_open.kava, line 97)\"); return result; }"}
 checked_edits	99	{start=2947, end=2960, text="function $kava_size_searched"}
 body_wraps	0
-uses	227
+uses	226
 uses	0	{name="copied", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=10, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=10, column=45, role=Read, code=Clausal}
@@ -380,17 +380,16 @@ uses	212	{name="n", index=841, line=108, column=32, role=Read, code=Ordinary}
 uses	213	{name="_", index=845, line=108, column=38, role=Bound, code=Ordinary}
 uses	214	{name="i", index=847, line=108, column=41, role=Bound, code=Ordinary}
 uses	215	{name="i", index=850, line=108, column=47, role=Read, code=Ordinary}
-uses	216	{name="console", index=855, line=111, column=1, role=Read, code=Ordinary}
-uses	217	{name="log", index=857, line=111, column=9, role=Field, code=Ordinary}
-uses	218	{name="searched", index=859, line=111, column=13, role=Read, code=Ordinary}
-uses	219	{name="listed", index=868, line=111, column=31, role=Read, code=Ordinary}
-uses	220	{name="boxed", index=877, line=111, column=47, role=Read, code=Ordinary}
-uses	221	{name="copied", index=886, line=111, column=62, role=Read, code=Ordinary}
-uses	222	{name="chosen", index=895, line=111, column=78, role=Read, code=Ordinary}
-uses	223	{name="halved", index=908, line=111, column=99, role=Read, code=Ordinary}
-uses	224	{name="counted", index=919, line=111, column=118, role=Read, code=Ordinary}
-uses	225	{name="span", index=928, line=111, column=135, role=Read, code=Ordinary}
-uses	226	{name="sliced", index=935, line=111, column=147, role=Read, code=Ordinary}
+uses	216	{name="print_line", index=855, line=111, column=1, role=Read, code=Ordinary}
+uses	217	{name="searched", index=858, line=111, column=15, role=Read, code=Ordinary}
+uses	218	{name="listed", index=867, line=111, column=35, role=Read, code=Ordinary}
+uses	219	{name="boxed", index=876, line=111, column=53, role=Read, code=Ordinary}
+uses	220	{name="copied", index=885, line=111, column=70, role=Read, code=Ordinary}
+uses	221	{name="chosen", index=894, line=111, column=88, role=Read, code=Ordinary}
+uses	222	{name="halved", index=907, line=111, column=111, role=Read, code=Ordinary}
+uses	223	{name="counted", index=918, line=111, column=132, role=Read, code=Ordinary}
+uses	224	{name="span", index=927, line=111, column=151, role=Read, code=Ordinary}
+uses	225	{name="sliced", index=934, line=111, column=165, role=Read, code=Ordinary}
 constants	10
 constants	0	20
 constants	1	41
@@ -454,7 +453,7 @@ loop_bodies	6	{line=77, first=616, past=620}
 loop_bodies	7	{line=88, first=707, past=714}
 loop_bodies	8	{line=87, first=690, past=715}
 loop_bodies	9	{line=100, first=789, past=822}
-sites	18
+sites	17
 sites	0	{index=27, kind=Spread}
 sites	1	{index=45, kind=Grown("s")}
 sites	2	{index=63, kind=Called("from")}
@@ -472,7 +471,6 @@ sites	13	{index=634, kind=Called("from")}
 sites	14	{index=707, kind=Grown("s")}
 sites	15	{index=729, kind=Called("from")}
 sites	16	{index=836, kind=Called("from")}
-sites	17	{index=857, kind=Called("log")}
 cost_claims	9
 cost_claims	0	{name="copied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=10, column=33}, body=Framed({open=774, close=864}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=10, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="chosen", claim={over=Over({class=Linear, size={text="xs.length + ys.length", terms=[Plain({root="xs", measure=Length}), Plain({root="ys", measure=Length})]}}), token=99, line=21, column=44}, body=Framed({open=1017, close=1124}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=21, index=85}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=21, index=91}], result_said=true, bound_to=""}

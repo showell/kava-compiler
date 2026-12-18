@@ -15,4 +15,4 @@ function fewer(k) {
   return t;
 }
 
-console.log(fewer(5));
+console.log(`${fewer(5)}`);

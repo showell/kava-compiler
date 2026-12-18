@@ -3,4 +3,4 @@ function give(s) {
   s = s + "!";
   return s;
 }
-console.log(give("a"));
+console.log(`${give("a")}`);

@@ -30,6 +30,6 @@ function main(): void {
     for (const row of xs) for (const v of row) t = t + v;
     for (const v of m.get("b")) t = t + v;
   }
-  console.log(t);
+  print_line(`${t}`);
 }
 main();

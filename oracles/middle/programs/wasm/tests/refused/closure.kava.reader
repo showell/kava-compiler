@@ -3,14 +3,13 @@ file	"closure.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="count", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="bump", index=6, line=3, column=10, role=Bound, code=Ordinary}
 uses	2	{name="count", index=10, line=4, column=3, role=Updated, code=Ordinary}
 uses	3	{name="count", index=15, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="console", index=18, line=7, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=20, line=7, column=9, role=Field, code=Ordinary}
-uses	6	{name="bump", index=22, line=7, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=18, line=7, column=1, role=Read, code=Ordinary}
+uses	5	{name="bump", index=21, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -18,9 +17,8 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=17}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=10, kind=Grown("count")}
-sites	1	{index=20, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

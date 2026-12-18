@@ -3,4 +3,4 @@ function f() {
   const xs           = [1];
   return xs;
 }
-console.log(f());
+print_line(`${f()}`);

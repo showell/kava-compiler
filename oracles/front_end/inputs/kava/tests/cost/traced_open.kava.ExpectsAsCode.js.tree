@@ -905,19 +905,27 @@ a	287	at	97	1
 a	286	2	Local	0	8
 n	1	statements	Expression
 n	341	1	Call
-n	342	1	Member
-n	343	1	Name
-a	344	1	console
-a	344	2	Global	0
-a	344	3	111	1
-a	343	2	log
-a	343	3	111	8
+n	342	1	Name
+a	343	1	print_line
+a	343	2	Global	19
+a	343	3	111	1
 n	342	2	Single
-n	345	1	Call
+n	344	1	Template
+a	345	1	
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	 
+a	345	1	
+n	345	2	Call
 n	346	1	Name
 a	347	1	searched
 a	347	2	Local	0	8
-a	347	3	111	13
+a	347	3	111	15
 n	346	2	Single
 n	348	1	ArrayLit
 n	349	1	Single
@@ -928,181 +936,182 @@ n	349	1	Single
 n	352	1	Number
 a	353	1	4000000000000000
 a	353	2	Integer
-a	349	2	111	22
-a	346	3	111	21
-n	342	2	Single
-n	354	1	Call
-n	355	1	Name
-a	356	1	listed
-a	356	2	Local	0	7
-a	356	3	111	31
-n	355	2	Single
-n	357	1	ArrayLit
-n	358	1	Single
-n	359	1	Number
-a	360	1	3ff0000000000000
-a	360	2	Integer
-n	358	1	Single
-n	361	1	Number
-a	362	1	4000000000000000
-a	362	2	Integer
-a	358	2	111	38
-a	355	3	111	37
-n	342	2	Single
-n	363	1	Call
-n	364	1	Name
-a	365	1	boxed
-a	365	2	Local	0	6
-a	365	3	111	47
-n	364	2	Single
-n	366	1	ArrayLit
-n	367	1	Single
+a	349	2	111	24
+a	346	3	111	23
+n	345	2	Call
+n	354	1	Name
+a	355	1	listed
+a	355	2	Local	0	7
+a	355	3	111	35
+n	354	2	Single
+n	356	1	ArrayLit
+n	357	1	Single
+n	358	1	Number
+a	359	1	3ff0000000000000
+a	359	2	Integer
+n	357	1	Single
+n	360	1	Number
+a	361	1	4000000000000000
+a	361	2	Integer
+a	357	2	111	42
+a	354	3	111	41
+n	345	2	Call
+n	362	1	Name
+a	363	1	boxed
+a	363	2	Local	0	6
+a	363	3	111	53
+n	362	2	Single
+n	364	1	ArrayLit
+n	365	1	Single
+n	366	1	Number
+a	367	1	3ff0000000000000
+a	367	2	Integer
+n	365	1	Single
 n	368	1	Number
-a	369	1	3ff0000000000000
+a	369	1	4000000000000000
 a	369	2	Integer
-n	367	1	Single
-n	370	1	Number
-a	371	1	4000000000000000
-a	371	2	Integer
-a	367	2	111	53
-a	364	3	111	52
-n	342	2	Single
-n	372	1	Call
-n	373	1	Name
-a	374	1	copied
-a	374	2	Local	0	0
-a	374	3	111	62
-n	373	2	Single
-n	375	1	ArrayLit
-n	376	1	Single
-n	377	1	Number
-a	378	1	3ff0000000000000
-a	378	2	Integer
-n	376	1	Single
-n	379	1	Number
-a	380	1	4000000000000000
-a	380	2	Integer
-a	376	2	111	69
-a	373	3	111	68
-n	342	2	Single
-n	381	1	Call
-n	382	1	Name
-a	383	1	chosen
-a	383	2	Local	0	1
-a	383	3	111	78
-n	382	2	Single
+a	365	2	111	59
+a	362	3	111	58
+n	345	2	Call
+n	370	1	Name
+a	371	1	copied
+a	371	2	Local	0	0
+a	371	3	111	70
+n	370	2	Single
+n	372	1	ArrayLit
+n	373	1	Single
+n	374	1	Number
+a	375	1	3ff0000000000000
+a	375	2	Integer
+n	373	1	Single
+n	376	1	Number
+a	377	1	4000000000000000
+a	377	2	Integer
+a	373	2	111	77
+a	370	3	111	76
+n	345	2	Call
+n	378	1	Name
+a	379	1	chosen
+a	379	2	Local	0	1
+a	379	3	111	88
+n	378	2	Single
+n	380	1	ArrayLit
+n	381	1	Single
+n	382	1	Number
+a	383	1	3ff0000000000000
+a	383	2	Integer
+a	381	2	111	95
+n	378	2	Single
 n	384	1	ArrayLit
 n	385	1	Single
 n	386	1	Number
-a	387	1	3ff0000000000000
+a	387	1	4000000000000000
 a	387	2	Integer
-a	385	2	111	85
-n	382	2	Single
-n	388	1	ArrayLit
-n	389	1	Single
-n	390	1	Number
-a	391	1	4000000000000000
-a	391	2	Integer
-n	389	1	Single
-n	392	1	Number
-a	393	1	4008000000000000
-a	393	2	Integer
-a	389	2	111	90
-a	382	3	111	84
-n	342	2	Single
-n	394	1	Call
-n	395	1	Name
-a	396	1	halved
-a	396	2	Local	0	2
-a	396	3	111	99
-n	395	2	Single
-n	397	1	ArrayLit
-n	398	1	Single
-n	399	1	Number
-a	400	1	4010000000000000
-a	400	2	Integer
-n	398	1	Single
-n	401	1	Number
-a	402	1	4014000000000000
-a	402	2	Integer
-n	398	1	Single
-n	403	1	Number
-a	404	1	4018000000000000
-a	404	2	Integer
-a	398	2	111	106
-a	395	3	111	105
-n	342	2	Single
-n	405	1	Call
-n	406	1	Name
-a	407	1	counted
-a	407	2	Local	0	3
-a	407	3	111	118
-n	406	2	Single
-n	408	1	ArrayLit
-n	409	1	Single
+n	385	1	Single
+n	388	1	Number
+a	389	1	4008000000000000
+a	389	2	Integer
+a	385	2	111	100
+a	378	3	111	94
+n	345	2	Call
+n	390	1	Name
+a	391	1	halved
+a	391	2	Local	0	2
+a	391	3	111	111
+n	390	2	Single
+n	392	1	ArrayLit
+n	393	1	Single
+n	394	1	Number
+a	395	1	4010000000000000
+a	395	2	Integer
+n	393	1	Single
+n	396	1	Number
+a	397	1	4014000000000000
+a	397	2	Integer
+n	393	1	Single
+n	398	1	Number
+a	399	1	4018000000000000
+a	399	2	Integer
+a	393	2	111	118
+a	390	3	111	117
+n	345	2	Call
+n	400	1	Name
+a	401	1	counted
+a	401	2	Local	0	3
+a	401	3	111	132
+n	400	2	Single
+n	402	1	ArrayLit
+n	403	1	Single
+n	404	1	Number
+a	405	1	401c000000000000
+a	405	2	Integer
+n	403	1	Single
+n	406	1	Number
+a	407	1	4020000000000000
+a	407	2	Integer
+a	403	2	111	140
+a	400	3	111	139
+n	345	2	Call
+n	408	1	Name
+a	409	1	span
+a	409	2	Local	0	4
+a	409	3	111	151
+n	408	2	Single
 n	410	1	Number
-a	411	1	401c000000000000
+a	411	1	3ff0000000000000
 a	411	2	Integer
-n	409	1	Single
+n	408	2	Single
 n	412	1	Number
-a	413	1	4020000000000000
+a	413	1	4010000000000000
 a	413	2	Integer
-a	409	2	111	126
-a	406	3	111	125
-n	342	2	Single
-n	414	1	Call
-n	415	1	Name
-a	416	1	span
-a	416	2	Local	0	4
-a	416	3	111	135
-n	415	2	Single
-n	417	1	Number
-a	418	1	3ff0000000000000
-a	418	2	Integer
-n	415	2	Single
-n	419	1	Number
-a	420	1	4010000000000000
-a	420	2	Integer
-a	415	3	111	139
-n	342	2	Single
-n	421	1	Call
-n	422	1	Name
-a	423	1	sliced
-a	423	2	Local	0	5
-a	423	3	111	147
-n	422	2	Single
-n	424	1	ArrayLit
-n	425	1	Single
+a	408	3	111	155
+n	345	2	Call
+n	414	1	Name
+a	415	1	sliced
+a	415	2	Local	0	5
+a	415	3	111	165
+n	414	2	Single
+n	416	1	ArrayLit
+n	417	1	Single
+n	418	1	Number
+a	419	1	3ff0000000000000
+a	419	2	Integer
+n	417	1	Single
+n	420	1	Number
+a	421	1	4000000000000000
+a	421	2	Integer
+n	417	1	Single
+n	422	1	Number
+a	423	1	4008000000000000
+a	423	2	Integer
+a	417	2	111	172
+n	414	2	Single
+n	424	1	Number
+a	425	1	3ff0000000000000
+a	425	2	Integer
+n	414	2	Single
 n	426	1	Number
-a	427	1	3ff0000000000000
+a	427	1	4000000000000000
 a	427	2	Integer
-n	425	1	Single
-n	428	1	Number
-a	429	1	4000000000000000
-a	429	2	Integer
-n	425	1	Single
-n	430	1	Number
-a	431	1	4008000000000000
-a	431	2	Integer
-a	425	2	111	154
-n	422	2	Single
-n	432	1	Number
-a	433	1	3ff0000000000000
-a	433	2	Integer
-n	422	2	Single
-n	434	1	Number
-a	435	1	4000000000000000
-a	435	2	Integer
-a	422	3	111	153
-a	342	3	111	12
+a	414	3	111	171
+a	345	3	111	13
+a	345	3	111	33
+a	345	3	111	51
+a	345	3	111	68
+a	345	3	111	86
+a	345	3	111	109
+a	345	3	111	130
+a	345	3	111	149
+a	345	3	111	163
+a	342	3	111	11
 n	1	scoping	Scoped
-a	436	1	copied
-a	436	1	chosen
-a	436	1	halved
-a	436	1	counted
-a	436	1	span
-a	436	1	sliced
-a	436	1	boxed
-a	436	1	listed
-a	436	1	searched
+a	428	1	copied
+a	428	1	chosen
+a	428	1	halved
+a	428	1	counted
+a	428	1	span
+a	428	1	sliced
+a	428	1	boxed
+a	428	1	listed
+a	428	1	searched
 a	1	capture	Captures

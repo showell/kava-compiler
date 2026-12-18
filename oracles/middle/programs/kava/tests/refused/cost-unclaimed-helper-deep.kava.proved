@@ -15,9 +15,9 @@ expressions	6
 expression	0	4	22	Step	i64
 expression	1	8	11	Call	i64
 expression	2	11	11	Call	i64
-expression	3	16	17	Call	i64
-expression	4	16	18	ArrayLit	Items(i64)
-expression	5	16	23	ArrayLit	Items(i64)
+expression	3	16	19	Call	i64
+expression	4	16	20	ArrayLit	Items(i64)
+expression	5	16	25	ArrayLit	Items(i64)
 signatures	3
 signature	0	2	1	"k"	Proved(i64)	[("g", Proved(Items(i64)))]
 signature	1	7	1	"h"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]

@@ -3,4 +3,4 @@ function load() {
   return 5;
 }
 const rows         = load();
-console.log(rows);
+print_line(`${rows}`);

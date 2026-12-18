@@ -10,4 +10,4 @@ function outer(ys       )      {
   return inner(ys);
 }
 
-console.log(outer([1, 2]));
+print_line(`${outer([1, 2])}`);

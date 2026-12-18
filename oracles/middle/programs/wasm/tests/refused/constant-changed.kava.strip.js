@@ -3,6 +3,6 @@ let n = 1;
 function f() {
   return n;
 }
-console.log(f());
+console.log(`${f()}`);
 n = 2;
-console.log(f());
+console.log(`${f()}`);

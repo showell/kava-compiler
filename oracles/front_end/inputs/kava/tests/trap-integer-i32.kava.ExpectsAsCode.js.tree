@@ -77,69 +77,72 @@ a	30	3	8	25
 a	26	at	8	7
 n	1	statements	Expression
 n	34	1	Call
-n	35	1	Member
-n	36	1	Name
-a	37	1	console
-a	37	2	Global	0
-a	37	3	9	1
-a	36	2	log
-a	36	3	9	8
+n	35	1	Name
+a	36	1	print_line
+a	36	2	Global	19
+a	36	3	9	1
 n	35	2	Single
-n	38	1	Binary
+n	37	1	Template
+a	38	1	
+a	38	1	 
+a	38	1	
+n	38	2	Binary
 a	39	1	Multiply
 n	39	2	Name
 a	40	1	under
 a	40	2	Local	0	1
-a	40	3	9	13
+a	40	3	9	15
 n	39	3	Name
 a	41	1	under
 a	41	2	Local	0	1
-a	41	3	9	21
-a	39	4	9	19
-n	35	2	Single
-n	42	1	Binary
-a	43	1	Add
-n	43	2	Name
-a	44	1	most
-a	44	2	Local	0	3
-a	44	3	9	28
-n	43	3	Call
-n	45	1	Name
-a	46	1	kept32
-a	46	2	Local	0	0
-a	46	3	9	35
-n	45	2	Single
-n	47	1	Number
-a	48	1	0000000000000000
-a	48	2	Integer
-a	45	3	9	41
-a	43	4	9	33
-a	35	3	9	12
+a	41	3	9	23
+a	39	4	9	21
+n	38	2	Binary
+a	42	1	Add
+n	42	2	Name
+a	43	1	most
+a	43	2	Local	0	3
+a	43	3	9	32
+n	42	3	Call
+n	44	1	Name
+a	45	1	kept32
+a	45	2	Local	0	0
+a	45	3	9	39
+n	44	2	Single
+n	46	1	Number
+a	47	1	0000000000000000
+a	47	2	Integer
+a	44	3	9	45
+a	42	4	9	37
+a	38	3	9	13
+a	38	3	9	30
+a	35	3	9	11
 n	1	statements	Expression
-n	49	1	Call
-n	50	1	Member
-n	51	1	Name
-a	52	1	console
-a	52	2	Global	0
-a	52	3	10	1
-a	51	2	log
-a	51	3	10	8
-n	50	2	Single
-n	53	1	Binary
-a	54	1	Multiply
-n	54	2	Name
+n	48	1	Call
+n	49	1	Name
+a	50	1	print_line
+a	50	2	Global	19
+a	50	3	10	1
+n	49	2	Single
+n	51	1	Template
+a	52	1	
+a	52	1	
+n	52	2	Binary
+a	53	1	Multiply
+n	53	2	Name
+a	54	1	over
+a	54	2	Local	0	2
+a	54	3	10	15
+n	53	3	Name
 a	55	1	over
 a	55	2	Local	0	2
-a	55	3	10	13
-n	54	3	Name
-a	56	1	over
-a	56	2	Local	0	2
-a	56	3	10	20
-a	54	4	10	18
-a	50	3	10	12
+a	55	3	10	22
+a	53	4	10	20
+a	52	3	10	13
+a	49	3	10	11
 n	1	scoping	Scoped
-a	57	1	kept32
-a	57	1	under
-a	57	1	over
-a	57	1	most
+a	56	1	kept32
+a	56	1	under
+a	56	1	over
+a	56	1	most
 a	1	capture	Captures

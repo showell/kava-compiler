@@ -5,4 +5,4 @@ function g()      {
   ys[0] = "s";
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

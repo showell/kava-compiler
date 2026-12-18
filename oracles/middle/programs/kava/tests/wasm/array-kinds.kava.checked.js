@@ -3,17 +3,17 @@
 // falls to values at the first), and an empty array never pushed to.
 const whole = [1, 2, 3]; if (!((Array.isArray(whole) && whole.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type whole: number[] failed (array-kinds.kava, line 4)");
 whole.push(0.5);
-console.log(whole.length, $kava_item(whole, (3), "`[]`", "array-kinds.kava, line 6, column 32"));
+console.log(whole.length, $kava_item(whole, (3), "`[]`", "array-kinds.kava, line 6, column 36"));
 const fresh = []; if (!((Array.isArray(fresh) && fresh.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type fresh: number[] failed (array-kinds.kava, line 7)");
 console.log(fresh.length);
 const texts = []; if (!((Array.isArray(texts) && texts.every(($kava_item_1) => typeof $kava_item_1 === "string")))) $kava_fail("kava: type texts: string[] failed (array-kinds.kava, line 9)");
 console.log(texts.length);
 texts.push("a");
 texts.push("b" + $kava_item(texts, (0), "`[]`", "array-kinds.kava, line 12, column 23"));
-console.log(texts.length, $kava_item(texts, (1), "`[]`", "array-kinds.kava, line 13, column 32"));
+console.log(texts.length, $kava_item(texts, (1), "`[]`", "array-kinds.kava, line 13, column 36"));
 const numbers = []; if (!((Array.isArray(numbers) && numbers.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type numbers: number[] failed (array-kinds.kava, line 14)");
 for (let i = 0; i < 5; (i = $kava_i32(i + 1, "`++`", "array-kinds.kava, line 15, column 30"), i - 1)) numbers.push((i) / 2);
-console.log(numbers.length, $kava_item(numbers, (4), "`[]`", "array-kinds.kava, line 16, column 36"));
+console.log(numbers.length, $kava_item(numbers, (4), "`[]`", "array-kinds.kava, line 16, column 40"));
 function $kava_fail(message) {
   throw new Error(message);
 }

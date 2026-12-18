@@ -16,4 +16,4 @@ function rows(k     , n     , m     )                                           
               
                    
  
-console.log(scan(3), rows(2, 4, 5));
+print_line(`${scan(3)} ${rows(2, 4, 5)}`);

@@ -33,16 +33,19 @@ declaration 4 39:7
 26  LoadBoxed 35:24
 27  LoadBoxed 35:30
 29  Call 35:29
-30  CallMethod 35:12
-33  MethodLookup 36:12
-35  LoadBoxed 36:31
-36  GetProperty 36:35
-38  CallMethod 36:12
-40  LoadBoxed 39:17
-41  LoadBoxed 39:26
-42  Call 39:25
-45  MethodLookup 42:12
-47  LoadBoxed 42:25
-48  CallMethod 42:12
+30  TemplatePart 35:22
+31  CallMethod 35:12
+34  MethodLookup 36:12
+36  LoadBoxed 36:31
+37  GetProperty 36:35
+38  TemplatePart 36:29
+39  CallMethod 36:12
+41  LoadBoxed 39:17
+42  LoadBoxed 39:26
+43  Call 39:25
+46  MethodLookup 42:12
+48  LoadBoxed 42:25
+49  TemplatePart 42:23
+50  CallMethod 42:12
 frame none
 [exit 0]

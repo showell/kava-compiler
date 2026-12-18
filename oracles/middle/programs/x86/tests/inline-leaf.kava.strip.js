@@ -25,7 +25,7 @@ function sign(n) {
 }
 
 function main() {
-  console.log(clamp(70), clamp(-3), clamp(12));
+  console.log(`${clamp(70)} ${clamp(-3)} ${clamp(12)}`);
   let total = 0;
   let out = 1000;
   const signs = [];
@@ -39,10 +39,10 @@ function main() {
       words = words + 1;
     }
   }
-  console.log(total, out, signs);
+  console.log(`${total} ${out} ${signs}`);
   let half = 0;
   for (const x of [0.5, -1.5, 99, 6.5]) half = half + clamp(x);
-  console.log(half);
+  console.log(`${half}`);
 }
 
 main();

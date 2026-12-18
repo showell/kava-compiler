@@ -7,4 +7,4 @@ function shadowed(xs       )      {
   const K      = xs[0];
   return positive(K);
 }
-console.log(positive(K), shadowed([3]));
+print_line(`${positive(K)} ${shadowed([3])}`);

@@ -5,4 +5,4 @@ function grow(      xs) {
 }
 let ys = [];
                             
-console.log(ys.length);
+print_line(`${ys.length}`);

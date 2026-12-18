@@ -14,7 +14,7 @@ function label(n) {
 
 
 const total = square(4) + 1;
-console.log(total, label(total));
+console.log(`${total} ${label(total)}`);
 
 // An expect may take several lines; one inside brackets may start with
 // `(`, `[` or `-`, as only a line outside them joins the one before.

@@ -19,7 +19,7 @@ checked_edits	7	{start=351, end=351, text=" if (!($kava_is_i64(r))) $kava_fail(\
 checked_edits	8	{start=354, end=360, text="{ const result ="}
 checked_edits	9	{start=363, end=363, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-shared-division-joined.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	20
+uses	18
 uses	0	{name="rest", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=15, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=23, role=Bound, code=Ordinary}
@@ -33,13 +33,11 @@ uses	9	{name="r", index=37, line=8, column=9, role=Bound, code=Ordinary}
 uses	10	{name="a", index=41, line=8, column=18, role=Read, code=Ordinary}
 uses	11	{name="b", index=43, line=8, column=22, role=Read, code=Ordinary}
 uses	12	{name="r", index=46, line=9, column=10, role=Read, code=Ordinary}
-uses	13	{name="console", index=49, line=12, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=51, line=12, column=9, role=Field, code=Ordinary}
-uses	15	{name="rest", index=53, line=12, column=13, role=Read, code=Ordinary}
-uses	16	{name="rest", index=62, line=12, column=32, role=Read, code=Ordinary}
-uses	17	{name="console", index=72, line=13, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=74, line=13, column=9, role=Field, code=Ordinary}
-uses	19	{name="rest", index=76, line=13, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=49, line=12, column=1, role=Read, code=Ordinary}
+uses	14	{name="rest", index=52, line=12, column=15, role=Read, code=Ordinary}
+uses	15	{name="rest", index=61, line=12, column=36, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=72, line=13, column=1, role=Read, code=Ordinary}
+uses	17	{name="rest", index=75, line=13, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	24
 constants	1	37
@@ -49,9 +47,7 @@ loops	0
 bodies	1
 bodies	0	{first=18, past=48}
 loop_bodies	0
-sites	2
-sites	0	{index=51, kind=Called("log")}
-sites	1	{index=74, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

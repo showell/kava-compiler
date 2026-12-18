@@ -65,44 +65,46 @@ a	24	capture	CapturesNothing
 a	9	capture	CapturesNothing
 n	1	statements	Expression
 n	30	1	Call
-n	31	1	Member
-n	32	1	Name
-a	33	1	console
-a	33	2	Global	0
-a	33	3	8	1
-a	32	2	log
-a	32	3	8	8
+n	31	1	Name
+a	32	1	print_line
+a	32	2	Global	19
+a	32	3	8	1
 n	31	2	Single
-n	34	1	Member
+n	33	1	Template
+a	34	1	
+a	34	1	 
+a	34	1	
+n	34	2	Member
 n	35	1	Name
 a	36	1	big
 a	36	2	Local	0	0
-a	36	3	8	13
+a	36	3	8	15
 a	35	2	length
-a	35	3	8	16
-n	31	2	Single
-n	37	1	Conditional
-n	38	1	Binary
-a	39	1	StrictEqual
-n	39	2	Name
-a	40	1	big
-a	40	2	Local	0	0
-a	40	3	8	25
-n	39	3	Binary
-a	41	1	Add
-n	41	2	Name
-a	42	1	big
-a	42	2	Local	0	0
-a	42	3	8	33
-n	41	3	Text
-a	43	1	
-a	41	4	8	37
-a	39	4	8	29
-n	38	2	Text
-a	44	1	same
-n	38	3	Text
-a	45	1	differs
-a	31	3	8	12
+a	35	3	8	18
+n	34	2	Conditional
+n	37	1	Binary
+a	38	1	StrictEqual
+n	38	2	Name
+a	39	1	big
+a	39	2	Local	0	0
+a	39	3	8	29
+n	38	3	Binary
+a	40	1	Add
+n	40	2	Name
+a	41	1	big
+a	41	2	Local	0	0
+a	41	3	8	37
+n	40	3	Text
+a	42	1	
+a	40	4	8	41
+a	38	4	8	33
+n	37	2	Text
+a	43	1	same
+n	37	3	Text
+a	44	1	differs
+a	34	3	8	13
+a	34	3	8	27
+a	31	3	8	11
 n	1	scoping	Scoped
-a	46	1	big
+a	45	1	big
 a	1	capture	CapturesNothing

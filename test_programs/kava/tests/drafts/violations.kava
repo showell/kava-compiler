@@ -4,9 +4,9 @@
 // checked, so each call runs on and prints what it made.
 function attempt(what, run) {
   try {
-    console.log(what, "gave", run());
+    print_line(`${what} gave ${run()}`);
   } catch (e) {
-    console.log(what, "threw:", e.message);
+    print_line(`${what} threw: ${e.message}`);
   }
 }
 

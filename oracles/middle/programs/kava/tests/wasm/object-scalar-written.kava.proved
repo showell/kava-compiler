@@ -43,9 +43,9 @@ expression	12	12	15	Binary	i32
 expression	13	12	17	Step	i32
 expression	14	13	10	Member	i32
 expression	15	13	13	Binary	boolean
-expression	16	15	16	Member	i32
-expression	17	15	21	Member	i32
-expression	18	15	26	Member	boolean
+expression	16	15	18	Member	i32
+expression	17	15	25	Member	i32
+expression	18	15	32	Member	boolean
 expression	19	16	11	Member	i32
 expression	20	20	24	Binary	boolean
 expression	21	20	29	Step	i32

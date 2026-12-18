@@ -9,7 +9,7 @@ checked_edits	0	{start=93, end=97, text=""}
 checked_edits	1	{start=123, end=127, text=""}
 checked_edits	2	{start=152, end=157, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (expect-hands-over.kava, line 6)\"), v))($kava_live(s))"}
 body_wraps	0
-uses	10
+uses	9
 uses	0	{name="kept", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=4, line=2, column=19, role=Bound, code=Ordinary}
 uses	2	{name="t", index=8, line=3, column=10, role=Read, code=Ordinary}
@@ -17,9 +17,8 @@ uses	3	{name="length", index=10, line=3, column=12, role=Field, code=Ordinary}
 uses	4	{name="s", index=15, line=5, column=9, role=Bound, code=Ordinary}
 uses	5	{name="kept", index=20, line=6, column=8, role=Read, code=Ordinary}
 uses	6	{name="s", index=23, line=6, column=17, role=Handed, code=Ordinary}
-uses	7	{name="console", index=28, line=7, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=30, line=7, column=9, role=Field, code=Ordinary}
-uses	9	{name="s", index=32, line=7, column=13, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=28, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="s", index=31, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -27,8 +26,7 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=12}
 loop_bodies	0
-sites	1
-sites	0	{index=30, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

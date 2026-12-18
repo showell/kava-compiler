@@ -3,49 +3,42 @@ file	"process-argv-given.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	42
+uses	35
 uses	0	{name="args", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="process", index=3, line=4, column=14, role=Read, code=Ordinary}
 uses	2	{name="argv", index=5, line=4, column=22, role=Field, code=Ordinary}
-uses	3	{name="console", index=7, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=9, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="args", index=11, line=5, column=13, role=Read, code=Ordinary}
-uses	6	{name="length", index=13, line=5, column=18, role=Field, code=Ordinary}
-uses	7	{name="console", index=16, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=18, line=6, column=9, role=Field, code=Ordinary}
-uses	9	{name="args", index=21, line=6, column=20, role=Read, code=Ordinary}
-uses	10	{name="args", index=27, line=6, column=36, role=Read, code=Ordinary}
-uses	11	{name="console", index=33, line=7, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=35, line=7, column=9, role=Field, code=Ordinary}
-uses	13	{name="args", index=37, line=7, column=13, role=Read, code=Ordinary}
-uses	14	{name="slice", index=39, line=7, column=18, role=Field, code=Ordinary}
-uses	15	{name="args", index=43, line=7, column=27, role=Read, code=Ordinary}
-uses	16	{name="length", index=45, line=7, column=32, role=Field, code=Ordinary}
-uses	17	{name="console", index=49, line=8, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=51, line=8, column=9, role=Field, code=Ordinary}
-uses	19	{name="Number", index=53, line=8, column=13, role=Read, code=Ordinary}
-uses	20	{name="args", index=55, line=8, column=20, role=Read, code=Ordinary}
-uses	21	{name="Number", index=61, line=8, column=31, role=Read, code=Ordinary}
-uses	22	{name="args", index=63, line=8, column=38, role=Read, code=Ordinary}
-uses	23	{name="args", index=69, line=8, column=48, role=Read, code=Ordinary}
-uses	24	{name="console", index=77, line=9, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=79, line=9, column=9, role=Field, code=Ordinary}
-uses	26	{name="Number", index=81, line=9, column=13, role=Read, code=Ordinary}
-uses	27	{name="args", index=83, line=9, column=20, role=Read, code=Ordinary}
-uses	28	{name="console", index=92, line=10, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=94, line=10, column=9, role=Field, code=Ordinary}
-uses	30	{name="process", index=96, line=10, column=13, role=Read, code=Ordinary}
-uses	31	{name="argv", index=98, line=10, column=21, role=Field, code=Ordinary}
-uses	32	{name="args", index=100, line=10, column=30, role=Read, code=Ordinary}
-uses	33	{name="args", index=103, line=11, column=1, role=Read, code=Ordinary}
-uses	34	{name="push", index=105, line=11, column=6, role=Field, code=Ordinary}
-uses	35	{name="console", index=110, line=12, column=1, role=Read, code=Ordinary}
-uses	36	{name="log", index=112, line=12, column=9, role=Field, code=Ordinary}
-uses	37	{name="process", index=114, line=12, column=13, role=Read, code=Ordinary}
-uses	38	{name="argv", index=116, line=12, column=21, role=Field, code=Ordinary}
-uses	39	{name="length", index=118, line=12, column=26, role=Field, code=Ordinary}
-uses	40	{name="process", index=120, line=12, column=34, role=Read, code=Ordinary}
-uses	41	{name="argv", index=122, line=12, column=42, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=7, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="args", index=10, line=5, column=15, role=Read, code=Ordinary}
+uses	5	{name="length", index=12, line=5, column=20, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=16, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="args", index=20, line=6, column=22, role=Read, code=Ordinary}
+uses	8	{name="args", index=26, line=6, column=40, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=33, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="args", index=36, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="slice", index=38, line=7, column=20, role=Field, code=Ordinary}
+uses	12	{name="args", index=42, line=7, column=29, role=Read, code=Ordinary}
+uses	13	{name="length", index=44, line=7, column=34, role=Field, code=Ordinary}
+uses	14	{name="print_line", index=49, line=8, column=1, role=Read, code=Ordinary}
+uses	15	{name="Number", index=52, line=8, column=15, role=Read, code=Ordinary}
+uses	16	{name="args", index=54, line=8, column=22, role=Read, code=Ordinary}
+uses	17	{name="Number", index=60, line=8, column=33, role=Read, code=Ordinary}
+uses	18	{name="args", index=62, line=8, column=40, role=Read, code=Ordinary}
+uses	19	{name="args", index=68, line=8, column=52, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=77, line=9, column=1, role=Read, code=Ordinary}
+uses	21	{name="Number", index=80, line=9, column=15, role=Read, code=Ordinary}
+uses	22	{name="args", index=82, line=9, column=22, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=92, line=10, column=1, role=Read, code=Ordinary}
+uses	24	{name="process", index=95, line=10, column=15, role=Read, code=Ordinary}
+uses	25	{name="argv", index=97, line=10, column=23, role=Field, code=Ordinary}
+uses	26	{name="args", index=99, line=10, column=32, role=Read, code=Ordinary}
+uses	27	{name="args", index=103, line=11, column=1, role=Read, code=Ordinary}
+uses	28	{name="push", index=105, line=11, column=6, role=Field, code=Ordinary}
+uses	29	{name="print_line", index=110, line=12, column=1, role=Read, code=Ordinary}
+uses	30	{name="process", index=113, line=12, column=15, role=Read, code=Ordinary}
+uses	31	{name="argv", index=115, line=12, column=23, role=Field, code=Ordinary}
+uses	32	{name="length", index=117, line=12, column=28, role=Field, code=Ordinary}
+uses	33	{name="process", index=119, line=12, column=38, role=Read, code=Ordinary}
+uses	34	{name="argv", index=121, line=12, column=46, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -53,16 +46,9 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	9
-sites	0	{index=9, kind=Called("log")}
-sites	1	{index=18, kind=Called("log")}
-sites	2	{index=35, kind=Called("log")}
-sites	3	{index=39, kind=Called("slice")}
-sites	4	{index=51, kind=Called("log")}
-sites	5	{index=79, kind=Called("log")}
-sites	6	{index=94, kind=Called("log")}
-sites	7	{index=105, kind=Called("push")}
-sites	8	{index=112, kind=Called("log")}
+sites	2
+sites	0	{index=38, kind=Called("slice")}
+sites	1	{index=105, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0

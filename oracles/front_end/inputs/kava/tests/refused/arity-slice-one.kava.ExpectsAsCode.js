@@ -2,4 +2,4 @@
 function f(s        , i     )         {
   return s.slice(i);
 }
-console.log(f("abc", 1));
+print_line(`${f("abc", 1)}`);

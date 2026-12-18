@@ -1,6 +1,6 @@
-// refused: type: `a < b` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(a)`) (line 6, column 13)
+// refused: type: `a < b` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(a)`) (line 6, column 15)
 // A comparison meets its sides as arithmetic does: an i64 and a number
 // stay apart (kava/LANGUAGE.md, 2.2).
 const a      = 1;
 const b         = 2.5;
-console.log(a < b);
+print_line(`${a < b}`);

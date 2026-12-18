@@ -20,14 +20,14 @@ expression	4	16	23	ArrayLit	Items(i32)
 expression	5	17	12	Call	i64
 expression	6	21	19	ArrayLit	Items(i64)
 expression	7	22	19	ArrayLit	Items(i32)
-expression	8	23	19	Call	Items(i64)
-expression	9	23	24	ArrayLit	Items(i64)
-expression	10	23	33	Call	string
-expression	11	23	47	Call	i64
-expression	12	23	48	ArrayLit	Items(string)
-expression	13	23	66	Call	Items(i32)
-expression	14	23	75	Call	string
-expression	15	23	84	Member	i64
+expression	8	23	21	Call	Items(i64)
+expression	9	23	26	ArrayLit	Items(i64)
+expression	10	23	35	Call	string
+expression	11	23	51	Call	i64
+expression	12	23	52	ArrayLit	Items(string)
+expression	13	23	72	Call	Items(i32)
+expression	14	23	81	Call	string
+expression	15	23	92	Member	i64
 signatures	3
 signature	0	6	1	"joined"	Proved(Items(i64))	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]
 signature	1	10	1	"counted"	Proved(i64)	[("words", Proved(Items(string)))]

@@ -20,9 +20,9 @@ function go(n) {
   let last = 0;
   for (let i = 0; i < n; i++) {
     last = twice(1073741822 + i);
-    console.log(last);
+    console.log(`${last}`);
   }
   return last;
 }
-console.log(wide(4));
-console.log(go(4));
+console.log(`${wide(4)}`);
+console.log(`${go(4)}`);

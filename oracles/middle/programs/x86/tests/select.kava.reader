@@ -3,7 +3,7 @@ file	"select.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	84
+uses	79
 uses	0	{name="picks", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=6, column=19, role=Bound, code=Ordinary}
@@ -67,27 +67,22 @@ uses	59	{name="i", index=180, line=30, column=9, role=Read, code=Ordinary}
 uses	60	{name="total", index=186, line=32, column=10, role=Read, code=Ordinary}
 uses	61	{name="carry", index=190, line=32, column=23, role=Read, code=Ordinary}
 uses	62	{name="run", index=194, line=35, column=10, role=Bound, code=Ordinary}
-uses	63	{name="console", index=198, line=36, column=3, role=Read, code=Ordinary}
-uses	64	{name="log", index=200, line=36, column=11, role=Field, code=Ordinary}
-uses	65	{name="picks", index=202, line=36, column=15, role=Read, code=Ordinary}
-uses	66	{name="picks", index=209, line=36, column=28, role=Read, code=Ordinary}
-uses	67	{name="picks", index=216, line=36, column=41, role=Read, code=Ordinary}
-uses	68	{name="console", index=224, line=37, column=3, role=Read, code=Ordinary}
-uses	69	{name="log", index=226, line=37, column=11, role=Field, code=Ordinary}
-uses	70	{name="picks", index=228, line=37, column=15, role=Read, code=Ordinary}
-uses	71	{name="picks", index=237, line=37, column=32, role=Read, code=Ordinary}
-uses	72	{name="console", index=247, line=38, column=3, role=Read, code=Ordinary}
-uses	73	{name="log", index=249, line=38, column=11, role=Field, code=Ordinary}
-uses	74	{name="picks", index=251, line=38, column=15, role=Read, code=Ordinary}
-uses	75	{name="picks", index=259, line=38, column=29, role=Read, code=Ordinary}
-uses	76	{name="console", index=269, line=39, column=3, role=Read, code=Ordinary}
-uses	77	{name="log", index=271, line=39, column=11, role=Field, code=Ordinary}
-uses	78	{name="near", index=273, line=39, column=15, role=Read, code=Ordinary}
-uses	79	{name="near", index=280, line=39, column=27, role=Read, code=Ordinary}
-uses	80	{name="console", index=288, line=40, column=3, role=Read, code=Ordinary}
-uses	81	{name="log", index=290, line=40, column=11, role=Field, code=Ordinary}
-uses	82	{name="carries", index=292, line=40, column=15, role=Read, code=Ordinary}
-uses	83	{name="run", index=309, line=43, column=1, role=Read, code=Ordinary}
+uses	63	{name="print_line", index=198, line=36, column=3, role=Read, code=Ordinary}
+uses	64	{name="picks", index=201, line=36, column=17, role=Read, code=Ordinary}
+uses	65	{name="picks", index=208, line=36, column=32, role=Read, code=Ordinary}
+uses	66	{name="picks", index=215, line=36, column=47, role=Read, code=Ordinary}
+uses	67	{name="print_line", index=224, line=37, column=3, role=Read, code=Ordinary}
+uses	68	{name="picks", index=227, line=37, column=17, role=Read, code=Ordinary}
+uses	69	{name="picks", index=236, line=37, column=36, role=Read, code=Ordinary}
+uses	70	{name="print_line", index=247, line=38, column=3, role=Read, code=Ordinary}
+uses	71	{name="picks", index=250, line=38, column=17, role=Read, code=Ordinary}
+uses	72	{name="picks", index=258, line=38, column=33, role=Read, code=Ordinary}
+uses	73	{name="print_line", index=269, line=39, column=3, role=Read, code=Ordinary}
+uses	74	{name="near", index=272, line=39, column=17, role=Read, code=Ordinary}
+uses	75	{name="near", index=279, line=39, column=31, role=Read, code=Ordinary}
+uses	76	{name="print_line", index=288, line=40, column=3, role=Read, code=Ordinary}
+uses	77	{name="carries", index=291, line=40, column=17, role=Read, code=Ordinary}
+uses	78	{name="run", index=309, line=43, column=1, role=Read, code=Ordinary}
 constants	9
 constants	0	9
 constants	1	14
@@ -109,14 +104,9 @@ bodies	2	{first=122, past=192}
 bodies	3	{first=198, past=308}
 loop_bodies	1
 loop_bodies	0	{line=26, first=145, past=185}
-sites	7
+sites	2
 sites	0	{index=168, kind=GrownBy("total")}
 sites	1	{index=180, kind=GrownBy("i")}
-sites	2	{index=200, kind=Called("log")}
-sites	3	{index=226, kind=Called("log")}
-sites	4	{index=249, kind=Called("log")}
-sites	5	{index=271, kind=Called("log")}
-sites	6	{index=290, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

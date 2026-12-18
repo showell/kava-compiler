@@ -18,7 +18,7 @@ function kept(t) {
 }
 
 let seen = [3, 1, 2];
-console.log("the top level runs around the expects:", count(seen));
+console.log(`the top level runs around the expects: ${count(seen)}`);
 
 
 
@@ -28,4 +28,4 @@ seen.push(4);
 
 let word = "ab";
 
-console.log("handed over:", kept(word));
+console.log(`handed over: ${kept(word)}`);

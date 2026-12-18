@@ -1,5 +1,5 @@
 // A boolean's item read at the length traps; at length - 1 it reads.
 const flags: boolean[] = [true, false];
 flags.push(true);
-console.log(flags[flags.length - 1]);
-console.log(flags[flags.length]);
+print_line(`${flags[flags.length - 1]}`);
+print_line(`${flags[flags.length]}`);

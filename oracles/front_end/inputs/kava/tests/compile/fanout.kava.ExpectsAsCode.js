@@ -34,4 +34,4 @@ function spin(n     )                     {
              
  
 
-console.log(spin(3));
+print_line(`${spin(3)}`);

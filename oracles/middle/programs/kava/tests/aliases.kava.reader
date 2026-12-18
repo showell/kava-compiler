@@ -68,7 +68,7 @@ checked_edits	38	{start=1356, end=1356, text=" if (!((Array.isArray(path) && pat
 checked_edits	39	{start=1368, end=1377, text=""}
 checked_edits	40	{start=1391, end=1391, text=" if (!(($kava_is_record(whole, [\"from\", \"to\"]) && ($kava_is_record(whole.from, [\"x\", \"y\"]) && typeof whole.from.x === \"number\" && typeof whole.from.y === \"number\") && ($kava_is_record(whole.to, [\"x\", \"y\"]) && typeof whole.to.x === \"number\" && typeof whole.to.y === \"number\")))) $kava_fail(\"kava: type whole: Segment failed (aliases.kava, line 47)\");"}
 body_wraps	0
-uses	76
+uses	75
 uses	0	{name="moved", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="p", index=3, line=7, column=16, role=Bound, code=Ordinary}
 uses	2	{name="by", index=7, line=7, column=26, role=Bound, code=Ordinary}
@@ -127,24 +127,23 @@ uses	54	{name="steps", index=323, line=46, column=41, role=Read, code=Ordinary}
 uses	55	{name="whole", index=327, line=47, column=7, role=Bound, code=Ordinary}
 uses	56	{name="span", index=331, line=47, column=24, role=Read, code=Ordinary}
 uses	57	{name="path", index=333, line=47, column=29, role=Read, code=Ordinary}
-uses	58	{name="console", index=336, line=48, column=1, role=Read, code=Ordinary}
-uses	59	{name="log", index=338, line=48, column=9, role=Field, code=Ordinary}
-uses	60	{name="path", index=340, line=48, column=13, role=Read, code=Ordinary}
-uses	61	{name="length", index=342, line=48, column=18, role=Field, code=Ordinary}
-uses	62	{name="whole", index=344, line=48, column=26, role=Read, code=Ordinary}
-uses	63	{name="from", index=346, line=48, column=32, role=Field, code=Ordinary}
-uses	64	{name="x", index=348, line=48, column=37, role=Field, code=Ordinary}
-uses	65	{name="whole", index=350, line=48, column=40, role=Read, code=Ordinary}
-uses	66	{name="from", index=352, line=48, column=46, role=Field, code=Ordinary}
-uses	67	{name="y", index=354, line=48, column=51, role=Field, code=Ordinary}
-uses	68	{name="whole", index=356, line=48, column=54, role=Read, code=Ordinary}
-uses	69	{name="to", index=358, line=48, column=60, role=Field, code=Ordinary}
-uses	70	{name="x", index=360, line=48, column=63, role=Field, code=Ordinary}
-uses	71	{name="whole", index=362, line=48, column=66, role=Read, code=Ordinary}
-uses	72	{name="to", index=364, line=48, column=72, role=Field, code=Ordinary}
-uses	73	{name="y", index=366, line=48, column=75, role=Field, code=Ordinary}
-uses	74	{name="counted", index=368, line=48, column=78, role=Read, code=Ordinary}
-uses	75	{name="path", index=370, line=48, column=86, role=Read, code=Ordinary}
+uses	58	{name="print_line", index=336, line=48, column=1, role=Read, code=Ordinary}
+uses	59	{name="path", index=339, line=48, column=15, role=Read, code=Ordinary}
+uses	60	{name="length", index=341, line=48, column=20, role=Field, code=Ordinary}
+uses	61	{name="whole", index=343, line=48, column=30, role=Read, code=Ordinary}
+uses	62	{name="from", index=345, line=48, column=36, role=Field, code=Ordinary}
+uses	63	{name="x", index=347, line=48, column=41, role=Field, code=Ordinary}
+uses	64	{name="whole", index=349, line=48, column=46, role=Read, code=Ordinary}
+uses	65	{name="from", index=351, line=48, column=52, role=Field, code=Ordinary}
+uses	66	{name="y", index=353, line=48, column=57, role=Field, code=Ordinary}
+uses	67	{name="whole", index=355, line=48, column=62, role=Read, code=Ordinary}
+uses	68	{name="to", index=357, line=48, column=68, role=Field, code=Ordinary}
+uses	69	{name="x", index=359, line=48, column=71, role=Field, code=Ordinary}
+uses	70	{name="whole", index=361, line=48, column=76, role=Read, code=Ordinary}
+uses	71	{name="to", index=363, line=48, column=82, role=Field, code=Ordinary}
+uses	72	{name="y", index=365, line=48, column=85, role=Field, code=Ordinary}
+uses	73	{name="counted", index=367, line=48, column=90, role=Read, code=Ordinary}
+uses	74	{name="path", index=369, line=48, column=98, role=Read, code=Ordinary}
 constants	7
 constants	0	106
 constants	1	124
@@ -168,9 +167,8 @@ loop_bodies	3
 loop_bodies	0	{line=20, first=128, past=146}
 loop_bodies	1	{line=31, first=204, past=223}
 loop_bodies	2	{line=41, first=259, past=262}
-sites	2
+sites	1
 sites	0	{index=140, kind=Called("push")}
-sites	1	{index=338, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

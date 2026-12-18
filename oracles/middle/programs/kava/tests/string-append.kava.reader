@@ -14,7 +14,7 @@ checked_edits	4	{start=384, end=384, text=" if (!(typeof result === \"string\"))
 checked_edits	5	{start=399, end=407, text=""}
 checked_edits	6	{start=420, end=420, text=" if (!(typeof shown === \"string\")) $kava_fail(\"kava: type shown: string failed (string-append.kava, line 12)\");"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="digits", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="s", index=11, line=6, column=7, role=Bound, code=Ordinary}
@@ -28,9 +28,8 @@ uses	9	{name="s", index=35, line=8, column=3, role=Updated, code=Ordinary}
 uses	10	{name="s", index=40, line=9, column=10, role=Read, code=Ordinary}
 uses	11	{name="shown", index=44, line=12, column=7, role=Bound, code=Ordinary}
 uses	12	{name="digits", index=48, line=12, column=23, role=Read, code=Ordinary}
-uses	13	{name="console", index=53, line=13, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=55, line=13, column=9, role=Field, code=Ordinary}
-uses	15	{name="shown", index=57, line=13, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=53, line=13, column=1, role=Read, code=Ordinary}
+uses	14	{name="shown", index=55, line=13, column=12, role=Read, code=Ordinary}
 constants	1
 constants	0	44
 ghost_names	0
@@ -41,10 +40,9 @@ bodies	1
 bodies	0	{first=10, past=42}
 loop_bodies	1
 loop_bodies	0	{line=7, first=31, past=35}
-sites	3
+sites	2
 sites	0	{index=31, kind=Grown("s")}
 sites	1	{index=35, kind=Grown("s")}
-sites	2	{index=55, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

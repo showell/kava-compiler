@@ -13,16 +13,16 @@ const top = kept(9007199254740991); if (!($kava_is_i64(top))) $kava_fail("kava: 
 const zero = kept(0); if (!($kava_is_i64(zero))) $kava_fail("kava: type zero: i64 failed (integer-kinds.kava, line 13)");
 const one = kept(1); if (!($kava_is_i64(one))) $kava_fail("kava: type one: i64 failed (integer-kinds.kava, line 14)");
 const half = kept(4503599627370496); if (!($kava_is_i64(half))) $kava_fail("kava: type half: i64 failed (integer-kinds.kava, line 15)");
-console.log($kava_i64(top + zero, "`+`", "integer-kinds.kava, line 16, column 17"), $kava_i64($kava_i64(top - one, "`-`", "integer-kinds.kava, line 16, column 29") + one, "`+`", "integer-kinds.kava, line 16, column 35"), $kava_i64(half + ($kava_i64(half - one, "`-`", "integer-kinds.kava, line 16, column 55")), "`+`", "integer-kinds.kava, line 16, column 47"), $kava_i64(-top, "`-`", "integer-kinds.kava, line 16, column 63"), $kava_i64(zero - top, "`-`", "integer-kinds.kava, line 16, column 74"));
+console.log($kava_i64(top + zero, "`+`", "integer-kinds.kava, line 16, column 19"), $kava_i64($kava_i64(top - one, "`-`", "integer-kinds.kava, line 16, column 33") + one, "`+`", "integer-kinds.kava, line 16, column 39"), $kava_i64(half + ($kava_i64(half - one, "`-`", "integer-kinds.kava, line 16, column 61")), "`+`", "integer-kinds.kava, line 16, column 53"), $kava_i64(-top, "`-`", "integer-kinds.kava, line 16, column 71"), $kava_i64(zero - top, "`-`", "integer-kinds.kava, line 16, column 84"));
 const root = kept(94906265); if (!($kava_is_i64(root))) $kava_fail("kava: type root: i64 failed (integer-kinds.kava, line 17)");
-console.log($kava_i64(root * root, "`*`", "integer-kinds.kava, line 18, column 18"), $kava_i64($kava_i64(-root, "`-`", "integer-kinds.kava, line 18, column 26") * root, "`*`", "integer-kinds.kava, line 18, column 32"));
+console.log($kava_i64(root * root, "`*`", "integer-kinds.kava, line 18, column 20"), $kava_i64($kava_i64(-root, "`-`", "integer-kinds.kava, line 18, column 30") * root, "`*`", "integer-kinds.kava, line 18, column 36"));
 let product = kept(3); if (!($kava_is_i64(product))) $kava_fail("kava: type product: i64 failed (integer-kinds.kava, line 19)");
 product = $kava_i64(product * ( root), "`*=`", "integer-kinds.kava, line 20, column 9");
 product = $kava_i64(product - ( one), "`-=`", "integer-kinds.kava, line 21, column 9");
 console.log(product);
 const small = kept32(46340); if (!($kava_is_i32(small))) $kava_fail("kava: type small: i32 failed (integer-kinds.kava, line 23)");
 const least = kept32(-2147483648); if (!($kava_is_i32(least))) $kava_fail("kava: type least: i32 failed (integer-kinds.kava, line 24)");
-console.log($kava_i32(small * small, "`*`", "integer-kinds.kava, line 25, column 19"), $kava_rem_i32(least , kept32(-1), "`%`", "integer-kinds.kava, line 25, column 34"), $kava_i32(least + kept32(2147483647), "`+`", "integer-kinds.kava, line 25, column 54"));
+console.log($kava_i32(small * small, "`*`", "integer-kinds.kava, line 25, column 21"), $kava_rem_i32(least , kept32(-1), "`%`", "integer-kinds.kava, line 25, column 38"), $kava_i32(least + kept32(2147483647), "`+`", "integer-kinds.kava, line 25, column 60"));
 
 // A typed `let` a closure captures stays a value in its cell.
 function captured() {
@@ -84,14 +84,14 @@ function countdown(n, by) {
   }
   { const result = $kava_i64($kava_i64(steps * 100, "`*`", "integer-kinds.kava, line 85, column 16") + n, "`+`", "integer-kinds.kava, line 85, column 22"); if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (integer-kinds.kava, line 79)"); return result; }
 }
-console.log(twice($kava_i64(half - one, "`-`", "integer-kinds.kava, line 87, column 24")), countdown(10, 3), countdown(top, kept(3002399751580331)));
+console.log(twice($kava_i64(half - one, "`-`", "integer-kinds.kava, line 87, column 26")), countdown(10, 3), countdown(top, kept(3002399751580331)));
 
 // A constructor's and a method's i64 parameters take no Integer from their
 // calls (only an ordinary function's do); a typed `let` in the method is
 // an integer slot all the same.
 class Scale {
   constructor(by) { if (!($kava_is_i64(by))) $kava_fail("kava: type by: i64 failed (integer-kinds.kava, line 93)");
-    console.log($kava_i64(by * $kava_edge_kept(kept)(2), "`*`", "integer-kinds.kava, line 94, column 20"));
+    console.log($kava_i64(by * $kava_edge_kept(kept)(2), "`*`", "integer-kinds.kava, line 94, column 22"));
   }
   times(x) { if (!($kava_is_i64(x))) $kava_fail("kava: type x: i64 failed (integer-kinds.kava, line 96)");
     let y = $kava_i64(x * kept(3), "`*`", "integer-kinds.kava, line 97, column 20"); if (!($kava_is_i64(y))) $kava_fail("kava: type y: i64 failed (integer-kinds.kava, line 97)");

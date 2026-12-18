@@ -4,4 +4,4 @@ class Counter {
     this.count = start;
   }
 }
-console.log(new Counter(2).count);
+print_line(`${new Counter(2).count}`);

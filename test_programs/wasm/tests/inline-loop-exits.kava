@@ -26,11 +26,11 @@ function main(): void {
     for (let q: i64 = 0; q < 3; q++) {
       if (q === 1) continue;
       if (find(xs, 5 + q) > 0) break;
-      console.log(r, q, find(xs, 5 + r), sumTo(r));
+      print_line(`${r} ${q} ${find(xs, 5 + r)} ${sumTo(r)}`);
     }
   }
   let t: i64 = 0;
   while (find(xs, t) < 0 && t < 10) { t++; }
-  console.log(t);
+  print_line(`${t}`);
 }
 main();

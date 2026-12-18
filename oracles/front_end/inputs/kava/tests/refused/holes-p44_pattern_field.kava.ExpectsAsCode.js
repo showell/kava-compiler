@@ -5,4 +5,4 @@ function g()      {
   const v      = r.a;
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

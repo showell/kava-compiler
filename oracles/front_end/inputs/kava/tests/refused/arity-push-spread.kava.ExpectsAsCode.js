@@ -2,4 +2,4 @@
 const xs        = [];
 const ys        = [1, 2];
 xs.push(...ys);
-console.log(xs);
+print_line(`${xs}`);

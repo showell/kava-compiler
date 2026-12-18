@@ -2,4 +2,4 @@
 const xs = [1];
 const ys = [2];
 xs[0] = ys[5] = 3;
-console.log(xs.length);
+console.log(`${xs.length}`);

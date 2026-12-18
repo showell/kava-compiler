@@ -1,6 +1,8 @@
 open Kava_types
 
-let reserved_names = [ "toI32"; "toI64"; "toNumber"; "divTrunc"; "divFloor"; "wrapI32"; "wrapI64"; "indexOfFrom"; "print_line" ]
+let conversions = [ "toI32"; "toI64"; "toNumber"; "divTrunc"; "divFloor"; "wrapI32"; "wrapI64"; "indexOfFrom" ]
+
+let reserved_names = "print_line" :: conversions
 
 let rec written_name = function
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> Kava_types.spelling scalar

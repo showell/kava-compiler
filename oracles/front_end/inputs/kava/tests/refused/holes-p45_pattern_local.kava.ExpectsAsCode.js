@@ -4,4 +4,4 @@ function g()      {
   [a] = ["s"];
   return a;
 }
-console.log(g());
+print_line(`${g()}`);

@@ -6,4 +6,4 @@ function u(c) {
   a.length = 9;
 }
 u(true);
-console.log(XS.length);
+print_line(`${XS.length}`);

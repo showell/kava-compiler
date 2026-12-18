@@ -150,35 +150,37 @@ a	9	at	20	1
 a	8	2	Local	0	1
 n	1	statements	Expression
 n	59	1	Call
-n	60	1	Member
-n	61	1	Name
-a	62	1	console
-a	62	2	Global	0
-a	62	3	35	1
-a	61	2	log
-a	61	3	35	8
+n	60	1	Name
+a	61	1	print_line
+a	61	2	Global	19
+a	61	3	35	1
 n	60	2	Single
-n	63	1	Call
+n	62	1	Template
+a	63	1	
+a	63	1	 
+a	63	1	
+n	63	2	Call
 n	64	1	Name
 a	65	1	report
 a	65	2	Local	0	1
-a	65	3	35	13
+a	65	3	35	15
 n	64	2	Single
 n	66	1	Boolean
 a	67	1	True
-a	64	3	35	19
-n	60	2	Single
-n	68	1	Call
-n	69	1	Name
-a	70	1	report
-a	70	2	Local	0	1
-a	70	3	35	27
-n	69	2	Single
-n	71	1	Boolean
-a	72	1	False
-a	69	3	35	33
-a	60	3	35	12
+a	64	3	35	21
+n	63	2	Call
+n	68	1	Name
+a	69	1	report
+a	69	2	Local	0	1
+a	69	3	35	31
+n	68	2	Single
+n	70	1	Boolean
+a	71	1	False
+a	68	3	35	37
+a	63	3	35	13
+a	63	3	35	29
+a	60	3	35	11
 n	1	scoping	Scoped
-a	73	1	written
-a	73	1	report
+a	72	1	written
+a	72	1	report
 a	1	capture	Captures

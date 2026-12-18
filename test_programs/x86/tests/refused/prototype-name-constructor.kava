@@ -3,5 +3,5 @@
 // node reads the class ("function"); it stops by name here.
 class C {}
 const c = new C();
-console.log("before");
-console.log(typeof c.constructor);
+print_line("before");
+print_line(typeof c.constructor);

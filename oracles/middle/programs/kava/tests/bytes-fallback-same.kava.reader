@@ -39,18 +39,18 @@ uses	12	{name="a", index=62, line=10, column=9, role=Bound, code=Ordinary}
 uses	13	{name="grown", index=68, line=10, column=24, role=Read, code=Ordinary}
 uses	14	{name="b", index=74, line=11, column=9, role=Bound, code=Ordinary}
 uses	15	{name="grown", index=80, line=11, column=24, role=Read, code=Ordinary}
-uses	16	{name="console", index=85, line=12, column=3, role=Read, code=Ordinary}
-uses	17	{name="log", index=87, line=12, column=11, role=Field, code=Ordinary}
-uses	18	{name="a", index=89, line=12, column=15, role=Read, code=Ordinary}
-uses	19	{name="a", index=91, line=12, column=21, role=Read, code=Ordinary}
-uses	20	{name="a", index=93, line=12, column=24, role=Read, code=Ordinary}
-uses	21	{name="b", index=95, line=12, column=30, role=Read, code=Ordinary}
-uses	22	{name="a", index=97, line=12, column=33, role=Read, code=Ordinary}
-uses	23	{name="join", index=99, line=12, column=35, role=Field, code=Ordinary}
-uses	24	{name="b", index=104, line=12, column=49, role=Read, code=Ordinary}
-uses	25	{name="join", index=106, line=12, column=51, role=Field, code=Ordinary}
-uses	26	{name="a", index=111, line=12, column=62, role=Read, code=Ordinary}
-uses	27	{name="main", index=115, line=14, column=1, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=85, line=12, column=3, role=Read, code=Ordinary}
+uses	17	{name="a", index=88, line=12, column=17, role=Read, code=Ordinary}
+uses	18	{name="a", index=90, line=12, column=23, role=Read, code=Ordinary}
+uses	19	{name="a", index=92, line=12, column=28, role=Read, code=Ordinary}
+uses	20	{name="b", index=94, line=12, column=34, role=Read, code=Ordinary}
+uses	21	{name="a", index=96, line=12, column=39, role=Read, code=Ordinary}
+uses	22	{name="join", index=98, line=12, column=41, role=Field, code=Ordinary}
+uses	23	{name="b", index=103, line=12, column=55, role=Read, code=Ordinary}
+uses	24	{name="join", index=105, line=12, column=57, role=Field, code=Ordinary}
+uses	25	{name="a", index=110, line=12, column=70, role=Read, code=Ordinary}
+uses	26	{name="join", index=112, line=12, column=72, role=Field, code=Ordinary}
+uses	27	{name="main", index=120, line=14, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	13
 constants	1	62
@@ -61,23 +61,23 @@ loops	1
 loops	0	{first=23, past=50}
 bodies	2
 bodies	0	{first=12, past=53}
-bodies	1	{first=61, past=114}
+bodies	1	{first=61, past=119}
 loop_bodies	1
 loop_bodies	0	{line=6, first=39, past=50}
 sites	4
 sites	0	{index=41, kind=Called("push")}
-sites	1	{index=87, kind=Called("log")}
-sites	2	{index=99, kind=Called("join")}
-sites	3	{index=106, kind=Called("join")}
+sites	1	{index=98, kind=Called("join")}
+sites	2	{index=105, kind=Called("join")}
+sites	3	{index=112, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="grown", first=12, past=53}
-functions	1	{name="main", first=61, past=114}
+functions	1	{name="main", first=61, past=119}
 bodies_typed	2
 bodies_typed	0	{first=12, past=53, typed=true}
-bodies_typed	1	{first=61, past=114, typed=true}
+bodies_typed	1	{first=61, past=119, typed=true}
 edge_guards	1
 edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=4}]}
 owned_declared	0

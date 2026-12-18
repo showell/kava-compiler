@@ -8,4 +8,4 @@ function g(ys          )         {
   const out           = ys.length > 5 ? ys : tmp;
   return out.join("|");
 }
-console.log(g(["a"]));
+print_line(`${g(["a"])}`);

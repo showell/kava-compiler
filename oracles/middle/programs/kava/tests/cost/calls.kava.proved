@@ -35,13 +35,13 @@ expression	7	37	23	Binary	i64
 expression	8	47	23	Binary	i64
 expression	9	47	34	Binary	i64
 expression	10	47	39	Call	i64
-expression	11	55	19	Call	i64
-expression	12	55	45	Call	i64
-expression	13	55	46	ArrayLit	Items(i64)
-expression	14	55	64	Call	i64
-expression	15	55	65	ArrayLit	Items(i64)
-expression	16	55	82	Call	i64
-expression	17	55	83	ArrayLit	Items(i64)
+expression	11	55	21	Call	i64
+expression	12	55	49	Call	i64
+expression	13	55	50	ArrayLit	Items(i64)
+expression	14	55	70	Call	i64
+expression	15	55	71	ArrayLit	Items(i64)
+expression	16	55	90	Call	i64
+expression	17	55	91	ArrayLit	Items(i64)
 signatures	5
 signature	0	7	1	"isVowel"	Proved(boolean)	[("c", Proved(string))]
 signature	1	11	1	"vowels"	Proved(i64)	[("s", Proved(string))]

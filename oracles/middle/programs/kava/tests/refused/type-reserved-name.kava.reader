@@ -3,13 +3,12 @@ file	"type-reserved-name.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="toI32", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="x", index=7, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="console", index=10, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=12, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="toI32", index=14, line=5, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=10, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="toI32", index=13, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -17,8 +16,7 @@ loops	0
 bodies	1
 bodies	0	{first=6, past=9}
 loop_bodies	0
-sites	1
-sites	0	{index=12, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

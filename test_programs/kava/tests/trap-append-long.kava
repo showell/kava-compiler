@@ -8,5 +8,5 @@ function grow(total: i64, by: i64): i64 {
 }
 
 const top: i64 = 9007199254740991;
-console.log(grow(top - 1, 1), grow(-top, 0));
-console.log(grow(top, 1));
+print_line(`${grow(top - 1, 1)} ${grow(-top, 0)}`);
+print_line(`${grow(top, 1)}`);

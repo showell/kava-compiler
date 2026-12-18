@@ -137,7 +137,7 @@ for (let i = 0; i < 200; i++) {
 }
 let check = 0;
 for (const o of outs) check = check + weighed(o);
-console.log(check, total);
+console.log(`${check} ${total}`);
 
 const flagged = [];
 for (let i = 0; i < 100; i++) {
@@ -146,7 +146,7 @@ for (let i = 0; i < 100; i++) {
 }
 check = 0;
 for (const o of flagged) check = check + weighed(o);
-console.log(check);
+console.log(`${check}`);
 
 const boxes = [];
 for (let i = 0; i < 100; i++) {
@@ -156,7 +156,7 @@ for (let i = 0; i < 100; i++) {
   total = total + churn(i);
 }
 for (const b of boxes) check = check + weighed(b.items) + b.count;
-console.log(check);
+console.log(`${check}`);
 
 const shelf = [[0]];
 check = 0;
@@ -165,7 +165,7 @@ for (let i = 0; i < 100; i++) {
   total = total + churn(i);
 }
 for (const s of shelf) check = check + weighed(s);
-console.log(check);
+console.log(`${check}`);
 
 check = 0;
 for (let i = 0; i < 100; i++) {
@@ -173,28 +173,28 @@ for (let i = 0; i < 100; i++) {
   total = total + churn(i);
 }
 for (const k of kept) check = check + weighed(k);
-console.log(check);
+console.log(`${check}`);
 
 check = 0;
 for (let i = 0; i < 120; i++) {
   check = check + early(i % 70);
   total = total + churn(i);
 }
-console.log(check);
+console.log(`${check}`);
 
 check = 0;
 for (let i = 0; i < 100; i++) {
   check = check + grown(i);
   total = total + churn(i);
 }
-console.log(check);
+console.log(`${check}`);
 
 check = 0;
 for (let i = 0; i < 30; i++) {
   check = check + depth(i);
   total = total + churn(i);
 }
-console.log(check, total);
+console.log(`${check} ${total}`);
 
 const base = { left: 1, right: 2 };
 const pairs = [];
@@ -206,4 +206,4 @@ for (let i = 0; i < 100; i++) {
   total = total + churn(i);
 }
 for (const q of pairs) check = check + sumPair(q);
-console.log(check, total);
+console.log(`${check} ${total}`);

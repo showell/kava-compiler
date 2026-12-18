@@ -40,7 +40,7 @@ expression	15	19	60	Call	Record([("v", i32)])
 expression	16	19	63	Member	i32
 expression	17	21	29	Binary	i32
 expression	18	21	32	Member	i32
-expression	19	22	20	Member	i64
+expression	19	22	24	Member	i64
 signatures	2
 signature	0	6	1	"maybe"	Proved(i32)	[("i", Proved(i32))]
 signature	1	12	1	"chosen"	Proved(Record([("v", i32)]))	[("i", Proved(i32))]

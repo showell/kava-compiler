@@ -60,19 +60,19 @@ function countEvens(xs          )                                {
 }
 
 const account = withdraw({ owner: "ada", balance: 100 }, 30);
-console.log(account);
-console.log(sumTo(10), sumTo(0));
+print_line(`${account}`);
+print_line(`${sumTo(10)} ${sumTo(0)}`);
 const c = new Counter(1);
 c.up();
 c.down();
 c.down();
-console.log(c.up());
+print_line(`${c.up()}`);
 let a = [1, 2, 3];
 let b = push(    a, 4);
-console.log(b, total(     b), total(b));
-console.log(countEvens([1, 2, 3, 4, 6]));
+print_line(`${b} ${total(     b)} ${total(b)}`);
+print_line(`${countEvens([1, 2, 3, 4, 6])}`);
 const half = (x        )                         => x / 2;
-console.log(half(9));
+print_line(`${half(9)}`);
 let limit      = 2147483647;
 const name         = "kava", flags            = [true, false];
-console.log(limit, name, flags);
+print_line(`${limit} ${name} ${flags}`);

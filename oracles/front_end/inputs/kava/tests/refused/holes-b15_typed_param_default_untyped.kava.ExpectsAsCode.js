@@ -6,4 +6,4 @@ function f(xs        = [], k      = 3)      {
   xs[k] = 1;
   return xs.length;
 }
-console.log(f());
+print_line(`${f()}`);

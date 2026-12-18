@@ -1,4 +1,4 @@
-// refused: not compiled yet: the method `join` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value) (line 3, column 14)
+// refused: not compiled yet: the method `join` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value) (line 3, column 13)
 const a = [1, 2, 3]; if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type a: i64[] failed (array-join-numbers.kava, line 2)");
 console.log(a.join("-"));
 function $kava_fail(message) {

@@ -3,7 +3,7 @@ file	"heap-large-blocks.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	60
+uses	57
 uses	0	{name="small", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=9, line=7, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=13, line=7, column=17, role=Read, code=Ordinary}
@@ -35,35 +35,32 @@ uses	27	{name="n", index=121, line=15, column=12, role=Bound, code=Ordinary}
 uses	28	{name="big", index=123, line=15, column=17, role=Read, code=Ordinary}
 uses	29	{name="sum", index=125, line=15, column=22, role=Updated, code=Ordinary}
 uses	30	{name="n", index=127, line=15, column=29, role=Read, code=Ordinary}
-uses	31	{name="console", index=129, line=16, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=131, line=16, column=9, role=Field, code=Ordinary}
-uses	33	{name="small", index=133, line=16, column=13, role=Read, code=Ordinary}
-uses	34	{name="length", index=135, line=16, column=19, role=Field, code=Ordinary}
-uses	35	{name="small", index=137, line=16, column=27, role=Read, code=Ordinary}
-uses	36	{name="big", index=142, line=16, column=38, role=Read, code=Ordinary}
-uses	37	{name="length", index=144, line=16, column=42, role=Field, code=Ordinary}
-uses	38	{name="sum", index=146, line=16, column=50, role=Read, code=Ordinary}
-uses	39	{name="console", index=149, line=17, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=151, line=17, column=9, role=Field, code=Ordinary}
-uses	41	{name="text", index=153, line=17, column=13, role=Read, code=Ordinary}
-uses	42	{name="length", index=155, line=17, column=18, role=Field, code=Ordinary}
-uses	43	{name="text", index=157, line=17, column=26, role=Read, code=Ordinary}
-uses	44	{name="slice", index=159, line=17, column=31, role=Field, code=Ordinary}
-uses	45	{name="text", index=163, line=17, column=44, role=Read, code=Ordinary}
-uses	46	{name="length", index=165, line=17, column=49, role=Field, code=Ordinary}
-uses	47	{name="huge", index=168, line=17, column=58, role=Read, code=Ordinary}
-uses	48	{name="length", index=170, line=17, column=63, role=Field, code=Ordinary}
-uses	49	{name="console", index=173, line=18, column=1, role=Read, code=Ordinary}
-uses	50	{name="log", index=175, line=18, column=9, role=Field, code=Ordinary}
-uses	51	{name="after", index=177, line=18, column=13, role=Read, code=Ordinary}
-uses	52	{name="length", index=179, line=18, column=19, role=Field, code=Ordinary}
-uses	53	{name="after", index=181, line=18, column=27, role=Read, code=Ordinary}
-uses	54	{name="name", index=186, line=18, column=37, role=Field, code=Ordinary}
-uses	55	{name="big", index=188, line=18, column=43, role=Read, code=Ordinary}
-uses	56	{name="slice", index=190, line=18, column=47, role=Field, code=Ordinary}
-uses	57	{name="big", index=194, line=18, column=59, role=Read, code=Ordinary}
-uses	58	{name="length", index=196, line=18, column=63, role=Field, code=Ordinary}
-uses	59	{name="join", index=199, line=18, column=71, role=Field, code=Ordinary}
+uses	31	{name="print_line", index=129, line=16, column=1, role=Read, code=Ordinary}
+uses	32	{name="small", index=132, line=16, column=15, role=Read, code=Ordinary}
+uses	33	{name="length", index=134, line=16, column=21, role=Field, code=Ordinary}
+uses	34	{name="small", index=136, line=16, column=31, role=Read, code=Ordinary}
+uses	35	{name="big", index=141, line=16, column=44, role=Read, code=Ordinary}
+uses	36	{name="length", index=143, line=16, column=48, role=Field, code=Ordinary}
+uses	37	{name="sum", index=145, line=16, column=58, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=149, line=17, column=1, role=Read, code=Ordinary}
+uses	39	{name="text", index=152, line=17, column=15, role=Read, code=Ordinary}
+uses	40	{name="length", index=154, line=17, column=20, role=Field, code=Ordinary}
+uses	41	{name="text", index=156, line=17, column=30, role=Read, code=Ordinary}
+uses	42	{name="slice", index=158, line=17, column=35, role=Field, code=Ordinary}
+uses	43	{name="text", index=162, line=17, column=48, role=Read, code=Ordinary}
+uses	44	{name="length", index=164, line=17, column=53, role=Field, code=Ordinary}
+uses	45	{name="huge", index=167, line=17, column=64, role=Read, code=Ordinary}
+uses	46	{name="length", index=169, line=17, column=69, role=Field, code=Ordinary}
+uses	47	{name="print_line", index=173, line=18, column=1, role=Read, code=Ordinary}
+uses	48	{name="after", index=176, line=18, column=15, role=Read, code=Ordinary}
+uses	49	{name="length", index=178, line=18, column=21, role=Field, code=Ordinary}
+uses	50	{name="after", index=180, line=18, column=31, role=Read, code=Ordinary}
+uses	51	{name="name", index=185, line=18, column=41, role=Field, code=Ordinary}
+uses	52	{name="big", index=187, line=18, column=49, role=Read, code=Ordinary}
+uses	53	{name="slice", index=189, line=18, column=53, role=Field, code=Ordinary}
+uses	54	{name="big", index=193, line=18, column=65, role=Read, code=Ordinary}
+uses	55	{name="length", index=195, line=18, column=69, role=Field, code=Ordinary}
+uses	56	{name="join", index=198, line=18, column=77, role=Field, code=Ordinary}
 constants	6
 constants	0	1
 constants	1	30
@@ -84,19 +81,16 @@ loop_bodies	0	{line=7, first=20, past=29}
 loop_bodies	1	{line=9, first=49, past=58}
 loop_bodies	2	{line=13, first=98, past=113}
 loop_bodies	3	{line=15, first=125, past=129}
-sites	12
+sites	9
 sites	0	{index=22, kind=Called("push")}
 sites	1	{index=51, kind=Called("push")}
 sites	2	{index=63, kind=Called("repeat")}
 sites	3	{index=73, kind=Called("repeat")}
 sites	4	{index=100, kind=Called("push")}
 sites	5	{index=125, kind=Grown("sum")}
-sites	6	{index=131, kind=Called("log")}
-sites	7	{index=151, kind=Called("log")}
-sites	8	{index=159, kind=Called("slice")}
-sites	9	{index=175, kind=Called("log")}
-sites	10	{index=190, kind=Called("slice")}
-sites	11	{index=199, kind=Called("join")}
+sites	6	{index=158, kind=Called("slice")}
+sites	7	{index=189, kind=Called("slice")}
+sites	8	{index=198, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -12,19 +12,17 @@ checked_edits	3	{start=311, end=311, text=" if (!($kava_is_i64(c))) $kava_fail(\
 checked_edits	4	{start=335, end=341, text="{ const result ="}
 checked_edits	5	{start=363, end=363, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (select-product.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	12
+uses	10
 uses	0	{name="grown", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="c", index=11, line=6, column=7, role=Bound, code=Ordinary}
 uses	3	{name="c", index=17, line=7, column=3, role=Assigned, code=Ordinary}
 uses	4	{name="k", index=19, line=7, column=7, role=Read, code=Ordinary}
 uses	5	{name="c", index=28, line=8, column=10, role=Read, code=Ordinary}
-uses	6	{name="console", index=33, line=10, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=35, line=10, column=9, role=Field, code=Ordinary}
-uses	8	{name="grown", index=37, line=10, column=13, role=Read, code=Ordinary}
-uses	9	{name="console", index=43, line=11, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=45, line=11, column=9, role=Field, code=Ordinary}
-uses	11	{name="grown", index=47, line=11, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=33, line=10, column=1, role=Read, code=Ordinary}
+uses	7	{name="grown", index=36, line=10, column=15, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=43, line=11, column=1, role=Read, code=Ordinary}
+uses	9	{name="grown", index=46, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -32,9 +30,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=32}
 loop_bodies	0
-sites	2
-sites	0	{index=35, kind=Called("log")}
-sites	1	{index=45, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

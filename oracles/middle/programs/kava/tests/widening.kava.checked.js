@@ -20,7 +20,7 @@ console.log(seen);
 
 const i = 7; if (!($kava_is_i32(i))) $kava_fail("kava: type i: i32 failed (widening.kava, line 21)");
 const half = i / 2; if (!(typeof half === "number")) $kava_fail("kava: type half: number failed (widening.kava, line 22)");
-console.log(half, $kava_pow_i32(i , 2, "`**`", "widening.kava, line 23, column 21"));
+console.log(half, $kava_pow_i32(i , 2, "`**`", "widening.kava, line 23, column 25"));
 const mixed = i + 0.5; if (!(typeof mixed === "number")) $kava_fail("kava: type mixed: number failed (widening.kava, line 24)");
 console.log(mixed, scale(i, 1.5), next(i));
 const wide = i; if (!($kava_is_i64(wide))) $kava_fail("kava: type wide: i64 failed (widening.kava, line 26)");

@@ -14,12 +14,12 @@ function less(t: boolean, x: i64, y: i64): boolean { return t ? x < y : false; }
 function scaled(k: i64, z: i64): i64 { return z > 3 ? k : z; }
 function both(t: boolean): void {
   const a: i64 = 3;
-  console.log(pick(t, 3, 4), carry(t ? 12 : 7), notcarry(t ? 12 : 7), half(t, 5), signed(t), less(t, 1, 2), t ? a : 1.5);
+  print_line(`${pick(t, 3, 4)} ${carry(t ? 12 : 7)} ${notcarry(t ? 12 : 7)} ${half(t, 5)} ${signed(t)} ${less(t, 1, 2)} ${t ? toNumber(a) : 1.5}`);
 }
 both(true);
 both(false);
-console.log(scaled(5, 9), scaled(5, 2));
+print_line(`${scaled(5, 9)} ${scaled(5, 2)}`);
 const flags: boolean[] = [true, false];
-console.log(flags[0] ? 1 : 0, flags[1] ? 1 : 0);
+print_line(`${flags[0] ? 1 : 0} ${flags[1] ? 1 : 0}`);
 const cell: Cell = { on: true, size: 2 };
-console.log(cell.on ? cell.size : 0);
+print_line(`${cell.on ? cell.size : 0}`);

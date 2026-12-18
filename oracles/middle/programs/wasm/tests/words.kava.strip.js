@@ -24,19 +24,19 @@ function swapEnds(xs) {
 }
 function main() {
   const edges = [9007199254740991, -9007199254740991, 0, -1];
-  console.log(edges[0], edges[1], edges[2], edges[3], edges.length);
+  console.log(`${edges[0]} ${edges[1]} ${edges[2]} ${edges[3]} ${edges.length}`);
   const grown = filled(40);
-  console.log(grown.length, grown[0], grown[39], total(grown));
+  console.log(`${grown.length} ${grown[0]} ${grown[39]} ${total(grown)}`);
   swapEnds(grown);
-  console.log(grown[0], grown[39]);
+  console.log(`${grown[0]} ${grown[39]}`);
   grown[40] = 5;
-  console.log(grown.length, grown[40]);
+  console.log(`${grown.length} ${grown[40]}`);
   let counted = 0;
   for (let i = 0; i < grown.length; i++) counted = counted + grown[i] % 7;
-  console.log(counted);
+  console.log(`${counted}`);
   const small = [3, -4];
   small[1] = small[0] * 10;
   small.push(-2);
-  console.log(small[0], small[1], small[2], small.length, total(small));
+  console.log(`${small[0]} ${small[1]} ${small[2]} ${small.length} ${total(small)}`);
 }
 main();

@@ -4,4 +4,4 @@
 const mixed = [];
 mixed.push(1);
 mixed.push("x");
-console.log(mixed.length);
+print_line(`${mixed.length}`);

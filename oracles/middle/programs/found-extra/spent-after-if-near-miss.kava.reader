@@ -5,25 +5,23 @@ strip_edits	0	{start=111, end=115, text=""}
 checked_edits	1
 checked_edits	0	{start=111, end=115, text=""}
 body_wraps	0
-uses	10
+uses	9
 uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
 uses	1	{name="t", index=7, line=3, column=5, role=Bound, code=Ordinary}
 uses	2	{name="t", index=13, line=4, column=5, role=Read, code=Ordinary}
 uses	3	{name="t", index=18, line=5, column=3, role=Assigned, code=Ordinary}
 uses	4	{name="s", index=20, line=5, column=7, role=Read, code=Ordinary}
 uses	5	{name="s", index=22, line=6, column=3, role=Assigned, code=Ordinary}
-uses	6	{name="console", index=27, line=8, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=8, column=9, role=Field, code=Ordinary}
-uses	8	{name="s", index=31, line=8, column=13, role=Read, code=Ordinary}
-uses	9	{name="t", index=33, line=8, column=16, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=27, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="s", index=30, line=8, column=15, role=Read, code=Ordinary}
+uses	8	{name="t", index=32, line=8, column=20, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=29, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

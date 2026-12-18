@@ -22,4 +22,4 @@ function f(xs           , n     )      {
 }
 const cells            = [];
 for (let i      = 0; i < 1001; i++) cells.push(true);
-console.log(f(cells, 1));
+print_line(`${f(cells, 1)}`);

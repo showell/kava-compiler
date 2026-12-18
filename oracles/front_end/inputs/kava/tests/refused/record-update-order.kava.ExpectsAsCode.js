@@ -3,4 +3,4 @@
                             
 const p    = { x: 1, y: 2 };
 const q    = { x: 3, ...p };
-console.log(q);
+print_line(`${q}`);

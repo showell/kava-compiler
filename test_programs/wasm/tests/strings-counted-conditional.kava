@@ -16,6 +16,6 @@ function main(): void {
     pick(r, i % 3 === 0);
     total = total + r.name.length;
   }
-  console.log(total, r.name);
+  print_line(`${total} ${r.name}`);
 }
 main();

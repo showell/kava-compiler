@@ -11,4 +11,4 @@ function count(): i64 { return g.length; }
 function size(): i64 { return s.length; }
 function sum(): i64 { return p.x + p.y; }
 function grown(): i64 { m.set("a", 1); return m.size; }
-console.log(count(), size(), sum(), grown());
+print_line(`${count()} ${size()} ${sum()} ${grown()}`);

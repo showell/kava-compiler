@@ -1,14 +1,12 @@
 code 0: form Ordinary
-1  MethodLookup 6:29
-3  CallMethod 6:29
+2  Call 6:28
 code 1: form Ordinary
-1  MethodLookup 7:29
-3  CallMethod 7:29
+2  Call 7:28
 code 2: form Ordinary
 0  UpdateBoxed 10:3
-3  MethodLookup 11:14
-5  LoadBoxed 11:23
-6  CallMethod 11:14
+4  LoadBoxed 11:22
+5  TemplatePart 11:20
+6  Call 11:13
 8  LoadBoxed 12:7
 9  LoadBoxed 12:13
 10  Binary 12:9
@@ -26,7 +24,6 @@ declaration 3 9:7
 17  MakeClosure 9:27
 18  LoadBoxed 13:4
 19  Call 9:26
-22  MethodLookup 14:12
-24  CallMethod 14:12
+23  Call 14:11
 frame none
 [exit 0]

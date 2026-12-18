@@ -10,4 +10,4 @@ function g()      {
   const b      = new Box(XS);
   return XS.length;
 }
-console.log(g());
+print_line(`${g()}`);

@@ -17,10 +17,10 @@ function is_odd(n) {
 function mean(a, b, c) {
   return (a + b + c) / 3;
 }
-console.log(hypotenuse_squared(3, 4));
-console.log(is_even(10), is_odd(7), is_even(7));
-console.log(mean(1, 2, 4));
-console.log(triple(14));
+console.log(`${hypotenuse_squared(3, 4)}`);
+console.log(`${is_even(10)} ${is_odd(7)} ${is_even(7)}`);
+console.log(`${mean(1, 2, 4)}`);
+console.log(`${triple(14)}`);
 function triple(x) {
   return 3 * x;
 }

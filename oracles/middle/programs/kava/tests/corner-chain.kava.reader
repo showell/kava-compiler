@@ -80,7 +80,7 @@ checked_edits	46	{start=1353, end=1353, text=" if (!($kava_is_i64(result))) $kav
 checked_edits	47	{start=1365, end=1376, text=""}
 checked_edits	48	{start=1434, end=1434, text=" if (!((Array.isArray(map) && map.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type map: boolean[] failed (corner-chain.kava, line 35)\");"}
 body_wraps	0
-uses	117
+uses	109
 uses	0	{name="corner", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=5, column=35, role=Bound, code=Ordinary}
@@ -167,37 +167,29 @@ uses	82	{name="bottom_right", index=291, line=28, column=74, role=Read, code=Ord
 uses	83	{name="count", index=294, line=28, column=89, role=Updated, code=Ordinary}
 uses	84	{name="count", index=302, line=33, column=10, role=Read, code=Ordinary}
 uses	85	{name="map", index=306, line=35, column=7, role=Bound, code=Ordinary}
-uses	86	{name="console", index=332, line=36, column=1, role=Read, code=Ordinary}
-uses	87	{name="log", index=334, line=36, column=9, role=Field, code=Ordinary}
-uses	88	{name="corner", index=336, line=36, column=13, role=Read, code=Ordinary}
-uses	89	{name="map", index=338, line=36, column=20, role=Read, code=Ordinary}
-uses	90	{name="console", index=350, line=37, column=1, role=Read, code=Ordinary}
-uses	91	{name="log", index=352, line=37, column=9, role=Field, code=Ordinary}
-uses	92	{name="corner", index=354, line=37, column=13, role=Read, code=Ordinary}
-uses	93	{name="map", index=356, line=37, column=20, role=Read, code=Ordinary}
-uses	94	{name="console", index=368, line=38, column=1, role=Read, code=Ordinary}
-uses	95	{name="log", index=370, line=38, column=9, role=Field, code=Ordinary}
-uses	96	{name="corner", index=372, line=38, column=13, role=Read, code=Ordinary}
-uses	97	{name="map", index=374, line=38, column=20, role=Read, code=Ordinary}
-uses	98	{name="console", index=386, line=39, column=1, role=Read, code=Ordinary}
-uses	99	{name="log", index=388, line=39, column=9, role=Field, code=Ordinary}
-uses	100	{name="below", index=390, line=39, column=13, role=Read, code=Ordinary}
-uses	101	{name="map", index=392, line=39, column=19, role=Read, code=Ordinary}
-uses	102	{name="console", index=404, line=40, column=1, role=Read, code=Ordinary}
-uses	103	{name="log", index=406, line=40, column=9, role=Field, code=Ordinary}
-uses	104	{name="below", index=408, line=40, column=13, role=Read, code=Ordinary}
-uses	105	{name="map", index=410, line=40, column=19, role=Read, code=Ordinary}
-uses	106	{name="console", index=422, line=41, column=1, role=Read, code=Ordinary}
-uses	107	{name="log", index=424, line=41, column=9, role=Field, code=Ordinary}
-uses	108	{name="below", index=426, line=41, column=13, role=Read, code=Ordinary}
-uses	109	{name="map", index=428, line=41, column=19, role=Read, code=Ordinary}
-uses	110	{name="console", index=440, line=42, column=1, role=Read, code=Ordinary}
-uses	111	{name="log", index=442, line=42, column=9, role=Field, code=Ordinary}
-uses	112	{name="squares", index=444, line=42, column=13, role=Read, code=Ordinary}
-uses	113	{name="map", index=446, line=42, column=21, role=Read, code=Ordinary}
-uses	114	{name="console", index=452, line=43, column=1, role=Read, code=Ordinary}
-uses	115	{name="log", index=454, line=43, column=9, role=Field, code=Ordinary}
-uses	116	{name="squares", index=456, line=43, column=13, role=Read, code=Ordinary}
+uses	86	{name="print_line", index=332, line=36, column=1, role=Read, code=Ordinary}
+uses	87	{name="corner", index=335, line=36, column=15, role=Read, code=Ordinary}
+uses	88	{name="map", index=337, line=36, column=22, role=Read, code=Ordinary}
+uses	89	{name="print_line", index=350, line=37, column=1, role=Read, code=Ordinary}
+uses	90	{name="corner", index=353, line=37, column=15, role=Read, code=Ordinary}
+uses	91	{name="map", index=355, line=37, column=22, role=Read, code=Ordinary}
+uses	92	{name="print_line", index=368, line=38, column=1, role=Read, code=Ordinary}
+uses	93	{name="corner", index=371, line=38, column=15, role=Read, code=Ordinary}
+uses	94	{name="map", index=373, line=38, column=22, role=Read, code=Ordinary}
+uses	95	{name="print_line", index=386, line=39, column=1, role=Read, code=Ordinary}
+uses	96	{name="below", index=389, line=39, column=15, role=Read, code=Ordinary}
+uses	97	{name="map", index=391, line=39, column=21, role=Read, code=Ordinary}
+uses	98	{name="print_line", index=404, line=40, column=1, role=Read, code=Ordinary}
+uses	99	{name="below", index=407, line=40, column=15, role=Read, code=Ordinary}
+uses	100	{name="map", index=409, line=40, column=21, role=Read, code=Ordinary}
+uses	101	{name="print_line", index=422, line=41, column=1, role=Read, code=Ordinary}
+uses	102	{name="below", index=425, line=41, column=15, role=Read, code=Ordinary}
+uses	103	{name="map", index=427, line=41, column=21, role=Read, code=Ordinary}
+uses	104	{name="print_line", index=440, line=42, column=1, role=Read, code=Ordinary}
+uses	105	{name="squares", index=443, line=42, column=15, role=Read, code=Ordinary}
+uses	106	{name="map", index=445, line=42, column=23, role=Read, code=Ordinary}
+uses	107	{name="print_line", index=452, line=43, column=1, role=Read, code=Ordinary}
+uses	108	{name="squares", index=455, line=43, column=15, role=Read, code=Ordinary}
 constants	10
 constants	0	29
 constants	1	44
@@ -221,15 +213,7 @@ bodies	2	{first=157, past=304}
 loop_bodies	2
 loop_bodies	0	{line=23, first=230, past=299}
 loop_bodies	1	{line=19, first=182, past=301}
-sites	8
-sites	0	{index=334, kind=Called("log")}
-sites	1	{index=352, kind=Called("log")}
-sites	2	{index=370, kind=Called("log")}
-sites	3	{index=388, kind=Called("log")}
-sites	4	{index=406, kind=Called("log")}
-sites	5	{index=424, kind=Called("log")}
-sites	6	{index=442, kind=Called("log")}
-sites	7	{index=454, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

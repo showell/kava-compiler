@@ -1,4 +1,4 @@
 // An i64's divTrunc by 1 passes; by 0 it traps.
 function f(a: i64, b: i64): i64 { return divTrunc(a, b); }
-console.log(f(-9007199254740991, 1));
-console.log(f(-9007199254740991, 0));
+print_line(`${f(-9007199254740991, 1)}`);
+print_line(`${f(-9007199254740991, 0)}`);

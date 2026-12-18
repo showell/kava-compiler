@@ -6,7 +6,7 @@ function floor32(a, b) {
 }
 
 const least = -2147483648; if (!($kava_is_i32(least))) $kava_fail("kava: type least: i32 failed (trap-floor-past.kava, line 8)");
-console.log(floor32($kava_i32(least + 1, "`+`", "trap-floor-past.kava, line 9, column 27"), -1), floor32(least, 1));
+console.log(floor32($kava_i32(least + 1, "`+`", "trap-floor-past.kava, line 9, column 29"), -1), floor32(least, 1));
 console.log(floor32(least, -1));
 function $kava_fail(message) {
   throw new Error(message);

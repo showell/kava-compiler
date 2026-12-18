@@ -41,7 +41,7 @@ function main(): void {
   t = t + zz.c + zz.d;
   spare(9);
   const u: U = spare(t);
-  console.log(t, u.a, u.b);
+  print_line(`${t} ${u.a} ${u.b}`);
 }
 
 main();

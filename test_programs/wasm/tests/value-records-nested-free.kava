@@ -36,7 +36,7 @@ function main(): void {
   for (const q of qs) {
     u = u + q.v.x + q.v.y;
   }
-  console.log(t, u);
+  print_line(`${t} ${u}`);
 }
 
 main();

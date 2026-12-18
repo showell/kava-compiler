@@ -18,18 +18,18 @@ function total(items       )      {
 }
 function main()       {
   const empty        = [];
-  console.log(empty.length, total(empty));
+  print_line(`${empty.length} ${total(empty)}`);
   const few        = [9007199254740991, -9007199254740991, 0, -1];
-  console.log(few.length, few[0], few[1], few[2], few[3]);
+  print_line(`${few.length} ${few[0]} ${few[1]} ${few[2]} ${few[3]}`);
   few[2] = 42;
   few[few.length] = -7;
-  console.log(few.length, few[2], few[4], few[0] + few[1]);
+  print_line(`${few.length} ${few[2]} ${few[4]} ${few[0] + few[1]}`);
   const sizes        = [3, 4, 5, 8, 9, 33];
   let k      = 0;
   while (k < sizes.length) {
     const n      = sizes[k];
     const g        = grown(n);
-    console.log(n, g.length, total(g), g[n - 1], g.push(n), g.length, g[n]);
+    print_line(`${n} ${g.length} ${total(g)} ${g[n - 1]} ${g.push(n)} ${g.length} ${g[n]}`);
     k = k + 1;
   }
 }

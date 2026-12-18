@@ -23,6 +23,6 @@ function main(): void {
   for (const [k, v] of m) s = s + toNumber(v.length + k);
   own const r: R = { n: 0, parts: [] };
   for (let i: i64 = 0; i < 50000; i++) r.parts = [toNumber(i), 1];
-  console.log(t, a.length, s, m.size, r.parts.length);
+  print_line(`${t} ${a.length} ${s} ${m.size} ${r.parts.length}`);
 }
 main();

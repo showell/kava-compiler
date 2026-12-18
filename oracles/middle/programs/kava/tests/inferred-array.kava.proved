@@ -19,9 +19,10 @@ expression	3	10	47	Step	i64
 expression	4	16	14	Member	i64
 expression	5	16	22	Binary	i64
 expression	6	16	34	Member	i64
-expression	7	24	20	Call	i64
-expression	8	24	30	Call	i64
-signatures	3
+expression	7	24	22	Call	i64
+expression	8	24	32	Call	i64
+signatures	4
 signature	0	7	1	"counted"	Proved(i64)	[("n", Proved(i64))]
 signature	1	14	1	"sized"	Proved(i64)	[("a", Proved(i32)), ("b", Proved(i32))]
 signature	2	19	1	"shown"	Unknown	[("xs", Unknown)]
+signature	3	25	1	"print_untyped"	Unknown	[("values", Unknown)]

@@ -29,4 +29,4 @@ for (let round = 0; round < 3; round++) {
     total += pair[1].j + f() + four.length + five.length;
   }
 }
-console.log(total, keep.length, keep[0].length, keep[25].length);
+console.log(`${total} ${keep.length} ${keep[0].length} ${keep[25].length}`);

@@ -28,7 +28,7 @@ checked_edits	13	{start=532, end=538, text=""}
 checked_edits	14	{start=551, end=558, text=""}
 checked_edits	15	{start=571, end=571, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (trap-index-numbers-past.kava, line 18)\");"}
 body_wraps	0
-uses	34
+uses	32
 uses	0	{name="at", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=13, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=4, column=24, role=Bound, code=Ordinary}
@@ -50,19 +50,17 @@ uses	17	{name="i", index=69, line=12, column=9, role=Read, code=Ordinary}
 uses	18	{name="total", index=75, line=14, column=10, role=Read, code=Ordinary}
 uses	19	{name="main", index=79, line=17, column=10, role=Bound, code=Ordinary}
 uses	20	{name="xs", index=86, line=18, column=9, role=Bound, code=Ordinary}
-uses	21	{name="console", index=100, line=19, column=3, role=Read, code=Ordinary}
-uses	22	{name="log", index=102, line=19, column=11, role=Field, code=Ordinary}
-uses	23	{name="at", index=104, line=19, column=15, role=Read, code=Ordinary}
-uses	24	{name="xs", index=106, line=19, column=18, role=Read, code=Ordinary}
-uses	25	{name="at", index=111, line=19, column=26, role=Read, code=Ordinary}
-uses	26	{name="xs", index=113, line=19, column=29, role=Read, code=Ordinary}
-uses	27	{name="sum", index=118, line=19, column=37, role=Read, code=Ordinary}
-uses	28	{name="xs", index=120, line=19, column=41, role=Read, code=Ordinary}
-uses	29	{name="console", index=124, line=20, column=3, role=Read, code=Ordinary}
-uses	30	{name="log", index=126, line=20, column=11, role=Field, code=Ordinary}
-uses	31	{name="at", index=128, line=20, column=15, role=Read, code=Ordinary}
-uses	32	{name="xs", index=130, line=20, column=18, role=Read, code=Ordinary}
-uses	33	{name="main", index=137, line=22, column=1, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=100, line=19, column=3, role=Read, code=Ordinary}
+uses	22	{name="at", index=103, line=19, column=17, role=Read, code=Ordinary}
+uses	23	{name="xs", index=105, line=19, column=20, role=Read, code=Ordinary}
+uses	24	{name="at", index=110, line=19, column=30, role=Read, code=Ordinary}
+uses	25	{name="xs", index=112, line=19, column=33, role=Read, code=Ordinary}
+uses	26	{name="sum", index=117, line=19, column=43, role=Read, code=Ordinary}
+uses	27	{name="xs", index=119, line=19, column=47, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=124, line=20, column=3, role=Read, code=Ordinary}
+uses	29	{name="at", index=127, line=20, column=17, role=Read, code=Ordinary}
+uses	30	{name="xs", index=129, line=20, column=20, role=Read, code=Ordinary}
+uses	31	{name="main", index=137, line=22, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	86
 ghost_names	0
@@ -75,11 +73,9 @@ bodies	1	{first=35, past=77}
 bodies	2	{first=85, past=136}
 loop_bodies	1
 loop_bodies	0	{line=10, first=57, past=74}
-sites	4
+sites	2
 sites	0	{index=60, kind=GrownBy("total")}
 sites	1	{index=69, kind=GrownBy("i")}
-sites	2	{index=102, kind=Called("log")}
-sites	3	{index=126, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

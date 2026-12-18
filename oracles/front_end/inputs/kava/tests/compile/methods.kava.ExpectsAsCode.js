@@ -32,4 +32,4 @@ class Gauge {
   kept_K(a     , b     , c     , d     , e     , f     )       {}
 //@ end
 }
-console.log(1);
+print_line(`${1}`);

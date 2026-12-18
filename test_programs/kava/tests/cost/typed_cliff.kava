@@ -15,4 +15,4 @@ size window_sums(n) {
   return [xs, xs];
 }
 
-console.log(window_sums([1, 2, 3], [1, 2]));
+print_line(`${window_sums([1, 2, 3], [1, 2])}`);

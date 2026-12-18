@@ -4,4 +4,4 @@
 // near miss is string-order.kava.
 const words           = ["c", "a", "b"];
 words.sort((a, b) => a.localeCompare(b));
-console.log(words.join(","));
+print_line(`${words.join(",")}`);

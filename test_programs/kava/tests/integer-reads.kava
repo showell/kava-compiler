@@ -13,14 +13,14 @@ function kept32(x: i32): i32 {
 const top: i64 = 9007199254740991;
 
 // A call's result.
-console.log(kept(top) - kept(1), kept(-top) + kept(1), kept(94906265) * kept(94906265));
-console.log(kept32(46340) * kept32(46340), kept32(-2147483648) % kept32(-1), divTrunc(kept(-7), kept(2)));
+print_line(`${kept(top) - kept(1)} ${kept(-top) + kept(1)} ${kept(94906265) * kept(94906265)}`);
+print_line(`${kept32(46340) * kept32(46340)} ${kept32(-2147483648) % kept32(-1)} ${divTrunc(kept(-7), kept(2))}`);
 
 // Item reads, at both edges, and a sum that stays inside.
 const wide: i64[] = [top, -top, 0, 1, -1];
-console.log(wide[0] - wide[3], wide[1] + wide[3], wide[2] * wide[4], wide[0] % wide[4], divFloor(wide[1], 2));
+print_line(`${wide[0] - wide[3]} ${wide[1] + wide[3]} ${wide[2] * wide[4]} ${wide[0] % wide[4]} ${divFloor(wide[1], 2)}`);
 const narrow: i32[] = [2147483647, -2147483648, 46340];
-console.log(narrow[0] - narrow[0], narrow[2] * narrow[2], divTrunc(narrow[1], 1), narrow[1] % 7);
+print_line(`${narrow[0] - narrow[0]} ${narrow[2] * narrow[2]} ${divTrunc(narrow[1], 1)} ${narrow[1] % 7}`);
 
 // A walked item.
 let total: i64 = 0;
@@ -31,7 +31,7 @@ let small: i32 = 0;
 for (const item of narrow) {
   small = small + divFloor(item, 65536);
 }
-console.log(total, small);
+print_line(`${total} ${small}`);
 
 // A captured variable's read.
 function counted(): i64 {
@@ -42,15 +42,18 @@ function counted(): i64 {
   bump();
   return count * 1 + 0;
 }
-console.log(counted());
+print_line(`${counted()}`);
 
 // A typed Map's `get`.
 const sizes: Map<string, i64> = new Map();
 sizes.set("big", top);
 sizes.set("small", -3);
-console.log(sizes.get("big") - 1, sizes.get("small") % 2, divFloor(sizes.get("small"), 2));
+print_line(`${sizes.get("big") - 1} ${sizes.get("small") % 2} ${divFloor(sizes.get("small"), 2)}`);
 
 // Copied back into arrays, an untyped one among them, and printed.
 const copied: i64[] = [wide[0], wide[1], kept(0) * kept(-1)];
 const loose = [wide[0], narrow[1], kept(0)];
-console.log(copied, loose, copied[2]);
+print_untyped(copied.join(","), loose, copied[2]);
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

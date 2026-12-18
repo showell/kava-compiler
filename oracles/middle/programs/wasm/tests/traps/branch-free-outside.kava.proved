@@ -19,11 +19,11 @@ expression	1	7	31	Step	i64
 expression	2	8	30	Index	boolean
 expression	3	9	17	Index	boolean
 expression	4	9	22	Step	i64
-expression	5	13	20	Call	i64
-expression	6	13	21	ArrayLit	Items(boolean)
-expression	7	13	35	ArrayLit	Items(boolean)
-expression	8	14	20	Call	i64
-expression	9	14	21	ArrayLit	Items(boolean)
-expression	10	14	35	ArrayLit	Items(boolean)
+expression	5	13	22	Call	i64
+expression	6	13	23	ArrayLit	Items(boolean)
+expression	7	13	37	ArrayLit	Items(boolean)
+expression	8	14	22	Call	i64
+expression	9	14	23	ArrayLit	Items(boolean)
+expression	10	14	37	ArrayLit	Items(boolean)
 signatures	1
 signature	0	5	1	"counted"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flags", Proved(Items(boolean))), ("n", Proved(i64))]

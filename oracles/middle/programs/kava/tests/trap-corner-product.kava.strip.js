@@ -8,6 +8,6 @@ function below(xs, n, w, a, b) {
   return -1;
 }
 const xs = [true, false, true];
-console.log(below(xs, 1, 2, 0, 0));
-console.log(below(xs, 1000000000, 1000000000, 7, 3));
-console.log(below(xs, 0, 0, 0, 0));
+console.log(`${below(xs, 1, 2, 0, 0)}`);
+console.log(`${below(xs, 1000000000, 1000000000, 7, 3)}`);
+console.log(`${below(xs, 0, 0, 0, 0)}`);

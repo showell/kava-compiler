@@ -3,4 +3,4 @@ own const m: Map<string, number[]> = new Map();
 for (const [key, row] of m) {
   const n: i64 = key;
 }
-console.log(m.size);
+print_line(`${m.size}`);

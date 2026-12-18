@@ -223,209 +223,221 @@ a	69	capture	CapturesNothing
 a	54	capture	CapturesNothing
 n	1	statements	Expression
 n	86	1	Call
-n	87	1	Member
-n	88	1	Name
-a	89	1	console
-a	89	2	Global	0
-a	89	3	25	1
-a	88	2	log
-a	88	3	25	8
+n	87	1	Name
+a	88	1	print_line
+a	88	2	Global	19
+a	88	3	25	1
 n	87	2	Single
-n	90	1	Name
+n	89	1	Template
+a	90	1	
+a	90	1	 
+a	90	1	 
+a	90	1	
+n	90	2	Name
 a	91	1	evens
 a	91	2	Local	0	6
-a	91	3	25	13
-n	87	2	Single
-n	92	1	Call
-n	93	1	Name
-a	94	1	is_even
-a	94	2	Local	0	0
-a	94	3	25	20
-n	93	2	Single
-n	95	1	Number
-a	96	1	4010000000000000
-a	96	2	Integer
-a	93	3	25	27
-n	87	2	Single
-n	97	1	Call
-n	98	1	Name
-a	99	1	is_even
-a	99	2	Local	0	0
-a	99	3	25	32
-n	98	2	Single
-n	100	1	Number
-a	101	1	401c000000000000
-a	101	2	Integer
-a	98	3	25	39
-a	87	3	25	12
+a	91	3	25	15
+n	90	2	Call
+n	92	1	Name
+a	93	1	is_even
+a	93	2	Local	0	0
+a	93	3	25	24
+n	92	2	Single
+n	94	1	Number
+a	95	1	4010000000000000
+a	95	2	Integer
+a	92	3	25	31
+n	90	2	Call
+n	96	1	Name
+a	97	1	is_even
+a	97	2	Local	0	0
+a	97	3	25	38
+n	96	2	Single
+n	98	1	Number
+a	99	1	401c000000000000
+a	99	2	Integer
+a	96	3	25	45
+a	90	3	25	13
+a	90	3	25	22
+a	90	3	25	36
+a	87	3	25	11
 n	1	statements	Expression
-n	102	1	Call
-n	103	1	Member
-n	104	1	Name
-a	105	1	console
-a	105	2	Global	0
-a	105	3	26	1
-a	104	2	log
-a	104	3	26	8
-n	103	2	Single
-n	106	1	Call
-n	107	1	Name
-a	108	1	choose
-a	108	2	Local	0	1
-a	108	3	26	13
-n	107	2	Single
-n	109	1	Boolean
-a	110	1	True
-n	107	2	Single
+n	100	1	Call
+n	101	1	Name
+a	102	1	print_line
+a	102	2	Global	19
+a	102	3	26	1
+n	101	2	Single
+n	103	1	Template
+a	104	1	
+a	104	1	 
+a	104	1	 
+a	104	1	
+n	104	2	Call
+n	105	1	Name
+a	106	1	choose
+a	106	2	Local	0	1
+a	106	3	26	15
+n	105	2	Single
+n	107	1	Boolean
+a	108	1	True
+n	105	2	Single
+n	109	1	Number
+a	110	1	3ff0000000000000
+a	110	2	Integer
+n	105	2	Single
 n	111	1	Number
-a	112	1	3ff0000000000000
+a	112	1	4000000000000000
 a	112	2	Integer
-n	107	2	Single
-n	113	1	Number
-a	114	1	4000000000000000
-a	114	2	Integer
-a	107	3	26	19
-n	103	2	Single
-n	115	1	Call
-n	116	1	Name
-a	117	1	choose
-a	117	2	Local	0	1
-a	117	3	26	33
-n	116	2	Single
-n	118	1	Boolean
-a	119	1	False
-n	116	2	Single
-n	120	1	Number
-a	121	1	3ff0000000000000
-a	121	2	Integer
-n	116	2	Single
-n	122	1	Number
-a	123	1	4000000000000000
-a	123	2	Integer
-a	116	3	26	39
-n	103	2	Single
-n	124	1	Call
-n	125	1	Name
-a	126	1	choose
-a	126	2	Local	0	1
-a	126	3	26	54
-n	125	2	Single
-n	127	1	Call
-n	128	1	Name
-a	129	1	is_even
-a	129	2	Local	0	0
-a	129	3	26	61
-n	128	2	Single
+a	105	3	26	21
+n	104	2	Call
+n	113	1	Name
+a	114	1	choose
+a	114	2	Local	0	1
+a	114	3	26	37
+n	113	2	Single
+n	115	1	Boolean
+a	116	1	False
+n	113	2	Single
+n	117	1	Number
+a	118	1	3ff0000000000000
+a	118	2	Integer
+n	113	2	Single
+n	119	1	Number
+a	120	1	4000000000000000
+a	120	2	Integer
+a	113	3	26	43
+n	104	2	Call
+n	121	1	Name
+a	122	1	choose
+a	122	2	Local	0	1
+a	122	3	26	60
+n	121	2	Single
+n	123	1	Call
+n	124	1	Name
+a	125	1	is_even
+a	125	2	Local	0	0
+a	125	3	26	67
+n	124	2	Single
+n	126	1	Number
+a	127	1	4008000000000000
+a	127	2	Integer
+a	124	3	26	74
+n	121	2	Single
+n	128	1	Number
+a	129	1	4014000000000000
+a	129	2	Integer
+n	121	2	Single
 n	130	1	Number
-a	131	1	4008000000000000
+a	131	1	4018000000000000
 a	131	2	Integer
-a	128	3	26	68
-n	125	2	Single
-n	132	1	Number
-a	133	1	4014000000000000
-a	133	2	Integer
-n	125	2	Single
-n	134	1	Number
-a	135	1	4018000000000000
-a	135	2	Integer
-a	125	3	26	60
-a	103	3	26	12
+a	121	3	26	66
+a	104	3	26	13
+a	104	3	26	35
+a	104	3	26	58
+a	101	3	26	11
 n	1	statements	Expression
-n	136	1	Call
-n	137	1	Member
-n	138	1	Name
-a	139	1	console
-a	139	2	Global	0
-a	139	3	27	1
-a	138	2	log
-a	138	3	27	8
+n	132	1	Call
+n	133	1	Name
+a	134	1	print_line
+a	134	2	Global	19
+a	134	3	27	1
+n	133	2	Single
+n	135	1	Template
+a	136	1	
+a	136	1	 
+a	136	1	 
+a	136	1	 
+a	136	1	
+n	136	2	Call
+n	137	1	Name
+a	138	1	both
+a	138	2	Local	0	2
+a	138	3	27	15
 n	137	2	Single
-n	140	1	Call
-n	141	1	Name
-a	142	1	both
-a	142	2	Local	0	2
-a	142	3	27	13
-n	141	2	Single
-n	143	1	Boolean
-a	144	1	True
-n	141	2	Single
+n	139	1	Boolean
+a	140	1	True
+n	137	2	Single
+n	141	1	Boolean
+a	142	1	True
+a	137	3	27	19
+n	136	2	Call
+n	143	1	Name
+a	144	1	both
+a	144	2	Local	0	2
+a	144	3	27	35
+n	143	2	Single
 n	145	1	Boolean
 a	146	1	True
-a	141	3	27	17
-n	137	2	Single
-n	147	1	Call
-n	148	1	Name
-a	149	1	both
-a	149	2	Local	0	2
-a	149	3	27	31
-n	148	2	Single
-n	150	1	Boolean
-a	151	1	True
-n	148	2	Single
-n	152	1	Boolean
-a	153	1	False
-a	148	3	27	35
-n	137	2	Single
-n	154	1	Call
-n	155	1	Name
-a	156	1	negate
-a	156	2	Local	0	3
-a	156	3	27	50
-n	155	2	Single
-n	157	1	Boolean
-a	158	1	False
-a	155	3	27	56
-n	137	2	Single
-n	159	1	Call
-n	160	1	Name
-a	161	1	negate
-a	161	2	Local	0	3
-a	161	3	27	65
-n	160	2	Single
-n	162	1	Call
-n	163	1	Name
-a	164	1	negate
-a	164	2	Local	0	3
-a	164	3	27	72
-n	163	2	Single
-n	165	1	Boolean
-a	166	1	True
-a	163	3	27	78
-a	160	3	27	71
-a	137	3	27	12
+n	143	2	Single
+n	147	1	Boolean
+a	148	1	False
+a	143	3	27	39
+n	136	2	Call
+n	149	1	Name
+a	150	1	negate
+a	150	2	Local	0	3
+a	150	3	27	56
+n	149	2	Single
+n	151	1	Boolean
+a	152	1	False
+a	149	3	27	62
+n	136	2	Call
+n	153	1	Name
+a	154	1	negate
+a	154	2	Local	0	3
+a	154	3	27	73
+n	153	2	Single
+n	155	1	Call
+n	156	1	Name
+a	157	1	negate
+a	157	2	Local	0	3
+a	157	3	27	80
+n	156	2	Single
+n	158	1	Boolean
+a	159	1	True
+a	156	3	27	86
+a	153	3	27	79
+a	136	3	27	13
+a	136	3	27	33
+a	136	3	27	54
+a	136	3	27	71
+a	133	3	27	11
 n	1	statements	Expression
-n	167	1	Call
-n	168	1	Member
-n	169	1	Name
-a	170	1	console
-a	170	2	Global	0
-a	170	3	28	1
-a	169	2	log
-a	169	3	28	8
-n	168	2	Single
-n	171	1	Call
-n	172	1	Name
-a	173	1	debugging
-a	173	2	Local	0	5
-a	173	3	28	13
-a	172	3	28	22
-n	168	2	Single
-n	174	1	Unary
-a	175	1	Not
-n	175	2	Call
-n	176	1	Name
-a	177	1	debugging
-a	177	2	Local	0	5
-a	177	3	28	27
-a	176	3	28	36
-a	175	3	28	26
-a	168	3	28	12
+n	160	1	Call
+n	161	1	Name
+a	162	1	print_line
+a	162	2	Global	19
+a	162	3	28	1
+n	161	2	Single
+n	163	1	Template
+a	164	1	
+a	164	1	 
+a	164	1	
+n	164	2	Call
+n	165	1	Name
+a	166	1	debugging
+a	166	2	Local	0	5
+a	166	3	28	15
+a	165	3	28	24
+n	164	2	Unary
+a	167	1	Not
+n	167	2	Call
+n	168	1	Name
+a	169	1	debugging
+a	169	2	Local	0	5
+a	169	3	28	31
+a	168	3	28	40
+a	167	3	28	30
+a	164	3	28	13
+a	164	3	28	28
+a	161	3	28	11
 n	1	scoping	Scoped
-a	178	1	is_even
-a	178	1	choose
-a	178	1	both
-a	178	1	negate
-a	178	1	DEBUG
-a	178	1	debugging
-a	178	1	evens
+a	170	1	is_even
+a	170	1	choose
+a	170	1	both
+a	170	1	negate
+a	170	1	DEBUG
+a	170	1	debugging
+a	170	1	evens
 a	1	capture	Captures

@@ -92,15 +92,15 @@ expression	33	28	51	Index	boolean
 expression	34	28	73	Index	boolean
 expression	35	28	89	Step	i64
 expression	36	35	24	ArrayLit	Items(boolean)
-expression	37	36	19	Call	i64
-expression	38	37	19	Call	i64
-expression	39	38	19	Call	i64
-expression	40	39	18	Call	i64
-expression	41	40	18	Call	i64
-expression	42	41	18	Call	i64
-expression	43	42	20	Call	i64
-expression	44	43	20	Call	i64
-expression	45	43	21	ArrayLit	Items(boolean)
+expression	37	36	21	Call	i64
+expression	38	37	21	Call	i64
+expression	39	38	21	Call	i64
+expression	40	39	20	Call	i64
+expression	41	40	20	Call	i64
+expression	42	41	20	Call	i64
+expression	43	42	22	Call	i64
+expression	44	43	22	Call	i64
+expression	45	43	23	ArrayLit	Items(boolean)
 signatures	3
 signature	0	5	1	"corner"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64)), ("row", Proved(i64)), ("left", Proved(i64)), ("side", Proved(i64))]
 signature	1	11	1	"below"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64)), ("b", Proved(i64))]

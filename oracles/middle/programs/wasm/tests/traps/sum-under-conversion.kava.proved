@@ -10,7 +10,7 @@ binding	1	5	20	i64
 expressions	4
 expression	0	5	44	Binary	i64
 expression	1	5	54	Call	i64
-expression	2	6	14	Call	i64
-expression	3	7	14	Call	i64
+expression	2	6	16	Call	i64
+expression	3	7	16	Call	i64
 signatures	1
 signature	0	5	1	"f"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

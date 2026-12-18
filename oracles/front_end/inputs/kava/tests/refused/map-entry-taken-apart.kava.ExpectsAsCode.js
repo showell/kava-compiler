@@ -9,4 +9,4 @@ byDistrict.set("harbor", { people: 2, totalAge: 80 });
 let total      = 0;
 for (const [district, count] of byDistrict) total += count.people;
 for (const [district, { people, totalAge }] of byDistrict) total += people;
-console.log(total);
+print_line(`${total}`);

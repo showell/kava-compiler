@@ -21,8 +21,8 @@ expression	2	4	36	Step	i32
 expression	3	12	60	Call	i32
 expression	4	13	3	Binary	i32
 expression	5	13	13	Call	i32
-expression	6	19	17	Call	i32
-expression	7	19	26	Call	i32
+expression	6	19	19	Call	i32
+expression	7	19	30	Call	i32
 signatures	3
 signature	0	2	1	"scan"	Proved(i32)	[("k", Proved(i32))]
 signature	1	10	1	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32)), ("m", Proved(i32))]

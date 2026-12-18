@@ -6,4 +6,4 @@ function g(): i64 {
   });
   return grid.length;
 }
-console.log(g());
+print_line(`${g()}`);

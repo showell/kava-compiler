@@ -6,4 +6,4 @@ function w() {
   a.length = 9;
 }
 w();
-console.log(R.xs.length);
+print_line(`${R.xs.length}`);

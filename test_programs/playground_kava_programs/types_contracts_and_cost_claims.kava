@@ -29,9 +29,9 @@ function report(words: string[], width: i64): void {
   // CHANGE: `1` to `0`, and kava refuses: `rows` requires a width of 1 or
   // more (0 would loop for good), and kava can no longer prove it here.
   if (width >= 1) {
-    console.log(width, "words to a row:", rows(words, width), "rows");
+    print_line(`${width} words to a row: ${rows(words, width)} rows`);
   } else {
-    console.log(width, "words to a row: no rows");
+    print_line(`${width} words to a row: no rows`);
   }
 }
 

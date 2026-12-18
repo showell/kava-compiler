@@ -55,4 +55,4 @@ function joined(words          )                                      {
                                                  
  
 
-console.log(uniqueCount([1, 2, 1, 3]), total([[1, 2], [3]]), joined(["ka", "va"]));
+print_line(`${uniqueCount([1, 2, 1, 3])} ${total([[1, 2], [3]])} ${joined(["ka", "va"])}`);

@@ -5,7 +5,7 @@ strip_edits	0	{start=157, end=161, text=""}
 checked_edits	1
 checked_edits	0	{start=157, end=161, text=""}
 body_wraps	0
-uses	13
+uses	12
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=7, line=3, column=11, role=Bound, code=Ordinary}
 uses	2	{name="i", index=14, line=4, column=12, role=Bound, code=Ordinary}
@@ -14,11 +14,10 @@ uses	4	{name="i", index=22, line=4, column=26, role=Updated, code=Ordinary}
 uses	5	{name="s", index=25, line=4, column=31, role=Assigned, code=Ordinary}
 uses	6	{name="s", index=27, line=4, column=35, role=Read, code=Ordinary}
 uses	7	{name="f", index=32, line=5, column=9, role=Bound, code=Ordinary}
-uses	8	{name="console", index=39, line=6, column=3, role=Read, code=Ordinary}
-uses	9	{name="log", index=41, line=6, column=11, role=Field, code=Ordinary}
-uses	10	{name="s", index=43, line=6, column=15, role=Read, code=Ordinary}
-uses	11	{name="f", index=45, line=6, column=18, role=Read, code=Ordinary}
-uses	12	{name="main", index=51, line=8, column=1, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=39, line=6, column=3, role=Read, code=Ordinary}
+uses	9	{name="s", index=42, line=6, column=17, role=Read, code=Ordinary}
+uses	10	{name="f", index=44, line=6, column=22, role=Read, code=Ordinary}
+uses	11	{name="main", index=51, line=8, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	32
 ghost_names	0
@@ -30,9 +29,8 @@ bodies	0	{first=37, past=38}
 bodies	1	{first=5, past=50}
 loop_bodies	1
 loop_bodies	0	{line=4, first=25, past=31}
-sites	2
+sites	1
 sites	0	{index=27, kind=GrownBy("s")}
-sites	1	{index=41, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

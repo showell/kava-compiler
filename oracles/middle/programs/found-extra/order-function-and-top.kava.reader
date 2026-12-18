@@ -7,7 +7,7 @@ checked_edits	2
 checked_edits	0	{start=136, end=140, text=""}
 checked_edits	1	{start=187, end=191, text=""}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="top", index=2, line=2, column=9, role=Bound, code=Ordinary}
 uses	1	{name="top", index=6, line=3, column=1, role=Updated, code=Ordinary}
 uses	2	{name="inner", index=11, line=4, column=10, role=Bound, code=Ordinary}
@@ -17,9 +17,8 @@ uses	5	{name="s", index=26, line=7, column=10, role=Read, code=Ordinary}
 uses	6	{name="top", index=29, line=9, column=1, role=Assigned, code=Ordinary}
 uses	7	{name="top", index=31, line=9, column=7, role=Read, code=Ordinary}
 uses	8	{name="inner", index=33, line=9, column=13, role=Read, code=Ordinary}
-uses	9	{name="console", index=37, line=10, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=39, line=10, column=9, role=Field, code=Ordinary}
-uses	11	{name="top", index=41, line=10, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=37, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="top", index=39, line=10, column=12, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -27,11 +26,10 @@ loops	0
 bodies	1
 bodies	0	{first=15, past=28}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=6, kind=Grown("top")}
 sites	1	{index=21, kind=Grown("s")}
 sites	2	{index=31, kind=GrownBy("top")}
-sites	3	{index=39, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -17,7 +17,7 @@ checked_edits	6	{start=582, end=588, text="{ const result ="}
 checked_edits	7	{start=591, end=591, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-pattern-default-body.kava, line 5)\"); return result; }"}
 checked_edits	8	{start=595, end=605, text="function $kava_size_heads"}
 body_wraps	0
-uses	20
+uses	19
 uses	0	{name="heads", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="words", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="words", index=14, line=5, column=50, role=Read, code=Clausal}
@@ -35,9 +35,8 @@ uses	13	{name="n", index=62, line=14, column=12, role=Bound, code=Ordinary}
 uses	14	{name="Array", index=67, line=15, column=11, role=Read, code=Ordinary}
 uses	15	{name="from", index=69, line=15, column=17, role=Field, code=Ordinary}
 uses	16	{name="n", index=74, line=15, column=32, role=Read, code=Ordinary}
-uses	17	{name="console", index=85, line=17, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=87, line=17, column=9, role=Field, code=Ordinary}
-uses	19	{name="heads", index=89, line=17, column=13, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=85, line=17, column=1, role=Read, code=Ordinary}
+uses	18	{name="heads", index=88, line=17, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	29
 constants	1	37
@@ -51,9 +50,8 @@ bodies	1	{first=80, past=81}
 bodies	2	{first=65, past=84}
 loop_bodies	1
 loop_bodies	0	{line=7, first=33, past=55}
-sites	2
+sites	1
 sites	0	{index=69, kind=Called("from")}
-sites	1	{index=87, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="heads", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=5, column=38}, body=Framed({open=481, close=592}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
 loop_claims	0

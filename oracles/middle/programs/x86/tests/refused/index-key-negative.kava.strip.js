@@ -2,4 +2,4 @@
 // "-1" is no index (node reads the property `-1`, undefined).
 const d = [10, 20, 30];
 console.log("before");
-console.log(d["-1"]);
+console.log(`${d["-1"]}`);

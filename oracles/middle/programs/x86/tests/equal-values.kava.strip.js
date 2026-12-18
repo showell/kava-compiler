@@ -37,7 +37,7 @@ for (const test of tests) {
   }
   rows.push(mixed);
 }
-console.log(rows);
+console.log(`${rows}`);
 
 // A value against a known number, either side: the SAT race's
 // `value[blocker] === true_val`.
@@ -52,17 +52,17 @@ function against(xs) {
   }
   return hits;
 }
-console.log(against(values), against([1, 1, 0, -0, nan]), against(["1", "0", null]));
+console.log(`${against(values)} ${against([1, 1, 0, -0, nan])} ${against(["1", "0", null])}`);
 
 // A loop that runs while a value differs from a number, and one while two
 // values do.
 const steps = [3, 2, 1, "end"];
 let k = 0;
 while (steps[k] !== "end") k = k + 1;
-console.log(k);
+console.log(`${k}`);
 const pairs = [[1, 1], ["x", "x"], [nan, nan], [shared, shared], [thing, { k: 1 }]];
 for (const [a, b] of pairs) {
   let n = 0;
   while (a === b && n < 3) n = n + 1;
-  console.log(n);
+  console.log(`${n}`);
 }

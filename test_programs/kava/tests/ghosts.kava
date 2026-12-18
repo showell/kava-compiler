@@ -35,12 +35,12 @@ function fill(n) {
   return ledger.balance;
 }
 
-console.log(fill(10));
+print_line(`${fill(10)}`);
 const ledger = new Ledger();
 ledger.post(5);
 try {
   ledger.postTwice(3);
-  console.log("postTwice passed:", ledger.balance);
+  print_line(`postTwice passed: ${ledger.balance}`);
 } catch (e) {
-  console.log("postTwice threw:", e.message);
+  print_line(`postTwice threw: ${e.message}`);
 }

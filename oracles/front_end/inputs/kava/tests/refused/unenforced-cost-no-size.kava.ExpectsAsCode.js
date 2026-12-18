@@ -4,4 +4,4 @@ function sum(xs       )                             {
   for (const x of xs) s += x;
   return s;
 }
-console.log(sum([1, 2]));
+print_line(`${sum([1, 2])}`);

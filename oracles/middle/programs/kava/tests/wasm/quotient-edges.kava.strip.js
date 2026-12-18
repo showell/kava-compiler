@@ -10,6 +10,6 @@ function truncated(a, b) {
 function floored(a, b) {
   return Math.floor((a) / ( b));
 }
-console.log(truncated(9007199254740991, -1), truncated(-9007199254740991, -1), truncated(-9007199254740991, 1));
-console.log(floored(-9007199254740991, 2), floored(9007199254740991, -2), floored(-9007199254740991, -1));
-console.log(floored(-1, 2), floored(1, -2), floored(9007199254740991, 9007199254740991), truncated(-9007199254740991, 9007199254740991));
+console.log(`${truncated(9007199254740991, -1)} ${truncated(-9007199254740991, -1)} ${truncated(-9007199254740991, 1)}`);
+console.log(`${floored(-9007199254740991, 2)} ${floored(9007199254740991, -2)} ${floored(-9007199254740991, -1)}`);
+console.log(`${floored(-1, 2)} ${floored(1, -2)} ${floored(9007199254740991, 9007199254740991)} ${truncated(-9007199254740991, 9007199254740991)}`);

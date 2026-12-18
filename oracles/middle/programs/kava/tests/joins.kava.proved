@@ -5,7 +5,7 @@ trap	0	9	1	Stored	-
 trap	1	11	1	Stored	-
 trap	2	19	1	Stored	-
 trap	3	21	13	Indexed	-
-trap	4	25	15	Indexed	-
+trap	4	25	17	Indexed	-
 declared-fields	0
 bindings	13
 binding	0	6	7	Items(boolean)
@@ -31,11 +31,11 @@ expression	5	12	29	ArrayLit	Items(boolean)
 expression	6	13	20	ArrayLit	Items(boolean)
 expression	7	14	14	Member	i64
 expression	8	14	22	Binary	boolean
-expression	9	15	15	Member	i64
-expression	10	15	26	Member	i64
+expression	9	15	17	Member	i64
+expression	10	15	30	Member	i64
 expression	11	16	26	ArrayLit	Items(Record([("a", i64)]))
 expression	12	17	30	ArrayLit	Items(Record([("a", i64)]))
 expression	13	21	13	Index	boolean
-expression	14	25	15	Index	Record([("a", i64)])
-expression	15	25	18	Member	i64
+expression	14	25	17	Index	Record([("a", i64)])
+expression	15	25	20	Member	i64
 signatures	0

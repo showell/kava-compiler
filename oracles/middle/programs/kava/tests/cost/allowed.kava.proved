@@ -54,13 +54,13 @@ expression	23	43	15	Call	i64
 expression	24	44	17	Call	i64
 expression	25	46	15	Member	i64
 expression	26	46	23	Binary	i64
-expression	27	53	18	Call	i64
-expression	28	53	19	ArrayLit	Items(i64)
-expression	29	53	35	Call	i64
-expression	30	53	36	ArrayLit	Items(i64)
-expression	31	53	44	ArrayLit	Items(i64)
-expression	32	53	59	Call	i64
-expression	33	53	60	ArrayLit	Items(i64)
+expression	27	53	20	Call	i64
+expression	28	53	21	ArrayLit	Items(i64)
+expression	29	53	39	Call	i64
+expression	30	53	40	ArrayLit	Items(i64)
+expression	31	53	48	ArrayLit	Items(i64)
+expression	32	53	65	Call	i64
+expression	33	53	66	ArrayLit	Items(i64)
 signatures	5
 signature	0	6	1	"length_of"	Proved(i64)	[("vs", Proved(Items(i64)))]
 signature	1	10	1	"reads"	Proved(i64)	[("xs", Proved(Items(i64)))]

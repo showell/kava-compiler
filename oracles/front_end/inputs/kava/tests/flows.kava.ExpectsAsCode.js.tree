@@ -500,111 +500,142 @@ a	178	at	62	1
 a	177	2	Local	0	9
 n	1	statements	Expression
 n	201	1	Call
-n	202	1	Member
-n	203	1	Name
-a	204	1	console
-a	204	2	Global	0
-a	204	3	70	1
-a	203	2	log
-a	203	3	70	8
+n	202	1	Name
+a	203	1	print_untyped
+a	203	2	Local	0	10
+a	203	3	70	1
 n	202	2	Single
-n	205	1	Call
-n	206	1	Name
-a	207	1	first
-a	207	2	Local	0	1
-a	207	3	70	13
-n	206	2	Single
-n	208	1	ArrayLit
-n	209	1	Single
-n	210	1	Number
-a	211	1	4022000000000000
-a	211	2	Integer
-a	209	2	70	19
-a	206	3	70	18
+n	204	1	Call
+n	205	1	Name
+a	206	1	first
+a	206	2	Local	0	1
+a	206	3	70	15
+n	205	2	Single
+n	207	1	ArrayLit
+n	208	1	Single
+n	209	1	Number
+a	210	1	4022000000000000
+a	210	2	Integer
+a	208	2	70	21
+a	205	3	70	20
 n	202	2	Single
-n	212	1	Call
-n	213	1	Name
-a	214	1	scaled
-a	214	2	Local	0	2
-a	214	3	70	25
-n	213	2	Single
-n	215	1	Number
-a	216	1	4000000000000000
-a	216	2	Integer
-a	213	3	70	31
+n	211	1	Call
+n	212	1	Name
+a	213	1	scaled
+a	213	2	Local	0	2
+a	213	3	70	27
+n	212	2	Single
+n	214	1	Number
+a	215	1	4000000000000000
+a	215	2	Integer
+a	212	3	70	33
 n	202	2	Single
-n	217	1	Call
-n	218	1	Name
-a	219	1	unpacked
-a	219	2	Local	0	3
-a	219	3	70	36
-a	218	3	70	44
+n	216	1	Call
+n	217	1	Name
+a	218	1	unpacked
+a	218	2	Local	0	3
+a	218	3	70	38
+a	217	3	70	46
 n	202	2	Single
-n	220	1	Call
-n	221	1	Name
-a	222	1	walked
-a	222	2	Local	0	4
-a	222	3	70	48
-a	221	3	70	54
+n	219	1	Call
+n	220	1	Name
+a	221	1	walked
+a	221	2	Local	0	4
+a	221	3	70	50
+a	220	3	70	56
 n	202	2	Single
-n	223	1	Call
-n	224	1	Name
-a	225	1	summed
-a	225	2	Local	0	5
-a	225	3	70	58
-a	224	3	70	64
-a	202	3	70	12
+n	222	1	Call
+n	223	1	Name
+a	224	1	summed
+a	224	2	Local	0	5
+a	224	3	70	60
+a	223	3	70	66
+a	202	3	70	14
 n	1	statements	Expression
-n	226	1	Call
-n	227	1	Member
-n	228	1	Name
-a	229	1	console
-a	229	2	Global	0
-a	229	3	71	1
-a	228	2	log
-a	228	3	71	8
-n	227	2	Single
-n	230	1	Call
-n	231	1	Name
-a	232	1	thrown
-a	232	2	Local	0	6
-a	232	3	71	13
-a	231	3	71	19
-n	227	2	Single
-n	233	1	Call
-n	234	1	Name
-a	235	1	chained
-a	235	2	Local	0	7
-a	235	3	71	23
-n	234	2	Single
-n	236	1	ArrayLit
-n	237	1	Single
+n	225	1	Call
+n	226	1	Name
+a	227	1	print_untyped
+a	227	2	Local	0	10
+a	227	3	71	1
+n	226	2	Single
+n	228	1	Call
+n	229	1	Name
+a	230	1	thrown
+a	230	2	Local	0	6
+a	230	3	71	15
+a	229	3	71	21
+n	226	2	Single
+n	231	1	Call
+n	232	1	Name
+a	233	1	chained
+a	233	2	Local	0	7
+a	233	3	71	25
+n	232	2	Single
+n	234	1	ArrayLit
+n	235	1	Single
+n	236	1	Number
+a	237	1	3ff0000000000000
+a	237	2	Integer
+n	235	1	Single
 n	238	1	Number
-a	239	1	3ff0000000000000
+a	239	1	4000000000000000
 a	239	2	Integer
-n	237	1	Single
-n	240	1	Number
-a	241	1	4000000000000000
-a	241	2	Integer
-a	237	2	71	31
-a	234	3	71	30
-n	227	2	Single
-n	242	1	Call
-n	243	1	Name
-a	244	1	joined
-a	244	2	Local	0	9
-a	244	3	71	40
-a	243	3	71	46
-a	227	3	71	12
+a	235	2	71	33
+a	232	3	71	32
+n	226	2	Single
+n	240	1	Call
+n	241	1	Name
+a	242	1	joined
+a	242	2	Local	0	9
+a	242	3	71	42
+a	241	3	71	48
+a	226	3	71	14
+n	1	statements	FunctionDeclaration
+n	243	1	FunctionDefinition
+a	244	name	print_untyped
+a	244	parameters	values
+n	244	binding	Patterned
+n	245	rest	RestOf
+n	246	1	Leaf
+n	247	1	ToName
+a	248	1	values
+a	248	2	Local	0	0
+a	248	3	72	27
+a	244	names	values
+n	244	statements	Expression
+n	249	1	Call
+n	250	1	Name
+a	251	1	print_line
+a	251	2	Global	19
+a	251	3	73	3
+n	250	2	Single
+n	252	1	Call
+n	253	1	Member
+n	254	1	Name
+a	255	1	values
+a	255	2	Local	0	0
+a	255	3	73	14
+a	254	2	join
+a	254	3	73	20
+n	253	2	Single
+n	256	1	Text
+a	257	1	 
+a	253	3	73	25
+a	250	3	73	13
+a	244	capture	CapturesNothing
+a	244	form	Ordinary
+a	244	at	72	1
+a	243	2	Local	0	10
 n	1	scoping	Scoped
-a	245	1	XS
-a	245	1	first
-a	245	1	scaled
-a	245	1	unpacked
-a	245	1	walked
-a	245	1	summed
-a	245	1	thrown
-a	245	1	chained
-a	245	1	YS
-a	245	1	joined
+a	258	1	XS
+a	258	1	first
+a	258	1	scaled
+a	258	1	unpacked
+a	258	1	walked
+a	258	1	summed
+a	258	1	thrown
+a	258	1	chained
+a	258	1	YS
+a	258	1	joined
+a	258	1	print_untyped
 a	1	capture	Captures

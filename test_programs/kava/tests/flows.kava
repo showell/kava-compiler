@@ -67,5 +67,8 @@ function joined(): i64 {
   return a.length;
 }
 
-console.log(first([9]), scaled(2), unpacked(), walked(), summed());
-console.log(thrown(), chained([1, 2]), joined());
+print_untyped(first([9]), scaled(2), unpacked(), walked(), summed());
+print_untyped(thrown(), chained([1, 2]), joined());
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

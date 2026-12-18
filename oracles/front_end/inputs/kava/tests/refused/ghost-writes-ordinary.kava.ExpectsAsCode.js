@@ -2,4 +2,4 @@
 let balance = 10;
                       
                                    
-console.log(balance);
+print_line(`${balance}`);

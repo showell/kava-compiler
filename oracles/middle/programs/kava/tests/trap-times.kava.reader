@@ -11,18 +11,16 @@ checked_edits	2	{start=192, end=197, text=""}
 checked_edits	3	{start=202, end=208, text="{ const result ="}
 checked_edits	4	{start=215, end=215, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-times.kava, line 3)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	9
 uses	0	{name="times", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=3, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=3, column=24, role=Bound, code=Ordinary}
 uses	3	{name="a", index=15, line=4, column=10, role=Read, code=Ordinary}
 uses	4	{name="b", index=17, line=4, column=14, role=Read, code=Ordinary}
-uses	5	{name="console", index=20, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=22, line=7, column=9, role=Field, code=Ordinary}
-uses	7	{name="times", index=24, line=7, column=13, role=Read, code=Ordinary}
-uses	8	{name="console", index=32, line=8, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=34, line=8, column=9, role=Field, code=Ordinary}
-uses	10	{name="times", index=36, line=8, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=20, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="times", index=23, line=7, column=15, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=32, line=8, column=1, role=Read, code=Ordinary}
+uses	8	{name="times", index=35, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -30,9 +28,7 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=19}
 loop_bodies	0
-sites	2
-sites	0	{index=22, kind=Called("log")}
-sites	1	{index=34, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

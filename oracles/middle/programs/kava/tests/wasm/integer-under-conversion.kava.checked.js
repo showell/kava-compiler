@@ -27,10 +27,10 @@ console.log(walked(2023, [1024, 256, 64, 16, 4, 1]), walked(5, [4, 1]), walked(0
 console.log(summed(10, 17, 4), summed(-10, -17, 4), summed(7, 9007199254740991, 9007199254740991));
 const e = edges(9007199254740991); if (!((Array.isArray(e) && e.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type e: i64[] failed (integer-under-conversion.kava, line 28)");
 const o = edges(1); if (!((Array.isArray(o) && o.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type o: i64[] failed (integer-under-conversion.kava, line 29)");
-console.log($kava_item(e, (0), "`[]`", "integer-under-conversion.kava, line 30, column 14"), $kava_item(e, (1), "`[]`", "integer-under-conversion.kava, line 30, column 20"), $kava_item(e, (2), "`[]`", "integer-under-conversion.kava, line 30, column 26"), $kava_item(o, (0), "`[]`", "integer-under-conversion.kava, line 30, column 32"), $kava_item(o, (1), "`[]`", "integer-under-conversion.kava, line 30, column 38"), $kava_item(o, (2), "`[]`", "integer-under-conversion.kava, line 30, column 44"));
+console.log($kava_item(e, (0), "`[]`", "integer-under-conversion.kava, line 30, column 16"), $kava_item(e, (1), "`[]`", "integer-under-conversion.kava, line 30, column 24"), $kava_item(e, (2), "`[]`", "integer-under-conversion.kava, line 30, column 32"), $kava_item(o, (0), "`[]`", "integer-under-conversion.kava, line 30, column 40"), $kava_item(o, (1), "`[]`", "integer-under-conversion.kava, line 30, column 48"), $kava_item(o, (2), "`[]`", "integer-under-conversion.kava, line 30, column 56"));
 console.log(fractions(0.25, 10), fractions(-1.5, -10));
 const seven = 7; if (!($kava_is_i64(seven))) $kava_fail("kava: type seven: i64 failed (integer-under-conversion.kava, line 32)");
-console.log(process.argv.length > 99 ? 1 : $kava_i64(3 + $kava_div_i64(seven, 2, "`divTrunc`", "integer-under-conversion.kava, line 33, column 48"), "`+`", "integer-under-conversion.kava, line 33, column 46"));
+console.log(process.argv.length > 99 ? 1 : $kava_i64(3 + $kava_div_i64(seven, 2, "`divTrunc`", "integer-under-conversion.kava, line 33, column 50"), "`+`", "integer-under-conversion.kava, line 33, column 48"));
 function $kava_fail(message) {
   throw new Error(message);
 }

@@ -6,6 +6,6 @@ function kept(x) {
 const near = kept(9007199254740990);
 const one = kept(1);
 let sum = near + one;
-console.log(sum);
+console.log(`${sum}`);
 sum = near + one + one;
-console.log(sum);
+console.log(`${sum}`);

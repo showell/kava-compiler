@@ -41,7 +41,7 @@ checked_edits	20	{start=769, end=774, text=""}
 checked_edits	21	{start=835, end=841, text="{ const result ="}
 checked_edits	22	{start=848, end=848, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (index-sums.kava, line 16)\"); return result; }"}
 body_wraps	0
-uses	48
+uses	46
 uses	0	{name="sums", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=6, column=33, role=Bound, code=Ordinary}
@@ -84,12 +84,10 @@ uses	38	{name="a", index=163, line=21, column=19, role=Read, code=Ordinary}
 uses	39	{name="b", index=165, line=21, column=23, role=Read, code=Ordinary}
 uses	40	{name="count", index=168, line=21, column=27, role=Updated, code=Ordinary}
 uses	41	{name="count", index=173, line=23, column=10, role=Read, code=Ordinary}
-uses	42	{name="console", index=176, line=25, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=178, line=25, column=9, role=Field, code=Ordinary}
-uses	44	{name="sums", index=180, line=25, column=13, role=Read, code=Ordinary}
-uses	45	{name="console", index=198, line=26, column=1, role=Read, code=Ordinary}
-uses	46	{name="log", index=200, line=26, column=9, role=Field, code=Ordinary}
-uses	47	{name="swapped", index=202, line=26, column=13, role=Read, code=Ordinary}
+uses	42	{name="print_line", index=176, line=25, column=1, role=Read, code=Ordinary}
+uses	43	{name="sums", index=179, line=25, column=15, role=Read, code=Ordinary}
+uses	44	{name="print_line", index=198, line=26, column=1, role=Read, code=Ordinary}
+uses	45	{name="swapped", index=201, line=26, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	116
 constants	1	125
@@ -106,9 +104,7 @@ loop_bodies	3
 loop_bodies	0	{line=9, first=56, past=86}
 loop_bodies	1	{line=8, first=39, past=87}
 loop_bodies	2	{line=20, first=156, past=172}
-sites	2
-sites	0	{index=178, kind=Called("log")}
-sites	1	{index=200, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

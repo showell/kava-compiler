@@ -11,12 +11,12 @@ function main(): void {
   let order = "";
   let t: i64 = 0;
   for (const [k, v] of m) { order += k + " "; t += v; }
-  console.log(m.size, t, m.has("k4"), m.get("k1"));
-  console.log(order);
+  print_line(`${m.size} ${t} ${m.has("k4")} ${m.get("k1")}`);
+  print_line(order);
   const s: Set<i64> = new Set();
   for (let i: i64 = 0; i < 100; i++) { s.add(i); if (i % 3 === 0) s.delete(i); }
   let n: i64 = 0;
   for (const x of s) n += x;
-  console.log(s.size, n);
+  print_line(`${s.size} ${n}`);
 }
 main();

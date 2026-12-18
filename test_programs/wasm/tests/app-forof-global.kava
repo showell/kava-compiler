@@ -6,4 +6,4 @@ for (const c of s) {
   const pad = "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP" + c;
   s += c + pad.length;
 }
-console.log(s);
+print_line(s);

@@ -2,6 +2,6 @@
 // second traps at its divTrunc, with the loop's message and place.
 function main(): void {
   const ds: i64[] = [5, 0, 2];
-  for (const d of ds) console.log(divTrunc(100, d));
+  for (const d of ds) print_line(`${divTrunc(100, d)}`);
 }
 main();

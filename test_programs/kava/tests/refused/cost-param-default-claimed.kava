@@ -8,4 +8,4 @@ function main(xs, c = [...xs]) cost constant {
 size main(n) {
   return [Array.from({ length: n }, () => 1)];
 }
-console.log(main([1, 2]));
+print_line(`${main([1, 2])}`);

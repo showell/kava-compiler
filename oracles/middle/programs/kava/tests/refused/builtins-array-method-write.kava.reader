@@ -3,16 +3,15 @@ file	"builtins-array-method-write.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=9, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="slice", index=11, line=5, column=4, role=FieldWritten, code=Ordinary}
 uses	3	{name="a", index=15, line=5, column=22, role=Bound, code=Ordinary}
 uses	4	{name="a", index=19, line=6, column=10, role=Read, code=Ordinary}
-uses	5	{name="console", index=23, line=8, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=25, line=8, column=9, role=Field, code=Ordinary}
-uses	7	{name="xs", index=27, line=8, column=13, role=Read, code=Ordinary}
-uses	8	{name="slice", index=29, line=8, column=16, role=Field, code=Ordinary}
+uses	5	{name="print_line", index=23, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="xs", index=26, line=8, column=15, role=Read, code=Ordinary}
+uses	7	{name="slice", index=28, line=8, column=18, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -21,9 +20,8 @@ loops	0
 bodies	1
 bodies	0	{first=18, past=21}
 loop_bodies	0
-sites	2
-sites	0	{index=25, kind=Called("log")}
-sites	1	{index=29, kind=Called("slice")}
+sites	1
+sites	0	{index=28, kind=Called("slice")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -11,7 +11,7 @@ function powI64(b, e) {
 // Exponents 0 and 1, a large one that fits, and the i32 boundary from
 // both sides: 2^30 and 46340^2 under 2^31, and -2^31 itself.
 console.log(powI32(2, 10), powI32(5, 0), powI32(7, 1), powI32(0, 0), powI32(-3, 3));
-console.log(powI32(2, 30), powI32(46340, 2), powI32(-2, 31), $kava_pow_i32(powI32(2, 2) , 15, "`**`", "integer-power.kava, line 14, column 75"));
+console.log(powI32(2, 30), powI32(46340, 2), powI32(-2, 31), $kava_pow_i32(powI32(2, 2) , 15, "`**`", "integer-power.kava, line 14, column 83"));
 // A negative exponent: 1 for a base of 1, 1 or -1 for -1 by parity.
 console.log(powI32(1, -5), powI32(-1, -3), powI32(-1, -4), powI64(1, -7), powI64(-1, -1));
 // i64: as far as 2^53 - 1 on each side under node, the checked range.
@@ -21,7 +21,7 @@ console.log(powI64(2, 52), powI64(3, 33), powI64(-2, 52), powI64(10, 15), powI64
 const two = 2; if (!($kava_is_i32(two))) $kava_fail("kava: type two: i32 failed (integer-power.kava, line 21)");
 const three = 3; if (!($kava_is_i64(three))) $kava_fail("kava: type three: i64 failed (integer-power.kava, line 22)");
 const literal = $kava_pow_i32(2 , 10, "`**`", "integer-power.kava, line 23, column 24"); if (!($kava_is_i32(literal))) $kava_fail("kava: type literal: i32 failed (integer-power.kava, line 23)");
-console.log($kava_pow_i32(two , 3, "`**`", "integer-power.kava, line 24, column 17"), $kava_pow_i32(3 , two, "`**`", "integer-power.kava, line 24, column 25"), $kava_pow_i64(three , 2, "`**`", "integer-power.kava, line 24, column 39"), $kava_pow_i64(2 , three, "`**`", "integer-power.kava, line 24, column 47"), literal, $kava_pow_i32(2 , $kava_pow_i32(3 , two, "`**`", "integer-power.kava, line 24, column 73"), "`**`", "integer-power.kava, line 24, column 68"));
+console.log($kava_pow_i32(two , 3, "`**`", "integer-power.kava, line 24, column 19"), $kava_pow_i32(3 , two, "`**`", "integer-power.kava, line 24, column 29"), $kava_pow_i64(three , 2, "`**`", "integer-power.kava, line 24, column 45"), $kava_pow_i64(2 , three, "`**`", "integer-power.kava, line 24, column 55"), literal, $kava_pow_i32(2 , $kava_pow_i32(3 , two, "`**`", "integer-power.kava, line 24, column 85"), "`**`", "integer-power.kava, line 24, column 80"));
 function $kava_fail(message) {
   throw new Error(message);
 }

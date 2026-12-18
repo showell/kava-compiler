@@ -3,4 +3,4 @@
 class C {
               
 }
-console.log(new C().n);
+print_line(`${new C().n}`);

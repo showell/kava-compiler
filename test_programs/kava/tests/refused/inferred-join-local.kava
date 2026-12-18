@@ -9,4 +9,4 @@ function g(ys: string[], c: boolean): string {
   const out: string[] = a;
   return out[2];
 }
-console.log(g(["a"], false));
+print_line(`${g(["a"], false)}`);

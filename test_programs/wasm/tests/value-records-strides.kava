@@ -43,8 +43,8 @@ function main(): void {
     eights.push(eight(i));
     sixteens.push(sixteen(i));
   }
-  console.log(ones.length, fours.length, fives.length, eights.length, sixteens.length);
-  console.log(ones[999].a0, fours[500].b3, fives[7].c4, eights[998].d7, sixteens[999].e15, sixteens[0].e0);
+  print_line(`${ones.length} ${fours.length} ${fives.length} ${eights.length} ${sixteens.length}`);
+  print_line(`${ones[999].a0} ${fours[500].b3} ${fives[7].c4} ${eights[998].d7} ${sixteens[999].e15} ${sixteens[0].e0}`);
   let t: number = 0;
   for (const s of sixteens) {
     t = t + s.e0 + s.e1 + s.e2 + s.e3 + s.e4 + s.e5 + s.e6 + s.e7 + s.e8 + s.e9 + s.e10 + s.e11 + s.e12 + s.e13 + s.e14 + s.e15;
@@ -52,13 +52,13 @@ function main(): void {
   for (const f of fives) {
     t = t + f.c0 + f.c1 + f.c2 + f.c3 + f.c4;
   }
-  console.log(t);
+  print_line(`${t}`);
   sixteens[3] = sixteen(-1);
   sixteens[1000] = sixteen(2000);
   fives[2] = fives[999];
   ones[1000] = one(-5);
   const e: Eight = eights[499];
-  console.log(sixteens[3].e15, sixteens[1000].e1, sixteens.length, fives[2].c0, ones[1000].a0, ones.length, e.d0 + e.d7);
+  print_line(`${sixteens[3].e15} ${sixteens[1000].e1} ${sixteens.length} ${fives[2].c0} ${ones[1000].a0} ${ones.length} ${e.d0 + e.d7}`);
 }
 
 main();

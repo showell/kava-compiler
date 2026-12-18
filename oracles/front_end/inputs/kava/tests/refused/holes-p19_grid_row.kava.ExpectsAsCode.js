@@ -5,4 +5,4 @@ function g()      {
   const v      = grid[0][0];
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

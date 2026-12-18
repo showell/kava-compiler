@@ -40,8 +40,8 @@ function negatives(n) {
 const low = -5; if (!($kava_is_i64(low))) $kava_fail("kava: type low: i64 failed (integer-negate.kava, line 40)");
 const high = 7; if (!($kava_is_i64(high))) $kava_fail("kava: type high: i64 failed (integer-negate.kava, line 41)");
 const low32 = -2147483647; if (!($kava_is_i32(low32))) $kava_fail("kava: type low32: i32 failed (integer-negate.kava, line 42)");
-console.log(inc(-1), inc(1), inc(low), inc(high), inc32(-1), inc($kava_i64(-low, "`-`", "integer-negate.kava, line 43, column 66")));
-console.log(pair(-1, -2), pair(2, -3), pair(-4, 5), pair($kava_i64(- -3, "`-`", "integer-negate.kava, line 44, column 58"), $kava_i64(-low, "`-`", "integer-negate.kava, line 44, column 64")));
+console.log(inc(-1), inc(1), inc(low), inc(high), inc32(-1), inc($kava_i64(-low, "`-`", "integer-negate.kava, line 43, column 78")));
+console.log(pair(-1, -2), pair(2, -3), pair(-4, 5), pair($kava_i64(- -3, "`-`", "integer-negate.kava, line 44, column 66"), $kava_i64(-low, "`-`", "integer-negate.kava, line 44, column 72")));
 console.log(inc(-9007199254740990), neg(-9007199254740991), neg(9007199254740991));
 console.log(neg(0), neg32(0), neg(-7), neg32(low32), neg32(-2147483647));
 const z = neg(0); if (!($kava_is_i64(z))) $kava_fail("kava: type z: i64 failed (integer-negate.kava, line 47)");

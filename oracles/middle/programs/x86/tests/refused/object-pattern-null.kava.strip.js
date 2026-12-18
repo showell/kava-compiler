@@ -2,5 +2,5 @@
 function f({ a }) {
   return a;
 }
-console.log(f({ a: 1 }));
-console.log(f(null));
+console.log(`${f({ a: 1 })}`);
+console.log(`${f(null)}`);

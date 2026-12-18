@@ -4,4 +4,4 @@
 const xs            = [true];
 const ns        = [1];
 const ys = xs ?? ns;
-console.log(ys.length);
+print_line(`${ys.length}`);

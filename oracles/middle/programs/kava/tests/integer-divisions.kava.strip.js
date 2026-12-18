@@ -25,10 +25,10 @@ function floor32(a, b) {
   return Math.floor((a) / ( b));
 }
 function row(a, b) {
-  console.log(a, b, rem(a, b), quotient(a, b), floor(a, b));
+  console.log(`${a} ${b} ${rem(a, b)} ${quotient(a, b)} ${floor(a, b)}`);
 }
 function row32(a, b) {
-  console.log(a, b, rem32(a, b), quotient32(a, b), floor32(a, b));
+  console.log(`${a} ${b} ${rem32(a, b)} ${quotient32(a, b)} ${floor32(a, b)}`);
 }
 
 const pairs = [7, 2, -7, 2, 7, -2, -7, -2, 6, 3, -6, 3, 6, -3, -6, -3, 0, 5, 0, -5, 1, 2, -1, 2, 1, -2, -1, -2];
@@ -36,7 +36,7 @@ let k = 0;
 while (k + 1 < pairs.length) {
   row(pairs[k], pairs[k + 1]);
   row32((pairs[k]), (pairs[k + 1]));
-  console.log(pairs[k] % pairs[k + 1], Math.trunc((pairs[k]) / ( pairs[k + 1])), Math.floor((pairs[k]) / ( pairs[k + 1])));
+  console.log(`${pairs[k] % pairs[k + 1]} ${Math.trunc((pairs[k]) / ( pairs[k + 1]))} ${Math.floor((pairs[k]) / ( pairs[k + 1]))}`);
   k = k + 2;
 }
 
@@ -59,7 +59,7 @@ row(-top + 1, -top);
 // trap-floor-past.kava); its remainder is 0. One inside it on either side.
 const least = -2147483648;
 const most = 2147483647;
-console.log(rem32(least, -1), rem32(least, 1), rem32(least, most), rem32(most, least));
+console.log(`${rem32(least, -1)} ${rem32(least, 1)} ${rem32(least, most)} ${rem32(most, least)}`);
 row32(least + 1, -1);
 row32(least, 1);
 row32(least, 2);
@@ -74,11 +74,11 @@ let walked = 0;
 for (let i = -9; i < 10; i++) {
   walked = walked * 3 + i % 4 + Math.trunc((i) / ( 4)) * 5 + Math.floor((i) / ( -4)) * 7;
 }
-console.log(walked);
+console.log(`${walked}`);
 
 // `%=` of an integer slot.
 let left = -17;
 left %= 5;
 let right = 17;
 right %= -5;
-console.log(left, right);
+console.log(`${left} ${right}`);

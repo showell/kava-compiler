@@ -1,7 +1,7 @@
 // Two takes in one chain, `grid.take(0).take(0)`: the order says whether the outer call or its receiver is listed first.
 const grid = [[[1]], [[2]]];
 const cell = grid[$kava_take()](0)[$kava_take()](0);
-console.log(cell.length);
+console.log(`${cell.length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

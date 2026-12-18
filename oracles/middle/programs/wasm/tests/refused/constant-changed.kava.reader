@@ -3,17 +3,15 @@ file	"constant-changed.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	10
+uses	8
 uses	0	{name="n", index=1, line=2, column=5, role=Bound, code=Ordinary}
 uses	1	{name="f", index=6, line=3, column=10, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=4, column=10, role=Read, code=Ordinary}
-uses	3	{name="console", index=14, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=16, line=6, column=9, role=Field, code=Ordinary}
-uses	5	{name="f", index=18, line=6, column=13, role=Read, code=Ordinary}
-uses	6	{name="n", index=23, line=7, column=1, role=Assigned, code=Ordinary}
-uses	7	{name="console", index=27, line=8, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=29, line=8, column=9, role=Field, code=Ordinary}
-uses	9	{name="f", index=31, line=8, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=14, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="f", index=17, line=6, column=15, role=Read, code=Ordinary}
+uses	5	{name="n", index=23, line=7, column=1, role=Assigned, code=Ordinary}
+uses	6	{name="print_line", index=27, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="f", index=30, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -21,9 +19,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=13}
 loop_bodies	0
-sites	2
-sites	0	{index=16, kind=Called("log")}
-sites	1	{index=29, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -12,4 +12,4 @@ function spin(n     , o                 )                     {
                                     
  
 
-console.log(spin(3, { length: 0 }));
+print_line(`${spin(3, { length: 0 })}`);

@@ -12,8 +12,8 @@ function go(n     , top     )      {
   let last      = 0;
   for (let i      = 0; i < n; i++) {
     last = mid(top - i) + toI64(inner(toI32(i)));
-    console.log(last);
+    print_line(`${last}`);
   }
   return last;
 }
-console.log(go(3, 4503599627370495), go(1, 4503599627370496));
+print_line(`${go(3, 4503599627370495)} ${go(1, 4503599627370496)}`);

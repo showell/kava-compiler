@@ -6,8 +6,8 @@ function grow(): i32 {
   return 9;
 }
 a[1] = grow();
-console.log(a.length, a[0], a[1]);
+print_line(`${a.length} ${a[0]} ${a[1]}`);
 a[a.length] = grow();
-console.log(a.length, a[0], a[1], a[2]);
+print_line(`${a.length} ${a[0]} ${a[1]} ${a[2]}`);
 const same: i32[] = a;
-console.log(same === a, same !== a, a[a.length - 1] = 4, a[2]);
+print_line(`${same === a} ${same !== a} ${a[a.length - 1] = 4} ${a[2]}`);

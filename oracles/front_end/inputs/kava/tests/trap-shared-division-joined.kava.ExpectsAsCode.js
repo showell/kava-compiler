@@ -9,5 +9,5 @@ function rest(a     , b     , both         )      {
   return r;
 }
 
-console.log(rest(17, 5, true), rest(17, 5, false));
-console.log(rest(7, 0, false));
+print_line(`${rest(17, 5, true)} ${rest(17, 5, false)}`);
+print_line(`${rest(7, 0, false)}`);

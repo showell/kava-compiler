@@ -10,8 +10,8 @@ binding	1	5	27	i64
 expressions	5
 expression	0	6	18	Call	i64
 expression	1	6	24	Binary	i64
-expression	2	8	21	Call	i64
-expression	3	9	21	Call	i64
-expression	4	10	21	Call	i64
+expression	2	8	23	Call	i64
+expression	3	9	23	Call	i64
+expression	4	10	23	Call	i64
 signatures	1
 signature	0	5	1	"quotient"	Proved(i64)	[("a", Proved(i64)), ("i", Proved(i64))]

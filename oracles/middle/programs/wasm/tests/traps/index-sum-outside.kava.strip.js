@@ -3,5 +3,5 @@
 // with the read's message (wasm/roc/LowerTraps.roc, `index_sum_trap`).
 const xs = [1, 2, 3];
 function at(a, b) { return xs[a + b]; }
-console.log(at(1, 1));
-console.log(at(2, 2));
+console.log(`${at(1, 1)}`);
+console.log(`${at(2, 2)}`);

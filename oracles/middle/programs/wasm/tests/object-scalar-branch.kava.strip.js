@@ -19,4 +19,4 @@ let t = 0;
 for (let i = 0; i < 10; i++) t = t + maybe(i) + chosen(i).v;
 let w = 0;
 for (const o of kept) w = w + o.w;
-console.log(t, kept.length, w);
+console.log(`${t} ${kept.length} ${w}`);

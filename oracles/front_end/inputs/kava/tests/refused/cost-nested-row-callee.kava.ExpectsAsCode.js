@@ -15,4 +15,4 @@ function cells(grid         )                                  {
                
                                                    
  
-console.log(cells([[1, 2], [3]]));
+print_line(`${cells([[1, 2], [3]])}`);

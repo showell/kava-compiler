@@ -3,4 +3,4 @@ function f(s        )         {
   const z = encodeURIComponent(s);
   return s;
 }
-console.log(f("a b"));
+print_line(`${f("a b")}`);

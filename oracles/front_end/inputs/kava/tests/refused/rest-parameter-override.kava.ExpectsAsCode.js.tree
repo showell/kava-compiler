@@ -337,49 +337,51 @@ a	126	at	14	1
 a	125	2	Local	0	7
 n	1	statements	Expression
 n	142	1	Call
-n	143	1	Member
-n	144	1	Name
-a	145	1	console
-a	145	2	Global	0
-a	145	3	18	1
-a	144	2	log
-a	144	3	18	8
+n	143	1	Name
+a	144	1	print_line
+a	144	2	Global	19
+a	144	3	18	1
 n	143	2	Single
-n	146	1	Call
+n	145	1	Template
+a	146	1	
+a	146	1	 
+a	146	1	
+n	146	2	Call
 n	147	1	Name
 a	148	1	k
 a	148	2	Local	0	7
-a	148	3	18	13
+a	148	3	18	15
 n	147	2	Single
 n	149	1	Call
 n	150	1	Name
 a	151	1	A
 a	151	2	Local	0	2
-a	151	3	18	19
-a	150	3	18	15
-a	147	3	18	14
-n	143	2	Single
-n	152	1	Call
-n	153	1	Name
-a	154	1	k
-a	154	2	Local	0	7
-a	154	3	18	25
-n	153	2	Single
-n	155	1	Call
-n	156	1	Name
-a	157	1	B
-a	157	2	Local	0	6
-a	157	3	18	31
-a	156	3	18	27
-a	153	3	18	26
-a	143	3	18	12
+a	151	3	18	21
+a	150	3	18	17
+a	147	3	18	16
+n	146	2	Call
+n	152	1	Name
+a	153	1	k
+a	153	2	Local	0	7
+a	153	3	18	29
+n	152	2	Single
+n	154	1	Call
+n	155	1	Name
+a	156	1	B
+a	156	2	Local	0	6
+a	156	3	18	35
+a	155	3	18	31
+a	152	3	18	30
+a	146	3	18	13
+a	146	3	18	27
+a	143	3	18	11
 n	1	scoping	Scoped
-a	158	1	#methods A
-a	158	1	#construct A
-a	158	1	A
-a	158	1	#extends B
-a	158	1	#methods B
-a	158	1	#construct B
-a	158	1	B
-a	158	1	k
+a	157	1	#methods A
+a	157	1	#construct A
+a	157	1	A
+a	157	1	#extends B
+a	157	1	#methods B
+a	157	1	#construct B
+a	157	1	B
+a	157	1	k
 a	1	capture	Captures

@@ -134,19 +134,19 @@ a	17	at	21	1
 a	16	2	Local	0	1
 n	1	statements	Expression
 n	53	1	Call
-n	54	1	Member
-n	55	1	Name
-a	56	1	console
-a	56	2	Global	0
-a	56	3	31	1
-a	55	2	log
-a	55	3	31	8
+n	54	1	Name
+a	55	1	print_line
+a	55	2	Global	19
+a	55	3	31	1
 n	54	2	Single
-n	57	1	Call
+n	56	1	Template
+a	57	1	
+a	57	1	
+n	57	2	Call
 n	58	1	Name
 a	59	1	fee_N
 a	59	2	Undeclared
-a	59	3	31	13
+a	59	3	31	15
 n	58	2	Single
 n	60	1	Number
 a	61	1	40fe848000000000
@@ -155,8 +155,9 @@ n	58	2	Single
 n	62	1	Number
 a	63	1	4008000000000000
 a	63	2	Integer
-a	58	3	31	18
-a	54	3	31	12
+a	58	3	31	20
+a	57	3	31	13
+a	54	3	31	11
 n	1	scoping	Scoped
 a	64	1	rounded_0
 a	64	1	fee_K

@@ -2,4 +2,4 @@
 class C {
   ghost n: number = 0;
 }
-console.log(new C());
+print_line(`${new C()}`);

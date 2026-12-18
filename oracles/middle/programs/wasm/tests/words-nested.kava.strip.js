@@ -13,4 +13,4 @@ xs[0] = xs[1] * 2;
 const rows = [xs, [1, 2]];
 let sums = 0;
 for (const row of rows) sums = sums * 100 + total(row);
-console.log(sums, xs.length, rows.length);
+console.log(`${sums} ${xs.length} ${rows.length}`);

@@ -15,7 +15,7 @@ checked_edits	5	{start=250, end=255, text=""}
 checked_edits	6	{start=258, end=264, text="{ const result ="}
 checked_edits	7	{start=280, end=280, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-twice-in-scope.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	12
+uses	16
 uses	0	{name="half", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=4, column=37, role=Read, code=Ordinary}
@@ -25,31 +25,38 @@ uses	5	{name="divTrunc", index=25, line=5, column=37, role=Read, code=Ordinary}
 uses	6	{name="n", index=27, line=5, column=46, role=Read, code=Ordinary}
 uses	7	{name="other", index=34, line=6, column=10, role=Bound, code=Ordinary}
 uses	8	{name="half", index=39, line=6, column=27, role=Read, code=Ordinary}
-uses	9	{name="console", index=45, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=47, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="other", index=49, line=7, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_untyped", index=45, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="other", index=47, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="print_untyped", index=53, line=8, column=10, role=Bound, code=Ordinary}
+uses	12	{name="values", index=56, line=8, column=27, role=Bound, code=Ordinary}
+uses	13	{name="print_line", index=59, line=9, column=3, role=Read, code=Ordinary}
+uses	14	{name="values", index=61, line=9, column=14, role=Read, code=Ordinary}
+uses	15	{name="join", index=63, line=9, column=21, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
-bodies	3
+bodies	4
 bodies	0	{first=10, past=13}
 bodies	1	{first=24, past=32}
 bodies	2	{first=38, past=44}
+bodies	3	{first=59, past=69}
 loop_bodies	0
 sites	1
-sites	0	{index=47, kind=Called("log")}
+sites	0	{index=63, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	3
+functions	4
 functions	0	{name="half", first=10, past=13}
 functions	1	{name="half", first=24, past=32}
 functions	2	{name="other", first=38, past=44}
-bodies_typed	3
+functions	3	{name="print_untyped", first=59, past=69}
+bodies_typed	4
 bodies_typed	0	{first=10, past=13, typed=true}
 bodies_typed	1	{first=24, past=32, typed=true}
 bodies_typed	2	{first=38, past=44, typed=false}
+bodies_typed	3	{first=59, past=69, typed=false}
 edge_guards	2
 edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
 edge_guards	1	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}

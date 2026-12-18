@@ -18,7 +18,7 @@ checked_edits	7	{start=260, end=260, text=" if (!($kava_is_i32(over))) $kava_fai
 checked_edits	8	{start=271, end=276, text=""}
 checked_edits	9	{start=298, end=298, text=" if (!($kava_is_i32(most))) $kava_fail(\"kava: type most: i32 failed (trap-integer-i32.kava, line 8)\");"}
 body_wraps	0
-uses	19
+uses	17
 uses	0	{name="kept32", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="x", index=11, line=4, column=10, role=Read, code=Ordinary}
@@ -28,16 +28,14 @@ uses	5	{name="over", index=25, line=7, column=7, role=Bound, code=Ordinary}
 uses	6	{name="kept32", index=29, line=7, column=19, role=Read, code=Ordinary}
 uses	7	{name="most", index=35, line=8, column=7, role=Bound, code=Ordinary}
 uses	8	{name="kept32", index=39, line=8, column=19, role=Read, code=Ordinary}
-uses	9	{name="console", index=44, line=9, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=46, line=9, column=9, role=Field, code=Ordinary}
-uses	11	{name="under", index=48, line=9, column=13, role=Read, code=Ordinary}
-uses	12	{name="under", index=50, line=9, column=21, role=Read, code=Ordinary}
-uses	13	{name="most", index=52, line=9, column=28, role=Read, code=Ordinary}
-uses	14	{name="kept32", index=54, line=9, column=35, role=Read, code=Ordinary}
-uses	15	{name="console", index=60, line=10, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=62, line=10, column=9, role=Field, code=Ordinary}
-uses	17	{name="over", index=64, line=10, column=13, role=Read, code=Ordinary}
-uses	18	{name="over", index=66, line=10, column=20, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=44, line=9, column=1, role=Read, code=Ordinary}
+uses	10	{name="under", index=47, line=9, column=15, role=Read, code=Ordinary}
+uses	11	{name="under", index=49, line=9, column=23, role=Read, code=Ordinary}
+uses	12	{name="most", index=51, line=9, column=32, role=Read, code=Ordinary}
+uses	13	{name="kept32", index=53, line=9, column=39, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=60, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="over", index=63, line=10, column=15, role=Read, code=Ordinary}
+uses	16	{name="over", index=65, line=10, column=22, role=Read, code=Ordinary}
 constants	3
 constants	0	15
 constants	1	25
@@ -48,9 +46,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=13}
 loop_bodies	0
-sites	2
-sites	0	{index=46, kind=Called("log")}
-sites	1	{index=62, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

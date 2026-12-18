@@ -5,9 +5,9 @@
 // owned container are lent to them.
 function attempt(what, run) {
   try {
-    console.log(what, "gave", run());
+    print_line(`${what} gave ${run()}`);
   } catch (e) {
-    console.log(what, "threw:", e.message);
+    print_line(`${what} threw: ${e.message}`);
   }
 }
 
@@ -33,29 +33,29 @@ own let a: number[] = [1, 2];
 own let b: number[] = [3, 4, 5];
 shelves.set("a", own a);
 shelves.set("b", own b);
-console.log(shelves.get("a").length, shelves.get("b")[2], shelves.has("a"));
+print_line(`${shelves.get("a").length} ${shelves.get("b")[2]} ${shelves.has("a")}`);
 shelves.get("a").push(9);
-console.log(shelves.get("a").join(","));
+print_line(`${shelves.get("a").join(",")}`);
 const taken = shelves.take("a");
-console.log(taken.join(","), shelves.has("a"), shelves.size);
+print_line(`${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);
 own let c: number[] = [7];
 shelves.set("c", own c);
 let total: i64 = 0;
 for (const [key, row] of shelves) total += row.length + key.length;
-console.log(total);
+print_line(`${total}`);
 
 own const queue = [];
 own let first = ["x", "y"];
 own let second = ["z"];
 queue.push(own first);
 queue.push(own second);
-console.log(longest(lent queue), lengths_joined(lent queue));
-console.log(drain(inout queue), queue.length, first_joined(lent queue));
+print_untyped(longest(lent queue), lengths_joined(lent queue));
+print_untyped(drain(inout queue), queue.length, first_joined(lent queue));
 
 own const box = { items: [1, 2, 3], label: "box" };
 let more = [4];
 box.items = own more;
-console.log(box.items.length, box.label.length);
+print_untyped(box.items.length, box.label.length);
 attempt("a use after `= own`", () => more.length);
 
 own const point: { x: number, y: number } = { x: 1, y: 2 };
@@ -64,11 +64,11 @@ own const counts: number[] = [3, 1, 2];
 const smallest = counts[1];
 let sum: number = 0;
 for (const n of counts) sum += n;
-console.log(px, smallest, sum);
+print_line(`${px} ${smallest} ${sum}`);
 
 own let word = "kava";
 const letter = word[0];
-console.log(letter);
+print_untyped(letter);
 
 attempt("a take of a lent Map", () => peek(lent new Map([["a", [1]]])));
 attempt("a take of an object", () => ({ k: 1 }).take("k"));
@@ -81,4 +81,7 @@ function lengths_joined(lent rows) {
 
 function first_joined(lent rows) {
   return rows[0].join("");
+}
+function print_untyped(...values) {
+  print_line(values.join(" "));
 }

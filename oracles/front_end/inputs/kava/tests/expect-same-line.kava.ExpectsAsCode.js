@@ -2,4 +2,4 @@
 // program's own: `x++`'s checked trap stays, in checked and counted modes.
 let x      = 2147483647;
        x > 0;x++;
-console.log(x);
+print_line(`${x}`);

@@ -3,84 +3,62 @@ file	"number-text.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	51
-uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
-uses	2	{name="console", index=32, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="log", index=34, line=5, column=9, role=Field, code=Ordinary}
-uses	4	{name="console", index=55, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=57, line=6, column=9, role=Field, code=Ordinary}
-uses	6	{name="NaN", index=67, line=6, column=25, role=Read, code=Ordinary}
-uses	7	{name="Infinity", index=69, line=6, column=30, role=Read, code=Ordinary}
-uses	8	{name="Infinity", index=72, line=6, column=41, role=Read, code=Ordinary}
-uses	9	{name="console", index=86, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=88, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="console", index=99, line=8, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=101, line=8, column=9, role=Field, code=Ordinary}
-uses	13	{name="console", index=124, line=9, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=126, line=9, column=9, role=Field, code=Ordinary}
-uses	15	{name="Math", index=128, line=9, column=13, role=Read, code=Ordinary}
-uses	16	{name="PI", index=130, line=9, column=18, role=Field, code=Ordinary}
-uses	17	{name="Math", index=132, line=9, column=22, role=Read, code=Ordinary}
-uses	18	{name="E", index=134, line=9, column=27, role=Field, code=Ordinary}
-uses	19	{name="Math", index=136, line=9, column=30, role=Read, code=Ordinary}
-uses	20	{name="sqrt", index=138, line=9, column=35, role=Field, code=Ordinary}
-uses	21	{name="halves", index=157, line=10, column=7, role=Bound, code=Ordinary}
-uses	22	{name="i", index=165, line=11, column=10, role=Bound, code=Ordinary}
-uses	23	{name="i", index=170, line=11, column=18, role=Read, code=Ordinary}
-uses	24	{name="i", index=174, line=11, column=25, role=Updated, code=Ordinary}
-uses	25	{name="halves", index=178, line=12, column=3, role=Read, code=Ordinary}
-uses	26	{name="push", index=180, line=12, column=10, role=Field, code=Ordinary}
-uses	27	{name="i", index=182, line=12, column=15, role=Read, code=Ordinary}
-uses	28	{name="console", index=188, line=14, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=190, line=14, column=9, role=Field, code=Ordinary}
-uses	30	{name="halves", index=192, line=14, column=13, role=Read, code=Ordinary}
-uses	31	{name="console", index=195, line=15, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=197, line=15, column=9, role=Field, code=Ordinary}
-uses	33	{name="console", index=217, line=16, column=1, role=Read, code=Ordinary}
-uses	34	{name="log", index=219, line=16, column=9, role=Field, code=Ordinary}
-uses	35	{name="String", index=236, line=16, column=55, role=Read, code=Ordinary}
-uses	36	{name="console", index=244, line=17, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=246, line=17, column=9, role=Field, code=Ordinary}
-uses	38	{name="sum", index=260, line=18, column=5, role=Bound, code=Ordinary}
-uses	39	{name="i", index=267, line=19, column=10, role=Bound, code=Ordinary}
-uses	40	{name="i", index=271, line=19, column=17, role=Read, code=Ordinary}
-uses	41	{name="i", index=275, line=19, column=25, role=Updated, code=Ordinary}
-uses	42	{name="sum", index=279, line=20, column=3, role=Assigned, code=Ordinary}
-uses	43	{name="sum", index=281, line=20, column=9, role=Read, code=Ordinary}
-uses	44	{name="console", index=286, line=22, column=1, role=Read, code=Ordinary}
-uses	45	{name="log", index=288, line=22, column=9, role=Field, code=Ordinary}
-uses	46	{name="sum", index=290, line=22, column=13, role=Read, code=Ordinary}
-uses	47	{name="sum", index=292, line=22, column=18, role=Read, code=Ordinary}
-uses	48	{name="sum", index=296, line=22, column=30, role=Read, code=Ordinary}
-uses	49	{name="sum", index=300, line=22, column=42, role=Read, code=Ordinary}
-uses	50	{name="sum", index=304, line=22, column=53, role=Read, code=Ordinary}
+uses	40
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=32, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=55, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="NaN", index=66, line=6, column=31, role=Read, code=Ordinary}
+uses	4	{name="Infinity", index=68, line=6, column=38, role=Read, code=Ordinary}
+uses	5	{name="Infinity", index=71, line=6, column=51, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=86, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=99, line=8, column=1, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=124, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="Math", index=127, line=9, column=15, role=Read, code=Ordinary}
+uses	10	{name="PI", index=129, line=9, column=20, role=Field, code=Ordinary}
+uses	11	{name="Math", index=131, line=9, column=26, role=Read, code=Ordinary}
+uses	12	{name="E", index=133, line=9, column=31, role=Field, code=Ordinary}
+uses	13	{name="Math", index=135, line=9, column=36, role=Read, code=Ordinary}
+uses	14	{name="sqrt", index=137, line=9, column=41, role=Field, code=Ordinary}
+uses	15	{name="halves", index=157, line=10, column=7, role=Bound, code=Ordinary}
+uses	16	{name="i", index=165, line=11, column=10, role=Bound, code=Ordinary}
+uses	17	{name="i", index=170, line=11, column=18, role=Read, code=Ordinary}
+uses	18	{name="i", index=174, line=11, column=25, role=Updated, code=Ordinary}
+uses	19	{name="halves", index=178, line=12, column=3, role=Read, code=Ordinary}
+uses	20	{name="push", index=180, line=12, column=10, role=Field, code=Ordinary}
+uses	21	{name="i", index=182, line=12, column=15, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=188, line=14, column=1, role=Read, code=Ordinary}
+uses	23	{name="halves", index=191, line=14, column=15, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=195, line=15, column=1, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=217, line=16, column=1, role=Read, code=Ordinary}
+uses	26	{name="String", index=234, line=16, column=54, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=242, line=17, column=1, role=Read, code=Ordinary}
+uses	28	{name="sum", index=256, line=18, column=5, role=Bound, code=Ordinary}
+uses	29	{name="i", index=263, line=19, column=10, role=Bound, code=Ordinary}
+uses	30	{name="i", index=267, line=19, column=17, role=Read, code=Ordinary}
+uses	31	{name="i", index=271, line=19, column=25, role=Updated, code=Ordinary}
+uses	32	{name="sum", index=275, line=20, column=3, role=Assigned, code=Ordinary}
+uses	33	{name="sum", index=277, line=20, column=9, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=282, line=22, column=1, role=Read, code=Ordinary}
+uses	35	{name="sum", index=285, line=22, column=15, role=Read, code=Ordinary}
+uses	36	{name="sum", index=287, line=22, column=22, role=Read, code=Ordinary}
+uses	37	{name="sum", index=291, line=22, column=36, role=Read, code=Ordinary}
+uses	38	{name="sum", index=295, line=22, column=50, role=Read, code=Ordinary}
+uses	39	{name="sum", index=299, line=22, column=63, role=Read, code=Ordinary}
 constants	1
 constants	0	157
 ghost_names	0
 ghost_fields	0
 loops	2
 loops	0	{first=162, past=188}
-loops	1	{first=264, past=286}
+loops	1	{first=260, past=282}
 bodies	0
 loop_bodies	2
 loop_bodies	0	{line=11, first=177, past=188}
-loop_bodies	1	{line=19, first=278, past=286}
-sites	14
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=34, kind=Called("log")}
-sites	2	{index=57, kind=Called("log")}
-sites	3	{index=88, kind=Called("log")}
-sites	4	{index=101, kind=Called("log")}
-sites	5	{index=126, kind=Called("log")}
-sites	6	{index=138, kind=Called("sqrt")}
-sites	7	{index=180, kind=Called("push")}
-sites	8	{index=190, kind=Called("log")}
-sites	9	{index=197, kind=Called("log")}
-sites	10	{index=219, kind=Called("log")}
-sites	11	{index=246, kind=Called("log")}
-sites	12	{index=281, kind=GrownBy("sum")}
-sites	13	{index=288, kind=Called("log")}
+loop_bodies	1	{line=19, first=274, past=282}
+sites	3
+sites	0	{index=137, kind=Called("sqrt")}
+sites	1	{index=180, kind=Called("push")}
+sites	2	{index=277, kind=GrownBy("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0

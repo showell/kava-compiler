@@ -8,15 +8,15 @@ binding	0	5	7	string
 binding	1	8	5	string
 binding	2	9	10	i64
 expressions	17
-expression	0	6	24	Call	i64
-expression	1	6	50	Call	i64
-expression	2	6	76	Call	i64
-expression	3	6	100	Call	i64
-expression	4	7	24	Call	i64
-expression	5	7	48	Call	i64
-expression	6	7	60	Member	i64
-expression	7	7	81	Call	i64
-expression	8	7	90	Member	i64
+expression	0	6	26	Call	i64
+expression	1	6	54	Call	i64
+expression	2	6	82	Call	i64
+expression	3	6	108	Call	i64
+expression	4	7	26	Call	i64
+expression	5	7	52	Call	i64
+expression	6	7	64	Member	i64
+expression	7	7	87	Call	i64
+expression	8	7	96	Member	i64
 expression	9	9	19	Unary	i64
 expression	10	9	25	Binary	boolean
 expression	11	9	31	Step	i64

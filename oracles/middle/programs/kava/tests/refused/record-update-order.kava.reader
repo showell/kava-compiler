@@ -11,13 +11,12 @@ checked_edits	2	{start=247, end=247, text=" if (!(($kava_is_record(p, [\"x\", \"
 checked_edits	3	{start=255, end=258, text=""}
 checked_edits	4	{start=276, end=276, text=" if (!(($kava_is_record(q, [\"x\", \"y\"]) && $kava_is_i64(q.x) && $kava_is_i64(q.y)))) $kava_fail(\"kava: type q: P failed (record-update-order.kava, line 5)\");"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="p", index=14, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="q", index=29, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="p", index=39, line=5, column=25, role=Read, code=Ordinary}
-uses	3	{name="console", index=42, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=44, line=6, column=9, role=Field, code=Ordinary}
-uses	5	{name="q", index=46, line=6, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=42, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="q", index=45, line=6, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	14
 constants	1	29
@@ -26,9 +25,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=38, kind=Spread}
-sites	1	{index=44, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

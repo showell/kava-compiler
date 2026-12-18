@@ -3,4 +3,4 @@
 function grow(x     )      {
   return wrapI64(x * 2);
 }
-console.log(grow(3));
+print_line(`${grow(3)}`);

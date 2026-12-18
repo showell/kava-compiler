@@ -22,4 +22,4 @@ function f(xs: boolean[], n: i64): i64 {
 }
 const cells: boolean[] = [];
 for (let i: i64 = 0; i < 1001; i++) cells.push(true);
-console.log(f(cells, 1));
+print_line(`${f(cells, 1)}`);

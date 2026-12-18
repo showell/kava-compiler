@@ -15,7 +15,7 @@ function below(xs, k, w, c, d) {
   return -1;
 }
 const xs = [true, false, true];
-console.log(below(xs, 1000000002, 1, 4, 4));
-console.log(below(xs, 999999997, 1, 7, 4));
-console.log(below(xs, 0, 10000000, 10, 0));
-console.log(below(xs, 1000000000, 0, 5, 5));
+console.log(`${below(xs, 1000000002, 1, 4, 4)}`);
+console.log(`${below(xs, 999999997, 1, 7, 4)}`);
+console.log(`${below(xs, 0, 10000000, 10, 0)}`);
+console.log(`${below(xs, 1000000000, 0, 5, 5)}`);

@@ -9,6 +9,6 @@ function running(a: i64[]): void {
 function main(): void {
   const a: i64[] = [1, 2, 3, 4];
   running(a);
-  console.log(a[0], a[1], a[2], a[3]);
+  print_line(`${a[0]} ${a[1]} ${a[2]} ${a[3]}`);
 }
 main();

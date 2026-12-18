@@ -7,5 +7,5 @@ function grown(k: i64): i64 {
   c = k > 0 ? 3 : 1;
   return c * 4503599627370496;
 }
-console.log(grown(0));
-console.log(grown(1));
+print_line(`${grown(0)}`);
+print_line(`${grown(1)}`);

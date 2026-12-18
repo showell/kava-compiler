@@ -6,5 +6,5 @@ function at(cells           , i     , j     )      {
   if (cells[i + j]) count++;
   return count;
 }
-console.log(at([true, true, false], 1, 1));
-console.log(at([true, true, false], 2, 1));
+print_line(`${at([true, true, false], 1, 1)}`);
+print_line(`${at([true, true, false], 2, 1)}`);

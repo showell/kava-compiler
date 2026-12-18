@@ -140,44 +140,78 @@ a	55	3	7	45
 a	40	capture	CapturesNothing
 n	1	statements	Expression
 n	62	1	Call
-n	63	1	Member
-n	64	1	Name
-a	65	1	console
-a	65	2	Global	0
-a	65	3	8	1
-a	64	2	log
-a	64	3	8	8
+n	63	1	Name
+a	64	1	print_untyped
+a	64	2	Local	0	3
+a	64	3	8	1
 n	63	2	Single
-n	66	1	Member
-n	67	1	Name
-a	68	1	eldest
-a	68	2	Local	0	1
-a	68	3	8	13
-a	67	2	length
-a	67	3	8	19
+n	65	1	Member
+n	66	1	Name
+a	67	1	eldest
+a	67	2	Local	0	1
+a	67	3	8	15
+a	66	2	length
+a	66	3	8	21
 n	63	2	Single
-n	69	1	Index
-n	70	1	Name
-a	71	1	eldest
-a	71	2	Local	0	1
-a	71	3	8	28
-n	70	2	Number
-a	72	1	4000000000000000
-a	72	2	Integer
-a	70	3	8	34
+n	68	1	Index
+n	69	1	Name
+a	70	1	eldest
+a	70	2	Local	0	1
+a	70	3	8	30
+n	69	2	Number
+a	71	1	4000000000000000
+a	71	2	Integer
+a	69	3	8	36
 n	63	2	Single
-n	73	1	Index
-n	74	1	Name
-a	75	1	counts
-a	75	2	Local	0	2
-a	75	3	8	39
-n	74	2	Number
-a	76	1	4000000000000000
-a	76	2	Integer
-a	74	3	8	45
-a	63	3	8	12
+n	72	1	Index
+n	73	1	Name
+a	74	1	counts
+a	74	2	Local	0	2
+a	74	3	8	41
+n	73	2	Number
+a	75	1	4000000000000000
+a	75	2	Integer
+a	73	3	8	47
+a	63	3	8	14
+n	1	statements	FunctionDeclaration
+n	76	1	FunctionDefinition
+a	77	name	print_untyped
+a	77	parameters	values
+n	77	binding	Patterned
+n	78	rest	RestOf
+n	79	1	Leaf
+n	80	1	ToName
+a	81	1	values
+a	81	2	Local	0	0
+a	81	3	9	27
+a	77	names	values
+n	77	statements	Expression
+n	82	1	Call
+n	83	1	Name
+a	84	1	print_line
+a	84	2	Global	19
+a	84	3	10	3
+n	83	2	Single
+n	85	1	Call
+n	86	1	Member
+n	87	1	Name
+a	88	1	values
+a	88	2	Local	0	0
+a	88	3	10	14
+a	87	2	join
+a	87	3	10	20
+n	86	2	Single
+n	89	1	Text
+a	90	1	 
+a	86	3	10	25
+a	83	3	10	13
+a	77	capture	CapturesNothing
+a	77	form	Ordinary
+a	77	at	9	1
+a	76	2	Local	0	3
 n	1	scoping	Scoped
-a	77	1	DISTRICTS
-a	77	1	eldest
-a	77	1	counts
-a	1	capture	CapturesNothing
+a	91	1	DISTRICTS
+a	91	1	eldest
+a	91	1	counts
+a	91	1	print_untyped
+a	1	capture	Captures

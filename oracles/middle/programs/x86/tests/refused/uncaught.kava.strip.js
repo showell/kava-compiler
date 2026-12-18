@@ -2,7 +2,7 @@
 try {
   console.log("tried");
 } catch (e) {
-  console.log("caught", e);
+  console.log(`caught ${e}`);
 }
 console.log("before");
 throw 1;

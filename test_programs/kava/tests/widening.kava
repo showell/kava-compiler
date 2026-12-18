@@ -16,16 +16,16 @@ let seen: i32 = 0;
 for (let i: i32 = 0; i < words.length; i++) {
   seen += 1;
 }
-console.log(seen);
+print_line(`${seen}`);
 
 const i: i32 = 7;
 const half: number = i / 2;
-console.log(half, i ** 2);
+print_line(`${half} ${i ** 2}`);
 const mixed: number = i + 0.5;
-console.log(mixed, scale(i, 1.5), next(i));
+print_line(`${mixed} ${scale(i, 1.5)} ${next(i)}`);
 const wide: i64 = i;
 const sum: i64 = wide + i;
-console.log(wide, sum);
+print_line(`${wide} ${sum}`);
 const big: i32 = 2147483647;
 const past: i64 = big + words.length;
-console.log(past);
+print_line(`${past}`);

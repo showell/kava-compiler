@@ -2,4 +2,4 @@
 function f(xs: number[]): number[] {
   return xs.slice(0, xs.length).sort();
 }
-console.log(f([10, 9, 1]));
+print_line(`${f([10, 9, 1])}`);

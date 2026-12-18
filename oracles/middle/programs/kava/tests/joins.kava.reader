@@ -6,9 +6,9 @@ strip_edits	1	{start=367, end=378, text=""}
 strip_edits	2	{start=431, end=442, text=""}
 strip_edits	3	{start=492, end=503, text=""}
 strip_edits	4	{start=521, end=532, text=""}
-strip_edits	5	{start=617, end=631, text=""}
-strip_edits	6	{start=658, end=672, text=""}
-strip_edits	7	{start=737, end=742, text=""}
+strip_edits	5	{start=623, end=637, text=""}
+strip_edits	6	{start=664, end=678, text=""}
+strip_edits	7	{start=743, end=748, text=""}
 checked_edits	16
 checked_edits	0	{start=328, end=339, text=""}
 checked_edits	1	{start=356, end=356, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type xs: boolean[] failed (joins.kava, line 6)\");"}
@@ -20,14 +20,14 @@ checked_edits	6	{start=492, end=503, text=""}
 checked_edits	7	{start=515, end=515, text=" if (!((Array.isArray(ws) && ws.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type ws: boolean[] failed (joins.kava, line 12)\");"}
 checked_edits	8	{start=521, end=532, text=""}
 checked_edits	9	{start=538, end=538, text=" if (!((Array.isArray(u) && u.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type u: boolean[] failed (joins.kava, line 13)\");"}
-checked_edits	10	{start=617, end=631, text=""}
-checked_edits	11	{start=645, end=645, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && $kava_is_i64($kava_item_1.a)))))) $kava_fail(\"kava: type rs: { a: i64 }[] failed (joins.kava, line 16)\");"}
-checked_edits	12	{start=658, end=672, text=""}
-checked_edits	13	{start=686, end=686, text=" if (!((Array.isArray(others) && others.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && $kava_is_i64($kava_item_1.a)))))) $kava_fail(\"kava: type others: { a: i64 }[] failed (joins.kava, line 17)\");"}
-checked_edits	14	{start=737, end=742, text=""}
-checked_edits	15	{start=747, end=747, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (joins.kava, line 20)\");"}
+checked_edits	10	{start=623, end=637, text=""}
+checked_edits	11	{start=651, end=651, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && $kava_is_i64($kava_item_1.a)))))) $kava_fail(\"kava: type rs: { a: i64 }[] failed (joins.kava, line 16)\");"}
+checked_edits	12	{start=664, end=678, text=""}
+checked_edits	13	{start=692, end=692, text=" if (!((Array.isArray(others) && others.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && $kava_is_i64($kava_item_1.a)))))) $kava_fail(\"kava: type others: { a: i64 }[] failed (joins.kava, line 17)\");"}
+checked_edits	14	{start=743, end=748, text=""}
+checked_edits	15	{start=753, end=753, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (joins.kava, line 20)\");"}
 body_wraps	0
-uses	47
+uses	43
 uses	0	{name="xs", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="none", index=14, line=7, column=7, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=24, line=8, column=7, role=Bound, code=Ordinary}
@@ -47,34 +47,30 @@ uses	15	{name="xs", index=87, line=14, column=12, role=Read, code=Ordinary}
 uses	16	{name="length", index=89, line=14, column=15, role=Field, code=Ordinary}
 uses	17	{name="u", index=93, line=14, column=28, role=Read, code=Ordinary}
 uses	18	{name="xs", index=95, line=14, column=32, role=Read, code=Ordinary}
-uses	19	{name="console", index=97, line=15, column=1, role=Read, code=Ordinary}
-uses	20	{name="log", index=99, line=15, column=9, role=Field, code=Ordinary}
-uses	21	{name="ws", index=101, line=15, column=13, role=Read, code=Ordinary}
-uses	22	{name="length", index=103, line=15, column=16, role=Field, code=Ordinary}
-uses	23	{name="vs", index=105, line=15, column=24, role=Read, code=Ordinary}
-uses	24	{name="length", index=107, line=15, column=27, role=Field, code=Ordinary}
-uses	25	{name="rs", index=111, line=16, column=7, role=Bound, code=Ordinary}
-uses	26	{name="others", index=130, line=17, column=7, role=Bound, code=Ordinary}
-uses	27	{name="qs", index=149, line=18, column=7, role=Bound, code=Ordinary}
-uses	28	{name="rs", index=151, line=18, column=12, role=Read, code=Ordinary}
-uses	29	{name="others", index=153, line=18, column=18, role=Read, code=Ordinary}
-uses	30	{name="qs", index=155, line=19, column=1, role=Read, code=Ordinary}
-uses	31	{name="n", index=167, line=20, column=7, role=Bound, code=Ordinary}
-uses	32	{name="k", index=174, line=21, column=7, role=Bound, code=Ordinary}
-uses	33	{name="xs", index=176, line=21, column=11, role=Read, code=Ordinary}
-uses	34	{name="n", index=181, line=21, column=19, role=Read, code=Ordinary}
-uses	35	{name="c", index=188, line=22, column=12, role=Bound, code=Ordinary}
-uses	36	{name="xs", index=190, line=22, column=17, role=Read, code=Ordinary}
-uses	37	{name="c", index=195, line=23, column=7, role=Read, code=Ordinary}
-uses	38	{name="console", index=197, line=23, column=10, role=Read, code=Ordinary}
-uses	39	{name="log", index=199, line=23, column=18, role=Field, code=Ordinary}
-uses	40	{name="console", index=205, line=23, column=35, role=Read, code=Ordinary}
-uses	41	{name="log", index=207, line=23, column=43, role=Field, code=Ordinary}
-uses	42	{name="console", index=213, line=25, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=215, line=25, column=9, role=Field, code=Ordinary}
-uses	44	{name="rs", index=217, line=25, column=13, role=Read, code=Ordinary}
-uses	45	{name="a", index=222, line=25, column=19, role=Field, code=Ordinary}
-uses	46	{name="k", index=224, line=25, column=22, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=97, line=15, column=1, role=Read, code=Ordinary}
+uses	20	{name="ws", index=100, line=15, column=15, role=Read, code=Ordinary}
+uses	21	{name="length", index=102, line=15, column=18, role=Field, code=Ordinary}
+uses	22	{name="vs", index=104, line=15, column=28, role=Read, code=Ordinary}
+uses	23	{name="length", index=106, line=15, column=31, role=Field, code=Ordinary}
+uses	24	{name="rs", index=111, line=16, column=7, role=Bound, code=Ordinary}
+uses	25	{name="others", index=130, line=17, column=7, role=Bound, code=Ordinary}
+uses	26	{name="qs", index=149, line=18, column=7, role=Bound, code=Ordinary}
+uses	27	{name="rs", index=151, line=18, column=12, role=Read, code=Ordinary}
+uses	28	{name="others", index=153, line=18, column=18, role=Read, code=Ordinary}
+uses	29	{name="qs", index=155, line=19, column=1, role=Read, code=Ordinary}
+uses	30	{name="n", index=167, line=20, column=7, role=Bound, code=Ordinary}
+uses	31	{name="k", index=174, line=21, column=7, role=Bound, code=Ordinary}
+uses	32	{name="xs", index=176, line=21, column=11, role=Read, code=Ordinary}
+uses	33	{name="n", index=181, line=21, column=19, role=Read, code=Ordinary}
+uses	34	{name="c", index=188, line=22, column=12, role=Bound, code=Ordinary}
+uses	35	{name="xs", index=190, line=22, column=17, role=Read, code=Ordinary}
+uses	36	{name="c", index=195, line=23, column=7, role=Read, code=Ordinary}
+uses	37	{name="print_line", index=197, line=23, column=10, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=203, line=23, column=34, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=209, line=25, column=1, role=Read, code=Ordinary}
+uses	40	{name="rs", index=212, line=25, column=15, role=Read, code=Ordinary}
+uses	41	{name="a", index=217, line=25, column=21, role=Field, code=Ordinary}
+uses	42	{name="k", index=219, line=25, column=26, role=Read, code=Ordinary}
 constants	12
 constants	0	1
 constants	1	14
@@ -91,15 +87,11 @@ constants	11	188
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=185, past=213}
+loops	0	{first=185, past=209}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=22, first=192, past=213}
-sites	4
-sites	0	{index=99, kind=Called("log")}
-sites	1	{index=199, kind=Called("log")}
-sites	2	{index=207, kind=Called("log")}
-sites	3	{index=215, kind=Called("log")}
+loop_bodies	0	{line=22, first=192, past=209}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

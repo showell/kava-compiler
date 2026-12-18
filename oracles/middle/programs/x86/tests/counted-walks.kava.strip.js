@@ -76,9 +76,9 @@ function letters(s) {
   return out.join("");
 }
 
-console.log(pushed());
-console.log(shortened());
-console.log(undefinedItems());
-console.log(skipped([1, 2, 3, 4, 5, 6, 7]), skipped([]));
-console.log(nested([3, 1, 4, 1, 5, 9, 2, 6]));
-console.log(letters("walk"));
+console.log(`${pushed()}`);
+console.log(`${shortened()}`);
+console.log(`${undefinedItems()}`);
+console.log(`${skipped([1, 2, 3, 4, 5, 6, 7])} ${skipped([])}`);
+console.log(`${nested([3, 1, 4, 1, 5, 9, 2, 6])}`);
+console.log(`${letters("walk")}`);

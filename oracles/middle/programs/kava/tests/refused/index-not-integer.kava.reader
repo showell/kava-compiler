@@ -11,15 +11,14 @@ checked_edits	2	{start=400, end=408, text=""}
 checked_edits	3	{start=413, end=419, text="{ const result ="}
 checked_edits	4	{start=426, end=426, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 3)\"); return result; }"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="pick", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=3, column=29, role=Bound, code=Ordinary}
 uses	3	{name="xs", index=17, line=4, column=10, role=Read, code=Ordinary}
 uses	4	{name="k", index=19, line=4, column=13, role=Read, code=Ordinary}
-uses	5	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="pick", index=27, line=6, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="pick", index=26, line=6, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -27,8 +26,7 @@ loops	0
 bodies	1
 bodies	0	{first=16, past=22}
 loop_bodies	0
-sites	1
-sites	0	{index=25, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

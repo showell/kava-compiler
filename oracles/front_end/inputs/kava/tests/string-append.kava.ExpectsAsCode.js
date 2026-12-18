@@ -10,4 +10,4 @@ function digits(n     )         {
 }
 
 const shown         = digits(4);
-console.log(shown);
+print_line(shown);

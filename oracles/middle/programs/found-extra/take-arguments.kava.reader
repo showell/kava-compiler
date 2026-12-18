@@ -10,7 +10,7 @@ checked_edits	1	{start=109, end=113, text=""}
 checked_edits	2	{start=150, end=154, text=""}
 checked_edits	3	{start=154, end=159, text="let"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="both", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=4, line=2, column=19, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=2, column=26, role=Bound, code=Ordinary}
@@ -19,13 +19,12 @@ uses	4	{name="length", index=13, line=3, column=12, role=Field, code=Ordinary}
 uses	5	{name="b", index=15, line=3, column=21, role=Read, code=Ordinary}
 uses	6	{name="length", index=17, line=3, column=23, role=Field, code=Ordinary}
 uses	7	{name="xs", index=22, line=5, column=11, role=Bound, code=Ordinary}
-uses	8	{name="console", index=34, line=6, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=36, line=6, column=9, role=Field, code=Ordinary}
-uses	10	{name="both", index=38, line=6, column=13, role=Read, code=Ordinary}
-uses	11	{name="xs", index=40, line=6, column=18, role=Read, code=Ordinary}
-uses	12	{name="take", index=42, line=6, column=21, role=Field, code=Ordinary}
-uses	13	{name="xs", index=47, line=6, column=30, role=Read, code=Ordinary}
-uses	14	{name="take", index=49, line=6, column=33, role=Field, code=Ordinary}
+uses	8	{name="print_line", index=34, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="both", index=37, line=6, column=15, role=Read, code=Ordinary}
+uses	10	{name="xs", index=39, line=6, column=20, role=Read, code=Ordinary}
+uses	11	{name="take", index=41, line=6, column=23, role=Field, code=Ordinary}
+uses	12	{name="xs", index=46, line=6, column=32, role=Read, code=Ordinary}
+uses	13	{name="take", index=48, line=6, column=35, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -33,10 +32,9 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=19}
 loop_bodies	0
-sites	3
-sites	0	{index=36, kind=Called("log")}
-sites	1	{index=42, kind=Called("take")}
-sites	2	{index=49, kind=Called("take")}
+sites	2
+sites	0	{index=41, kind=Called("take")}
+sites	1	{index=48, kind=Called("take")}
 cost_claims	0
 loop_claims	0
 sizes	0

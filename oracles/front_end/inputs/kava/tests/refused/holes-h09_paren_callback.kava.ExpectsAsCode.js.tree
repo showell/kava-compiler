@@ -41,26 +41,27 @@ a	19	names	v
 a	19	names	i
 n	19	statements	Expression
 n	21	1	Call
-n	22	1	Member
-n	23	1	Name
-a	24	1	console
-a	24	2	Global	0
-a	24	3	5	5
-a	23	2	log
-a	23	3	5	12
+n	22	1	Name
+a	23	1	print_line
+a	23	2	Global	19
+a	23	3	5	5
 n	22	2	Single
-n	25	1	Binary
+n	24	1	Template
+a	25	1	
+a	25	1	
+n	25	2	Binary
 a	26	1	Add
 n	26	2	Name
 a	27	1	v
 a	27	2	Local	0	0
-a	27	3	5	17
+a	27	3	5	19
 n	26	3	Name
 a	28	1	i
 a	28	2	Local	0	1
-a	28	3	5	21
-a	26	4	5	19
-a	22	3	5	16
+a	28	3	5	23
+a	26	4	5	21
+a	25	3	5	17
+a	22	3	5	15
 a	19	capture	CapturesNothing
 a	19	form	Ordinary
 a	19	at	4	15
@@ -79,21 +80,22 @@ a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	32	1	Call
-n	33	1	Member
-n	34	1	Name
-a	35	1	console
-a	35	2	Global	0
-a	35	3	9	1
-a	34	2	log
-a	34	3	9	8
+n	33	1	Name
+a	34	1	print_line
+a	34	2	Global	19
+a	34	3	9	1
 n	33	2	Single
-n	36	1	Call
+n	35	1	Template
+a	36	1	
+a	36	1	
+n	36	2	Call
 n	37	1	Name
 a	38	1	g
 a	38	2	Local	0	0
-a	38	3	9	13
-a	37	3	9	14
-a	33	3	9	12
+a	38	3	9	15
+a	37	3	9	16
+a	36	3	9	13
+a	33	3	9	11
 n	1	scoping	Scoped
 a	39	1	g
 a	1	capture	Captures

@@ -6,22 +6,22 @@ while (!done) {
   n++;
   if (n * n > 50) done = true;
 }
-console.log(done, n);
+print_line(`${done} ${n}`);
 let seen: boolean = false;
 for (let i: i32 = 0; i < 10; i++) {
   if (i === 7) seen = true;
 }
-console.log(seen, !seen, !!seen);
+print_line(`${seen} ${!seen} ${!!seen}`);
 const yes: boolean = 1 < 2;
 const no: boolean = 2 < 1;
-console.log(yes && no, yes || no, no || no, yes && yes);
-console.log(yes === no, yes !== no, yes === true, no === false);
+print_line(`${yes && no} ${yes || no} ${no || no} ${yes && yes}`);
+print_line(`${yes === no} ${yes !== no} ${yes === true} ${no === false}`);
 let flip: boolean = true;
 for (let i: i32 = 0; i < 5; i++) {
   flip = !flip;
 }
-console.log(flip);
+print_line(`${flip}`);
 let both: boolean = yes;
 both = both && !no;
-console.log(both);
-if (seen && done) console.log("both set");
+print_line(`${both}`);
+if (seen && done) print_line("both set");

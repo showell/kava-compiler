@@ -70,4 +70,4 @@ function rows(k     , n     )                                                  {
                 
  
 
-console.log(wrapped([1, 2, 3]), reassigned([4, 5]), counted([6, 7]), scan(3), rows(2, 4));
+print_line(`${wrapped([1, 2, 3])} ${reassigned([4, 5])} ${counted([6, 7])} ${scan(3)} ${rows(2, 4)}`);

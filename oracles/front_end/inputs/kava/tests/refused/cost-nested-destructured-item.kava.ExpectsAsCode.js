@@ -9,4 +9,4 @@ function spans(ps          )                                {
                
                                                  
  
-console.log(spans(["ab"]));
+print_line(`${spans(["ab"])}`);

@@ -7,4 +7,4 @@ function g(): i64 {
   put(0);
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

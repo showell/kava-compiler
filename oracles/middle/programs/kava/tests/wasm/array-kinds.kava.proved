@@ -1,12 +1,12 @@
 kava-proved 1
 judged	true
 traps	6
-trap	0	6	32	Indexed	-
+trap	0	6	36	Indexed	-
 trap	1	12	23	Indexed	-
-trap	2	13	32	Indexed	-
+trap	2	13	36	Indexed	-
 trap	3	15	29	Stepped(Increment, Postfix)	i32
 trap	4	15	47	Kept	number
-trap	5	16	36	Indexed	-
+trap	5	16	40	Indexed	-
 declared-fields	0
 bindings	5
 binding	0	4	7	Items(number)
@@ -17,24 +17,24 @@ binding	4	15	10	i32
 expressions	22
 expression	0	4	25	ArrayLit	Items(number)
 expression	1	5	11	Call	i64
-expression	2	6	18	Member	i64
-expression	3	6	32	Index	number
+expression	2	6	20	Member	i64
+expression	3	6	36	Index	number
 expression	4	7	25	ArrayLit	Items(number)
-expression	5	8	18	Member	i64
+expression	5	8	20	Member	i64
 expression	6	9	25	ArrayLit	Items(string)
-expression	7	10	18	Member	i64
+expression	7	10	20	Member	i64
 expression	8	11	11	Call	i64
 expression	9	12	11	Call	i64
 expression	10	12	16	Binary	string
 expression	11	12	23	Index	string
-expression	12	13	18	Member	i64
-expression	13	13	32	Index	string
+expression	12	13	20	Member	i64
+expression	13	13	36	Index	string
 expression	14	14	27	ArrayLit	Items(number)
 expression	15	15	24	Binary	boolean
 expression	16	15	29	Step	i32
 expression	17	15	46	Call	i64
 expression	18	15	55	Call	number
 expression	19	15	59	Binary	number
-expression	20	16	20	Member	i64
-expression	21	16	36	Index	number
+expression	20	16	22	Member	i64
+expression	21	16	40	Index	number
 signatures	0

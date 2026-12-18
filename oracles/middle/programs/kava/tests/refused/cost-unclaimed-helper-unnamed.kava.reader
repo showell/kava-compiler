@@ -25,7 +25,7 @@ checked_edits	11	{start=385, end=391, text="{ const result ="}
 checked_edits	12	{start=398, end=398, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-unclaimed-helper-unnamed.kava, line 7)\"); return result; }"}
 checked_edits	13	{start=401, end=410, text="function $kava_size_main"}
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="h", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="g", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="t", index=13, line=3, column=7, role=Bound, code=Ordinary}
@@ -47,9 +47,8 @@ uses	17	{name="n", index=80, line=11, column=32, role=Read, code=Ordinary}
 uses	18	{name="Array", index=89, line=11, column=47, role=Read, code=Ordinary}
 uses	19	{name="from", index=91, line=11, column=53, role=Field, code=Ordinary}
 uses	20	{name="n", index=96, line=11, column=68, role=Read, code=Ordinary}
-uses	21	{name="console", index=107, line=13, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=109, line=13, column=9, role=Field, code=Ordinary}
-uses	23	{name="main", index=111, line=13, column=13, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=107, line=13, column=1, role=Read, code=Ordinary}
+uses	22	{name="main", index=110, line=13, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	0
@@ -64,10 +63,9 @@ bodies	3	{first=102, past=103}
 bodies	4	{first=71, past=106}
 loop_bodies	1
 loop_bodies	0	{line=4, first=26, past=29}
-sites	3
+sites	2
 sites	0	{index=75, kind=Called("from")}
 sites	1	{index=91, kind=Called("from")}
-sites	2	{index=109, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=50, line=7, column=42}, body=Framed({open=382, close=399}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=36}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=42}], result_said=true, bound_to=""}
 loop_claims	0

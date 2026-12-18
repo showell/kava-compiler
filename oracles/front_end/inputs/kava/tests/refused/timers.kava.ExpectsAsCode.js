@@ -8,6 +8,6 @@ function lit(hour     )      {
 let hour      = 18;
 const clock = setInterval(() => {
   hour++;
-  console.log(`${hour}:00, ${lit(hour)} homes`);
+  print_line(`${hour}:00, ${lit(hour)} homes`);
   if (hour === 22) clearInterval(clock);
 }, 0);

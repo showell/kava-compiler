@@ -21,7 +21,7 @@ checked_edits	8	{start=425, end=431, text="{ const result ="}
 checked_edits	9	{start=438, end=438, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (typed_cliff.kava, line 4)\"); return result; }"}
 checked_edits	10	{start=442, end=458, text="function $kava_size_window_sums"}
 body_wraps	0
-uses	33
+uses	32
 uses	0	{name="window_sums", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=22, role=Bound, code=Ordinary}
 uses	2	{name="runs", index=9, line=4, column=36, role=Bound, code=Ordinary}
@@ -52,9 +52,8 @@ uses	26	{name="xs", index=102, line=14, column=31, role=Read, code=Ordinary}
 uses	27	{name="push", index=104, line=14, column=34, role=Field, code=Ordinary}
 uses	28	{name="xs", index=111, line=15, column=11, role=Read, code=Ordinary}
 uses	29	{name="xs", index=113, line=15, column=15, role=Read, code=Ordinary}
-uses	30	{name="console", index=117, line=18, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=119, line=18, column=9, role=Field, code=Ordinary}
-uses	32	{name="window_sums", index=121, line=18, column=13, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=117, line=18, column=1, role=Read, code=Ordinary}
+uses	31	{name="window_sums", index=120, line=18, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	39
 constants	1	83
@@ -71,10 +70,9 @@ loop_bodies	3
 loop_bodies	0	{line=7, first=62, past=71}
 loop_bodies	1	{line=6, first=43, past=72}
 loop_bodies	2	{line=14, first=102, past=109}
-sites	3
+sites	2
 sites	0	{index=62, kind=Grown("total")}
 sites	1	{index=104, kind=Called("push")}
-sites	2	{index=119, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="window_sums", claim={over=Over({class=Linear, size={text="xs.length + runs.length", terms=[Plain({root="xs", measure=Length}), Plain({root="runs", measure=Length})]}}), token=17, line=4, column=60}, body=Framed({open=300, close=439}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("runs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
 loop_claims	0

@@ -2,4 +2,4 @@
     const rows = [[1], [2]];
 const later = [];
 for (const row of rows) later.push(() => row.length);
-console.log(later.length);
+print_line(`${later.length}`);

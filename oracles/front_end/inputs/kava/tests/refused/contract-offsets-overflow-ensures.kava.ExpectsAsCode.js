@@ -5,4 +5,4 @@
 function h(w     )                                                                                   {
   return w;
 }
-console.log(h(1));
+print_line(`${h(1)}`);

@@ -12,7 +12,7 @@ checked_edits	3	{start=139, end=139, text=" if (!((m instanceof Map && Array.fro
 checked_edits	4	{start=179, end=184, text=""}
 checked_edits	5	{start=191, end=191, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (type-map-entry-typed.kava, line 4)\");"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=14, line=2, column=42, role=Read, code=Ordinary}
 uses	2	{name="key", index=22, line=3, column=13, role=Bound, code=Ordinary}
@@ -20,10 +20,9 @@ uses	3	{name="row", index=24, line=3, column=18, role=Bound, code=Ordinary}
 uses	4	{name="m", index=27, line=3, column=26, role=Read, code=Ordinary}
 uses	5	{name="n", index=31, line=4, column=9, role=Bound, code=Ordinary}
 uses	6	{name="key", index=35, line=4, column=18, role=Read, code=Ordinary}
-uses	7	{name="console", index=38, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=40, line=6, column=9, role=Field, code=Ordinary}
-uses	9	{name="m", index=42, line=6, column=13, role=Read, code=Ordinary}
-uses	10	{name="size", index=44, line=6, column=15, role=Field, code=Ordinary}
+uses	7	{name="print_line", index=38, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="m", index=41, line=6, column=15, role=Read, code=Ordinary}
+uses	9	{name="size", index=43, line=6, column=17, role=Field, code=Ordinary}
 constants	3
 constants	0	22
 constants	1	24
@@ -35,8 +34,7 @@ loops	0	{first=18, past=38}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=3, first=29, past=38}
-sites	1
-sites	0	{index=40, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

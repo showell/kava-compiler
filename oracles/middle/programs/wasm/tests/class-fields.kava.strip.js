@@ -5,4 +5,4 @@ class P {
     this.x = x;
   }
 }
-console.log(new P(1).x);
+console.log(`${new P(1).x}`);

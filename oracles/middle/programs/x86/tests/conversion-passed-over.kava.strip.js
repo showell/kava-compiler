@@ -3,6 +3,6 @@
 // near miss, a `toString` that is no function, stops by name
 // (refused/conversion-not-function.kava).
 const q = { valueOf: 5 };
-console.log("" + q, `${q}`, String(q));
+console.log(`${"" + q} ${q} ${String(q)}`);
 const r = { valueOf: null, a: 1 };
-console.log(r + "!", [r, q].join("|"));
+console.log(`${r + "!"} ${[r, q].join("|")}`);

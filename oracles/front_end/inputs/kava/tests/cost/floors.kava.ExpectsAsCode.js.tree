@@ -1016,19 +1016,21 @@ a	353	at	99	1
 a	352	2	Local	0	7
 n	1	statements	Expression
 n	389	1	Call
-n	390	1	Member
-n	391	1	Name
-a	392	1	console
-a	392	2	Global	0
-a	392	3	110	1
-a	391	2	log
-a	391	3	110	8
+n	390	1	Name
+a	391	1	print_line
+a	391	2	Global	19
+a	391	3	110	1
 n	390	2	Single
-n	393	1	Call
+n	392	1	Template
+a	393	1	
+a	393	1	 
+a	393	1	 
+a	393	1	
+n	393	2	Call
 n	394	1	Name
 a	395	1	remainder
 a	395	2	Local	0	0
-a	395	3	110	13
+a	395	3	110	15
 n	394	2	Single
 n	396	1	ArrayLit
 n	397	1	Single
@@ -1049,162 +1051,168 @@ a	407	1	True
 n	397	1	Single
 n	408	1	Boolean
 a	409	1	True
-a	397	2	110	23
+a	397	2	110	25
 n	394	2	Single
 n	410	1	Number
 a	411	1	4008000000000000
 a	411	2	Integer
-a	394	3	110	22
-n	390	2	Single
-n	412	1	Call
-n	413	1	Name
-a	414	1	required
-a	414	2	Local	0	1
-a	414	3	110	65
-n	413	2	Single
-n	415	1	ArrayLit
-n	416	1	Single
-n	417	1	Number
-a	418	1	3ff0000000000000
-a	418	2	Integer
-n	416	1	Single
-n	419	1	Number
-a	420	1	4000000000000000
-a	420	2	Integer
-n	416	1	Single
-n	421	1	Number
-a	422	1	4008000000000000
-a	422	2	Integer
-a	416	2	110	74
-n	413	2	Single
-n	423	1	Number
-a	424	1	0000000000000000
-a	424	2	Integer
-a	413	3	110	73
-n	390	2	Single
-n	425	1	Call
-n	426	1	Name
-a	427	1	held
-a	427	2	Local	0	2
-a	427	3	110	89
-n	426	2	Single
-n	428	1	ArrayLit
-n	429	1	Single
+a	394	3	110	24
+n	393	2	Call
+n	412	1	Name
+a	413	1	required
+a	413	2	Local	0	1
+a	413	3	110	69
+n	412	2	Single
+n	414	1	ArrayLit
+n	415	1	Single
+n	416	1	Number
+a	417	1	3ff0000000000000
+a	417	2	Integer
+n	415	1	Single
+n	418	1	Number
+a	419	1	4000000000000000
+a	419	2	Integer
+n	415	1	Single
+n	420	1	Number
+a	421	1	4008000000000000
+a	421	2	Integer
+a	415	2	110	78
+n	412	2	Single
+n	422	1	Number
+a	423	1	0000000000000000
+a	423	2	Integer
+a	412	3	110	77
+n	393	2	Call
+n	424	1	Name
+a	425	1	held
+a	425	2	Local	0	2
+a	425	3	110	95
+n	424	2	Single
+n	426	1	ArrayLit
+n	427	1	Single
+n	428	1	Number
+a	429	1	3ff0000000000000
+a	429	2	Integer
+n	427	1	Single
 n	430	1	Number
-a	431	1	3ff0000000000000
+a	431	1	4000000000000000
 a	431	2	Integer
-n	429	1	Single
+n	427	1	Single
 n	432	1	Number
-a	433	1	4000000000000000
+a	433	1	4008000000000000
 a	433	2	Integer
-n	429	1	Single
-n	434	1	Number
-a	435	1	4008000000000000
-a	435	2	Integer
-a	429	2	110	94
-a	426	3	110	93
-a	390	3	110	12
+a	427	2	110	100
+a	424	3	110	99
+a	393	3	110	13
+a	393	3	110	67
+a	393	3	110	93
+a	390	3	110	11
 n	1	statements	Expression
-n	436	1	Call
-n	437	1	Member
-n	438	1	Name
-a	439	1	console
-a	439	2	Global	0
-a	439	3	111	1
-a	438	2	log
-a	438	3	111	8
-n	437	2	Single
-n	440	1	Call
-n	441	1	Name
-a	442	1	divisor
-a	442	2	Local	0	3
-a	442	3	111	13
-n	441	2	Single
-n	443	1	ArrayLit
-n	444	1	Single
+n	434	1	Call
+n	435	1	Name
+a	436	1	print_line
+a	436	2	Global	19
+a	436	3	111	1
+n	435	2	Single
+n	437	1	Template
+a	438	1	
+a	438	1	 
+a	438	1	 
+a	438	1	 
+a	438	1	 
+a	438	1	
+n	438	2	Call
+n	439	1	Name
+a	440	1	divisor
+a	440	2	Local	0	3
+a	440	3	111	15
+n	439	2	Single
+n	441	1	ArrayLit
+n	442	1	Single
+n	443	1	Boolean
+a	444	1	True
+n	442	1	Single
 n	445	1	Boolean
 a	446	1	True
-n	444	1	Single
+n	442	1	Single
 n	447	1	Boolean
 a	448	1	True
-n	444	1	Single
+n	442	1	Single
 n	449	1	Boolean
 a	450	1	True
-n	444	1	Single
+n	442	1	Single
 n	451	1	Boolean
 a	452	1	True
-n	444	1	Single
+n	442	1	Single
 n	453	1	Boolean
 a	454	1	True
-n	444	1	Single
-n	455	1	Boolean
-a	456	1	True
-a	444	2	111	21
-n	441	2	Single
-n	457	1	Number
-a	458	1	4008000000000000
-a	458	2	Integer
-a	441	3	111	20
-n	437	2	Single
-n	459	1	Call
-n	460	1	Name
-a	461	1	fraction
-a	461	2	Local	0	4
-a	461	3	111	63
-n	460	2	Single
-n	462	1	Number
-a	463	1	4010000000000000
-a	463	2	Integer
-n	460	2	Single
-n	464	1	Number
-a	465	1	4008000000000000
-a	465	2	Integer
-n	460	2	Single
-n	466	1	Number
-a	467	1	4004000000000000
-a	467	2	Decimal
-a	460	3	111	71
-n	437	2	Single
-n	468	1	Call
+a	442	2	111	23
+n	439	2	Single
+n	455	1	Number
+a	456	1	4008000000000000
+a	456	2	Integer
+a	439	3	111	22
+n	438	2	Call
+n	457	1	Name
+a	458	1	fraction
+a	458	2	Local	0	4
+a	458	3	111	67
+n	457	2	Single
+n	459	1	Number
+a	460	1	4010000000000000
+a	460	2	Integer
+n	457	2	Single
+n	461	1	Number
+a	462	1	4008000000000000
+a	462	2	Integer
+n	457	2	Single
+n	463	1	Number
+a	464	1	4004000000000000
+a	464	2	Decimal
+a	457	3	111	75
+n	438	2	Call
+n	465	1	Name
+a	466	1	chained
+a	466	2	Local	0	5
+a	466	3	111	90
+n	465	2	Single
+n	467	1	Number
+a	468	1	4010000000000000
+a	468	2	Integer
+a	465	3	111	97
+n	438	2	Call
 n	469	1	Name
-a	470	1	chained
-a	470	2	Local	0	5
-a	470	3	111	84
+a	470	1	stepped
+a	470	2	Local	0	6
+a	470	3	111	104
 n	469	2	Single
 n	471	1	Number
 a	472	1	4010000000000000
 a	472	2	Integer
-a	469	3	111	91
-n	437	2	Single
-n	473	1	Call
-n	474	1	Name
-a	475	1	stepped
-a	475	2	Local	0	6
-a	475	3	111	96
-n	474	2	Single
-n	476	1	Number
-a	477	1	4010000000000000
-a	477	2	Integer
-a	474	3	111	103
-n	437	2	Single
-n	478	1	Call
-n	479	1	Name
-a	480	1	down
-a	480	2	Local	0	7
-a	480	3	111	108
-n	479	2	Single
-n	481	1	Number
-a	482	1	4014000000000000
-a	482	2	Integer
-a	479	3	111	112
-a	437	3	111	12
+a	469	3	111	111
+n	438	2	Call
+n	473	1	Name
+a	474	1	down
+a	474	2	Local	0	7
+a	474	3	111	118
+n	473	2	Single
+n	475	1	Number
+a	476	1	4014000000000000
+a	476	2	Integer
+a	473	3	111	122
+a	438	3	111	13
+a	438	3	111	65
+a	438	3	111	88
+a	438	3	111	102
+a	438	3	111	116
+a	435	3	111	11
 n	1	scoping	Scoped
-a	483	1	remainder
-a	483	1	required
-a	483	1	held
-a	483	1	divisor
-a	483	1	fraction
-a	483	1	chained
-a	483	1	stepped
-a	483	1	down
+a	477	1	remainder
+a	477	1	required
+a	477	1	held
+a	477	1	divisor
+a	477	1	fraction
+a	477	1	chained
+a	477	1	stepped
+a	477	1	down
 a	1	capture	Captures

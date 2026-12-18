@@ -3,7 +3,7 @@ file	"top-level-arguments.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	78
+uses	72
 uses	0	{name="low", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="half", index=6, line=9, column=7, role=Bound, code=Ordinary}
 uses	2	{name="huge", index=11, line=10, column=7, role=Bound, code=Ordinary}
@@ -18,70 +18,64 @@ uses	10	{name="a", index=39, line=17, column=17, role=Bound, code=Ordinary}
 uses	11	{name="b", index=41, line=17, column=20, role=Bound, code=Ordinary}
 uses	12	{name="a", index=45, line=18, column=10, role=Read, code=Ordinary}
 uses	13	{name="b", index=47, line=18, column=14, role=Read, code=Ordinary}
-uses	14	{name="console", index=50, line=21, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=52, line=21, column=9, role=Field, code=Ordinary}
-uses	16	{name="pair", index=54, line=21, column=13, role=Read, code=Ordinary}
-uses	17	{name="low", index=58, line=21, column=21, role=Read, code=Ordinary}
-uses	18	{name="pair", index=61, line=21, column=27, role=Read, code=Ordinary}
-uses	19	{name="low", index=66, line=21, column=36, role=Read, code=Ordinary}
-uses	20	{name="pair", index=69, line=21, column=42, role=Read, code=Ordinary}
-uses	21	{name="low", index=71, line=21, column=47, role=Read, code=Ordinary}
-uses	22	{name="pair", index=76, line=21, column=56, role=Read, code=Ordinary}
-uses	23	{name="low", index=78, line=21, column=61, role=Read, code=Ordinary}
-uses	24	{name="low", index=81, line=21, column=67, role=Read, code=Ordinary}
-uses	25	{name="console", index=85, line=22, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=87, line=22, column=9, role=Field, code=Ordinary}
-uses	27	{name="scaled", index=89, line=22, column=13, role=Read, code=Ordinary}
-uses	28	{name="half", index=93, line=22, column=23, role=Read, code=Ordinary}
-uses	29	{name="scaled", index=96, line=22, column=30, role=Read, code=Ordinary}
-uses	30	{name="huge", index=101, line=22, column=41, role=Read, code=Ordinary}
-uses	31	{name="scaled", index=104, line=22, column=48, role=Read, code=Ordinary}
-uses	32	{name="low", index=106, line=22, column=55, role=Read, code=Ordinary}
-uses	33	{name="huge", index=108, line=22, column=60, role=Read, code=Ordinary}
-uses	34	{name="moved", index=112, line=23, column=1, role=Assigned, code=Ordinary}
-uses	35	{name="moved", index=114, line=23, column=9, role=Read, code=Ordinary}
-uses	36	{name="console", index=118, line=24, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=120, line=24, column=9, role=Field, code=Ordinary}
-uses	38	{name="pair", index=122, line=24, column=13, role=Read, code=Ordinary}
-uses	39	{name="moved", index=126, line=24, column=21, role=Read, code=Ordinary}
-uses	40	{name="pair", index=129, line=24, column=29, role=Read, code=Ordinary}
-uses	41	{name="low", index=134, line=24, column=38, role=Read, code=Ordinary}
-uses	42	{name="scaled", index=137, line=24, column=44, role=Read, code=Ordinary}
-uses	43	{name="low", index=142, line=24, column=55, role=Read, code=Ordinary}
-uses	44	{name="late", index=147, line=26, column=7, role=Bound, code=Ordinary}
-uses	45	{name="pair", index=149, line=26, column=14, role=Read, code=Ordinary}
-uses	46	{name="low", index=153, line=26, column=22, role=Read, code=Ordinary}
-uses	47	{name="after", index=157, line=27, column=7, role=Bound, code=Ordinary}
-uses	48	{name="console", index=161, line=28, column=1, role=Read, code=Ordinary}
-uses	49	{name="log", index=163, line=28, column=9, role=Field, code=Ordinary}
-uses	50	{name="late", index=165, line=28, column=13, role=Read, code=Ordinary}
-uses	51	{name="pair", index=167, line=28, column=19, role=Read, code=Ordinary}
-uses	52	{name="after", index=169, line=28, column=24, role=Read, code=Ordinary}
-uses	53	{name="low", index=171, line=28, column=31, role=Read, code=Ordinary}
-uses	54	{name="after", index=174, line=28, column=37, role=Read, code=Ordinary}
-uses	55	{name="low", index=176, line=28, column=45, role=Read, code=Ordinary}
-uses	56	{name="low", index=178, line=28, column=50, role=Read, code=Ordinary}
-uses	57	{name="after", index=180, line=28, column=56, role=Read, code=Ordinary}
-uses	58	{name="inside", index=184, line=30, column=10, role=Bound, code=Ordinary}
-uses	59	{name="lo", index=189, line=31, column=9, role=Bound, code=Ordinary}
-uses	60	{name="pair", index=194, line=32, column=10, role=Read, code=Ordinary}
-uses	61	{name="lo", index=198, line=32, column=18, role=Read, code=Ordinary}
-uses	62	{name="pair", index=201, line=32, column=24, role=Read, code=Ordinary}
-uses	63	{name="lo", index=206, line=32, column=33, role=Read, code=Ordinary}
-uses	64	{name="console", index=210, line=34, column=1, role=Read, code=Ordinary}
-uses	65	{name="log", index=212, line=34, column=9, role=Field, code=Ordinary}
-uses	66	{name="inside", index=214, line=34, column=13, role=Read, code=Ordinary}
-uses	67	{name="i", index=222, line=36, column=10, role=Bound, code=Ordinary}
-uses	68	{name="i", index=226, line=36, column=17, role=Read, code=Ordinary}
-uses	69	{name="i", index=230, line=36, column=24, role=Updated, code=Ordinary}
-uses	70	{name="console", index=233, line=36, column=29, role=Read, code=Ordinary}
-uses	71	{name="log", index=235, line=36, column=37, role=Field, code=Ordinary}
-uses	72	{name="pair", index=237, line=36, column=41, role=Read, code=Ordinary}
-uses	73	{name="i", index=239, line=36, column=46, role=Read, code=Ordinary}
-uses	74	{name="low", index=241, line=36, column=49, role=Read, code=Ordinary}
-uses	75	{name="pair", index=244, line=36, column=55, role=Read, code=Ordinary}
-uses	76	{name="low", index=246, line=36, column=60, role=Read, code=Ordinary}
-uses	77	{name="i", index=248, line=36, column=65, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=50, line=21, column=1, role=Read, code=Ordinary}
+uses	15	{name="pair", index=53, line=21, column=15, role=Read, code=Ordinary}
+uses	16	{name="low", index=57, line=21, column=23, role=Read, code=Ordinary}
+uses	17	{name="pair", index=60, line=21, column=31, role=Read, code=Ordinary}
+uses	18	{name="low", index=65, line=21, column=40, role=Read, code=Ordinary}
+uses	19	{name="pair", index=68, line=21, column=48, role=Read, code=Ordinary}
+uses	20	{name="low", index=70, line=21, column=53, role=Read, code=Ordinary}
+uses	21	{name="pair", index=75, line=21, column=64, role=Read, code=Ordinary}
+uses	22	{name="low", index=77, line=21, column=69, role=Read, code=Ordinary}
+uses	23	{name="low", index=80, line=21, column=75, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=85, line=22, column=1, role=Read, code=Ordinary}
+uses	25	{name="scaled", index=88, line=22, column=15, role=Read, code=Ordinary}
+uses	26	{name="half", index=92, line=22, column=25, role=Read, code=Ordinary}
+uses	27	{name="scaled", index=95, line=22, column=34, role=Read, code=Ordinary}
+uses	28	{name="huge", index=100, line=22, column=45, role=Read, code=Ordinary}
+uses	29	{name="scaled", index=103, line=22, column=54, role=Read, code=Ordinary}
+uses	30	{name="low", index=105, line=22, column=61, role=Read, code=Ordinary}
+uses	31	{name="huge", index=107, line=22, column=66, role=Read, code=Ordinary}
+uses	32	{name="moved", index=112, line=23, column=1, role=Assigned, code=Ordinary}
+uses	33	{name="moved", index=114, line=23, column=9, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=118, line=24, column=1, role=Read, code=Ordinary}
+uses	35	{name="pair", index=121, line=24, column=15, role=Read, code=Ordinary}
+uses	36	{name="moved", index=125, line=24, column=23, role=Read, code=Ordinary}
+uses	37	{name="pair", index=128, line=24, column=33, role=Read, code=Ordinary}
+uses	38	{name="low", index=133, line=24, column=42, role=Read, code=Ordinary}
+uses	39	{name="scaled", index=136, line=24, column=50, role=Read, code=Ordinary}
+uses	40	{name="low", index=141, line=24, column=61, role=Read, code=Ordinary}
+uses	41	{name="late", index=147, line=26, column=7, role=Bound, code=Ordinary}
+uses	42	{name="pair", index=149, line=26, column=14, role=Read, code=Ordinary}
+uses	43	{name="low", index=153, line=26, column=22, role=Read, code=Ordinary}
+uses	44	{name="after", index=157, line=27, column=7, role=Bound, code=Ordinary}
+uses	45	{name="print_line", index=161, line=28, column=1, role=Read, code=Ordinary}
+uses	46	{name="late", index=164, line=28, column=15, role=Read, code=Ordinary}
+uses	47	{name="pair", index=166, line=28, column=23, role=Read, code=Ordinary}
+uses	48	{name="after", index=168, line=28, column=28, role=Read, code=Ordinary}
+uses	49	{name="low", index=170, line=28, column=35, role=Read, code=Ordinary}
+uses	50	{name="after", index=173, line=28, column=43, role=Read, code=Ordinary}
+uses	51	{name="low", index=175, line=28, column=51, role=Read, code=Ordinary}
+uses	52	{name="low", index=177, line=28, column=58, role=Read, code=Ordinary}
+uses	53	{name="after", index=179, line=28, column=64, role=Read, code=Ordinary}
+uses	54	{name="inside", index=184, line=30, column=10, role=Bound, code=Ordinary}
+uses	55	{name="lo", index=189, line=31, column=9, role=Bound, code=Ordinary}
+uses	56	{name="pair", index=194, line=32, column=10, role=Read, code=Ordinary}
+uses	57	{name="lo", index=198, line=32, column=18, role=Read, code=Ordinary}
+uses	58	{name="pair", index=201, line=32, column=24, role=Read, code=Ordinary}
+uses	59	{name="lo", index=206, line=32, column=33, role=Read, code=Ordinary}
+uses	60	{name="print_line", index=210, line=34, column=1, role=Read, code=Ordinary}
+uses	61	{name="inside", index=213, line=34, column=15, role=Read, code=Ordinary}
+uses	62	{name="i", index=222, line=36, column=10, role=Bound, code=Ordinary}
+uses	63	{name="i", index=226, line=36, column=17, role=Read, code=Ordinary}
+uses	64	{name="i", index=230, line=36, column=24, role=Updated, code=Ordinary}
+uses	65	{name="print_line", index=233, line=36, column=29, role=Read, code=Ordinary}
+uses	66	{name="pair", index=236, line=36, column=43, role=Read, code=Ordinary}
+uses	67	{name="i", index=238, line=36, column=48, role=Read, code=Ordinary}
+uses	68	{name="low", index=240, line=36, column=51, role=Read, code=Ordinary}
+uses	69	{name="pair", index=243, line=36, column=59, role=Read, code=Ordinary}
+uses	70	{name="low", index=245, line=36, column=64, role=Read, code=Ordinary}
+uses	71	{name="i", index=247, line=36, column=69, role=Read, code=Ordinary}
 constants	6
 constants	0	1
 constants	1	6
@@ -99,13 +93,7 @@ bodies	1	{first=44, past=49}
 bodies	2	{first=188, past=209}
 loop_bodies	1
 loop_bodies	0	{line=36, first=233, past=252}
-sites	6
-sites	0	{index=52, kind=Called("log")}
-sites	1	{index=87, kind=Called("log")}
-sites	2	{index=120, kind=Called("log")}
-sites	3	{index=163, kind=Called("log")}
-sites	4	{index=212, kind=Called("log")}
-sites	5	{index=235, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -26,23 +26,24 @@ a	8	at	4	28
 a	3	4	4	1
 n	1	statements	Expression
 n	12	1	Call
-n	13	1	Member
-n	14	1	Name
-a	15	1	console
-a	15	2	Global	0
-a	15	3	7	1
-a	14	2	log
-a	14	3	7	8
+n	13	1	Name
+a	14	1	print_line
+a	14	2	Global	19
+a	14	3	7	1
 n	13	2	Single
-n	16	1	Member
+n	15	1	Template
+a	16	1	
+a	16	1	
+n	16	2	Member
 n	17	1	ArrayLit
 n	18	1	Single
 n	19	1	Number
 a	20	1	3ff0000000000000
 a	20	2	Integer
-a	18	2	7	13
+a	18	2	7	15
 a	17	2	length
-a	17	3	7	16
-a	13	3	7	12
+a	17	3	7	18
+a	16	3	7	13
+a	13	3	7	11
 n	1	scoping	Scoped
 a	1	capture	Captures

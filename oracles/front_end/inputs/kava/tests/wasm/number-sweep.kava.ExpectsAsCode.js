@@ -30,6 +30,6 @@ while (count < 4000) {
   seed = (seed * 16807) % m;
   const sign         = seed % 2 === 0 ? 1 : -1;
   seed = (seed * 16807) % m;
-  console.log(sign * x, x * 1e-7 + toNumber(seed % 1000));
+  print_line(`${sign * x} ${x * 1e-7 + toNumber(seed % 1000)}`);
   count += 2;
 }

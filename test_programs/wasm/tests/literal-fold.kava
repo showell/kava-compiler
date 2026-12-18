@@ -1,4 +1,4 @@
 // Operations of literals alone take their context's kind (typing keys no site for them).
 const z: number = 1;
 const y: number = 2 * 3 - 0.5;
-console.log(z, 2 * 3, -1, y, 7 % 4, 1 < 2, -(2 + 1));
+print_line(`${z} ${2 * 3} ${-1} ${y} ${7 % 4} ${1 < 2} ${-(2 + 1)}`);

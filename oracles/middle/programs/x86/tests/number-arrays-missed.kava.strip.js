@@ -8,6 +8,6 @@ function main() {
   const o = { k: [4, 5] };
   const b = [6];
   b[1] = o.k;
-  console.log(a, a.length, o.k[0] + o.k[1], b, a[9]);
+  console.log(`${a} ${a.length} ${o.k[0] + o.k[1]} ${b} ${a[9]}`);
 }
 main();

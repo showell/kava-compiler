@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	7	22	arity: `an array's concat` takes exactly 1 argument, and is given 2: concatenate one array a call, `xs.concat(ys)`
+refused	typing	7	24	arity: `an array's concat` takes exactly 1 argument, and is given 2: concatenate one array a call, `xs.concat(ys)`

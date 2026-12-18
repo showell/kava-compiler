@@ -28,7 +28,7 @@ expression	12	14	46	Call	string
 expression	13	14	50	Binary	boolean
 expression	14	16	26	Call	i32
 expression	15	16	30	Binary	i32
-expression	16	17	25	Call	string
+expression	16	17	29	Call	string
 expression	17	18	14	Binary	boolean
 expression	18	21	14	Call	i32
 expression	19	22	3	Unary	i32

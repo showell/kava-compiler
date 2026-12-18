@@ -3,7 +3,7 @@ file	"frame-values.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	146
+uses	138
 uses	0	{name="copies", index=1, line=12, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=12, column=17, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=12, column=20, role=Bound, code=Ordinary}
@@ -109,47 +109,39 @@ uses	101	{name="i", index=336, line=89, column=5, role=Assigned, code=Ordinary}
 uses	102	{name="i", index=338, line=89, column=9, role=Read, code=Ordinary}
 uses	103	{name="a", index=344, line=91, column=10, role=Read, code=Ordinary}
 uses	104	{name="b", index=348, line=91, column=21, role=Read, code=Ordinary}
-uses	105	{name="console", index=351, line=94, column=1, role=Read, code=Ordinary}
-uses	106	{name="log", index=353, line=94, column=9, role=Field, code=Ordinary}
-uses	107	{name="copies", index=355, line=94, column=13, role=Read, code=Ordinary}
-uses	108	{name="copies", index=362, line=94, column=27, role=Read, code=Ordinary}
-uses	109	{name="console", index=371, line=95, column=1, role=Read, code=Ordinary}
-uses	110	{name="log", index=373, line=95, column=9, role=Field, code=Ordinary}
-uses	111	{name="meets", index=375, line=95, column=13, role=Read, code=Ordinary}
-uses	112	{name="meets", index=382, line=95, column=30, role=Read, code=Ordinary}
-uses	113	{name="console", index=390, line=96, column=1, role=Read, code=Ordinary}
-uses	114	{name="log", index=392, line=96, column=9, role=Field, code=Ordinary}
-uses	115	{name="carried", index=394, line=96, column=13, role=Read, code=Ordinary}
-uses	116	{name="carried", index=399, line=96, column=25, role=Read, code=Ordinary}
-uses	117	{name="carried", index=404, line=96, column=37, role=Read, code=Ordinary}
-uses	118	{name="console", index=410, line=97, column=1, role=Read, code=Ordinary}
-uses	119	{name="log", index=412, line=97, column=9, role=Field, code=Ordinary}
-uses	120	{name="depth", index=414, line=97, column=13, role=Read, code=Ordinary}
-uses	121	{name="depth", index=419, line=97, column=23, role=Read, code=Ordinary}
-uses	122	{name="depth", index=424, line=97, column=33, role=Read, code=Ordinary}
-uses	123	{name="console", index=430, line=98, column=1, role=Read, code=Ordinary}
-uses	124	{name="log", index=432, line=98, column=9, role=Field, code=Ordinary}
-uses	125	{name="twice", index=434, line=98, column=13, role=Read, code=Ordinary}
-uses	126	{name="v", index=437, line=98, column=20, role=Bound, code=Ordinary}
-uses	127	{name="v", index=440, line=98, column=26, role=Read, code=Ordinary}
-uses	128	{name="v", index=442, line=98, column=30, role=Read, code=Ordinary}
-uses	129	{name="twice", index=447, line=98, column=37, role=Read, code=Ordinary}
-uses	130	{name="v", index=450, line=98, column=44, role=Bound, code=Ordinary}
-uses	131	{name="v", index=454, line=98, column=51, role=Read, code=Ordinary}
-uses	132	{name="console", index=460, line=99, column=1, role=Read, code=Ordinary}
-uses	133	{name="log", index=462, line=99, column=9, role=Field, code=Ordinary}
-uses	134	{name="sums", index=464, line=99, column=13, role=Read, code=Ordinary}
-uses	135	{name="sums", index=479, line=99, column=37, role=Read, code=Ordinary}
-uses	136	{name="sums", index=506, line=99, column=79, role=Read, code=Ordinary}
-uses	137	{name="console", index=517, line=100, column=1, role=Read, code=Ordinary}
-uses	138	{name="log", index=519, line=100, column=9, role=Field, code=Ordinary}
-uses	139	{name="sums", index=521, line=100, column=13, role=Read, code=Ordinary}
-uses	140	{name="sums", index=536, line=100, column=39, role=Read, code=Ordinary}
-uses	141	{name="console", index=548, line=101, column=1, role=Read, code=Ordinary}
-uses	142	{name="log", index=550, line=101, column=9, role=Field, code=Ordinary}
-uses	143	{name="backward", index=552, line=101, column=13, role=Read, code=Ordinary}
-uses	144	{name="backward", index=557, line=101, column=26, role=Read, code=Ordinary}
-uses	145	{name="backward", index=562, line=101, column=39, role=Read, code=Ordinary}
+uses	105	{name="print_line", index=351, line=94, column=1, role=Read, code=Ordinary}
+uses	106	{name="copies", index=354, line=94, column=15, role=Read, code=Ordinary}
+uses	107	{name="copies", index=361, line=94, column=31, role=Read, code=Ordinary}
+uses	108	{name="print_line", index=371, line=95, column=1, role=Read, code=Ordinary}
+uses	109	{name="meets", index=374, line=95, column=15, role=Read, code=Ordinary}
+uses	110	{name="meets", index=381, line=95, column=34, role=Read, code=Ordinary}
+uses	111	{name="print_line", index=390, line=96, column=1, role=Read, code=Ordinary}
+uses	112	{name="carried", index=393, line=96, column=15, role=Read, code=Ordinary}
+uses	113	{name="carried", index=398, line=96, column=29, role=Read, code=Ordinary}
+uses	114	{name="carried", index=403, line=96, column=43, role=Read, code=Ordinary}
+uses	115	{name="print_line", index=410, line=97, column=1, role=Read, code=Ordinary}
+uses	116	{name="depth", index=413, line=97, column=15, role=Read, code=Ordinary}
+uses	117	{name="depth", index=418, line=97, column=27, role=Read, code=Ordinary}
+uses	118	{name="depth", index=423, line=97, column=39, role=Read, code=Ordinary}
+uses	119	{name="print_line", index=430, line=98, column=1, role=Read, code=Ordinary}
+uses	120	{name="twice", index=433, line=98, column=15, role=Read, code=Ordinary}
+uses	121	{name="v", index=436, line=98, column=22, role=Bound, code=Ordinary}
+uses	122	{name="v", index=439, line=98, column=28, role=Read, code=Ordinary}
+uses	123	{name="v", index=441, line=98, column=32, role=Read, code=Ordinary}
+uses	124	{name="twice", index=446, line=98, column=41, role=Read, code=Ordinary}
+uses	125	{name="v", index=449, line=98, column=48, role=Bound, code=Ordinary}
+uses	126	{name="v", index=453, line=98, column=55, role=Read, code=Ordinary}
+uses	127	{name="print_line", index=460, line=99, column=1, role=Read, code=Ordinary}
+uses	128	{name="sums", index=463, line=99, column=15, role=Read, code=Ordinary}
+uses	129	{name="sums", index=478, line=99, column=41, role=Read, code=Ordinary}
+uses	130	{name="sums", index=505, line=99, column=85, role=Read, code=Ordinary}
+uses	131	{name="print_line", index=517, line=100, column=1, role=Read, code=Ordinary}
+uses	132	{name="sums", index=520, line=100, column=15, role=Read, code=Ordinary}
+uses	133	{name="sums", index=535, line=100, column=43, role=Read, code=Ordinary}
+uses	134	{name="print_line", index=548, line=101, column=1, role=Read, code=Ordinary}
+uses	135	{name="backward", index=551, line=101, column=15, role=Read, code=Ordinary}
+uses	136	{name="backward", index=556, line=101, column=30, role=Read, code=Ordinary}
+uses	137	{name="backward", index=561, line=101, column=45, role=Read, code=Ordinary}
 constants	11
 constants	0	9
 constants	1	14
@@ -176,26 +168,18 @@ bodies	3	{first=145, past=176}
 bodies	4	{first=185, past=207}
 bodies	5	{first=214, past=292}
 bodies	6	{first=299, past=350}
-bodies	7	{first=440, past=443}
-bodies	8	{first=453, past=455}
+bodies	7	{first=439, past=442}
+bodies	8	{first=452, past=454}
 loop_bodies	3
 loop_bodies	0	{line=37, first=119, past=133}
 loop_bodies	1	{line=66, first=242, past=285}
 loop_bodies	2	{line=85, first=320, past=343}
-sites	13
+sites	5
 sites	0	{index=122, kind=GrownBy("s")}
 sites	1	{index=260, kind=GrownBy("k")}
 sites	2	{index=269, kind=GrownBy("t")}
 sites	3	{index=280, kind=GrownBy("i")}
 sites	4	{index=338, kind=GrownBy("i")}
-sites	5	{index=353, kind=Called("log")}
-sites	6	{index=373, kind=Called("log")}
-sites	7	{index=392, kind=Called("log")}
-sites	8	{index=412, kind=Called("log")}
-sites	9	{index=432, kind=Called("log")}
-sites	10	{index=462, kind=Called("log")}
-sites	11	{index=519, kind=Called("log")}
-sites	12	{index=550, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -215,8 +199,8 @@ bodies_typed	3	{first=145, past=176, typed=false}
 bodies_typed	4	{first=185, past=207, typed=false}
 bodies_typed	5	{first=214, past=292, typed=false}
 bodies_typed	6	{first=299, past=350, typed=false}
-bodies_typed	7	{first=440, past=443, typed=false}
-bodies_typed	8	{first=453, past=455, typed=false}
+bodies_typed	7	{first=439, past=442, typed=false}
+bodies_typed	8	{first=452, past=454, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

@@ -6,7 +6,7 @@ bindings	1
 binding	0	4	15	Items(string)
 expressions	3
 expression	0	6	15	Member	i64
-expression	1	12	17	Call	i64
-expression	2	12	18	ArrayLit	Items(string)
+expression	1	12	19	Call	i64
+expression	2	12	20	ArrayLit	Items(string)
 signatures	1
 signature	0	4	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]

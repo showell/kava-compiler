@@ -56,15 +56,15 @@ function moved(from, to, amount) {
 function main() {
   const a = new Account("alice", 100);
   const b = new Account("bob", 5);
-  console.log(a.label(), b.label());
-  console.log(moved(a, b, 30), moved(b, a, 500), moved(a, a, 1));
-  console.log(a.label(), b.label());
-  console.log(a.deposits, a.withdrawals, a.declined, b.deposits, b.declined, a.open);
+  console.log(`${a.label()} ${b.label()}`);
+  console.log(`${moved(a, b, 30)} ${moved(b, a, 500)} ${moved(a, a, 1)}`);
+  console.log(`${a.label()} ${b.label()}`);
+  console.log(`${a.deposits} ${a.withdrawals} ${a.declined} ${b.deposits} ${b.declined} ${a.open}`);
   const c = new Counter(7);
   let total = 0;
   for (let i = 0; i < 5; i++) total = (total + c.next()) % 1000003;
-  console.log(c.count, total);
-  console.log(a === b, a === a);
+  console.log(`${c.count} ${total}`);
+  console.log(`${a === b} ${a === a}`);
 }
 
 main();

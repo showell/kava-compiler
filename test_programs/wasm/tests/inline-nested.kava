@@ -7,9 +7,9 @@ function inc(a: i64): i64 { return a + 1; }
 function main(): void {
   const a: i64 = 3;
   const b: i64 = 4;
-  console.log(g(a, g(a, b)));
-  console.log(g(g(b, a), a));
-  console.log(inc(inc(1)));
-  console.log(g(1, g(2, 3)));
+  print_line(`${g(a, g(a, b))}`);
+  print_line(`${g(g(b, a), a)}`);
+  print_line(`${inc(inc(1))}`);
+  print_line(`${g(1, g(2, 3))}`);
 }
 main();

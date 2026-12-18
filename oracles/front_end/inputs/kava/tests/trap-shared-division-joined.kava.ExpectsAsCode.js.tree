@@ -80,19 +80,20 @@ a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	32	1	Call
-n	33	1	Member
-n	34	1	Name
-a	35	1	console
-a	35	2	Global	0
-a	35	3	12	1
-a	34	2	log
-a	34	3	12	8
+n	33	1	Name
+a	34	1	print_line
+a	34	2	Global	19
+a	34	3	12	1
 n	33	2	Single
-n	36	1	Call
+n	35	1	Template
+a	36	1	
+a	36	1	 
+a	36	1	
+n	36	2	Call
 n	37	1	Name
 a	38	1	rest
 a	38	2	Local	0	0
-a	38	3	12	13
+a	38	3	12	15
 n	37	2	Single
 n	39	1	Number
 a	40	1	4031000000000000
@@ -104,54 +105,56 @@ a	42	2	Integer
 n	37	2	Single
 n	43	1	Boolean
 a	44	1	True
-a	37	3	12	17
-n	33	2	Single
-n	45	1	Call
-n	46	1	Name
-a	47	1	rest
-a	47	2	Local	0	0
-a	47	3	12	32
-n	46	2	Single
-n	48	1	Number
-a	49	1	4031000000000000
-a	49	2	Integer
-n	46	2	Single
-n	50	1	Number
-a	51	1	4014000000000000
-a	51	2	Integer
-n	46	2	Single
-n	52	1	Boolean
-a	53	1	False
+a	37	3	12	19
+n	36	2	Call
+n	45	1	Name
+a	46	1	rest
+a	46	2	Local	0	0
 a	46	3	12	36
-a	33	3	12	12
+n	45	2	Single
+n	47	1	Number
+a	48	1	4031000000000000
+a	48	2	Integer
+n	45	2	Single
+n	49	1	Number
+a	50	1	4014000000000000
+a	50	2	Integer
+n	45	2	Single
+n	51	1	Boolean
+a	52	1	False
+a	45	3	12	40
+a	36	3	12	13
+a	36	3	12	34
+a	33	3	12	11
 n	1	statements	Expression
-n	54	1	Call
-n	55	1	Member
-n	56	1	Name
-a	57	1	console
-a	57	2	Global	0
-a	57	3	13	1
-a	56	2	log
-a	56	3	13	8
-n	55	2	Single
-n	58	1	Call
-n	59	1	Name
-a	60	1	rest
-a	60	2	Local	0	0
-a	60	3	13	13
-n	59	2	Single
-n	61	1	Number
-a	62	1	401c000000000000
-a	62	2	Integer
-n	59	2	Single
-n	63	1	Number
-a	64	1	0000000000000000
-a	64	2	Integer
-n	59	2	Single
-n	65	1	Boolean
-a	66	1	False
-a	59	3	13	17
-a	55	3	13	12
+n	53	1	Call
+n	54	1	Name
+a	55	1	print_line
+a	55	2	Global	19
+a	55	3	13	1
+n	54	2	Single
+n	56	1	Template
+a	57	1	
+a	57	1	
+n	57	2	Call
+n	58	1	Name
+a	59	1	rest
+a	59	2	Local	0	0
+a	59	3	13	15
+n	58	2	Single
+n	60	1	Number
+a	61	1	401c000000000000
+a	61	2	Integer
+n	58	2	Single
+n	62	1	Number
+a	63	1	0000000000000000
+a	63	2	Integer
+n	58	2	Single
+n	64	1	Boolean
+a	65	1	False
+a	58	3	13	19
+a	57	3	13	13
+a	54	3	13	11
 n	1	scoping	Scoped
-a	67	1	rest
+a	66	1	rest
 a	1	capture	Captures

@@ -62,7 +62,7 @@ function wholes(n: i64): number {
 }
 
 const places: i64[] = [1024, 256, 64, 16, 4, 1];
-console.log(walked(places, 2730, 0), walked(places, 4095, 3), walked(places, 1365, 9), walked([], 5, -2));
-console.log(narrowed(0), narrowed(3), narrowed(46340));
-console.log(edges(0, 9007199254740991), edges(2, 9007199254740991), edges(1, -9007199254740990));
-console.log(halves(0), halves(3), wholes(0), wholes(4));
+print_line(`${walked(places, 2730, 0)} ${walked(places, 4095, 3)} ${walked(places, 1365, 9)} ${walked([], 5, -2)}`);
+print_line(`${narrowed(0)} ${narrowed(3)} ${narrowed(46340)}`);
+print_line(`${edges(0, 9007199254740991)} ${edges(2, 9007199254740991)} ${edges(1, -9007199254740990)}`);
+print_line(`${halves(0)} ${halves(3)} ${wholes(0)} ${wholes(4)}`);

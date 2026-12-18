@@ -23,7 +23,7 @@ checked_edits	7	{start=800, end=806, text=""}
 checked_edits	8	{start=880, end=886, text=""}
 checked_edits	9	{start=906, end=912, text=""}
 body_wraps	0
-uses	57
+uses	54
 uses	0	{name="Ledger", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="balance", index=19, line=9, column=10, role=FieldWritten, code=Ordinary}
 uses	2	{name="amount", index=26, line=12, column=8, role=Bound, code=Ordinary}
@@ -63,24 +63,21 @@ uses	35	{name="balance", index=162, line=34, column=32, role=Field, code=Ghostly
 uses	36	{name="Error", index=166, line=34, column=51, role=Read, code=Ghostly}
 uses	37	{name="ledger", index=172, line=35, column=10, role=Read, code=Ordinary}
 uses	38	{name="balance", index=174, line=35, column=17, role=Field, code=Ordinary}
-uses	39	{name="console", index=177, line=38, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=179, line=38, column=9, role=Field, code=Ordinary}
-uses	41	{name="fill", index=181, line=38, column=13, role=Read, code=Ordinary}
-uses	42	{name="ledger", index=188, line=39, column=7, role=Bound, code=Ordinary}
-uses	43	{name="Ledger", index=191, line=39, column=20, role=Read, code=Ordinary}
-uses	44	{name="ledger", index=195, line=40, column=1, role=Read, code=Ordinary}
-uses	45	{name="post", index=197, line=40, column=8, role=Field, code=Ordinary}
-uses	46	{name="ledger", index=204, line=42, column=3, role=Read, code=Ordinary}
-uses	47	{name="postTwice", index=206, line=42, column=10, role=Field, code=Ordinary}
-uses	48	{name="console", index=211, line=43, column=3, role=Read, code=Ordinary}
-uses	49	{name="log", index=213, line=43, column=11, role=Field, code=Ordinary}
-uses	50	{name="ledger", index=217, line=43, column=36, role=Read, code=Ordinary}
-uses	51	{name="balance", index=219, line=43, column=43, role=Field, code=Ordinary}
-uses	52	{name="e", index=225, line=44, column=10, role=Bound, code=Ordinary}
-uses	53	{name="console", index=228, line=45, column=3, role=Read, code=Ordinary}
-uses	54	{name="log", index=230, line=45, column=11, role=Field, code=Ordinary}
-uses	55	{name="e", index=234, line=45, column=35, role=Read, code=Ordinary}
-uses	56	{name="message", index=236, line=45, column=37, role=Field, code=Ordinary}
+uses	39	{name="print_line", index=177, line=38, column=1, role=Read, code=Ordinary}
+uses	40	{name="fill", index=180, line=38, column=15, role=Read, code=Ordinary}
+uses	41	{name="ledger", index=188, line=39, column=7, role=Bound, code=Ordinary}
+uses	42	{name="Ledger", index=191, line=39, column=20, role=Read, code=Ordinary}
+uses	43	{name="ledger", index=195, line=40, column=1, role=Read, code=Ordinary}
+uses	44	{name="post", index=197, line=40, column=8, role=Field, code=Ordinary}
+uses	45	{name="ledger", index=204, line=42, column=3, role=Read, code=Ordinary}
+uses	46	{name="postTwice", index=206, line=42, column=10, role=Field, code=Ordinary}
+uses	47	{name="print_line", index=211, line=43, column=3, role=Read, code=Ordinary}
+uses	48	{name="ledger", index=214, line=43, column=35, role=Read, code=Ordinary}
+uses	49	{name="balance", index=216, line=43, column=42, role=Field, code=Ordinary}
+uses	50	{name="e", index=223, line=44, column=10, role=Bound, code=Ordinary}
+uses	51	{name="print_line", index=226, line=45, column=3, role=Read, code=Ordinary}
+uses	52	{name="e", index=229, line=45, column=34, role=Read, code=Ordinary}
+uses	53	{name="message", index=231, line=45, column=36, role=Field, code=Ordinary}
 constants	2
 constants	0	114
 constants	1	188
@@ -98,13 +95,10 @@ bodies	2	{first=72, past=105}
 bodies	3	{first=113, past=176}
 loop_bodies	1
 loop_bodies	0	{line=30, first=141, past=155}
-sites	6
+sites	3
 sites	0	{index=144, kind=Called("post")}
-sites	1	{index=179, kind=Called("log")}
-sites	2	{index=197, kind=Called("post")}
-sites	3	{index=206, kind=Called("postTwice")}
-sites	4	{index=213, kind=Called("log")}
-sites	5	{index=230, kind=Called("log")}
+sites	1	{index=197, kind=Called("post")}
+sites	2	{index=206, kind=Called("postTwice")}
 cost_claims	0
 loop_claims	0
 sizes	0

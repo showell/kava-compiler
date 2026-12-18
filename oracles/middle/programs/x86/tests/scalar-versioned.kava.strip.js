@@ -18,7 +18,7 @@ function weighted(st, extra) {
   return t;
 }
 
-console.log(weighted({ a: [1, 2, 3, 4, 5] }, 5));
-console.log(weighted({ a: [1, 2.5, 3] }, 3));
-console.log(weighted({ a: [1, 2, 3] }, 5));
-console.log(weighted({ a: [7, -0, 2147483647, 9] }, 4));
+console.log(`${weighted({ a: [1, 2, 3, 4, 5] }, 5)}`);
+console.log(`${weighted({ a: [1, 2.5, 3] }, 3)}`);
+console.log(`${weighted({ a: [1, 2, 3] }, 5)}`);
+console.log(`${weighted({ a: [7, -0, 2147483647, 9] }, 4)}`);

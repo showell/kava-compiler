@@ -8,6 +8,6 @@ binding	0	5	9	Items(Record([("a", i64)]))
 expressions	3
 expression	0	5	28	ArrayLit	Items(Record([("a", i64)]))
 expression	1	7	12	Member	i64
-expression	2	9	14	Call	i64
+expression	2	9	16	Call	i64
 signatures	1
 signature	0	4	1	"g"	Proved(i64)	[]

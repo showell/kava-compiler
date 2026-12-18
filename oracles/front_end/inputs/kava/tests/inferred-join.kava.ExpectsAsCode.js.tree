@@ -145,40 +145,42 @@ a	3	at	4	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	54	1	Call
-n	55	1	Member
-n	56	1	Name
-a	57	1	console
-a	57	2	Global	0
-a	57	3	13	1
-a	56	2	log
-a	56	3	13	8
+n	55	1	Name
+a	56	1	print_line
+a	56	2	Global	19
+a	56	3	13	1
 n	55	2	Single
-n	58	1	Call
+n	57	1	Template
+a	58	1	
+a	58	1	 
+a	58	1	
+n	58	2	Call
 n	59	1	Name
 a	60	1	pick
 a	60	2	Local	0	0
-a	60	3	13	13
+a	60	3	13	15
 n	59	2	Single
 n	61	1	Text
 a	62	1	w
 n	59	2	Single
 n	63	1	Boolean
 a	64	1	False
-a	59	3	13	17
-n	55	2	Single
-n	65	1	Call
-n	66	1	Name
-a	67	1	pick
-a	67	2	Local	0	0
-a	67	3	13	31
-n	66	2	Single
-n	68	1	Text
-a	69	1	w
-n	66	2	Single
-n	70	1	Boolean
-a	71	1	True
+a	59	3	13	19
+n	58	2	Call
+n	65	1	Name
+a	66	1	pick
+a	66	2	Local	0	0
 a	66	3	13	35
-a	55	3	13	12
+n	65	2	Single
+n	67	1	Text
+a	68	1	w
+n	65	2	Single
+n	69	1	Boolean
+a	70	1	True
+a	65	3	13	39
+a	58	3	13	13
+a	58	3	13	33
+a	55	3	13	11
 n	1	scoping	Scoped
-a	72	1	pick
+a	71	1	pick
 a	1	capture	Captures

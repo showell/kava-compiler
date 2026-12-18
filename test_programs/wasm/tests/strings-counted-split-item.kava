@@ -10,6 +10,6 @@ function main(): void {
     a = p[0];
     total = total + a.length;
   }
-  console.log(total, a);
+  print_line(`${total} ${a}`);
 }
 main();

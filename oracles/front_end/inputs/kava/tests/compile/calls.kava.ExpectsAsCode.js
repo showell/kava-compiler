@@ -29,4 +29,4 @@ function driver(x     )      {
   return total;
 }
 
-console.log(driver(3));
+print_line(`${driver(3)}`);

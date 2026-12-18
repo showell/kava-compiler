@@ -65,8 +65,8 @@ let m = -5; if (!($kava_is_i64(m))) $kava_fail("kava: type m: i64 failed (intege
 m = $kava_i64(m * ( 0), "`*=`", "integer-checked.kava, line 65, column 3");
 let r = -6; if (!($kava_is_i64(r))) $kava_fail("kava: type r: i64 failed (integer-checked.kava, line 66)");
 r = $kava_rem_i64(r, ( 3), "`%=`", "integer-checked.kava, line 67, column 3");
-console.log(negated(0), negated32(0), x, m, r, $kava_to_i64(n, "integer-checked.kava, line 68, column 48"), $kava_to_i32(n, "integer-checked.kava, line 68, column 58"), $kava_to_i64(-0, "integer-checked.kava, line 68, column 68"));
-console.log(Math.min(0, rem(-6, 3)), Math.max(rem(-4, 2), 0), $kava_div_i64($kava_i64(walked - walked, "`-`", "integer-checked.kava, line 69, column 79"), -3, "`divTrunc`", "integer-checked.kava, line 69, column 63"));
+console.log(negated(0), negated32(0), x, m, r, $kava_to_i64(n, "integer-checked.kava, line 68, column 60"), $kava_to_i32(n, "integer-checked.kava, line 68, column 72"), $kava_to_i64(-0, "integer-checked.kava, line 68, column 84"));
+console.log(Math.min(0, rem(-6, 3)), Math.max(rem(-4, 2), 0), $kava_div_i64($kava_i64(walked - walked, "`-`", "integer-checked.kava, line 69, column 85"), -3, "`divTrunc`", "integer-checked.kava, line 69, column 69"));
 function $kava_fail(message) {
   throw new Error(message);
 }

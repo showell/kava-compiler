@@ -5,7 +5,7 @@
 const o: { a: i32, b: number, c: boolean, d: string, e: i64, f: i32[], g: { h: i32 }, h: string, i: i32 } = {
   a: 1, b: -0.5, c: true, d: "d", e: 9007199254740991, f: [1, 2], g: { h: 3 }, h: "h", i: -2147483648,
 };
-console.log(o.a, o.b, o.c, o.d, o.e, o.f.length, o.g.h, o.h, o.i);
+print_line(`${o.a} ${o.b} ${o.c} ${o.d} ${o.e} ${o.f.length} ${o.g.h} ${o.h} ${o.i}`);
 o.a += 41;
 o.b = o.b * 4;
 o.c = !o.c;
@@ -14,12 +14,12 @@ o.e -= 1;
 o.f.push(3);
 o.g.h++;
 o.i++;
-console.log(o.a, o.b, o.c, o.d, o.e, o.f[2], o.g.h, o.i);
-console.log(o.a++, o.a, ++o.a, o.a--, --o.a, o.a);
+print_line(`${o.a} ${o.b} ${o.c} ${o.d} ${o.e} ${o.f[2]} ${o.g.h} ${o.i}`);
+print_line(`${o.a++} ${o.a} ${++o.a} ${o.a--} ${--o.a} ${o.a}`);
 const small: { u: i32, v: i32, w: i32, x: i32, y: i32 } = { y: 5, x: 4, w: 3, v: 2, u: 1 };
-console.log(small.u, small.v, small.w, small.x, small.y);
+print_line(`${small.u} ${small.v} ${small.w} ${small.x} ${small.y}`);
 const many: { n: i32, s: string }[] = [];
 for (let k: i32 = 0; k < 40; k++) many.push({ n: k * k, s: "s" + k });
 let sum: i32 = 0;
 for (const m of many) sum = sum + m.n;
-console.log(many.length, sum, many[39].n, many[0].s, many[many.length - 1].s);
+print_line(`${many.length} ${sum} ${many[39].n} ${many[0].s} ${many[many.length - 1].s}`);

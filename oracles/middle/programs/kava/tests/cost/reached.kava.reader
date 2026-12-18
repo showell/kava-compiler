@@ -86,7 +86,7 @@ checked_edits	51	{start=1377, end=1383, text="{ const result ="}
 checked_edits	52	{start=1386, end=1386, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (reached.kava, line 45)\"); return result; }"}
 checked_edits	53	{start=1390, end=1396, text="function $kava_size_h"}
 body_wraps	0
-uses	97
+uses	96
 uses	0	{name="f", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=7, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=7, column=40, role=Read, code=Clausal}
@@ -179,11 +179,10 @@ uses	88	{name="n", index=392, line=58, column=32, role=Read, code=Ordinary}
 uses	89	{name="_", index=396, line=58, column=38, role=Bound, code=Ordinary}
 uses	90	{name="i", index=398, line=58, column=41, role=Bound, code=Ordinary}
 uses	91	{name="i", index=401, line=58, column=47, role=Read, code=Ordinary}
-uses	92	{name="console", index=406, line=61, column=1, role=Read, code=Ordinary}
-uses	93	{name="log", index=408, line=61, column=9, role=Field, code=Ordinary}
-uses	94	{name="f", index=410, line=61, column=13, role=Read, code=Ordinary}
-uses	95	{name="g", index=419, line=61, column=24, role=Read, code=Ordinary}
-uses	96	{name="h", index=432, line=61, column=40, role=Read, code=Ordinary}
+uses	92	{name="print_line", index=406, line=61, column=1, role=Read, code=Ordinary}
+uses	93	{name="f", index=409, line=61, column=15, role=Read, code=Ordinary}
+uses	94	{name="g", index=418, line=61, column=28, role=Read, code=Ordinary}
+uses	95	{name="h", index=431, line=61, column=46, role=Read, code=Ordinary}
 constants	3
 constants	0	167
 constants	1	288
@@ -213,7 +212,7 @@ loop_bodies	3
 loop_bodies	0	{line=9, first=44, past=50}
 loop_bodies	1	{line=33, first=196, past=207}
 loop_bodies	2	{line=50, first=340, past=373}
-sites	8
+sites	7
 sites	0	{index=44, kind=Grown("s")}
 sites	1	{index=104, kind=Called("from")}
 sites	2	{index=196, kind=Grown("s")}
@@ -221,7 +220,6 @@ sites	3	{index=221, kind=Called("from")}
 sites	4	{index=295, kind=Spread}
 sites	5	{index=352, kind=Grown("s")}
 sites	6	{index=387, kind=Called("from")}
-sites	7	{index=408, kind=Called("log")}
 cost_claims	3
 cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=7, column=28}, body=Framed({open=456, close=668}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=158, line=30, column=37}, body=Framed({open=849, close=962}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=30, index=144}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=30, index=150}], result_said=true, bound_to=""}

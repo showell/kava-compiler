@@ -6,9 +6,9 @@ try {
     if (x === 2 || y === 2) throw new Error("met 2");
     return x - y;
   });
-  console.log("sorted", a);
+  console.log(`sorted ${a}`);
 } catch (e) {
-  console.log("caught", e.message, a);
+  console.log(`caught ${e.message} ${a}`);
 }
 const b = [4, 3];
 try {
@@ -16,6 +16,6 @@ try {
     throw new RangeError("no order");
   });
 } catch (e) {
-  console.log(e.name, e.message, b);
+  console.log(`${e.name} ${e.message} ${b}`);
 }
 console.log("after");

@@ -66,11 +66,11 @@ function wide() {
 function main() {
   let total = 0;
   for (let i = 0; i < 300; i = i + 1) total = total + big(i);
-  console.log(total, climb(9), climb(30));
+  print_line(`${total} ${climb(9)} ${climb(30)}`);
   let n = 0;
   while (n < 5) n = small(n);
   for (let k = 0; k < 3; k = k + 1) n = outer(small, n);
-  console.log(n, wide());
+  print_line(`${n} ${wide()}`);
 }
 
 main();

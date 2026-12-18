@@ -3,7 +3,7 @@ file	"alloc-classes.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	77
+uses	76
 uses	0	{name="total", index=1, line=7, column=5, role=Bound, code=Ordinary}
 uses	1	{name="keep", index=6, line=8, column=7, role=Bound, code=Ordinary}
 uses	2	{name="round", index=14, line=9, column=10, role=Bound, code=Ordinary}
@@ -72,15 +72,14 @@ uses	64	{name="four", index=222, line=29, column=32, role=Read, code=Ordinary}
 uses	65	{name="length", index=224, line=29, column=37, role=Field, code=Ordinary}
 uses	66	{name="five", index=226, line=29, column=46, role=Read, code=Ordinary}
 uses	67	{name="length", index=228, line=29, column=51, role=Field, code=Ordinary}
-uses	68	{name="console", index=232, line=32, column=1, role=Read, code=Ordinary}
-uses	69	{name="log", index=234, line=32, column=9, role=Field, code=Ordinary}
-uses	70	{name="total", index=236, line=32, column=13, role=Read, code=Ordinary}
-uses	71	{name="keep", index=238, line=32, column=20, role=Read, code=Ordinary}
-uses	72	{name="length", index=240, line=32, column=25, role=Field, code=Ordinary}
-uses	73	{name="keep", index=242, line=32, column=33, role=Read, code=Ordinary}
-uses	74	{name="length", index=247, line=32, column=41, role=Field, code=Ordinary}
-uses	75	{name="keep", index=249, line=32, column=49, role=Read, code=Ordinary}
-uses	76	{name="length", index=254, line=32, column=58, role=Field, code=Ordinary}
+uses	68	{name="print_line", index=232, line=32, column=1, role=Read, code=Ordinary}
+uses	69	{name="total", index=235, line=32, column=15, role=Read, code=Ordinary}
+uses	70	{name="keep", index=237, line=32, column=24, role=Read, code=Ordinary}
+uses	71	{name="length", index=239, line=32, column=29, role=Field, code=Ordinary}
+uses	72	{name="keep", index=241, line=32, column=39, role=Read, code=Ordinary}
+uses	73	{name="length", index=246, line=32, column=47, role=Field, code=Ordinary}
+uses	74	{name="keep", index=248, line=32, column=57, role=Read, code=Ordinary}
+uses	75	{name="length", index=253, line=32, column=66, role=Field, code=Ordinary}
 constants	9
 constants	0	6
 constants	1	42
@@ -105,7 +104,7 @@ loop_bodies	0	{line=13, first=68, past=75}
 loop_bodies	1	{line=10, first=40, past=129}
 loop_bodies	2	{line=22, first=143, past=231}
 loop_bodies	3	{line=9, first=25, past=232}
-sites	8
+sites	7
 sites	0	{index=70, kind=Called("push")}
 sites	1	{index=75, kind=Grown("total")}
 sites	2	{index=93, kind=Called("repeat")}
@@ -113,7 +112,6 @@ sites	3	{index=100, kind=Grown("total")}
 sites	4	{index=115, kind=Called("push")}
 sites	5	{index=122, kind=Called("push")}
 sites	6	{index=209, kind=Grown("total")}
-sites	7	{index=234, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

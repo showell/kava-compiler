@@ -36,6 +36,6 @@ function named() {
   console.log(NAME + " has " + NAME.length + " letters");
 }
 
-console.log(scaled(1), shadowed(10), sum_places(), outer(2), outer(7));
-console.log(grown(), sum_places(), PLACES[6], LIMIT, TWICE);
+console.log(`${scaled(1)} ${shadowed(10)} ${sum_places()} ${outer(2)} ${outer(7)}`);
+console.log(`${grown()} ${sum_places()} ${PLACES[6]} ${LIMIT} ${TWICE}`);
 named();

@@ -8,6 +8,6 @@ function below(xs: boolean[], n: i64, w: i64, a: i64, b: i64): i64 {
   return -1;
 }
 const xs: boolean[] = [true, false, true];
-console.log(below(xs, 1, 2, 0, 0));
-console.log(below(xs, 1000000000, 1000000000, 7, 3));
-console.log(below(xs, 0, 0, 0, 0));
+print_line(`${below(xs, 1, 2, 0, 0)}`);
+print_line(`${below(xs, 1000000000, 1000000000, 7, 3)}`);
+print_line(`${below(xs, 0, 0, 0, 0)}`);

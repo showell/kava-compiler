@@ -475,105 +475,112 @@ a	178	capture	CapturesNothing
 a	178	at	35	12
 n	1	statements	Expression
 n	193	1	Call
-n	194	1	Member
-n	195	1	Name
-a	196	1	console
-a	196	2	Global	0
-a	196	3	36	1
-a	195	2	log
-a	195	3	36	8
+n	194	1	Name
+a	195	1	print_line
+a	195	2	Global	19
+a	195	3	36	1
 n	194	2	Single
-n	197	1	Call
+n	196	1	Template
+a	197	1	
+a	197	1	 
+a	197	1	 
+a	197	1	 
+a	197	1	 
+a	197	1	 
+a	197	1	 
+a	197	1	
+n	197	2	Call
 n	198	1	Name
 a	199	1	total
 a	199	2	Local	0	0
-a	199	3	36	13
+a	199	3	36	15
 n	198	2	Single
 n	200	1	Name
 a	201	1	accounts
 a	201	2	Local	0	3
-a	201	3	36	19
-a	198	3	36	18
-n	194	2	Single
-n	202	1	Call
-n	203	1	Member
-n	204	1	Name
-a	205	1	counts
-a	205	2	Local	0	4
-a	205	3	36	30
-a	204	2	get
-a	204	3	36	36
-n	203	2	Single
-n	206	1	Text
-a	207	1	a
+a	201	3	36	21
+a	198	3	36	20
+n	197	2	Call
+n	202	1	Member
+n	203	1	Name
+a	204	1	counts
+a	204	2	Local	0	4
+a	204	3	36	34
+a	203	2	get
 a	203	3	36	40
-n	194	2	Single
-n	208	1	Member
-n	209	1	Name
-a	210	1	counts
-a	210	2	Local	0	4
-a	210	3	36	47
-a	209	2	size
-a	209	3	36	53
-n	194	2	Single
-n	211	1	Name
-a	212	1	most
-a	212	2	Local	0	5
-a	212	3	36	60
-n	194	2	Single
-n	213	1	Call
-n	214	1	Name
-a	215	1	distinct
-a	215	2	Local	0	2
-a	215	3	36	66
-n	214	2	Single
-n	216	1	ArrayLit
-n	217	1	Single
+n	202	2	Single
+n	205	1	Text
+a	206	1	a
+a	202	3	36	44
+n	197	2	Member
+n	207	1	Name
+a	208	1	counts
+a	208	2	Local	0	4
+a	208	3	36	53
+a	207	2	size
+a	207	3	36	59
+n	197	2	Name
+a	209	1	most
+a	209	2	Local	0	5
+a	209	3	36	68
+n	197	2	Call
+n	210	1	Name
+a	211	1	distinct
+a	211	2	Local	0	2
+a	211	3	36	76
+n	210	2	Single
+n	212	1	ArrayLit
+n	213	1	Single
+n	214	1	Number
+a	215	1	4010000000000000
+a	215	2	Integer
+n	213	1	Single
+n	216	1	Number
+a	217	1	4010000000000000
+a	217	2	Integer
+n	213	1	Single
 n	218	1	Number
-a	219	1	4010000000000000
+a	219	1	401c000000000000
 a	219	2	Integer
-n	217	1	Single
-n	220	1	Number
-a	221	1	4010000000000000
-a	221	2	Integer
-n	217	1	Single
-n	222	1	Number
-a	223	1	401c000000000000
-a	223	2	Integer
-a	217	2	36	75
-a	214	3	36	74
-n	194	2	Single
-n	224	1	Call
+a	213	2	36	85
+a	210	3	36	84
+n	197	2	Call
+n	220	1	Member
+n	221	1	Name
+a	222	1	accounts
+a	222	2	Local	0	3
+a	222	3	36	99
+a	221	2	delete
+a	221	3	36	107
+n	220	2	Single
+n	223	1	Text
+a	224	1	alan
+a	220	3	36	114
+n	197	2	Call
 n	225	1	Member
 n	226	1	Name
 a	227	1	accounts
 a	227	2	Local	0	3
-a	227	3	36	87
-a	226	2	delete
-a	226	3	36	95
+a	227	3	36	126
+a	226	2	has
+a	226	3	36	134
 n	225	2	Single
 n	228	1	Text
 a	229	1	alan
-a	225	3	36	102
-n	194	2	Single
-n	230	1	Call
-n	231	1	Member
-n	232	1	Name
-a	233	1	accounts
-a	233	2	Local	0	3
-a	233	3	36	112
-a	232	2	has
-a	232	3	36	120
-n	231	2	Single
-n	234	1	Text
-a	235	1	alan
-a	231	3	36	124
-a	194	3	36	12
+a	225	3	36	138
+a	197	3	36	13
+a	197	3	36	32
+a	197	3	36	51
+a	197	3	36	66
+a	197	3	36	74
+a	197	3	36	97
+a	197	3	36	124
+a	194	3	36	11
 n	1	scoping	Scoped
-a	236	1	total
-a	236	1	counted
-a	236	1	distinct
-a	236	1	accounts
-a	236	1	counts
-a	236	1	most
+a	230	1	total
+a	230	1	counted
+a	230	1	distinct
+a	230	1	accounts
+a	230	1	counts
+a	230	1	most
 a	1	capture	Captures

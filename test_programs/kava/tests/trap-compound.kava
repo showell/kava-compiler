@@ -7,5 +7,5 @@ function grow(total: i32, by: i32): i32 {
 }
 
 const least: i32 = -2147483648;
-console.log(grow(least, 0));
-console.log(grow(least, -1));
+print_line(`${grow(least, 0)}`);
+print_line(`${grow(least, -1)}`);

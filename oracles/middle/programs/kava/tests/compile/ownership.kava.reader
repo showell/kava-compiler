@@ -24,7 +24,7 @@ checked_edits	10	{start=1055, end=1065, text="((v) => (part_K = $kava_poison(\"k
 checked_edits	11	{start=1128, end=1134, text="{ const result ="}
 checked_edits	12	{start=1141, end=1141, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (ownership.kava, line 20)\"); return result; }"}
 body_wraps	0
-uses	25
+uses	24
 uses	0	{name="written", index=1, line=16, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=16, column=22, role=Bound, code=Ordinary}
 uses	2	{name="text", index=12, line=17, column=10, role=Read, code=Ordinary}
@@ -46,10 +46,9 @@ uses	17	{name="total", index=70, line=29, column=13, role=Read, code=Ordinary}
 uses	18	{name="part_K", index=72, line=29, column=21, role=Read, code=Ordinary}
 uses	19	{name="length", index=74, line=29, column=28, role=Field, code=Ordinary}
 uses	20	{name="total", index=78, line=32, column=10, role=Read, code=Ordinary}
-uses	21	{name="console", index=81, line=35, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=83, line=35, column=9, role=Field, code=Ordinary}
-uses	23	{name="report", index=85, line=35, column=13, role=Read, code=Ordinary}
-uses	24	{name="report", index=90, line=35, column=27, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=81, line=35, column=1, role=Read, code=Ordinary}
+uses	22	{name="report", index=84, line=35, column=15, role=Read, code=Ordinary}
+uses	23	{name="report", index=89, line=35, column=31, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -58,12 +57,11 @@ bodies	2
 bodies	0	{first=11, past=16}
 bodies	1	{first=27, past=80}
 loop_bodies	0
-sites	5
+sites	4
 sites	0	{index=42, kind=GrownBy("part_K")}
 sites	1	{index=46, kind=Grown("part_K")}
 sites	2	{index=57, kind=GrownBy("total")}
 sites	3	{index=70, kind=GrownBy("total")}
-sites	4	{index=83, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

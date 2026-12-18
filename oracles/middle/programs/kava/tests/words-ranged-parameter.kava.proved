@@ -14,8 +14,8 @@ expression	0	8	36	Binary	i64
 expression	1	12	24	ArrayLit	Items(i64)
 expression	2	13	24	ArrayLit	Items(i64)
 expression	3	13	34	Unary	i64
-expression	4	14	20	Call	i64
-expression	5	14	34	Call	i64
+expression	4	14	22	Call	i64
+expression	5	14	38	Call	i64
 signatures	2
 signature	0	6	1	"total"	Proved(i64)	[("items", Proved(Items(i64)))]
 signature	1	11	1	"main"	Unknown	[]

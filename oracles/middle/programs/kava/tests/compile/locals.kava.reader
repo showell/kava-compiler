@@ -12,7 +12,7 @@ checked_edits	3	{start=902, end=902, text=" if (!($kava_is_i32(v_0))) $kava_fail
 checked_edits	4	{start=986, end=992, text="{ const result ="}
 checked_edits	5	{start=997, end=997, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (locals.kava, line 17)\"); return result; }"}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="tally", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="seed", index=3, line=17, column=16, role=Bound, code=Ordinary}
 uses	2	{name="v_0", index=11, line=18, column=9, role=Bound, code=Ordinary}
@@ -22,9 +22,8 @@ uses	5	{name="seed", index=20, line=20, column=13, role=Read, code=Ordinary}
 uses	6	{name="v_K", index=22, line=23, column=3, role=Assigned, code=Ordinary}
 uses	7	{name="v_J", index=24, line=23, column=9, role=Read, code=Ordinary}
 uses	8	{name="v_N", index=29, line=25, column=10, role=Read, code=Ordinary}
-uses	9	{name="console", index=32, line=28, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=34, line=28, column=9, role=Field, code=Ordinary}
-uses	11	{name="tally", index=36, line=28, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=32, line=28, column=1, role=Read, code=Ordinary}
+uses	10	{name="tally", index=35, line=28, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	11
 ghost_names	0
@@ -33,8 +32,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=31}
 loop_bodies	0
-sites	1
-sites	0	{index=34, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

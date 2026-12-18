@@ -361,341 +361,377 @@ a	133	at	24	1
 a	132	2	Local	0	7
 n	1	statements	Expression
 n	148	1	Call
-n	149	1	Member
-n	150	1	Name
-a	151	1	console
-a	151	2	Global	0
-a	151	3	27	1
-a	150	2	log
-a	150	3	27	8
+n	149	1	Name
+a	150	1	print_line
+a	150	2	Global	19
+a	150	3	27	1
 n	149	2	Single
-n	152	1	Call
+n	151	1	Template
+a	152	1	
+a	152	1	 
+a	152	1	
+n	152	2	Call
 n	153	1	Name
 a	154	1	f
 a	154	2	Local	0	7
-a	154	3	27	13
+a	154	3	27	15
 n	153	2	Single
 n	155	1	Call
 n	156	1	Name
 a	157	1	A
 a	157	2	Local	0	2
-a	157	3	27	19
-a	156	3	27	15
-a	153	3	27	14
-n	149	2	Single
-n	158	1	Call
-n	159	1	Name
-a	160	1	f
-a	160	2	Local	0	7
-a	160	3	27	25
-n	159	2	Single
-n	161	1	Call
-n	162	1	Name
-a	163	1	B
-a	163	2	Local	0	6
-a	163	3	27	31
-a	162	3	27	27
-a	159	3	27	26
-a	149	3	27	12
+a	157	3	27	21
+a	156	3	27	17
+a	153	3	27	16
+n	152	2	Call
+n	158	1	Name
+a	159	1	f
+a	159	2	Local	0	7
+a	159	3	27	29
+n	158	2	Single
+n	160	1	Call
+n	161	1	Name
+a	162	1	B
+a	162	2	Local	0	6
+a	162	3	27	35
+a	161	3	27	31
+a	158	3	27	30
+a	152	3	27	13
+a	152	3	27	27
+a	149	3	27	11
 n	1	statements	Declare
-a	164	1	Let
-n	164	2	Declarator
-n	165	pattern	Leaf
-n	166	1	ToName
-a	167	1	#methods Plain
-a	167	2	Local	0	8
-a	167	3	29	1
-n	165	init	Initialized
-n	168	1	ObjectLit
-n	169	1	Field
-n	170	1	Property
-a	171	key	say
-n	171	value	Function
-n	172	1	FunctionDefinition
-a	173	name	say
-a	173	parameters	this
-n	173	binding	Plain
-a	173	names	this
-n	173	statements	Return
-n	175	1	Text
-a	176	1	plain
-a	173	capture	CapturesNothing
-a	173	form	Method
-a	173	at	30	3
-a	165	at	29	1
-n	164	2	Declarator
-n	177	pattern	Leaf
-n	178	1	ToName
-a	179	1	#construct Plain
-a	179	2	Local	0	9
-a	179	3	29	1
-n	177	init	Initialized
-n	180	1	Function
-n	181	1	FunctionDefinition
-a	182	name	
-a	182	parameters	this
-n	182	binding	Plain
-a	182	names	this
-a	182	capture	CapturesNothing
-a	182	form	Ordinary
-a	182	at	29	1
-a	177	at	29	1
-n	164	2	Declarator
-n	184	pattern	Leaf
-n	185	1	ToName
-a	186	1	Plain
-a	186	2	Local	0	10
-a	186	3	29	1
-n	184	init	Initialized
-n	187	1	Function
-n	188	1	FunctionDefinition
-a	189	name	Plain
-n	189	binding	Plain
-a	189	names	this
-n	189	statements	Declare
-a	191	1	Const
-n	191	2	Declarator
-n	192	pattern	Leaf
-n	193	1	ToName
-a	194	1	this
-a	194	2	Local	0	0
-a	194	3	29	1
-n	192	init	Initialized
-n	195	1	Instance
-a	196	1	Plain
-n	196	2	Name
-a	197	1	#methods Plain
-a	197	2	Local	1	8
-a	197	3	29	1
-a	192	at	29	1
-n	189	statements	Expression
-n	198	1	Call
-n	199	1	Name
-a	200	1	#construct Plain
-a	200	2	Local	1	9
-a	200	3	29	1
-n	199	2	Single
-n	201	1	Name
-a	202	1	this
-a	202	2	Local	0	0
-a	202	3	29	1
+a	163	1	Let
+n	163	2	Declarator
+n	164	pattern	Leaf
+n	165	1	ToName
+a	166	1	#methods Plain
+a	166	2	Local	0	8
+a	166	3	29	1
+n	164	init	Initialized
+n	167	1	ObjectLit
+n	168	1	Field
+n	169	1	Property
+a	170	key	say
+n	170	value	Function
+n	171	1	FunctionDefinition
+a	172	name	say
+a	172	parameters	this
+n	172	binding	Plain
+a	172	names	this
+n	172	statements	Return
+n	174	1	Text
+a	175	1	plain
+a	172	capture	CapturesNothing
+a	172	form	Method
+a	172	at	30	3
+a	164	at	29	1
+n	163	2	Declarator
+n	176	pattern	Leaf
+n	177	1	ToName
+a	178	1	#construct Plain
+a	178	2	Local	0	9
+a	178	3	29	1
+n	176	init	Initialized
+n	179	1	Function
+n	180	1	FunctionDefinition
+a	181	name	
+a	181	parameters	this
+n	181	binding	Plain
+a	181	names	this
+a	181	capture	CapturesNothing
+a	181	form	Ordinary
+a	181	at	29	1
+a	176	at	29	1
+n	163	2	Declarator
+n	183	pattern	Leaf
+n	184	1	ToName
+a	185	1	Plain
+a	185	2	Local	0	10
+a	185	3	29	1
+n	183	init	Initialized
+n	186	1	Function
+n	187	1	FunctionDefinition
+a	188	name	Plain
+n	188	binding	Plain
+a	188	names	this
+n	188	statements	Declare
+a	190	1	Const
+n	190	2	Declarator
+n	191	pattern	Leaf
+n	192	1	ToName
+a	193	1	this
+a	193	2	Local	0	0
+a	193	3	29	1
+n	191	init	Initialized
+n	194	1	Instance
+a	195	1	Plain
+n	195	2	Name
+a	196	1	#methods Plain
+a	196	2	Local	1	8
+a	196	3	29	1
+a	191	at	29	1
+n	188	statements	Expression
+n	197	1	Call
+n	198	1	Name
+a	199	1	#construct Plain
+a	199	2	Local	1	9
 a	199	3	29	1
-n	189	statements	Return
-n	203	1	Name
-a	204	1	this
-a	204	2	Local	0	0
-a	204	3	29	1
-a	189	capture	CapturesNothing
-a	189	form	MakesInstances
-a	189	at	29	1
-a	184	at	29	1
+n	198	2	Single
+n	200	1	Name
+a	201	1	this
+a	201	2	Local	0	0
+a	201	3	29	1
+a	198	3	29	1
+n	188	statements	Return
+n	202	1	Name
+a	203	1	this
+a	203	2	Local	0	0
+a	203	3	29	1
+a	188	capture	CapturesNothing
+a	188	form	MakesInstances
+a	188	at	29	1
+a	183	at	29	1
 n	1	statements	Declare
-a	205	1	Let
-n	205	2	Declarator
-n	206	pattern	Leaf
-n	207	1	ToName
-a	208	1	#extends Loud
-a	208	2	Local	0	11
-a	208	3	34	1
-n	206	init	Initialized
-n	209	1	Name
-a	210	1	Plain
-a	210	2	Local	0	10
-a	210	3	34	1
-a	206	at	34	1
-n	205	2	Declarator
-n	211	pattern	Leaf
-n	212	1	ToName
-a	213	1	#methods Loud
-a	213	2	Local	0	12
-a	213	3	34	1
-n	211	init	Initialized
-n	214	1	ObjectLit
-n	215	1	Spread
-n	216	1	Name
-a	217	1	#methods Plain
-a	217	2	Local	0	8
-a	217	3	34	1
-a	216	2	34	1
-n	215	1	Field
-n	218	1	Property
-a	219	key	say
-n	219	value	Function
-n	220	1	FunctionDefinition
-a	221	name	say
-a	221	parameters	this
-n	221	binding	Plain
-a	221	names	this
-n	221	statements	Return
-n	223	1	Number
-a	224	1	4004000000000000
-a	224	2	Decimal
-a	221	capture	CapturesNothing
-a	221	form	Method
-a	221	at	35	3
-a	211	at	34	1
-n	205	2	Declarator
-n	225	pattern	Leaf
-n	226	1	ToName
-a	227	1	#construct Loud
-a	227	2	Local	0	13
-a	227	3	34	1
-n	225	init	Initialized
-n	228	1	Function
-n	229	1	FunctionDefinition
-a	230	name	
-a	230	parameters	this
-a	230	parameters	#arguments
-n	230	binding	Patterned
-n	231	items	Parameter
-n	232	pattern	Leaf
-n	233	1	ToName
-a	234	1	this
-a	234	2	Local	0	0
-a	234	3	34	1
-n	232	default	NoDefault
-n	231	rest	RestOf
-n	236	1	Leaf
-n	237	1	ToName
-a	238	1	#arguments
-a	238	2	Local	0	1
-a	238	3	34	1
-a	230	names	this
-a	230	names	#arguments
-n	230	statements	Expression
-n	239	1	Call
-n	240	1	Name
-a	241	1	#construct Plain
-a	241	2	Local	1	9
-a	241	3	34	1
-n	240	2	Single
-n	242	1	Name
-a	243	1	this
-a	243	2	Local	0	0
-a	243	3	34	1
-n	240	2	Spread
-n	244	1	Name
-a	245	1	#arguments
-a	245	2	Local	0	1
-a	245	3	34	1
-a	244	2	34	1
+a	204	1	Let
+n	204	2	Declarator
+n	205	pattern	Leaf
+n	206	1	ToName
+a	207	1	#extends Loud
+a	207	2	Local	0	11
+a	207	3	34	1
+n	205	init	Initialized
+n	208	1	Name
+a	209	1	Plain
+a	209	2	Local	0	10
+a	209	3	34	1
+a	205	at	34	1
+n	204	2	Declarator
+n	210	pattern	Leaf
+n	211	1	ToName
+a	212	1	#methods Loud
+a	212	2	Local	0	12
+a	212	3	34	1
+n	210	init	Initialized
+n	213	1	ObjectLit
+n	214	1	Spread
+n	215	1	Name
+a	216	1	#methods Plain
+a	216	2	Local	0	8
+a	216	3	34	1
+a	215	2	34	1
+n	214	1	Field
+n	217	1	Property
+a	218	key	say
+n	218	value	Function
+n	219	1	FunctionDefinition
+a	220	name	say
+a	220	parameters	this
+n	220	binding	Plain
+a	220	names	this
+n	220	statements	Return
+n	222	1	Number
+a	223	1	4004000000000000
+a	223	2	Decimal
+a	220	capture	CapturesNothing
+a	220	form	Method
+a	220	at	35	3
+a	210	at	34	1
+n	204	2	Declarator
+n	224	pattern	Leaf
+n	225	1	ToName
+a	226	1	#construct Loud
+a	226	2	Local	0	13
+a	226	3	34	1
+n	224	init	Initialized
+n	227	1	Function
+n	228	1	FunctionDefinition
+a	229	name	
+a	229	parameters	this
+a	229	parameters	#arguments
+n	229	binding	Patterned
+n	230	items	Parameter
+n	231	pattern	Leaf
+n	232	1	ToName
+a	233	1	this
+a	233	2	Local	0	0
+a	233	3	34	1
+n	231	default	NoDefault
+n	230	rest	RestOf
+n	235	1	Leaf
+n	236	1	ToName
+a	237	1	#arguments
+a	237	2	Local	0	1
+a	237	3	34	1
+a	229	names	this
+a	229	names	#arguments
+n	229	statements	Expression
+n	238	1	Call
+n	239	1	Name
+a	240	1	#construct Plain
+a	240	2	Local	1	9
 a	240	3	34	1
-a	230	capture	CapturesNothing
-a	230	form	Ordinary
-a	230	at	34	1
-a	225	at	34	1
-n	205	2	Declarator
-n	246	pattern	Leaf
-n	247	1	ToName
-a	248	1	Loud
-a	248	2	Local	0	14
-a	248	3	34	1
-n	246	init	Initialized
-n	249	1	Function
-n	250	1	FunctionDefinition
-a	251	name	Loud
-a	251	parameters	#arguments
-n	251	binding	Patterned
-n	252	rest	RestOf
-n	253	1	Leaf
-n	254	1	ToName
-a	255	1	#arguments
-a	255	2	Local	0	0
-a	255	3	34	1
-a	251	names	#arguments
-a	251	names	this
-n	251	statements	Declare
-a	256	1	Const
-n	256	2	Declarator
-n	257	pattern	Leaf
-n	258	1	ToName
-a	259	1	this
-a	259	2	Local	0	1
-a	259	3	34	1
-n	257	init	Initialized
-n	260	1	Instance
-a	261	1	Loud
-a	261	1	Plain
-n	261	2	Name
-a	262	1	#methods Loud
-a	262	2	Local	1	12
-a	262	3	34	1
-a	257	at	34	1
-n	251	statements	Expression
-n	263	1	Call
-n	264	1	Name
-a	265	1	#construct Loud
-a	265	2	Local	1	13
-a	265	3	34	1
-n	264	2	Single
-n	266	1	Name
-a	267	1	this
-a	267	2	Local	0	1
-a	267	3	34	1
-n	264	2	Spread
-n	268	1	Name
-a	269	1	#arguments
-a	269	2	Local	0	0
-a	269	3	34	1
-a	268	2	34	1
+n	239	2	Single
+n	241	1	Name
+a	242	1	this
+a	242	2	Local	0	0
+a	242	3	34	1
+n	239	2	Spread
+n	243	1	Name
+a	244	1	#arguments
+a	244	2	Local	0	1
+a	244	3	34	1
+a	243	2	34	1
+a	239	3	34	1
+a	229	capture	CapturesNothing
+a	229	form	Ordinary
+a	229	at	34	1
+a	224	at	34	1
+n	204	2	Declarator
+n	245	pattern	Leaf
+n	246	1	ToName
+a	247	1	Loud
+a	247	2	Local	0	14
+a	247	3	34	1
+n	245	init	Initialized
+n	248	1	Function
+n	249	1	FunctionDefinition
+a	250	name	Loud
+a	250	parameters	#arguments
+n	250	binding	Patterned
+n	251	rest	RestOf
+n	252	1	Leaf
+n	253	1	ToName
+a	254	1	#arguments
+a	254	2	Local	0	0
+a	254	3	34	1
+a	250	names	#arguments
+a	250	names	this
+n	250	statements	Declare
+a	255	1	Const
+n	255	2	Declarator
+n	256	pattern	Leaf
+n	257	1	ToName
+a	258	1	this
+a	258	2	Local	0	1
+a	258	3	34	1
+n	256	init	Initialized
+n	259	1	Instance
+a	260	1	Loud
+a	260	1	Plain
+n	260	2	Name
+a	261	1	#methods Loud
+a	261	2	Local	1	12
+a	261	3	34	1
+a	256	at	34	1
+n	250	statements	Expression
+n	262	1	Call
+n	263	1	Name
+a	264	1	#construct Loud
+a	264	2	Local	1	13
 a	264	3	34	1
-n	251	statements	Return
-n	270	1	Name
-a	271	1	this
-a	271	2	Local	0	1
-a	271	3	34	1
-a	251	capture	CapturesNothing
-a	251	form	MakesInstances
-a	251	at	34	1
-a	246	at	34	1
+n	263	2	Single
+n	265	1	Name
+a	266	1	this
+a	266	2	Local	0	1
+a	266	3	34	1
+n	263	2	Spread
+n	267	1	Name
+a	268	1	#arguments
+a	268	2	Local	0	0
+a	268	3	34	1
+a	267	2	34	1
+a	263	3	34	1
+n	250	statements	Return
+n	269	1	Name
+a	270	1	this
+a	270	2	Local	0	1
+a	270	3	34	1
+a	250	capture	CapturesNothing
+a	250	form	MakesInstances
+a	250	at	34	1
+a	245	at	34	1
 n	1	statements	Expression
-n	272	1	Call
-n	273	1	Member
-n	274	1	Name
-a	275	1	console
-a	275	2	Global	0
-a	275	3	39	1
-a	274	2	log
-a	274	3	39	8
-n	273	2	Single
+n	271	1	Call
+n	272	1	Name
+a	273	1	print_untyped
+a	273	2	Local	0	15
+a	273	3	39	1
+n	272	2	Single
+n	274	1	Call
+n	275	1	Member
 n	276	1	Call
-n	277	1	Member
-n	278	1	Call
-n	279	1	Name
-a	280	1	Plain
-a	280	2	Local	0	10
-a	280	3	39	17
-a	279	3	39	13
-a	278	2	say
-a	278	3	39	24
-a	277	3	39	28
-n	273	2	Single
+n	277	1	Name
+a	278	1	Plain
+a	278	2	Local	0	10
+a	278	3	39	19
+a	277	3	39	15
+a	276	2	say
+a	276	3	39	26
+a	275	3	39	30
+n	272	2	Single
+n	279	1	Call
+n	280	1	Member
 n	281	1	Call
-n	282	1	Member
-n	283	1	Call
-n	284	1	Name
-a	285	1	Loud
-a	285	2	Local	0	14
-a	285	3	39	36
-a	284	3	39	32
-a	283	2	say
-a	283	3	39	42
-a	282	3	39	46
-a	273	3	39	12
+n	282	1	Name
+a	283	1	Loud
+a	283	2	Local	0	14
+a	283	3	39	38
+a	282	3	39	34
+a	281	2	say
+a	281	3	39	44
+a	280	3	39	48
+a	272	3	39	14
+n	1	statements	FunctionDeclaration
+n	284	1	FunctionDefinition
+a	285	name	print_untyped
+a	285	parameters	values
+n	285	binding	Patterned
+n	286	rest	RestOf
+n	287	1	Leaf
+n	288	1	ToName
+a	289	1	values
+a	289	2	Local	0	0
+a	289	3	40	27
+a	285	names	values
+n	285	statements	Expression
+n	290	1	Call
+n	291	1	Name
+a	292	1	print_line
+a	292	2	Global	19
+a	292	3	41	3
+n	291	2	Single
+n	293	1	Call
+n	294	1	Member
+n	295	1	Name
+a	296	1	values
+a	296	2	Local	0	0
+a	296	3	41	14
+a	295	2	join
+a	295	3	41	20
+n	294	2	Single
+n	297	1	Text
+a	298	1	 
+a	294	3	41	25
+a	291	3	41	13
+a	285	capture	CapturesNothing
+a	285	form	Ordinary
+a	285	at	40	1
+a	284	2	Local	0	15
 n	1	scoping	Scoped
-a	286	1	#methods A
-a	286	1	#construct A
-a	286	1	A
-a	286	1	#extends B
-a	286	1	#methods B
-a	286	1	#construct B
-a	286	1	B
-a	286	1	f
-a	286	1	#methods Plain
-a	286	1	#construct Plain
-a	286	1	Plain
-a	286	1	#extends Loud
-a	286	1	#methods Loud
-a	286	1	#construct Loud
-a	286	1	Loud
+a	299	1	#methods A
+a	299	1	#construct A
+a	299	1	A
+a	299	1	#extends B
+a	299	1	#methods B
+a	299	1	#construct B
+a	299	1	B
+a	299	1	f
+a	299	1	#methods Plain
+a	299	1	#construct Plain
+a	299	1	Plain
+a	299	1	#extends Loud
+a	299	1	#methods Loud
+a	299	1	#construct Loud
+a	299	1	Loud
+a	299	1	print_untyped
 a	1	capture	Captures

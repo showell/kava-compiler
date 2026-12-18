@@ -85,10 +85,10 @@ function equalities() {
 }
 
 function main() {
-  console.log(hot());
-  console.log(signs());
-  console.log(divisors());
-  console.log(equalities());
+  console.log(`${hot()}`);
+  console.log(`${signs()}`);
+  console.log(`${divisors()}`);
+  console.log(`${equalities()}`);
 }
 
 main();

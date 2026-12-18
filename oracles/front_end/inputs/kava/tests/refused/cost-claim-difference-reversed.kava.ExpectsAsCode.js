@@ -7,4 +7,4 @@ function f(from     , to     )                                                  
            
                 
  
-console.log(f(4, 1));
+print_line(`${f(4, 1)}`);

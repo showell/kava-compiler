@@ -24,12 +24,12 @@ function countdown(n) {
   return n + " " + countdown(n - 1);
 }
 let w = greet("wasm");
-console.log(w, w.length);
-console.log(twice("ab"), twice(""), twice("é"));
-console.log(repeat("xy", 5), repeat("z", 0).length);
+console.log(`${w} ${w.length}`);
+console.log(`${twice("ab")} ${twice("")} ${twice("é")}`);
+console.log(`${repeat("xy", 5)} ${repeat("z", 0).length}`);
 console.log(shout(greet("node"), 3));
-console.log(longer("short", "longest"), longer("", "a"), longer("ü", "ab"));
+console.log(`${longer("short", "longest")} ${longer("", "a")} ${longer("ü", "ab")}`);
 let acc = "";
 for (let i = 0; i < 4; i++) acc = twice(acc + i);
-console.log(acc, acc.length);
-console.log(countdown(5), greet(twice("😀")).length);
+console.log(`${acc} ${acc.length}`);
+console.log(`${countdown(5)} ${greet(twice("😀")).length}`);

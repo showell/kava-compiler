@@ -2,4 +2,4 @@
 class C {
                     
 }
-console.log(new C());
+print_line(`${new C()}`);

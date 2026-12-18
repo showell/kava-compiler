@@ -5,4 +5,4 @@
 // take no type. The near miss is sort-records.kava.
 const shelf = { sort(compare) { return compare(1, 2); } };
 const order      = shelf.sort((a, b) => a - b);
-console.log(order);
+print_line(`${order}`);

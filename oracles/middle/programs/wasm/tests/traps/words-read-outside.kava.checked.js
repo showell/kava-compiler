@@ -2,8 +2,8 @@
 // An item read past an `i64[]`'s words traps before it lands, as an array
 // of numbers' does.
 const xs = [1, 2, 3]; if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type xs: i64[] failed (words-read-outside.kava, line 4)");
-console.log($kava_item(xs, (2), "`[]`", "words-read-outside.kava, line 5, column 15"));
-console.log($kava_item(xs, (3), "`[]`", "words-read-outside.kava, line 6, column 15"));
+console.log($kava_item(xs, (2), "`[]`", "words-read-outside.kava, line 5, column 17"));
+console.log($kava_item(xs, (3), "`[]`", "words-read-outside.kava, line 6, column 17"));
 function $kava_fail(message) {
   throw new Error(message);
 }

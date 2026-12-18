@@ -3,4 +3,4 @@
 const o = { n: 1 };
 console.log("before");
 o.missing++;
-console.log(o.missing);
+console.log(`${o.missing}`);

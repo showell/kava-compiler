@@ -8,4 +8,4 @@ function grow(n) {
   }
   return s;
 }
-console.log(grow(2));
+print_line(`${grow(2)}`);

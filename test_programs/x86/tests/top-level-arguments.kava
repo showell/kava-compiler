@@ -18,19 +18,19 @@ function scaled(a, b) {
   return a * b;
 }
 
-console.log(pair(3, low), pair(-3, low), pair(low, 3), pair(low, -low));
-console.log(scaled(3, half), scaled(-3, huge), scaled(low, huge));
+print_line(`${pair(3, low)} ${pair(-3, low)} ${pair(low, 3)} ${pair(low, -low)}`);
+print_line(`${scaled(3, half)} ${scaled(-3, huge)} ${scaled(low, huge)}`);
 moved = moved * 3;
-console.log(pair(3, moved), pair(-0, low), scaled(-0, low));
+print_line(`${pair(3, moved)} ${pair(-0, low)} ${scaled(-0, low)}`);
 
 const late = pair(2, low);
 const after = 11;
-console.log(late, pair(after, low), after % low, low * after);
+print_line(`${late} ${pair(after, low)} ${after % low} ${low * after}`);
 
 function inside() {
   const lo = 7;
   return pair(3, lo) + pair(-3, lo);
 }
-console.log(inside());
+print_line(`${inside()}`);
 
-for (let i = 0; i < 3; i++) console.log(pair(i, low), pair(low, i));
+for (let i = 0; i < 3; i++) print_line(`${pair(i, low)} ${pair(low, i)}`);

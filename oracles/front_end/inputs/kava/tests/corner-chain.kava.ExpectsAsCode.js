@@ -33,11 +33,11 @@ function squares(cells           , width     )      {
   return count;
 }
 const map            = [true, true, true, true, true, true, true, true, true];
-console.log(corner(map, 3, 0, 0, 1));
-console.log(corner(map, 3, 1, 1, 1));
-console.log(corner(map, 3, 1, 0, 2));
-console.log(below(map, 2, 3, 2, 1));
-console.log(below(map, 0, 3, 0, 0));
-console.log(below(map, 3, 3, 0, 0));
-console.log(squares(map, 3));
-console.log(squares([true, true, true, true, true, true], 3));
+print_line(`${corner(map, 3, 0, 0, 1)}`);
+print_line(`${corner(map, 3, 1, 1, 1)}`);
+print_line(`${corner(map, 3, 1, 0, 2)}`);
+print_line(`${below(map, 2, 3, 2, 1)}`);
+print_line(`${below(map, 0, 3, 0, 0)}`);
+print_line(`${below(map, 3, 3, 0, 0)}`);
+print_line(`${squares(map, 3)}`);
+print_line(`${squares([true, true, true, true, true, true], 3)}`);

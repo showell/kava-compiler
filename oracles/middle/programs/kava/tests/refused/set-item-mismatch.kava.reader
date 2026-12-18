@@ -6,15 +6,14 @@ checked_edits	2
 checked_edits	0	{start=182, end=192, text=""}
 checked_edits	1	{start=205, end=205, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (set-item-mismatch.kava, line 3)\");"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="s", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Set", index=9, line=3, column=25, role=Read, code=Ordinary}
 uses	2	{name="s", index=13, line=4, column=1, role=Read, code=Ordinary}
 uses	3	{name="add", index=15, line=4, column=3, role=Field, code=Ordinary}
-uses	4	{name="console", index=20, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=22, line=5, column=9, role=Field, code=Ordinary}
-uses	6	{name="s", index=24, line=5, column=13, role=Read, code=Ordinary}
-uses	7	{name="size", index=26, line=5, column=15, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=20, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="s", index=23, line=5, column=15, role=Read, code=Ordinary}
+uses	6	{name="size", index=25, line=5, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -22,9 +21,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=15, kind=Called("add")}
-sites	1	{index=22, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

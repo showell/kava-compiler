@@ -29,4 +29,4 @@ function churn(n: i64): number {
 	grown(c, n);
 	return total(a) * 1000000 + total(b) * 1000 + total(c);
 }
-console.log(total(made(4)), churn(3));
+print_line(`${total(made(4))} ${churn(3)}`);

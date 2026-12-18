@@ -10,4 +10,4 @@ function total(s        )                     {
                          
  
 
-console.log(total("ab"));
+print_line(`${total("ab")}`);

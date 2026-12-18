@@ -6,4 +6,4 @@ function sized()      {
   const v = [1, 2, 3];
   return v.length;
 }
-console.log(sized());
+print_line(`${sized()}`);

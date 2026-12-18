@@ -12,7 +12,7 @@ zs[1] = true;
 const ws: boolean[] = xs || [];
 let u: boolean[] = [];
 const vs = xs.length > 5 ? u : xs;
-console.log(ws.length, vs.length);
+print_line(`${ws.length} ${vs.length}`);
 const rs: { a: i64 }[] = [{ a: 1 }];
 const others: { a: i64 }[] = [{ a: 5 }];
 const qs = rs ?? others;
@@ -20,6 +20,6 @@ qs[0] = { a: 2 };
 const n: i64 = 3;
 const k = xs[1] ? n : 4;
 for (const c of xs) {
-  if (c) console.log("yes"); else console.log("no");
+  if (c) print_line("yes"); else print_line("no");
 }
-console.log(rs[0].a, k);
+print_line(`${rs[0].a} ${k}`);

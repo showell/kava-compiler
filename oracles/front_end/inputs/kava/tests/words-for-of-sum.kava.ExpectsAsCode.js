@@ -5,6 +5,6 @@ function main()       {
   const items        = [2, 3, 5];
   let sum      = 0;
   for (const x of items) sum = sum + x;
-  console.log(sum, items.length);
+  print_line(`${sum} ${items.length}`);
 }
 main();

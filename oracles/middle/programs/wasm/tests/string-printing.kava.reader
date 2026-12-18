@@ -3,50 +3,34 @@ file	"string-printing.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	25
-uses	0	{name="console", index=0, line=3, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=3, column=9, role=Field, code=Ordinary}
-uses	2	{name="NaN", index=13, line=3, column=30, role=Read, code=Ordinary}
-uses	3	{name="console", index=16, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=18, line=4, column=9, role=Field, code=Ordinary}
-uses	5	{name="console", index=27, line=5, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=29, line=5, column=9, role=Field, code=Ordinary}
-uses	7	{name="console", index=34, line=6, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=36, line=6, column=9, role=Field, code=Ordinary}
-uses	9	{name="console", index=43, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=45, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="console", index=52, line=8, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=54, line=8, column=9, role=Field, code=Ordinary}
-uses	13	{name="console", index=63, line=9, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=65, line=9, column=9, role=Field, code=Ordinary}
-uses	15	{name="total", index=73, line=10, column=5, role=Bound, code=Ordinary}
-uses	16	{name="i", index=80, line=11, column=10, role=Bound, code=Ordinary}
-uses	17	{name="i", index=84, line=11, column=17, role=Read, code=Ordinary}
-uses	18	{name="i", index=88, line=11, column=25, role=Updated, code=Ordinary}
-uses	19	{name="total", index=92, line=12, column=3, role=Updated, code=Ordinary}
-uses	20	{name="i", index=94, line=12, column=12, role=Read, code=Ordinary}
-uses	21	{name="console", index=96, line=13, column=3, role=Read, code=Ordinary}
-uses	22	{name="log", index=98, line=13, column=11, role=Field, code=Ordinary}
-uses	23	{name="i", index=102, line=13, column=25, role=Read, code=Ordinary}
-uses	24	{name="total", index=106, line=13, column=34, role=Read, code=Ordinary}
+uses	17
+uses	0	{name="print_line", index=0, line=3, column=1, role=Read, code=Ordinary}
+uses	1	{name="NaN", index=8, line=3, column=30, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=12, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=21, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=26, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=31, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=36, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=41, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="total", index=47, line=10, column=5, role=Bound, code=Ordinary}
+uses	9	{name="i", index=54, line=11, column=10, role=Bound, code=Ordinary}
+uses	10	{name="i", index=58, line=11, column=17, role=Read, code=Ordinary}
+uses	11	{name="i", index=62, line=11, column=25, role=Updated, code=Ordinary}
+uses	12	{name="total", index=66, line=12, column=3, role=Updated, code=Ordinary}
+uses	13	{name="i", index=68, line=12, column=12, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=70, line=13, column=3, role=Read, code=Ordinary}
+uses	15	{name="i", index=75, line=13, column=27, role=Read, code=Ordinary}
+uses	16	{name="total", index=79, line=13, column=38, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=77, past=110}
+loops	0	{first=51, past=84}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=11, first=91, past=110}
-sites	9
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=18, kind=Called("log")}
-sites	2	{index=29, kind=Called("log")}
-sites	3	{index=36, kind=Called("log")}
-sites	4	{index=45, kind=Called("log")}
-sites	5	{index=54, kind=Called("log")}
-sites	6	{index=65, kind=Called("log")}
-sites	7	{index=92, kind=Grown("total")}
-sites	8	{index=98, kind=Called("log")}
+loop_bodies	0	{line=11, first=65, past=84}
+sites	1
+sites	0	{index=66, kind=Grown("total")}
 cost_claims	0
 loop_claims	0
 sizes	0

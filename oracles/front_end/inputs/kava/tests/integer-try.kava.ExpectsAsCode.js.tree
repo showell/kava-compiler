@@ -193,41 +193,75 @@ a	72	4	18	34
 a	57	capture	CapturesNothing
 n	1	statements	Expression
 n	80	1	Call
-n	81	1	Member
-n	82	1	Name
-a	83	1	console
-a	83	2	Global	0
-a	83	3	19	1
-a	82	2	log
-a	82	3	19	8
+n	81	1	Name
+a	82	1	print_untyped
+a	82	2	Local	0	3
+a	82	3	19	1
 n	81	2	Single
-n	84	1	Name
-a	85	1	sum
-a	85	2	Local	0	2
-a	85	3	19	13
+n	83	1	Name
+a	84	1	sum
+a	84	2	Local	0	2
+a	84	3	19	15
 n	81	2	Single
-n	86	1	Call
-n	87	1	Name
-a	88	1	guarded
-a	88	2	Local	0	1
-a	88	3	19	18
-n	87	2	Single
-n	89	1	Text
-a	90	1	
-a	87	3	19	25
+n	85	1	Call
+n	86	1	Name
+a	87	1	guarded
+a	87	2	Local	0	1
+a	87	3	19	20
+n	86	2	Single
+n	88	1	Text
+a	89	1	
+a	86	3	19	27
 n	81	2	Single
-n	91	1	Call
-n	92	1	Name
-a	93	1	guarded
-a	93	2	Local	0	1
-a	93	3	19	31
-n	92	2	Single
-n	94	1	Text
-a	95	1	x
-a	92	3	19	38
-a	81	3	19	12
+n	90	1	Call
+n	91	1	Name
+a	92	1	guarded
+a	92	2	Local	0	1
+a	92	3	19	33
+n	91	2	Single
+n	93	1	Text
+a	94	1	x
+a	91	3	19	40
+a	81	3	19	14
+n	1	statements	FunctionDeclaration
+n	95	1	FunctionDefinition
+a	96	name	print_untyped
+a	96	parameters	values
+n	96	binding	Patterned
+n	97	rest	RestOf
+n	98	1	Leaf
+n	99	1	ToName
+a	100	1	values
+a	100	2	Local	0	0
+a	100	3	20	27
+a	96	names	values
+n	96	statements	Expression
+n	101	1	Call
+n	102	1	Name
+a	103	1	print_line
+a	103	2	Global	19
+a	103	3	21	3
+n	102	2	Single
+n	104	1	Call
+n	105	1	Member
+n	106	1	Name
+a	107	1	values
+a	107	2	Local	0	0
+a	107	3	21	14
+a	106	2	join
+a	106	3	21	20
+n	105	2	Single
+n	108	1	Text
+a	109	1	 
+a	105	3	21	25
+a	102	3	21	13
+a	96	capture	CapturesNothing
+a	96	form	Ordinary
+a	96	at	20	1
+a	95	2	Local	0	3
 n	1	scoping	Scoped
-a	96	1	squared
-a	96	1	guarded
-a	96	1	sum
+a	110	1	squared
+a	110	1	guarded
+a	110	1	sum
+a	110	1	print_untyped
 a	1	capture	Captures

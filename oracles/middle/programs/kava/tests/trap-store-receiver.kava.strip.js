@@ -7,4 +7,4 @@ function flipped(xs) {
   a[5] = 1;
   return a.length;
 }
-console.log(flipped([1, 2, 3]));
+console.log(`${flipped([1, 2, 3])}`);

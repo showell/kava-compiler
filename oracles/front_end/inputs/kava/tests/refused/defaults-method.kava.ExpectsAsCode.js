@@ -4,4 +4,4 @@ class C {
     return a;
   }
 }
-console.log(new C().f(2));
+print_line(`${new C().f(2)}`);

@@ -10,4 +10,4 @@ function outer(ys: i64[]): i64 {
   return inner(ys);
 }
 
-console.log(outer([1, 2]));
+print_line(`${outer([1, 2])}`);

@@ -9,4 +9,4 @@ function h(w: i64): i64 requires w + 3000000000 * 3000000000 <= w - 3000000000 *
 function caller(v: i64): i64 {
   return h(v);
 }
-console.log(caller(1));
+print_line(`${caller(1)}`);

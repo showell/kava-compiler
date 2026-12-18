@@ -57,19 +57,19 @@ a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	21	1	Call
-n	22	1	Member
-n	23	1	Name
-a	24	1	console
-a	24	2	Global	0
-a	24	3	11	1
-a	23	2	log
-a	23	3	11	8
+n	22	1	Name
+a	23	1	print_line
+a	23	2	Global	19
+a	23	3	11	1
 n	22	2	Single
-n	25	1	Call
+n	24	1	Template
+a	25	1	
+a	25	1	
+n	25	2	Call
 n	26	1	Name
 a	27	1	run
 a	27	2	Local	0	0
-a	27	3	11	13
+a	27	3	11	15
 n	26	2	Single
 n	28	1	Number
 a	29	1	3ff0000000000000
@@ -78,8 +78,9 @@ n	26	2	Single
 n	30	1	Number
 a	31	1	4000000000000000
 a	31	2	Integer
-a	26	3	11	16
-a	22	3	11	12
+a	26	3	11	18
+a	25	3	11	13
+a	22	3	11	11
 n	1	scoping	Scoped
 a	32	1	run
 a	1	capture	Captures

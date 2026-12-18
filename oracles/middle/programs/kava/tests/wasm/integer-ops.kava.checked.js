@@ -23,7 +23,7 @@ let sum = 0; if (!(typeof sum === "number")) $kava_fail("kava: type sum: number 
 for (let bits = 0; bits < 4096; (bits = $kava_i32(bits + 1, "`++`", "integer-ops.kava, line 23, column 42"), bits - 1)) {
   for (const place of places) sum = sum + digit(bits, place);
 }
-console.log(sum, places.length, $kava_i64($kava_i64(places.length * 2, "`*`", "integer-ops.kava, line 26, column 47") - 1, "`-`", "integer-ops.kava, line 26, column 51"));
+console.log(sum, places.length, $kava_i64($kava_i64(places.length * 2, "`*`", "integer-ops.kava, line 26, column 53") - 1, "`-`", "integer-ops.kava, line 26, column 57"));
 console.log(count_below(100), count_below(0), count_below(3));
 let a = 0; if (!($kava_is_i32(a))) $kava_fail("kava: type a: i32 failed (integer-ops.kava, line 28)");
 let b = 0; if (!($kava_is_i32(b))) $kava_fail("kava: type b: i32 failed (integer-ops.kava, line 29)");
@@ -35,7 +35,7 @@ for (let i = 0; i < 50; (i = $kava_i32(i + 1, "`++`", "integer-ops.kava, line 30
 console.log(a, b, a > b, a <= b, a === b, a !== b);
 let wide = 2147483600; if (!($kava_is_i64(wide))) $kava_fail("kava: type wide: i64 failed (integer-ops.kava, line 36)");
 for (let i = 0; i < 100; (i = $kava_i32(i + 1, "`++`", "integer-ops.kava, line 37, column 32"), i - 1)) (wide = $kava_i64(wide + 1, "`++`", "integer-ops.kava, line 37, column 40"), wide - 1);
-console.log(wide, $kava_i64(wide - 2147483648, "`-`", "integer-ops.kava, line 38, column 24"), $kava_i64(wide * 3, "`*`", "integer-ops.kava, line 38, column 43"));
+console.log(wide, $kava_i64(wide - 2147483648, "`-`", "integer-ops.kava, line 38, column 28"), $kava_i64(wide * 3, "`*`", "integer-ops.kava, line 38, column 49"));
 let near = 9007199254740990; if (!(typeof near === "number")) $kava_fail("kava: type near: number failed (integer-ops.kava, line 39)");
 let steps = 0; if (!($kava_is_i32(steps))) $kava_fail("kava: type steps: i32 failed (integer-ops.kava, line 40)");
 for (let i = 0; i < 4; (i = $kava_i32(i + 1, "`++`", "integer-ops.kava, line 41, column 30"), i - 1)) {

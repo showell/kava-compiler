@@ -3,4 +3,4 @@
 // miss is arity-replacements.kava's `sort((a, b) => a - b)`.
 const xs        = [3, 1, 2];
 xs.sort();
-console.log(xs.join(","));
+print_line(`${xs.join(",")}`);

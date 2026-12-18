@@ -121,52 +121,54 @@ a	32	at	10	1
 a	31	2	Local	0	1
 n	1	statements	Expression
 n	45	1	Call
-n	46	1	Member
-n	47	1	Name
-a	48	1	console
-a	48	2	Global	0
-a	48	3	16	1
-a	47	2	log
-a	47	3	16	8
+n	46	1	Name
+a	47	1	print_line
+a	47	2	Global	19
+a	47	3	16	1
 n	46	2	Single
-n	49	1	Call
+n	48	1	Template
+a	49	1	
+a	49	1	 
+a	49	1	
+n	49	2	Call
 n	50	1	Name
 a	51	1	scan
 a	51	2	Local	0	0
-a	51	3	16	13
+a	51	3	16	15
 n	50	2	Single
 n	52	1	Number
 a	53	1	4008000000000000
 a	53	2	Integer
-a	50	3	16	17
-n	46	2	Single
-n	54	1	Call
-n	55	1	Name
-a	56	1	rows
-a	56	2	Local	0	1
-a	56	3	16	22
-n	55	2	Single
-n	57	1	ArrayLit
-n	58	1	Single
-n	59	1	Number
-a	60	1	3ff0000000000000
-a	60	2	Integer
-n	58	1	Single
-n	61	1	Number
-a	62	1	4000000000000000
-a	62	2	Integer
-a	58	2	16	27
-n	55	2	Single
-n	63	1	Number
-a	64	1	4000000000000000
-a	64	2	Integer
-n	55	2	Single
-n	65	1	Number
-a	66	1	4010000000000000
-a	66	2	Integer
+a	50	3	16	19
+n	49	2	Call
+n	54	1	Name
+a	55	1	rows
+a	55	2	Local	0	1
 a	55	3	16	26
-a	46	3	16	12
+n	54	2	Single
+n	56	1	ArrayLit
+n	57	1	Single
+n	58	1	Number
+a	59	1	3ff0000000000000
+a	59	2	Integer
+n	57	1	Single
+n	60	1	Number
+a	61	1	4000000000000000
+a	61	2	Integer
+a	57	2	16	31
+n	54	2	Single
+n	62	1	Number
+a	63	1	4000000000000000
+a	63	2	Integer
+n	54	2	Single
+n	64	1	Number
+a	65	1	4010000000000000
+a	65	2	Integer
+a	54	3	16	30
+a	49	3	16	13
+a	49	3	16	24
+a	46	3	16	11
 n	1	scoping	Scoped
-a	67	1	scan
-a	67	1	rows
+a	66	1	scan
+a	66	1	rows
 a	1	capture	Captures

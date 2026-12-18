@@ -20,16 +20,16 @@ function main() {
     seen = seen + x;
     if (x < 3) grown.push(x + 10);
   }
-  console.log(seen, grown.length, grown[3], grown[4]);
+  console.log(`${seen} ${grown.length} ${grown[3]} ${grown[4]}`);
   const values = [5, -9007199254740991, 9007199254740991, 0];
   let below = 0;
   for (const x of values) below = below + count_below(values, x);
-  console.log(below, values.length);
+  console.log(`${below} ${values.length}`);
   const flags = [true, false, true, true];
   let on = 0;
   for (const f of flags) {
     if (f) on = on + 1;
   }
-  console.log(on, flags.length, flags[1]);
+  console.log(`${on} ${flags.length} ${flags[1]}`);
 }
 main();

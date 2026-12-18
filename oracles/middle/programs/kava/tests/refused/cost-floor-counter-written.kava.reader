@@ -29,7 +29,7 @@ checked_edits	13	{start=524, end=530, text="{ const result ="}
 checked_edits	14	{start=537, end=537, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-floor-counter-written.kava, line 2)\"); return result; }"}
 checked_edits	15	{start=541, end=551, text="function $kava_size_pairs"}
 body_wraps	0
-uses	41
+uses	40
 uses	0	{name="pairs", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="width", index=9, line=2, column=34, role=Bound, code=Ordinary}
@@ -68,9 +68,8 @@ uses	34	{name="cells", index=134, line=16, column=39, role=Read, code=Ordinary}
 uses	35	{name="push", index=136, line=16, column=45, role=Field, code=Ordinary}
 uses	36	{name="cells", index=143, line=17, column=11, role=Read, code=Ordinary}
 uses	37	{name="width", index=145, line=17, column=18, role=Read, code=Ordinary}
-uses	38	{name="console", index=149, line=20, column=1, role=Read, code=Ordinary}
-uses	39	{name="log", index=151, line=20, column=9, role=Field, code=Ordinary}
-uses	40	{name="pairs", index=153, line=20, column=13, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=149, line=20, column=1, role=Read, code=Ordinary}
+uses	39	{name="pairs", index=152, line=20, column=15, role=Read, code=Ordinary}
 constants	4
 constants	0	33
 constants	1	59
@@ -89,9 +88,8 @@ loop_bodies	3
 loop_bodies	0	{line=7, first=85, past=88}
 loop_bodies	1	{line=5, first=57, past=95}
 loop_bodies	2	{line=16, first=134, past=141}
-sites	2
+sites	1
 sites	0	{index=136, kind=Called("push")}
-sites	1	{index=151, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="pairs", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=2, column=51}, body=Framed({open=292, close=538}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
 loop_claims	0

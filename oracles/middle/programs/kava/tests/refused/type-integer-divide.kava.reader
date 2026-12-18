@@ -9,13 +9,12 @@ checked_edits	1	{start=248, end=253, text=""}
 checked_edits	2	{start=258, end=264, text="{ const result ="}
 checked_edits	3	{start=271, end=271, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-integer-divide.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
-uses	3	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="half", index=20, line=5, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="half", index=19, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -23,8 +22,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=15}
 loop_bodies	0
-sites	1
-sites	0	{index=18, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,7 +3,7 @@ file	"object-scalar-branch.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	45
+uses	44
 uses	0	{name="kept", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="maybe", index=7, line=6, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=6, column=16, role=Bound, code=Ordinary}
@@ -43,12 +43,11 @@ uses	35	{name="w", index=132, line=21, column=23, role=Assigned, code=Ordinary}
 uses	36	{name="w", index=134, line=21, column=27, role=Read, code=Ordinary}
 uses	37	{name="o", index=136, line=21, column=31, role=Read, code=Ordinary}
 uses	38	{name="w", index=138, line=21, column=33, role=Field, code=Ordinary}
-uses	39	{name="console", index=140, line=22, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=142, line=22, column=9, role=Field, code=Ordinary}
-uses	41	{name="t", index=144, line=22, column=13, role=Read, code=Ordinary}
-uses	42	{name="kept", index=146, line=22, column=16, role=Read, code=Ordinary}
-uses	43	{name="length", index=148, line=22, column=21, role=Field, code=Ordinary}
-uses	44	{name="w", index=150, line=22, column=29, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=140, line=22, column=1, role=Read, code=Ordinary}
+uses	40	{name="t", index=143, line=22, column=15, role=Read, code=Ordinary}
+uses	41	{name="kept", index=145, line=22, column=20, role=Read, code=Ordinary}
+uses	42	{name="length", index=147, line=22, column=25, role=Field, code=Ordinary}
+uses	43	{name="w", index=149, line=22, column=35, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	13
@@ -65,11 +64,10 @@ bodies	1	{first=58, past=84}
 loop_bodies	2
 loop_bodies	0	{line=19, first=104, past=120}
 loop_bodies	1	{line=21, first=132, past=140}
-sites	4
+sites	3
 sites	0	{index=37, kind=Called("push")}
 sites	1	{index=106, kind=GrownBy("t")}
 sites	2	{index=134, kind=GrownBy("w")}
-sites	3	{index=142, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

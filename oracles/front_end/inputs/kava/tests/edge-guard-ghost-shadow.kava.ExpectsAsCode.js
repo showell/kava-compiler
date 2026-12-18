@@ -9,4 +9,7 @@ function untyped() {
    
   return half("y");
 }
-console.log(half(8), untyped());
+print_untyped(half(8), untyped());
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

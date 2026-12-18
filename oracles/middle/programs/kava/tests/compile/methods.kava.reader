@@ -35,7 +35,7 @@ checked_edits	14	{start=1643, end=1648, text=""}
 checked_edits	15	{start=1649, end=1655, text=""}
 checked_edits	16	{start=1657, end=1657, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(d))) $kava_fail(\"kava: type d: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(e))) $kava_fail(\"kava: type e: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(f))) $kava_fail(\"kava: type f: i64 failed (methods.kava, line 32)\");"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="Gauge", index=1, line=28, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=11, line=31, column=11, role=Bound, code=Ordinary}
 uses	2	{name="b", index=15, line=31, column=19, role=Bound, code=Ordinary}
@@ -49,8 +49,7 @@ uses	9	{name="c", index=49, line=32, column=26, role=Bound, code=Ordinary}
 uses	10	{name="d", index=53, line=32, column=34, role=Bound, code=Ordinary}
 uses	11	{name="e", index=57, line=32, column=42, role=Bound, code=Ordinary}
 uses	12	{name="f", index=61, line=32, column=50, role=Bound, code=Ordinary}
-uses	13	{name="console", index=70, line=35, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=72, line=35, column=9, role=Field, code=Ordinary}
+uses	13	{name="print_line", index=70, line=35, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -59,8 +58,7 @@ bodies	2
 bodies	0	{first=38, past=38}
 bodies	1	{first=68, past=68}
 loop_bodies	0
-sites	1
-sites	0	{index=72, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

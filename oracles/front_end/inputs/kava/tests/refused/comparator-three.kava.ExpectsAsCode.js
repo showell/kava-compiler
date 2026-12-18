@@ -4,4 +4,4 @@
 // item and hold something else. The near miss is sort-records.kava.
 const xs        = [3, 1, 2];
 xs.sort((a, b, c) => a - b);
-console.log(xs.join(","));
+print_line(`${xs.join(",")}`);

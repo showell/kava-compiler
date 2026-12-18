@@ -24,4 +24,4 @@ function blend(scale        , limit        , weight        )         {
   return total;
 }
 
-console.log(blend(1.5, 1000, 2.25));
+print_line(`${blend(1.5, 1000, 2.25)}`);

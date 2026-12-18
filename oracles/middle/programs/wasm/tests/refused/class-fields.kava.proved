@@ -6,7 +6,7 @@ declared-field	0	4	3
 bindings	1
 binding	0	5	15	i32
 expressions	2
-expression	0	9	13	Call	Instance("P")
-expression	1	9	21	Member	i32
+expression	0	9	15	Call	Instance("P")
+expression	1	9	23	Member	i32
 signatures	1
 signature	0	5	3	""	Unknown	[("this", Proved(Instance("P"))), ("x", Proved(i32))]

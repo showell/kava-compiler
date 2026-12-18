@@ -41,4 +41,4 @@ size chain_K(n) {
 }
 
 //@ end
-console.log(chain_N([1, 5, 9]));
+print_line(`${chain_N([1, 5, 9])}`);

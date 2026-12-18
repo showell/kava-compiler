@@ -25,47 +25,47 @@ function byConstants(n) {
 }
 
 for (const n of dividends) {
-  console.log(byLiterals(n).join(" "), "|", byConstants(n).join(" "));
+  console.log(`${byLiterals(n).join(" ")} | ${byConstants(n).join(" ")}`);
 }
 function pastLargest(n) {
   return [n % 1, n % 3, n % 7, n % 1099511627776, n % SEVEN, n % MODULUS, n % LARGEST];
 }
 for (const n of beyond) {
-  console.log(pastLargest(n).join(" "));
+  console.log(`${pastLargest(n).join(" ")}`);
 }
 
 // -0 stays -0, and so does a 0 remainder of a negative dividend.
-console.log(-0 % 1, -0 % 7, -0 % MODULUS, -14 % 7, -14 % SEVEN, -8 % 1, 14 % 7);
+console.log(`${-0 % 1} ${-0 % 7} ${-0 % MODULUS} ${-14 % 7} ${-14 % SEVEN} ${-8 % 1} ${14 % 7}`);
 
 // A dividend whose kind is known only as the program runs.
 function first(xs) {
   return xs[0];
 }
-console.log(first([45, "x"]) % 7, first([-45, "x"]) % SEVEN);
+console.log(`${first([45, "x"]) % 7} ${first([-45, "x"]) % SEVEN}`);
 
 // A NaN and the infinities take the routine, and are NaN.
 const nan = 0 / 0;
 const inf = 1 / 0;
-console.log(nan % 7, inf % 7, -inf % SEVEN, nan % MODULUS);
+console.log(`${nan % 7} ${inf % 7} ${-inf % SEVEN} ${nan % MODULUS}`);
 
 // A variable divisor takes the routine.
 function byVariable(n, d) {
   return n % d;
 }
-console.log(byVariable(100, 7), byVariable(-100, 7), byVariable(100, -7), byVariable(-0, 3), byVariable(5, 0));
+console.log(`${byVariable(100, 7)} ${byVariable(-100, 7)} ${byVariable(100, -7)} ${byVariable(-0, 3)} ${byVariable(5, 0)}`);
 
 // A divisor two ways bring is no known number.
 function byEither(n, c) {
   return n % (c ? 3 : 4);
 }
-console.log(byEither(10, true), byEither(10, false), byEither(-10, false));
+console.log(`${byEither(10, true)} ${byEither(10, false)} ${byEither(-10, false)}`);
 
 // A loop's counter, as the bank race's audit uses one.
 let audits = 0;
 for (let step = 1; step <= 100000; step++) {
   if (step % 10000 === 0) audits = audits + 1;
 }
-console.log(audits);
+console.log(`${audits}`);
 
 // The bank race's generator, a product below 2^47 kept below MODULUS.
 let seed = 20261126;
@@ -74,4 +74,4 @@ for (let i = 0; i < 1000; i++) {
   seed = (seed * 48271) % MODULUS;
   sum = (sum + (seed % 500)) % 1000000007;
 }
-console.log(seed, sum);
+console.log(`${seed} ${sum}`);

@@ -56,11 +56,11 @@ let s = 0;
 for (const r of g) {
   for (const x of r) s = s + x;
 }
-console.log(g.length, row(g, 3).length, row(g, 2)[3], row(g, 3)[4], s);
+console.log(`${g.length} ${row(g, 3).length} ${row(g, 2)[3]} ${row(g, 3)[4]} ${s}`);
 const rows = [[1, 2], [3], []];
 row(rows, 2).push(4);
 rows.push([5, 6, 7]);
-console.log(rows.length, row(rows, 2)[0], row(rows, 3)[2]);
+console.log(`${rows.length} ${row(rows, 2)[0]} ${row(rows, 3)[2]}`);
 const names = [["a", "b"], ["c"]];
 words(names, 1).push("d");
 console.log(words(names, 1)[1] + words(names, 0)[0]);
@@ -74,4 +74,4 @@ let ids = 0;
 for (const t of trees) {
   for (const k of t.kids) ids = ids + k.id + t.id;
 }
-console.log(trees.length, tree(trees, 2).kids.length, kid(tree(trees, 2).kids, 2).id, ids);
+console.log(`${trees.length} ${tree(trees, 2).kids.length} ${kid(tree(trees, 2).kids, 2).id} ${ids}`);

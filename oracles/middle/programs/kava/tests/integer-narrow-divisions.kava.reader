@@ -119,7 +119,7 @@ checked_edits	70	{start=2090, end=2098, text=""}
 checked_edits	71	{start=2103, end=2109, text="{ const result ="}
 checked_edits	72	{start=2160, end=2160, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-narrow-divisions.kava, line 62)\"); return result; }"}
 body_wraps	0
-uses	174
+uses	160
 uses	0	{name="narrowRem", index=1, line=13, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=13, column=20, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=13, column=28, role=Bound, code=Ordinary}
@@ -218,82 +218,68 @@ uses	94	{name="a", index=394, line=62, column=22, role=Bound, code=Ordinary}
 uses	95	{name="a", index=403, line=63, column=11, role=Read, code=Ordinary}
 uses	96	{name="a", index=411, line=63, column=27, role=Read, code=Ordinary}
 uses	97	{name="a", index=420, line=63, column=44, role=Read, code=Ordinary}
-uses	98	{name="console", index=426, line=66, column=1, role=Read, code=Ordinary}
-uses	99	{name="log", index=428, line=66, column=9, role=Field, code=Ordinary}
-uses	100	{name="narrowRem", index=430, line=66, column=13, role=Read, code=Ordinary}
-uses	101	{name="narrowRem", index=437, line=66, column=30, role=Read, code=Ordinary}
-uses	102	{name="narrowRem", index=444, line=66, column=47, role=Read, code=Ordinary}
-uses	103	{name="narrowRem", index=451, line=66, column=82, role=Read, code=Ordinary}
-uses	104	{name="narrowRem", index=458, line=66, column=117, role=Read, code=Ordinary}
-uses	105	{name="console", index=466, line=67, column=1, role=Read, code=Ordinary}
-uses	106	{name="log", index=468, line=67, column=9, role=Field, code=Ordinary}
-uses	107	{name="narrowQuot", index=470, line=67, column=13, role=Read, code=Ordinary}
-uses	108	{name="narrowQuot", index=477, line=67, column=31, role=Read, code=Ordinary}
-uses	109	{name="narrowQuot", index=484, line=67, column=49, role=Read, code=Ordinary}
-uses	110	{name="narrowQuot", index=491, line=67, column=76, role=Read, code=Ordinary}
-uses	111	{name="narrowQuot", index=498, line=67, column=112, role=Read, code=Ordinary}
-uses	112	{name="console", index=506, line=68, column=1, role=Read, code=Ordinary}
-uses	113	{name="log", index=508, line=68, column=9, role=Field, code=Ordinary}
-uses	114	{name="narrowFloor", index=510, line=68, column=13, role=Read, code=Ordinary}
-uses	115	{name="narrowFloor", index=517, line=68, column=32, role=Read, code=Ordinary}
-uses	116	{name="narrowFloor", index=524, line=68, column=51, role=Read, code=Ordinary}
-uses	117	{name="narrowFloor", index=531, line=68, column=79, role=Read, code=Ordinary}
-uses	118	{name="console", index=539, line=69, column=1, role=Read, code=Ordinary}
-uses	119	{name="log", index=541, line=69, column=9, role=Field, code=Ordinary}
-uses	120	{name="wideRem", index=543, line=69, column=13, role=Read, code=Ordinary}
-uses	121	{name="wideRem", index=550, line=69, column=46, role=Read, code=Ordinary}
-uses	122	{name="wideRem", index=557, line=69, column=85, role=Read, code=Ordinary}
-uses	123	{name="console", index=565, line=70, column=1, role=Read, code=Ordinary}
-uses	124	{name="log", index=567, line=70, column=9, role=Field, code=Ordinary}
-uses	125	{name="wideQuot", index=569, line=70, column=13, role=Read, code=Ordinary}
-uses	126	{name="wideQuot", index=576, line=70, column=47, role=Read, code=Ordinary}
-uses	127	{name="wideQuot", index=583, line=70, column=87, role=Read, code=Ordinary}
-uses	128	{name="console", index=591, line=71, column=1, role=Read, code=Ordinary}
-uses	129	{name="log", index=593, line=71, column=9, role=Field, code=Ordinary}
-uses	130	{name="signedRem", index=595, line=71, column=13, role=Read, code=Ordinary}
-uses	131	{name="signedRem", index=603, line=71, column=31, role=Read, code=Ordinary}
-uses	132	{name="signedRem", index=611, line=71, column=49, role=Read, code=Ordinary}
-uses	133	{name="signedRem", index=620, line=71, column=68, role=Read, code=Ordinary}
-uses	134	{name="signedRem", index=629, line=71, column=96, role=Read, code=Ordinary}
-uses	135	{name="console", index=638, line=72, column=1, role=Read, code=Ordinary}
-uses	136	{name="log", index=640, line=72, column=9, role=Field, code=Ordinary}
-uses	137	{name="signedQuot", index=642, line=72, column=13, role=Read, code=Ordinary}
-uses	138	{name="signedQuot", index=650, line=72, column=32, role=Read, code=Ordinary}
-uses	139	{name="signedQuot", index=658, line=72, column=51, role=Read, code=Ordinary}
-uses	140	{name="signedQuot", index=667, line=72, column=71, role=Read, code=Ordinary}
-uses	141	{name="signedQuot", index=676, line=72, column=100, role=Read, code=Ordinary}
-uses	142	{name="console", index=685, line=73, column=1, role=Read, code=Ordinary}
-uses	143	{name="log", index=687, line=73, column=9, role=Field, code=Ordinary}
-uses	144	{name="signedDivisor", index=689, line=73, column=13, role=Read, code=Ordinary}
-uses	145	{name="signedDivisor", index=697, line=73, column=35, role=Read, code=Ordinary}
-uses	146	{name="wideDivisor", index=704, line=73, column=56, role=Read, code=Ordinary}
-uses	147	{name="wideDivisor", index=711, line=73, column=84, role=Read, code=Ordinary}
-uses	148	{name="thirds", index=718, line=73, column=112, role=Read, code=Ordinary}
-uses	149	{name="console", index=724, line=74, column=1, role=Read, code=Ordinary}
-uses	150	{name="log", index=726, line=74, column=9, role=Field, code=Ordinary}
-uses	151	{name="smallQuot", index=728, line=74, column=13, role=Read, code=Ordinary}
-uses	152	{name="smallQuot", index=735, line=74, column=39, role=Read, code=Ordinary}
-uses	153	{name="smallQuot", index=743, line=74, column=66, role=Read, code=Ordinary}
-uses	154	{name="console", index=751, line=75, column=1, role=Read, code=Ordinary}
-uses	155	{name="log", index=753, line=75, column=9, role=Field, code=Ordinary}
-uses	156	{name="quarters", index=755, line=75, column=13, role=Read, code=Ordinary}
-uses	157	{name="quarters", index=760, line=75, column=26, role=Read, code=Ordinary}
-uses	158	{name="quarters", index=765, line=75, column=39, role=Read, code=Ordinary}
-uses	159	{name="console", index=771, line=76, column=1, role=Read, code=Ordinary}
-uses	160	{name="log", index=773, line=76, column=9, role=Field, code=Ordinary}
-uses	161	{name="masks", index=775, line=76, column=13, role=Read, code=Ordinary}
-uses	162	{name="console", index=781, line=77, column=1, role=Read, code=Ordinary}
-uses	163	{name="log", index=783, line=77, column=9, role=Field, code=Ordinary}
-uses	164	{name="masks", index=785, line=77, column=13, role=Read, code=Ordinary}
-uses	165	{name="console", index=791, line=78, column=1, role=Read, code=Ordinary}
-uses	166	{name="log", index=793, line=78, column=9, role=Field, code=Ordinary}
-uses	167	{name="signedMasks", index=795, line=78, column=13, role=Read, code=Ordinary}
-uses	168	{name="signedMasks", index=801, line=78, column=30, role=Read, code=Ordinary}
-uses	169	{name="signedMasks", index=806, line=78, column=46, role=Read, code=Ordinary}
-uses	170	{name="signedMasks", index=812, line=78, column=72, role=Read, code=Ordinary}
-uses	171	{name="console", index=818, line=79, column=1, role=Read, code=Ordinary}
-uses	172	{name="log", index=820, line=79, column=9, role=Field, code=Ordinary}
-uses	173	{name="narrowRem", index=822, line=79, column=13, role=Read, code=Ordinary}
+uses	98	{name="print_line", index=426, line=66, column=1, role=Read, code=Ordinary}
+uses	99	{name="narrowRem", index=429, line=66, column=15, role=Read, code=Ordinary}
+uses	100	{name="narrowRem", index=436, line=66, column=34, role=Read, code=Ordinary}
+uses	101	{name="narrowRem", index=443, line=66, column=53, role=Read, code=Ordinary}
+uses	102	{name="narrowRem", index=450, line=66, column=90, role=Read, code=Ordinary}
+uses	103	{name="narrowRem", index=457, line=66, column=127, role=Read, code=Ordinary}
+uses	104	{name="print_line", index=466, line=67, column=1, role=Read, code=Ordinary}
+uses	105	{name="narrowQuot", index=469, line=67, column=15, role=Read, code=Ordinary}
+uses	106	{name="narrowQuot", index=476, line=67, column=35, role=Read, code=Ordinary}
+uses	107	{name="narrowQuot", index=483, line=67, column=55, role=Read, code=Ordinary}
+uses	108	{name="narrowQuot", index=490, line=67, column=84, role=Read, code=Ordinary}
+uses	109	{name="narrowQuot", index=497, line=67, column=122, role=Read, code=Ordinary}
+uses	110	{name="print_line", index=506, line=68, column=1, role=Read, code=Ordinary}
+uses	111	{name="narrowFloor", index=509, line=68, column=15, role=Read, code=Ordinary}
+uses	112	{name="narrowFloor", index=516, line=68, column=36, role=Read, code=Ordinary}
+uses	113	{name="narrowFloor", index=523, line=68, column=57, role=Read, code=Ordinary}
+uses	114	{name="narrowFloor", index=530, line=68, column=87, role=Read, code=Ordinary}
+uses	115	{name="print_line", index=539, line=69, column=1, role=Read, code=Ordinary}
+uses	116	{name="wideRem", index=542, line=69, column=15, role=Read, code=Ordinary}
+uses	117	{name="wideRem", index=549, line=69, column=50, role=Read, code=Ordinary}
+uses	118	{name="wideRem", index=556, line=69, column=91, role=Read, code=Ordinary}
+uses	119	{name="print_line", index=565, line=70, column=1, role=Read, code=Ordinary}
+uses	120	{name="wideQuot", index=568, line=70, column=15, role=Read, code=Ordinary}
+uses	121	{name="wideQuot", index=575, line=70, column=51, role=Read, code=Ordinary}
+uses	122	{name="wideQuot", index=582, line=70, column=93, role=Read, code=Ordinary}
+uses	123	{name="print_line", index=591, line=71, column=1, role=Read, code=Ordinary}
+uses	124	{name="signedRem", index=594, line=71, column=15, role=Read, code=Ordinary}
+uses	125	{name="signedRem", index=602, line=71, column=35, role=Read, code=Ordinary}
+uses	126	{name="signedRem", index=610, line=71, column=55, role=Read, code=Ordinary}
+uses	127	{name="signedRem", index=619, line=71, column=76, role=Read, code=Ordinary}
+uses	128	{name="signedRem", index=628, line=71, column=106, role=Read, code=Ordinary}
+uses	129	{name="print_line", index=638, line=72, column=1, role=Read, code=Ordinary}
+uses	130	{name="signedQuot", index=641, line=72, column=15, role=Read, code=Ordinary}
+uses	131	{name="signedQuot", index=649, line=72, column=36, role=Read, code=Ordinary}
+uses	132	{name="signedQuot", index=657, line=72, column=57, role=Read, code=Ordinary}
+uses	133	{name="signedQuot", index=666, line=72, column=79, role=Read, code=Ordinary}
+uses	134	{name="signedQuot", index=675, line=72, column=110, role=Read, code=Ordinary}
+uses	135	{name="print_line", index=685, line=73, column=1, role=Read, code=Ordinary}
+uses	136	{name="signedDivisor", index=688, line=73, column=15, role=Read, code=Ordinary}
+uses	137	{name="signedDivisor", index=696, line=73, column=39, role=Read, code=Ordinary}
+uses	138	{name="wideDivisor", index=703, line=73, column=62, role=Read, code=Ordinary}
+uses	139	{name="wideDivisor", index=710, line=73, column=92, role=Read, code=Ordinary}
+uses	140	{name="thirds", index=717, line=73, column=122, role=Read, code=Ordinary}
+uses	141	{name="print_line", index=724, line=74, column=1, role=Read, code=Ordinary}
+uses	142	{name="smallQuot", index=727, line=74, column=15, role=Read, code=Ordinary}
+uses	143	{name="smallQuot", index=734, line=74, column=43, role=Read, code=Ordinary}
+uses	144	{name="smallQuot", index=742, line=74, column=72, role=Read, code=Ordinary}
+uses	145	{name="print_line", index=751, line=75, column=1, role=Read, code=Ordinary}
+uses	146	{name="quarters", index=754, line=75, column=15, role=Read, code=Ordinary}
+uses	147	{name="quarters", index=759, line=75, column=30, role=Read, code=Ordinary}
+uses	148	{name="quarters", index=764, line=75, column=45, role=Read, code=Ordinary}
+uses	149	{name="print_line", index=771, line=76, column=1, role=Read, code=Ordinary}
+uses	150	{name="masks", index=773, line=76, column=12, role=Read, code=Ordinary}
+uses	151	{name="print_line", index=779, line=77, column=1, role=Read, code=Ordinary}
+uses	152	{name="masks", index=781, line=77, column=12, role=Read, code=Ordinary}
+uses	153	{name="print_line", index=787, line=78, column=1, role=Read, code=Ordinary}
+uses	154	{name="signedMasks", index=790, line=78, column=15, role=Read, code=Ordinary}
+uses	155	{name="signedMasks", index=796, line=78, column=34, role=Read, code=Ordinary}
+uses	156	{name="signedMasks", index=801, line=78, column=52, role=Read, code=Ordinary}
+uses	157	{name="signedMasks", index=807, line=78, column=80, role=Read, code=Ordinary}
+uses	158	{name="print_line", index=814, line=79, column=1, role=Read, code=Ordinary}
+uses	159	{name="narrowRem", index=817, line=79, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -320,24 +306,10 @@ loop_bodies	3
 loop_bodies	0	{line=42, first=228, past=238}
 loop_bodies	1	{line=52, first=298, past=313}
 loop_bodies	2	{line=57, first=348, past=387}
-sites	17
+sites	3
 sites	0	{index=230, kind=GrownBy("total")}
 sites	1	{index=300, kind=GrownBy("total")}
 sites	2	{index=351, kind=GrownBy("s")}
-sites	3	{index=428, kind=Called("log")}
-sites	4	{index=468, kind=Called("log")}
-sites	5	{index=508, kind=Called("log")}
-sites	6	{index=541, kind=Called("log")}
-sites	7	{index=567, kind=Called("log")}
-sites	8	{index=593, kind=Called("log")}
-sites	9	{index=640, kind=Called("log")}
-sites	10	{index=687, kind=Called("log")}
-sites	11	{index=726, kind=Called("log")}
-sites	12	{index=753, kind=Called("log")}
-sites	13	{index=773, kind=Called("log")}
-sites	14	{index=783, kind=Called("log")}
-sites	15	{index=793, kind=Called("log")}
-sites	16	{index=820, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

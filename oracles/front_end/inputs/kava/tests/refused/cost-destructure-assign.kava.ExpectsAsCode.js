@@ -18,4 +18,4 @@ function work(xs       , ys          )                             {
               
                                                                                          
  
-console.log(work([1, 2], ["ab", "c"]));
+print_line(`${work([1, 2], ["ab", "c"])}`);

@@ -713,24 +713,25 @@ n	261	body	BlockStatement
 n	265	1	Block
 n	266	statements	Expression
 n	267	1	Call
-n	268	1	Member
-n	269	1	Name
-a	270	1	console
-a	270	2	Global	0
-a	270	3	35	3
-a	269	2	log
-a	269	3	35	10
+n	268	1	Name
+a	269	1	print_line
+a	269	2	Global	19
+a	269	3	35	3
 n	268	2	Single
-n	271	1	Binary
+n	270	1	Template
+a	271	1	
+a	271	1	
+n	271	2	Binary
 a	272	1	Add
 n	272	2	Text
 a	273	1	t=
 n	272	3	Name
 a	274	1	t
 a	274	2	Local	0	0
-a	274	3	35	22
-a	272	4	35	20
-a	268	3	35	14
+a	274	3	35	24
+a	272	4	35	22
+a	271	3	35	15
+a	268	3	35	13
 n	266	statements	ForOf
 n	275	1	ForOfLoop
 a	276	binding	Const
@@ -761,26 +762,27 @@ a	286	2	Integer
 a	279	3	36	24
 n	276	body	Expression
 n	287	1	Call
-n	288	1	Member
-n	289	1	Name
-a	290	1	console
-a	290	2	Global	0
-a	290	3	36	39
-a	289	2	log
-a	289	3	36	46
+n	288	1	Name
+a	289	1	print_line
+a	289	2	Global	19
+a	289	3	36	39
 n	288	2	Single
-n	291	1	Call
+n	290	1	Template
+a	291	1	
+a	291	1	
+n	291	2	Call
 n	292	1	Name
 a	293	1	poly_text
 a	293	2	Local	3	0
-a	293	3	36	51
+a	293	3	36	53
 n	292	2	Single
 n	294	1	Name
 a	295	1	q
 a	295	2	Local	0	0
-a	295	3	36	61
-a	292	3	36	60
-a	288	3	36	50
+a	295	3	36	63
+a	292	3	36	62
+a	291	3	36	51
+a	288	3	36	49
 a	276	capture	CapturesNothing
 a	276	at	36	14
 n	266	statements	ForOf
@@ -813,115 +815,119 @@ a	307	2	Integer
 a	300	3	37	24
 n	297	body	Expression
 n	308	1	Call
-n	309	1	Member
-n	310	1	Name
-a	311	1	console
-a	311	2	Global	0
-a	311	3	37	39
-a	310	2	log
-a	310	3	37	46
+n	309	1	Name
+a	310	1	print_line
+a	310	2	Global	19
+a	310	3	37	39
 n	309	2	Single
-n	312	1	Call
+n	311	1	Template
+a	312	1	
+a	312	1	
+n	312	2	Call
 n	313	1	Name
 a	314	1	poly_text
 a	314	2	Local	3	0
-a	314	3	37	51
+a	314	3	37	53
 n	313	2	Single
 n	315	1	Name
 a	316	1	q
 a	316	2	Local	0	0
-a	316	3	37	61
-a	313	3	37	60
-a	309	3	37	50
+a	316	3	37	63
+a	313	3	37	62
+a	312	3	37	51
+a	309	3	37	49
 a	297	capture	CapturesNothing
 a	297	at	37	14
 n	266	statements	Expression
 n	317	1	Call
-n	318	1	Member
-n	319	1	Name
-a	320	1	console
-a	320	2	Global	0
-a	320	3	38	3
-a	319	2	log
-a	319	3	38	10
+n	318	1	Name
+a	319	1	print_line
+a	319	2	Global	19
+a	319	3	38	3
 n	318	2	Single
-n	321	1	Call
+n	320	1	Template
+a	321	1	
+a	321	1	
+n	321	2	Call
 n	322	1	Name
 a	323	1	hud_text
 a	323	2	Local	2	1
-a	323	3	38	15
+a	323	3	38	17
 n	322	2	Single
 n	324	1	Call
 n	325	1	Name
 a	326	1	hud
 a	326	2	Undeclared
-a	326	3	38	24
+a	326	3	38	26
 n	325	2	Single
 n	327	1	Name
 a	328	1	t
 a	328	2	Local	0	0
-a	328	3	38	28
-a	325	3	38	27
-a	322	3	38	23
-a	318	3	38	14
+a	328	3	38	30
+a	325	3	38	29
+a	322	3	38	25
+a	321	3	38	15
+a	318	3	38	13
 n	266	statements	Expression
 n	329	1	Call
-n	330	1	Member
-n	331	1	Name
-a	332	1	console
-a	332	2	Global	0
-a	332	3	39	3
-a	331	2	log
-a	331	3	39	10
+n	330	1	Name
+a	331	1	print_line
+a	331	2	Global	19
+a	331	3	39	3
 n	330	2	Single
-n	333	1	Call
+n	332	1	Template
+a	333	1	
+a	333	1	
+n	333	2	Call
 n	334	1	Name
 a	335	1	strip_text
 a	335	2	Local	2	2
-a	335	3	39	15
+a	335	3	39	17
 n	334	2	Single
 n	336	1	Call
 n	337	1	Name
 a	338	1	strip
 a	338	2	Undeclared
-a	338	3	39	26
+a	338	3	39	28
 n	337	2	Single
 n	339	1	Name
 a	340	1	t
 a	340	2	Local	0	0
-a	340	3	39	32
-a	337	3	39	31
-a	334	3	39	25
-a	330	3	39	14
+a	340	3	39	34
+a	337	3	39	33
+a	334	3	39	27
+a	333	3	39	15
+a	330	3	39	13
 n	266	statements	Expression
 n	341	1	Call
-n	342	1	Member
-n	343	1	Name
-a	344	1	console
-a	344	2	Global	0
-a	344	3	40	3
-a	343	2	log
-a	343	3	40	10
+n	342	1	Name
+a	343	1	print_line
+a	343	2	Global	19
+a	343	3	40	3
 n	342	2	Single
-n	345	1	Call
+n	344	1	Template
+a	345	1	
+a	345	1	
+n	345	2	Call
 n	346	1	Name
 a	347	1	ledger_text
 a	347	2	Local	2	3
-a	347	3	40	15
+a	347	3	40	17
 n	346	2	Single
 n	348	1	Call
 n	349	1	Name
 a	350	1	ledger
 a	350	2	Undeclared
-a	350	3	40	27
+a	350	3	40	29
 n	349	2	Single
 n	351	1	Name
 a	352	1	t
 a	352	2	Local	0	0
-a	352	3	40	34
-a	349	3	40	33
-a	346	3	40	26
-a	342	3	40	14
+a	352	3	40	36
+a	349	3	40	35
+a	346	3	40	28
+a	345	3	40	15
+a	342	3	40	13
 n	266	scoping	Unscoped
 a	266	capture	CapturesNothing
 a	261	capture	CapturesNothing

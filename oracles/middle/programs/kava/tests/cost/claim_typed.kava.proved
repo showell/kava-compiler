@@ -9,7 +9,7 @@ binding	1	4	7	i64
 binding	2	5	14	i64
 expressions	3
 expression	0	5	23	Binary	i64
-expression	1	13	18	Call	i64
-expression	2	13	19	ArrayLit	Items(i64)
+expression	1	13	20	Call	i64
+expression	2	13	21	ArrayLit	Items(i64)
 signatures	1
 signature	0	3	1	"total"	Proved(i64)	[("xs", Proved(Items(i64))), ("label", Unknown)]

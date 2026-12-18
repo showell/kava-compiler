@@ -5,4 +5,4 @@ class C {
     this.m = 1;
   }
 }
-console.log(new C());
+print_line(`${new C()}`);

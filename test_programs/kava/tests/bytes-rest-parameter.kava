@@ -8,11 +8,11 @@
 function first(...xs: boolean[]): boolean {
   xs.push(false);
   xs.push(true);
-  console.log(xs);
+  print_line(xs.join(","));
   return xs[1];
 }
 function main(): void {
   const flags: boolean[] = [true, false];
-  console.log(flags[0], flags.length, first());
+  print_line(`${flags[0]} ${flags.length} ${first()}`);
 }
 main();

@@ -3,12 +3,12 @@ judged	true
 traps	8
 trap	0	17	28	Overflow	i64
 trap	1	18	12	Overflow	i64
-trap	2	26	17	Indexed	-
-trap	3	29	17	Indexed	-
-trap	4	31	17	Indexed	-
-trap	5	33	26	Indexed	-
-trap	6	33	32	Indexed	-
-trap	7	36	16	Indexed	-
+trap	2	26	19	Indexed	-
+trap	3	29	19	Indexed	-
+trap	4	31	19	Indexed	-
+trap	5	33	30	Indexed	-
+trap	6	33	38	Indexed	-
+trap	7	36	18	Indexed	-
 declared-fields	0
 bindings	12
 binding	0	8	13	Items(i64)
@@ -33,27 +33,27 @@ expression	5	17	28	Binary	i64
 expression	6	18	9	Call	i64
 expression	7	18	12	Binary	i64
 expression	8	25	23	Call	Items(i64)
-expression	9	26	17	Index	i64
-expression	10	26	24	Member	i64
+expression	9	26	19	Index	i64
+expression	10	26	28	Member	i64
 expression	11	27	23	Call	Items(i64)
 expression	12	28	10	Call	i64
-expression	13	29	17	Index	i64
-expression	14	29	24	Member	i64
+expression	13	29	19	Index	i64
+expression	14	29	28	Member	i64
 expression	15	30	25	Call	Items(i64)
-expression	16	31	17	Index	i64
-expression	17	31	24	Member	i64
+expression	16	31	19	Index	i64
+expression	17	31	28	Member	i64
 expression	18	32	25	Call	Items(i64)
-expression	19	33	16	Member	i64
-expression	20	33	26	Index	i64
-expression	21	33	32	Index	i64
+expression	19	33	18	Member	i64
+expression	20	33	30	Index	i64
+expression	21	33	38	Index	i64
 expression	22	34	24	Call	Items(i64)
 expression	23	34	26	Member	i64
 expression	24	34	34	Binary	boolean
 expression	25	34	46	Call	Items(i64)
 expression	26	34	47	ArrayLit	Items(i64)
 expression	27	35	9	Call	i64
-expression	28	36	16	Index	i64
-expression	29	36	22	Member	i64
+expression	28	36	18	Index	i64
+expression	29	36	26	Member	i64
 signatures	6
 signature	0	5	1	"mk"	Proved(Items(i64))	[]
 signature	1	8	1	"id"	Proved(Items(i64))	[("a", Proved(Items(i64)))]

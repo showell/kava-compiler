@@ -11,7 +11,7 @@ checked_edits	2	{start=173, end=183, text=""}
 checked_edits	3	{start=188, end=194, text="{ const result ="}
 checked_edits	4	{start=219, end=219, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: number[] failed (type-coerce-index-argument.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="ks", index=9, line=2, column=26, role=Bound, code=Ordinary}
@@ -20,9 +20,8 @@ uses	4	{name="slice", index=23, line=3, column=13, role=Field, code=Ordinary}
 uses	5	{name="ks", index=25, line=3, column=19, role=Read, code=Ordinary}
 uses	6	{name="xs", index=27, line=3, column=23, role=Read, code=Ordinary}
 uses	7	{name="length", index=29, line=3, column=26, role=Field, code=Ordinary}
-uses	8	{name="console", index=33, line=5, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=35, line=5, column=9, role=Field, code=Ordinary}
-uses	10	{name="f", index=37, line=5, column=13, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=33, line=5, column=1, role=Read, code=Ordinary}
+uses	9	{name="f", index=36, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -30,9 +29,8 @@ loops	0
 bodies	1
 bodies	0	{first=20, past=32}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=23, kind=Called("slice")}
-sites	1	{index=35, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -1,4 +1,4 @@
 // From the W4b review: a comparison, a case or a sum between kinds kava
 // accepts (Node_kinds.compared, the one home), held to node.
 const k: i32 = 2;
-console.log(k + 0.5);
+print_line(`${k + 0.5}`);

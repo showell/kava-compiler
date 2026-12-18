@@ -1,2 +1,2 @@
 kava-reader 1
-refused	reader	4	1	an `expect` ends with `;`, not `console`
+refused	reader	4	1	an `expect` ends with `;`, not `print_line`

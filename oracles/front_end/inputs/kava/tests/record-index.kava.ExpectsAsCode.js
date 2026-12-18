@@ -9,4 +9,4 @@ function greet(name        )         {
 
 const people           = [{ name: "ada", age: 40 }];
 const stats        = { oldestAt: 0 };
-console.log(greet(people[stats.oldestAt].name));
+print_line(greet(people[stats.oldestAt].name));

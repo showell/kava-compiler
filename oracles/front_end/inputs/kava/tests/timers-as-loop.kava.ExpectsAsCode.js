@@ -4,4 +4,4 @@ function lit(hour     )      {
   return hour - 18;
 }
 
-for (let hour      = 19; hour <= 22; hour++) console.log(`${hour}:00, ${lit(hour)} homes`);
+for (let hour      = 19; hour <= 22; hour++) print_line(`${hour}:00, ${lit(hour)} homes`);

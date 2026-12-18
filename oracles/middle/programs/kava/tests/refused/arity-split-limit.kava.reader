@@ -3,12 +3,11 @@ file	"arity-split-limit.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	5
+uses	4
 uses	0	{name="line", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=5, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=7, line=5, column=9, role=Field, code=Ordinary}
-uses	3	{name="line", index=9, line=5, column=13, role=Read, code=Ordinary}
-uses	4	{name="split", index=11, line=5, column=18, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=5, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="line", index=8, line=5, column=15, role=Read, code=Ordinary}
+uses	3	{name="split", index=10, line=5, column=20, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -16,9 +15,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
-sites	0	{index=7, kind=Called("log")}
-sites	1	{index=11, kind=Called("split")}
+sites	1
+sites	0	{index=10, kind=Called("split")}
 cost_claims	0
 loop_claims	0
 sizes	0

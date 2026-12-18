@@ -7,6 +7,6 @@ function at(a, b, n) {
   for (let i = 0; i < n; i++) sum = sum + a * b + i;
   return sum;
 }
-console.log(at(9007199254740991, 9007199254740991, 0));
-console.log(at(3, 4, 2));
-console.log(at(9007199254740991, 2, 1));
+console.log(`${at(9007199254740991, 9007199254740991, 0)}`);
+console.log(`${at(3, 4, 2)}`);
+console.log(`${at(9007199254740991, 2, 1)}`);

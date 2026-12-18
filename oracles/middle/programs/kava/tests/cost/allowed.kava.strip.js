@@ -50,4 +50,4 @@ function collected(xs) {
 
 
 
-console.log(reads([1, 2, 3]), pair([4, 5], [6]), collected([7, 8]));
+console.log(`${reads([1, 2, 3])} ${pair([4, 5], [6])} ${collected([7, 8])}`);

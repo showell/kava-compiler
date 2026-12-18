@@ -31,12 +31,12 @@ expression	9	15	20	Binary	i32
 expression	10	18	13	Binary	number
 expression	11	18	17	Binary	number
 expression	12	18	22	Binary	number
-expression	13	20	31	Call	i32
-expression	14	21	20	Call	i32
-expression	15	21	32	Call	i32
-expression	16	21	44	Call	i32
-expression	17	22	17	Call	number
-expression	18	23	19	Call	i32
+expression	13	20	33	Call	i32
+expression	14	21	22	Call	i32
+expression	15	21	36	Call	i32
+expression	16	21	50	Call	i32
+expression	17	22	19	Call	number
+expression	18	23	21	Call	i32
 expression	19	25	12	Binary	i32
 signatures	6
 signature	0	3	1	"square"	Proved(i32)	[("x", Proved(i32))]

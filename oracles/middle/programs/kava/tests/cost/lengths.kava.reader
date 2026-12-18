@@ -93,7 +93,7 @@ checked_edits	52	{start=1312, end=1318, text="{ const result ="}
 checked_edits	53	{start=1325, end=1325, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (lengths.kava, line 47)\"); return result; }"}
 checked_edits	54	{start=1329, end=1343, text="function $kava_size_down_plus"}
 body_wraps	0
-uses	84
+uses	82
 uses	0	{name="typed_array", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=22, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=7, line=6, column=30, role=Bound, code=Ordinary}
@@ -169,15 +169,13 @@ uses	71	{name="count", index=329, line=49, column=40, role=Updated, code=Ordinar
 uses	72	{name="count", index=333, line=50, column=10, role=Read, code=Ordinary}
 uses	73	{name="n", index=339, line=53, column=16, role=Bound, code=Ordinary}
 uses	74	{name="n", index=344, line=54, column=11, role=Read, code=Ordinary}
-uses	75	{name="console", index=350, line=57, column=1, role=Read, code=Ordinary}
-uses	76	{name="log", index=352, line=57, column=9, role=Field, code=Ordinary}
-uses	77	{name="typed_array", index=354, line=57, column=13, role=Read, code=Ordinary}
-uses	78	{name="typed_string", index=365, line=57, column=37, role=Read, code=Ordinary}
-uses	79	{name="literal", index=372, line=57, column=60, role=Read, code=Ordinary}
-uses	80	{name="console", index=378, line=58, column=1, role=Read, code=Ordinary}
-uses	81	{name="log", index=380, line=58, column=9, role=Field, code=Ordinary}
-uses	82	{name="down_to_length", index=382, line=58, column=13, role=Read, code=Ordinary}
-uses	83	{name="down_plus", index=393, line=58, column=40, role=Read, code=Ordinary}
+uses	75	{name="print_line", index=350, line=57, column=1, role=Read, code=Ordinary}
+uses	76	{name="typed_array", index=353, line=57, column=15, role=Read, code=Ordinary}
+uses	77	{name="typed_string", index=364, line=57, column=41, role=Read, code=Ordinary}
+uses	78	{name="literal", index=371, line=57, column=66, role=Read, code=Ordinary}
+uses	79	{name="print_line", index=378, line=58, column=1, role=Read, code=Ordinary}
+uses	80	{name="down_to_length", index=381, line=58, column=15, role=Read, code=Ordinary}
+uses	81	{name="down_plus", index=392, line=58, column=44, role=Read, code=Ordinary}
 constants	1
 constants	0	161
 ghost_names	0
@@ -205,9 +203,7 @@ loop_bodies	1	{line=18, first=117, past=120}
 loop_bodies	2	{line=29, first=189, past=192}
 loop_bodies	3	{line=39, first=254, past=257}
 loop_bodies	4	{line=49, first=329, past=332}
-sites	2
-sites	0	{index=352, kind=Called("log")}
-sites	1	{index=380, kind=Called("log")}
+sites	0
 cost_claims	5
 cost_claims	0	{name="typed_array", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=15, line=6, column=46}, body=Framed({open=405, close=496}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=6, index=3}, {name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=6, index=7}], result_said=true, bound_to=""}
 cost_claims	1	{name="typed_string", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=86, line=16, column=47}, body=Framed({open=611, close=701}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=16, index=76}, {name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, line=16, index=80}], result_said=true, bound_to=""}

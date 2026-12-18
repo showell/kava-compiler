@@ -10,4 +10,4 @@ for (let i = 0; i < 25; i++) {
   a11 = a12; a12 = a13; a13 = a14; a14 = a15; a15 = a16; a16 = a17; a17 = a18; a18 = a19; a19 = a20;
   a20 = "s";
 }
-console.log(a1);
+print_line(`${a1}`);

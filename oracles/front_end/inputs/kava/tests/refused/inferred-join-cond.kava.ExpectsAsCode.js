@@ -8,4 +8,4 @@ function g(ys          , c         )         {
   const out           = c ? ys : tmp;
   return out[2];
 }
-console.log(g(["a"], false));
+print_line(`${g(["a"], false)}`);

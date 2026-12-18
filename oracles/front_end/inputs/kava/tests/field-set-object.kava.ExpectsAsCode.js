@@ -5,4 +5,4 @@ function at(xs              , k     )             {
   return xs[k];
 }
 at(pair, 0).x = 9;
-console.log(pair[0].x);
+print_line(`${pair[0].x}`);

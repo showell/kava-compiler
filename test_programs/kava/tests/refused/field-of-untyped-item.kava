@@ -6,4 +6,4 @@ type Checksum = { sum: i32 };
 
 const ledgers = [1, 2].map(() => ({ sum: 7 }));
 const first: Checksum = { sum: ledgers[0].sum };
-console.log(first.sum);
+print_line(`${first.sum}`);

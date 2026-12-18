@@ -11,6 +11,6 @@ function total(items       )      {
 function main()       {
   const small        = [1, 2, 3];
   const large        = [1000000, -2000000];
-  console.log(total(small), total(large));
+  print_line(`${total(small)} ${total(large)}`);
 }
 main();

@@ -13,6 +13,6 @@ expression	0	4	21	Unary	i64
 expression	1	4	27	Binary	boolean
 expression	2	4	32	Step	i64
 expression	3	4	37	Step	i64
-expression	4	12	17	Call	i64
+expression	4	12	19	Call	i64
 signatures	1
 signature	0	2	1	"scan"	Proved(i64)	[("n", Proved(i64))]

@@ -59,6 +59,6 @@ for (let round = 1; round <= ROUNDS; round++) {
 // SUPPORTS reduce, over what is still alive
 const stillAlive = kept.reduce((total, p) => total + p.weight(), 0);
 // SUPPORTS template strings
-console.log(`${made} pieces made in ${ROUNDS} rounds, ${mostKept} kept alive at most`);
-console.log(`${kept.length} alive at the end, weighing ${stillAlive}; checksum ${sum}`);
-console.log("Now look at the memory link above.");
+print_line(`${made} pieces made in ${ROUNDS} rounds, ${mostKept} kept alive at most`);
+print_line(`${kept.length} alive at the end, weighing ${stillAlive}; checksum ${sum}`);
+print_line("Now look at the memory link above.");

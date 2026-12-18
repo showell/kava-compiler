@@ -13,7 +13,7 @@ function main(): void {
     if (i % 4 === 1) continue;
     a = a + `${i % n} `;
   }
-  console.log(a);
+  print_line(a);
   let t: i64 = 0;
   let b: string = "";
   for (let i: i64 = 0; i < 8; i++) {
@@ -29,7 +29,7 @@ function main(): void {
     t = t + i % n;
     b = b + `:${i % n} `;
   }
-  console.log(t, b);
+  print_line(`${t} ${b}`);
   let c: string = "";
   for (let k: i64 = 0; k < 3; k++) {
     for (let i: i64 = 0; i < 10; i++) {
@@ -38,7 +38,7 @@ function main(): void {
     }
     c = c + " ";
   }
-  console.log(c);
+  print_line(c);
   let d: string = "";
   for (let i: i64 = 0; i < 9; i++) {
     switch (i % n) {
@@ -52,7 +52,7 @@ function main(): void {
     }
     d = d + "| ";
   }
-  console.log(d);
+  print_line(d);
 }
 
 main();

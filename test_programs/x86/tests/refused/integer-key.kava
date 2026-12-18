@@ -4,4 +4,4 @@
 const byNumber = {};
 byNumber.name = "numbers";
 byNumber[4294967296] = "past the indexes";
-console.log(byNumber);
+print_line(`${byNumber}`);

@@ -9,4 +9,4 @@ function nameOf(a: Person): string {
 
 const people: Person[] = [{ id: 2, name: "bo" }, { id: 1, name: "ada" }];
 people.sort((a, b) => nameOf(a));
-console.log(people.length);
+print_line(`${people.length}`);

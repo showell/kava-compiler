@@ -4,4 +4,4 @@
 function joined(xs       )        {
   return xs.concat(5);
 }
-console.log(joined([1]));
+print_line(`${joined([1])}`);

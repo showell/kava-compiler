@@ -47,14 +47,14 @@ expression	15	37	31	Step	i64
 expression	16	37	36	Step	i64
 expression	17	46	14	Call	i64
 expression	18	46	17	Member	i64
-expression	19	53	23	Call	i64
-expression	20	53	24	ArrayLit	Items(i64)
-expression	21	53	33	Call	i64
-expression	22	53	34	ArrayLit	Items(i64)
-expression	23	53	45	Call	i64
-expression	24	53	46	ArrayLit	Items(i64)
-expression	25	53	58	Call	i64
-expression	26	53	59	ArrayLit	Items(i64)
+expression	19	53	25	Call	i64
+expression	20	53	26	ArrayLit	Items(i64)
+expression	21	53	37	Call	i64
+expression	22	53	38	ArrayLit	Items(i64)
+expression	23	53	51	Call	i64
+expression	24	53	52	ArrayLit	Items(i64)
+expression	25	53	66	Call	i64
+expression	26	53	67	ArrayLit	Items(i64)
 signatures	5
 signature	0	4	1	"difference"	Proved(i64)	[("ys", Proved(Items(i64)))]
 signature	1	14	1	"sum"	Proved(i64)	[("ys", Proved(Items(i64)))]

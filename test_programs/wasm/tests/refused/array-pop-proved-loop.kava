@@ -13,4 +13,4 @@ function shrink(a: i64[], n: i64): i64 {
   return a.length;
 }
 const a: i64[] = [1, 2, 3, 4];
-console.log(shrink(a, 4));
+print_line(`${shrink(a, 4)}`);

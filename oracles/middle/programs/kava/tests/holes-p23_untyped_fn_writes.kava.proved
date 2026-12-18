@@ -10,7 +10,7 @@ binding	1	7	9	i64
 expressions	3
 expression	0	1	19	ArrayLit	Items(i64)
 expression	1	7	20	Index	i64
-expression	2	10	14	Call	i64
+expression	2	10	16	Call	i64
 signatures	2
 signature	0	2	1	"f"	Unknown	[]
 signature	1	5	1	"g"	Proved(i64)	[]

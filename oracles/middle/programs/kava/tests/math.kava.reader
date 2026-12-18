@@ -10,8 +10,8 @@ strip_edits	5	{start=406, end=411, text=""}
 strip_edits	6	{start=495, end=500, text=""}
 strip_edits	7	{start=531, end=536, text=""}
 strip_edits	8	{start=562, end=567, text=""}
-strip_edits	9	{start=668, end=676, text=""}
-strip_edits	10	{start=719, end=727, text=""}
+strip_edits	9	{start=680, end=688, text=""}
+strip_edits	10	{start=731, end=739, text=""}
 checked_edits	20
 checked_edits	0	{start=301, end=306, text=""}
 checked_edits	1	{start=311, end=316, text=""}
@@ -29,12 +29,12 @@ checked_edits	12	{start=531, end=536, text=""}
 checked_edits	13	{start=551, end=551, text=" if (!($kava_is_i64(far))) $kava_fail(\"kava: type far: i64 failed (math.kava, line 14)\");"}
 checked_edits	14	{start=562, end=567, text=""}
 checked_edits	15	{start=585, end=585, text=" if (!($kava_is_i64(high))) $kava_fail(\"kava: type high: i64 failed (math.kava, line 15)\");"}
-checked_edits	16	{start=668, end=676, text=""}
-checked_edits	17	{start=707, end=707, text=" if (!(typeof root === \"number\")) $kava_fail(\"kava: type root: number failed (math.kava, line 17)\");"}
-checked_edits	18	{start=719, end=727, text=""}
-checked_edits	19	{start=760, end=760, text=" if (!(typeof least === \"number\")) $kava_fail(\"kava: type least: number failed (math.kava, line 18)\");"}
+checked_edits	16	{start=680, end=688, text=""}
+checked_edits	17	{start=719, end=719, text=" if (!(typeof root === \"number\")) $kava_fail(\"kava: type root: number failed (math.kava, line 17)\");"}
+checked_edits	18	{start=731, end=739, text=""}
+checked_edits	19	{start=772, end=772, text=" if (!(typeof least === \"number\")) $kava_fail(\"kava: type least: number failed (math.kava, line 18)\");"}
 body_wraps	0
-uses	53
+uses	51
 uses	0	{name="clamp", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="low", index=7, line=5, column=24, role=Bound, code=Ordinary}
@@ -69,25 +69,23 @@ uses	30	{name="high", index=97, line=15, column=7, role=Bound, code=Ordinary}
 uses	31	{name="Math", index=101, line=15, column=19, role=Read, code=Ordinary}
 uses	32	{name="max", index=103, line=15, column=24, role=Field, code=Ordinary}
 uses	33	{name="n", index=105, line=15, column=28, role=Read, code=Ordinary}
-uses	34	{name="console", index=110, line=16, column=1, role=Read, code=Ordinary}
-uses	35	{name="log", index=112, line=16, column=9, role=Field, code=Ordinary}
-uses	36	{name="clamp", index=114, line=16, column=13, role=Read, code=Ordinary}
-uses	37	{name="clamp", index=123, line=16, column=31, role=Read, code=Ordinary}
-uses	38	{name="rounded", index=133, line=16, column=49, role=Read, code=Ordinary}
-uses	39	{name="far", index=138, line=16, column=61, role=Read, code=Ordinary}
-uses	40	{name="high", index=140, line=16, column=66, role=Read, code=Ordinary}
-uses	41	{name="root", index=144, line=17, column=7, role=Bound, code=Ordinary}
-uses	42	{name="Math", index=148, line=17, column=22, role=Read, code=Ordinary}
-uses	43	{name="sqrt", index=150, line=17, column=27, role=Field, code=Ordinary}
-uses	44	{name="clamp", index=152, line=17, column=32, role=Read, code=Ordinary}
-uses	45	{name="least", index=163, line=18, column=7, role=Bound, code=Ordinary}
-uses	46	{name="Math", index=167, line=18, column=23, role=Read, code=Ordinary}
-uses	47	{name="min", index=169, line=18, column=28, role=Field, code=Ordinary}
-uses	48	{name="clamp", index=171, line=18, column=32, role=Read, code=Ordinary}
-uses	49	{name="console", index=183, line=19, column=1, role=Read, code=Ordinary}
-uses	50	{name="log", index=185, line=19, column=9, role=Field, code=Ordinary}
-uses	51	{name="root", index=187, line=19, column=13, role=Read, code=Ordinary}
-uses	52	{name="least", index=189, line=19, column=19, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=110, line=16, column=1, role=Read, code=Ordinary}
+uses	35	{name="clamp", index=113, line=16, column=15, role=Read, code=Ordinary}
+uses	36	{name="clamp", index=122, line=16, column=35, role=Read, code=Ordinary}
+uses	37	{name="rounded", index=132, line=16, column=55, role=Read, code=Ordinary}
+uses	38	{name="far", index=137, line=16, column=69, role=Read, code=Ordinary}
+uses	39	{name="high", index=139, line=16, column=76, role=Read, code=Ordinary}
+uses	40	{name="root", index=144, line=17, column=7, role=Bound, code=Ordinary}
+uses	41	{name="Math", index=148, line=17, column=22, role=Read, code=Ordinary}
+uses	42	{name="sqrt", index=150, line=17, column=27, role=Field, code=Ordinary}
+uses	43	{name="clamp", index=152, line=17, column=32, role=Read, code=Ordinary}
+uses	44	{name="least", index=163, line=18, column=7, role=Bound, code=Ordinary}
+uses	45	{name="Math", index=167, line=18, column=23, role=Read, code=Ordinary}
+uses	46	{name="min", index=169, line=18, column=28, role=Field, code=Ordinary}
+uses	47	{name="clamp", index=171, line=18, column=32, role=Read, code=Ordinary}
+uses	48	{name="print_line", index=183, line=19, column=1, role=Read, code=Ordinary}
+uses	49	{name="root", index=186, line=19, column=15, role=Read, code=Ordinary}
+uses	50	{name="least", index=188, line=19, column=23, role=Read, code=Ordinary}
 constants	5
 constants	0	77
 constants	1	85
@@ -101,7 +99,7 @@ bodies	2
 bodies	0	{first=18, past=35}
 bodies	1	{first=46, past=75}
 loop_bodies	0
-sites	12
+sites	10
 sites	0	{index=21, kind=Called("min")}
 sites	1	{index=25, kind=Called("max")}
 sites	2	{index=49, kind=Called("floor")}
@@ -110,10 +108,8 @@ sites	4	{index=63, kind=Called("trunc")}
 sites	5	{index=70, kind=Called("ceil")}
 sites	6	{index=91, kind=Called("abs")}
 sites	7	{index=103, kind=Called("max")}
-sites	8	{index=112, kind=Called("log")}
-sites	9	{index=150, kind=Called("sqrt")}
-sites	10	{index=169, kind=Called("min")}
-sites	11	{index=185, kind=Called("log")}
+sites	8	{index=150, kind=Called("sqrt")}
+sites	9	{index=169, kind=Called("min")}
 cost_claims	0
 loop_claims	0
 sizes	0

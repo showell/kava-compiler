@@ -15,6 +15,6 @@ function main(): void {
     const s = r.name + rename(r);
     total = total + s.length;
   }
-  console.log(total, r.name);
+  print_line(`${total} ${r.name}`);
 }
 main();

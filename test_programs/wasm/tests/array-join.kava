@@ -9,13 +9,13 @@ function digits(n) {
 }
 
 const words = ["one", "two", "three"];
-console.log(words.join(", "), words.join("").length, words.join(" -- "));
-console.log(["solo"].join("+"), ["", ""].join("|"), ["", "", ""].join("").length);
+print_line(`${words.join(", ")} ${words.join("").length} ${words.join(" -- ")}`);
+print_line(`${["solo"].join("+")} ${["", ""].join("|")} ${["", "", ""].join("").length}`);
 const empty = digits(0);
-console.log("[" + empty.join(",") + "]", empty.join(",").length);
-console.log(digits(12).join(""), digits(12).join("").length);
-console.log(digits(5).join(" < "));
+print_line(`${"[" + empty.join(",") + "]"} ${empty.join(",").length}`);
+print_line(`${digits(12).join("")} ${digits(12).join("").length}`);
+print_line(`${digits(5).join(" < ")}`);
 const odd = ["é", "日本", "😀", "a"];
-console.log(odd.join("·"), odd.join("·").length, odd.join("😀").length);
+print_line(`${odd.join("·")} ${odd.join("·").length} ${odd.join("😀").length}`);
 const twice = [words.join("/"), odd.join(""), digits(3).join("")];
-console.log(twice.join(" | "), twice.join(" | ").length);
+print_line(`${twice.join(" | ")} ${twice.join(" | ").length}`);

@@ -53,24 +53,24 @@ function main(): void {
     pens.push(pen);
   }
   const third = pens[2].prev;
-  console.log(pen.x, pen.prev.tag === "After", third.tag === "After" ? third.char : 0, pens.length);
+  print_line(`${pen.x} ${pen.prev.tag === "After"} ${third.tag === "After" ? third.char : 0} ${pens.length}`);
   const ps = pieces("line one\nline two\nend");
   let breaks: i64 = 0;
   for (const piece of ps) {
     if (piece.tag === "Break") breaks = breaks + piece.start;
   }
-  console.log(widths(ps), breaks, ps.length);
+  print_line(`${widths(ps)} ${breaks} ${ps.length}`);
   ps[1] = { tag: "Word", start: 99, len: 1, width: 7.25, last: false };
   const first = ps[0];
   const head = ps.slice(0, 2);
-  console.log(widths(ps), first.tag === "Word" ? first.len : -1, widths(head), head.length);
+  print_line(`${widths(ps)} ${first.tag === "Word" ? first.len : -1} ${widths(head)} ${head.length}`);
   const named: Named[] = [{ name: "a", fit: { tag: "Prefix", len: 4 } }, { name: "b", fit: { tag: "NoRoom" } }];
   let lens: i64 = 0;
   for (const n of named) lens = lens + lengthOf(n.fit);
   const m: Map<string, Fit> = new Map();
   m.set("x", { tag: "Prefix", len: 30 });
   m.set("y", { tag: "NoRoom" });
-  console.log(lens, named[1].name, lengthOf(m.get("x")) + lengthOf(m.get("y")));
+  print_line(`${lens} ${named[1].name} ${lengthOf(m.get("x")) + lengthOf(m.get("y"))}`);
 }
 
 main();

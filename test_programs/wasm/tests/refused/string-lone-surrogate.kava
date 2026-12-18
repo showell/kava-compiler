@@ -3,4 +3,4 @@
 // front end refuses the escape. Its near miss is string-char-codes, whose 😀
 // is the pair written as itself.
 const s: string = "\uD83D";
-console.log(s.length, s.charCodeAt(0));
+print_line(`${s.length} ${s.charCodeAt(0)}`);

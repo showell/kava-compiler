@@ -11,7 +11,7 @@ checked_edits	2	{start=363, end=363, text=" if (!((Array.isArray(rows) && rows.e
 checked_edits	3	{start=373, end=378, text=""}
 checked_edits	4	{start=383, end=383, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (words-fallback-walked-rows.kava, line 8)\");"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="main", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=8, line=7, column=9, role=Bound, code=Ordinary}
 uses	2	{name="sum", index=29, line=8, column=7, role=Bound, code=Ordinary}
@@ -22,12 +22,11 @@ uses	6	{name="row", index=48, line=10, column=21, role=Read, code=Ordinary}
 uses	7	{name="sum", index=50, line=10, column=26, role=Assigned, code=Ordinary}
 uses	8	{name="sum", index=52, line=10, column=32, role=Read, code=Ordinary}
 uses	9	{name="x", index=54, line=10, column=38, role=Read, code=Ordinary}
-uses	10	{name="console", index=57, line=12, column=3, role=Read, code=Ordinary}
-uses	11	{name="log", index=59, line=12, column=11, role=Field, code=Ordinary}
-uses	12	{name="sum", index=61, line=12, column=15, role=Read, code=Ordinary}
-uses	13	{name="rows", index=63, line=12, column=20, role=Read, code=Ordinary}
-uses	14	{name="length", index=65, line=12, column=25, role=Field, code=Ordinary}
-uses	15	{name="main", index=69, line=14, column=1, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=57, line=12, column=3, role=Read, code=Ordinary}
+uses	11	{name="sum", index=60, line=12, column=17, role=Read, code=Ordinary}
+uses	12	{name="rows", index=62, line=12, column=24, role=Read, code=Ordinary}
+uses	13	{name="length", index=64, line=12, column=29, role=Field, code=Ordinary}
+uses	14	{name="main", index=69, line=14, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	8
 constants	1	38
@@ -42,9 +41,8 @@ bodies	0	{first=7, past=68}
 loop_bodies	2
 loop_bodies	0	{line=10, first=50, past=56}
 loop_bodies	1	{line=9, first=42, past=57}
-sites	2
+sites	1
 sites	0	{index=52, kind=GrownBy("sum")}
-sites	1	{index=59, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

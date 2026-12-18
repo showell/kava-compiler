@@ -20,16 +20,16 @@ function main() {
   const empty = []; if (!((Array.isArray(empty) && empty.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type empty: i64[] failed (words-i64.kava, line 20)");
   console.log(empty.length, total(empty));
   const few = [9007199254740991, -9007199254740991, 0, -1]; if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type few: i64[] failed (words-i64.kava, line 22)");
-  console.log(few.length, $kava_item(few, (0), "`[]`", "words-i64.kava, line 23, column 30"), $kava_item(few, (1), "`[]`", "words-i64.kava, line 23, column 38"), $kava_item(few, (2), "`[]`", "words-i64.kava, line 23, column 46"), $kava_item(few, (3), "`[]`", "words-i64.kava, line 23, column 54"));
+  console.log(few.length, $kava_item(few, (0), "`[]`", "words-i64.kava, line 23, column 34"), $kava_item(few, (1), "`[]`", "words-i64.kava, line 23, column 44"), $kava_item(few, (2), "`[]`", "words-i64.kava, line 23, column 54"), $kava_item(few, (3), "`[]`", "words-i64.kava, line 23, column 64"));
   $kava_slot(few, (2), "`[]`", "words-i64.kava, line 24, column 6").item = 42;
   $kava_slot(few, (few.length), "`[]`", "words-i64.kava, line 25, column 6").item = -7;
-  console.log(few.length, $kava_item(few, (2), "`[]`", "words-i64.kava, line 26, column 30"), $kava_item(few, (4), "`[]`", "words-i64.kava, line 26, column 38"), $kava_i64($kava_item(few, (0), "`[]`", "words-i64.kava, line 26, column 46") + $kava_item(few, (1), "`[]`", "words-i64.kava, line 26, column 55"), "`+`", "words-i64.kava, line 26, column 50"));
+  console.log(few.length, $kava_item(few, (2), "`[]`", "words-i64.kava, line 26, column 34"), $kava_item(few, (4), "`[]`", "words-i64.kava, line 26, column 44"), $kava_i64($kava_item(few, (0), "`[]`", "words-i64.kava, line 26, column 54") + $kava_item(few, (1), "`[]`", "words-i64.kava, line 26, column 63"), "`+`", "words-i64.kava, line 26, column 58"));
   const sizes = [3, 4, 5, 8, 9, 33]; if (!((Array.isArray(sizes) && sizes.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type sizes: i64[] failed (words-i64.kava, line 27)");
   let k = 0; if (!($kava_is_i64(k))) $kava_fail("kava: type k: i64 failed (words-i64.kava, line 28)");
   while (k < sizes.length) {
     const n = $kava_item(sizes, (k), "`[]`", "words-i64.kava, line 30, column 25"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (words-i64.kava, line 30)");
     const g = grown(n); if (!((Array.isArray(g) && g.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type g: i64[] failed (words-i64.kava, line 31)");
-    console.log(n, g.length, total(g), $kava_item(g, ($kava_i64(n - 1, "`-`", "words-i64.kava, line 32, column 44")), "`[]`", "words-i64.kava, line 32, column 41"), g.push(n), g.length, $kava_item(g, (n), "`[]`", "words-i64.kava, line 32, column 72"));
+    console.log(n, g.length, total(g), $kava_item(g, ($kava_i64(n - 1, "`-`", "words-i64.kava, line 32, column 52")), "`[]`", "words-i64.kava, line 32, column 49"), g.push(n), g.length, $kava_item(g, (n), "`[]`", "words-i64.kava, line 32, column 86"));
     k = $kava_i64(k + 1, "`+`", "words-i64.kava, line 33, column 11");
   }
 }

@@ -3,4 +3,4 @@ own const m = new Map([["a", [1]]]);
 own let s = "x";
 expect m.take("a").length === 1;
 s += "y";
-console.log(m.size, s);
+print_line(`${m.size} ${s}`);

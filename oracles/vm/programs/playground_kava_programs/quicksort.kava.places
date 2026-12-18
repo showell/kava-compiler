@@ -40,10 +40,11 @@ code 3 (main): form Ordinary
 declaration 0 2:7
 0  MakeClosure 4:1
 12  MakeArray 2:17
-15  MethodLookup 12:12
-16  LoadBoxed 12:13
-17  LoadBoxed 12:23
-18  Call 12:22
-19  CallMethod 12:12
+15  LoadBoxed 12:12
+16  LoadBoxed 12:22
+17  Call 12:21
+18  MethodLookup 12:35
+20  CallMethod 12:35
+21  Call 12:11
 frame none
 [exit 0]

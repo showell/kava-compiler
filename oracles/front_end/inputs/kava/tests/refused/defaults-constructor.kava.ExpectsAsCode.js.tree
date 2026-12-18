@@ -127,28 +127,29 @@ a	35	at	2	1
 a	30	at	2	1
 n	1	statements	Expression
 n	56	1	Call
-n	57	1	Member
-n	58	1	Name
-a	59	1	console
-a	59	2	Global	0
-a	59	3	7	1
-a	58	2	log
-a	58	3	7	8
+n	57	1	Name
+a	58	1	print_line
+a	58	2	Global	19
+a	58	3	7	1
 n	57	2	Single
-n	60	1	Member
+n	59	1	Template
+a	60	1	
+a	60	1	
+n	60	2	Member
 n	61	1	Call
 n	62	1	Name
 a	63	1	Counter
 a	63	2	Local	0	2
-a	63	3	7	17
+a	63	3	7	19
 n	62	2	Single
 n	64	1	Number
 a	65	1	4000000000000000
 a	65	2	Integer
-a	62	3	7	13
+a	62	3	7	15
 a	61	2	count
-a	61	3	7	27
-a	57	3	7	12
+a	61	3	7	29
+a	60	3	7	13
+a	57	3	7	11
 n	1	scoping	Scoped
 a	66	1	#methods Counter
 a	66	1	#construct Counter

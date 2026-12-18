@@ -3,7 +3,7 @@ file	"bitwise-value-undefined.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	13
+uses	12
 uses	0	{name="items", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="undefined", index=11, line=5, column=37, role=Read, code=Ordinary}
 uses	2	{name="i", index=17, line=6, column=10, role=Bound, code=Ordinary}
@@ -11,12 +11,11 @@ uses	3	{name="i", index=21, line=6, column=17, role=Read, code=Ordinary}
 uses	4	{name="items", index=23, line=6, column=21, role=Read, code=Ordinary}
 uses	5	{name="length", index=25, line=6, column=27, role=Field, code=Ordinary}
 uses	6	{name="i", index=27, line=6, column=35, role=Updated, code=Ordinary}
-uses	7	{name="console", index=31, line=7, column=3, role=Read, code=Ordinary}
-uses	8	{name="log", index=33, line=7, column=11, role=Field, code=Ordinary}
-uses	9	{name="items", index=36, line=7, column=16, role=Read, code=Ordinary}
-uses	10	{name="i", index=38, line=7, column=22, role=Read, code=Ordinary}
-uses	11	{name="items", index=41, line=7, column=26, role=Read, code=Ordinary}
-uses	12	{name="i", index=43, line=7, column=32, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=31, line=7, column=3, role=Read, code=Ordinary}
+uses	8	{name="items", index=35, line=7, column=18, role=Read, code=Ordinary}
+uses	9	{name="i", index=37, line=7, column=24, role=Read, code=Ordinary}
+uses	10	{name="items", index=40, line=7, column=30, role=Read, code=Ordinary}
+uses	11	{name="i", index=42, line=7, column=36, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -26,8 +25,7 @@ loops	0	{first=14, past=50}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=6, first=30, past=50}
-sites	1
-sites	0	{index=33, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

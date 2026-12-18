@@ -70,7 +70,7 @@ function digit_sum(n) {
   return sum;
 }
 
-console.log(clamp(5, 0, 3), clamp(-2, 0, 3), span(2, 7, 10), span(8, 3, 10));
-console.log(before(4, 10), next(41), total(10), fill(0, 3, 3));
-console.log(clipped(7, 2, 10), clipped(-4, 30, 10), clipped(20, 30, 10));
-console.log(digit_sum(255), digit_sum(0));
+console.log(`${clamp(5, 0, 3)} ${clamp(-2, 0, 3)} ${span(2, 7, 10)} ${span(8, 3, 10)}`);
+console.log(`${before(4, 10)} ${next(41)} ${total(10)} ${fill(0, 3, 3)}`);
+console.log(`${clipped(7, 2, 10)} ${clipped(-4, 30, 10)} ${clipped(20, 30, 10)}`);
+console.log(`${digit_sum(255)} ${digit_sum(0)}`);

@@ -5,6 +5,6 @@
 function main() {
   const h = { items: [5, 6] };
   h.items.push(7);
-  console.log(h.items.length, h.items[2]);
+  console.log(`${h.items.length} ${h.items[2]}`);
 }
 main();

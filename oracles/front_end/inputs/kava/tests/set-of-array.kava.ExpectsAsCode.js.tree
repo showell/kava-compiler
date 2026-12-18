@@ -146,19 +146,23 @@ a	57	3	15	25
 a	53	at	15	7
 n	1	statements	Expression
 n	67	1	Call
-n	68	1	Member
-n	69	1	Name
-a	70	1	console
-a	70	2	Global	0
-a	70	3	16	1
-a	69	2	log
-a	69	3	16	8
+n	68	1	Name
+a	69	1	print_line
+a	69	2	Global	19
+a	69	3	16	1
 n	68	2	Single
-n	71	1	Call
+n	70	1	Template
+a	71	1	
+a	71	1	 
+a	71	1	 
+a	71	1	 
+a	71	1	 
+a	71	1	
+n	71	2	Call
 n	72	1	Name
 a	73	1	distinct
 a	73	2	Local	0	0
-a	73	3	16	13
+a	73	3	16	15
 n	72	2	Single
 n	74	1	ArrayLit
 n	75	1	Single
@@ -177,49 +181,50 @@ n	75	1	Single
 n	82	1	Number
 a	83	1	4008000000000000
 a	83	2	Integer
-a	75	2	16	22
-a	72	3	16	21
-n	68	2	Single
-n	84	1	Member
-n	85	1	Name
-a	86	1	kept
-a	86	2	Local	0	2
-a	86	3	16	37
-a	85	2	size
+a	75	2	16	24
+a	72	3	16	23
+n	71	2	Member
+n	84	1	Name
+a	85	1	kept
+a	85	2	Local	0	2
 a	85	3	16	41
-n	68	2	Single
-n	87	1	Call
-n	88	1	Member
-n	89	1	Name
-a	90	1	kept
-a	90	2	Local	0	2
-a	90	3	16	48
-a	89	2	has
-a	89	3	16	52
-n	88	2	Single
-n	91	1	Text
-a	92	1	c
-a	88	3	16	56
-n	68	2	Single
-n	93	1	Member
-n	94	1	Name
-a	95	1	small
-a	95	2	Local	0	3
-a	95	3	16	63
-a	94	2	size
-a	94	3	16	68
-n	68	2	Single
-n	96	1	Member
-n	97	1	Name
-a	98	1	words
-a	98	2	Local	0	1
-a	98	3	16	75
-a	97	2	length
-a	97	3	16	80
-a	68	3	16	12
+a	84	2	size
+a	84	3	16	45
+n	71	2	Call
+n	86	1	Member
+n	87	1	Name
+a	88	1	kept
+a	88	2	Local	0	2
+a	88	3	16	54
+a	87	2	has
+a	87	3	16	58
+n	86	2	Single
+n	89	1	Text
+a	90	1	c
+a	86	3	16	62
+n	71	2	Member
+n	91	1	Name
+a	92	1	small
+a	92	2	Local	0	3
+a	92	3	16	71
+a	91	2	size
+a	91	3	16	76
+n	71	2	Member
+n	93	1	Name
+a	94	1	words
+a	94	2	Local	0	1
+a	94	3	16	85
+a	93	2	length
+a	93	3	16	90
+a	71	3	16	13
+a	71	3	16	39
+a	71	3	16	52
+a	71	3	16	69
+a	71	3	16	83
+a	68	3	16	11
 n	1	scoping	Scoped
-a	99	1	distinct
-a	99	1	words
-a	99	1	kept
-a	99	1	small
+a	95	1	distinct
+a	95	1	words
+a	95	1	kept
+a	95	1	small
 a	1	capture	Captures

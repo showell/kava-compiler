@@ -11,4 +11,4 @@ function outer(x: i32): i32 {
   };
   return twice();
 }
-console.log(outer(3));
+print_line(`${outer(3)}`);

@@ -4,4 +4,4 @@
 function joined(xs: i64[], ys: i32[]): i64[] {
   return xs.concat(ys);
 }
-console.log(joined([1], [2]));
+print_line(`${joined([1], [2])}`);

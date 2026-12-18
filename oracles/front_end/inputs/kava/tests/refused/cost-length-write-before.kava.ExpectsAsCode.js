@@ -9,4 +9,4 @@ function main(xs       , k     , rs                 )                           
               
                                                                     
  
-console.log(main([1, 2, 3], 2, { length: 0 }));
+print_line(`${main([1, 2, 3], 2, { length: 0 })}`);

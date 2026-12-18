@@ -39,10 +39,10 @@ function kept(xs           )      {
   return called * 10000 + next * 100 + twice;
 }
 const xs            = [true, false, true, true, false, true];
-console.log(bounded(xs, true, 9), bounded(xs, false, 9), bounded(xs, true, 0));
-console.log(between(2, 8), between(8, 2), between(0, 10));
-console.log(trees(xs), trees([]));
-console.log(kept(xs));
+print_line(`${bounded(xs, true, 9)} ${bounded(xs, false, 9)} ${bounded(xs, true, 0)}`);
+print_line(`${between(2, 8)} ${between(8, 2)} ${between(0, 10)}`);
+print_line(`${trees(xs)} ${trees([])}`);
+print_line(`${kept(xs)}`);
 // An empty array, the last one made, read past its end only while the test
 // is false: the branch-free read loads nothing of the array.
 function guarded(xs           , flag         , from     , n     )      {
@@ -60,6 +60,6 @@ function positive(ys          , flag         , n     )      {
   return count;
 }
 const noNumbers           = [];
-console.log(positive(noNumbers, false, 5));
+print_line(`${positive(noNumbers, false, 5)}`);
 const last            = [];
-console.log(guarded(last, false, 0, 5), guarded(last, false, 3000000000, 5));
+print_line(`${guarded(last, false, 0, 5)} ${guarded(last, false, 3000000000, 5)}`);

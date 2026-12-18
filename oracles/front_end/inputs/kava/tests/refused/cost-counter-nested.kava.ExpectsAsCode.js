@@ -13,4 +13,4 @@ function f(xs       , ys       )                                {
            
                                                                                           
  
-console.log(f([1], [2]));
+print_line(`${f([1], [2])}`);

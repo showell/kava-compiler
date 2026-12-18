@@ -31,12 +31,12 @@ function names(people: { first: string, last: string }[]): string[] {
 const xs: number[] = [1.5, 2, 3];
 xs.push(4);
 xs[0] = 0.5;
-console.log(total(xs), xs.length, xs.includes(2), xs.indexOf(3), xs.join("-"));
-console.log(evens(9));
+print_line(`${total(xs)} ${xs.length} ${xs.includes(2)} ${xs.indexOf(3)} ${xs.join("-")}`);
+print_line(evens(9).join(","));
 const account: { owner: string, balance: i64 } = { owner: "ada", balance: 100 };
-console.log(withdraw(account, 30));
+print_line(`${withdraw(account, 30).owner} ${withdraw(account, 30).balance}`);
 deposit(account, 5);
-console.log(account.balance);
-console.log(names([{ first: "Ada", last: "Lovelace" }, { first: "Alan", last: "Turing" }]));
+print_line(`${account.balance}`);
+print_line(names([{ first: "Ada", last: "Lovelace" }, { first: "Alan", last: "Turing" }]).join(","));
 deposit(account, 9007199254740991);
-console.log(account.balance);
+print_line(`${account.balance}`);

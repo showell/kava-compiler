@@ -2,8 +2,8 @@ kava-found 1
 moves	0
 appends	0
 takes	2
-take	0	6	20
-take	1	6	32
+take	0	6	22
+take	1	6	34
 take-calls	2
-take-call	0	6	25
-take-call	1	6	37
+take-call	0	6	27
+take-call	1	6	39

@@ -2,6 +2,6 @@
 const ws: i64[] = [7, 8];
 let i: i64 = 0;
 ws[i] = 9;
-console.log(ws[0], ws.length);
+print_line(`${ws[0]} ${ws.length}`);
 i = i - 1;
 ws[i] = 10;

@@ -7,4 +7,4 @@ function add(a     , b     )      {
     return 0;
   }
 }
-console.log(add(1, 2));
+print_line(`${add(1, 2)}`);

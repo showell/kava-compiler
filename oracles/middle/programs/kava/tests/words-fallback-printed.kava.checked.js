@@ -5,7 +5,7 @@
 function main() {
   const few = [1, -2, 3]; if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type few: i64[] failed (words-fallback-printed.kava, line 6)");
   few.push(4);
-  console.log(few, few.length, $kava_item(few, (3), "`[]`", "words-fallback-printed.kava, line 8, column 35"));
+  console.log(few, few.length, $kava_item(few, (3), "`[]`", "words-fallback-printed.kava, line 8, column 51"));
 }
 main();
 function $kava_fail(message) {

@@ -21,9 +21,9 @@ expression	3	11	14	Call	i32
 expression	4	11	18	Binary	i32
 expression	5	11	25	Call	i32
 expression	6	11	28	Member	i64
-expression	7	16	17	Call	i32
-expression	8	16	26	Call	i32
-expression	9	16	27	ArrayLit	Items(i32)
+expression	7	16	19	Call	i32
+expression	8	16	30	Call	i32
+expression	9	16	31	ArrayLit	Items(i32)
 signatures	2
 signature	0	2	1	"scan"	Proved(i32)	[("k", Proved(i32))]
 signature	1	10	1	"rows"	Proved(i32)	[("xs", Proved(Items(i32))), ("k", Proved(i32)), ("length", Proved(i32))]

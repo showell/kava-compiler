@@ -14,21 +14,19 @@ checked_edits	4	{start=247, end=247, text=" if (!(typeof result === \"boolean\")
 checked_edits	5	{start=261, end=272, text=""}
 checked_edits	6	{start=295, end=295, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (bytes-outside.kava, line 5)\");"}
 body_wraps	0
-uses	14
+uses	12
 uses	0	{name="at", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="flags", index=3, line=4, column=13, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=4, column=31, role=Bound, code=Ordinary}
 uses	3	{name="flags", index=17, line=4, column=57, role=Read, code=Ordinary}
 uses	4	{name="i", index=19, line=4, column=63, role=Read, code=Ordinary}
 uses	5	{name="flags", index=24, line=5, column=7, role=Bound, code=Ordinary}
-uses	6	{name="console", index=38, line=6, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=40, line=6, column=9, role=Field, code=Ordinary}
-uses	8	{name="at", index=42, line=6, column=13, role=Read, code=Ordinary}
-uses	9	{name="flags", index=44, line=6, column=16, role=Read, code=Ordinary}
-uses	10	{name="console", index=50, line=7, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=52, line=7, column=9, role=Field, code=Ordinary}
-uses	12	{name="at", index=54, line=7, column=13, role=Read, code=Ordinary}
-uses	13	{name="flags", index=56, line=7, column=16, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=38, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="at", index=41, line=6, column=15, role=Read, code=Ordinary}
+uses	8	{name="flags", index=43, line=6, column=18, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=50, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="at", index=53, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="flags", index=55, line=7, column=18, role=Read, code=Ordinary}
 constants	1
 constants	0	24
 ghost_names	0
@@ -37,9 +35,7 @@ loops	0
 bodies	1
 bodies	0	{first=16, past=22}
 loop_bodies	0
-sites	2
-sites	0	{index=40, kind=Called("log")}
-sites	1	{index=52, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

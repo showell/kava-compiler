@@ -11,7 +11,7 @@ strip_edits	6	{start=418, end=429, text=""}
 strip_edits	7	{start=452, end=457, text=""}
 strip_edits	8	{start=471, end=479, text=""}
 strip_edits	9	{start=496, end=501, text=""}
-strip_edits	10	{start=633, end=644, text=""}
+strip_edits	10	{start=639, end=650, text=""}
 checked_edits	18
 checked_edits	0	{start=145, end=150, text=""}
 checked_edits	1	{start=151, end=162, text=""}
@@ -29,10 +29,10 @@ checked_edits	12	{start=462, end=462, text=" if (!($kava_is_i32(count))) $kava_f
 checked_edits	13	{start=471, end=479, text=""}
 checked_edits	14	{start=485, end=485, text=" if (!(typeof list === \"string\")) $kava_fail(\"kava: type list: string failed (array-booleans.kava, line 16)\");"}
 checked_edits	15	{start=496, end=501, text=""}
-checked_edits	16	{start=633, end=644, text=""}
-checked_edits	17	{start=667, end=667, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (array-booleans.kava, line 24)\");"}
+checked_edits	16	{start=639, end=650, text=""}
+checked_edits	17	{start=673, end=673, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (array-booleans.kava, line 24)\");"}
 body_wraps	0
-uses	64
+uses	61
 uses	0	{name="sieve", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
 uses	2	{name="prime", index=13, line=4, column=9, role=Bound, code=Ordinary}
@@ -76,27 +76,24 @@ uses	39	{name="count", index=161, line=19, column=5, role=Updated, code=Ordinary
 uses	40	{name="list", index=164, line=20, column=5, role=Assigned, code=Ordinary}
 uses	41	{name="list", index=166, line=20, column=12, role=Read, code=Ordinary}
 uses	42	{name="i", index=168, line=20, column=19, role=Read, code=Ordinary}
-uses	43	{name="console", index=174, line=23, column=1, role=Read, code=Ordinary}
-uses	44	{name="log", index=176, line=23, column=9, role=Field, code=Ordinary}
-uses	45	{name="count", index=178, line=23, column=13, role=Read, code=Ordinary}
-uses	46	{name="list", index=180, line=23, column=20, role=Read, code=Ordinary}
-uses	47	{name="flags", index=184, line=24, column=7, role=Bound, code=Ordinary}
-uses	48	{name="flags", index=198, line=25, column=1, role=Read, code=Ordinary}
-uses	49	{name="push", index=200, line=25, column=7, role=Field, code=Ordinary}
-uses	50	{name="flags", index=203, line=25, column=13, role=Read, code=Ordinary}
-uses	51	{name="flags", index=209, line=26, column=1, role=Read, code=Ordinary}
-uses	52	{name="flags", index=214, line=26, column=12, role=Read, code=Ordinary}
-uses	53	{name="flags", index=221, line=26, column=33, role=Read, code=Ordinary}
-uses	54	{name="f", index=231, line=27, column=12, role=Bound, code=Ordinary}
-uses	55	{name="flags", index=233, line=27, column=17, role=Read, code=Ordinary}
-uses	56	{name="console", index=235, line=27, column=24, role=Read, code=Ordinary}
-uses	57	{name="log", index=237, line=27, column=32, role=Field, code=Ordinary}
-uses	58	{name="f", index=239, line=27, column=36, role=Read, code=Ordinary}
-uses	59	{name="console", index=242, line=28, column=1, role=Read, code=Ordinary}
-uses	60	{name="log", index=244, line=28, column=9, role=Field, code=Ordinary}
-uses	61	{name="flags", index=246, line=28, column=13, role=Read, code=Ordinary}
-uses	62	{name="flags", index=253, line=28, column=32, role=Read, code=Ordinary}
-uses	63	{name="length", index=255, line=28, column=38, role=Field, code=Ordinary}
+uses	43	{name="print_line", index=174, line=23, column=1, role=Read, code=Ordinary}
+uses	44	{name="count", index=177, line=23, column=15, role=Read, code=Ordinary}
+uses	45	{name="list", index=179, line=23, column=24, role=Read, code=Ordinary}
+uses	46	{name="flags", index=184, line=24, column=7, role=Bound, code=Ordinary}
+uses	47	{name="flags", index=198, line=25, column=1, role=Read, code=Ordinary}
+uses	48	{name="push", index=200, line=25, column=7, role=Field, code=Ordinary}
+uses	49	{name="flags", index=203, line=25, column=13, role=Read, code=Ordinary}
+uses	50	{name="flags", index=209, line=26, column=1, role=Read, code=Ordinary}
+uses	51	{name="flags", index=214, line=26, column=12, role=Read, code=Ordinary}
+uses	52	{name="flags", index=221, line=26, column=33, role=Read, code=Ordinary}
+uses	53	{name="f", index=231, line=27, column=12, role=Bound, code=Ordinary}
+uses	54	{name="flags", index=233, line=27, column=17, role=Read, code=Ordinary}
+uses	55	{name="print_line", index=235, line=27, column=24, role=Read, code=Ordinary}
+uses	56	{name="f", index=238, line=27, column=38, role=Read, code=Ordinary}
+uses	57	{name="print_line", index=242, line=28, column=1, role=Read, code=Ordinary}
+uses	58	{name="flags", index=245, line=28, column=15, role=Read, code=Ordinary}
+uses	59	{name="flags", index=252, line=28, column=36, role=Read, code=Ordinary}
+uses	60	{name="length", index=254, line=28, column=42, role=Field, code=Ordinary}
 constants	4
 constants	0	13
 constants	1	109
@@ -118,14 +115,11 @@ loop_bodies	1	{line=8, first=95, past=102}
 loop_bodies	2	{line=6, first=65, past=104}
 loop_bodies	3	{line=17, first=152, past=174}
 loop_bodies	4	{line=27, first=235, past=242}
-sites	7
+sites	4
 sites	0	{index=40, kind=Called("push")}
 sites	1	{index=91, kind=GrownBy("j")}
 sites	2	{index=166, kind=GrownBy("list")}
-sites	3	{index=176, kind=Called("log")}
-sites	4	{index=200, kind=Called("push")}
-sites	5	{index=237, kind=Called("log")}
-sites	6	{index=244, kind=Called("log")}
+sites	3	{index=200, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0

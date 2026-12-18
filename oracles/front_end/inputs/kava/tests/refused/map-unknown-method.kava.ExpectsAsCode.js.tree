@@ -36,28 +36,30 @@ a	15	names	v
 a	15	names	k
 n	15	statements	Return
 n	17	1	Call
-n	18	1	Member
-n	19	1	Name
-a	20	1	console
-a	20	2	Global	0
-a	20	3	4	21
-a	19	2	log
-a	19	3	4	28
+n	18	1	Name
+a	19	1	print_line
+a	19	2	Global	19
+a	19	3	4	21
 n	18	2	Single
-n	21	1	Name
+n	20	1	Template
+a	21	1	
+a	21	1	 
+a	21	1	
+n	21	2	Name
 a	22	1	k
 a	22	2	Local	0	1
-a	22	3	4	33
-n	18	2	Single
-n	23	1	Name
-a	24	1	v
-a	24	2	Local	0	0
-a	24	3	4	36
-a	18	3	4	32
+a	22	3	4	35
+n	21	2	Name
+a	23	1	v
+a	23	2	Local	0	0
+a	23	3	4	40
+a	21	3	4	33
+a	21	3	4	38
+a	18	3	4	31
 a	15	capture	CapturesNothing
 a	15	form	Ordinary
 a	15	at	4	11
 a	10	3	4	10
 n	1	scoping	Scoped
-a	25	1	m
+a	24	1	m
 a	1	capture	Captures

@@ -63,17 +63,17 @@ function signedMasks(a: i64): string {
   return (a % 4) + "," + (a % -4) + "," + (a % 2147483648);
 }
 
-console.log(narrowRem(0, 1), narrowRem(7, 2), narrowRem(4294967295, 4294967295), narrowRem(4294967295, 4294967294), narrowRem(4294967294, 4294967295));
-console.log(narrowQuot(0, 1), narrowQuot(7, 2), narrowQuot(4294967295, 1), narrowQuot(4294967295, 4294967295), narrowQuot(4294967294, 4294967295));
-console.log(narrowFloor(0, 1), narrowFloor(7, 2), narrowFloor(4294967295, 2), narrowFloor(1, 4294967295));
-console.log(wideRem(4294967296, 4294967295), wideRem(9007199254740991, 4294967296), wideRem(5, 3));
-console.log(wideQuot(4294967296, 4294967295), wideQuot(9007199254740991, 4294967296), wideQuot(5, 3));
-console.log(signedRem(-7, 2), signedRem(7, -2), signedRem(-7, -2), signedRem(-2147483648, -1), signedRem(0, -3));
-console.log(signedQuot(-7, 2), signedQuot(7, -2), signedQuot(-7, -2), signedQuot(-2147483648, -1), signedQuot(0, -3));
-console.log(signedDivisor(7, -2), signedDivisor(7, 3), wideDivisor(7, 4294967296), wideDivisor(4294967295, 3), thirds(7));
-console.log(smallQuot(2147483647, 2), smallQuot(-2147483647, 2), smallQuot(0, 5));
-console.log(quarters(0), quarters(1), quarters(40));
-console.log(masks(3));
-console.log(masks(9));
-console.log(signedMasks(-5), signedMasks(5), signedMasks(-2147483649), signedMasks(0));
-console.log(narrowRem(9, 0));
+print_line(`${narrowRem(0, 1)} ${narrowRem(7, 2)} ${narrowRem(4294967295, 4294967295)} ${narrowRem(4294967295, 4294967294)} ${narrowRem(4294967294, 4294967295)}`);
+print_line(`${narrowQuot(0, 1)} ${narrowQuot(7, 2)} ${narrowQuot(4294967295, 1)} ${narrowQuot(4294967295, 4294967295)} ${narrowQuot(4294967294, 4294967295)}`);
+print_line(`${narrowFloor(0, 1)} ${narrowFloor(7, 2)} ${narrowFloor(4294967295, 2)} ${narrowFloor(1, 4294967295)}`);
+print_line(`${wideRem(4294967296, 4294967295)} ${wideRem(9007199254740991, 4294967296)} ${wideRem(5, 3)}`);
+print_line(`${wideQuot(4294967296, 4294967295)} ${wideQuot(9007199254740991, 4294967296)} ${wideQuot(5, 3)}`);
+print_line(`${signedRem(-7, 2)} ${signedRem(7, -2)} ${signedRem(-7, -2)} ${signedRem(-2147483648, -1)} ${signedRem(0, -3)}`);
+print_line(`${signedQuot(-7, 2)} ${signedQuot(7, -2)} ${signedQuot(-7, -2)} ${signedQuot(-2147483648, -1)} ${signedQuot(0, -3)}`);
+print_line(`${signedDivisor(7, -2)} ${signedDivisor(7, 3)} ${wideDivisor(7, 4294967296)} ${wideDivisor(4294967295, 3)} ${thirds(7)}`);
+print_line(`${smallQuot(2147483647, 2)} ${smallQuot(-2147483647, 2)} ${smallQuot(0, 5)}`);
+print_line(`${quarters(0)} ${quarters(1)} ${quarters(40)}`);
+print_line(masks(3));
+print_line(masks(9));
+print_line(`${signedMasks(-5)} ${signedMasks(5)} ${signedMasks(-2147483649)} ${signedMasks(0)}`);
+print_line(`${narrowRem(9, 0)}`);

@@ -78,7 +78,7 @@ checked_edits	44	{start=1070, end=1076, text="{ const result ="}
 checked_edits	45	{start=1093, end=1093, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array_length.kava, line 45)\"); return result; }"}
 checked_edits	46	{start=1097, end=1108, text="function $kava_size_passed"}
 body_wraps	0
-uses	91
+uses	90
 uses	0	{name="difference", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="ys", index=3, line=4, column=21, role=Bound, code=Ordinary}
 uses	2	{name="ys", index=14, line=4, column=49, role=Read, code=Clausal}
@@ -164,12 +164,11 @@ uses	81	{name="n", index=349, line=50, column=32, role=Read, code=Ordinary}
 uses	82	{name="_", index=353, line=50, column=38, role=Bound, code=Ordinary}
 uses	83	{name="i", index=355, line=50, column=41, role=Bound, code=Ordinary}
 uses	84	{name="i", index=358, line=50, column=47, role=Read, code=Ordinary}
-uses	85	{name="console", index=363, line=53, column=1, role=Read, code=Ordinary}
-uses	86	{name="log", index=365, line=53, column=9, role=Field, code=Ordinary}
-uses	87	{name="difference", index=367, line=53, column=13, role=Read, code=Ordinary}
-uses	88	{name="sum", index=374, line=53, column=30, role=Read, code=Ordinary}
-uses	89	{name="bound", index=381, line=53, column=40, role=Read, code=Ordinary}
-uses	90	{name="passed", index=388, line=53, column=52, role=Read, code=Ordinary}
+uses	85	{name="print_line", index=363, line=53, column=1, role=Read, code=Ordinary}
+uses	86	{name="difference", index=366, line=53, column=15, role=Read, code=Ordinary}
+uses	87	{name="sum", index=373, line=53, column=34, role=Read, code=Ordinary}
+uses	88	{name="bound", index=380, line=53, column=46, role=Read, code=Ordinary}
+uses	89	{name="passed", index=387, line=53, column=60, role=Read, code=Ordinary}
 constants	1
 constants	0	109
 ghost_names	0
@@ -199,12 +198,11 @@ loop_bodies	0	{line=6, first=46, past=49}
 loop_bodies	1	{line=17, first=133, past=136}
 loop_bodies	2	{line=27, first=213, past=216}
 loop_bodies	3	{line=37, first=287, past=290}
-sites	5
+sites	4
 sites	0	{index=63, kind=Called("from")}
 sites	1	{index=150, kind=Called("from")}
 sites	2	{index=230, kind=Called("from")}
 sites	3	{index=344, kind=Called("from")}
-sites	4	{index=365, kind=Called("log")}
 cost_claims	5
 cost_claims	0	{name="difference", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=11, line=4, column=37}, body=Framed({open=224, close=319}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="sum", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=93, line=14, column=30}, body=Framed({open=450, close=560}), kind=Function, parameters=[{name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=14, index=85}], result_said=true, bound_to=""}

@@ -16,4 +16,4 @@ function ranked(xs) {
 
 
 
-console.log(ranked([3, 1, 2]));
+console.log(`${ranked([3, 1, 2])}`);

@@ -1,4 +1,4 @@
 // arguments: solo
 // process.argv with one argument.
 const args: string[] = process.argv;
-console.log(args.length, args[2], args[2].length);
+print_line(`${args.length} ${args[2]} ${args[2].length}`);

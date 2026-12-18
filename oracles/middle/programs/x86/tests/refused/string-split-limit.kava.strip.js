@@ -7,4 +7,4 @@ function parts(s) {
   return s.split(",", 2);
 }
 console.log("before");
-console.log(parts("a,b,c"));
+console.log(`${parts("a,b,c")}`);

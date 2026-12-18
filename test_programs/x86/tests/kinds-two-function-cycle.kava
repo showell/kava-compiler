@@ -6,4 +6,4 @@ let y = 1;
 for (let i = 0; i < 5; i++) {
   y = g(f(y));
 }
-console.log(y);
+print_line(`${y}`);

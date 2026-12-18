@@ -57,4 +57,4 @@ function counted(grid) {
 
 
 
-console.log(firsts([[1, 2], [3, 4]]), pairs([[1, 2], [3, 4]]), stacked([[1, 2]]), counted([[1, 2]]));
+console.log(`${firsts([[1, 2], [3, 4]])} ${pairs([[1, 2], [3, 4]])} ${stacked([[1, 2]])} ${counted([[1, 2]])}`);

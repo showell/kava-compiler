@@ -34,10 +34,10 @@ function main(): void {
   const a: A = { p: 1, q: 2 };
   const b: B = madeB(3);
   bump(b.p);
-  console.log(sumA(a), b.p.x, b.p.y, b.q);
+  print_line(`${sumA(a)} ${b.p.x} ${b.p.y} ${b.q}`);
   const d: D = { r: 4, s: 5 };
   const e: E = madeE(6);
-  console.log(sumD(d), e.r, e.s);
+  print_line(`${sumD(d)} ${e.r} ${e.s}`);
 }
 
 main();

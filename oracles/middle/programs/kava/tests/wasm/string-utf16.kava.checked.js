@@ -56,7 +56,7 @@ console.log(w, w.length);
 // The tests: a string of only a pair is truthy, the empty string falsy.
 if (four) console.log("a pair is truthy", four.length);
 if (!(four + "").length) console.log("never");
-console.log($kava_i64(("ab" + four + "cd").length + (two + three).length, "`+`", "string-utf16.kava, line 59, column 41"));
+console.log($kava_i64(("ab" + four + "cd").length + (two + three).length, "`+`", "string-utf16.kava, line 59, column 43"));
 function $kava_fail(message) {
   throw new Error(message);
 }

@@ -5,5 +5,5 @@ function less(a, b) {
 }
 
 const safest = 9007199254740991;
-console.log(less(-safest + 1, 1));
-console.log(less(-safest, 1));
+console.log(`${less(-safest + 1, 1)}`);
+console.log(`${less(-safest, 1)}`);

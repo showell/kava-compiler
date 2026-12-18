@@ -12,4 +12,4 @@ function halved(xs       , k     )                             {
                                                      
  
 
-console.log(halved([4, 5, 6], 2));
+print_line(`${halved([4, 5, 6], 2)}`);

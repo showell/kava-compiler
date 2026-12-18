@@ -21,8 +21,8 @@ function digest_demo()       {
 		at++;
 		order += at * (toNumber(p.layer) + p.depth);
 	}
-	console.log("polygons=" + polys.length + " points=" + points / 2 + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order) + " faults=" + font_faults());
-	console.log("width ROC=" + Math.round(font_width("ROC", 11, 0.055) * 1000) + " 91:23=" + Math.round(font_width("91:23", 11, 0.055) * 1000) + " GOAL=" + Math.round(font_width("GOALLLLLL!", 60, 0.03) * 1000));
+	print_line(`${"polygons=" + polys.length + " points=" + points / 2 + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order) + " faults=" + font_faults()}`);
+	print_line(`${"width ROC=" + Math.round(font_width("ROC", 11, 0.055) * 1000) + " 91:23=" + Math.round(font_width("91:23", 11, 0.055) * 1000) + " GOAL=" + Math.round(font_width("GOALLLLLL!", 60, 0.03) * 1000)}`);
 }
 
 function main()       {

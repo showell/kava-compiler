@@ -33,7 +33,7 @@ function sizes(n: i64): string {
   return `${digest(up)} ${digest(down)} ${digest(sorted)} ${digest(reversed)} ${digest(ties)}`;
 }
 const counts: i64[] = [0, 1, 2, 3, 63, 64, 65, 127, 200];
-for (const n of counts) console.log(sizes(n));
+for (const n of counts) print_line(sizes(n));
 const people: Person[] = [];
 const names: string[] = ["eve", "bo", "ann", "cy", "bo", "ann"];
 for (let i: i64 = 0; i < 90; i++) people.push({ id: i, name: names[i % names.length], age: toI32((i * 7) % 5) });
@@ -44,16 +44,16 @@ function ids(ps: Person[]): string {
 }
 const byAge: Person[] = [...people];
 byAge.sort((a, b) => toNumber(a.age - b.age));
-console.log(ids(byAge));
+print_line(ids(byAge));
 const byNameThenAge: Person[] = [...people];
 byNameThenAge.sort((a, b) => (a.name !== b.name ? (a.name < b.name ? -1 : 1) : toNumber(b.age - a.age)));
-console.log(ids(byNameThenAge));
+print_line(ids(byNameThenAge));
 const few: Person[] = people.slice(0, 20);
 few.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-console.log(ids(few));
+print_line(ids(few));
 const words: string[] = ["pear", "fig", "apple", "fig", "kiwi", "date", "apple"];
 words.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-console.log(words.join(" "));
+print_line(words.join(" "));
 const numbers: number[] = [3.5, -1, 2, -0, 0, 2, 7.25, -3];
 function shown(xs: number[]): string {
   let text: string = "";
@@ -61,16 +61,16 @@ function shown(xs: number[]): string {
   return text;
 }
 numbers.sort((a, b) => (a === b ? NaN : a - b));
-console.log(shown(numbers));
+print_line(shown(numbers));
 numbers.sort((a, b) => (a === b ? -0 : b - a));
-console.log(shown(numbers));
+print_line(shown(numbers));
 const small: i32[] = [3, 1, 2, 1, 5];
 small.sort((a, b) => b - a);
 let smallText: string = "";
 for (const s of small) smallText = smallText + s + " ";
-console.log(smallText);
+print_line(smallText);
 const pivot: i64 = 50;
-console.log(pivot);
+print_line(`${pivot}`);
 const near: i64[] = made(30, 7, 100);
 near.sort((a, b) => ((a < pivot) === (b < pivot) ? a - b : a < pivot ? 1 : -1));
-console.log(digest(near));
+print_line(digest(near));

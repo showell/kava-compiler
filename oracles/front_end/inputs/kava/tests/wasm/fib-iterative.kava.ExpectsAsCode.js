@@ -10,6 +10,6 @@ function fib(n     )         {
   return a;
 }
 for (let n      = 0; n <= 100; n += 10) {
-  console.log(n, fib(n));
+  print_line(`${n} ${fib(n)}`);
 }
-console.log(fib(1476), fib(1477));
+print_line(`${fib(1476)} ${fib(1477)}`);

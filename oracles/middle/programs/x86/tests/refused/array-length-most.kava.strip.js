@@ -3,4 +3,4 @@
 // of memory filling it): the heap's 2 GiB bound stops it here, as before.
 console.log("before");
 const xs = Array.from({ length: 4294967295 });
-console.log(xs.length);
+console.log(`${xs.length}`);

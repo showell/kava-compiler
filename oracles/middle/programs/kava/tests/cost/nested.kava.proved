@@ -49,20 +49,20 @@ expression	11	38	26	Binary	i64
 expression	12	48	22	Binary	i64
 expression	13	48	28	Index	i64
 expression	14	53	15	Call	i64
-expression	15	60	19	Call	i64
-expression	16	60	20	ArrayLit	Items(Items(i64))
-expression	17	60	21	ArrayLit	Items(i64)
-expression	18	60	29	ArrayLit	Items(i64)
-expression	19	60	44	Call	i64
-expression	20	60	45	ArrayLit	Items(Items(i64))
-expression	21	60	46	ArrayLit	Items(i64)
-expression	22	60	54	ArrayLit	Items(i64)
-expression	23	60	71	Call	i64
-expression	24	60	72	ArrayLit	Items(Items(i64))
-expression	25	60	73	ArrayLit	Items(i64)
-expression	26	60	90	Call	i64
-expression	27	60	91	ArrayLit	Items(Items(i64))
-expression	28	60	92	ArrayLit	Items(i64)
+expression	15	60	21	Call	i64
+expression	16	60	22	ArrayLit	Items(Items(i64))
+expression	17	60	23	ArrayLit	Items(i64)
+expression	18	60	31	ArrayLit	Items(i64)
+expression	19	60	48	Call	i64
+expression	20	60	49	ArrayLit	Items(Items(i64))
+expression	21	60	50	ArrayLit	Items(i64)
+expression	22	60	58	ArrayLit	Items(i64)
+expression	23	60	77	Call	i64
+expression	24	60	78	ArrayLit	Items(Items(i64))
+expression	25	60	79	ArrayLit	Items(i64)
+expression	26	60	98	Call	i64
+expression	27	60	99	ArrayLit	Items(Items(i64))
+expression	28	60	100	ArrayLit	Items(i64)
 signatures	5
 signature	0	7	1	"firsts"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
 signature	1	17	1	"pairs"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

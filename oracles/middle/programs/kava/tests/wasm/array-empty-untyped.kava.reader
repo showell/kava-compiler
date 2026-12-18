@@ -8,7 +8,7 @@ checked_edits	0	{start=119, end=129, text=""}
 checked_edits	1	{start=165, end=165, text=" if (!((Array.isArray(DISTRICTS) && DISTRICTS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type DISTRICTS: string[] failed (array-empty-untyped.kava, line 3)\");"}
 checked_edits	2	{start=263, end=268, text=""}
 body_wraps	0
-uses	20
+uses	24
 uses	0	{name="DISTRICTS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="eldest", index=16, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="d", index=24, line=5, column=12, role=Bound, code=Ordinary}
@@ -23,12 +23,16 @@ uses	10	{name="i", index=56, line=7, column=29, role=Updated, code=Ordinary}
 uses	11	{name="counts", index=59, line=7, column=34, role=Read, code=Ordinary}
 uses	12	{name="push", index=61, line=7, column=41, role=Field, code=Ordinary}
 uses	13	{name="i", index=63, line=7, column=46, role=Read, code=Ordinary}
-uses	14	{name="console", index=68, line=8, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=70, line=8, column=9, role=Field, code=Ordinary}
-uses	16	{name="eldest", index=72, line=8, column=13, role=Read, code=Ordinary}
-uses	17	{name="length", index=74, line=8, column=20, role=Field, code=Ordinary}
-uses	18	{name="eldest", index=76, line=8, column=28, role=Read, code=Ordinary}
-uses	19	{name="counts", index=81, line=8, column=39, role=Read, code=Ordinary}
+uses	14	{name="print_untyped", index=68, line=8, column=1, role=Read, code=Ordinary}
+uses	15	{name="eldest", index=70, line=8, column=15, role=Read, code=Ordinary}
+uses	16	{name="length", index=72, line=8, column=22, role=Field, code=Ordinary}
+uses	17	{name="eldest", index=74, line=8, column=30, role=Read, code=Ordinary}
+uses	18	{name="counts", index=79, line=8, column=41, role=Read, code=Ordinary}
+uses	19	{name="print_untyped", index=86, line=9, column=10, role=Bound, code=Ordinary}
+uses	20	{name="values", index=89, line=9, column=27, role=Bound, code=Ordinary}
+uses	21	{name="print_line", index=92, line=10, column=3, role=Read, code=Ordinary}
+uses	22	{name="values", index=94, line=10, column=14, role=Read, code=Ordinary}
+uses	23	{name="join", index=96, line=10, column=21, role=Field, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	16
@@ -39,19 +43,22 @@ ghost_fields	0
 loops	2
 loops	0	{first=21, past=37}
 loops	1	{first=43, past=68}
-bodies	0
+bodies	1
+bodies	0	{first=92, past=102}
 loop_bodies	2
 loop_bodies	0	{line=5, first=28, past=37}
 loop_bodies	1	{line=7, first=59, past=68}
 sites	3
 sites	0	{index=30, kind=Called("push")}
 sites	1	{index=61, kind=Called("push")}
-sites	2	{index=70, kind=Called("log")}
+sites	2	{index=96, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	0
-bodies_typed	0
+functions	1
+functions	0	{name="print_untyped", first=92, past=102}
+bodies_typed	1
+bodies_typed	0	{first=92, past=102, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

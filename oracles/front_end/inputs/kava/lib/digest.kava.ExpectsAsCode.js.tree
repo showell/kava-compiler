@@ -249,15 +249,15 @@ a	30	capture	CapturesNothing
 a	30	at	13	13
 n	3	statements	Expression
 n	91	1	Call
-n	92	1	Member
-n	93	1	Name
-a	94	1	console
-a	94	2	Global	0
-a	94	3	19	2
-a	93	2	log
-a	93	3	19	9
+n	92	1	Name
+a	93	1	print_line
+a	93	2	Global	19
+a	93	3	19	2
 n	92	2	Single
-n	95	1	Binary
+n	94	1	Template
+a	95	1	
+a	95	1	
+n	95	2	Binary
 a	96	1	Add
 n	96	2	Binary
 a	97	1	Add
@@ -280,86 +280,87 @@ a	105	1	t=
 n	104	3	Name
 a	106	1	t
 a	106	2	Local	0	0
-a	106	3	19	21
-a	104	4	19	19
+a	106	3	19	23
+a	104	4	19	21
 n	103	3	Text
 a	107	1	 polygons=
-a	103	4	19	23
+a	103	4	19	25
 n	102	3	Member
 n	108	1	Name
 a	109	1	polys
 a	109	2	Local	0	1
-a	109	3	19	40
+a	109	3	19	42
 a	108	2	length
-a	108	3	19	45
-a	102	4	19	38
+a	108	3	19	47
+a	102	4	19	40
 n	101	3	Text
 a	110	1	 coords=
-a	101	4	19	53
+a	101	4	19	55
 n	100	3	Call
 n	111	1	Member
 n	112	1	Name
 a	113	1	Math
 a	113	2	Global	1
-a	113	3	19	68
+a	113	3	19	70
 a	112	2	round
-a	112	3	19	72
+a	112	3	19	74
 n	111	2	Single
 n	114	1	Binary
 a	115	1	Multiply
 n	115	2	Name
 a	116	1	coords
 a	116	2	Local	0	2
-a	116	3	19	79
+a	116	3	19	81
 n	115	3	Number
 a	117	1	408f400000000000
 a	117	2	Integer
-a	115	4	19	86
-a	111	3	19	78
-a	100	4	19	66
+a	115	4	19	88
+a	111	3	19	80
+a	100	4	19	68
 n	99	3	Text
 a	118	1	 colours=
-a	99	4	19	94
+a	99	4	19	96
 n	98	3	Call
 n	119	1	Member
 n	120	1	Name
 a	121	1	Math
 a	121	2	Global	1
-a	121	3	19	110
+a	121	3	19	112
 a	120	2	round
-a	120	3	19	114
+a	120	3	19	116
 n	119	2	Single
 n	122	1	Binary
 a	123	1	Multiply
 n	123	2	Name
 a	124	1	colours
 a	124	2	Local	0	3
-a	124	3	19	121
+a	124	3	19	123
 n	123	3	Number
 a	125	1	408f400000000000
 a	125	2	Integer
-a	123	4	19	129
-a	119	3	19	120
-a	98	4	19	108
+a	123	4	19	131
+a	119	3	19	122
+a	98	4	19	110
 n	97	3	Text
 a	126	1	 order=
-a	97	4	19	137
+a	97	4	19	139
 n	96	3	Call
 n	127	1	Member
 n	128	1	Name
 a	129	1	Math
 a	129	2	Global	1
-a	129	3	19	151
+a	129	3	19	153
 a	128	2	round
-a	128	3	19	155
+a	128	3	19	157
 n	127	2	Single
 n	130	1	Name
 a	131	1	order
 a	131	2	Local	0	4
-a	131	3	19	162
-a	127	3	19	161
-a	96	4	19	149
-a	92	3	19	13
+a	131	3	19	164
+a	127	3	19	163
+a	96	4	19	151
+a	95	3	19	14
+a	92	3	19	12
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	8	1

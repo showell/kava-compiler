@@ -16,7 +16,7 @@ checked_edits	5	{start=577, end=583, text="{ const result ="}
 checked_edits	6	{start=594, end=594, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-pattern.kava, line 8)\"); return result; }"}
 checked_edits	7	{start=598, end=607, text="function $kava_size_main"}
 body_wraps	0
-uses	22
+uses	21
 uses	0	{name="h", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=5, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="r", index=10, line=5, column=10, role=Read, code=Ordinary}
@@ -36,9 +36,8 @@ uses	15	{name="n", index=61, line=13, column=22, role=Read, code=Ordinary}
 uses	16	{name="Array", index=64, line=13, column=26, role=Read, code=Ordinary}
 uses	17	{name="from", index=66, line=13, column=32, role=Field, code=Ordinary}
 uses	18	{name="n", index=71, line=13, column=47, role=Read, code=Ordinary}
-uses	19	{name="console", index=82, line=15, column=1, role=Read, code=Ordinary}
-uses	20	{name="log", index=84, line=15, column=9, role=Field, code=Ordinary}
-uses	21	{name="main", index=86, line=15, column=13, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=82, line=15, column=1, role=Read, code=Ordinary}
+uses	20	{name="main", index=85, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -49,10 +48,9 @@ bodies	1	{first=38, past=48}
 bodies	2	{first=77, past=78}
 bodies	3	{first=55, past=81}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=59, kind=Called("repeat")}
 sites	1	{index=66, kind=Called("from")}
-sites	2	{index=84, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="ys.length", terms=[Plain({root="ys", measure=Length})]}}), token=30, line=8, column=43}, body=Framed({open=567, close=595}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(string, "string"), hold=Shared, rest=false, line=8, index=18}, {name=Named("ys"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=22}], result_said=true, bound_to=""}
 loop_claims	0

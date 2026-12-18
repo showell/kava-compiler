@@ -146,19 +146,21 @@ a	59	1	ab
 a	55	at	16	7
 n	1	statements	Expression
 n	60	1	Call
-n	61	1	Member
-n	62	1	Name
-a	63	1	console
-a	63	2	Global	0
-a	63	3	17	1
-a	62	2	log
-a	62	3	17	8
+n	61	1	Name
+a	62	1	print_line
+a	62	2	Global	19
+a	62	3	17	1
 n	61	2	Single
-n	64	1	Call
+n	63	1	Template
+a	64	1	
+a	64	1	 
+a	64	1	 
+a	64	1	
+n	64	2	Call
 n	65	1	Name
 a	66	1	from
 a	66	2	Local	0	0
-a	66	3	17	13
+a	66	3	17	15
 n	65	2	Single
 n	67	1	Number
 a	68	1	4014000000000000
@@ -168,47 +170,48 @@ n	69	1	Member
 n	70	1	Name
 a	71	1	ys
 a	71	2	Local	0	2
-a	71	3	17	21
+a	71	3	17	23
 a	70	2	length
-a	70	3	17	23
-a	65	3	17	17
-n	61	2	Single
-n	72	1	Call
-n	73	1	Name
-a	74	1	from
-a	74	2	Local	0	0
-a	74	3	17	33
-n	73	2	Single
-n	75	1	Number
-a	76	1	4014000000000000
-a	76	2	Integer
-n	73	2	Single
-n	77	1	Member
-n	78	1	Name
-a	79	1	s
-a	79	2	Local	0	3
-a	79	3	17	41
-a	78	2	length
-a	78	3	17	42
+a	70	3	17	25
+a	65	3	17	19
+n	64	2	Call
+n	72	1	Name
+a	73	1	from
+a	73	2	Local	0	0
 a	73	3	17	37
-n	61	2	Single
-n	80	1	Call
-n	81	1	Name
-a	82	1	passed
-a	82	2	Local	0	1
-a	82	3	17	52
-n	81	2	Single
-n	83	1	ArrayLit
-n	84	1	Single
-n	85	1	Number
-a	86	1	3ff0000000000000
-a	86	2	Integer
-a	84	2	17	59
-a	81	3	17	58
-a	61	3	17	12
+n	72	2	Single
+n	74	1	Number
+a	75	1	4014000000000000
+a	75	2	Integer
+n	72	2	Single
+n	76	1	Member
+n	77	1	Name
+a	78	1	s
+a	78	2	Local	0	3
+a	78	3	17	45
+a	77	2	length
+a	77	3	17	46
+a	72	3	17	41
+n	64	2	Call
+n	79	1	Name
+a	80	1	passed
+a	80	2	Local	0	1
+a	80	3	17	58
+n	79	2	Single
+n	81	1	ArrayLit
+n	82	1	Single
+n	83	1	Number
+a	84	1	3ff0000000000000
+a	84	2	Integer
+a	82	2	17	65
+a	79	3	17	64
+a	64	3	17	13
+a	64	3	17	35
+a	64	3	17	56
+a	61	3	17	11
 n	1	scoping	Scoped
-a	87	1	from
-a	87	1	passed
-a	87	1	ys
-a	87	1	s
+a	85	1	from
+a	85	1	passed
+a	85	1	ys
+a	85	1	s
 a	1	capture	Captures

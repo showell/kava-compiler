@@ -7,7 +7,7 @@ function main() {
   for (let i = 0; i < SIZE; i++) s = s + "ab";
   let sum = 0;
   for (let i = 0; i < s.length; i++) sum = (sum * 31 + s.charCodeAt(i)) % 1000003;
-  console.log(s.length, sum);
+  print_line(`${s.length} ${sum}`);
 }
 
 main();

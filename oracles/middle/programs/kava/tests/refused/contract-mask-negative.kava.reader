@@ -17,7 +17,7 @@ checked_edits	6	{start=399, end=404, text=""}
 checked_edits	7	{start=409, end=415, text="{ const result ="}
 checked_edits	8	{start=429, end=429, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-mask-negative.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="byte", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="b", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="b", index=12, line=2, column=42, role=Read, code=Clausal}
@@ -27,9 +27,8 @@ uses	5	{name="low", index=23, line=5, column=10, role=Bound, code=Ordinary}
 uses	6	{name="d", index=25, line=5, column=14, role=Bound, code=Ordinary}
 uses	7	{name="byte", index=33, line=6, column=10, role=Read, code=Ordinary}
 uses	8	{name="d", index=35, line=6, column=15, role=Read, code=Ordinary}
-uses	9	{name="console", index=42, line=8, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=44, line=8, column=9, role=Field, code=Ordinary}
-uses	11	{name="low", index=46, line=8, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=42, line=8, column=1, role=Read, code=Ordinary}
+uses	10	{name="low", index=45, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -38,8 +37,7 @@ bodies	2
 bodies	0	{first=18, past=21}
 bodies	1	{first=32, past=41}
 loop_bodies	0
-sites	1
-sites	0	{index=44, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -8,7 +8,7 @@ function f(a, b, s, xs, words, r) {
   console.log(String(a), Number(s));
   console.log(Math.floor(a + 0.5));
   console.log(s.includes("b"), s.indexOf("c"));
-  console.log($kava_item(xs, (b), "`[]`", "coercions.kava, line 11, column 17"), r["a"]);
+  console.log($kava_item(xs, (b), "`[]`", "coercions.kava, line 11, column 19"), r["a"]);
   console.log(xs.join(","), words.slice(0, words.length).sort((p, q) => (p < q ? -1 : p > q ? 1 : 0)).join(","));
   console.log(xs.slice(0, xs.length).sort((p, q) => p - q).join(","));
 }

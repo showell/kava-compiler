@@ -21,4 +21,4 @@ function chosen(x     )      {
   }
 }
 
-console.log(measured([4, 5, 6]), chosen(3), chosen(-2));
+print_line(`${measured([4, 5, 6])} ${chosen(3)} ${chosen(-2)}`);

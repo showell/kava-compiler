@@ -2,52 +2,49 @@ kava-reader 1
 file	"index-of-from-wide.kava"
 strip_edits	3
 strip_edits	0	{start=301, end=309, text=""}
-strip_edits	1	{start=554, end=562, text=""}
-strip_edits	2	{start=579, end=584, text=""}
+strip_edits	1	{start=572, end=580, text=""}
+strip_edits	2	{start=597, end=602, text=""}
 checked_edits	5
 checked_edits	0	{start=301, end=309, text=""}
 checked_edits	1	{start=329, end=329, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (index-of-from-wide.kava, line 5)\");"}
-checked_edits	2	{start=554, end=562, text=""}
-checked_edits	3	{start=568, end=568, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (index-of-from-wide.kava, line 8)\");"}
-checked_edits	4	{start=579, end=584, text=""}
+checked_edits	2	{start=572, end=580, text=""}
+checked_edits	3	{start=586, end=586, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (index-of-from-wide.kava, line 8)\");"}
+checked_edits	4	{start=597, end=602, text=""}
 body_wraps	0
-uses	36
+uses	33
 uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=7, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=9, line=6, column=9, role=Field, code=Ordinary}
-uses	3	{name="indexOfFrom", index=11, line=6, column=13, role=Read, code=Ordinary}
-uses	4	{name="t", index=13, line=6, column=25, role=Read, code=Ordinary}
-uses	5	{name="indexOfFrom", index=20, line=6, column=39, role=Read, code=Ordinary}
-uses	6	{name="t", index=22, line=6, column=51, role=Read, code=Ordinary}
-uses	7	{name="indexOfFrom", index=29, line=6, column=65, role=Read, code=Ordinary}
-uses	8	{name="t", index=31, line=6, column=77, role=Read, code=Ordinary}
-uses	9	{name="indexOfFrom", index=38, line=6, column=89, role=Read, code=Ordinary}
-uses	10	{name="t", index=40, line=6, column=101, role=Read, code=Ordinary}
-uses	11	{name="console", index=48, line=7, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=50, line=7, column=9, role=Field, code=Ordinary}
-uses	13	{name="indexOfFrom", index=52, line=7, column=13, role=Read, code=Ordinary}
-uses	14	{name="t", index=54, line=7, column=25, role=Read, code=Ordinary}
-uses	15	{name="indexOfFrom", index=61, line=7, column=37, role=Read, code=Ordinary}
-uses	16	{name="t", index=63, line=7, column=49, role=Read, code=Ordinary}
-uses	17	{name="t", index=67, line=7, column=59, role=Read, code=Ordinary}
-uses	18	{name="length", index=69, line=7, column=61, role=Field, code=Ordinary}
-uses	19	{name="indexOfFrom", index=72, line=7, column=70, role=Read, code=Ordinary}
-uses	20	{name="t", index=74, line=7, column=82, role=Read, code=Ordinary}
-uses	21	{name="t", index=78, line=7, column=89, role=Read, code=Ordinary}
-uses	22	{name="length", index=80, line=7, column=91, role=Field, code=Ordinary}
-uses	23	{name="line", index=85, line=8, column=5, role=Bound, code=Ordinary}
-uses	24	{name="i", index=94, line=9, column=10, role=Bound, code=Ordinary}
-uses	25	{name="i", index=101, line=9, column=23, role=Read, code=Ordinary}
-uses	26	{name="i", index=105, line=9, column=31, role=Updated, code=Ordinary}
-uses	27	{name="line", index=108, line=9, column=36, role=Assigned, code=Ordinary}
-uses	28	{name="line", index=110, line=9, column=43, role=Read, code=Ordinary}
-uses	29	{name="i", index=112, line=9, column=50, role=Read, code=Ordinary}
-uses	30	{name="indexOfFrom", index=116, line=9, column=60, role=Read, code=Ordinary}
-uses	31	{name="t", index=118, line=9, column=72, role=Read, code=Ordinary}
-uses	32	{name="i", index=122, line=9, column=82, role=Read, code=Ordinary}
-uses	33	{name="console", index=127, line=10, column=1, role=Read, code=Ordinary}
-uses	34	{name="log", index=129, line=10, column=9, role=Field, code=Ordinary}
-uses	35	{name="line", index=131, line=10, column=13, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=7, line=6, column=1, role=Read, code=Ordinary}
+uses	2	{name="indexOfFrom", index=10, line=6, column=15, role=Read, code=Ordinary}
+uses	3	{name="t", index=12, line=6, column=27, role=Read, code=Ordinary}
+uses	4	{name="indexOfFrom", index=19, line=6, column=43, role=Read, code=Ordinary}
+uses	5	{name="t", index=21, line=6, column=55, role=Read, code=Ordinary}
+uses	6	{name="indexOfFrom", index=28, line=6, column=71, role=Read, code=Ordinary}
+uses	7	{name="t", index=30, line=6, column=83, role=Read, code=Ordinary}
+uses	8	{name="indexOfFrom", index=37, line=6, column=97, role=Read, code=Ordinary}
+uses	9	{name="t", index=39, line=6, column=109, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=48, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="indexOfFrom", index=51, line=7, column=15, role=Read, code=Ordinary}
+uses	12	{name="t", index=53, line=7, column=27, role=Read, code=Ordinary}
+uses	13	{name="indexOfFrom", index=60, line=7, column=41, role=Read, code=Ordinary}
+uses	14	{name="t", index=62, line=7, column=53, role=Read, code=Ordinary}
+uses	15	{name="t", index=66, line=7, column=63, role=Read, code=Ordinary}
+uses	16	{name="length", index=68, line=7, column=65, role=Field, code=Ordinary}
+uses	17	{name="indexOfFrom", index=71, line=7, column=76, role=Read, code=Ordinary}
+uses	18	{name="t", index=73, line=7, column=88, role=Read, code=Ordinary}
+uses	19	{name="t", index=77, line=7, column=95, role=Read, code=Ordinary}
+uses	20	{name="length", index=79, line=7, column=97, role=Field, code=Ordinary}
+uses	21	{name="line", index=85, line=8, column=5, role=Bound, code=Ordinary}
+uses	22	{name="i", index=94, line=9, column=10, role=Bound, code=Ordinary}
+uses	23	{name="i", index=101, line=9, column=23, role=Read, code=Ordinary}
+uses	24	{name="i", index=105, line=9, column=31, role=Updated, code=Ordinary}
+uses	25	{name="line", index=108, line=9, column=36, role=Assigned, code=Ordinary}
+uses	26	{name="line", index=110, line=9, column=43, role=Read, code=Ordinary}
+uses	27	{name="i", index=112, line=9, column=50, role=Read, code=Ordinary}
+uses	28	{name="indexOfFrom", index=116, line=9, column=60, role=Read, code=Ordinary}
+uses	29	{name="t", index=118, line=9, column=72, role=Read, code=Ordinary}
+uses	30	{name="i", index=122, line=9, column=82, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=127, line=10, column=1, role=Read, code=Ordinary}
+uses	32	{name="line", index=129, line=10, column=12, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -57,11 +54,8 @@ loops	0	{first=91, past=127}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=9, first=108, past=127}
-sites	4
-sites	0	{index=9, kind=Called("log")}
-sites	1	{index=50, kind=Called("log")}
-sites	2	{index=110, kind=GrownBy("line")}
-sites	3	{index=129, kind=Called("log")}
+sites	1
+sites	0	{index=110, kind=GrownBy("line")}
 cost_claims	0
 loop_claims	0
 sizes	0

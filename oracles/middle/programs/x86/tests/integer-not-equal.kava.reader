@@ -3,7 +3,7 @@ file	"integer-not-equal.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	54
+uses	53
 uses	0	{name="main", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="seen", index=6, line=9, column=9, role=Bound, code=Ordinary}
 uses	2	{name="low", index=12, line=10, column=7, role=Bound, code=Ordinary}
@@ -49,15 +49,14 @@ uses	41	{name="j", index=188, line=29, column=9, role=Read, code=Ordinary}
 uses	42	{name="negative", index=195, line=30, column=5, role=Read, code=Ordinary}
 uses	43	{name="push", index=197, line=30, column=14, role=Field, code=Ordinary}
 uses	44	{name="j", index=200, line=30, column=20, role=Read, code=Ordinary}
-uses	45	{name="console", index=209, line=32, column=3, role=Read, code=Ordinary}
-uses	46	{name="log", index=211, line=32, column=11, role=Field, code=Ordinary}
-uses	47	{name="low", index=213, line=32, column=15, role=Read, code=Ordinary}
-uses	48	{name="high", index=215, line=32, column=20, role=Read, code=Ordinary}
-uses	49	{name="inside", index=217, line=32, column=26, role=Read, code=Ordinary}
-uses	50	{name="apart", index=219, line=32, column=34, role=Read, code=Ordinary}
-uses	51	{name="seen", index=221, line=32, column=41, role=Read, code=Ordinary}
-uses	52	{name="negative", index=223, line=32, column=47, role=Read, code=Ordinary}
-uses	53	{name="main", index=227, line=35, column=1, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=209, line=32, column=3, role=Read, code=Ordinary}
+uses	46	{name="low", index=212, line=32, column=17, role=Read, code=Ordinary}
+uses	47	{name="high", index=214, line=32, column=24, role=Read, code=Ordinary}
+uses	48	{name="inside", index=216, line=32, column=32, role=Read, code=Ordinary}
+uses	49	{name="apart", index=218, line=32, column=42, role=Read, code=Ordinary}
+uses	50	{name="seen", index=220, line=32, column=51, role=Read, code=Ordinary}
+uses	51	{name="negative", index=222, line=32, column=59, role=Read, code=Ordinary}
+uses	52	{name="main", index=227, line=35, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	6
 constants	1	165
@@ -71,7 +70,7 @@ bodies	0	{first=5, past=226}
 loop_bodies	2
 loop_bodies	0	{line=14, first=45, past=164}
 loop_bodies	1	{line=28, first=185, past=209}
-sites	11
+sites	10
 sites	0	{index=54, kind=GrownBy("low")}
 sites	1	{index=62, kind=GrownBy("low")}
 sites	2	{index=74, kind=Called("push")}
@@ -82,7 +81,6 @@ sites	6	{index=122, kind=GrownBy("inside")}
 sites	7	{index=146, kind=GrownBy("apart")}
 sites	8	{index=159, kind=GrownBy("apart")}
 sites	9	{index=197, kind=Called("push")}
-sites	10	{index=211, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

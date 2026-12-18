@@ -13,7 +13,7 @@ expression	0	5	16	Call	Instance("C")
 expression	1	6	4	Member	Items(i64)
 expression	2	7	19	Member	Items(i64)
 expression	3	7	22	Index	i64
-expression	4	10	14	Call	i64
+expression	4	10	16	Call	i64
 signatures	2
 signature	0	1	1	""	Unknown	[("this", Proved(Instance("C")))]
 signature	1	4	1	"g"	Proved(i64)	[]

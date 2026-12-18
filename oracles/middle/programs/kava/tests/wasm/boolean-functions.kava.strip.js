@@ -22,7 +22,7 @@ for (let i = 0; i < 10; i++) {
   const even = is_even(i);
   if (even) evens++;
 }
-console.log(evens, is_even(4), is_even(7));
-console.log(choose(true, 1, 2), choose(false, 1, 2), choose(is_even(3), 5, 6));
-console.log(both(true, true), both(true, false), negate(false), negate(negate(true)));
-console.log(debugging(), !debugging());
+console.log(`${evens} ${is_even(4)} ${is_even(7)}`);
+console.log(`${choose(true, 1, 2)} ${choose(false, 1, 2)} ${choose(is_even(3), 5, 6)}`);
+console.log(`${both(true, true)} ${both(true, false)} ${negate(false)} ${negate(negate(true))}`);
+console.log(`${debugging()} ${!debugging()}`);

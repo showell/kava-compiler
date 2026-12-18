@@ -3,7 +3,7 @@
 // among them.
 const args = process.argv; if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === "string")))) $kava_fail("kava: type args: string[] failed (process-argv.kava, line 4)");
 console.log(args.length);
-for (let i = 2; i < args.length; (i = $kava_i64(i + 1, "`++`", "process-argv.kava, line 6, column 40"), i - 1)) console.log($kava_item(args, (i), "`[]`", "process-argv.kava, line 6, column 60"));
+for (let i = 2; i < args.length; (i = $kava_i64(i + 1, "`++`", "process-argv.kava, line 6, column 40"), i - 1)) console.log($kava_item(args, (i), "`[]`", "process-argv.kava, line 6, column 59"));
 let total = 0; if (!(typeof total === "number")) $kava_fail("kava: type total: number failed (process-argv.kava, line 7)");
 for (let i = 3; i < args.length; (i = $kava_i64(i + 1, "`++`", "process-argv.kava, line 8, column 40"), i - 1)) total += Number($kava_item(args, (i), "`[]`", "process-argv.kava, line 8, column 64"));
 console.log(total);

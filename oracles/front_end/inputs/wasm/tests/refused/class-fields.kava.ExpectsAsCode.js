@@ -6,4 +6,4 @@ class P {
     this.x = x;
   }
 }
-console.log(new P(1).x);
+print_line(`${new P(1).x}`);

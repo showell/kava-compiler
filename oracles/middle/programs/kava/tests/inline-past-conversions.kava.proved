@@ -59,22 +59,22 @@ expression	20	57	26	Binary	boolean
 expression	21	57	32	Step	i64
 expression	22	57	51	Binary	i64
 expression	23	57	61	Call	i64
-expression	24	61	21	Call	i64
-expression	25	61	22	ArrayLit	Items(i64)
-expression	26	61	64	Call	i64
-expression	27	61	65	ArrayLit	Items(i64)
-expression	28	62	20	Call	i64
-expression	29	62	32	Call	i64
-expression	30	62	44	Call	i64
-expression	31	63	19	Call	i64
-expression	32	63	30	Call	i64
-expression	33	63	41	Call	i64
-expression	34	64	19	Call	i64
-expression	35	64	30	Call	i64
-expression	36	64	41	Call	i64
-expression	37	66	20	Call	i64
-expression	38	66	32	Call	i64
-signatures	9
+expression	24	61	23	Call	i64
+expression	25	61	24	ArrayLit	Items(i64)
+expression	26	61	68	Call	i64
+expression	27	61	69	ArrayLit	Items(i64)
+expression	28	62	22	Call	i64
+expression	29	62	36	Call	i64
+expression	30	62	50	Call	i64
+expression	31	63	21	Call	i64
+expression	32	63	34	Call	i64
+expression	33	63	47	Call	i64
+expression	34	64	21	Call	i64
+expression	35	64	34	Call	i64
+expression	36	64	47	Call	i64
+expression	37	66	22	Call	i64
+expression	38	66	36	Call	i64
+signatures	10
 signature	0	11	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
 signature	1	16	1	"quarters"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]
 signature	2	22	1	"widened"	Proved(i64)	[("n", Proved(i32))]
@@ -84,3 +84,4 @@ signature	5	39	1	"chosen"	Proved(i64)	[("n", Proved(i64))]
 signature	6	45	1	"added"	Unknown	[("a", Unknown), ("b", Unknown)]
 signature	7	49	1	"passed"	Unknown	[("f", Unknown), ("n", Unknown)]
 signature	8	55	1	"divided"	Proved(i64)	[("n", Proved(i64))]
+signature	9	67	1	"print_untyped"	Unknown	[("values", Unknown)]

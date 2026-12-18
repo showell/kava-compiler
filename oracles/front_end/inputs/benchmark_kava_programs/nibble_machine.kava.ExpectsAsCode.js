@@ -54,9 +54,9 @@ function main(rounds     )       {
     if (count !== WANT) wrong = wrong + 1;
     total = total + count;
   }
-  console.log("f is 1 at " + first + " of " + POINTS + " points");
-  console.log(rounds + " rounds, " + total + " points where f is 1 in all");
-  console.log(wrong === 0 ? "PASS" : "FAIL: " + wrong + " rounds counted another number");
+  print_line("f is 1 at " + first + " of " + POINTS + " points");
+  print_line(rounds + " rounds, " + total + " points where f is 1 in all");
+  print_line(wrong === 0 ? "PASS" : "FAIL: " + wrong + " rounds counted another number");
 }
 
 main(rounds);

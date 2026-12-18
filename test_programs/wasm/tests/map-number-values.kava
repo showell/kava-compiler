@@ -3,20 +3,20 @@
 // own program, which the Roc refused and this lowering compiles.
 const m: Map<string, number> = new Map();
 m.set("a", 1);
-console.log(m.size);
+print_line(`${m.size}`);
 function main(): void {
   const halves: Map<i64, number> = new Map();
   for (let i: i64 = 0; i < 20; i++) halves.set(i, toNumber(i) / 2 + 0.25);
   let t: number = 0;
   for (const v of halves.values()) t += v;
-  console.log(halves.get(3), halves.get(19), t, halves.get(0) + m.get("a"));
+  print_line(`${halves.get(3)} ${halves.get(19)} ${t} ${halves.get(0) + m.get("a")}`);
   const small: Map<string, i32> = new Map();
   small.set("x", -2147483648);
   small.set("y", 2147483647);
-  console.log(small.get("x"), small.get("y"), small.get("x") + small.get("y"));
+  print_line(`${small.get("x")} ${small.get("y")} ${small.get("x") + small.get("y")}`);
   const flags: Map<string, boolean> = new Map();
   flags.set("on", true);
   flags.set("off", false);
-  for (const [k, f] of flags) console.log(k, f, !f);
+  for (const [k, f] of flags) print_line(`${k} ${f} ${!f}`);
 }
 main();

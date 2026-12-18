@@ -554,59 +554,57 @@ a	208	3	48	52
 a	206	4	48	49
 n	193	2	Expression
 n	209	1	Call
-n	210	1	Member
-n	211	1	Name
-a	212	1	console
-a	212	2	Global	0
-a	212	3	48	58
-a	211	2	log
-a	211	3	48	65
+n	210	1	Name
+a	211	1	print_line
+a	211	2	Global	19
+a	211	3	48	58
 n	210	2	Single
-n	213	1	Call
+n	212	1	Template
+a	213	1	
+a	213	1	
+n	213	2	Call
 n	214	1	Name
 a	215	1	race_line
 a	215	2	Local	0	1
-a	215	3	48	70
+a	215	3	48	72
 n	214	2	Single
 n	216	1	Name
 a	217	1	maps
 a	217	2	Local	0	2
-a	217	3	48	80
+a	217	3	48	82
 n	214	2	Single
 n	218	1	Name
 a	219	1	size
 a	219	2	Local	0	3
-a	219	3	48	86
+a	219	3	48	88
 n	214	2	Single
 n	220	1	Name
 a	221	1	density
 a	221	2	Local	0	4
-a	221	3	48	92
+a	221	3	48	94
 n	214	2	Single
 n	222	1	Name
 a	223	1	seed
 a	223	2	Local	0	5
-a	223	3	48	101
-a	214	3	48	79
-a	210	3	48	69
+a	223	3	48	103
+a	214	3	48	81
+a	213	3	48	70
+a	210	3	48	68
 n	193	3	Expression
 n	224	1	Call
-n	225	1	Member
-n	226	1	Name
-a	227	1	console
-a	227	2	Global	0
-a	227	3	49	6
-a	226	2	log
-a	226	3	49	13
+n	225	1	Name
+a	226	1	print_line
+a	226	2	Global	19
+a	226	3	49	6
 n	225	2	Single
-n	228	1	Text
-a	229	1	usage: race MAPS SIZE DENSITY SEED, each a number
-a	225	3	49	17
+n	227	1	Text
+a	228	1	usage: race MAPS SIZE DENSITY SEED, each a number
+a	225	3	49	16
 n	1	scoping	Scoped
-a	230	1	seeded_cells
-a	230	1	race_line
-a	230	1	maps
-a	230	1	size
-a	230	1	density
-a	230	1	seed
+a	229	1	seeded_cells
+a	229	1	race_line
+a	229	1	maps
+a	229	1	size
+a	229	1	density
+a	229	1	seed
 a	1	capture	Captures

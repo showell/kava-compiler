@@ -3,7 +3,7 @@
 // `Number` of a fraction's text, which js-to-wasm reads no further than a
 // sign and 15 digits, stops rather than guess.
 const args = process.argv; if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === "string")))) $kava_fail("kava: type args: string[] failed (number-text.kava, line 5)");
-console.log(Number($kava_item(args, (2), "`[]`", "number-text.kava, line 6, column 24")));
+console.log(Number($kava_item(args, (2), "`[]`", "number-text.kava, line 6, column 26")));
 function $kava_fail(message) {
   throw new Error(message);
 }

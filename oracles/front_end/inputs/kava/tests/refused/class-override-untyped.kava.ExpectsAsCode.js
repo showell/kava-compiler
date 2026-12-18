@@ -14,4 +14,4 @@ class B extends A {
 function f(a   )      {
   return a.get();
 }
-console.log(f(new B()));
+print_line(`${f(new B())}`);

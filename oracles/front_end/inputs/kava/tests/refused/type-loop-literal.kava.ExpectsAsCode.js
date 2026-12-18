@@ -4,4 +4,4 @@ function total()      {
   for (const x of [1, 2, 3]) t = t + x;
   return t;
 }
-console.log(total());
+print_line(`${total()}`);

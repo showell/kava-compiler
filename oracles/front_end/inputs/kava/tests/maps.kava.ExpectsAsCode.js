@@ -33,4 +33,4 @@ accounts.get("ada").balance += 5;
 const counts                   = counted(["a", "b", "a"]);
 let most      = 0;
 for (const n of counts.values()) if (n > most) most = n;
-console.log(total(accounts), counts.get("a"), counts.size, most, distinct([4, 4, 7]), accounts.delete("alan"), accounts.has("alan"));
+print_line(`${total(accounts)} ${counts.get("a")} ${counts.size} ${most} ${distinct([4, 4, 7])} ${accounts.delete("alan")} ${accounts.has("alan")}`);

@@ -21,9 +21,9 @@ expression	4	8	61	Binary	boolean
 expression	5	12	12	Binary	i64
 expression	6	12	17	Binary	i64
 expression	7	12	21	Binary	boolean
-expression	8	14	18	Call	i64
-expression	9	15	20	Call	i64
-expression	10	15	32	Call	i64
+expression	8	14	20	Call	i64
+expression	9	15	22	Call	i64
+expression	10	15	36	Call	i64
 signatures	2
 signature	0	6	1	"evens"	Proved(i64)	[("n", Proved(i64))]
 signature	1	11	1	"doubled"	Proved(i64)	[("i", Proved(i64))]

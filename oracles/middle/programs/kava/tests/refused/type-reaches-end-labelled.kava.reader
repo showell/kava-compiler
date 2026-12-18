@@ -10,13 +10,12 @@ checked_edits	2	{start=399, end=405, text="{ const result ="}
 checked_edits	3	{start=408, end=408, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-reaches-end-labelled.kava, line 5)\"); return result; }"}
 checked_edits	4	{start=413, end=413, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-reaches-end-labelled.kava, line 5)\"); } "}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="c", index=15, line=7, column=9, role=Read, code=Ordinary}
-uses	3	{name="console", index=25, line=11, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=27, line=11, column=9, role=Field, code=Ordinary}
-uses	5	{name="f", index=29, line=11, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=25, line=11, column=1, role=Read, code=Ordinary}
+uses	4	{name="f", index=28, line=11, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -24,8 +23,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=24}
 loop_bodies	0
-sites	1
-sites	0	{index=27, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

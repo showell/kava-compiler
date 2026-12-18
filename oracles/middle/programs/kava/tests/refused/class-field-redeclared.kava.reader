@@ -13,7 +13,7 @@ checked_edits	3	{start=327, end=332, text=""}
 checked_edits	4	{start=337, end=343, text="{ const result ="}
 checked_edits	5	{start=348, end=348, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-field-redeclared.kava, line 10)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="B", index=11, line=7, column=7, role=Bound, code=Ordinary}
 uses	2	{name="A", index=13, line=7, column=17, role=Read, code=Ordinary}
@@ -21,10 +21,9 @@ uses	3	{name="f", index=23, line=10, column=10, role=Bound, code=Ordinary}
 uses	4	{name="a", index=25, line=10, column=12, role=Bound, code=Ordinary}
 uses	5	{name="a", index=33, line=11, column=10, role=Read, code=Ordinary}
 uses	6	{name="n", index=35, line=11, column=12, role=Field, code=Ordinary}
-uses	7	{name="console", index=38, line=13, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=40, line=13, column=9, role=Field, code=Ordinary}
-uses	9	{name="f", index=42, line=13, column=13, role=Read, code=Ordinary}
-uses	10	{name="B", index=45, line=13, column=19, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=38, line=13, column=1, role=Read, code=Ordinary}
+uses	8	{name="f", index=41, line=13, column=15, role=Read, code=Ordinary}
+uses	9	{name="B", index=44, line=13, column=21, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -32,8 +31,7 @@ loops	0
 bodies	1
 bodies	0	{first=32, past=37}
 loop_bodies	0
-sites	1
-sites	0	{index=40, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

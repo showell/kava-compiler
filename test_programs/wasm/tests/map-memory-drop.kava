@@ -12,13 +12,13 @@ function sum(n: i64): i64 {
 function main(): void {
   let total: i64 = 0;
   for (let k: i32 = 0; k < 2000; k++) total += sum(1000);
-  console.log(total);
+  print_line(`${total}`);
   let sizes: i64 = 0;
   for (let k: i32 = 0; k < 2000; k++) {
     const s: Set<i64> = new Set();
     for (let i: i64 = 0; i < 1000; i++) s.add(i);
     sizes += s.size;
   }
-  console.log(sizes);
+  print_line(`${sizes}`);
 }
 main();

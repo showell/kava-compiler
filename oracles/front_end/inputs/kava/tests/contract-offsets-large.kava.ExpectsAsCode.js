@@ -10,4 +10,4 @@ function caller(v     )      {
 function g(w     )                                                           {
   return w;
 }
-console.log(caller(1), g(2));
+print_line(`${caller(1)} ${g(2)}`);

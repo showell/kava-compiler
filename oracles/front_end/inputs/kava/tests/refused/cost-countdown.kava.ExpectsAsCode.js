@@ -16,4 +16,4 @@ function work(xs       , ys       )                             {
               
                                                                                           
  
-console.log(work([1, 2], [3, 4]));
+print_line(`${work([1, 2], [3, 4])}`);

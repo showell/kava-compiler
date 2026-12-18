@@ -11,4 +11,4 @@ for (let i = 0; i < STEPS; i++) {
   forward(i * GROWTH);
   turn(TURN);
 }
-console.log("the turtle ends at heading", (STEPS * TURN) % 360);
+console.log(`the turtle ends at heading ${(STEPS * TURN) % 360}`);

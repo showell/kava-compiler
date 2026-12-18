@@ -230,92 +230,112 @@ a	89	2	38	25
 a	85	at	38	7
 n	1	statements	Expression
 n	102	1	Call
-n	103	1	Member
-n	104	1	Name
-a	105	1	console
-a	105	2	Global	0
-a	105	3	39	1
-a	104	2	log
-a	104	3	39	8
+n	103	1	Name
+a	104	1	print_line
+a	104	2	Global	19
+a	104	3	39	1
 n	103	2	Single
-n	106	1	Call
-n	107	1	Name
-a	108	1	dedupe
-a	108	2	Local	0	0
-a	108	3	39	13
-n	107	2	Single
-n	109	1	Name
-a	110	1	words
-a	110	2	Local	0	2
-a	110	3	39	20
-a	107	3	39	19
-a	103	3	39	12
+n	105	1	Call
+n	106	1	Member
+n	107	1	Call
+n	108	1	Name
+a	109	1	dedupe
+a	109	2	Local	0	0
+a	109	3	39	12
+n	108	2	Single
+n	110	1	Name
+a	111	1	words
+a	111	2	Local	0	2
+a	111	3	39	19
+a	108	3	39	18
+a	107	2	join
+a	107	3	39	25
+n	106	2	Single
+n	112	1	Text
+a	113	1	,
+a	106	3	39	30
+a	103	3	39	11
 n	1	statements	Expression
-n	111	1	Call
-n	112	1	Member
-n	113	1	Name
-a	114	1	console
-a	114	2	Global	0
-a	114	3	40	1
-a	113	2	log
-a	113	3	40	8
-n	112	2	Single
-n	115	1	Call
-n	116	1	Name
-a	117	1	dedupeSlowly
-a	117	2	Local	0	1
-a	117	3	40	13
-n	116	2	Single
-n	118	1	Name
-a	119	1	words
-a	119	2	Local	0	2
-a	119	3	40	26
-a	116	3	40	25
-a	112	3	40	12
-n	1	statements	Expression
-n	120	1	Call
-n	121	1	Member
+n	114	1	Call
+n	115	1	Name
+a	116	1	print_line
+a	116	2	Global	19
+a	116	3	40	1
+n	115	2	Single
+n	117	1	Call
+n	118	1	Member
+n	119	1	Call
+n	120	1	Name
+a	121	1	dedupeSlowly
+a	121	2	Local	0	1
+a	121	3	40	12
+n	120	2	Single
 n	122	1	Name
-a	123	1	console
-a	123	2	Global	0
-a	123	3	41	1
-a	122	2	log
-a	122	3	41	8
-n	121	2	Single
-n	124	1	Member
-n	125	1	Call
-n	126	1	Name
-a	127	1	dedupe
-a	127	2	Local	0	0
-a	127	3	41	13
-n	126	2	Single
-n	128	1	ArrayLit
-a	129	2	41	20
-a	126	3	41	19
-a	125	2	length
-a	125	3	41	23
-n	121	2	Single
-n	130	1	Call
-n	131	1	Name
-a	132	1	dedupeSlowly
-a	132	2	Local	0	1
-a	132	3	41	32
-n	131	2	Single
-n	133	1	ArrayLit
-n	134	1	Single
-n	135	1	Text
-a	136	1	a
-n	134	1	Single
-n	137	1	Text
-a	138	1	a
-n	134	1	Single
-n	139	1	Text
-a	140	1	a
-a	134	2	41	45
-a	131	3	41	44
-a	121	3	41	12
+a	123	1	words
+a	123	2	Local	0	2
+a	123	3	40	25
+a	120	3	40	24
+a	119	2	join
+a	119	3	40	31
+n	118	2	Single
+n	124	1	Text
+a	125	1	,
+a	118	3	40	36
+a	115	3	40	11
+n	1	statements	Expression
+n	126	1	Call
+n	127	1	Name
+a	128	1	print_line
+a	128	2	Global	19
+a	128	3	41	1
+n	127	2	Single
+n	129	1	Template
+a	130	1	
+a	130	1	 
+a	130	1	
+n	130	2	Member
+n	131	1	Call
+n	132	1	Name
+a	133	1	dedupe
+a	133	2	Local	0	0
+a	133	3	41	15
+n	132	2	Single
+n	134	1	ArrayLit
+a	135	2	41	22
+a	132	3	41	21
+a	131	2	length
+a	131	3	41	25
+n	130	2	Call
+n	136	1	Member
+n	137	1	Call
+n	138	1	Name
+a	139	1	dedupeSlowly
+a	139	2	Local	0	1
+a	139	3	41	36
+n	138	2	Single
+n	140	1	ArrayLit
+n	141	1	Single
+n	142	1	Text
+a	143	1	a
+n	141	1	Single
+n	144	1	Text
+a	145	1	a
+n	141	1	Single
+n	146	1	Text
+a	147	1	a
+a	141	2	41	49
+a	138	3	41	48
+a	137	2	join
+a	137	3	41	65
+n	136	2	Single
+n	148	1	Text
+a	149	1	,
+a	136	3	41	70
+a	130	3	41	13
+a	130	3	41	34
+a	127	3	41	11
 n	1	scoping	Scoped
-a	141	1	dedupe
-a	141	1	dedupeSlowly
-a	141	1	words
+a	150	1	dedupe
+a	150	1	dedupeSlowly
+a	150	1	words
 a	1	capture	Captures

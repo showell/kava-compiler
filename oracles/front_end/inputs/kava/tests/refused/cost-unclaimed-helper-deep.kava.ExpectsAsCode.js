@@ -13,4 +13,4 @@ function main(xs       , ys       )                             {
               
                                                                                   
  
-console.log(main([1], [2]));
+print_line(`${main([1], [2])}`);

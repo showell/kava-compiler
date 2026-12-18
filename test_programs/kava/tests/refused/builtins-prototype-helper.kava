@@ -4,4 +4,4 @@
 Array.prototype.myHelper = function () {
   return 1;
 };
-console.log([1].length);
+print_line(`${[1].length}`);

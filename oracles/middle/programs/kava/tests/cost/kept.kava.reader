@@ -66,7 +66,7 @@ checked_edits	37	{start=1196, end=1202, text="{ const result ="}
 checked_edits	38	{start=1205, end=1205, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kept.kava, line 37)\"); return result; }"}
 checked_edits	39	{start=1209, end=1221, text="function $kava_size_tallied"}
 body_wraps	0
-uses	83
+uses	82
 uses	0	{name="counted", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=7, column=18, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=7, column=46, role=Read, code=Clausal}
@@ -145,11 +145,10 @@ uses	74	{name="n", index=318, line=46, column=32, role=Read, code=Ordinary}
 uses	75	{name="_", index=322, line=46, column=38, role=Bound, code=Ordinary}
 uses	76	{name="i", index=324, line=46, column=41, role=Bound, code=Ordinary}
 uses	77	{name="i", index=327, line=46, column=47, role=Read, code=Ordinary}
-uses	78	{name="console", index=332, line=49, column=1, role=Read, code=Ordinary}
-uses	79	{name="log", index=334, line=49, column=9, role=Field, code=Ordinary}
-uses	80	{name="counted", index=336, line=49, column=13, role=Read, code=Ordinary}
-uses	81	{name="copied", index=347, line=49, column=33, role=Read, code=Ordinary}
-uses	82	{name="tallied", index=356, line=49, column=49, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=332, line=49, column=1, role=Read, code=Ordinary}
+uses	79	{name="counted", index=335, line=49, column=15, role=Read, code=Ordinary}
+uses	80	{name="copied", index=346, line=49, column=37, role=Read, code=Ordinary}
+uses	81	{name="tallied", index=355, line=49, column=55, role=Read, code=Ordinary}
 constants	3
 constants	0	138
 constants	1	185
@@ -179,7 +178,7 @@ loop_bodies	1	{line=28, first=172, past=182}
 loop_bodies	2	{line=29, first=189, past=196}
 loop_bodies	3	{line=39, first=266, past=272}
 loop_bodies	4	{line=41, first=295, past=299}
-sites	9
+sites	8
 sites	0	{index=52, kind=Grown("s")}
 sites	1	{index=80, kind=Called("from")}
 sites	2	{index=174, kind=Called("push")}
@@ -188,7 +187,6 @@ sites	4	{index=214, kind=Called("from")}
 sites	5	{index=268, kind=GrownBy("n")}
 sites	6	{index=295, kind=Grown("s")}
 sites	7	{index=313, kind=Called("from")}
-sites	8	{index=334, kind=Called("log")}
 cost_claims	3
 cost_claims	0	{name="counted", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=7, column=34}, body=Framed({open=470, close=600}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="copied", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=129, line=25, column=33}, body=Framed({open=783, close=950}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=25, index=121}], result_said=true, bound_to=""}

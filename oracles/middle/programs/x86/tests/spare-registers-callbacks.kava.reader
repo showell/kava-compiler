@@ -3,7 +3,7 @@ file	"spare-registers-callbacks.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	78
+uses	76
 uses	0	{name="spin", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=8, column=15, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=9, column=7, role=Bound, code=Ordinary}
@@ -76,12 +76,10 @@ uses	68	{name="b", index=241, line=40, column=14, role=Read, code=Ordinary}
 uses	69	{name="c", index=243, line=40, column=17, role=Read, code=Ordinary}
 uses	70	{name="d", index=245, line=40, column=20, role=Read, code=Ordinary}
 uses	71	{name="i", index=247, line=40, column=23, role=Read, code=Ordinary}
-uses	72	{name="console", index=251, line=43, column=1, role=Read, code=Ordinary}
-uses	73	{name="log", index=253, line=43, column=9, role=Field, code=Ordinary}
-uses	74	{name="walk", index=255, line=43, column=13, role=Read, code=Ordinary}
-uses	75	{name="console", index=261, line=44, column=1, role=Read, code=Ordinary}
-uses	76	{name="log", index=263, line=44, column=9, role=Field, code=Ordinary}
-uses	77	{name="walk", index=265, line=44, column=13, role=Read, code=Ordinary}
+uses	72	{name="print_line", index=251, line=43, column=1, role=Read, code=Ordinary}
+uses	73	{name="walk", index=254, line=43, column=15, role=Read, code=Ordinary}
+uses	74	{name="print_line", index=261, line=44, column=1, role=Read, code=Ordinary}
+uses	75	{name="walk", index=264, line=44, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	74
 constants	1	96
@@ -100,7 +98,7 @@ bodies	4	{first=48, past=250}
 loop_bodies	2
 loop_bodies	0	{line=11, first=22, past=38}
 loop_bodies	1	{line=25, first=94, past=237}
-sites	13
+sites	11
 sites	0	{index=25, kind=GrownBy("s")}
 sites	1	{index=33, kind=GrownBy("k")}
 sites	2	{index=100, kind=Called("map")}
@@ -112,8 +110,6 @@ sites	7	{index=192, kind=GrownBy("a")}
 sites	8	{index=199, kind=GrownBy("b")}
 sites	9	{index=222, kind=GrownBy("d")}
 sites	10	{index=232, kind=GrownBy("i")}
-sites	11	{index=253, kind=Called("log")}
-sites	12	{index=263, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

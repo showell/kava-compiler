@@ -17,11 +17,11 @@ expression	3	9	14	Index	i64
 expression	4	14	9	Binary	boolean
 expression	5	15	15	Call	i32
 expression	6	17	14	Binary	i32
-expression	7	24	21	Call	i64
-expression	8	24	22	ArrayLit	Items(i64)
-expression	9	24	40	Call	i32
-expression	10	24	51	Call	i32
-expression	11	24	52	Unary	i32
+expression	7	24	23	Call	i64
+expression	8	24	24	ArrayLit	Items(i64)
+expression	9	24	44	Call	i32
+expression	10	24	57	Call	i32
+expression	11	24	58	Unary	i32
 signatures	5
 signature	0	6	1	"measured"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	8	3	"peek"	Proved(i64)	[]

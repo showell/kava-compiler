@@ -6,7 +6,7 @@ function drain(m, n) {
   }
   return got;
 }
-console.log(drain(new Map([[0, [1]], [1, [2, 3]]]), 2));
+console.log(`${drain(new Map([[0, [1]], [1, [2, 3]]]), 2)}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

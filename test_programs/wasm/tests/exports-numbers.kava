@@ -6,4 +6,4 @@
 function same(x: number): number { return x; }
 function negate(x: number): number { return -x; }
 function halved(n: i64): number { return toNumber(n) / 2; }
-console.log(same(2), negate(0), halved(3));
+print_line(`${same(2)} ${negate(0)} ${halved(3)}`);

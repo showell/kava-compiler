@@ -11,8 +11,8 @@ expression	0	6	11	Member	i64
 expression	1	10	11	Call	i64
 expression	2	10	19	Binary	i64
 expression	3	10	26	Member	i64
-expression	4	16	17	Call	i64
-expression	5	16	18	ArrayLit	Items(string)
+expression	4	16	19	Call	i64
+expression	5	16	20	ArrayLit	Items(string)
 signatures	2
 signature	0	4	1	"h"	Proved(i64)	[("g", Proved(Items(string)))]
 signature	1	9	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]

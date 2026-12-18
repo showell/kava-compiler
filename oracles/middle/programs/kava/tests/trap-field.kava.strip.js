@@ -6,6 +6,6 @@ function credit(account, amount) {
 
 const account = { owner: "ada", balance: 0 };
 credit(account, 9007199254740991);
-console.log(account.balance);
+console.log(`${account.balance}`);
 credit(account, 1);
-console.log(account.balance);
+console.log(`${account.balance}`);

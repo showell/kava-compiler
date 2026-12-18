@@ -14,7 +14,7 @@ checked_edits	4	{start=349, end=349, text=" if (!(typeof result === \"string\"))
 checked_edits	5	{start=365, end=375, text=""}
 checked_edits	6	{start=426, end=426, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\"))))) $kava_fail(\"kava: type people: Person[] failed (comparator-not-number.kava, line 10)\");"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="nameOf", index=14, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="a", index=24, line=7, column=10, role=Read, code=Ordinary}
@@ -26,10 +26,9 @@ uses	7	{name="a", index=63, line=11, column=14, role=Bound, code=Ordinary}
 uses	8	{name="b", index=65, line=11, column=17, role=Bound, code=Ordinary}
 uses	9	{name="nameOf", index=68, line=11, column=23, role=Read, code=Ordinary}
 uses	10	{name="a", index=70, line=11, column=30, role=Read, code=Ordinary}
-uses	11	{name="console", index=74, line=12, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=76, line=12, column=9, role=Field, code=Ordinary}
-uses	13	{name="people", index=78, line=12, column=13, role=Read, code=Ordinary}
-uses	14	{name="length", index=80, line=12, column=20, role=Field, code=Ordinary}
+uses	11	{name="print_line", index=74, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="people", index=77, line=12, column=15, role=Read, code=Ordinary}
+uses	13	{name="length", index=79, line=12, column=22, role=Field, code=Ordinary}
 constants	1
 constants	0	30
 ghost_names	0
@@ -39,9 +38,8 @@ bodies	2
 bodies	0	{first=23, past=28}
 bodies	1	{first=68, past=72}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=60, kind=Called("sort")}
-sites	1	{index=76, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

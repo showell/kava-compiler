@@ -8,4 +8,4 @@ function f(n) {
   }
   return last;
 }
-console.log(f(3));
+console.log(`${f(3)}`);

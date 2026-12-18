@@ -5,8 +5,8 @@ let a = [];
 for (let i = 0; i < 10000; i++) a = [a];
 const b = [1];
 b.push(b);
-try { console.log(a.join("-").length); } catch (e) { console.log(e.name, e.message); }
-console.log(b.join("-"), [b, b].join("+"));
+try { print_line(`${a.join("-").length}`); } catch (e) { print_line(`${e.name} ${e.message}`); }
+print_line(`${b.join("-")} ${[b, b].join("+")}`);
 const o = { x: 1 };
 o.o = o;
-console.log(o, [o, o]);
+print_line(`${o} ${[o, o]}`);

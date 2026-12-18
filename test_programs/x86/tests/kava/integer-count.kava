@@ -6,4 +6,4 @@
 function sq(n: i32): i32 {
   return n * n;
 }
-console.log(sq(3, 4));
+print_line(`${sq(3, 4)}`);

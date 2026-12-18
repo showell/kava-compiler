@@ -3,7 +3,7 @@ file	"join-deep-caught.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	38
+uses	34
 uses	0	{name="a", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=9, line=5, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=13, line=5, column=17, role=Read, code=Ordinary}
@@ -14,34 +14,30 @@ uses	6	{name="b", index=27, line=6, column=7, role=Bound, code=Ordinary}
 uses	7	{name="b", index=33, line=7, column=1, role=Read, code=Ordinary}
 uses	8	{name="push", index=35, line=7, column=3, role=Field, code=Ordinary}
 uses	9	{name="b", index=37, line=7, column=8, role=Read, code=Ordinary}
-uses	10	{name="console", index=42, line=8, column=7, role=Read, code=Ordinary}
-uses	11	{name="log", index=44, line=8, column=15, role=Field, code=Ordinary}
-uses	12	{name="a", index=46, line=8, column=19, role=Read, code=Ordinary}
-uses	13	{name="join", index=48, line=8, column=21, role=Field, code=Ordinary}
-uses	14	{name="length", index=53, line=8, column=31, role=Field, code=Ordinary}
-uses	15	{name="e", index=59, line=8, column=49, role=Bound, code=Ordinary}
-uses	16	{name="console", index=62, line=8, column=54, role=Read, code=Ordinary}
-uses	17	{name="log", index=64, line=8, column=62, role=Field, code=Ordinary}
-uses	18	{name="e", index=66, line=8, column=66, role=Read, code=Ordinary}
-uses	19	{name="name", index=68, line=8, column=68, role=Field, code=Ordinary}
-uses	20	{name="e", index=70, line=8, column=74, role=Read, code=Ordinary}
-uses	21	{name="message", index=72, line=8, column=76, role=Field, code=Ordinary}
-uses	22	{name="console", index=76, line=9, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=78, line=9, column=9, role=Field, code=Ordinary}
-uses	24	{name="b", index=80, line=9, column=13, role=Read, code=Ordinary}
-uses	25	{name="join", index=82, line=9, column=15, role=Field, code=Ordinary}
-uses	26	{name="b", index=88, line=9, column=27, role=Read, code=Ordinary}
-uses	27	{name="b", index=90, line=9, column=30, role=Read, code=Ordinary}
-uses	28	{name="join", index=93, line=9, column=33, role=Field, code=Ordinary}
-uses	29	{name="o", index=100, line=10, column=7, role=Bound, code=Ordinary}
-uses	30	{name="o", index=108, line=11, column=1, role=Read, code=Ordinary}
-uses	31	{name="o", index=110, line=11, column=3, role=FieldWritten, code=Ordinary}
-uses	32	{name="o", index=112, line=11, column=7, role=Read, code=Ordinary}
-uses	33	{name="console", index=114, line=12, column=1, role=Read, code=Ordinary}
-uses	34	{name="log", index=116, line=12, column=9, role=Field, code=Ordinary}
-uses	35	{name="o", index=118, line=12, column=13, role=Read, code=Ordinary}
-uses	36	{name="o", index=121, line=12, column=17, role=Read, code=Ordinary}
-uses	37	{name="o", index=123, line=12, column=20, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=42, line=8, column=7, role=Read, code=Ordinary}
+uses	11	{name="a", index=45, line=8, column=21, role=Read, code=Ordinary}
+uses	12	{name="join", index=47, line=8, column=23, role=Field, code=Ordinary}
+uses	13	{name="length", index=52, line=8, column=33, role=Field, code=Ordinary}
+uses	14	{name="e", index=59, line=8, column=53, role=Bound, code=Ordinary}
+uses	15	{name="print_line", index=62, line=8, column=58, role=Read, code=Ordinary}
+uses	16	{name="e", index=65, line=8, column=72, role=Read, code=Ordinary}
+uses	17	{name="name", index=67, line=8, column=74, role=Field, code=Ordinary}
+uses	18	{name="e", index=69, line=8, column=82, role=Read, code=Ordinary}
+uses	19	{name="message", index=71, line=8, column=84, role=Field, code=Ordinary}
+uses	20	{name="print_line", index=76, line=9, column=1, role=Read, code=Ordinary}
+uses	21	{name="b", index=79, line=9, column=15, role=Read, code=Ordinary}
+uses	22	{name="join", index=81, line=9, column=17, role=Field, code=Ordinary}
+uses	23	{name="b", index=87, line=9, column=31, role=Read, code=Ordinary}
+uses	24	{name="b", index=89, line=9, column=34, role=Read, code=Ordinary}
+uses	25	{name="join", index=92, line=9, column=37, role=Field, code=Ordinary}
+uses	26	{name="o", index=100, line=10, column=7, role=Bound, code=Ordinary}
+uses	27	{name="o", index=108, line=11, column=1, role=Read, code=Ordinary}
+uses	28	{name="o", index=110, line=11, column=3, role=FieldWritten, code=Ordinary}
+uses	29	{name="o", index=112, line=11, column=7, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=114, line=12, column=1, role=Read, code=Ordinary}
+uses	31	{name="o", index=117, line=12, column=15, role=Read, code=Ordinary}
+uses	32	{name="o", index=120, line=12, column=21, role=Read, code=Ordinary}
+uses	33	{name="o", index=122, line=12, column=24, role=Read, code=Ordinary}
 constants	2
 constants	0	27
 constants	1	100
@@ -52,15 +48,11 @@ loops	0	{first=6, past=26}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=5, first=20, past=26}
-sites	8
+sites	4
 sites	0	{index=35, kind=Called("push")}
-sites	1	{index=44, kind=Called("log")}
-sites	2	{index=48, kind=Called("join")}
-sites	3	{index=64, kind=Called("log")}
-sites	4	{index=78, kind=Called("log")}
-sites	5	{index=82, kind=Called("join")}
-sites	6	{index=93, kind=Called("join")}
-sites	7	{index=116, kind=Called("log")}
+sites	1	{index=47, kind=Called("join")}
+sites	2	{index=81, kind=Called("join")}
+sites	3	{index=92, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -17,12 +17,12 @@ function text(flags) {
   return s;
 }
 const a = grown(37);
-console.log(a.length, text(a));
+console.log(`${a.length} ${text(a)}`);
 a[5] = true;
 a[6] = false;
 a[36] = false;
 a[a.length] = true;
-console.log(a.length, text(a));
+console.log(`${a.length} ${text(a)}`);
 let ones = 0;
 for (let i = 0; i < a.length; i++) {
   if (a[i]) ones++;
@@ -31,16 +31,16 @@ let twos = 0;
 for (let i = 0; i + 1 < a.length; i++) {
   if (a[i] && !a[i + 1]) twos++;
 }
-console.log(ones, twos);
+console.log(`${ones} ${twos}`);
 const rows = [grown(5), [true, true], [false]];
 for (const row of rows) row.push(true);
 let joined = "";
 for (const row of rows) joined = joined + text(row) + " ";
-console.log(joined, rows.length);
+console.log(`${joined} ${rows.length}`);
 const holder = { name: "flags", flags: [false, true, false] };
 holder.flags.push(true);
 holder.flags[0] = true;
-console.log(holder.name, text(holder.flags), holder.flags.length);
+console.log(`${holder.name} ${text(holder.flags)} ${holder.flags.length}`);
 // Loops whose one push a pass is reserved before them (wasm/roc/LowerLoops.roc,
 // `presized_loops`): onto an array already holding items, from a counter
 // that starts past 0, of no passes, of numbers and of strings; and a loop
@@ -61,7 +61,7 @@ let sum = 0;
 for (const h of halves) sum = sum + h;
 let said = "";
 for (const w of words) said = said + w;
-console.log(text(more), more.length, halves.length, sum, said, cut.length);
+console.log(`${text(more)} ${more.length} ${halves.length} ${sum} ${said} ${cut.length}`);
 // Two arrays pushed in turn, in loops that break so neither is presized:
 // each grows out of its record's 32 items at its 33rd and from one block to
 // the next at its 65th, the old block freed while the other grows.
@@ -79,4 +79,4 @@ console.log(turns(32));
 console.log(turns(33));
 console.log(turns(65));
 const same = a;
-console.log(same === a, grown(3) === grown(3), text(grown(0)).length);
+console.log(`${same === a} ${grown(3) === grown(3)} ${text(grown(0)).length}`);

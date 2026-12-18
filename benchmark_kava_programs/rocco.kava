@@ -259,7 +259,7 @@ function main(): void {
   const nodes: i64 = sizeGiven(1, NODES);
   const points: i64 = sizeGiven(2, POINTS);
   if (rounds < 1 || nodes < 1 || points < 1) {
-    console.log("usage: rocco ROUNDS NODES POINTS, each at least 1");
+    print_line("usage: rocco ROUNDS NODES POINTS, each at least 1");
     return;
   }
   own const made: Scene = scene(nodes, points);
@@ -277,8 +277,8 @@ function main(): void {
   }
   // Truncated toward zero, as Roc's to_i64_wrap: far below 2^53 here.
   const checksum: i64 = toI64(Math.trunc(sum * 1000000));
-  console.log(`${rounds} rounds of ${nodes} nodes and ${points} points`);
-  console.log(`checksum ${checksum}`);
+  print_line(`${rounds} rounds of ${nodes} nodes and ${points} points`);
+  print_line(`checksum ${checksum}`);
 }
 
 main();

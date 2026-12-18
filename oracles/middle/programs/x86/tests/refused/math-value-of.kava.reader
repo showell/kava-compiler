@@ -3,7 +3,7 @@ file	"math-value-of.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	26
+uses	25
 uses	0	{name="f", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=12, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=7, column=7, role=Bound, code=Ordinary}
@@ -24,12 +24,11 @@ uses	16	{name="items", index=54, line=13, column=1, role=Read, code=Ordinary}
 uses	17	{name="push", index=56, line=13, column=7, role=Field, code=Ordinary}
 uses	18	{name="items", index=63, line=15, column=5, role=Read, code=Ordinary}
 uses	19	{name="push", index=65, line=15, column=11, role=Field, code=Ordinary}
-uses	20	{name="console", index=78, line=19, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=80, line=19, column=9, role=Field, code=Ordinary}
-uses	22	{name="f", index=82, line=19, column=13, role=Read, code=Ordinary}
-uses	23	{name="items", index=84, line=19, column=15, role=Read, code=Ordinary}
-uses	24	{name="items", index=87, line=19, column=23, role=Read, code=Ordinary}
-uses	25	{name="length", index=89, line=19, column=29, role=Field, code=Ordinary}
+uses	20	{name="print_line", index=78, line=19, column=1, role=Read, code=Ordinary}
+uses	21	{name="f", index=81, line=19, column=15, role=Read, code=Ordinary}
+uses	22	{name="items", index=83, line=19, column=17, role=Read, code=Ordinary}
+uses	23	{name="items", index=86, line=19, column=27, role=Read, code=Ordinary}
+uses	24	{name="length", index=88, line=19, column=33, role=Field, code=Ordinary}
 constants	1
 constants	0	46
 ghost_names	0
@@ -41,12 +40,11 @@ bodies	0	{first=6, past=44}
 bodies	1	{first=63, past=73}
 loop_bodies	1
 loop_bodies	0	{line=8, first=27, past=41}
-sites	5
+sites	4
 sites	0	{index=29, kind=GrownBy("s")}
 sites	1	{index=33, kind=Called("floor")}
 sites	2	{index=56, kind=Called("push")}
 sites	3	{index=65, kind=Called("push")}
-sites	4	{index=80, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

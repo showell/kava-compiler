@@ -8,4 +8,4 @@ items: for (const x of [3, 4, 9]) {
   }
   found++;
 }
-console.log(found);
+print_line(`${found}`);

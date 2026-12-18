@@ -4,7 +4,7 @@ const a = xs[$kava_take()](0);
 function pop(q) {
   return q[$kava_take()](0);
 }
-console.log(a.length, pop(xs).length);
+console.log(`${a.length} ${pop(xs).length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

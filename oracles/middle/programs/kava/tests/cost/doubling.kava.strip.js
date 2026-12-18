@@ -15,4 +15,4 @@ function passes(xs) {
 
 
 
-console.log(passes([1, 2, 3, 4, 5]));
+console.log(`${passes([1, 2, 3, 4, 5])}`);

@@ -21,4 +21,4 @@ size main(n) {
   return [Array.from({ length: n }, (_, i) => i), n];
 }
 
-console.log(main([1, 2, 3], 2));
+print_line(`${main([1, 2, 3], 2)}`);

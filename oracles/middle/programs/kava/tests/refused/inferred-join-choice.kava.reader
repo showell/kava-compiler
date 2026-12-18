@@ -12,7 +12,7 @@ checked_edits	3	{start=503, end=503, text=" if (!((Array.isArray(out) && out.eve
 checked_edits	4	{start=506, end=512, text="{ const result ="}
 checked_edits	5	{start=527, end=527, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join-choice.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="bad", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=4, column=14, role=Bound, code=Ordinary}
 uses	2	{name="v", index=6, line=4, column=19, role=Read, code=Ordinary}
@@ -29,9 +29,8 @@ uses	12	{name="ys", index=53, line=8, column=41, role=Read, code=Ordinary}
 uses	13	{name="tmp", index=55, line=8, column=46, role=Read, code=Ordinary}
 uses	14	{name="out", index=58, line=9, column=10, role=Read, code=Ordinary}
 uses	15	{name="join", index=60, line=9, column=14, role=Field, code=Ordinary}
-uses	16	{name="console", index=66, line=11, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=68, line=11, column=9, role=Field, code=Ordinary}
-uses	18	{name="g", index=70, line=11, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=66, line=11, column=1, role=Read, code=Ordinary}
+uses	17	{name="g", index=69, line=11, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	27
 constants	1	41
@@ -42,10 +41,9 @@ bodies	2
 bodies	0	{first=6, past=13}
 bodies	1	{first=26, past=65}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=8, kind=Called("push")}
 sites	1	{index=60, kind=Called("join")}
-sites	2	{index=68, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

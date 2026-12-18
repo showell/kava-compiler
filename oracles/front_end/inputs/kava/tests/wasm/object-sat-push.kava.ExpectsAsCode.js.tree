@@ -1541,19 +1541,20 @@ a	415	capture	CapturesNothing
 a	400	capture	CapturesNothing
 n	341	statements	Expression
 n	599	1	Call
-n	600	1	Member
-n	601	1	Name
-a	602	1	console
-a	602	2	Global	0
-a	602	3	70	3
-a	601	2	log
-a	601	3	70	10
+n	600	1	Name
+a	601	1	print_line
+a	601	2	Global	19
+a	601	3	70	3
 n	600	2	Single
-n	603	1	Name
+n	602	1	Template
+a	603	1	
+a	603	1	
+n	603	2	Name
 a	604	1	total
 a	604	2	Local	0	3
-a	604	3	70	15
-a	600	3	70	14
+a	604	3	70	17
+a	603	3	70	15
+a	600	3	70	13
 a	341	capture	CapturesNothing
 a	341	form	Ordinary
 a	341	at	49	1

@@ -3,6 +3,6 @@
 // Invalid array length`, uncaught here, as node does, before any block is
 // asked for. (It stopped at the heap's count bound, out of memory, until
 // that throw; the bound itself is no longer reached from here.)
-console.log("before");
+print_line("before");
 const xs = Array.from({ length: 35184372088832 });
-console.log(xs.length);
+print_line(`${xs.length}`);

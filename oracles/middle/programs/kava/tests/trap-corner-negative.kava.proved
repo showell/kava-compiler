@@ -31,9 +31,9 @@ expression	6	14	9	Binary	boolean
 expression	7	14	13	Member	i64
 expression	8	15	10	Unary	i64
 expression	9	17	23	ArrayLit	Items(boolean)
-expression	10	18	18	Call	i64
-expression	11	19	18	Call	i64
-expression	12	20	18	Call	i64
-expression	13	21	18	Call	i64
+expression	10	18	20	Call	i64
+expression	11	19	20	Call	i64
+expression	12	20	20	Call	i64
+expression	13	21	20	Call	i64
 signatures	1
 signature	0	8	1	"below"	Proved(i64)	[("xs", Proved(Items(boolean))), ("k", Proved(i64)), ("w", Proved(i64)), ("c", Proved(i64)), ("d", Proved(i64))]

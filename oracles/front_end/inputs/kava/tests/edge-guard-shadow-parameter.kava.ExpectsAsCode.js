@@ -5,4 +5,7 @@ function half(n     )      { return divTrunc(n, 2); }
 function untyped(half) {
   return half("x");
 }
-console.log(half(8), untyped((s) => s + "?"));
+print_untyped(half(8), untyped((s) => s + "?"));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

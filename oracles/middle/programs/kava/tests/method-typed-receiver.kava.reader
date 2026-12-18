@@ -9,14 +9,13 @@ checked_edits	1	{start=124, end=124, text=" if (!((Array.isArray(arr) && arr.eve
 checked_edits	2	{start=132, end=137, text=""}
 checked_edits	3	{start=155, end=155, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (method-typed-receiver.kava, line 4)\");"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="arr", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=16, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="arr", index=20, line=4, column=16, role=Read, code=Ordinary}
 uses	3	{name="indexOf", index=22, line=4, column=20, role=Field, code=Ordinary}
-uses	4	{name="console", index=27, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=29, line=5, column=9, role=Field, code=Ordinary}
-uses	6	{name="n", index=31, line=5, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=27, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="n", index=30, line=5, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	16
@@ -25,9 +24,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=22, kind=Called("indexOf")}
-sites	1	{index=29, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

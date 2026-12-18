@@ -61,4 +61,4 @@ for (const r of keep) {
   if (index.get(r.name) !== r) wrong++;
   total += r.id + r.tags[1];
 }
-console.log(made, bytes, index.size, total, wrong);
+console.log(`${made} ${bytes} ${index.size} ${total} ${wrong}`);

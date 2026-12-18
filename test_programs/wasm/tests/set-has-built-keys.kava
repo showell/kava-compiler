@@ -12,6 +12,6 @@ function main(): void {
     const key = `k${i % 20}`;
     if (s.has(key)) hits++;
   }
-  console.log(hits, s.size);
+  print_line(`${hits} ${s.size}`);
 }
 main();

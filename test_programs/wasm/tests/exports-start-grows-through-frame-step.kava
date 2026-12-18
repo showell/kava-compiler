@@ -12,4 +12,4 @@ function build(): void { for (let i: i64 = 0; i < 4; i++) step(i, 1); }
 build();
 function draw(t: number): number { step(1, t); return G[1] + toNumber(G.length); }
 function grow(t: number): number { step(G.length, t); return toNumber(G.length); }
-console.log(G.length);
+print_line(`${G.length}`);

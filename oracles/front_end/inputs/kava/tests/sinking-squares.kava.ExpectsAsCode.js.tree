@@ -366,19 +366,19 @@ a	3	at	6	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	142	1	Call
-n	143	1	Member
-n	144	1	Name
-a	145	1	console
-a	145	2	Global	0
-a	145	3	26	1
-a	144	2	log
-a	144	3	26	8
+n	143	1	Name
+a	144	1	print_line
+a	144	2	Global	19
+a	144	3	26	1
 n	143	2	Single
-n	146	1	Call
+n	145	1	Template
+a	146	1	
+a	146	1	
+n	146	2	Call
 n	147	1	Name
 a	148	1	count_squares
 a	148	2	Local	0	0
-a	148	3	26	13
+a	148	3	26	15
 n	147	2	Single
 n	149	1	ArrayLit
 n	150	1	Single
@@ -408,28 +408,29 @@ a	166	1	True
 n	150	1	Single
 n	167	1	Boolean
 a	168	1	True
-a	150	2	26	27
+a	150	2	26	29
 n	147	2	Single
 n	169	1	Number
 a	170	1	4008000000000000
 a	170	2	Integer
-a	147	3	26	26
-a	143	3	26	12
+a	147	3	26	28
+a	146	3	26	13
+a	143	3	26	11
 n	1	statements	Expression
 n	171	1	Call
-n	172	1	Member
-n	173	1	Name
-a	174	1	console
-a	174	2	Global	0
-a	174	3	27	1
-a	173	2	log
-a	173	3	27	8
+n	172	1	Name
+a	173	1	print_line
+a	173	2	Global	19
+a	173	3	27	1
 n	172	2	Single
-n	175	1	Call
+n	174	1	Template
+a	175	1	
+a	175	1	
+n	175	2	Call
 n	176	1	Name
 a	177	1	count_squares
 a	177	2	Local	0	0
-a	177	3	27	13
+a	177	3	27	15
 n	176	2	Single
 n	178	1	ArrayLit
 n	179	1	Single
@@ -459,28 +460,29 @@ a	195	1	True
 n	179	1	Single
 n	196	1	Boolean
 a	197	1	True
-a	179	2	27	27
+a	179	2	27	29
 n	176	2	Single
 n	198	1	Number
 a	199	1	4008000000000000
 a	199	2	Integer
-a	176	3	27	26
-a	172	3	27	12
+a	176	3	27	28
+a	175	3	27	13
+a	172	3	27	11
 n	1	statements	Expression
 n	200	1	Call
-n	201	1	Member
-n	202	1	Name
-a	203	1	console
-a	203	2	Global	0
-a	203	3	28	1
-a	202	2	log
-a	202	3	28	8
+n	201	1	Name
+a	202	1	print_line
+a	202	2	Global	19
+a	202	3	28	1
 n	201	2	Single
-n	204	1	Call
+n	203	1	Template
+a	204	1	
+a	204	1	
+n	204	2	Call
 n	205	1	Name
 a	206	1	count_squares
 a	206	2	Local	0	0
-a	206	3	28	13
+a	206	3	28	15
 n	205	2	Single
 n	207	1	ArrayLit
 n	208	1	Single
@@ -501,13 +503,14 @@ a	218	1	True
 n	208	1	Single
 n	219	1	Boolean
 a	220	1	True
-a	208	2	28	27
+a	208	2	28	29
 n	205	2	Single
 n	221	1	Number
 a	222	1	4008000000000000
 a	222	2	Integer
-a	205	3	28	26
-a	201	3	28	12
+a	205	3	28	28
+a	204	3	28	13
+a	201	3	28	11
 n	1	scoping	Scoped
 a	223	1	count_squares
 a	1	capture	Captures

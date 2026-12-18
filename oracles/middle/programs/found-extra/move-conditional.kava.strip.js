@@ -3,4 +3,4 @@ function f(s, flag) {
   const t = flag ? s : "none";
   return t;
 }
-console.log(f("a", true));
+console.log(`${f("a", true)}`);

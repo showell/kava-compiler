@@ -8,8 +8,11 @@ function grown(n     )            {
 }
 function main()       {
   const a            = grown(4);
-  console.log(a.pop(), a.pop(), a.length, a);
+  print_untyped(a.pop(), a.pop(), a.length, a.join(","));
   const e            = [];
-  console.log(e.pop(), e.length);
+  print_untyped(e.pop(), e.length);
 }
 main();
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

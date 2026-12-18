@@ -127,25 +127,25 @@ expression	54	59	25	Index	i64
 expression	55	62	12	Binary	i64
 expression	56	62	15	Member	i64
 expression	57	64	19	ArrayLit	Items(i64)
-expression	58	65	18	Call	i64
-expression	59	66	18	Call	i64
-expression	60	66	26	Member	i64
-expression	61	67	19	Call	i64
-expression	62	67	30	Call	i64
-expression	63	68	20	Call	i64
-expression	64	68	21	ArrayLit	Items(i64)
-expression	65	68	29	ArrayLit	Items(i64)
-expression	66	69	19	Call	i64
-expression	67	69	27	Member	i64
-expression	68	70	18	Call	i64
-expression	69	70	19	ArrayLit	Items(i64)
-expression	70	70	27	ArrayLit	Items(i64)
-expression	71	71	20	Call	i64
-expression	72	71	21	ArrayLit	Items(i64)
-expression	73	71	29	ArrayLit	Items(i64)
-expression	74	72	19	Call	i64
-expression	75	72	20	ArrayLit	Items(i64)
-expression	76	72	28	ArrayLit	Items(i64)
+expression	58	65	20	Call	i64
+expression	59	66	20	Call	i64
+expression	60	66	30	Member	i64
+expression	61	67	21	Call	i64
+expression	62	67	34	Call	i64
+expression	63	68	22	Call	i64
+expression	64	68	23	ArrayLit	Items(i64)
+expression	65	68	31	ArrayLit	Items(i64)
+expression	66	69	21	Call	i64
+expression	67	69	31	Member	i64
+expression	68	70	20	Call	i64
+expression	69	70	21	ArrayLit	Items(i64)
+expression	70	70	29	ArrayLit	Items(i64)
+expression	71	71	22	Call	i64
+expression	72	71	23	ArrayLit	Items(i64)
+expression	73	71	31	ArrayLit	Items(i64)
+expression	74	72	21	Call	i64
+expression	75	72	22	ArrayLit	Items(i64)
+expression	76	72	30	ArrayLit	Items(i64)
 signatures	8
 signature	0	7	1	"total"	Proved(i64)	[("a", Proved(Items(i64)))]
 signature	1	12	1	"grown"	Proved(i64)	[("a", Proved(Items(i64)))]

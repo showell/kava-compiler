@@ -3,7 +3,7 @@
 const SIZE = 2; if (!($kava_is_i32(SIZE))) $kava_fail("kava: type SIZE: i32 failed (string-local-typed.kava, line 3)");
 let text = ""; if (!(typeof text === "string")) $kava_fail("kava: type text: string failed (string-local-typed.kava, line 4)");
 for (let i = 0; i < SIZE; (i = $kava_i32(i + 1, "`++`", "string-local-typed.kava, line 5, column 33"), i - 1)) text += "a. b ";
-console.log(text.slice(0, $kava_i64(text.indexOf(".") + 1, "`+`", "string-local-typed.kava, line 6, column 45")));
+console.log(text.slice(0, $kava_i64(text.indexOf(".") + 1, "`+`", "string-local-typed.kava, line 6, column 44")));
 function $kava_fail(message) {
   throw new Error(message);
 }

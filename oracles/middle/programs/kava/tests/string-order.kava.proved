@@ -9,6 +9,6 @@ expression	0	3	25	ArrayLit	Items(string)
 expression	1	4	11	Call	Items(string)
 expression	2	4	25	Binary	boolean
 expression	3	4	38	Binary	boolean
-expression	4	5	23	Call	string
+expression	4	5	22	Call	string
 signatures	1
 signature	0	4	12	""	Proved(number)	[("a", Proved(string)), ("b", Proved(string))]

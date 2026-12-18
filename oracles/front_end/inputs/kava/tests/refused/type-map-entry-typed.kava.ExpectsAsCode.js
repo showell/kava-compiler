@@ -3,4 +3,4 @@
 for (const [key, row] of m) {
   const n      = key;
 }
-console.log(m.size);
+print_line(`${m.size}`);

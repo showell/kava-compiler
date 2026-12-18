@@ -10,4 +10,4 @@ function w() {
 }
 w();
 u();
-console.log(XS.length);
+print_line(`${XS.length}`);

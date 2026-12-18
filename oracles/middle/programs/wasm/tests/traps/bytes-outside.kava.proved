@@ -10,7 +10,7 @@ binding	2	5	7	Items(boolean)
 expressions	4
 expression	0	4	62	Index	boolean
 expression	1	5	26	ArrayLit	Items(boolean)
-expression	2	6	15	Call	boolean
-expression	3	7	15	Call	boolean
+expression	2	6	17	Call	boolean
+expression	3	7	17	Call	boolean
 signatures	1
 signature	0	4	1	"at"	Proved(boolean)	[("flags", Proved(Items(boolean))), ("i", Proved(i64))]

@@ -4,9 +4,9 @@
 const rs = [{ f: 1 }];
 const xs = [0];
 function pick(ys, k) {
-  console.log("pick", k);
+  console.log(`pick ${k}`);
   return ys[0];
 }
 let i = 3;
 pick(rs, xs[i]).f += 2;
-console.log(rs[0].f);
+console.log(`${rs[0].f}`);

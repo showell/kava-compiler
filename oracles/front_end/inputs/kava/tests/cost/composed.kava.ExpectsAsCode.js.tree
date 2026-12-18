@@ -320,19 +320,21 @@ a	101	at	48	1
 a	100	2	Local	0	4
 n	1	statements	Expression
 n	120	1	Call
-n	121	1	Member
-n	122	1	Name
-a	123	1	console
-a	123	2	Global	0
-a	123	3	58	1
-a	122	2	log
-a	122	3	58	8
+n	121	1	Name
+a	122	1	print_line
+a	122	2	Global	19
+a	122	3	58	1
 n	121	2	Single
-n	124	1	Call
+n	123	1	Template
+a	124	1	
+a	124	1	 
+a	124	1	 
+a	124	1	
+n	124	2	Call
 n	125	1	Name
 a	126	1	uniqueCount
 a	126	2	Local	0	1
-a	126	3	58	13
+a	126	3	58	15
 n	125	2	Single
 n	127	1	ArrayLit
 n	128	1	Single
@@ -351,57 +353,58 @@ n	128	1	Single
 n	135	1	Number
 a	136	1	4008000000000000
 a	136	2	Integer
-a	128	2	58	25
-a	125	3	58	24
-n	121	2	Single
-n	137	1	Call
-n	138	1	Name
-a	139	1	total
-a	139	2	Local	0	3
-a	139	3	58	40
-n	138	2	Single
-n	140	1	ArrayLit
-n	141	1	Single
-n	142	1	ArrayLit
-n	143	1	Single
-n	144	1	Number
-a	145	1	3ff0000000000000
-a	145	2	Integer
-n	143	1	Single
-n	146	1	Number
-a	147	1	4000000000000000
-a	147	2	Integer
-a	143	2	58	47
-n	141	1	Single
-n	148	1	ArrayLit
-n	149	1	Single
-n	150	1	Number
-a	151	1	4008000000000000
-a	151	2	Integer
-a	149	2	58	55
-a	141	2	58	46
-a	138	3	58	45
-n	121	2	Single
-n	152	1	Call
-n	153	1	Name
-a	154	1	joined
-a	154	2	Local	0	4
-a	154	3	58	62
-n	153	2	Single
-n	155	1	ArrayLit
-n	156	1	Single
+a	128	2	58	27
+a	125	3	58	26
+n	124	2	Call
+n	137	1	Name
+a	138	1	total
+a	138	2	Local	0	3
+a	138	3	58	44
+n	137	2	Single
+n	139	1	ArrayLit
+n	140	1	Single
+n	141	1	ArrayLit
+n	142	1	Single
+n	143	1	Number
+a	144	1	3ff0000000000000
+a	144	2	Integer
+n	142	1	Single
+n	145	1	Number
+a	146	1	4000000000000000
+a	146	2	Integer
+a	142	2	58	51
+n	140	1	Single
+n	147	1	ArrayLit
+n	148	1	Single
+n	149	1	Number
+a	150	1	4008000000000000
+a	150	2	Integer
+a	148	2	58	59
+a	140	2	58	50
+a	137	3	58	49
+n	124	2	Call
+n	151	1	Name
+a	152	1	joined
+a	152	2	Local	0	4
+a	152	3	58	68
+n	151	2	Single
+n	153	1	ArrayLit
+n	154	1	Single
+n	155	1	Text
+a	156	1	ka
+n	154	1	Single
 n	157	1	Text
-a	158	1	ka
-n	156	1	Single
-n	159	1	Text
-a	160	1	va
-a	156	2	58	69
-a	153	3	58	68
-a	121	3	58	12
+a	158	1	va
+a	154	2	58	75
+a	151	3	58	74
+a	124	3	58	13
+a	124	3	58	42
+a	124	3	58	66
+a	121	3	58	11
 n	1	scoping	Scoped
-a	161	1	seenBefore
-a	161	1	uniqueCount
-a	161	1	sum
-a	161	1	total
-a	161	1	joined
+a	159	1	seenBefore
+a	159	1	uniqueCount
+a	159	1	sum
+a	159	1	total
+a	159	1	joined
 a	1	capture	Captures

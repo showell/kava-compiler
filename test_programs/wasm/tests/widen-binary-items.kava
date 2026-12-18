@@ -2,9 +2,9 @@
 // (Lower.known, the one home), held to node.
 const p: { x: i32, y: i32 } = { x: 1, y: 2 };
 const q: { y: i32, x: i32 } = p;
-console.log(q.y, q.x);
+print_line(`${q.y} ${q.x}`);
 const n: i32[] = [3];
 const f: number = 2.5;
-console.log(n[0] < f, n[0] * f, f - n[0], n[0] === 3);
+print_line(`${n[0] < f} ${n[0] * f} ${f - n[0]} ${n[0] === 3}`);
 const bs: boolean[] = [n[0] > 2, f > 9];
-console.log(bs[0], bs[1], bs.length);
+print_line(`${bs[0]} ${bs[1]} ${bs.length}`);

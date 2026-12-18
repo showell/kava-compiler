@@ -6,4 +6,4 @@ function g() {
   b.length = 9;
   return XS.length;
 }
-console.log(g());
+print_line(`${g()}`);

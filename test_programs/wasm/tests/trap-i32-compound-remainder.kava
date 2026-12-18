@@ -2,7 +2,7 @@
 let x: i32 = 7;
 let z: i32 = -1;
 x %= z;
-console.log(x);
+print_line(`${x}`);
 z = 0;
 x %= z;
-console.log(x);
+print_line(`${x}`);

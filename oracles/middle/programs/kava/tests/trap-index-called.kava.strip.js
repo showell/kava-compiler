@@ -10,5 +10,5 @@ function count_from(cells, back) {
   }
   return count;
 }
-console.log(count_from([false, true], 1));
-console.log(count_from([false, true], 0));
+console.log(`${count_from([false, true], 1)}`);
+console.log(`${count_from([false, true], 0)}`);

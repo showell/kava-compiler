@@ -4,29 +4,29 @@
 // answers with the string itself.
 let s = "";
 for (let i = 0; i < 200; i++) s = s + "abcdefghij"[i % 10];
-console.log(s.length, s.slice(0, 25), s[199]);
+print_line(`${s.length} ${s.slice(0, 25)} ${s[199]}`);
 
 let t = "";
 for (const ch of s) t = ch + t;
-console.log(t.slice(0, 12), t.length);
+print_line(`${t.slice(0, 12)} ${t.length}`);
 
 const pairs = [];
 for (let i = 0; i < 26; i++) pairs.push(String.fromCharCode(97 + i) + String.fromCharCode(65 + i));
-console.log(pairs.join(" "));
+print_line(`${pairs.join(" ")}`);
 
-console.log("" + "x" === "x", "x" + "" === "x", "" + "" === "", ("" + "").length);
+print_line(`${"" + "x" === "x"} ${"x" + "" === "x"} ${"" + "" === ""} ${("" + "").length}`);
 let e = "";
 for (let i = 0; i < 5; i++) e += "";
-console.log(e === "", e.length, `${e}${"z"}${e}`);
+print_line(`${e === ""} ${e.length} ${e}${"z"}${e}`);
 
 let word = "";
 for (const ch of "reverse") word = word + ch.toUpperCase();
-console.log(word, word.length);
+print_line(`${word} ${word.length}`);
 
 let joined = "";
 for (const piece of "a-b-c-d".split("-")) joined += piece + piece;
-console.log(joined);
+print_line(`${joined}`);
 
 let numbers = "";
 for (let i = 0; i < 12; i++) numbers += i;
-console.log(numbers, numbers.length);
+print_line(`${numbers} ${numbers.length}`);

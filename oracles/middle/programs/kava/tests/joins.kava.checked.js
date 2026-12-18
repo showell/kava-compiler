@@ -22,7 +22,7 @@ const k = $kava_item(xs, (1), "`[]`", "joins.kava, line 21, column 13") ? n : 4;
 for (const c of xs) {
   if (c) console.log("yes"); else console.log("no");
 }
-console.log($kava_item(rs, (0), "`[]`", "joins.kava, line 25, column 15").a, k);
+console.log($kava_item(rs, (0), "`[]`", "joins.kava, line 25, column 17").a, k);
 function $kava_fail(message) {
   throw new Error(message);
 }

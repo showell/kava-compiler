@@ -561,19 +561,23 @@ a	166	at	60	1
 a	165	2	Local	0	5
 n	1	statements	Expression
 n	208	1	Call
-n	209	1	Member
-n	210	1	Name
-a	211	1	console
-a	211	2	Global	0
-a	211	3	73	1
-a	210	2	log
-a	210	3	73	8
+n	209	1	Name
+a	210	1	print_line
+a	210	2	Global	19
+a	210	3	73	1
 n	209	2	Single
-n	212	1	Call
+n	211	1	Template
+a	212	1	
+a	212	1	 
+a	212	1	 
+a	212	1	 
+a	212	1	 
+a	212	1	
+n	212	2	Call
 n	213	1	Name
 a	214	1	wrapped
 a	214	2	Local	0	1
-a	214	3	73	13
+a	214	3	73	15
 n	213	2	Single
 n	215	1	ArrayLit
 n	216	1	Single
@@ -588,76 +592,77 @@ n	216	1	Single
 n	221	1	Number
 a	222	1	4008000000000000
 a	222	2	Integer
-a	216	2	73	21
-a	213	3	73	20
-n	209	2	Single
-n	223	1	Call
-n	224	1	Name
-a	225	1	reassigned
-a	225	2	Local	0	2
-a	225	3	73	33
-n	224	2	Single
-n	226	1	ArrayLit
-n	227	1	Single
-n	228	1	Number
-a	229	1	4010000000000000
-a	229	2	Integer
-n	227	1	Single
-n	230	1	Number
-a	231	1	4014000000000000
-a	231	2	Integer
-a	227	2	73	44
-a	224	3	73	43
-n	209	2	Single
-n	232	1	Call
-n	233	1	Name
-a	234	1	counted
-a	234	2	Local	0	3
-a	234	3	73	53
-n	233	2	Single
-n	235	1	ArrayLit
-n	236	1	Single
+a	216	2	73	23
+a	213	3	73	22
+n	212	2	Call
+n	223	1	Name
+a	224	1	reassigned
+a	224	2	Local	0	2
+a	224	3	73	37
+n	223	2	Single
+n	225	1	ArrayLit
+n	226	1	Single
+n	227	1	Number
+a	228	1	4010000000000000
+a	228	2	Integer
+n	226	1	Single
+n	229	1	Number
+a	230	1	4014000000000000
+a	230	2	Integer
+a	226	2	73	48
+a	223	3	73	47
+n	212	2	Call
+n	231	1	Name
+a	232	1	counted
+a	232	2	Local	0	3
+a	232	3	73	59
+n	231	2	Single
+n	233	1	ArrayLit
+n	234	1	Single
+n	235	1	Number
+a	236	1	4018000000000000
+a	236	2	Integer
+n	234	1	Single
 n	237	1	Number
-a	238	1	4018000000000000
+a	238	1	401c000000000000
 a	238	2	Integer
-n	236	1	Single
-n	239	1	Number
-a	240	1	401c000000000000
-a	240	2	Integer
-a	236	2	73	61
-a	233	3	73	60
-n	209	2	Single
-n	241	1	Call
-n	242	1	Name
-a	243	1	scan
-a	243	2	Local	0	4
-a	243	3	73	70
-n	242	2	Single
-n	244	1	Number
-a	245	1	4008000000000000
-a	245	2	Integer
-a	242	3	73	74
-n	209	2	Single
-n	246	1	Call
-n	247	1	Name
-a	248	1	rows
-a	248	2	Local	0	5
-a	248	3	73	79
-n	247	2	Single
-n	249	1	Number
-a	250	1	4000000000000000
-a	250	2	Integer
-n	247	2	Single
-n	251	1	Number
-a	252	1	4010000000000000
-a	252	2	Integer
-a	247	3	73	83
-a	209	3	73	12
+a	234	2	73	67
+a	231	3	73	66
+n	212	2	Call
+n	239	1	Name
+a	240	1	scan
+a	240	2	Local	0	4
+a	240	3	73	78
+n	239	2	Single
+n	241	1	Number
+a	242	1	4008000000000000
+a	242	2	Integer
+a	239	3	73	82
+n	212	2	Call
+n	243	1	Name
+a	244	1	rows
+a	244	2	Local	0	5
+a	244	3	73	89
+n	243	2	Single
+n	245	1	Number
+a	246	1	4000000000000000
+a	246	2	Integer
+n	243	2	Single
+n	247	1	Number
+a	248	1	4010000000000000
+a	248	2	Integer
+a	243	3	73	93
+a	212	3	73	13
+a	212	3	73	35
+a	212	3	73	57
+a	212	3	73	76
+a	212	3	73	87
+a	209	3	73	11
 n	1	scoping	Scoped
-a	253	1	total
-a	253	1	wrapped
-a	253	1	reassigned
-a	253	1	counted
-a	253	1	scan
-a	253	1	rows
+a	249	1	total
+a	249	1	wrapped
+a	249	1	reassigned
+a	249	1	counted
+a	249	1	scan
+a	249	1	rows
 a	1	capture	Captures

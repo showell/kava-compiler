@@ -74,7 +74,7 @@ checked_edits	43	{start=1456, end=1462, text="{ const result ="}
 checked_edits	44	{start=1475, end=1475, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (nested.kava, line 52)\"); return result; }"}
 checked_edits	45	{start=1479, end=1491, text="function $kava_size_counted"}
 body_wraps	0
-uses	87
+uses	86
 uses	0	{name="firsts", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=7, column=17, role=Bound, code=Ordinary}
 uses	2	{name="grid", index=16, line=7, column=49, role=Read, code=Clausal}
@@ -156,12 +156,11 @@ uses	77	{name="n", index=395, line=56, column=14, role=Bound, code=Ordinary}
 uses	78	{name="Array", index=400, line=57, column=11, role=Read, code=Ordinary}
 uses	79	{name="from", index=402, line=57, column=17, role=Field, code=Ordinary}
 uses	80	{name="n", index=407, line=57, column=32, role=Read, code=Ordinary}
-uses	81	{name="console", index=422, line=60, column=1, role=Read, code=Ordinary}
-uses	82	{name="log", index=424, line=60, column=9, role=Field, code=Ordinary}
-uses	83	{name="firsts", index=426, line=60, column=13, role=Read, code=Ordinary}
-uses	84	{name="pairs", index=443, line=60, column=39, role=Read, code=Ordinary}
-uses	85	{name="stacked", index=460, line=60, column=64, role=Read, code=Ordinary}
-uses	86	{name="counted", index=471, line=60, column=83, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=422, line=60, column=1, role=Read, code=Ordinary}
+uses	82	{name="firsts", index=425, line=60, column=15, role=Read, code=Ordinary}
+uses	83	{name="pairs", index=442, line=60, column=43, role=Read, code=Ordinary}
+uses	84	{name="stacked", index=459, line=60, column=70, role=Read, code=Ordinary}
+uses	85	{name="counted", index=470, line=60, column=91, role=Read, code=Ordinary}
 constants	11
 constants	0	31
 constants	1	107
@@ -206,7 +205,7 @@ loop_bodies	3	{line=33, first=219, past=226}
 loop_bodies	4	{line=34, first=233, past=240}
 loop_bodies	5	{line=38, first=287, past=291}
 loop_bodies	6	{line=48, first=353, past=360}
-sites	13
+sites	12
 sites	0	{index=35, kind=Grown("t")}
 sites	1	{index=56, kind=Called("from")}
 sites	2	{index=130, kind=Grown("t")}
@@ -219,7 +218,6 @@ sites	8	{index=287, kind=Grown("t")}
 sites	9	{index=305, kind=Called("from")}
 sites	10	{index=353, kind=Grown("t")}
 sites	11	{index=402, kind=Called("from")}
-sites	12	{index=424, kind=Called("log")}
 cost_claims	4
 cost_claims	0	{name="firsts", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=7, column=37}, body=Framed({open=489, close=559}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=7, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="pairs", claim={over=Over({class=Linear, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=89, line=17, column=36}, body=Framed({open=695, close=829}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=17, index=79}], result_said=true, bound_to=""}

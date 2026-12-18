@@ -10,18 +10,18 @@ function made(): Map<i64, i64> {
 const m = new Map<i64, i64>();
 m.set(1, 2);
 m.set(3, 4);
-console.log(m.size, m.has(1), m.has(2));
+print_line(`${m.size} ${m.has(1)} ${m.has(2)}`);
 let n = new Map<i64, i64>();
 n.set(5, 6);
 n = new Map<i64, i64>();
-console.log(n.size, count(new Map<i64, i64>()), count(m), made().size);
+print_line(`${n.size} ${count(new Map<i64, i64>())} ${count(m)} ${made().size}`);
 const s = new Set<i64>();
 s.add(3);
 s.add(3);
 s.add(7);
 for (const x of s) {
-  console.log(x);
+  print_line(`${x}`);
 }
 const names = new Map<string, string>();
 names.set("k", "v");
-console.log(names.size, names.has("k"));
+print_line(`${names.size} ${names.has("k")}`);

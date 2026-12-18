@@ -16,9 +16,9 @@ strip_edits	11	{start=1042, end=1046, text=""}
 strip_edits	12	{start=1067, end=1071, text=""}
 strip_edits	13	{start=1125, end=1129, text=""}
 strip_edits	14	{start=1183, end=1187, text=""}
-strip_edits	15	{start=1259, end=1263, text=""}
-strip_edits	16	{start=1277, end=1281, text=""}
-strip_edits	17	{start=1296, end=1300, text=""}
+strip_edits	15	{start=1261, end=1265, text=""}
+strip_edits	16	{start=1281, end=1285, text=""}
+strip_edits	17	{start=1302, end=1306, text=""}
 checked_edits	21
 checked_edits	0	{start=294, end=298, text=""}
 checked_edits	1	{start=346, end=350, text=""}
@@ -38,11 +38,11 @@ checked_edits	14	{start=1125, end=1129, text=""}
 checked_edits	15	{start=1129, end=1134, text="let"}
 checked_edits	16	{start=1183, end=1187, text=""}
 checked_edits	17	{start=1187, end=1192, text="let"}
-checked_edits	18	{start=1259, end=1264, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(a))"}
-checked_edits	19	{start=1277, end=1282, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(b))"}
-checked_edits	20	{start=1296, end=1301, text="((v) => (c = $kava_poison(\"kava: c is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(c))"}
+checked_edits	18	{start=1261, end=1266, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(a))"}
+checked_edits	19	{start=1281, end=1286, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(b))"}
+checked_edits	20	{start=1302, end=1307, text="((v) => (c = $kava_poison(\"kava: c is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(c))"}
 body_wraps	0
-uses	86
+uses	85
 uses	0	{name="keep", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="text", index=4, line=5, column=19, role=Bound, code=Ordinary}
 uses	2	{name="text", index=8, line=6, column=10, role=Read, code=Ordinary}
@@ -121,14 +121,13 @@ uses	74	{name="b", index=277, line=49, column=11, role=Bound, code=Ordinary}
 uses	75	{name="Map", index=280, line=49, column=19, role=Read, code=Ordinary}
 uses	76	{name="c", index=313, line=50, column=11, role=Bound, code=Ordinary}
 uses	77	{name="Map", index=316, line=50, column=19, role=Read, code=Ordinary}
-uses	78	{name="console", index=347, line=51, column=1, role=Read, code=Ordinary}
-uses	79	{name="log", index=349, line=51, column=9, role=Field, code=Ordinary}
-uses	80	{name="drain", index=351, line=51, column=13, role=Read, code=Ordinary}
-uses	81	{name="a", index=354, line=51, column=23, role=Handed, code=Ordinary}
-uses	82	{name="nested", index=359, line=51, column=30, role=Read, code=Ordinary}
-uses	83	{name="b", index=362, line=51, column=41, role=Handed, code=Ordinary}
-uses	84	{name="settled", index=367, line=51, column=48, role=Read, code=Ordinary}
-uses	85	{name="c", index=370, line=51, column=60, role=Handed, code=Ordinary}
+uses	78	{name="print_line", index=347, line=51, column=1, role=Read, code=Ordinary}
+uses	79	{name="drain", index=350, line=51, column=15, role=Read, code=Ordinary}
+uses	80	{name="a", index=353, line=51, column=25, role=Handed, code=Ordinary}
+uses	81	{name="nested", index=358, line=51, column=34, role=Read, code=Ordinary}
+uses	82	{name="b", index=361, line=51, column=45, role=Handed, code=Ordinary}
+uses	83	{name="settled", index=366, line=51, column=54, role=Read, code=Ordinary}
+uses	84	{name="c", index=369, line=51, column=66, role=Handed, code=Ordinary}
 constants	3
 constants	0	53
 constants	1	132
@@ -150,7 +149,7 @@ loop_bodies	0	{line=12, first=51, past=73}
 loop_bodies	1	{line=24, first=130, past=166}
 loop_bodies	2	{line=23, first=115, past=167}
 loop_bodies	3	{line=39, first=205, past=227}
-sites	9
+sites	8
 sites	0	{index=57, kind=Called("take")}
 sites	1	{index=62, kind=Grown("got")}
 sites	2	{index=136, kind=Called("take")}
@@ -159,7 +158,6 @@ sites	4	{index=153, kind=Grown("got")}
 sites	5	{index=211, kind=Called("take")}
 sites	6	{index=216, kind=Grown("got")}
 sites	7	{index=227, kind=Grown("got")}
-sites	8	{index=349, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -192,9 +190,9 @@ argument_holds	0	{index=34, hold=Owned}
 argument_holds	1	{index=98, hold=Owned}
 argument_holds	2	{index=158, hold=Owned}
 argument_holds	3	{index=232, hold=Owned}
-argument_holds	4	{index=354, hold=Owned}
-argument_holds	5	{index=362, hold=Owned}
-argument_holds	6	{index=370, hold=Owned}
+argument_holds	4	{index=353, hold=Owned}
+argument_holds	5	{index=361, hold=Owned}
+argument_holds	6	{index=369, hold=Owned}
 drafted	0
 contracts	Proved
 contracted_functions	0

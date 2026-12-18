@@ -12,7 +12,7 @@ function walk(n: i32): i32 {
     s.y = s.y - was--;
     if (s.y > 1000) s.done = true;
   }
-  console.log(s.x, s.y, s.done);
+  print_line(`${s.x} ${s.y} ${s.done}`);
   return s.x;
 }
 
@@ -24,4 +24,4 @@ for (let k: i32 = 0; k < 5; k++) {
   const e: { a: i32, b: i32 } = { a: d.b, b: d.a };
   t = t + c.twice + walk(k * 10) + e.a - e.b;
 }
-console.log(t);
+print_line(`${t}`);

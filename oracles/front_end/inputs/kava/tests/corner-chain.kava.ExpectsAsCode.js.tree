@@ -611,24 +611,24 @@ a	214	2	35	24
 a	210	at	35	7
 n	1	statements	Expression
 n	233	1	Call
-n	234	1	Member
-n	235	1	Name
-a	236	1	console
-a	236	2	Global	0
-a	236	3	36	1
-a	235	2	log
-a	235	3	36	8
+n	234	1	Name
+a	235	1	print_line
+a	235	2	Global	19
+a	235	3	36	1
 n	234	2	Single
-n	237	1	Call
+n	236	1	Template
+a	237	1	
+a	237	1	
+n	237	2	Call
 n	238	1	Name
 a	239	1	corner
 a	239	2	Local	0	0
-a	239	3	36	13
+a	239	3	36	15
 n	238	2	Single
 n	240	1	Name
 a	241	1	map
 a	241	2	Local	0	3
-a	241	3	36	20
+a	241	3	36	22
 n	238	2	Single
 n	242	1	Number
 a	243	1	4008000000000000
@@ -645,28 +645,29 @@ n	238	2	Single
 n	248	1	Number
 a	249	1	3ff0000000000000
 a	249	2	Integer
-a	238	3	36	19
-a	234	3	36	12
+a	238	3	36	21
+a	237	3	36	13
+a	234	3	36	11
 n	1	statements	Expression
 n	250	1	Call
-n	251	1	Member
-n	252	1	Name
-a	253	1	console
-a	253	2	Global	0
-a	253	3	37	1
-a	252	2	log
-a	252	3	37	8
+n	251	1	Name
+a	252	1	print_line
+a	252	2	Global	19
+a	252	3	37	1
 n	251	2	Single
-n	254	1	Call
+n	253	1	Template
+a	254	1	
+a	254	1	
+n	254	2	Call
 n	255	1	Name
 a	256	1	corner
 a	256	2	Local	0	0
-a	256	3	37	13
+a	256	3	37	15
 n	255	2	Single
 n	257	1	Name
 a	258	1	map
 a	258	2	Local	0	3
-a	258	3	37	20
+a	258	3	37	22
 n	255	2	Single
 n	259	1	Number
 a	260	1	4008000000000000
@@ -683,28 +684,29 @@ n	255	2	Single
 n	265	1	Number
 a	266	1	3ff0000000000000
 a	266	2	Integer
-a	255	3	37	19
-a	251	3	37	12
+a	255	3	37	21
+a	254	3	37	13
+a	251	3	37	11
 n	1	statements	Expression
 n	267	1	Call
-n	268	1	Member
-n	269	1	Name
-a	270	1	console
-a	270	2	Global	0
-a	270	3	38	1
-a	269	2	log
-a	269	3	38	8
+n	268	1	Name
+a	269	1	print_line
+a	269	2	Global	19
+a	269	3	38	1
 n	268	2	Single
-n	271	1	Call
+n	270	1	Template
+a	271	1	
+a	271	1	
+n	271	2	Call
 n	272	1	Name
 a	273	1	corner
 a	273	2	Local	0	0
-a	273	3	38	13
+a	273	3	38	15
 n	272	2	Single
 n	274	1	Name
 a	275	1	map
 a	275	2	Local	0	3
-a	275	3	38	20
+a	275	3	38	22
 n	272	2	Single
 n	276	1	Number
 a	277	1	4008000000000000
@@ -721,28 +723,29 @@ n	272	2	Single
 n	282	1	Number
 a	283	1	4000000000000000
 a	283	2	Integer
-a	272	3	38	19
-a	268	3	38	12
+a	272	3	38	21
+a	271	3	38	13
+a	268	3	38	11
 n	1	statements	Expression
 n	284	1	Call
-n	285	1	Member
-n	286	1	Name
-a	287	1	console
-a	287	2	Global	0
-a	287	3	39	1
-a	286	2	log
-a	286	3	39	8
+n	285	1	Name
+a	286	1	print_line
+a	286	2	Global	19
+a	286	3	39	1
 n	285	2	Single
-n	288	1	Call
+n	287	1	Template
+a	288	1	
+a	288	1	
+n	288	2	Call
 n	289	1	Name
 a	290	1	below
 a	290	2	Local	0	1
-a	290	3	39	13
+a	290	3	39	15
 n	289	2	Single
 n	291	1	Name
 a	292	1	map
 a	292	2	Local	0	3
-a	292	3	39	19
+a	292	3	39	21
 n	289	2	Single
 n	293	1	Number
 a	294	1	4000000000000000
@@ -759,28 +762,29 @@ n	289	2	Single
 n	299	1	Number
 a	300	1	3ff0000000000000
 a	300	2	Integer
-a	289	3	39	18
-a	285	3	39	12
+a	289	3	39	20
+a	288	3	39	13
+a	285	3	39	11
 n	1	statements	Expression
 n	301	1	Call
-n	302	1	Member
-n	303	1	Name
-a	304	1	console
-a	304	2	Global	0
-a	304	3	40	1
-a	303	2	log
-a	303	3	40	8
+n	302	1	Name
+a	303	1	print_line
+a	303	2	Global	19
+a	303	3	40	1
 n	302	2	Single
-n	305	1	Call
+n	304	1	Template
+a	305	1	
+a	305	1	
+n	305	2	Call
 n	306	1	Name
 a	307	1	below
 a	307	2	Local	0	1
-a	307	3	40	13
+a	307	3	40	15
 n	306	2	Single
 n	308	1	Name
 a	309	1	map
 a	309	2	Local	0	3
-a	309	3	40	19
+a	309	3	40	21
 n	306	2	Single
 n	310	1	Number
 a	311	1	0000000000000000
@@ -797,28 +801,29 @@ n	306	2	Single
 n	316	1	Number
 a	317	1	0000000000000000
 a	317	2	Integer
-a	306	3	40	18
-a	302	3	40	12
+a	306	3	40	20
+a	305	3	40	13
+a	302	3	40	11
 n	1	statements	Expression
 n	318	1	Call
-n	319	1	Member
-n	320	1	Name
-a	321	1	console
-a	321	2	Global	0
-a	321	3	41	1
-a	320	2	log
-a	320	3	41	8
+n	319	1	Name
+a	320	1	print_line
+a	320	2	Global	19
+a	320	3	41	1
 n	319	2	Single
-n	322	1	Call
+n	321	1	Template
+a	322	1	
+a	322	1	
+n	322	2	Call
 n	323	1	Name
 a	324	1	below
 a	324	2	Local	0	1
-a	324	3	41	13
+a	324	3	41	15
 n	323	2	Single
 n	325	1	Name
 a	326	1	map
 a	326	2	Local	0	3
-a	326	3	41	19
+a	326	3	41	21
 n	323	2	Single
 n	327	1	Number
 a	328	1	4008000000000000
@@ -835,49 +840,51 @@ n	323	2	Single
 n	333	1	Number
 a	334	1	0000000000000000
 a	334	2	Integer
-a	323	3	41	18
-a	319	3	41	12
+a	323	3	41	20
+a	322	3	41	13
+a	319	3	41	11
 n	1	statements	Expression
 n	335	1	Call
-n	336	1	Member
-n	337	1	Name
-a	338	1	console
-a	338	2	Global	0
-a	338	3	42	1
-a	337	2	log
-a	337	3	42	8
+n	336	1	Name
+a	337	1	print_line
+a	337	2	Global	19
+a	337	3	42	1
 n	336	2	Single
-n	339	1	Call
+n	338	1	Template
+a	339	1	
+a	339	1	
+n	339	2	Call
 n	340	1	Name
 a	341	1	squares
 a	341	2	Local	0	2
-a	341	3	42	13
+a	341	3	42	15
 n	340	2	Single
 n	342	1	Name
 a	343	1	map
 a	343	2	Local	0	3
-a	343	3	42	21
+a	343	3	42	23
 n	340	2	Single
 n	344	1	Number
 a	345	1	4008000000000000
 a	345	2	Integer
-a	340	3	42	20
-a	336	3	42	12
+a	340	3	42	22
+a	339	3	42	13
+a	336	3	42	11
 n	1	statements	Expression
 n	346	1	Call
-n	347	1	Member
-n	348	1	Name
-a	349	1	console
-a	349	2	Global	0
-a	349	3	43	1
-a	348	2	log
-a	348	3	43	8
+n	347	1	Name
+a	348	1	print_line
+a	348	2	Global	19
+a	348	3	43	1
 n	347	2	Single
-n	350	1	Call
+n	349	1	Template
+a	350	1	
+a	350	1	
+n	350	2	Call
 n	351	1	Name
 a	352	1	squares
 a	352	2	Local	0	2
-a	352	3	43	13
+a	352	3	43	15
 n	351	2	Single
 n	353	1	ArrayLit
 n	354	1	Single
@@ -898,13 +905,14 @@ a	364	1	True
 n	354	1	Single
 n	365	1	Boolean
 a	366	1	True
-a	354	2	43	21
+a	354	2	43	23
 n	351	2	Single
 n	367	1	Number
 a	368	1	4008000000000000
 a	368	2	Integer
-a	351	3	43	20
-a	347	3	43	12
+a	351	3	43	22
+a	350	3	43	13
+a	347	3	43	11
 n	1	scoping	Scoped
 a	369	1	corner
 a	369	1	below

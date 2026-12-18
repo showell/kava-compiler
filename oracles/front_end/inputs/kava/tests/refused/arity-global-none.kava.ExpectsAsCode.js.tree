@@ -2,27 +2,29 @@ kava-tree 1
 n	0	program	Block
 n	1	statements	Expression
 n	2	1	Call
-n	3	1	Member
-n	4	1	Name
-a	5	1	console
-a	5	2	Global	0
-a	5	3	5	1
-a	4	2	log
-a	4	3	5	8
+n	3	1	Name
+a	4	1	print_line
+a	4	2	Global	19
+a	4	3	5	1
 n	3	2	Single
-n	6	1	Call
+n	5	1	Template
+a	6	1	
+a	6	1	 
+a	6	1	
+n	6	2	Call
 n	7	1	Name
 a	8	1	Number
 a	8	2	Global	5
-a	8	3	5	13
-a	7	3	5	19
-n	3	2	Single
-n	9	1	Call
-n	10	1	Name
-a	11	1	String
-a	11	2	Global	3
-a	11	3	5	23
-a	10	3	5	29
-a	3	3	5	12
+a	8	3	5	15
+a	7	3	5	21
+n	6	2	Call
+n	9	1	Name
+a	10	1	String
+a	10	2	Global	3
+a	10	3	5	27
+a	9	3	5	33
+a	6	3	5	13
+a	6	3	5	25
+a	3	3	5	11
 n	1	scoping	Scoped
 a	1	capture	CapturesNothing

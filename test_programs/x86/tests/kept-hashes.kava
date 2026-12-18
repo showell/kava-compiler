@@ -37,7 +37,7 @@ for (let i = 0; i < names.length; i++) {
   s.add(k);
   o[k] = i * 10;
 }
-console.log(m.size, s.size, Object.keys(o).length);
+print_line(`${m.size} ${s.size} ${Object.keys(o).length}`);
 
 let found = 0;
 let missed = 0;
@@ -51,7 +51,7 @@ for (let round = 0; round < 3; round++) {
     }
   }
 }
-console.log(found, missed, sum);
+print_line(`${found} ${missed} ${sum}`);
 
 // Keys never put in are missing, whatever their hash words hold.
 let absent = 0;
@@ -60,7 +60,7 @@ for (let i = 40; i < 60; i++) {
     if (!m.has(k) && !s.has(k) && o[k] === undefined) absent++;
   }
 }
-console.log(absent);
+print_line(`${absent}`);
 
 // Keys of every length 0 to 40: each its own, found by a copy built anew.
 const lengths = new Map();
@@ -76,12 +76,12 @@ for (let n = 0; n <= 40; n++) {
   const copy = ("<" + text + ">").slice(1, 1 + n);
   if (lengths.get(copy) === n && byLength[copy] === n) right++;
 }
-console.log(lengths.size, right, lengths.get(""), byLength[""]);
+print_line(`${lengths.size} ${right} ${lengths.get("")} ${byLength[""]}`);
 
 // One-byte keys, the table's strings, against literals and built ones.
 const letters = new Map();
 for (const ch of "the quick brown fox") letters.set(ch, (letters.get(ch) ?? 0) + 1);
-console.log(letters.get("o"), letters.get("ox".slice(0, 1)), letters.get(String.fromCharCode(32)), letters.size);
+print_line(`${letters.get("o")} ${letters.get("ox".slice(0, 1))} ${letters.get(String.fromCharCode(32))} ${letters.size}`);
 
 // Numbers made strings, as keys.
 const counts = {};
@@ -91,13 +91,13 @@ for (let i = 0; i < 500; i++) {
 }
 let total = 0;
 for (let j = 0; j < 37; j++) total += counts["" + j] + counts[String(j)];
-console.log(Object.keys(counts).length, total, counts["36"], counts[String(3 * 12)]);
+print_line(`${Object.keys(counts).length} ${total} ${counts["36"]} ${counts[String(3 * 12)]}`);
 
 // Repeats and pads of the same bytes.
 const pads = new Set();
 pads.add("ab".repeat(5));
 pads.add("7".padStart(12, "0"));
-console.log(pads.has("ababababab"), pads.has("abab" + "abab" + "ab"), pads.has("000000000007"), pads.has(String(7).padStart(12, "0")), pads.size);
+print_line(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pads.has("000000000007")} ${pads.has(String(7).padStart(12, "0"))} ${pads.size}`);
 
 // Keys built as the program runs against keys the program writes, whose
 // hashes are worked out before it runs (ObjectTable's `key_hash`): each
@@ -106,7 +106,7 @@ const fields = {};
 for (let i = 0; i < 20; i++) fields["k" + i] = i;
 fields.k20 = 20;
 fields["k" + "21"] = 21;
-console.log(fields.k0, fields.k3, fields.k17, fields.k19, fields.k21);
+print_line(`${fields.k0} ${fields.k3} ${fields.k17} ${fields.k19} ${fields.k21}`);
 let back = 0;
 for (let i = 0; i <= 21; i++) back += fields[("<k" + i).slice(1, ("<k" + i).length)];
-console.log(back, fields["k2" + "0"], fields.k22);
+print_line(`${back} ${fields["k2" + "0"]} ${fields.k22}`);

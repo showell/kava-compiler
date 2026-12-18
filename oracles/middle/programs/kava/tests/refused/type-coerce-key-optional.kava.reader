@@ -9,15 +9,14 @@ checked_edits	0	{start=155, end=165, text=""}
 checked_edits	1	{start=169, end=179, text=""}
 checked_edits	2	{start=180, end=186, text=""}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="r", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="ks", index=9, line=2, column=25, role=Bound, code=Ordinary}
-uses	3	{name="console", index=18, line=3, column=3, role=Read, code=Ordinary}
-uses	4	{name="log", index=20, line=3, column=11, role=Field, code=Ordinary}
-uses	5	{name="r", index=22, line=3, column=15, role=Read, code=Ordinary}
-uses	6	{name="ks", index=25, line=3, column=19, role=Read, code=Ordinary}
-uses	7	{name="f", index=30, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=18, line=3, column=3, role=Read, code=Ordinary}
+uses	4	{name="r", index=21, line=3, column=17, role=Read, code=Ordinary}
+uses	5	{name="ks", index=24, line=3, column=21, role=Read, code=Ordinary}
+uses	6	{name="f", index=30, line=5, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -25,8 +24,7 @@ loops	0
 bodies	1
 bodies	0	{first=18, past=29}
 loop_bodies	0
-sites	1
-sites	0	{index=20, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -4,4 +4,4 @@
 console.log("before");
 let a = [];
 for (let i = 0; i < 10000; i++) a = [a];
-console.log(a.join("-").length);
+console.log(`${a.join("-").length}`);

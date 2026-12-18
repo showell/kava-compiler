@@ -8,6 +8,6 @@ try {
   }
   if (acc === 0) throw new Error("none");
 } catch (e) {
-  console.log("caught", e.message);
+  console.log(`caught ${e.message}`);
 }
-console.log(acc, acc | 0, acc >>> 0, -1 >>> 0, 1 << 31);
+console.log(`${acc} ${acc | 0} ${acc >>> 0} ${-1 >>> 0} ${1 << 31}`);

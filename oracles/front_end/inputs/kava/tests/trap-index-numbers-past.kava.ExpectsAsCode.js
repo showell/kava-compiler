@@ -16,7 +16,7 @@ function sum(xs       )      {
 // The array is made in a function, so js-x86 keeps it an array of numbers.
 function main()       {
   const xs        = [4, 5, 6];
-  console.log(at(xs, 0), at(xs, 2), sum(xs));
-  console.log(at(xs, 5));
+  print_line(`${at(xs, 0)} ${at(xs, 2)} ${sum(xs)}`);
+  print_line(`${at(xs, 5)}`);
 }
 main();

@@ -15,6 +15,6 @@ function main(): void {
       for (let j: i64 = 0; j < 2; j++) every = every + 10;
     }
   }
-  console.log(last, every);
+  print_line(`${last} ${every}`);
 }
 main();

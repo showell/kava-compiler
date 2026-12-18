@@ -36,7 +36,7 @@ checked_edits	18	{start=678, end=678, text=" if (!(($kava_is_record(p, [\"x\", \
 checked_edits	19	{start=688, end=738, text=""}
 checked_edits	20	{start=808, end=808, text=" if (!(($kava_is_record(q, [\"x\", \"y\", \"on\", \"name\"]) && $kava_is_i32(q.x) && typeof q.y === \"number\" && typeof q.on === \"boolean\" && typeof q.name === \"string\"))) $kava_fail(\"kava: type q: { x: i32, y: number, on: boolean, name: string } failed (object-scalar.kava, line 19)\");"}
 body_wraps	0
-uses	57
+uses	56
 uses	0	{name="area", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="h", index=7, line=6, column=23, role=Bound, code=Ordinary}
@@ -90,10 +90,9 @@ uses	49	{name="total", index=236, line=26, column=11, role=Read, code=Ordinary}
 uses	50	{name="toNumber", index=238, line=26, column=19, role=Read, code=Ordinary}
 uses	51	{name="area", index=240, line=26, column=28, role=Read, code=Ordinary}
 uses	52	{name="i", index=242, line=26, column=33, role=Read, code=Ordinary}
-uses	53	{name="console", index=249, line=28, column=1, role=Read, code=Ordinary}
-uses	54	{name="log", index=251, line=28, column=9, role=Field, code=Ordinary}
-uses	55	{name="total", index=253, line=28, column=13, role=Read, code=Ordinary}
-uses	56	{name="names", index=255, line=28, column=20, role=Read, code=Ordinary}
+uses	53	{name="print_line", index=249, line=28, column=1, role=Read, code=Ordinary}
+uses	54	{name="total", index=252, line=28, column=15, role=Read, code=Ordinary}
+uses	55	{name="names", index=254, line=28, column=24, role=Read, code=Ordinary}
 constants	3
 constants	0	15
 constants	1	113
@@ -107,12 +106,11 @@ bodies	0	{first=14, past=46}
 bodies	1	{first=69, past=80}
 loop_bodies	1
 loop_bodies	0	{line=17, first=111, past=249}
-sites	5
+sites	4
 sites	0	{index=197, kind=GrownBy("total")}
 sites	1	{index=211, kind=GrownBy("total")}
 sites	2	{index=226, kind=GrownBy("names")}
 sites	3	{index=236, kind=GrownBy("total")}
-sites	4	{index=251, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

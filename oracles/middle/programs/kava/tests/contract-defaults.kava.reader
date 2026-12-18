@@ -4,24 +4,24 @@ strip_edits	7
 strip_edits	0	{start=206, end=211, text=""}
 strip_edits	1	{start=212, end=217, text=""}
 strip_edits	2	{start=217, end=233, text=""}
-strip_edits	3	{start=565, end=570, text=""}
-strip_edits	4	{start=573, end=578, text=""}
-strip_edits	5	{start=579, end=584, text=""}
-strip_edits	6	{start=584, end=600, text=""}
+strip_edits	3	{start=579, end=584, text=""}
+strip_edits	4	{start=587, end=592, text=""}
+strip_edits	5	{start=593, end=598, text=""}
+strip_edits	6	{start=598, end=614, text=""}
 checked_edits	11
 checked_edits	0	{start=206, end=211, text=""}
 checked_edits	1	{start=212, end=217, text=""}
 checked_edits	2	{start=217, end=233, text=""}
 checked_edits	3	{start=238, end=244, text="{ const result ="}
 checked_edits	4	{start=251, end=251, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-defaults.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=565, end=570, text=""}
-checked_edits	6	{start=573, end=578, text=""}
-checked_edits	7	{start=579, end=584, text=""}
-checked_edits	8	{start=584, end=600, text=""}
-checked_edits	9	{start=605, end=611, text="{ const result ="}
-checked_edits	10	{start=621, end=621, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-defaults.kava, line 25)\"); return result; }"}
+checked_edits	5	{start=579, end=584, text=""}
+checked_edits	6	{start=587, end=592, text=""}
+checked_edits	7	{start=593, end=598, text=""}
+checked_edits	8	{start=598, end=614, text=""}
+checked_edits	9	{start=619, end=625, text="{ const result ="}
+checked_edits	10	{start=635, end=635, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-defaults.kava, line 25)\"); return result; }"}
 body_wraps	0
-uses	50
+uses	47
 uses	0	{name="q", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="x", index=12, line=4, column=39, role=Read, code=Clausal}
@@ -29,87 +29,80 @@ uses	3	{name="x", index=15, line=5, column=10, role=Read, code=Ordinary}
 uses	4	{name="h", index=21, line=7, column=10, role=Bound, code=Ordinary}
 uses	5	{name="a", index=23, line=7, column=12, role=Bound, code=Ordinary}
 uses	6	{name="a", index=27, line=8, column=10, role=Read, code=Ordinary}
-uses	7	{name="console", index=30, line=10, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=32, line=10, column=9, role=Field, code=Ordinary}
-uses	9	{name="h", index=34, line=10, column=13, role=Read, code=Ordinary}
-uses	10	{name="q", index=36, line=10, column=15, role=Read, code=Ordinary}
-uses	11	{name="b", index=45, line=11, column=8, role=Bound, code=Ordinary}
-uses	12	{name="console", index=53, line=12, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=55, line=12, column=9, role=Field, code=Ordinary}
-uses	14	{name="b", index=57, line=12, column=13, role=Read, code=Ordinary}
-uses	15	{name="c", index=62, line=13, column=9, role=Bound, code=Ordinary}
-uses	16	{name="console", index=70, line=14, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=72, line=14, column=9, role=Field, code=Ordinary}
-uses	18	{name="c", index=74, line=14, column=13, role=Read, code=Ordinary}
-uses	19	{name="d", index=78, line=15, column=5, role=Bound, code=Ordinary}
-uses	20	{name="d", index=83, line=16, column=2, role=Assigned, code=Ordinary}
-uses	21	{name="console", index=91, line=17, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=93, line=17, column=9, role=Field, code=Ordinary}
-uses	23	{name="d", index=95, line=17, column=13, role=Read, code=Ordinary}
-uses	24	{name="k", index=99, line=18, column=7, role=Bound, code=Ordinary}
-uses	25	{name="e", index=102, line=18, column=12, role=Bound, code=Ordinary}
-uses	26	{name="e", index=105, line=18, column=18, role=Read, code=Ordinary}
-uses	27	{name="console", index=107, line=19, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=109, line=19, column=9, role=Field, code=Ordinary}
-uses	29	{name="k", index=111, line=19, column=13, role=Read, code=Ordinary}
-uses	30	{name="q", index=113, line=19, column=15, role=Read, code=Ordinary}
-uses	31	{name="g", index=123, line=20, column=9, role=Bound, code=Ordinary}
-uses	32	{name="console", index=134, line=21, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=136, line=21, column=9, role=Field, code=Ordinary}
-uses	34	{name="g", index=138, line=21, column=13, role=Read, code=Ordinary}
-uses	35	{name="f", index=145, line=22, column=13, role=Bound, code=Ordinary}
-uses	36	{name="console", index=156, line=23, column=3, role=Read, code=Ordinary}
-uses	37	{name="log", index=158, line=23, column=11, role=Field, code=Ordinary}
-uses	38	{name="f", index=160, line=23, column=15, role=Read, code=Ordinary}
-uses	39	{name="m", index=165, line=25, column=10, role=Bound, code=Ordinary}
-uses	40	{name="n", index=167, line=25, column=12, role=Bound, code=Ordinary}
-uses	41	{name="g", index=171, line=25, column=20, role=Bound, code=Ordinary}
-uses	42	{name="n", index=180, line=25, column=47, role=Read, code=Clausal}
-uses	43	{name="g", index=183, line=26, column=10, role=Read, code=Ordinary}
-uses	44	{name="q", index=185, line=26, column=14, role=Read, code=Ordinary}
-uses	45	{name="n", index=187, line=26, column=16, role=Read, code=Ordinary}
-uses	46	{name="console", index=191, line=28, column=1, role=Read, code=Ordinary}
-uses	47	{name="log", index=193, line=28, column=9, role=Field, code=Ordinary}
-uses	48	{name="m", index=195, line=28, column=13, role=Read, code=Ordinary}
-uses	49	{name="q", index=199, line=28, column=18, role=Read, code=Ordinary}
+uses	7	{name="print_untyped", index=30, line=10, column=1, role=Read, code=Ordinary}
+uses	8	{name="h", index=32, line=10, column=15, role=Read, code=Ordinary}
+uses	9	{name="q", index=34, line=10, column=17, role=Read, code=Ordinary}
+uses	10	{name="b", index=43, line=11, column=8, role=Bound, code=Ordinary}
+uses	11	{name="print_untyped", index=51, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="b", index=53, line=12, column=15, role=Read, code=Ordinary}
+uses	13	{name="c", index=58, line=13, column=9, role=Bound, code=Ordinary}
+uses	14	{name="print_untyped", index=66, line=14, column=1, role=Read, code=Ordinary}
+uses	15	{name="c", index=68, line=14, column=15, role=Read, code=Ordinary}
+uses	16	{name="d", index=72, line=15, column=5, role=Bound, code=Ordinary}
+uses	17	{name="d", index=77, line=16, column=2, role=Assigned, code=Ordinary}
+uses	18	{name="print_untyped", index=85, line=17, column=1, role=Read, code=Ordinary}
+uses	19	{name="d", index=87, line=17, column=15, role=Read, code=Ordinary}
+uses	20	{name="k", index=91, line=18, column=7, role=Bound, code=Ordinary}
+uses	21	{name="e", index=94, line=18, column=12, role=Bound, code=Ordinary}
+uses	22	{name="e", index=97, line=18, column=18, role=Read, code=Ordinary}
+uses	23	{name="print_untyped", index=99, line=19, column=1, role=Read, code=Ordinary}
+uses	24	{name="k", index=101, line=19, column=15, role=Read, code=Ordinary}
+uses	25	{name="q", index=103, line=19, column=17, role=Read, code=Ordinary}
+uses	26	{name="g", index=113, line=20, column=9, role=Bound, code=Ordinary}
+uses	27	{name="print_untyped", index=124, line=21, column=1, role=Read, code=Ordinary}
+uses	28	{name="g", index=126, line=21, column=15, role=Read, code=Ordinary}
+uses	29	{name="f", index=133, line=22, column=13, role=Bound, code=Ordinary}
+uses	30	{name="print_untyped", index=144, line=23, column=3, role=Read, code=Ordinary}
+uses	31	{name="f", index=146, line=23, column=17, role=Read, code=Ordinary}
+uses	32	{name="m", index=151, line=25, column=10, role=Bound, code=Ordinary}
+uses	33	{name="n", index=153, line=25, column=12, role=Bound, code=Ordinary}
+uses	34	{name="g", index=157, line=25, column=20, role=Bound, code=Ordinary}
+uses	35	{name="n", index=166, line=25, column=47, role=Read, code=Clausal}
+uses	36	{name="g", index=169, line=26, column=10, role=Read, code=Ordinary}
+uses	37	{name="q", index=171, line=26, column=14, role=Read, code=Ordinary}
+uses	38	{name="n", index=173, line=26, column=16, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=177, line=28, column=1, role=Read, code=Ordinary}
+uses	40	{name="m", index=180, line=28, column=15, role=Read, code=Ordinary}
+uses	41	{name="q", index=184, line=28, column=20, role=Read, code=Ordinary}
+uses	42	{name="print_untyped", index=193, line=29, column=10, role=Bound, code=Ordinary}
+uses	43	{name="values", index=196, line=29, column=27, role=Bound, code=Ordinary}
+uses	44	{name="print_line", index=199, line=30, column=3, role=Read, code=Ordinary}
+uses	45	{name="values", index=201, line=30, column=14, role=Read, code=Ordinary}
+uses	46	{name="join", index=203, line=30, column=21, role=Field, code=Ordinary}
 constants	5
-constants	0	45
-constants	1	62
-constants	2	99
-constants	3	123
-constants	4	145
+constants	0	43
+constants	1	58
+constants	2	91
+constants	3	113
+constants	4	133
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=141, past=164}
-bodies	4
+loops	0	{first=129, past=150}
+bodies	5
 bodies	0	{first=14, past=19}
 bodies	1	{first=26, past=29}
-bodies	2	{first=105, past=106}
-bodies	3	{first=182, past=190}
+bodies	2	{first=97, past=98}
+bodies	3	{first=168, past=176}
+bodies	4	{first=199, past=209}
 loop_bodies	1
-loop_bodies	0	{line=22, first=155, past=164}
-sites	8
-sites	0	{index=32, kind=Called("log")}
-sites	1	{index=55, kind=Called("log")}
-sites	2	{index=72, kind=Called("log")}
-sites	3	{index=93, kind=Called("log")}
-sites	4	{index=109, kind=Called("log")}
-sites	5	{index=136, kind=Called("log")}
-sites	6	{index=158, kind=Called("log")}
-sites	7	{index=193, kind=Called("log")}
+loop_bodies	0	{line=22, first=143, past=150}
+sites	1
+sites	0	{index=203, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	3
+functions	4
 functions	0	{name="q", first=14, past=19}
 functions	1	{name="h", first=26, past=29}
-functions	2	{name="m", first=182, past=190}
-bodies_typed	4
+functions	2	{name="m", first=168, past=176}
+functions	3	{name="print_untyped", first=199, past=209}
+bodies_typed	5
 bodies_typed	0	{first=14, past=19, typed=true}
 bodies_typed	1	{first=26, past=29, typed=false}
-bodies_typed	2	{first=105, past=106, typed=false}
-bodies_typed	3	{first=182, past=190, typed=true}
+bodies_typed	2	{first=97, past=98, typed=false}
+bodies_typed	3	{first=168, past=176, typed=true}
+bodies_typed	4	{first=199, past=209, typed=false}
 edge_guards	2
 edge_guards	0	{name="q", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=4}]}
 edge_guards	1	{name="m", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=25}, {position=1, test="$kava_is_i64($kava_a[1])", what="type g: i64", line=25}]}
@@ -120,15 +113,15 @@ drafted	0
 contracts	Proved
 contracted_functions	2
 contracted_functions	0	{site=0, name="q", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=9}]}
-contracted_functions	1	{site=164, name="m", parameters=[{name="n", shape=Typed(i64, "i64")}, {name="g", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= n", at=177}]}
+contracted_functions	1	{site=150, name="m", parameters=[{name="n", shape=Typed(i64, "i64")}, {name="g", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= n", at=163}]}
 typed_names	0
 signatures	2
 signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	1	{site=164, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="g", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=150, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="g", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
 typed_parameters	3
 typed_parameters	0	{index=3, shape=i64}
-typed_parameters	1	{index=167, shape=i64}
-typed_parameters	2	{index=171, shape=i64}
+typed_parameters	1	{index=153, shape=i64}
+typed_parameters	2	{index=157, shape=i64}
 typed_fields	0
 tree_cuts	0
 expects	0

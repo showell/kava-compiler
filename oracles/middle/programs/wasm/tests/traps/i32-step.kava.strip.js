@@ -2,6 +2,6 @@
 // An i32's `++` past 2^31 - 1 traps.
 let i = 2147483646;
 i++;
-console.log(i);
+console.log(`${i}`);
 i++;
-console.log(i);
+console.log(`${i}`);

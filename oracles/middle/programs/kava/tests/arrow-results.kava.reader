@@ -14,9 +14,9 @@ strip_edits	9	{start=456, end=461, text=""}
 strip_edits	10	{start=462, end=470, text=""}
 strip_edits	11	{start=500, end=521, text=""}
 strip_edits	12	{start=570, end=578, text=""}
-strip_edits	13	{start=678, end=683, text=""}
-strip_edits	14	{start=684, end=692, text=""}
-strip_edits	15	{start=716, end=724, text=""}
+strip_edits	13	{start=692, end=697, text=""}
+strip_edits	14	{start=698, end=706, text=""}
+strip_edits	15	{start=730, end=738, text=""}
 checked_edits	21
 checked_edits	0	{start=230, end=240, text=""}
 checked_edits	1	{start=256, end=256, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (arrow-results.kava, line 4)\");"}
@@ -33,12 +33,12 @@ checked_edits	11	{start=462, end=470, text=""}
 checked_edits	12	{start=500, end=521, text=""}
 checked_edits	13	{start=534, end=534, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"number\")))) $kava_fail(\"kava: type counts: Map<string, number> failed (arrow-results.kava, line 10)\");"}
 checked_edits	14	{start=570, end=578, text=""}
-checked_edits	15	{start=678, end=683, text=""}
-checked_edits	16	{start=684, end=692, text=""}
-checked_edits	17	{start=716, end=724, text=""}
-checked_edits	18	{start=697, end=697, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (arrow-results.kava, line 14)\");"}
-checked_edits	19	{start=736, end=742, text="{ const result ="}
-checked_edits	20	{start=751, end=751, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 14)\"); return result; }"}
+checked_edits	15	{start=692, end=697, text=""}
+checked_edits	16	{start=698, end=706, text=""}
+checked_edits	17	{start=730, end=738, text=""}
+checked_edits	18	{start=711, end=711, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (arrow-results.kava, line 14)\");"}
+checked_edits	19	{start=750, end=756, text="{ const result ="}
+checked_edits	20	{start=765, end=765, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 14)\"); return result; }"}
 body_wraps	7
 body_wraps	0	{opened={start=282, end=282, text="{  const result = ("}, ended={start=291, end=291, text="); if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (arrow-results.kava, line 5)\"); return result; }"}}
 body_wraps	1	{opened={start=324, end=324, text="{ if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (arrow-results.kava, line 6)\"); const result = ("}, ended={start=328, end=328, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 6)\"); return result; }"}}
@@ -46,8 +46,8 @@ body_wraps	2	{opened={start=371, end=371, text="{ if (!($kava_is_i32(i))) $kava_
 body_wraps	3	{opened={start=425, end=425, text="{ if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (arrow-results.kava, line 8)\"); const result = ("}, ended={start=438, end=438, text="); if (!(($kava_is_record(result, [\"v\"]) && typeof result.v === \"number\"))) $kava_fail(\"kava: type result: { v: number } failed (arrow-results.kava, line 8)\"); return result; }"}}
 body_wraps	4	{opened={start=474, end=474, text="{ if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (arrow-results.kava, line 9)\"); const result = ("}, ended={start=486, end=486, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 9)\"); return result; }"}}
 body_wraps	5	{opened={start=582, end=582, text="{  const result = ("}, ended={start=597, end=597, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 12)\"); return result; }"}}
-body_wraps	6	{opened={start=728, end=728, text="{  const result = ("}, ended={start=732, end=732, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 15)\"); return result; }"}}
-uses	51
+body_wraps	6	{opened={start=742, end=742, text="{  const result = ("}, ended={start=746, end=746, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (arrow-results.kava, line 15)\"); return result; }"}}
+uses	48
 uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="f", index=16, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="a", index=23, line=5, column=26, role=Read, code=Ordinary}
@@ -78,27 +78,24 @@ uses	26	{name="set", index=135, line=11, column=8, role=Field, code=Ordinary}
 uses	27	{name="held", index=143, line=12, column=7, role=Bound, code=Ordinary}
 uses	28	{name="counts", index=150, line=12, column=28, role=Read, code=Ordinary}
 uses	29	{name="get", index=152, line=12, column=35, role=Field, code=Ordinary}
-uses	30	{name="console", index=157, line=13, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=159, line=13, column=9, role=Field, code=Ordinary}
-uses	32	{name="f", index=161, line=13, column=13, role=Read, code=Ordinary}
-uses	33	{name="at", index=165, line=13, column=18, role=Read, code=Ordinary}
-uses	34	{name="pair", index=170, line=13, column=25, role=Read, code=Ordinary}
-uses	35	{name="boxed", index=177, line=13, column=37, role=Read, code=Ordinary}
-uses	36	{name="v", index=182, line=13, column=46, role=Field, code=Ordinary}
-uses	37	{name="outer", index=184, line=13, column=49, role=Read, code=Ordinary}
-uses	38	{name="held", index=189, line=13, column=59, role=Read, code=Ordinary}
-uses	39	{name="k", index=195, line=14, column=7, role=Bound, code=Ordinary}
-uses	40	{name="x", index=198, line=14, column=12, role=Bound, code=Ordinary}
-uses	41	{name="inner", index=207, line=15, column=9, role=Bound, code=Ordinary}
-uses	42	{name="a", index=214, line=15, column=31, role=Read, code=Ordinary}
-uses	43	{name="x", index=216, line=15, column=33, role=Read, code=Ordinary}
-uses	44	{name="inner", index=220, line=16, column=10, role=Read, code=Ordinary}
-uses	45	{name="console", index=226, line=18, column=1, role=Read, code=Ordinary}
-uses	46	{name="log", index=228, line=18, column=9, role=Field, code=Ordinary}
-uses	47	{name="k", index=230, line=18, column=13, role=Read, code=Ordinary}
-uses	48	{name="console", index=236, line=19, column=1, role=Read, code=Ordinary}
-uses	49	{name="log", index=238, line=19, column=9, role=Field, code=Ordinary}
-uses	50	{name="at", index=240, line=19, column=13, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=157, line=13, column=1, role=Read, code=Ordinary}
+uses	31	{name="f", index=160, line=13, column=15, role=Read, code=Ordinary}
+uses	32	{name="at", index=164, line=13, column=22, role=Read, code=Ordinary}
+uses	33	{name="pair", index=169, line=13, column=31, role=Read, code=Ordinary}
+uses	34	{name="boxed", index=176, line=13, column=45, role=Read, code=Ordinary}
+uses	35	{name="v", index=181, line=13, column=54, role=Field, code=Ordinary}
+uses	36	{name="outer", index=183, line=13, column=59, role=Read, code=Ordinary}
+uses	37	{name="held", index=188, line=13, column=71, role=Read, code=Ordinary}
+uses	38	{name="k", index=195, line=14, column=7, role=Bound, code=Ordinary}
+uses	39	{name="x", index=198, line=14, column=12, role=Bound, code=Ordinary}
+uses	40	{name="inner", index=207, line=15, column=9, role=Bound, code=Ordinary}
+uses	41	{name="a", index=214, line=15, column=31, role=Read, code=Ordinary}
+uses	42	{name="x", index=216, line=15, column=33, role=Read, code=Ordinary}
+uses	43	{name="inner", index=220, line=16, column=10, role=Read, code=Ordinary}
+uses	44	{name="print_line", index=226, line=18, column=1, role=Read, code=Ordinary}
+uses	45	{name="k", index=229, line=18, column=15, role=Read, code=Ordinary}
+uses	46	{name="print_line", index=236, line=19, column=1, role=Read, code=Ordinary}
+uses	47	{name="at", index=239, line=19, column=15, role=Read, code=Ordinary}
 constants	10
 constants	0	1
 constants	1	16
@@ -123,12 +120,9 @@ bodies	5	{first=150, past=156}
 bodies	6	{first=214, past=218}
 bodies	7	{first=206, past=224}
 loop_bodies	0
-sites	5
+sites	2
 sites	0	{index=135, kind=Called("set")}
 sites	1	{index=152, kind=Called("get")}
-sites	2	{index=159, kind=Called("log")}
-sites	3	{index=228, kind=Called("log")}
-sites	4	{index=238, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -7,8 +7,8 @@ trap	2	15	35	Stepped(Increment, Postfix)	i32
 trap	3	15	51	Kept	number
 trap	4	21	5	Stored	-
 trap	5	22	5	Stepped(Increment, Postfix)	i64
-trap	6	31	41	Indexed	-
-trap	7	31	52	Indexed	-
+trap	6	31	45	Indexed	-
+trap	7	31	58	Indexed	-
 declared-fields	0
 bindings	15
 binding	0	3	14	Items(number)
@@ -41,18 +41,18 @@ expression	10	21	18	Binary	number
 expression	11	22	5	Step	i64
 expression	12	24	15	Member	i64
 expression	13	27	28	ArrayLit	Items(number)
-expression	14	28	18	Call	number
-expression	15	28	31	Call	boolean
-expression	16	28	69	Call	boolean
+expression	14	28	20	Call	number
+expression	15	28	35	Call	boolean
+expression	16	28	75	Call	boolean
 expression	17	29	32	Call	Items(number)
 expression	18	29	33	ArrayLit	Items(number)
-expression	19	30	19	Member	i64
-expression	20	30	31	Call	number
-expression	21	30	42	Call	number
-expression	22	30	49	Call	Items(number)
-expression	23	31	20	Call	i64
-expression	24	31	41	Index	number
-expression	25	31	52	Index	number
+expression	19	30	21	Member	i64
+expression	20	30	35	Call	number
+expression	21	30	48	Call	number
+expression	22	30	55	Call	Items(number)
+expression	23	31	22	Call	i64
+expression	24	31	45	Index	number
+expression	25	31	58	Index	number
 expression	26	32	10	Call	boolean
 signatures	5
 signature	0	3	1	"sum"	Proved(number)	[("items", Proved(Items(number)))]

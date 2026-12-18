@@ -10,10 +10,10 @@ const outer = (i: i32): number => a[i] + at(0);
 const counts: Map<string, number> = new Map();
 counts.set("x", 5);
 const held = (): number => counts.get("x");
-console.log(f(), at(2), pair(0, 1), boxed(1).v, outer(2), held());
+print_line(`${f()} ${at(2)} ${pair(0, 1)} ${boxed(1).v} ${outer(2)} ${held()}`);
 const k = (x: i32): number => {
   const inner = (): number => a[x];
   return inner();
 };
-console.log(k(0));
-console.log(at(3));
+print_line(`${k(0)}`);
+print_line(`${at(3)}`);

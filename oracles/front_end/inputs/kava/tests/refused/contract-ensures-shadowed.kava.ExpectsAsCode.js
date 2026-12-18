@@ -11,4 +11,4 @@ function f(x     )                                                              
   }
 }
 
-console.log(digit16(f(5)));
+print_line(`${digit16(f(5))}`);

@@ -1,4 +1,4 @@
 // process.argv with no arguments of the program's own: its two items.
 const args: string[] = process.argv;
-console.log(args.length);
-for (let i: i64 = 2; i < args.length; i++) console.log("never", args[i]);
+print_line(`${args.length}`);
+for (let i: i64 = 2; i < args.length; i++) print_line(`never ${args[i]}`);

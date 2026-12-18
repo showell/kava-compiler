@@ -12,6 +12,6 @@ function main(): void {
     const r: Q = { name: "r" + i, n: 1 };
     total = total + r.name.length + r.n;
   }
-  console.log(total);
+  print_line(`${total}`);
 }
 main();

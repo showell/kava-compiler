@@ -3,4 +3,4 @@ function double(x) ensures result === 2 * x {
   let result = x + x;
   return result;
 }
-console.log(double(2));
+print_line(`${double(2)}`);

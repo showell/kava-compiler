@@ -47,12 +47,12 @@ function shifted(x) {
 }
 
 function run() {
-  console.log(mix(1000));
+  console.log(`${mix(1000)}`);
   const x = [1, 2, 3, 4, 5];
   const y = [6, 7, 8, 9, 0];
   const z = [5, 4, 3, 2, 1];
-  console.log(sum3(x, y, z));
-  console.log(shifted(x));
+  console.log(`${sum3(x, y, z)}`);
+  console.log(`${shifted(x)}`);
 }
 
 run();

@@ -17,8 +17,8 @@ expression	3	10	30	Call	i64
 expression	4	11	21	ArrayLit	Items(i32)
 expression	5	12	10	Call	Items(i32)
 expression	6	12	23	Binary	i32
-expression	7	13	21	Call	string
-expression	8	13	37	Call	string
+expression	7	13	23	Call	string
+expression	8	13	41	Call	string
 signatures	3
 signature	0	5	1	"descending"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
 signature	1	10	10	""	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

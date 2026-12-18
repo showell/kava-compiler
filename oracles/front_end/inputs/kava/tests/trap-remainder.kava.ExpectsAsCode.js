@@ -4,5 +4,5 @@ function rest(a     , b     )      {
   return a % b;
 }
 
-console.log(rest(-7, 3));
-console.log(rest(7, 0));
+print_line(`${rest(-7, 3)}`);
+print_line(`${rest(7, 0)}`);

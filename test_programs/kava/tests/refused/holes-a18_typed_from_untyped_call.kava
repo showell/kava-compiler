@@ -8,4 +8,4 @@ function g(): i64 {
   const xs: i64[] = mk();
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

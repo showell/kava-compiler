@@ -15,9 +15,9 @@ expression	0	4	34	Member	i64
 expression	1	6	26	Binary	boolean
 expression	2	6	31	Step	i64
 expression	3	6	36	Step	i64
-expression	4	12	19	Call	i64
-expression	5	12	20	ArrayLit	Items(Items(i64))
-expression	6	12	21	ArrayLit	Items(i64)
-expression	7	12	29	ArrayLit	Items(i64)
+expression	4	12	21	Call	i64
+expression	5	12	22	ArrayLit	Items(Items(i64))
+expression	6	12	23	ArrayLit	Items(i64)
+expression	7	12	31	ArrayLit	Items(i64)
 signatures	1
 signature	0	2	1	"widest"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

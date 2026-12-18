@@ -11,7 +11,7 @@ checked_edits	2	{start=274, end=279, text=""}
 checked_edits	3	{start=284, end=284, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (index-difference-below.kava, line 6)\");"}
 checked_edits	4	{start=295, end=300, text=""}
 body_wraps	0
-uses	12
+uses	11
 uses	0	{name="xs", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="total", index=16, line=6, column=5, role=Bound, code=Ordinary}
 uses	2	{name="i", index=25, line=7, column=10, role=Bound, code=Ordinary}
@@ -21,9 +21,8 @@ uses	5	{name="total", index=40, line=8, column=3, role=Assigned, code=Ordinary}
 uses	6	{name="total", index=42, line=8, column=11, role=Read, code=Ordinary}
 uses	7	{name="xs", index=44, line=8, column=19, role=Read, code=Ordinary}
 uses	8	{name="i", index=46, line=8, column=22, role=Read, code=Ordinary}
-uses	9	{name="console", index=51, line=9, column=3, role=Read, code=Ordinary}
-uses	10	{name="log", index=53, line=9, column=11, role=Field, code=Ordinary}
-uses	11	{name="total", index=55, line=9, column=15, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=51, line=9, column=3, role=Read, code=Ordinary}
+uses	10	{name="total", index=54, line=9, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -33,9 +32,8 @@ loops	0	{first=22, past=59}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=7, first=39, past=59}
-sites	2
+sites	1
 sites	0	{index=42, kind=GrownBy("total")}
-sites	1	{index=53, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

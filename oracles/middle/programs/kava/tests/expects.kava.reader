@@ -18,7 +18,7 @@ checked_edits	7	{start=346, end=346, text=" if (!(typeof result === \"string\"))
 checked_edits	8	{start=474, end=479, text=""}
 checked_edits	9	{start=496, end=496, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expects.kava, line 16)\");"}
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="square", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=17, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=5, column=10, role=Read, code=Ordinary}
@@ -33,16 +33,15 @@ uses	10	{name="square", index=60, line=14, column=20, role=Read, code=Ordinary}
 uses	11	{name="label", index=69, line=14, column=41, role=Read, code=Ordinary}
 uses	12	{name="total", index=78, line=16, column=7, role=Bound, code=Ordinary}
 uses	13	{name="square", index=82, line=16, column=20, role=Read, code=Ordinary}
-uses	14	{name="console", index=89, line=17, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=91, line=17, column=9, role=Field, code=Ordinary}
-uses	16	{name="total", index=93, line=17, column=13, role=Read, code=Ordinary}
-uses	17	{name="label", index=95, line=17, column=20, role=Read, code=Ordinary}
-uses	18	{name="total", index=97, line=17, column=26, role=Read, code=Ordinary}
-uses	19	{name="total", index=102, line=18, column=8, role=Read, code=Ordinary}
-uses	20	{name="square", index=107, line=21, column=8, role=Read, code=Ordinary}
-uses	21	{name="total", index=113, line=22, column=11, role=Read, code=Ordinary}
-uses	22	{name="label", index=118, line=23, column=8, role=Read, code=Ordinary}
-uses	23	{name="total", index=120, line=23, column=14, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=89, line=17, column=1, role=Read, code=Ordinary}
+uses	15	{name="total", index=92, line=17, column=15, role=Read, code=Ordinary}
+uses	16	{name="label", index=94, line=17, column=24, role=Read, code=Ordinary}
+uses	17	{name="total", index=96, line=17, column=30, role=Read, code=Ordinary}
+uses	18	{name="total", index=102, line=18, column=8, role=Read, code=Ordinary}
+uses	19	{name="square", index=107, line=21, column=8, role=Read, code=Ordinary}
+uses	20	{name="total", index=113, line=22, column=11, role=Read, code=Ordinary}
+uses	21	{name="label", index=118, line=23, column=8, role=Read, code=Ordinary}
+uses	22	{name="total", index=120, line=23, column=14, role=Read, code=Ordinary}
 constants	1
 constants	0	78
 ghost_names	0
@@ -52,8 +51,7 @@ bodies	2
 bodies	0	{first=10, past=15}
 bodies	1	{first=26, past=37}
 loop_bodies	0
-sites	1
-sites	0	{index=91, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -86,6 +84,6 @@ expects	6
 expects	0	{keyword=38, past=46, span={start=350, end=373, first={line=12, column=1}, past={line=12, column=24}}}
 expects	1	{keyword=46, past=54, span={start=374, end=400, first={line=13, column=1}, past={line=13, column=27}}}
 expects	2	{keyword=54, past=77, span={start=401, end=461, first={line=14, column=1}, past={line=14, column=61}}}
-expects	3	{keyword=101, past=106, span={start=531, end=551, first={line=18, column=1}, past={line=18, column=21}}}
-expects	4	{keyword=106, past=117, span={start=694, end=729, first={line=21, column=1}, past={line=22, column=21}}}
-expects	5	{keyword=117, past=125, span={start=730, end=762, first={line=23, column=1}, past={line=24, column=13}}}
+expects	3	{keyword=101, past=106, span={start=537, end=557, first={line=18, column=1}, past={line=18, column=21}}}
+expects	4	{keyword=106, past=117, span={start=700, end=735, first={line=21, column=1}, past={line=22, column=21}}}
+expects	5	{keyword=117, past=125, span={start=736, end=768, first={line=23, column=1}, past={line=24, column=13}}}

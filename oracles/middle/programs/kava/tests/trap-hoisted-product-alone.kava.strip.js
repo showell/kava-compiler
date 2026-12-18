@@ -9,5 +9,5 @@ function alone(x, y, n) {
   }
   return total;
 }
-console.log(alone(1000000000, 10000000, 0));
-console.log(alone(1000000000, 10000000, 2));
+console.log(`${alone(1000000000, 10000000, 0)}`);
+console.log(`${alone(1000000000, 10000000, 2)}`);

@@ -8,6 +8,6 @@ function main() {
   items.push(9007199254740991);
   let sum = 0;
   for (const x of items) sum = sum + Math.trunc((x) / ( 2));
-  console.log(sum, items.length, items[3]);
+  console.log(`${sum} ${items.length} ${items[3]}`);
 }
 main();

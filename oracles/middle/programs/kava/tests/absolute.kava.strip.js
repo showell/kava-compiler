@@ -6,5 +6,5 @@ function size(x) {
   return Math.abs(x);
 }
 
-console.log(size(-5));
-console.log(size(-2147483648));
+console.log(`${size(-5)}`);
+console.log(`${size(-2147483648)}`);

@@ -3,7 +3,7 @@ file	"hoisted-product-fits.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	29
+uses	24
 uses	0	{name="at", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=13, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=6, column=16, role=Bound, code=Ordinary}
@@ -18,21 +18,16 @@ uses	10	{name="sum", index=31, line=8, column=37, role=Read, code=Ordinary}
 uses	11	{name="a", index=33, line=8, column=43, role=Read, code=Ordinary}
 uses	12	{name="b", index=35, line=8, column=47, role=Read, code=Ordinary}
 uses	13	{name="sum", index=38, line=9, column=10, role=Read, code=Ordinary}
-uses	14	{name="console", index=41, line=11, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=43, line=11, column=9, role=Field, code=Ordinary}
-uses	16	{name="at", index=45, line=11, column=13, role=Read, code=Ordinary}
-uses	17	{name="console", index=55, line=12, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=57, line=12, column=9, role=Field, code=Ordinary}
-uses	19	{name="at", index=59, line=12, column=13, role=Read, code=Ordinary}
-uses	20	{name="console", index=70, line=13, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=72, line=13, column=9, role=Field, code=Ordinary}
-uses	22	{name="at", index=74, line=13, column=13, role=Read, code=Ordinary}
-uses	23	{name="console", index=84, line=14, column=1, role=Read, code=Ordinary}
-uses	24	{name="log", index=86, line=14, column=9, role=Field, code=Ordinary}
-uses	25	{name="at", index=88, line=14, column=13, role=Read, code=Ordinary}
-uses	26	{name="console", index=98, line=15, column=1, role=Read, code=Ordinary}
-uses	27	{name="log", index=100, line=15, column=9, role=Field, code=Ordinary}
-uses	28	{name="at", index=102, line=15, column=13, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=41, line=11, column=1, role=Read, code=Ordinary}
+uses	15	{name="at", index=44, line=11, column=15, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=55, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="at", index=58, line=12, column=15, role=Read, code=Ordinary}
+uses	18	{name="print_line", index=70, line=13, column=1, role=Read, code=Ordinary}
+uses	19	{name="at", index=73, line=13, column=15, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=84, line=14, column=1, role=Read, code=Ordinary}
+uses	21	{name="at", index=87, line=14, column=15, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=98, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="at", index=101, line=15, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -42,13 +37,8 @@ bodies	1
 bodies	0	{first=10, past=40}
 loop_bodies	1
 loop_bodies	0	{line=8, first=29, past=37}
-sites	6
+sites	1
 sites	0	{index=31, kind=GrownBy("sum")}
-sites	1	{index=43, kind=Called("log")}
-sites	2	{index=57, kind=Called("log")}
-sites	3	{index=72, kind=Called("log")}
-sites	4	{index=86, kind=Called("log")}
-sites	5	{index=100, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

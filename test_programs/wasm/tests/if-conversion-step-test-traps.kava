@@ -4,7 +4,7 @@ function f(flags: boolean[]): void {
   let x: i64 = 0;
   for (let i: i64 = 0; i < 3; i++) {
     if (flags[i]) x++;
-    console.log(x);
+    print_line(`${x}`);
   }
 }
 f([true, true]);

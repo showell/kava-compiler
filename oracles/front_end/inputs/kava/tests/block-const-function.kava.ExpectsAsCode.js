@@ -12,9 +12,9 @@ function small()                                          {
 function outer(n     )      {
   if (n > 0) {
     const small = ()      => 99;
-    console.log(small());
+    print_line(`${small()}`);
   }
   return digit16(small());
 }
 
-console.log(outer(1));
+print_line(`${outer(1)}`);

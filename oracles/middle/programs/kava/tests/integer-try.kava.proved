@@ -19,6 +19,7 @@ expression	3	18	24	Binary	boolean
 expression	4	18	29	Step	i64
 expression	5	18	44	Binary	i64
 expression	6	18	53	Call	i64
-signatures	2
+signatures	3
 signature	0	4	1	"squared"	Proved(i64)	[("x", Proved(i64))]
 signature	1	9	1	"guarded"	Unknown	[("text", Unknown)]
+signature	2	20	1	"print_untyped"	Unknown	[("values", Unknown)]

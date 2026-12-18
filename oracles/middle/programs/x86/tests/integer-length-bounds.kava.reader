@@ -3,7 +3,7 @@ file	"integer-length-bounds.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	189
+uses	181
 uses	0	{name="summed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=17, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=9, column=7, role=Bound, code=Ordinary}
@@ -165,34 +165,26 @@ uses	157	{name="i", index=605, line=101, column=27, role=Updated, code=Ordinary}
 uses	158	{name="big", index=608, line=101, column=32, role=Read, code=Ordinary}
 uses	159	{name="push", index=610, line=101, column=36, role=Field, code=Ordinary}
 uses	160	{name="i", index=613, line=101, column=42, role=Read, code=Ordinary}
-uses	161	{name="console", index=621, line=102, column=1, role=Read, code=Ordinary}
-uses	162	{name="log", index=623, line=102, column=9, role=Field, code=Ordinary}
-uses	163	{name="summed", index=625, line=102, column=13, role=Read, code=Ordinary}
-uses	164	{name="big", index=627, line=102, column=20, role=Read, code=Ordinary}
-uses	165	{name="summed", index=630, line=102, column=26, role=Read, code=Ordinary}
-uses	166	{name="summed", index=636, line=102, column=38, role=Read, code=Ordinary}
-uses	167	{name="console", index=649, line=103, column=1, role=Read, code=Ordinary}
-uses	168	{name="log", index=651, line=103, column=9, role=Field, code=Ordinary}
-uses	169	{name="grown", index=653, line=103, column=13, role=Read, code=Ordinary}
-uses	170	{name="console", index=658, line=104, column=1, role=Read, code=Ordinary}
-uses	171	{name="log", index=660, line=104, column=9, role=Field, code=Ordinary}
-uses	172	{name="shrunk", index=662, line=104, column=13, role=Read, code=Ordinary}
-uses	173	{name="console", index=667, line=105, column=1, role=Read, code=Ordinary}
-uses	174	{name="log", index=669, line=105, column=9, role=Field, code=Ordinary}
-uses	175	{name="spliced", index=671, line=105, column=13, role=Read, code=Ordinary}
-uses	176	{name="console", index=676, line=106, column=1, role=Read, code=Ordinary}
-uses	177	{name="log", index=678, line=106, column=9, role=Field, code=Ordinary}
-uses	178	{name="past", index=680, line=106, column=13, role=Read, code=Ordinary}
-uses	179	{name="console", index=685, line=107, column=1, role=Read, code=Ordinary}
-uses	180	{name="log", index=687, line=107, column=9, role=Field, code=Ordinary}
-uses	181	{name="letters", index=689, line=107, column=13, role=Read, code=Ordinary}
-uses	182	{name="letters", index=694, line=107, column=38, role=Read, code=Ordinary}
-uses	183	{name="console", index=700, line=108, column=1, role=Read, code=Ordinary}
-uses	184	{name="log", index=702, line=108, column=9, role=Field, code=Ordinary}
-uses	185	{name="rows", index=704, line=108, column=13, role=Read, code=Ordinary}
-uses	186	{name="console", index=731, line=109, column=1, role=Read, code=Ordinary}
-uses	187	{name="log", index=733, line=109, column=9, role=Field, code=Ordinary}
-uses	188	{name="chase", index=735, line=109, column=13, role=Read, code=Ordinary}
+uses	161	{name="print_line", index=621, line=102, column=1, role=Read, code=Ordinary}
+uses	162	{name="summed", index=624, line=102, column=15, role=Read, code=Ordinary}
+uses	163	{name="big", index=626, line=102, column=22, role=Read, code=Ordinary}
+uses	164	{name="summed", index=629, line=102, column=30, role=Read, code=Ordinary}
+uses	165	{name="summed", index=635, line=102, column=44, role=Read, code=Ordinary}
+uses	166	{name="print_line", index=649, line=103, column=1, role=Read, code=Ordinary}
+uses	167	{name="grown", index=652, line=103, column=15, role=Read, code=Ordinary}
+uses	168	{name="print_line", index=658, line=104, column=1, role=Read, code=Ordinary}
+uses	169	{name="shrunk", index=661, line=104, column=15, role=Read, code=Ordinary}
+uses	170	{name="print_line", index=667, line=105, column=1, role=Read, code=Ordinary}
+uses	171	{name="spliced", index=670, line=105, column=15, role=Read, code=Ordinary}
+uses	172	{name="print_line", index=676, line=106, column=1, role=Read, code=Ordinary}
+uses	173	{name="past", index=679, line=106, column=15, role=Read, code=Ordinary}
+uses	174	{name="print_line", index=685, line=107, column=1, role=Read, code=Ordinary}
+uses	175	{name="letters", index=688, line=107, column=15, role=Read, code=Ordinary}
+uses	176	{name="letters", index=693, line=107, column=42, role=Read, code=Ordinary}
+uses	177	{name="print_line", index=700, line=108, column=1, role=Read, code=Ordinary}
+uses	178	{name="rows", index=703, line=108, column=15, role=Read, code=Ordinary}
+uses	179	{name="print_line", index=731, line=109, column=1, role=Read, code=Ordinary}
+uses	180	{name="chase", index=734, line=109, column=15, role=Read, code=Ordinary}
 constants	10
 constants	0	46
 constants	1	122
@@ -241,7 +233,7 @@ loop_bodies	8	{line=84, first=511, past=526}
 loop_bodies	9	{line=82, first=486, past=527}
 loop_bodies	10	{line=93, first=555, past=580}
 loop_bodies	11	{line=101, first=608, past=621}
-sites	25
+sites	17
 sites	0	{index=29, kind=GrownBy("s")}
 sites	1	{index=91, kind=Called("push")}
 sites	2	{index=103, kind=GrownBy("seen")}
@@ -259,14 +251,6 @@ sites	13	{index=513, kind=GrownBy("s")}
 sites	14	{index=566, kind=Called("push")}
 sites	15	{index=575, kind=GrownBy("i")}
 sites	16	{index=610, kind=Called("push")}
-sites	17	{index=623, kind=Called("log")}
-sites	18	{index=651, kind=Called("log")}
-sites	19	{index=660, kind=Called("log")}
-sites	20	{index=669, kind=Called("log")}
-sites	21	{index=678, kind=Called("log")}
-sites	22	{index=687, kind=Called("log")}
-sites	23	{index=702, kind=Called("log")}
-sites	24	{index=733, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

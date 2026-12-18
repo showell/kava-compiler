@@ -4,7 +4,7 @@ strip_edits	4
 strip_edits	0	{start=210, end=215, text=""}
 strip_edits	1	{start=230, end=235, text=""}
 strip_edits	2	{start=248, end=256, text=""}
-strip_edits	3	{start=393, end=401, text=""}
+strip_edits	3	{start=401, end=409, text=""}
 checked_edits	8
 checked_edits	0	{start=210, end=215, text=""}
 checked_edits	1	{start=220, end=220, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (string-walk.kava, line 4)\");"}
@@ -12,10 +12,10 @@ checked_edits	2	{start=230, end=235, text=""}
 checked_edits	3	{start=240, end=240, text=" if (!($kava_is_i64(units))) $kava_fail(\"kava: type units: i64 failed (string-walk.kava, line 5)\");"}
 checked_edits	4	{start=248, end=256, text=""}
 checked_edits	5	{start=262, end=262, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (string-walk.kava, line 6)\");"}
-checked_edits	6	{start=393, end=401, text=""}
-checked_edits	7	{start=406, end=406, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (string-walk.kava, line 13)\");"}
+checked_edits	6	{start=401, end=409, text=""}
+checked_edits	7	{start=414, end=414, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (string-walk.kava, line 13)\");"}
 body_wraps	0
-uses	29
+uses	26
 uses	0	{name="n", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="units", index=8, line=5, column=5, role=Bound, code=Ordinary}
 uses	2	{name="out", index=15, line=6, column=5, role=Bound, code=Ordinary}
@@ -27,24 +27,21 @@ uses	7	{name="length", index=36, line=9, column=15, role=Field, code=Ordinary}
 uses	8	{name="out", index=38, line=10, column=3, role=Assigned, code=Ordinary}
 uses	9	{name="out", index=40, line=10, column=9, role=Read, code=Ordinary}
 uses	10	{name="ch", index=44, line=10, column=21, role=Read, code=Ordinary}
-uses	11	{name="console", index=49, line=12, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=51, line=12, column=9, role=Field, code=Ordinary}
-uses	13	{name="n", index=53, line=12, column=13, role=Read, code=Ordinary}
-uses	14	{name="units", index=55, line=12, column=16, role=Read, code=Ordinary}
-uses	15	{name="out", index=57, line=12, column=23, role=Read, code=Ordinary}
-uses	16	{name="sum", index=61, line=13, column=5, role=Bound, code=Ordinary}
-uses	17	{name="ch", index=70, line=14, column=12, role=Bound, code=Ordinary}
-uses	18	{name="sum", index=74, line=14, column=33, role=Assigned, code=Ordinary}
-uses	19	{name="sum", index=77, line=14, column=40, role=Read, code=Ordinary}
-uses	20	{name="ch", index=81, line=14, column=51, role=Read, code=Ordinary}
-uses	21	{name="charCodeAt", index=83, line=14, column=54, role=Field, code=Ordinary}
-uses	22	{name="console", index=91, line=15, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=93, line=15, column=9, role=Field, code=Ordinary}
-uses	24	{name="sum", index=95, line=15, column=13, role=Read, code=Ordinary}
-uses	25	{name="ch", index=101, line=16, column=12, role=Bound, code=Ordinary}
-uses	26	{name="console", index=105, line=16, column=22, role=Read, code=Ordinary}
-uses	27	{name="log", index=107, line=16, column=30, role=Field, code=Ordinary}
-uses	28	{name="ch", index=111, line=16, column=43, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=49, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="n", index=52, line=12, column=15, role=Read, code=Ordinary}
+uses	13	{name="units", index=54, line=12, column=20, role=Read, code=Ordinary}
+uses	14	{name="out", index=56, line=12, column=29, role=Read, code=Ordinary}
+uses	15	{name="sum", index=61, line=13, column=5, role=Bound, code=Ordinary}
+uses	16	{name="ch", index=70, line=14, column=12, role=Bound, code=Ordinary}
+uses	17	{name="sum", index=74, line=14, column=33, role=Assigned, code=Ordinary}
+uses	18	{name="sum", index=77, line=14, column=40, role=Read, code=Ordinary}
+uses	19	{name="ch", index=81, line=14, column=51, role=Read, code=Ordinary}
+uses	20	{name="charCodeAt", index=83, line=14, column=54, role=Field, code=Ordinary}
+uses	21	{name="print_line", index=91, line=15, column=1, role=Read, code=Ordinary}
+uses	22	{name="sum", index=94, line=15, column=15, role=Read, code=Ordinary}
+uses	23	{name="ch", index=101, line=16, column=12, role=Bound, code=Ordinary}
+uses	24	{name="print_line", index=105, line=16, column=22, role=Read, code=Ordinary}
+uses	25	{name="ch", index=108, line=16, column=42, role=Read, code=Ordinary}
 constants	3
 constants	0	24
 constants	1	70
@@ -54,19 +51,16 @@ ghost_fields	0
 loops	3
 loops	0	{first=21, past=49}
 loops	1	{first=67, past=91}
-loops	2	{first=98, past=114}
+loops	2	{first=98, past=112}
 bodies	0
 loop_bodies	3
 loop_bodies	0	{line=7, first=28, past=49}
 loop_bodies	1	{line=14, first=74, past=91}
-loop_bodies	2	{line=16, first=105, past=114}
-sites	6
+loop_bodies	2	{line=16, first=105, past=112}
+sites	3
 sites	0	{index=32, kind=Grown("units")}
 sites	1	{index=40, kind=GrownBy("out")}
-sites	2	{index=51, kind=Called("log")}
-sites	3	{index=83, kind=Called("charCodeAt")}
-sites	4	{index=93, kind=Called("log")}
-sites	5	{index=107, kind=Called("log")}
+sites	2	{index=83, kind=Called("charCodeAt")}
 cost_claims	0
 loop_claims	0
 sizes	0

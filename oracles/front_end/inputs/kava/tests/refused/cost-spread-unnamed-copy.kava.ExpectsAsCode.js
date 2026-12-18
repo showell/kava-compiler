@@ -7,4 +7,4 @@ function main(xs       , ys       )                             {
               
                                                                                           
  
-console.log(main([1, 2, 3], [4]));
+print_line(`${main([1, 2, 3], [4])}`);

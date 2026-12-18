@@ -20,6 +20,6 @@ function crossed(a     , b     )         {
   return q + " " + r;
 }
 
-console.log(split(17, 5), split(-17, 5), split(17, -5), split(-17, -5));
-console.log(split(9007199254740991, 10), split(-9007199254740991, 7), split(5, 9));
-console.log(rewritten(17, 5), crossed(3, 17));
+print_line(`${split(17, 5)} ${split(-17, 5)} ${split(17, -5)} ${split(-17, -5)}`);
+print_line(`${split(9007199254740991, 10)} ${split(-9007199254740991, 7)} ${split(5, 9)}`);
+print_line(`${rewritten(17, 5)} ${crossed(3, 17)}`);

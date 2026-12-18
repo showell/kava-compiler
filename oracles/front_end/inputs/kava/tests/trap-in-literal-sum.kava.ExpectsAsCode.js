@@ -11,5 +11,5 @@ function evens(n     )      {
 function doubled(i     )      {
   return 1 + (i * 2 === 0 ? 1 : 0);
 }
-console.log(evens(5));
-console.log(doubled(0), doubled(3));
+print_line(`${evens(5)}`);
+print_line(`${doubled(0)} ${doubled(3)}`);

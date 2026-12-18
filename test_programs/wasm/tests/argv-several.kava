@@ -3,6 +3,6 @@
 // ASCII (its UTF-16 length counted), an empty one, an astral one, and one
 // read as a number.
 const args: string[] = process.argv;
-console.log(args.length);
-for (let i: i64 = 2; i < args.length; i++) console.log(i, "[" + args[i] + "]", args[i].length);
-console.log(Number(args[6]) + 1, args === process.argv);
+print_line(`${args.length}`);
+for (let i: i64 = 2; i < args.length; i++) print_line(`${i} ${"[" + args[i] + "]"} ${args[i].length}`);
+print_line(`${Number(args[6]) + 1} ${args === process.argv}`);

@@ -25,9 +25,9 @@ expression	6	14	5	Binary	number
 expression	7	16	15	Call	i64
 expression	8	16	19	Binary	i64
 expression	9	16	23	Member	i64
-expression	10	22	17	Call	i64
-expression	11	22	18	ArrayLit	Items(i64)
-expression	12	22	26	ArrayLit	Items(i64)
+expression	10	22	19	Call	i64
+expression	11	22	20	ArrayLit	Items(i64)
+expression	12	22	28	ArrayLit	Items(i64)
 signatures	2
 signature	0	2	1	"total"	Proved(i64)	[("vs", Proved(Items(i64)))]
 signature	1	10	1	"work"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]

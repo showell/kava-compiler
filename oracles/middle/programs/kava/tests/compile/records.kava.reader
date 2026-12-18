@@ -30,7 +30,7 @@ checked_edits	15	{start=1321, end=1321, text=" if (!((Array.isArray(history_K) &
 checked_edits	16	{start=1409, end=1415, text="{ const result ="}
 checked_edits	17	{start=1421, end=1421, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (records.kava, line 41)\"); return result; }"}
 body_wraps	0
-uses	32
+uses	31
 uses	0	{name="reading", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="seed", index=3, line=17, column=18, role=Bound, code=Ordinary}
 uses	2	{name="seed", index=22, line=24, column=14, role=Read, code=Ordinary}
@@ -58,11 +58,10 @@ uses	23	{name="kept", index=114, line=46, column=30, role=Assigned, code=Ordinar
 uses	24	{name="kept", index=116, line=46, column=37, role=Read, code=Ordinary}
 uses	25	{name="h", index=120, line=46, column=51, role=Read, code=Ordinary}
 uses	26	{name="kept", index=123, line=48, column=10, role=Read, code=Ordinary}
-uses	27	{name="console", index=126, line=51, column=1, role=Read, code=Ordinary}
-uses	28	{name="log", index=128, line=51, column=9, role=Field, code=Ordinary}
-uses	29	{name="summed", index=130, line=51, column=13, role=Read, code=Ordinary}
-uses	30	{name="reading", index=132, line=51, column=20, role=Read, code=Ordinary}
-uses	31	{name="histories", index=138, line=51, column=33, role=Read, code=Ordinary}
+uses	27	{name="print_line", index=126, line=51, column=1, role=Read, code=Ordinary}
+uses	28	{name="summed", index=129, line=51, column=15, role=Read, code=Ordinary}
+uses	29	{name="reading", index=131, line=51, column=22, role=Read, code=Ordinary}
+uses	30	{name="histories", index=137, line=51, column=37, role=Read, code=Ordinary}
 constants	2
 constants	0	91
 constants	1	110
@@ -76,9 +75,8 @@ bodies	1	{first=50, past=72}
 bodies	2	{first=83, past=125}
 loop_bodies	1
 loop_bodies	0	{line=46, first=114, past=122}
-sites	2
+sites	1
 sites	0	{index=102, kind=Called("push")}
-sites	1	{index=128, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

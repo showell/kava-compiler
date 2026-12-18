@@ -140,7 +140,7 @@ function special(n) {
     negative = negative * 1;
     product = product * 0;
   }
-  console.log(nan, negative, 1 / negative, product, 1 / product, negative + 0);
+  console.log(`${nan} ${negative} ${1 / negative} ${product} ${1 / product} ${negative + 0}`);
   return nan === nan;
 }
 
@@ -159,18 +159,18 @@ function both(n) {
   return sum * 2 + whole;
 }
 
-console.log(many(0), many(1), many(40));
+console.log(`${many(0)} ${many(1)} ${many(40)}`);
 const xs = [];
 const ys = [];
 for (let i = 0; i < 50; i++) {
   xs.push((i % 7) * 0.5);
   ys.push((i % 5) * 0.25);
 }
-console.log(dot(xs, ys), dot([], []), dot([1.5], [2]));
-console.log(mixed(xs, ys));
-console.log(across(0), across(1), across(25));
-console.log(down(0, 1.5) * 4, Math.floor(down(10, 0.5) * 1024));
-console.log(runtime(0), runtime(37));
-console.log(callback([1, 2, 3, 4.5]), callback([]));
-console.log(special(0), special(5));
-console.log(both(0), both(100));
+console.log(`${dot(xs, ys)} ${dot([], [])} ${dot([1.5], [2])}`);
+console.log(`${mixed(xs, ys)}`);
+console.log(`${across(0)} ${across(1)} ${across(25)}`);
+console.log(`${down(0, 1.5) * 4} ${Math.floor(down(10, 0.5) * 1024)}`);
+console.log(`${runtime(0)} ${runtime(37)}`);
+console.log(`${callback([1, 2, 3, 4.5])} ${callback([])}`);
+console.log(`${special(0)} ${special(5)}`);
+console.log(`${both(0)} ${both(100)}`);

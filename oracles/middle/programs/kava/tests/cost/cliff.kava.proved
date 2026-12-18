@@ -6,12 +6,13 @@ bindings	3
 binding	0	4	17	Items(string)
 binding	1	5	9	Items(string)
 binding	2	6	14	string
-expressions	6
+expressions	7
 expression	0	5	25	ArrayLit	Items(string)
 expression	1	7	9	Unary	boolean
 expression	2	7	22	Call	boolean
 expression	3	7	35	Call	i64
-expression	4	19	19	Call	Items(string)
-expression	5	19	20	ArrayLit	Items(string)
+expression	4	19	18	Call	Items(string)
+expression	5	19	19	ArrayLit	Items(string)
+expression	6	19	56	Call	string
 signatures	1
 signature	0	4	1	"dedupe"	Proved(Items(string))	[("xs", Proved(Items(string)))]

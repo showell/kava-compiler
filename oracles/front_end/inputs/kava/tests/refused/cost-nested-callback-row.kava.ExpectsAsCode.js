@@ -9,4 +9,4 @@ function main(grid          )                                  {
               
                                                  
  
-console.log(main(["ab", "c"]));
+print_line(`${main(["ab", "c"])}`);

@@ -63,8 +63,8 @@ function spin(k) {
 }
 
 function main() {
-  console.log(fold(30), fold(7), spin(5), spin(13));
-  console.log(heavy(100), nudge(3), nudge(12));
+  print_line(`${fold(30)} ${fold(7)} ${spin(5)} ${spin(13)}`);
+  print_line(`${heavy(100)} ${nudge(3)} ${nudge(12)}`);
 }
 
 main();

@@ -5,7 +5,7 @@ function main(): void {
   const walks: Walks = { distance: new Map(), previous: new Map() };
   walks.distance.set("a", 1);
   const far = "z";
-  console.log(walks.distance.get("a"));
-  console.log(walks.distance.get(far));
+  print_line(`${walks.distance.get("a")}`);
+  print_line(`${walks.distance.get(far)}`);
 }
 main();

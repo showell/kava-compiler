@@ -5,4 +5,4 @@ function g() {
   const v = xs.length;
   return v;
 }
-console.log(g());
+console.log(`${g()}`);

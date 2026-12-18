@@ -15,4 +15,4 @@ function window_sums(xs          , runs          )                              
                   
  
 
-console.log(window_sums([1, 2, 3], [1, 2]));
+print_line(`${window_sums([1, 2, 3], [1, 2])}`);

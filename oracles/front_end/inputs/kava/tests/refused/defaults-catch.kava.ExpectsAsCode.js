@@ -5,5 +5,5 @@ function g() {
 try {
   throw [];
 } catch ([a = g()]) {
-  console.log(a);
+  print_line(`${a}`);
 }

@@ -12,4 +12,4 @@ size total(n) {
   return [];
 }
 
-console.log(total());
+print_line(`${total()}`);

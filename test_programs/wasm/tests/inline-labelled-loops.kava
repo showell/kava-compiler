@@ -23,10 +23,10 @@ function main(): void {
       const r: i64 = scan(xs, a * 12 + b);
       if (r === 21) break outer;
       if (r < 0 && a > 3) break outer;
-      console.log(a, b, r, xs[0]);
+      print_line(`${a} ${b} ${r} ${xs[0]}`);
     }
   }
   fill(xs, 200);
-  console.log(xs[0], xs[3]);
+  print_line(`${xs[0]} ${xs[3]}`);
 }
 main();

@@ -33,7 +33,7 @@ checked_edits	16	{start=499, end=505, text="{ const result ="}
 checked_edits	17	{start=514, end=514, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-self-sum-callee.kava, line 10)\"); return result; }"}
 checked_edits	18	{start=517, end=523, text="function $kava_size_f"}
 body_wraps	0
-uses	37
+uses	36
 uses	0	{name="scan", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=12, line=2, column=40, role=Read, code=Clausal}
@@ -68,9 +68,8 @@ uses	30	{name="n", index=123, line=16, column=32, role=Read, code=Ordinary}
 uses	31	{name="_", index=127, line=16, column=38, role=Bound, code=Ordinary}
 uses	32	{name="i", index=129, line=16, column=41, role=Bound, code=Ordinary}
 uses	33	{name="i", index=132, line=16, column=47, role=Read, code=Ordinary}
-uses	34	{name="console", index=137, line=18, column=1, role=Read, code=Ordinary}
-uses	35	{name="log", index=139, line=18, column=9, role=Field, code=Ordinary}
-uses	36	{name="f", index=141, line=18, column=13, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=137, line=18, column=1, role=Read, code=Ordinary}
+uses	35	{name="f", index=140, line=18, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	89
 ghost_names	0
@@ -87,10 +86,9 @@ bodies	4	{first=114, past=136}
 loop_bodies	2
 loop_bodies	0	{line=4, first=38, past=42}
 loop_bodies	1	{line=12, first=93, past=101}
-sites	3
+sites	2
 sites	0	{index=38, kind=Grown("t")}
 sites	1	{index=118, kind=Called("from")}
-sites	2	{index=139, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=9, line=2, column=28}, body=Framed({open=271, close=345}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=69, line=10, column=28}, body=Framed({open=429, close=515}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=10, index=61}], result_said=true, bound_to=""}

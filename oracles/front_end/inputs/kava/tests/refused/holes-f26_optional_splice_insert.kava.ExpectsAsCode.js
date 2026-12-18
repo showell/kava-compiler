@@ -5,4 +5,4 @@ function g()      {
   xs?.copyWithin(4, 0);
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

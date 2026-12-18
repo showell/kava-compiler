@@ -15,4 +15,4 @@ const people: Person[] = [{ id: 2, age: 30 }, { id: 1, age: 30 }, { id: 3, age: 
 people.sort((a, b) => byAgeThenId(a, b));
 const ids: i64[] = [];
 for (const p of people) ids.push(p.id);
-console.log(ids.join(","));
+print_line(ids.join(","));

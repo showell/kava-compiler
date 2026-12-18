@@ -13,7 +13,7 @@ function rounded(x     )      {
 const n      = -9007199254740991;
 const far      = Math.abs(n);
 const high      = Math.max(n, 1);
-console.log(clamp(15, 0, 10), clamp(-3, 0, 10), rounded(4), far, high);
+print_line(`${clamp(15, 0, 10)} ${clamp(-3, 0, 10)} ${rounded(4)} ${far} ${high}`);
 const root         = Math.sqrt(clamp(16, 0, 20));
 const least         = Math.min(clamp(3, 0, 9), 2.5);
-console.log(root, least);
+print_line(`${root} ${least}`);

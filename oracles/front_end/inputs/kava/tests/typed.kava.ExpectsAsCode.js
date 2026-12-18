@@ -25,5 +25,5 @@ const big      = 2147483647;
 const small      = -9007199254740991;
 const word         = "kava";
 const yes          = sumTo(3) === 6;
-console.log(sumTo(10), half(7), half(-7), mean(10, 4), label(word, 3), yes);
-console.log(sumTo(100000));
+print_line(`${sumTo(10)} ${half(7)} ${half(-7)} ${mean(10, 4)} ${label(word, 3)} ${yes}`);
+print_line(`${sumTo(100000)}`);

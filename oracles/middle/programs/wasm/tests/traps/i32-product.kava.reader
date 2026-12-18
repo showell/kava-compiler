@@ -5,10 +5,10 @@ strip_edits	0	{start=237, end=242, text=""}
 strip_edits	1	{start=245, end=250, text=""}
 strip_edits	2	{start=253, end=258, text=""}
 strip_edits	3	{start=259, end=264, text=""}
-strip_edits	4	{start=332, end=337, text=""}
-strip_edits	5	{start=340, end=345, text=""}
-strip_edits	6	{start=348, end=353, text=""}
-strip_edits	7	{start=354, end=359, text=""}
+strip_edits	4	{start=336, end=341, text=""}
+strip_edits	5	{start=344, end=349, text=""}
+strip_edits	6	{start=352, end=357, text=""}
+strip_edits	7	{start=358, end=363, text=""}
 checked_edits	12
 checked_edits	0	{start=237, end=242, text=""}
 checked_edits	1	{start=245, end=250, text=""}
@@ -16,14 +16,14 @@ checked_edits	2	{start=253, end=258, text=""}
 checked_edits	3	{start=259, end=264, text=""}
 checked_edits	4	{start=267, end=273, text="{ const result ="}
 checked_edits	5	{start=284, end=284, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 4)\"); return result; }"}
-checked_edits	6	{start=332, end=337, text=""}
-checked_edits	7	{start=340, end=345, text=""}
-checked_edits	8	{start=348, end=353, text=""}
-checked_edits	9	{start=354, end=359, text=""}
-checked_edits	10	{start=362, end=368, text="{ const result ="}
-checked_edits	11	{start=379, end=379, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=336, end=341, text=""}
+checked_edits	7	{start=344, end=349, text=""}
+checked_edits	8	{start=352, end=357, text=""}
+checked_edits	9	{start=358, end=363, text=""}
+checked_edits	10	{start=366, end=372, text="{ const result ="}
+checked_edits	11	{start=383, end=383, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-product.kava, line 6)\"); return result; }"}
 body_wraps	0
-uses	20
+uses	18
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="d", index=7, line=4, column=20, role=Bound, code=Ordinary}
@@ -31,19 +31,17 @@ uses	3	{name="k", index=11, line=4, column=28, role=Bound, code=Ordinary}
 uses	4	{name="s", index=19, line=4, column=50, role=Read, code=Ordinary}
 uses	5	{name="d", index=21, line=4, column=54, role=Read, code=Ordinary}
 uses	6	{name="k", index=23, line=4, column=58, role=Read, code=Ordinary}
-uses	7	{name="console", index=26, line=5, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=28, line=5, column=9, role=Field, code=Ordinary}
-uses	9	{name="f", index=30, line=5, column=13, role=Read, code=Ordinary}
-uses	10	{name="g", index=41, line=6, column=10, role=Bound, code=Ordinary}
-uses	11	{name="s", index=43, line=6, column=12, role=Bound, code=Ordinary}
-uses	12	{name="d", index=47, line=6, column=20, role=Bound, code=Ordinary}
-uses	13	{name="k", index=51, line=6, column=28, role=Bound, code=Ordinary}
-uses	14	{name="s", index=59, line=6, column=50, role=Read, code=Ordinary}
-uses	15	{name="d", index=61, line=6, column=54, role=Read, code=Ordinary}
-uses	16	{name="k", index=63, line=6, column=58, role=Read, code=Ordinary}
-uses	17	{name="console", index=66, line=7, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=68, line=7, column=9, role=Field, code=Ordinary}
-uses	19	{name="g", index=70, line=7, column=13, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=26, line=5, column=1, role=Read, code=Ordinary}
+uses	8	{name="f", index=29, line=5, column=15, role=Read, code=Ordinary}
+uses	9	{name="g", index=41, line=6, column=10, role=Bound, code=Ordinary}
+uses	10	{name="s", index=43, line=6, column=12, role=Bound, code=Ordinary}
+uses	11	{name="d", index=47, line=6, column=20, role=Bound, code=Ordinary}
+uses	12	{name="k", index=51, line=6, column=28, role=Bound, code=Ordinary}
+uses	13	{name="s", index=59, line=6, column=50, role=Read, code=Ordinary}
+uses	14	{name="d", index=61, line=6, column=54, role=Read, code=Ordinary}
+uses	15	{name="k", index=63, line=6, column=58, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=66, line=7, column=1, role=Read, code=Ordinary}
+uses	17	{name="g", index=69, line=7, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -52,9 +50,7 @@ bodies	2
 bodies	0	{first=18, past=25}
 bodies	1	{first=58, past=65}
 loop_bodies	0
-sites	2
-sites	0	{index=28, kind=Called("log")}
-sites	1	{index=68, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

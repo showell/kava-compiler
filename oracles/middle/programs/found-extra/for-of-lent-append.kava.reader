@@ -4,17 +4,17 @@ strip_edits	4
 strip_edits	0	{start=121, end=126, text=""}
 strip_edits	1	{start=136, end=140, text=""}
 strip_edits	2	{start=225, end=229, text=""}
-strip_edits	3	{start=276, end=281, text=""}
+strip_edits	3	{start=278, end=283, text=""}
 checked_edits	7
 checked_edits	0	{start=121, end=126, text=""}
 checked_edits	1	{start=136, end=140, text=""}
 checked_edits	2	{start=133, end=133, text=" rows = $kava_lend(rows, \"kava: lent rows failed: it was written (for-of-lent-append.kava, line 2)\");"}
 checked_edits	3	{start=225, end=229, text=""}
 checked_edits	4	{start=229, end=234, text="let"}
-checked_edits	5	{start=276, end=281, text="$kava_lend("}
-checked_edits	6	{start=285, end=285, text=", \"kava: lent rows failed: it was written (for-of-lent-append.kava, line 10)\")"}
+checked_edits	5	{start=278, end=283, text="$kava_lend("}
+checked_edits	6	{start=287, end=287, text=", \"kava: lent rows failed: it was written (for-of-lent-append.kava, line 10)\")"}
 body_wraps	0
-uses	14
+uses	13
 uses	0	{name="joined", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="rows", index=4, line=2, column=22, role=Bound, code=Ordinary}
 uses	2	{name="out", index=9, line=3, column=11, role=Bound, code=Ordinary}
@@ -25,10 +25,9 @@ uses	6	{name="row", index=23, line=5, column=12, role=Read, code=Ordinary}
 uses	7	{name="length", index=25, line=5, column=16, role=Field, code=Ordinary}
 uses	8	{name="out", index=29, line=7, column=10, role=Read, code=Ordinary}
 uses	9	{name="rows", index=34, line=9, column=11, role=Bound, code=Ordinary}
-uses	10	{name="console", index=48, line=10, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=50, line=10, column=9, role=Field, code=Ordinary}
-uses	12	{name="joined", index=52, line=10, column=13, role=Read, code=Ordinary}
-uses	13	{name="rows", index=55, line=10, column=25, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=48, line=10, column=1, role=Read, code=Ordinary}
+uses	11	{name="joined", index=51, line=10, column=15, role=Read, code=Ordinary}
+uses	12	{name="rows", index=54, line=10, column=27, role=Read, code=Ordinary}
 constants	1
 constants	0	16
 ghost_names	0
@@ -39,9 +38,8 @@ bodies	1
 bodies	0	{first=7, past=31}
 loop_bodies	1
 loop_bodies	0	{line=4, first=20, past=28}
-sites	2
+sites	1
 sites	0	{index=21, kind=Grown("out")}
-sites	1	{index=50, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -56,7 +54,7 @@ owned_declared	1	{index=34, fixed=true}
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="rows", hold=Lent}]}
 argument_holds	1
-argument_holds	0	{index=55, hold=Lent}
+argument_holds	0	{index=54, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

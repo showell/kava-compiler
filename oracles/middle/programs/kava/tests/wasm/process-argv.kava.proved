@@ -2,7 +2,7 @@ kava-proved 1
 judged	true
 traps	4
 trap	0	6	39	Stepped(Increment, Postfix)	i64
-trap	1	6	60	Indexed	-
+trap	1	6	59	Indexed	-
 trap	2	8	39	Stepped(Increment, Postfix)	i64
 trap	3	8	64	Indexed	-
 declared-fields	0
@@ -13,20 +13,20 @@ binding	2	7	5	number
 binding	3	8	10	i64
 expressions	17
 expression	0	4	31	Member	Items(string)
-expression	1	5	17	Member	i64
+expression	1	5	19	Member	i64
 expression	2	6	24	Binary	boolean
 expression	3	6	30	Member	i64
 expression	4	6	39	Step	i64
-expression	5	6	60	Index	string
+expression	5	6	59	Index	string
 expression	6	8	24	Binary	boolean
 expression	7	8	30	Member	i64
 expression	8	8	39	Step	i64
 expression	9	8	44	Binary	number
 expression	10	8	59	Call	number
 expression	11	8	64	Index	string
-expression	12	10	19	Call	number
-expression	13	10	28	Binary	number
-expression	14	10	36	Call	number
-expression	15	10	41	Binary	number
-expression	16	10	49	Call	number
+expression	12	10	21	Call	number
+expression	13	10	30	Binary	number
+expression	14	10	38	Call	number
+expression	15	10	43	Binary	number
+expression	16	10	51	Call	number
 signatures	0

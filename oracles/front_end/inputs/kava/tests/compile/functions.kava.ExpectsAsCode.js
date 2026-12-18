@@ -28,4 +28,4 @@ function fee_K(amount     , rate     )      {
 }
 
 //@ end
-console.log(fee_N(125000, 3));
+print_line(`${fee_N(125000, 3)}`);

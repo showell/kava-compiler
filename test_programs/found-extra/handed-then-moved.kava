@@ -3,7 +3,7 @@ function keep(own t) {
   return t.length;
 }
 own let s = "a";
-console.log(keep(own s));
+print_line(`${keep(own s)}`);
 s = "b";
 const u = s;
-console.log(u);
+print_line(`${u}`);

@@ -42,6 +42,6 @@ function main()       {
     hi = t;
     j = j + 1;
   }
-  console.log("F(30) is " + digits(lo) + ", F(31) is " + digits(hi));
+  print_line("F(30) is " + digits(lo) + ", F(31) is " + digits(hi));
 }
 main();

@@ -3,7 +3,7 @@ file	"header-reads.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	165
+uses	157
 uses	0	{name="total", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=7, column=16, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=8, column=7, role=Bound, code=Ordinary}
@@ -135,40 +135,32 @@ uses	127	{name="s", index=403, line=62, column=10, role=Read, code=Ordinary}
 uses	128	{name="a", index=405, line=62, column=14, role=Read, code=Ordinary}
 uses	129	{name="length", index=407, line=62, column=16, role=Field, code=Ordinary}
 uses	130	{name="xs", index=411, line=64, column=7, role=Bound, code=Ordinary}
-uses	131	{name="console", index=421, line=65, column=1, role=Read, code=Ordinary}
-uses	132	{name="log", index=423, line=65, column=9, role=Field, code=Ordinary}
-uses	133	{name="total", index=425, line=65, column=13, role=Read, code=Ordinary}
-uses	134	{name="xs", index=427, line=65, column=19, role=Read, code=Ordinary}
-uses	135	{name="console", index=431, line=66, column=1, role=Read, code=Ordinary}
-uses	136	{name="log", index=433, line=66, column=9, role=Field, code=Ordinary}
-uses	137	{name="grown", index=435, line=66, column=13, role=Read, code=Ordinary}
-uses	138	{name="xs", index=437, line=66, column=19, role=Read, code=Ordinary}
-uses	139	{name="xs", index=440, line=66, column=24, role=Read, code=Ordinary}
-uses	140	{name="length", index=442, line=66, column=27, role=Field, code=Ordinary}
-uses	141	{name="console", index=445, line=67, column=1, role=Read, code=Ordinary}
-uses	142	{name="log", index=447, line=67, column=9, role=Field, code=Ordinary}
-uses	143	{name="stored", index=449, line=67, column=13, role=Read, code=Ordinary}
-uses	144	{name="xs", index=451, line=67, column=20, role=Read, code=Ordinary}
-uses	145	{name="total", index=454, line=67, column=25, role=Read, code=Ordinary}
-uses	146	{name="xs", index=456, line=67, column=31, role=Read, code=Ordinary}
-uses	147	{name="console", index=460, line=68, column=1, role=Read, code=Ordinary}
-uses	148	{name="log", index=462, line=68, column=9, role=Field, code=Ordinary}
-uses	149	{name="swapped", index=464, line=68, column=13, role=Read, code=Ordinary}
-uses	150	{name="console", index=482, line=69, column=1, role=Read, code=Ordinary}
-uses	151	{name="log", index=484, line=69, column=9, role=Field, code=Ordinary}
-uses	152	{name="passed", index=486, line=69, column=13, role=Read, code=Ordinary}
-uses	153	{name="xs", index=488, line=69, column=20, role=Read, code=Ordinary}
-uses	154	{name="xs", index=491, line=69, column=25, role=Read, code=Ordinary}
-uses	155	{name="length", index=493, line=69, column=28, role=Field, code=Ordinary}
-uses	156	{name="console", index=496, line=70, column=1, role=Read, code=Ordinary}
-uses	157	{name="log", index=498, line=70, column=9, role=Field, code=Ordinary}
-uses	158	{name="after", index=500, line=70, column=13, role=Read, code=Ordinary}
-uses	159	{name="console", index=518, line=71, column=1, role=Read, code=Ordinary}
-uses	160	{name="log", index=520, line=71, column=9, role=Field, code=Ordinary}
-uses	161	{name="untaken", index=522, line=71, column=13, role=Read, code=Ordinary}
-uses	162	{name="console", index=540, line=72, column=1, role=Read, code=Ordinary}
-uses	163	{name="log", index=542, line=72, column=9, role=Field, code=Ordinary}
-uses	164	{name="copied", index=544, line=72, column=13, role=Read, code=Ordinary}
+uses	131	{name="print_line", index=421, line=65, column=1, role=Read, code=Ordinary}
+uses	132	{name="total", index=424, line=65, column=15, role=Read, code=Ordinary}
+uses	133	{name="xs", index=426, line=65, column=21, role=Read, code=Ordinary}
+uses	134	{name="print_line", index=431, line=66, column=1, role=Read, code=Ordinary}
+uses	135	{name="grown", index=434, line=66, column=15, role=Read, code=Ordinary}
+uses	136	{name="xs", index=436, line=66, column=21, role=Read, code=Ordinary}
+uses	137	{name="xs", index=439, line=66, column=28, role=Read, code=Ordinary}
+uses	138	{name="length", index=441, line=66, column=31, role=Field, code=Ordinary}
+uses	139	{name="print_line", index=445, line=67, column=1, role=Read, code=Ordinary}
+uses	140	{name="stored", index=448, line=67, column=15, role=Read, code=Ordinary}
+uses	141	{name="xs", index=450, line=67, column=22, role=Read, code=Ordinary}
+uses	142	{name="total", index=453, line=67, column=29, role=Read, code=Ordinary}
+uses	143	{name="xs", index=455, line=67, column=35, role=Read, code=Ordinary}
+uses	144	{name="print_line", index=460, line=68, column=1, role=Read, code=Ordinary}
+uses	145	{name="swapped", index=463, line=68, column=15, role=Read, code=Ordinary}
+uses	146	{name="print_line", index=482, line=69, column=1, role=Read, code=Ordinary}
+uses	147	{name="passed", index=485, line=69, column=15, role=Read, code=Ordinary}
+uses	148	{name="xs", index=487, line=69, column=22, role=Read, code=Ordinary}
+uses	149	{name="xs", index=490, line=69, column=29, role=Read, code=Ordinary}
+uses	150	{name="length", index=492, line=69, column=32, role=Field, code=Ordinary}
+uses	151	{name="print_line", index=496, line=70, column=1, role=Read, code=Ordinary}
+uses	152	{name="after", index=499, line=70, column=15, role=Read, code=Ordinary}
+uses	153	{name="print_line", index=518, line=71, column=1, role=Read, code=Ordinary}
+uses	154	{name="untaken", index=521, line=71, column=15, role=Read, code=Ordinary}
+uses	155	{name="print_line", index=540, line=72, column=1, role=Read, code=Ordinary}
+uses	156	{name="copied", index=543, line=72, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	411
 ghost_names	0
@@ -200,7 +192,7 @@ loop_bodies	4	{line=38, first=224, past=237}
 loop_bodies	5	{line=43, first=268, past=281}
 loop_bodies	6	{line=49, first=322, past=343}
 loop_bodies	7	{line=58, first=383, past=402}
-sites	17
+sites	9
 sites	0	{index=29, kind=GrownBy("s")}
 sites	1	{index=68, kind=Called("push")}
 sites	2	{index=75, kind=GrownBy("s")}
@@ -210,14 +202,6 @@ sites	5	{index=226, kind=GrownBy("s")}
 sites	6	{index=270, kind=GrownBy("s")}
 sites	7	{index=325, kind=GrownBy("s")}
 sites	8	{index=386, kind=GrownBy("s")}
-sites	9	{index=423, kind=Called("log")}
-sites	10	{index=433, kind=Called("log")}
-sites	11	{index=447, kind=Called("log")}
-sites	12	{index=462, kind=Called("log")}
-sites	13	{index=484, kind=Called("log")}
-sites	14	{index=498, kind=Called("log")}
-sites	15	{index=520, kind=Called("log")}
-sites	16	{index=542, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

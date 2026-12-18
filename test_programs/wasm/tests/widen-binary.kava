@@ -2,5 +2,5 @@
 // (Lower.known, the one home), held to node.
 const i: i32 = 3;
 const f: number = 2.5;
-console.log(i < f, f - i);
-console.log(i * f);
+print_line(`${i < f} ${f - i}`);
+print_line(`${i * f}`);

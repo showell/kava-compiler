@@ -9,8 +9,8 @@ for (const ch of "aé€😀z") {
   units += ch.length;
   out = out + "[" + ch + "]";
 }
-console.log(n, units, out);
+console.log(`${n} ${units} ${out}`);
 let sum = 0;
 for (const ch of "héllo 😀") sum = (sum * 31 + ch.charCodeAt(0)) % 1000003;
-console.log(sum);
-for (const ch of "") console.log("never", ch);
+console.log(`${sum}`);
+for (const ch of "") console.log(`never ${ch}`);

@@ -6,4 +6,4 @@ function g(): i64 {
   (xs ?? ys)[0] = "s";
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

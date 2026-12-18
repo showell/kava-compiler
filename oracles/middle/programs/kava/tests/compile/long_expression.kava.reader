@@ -19,7 +19,7 @@ checked_edits	7	{start=1103, end=1111, text=""}
 checked_edits	8	{start=1116, end=1122, text="{ const result ="}
 checked_edits	9	{start=1170, end=1170, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (long_expression.kava, line 25)\"); return result; }"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="score", index=1, line=17, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=17, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=17, column=24, role=Bound, code=Ordinary}
@@ -31,10 +31,9 @@ uses	7	{name="word", index=27, line=25, column=16, role=Bound, code=Ordinary}
 uses	8	{name="count", index=31, line=25, column=30, role=Bound, code=Ordinary}
 uses	9	{name="word", index=39, line=26, column=10, role=Read, code=Ordinary}
 uses	10	{name="count", index=43, line=28, column=13, role=Read, code=Ordinary}
-uses	11	{name="console", index=46, line=33, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=48, line=33, column=9, role=Field, code=Ordinary}
-uses	13	{name="score", index=50, line=33, column=13, role=Read, code=Ordinary}
-uses	14	{name="label", index=57, line=33, column=26, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=46, line=33, column=1, role=Read, code=Ordinary}
+uses	12	{name="score", index=49, line=33, column=15, role=Read, code=Ordinary}
+uses	13	{name="label", index=56, line=33, column=30, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -43,8 +42,7 @@ bodies	2
 bodies	0	{first=14, past=23}
 bodies	1	{first=38, past=45}
 loop_bodies	0
-sites	1
-sites	0	{index=48, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

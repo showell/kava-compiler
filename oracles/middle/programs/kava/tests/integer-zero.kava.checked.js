@@ -23,7 +23,7 @@ const zero = 0; if (!($kava_is_i64(zero))) $kava_fail("kava: type zero: i64 fail
 const one = -1; if (!($kava_is_i64(one))) $kava_fail("kava: type one: i64 failed (integer-zero.kava, line 23)");
 console.log(times(0, -1), times(-5, 0), rem(-4, 2), rem(-9007199254740991, -1));
 console.log(negated(0), negated32(0), rem32(-2147483648, -1));
-console.log($kava_div_i64(one, 2, "`divTrunc`", "integer-zero.kava, line 26, column 13"), $kava_div_i64(zero, -3, "`divTrunc`", "integer-zero.kava, line 26, column 31"), $kava_floor_div_i64(zero, -3, "`divFloor`", "integer-zero.kava, line 26, column 51"), $kava_div_i64(one, -3, "`divTrunc`", "integer-zero.kava, line 26, column 71"), $kava_floor_div_i64(one, 3, "`divFloor`", "integer-zero.kava, line 26, column 90"));
+console.log($kava_div_i64(one, 2, "`divTrunc`", "integer-zero.kava, line 26, column 15"), $kava_div_i64(zero, -3, "`divTrunc`", "integer-zero.kava, line 26, column 35"), $kava_floor_div_i64(zero, -3, "`divFloor`", "integer-zero.kava, line 26, column 57"), $kava_div_i64(one, -3, "`divTrunc`", "integer-zero.kava, line 26, column 79"), $kava_floor_div_i64(one, 3, "`divFloor`", "integer-zero.kava, line 26, column 100"));
 let x = 0; if (!($kava_is_i64(x))) $kava_fail("kava: type x: i64 failed (integer-zero.kava, line 27)");
 x = $kava_i64(-x, "`-`", "integer-zero.kava, line 28, column 5");
 console.log(x, 1 / (x));
@@ -34,10 +34,10 @@ let r = -6; if (!($kava_is_i64(r))) $kava_fail("kava: type r: i64 failed (intege
 r = $kava_rem_i64(r, ( 3), "`%=`", "integer-zero.kava, line 34, column 3");
 console.log(r);
 const n = -0; if (!(typeof n === "number")) $kava_fail("kava: type n: number failed (integer-zero.kava, line 36)");
-console.log($kava_to_i64(n, "integer-zero.kava, line 37, column 13"), $kava_to_i32(n, "integer-zero.kava, line 37, column 23"), $kava_to_i64(-0, "integer-zero.kava, line 37, column 33"));
+console.log($kava_to_i64(n, "integer-zero.kava, line 37, column 15"), $kava_to_i32(n, "integer-zero.kava, line 37, column 27"), $kava_to_i64(-0, "integer-zero.kava, line 37, column 39"));
 console.log(Math.min(0, times(0, -1)), Math.max(rem(-4, 2), 0));
 const items = [times(0, -7), rem(-8, 4), negated(0)]; if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type items: i64[] failed (integer-zero.kava, line 39)");
-console.log(items, $kava_i64($kava_item(items, (0), "`[]`", "integer-zero.kava, line 40, column 25") + $kava_item(items, (1), "`[]`", "integer-zero.kava, line 40, column 36"), "`+`", "integer-zero.kava, line 40, column 29"));
+console.log(items, $kava_i64($kava_item(items, (0), "`[]`", "integer-zero.kava, line 40, column 39") + $kava_item(items, (1), "`[]`", "integer-zero.kava, line 40, column 50"), "`+`", "integer-zero.kava, line 40, column 43"));
 const small = 0; if (!($kava_is_i32(small))) $kava_fail("kava: type small: i32 failed (integer-zero.kava, line 41)");
 const near = 0; if (!($kava_is_i64(near))) $kava_fail("kava: type near: i64 failed (integer-zero.kava, line 42)");
 console.log(small, near, -1, n, -0);

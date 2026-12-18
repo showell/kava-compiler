@@ -30,7 +30,7 @@ checked_edits	14	{start=465, end=465, text=" if (!((Array.isArray(ys) && ys.ever
 checked_edits	15	{start=473, end=481, text=""}
 checked_edits	16	{start=489, end=489, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (lengths.kava, line 16)\");"}
 body_wraps	0
-uses	28
+uses	27
 uses	0	{name="from", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=5, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=7, line=5, column=23, role=Bound, code=Ordinary}
@@ -50,15 +50,14 @@ uses	15	{name="xs", index=65, line=12, column=18, role=Read, code=Ordinary}
 uses	16	{name="length", index=67, line=12, column=21, role=Field, code=Ordinary}
 uses	17	{name="ys", index=72, line=15, column=7, role=Bound, code=Ordinary}
 uses	18	{name="s", index=87, line=16, column=7, role=Bound, code=Ordinary}
-uses	19	{name="console", index=93, line=17, column=1, role=Read, code=Ordinary}
-uses	20	{name="log", index=95, line=17, column=9, role=Field, code=Ordinary}
-uses	21	{name="from", index=97, line=17, column=13, role=Read, code=Ordinary}
-uses	22	{name="ys", index=101, line=17, column=21, role=Read, code=Ordinary}
-uses	23	{name="length", index=103, line=17, column=24, role=Field, code=Ordinary}
-uses	24	{name="from", index=106, line=17, column=33, role=Read, code=Ordinary}
-uses	25	{name="s", index=110, line=17, column=41, role=Read, code=Ordinary}
-uses	26	{name="length", index=112, line=17, column=43, role=Field, code=Ordinary}
-uses	27	{name="passed", index=115, line=17, column=52, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=93, line=17, column=1, role=Read, code=Ordinary}
+uses	20	{name="from", index=96, line=17, column=15, role=Read, code=Ordinary}
+uses	21	{name="ys", index=100, line=17, column=23, role=Read, code=Ordinary}
+uses	22	{name="length", index=102, line=17, column=26, role=Field, code=Ordinary}
+uses	23	{name="from", index=105, line=17, column=37, role=Read, code=Ordinary}
+uses	24	{name="s", index=109, line=17, column=45, role=Read, code=Ordinary}
+uses	25	{name="length", index=111, line=17, column=47, role=Field, code=Ordinary}
+uses	26	{name="passed", index=114, line=17, column=58, role=Read, code=Ordinary}
 constants	2
 constants	0	72
 constants	1	87
@@ -71,8 +70,7 @@ bodies	0	{first=18, past=47}
 bodies	1	{first=60, past=70}
 loop_bodies	1
 loop_bodies	0	{line=7, first=41, past=44}
-sites	1
-sites	0	{index=95, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

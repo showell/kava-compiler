@@ -46,4 +46,4 @@ function tallied(xs       )                             {
                                                   
  
 
-console.log(counted([1, 2, 3]), copied([4, 5]), tallied([6, 7, 8]));
+print_line(`${counted([1, 2, 3])} ${copied([4, 5])} ${tallied([6, 7, 8])}`);

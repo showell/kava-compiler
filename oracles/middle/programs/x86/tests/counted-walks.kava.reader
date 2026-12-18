@@ -3,7 +3,7 @@ file	"counted-walks.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	115
+uses	109
 uses	0	{name="pushed", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=6, line=12, column=9, role=Bound, code=Ordinary}
 uses	2	{name="seen", index=17, line=13, column=9, role=Bound, code=Ordinary}
@@ -100,25 +100,19 @@ uses	92	{name="c", index=359, line=75, column=31, role=Read, code=Ordinary}
 uses	93	{name="c", index=361, line=75, column=35, role=Read, code=Ordinary}
 uses	94	{name="out", index=365, line=76, column=10, role=Read, code=Ordinary}
 uses	95	{name="join", index=367, line=76, column=14, role=Field, code=Ordinary}
-uses	96	{name="console", index=373, line=79, column=1, role=Read, code=Ordinary}
-uses	97	{name="log", index=375, line=79, column=9, role=Field, code=Ordinary}
-uses	98	{name="pushed", index=377, line=79, column=13, role=Read, code=Ordinary}
-uses	99	{name="console", index=382, line=80, column=1, role=Read, code=Ordinary}
-uses	100	{name="log", index=384, line=80, column=9, role=Field, code=Ordinary}
-uses	101	{name="shortened", index=386, line=80, column=13, role=Read, code=Ordinary}
-uses	102	{name="console", index=391, line=81, column=1, role=Read, code=Ordinary}
-uses	103	{name="log", index=393, line=81, column=9, role=Field, code=Ordinary}
-uses	104	{name="undefinedItems", index=395, line=81, column=13, role=Read, code=Ordinary}
-uses	105	{name="console", index=400, line=82, column=1, role=Read, code=Ordinary}
-uses	106	{name="log", index=402, line=82, column=9, role=Field, code=Ordinary}
-uses	107	{name="skipped", index=404, line=82, column=13, role=Read, code=Ordinary}
-uses	108	{name="skipped", index=423, line=82, column=45, role=Read, code=Ordinary}
-uses	109	{name="console", index=430, line=83, column=1, role=Read, code=Ordinary}
-uses	110	{name="log", index=432, line=83, column=9, role=Field, code=Ordinary}
-uses	111	{name="nested", index=434, line=83, column=13, role=Read, code=Ordinary}
-uses	112	{name="console", index=456, line=84, column=1, role=Read, code=Ordinary}
-uses	113	{name="log", index=458, line=84, column=9, role=Field, code=Ordinary}
-uses	114	{name="letters", index=460, line=84, column=13, role=Read, code=Ordinary}
+uses	96	{name="print_line", index=373, line=79, column=1, role=Read, code=Ordinary}
+uses	97	{name="pushed", index=376, line=79, column=15, role=Read, code=Ordinary}
+uses	98	{name="print_line", index=382, line=80, column=1, role=Read, code=Ordinary}
+uses	99	{name="shortened", index=385, line=80, column=15, role=Read, code=Ordinary}
+uses	100	{name="print_line", index=391, line=81, column=1, role=Read, code=Ordinary}
+uses	101	{name="undefinedItems", index=394, line=81, column=15, role=Read, code=Ordinary}
+uses	102	{name="print_line", index=400, line=82, column=1, role=Read, code=Ordinary}
+uses	103	{name="skipped", index=403, line=82, column=15, role=Read, code=Ordinary}
+uses	104	{name="skipped", index=422, line=82, column=49, role=Read, code=Ordinary}
+uses	105	{name="print_line", index=430, line=83, column=1, role=Read, code=Ordinary}
+uses	106	{name="nested", index=433, line=83, column=15, role=Read, code=Ordinary}
+uses	107	{name="print_line", index=456, line=84, column=1, role=Read, code=Ordinary}
+uses	108	{name="letters", index=459, line=84, column=15, role=Read, code=Ordinary}
 constants	15
 constants	0	6
 constants	1	17
@@ -162,7 +156,7 @@ loop_bodies	4	{line=53, first=257, past=275}
 loop_bodies	5	{line=65, first=314, past=331}
 loop_bodies	6	{line=64, first=306, past=332}
 loop_bodies	7	{line=75, first=355, past=364}
-sites	17
+sites	11
 sites	0	{index=32, kind=Called("push")}
 sites	1	{index=45, kind=Called("push")}
 sites	2	{index=105, kind=Called("push")}
@@ -174,12 +168,6 @@ sites	7	{index=270, kind=GrownBy("total")}
 sites	8	{index=326, kind=GrownBy("pairs")}
 sites	9	{index=357, kind=Called("push")}
 sites	10	{index=367, kind=Called("join")}
-sites	11	{index=375, kind=Called("log")}
-sites	12	{index=384, kind=Called("log")}
-sites	13	{index=393, kind=Called("log")}
-sites	14	{index=402, kind=Called("log")}
-sites	15	{index=432, kind=Called("log")}
-sites	16	{index=458, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

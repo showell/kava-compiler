@@ -6,19 +6,17 @@ checked_edits	2
 checked_edits	0	{start=124, end=129, text=""}
 checked_edits	1	{start=143, end=143, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-literal-range.kava, line 2)\");"}
 body_wraps	0
-uses	4
+uses	3
 uses	0	{name="n", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="console", index=7, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=9, line=3, column=9, role=Field, code=Ordinary}
-uses	3	{name="n", index=11, line=3, column=13, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=7, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=10, line=3, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=9, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

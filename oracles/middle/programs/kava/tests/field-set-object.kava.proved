@@ -2,7 +2,7 @@ kava-proved 1
 judged	true
 traps	2
 trap	0	5	12	Indexed	-
-trap	1	8	17	Indexed	-
+trap	1	8	19	Indexed	-
 declared-fields	0
 bindings	3
 binding	0	3	7	Items(Record([("x", i32)]))
@@ -12,7 +12,7 @@ expressions	5
 expression	0	3	28	ArrayLit	Items(Record([("x", i32)]))
 expression	1	5	12	Index	Record([("x", i32)])
 expression	2	7	3	Call	Record([("x", i32)])
-expression	3	8	17	Index	Record([("x", i32)])
-expression	4	8	20	Member	i32
+expression	3	8	19	Index	Record([("x", i32)])
+expression	4	8	22	Member	i32
 signatures	1
 signature	0	4	1	"at"	Proved(Record([("x", i32)]))	[("xs", Proved(Items(Record([("x", i32)])))), ("k", Proved(i32))]

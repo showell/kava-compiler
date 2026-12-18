@@ -12,4 +12,4 @@ function atMost(w: i64): i64 requires w + 4 * 4 <= w + 5 * 5 {
 function caller(v: i64): i64 {
   return less(v) + greater(v) + atMost(v);
 }
-console.log(caller(1));
+print_line(`${caller(1)}`);

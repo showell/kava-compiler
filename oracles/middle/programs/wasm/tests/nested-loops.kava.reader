@@ -3,7 +3,7 @@ file	"nested-loops.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	49
+uses	45
 uses	0	{name="total", index=1, line=5, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="i", index=14, line=6, column=24, role=Read, code=Ordinary}
@@ -20,39 +20,35 @@ uses	12	{name="j", index=61, line=10, column=14, role=Read, code=Ordinary}
 uses	13	{name="total", index=70, line=11, column=5, role=Updated, code=Ordinary}
 uses	14	{name="i", index=72, line=11, column=14, role=Read, code=Ordinary}
 uses	15	{name="j", index=74, line=11, column=18, role=Read, code=Ordinary}
-uses	16	{name="console", index=78, line=14, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=80, line=14, column=9, role=Field, code=Ordinary}
-uses	18	{name="total", index=82, line=14, column=13, role=Read, code=Ordinary}
-uses	19	{name="k", index=86, line=15, column=5, role=Bound, code=Ordinary}
-uses	20	{name="steps", index=91, line=16, column=5, role=Bound, code=Ordinary}
-uses	21	{name="k", index=97, line=17, column=8, role=Read, code=Ordinary}
-uses	22	{name="k", index=102, line=18, column=3, role=Assigned, code=Ordinary}
-uses	23	{name="k", index=104, line=18, column=7, role=Read, code=Ordinary}
-uses	24	{name="steps", index=110, line=19, column=3, role=Updated, code=Ordinary}
-uses	25	{name="steps", index=115, line=20, column=7, role=Read, code=Ordinary}
-uses	26	{name="console", index=122, line=22, column=1, role=Read, code=Ordinary}
-uses	27	{name="log", index=124, line=22, column=9, role=Field, code=Ordinary}
-uses	28	{name="k", index=126, line=22, column=13, role=Read, code=Ordinary}
-uses	29	{name="steps", index=128, line=22, column=16, role=Read, code=Ordinary}
-uses	30	{name="d", index=132, line=23, column=5, role=Bound, code=Ordinary}
-uses	31	{name="d", index=138, line=25, column=3, role=Updated, code=Ordinary}
-uses	32	{name="d", index=145, line=26, column=10, role=Read, code=Ordinary}
-uses	33	{name="console", index=150, line=27, column=1, role=Read, code=Ordinary}
-uses	34	{name="log", index=152, line=27, column=9, role=Field, code=Ordinary}
-uses	35	{name="d", index=154, line=27, column=13, role=Read, code=Ordinary}
-uses	36	{name="count", index=158, line=28, column=5, role=Bound, code=Ordinary}
-uses	37	{name="i", index=165, line=29, column=10, role=Bound, code=Ordinary}
-uses	38	{name="i", index=169, line=29, column=17, role=Read, code=Ordinary}
-uses	39	{name="i", index=173, line=29, column=25, role=Updated, code=Ordinary}
-uses	40	{name="i", index=179, line=30, column=7, role=Read, code=Ordinary}
-uses	41	{name="i", index=185, line=30, column=22, role=Read, code=Ordinary}
-uses	42	{name="i", index=195, line=31, column=7, role=Read, code=Ordinary}
-uses	43	{name="i", index=199, line=31, column=16, role=Read, code=Ordinary}
-uses	44	{name="count", index=203, line=31, column=23, role=Updated, code=Ordinary}
-uses	45	{name="count", index=207, line=32, column=3, role=Updated, code=Ordinary}
-uses	46	{name="console", index=212, line=34, column=1, role=Read, code=Ordinary}
-uses	47	{name="log", index=214, line=34, column=9, role=Field, code=Ordinary}
-uses	48	{name="count", index=216, line=34, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=78, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="total", index=81, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="k", index=86, line=15, column=5, role=Bound, code=Ordinary}
+uses	19	{name="steps", index=91, line=16, column=5, role=Bound, code=Ordinary}
+uses	20	{name="k", index=97, line=17, column=8, role=Read, code=Ordinary}
+uses	21	{name="k", index=102, line=18, column=3, role=Assigned, code=Ordinary}
+uses	22	{name="k", index=104, line=18, column=7, role=Read, code=Ordinary}
+uses	23	{name="steps", index=110, line=19, column=3, role=Updated, code=Ordinary}
+uses	24	{name="steps", index=115, line=20, column=7, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=122, line=22, column=1, role=Read, code=Ordinary}
+uses	26	{name="k", index=125, line=22, column=15, role=Read, code=Ordinary}
+uses	27	{name="steps", index=127, line=22, column=20, role=Read, code=Ordinary}
+uses	28	{name="d", index=132, line=23, column=5, role=Bound, code=Ordinary}
+uses	29	{name="d", index=138, line=25, column=3, role=Updated, code=Ordinary}
+uses	30	{name="d", index=145, line=26, column=10, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=150, line=27, column=1, role=Read, code=Ordinary}
+uses	32	{name="d", index=153, line=27, column=15, role=Read, code=Ordinary}
+uses	33	{name="count", index=158, line=28, column=5, role=Bound, code=Ordinary}
+uses	34	{name="i", index=165, line=29, column=10, role=Bound, code=Ordinary}
+uses	35	{name="i", index=169, line=29, column=17, role=Read, code=Ordinary}
+uses	36	{name="i", index=173, line=29, column=25, role=Updated, code=Ordinary}
+uses	37	{name="i", index=179, line=30, column=7, role=Read, code=Ordinary}
+uses	38	{name="i", index=185, line=30, column=22, role=Read, code=Ordinary}
+uses	39	{name="i", index=195, line=31, column=7, role=Read, code=Ordinary}
+uses	40	{name="i", index=199, line=31, column=16, role=Read, code=Ordinary}
+uses	41	{name="count", index=203, line=31, column=23, role=Updated, code=Ordinary}
+uses	42	{name="count", index=207, line=32, column=3, role=Updated, code=Ordinary}
+uses	43	{name="print_line", index=212, line=34, column=1, role=Read, code=Ordinary}
+uses	44	{name="count", index=215, line=34, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -69,14 +65,10 @@ loop_bodies	1	{line=6, first=21, past=78}
 loop_bodies	2	{line=17, first=101, past=122}
 loop_bodies	3	{line=24, first=137, past=143}
 loop_bodies	4	{line=29, first=176, past=212}
-sites	7
+sites	3
 sites	0	{index=70, kind=Grown("total")}
-sites	1	{index=80, kind=Called("log")}
-sites	2	{index=124, kind=Called("log")}
-sites	3	{index=152, kind=Called("log")}
-sites	4	{index=203, kind=Grown("count")}
-sites	5	{index=207, kind=Grown("count")}
-sites	6	{index=214, kind=Called("log")}
+sites	1	{index=203, kind=Grown("count")}
+sites	2	{index=207, kind=Grown("count")}
 cost_claims	0
 loop_claims	0
 sizes	0

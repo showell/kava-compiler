@@ -6,4 +6,4 @@ function g()          {
     return false;
   });
 }
-console.log(g());
+print_line(`${g()}`);

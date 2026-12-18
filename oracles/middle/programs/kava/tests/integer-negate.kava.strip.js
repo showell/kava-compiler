@@ -21,7 +21,7 @@ function neg32(x) {
   return -x;
 }
 function show(v) {
-  console.log(v);
+  console.log(`${v}`);
 }
 function shown(x) {
   show(-x);
@@ -40,16 +40,16 @@ function negatives(n) {
 const low = -5;
 const high = 7;
 const low32 = -2147483647;
-console.log(inc(-1), inc(1), inc(low), inc(high), inc32(-1), inc(-low));
-console.log(pair(-1, -2), pair(2, -3), pair(-4, 5), pair(- -3, -low));
-console.log(inc(-9007199254740990), neg(-9007199254740991), neg(9007199254740991));
-console.log(neg(0), neg32(0), neg(-7), neg32(low32), neg32(-2147483647));
+console.log(`${inc(-1)} ${inc(1)} ${inc(low)} ${inc(high)} ${inc32(-1)} ${inc(-low)}`);
+console.log(`${pair(-1, -2)} ${pair(2, -3)} ${pair(-4, 5)} ${pair(- -3, -low)}`);
+console.log(`${inc(-9007199254740990)} ${neg(-9007199254740991)} ${neg(9007199254740991)}`);
+console.log(`${neg(0)} ${neg32(0)} ${neg(-7)} ${neg32(low32)} ${neg32(-2147483647)}`);
 const z = neg(0);
 let w = 0;
 w = -w;
-console.log(z, w, inverse(0), inverse64(0), inverse(-2), inverse64(4));
+console.log(`${z} ${w} ${inverse(0)} ${inverse64(0)} ${inverse(-2)} ${inverse64(4)}`);
 shown(0);
 shown(-3);
 show(-0);
-console.log(negatives(0), negatives(1), negatives(1000));
-console.log(neg32(-2147483648));
+console.log(`${negatives(0)} ${negatives(1)} ${negatives(1000)}`);
+console.log(`${neg32(-2147483648)}`);

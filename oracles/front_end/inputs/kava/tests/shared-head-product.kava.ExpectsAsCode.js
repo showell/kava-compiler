@@ -20,4 +20,4 @@ function f(xs           , n     )      {
   }
   return count;
 }
-console.log(f([true, false, true, true, false, true, true, true, true, false, true, true, true], 2));
+print_line(`${f([true, false, true, true, false, true, true, true, true, false, true, true, true], 2)}`);

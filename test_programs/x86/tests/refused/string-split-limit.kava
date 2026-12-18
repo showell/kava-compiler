@@ -6,5 +6,5 @@
 function parts(s) {
   return s.split(",", 2);
 }
-console.log("before");
-console.log(parts("a,b,c"));
+print_line("before");
+print_line(`${parts("a,b,c")}`);

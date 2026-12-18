@@ -1,6 +1,6 @@
 // Slices beside a surrogate pair, and a for-of walking it by code point.
 const t: string = "a😀b";
-console.log(t.slice(0, 1), t.slice(1, 3), t.slice(3, 4), t.slice(1, t.length), t.slice(0, 4), t.slice(2, 2).length);
+print_line(`${t.slice(0, 1)} ${t.slice(1, 3)} ${t.slice(3, 4)} ${t.slice(1, t.length)} ${t.slice(0, 4)} ${t.slice(2, 2).length}`);
 let walked: string = "";
 for (const ch of t) walked = walked + "<" + ch + ">";
-console.log(walked);
+print_line(walked);

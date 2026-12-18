@@ -17,7 +17,7 @@ checked_edits	6	{start=307, end=307, text=" if (!($kava_is_i64(r))) $kava_fail(\
 checked_edits	7	{start=310, end=316, text="{ const result ="}
 checked_edits	8	{start=329, end=329, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (trap-shared-division-zero.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	18
+uses	16
 uses	0	{name="split", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=24, role=Bound, code=Ordinary}
@@ -30,12 +30,10 @@ uses	8	{name="a", index=31, line=6, column=18, role=Read, code=Ordinary}
 uses	9	{name="b", index=33, line=6, column=22, role=Read, code=Ordinary}
 uses	10	{name="q", index=36, line=7, column=10, role=Read, code=Ordinary}
 uses	11	{name="r", index=40, line=7, column=20, role=Read, code=Ordinary}
-uses	12	{name="console", index=43, line=10, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=45, line=10, column=9, role=Field, code=Ordinary}
-uses	14	{name="split", index=47, line=10, column=13, role=Read, code=Ordinary}
-uses	15	{name="console", index=56, line=11, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=58, line=11, column=9, role=Field, code=Ordinary}
-uses	17	{name="split", index=60, line=11, column=13, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=43, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="split", index=45, line=10, column=12, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=54, line=11, column=1, role=Read, code=Ordinary}
+uses	15	{name="split", index=56, line=11, column=12, role=Read, code=Ordinary}
 constants	2
 constants	0	15
 constants	1	27
@@ -45,9 +43,7 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=42}
 loop_bodies	0
-sites	2
-sites	0	{index=45, kind=Called("log")}
-sites	1	{index=58, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

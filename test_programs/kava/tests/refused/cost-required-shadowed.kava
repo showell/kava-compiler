@@ -16,4 +16,4 @@ function rows(k: i32, n: i32, m: i32): i32 requires 0 <= k && k <= n && 0 <= m c
 size rows(n) {
   return [n, n, n];
 }
-console.log(scan(3), rows(2, 4, 5));
+print_line(`${scan(3)} ${rows(2, 4, 5)}`);

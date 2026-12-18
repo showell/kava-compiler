@@ -17,7 +17,7 @@ checked_edits	6	{start=252, end=252, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	7	{start=265, end=270, text=""}
 checked_edits	8	{start=290, end=290, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (trap-append-long.kava, line 10)\");"}
 body_wraps	0
-uses	19
+uses	17
 uses	0	{name="grow", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="total", index=3, line=4, column=15, role=Bound, code=Ordinary}
 uses	2	{name="by", index=7, line=4, column=27, role=Bound, code=Ordinary}
@@ -27,16 +27,14 @@ uses	5	{name="sum", index=21, line=6, column=3, role=Updated, code=Ordinary}
 uses	6	{name="by", index=23, line=6, column=10, role=Read, code=Ordinary}
 uses	7	{name="sum", index=26, line=7, column=10, role=Read, code=Ordinary}
 uses	8	{name="top", index=30, line=10, column=7, role=Bound, code=Ordinary}
-uses	9	{name="console", index=36, line=11, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=38, line=11, column=9, role=Field, code=Ordinary}
-uses	11	{name="grow", index=40, line=11, column=13, role=Read, code=Ordinary}
-uses	12	{name="top", index=42, line=11, column=18, role=Read, code=Ordinary}
-uses	13	{name="grow", index=49, line=11, column=31, role=Read, code=Ordinary}
-uses	14	{name="top", index=52, line=11, column=37, role=Read, code=Ordinary}
-uses	15	{name="console", index=58, line=12, column=1, role=Read, code=Ordinary}
-uses	16	{name="log", index=60, line=12, column=9, role=Field, code=Ordinary}
-uses	17	{name="grow", index=62, line=12, column=13, role=Read, code=Ordinary}
-uses	18	{name="top", index=64, line=12, column=18, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=36, line=11, column=1, role=Read, code=Ordinary}
+uses	10	{name="grow", index=39, line=11, column=15, role=Read, code=Ordinary}
+uses	11	{name="top", index=41, line=11, column=20, role=Read, code=Ordinary}
+uses	12	{name="grow", index=48, line=11, column=35, role=Read, code=Ordinary}
+uses	13	{name="top", index=51, line=11, column=41, role=Read, code=Ordinary}
+uses	14	{name="print_line", index=58, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="grow", index=61, line=12, column=15, role=Read, code=Ordinary}
+uses	16	{name="top", index=63, line=12, column=20, role=Read, code=Ordinary}
 constants	1
 constants	0	30
 ghost_names	0
@@ -45,10 +43,8 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=28}
 loop_bodies	0
-sites	3
+sites	1
 sites	0	{index=21, kind=Grown("sum")}
-sites	1	{index=38, kind=Called("log")}
-sites	2	{index=60, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

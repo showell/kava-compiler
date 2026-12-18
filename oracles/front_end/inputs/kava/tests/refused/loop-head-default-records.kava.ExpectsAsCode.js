@@ -6,4 +6,4 @@ function firsts(grid                )      {
   for (const [r = { a: 0 }] of grid) t += r.a;
   return t;
 }
-console.log(firsts([[{ a: 1 }]]));
+print_line(`${firsts([[{ a: 1 }]])}`);

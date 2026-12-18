@@ -5,8 +5,8 @@ function kept(x: i64): i64 {
 }
 const under: i64 = kept(94906265);
 const over: i64 = kept(94906267);
-console.log(under * under);
+print_line(`${under * under}`);
 let product: i64 = kept(1);
 product *= over;
 product *= over;
-console.log(product);
+print_line(`${product}`);

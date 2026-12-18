@@ -16,8 +16,8 @@ function k1(s: string, n: i32, f: number, b: boolean): i64 {
   return c + s.indexOf("l");
 }
 function main(): void {
-  console.log(k1("hello", 5, 16, true), k1("world", 2, 9, false));
+  print_line(`${k1("hello", 5, 16, true)} ${k1("world", 2, 9, false)}`);
   const t: string = "xyz";
-  console.log(k1(t, 1, 4, true), k1("hello", 5, 16, true));
+  print_line(`${k1(t, 1, 4, true)} ${k1("hello", 5, 16, true)}`);
 }
 main();

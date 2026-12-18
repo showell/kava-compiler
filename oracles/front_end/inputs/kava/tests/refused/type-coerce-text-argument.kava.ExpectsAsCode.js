@@ -2,4 +2,4 @@
 function f(xs          )          {
   return "abc".includes(xs);
 }
-console.log(f([1]));
+print_line(`${f([1])}`);

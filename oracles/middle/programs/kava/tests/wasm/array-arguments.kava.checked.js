@@ -28,7 +28,7 @@ function main() {
   console.log($kava_edge_sum(sum)(places), $kava_edge_has(has)(places, 64) ? "has 64" : "no 64", $kava_edge_has(has)(places, 65) ? "has 65" : "no 65");
   const made = $kava_edge_filled(filled)([], 10); if (!((Array.isArray(made) && made.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type made: number[] failed (array-arguments.kava, line 29)");
   console.log(made.length, $kava_edge_sum(sum)(made), $kava_edge_sum(sum)($kava_edge_filled(filled)(made, 3)));
-  console.log($kava_edge_scale(scale)(places, 0.5), $kava_item(places, (0), "`[]`", "array-arguments.kava, line 31, column 41"), $kava_item(places, (5), "`[]`", "array-arguments.kava, line 31, column 52"));
+  console.log($kava_edge_scale(scale)(places, 0.5), $kava_item(places, (0), "`[]`", "array-arguments.kava, line 31, column 45"), $kava_item(places, (5), "`[]`", "array-arguments.kava, line 31, column 58"));
   if ($kava_edge_has(has)(made, 9)) console.log("found 9");
 }
 main();

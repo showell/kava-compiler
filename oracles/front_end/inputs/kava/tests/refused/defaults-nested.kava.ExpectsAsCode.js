@@ -3,4 +3,4 @@ function g() {
   return 1;
 }
 const [[a = g()] = []] = [];
-console.log(a);
+print_line(`${a}`);

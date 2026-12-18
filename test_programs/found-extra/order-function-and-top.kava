@@ -7,4 +7,4 @@ function inner() {
   return s;
 }
 top = top + inner();
-console.log(top);
+print_line(top);

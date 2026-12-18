@@ -7,4 +7,4 @@ function u() {
   a[2] = 1;
   return f(...a);
 }
-console.log(u());
+print_line(`${u()}`);

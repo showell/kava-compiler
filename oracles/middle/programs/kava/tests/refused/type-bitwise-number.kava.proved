@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	13	type: `a | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`
+refused	typing	3	15	type: `a | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`

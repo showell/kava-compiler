@@ -17,9 +17,9 @@ function main() {
     half = pair(half, 0.25);
   }
   const all = [count, text.length, half * 4, pair(3, 3), pair("x", "y")];
-  console.log(all);
-  console.log(all.length, count + 1, text.slice(0, 5), half > 1, half < 100);
-  console.log(pair(count, half * 4), pair(text.length, 1), pair("z", count));
+  print_line(`${all}`);
+  print_line(`${all.length} ${count + 1} ${text.slice(0, 5)} ${half > 1} ${half < 100}`);
+  print_line(`${pair(count, half * 4)} ${pair(text.length, 1)} ${pair("z", count)}`);
 }
 
 main();

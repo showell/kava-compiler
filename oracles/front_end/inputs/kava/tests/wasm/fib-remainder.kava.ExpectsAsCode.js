@@ -10,7 +10,7 @@ function fib_remainder(n     , m        )         {
   }
   return a;
 }
-console.log(fib_remainder(0, 1000));
-console.log(fib_remainder(10, 1000));
-console.log(fib_remainder(1000, 1000000007));
-console.log(fib_remainder(100000, 4503599627370495));
+print_line(`${fib_remainder(0, 1000)}`);
+print_line(`${fib_remainder(10, 1000)}`);
+print_line(`${fib_remainder(1000, 1000000007)}`);
+print_line(`${fib_remainder(100000, 4503599627370495)}`);

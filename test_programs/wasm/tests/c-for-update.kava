@@ -16,6 +16,6 @@ function main(): void {
     last = r.name + pad.length;
     r.name = r.name.slice(0, 2);
   }
-  console.log(last, r.name);
+  print_line(`${last} ${r.name}`);
 }
 main();

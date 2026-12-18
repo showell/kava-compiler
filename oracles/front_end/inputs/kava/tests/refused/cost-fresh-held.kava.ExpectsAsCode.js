@@ -15,4 +15,4 @@ function f(xs       )                                {
            
                                                   
  
-console.log(f([1, 2, 3]));
+print_line(`${f([1, 2, 3])}`);

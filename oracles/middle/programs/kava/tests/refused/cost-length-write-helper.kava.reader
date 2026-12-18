@@ -31,7 +31,7 @@ checked_edits	14	{start=418, end=424, text="{ const result ="}
 checked_edits	15	{start=427, end=427, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-length-write-helper.kava, line 3)\"); return result; }"}
 checked_edits	16	{start=431, end=440, text="function $kava_size_main"}
 body_wraps	0
-uses	34
+uses	33
 uses	0	{name="setlen", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=2, column=17, role=Bound, code=Ordinary}
 uses	2	{name="k", index=11, line=2, column=37, role=Bound, code=Ordinary}
@@ -63,9 +63,8 @@ uses	27	{name="_", index=117, line=11, column=38, role=Bound, code=Ordinary}
 uses	28	{name="i", index=119, line=11, column=41, role=Bound, code=Ordinary}
 uses	29	{name="i", index=122, line=11, column=47, role=Read, code=Ordinary}
 uses	30	{name="n", index=125, line=11, column=51, role=Read, code=Ordinary}
-uses	31	{name="console", index=135, line=13, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=137, line=13, column=9, role=Field, code=Ordinary}
-uses	33	{name="main", index=139, line=13, column=13, role=Read, code=Ordinary}
+uses	31	{name="print_line", index=135, line=13, column=1, role=Read, code=Ordinary}
+uses	32	{name="main", index=138, line=13, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -78,9 +77,8 @@ bodies	2	{first=122, past=123}
 bodies	3	{first=104, past=134}
 loop_bodies	1
 loop_bodies	0	{line=6, first=91, past=94}
-sites	2
+sites	1
 sites	0	{index=108, kind=Called("from")}
-sites	1	{index=137, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=51, line=3, column=60}, body=Framed({open=332, close=428}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=3, index=31}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=3, index=37}, {name=Named("rs"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=3, index=41}], result_said=true, bound_to=""}
 loop_claims	0

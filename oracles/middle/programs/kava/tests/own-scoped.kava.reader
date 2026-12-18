@@ -9,7 +9,7 @@ checked_edits	0	{start=295, end=299, text=""}
 checked_edits	1	{start=427, end=431, text=""}
 checked_edits	2	{start=466, end=475, text="((v) => (edges = $kava_poison(\"kava: edges is spent: it was handed over (own-scoped.kava, line 16)\"), v))($kava_live(edges))"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="count", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="list", index=4, line=5, column=20, role=Bound, code=Ordinary}
 uses	2	{name="list", index=8, line=6, column=10, role=Read, code=Ordinary}
@@ -22,10 +22,9 @@ uses	8	{name="handed", index=36, line=14, column=10, role=Bound, code=Ordinary}
 uses	9	{name="edges", index=42, line=15, column=11, role=Bound, code=Ordinary}
 uses	10	{name="count", index=51, line=16, column=10, role=Read, code=Ordinary}
 uses	11	{name="edges", index=54, line=16, column=20, role=Handed, code=Ordinary}
-uses	12	{name="console", index=58, line=19, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=60, line=19, column=9, role=Field, code=Ordinary}
-uses	14	{name="sorted", index=62, line=19, column=13, role=Read, code=Ordinary}
-uses	15	{name="handed", index=66, line=19, column=23, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=58, line=19, column=1, role=Read, code=Ordinary}
+uses	13	{name="sorted", index=61, line=19, column=15, role=Read, code=Ordinary}
+uses	14	{name="handed", index=65, line=19, column=27, role=Read, code=Ordinary}
 constants	1
 constants	0	19
 ghost_names	0
@@ -36,8 +35,7 @@ bodies	0	{first=7, past=12}
 bodies	1	{first=18, past=34}
 bodies	2	{first=40, past=57}
 loop_bodies	0
-sites	1
-sites	0	{index=60, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

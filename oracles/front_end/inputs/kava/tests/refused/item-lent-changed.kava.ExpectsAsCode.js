@@ -7,4 +7,4 @@ function f(     rows) {
 }
 
     const table = [[1]];
-console.log(f(     table));
+print_line(`${f(     table)}`);

@@ -7,31 +7,31 @@
 function doubled(...xs) {
   return xs[0] * 2 + (xs.length);
 }
-console.log(doubled(3), doubled(3, 4, 5));
+console.log(`${doubled(3)} ${doubled(3, 4, 5)}`);
 
 function counted(...xs) {
   return (xs.length);
 }
-console.log(counted(), counted(7));
+console.log(`${counted()} ${counted(7)}`);
 
 function after(n, ...xs) {
   return n + (xs.length);
 }
-console.log(after(2), after(2, 3, 4));
+console.log(`${after(2)} ${after(2, 3, 4)}`);
 
 function total(...xs) {
   let s = 0;
   for (const x of xs) s += x;
   return s;
 }
-console.log(total(1, 2, 3), total(), total(9007199254740991, -9007199254740991));
+console.log(`${total(1, 2, 3)} ${total()} ${total(9007199254740991, -9007199254740991)}`);
 
 function sum(...xs) {
   let s = 0;
   for (const x of xs) s += x;
   return s;
 }
-console.log(sum(1.5, 2), sum());
+console.log(`${sum(1.5, 2)} ${sum()}`);
 
 class A {
   f(...xs) {
@@ -46,9 +46,12 @@ class B extends A {
 function k(a) {
   return a.f(3, 4);
 }
-console.log(k(new A()), k(new B()));
+console.log(`${k(new A())} ${k(new B())}`);
 
 function untyped() {
   return doubled(5, 6);
 }
-console.log(untyped());
+print_untyped(untyped());
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

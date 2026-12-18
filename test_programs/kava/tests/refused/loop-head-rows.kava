@@ -4,4 +4,4 @@
 // two ways, benchmark_kava_programs/city.kava). The near miss is loop-head-array.kava.
 const seen: Map<string, string> = new Map();
 for (const [from, to] of [["a", "b"], ["b", "a"]]) seen.set(from, to);
-console.log(seen.size);
+print_line(`${seen.size}`);

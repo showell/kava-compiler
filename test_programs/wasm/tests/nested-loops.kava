@@ -11,7 +11,7 @@ outer: for (let i = 0; i < 10; i++) {
     total += i * j;
   }
 }
-console.log(total);
+print_line(`${total}`);
 let k = 0;
 let steps = 0;
 while (k < 100) {
@@ -19,16 +19,16 @@ while (k < 100) {
   steps++;
   if (steps > 50) break;
 }
-console.log(k, steps);
+print_line(`${k} ${steps}`);
 let d = 10;
 do {
   d -= 3;
 } while (d > 0);
-console.log(d);
+print_line(`${d}`);
 let count = 0;
 for (let i = 0; i < 20; i++) {
   if (i % 2 === 0 || i % 5 === 0) continue;
   if (i > 3 && i < 9) count += 10;
   count += 1;
 }
-console.log(count);
+print_line(`${count}`);

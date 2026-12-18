@@ -6,33 +6,31 @@ checked_edits	2
 checked_edits	0	{start=172, end=179, text=""}
 checked_edits	1	{start=189, end=189, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (arity-reduce-one.kava, line 2)\");"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=13, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=15, line=3, column=9, role=Field, code=Ordinary}
-uses	3	{name="xs", index=17, line=3, column=13, role=Read, code=Ordinary}
-uses	4	{name="reduce", index=19, line=3, column=16, role=Field, code=Ordinary}
-uses	5	{name="a", index=22, line=3, column=24, role=Bound, code=Ordinary}
-uses	6	{name="b", index=24, line=3, column=27, role=Bound, code=Ordinary}
-uses	7	{name="a", index=27, line=3, column=33, role=Read, code=Ordinary}
-uses	8	{name="b", index=29, line=3, column=37, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=13, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="xs", index=16, line=3, column=15, role=Read, code=Ordinary}
+uses	3	{name="reduce", index=18, line=3, column=18, role=Field, code=Ordinary}
+uses	4	{name="a", index=21, line=3, column=26, role=Bound, code=Ordinary}
+uses	5	{name="b", index=23, line=3, column=29, role=Bound, code=Ordinary}
+uses	6	{name="a", index=26, line=3, column=35, role=Read, code=Ordinary}
+uses	7	{name="b", index=28, line=3, column=39, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	1
-bodies	0	{first=27, past=30}
+bodies	0	{first=26, past=29}
 loop_bodies	0
-sites	2
-sites	0	{index=15, kind=Called("log")}
-sites	1	{index=19, kind=Called("reduce")}
+sites	1
+sites	0	{index=18, kind=Called("reduce")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
-bodies_typed	0	{first=27, past=30, typed=false}
+bodies_typed	0	{first=26, past=29, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

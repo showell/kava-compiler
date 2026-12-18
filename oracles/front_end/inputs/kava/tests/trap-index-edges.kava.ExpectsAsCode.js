@@ -22,6 +22,6 @@ function upto(cells           , n     )      {
   }
   return count;
 }
-console.log(edges([true, false, false], 3));
-console.log(upto([true, true, false], 2));
-console.log(upto([true, true, false], 3));
+print_line(`${edges([true, false, false], 3)}`);
+print_line(`${upto([true, true, false], 2)}`);
+print_line(`${upto([true, true, false], 3)}`);

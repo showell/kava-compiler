@@ -3,4 +3,4 @@
 const i: i32 = 3;
 let n: number = i;
 function f(x: number): number { return x * 2; }
-console.log(n, f(i));
+print_line(`${n} ${f(i)}`);

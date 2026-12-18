@@ -2,4 +2,4 @@
 function half(n     )      {
   return n / 2;
 }
-console.log(half(7));
+print_line(`${half(7)}`);

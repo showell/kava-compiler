@@ -1,4 +1,4 @@
 // From the W4b review: a comparison, a case or a sum between kinds kava
 // accepts (Node_kinds.compared, the one home), held to node.
 const s: string = "1";
-switch (s) { case 1: console.log("bad"); break; default: console.log("str vs num lit"); }
+switch (s) { case 1: print_line("bad"); break; default: print_line("str vs num lit"); }

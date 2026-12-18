@@ -1,7 +1,7 @@
 // A take in an arrow function's body, of a Map the closure captures.
 const m = new Map([[0, [1]], [1, [2]]]);
 const pop = (k) => m[$kava_take()](k);
-console.log(pop(0).length);
+console.log(`${pop(0).length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

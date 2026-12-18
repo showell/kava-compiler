@@ -4,4 +4,4 @@
 const rs: { a: i64 }[] = [{ a: 1 }];
 const n: i64 = rs.length;
 const qs = n > 0 ? rs : [5];
-console.log(qs.length);
+print_line(`${qs.length}`);

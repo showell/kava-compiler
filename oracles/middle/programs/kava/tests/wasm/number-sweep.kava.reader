@@ -24,7 +24,7 @@ checked_edits	11	{start=964, end=964, text=" if (!($kava_is_i64(steps))) $kava_f
 checked_edits	12	{start=1120, end=1128, text=""}
 checked_edits	13	{start=1155, end=1155, text=" if (!(typeof sign === \"number\")) $kava_fail(\"kava: type sign: number failed (number-sweep.kava, line 31)\");"}
 body_wraps	0
-uses	46
+uses	45
 uses	0	{name="m", index=1, line=12, column=7, role=Bound, code=Ordinary}
 uses	1	{name="seed", index=8, line=13, column=5, role=Bound, code=Ordinary}
 uses	2	{name="count", index=15, line=14, column=5, role=Bound, code=Ordinary}
@@ -63,14 +63,13 @@ uses	34	{name="seed", index=142, line=31, column=24, role=Read, code=Ordinary}
 uses	35	{name="seed", index=153, line=32, column=3, role=Assigned, code=Ordinary}
 uses	36	{name="seed", index=156, line=32, column=11, role=Read, code=Ordinary}
 uses	37	{name="m", index=161, line=32, column=27, role=Read, code=Ordinary}
-uses	38	{name="console", index=163, line=33, column=3, role=Read, code=Ordinary}
-uses	39	{name="log", index=165, line=33, column=11, role=Field, code=Ordinary}
-uses	40	{name="sign", index=167, line=33, column=15, role=Read, code=Ordinary}
-uses	41	{name="x", index=169, line=33, column=22, role=Read, code=Ordinary}
-uses	42	{name="x", index=171, line=33, column=25, role=Read, code=Ordinary}
-uses	43	{name="toNumber", index=175, line=33, column=36, role=Read, code=Ordinary}
-uses	44	{name="seed", index=177, line=33, column=45, role=Read, code=Ordinary}
-uses	45	{name="count", index=183, line=34, column=3, role=Updated, code=Ordinary}
+uses	38	{name="print_line", index=163, line=33, column=3, role=Read, code=Ordinary}
+uses	39	{name="sign", index=166, line=33, column=17, role=Read, code=Ordinary}
+uses	40	{name="x", index=168, line=33, column=24, role=Read, code=Ordinary}
+uses	41	{name="x", index=170, line=33, column=29, role=Read, code=Ordinary}
+uses	42	{name="toNumber", index=174, line=33, column=40, role=Read, code=Ordinary}
+uses	43	{name="seed", index=176, line=33, column=49, role=Read, code=Ordinary}
+uses	44	{name="count", index=183, line=34, column=3, role=Updated, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	39
@@ -86,9 +85,8 @@ loop_bodies	3
 loop_bodies	0	{line=22, first=99, past=110}
 loop_bodies	1	{line=26, first=116, past=127}
 loop_bodies	2	{line=15, first=27, past=188}
-sites	2
-sites	0	{index=165, kind=Called("log")}
-sites	1	{index=183, kind=Grown("count")}
+sites	1
+sites	0	{index=183, kind=Grown("count")}
 cost_claims	0
 loop_claims	0
 sizes	0

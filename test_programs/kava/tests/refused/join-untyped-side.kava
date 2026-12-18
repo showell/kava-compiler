@@ -6,5 +6,5 @@ const xs: boolean[] = [true, false];
 const ys = xs || [];
 ys[0] = 0;
 for (const c of xs) {
-  if (c) console.log("yes"); else console.log("no");
+  if (c) print_line("yes"); else print_line("no");
 }

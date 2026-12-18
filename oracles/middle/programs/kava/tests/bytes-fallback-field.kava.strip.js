@@ -11,6 +11,6 @@ function main() {
   const o = { f: grown(5) };
   o.f.push(false);
   o.f[0] = false;
-  console.log(o.f.length, o.f[0], o.f[3], o.f.join(""), o);
+  console.log(`${o.f.length} ${o.f[0]} ${o.f[3]} ${o.f.join("")} ${o.f.join(",")}`);
 }
 main();

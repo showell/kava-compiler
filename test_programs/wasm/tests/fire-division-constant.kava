@@ -10,6 +10,6 @@ function main(): void {
     s = s + divTrunc(n, 9);
     for (const d of ds) s = s + divTrunc(n, d);
   }
-  console.log(s);
+  print_line(`${s}`);
 }
 main();

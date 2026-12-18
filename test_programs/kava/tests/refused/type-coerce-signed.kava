@@ -3,4 +3,4 @@ function f(s: string): i64 {
   const z = +s;
   return 1;
 }
-console.log(f("1"));
+print_line(`${f("1")}`);

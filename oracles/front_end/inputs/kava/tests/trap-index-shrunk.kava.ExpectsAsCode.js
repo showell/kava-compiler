@@ -8,5 +8,5 @@ function shrink(cells           , n     )      {
   }
   return count;
 }
-console.log(shrink([true, true, true, true], 2));
-console.log(shrink([true, true, true, true], 3));
+print_line(`${shrink([true, true, true, true], 2)}`);
+print_line(`${shrink([true, true, true, true], 3)}`);

@@ -39,4 +39,4 @@ function low_bytes(ds) {
   return total;
 }
 
-console.log(gap(3, 7), first_clipped([-5, 2]), first_clipped([9]), steps(), low_bytes([256 + 7, -1]));
+console.log(`${gap(3, 7)} ${first_clipped([-5, 2])} ${first_clipped([9])} ${steps()} ${low_bytes([256 + 7, -1])}`);

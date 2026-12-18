@@ -12,7 +12,7 @@ checked_edits	3	{start=250, end=250, text=" if (!(typeof a === \"number\")) $kav
 checked_edits	4	{start=260, end=268, text=""}
 checked_edits	5	{start=279, end=279, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (pattern-item-read.kava, line 6)\");"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="rows", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="item", index=33, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="rows", index=35, line=4, column=20, role=Read, code=Ordinary}
@@ -20,10 +20,9 @@ uses	3	{name="a", index=39, line=5, column=9, role=Bound, code=Ordinary}
 uses	4	{name="item", index=43, line=5, column=21, role=Read, code=Ordinary}
 uses	5	{name="b", index=49, line=6, column=9, role=Bound, code=Ordinary}
 uses	6	{name="item", index=53, line=6, column=21, role=Read, code=Ordinary}
-uses	7	{name="console", index=58, line=7, column=3, role=Read, code=Ordinary}
-uses	8	{name="log", index=60, line=7, column=11, role=Field, code=Ordinary}
-uses	9	{name="a", index=62, line=7, column=15, role=Read, code=Ordinary}
-uses	10	{name="b", index=64, line=7, column=18, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=58, line=7, column=3, role=Read, code=Ordinary}
+uses	8	{name="a", index=61, line=7, column=17, role=Read, code=Ordinary}
+uses	9	{name="b", index=63, line=7, column=22, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	33
@@ -36,8 +35,7 @@ loops	0	{first=30, past=68}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=4, first=37, past=68}
-sites	1
-sites	0	{index=60, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

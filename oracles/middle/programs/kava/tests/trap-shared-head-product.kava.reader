@@ -31,7 +31,7 @@ checked_edits	15	{start=599, end=610, text=""}
 checked_edits	16	{start=616, end=616, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (trap-shared-head-product.kava, line 23)\");"}
 checked_edits	17	{start=627, end=632, text=""}
 body_wraps	0
-uses	36
+uses	35
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=4, column=27, role=Bound, code=Ordinary}
@@ -64,10 +64,9 @@ uses	28	{name="i", index=137, line=24, column=22, role=Read, code=Ordinary}
 uses	29	{name="i", index=141, line=24, column=32, role=Updated, code=Ordinary}
 uses	30	{name="cells", index=144, line=24, column=37, role=Read, code=Ordinary}
 uses	31	{name="push", index=146, line=24, column=43, role=Field, code=Ordinary}
-uses	32	{name="console", index=151, line=25, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=153, line=25, column=9, role=Field, code=Ordinary}
-uses	34	{name="f", index=155, line=25, column=13, role=Read, code=Ordinary}
-uses	35	{name="cells", index=157, line=25, column=15, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=151, line=25, column=1, role=Read, code=Ordinary}
+uses	33	{name="f", index=154, line=25, column=15, role=Read, code=Ordinary}
+uses	34	{name="cells", index=156, line=25, column=17, role=Read, code=Ordinary}
 constants	2
 constants	0	33
 constants	1	119
@@ -83,11 +82,10 @@ loop_bodies	3
 loop_bodies	0	{line=11, first=65, past=87}
 loop_bodies	1	{line=10, first=58, past=114}
 loop_bodies	2	{line=24, first=144, past=151}
-sites	4
+sites	3
 sites	0	{index=79, kind=GrownBy("count")}
 sites	1	{index=101, kind=GrownBy("count")}
 sites	2	{index=146, kind=Called("push")}
-sites	3	{index=153, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

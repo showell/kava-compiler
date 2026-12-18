@@ -21,16 +21,16 @@ function sum(st: Stack): i32 {
 function main() {
   const c: Counter = { count: 0 };
   const same: Counter = bump(bump(c));
-  console.log(c.count, same === c ? "same" : "not", same !== c ? "not" : "same");
+  print_line(`${c.count} ${same === c ? "same" : "not"} ${same !== c ? "not" : "same"}`);
   const p: Made = made(2, 3);
   const q: Made = made(2, 3);
-  console.log(p === q ? "same" : "not", p === p ? "same" : "not", p.inner.sum, q.x);
+  print_line(`${p === q ? "same" : "not"} ${p === p ? "same" : "not"} ${p.inner.sum} ${q.x}`);
   const st: Stack = { items: [1, 2, 3], inner: p.inner };
-  console.log(sum(st));
+  print_line(`${sum(st)}`);
   p.inner.sum = 100;
-  console.log(sum(st), st.inner === p.inner ? "shared" : "apart");
+  print_line(`${sum(st)} ${st.inner === p.inner ? "shared" : "apart"}`);
   const wide: Wide = { k0: 0, k1: 1, k2: 2, k3: 3, k4: 4, k5: 5, k6: 6, k7: 7, k8: 8, k9: 9, k10: 10, k11: 11, k12: 12, k13: 13, k14: 14, k15: 15, k16: 16, k17: 17, last: "end" };
   wide.k16 = wide.k16 * 2;
-  console.log(wide.k0, wide.k3, wide.k4, wide.k8, wide.k15, wide.k16, wide.k17, wide.last);
+  print_line(`${wide.k0} ${wide.k3} ${wide.k4} ${wide.k8} ${wide.k15} ${wide.k16} ${wide.k17} ${wide.last}`);
 }
 main();

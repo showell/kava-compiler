@@ -5,8 +5,8 @@ function kept(x) {
 }
 const bottom = kept(-9007199254740991); if (!($kava_is_i64(bottom))) $kava_fail("kava: type bottom: i64 failed (trap-integer-difference.kava, line 6)");
 const one = kept(1); if (!($kava_is_i64(one))) $kava_fail("kava: type one: i64 failed (trap-integer-difference.kava, line 7)");
-console.log($kava_i64(bottom - kept(0), "`-`", "trap-integer-difference.kava, line 8, column 20"));
-console.log($kava_i64(bottom - one, "`-`", "trap-integer-difference.kava, line 9, column 20"));
+console.log($kava_i64(bottom - kept(0), "`-`", "trap-integer-difference.kava, line 8, column 22"));
+console.log($kava_i64(bottom - one, "`-`", "trap-integer-difference.kava, line 9, column 22"));
 function $kava_fail(message) {
   throw new Error(message);
 }

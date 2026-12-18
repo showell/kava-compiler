@@ -3,7 +3,7 @@ file	"argv-constants-call.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="first", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="Number", index=6, line=7, column=10, role=Read, code=Ordinary}
 uses	2	{name="process", index=8, line=7, column=17, role=Read, code=Ordinary}
@@ -15,11 +15,10 @@ uses	7	{name="plusBase", index=32, line=11, column=10, role=Bound, code=Ordinary
 uses	8	{name="x", index=34, line=11, column=19, role=Bound, code=Ordinary}
 uses	9	{name="x", index=38, line=12, column=10, role=Read, code=Ordinary}
 uses	10	{name="BASE", index=40, line=12, column=14, role=Read, code=Ordinary}
-uses	11	{name="console", index=43, line=14, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=45, line=14, column=9, role=Field, code=Ordinary}
-uses	13	{name="rounds", index=47, line=14, column=13, role=Read, code=Ordinary}
-uses	14	{name="plusBase", index=49, line=14, column=21, role=Read, code=Ordinary}
-uses	15	{name="rounds", index=51, line=14, column=30, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=43, line=14, column=1, role=Read, code=Ordinary}
+uses	12	{name="rounds", index=46, line=14, column=15, role=Read, code=Ordinary}
+uses	13	{name="plusBase", index=48, line=14, column=25, role=Read, code=Ordinary}
+uses	14	{name="rounds", index=50, line=14, column=34, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	27
@@ -30,8 +29,7 @@ bodies	2
 bodies	0	{first=5, past=18}
 bodies	1	{first=37, past=42}
 loop_bodies	0
-sites	1
-sites	0	{index=45, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

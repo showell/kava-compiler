@@ -4,5 +4,5 @@
 let n = 9007199254740989;
 for (let i = 0; i < 4; i++) {
   n++;
-  console.log(n);
+  console.log(`${n}`);
 }

@@ -3,7 +3,7 @@ file	"object-scalar.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	54
+uses	53
 uses	0	{name="area", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="h", index=5, line=6, column=18, role=Bound, code=Ordinary}
@@ -54,10 +54,9 @@ uses	46	{name="total", index=164, line=26, column=3, role=Assigned, code=Ordinar
 uses	47	{name="total", index=166, line=26, column=11, role=Read, code=Ordinary}
 uses	48	{name="area", index=168, line=26, column=19, role=Read, code=Ordinary}
 uses	49	{name="i", index=170, line=26, column=24, role=Read, code=Ordinary}
-uses	50	{name="console", index=176, line=28, column=1, role=Read, code=Ordinary}
-uses	51	{name="log", index=178, line=28, column=9, role=Field, code=Ordinary}
-uses	52	{name="total", index=180, line=28, column=13, role=Read, code=Ordinary}
-uses	53	{name="names", index=182, line=28, column=20, role=Read, code=Ordinary}
+uses	50	{name="print_line", index=176, line=28, column=1, role=Read, code=Ordinary}
+uses	51	{name="total", index=179, line=28, column=15, role=Read, code=Ordinary}
+uses	52	{name="names", index=181, line=28, column=24, role=Read, code=Ordinary}
 constants	3
 constants	0	9
 constants	1	77
@@ -71,12 +70,11 @@ bodies	0	{first=8, past=30}
 bodies	1	{first=39, past=50}
 loop_bodies	1
 loop_bodies	0	{line=17, first=75, past=176}
-sites	5
+sites	4
 sites	0	{index=130, kind=GrownBy("total")}
 sites	1	{index=141, kind=GrownBy("total")}
 sites	2	{index=156, kind=GrownBy("names")}
 sites	3	{index=166, kind=GrownBy("total")}
-sites	4	{index=178, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

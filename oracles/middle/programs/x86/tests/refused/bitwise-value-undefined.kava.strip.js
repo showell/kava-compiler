@@ -4,5 +4,5 @@
 // numbers before it are made 32-bit integers in line.
 const items = [1.5, -7, 4294967297, undefined];
 for (let i = 0; i < items.length; i++) {
-  console.log(~items[i], items[i] << 2);
+  console.log(`${~items[i]} ${items[i] << 2}`);
 }

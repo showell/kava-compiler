@@ -28,26 +28,27 @@ a	13	2	Decimal
 a	9	at	5	7
 n	1	statements	Expression
 n	14	1	Call
-n	15	1	Member
-n	16	1	Name
-a	17	1	console
-a	17	2	Global	0
-a	17	3	6	1
-a	16	2	log
-a	16	3	6	8
+n	15	1	Name
+a	16	1	print_line
+a	16	2	Global	19
+a	16	3	6	1
 n	15	2	Single
-n	18	1	Binary
+n	17	1	Template
+a	18	1	
+a	18	1	
+n	18	2	Binary
 a	19	1	Less
 n	19	2	Name
 a	20	1	a
 a	20	2	Local	0	0
-a	20	3	6	13
+a	20	3	6	15
 n	19	3	Name
 a	21	1	b
 a	21	2	Local	0	1
-a	21	3	6	17
-a	19	4	6	15
-a	15	3	6	12
+a	21	3	6	19
+a	19	4	6	17
+a	18	3	6	13
+a	15	3	6	11
 n	1	scoping	Scoped
 a	22	1	a
 a	22	1	b

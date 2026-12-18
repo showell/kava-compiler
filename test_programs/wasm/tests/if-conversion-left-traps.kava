@@ -5,6 +5,6 @@ const xs: i64[] = [1, 2];
 const t: boolean = true;
 let i: i64 = 0;
 while (i < 3) {
-  console.log(xs[i] > 1 && t);
+  print_line(`${xs[i] > 1 && t}`);
   i = i + 1;
 }

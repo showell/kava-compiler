@@ -41,4 +41,4 @@ function chain_K(xs       )                             {
  
 
 //@ end
-console.log(chain_N([1, 5, 9]));
+print_line(`${chain_N([1, 5, 9])}`);

@@ -3,4 +3,4 @@
 function g(...xs: i32): i32 {
   return xs;
 }
-console.log(g(3));
+print_line(`${g(3)}`);

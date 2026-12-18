@@ -9,14 +9,14 @@ function grade(n: i64): i64 {
 }
 function note(n: i64): void {
   if (n < 0) return;
-  console.log(n);
+  print_line(`${n}`);
 }
 function main(): void {
   const a: i64 = -5;
   const b: i64 = 0;
   const c: i64 = 7;
   const d: i64 = 12;
-  console.log(grade(a), grade(b), grade(c), grade(d));
+  print_line(`${grade(a)} ${grade(b)} ${grade(c)} ${grade(d)}`);
   note(a);
   note(c);
 }

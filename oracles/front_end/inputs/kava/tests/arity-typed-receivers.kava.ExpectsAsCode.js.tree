@@ -15,61 +15,55 @@ a	7	2	Integer
 a	3	at	4	7
 n	1	statements	Expression
 n	8	1	Call
-n	9	1	Member
-n	10	1	Name
-a	11	1	console
-a	11	2	Global	0
-a	11	3	5	1
-a	10	2	log
-a	10	3	5	8
+n	9	1	Name
+a	10	1	print_line
+a	10	2	Global	19
+a	10	3	5	1
 n	9	2	Single
-n	12	1	Call
-n	13	1	Member
-n	14	1	Name
-a	15	1	n
-a	15	2	Local	0	0
-a	15	3	5	13
-a	14	2	toString
-a	14	3	5	14
-n	13	2	Single
-n	16	1	Number
-a	17	1	4030000000000000
-a	17	2	Integer
-a	13	3	5	23
-a	9	3	5	12
+n	11	1	Call
+n	12	1	Member
+n	13	1	Name
+a	14	1	n
+a	14	2	Local	0	0
+a	14	3	5	12
+a	13	2	toString
+a	13	3	5	13
+n	12	2	Single
+n	15	1	Number
+a	16	1	4030000000000000
+a	16	2	Integer
+a	12	3	5	22
+a	9	3	5	11
 n	1	statements	Declare
-a	18	1	Const
-n	18	2	Declarator
-n	19	pattern	Leaf
-n	20	1	ToName
-a	21	1	s
-a	21	2	Local	0	1
-a	21	3	6	7
-n	19	init	Initialized
-n	22	1	Text
-a	23	1	ab
-a	19	at	6	7
+a	17	1	Const
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	s
+a	20	2	Local	0	1
+a	20	3	6	7
+n	18	init	Initialized
+n	21	1	Text
+a	22	1	ab
+a	18	at	6	7
 n	1	statements	Expression
-n	24	1	Call
-n	25	1	Member
-n	26	1	Name
-a	27	1	console
-a	27	2	Global	0
-a	27	3	7	1
-a	26	2	log
-a	26	3	7	8
-n	25	2	Single
-n	28	1	Call
-n	29	1	Member
-n	30	1	Name
-a	31	1	s
-a	31	2	Local	0	1
-a	31	3	7	13
-a	30	2	toString
-a	30	3	7	14
-a	29	3	7	23
-a	25	3	7	12
+n	23	1	Call
+n	24	1	Name
+a	25	1	print_line
+a	25	2	Global	19
+a	25	3	7	1
+n	24	2	Single
+n	26	1	Call
+n	27	1	Member
+n	28	1	Name
+a	29	1	s
+a	29	2	Local	0	1
+a	29	3	7	12
+a	28	2	toString
+a	28	3	7	13
+a	27	3	7	22
+a	24	3	7	11
 n	1	scoping	Scoped
-a	32	1	n
-a	32	1	s
+a	30	1	n
+a	30	1	s
 a	1	capture	CapturesNothing

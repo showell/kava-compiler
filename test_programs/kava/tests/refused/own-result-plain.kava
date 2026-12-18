@@ -5,6 +5,6 @@ function made(n: number): own P {
 }
 function main(): void {
   const p = made(1);
-  console.log(p.tags.length);
+  print_line(`${p.tags.length}`);
 }
 main();

@@ -1,7 +1,7 @@
 kava-proved 1
 judged	true
 traps	1
-trap	0	12	25	Indexed	-
+trap	0	12	24	Indexed	-
 declared-fields	0
 bindings	3
 binding	0	6	16	string
@@ -9,9 +9,9 @@ binding	1	10	7	Items(Record([("name", string), ("age", i32)]))
 binding	2	11	7	Record([("oldestAt", i32)])
 expressions	5
 expression	0	10	26	ArrayLit	Items(Record([("name", string), ("age", i32)]))
-expression	1	12	18	Call	string
-expression	2	12	25	Index	Record([("name", string), ("age", i32)])
-expression	3	12	31	Member	i32
-expression	4	12	41	Member	string
+expression	1	12	17	Call	string
+expression	2	12	24	Index	Record([("name", string), ("age", i32)])
+expression	3	12	30	Member	i32
+expression	4	12	40	Member	string
 signatures	1
 signature	0	6	1	"greet"	Proved(string)	[("name", Proved(string))]

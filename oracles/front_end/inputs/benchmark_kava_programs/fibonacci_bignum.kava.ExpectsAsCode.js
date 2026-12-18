@@ -133,11 +133,11 @@ function race(n     )       {
   }
 
   const digits         = digitsOf(hi);
-  console.log(f100 === F100 ? "F(100) is " + F100 + ", as expected" : "F(100) is " + f100 + ", not " + F100);
-  console.log("F(1000) ends " + f1000.slice(f1000.length - 12, f1000.length));
-  console.log("F(" + n + "): " + digitCount(hi) + " digits");
-  console.log("first digits " + digits.slice(0, 20) + ", last digits " + digits.slice(digits.length - 20, digits.length));
-  console.log(digits);
+  print_line(f100 === F100 ? "F(100) is " + F100 + ", as expected" : "F(100) is " + f100 + ", not " + F100);
+  print_line("F(1000) ends " + f1000.slice(f1000.length - 12, f1000.length));
+  print_line("F(" + n + "): " + digitCount(hi) + " digits");
+  print_line("first digits " + digits.slice(0, 20) + ", last digits " + digits.slice(digits.length - 20, digits.length));
+  print_line(digits);
 }
 
 race(n);

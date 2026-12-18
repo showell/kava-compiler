@@ -6,10 +6,10 @@ function pair(a, b) {
   return b === undefined ? a : a + b;
 }
 
-console.log([5].map((k) => {
+console.log(`${[5].map((k) => {
   let t = 0;
   for (let i = 0; i < k; i = i + 1) {
     t = t + pair(i);
   }
   return t;
-}));
+})}`);

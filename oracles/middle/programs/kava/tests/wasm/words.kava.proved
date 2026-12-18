@@ -10,16 +10,16 @@ trap	5	21	24	Indexed	-
 trap	6	22	13	Indexed	-
 trap	7	22	3	Stored	-
 trap	8	23	3	Stored	-
-trap	9	27	20	Indexed	-
-trap	10	27	30	Indexed	-
-trap	11	27	40	Indexed	-
-trap	12	27	50	Indexed	-
-trap	13	29	34	Indexed	-
-trap	14	29	44	Indexed	-
-trap	15	31	20	Indexed	-
-trap	16	31	30	Indexed	-
+trap	9	27	22	Indexed	-
+trap	10	27	34	Indexed	-
+trap	11	27	46	Indexed	-
+trap	12	27	58	Indexed	-
+trap	13	29	38	Indexed	-
+trap	14	29	50	Indexed	-
+trap	15	31	22	Indexed	-
+trap	16	31	34	Indexed	-
 trap	17	32	3	Stored	-
-trap	18	33	34	Indexed	-
+trap	18	33	38	Indexed	-
 trap	19	35	42	Stepped(Increment, Postfix)	i64
 trap	20	35	72	Indexed	-
 trap	21	35	76	Remainder	i64
@@ -27,9 +27,9 @@ trap	22	35	65	Overflow	i64
 trap	23	38	19	Indexed	-
 trap	24	38	23	Overflow	i64
 trap	25	38	3	Stored	-
-trap	26	40	20	Indexed	-
-trap	27	40	30	Indexed	-
-trap	28	40	40	Indexed	-
+trap	26	40	22	Indexed	-
+trap	27	40	34	Indexed	-
+trap	28	40	46	Indexed	-
 declared-fields	0
 bindings	14
 binding	0	9	17	i64
@@ -61,20 +61,20 @@ expression	10	22	13	Index	i64
 expression	11	26	24	ArrayLit	Items(i64)
 expression	12	26	43	Unary	i64
 expression	13	26	65	Unary	i64
-expression	14	27	20	Index	i64
-expression	15	27	30	Index	i64
-expression	16	27	40	Index	i64
-expression	17	27	50	Index	i64
-expression	18	27	60	Member	i64
+expression	14	27	22	Index	i64
+expression	15	27	34	Index	i64
+expression	16	27	46	Index	i64
+expression	17	27	58	Index	i64
+expression	18	27	70	Member	i64
 expression	19	28	30	Call	Items(i64)
-expression	20	29	20	Member	i64
-expression	21	29	34	Index	i64
-expression	22	29	44	Index	i64
-expression	23	29	55	Call	i64
-expression	24	31	20	Index	i64
-expression	25	31	30	Index	i64
-expression	26	33	20	Member	i64
-expression	27	33	34	Index	i64
+expression	20	29	22	Member	i64
+expression	21	29	38	Index	i64
+expression	22	29	50	Index	i64
+expression	23	29	63	Call	i64
+expression	24	31	22	Index	i64
+expression	25	31	34	Index	i64
+expression	26	33	22	Member	i64
+expression	27	33	38	Index	i64
 expression	28	35	26	Binary	boolean
 expression	29	35	33	Member	i64
 expression	30	35	42	Step	i64
@@ -87,11 +87,11 @@ expression	36	38	19	Index	i64
 expression	37	38	23	Binary	i64
 expression	38	39	13	Call	i64
 expression	39	39	14	Unary	i64
-expression	40	40	20	Index	i64
-expression	41	40	30	Index	i64
-expression	42	40	40	Index	i64
-expression	43	40	50	Member	i64
-expression	44	40	64	Call	i64
+expression	40	40	22	Index	i64
+expression	41	40	34	Index	i64
+expression	42	40	46	Index	i64
+expression	43	40	58	Member	i64
+expression	44	40	74	Call	i64
 signatures	4
 signature	0	9	1	"filled"	Proved(Items(i64))	[("n", Proved(i64))]
 signature	1	14	1	"total"	Proved(i64)	[("xs", Proved(Items(i64)))]

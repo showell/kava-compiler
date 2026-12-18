@@ -3,4 +3,4 @@ own let s = "ab";
 s += "c";
 const o = { k: "" };
 o.k = own s;
-console.log(o.k);
+print_line(`${o.k}`);

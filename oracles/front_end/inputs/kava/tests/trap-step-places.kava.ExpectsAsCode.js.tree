@@ -41,22 +41,23 @@ a	16	3	Prefix
 a	16	4	7	1
 n	1	statements	Expression
 n	19	1	Call
-n	20	1	Member
-n	21	1	Name
-a	22	1	console
-a	22	2	Global	0
-a	22	3	8	1
-a	21	2	log
-a	21	3	8	8
+n	20	1	Name
+a	21	1	print_line
+a	21	2	Global	19
+a	21	3	8	1
 n	20	2	Single
-n	23	1	Member
+n	22	1	Template
+a	23	1	
+a	23	1	
+n	23	2	Member
 n	24	1	Name
 a	25	1	c
 a	25	2	Local	0	0
-a	25	3	8	13
+a	25	3	8	15
 a	24	2	n
-a	24	3	8	14
-a	20	3	8	12
+a	24	3	8	16
+a	23	3	8	13
+a	20	3	8	11
 n	1	statements	Declare
 a	26	1	Let
 n	26	2	Declarator
@@ -108,19 +109,20 @@ a	46	3	13	1
 a	45	3	13	5
 n	1	statements	Expression
 n	47	1	Call
-n	48	1	Member
-n	49	1	Name
-a	50	1	console
-a	50	2	Global	0
-a	50	3	14	1
-a	49	2	log
-a	49	3	14	8
+n	48	1	Name
+a	49	1	print_line
+a	49	2	Global	19
+a	49	3	14	1
 n	48	2	Single
-n	51	1	Name
+n	50	1	Template
+a	51	1	
+a	51	1	
+n	51	2	Name
 a	52	1	count
 a	52	2	Local	0	1
-a	52	3	14	13
-a	48	3	14	12
+a	52	3	14	15
+a	51	3	14	13
+a	48	3	14	11
 n	1	statements	Expression
 n	53	1	Update
 n	54	1	ToMember
@@ -134,22 +136,23 @@ a	54	3	Postfix
 a	54	4	15	1
 n	1	statements	Expression
 n	57	1	Call
-n	58	1	Member
-n	59	1	Name
-a	60	1	console
-a	60	2	Global	0
-a	60	3	16	1
-a	59	2	log
-a	59	3	16	8
+n	58	1	Name
+a	59	1	print_line
+a	59	2	Global	19
+a	59	3	16	1
 n	58	2	Single
-n	61	1	Member
+n	60	1	Template
+a	61	1	
+a	61	1	
+n	61	2	Member
 n	62	1	Name
 a	63	1	c
 a	63	2	Local	0	0
-a	63	3	16	13
+a	63	3	16	15
 a	62	2	n
-a	62	3	16	14
-a	58	3	16	12
+a	62	3	16	16
+a	61	3	16	13
+a	58	3	16	11
 n	1	statements	Expression
 n	64	1	Call
 n	65	1	Name

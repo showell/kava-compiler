@@ -9,4 +9,4 @@ function f(xs       , k       )                                                 
            
                                                       
  
-console.log(f([1, 2, 3], [1]));
+print_line(`${f([1, 2, 3], [1])}`);

@@ -16,9 +16,9 @@ function doubled(xs) {
 // The array is made in a function, so js-x86 keeps it an array of numbers.
 function main() {
   const xs = [4, 5];
-  console.log(put(xs, 0, 7), put(xs, 2, 8), xs.join(","));
+  console.log(`${put(xs, 0, 7)} ${put(xs, 2, 8)} ${xs.join(",")}`);
   doubled(xs);
   console.log(xs.join(","));
-  console.log(put(xs, -1, 9));
+  console.log(`${put(xs, -1, 9)}`);
 }
 main();

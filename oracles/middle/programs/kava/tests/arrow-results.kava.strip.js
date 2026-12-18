@@ -10,10 +10,10 @@ const outer = (i) => a[i] + at(0);
 const counts = new Map();
 counts.set("x", 5);
 const held = () => counts.get("x");
-console.log(f(), at(2), pair(0, 1), boxed(1).v, outer(2), held());
+console.log(`${f()} ${at(2)} ${pair(0, 1)} ${boxed(1).v} ${outer(2)} ${held()}`);
 const k = (x) => {
   const inner = () => a[x];
   return inner();
 };
-console.log(k(0));
-console.log(at(3));
+console.log(`${k(0)}`);
+console.log(`${at(3)}`);

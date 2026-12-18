@@ -10,8 +10,8 @@ function logged(label, items) {
     log.push(a + ":" + b);
     return a - b;
   });
-  console.log(label, items.length, log.length, log.slice(0, 4).join(" "), log.slice(-2, log.length).join(" "));
-  console.log(out.slice(0, 5).join(","), out.slice(-3, out.length).join(","));
+  console.log(`${label} ${items.length} ${log.length} ${log.slice(0, 4).join(" ")} ${log.slice(-2, log.length).join(" ")}`);
+  console.log(`${out.slice(0, 5).join(",")} ${out.slice(-3, out.length).join(",")}`);
 }
 for (const n of [64, 100]) {
   const up = [];
@@ -32,8 +32,8 @@ const mixed = [];
 for (let i = 0; i < 80; i++) {
   mixed.push(i < 40 ? i : (x = (x * 31 + 11) % 101));
 }
-console.log(mixed.sort((a, b) => a - b).join(","));
+console.log(`${mixed.sort((a, b) => a - b).join(",")}`);
 // Equal keys keep their order: stable, as V8's sort is.
 const pairs = [];
 for (let i = 0; i < 70; i++) pairs.push({ k: (i * 7) % 5, i });
-console.log(pairs.sort((a, b) => a.k - b.k).map((p) => p.i).join(","));
+console.log(`${pairs.sort((a, b) => a.k - b.k).map((p) => p.i).join(",")}`);

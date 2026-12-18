@@ -3,4 +3,4 @@ function g()      {
   const xs        = JSON.parse("[1, null]");
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

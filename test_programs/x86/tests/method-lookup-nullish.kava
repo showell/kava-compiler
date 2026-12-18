@@ -11,9 +11,9 @@ const receivers = (real) => [real, undefined, null];
 const tried = (family, call) => {
   for (const v of call.receivers) {
     try {
-      console.log(family, call.run(v));
+      print_line(`${family} ${call.run(v)}`);
     } catch (e) {
-      console.log(family, e.name, e.message);
+      print_line(`${family} ${e.name} ${e.message}`);
     }
   }
 };
@@ -46,4 +46,4 @@ tried("shared", {
   receivers: receivers("abcabc"),
   run: (v) => v.indexOf(noted("indexOf", "c")),
 });
-console.log(seen.join(" | "));
+print_line(`${seen.join(" | ")}`);

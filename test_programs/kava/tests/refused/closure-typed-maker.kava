@@ -9,4 +9,4 @@ function makeRandom(seed: i32) {
   };
 }
 
-console.log(makeRandom(2026)(10));
+print_line(`${makeRandom(2026)(10)}`);

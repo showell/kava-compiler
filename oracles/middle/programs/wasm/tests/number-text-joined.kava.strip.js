@@ -21,20 +21,20 @@ console.log(`${a}-${b}-${c}`);
 console.log("x" + a + b);
 console.log("y" + (a + b) + c);
 const held = "h" + a;
-console.log(held + b);
-console.log(b + held);
-console.log((held + 7) + 8.25);
+console.log(`${held + b}`);
+console.log(`${b + held}`);
+console.log(`${(held + 7) + 8.25}`);
 console.log(`${a}:${label(b)}:${c}`);
 console.log(`${inner(a)}${inner(b)}-${a + 1}`);
-console.log(label(a) + label(b) + label(c));
+console.log(`${label(a) + label(b) + label(c)}`);
 let s = "s";
 s += a;
 s += b;
 s += `${c}|${a}`;
-console.log(s);
+console.log(`${s}`);
 let t = 0;
 for (let i = 0; i < 300; i++) {
   const k = `${i}.${i * 0.5}/` + i;
   t = t + k.length;
 }
-console.log(t);
+console.log(`${t}`);

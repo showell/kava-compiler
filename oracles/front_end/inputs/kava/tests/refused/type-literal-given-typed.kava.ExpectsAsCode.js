@@ -8,4 +8,4 @@ function sumTo(n     )      {
   return total;
 }
 
-console.log(sumTo(3));
+print_line(`${sumTo(3)}`);

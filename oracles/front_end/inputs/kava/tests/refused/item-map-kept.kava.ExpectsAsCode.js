@@ -6,4 +6,4 @@ function first(     m) {
     let row = [1];
 m.set("a",     row);
 const got = m.get("a");
-console.log(got, first(     m));
+print_line(`${got} ${first(     m)}`);

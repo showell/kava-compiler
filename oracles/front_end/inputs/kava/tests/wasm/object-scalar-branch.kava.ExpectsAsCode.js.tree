@@ -308,36 +308,39 @@ a	112	capture	CapturesNothing
 a	112	at	21	12
 n	1	statements	Expression
 n	123	1	Call
-n	124	1	Member
-n	125	1	Name
-a	126	1	console
-a	126	2	Global	0
-a	126	3	22	1
-a	125	2	log
-a	125	3	22	8
+n	124	1	Name
+a	125	1	print_line
+a	125	2	Global	19
+a	125	3	22	1
 n	124	2	Single
-n	127	1	Name
+n	126	1	Template
+a	127	1	
+a	127	1	 
+a	127	1	 
+a	127	1	
+n	127	2	Name
 a	128	1	t
 a	128	2	Local	0	3
-a	128	3	22	13
-n	124	2	Single
-n	129	1	Member
-n	130	1	Name
-a	131	1	kept
-a	131	2	Local	0	0
-a	131	3	22	16
-a	130	2	length
+a	128	3	22	15
+n	127	2	Member
+n	129	1	Name
+a	130	1	kept
+a	130	2	Local	0	0
 a	130	3	22	20
-n	124	2	Single
-n	132	1	Name
-a	133	1	w
-a	133	2	Local	0	4
-a	133	3	22	29
-a	124	3	22	12
+a	129	2	length
+a	129	3	22	24
+n	127	2	Name
+a	131	1	w
+a	131	2	Local	0	4
+a	131	3	22	35
+a	127	3	22	13
+a	127	3	22	18
+a	127	3	22	33
+a	124	3	22	11
 n	1	scoping	Scoped
-a	134	1	kept
-a	134	1	maybe
-a	134	1	chosen
-a	134	1	t
-a	134	1	w
+a	132	1	kept
+a	132	1	maybe
+a	132	1	chosen
+a	132	1	t
+a	132	1	w
 a	1	capture	Captures

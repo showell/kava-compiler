@@ -31,17 +31,17 @@ function digit(bits, place) {
 }
 let total = 0;
 for (let i = 0; i < 13; i++) total = total + scaled(i - 6, 3);
-console.log(total, scaled(-5, 2), scaled(0, 0));
+console.log(`${total} ${scaled(-5, 2)} ${scaled(0, 0)}`);
 let buckets = 0;
 for (let i = 0; i < 21; i++) buckets = buckets + bucket(i - 10, 4) * 100 + bucket(i, 3);
-console.log(buckets);
+console.log(`${buckets}`);
 let mixed = 0;
 for (let i = 0; i < 5; i++) mixed = mixed + halves((i), 0.25);
-console.log(mixed);
+console.log(`${mixed}`);
 let last = 0;
 for (let i = 0; i < 10; i++) last = i;
-console.log(scaled(last, 7), rewritten((last)), rewritten(3));
-console.log(down(10), down(0), down(-3));
+console.log(`${scaled(last, 7)} ${rewritten((last))} ${rewritten(3)}`);
+console.log(`${down(10)} ${down(0)} ${down(-3)}`);
 let digits = 0;
 for (let bits = 0; bits < 1000; bits++) digits = digits + digit(bits, 16) + digit(bits, 1);
-console.log(digits);
+console.log(`${digits}`);

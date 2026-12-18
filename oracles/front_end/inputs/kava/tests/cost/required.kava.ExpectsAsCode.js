@@ -23,4 +23,4 @@ function rows(k     , n     )                                                  {
                 
  
 
-console.log(scan(3), rows(2, 4));
+print_line(`${scan(3)} ${rows(2, 4)}`);

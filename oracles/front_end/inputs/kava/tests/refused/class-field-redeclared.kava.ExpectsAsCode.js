@@ -10,4 +10,4 @@ class B extends A {
 function f(a   )      {
   return a.n;
 }
-console.log(f(new B()));
+print_line(`${f(new B())}`);

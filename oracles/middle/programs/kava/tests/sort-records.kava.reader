@@ -21,7 +21,7 @@ checked_edits	9	{start=680, end=680, text=" if (!((Array.isArray(people) && peop
 checked_edits	10	{start=732, end=739, text=""}
 checked_edits	11	{start=745, end=745, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (sort-records.kava, line 16)\");"}
 body_wraps	0
-uses	34
+uses	33
 uses	0	{name="byAgeThenId", index=14, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=16, line=9, column=22, role=Bound, code=Ordinary}
 uses	2	{name="b", index=20, line=9, column=33, role=Bound, code=Ordinary}
@@ -52,10 +52,9 @@ uses	26	{name="ids", index=130, line=17, column=25, role=Read, code=Ordinary}
 uses	27	{name="push", index=132, line=17, column=29, role=Field, code=Ordinary}
 uses	28	{name="p", index=134, line=17, column=34, role=Read, code=Ordinary}
 uses	29	{name="id", index=136, line=17, column=36, role=Field, code=Ordinary}
-uses	30	{name="console", index=139, line=18, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=141, line=18, column=9, role=Field, code=Ordinary}
-uses	32	{name="ids", index=143, line=18, column=13, role=Read, code=Ordinary}
-uses	33	{name="join", index=145, line=18, column=17, role=Field, code=Ordinary}
+uses	30	{name="print_line", index=139, line=18, column=1, role=Read, code=Ordinary}
+uses	31	{name="ids", index=141, line=18, column=12, role=Read, code=Ordinary}
+uses	32	{name="join", index=143, line=18, column=16, role=Field, code=Ordinary}
 constants	3
 constants	0	57
 constants	1	114
@@ -69,11 +68,10 @@ bodies	0	{first=27, past=55}
 bodies	1	{first=105, past=111}
 loop_bodies	1
 loop_bodies	0	{line=17, first=130, past=139}
-sites	4
+sites	3
 sites	0	{index=97, kind=Called("sort")}
 sites	1	{index=132, kind=Called("push")}
-sites	2	{index=141, kind=Called("log")}
-sites	3	{index=145, kind=Called("join")}
+sites	2	{index=143, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

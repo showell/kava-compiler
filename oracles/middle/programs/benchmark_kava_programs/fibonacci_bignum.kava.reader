@@ -99,7 +99,7 @@ checked_edits	58	{start=5615, end=5615, text=" if (!($kava_is_i64(rest))) $kava_
 checked_edits	59	{start=5727, end=5735, text=""}
 checked_edits	60	{start=5751, end=5751, text=" if (!(typeof digits === \"string\")) $kava_fail(\"kava: type digits: string failed (fibonacci_bignum.kava, line 135)\");"}
 body_wraps	0
-uses	190
+uses	185
 uses	0	{name="N", index=1, line=41, column=7, role=Bound, code=Ordinary}
 uses	1	{name="BASE", index=8, line=42, column=7, role=Bound, code=Ordinary}
 uses	2	{name="addInto", index=15, line=48, column=10, role=Bound, code=Ordinary}
@@ -255,41 +255,36 @@ uses	151	{name="t", index=564, line=132, column=10, role=Read, code=Ordinary}
 uses	152	{name="digits", index=568, line=135, column=9, role=Bound, code=Ordinary}
 uses	153	{name="digitsOf", index=572, line=135, column=26, role=Read, code=Ordinary}
 uses	154	{name="hi", index=574, line=135, column=35, role=Read, code=Ordinary}
-uses	155	{name="console", index=577, line=136, column=3, role=Read, code=Ordinary}
-uses	156	{name="log", index=579, line=136, column=11, role=Field, code=Ordinary}
-uses	157	{name="f100", index=581, line=136, column=15, role=Read, code=Ordinary}
-uses	158	{name="F100", index=583, line=136, column=24, role=Read, code=Ordinary}
-uses	159	{name="F100", index=587, line=136, column=46, role=Read, code=Ordinary}
-uses	160	{name="f100", index=593, line=136, column=86, role=Read, code=Ordinary}
-uses	161	{name="F100", index=597, line=136, column=104, role=Read, code=Ordinary}
-uses	162	{name="console", index=600, line=137, column=3, role=Read, code=Ordinary}
-uses	163	{name="log", index=602, line=137, column=11, role=Field, code=Ordinary}
-uses	164	{name="f1000", index=606, line=137, column=33, role=Read, code=Ordinary}
-uses	165	{name="slice", index=608, line=137, column=39, role=Field, code=Ordinary}
-uses	166	{name="f1000", index=610, line=137, column=45, role=Read, code=Ordinary}
-uses	167	{name="length", index=612, line=137, column=51, role=Field, code=Ordinary}
-uses	168	{name="f1000", index=616, line=137, column=64, role=Read, code=Ordinary}
-uses	169	{name="length", index=618, line=137, column=70, role=Field, code=Ordinary}
-uses	170	{name="console", index=622, line=138, column=3, role=Read, code=Ordinary}
-uses	171	{name="log", index=624, line=138, column=11, role=Field, code=Ordinary}
-uses	172	{name="n", index=628, line=138, column=22, role=Read, code=Ordinary}
-uses	173	{name="digitCount", index=632, line=138, column=34, role=Read, code=Ordinary}
-uses	174	{name="hi", index=634, line=138, column=45, role=Read, code=Ordinary}
-uses	175	{name="console", index=640, line=139, column=3, role=Read, code=Ordinary}
-uses	176	{name="log", index=642, line=139, column=11, role=Field, code=Ordinary}
-uses	177	{name="digits", index=646, line=139, column=33, role=Read, code=Ordinary}
-uses	178	{name="slice", index=648, line=139, column=40, role=Field, code=Ordinary}
-uses	179	{name="digits", index=657, line=139, column=74, role=Read, code=Ordinary}
-uses	180	{name="slice", index=659, line=139, column=81, role=Field, code=Ordinary}
-uses	181	{name="digits", index=661, line=139, column=87, role=Read, code=Ordinary}
-uses	182	{name="length", index=663, line=139, column=94, role=Field, code=Ordinary}
-uses	183	{name="digits", index=667, line=139, column=107, role=Read, code=Ordinary}
-uses	184	{name="length", index=669, line=139, column=114, role=Field, code=Ordinary}
-uses	185	{name="console", index=673, line=140, column=3, role=Read, code=Ordinary}
-uses	186	{name="log", index=675, line=140, column=11, role=Field, code=Ordinary}
-uses	187	{name="digits", index=677, line=140, column=15, role=Read, code=Ordinary}
-uses	188	{name="race", index=681, line=143, column=1, role=Read, code=Ordinary}
-uses	189	{name="n", index=683, line=143, column=6, role=Read, code=Ordinary}
+uses	155	{name="print_line", index=577, line=136, column=3, role=Read, code=Ordinary}
+uses	156	{name="f100", index=579, line=136, column=14, role=Read, code=Ordinary}
+uses	157	{name="F100", index=581, line=136, column=23, role=Read, code=Ordinary}
+uses	158	{name="F100", index=585, line=136, column=45, role=Read, code=Ordinary}
+uses	159	{name="f100", index=591, line=136, column=85, role=Read, code=Ordinary}
+uses	160	{name="F100", index=595, line=136, column=103, role=Read, code=Ordinary}
+uses	161	{name="print_line", index=598, line=137, column=3, role=Read, code=Ordinary}
+uses	162	{name="f1000", index=602, line=137, column=32, role=Read, code=Ordinary}
+uses	163	{name="slice", index=604, line=137, column=38, role=Field, code=Ordinary}
+uses	164	{name="f1000", index=606, line=137, column=44, role=Read, code=Ordinary}
+uses	165	{name="length", index=608, line=137, column=50, role=Field, code=Ordinary}
+uses	166	{name="f1000", index=612, line=137, column=63, role=Read, code=Ordinary}
+uses	167	{name="length", index=614, line=137, column=69, role=Field, code=Ordinary}
+uses	168	{name="print_line", index=618, line=138, column=3, role=Read, code=Ordinary}
+uses	169	{name="n", index=622, line=138, column=21, role=Read, code=Ordinary}
+uses	170	{name="digitCount", index=626, line=138, column=33, role=Read, code=Ordinary}
+uses	171	{name="hi", index=628, line=138, column=44, role=Read, code=Ordinary}
+uses	172	{name="print_line", index=634, line=139, column=3, role=Read, code=Ordinary}
+uses	173	{name="digits", index=638, line=139, column=32, role=Read, code=Ordinary}
+uses	174	{name="slice", index=640, line=139, column=39, role=Field, code=Ordinary}
+uses	175	{name="digits", index=649, line=139, column=73, role=Read, code=Ordinary}
+uses	176	{name="slice", index=651, line=139, column=80, role=Field, code=Ordinary}
+uses	177	{name="digits", index=653, line=139, column=86, role=Read, code=Ordinary}
+uses	178	{name="length", index=655, line=139, column=93, role=Field, code=Ordinary}
+uses	179	{name="digits", index=659, line=139, column=106, role=Read, code=Ordinary}
+uses	180	{name="length", index=661, line=139, column=113, role=Field, code=Ordinary}
+uses	181	{name="print_line", index=665, line=140, column=3, role=Read, code=Ordinary}
+uses	182	{name="digits", index=667, line=140, column=14, role=Read, code=Ordinary}
+uses	183	{name="race", index=671, line=143, column=1, role=Read, code=Ordinary}
+uses	184	{name="n", index=673, line=143, column=6, role=Read, code=Ordinary}
 constants	13
 constants	0	1
 constants	1	8
@@ -318,14 +313,14 @@ bodies	1	{first=187, past=213}
 bodies	2	{first=226, past=292}
 bodies	3	{first=305, past=331}
 bodies	4	{first=354, past=404}
-bodies	5	{first=450, past=680}
+bodies	5	{first=450, past=670}
 loop_bodies	5
 loop_bodies	0	{line=53, first=70, past=116}
 loop_bodies	1	{line=59, first=122, past=163}
 loop_bodies	2	{line=71, first=204, past=210}
 loop_bodies	3	{line=80, first=263, past=284}
 loop_bodies	4	{line=96, first=369, past=391}
-sites	15
+sites	10
 sites	0	{index=111, kind=GrownBy("i")}
 sites	1	{index=147, kind=Called("push")}
 sites	2	{index=158, kind=GrownBy("i")}
@@ -333,14 +328,9 @@ sites	3	{index=171, kind=Called("push")}
 sites	4	{index=266, kind=Called("push")}
 sites	5	{index=287, kind=Called("join")}
 sites	6	{index=386, kind=GrownBy("j")}
-sites	7	{index=579, kind=Called("log")}
-sites	8	{index=602, kind=Called("log")}
-sites	9	{index=608, kind=Called("slice")}
-sites	10	{index=624, kind=Called("log")}
-sites	11	{index=642, kind=Called("log")}
-sites	12	{index=648, kind=Called("slice")}
-sites	13	{index=659, kind=Called("slice")}
-sites	14	{index=675, kind=Called("log")}
+sites	7	{index=604, kind=Called("slice")}
+sites	8	{index=640, kind=Called("slice")}
+sites	9	{index=651, kind=Called("slice")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -350,14 +340,14 @@ functions	1	{name="seven", first=187, past=213}
 functions	2	{name="digitsOf", first=226, past=292}
 functions	3	{name="digitCount", first=305, past=331}
 functions	4	{name="steps", first=354, past=404}
-functions	5	{name="race", first=450, past=680}
+functions	5	{name="race", first=450, past=670}
 bodies_typed	6
 bodies_typed	0	{first=32, past=176, typed=true}
 bodies_typed	1	{first=187, past=213, typed=true}
 bodies_typed	2	{first=226, past=292, typed=true}
 bodies_typed	3	{first=305, past=331, typed=true}
 bodies_typed	4	{first=354, past=404, typed=true}
-bodies_typed	5	{first=450, past=680, typed=true}
+bodies_typed	5	{first=450, past=670, typed=true}
 edge_guards	6
 edge_guards	0	{name="addInto", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=48}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type b: i64[]", line=48}]}
 edge_guards	1	{name="seven", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type limb: i64", line=69}]}

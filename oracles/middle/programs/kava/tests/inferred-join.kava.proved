@@ -15,7 +15,7 @@ expression	0	10	17	Member	i64
 expression	1	10	25	Binary	boolean
 expression	2	11	14	Binary	string
 expression	3	11	21	Binary	string
-expression	4	13	17	Call	string
-expression	5	13	35	Call	string
+expression	4	13	19	Call	string
+expression	5	13	39	Call	string
 signatures	1
 signature	0	4	1	"pick"	Proved(string)	[("word", Proved(string)), ("c", Proved(boolean))]

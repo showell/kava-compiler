@@ -32,10 +32,10 @@ expression	8	19	26	Binary	boolean
 expression	9	19	35	Step	i64
 expression	10	19	40	Binary	i64
 expression	11	19	47	Index	i64
-expression	12	27	19	Call	i64
-expression	13	27	20	ArrayLit	Items(i64)
-expression	14	27	38	Call	i64
-expression	15	27	39	ArrayLit	Items(i64)
+expression	12	27	21	Call	i64
+expression	13	27	22	ArrayLit	Items(i64)
+expression	14	27	42	Call	i64
+expression	15	27	43	ArrayLit	Items(i64)
 signatures	2
 signature	0	5	1	"halved"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	16	1	"thirds"	Proved(i64)	[("xs", Proved(Items(i64)))]

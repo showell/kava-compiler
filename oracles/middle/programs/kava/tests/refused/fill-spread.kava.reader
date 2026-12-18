@@ -6,13 +6,12 @@ checked_edits	2
 checked_edits	0	{start=320, end=327, text=""}
 checked_edits	1	{start=337, end=337, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ns: i64[] failed (fill-spread.kava, line 4)\");"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="ns", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="ns", index=13, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="fill", index=15, line=5, column=4, role=Field, code=Ordinary}
-uses	3	{name="console", index=22, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=24, line=6, column=9, role=Field, code=Ordinary}
-uses	5	{name="ns", index=26, line=6, column=13, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=22, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="ns", index=25, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -20,10 +19,9 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=15, kind=Called("fill")}
 sites	1	{index=17, kind=Spread}
-sites	2	{index=24, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

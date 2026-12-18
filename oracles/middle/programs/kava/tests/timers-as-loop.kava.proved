@@ -11,6 +11,6 @@ expressions	4
 expression	0	4	15	Binary	i32
 expression	1	7	31	Binary	boolean
 expression	2	7	38	Step	i32
-expression	3	7	76	Call	i32
+expression	3	7	75	Call	i32
 signatures	1
 signature	0	3	1	"lit"	Proved(i32)	[("hour", Proved(i32))]

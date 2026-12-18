@@ -6,14 +6,17 @@ bindings	3
 binding	0	6	16	string
 binding	1	9	16	string
 binding	2	9	27	i64
-expressions	7
-expression	0	7	19	Binary	string
-expression	1	7	23	Binary	string
-expression	2	7	36	Call	number
-expression	3	7	53	Call	number
-expression	4	10	19	Binary	string
-expression	5	10	23	Binary	string
-expression	6	10	33	Binary	string
+expressions	10
+expression	0	7	21	Binary	string
+expression	1	7	25	Binary	string
+expression	2	7	40	Call	number
+expression	3	7	52	Call	boolean
+expression	4	7	59	Call	number
+expression	5	7	75	Call	number
+expression	6	10	21	Binary	string
+expression	7	10	25	Binary	string
+expression	8	10	35	Binary	string
+expression	9	10	50	Call	number
 signatures	2
 signature	0	6	1	"whole"	Unknown	[("s", Proved(string))]
 signature	1	9	1	"radix"	Unknown	[("s", Proved(string)), ("r", Proved(i64))]

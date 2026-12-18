@@ -30,7 +30,7 @@ while (count < 4000) {
   seed = $kava_rem_i64(($kava_i64(seed * 16807, "`*`", "number-sweep.kava, line 30, column 16")) , m, "`%`", "number-sweep.kava, line 30, column 25");
   const sign = $kava_rem_i64(seed , 2, "`%`", "number-sweep.kava, line 31, column 29") === 0 ? 1 : -1; if (!(typeof sign === "number")) $kava_fail("kava: type sign: number failed (number-sweep.kava, line 31)");
   seed = $kava_rem_i64(($kava_i64(seed * 16807, "`*`", "number-sweep.kava, line 32, column 16")) , m, "`%`", "number-sweep.kava, line 32, column 25");
-  console.log(sign * x, x * 1e-7 + ($kava_rem_i64(seed , 1000, "`%`", "number-sweep.kava, line 33, column 50")));
+  console.log(sign * x, x * 1e-7 + ($kava_rem_i64(seed , 1000, "`%`", "number-sweep.kava, line 33, column 54")));
   count = $kava_i32(count + ( 2), "`+=`", "number-sweep.kava, line 34, column 9");
 }
 function $kava_fail(message) {

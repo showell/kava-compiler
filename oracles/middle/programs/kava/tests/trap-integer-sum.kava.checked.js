@@ -5,8 +5,8 @@ function kept(x) {
 }
 const top = kept(9007199254740991); if (!($kava_is_i64(top))) $kava_fail("kava: type top: i64 failed (trap-integer-sum.kava, line 6)");
 const one = kept(1); if (!($kava_is_i64(one))) $kava_fail("kava: type one: i64 failed (trap-integer-sum.kava, line 7)");
-console.log($kava_i64(top + kept(0), "`+`", "trap-integer-sum.kava, line 8, column 17"));
-console.log($kava_i64(top + one, "`+`", "trap-integer-sum.kava, line 9, column 17"));
+console.log($kava_i64(top + kept(0), "`+`", "trap-integer-sum.kava, line 8, column 19"));
+console.log($kava_i64(top + one, "`+`", "trap-integer-sum.kava, line 9, column 19"));
 function $kava_fail(message) {
   throw new Error(message);
 }

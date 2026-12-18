@@ -40,16 +40,16 @@ expression	12	45	23	ArrayLit	Items(Record([("dx", number), ("dy", number)]))
 expression	13	45	66	Unary	number
 expression	14	46	24	Call	Items(Record([("x", number), ("y", number)]))
 expression	15	47	28	Call	Record([("from", Record([("x", number), ("y", number)])), ("to", Record([("x", number), ("y", number)]))])
-expression	16	48	17	Member	i64
-expression	17	48	31	Member	Record([("x", number), ("y", number)])
-expression	18	48	36	Member	number
-expression	19	48	45	Member	Record([("x", number), ("y", number)])
-expression	20	48	50	Member	number
-expression	21	48	59	Member	Record([("x", number), ("y", number)])
-expression	22	48	62	Member	number
-expression	23	48	71	Member	Record([("x", number), ("y", number)])
-expression	24	48	74	Member	number
-expression	25	48	85	Call	i32
+expression	16	48	19	Member	i64
+expression	17	48	35	Member	Record([("x", number), ("y", number)])
+expression	18	48	40	Member	number
+expression	19	48	51	Member	Record([("x", number), ("y", number)])
+expression	20	48	56	Member	number
+expression	21	48	67	Member	Record([("x", number), ("y", number)])
+expression	22	48	70	Member	number
+expression	23	48	81	Member	Record([("x", number), ("y", number)])
+expression	24	48	84	Member	number
+expression	25	48	97	Call	i32
 signatures	4
 signature	0	7	1	"moved"	Proved(Record([("x", number), ("y", number)]))	[("p", Proved(Record([("x", number), ("y", number)]))), ("by", Proved(Record([("dx", number), ("dy", number)])))]
 signature	1	17	1	"walk"	Proved(Items(Record([("x", number), ("y", number)])))	[("start", Proved(Record([("x", number), ("y", number)]))), ("steps", Proved(Items(Record([("dx", number), ("dy", number)]))))]

@@ -107,5 +107,5 @@ size down(n) {
   return [n];
 }
 
-console.log(remainder([true, true, true, true, true, true], 3), required([1, 2, 3], 0), held([1, 2, 3]));
-console.log(divisor([true, true, true, true, true, true], 3), fraction(4, 3, 2.5), chained(4), stepped(4), down(5));
+print_line(`${remainder([true, true, true, true, true, true], 3)} ${required([1, 2, 3], 0)} ${held([1, 2, 3])}`);
+print_line(`${divisor([true, true, true, true, true, true], 3)} ${fraction(4, 3, 2.5)} ${chained(4)} ${stepped(4)} ${down(5)}`);

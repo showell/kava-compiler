@@ -5,12 +5,12 @@
 for (const length of [4294967296, Infinity, 9007199254740992, 1e300]) {
   try {
     const made = Array.from({ length: length });
-    console.log("made", made.length);
+    console.log(`made ${made.length}`);
   } catch (e) {
-    console.log(length, e.name, e.message);
+    console.log(`${length} ${e.name} ${e.message}`);
   }
 }
 // ToLength: a negative, NaN or fractional length.
-console.log(Array.from({ length: -Infinity }).length, Array.from({ length: NaN }).length);
-console.log(Array.from({ length: 2.7 }).length, Array.from({ length: -1 }).length);
+console.log(`${Array.from({ length: -Infinity }).length} ${Array.from({ length: NaN }).length}`);
+console.log(`${Array.from({ length: 2.7 }).length} ${Array.from({ length: -1 }).length}`);
 console.log("after");

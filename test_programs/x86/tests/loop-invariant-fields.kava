@@ -19,11 +19,11 @@ function walk(p, n) {
   }
   return p.x + p.y;
 }
-console.log(walk(new Point(0, 0), 1000), walk(new Point(1, 2), 0));
+print_line(`${walk(new Point(0, 0), 1000)} ${walk(new Point(1, 2), 0)}`);
 
 // The guards miss: a plain object with its keys the other way round, and
 // one with neither key, which the loop's own writes add on its first trip.
-console.log(walk({ y: 5, x: 3 }, 10), walk({}, 3));
+print_line(`${walk({ y: 5, x: 3 }, 10)} ${walk({}, 3)}`);
 
 // A key added to the object partway, through another name for it: its
 // entries grow and move, and each write after must reach the new ones.
@@ -37,8 +37,8 @@ function grown(p, q, n) {
   return [p.x, p.y];
 }
 const shared = new Point(0, 0);
-console.log(grown(shared, shared, 9), shared.extra, shared.k3);
-console.log(grown(new Point(1, 1), {}, 7));
+print_line(`${grown(shared, shared, 9)} ${shared.extra} ${shared.k3}`);
+print_line(`${grown(new Point(1, 1), {}, 7)}`);
 
 // Many keys added partway, so the entries move and the table is made.
 function many(p, n) {
@@ -48,7 +48,7 @@ function many(p, n) {
   }
   return p.x + p.f11;
 }
-console.log(many(new Point(0, 0), 30));
+print_line(`${many(new Point(0, 0), 30)}`);
 
 // An array's item written in the loop beside the fields: one past its end
 // appends, so its facts are found again.
@@ -60,7 +60,7 @@ function both(p, a, n) {
   }
   return [p.x, p.y, a.length];
 }
-console.log(both(new Point(0, 0), [], 6));
+print_line(`${both(new Point(0, 0), [], 6)}`);
 
 // An object of another shape, which lacks `x`: every guess misses, and the
 // runtime's read gives `undefined`.
@@ -69,7 +69,7 @@ function read(v, n) {
   for (let i = 0; i < n; i++) s = s + v.x;
   return s;
 }
-console.log(read({ y: 1 }, 2), read(new Point(7, 8), 2), read({ x: "a" }, 3));
+print_line(`${read({ y: 1 }, 2)} ${read(new Point(7, 8), 2)} ${read({ x: "a" }, 3)}`);
 
 // The receiver reassigned in the loop: nothing kept.
 function alternate(p, q, n) {
@@ -82,7 +82,7 @@ function alternate(p, q, n) {
   }
   return [s, p.x, q.x];
 }
-console.log(alternate(new Point(1, 0), new Point(10, 0), 5));
+print_line(`${alternate(new Point(1, 0), new Point(10, 0), 5)}`);
 
 // A call in the loop that adds a field: not kept, every trip guarded.
 function addField(p, i) {
@@ -97,7 +97,7 @@ function called(p, n) {
   }
   return [s, p.x, p.g9];
 }
-console.log(called(new Point(0, 0), 10));
+print_line(`${called(new Point(0, 0), 10)}`);
 
 // Nested loops: the outer keeps the object's guards, the inner reads them.
 function nested(p, n) {
@@ -107,4 +107,4 @@ function nested(p, n) {
   }
   return p.x;
 }
-console.log(nested(new Point(0, 1), 5));
+print_line(`${nested(new Point(0, 1), 5)}`);

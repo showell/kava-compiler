@@ -11,4 +11,4 @@ function total(xs       )                      {
                                                   
  
 
-console.log(total([1, 2]));
+print_line(`${total([1, 2])}`);

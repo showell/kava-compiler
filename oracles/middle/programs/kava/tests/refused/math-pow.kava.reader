@@ -3,13 +3,12 @@ file	"math-pow.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="x", index=1, line=3, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=5, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=7, line=4, column=9, role=Field, code=Ordinary}
-uses	3	{name="Math", index=9, line=4, column=13, role=Read, code=Ordinary}
-uses	4	{name="pow", index=11, line=4, column=18, role=Field, code=Ordinary}
-uses	5	{name="x", index=13, line=4, column=22, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=5, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="Math", index=8, line=4, column=15, role=Read, code=Ordinary}
+uses	3	{name="pow", index=10, line=4, column=20, role=Field, code=Ordinary}
+uses	4	{name="x", index=12, line=4, column=24, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -17,9 +16,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
-sites	0	{index=7, kind=Called("log")}
-sites	1	{index=11, kind=Called("pow")}
+sites	1
+sites	0	{index=10, kind=Called("pow")}
 cost_claims	0
 loop_claims	0
 sizes	0

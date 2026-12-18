@@ -15,6 +15,6 @@ expression	2	19	17	Binary	number
 expression	3	19	26	Binary	number
 expression	4	20	13	Binary	boolean
 expression	5	21	19	Binary	number
-expression	6	27	18	Call	number
+expression	6	27	20	Call	number
 signatures	1
 signature	0	15	1	"blend"	Proved(number)	[("scale", Proved(number)), ("limit", Proved(number)), ("weight", Proved(number))]

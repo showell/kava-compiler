@@ -246,19 +246,20 @@ a	88	3	22	17
 a	86	4	22	5
 n	84	statements	Expression
 n	94	1	Call
-n	95	1	Member
-n	96	1	Name
-a	97	1	console
-a	97	2	Global	0
-a	97	3	23	5
-a	96	2	log
-a	96	3	23	12
+n	95	1	Name
+a	96	1	print_line
+a	96	2	Global	19
+a	96	3	23	5
 n	95	2	Single
-n	98	1	Name
+n	97	1	Template
+a	98	1	
+a	98	1	
+n	98	2	Name
 a	99	1	last
 a	99	2	Local	1	1
-a	99	3	23	17
-a	95	3	23	16
+a	99	3	23	19
+a	98	3	23	17
+a	95	3	23	15
 n	84	scoping	Unscoped
 a	84	capture	CapturesNothing
 a	69	capture	CapturesNothing
@@ -273,46 +274,48 @@ a	60	at	19	1
 a	59	2	Local	0	3
 n	1	statements	Expression
 n	103	1	Call
-n	104	1	Member
-n	105	1	Name
-a	106	1	console
-a	106	2	Global	0
-a	106	3	27	1
-a	105	2	log
-a	105	3	27	8
+n	104	1	Name
+a	105	1	print_line
+a	105	2	Global	19
+a	105	3	27	1
 n	104	2	Single
-n	107	1	Call
+n	106	1	Template
+a	107	1	
+a	107	1	
+n	107	2	Call
 n	108	1	Name
 a	109	1	wide
 a	109	2	Local	0	2
-a	109	3	27	13
+a	109	3	27	15
 n	108	2	Single
 n	110	1	Number
 a	111	1	4010000000000000
 a	111	2	Integer
-a	108	3	27	17
-a	104	3	27	12
+a	108	3	27	19
+a	107	3	27	13
+a	104	3	27	11
 n	1	statements	Expression
 n	112	1	Call
-n	113	1	Member
-n	114	1	Name
-a	115	1	console
-a	115	2	Global	0
-a	115	3	28	1
-a	114	2	log
-a	114	3	28	8
+n	113	1	Name
+a	114	1	print_line
+a	114	2	Global	19
+a	114	3	28	1
 n	113	2	Single
-n	116	1	Call
+n	115	1	Template
+a	116	1	
+a	116	1	
+n	116	2	Call
 n	117	1	Name
 a	118	1	go
 a	118	2	Local	0	3
-a	118	3	28	13
+a	118	3	28	15
 n	117	2	Single
 n	119	1	Number
 a	120	1	4010000000000000
 a	120	2	Integer
-a	117	3	28	15
-a	113	3	28	12
+a	117	3	28	17
+a	116	3	28	13
+a	113	3	28	11
 n	1	scoping	Scoped
 a	121	1	twice
 a	121	1	twice64

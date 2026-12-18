@@ -7,7 +7,7 @@ strip_edits	2	{start=157, end=165, text=""}
 strip_edits	3	{start=166, end=171, text=""}
 strip_edits	4	{start=217, end=221, text=""}
 strip_edits	5	{start=229, end=239, text=""}
-strip_edits	6	{start=264, end=269, text=""}
+strip_edits	6	{start=266, end=271, text=""}
 checked_edits	12
 checked_edits	0	{start=132, end=137, text=""}
 checked_edits	1	{start=141, end=151, text=""}
@@ -19,10 +19,10 @@ checked_edits	6	{start=214, end=214, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	7	{start=217, end=221, text=""}
 checked_edits	8	{start=229, end=239, text=""}
 checked_edits	9	{start=245, end=245, text=" if (!((Array.isArray(cart) && cart.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type cart: string[] failed (lent-changed.kava, line 6)\");"}
-checked_edits	10	{start=264, end=269, text="$kava_lend("}
-checked_edits	11	{start=273, end=273, text=", \"kava: lent cart failed: it was written (lent-changed.kava, line 7)\")"}
+checked_edits	10	{start=266, end=271, text="$kava_lend("}
+checked_edits	11	{start=275, end=275, text=", \"kava: lent cart failed: it was written (lent-changed.kava, line 7)\")"}
 body_wraps	0
-uses	13
+uses	12
 uses	0	{name="count", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cart", index=4, line=2, column=21, role=Bound, code=Ordinary}
 uses	2	{name="item", index=10, line=2, column=37, role=Bound, code=Ordinary}
@@ -32,10 +32,9 @@ uses	5	{name="item", index=21, line=3, column=13, role=Read, code=Ordinary}
 uses	6	{name="cart", index=25, line=4, column=10, role=Read, code=Ordinary}
 uses	7	{name="length", index=27, line=4, column=15, role=Field, code=Ordinary}
 uses	8	{name="cart", index=32, line=6, column=9, role=Bound, code=Ordinary}
-uses	9	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="count", index=45, line=7, column=13, role=Read, code=Ordinary}
-uses	12	{name="cart", index=48, line=7, column=24, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="count", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	11	{name="cart", index=47, line=7, column=26, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -43,9 +42,8 @@ loops	0
 bodies	1
 bodies	0	{first=17, past=29}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=19, kind=Called("push")}
-sites	1	{index=43, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -60,7 +58,7 @@ owned_declared	0	{index=32, fixed=false}
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="cart", hold=Lent}, {name="item", hold=Shared}]}
 argument_holds	1
-argument_holds	0	{index=48, hold=Lent}
+argument_holds	0	{index=47, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0

@@ -7,8 +7,8 @@ bindings	1
 binding	0	3	18	i32
 expressions	4
 expression	0	4	10	Unary	i32
-expression	1	7	20	Call	i32
-expression	2	8	20	Call	i32
-expression	3	8	21	Unary	i32
+expression	1	7	22	Call	i32
+expression	2	8	22	Call	i32
+expression	3	8	23	Unary	i32
 signatures	1
 signature	0	3	1	"negated"	Proved(i32)	[("a", Proved(i32))]

@@ -7,4 +7,4 @@ function g()      {
   put?.(xs, "s");
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

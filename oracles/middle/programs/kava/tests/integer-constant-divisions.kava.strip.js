@@ -21,6 +21,6 @@ const dividends = [0, 1, -1, 2, -2, 6, -6, 7, -7, 8, -8, 13, -13, 99, 100, 101, 
   1023, 1024, 1025, -1023, -1024, -1025, 2147483646, 2147483647, 2147483648, -2147483647, -2147483648,
   9007199254740990, 9007199254740991, -9007199254740990, -9007199254740991];
 for (const n of dividends) {
-  console.log(n, by1(n), byMinus1(n), by2(n), by3(n), by7(n), byMinus7(n), by10(n), by100(n),
-    by1024(n), byMinus1024(n), byPrime(n), byMost(n));
+  console.log(`${n} ${by1(n)} ${byMinus1(n)} ${by2(n)} ${by3(n)} ${by7(n)} ${byMinus7(n)} ${by10(n)} ${by100(n)} ${
+    by1024(n)} ${byMinus1024(n)} ${byPrime(n)} ${byMost(n)}`);
 }

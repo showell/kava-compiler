@@ -2,4 +2,4 @@
 const xs           = [1];
 let a = xs;
 a = "s";
-console.log(a);
+print_line(`${a}`);

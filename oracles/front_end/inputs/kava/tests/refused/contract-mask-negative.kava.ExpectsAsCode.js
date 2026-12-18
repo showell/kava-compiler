@@ -5,4 +5,4 @@ function byte(b     )                                  {
 function low(d     )      {
   return byte(d & -1);
 }
-console.log(low(7));
+print_line(`${low(7)}`);

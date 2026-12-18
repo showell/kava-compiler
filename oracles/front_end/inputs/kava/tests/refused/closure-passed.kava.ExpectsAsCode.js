@@ -14,4 +14,4 @@ function first(people          , compare)         {
 }
 
 const people           = [{ name: "ada", age: 40 }, { name: "bo", age: 30 }];
-console.log(first(people, byAge));
+print_line(`${first(people, byAge)}`);

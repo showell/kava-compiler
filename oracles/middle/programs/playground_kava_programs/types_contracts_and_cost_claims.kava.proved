@@ -22,7 +22,7 @@ expression	2	24	39	Binary	boolean
 expression	3	24	44	Binary	i64
 expression	4	24	59	Step	i64
 expression	5	31	13	Binary	boolean
-expression	6	32	47	Call	i64
+expression	6	32	48	Call	i64
 expression	7	45	25	ArrayLit	Items(string)
 signatures	2
 signature	0	9	1	"rows"	Proved(i64)	[("words", Proved(Items(string))), ("width", Proved(i64))]

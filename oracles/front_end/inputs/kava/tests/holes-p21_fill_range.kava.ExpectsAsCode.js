@@ -4,4 +4,4 @@ function g()      {
   const v      = xs[0] + xs.length;
   return v;
 }
-console.log(g());
+print_line(`${g()}`);

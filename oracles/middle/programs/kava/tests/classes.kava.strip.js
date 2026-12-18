@@ -37,7 +37,7 @@ function total(accounts) {
 const ada = new Account("ada", 100);
 const bob = new Savings("bob", 40);
 ada.deposit(5);
-console.log(ada.describe(), bob.describe(), bob.interest());
+console.log(`${ada.describe()} ${bob.describe()} ${bob.interest()}`);
 const all = [ada, bob];
-console.log(total(all));
-console.log(ada.deposit(9007199254740991));
+console.log(`${total(all)}`);
+console.log(`${ada.deposit(9007199254740991)}`);

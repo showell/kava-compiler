@@ -167,31 +167,32 @@ a	35	at	17	1
 a	34	2	Local	0	1
 n	1	statements	Expression
 n	66	1	Call
-n	67	1	Member
-n	68	1	Name
-a	69	1	console
-a	69	2	Global	0
-a	69	3	23	1
-a	68	2	log
-a	68	3	23	8
+n	67	1	Name
+a	68	1	print_line
+a	68	2	Global	19
+a	68	3	23	1
 n	67	2	Single
-n	70	1	Call
+n	69	1	Template
+a	70	1	
+a	70	1	 
+a	70	1	
+n	70	2	Call
 n	71	1	Name
 a	72	1	firsts
 a	72	2	Local	0	0
-a	72	3	23	13
+a	72	3	23	15
 n	71	2	Single
 n	73	1	ArrayLit
 n	74	1	Single
 n	75	1	ArrayLit
-a	76	2	23	21
+a	76	2	23	23
 n	74	1	Single
 n	77	1	ArrayLit
 n	78	1	Single
 n	79	1	Number
 a	80	1	3ff0000000000000
 a	80	2	Integer
-a	78	2	23	25
+a	78	2	23	27
 n	74	1	Single
 n	81	1	ArrayLit
 n	82	1	Single
@@ -202,33 +203,34 @@ n	82	1	Single
 n	85	1	Number
 a	86	1	4008000000000000
 a	86	2	Integer
-a	82	2	23	30
-a	74	2	23	20
-a	71	3	23	19
-n	67	2	Single
-n	87	1	Call
-n	88	1	Name
-a	89	1	labels
-a	89	2	Local	0	1
-a	89	3	23	40
-n	88	2	Single
-n	90	1	ArrayLit
-n	91	1	Single
-n	92	1	ArrayLit
-n	93	1	Single
-n	94	1	Text
-a	95	1	x
-n	93	1	Single
-n	96	1	Text
-a	97	1	y
-a	93	2	23	48
-n	91	1	Single
-n	98	1	ArrayLit
-a	99	2	23	60
-a	91	2	23	47
-a	88	3	23	46
-a	67	3	23	12
+a	82	2	23	32
+a	74	2	23	22
+a	71	3	23	21
+n	70	2	Call
+n	87	1	Name
+a	88	1	labels
+a	88	2	Local	0	1
+a	88	3	23	44
+n	87	2	Single
+n	89	1	ArrayLit
+n	90	1	Single
+n	91	1	ArrayLit
+n	92	1	Single
+n	93	1	Text
+a	94	1	x
+n	92	1	Single
+n	95	1	Text
+a	96	1	y
+a	92	2	23	52
+n	90	1	Single
+n	97	1	ArrayLit
+a	98	2	23	64
+a	90	2	23	51
+a	87	3	23	50
+a	70	3	23	13
+a	70	3	23	42
+a	67	3	23	11
 n	1	scoping	Scoped
-a	100	1	firsts
-a	100	1	labels
+a	99	1	firsts
+a	99	1	labels
 a	1	capture	Captures

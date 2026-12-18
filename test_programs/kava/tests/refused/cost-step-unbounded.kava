@@ -9,4 +9,4 @@ size strided(n) {
   return [n, 1];
 }
 
-console.log(strided(6, 2));
+print_line(`${strided(6, 2)}`);

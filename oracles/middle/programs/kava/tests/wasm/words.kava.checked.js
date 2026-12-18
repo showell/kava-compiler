@@ -24,20 +24,20 @@ function swapEnds(xs) {
 }
 function main() {
   const edges = [9007199254740991, -9007199254740991, 0, -1]; if (!((Array.isArray(edges) && edges.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type edges: i64[] failed (words.kava, line 26)");
-  console.log($kava_item(edges, (0), "`[]`", "words.kava, line 27, column 20"), $kava_item(edges, (1), "`[]`", "words.kava, line 27, column 30"), $kava_item(edges, (2), "`[]`", "words.kava, line 27, column 40"), $kava_item(edges, (3), "`[]`", "words.kava, line 27, column 50"), edges.length);
+  console.log($kava_item(edges, (0), "`[]`", "words.kava, line 27, column 22"), $kava_item(edges, (1), "`[]`", "words.kava, line 27, column 34"), $kava_item(edges, (2), "`[]`", "words.kava, line 27, column 46"), $kava_item(edges, (3), "`[]`", "words.kava, line 27, column 58"), edges.length);
   const grown = filled(40); if (!((Array.isArray(grown) && grown.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type grown: i64[] failed (words.kava, line 28)");
-  console.log(grown.length, $kava_item(grown, (0), "`[]`", "words.kava, line 29, column 34"), $kava_item(grown, (39), "`[]`", "words.kava, line 29, column 44"), total(grown));
+  console.log(grown.length, $kava_item(grown, (0), "`[]`", "words.kava, line 29, column 38"), $kava_item(grown, (39), "`[]`", "words.kava, line 29, column 50"), total(grown));
   swapEnds(grown);
-  console.log($kava_item(grown, (0), "`[]`", "words.kava, line 31, column 20"), $kava_item(grown, (39), "`[]`", "words.kava, line 31, column 30"));
+  console.log($kava_item(grown, (0), "`[]`", "words.kava, line 31, column 22"), $kava_item(grown, (39), "`[]`", "words.kava, line 31, column 34"));
   $kava_slot(grown, (40), "`[]`", "words.kava, line 32, column 8").item = 5;
-  console.log(grown.length, $kava_item(grown, (40), "`[]`", "words.kava, line 33, column 34"));
+  console.log(grown.length, $kava_item(grown, (40), "`[]`", "words.kava, line 33, column 38"));
   let counted = 0; if (!($kava_is_i64(counted))) $kava_fail("kava: type counted: i64 failed (words.kava, line 34)");
   for (let i = 0; i < grown.length; (i = $kava_i64(i + 1, "`++`", "words.kava, line 35, column 43"), i - 1)) counted = $kava_i64(counted + $kava_rem_i64($kava_item(grown, (i), "`[]`", "words.kava, line 35, column 72") , 7, "`%`", "words.kava, line 35, column 76"), "`+`", "words.kava, line 35, column 65");
   console.log(counted);
   const small = [3, -4]; if (!((Array.isArray(small) && small.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type small: i64[] failed (words.kava, line 37)");
   $kava_slot(small, (1), "`[]`", "words.kava, line 38, column 8").item = $kava_i64($kava_item(small, (0), "`[]`", "words.kava, line 38, column 19") * 10, "`*`", "words.kava, line 38, column 23");
   small.push(-2);
-  console.log($kava_item(small, (0), "`[]`", "words.kava, line 40, column 20"), $kava_item(small, (1), "`[]`", "words.kava, line 40, column 30"), $kava_item(small, (2), "`[]`", "words.kava, line 40, column 40"), small.length, total(small));
+  console.log($kava_item(small, (0), "`[]`", "words.kava, line 40, column 22"), $kava_item(small, (1), "`[]`", "words.kava, line 40, column 34"), $kava_item(small, (2), "`[]`", "words.kava, line 40, column 46"), small.length, total(small));
 }
 main();
 function $kava_fail(message) {

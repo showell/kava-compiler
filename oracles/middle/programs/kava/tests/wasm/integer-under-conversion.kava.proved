@@ -23,14 +23,14 @@ trap	18	21	66	Divided	i64
 trap	19	21	64	Overflow	i64
 trap	20	24	23	Divided	i64
 trap	21	24	14	Kept	number
-trap	22	30	14	Indexed	-
-trap	23	30	20	Indexed	-
-trap	24	30	26	Indexed	-
-trap	25	30	32	Indexed	-
-trap	26	30	38	Indexed	-
-trap	27	30	44	Indexed	-
-trap	28	33	48	Divided	i64
-trap	29	33	46	Overflow	i64
+trap	22	30	16	Indexed	-
+trap	23	30	24	Indexed	-
+trap	24	30	32	Indexed	-
+trap	25	30	40	Indexed	-
+trap	26	30	48	Indexed	-
+trap	27	30	56	Indexed	-
+trap	28	33	50	Divided	i64
+trap	29	33	48	Overflow	i64
 declared-fields	0
 bindings	15
 binding	0	7	15	i64
@@ -78,34 +78,34 @@ expression	25	21	81	Unary	i64
 expression	26	24	12	Binary	number
 expression	27	24	22	Call	number
 expression	28	24	31	Call	i64
-expression	29	26	19	Call	i64
-expression	30	26	26	ArrayLit	Items(i64)
-expression	31	26	60	Call	i64
-expression	32	26	64	ArrayLit	Items(i64)
-expression	33	26	79	Call	i64
-expression	34	26	83	ArrayLit	Items(i64)
-expression	35	27	19	Call	i64
-expression	36	27	38	Call	i64
-expression	37	27	39	Unary	i64
-expression	38	27	44	Unary	i64
-expression	39	27	59	Call	i64
+expression	29	26	21	Call	i64
+expression	30	26	28	ArrayLit	Items(i64)
+expression	31	26	64	Call	i64
+expression	32	26	68	ArrayLit	Items(i64)
+expression	33	26	85	Call	i64
+expression	34	26	89	ArrayLit	Items(i64)
+expression	35	27	21	Call	i64
+expression	36	27	42	Call	i64
+expression	37	27	43	Unary	i64
+expression	38	27	48	Unary	i64
+expression	39	27	65	Call	i64
 expression	40	28	23	Call	Items(i64)
 expression	41	29	23	Call	Items(i64)
-expression	42	30	14	Index	i64
-expression	43	30	20	Index	i64
-expression	44	30	26	Index	i64
-expression	45	30	32	Index	i64
-expression	46	30	38	Index	i64
-expression	47	30	44	Index	i64
-expression	48	31	22	Call	number
-expression	49	31	43	Call	number
-expression	50	31	44	Unary	number
-expression	51	31	50	Unary	i64
-expression	52	33	20	Member	Items(string)
-expression	53	33	25	Member	i64
-expression	54	33	33	Binary	boolean
-expression	55	33	46	Binary	i64
-expression	56	33	56	Call	i64
+expression	42	30	16	Index	i64
+expression	43	30	24	Index	i64
+expression	44	30	32	Index	i64
+expression	45	30	40	Index	i64
+expression	46	30	48	Index	i64
+expression	47	30	56	Index	i64
+expression	48	31	24	Call	number
+expression	49	31	47	Call	number
+expression	50	31	48	Unary	number
+expression	51	31	54	Unary	i64
+expression	52	33	22	Member	Items(string)
+expression	53	33	27	Member	i64
+expression	54	33	35	Binary	boolean
+expression	55	33	48	Binary	i64
+expression	56	33	58	Call	i64
 signatures	5
 signature	0	7	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
 signature	1	12	1	"walked"	Proved(i64)	[("n", Proved(i64)), ("places", Proved(Items(i64)))]

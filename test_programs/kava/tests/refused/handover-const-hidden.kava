@@ -1,4 +1,4 @@
-// refused: `own` hands over a variable it can then poison, and `x` is a `const`: declare it `own let x`, or pass it without `own` (line 12, column 22)
+// refused: `own` hands over a variable it can then poison, and `x` is a `const`: declare it `own let x`, or pass it without `own` (line 12, column 24)
 // LIE? `own x` hands over the top-level const x; a block's own let x, bound textually later, hides it.
 function keep(own text) {
   return text.length;
@@ -7,6 +7,6 @@ function keep(own text) {
 const x = ["a"];
 {
   own let x = ["b"];
-  console.log(x.length);
+  print_line(`${x.length}`);
 }
-console.log(keep(own x));
+print_line(`${keep(own x)}`);

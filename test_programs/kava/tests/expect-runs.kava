@@ -18,7 +18,7 @@ function kept(own t) {
 }
 
 let seen = [3, 1, 2];
-console.log("the top level runs around the expects:", count(seen));
+print_line(`the top level runs around the expects: ${count(seen)}`);
 
 expect count(seen) === 3;
 expect count([]) === 1;
@@ -28,4 +28,4 @@ expect count(seen) === 4 && first(seen) === 3;
 
 own let word = "ab";
 expect word.length === 2;
-console.log("handed over:", kept(own word));
+print_line(`handed over: ${kept(own word)}`);

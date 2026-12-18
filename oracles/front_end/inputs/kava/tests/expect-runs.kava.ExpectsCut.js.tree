@@ -108,84 +108,80 @@ a	37	2	20	12
 a	33	at	20	5
 n	1	statements	Expression
 n	44	1	Call
-n	45	1	Member
-n	46	1	Name
-a	47	1	console
-a	47	2	Global	0
-a	47	3	21	1
-a	46	2	log
-a	46	3	21	8
+n	45	1	Name
+a	46	1	print_line
+a	46	2	Global	19
+a	46	3	21	1
 n	45	2	Single
-n	48	1	Text
-a	49	1	the top level runs around the expects:
-n	45	2	Single
-n	50	1	Call
+n	47	1	Template
+a	48	1	the top level runs around the expects: 
+a	48	1	
+n	48	2	Call
+n	49	1	Name
+a	50	1	count
+a	50	2	Local	0	0
+a	50	3	21	54
+n	49	2	Single
 n	51	1	Name
-a	52	1	count
-a	52	2	Local	0	0
-a	52	3	21	55
-n	51	2	Single
-n	53	1	Name
-a	54	1	seen
-a	54	2	Local	0	3
-a	54	3	21	61
-a	51	3	21	60
-a	45	3	21	12
+a	52	1	seen
+a	52	2	Local	0	3
+a	52	3	21	60
+a	49	3	21	59
+a	48	3	21	52
+a	45	3	21	11
 n	1	statements	Expression
-n	55	1	Call
-n	56	1	Member
-n	57	1	Name
-a	58	1	seen
-a	58	2	Local	0	3
-a	58	3	26	1
-a	57	2	push
-a	57	3	26	5
-n	56	2	Single
-n	59	1	Number
-a	60	1	4010000000000000
-a	60	2	Integer
-a	56	3	26	10
+n	53	1	Call
+n	54	1	Member
+n	55	1	Name
+a	56	1	seen
+a	56	2	Local	0	3
+a	56	3	26	1
+a	55	2	push
+a	55	3	26	5
+n	54	2	Single
+n	57	1	Number
+a	58	1	4010000000000000
+a	58	2	Integer
+a	54	3	26	10
 n	1	statements	Declare
-a	61	1	Let
-n	61	2	Declarator
-n	62	pattern	Leaf
-n	63	1	ToName
-a	64	1	word
-a	64	2	Local	0	4
-a	64	3	29	9
-n	62	init	Initialized
-n	65	1	Text
-a	66	1	ab
-a	62	at	29	9
+a	59	1	Let
+n	59	2	Declarator
+n	60	pattern	Leaf
+n	61	1	ToName
+a	62	1	word
+a	62	2	Local	0	4
+a	62	3	29	9
+n	60	init	Initialized
+n	63	1	Text
+a	64	1	ab
+a	60	at	29	9
 n	1	statements	Expression
-n	67	1	Call
-n	68	1	Member
-n	69	1	Name
-a	70	1	console
-a	70	2	Global	0
-a	70	3	31	1
-a	69	2	log
-a	69	3	31	8
-n	68	2	Single
-n	71	1	Text
-a	72	1	handed over:
-n	68	2	Single
-n	73	1	Call
-n	74	1	Name
-a	75	1	kept
-a	75	2	Local	0	2
-a	75	3	31	29
-n	74	2	Single
-n	76	1	Name
-a	77	1	word
-a	77	2	Local	0	4
-a	77	3	31	38
-a	74	3	31	33
-a	68	3	31	12
+n	65	1	Call
+n	66	1	Name
+a	67	1	print_line
+a	67	2	Global	19
+a	67	3	31	1
+n	66	2	Single
+n	68	1	Template
+a	69	1	handed over: 
+a	69	1	
+n	69	2	Call
+n	70	1	Name
+a	71	1	kept
+a	71	2	Local	0	2
+a	71	3	31	28
+n	70	2	Single
+n	72	1	Name
+a	73	1	word
+a	73	2	Local	0	4
+a	73	3	31	37
+a	70	3	31	32
+a	69	3	31	26
+a	66	3	31	11
 n	1	scoping	Scoped
-a	78	1	count
-a	78	1	first
-a	78	1	kept
-a	78	1	seen
-a	78	1	word
+a	74	1	count
+a	74	1	first
+a	74	1	kept
+a	74	1	seen
+a	74	1	word
 a	1	capture	Captures

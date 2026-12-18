@@ -13,4 +13,4 @@ function isVowel(c: string): boolean {
   return "aeiou".includes(c);
 }
 
-console.log(vowels("javascript"));
+print_line(`${vowels("javascript")}`);

@@ -54,11 +54,11 @@ expression	18	19	35	Member	i64
 expression	19	19	51	Index	boolean
 expression	20	19	73	Index	boolean
 expression	21	19	89	Step	i64
-expression	22	27	26	Call	i64
-expression	23	27	27	ArrayLit	Items(boolean)
-expression	24	28	26	Call	i64
-expression	25	28	27	ArrayLit	Items(boolean)
-expression	26	29	26	Call	i64
-expression	27	29	27	ArrayLit	Items(boolean)
+expression	22	27	28	Call	i64
+expression	23	27	29	ArrayLit	Items(boolean)
+expression	24	28	28	Call	i64
+expression	25	28	29	ArrayLit	Items(boolean)
+expression	26	29	28	Call	i64
+expression	27	29	29	ArrayLit	Items(boolean)
 signatures	1
 signature	0	6	1	"count_squares"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]

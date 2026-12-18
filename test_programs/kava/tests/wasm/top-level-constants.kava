@@ -33,9 +33,9 @@ function outer(n: i32): i32 {
 }
 
 function named() {
-  console.log(NAME + " has " + NAME.length + " letters");
+  print_line(NAME + " has " + NAME.length + " letters");
 }
 
-console.log(scaled(1), shadowed(10), sum_places(), outer(2), outer(7));
-console.log(grown(), sum_places(), PLACES[6], LIMIT, TWICE);
+print_line(`${scaled(1)} ${shadowed(10)} ${sum_places()} ${outer(2)} ${outer(7)}`);
+print_line(`${grown()} ${sum_places()} ${PLACES[6]} ${LIMIT} ${TWICE}`);
 named();

@@ -99,11 +99,11 @@ function chase() {
 
 const big = [];
 for (let i = 0; i < 1000; i++) big.push((i * 7) % 1000);
-console.log(summed(big), summed([]), summed([0.5, 2.5, -3]));
-console.log(grown());
-console.log(shrunk());
-console.log(spliced());
-console.log(past());
-console.log(letters("hello, world"), letters(""));
-console.log(rows([[1, 2, 3], [], [4, 5], [6]]));
-console.log(chase());
+console.log(`${summed(big)} ${summed([])} ${summed([0.5, 2.5, -3])}`);
+console.log(`${grown()}`);
+console.log(`${shrunk()}`);
+console.log(`${spliced()}`);
+console.log(`${past()}`);
+console.log(`${letters("hello, world")} ${letters("")}`);
+console.log(`${rows([[1, 2, 3], [], [4, 5], [6]])}`);
+console.log(`${chase()}`);

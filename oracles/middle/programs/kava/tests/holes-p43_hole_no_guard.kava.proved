@@ -11,6 +11,6 @@ expressions	4
 expression	0	2	21	ArrayLit	Items(i64)
 expression	1	4	12	Index	i64
 expression	2	4	16	Binary	i64
-expression	3	6	14	Call	i64
+expression	3	6	16	Call	i64
 signatures	1
 signature	0	1	1	"g"	Proved(i64)	[]

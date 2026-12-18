@@ -14,4 +14,4 @@ function g()      {
 }
 const xs        = [1, 2];
 const k      = 3;
-console.log(i, j, f(2), new C().n, g(), xs.length, k < 2);
+print_line(`${i} ${j} ${f(2)} ${new C().n} ${g()} ${xs.length} ${k < 2}`);

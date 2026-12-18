@@ -10,7 +10,7 @@ function flip(i) {
 function main() {
   console.log(flip(0), flip(1), t.length, t);
   t.push(true);
-  console.log($kava_item(t, (3), "`[]`", "bytes-fallback-captured.kava, line 13, column 16"), t.length, t.join("/"));
+  console.log($kava_item(t, (3), "`[]`", "bytes-fallback-captured.kava, line 13, column 18"), t.length, t.join("/"));
 }
 main();
 function $kava_fail(message) {

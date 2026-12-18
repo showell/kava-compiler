@@ -3,4 +3,4 @@
 function f(): i64 {
   return -0;
 }
-console.log(f());
+print_line(`${f()}`);

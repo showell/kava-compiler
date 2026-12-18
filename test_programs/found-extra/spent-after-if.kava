@@ -4,4 +4,4 @@ let t = "";
 if (t === "") {
   t = s;
 }
-console.log(s, t);
+print_line(`${s} ${t}`);

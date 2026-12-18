@@ -2,4 +2,4 @@
 let s = "a";
 s += "b";
 let t = s;
-console.log(t);
+console.log(`${t}`);

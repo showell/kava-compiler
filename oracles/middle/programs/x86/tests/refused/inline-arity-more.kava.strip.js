@@ -16,5 +16,5 @@ function more(k, seen) {
 }
 
 const seen = [];
-console.log(more(4, seen));
-console.log(seen.length);
+console.log(`${more(4, seen)}`);
+console.log(`${seen.length}`);

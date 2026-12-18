@@ -3,54 +3,48 @@ file	"string-compare.kava"
 strip_edits	5
 strip_edits	0	{start=145, end=153, text=""}
 strip_edits	1	{start=168, end=176, text=""}
-strip_edits	2	{start=380, end=385, text=""}
-strip_edits	3	{start=399, end=407, text=""}
-strip_edits	4	{start=424, end=429, text=""}
+strip_edits	2	{start=400, end=405, text=""}
+strip_edits	3	{start=419, end=427, text=""}
+strip_edits	4	{start=444, end=449, text=""}
 checked_edits	9
 checked_edits	0	{start=145, end=153, text=""}
 checked_edits	1	{start=162, end=162, text=" if (!(typeof a === \"string\")) $kava_fail(\"kava: type a: string failed (string-compare.kava, line 3)\");"}
 checked_edits	2	{start=168, end=176, text=""}
 checked_edits	3	{start=190, end=190, text=" if (!(typeof b === \"string\")) $kava_fail(\"kava: type b: string failed (string-compare.kava, line 4)\");"}
-checked_edits	4	{start=380, end=385, text=""}
-checked_edits	5	{start=390, end=390, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (string-compare.kava, line 8)\");"}
-checked_edits	6	{start=399, end=407, text=""}
-checked_edits	7	{start=413, end=413, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (string-compare.kava, line 9)\");"}
-checked_edits	8	{start=424, end=429, text=""}
+checked_edits	4	{start=400, end=405, text=""}
+checked_edits	5	{start=410, end=410, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (string-compare.kava, line 8)\");"}
+checked_edits	6	{start=419, end=427, text=""}
+checked_edits	7	{start=433, end=433, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (string-compare.kava, line 9)\");"}
+checked_edits	8	{start=444, end=449, text=""}
 body_wraps	0
-uses	33
+uses	27
 uses	0	{name="a", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="b", index=8, line=4, column=5, role=Bound, code=Ordinary}
-uses	2	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
-uses	4	{name="a", index=20, line=5, column=13, role=Read, code=Ordinary}
-uses	5	{name="b", index=22, line=5, column=19, role=Read, code=Ordinary}
-uses	6	{name="a", index=28, line=5, column=30, role=Read, code=Ordinary}
-uses	7	{name="b", index=30, line=5, column=36, role=Read, code=Ordinary}
-uses	8	{name="console", index=37, line=6, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=39, line=6, column=9, role=Field, code=Ordinary}
-uses	10	{name="a", index=43, line=6, column=23, role=Read, code=Ordinary}
-uses	11	{name="a", index=51, line=6, column=43, role=Read, code=Ordinary}
-uses	12	{name="console", index=66, line=7, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=68, line=7, column=9, role=Field, code=Ordinary}
-uses	14	{name="hits", index=92, line=8, column=5, role=Bound, code=Ordinary}
-uses	15	{name="word", index=99, line=9, column=5, role=Bound, code=Ordinary}
-uses	16	{name="i", index=108, line=10, column=10, role=Bound, code=Ordinary}
-uses	17	{name="i", index=114, line=10, column=22, role=Read, code=Ordinary}
-uses	18	{name="i", index=118, line=10, column=29, role=Updated, code=Ordinary}
-uses	19	{name="word", index=122, line=11, column=3, role=Updated, code=Ordinary}
-uses	20	{name="word", index=128, line=12, column=7, role=Read, code=Ordinary}
-uses	21	{name="hits", index=132, line=12, column=24, role=Assigned, code=Ordinary}
-uses	22	{name="hits", index=134, line=12, column=31, role=Read, code=Ordinary}
-uses	23	{name="word", index=140, line=13, column=7, role=Read, code=Ordinary}
-uses	24	{name="hits", index=144, line=13, column=22, role=Updated, code=Ordinary}
-uses	25	{name="console", index=148, line=15, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=150, line=15, column=9, role=Field, code=Ordinary}
-uses	27	{name="hits", index=152, line=15, column=13, role=Read, code=Ordinary}
-uses	28	{name="b", index=157, line=16, column=9, role=Read, code=Ordinary}
-uses	29	{name="console", index=163, line=18, column=5, role=Read, code=Ordinary}
-uses	30	{name="log", index=165, line=18, column=13, role=Field, code=Ordinary}
-uses	31	{name="console", index=175, line=21, column=5, role=Read, code=Ordinary}
-uses	32	{name="log", index=177, line=21, column=13, role=Field, code=Ordinary}
+uses	2	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="a", index=19, line=5, column=15, role=Read, code=Ordinary}
+uses	4	{name="b", index=21, line=5, column=21, role=Read, code=Ordinary}
+uses	5	{name="a", index=27, line=5, column=34, role=Read, code=Ordinary}
+uses	6	{name="b", index=29, line=5, column=40, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=37, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="a", index=42, line=6, column=25, role=Read, code=Ordinary}
+uses	9	{name="a", index=50, line=6, column=47, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=66, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="hits", index=92, line=8, column=5, role=Bound, code=Ordinary}
+uses	12	{name="word", index=99, line=9, column=5, role=Bound, code=Ordinary}
+uses	13	{name="i", index=108, line=10, column=10, role=Bound, code=Ordinary}
+uses	14	{name="i", index=114, line=10, column=22, role=Read, code=Ordinary}
+uses	15	{name="i", index=118, line=10, column=29, role=Updated, code=Ordinary}
+uses	16	{name="word", index=122, line=11, column=3, role=Updated, code=Ordinary}
+uses	17	{name="word", index=128, line=12, column=7, role=Read, code=Ordinary}
+uses	18	{name="hits", index=132, line=12, column=24, role=Assigned, code=Ordinary}
+uses	19	{name="hits", index=134, line=12, column=31, role=Read, code=Ordinary}
+uses	20	{name="word", index=140, line=13, column=7, role=Read, code=Ordinary}
+uses	21	{name="hits", index=144, line=13, column=22, role=Updated, code=Ordinary}
+uses	22	{name="print_line", index=148, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="hits", index=151, line=15, column=15, role=Read, code=Ordinary}
+uses	24	{name="b", index=157, line=16, column=9, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=163, line=18, column=5, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=173, line=21, column=5, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -59,15 +53,9 @@ loops	0	{first=105, past=148}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=10, first=121, past=148}
-sites	8
-sites	0	{index=18, kind=Called("log")}
-sites	1	{index=39, kind=Called("log")}
-sites	2	{index=68, kind=Called("log")}
-sites	3	{index=122, kind=Grown("word")}
-sites	4	{index=134, kind=GrownBy("hits")}
-sites	5	{index=150, kind=Called("log")}
-sites	6	{index=165, kind=Called("log")}
-sites	7	{index=177, kind=Called("log")}
+sites	2
+sites	0	{index=122, kind=Grown("word")}
+sites	1	{index=134, kind=GrownBy("hits")}
 cost_claims	0
 loop_claims	0
 sizes	0

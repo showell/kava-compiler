@@ -24,4 +24,7 @@ const checksum           = { sum: 7 };
 add(      checksum, "harbor");
 const ticks = counter();
 ticks();
-console.log(checksum.sum, ticks(), byAge(40, 30));
+print_untyped(checksum.sum, ticks(), byAge(40, 30));
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

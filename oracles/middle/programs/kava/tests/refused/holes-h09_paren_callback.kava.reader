@@ -7,25 +7,23 @@ checked_edits	5
 checked_edits	0	{start=171, end=176, text=""}
 checked_edits	1	{start=189, end=196, text=""}
 checked_edits	2	{start=203, end=203, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-h09_paren_callback.kava, line 3)\");"}
-checked_edits	3	{start=263, end=269, text="{ const result ="}
-checked_edits	4	{start=280, end=280, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h09_paren_callback.kava, line 2)\"); return result; }"}
+checked_edits	3	{start=267, end=273, text="{ const result ="}
+checked_edits	4	{start=284, end=284, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h09_paren_callback.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	15
+uses	13
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=18, line=4, column=3, role=Read, code=Ordinary}
 uses	3	{name="forEach", index=20, line=4, column=6, role=Field, code=Ordinary}
 uses	4	{name="v", index=24, line=4, column=16, role=Bound, code=Ordinary}
 uses	5	{name="i", index=26, line=4, column=19, role=Bound, code=Ordinary}
-uses	6	{name="console", index=30, line=5, column=5, role=Read, code=Ordinary}
-uses	7	{name="log", index=32, line=5, column=13, role=Field, code=Ordinary}
-uses	8	{name="v", index=34, line=5, column=17, role=Read, code=Ordinary}
-uses	9	{name="i", index=36, line=5, column=21, role=Read, code=Ordinary}
-uses	10	{name="xs", index=44, line=7, column=10, role=Read, code=Ordinary}
-uses	11	{name="length", index=46, line=7, column=13, role=Field, code=Ordinary}
-uses	12	{name="console", index=49, line=9, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=51, line=9, column=9, role=Field, code=Ordinary}
-uses	14	{name="g", index=53, line=9, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=30, line=5, column=5, role=Read, code=Ordinary}
+uses	7	{name="v", index=33, line=5, column=19, role=Read, code=Ordinary}
+uses	8	{name="i", index=35, line=5, column=23, role=Read, code=Ordinary}
+uses	9	{name="xs", index=44, line=7, column=10, role=Read, code=Ordinary}
+uses	10	{name="length", index=46, line=7, column=13, role=Field, code=Ordinary}
+uses	11	{name="print_line", index=49, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="g", index=52, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0
@@ -35,10 +33,8 @@ bodies	2
 bodies	0	{first=30, past=39}
 bodies	1	{first=7, past=48}
 loop_bodies	0
-sites	3
+sites	1
 sites	0	{index=20, kind=Called("forEach")}
-sites	1	{index=32, kind=Called("log")}
-sites	2	{index=51, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

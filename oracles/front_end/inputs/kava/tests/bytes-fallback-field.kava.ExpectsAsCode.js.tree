@@ -160,84 +160,100 @@ a	68	1	False
 a	63	4	13	3
 n	41	statements	Expression
 n	69	1	Call
-n	70	1	Member
-n	71	1	Name
-a	72	1	console
-a	72	2	Global	0
-a	72	3	14	3
-a	71	2	log
-a	71	3	14	10
+n	70	1	Name
+a	71	1	print_line
+a	71	2	Global	19
+a	71	3	14	3
 n	70	2	Single
-n	73	1	Member
+n	72	1	Template
+a	73	1	
+a	73	1	 
+a	73	1	 
+a	73	1	 
+a	73	1	 
+a	73	1	
+n	73	2	Member
 n	74	1	Member
 n	75	1	Name
 a	76	1	o
 a	76	2	Local	0	0
-a	76	3	14	15
+a	76	3	14	17
 a	75	2	f
-a	75	3	14	16
+a	75	3	14	18
 a	74	2	length
-a	74	3	14	18
-n	70	2	Single
-n	77	1	Index
-n	78	1	Member
-n	79	1	Name
-a	80	1	o
-a	80	2	Local	0	0
-a	80	3	14	27
-a	79	2	f
-a	79	3	14	28
-n	78	2	Number
-a	81	1	0000000000000000
-a	81	2	Integer
-a	78	3	14	30
-n	70	2	Single
-n	82	1	Index
-n	83	1	Member
-n	84	1	Name
-a	85	1	o
-a	85	2	Local	0	0
-a	85	3	14	35
-a	84	2	f
-a	84	3	14	36
-n	83	2	Number
-a	86	1	4008000000000000
-a	86	2	Integer
-a	83	3	14	38
-n	70	2	Single
-n	87	1	Call
-n	88	1	Member
-n	89	1	Member
-n	90	1	Name
-a	91	1	o
-a	91	2	Local	0	0
-a	91	3	14	43
-a	90	2	f
-a	90	3	14	44
-a	89	2	join
-a	89	3	14	46
-n	88	2	Single
-n	92	1	Text
-a	93	1	
+a	74	3	14	20
+n	73	2	Index
+n	77	1	Member
+n	78	1	Name
+a	79	1	o
+a	79	2	Local	0	0
+a	79	3	14	31
+a	78	2	f
+a	78	3	14	32
+n	77	2	Number
+a	80	1	0000000000000000
+a	80	2	Integer
+a	77	3	14	34
+n	73	2	Index
+n	81	1	Member
+n	82	1	Name
+a	83	1	o
+a	83	2	Local	0	0
+a	83	3	14	41
+a	82	2	f
+a	82	3	14	42
+n	81	2	Number
+a	84	1	4008000000000000
+a	84	2	Integer
+a	81	3	14	44
+n	73	2	Call
+n	85	1	Member
+n	86	1	Member
+n	87	1	Name
+a	88	1	o
+a	88	2	Local	0	0
 a	88	3	14	51
-n	70	2	Single
-n	94	1	Name
-a	95	1	o
-a	95	2	Local	0	0
-a	95	3	14	57
-a	70	3	14	14
+a	87	2	f
+a	87	3	14	52
+a	86	2	join
+a	86	3	14	54
+n	85	2	Single
+n	89	1	Text
+a	90	1	
+a	85	3	14	59
+n	73	2	Call
+n	91	1	Member
+n	92	1	Member
+n	93	1	Name
+a	94	1	o
+a	94	2	Local	0	0
+a	94	3	14	67
+a	93	2	f
+a	93	3	14	68
+a	92	2	join
+a	92	3	14	70
+n	91	2	Single
+n	95	1	Text
+a	96	1	,
+a	91	3	14	75
+a	73	3	14	15
+a	73	3	14	29
+a	73	3	14	39
+a	73	3	14	49
+a	73	3	14	65
+a	70	3	14	13
 a	41	capture	CapturesNothing
 a	41	form	Ordinary
 a	41	at	10	1
 a	40	2	Local	0	1
 n	1	statements	Expression
-n	96	1	Call
-n	97	1	Name
-a	98	1	main
-a	98	2	Local	0	1
-a	98	3	16	1
-a	97	3	16	5
-n	1	scoping	Scoped
-a	99	1	grown
+n	97	1	Call
+n	98	1	Name
 a	99	1	main
+a	99	2	Local	0	1
+a	99	3	16	1
+a	98	3	16	5
+n	1	scoping	Scoped
+a	100	1	grown
+a	100	1	main
 a	1	capture	Captures

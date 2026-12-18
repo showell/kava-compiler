@@ -70,21 +70,22 @@ a	3	at	2	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	34	1	Call
-n	35	1	Member
-n	36	1	Name
-a	37	1	console
-a	37	2	Global	0
-a	37	3	8	1
-a	36	2	log
-a	36	3	8	8
+n	35	1	Name
+a	36	1	print_line
+a	36	2	Global	19
+a	36	3	8	1
 n	35	2	Single
-n	38	1	Call
+n	37	1	Template
+a	38	1	
+a	38	1	
+n	38	2	Call
 n	39	1	Name
 a	40	1	g
 a	40	2	Local	0	0
-a	40	3	8	13
-a	39	3	8	14
-a	35	3	8	12
+a	40	3	8	15
+a	39	3	8	16
+a	38	3	8	13
+a	35	3	8	11
 n	1	scoping	Scoped
 a	41	1	g
 a	1	capture	Captures

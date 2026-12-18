@@ -14,9 +14,9 @@ declaration 5 9:10
 33  Call 11:10
 37  Call 12:7
 39  UpdateLocal 9:28
-43  MethodLookup 14:12
-47  Binary 14:50
-49  Binary 14:58
-50  CallMethod 14:12
+46  Binary 14:49
+48  Binary 14:57
+49  TemplatePart 14:40
+50  Call 14:11
 frame none
 [exit 0]

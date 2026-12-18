@@ -7,4 +7,4 @@ function g()      {
   });
   return s.size;
 }
-console.log(g());
+print_line(`${g()}`);

@@ -8,4 +8,4 @@ function f(own s) {
   }
   return t;
 }
-console.log(f("a"));
+print_line(`${f("a")}`);

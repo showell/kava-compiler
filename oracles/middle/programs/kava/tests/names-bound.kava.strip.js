@@ -9,9 +9,9 @@ function keep(text) {
 let x = ["a"];
 {
   const x = ["b"];
-  console.log(x.length);
+  console.log(`${x.length}`);
 }
-console.log(keep(x));
+console.log(`${keep(x)}`);
 
 // The block's `f` is called early; the top-level `f`, after `K`.
 function f() {
@@ -19,17 +19,17 @@ function f() {
 }
 {
   const f = () => 1;
-  console.log(f());
+  console.log(`${f()}`);
 }
 const K = 5;
-console.log(f());
+console.log(`${f()}`);
 
 // A body that declares a name the `ensures` doesn't read.
 function g(n) {
   {
     const m = 1000;
-    console.log(m);
+    console.log(`${m}`);
   }
   return n;
 }
-console.log(g(4));
+console.log(`${g(4)}`);

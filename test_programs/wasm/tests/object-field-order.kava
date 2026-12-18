@@ -3,25 +3,25 @@
 // `{ x, y }` is declared evaluates its values in its own order and stores
 // each at its field's entry, and a value flows between the two orders.
 function f(): number {
-  console.log("f");
+  print_line("f");
   return 1;
 }
 function g(): number {
-  console.log("g");
+  print_line("g");
   return 2;
 }
 const p: { x: number, y: number } = { y: f(), x: g() };
-console.log(p.x, p.y);
+print_line(`${p.x} ${p.y}`);
 function joined(q: { y: number, x: number }): number {
   return q.x * 10 + q.y;
 }
-console.log(joined(p));
+print_line(`${joined(p)}`);
 const r: { y: number, x: number } = { x: 5, y: 6 };
-console.log(joined(r), r.x, r.y);
+print_line(`${joined(r)} ${r.x} ${r.y}`);
 const points: { x: number, y: number }[] = [p, r, { y: 8, x: 9 }];
 let t: number = 0;
 for (const q of points) t = t + q.x * 100 + q.y;
-console.log(t, points.length);
+print_line(`${t} ${points.length}`);
 const same: { y: number, x: number } = p;
 same.y = 7;
-console.log(p.y, same.x, joined(same));
+print_line(`${p.y} ${same.x} ${joined(same)}`);

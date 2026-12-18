@@ -3,10 +3,9 @@ file	"empty_functions.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	3
+uses	2
 uses	0	{name="f_K", index=1, line=18, column=10, role=Bound, code=Ordinary}
-uses	1	{name="console", index=6, line=20, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=8, line=20, column=9, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=6, line=20, column=1, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -14,8 +13,7 @@ loops	0
 bodies	1
 bodies	0	{first=5, past=5}
 loop_bodies	0
-sites	1
-sites	0	{index=8, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

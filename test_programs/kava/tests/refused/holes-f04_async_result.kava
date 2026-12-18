@@ -6,6 +6,6 @@ async function u() {
 async function w() {
   const a = await u();
   a.length = 9;
-  console.log(XS.length);
+  print_line(`${XS.length}`);
 }
 w();

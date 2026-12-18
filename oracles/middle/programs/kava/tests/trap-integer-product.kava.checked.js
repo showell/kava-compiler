@@ -5,7 +5,7 @@ function kept(x) {
 }
 const under = kept(94906265); if (!($kava_is_i64(under))) $kava_fail("kava: type under: i64 failed (trap-integer-product.kava, line 6)");
 const over = kept(94906267); if (!($kava_is_i64(over))) $kava_fail("kava: type over: i64 failed (trap-integer-product.kava, line 7)");
-console.log($kava_i64(under * under, "`*`", "trap-integer-product.kava, line 8, column 19"));
+console.log($kava_i64(under * under, "`*`", "trap-integer-product.kava, line 8, column 21"));
 let product = kept(1); if (!($kava_is_i64(product))) $kava_fail("kava: type product: i64 failed (trap-integer-product.kava, line 9)");
 product = $kava_i64(product * ( over), "`*=`", "trap-integer-product.kava, line 10, column 9");
 product = $kava_i64(product * ( over), "`*=`", "trap-integer-product.kava, line 11, column 9");

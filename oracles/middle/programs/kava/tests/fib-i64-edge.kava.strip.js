@@ -15,5 +15,5 @@ function fib(n) {
   }
   return b;
 }
-console.log(fib(78));
-console.log(fib(79));
+console.log(`${fib(78)}`);
+console.log(`${fib(79)}`);

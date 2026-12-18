@@ -3,7 +3,7 @@
 // after it, since it runs when it is called (general policy: only
 // straight-line reads before a declaration are refused).
 const first = { a: 2, b: 3 };
-console.log(double(first.a));
+console.log(`${double(first.a)}`);
 
 function double(x) {
   return x * 2;
@@ -12,4 +12,4 @@ function sum(p) {
   return p.a + p.b + extra;
 }
 const extra = 1;
-console.log(sum(first));
+console.log(`${sum(first)}`);

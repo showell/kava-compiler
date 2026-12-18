@@ -17,8 +17,8 @@ trap	12	22	18	Divided	i64
 trap	13	23	29	Remainder	i64
 trap	14	24	47	Divided	i64
 trap	15	24	72	Remainder	i64
-trap	16	32	32	Negated	i64
-trap	17	32	67	Negated	i64
+trap	16	32	36	Negated	i64
+trap	17	32	75	Negated	i64
 trap	18	35	38	Stepped(Increment, Postfix)	i64
 trap	19	35	61	Overflow	i64
 trap	20	35	66	Remainder	i64
@@ -98,13 +98,13 @@ expression	52	29	39	Call	string
 expression	53	29	43	Binary	string
 expression	54	29	49	Binary	string
 expression	55	29	60	Call	string
-expression	56	30	23	Call	string
-expression	57	32	18	Call	string
-expression	58	32	31	Call	string
-expression	59	32	32	Unary	i64
-expression	60	32	49	Call	string
-expression	61	32	66	Call	string
-expression	62	32	67	Unary	i64
+expression	56	30	22	Call	string
+expression	57	32	20	Call	string
+expression	58	32	35	Call	string
+expression	59	32	36	Unary	i64
+expression	60	32	55	Call	string
+expression	61	32	74	Call	string
+expression	62	32	75	Unary	i64
 expression	63	33	23	ArrayLit	Items(i64)
 expression	64	35	22	Unary	i64
 expression	65	35	32	Binary	boolean

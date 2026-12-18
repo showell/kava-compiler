@@ -2,233 +2,201 @@ kava-tree 1
 n	0	program	Block
 n	1	statements	Expression
 n	2	1	Call
-n	3	1	Member
-n	4	1	Name
-a	5	1	console
-a	5	2	Global	0
-a	5	3	3	1
-a	4	2	log
-a	4	3	3	8
+n	3	1	Name
+a	4	1	print_line
+a	4	2	Global	19
+a	4	3	3	1
 n	3	2	Single
-n	6	1	Text
-a	7	1	a
-n	3	2	Single
-n	8	1	Number
-a	9	1	3ff0000000000000
+n	5	1	Template
+a	6	1	a 
+a	6	1	 b 
+a	6	1	 
+a	6	1	
+n	6	2	Number
+a	7	1	3ff0000000000000
+a	7	2	Integer
+n	6	2	Unary
+a	8	1	Negate
+n	8	2	Number
+a	9	1	0000000000000000
 a	9	2	Integer
-n	3	2	Single
-n	10	1	Text
-a	11	1	b
-n	3	2	Single
-n	12	1	Unary
-a	13	1	Negate
-n	13	2	Number
-a	14	1	0000000000000000
-a	14	2	Integer
-a	13	3	3	26
-n	3	2	Single
-n	15	1	Name
-a	16	1	NaN
-a	16	2	Global	6
-a	16	3	3	30
-a	3	3	3	12
+a	8	3	3	24
+n	6	2	Name
+a	10	1	NaN
+a	10	2	Global	6
+a	10	3	3	30
+a	6	3	3	15
+a	6	3	3	22
+a	6	3	3	28
+a	3	3	3	11
 n	1	statements	Expression
-n	17	1	Call
-n	18	1	Member
+n	11	1	Call
+n	12	1	Name
+a	13	1	print_line
+a	13	2	Global	19
+a	13	3	4	1
+n	12	2	Single
+n	14	1	Template
+a	15	1	
+a	15	1	 two 
+a	15	1	
+n	15	2	Number
+a	16	1	3ff0000000000000
+a	16	2	Integer
+n	15	2	Number
+a	17	1	4008000000000000
+a	17	2	Integer
+a	15	3	4	13
+a	15	3	4	22
+a	12	3	4	11
+n	1	statements	Expression
+n	18	1	Call
 n	19	1	Name
-a	20	1	console
-a	20	2	Global	0
-a	20	3	4	1
-a	19	2	log
-a	19	3	4	8
-n	18	2	Single
-n	21	1	Number
-a	22	1	3ff0000000000000
-a	22	2	Integer
-n	18	2	Single
-n	23	1	Text
-a	24	1	two
-n	18	2	Single
-n	25	1	Number
-a	26	1	4008000000000000
-a	26	2	Integer
-a	18	3	4	12
+a	20	1	print_line
+a	20	2	Global	19
+a	20	3	5	1
+n	19	2	Single
+n	21	1	Text
+a	22	1	
+a	19	3	5	11
 n	1	statements	Expression
-n	27	1	Call
-n	28	1	Member
+n	23	1	Call
+n	24	1	Name
+a	25	1	print_line
+a	25	2	Global	19
+a	25	3	6	1
+n	24	2	Single
+n	26	1	Template
+a	27	1	 
+a	24	3	6	11
+n	1	statements	Expression
+n	28	1	Call
 n	29	1	Name
-a	30	1	console
-a	30	2	Global	0
-a	30	3	5	1
-a	29	2	log
-a	29	3	5	8
-n	28	2	Single
-n	31	1	Text
-a	32	1	
-a	28	3	5	12
+a	30	1	print_line
+a	30	2	Global	19
+a	30	3	7	1
+n	29	2	Single
+n	31	1	Template
+a	32	1	x 
+a	29	3	7	11
 n	1	statements	Expression
 n	33	1	Call
-n	34	1	Member
-n	35	1	Name
-a	36	1	console
-a	36	2	Global	0
-a	36	3	6	1
-a	35	2	log
-a	35	3	6	8
+n	34	1	Name
+a	35	1	print_line
+a	35	2	Global	19
+a	35	3	8	1
 n	34	2	Single
-n	37	1	Text
-a	38	1	
-n	34	2	Single
-n	39	1	Text
-a	40	1	
-a	34	3	6	12
+n	36	1	Template
+a	37	1	héllo wörld 日本 😀
+a	34	3	8	11
 n	1	statements	Expression
-n	41	1	Call
-n	42	1	Member
-n	43	1	Name
-a	44	1	console
-a	44	2	Global	0
-a	44	3	7	1
-a	43	2	log
-a	43	3	7	8
-n	42	2	Single
-n	45	1	Text
-a	46	1	x
-n	42	2	Single
-n	47	1	Text
-a	48	1	
-a	42	3	7	12
-n	1	statements	Expression
-n	49	1	Call
-n	50	1	Member
-n	51	1	Name
-a	52	1	console
-a	52	2	Global	0
-a	52	3	8	1
-a	51	2	log
-a	51	3	8	8
-n	50	2	Single
-n	53	1	Text
-a	54	1	héllo wörld
-n	50	2	Single
-n	55	1	Text
-a	56	1	日本
-n	50	2	Single
-n	57	1	Text
-a	58	1	😀
-a	50	3	8	12
-n	1	statements	Expression
-n	59	1	Call
-n	60	1	Member
-n	61	1	Name
-a	62	1	console
-a	62	2	Global	0
-a	62	3	9	1
-a	61	2	log
-a	61	3	9	8
-n	60	2	Single
-n	63	1	Text
-a	64	1	tab\there
-n	60	2	Single
-n	65	1	Text
-a	66	1	  spaced  
-a	60	3	9	12
+n	38	1	Call
+n	39	1	Name
+a	40	1	print_line
+a	40	2	Global	19
+a	40	3	9	1
+n	39	2	Single
+n	41	1	Template
+a	42	1	tab\there   spaced  
+a	39	3	9	11
 n	1	statements	Declare
-a	67	1	Let
-n	67	2	Declarator
-n	68	pattern	Leaf
-n	69	1	ToName
-a	70	1	total
-a	70	2	Local	0	0
-a	70	3	10	5
-n	68	init	Initialized
-n	71	1	Number
-a	72	1	0000000000000000
-a	72	2	Integer
-a	68	at	10	5
+a	43	1	Let
+n	43	2	Declarator
+n	44	pattern	Leaf
+n	45	1	ToName
+a	46	1	total
+a	46	2	Local	0	0
+a	46	3	10	5
+n	44	init	Initialized
+n	47	1	Number
+a	48	1	0000000000000000
+a	48	2	Integer
+a	44	at	10	5
 n	1	statements	For
-n	73	1	ForLoop
-a	74	names	i
-n	74	init	Declare
-a	75	1	Let
-n	75	2	Declarator
-n	76	pattern	Leaf
-n	77	1	ToName
+n	49	1	ForLoop
+a	50	names	i
+n	50	init	Declare
+a	51	1	Let
+n	51	2	Declarator
+n	52	pattern	Leaf
+n	53	1	ToName
+a	54	1	i
+a	54	2	Local	0	0
+a	54	3	11	10
+n	52	init	Initialized
+n	55	1	Number
+a	56	1	3ff0000000000000
+a	56	2	Integer
+a	52	at	11	10
+n	50	test	Tested
+n	57	1	Binary
+a	58	1	LessOrEqual
+n	58	2	Name
+a	59	1	i
+a	59	2	Local	0	0
+a	59	3	11	22
+n	58	3	Number
+a	60	1	4008000000000000
+a	60	2	Integer
+a	58	4	11	24
+n	50	update	Updated
+n	61	1	Update
+n	62	1	ToName
+a	63	1	i
+a	63	2	Local	0	0
+a	63	3	11	30
+a	62	2	Increment
+a	62	3	Postfix
+a	62	4	11	30
+n	50	body	BlockStatement
+n	64	1	Block
+n	65	statements	Expression
+n	66	1	Assign
+n	67	1	ToName
+a	68	1	total
+a	68	2	Local	1	0
+a	68	3	12	3
+a	67	2	Combine	Add
+n	67	3	Name
+a	69	1	i
+a	69	2	Local	0	0
+a	69	3	12	12
+a	67	4	12	3
+n	65	statements	Expression
+n	70	1	Call
+n	71	1	Name
+a	72	1	print_line
+a	72	2	Global	19
+a	72	3	13	3
+n	71	2	Single
+n	73	1	Template
+a	74	1	
+a	74	1	 
+a	74	1	
+n	74	2	Binary
+a	75	1	Add
+n	75	2	Binary
+a	76	1	Add
+n	76	2	Text
+a	77	1	step 
+n	76	3	Name
 a	78	1	i
 a	78	2	Local	0	0
-a	78	3	11	10
-n	76	init	Initialized
-n	79	1	Number
-a	80	1	3ff0000000000000
-a	80	2	Integer
-a	76	at	11	10
-n	74	test	Tested
-n	81	1	Binary
-a	82	1	LessOrEqual
-n	82	2	Name
-a	83	1	i
-a	83	2	Local	0	0
-a	83	3	11	22
-n	82	3	Number
-a	84	1	4008000000000000
-a	84	2	Integer
-a	82	4	11	24
-n	74	update	Updated
-n	85	1	Update
-n	86	1	ToName
-a	87	1	i
-a	87	2	Local	0	0
-a	87	3	11	30
-a	86	2	Increment
-a	86	3	Postfix
-a	86	4	11	30
-n	74	body	BlockStatement
-n	88	1	Block
-n	89	statements	Expression
-n	90	1	Assign
-n	91	1	ToName
-a	92	1	total
-a	92	2	Local	1	0
-a	92	3	12	3
-a	91	2	Combine	Add
-n	91	3	Name
-a	93	1	i
-a	93	2	Local	0	0
-a	93	3	12	12
-a	91	4	12	3
-n	89	statements	Expression
-n	94	1	Call
-n	95	1	Member
-n	96	1	Name
-a	97	1	console
-a	97	2	Global	0
-a	97	3	13	3
-a	96	2	log
-a	96	3	13	10
-n	95	2	Single
-n	98	1	Binary
-a	99	1	Add
-n	99	2	Binary
-a	100	1	Add
-n	100	2	Text
-a	101	1	step 
-n	100	3	Name
-a	102	1	i
-a	102	2	Local	0	0
-a	102	3	13	25
-a	100	4	13	23
-n	99	3	Text
-a	103	1	:
-a	99	4	13	27
-n	95	2	Single
-n	104	1	Name
-a	105	1	total
-a	105	2	Local	1	0
-a	105	3	13	34
-a	95	3	13	14
-n	89	scoping	Unscoped
-a	89	capture	CapturesNothing
-a	74	capture	CapturesNothing
+a	78	3	13	27
+a	76	4	13	25
+n	75	3	Text
+a	79	1	:
+a	75	4	13	29
+n	74	2	Name
+a	80	1	total
+a	80	2	Local	1	0
+a	80	3	13	38
+a	74	3	13	15
+a	74	3	13	36
+a	71	3	13	13
+n	65	scoping	Unscoped
+a	65	capture	CapturesNothing
+a	50	capture	CapturesNothing
 n	1	scoping	Scoped
-a	107	1	total
+a	82	1	total
 a	1	capture	CapturesNothing

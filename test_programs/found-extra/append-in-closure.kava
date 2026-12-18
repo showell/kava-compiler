@@ -5,4 +5,4 @@ const add = () => {
   s += "b";
   return s.length;
 };
-console.log(add());
+print_line(`${add()}`);

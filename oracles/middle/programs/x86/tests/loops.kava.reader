@@ -3,7 +3,7 @@ file	"loops.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	52
+uses	50
 uses	0	{name="twice", index=1, line=1, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=4, line=1, column=16, role=Bound, code=Ordinary}
 uses	2	{name="x", index=7, line=1, column=22, role=Read, code=Ordinary}
@@ -41,21 +41,19 @@ uses	33	{name="whole", index=133, line=29, column=12, role=Read, code=Ordinary}
 uses	34	{name="x", index=137, line=29, column=25, role=Read, code=Ordinary}
 uses	35	{name="whole", index=140, line=30, column=7, role=Updated, code=Ordinary}
 uses	36	{name="whole", index=147, line=33, column=10, role=Read, code=Ordinary}
-uses	37	{name="console", index=150, line=35, column=1, role=Read, code=Ordinary}
-uses	38	{name="log", index=152, line=35, column=9, role=Field, code=Ordinary}
-uses	39	{name="first_over", index=154, line=35, column=13, role=Read, code=Ordinary}
-uses	40	{name="twice", index=159, line=35, column=31, role=Read, code=Ordinary}
-uses	41	{name="collatz_steps", index=164, line=35, column=42, role=Read, code=Ordinary}
-uses	42	{name="i", index=173, line=36, column=10, role=Bound, code=Ordinary}
-uses	43	{name="i", index=177, line=36, column=17, role=Read, code=Ordinary}
-uses	44	{name="i", index=181, line=36, column=24, role=Updated, code=Ordinary}
-uses	45	{name="console", index=185, line=37, column=3, role=Read, code=Ordinary}
-uses	46	{name="log", index=187, line=37, column=11, role=Field, code=Ordinary}
-uses	47	{name="i", index=189, line=37, column=15, role=Read, code=Ordinary}
-uses	48	{name="i", index=191, line=37, column=18, role=Read, code=Ordinary}
-uses	49	{name="i", index=193, line=37, column=22, role=Read, code=Ordinary}
-uses	50	{name="i", index=195, line=37, column=25, role=Read, code=Ordinary}
-uses	51	{name="i", index=199, line=37, column=36, role=Read, code=Ordinary}
+uses	37	{name="print_line", index=150, line=35, column=1, role=Read, code=Ordinary}
+uses	38	{name="first_over", index=153, line=35, column=15, role=Read, code=Ordinary}
+uses	39	{name="twice", index=158, line=35, column=35, role=Read, code=Ordinary}
+uses	40	{name="collatz_steps", index=163, line=35, column=48, role=Read, code=Ordinary}
+uses	41	{name="i", index=173, line=36, column=10, role=Bound, code=Ordinary}
+uses	42	{name="i", index=177, line=36, column=17, role=Read, code=Ordinary}
+uses	43	{name="i", index=181, line=36, column=24, role=Updated, code=Ordinary}
+uses	44	{name="print_line", index=185, line=37, column=3, role=Read, code=Ordinary}
+uses	45	{name="i", index=188, line=37, column=17, role=Read, code=Ordinary}
+uses	46	{name="i", index=190, line=37, column=22, role=Read, code=Ordinary}
+uses	47	{name="i", index=192, line=37, column=26, role=Read, code=Ordinary}
+uses	48	{name="i", index=194, line=37, column=31, role=Read, code=Ordinary}
+uses	49	{name="i", index=198, line=37, column=42, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	73
@@ -76,10 +74,8 @@ loop_bodies	0	{line=4, first=26, past=45}
 loop_bodies	1	{line=15, first=71, past=109}
 loop_bodies	2	{line=29, first=139, past=145}
 loop_bodies	3	{line=36, first=184, past=205}
-sites	3
+sites	1
 sites	0	{index=140, kind=Grown("whole")}
-sites	1	{index=152, kind=Called("log")}
-sites	2	{index=187, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

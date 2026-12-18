@@ -4,4 +4,4 @@ own const m: Map<string, number[]> = new Map();
 own let a: number[] = [1];
 m.set("a", own a);
 const row: number[] = m.take("b");
-console.log(row);
+print_line(row.join(","));

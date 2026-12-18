@@ -7,6 +7,6 @@ function main() {
   const a = g();
   a.push(8);
   const b = [1, 2];
-  console.log(a[0], a[1], a[2], a.length, b[1]);
+  console.log(`${a[0]} ${a[1]} ${a[2]} ${a.length} ${b[1]}`);
 }
 main();

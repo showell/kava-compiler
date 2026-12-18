@@ -300,19 +300,23 @@ a	77	at	36	1
 a	76	2	Local	0	7
 n	1	statements	Expression
 n	113	1	Call
-n	114	1	Member
-n	115	1	Name
-a	116	1	console
-a	116	2	Global	0
-a	116	3	42	1
-a	115	2	log
-a	115	3	42	8
+n	114	1	Name
+a	115	1	print_line
+a	115	2	Global	19
+a	115	3	42	1
 n	114	2	Single
-n	117	1	Call
+n	116	1	Template
+a	117	1	
+a	117	1	 
+a	117	1	 
+a	117	1	 
+a	117	1	 
+a	117	1	
+n	117	2	Call
 n	118	1	Name
 a	119	1	gap
 a	119	2	Local	0	2
-a	119	3	42	13
+a	119	3	42	15
 n	118	2	Single
 n	120	1	Number
 a	121	1	4008000000000000
@@ -321,84 +325,85 @@ n	118	2	Single
 n	122	1	Number
 a	123	1	401c000000000000
 a	123	2	Integer
-a	118	3	42	16
-n	114	2	Single
-n	124	1	Call
-n	125	1	Name
-a	126	1	first_clipped
-a	126	2	Local	0	3
-a	126	3	42	24
-n	125	2	Single
-n	127	1	ArrayLit
-n	128	1	Single
-n	129	1	Unary
-a	130	1	Negate
-n	130	2	Number
-a	131	1	4014000000000000
-a	131	2	Integer
-a	130	3	42	39
-n	128	1	Single
-n	132	1	Number
-a	133	1	4000000000000000
-a	133	2	Integer
-a	128	2	42	38
-a	125	3	42	37
-n	114	2	Single
-n	134	1	Call
-n	135	1	Name
-a	136	1	first_clipped
-a	136	2	Local	0	3
-a	136	3	42	48
-n	135	2	Single
-n	137	1	ArrayLit
-n	138	1	Single
-n	139	1	Number
-a	140	1	4022000000000000
-a	140	2	Integer
-a	138	2	42	62
-a	135	3	42	61
-n	114	2	Single
-n	141	1	Call
-n	142	1	Name
-a	143	1	steps
-a	143	2	Local	0	5
-a	143	3	42	68
-a	142	3	42	73
-n	114	2	Single
-n	144	1	Call
-n	145	1	Name
-a	146	1	low_bytes
-a	146	2	Local	0	7
-a	146	3	42	77
-n	145	2	Single
-n	147	1	ArrayLit
-n	148	1	Single
-n	149	1	Binary
-a	150	1	Add
+a	118	3	42	18
+n	117	2	Call
+n	124	1	Name
+a	125	1	first_clipped
+a	125	2	Local	0	3
+a	125	3	42	28
+n	124	2	Single
+n	126	1	ArrayLit
+n	127	1	Single
+n	128	1	Unary
+a	129	1	Negate
+n	129	2	Number
+a	130	1	4014000000000000
+a	130	2	Integer
+a	129	3	42	43
+n	127	1	Single
+n	131	1	Number
+a	132	1	4000000000000000
+a	132	2	Integer
+a	127	2	42	42
+a	124	3	42	41
+n	117	2	Call
+n	133	1	Name
+a	134	1	first_clipped
+a	134	2	Local	0	3
+a	134	3	42	54
+n	133	2	Single
+n	135	1	ArrayLit
+n	136	1	Single
+n	137	1	Number
+a	138	1	4022000000000000
+a	138	2	Integer
+a	136	2	42	68
+a	133	3	42	67
+n	117	2	Call
+n	139	1	Name
+a	140	1	steps
+a	140	2	Local	0	5
+a	140	3	42	76
+a	139	3	42	81
+n	117	2	Call
+n	141	1	Name
+a	142	1	low_bytes
+a	142	2	Local	0	7
+a	142	3	42	87
+n	141	2	Single
+n	143	1	ArrayLit
+n	144	1	Single
+n	145	1	Binary
+a	146	1	Add
+n	146	2	Number
+a	147	1	4070000000000000
+a	147	2	Integer
+n	146	3	Number
+a	148	1	401c000000000000
+a	148	2	Integer
+a	146	4	42	102
+n	144	1	Single
+n	149	1	Unary
+a	150	1	Negate
 n	150	2	Number
-a	151	1	4070000000000000
+a	151	1	3ff0000000000000
 a	151	2	Integer
-n	150	3	Number
-a	152	1	401c000000000000
-a	152	2	Integer
-a	150	4	42	92
-n	148	1	Single
-n	153	1	Unary
-a	154	1	Negate
-n	154	2	Number
-a	155	1	3ff0000000000000
-a	155	2	Integer
-a	154	3	42	97
-a	148	2	42	87
-a	145	3	42	86
-a	114	3	42	12
+a	150	3	42	107
+a	144	2	42	97
+a	141	3	42	96
+a	117	3	42	13
+a	117	3	42	26
+a	117	3	42	52
+a	117	3	42	74
+a	117	3	42	85
+a	114	3	42	11
 n	1	scoping	Scoped
-a	156	1	STEP
-a	156	1	TWICE
-a	156	1	gap
-a	156	1	first_clipped
-a	156	1	positive
-a	156	1	steps
-a	156	1	byte
-a	156	1	low_bytes
+a	152	1	STEP
+a	152	1	TWICE
+a	152	1	gap
+a	152	1	first_clipped
+a	152	1	positive
+a	152	1	steps
+a	152	1	byte
+a	152	1	low_bytes
 a	1	capture	Captures

@@ -27,19 +27,19 @@ function pairs(flags           )      {
 }
 function main()       {
   const empty            = [];
-  console.log(empty, empty.length, empty.join(","));
+  print_line(`${empty.length} ${empty.join(",")}`);
   const few            = [true, false, true];
-  console.log(few, few.length, few[0], few[1], few[2]);
+  print_line(`${few.join(",")} ${few.length} ${few[0]} ${few[1]} ${few[2]}`);
   few[1] = true;
   few[3] = false;
   few[few.length] = true;
-  console.log(few, few.length, few.join("-"));
+  print_line(`${few.join(",")} ${few.length} ${few.join("-")}`);
   const sizes        = [7, 8, 9, 16, 17, 64, 65];
   for (const n of sizes) {
     const g            = grown(n);
-    console.log(n, g.length, ones(g), pairs(g), g.push(true), g.length, g[n]);
+    print_line(`${n} ${g.length} ${ones(g)} ${pairs(g)} ${g.push(true)} ${g.length} ${g[n]}`);
   }
-  console.log(grown(40));
-  console.log(grown(12).join(""));
+  print_line(grown(40).join(","));
+  print_line(grown(12).join(""));
 }
 main();

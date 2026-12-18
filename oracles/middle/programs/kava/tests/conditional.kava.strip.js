@@ -11,4 +11,4 @@ function origin(p, keep) {
   return keep ? p : { x: 0, y: 0 };
 }
 
-console.log(below([3, 1, 4], 2), below([3, 1, 4], -1), origin({ x: 2, y: 5 }, false));
+console.log(`${below([3, 1, 4], 2).join(",")} ${below([3, 1, 4], -1).length} ${origin({ x: 2, y: 5 }, false).y}`);

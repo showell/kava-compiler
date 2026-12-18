@@ -6,4 +6,4 @@ function head(xs: i64[]): i64 {
   const [first, ...rest] = xs;
   return first + rest.length;
 }
-console.log(head([1, 2]));
+print_line(`${head([1, 2])}`);

@@ -62,11 +62,11 @@ function copied(a, b) {
   return s + a.length;
 }
 const xs = [1, 2, 3];
-console.log(total(xs));
-console.log(grown(xs), xs.length);
-console.log(stored(xs), total(xs));
-console.log(swapped([5, 6], [7, 8, 9]));
-console.log(passed(xs), xs.length);
-console.log(after([1, 2], [3, 4, 5]));
-console.log(untaken([1, 2], [3, 4, 5]));
-console.log(copied([1, 2], [3, 4, 5]));
+console.log(`${total(xs)}`);
+console.log(`${grown(xs)} ${xs.length}`);
+console.log(`${stored(xs)} ${total(xs)}`);
+console.log(`${swapped([5, 6], [7, 8, 9])}`);
+console.log(`${passed(xs)} ${xs.length}`);
+console.log(`${after([1, 2], [3, 4, 5])}`);
+console.log(`${untaken([1, 2], [3, 4, 5])}`);
+console.log(`${copied([1, 2], [3, 4, 5])}`);

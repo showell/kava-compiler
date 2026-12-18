@@ -5,4 +5,4 @@ s += "c";
 own const xs = [[1], [2]];
 const row = xs.take(1);
 const t = s;
-console.log(t, row.length);
+print_line(`${t} ${row.length}`);

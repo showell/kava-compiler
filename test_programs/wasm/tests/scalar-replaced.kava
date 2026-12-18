@@ -38,4 +38,4 @@ function passes(n: i32): number {
   return t;
 }
 const twice: { a: i32, b: i32 } = { a: 1, b: 2, a: 3 };
-console.log(steps(4), texts(3), held(5), passes(10), twice.a, twice.b);
+print_line(`${steps(4)} ${texts(3)} ${held(5)} ${passes(10)} ${twice.a} ${twice.b}`);

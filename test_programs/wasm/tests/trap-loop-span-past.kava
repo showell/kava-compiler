@@ -8,8 +8,8 @@ function added(a: i64[], b: i64[]): void {
 }
 function main(): void {
   const a: i64[] = [1, 2, 3, 4];
-  console.log(a[0]);
+  print_line(`${a[0]}`);
   added(a, [10, 20]);
-  console.log(a[0]);
+  print_line(`${a[0]}`);
 }
 main();

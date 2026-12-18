@@ -10,4 +10,4 @@ function ranked(xs: i64[]): i64 cost linearithmic(xs.length) {
 size ranked(n) {
   return [Array.from({ length: n }, (_, i) => (i * 7) % 13)];
 }
-console.log(ranked([3, 1, 2]));
+print_line(`${ranked([3, 1, 2])}`);

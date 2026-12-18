@@ -2,4 +2,4 @@
 let i = 0;
 i++;
 const n      = i;
-console.log(n);
+print_line(`${n}`);

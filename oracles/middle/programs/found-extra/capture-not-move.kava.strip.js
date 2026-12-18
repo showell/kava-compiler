@@ -6,4 +6,4 @@ function f() {
   const u = t;
   return g() + u.length;
 }
-console.log(f());
+console.log(`${f()}`);

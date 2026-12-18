@@ -11,4 +11,4 @@ const BASE = 7;
 function plusBase(x) {
   return x + BASE;
 }
-console.log(rounds, plusBase(rounds));
+print_line(`${rounds} ${plusBase(rounds)}`);

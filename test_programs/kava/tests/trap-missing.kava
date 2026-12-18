@@ -5,5 +5,5 @@ function balance(m: Map<string, i64>, name: string): i64 {
 }
 const m: Map<string, i64> = new Map();
 m.set("ada", 70);
-console.log(balance(m, "ada"));
-console.log(balance(m, "alan"));
+print_line(`${balance(m, "ada")}`);
+print_line(`${balance(m, "alan")}`);

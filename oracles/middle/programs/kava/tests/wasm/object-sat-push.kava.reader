@@ -109,7 +109,7 @@ checked_edits	63	{start=2372, end=2372, text=" if (!($kava_is_i32(gone))) $kava_
 checked_edits	64	{start=2540, end=2547, text=""}
 checked_edits	65	{start=2558, end=2558, text=" if (!((Array.isArray(pool) && pool.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type pool: i32[] failed (object-sat-push.kava, line 67)\");"}
 body_wraps	0
-uses	208
+uses	207
 uses	0	{name="item", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=9, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=9, column=26, role=Bound, code=Ordinary}
@@ -314,10 +314,9 @@ uses	200	{name="st", index=785, line=68, column=91, role=Read, code=Ordinary}
 uses	201	{name="wlen", index=787, line=68, column=94, role=Field, code=Ordinary}
 uses	202	{name="seed", index=789, line=68, column=100, role=Read, code=Ordinary}
 uses	203	{name="lits", index=791, line=68, column=107, role=Read, code=Ordinary}
-uses	204	{name="console", index=799, line=70, column=3, role=Read, code=Ordinary}
-uses	205	{name="log", index=801, line=70, column=11, role=Field, code=Ordinary}
-uses	206	{name="total", index=803, line=70, column=15, role=Read, code=Ordinary}
-uses	207	{name="main", index=807, line=72, column=1, role=Read, code=Ordinary}
+uses	204	{name="print_line", index=799, line=70, column=3, role=Read, code=Ordinary}
+uses	205	{name="total", index=802, line=70, column=17, role=Read, code=Ordinary}
+uses	206	{name="main", index=807, line=72, column=1, role=Read, code=Ordinary}
 constants	14
 constants	0	19
 constants	1	56
@@ -362,13 +361,12 @@ loop_bodies	5	{line=46, first=465, past=480}
 loop_bodies	6	{line=56, first=621, past=650}
 loop_bodies	7	{line=61, first=666, past=744}
 loop_bodies	8	{line=54, first=593, past=799}
-sites	6
+sites	5
 sites	0	{index=23, kind=Called("slice")}
 sites	1	{index=83, kind=Called("push")}
 sites	2	{index=263, kind=Called("push")}
 sites	3	{index=299, kind=Called("push")}
 sites	4	{index=334, kind=Called("push")}
-sites	5	{index=801, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

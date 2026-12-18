@@ -337,262 +337,303 @@ a	129	2	Decimal
 a	125	4	33	1
 n	1	statements	Expression
 n	130	1	Call
-n	131	1	Member
-n	132	1	Name
-a	133	1	console
-a	133	2	Global	0
-a	133	3	34	1
-a	132	2	log
-a	132	3	34	8
+n	131	1	Name
+a	132	1	print_line
+a	132	2	Global	19
+a	132	3	34	1
 n	131	2	Single
-n	134	1	Call
+n	133	1	Template
+a	134	1	
+a	134	1	 
+a	134	1	 
+a	134	1	 
+a	134	1	 
+a	134	1	
+n	134	2	Call
 n	135	1	Name
 a	136	1	total
 a	136	2	Local	0	0
-a	136	3	34	13
+a	136	3	34	15
 n	135	2	Single
 n	137	1	Name
 a	138	1	xs
 a	138	2	Local	0	5
-a	138	3	34	19
-a	135	3	34	18
-n	131	2	Single
-n	139	1	Member
-n	140	1	Name
-a	141	1	xs
-a	141	2	Local	0	5
-a	141	3	34	24
-a	140	2	length
-a	140	3	34	26
-n	131	2	Single
-n	142	1	Call
-n	143	1	Member
-n	144	1	Name
-a	145	1	xs
-a	145	2	Local	0	5
-a	145	3	34	35
-a	144	2	includes
-a	144	3	34	37
-n	143	2	Single
-n	146	1	Number
-a	147	1	4000000000000000
-a	147	2	Integer
-a	143	3	34	46
-n	131	2	Single
-n	148	1	Call
-n	149	1	Member
-n	150	1	Name
-a	151	1	xs
-a	151	2	Local	0	5
-a	151	3	34	51
-a	150	2	indexOf
-a	150	3	34	53
-n	149	2	Single
-n	152	1	Number
-a	153	1	4008000000000000
-a	153	2	Integer
-a	149	3	34	61
-n	131	2	Single
-n	154	1	Call
-n	155	1	Member
-n	156	1	Name
-a	157	1	xs
-a	157	2	Local	0	5
-a	157	3	34	66
-a	156	2	join
-a	156	3	34	68
-n	155	2	Single
-n	158	1	Text
-a	159	1	-
-a	155	3	34	73
-a	131	3	34	12
+a	138	3	34	21
+a	135	3	34	20
+n	134	2	Member
+n	139	1	Name
+a	140	1	xs
+a	140	2	Local	0	5
+a	140	3	34	28
+a	139	2	length
+a	139	3	34	30
+n	134	2	Call
+n	141	1	Member
+n	142	1	Name
+a	143	1	xs
+a	143	2	Local	0	5
+a	143	3	34	41
+a	142	2	includes
+a	142	3	34	43
+n	141	2	Single
+n	144	1	Number
+a	145	1	4000000000000000
+a	145	2	Integer
+a	141	3	34	52
+n	134	2	Call
+n	146	1	Member
+n	147	1	Name
+a	148	1	xs
+a	148	2	Local	0	5
+a	148	3	34	59
+a	147	2	indexOf
+a	147	3	34	61
+n	146	2	Single
+n	149	1	Number
+a	150	1	4008000000000000
+a	150	2	Integer
+a	146	3	34	69
+n	134	2	Call
+n	151	1	Member
+n	152	1	Name
+a	153	1	xs
+a	153	2	Local	0	5
+a	153	3	34	76
+a	152	2	join
+a	152	3	34	78
+n	151	2	Single
+n	154	1	Text
+a	155	1	-
+a	151	3	34	83
+a	134	3	34	13
+a	134	3	34	26
+a	134	3	34	39
+a	134	3	34	57
+a	134	3	34	74
+a	131	3	34	11
 n	1	statements	Expression
-n	160	1	Call
-n	161	1	Member
+n	156	1	Call
+n	157	1	Name
+a	158	1	print_line
+a	158	2	Global	19
+a	158	3	35	1
+n	157	2	Single
+n	159	1	Call
+n	160	1	Member
+n	161	1	Call
 n	162	1	Name
-a	163	1	console
-a	163	2	Global	0
-a	163	3	35	1
-a	162	2	log
-a	162	3	35	8
-n	161	2	Single
-n	164	1	Call
-n	165	1	Name
-a	166	1	evens
-a	166	2	Local	0	1
-a	166	3	35	13
-n	165	2	Single
-n	167	1	Number
-a	168	1	4022000000000000
-a	168	2	Integer
-a	165	3	35	18
-a	161	3	35	12
+a	163	1	evens
+a	163	2	Local	0	1
+a	163	3	35	12
+n	162	2	Single
+n	164	1	Number
+a	165	1	4022000000000000
+a	165	2	Integer
+a	162	3	35	17
+a	161	2	join
+a	161	3	35	20
+n	160	2	Single
+n	166	1	Text
+a	167	1	,
+a	160	3	35	25
+a	157	3	35	11
 n	1	statements	Declare
-a	169	1	Const
-n	169	2	Declarator
-n	170	pattern	Leaf
-n	171	1	ToName
-a	172	1	account
-a	172	2	Local	0	6
-a	172	3	36	7
-n	170	init	Initialized
-n	173	1	ObjectLit
-n	174	1	Field
-n	175	1	Property
-a	176	key	owner
-n	176	value	Text
-a	177	1	ada
-n	174	1	Field
-n	178	1	Property
-a	179	key	balance
-n	179	value	Number
-a	180	1	4059000000000000
-a	180	2	Integer
-a	170	at	36	7
+a	168	1	Const
+n	168	2	Declarator
+n	169	pattern	Leaf
+n	170	1	ToName
+a	171	1	account
+a	171	2	Local	0	6
+a	171	3	36	7
+n	169	init	Initialized
+n	172	1	ObjectLit
+n	173	1	Field
+n	174	1	Property
+a	175	key	owner
+n	175	value	Text
+a	176	1	ada
+n	173	1	Field
+n	177	1	Property
+a	178	key	balance
+n	178	value	Number
+a	179	1	4059000000000000
+a	179	2	Integer
+a	169	at	36	7
 n	1	statements	Expression
-n	181	1	Call
-n	182	1	Member
-n	183	1	Name
-a	184	1	console
-a	184	2	Global	0
-a	184	3	37	1
-a	183	2	log
-a	183	3	37	8
-n	182	2	Single
+n	180	1	Call
+n	181	1	Name
+a	182	1	print_line
+a	182	2	Global	19
+a	182	3	37	1
+n	181	2	Single
+n	183	1	Template
+a	184	1	
+a	184	1	 
+a	184	1	
+n	184	2	Member
 n	185	1	Call
 n	186	1	Name
 a	187	1	withdraw
 a	187	2	Local	0	2
-a	187	3	37	13
+a	187	3	37	15
 n	186	2	Single
 n	188	1	Name
 a	189	1	account
 a	189	2	Local	0	6
-a	189	3	37	22
+a	189	3	37	24
 n	186	2	Single
 n	190	1	Number
 a	191	1	403e000000000000
 a	191	2	Integer
-a	186	3	37	21
-a	182	3	37	12
-n	1	statements	Expression
+a	186	3	37	23
+a	185	2	owner
+a	185	3	37	36
+n	184	2	Member
 n	192	1	Call
 n	193	1	Name
-a	194	1	deposit
-a	194	2	Local	0	3
-a	194	3	38	1
+a	194	1	withdraw
+a	194	2	Local	0	2
+a	194	3	37	46
 n	193	2	Single
 n	195	1	Name
 a	196	1	account
 a	196	2	Local	0	6
-a	196	3	38	9
+a	196	3	37	55
 n	193	2	Single
 n	197	1	Number
-a	198	1	4014000000000000
+a	198	1	403e000000000000
 a	198	2	Integer
-a	193	3	38	8
+a	193	3	37	54
+a	192	2	balance
+a	192	3	37	67
+a	184	3	37	13
+a	184	3	37	44
+a	181	3	37	11
 n	1	statements	Expression
 n	199	1	Call
-n	200	1	Member
-n	201	1	Name
-a	202	1	console
-a	202	2	Global	0
-a	202	3	39	1
-a	201	2	log
-a	201	3	39	8
+n	200	1	Name
+a	201	1	deposit
+a	201	2	Local	0	3
+a	201	3	38	1
 n	200	2	Single
-n	203	1	Member
-n	204	1	Name
-a	205	1	account
-a	205	2	Local	0	6
-a	205	3	39	13
-a	204	2	balance
-a	204	3	39	20
-a	200	3	39	12
+n	202	1	Name
+a	203	1	account
+a	203	2	Local	0	6
+a	203	3	38	9
+n	200	2	Single
+n	204	1	Number
+a	205	1	4014000000000000
+a	205	2	Integer
+a	200	3	38	8
 n	1	statements	Expression
 n	206	1	Call
-n	207	1	Member
-n	208	1	Name
-a	209	1	console
-a	209	2	Global	0
-a	209	3	40	1
-a	208	2	log
-a	208	3	40	8
+n	207	1	Name
+a	208	1	print_line
+a	208	2	Global	19
+a	208	3	39	1
 n	207	2	Single
-n	210	1	Call
+n	209	1	Template
+a	210	1	
+a	210	1	
+n	210	2	Member
 n	211	1	Name
-a	212	1	names
-a	212	2	Local	0	4
-a	212	3	40	13
-n	211	2	Single
-n	213	1	ArrayLit
-n	214	1	Single
-n	215	1	ObjectLit
-n	216	1	Field
-n	217	1	Property
-a	218	key	first
-n	218	value	Text
-a	219	1	Ada
-n	216	1	Field
-n	220	1	Property
-a	221	key	last
-n	221	value	Text
-a	222	1	Lovelace
-n	214	1	Single
+a	212	1	account
+a	212	2	Local	0	6
+a	212	3	39	15
+a	211	2	balance
+a	211	3	39	22
+a	210	3	39	13
+a	207	3	39	11
+n	1	statements	Expression
+n	213	1	Call
+n	214	1	Name
+a	215	1	print_line
+a	215	2	Global	19
+a	215	3	40	1
+n	214	2	Single
+n	216	1	Call
+n	217	1	Member
+n	218	1	Call
+n	219	1	Name
+a	220	1	names
+a	220	2	Local	0	4
+a	220	3	40	12
+n	219	2	Single
+n	221	1	ArrayLit
+n	222	1	Single
 n	223	1	ObjectLit
 n	224	1	Field
 n	225	1	Property
 a	226	key	first
 n	226	value	Text
-a	227	1	Alan
+a	227	1	Ada
 n	224	1	Field
 n	228	1	Property
 a	229	key	last
 n	229	value	Text
-a	230	1	Turing
-a	214	2	40	19
-a	211	3	40	18
-a	207	3	40	12
+a	230	1	Lovelace
+n	222	1	Single
+n	231	1	ObjectLit
+n	232	1	Field
+n	233	1	Property
+a	234	key	first
+n	234	value	Text
+a	235	1	Alan
+n	232	1	Field
+n	236	1	Property
+a	237	key	last
+n	237	value	Text
+a	238	1	Turing
+a	222	2	40	18
+a	219	3	40	17
+a	218	2	join
+a	218	3	40	90
+n	217	2	Single
+n	239	1	Text
+a	240	1	,
+a	217	3	40	95
+a	214	3	40	11
 n	1	statements	Expression
-n	231	1	Call
-n	232	1	Name
-a	233	1	deposit
-a	233	2	Local	0	3
-a	233	3	41	1
-n	232	2	Single
-n	234	1	Name
-a	235	1	account
-a	235	2	Local	0	6
-a	235	3	41	9
-n	232	2	Single
-n	236	1	Number
-a	237	1	433fffffffffffff
-a	237	2	Integer
-a	232	3	41	8
-n	1	statements	Expression
-n	238	1	Call
-n	239	1	Member
-n	240	1	Name
-a	241	1	console
-a	241	2	Global	0
-a	241	3	42	1
-a	240	2	log
-a	240	3	42	8
-n	239	2	Single
-n	242	1	Member
-n	243	1	Name
-a	244	1	account
-a	244	2	Local	0	6
-a	244	3	42	13
-a	243	2	balance
-a	243	3	42	20
-a	239	3	42	12
-n	1	scoping	Scoped
-a	245	1	total
-a	245	1	evens
-a	245	1	withdraw
-a	245	1	deposit
-a	245	1	names
-a	245	1	xs
+n	241	1	Call
+n	242	1	Name
+a	243	1	deposit
+a	243	2	Local	0	3
+a	243	3	41	1
+n	242	2	Single
+n	244	1	Name
 a	245	1	account
+a	245	2	Local	0	6
+a	245	3	41	9
+n	242	2	Single
+n	246	1	Number
+a	247	1	433fffffffffffff
+a	247	2	Integer
+a	242	3	41	8
+n	1	statements	Expression
+n	248	1	Call
+n	249	1	Name
+a	250	1	print_line
+a	250	2	Global	19
+a	250	3	42	1
+n	249	2	Single
+n	251	1	Template
+a	252	1	
+a	252	1	
+n	252	2	Member
+n	253	1	Name
+a	254	1	account
+a	254	2	Local	0	6
+a	254	3	42	15
+a	253	2	balance
+a	253	3	42	22
+a	252	3	42	13
+a	249	3	42	11
+n	1	scoping	Scoped
+a	255	1	total
+a	255	1	evens
+a	255	1	withdraw
+a	255	1	deposit
+a	255	1	names
+a	255	1	xs
+a	255	1	account
 a	1	capture	Captures

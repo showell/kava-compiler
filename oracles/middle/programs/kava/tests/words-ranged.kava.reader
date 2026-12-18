@@ -24,7 +24,7 @@ checked_edits	10	{start=617, end=622, text=""}
 checked_edits	11	{start=627, end=627, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (words-ranged.kava, line 13)\");"}
 checked_edits	12	{start=640, end=645, text=""}
 body_wraps	0
-uses	32
+uses	31
 uses	0	{name="quarters", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=6, column=19, role=Bound, code=Ordinary}
 uses	2	{name="program", index=9, line=6, column=34, role=Bound, code=Ordinary}
@@ -49,14 +49,13 @@ uses	20	{name="total", index=105, line=14, column=53, role=Read, code=Ordinary}
 uses	21	{name="quarters", index=107, line=14, column=61, role=Read, code=Ordinary}
 uses	22	{name="places", index=109, line=14, column=70, role=Read, code=Ordinary}
 uses	23	{name="p", index=111, line=14, column=78, role=Read, code=Ordinary}
-uses	24	{name="console", index=114, line=15, column=3, role=Read, code=Ordinary}
-uses	25	{name="log", index=116, line=15, column=11, role=Field, code=Ordinary}
-uses	26	{name="total", index=118, line=15, column=15, role=Read, code=Ordinary}
-uses	27	{name="places", index=120, line=15, column=22, role=Read, code=Ordinary}
-uses	28	{name="places", index=125, line=15, column=33, role=Read, code=Ordinary}
-uses	29	{name="places", index=130, line=15, column=44, role=Read, code=Ordinary}
-uses	30	{name="length", index=132, line=15, column=51, role=Field, code=Ordinary}
-uses	31	{name="main", index=136, line=17, column=1, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=114, line=15, column=3, role=Read, code=Ordinary}
+uses	25	{name="total", index=117, line=15, column=17, role=Read, code=Ordinary}
+uses	26	{name="places", index=119, line=15, column=26, role=Read, code=Ordinary}
+uses	27	{name="places", index=124, line=15, column=39, role=Read, code=Ordinary}
+uses	28	{name="places", index=129, line=15, column=52, role=Read, code=Ordinary}
+uses	29	{name="length", index=131, line=15, column=59, role=Field, code=Ordinary}
+uses	30	{name="main", index=136, line=17, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	26
 constants	1	57
@@ -71,10 +70,9 @@ bodies	1	{first=56, past=135}
 loop_bodies	2
 loop_bodies	0	{line=8, first=30, past=45}
 loop_bodies	1	{line=14, first=103, past=114}
-sites	3
+sites	2
 sites	0	{index=99, kind=GrownBy("p")}
 sites	1	{index=105, kind=GrownBy("total")}
-sites	2	{index=116, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -29,4 +29,4 @@ function driver(x: i32): i32 {
   return total;
 }
 
-console.log(driver(3));
+print_line(`${driver(3)}`);

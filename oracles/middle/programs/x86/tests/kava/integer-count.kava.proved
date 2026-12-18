@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	9	13	type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)
+refused	typing	9	15	type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)

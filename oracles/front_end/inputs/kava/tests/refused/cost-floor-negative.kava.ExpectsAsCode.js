@@ -9,4 +9,4 @@ function scan(n     )                     {
              
  
 
-console.log(scan(3));
+print_line(`${scan(3)}`);

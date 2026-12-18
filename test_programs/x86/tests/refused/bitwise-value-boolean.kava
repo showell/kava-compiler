@@ -6,5 +6,5 @@ function g(n) {
   if (n > 1) return true;
   return n * 3.5;
 }
-console.log(g(1) ^ 5, g(0) >> 1, ~g(1));
-console.log(g(2) ^ 1);
+print_line(`${g(1) ^ 5} ${g(0) >> 1} ${~g(1)}`);
+print_line(`${g(2) ^ 1}`);

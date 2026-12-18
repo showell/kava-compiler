@@ -121,19 +121,19 @@ a	23	at	10	1
 a	22	2	Local	0	1
 n	1	statements	Expression
 n	45	1	Call
-n	46	1	Member
-n	47	1	Name
-a	48	1	console
-a	48	2	Global	0
-a	48	3	18	1
-a	47	2	log
-a	47	3	18	8
+n	46	1	Name
+a	47	1	print_line
+a	47	2	Global	19
+a	47	3	18	1
 n	46	2	Single
-n	49	1	Call
+n	48	1	Template
+a	49	1	
+a	49	1	
+n	49	2	Call
 n	50	1	Name
 a	51	1	cells
 a	51	2	Local	0	1
-a	51	3	18	13
+a	51	3	18	15
 n	50	2	Single
 n	52	1	ArrayLit
 n	53	1	Single
@@ -146,17 +146,18 @@ n	55	1	Single
 n	58	1	Number
 a	59	1	4000000000000000
 a	59	2	Integer
-a	55	2	18	20
+a	55	2	18	22
 n	53	1	Single
 n	60	1	ArrayLit
 n	61	1	Single
 n	62	1	Number
 a	63	1	4008000000000000
 a	63	2	Integer
-a	61	2	18	28
-a	53	2	18	19
-a	50	3	18	18
-a	46	3	18	12
+a	61	2	18	30
+a	53	2	18	21
+a	50	3	18	20
+a	49	3	18	13
+a	46	3	18	11
 n	1	scoping	Scoped
 a	64	1	total
 a	64	1	cells

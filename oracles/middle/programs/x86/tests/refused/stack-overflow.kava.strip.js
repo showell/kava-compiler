@@ -4,5 +4,5 @@
 function forever(n) {
   return forever(n + 1) + 1;
 }
-console.log(1);
-console.log(forever(0));
+console.log(`${1}`);
+console.log(`${forever(0)}`);

@@ -123,11 +123,11 @@ function looked_up(xs) {
 
 
 
-console.log(pairs([1, 2, 3]));
-console.log(rows([1, 2, 3]));
-console.log(counted([1, 2, 3]));
-console.log(joined([1, 2, 3]));
-console.log(reset([1, 2, 3]));
-console.log(overwritten([1, 2, 3]));
-console.log(spread([1, 2, 3]));
-console.log(looked_up([1, 2, 3]));
+console.log(`${pairs([1, 2, 3])}`);
+console.log(`${rows([1, 2, 3])}`);
+console.log(`${counted([1, 2, 3])}`);
+console.log(`${joined([1, 2, 3])}`);
+console.log(`${reset([1, 2, 3])}`);
+console.log(`${overwritten([1, 2, 3])}`);
+console.log(`${spread([1, 2, 3])}`);
+console.log(`${looked_up([1, 2, 3])}`);

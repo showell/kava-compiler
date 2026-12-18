@@ -5,8 +5,11 @@ function half(n     )      { return divTrunc(n, 2); }
 function untyped() {
   {
     const half = (s) => s + "!";
-    console.log(half("x"));
+    print_line(`${half("x")}`);
   }
   return half(8);
 }
-console.log(untyped());
+print_untyped(untyped());
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

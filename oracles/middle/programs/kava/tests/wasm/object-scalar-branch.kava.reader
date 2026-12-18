@@ -34,7 +34,7 @@ checked_edits	18	{start=548, end=553, text=""}
 checked_edits	19	{start=609, end=614, text=""}
 checked_edits	20	{start=619, end=619, text=" if (!($kava_is_i32(w))) $kava_fail(\"kava: type w: i32 failed (object-scalar-branch.kava, line 20)\");"}
 body_wraps	0
-uses	45
+uses	44
 uses	0	{name="kept", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="maybe", index=19, line=6, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=21, line=6, column=16, role=Bound, code=Ordinary}
@@ -74,12 +74,11 @@ uses	35	{name="w", index=178, line=21, column=23, role=Assigned, code=Ordinary}
 uses	36	{name="w", index=180, line=21, column=27, role=Read, code=Ordinary}
 uses	37	{name="o", index=182, line=21, column=31, role=Read, code=Ordinary}
 uses	38	{name="w", index=184, line=21, column=33, role=Field, code=Ordinary}
-uses	39	{name="console", index=186, line=22, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=188, line=22, column=9, role=Field, code=Ordinary}
-uses	41	{name="t", index=190, line=22, column=13, role=Read, code=Ordinary}
-uses	42	{name="kept", index=192, line=22, column=16, role=Read, code=Ordinary}
-uses	43	{name="length", index=194, line=22, column=21, role=Field, code=Ordinary}
-uses	44	{name="w", index=196, line=22, column=29, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=186, line=22, column=1, role=Read, code=Ordinary}
+uses	40	{name="t", index=189, line=22, column=15, role=Read, code=Ordinary}
+uses	41	{name="kept", index=191, line=22, column=20, role=Read, code=Ordinary}
+uses	42	{name="length", index=193, line=22, column=25, role=Field, code=Ordinary}
+uses	43	{name="w", index=195, line=22, column=35, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	29
@@ -96,11 +95,10 @@ bodies	1	{first=92, past=124}
 loop_bodies	2
 loop_bodies	0	{line=19, first=148, past=164}
 loop_bodies	1	{line=21, first=178, past=186}
-sites	4
+sites	3
 sites	0	{index=63, kind=Called("push")}
 sites	1	{index=150, kind=GrownBy("t")}
 sites	2	{index=180, kind=GrownBy("w")}
-sites	3	{index=188, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

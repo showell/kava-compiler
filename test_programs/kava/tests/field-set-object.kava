@@ -5,4 +5,4 @@ function at(xs: { x: i32 }[], k: i32): { x: i32 } {
   return xs[k];
 }
 at(pair, 0).x = 9;
-console.log(pair[0].x);
+print_line(`${pair[0].x}`);

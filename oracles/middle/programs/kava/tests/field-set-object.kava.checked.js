@@ -5,7 +5,7 @@ function at(xs, k) {
   { const result = $kava_item(xs, (k), "`[]`", "field-set-object.kava, line 5, column 12"); if (!(($kava_is_record(result, ["x"]) && $kava_is_i32(result.x)))) $kava_fail("kava: type result: { x: i32 } failed (field-set-object.kava, line 4)"); return result; }
 }
 at(pair, 0).x = 9;
-console.log($kava_item(pair, (0), "`[]`", "field-set-object.kava, line 8, column 17").x);
+console.log($kava_item(pair, (0), "`[]`", "field-set-object.kava, line 8, column 19").x);
 function $kava_fail(message) {
   throw new Error(message);
 }

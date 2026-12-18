@@ -4,4 +4,4 @@ function count(     cart          , item        )      {
   return cart.length;
 }
     let cart           = [];
-console.log(count(     cart, "apples"));
+print_line(`${count(     cart, "apples")}`);

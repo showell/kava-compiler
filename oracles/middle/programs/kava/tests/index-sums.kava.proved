@@ -53,10 +53,10 @@ expression	16	21	14	Index	boolean
 expression	17	21	17	Binary	i64
 expression	18	21	21	Binary	i64
 expression	19	21	27	Step	i64
-expression	20	25	17	Call	i64
-expression	21	25	18	ArrayLit	Items(boolean)
-expression	22	26	20	Call	i64
-expression	23	26	21	ArrayLit	Items(boolean)
+expression	20	25	19	Call	i64
+expression	21	25	20	ArrayLit	Items(boolean)
+expression	22	26	22	Call	i64
+expression	23	26	23	ArrayLit	Items(boolean)
 signatures	2
 signature	0	6	1	"sums"	Proved(i64)	[("cells", Proved(Items(boolean))), ("n", Proved(i64))]
 signature	1	16	1	"swapped"	Proved(i64)	[("cells", Proved(Items(boolean))), ("x", Proved(i64)), ("y", Proved(i64)), ("n", Proved(i64))]

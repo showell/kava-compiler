@@ -3,4 +3,4 @@ function f(xs: number[]): boolean {
   const z = isNaN(xs);
   return true;
 }
-console.log(f([1]));
+print_line(`${f([1])}`);

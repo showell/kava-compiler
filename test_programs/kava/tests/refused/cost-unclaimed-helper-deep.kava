@@ -13,4 +13,4 @@ function main(xs: i64[], ys: i64[]): i64 cost linear(xs.length) {
 size main(n) {
   return [Array.from({ length: n }, () => 1), Array.from({ length: n }, () => 1)];
 }
-console.log(main([1], [2]));
+print_line(`${main([1], [2])}`);

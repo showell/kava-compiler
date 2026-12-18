@@ -17,4 +17,7 @@ function run(f) {
   return f();
 }
 const a = new A();
-console.log(a.h(), a.twice(), run(() => a.h()), [1, 2].map(() => a.h()));
+print_untyped(a.h(), a.twice(), run(() => a.h()), [1, 2].map(() => a.h()));
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

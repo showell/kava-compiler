@@ -3,7 +3,7 @@ file	"index-checks.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	50
+uses	48
 uses	0	{name="bump", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=5, column=15, role=Bound, code=Ordinary}
 uses	2	{name="i", index=7, line=6, column=7, role=Bound, code=Ordinary}
@@ -42,18 +42,16 @@ uses	34	{name="run", index=132, line=33, column=10, role=Bound, code=Ordinary}
 uses	35	{name="a", index=137, line=34, column=9, role=Bound, code=Ordinary}
 uses	36	{name="bump", index=149, line=35, column=3, role=Read, code=Ordinary}
 uses	37	{name="a", index=151, line=35, column=8, role=Read, code=Ordinary}
-uses	38	{name="console", index=154, line=36, column=3, role=Read, code=Ordinary}
-uses	39	{name="log", index=156, line=36, column=11, role=Field, code=Ordinary}
-uses	40	{name="a", index=158, line=36, column=15, role=Read, code=Ordinary}
-uses	41	{name="b", index=162, line=37, column=9, role=Bound, code=Ordinary}
-uses	42	{name="console", index=172, line=38, column=3, role=Read, code=Ordinary}
-uses	43	{name="log", index=174, line=38, column=11, role=Field, code=Ordinary}
-uses	44	{name="moved", index=176, line=38, column=15, role=Read, code=Ordinary}
-uses	45	{name="b", index=178, line=38, column=21, role=Read, code=Ordinary}
-uses	46	{name="b", index=181, line=38, column=25, role=Read, code=Ordinary}
-uses	47	{name="length", index=183, line=38, column=27, role=Field, code=Ordinary}
-uses	48	{name="b", index=185, line=38, column=35, role=Read, code=Ordinary}
-uses	49	{name="run", index=189, line=41, column=1, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=154, line=36, column=3, role=Read, code=Ordinary}
+uses	39	{name="a", index=157, line=36, column=17, role=Read, code=Ordinary}
+uses	40	{name="b", index=162, line=37, column=9, role=Bound, code=Ordinary}
+uses	41	{name="print_line", index=172, line=38, column=3, role=Read, code=Ordinary}
+uses	42	{name="moved", index=175, line=38, column=17, role=Read, code=Ordinary}
+uses	43	{name="b", index=177, line=38, column=23, role=Read, code=Ordinary}
+uses	44	{name="b", index=180, line=38, column=29, role=Read, code=Ordinary}
+uses	45	{name="length", index=182, line=38, column=31, role=Field, code=Ordinary}
+uses	46	{name="b", index=184, line=38, column=41, role=Read, code=Ordinary}
+uses	47	{name="run", index=189, line=41, column=1, role=Read, code=Ordinary}
 constants	4
 constants	0	21
 constants	1	89
@@ -71,12 +69,10 @@ bodies	2	{first=136, past=188}
 loop_bodies	2
 loop_bodies	0	{line=7, first=19, past=64}
 loop_bodies	1	{line=21, first=87, past=127}
-sites	5
+sites	3
 sites	0	{index=59, kind=GrownBy("i")}
 sites	1	{index=98, kind=GrownBy("i")}
 sites	2	{index=111, kind=GrownBy("total")}
-sites	3	{index=156, kind=Called("log")}
-sites	4	{index=174, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

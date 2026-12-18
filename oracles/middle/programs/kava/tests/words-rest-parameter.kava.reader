@@ -14,7 +14,7 @@ checked_edits	4	{start=444, end=450, text=""}
 checked_edits	5	{start=466, end=473, text=""}
 checked_edits	6	{start=483, end=483, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (words-rest-parameter.kava, line 12)\");"}
 body_wraps	0
-uses	17
+uses	16
 uses	0	{name="first", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=6, column=19, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=13, line=7, column=3, role=Read, code=Ordinary}
@@ -25,13 +25,12 @@ uses	6	{name="xs", index=29, line=9, column=10, role=Read, code=Ordinary}
 uses	7	{name="xs", index=34, line=9, column=18, role=Read, code=Ordinary}
 uses	8	{name="main", index=41, line=11, column=10, role=Bound, code=Ordinary}
 uses	9	{name="items", index=48, line=12, column=9, role=Bound, code=Ordinary}
-uses	10	{name="console", index=60, line=13, column=3, role=Read, code=Ordinary}
-uses	11	{name="log", index=62, line=13, column=11, role=Field, code=Ordinary}
-uses	12	{name="items", index=64, line=13, column=15, role=Read, code=Ordinary}
-uses	13	{name="items", index=69, line=13, column=25, role=Read, code=Ordinary}
-uses	14	{name="length", index=71, line=13, column=31, role=Field, code=Ordinary}
-uses	15	{name="first", index=73, line=13, column=39, role=Read, code=Ordinary}
-uses	16	{name="main", index=79, line=15, column=1, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=60, line=13, column=3, role=Read, code=Ordinary}
+uses	11	{name="items", index=63, line=13, column=17, role=Read, code=Ordinary}
+uses	12	{name="items", index=68, line=13, column=29, role=Read, code=Ordinary}
+uses	13	{name="length", index=70, line=13, column=35, role=Field, code=Ordinary}
+uses	14	{name="first", index=72, line=13, column=45, role=Read, code=Ordinary}
+uses	15	{name="main", index=79, line=15, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	48
 ghost_names	0
@@ -41,10 +40,9 @@ bodies	2
 bodies	0	{first=13, past=39}
 bodies	1	{first=47, past=78}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=15, kind=Called("push")}
 sites	1	{index=22, kind=Called("push")}
-sites	2	{index=62, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

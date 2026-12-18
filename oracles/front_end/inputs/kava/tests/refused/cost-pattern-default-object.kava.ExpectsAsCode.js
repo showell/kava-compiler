@@ -10,4 +10,4 @@ function keyed(objs              )                               {
                
                                                        
  
-console.log(keyed([{ j: 1 }]));
+print_line(`${keyed([{ j: 1 }])}`);

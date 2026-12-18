@@ -3,7 +3,7 @@ file	"integer-product.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	64
+uses	59
 uses	0	{name="blend", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="d", index=5, line=6, column=19, role=Bound, code=Ordinary}
@@ -39,35 +39,30 @@ uses	31	{name="k", index=106, line=18, column=49, role=Read, code=Ordinary}
 uses	32	{name="less", index=109, line=18, column=54, role=Read, code=Ordinary}
 uses	33	{name="k", index=113, line=18, column=62, role=Read, code=Ordinary}
 uses	34	{name="d", index=115, line=18, column=65, role=Read, code=Ordinary}
-uses	35	{name="console", index=119, line=20, column=1, role=Read, code=Ordinary}
-uses	36	{name="log", index=121, line=20, column=9, role=Field, code=Ordinary}
-uses	37	{name="sum", index=123, line=20, column=13, role=Read, code=Ordinary}
-uses	38	{name="blend", index=125, line=20, column=18, role=Read, code=Ordinary}
-uses	39	{name="blend", index=135, line=20, column=35, role=Read, code=Ordinary}
-uses	40	{name="less", index=145, line=20, column=52, role=Read, code=Ordinary}
-uses	41	{name="less", index=155, line=20, column=68, role=Read, code=Ordinary}
-uses	42	{name="console", index=166, line=21, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=168, line=21, column=9, role=Field, code=Ordinary}
-uses	44	{name="blend", index=170, line=21, column=13, role=Read, code=Ordinary}
-uses	45	{name="blend", index=179, line=21, column=37, role=Read, code=Ordinary}
-uses	46	{name="less", index=190, line=21, column=63, role=Read, code=Ordinary}
-uses	47	{name="console", index=201, line=22, column=1, role=Read, code=Ordinary}
-uses	48	{name="log", index=203, line=22, column=9, role=Field, code=Ordinary}
-uses	49	{name="wide", index=205, line=22, column=13, role=Read, code=Ordinary}
-uses	50	{name="wide", index=214, line=22, column=50, role=Read, code=Ordinary}
-uses	51	{name="wide", index=224, line=22, column=80, role=Read, code=Ordinary}
-uses	52	{name="console", index=236, line=23, column=1, role=Read, code=Ordinary}
-uses	53	{name="log", index=238, line=23, column=9, role=Field, code=Ordinary}
-uses	54	{name="z", index=256, line=24, column=5, role=Bound, code=Ordinary}
-uses	55	{name="i", index=263, line=25, column=10, role=Bound, code=Ordinary}
-uses	56	{name="i", index=268, line=25, column=18, role=Read, code=Ordinary}
-uses	57	{name="i", index=272, line=25, column=25, role=Updated, code=Ordinary}
-uses	58	{name="z", index=275, line=25, column=30, role=Assigned, code=Ordinary}
-uses	59	{name="i", index=277, line=25, column=34, role=Read, code=Ordinary}
-uses	60	{name="console", index=281, line=26, column=1, role=Read, code=Ordinary}
-uses	61	{name="log", index=283, line=26, column=9, role=Field, code=Ordinary}
-uses	62	{name="z", index=285, line=26, column=13, role=Read, code=Ordinary}
-uses	63	{name="z", index=287, line=26, column=16, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=119, line=20, column=1, role=Read, code=Ordinary}
+uses	36	{name="sum", index=122, line=20, column=15, role=Read, code=Ordinary}
+uses	37	{name="blend", index=124, line=20, column=22, role=Read, code=Ordinary}
+uses	38	{name="blend", index=134, line=20, column=41, role=Read, code=Ordinary}
+uses	39	{name="less", index=144, line=20, column=60, role=Read, code=Ordinary}
+uses	40	{name="less", index=154, line=20, column=78, role=Read, code=Ordinary}
+uses	41	{name="print_line", index=166, line=21, column=1, role=Read, code=Ordinary}
+uses	42	{name="blend", index=169, line=21, column=15, role=Read, code=Ordinary}
+uses	43	{name="blend", index=178, line=21, column=41, role=Read, code=Ordinary}
+uses	44	{name="less", index=189, line=21, column=69, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=201, line=22, column=1, role=Read, code=Ordinary}
+uses	46	{name="wide", index=204, line=22, column=15, role=Read, code=Ordinary}
+uses	47	{name="wide", index=213, line=22, column=54, role=Read, code=Ordinary}
+uses	48	{name="wide", index=223, line=22, column=86, role=Read, code=Ordinary}
+uses	49	{name="print_line", index=236, line=23, column=1, role=Read, code=Ordinary}
+uses	50	{name="z", index=256, line=24, column=5, role=Bound, code=Ordinary}
+uses	51	{name="i", index=263, line=25, column=10, role=Bound, code=Ordinary}
+uses	52	{name="i", index=268, line=25, column=18, role=Read, code=Ordinary}
+uses	53	{name="i", index=272, line=25, column=25, role=Updated, code=Ordinary}
+uses	54	{name="z", index=275, line=25, column=30, role=Assigned, code=Ordinary}
+uses	55	{name="i", index=277, line=25, column=34, role=Read, code=Ordinary}
+uses	56	{name="print_line", index=281, line=26, column=1, role=Read, code=Ordinary}
+uses	57	{name="z", index=284, line=26, column=15, role=Read, code=Ordinary}
+uses	58	{name="z", index=286, line=26, column=20, role=Read, code=Ordinary}
 constants	3
 constants	0	55
 constants	1	84
@@ -86,13 +81,8 @@ loop_bodies	3
 loop_bodies	0	{line=18, first=96, past=118}
 loop_bodies	1	{line=17, first=88, past=119}
 loop_bodies	2	{line=25, first=275, past=281}
-sites	6
+sites	1
 sites	0	{index=98, kind=GrownBy("sum")}
-sites	1	{index=121, kind=Called("log")}
-sites	2	{index=168, kind=Called("log")}
-sites	3	{index=203, kind=Called("log")}
-sites	4	{index=238, kind=Called("log")}
-sites	5	{index=283, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

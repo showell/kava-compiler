@@ -4,4 +4,4 @@ function g()      {
   ({ b: r.a } = { b: "s" });
   return r.a;
 }
-console.log(g());
+print_line(`${g()}`);

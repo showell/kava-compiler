@@ -108,4 +108,4 @@ size searched(n) {
   return [Array.from({ length: n }, (_, i) => i)];
 }
 
-console.log(searched([1, 2]), listed([1, 2]), boxed([1, 2]), copied([1, 2]), chosen([1], [2, 3]), halved([4, 5, 6]), counted([7, 8]), span(1, 4), sliced([1, 2, 3], 1, 2));
+print_line(`${searched([1, 2])} ${listed([1, 2])} ${boxed([1, 2])} ${copied([1, 2])} ${chosen([1], [2, 3])} ${halved([4, 5, 6])} ${counted([7, 8])} ${span(1, 4)} ${sliced([1, 2, 3], 1, 2)}`);

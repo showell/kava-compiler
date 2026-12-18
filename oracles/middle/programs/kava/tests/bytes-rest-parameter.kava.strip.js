@@ -8,11 +8,11 @@
 function first(...xs) {
   xs.push(false);
   xs.push(true);
-  console.log(xs);
+  console.log(xs.join(","));
   return xs[1];
 }
 function main() {
   const flags = [true, false];
-  console.log(flags[0], flags.length, first());
+  console.log(`${flags[0]} ${flags.length} ${first()}`);
 }
 main();

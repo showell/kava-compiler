@@ -10,8 +10,8 @@ binding	2	9	7	i64
 binding	3	10	14	i64
 expressions	3
 expression	0	10	23	Step	i64
-expression	1	16	14	Call	i64
-expression	2	16	30	ArrayLit	Items(i64)
+expression	1	16	16	Call	i64
+expression	2	16	32	ArrayLit	Items(i64)
 signatures	2
 signature	0	4	1	"f"	Proved(i64)	[("rs", Proved(Record([("length", i64)]))), ("xs", Proved(Items(i64)))]
 signature	1	5	3	"g"	Unknown	[("rs", Unknown)]

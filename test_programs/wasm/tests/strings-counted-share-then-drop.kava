@@ -24,6 +24,6 @@ function main(): void {
     const f = first("p" + i + ",q");
     total = total + s.length + r.name.length + xs[1].length + m.get("k").length + f.length;
   }
-  console.log(total, r.name, xs[1], m.get("k"));
+  print_line(`${total} ${r.name} ${xs[1]} ${m.get("k")}`);
 }
 main();

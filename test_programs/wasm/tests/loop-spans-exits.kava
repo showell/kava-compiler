@@ -30,10 +30,10 @@ function walked(a: i64[], b: i64[]): void {
   }
 }
 function main(): void {
-  console.log(skips([1, 2, 3, 4, 5, 6]));
-  console.log(rows([1, 2, 3, 4]));
+  print_line(`${skips([1, 2, 3, 4, 5, 6])}`);
+  print_line(`${rows([1, 2, 3, 4])}`);
   const a: i64[] = [1, 2, 3];
   walked(a, [10, 20, 30, 40]);
-  console.log(a[0], a[1], a[2]);
+  print_line(`${a[0]} ${a[1]} ${a[2]}`);
 }
 main();

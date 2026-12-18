@@ -13,6 +13,6 @@ function main() {
   for (const f of a) {
     if (f) count++;
   }
-  console.log(a.length, count, a[0], a[1], a);
+  console.log(`${a.length} ${count} ${a[0]} ${a[1]} ${a.join(",")}`);
 }
 main();

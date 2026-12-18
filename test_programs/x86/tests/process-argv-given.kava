@@ -2,11 +2,11 @@
 // process.argv with arguments: the runtime's path and the script's, then
 // the program's own, each a string; one array, the same at every read.
 const args = process.argv;
-console.log(args.length);
-console.log(typeof args[0], typeof args[1]);
-console.log(args.slice(2, args.length));
-console.log(Number(args[3]) + Number(args[4]), args[5] + "!");
-console.log(Number(args[6]) | 0);
-console.log(process.argv === args);
+print_line(`${args.length}`);
+print_line(`${typeof args[0]} ${typeof args[1]}`);
+print_line(`${args.slice(2, args.length)}`);
+print_line(`${Number(args[3]) + Number(args[4])} ${args[5] + "!"}`);
+print_line(`${Number(args[6]) | 0}`);
+print_line(`${process.argv === args}`);
 args.push("more");
-console.log(process.argv.length, process.argv[7]);
+print_line(`${process.argv.length} ${process.argv[7]}`);

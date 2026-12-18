@@ -3,4 +3,4 @@
 const i: i32 = 3;
 const xs: number[] = [1.5];
 xs.push(i);
-console.log(xs[1]);
+print_line(`${xs[1]}`);

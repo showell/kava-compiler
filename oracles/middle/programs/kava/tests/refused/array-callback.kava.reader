@@ -6,14 +6,13 @@ checked_edits	2
 checked_edits	0	{start=218, end=235, text=""}
 checked_edits	1	{start=249, end=249, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && typeof $kava_item_1.a === \"number\"))))) $kava_fail(\"kava: type rs: { a: number }[] failed (array-callback.kava, line 2)\");"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="rs", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="rs", index=19, line=3, column=1, role=Read, code=Ordinary}
 uses	2	{name="forEach", index=21, line=3, column=4, role=Field, code=Ordinary}
 uses	3	{name="r", index=24, line=3, column=13, role=Bound, code=Ordinary}
-uses	4	{name="console", index=27, line=3, column=19, role=Read, code=Ordinary}
-uses	5	{name="log", index=29, line=3, column=27, role=Field, code=Ordinary}
-uses	6	{name="r", index=31, line=3, column=31, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=27, line=3, column=19, role=Read, code=Ordinary}
+uses	5	{name="r", index=30, line=3, column=33, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -22,9 +21,8 @@ loops	0
 bodies	1
 bodies	0	{first=27, past=33}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=21, kind=Called("forEach")}
-sites	1	{index=29, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

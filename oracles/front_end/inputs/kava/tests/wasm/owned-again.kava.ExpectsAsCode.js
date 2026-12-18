@@ -103,5 +103,5 @@ let total         = 0;
 for (let i         = 0; i < 40; i++) {
   total = total + chained(i) + gathered(i) + broken(i % 9) + skipping(i) + nested(i % 6) + churn(i);
 }
-console.log(chained(50), gathered(50), broken(20), skipping(50), nested(7));
-console.log(total);
+print_line(`${chained(50)} ${gathered(50)} ${broken(20)} ${skipping(50)} ${nested(7)}`);
+print_line(`${total}`);

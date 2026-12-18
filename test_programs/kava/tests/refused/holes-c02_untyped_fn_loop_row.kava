@@ -6,4 +6,4 @@ function u() {
   }
 }
 u();
-console.log(GRID.length);
+print_line(`${GRID.length}`);

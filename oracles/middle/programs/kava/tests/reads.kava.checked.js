@@ -24,7 +24,7 @@ console.log(word(["a", "bc"], 1), total);
 
 const TURNS = [{ name: "same", rot: 0 }, { name: "quarter", rot: 1 }]; if (!((Array.isArray(TURNS) && TURNS.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["name", "rot"]) && typeof $kava_item_1.name === "string" && $kava_is_i32($kava_item_1.rot)))))) $kava_fail("kava: type TURNS: Turn[] failed (reads.kava, line 25)");
 const k = 1; if (!($kava_is_i32(k))) $kava_fail("kava: type k: i32 failed (reads.kava, line 26)");
-console.log($kava_item(TURNS, (k), "`[]`", "reads.kava, line 27, column 18").name, $kava_i32($kava_item(TURNS, (k), "`[]`", "reads.kava, line 27, column 33").rot + 1, "`+`", "reads.kava, line 27, column 41"));
+console.log($kava_item(TURNS, (k), "`[]`", "reads.kava, line 27, column 20").name, $kava_i32($kava_item(TURNS, (k), "`[]`", "reads.kava, line 27, column 37").rot + 1, "`+`", "reads.kava, line 27, column 45"));
 function $kava_fail(message) {
   throw new Error(message);
 }

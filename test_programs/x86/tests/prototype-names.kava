@@ -4,14 +4,14 @@
 // object's own, as in node. Where it lacks the name, the read stops by
 // name (refused/prototype-name-read.kava), never `undefined`.
 const o = { constructor: "made", valueOf: 2, hasOwnProperty: null };
-console.log(o.constructor, o.valueOf, o.hasOwnProperty);
-console.log(o["constructor"], typeof o.valueOf);
+print_line(`${o.constructor} ${o.valueOf} ${o.hasOwnProperty}`);
+print_line(`${o["constructor"]} ${typeof o.valueOf}`);
 class Shape {
   toString() {
     return "shape";
   }
 }
 const s = new Shape();
-console.log(typeof s.toString, s.toString());
+print_line(`${typeof s.toString} ${s.toString()}`);
 // A key no object has is still `undefined`.
-console.log(o.missing, s.missing, typeof o.other);
+print_line(`${o.missing} ${s.missing} ${typeof o.other}`);

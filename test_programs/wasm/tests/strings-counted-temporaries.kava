@@ -25,6 +25,6 @@ function main(): void {
     }
     total = total + j + size(i);
   }
-  console.log(total);
+  print_line(`${total}`);
 }
 main();

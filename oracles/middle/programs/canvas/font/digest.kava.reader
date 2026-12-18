@@ -8,7 +8,7 @@ strip_edits	3	{start=517, end=525, text=""}
 strip_edits	4	{start=543, end=551, text=""}
 strip_edits	5	{start=567, end=575, text=""}
 strip_edits	6	{start=588, end=596, text=""}
-strip_edits	7	{start=1261, end=1267, text=""}
+strip_edits	7	{start=1269, end=1275, text=""}
 checked_edits	14
 checked_edits	0	{start=429, end=435, text=""}
 checked_edits	1	{start=450, end=465, text=""}
@@ -23,9 +23,9 @@ checked_edits	9	{start=567, end=575, text=""}
 checked_edits	10	{start=580, end=580, text=" if (!(typeof order === \"number\")) $kava_fail(\"kava: type order: number failed (digest.kava, line 13)\");"}
 checked_edits	11	{start=588, end=596, text=""}
 checked_edits	12	{start=601, end=601, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 14)\");"}
-checked_edits	13	{start=1261, end=1267, text=""}
+checked_edits	13	{start=1269, end=1275, text=""}
 body_wraps	0
-uses	65
+uses	63
 uses	0	{name="digest_demo", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="polys", index=8, line=9, column=8, role=Bound, code=Ordinary}
 uses	2	{name="font_demo", index=14, line=9, column=31, role=Read, code=Ordinary}
@@ -62,35 +62,33 @@ uses	32	{name="p", index=123, line=22, column=27, role=Read, code=Ordinary}
 uses	33	{name="layer", index=125, line=22, column=29, role=Field, code=Ordinary}
 uses	34	{name="p", index=128, line=22, column=38, role=Read, code=Ordinary}
 uses	35	{name="depth", index=130, line=22, column=40, role=Field, code=Ordinary}
-uses	36	{name="console", index=134, line=24, column=2, role=Read, code=Ordinary}
-uses	37	{name="log", index=136, line=24, column=10, role=Field, code=Ordinary}
-uses	38	{name="polys", index=140, line=24, column=28, role=Read, code=Ordinary}
-uses	39	{name="length", index=142, line=24, column=34, role=Field, code=Ordinary}
-uses	40	{name="points", index=146, line=24, column=56, role=Read, code=Ordinary}
-uses	41	{name="Math", index=152, line=24, column=82, role=Read, code=Ordinary}
-uses	42	{name="round", index=154, line=24, column=87, role=Field, code=Ordinary}
-uses	43	{name="coords", index=156, line=24, column=93, role=Read, code=Ordinary}
-uses	44	{name="Math", index=163, line=24, column=124, role=Read, code=Ordinary}
-uses	45	{name="round", index=165, line=24, column=129, role=Field, code=Ordinary}
-uses	46	{name="colours", index=167, line=24, column=135, role=Read, code=Ordinary}
-uses	47	{name="Math", index=174, line=24, column=165, role=Read, code=Ordinary}
-uses	48	{name="round", index=176, line=24, column=170, role=Field, code=Ordinary}
-uses	49	{name="order", index=178, line=24, column=176, role=Read, code=Ordinary}
-uses	50	{name="font_faults", index=183, line=24, column=198, role=Read, code=Ordinary}
-uses	51	{name="console", index=188, line=25, column=2, role=Read, code=Ordinary}
-uses	52	{name="log", index=190, line=25, column=10, role=Field, code=Ordinary}
-uses	53	{name="Math", index=194, line=25, column=29, role=Read, code=Ordinary}
-uses	54	{name="round", index=196, line=25, column=34, role=Field, code=Ordinary}
-uses	55	{name="font_width", index=198, line=25, column=40, role=Read, code=Ordinary}
-uses	56	{name="Math", index=212, line=25, column=91, role=Read, code=Ordinary}
-uses	57	{name="round", index=214, line=25, column=96, role=Field, code=Ordinary}
-uses	58	{name="font_width", index=216, line=25, column=102, role=Read, code=Ordinary}
-uses	59	{name="Math", index=230, line=25, column=154, role=Read, code=Ordinary}
-uses	60	{name="round", index=232, line=25, column=159, role=Field, code=Ordinary}
-uses	61	{name="font_width", index=234, line=25, column=165, role=Read, code=Ordinary}
-uses	62	{name="main", index=249, line=28, column=10, role=Bound, code=Ordinary}
-uses	63	{name="digest_demo", index=255, line=29, column=2, role=Read, code=Ordinary}
-uses	64	{name="main", index=260, line=32, column=1, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=134, line=24, column=2, role=Read, code=Ordinary}
+uses	37	{name="polys", index=139, line=24, column=30, role=Read, code=Ordinary}
+uses	38	{name="length", index=141, line=24, column=36, role=Field, code=Ordinary}
+uses	39	{name="points", index=145, line=24, column=58, role=Read, code=Ordinary}
+uses	40	{name="Math", index=151, line=24, column=84, role=Read, code=Ordinary}
+uses	41	{name="round", index=153, line=24, column=89, role=Field, code=Ordinary}
+uses	42	{name="coords", index=155, line=24, column=95, role=Read, code=Ordinary}
+uses	43	{name="Math", index=162, line=24, column=126, role=Read, code=Ordinary}
+uses	44	{name="round", index=164, line=24, column=131, role=Field, code=Ordinary}
+uses	45	{name="colours", index=166, line=24, column=137, role=Read, code=Ordinary}
+uses	46	{name="Math", index=173, line=24, column=167, role=Read, code=Ordinary}
+uses	47	{name="round", index=175, line=24, column=172, role=Field, code=Ordinary}
+uses	48	{name="order", index=177, line=24, column=178, role=Read, code=Ordinary}
+uses	49	{name="font_faults", index=182, line=24, column=200, role=Read, code=Ordinary}
+uses	50	{name="print_line", index=188, line=25, column=2, role=Read, code=Ordinary}
+uses	51	{name="Math", index=193, line=25, column=31, role=Read, code=Ordinary}
+uses	52	{name="round", index=195, line=25, column=36, role=Field, code=Ordinary}
+uses	53	{name="font_width", index=197, line=25, column=42, role=Read, code=Ordinary}
+uses	54	{name="Math", index=211, line=25, column=93, role=Read, code=Ordinary}
+uses	55	{name="round", index=213, line=25, column=98, role=Field, code=Ordinary}
+uses	56	{name="font_width", index=215, line=25, column=104, role=Read, code=Ordinary}
+uses	57	{name="Math", index=229, line=25, column=156, role=Read, code=Ordinary}
+uses	58	{name="round", index=231, line=25, column=161, role=Field, code=Ordinary}
+uses	59	{name="font_width", index=233, line=25, column=167, role=Read, code=Ordinary}
+uses	60	{name="main", index=249, line=28, column=10, role=Bound, code=Ordinary}
+uses	61	{name="digest_demo", index=255, line=29, column=2, role=Read, code=Ordinary}
+uses	62	{name="main", index=260, line=32, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	8
 constants	1	56
@@ -106,19 +104,17 @@ bodies	1	{first=255, past=259}
 loop_bodies	2
 loop_bodies	0	{line=16, first=70, past=80}
 loop_bodies	1	{line=15, first=60, past=134}
-sites	12
+sites	10
 sites	0	{index=71, kind=Grown("coords")}
 sites	1	{index=75, kind=Grown("points")}
 sites	2	{index=80, kind=Grown("colours")}
 sites	3	{index=116, kind=Grown("order")}
-sites	4	{index=136, kind=Called("log")}
-sites	5	{index=154, kind=Called("round")}
-sites	6	{index=165, kind=Called("round")}
-sites	7	{index=176, kind=Called("round")}
-sites	8	{index=190, kind=Called("log")}
-sites	9	{index=196, kind=Called("round")}
-sites	10	{index=214, kind=Called("round")}
-sites	11	{index=232, kind=Called("round")}
+sites	4	{index=153, kind=Called("round")}
+sites	5	{index=164, kind=Called("round")}
+sites	6	{index=175, kind=Called("round")}
+sites	7	{index=195, kind=Called("round")}
+sites	8	{index=213, kind=Called("round")}
+sites	9	{index=231, kind=Called("round")}
 cost_claims	0
 loop_claims	0
 sizes	0

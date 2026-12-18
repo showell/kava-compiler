@@ -19,4 +19,4 @@ function work(xs: i64[], ys: string[]): i64 cost linear(xs.length) {
 size work(n) {
   return [Array.from({ length: n }, (_, i) => i), Array.from({ length: n }, () => "w".repeat(n))];
 }
-console.log(work([1, 2], ["ab", "c"]));
+print_line(`${work([1, 2], ["ab", "c"])}`);

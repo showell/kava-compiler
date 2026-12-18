@@ -10,16 +10,15 @@ checked_edits	2	{start=297, end=297, text=" if (!((Array.isArray(xs) && xs.every
 checked_edits	3	{start=300, end=306, text="{ const result ="}
 checked_edits	4	{start=317, end=317, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a19_json_parse.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
 uses	2	{name="JSON", index=14, line=3, column=21, role=Read, code=Ordinary}
 uses	3	{name="parse", index=16, line=3, column=26, role=Field, code=Ordinary}
 uses	4	{name="xs", index=22, line=4, column=10, role=Read, code=Ordinary}
 uses	5	{name="length", index=24, line=4, column=13, role=Field, code=Ordinary}
-uses	6	{name="console", index=27, line=6, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=6, column=9, role=Field, code=Ordinary}
-uses	8	{name="g", index=31, line=6, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=27, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="g", index=30, line=6, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	8
 ghost_names	0
@@ -28,9 +27,8 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=26}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=16, kind=Called("parse")}
-sites	1	{index=29, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

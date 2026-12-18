@@ -10,4 +10,4 @@ function g()      {
   b.put(0);
   return b.items.length;
 }
-console.log(g());
+print_line(`${g()}`);

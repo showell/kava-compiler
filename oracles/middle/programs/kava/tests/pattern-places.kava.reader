@@ -19,7 +19,7 @@ checked_edits	8	{start=640, end=640, text=" if (!(($kava_is_record(r, [\"a\"]) &
 checked_edits	9	{start=654, end=660, text="{ const result ="}
 checked_edits	10	{start=715, end=715, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (pattern-places.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	25
+uses	24
 uses	0	{name="fixed", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=5, column=9, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=22, line=7, column=3, role=Read, code=Ordinary}
@@ -42,9 +42,8 @@ uses	18	{name="join", index=105, line=18, column=34, role=Field, code=Ordinary}
 uses	19	{name="String", index=112, line=18, column=52, role=Read, code=Ordinary}
 uses	20	{name="r", index=114, line=18, column=59, role=Read, code=Ordinary}
 uses	21	{name="a", index=116, line=18, column=61, role=Field, code=Ordinary}
-uses	22	{name="console", index=120, line=20, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=122, line=20, column=9, role=Field, code=Ordinary}
-uses	24	{name="fixed", index=124, line=20, column=13, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=120, line=20, column=1, role=Read, code=Ordinary}
+uses	23	{name="fixed", index=122, line=20, column=12, role=Read, code=Ordinary}
 constants	4
 constants	0	8
 constants	1	30
@@ -56,11 +55,10 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=119}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=38, kind=Called("slice")}
 sites	1	{index=96, kind=Called("join")}
 sites	2	{index=105, kind=Called("join")}
-sites	3	{index=122, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

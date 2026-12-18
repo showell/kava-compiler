@@ -3,7 +3,7 @@ file	"inline-result-double.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	36
+uses	35
 uses	0	{name="scaled", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=7, column=17, role=Bound, code=Ordinary}
 uses	2	{name="n", index=8, line=8, column=7, role=Read, code=Ordinary}
@@ -34,12 +34,11 @@ uses	26	{name="words", index=110, line=25, column=5, role=Read, code=Ordinary}
 uses	27	{name="push", index=112, line=25, column=11, role=Field, code=Ordinary}
 uses	28	{name="label", index=114, line=25, column=16, role=Read, code=Ordinary}
 uses	29	{name="i", index=116, line=25, column=22, role=Read, code=Ordinary}
-uses	30	{name="console", index=121, line=27, column=3, role=Read, code=Ordinary}
-uses	31	{name="log", index=123, line=27, column=11, role=Field, code=Ordinary}
-uses	32	{name="total", index=125, line=27, column=15, role=Read, code=Ordinary}
-uses	33	{name="twice", index=129, line=27, column=28, role=Read, code=Ordinary}
-uses	34	{name="words", index=131, line=27, column=35, role=Read, code=Ordinary}
-uses	35	{name="main", index=135, line=30, column=1, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=121, line=27, column=3, role=Read, code=Ordinary}
+uses	31	{name="total", index=124, line=27, column=17, role=Read, code=Ordinary}
+uses	32	{name="twice", index=128, line=27, column=32, role=Read, code=Ordinary}
+uses	33	{name="words", index=130, line=27, column=41, role=Read, code=Ordinary}
+uses	34	{name="main", index=135, line=30, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	67
 ghost_names	0
@@ -52,12 +51,11 @@ bodies	1	{first=36, past=50}
 bodies	2	{first=56, past=134}
 loop_bodies	1
 loop_bodies	0	{line=22, first=89, past=121}
-sites	5
+sites	4
 sites	0	{index=85, kind=GrownBy("i")}
 sites	1	{index=92, kind=GrownBy("total")}
 sites	2	{index=101, kind=GrownBy("twice")}
 sites	3	{index=112, kind=Called("push")}
-sites	4	{index=123, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

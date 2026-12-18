@@ -20,7 +20,7 @@ checked_edits	8	{start=415, end=415, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	9	{start=456, end=456, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-grows-captured.kava, line 2)\"); } "}
 checked_edits	10	{start=458, end=464, text="function $kava_size_f"}
 body_wraps	0
-uses	33
+uses	32
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=2, column=40, role=Read, code=Clausal}
@@ -51,9 +51,8 @@ uses	26	{name="n", index=103, line=15, column=32, role=Read, code=Ordinary}
 uses	27	{name="_", index=107, line=15, column=38, role=Bound, code=Ordinary}
 uses	28	{name="i", index=109, line=15, column=41, role=Bound, code=Ordinary}
 uses	29	{name="i", index=112, line=15, column=47, role=Read, code=Ordinary}
-uses	30	{name="console", index=117, line=17, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=119, line=17, column=9, role=Field, code=Ordinary}
-uses	32	{name="f", index=121, line=17, column=13, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=117, line=17, column=1, role=Read, code=Ordinary}
+uses	31	{name="f", index=120, line=17, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	20
 ghost_names	0
@@ -67,11 +66,10 @@ bodies	2	{first=112, past=113}
 bodies	3	{first=94, past=116}
 loop_bodies	1
 loop_bodies	0	{line=5, first=51, past=71}
-sites	4
+sites	3
 sites	0	{index=52, kind=Grown("s")}
 sites	1	{index=81, kind=Called("push")}
 sites	2	{index=98, kind=Called("from")}
-sites	3	{index=119, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=28}, body=Framed({open=263, close=456}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0

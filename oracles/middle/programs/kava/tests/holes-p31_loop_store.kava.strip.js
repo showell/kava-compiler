@@ -4,4 +4,4 @@ function g(n) {
   const v = xs[0];
   return v;
 }
-console.log(g(3));
+console.log(`${g(3)}`);

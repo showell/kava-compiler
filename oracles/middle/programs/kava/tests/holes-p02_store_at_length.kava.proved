@@ -22,6 +22,6 @@ expression	3	7	24	Binary	i64
 expression	4	7	28	Index	i64
 expression	5	7	32	Binary	i64
 expression	6	7	36	Index	i64
-expression	7	10	14	Call	i64
+expression	7	10	16	Call	i64
 signatures	1
 signature	0	1	1	"g"	Proved(i64)	[]

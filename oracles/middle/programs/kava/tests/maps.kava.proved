@@ -9,7 +9,7 @@ trap	4	25	26	Compound("+=")	i64
 trap	5	26	14	Overflow	i64
 trap	6	32	13	Missing	-
 trap	7	32	1	Compound("+=")	i64
-trap	8	36	40	Missing	-
+trap	8	36	44	Missing	-
 declared-fields	0
 bindings	15
 binding	0	6	16	Keyed(string, Record([("balance", i64)]))
@@ -48,13 +48,13 @@ expression	16	32	13	Call	Record([("balance", i64)])
 expression	17	33	41	Call	Keyed(string, i32)
 expression	18	33	42	ArrayLit	Items(string)
 expression	19	35	40	Binary	boolean
-expression	20	36	18	Call	i64
-expression	21	36	40	Call	i32
-expression	22	36	53	Member	i64
-expression	23	36	74	Call	i64
-expression	24	36	75	ArrayLit	Items(i64)
-expression	25	36	102	Call	boolean
-expression	26	36	124	Call	boolean
+expression	20	36	20	Call	i64
+expression	21	36	44	Call	i32
+expression	22	36	59	Member	i64
+expression	23	36	84	Call	i64
+expression	24	36	85	ArrayLit	Items(i64)
+expression	25	36	114	Call	boolean
+expression	26	36	138	Call	boolean
 signatures	3
 signature	0	6	1	"total"	Proved(i64)	[("accounts", Proved(Keyed(string, Record([("balance", i64)]))))]
 signature	1	12	1	"counted"	Proved(Keyed(string, i32))	[("words", Proved(Items(string)))]

@@ -2,4 +2,4 @@
 const o = {};
 const box = { v: [1] };
 o.k = own box.v;
-console.log(o);
+print_line(`${o}`);

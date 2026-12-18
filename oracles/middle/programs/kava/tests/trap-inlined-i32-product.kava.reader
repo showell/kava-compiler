@@ -38,10 +38,10 @@ checked_edits	18	{start=655, end=660, text=""}
 checked_edits	19	{start=673, end=678, text=""}
 checked_edits	20	{start=683, end=683, text=" if (!($kava_is_i32(last))) $kava_fail(\"kava: type last: i32 failed (trap-inlined-i32-product.kava, line 18)\");"}
 checked_edits	21	{start=696, end=701, text=""}
-checked_edits	22	{start=788, end=794, text="{ const result ="}
-checked_edits	23	{start=800, end=800, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-i32-product.kava, line 17)\"); return result; }"}
+checked_edits	22	{start=792, end=798, text="{ const result ="}
+checked_edits	23	{start=804, end=804, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-i32-product.kava, line 17)\"); return result; }"}
 body_wraps	0
-uses	45
+uses	42
 uses	0	{name="mul", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=6, column=14, role=Bound, code=Ordinary}
 uses	2	{name="y", index=7, line=6, column=22, role=Bound, code=Ordinary}
@@ -77,16 +77,13 @@ uses	31	{name="last", index=130, line=20, column=5, role=Assigned, code=Ordinary
 uses	32	{name="mul", index=132, line=20, column=12, role=Read, code=Ordinary}
 uses	33	{name="i", index=134, line=20, column=16, role=Read, code=Ordinary}
 uses	34	{name="i", index=138, line=20, column=27, role=Read, code=Ordinary}
-uses	35	{name="console", index=143, line=21, column=5, role=Read, code=Ordinary}
-uses	36	{name="log", index=145, line=21, column=13, role=Field, code=Ordinary}
-uses	37	{name="last", index=147, line=21, column=17, role=Read, code=Ordinary}
-uses	38	{name="last", index=152, line=23, column=10, role=Read, code=Ordinary}
-uses	39	{name="console", index=155, line=25, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=157, line=25, column=9, role=Field, code=Ordinary}
-uses	41	{name="widened", index=159, line=25, column=13, role=Read, code=Ordinary}
-uses	42	{name="console", index=165, line=26, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=167, line=26, column=9, role=Field, code=Ordinary}
-uses	44	{name="go", index=169, line=26, column=13, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=143, line=21, column=5, role=Read, code=Ordinary}
+uses	36	{name="last", index=146, line=21, column=19, role=Read, code=Ordinary}
+uses	37	{name="last", index=152, line=23, column=10, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=155, line=25, column=1, role=Read, code=Ordinary}
+uses	39	{name="widened", index=158, line=25, column=15, role=Read, code=Ordinary}
+uses	40	{name="print_line", index=165, line=26, column=1, role=Read, code=Ordinary}
+uses	41	{name="go", index=168, line=26, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -101,10 +98,7 @@ bodies	3	{first=106, past=154}
 loop_bodies	2
 loop_bodies	0	{line=14, first=73, past=92}
 loop_bodies	1	{line=19, first=129, past=151}
-sites	3
-sites	0	{index=145, kind=Called("log")}
-sites	1	{index=157, kind=Called("log")}
-sites	2	{index=167, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

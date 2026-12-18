@@ -6,5 +6,5 @@ function split(a, b) {
   const r = a % b;
   return q * 1000 + r;
 }
-console.log(split(17, 5));
-console.log(split(17, 0));
+console.log(`${split(17, 5)}`);
+console.log(`${split(17, 0)}`);

@@ -9,7 +9,7 @@ checked_edits	1	{start=185, end=193, text=""}
 checked_edits	2	{start=198, end=204, text="{ const result ="}
 checked_edits	3	{start=260, end=260, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-comparator.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=13, line=3, column=10, role=Read, code=Ordinary}
@@ -22,9 +22,8 @@ uses	8	{name="q", index=29, line=3, column=42, role=Bound, code=Ordinary}
 uses	9	{name="p", index=32, line=3, column=48, role=Read, code=Ordinary}
 uses	10	{name="q", index=34, line=3, column=52, role=Read, code=Ordinary}
 uses	11	{name="join", index=37, line=3, column=55, role=Field, code=Ordinary}
-uses	12	{name="console", index=43, line=5, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=45, line=5, column=9, role=Field, code=Ordinary}
-uses	14	{name="f", index=47, line=5, column=13, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=43, line=5, column=1, role=Read, code=Ordinary}
+uses	13	{name="f", index=46, line=5, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -33,11 +32,10 @@ bodies	2
 bodies	0	{first=32, past=35}
 bodies	1	{first=12, past=42}
 loop_bodies	0
-sites	4
+sites	3
 sites	0	{index=15, kind=Called("slice")}
 sites	1	{index=24, kind=Called("sort")}
 sites	2	{index=37, kind=Called("join")}
-sites	3	{index=45, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

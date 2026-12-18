@@ -473,84 +473,90 @@ a	194	3	47	28
 a	190	at	47	7
 n	1	statements	Expression
 n	198	1	Call
-n	199	1	Member
-n	200	1	Name
-a	201	1	console
-a	201	2	Global	0
-a	201	3	48	1
-a	200	2	log
-a	200	3	48	8
+n	199	1	Name
+a	200	1	print_line
+a	200	2	Global	19
+a	200	3	48	1
 n	199	2	Single
-n	202	1	Member
+n	201	1	Template
+a	202	1	
+a	202	1	 
+a	202	1	 
+a	202	1	 
+a	202	1	 
+a	202	1	 
+a	202	1	
+n	202	2	Member
 n	203	1	Name
 a	204	1	path
 a	204	2	Local	0	5
-a	204	3	48	13
+a	204	3	48	15
 a	203	2	length
-a	203	3	48	17
-n	199	2	Single
+a	203	3	48	19
+n	202	2	Member
 n	205	1	Member
-n	206	1	Member
-n	207	1	Name
-a	208	1	whole
-a	208	2	Local	0	6
-a	208	3	48	26
-a	207	2	from
-a	207	3	48	31
-a	206	2	x
-a	206	3	48	36
-n	199	2	Single
-n	209	1	Member
-n	210	1	Member
-n	211	1	Name
-a	212	1	whole
-a	212	2	Local	0	6
-a	212	3	48	40
-a	211	2	from
-a	211	3	48	45
-a	210	2	y
-a	210	3	48	50
-n	199	2	Single
-n	213	1	Member
+n	206	1	Name
+a	207	1	whole
+a	207	2	Local	0	6
+a	207	3	48	30
+a	206	2	from
+a	206	3	48	35
+a	205	2	x
+a	205	3	48	40
+n	202	2	Member
+n	208	1	Member
+n	209	1	Name
+a	210	1	whole
+a	210	2	Local	0	6
+a	210	3	48	46
+a	209	2	from
+a	209	3	48	51
+a	208	2	y
+a	208	3	48	56
+n	202	2	Member
+n	211	1	Member
+n	212	1	Name
+a	213	1	whole
+a	213	2	Local	0	6
+a	213	3	48	62
+a	212	2	to
+a	212	3	48	67
+a	211	2	x
+a	211	3	48	70
+n	202	2	Member
 n	214	1	Member
 n	215	1	Name
 a	216	1	whole
 a	216	2	Local	0	6
-a	216	3	48	54
+a	216	3	48	76
 a	215	2	to
-a	215	3	48	59
-a	214	2	x
-a	214	3	48	62
-n	199	2	Single
-n	217	1	Member
-n	218	1	Member
+a	215	3	48	81
+a	214	2	y
+a	214	3	48	84
+n	202	2	Call
+n	217	1	Name
+a	218	1	counted
+a	218	2	Local	0	3
+a	218	3	48	90
+n	217	2	Single
 n	219	1	Name
-a	220	1	whole
-a	220	2	Local	0	6
-a	220	3	48	66
-a	219	2	to
-a	219	3	48	71
-a	218	2	y
-a	218	3	48	74
-n	199	2	Single
-n	221	1	Call
-n	222	1	Name
-a	223	1	counted
-a	223	2	Local	0	3
-a	223	3	48	78
-n	222	2	Single
-n	224	1	Name
-a	225	1	path
-a	225	2	Local	0	5
-a	225	3	48	86
-a	222	3	48	85
-a	199	3	48	12
+a	220	1	path
+a	220	2	Local	0	5
+a	220	3	48	98
+a	217	3	48	97
+a	202	3	48	13
+a	202	3	48	28
+a	202	3	48	44
+a	202	3	48	60
+a	202	3	48	74
+a	202	3	48	88
+a	199	3	48	11
 n	1	scoping	Scoped
-a	226	1	moved
-a	226	1	walk
-a	226	1	span
-a	226	1	counted
-a	226	1	steps
-a	226	1	path
-a	226	1	whole
+a	221	1	moved
+a	221	1	walk
+a	221	1	span
+a	221	1	counted
+a	221	1	steps
+a	221	1	path
+a	221	1	whole
 a	1	capture	Captures

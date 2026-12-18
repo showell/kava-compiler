@@ -42,7 +42,7 @@ function chosen(places: i64[], k: i64): i64 {
 
 const places: i64[] = [1024, 256, 64, 16, 4, 1];
 const empty: i64[] = [];
-console.log(quartered(places, 2730), quartered(places, 4095), quartered(empty, 7));
-console.log(quartered([-7, 3, -1], -9007199254740991), quartered([9007199254740991], 9007199254740991));
-console.log(widened([2147483647, -2147483648, 0]), widened([]));
-console.log(called(places), called(empty), chosen(places, 3), chosen(places, 0), chosen(empty, 2));
+print_line(`${quartered(places, 2730)} ${quartered(places, 4095)} ${quartered(empty, 7)}`);
+print_line(`${quartered([-7, 3, -1], -9007199254740991)} ${quartered([9007199254740991], 9007199254740991)}`);
+print_line(`${widened([2147483647, -2147483648, 0])} ${widened([])}`);
+print_line(`${called(places)} ${called(empty)} ${chosen(places, 3)} ${chosen(places, 0)} ${chosen(empty, 2)}`);

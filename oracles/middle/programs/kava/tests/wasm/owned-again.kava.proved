@@ -148,11 +148,11 @@ expression	98	104	82	Call	number
 expression	99	104	85	Binary	number
 expression	100	104	90	Binary	number
 expression	101	104	97	Call	number
-expression	102	106	20	Call	number
-expression	103	106	34	Call	number
-expression	104	106	46	Call	number
-expression	105	106	60	Call	number
-expression	106	106	72	Call	number
+expression	102	106	22	Call	number
+expression	103	106	38	Call	number
+expression	104	106	52	Call	number
+expression	105	106	68	Call	number
+expression	106	106	82	Call	number
 signatures	8
 signature	0	13	1	"weighed"	Proved(number)	[("a", Proved(Items(number)))]
 signature	1	19	1	"sumPair"	Proved(number)	[("p", Proved(Record([("left", number), ("right", number)])))]

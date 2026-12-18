@@ -15,11 +15,11 @@ expression	0	5	18	Call	number
 expression	1	5	23	Member	i64
 expression	2	9	23	ArrayLit	Items(string)
 expression	3	11	23	ArrayLit	Items(string)
-expression	4	12	16	Member	i64
-expression	5	14	17	Call	number
-expression	6	22	16	Call	number
-expression	7	25	14	Call	number
-expression	8	35	14	Call	i32
+expression	4	12	18	Member	i64
+expression	5	14	19	Call	number
+expression	6	22	18	Call	number
+expression	7	25	16	Call	number
+expression	8	35	16	Call	i32
 signatures	4
 signature	0	4	1	"keep"	Proved(number)	[("text", Proved(Items(string)))]
 signature	1	17	1	"f"	Proved(number)	[]

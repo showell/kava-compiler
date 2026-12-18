@@ -5,16 +5,16 @@
 // another, one in a function and one grown in a loop.
 const n: i32 = 42;
 const s: string = "str";
-console.log(`n is ${n}, s is ${s}, ok is ${n > 1}`);
-console.log(`${0.1 + 0.2}|${-0}|${0 / 0}|${1 / 0}|${-1 / 0}|${1e21}|${123456789012}`);
-console.log(`${true}${false}${n === 42}`);
-console.log(``.length, `plain`, `${""}`.length, `${s}${s}${s}`);
-console.log(`a${`b${n}c`}d`);
-console.log(`é${"ü"}😀${n}`, `é${"ü"}😀${n}`.length);
+print_line(`n is ${n}, s is ${s}, ok is ${n > 1}`);
+print_line(`${0.1 + 0.2}|${-0}|${0 / 0}|${1 / 0}|${-1 / 0}|${1e21}|${123456789012}`);
+print_line(`${true}${false}${n === 42}`);
+print_line(`${``.length} plain ${`${""}`.length} ${s}${s}${s}`);
+print_line(`a${`b${n}c`}d`);
+print_line(`é${"ü"}😀${n} ${`é${"ü"}😀${n}`.length}`);
 function label(x: number, big: boolean): string {
   return `[${x}:${big}]`;
 }
 let row: string = "";
 for (let i: i32 = 0; i < 5; i++) row = `${row}${label(toNumber(i) * 1.5, i > 2)}`;
-console.log(row);
-console.log(`${label(-0, false)} ${`${`${n}`}`}`);
+print_line(row);
+print_line(`${label(-0, false)} ${`${`${n}`}`}`);

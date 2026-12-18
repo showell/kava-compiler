@@ -15,9 +15,9 @@ expression	0	6	26	Binary	boolean
 expression	1	6	31	Step	i32
 expression	2	7	28	Binary	number
 expression	3	7	33	Binary	number
-expression	4	13	26	Call	number
-expression	5	14	26	Call	number
-expression	6	15	26	Call	number
-expression	7	16	26	Call	number
+expression	4	13	28	Call	number
+expression	5	14	28	Call	number
+expression	6	15	28	Call	number
+expression	7	16	28	Call	number
 signatures	1
 signature	0	3	1	"fib_remainder"	Proved(number)	[("n", Proved(i32)), ("m", Proved(number))]

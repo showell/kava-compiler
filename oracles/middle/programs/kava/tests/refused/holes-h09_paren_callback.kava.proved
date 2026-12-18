@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	19	type: `v` and `i` are arithmetic's operands, but `v` and `i` have no proved type: annotate where each comes from with its type
+refused	typing	5	21	type: `v` and `i` are arithmetic's operands, but `v` and `i` have no proved type: annotate where each comes from with its type

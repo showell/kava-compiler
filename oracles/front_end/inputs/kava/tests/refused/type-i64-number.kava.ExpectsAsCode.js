@@ -4,4 +4,4 @@
 // campfire port's widenings left standing).
 const n      = 5;
 const x         = n;
-console.log(x);
+print_line(`${x}`);

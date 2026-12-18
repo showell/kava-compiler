@@ -14,4 +14,4 @@ function sectorOf(job) {
   }
 }
 
-console.log(sectorOf("nurse"), sectorOf("teacher"), sectorOf("clerk"));
+console.log(`${sectorOf("nurse")} ${sectorOf("teacher")} ${sectorOf("clerk")}`);

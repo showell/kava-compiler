@@ -3,5 +3,5 @@ function q(x     )                      {
   return x % 4;
 }
 for (const [a = q(-7)] of [[]]) {
-  console.log(a);
+  print_line(`${a}`);
 }

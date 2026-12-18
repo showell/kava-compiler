@@ -41,39 +41,40 @@ a	19	2	Integer
 a	15	at	6	7
 n	1	statements	Expression
 n	20	1	Call
-n	21	1	Member
-n	22	1	Name
-a	23	1	console
-a	23	2	Global	0
-a	23	3	7	1
-a	22	2	log
-a	22	3	7	8
+n	21	1	Name
+a	22	1	print_line
+a	22	2	Global	19
+a	22	3	7	1
 n	21	2	Single
-n	24	1	Call
+n	23	1	Template
+a	24	1	
+a	24	1	
+n	24	2	Call
 n	25	1	Member
 n	26	1	Name
 a	27	1	Math
 a	27	2	Global	1
-a	27	3	7	13
+a	27	3	7	15
 a	26	2	max
-a	26	3	7	17
+a	26	3	7	19
 n	25	2	Single
 n	28	1	Name
 a	29	1	a
 a	29	2	Local	0	0
-a	29	3	7	22
+a	29	3	7	24
 n	25	2	Single
 n	30	1	Name
 a	31	1	b
 a	31	2	Local	0	1
-a	31	3	7	25
+a	31	3	7	27
 n	25	2	Single
 n	32	1	Name
 a	33	1	c
 a	33	2	Local	0	2
-a	33	3	7	28
-a	25	3	7	21
-a	21	3	7	12
+a	33	3	7	30
+a	25	3	7	23
+a	24	3	7	13
+a	21	3	7	11
 n	1	scoping	Scoped
 a	34	1	a
 a	34	1	b

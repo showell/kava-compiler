@@ -108,7 +108,7 @@ checked_edits	63	{start=1637, end=1643, text="{ const result ="}
 checked_edits	64	{start=1653, end=1653, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (traced.kava, line 60)\"); return result; }"}
 checked_edits	65	{start=1657, end=1666, text="function $kava_size_rows"}
 body_wraps	0
-uses	130
+uses	129
 uses	0	{name="total", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="vs", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="vs", index=14, line=6, column=44, role=Read, code=Clausal}
@@ -232,13 +232,12 @@ uses	119	{name="t", index=482, line=66, column=16, role=Read, code=Ordinary}
 uses	120	{name="n", index=489, line=69, column=11, role=Bound, code=Ordinary}
 uses	121	{name="n", index=494, line=70, column=11, role=Read, code=Ordinary}
 uses	122	{name="n", index=496, line=70, column=14, role=Read, code=Ordinary}
-uses	123	{name="console", index=500, line=73, column=1, role=Read, code=Ordinary}
-uses	124	{name="log", index=502, line=73, column=9, role=Field, code=Ordinary}
-uses	125	{name="wrapped", index=504, line=73, column=13, role=Read, code=Ordinary}
-uses	126	{name="reassigned", index=515, line=73, column=33, role=Read, code=Ordinary}
-uses	127	{name="counted", index=524, line=73, column=53, role=Read, code=Ordinary}
-uses	128	{name="scan", index=533, line=73, column=70, role=Read, code=Ordinary}
-uses	129	{name="rows", index=538, line=73, column=79, role=Read, code=Ordinary}
+uses	123	{name="print_line", index=500, line=73, column=1, role=Read, code=Ordinary}
+uses	124	{name="wrapped", index=503, line=73, column=15, role=Read, code=Ordinary}
+uses	125	{name="reassigned", index=514, line=73, column=37, role=Read, code=Ordinary}
+uses	126	{name="counted", index=523, line=73, column=59, role=Read, code=Ordinary}
+uses	127	{name="scan", index=532, line=73, column=78, role=Read, code=Ordinary}
+uses	128	{name="rows", index=537, line=73, column=89, role=Read, code=Ordinary}
 constants	4
 constants	0	29
 constants	1	99
@@ -280,7 +279,7 @@ loop_bodies	3	{line=40, first=279, past=282}
 loop_bodies	4	{line=42, first=305, past=312}
 loop_bodies	5	{line=52, first=387, past=390}
 loop_bodies	6	{line=65, first=472, past=479}
-sites	12
+sites	11
 sites	0	{index=33, kind=Grown("s")}
 sites	1	{index=51, kind=Called("from")}
 sites	2	{index=105, kind=Grown("s")}
@@ -292,7 +291,6 @@ sites	7	{index=227, kind=Called("from")}
 sites	8	{index=305, kind=Grown("s")}
 sites	9	{index=326, kind=Called("from")}
 sites	10	{index=472, kind=Grown("t")}
-sites	11	{index=502, kind=Called("log")}
 cost_claims	6
 cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="vs.length", terms=[Plain({root="vs", measure=Length})]}}), token=11, line=6, column=32}, body=Framed({open=407, close=468}), kind=Function, parameters=[{name=Named("vs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=6, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="wrapped", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=81, line=16, column=34}, body=Framed({open=598, close=693}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=16, index=73}], result_said=true, bound_to=""}

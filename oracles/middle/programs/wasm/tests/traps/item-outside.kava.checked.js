@@ -1,8 +1,8 @@
 // trap: kava: item read outside the array: `[]`
 // An item read past an array's end traps before it lands.
 const xs = [1, 2, 3]; if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type xs: i32[] failed (item-outside.kava, line 3)");
-console.log($kava_item(xs, (2), "`[]`", "item-outside.kava, line 4, column 15"));
-console.log($kava_item(xs, (3), "`[]`", "item-outside.kava, line 5, column 15"));
+console.log($kava_item(xs, (2), "`[]`", "item-outside.kava, line 4, column 17"));
+console.log($kava_item(xs, (3), "`[]`", "item-outside.kava, line 5, column 17"));
 function $kava_fail(message) {
   throw new Error(message);
 }

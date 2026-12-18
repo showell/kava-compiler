@@ -12,15 +12,14 @@ checked_edits	3	{start=204, end=204, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	4	{start=214, end=222, text=""}
 checked_edits	5	{start=229, end=229, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-mismatch.kava, line 5)\");"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=3, column=10, role=Read, code=Ordinary}
 uses	3	{name="x", index=15, line=5, column=7, role=Bound, code=Ordinary}
-uses	4	{name="console", index=21, line=6, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=23, line=6, column=9, role=Field, code=Ordinary}
-uses	6	{name="f", index=25, line=6, column=13, role=Read, code=Ordinary}
-uses	7	{name="x", index=27, line=6, column=15, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=21, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="f", index=24, line=6, column=15, role=Read, code=Ordinary}
+uses	6	{name="x", index=26, line=6, column=17, role=Read, code=Ordinary}
 constants	1
 constants	0	15
 ghost_names	0
@@ -29,8 +28,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=13}
 loop_bodies	0
-sites	1
-sites	0	{index=23, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,5 +3,5 @@
 const t: string = "a😀bc";
 for (let ch of t) {
   ch = ch + "zz";
-  console.log(ch);
+  print_line(ch);
 }

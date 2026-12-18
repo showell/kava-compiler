@@ -11,4 +11,4 @@ function g(ys          )         {
   const out           = a;
   return out[2];
 }
-console.log(g(["a"]));
+print_line(`${g(["a"])}`);

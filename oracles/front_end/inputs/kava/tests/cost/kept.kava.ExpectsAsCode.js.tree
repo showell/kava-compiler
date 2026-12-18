@@ -415,19 +415,21 @@ a	114	at	37	1
 a	113	2	Local	0	3
 n	1	statements	Expression
 n	160	1	Call
-n	161	1	Member
-n	162	1	Name
-a	163	1	console
-a	163	2	Global	0
-a	163	3	49	1
-a	162	2	log
-a	162	3	49	8
+n	161	1	Name
+a	162	1	print_line
+a	162	2	Global	19
+a	162	3	49	1
 n	161	2	Single
-n	164	1	Call
+n	163	1	Template
+a	164	1	
+a	164	1	 
+a	164	1	 
+a	164	1	
+n	164	2	Call
 n	165	1	Name
 a	166	1	counted
 a	166	2	Local	0	0
-a	166	3	49	13
+a	166	3	49	15
 n	165	2	Single
 n	167	1	ArrayLit
 n	168	1	Single
@@ -442,52 +444,53 @@ n	168	1	Single
 n	173	1	Number
 a	174	1	4008000000000000
 a	174	2	Integer
-a	168	2	49	21
-a	165	3	49	20
-n	161	2	Single
-n	175	1	Call
-n	176	1	Name
-a	177	1	copied
-a	177	2	Local	0	2
-a	177	3	49	33
-n	176	2	Single
-n	178	1	ArrayLit
-n	179	1	Single
-n	180	1	Number
-a	181	1	4010000000000000
-a	181	2	Integer
-n	179	1	Single
-n	182	1	Number
-a	183	1	4014000000000000
-a	183	2	Integer
-a	179	2	49	40
-a	176	3	49	39
-n	161	2	Single
-n	184	1	Call
-n	185	1	Name
-a	186	1	tallied
-a	186	2	Local	0	3
-a	186	3	49	49
-n	185	2	Single
-n	187	1	ArrayLit
-n	188	1	Single
+a	168	2	49	23
+a	165	3	49	22
+n	164	2	Call
+n	175	1	Name
+a	176	1	copied
+a	176	2	Local	0	2
+a	176	3	49	37
+n	175	2	Single
+n	177	1	ArrayLit
+n	178	1	Single
+n	179	1	Number
+a	180	1	4010000000000000
+a	180	2	Integer
+n	178	1	Single
+n	181	1	Number
+a	182	1	4014000000000000
+a	182	2	Integer
+a	178	2	49	44
+a	175	3	49	43
+n	164	2	Call
+n	183	1	Name
+a	184	1	tallied
+a	184	2	Local	0	3
+a	184	3	49	55
+n	183	2	Single
+n	185	1	ArrayLit
+n	186	1	Single
+n	187	1	Number
+a	188	1	4018000000000000
+a	188	2	Integer
+n	186	1	Single
 n	189	1	Number
-a	190	1	4018000000000000
+a	190	1	401c000000000000
 a	190	2	Integer
-n	188	1	Single
+n	186	1	Single
 n	191	1	Number
-a	192	1	401c000000000000
+a	192	1	4020000000000000
 a	192	2	Integer
-n	188	1	Single
-n	193	1	Number
-a	194	1	4020000000000000
-a	194	2	Integer
-a	188	2	49	57
-a	185	3	49	56
-a	161	3	49	12
+a	186	2	49	63
+a	183	3	49	62
+a	164	3	49	13
+a	164	3	49	35
+a	164	3	49	53
+a	161	3	49	11
 n	1	scoping	Scoped
-a	195	1	counted
-a	195	1	first
-a	195	1	copied
-a	195	1	tallied
+a	193	1	counted
+a	193	1	first
+a	193	1	copied
+a	193	1	tallied
 a	1	capture	Captures

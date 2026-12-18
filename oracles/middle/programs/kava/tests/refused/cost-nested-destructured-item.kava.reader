@@ -17,7 +17,7 @@ checked_edits	6	{start=408, end=414, text="{ const result ="}
 checked_edits	7	{start=417, end=417, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-destructured-item.kava, line 2)\"); return result; }"}
 checked_edits	8	{start=420, end=430, text="function $kava_size_spans"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="spans", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="ps", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="ps", index=14, line=2, column=50, role=Read, code=Clausal}
@@ -34,9 +34,8 @@ uses	12	{name="n", index=56, line=9, column=12, role=Bound, code=Ordinary}
 uses	13	{name="Array", index=61, line=10, column=11, role=Read, code=Ordinary}
 uses	14	{name="from", index=63, line=10, column=17, role=Field, code=Ordinary}
 uses	15	{name="n", index=68, line=10, column=32, role=Read, code=Ordinary}
-uses	16	{name="console", index=79, line=12, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=81, line=12, column=9, role=Field, code=Ordinary}
-uses	18	{name="spans", index=83, line=12, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=79, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="spans", index=82, line=12, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	30
 constants	1	32
@@ -53,9 +52,8 @@ bodies	2	{first=59, past=78}
 loop_bodies	2
 loop_bodies	0	{line=5, first=45, past=48}
 loop_bodies	1	{line=4, first=37, past=49}
-sites	2
+sites	1
 sites	0	{index=63, kind=Called("from")}
-sites	1	{index=81, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="spans", claim={over=Over({class=Quadratic, size={text="ps.length", terms=[Plain({root="ps", measure=Length})]}}), token=11, line=2, column=35}, body=Framed({open=326, close=418}), kind=Function, parameters=[{name=Named("ps"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0

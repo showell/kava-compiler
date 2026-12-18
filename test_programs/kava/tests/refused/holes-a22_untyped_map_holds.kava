@@ -6,4 +6,4 @@ function u() {
   m.get("a")[3] = 1;
 }
 u();
-console.log(XS.length);
+print_line(`${XS.length}`);

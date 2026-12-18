@@ -10,14 +10,15 @@ binding	1	25	12	i64
 binding	2	25	20	i64
 expressions	7
 expression	0	5	12	Binary	i64
-expression	1	10	16	Call	i64
-expression	2	19	16	Call	i64
+expression	1	10	18	Call	i64
+expression	2	19	18	Call	i64
 expression	3	26	12	Binary	i64
 expression	4	26	15	Call	i64
-expression	5	28	14	Call	i64
-expression	6	28	19	Call	i64
-signatures	4
+expression	5	28	16	Call	i64
+expression	6	28	21	Call	i64
+signatures	5
 signature	0	4	1	"q"	Proved(i64)	[("x", Proved(i64))]
 signature	1	7	1	"h"	Unknown	[("a", Unknown)]
 signature	2	18	11	"k"	Unknown	[("e", Unknown)]
 signature	3	25	1	"m"	Proved(i64)	[("n", Proved(i64)), ("g", Proved(i64))]
+signature	4	29	1	"print_untyped"	Unknown	[("values", Unknown)]

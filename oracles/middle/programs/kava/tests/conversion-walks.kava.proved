@@ -49,26 +49,26 @@ expression	12	39	55	Call	i64
 expression	13	39	65	Binary	boolean
 expression	14	43	23	ArrayLit	Items(i64)
 expression	15	44	22	ArrayLit	Items(i64)
-expression	16	45	22	Call	i64
-expression	17	45	47	Call	i64
-expression	18	45	72	Call	i64
-expression	19	46	22	Call	i64
-expression	20	46	23	ArrayLit	Items(i64)
-expression	21	46	24	Unary	i64
-expression	22	46	31	Unary	i64
-expression	23	46	36	Unary	i64
-expression	24	46	65	Call	i64
-expression	25	46	66	ArrayLit	Items(i64)
-expression	26	47	20	Call	i64
-expression	27	47	21	ArrayLit	Items(i32)
-expression	28	47	34	Unary	i32
-expression	29	47	59	Call	i64
-expression	30	47	60	ArrayLit	Items(i32)
-expression	31	48	19	Call	i64
-expression	32	48	35	Call	i64
-expression	33	48	50	Call	i64
-expression	34	48	69	Call	i64
-expression	35	48	88	Call	i64
+expression	16	45	24	Call	i64
+expression	17	45	51	Call	i64
+expression	18	45	78	Call	i64
+expression	19	46	24	Call	i64
+expression	20	46	25	ArrayLit	Items(i64)
+expression	21	46	26	Unary	i64
+expression	22	46	33	Unary	i64
+expression	23	46	38	Unary	i64
+expression	24	46	69	Call	i64
+expression	25	46	70	ArrayLit	Items(i64)
+expression	26	47	22	Call	i64
+expression	27	47	23	ArrayLit	Items(i32)
+expression	28	47	36	Unary	i32
+expression	29	47	63	Call	i64
+expression	30	47	64	ArrayLit	Items(i32)
+expression	31	48	21	Call	i64
+expression	32	48	39	Call	i64
+expression	33	48	56	Call	i64
+expression	34	48	77	Call	i64
+expression	35	48	98	Call	i64
 signatures	6
 signature	0	10	1	"quartered"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]
 signature	1	16	1	"widened"	Proved(i64)	[("places", Proved(Items(i32)))]

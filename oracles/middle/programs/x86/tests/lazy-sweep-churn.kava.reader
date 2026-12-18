@@ -3,7 +3,7 @@ file	"lazy-sweep-churn.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	167
+uses	166
 uses	0	{name="keep", index=1, line=9, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=9, line=10, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=13, line=10, column=17, role=Read, code=Ordinary}
@@ -163,14 +163,13 @@ uses	155	{name="r", index=554, line=62, column=12, role=Read, code=Ordinary}
 uses	156	{name="id", index=556, line=62, column=14, role=Field, code=Ordinary}
 uses	157	{name="r", index=558, line=62, column=19, role=Read, code=Ordinary}
 uses	158	{name="tags", index=560, line=62, column=21, role=Field, code=Ordinary}
-uses	159	{name="console", index=566, line=64, column=1, role=Read, code=Ordinary}
-uses	160	{name="log", index=568, line=64, column=9, role=Field, code=Ordinary}
-uses	161	{name="made", index=570, line=64, column=13, role=Read, code=Ordinary}
-uses	162	{name="bytes", index=572, line=64, column=19, role=Read, code=Ordinary}
-uses	163	{name="index", index=574, line=64, column=26, role=Read, code=Ordinary}
-uses	164	{name="size", index=576, line=64, column=32, role=Field, code=Ordinary}
-uses	165	{name="total", index=578, line=64, column=38, role=Read, code=Ordinary}
-uses	166	{name="wrong", index=580, line=64, column=45, role=Read, code=Ordinary}
+uses	159	{name="print_line", index=566, line=64, column=1, role=Read, code=Ordinary}
+uses	160	{name="made", index=569, line=64, column=15, role=Read, code=Ordinary}
+uses	161	{name="bytes", index=571, line=64, column=23, role=Read, code=Ordinary}
+uses	162	{name="index", index=573, line=64, column=32, role=Read, code=Ordinary}
+uses	163	{name="size", index=575, line=64, column=38, role=Field, code=Ordinary}
+uses	164	{name="total", index=577, line=64, column=46, role=Read, code=Ordinary}
+uses	165	{name="wrong", index=579, line=64, column=55, role=Read, code=Ordinary}
 constants	13
 constants	0	1
 constants	1	50
@@ -210,7 +209,7 @@ loop_bodies	6	{line=43, first=343, past=458}
 loop_bodies	7	{line=54, first=477, past=522}
 loop_bodies	8	{line=17, first=117, past=523}
 loop_bodies	9	{line=60, first=535, past=566}
-sites	15
+sites	14
 sites	0	{index=22, kind=Called("push")}
 sites	1	{index=73, kind=Called("set")}
 sites	2	{index=168, kind=Called("push")}
@@ -225,7 +224,6 @@ sites	10	{index=398, kind=Called("delete")}
 sites	11	{index=448, kind=Called("set")}
 sites	12	{index=540, kind=Called("get")}
 sites	13	{index=552, kind=Grown("total")}
-sites	14	{index=568, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

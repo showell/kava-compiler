@@ -5,8 +5,8 @@ function counter() {
 }
 const c = counter();
 c.up(); c.up(); c.up();
-console.log("count:", c.get());
+console.log(`count: ${c.get()}`);
 
 const fs = [];
 for (let i = 0; i < 4; i++) fs.push(() => i * i);
-console.log(fs.map((f) => f()));
+console.log(fs.map((f) => f()).join(", "));

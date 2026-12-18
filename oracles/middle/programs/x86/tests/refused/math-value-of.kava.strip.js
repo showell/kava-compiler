@@ -16,4 +16,4 @@ items.push({
     return 3;
   },
 });
-console.log(f(items), items.length);
+console.log(`${f(items)} ${items.length}`);

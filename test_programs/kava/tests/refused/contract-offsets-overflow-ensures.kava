@@ -5,4 +5,4 @@
 function h(w: i64): i64 ensures result + 3000000000 * 3000000000 <= result - 3000000000 * 3000000000 {
   return w;
 }
-console.log(h(1));
+print_line(`${h(1)}`);

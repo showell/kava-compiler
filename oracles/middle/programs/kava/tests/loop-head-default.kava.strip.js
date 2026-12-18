@@ -20,4 +20,4 @@ function labels(rows) {
   return out;
 }
 
-console.log(firsts([[], [1], [2, 3]]), labels([["x", "y"], []]));
+console.log(`${firsts([[], [1], [2, 3]])} ${labels([["x", "y"], []])}`);

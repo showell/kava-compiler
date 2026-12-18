@@ -12,8 +12,8 @@ type usage = Called of argument_rule list | Constant | Unlisted
 
 type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
 
-let row row_owner name measure parameters =
-  { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer = None }
+let row ?answer row_owner name measure parameters =
+  { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer }
 
 let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; name; measure = None; usage = Called parameters; optional; answer }
 
@@ -85,10 +85,10 @@ let rows =
     row s "toString" None (Some []);
     row Global "String" None (Some [ Convertible ]);
     row Global "Number" None (Some [ Convertible ]);
-    row Global "parseInt" None (Some [ Text; Index ]);
-    row Global "parseFloat" None (Some [ Text ]);
-    row Global "isNaN" None (Some [ Number ]);
-    row Global "isFinite" None (Some [ Number ]);
+    row ~answer:Number Global "parseInt" None (Some [ Text; Index ]);
+    row ~answer:Number Global "parseFloat" None (Some [ Text ]);
+    row ~answer:Boolean Global "isNaN" None (Some [ Number ]);
+    row ~answer:Boolean Global "isFinite" None (Some [ Number ]);
     row Global "indexOfFrom" None (Some [ Text; Text; Index ]);
     row Global "print_line" None (Some [ Text ]);
     row m "atan2" None (Some [ Number; Number ]);

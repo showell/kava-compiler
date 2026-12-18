@@ -13,7 +13,7 @@ function first(...xs) {
 }
 function main() {
   const flags = [true, false]; if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === "boolean")))) $kava_fail("kava: type flags: boolean[] failed (bytes-rest-parameter.kava, line 15)");
-  console.log($kava_item(flags, (0), "`[]`", "bytes-rest-parameter.kava, line 16, column 20"), flags.length, first());
+  console.log($kava_item(flags, (0), "`[]`", "bytes-rest-parameter.kava, line 16, column 22"), flags.length, first());
 }
 main();
 function $kava_fail(message) {

@@ -4,5 +4,5 @@
 function narrowed(a     , b     )      {
   return toI32(a + b);
 }
-console.log(narrowed(2147483646, 1));
-console.log(narrowed(2147483647, 1));
+print_line(`${narrowed(2147483646, 1)}`);
+print_line(`${narrowed(2147483647, 1)}`);

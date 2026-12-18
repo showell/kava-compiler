@@ -142,7 +142,7 @@ function unnamed_rest(xs       )                             {
                                               
  
 
-console.log(
+print_untyped(
   literal_default([[], [2]]),
   unnamed_rest([1, 2, 3]),
   unnamed_default([[], []]),
@@ -154,5 +154,8 @@ console.log(
   object_named([1, 2, 3]),
   first_item([4, 5]),
   passes([1, 2]),
-  given([1, 2], 3),
+  given([1, 2], 3)
 );
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

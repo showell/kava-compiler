@@ -5,4 +5,4 @@ p += "a";
 s += "b";
 p = p + "c";
 s = s + "d";
-console.log(p, s);
+console.log(`${p} ${s}`);

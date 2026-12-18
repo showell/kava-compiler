@@ -4,4 +4,4 @@
 const xs: boolean[] = [true];
 const ns: i64[] = [1];
 const ys = xs ?? ns;
-console.log(ys.length);
+print_line(`${ys.length}`);

@@ -16,5 +16,5 @@ function print_digest(t        , polys           )       {
 		at++;
 		order += at * (toNumber(p.layer) + p.depth);
 	}
-	console.log("t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order));
+	print_line(`${"t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order)}`);
 }

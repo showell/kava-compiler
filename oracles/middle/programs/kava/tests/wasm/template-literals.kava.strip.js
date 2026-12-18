@@ -8,9 +8,9 @@ const s = "str";
 console.log(`n is ${n}, s is ${s}, ok is ${n > 1}`);
 console.log(`${0.1 + 0.2}|${-0}|${0 / 0}|${1 / 0}|${-1 / 0}|${1e21}|${123456789012}`);
 console.log(`${true}${false}${n === 42}`);
-console.log(``.length, `plain`, `${""}`.length, `${s}${s}${s}`);
+console.log(`${``.length} plain ${`${""}`.length} ${s}${s}${s}`);
 console.log(`a${`b${n}c`}d`);
-console.log(`é${"ü"}😀${n}`, `é${"ü"}😀${n}`.length);
+console.log(`é${"ü"}😀${n} ${`é${"ü"}😀${n}`.length}`);
 function label(x, big) {
   return `[${x}:${big}]`;
 }

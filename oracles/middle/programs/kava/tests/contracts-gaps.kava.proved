@@ -8,7 +8,7 @@ trap	3	27	25	Overflow	i64
 trap	4	38	53	Divided	i32
 trap	5	38	46	Overflow	i32
 trap	6	38	23	Compound("+=")	i32
-trap	7	42	92	Overflow	i32
+trap	7	42	102	Overflow	i32
 declared-fields	0
 bindings	11
 binding	0	4	7	i64
@@ -39,17 +39,17 @@ expression	12	38	46	Binary	i32
 expression	13	38	52	Call	i32
 expression	14	38	61	Call	i32
 expression	15	38	64	Binary	i32
-expression	16	42	16	Call	i32
-expression	17	42	37	Call	i64
-expression	18	42	38	ArrayLit	Items(i64)
-expression	19	42	39	Unary	i64
-expression	20	42	61	Call	i64
-expression	21	42	62	ArrayLit	Items(i64)
-expression	22	42	73	Call	i64
-expression	23	42	86	Call	i32
-expression	24	42	87	ArrayLit	Items(i32)
-expression	25	42	92	Binary	i32
-expression	26	42	97	Unary	i32
+expression	16	42	18	Call	i32
+expression	17	42	41	Call	i64
+expression	18	42	42	ArrayLit	Items(i64)
+expression	19	42	43	Unary	i64
+expression	20	42	67	Call	i64
+expression	21	42	68	ArrayLit	Items(i64)
+expression	22	42	81	Call	i64
+expression	23	42	96	Call	i32
+expression	24	42	97	ArrayLit	Items(i32)
+expression	25	42	102	Binary	i32
+expression	26	42	107	Unary	i32
 signatures	6
 signature	0	8	1	"gap"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]
 signature	1	13	1	"first_clipped"	Proved(i64)	[("xs", Proved(Items(i64)))]

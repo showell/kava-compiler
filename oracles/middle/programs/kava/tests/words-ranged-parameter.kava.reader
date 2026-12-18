@@ -20,7 +20,7 @@ checked_edits	8	{start=503, end=503, text=" if (!((Array.isArray(small) && small
 checked_edits	9	{start=517, end=524, text=""}
 checked_edits	10	{start=547, end=547, text=" if (!((Array.isArray(large) && large.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type large: i64[] failed (words-ranged-parameter.kava, line 13)\");"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="total", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="items", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="sum", index=13, line=7, column=7, role=Bound, code=Ordinary}
@@ -33,13 +33,12 @@ uses	8	{name="sum", index=33, line=9, column=10, role=Read, code=Ordinary}
 uses	9	{name="main", index=37, line=11, column=10, role=Bound, code=Ordinary}
 uses	10	{name="small", index=44, line=12, column=9, role=Bound, code=Ordinary}
 uses	11	{name="large", index=59, line=13, column=9, role=Bound, code=Ordinary}
-uses	12	{name="console", index=72, line=14, column=3, role=Read, code=Ordinary}
-uses	13	{name="log", index=74, line=14, column=11, role=Field, code=Ordinary}
-uses	14	{name="total", index=76, line=14, column=15, role=Read, code=Ordinary}
-uses	15	{name="small", index=78, line=14, column=21, role=Read, code=Ordinary}
-uses	16	{name="total", index=81, line=14, column=29, role=Read, code=Ordinary}
-uses	17	{name="large", index=83, line=14, column=35, role=Read, code=Ordinary}
-uses	18	{name="main", index=88, line=16, column=1, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=72, line=14, column=3, role=Read, code=Ordinary}
+uses	13	{name="total", index=75, line=14, column=17, role=Read, code=Ordinary}
+uses	14	{name="small", index=77, line=14, column=23, role=Read, code=Ordinary}
+uses	15	{name="total", index=80, line=14, column=33, role=Read, code=Ordinary}
+uses	16	{name="large", index=82, line=14, column=39, role=Read, code=Ordinary}
+uses	17	{name="main", index=88, line=16, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	22
 constants	1	44
@@ -53,9 +52,8 @@ bodies	0	{first=12, past=35}
 bodies	1	{first=43, past=87}
 loop_bodies	1
 loop_bodies	0	{line=8, first=26, past=32}
-sites	2
+sites	1
 sites	0	{index=28, kind=GrownBy("sum")}
-sites	1	{index=74, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

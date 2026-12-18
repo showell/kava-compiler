@@ -24,11 +24,11 @@ function twice(k: i64): i64 {
   return sums[0];
 }
 function main(): void {
-  console.log(deep(), twice(4), twice(5), _start_outlined_1(1));
+  print_line(`${deep()} ${twice(4)} ${twice(5)} ${_start_outlined_1(1)}`);
 }
 main();
 let total: i64 = 0;
 for (let r: i64 = 0; r < 3; r++) {
   for (let i: i64 = 0; i < 4; i++) total = total + r * i;
 }
-console.log(total);
+print_line(`${total}`);

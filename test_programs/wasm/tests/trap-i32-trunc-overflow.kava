@@ -1,4 +1,4 @@
 // An i32's divTrunc of -2^31 by 2 passes; by -1 it leaves the range.
 function f(a: i32, b: i32): i32 { return divTrunc(a, b); }
-console.log(f(-2147483648, 2));
-console.log(f(-2147483648, -1));
+print_line(`${f(-2147483648, 2)}`);
+print_line(`${f(-2147483648, -1)}`);

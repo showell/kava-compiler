@@ -61,7 +61,7 @@ checked_edits	35	{start=1462, end=1462, text=" if (!((Array.isArray(places) && p
 checked_edits	36	{start=1474, end=1481, text=""}
 checked_edits	37	{start=1487, end=1487, text=" if (!((Array.isArray(empty) && empty.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type empty: i64[] failed (conversion-walks.kava, line 44)\");"}
 body_wraps	0
-uses	82
+uses	78
 uses	0	{name="quartered", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=10, column=20, role=Bound, code=Ordinary}
 uses	2	{name="program", index=9, line=10, column=35, role=Bound, code=Ordinary}
@@ -116,34 +116,30 @@ uses	50	{name="k", index=206, line=39, column=71, role=Read, code=Ordinary}
 uses	51	{name="total", index=212, line=40, column=10, role=Read, code=Ordinary}
 uses	52	{name="places", index=216, line=43, column=7, role=Bound, code=Ordinary}
 uses	53	{name="empty", index=237, line=44, column=7, role=Bound, code=Ordinary}
-uses	54	{name="console", index=246, line=45, column=1, role=Read, code=Ordinary}
-uses	55	{name="log", index=248, line=45, column=9, role=Field, code=Ordinary}
-uses	56	{name="quartered", index=250, line=45, column=13, role=Read, code=Ordinary}
-uses	57	{name="places", index=252, line=45, column=23, role=Read, code=Ordinary}
-uses	58	{name="quartered", index=257, line=45, column=38, role=Read, code=Ordinary}
-uses	59	{name="places", index=259, line=45, column=48, role=Read, code=Ordinary}
-uses	60	{name="quartered", index=264, line=45, column=63, role=Read, code=Ordinary}
-uses	61	{name="empty", index=266, line=45, column=73, role=Read, code=Ordinary}
-uses	62	{name="console", index=272, line=46, column=1, role=Read, code=Ordinary}
-uses	63	{name="log", index=274, line=46, column=9, role=Field, code=Ordinary}
-uses	64	{name="quartered", index=276, line=46, column=13, role=Read, code=Ordinary}
-uses	65	{name="quartered", index=292, line=46, column=56, role=Read, code=Ordinary}
-uses	66	{name="console", index=302, line=47, column=1, role=Read, code=Ordinary}
-uses	67	{name="log", index=304, line=47, column=9, role=Field, code=Ordinary}
-uses	68	{name="widened", index=306, line=47, column=13, role=Read, code=Ordinary}
-uses	69	{name="widened", index=318, line=47, column=52, role=Read, code=Ordinary}
-uses	70	{name="console", index=325, line=48, column=1, role=Read, code=Ordinary}
-uses	71	{name="log", index=327, line=48, column=9, role=Field, code=Ordinary}
-uses	72	{name="called", index=329, line=48, column=13, role=Read, code=Ordinary}
-uses	73	{name="places", index=331, line=48, column=20, role=Read, code=Ordinary}
-uses	74	{name="called", index=334, line=48, column=29, role=Read, code=Ordinary}
-uses	75	{name="empty", index=336, line=48, column=36, role=Read, code=Ordinary}
-uses	76	{name="chosen", index=339, line=48, column=44, role=Read, code=Ordinary}
-uses	77	{name="places", index=341, line=48, column=51, role=Read, code=Ordinary}
-uses	78	{name="chosen", index=346, line=48, column=63, role=Read, code=Ordinary}
-uses	79	{name="places", index=348, line=48, column=70, role=Read, code=Ordinary}
-uses	80	{name="chosen", index=353, line=48, column=82, role=Read, code=Ordinary}
-uses	81	{name="empty", index=355, line=48, column=89, role=Read, code=Ordinary}
+uses	54	{name="print_line", index=246, line=45, column=1, role=Read, code=Ordinary}
+uses	55	{name="quartered", index=249, line=45, column=15, role=Read, code=Ordinary}
+uses	56	{name="places", index=251, line=45, column=25, role=Read, code=Ordinary}
+uses	57	{name="quartered", index=256, line=45, column=42, role=Read, code=Ordinary}
+uses	58	{name="places", index=258, line=45, column=52, role=Read, code=Ordinary}
+uses	59	{name="quartered", index=263, line=45, column=69, role=Read, code=Ordinary}
+uses	60	{name="empty", index=265, line=45, column=79, role=Read, code=Ordinary}
+uses	61	{name="print_line", index=272, line=46, column=1, role=Read, code=Ordinary}
+uses	62	{name="quartered", index=275, line=46, column=15, role=Read, code=Ordinary}
+uses	63	{name="quartered", index=291, line=46, column=60, role=Read, code=Ordinary}
+uses	64	{name="print_line", index=302, line=47, column=1, role=Read, code=Ordinary}
+uses	65	{name="widened", index=305, line=47, column=15, role=Read, code=Ordinary}
+uses	66	{name="widened", index=317, line=47, column=56, role=Read, code=Ordinary}
+uses	67	{name="print_line", index=325, line=48, column=1, role=Read, code=Ordinary}
+uses	68	{name="called", index=328, line=48, column=15, role=Read, code=Ordinary}
+uses	69	{name="places", index=330, line=48, column=22, role=Read, code=Ordinary}
+uses	70	{name="called", index=333, line=48, column=33, role=Read, code=Ordinary}
+uses	71	{name="empty", index=335, line=48, column=40, role=Read, code=Ordinary}
+uses	72	{name="chosen", index=338, line=48, column=50, role=Read, code=Ordinary}
+uses	73	{name="places", index=340, line=48, column=57, role=Read, code=Ordinary}
+uses	74	{name="chosen", index=345, line=48, column=71, role=Read, code=Ordinary}
+uses	75	{name="places", index=347, line=48, column=78, role=Read, code=Ordinary}
+uses	76	{name="chosen", index=352, line=48, column=92, role=Read, code=Ordinary}
+uses	77	{name="empty", index=354, line=48, column=99, role=Read, code=Ordinary}
 constants	6
 constants	0	26
 constants	1	71
@@ -170,15 +166,11 @@ loop_bodies	0	{line=12, first=30, past=45}
 loop_bodies	1	{line=18, first=75, past=86}
 loop_bodies	2	{line=33, first=151, past=160}
 loop_bodies	3	{line=39, first=194, past=211}
-sites	8
+sites	4
 sites	0	{index=32, kind=GrownBy("total")}
 sites	1	{index=77, kind=GrownBy("total")}
 sites	2	{index=153, kind=GrownBy("total")}
 sites	3	{index=196, kind=GrownBy("total")}
-sites	4	{index=248, kind=Called("log")}
-sites	5	{index=274, kind=Called("log")}
-sites	6	{index=304, kind=Called("log")}
-sites	7	{index=327, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

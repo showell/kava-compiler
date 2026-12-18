@@ -3,4 +3,4 @@ function grow(xs: i64[]): i64 {
   const n: i64 = xs?.length;
   return n + xs?.indexOf(1);
 }
-console.log(grow([0]));
+print_line(`${grow([0])}`);

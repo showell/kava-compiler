@@ -2,4 +2,4 @@
 const xs: i64[] = [];
 const ys: i64[] = [1, 2];
 xs.push(...ys);
-console.log(xs);
+print_line(`${xs}`);

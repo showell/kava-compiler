@@ -29,4 +29,4 @@ function inner()      {
   return digit16(small());
 }
 
-console.log(wide(), inner(), byte(7), digit16(small()));
+print_line(`${wide()} ${inner()} ${byte(7)} ${digit16(small())}`);

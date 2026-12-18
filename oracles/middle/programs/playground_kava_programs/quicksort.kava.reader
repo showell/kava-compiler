@@ -32,10 +32,10 @@ uses	24	{name="filter", index=94, line=10, column=28, role=Field, code=Ordinary}
 uses	25	{name="x", index=97, line=10, column=36, role=Bound, code=Ordinary}
 uses	26	{name="x", index=100, line=10, column=42, role=Read, code=Ordinary}
 uses	27	{name="pivot", index=102, line=10, column=47, role=Read, code=Ordinary}
-uses	28	{name="console", index=108, line=12, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=110, line=12, column=9, role=Field, code=Ordinary}
-uses	30	{name="quicksort", index=112, line=12, column=13, role=Read, code=Ordinary}
-uses	31	{name="NUMBERS", index=114, line=12, column=23, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=108, line=12, column=1, role=Read, code=Ordinary}
+uses	29	{name="quicksort", index=110, line=12, column=12, role=Read, code=Ordinary}
+uses	30	{name="NUMBERS", index=112, line=12, column=22, role=Read, code=Ordinary}
+uses	31	{name="join", index=115, line=12, column=31, role=Field, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	43
@@ -54,7 +54,7 @@ sites	1	{index=69, kind=Called("filter")}
 sites	2	{index=81, kind=Called("concat")}
 sites	3	{index=88, kind=Called("concat")}
 sites	4	{index=94, kind=Called("filter")}
-sites	5	{index=110, kind=Called("log")}
+sites	5	{index=115, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

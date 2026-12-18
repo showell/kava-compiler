@@ -27,7 +27,7 @@ checked_edits	13	{start=309, end=309, text=" if (!((Array.isArray(xs) && xs.ever
 checked_edits	14	{start=317, end=322, text=""}
 checked_edits	15	{start=327, end=327, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (literal-integer-spelled.kava, line 16)\");"}
 body_wraps	0
-uses	22
+uses	21
 uses	0	{name="i", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="j", index=8, line=4, column=5, role=Bound, code=Ordinary}
 uses	2	{name="j", index=14, line=5, column=1, role=Assigned, code=Ordinary}
@@ -39,17 +39,16 @@ uses	7	{name="C", index=35, line=9, column=7, role=Bound, code=Ordinary}
 uses	8	{name="g", index=45, line=12, column=10, role=Bound, code=Ordinary}
 uses	9	{name="xs", index=56, line=15, column=7, role=Bound, code=Ordinary}
 uses	10	{name="k", index=69, line=16, column=7, role=Bound, code=Ordinary}
-uses	11	{name="console", index=75, line=17, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=77, line=17, column=9, role=Field, code=Ordinary}
-uses	13	{name="i", index=79, line=17, column=13, role=Read, code=Ordinary}
-uses	14	{name="j", index=81, line=17, column=16, role=Read, code=Ordinary}
-uses	15	{name="f", index=83, line=17, column=19, role=Read, code=Ordinary}
-uses	16	{name="C", index=89, line=17, column=29, role=Read, code=Ordinary}
-uses	17	{name="n", index=93, line=17, column=33, role=Field, code=Ordinary}
-uses	18	{name="g", index=95, line=17, column=36, role=Read, code=Ordinary}
-uses	19	{name="xs", index=99, line=17, column=41, role=Read, code=Ordinary}
-uses	20	{name="length", index=101, line=17, column=44, role=Field, code=Ordinary}
-uses	21	{name="k", index=103, line=17, column=52, role=Read, code=Ordinary}
+uses	11	{name="print_line", index=75, line=17, column=1, role=Read, code=Ordinary}
+uses	12	{name="i", index=78, line=17, column=15, role=Read, code=Ordinary}
+uses	13	{name="j", index=80, line=17, column=20, role=Read, code=Ordinary}
+uses	14	{name="f", index=82, line=17, column=25, role=Read, code=Ordinary}
+uses	15	{name="C", index=88, line=17, column=37, role=Read, code=Ordinary}
+uses	16	{name="n", index=92, line=17, column=41, role=Field, code=Ordinary}
+uses	17	{name="g", index=94, line=17, column=46, role=Read, code=Ordinary}
+uses	18	{name="xs", index=98, line=17, column=53, role=Read, code=Ordinary}
+uses	19	{name="length", index=100, line=17, column=56, role=Field, code=Ordinary}
+uses	20	{name="k", index=102, line=17, column=66, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	56
@@ -61,9 +60,8 @@ bodies	2
 bodies	0	{first=30, past=33}
 bodies	1	{first=51, past=54}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=16, kind=GrownBy("j")}
-sites	1	{index=77, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -25,10 +25,10 @@ function scale(items, k) {
 }
 function main() {
   const places = [1024, 256, 64, 16, 4, 1];
-  console.log(sum(places), has(places, 64) ? "has 64" : "no 64", has(places, 65) ? "has 65" : "no 65");
+  console.log(`${sum(places)} ${has(places, 64) ? "has 64" : "no 64"} ${has(places, 65) ? "has 65" : "no 65"}`);
   const made = filled([], 10);
-  console.log(made.length, sum(made), sum(filled(made, 3)));
-  console.log(scale(places, 0.5), places[0], places[5]);
+  console.log(`${made.length} ${sum(made)} ${sum(filled(made, 3))}`);
+  console.log(`${scale(places, 0.5)} ${places[0]} ${places[5]}`);
   if (has(made, 9)) console.log("found 9");
 }
 main();

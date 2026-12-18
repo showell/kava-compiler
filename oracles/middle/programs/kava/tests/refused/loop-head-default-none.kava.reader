@@ -12,7 +12,7 @@ checked_edits	3	{start=436, end=436, text=" if (!($kava_is_i64(t))) $kava_fail(\
 checked_edits	4	{start=473, end=479, text="{ const result ="}
 checked_edits	5	{start=482, end=482, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default-none.kava, line 4)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="firsts", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=4, column=17, role=Bound, code=Ordinary}
 uses	2	{name="t", index=15, line=5, column=7, role=Bound, code=Ordinary}
@@ -21,9 +21,8 @@ uses	4	{name="grid", index=28, line=6, column=21, role=Read, code=Ordinary}
 uses	5	{name="t", index=30, line=6, column=27, role=Updated, code=Ordinary}
 uses	6	{name="a", index=32, line=6, column=32, role=Read, code=Ordinary}
 uses	7	{name="t", index=35, line=7, column=10, role=Read, code=Ordinary}
-uses	8	{name="console", index=38, line=9, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=40, line=9, column=9, role=Field, code=Ordinary}
-uses	10	{name="firsts", index=42, line=9, column=13, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=38, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="firsts", index=41, line=9, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	25
 ghost_names	0
@@ -34,9 +33,8 @@ bodies	1
 bodies	0	{first=14, past=37}
 loop_bodies	1
 loop_bodies	0	{line=6, first=30, past=34}
-sites	2
+sites	1
 sites	0	{index=30, kind=Grown("t")}
-sites	1	{index=40, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

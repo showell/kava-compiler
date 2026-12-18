@@ -29,4 +29,4 @@ function count_K(xs       )                             {
  
 
 //@ end
-console.log(count_N([1, 5, 9]));
+print_line(`${count_N([1, 5, 9])}`);

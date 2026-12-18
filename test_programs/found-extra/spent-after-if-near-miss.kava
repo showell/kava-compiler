@@ -5,4 +5,4 @@ if (t === "") {
   t = s;
   s = "b";
 }
-console.log(s, t);
+print_line(`${s} ${t}`);

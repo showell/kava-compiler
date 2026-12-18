@@ -9,4 +9,4 @@ function untyped() {
   a[3] = 1;
   return first(a);
 }
-console.log(untyped());
+print_line(`${untyped()}`);

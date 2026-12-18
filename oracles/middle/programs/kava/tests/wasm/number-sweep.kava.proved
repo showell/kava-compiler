@@ -18,8 +18,8 @@ trap	13	30	25	Remainder	i64
 trap	14	31	29	Remainder	i64
 trap	15	32	16	Overflow	i64
 trap	16	32	25	Remainder	i64
-trap	17	33	50	Remainder	i64
-trap	18	33	36	Kept	number
+trap	17	33	54	Remainder	i64
+trap	18	33	40	Kept	number
 trap	19	34	3	Compound("+=")	i32
 declared-fields	0
 bindings	7
@@ -56,10 +56,10 @@ expression	21	31	33	Binary	boolean
 expression	22	31	45	Unary	number
 expression	23	32	16	Binary	i64
 expression	24	32	25	Binary	i64
-expression	25	33	20	Binary	number
-expression	26	33	27	Binary	number
-expression	27	33	34	Binary	number
-expression	28	33	44	Call	number
-expression	29	33	50	Binary	i64
+expression	25	33	22	Binary	number
+expression	26	33	31	Binary	number
+expression	27	33	38	Binary	number
+expression	28	33	48	Call	number
+expression	29	33	54	Binary	i64
 expression	30	34	3	Binary	i32
 signatures	0

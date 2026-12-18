@@ -7,4 +7,4 @@ function pick(own s, flag) {
     return t;
   }
 }
-console.log(pick("a", true), pick("b", false));
+print_line(`${pick("a", true)} ${pick("b", false)}`);

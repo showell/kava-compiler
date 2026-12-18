@@ -6,5 +6,5 @@ const xs = [1, 2, 3];
 let total = 0;
 for (let i = 3; i > -2; i--) {
   total = total + xs[i - 1];
-  console.log(total);
+  console.log(`${total}`);
 }

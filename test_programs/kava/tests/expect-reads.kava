@@ -23,4 +23,7 @@ expect s.length === 1;
 expect measured(xs) === 2;
 expect xs.slice(1, xs.length).length === 1;
 expect m.get("a") === 1;
-console.log(x, total, n, kept(own s), xs.length, m.size);
+print_untyped(x, total, n, kept(own s), xs.length, m.size);
+function print_untyped(...values) {
+  print_line(values.join(" "));
+}

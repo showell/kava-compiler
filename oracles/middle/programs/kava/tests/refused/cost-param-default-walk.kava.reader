@@ -22,7 +22,7 @@ checked_edits	9	{start=533, end=539, text="{ const result ="}
 checked_edits	10	{start=542, end=542, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-default-walk.kava, line 12)\"); return result; }"}
 checked_edits	11	{start=546, end=555, text="function $kava_size_main"}
 body_wraps	0
-uses	27
+uses	26
 uses	0	{name="h", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="k", index=5, line=4, column=15, role=Bound, code=Ordinary}
@@ -47,9 +47,8 @@ uses	20	{name="n", index=88, line=18, column=11, role=Bound, code=Ordinary}
 uses	21	{name="Array", index=93, line=19, column=11, role=Read, code=Ordinary}
 uses	22	{name="from", index=95, line=19, column=17, role=Field, code=Ordinary}
 uses	23	{name="n", index=100, line=19, column=32, role=Read, code=Ordinary}
-uses	24	{name="console", index=111, line=21, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=113, line=21, column=9, role=Field, code=Ordinary}
-uses	26	{name="main", index=115, line=21, column=13, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=111, line=21, column=1, role=Read, code=Ordinary}
+uses	25	{name="main", index=114, line=21, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	67
 ghost_names	0
@@ -64,11 +63,10 @@ bodies	3	{first=106, past=107}
 bodies	4	{first=91, past=110}
 loop_bodies	1
 loop_bodies	0	{line=14, first=71, past=81}
-sites	4
+sites	3
 sites	0	{index=9, kind=Called("indexOf")}
 sites	1	{index=31, kind=Called("repeat")}
 sites	2	{index=95, kind=Called("from")}
-sites	3	{index=113, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="h", claim={over=Constant, token=14, line=4, column=35}, body=Framed({open=361, close=374}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=false, bound_to=""}
 cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=12, column=34}, body=Framed({open=475, close=543}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=12, index=41}], result_said=true, bound_to=""}

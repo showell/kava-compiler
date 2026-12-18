@@ -63,40 +63,37 @@ a	30	2	Integer
 a	23	at	11	7
 n	1	statements	Expression
 n	31	1	Call
-n	32	1	Member
-n	33	1	Name
-a	34	1	console
-a	34	2	Global	0
-a	34	3	12	1
-a	33	2	log
-a	33	3	12	8
+n	32	1	Name
+a	33	1	print_line
+a	33	2	Global	19
+a	33	3	12	1
 n	32	2	Single
-n	35	1	Call
-n	36	1	Name
-a	37	1	greet
-a	37	2	Local	0	0
-a	37	3	12	13
-n	36	2	Single
-n	38	1	Member
-n	39	1	Index
-n	40	1	Name
-a	41	1	people
-a	41	2	Local	0	1
-a	41	3	12	19
-n	40	2	Member
-n	42	1	Name
-a	43	1	stats
-a	43	2	Local	0	2
-a	43	3	12	26
-a	42	2	oldestAt
-a	42	3	12	31
-a	40	3	12	25
-a	39	2	name
-a	39	3	12	41
-a	36	3	12	18
-a	32	3	12	12
+n	34	1	Call
+n	35	1	Name
+a	36	1	greet
+a	36	2	Local	0	0
+a	36	3	12	12
+n	35	2	Single
+n	37	1	Member
+n	38	1	Index
+n	39	1	Name
+a	40	1	people
+a	40	2	Local	0	1
+a	40	3	12	18
+n	39	2	Member
+n	41	1	Name
+a	42	1	stats
+a	42	2	Local	0	2
+a	42	3	12	25
+a	41	2	oldestAt
+a	41	3	12	30
+a	39	3	12	24
+a	38	2	name
+a	38	3	12	40
+a	35	3	12	17
+a	32	3	12	11
 n	1	scoping	Scoped
-a	44	1	greet
-a	44	1	people
-a	44	1	stats
+a	43	1	greet
+a	43	1	people
+a	43	1	stats
 a	1	capture	Captures

@@ -59,7 +59,7 @@ checked_edits	34	{start=1394, end=1400, text="{ const result ="}
 checked_edits	35	{start=1406, end=1406, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (walks-counted.kava, line 37)\"); return result; }"}
 checked_edits	36	{start=1424, end=1430, text=""}
 body_wraps	0
-uses	85
+uses	83
 uses	0	{name="walks", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="ws", index=11, line=7, column=9, role=Bound, code=Ordinary}
@@ -138,13 +138,11 @@ uses	74	{name="half", index=358, line=42, column=38, role=Assigned, code=Ordinar
 uses	75	{name="half", index=360, line=42, column=45, role=Read, code=Ordinary}
 uses	76	{name="half", index=365, line=43, column=10, role=Read, code=Ordinary}
 uses	77	{name="main", index=369, line=45, column=10, role=Bound, code=Ordinary}
-uses	78	{name="console", index=375, line=46, column=3, role=Read, code=Ordinary}
-uses	79	{name="log", index=377, line=46, column=11, role=Field, code=Ordinary}
-uses	80	{name="walks", index=379, line=46, column=15, role=Read, code=Ordinary}
-uses	81	{name="console", index=385, line=47, column=3, role=Read, code=Ordinary}
-uses	82	{name="log", index=387, line=47, column=11, role=Field, code=Ordinary}
-uses	83	{name="after", index=389, line=47, column=15, role=Read, code=Ordinary}
-uses	84	{name="main", index=395, line=49, column=1, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=375, line=46, column=3, role=Read, code=Ordinary}
+uses	79	{name="walks", index=377, line=46, column=14, role=Read, code=Ordinary}
+uses	80	{name="print_line", index=383, line=47, column=3, role=Read, code=Ordinary}
+uses	81	{name="after", index=386, line=47, column=17, role=Read, code=Ordinary}
+uses	82	{name="main", index=393, line=49, column=1, role=Read, code=Ordinary}
 constants	14
 constants	0	11
 constants	1	29
@@ -175,7 +173,7 @@ loops	8	{first=342, past=364}
 bodies	3
 bodies	0	{first=10, past=292}
 bodies	1	{first=300, past=367}
-bodies	2	{first=375, past=394}
+bodies	2	{first=375, past=392}
 loop_bodies	9
 loop_bodies	0	{line=12, first=88, past=106}
 loop_bodies	1	{line=17, first=120, past=126}
@@ -186,7 +184,7 @@ loop_bodies	5	{line=23, first=186, past=211}
 loop_bodies	6	{line=31, first=238, past=263}
 loop_bodies	7	{line=40, first=329, past=335}
 loop_bodies	8	{line=42, first=358, past=364}
-sites	11
+sites	9
 sites	0	{index=99, kind=GrownBy("w")}
 sites	1	{index=122, kind=GrownBy("f")}
 sites	2	{index=146, kind=GrownBy("t")}
@@ -196,19 +194,17 @@ sites	5	{index=249, kind=Called("push")}
 sites	6	{index=258, kind=GrownBy("seen")}
 sites	7	{index=331, kind=GrownBy("sum")}
 sites	8	{index=360, kind=GrownBy("half")}
-sites	9	{index=377, kind=Called("log")}
-sites	10	{index=387, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="walks", first=10, past=292}
 functions	1	{name="after", first=300, past=367}
-functions	2	{name="main", first=375, past=394}
+functions	2	{name="main", first=375, past=392}
 bodies_typed	3
 bodies_typed	0	{first=10, past=292, typed=true}
 bodies_typed	1	{first=300, past=367, typed=true}
-bodies_typed	2	{first=375, past=394, typed=true}
+bodies_typed	2	{first=375, past=392, typed=true}
 edge_guards	1
 edge_guards	0	{name="walks", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=6}]}
 owned_declared	0

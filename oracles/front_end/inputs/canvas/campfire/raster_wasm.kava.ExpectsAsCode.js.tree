@@ -664,19 +664,20 @@ a	259	2	Local	0	6
 a	259	3	59	17
 n	256	body	Expression
 n	260	1	Call
-n	261	1	Member
-n	262	1	Name
-a	263	1	console
-a	263	2	Global	0
-a	263	3	59	24
-a	262	2	log
-a	262	3	59	31
+n	261	1	Name
+a	262	1	print_line
+a	262	2	Global	19
+a	262	3	59	24
 n	261	2	Single
-n	264	1	Name
+n	263	1	Template
+a	264	1	
+a	264	1	
+n	264	2	Name
 a	265	1	l
 a	265	2	Local	0	0
-a	265	3	59	36
-a	261	3	59	35
+a	265	3	59	38
+a	264	3	59	36
+a	261	3	59	34
 a	256	capture	CapturesNothing
 a	256	at	59	12
 n	1	scoping	Scoped

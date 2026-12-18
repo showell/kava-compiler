@@ -7,6 +7,6 @@ function f(a           )          {
   return g();
 }
 function main()       {
-  console.log(f([true, false]));
+  print_line(`${f([true, false])}`);
 }
 main();

@@ -17,7 +17,7 @@ strip_edits	12	{start=821, end=826, text=""}
 strip_edits	13	{start=838, end=843, text=""}
 strip_edits	14	{start=933, end=942, text=""}
 strip_edits	15	{start=979, end=988, text=""}
-strip_edits	16	{start=1101, end=1112, text=""}
+strip_edits	16	{start=1109, end=1120, text=""}
 checked_edits	32
 checked_edits	0	{start=278, end=286, text=""}
 checked_edits	1	{start=302, end=307, text=""}
@@ -49,10 +49,10 @@ checked_edits	26	{start=933, end=942, text=""}
 checked_edits	27	{start=969, end=969, text=" if (!(ada instanceof Account)) $kava_fail(\"kava: type ada: Account failed (classes.kava, line 37)\");"}
 checked_edits	28	{start=979, end=988, text=""}
 checked_edits	29	{start=1014, end=1014, text=" if (!(bob instanceof Savings)) $kava_fail(\"kava: type bob: Savings failed (classes.kava, line 38)\");"}
-checked_edits	30	{start=1101, end=1112, text=""}
-checked_edits	31	{start=1126, end=1126, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
+checked_edits	30	{start=1109, end=1120, text=""}
+checked_edits	31	{start=1134, end=1134, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
 body_wraps	0
-uses	56
+uses	53
 uses	0	{name="Account", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="owner", index=17, line=8, column=15, role=Bound, code=Ordinary}
 uses	2	{name="balance", index=21, line=8, column=30, role=Bound, code=Ordinary}
@@ -90,25 +90,22 @@ uses	33	{name="bob", index=179, line=38, column=7, role=Bound, code=Ordinary}
 uses	34	{name="Savings", index=184, line=38, column=26, role=Read, code=Ordinary}
 uses	35	{name="ada", index=191, line=39, column=1, role=Read, code=Ordinary}
 uses	36	{name="deposit", index=193, line=39, column=5, role=Field, code=Ordinary}
-uses	37	{name="console", index=198, line=40, column=1, role=Read, code=Ordinary}
-uses	38	{name="log", index=200, line=40, column=9, role=Field, code=Ordinary}
-uses	39	{name="ada", index=202, line=40, column=13, role=Read, code=Ordinary}
-uses	40	{name="describe", index=204, line=40, column=17, role=Field, code=Ordinary}
-uses	41	{name="bob", index=208, line=40, column=29, role=Read, code=Ordinary}
-uses	42	{name="describe", index=210, line=40, column=33, role=Field, code=Ordinary}
-uses	43	{name="bob", index=214, line=40, column=45, role=Read, code=Ordinary}
-uses	44	{name="interest", index=216, line=40, column=49, role=Field, code=Ordinary}
-uses	45	{name="all", index=222, line=41, column=7, role=Bound, code=Ordinary}
-uses	46	{name="ada", index=229, line=41, column=25, role=Read, code=Ordinary}
-uses	47	{name="bob", index=231, line=41, column=30, role=Read, code=Ordinary}
-uses	48	{name="console", index=234, line=42, column=1, role=Read, code=Ordinary}
-uses	49	{name="log", index=236, line=42, column=9, role=Field, code=Ordinary}
-uses	50	{name="total", index=238, line=42, column=13, role=Read, code=Ordinary}
-uses	51	{name="all", index=240, line=42, column=19, role=Read, code=Ordinary}
-uses	52	{name="console", index=244, line=43, column=1, role=Read, code=Ordinary}
-uses	53	{name="log", index=246, line=43, column=9, role=Field, code=Ordinary}
-uses	54	{name="ada", index=248, line=43, column=13, role=Read, code=Ordinary}
-uses	55	{name="deposit", index=250, line=43, column=17, role=Field, code=Ordinary}
+uses	37	{name="print_line", index=198, line=40, column=1, role=Read, code=Ordinary}
+uses	38	{name="ada", index=201, line=40, column=15, role=Read, code=Ordinary}
+uses	39	{name="describe", index=203, line=40, column=19, role=Field, code=Ordinary}
+uses	40	{name="bob", index=207, line=40, column=33, role=Read, code=Ordinary}
+uses	41	{name="describe", index=209, line=40, column=37, role=Field, code=Ordinary}
+uses	42	{name="bob", index=213, line=40, column=51, role=Read, code=Ordinary}
+uses	43	{name="interest", index=215, line=40, column=55, role=Field, code=Ordinary}
+uses	44	{name="all", index=222, line=41, column=7, role=Bound, code=Ordinary}
+uses	45	{name="ada", index=229, line=41, column=25, role=Read, code=Ordinary}
+uses	46	{name="bob", index=231, line=41, column=30, role=Read, code=Ordinary}
+uses	47	{name="print_line", index=234, line=42, column=1, role=Read, code=Ordinary}
+uses	48	{name="total", index=237, line=42, column=15, role=Read, code=Ordinary}
+uses	49	{name="all", index=239, line=42, column=21, role=Read, code=Ordinary}
+uses	50	{name="print_line", index=244, line=43, column=1, role=Read, code=Ordinary}
+uses	51	{name="ada", index=247, line=43, column=15, role=Read, code=Ordinary}
+uses	52	{name="deposit", index=249, line=43, column=19, role=Field, code=Ordinary}
 constants	4
 constants	0	151
 constants	1	166
@@ -127,16 +124,13 @@ bodies	4	{first=115, past=127}
 bodies	5	{first=141, past=164}
 loop_bodies	1
 loop_bodies	0	{line=33, first=155, past=161}
-sites	9
+sites	6
 sites	0	{index=155, kind=Grown("sum")}
 sites	1	{index=193, kind=Called("deposit")}
-sites	2	{index=200, kind=Called("log")}
-sites	3	{index=204, kind=Called("describe")}
-sites	4	{index=210, kind=Called("describe")}
-sites	5	{index=216, kind=Called("interest")}
-sites	6	{index=236, kind=Called("log")}
-sites	7	{index=246, kind=Called("log")}
-sites	8	{index=250, kind=Called("deposit")}
+sites	2	{index=203, kind=Called("describe")}
+sites	3	{index=209, kind=Called("describe")}
+sites	4	{index=215, kind=Called("interest")}
+sites	5	{index=249, kind=Called("deposit")}
 cost_claims	0
 loop_claims	0
 sizes	0

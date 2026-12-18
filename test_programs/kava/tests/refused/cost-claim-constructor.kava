@@ -8,4 +8,4 @@ class Bag {
   }
 }
 
-console.log(new Bag([1, 2]).s);
+print_line(`${new Bag([1, 2]).s}`);

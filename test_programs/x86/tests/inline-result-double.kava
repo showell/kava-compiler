@@ -24,7 +24,7 @@ function main() {
     twice = twice + scaled(i) * 2;
     words.push(label(i));
   }
-  console.log(total - 0.5, twice, words);
+  print_line(`${total - 0.5} ${twice} ${words}`);
 }
 
 main();

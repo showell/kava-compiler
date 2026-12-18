@@ -16,7 +16,7 @@ expression	1	6	21	Step	i64
 expression	2	8	26	Binary	i64
 expression	3	8	36	Member	i64
 expression	4	13	26	Call	boolean
-expression	5	16	19	Call	i64
+expression	5	16	21	Call	i64
 signatures	2
 signature	0	3	1	"vowels"	Proved(i64)	[("s", Proved(string))]
 signature	1	12	1	"isVowel"	Proved(boolean)	[("c", Proved(string))]

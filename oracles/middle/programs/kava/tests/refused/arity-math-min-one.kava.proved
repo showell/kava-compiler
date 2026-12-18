@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	21	arity: `Math.min` takes exactly 2 arguments, and is given 1: compare two at a time, `Math.min(a, Math.min(b, c))`
+refused	typing	3	23	arity: `Math.min` takes exactly 2 arguments, and is given 1: compare two at a time, `Math.min(a, Math.min(b, c))`

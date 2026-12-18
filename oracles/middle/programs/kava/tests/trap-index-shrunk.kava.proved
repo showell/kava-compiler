@@ -15,9 +15,9 @@ expression	0	5	26	Binary	boolean
 expression	1	5	31	Step	i64
 expression	2	6	14	Index	boolean
 expression	3	6	19	Step	i64
-expression	4	11	19	Call	i64
-expression	5	11	20	ArrayLit	Items(boolean)
-expression	6	12	19	Call	i64
-expression	7	12	20	ArrayLit	Items(boolean)
+expression	4	11	21	Call	i64
+expression	5	11	22	ArrayLit	Items(boolean)
+expression	6	12	21	Call	i64
+expression	7	12	22	ArrayLit	Items(boolean)
 signatures	1
 signature	0	3	1	"shrink"	Proved(i64)	[("cells", Proved(Items(boolean))), ("n", Proved(i64))]

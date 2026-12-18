@@ -14,7 +14,7 @@ checked_edits	4	{start=208, end=208, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	5	{start=218, end=236, text=""}
 checked_edits	6	{start=249, end=249, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i64> failed (trap-missing.kava, line 6)\");"}
 body_wraps	0
-uses	18
+uses	16
 uses	0	{name="balance", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="m", index=3, line=3, column=18, role=Bound, code=Ordinary}
 uses	2	{name="name", index=12, line=3, column=39, role=Bound, code=Ordinary}
@@ -25,14 +25,12 @@ uses	6	{name="m", index=29, line=6, column=7, role=Bound, code=Ordinary}
 uses	7	{name="Map", index=39, line=6, column=33, role=Read, code=Ordinary}
 uses	8	{name="m", index=43, line=7, column=1, role=Read, code=Ordinary}
 uses	9	{name="set", index=45, line=7, column=3, role=Field, code=Ordinary}
-uses	10	{name="console", index=52, line=8, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=54, line=8, column=9, role=Field, code=Ordinary}
-uses	12	{name="balance", index=56, line=8, column=13, role=Read, code=Ordinary}
-uses	13	{name="m", index=58, line=8, column=21, role=Read, code=Ordinary}
-uses	14	{name="console", index=64, line=9, column=1, role=Read, code=Ordinary}
-uses	15	{name="log", index=66, line=9, column=9, role=Field, code=Ordinary}
-uses	16	{name="balance", index=68, line=9, column=13, role=Read, code=Ordinary}
-uses	17	{name="m", index=70, line=9, column=21, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=52, line=8, column=1, role=Read, code=Ordinary}
+uses	11	{name="balance", index=55, line=8, column=15, role=Read, code=Ordinary}
+uses	12	{name="m", index=57, line=8, column=23, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=64, line=9, column=1, role=Read, code=Ordinary}
+uses	14	{name="balance", index=67, line=9, column=15, role=Read, code=Ordinary}
+uses	15	{name="m", index=69, line=9, column=23, role=Read, code=Ordinary}
 constants	1
 constants	0	29
 ghost_names	0
@@ -41,11 +39,9 @@ loops	0
 bodies	1
 bodies	0	{first=19, past=27}
 loop_bodies	0
-sites	4
+sites	2
 sites	0	{index=22, kind=Called("get")}
 sites	1	{index=45, kind=Called("set")}
-sites	2	{index=54, kind=Called("log")}
-sites	3	{index=66, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

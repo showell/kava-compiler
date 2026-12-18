@@ -10,7 +10,7 @@ function first(...xs) {
 }
 function main() {
   const items = [4, 5]; if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type items: i64[] failed (words-rest-parameter.kava, line 12)");
-  console.log($kava_item(items, (0), "`[]`", "words-rest-parameter.kava, line 13, column 20"), items.length, first());
+  console.log($kava_item(items, (0), "`[]`", "words-rest-parameter.kava, line 13, column 22"), items.length, first());
 }
 main();
 function $kava_fail(message) {

@@ -18,4 +18,4 @@ function f(xs: boolean[], ys: boolean[], n: i64): i64 {
   }
   return count;
 }
-console.log(f([true, true, true], [false, false, false], 3));
+print_line(`${f([true, true, true], [false, false, false], 3)}`);

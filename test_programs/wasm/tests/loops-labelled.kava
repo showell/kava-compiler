@@ -14,7 +14,7 @@ outer: for (let i: i32 = 0; i < 5; i++) {
     j++;
   }
 }
-console.log(found);
+print_line(found);
 let n: i32 = 0;
 const xs: i32[] = [1, 2, 3, 4];
 walk: for (const x of xs) {
@@ -28,4 +28,4 @@ walk: for (const x of xs) {
     }
   }
 }
-console.log(n);
+print_line(`${n}`);

@@ -3,54 +3,46 @@ file	"timers.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	22
+uses	18
 uses	0	{name="TICKS", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TICK_MS", index=6, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="setTimeout", index=10, line=6, column=1, role=Read, code=Ordinary}
-uses	3	{name="console", index=15, line=6, column=18, role=Read, code=Ordinary}
-uses	4	{name="log", index=17, line=6, column=26, role=Field, code=Ordinary}
-uses	5	{name="setTimeout", index=25, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="console", index=30, line=7, column=18, role=Read, code=Ordinary}
-uses	7	{name="log", index=32, line=7, column=26, role=Field, code=Ordinary}
-uses	8	{name="n", index=41, line=8, column=5, role=Bound, code=Ordinary}
-uses	9	{name="every", index=46, line=9, column=7, role=Bound, code=Ordinary}
-uses	10	{name="setInterval", index=48, line=9, column=15, role=Read, code=Ordinary}
-uses	11	{name="n", index=54, line=10, column=3, role=Updated, code=Ordinary}
-uses	12	{name="console", index=57, line=11, column=3, role=Read, code=Ordinary}
-uses	13	{name="log", index=59, line=11, column=11, role=Field, code=Ordinary}
-uses	14	{name="n", index=63, line=11, column=23, role=Read, code=Ordinary}
-uses	15	{name="n", index=68, line=12, column=7, role=Read, code=Ordinary}
-uses	16	{name="TICKS", index=70, line=12, column=13, role=Read, code=Ordinary}
-uses	17	{name="clearInterval", index=72, line=12, column=20, role=Read, code=Ordinary}
-uses	18	{name="every", index=74, line=12, column=34, role=Read, code=Ordinary}
-uses	19	{name="TICK_MS", index=79, line=13, column=4, role=Read, code=Ordinary}
-uses	20	{name="console", index=82, line=14, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=84, line=14, column=9, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=15, line=6, column=18, role=Read, code=Ordinary}
+uses	4	{name="setTimeout", index=23, line=7, column=1, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=28, line=7, column=18, role=Read, code=Ordinary}
+uses	6	{name="n", index=37, line=8, column=5, role=Bound, code=Ordinary}
+uses	7	{name="every", index=42, line=9, column=7, role=Bound, code=Ordinary}
+uses	8	{name="setInterval", index=44, line=9, column=15, role=Read, code=Ordinary}
+uses	9	{name="n", index=50, line=10, column=3, role=Updated, code=Ordinary}
+uses	10	{name="print_line", index=53, line=11, column=3, role=Read, code=Ordinary}
+uses	11	{name="n", index=56, line=11, column=22, role=Read, code=Ordinary}
+uses	12	{name="n", index=62, line=12, column=7, role=Read, code=Ordinary}
+uses	13	{name="TICKS", index=64, line=12, column=13, role=Read, code=Ordinary}
+uses	14	{name="clearInterval", index=66, line=12, column=20, role=Read, code=Ordinary}
+uses	15	{name="every", index=68, line=12, column=34, role=Read, code=Ordinary}
+uses	16	{name="TICK_MS", index=73, line=13, column=4, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=76, line=14, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	6
-constants	2	46
+constants	2	42
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	3
-bodies	0	{first=15, past=21}
-bodies	1	{first=30, past=36}
-bodies	2	{first=54, past=77}
+bodies	0	{first=15, past=19}
+bodies	1	{first=28, past=32}
+bodies	2	{first=50, past=71}
 loop_bodies	0
-sites	4
-sites	0	{index=17, kind=Called("log")}
-sites	1	{index=32, kind=Called("log")}
-sites	2	{index=59, kind=Called("log")}
-sites	3	{index=84, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	3
-bodies_typed	0	{first=15, past=21, typed=false}
-bodies_typed	1	{first=30, past=36, typed=false}
-bodies_typed	2	{first=54, past=77, typed=false}
+bodies_typed	0	{first=15, past=19, typed=false}
+bodies_typed	1	{first=28, past=32, typed=false}
+bodies_typed	2	{first=50, past=71, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

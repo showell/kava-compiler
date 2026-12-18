@@ -5,9 +5,9 @@ function quartered(places       , program     )      {
   let total      = 0;
   for (const place of places) {
     total = total + divTrunc(program, place);
-    console.log(total);
+    print_line(`${total}`);
   }
   return total;
 }
 
-console.log(quartered([4, 2, 0, 1], 12));
+print_line(`${quartered([4, 2, 0, 1], 12)}`);

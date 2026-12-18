@@ -4,4 +4,4 @@ function kept(own t) {
 }
 own let s = "a";
 expect kept(own s) === 1;
-console.log(s);
+print_line(`${s}`);

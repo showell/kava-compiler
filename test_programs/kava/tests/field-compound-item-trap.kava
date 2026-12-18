@@ -4,9 +4,9 @@
 const rs: { f: i32 }[] = [{ f: 1 }];
 const xs: i32[] = [0];
 function pick(ys: { f: i32 }[], k: i32): { f: i32 } {
-  console.log("pick", k);
+  print_line(`pick ${k}`);
   return ys[0];
 }
 let i: i32 = 3;
 pick(rs, xs[i]).f += 2;
-console.log(rs[0].f);
+print_line(`${rs[0].f}`);

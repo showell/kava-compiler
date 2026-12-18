@@ -4,5 +4,5 @@
 // fraction's stops.
 const whole: number = 10;
 const half: number = 2.5;
-console.log(whole.toString(2));
-console.log(half.toString(2));
+print_line(whole.toString(2));
+print_line(half.toString(2));

@@ -3,7 +3,7 @@ file	"countdown_on_timers.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	49
+uses	48
 uses	0	{name="COUNT_FROM", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TICK_MS", index=6, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="GO_MS", index=11, line=6, column=7, role=Bound, code=Ordinary}
@@ -32,27 +32,26 @@ uses	24	{name="COUNT_COLOR", index=91, line=23, column=22, role=Read, code=Ordin
 uses	25	{name="tick", index=97, line=24, column=9, role=Bound, code=Ordinary}
 uses	26	{name="setInterval", index=99, line=24, column=16, role=Read, code=Ordinary}
 uses	27	{name="left", index=105, line=25, column=5, role=Updated, code=Ordinary}
-uses	28	{name="console", index=108, line=26, column=5, role=Read, code=Ordinary}
-uses	29	{name="log", index=110, line=26, column=13, role=Field, code=Ordinary}
-uses	30	{name="left", index=114, line=26, column=25, role=Read, code=Ordinary}
-uses	31	{name="left", index=119, line=27, column=9, role=Read, code=Ordinary}
-uses	32	{name="show", index=124, line=28, column=7, role=Read, code=Ordinary}
-uses	33	{name="left", index=127, line=28, column=15, role=Read, code=Ordinary}
-uses	34	{name="COUNT_COLOR", index=130, line=28, column=26, role=Read, code=Ordinary}
-uses	35	{name="clearInterval", index=138, line=30, column=7, role=Read, code=Ordinary}
-uses	36	{name="tick", index=140, line=30, column=21, role=Read, code=Ordinary}
-uses	37	{name="show", index=143, line=31, column=7, role=Read, code=Ordinary}
-uses	38	{name="GO_COLOR", index=147, line=31, column=19, role=Read, code=Ordinary}
-uses	39	{name="setTimeout", index=152, line=32, column=7, role=Read, code=Ordinary}
-uses	40	{name="show", index=158, line=33, column=9, role=Read, code=Ordinary}
-uses	41	{name="DONE_COLOR", index=162, line=33, column=35, role=Read, code=Ordinary}
-uses	42	{name="counting", index=167, line=34, column=9, role=Assigned, code=Ordinary}
-uses	43	{name="GO_MS", index=173, line=35, column=10, role=Read, code=Ordinary}
-uses	44	{name="TICK_MS", index=179, line=37, column=6, role=Read, code=Ordinary}
-uses	45	{name="onClick", index=183, line=41, column=1, role=Read, code=Ordinary}
-uses	46	{name="counting", index=192, line=42, column=8, role=Read, code=Ordinary}
-uses	47	{name="countdown", index=194, line=42, column=18, role=Read, code=Ordinary}
-uses	48	{name="countdown", index=201, line=44, column=1, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=108, line=26, column=5, role=Read, code=Ordinary}
+uses	29	{name="left", index=111, line=26, column=24, role=Read, code=Ordinary}
+uses	30	{name="left", index=117, line=27, column=9, role=Read, code=Ordinary}
+uses	31	{name="show", index=122, line=28, column=7, role=Read, code=Ordinary}
+uses	32	{name="left", index=125, line=28, column=15, role=Read, code=Ordinary}
+uses	33	{name="COUNT_COLOR", index=128, line=28, column=26, role=Read, code=Ordinary}
+uses	34	{name="clearInterval", index=136, line=30, column=7, role=Read, code=Ordinary}
+uses	35	{name="tick", index=138, line=30, column=21, role=Read, code=Ordinary}
+uses	36	{name="show", index=141, line=31, column=7, role=Read, code=Ordinary}
+uses	37	{name="GO_COLOR", index=145, line=31, column=19, role=Read, code=Ordinary}
+uses	38	{name="setTimeout", index=150, line=32, column=7, role=Read, code=Ordinary}
+uses	39	{name="show", index=156, line=33, column=9, role=Read, code=Ordinary}
+uses	40	{name="DONE_COLOR", index=160, line=33, column=35, role=Read, code=Ordinary}
+uses	41	{name="counting", index=165, line=34, column=9, role=Assigned, code=Ordinary}
+uses	42	{name="GO_MS", index=171, line=35, column=10, role=Read, code=Ordinary}
+uses	43	{name="TICK_MS", index=177, line=37, column=6, role=Read, code=Ordinary}
+uses	44	{name="onClick", index=181, line=41, column=1, role=Read, code=Ordinary}
+uses	45	{name="counting", index=190, line=42, column=8, role=Read, code=Ordinary}
+uses	46	{name="countdown", index=192, line=42, column=18, role=Read, code=Ordinary}
+uses	47	{name="countdown", index=199, line=44, column=1, role=Read, code=Ordinary}
 constants	7
 constants	0	1
 constants	1	6
@@ -66,25 +65,24 @@ ghost_fields	0
 loops	0
 bodies	5
 bodies	0	{first=50, past=71}
-bodies	1	{first=158, past=171}
-bodies	2	{first=105, past=177}
-bodies	3	{first=77, past=182}
-bodies	4	{first=189, past=198}
+bodies	1	{first=156, past=169}
+bodies	2	{first=105, past=175}
+bodies	3	{first=77, past=180}
+bodies	4	{first=187, past=196}
 loop_bodies	0
-sites	1
-sites	0	{index=110, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="show", first=50, past=71}
-functions	1	{name="countdown", first=77, past=182}
+functions	1	{name="countdown", first=77, past=180}
 bodies_typed	5
 bodies_typed	0	{first=50, past=71, typed=false}
-bodies_typed	1	{first=158, past=171, typed=false}
-bodies_typed	2	{first=105, past=177, typed=false}
-bodies_typed	3	{first=77, past=182, typed=false}
-bodies_typed	4	{first=189, past=198, typed=false}
+bodies_typed	1	{first=156, past=169, typed=false}
+bodies_typed	2	{first=105, past=175, typed=false}
+bodies_typed	3	{first=77, past=180, typed=false}
+bodies_typed	4	{first=187, past=196, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

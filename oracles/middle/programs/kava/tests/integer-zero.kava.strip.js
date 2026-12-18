@@ -21,25 +21,28 @@ function rem32(a, b) {
 }
 const zero = 0;
 const one = -1;
-console.log(times(0, -1), times(-5, 0), rem(-4, 2), rem(-9007199254740991, -1));
-console.log(negated(0), negated32(0), rem32(-2147483648, -1));
-console.log(Math.trunc((one) / ( 2)), Math.trunc((zero) / ( -3)), Math.floor((zero) / ( -3)), Math.trunc((one) / ( -3)), Math.floor((one) / ( 3)));
+console.log(`${times(0, -1)} ${times(-5, 0)} ${rem(-4, 2)} ${rem(-9007199254740991, -1)}`);
+console.log(`${negated(0)} ${negated32(0)} ${rem32(-2147483648, -1)}`);
+console.log(`${Math.trunc((one) / ( 2))} ${Math.trunc((zero) / ( -3))} ${Math.floor((zero) / ( -3))} ${Math.trunc((one) / ( -3))} ${Math.floor((one) / ( 3))}`);
 let x = 0;
 x = -x;
-console.log(x, 1 / (x));
+console.log(`${x} ${1 / (x)}`);
 let m = -5;
 m *= 0;
-console.log(m);
+console.log(`${m}`);
 let r = -6;
 r %= 3;
-console.log(r);
+console.log(`${r}`);
 const n = -0;
-console.log((n), (n), (-0));
-console.log(Math.min(0, times(0, -1)), Math.max(rem(-4, 2), 0));
+console.log(`${(n)} ${(n)} ${(-0)}`);
+console.log(`${Math.min(0, times(0, -1))} ${Math.max(rem(-4, 2), 0)}`);
 const items = [times(0, -7), rem(-8, 4), negated(0)];
-console.log(items, items[0] + items[1]);
+console.log(`${items.join(",")} ${items[0] + items[1]}`);
 const small = 0;
 const near = 0;
-console.log(small, near, -1, n, -0);
+console.log(`${small} ${near} ${-1} ${n} ${-0}`);
 const u = -0;
-console.log(u, 1 / n);
+print_untyped(u, 1 / n);
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

@@ -67,6 +67,6 @@ function main() {
     const pool = st.pool;
     total = (total + pool.length + (item(pool, (pool.length) - 1)) + (item(st.wlen, seed % lits))) % 1000000007;
   }
-  console.log(total);
+  console.log(`${total}`);
 }
 main();

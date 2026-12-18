@@ -165,19 +165,20 @@ a	24	capture	CapturesNothing
 a	9	capture	CapturesNothing
 n	1	statements	Expression
 n	68	1	Call
-n	69	1	Member
-n	70	1	Name
-a	71	1	console
-a	71	2	Global	0
-a	71	3	15	1
-a	70	2	log
-a	70	3	15	8
+n	69	1	Name
+a	70	1	print_line
+a	70	2	Global	19
+a	70	3	15	1
 n	69	2	Single
-n	72	1	Name
+n	71	1	Template
+a	72	1	
+a	72	1	
+n	72	2	Name
 a	73	1	total
 a	73	2	Local	0	0
-a	73	3	15	13
-a	69	3	15	12
+a	73	3	15	15
+a	72	3	15	13
+a	69	3	15	11
 n	1	statements	Declare
 a	74	1	Let
 n	74	2	Declarator
@@ -337,19 +338,20 @@ a	96	capture	CapturesNothing
 a	81	capture	CapturesNothing
 n	1	statements	Expression
 n	143	1	Call
-n	144	1	Member
-n	145	1	Name
-a	146	1	console
-a	146	2	Global	0
-a	146	3	28	1
-a	145	2	log
-a	145	3	28	8
+n	144	1	Name
+a	145	1	print_line
+a	145	2	Global	19
+a	145	3	28	1
 n	144	2	Single
-n	147	1	Name
+n	146	1	Template
+a	147	1	
+a	147	1	
+n	147	2	Name
 a	148	1	kept
 a	148	2	Local	0	1
-a	148	3	28	13
-a	144	3	28	12
+a	148	3	28	15
+a	147	3	28	13
+a	144	3	28	11
 n	1	scoping	Scoped
 a	149	1	total
 a	149	1	kept

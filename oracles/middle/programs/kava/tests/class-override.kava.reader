@@ -35,7 +35,7 @@ checked_edits	19	{start=578, end=583, text=""}
 checked_edits	20	{start=588, end=594, text="{ const result ="}
 checked_edits	21	{start=624, end=624, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 24)\"); return result; }"}
 body_wraps	0
-uses	31
+uses	34
 uses	0	{name="A", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=18, line=9, column=17, role=Field, code=Ordinary}
 uses	2	{name="by", index=23, line=11, column=10, role=Bound, code=Ordinary}
@@ -52,26 +52,29 @@ uses	12	{name="a", index=91, line=25, column=16, role=Read, code=Ordinary}
 uses	13	{name="get", index=93, line=25, column=18, role=Field, code=Ordinary}
 uses	14	{name="a", index=98, line=25, column=27, role=Read, code=Ordinary}
 uses	15	{name="scaled", index=100, line=25, column=29, role=Field, code=Ordinary}
-uses	16	{name="console", index=106, line=27, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=108, line=27, column=9, role=Field, code=Ordinary}
-uses	18	{name="f", index=110, line=27, column=13, role=Read, code=Ordinary}
-uses	19	{name="A", index=113, line=27, column=19, role=Read, code=Ordinary}
-uses	20	{name="f", index=118, line=27, column=25, role=Read, code=Ordinary}
-uses	21	{name="B", index=121, line=27, column=31, role=Read, code=Ordinary}
-uses	22	{name="Plain", index=128, line=29, column=7, role=Bound, code=Ordinary}
-uses	23	{name="Loud", index=140, line=34, column=7, role=Bound, code=Ordinary}
-uses	24	{name="Plain", index=142, line=34, column=20, role=Read, code=Ordinary}
-uses	25	{name="console", index=153, line=39, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=155, line=39, column=9, role=Field, code=Ordinary}
-uses	27	{name="Plain", index=158, line=39, column=17, role=Read, code=Ordinary}
-uses	28	{name="say", index=162, line=39, column=25, role=Field, code=Ordinary}
-uses	29	{name="Loud", index=167, line=39, column=36, role=Read, code=Ordinary}
-uses	30	{name="say", index=171, line=39, column=43, role=Field, code=Ordinary}
+uses	16	{name="print_line", index=106, line=27, column=1, role=Read, code=Ordinary}
+uses	17	{name="f", index=109, line=27, column=15, role=Read, code=Ordinary}
+uses	18	{name="A", index=112, line=27, column=21, role=Read, code=Ordinary}
+uses	19	{name="f", index=117, line=27, column=29, role=Read, code=Ordinary}
+uses	20	{name="B", index=120, line=27, column=35, role=Read, code=Ordinary}
+uses	21	{name="Plain", index=128, line=29, column=7, role=Bound, code=Ordinary}
+uses	22	{name="Loud", index=140, line=34, column=7, role=Bound, code=Ordinary}
+uses	23	{name="Plain", index=142, line=34, column=20, role=Read, code=Ordinary}
+uses	24	{name="print_untyped", index=153, line=39, column=1, role=Read, code=Ordinary}
+uses	25	{name="Plain", index=156, line=39, column=19, role=Read, code=Ordinary}
+uses	26	{name="say", index=160, line=39, column=27, role=Field, code=Ordinary}
+uses	27	{name="Loud", index=165, line=39, column=38, role=Read, code=Ordinary}
+uses	28	{name="say", index=169, line=39, column=45, role=Field, code=Ordinary}
+uses	29	{name="print_untyped", index=175, line=40, column=10, role=Bound, code=Ordinary}
+uses	30	{name="values", index=178, line=40, column=27, role=Bound, code=Ordinary}
+uses	31	{name="print_line", index=181, line=41, column=3, role=Read, code=Ordinary}
+uses	32	{name="values", index=183, line=41, column=14, role=Read, code=Ordinary}
+uses	33	{name="join", index=185, line=41, column=21, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
-bodies	7
+bodies	8
 bodies	0	{first=15, past=20}
 bodies	1	{first=30, past=35}
 bodies	2	{first=54, past=61}
@@ -79,20 +82,21 @@ bodies	3	{first=71, past=76}
 bodies	4	{first=88, past=105}
 bodies	5	{first=134, past=137}
 bodies	6	{first=148, past=151}
+bodies	7	{first=181, past=191}
 loop_bodies	0
-sites	6
+sites	5
 sites	0	{index=93, kind=Called("get")}
 sites	1	{index=100, kind=Called("scaled")}
-sites	2	{index=108, kind=Called("log")}
-sites	3	{index=155, kind=Called("log")}
-sites	4	{index=162, kind=Called("say")}
-sites	5	{index=171, kind=Called("say")}
+sites	2	{index=160, kind=Called("say")}
+sites	3	{index=169, kind=Called("say")}
+sites	4	{index=185, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	1
+functions	2
 functions	0	{name="f", first=88, past=105}
-bodies_typed	7
+functions	1	{name="print_untyped", first=181, past=191}
+bodies_typed	8
 bodies_typed	0	{first=15, past=20, typed=true}
 bodies_typed	1	{first=30, past=35, typed=true}
 bodies_typed	2	{first=54, past=61, typed=true}
@@ -100,6 +104,7 @@ bodies_typed	3	{first=71, past=76, typed=true}
 bodies_typed	4	{first=88, past=105, typed=true}
 bodies_typed	5	{first=134, past=137, typed=false}
 bodies_typed	6	{first=148, past=151, typed=false}
+bodies_typed	7	{first=181, past=191, typed=false}
 edge_guards	1
 edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=24}]}
 owned_declared	0

@@ -3,7 +3,7 @@ file	"quotient-remainder.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	62
+uses	58
 uses	0	{name="digits", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=8, column=17, role=Bound, code=Ordinary}
 uses	2	{name="places", index=5, line=8, column=20, role=Bound, code=Ordinary}
@@ -39,33 +39,29 @@ uses	31	{name="n", index=97, line=17, column=21, role=Read, code=Ordinary}
 uses	32	{name="d", index=99, line=17, column=25, role=Read, code=Ordinary}
 uses	33	{name="main", index=104, line=19, column=10, role=Bound, code=Ordinary}
 uses	34	{name="places", index=109, line=20, column=9, role=Bound, code=Ordinary}
-uses	35	{name="console", index=125, line=21, column=3, role=Read, code=Ordinary}
-uses	36	{name="log", index=127, line=21, column=11, role=Field, code=Ordinary}
-uses	37	{name="digits", index=129, line=21, column=15, role=Read, code=Ordinary}
-uses	38	{name="places", index=133, line=21, column=28, role=Read, code=Ordinary}
-uses	39	{name="digits", index=136, line=21, column=37, role=Read, code=Ordinary}
-uses	40	{name="places", index=141, line=21, column=51, role=Read, code=Ordinary}
-uses	41	{name="digits", index=144, line=21, column=60, role=Read, code=Ordinary}
-uses	42	{name="places", index=148, line=21, column=73, role=Read, code=Ordinary}
-uses	43	{name="console", index=152, line=22, column=3, role=Read, code=Ordinary}
-uses	44	{name="log", index=154, line=22, column=11, role=Field, code=Ordinary}
-uses	45	{name="floors", index=156, line=22, column=15, role=Read, code=Ordinary}
-uses	46	{name="floors", index=163, line=22, column=30, role=Read, code=Ordinary}
-uses	47	{name="floors", index=171, line=22, column=46, role=Read, code=Ordinary}
-uses	48	{name="floors", index=179, line=22, column=62, role=Read, code=Ordinary}
-uses	49	{name="floors", index=188, line=22, column=79, role=Read, code=Ordinary}
-uses	50	{name="console", index=196, line=23, column=3, role=Read, code=Ordinary}
-uses	51	{name="log", index=198, line=23, column=11, role=Field, code=Ordinary}
-uses	52	{name="halves", index=200, line=23, column=15, role=Read, code=Ordinary}
-uses	53	{name="halves", index=207, line=23, column=29, role=Read, code=Ordinary}
-uses	54	{name="halves", index=215, line=23, column=44, role=Read, code=Ordinary}
-uses	55	{name="d", index=224, line=24, column=9, role=Bound, code=Ordinary}
-uses	56	{name="console", index=228, line=25, column=3, role=Read, code=Ordinary}
-uses	57	{name="log", index=230, line=25, column=11, role=Field, code=Ordinary}
-uses	58	{name="Math", index=232, line=25, column=15, role=Read, code=Ordinary}
-uses	59	{name="trunc", index=234, line=25, column=20, role=Field, code=Ordinary}
-uses	60	{name="d", index=238, line=25, column=31, role=Read, code=Ordinary}
-uses	61	{name="main", index=245, line=27, column=1, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=125, line=21, column=3, role=Read, code=Ordinary}
+uses	36	{name="digits", index=128, line=21, column=17, role=Read, code=Ordinary}
+uses	37	{name="places", index=132, line=21, column=30, role=Read, code=Ordinary}
+uses	38	{name="digits", index=135, line=21, column=41, role=Read, code=Ordinary}
+uses	39	{name="places", index=140, line=21, column=55, role=Read, code=Ordinary}
+uses	40	{name="digits", index=143, line=21, column=66, role=Read, code=Ordinary}
+uses	41	{name="places", index=147, line=21, column=79, role=Read, code=Ordinary}
+uses	42	{name="print_line", index=152, line=22, column=3, role=Read, code=Ordinary}
+uses	43	{name="floors", index=155, line=22, column=17, role=Read, code=Ordinary}
+uses	44	{name="floors", index=162, line=22, column=34, role=Read, code=Ordinary}
+uses	45	{name="floors", index=170, line=22, column=52, role=Read, code=Ordinary}
+uses	46	{name="floors", index=178, line=22, column=70, role=Read, code=Ordinary}
+uses	47	{name="floors", index=187, line=22, column=89, role=Read, code=Ordinary}
+uses	48	{name="print_line", index=196, line=23, column=3, role=Read, code=Ordinary}
+uses	49	{name="halves", index=199, line=23, column=17, role=Read, code=Ordinary}
+uses	50	{name="halves", index=206, line=23, column=33, role=Read, code=Ordinary}
+uses	51	{name="halves", index=214, line=23, column=50, role=Read, code=Ordinary}
+uses	52	{name="d", index=224, line=24, column=9, role=Bound, code=Ordinary}
+uses	53	{name="print_line", index=228, line=25, column=3, role=Read, code=Ordinary}
+uses	54	{name="Math", index=231, line=25, column=17, role=Read, code=Ordinary}
+uses	55	{name="trunc", index=233, line=25, column=22, role=Field, code=Ordinary}
+uses	56	{name="d", index=237, line=25, column=33, role=Read, code=Ordinary}
+uses	57	{name="main", index=245, line=27, column=1, role=Read, code=Ordinary}
 constants	3
 constants	0	16
 constants	1	109
@@ -81,18 +77,14 @@ bodies	2	{first=92, past=102}
 bodies	3	{first=108, past=244}
 loop_bodies	1
 loop_bodies	0	{line=10, first=20, past=39}
-sites	11
+sites	7
 sites	0	{index=22, kind=GrownBy("out")}
 sites	1	{index=29, kind=Called("trunc")}
 sites	2	{index=55, kind=Called("floor")}
 sites	3	{index=69, kind=Called("trunc")}
 sites	4	{index=73, kind=Called("trunc")}
 sites	5	{index=95, kind=Called("trunc")}
-sites	6	{index=127, kind=Called("log")}
-sites	7	{index=154, kind=Called("log")}
-sites	8	{index=198, kind=Called("log")}
-sites	9	{index=230, kind=Called("log")}
-sites	10	{index=234, kind=Called("trunc")}
+sites	6	{index=233, kind=Called("trunc")}
 cost_claims	0
 loop_claims	0
 sizes	0

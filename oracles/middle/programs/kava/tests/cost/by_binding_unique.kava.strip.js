@@ -22,4 +22,4 @@ function main(xs) {
 
 
 
-console.log(main([1, 2, 3]));
+console.log(`${main([1, 2, 3])}`);

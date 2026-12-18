@@ -23,7 +23,7 @@ checked_edits	9	{start=438, end=444, text="{ const result ="}
 checked_edits	10	{start=447, end=447, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-length-write-before.kava, line 2)\"); return result; }"}
 checked_edits	11	{start=451, end=460, text="function $kava_size_main"}
 body_wraps	0
-uses	28
+uses	27
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=9, line=2, column=26, role=Bound, code=Ordinary}
@@ -49,9 +49,8 @@ uses	21	{name="_", index=88, line=10, column=38, role=Bound, code=Ordinary}
 uses	22	{name="i", index=90, line=10, column=41, role=Bound, code=Ordinary}
 uses	23	{name="i", index=93, line=10, column=47, role=Read, code=Ordinary}
 uses	24	{name="n", index=96, line=10, column=51, role=Read, code=Ordinary}
-uses	25	{name="console", index=106, line=12, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=108, line=12, column=9, role=Field, code=Ordinary}
-uses	27	{name="main", index=110, line=12, column=13, role=Read, code=Ordinary}
+uses	25	{name="print_line", index=106, line=12, column=1, role=Read, code=Ordinary}
+uses	26	{name="main", index=109, line=12, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -63,9 +62,8 @@ bodies	1	{first=93, past=94}
 bodies	2	{first=75, past=105}
 loop_bodies	1
 loop_bodies	0	{line=5, first=62, past=65}
-sites	2
+sites	1
 sites	0	{index=79, kind=Called("from")}
-sites	1	{index=108, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=23, line=2, column=60}, body=Framed({open=352, close=448}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=9}, {name=Named("rs"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=2, index=13}], result_said=true, bound_to=""}
 loop_claims	0

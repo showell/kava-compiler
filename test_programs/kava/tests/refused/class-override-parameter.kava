@@ -14,4 +14,4 @@ class B extends A {
 function f(a: A): number {
   return a.put(2.5);
 }
-console.log(f(new B()));
+print_line(`${f(new B())}`);

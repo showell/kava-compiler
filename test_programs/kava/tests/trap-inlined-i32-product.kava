@@ -18,9 +18,9 @@ function go(n: i32): i32 {
   let last: i32 = 0;
   for (let i: i32 = 0; i < n; i++) {
     last = mul(i + 46339, i + 46339);
-    console.log(last);
+    print_line(`${last}`);
   }
   return last;
 }
-console.log(widened(3));
-console.log(go(3));
+print_line(`${widened(3)}`);
+print_line(`${go(3)}`);

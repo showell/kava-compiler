@@ -21,7 +21,7 @@ checked_edits	8	{start=391, end=394, text=""}
 checked_edits	9	{start=399, end=405, text="{ const result ="}
 checked_edits	10	{start=432, end=432, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && $kava_is_i32(result.x) && $kava_is_i32(result.y)))) $kava_fail(\"kava: type result: P failed (conditional.kava, line 10)\"); return result; }"}
 body_wraps	0
-uses	17
+uses	19
 uses	0	{name="below", index=14, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cols", index=16, line=6, column=16, role=Bound, code=Ordinary}
 uses	2	{name="focus", index=22, line=6, column=29, role=Bound, code=Ordinary}
@@ -34,11 +34,13 @@ uses	8	{name="p", index=52, line=10, column=17, role=Bound, code=Ordinary}
 uses	9	{name="keep", index=56, line=10, column=23, role=Bound, code=Ordinary}
 uses	10	{name="keep", index=64, line=11, column=10, role=Read, code=Ordinary}
 uses	11	{name="p", index=66, line=11, column=17, role=Read, code=Ordinary}
-uses	12	{name="console", index=79, line=14, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=81, line=14, column=9, role=Field, code=Ordinary}
-uses	14	{name="below", index=83, line=14, column=13, role=Read, code=Ordinary}
-uses	15	{name="below", index=96, line=14, column=34, role=Read, code=Ordinary}
-uses	16	{name="origin", index=110, line=14, column=56, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=79, line=14, column=1, role=Read, code=Ordinary}
+uses	13	{name="below", index=82, line=14, column=15, role=Read, code=Ordinary}
+uses	14	{name="join", index=95, line=14, column=35, role=Field, code=Ordinary}
+uses	15	{name="below", index=100, line=14, column=48, role=Read, code=Ordinary}
+uses	16	{name="length", index=114, line=14, column=69, role=Field, code=Ordinary}
+uses	17	{name="origin", index=116, line=14, column=79, role=Read, code=Ordinary}
+uses	18	{name="y", index=131, line=14, column=109, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -49,7 +51,7 @@ bodies	1	{first=63, past=78}
 loop_bodies	0
 sites	2
 sites	0	{index=38, kind=Called("slice")}
-sites	1	{index=81, kind=Called("log")}
+sites	1	{index=95, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

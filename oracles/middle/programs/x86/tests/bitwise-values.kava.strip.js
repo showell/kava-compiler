@@ -26,7 +26,7 @@ for (const op of ops) {
   }
   rows.push(mixed);
 }
-console.log(rows);
+console.log(`${rows}`);
 
 // Doubles in a known array: `cvttsd2si` in line, and its -2^63 sends the
 // rest to the runtime.
@@ -35,13 +35,13 @@ let folded = 0;
 for (let i = 0; i < doubles.length; i++) {
   const d = doubles[i];
   folded = folded ^ (d | 0) ^ (d >>> 1) ^ (d << 3) ^ (d >> 2) ^ ~d ^ (d & d);
-  console.log(d | 0, d >>> 0, ~d, d >> 31);
+  console.log(`${d | 0} ${d >>> 0} ${~d} ${d >> 31}`);
 }
-console.log(folded);
+console.log(`${folded}`);
 
 // A value that may be a number or undefined: a missing argument's
 // `undefined` would be a coercion, so it is only ever given numbers here.
 function mask(x, bits) {
   return x & ((1 << bits) - 1);
 }
-console.log(mask(0xABCDEF, 8), mask(-1, 31), mask(-1, 32), mask(12345.678, 4));
+console.log(`${mask(0xABCDEF, 8)} ${mask(-1, 31)} ${mask(-1, 32)} ${mask(12345.678, 4)}`);

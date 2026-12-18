@@ -22,6 +22,7 @@ expression	7	22	17	Binary	boolean
 expression	8	23	21	Binary	boolean
 expression	9	24	38	Binary	boolean
 expression	10	25	19	Binary	boolean
-signatures	2
+signatures	3
 signature	0	3	1	"kept"	Unknown	[("t", Unknown)]
 signature	1	7	1	"measured"	Unknown	[("xs", Unknown)]
+signature	2	27	1	"print_untyped"	Unknown	[("values", Unknown)]

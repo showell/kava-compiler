@@ -12,7 +12,7 @@ checked_edits	3	{start=363, end=363, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	4	{start=375, end=380, text=""}
 checked_edits	5	{start=386, end=386, text=" if (!($kava_is_i32(hour))) $kava_fail(\"kava: type hour: i32 failed (timers.kava, line 8)\");"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="lit", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="hour", index=3, line=4, column=14, role=Bound, code=Ordinary}
 uses	2	{name="hour", index=11, line=5, column=10, role=Read, code=Ordinary}
@@ -20,14 +20,13 @@ uses	3	{name="hour", index=17, line=8, column=5, role=Bound, code=Ordinary}
 uses	4	{name="clock", index=24, line=9, column=7, role=Bound, code=Ordinary}
 uses	5	{name="setInterval", index=26, line=9, column=15, role=Read, code=Ordinary}
 uses	6	{name="hour", index=32, line=10, column=3, role=Updated, code=Ordinary}
-uses	7	{name="console", index=35, line=11, column=3, role=Read, code=Ordinary}
-uses	8	{name="log", index=37, line=11, column=11, role=Field, code=Ordinary}
-uses	9	{name="hour", index=40, line=11, column=18, role=Read, code=Ordinary}
-uses	10	{name="lit", index=42, line=11, column=30, role=Read, code=Ordinary}
-uses	11	{name="hour", index=44, line=11, column=34, role=Read, code=Ordinary}
-uses	12	{name="hour", index=51, line=12, column=7, role=Read, code=Ordinary}
-uses	13	{name="clearInterval", index=55, line=12, column=20, role=Read, code=Ordinary}
-uses	14	{name="clock", index=57, line=12, column=34, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=35, line=11, column=3, role=Read, code=Ordinary}
+uses	8	{name="hour", index=38, line=11, column=17, role=Read, code=Ordinary}
+uses	9	{name="lit", index=40, line=11, column=29, role=Read, code=Ordinary}
+uses	10	{name="hour", index=42, line=11, column=33, role=Read, code=Ordinary}
+uses	11	{name="hour", index=49, line=12, column=7, role=Read, code=Ordinary}
+uses	12	{name="clearInterval", index=53, line=12, column=20, role=Read, code=Ordinary}
+uses	13	{name="clock", index=55, line=12, column=34, role=Read, code=Ordinary}
 constants	1
 constants	0	24
 ghost_names	0
@@ -35,10 +34,9 @@ ghost_fields	0
 loops	0
 bodies	2
 bodies	0	{first=10, past=15}
-bodies	1	{first=32, past=60}
+bodies	1	{first=32, past=58}
 loop_bodies	0
-sites	1
-sites	0	{index=37, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -46,7 +44,7 @@ functions	1
 functions	0	{name="lit", first=10, past=15}
 bodies_typed	2
 bodies_typed	0	{first=10, past=15, typed=true}
-bodies_typed	1	{first=32, past=60, typed=false}
+bodies_typed	1	{first=32, past=58, typed=false}
 edge_guards	1
 edge_guards	0	{name="lit", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type hour: i32", line=4}]}
 owned_declared	0

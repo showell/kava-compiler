@@ -9,4 +9,4 @@ function u() {
   o.a = XS;
 }
 u();
-console.log(XS.length);
+print_line(`${XS.length}`);

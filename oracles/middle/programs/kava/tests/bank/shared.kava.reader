@@ -149,7 +149,7 @@ checked_edits	91	{start=3116, end=3116, text=" if (!(random instanceof Random)) 
 checked_edits	92	{start=3182, end=3187, text=""}
 checked_edits	93	{start=3209, end=3209, text=" if (!($kava_is_i64(early))) $kava_fail(\"kava: type early: i64 failed (shared.kava, line 119)\");"}
 body_wraps	0
-uses	186
+uses	183
 uses	0	{name="TRANSFERS", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="COUNT", index=8, line=7, column=7, role=Bound, code=Ordinary}
 uses	2	{name="SEED", index=15, line=8, column=7, role=Bound, code=Ordinary}
@@ -315,27 +315,24 @@ uses	161	{name="ledger", index=729, line=120, column=23, role=Read, code=Ordinar
 uses	162	{name="random", index=731, line=120, column=31, role=Read, code=Ordinary}
 uses	163	{name="CHECK_AT", index=733, line=120, column=39, role=Read, code=Ordinary}
 uses	164	{name="TRANSFERS", index=735, line=120, column=49, role=Read, code=Ordinary}
-uses	165	{name="console", index=738, line=122, column=3, role=Read, code=Ordinary}
-uses	166	{name="log", index=740, line=122, column=11, role=Field, code=Ordinary}
-uses	167	{name="early", index=742, line=122, column=15, role=Read, code=Ordinary}
-uses	168	{name="CHECKSUM_AT", index=744, line=122, column=25, role=Read, code=Ordinary}
-uses	169	{name="CHECK_AT", index=748, line=122, column=59, role=Read, code=Ordinary}
-uses	170	{name="early", index=752, line=122, column=86, role=Read, code=Ordinary}
-uses	171	{name="CHECK_AT", index=758, line=122, column=132, role=Read, code=Ordinary}
-uses	172	{name="early", index=762, line=122, column=159, role=Read, code=Ordinary}
-uses	173	{name="CHECKSUM_AT", index=766, line=122, column=178, role=Read, code=Ordinary}
-uses	174	{name="console", index=769, line=123, column=3, role=Read, code=Ordinary}
-uses	175	{name="log", index=771, line=123, column=11, role=Field, code=Ordinary}
-uses	176	{name="ledger", index=775, line=123, column=27, role=Read, code=Ordinary}
-uses	177	{name="audits", index=777, line=123, column=34, role=Field, code=Ordinary}
-uses	178	{name="ledger", index=781, line=123, column=61, role=Read, code=Ordinary}
-uses	179	{name="unbalanced", index=783, line=123, column=68, role=Field, code=Ordinary}
-uses	180	{name="console", index=786, line=124, column=3, role=Read, code=Ordinary}
-uses	181	{name="log", index=788, line=124, column=11, role=Field, code=Ordinary}
-uses	182	{name="TRANSFERS", index=792, line=124, column=25, role=Read, code=Ordinary}
-uses	183	{name="checksum", index=796, line=124, column=69, role=Read, code=Ordinary}
-uses	184	{name="accounts", index=798, line=124, column=78, role=Read, code=Ordinary}
-uses	185	{name="race", index=803, line=127, column=1, role=Read, code=Ordinary}
+uses	165	{name="print_line", index=738, line=122, column=3, role=Read, code=Ordinary}
+uses	166	{name="early", index=740, line=122, column=14, role=Read, code=Ordinary}
+uses	167	{name="CHECKSUM_AT", index=742, line=122, column=24, role=Read, code=Ordinary}
+uses	168	{name="CHECK_AT", index=746, line=122, column=58, role=Read, code=Ordinary}
+uses	169	{name="early", index=750, line=122, column=85, role=Read, code=Ordinary}
+uses	170	{name="CHECK_AT", index=756, line=122, column=131, role=Read, code=Ordinary}
+uses	171	{name="early", index=760, line=122, column=158, role=Read, code=Ordinary}
+uses	172	{name="CHECKSUM_AT", index=764, line=122, column=177, role=Read, code=Ordinary}
+uses	173	{name="print_line", index=767, line=123, column=3, role=Read, code=Ordinary}
+uses	174	{name="ledger", index=771, line=123, column=26, role=Read, code=Ordinary}
+uses	175	{name="audits", index=773, line=123, column=33, role=Field, code=Ordinary}
+uses	176	{name="ledger", index=777, line=123, column=60, role=Read, code=Ordinary}
+uses	177	{name="unbalanced", index=779, line=123, column=67, role=Field, code=Ordinary}
+uses	178	{name="print_line", index=782, line=124, column=3, role=Read, code=Ordinary}
+uses	179	{name="TRANSFERS", index=786, line=124, column=24, role=Read, code=Ordinary}
+uses	180	{name="checksum", index=790, line=124, column=68, role=Read, code=Ordinary}
+uses	181	{name="accounts", index=792, line=124, column=77, role=Read, code=Ordinary}
+uses	182	{name="race", index=797, line=127, column=1, role=Read, code=Ordinary}
 constants	20
 constants	0	1
 constants	1	8
@@ -376,14 +373,14 @@ bodies	6	{first=295, past=318}
 bodies	7	{first=331, past=406}
 bodies	8	{first=423, past=460}
 bodies	9	{first=489, past=614}
-bodies	10	{first=620, past=802}
+bodies	10	{first=620, past=796}
 loop_bodies	5
 loop_bodies	0	{line=68, first=309, past=315}
 loop_bodies	1	{line=74, first=345, past=403}
 loop_bodies	2	{line=87, first=437, past=451}
 loop_bodies	3	{line=96, first=502, past=614}
 loop_bodies	4	{line=112, first=643, past=669}
-sites	12
+sites	9
 sites	0	{index=309, kind=Grown("total")}
 sites	1	{index=514, kind=Called("next")}
 sites	2	{index=532, kind=Called("next")}
@@ -393,9 +390,6 @@ sites	5	{index=569, kind=Called("deposit")}
 sites	6	{index=576, kind=GrownBy("step")}
 sites	7	{index=646, kind=Called("push")}
 sites	8	{index=664, kind=GrownBy("i")}
-sites	9	{index=740, kind=Called("log")}
-sites	10	{index=771, kind=Called("log")}
-sites	11	{index=788, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -405,7 +399,7 @@ functions	1	{name="audit", first=295, past=318}
 functions	2	{name="checksum", first=331, past=406}
 functions	3	{name="at", first=423, past=460}
 functions	4	{name="transfers", first=489, past=614}
-functions	5	{name="race", first=620, past=802}
+functions	5	{name="race", first=620, past=796}
 bodies_typed	11
 bodies_typed	0	{first=114, past=126, typed=false}
 bodies_typed	1	{first=136, past=148, typed=true}
@@ -417,7 +411,7 @@ bodies_typed	6	{first=295, past=318, typed=true}
 bodies_typed	7	{first=331, past=406, typed=true}
 bodies_typed	8	{first=423, past=460, typed=true}
 bodies_typed	9	{first=489, past=614, typed=true}
-bodies_typed	10	{first=620, past=802, typed=false}
+bodies_typed	10	{first=620, past=796, typed=false}
 edge_guards	5
 edge_guards	0	{name="opening", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=62}]}
 edge_guards	1	{name="audit", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=66}]}

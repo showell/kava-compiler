@@ -25,19 +25,18 @@ declaration 2 18:9
 5  GetProperty 15:11
 8  GetProperty 15:11
 10  UpdateBoxed 16:3
-13  MethodLookup 17:14
-16  TemplatePart 17:27
-18  TemplatePart 17:43
-19  CallMethod 17:14
-23  Binary 18:24
-25  Binary 18:33
-29  Call 19:7
-33  LoadBoxed 20:14
-35  Binary 20:20
-37  Binary 20:25
-38  Binary 20:11
-41  Binary 20:35
-44  Call 20:7
+15  TemplatePart 17:26
+17  TemplatePart 17:42
+18  Call 17:13
+22  Binary 18:24
+24  Binary 18:33
+28  Call 19:7
+32  LoadBoxed 20:14
+34  Binary 20:20
+36  Binary 20:25
+37  Binary 20:11
+40  Binary 20:35
+43  Call 20:7
 code 3 (main): form Ordinary
 declaration 0 8:7
 declaration 1 9:7
@@ -80,9 +79,8 @@ declaration 9 33:11
 66  CallMethod 37:63
 68  UpdateLocal 32:32
 71  UpdateLocal 31:38
-75  MethodLookup 40:12
-77  LoadBoxed 40:25
-78  TemplatePart 40:23
-79  CallMethod 40:12
+76  LoadBoxed 40:24
+77  TemplatePart 40:22
+78  Call 40:11
 frame none
 [exit 0]

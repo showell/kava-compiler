@@ -7,4 +7,4 @@ function u(a) {
   }
 }
 u(XS);
-console.log(XS.length);
+print_line(`${XS.length}`);

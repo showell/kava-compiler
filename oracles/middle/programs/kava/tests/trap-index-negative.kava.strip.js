@@ -7,5 +7,5 @@ function down(cells, from, low) {
   }
   return count;
 }
-console.log(down([true, false, true], 2, 0));
-console.log(down([true, false, true], 2, -1));
+console.log(`${down([true, false, true], 2, 0)}`);
+console.log(`${down([true, false, true], 2, -1)}`);

@@ -21,7 +21,7 @@ checked_edits	9	{start=832, end=832, text=" if (!(typeof out === \"string\")) $k
 checked_edits	10	{start=911, end=917, text="{ const result ="}
 checked_edits	11	{start=922, end=922, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (loop-head-default.kava, line 17)\"); return result; }"}
 body_wraps	0
-uses	26
+uses	25
 uses	0	{name="firsts", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="grid", index=3, line=11, column=17, role=Bound, code=Ordinary}
 uses	2	{name="t", index=15, line=12, column=7, role=Bound, code=Ordinary}
@@ -44,10 +44,9 @@ uses	18	{name="word", index=85, line=19, column=57, role=Read, code=Ordinary}
 uses	19	{name="more", index=87, line=19, column=64, role=Read, code=Ordinary}
 uses	20	{name="length", index=89, line=19, column=69, role=Field, code=Ordinary}
 uses	21	{name="out", index=92, line=20, column=10, role=Read, code=Ordinary}
-uses	22	{name="console", index=95, line=23, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=97, line=23, column=9, role=Field, code=Ordinary}
-uses	24	{name="firsts", index=99, line=23, column=13, role=Read, code=Ordinary}
-uses	25	{name="labels", index=117, line=23, column=40, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=95, line=23, column=1, role=Read, code=Ordinary}
+uses	23	{name="firsts", index=98, line=23, column=15, role=Read, code=Ordinary}
+uses	24	{name="labels", index=116, line=23, column=44, role=Read, code=Ordinary}
 constants	4
 constants	0	25
 constants	1	29
@@ -64,10 +63,9 @@ bodies	1	{first=60, past=94}
 loop_bodies	2
 loop_bodies	0	{line=13, first=36, past=42}
 loop_bodies	1	{line=19, first=81, past=91}
-sites	3
+sites	2
 sites	0	{index=36, kind=Grown("t")}
 sites	1	{index=83, kind=GrownBy("out")}
-sites	2	{index=97, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

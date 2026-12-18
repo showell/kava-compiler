@@ -99,7 +99,7 @@ checked_edits	56	{start=1587, end=1587, text=" if (!($kava_is_i64(result))) $kav
 checked_edits	57	{start=1601, end=1612, text=""}
 checked_edits	58	{start=1660, end=1660, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (hoisted-products.kava, line 47)\");"}
 body_wraps	0
-uses	106
+uses	101
 uses	0	{name="kept", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="cells", index=3, line=7, column=15, role=Bound, code=Ordinary}
 uses	2	{name="x", index=9, line=7, column=33, role=Bound, code=Ordinary}
@@ -187,25 +187,20 @@ uses	83	{name="a", index=352, line=43, column=5, role=Assigned, code=Ordinary}
 uses	84	{name="a", index=354, line=43, column=9, role=Read, code=Ordinary}
 uses	85	{name="count", index=360, line=45, column=10, role=Read, code=Ordinary}
 uses	86	{name="cells", index=364, line=47, column=7, role=Bound, code=Ordinary}
-uses	87	{name="console", index=386, line=48, column=1, role=Read, code=Ordinary}
-uses	88	{name="log", index=388, line=48, column=9, role=Field, code=Ordinary}
-uses	89	{name="kept", index=390, line=48, column=13, role=Read, code=Ordinary}
-uses	90	{name="cells", index=392, line=48, column=18, role=Read, code=Ordinary}
-uses	91	{name="console", index=402, line=49, column=1, role=Read, code=Ordinary}
-uses	92	{name="log", index=404, line=49, column=9, role=Field, code=Ordinary}
-uses	93	{name="kept", index=406, line=49, column=13, role=Read, code=Ordinary}
-uses	94	{name="cells", index=408, line=49, column=18, role=Read, code=Ordinary}
-uses	95	{name="console", index=418, line=50, column=1, role=Read, code=Ordinary}
-uses	96	{name="log", index=420, line=50, column=9, role=Field, code=Ordinary}
-uses	97	{name="skipped", index=422, line=50, column=13, role=Read, code=Ordinary}
-uses	98	{name="cells", index=424, line=50, column=21, role=Read, code=Ordinary}
-uses	99	{name="console", index=434, line=51, column=1, role=Read, code=Ordinary}
-uses	100	{name="log", index=436, line=51, column=9, role=Field, code=Ordinary}
-uses	101	{name="alone", index=438, line=51, column=13, role=Read, code=Ordinary}
-uses	102	{name="console", index=448, line=52, column=1, role=Read, code=Ordinary}
-uses	103	{name="log", index=450, line=52, column=9, role=Field, code=Ordinary}
-uses	104	{name="written", index=452, line=52, column=13, role=Read, code=Ordinary}
-uses	105	{name="cells", index=454, line=52, column=21, role=Read, code=Ordinary}
+uses	87	{name="print_line", index=386, line=48, column=1, role=Read, code=Ordinary}
+uses	88	{name="kept", index=389, line=48, column=15, role=Read, code=Ordinary}
+uses	89	{name="cells", index=391, line=48, column=20, role=Read, code=Ordinary}
+uses	90	{name="print_line", index=402, line=49, column=1, role=Read, code=Ordinary}
+uses	91	{name="kept", index=405, line=49, column=15, role=Read, code=Ordinary}
+uses	92	{name="cells", index=407, line=49, column=20, role=Read, code=Ordinary}
+uses	93	{name="print_line", index=418, line=50, column=1, role=Read, code=Ordinary}
+uses	94	{name="skipped", index=421, line=50, column=15, role=Read, code=Ordinary}
+uses	95	{name="cells", index=423, line=50, column=23, role=Read, code=Ordinary}
+uses	96	{name="print_line", index=434, line=51, column=1, role=Read, code=Ordinary}
+uses	97	{name="alone", index=437, line=51, column=15, role=Read, code=Ordinary}
+uses	98	{name="print_line", index=448, line=52, column=1, role=Read, code=Ordinary}
+uses	99	{name="written", index=451, line=52, column=15, role=Read, code=Ordinary}
+uses	100	{name="cells", index=453, line=52, column=23, role=Read, code=Ordinary}
 constants	9
 constants	0	25
 constants	1	34
@@ -233,13 +228,8 @@ loop_bodies	0	{line=11, first=65, past=106}
 loop_bodies	1	{line=21, first=175, past=195}
 loop_bodies	2	{line=31, first=258, past=268}
 loop_bodies	3	{line=41, first=337, past=359}
-sites	6
+sites	1
 sites	0	{index=261, kind=GrownBy("total")}
-sites	1	{index=388, kind=Called("log")}
-sites	2	{index=404, kind=Called("log")}
-sites	3	{index=420, kind=Called("log")}
-sites	4	{index=436, kind=Called("log")}
-sites	5	{index=450, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

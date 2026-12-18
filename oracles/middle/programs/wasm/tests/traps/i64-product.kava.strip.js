@@ -2,5 +2,5 @@
 // An i64's `*` just past 2^53 - 1 traps, by the doubles' product, after the
 // largest square under it (wasm/roc/LowerOperators.roc, `checked_product_instructions`).
 function f(s, d, k) { return s + d * k; }
-console.log(f(0, 94906265, 94906265));
-console.log(f(0, -94906266, 94906266));
+console.log(`${f(0, 94906265, 94906265)}`);
+console.log(`${f(0, -94906266, 94906266)}`);

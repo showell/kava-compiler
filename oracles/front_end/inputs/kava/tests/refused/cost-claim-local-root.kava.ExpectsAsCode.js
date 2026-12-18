@@ -12,4 +12,4 @@ function total()                     {
             
  
 
-console.log(total());
+print_line(`${total()}`);

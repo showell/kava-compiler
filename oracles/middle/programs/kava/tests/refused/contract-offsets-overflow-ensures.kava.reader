@@ -11,15 +11,14 @@ checked_edits	2	{start=603, end=680, text=""}
 checked_edits	3	{start=685, end=691, text="{ const result ="}
 checked_edits	4	{start=694, end=694, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-ensures.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="h", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="result", index=10, line=5, column=33, role=Read, code=Clausal}
 uses	3	{name="result", index=16, line=5, column=69, role=Read, code=Clausal}
 uses	4	{name="w", index=23, line=6, column=10, role=Read, code=Ordinary}
-uses	5	{name="console", index=26, line=8, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=28, line=8, column=9, role=Field, code=Ordinary}
-uses	7	{name="h", index=30, line=8, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=26, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="h", index=29, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -27,8 +26,7 @@ loops	0
 bodies	1
 bodies	0	{first=22, past=25}
 loop_bodies	0
-sites	1
-sites	0	{index=28, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

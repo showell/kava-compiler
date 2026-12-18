@@ -3,7 +3,7 @@ file	"math-pure.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	109
+uses	106
 uses	0	{name="walked", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="places", index=3, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="program", index=5, line=6, column=25, role=Bound, code=Ordinary}
@@ -87,32 +87,29 @@ uses	79	{name="b", index=249, line=33, column=57, role=Read, code=Ordinary}
 uses	80	{name="i", index=251, line=33, column=59, role=Read, code=Ordinary}
 uses	81	{name="s", index=256, line=34, column=10, role=Read, code=Ordinary}
 uses	82	{name="main", index=260, line=37, column=10, role=Bound, code=Ordinary}
-uses	83	{name="console", index=264, line=38, column=3, role=Read, code=Ordinary}
-uses	84	{name="log", index=266, line=38, column=11, role=Field, code=Ordinary}
-uses	85	{name="walked", index=268, line=38, column=15, role=Read, code=Ordinary}
-uses	86	{name="counted", index=287, line=38, column=56, role=Read, code=Ordinary}
-uses	87	{name="grown", index=302, line=39, column=9, role=Bound, code=Ordinary}
-uses	88	{name="grower", index=313, line=40, column=9, role=Bound, code=Ordinary}
-uses	89	{name="x", index=318, line=41, column=11, role=Bound, code=Ordinary}
-uses	90	{name="grown", index=323, line=42, column=11, role=Read, code=Ordinary}
-uses	91	{name="length", index=325, line=42, column=17, role=Field, code=Ordinary}
-uses	92	{name="grown", index=329, line=42, column=29, role=Read, code=Ordinary}
-uses	93	{name="push", index=331, line=42, column=35, role=Field, code=Ordinary}
-uses	94	{name="x", index=333, line=42, column=40, role=Read, code=Ordinary}
-uses	95	{name="x", index=339, line=43, column=14, role=Read, code=Ordinary}
-uses	96	{name="console", index=345, line=46, column=3, role=Read, code=Ordinary}
-uses	97	{name="log", index=347, line=46, column=11, role=Field, code=Ordinary}
-uses	98	{name="shadowedParameter", index=349, line=46, column=15, role=Read, code=Ordinary}
-uses	99	{name="grower", index=351, line=46, column=33, role=Read, code=Ordinary}
-uses	100	{name="grown", index=353, line=46, column=41, role=Read, code=Ordinary}
-uses	101	{name="grown", index=356, line=46, column=49, role=Read, code=Ordinary}
-uses	102	{name="local", index=360, line=47, column=9, role=Bound, code=Ordinary}
-uses	103	{name="console", index=368, line=48, column=3, role=Read, code=Ordinary}
-uses	104	{name="log", index=370, line=48, column=11, role=Field, code=Ordinary}
-uses	105	{name="shadowedLocal", index=372, line=48, column=15, role=Read, code=Ordinary}
-uses	106	{name="local", index=374, line=48, column=29, role=Read, code=Ordinary}
-uses	107	{name="local", index=377, line=48, column=37, role=Read, code=Ordinary}
-uses	108	{name="main", index=381, line=51, column=1, role=Read, code=Ordinary}
+uses	83	{name="print_line", index=264, line=38, column=3, role=Read, code=Ordinary}
+uses	84	{name="walked", index=267, line=38, column=17, role=Read, code=Ordinary}
+uses	85	{name="counted", index=286, line=38, column=60, role=Read, code=Ordinary}
+uses	86	{name="grown", index=302, line=39, column=9, role=Bound, code=Ordinary}
+uses	87	{name="grower", index=313, line=40, column=9, role=Bound, code=Ordinary}
+uses	88	{name="x", index=318, line=41, column=11, role=Bound, code=Ordinary}
+uses	89	{name="grown", index=323, line=42, column=11, role=Read, code=Ordinary}
+uses	90	{name="length", index=325, line=42, column=17, role=Field, code=Ordinary}
+uses	91	{name="grown", index=329, line=42, column=29, role=Read, code=Ordinary}
+uses	92	{name="push", index=331, line=42, column=35, role=Field, code=Ordinary}
+uses	93	{name="x", index=333, line=42, column=40, role=Read, code=Ordinary}
+uses	94	{name="x", index=339, line=43, column=14, role=Read, code=Ordinary}
+uses	95	{name="print_line", index=345, line=46, column=3, role=Read, code=Ordinary}
+uses	96	{name="shadowedParameter", index=348, line=46, column=17, role=Read, code=Ordinary}
+uses	97	{name="grower", index=350, line=46, column=35, role=Read, code=Ordinary}
+uses	98	{name="grown", index=352, line=46, column=43, role=Read, code=Ordinary}
+uses	99	{name="grown", index=355, line=46, column=53, role=Read, code=Ordinary}
+uses	100	{name="local", index=360, line=47, column=9, role=Bound, code=Ordinary}
+uses	101	{name="print_line", index=368, line=48, column=3, role=Read, code=Ordinary}
+uses	102	{name="shadowedLocal", index=371, line=48, column=17, role=Read, code=Ordinary}
+uses	103	{name="local", index=373, line=48, column=31, role=Read, code=Ordinary}
+uses	104	{name="local", index=376, line=48, column=41, role=Read, code=Ordinary}
+uses	105	{name="main", index=381, line=51, column=1, role=Read, code=Ordinary}
 constants	6
 constants	0	16
 constants	1	183
@@ -140,7 +137,7 @@ loop_bodies	0	{line=8, first=20, past=56}
 loop_bodies	1	{line=14, first=87, past=125}
 loop_bodies	2	{line=20, first=158, past=172}
 loop_bodies	3	{line=33, first=241, past=255}
-sites	16
+sites	13
 sites	0	{index=29, kind=Called("floor")}
 sites	1	{index=41, kind=Called("max")}
 sites	2	{index=50, kind=Called("abs")}
@@ -153,10 +150,7 @@ sites	8	{index=164, kind=Called("floor")}
 sites	9	{index=201, kind=Called("push")}
 sites	10	{index=243, kind=GrownBy("s")}
 sites	11	{index=247, kind=Called("floor")}
-sites	12	{index=266, kind=Called("log")}
-sites	13	{index=331, kind=Called("push")}
-sites	14	{index=347, kind=Called("log")}
-sites	15	{index=370, kind=Called("log")}
+sites	12	{index=331, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0

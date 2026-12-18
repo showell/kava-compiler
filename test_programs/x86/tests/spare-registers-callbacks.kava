@@ -40,5 +40,5 @@ function walk(n) {
   return [a, b, c, d, i];
 }
 
-console.log(walk(50));
-console.log(walk(7));
+print_line(`${walk(50)}`);
+print_line(`${walk(7)}`);

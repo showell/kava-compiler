@@ -13,7 +13,7 @@ function pick(ys, k) {
 }
 let i = 3; if (!($kava_is_i32(i))) $kava_fail("kava: type i: i32 failed (field-set-item-trap.kava, line 14)");
 pick(rs, $kava_item(xs, (i), "`[]`", "field-set-item-trap.kava, line 15, column 12")).f = 2;
-console.log($kava_item(rs, (0), "`[]`", "field-set-item-trap.kava, line 16, column 15").f);
+console.log($kava_item(rs, (0), "`[]`", "field-set-item-trap.kava, line 16, column 17").f);
 function $kava_fail(message) {
   throw new Error(message);
 }

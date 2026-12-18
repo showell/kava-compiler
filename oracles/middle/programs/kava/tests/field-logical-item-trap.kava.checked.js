@@ -10,7 +10,7 @@ function pick(ys, k) {
 }
 let i = 3; if (!($kava_is_i32(i))) $kava_fail("kava: type i: i32 failed (field-logical-item-trap.kava, line 11)");
 pick(rs, $kava_item(xs, (i), "`[]`", "field-logical-item-trap.kava, line 12, column 12")).f ||= true;
-console.log($kava_item(rs, (0), "`[]`", "field-logical-item-trap.kava, line 13, column 15").f);
+console.log($kava_item(rs, (0), "`[]`", "field-logical-item-trap.kava, line 13, column 17").f);
 function $kava_fail(message) {
   throw new Error(message);
 }

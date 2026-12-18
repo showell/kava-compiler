@@ -6,22 +6,20 @@ checked_edits	2
 checked_edits	0	{start=126, end=130, text=""}
 checked_edits	1	{start=130, end=135, text="let"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="o", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="ys", index=13, line=3, column=5, role=Bound, code=Ordinary}
 uses	2	{name="o", index=15, line=3, column=10, role=Read, code=Ordinary}
 uses	3	{name="items", index=17, line=3, column=12, role=Field, code=Ordinary}
-uses	4	{name="console", index=19, line=4, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=21, line=4, column=9, role=Field, code=Ordinary}
-uses	6	{name="ys", index=23, line=4, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=19, line=4, column=1, role=Read, code=Ordinary}
+uses	5	{name="ys", index=22, line=4, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=21, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

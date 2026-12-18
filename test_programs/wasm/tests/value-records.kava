@@ -49,33 +49,33 @@ function main(): void {
   const a: V = { x: 1, y: 2 };
   const b: V = scaled(a, 3);
   const c: V = add(a, b);
-  console.log(c.x, c.y);
+  print_line(`${c.x} ${c.y}`);
   const box: Box = boxOf(a, c, 7);
   const turned: Box = swapped(box);
-  console.log(turned.lo.x, turned.lo.y, turned.hi.x, turned.hi.y, turned.n);
+  print_line(`${turned.lo.x} ${turned.lo.y} ${turned.hi.x} ${turned.hi.y} ${turned.n}`);
   const w: V = widest(turned);
-  console.log(w.x, w.y);
+  print_line(`${w.x} ${w.y}`);
   const p: V = pick(w.x > 10, a, b);
-  console.log(p.x, p.y);
+  print_line(`${p.x} ${p.y}`);
   const q: V = a.x > 0 ? add(a, a) : { x: 0, y: 0 };
-  console.log(q.x, q.y);
+  print_line(`${q.x} ${q.y}`);
   const vs: V[] = [];
   vs.push(a);
   vs.push(add(b, c));
   vs.push({ x: 5, y: 6 });
   vs[1] = scaled(vs[0], 10);
-  console.log(total(vs));
+  print_line(`${total(vs)}`);
   const ws: V[] = [];
   for (let i: i64 = 2; i >= 0; i--) {
     ws.push(vs[i]);
   }
   ws.sort((l, r) => l.x - r.x);
   for (const v of ws) {
-    console.log(v.x, v.y);
+    print_line(`${v.x} ${v.y}`);
   }
   const tagged: Tagged = { v: add(a, a), name: "t" };
   const u: V = tagged.v;
-  console.log(u.x + u.y, tagged.name);
+  print_line(`${u.x + u.y} ${tagged.name}`);
 }
 
 main();

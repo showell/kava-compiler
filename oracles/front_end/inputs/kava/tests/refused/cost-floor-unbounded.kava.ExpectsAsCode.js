@@ -9,4 +9,4 @@ function from_start(n     , from     )                                        {
                 
  
 
-console.log(from_start(3, 1));
+print_line(`${from_start(3, 1)}`);

@@ -3,15 +3,13 @@ file	"conversion-template.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	8
+uses	6
 uses	0	{name="S", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="T", index=13, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="S", index=15, line=4, column=17, role=Read, code=Ordinary}
-uses	3	{name="console", index=18, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=20, line=5, column=9, role=Field, code=Ordinary}
-uses	5	{name="console", index=25, line=6, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=27, line=6, column=9, role=Field, code=Ordinary}
-uses	7	{name="T", index=31, line=6, column=21, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=18, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="T", index=27, line=6, column=20, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -19,9 +17,7 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=10}
 loop_bodies	0
-sites	2
-sites	0	{index=20, kind=Called("log")}
-sites	1	{index=27, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

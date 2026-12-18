@@ -45,5 +45,5 @@ const maps      = toI32(Number(process.argv[2])) | 0;
 const size      = toI32(Number(process.argv[3])) | 0;
 const density      = toI32(Number(process.argv[4])) | 0;
 const seed      = toI32(Number(process.argv[5])) | 0;
-if (0 <= maps && 0 <= size && 0 <= density && 0 <= seed) console.log(race_line(maps, size, density, seed));
-else console.log("usage: race MAPS SIZE DENSITY SEED, each a number");
+if (0 <= maps && 0 <= size && 0 <= density && 0 <= seed) print_line(`${race_line(maps, size, density, seed)}`);
+else print_line("usage: race MAPS SIZE DENSITY SEED, each a number");

@@ -5,7 +5,7 @@
 let i: i64 = 0;
 const a: i64[] = [10, 20, 30];
 function step(label: string, v: i64): i64 {
-  console.log(label);
+  print_line(label);
   return v;
 }
 function bump(): i64 {
@@ -15,15 +15,15 @@ function bump(): i64 {
 function pair(x: i64, y: i64, z: i64): i64 {
   return x * 100 + y * 10 + z;
 }
-console.log(step("left", 1) + step("middle", 2) * step("right", 3));
-console.log(pair(step("first", 1), step("second", 2), step("third", 3)));
+print_line(`${step("left", 1) + step("middle", 2) * step("right", 3)}`);
+print_line(`${pair(step("first", 1), step("second", 2), step("third", 3))}`);
 a[i] = bump();
-console.log(i, a[0], a[1]);
+print_line(`${i} ${a[0]} ${a[1]}`);
 let t: i64 = 1;
 function reset(): i64 {
   t = 100;
   return 5;
 }
 t += reset();
-console.log(t);
-console.log(step("a", 1) < step("b", 2), step("c", 3) === step("d", 3));
+print_line(`${t}`);
+print_line(`${step("a", 1) < step("b", 2)} ${step("c", 3) === step("d", 3)}`);

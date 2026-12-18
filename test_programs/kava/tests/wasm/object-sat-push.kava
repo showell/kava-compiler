@@ -67,6 +67,6 @@ function main() {
     const pool: i32[] = st.pool;
     total = (total + pool.length + toI64(item(pool, toI32(pool.length) - 1)) + toI64(item(st.wlen, seed % lits))) % 1000000007;
   }
-  console.log(total);
+  print_line(`${total}`);
 }
 main();

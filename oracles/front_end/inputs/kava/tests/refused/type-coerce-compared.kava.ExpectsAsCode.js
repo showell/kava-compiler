@@ -8,4 +8,4 @@ function f(n     )          {
   const less = u < v;
   return true;
 }
-console.log(f(1));
+print_line(`${f(1)}`);

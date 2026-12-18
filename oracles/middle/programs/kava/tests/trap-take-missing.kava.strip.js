@@ -4,7 +4,7 @@ const m = new Map();
 let a = [1];
 m.set("a", a);
 const row = m[$kava_take()]("b");
-console.log(row);
+console.log(row.join(","));
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

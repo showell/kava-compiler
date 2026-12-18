@@ -3,5 +3,5 @@
 function at(xs, i) {
   return xs[i];
 }
-console.log(at([4, 5, 6], 2));
-console.log(at([4, 5, 6], 3));
+console.log(`${at([4, 5, 6], 2)}`);
+console.log(`${at([4, 5, 6], 3)}`);

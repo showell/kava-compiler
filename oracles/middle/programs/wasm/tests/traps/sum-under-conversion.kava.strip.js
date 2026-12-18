@@ -3,5 +3,5 @@
 // and its sum with the quotient still traps past 2^53 - 1: the trap is the
 // `+`'s, not lost with a double.
 function f(a, b) { return a + Math.trunc((b) / ( 2)); }
-console.log(f(9007199254740989, 2));
-console.log(f(9007199254740990, 4));
+console.log(`${f(9007199254740989, 2)}`);
+console.log(`${f(9007199254740990, 4)}`);

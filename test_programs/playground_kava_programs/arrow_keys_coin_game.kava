@@ -24,7 +24,7 @@ function frame(t) {
   py = Math.max(10, Math.min(390, py));
   if (Math.abs(px - coinX) < 18 && Math.abs(py - coinY) < 18) {
     score++;
-    console.log("coin", score, "at", coinX, coinY);
+    print_line(`coin ${score} at ${coinX} ${coinY}`);
     coinX = 40 + random(320);
     coinY = 40 + random(320);
   }

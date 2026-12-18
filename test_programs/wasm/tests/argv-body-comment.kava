@@ -4,4 +4,4 @@
 // arguments-free.
 // arguments: ignored words here
 const args: string[] = process.argv;
-console.log(args.length);
+print_line(`${args.length}`);

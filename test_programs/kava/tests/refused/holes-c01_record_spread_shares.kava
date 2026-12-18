@@ -5,4 +5,4 @@ function u() {
   o.xs[3] = 1;
 }
 u();
-console.log(R.xs.length);
+print_line(`${R.xs.length}`);

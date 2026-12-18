@@ -5,6 +5,6 @@
 function quotient(a     , i     )      {
   return divTrunc(a, 2 - i);
 }
-console.log(quotient(10, 0));
-console.log(quotient(10, 1));
-console.log(quotient(10, 2));
+print_line(`${quotient(10, 0)}`);
+print_line(`${quotient(10, 1)}`);
+print_line(`${quotient(10, 2)}`);

@@ -23,7 +23,7 @@ for (let i: i64 = 1; i <= 1000; i++) {
   keep = g.a;
   g = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
 }
-console.log("keep", keep.x, keep.y, g.a.x);
+print_line(`keep ${keep.x} ${keep.y} ${g.a.x}`);
 
 let h: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
 const held: V[] = [];
@@ -35,7 +35,7 @@ let heldSum: number = 0;
 for (const v of held) {
   heldSum = heldSum + v.x + v.y;
 }
-console.log("array", heldSum, held.length);
+print_line(`array ${heldSum} ${held.length}`);
 
 let k: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
 const byStep: Map<i64, V> = new Map();
@@ -47,13 +47,13 @@ let mapSum: number = 0;
 for (const v of byStep.values()) {
   mapSum = mapSum + v.x + v.y;
 }
-console.log("map", mapSum, byStep.size);
+print_line(`map ${mapSum} ${byStep.size}`);
 
 let c: P = { a: { x: 0, y: 0 }, b: { x: 7, y: 8 } };
 for (let i: i64 = 1; i <= 1000; i++) {
   c = { a: { x: toNumber(i), y: 1 }, b: pick(c) };
 }
-console.log("call", c.a.x, c.b.x, c.b.y);
+print_line(`call ${c.a.x} ${c.b.x} ${c.b.y}`);
 
 let d: P = { a: { x: 0, y: 0 }, b: { x: 5, y: 6 } };
 for (let i: i64 = 1; i <= 1000; i++) {
@@ -61,4 +61,4 @@ for (let i: i64 = 1; i <= 1000; i++) {
   d = { a: { x: toNumber(i), y: 1 }, b: t };
 }
 moved(d.a);
-console.log("name", d.a.x, d.b.x, d.b.y);
+print_line(`name ${d.a.x} ${d.b.x} ${d.b.y}`);

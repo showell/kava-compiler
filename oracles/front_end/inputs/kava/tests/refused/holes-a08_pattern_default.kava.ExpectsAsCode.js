@@ -4,4 +4,4 @@ function g()      {
   [xs[3] = 5] = [];
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

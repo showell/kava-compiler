@@ -55,7 +55,7 @@ checked_edits	29	{start=674, end=680, text="{ const result ="}
 checked_edits	30	{start=693, end=693, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-nested-name.kava, line 16)\"); return result; }"}
 checked_edits	31	{start=696, end=705, text="function $kava_size_rows"}
 body_wraps	0
-uses	45
+uses	44
 uses	0	{name="scan", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="k", index=3, line=2, column=15, role=Bound, code=Ordinary}
 uses	2	{name="k", index=12, line=2, column=42, role=Read, code=Clausal}
@@ -96,11 +96,10 @@ uses	36	{name="k", index=159, line=19, column=19, role=Read, code=Ordinary}
 uses	37	{name="n", index=166, line=21, column=11, role=Bound, code=Ordinary}
 uses	38	{name="n", index=171, line=22, column=11, role=Read, code=Ordinary}
 uses	39	{name="n", index=173, line=22, column=14, role=Read, code=Ordinary}
-uses	40	{name="console", index=177, line=24, column=1, role=Read, code=Ordinary}
-uses	41	{name="log", index=179, line=24, column=9, role=Field, code=Ordinary}
-uses	42	{name="scan", index=181, line=24, column=13, role=Read, code=Ordinary}
-uses	43	{name="helper", index=186, line=24, column=22, role=Read, code=Ordinary}
-uses	44	{name="rows", index=190, line=24, column=32, role=Read, code=Ordinary}
+uses	40	{name="print_line", index=177, line=24, column=1, role=Read, code=Ordinary}
+uses	41	{name="scan", index=180, line=24, column=15, role=Read, code=Ordinary}
+uses	42	{name="helper", index=185, line=24, column=26, role=Read, code=Ordinary}
+uses	43	{name="rows", index=189, line=24, column=38, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -117,8 +116,7 @@ bodies	5	{first=169, past=176}
 loop_bodies	2
 loop_bodies	0	{line=4, first=42, past=45}
 loop_bodies	1	{line=18, first=151, past=154}
-sites	1
-sites	0	{index=179, kind=Called("log")}
+sites	0
 cost_claims	2
 cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=2, column=44}, body=Framed({open=307, close=378}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=122, line=16, column=52}, body=Framed({open=613, close=694}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=16, index=108}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=16, index=112}], result_said=true, bound_to=""}

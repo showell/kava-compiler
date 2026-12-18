@@ -5,4 +5,4 @@ function distinct(xs: i32[]): i64 {
   const seen: Set<i64> = new Set(xs);
   return seen.size;
 }
-console.log(distinct([1, 2]));
+print_line(`${distinct([1, 2])}`);

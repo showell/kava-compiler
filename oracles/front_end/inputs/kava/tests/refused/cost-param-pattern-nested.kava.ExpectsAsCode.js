@@ -13,4 +13,4 @@ function main(words          )                                {
               
                                                           
  
-console.log(main(["ab", "c"]));
+print_line(`${main(["ab", "c"])}`);

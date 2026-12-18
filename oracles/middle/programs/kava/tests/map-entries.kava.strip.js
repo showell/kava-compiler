@@ -15,7 +15,7 @@ for (const [key, row] of shelves.entries()) {
   if (width > widest) widest = width;
 }
 const taken = shelves[$kava_take()]("a");
-console.log(total, widest, taken.join(","), shelves.has("a"), shelves.size);
+console.log(`${total} ${widest} ${taken.join(",")} ${shelves.has("a")} ${shelves.size}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

@@ -17,29 +17,29 @@ function floor_sum(from     , to     , by     )         {
 }
 let down         = 0;
 for (let i      = 0; i < 41; i++) down = down + Math.floor(toNumber(i - 20) / 3);
-console.log(down, floor_sum(0, 50, 4), floor_sum(40, 60, 7), floor_sum(50, 100, 1));
+print_line(`${down} ${floor_sum(0, 50, 4)} ${floor_sum(40, 60, 7)} ${floor_sum(50, 100, 1)}`);
 let exact         = 0;
 for (let i      = 0; i < 25; i += 4) exact = exact + Math.floor(toNumber(i - 12) / 4);
-console.log(exact);
+print_line(`${exact}`);
 let odd         = 0;
 for (let i      = 0; i < 9; i++) odd = odd + Math.floor(toNumber(i - 4) / 2) * 10 + Math.floor(toNumber(i - 4) / 9);
-console.log(odd);
+print_line(`${odd}`);
 let big         = 0;
 for (let i      = 0; i < 3; i++) big = big + Math.floor((9007199254740000 - toNumber(i)) / 1000);
-console.log(big);
+print_line(`${big}`);
 let wide         = 0;
 for (let i      = 0; i < 3; i++) wide = wide + Math.floor((toNumber(i) - 9007199254740000) / 1000);
-console.log(wide);
+print_line(`${wide}`);
 let by         = 0;
 for (let i      = 0; i < 7; i++) by = by + Math.floor(17 / toNumber(i + 1));
-console.log(by);
+print_line(`${by}`);
 for (let d      = 0; d < 5; d++) {
-  console.log(d - 2, Math.floor(5 / toNumber(d - 2)), Math.floor((0 - 5) / toNumber(d - 2)), Math.floor(0 / toNumber(d - 2)));
+  print_line(`${d - 2} ${Math.floor(5 / toNumber(d - 2))} ${Math.floor((0 - 5) / toNumber(d - 2))} ${Math.floor(0 / toNumber(d - 2))}`);
 }
 for (let i      = 0; i < 13; i += 3) {
   const n      = i - 6;
-  console.log(n, n % 3, n % 4, n % (0 - 4), Math.floor(toNumber(n) / 2), Math.floor(toNumber(n) / 1));
+  print_line(`${n} ${n % 3} ${n % 4} ${n % (0 - 4)} ${Math.floor(toNumber(n) / 2)} ${Math.floor(toNumber(n) / 1)}`);
 }
 let rem      = 0;
 for (let i      = 0; i < 30; i++) rem = rem + (i % 7);
-console.log(rem, Math.floor(-7 / 2), Math.floor(7 / -2), Math.floor(-0 / 5));
+print_line(`${rem} ${Math.floor(-7 / 2)} ${Math.floor(7 / -2)} ${Math.floor(-0 / 5)}`);

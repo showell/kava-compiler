@@ -3,4 +3,4 @@ function first(lent q) {
   return q.take(0);
 }
 own const q = [[1], [2]];
-console.log(first(lent q).length, q.length);
+print_line(`${first(lent q).length} ${q.length}`);

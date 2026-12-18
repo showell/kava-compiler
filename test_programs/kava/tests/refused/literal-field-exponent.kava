@@ -3,4 +3,4 @@
 class C {
   n: i32 = 2e0;
 }
-console.log(new C().n);
+print_line(`${new C().n}`);

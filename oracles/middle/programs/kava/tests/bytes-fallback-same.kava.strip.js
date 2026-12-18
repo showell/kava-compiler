@@ -9,6 +9,6 @@ function grown(n) {
 function main() {
   const a = grown(3);
   const b = grown(3);
-  console.log(a === a, a === b, a.join(",") === b.join(","), a);
+  console.log(`${a === a} ${a === b} ${a.join(",") === b.join(",")} ${a.join(",")}`);
 }
 main();

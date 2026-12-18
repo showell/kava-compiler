@@ -7,5 +7,5 @@ function count(from     , steps     )      {
 }
 
 const most      = 2147483647;
-console.log(count(most - 3, 3));
-console.log(count(most - 3, 4));
+print_line(`${count(most - 3, 3)}`);
+print_line(`${count(most - 3, 4)}`);

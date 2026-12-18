@@ -379,77 +379,79 @@ a	140	4	32	25
 a	138	4	32	3
 n	26	statements	Expression
 n	145	1	Call
-n	146	1	Member
-n	147	1	Name
-a	148	1	console
-a	148	2	Global	0
-a	148	3	33	3
-a	147	2	log
-a	147	3	33	10
+n	146	1	Name
+a	147	1	print_line
+a	147	2	Global	19
+a	147	3	33	3
 n	146	2	Single
-n	149	1	Binary
+n	148	1	Template
+a	149	1	
+a	149	1	 
+a	149	1	
+n	149	2	Binary
 a	150	1	Multiply
 n	150	2	Name
 a	151	1	sign
 a	151	2	Local	0	3
-a	151	3	33	15
+a	151	3	33	17
 n	150	3	Name
 a	152	1	x
 a	152	2	Local	0	1
-a	152	3	33	22
-a	150	4	33	20
-n	146	2	Single
-n	153	1	Binary
-a	154	1	Add
-n	154	2	Binary
-a	155	1	Multiply
-n	155	2	Name
-a	156	1	x
-a	156	2	Local	0	1
-a	156	3	33	25
-n	155	3	Number
-a	157	1	3e7ad7f29abcaf48
-a	157	2	Decimal
-a	155	4	33	27
-n	154	3	Call
-n	158	1	Name
-a	159	1	toNumber
-a	159	2	Undeclared
-a	159	3	33	36
-n	158	2	Single
-n	160	1	Binary
-a	161	1	Remainder
-n	161	2	Name
-a	162	1	seed
-a	162	2	Local	1	1
-a	162	3	33	45
-n	161	3	Number
-a	163	1	408f400000000000
-a	163	2	Integer
-a	161	4	33	50
-a	158	3	33	44
-a	154	4	33	34
-a	146	3	33	14
+a	152	3	33	24
+a	150	4	33	22
+n	149	2	Binary
+a	153	1	Add
+n	153	2	Binary
+a	154	1	Multiply
+n	154	2	Name
+a	155	1	x
+a	155	2	Local	0	1
+a	155	3	33	29
+n	154	3	Number
+a	156	1	3e7ad7f29abcaf48
+a	156	2	Decimal
+a	154	4	33	31
+n	153	3	Call
+n	157	1	Name
+a	158	1	toNumber
+a	158	2	Undeclared
+a	158	3	33	40
+n	157	2	Single
+n	159	1	Binary
+a	160	1	Remainder
+n	160	2	Name
+a	161	1	seed
+a	161	2	Local	1	1
+a	161	3	33	49
+n	160	3	Number
+a	162	1	408f400000000000
+a	162	2	Integer
+a	160	4	33	54
+a	157	3	33	48
+a	153	4	33	38
+a	149	3	33	15
+a	149	3	33	27
+a	146	3	33	13
 n	26	statements	Expression
-n	164	1	Assign
-n	165	1	ToName
-a	166	1	count
-a	166	2	Local	1	2
-a	166	3	34	3
-a	165	2	Combine	Add
-n	165	3	Number
-a	167	1	4000000000000000
-a	167	2	Integer
-a	165	4	34	3
+n	163	1	Assign
+n	164	1	ToName
+a	165	1	count
+a	165	2	Local	1	2
+a	165	3	34	3
+a	164	2	Combine	Add
+n	164	3	Number
+a	166	1	4000000000000000
+a	166	2	Integer
+a	164	4	34	3
 n	26	scoping	Scoped
-a	168	1	top
-a	168	1	x
-a	168	1	steps
-a	168	1	sign
+a	167	1	top
+a	167	1	x
+a	167	1	steps
+a	167	1	sign
 a	26	capture	CapturesNothing
 a	21	order	TestFirst
 n	1	scoping	Scoped
-a	169	1	m
-a	169	1	seed
-a	169	1	count
+a	168	1	m
+a	168	1	seed
+a	168	1	count
 a	1	capture	CapturesNothing

@@ -17,4 +17,4 @@
 //@ repeat
 function f_K() {}
 //@ end
-console.log(1);
+print_line(`${1}`);

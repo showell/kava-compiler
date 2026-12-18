@@ -5,4 +5,4 @@ function first(xs       )      {
   const [a = 0] = xs;
   return a;
 }
-console.log(first([1]));
+print_line(`${first([1])}`);

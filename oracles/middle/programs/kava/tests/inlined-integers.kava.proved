@@ -85,23 +85,23 @@ expression	34	60	50	Call	number
 expression	35	60	59	Call	number
 expression	36	60	64	Binary	number
 expression	37	64	23	ArrayLit	Items(i64)
-expression	38	65	19	Call	i64
-expression	39	65	44	Call	i64
-expression	40	65	69	Call	i64
-expression	41	65	94	Call	i64
-expression	42	65	95	ArrayLit	Items(i64)
-expression	43	65	102	Unary	i64
-expression	44	66	21	Call	i32
-expression	45	66	34	Call	i32
-expression	46	66	47	Call	i32
-expression	47	67	18	Call	i64
-expression	48	67	46	Call	i64
-expression	49	67	74	Call	i64
-expression	50	67	78	Unary	i64
-expression	51	68	19	Call	number
-expression	52	68	30	Call	number
-expression	53	68	41	Call	number
-expression	54	68	52	Call	number
+expression	38	65	21	Call	i64
+expression	39	65	48	Call	i64
+expression	40	65	75	Call	i64
+expression	41	65	102	Call	i64
+expression	42	65	103	ArrayLit	Items(i64)
+expression	43	65	110	Unary	i64
+expression	44	66	23	Call	i32
+expression	45	66	38	Call	i32
+expression	46	66	53	Call	i32
+expression	47	67	20	Call	i64
+expression	48	67	50	Call	i64
+expression	49	67	80	Call	i64
+expression	50	67	84	Unary	i64
+expression	51	68	21	Call	number
+expression	52	68	34	Call	number
+expression	53	68	47	Call	number
+expression	54	68	60	Call	number
 signatures	10
 signature	0	9	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
 signature	1	17	1	"walked"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64)), ("start", Proved(i64))]

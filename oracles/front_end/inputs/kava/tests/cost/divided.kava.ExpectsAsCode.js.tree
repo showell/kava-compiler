@@ -230,19 +230,20 @@ a	47	at	16	1
 a	46	2	Local	0	1
 n	1	statements	Expression
 n	90	1	Call
-n	91	1	Member
-n	92	1	Name
-a	93	1	console
-a	93	2	Global	0
-a	93	3	27	1
-a	92	2	log
-a	92	3	27	8
+n	91	1	Name
+a	92	1	print_line
+a	92	2	Global	19
+a	92	3	27	1
 n	91	2	Single
-n	94	1	Call
+n	93	1	Template
+a	94	1	
+a	94	1	 
+a	94	1	
+n	94	2	Call
 n	95	1	Name
 a	96	1	halved
 a	96	2	Local	0	0
-a	96	3	27	13
+a	96	3	27	15
 n	95	2	Single
 n	97	1	ArrayLit
 n	98	1	Single
@@ -257,32 +258,33 @@ n	98	1	Single
 n	103	1	Number
 a	104	1	4018000000000000
 a	104	2	Integer
-a	98	2	27	20
-a	95	3	27	19
-n	91	2	Single
-n	105	1	Call
-n	106	1	Name
-a	107	1	thirds
-a	107	2	Local	0	1
-a	107	3	27	32
-n	106	2	Single
-n	108	1	ArrayLit
-n	109	1	Single
-n	110	1	Number
-a	111	1	401c000000000000
-a	111	2	Integer
-n	109	1	Single
-n	112	1	Number
-a	113	1	4020000000000000
-a	113	2	Integer
-n	109	1	Single
-n	114	1	Number
-a	115	1	4022000000000000
-a	115	2	Integer
-a	109	2	27	39
-a	106	3	27	38
-a	91	3	27	12
+a	98	2	27	22
+a	95	3	27	21
+n	94	2	Call
+n	105	1	Name
+a	106	1	thirds
+a	106	2	Local	0	1
+a	106	3	27	36
+n	105	2	Single
+n	107	1	ArrayLit
+n	108	1	Single
+n	109	1	Number
+a	110	1	401c000000000000
+a	110	2	Integer
+n	108	1	Single
+n	111	1	Number
+a	112	1	4020000000000000
+a	112	2	Integer
+n	108	1	Single
+n	113	1	Number
+a	114	1	4022000000000000
+a	114	2	Integer
+a	108	2	27	43
+a	105	3	27	42
+a	94	3	27	13
+a	94	3	27	34
+a	91	3	27	11
 n	1	scoping	Scoped
-a	116	1	halved
-a	116	1	thirds
+a	115	1	halved
+a	115	1	thirds
 a	1	capture	Captures

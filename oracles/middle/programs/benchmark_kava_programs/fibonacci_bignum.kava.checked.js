@@ -134,9 +134,9 @@ function race(n) {
 
   const digits = digitsOf(hi); if (!(typeof digits === "string")) $kava_fail("kava: type digits: string failed (fibonacci_bignum.kava, line 135)");
   console.log(f100 === F100 ? "F(100) is " + F100 + ", as expected" : "F(100) is " + f100 + ", not " + F100);
-  console.log("F(1000) ends " + f1000.slice($kava_i64(f1000.length - 12, "`-`", "fibonacci_bignum.kava, line 137, column 58"), f1000.length));
+  console.log("F(1000) ends " + f1000.slice($kava_i64(f1000.length - 12, "`-`", "fibonacci_bignum.kava, line 137, column 57"), f1000.length));
   console.log("F(" + n + "): " + digitCount(hi) + " digits");
-  console.log("first digits " + digits.slice(0, 20) + ", last digits " + digits.slice($kava_i64(digits.length - 20, "`-`", "fibonacci_bignum.kava, line 139, column 101"), digits.length));
+  console.log("first digits " + digits.slice(0, 20) + ", last digits " + digits.slice($kava_i64(digits.length - 20, "`-`", "fibonacci_bignum.kava, line 139, column 100"), digits.length));
   console.log(digits);
 }
 

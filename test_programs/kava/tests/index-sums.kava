@@ -22,5 +22,5 @@ function swapped(cells: boolean[], x: i64, y: i64, n: i64): i64 {
   }
   return count;
 }
-console.log(sums([true, false, true, true, false], 3));
-console.log(swapped([true, false, true, true, false, true], 2, 2, 2));
+print_line(`${sums([true, false, true, true, false], 3)}`);
+print_line(`${swapped([true, false, true, true, false, true], 2, 2, 2)}`);

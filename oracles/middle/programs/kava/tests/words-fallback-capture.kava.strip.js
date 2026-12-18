@@ -7,6 +7,6 @@ function f(a) {
   return g();
 }
 function main() {
-  console.log(f([3, -4]));
+  console.log(`${f([3, -4])}`);
 }
 main();

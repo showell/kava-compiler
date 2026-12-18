@@ -18,7 +18,7 @@ checked_edits	7	{start=354, end=363, text=""}
 checked_edits	8	{start=368, end=374, text="{ const result ="}
 checked_edits	9	{start=395, end=395, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (string-walk.kava, line 12)\"); return result; }"}
 body_wraps	0
-uses	20
+uses	19
 uses	0	{name="vowels", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="count", index=11, line=4, column=7, role=Bound, code=Ordinary}
@@ -36,9 +36,8 @@ uses	13	{name="isVowel", index=54, line=12, column=10, role=Bound, code=Ordinary
 uses	14	{name="c", index=56, line=12, column=18, role=Bound, code=Ordinary}
 uses	15	{name="includes", index=66, line=13, column=18, role=Field, code=Ordinary}
 uses	16	{name="c", index=68, line=13, column=27, role=Read, code=Ordinary}
-uses	17	{name="console", index=72, line=16, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=74, line=16, column=9, role=Field, code=Ordinary}
-uses	19	{name="vowels", index=76, line=16, column=13, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=72, line=16, column=1, role=Read, code=Ordinary}
+uses	18	{name="vowels", index=75, line=16, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	20
 constants	1	39
@@ -53,10 +52,9 @@ bodies	1	{first=63, past=71}
 loop_bodies	2
 loop_bodies	0	{line=5, first=24, past=36}
 loop_bodies	1	{line=8, first=43, past=49}
-sites	3
+sites	2
 sites	0	{index=43, kind=Grown("count")}
 sites	1	{index=66, kind=Called("includes")}
-sites	2	{index=74, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

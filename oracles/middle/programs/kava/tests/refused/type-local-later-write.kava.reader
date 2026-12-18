@@ -8,16 +8,15 @@ checked_edits	0	{start=353, end=359, text=""}
 checked_edits	1	{start=400, end=408, text=""}
 checked_edits	2	{start=413, end=413, text=" if (!(typeof y === \"number\")) $kava_fail(\"kava: type y: number failed (type-local-later-write.kava, line 10)\");"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=7, line=6, column=3, role=Assigned, code=Ordinary}
 uses	2	{name="x", index=13, line=8, column=5, role=Bound, code=Ordinary}
 uses	3	{name="f", index=17, line=9, column=1, role=Read, code=Ordinary}
 uses	4	{name="y", index=22, line=10, column=7, role=Bound, code=Ordinary}
 uses	5	{name="x", index=26, line=10, column=19, role=Read, code=Ordinary}
-uses	6	{name="console", index=28, line=11, column=1, role=Read, code=Ordinary}
-uses	7	{name="log", index=30, line=11, column=9, role=Field, code=Ordinary}
-uses	8	{name="y", index=32, line=11, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=28, line=11, column=1, role=Read, code=Ordinary}
+uses	7	{name="y", index=31, line=11, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	22
 ghost_names	0
@@ -26,8 +25,7 @@ loops	0
 bodies	1
 bodies	0	{first=7, past=11}
 loop_bodies	0
-sites	1
-sites	0	{index=30, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

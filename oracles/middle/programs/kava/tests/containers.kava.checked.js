@@ -33,9 +33,9 @@ let a = [1, 2]; if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kav
 let b = [3, 4, 5]; if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type b: number[] failed (containers.kava, line 33)");
 shelves.set("a", ((v) => (a = $kava_poison("kava: a is spent: it was handed over (containers.kava, line 34)"), v))($kava_live(a)));
 shelves.set("b", ((v) => (b = $kava_poison("kava: b is spent: it was handed over (containers.kava, line 35)"), v))($kava_live(b)));
-console.log($kava_held(shelves.get("a"), "`get`", "containers.kava, line 36, column 21").length, $kava_item($kava_held(shelves.get("b"), "`get`", "containers.kava, line 36, column 46"), (2), "`[]`", "containers.kava, line 36, column 54"), shelves.has("a"));
+console.log($kava_held(shelves.get("a"), "`get`", "containers.kava, line 36, column 23").length, $kava_item($kava_held(shelves.get("b"), "`get`", "containers.kava, line 36, column 50"), (2), "`[]`", "containers.kava, line 36, column 58"), shelves.has("a"));
 $kava_held(shelves.get("a"), "`get`", "containers.kava, line 37, column 9").push(9);
-console.log($kava_held(shelves.get("a"), "`get`", "containers.kava, line 38, column 21").join(","));
+console.log($kava_held(shelves.get("a"), "`get`", "containers.kava, line 38, column 23").join(","));
 const taken = $kava_held(shelves[$kava_take()]("a"), "`take`", "containers.kava, line 39, column 23");
 console.log(taken.join(","), shelves.has("a"), shelves.size);
 let c = [7]; if (!((Array.isArray(c) && c.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type c: number[] failed (containers.kava, line 41)");

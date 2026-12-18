@@ -7,9 +7,9 @@ bindings	1
 binding	0	5	15	i32
 expressions	5
 expression	0	6	18	Call	i32
-expression	1	9	17	Call	i32
-expression	2	9	18	Unary	i32
-expression	3	10	17	Call	i32
-expression	4	10	18	Unary	i32
+expression	1	9	19	Call	i32
+expression	2	9	20	Unary	i32
+expression	3	10	19	Call	i32
+expression	4	10	20	Unary	i32
 signatures	1
 signature	0	5	1	"size"	Proved(i32)	[("x", Proved(i32))]

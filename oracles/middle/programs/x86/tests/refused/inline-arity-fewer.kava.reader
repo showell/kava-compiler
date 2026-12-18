@@ -3,7 +3,7 @@ file	"inline-arity-fewer.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="pair", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=6, column=18, role=Bound, code=Ordinary}
@@ -25,9 +25,8 @@ uses	17	{name="t", index=51, line=13, column=9, role=Read, code=Ordinary}
 uses	18	{name="pair", index=53, line=13, column=13, role=Read, code=Ordinary}
 uses	19	{name="i", index=55, line=13, column=18, role=Read, code=Ordinary}
 uses	20	{name="t", index=60, line=15, column=10, role=Read, code=Ordinary}
-uses	21	{name="console", index=63, line=18, column=1, role=Read, code=Ordinary}
-uses	22	{name="log", index=65, line=18, column=9, role=Field, code=Ordinary}
-uses	23	{name="fewer", index=67, line=18, column=13, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=63, line=18, column=1, role=Read, code=Ordinary}
+uses	22	{name="fewer", index=66, line=18, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -38,10 +37,9 @@ bodies	0	{first=8, past=19}
 bodies	1	{first=26, past=62}
 loop_bodies	1
 loop_bodies	0	{line=12, first=48, past=59}
-sites	3
+sites	2
 sites	0	{index=44, kind=GrownBy("i")}
 sites	1	{index=51, kind=GrownBy("t")}
-sites	2	{index=65, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

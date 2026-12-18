@@ -3,7 +3,7 @@ file	"garbage_collection.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	105
+uses	102
 uses	0	{name="ROUNDS", index=1, line=11, column=7, role=Bound, code=Ordinary}
 uses	1	{name="GARBAGE", index=6, line=12, column=7, role=Bound, code=Ordinary}
 uses	2	{name="MOST_KEPT", index=11, line=13, column=7, role=Bound, code=Ordinary}
@@ -96,19 +96,16 @@ uses	88	{name="p", index=282, line=60, column=40, role=Bound, code=Ordinary}
 uses	89	{name="total", index=285, line=60, column=46, role=Read, code=Ordinary}
 uses	90	{name="p", index=287, line=60, column=54, role=Read, code=Ordinary}
 uses	91	{name="weight", index=289, line=60, column=56, role=Field, code=Ordinary}
-uses	92	{name="console", index=296, line=62, column=1, role=Read, code=Ordinary}
-uses	93	{name="log", index=298, line=62, column=9, role=Field, code=Ordinary}
-uses	94	{name="made", index=301, line=62, column=16, role=Read, code=Ordinary}
-uses	95	{name="ROUNDS", index=303, line=62, column=39, role=Read, code=Ordinary}
-uses	96	{name="mostKept", index=305, line=62, column=57, role=Read, code=Ordinary}
-uses	97	{name="console", index=309, line=63, column=1, role=Read, code=Ordinary}
-uses	98	{name="log", index=311, line=63, column=9, role=Field, code=Ordinary}
-uses	99	{name="kept", index=314, line=63, column=16, role=Read, code=Ordinary}
-uses	100	{name="length", index=316, line=63, column=21, role=Field, code=Ordinary}
-uses	101	{name="stillAlive", index=318, line=63, column=58, role=Read, code=Ordinary}
-uses	102	{name="sum", index=320, line=63, column=82, role=Read, code=Ordinary}
-uses	103	{name="console", index=324, line=64, column=1, role=Read, code=Ordinary}
-uses	104	{name="log", index=326, line=64, column=9, role=Field, code=Ordinary}
+uses	92	{name="print_line", index=296, line=62, column=1, role=Read, code=Ordinary}
+uses	93	{name="made", index=299, line=62, column=15, role=Read, code=Ordinary}
+uses	94	{name="ROUNDS", index=301, line=62, column=38, role=Read, code=Ordinary}
+uses	95	{name="mostKept", index=303, line=62, column=56, role=Read, code=Ordinary}
+uses	96	{name="print_line", index=307, line=63, column=1, role=Read, code=Ordinary}
+uses	97	{name="kept", index=310, line=63, column=15, role=Read, code=Ordinary}
+uses	98	{name="length", index=312, line=63, column=20, role=Field, code=Ordinary}
+uses	99	{name="stillAlive", index=314, line=63, column=57, role=Read, code=Ordinary}
+uses	100	{name="sum", index=316, line=63, column=81, role=Read, code=Ordinary}
+uses	101	{name="print_line", index=320, line=64, column=1, role=Read, code=Ordinary}
 constants	12
 constants	0	1
 constants	1	6
@@ -135,7 +132,7 @@ bodies	3	{first=285, past=292}
 loop_bodies	2
 loop_bodies	0	{line=43, first=185, past=229}
 loop_bodies	1	{line=42, first=170, past=272}
-sites	11
+sites	8
 sites	0	{index=103, kind=Called("abs")}
 sites	1	{index=119, kind=Called("round")}
 sites	2	{index=206, kind=Called("weight")}
@@ -144,9 +141,6 @@ sites	4	{index=247, kind=Called("splice")}
 sites	5	{index=262, kind=Called("max")}
 sites	6	{index=277, kind=Called("reduce")}
 sites	7	{index=289, kind=Called("weight")}
-sites	8	{index=298, kind=Called("log")}
-sites	9	{index=311, kind=Called("log")}
-sites	10	{index=326, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

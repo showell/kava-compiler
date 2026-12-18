@@ -10,4 +10,4 @@ size tail(n) {
   return [Array.from({ length: n }, (_, i) => i), 0, 3];
 }
 
-console.log(tail([1, 2, 3], 0, 3));
+print_line(`${tail([1, 2, 3], 0, 3)}`);

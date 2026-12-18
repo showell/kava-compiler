@@ -16,12 +16,12 @@ function word(words          , at     )         {
 }
 const big        = [9007199254740990, 2];
 const total      = big[0] - big[1] + big[1];
-console.log(scale([1, 2], 3));
-console.log(both([true, false]), both([true, true]));
-console.log(corner([1, 2, 3, 4, 5, 6], 1, 2));
-console.log(word(["a", "bc"], 1), total);
+print_line(scale([1, 2], 3).join(","));
+print_line(`${both([true, false])} ${both([true, true])}`);
+print_line(`${corner([1, 2, 3, 4, 5, 6], 1, 2)}`);
+print_line(`${word(["a", "bc"], 1)} ${total}`);
 // A record of fixed fields is read by index too (queens.kava's turns).
                                        
 const TURNS         = [{ name: "same", rot: 0 }, { name: "quarter", rot: 1 }];
 const k      = 1;
-console.log(TURNS[k].name, TURNS[k].rot + 1);
+print_line(`${TURNS[k].name} ${TURNS[k].rot + 1}`);

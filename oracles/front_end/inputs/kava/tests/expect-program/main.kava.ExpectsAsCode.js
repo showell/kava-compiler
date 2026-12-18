@@ -3,4 +3,4 @@
 const room      = area(3, 4);
        room === 12;
        area(room, 2) === 25;
-console.log(room);
+print_line(`${room}`);

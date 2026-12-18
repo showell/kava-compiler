@@ -50,4 +50,4 @@ function readsShared(): i32 {
   return shared.x;
 }
 shared.x = 4;
-console.log(identity(3), passed(3), stored(3), two(3), loopTwo(4), tested(3), made(6).x, readsShared());
+print_line(`${identity(3)} ${passed(3)} ${stored(3)} ${two(3)} ${loopTwo(4)} ${tested(3)} ${made(6).x} ${readsShared()}`);

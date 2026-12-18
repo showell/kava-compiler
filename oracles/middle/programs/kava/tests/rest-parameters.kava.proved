@@ -34,36 +34,36 @@ expression	1	8	16	Binary	i32
 expression	2	8	20	Binary	i32
 expression	3	8	27	Call	i32
 expression	4	8	30	Member	i64
-expression	5	10	20	Call	i32
-expression	6	10	32	Call	i32
+expression	5	10	22	Call	i32
+expression	6	10	36	Call	i32
 expression	7	13	15	Call	i32
 expression	8	13	18	Member	i64
-expression	9	15	20	Call	i32
-expression	10	15	31	Call	i32
+expression	9	15	22	Call	i32
+expression	10	15	35	Call	i32
 expression	11	18	12	Binary	i32
 expression	12	18	19	Call	i32
 expression	13	18	22	Member	i64
-expression	14	20	18	Call	i32
-expression	15	20	28	Call	i32
+expression	14	20	20	Call	i32
+expression	15	20	32	Call	i32
 expression	16	24	23	Binary	i64
-expression	17	27	18	Call	i64
-expression	18	27	34	Call	i64
-expression	19	27	43	Call	i64
-expression	20	27	62	Unary	i64
+expression	17	27	20	Call	i64
+expression	18	27	38	Call	i64
+expression	19	27	49	Call	i64
+expression	20	27	68	Unary	i64
 expression	21	31	23	Binary	number
-expression	22	34	16	Call	number
-expression	23	34	29	Call	number
+expression	22	34	18	Call	number
+expression	23	34	33	Call	number
 expression	24	38	14	Index	i32
 expression	25	38	18	Binary	i32
 expression	26	43	14	Index	i32
 expression	27	43	18	Binary	i32
 expression	28	47	13	Call	i32
-expression	29	49	14	Call	i32
-expression	30	49	15	Call	Instance("A")
-expression	31	49	26	Call	i32
-expression	32	49	27	Call	Instance("B")
+expression	29	49	16	Call	i32
+expression	30	49	17	Call	Instance("A")
+expression	31	49	30	Call	i32
+expression	32	49	31	Call	Instance("B")
 expression	33	52	17	Call	i32
-signatures	11
+signatures	12
 signature	0	7	1	"doubled"	Proved(i32)	[("xs", Proved(Items(i32)))]
 signature	1	12	1	"counted"	Proved(i32)	[("xs", Proved(Items(i32)))]
 signature	2	17	1	"after"	Proved(i32)	[("n", Proved(i32)), ("xs", Proved(Items(i32)))]
@@ -75,3 +75,4 @@ signature	7	41	1	""	Unknown	[("this", Proved(Instance("B"))), ("#arguments", Unk
 signature	8	42	3	"f"	Proved(i32)	[("this", Proved(Instance("B"))), ("ys", Proved(Items(i32)))]
 signature	9	46	1	"k"	Proved(i32)	[("a", Proved(Instance("A")))]
 signature	10	51	1	"untyped"	Unknown	[]
+signature	11	55	1	"print_untyped"	Unknown	[("values", Unknown)]

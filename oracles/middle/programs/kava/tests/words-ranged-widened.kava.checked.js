@@ -8,7 +8,7 @@ function main() {
   items.push(9007199254740991);
   let sum = 0; if (!($kava_is_i64(sum))) $kava_fail("kava: type sum: i64 failed (words-ranged-widened.kava, line 9)");
   for (const x of items) sum = $kava_i64(sum + $kava_div_i64(x, 2, "`divTrunc`", "words-ranged-widened.kava, line 10, column 38"), "`+`", "words-ranged-widened.kava, line 10, column 36");
-  console.log(sum, items.length, $kava_item(items, (3), "`[]`", "words-ranged-widened.kava, line 11, column 39"));
+  console.log(sum, items.length, $kava_item(items, (3), "`[]`", "words-ranged-widened.kava, line 11, column 45"));
 }
 main();
 function $kava_fail(message) {

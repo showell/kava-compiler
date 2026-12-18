@@ -66,22 +66,23 @@ a	28	2	Integer
 a	23	3	8	7
 n	1	statements	Expression
 n	29	1	Call
-n	30	1	Member
-n	31	1	Name
-a	32	1	console
-a	32	2	Global	0
-a	32	3	9	1
-a	31	2	log
-a	31	3	9	8
+n	30	1	Name
+a	31	1	print_line
+a	31	2	Global	19
+a	31	3	9	1
 n	30	2	Single
-n	33	1	Member
+n	32	1	Template
+a	33	1	
+a	33	1	
+n	33	2	Member
 n	34	1	Name
 a	35	1	account
 a	35	2	Local	0	1
-a	35	3	9	13
+a	35	3	9	15
 a	34	2	balance
-a	34	3	9	20
-a	30	3	9	12
+a	34	3	9	22
+a	33	3	9	13
+a	30	3	9	11
 n	1	statements	Expression
 n	36	1	Call
 n	37	1	Name
@@ -100,22 +101,23 @@ a	42	2	Integer
 a	37	3	10	7
 n	1	statements	Expression
 n	43	1	Call
-n	44	1	Member
-n	45	1	Name
-a	46	1	console
-a	46	2	Global	0
-a	46	3	11	1
-a	45	2	log
-a	45	3	11	8
+n	44	1	Name
+a	45	1	print_line
+a	45	2	Global	19
+a	45	3	11	1
 n	44	2	Single
-n	47	1	Member
+n	46	1	Template
+a	47	1	
+a	47	1	
+n	47	2	Member
 n	48	1	Name
 a	49	1	account
 a	49	2	Local	0	1
-a	49	3	11	13
+a	49	3	11	15
 a	48	2	balance
-a	48	3	11	20
-a	44	3	11	12
+a	48	3	11	22
+a	47	3	11	13
+a	44	3	11	11
 n	1	scoping	Scoped
 a	50	1	credit
 a	50	1	account

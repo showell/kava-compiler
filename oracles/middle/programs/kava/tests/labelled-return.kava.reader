@@ -20,7 +20,7 @@ checked_edits	9	{start=514, end=514, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	10	{start=521, end=527, text="{ const result ="}
 checked_edits	11	{start=530, end=530, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (labelled-return.kava, line 17)\"); return result; }"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="c", index=18, line=8, column=11, role=Read, code=Ordinary}
@@ -31,12 +31,11 @@ uses	6	{name="i", index=43, line=11, column=11, role=Read, code=Ordinary}
 uses	7	{name="g", index=56, line=17, column=10, role=Bound, code=Ordinary}
 uses	8	{name="c", index=58, line=17, column=12, role=Bound, code=Ordinary}
 uses	9	{name="c", index=70, line=19, column=9, role=Read, code=Ordinary}
-uses	10	{name="console", index=83, line=25, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=85, line=25, column=9, role=Field, code=Ordinary}
-uses	12	{name="f", index=87, line=25, column=13, role=Read, code=Ordinary}
-uses	13	{name="f", index=92, line=25, column=22, role=Read, code=Ordinary}
-uses	14	{name="g", index=97, line=25, column=32, role=Read, code=Ordinary}
-uses	15	{name="g", index=102, line=25, column=41, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=83, line=25, column=1, role=Read, code=Ordinary}
+uses	11	{name="f", index=86, line=25, column=15, role=Read, code=Ordinary}
+uses	12	{name="f", index=91, line=25, column=26, role=Read, code=Ordinary}
+uses	13	{name="g", index=96, line=25, column=38, role=Read, code=Ordinary}
+uses	14	{name="g", index=101, line=25, column=49, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -47,8 +46,7 @@ bodies	0	{first=10, past=54}
 bodies	1	{first=65, past=82}
 loop_bodies	1
 loop_bodies	0	{line=10, first=40, past=50}
-sites	1
-sites	0	{index=85, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

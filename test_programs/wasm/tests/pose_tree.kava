@@ -103,7 +103,7 @@ function main(): void {
   let total: number = 0;
   for (let f: i64 = 1; f <= 60; f++) {
     total = total + frame(inout locals, lent spins, lent axes, lent points, inout worlds);
-    if (f % 10 === 0) console.log("frame", f, "checksum", Math.round(total * 1000));
+    if (f % 10 === 0) print_line(`frame ${f} checksum ${Math.round(total * 1000)}`);
   }
 }
 

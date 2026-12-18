@@ -32,7 +32,7 @@ checked_edits	15	{start=628, end=634, text="{ const result ="}
 checked_edits	16	{start=656, end=656, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-prefix-length.kava, line 14)\"); return result; }"}
 checked_edits	17	{start=659, end=665, text="function $kava_size_f"}
 body_wraps	0
-uses	45
+uses	44
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="b", index=9, line=2, column=22, role=Bound, code=Ordinary}
@@ -75,9 +75,8 @@ uses	38	{name="n", index=166, line=18, column=32, role=Read, code=Ordinary}
 uses	39	{name="_", index=170, line=18, column=38, role=Bound, code=Ordinary}
 uses	40	{name="i", index=172, line=18, column=41, role=Bound, code=Ordinary}
 uses	41	{name="i", index=175, line=18, column=47, role=Read, code=Ordinary}
-uses	42	{name="console", index=180, line=20, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=182, line=20, column=9, role=Field, code=Ordinary}
-uses	44	{name="f", index=184, line=20, column=13, role=Read, code=Ordinary}
+uses	42	{name="print_line", index=180, line=20, column=1, role=Read, code=Ordinary}
+uses	43	{name="f", index=183, line=20, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	28
 ghost_names	0
@@ -93,11 +92,10 @@ bodies	4	{first=175, past=176}
 bodies	5	{first=157, past=179}
 loop_bodies	1
 loop_bodies	0	{line=5, first=59, past=80}
-sites	4
+sites	3
 sites	0	{index=60, kind=Grown("s")}
 sites	1	{index=94, kind=Called("from")}
 sites	2	{index=161, kind=Called("from")}
-sites	3	{index=182, kind=Called("log")}
 cost_claims	2
 cost_claims	0	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=19, line=2, column=47}, body=Framed({open=338, close=492}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("b"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
 cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=130, line=14, column=28}, body=Framed({open=625, close=657}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=14, index=122}], result_said=true, bound_to=""}

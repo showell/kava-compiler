@@ -5,4 +5,4 @@ class Counter {
     this.count = 0;
   }
 }
-console.log(new Counter().count);
+print_line(`${new Counter().count}`);

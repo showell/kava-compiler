@@ -10,7 +10,7 @@ checked_edits	2	{start=446, end=446, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	3	{start=470, end=475, text=""}
 checked_edits	4	{start=489, end=489, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-untyped-method-value.kava, line 10)\");"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="A", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=18, line=10, column=11, role=Bound, code=Ordinary}
 uses	2	{name="get", index=24, line=10, column=25, role=Field, code=Ordinary}
@@ -22,10 +22,9 @@ uses	7	{name="a", index=46, line=15, column=11, role=Read, code=Ordinary}
 uses	8	{name="h", index=48, line=15, column=13, role=Field, code=Ordinary}
 uses	9	{name="o", index=51, line=16, column=7, role=Bound, code=Ordinary}
 uses	10	{name="g", index=63, line=16, column=32, role=Read, code=Ordinary}
-uses	11	{name="console", index=66, line=17, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=68, line=17, column=9, role=Field, code=Ordinary}
-uses	13	{name="o", index=70, line=17, column=13, role=Read, code=Ordinary}
-uses	14	{name="g", index=72, line=17, column=15, role=Field, code=Ordinary}
+uses	11	{name="print_line", index=66, line=17, column=1, role=Read, code=Ordinary}
+uses	12	{name="o", index=69, line=17, column=15, role=Read, code=Ordinary}
+uses	13	{name="g", index=71, line=17, column=17, role=Field, code=Ordinary}
 constants	4
 constants	0	18
 constants	1	36
@@ -39,10 +38,9 @@ bodies	0	{first=9, past=12}
 bodies	1	{first=17, past=33}
 bodies	2	{first=59, past=60}
 loop_bodies	0
-sites	3
+sites	2
 sites	0	{index=24, kind=Called("get")}
-sites	1	{index=68, kind=Called("log")}
-sites	2	{index=72, kind=Called("g")}
+sites	1	{index=71, kind=Called("g")}
 cost_claims	0
 loop_claims	0
 sizes	0

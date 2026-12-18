@@ -6,13 +6,12 @@ checked_edits	2
 checked_edits	0	{start=302, end=307, text=""}
 checked_edits	1	{start=312, end=312, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 3)\");"}
 body_wraps	0
-uses	6
+uses	5
 uses	0	{name="k", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=4, column=7, role=Bound, code=Ordinary}
-uses	2	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
-uses	4	{name="k", index=20, line=5, column=13, role=Read, code=Ordinary}
-uses	5	{name="xs", index=22, line=5, column=16, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="k", index=19, line=5, column=15, role=Read, code=Ordinary}
+uses	4	{name="xs", index=21, line=5, column=20, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8
@@ -21,8 +20,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=18, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

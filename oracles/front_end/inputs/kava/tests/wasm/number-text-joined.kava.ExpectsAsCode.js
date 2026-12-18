@@ -16,25 +16,25 @@ function inner(k        )         {
 let a         = 12;
 let b         = -0.5;
 let c         = 1e21;
-console.log(`${a}${b}`);
-console.log(`${a}-${b}-${c}`);
-console.log("x" + a + b);
-console.log("y" + (a + b) + c);
+print_line(`${a}${b}`);
+print_line(`${a}-${b}-${c}`);
+print_line("x" + a + b);
+print_line("y" + (a + b) + c);
 const held         = "h" + a;
-console.log(held + b);
-console.log(b + held);
-console.log((held + 7) + 8.25);
-console.log(`${a}:${label(b)}:${c}`);
-console.log(`${inner(a)}${inner(b)}-${a + 1}`);
-console.log(label(a) + label(b) + label(c));
+print_line(held + b);
+print_line(b + held);
+print_line((held + 7) + 8.25);
+print_line(`${a}:${label(b)}:${c}`);
+print_line(`${inner(a)}${inner(b)}-${a + 1}`);
+print_line(label(a) + label(b) + label(c));
 let s         = "s";
 s += a;
 s += b;
 s += `${c}|${a}`;
-console.log(s);
+print_line(s);
 let t         = 0;
 for (let i         = 0; i < 300; i++) {
   const k         = `${i}.${i * 0.5}/` + i;
   t = t + toNumber(k.length);
 }
-console.log(t);
+print_line(`${t}`);

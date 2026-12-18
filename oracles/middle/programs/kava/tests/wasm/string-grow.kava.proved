@@ -10,7 +10,7 @@ expressions	6
 expression	0	5	24	Binary	boolean
 expression	1	5	32	Step	i32
 expression	2	6	3	Binary	string
-expression	3	8	16	Member	i64
-expression	4	8	29	Binary	boolean
-expression	5	8	37	Binary	string
+expression	3	8	18	Member	i64
+expression	4	8	33	Binary	boolean
+expression	5	8	41	Binary	string
 signatures	0

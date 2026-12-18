@@ -1154,19 +1154,19 @@ a	397	at	114	1
 a	396	2	Local	0	7
 n	1	statements	Expression
 n	444	1	Call
-n	445	1	Member
-n	446	1	Name
-a	447	1	console
-a	447	2	Global	0
-a	447	3	126	1
-a	446	2	log
-a	446	3	126	8
+n	445	1	Name
+a	446	1	print_line
+a	446	2	Global	19
+a	446	3	126	1
 n	445	2	Single
-n	448	1	Call
+n	447	1	Template
+a	448	1	
+a	448	1	
+n	448	2	Call
 n	449	1	Name
 a	450	1	pairs
 a	450	2	Local	0	0
-a	450	3	126	13
+a	450	3	126	15
 n	449	2	Single
 n	451	1	ArrayLit
 n	452	1	Single
@@ -1181,24 +1181,25 @@ n	452	1	Single
 n	457	1	Number
 a	458	1	4008000000000000
 a	458	2	Integer
-a	452	2	126	19
-a	449	3	126	18
-a	445	3	126	12
+a	452	2	126	21
+a	449	3	126	20
+a	448	3	126	13
+a	445	3	126	11
 n	1	statements	Expression
 n	459	1	Call
-n	460	1	Member
-n	461	1	Name
-a	462	1	console
-a	462	2	Global	0
-a	462	3	127	1
-a	461	2	log
-a	461	3	127	8
+n	460	1	Name
+a	461	1	print_line
+a	461	2	Global	19
+a	461	3	127	1
 n	460	2	Single
-n	463	1	Call
+n	462	1	Template
+a	463	1	
+a	463	1	
+n	463	2	Call
 n	464	1	Name
 a	465	1	rows
 a	465	2	Local	0	1
-a	465	3	127	13
+a	465	3	127	15
 n	464	2	Single
 n	466	1	ArrayLit
 n	467	1	Single
@@ -1213,24 +1214,25 @@ n	467	1	Single
 n	472	1	Number
 a	473	1	4008000000000000
 a	473	2	Integer
-a	467	2	127	18
-a	464	3	127	17
-a	460	3	127	12
+a	467	2	127	20
+a	464	3	127	19
+a	463	3	127	13
+a	460	3	127	11
 n	1	statements	Expression
 n	474	1	Call
-n	475	1	Member
-n	476	1	Name
-a	477	1	console
-a	477	2	Global	0
-a	477	3	128	1
-a	476	2	log
-a	476	3	128	8
+n	475	1	Name
+a	476	1	print_line
+a	476	2	Global	19
+a	476	3	128	1
 n	475	2	Single
-n	478	1	Call
+n	477	1	Template
+a	478	1	
+a	478	1	
+n	478	2	Call
 n	479	1	Name
 a	480	1	counted
 a	480	2	Local	0	2
-a	480	3	128	13
+a	480	3	128	15
 n	479	2	Single
 n	481	1	ArrayLit
 n	482	1	Single
@@ -1245,24 +1247,25 @@ n	482	1	Single
 n	487	1	Number
 a	488	1	4008000000000000
 a	488	2	Integer
-a	482	2	128	21
-a	479	3	128	20
-a	475	3	128	12
+a	482	2	128	23
+a	479	3	128	22
+a	478	3	128	13
+a	475	3	128	11
 n	1	statements	Expression
 n	489	1	Call
-n	490	1	Member
-n	491	1	Name
-a	492	1	console
-a	492	2	Global	0
-a	492	3	129	1
-a	491	2	log
-a	491	3	129	8
+n	490	1	Name
+a	491	1	print_line
+a	491	2	Global	19
+a	491	3	129	1
 n	490	2	Single
-n	493	1	Call
+n	492	1	Template
+a	493	1	
+a	493	1	
+n	493	2	Call
 n	494	1	Name
 a	495	1	joined
 a	495	2	Local	0	3
-a	495	3	129	13
+a	495	3	129	15
 n	494	2	Single
 n	496	1	ArrayLit
 n	497	1	Single
@@ -1277,24 +1280,25 @@ n	497	1	Single
 n	502	1	Number
 a	503	1	4008000000000000
 a	503	2	Integer
-a	497	2	129	20
-a	494	3	129	19
-a	490	3	129	12
+a	497	2	129	22
+a	494	3	129	21
+a	493	3	129	13
+a	490	3	129	11
 n	1	statements	Expression
 n	504	1	Call
-n	505	1	Member
-n	506	1	Name
-a	507	1	console
-a	507	2	Global	0
-a	507	3	130	1
-a	506	2	log
-a	506	3	130	8
+n	505	1	Name
+a	506	1	print_line
+a	506	2	Global	19
+a	506	3	130	1
 n	505	2	Single
-n	508	1	Call
+n	507	1	Template
+a	508	1	
+a	508	1	
+n	508	2	Call
 n	509	1	Name
 a	510	1	reset
 a	510	2	Local	0	4
-a	510	3	130	13
+a	510	3	130	15
 n	509	2	Single
 n	511	1	ArrayLit
 n	512	1	Single
@@ -1309,24 +1313,25 @@ n	512	1	Single
 n	517	1	Number
 a	518	1	4008000000000000
 a	518	2	Integer
-a	512	2	130	19
-a	509	3	130	18
-a	505	3	130	12
+a	512	2	130	21
+a	509	3	130	20
+a	508	3	130	13
+a	505	3	130	11
 n	1	statements	Expression
 n	519	1	Call
-n	520	1	Member
-n	521	1	Name
-a	522	1	console
-a	522	2	Global	0
-a	522	3	131	1
-a	521	2	log
-a	521	3	131	8
+n	520	1	Name
+a	521	1	print_line
+a	521	2	Global	19
+a	521	3	131	1
 n	520	2	Single
-n	523	1	Call
+n	522	1	Template
+a	523	1	
+a	523	1	
+n	523	2	Call
 n	524	1	Name
 a	525	1	overwritten
 a	525	2	Local	0	5
-a	525	3	131	13
+a	525	3	131	15
 n	524	2	Single
 n	526	1	ArrayLit
 n	527	1	Single
@@ -1341,24 +1346,25 @@ n	527	1	Single
 n	532	1	Number
 a	533	1	4008000000000000
 a	533	2	Integer
-a	527	2	131	25
-a	524	3	131	24
-a	520	3	131	12
+a	527	2	131	27
+a	524	3	131	26
+a	523	3	131	13
+a	520	3	131	11
 n	1	statements	Expression
 n	534	1	Call
-n	535	1	Member
-n	536	1	Name
-a	537	1	console
-a	537	2	Global	0
-a	537	3	132	1
-a	536	2	log
-a	536	3	132	8
+n	535	1	Name
+a	536	1	print_line
+a	536	2	Global	19
+a	536	3	132	1
 n	535	2	Single
-n	538	1	Call
+n	537	1	Template
+a	538	1	
+a	538	1	
+n	538	2	Call
 n	539	1	Name
 a	540	1	spread
 a	540	2	Local	0	6
-a	540	3	132	13
+a	540	3	132	15
 n	539	2	Single
 n	541	1	ArrayLit
 n	542	1	Single
@@ -1373,24 +1379,25 @@ n	542	1	Single
 n	547	1	Number
 a	548	1	4008000000000000
 a	548	2	Integer
-a	542	2	132	20
-a	539	3	132	19
-a	535	3	132	12
+a	542	2	132	22
+a	539	3	132	21
+a	538	3	132	13
+a	535	3	132	11
 n	1	statements	Expression
 n	549	1	Call
-n	550	1	Member
-n	551	1	Name
-a	552	1	console
-a	552	2	Global	0
-a	552	3	133	1
-a	551	2	log
-a	551	3	133	8
+n	550	1	Name
+a	551	1	print_line
+a	551	2	Global	19
+a	551	3	133	1
 n	550	2	Single
-n	553	1	Call
+n	552	1	Template
+a	553	1	
+a	553	1	
+n	553	2	Call
 n	554	1	Name
 a	555	1	looked_up
 a	555	2	Local	0	7
-a	555	3	133	13
+a	555	3	133	15
 n	554	2	Single
 n	556	1	ArrayLit
 n	557	1	Single
@@ -1405,9 +1412,10 @@ n	557	1	Single
 n	562	1	Number
 a	563	1	4008000000000000
 a	563	2	Integer
-a	557	2	133	23
-a	554	3	133	22
-a	550	3	133	12
+a	557	2	133	25
+a	554	3	133	24
+a	553	3	133	13
+a	550	3	133	11
 n	1	scoping	Scoped
 a	564	1	pairs
 a	564	1	rows

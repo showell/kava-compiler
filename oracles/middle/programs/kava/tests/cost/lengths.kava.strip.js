@@ -54,5 +54,5 @@ function down_plus(n, k) {
 
 
 
-console.log(typed_array(5, [1, 2]), typed_string(5, "ab"), literal(5));
-console.log(down_to_length(5, [1, 2]), down_plus(5, 0));
+console.log(`${typed_array(5, [1, 2])} ${typed_string(5, "ab")} ${literal(5)}`);
+console.log(`${down_to_length(5, [1, 2])} ${down_plus(5, 0)}`);

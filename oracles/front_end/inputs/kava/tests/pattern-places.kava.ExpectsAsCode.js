@@ -17,4 +17,4 @@ function fixed()         {
   r.a = 5;
   return xs.join(",") + " " + ys.join(",") + " " + String(r.a);
 }
-console.log(fixed());
+print_line(fixed());

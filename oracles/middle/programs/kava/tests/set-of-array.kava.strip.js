@@ -13,4 +13,4 @@ const words = ["a", "b", "a"];
 const kept = new Set(words);
 words.push("c");
 const small = new Set([1, 2, 2]);
-console.log(distinct([1, 2, 2, 3]), kept.size, kept.has("c"), small.size, words.length);
+console.log(`${distinct([1, 2, 2, 3])} ${kept.size} ${kept.has("c")} ${small.size} ${words.length}`);

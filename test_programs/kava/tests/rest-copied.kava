@@ -17,4 +17,4 @@ function widths(grid: i64[][]): i64 {
   return t;
 }
 
-console.log(tail([1, 2, 3]), widths([[1, 2], [3]]));
+print_line(`${tail([1, 2, 3])} ${widths([[1, 2], [3]])}`);

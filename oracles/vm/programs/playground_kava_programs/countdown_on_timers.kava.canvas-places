@@ -9,9 +9,9 @@ code 1: form Ordinary
 7  StoreBoxed 34:9
 code 2: form Ordinary
 0  UpdateBoxed 25:5
-3  MethodLookup 26:16
-5  LoadBoxed 26:25
-6  CallMethod 26:16
+4  LoadBoxed 26:24
+5  TemplatePart 26:22
+6  Call 26:15
 8  LoadBoxed 27:9
 10  Binary 27:14
 12  LoadBoxed 28:7

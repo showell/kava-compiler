@@ -93,7 +93,7 @@ checked_edits	53	{start=1957, end=1962, text=""}
 checked_edits	54	{start=2024, end=2030, text="{ const result ="}
 checked_edits	55	{start=2037, end=2037, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 49)\"); return result; }"}
 body_wraps	0
-uses	101
+uses	93
 uses	0	{name="quarter", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=9, column=18, role=Bound, code=Ordinary}
 uses	2	{name="x", index=12, line=9, column=45, role=Read, code=Clausal}
@@ -161,40 +161,32 @@ uses	63	{name="leaf", index=273, line=51, column=52, role=Read, code=Ordinary}
 uses	64	{name="atLeastZero", index=275, line=51, column=57, role=Read, code=Ordinary}
 uses	65	{name="i", index=277, line=51, column=69, role=Read, code=Ordinary}
 uses	66	{name="total", index=284, line=52, column=10, role=Read, code=Ordinary}
-uses	67	{name="console", index=287, line=55, column=1, role=Read, code=Ordinary}
-uses	68	{name="log", index=289, line=55, column=9, role=Field, code=Ordinary}
-uses	69	{name="quarter", index=291, line=55, column=13, role=Read, code=Ordinary}
-uses	70	{name="quarter", index=296, line=55, column=25, role=Read, code=Ordinary}
-uses	71	{name="quarter", index=301, line=55, column=37, role=Read, code=Ordinary}
-uses	72	{name="console", index=307, line=56, column=1, role=Read, code=Ordinary}
-uses	73	{name="log", index=309, line=56, column=9, role=Field, code=Ordinary}
-uses	74	{name="quarterUnproved", index=311, line=56, column=13, role=Read, code=Ordinary}
-uses	75	{name="quarterUnproved", index=317, line=56, column=34, role=Read, code=Ordinary}
-uses	76	{name="console", index=323, line=57, column=1, role=Read, code=Ordinary}
-uses	77	{name="log", index=325, line=57, column=9, role=Field, code=Ordinary}
-uses	78	{name="narrow", index=327, line=57, column=13, role=Read, code=Ordinary}
-uses	79	{name="narrow", index=334, line=57, column=27, role=Read, code=Ordinary}
-uses	80	{name="narrow", index=341, line=57, column=43, role=Read, code=Ordinary}
-uses	81	{name="console", index=349, line=58, column=1, role=Read, code=Ordinary}
-uses	82	{name="log", index=351, line=58, column=9, role=Field, code=Ordinary}
-uses	83	{name="narrowHalf", index=353, line=58, column=13, role=Read, code=Ordinary}
-uses	84	{name="narrowHalf", index=361, line=58, column=32, role=Read, code=Ordinary}
-uses	85	{name="console", index=369, line=59, column=1, role=Read, code=Ordinary}
-uses	86	{name="log", index=371, line=59, column=9, role=Field, code=Ordinary}
-uses	87	{name="either", index=373, line=59, column=13, role=Read, code=Ordinary}
-uses	88	{name="either", index=379, line=59, column=25, role=Read, code=Ordinary}
-uses	89	{name="console", index=385, line=60, column=1, role=Read, code=Ordinary}
-uses	90	{name="log", index=387, line=60, column=9, role=Field, code=Ordinary}
-uses	91	{name="below", index=389, line=60, column=13, role=Read, code=Ordinary}
-uses	92	{name="below", index=397, line=60, column=27, role=Read, code=Ordinary}
-uses	93	{name="console", index=405, line=61, column=1, role=Read, code=Ordinary}
-uses	94	{name="log", index=407, line=61, column=9, role=Field, code=Ordinary}
-uses	95	{name="rewritten", index=409, line=61, column=13, role=Read, code=Ordinary}
-uses	96	{name="rewritten", index=414, line=61, column=27, role=Read, code=Ordinary}
-uses	97	{name="console", index=420, line=62, column=1, role=Read, code=Ordinary}
-uses	98	{name="log", index=422, line=62, column=9, role=Field, code=Ordinary}
-uses	99	{name="leaves", index=424, line=62, column=13, role=Read, code=Ordinary}
-uses	100	{name="leaf", index=429, line=62, column=24, role=Read, code=Ordinary}
+uses	67	{name="print_line", index=287, line=55, column=1, role=Read, code=Ordinary}
+uses	68	{name="quarter", index=290, line=55, column=15, role=Read, code=Ordinary}
+uses	69	{name="quarter", index=295, line=55, column=29, role=Read, code=Ordinary}
+uses	70	{name="quarter", index=300, line=55, column=43, role=Read, code=Ordinary}
+uses	71	{name="print_line", index=307, line=56, column=1, role=Read, code=Ordinary}
+uses	72	{name="quarterUnproved", index=310, line=56, column=15, role=Read, code=Ordinary}
+uses	73	{name="quarterUnproved", index=316, line=56, column=38, role=Read, code=Ordinary}
+uses	74	{name="print_line", index=323, line=57, column=1, role=Read, code=Ordinary}
+uses	75	{name="narrow", index=326, line=57, column=15, role=Read, code=Ordinary}
+uses	76	{name="narrow", index=333, line=57, column=31, role=Read, code=Ordinary}
+uses	77	{name="narrow", index=340, line=57, column=49, role=Read, code=Ordinary}
+uses	78	{name="print_line", index=349, line=58, column=1, role=Read, code=Ordinary}
+uses	79	{name="narrowHalf", index=352, line=58, column=15, role=Read, code=Ordinary}
+uses	80	{name="narrowHalf", index=360, line=58, column=36, role=Read, code=Ordinary}
+uses	81	{name="print_line", index=369, line=59, column=1, role=Read, code=Ordinary}
+uses	82	{name="either", index=372, line=59, column=15, role=Read, code=Ordinary}
+uses	83	{name="either", index=378, line=59, column=29, role=Read, code=Ordinary}
+uses	84	{name="print_line", index=385, line=60, column=1, role=Read, code=Ordinary}
+uses	85	{name="below", index=388, line=60, column=15, role=Read, code=Ordinary}
+uses	86	{name="below", index=396, line=60, column=31, role=Read, code=Ordinary}
+uses	87	{name="print_line", index=405, line=61, column=1, role=Read, code=Ordinary}
+uses	88	{name="rewritten", index=408, line=61, column=15, role=Read, code=Ordinary}
+uses	89	{name="rewritten", index=413, line=61, column=31, role=Read, code=Ordinary}
+uses	90	{name="print_line", index=420, line=62, column=1, role=Read, code=Ordinary}
+uses	91	{name="leaves", index=423, line=62, column=15, role=Read, code=Ordinary}
+uses	92	{name="leaf", index=428, line=62, column=28, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -215,17 +207,9 @@ bodies	9	{first=246, past=286}
 loop_bodies	2
 loop_bodies	0	{line=43, first=206, past=212}
 loop_bodies	1	{line=51, first=269, past=283}
-sites	10
+sites	2
 sites	0	{index=208, kind=GrownBy("b")}
 sites	1	{index=271, kind=GrownBy("total")}
-sites	2	{index=289, kind=Called("log")}
-sites	3	{index=309, kind=Called("log")}
-sites	4	{index=325, kind=Called("log")}
-sites	5	{index=351, kind=Called("log")}
-sites	6	{index=371, kind=Called("log")}
-sites	7	{index=387, kind=Called("log")}
-sites	8	{index=407, kind=Called("log")}
-sites	9	{index=422, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

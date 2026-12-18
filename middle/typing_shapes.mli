@@ -1,3 +1,5 @@
+val conversions : string list
+
 val reserved_names : string list
 
 val written_name : Kava_types.shape -> string

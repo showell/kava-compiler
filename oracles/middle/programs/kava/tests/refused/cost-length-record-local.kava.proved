@@ -17,6 +17,6 @@ expression	1	6	31	Binary	i64
 expression	2	7	30	Binary	boolean
 expression	3	7	35	Step	i64
 expression	4	7	40	Step	i64
-expression	5	15	17	Call	i64
+expression	5	15	19	Call	i64
 signatures	1
 signature	0	4	1	"spin"	Proved(i64)	[("n", Proved(i64)), ("o", Proved(Record([("length", i64)])))]

@@ -23,7 +23,7 @@ checked_edits	9	{start=379, end=385, text="{ const result ="}
 checked_edits	10	{start=388, end=388, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-floor-unbounded.kava, line 2)\"); return result; }"}
 checked_edits	11	{start=392, end=407, text="function $kava_size_from_start"}
 body_wraps	0
-uses	19
+uses	18
 uses	0	{name="from_start", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=21, role=Bound, code=Ordinary}
 uses	2	{name="from", index=7, line=2, column=29, role=Bound, code=Ordinary}
@@ -40,9 +40,8 @@ uses	12	{name="t", index=46, line=4, column=39, role=Updated, code=Ordinary}
 uses	13	{name="t", index=50, line=5, column=10, role=Read, code=Ordinary}
 uses	14	{name="n", index=56, line=8, column=17, role=Bound, code=Ordinary}
 uses	15	{name="n", index=61, line=9, column=11, role=Read, code=Ordinary}
-uses	16	{name="console", index=67, line=12, column=1, role=Read, code=Ordinary}
-uses	17	{name="log", index=69, line=12, column=9, role=Field, code=Ordinary}
-uses	18	{name="from_start", index=71, line=12, column=13, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=67, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="from_start", index=70, line=12, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -53,8 +52,7 @@ bodies	0	{first=23, past=52}
 bodies	1	{first=59, past=66}
 loop_bodies	1
 loop_bodies	0	{line=4, first=46, past=49}
-sites	1
-sites	0	{index=69, kind=Called("log")}
+sites	0
 cost_claims	1
 cost_claims	0	{name="from_start", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=17, line=2, column=64}, body=Framed({open=315, close=389}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=7}], result_said=true, bound_to=""}
 loop_claims	0

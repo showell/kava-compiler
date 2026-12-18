@@ -2,4 +2,4 @@
 function first(     xs) {
   return xs[0];
 }
-console.log(first([[1]]));
+print_line(`${first([[1]])}`);

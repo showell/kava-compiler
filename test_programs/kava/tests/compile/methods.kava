@@ -32,4 +32,4 @@ class Gauge {
   kept_K(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64): void {}
 //@ end
 }
-console.log(1);
+print_line(`${1}`);

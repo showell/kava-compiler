@@ -1,4 +1,4 @@
-// refused: `a` is spent: it was handed over at line 8 (line 9, column 13)
+// refused: `a` is spent: it was handed over at line 8 (line 9, column 15)
 function push(    xs          , x        )               {
   xs.push(x);
   return xs;
@@ -6,5 +6,5 @@ function push(    xs          , x        )               {
 
     let a = [1, 2, 3];
 let b = push(    a, 4);
-console.log(a);
-console.log(b);
+print_line(`${a}`);
+print_line(`${b}`);

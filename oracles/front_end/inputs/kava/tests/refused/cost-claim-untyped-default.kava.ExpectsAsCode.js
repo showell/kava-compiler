@@ -12,4 +12,4 @@ function total(xs = [])                        {
                
  
 
-console.log(total([5]));
+print_line(`${total([5])}`);

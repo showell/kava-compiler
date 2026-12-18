@@ -13,6 +13,6 @@ expression	1	3	10	Call	Items(i64)
 expression	2	4	20	Index	i64
 expression	3	4	24	Binary	i64
 expression	4	4	28	Member	i64
-expression	5	7	14	Call	i64
+expression	5	7	16	Call	i64
 signatures	1
 signature	0	1	1	"g"	Proved(i64)	[]

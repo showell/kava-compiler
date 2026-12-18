@@ -33,17 +33,17 @@ expression	9	9	40	Binary	number
 expression	10	9	44	Call	number
 expression	11	11	11	Call	Keyed(string, number)
 expression	12	12	38	Call	number
-expression	13	13	14	Call	boolean
-expression	14	13	20	Call	number
-expression	15	13	29	Call	number
-expression	16	13	42	Call	Record([("v", number)])
-expression	17	13	45	Member	number
-expression	18	13	54	Call	number
-expression	19	13	63	Call	number
+expression	13	13	16	Call	boolean
+expression	14	13	24	Call	number
+expression	15	13	35	Call	number
+expression	16	13	50	Call	Record([("v", number)])
+expression	17	13	53	Member	number
+expression	18	13	64	Call	number
+expression	19	13	75	Call	number
 expression	20	15	32	Index	number
 expression	21	16	15	Call	number
-expression	22	18	14	Call	number
-expression	23	19	15	Call	number
+expression	22	18	16	Call	number
+expression	23	19	17	Call	number
 signatures	8
 signature	0	5	11	"f"	Proved(boolean)	[]
 signature	1	6	12	"at"	Proved(number)	[("i", Proved(i32))]

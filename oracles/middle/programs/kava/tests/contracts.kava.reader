@@ -144,7 +144,7 @@ checked_edits	85	{start=2274, end=2274, text=" if (!($kava_is_i32(sum))) $kava_f
 checked_edits	86	{start=2352, end=2358, text="{ const result ="}
 checked_edits	87	{start=2363, end=2363, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts.kava, line 63)\"); return result; }"}
 body_wraps	0
-uses	159
+uses	155
 uses	0	{name="clamp", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="lo", index=7, line=5, column=24, role=Bound, code=Ordinary}
@@ -283,27 +283,23 @@ uses	134	{name="v", index=487, line=68, column=5, role=Assigned, code=Ordinary}
 uses	135	{name="divTrunc", index=489, line=68, column=9, role=Read, code=Ordinary}
 uses	136	{name="v", index=491, line=68, column=18, role=Read, code=Ordinary}
 uses	137	{name="sum", index=498, line=70, column=10, role=Read, code=Ordinary}
-uses	138	{name="console", index=501, line=73, column=1, role=Read, code=Ordinary}
-uses	139	{name="log", index=503, line=73, column=9, role=Field, code=Ordinary}
-uses	140	{name="clamp", index=505, line=73, column=13, role=Read, code=Ordinary}
-uses	141	{name="clamp", index=514, line=73, column=29, role=Read, code=Ordinary}
-uses	142	{name="span", index=524, line=73, column=46, role=Read, code=Ordinary}
-uses	143	{name="span", index=533, line=73, column=62, role=Read, code=Ordinary}
-uses	144	{name="console", index=543, line=74, column=1, role=Read, code=Ordinary}
-uses	145	{name="log", index=545, line=74, column=9, role=Field, code=Ordinary}
-uses	146	{name="before", index=547, line=74, column=13, role=Read, code=Ordinary}
-uses	147	{name="next", index=554, line=74, column=28, role=Read, code=Ordinary}
-uses	148	{name="total", index=559, line=74, column=38, role=Read, code=Ordinary}
-uses	149	{name="fill", index=564, line=74, column=49, role=Read, code=Ordinary}
-uses	150	{name="console", index=574, line=75, column=1, role=Read, code=Ordinary}
-uses	151	{name="log", index=576, line=75, column=9, role=Field, code=Ordinary}
-uses	152	{name="clipped", index=578, line=75, column=13, role=Read, code=Ordinary}
-uses	153	{name="clipped", index=587, line=75, column=32, role=Read, code=Ordinary}
-uses	154	{name="clipped", index=597, line=75, column=53, role=Read, code=Ordinary}
-uses	155	{name="console", index=607, line=76, column=1, role=Read, code=Ordinary}
-uses	156	{name="log", index=609, line=76, column=9, role=Field, code=Ordinary}
-uses	157	{name="digit_sum", index=611, line=76, column=13, role=Read, code=Ordinary}
-uses	158	{name="digit_sum", index=616, line=76, column=29, role=Read, code=Ordinary}
+uses	138	{name="print_line", index=501, line=73, column=1, role=Read, code=Ordinary}
+uses	139	{name="clamp", index=504, line=73, column=15, role=Read, code=Ordinary}
+uses	140	{name="clamp", index=513, line=73, column=33, role=Read, code=Ordinary}
+uses	141	{name="span", index=523, line=73, column=52, role=Read, code=Ordinary}
+uses	142	{name="span", index=532, line=73, column=70, role=Read, code=Ordinary}
+uses	143	{name="print_line", index=543, line=74, column=1, role=Read, code=Ordinary}
+uses	144	{name="before", index=546, line=74, column=15, role=Read, code=Ordinary}
+uses	145	{name="next", index=553, line=74, column=32, role=Read, code=Ordinary}
+uses	146	{name="total", index=558, line=74, column=44, role=Read, code=Ordinary}
+uses	147	{name="fill", index=563, line=74, column=57, role=Read, code=Ordinary}
+uses	148	{name="print_line", index=574, line=75, column=1, role=Read, code=Ordinary}
+uses	149	{name="clipped", index=577, line=75, column=15, role=Read, code=Ordinary}
+uses	150	{name="clipped", index=586, line=75, column=36, role=Read, code=Ordinary}
+uses	151	{name="clipped", index=596, line=75, column=59, role=Read, code=Ordinary}
+uses	152	{name="print_line", index=607, line=76, column=1, role=Read, code=Ordinary}
+uses	153	{name="digit_sum", index=610, line=76, column=15, role=Read, code=Ordinary}
+uses	154	{name="digit_sum", index=615, line=76, column=33, role=Read, code=Ordinary}
 constants	2
 constants	0	279
 constants	1	300
@@ -327,17 +323,13 @@ loop_bodies	3
 loop_bodies	0	{line=18, first=109, past=112}
 loop_bodies	1	{line=54, first=410, past=417}
 loop_bodies	2	{line=66, first=477, past=497}
-sites	10
+sites	6
 sites	0	{index=285, kind=Called("max")}
 sites	1	{index=291, kind=Called("min")}
 sites	2	{index=306, kind=Called("min")}
 sites	3	{index=312, kind=Called("max")}
 sites	4	{index=410, kind=Grown("sum")}
 sites	5	{index=478, kind=Grown("sum")}
-sites	6	{index=503, kind=Called("log")}
-sites	7	{index=545, kind=Called("log")}
-sites	8	{index=576, kind=Called("log")}
-sites	9	{index=609, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

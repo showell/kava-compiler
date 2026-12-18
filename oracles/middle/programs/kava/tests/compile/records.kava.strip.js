@@ -48,4 +48,4 @@ function histories(seed) {
   return kept;
 }
 
-console.log(summed(reading(4)), histories(2));
+console.log(`${summed(reading(4))} ${histories(2)}`);

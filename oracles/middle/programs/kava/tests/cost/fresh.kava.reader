@@ -153,7 +153,7 @@ checked_edits	93	{start=3597, end=3603, text="{ const result ="}
 checked_edits	94	{start=3606, end=3606, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fresh.kava, line 114)\"); return result; }"}
 checked_edits	95	{start=3609, end=3623, text="function $kava_size_looked_up"}
 body_wraps	0
-uses	244
+uses	236
 uses	0	{name="pairs", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=16, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=8, column=44, role=Read, code=Clausal}
@@ -374,30 +374,22 @@ uses	216	{name="n", index=890, line=123, column=32, role=Read, code=Ordinary}
 uses	217	{name="_", index=894, line=123, column=38, role=Bound, code=Ordinary}
 uses	218	{name="i", index=896, line=123, column=41, role=Bound, code=Ordinary}
 uses	219	{name="i", index=899, line=123, column=47, role=Read, code=Ordinary}
-uses	220	{name="console", index=904, line=126, column=1, role=Read, code=Ordinary}
-uses	221	{name="log", index=906, line=126, column=9, role=Field, code=Ordinary}
-uses	222	{name="pairs", index=908, line=126, column=13, role=Read, code=Ordinary}
-uses	223	{name="console", index=920, line=127, column=1, role=Read, code=Ordinary}
-uses	224	{name="log", index=922, line=127, column=9, role=Field, code=Ordinary}
-uses	225	{name="rows", index=924, line=127, column=13, role=Read, code=Ordinary}
-uses	226	{name="console", index=936, line=128, column=1, role=Read, code=Ordinary}
-uses	227	{name="log", index=938, line=128, column=9, role=Field, code=Ordinary}
-uses	228	{name="counted", index=940, line=128, column=13, role=Read, code=Ordinary}
-uses	229	{name="console", index=952, line=129, column=1, role=Read, code=Ordinary}
-uses	230	{name="log", index=954, line=129, column=9, role=Field, code=Ordinary}
-uses	231	{name="joined", index=956, line=129, column=13, role=Read, code=Ordinary}
-uses	232	{name="console", index=968, line=130, column=1, role=Read, code=Ordinary}
-uses	233	{name="log", index=970, line=130, column=9, role=Field, code=Ordinary}
-uses	234	{name="reset", index=972, line=130, column=13, role=Read, code=Ordinary}
-uses	235	{name="console", index=984, line=131, column=1, role=Read, code=Ordinary}
-uses	236	{name="log", index=986, line=131, column=9, role=Field, code=Ordinary}
-uses	237	{name="overwritten", index=988, line=131, column=13, role=Read, code=Ordinary}
-uses	238	{name="console", index=1000, line=132, column=1, role=Read, code=Ordinary}
-uses	239	{name="log", index=1002, line=132, column=9, role=Field, code=Ordinary}
-uses	240	{name="spread", index=1004, line=132, column=13, role=Read, code=Ordinary}
-uses	241	{name="console", index=1016, line=133, column=1, role=Read, code=Ordinary}
-uses	242	{name="log", index=1018, line=133, column=9, role=Field, code=Ordinary}
-uses	243	{name="looked_up", index=1020, line=133, column=13, role=Read, code=Ordinary}
+uses	220	{name="print_line", index=904, line=126, column=1, role=Read, code=Ordinary}
+uses	221	{name="pairs", index=907, line=126, column=15, role=Read, code=Ordinary}
+uses	222	{name="print_line", index=920, line=127, column=1, role=Read, code=Ordinary}
+uses	223	{name="rows", index=923, line=127, column=15, role=Read, code=Ordinary}
+uses	224	{name="print_line", index=936, line=128, column=1, role=Read, code=Ordinary}
+uses	225	{name="counted", index=939, line=128, column=15, role=Read, code=Ordinary}
+uses	226	{name="print_line", index=952, line=129, column=1, role=Read, code=Ordinary}
+uses	227	{name="joined", index=955, line=129, column=15, role=Read, code=Ordinary}
+uses	228	{name="print_line", index=968, line=130, column=1, role=Read, code=Ordinary}
+uses	229	{name="reset", index=971, line=130, column=15, role=Read, code=Ordinary}
+uses	230	{name="print_line", index=984, line=131, column=1, role=Read, code=Ordinary}
+uses	231	{name="overwritten", index=987, line=131, column=15, role=Read, code=Ordinary}
+uses	232	{name="print_line", index=1000, line=132, column=1, role=Read, code=Ordinary}
+uses	233	{name="spread", index=1003, line=132, column=15, role=Read, code=Ordinary}
+uses	234	{name="print_line", index=1016, line=133, column=1, role=Read, code=Ordinary}
+uses	235	{name="looked_up", index=1019, line=133, column=15, role=Read, code=Ordinary}
 constants	25
 constants	0	20
 constants	1	32
@@ -496,7 +488,7 @@ loop_bodies	17	{line=103, first=734, past=741}
 loop_bodies	18	{line=106, first=760, past=764}
 loop_bodies	19	{line=116, first=833, past=840}
 loop_bodies	20	{line=119, first=867, past=871}
-sites	33
+sites	25
 sites	0	{index=38, kind=Called("push")}
 sites	1	{index=76, kind=Grown("t")}
 sites	2	{index=97, kind=Called("from")}
@@ -522,14 +514,6 @@ sites	21	{index=835, kind=Called("push")}
 sites	22	{index=842, kind=Called("map")}
 sites	23	{index=867, kind=Grown("t")}
 sites	24	{index=885, kind=Called("from")}
-sites	25	{index=906, kind=Called("log")}
-sites	26	{index=922, kind=Called("log")}
-sites	27	{index=938, kind=Called("log")}
-sites	28	{index=954, kind=Called("log")}
-sites	29	{index=970, kind=Called("log")}
-sites	30	{index=986, kind=Called("log")}
-sites	31	{index=1002, kind=Called("log")}
-sites	32	{index=1018, kind=Called("log")}
 cost_claims	8
 cost_claims	0	{name="pairs", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=8, column=32}, body=Framed({open=461, close=631}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=3}], result_said=true, bound_to=""}
 cost_claims	1	{name="rows", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=127, line=23, column=31}, body=Framed({open=901, close=1092}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=23, index=119}], result_said=true, bound_to=""}

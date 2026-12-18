@@ -10,4 +10,4 @@ function heads(grid         )                               {
                
                                                
  
-console.log(heads([[], []]));
+print_line(`${heads([[], []])}`);

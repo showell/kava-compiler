@@ -3,7 +3,7 @@ file	"word_count.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	27
+uses	39
 uses	0	{name="TEXT", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="TOP", index=6, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="counts", index=11, line=5, column=7, role=Bound, code=Ordinary}
@@ -14,50 +14,69 @@ uses	6	{name="counts", index=28, line=6, column=34, role=Read, code=Ordinary}
 uses	7	{name="w", index=30, line=6, column=41, role=Read, code=Ordinary}
 uses	8	{name="counts", index=34, line=6, column=47, role=Read, code=Ordinary}
 uses	9	{name="w", index=36, line=6, column=54, role=Read, code=Ordinary}
-uses	10	{name="console", index=44, line=7, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=46, line=7, column=9, role=Field, code=Ordinary}
-uses	12	{name="counts", index=48, line=7, column=13, role=Read, code=Ordinary}
-uses	13	{name="top", index=52, line=8, column=7, role=Bound, code=Ordinary}
-uses	14	{name="Object", index=54, line=8, column=13, role=Read, code=Ordinary}
-uses	15	{name="entries", index=56, line=8, column=20, role=Field, code=Ordinary}
-uses	16	{name="counts", index=58, line=8, column=28, role=Read, code=Ordinary}
-uses	17	{name="sort", index=61, line=8, column=36, role=Field, code=Ordinary}
-uses	18	{name="a", index=64, line=8, column=42, role=Bound, code=Ordinary}
-uses	19	{name="b", index=66, line=8, column=45, role=Bound, code=Ordinary}
-uses	20	{name="b", index=69, line=8, column=51, role=Read, code=Ordinary}
-uses	21	{name="a", index=74, line=8, column=58, role=Read, code=Ordinary}
-uses	22	{name="console", index=80, line=9, column=1, role=Read, code=Ordinary}
-uses	23	{name="log", index=82, line=9, column=9, role=Field, code=Ordinary}
-uses	24	{name="top", index=84, line=9, column=13, role=Read, code=Ordinary}
-uses	25	{name="slice", index=86, line=9, column=17, role=Field, code=Ordinary}
-uses	26	{name="TOP", index=90, line=9, column=26, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=44, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="Object", index=46, line=7, column=12, role=Read, code=Ordinary}
+uses	12	{name="entries", index=48, line=7, column=19, role=Field, code=Ordinary}
+uses	13	{name="counts", index=50, line=7, column=27, role=Read, code=Ordinary}
+uses	14	{name="map", index=53, line=7, column=35, role=Field, code=Ordinary}
+uses	15	{name="w", index=57, line=7, column=41, role=Bound, code=Ordinary}
+uses	16	{name="n", index=59, line=7, column=44, role=Bound, code=Ordinary}
+uses	17	{name="w", index=64, line=7, column=54, role=Read, code=Ordinary}
+uses	18	{name="n", index=66, line=7, column=60, role=Read, code=Ordinary}
+uses	19	{name="join", index=70, line=7, column=65, role=Field, code=Ordinary}
+uses	20	{name="top", index=77, line=8, column=7, role=Bound, code=Ordinary}
+uses	21	{name="Object", index=79, line=8, column=13, role=Read, code=Ordinary}
+uses	22	{name="entries", index=81, line=8, column=20, role=Field, code=Ordinary}
+uses	23	{name="counts", index=83, line=8, column=28, role=Read, code=Ordinary}
+uses	24	{name="sort", index=86, line=8, column=36, role=Field, code=Ordinary}
+uses	25	{name="a", index=89, line=8, column=42, role=Bound, code=Ordinary}
+uses	26	{name="b", index=91, line=8, column=45, role=Bound, code=Ordinary}
+uses	27	{name="b", index=94, line=8, column=51, role=Read, code=Ordinary}
+uses	28	{name="a", index=99, line=8, column=58, role=Read, code=Ordinary}
+uses	29	{name="print_line", index=105, line=9, column=1, role=Read, code=Ordinary}
+uses	30	{name="top", index=107, line=9, column=12, role=Read, code=Ordinary}
+uses	31	{name="slice", index=109, line=9, column=16, role=Field, code=Ordinary}
+uses	32	{name="TOP", index=113, line=9, column=25, role=Read, code=Ordinary}
+uses	33	{name="map", index=116, line=9, column=30, role=Field, code=Ordinary}
+uses	34	{name="w", index=120, line=9, column=36, role=Bound, code=Ordinary}
+uses	35	{name="n", index=122, line=9, column=39, role=Bound, code=Ordinary}
+uses	36	{name="w", index=127, line=9, column=49, role=Read, code=Ordinary}
+uses	37	{name="n", index=129, line=9, column=54, role=Read, code=Ordinary}
+uses	38	{name="join", index=133, line=9, column=59, role=Field, code=Ordinary}
 constants	5
 constants	0	1
 constants	1	6
 constants	2	11
 constants	3	19
-constants	4	52
+constants	4	77
 ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=16, past=44}
-bodies	1
-bodies	0	{first=69, past=78}
+bodies	3
+bodies	0	{first=63, past=68}
+bodies	1	{first=94, past=103}
+bodies	2	{first=126, past=131}
 loop_bodies	1
 loop_bodies	0	{line=6, first=28, past=44}
-sites	6
+sites	9
 sites	0	{index=23, kind=Called("split")}
-sites	1	{index=46, kind=Called("log")}
-sites	2	{index=56, kind=Called("entries")}
-sites	3	{index=61, kind=Called("sort")}
-sites	4	{index=82, kind=Called("log")}
-sites	5	{index=86, kind=Called("slice")}
+sites	1	{index=48, kind=Called("entries")}
+sites	2	{index=53, kind=Called("map")}
+sites	3	{index=70, kind=Called("join")}
+sites	4	{index=81, kind=Called("entries")}
+sites	5	{index=86, kind=Called("sort")}
+sites	6	{index=109, kind=Called("slice")}
+sites	7	{index=116, kind=Called("map")}
+sites	8	{index=133, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
-bodies_typed	1
-bodies_typed	0	{first=69, past=78, typed=false}
+bodies_typed	3
+bodies_typed	0	{first=63, past=68, typed=false}
+bodies_typed	1	{first=94, past=103, typed=false}
+bodies_typed	2	{first=126, past=131, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

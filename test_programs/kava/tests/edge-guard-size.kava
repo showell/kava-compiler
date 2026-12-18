@@ -13,4 +13,4 @@ function scan(k: i64): i64 cost linear(k) {
 size scan(n) {
   return [half(n)];
 }
-console.log(half(8), scan(3));
+print_line(`${half(8)} ${scan(3)}`);

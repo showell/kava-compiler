@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	14	type: this literal is spelled with a decimal point or an exponent, and an i32 takes an integer literal: write `2`
+refused	typing	6	16	type: this literal is spelled with a decimal point or an exponent, and an i32 takes an integer literal: write `2`

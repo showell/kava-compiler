@@ -43,7 +43,7 @@ function spread() {
 }
 
 function main() {
-  console.log(spread(), mid(50), mid(3));
+  print_line(`${spread()} ${mid(50)} ${mid(3)}`);
 }
 
 main();

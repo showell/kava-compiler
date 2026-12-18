@@ -14,4 +14,4 @@ function reset(): string {
 }
 for (let i: i64 = 0; i < 200000; i++) grow();
 for (let i: i64 = 0; i < 3; i++) g += reset();
-console.log(s.length, g);
+print_line(`${s.length} ${g}`);

@@ -74,21 +74,26 @@ a	30	3	6	29
 a	26	at	6	7
 n	1	statements	Expression
 n	35	1	Call
-n	36	1	Member
-n	37	1	Name
-a	38	1	console
-a	38	2	Global	0
-a	38	3	7	1
-a	37	2	log
-a	37	3	7	8
+n	36	1	Name
+a	37	1	print_line
+a	37	2	Global	19
+a	37	3	7	1
 n	36	2	Single
-n	39	1	Name
-a	40	1	row
-a	40	2	Local	0	2
-a	40	3	7	13
-a	36	3	7	12
-n	1	scoping	Scoped
-a	41	1	m
-a	41	1	a
+n	38	1	Call
+n	39	1	Member
+n	40	1	Name
 a	41	1	row
+a	41	2	Local	0	2
+a	41	3	7	12
+a	40	2	join
+a	40	3	7	15
+n	39	2	Single
+n	42	1	Text
+a	43	1	,
+a	39	3	7	20
+a	36	3	7	11
+n	1	scoping	Scoped
+a	44	1	m
+a	44	1	a
+a	44	1	row
 a	1	capture	CapturesNothing

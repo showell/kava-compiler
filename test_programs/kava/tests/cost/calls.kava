@@ -52,4 +52,4 @@ size weighted(n) {
   return [Array.from({ length: n }, (_, i) => i % 7)];
 }
 
-console.log(vowels("javascript"), firstThree([4, 5, 6, 7]), sum([1, 2]), weighted([1, 2, 3]));
+print_line(`${vowels("javascript")} ${firstThree([4, 5, 6, 7])} ${sum([1, 2])} ${weighted([1, 2, 3])}`);

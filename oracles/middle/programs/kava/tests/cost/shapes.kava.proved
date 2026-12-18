@@ -100,7 +100,7 @@ expression	54	154	15	Call	i64
 expression	55	154	16	ArrayLit	Items(i64)
 expression	56	156	9	Call	i64
 expression	57	156	10	ArrayLit	Items(i64)
-signatures	17
+signatures	18
 signature	0	9	1	"rest_of"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	18	1	"rows_by_name"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	2	20	14	""	Unknown	[("r", Unknown)]
@@ -118,3 +118,4 @@ signature	13	101	1	"literal_default"	Proved(i64)	[("grid", Proved(Items(Items(i6
 signature	14	111	1	"tested_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
 signature	15	124	1	"unnamed_default"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
 signature	16	136	1	"unnamed_rest"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	17	159	1	"print_untyped"	Unknown	[("values", Unknown)]

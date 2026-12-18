@@ -11,4 +11,4 @@ function vowels(s)      {
   }
   return count;
 }
-console.log(vowels("java"));
+print_line(`${vowels("java")}`);

@@ -6,4 +6,4 @@ function f(j     )      {
   t += j;
   return t;
 }
-console.log(f(3));
+print_line(`${f(3)}`);

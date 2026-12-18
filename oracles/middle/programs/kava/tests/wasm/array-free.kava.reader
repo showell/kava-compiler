@@ -193,7 +193,7 @@ checked_edits	117	{start=4501, end=4509, text=""}
 checked_edits	118	{start=4550, end=4556, text="{ const result ="}
 checked_edits	119	{start=4594, end=4594, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 112)\"); return result; }"}
 body_wraps	0
-uses	321
+uses	313
 uses	0	{name="weighed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=18, role=Bound, code=Ordinary}
 uses	2	{name="t", index=13, line=9, column=7, role=Bound, code=Ordinary}
@@ -491,30 +491,22 @@ uses	293	{name="weighed", index=1235, line=125, column=14, role=Read, code=Ordin
 uses	294	{name="before", index=1237, line=125, column=22, role=Read, code=Ordinary}
 uses	295	{name="weighed", index=1240, line=125, column=32, role=Read, code=Ordinary}
 uses	296	{name="after", index=1242, line=125, column=40, role=Read, code=Ordinary}
-uses	297	{name="console", index=1246, line=128, column=1, role=Read, code=Ordinary}
-uses	298	{name="log", index=1248, line=128, column=9, role=Field, code=Ordinary}
-uses	299	{name="interleaved", index=1250, line=128, column=13, role=Read, code=Ordinary}
-uses	300	{name="console", index=1256, line=129, column=1, role=Read, code=Ordinary}
-uses	301	{name="log", index=1258, line=129, column=9, role=Field, code=Ordinary}
-uses	302	{name="aliased", index=1260, line=129, column=13, role=Read, code=Ordinary}
-uses	303	{name="console", index=1266, line=130, column=1, role=Read, code=Ordinary}
-uses	304	{name="log", index=1268, line=130, column=9, role=Field, code=Ordinary}
-uses	305	{name="held", index=1270, line=130, column=13, role=Read, code=Ordinary}
-uses	306	{name="console", index=1276, line=131, column=1, role=Read, code=Ordinary}
-uses	307	{name="log", index=1278, line=131, column=9, role=Field, code=Ordinary}
-uses	308	{name="passed", index=1280, line=131, column=13, role=Read, code=Ordinary}
-uses	309	{name="console", index=1286, line=132, column=1, role=Read, code=Ordinary}
-uses	310	{name="log", index=1288, line=132, column=9, role=Field, code=Ordinary}
-uses	311	{name="flags", index=1290, line=132, column=13, role=Read, code=Ordinary}
-uses	312	{name="console", index=1296, line=133, column=1, role=Read, code=Ordinary}
-uses	313	{name="log", index=1298, line=133, column=9, role=Field, code=Ordinary}
-uses	314	{name="small", index=1300, line=133, column=13, role=Read, code=Ordinary}
-uses	315	{name="console", index=1306, line=134, column=1, role=Read, code=Ordinary}
-uses	316	{name="log", index=1308, line=134, column=9, role=Field, code=Ordinary}
-uses	317	{name="objects", index=1310, line=134, column=13, role=Read, code=Ordinary}
-uses	318	{name="console", index=1316, line=135, column=1, role=Read, code=Ordinary}
-uses	319	{name="log", index=1318, line=135, column=9, role=Field, code=Ordinary}
-uses	320	{name="passes", index=1320, line=135, column=13, role=Read, code=Ordinary}
+uses	297	{name="print_line", index=1246, line=128, column=1, role=Read, code=Ordinary}
+uses	298	{name="interleaved", index=1249, line=128, column=15, role=Read, code=Ordinary}
+uses	299	{name="print_line", index=1256, line=129, column=1, role=Read, code=Ordinary}
+uses	300	{name="aliased", index=1259, line=129, column=15, role=Read, code=Ordinary}
+uses	301	{name="print_line", index=1266, line=130, column=1, role=Read, code=Ordinary}
+uses	302	{name="held", index=1269, line=130, column=15, role=Read, code=Ordinary}
+uses	303	{name="print_line", index=1276, line=131, column=1, role=Read, code=Ordinary}
+uses	304	{name="passed", index=1279, line=131, column=15, role=Read, code=Ordinary}
+uses	305	{name="print_line", index=1286, line=132, column=1, role=Read, code=Ordinary}
+uses	306	{name="flags", index=1289, line=132, column=15, role=Read, code=Ordinary}
+uses	307	{name="print_line", index=1296, line=133, column=1, role=Read, code=Ordinary}
+uses	308	{name="small", index=1299, line=133, column=15, role=Read, code=Ordinary}
+uses	309	{name="print_line", index=1306, line=134, column=1, role=Read, code=Ordinary}
+uses	310	{name="objects", index=1309, line=134, column=15, role=Read, code=Ordinary}
+uses	311	{name="print_line", index=1316, line=135, column=1, role=Read, code=Ordinary}
+uses	312	{name="passes", index=1319, line=135, column=15, role=Read, code=Ordinary}
 constants	27
 constants	0	68
 constants	1	78
@@ -605,7 +597,7 @@ loop_bodies	19	{line=118, first=1140, past=1149}
 loop_bodies	20	{line=120, first=1175, past=1182}
 loop_bodies	21	{line=116, first=1107, past=1197}
 loop_bodies	22	{line=124, first=1223, past=1232}
-sites	33
+sites	25
 sites	0	{index=39, kind=GrownBy("t")}
 sites	1	{index=106, kind=Called("push")}
 sites	2	{index=113, kind=Called("push")}
@@ -631,14 +623,6 @@ sites	21	{index=1142, kind=Called("push")}
 sites	22	{index=1177, kind=Called("push")}
 sites	23	{index=1184, kind=GrownBy("t")}
 sites	24	{index=1225, kind=Called("push")}
-sites	25	{index=1248, kind=Called("log")}
-sites	26	{index=1258, kind=Called("log")}
-sites	27	{index=1268, kind=Called("log")}
-sites	28	{index=1278, kind=Called("log")}
-sites	29	{index=1288, kind=Called("log")}
-sites	30	{index=1298, kind=Called("log")}
-sites	31	{index=1308, kind=Called("log")}
-sites	32	{index=1318, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

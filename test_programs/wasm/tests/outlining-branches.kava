@@ -34,4 +34,4 @@ function outerBreak(): i64 {
   }
   return n;
 }
-console.log(inner(), outerContinue(), outerBreak());
+print_line(`${inner()} ${outerContinue()} ${outerBreak()}`);

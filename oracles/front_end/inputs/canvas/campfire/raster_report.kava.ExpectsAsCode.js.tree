@@ -186,19 +186,20 @@ a	78	2	Local	0	1
 a	78	3	18	17
 n	75	body	Expression
 n	79	1	Call
-n	80	1	Member
-n	81	1	Name
-a	82	1	console
-a	82	2	Global	0
-a	82	3	18	24
-a	81	2	log
-a	81	3	18	31
+n	80	1	Name
+a	81	1	print_line
+a	81	2	Global	19
+a	81	3	18	24
 n	80	2	Single
-n	83	1	Name
+n	82	1	Template
+a	83	1	
+a	83	1	
+n	83	2	Name
 a	84	1	l
 a	84	2	Local	0	0
-a	84	3	18	36
-a	80	3	18	35
+a	84	3	18	38
+a	83	3	18	36
+a	80	3	18	34
 a	75	capture	CapturesNothing
 a	75	at	18	12
 n	1	scoping	Scoped

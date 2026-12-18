@@ -299,30 +299,31 @@ a	117	3	24	47
 a	102	capture	CapturesNothing
 n	1	statements	Expression
 n	122	1	Call
-n	123	1	Member
-n	124	1	Name
-a	125	1	console
-a	125	2	Global	0
-a	125	3	25	1
-a	124	2	log
-a	124	3	25	8
+n	123	1	Name
+a	124	1	print_line
+a	124	2	Global	19
+a	124	3	25	1
 n	123	2	Single
-n	126	1	Call
+n	125	1	Template
+a	126	1	
+a	126	1	
+n	126	2	Call
 n	127	1	Name
 a	128	1	f
 a	128	2	Local	0	0
-a	128	3	25	13
+a	128	3	25	15
 n	127	2	Single
 n	129	1	Name
 a	130	1	cells
 a	130	2	Local	0	1
-a	130	3	25	15
+a	130	3	25	17
 n	127	2	Single
 n	131	1	Number
 a	132	1	3ff0000000000000
 a	132	2	Integer
-a	127	3	25	14
-a	123	3	25	12
+a	127	3	25	16
+a	126	3	25	13
+a	123	3	25	11
 n	1	scoping	Scoped
 a	133	1	f
 a	133	1	cells

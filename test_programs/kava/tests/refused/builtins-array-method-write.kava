@@ -5,4 +5,4 @@ const xs = [1, 2];
 xs.slice = function (a) {
   return a;
 };
-console.log(xs.slice(1));
+print_line(`${xs.slice(1)}`);

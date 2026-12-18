@@ -1,10 +1,10 @@
 kava-proved 1
 judged	true
 traps	4
-trap	0	10	16	Indexed	-
-trap	1	10	22	Indexed	-
-trap	2	10	28	Indexed	-
-trap	3	10	34	Indexed	-
+trap	0	10	18	Indexed	-
+trap	1	10	26	Indexed	-
+trap	2	10	34	Indexed	-
+trap	3	10	42	Indexed	-
 declared-fields	0
 bindings	2
 binding	0	7	9	Items(i64)
@@ -14,11 +14,11 @@ expression	0	7	20	ArrayLit	Items(i64)
 expression	1	7	21	Unary	i64
 expression	2	8	20	ArrayLit	Items(i64)
 expression	3	9	9	Call	i64
-expression	4	10	16	Index	i64
-expression	5	10	22	Index	i64
-expression	6	10	28	Index	i64
-expression	7	10	34	Index	i64
-expression	8	10	40	Member	i64
-expression	9	10	50	Member	i64
+expression	4	10	18	Index	i64
+expression	5	10	26	Index	i64
+expression	6	10	34	Index	i64
+expression	7	10	42	Index	i64
+expression	8	10	50	Member	i64
+expression	9	10	62	Member	i64
 signatures	1
 signature	0	6	1	"main"	Unknown	[]

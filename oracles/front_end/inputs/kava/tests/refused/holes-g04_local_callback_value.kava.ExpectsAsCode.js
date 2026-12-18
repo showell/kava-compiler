@@ -7,4 +7,4 @@ function g()      {
   xs.forEach(cb);
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

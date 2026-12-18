@@ -5,4 +5,4 @@ function g(c: boolean): i64 {
   (xs || ys)[5] = 1;
   return xs.length;
 }
-console.log(g(true));
+print_line(`${g(true)}`);

@@ -4,4 +4,4 @@
 // each one. The near miss is timers-as-loop.kava.
 const xs        = [1];
 globalThis.setTimeout(() => { xs.push(2); }, 0);
-console.log(xs.length);
+print_line(`${xs.length}`);

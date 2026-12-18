@@ -10,6 +10,6 @@ for (let round = 0; round < 10; round++) {
     const a = (seed / 7919) * scales[i];
     seed = (seed * 48271) % 2147483647;
     const b = (seed % 1000003) / 1024 * scales[i];
-    console.log(a, b, -a / 3, a * (1 + 1 / 4503599627370496), b / 10);
+    console.log(`${a} ${b} ${-a / 3} ${a * (1 + 1 / 4503599627370496)} ${b / 10}`);
   }
 }

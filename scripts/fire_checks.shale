@@ -93,9 +93,9 @@ function main()
   fact(broken, "division guard, constant divisor: main's i64.div_s", held(constant, "(i64.div_s"), 4)
   fact(broken, "division guard, constant divisor: main's i32.div_s (the guard's path)", held(constant, "(i32.div_s"), 0)
   facts = facts + 1
-  local variable = function_text(module_text("fire-division-variable", folder), "main", "fire-division-variable")
-  fact(broken, "division guard, variable divisor: main's i64.div_s", held(variable, "(i64.div_s"), 1)
-  fact(broken, "division guard, variable divisor: main's i32.div_s (the guard's path)", held(variable, "(i32.div_s"), 1)
+  local variable = function_text(module_text("fire-division-variable", folder), "total", "fire-division-variable")
+  fact(broken, "division guard, variable divisor: total's i64.div_s", held(variable, "(i64.div_s"), 1)
+  fact(broken, "division guard, variable divisor: total's i32.div_s (the guard's path)", held(variable, "(i32.div_s"), 1)
   facts = facts + 1
 
   local start = function_text(module_text("fire-inline-sites", folder), "_start", "fire-inline-sites")

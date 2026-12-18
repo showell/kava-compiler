@@ -7,10 +7,10 @@ trap	2	6	10	Wrapped	i32
 trap	3	10	10	Floored	i32
 trap	4	14	10	Floored	i64
 trap	5	18	30	Stepped(Increment, Postfix)	i32
-trap	6	19	16	Wrapped	i32
-trap	7	19	41	Wrapped	i32
-trap	8	19	62	Wrapped	i32
-trap	9	21	38	Divided	i32
+trap	6	19	20	Wrapped	i32
+trap	7	19	47	Wrapped	i32
+trap	8	19	70	Wrapped	i32
+trap	9	21	44	Divided	i32
 declared-fields	0
 bindings	9
 binding	0	5	14	i32
@@ -33,18 +33,18 @@ expression	6	14	18	Call	i64
 expression	7	18	24	Binary	boolean
 expression	8	18	30	Step	i32
 expression	9	18	42	Call	i32
-expression	10	19	23	Call	i32
-expression	11	19	48	Call	i32
-expression	12	19	69	Call	i32
-expression	13	19	70	Unary	number
+expression	10	19	27	Call	i32
+expression	11	19	54	Call	i32
+expression	12	19	77	Call	i32
+expression	13	19	78	Unary	number
 expression	14	20	25	Unary	i32
-expression	15	21	17	Call	i32
-expression	16	21	18	Unary	i32
-expression	17	21	30	Call	i32
-expression	18	21	46	Call	i32
-expression	19	21	71	Call	i64
-expression	20	21	72	Unary	i64
-expression	21	22	17	Call	i32
+expression	15	21	19	Call	i32
+expression	16	21	20	Unary	i32
+expression	17	21	34	Call	i32
+expression	18	21	52	Call	i32
+expression	19	21	79	Call	i64
+expression	20	21	80	Unary	i64
+expression	21	22	19	Call	i32
 signatures	3
 signature	0	5	1	"mix"	Proved(i32)	[("h", Proved(i32)), ("c", Proved(i32))]
 signature	1	9	1	"cell"	Proved(i32)	[("x", Proved(i32)), ("size", Proved(i32))]

@@ -103,16 +103,16 @@ expression	34	39	25	Binary	i64
 expression	35	39	32	Binary	i64
 expression	36	39	38	Binary	i64
 expression	37	41	23	ArrayLit	Items(boolean)
-expression	38	42	20	Call	i64
-expression	39	42	42	Call	i64
-expression	40	42	65	Call	i64
-expression	41	43	20	Call	i64
-expression	42	43	35	Call	i64
-expression	43	43	50	Call	i64
-expression	44	44	18	Call	i32
-expression	45	44	29	Call	i32
-expression	46	44	30	ArrayLit	Items(boolean)
-expression	47	45	17	Call	i64
+expression	38	42	22	Call	i64
+expression	39	42	46	Call	i64
+expression	40	42	71	Call	i64
+expression	41	43	22	Call	i64
+expression	42	43	39	Call	i64
+expression	43	43	56	Call	i64
+expression	44	44	20	Call	i32
+expression	45	44	33	Call	i32
+expression	46	44	34	ArrayLit	Items(boolean)
+expression	47	45	19	Call	i64
 expression	48	50	29	Binary	boolean
 expression	49	50	36	Binary	i64
 expression	50	50	41	Step	i64
@@ -124,10 +124,10 @@ expression	55	58	19	Index	number
 expression	56	58	23	Binary	boolean
 expression	57	58	28	Step	i64
 expression	58	62	29	ArrayLit	Items(number)
-expression	59	63	21	Call	i64
+expression	59	63	23	Call	i64
 expression	60	64	25	ArrayLit	Items(boolean)
-expression	61	65	20	Call	i64
-expression	62	65	48	Call	i64
+expression	61	65	22	Call	i64
+expression	62	65	52	Call	i64
 signatures	7
 signature	0	8	1	"bounded"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flag", Proved(boolean)), ("n", Proved(i64))]
 signature	1	15	1	"between"	Proved(i64)	[("lo", Proved(i64)), ("hi", Proved(i64))]

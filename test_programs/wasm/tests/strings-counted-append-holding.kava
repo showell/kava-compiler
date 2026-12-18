@@ -17,6 +17,6 @@ function build(n: i64): string {
   return `${s.length} ${kept[0]}`;
 }
 function main(): void {
-  console.log(build(200000));
+  print_line(build(200000));
 }
 main();

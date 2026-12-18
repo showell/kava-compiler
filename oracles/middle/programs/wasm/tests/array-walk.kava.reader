@@ -3,64 +3,58 @@ file	"array-walk.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	57
+uses	51
 uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=14, line=5, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=18, line=5, column=17, role=Read, code=Ordinary}
 uses	3	{name="a", index=20, line=5, column=21, role=Read, code=Ordinary}
 uses	4	{name="length", index=22, line=5, column=23, role=Field, code=Ordinary}
 uses	5	{name="i", index=24, line=5, column=31, role=Updated, code=Ordinary}
-uses	6	{name="console", index=27, line=5, column=36, role=Read, code=Ordinary}
-uses	7	{name="log", index=29, line=5, column=44, role=Field, code=Ordinary}
-uses	8	{name="i", index=31, line=5, column=48, role=Read, code=Ordinary}
-uses	9	{name="a", index=33, line=5, column=51, role=Read, code=Ordinary}
-uses	10	{name="i", index=35, line=5, column=53, role=Read, code=Ordinary}
-uses	11	{name="x", index=42, line=6, column=12, role=Bound, code=Ordinary}
-uses	12	{name="a", index=44, line=6, column=17, role=Read, code=Ordinary}
-uses	13	{name="console", index=46, line=6, column=20, role=Read, code=Ordinary}
-uses	14	{name="log", index=48, line=6, column=28, role=Field, code=Ordinary}
-uses	15	{name="x", index=50, line=6, column=32, role=Read, code=Ordinary}
-uses	16	{name="n", index=54, line=7, column=5, role=Bound, code=Ordinary}
-uses	17	{name="x", index=61, line=8, column=12, role=Bound, code=Ordinary}
-uses	18	{name="a", index=63, line=8, column=17, role=Read, code=Ordinary}
-uses	19	{name="x", index=68, line=9, column=7, role=Read, code=Ordinary}
-uses	20	{name="a", index=72, line=9, column=15, role=Read, code=Ordinary}
-uses	21	{name="push", index=74, line=9, column=17, role=Field, code=Ordinary}
-uses	22	{name="x", index=76, line=9, column=22, role=Read, code=Ordinary}
-uses	23	{name="n", index=81, line=10, column=3, role=Assigned, code=Ordinary}
-uses	24	{name="n", index=83, line=10, column=7, role=Read, code=Ordinary}
-uses	25	{name="console", index=88, line=12, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=90, line=12, column=9, role=Field, code=Ordinary}
-uses	27	{name="n", index=92, line=12, column=13, role=Read, code=Ordinary}
-uses	28	{name="a", index=94, line=12, column=16, role=Read, code=Ordinary}
-uses	29	{name="length", index=96, line=12, column=18, role=Field, code=Ordinary}
-uses	30	{name="s", index=100, line=13, column=5, role=Bound, code=Ordinary}
-uses	31	{name="x", index=107, line=14, column=12, role=Bound, code=Ordinary}
-uses	32	{name="a", index=109, line=14, column=17, role=Read, code=Ordinary}
-uses	33	{name="x", index=114, line=15, column=7, role=Read, code=Ordinary}
-uses	34	{name="x", index=122, line=16, column=7, role=Read, code=Ordinary}
-uses	35	{name="s", index=128, line=17, column=3, role=Assigned, code=Ordinary}
-uses	36	{name="s", index=130, line=17, column=7, role=Read, code=Ordinary}
-uses	37	{name="x", index=132, line=17, column=11, role=Read, code=Ordinary}
-uses	38	{name="console", index=135, line=19, column=1, role=Read, code=Ordinary}
-uses	39	{name="log", index=137, line=19, column=9, role=Field, code=Ordinary}
-uses	40	{name="s", index=139, line=19, column=13, role=Read, code=Ordinary}
-uses	41	{name="e", index=143, line=20, column=7, role=Bound, code=Ordinary}
-uses	42	{name="x", index=151, line=21, column=12, role=Bound, code=Ordinary}
-uses	43	{name="e", index=153, line=21, column=17, role=Read, code=Ordinary}
-uses	44	{name="console", index=155, line=21, column=20, role=Read, code=Ordinary}
-uses	45	{name="log", index=157, line=21, column=28, role=Field, code=Ordinary}
-uses	46	{name="x", index=161, line=21, column=41, role=Read, code=Ordinary}
-uses	47	{name="pairs", index=165, line=22, column=5, role=Bound, code=Ordinary}
-uses	48	{name="x", index=172, line=23, column=12, role=Bound, code=Ordinary}
-uses	49	{name="y", index=185, line=23, column=39, role=Bound, code=Ordinary}
-uses	50	{name="pairs", index=193, line=23, column=54, role=Assigned, code=Ordinary}
-uses	51	{name="pairs", index=195, line=23, column=62, role=Read, code=Ordinary}
-uses	52	{name="x", index=197, line=23, column=70, role=Read, code=Ordinary}
-uses	53	{name="y", index=199, line=23, column=74, role=Read, code=Ordinary}
-uses	54	{name="console", index=201, line=24, column=1, role=Read, code=Ordinary}
-uses	55	{name="log", index=203, line=24, column=9, role=Field, code=Ordinary}
-uses	56	{name="pairs", index=205, line=24, column=13, role=Read, code=Ordinary}
+uses	6	{name="print_line", index=27, line=5, column=36, role=Read, code=Ordinary}
+uses	7	{name="i", index=30, line=5, column=50, role=Read, code=Ordinary}
+uses	8	{name="a", index=32, line=5, column=55, role=Read, code=Ordinary}
+uses	9	{name="i", index=34, line=5, column=57, role=Read, code=Ordinary}
+uses	10	{name="x", index=42, line=6, column=12, role=Bound, code=Ordinary}
+uses	11	{name="a", index=44, line=6, column=17, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=46, line=6, column=20, role=Read, code=Ordinary}
+uses	13	{name="x", index=49, line=6, column=34, role=Read, code=Ordinary}
+uses	14	{name="n", index=54, line=7, column=5, role=Bound, code=Ordinary}
+uses	15	{name="x", index=61, line=8, column=12, role=Bound, code=Ordinary}
+uses	16	{name="a", index=63, line=8, column=17, role=Read, code=Ordinary}
+uses	17	{name="x", index=68, line=9, column=7, role=Read, code=Ordinary}
+uses	18	{name="a", index=72, line=9, column=15, role=Read, code=Ordinary}
+uses	19	{name="push", index=74, line=9, column=17, role=Field, code=Ordinary}
+uses	20	{name="x", index=76, line=9, column=22, role=Read, code=Ordinary}
+uses	21	{name="n", index=81, line=10, column=3, role=Assigned, code=Ordinary}
+uses	22	{name="n", index=83, line=10, column=7, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=88, line=12, column=1, role=Read, code=Ordinary}
+uses	24	{name="n", index=91, line=12, column=15, role=Read, code=Ordinary}
+uses	25	{name="a", index=93, line=12, column=20, role=Read, code=Ordinary}
+uses	26	{name="length", index=95, line=12, column=22, role=Field, code=Ordinary}
+uses	27	{name="s", index=100, line=13, column=5, role=Bound, code=Ordinary}
+uses	28	{name="x", index=107, line=14, column=12, role=Bound, code=Ordinary}
+uses	29	{name="a", index=109, line=14, column=17, role=Read, code=Ordinary}
+uses	30	{name="x", index=114, line=15, column=7, role=Read, code=Ordinary}
+uses	31	{name="x", index=122, line=16, column=7, role=Read, code=Ordinary}
+uses	32	{name="s", index=128, line=17, column=3, role=Assigned, code=Ordinary}
+uses	33	{name="s", index=130, line=17, column=7, role=Read, code=Ordinary}
+uses	34	{name="x", index=132, line=17, column=11, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=135, line=19, column=1, role=Read, code=Ordinary}
+uses	36	{name="s", index=138, line=19, column=15, role=Read, code=Ordinary}
+uses	37	{name="e", index=143, line=20, column=7, role=Bound, code=Ordinary}
+uses	38	{name="x", index=151, line=21, column=12, role=Bound, code=Ordinary}
+uses	39	{name="e", index=153, line=21, column=17, role=Read, code=Ordinary}
+uses	40	{name="print_line", index=155, line=21, column=20, role=Read, code=Ordinary}
+uses	41	{name="x", index=158, line=21, column=40, role=Read, code=Ordinary}
+uses	42	{name="pairs", index=163, line=22, column=5, role=Bound, code=Ordinary}
+uses	43	{name="x", index=170, line=23, column=12, role=Bound, code=Ordinary}
+uses	44	{name="y", index=183, line=23, column=39, role=Bound, code=Ordinary}
+uses	45	{name="pairs", index=191, line=23, column=54, role=Assigned, code=Ordinary}
+uses	46	{name="pairs", index=193, line=23, column=62, role=Read, code=Ordinary}
+uses	47	{name="x", index=195, line=23, column=70, role=Read, code=Ordinary}
+uses	48	{name="y", index=197, line=23, column=74, role=Read, code=Ordinary}
+uses	49	{name="print_line", index=199, line=24, column=1, role=Read, code=Ordinary}
+uses	50	{name="pairs", index=202, line=24, column=15, role=Read, code=Ordinary}
 constants	8
 constants	0	1
 constants	1	42
@@ -68,8 +62,8 @@ constants	2	61
 constants	3	107
 constants	4	143
 constants	5	151
-constants	6	172
-constants	7	185
+constants	6	170
+constants	7	183
 ghost_names	0
 ghost_fields	0
 loops	7
@@ -77,29 +71,23 @@ loops	0	{first=11, past=39}
 loops	1	{first=39, past=53}
 loops	2	{first=58, past=88}
 loops	3	{first=104, past=135}
-loops	4	{first=148, past=164}
-loops	5	{first=182, past=201}
-loops	6	{first=169, past=201}
+loops	4	{first=148, past=162}
+loops	5	{first=180, past=199}
+loops	6	{first=167, past=199}
 bodies	0
 loop_bodies	7
 loop_bodies	0	{line=5, first=27, past=39}
 loop_bodies	1	{line=6, first=46, past=53}
 loop_bodies	2	{line=8, first=65, past=88}
 loop_bodies	3	{line=14, first=111, past=135}
-loop_bodies	4	{line=21, first=155, past=164}
-loop_bodies	5	{line=23, first=193, past=201}
-loop_bodies	6	{line=23, first=182, past=201}
-sites	10
-sites	0	{index=29, kind=Called("log")}
-sites	1	{index=48, kind=Called("log")}
-sites	2	{index=74, kind=Called("push")}
-sites	3	{index=83, kind=GrownBy("n")}
-sites	4	{index=90, kind=Called("log")}
-sites	5	{index=130, kind=GrownBy("s")}
-sites	6	{index=137, kind=Called("log")}
-sites	7	{index=157, kind=Called("log")}
-sites	8	{index=195, kind=GrownBy("pairs")}
-sites	9	{index=203, kind=Called("log")}
+loop_bodies	4	{line=21, first=155, past=162}
+loop_bodies	5	{line=23, first=191, past=199}
+loop_bodies	6	{line=23, first=180, past=199}
+sites	4
+sites	0	{index=74, kind=Called("push")}
+sites	1	{index=83, kind=GrownBy("n")}
+sites	2	{index=130, kind=GrownBy("s")}
+sites	3	{index=193, kind=GrownBy("pairs")}
 cost_claims	0
 loop_claims	0
 sizes	0

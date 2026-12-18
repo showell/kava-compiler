@@ -13,4 +13,4 @@ function f(rs                 , xs       )                             {
            
                                                                  
  
-console.log(f({ length: 3 }, [1, 2]));
+print_line(`${f({ length: 3 }, [1, 2])}`);

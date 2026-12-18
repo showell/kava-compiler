@@ -50,19 +50,23 @@ a	10	at	8	1
 a	9	2	Local	0	1
 n	1	statements	Expression
 n	16	1	Call
-n	17	1	Member
-n	18	1	Name
-a	19	1	console
-a	19	2	Global	0
-a	19	3	13	1
-a	18	2	log
-a	18	3	13	8
+n	17	1	Name
+a	18	1	print_line
+a	18	2	Global	19
+a	18	3	13	1
 n	17	2	Single
-n	20	1	Call
+n	19	1	Template
+a	20	1	
+a	20	1	 
+a	20	1	 
+a	20	1	 
+a	20	1	 
+a	20	1	
+n	20	2	Call
 n	21	1	Name
 a	22	1	powI32
 a	22	2	Local	0	0
-a	22	3	13	13
+a	22	3	13	15
 n	21	2	Single
 n	23	1	Number
 a	24	1	4000000000000000
@@ -71,475 +75,496 @@ n	21	2	Single
 n	25	1	Number
 a	26	1	4024000000000000
 a	26	2	Integer
-a	21	3	13	19
-n	17	2	Single
-n	27	1	Call
-n	28	1	Name
-a	29	1	powI32
-a	29	2	Local	0	0
-a	29	3	13	28
-n	28	2	Single
-n	30	1	Number
-a	31	1	4014000000000000
-a	31	2	Integer
-n	28	2	Single
-n	32	1	Number
-a	33	1	0000000000000000
-a	33	2	Integer
-a	28	3	13	34
-n	17	2	Single
-n	34	1	Call
-n	35	1	Name
-a	36	1	powI32
-a	36	2	Local	0	0
-a	36	3	13	42
-n	35	2	Single
+a	21	3	13	21
+n	20	2	Call
+n	27	1	Name
+a	28	1	powI32
+a	28	2	Local	0	0
+a	28	3	13	32
+n	27	2	Single
+n	29	1	Number
+a	30	1	4014000000000000
+a	30	2	Integer
+n	27	2	Single
+n	31	1	Number
+a	32	1	0000000000000000
+a	32	2	Integer
+a	27	3	13	38
+n	20	2	Call
+n	33	1	Name
+a	34	1	powI32
+a	34	2	Local	0	0
+a	34	3	13	48
+n	33	2	Single
+n	35	1	Number
+a	36	1	401c000000000000
+a	36	2	Integer
+n	33	2	Single
 n	37	1	Number
-a	38	1	401c000000000000
+a	38	1	3ff0000000000000
 a	38	2	Integer
-n	35	2	Single
-n	39	1	Number
-a	40	1	3ff0000000000000
-a	40	2	Integer
-a	35	3	13	48
-n	17	2	Single
-n	41	1	Call
-n	42	1	Name
-a	43	1	powI32
-a	43	2	Local	0	0
-a	43	3	13	56
-n	42	2	Single
-n	44	1	Number
-a	45	1	0000000000000000
-a	45	2	Integer
-n	42	2	Single
-n	46	1	Number
-a	47	1	0000000000000000
-a	47	2	Integer
-a	42	3	13	62
-n	17	2	Single
-n	48	1	Call
-n	49	1	Name
-a	50	1	powI32
-a	50	2	Local	0	0
-a	50	3	13	70
-n	49	2	Single
-n	51	1	Unary
-a	52	1	Negate
-n	52	2	Number
-a	53	1	4008000000000000
-a	53	2	Integer
-a	52	3	13	77
-n	49	2	Single
-n	54	1	Number
-a	55	1	4008000000000000
-a	55	2	Integer
-a	49	3	13	76
-a	17	3	13	12
+a	33	3	13	54
+n	20	2	Call
+n	39	1	Name
+a	40	1	powI32
+a	40	2	Local	0	0
+a	40	3	13	64
+n	39	2	Single
+n	41	1	Number
+a	42	1	0000000000000000
+a	42	2	Integer
+n	39	2	Single
+n	43	1	Number
+a	44	1	0000000000000000
+a	44	2	Integer
+a	39	3	13	70
+n	20	2	Call
+n	45	1	Name
+a	46	1	powI32
+a	46	2	Local	0	0
+a	46	3	13	80
+n	45	2	Single
+n	47	1	Unary
+a	48	1	Negate
+n	48	2	Number
+a	49	1	4008000000000000
+a	49	2	Integer
+a	48	3	13	87
+n	45	2	Single
+n	50	1	Number
+a	51	1	4008000000000000
+a	51	2	Integer
+a	45	3	13	86
+a	20	3	13	13
+a	20	3	13	30
+a	20	3	13	46
+a	20	3	13	62
+a	20	3	13	78
+a	17	3	13	11
 n	1	statements	Expression
-n	56	1	Call
-n	57	1	Member
-n	58	1	Name
-a	59	1	console
-a	59	2	Global	0
-a	59	3	14	1
-a	58	2	log
-a	58	3	14	8
+n	52	1	Call
+n	53	1	Name
+a	54	1	print_line
+a	54	2	Global	19
+a	54	3	14	1
+n	53	2	Single
+n	55	1	Template
+a	56	1	
+a	56	1	 
+a	56	1	 
+a	56	1	 
+a	56	1	
+n	56	2	Call
+n	57	1	Name
+a	58	1	powI32
+a	58	2	Local	0	0
+a	58	3	14	15
 n	57	2	Single
-n	60	1	Call
-n	61	1	Name
-a	62	1	powI32
-a	62	2	Local	0	0
-a	62	3	14	13
-n	61	2	Single
-n	63	1	Number
-a	64	1	4000000000000000
-a	64	2	Integer
-n	61	2	Single
+n	59	1	Number
+a	60	1	4000000000000000
+a	60	2	Integer
+n	57	2	Single
+n	61	1	Number
+a	62	1	403e000000000000
+a	62	2	Integer
+a	57	3	14	21
+n	56	2	Call
+n	63	1	Name
+a	64	1	powI32
+a	64	2	Local	0	0
+a	64	3	14	32
+n	63	2	Single
 n	65	1	Number
-a	66	1	403e000000000000
+a	66	1	40e6a08000000000
 a	66	2	Integer
-a	61	3	14	19
-n	57	2	Single
-n	67	1	Call
-n	68	1	Name
-a	69	1	powI32
-a	69	2	Local	0	0
-a	69	3	14	28
-n	68	2	Single
-n	70	1	Number
-a	71	1	40e6a08000000000
-a	71	2	Integer
-n	68	2	Single
-n	72	1	Number
+n	63	2	Single
+n	67	1	Number
+a	68	1	4000000000000000
+a	68	2	Integer
+a	63	3	14	38
+n	56	2	Call
+n	69	1	Name
+a	70	1	powI32
+a	70	2	Local	0	0
+a	70	3	14	52
+n	69	2	Single
+n	71	1	Unary
+a	72	1	Negate
+n	72	2	Number
 a	73	1	4000000000000000
 a	73	2	Integer
-a	68	3	14	34
-n	57	2	Single
-n	74	1	Call
-n	75	1	Name
-a	76	1	powI32
-a	76	2	Local	0	0
-a	76	3	14	46
-n	75	2	Single
-n	77	1	Unary
-a	78	1	Negate
-n	78	2	Number
-a	79	1	4000000000000000
-a	79	2	Integer
-a	78	3	14	53
-n	75	2	Single
-n	80	1	Number
-a	81	1	403f000000000000
-a	81	2	Integer
-a	75	3	14	52
-n	57	2	Single
-n	82	1	Binary
-a	83	1	Power
-n	83	2	Call
-n	84	1	Name
-a	85	1	powI32
-a	85	2	Local	0	0
-a	85	3	14	62
-n	84	2	Single
-n	86	1	Number
-a	87	1	4000000000000000
-a	87	2	Integer
-n	84	2	Single
-n	88	1	Number
-a	89	1	4000000000000000
-a	89	2	Integer
-a	84	3	14	68
-n	83	3	Number
-a	90	1	402e000000000000
-a	90	2	Integer
-a	83	4	14	75
-a	57	3	14	12
+a	72	3	14	59
+n	69	2	Single
+n	74	1	Number
+a	75	1	403f000000000000
+a	75	2	Integer
+a	69	3	14	58
+n	56	2	Binary
+a	76	1	Power
+n	76	2	Call
+n	77	1	Name
+a	78	1	powI32
+a	78	2	Local	0	0
+a	78	3	14	70
+n	77	2	Single
+n	79	1	Number
+a	80	1	4000000000000000
+a	80	2	Integer
+n	77	2	Single
+n	81	1	Number
+a	82	1	4000000000000000
+a	82	2	Integer
+a	77	3	14	76
+n	76	3	Number
+a	83	1	402e000000000000
+a	83	2	Integer
+a	76	4	14	83
+a	56	3	14	13
+a	56	3	14	30
+a	56	3	14	50
+a	56	3	14	68
+a	53	3	14	11
 n	1	statements	Expression
-n	91	1	Call
-n	92	1	Member
-n	93	1	Name
-a	94	1	console
-a	94	2	Global	0
-a	94	3	16	1
-a	93	2	log
-a	93	3	16	8
-n	92	2	Single
-n	95	1	Call
+n	84	1	Call
+n	85	1	Name
+a	86	1	print_line
+a	86	2	Global	19
+a	86	3	16	1
+n	85	2	Single
+n	87	1	Template
+a	88	1	
+a	88	1	 
+a	88	1	 
+a	88	1	 
+a	88	1	 
+a	88	1	
+n	88	2	Call
+n	89	1	Name
+a	90	1	powI32
+a	90	2	Local	0	0
+a	90	3	16	15
+n	89	2	Single
+n	91	1	Number
+a	92	1	3ff0000000000000
+a	92	2	Integer
+n	89	2	Single
+n	93	1	Unary
+a	94	1	Negate
+n	94	2	Number
+a	95	1	4014000000000000
+a	95	2	Integer
+a	94	3	16	25
+a	89	3	16	21
+n	88	2	Call
 n	96	1	Name
 a	97	1	powI32
 a	97	2	Local	0	0
-a	97	3	16	13
+a	97	3	16	32
 n	96	2	Single
-n	98	1	Number
-a	99	1	3ff0000000000000
-a	99	2	Integer
+n	98	1	Unary
+a	99	1	Negate
+n	99	2	Number
+a	100	1	3ff0000000000000
+a	100	2	Integer
+a	99	3	16	39
 n	96	2	Single
-n	100	1	Unary
-a	101	1	Negate
-n	101	2	Number
-a	102	1	4014000000000000
-a	102	2	Integer
-a	101	3	16	23
-a	96	3	16	19
-n	92	2	Single
-n	103	1	Call
+n	101	1	Unary
+a	102	1	Negate
+n	102	2	Number
+a	103	1	4008000000000000
+a	103	2	Integer
+a	102	3	16	43
+a	96	3	16	38
+n	88	2	Call
 n	104	1	Name
 a	105	1	powI32
 a	105	2	Local	0	0
-a	105	3	16	28
+a	105	3	16	50
 n	104	2	Single
 n	106	1	Unary
 a	107	1	Negate
 n	107	2	Number
 a	108	1	3ff0000000000000
 a	108	2	Integer
-a	107	3	16	35
+a	107	3	16	57
 n	104	2	Single
 n	109	1	Unary
 a	110	1	Negate
 n	110	2	Number
-a	111	1	4008000000000000
+a	111	1	4010000000000000
 a	111	2	Integer
-a	110	3	16	39
-a	104	3	16	34
-n	92	2	Single
-n	112	1	Call
-n	113	1	Name
-a	114	1	powI32
-a	114	2	Local	0	0
-a	114	3	16	44
-n	113	2	Single
-n	115	1	Unary
-a	116	1	Negate
-n	116	2	Number
-a	117	1	3ff0000000000000
-a	117	2	Integer
-a	116	3	16	51
-n	113	2	Single
-n	118	1	Unary
-a	119	1	Negate
-n	119	2	Number
-a	120	1	4010000000000000
-a	120	2	Integer
-a	119	3	16	55
-a	113	3	16	50
-n	92	2	Single
-n	121	1	Call
-n	122	1	Name
-a	123	1	powI64
-a	123	2	Local	0	1
-a	123	3	16	60
-n	122	2	Single
-n	124	1	Number
-a	125	1	3ff0000000000000
-a	125	2	Integer
-n	122	2	Single
-n	126	1	Unary
-a	127	1	Negate
-n	127	2	Number
-a	128	1	401c000000000000
-a	128	2	Integer
-a	127	3	16	70
-a	122	3	16	66
-n	92	2	Single
-n	129	1	Call
-n	130	1	Name
-a	131	1	powI64
-a	131	2	Local	0	1
-a	131	3	16	75
-n	130	2	Single
-n	132	1	Unary
-a	133	1	Negate
-n	133	2	Number
-a	134	1	3ff0000000000000
-a	134	2	Integer
-a	133	3	16	82
-n	130	2	Single
-n	135	1	Unary
-a	136	1	Negate
-n	136	2	Number
-a	137	1	3ff0000000000000
-a	137	2	Integer
-a	136	3	16	86
-a	130	3	16	81
-a	92	3	16	12
+a	110	3	16	61
+a	104	3	16	56
+n	88	2	Call
+n	112	1	Name
+a	113	1	powI64
+a	113	2	Local	0	1
+a	113	3	16	68
+n	112	2	Single
+n	114	1	Number
+a	115	1	3ff0000000000000
+a	115	2	Integer
+n	112	2	Single
+n	116	1	Unary
+a	117	1	Negate
+n	117	2	Number
+a	118	1	401c000000000000
+a	118	2	Integer
+a	117	3	16	78
+a	112	3	16	74
+n	88	2	Call
+n	119	1	Name
+a	120	1	powI64
+a	120	2	Local	0	1
+a	120	3	16	85
+n	119	2	Single
+n	121	1	Unary
+a	122	1	Negate
+n	122	2	Number
+a	123	1	3ff0000000000000
+a	123	2	Integer
+a	122	3	16	92
+n	119	2	Single
+n	124	1	Unary
+a	125	1	Negate
+n	125	2	Number
+a	126	1	3ff0000000000000
+a	126	2	Integer
+a	125	3	16	96
+a	119	3	16	91
+a	88	3	16	13
+a	88	3	16	30
+a	88	3	16	48
+a	88	3	16	66
+a	88	3	16	83
+a	85	3	16	11
 n	1	statements	Expression
-n	138	1	Call
-n	139	1	Member
-n	140	1	Name
-a	141	1	console
-a	141	2	Global	0
-a	141	3	18	1
-a	140	2	log
-a	140	3	18	8
-n	139	2	Single
-n	142	1	Call
-n	143	1	Name
-a	144	1	powI64
-a	144	2	Local	0	1
-a	144	3	18	13
-n	143	2	Single
-n	145	1	Number
-a	146	1	4000000000000000
-a	146	2	Integer
-n	143	2	Single
-n	147	1	Number
-a	148	1	404a000000000000
+n	127	1	Call
+n	128	1	Name
+a	129	1	print_line
+a	129	2	Global	19
+a	129	3	18	1
+n	128	2	Single
+n	130	1	Template
+a	131	1	
+a	131	1	 
+a	131	1	 
+a	131	1	 
+a	131	1	 
+a	131	1	
+n	131	2	Call
+n	132	1	Name
+a	133	1	powI64
+a	133	2	Local	0	1
+a	133	3	18	15
+n	132	2	Single
+n	134	1	Number
+a	135	1	4000000000000000
+a	135	2	Integer
+n	132	2	Single
+n	136	1	Number
+a	137	1	404a000000000000
+a	137	2	Integer
+a	132	3	18	21
+n	131	2	Call
+n	138	1	Name
+a	139	1	powI64
+a	139	2	Local	0	1
+a	139	3	18	32
+n	138	2	Single
+n	140	1	Number
+a	141	1	4008000000000000
+a	141	2	Integer
+n	138	2	Single
+n	142	1	Number
+a	143	1	4040800000000000
+a	143	2	Integer
+a	138	3	18	38
+n	131	2	Call
+n	144	1	Name
+a	145	1	powI64
+a	145	2	Local	0	1
+a	145	3	18	49
+n	144	2	Single
+n	146	1	Unary
+a	147	1	Negate
+n	147	2	Number
+a	148	1	4000000000000000
 a	148	2	Integer
-a	143	3	18	19
-n	139	2	Single
-n	149	1	Call
-n	150	1	Name
-a	151	1	powI64
-a	151	2	Local	0	1
-a	151	3	18	28
-n	150	2	Single
-n	152	1	Number
-a	153	1	4008000000000000
-a	153	2	Integer
-n	150	2	Single
-n	154	1	Number
-a	155	1	4040800000000000
-a	155	2	Integer
-a	150	3	18	34
-n	139	2	Single
-n	156	1	Call
+a	147	3	18	56
+n	144	2	Single
+n	149	1	Number
+a	150	1	404a000000000000
+a	150	2	Integer
+a	144	3	18	55
+n	131	2	Call
+n	151	1	Name
+a	152	1	powI64
+a	152	2	Local	0	1
+a	152	3	18	67
+n	151	2	Single
+n	153	1	Number
+a	154	1	4024000000000000
+a	154	2	Integer
+n	151	2	Single
+n	155	1	Number
+a	156	1	402e000000000000
+a	156	2	Integer
+a	151	3	18	73
+n	131	2	Call
 n	157	1	Name
 a	158	1	powI64
 a	158	2	Local	0	1
-a	158	3	18	43
+a	158	3	18	85
 n	157	2	Single
 n	159	1	Unary
 a	160	1	Negate
 n	160	2	Number
-a	161	1	4000000000000000
+a	161	1	4008000000000000
 a	161	2	Integer
-a	160	3	18	50
+a	160	3	18	92
 n	157	2	Single
 n	162	1	Number
-a	163	1	404a000000000000
+a	163	1	4040800000000000
 a	163	2	Integer
-a	157	3	18	49
-n	139	2	Single
-n	164	1	Call
-n	165	1	Name
-a	166	1	powI64
-a	166	2	Local	0	1
-a	166	3	18	59
-n	165	2	Single
-n	167	1	Number
-a	168	1	4024000000000000
-a	168	2	Integer
-n	165	2	Single
-n	169	1	Number
-a	170	1	402e000000000000
-a	170	2	Integer
-a	165	3	18	65
-n	139	2	Single
-n	171	1	Call
-n	172	1	Name
-a	173	1	powI64
-a	173	2	Local	0	1
-a	173	3	18	75
-n	172	2	Single
-n	174	1	Unary
-a	175	1	Negate
-n	175	2	Number
-a	176	1	4008000000000000
-a	176	2	Integer
-a	175	3	18	82
-n	172	2	Single
-n	177	1	Number
-a	178	1	4040800000000000
-a	178	2	Integer
-a	172	3	18	81
-a	139	3	18	12
+a	157	3	18	91
+a	131	3	18	13
+a	131	3	18	30
+a	131	3	18	47
+a	131	3	18	65
+a	131	3	18	83
+a	128	3	18	11
 n	1	statements	Declare
-a	179	1	Const
-n	179	2	Declarator
-n	180	pattern	Leaf
-n	181	1	ToName
-a	182	1	two
-a	182	2	Local	0	2
-a	182	3	21	7
-n	180	init	Initialized
-n	183	1	Number
-a	184	1	4000000000000000
-a	184	2	Integer
-a	180	at	21	7
+a	164	1	Const
+n	164	2	Declarator
+n	165	pattern	Leaf
+n	166	1	ToName
+a	167	1	two
+a	167	2	Local	0	2
+a	167	3	21	7
+n	165	init	Initialized
+n	168	1	Number
+a	169	1	4000000000000000
+a	169	2	Integer
+a	165	at	21	7
 n	1	statements	Declare
-a	185	1	Const
-n	185	2	Declarator
-n	186	pattern	Leaf
-n	187	1	ToName
-a	188	1	three
-a	188	2	Local	0	3
-a	188	3	22	7
-n	186	init	Initialized
-n	189	1	Number
-a	190	1	4008000000000000
-a	190	2	Integer
-a	186	at	22	7
+a	170	1	Const
+n	170	2	Declarator
+n	171	pattern	Leaf
+n	172	1	ToName
+a	173	1	three
+a	173	2	Local	0	3
+a	173	3	22	7
+n	171	init	Initialized
+n	174	1	Number
+a	175	1	4008000000000000
+a	175	2	Integer
+a	171	at	22	7
 n	1	statements	Declare
-a	191	1	Const
-n	191	2	Declarator
-n	192	pattern	Leaf
-n	193	1	ToName
-a	194	1	literal
-a	194	2	Local	0	4
-a	194	3	23	7
-n	192	init	Initialized
-n	195	1	Binary
-a	196	1	Power
-n	196	2	Number
+a	176	1	Const
+n	176	2	Declarator
+n	177	pattern	Leaf
+n	178	1	ToName
+a	179	1	literal
+a	179	2	Local	0	4
+a	179	3	23	7
+n	177	init	Initialized
+n	180	1	Binary
+a	181	1	Power
+n	181	2	Number
+a	182	1	4000000000000000
+a	182	2	Integer
+n	181	3	Number
+a	183	1	4024000000000000
+a	183	2	Integer
+a	181	4	23	24
+a	177	at	23	7
+n	1	statements	Expression
+n	184	1	Call
+n	185	1	Name
+a	186	1	print_line
+a	186	2	Global	19
+a	186	3	24	1
+n	185	2	Single
+n	187	1	Template
+a	188	1	
+a	188	1	 
+a	188	1	 
+a	188	1	 
+a	188	1	 
+a	188	1	 
+a	188	1	
+n	188	2	Binary
+a	189	1	Power
+n	189	2	Name
+a	190	1	two
+a	190	2	Local	0	2
+a	190	3	24	15
+n	189	3	Number
+a	191	1	4008000000000000
+a	191	2	Integer
+a	189	4	24	19
+n	188	2	Binary
+a	192	1	Power
+n	192	2	Number
+a	193	1	4008000000000000
+a	193	2	Integer
+n	192	3	Name
+a	194	1	two
+a	194	2	Local	0	2
+a	194	3	24	32
+a	192	4	24	29
+n	188	2	Binary
+a	195	1	Power
+n	195	2	Name
+a	196	1	three
+a	196	2	Local	0	3
+a	196	3	24	39
+n	195	3	Number
 a	197	1	4000000000000000
 a	197	2	Integer
-n	196	3	Number
-a	198	1	4024000000000000
-a	198	2	Integer
-a	196	4	23	24
-a	192	at	23	7
-n	1	statements	Expression
-n	199	1	Call
-n	200	1	Member
-n	201	1	Name
-a	202	1	console
-a	202	2	Global	0
-a	202	3	24	1
-a	201	2	log
-a	201	3	24	8
-n	200	2	Single
-n	203	1	Binary
+a	195	4	24	45
+n	188	2	Binary
+a	198	1	Power
+n	198	2	Number
+a	199	1	4000000000000000
+a	199	2	Integer
+n	198	3	Name
+a	200	1	three
+a	200	2	Local	0	3
+a	200	3	24	58
+a	198	4	24	55
+n	188	2	Name
+a	201	1	literal
+a	201	2	Local	0	4
+a	201	3	24	67
+n	188	2	Binary
+a	202	1	Power
+n	202	2	Number
+a	203	1	4000000000000000
+a	203	2	Integer
+n	202	3	Binary
 a	204	1	Power
-n	204	2	Name
-a	205	1	two
-a	205	2	Local	0	2
-a	205	3	24	13
-n	204	3	Number
-a	206	1	4008000000000000
-a	206	2	Integer
-a	204	4	24	17
-n	200	2	Single
-n	207	1	Binary
-a	208	1	Power
-n	208	2	Number
-a	209	1	4008000000000000
-a	209	2	Integer
-n	208	3	Name
-a	210	1	two
-a	210	2	Local	0	2
-a	210	3	24	28
-a	208	4	24	25
-n	200	2	Single
-n	211	1	Binary
-a	212	1	Power
-n	212	2	Name
-a	213	1	three
-a	213	2	Local	0	3
-a	213	3	24	33
-n	212	3	Number
-a	214	1	4000000000000000
-a	214	2	Integer
-a	212	4	24	39
-n	200	2	Single
-n	215	1	Binary
-a	216	1	Power
-n	216	2	Number
-a	217	1	4000000000000000
-a	217	2	Integer
-n	216	3	Name
-a	218	1	three
-a	218	2	Local	0	3
-a	218	3	24	50
-a	216	4	24	47
-n	200	2	Single
-n	219	1	Name
-a	220	1	literal
-a	220	2	Local	0	4
-a	220	3	24	57
-n	200	2	Single
-n	221	1	Binary
-a	222	1	Power
-n	222	2	Number
-a	223	1	4000000000000000
-a	223	2	Integer
-n	222	3	Binary
-a	224	1	Power
-n	224	2	Number
-a	225	1	4008000000000000
-a	225	2	Integer
-n	224	3	Name
-a	226	1	two
-a	226	2	Local	0	2
-a	226	3	24	76
-a	224	4	24	73
-a	222	4	24	68
-a	200	3	24	12
+n	204	2	Number
+a	205	1	4008000000000000
+a	205	2	Integer
+n	204	3	Name
+a	206	1	two
+a	206	2	Local	0	2
+a	206	3	24	88
+a	204	4	24	85
+a	202	4	24	80
+a	188	3	24	13
+a	188	3	24	25
+a	188	3	24	37
+a	188	3	24	51
+a	188	3	24	65
+a	188	3	24	76
+a	185	3	24	11
 n	1	scoping	Scoped
-a	227	1	powI32
-a	227	1	powI64
-a	227	1	two
-a	227	1	three
-a	227	1	literal
+a	207	1	powI32
+a	207	1	powI64
+a	207	1	two
+a	207	1	three
+a	207	1	literal
 a	1	capture	Captures

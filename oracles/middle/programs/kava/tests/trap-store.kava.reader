@@ -16,7 +16,7 @@ checked_edits	5	{start=266, end=266, text=" if (!($kava_is_i64(result))) $kava_f
 checked_edits	6	{start=277, end=284, text=""}
 checked_edits	7	{start=294, end=294, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (trap-store.kava, line 8)\");"}
 body_wraps	0
-uses	22
+uses	20
 uses	0	{name="put", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=4, column=14, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=4, column=25, role=Bound, code=Ordinary}
@@ -27,18 +27,16 @@ uses	6	{name="v", index=25, line=5, column=11, role=Read, code=Ordinary}
 uses	7	{name="xs", index=28, line=6, column=10, role=Read, code=Ordinary}
 uses	8	{name="length", index=30, line=6, column=13, role=Field, code=Ordinary}
 uses	9	{name="xs", index=34, line=8, column=7, role=Bound, code=Ordinary}
-uses	10	{name="console", index=46, line=9, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=48, line=9, column=9, role=Field, code=Ordinary}
-uses	12	{name="put", index=50, line=9, column=13, role=Read, code=Ordinary}
-uses	13	{name="xs", index=52, line=9, column=17, role=Read, code=Ordinary}
-uses	14	{name="put", index=59, line=9, column=28, role=Read, code=Ordinary}
-uses	15	{name="xs", index=61, line=9, column=32, role=Read, code=Ordinary}
-uses	16	{name="xs", index=68, line=9, column=43, role=Read, code=Ordinary}
-uses	17	{name="join", index=70, line=9, column=46, role=Field, code=Ordinary}
-uses	18	{name="console", index=76, line=10, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=78, line=10, column=9, role=Field, code=Ordinary}
-uses	20	{name="put", index=80, line=10, column=13, role=Read, code=Ordinary}
-uses	21	{name="xs", index=82, line=10, column=17, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=46, line=9, column=1, role=Read, code=Ordinary}
+uses	11	{name="put", index=49, line=9, column=15, role=Read, code=Ordinary}
+uses	12	{name="xs", index=51, line=9, column=19, role=Read, code=Ordinary}
+uses	13	{name="put", index=58, line=9, column=32, role=Read, code=Ordinary}
+uses	14	{name="xs", index=60, line=9, column=36, role=Read, code=Ordinary}
+uses	15	{name="xs", index=67, line=9, column=49, role=Read, code=Ordinary}
+uses	16	{name="join", index=69, line=9, column=52, role=Field, code=Ordinary}
+uses	17	{name="print_line", index=76, line=10, column=1, role=Read, code=Ordinary}
+uses	18	{name="put", index=79, line=10, column=15, role=Read, code=Ordinary}
+uses	19	{name="xs", index=81, line=10, column=19, role=Read, code=Ordinary}
 constants	1
 constants	0	34
 ghost_names	0
@@ -47,10 +45,8 @@ loops	0
 bodies	1
 bodies	0	{first=20, past=32}
 loop_bodies	0
-sites	3
-sites	0	{index=48, kind=Called("log")}
-sites	1	{index=70, kind=Called("join")}
-sites	2	{index=78, kind=Called("log")}
+sites	1
+sites	0	{index=69, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

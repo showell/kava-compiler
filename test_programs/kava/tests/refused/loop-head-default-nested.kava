@@ -6,4 +6,4 @@ function firsts(grid: i64[][]): i64 {
   for (const [[a] = [0]] of grid) t += a;
   return t;
 }
-console.log(firsts([[1]]));
+print_line(`${firsts([[1]])}`);

@@ -25,7 +25,7 @@ checked_edits	12	{start=1509, end=1514, text=""}
 checked_edits	13	{start=1569, end=1575, text="{ const result ="}
 checked_edits	14	{start=1585, end=1585, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 62)\"); return result; }"}
 body_wraps	0
-uses	79
+uses	82
 uses	0	{name="XS", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="first", index=16, line=8, column=10, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=18, line=8, column=16, role=Bound, code=Ordinary}
@@ -93,18 +93,21 @@ uses	63	{name="a", index=262, line=66, column=3, role=Updated, code=Ordinary}
 uses	64	{name="YS", index=264, line=66, column=9, role=Read, code=Ordinary}
 uses	65	{name="a", index=267, line=67, column=10, role=Read, code=Ordinary}
 uses	66	{name="length", index=269, line=67, column=12, role=Field, code=Ordinary}
-uses	67	{name="console", index=272, line=70, column=1, role=Read, code=Ordinary}
-uses	68	{name="log", index=274, line=70, column=9, role=Field, code=Ordinary}
-uses	69	{name="first", index=276, line=70, column=13, role=Read, code=Ordinary}
-uses	70	{name="scaled", index=283, line=70, column=25, role=Read, code=Ordinary}
-uses	71	{name="unpacked", index=288, line=70, column=36, role=Read, code=Ordinary}
-uses	72	{name="walked", index=292, line=70, column=48, role=Read, code=Ordinary}
-uses	73	{name="summed", index=296, line=70, column=58, role=Read, code=Ordinary}
-uses	74	{name="console", index=301, line=71, column=1, role=Read, code=Ordinary}
-uses	75	{name="log", index=303, line=71, column=9, role=Field, code=Ordinary}
-uses	76	{name="thrown", index=305, line=71, column=13, role=Read, code=Ordinary}
-uses	77	{name="chained", index=309, line=71, column=23, role=Read, code=Ordinary}
-uses	78	{name="joined", index=318, line=71, column=40, role=Read, code=Ordinary}
+uses	67	{name="print_untyped", index=272, line=70, column=1, role=Read, code=Ordinary}
+uses	68	{name="first", index=274, line=70, column=15, role=Read, code=Ordinary}
+uses	69	{name="scaled", index=281, line=70, column=27, role=Read, code=Ordinary}
+uses	70	{name="unpacked", index=286, line=70, column=38, role=Read, code=Ordinary}
+uses	71	{name="walked", index=290, line=70, column=50, role=Read, code=Ordinary}
+uses	72	{name="summed", index=294, line=70, column=60, role=Read, code=Ordinary}
+uses	73	{name="print_untyped", index=299, line=71, column=1, role=Read, code=Ordinary}
+uses	74	{name="thrown", index=301, line=71, column=15, role=Read, code=Ordinary}
+uses	75	{name="chained", index=305, line=71, column=25, role=Read, code=Ordinary}
+uses	76	{name="joined", index=314, line=71, column=42, role=Read, code=Ordinary}
+uses	77	{name="print_untyped", index=320, line=72, column=10, role=Bound, code=Ordinary}
+uses	78	{name="values", index=323, line=72, column=27, role=Bound, code=Ordinary}
+uses	79	{name="print_line", index=326, line=73, column=3, role=Read, code=Ordinary}
+uses	80	{name="values", index=328, line=73, column=14, role=Read, code=Ordinary}
+uses	81	{name="join", index=330, line=73, column=21, role=Field, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	53
@@ -113,7 +116,7 @@ constants	3	232
 ghost_names	0
 ghost_fields	0
 loops	0
-bodies	12
+bodies	13
 bodies	0	{first=27, past=33}
 bodies	1	{first=40, past=45}
 bodies	2	{first=51, past=76}
@@ -126,8 +129,9 @@ bodies	8	{first=156, past=174}
 bodies	9	{first=180, past=205}
 bodies	10	{first=218, past=230}
 bodies	11	{first=249, past=271}
+bodies	12	{first=326, past=336}
 loop_bodies	0
-sites	10
+sites	9
 sites	0	{index=89, kind=Called("forEach")}
 sites	1	{index=100, kind=GrownBy("total")}
 sites	2	{index=111, kind=Called("forEach")}
@@ -136,12 +140,11 @@ sites	4	{index=129, kind=Called("forEach")}
 sites	5	{index=139, kind=GrownBy("total")}
 sites	6	{index=159, kind=Called("reduce")}
 sites	7	{index=220, kind=Called("push")}
-sites	8	{index=274, kind=Called("log")}
-sites	9	{index=303, kind=Called("log")}
+sites	8	{index=330, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	8
+functions	9
 functions	0	{name="first", first=27, past=33}
 functions	1	{name="scaled", first=40, past=45}
 functions	2	{name="unpacked", first=51, past=76}
@@ -150,7 +153,8 @@ functions	4	{name="summed", first=156, past=174}
 functions	5	{name="thrown", first=180, past=205}
 functions	6	{name="chained", first=218, past=230}
 functions	7	{name="joined", first=249, past=271}
-bodies_typed	12
+functions	8	{name="print_untyped", first=326, past=336}
+bodies_typed	13
 bodies_typed	0	{first=27, past=33, typed=true}
 bodies_typed	1	{first=40, past=45, typed=false}
 bodies_typed	2	{first=51, past=76, typed=false}
@@ -163,6 +167,7 @@ bodies_typed	8	{first=156, past=174, typed=false}
 bodies_typed	9	{first=180, past=205, typed=false}
 bodies_typed	10	{first=218, past=230, typed=true}
 bodies_typed	11	{first=249, past=271, typed=true}
+bodies_typed	12	{first=326, past=336, typed=false}
 edge_guards	2
 edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=8}]}
 edge_guards	1	{name="chained", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=54}]}

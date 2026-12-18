@@ -2,5 +2,5 @@
 // An item read past an `i64[]`'s words traps before it lands, as an array
 // of numbers' does.
 const xs = [1, 2, 3];
-console.log(xs[2]);
-console.log(xs[3]);
+console.log(`${xs[2]}`);
+console.log(`${xs[3]}`);

@@ -13,4 +13,4 @@ function big(): i32 {
 }
 
 small = big;
-console.log(digit16(small()));
+print_line(`${digit16(small())}`);

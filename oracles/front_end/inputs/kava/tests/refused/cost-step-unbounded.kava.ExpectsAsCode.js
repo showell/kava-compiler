@@ -9,4 +9,4 @@ function strided(n     , step     )                                             
                 
  
 
-console.log(strided(6, 2));
+print_line(`${strided(6, 2)}`);

@@ -8,6 +8,6 @@ function main(): void {
   items.push(9007199254740991);
   let sum: i64 = 0;
   for (const x of items) sum = sum + divTrunc(x, 2);
-  console.log(sum, items.length, items[3]);
+  print_line(`${sum} ${items.length} ${items[3]}`);
 }
 main();

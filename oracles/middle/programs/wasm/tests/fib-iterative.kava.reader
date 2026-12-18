@@ -3,7 +3,7 @@ file	"fib-iterative.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	28
+uses	26
 uses	0	{name="fib", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=2, column=14, role=Bound, code=Ordinary}
 uses	2	{name="a", index=7, line=3, column=7, role=Bound, code=Ordinary}
@@ -23,15 +23,13 @@ uses	15	{name="a", index=48, line=10, column=10, role=Read, code=Ordinary}
 uses	16	{name="n", index=54, line=12, column=10, role=Bound, code=Ordinary}
 uses	17	{name="n", index=58, line=12, column=17, role=Read, code=Ordinary}
 uses	18	{name="n", index=62, line=12, column=27, role=Updated, code=Ordinary}
-uses	19	{name="console", index=67, line=13, column=3, role=Read, code=Ordinary}
-uses	20	{name="log", index=69, line=13, column=11, role=Field, code=Ordinary}
-uses	21	{name="n", index=71, line=13, column=15, role=Read, code=Ordinary}
-uses	22	{name="fib", index=73, line=13, column=18, role=Read, code=Ordinary}
-uses	23	{name="n", index=75, line=13, column=22, role=Read, code=Ordinary}
-uses	24	{name="console", index=80, line=15, column=1, role=Read, code=Ordinary}
-uses	25	{name="log", index=82, line=15, column=9, role=Field, code=Ordinary}
-uses	26	{name="fib", index=84, line=15, column=13, role=Read, code=Ordinary}
-uses	27	{name="fib", index=89, line=15, column=24, role=Read, code=Ordinary}
+uses	19	{name="print_line", index=67, line=13, column=3, role=Read, code=Ordinary}
+uses	20	{name="n", index=70, line=13, column=17, role=Read, code=Ordinary}
+uses	21	{name="fib", index=72, line=13, column=22, role=Read, code=Ordinary}
+uses	22	{name="n", index=74, line=13, column=26, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=80, line=15, column=1, role=Read, code=Ordinary}
+uses	24	{name="fib", index=83, line=15, column=15, role=Read, code=Ordinary}
+uses	25	{name="fib", index=88, line=15, column=28, role=Read, code=Ordinary}
 constants	1
 constants	0	32
 ghost_names	0
@@ -44,10 +42,8 @@ bodies	0	{first=6, past=50}
 loop_bodies	2
 loop_bodies	0	{line=5, first=30, past=47}
 loop_bodies	1	{line=12, first=66, past=80}
-sites	3
+sites	1
 sites	0	{index=62, kind=Grown("n")}
-sites	1	{index=69, kind=Called("log")}
-sites	2	{index=82, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

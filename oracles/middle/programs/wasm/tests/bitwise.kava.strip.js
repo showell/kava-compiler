@@ -4,7 +4,7 @@
 // infinities (0), shift counts past 31 and negative (modulo 32), and `>>>`
 // read unsigned.
 function show(a, b) {
-  console.log(a & b, a | b, a ^ b, a << b, a >> b, a >>> b, ~a, ~b);
+  console.log(`${a & b} ${a | b} ${a ^ b} ${a << b} ${a >> b} ${a >>> b} ${~a} ${~b}`);
 }
 
 show(12, 10);
@@ -34,7 +34,7 @@ function hash(n) {
   }
   return h;
 }
-console.log(hash(10), hash(1000));
+console.log(`${hash(10)} ${hash(1000)}`);
 
 function bits(x) {
   let count = 0;
@@ -44,7 +44,7 @@ function bits(x) {
   }
   return count;
 }
-console.log(bits(0), bits(255), bits(-1), bits(2863311530));
+console.log(`${bits(0)} ${bits(255)} ${bits(-1)} ${bits(2863311530)}`);
 let flags = 0;
 flags |= 4;
 flags |= 1;
@@ -52,4 +52,4 @@ flags &= ~4;
 flags ^= 8;
 flags <<= 2;
 flags >>= 1;
-console.log(flags, flags >>> 0, ~~-5.9, 1 << 31, (1 << 31) >>> 0);
+console.log(`${flags} ${flags >>> 0} ${~~-5.9} ${1 << 31} ${(1 << 31) >>> 0}`);

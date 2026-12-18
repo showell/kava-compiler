@@ -4,5 +4,5 @@ function quotient(a, b) {
   return Math.trunc((a) / ( b));
 }
 
-console.log(quotient(-7, 2));
-console.log(quotient(7, 0));
+console.log(`${quotient(-7, 2)}`);
+console.log(`${quotient(7, 0)}`);

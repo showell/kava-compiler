@@ -1,5 +1,5 @@
 // An item read at -1 traps; at 0 it reads.
 const xs: number[] = [1.5, 2];
 const i: i64 = -1;
-console.log(xs[i + 1]);
-console.log(xs[i]);
+print_line(`${xs[i + 1]}`);
+print_line(`${xs[i]}`);

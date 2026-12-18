@@ -4,10 +4,10 @@
 // read it.
 function show(label, o) {
   const ks = Object.keys(o);
-  console.log(label, ks, ks.length, Object.values(o), Object.entries(o).length);
+  print_line(`${label} ${ks} ${ks.length} ${Object.values(o)} ${Object.entries(o).length}`);
   const seen = [];
   for (const [k, v] of Object.entries(o)) seen.push(k + "=" + v);
-  console.log(label, seen.join(","), o);
+  print_line(`${label} ${seen.join(",")} ${o}`);
 }
 
 show("named", { a: 1, b: 2, c: 3 });
@@ -42,10 +42,10 @@ big[2] = "two";
 big.last = true;
 big[9] = "nine";
 show("big", big);
-console.log(big.k0, big.k11, big[2], big[5], big[9], big.last, big["5"]);
+print_line(`${big.k0} ${big.k11} ${big[2]} ${big[5]} ${big[9]} ${big.last} ${big["5"]}`);
 big[5] = "FIVE";
 big.k3 = 33;
-console.log(Object.keys(big).length, big[5], big.k3);
+print_line(`${Object.keys(big).length} ${big[5]} ${big.k3}`);
 
 // A key written again stays where it was.
 const again = { a: 1 };
@@ -78,13 +78,13 @@ const q = new Q();
 q[3] = "x";
 q[0] = 10;
 q.e = 5;
-console.log(q.sum(), q instanceof P, q instanceof Q, q[0], q[3], q.a, q.d, q.e);
+print_line(`${q.sum()} ${q instanceof P} ${q instanceof Q} ${q[0]} ${q[3]} ${q.a} ${q.d} ${q.e}`);
 const e = new Error("boom");
 e[1] = 1;
 e[0] = 0;
-console.log(e.message, e.name, e[0], e[1]);
+print_line(`${e.message} ${e.name} ${e[0]} ${e[1]}`);
 try {
   throw e;
 } catch (x) {
-  console.log(x.message, x[1]);
+  print_line(`${x.message} ${x[1]}`);
 }

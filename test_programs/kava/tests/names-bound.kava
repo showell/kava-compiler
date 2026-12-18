@@ -9,9 +9,9 @@ function keep(own text: string[]): number {
 own let x: string[] = ["a"];
 {
   const x: string[] = ["b"];
-  console.log(x.length);
+  print_line(`${x.length}`);
 }
-console.log(keep(own x));
+print_line(`${keep(own x)}`);
 
 // The block's `f` is called early; the top-level `f`, after `K`.
 function f(): number {
@@ -19,17 +19,17 @@ function f(): number {
 }
 {
   const f = (): number => 1;
-  console.log(f());
+  print_line(`${f()}`);
 }
 const K: number = 5;
-console.log(f());
+print_line(`${f()}`);
 
 // A body that declares a name the `ensures` doesn't read.
 function g(n: i32): i32 requires 0 <= n && n <= 10 ensures 0 <= result && result <= n {
   {
     const m: i32 = 1000;
-    console.log(m);
+    print_line(`${m}`);
   }
   return n;
 }
-console.log(g(4));
+print_line(`${g(4)}`);

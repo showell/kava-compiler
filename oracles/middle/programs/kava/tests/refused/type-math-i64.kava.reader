@@ -9,15 +9,14 @@ checked_edits	1	{start=528, end=528, text=" if (!($kava_is_i64(n))) $kava_fail(\
 checked_edits	2	{start=536, end=544, text=""}
 checked_edits	3	{start=560, end=560, text=" if (!(typeof r === \"number\")) $kava_fail(\"kava: type r: number failed (type-math-i64.kava, line 6)\");"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="n", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="r", index=8, line=6, column=7, role=Bound, code=Ordinary}
 uses	2	{name="Math", index=12, line=6, column=19, role=Read, code=Ordinary}
 uses	3	{name="sqrt", index=14, line=6, column=24, role=Field, code=Ordinary}
 uses	4	{name="n", index=16, line=6, column=29, role=Read, code=Ordinary}
-uses	5	{name="console", index=19, line=7, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=21, line=7, column=9, role=Field, code=Ordinary}
-uses	7	{name="r", index=23, line=7, column=13, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=19, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="r", index=22, line=7, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	8
@@ -26,9 +25,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=14, kind=Called("sqrt")}
-sites	1	{index=21, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

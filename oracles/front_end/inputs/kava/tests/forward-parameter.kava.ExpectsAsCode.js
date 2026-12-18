@@ -11,4 +11,4 @@ const LIMIT      = 3;
 function draw()      {
   return LIMIT;
 }
-console.log(SHOWN, draw());
+print_line(`${SHOWN} ${draw()}`);

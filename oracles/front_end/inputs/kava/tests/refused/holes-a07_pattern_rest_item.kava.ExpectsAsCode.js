@@ -4,4 +4,4 @@ function g()      {
   [...grid[3]] = [1];
   return grid.length;
 }
-console.log(g());
+print_line(`${g()}`);

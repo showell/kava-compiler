@@ -13,17 +13,17 @@ function squares(a) {
 function main() {
   const wide = [1, 2, 3];
   wide[1] = 100;
-  console.log(wide, wide[1] % 7);
+  console.log(`${wide} ${wide[1] % 7}`);
   const grown = [1, 2];
   grown[0] = grown[1] + 5;
-  console.log(grown, Math.floor(grown[0] / grown[1]));
+  console.log(`${grown} ${Math.floor(grown[0] / grown[1])}`);
   const halves = [2, 4];
   halves.push(0.5);
-  console.log(halves.length, halves[2] * 4, halves[0] + halves[1]);
+  console.log(`${halves.length} ${halves[2] * 4} ${halves[0] + halves[1]}`);
   const kept = [9, 8, 7];
   const box = { kept };
-  console.log(box.kept[2], kept.join("-"), typeof kept);
-  console.log(squares([1, 2]) + squares([1000, 2000]));
+  console.log(`${box.kept[2]} ${kept.join("-")} ${typeof kept}`);
+  console.log(`${squares([1, 2]) + squares([1000, 2000])}`);
 }
 
 main();

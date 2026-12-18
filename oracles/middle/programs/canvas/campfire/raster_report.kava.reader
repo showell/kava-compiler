@@ -19,7 +19,7 @@ checked_edits	8	{start=609, end=609, text=" if (!((Array.isArray(result) && resu
 checked_edits	9	{start=624, end=634, text=""}
 checked_edits	10	{start=646, end=646, text=" if (!((Array.isArray(lines) && lines.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type lines: string[] failed (raster_report.kava, line 17)\");"}
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="report", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="out", index=10, line=8, column=8, role=Bound, code=Ordinary}
 uses	2	{name="hand_cases", index=16, line=8, column=24, role=Read, code=Ordinary}
@@ -41,9 +41,8 @@ uses	17	{name="lines", index=87, line=17, column=7, role=Bound, code=Ordinary}
 uses	18	{name="report", index=93, line=17, column=25, role=Read, code=Ordinary}
 uses	19	{name="l", index=100, line=18, column=12, role=Bound, code=Ordinary}
 uses	20	{name="lines", index=102, line=18, column=17, role=Read, code=Ordinary}
-uses	21	{name="console", index=104, line=18, column=24, role=Read, code=Ordinary}
-uses	22	{name="log", index=106, line=18, column=32, role=Field, code=Ordinary}
-uses	23	{name="l", index=108, line=18, column=36, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=104, line=18, column=24, role=Read, code=Ordinary}
+uses	22	{name="l", index=107, line=18, column=38, role=Read, code=Ordinary}
 constants	6
 constants	0	10
 constants	1	21
@@ -61,9 +60,8 @@ bodies	0	{first=9, past=85}
 loop_bodies	2
 loop_bodies	0	{line=10, first=40, past=82}
 loop_bodies	1	{line=18, first=104, past=111}
-sites	2
+sites	1
 sites	0	{index=59, kind=Called("push")}
-sites	1	{index=106, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

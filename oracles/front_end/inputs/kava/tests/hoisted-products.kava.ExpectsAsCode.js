@@ -45,8 +45,8 @@ function written(cells           , x     , y     , n     )      {
   return count;
 }
 const cells            = [true, false, true, true, false, true, true];
-console.log(kept(cells, 2, 2, 3));
-console.log(kept(cells, 1000000000, 10000000, 0));
-console.log(skipped(cells, 1000000000, 10000000, 5));
-console.log(alone(3, 4, 5));
-console.log(written(cells, 3, 1, 4));
+print_line(`${kept(cells, 2, 2, 3)}`);
+print_line(`${kept(cells, 1000000000, 10000000, 0)}`);
+print_line(`${skipped(cells, 1000000000, 10000000, 5)}`);
+print_line(`${alone(3, 4, 5)}`);
+print_line(`${written(cells, 3, 1, 4)}`);

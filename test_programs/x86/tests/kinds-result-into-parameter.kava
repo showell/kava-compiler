@@ -4,4 +4,4 @@
 function t(s) { return s + 1; }
 let x = t(1);
 x = t(x);
-console.log(x);
+print_line(`${x}`);

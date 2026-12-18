@@ -14,7 +14,7 @@ function label(n     )         {
        square(2) + square(1) === 5 && !(label(4) === "odd");
 
 const total      = square(4) + 1;
-console.log(total, label(total));
+print_line(`${total} ${label(total)}`);
        total === 17;
 // An expect may take several lines; one inside brackets may start with
 // `(`, `[` or `-`, as only a line outside them joins the one before.

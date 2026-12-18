@@ -1,4 +1,4 @@
 // repeat of a negative count stops, as the VM stops (JavaScript's RangeError).
 const times: i64 = 2 - 3;
-console.log("ab".repeat(2));
-console.log("ab".repeat(times));
+print_line("ab".repeat(2));
+print_line("ab".repeat(times));

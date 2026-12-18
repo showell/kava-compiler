@@ -4,5 +4,5 @@ function whole(v        )      {
   return toI64(v);
 }
 
-console.log(whole(4096));
-console.log(whole(9007199254740992));
+print_line(`${whole(4096)}`);
+print_line(`${whole(9007199254740992)}`);

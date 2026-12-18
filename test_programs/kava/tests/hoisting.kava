@@ -3,7 +3,7 @@
 // after it, since it runs when it is called (general policy: only
 // straight-line reads before a declaration are refused).
 const first: Pair = { a: 2, b: 3 };
-console.log(double(first.a));
+print_line(`${double(first.a)}`);
 type Pair = { a: i32, b: i32 };
 function double(x: i32): i32 {
   return x * 2;
@@ -12,4 +12,4 @@ function sum(p: Pair): i32 {
   return p.a + p.b + extra;
 }
 const extra: i32 = 1;
-console.log(sum(first));
+print_line(`${sum(first)}`);

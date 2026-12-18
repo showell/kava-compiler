@@ -21,7 +21,7 @@ checked_edits	8	{start=408, end=436, text=""}
 checked_edits	9	{start=441, end=447, text="{ const result ="}
 checked_edits	10	{start=470, end=470, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-divisor-unknown.kava, line 5)\"); return result; }"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="small", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="q", index=3, line=2, column=16, role=Bound, code=Ordinary}
 uses	2	{name="q", index=10, line=2, column=38, role=Read, code=Clausal}
@@ -35,9 +35,8 @@ uses	9	{name="small", index=41, line=6, column=10, role=Read, code=Ordinary}
 uses	10	{name="divTrunc", index=43, line=6, column=16, role=Read, code=Ordinary}
 uses	11	{name="a", index=45, line=6, column=25, role=Read, code=Ordinary}
 uses	12	{name="b", index=47, line=6, column=28, role=Read, code=Ordinary}
-uses	13	{name="console", index=52, line=8, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=54, line=8, column=9, role=Field, code=Ordinary}
-uses	15	{name="share", index=56, line=8, column=13, role=Read, code=Ordinary}
+uses	13	{name="print_line", index=52, line=8, column=1, role=Read, code=Ordinary}
+uses	14	{name="share", index=55, line=8, column=15, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -46,8 +45,7 @@ bodies	2
 bodies	0	{first=14, past=17}
 bodies	1	{first=40, past=51}
 loop_bodies	0
-sites	1
-sites	0	{index=54, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

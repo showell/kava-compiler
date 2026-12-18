@@ -778,280 +778,314 @@ a	283	at	136	1
 a	282	2	Local	0	14
 n	1	statements	Expression
 n	300	1	Call
-n	301	1	Member
-n	302	1	Name
-a	303	1	console
-a	303	2	Global	0
-a	303	3	145	1
-a	302	2	log
-a	302	3	145	8
+n	301	1	Name
+a	302	1	print_untyped
+a	302	2	Local	0	15
+a	302	3	145	1
 n	301	2	Single
-n	304	1	Call
-n	305	1	Name
-a	306	1	literal_default
-a	306	2	Local	0	11
-a	306	3	146	3
-n	305	2	Single
-n	307	1	ArrayLit
-n	308	1	Single
-n	309	1	ArrayLit
-a	310	2	146	20
-n	308	1	Single
-n	311	1	ArrayLit
-n	312	1	Single
-n	313	1	Number
-a	314	1	4000000000000000
-a	314	2	Integer
-a	312	2	146	24
-a	308	2	146	19
-a	305	3	146	18
+n	303	1	Call
+n	304	1	Name
+a	305	1	literal_default
+a	305	2	Local	0	11
+a	305	3	146	3
+n	304	2	Single
+n	306	1	ArrayLit
+n	307	1	Single
+n	308	1	ArrayLit
+a	309	2	146	20
+n	307	1	Single
+n	310	1	ArrayLit
+n	311	1	Single
+n	312	1	Number
+a	313	1	4000000000000000
+a	313	2	Integer
+a	311	2	146	24
+a	307	2	146	19
+a	304	3	146	18
 n	301	2	Single
-n	315	1	Call
-n	316	1	Name
-a	317	1	unnamed_rest
-a	317	2	Local	0	14
-a	317	3	147	3
-n	316	2	Single
-n	318	1	ArrayLit
-n	319	1	Single
-n	320	1	Number
-a	321	1	3ff0000000000000
-a	321	2	Integer
-n	319	1	Single
-n	322	1	Number
-a	323	1	4000000000000000
-a	323	2	Integer
-n	319	1	Single
-n	324	1	Number
-a	325	1	4008000000000000
-a	325	2	Integer
-a	319	2	147	16
-a	316	3	147	15
+n	314	1	Call
+n	315	1	Name
+a	316	1	unnamed_rest
+a	316	2	Local	0	14
+a	316	3	147	3
+n	315	2	Single
+n	317	1	ArrayLit
+n	318	1	Single
+n	319	1	Number
+a	320	1	3ff0000000000000
+a	320	2	Integer
+n	318	1	Single
+n	321	1	Number
+a	322	1	4000000000000000
+a	322	2	Integer
+n	318	1	Single
+n	323	1	Number
+a	324	1	4008000000000000
+a	324	2	Integer
+a	318	2	147	16
+a	315	3	147	15
 n	301	2	Single
-n	326	1	Call
-n	327	1	Name
-a	328	1	unnamed_default
-a	328	2	Local	0	13
-a	328	3	148	3
-n	327	2	Single
-n	329	1	ArrayLit
-n	330	1	Single
-n	331	1	ArrayLit
-a	332	2	148	20
-n	330	1	Single
-n	333	1	ArrayLit
-a	334	2	148	24
-a	330	2	148	19
-a	327	3	148	18
+n	325	1	Call
+n	326	1	Name
+a	327	1	unnamed_default
+a	327	2	Local	0	13
+a	327	3	148	3
+n	326	2	Single
+n	328	1	ArrayLit
+n	329	1	Single
+n	330	1	ArrayLit
+a	331	2	148	20
+n	329	1	Single
+n	332	1	ArrayLit
+a	333	2	148	24
+a	329	2	148	19
+a	326	3	148	18
 n	301	2	Single
-n	335	1	Call
-n	336	1	Name
-a	337	1	tested_default
-a	337	2	Local	0	12
-a	337	3	149	3
-n	336	2	Single
-n	338	1	ArrayLit
-n	339	1	Single
-n	340	1	ArrayLit
-a	341	2	149	19
-n	339	1	Single
-n	342	1	ArrayLit
-n	343	1	Single
-n	344	1	Number
-a	345	1	4000000000000000
-a	345	2	Integer
-a	343	2	149	23
-a	339	2	149	18
-a	336	3	149	17
+n	334	1	Call
+n	335	1	Name
+a	336	1	tested_default
+a	336	2	Local	0	12
+a	336	3	149	3
+n	335	2	Single
+n	337	1	ArrayLit
+n	338	1	Single
+n	339	1	ArrayLit
+a	340	2	149	19
+n	338	1	Single
+n	341	1	ArrayLit
+n	342	1	Single
+n	343	1	Number
+a	344	1	4000000000000000
+a	344	2	Integer
+a	342	2	149	23
+a	338	2	149	18
+a	335	3	149	17
 n	301	2	Single
-n	346	1	Call
-n	347	1	Name
-a	348	1	rest_of
-a	348	2	Local	0	0
-a	348	3	150	3
-n	347	2	Single
-n	349	1	ArrayLit
-n	350	1	Single
-n	351	1	Number
-a	352	1	3ff0000000000000
-a	352	2	Integer
-n	350	1	Single
-n	353	1	Number
-a	354	1	4000000000000000
-a	354	2	Integer
-n	350	1	Single
-n	355	1	Number
-a	356	1	4008000000000000
-a	356	2	Integer
-a	350	2	150	11
-a	347	3	150	10
+n	345	1	Call
+n	346	1	Name
+a	347	1	rest_of
+a	347	2	Local	0	0
+a	347	3	150	3
+n	346	2	Single
+n	348	1	ArrayLit
+n	349	1	Single
+n	350	1	Number
+a	351	1	3ff0000000000000
+a	351	2	Integer
+n	349	1	Single
+n	352	1	Number
+a	353	1	4000000000000000
+a	353	2	Integer
+n	349	1	Single
+n	354	1	Number
+a	355	1	4008000000000000
+a	355	2	Integer
+a	349	2	150	11
+a	346	3	150	10
 n	301	2	Single
-n	357	1	Call
-n	358	1	Name
-a	359	1	rows_by_name
-a	359	2	Local	0	1
-a	359	3	151	3
-n	358	2	Single
-n	360	1	ArrayLit
-n	361	1	Single
-n	362	1	Number
-a	363	1	3ff0000000000000
-a	363	2	Integer
-n	361	1	Single
-n	364	1	Number
-a	365	1	4000000000000000
-a	365	2	Integer
-n	361	1	Single
-n	366	1	Number
-a	367	1	4008000000000000
-a	367	2	Integer
-a	361	2	151	16
-a	358	3	151	15
+n	356	1	Call
+n	357	1	Name
+a	358	1	rows_by_name
+a	358	2	Local	0	1
+a	358	3	151	3
+n	357	2	Single
+n	359	1	ArrayLit
+n	360	1	Single
+n	361	1	Number
+a	362	1	3ff0000000000000
+a	362	2	Integer
+n	360	1	Single
+n	363	1	Number
+a	364	1	4000000000000000
+a	364	2	Integer
+n	360	1	Single
+n	365	1	Number
+a	366	1	4008000000000000
+a	366	2	Integer
+a	360	2	151	16
+a	357	3	151	15
 n	301	2	Single
-n	368	1	Call
-n	369	1	Name
-a	370	1	copies
-a	370	2	Local	0	3
-a	370	3	152	3
-n	369	2	Single
-n	371	1	ArrayLit
-n	372	1	Single
-n	373	1	Number
-a	374	1	3ff0000000000000
-a	374	2	Integer
-n	372	1	Single
-n	375	1	Number
-a	376	1	4000000000000000
-a	376	2	Integer
-n	372	1	Single
-n	377	1	Number
-a	378	1	4008000000000000
-a	378	2	Integer
-a	372	2	152	10
-a	369	3	152	9
+n	367	1	Call
+n	368	1	Name
+a	369	1	copies
+a	369	2	Local	0	3
+a	369	3	152	3
+n	368	2	Single
+n	370	1	ArrayLit
+n	371	1	Single
+n	372	1	Number
+a	373	1	3ff0000000000000
+a	373	2	Integer
+n	371	1	Single
+n	374	1	Number
+a	375	1	4000000000000000
+a	375	2	Integer
+n	371	1	Single
+n	376	1	Number
+a	377	1	4008000000000000
+a	377	2	Integer
+a	371	2	152	10
+a	368	3	152	9
 n	301	2	Single
-n	379	1	Call
-n	380	1	Name
-a	381	1	nested_first
-a	381	2	Local	0	4
-a	381	3	153	3
-n	380	2	Single
-n	382	1	ArrayLit
-n	383	1	Single
-n	384	1	ArrayLit
-n	385	1	Single
-n	386	1	Number
-a	387	1	3ff0000000000000
-a	387	2	Integer
-n	385	1	Single
-n	388	1	Number
-a	389	1	4000000000000000
-a	389	2	Integer
-a	385	2	153	17
-n	383	1	Single
-n	390	1	ArrayLit
-n	391	1	Single
-n	392	1	Number
-a	393	1	4008000000000000
-a	393	2	Integer
-a	391	2	153	25
-a	383	2	153	16
-a	380	3	153	15
+n	378	1	Call
+n	379	1	Name
+a	380	1	nested_first
+a	380	2	Local	0	4
+a	380	3	153	3
+n	379	2	Single
+n	381	1	ArrayLit
+n	382	1	Single
+n	383	1	ArrayLit
+n	384	1	Single
+n	385	1	Number
+a	386	1	3ff0000000000000
+a	386	2	Integer
+n	384	1	Single
+n	387	1	Number
+a	388	1	4000000000000000
+a	388	2	Integer
+a	384	2	153	17
+n	382	1	Single
+n	389	1	ArrayLit
+n	390	1	Single
+n	391	1	Number
+a	392	1	4008000000000000
+a	392	2	Integer
+a	390	2	153	25
+a	382	2	153	16
+a	379	3	153	15
 n	301	2	Single
-n	394	1	Call
-n	395	1	Name
-a	396	1	object_named
-a	396	2	Local	0	5
-a	396	3	154	3
-n	395	2	Single
-n	397	1	ArrayLit
-n	398	1	Single
-n	399	1	Number
-a	400	1	3ff0000000000000
-a	400	2	Integer
-n	398	1	Single
-n	401	1	Number
-a	402	1	4000000000000000
-a	402	2	Integer
-n	398	1	Single
-n	403	1	Number
-a	404	1	4008000000000000
-a	404	2	Integer
-a	398	2	154	16
-a	395	3	154	15
+n	393	1	Call
+n	394	1	Name
+a	395	1	object_named
+a	395	2	Local	0	5
+a	395	3	154	3
+n	394	2	Single
+n	396	1	ArrayLit
+n	397	1	Single
+n	398	1	Number
+a	399	1	3ff0000000000000
+a	399	2	Integer
+n	397	1	Single
+n	400	1	Number
+a	401	1	4000000000000000
+a	401	2	Integer
+n	397	1	Single
+n	402	1	Number
+a	403	1	4008000000000000
+a	403	2	Integer
+a	397	2	154	16
+a	394	3	154	15
 n	301	2	Single
-n	405	1	Call
-n	406	1	Name
-a	407	1	first_item
-a	407	2	Local	0	7
-a	407	3	155	3
-n	406	2	Single
-n	408	1	ArrayLit
-n	409	1	Single
-n	410	1	Number
-a	411	1	4010000000000000
-a	411	2	Integer
-n	409	1	Single
-n	412	1	Number
-a	413	1	4014000000000000
-a	413	2	Integer
-a	409	2	155	14
-a	406	3	155	13
+n	404	1	Call
+n	405	1	Name
+a	406	1	first_item
+a	406	2	Local	0	7
+a	406	3	155	3
+n	405	2	Single
+n	407	1	ArrayLit
+n	408	1	Single
+n	409	1	Number
+a	410	1	4010000000000000
+a	410	2	Integer
+n	408	1	Single
+n	411	1	Number
+a	412	1	4014000000000000
+a	412	2	Integer
+a	408	2	155	14
+a	405	3	155	13
 n	301	2	Single
-n	414	1	Call
-n	415	1	Name
-a	416	1	passes
-a	416	2	Local	0	9
-a	416	3	156	3
-n	415	2	Single
-n	417	1	ArrayLit
-n	418	1	Single
-n	419	1	Number
-a	420	1	3ff0000000000000
-a	420	2	Integer
-n	418	1	Single
-n	421	1	Number
-a	422	1	4000000000000000
-a	422	2	Integer
-a	418	2	156	10
-a	415	3	156	9
+n	413	1	Call
+n	414	1	Name
+a	415	1	passes
+a	415	2	Local	0	9
+a	415	3	156	3
+n	414	2	Single
+n	416	1	ArrayLit
+n	417	1	Single
+n	418	1	Number
+a	419	1	3ff0000000000000
+a	419	2	Integer
+n	417	1	Single
+n	420	1	Number
+a	421	1	4000000000000000
+a	421	2	Integer
+a	417	2	156	10
+a	414	3	156	9
 n	301	2	Single
-n	423	1	Call
-n	424	1	Name
-a	425	1	given
-a	425	2	Local	0	10
-a	425	3	157	3
-n	424	2	Single
-n	426	1	ArrayLit
-n	427	1	Single
-n	428	1	Number
-a	429	1	3ff0000000000000
-a	429	2	Integer
-n	427	1	Single
-n	430	1	Number
-a	431	1	4000000000000000
-a	431	2	Integer
-a	427	2	157	9
-n	424	2	Single
-n	432	1	Number
-a	433	1	4008000000000000
-a	433	2	Integer
-a	424	3	157	8
-a	301	3	145	12
+n	422	1	Call
+n	423	1	Name
+a	424	1	given
+a	424	2	Local	0	10
+a	424	3	157	3
+n	423	2	Single
+n	425	1	ArrayLit
+n	426	1	Single
+n	427	1	Number
+a	428	1	3ff0000000000000
+a	428	2	Integer
+n	426	1	Single
+n	429	1	Number
+a	430	1	4000000000000000
+a	430	2	Integer
+a	426	2	157	9
+n	423	2	Single
+n	431	1	Number
+a	432	1	4008000000000000
+a	432	2	Integer
+a	423	3	157	8
+a	301	3	145	14
+n	1	statements	FunctionDeclaration
+n	433	1	FunctionDefinition
+a	434	name	print_untyped
+a	434	parameters	values
+n	434	binding	Patterned
+n	435	rest	RestOf
+n	436	1	Leaf
+n	437	1	ToName
+a	438	1	values
+a	438	2	Local	0	0
+a	438	3	159	27
+a	434	names	values
+n	434	statements	Expression
+n	439	1	Call
+n	440	1	Name
+a	441	1	print_line
+a	441	2	Global	19
+a	441	3	160	3
+n	440	2	Single
+n	442	1	Call
+n	443	1	Member
+n	444	1	Name
+a	445	1	values
+a	445	2	Local	0	0
+a	445	3	160	14
+a	444	2	join
+a	444	3	160	20
+n	443	2	Single
+n	446	1	Text
+a	447	1	 
+a	443	3	160	25
+a	440	3	160	13
+a	434	capture	CapturesNothing
+a	434	form	Ordinary
+a	434	at	159	1
+a	433	2	Local	0	15
 n	1	scoping	Scoped
-a	434	1	rest_of
-a	434	1	rows_by_name
-a	434	1	copied
-a	434	1	copies
-a	434	1	nested_first
-a	434	1	object_named
-a	434	1	head
-a	434	1	first_item
-a	434	1	passed
-a	434	1	passes
-a	434	1	given
-a	434	1	literal_default
-a	434	1	tested_default
-a	434	1	unnamed_default
-a	434	1	unnamed_rest
+a	448	1	rest_of
+a	448	1	rows_by_name
+a	448	1	copied
+a	448	1	copies
+a	448	1	nested_first
+a	448	1	object_named
+a	448	1	head
+a	448	1	first_item
+a	448	1	passed
+a	448	1	passes
+a	448	1	given
+a	448	1	literal_default
+a	448	1	tested_default
+a	448	1	unnamed_default
+a	448	1	unnamed_rest
+a	448	1	print_untyped
 a	1	capture	Captures

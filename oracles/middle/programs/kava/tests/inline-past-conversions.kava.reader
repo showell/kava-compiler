@@ -72,7 +72,7 @@ checked_edits	42	{start=1644, end=1649, text=""}
 checked_edits	43	{start=1702, end=1708, text="{ const result ="}
 checked_edits	44	{start=1715, end=1715, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (inline-past-conversions.kava, line 55)\"); return result; }"}
 body_wraps	0
-uses	115
+uses	114
 uses	0	{name="step", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="run", index=3, line=11, column=15, role=Bound, code=Ordinary}
 uses	2	{name="op", index=7, line=11, column=25, role=Bound, code=Ordinary}
@@ -161,33 +161,32 @@ uses	84	{name="divTrunc", index=331, line=57, column=53, role=Read, code=Ordinar
 uses	85	{name="n", index=333, line=57, column=62, role=Read, code=Ordinary}
 uses	86	{name="i", index=335, line=57, column=65, role=Read, code=Ordinary}
 uses	87	{name="total", index=339, line=58, column=10, role=Read, code=Ordinary}
-uses	88	{name="console", index=342, line=61, column=1, role=Read, code=Ordinary}
-uses	89	{name="log", index=344, line=61, column=9, role=Field, code=Ordinary}
-uses	90	{name="quarters", index=346, line=61, column=13, role=Read, code=Ordinary}
-uses	91	{name="quarters", index=365, line=61, column=56, role=Read, code=Ordinary}
-uses	92	{name="console", index=381, line=62, column=1, role=Read, code=Ordinary}
-uses	93	{name="log", index=383, line=62, column=9, role=Field, code=Ordinary}
-uses	94	{name="widened", index=385, line=62, column=13, role=Read, code=Ordinary}
-uses	95	{name="widened", index=390, line=62, column=25, role=Read, code=Ordinary}
-uses	96	{name="widened", index=395, line=62, column=37, role=Read, code=Ordinary}
-uses	97	{name="console", index=401, line=63, column=1, role=Read, code=Ordinary}
-uses	98	{name="log", index=403, line=63, column=9, role=Field, code=Ordinary}
-uses	99	{name="threes", index=405, line=63, column=13, role=Read, code=Ordinary}
-uses	100	{name="threes", index=410, line=63, column=24, role=Read, code=Ordinary}
-uses	101	{name="threes", index=415, line=63, column=35, role=Read, code=Ordinary}
-uses	102	{name="console", index=421, line=64, column=1, role=Read, code=Ordinary}
-uses	103	{name="log", index=423, line=64, column=9, role=Field, code=Ordinary}
-uses	104	{name="chosen", index=425, line=64, column=13, role=Read, code=Ordinary}
-uses	105	{name="chosen", index=430, line=64, column=24, role=Read, code=Ordinary}
-uses	106	{name="chosen", index=435, line=64, column=35, role=Read, code=Ordinary}
-uses	107	{name="console", index=441, line=65, column=1, role=Read, code=Ordinary}
-uses	108	{name="log", index=443, line=65, column=9, role=Field, code=Ordinary}
-uses	109	{name="passed", index=445, line=65, column=13, role=Read, code=Ordinary}
-uses	110	{name="added", index=447, line=65, column=20, role=Read, code=Ordinary}
-uses	111	{name="console", index=453, line=66, column=1, role=Read, code=Ordinary}
-uses	112	{name="log", index=455, line=66, column=9, role=Field, code=Ordinary}
-uses	113	{name="divided", index=457, line=66, column=13, role=Read, code=Ordinary}
-uses	114	{name="divided", index=462, line=66, column=25, role=Read, code=Ordinary}
+uses	88	{name="print_line", index=342, line=61, column=1, role=Read, code=Ordinary}
+uses	89	{name="quarters", index=345, line=61, column=15, role=Read, code=Ordinary}
+uses	90	{name="quarters", index=364, line=61, column=60, role=Read, code=Ordinary}
+uses	91	{name="print_line", index=381, line=62, column=1, role=Read, code=Ordinary}
+uses	92	{name="widened", index=384, line=62, column=15, role=Read, code=Ordinary}
+uses	93	{name="widened", index=389, line=62, column=29, role=Read, code=Ordinary}
+uses	94	{name="widened", index=394, line=62, column=43, role=Read, code=Ordinary}
+uses	95	{name="print_line", index=401, line=63, column=1, role=Read, code=Ordinary}
+uses	96	{name="threes", index=404, line=63, column=15, role=Read, code=Ordinary}
+uses	97	{name="threes", index=409, line=63, column=28, role=Read, code=Ordinary}
+uses	98	{name="threes", index=414, line=63, column=41, role=Read, code=Ordinary}
+uses	99	{name="print_line", index=421, line=64, column=1, role=Read, code=Ordinary}
+uses	100	{name="chosen", index=424, line=64, column=15, role=Read, code=Ordinary}
+uses	101	{name="chosen", index=429, line=64, column=28, role=Read, code=Ordinary}
+uses	102	{name="chosen", index=434, line=64, column=41, role=Read, code=Ordinary}
+uses	103	{name="print_untyped", index=441, line=65, column=1, role=Read, code=Ordinary}
+uses	104	{name="passed", index=443, line=65, column=15, role=Read, code=Ordinary}
+uses	105	{name="added", index=445, line=65, column=22, role=Read, code=Ordinary}
+uses	106	{name="print_line", index=451, line=66, column=1, role=Read, code=Ordinary}
+uses	107	{name="divided", index=454, line=66, column=15, role=Read, code=Ordinary}
+uses	108	{name="divided", index=459, line=66, column=29, role=Read, code=Ordinary}
+uses	109	{name="print_untyped", index=467, line=67, column=10, role=Bound, code=Ordinary}
+uses	110	{name="values", index=470, line=67, column=27, role=Bound, code=Ordinary}
+uses	111	{name="print_line", index=473, line=68, column=3, role=Read, code=Ordinary}
+uses	112	{name="values", index=475, line=68, column=14, role=Read, code=Ordinary}
+uses	113	{name="join", index=477, line=68, column=21, role=Field, code=Ordinary}
 constants	1
 constants	0	57
 ghost_names	0
@@ -199,7 +198,7 @@ loops	2	{first=160, past=184}
 loops	3	{first=205, past=236}
 loops	4	{first=267, past=290}
 loops	5	{first=311, past=338}
-bodies	9
+bodies	10
 bodies	0	{first=14, past=30}
 bodies	1	{first=47, past=80}
 bodies	2	{first=91, past=131}
@@ -209,6 +208,7 @@ bodies	5	{first=198, past=239}
 bodies	6	{first=248, past=253}
 bodies	7	{first=262, past=293}
 bodies	8	{first=304, past=341}
+bodies	9	{first=473, past=483}
 loop_bodies	6
 loop_bodies	0	{line=18, first=61, past=77}
 loop_bodies	1	{line=24, first=114, past=128}
@@ -216,19 +216,14 @@ loop_bodies	2	{line=34, first=176, past=184}
 loop_bodies	3	{line=41, first=221, past=236}
 loop_bodies	4	{line=51, first=281, past=290}
 loop_bodies	5	{line=57, first=327, past=338}
-sites	8
+sites	3
 sites	0	{index=178, kind=GrownBy("total")}
 sites	1	{index=329, kind=GrownBy("total")}
-sites	2	{index=344, kind=Called("log")}
-sites	3	{index=383, kind=Called("log")}
-sites	4	{index=403, kind=Called("log")}
-sites	5	{index=423, kind=Called("log")}
-sites	6	{index=443, kind=Called("log")}
-sites	7	{index=455, kind=Called("log")}
+sites	2	{index=477, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	9
+functions	10
 functions	0	{name="step", first=14, past=30}
 functions	1	{name="quarters", first=47, past=80}
 functions	2	{name="widened", first=91, past=131}
@@ -238,7 +233,8 @@ functions	5	{name="chosen", first=198, past=239}
 functions	6	{name="added", first=248, past=253}
 functions	7	{name="passed", first=262, past=293}
 functions	8	{name="divided", first=304, past=341}
-bodies_typed	9
+functions	9	{name="print_untyped", first=473, past=483}
+bodies_typed	10
 bodies_typed	0	{first=14, past=30, typed=true}
 bodies_typed	1	{first=47, past=80, typed=true}
 bodies_typed	2	{first=91, past=131, typed=true}
@@ -248,6 +244,7 @@ bodies_typed	5	{first=198, past=239, typed=true}
 bodies_typed	6	{first=248, past=253, typed=false}
 bodies_typed	7	{first=262, past=293, typed=false}
 bodies_typed	8	{first=304, past=341, typed=true}
+bodies_typed	9	{first=473, past=483, typed=false}
 edge_guards	6
 edge_guards	0	{name="step", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type run: i64", line=11}, {position=1, test="$kava_is_i64($kava_a[1])", what="type op: i64", line=11}]}
 edge_guards	1	{name="quarters", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=16}]}

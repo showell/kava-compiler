@@ -3,8 +3,8 @@
 const n: i32 = 1;
 switch (n) {
   case 1.5:
-    console.log("matched 1.5");
+    print_line("matched 1.5");
     break;
   default:
-    console.log("default");
+    print_line("default");
 }

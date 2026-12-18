@@ -3,5 +3,5 @@
 // number: 2^32 · 2^32 is 2^64, 0 in i64 (wasm/roc/LowerOperators.roc,
 // `checked_product_instructions`), after a product of 2^31's that fits.
 function f(s, d, k) { return s + d * k; }
-console.log(f(1, 2147483648, 4194303));
-console.log(f(1, 4294967296, 4294967296));
+console.log(`${f(1, 2147483648, 4194303)}`);
+console.log(`${f(1, 4294967296, 4294967296)}`);

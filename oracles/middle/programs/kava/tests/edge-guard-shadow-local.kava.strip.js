@@ -9,4 +9,7 @@ function untyped() {
   const half = (s) => s + "!";
   return half("x");
 }
-console.log(half(8), untyped());
+print_untyped(half(8), untyped());
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

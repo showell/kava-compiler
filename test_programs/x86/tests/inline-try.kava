@@ -20,7 +20,7 @@ function main() {
     total = total + twice(i);
     total = total + safe(i);
   }
-  console.log(total);
+  print_line(`${total}`);
 }
 
 main();

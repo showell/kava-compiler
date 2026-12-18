@@ -8,4 +8,4 @@ function f(c         )      {
     return 1;
   }
 }
-console.log(f(false));
+print_line(`${f(false)}`);

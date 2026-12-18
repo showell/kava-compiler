@@ -44,6 +44,6 @@ function after() {
 }
 function main() {
   console.log(walks(6));
-  console.log(after());
+  console.log(`${after()}`);
 }
 main();

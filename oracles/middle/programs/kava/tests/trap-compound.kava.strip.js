@@ -7,5 +7,5 @@ function grow(total, by) {
 }
 
 const least = -2147483648;
-console.log(grow(least, 0));
-console.log(grow(least, -1));
+console.log(`${grow(least, 0)}`);
+console.log(`${grow(least, -1)}`);

@@ -35,8 +35,8 @@ expression	10	19	31	Step	i32
 expression	11	20	15	Call	i32
 expression	12	20	18	Binary	i32
 expression	13	20	29	Binary	i32
-expression	14	25	20	Call	number
-expression	15	26	15	Call	i32
+expression	14	25	22	Call	number
+expression	15	26	17	Call	i32
 signatures	4
 signature	0	6	1	"mul"	Proved(i32)	[("x", Proved(i32)), ("y", Proved(i32))]
 signature	1	9	1	"wide"	Proved(number)	[("x", Proved(number)), ("y", Proved(number))]

@@ -82,20 +82,20 @@ strip_edits	77	{start=4753, end=4761, text=""}
 strip_edits	78	{start=4777, end=4789, text=""}
 strip_edits	79	{start=4806, end=4814, text=""}
 strip_edits	80	{start=4897, end=4905, text=""}
-strip_edits	81	{start=5002, end=5014, text=""}
-strip_edits	82	{start=5031, end=5039, text=""}
-strip_edits	83	{start=5226, end=5233, text=""}
-strip_edits	84	{start=5250, end=5258, text=""}
-strip_edits	85	{start=5291, end=5296, text=""}
-strip_edits	86	{start=5504, end=5516, text=""}
-strip_edits	87	{start=5547, end=5555, text=""}
-strip_edits	88	{start=5736, end=5744, text=""}
-strip_edits	89	{start=5917, end=5925, text=""}
-strip_edits	90	{start=6052, end=6060, text=""}
-strip_edits	91	{start=6182, end=6190, text=""}
-strip_edits	92	{start=6307, end=6313, text=""}
-strip_edits	93	{start=6350, end=6358, text=""}
-strip_edits	94	{start=6386, end=6394, text=""}
+strip_edits	81	{start=5008, end=5020, text=""}
+strip_edits	82	{start=5037, end=5045, text=""}
+strip_edits	83	{start=5236, end=5243, text=""}
+strip_edits	84	{start=5260, end=5268, text=""}
+strip_edits	85	{start=5301, end=5306, text=""}
+strip_edits	86	{start=5518, end=5530, text=""}
+strip_edits	87	{start=5561, end=5569, text=""}
+strip_edits	88	{start=5754, end=5762, text=""}
+strip_edits	89	{start=5939, end=5947, text=""}
+strip_edits	90	{start=6078, end=6086, text=""}
+strip_edits	91	{start=6212, end=6220, text=""}
+strip_edits	92	{start=6343, end=6349, text=""}
+strip_edits	93	{start=6386, end=6394, text=""}
+strip_edits	94	{start=6422, end=6430, text=""}
 checked_edits	170
 checked_edits	0	{start=514, end=560, text=""}
 checked_edits	1	{start=561, end=605, text=""}
@@ -247,28 +247,28 @@ checked_edits	146	{start=4795, end=4795, text=" if (!((Array.isArray(outs) && ou
 checked_edits	147	{start=4806, end=4814, text=""}
 checked_edits	148	{start=4897, end=4905, text=""}
 checked_edits	149	{start=4910, end=4910, text=" if (!(typeof check === \"number\")) $kava_fail(\"kava: type check: number failed (owned-free.kava, line 142)\");"}
-checked_edits	150	{start=5002, end=5014, text=""}
-checked_edits	151	{start=5020, end=5020, text=" if (!((Array.isArray(flagged) && flagged.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type flagged: number[][] failed (owned-free.kava, line 146)\");"}
-checked_edits	152	{start=5031, end=5039, text=""}
-checked_edits	153	{start=5226, end=5233, text=""}
-checked_edits	154	{start=5239, end=5239, text=" if (!((Array.isArray(boxes) && boxes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"items\", \"count\"]) && (Array.isArray($kava_item_1.items) && $kava_item_1.items.every(($kava_item_2) => typeof $kava_item_2 === \"number\")) && typeof $kava_item_1.count === \"number\"))))) $kava_fail(\"kava: type boxes: Box[] failed (owned-free.kava, line 155)\");"}
-checked_edits	155	{start=5250, end=5258, text=""}
-checked_edits	156	{start=5291, end=5296, text=""}
-checked_edits	157	{start=5323, end=5323, text=" if (!(($kava_is_record(box, [\"items\", \"count\"]) && (Array.isArray(box.items) && box.items.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof box.count === \"number\"))) $kava_fail(\"kava: type box: Box failed (owned-free.kava, line 157)\");"}
-checked_edits	158	{start=5504, end=5516, text=""}
-checked_edits	159	{start=5525, end=5525, text=" if (!((Array.isArray(shelf) && shelf.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelf: number[][] failed (owned-free.kava, line 165)\");"}
-checked_edits	160	{start=5547, end=5555, text=""}
-checked_edits	161	{start=5736, end=5744, text=""}
-checked_edits	162	{start=5917, end=5925, text=""}
-checked_edits	163	{start=6052, end=6060, text=""}
-checked_edits	164	{start=6182, end=6190, text=""}
-checked_edits	165	{start=6307, end=6313, text=""}
-checked_edits	166	{start=6338, end=6338, text=" if (!(($kava_is_record(base, [\"left\", \"right\"]) && typeof base.left === \"number\" && typeof base.right === \"number\"))) $kava_fail(\"kava: type base: Pair failed (owned-free.kava, line 203)\");"}
-checked_edits	167	{start=6350, end=6358, text=""}
-checked_edits	168	{start=6364, end=6364, text=" if (!((Array.isArray(pairs) && pairs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"left\", \"right\"]) && typeof $kava_item_1.left === \"number\" && typeof $kava_item_1.right === \"number\"))))) $kava_fail(\"kava: type pairs: Pair[] failed (owned-free.kava, line 204)\");"}
-checked_edits	169	{start=6386, end=6394, text=""}
+checked_edits	150	{start=5008, end=5020, text=""}
+checked_edits	151	{start=5026, end=5026, text=" if (!((Array.isArray(flagged) && flagged.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type flagged: number[][] failed (owned-free.kava, line 146)\");"}
+checked_edits	152	{start=5037, end=5045, text=""}
+checked_edits	153	{start=5236, end=5243, text=""}
+checked_edits	154	{start=5249, end=5249, text=" if (!((Array.isArray(boxes) && boxes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"items\", \"count\"]) && (Array.isArray($kava_item_1.items) && $kava_item_1.items.every(($kava_item_2) => typeof $kava_item_2 === \"number\")) && typeof $kava_item_1.count === \"number\"))))) $kava_fail(\"kava: type boxes: Box[] failed (owned-free.kava, line 155)\");"}
+checked_edits	155	{start=5260, end=5268, text=""}
+checked_edits	156	{start=5301, end=5306, text=""}
+checked_edits	157	{start=5333, end=5333, text=" if (!(($kava_is_record(box, [\"items\", \"count\"]) && (Array.isArray(box.items) && box.items.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof box.count === \"number\"))) $kava_fail(\"kava: type box: Box failed (owned-free.kava, line 157)\");"}
+checked_edits	158	{start=5518, end=5530, text=""}
+checked_edits	159	{start=5539, end=5539, text=" if (!((Array.isArray(shelf) && shelf.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelf: number[][] failed (owned-free.kava, line 165)\");"}
+checked_edits	160	{start=5561, end=5569, text=""}
+checked_edits	161	{start=5754, end=5762, text=""}
+checked_edits	162	{start=5939, end=5947, text=""}
+checked_edits	163	{start=6078, end=6086, text=""}
+checked_edits	164	{start=6212, end=6220, text=""}
+checked_edits	165	{start=6343, end=6349, text=""}
+checked_edits	166	{start=6374, end=6374, text=" if (!(($kava_is_record(base, [\"left\", \"right\"]) && typeof base.left === \"number\" && typeof base.right === \"number\"))) $kava_fail(\"kava: type base: Pair failed (owned-free.kava, line 203)\");"}
+checked_edits	167	{start=6386, end=6394, text=""}
+checked_edits	168	{start=6400, end=6400, text=" if (!((Array.isArray(pairs) && pairs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"left\", \"right\"]) && typeof $kava_item_1.left === \"number\" && typeof $kava_item_1.right === \"number\"))))) $kava_fail(\"kava: type pairs: Pair[] failed (owned-free.kava, line 204)\");"}
+checked_edits	169	{start=6422, end=6430, text=""}
 body_wraps	0
-uses	457
+uses	448
 uses	0	{name="kept", index=74, line=13, column=7, role=Bound, code=Ordinary}
 uses	1	{name="weighed", index=86, line=16, column=10, role=Bound, code=Ordinary}
 uses	2	{name="a", index=88, line=16, column=18, role=Bound, code=Ordinary}
@@ -541,191 +541,182 @@ uses	268	{name="check", index=1228, line=143, column=23, role=Assigned, code=Ord
 uses	269	{name="check", index=1230, line=143, column=31, role=Read, code=Ordinary}
 uses	270	{name="weighed", index=1232, line=143, column=39, role=Read, code=Ordinary}
 uses	271	{name="o", index=1234, line=143, column=47, role=Read, code=Ordinary}
-uses	272	{name="console", index=1237, line=144, column=1, role=Read, code=Ordinary}
-uses	273	{name="log", index=1239, line=144, column=9, role=Field, code=Ordinary}
-uses	274	{name="check", index=1241, line=144, column=13, role=Read, code=Ordinary}
-uses	275	{name="total", index=1243, line=144, column=20, role=Read, code=Ordinary}
-uses	276	{name="flagged", index=1247, line=146, column=7, role=Bound, code=Ordinary}
-uses	277	{name="i", index=1261, line=147, column=10, role=Bound, code=Ordinary}
-uses	278	{name="i", index=1267, line=147, column=25, role=Read, code=Ordinary}
-uses	279	{name="i", index=1271, line=147, column=34, role=Updated, code=Ordinary}
-uses	280	{name="flagged", index=1275, line=148, column=3, role=Read, code=Ordinary}
-uses	281	{name="push", index=1277, line=148, column=11, role=Field, code=Ordinary}
-uses	282	{name="maybe", index=1279, line=148, column=16, role=Read, code=Ordinary}
-uses	283	{name="i", index=1281, line=148, column=22, role=Read, code=Ordinary}
-uses	284	{name="i", index=1283, line=148, column=25, role=Read, code=Ordinary}
-uses	285	{name="total", index=1291, line=149, column=3, role=Assigned, code=Ordinary}
-uses	286	{name="total", index=1293, line=149, column=11, role=Read, code=Ordinary}
-uses	287	{name="churn", index=1295, line=149, column=19, role=Read, code=Ordinary}
-uses	288	{name="i", index=1297, line=149, column=25, role=Read, code=Ordinary}
-uses	289	{name="check", index=1301, line=151, column=1, role=Assigned, code=Ordinary}
-uses	290	{name="o", index=1308, line=152, column=12, role=Bound, code=Ordinary}
-uses	291	{name="flagged", index=1310, line=152, column=17, role=Read, code=Ordinary}
-uses	292	{name="check", index=1312, line=152, column=26, role=Assigned, code=Ordinary}
-uses	293	{name="check", index=1314, line=152, column=34, role=Read, code=Ordinary}
-uses	294	{name="weighed", index=1316, line=152, column=42, role=Read, code=Ordinary}
-uses	295	{name="o", index=1318, line=152, column=50, role=Read, code=Ordinary}
-uses	296	{name="console", index=1321, line=153, column=1, role=Read, code=Ordinary}
-uses	297	{name="log", index=1323, line=153, column=9, role=Field, code=Ordinary}
-uses	298	{name="check", index=1325, line=153, column=13, role=Read, code=Ordinary}
-uses	299	{name="boxes", index=1329, line=155, column=7, role=Bound, code=Ordinary}
-uses	300	{name="i", index=1341, line=156, column=10, role=Bound, code=Ordinary}
-uses	301	{name="i", index=1347, line=156, column=25, role=Read, code=Ordinary}
-uses	302	{name="i", index=1351, line=156, column=34, role=Updated, code=Ordinary}
-uses	303	{name="box", index=1356, line=157, column=9, role=Bound, code=Ordinary}
-uses	304	{name="check", index=1371, line=158, column=3, role=Assigned, code=Ordinary}
-uses	305	{name="check", index=1373, line=158, column=11, role=Read, code=Ordinary}
-uses	306	{name="fill", index=1375, line=158, column=19, role=Read, code=Ordinary}
-uses	307	{name="box", index=1377, line=158, column=24, role=Read, code=Ordinary}
-uses	308	{name="i", index=1379, line=158, column=29, role=Read, code=Ordinary}
-uses	309	{name="boxes", index=1382, line=159, column=3, role=Read, code=Ordinary}
-uses	310	{name="push", index=1384, line=159, column=9, role=Field, code=Ordinary}
-uses	311	{name="box", index=1386, line=159, column=14, role=Read, code=Ordinary}
-uses	312	{name="total", index=1389, line=160, column=3, role=Assigned, code=Ordinary}
-uses	313	{name="total", index=1391, line=160, column=11, role=Read, code=Ordinary}
-uses	314	{name="churn", index=1393, line=160, column=19, role=Read, code=Ordinary}
-uses	315	{name="i", index=1395, line=160, column=25, role=Read, code=Ordinary}
-uses	316	{name="b", index=1402, line=162, column=12, role=Bound, code=Ordinary}
-uses	317	{name="boxes", index=1404, line=162, column=17, role=Read, code=Ordinary}
-uses	318	{name="check", index=1406, line=162, column=24, role=Assigned, code=Ordinary}
-uses	319	{name="check", index=1408, line=162, column=32, role=Read, code=Ordinary}
-uses	320	{name="weighed", index=1410, line=162, column=40, role=Read, code=Ordinary}
-uses	321	{name="b", index=1412, line=162, column=48, role=Read, code=Ordinary}
-uses	322	{name="items", index=1414, line=162, column=50, role=Field, code=Ordinary}
-uses	323	{name="b", index=1417, line=162, column=59, role=Read, code=Ordinary}
-uses	324	{name="count", index=1419, line=162, column=61, role=Field, code=Ordinary}
-uses	325	{name="console", index=1421, line=163, column=1, role=Read, code=Ordinary}
-uses	326	{name="log", index=1423, line=163, column=9, role=Field, code=Ordinary}
-uses	327	{name="check", index=1425, line=163, column=13, role=Read, code=Ordinary}
-uses	328	{name="shelf", index=1429, line=165, column=7, role=Bound, code=Ordinary}
-uses	329	{name="check", index=1443, line=166, column=1, role=Assigned, code=Ordinary}
-uses	330	{name="i", index=1450, line=167, column=10, role=Bound, code=Ordinary}
-uses	331	{name="i", index=1456, line=167, column=25, role=Read, code=Ordinary}
-uses	332	{name="i", index=1460, line=167, column=34, role=Updated, code=Ordinary}
-uses	333	{name="check", index=1464, line=168, column=3, role=Assigned, code=Ordinary}
-uses	334	{name="check", index=1466, line=168, column=11, role=Read, code=Ordinary}
-uses	335	{name="shelve", index=1468, line=168, column=19, role=Read, code=Ordinary}
-uses	336	{name="shelf", index=1470, line=168, column=26, role=Read, code=Ordinary}
-uses	337	{name="i", index=1472, line=168, column=33, role=Read, code=Ordinary}
-uses	338	{name="total", index=1475, line=169, column=3, role=Assigned, code=Ordinary}
-uses	339	{name="total", index=1477, line=169, column=11, role=Read, code=Ordinary}
-uses	340	{name="churn", index=1479, line=169, column=19, role=Read, code=Ordinary}
-uses	341	{name="i", index=1481, line=169, column=25, role=Read, code=Ordinary}
-uses	342	{name="s", index=1488, line=171, column=12, role=Bound, code=Ordinary}
-uses	343	{name="shelf", index=1490, line=171, column=17, role=Read, code=Ordinary}
-uses	344	{name="check", index=1492, line=171, column=24, role=Assigned, code=Ordinary}
-uses	345	{name="check", index=1494, line=171, column=32, role=Read, code=Ordinary}
-uses	346	{name="weighed", index=1496, line=171, column=40, role=Read, code=Ordinary}
-uses	347	{name="s", index=1498, line=171, column=48, role=Read, code=Ordinary}
-uses	348	{name="console", index=1501, line=172, column=1, role=Read, code=Ordinary}
-uses	349	{name="log", index=1503, line=172, column=9, role=Field, code=Ordinary}
-uses	350	{name="check", index=1505, line=172, column=13, role=Read, code=Ordinary}
-uses	351	{name="check", index=1508, line=174, column=1, role=Assigned, code=Ordinary}
-uses	352	{name="i", index=1515, line=175, column=10, role=Bound, code=Ordinary}
-uses	353	{name="i", index=1521, line=175, column=25, role=Read, code=Ordinary}
-uses	354	{name="i", index=1525, line=175, column=34, role=Updated, code=Ordinary}
-uses	355	{name="check", index=1529, line=176, column=3, role=Assigned, code=Ordinary}
-uses	356	{name="check", index=1531, line=176, column=11, role=Read, code=Ordinary}
-uses	357	{name="handed", index=1533, line=176, column=19, role=Read, code=Ordinary}
-uses	358	{name="i", index=1535, line=176, column=26, role=Read, code=Ordinary}
-uses	359	{name="total", index=1538, line=177, column=3, role=Assigned, code=Ordinary}
-uses	360	{name="total", index=1540, line=177, column=11, role=Read, code=Ordinary}
-uses	361	{name="churn", index=1542, line=177, column=19, role=Read, code=Ordinary}
-uses	362	{name="i", index=1544, line=177, column=25, role=Read, code=Ordinary}
-uses	363	{name="k", index=1551, line=179, column=12, role=Bound, code=Ordinary}
-uses	364	{name="kept", index=1553, line=179, column=17, role=Read, code=Ordinary}
-uses	365	{name="check", index=1555, line=179, column=23, role=Assigned, code=Ordinary}
-uses	366	{name="check", index=1557, line=179, column=31, role=Read, code=Ordinary}
-uses	367	{name="weighed", index=1559, line=179, column=39, role=Read, code=Ordinary}
-uses	368	{name="k", index=1561, line=179, column=47, role=Read, code=Ordinary}
-uses	369	{name="console", index=1564, line=180, column=1, role=Read, code=Ordinary}
-uses	370	{name="log", index=1566, line=180, column=9, role=Field, code=Ordinary}
-uses	371	{name="check", index=1568, line=180, column=13, role=Read, code=Ordinary}
-uses	372	{name="check", index=1571, line=182, column=1, role=Assigned, code=Ordinary}
-uses	373	{name="i", index=1578, line=183, column=10, role=Bound, code=Ordinary}
-uses	374	{name="i", index=1584, line=183, column=25, role=Read, code=Ordinary}
-uses	375	{name="i", index=1588, line=183, column=34, role=Updated, code=Ordinary}
-uses	376	{name="check", index=1592, line=184, column=3, role=Assigned, code=Ordinary}
-uses	377	{name="check", index=1594, line=184, column=11, role=Read, code=Ordinary}
-uses	378	{name="early", index=1596, line=184, column=19, role=Read, code=Ordinary}
-uses	379	{name="i", index=1598, line=184, column=25, role=Read, code=Ordinary}
-uses	380	{name="total", index=1603, line=185, column=3, role=Assigned, code=Ordinary}
-uses	381	{name="total", index=1605, line=185, column=11, role=Read, code=Ordinary}
-uses	382	{name="churn", index=1607, line=185, column=19, role=Read, code=Ordinary}
-uses	383	{name="i", index=1609, line=185, column=25, role=Read, code=Ordinary}
-uses	384	{name="console", index=1613, line=187, column=1, role=Read, code=Ordinary}
-uses	385	{name="log", index=1615, line=187, column=9, role=Field, code=Ordinary}
-uses	386	{name="check", index=1617, line=187, column=13, role=Read, code=Ordinary}
-uses	387	{name="check", index=1620, line=189, column=1, role=Assigned, code=Ordinary}
-uses	388	{name="i", index=1627, line=190, column=10, role=Bound, code=Ordinary}
-uses	389	{name="i", index=1633, line=190, column=25, role=Read, code=Ordinary}
-uses	390	{name="i", index=1637, line=190, column=34, role=Updated, code=Ordinary}
-uses	391	{name="check", index=1641, line=191, column=3, role=Assigned, code=Ordinary}
-uses	392	{name="check", index=1643, line=191, column=11, role=Read, code=Ordinary}
-uses	393	{name="grown", index=1645, line=191, column=19, role=Read, code=Ordinary}
-uses	394	{name="i", index=1647, line=191, column=25, role=Read, code=Ordinary}
-uses	395	{name="total", index=1650, line=192, column=3, role=Assigned, code=Ordinary}
-uses	396	{name="total", index=1652, line=192, column=11, role=Read, code=Ordinary}
-uses	397	{name="churn", index=1654, line=192, column=19, role=Read, code=Ordinary}
-uses	398	{name="i", index=1656, line=192, column=25, role=Read, code=Ordinary}
-uses	399	{name="console", index=1660, line=194, column=1, role=Read, code=Ordinary}
-uses	400	{name="log", index=1662, line=194, column=9, role=Field, code=Ordinary}
-uses	401	{name="check", index=1664, line=194, column=13, role=Read, code=Ordinary}
-uses	402	{name="check", index=1667, line=196, column=1, role=Assigned, code=Ordinary}
-uses	403	{name="i", index=1674, line=197, column=10, role=Bound, code=Ordinary}
-uses	404	{name="i", index=1680, line=197, column=25, role=Read, code=Ordinary}
-uses	405	{name="i", index=1684, line=197, column=33, role=Updated, code=Ordinary}
-uses	406	{name="check", index=1688, line=198, column=3, role=Assigned, code=Ordinary}
-uses	407	{name="check", index=1690, line=198, column=11, role=Read, code=Ordinary}
-uses	408	{name="depth", index=1692, line=198, column=19, role=Read, code=Ordinary}
-uses	409	{name="i", index=1694, line=198, column=25, role=Read, code=Ordinary}
-uses	410	{name="total", index=1697, line=199, column=3, role=Assigned, code=Ordinary}
-uses	411	{name="total", index=1699, line=199, column=11, role=Read, code=Ordinary}
-uses	412	{name="churn", index=1701, line=199, column=19, role=Read, code=Ordinary}
-uses	413	{name="i", index=1703, line=199, column=25, role=Read, code=Ordinary}
-uses	414	{name="console", index=1707, line=201, column=1, role=Read, code=Ordinary}
-uses	415	{name="log", index=1709, line=201, column=9, role=Field, code=Ordinary}
-uses	416	{name="check", index=1711, line=201, column=13, role=Read, code=Ordinary}
-uses	417	{name="total", index=1713, line=201, column=20, role=Read, code=Ordinary}
-uses	418	{name="base", index=1717, line=203, column=7, role=Bound, code=Ordinary}
-uses	419	{name="pairs", index=1732, line=204, column=7, role=Bound, code=Ordinary}
-uses	420	{name="check", index=1741, line=205, column=1, role=Assigned, code=Ordinary}
-uses	421	{name="i", index=1748, line=206, column=10, role=Bound, code=Ordinary}
-uses	422	{name="i", index=1754, line=206, column=25, role=Read, code=Ordinary}
-uses	423	{name="i", index=1758, line=206, column=34, role=Updated, code=Ordinary}
-uses	424	{name="check", index=1762, line=207, column=3, role=Assigned, code=Ordinary}
-uses	425	{name="check", index=1764, line=207, column=11, role=Read, code=Ordinary}
-uses	426	{name="chosen", index=1766, line=207, column=19, role=Read, code=Ordinary}
-uses	427	{name="i", index=1768, line=207, column=26, role=Read, code=Ordinary}
-uses	428	{name="i", index=1770, line=207, column=29, role=Read, code=Ordinary}
-uses	429	{name="base", index=1776, line=207, column=42, role=Read, code=Ordinary}
-uses	430	{name="pairs", index=1779, line=208, column=3, role=Read, code=Ordinary}
-uses	431	{name="push", index=1781, line=208, column=9, role=Field, code=Ordinary}
-uses	432	{name="chosenOut", index=1783, line=208, column=14, role=Read, code=Ordinary}
-uses	433	{name="i", index=1785, line=208, column=24, role=Read, code=Ordinary}
-uses	434	{name="i", index=1787, line=208, column=27, role=Read, code=Ordinary}
-uses	435	{name="base", index=1793, line=208, column=40, role=Read, code=Ordinary}
-uses	436	{name="check", index=1797, line=209, column=3, role=Assigned, code=Ordinary}
-uses	437	{name="check", index=1799, line=209, column=11, role=Read, code=Ordinary}
-uses	438	{name="chosenStored", index=1801, line=209, column=19, role=Read, code=Ordinary}
-uses	439	{name="i", index=1803, line=209, column=32, role=Read, code=Ordinary}
-uses	440	{name="i", index=1805, line=209, column=35, role=Read, code=Ordinary}
-uses	441	{name="base", index=1811, line=209, column=48, role=Read, code=Ordinary}
-uses	442	{name="pairs", index=1813, line=209, column=54, role=Read, code=Ordinary}
-uses	443	{name="total", index=1816, line=210, column=3, role=Assigned, code=Ordinary}
-uses	444	{name="total", index=1818, line=210, column=11, role=Read, code=Ordinary}
-uses	445	{name="churn", index=1820, line=210, column=19, role=Read, code=Ordinary}
-uses	446	{name="i", index=1822, line=210, column=25, role=Read, code=Ordinary}
-uses	447	{name="q", index=1829, line=212, column=12, role=Bound, code=Ordinary}
-uses	448	{name="pairs", index=1831, line=212, column=17, role=Read, code=Ordinary}
-uses	449	{name="check", index=1833, line=212, column=24, role=Assigned, code=Ordinary}
-uses	450	{name="check", index=1835, line=212, column=32, role=Read, code=Ordinary}
-uses	451	{name="sumPair", index=1837, line=212, column=40, role=Read, code=Ordinary}
-uses	452	{name="q", index=1839, line=212, column=48, role=Read, code=Ordinary}
-uses	453	{name="console", index=1842, line=213, column=1, role=Read, code=Ordinary}
-uses	454	{name="log", index=1844, line=213, column=9, role=Field, code=Ordinary}
-uses	455	{name="check", index=1846, line=213, column=13, role=Read, code=Ordinary}
-uses	456	{name="total", index=1848, line=213, column=20, role=Read, code=Ordinary}
+uses	272	{name="print_line", index=1237, line=144, column=1, role=Read, code=Ordinary}
+uses	273	{name="check", index=1240, line=144, column=15, role=Read, code=Ordinary}
+uses	274	{name="total", index=1242, line=144, column=24, role=Read, code=Ordinary}
+uses	275	{name="flagged", index=1247, line=146, column=7, role=Bound, code=Ordinary}
+uses	276	{name="i", index=1261, line=147, column=10, role=Bound, code=Ordinary}
+uses	277	{name="i", index=1267, line=147, column=25, role=Read, code=Ordinary}
+uses	278	{name="i", index=1271, line=147, column=34, role=Updated, code=Ordinary}
+uses	279	{name="flagged", index=1275, line=148, column=3, role=Read, code=Ordinary}
+uses	280	{name="push", index=1277, line=148, column=11, role=Field, code=Ordinary}
+uses	281	{name="maybe", index=1279, line=148, column=16, role=Read, code=Ordinary}
+uses	282	{name="i", index=1281, line=148, column=22, role=Read, code=Ordinary}
+uses	283	{name="i", index=1283, line=148, column=25, role=Read, code=Ordinary}
+uses	284	{name="total", index=1291, line=149, column=3, role=Assigned, code=Ordinary}
+uses	285	{name="total", index=1293, line=149, column=11, role=Read, code=Ordinary}
+uses	286	{name="churn", index=1295, line=149, column=19, role=Read, code=Ordinary}
+uses	287	{name="i", index=1297, line=149, column=25, role=Read, code=Ordinary}
+uses	288	{name="check", index=1301, line=151, column=1, role=Assigned, code=Ordinary}
+uses	289	{name="o", index=1308, line=152, column=12, role=Bound, code=Ordinary}
+uses	290	{name="flagged", index=1310, line=152, column=17, role=Read, code=Ordinary}
+uses	291	{name="check", index=1312, line=152, column=26, role=Assigned, code=Ordinary}
+uses	292	{name="check", index=1314, line=152, column=34, role=Read, code=Ordinary}
+uses	293	{name="weighed", index=1316, line=152, column=42, role=Read, code=Ordinary}
+uses	294	{name="o", index=1318, line=152, column=50, role=Read, code=Ordinary}
+uses	295	{name="print_line", index=1321, line=153, column=1, role=Read, code=Ordinary}
+uses	296	{name="check", index=1324, line=153, column=15, role=Read, code=Ordinary}
+uses	297	{name="boxes", index=1329, line=155, column=7, role=Bound, code=Ordinary}
+uses	298	{name="i", index=1341, line=156, column=10, role=Bound, code=Ordinary}
+uses	299	{name="i", index=1347, line=156, column=25, role=Read, code=Ordinary}
+uses	300	{name="i", index=1351, line=156, column=34, role=Updated, code=Ordinary}
+uses	301	{name="box", index=1356, line=157, column=9, role=Bound, code=Ordinary}
+uses	302	{name="check", index=1371, line=158, column=3, role=Assigned, code=Ordinary}
+uses	303	{name="check", index=1373, line=158, column=11, role=Read, code=Ordinary}
+uses	304	{name="fill", index=1375, line=158, column=19, role=Read, code=Ordinary}
+uses	305	{name="box", index=1377, line=158, column=24, role=Read, code=Ordinary}
+uses	306	{name="i", index=1379, line=158, column=29, role=Read, code=Ordinary}
+uses	307	{name="boxes", index=1382, line=159, column=3, role=Read, code=Ordinary}
+uses	308	{name="push", index=1384, line=159, column=9, role=Field, code=Ordinary}
+uses	309	{name="box", index=1386, line=159, column=14, role=Read, code=Ordinary}
+uses	310	{name="total", index=1389, line=160, column=3, role=Assigned, code=Ordinary}
+uses	311	{name="total", index=1391, line=160, column=11, role=Read, code=Ordinary}
+uses	312	{name="churn", index=1393, line=160, column=19, role=Read, code=Ordinary}
+uses	313	{name="i", index=1395, line=160, column=25, role=Read, code=Ordinary}
+uses	314	{name="b", index=1402, line=162, column=12, role=Bound, code=Ordinary}
+uses	315	{name="boxes", index=1404, line=162, column=17, role=Read, code=Ordinary}
+uses	316	{name="check", index=1406, line=162, column=24, role=Assigned, code=Ordinary}
+uses	317	{name="check", index=1408, line=162, column=32, role=Read, code=Ordinary}
+uses	318	{name="weighed", index=1410, line=162, column=40, role=Read, code=Ordinary}
+uses	319	{name="b", index=1412, line=162, column=48, role=Read, code=Ordinary}
+uses	320	{name="items", index=1414, line=162, column=50, role=Field, code=Ordinary}
+uses	321	{name="b", index=1417, line=162, column=59, role=Read, code=Ordinary}
+uses	322	{name="count", index=1419, line=162, column=61, role=Field, code=Ordinary}
+uses	323	{name="print_line", index=1421, line=163, column=1, role=Read, code=Ordinary}
+uses	324	{name="check", index=1424, line=163, column=15, role=Read, code=Ordinary}
+uses	325	{name="shelf", index=1429, line=165, column=7, role=Bound, code=Ordinary}
+uses	326	{name="check", index=1443, line=166, column=1, role=Assigned, code=Ordinary}
+uses	327	{name="i", index=1450, line=167, column=10, role=Bound, code=Ordinary}
+uses	328	{name="i", index=1456, line=167, column=25, role=Read, code=Ordinary}
+uses	329	{name="i", index=1460, line=167, column=34, role=Updated, code=Ordinary}
+uses	330	{name="check", index=1464, line=168, column=3, role=Assigned, code=Ordinary}
+uses	331	{name="check", index=1466, line=168, column=11, role=Read, code=Ordinary}
+uses	332	{name="shelve", index=1468, line=168, column=19, role=Read, code=Ordinary}
+uses	333	{name="shelf", index=1470, line=168, column=26, role=Read, code=Ordinary}
+uses	334	{name="i", index=1472, line=168, column=33, role=Read, code=Ordinary}
+uses	335	{name="total", index=1475, line=169, column=3, role=Assigned, code=Ordinary}
+uses	336	{name="total", index=1477, line=169, column=11, role=Read, code=Ordinary}
+uses	337	{name="churn", index=1479, line=169, column=19, role=Read, code=Ordinary}
+uses	338	{name="i", index=1481, line=169, column=25, role=Read, code=Ordinary}
+uses	339	{name="s", index=1488, line=171, column=12, role=Bound, code=Ordinary}
+uses	340	{name="shelf", index=1490, line=171, column=17, role=Read, code=Ordinary}
+uses	341	{name="check", index=1492, line=171, column=24, role=Assigned, code=Ordinary}
+uses	342	{name="check", index=1494, line=171, column=32, role=Read, code=Ordinary}
+uses	343	{name="weighed", index=1496, line=171, column=40, role=Read, code=Ordinary}
+uses	344	{name="s", index=1498, line=171, column=48, role=Read, code=Ordinary}
+uses	345	{name="print_line", index=1501, line=172, column=1, role=Read, code=Ordinary}
+uses	346	{name="check", index=1504, line=172, column=15, role=Read, code=Ordinary}
+uses	347	{name="check", index=1508, line=174, column=1, role=Assigned, code=Ordinary}
+uses	348	{name="i", index=1515, line=175, column=10, role=Bound, code=Ordinary}
+uses	349	{name="i", index=1521, line=175, column=25, role=Read, code=Ordinary}
+uses	350	{name="i", index=1525, line=175, column=34, role=Updated, code=Ordinary}
+uses	351	{name="check", index=1529, line=176, column=3, role=Assigned, code=Ordinary}
+uses	352	{name="check", index=1531, line=176, column=11, role=Read, code=Ordinary}
+uses	353	{name="handed", index=1533, line=176, column=19, role=Read, code=Ordinary}
+uses	354	{name="i", index=1535, line=176, column=26, role=Read, code=Ordinary}
+uses	355	{name="total", index=1538, line=177, column=3, role=Assigned, code=Ordinary}
+uses	356	{name="total", index=1540, line=177, column=11, role=Read, code=Ordinary}
+uses	357	{name="churn", index=1542, line=177, column=19, role=Read, code=Ordinary}
+uses	358	{name="i", index=1544, line=177, column=25, role=Read, code=Ordinary}
+uses	359	{name="k", index=1551, line=179, column=12, role=Bound, code=Ordinary}
+uses	360	{name="kept", index=1553, line=179, column=17, role=Read, code=Ordinary}
+uses	361	{name="check", index=1555, line=179, column=23, role=Assigned, code=Ordinary}
+uses	362	{name="check", index=1557, line=179, column=31, role=Read, code=Ordinary}
+uses	363	{name="weighed", index=1559, line=179, column=39, role=Read, code=Ordinary}
+uses	364	{name="k", index=1561, line=179, column=47, role=Read, code=Ordinary}
+uses	365	{name="print_line", index=1564, line=180, column=1, role=Read, code=Ordinary}
+uses	366	{name="check", index=1567, line=180, column=15, role=Read, code=Ordinary}
+uses	367	{name="check", index=1571, line=182, column=1, role=Assigned, code=Ordinary}
+uses	368	{name="i", index=1578, line=183, column=10, role=Bound, code=Ordinary}
+uses	369	{name="i", index=1584, line=183, column=25, role=Read, code=Ordinary}
+uses	370	{name="i", index=1588, line=183, column=34, role=Updated, code=Ordinary}
+uses	371	{name="check", index=1592, line=184, column=3, role=Assigned, code=Ordinary}
+uses	372	{name="check", index=1594, line=184, column=11, role=Read, code=Ordinary}
+uses	373	{name="early", index=1596, line=184, column=19, role=Read, code=Ordinary}
+uses	374	{name="i", index=1598, line=184, column=25, role=Read, code=Ordinary}
+uses	375	{name="total", index=1603, line=185, column=3, role=Assigned, code=Ordinary}
+uses	376	{name="total", index=1605, line=185, column=11, role=Read, code=Ordinary}
+uses	377	{name="churn", index=1607, line=185, column=19, role=Read, code=Ordinary}
+uses	378	{name="i", index=1609, line=185, column=25, role=Read, code=Ordinary}
+uses	379	{name="print_line", index=1613, line=187, column=1, role=Read, code=Ordinary}
+uses	380	{name="check", index=1616, line=187, column=15, role=Read, code=Ordinary}
+uses	381	{name="check", index=1620, line=189, column=1, role=Assigned, code=Ordinary}
+uses	382	{name="i", index=1627, line=190, column=10, role=Bound, code=Ordinary}
+uses	383	{name="i", index=1633, line=190, column=25, role=Read, code=Ordinary}
+uses	384	{name="i", index=1637, line=190, column=34, role=Updated, code=Ordinary}
+uses	385	{name="check", index=1641, line=191, column=3, role=Assigned, code=Ordinary}
+uses	386	{name="check", index=1643, line=191, column=11, role=Read, code=Ordinary}
+uses	387	{name="grown", index=1645, line=191, column=19, role=Read, code=Ordinary}
+uses	388	{name="i", index=1647, line=191, column=25, role=Read, code=Ordinary}
+uses	389	{name="total", index=1650, line=192, column=3, role=Assigned, code=Ordinary}
+uses	390	{name="total", index=1652, line=192, column=11, role=Read, code=Ordinary}
+uses	391	{name="churn", index=1654, line=192, column=19, role=Read, code=Ordinary}
+uses	392	{name="i", index=1656, line=192, column=25, role=Read, code=Ordinary}
+uses	393	{name="print_line", index=1660, line=194, column=1, role=Read, code=Ordinary}
+uses	394	{name="check", index=1663, line=194, column=15, role=Read, code=Ordinary}
+uses	395	{name="check", index=1667, line=196, column=1, role=Assigned, code=Ordinary}
+uses	396	{name="i", index=1674, line=197, column=10, role=Bound, code=Ordinary}
+uses	397	{name="i", index=1680, line=197, column=25, role=Read, code=Ordinary}
+uses	398	{name="i", index=1684, line=197, column=33, role=Updated, code=Ordinary}
+uses	399	{name="check", index=1688, line=198, column=3, role=Assigned, code=Ordinary}
+uses	400	{name="check", index=1690, line=198, column=11, role=Read, code=Ordinary}
+uses	401	{name="depth", index=1692, line=198, column=19, role=Read, code=Ordinary}
+uses	402	{name="i", index=1694, line=198, column=25, role=Read, code=Ordinary}
+uses	403	{name="total", index=1697, line=199, column=3, role=Assigned, code=Ordinary}
+uses	404	{name="total", index=1699, line=199, column=11, role=Read, code=Ordinary}
+uses	405	{name="churn", index=1701, line=199, column=19, role=Read, code=Ordinary}
+uses	406	{name="i", index=1703, line=199, column=25, role=Read, code=Ordinary}
+uses	407	{name="print_line", index=1707, line=201, column=1, role=Read, code=Ordinary}
+uses	408	{name="check", index=1710, line=201, column=15, role=Read, code=Ordinary}
+uses	409	{name="total", index=1712, line=201, column=24, role=Read, code=Ordinary}
+uses	410	{name="base", index=1717, line=203, column=7, role=Bound, code=Ordinary}
+uses	411	{name="pairs", index=1732, line=204, column=7, role=Bound, code=Ordinary}
+uses	412	{name="check", index=1741, line=205, column=1, role=Assigned, code=Ordinary}
+uses	413	{name="i", index=1748, line=206, column=10, role=Bound, code=Ordinary}
+uses	414	{name="i", index=1754, line=206, column=25, role=Read, code=Ordinary}
+uses	415	{name="i", index=1758, line=206, column=34, role=Updated, code=Ordinary}
+uses	416	{name="check", index=1762, line=207, column=3, role=Assigned, code=Ordinary}
+uses	417	{name="check", index=1764, line=207, column=11, role=Read, code=Ordinary}
+uses	418	{name="chosen", index=1766, line=207, column=19, role=Read, code=Ordinary}
+uses	419	{name="i", index=1768, line=207, column=26, role=Read, code=Ordinary}
+uses	420	{name="i", index=1770, line=207, column=29, role=Read, code=Ordinary}
+uses	421	{name="base", index=1776, line=207, column=42, role=Read, code=Ordinary}
+uses	422	{name="pairs", index=1779, line=208, column=3, role=Read, code=Ordinary}
+uses	423	{name="push", index=1781, line=208, column=9, role=Field, code=Ordinary}
+uses	424	{name="chosenOut", index=1783, line=208, column=14, role=Read, code=Ordinary}
+uses	425	{name="i", index=1785, line=208, column=24, role=Read, code=Ordinary}
+uses	426	{name="i", index=1787, line=208, column=27, role=Read, code=Ordinary}
+uses	427	{name="base", index=1793, line=208, column=40, role=Read, code=Ordinary}
+uses	428	{name="check", index=1797, line=209, column=3, role=Assigned, code=Ordinary}
+uses	429	{name="check", index=1799, line=209, column=11, role=Read, code=Ordinary}
+uses	430	{name="chosenStored", index=1801, line=209, column=19, role=Read, code=Ordinary}
+uses	431	{name="i", index=1803, line=209, column=32, role=Read, code=Ordinary}
+uses	432	{name="i", index=1805, line=209, column=35, role=Read, code=Ordinary}
+uses	433	{name="base", index=1811, line=209, column=48, role=Read, code=Ordinary}
+uses	434	{name="pairs", index=1813, line=209, column=54, role=Read, code=Ordinary}
+uses	435	{name="total", index=1816, line=210, column=3, role=Assigned, code=Ordinary}
+uses	436	{name="total", index=1818, line=210, column=11, role=Read, code=Ordinary}
+uses	437	{name="churn", index=1820, line=210, column=19, role=Read, code=Ordinary}
+uses	438	{name="i", index=1822, line=210, column=25, role=Read, code=Ordinary}
+uses	439	{name="q", index=1829, line=212, column=12, role=Bound, code=Ordinary}
+uses	440	{name="pairs", index=1831, line=212, column=17, role=Read, code=Ordinary}
+uses	441	{name="check", index=1833, line=212, column=24, role=Assigned, code=Ordinary}
+uses	442	{name="check", index=1835, line=212, column=32, role=Read, code=Ordinary}
+uses	443	{name="sumPair", index=1837, line=212, column=40, role=Read, code=Ordinary}
+uses	444	{name="q", index=1839, line=212, column=48, role=Read, code=Ordinary}
+uses	445	{name="print_line", index=1842, line=213, column=1, role=Read, code=Ordinary}
+uses	446	{name="check", index=1845, line=213, column=15, role=Read, code=Ordinary}
+uses	447	{name="total", index=1847, line=213, column=24, role=Read, code=Ordinary}
 constants	39
 constants	0	74
 constants	1	153
@@ -825,7 +816,7 @@ loop_bodies	15	{line=190, first=1640, past=1660}
 loop_bodies	16	{line=197, first=1687, past=1707}
 loop_bodies	17	{line=206, first=1761, past=1826}
 loop_bodies	18	{line=212, first=1833, past=1842}
-sites	43
+sites	34
 sites	0	{index=124, kind=GrownBy("t")}
 sites	1	{index=195, kind=Called("push")}
 sites	2	{index=546, kind=Called("push")}
@@ -836,39 +827,30 @@ sites	6	{index=1054, kind=Called("push")}
 sites	7	{index=1196, kind=Called("push")}
 sites	8	{index=1206, kind=GrownBy("total")}
 sites	9	{index=1230, kind=GrownBy("check")}
-sites	10	{index=1239, kind=Called("log")}
-sites	11	{index=1277, kind=Called("push")}
-sites	12	{index=1293, kind=GrownBy("total")}
-sites	13	{index=1314, kind=GrownBy("check")}
-sites	14	{index=1323, kind=Called("log")}
-sites	15	{index=1373, kind=GrownBy("check")}
-sites	16	{index=1384, kind=Called("push")}
-sites	17	{index=1391, kind=GrownBy("total")}
-sites	18	{index=1408, kind=GrownBy("check")}
-sites	19	{index=1423, kind=Called("log")}
-sites	20	{index=1466, kind=GrownBy("check")}
-sites	21	{index=1477, kind=GrownBy("total")}
-sites	22	{index=1494, kind=GrownBy("check")}
-sites	23	{index=1503, kind=Called("log")}
-sites	24	{index=1531, kind=GrownBy("check")}
-sites	25	{index=1540, kind=GrownBy("total")}
-sites	26	{index=1557, kind=GrownBy("check")}
-sites	27	{index=1566, kind=Called("log")}
-sites	28	{index=1594, kind=GrownBy("check")}
-sites	29	{index=1605, kind=GrownBy("total")}
-sites	30	{index=1615, kind=Called("log")}
-sites	31	{index=1643, kind=GrownBy("check")}
-sites	32	{index=1652, kind=GrownBy("total")}
-sites	33	{index=1662, kind=Called("log")}
-sites	34	{index=1690, kind=GrownBy("check")}
-sites	35	{index=1699, kind=GrownBy("total")}
-sites	36	{index=1709, kind=Called("log")}
-sites	37	{index=1764, kind=GrownBy("check")}
-sites	38	{index=1781, kind=Called("push")}
-sites	39	{index=1799, kind=GrownBy("check")}
-sites	40	{index=1818, kind=GrownBy("total")}
-sites	41	{index=1835, kind=GrownBy("check")}
-sites	42	{index=1844, kind=Called("log")}
+sites	10	{index=1277, kind=Called("push")}
+sites	11	{index=1293, kind=GrownBy("total")}
+sites	12	{index=1314, kind=GrownBy("check")}
+sites	13	{index=1373, kind=GrownBy("check")}
+sites	14	{index=1384, kind=Called("push")}
+sites	15	{index=1391, kind=GrownBy("total")}
+sites	16	{index=1408, kind=GrownBy("check")}
+sites	17	{index=1466, kind=GrownBy("check")}
+sites	18	{index=1477, kind=GrownBy("total")}
+sites	19	{index=1494, kind=GrownBy("check")}
+sites	20	{index=1531, kind=GrownBy("check")}
+sites	21	{index=1540, kind=GrownBy("total")}
+sites	22	{index=1557, kind=GrownBy("check")}
+sites	23	{index=1594, kind=GrownBy("check")}
+sites	24	{index=1605, kind=GrownBy("total")}
+sites	25	{index=1643, kind=GrownBy("check")}
+sites	26	{index=1652, kind=GrownBy("total")}
+sites	27	{index=1690, kind=GrownBy("check")}
+sites	28	{index=1699, kind=GrownBy("total")}
+sites	29	{index=1764, kind=GrownBy("check")}
+sites	30	{index=1781, kind=Called("push")}
+sites	31	{index=1799, kind=GrownBy("check")}
+sites	32	{index=1818, kind=GrownBy("total")}
+sites	33	{index=1835, kind=GrownBy("check")}
 cost_claims	0
 loop_claims	0
 sizes	0

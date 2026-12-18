@@ -21,4 +21,7 @@ function shown(xs) {
 }
 
 const kept = ["x", "y"];
-console.log(counted(5), sized(1, 2), shown(kept));
+print_untyped(counted(5), sized(1, 2), shown(kept));
+function print_untyped(...values) {
+  console.log(values.join(" "));
+}

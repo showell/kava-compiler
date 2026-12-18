@@ -11,12 +11,12 @@ trap	6	39	5	Stepped(Increment, Postfix)	i64
 trap	7	48	5	Stepped(Increment, Postfix)	i64
 trap	8	54	1	Stored	-
 trap	9	57	28	Overflow	i32
-trap	10	59	50	Indexed	-
-trap	11	59	64	Indexed	-
-trap	12	63	38	Indexed	-
-trap	13	63	55	Indexed	-
-trap	14	66	28	Indexed	-
-trap	15	66	49	Indexed	-
+trap	10	59	56	Indexed	-
+trap	11	59	72	Indexed	-
+trap	12	63	42	Indexed	-
+trap	13	63	61	Indexed	-
+trap	14	66	27	Indexed	-
+trap	15	66	48	Indexed	-
 trap	16	68	29	Stepped(Increment, Postfix)	i32
 trap	17	70	32	Stepped(Increment, Postfix)	i32
 trap	18	70	55	Overflow	i32
@@ -86,13 +86,13 @@ expression	21	53	24	Call	Items(Items(i32))
 expression	22	54	4	Call	Items(i32)
 expression	23	54	16	Unary	i32
 expression	24	57	28	Binary	i32
-expression	25	59	14	Member	i64
-expression	26	59	26	Call	Items(i32)
-expression	27	59	32	Member	i64
-expression	28	59	44	Call	Items(i32)
-expression	29	59	50	Index	i32
-expression	30	59	58	Call	Items(i32)
-expression	31	59	64	Index	i32
+expression	25	59	16	Member	i64
+expression	26	59	30	Call	Items(i32)
+expression	27	59	36	Member	i64
+expression	28	59	50	Call	Items(i32)
+expression	29	59	56	Index	i32
+expression	30	59	66	Call	Items(i32)
+expression	31	59	72	Index	i32
 expression	32	60	23	ArrayLit	Items(Items(i32))
 expression	33	60	24	ArrayLit	Items(i32)
 expression	34	60	32	ArrayLit	Items(i32)
@@ -101,21 +101,21 @@ expression	36	61	4	Call	Items(i32)
 expression	37	61	18	Call	i64
 expression	38	62	10	Call	i64
 expression	39	62	11	ArrayLit	Items(i32)
-expression	40	63	17	Member	i64
-expression	41	63	29	Call	Items(i32)
-expression	42	63	38	Index	i32
-expression	43	63	46	Call	Items(i32)
-expression	44	63	55	Index	i32
+expression	40	63	19	Member	i64
+expression	41	63	33	Call	Items(i32)
+expression	42	63	42	Index	i32
+expression	43	63	52	Call	Items(i32)
+expression	44	63	61	Index	i32
 expression	45	64	27	ArrayLit	Items(Items(string))
 expression	46	64	28	ArrayLit	Items(string)
 expression	47	64	40	ArrayLit	Items(string)
 expression	48	65	6	Call	Items(string)
 expression	49	65	21	Call	i64
-expression	50	66	18	Call	Items(string)
-expression	51	66	28	Index	string
-expression	52	66	32	Binary	string
-expression	53	66	39	Call	Items(string)
-expression	54	66	49	Index	string
+expression	50	66	17	Call	Items(string)
+expression	51	66	27	Index	string
+expression	52	66	31	Binary	string
+expression	53	66	38	Call	Items(string)
+expression	54	66	48	Index	string
 expression	55	67	51	ArrayLit	Items(Record([("id", i32), ("kids", Items(Record([("id", i32)])))]))
 expression	56	68	24	Binary	boolean
 expression	57	68	29	Step	i32
@@ -131,14 +131,14 @@ expression	66	75	37	Binary	i32
 expression	67	75	40	Member	i32
 expression	68	75	44	Binary	i32
 expression	69	75	47	Member	i32
-expression	70	77	18	Member	i64
-expression	71	77	31	Call	Record([("id", i32), ("kids", Items(Record([("id", i32)])))])
-expression	72	77	41	Member	Items(Record([("id", i32)]))
-expression	73	77	46	Member	i64
-expression	74	77	58	Call	Record([("id", i32)])
-expression	75	77	63	Call	Record([("id", i32), ("kids", Items(Record([("id", i32)])))])
-expression	76	77	73	Member	Items(Record([("id", i32)]))
-expression	77	77	82	Member	i32
+expression	70	77	20	Member	i64
+expression	71	77	35	Call	Record([("id", i32), ("kids", Items(Record([("id", i32)])))])
+expression	72	77	45	Member	Items(Record([("id", i32)]))
+expression	73	77	50	Member	i64
+expression	74	77	64	Call	Record([("id", i32)])
+expression	75	77	69	Call	Record([("id", i32), ("kids", Items(Record([("id", i32)])))])
+expression	76	77	79	Member	Items(Record([("id", i32)]))
+expression	77	77	88	Member	i32
 signatures	5
 signature	0	7	1	"grid"	Proved(Items(Items(i32)))	[("rows", Proved(i32)), ("cols", Proved(i32))]
 signature	1	17	1	"row"	Proved(Items(i32))	[("g", Proved(Items(Items(i32)))), ("k", Proved(i64))]

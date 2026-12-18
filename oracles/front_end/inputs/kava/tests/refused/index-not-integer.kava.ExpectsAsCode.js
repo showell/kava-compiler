@@ -3,4 +3,4 @@
 function pick(xs          , k        )         {
   return xs[k];
 }
-console.log(pick([1, 2], 1));
+print_line(`${pick([1, 2], 1)}`);

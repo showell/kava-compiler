@@ -3,12 +3,11 @@ file	"timer-arguments.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	5
+uses	4
 uses	0	{name="setTimeout", index=0, line=2, column=1, role=Read, code=Ordinary}
 uses	1	{name="x", index=3, line=2, column=13, role=Bound, code=Ordinary}
-uses	2	{name="console", index=6, line=2, column=19, role=Read, code=Ordinary}
-uses	3	{name="log", index=8, line=2, column=27, role=Field, code=Ordinary}
-uses	4	{name="x", index=10, line=2, column=31, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=6, line=2, column=19, role=Read, code=Ordinary}
+uses	3	{name="x", index=9, line=2, column=33, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -16,8 +15,7 @@ loops	0
 bodies	1
 bodies	0	{first=6, past=12}
 loop_bodies	0
-sites	1
-sites	0	{index=8, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

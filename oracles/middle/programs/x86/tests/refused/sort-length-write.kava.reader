@@ -3,43 +3,39 @@ file	"sort-length-write.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	17
-uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
-uses	2	{name="b", index=8, line=5, column=7, role=Bound, code=Ordinary}
-uses	3	{name="b", index=18, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="sort", index=20, line=6, column=3, role=Field, code=Ordinary}
-uses	5	{name="x", index=23, line=6, column=9, role=Bound, code=Ordinary}
-uses	6	{name="y", index=25, line=6, column=12, role=Bound, code=Ordinary}
-uses	7	{name="b", index=29, line=6, column=20, role=Read, code=Ordinary}
-uses	8	{name="length", index=31, line=6, column=22, role=FieldWritten, code=Ordinary}
-uses	9	{name="x", index=36, line=6, column=41, role=Read, code=Ordinary}
-uses	10	{name="y", index=38, line=6, column=45, role=Read, code=Ordinary}
-uses	11	{name="console", index=43, line=7, column=1, role=Read, code=Ordinary}
-uses	12	{name="log", index=45, line=7, column=9, role=Field, code=Ordinary}
-uses	13	{name="b", index=47, line=7, column=13, role=Read, code=Ordinary}
-uses	14	{name="length", index=49, line=7, column=15, role=Field, code=Ordinary}
-uses	15	{name="b", index=51, line=7, column=23, role=Read, code=Ordinary}
-uses	16	{name="join", index=53, line=7, column=25, role=Field, code=Ordinary}
+uses	15
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="b", index=6, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="b", index=16, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="sort", index=18, line=6, column=3, role=Field, code=Ordinary}
+uses	4	{name="x", index=21, line=6, column=9, role=Bound, code=Ordinary}
+uses	5	{name="y", index=23, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="b", index=27, line=6, column=20, role=Read, code=Ordinary}
+uses	7	{name="length", index=29, line=6, column=22, role=FieldWritten, code=Ordinary}
+uses	8	{name="x", index=34, line=6, column=41, role=Read, code=Ordinary}
+uses	9	{name="y", index=36, line=6, column=45, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="b", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	12	{name="length", index=46, line=7, column=17, role=Field, code=Ordinary}
+uses	13	{name="b", index=48, line=7, column=27, role=Read, code=Ordinary}
+uses	14	{name="join", index=50, line=7, column=29, role=Field, code=Ordinary}
 constants	1
-constants	0	8
+constants	0	6
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	1
-bodies	0	{first=29, past=40}
+bodies	0	{first=27, past=38}
 loop_bodies	0
-sites	4
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=20, kind=Called("sort")}
-sites	2	{index=45, kind=Called("log")}
-sites	3	{index=53, kind=Called("join")}
+sites	2
+sites	0	{index=18, kind=Called("sort")}
+sites	1	{index=50, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	0
 bodies_typed	1
-bodies_typed	0	{first=29, past=40, typed=false}
+bodies_typed	0	{first=27, past=38, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

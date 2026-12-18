@@ -6,7 +6,7 @@ checked_edits	2
 checked_edits	0	{start=135, end=142, text=""}
 checked_edits	1	{start=148, end=148, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f03_await.kava, line 2)\");"}
 body_wraps	0
-uses	15
+uses	14
 uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="async", index=10, line=3, column=1, role=Read, code=Ordinary}
 uses	2	{name="u", index=12, line=3, column=16, role=Bound, code=Ordinary}
@@ -18,10 +18,9 @@ uses	7	{name="a", index=29, line=6, column=3, role=Read, code=Ordinary}
 uses	8	{name="length", index=31, line=6, column=5, role=FieldWritten, code=Ordinary}
 uses	9	{name="u", index=36, line=8, column=1, role=Read, code=Ordinary}
 uses	10	{name="then", index=40, line=8, column=5, role=Field, code=Ordinary}
-uses	11	{name="console", index=45, line=8, column=16, role=Read, code=Ordinary}
-uses	12	{name="log", index=47, line=8, column=24, role=Field, code=Ordinary}
-uses	13	{name="XS", index=49, line=8, column=28, role=Read, code=Ordinary}
-uses	14	{name="length", index=51, line=8, column=31, role=Field, code=Ordinary}
+uses	11	{name="print_line", index=45, line=8, column=16, role=Read, code=Ordinary}
+uses	12	{name="XS", index=48, line=8, column=30, role=Read, code=Ordinary}
+uses	13	{name="length", index=50, line=8, column=33, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	17
@@ -32,9 +31,8 @@ bodies	2
 bodies	0	{first=16, past=35}
 bodies	1	{first=45, past=53}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=40, kind=Called("then")}
-sites	1	{index=47, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

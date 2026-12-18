@@ -7,5 +7,5 @@ function grown(k) {
   c = k > 0 ? 3 : 1;
   return c * 4503599627370496;
 }
-console.log(grown(0));
-console.log(grown(1));
+console.log(`${grown(0)}`);
+console.log(`${grown(1)}`);

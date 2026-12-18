@@ -161,11 +161,11 @@ let total = 0;
 for (let i = 0; i < 30; i++) {
   total = total + stored(box, into, i) + (returned(i).length);
 }
-console.log(total, box.label, joined(into).length);
-console.log(returned(7), passed(6));
+console.log(`${total} ${box.label} ${joined(into).length}`);
+console.log(`${returned(7)} ${passed(6)}`);
 console.log(aliased(5));
 console.log(constants(4));
 console.log(templates(12));
-console.log(broken(9), broken(2000));
-console.log(carried(40), carriedOut(30));
-console.log(carriedPushed(12), carriedHanded(10));
+console.log(`${broken(9)} ${broken(2000)}`);
+console.log(`${carried(40)} ${carriedOut(30)}`);
+console.log(`${carriedPushed(12)} ${carriedHanded(10)}`);

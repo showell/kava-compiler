@@ -8,6 +8,6 @@ function f(): void {
   if (bumped(true)) x++;
   if (bumped(false)) x++;
   if (bumped(true)) x--;
-  console.log(x, writes);
+  print_line(`${x} ${writes}`);
 }
 f();

@@ -9,4 +9,4 @@ function main(words: string[]): i64 cost linear(words.length) {
 size main(n) {
   return [Array.from({ length: 2 }, () => "w".repeat(n * n))];
 }
-console.log(main(["ab", "c"]));
+print_line(`${main(["ab", "c"])}`);

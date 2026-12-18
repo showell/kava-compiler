@@ -26,19 +26,20 @@ a	7	3	3	23
 a	3	at	3	7
 n	1	statements	Expression
 n	13	1	Call
-n	14	1	Member
-n	15	1	Name
-a	16	1	console
-a	16	2	Global	0
-a	16	3	6	1
-a	15	2	log
-a	15	3	6	8
+n	14	1	Name
+a	15	1	print_line
+a	15	2	Global	19
+a	15	3	6	1
 n	14	2	Single
-n	17	1	Name
+n	16	1	Template
+a	17	1	
+a	17	1	
+n	17	2	Name
 a	18	1	room
 a	18	2	Local	0	0
-a	18	3	6	13
-a	14	3	6	12
+a	18	3	6	15
+a	17	3	6	13
+a	14	3	6	11
 n	1	scoping	Scoped
 a	19	1	room
 a	1	capture	CapturesNothing

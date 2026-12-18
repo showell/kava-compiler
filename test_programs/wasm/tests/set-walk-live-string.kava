@@ -11,6 +11,6 @@ function main(): void {
   const a = first();
   const b: string[] = [];
   for (let i: i32 = 0; i < 50; i++) b.push("z" + String(i));
-  console.log(a, a.length, b.length);
+  print_line(`${a} ${a.length} ${b.length}`);
 }
 main();

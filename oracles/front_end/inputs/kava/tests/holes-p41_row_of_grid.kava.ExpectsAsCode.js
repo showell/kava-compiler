@@ -5,4 +5,4 @@ function g()      {
   for (const row of grid) total = total + row.length;
   return total;
 }
-console.log(g());
+print_line(`${g()}`);

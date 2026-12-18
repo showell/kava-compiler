@@ -234,114 +234,121 @@ a	85	4	27	31
 a	81	at	27	7
 n	1	statements	Expression
 n	91	1	Call
-n	92	1	Member
-n	93	1	Name
-a	94	1	console
-a	94	2	Global	0
-a	94	3	28	1
-a	93	2	log
-a	93	3	28	8
+n	92	1	Name
+a	93	1	print_line
+a	93	2	Global	19
+a	93	3	28	1
 n	92	2	Single
-n	95	1	Call
+n	94	1	Template
+a	95	1	
+a	95	1	 
+a	95	1	 
+a	95	1	 
+a	95	1	 
+a	95	1	 
+a	95	1	
+n	95	2	Call
 n	96	1	Name
 a	97	1	sumTo
 a	97	2	Local	0	0
-a	97	3	28	13
+a	97	3	28	15
 n	96	2	Single
 n	98	1	Number
 a	99	1	4024000000000000
 a	99	2	Integer
-a	96	3	28	18
-n	92	2	Single
-n	100	1	Call
-n	101	1	Name
-a	102	1	half
-a	102	2	Local	0	1
-a	102	3	28	24
-n	101	2	Single
-n	103	1	Number
-a	104	1	401c000000000000
-a	104	2	Integer
+a	96	3	28	20
+n	95	2	Call
+n	100	1	Name
+a	101	1	half
+a	101	2	Local	0	1
 a	101	3	28	28
-n	92	2	Single
-n	105	1	Call
-n	106	1	Name
-a	107	1	half
-a	107	2	Local	0	1
-a	107	3	28	33
-n	106	2	Single
-n	108	1	Unary
-a	109	1	Negate
-n	109	2	Number
-a	110	1	401c000000000000
-a	110	2	Integer
-a	109	3	28	38
-a	106	3	28	37
-n	92	2	Single
-n	111	1	Call
-n	112	1	Name
-a	113	1	mean
-a	113	2	Local	0	2
-a	113	3	28	43
-n	112	2	Single
-n	114	1	Number
-a	115	1	4024000000000000
-a	115	2	Integer
-n	112	2	Single
-n	116	1	Number
-a	117	1	4010000000000000
-a	117	2	Integer
-a	112	3	28	47
-n	92	2	Single
-n	118	1	Call
-n	119	1	Name
-a	120	1	label
-a	120	2	Local	0	3
-a	120	3	28	56
-n	119	2	Single
-n	121	1	Name
-a	122	1	word
-a	122	2	Local	0	6
-a	122	3	28	62
-n	119	2	Single
-n	123	1	Number
-a	124	1	4008000000000000
-a	124	2	Integer
-a	119	3	28	61
-n	92	2	Single
-n	125	1	Name
-a	126	1	yes
-a	126	2	Local	0	7
-a	126	3	28	72
-a	92	3	28	12
+n	100	2	Single
+n	102	1	Number
+a	103	1	401c000000000000
+a	103	2	Integer
+a	100	3	28	32
+n	95	2	Call
+n	104	1	Name
+a	105	1	half
+a	105	2	Local	0	1
+a	105	3	28	39
+n	104	2	Single
+n	106	1	Unary
+a	107	1	Negate
+n	107	2	Number
+a	108	1	401c000000000000
+a	108	2	Integer
+a	107	3	28	44
+a	104	3	28	43
+n	95	2	Call
+n	109	1	Name
+a	110	1	mean
+a	110	2	Local	0	2
+a	110	3	28	51
+n	109	2	Single
+n	111	1	Number
+a	112	1	4024000000000000
+a	112	2	Integer
+n	109	2	Single
+n	113	1	Number
+a	114	1	4010000000000000
+a	114	2	Integer
+a	109	3	28	55
+n	95	2	Call
+n	115	1	Name
+a	116	1	label
+a	116	2	Local	0	3
+a	116	3	28	66
+n	115	2	Single
+n	117	1	Name
+a	118	1	word
+a	118	2	Local	0	6
+a	118	3	28	72
+n	115	2	Single
+n	119	1	Number
+a	120	1	4008000000000000
+a	120	2	Integer
+a	115	3	28	71
+n	95	2	Name
+a	121	1	yes
+a	121	2	Local	0	7
+a	121	3	28	84
+a	95	3	28	13
+a	95	3	28	26
+a	95	3	28	37
+a	95	3	28	49
+a	95	3	28	64
+a	95	3	28	82
+a	92	3	28	11
 n	1	statements	Expression
-n	127	1	Call
-n	128	1	Member
-n	129	1	Name
-a	130	1	console
-a	130	2	Global	0
-a	130	3	29	1
-a	129	2	log
-a	129	3	29	8
-n	128	2	Single
-n	131	1	Call
-n	132	1	Name
-a	133	1	sumTo
-a	133	2	Local	0	0
-a	133	3	29	13
-n	132	2	Single
-n	134	1	Number
-a	135	1	40f86a0000000000
-a	135	2	Integer
-a	132	3	29	18
-a	128	3	29	12
+n	122	1	Call
+n	123	1	Name
+a	124	1	print_line
+a	124	2	Global	19
+a	124	3	29	1
+n	123	2	Single
+n	125	1	Template
+a	126	1	
+a	126	1	
+n	126	2	Call
+n	127	1	Name
+a	128	1	sumTo
+a	128	2	Local	0	0
+a	128	3	29	15
+n	127	2	Single
+n	129	1	Number
+a	130	1	40f86a0000000000
+a	130	2	Integer
+a	127	3	29	20
+a	126	3	29	13
+a	123	3	29	11
 n	1	scoping	Scoped
-a	136	1	sumTo
-a	136	1	half
-a	136	1	mean
-a	136	1	label
-a	136	1	big
-a	136	1	small
-a	136	1	word
-a	136	1	yes
+a	131	1	sumTo
+a	131	1	half
+a	131	1	mean
+a	131	1	label
+a	131	1	big
+a	131	1	small
+a	131	1	word
+a	131	1	yes
 a	1	capture	Captures

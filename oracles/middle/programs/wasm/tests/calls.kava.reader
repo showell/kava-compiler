@@ -3,7 +3,7 @@ file	"calls.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	45
+uses	41
 uses	0	{name="square", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
 uses	2	{name="x", index=7, line=4, column=10, role=Read, code=Ordinary}
@@ -32,23 +32,19 @@ uses	24	{name="c", index=87, line=17, column=21, role=Bound, code=Ordinary}
 uses	25	{name="a", index=92, line=18, column=11, role=Read, code=Ordinary}
 uses	26	{name="b", index=94, line=18, column=15, role=Read, code=Ordinary}
 uses	27	{name="c", index=96, line=18, column=19, role=Read, code=Ordinary}
-uses	28	{name="console", index=102, line=20, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=104, line=20, column=9, role=Field, code=Ordinary}
-uses	30	{name="hypotenuse_squared", index=106, line=20, column=13, role=Read, code=Ordinary}
-uses	31	{name="console", index=114, line=21, column=1, role=Read, code=Ordinary}
-uses	32	{name="log", index=116, line=21, column=9, role=Field, code=Ordinary}
-uses	33	{name="is_even", index=118, line=21, column=13, role=Read, code=Ordinary}
-uses	34	{name="is_odd", index=123, line=21, column=26, role=Read, code=Ordinary}
-uses	35	{name="is_even", index=128, line=21, column=37, role=Read, code=Ordinary}
-uses	36	{name="console", index=134, line=22, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=136, line=22, column=9, role=Field, code=Ordinary}
-uses	38	{name="mean", index=138, line=22, column=13, role=Read, code=Ordinary}
-uses	39	{name="console", index=148, line=23, column=1, role=Read, code=Ordinary}
-uses	40	{name="log", index=150, line=23, column=9, role=Field, code=Ordinary}
-uses	41	{name="triple", index=152, line=23, column=13, role=Read, code=Ordinary}
-uses	42	{name="triple", index=159, line=24, column=10, role=Bound, code=Ordinary}
-uses	43	{name="x", index=161, line=24, column=17, role=Bound, code=Ordinary}
-uses	44	{name="x", index=167, line=25, column=14, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=102, line=20, column=1, role=Read, code=Ordinary}
+uses	29	{name="hypotenuse_squared", index=105, line=20, column=15, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=114, line=21, column=1, role=Read, code=Ordinary}
+uses	31	{name="is_even", index=117, line=21, column=15, role=Read, code=Ordinary}
+uses	32	{name="is_odd", index=122, line=21, column=30, role=Read, code=Ordinary}
+uses	33	{name="is_even", index=127, line=21, column=43, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=134, line=22, column=1, role=Read, code=Ordinary}
+uses	35	{name="mean", index=137, line=22, column=15, role=Read, code=Ordinary}
+uses	36	{name="print_line", index=148, line=23, column=1, role=Read, code=Ordinary}
+uses	37	{name="triple", index=151, line=23, column=15, role=Read, code=Ordinary}
+uses	38	{name="triple", index=159, line=24, column=10, role=Bound, code=Ordinary}
+uses	39	{name="x", index=161, line=24, column=17, role=Bound, code=Ordinary}
+uses	40	{name="x", index=167, line=25, column=14, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -61,11 +57,7 @@ bodies	3	{first=62, past=79}
 bodies	4	{first=90, past=101}
 bodies	5	{first=164, past=169}
 loop_bodies	0
-sites	4
-sites	0	{index=104, kind=Called("log")}
-sites	1	{index=116, kind=Called("log")}
-sites	2	{index=136, kind=Called("log")}
-sites	3	{index=150, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

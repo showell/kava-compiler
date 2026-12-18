@@ -10,4 +10,4 @@ class Q extends P {
     this.y = 2;
   }
 }
-console.log(new Q(1).y);
+console.log(`${new Q(1).y}`);

@@ -37,7 +37,7 @@ function named() {
 }
 
 console.log(scaled(1), shadowed(10), sum_places(), outer(2), outer(7));
-console.log(grown(), sum_places(), $kava_item(PLACES, (6), "`[]`", "top-level-constants.kava, line 40, column 42"), LIMIT, TWICE);
+console.log(grown(), sum_places(), $kava_item(PLACES, (6), "`[]`", "top-level-constants.kava, line 40, column 48"), LIMIT, TWICE);
 named();
 function $kava_fail(message) {
   throw new Error(message);

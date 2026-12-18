@@ -5,5 +5,5 @@ function kept(x     )      {
 }
 const bottom      = kept(-9007199254740991);
 const one      = kept(1);
-console.log(bottom - kept(0));
-console.log(bottom - one);
+print_line(`${bottom - kept(0)}`);
+print_line(`${bottom - one}`);

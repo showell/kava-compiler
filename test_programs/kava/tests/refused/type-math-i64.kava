@@ -4,4 +4,4 @@
 // port's typed `Math`).
 const n: i64 = 16;
 const r: number = Math.sqrt(n);
-console.log(r);
+print_line(`${r}`);

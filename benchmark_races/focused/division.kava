@@ -35,7 +35,7 @@ function main(rounds: i64): void {
     const d: i32 = 1 + x % 29;
     narrow = (narrow + divTrunc(a, d) + divFloor(a, -d) + a % d) % 1000003;
   }
-  console.log("division checksums: " + wide + " " + narrow + " after " + rounds + " rounds");
+  print_line("division checksums: " + wide + " " + narrow + " after " + rounds + " rounds");
 }
 
 main(rounds);

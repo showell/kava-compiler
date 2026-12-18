@@ -11,6 +11,6 @@ expression	1	8	12	Call	Items(Record([("id", i64), ("age", i32)]))
 expression	2	10	11	Member	i32
 expression	3	10	16	Binary	i32
 expression	4	10	19	Member	i32
-expression	5	12	19	Member	i64
+expression	5	12	21	Member	i64
 signatures	1
 signature	0	8	13	""	Proved(number)	[("a", Proved(Record([("id", i64), ("age", i32)]))), ("b", Proved(Record([("id", i64), ("age", i32)])))]

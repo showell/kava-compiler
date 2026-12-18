@@ -10,4 +10,4 @@ function total(n     )                            {
              
  
 
-console.log(total(2));
+print_line(`${total(2)}`);

@@ -18,4 +18,4 @@ function main(xs          )                             {
               
                                                 
  
-console.log(main(["a", "b"]));
+print_line(`${main(["a", "b"])}`);

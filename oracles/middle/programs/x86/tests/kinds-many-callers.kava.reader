@@ -3,25 +3,23 @@ file	"kinds-many-callers.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	18
+uses	16
 uses	0	{name="same", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=3, column=15, role=Bound, code=Ordinary}
 uses	2	{name="v", index=7, line=3, column=27, role=Read, code=Ordinary}
-uses	3	{name="console", index=10, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=12, line=4, column=9, role=Field, code=Ordinary}
-uses	5	{name="same", index=14, line=4, column=13, role=Read, code=Ordinary}
-uses	6	{name="same", index=19, line=4, column=22, role=Read, code=Ordinary}
-uses	7	{name="same", index=24, line=4, column=35, role=Read, code=Ordinary}
-uses	8	{name="z", index=31, line=5, column=5, role=Bound, code=Ordinary}
-uses	9	{name="same", index=33, line=5, column=9, role=Read, code=Ordinary}
-uses	10	{name="z", index=38, line=6, column=1, role=Assigned, code=Ordinary}
-uses	11	{name="same", index=40, line=6, column=5, role=Read, code=Ordinary}
-uses	12	{name="z", index=42, line=6, column=10, role=Read, code=Ordinary}
-uses	13	{name="console", index=45, line=7, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=47, line=7, column=9, role=Field, code=Ordinary}
-uses	15	{name="z", index=49, line=7, column=13, role=Read, code=Ordinary}
-uses	16	{name="same", index=51, line=7, column=16, role=Read, code=Ordinary}
-uses	17	{name="z", index=53, line=7, column=21, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=10, line=4, column=1, role=Read, code=Ordinary}
+uses	4	{name="same", index=13, line=4, column=15, role=Read, code=Ordinary}
+uses	5	{name="same", index=18, line=4, column=26, role=Read, code=Ordinary}
+uses	6	{name="same", index=23, line=4, column=41, role=Read, code=Ordinary}
+uses	7	{name="z", index=31, line=5, column=5, role=Bound, code=Ordinary}
+uses	8	{name="same", index=33, line=5, column=9, role=Read, code=Ordinary}
+uses	9	{name="z", index=38, line=6, column=1, role=Assigned, code=Ordinary}
+uses	10	{name="same", index=40, line=6, column=5, role=Read, code=Ordinary}
+uses	11	{name="z", index=42, line=6, column=10, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=45, line=7, column=1, role=Read, code=Ordinary}
+uses	13	{name="z", index=48, line=7, column=15, role=Read, code=Ordinary}
+uses	14	{name="same", index=50, line=7, column=20, role=Read, code=Ordinary}
+uses	15	{name="z", index=52, line=7, column=25, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -29,9 +27,7 @@ loops	0
 bodies	1
 bodies	0	{first=6, past=9}
 loop_bodies	0
-sites	2
-sites	0	{index=12, kind=Called("log")}
-sites	1	{index=47, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

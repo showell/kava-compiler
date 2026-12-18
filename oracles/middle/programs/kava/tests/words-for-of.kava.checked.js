@@ -20,7 +20,7 @@ function main() {
     seen = $kava_i64(seen + x, "`+`", "words-for-of.kava, line 20, column 17");
     if (x < 3) grown.push($kava_i64(x + 10, "`+`", "words-for-of.kava, line 21, column 29"));
   }
-  console.log(seen, grown.length, $kava_item(grown, (3), "`[]`", "words-for-of.kava, line 23, column 40"), $kava_item(grown, (4), "`[]`", "words-for-of.kava, line 23, column 50"));
+  console.log(seen, grown.length, $kava_item(grown, (3), "`[]`", "words-for-of.kava, line 23, column 46"), $kava_item(grown, (4), "`[]`", "words-for-of.kava, line 23, column 58"));
   const values = [5, -9007199254740991, 9007199254740991, 0]; if (!((Array.isArray(values) && values.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type values: i64[] failed (words-for-of.kava, line 24)");
   let below = 0; if (!($kava_is_i64(below))) $kava_fail("kava: type below: i64 failed (words-for-of.kava, line 25)");
   for (const x of values) below = $kava_i64(below + count_below(values, x), "`+`", "words-for-of.kava, line 26, column 41");
@@ -30,7 +30,7 @@ function main() {
   for (const f of flags) {
     if (f) on = $kava_i64(on + 1, "`+`", "words-for-of.kava, line 31, column 20");
   }
-  console.log(on, flags.length, $kava_item(flags, (1), "`[]`", "words-for-of.kava, line 33, column 38"));
+  console.log(on, flags.length, $kava_item(flags, (1), "`[]`", "words-for-of.kava, line 33, column 44"));
 }
 main();
 function $kava_fail(message) {

@@ -4,19 +4,19 @@
 const x: number = 2;
 const k: i32 = 2;
 const big: i64 = 9007199254740991;
-console.log(x === k, k === x, x !== k, k < 2.5, k > 1.5, k <= 1.5, k + 0.5, k * 1.5);
+print_line(`${x === k} ${k === x} ${x !== k} ${k < 2.5} ${k > 1.5} ${k <= 1.5} ${k + 0.5} ${k * 1.5}`);
 switch (x) {
   case k:
-    console.log("number matched the i32");
+    print_line("number matched the i32");
     break;
   default:
-    console.log("no");
+    print_line("no");
 }
 switch (k) {
   case 2.5:
-    console.log("no");
+    print_line("no");
     break;
   case x:
-    console.log("i32 matched the number");
+    print_line("i32 matched the number");
 }
-console.log(big === 9007199254740991, big > 9007199254740990);
+print_line(`${big === 9007199254740991} ${big > 9007199254740990}`);

@@ -3,7 +3,7 @@ file	"integer-thresholds.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	262
+uses	255
 uses	0	{name="fibonacci", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=10, column=20, role=Bound, code=Ordinary}
 uses	2	{name="m", index=5, line=10, column=23, role=Bound, code=Ordinary}
@@ -242,30 +242,23 @@ uses	234	{name="Math", index=872, line=137, column=74, role=Read, code=Ordinary}
 uses	235	{name="floor", index=874, line=137, column=79, role=Field, code=Ordinary}
 uses	236	{name="z", index=876, line=137, column=85, role=Read, code=Ordinary}
 uses	237	{name="s", index=881, line=137, column=96, role=Read, code=Ordinary}
-uses	238	{name="console", index=885, line=140, column=1, role=Read, code=Ordinary}
-uses	239	{name="log", index=887, line=140, column=9, role=Field, code=Ordinary}
-uses	240	{name="fibonacci", index=889, line=140, column=13, role=Read, code=Ordinary}
-uses	241	{name="fibonacci", index=896, line=140, column=44, role=Read, code=Ordinary}
-uses	242	{name="fibonacci", index=903, line=140, column=68, role=Read, code=Ordinary}
-uses	243	{name="console", index=911, line=141, column=1, role=Read, code=Ordinary}
-uses	244	{name="log", index=913, line=141, column=9, role=Field, code=Ordinary}
-uses	245	{name="fibonacci_words", index=915, line=141, column=13, role=Read, code=Ordinary}
-uses	246	{name="console", index=921, line=142, column=1, role=Read, code=Ordinary}
-uses	247	{name="log", index=923, line=142, column=9, role=Field, code=Ordinary}
-uses	248	{name="hashes", index=925, line=142, column=13, role=Read, code=Ordinary}
-uses	249	{name="hashes", index=930, line=142, column=68, role=Read, code=Ordinary}
-uses	250	{name="console", index=936, line=143, column=1, role=Read, code=Ordinary}
-uses	251	{name="log", index=938, line=143, column=9, role=Field, code=Ordinary}
-uses	252	{name="near_limit", index=940, line=143, column=13, role=Read, code=Ordinary}
-uses	253	{name="console", index=946, line=144, column=1, role=Read, code=Ordinary}
-uses	254	{name="log", index=948, line=144, column=9, role=Field, code=Ordinary}
-uses	255	{name="negatives", index=950, line=144, column=13, role=Read, code=Ordinary}
-uses	256	{name="console", index=955, line=145, column=1, role=Read, code=Ordinary}
-uses	257	{name="log", index=957, line=145, column=9, role=Field, code=Ordinary}
-uses	258	{name="products", index=959, line=145, column=13, role=Read, code=Ordinary}
-uses	259	{name="console", index=964, line=146, column=1, role=Read, code=Ordinary}
-uses	260	{name="log", index=966, line=146, column=9, role=Field, code=Ordinary}
-uses	261	{name="crossings", index=968, line=146, column=13, role=Read, code=Ordinary}
+uses	238	{name="print_line", index=885, line=140, column=1, role=Read, code=Ordinary}
+uses	239	{name="fibonacci", index=888, line=140, column=15, role=Read, code=Ordinary}
+uses	240	{name="fibonacci", index=895, line=140, column=48, role=Read, code=Ordinary}
+uses	241	{name="fibonacci", index=902, line=140, column=74, role=Read, code=Ordinary}
+uses	242	{name="print_line", index=911, line=141, column=1, role=Read, code=Ordinary}
+uses	243	{name="fibonacci_words", index=914, line=141, column=15, role=Read, code=Ordinary}
+uses	244	{name="print_line", index=921, line=142, column=1, role=Read, code=Ordinary}
+uses	245	{name="hashes", index=924, line=142, column=15, role=Read, code=Ordinary}
+uses	246	{name="hashes", index=929, line=142, column=72, role=Read, code=Ordinary}
+uses	247	{name="print_line", index=936, line=143, column=1, role=Read, code=Ordinary}
+uses	248	{name="near_limit", index=939, line=143, column=15, role=Read, code=Ordinary}
+uses	249	{name="print_line", index=946, line=144, column=1, role=Read, code=Ordinary}
+uses	250	{name="negatives", index=949, line=144, column=15, role=Read, code=Ordinary}
+uses	251	{name="print_line", index=955, line=145, column=1, role=Read, code=Ordinary}
+uses	252	{name="products", index=958, line=145, column=15, role=Read, code=Ordinary}
+uses	253	{name="print_line", index=964, line=146, column=1, role=Read, code=Ordinary}
+uses	254	{name="crossings", index=967, line=146, column=15, role=Read, code=Ordinary}
 constants	10
 constants	0	34
 constants	1	109
@@ -321,20 +314,13 @@ loop_bodies	12	{line=130, first=757, past=763}
 loop_bodies	13	{line=132, first=782, past=792}
 loop_bodies	14	{line=134, first=811, past=817}
 loop_bodies	15	{line=136, first=836, past=846}
-sites	13
+sites	6
 sites	0	{index=230, kind=Called("charCodeAt")}
 sites	1	{index=427, kind=Called("floor")}
 sites	2	{index=436, kind=Called("floor")}
 sites	3	{index=555, kind=Called("push")}
 sites	4	{index=734, kind=GrownBy("x")}
 sites	5	{index=874, kind=Called("floor")}
-sites	6	{index=887, kind=Called("log")}
-sites	7	{index=913, kind=Called("log")}
-sites	8	{index=923, kind=Called("log")}
-sites	9	{index=938, kind=Called("log")}
-sites	10	{index=948, kind=Called("log")}
-sites	11	{index=957, kind=Called("log")}
-sites	12	{index=966, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

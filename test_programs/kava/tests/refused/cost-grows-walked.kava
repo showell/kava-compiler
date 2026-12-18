@@ -11,4 +11,4 @@ function f(xs: i64[]): i64 cost linear(xs.length) {
 size f(n) {
   return [Array.from({ length: n }, (_, i) => i)];
 }
-console.log(f([1, 2, 3]));
+print_line(`${f([1, 2, 3])}`);

@@ -18,4 +18,4 @@ function first_at_least(xs, x) {
 
 
 
-console.log(first_at_least([1, 3, 5, 7], 5));
+console.log(`${first_at_least([1, 3, 5, 7], 5)}`);

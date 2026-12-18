@@ -148,14 +148,12 @@ for (const person of residents) {
 for (const [district, { people, totalAge }] of byDistrict) checksum.add(district, people, totalAge);
 // SUPPORTS iterators: a Map's entries()
 for (const [sector, count] of sectors.entries()) checksum.add(sector, count);
-console.log(`census: ${residents.length} residents in ${byDistrict.size} districts, checksum ${checksum.value()}`);
-// SUPPORTS console.log as node prints it, a Map included
-console.log({
-  // SUPPORTS object spread
-  oldest: { ...stats.oldest, sector: sectorOf(stats.oldest.job) },
-  sectors,
-  flags: [stats.anyDoctor, stats.allAdults, stats.perks],
-});
+print_line(`census: ${residents.length} residents in ${byDistrict.size} districts, checksum ${checksum.value()}`);
+// SUPPORTS object spread, a Map's entries and an array's join
+const oldest = { ...stats.oldest, sector: sectorOf(stats.oldest.job) };
+print_line(`oldest: ${oldest.name}, ${oldest.age}, ${oldest.job} (${oldest.sector})`);
+print_line(`sectors: ${[...sectors].map(([s, n]) => `${s} ${n}`).join(", ")}`);
+print_line(`flags: ${[stats.anyDoctor, stats.allAdults, stats.perks].join(", ")}`);
 
 // ── Stage 2: the clerk's office, where lookups can fail ──
 
@@ -198,7 +196,7 @@ try {
   refused = `${name}: ${message}`;
 }
 checksum.add(lookups, missing, refused);
-console.log(`clerk: ${lookups} lookups, ${missing} missing ("${lastMessage}"), ${refused}, checksum ${checksum.value()}`);
+print_line(`clerk: ${lookups} lookups, ${missing} missing ("${lastMessage}"), ${refused}, checksum ${checksum.value()}`);
 
 // ── Stage 3: the residents in order, by merge sort, checked by sort ──
 
@@ -234,8 +232,8 @@ const agrees = ordered.every((r, k) => r === expected[k]);
 for (const [k, r] of ordered.entries()) if (k % 25 === 0) checksum.add(r.id);
 // SUPPORTS optional chaining
 const eldest = DISTRICTS.map((d) => ordered.find((r) => r.district === d)?.name ?? "nobody");
-console.log(`sort: ${ordered.length} sorted, agrees with sort: ${agrees}, checksum ${checksum.value()}`);
-console.log("eldest by district:", eldest);
+print_line(`sort: ${ordered.length} sorted, agrees with sort: ${agrees}, checksum ${checksum.value()}`);
+print_line(`eldest by district: ${eldest.join(", ")}`);
 
 // ── Stage 4: the shortest walk from city hall to each district ──
 
@@ -320,9 +318,9 @@ for (const d of distance.values()) totalDistance += d;
 // SUPPORTS **
 const straight = Math.sqrt((WIDTH - 1) ** 2 * 2);
 checksum.add(distance.size, totalDistance, walk.length, firstClosed);
-console.log(`streets: ${WIDTH}x${WIDTH} corners, ${closed.size} closed (first ${firstClosed}), ${distance.size} reachable`);
-console.log(`  the far corner is ${distance.get(far) ?? "unreachable"} blocks away, ${Math.round(straight * 100) / 100} as the crow flies, ${walk.length} corners on the way`);
-console.log(`  checksum ${checksum.value()}`);
+print_line(`streets: ${WIDTH}x${WIDTH} corners, ${closed.size} closed (first ${firstClosed}), ${distance.size} reachable`);
+print_line(`  the far corner is ${distance.get(far) ?? "unreachable"} blocks away, ${Math.round(straight * 100) / 100} as the crow flies, ${walk.length} corners on the way`);
+print_line(`  checksum ${checksum.value()}`);
 
 // ── Stage 5: which house numbers are prime, by the sieve of Eratosthenes ──
 
@@ -340,7 +338,7 @@ for (let n = 0; n <= LIMIT; n++) if (isPrime[n]) primeCount++;
 const lucky = residents.filter(({ house }) => isPrime[house]);
 const largest = isPrime.lastIndexOf(true);
 checksum.add(primeCount, lucky.length, largest);
-console.log(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky.length} residents live at a prime, checksum ${checksum.value()}`);
+print_line(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky.length} residents live at a prime, checksum ${checksum.value()}`);
 
 // ── Stage 6: the newsletter, and its words counted ──
 
@@ -368,16 +366,16 @@ const ranked = [...counts].sort(([a, m], [b, n]) => n - m || (a < b ? -1 : 1));
 // SUPPORTS a Set from an iterator
 const longest = [...new Set(counts.keys())].reduce((best, w) => (w.length > best.length ? w : best), "");
 for (const [word, n] of ranked.slice(0, 10)) checksum.add(word, n);
-console.log(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.value()}`);
-console.log("most used:", ranked.slice(0, 4));
-console.log(`${"headline:".padEnd(12)}${newsletter.slice(0, newsletter.indexOf(".") + 1)}`);
+print_line(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.value()}`);
+print_line(`most used: ${ranked.slice(0, 4).map(([w, n]) => `${w} ${n}`).join(", ")}`);
+print_line(`${"headline:".padEnd(12)}${newsletter.slice(0, newsletter.indexOf(".") + 1)}`);
 
 // ── The finale: evening falls, on the timers ──
 
 // Each home turns its lights on at an hour of its own, from 18:00 to 23:00.
 const lit = (hour) => residents.filter((r) => 18 + (r.house % 6) <= hour).length;
 // SUPPORTS setTimeout and clearTimeout
-const forgotten = setTimeout(() => console.log("never: this timer is cleared"), 50);
+const forgotten = setTimeout(() => print_line("never: this timer is cleared"), 50);
 clearTimeout(forgotten);
 
 let hour = 18;
@@ -385,12 +383,12 @@ let hour = 18;
 const clock = setInterval(() => {
   hour++;
   checksum.add(hour, lit(hour));
-  console.log(`${hour}:00, lights on in ${lit(hour)} homes`);
+  print_line(`${hour}:00, lights on in ${lit(hour)} homes`);
   if (hour === 22) clearInterval(clock);
 }, 250);
 setTimeout(() => {
   // SUPPORTS typeof
   const report = { hour, done: typeof checksum.value === "function", final: checksum.value() };
-  console.log("midnight:", report);
+  print_line(`midnight: ${report.hour} ${report.done} ${report.final}`);
 }, 1500);
-console.log("the city waits for evening");
+print_line("the city waits for evening");

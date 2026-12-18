@@ -32,11 +32,11 @@ own let cart: string[] = [];
 add(inout cart, "apples");
 add(inout cart, "bread");
 add(inout cart, "apples");
-console.log("apples:", count(lent cart, "apples"));
-console.log("the cart holds", cart.length, "items");
+print_line(`apples: ${count(lent cart, "apples")}`);
+print_line(`the cart holds ${cart.length} items`);
 // CHANGE: drop `own`, and kava refuses: a handover is said at the call,
 // so the reader sees the cart go.
 const receipt: string = checkout(own cart);
 // CHANGE: add `, cart.length` after `receipt`, and kava refuses: `checkout`
 // took the cart, so it is spent here and no longer ours to read.
-console.log("receipt:", receipt);
+print_line(`receipt: ${receipt}`);

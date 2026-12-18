@@ -32,26 +32,26 @@ let sum: i64 = 0;
 for (const d of edges) {
   for (const k of edges) sum = (sum * 31 + wide(0, d, k) % 1000000007) % 1000000007;
 }
-console.log(sum);
-console.log(wide(0, 67108864, 67108864), wide(0, -67108864, 67108864), wide(1, 67108863, 67108863));
-console.log(wide(0, 2147483648, 4194303), wide(-1, -2147483648, 4194303), wide(0, 4194303, -2147483648));
-console.log(wide(0, 9007199254740991, 1), wide(0, -9007199254740991, 1), wide(0, 9007199254740991, -1), wide(0, 1, -9007199254740991));
-console.log(wide(0, 94906265, 94906265), wide(-9007199254740991, 94906265, 94906265), wide(5, 0, -9007199254740991), wide(-5, -9007199254740991, 0));
+print_line(`${sum}`);
+print_line(`${wide(0, 67108864, 67108864)} ${wide(0, -67108864, 67108864)} ${wide(1, 67108863, 67108863)}`);
+print_line(`${wide(0, 2147483648, 4194303)} ${wide(-1, -2147483648, 4194303)} ${wide(0, 4194303, -2147483648)}`);
+print_line(`${wide(0, 9007199254740991, 1)} ${wide(0, -9007199254740991, 1)} ${wide(0, 9007199254740991, -1)} ${wide(0, 1, -9007199254740991)}`);
+print_line(`${wide(0, 94906265, 94906265)} ${wide(-9007199254740991, 94906265, 94906265)} ${wide(5, 0, -9007199254740991)} ${wide(-5, -9007199254740991, 0)}`);
 const pairs: i64[] = [7, 2, -7, 2, 7, -2, -7, -2, 0, -5, 0, 5, -1, 5, 1, -5, 6, -3, -6, 3, 9007199254740991, 2, -9007199254740991, 3, 9007199254740991, -1, -9007199254740991, -1, 9007199254740991, 9007199254740990, 9007199254740990, 9007199254740991, -9007199254740990, 9007199254740991, 2147483647, -1, -2147483648, -1];
 for (let i: i64 = 0; i + 1 < pairs.length; i += 2) {
   const a: i64 = pairs[i];
   const b: i64 = pairs[i + 1];
-  console.log(a, b, trunc(a, b), floor(a, b), rem(a, b));
+  print_line(`${a} ${b} ${trunc(a, b)} ${floor(a, b)} ${rem(a, b)}`);
 }
-console.log(lin(-5, 0, 0), lin(0, -5, 0), lin(199, 200, 199), lin(-94906265, 94906265, 5), lin(2147483648, 4194303, -1));
+print_line(`${lin(-5, 0, 0)} ${lin(0, -5, 0)} ${lin(199, 200, 199)} ${lin(-94906265, 94906265, 5)} ${lin(2147483648, 4194303, -1)}`);
 let near: i64 = 0;
 for (let i: i64 = 9007199254740985; i < 9007199254740991; i++) near = near + (i - 9007199254740985);
 const top: i64 = 9007199254740991;
 for (let i: i64 = top - 3; i < top; i++) near = near + 1;
-console.log(near);
+print_line(`${near}`);
 let walked: i64 = 0;
 for (let i: i64 = -50; i < 50; i++) walked = walked + divTrunc(i, 7) * 3 + divFloor(i, 7) + i % 7;
-console.log(walked);
+print_line(`${walked}`);
 function negated(a: i64): i64 {
   return -a;
 }
@@ -65,5 +65,5 @@ let m: i64 = -5;
 m *= 0;
 let r: i64 = -6;
 r %= 3;
-console.log(negated(0), negated32(0), x, m, r, toI64(n), toI32(n), toI64(-0));
-console.log(Math.min(0, rem(-6, 3)), Math.max(rem(-4, 2), 0), divTrunc(walked - walked, -3));
+print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${toI64(n)} ${toI32(n)} ${toI64(-0)}`);
+print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${divTrunc(walked - walked, -3)}`);

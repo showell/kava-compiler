@@ -7,4 +7,4 @@ function g() {
   xs[xs.length - 1] = shrink(xs);
   return xs.length;
 }
-console.log(g());
+console.log(`${g()}`);

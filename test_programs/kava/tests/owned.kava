@@ -20,15 +20,15 @@ function built(n) {
   own let s = "";
   for (let i = 0; i < n; i++) s = s + "ab";
   s += "!";
-  console.log(s.length, s[0], s.indexOf("!"), "s is " + s);
+  print_line(`${s.length} ${s[0]} ${s.indexOf("!")} ${"s is " + s}`);
   const t = s;
   s = "again";
-  console.log(t.length, t, s);
+  print_line(`${t.length} ${t} ${s}`);
   return s;
 }
 
 own const items = [1, 2];
 push3(inout items);
-console.log(total(lent items), items.length);
-console.log(keep(own items));
-console.log(built(3));
+print_line(`${total(lent items)} ${items.length}`);
+print_line(`${keep(own items)}`);
+print_line(`${built(3)}`);

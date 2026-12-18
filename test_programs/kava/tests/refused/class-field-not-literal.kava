@@ -2,4 +2,4 @@
 class C {
   n: number = 1 + 2;
 }
-console.log(new C());
+print_line(`${new C()}`);

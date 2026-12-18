@@ -6,7 +6,7 @@ console.log("日本語".length, "😀".length, ("a😀b" + "é").length);
 let s = ""; if (!(typeof s === "string")) $kava_fail("kava: type s: string failed (string-length.kava, line 6)");
 if (!s) console.log("empty is falsy");
 if (s + "x") console.log("x is truthy");
-console.log($kava_i64(s.length + 1, "`+`", "string-length.kava, line 9, column 22"));
+console.log($kava_i64(s.length + 1, "`+`", "string-length.kava, line 9, column 24"));
 function $kava_fail(message) {
   throw new Error(message);
 }

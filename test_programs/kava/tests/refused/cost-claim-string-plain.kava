@@ -10,4 +10,4 @@ size total(n) {
   return ["a".repeat(n)];
 }
 
-console.log(total("ab"));
+print_line(`${total("ab")}`);

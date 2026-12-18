@@ -32,4 +32,4 @@ function report(flag         )      {
   return total;
 }
 
-console.log(report(true), report(false));
+print_line(`${report(true)} ${report(false)}`);

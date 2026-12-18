@@ -25,4 +25,4 @@ function tally(seed: i32): i32 {
   return v_N;
 }
 
-console.log(tally(5));
+print_line(`${tally(5)}`);

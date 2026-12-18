@@ -24,19 +24,20 @@ a	9	3	Postfix
 a	9	4	4	14
 n	1	statements	Expression
 n	11	1	Call
-n	12	1	Member
-n	13	1	Name
-a	14	1	console
-a	14	2	Global	0
-a	14	3	5	1
-a	13	2	log
-a	13	3	5	8
+n	12	1	Name
+a	13	1	print_line
+a	13	2	Global	19
+a	13	3	5	1
 n	12	2	Single
-n	15	1	Name
+n	14	1	Template
+a	15	1	
+a	15	1	
+n	15	2	Name
 a	16	1	x
 a	16	2	Local	0	0
-a	16	3	5	13
-a	12	3	5	12
+a	16	3	5	15
+a	15	3	5	13
+a	12	3	5	11
 n	1	scoping	Scoped
 a	17	1	x
 a	1	capture	CapturesNothing

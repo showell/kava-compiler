@@ -24,7 +24,7 @@ function main(): void {
     ys[k] = xs[(round + 1) % 100];
     t = t + ys[k].x;
   }
-  console.log(t);
+  print_line(`${t}`);
 }
 
 main();

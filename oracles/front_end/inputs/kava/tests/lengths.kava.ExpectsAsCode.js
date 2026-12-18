@@ -14,4 +14,4 @@ function passed(xs       )      {
 
 const ys        = [1, 2, 3];
 const s         = "ab";
-console.log(from(5, ys.length), from(5, s.length), passed([1]));
+print_line(`${from(5, ys.length)} ${from(5, s.length)} ${passed([1])}`);

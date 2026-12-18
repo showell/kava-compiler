@@ -34,11 +34,11 @@ let by = 0; if (!(typeof by === "number")) $kava_fail("kava: type by: number fai
 for (let i = 0; i < 7; (i = $kava_i32(i + 1, "`++`", "integer-floor.kava, line 34, column 30"), i - 1)) by = by + Math.floor(17 / ($kava_i32(i + 1, "`+`", "integer-floor.kava, line 34, column 71")));
 console.log(by);
 for (let d = 0; d < 5; (d = $kava_i32(d + 1, "`++`", "integer-floor.kava, line 36, column 30"), d - 1)) {
-  console.log($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 17"), Math.floor(5 / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 48"))), Math.floor((0 - 5) / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 87"))), Math.floor(0 / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 120"))));
+  console.log($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 19"), Math.floor(5 / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 52"))), Math.floor((0 - 5) / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 93"))), Math.floor(0 / ($kava_i32(d - 2, "`-`", "integer-floor.kava, line 37, column 128"))));
 }
 for (let i = 0; i < 13; i = $kava_i32(i + ( 3), "`+=`", "integer-floor.kava, line 39, column 32")) {
   const n = $kava_i32(i - 6, "`-`", "integer-floor.kava, line 40, column 20"); if (!($kava_is_i32(n))) $kava_fail("kava: type n: i32 failed (integer-floor.kava, line 40)");
-  console.log(n, $kava_rem_i32(n , 3, "`%`", "integer-floor.kava, line 41, column 20"), $kava_rem_i32(n , 4, "`%`", "integer-floor.kava, line 41, column 27"), $kava_rem_i32(n , ($kava_i32(0 - 4, "`-`", "integer-floor.kava, line 41, column 39")), "`%`", "integer-floor.kava, line 41, column 34"), Math.floor((n) / 2), Math.floor((n) / 1));
+  console.log(n, $kava_rem_i32(n , 3, "`%`", "integer-floor.kava, line 41, column 24"), $kava_rem_i32(n , 4, "`%`", "integer-floor.kava, line 41, column 33"), $kava_rem_i32(n , ($kava_i32(0 - 4, "`-`", "integer-floor.kava, line 41, column 47")), "`%`", "integer-floor.kava, line 41, column 42"), Math.floor((n) / 2), Math.floor((n) / 1));
 }
 let rem = 0; if (!($kava_is_i32(rem))) $kava_fail("kava: type rem: i32 failed (integer-floor.kava, line 43)");
 for (let i = 0; i < 30; (i = $kava_i32(i + 1, "`++`", "integer-floor.kava, line 44, column 31"), i - 1)) rem = $kava_i32(rem + ($kava_rem_i32(i , 7, "`%`", "integer-floor.kava, line 44, column 50")), "`+`", "integer-floor.kava, line 44, column 45");

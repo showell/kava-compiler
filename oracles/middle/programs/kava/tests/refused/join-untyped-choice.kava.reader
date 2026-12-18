@@ -9,7 +9,7 @@ checked_edits	1	{start=451, end=451, text=" if (!((Array.isArray(rs) && rs.every
 checked_edits	2	{start=459, end=464, text=""}
 checked_edits	3	{start=477, end=477, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (join-untyped-choice.kava, line 5)\");"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="rs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=20, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="rs", index=24, line=5, column=16, role=Read, code=Ordinary}
@@ -17,10 +17,9 @@ uses	3	{name="length", index=26, line=5, column=19, role=Field, code=Ordinary}
 uses	4	{name="qs", index=29, line=6, column=7, role=Bound, code=Ordinary}
 uses	5	{name="n", index=31, line=6, column=12, role=Read, code=Ordinary}
 uses	6	{name="rs", index=35, line=6, column=20, role=Read, code=Ordinary}
-uses	7	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
-uses	9	{name="qs", index=45, line=7, column=13, role=Read, code=Ordinary}
-uses	10	{name="length", index=47, line=7, column=16, role=Field, code=Ordinary}
+uses	7	{name="print_line", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="qs", index=44, line=7, column=15, role=Read, code=Ordinary}
+uses	9	{name="length", index=46, line=7, column=18, role=Field, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	20
@@ -30,8 +29,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=43, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

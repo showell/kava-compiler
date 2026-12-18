@@ -3,5 +3,5 @@
 function powI64(b     , e     )      {
 	return b ** e;
 }
-console.log(powI64(2, 52));
-console.log(powI64(2, 53));
+print_line(`${powI64(2, 52)}`);
+print_line(`${powI64(2, 53)}`);

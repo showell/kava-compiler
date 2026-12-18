@@ -2116,249 +2116,251 @@ a	817	capture	CapturesNothing
 a	802	capture	CapturesNothing
 n	1	statements	Expression
 n	841	1	Call
-n	842	1	Member
-n	843	1	Name
-a	844	1	console
-a	844	2	Global	0
-a	844	3	164	1
-a	843	2	log
-a	843	3	164	8
+n	842	1	Name
+a	843	1	print_line
+a	843	2	Global	19
+a	843	3	164	1
 n	842	2	Single
-n	845	1	Name
+n	844	1	Template
+a	845	1	
+a	845	1	 
+a	845	1	 
+a	845	1	
+n	845	2	Name
 a	846	1	total
 a	846	2	Local	0	16
-a	846	3	164	13
-n	842	2	Single
-n	847	1	Member
-n	848	1	Name
-a	849	1	box
-a	849	2	Local	0	14
-a	849	3	164	20
-a	848	2	label
-a	848	3	164	23
-n	842	2	Single
-n	850	1	Member
-n	851	1	Call
+a	846	3	164	15
+n	845	2	Member
+n	847	1	Name
+a	848	1	box
+a	848	2	Local	0	14
+a	848	3	164	24
+a	847	2	label
+a	847	3	164	27
+n	845	2	Member
+n	849	1	Call
+n	850	1	Name
+a	851	1	joined
+a	851	2	Local	0	0
+a	851	3	164	37
+n	850	2	Single
 n	852	1	Name
-a	853	1	joined
-a	853	2	Local	0	0
-a	853	3	164	31
-n	852	2	Single
-n	854	1	Name
-a	855	1	into
-a	855	2	Local	0	15
-a	855	3	164	38
-a	852	3	164	37
-a	851	2	length
-a	851	3	164	43
-a	842	3	164	12
+a	853	1	into
+a	853	2	Local	0	15
+a	853	3	164	44
+a	850	3	164	43
+a	849	2	length
+a	849	3	164	49
+a	845	3	164	13
+a	845	3	164	22
+a	845	3	164	35
+a	842	3	164	11
 n	1	statements	Expression
-n	856	1	Call
-n	857	1	Member
-n	858	1	Name
-a	859	1	console
-a	859	2	Global	0
-a	859	3	165	1
-a	858	2	log
-a	858	3	165	8
-n	857	2	Single
-n	860	1	Call
-n	861	1	Name
-a	862	1	returned
-a	862	2	Local	0	1
-a	862	3	165	13
-n	861	2	Single
-n	863	1	Number
-a	864	1	401c000000000000
-a	864	2	Integer
-a	861	3	165	21
-n	857	2	Single
-n	865	1	Call
-n	866	1	Name
-a	867	1	passed
-a	867	2	Local	0	5
-a	867	3	165	26
-n	866	2	Single
-n	868	1	Number
-a	869	1	4018000000000000
-a	869	2	Integer
-a	866	3	165	32
-a	857	3	165	12
+n	854	1	Call
+n	855	1	Name
+a	856	1	print_line
+a	856	2	Global	19
+a	856	3	165	1
+n	855	2	Single
+n	857	1	Template
+a	858	1	
+a	858	1	 
+a	858	1	
+n	858	2	Call
+n	859	1	Name
+a	860	1	returned
+a	860	2	Local	0	1
+a	860	3	165	15
+n	859	2	Single
+n	861	1	Number
+a	862	1	401c000000000000
+a	862	2	Integer
+a	859	3	165	23
+n	858	2	Call
+n	863	1	Name
+a	864	1	passed
+a	864	2	Local	0	5
+a	864	3	165	30
+n	863	2	Single
+n	865	1	Number
+a	866	1	4018000000000000
+a	866	2	Integer
+a	863	3	165	36
+a	858	3	165	13
+a	858	3	165	28
+a	855	3	165	11
 n	1	statements	Expression
+n	867	1	Call
+n	868	1	Name
+a	869	1	print_line
+a	869	2	Global	19
+a	869	3	166	1
+n	868	2	Single
 n	870	1	Call
-n	871	1	Member
-n	872	1	Name
-a	873	1	console
-a	873	2	Global	0
-a	873	3	166	1
-a	872	2	log
-a	872	3	166	8
+n	871	1	Name
+a	872	1	aliased
+a	872	2	Local	0	6
+a	872	3	166	12
 n	871	2	Single
-n	874	1	Call
-n	875	1	Name
-a	876	1	aliased
-a	876	2	Local	0	6
-a	876	3	166	13
-n	875	2	Single
-n	877	1	Number
-a	878	1	4014000000000000
-a	878	2	Integer
-a	875	3	166	20
-a	871	3	166	12
+n	873	1	Number
+a	874	1	4014000000000000
+a	874	2	Integer
+a	871	3	166	19
+a	868	3	166	11
 n	1	statements	Expression
-n	879	1	Call
-n	880	1	Member
-n	881	1	Name
-a	882	1	console
-a	882	2	Global	0
-a	882	3	167	1
-a	881	2	log
-a	881	3	167	8
-n	880	2	Single
+n	875	1	Call
+n	876	1	Name
+a	877	1	print_line
+a	877	2	Global	19
+a	877	3	167	1
+n	876	2	Single
+n	878	1	Call
+n	879	1	Name
+a	880	1	constants
+a	880	2	Local	0	11
+a	880	3	167	12
+n	879	2	Single
+n	881	1	Number
+a	882	1	4010000000000000
+a	882	2	Integer
+a	879	3	167	21
+a	876	3	167	11
+n	1	statements	Expression
 n	883	1	Call
 n	884	1	Name
-a	885	1	constants
-a	885	2	Local	0	11
-a	885	3	167	13
+a	885	1	print_line
+a	885	2	Global	19
+a	885	3	168	1
 n	884	2	Single
-n	886	1	Number
-a	887	1	4010000000000000
-a	887	2	Integer
-a	884	3	167	22
-a	880	3	167	12
+n	886	1	Call
+n	887	1	Name
+a	888	1	templates
+a	888	2	Local	0	12
+a	888	3	168	12
+n	887	2	Single
+n	889	1	Number
+a	890	1	4028000000000000
+a	890	2	Integer
+a	887	3	168	21
+a	884	3	168	11
 n	1	statements	Expression
-n	888	1	Call
-n	889	1	Member
-n	890	1	Name
-a	891	1	console
-a	891	2	Global	0
-a	891	3	168	1
-a	890	2	log
-a	890	3	168	8
-n	889	2	Single
-n	892	1	Call
-n	893	1	Name
-a	894	1	templates
-a	894	2	Local	0	12
-a	894	3	168	13
-n	893	2	Single
-n	895	1	Number
-a	896	1	4028000000000000
-a	896	2	Integer
-a	893	3	168	22
-a	889	3	168	12
+n	891	1	Call
+n	892	1	Name
+a	893	1	print_line
+a	893	2	Global	19
+a	893	3	169	1
+n	892	2	Single
+n	894	1	Template
+a	895	1	
+a	895	1	 
+a	895	1	
+n	895	2	Call
+n	896	1	Name
+a	897	1	broken
+a	897	2	Local	0	13
+a	897	3	169	15
+n	896	2	Single
+n	898	1	Number
+a	899	1	4022000000000000
+a	899	2	Integer
+a	896	3	169	21
+n	895	2	Call
+n	900	1	Name
+a	901	1	broken
+a	901	2	Local	0	13
+a	901	3	169	28
+n	900	2	Single
+n	902	1	Number
+a	903	1	409f400000000000
+a	903	2	Integer
+a	900	3	169	34
+a	895	3	169	13
+a	895	3	169	26
+a	892	3	169	11
 n	1	statements	Expression
-n	897	1	Call
-n	898	1	Member
-n	899	1	Name
-a	900	1	console
-a	900	2	Global	0
-a	900	3	169	1
-a	899	2	log
-a	899	3	169	8
-n	898	2	Single
-n	901	1	Call
-n	902	1	Name
-a	903	1	broken
-a	903	2	Local	0	13
-a	903	3	169	13
-n	902	2	Single
-n	904	1	Number
-a	905	1	4022000000000000
-a	905	2	Integer
-a	902	3	169	19
-n	898	2	Single
-n	906	1	Call
-n	907	1	Name
-a	908	1	broken
-a	908	2	Local	0	13
-a	908	3	169	24
-n	907	2	Single
-n	909	1	Number
-a	910	1	409f400000000000
-a	910	2	Integer
-a	907	3	169	30
-a	898	3	169	12
-n	1	statements	Expression
-n	911	1	Call
-n	912	1	Member
+n	904	1	Call
+n	905	1	Name
+a	906	1	print_line
+a	906	2	Global	19
+a	906	3	170	1
+n	905	2	Single
+n	907	1	Template
+a	908	1	
+a	908	1	 
+a	908	1	
+n	908	2	Call
+n	909	1	Name
+a	910	1	carried
+a	910	2	Local	0	7
+a	910	3	170	15
+n	909	2	Single
+n	911	1	Number
+a	912	1	4044000000000000
+a	912	2	Integer
+a	909	3	170	22
+n	908	2	Call
 n	913	1	Name
-a	914	1	console
-a	914	2	Global	0
-a	914	3	170	1
-a	913	2	log
-a	913	3	170	8
-n	912	2	Single
-n	915	1	Call
-n	916	1	Name
-a	917	1	carried
-a	917	2	Local	0	7
-a	917	3	170	13
-n	916	2	Single
-n	918	1	Number
-a	919	1	4044000000000000
-a	919	2	Integer
-a	916	3	170	20
-n	912	2	Single
-n	920	1	Call
-n	921	1	Name
-a	922	1	carriedOut
-a	922	2	Local	0	8
-a	922	3	170	26
-n	921	2	Single
-n	923	1	Number
-a	924	1	403e000000000000
-a	924	2	Integer
-a	921	3	170	36
-a	912	3	170	12
+a	914	1	carriedOut
+a	914	2	Local	0	8
+a	914	3	170	30
+n	913	2	Single
+n	915	1	Number
+a	916	1	403e000000000000
+a	916	2	Integer
+a	913	3	170	40
+a	908	3	170	13
+a	908	3	170	28
+a	905	3	170	11
 n	1	statements	Expression
-n	925	1	Call
-n	926	1	Member
-n	927	1	Name
-a	928	1	console
-a	928	2	Global	0
-a	928	3	171	1
-a	927	2	log
-a	927	3	171	8
+n	917	1	Call
+n	918	1	Name
+a	919	1	print_line
+a	919	2	Global	19
+a	919	3	171	1
+n	918	2	Single
+n	920	1	Template
+a	921	1	
+a	921	1	 
+a	921	1	
+n	921	2	Call
+n	922	1	Name
+a	923	1	carriedPushed
+a	923	2	Local	0	9
+a	923	3	171	15
+n	922	2	Single
+n	924	1	Number
+a	925	1	4028000000000000
+a	925	2	Integer
+a	922	3	171	28
+n	921	2	Call
+n	926	1	Name
+a	927	1	carriedHanded
+a	927	2	Local	0	10
+a	927	3	171	36
 n	926	2	Single
-n	929	1	Call
-n	930	1	Name
-a	931	1	carriedPushed
-a	931	2	Local	0	9
-a	931	3	171	13
-n	930	2	Single
-n	932	1	Number
-a	933	1	4028000000000000
-a	933	2	Integer
-a	930	3	171	26
-n	926	2	Single
-n	934	1	Call
-n	935	1	Name
-a	936	1	carriedHanded
-a	936	2	Local	0	10
-a	936	3	171	32
-n	935	2	Single
-n	937	1	Number
-a	938	1	4024000000000000
-a	938	2	Integer
-a	935	3	171	45
-a	926	3	171	12
+n	928	1	Number
+a	929	1	4024000000000000
+a	929	2	Integer
+a	926	3	171	49
+a	921	3	171	13
+a	921	3	171	34
+a	918	3	171	11
 n	1	scoping	Scoped
-a	939	1	joined
-a	939	1	returned
-a	939	1	stored
-a	939	1	same
-a	939	1	width
-a	939	1	passed
-a	939	1	aliased
-a	939	1	carried
-a	939	1	carriedOut
-a	939	1	carriedPushed
-a	939	1	carriedHanded
-a	939	1	constants
-a	939	1	templates
-a	939	1	broken
-a	939	1	box
-a	939	1	into
-a	939	1	total
+a	930	1	joined
+a	930	1	returned
+a	930	1	stored
+a	930	1	same
+a	930	1	width
+a	930	1	passed
+a	930	1	aliased
+a	930	1	carried
+a	930	1	carriedOut
+a	930	1	carriedPushed
+a	930	1	carriedHanded
+a	930	1	constants
+a	930	1	templates
+a	930	1	broken
+a	930	1	box
+a	930	1	into
+a	930	1	total
 a	1	capture	Captures

@@ -8,4 +8,4 @@ function f(n     , k     )                                                   {
            
                 
  
-console.log(f(3, 1));
+print_line(`${f(3, 1)}`);

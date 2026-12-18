@@ -104,11 +104,11 @@ function edgesOfArrays(words) {
 }
 
 function main() {
-  console.log(counted([1, 2, 3, 4, 5]));
-  console.log(grid(4, 3));
-  console.log(edges());
-  console.log(demoted(true), demoted(false));
-  console.log(edgesOfArrays(["xy", "zw"]));
+  console.log(`${counted([1, 2, 3, 4, 5])}`);
+  console.log(`${grid(4, 3)}`);
+  console.log(`${edges()}`);
+  console.log(`${demoted(true)} ${demoted(false)}`);
+  console.log(`${edgesOfArrays(["xy", "zw"])}`);
 }
 
 main();

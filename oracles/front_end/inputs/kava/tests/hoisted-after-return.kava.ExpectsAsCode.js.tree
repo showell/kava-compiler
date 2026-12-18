@@ -122,19 +122,21 @@ a	19	at	13	1
 a	18	2	Local	0	1
 n	1	statements	Expression
 n	45	1	Call
-n	46	1	Member
-n	47	1	Name
-a	48	1	console
-a	48	2	Global	0
-a	48	3	24	1
-a	47	2	log
-a	47	3	24	8
+n	46	1	Name
+a	47	1	print_line
+a	47	2	Global	19
+a	47	3	24	1
 n	46	2	Single
-n	49	1	Call
+n	48	1	Template
+a	49	1	
+a	49	1	 
+a	49	1	 
+a	49	1	
+n	49	2	Call
 n	50	1	Name
 a	51	1	measured
 a	51	2	Local	0	0
-a	51	3	24	13
+a	51	3	24	15
 n	50	2	Single
 n	52	1	ArrayLit
 n	53	1	Single
@@ -149,35 +151,36 @@ n	53	1	Single
 n	58	1	Number
 a	59	1	4018000000000000
 a	59	2	Integer
-a	53	2	24	22
-a	50	3	24	21
-n	46	2	Single
-n	60	1	Call
-n	61	1	Name
-a	62	1	chosen
-a	62	2	Local	0	1
-a	62	3	24	34
-n	61	2	Single
-n	63	1	Number
-a	64	1	4008000000000000
-a	64	2	Integer
-a	61	3	24	40
-n	46	2	Single
-n	65	1	Call
-n	66	1	Name
-a	67	1	chosen
-a	67	2	Local	0	1
-a	67	3	24	45
-n	66	2	Single
-n	68	1	Unary
-a	69	1	Negate
-n	69	2	Number
-a	70	1	4000000000000000
-a	70	2	Integer
-a	69	3	24	52
-a	66	3	24	51
-a	46	3	24	12
+a	53	2	24	24
+a	50	3	24	23
+n	49	2	Call
+n	60	1	Name
+a	61	1	chosen
+a	61	2	Local	0	1
+a	61	3	24	38
+n	60	2	Single
+n	62	1	Number
+a	63	1	4008000000000000
+a	63	2	Integer
+a	60	3	24	44
+n	49	2	Call
+n	64	1	Name
+a	65	1	chosen
+a	65	2	Local	0	1
+a	65	3	24	51
+n	64	2	Single
+n	66	1	Unary
+a	67	1	Negate
+n	67	2	Number
+a	68	1	4000000000000000
+a	68	2	Integer
+a	67	3	24	58
+a	64	3	24	57
+a	49	3	24	13
+a	49	3	24	36
+a	49	3	24	49
+a	46	3	24	11
 n	1	scoping	Scoped
-a	71	1	measured
-a	71	1	chosen
+a	69	1	measured
+a	69	1	chosen
 a	1	capture	Captures

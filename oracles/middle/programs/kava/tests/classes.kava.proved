@@ -37,12 +37,12 @@ expression	12	33	49	Member	i64
 expression	13	37	22	Call	Instance("Account")
 expression	14	38	22	Call	Instance("Savings")
 expression	15	39	12	Call	i64
-expression	16	40	25	Call	string
-expression	17	40	41	Call	string
-expression	18	40	57	Call	number
+expression	16	40	27	Call	string
+expression	17	40	45	Call	string
+expression	18	40	63	Call	number
 expression	19	41	24	ArrayLit	Items(Instance("Account"))
-expression	20	42	18	Call	i64
-expression	21	43	24	Call	i64
+expression	20	42	20	Call	i64
+expression	21	43	26	Call	i64
 signatures	6
 signature	0	8	3	""	Unknown	[("this", Proved(Instance("Account"))), ("owner", Proved(string)), ("balance", Proved(i64))]
 signature	1	12	3	"deposit"	Proved(i64)	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]

@@ -6,14 +6,13 @@ checked_edits	2
 checked_edits	0	{start=165, end=175, text=""}
 checked_edits	1	{start=182, end=182, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-local-hides.kava, line 2)\");"}
 body_wraps	0
-uses	7
+uses	6
 uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="a", index=12, line=3, column=5, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=3, column=9, role=Read, code=Ordinary}
 uses	3	{name="a", index=16, line=4, column=1, role=Assigned, code=Ordinary}
-uses	4	{name="console", index=20, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="log", index=22, line=5, column=9, role=Field, code=Ordinary}
-uses	6	{name="a", index=24, line=5, column=13, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=20, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="a", index=23, line=5, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -21,8 +20,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=22, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

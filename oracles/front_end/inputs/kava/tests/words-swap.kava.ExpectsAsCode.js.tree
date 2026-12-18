@@ -626,64 +626,61 @@ a	211	capture	CapturesNothing
 a	206	order	TestFirst
 n	181	statements	Expression
 n	240	1	Call
-n	241	1	Member
-n	242	1	Name
-a	243	1	console
-a	243	2	Global	0
-a	243	3	45	3
-a	242	2	log
-a	242	3	45	10
+n	241	1	Name
+a	242	1	print_line
+a	242	2	Global	19
+a	242	3	45	3
 n	241	2	Single
-n	244	1	Binary
+n	243	1	Binary
+a	244	1	Add
+n	244	2	Binary
 a	245	1	Add
 n	245	2	Binary
 a	246	1	Add
-n	246	2	Binary
-a	247	1	Add
-n	247	2	Text
-a	248	1	F(30) is 
-n	247	3	Call
-n	249	1	Name
-a	250	1	digits
-a	250	2	Local	1	2
-a	250	3	45	29
-n	249	2	Single
-n	251	1	Name
-a	252	1	lo
-a	252	2	Local	0	0
-a	252	3	45	36
-a	249	3	45	35
-a	247	4	45	27
-n	246	3	Text
-a	253	1	, F(31) is 
-a	246	4	45	40
-n	245	3	Call
-n	254	1	Name
-a	255	1	digits
-a	255	2	Local	1	2
-a	255	3	45	58
-n	254	2	Single
-n	256	1	Name
-a	257	1	hi
-a	257	2	Local	0	1
-a	257	3	45	65
-a	254	3	45	64
-a	245	4	45	56
-a	241	3	45	14
+n	246	2	Text
+a	247	1	F(30) is 
+n	246	3	Call
+n	248	1	Name
+a	249	1	digits
+a	249	2	Local	1	2
+a	249	3	45	28
+n	248	2	Single
+n	250	1	Name
+a	251	1	lo
+a	251	2	Local	0	0
+a	251	3	45	35
+a	248	3	45	34
+a	246	4	45	26
+n	245	3	Text
+a	252	1	, F(31) is 
+a	245	4	45	39
+n	244	3	Call
+n	253	1	Name
+a	254	1	digits
+a	254	2	Local	1	2
+a	254	3	45	57
+n	253	2	Single
+n	255	1	Name
+a	256	1	hi
+a	256	2	Local	0	1
+a	256	3	45	64
+a	253	3	45	63
+a	244	4	45	55
+a	241	3	45	13
 a	181	capture	CapturesNothing
 a	181	form	Ordinary
 a	181	at	34	1
 a	180	2	Local	0	3
 n	1	statements	Expression
-n	258	1	Call
-n	259	1	Name
-a	260	1	main
-a	260	2	Local	0	3
-a	260	3	47	1
-a	259	3	47	5
+n	257	1	Call
+n	258	1	Name
+a	259	1	main
+a	259	2	Local	0	3
+a	259	3	47	1
+a	258	3	47	5
 n	1	scoping	Scoped
-a	261	1	BASE
-a	261	1	addInto
-a	261	1	digits
-a	261	1	main
+a	260	1	BASE
+a	260	1	addInto
+a	260	1	digits
+a	260	1	main
 a	1	capture	Captures

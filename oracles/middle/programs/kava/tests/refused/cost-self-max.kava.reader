@@ -22,7 +22,7 @@ checked_edits	9	{start=409, end=415, text="{ const result ="}
 checked_edits	10	{start=418, end=418, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-self-max.kava, line 2)\"); return result; }"}
 checked_edits	11	{start=421, end=427, text="function $kava_size_f"}
 body_wraps	0
-uses	33
+uses	32
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=2, column=40, role=Read, code=Clausal}
@@ -53,9 +53,8 @@ uses	26	{name="n", index=96, line=10, column=32, role=Read, code=Ordinary}
 uses	27	{name="_", index=100, line=10, column=38, role=Bound, code=Ordinary}
 uses	28	{name="i", index=102, line=10, column=41, role=Bound, code=Ordinary}
 uses	29	{name="i", index=105, line=10, column=47, role=Read, code=Ordinary}
-uses	30	{name="console", index=110, line=12, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=112, line=12, column=9, role=Field, code=Ordinary}
-uses	32	{name="f", index=114, line=12, column=13, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=110, line=12, column=1, role=Read, code=Ordinary}
+uses	31	{name="f", index=113, line=12, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	31
 ghost_names	0
@@ -70,11 +69,10 @@ bodies	2	{first=87, past=109}
 loop_bodies	2
 loop_bodies	0	{line=4, first=35, past=50}
 loop_bodies	1	{line=6, first=73, past=77}
-sites	4
+sites	3
 sites	0	{index=39, kind=Called("max")}
 sites	1	{index=73, kind=Grown("s")}
 sites	2	{index=91, kind=Called("from")}
-sites	3	{index=112, kind=Called("log")}
 cost_claims	1
 cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=28}, body=Framed({open=265, close=419}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0

@@ -3,7 +3,7 @@ file	"loop-bounds.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	131
+uses	127
 uses	0	{name="proved", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=9, column=17, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=10, column=7, role=Bound, code=Ordinary}
@@ -118,23 +118,19 @@ uses	110	{name="i", index=382, line=58, column=26, role=Updated, code=Ordinary}
 uses	111	{name="big", index=385, line=58, column=31, role=Read, code=Ordinary}
 uses	112	{name="push", index=387, line=58, column=35, role=Field, code=Ordinary}
 uses	113	{name="i", index=390, line=58, column=41, role=Read, code=Ordinary}
-uses	114	{name="console", index=398, line=59, column=1, role=Read, code=Ordinary}
-uses	115	{name="log", index=400, line=59, column=9, role=Field, code=Ordinary}
-uses	116	{name="proved", index=402, line=59, column=13, role=Read, code=Ordinary}
-uses	117	{name="big", index=404, line=59, column=20, role=Read, code=Ordinary}
-uses	118	{name="proved", index=407, line=59, column=26, role=Read, code=Ordinary}
-uses	119	{name="proved", index=413, line=59, column=38, role=Read, code=Ordinary}
-uses	120	{name="console", index=426, line=60, column=1, role=Read, code=Ordinary}
-uses	121	{name="log", index=428, line=60, column=9, role=Field, code=Ordinary}
-uses	122	{name="popped", index=430, line=60, column=13, role=Read, code=Ordinary}
-uses	123	{name="console", index=435, line=61, column=1, role=Read, code=Ordinary}
-uses	124	{name="log", index=437, line=61, column=9, role=Field, code=Ordinary}
-uses	125	{name="through", index=439, line=61, column=13, role=Read, code=Ordinary}
-uses	126	{name="through", index=450, line=61, column=33, role=Read, code=Ordinary}
-uses	127	{name="console", index=457, line=62, column=1, role=Read, code=Ordinary}
-uses	128	{name="log", index=459, line=62, column=9, role=Field, code=Ordinary}
-uses	129	{name="other", index=461, line=62, column=13, role=Read, code=Ordinary}
-uses	130	{name="other", index=480, line=62, column=44, role=Read, code=Ordinary}
+uses	114	{name="print_line", index=398, line=59, column=1, role=Read, code=Ordinary}
+uses	115	{name="proved", index=401, line=59, column=15, role=Read, code=Ordinary}
+uses	116	{name="big", index=403, line=59, column=22, role=Read, code=Ordinary}
+uses	117	{name="proved", index=406, line=59, column=30, role=Read, code=Ordinary}
+uses	118	{name="proved", index=412, line=59, column=44, role=Read, code=Ordinary}
+uses	119	{name="print_line", index=426, line=60, column=1, role=Read, code=Ordinary}
+uses	120	{name="popped", index=429, line=60, column=15, role=Read, code=Ordinary}
+uses	121	{name="print_line", index=435, line=61, column=1, role=Read, code=Ordinary}
+uses	122	{name="through", index=438, line=61, column=15, role=Read, code=Ordinary}
+uses	123	{name="through", index=449, line=61, column=37, role=Read, code=Ordinary}
+uses	124	{name="print_line", index=457, line=62, column=1, role=Read, code=Ordinary}
+uses	125	{name="other", index=460, line=62, column=15, role=Read, code=Ordinary}
+uses	126	{name="other", index=479, line=62, column=48, role=Read, code=Ordinary}
 constants	7
 constants	0	117
 constants	1	134
@@ -170,7 +166,7 @@ loop_bodies	5	{line=43, first=273, past=283}
 loop_bodies	6	{line=51, first=317, past=327}
 loop_bodies	7	{line=53, first=348, past=357}
 loop_bodies	8	{line=58, first=385, past=398}
-sites	15
+sites	11
 sites	0	{index=29, kind=GrownBy("s")}
 sites	1	{index=85, kind=GrownBy("t")}
 sites	2	{index=96, kind=GrownBy("i")}
@@ -182,10 +178,6 @@ sites	7	{index=275, kind=Called("push")}
 sites	8	{index=319, kind=Called("push")}
 sites	9	{index=350, kind=GrownBy("s")}
 sites	10	{index=387, kind=Called("push")}
-sites	11	{index=400, kind=Called("log")}
-sites	12	{index=428, kind=Called("log")}
-sites	13	{index=437, kind=Called("log")}
-sites	14	{index=459, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

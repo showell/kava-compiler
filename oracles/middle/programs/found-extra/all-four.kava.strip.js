@@ -5,7 +5,7 @@ s += "c";
 const xs = [[1], [2]];
 const row = xs[$kava_take()](1);
 const t = s;
-console.log(t, row.length);
+console.log(`${t} ${row.length}`);
 function $kava_take() {
   if ($kava_take.key === undefined) {
     const key = Symbol("kava take");

@@ -1,4 +1,4 @@
 // toI32 of 2^31 - 1 passes; of 2^31 it traps, the value in its message.
 function c(x: number): i32 { return toI32(x); }
-console.log(c(2147483647));
-console.log(c(2147483648));
+print_line(`${c(2147483647)}`);
+print_line(`${c(2147483648)}`);

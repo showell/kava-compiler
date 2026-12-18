@@ -7,7 +7,7 @@ function main() {
   const a = [-4, 9]; if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type a: i64[] failed (words-fallback-spread.kava, line 7)");
   const b = [...a, 10]; if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type b: i64[] failed (words-fallback-spread.kava, line 8)");
   b.push(11);
-  console.log($kava_item(b, (0), "`[]`", "words-fallback-spread.kava, line 10, column 16"), $kava_item(b, (1), "`[]`", "words-fallback-spread.kava, line 10, column 22"), $kava_item(b, (2), "`[]`", "words-fallback-spread.kava, line 10, column 28"), $kava_item(b, (3), "`[]`", "words-fallback-spread.kava, line 10, column 34"), b.length, a.length);
+  console.log($kava_item(b, (0), "`[]`", "words-fallback-spread.kava, line 10, column 18"), $kava_item(b, (1), "`[]`", "words-fallback-spread.kava, line 10, column 26"), $kava_item(b, (2), "`[]`", "words-fallback-spread.kava, line 10, column 34"), $kava_item(b, (3), "`[]`", "words-fallback-spread.kava, line 10, column 42"), b.length, a.length);
 }
 main();
 function $kava_fail(message) {

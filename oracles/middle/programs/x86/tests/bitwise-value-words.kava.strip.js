@@ -29,7 +29,7 @@ for (let k = 0; k < ops.length; k++) {
     const a = values[i];
     const row = [];
     for (const b of counts) row.push(op(a, b));
-    console.log(names[k], i, row.join(" "));
+    console.log(`${names[k]} ${i} ${row.join(" ")}`);
   }
 }
 
@@ -40,7 +40,7 @@ for (let k = 0; k < ops.length; k++) {
   for (const a of [-1, 1, 0x55555555, -0x80000000]) {
     for (const b of values) row.push(op(a, b));
   }
-  console.log(names[k], row.join(" "));
+  console.log(`${names[k]} ${row.join(" ")}`);
 }
 
 // An array whose items have no kind, read in a loop.
@@ -50,9 +50,9 @@ for (let i = 0; i < mixed.length; i++) {
   if (i === 1) continue;
   const v = mixed[i];
   folded = (folded * 33) ^ (v >> 1) ^ (v & 255) ^ (v >>> 3) ^ (v << 5) ^ (v | 1) ^ ~v;
-  console.log(i, v >> 1, v & 1, v >>> 0, ~v);
+  console.log(`${i} ${v >> 1} ${v & 1} ${v >>> 0} ${~v}`);
 }
-console.log(folded);
+console.log(`${folded}`);
 
 // Compound assignments on a value of no kind.
 function pick(n) {
@@ -72,5 +72,5 @@ for (let n = 0; n < values.length; n++) {
   s <<= 2;
   let o = pick(n);
   o |= 0;
-  console.log(n, x, y, z, u, s, o);
+  console.log(`${n} ${x} ${y} ${z} ${u} ${s} ${o}`);
 }

@@ -12,4 +12,4 @@ function total(xs       )      {
   return t;
 }
 
-console.log(total([5, 6, 7]));
+print_line(`${total([5, 6, 7])}`);

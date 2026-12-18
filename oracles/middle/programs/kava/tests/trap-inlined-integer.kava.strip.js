@@ -9,9 +9,9 @@ function stepped(start, n) {
   let run = start;
   for (let i = 0; i < n; i++) {
     run = down(run);
-    console.log(run);
+    console.log(`${run}`);
   }
   return run;
 }
 
-console.log(stepped(-9007199254740989, 4));
+console.log(`${stepped(-9007199254740989, 4)}`);

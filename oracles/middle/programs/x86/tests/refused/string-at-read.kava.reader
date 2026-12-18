@@ -3,14 +3,12 @@ file	"string-at-read.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	7
+uses	5
 uses	0	{name="s", index=1, line=2, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=5, line=3, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=7, line=3, column=9, role=Field, code=Ordinary}
-uses	3	{name="console", index=12, line=4, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=14, line=4, column=9, role=Field, code=Ordinary}
-uses	5	{name="s", index=16, line=4, column=13, role=Read, code=Ordinary}
-uses	6	{name="at", index=18, line=4, column=15, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=5, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=10, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="s", index=13, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="at", index=15, line=4, column=17, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -18,9 +16,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	2
-sites	0	{index=7, kind=Called("log")}
-sites	1	{index=14, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

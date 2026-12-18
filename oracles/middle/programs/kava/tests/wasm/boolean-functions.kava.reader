@@ -50,7 +50,7 @@ checked_edits	28	{start=492, end=497, text=""}
 checked_edits	29	{start=530, end=539, text=""}
 checked_edits	30	{start=553, end=553, text=" if (!(typeof even === \"boolean\")) $kava_fail(\"kava: type even: boolean failed (boolean-functions.kava, line 22)\");"}
 body_wraps	0
-uses	52
+uses	48
 uses	0	{name="is_even", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=3, column=18, role=Bound, code=Ordinary}
 uses	2	{name="n", index=11, line=4, column=10, role=Read, code=Ordinary}
@@ -81,28 +81,24 @@ uses	26	{name="is_even", index=131, line=22, column=25, role=Read, code=Ordinary
 uses	27	{name="i", index=133, line=22, column=33, role=Read, code=Ordinary}
 uses	28	{name="even", index=138, line=23, column=7, role=Read, code=Ordinary}
 uses	29	{name="evens", index=140, line=23, column=13, role=Updated, code=Ordinary}
-uses	30	{name="console", index=144, line=25, column=1, role=Read, code=Ordinary}
-uses	31	{name="log", index=146, line=25, column=9, role=Field, code=Ordinary}
-uses	32	{name="evens", index=148, line=25, column=13, role=Read, code=Ordinary}
-uses	33	{name="is_even", index=150, line=25, column=20, role=Read, code=Ordinary}
-uses	34	{name="is_even", index=155, line=25, column=32, role=Read, code=Ordinary}
-uses	35	{name="console", index=161, line=26, column=1, role=Read, code=Ordinary}
-uses	36	{name="log", index=163, line=26, column=9, role=Field, code=Ordinary}
-uses	37	{name="choose", index=165, line=26, column=13, role=Read, code=Ordinary}
-uses	38	{name="choose", index=174, line=26, column=33, role=Read, code=Ordinary}
-uses	39	{name="choose", index=183, line=26, column=54, role=Read, code=Ordinary}
-uses	40	{name="is_even", index=185, line=26, column=61, role=Read, code=Ordinary}
-uses	41	{name="console", index=196, line=27, column=1, role=Read, code=Ordinary}
-uses	42	{name="log", index=198, line=27, column=9, role=Field, code=Ordinary}
-uses	43	{name="both", index=200, line=27, column=13, role=Read, code=Ordinary}
-uses	44	{name="both", index=207, line=27, column=31, role=Read, code=Ordinary}
-uses	45	{name="negate", index=214, line=27, column=50, role=Read, code=Ordinary}
-uses	46	{name="negate", index=219, line=27, column=65, role=Read, code=Ordinary}
-uses	47	{name="negate", index=221, line=27, column=72, role=Read, code=Ordinary}
-uses	48	{name="console", index=228, line=28, column=1, role=Read, code=Ordinary}
-uses	49	{name="log", index=230, line=28, column=9, role=Field, code=Ordinary}
-uses	50	{name="debugging", index=232, line=28, column=13, role=Read, code=Ordinary}
-uses	51	{name="debugging", index=237, line=28, column=27, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=144, line=25, column=1, role=Read, code=Ordinary}
+uses	31	{name="evens", index=147, line=25, column=15, role=Read, code=Ordinary}
+uses	32	{name="is_even", index=149, line=25, column=24, role=Read, code=Ordinary}
+uses	33	{name="is_even", index=154, line=25, column=38, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=161, line=26, column=1, role=Read, code=Ordinary}
+uses	35	{name="choose", index=164, line=26, column=15, role=Read, code=Ordinary}
+uses	36	{name="choose", index=173, line=26, column=37, role=Read, code=Ordinary}
+uses	37	{name="choose", index=182, line=26, column=60, role=Read, code=Ordinary}
+uses	38	{name="is_even", index=184, line=26, column=67, role=Read, code=Ordinary}
+uses	39	{name="print_line", index=196, line=27, column=1, role=Read, code=Ordinary}
+uses	40	{name="both", index=199, line=27, column=15, role=Read, code=Ordinary}
+uses	41	{name="both", index=206, line=27, column=35, role=Read, code=Ordinary}
+uses	42	{name="negate", index=213, line=27, column=56, role=Read, code=Ordinary}
+uses	43	{name="negate", index=218, line=27, column=73, role=Read, code=Ordinary}
+uses	44	{name="negate", index=220, line=27, column=80, role=Read, code=Ordinary}
+uses	45	{name="print_line", index=228, line=28, column=1, role=Read, code=Ordinary}
+uses	46	{name="debugging", index=231, line=28, column=15, role=Read, code=Ordinary}
+uses	47	{name="debugging", index=236, line=28, column=31, role=Read, code=Ordinary}
 constants	2
 constants	0	83
 constants	1	127
@@ -118,11 +114,7 @@ bodies	3	{first=77, past=81}
 bodies	4	{first=98, past=101}
 loop_bodies	1
 loop_bodies	0	{line=21, first=125, past=144}
-sites	4
-sites	0	{index=146, kind=Called("log")}
-sites	1	{index=163, kind=Called("log")}
-sites	2	{index=198, kind=Called("log")}
-sites	3	{index=230, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -4,5 +4,5 @@ function t(k     , a = XS)      {
   a.length = 9;
   return k;
 }
-console.log(t(1));
-console.log(XS.length);
+print_line(`${t(1)}`);
+print_line(`${XS.length}`);

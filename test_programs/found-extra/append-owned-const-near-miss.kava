@@ -3,4 +3,4 @@ own let s = "";
 s = s + "a";
 s += "b";
 s = s + "c";
-console.log(s);
+print_line(s);

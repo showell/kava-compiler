@@ -52,4 +52,4 @@ function weighted(xs) {
 
 
 
-console.log(vowels("javascript"), firstThree([4, 5, 6, 7]), sum([1, 2]), weighted([1, 2, 3]));
+console.log(`${vowels("javascript")} ${firstThree([4, 5, 6, 7])} ${sum([1, 2])} ${weighted([1, 2, 3])}`);

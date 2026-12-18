@@ -17,4 +17,4 @@ function f(xs: i32[], ys: i32[]): i32 cost linear(xs.length) {
 size f(n) {
   return [[n], [n]];
 }
-console.log(f([1], [2]));
+print_line(`${f([1], [2])}`);

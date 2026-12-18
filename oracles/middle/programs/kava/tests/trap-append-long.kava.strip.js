@@ -8,5 +8,5 @@ function grow(total, by) {
 }
 
 const top = 9007199254740991;
-console.log(grow(top - 1, 1), grow(-top, 0));
-console.log(grow(top, 1));
+console.log(`${grow(top - 1, 1)} ${grow(-top, 0)}`);
+console.log(`${grow(top, 1)}`);

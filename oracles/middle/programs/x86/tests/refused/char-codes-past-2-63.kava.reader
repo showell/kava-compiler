@@ -3,29 +3,25 @@ file	"char-codes-past-2-63.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	10
-uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
-uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
-uses	2	{name="String", index=4, line=4, column=13, role=Read, code=Ordinary}
-uses	3	{name="fromCharCode", index=6, line=4, column=20, role=Field, code=Ordinary}
-uses	4	{name="length", index=13, line=4, column=41, role=Field, code=Ordinary}
-uses	5	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
-uses	6	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
-uses	7	{name="String", index=20, line=5, column=13, role=Read, code=Ordinary}
-uses	8	{name="fromCharCode", index=22, line=5, column=20, role=Field, code=Ordinary}
-uses	9	{name="charCodeAt", index=32, line=5, column=81, role=Field, code=Ordinary}
+uses	8
+uses	0	{name="print_line", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="String", index=3, line=4, column=15, role=Read, code=Ordinary}
+uses	2	{name="fromCharCode", index=5, line=4, column=22, role=Field, code=Ordinary}
+uses	3	{name="length", index=12, line=4, column=43, role=Field, code=Ordinary}
+uses	4	{name="print_line", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="String", index=19, line=5, column=15, role=Read, code=Ordinary}
+uses	6	{name="fromCharCode", index=21, line=5, column=22, role=Field, code=Ordinary}
+uses	7	{name="charCodeAt", index=31, line=5, column=83, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	5
-sites	0	{index=2, kind=Called("log")}
-sites	1	{index=6, kind=Called("fromCharCode")}
-sites	2	{index=18, kind=Called("log")}
-sites	3	{index=22, kind=Called("fromCharCode")}
-sites	4	{index=32, kind=Called("charCodeAt")}
+sites	3
+sites	0	{index=5, kind=Called("fromCharCode")}
+sites	1	{index=21, kind=Called("fromCharCode")}
+sites	2	{index=31, kind=Called("charCodeAt")}
 cost_claims	0
 loop_claims	0
 sizes	0

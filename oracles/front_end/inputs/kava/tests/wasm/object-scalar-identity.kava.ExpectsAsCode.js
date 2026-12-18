@@ -13,4 +13,4 @@ function same(n     )      {
 
 let t      = 0;
 for (let i      = 0; i < 4; i++) t = t + same(i);
-console.log(t);
+print_line(`${t}`);

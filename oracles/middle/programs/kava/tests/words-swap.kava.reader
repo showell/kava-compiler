@@ -56,7 +56,7 @@ checked_edits	31	{start=1020, end=1020, text=" if (!($kava_is_i64(j))) $kava_fai
 checked_edits	32	{start=1072, end=1079, text=""}
 checked_edits	33	{start=1085, end=1085, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type t: i64[] failed (words-swap.kava, line 40)\");"}
 body_wraps	0
-uses	87
+uses	86
 uses	0	{name="BASE", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="addInto", index=8, line=6, column=10, role=Bound, code=Ordinary}
 uses	2	{name="a", index=10, line=6, column=18, role=Bound, code=Ordinary}
@@ -137,13 +137,12 @@ uses	76	{name="hi", index=290, line=42, column=5, role=Assigned, code=Ordinary}
 uses	77	{name="t", index=292, line=42, column=10, role=Read, code=Ordinary}
 uses	78	{name="j", index=294, line=43, column=5, role=Assigned, code=Ordinary}
 uses	79	{name="j", index=296, line=43, column=9, role=Read, code=Ordinary}
-uses	80	{name="console", index=301, line=45, column=3, role=Read, code=Ordinary}
-uses	81	{name="log", index=303, line=45, column=11, role=Field, code=Ordinary}
-uses	82	{name="digits", index=307, line=45, column=29, role=Read, code=Ordinary}
-uses	83	{name="lo", index=309, line=45, column=36, role=Read, code=Ordinary}
-uses	84	{name="digits", index=314, line=45, column=58, role=Read, code=Ordinary}
-uses	85	{name="hi", index=316, line=45, column=65, role=Read, code=Ordinary}
-uses	86	{name="main", index=321, line=47, column=1, role=Read, code=Ordinary}
+uses	80	{name="print_line", index=301, line=45, column=3, role=Read, code=Ordinary}
+uses	81	{name="digits", index=305, line=45, column=28, role=Read, code=Ordinary}
+uses	82	{name="lo", index=307, line=45, column=35, role=Read, code=Ordinary}
+uses	83	{name="digits", index=312, line=45, column=57, role=Read, code=Ordinary}
+uses	84	{name="hi", index=314, line=45, column=64, role=Read, code=Ordinary}
+uses	85	{name="main", index=319, line=47, column=1, role=Read, code=Ordinary}
 constants	6
 constants	0	1
 constants	1	26
@@ -161,31 +160,30 @@ loops	3	{first=263, past=301}
 bodies	3
 bodies	0	{first=25, past=169}
 bodies	1	{first=182, past=226}
-bodies	2	{first=234, past=320}
+bodies	2	{first=234, past=318}
 loop_bodies	4
 loop_bodies	0	{line=11, first=63, past=109}
 loop_bodies	1	{line=17, first=115, past=156}
 loop_bodies	2	{line=28, first=206, past=223}
 loop_bodies	3	{line=38, first=269, past=301}
-sites	7
+sites	6
 sites	0	{index=104, kind=GrownBy("i")}
 sites	1	{index=140, kind=Called("push")}
 sites	2	{index=151, kind=GrownBy("i")}
 sites	3	{index=164, kind=Called("push")}
 sites	4	{index=209, kind=GrownBy("s")}
 sites	5	{index=296, kind=GrownBy("j")}
-sites	6	{index=303, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="addInto", first=25, past=169}
 functions	1	{name="digits", first=182, past=226}
-functions	2	{name="main", first=234, past=320}
+functions	2	{name="main", first=234, past=318}
 bodies_typed	3
 bodies_typed	0	{first=25, past=169, typed=true}
 bodies_typed	1	{first=182, past=226, typed=true}
-bodies_typed	2	{first=234, past=320, typed=true}
+bodies_typed	2	{first=234, past=318, typed=true}
 edge_guards	2
 edge_guards	0	{name="addInto", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=6}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type b: i64[]", line=6}]}
 edge_guards	1	{name="digits", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type limbs: i64[]", line=25}]}

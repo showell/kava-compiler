@@ -3,7 +3,7 @@ file	"inline-too-big.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	98
+uses	96
 uses	0	{name="big", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=11, column=14, role=Bound, code=Ordinary}
 uses	2	{name="y", index=7, line=12, column=7, role=Bound, code=Ordinary}
@@ -79,29 +79,27 @@ uses	71	{name="total", index=1115, line=68, column=39, role=Assigned, code=Ordin
 uses	72	{name="total", index=1117, line=68, column=47, role=Read, code=Ordinary}
 uses	73	{name="big", index=1119, line=68, column=55, role=Read, code=Ordinary}
 uses	74	{name="i", index=1121, line=68, column=59, role=Read, code=Ordinary}
-uses	75	{name="console", index=1124, line=69, column=3, role=Read, code=Ordinary}
-uses	76	{name="log", index=1126, line=69, column=11, role=Field, code=Ordinary}
-uses	77	{name="total", index=1128, line=69, column=15, role=Read, code=Ordinary}
-uses	78	{name="climb", index=1130, line=69, column=22, role=Read, code=Ordinary}
-uses	79	{name="climb", index=1135, line=69, column=32, role=Read, code=Ordinary}
-uses	80	{name="n", index=1142, line=70, column=7, role=Bound, code=Ordinary}
-uses	81	{name="n", index=1148, line=71, column=10, role=Read, code=Ordinary}
-uses	82	{name="n", index=1152, line=71, column=17, role=Assigned, code=Ordinary}
-uses	83	{name="small", index=1154, line=71, column=21, role=Read, code=Ordinary}
-uses	84	{name="n", index=1156, line=71, column=27, role=Read, code=Ordinary}
-uses	85	{name="k", index=1162, line=72, column=12, role=Bound, code=Ordinary}
-uses	86	{name="k", index=1166, line=72, column=19, role=Read, code=Ordinary}
-uses	87	{name="k", index=1170, line=72, column=26, role=Assigned, code=Ordinary}
-uses	88	{name="k", index=1172, line=72, column=30, role=Read, code=Ordinary}
-uses	89	{name="n", index=1176, line=72, column=37, role=Assigned, code=Ordinary}
-uses	90	{name="outer", index=1178, line=72, column=41, role=Read, code=Ordinary}
-uses	91	{name="small", index=1180, line=72, column=47, role=Read, code=Ordinary}
-uses	92	{name="n", index=1182, line=72, column=54, role=Read, code=Ordinary}
-uses	93	{name="console", index=1185, line=73, column=3, role=Read, code=Ordinary}
-uses	94	{name="log", index=1187, line=73, column=11, role=Field, code=Ordinary}
-uses	95	{name="n", index=1189, line=73, column=15, role=Read, code=Ordinary}
-uses	96	{name="wide", index=1191, line=73, column=18, role=Read, code=Ordinary}
-uses	97	{name="main", index=1197, line=76, column=1, role=Read, code=Ordinary}
+uses	75	{name="print_line", index=1124, line=69, column=3, role=Read, code=Ordinary}
+uses	76	{name="total", index=1127, line=69, column=17, role=Read, code=Ordinary}
+uses	77	{name="climb", index=1129, line=69, column=26, role=Read, code=Ordinary}
+uses	78	{name="climb", index=1134, line=69, column=38, role=Read, code=Ordinary}
+uses	79	{name="n", index=1142, line=70, column=7, role=Bound, code=Ordinary}
+uses	80	{name="n", index=1148, line=71, column=10, role=Read, code=Ordinary}
+uses	81	{name="n", index=1152, line=71, column=17, role=Assigned, code=Ordinary}
+uses	82	{name="small", index=1154, line=71, column=21, role=Read, code=Ordinary}
+uses	83	{name="n", index=1156, line=71, column=27, role=Read, code=Ordinary}
+uses	84	{name="k", index=1162, line=72, column=12, role=Bound, code=Ordinary}
+uses	85	{name="k", index=1166, line=72, column=19, role=Read, code=Ordinary}
+uses	86	{name="k", index=1170, line=72, column=26, role=Assigned, code=Ordinary}
+uses	87	{name="k", index=1172, line=72, column=30, role=Read, code=Ordinary}
+uses	88	{name="n", index=1176, line=72, column=37, role=Assigned, code=Ordinary}
+uses	89	{name="outer", index=1178, line=72, column=41, role=Read, code=Ordinary}
+uses	90	{name="small", index=1180, line=72, column=47, role=Read, code=Ordinary}
+uses	91	{name="n", index=1182, line=72, column=54, role=Read, code=Ordinary}
+uses	92	{name="print_line", index=1185, line=73, column=3, role=Read, code=Ordinary}
+uses	93	{name="n", index=1188, line=73, column=17, role=Read, code=Ordinary}
+uses	94	{name="wide", index=1190, line=73, column=22, role=Read, code=Ordinary}
+uses	95	{name="main", index=1197, line=76, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	209
 constants	1	1062
@@ -127,13 +125,11 @@ loop_bodies	1	{line=62, first=1066, past=1084}
 loop_bodies	2	{line=68, first=1115, past=1124}
 loop_bodies	3	{line=71, first=1152, past=1159}
 loop_bodies	4	{line=72, first=1176, past=1185}
-sites	6
+sites	4
 sites	0	{index=1068, kind=GrownBy("total")}
 sites	1	{index=1111, kind=GrownBy("i")}
 sites	2	{index=1117, kind=GrownBy("total")}
-sites	3	{index=1126, kind=Called("log")}
-sites	4	{index=1172, kind=GrownBy("k")}
-sites	5	{index=1187, kind=Called("log")}
+sites	3	{index=1172, kind=GrownBy("k")}
 cost_claims	0
 loop_claims	0
 sizes	0

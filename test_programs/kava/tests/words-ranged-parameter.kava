@@ -11,6 +11,6 @@ function total(items: i64[]): i64 {
 function main(): void {
   const small: i64[] = [1, 2, 3];
   const large: i64[] = [1000000, -2000000];
-  console.log(total(small), total(large));
+  print_line(`${total(small)} ${total(large)}`);
 }
 main();

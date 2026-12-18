@@ -22,4 +22,4 @@ function g(c         )      {
   return 2;
 }
 
-console.log(f(true), f(false), g(true), g(false));
+print_line(`${f(true)} ${f(false)} ${g(true)} ${g(false)}`);

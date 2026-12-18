@@ -6,4 +6,4 @@ const eldest: string[] = [];
 for (const d of DISTRICTS) eldest.push(d + "!");
 const counts: number[] = [];
 for (let i: i32 = 0; i < 3; i++) counts.push(toNumber(i) * 1.5);
-console.log(eldest.length, eldest[2], counts[2]);
+print_line(`${eldest.length} ${eldest[2]} ${counts[2]}`);

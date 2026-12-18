@@ -6,4 +6,4 @@ for (let i = 0; i < 2; i++) {
     x = true;
   }
 }
-console.log(x);
+console.log(`${x}`);

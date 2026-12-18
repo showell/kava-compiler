@@ -19,6 +19,6 @@ function main(): void {
       }
     }
   }
-  console.log(t, xs.length);
+  print_line(`${t} ${xs.length}`);
 }
 main();

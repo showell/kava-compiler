@@ -26,7 +26,7 @@ checked_edits	10	{start=789, end=799, text=""}
 checked_edits	11	{start=813, end=813, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (closure-state.kava, line 23)\");"}
 checked_edits	12	{start=818, end=824, text=""}
 body_wraps	0
-uses	32
+uses	36
 uses	0	{name="add", index=10, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="checksum", index=13, line=10, column=20, role=Bound, code=Ordinary}
 uses	2	{name="text", index=17, line=10, column=40, role=Bound, code=Ordinary}
@@ -53,12 +53,16 @@ uses	22	{name="checksum", index=108, line=24, column=11, role=Read, code=Ordinar
 uses	23	{name="ticks", index=114, line=25, column=7, role=Bound, code=Ordinary}
 uses	24	{name="counter", index=116, line=25, column=15, role=Read, code=Ordinary}
 uses	25	{name="ticks", index=120, line=26, column=1, role=Read, code=Ordinary}
-uses	26	{name="console", index=124, line=27, column=1, role=Read, code=Ordinary}
-uses	27	{name="log", index=126, line=27, column=9, role=Field, code=Ordinary}
-uses	28	{name="checksum", index=128, line=27, column=13, role=Read, code=Ordinary}
-uses	29	{name="sum", index=130, line=27, column=22, role=Field, code=Ordinary}
-uses	30	{name="ticks", index=132, line=27, column=27, role=Read, code=Ordinary}
-uses	31	{name="byAge", index=136, line=27, column=36, role=Read, code=Ordinary}
+uses	26	{name="print_untyped", index=124, line=27, column=1, role=Read, code=Ordinary}
+uses	27	{name="checksum", index=126, line=27, column=15, role=Read, code=Ordinary}
+uses	28	{name="sum", index=128, line=27, column=24, role=Field, code=Ordinary}
+uses	29	{name="ticks", index=130, line=27, column=29, role=Read, code=Ordinary}
+uses	30	{name="byAge", index=134, line=27, column=38, role=Read, code=Ordinary}
+uses	31	{name="print_untyped", index=143, line=28, column=10, role=Bound, code=Ordinary}
+uses	32	{name="values", index=146, line=28, column=27, role=Bound, code=Ordinary}
+uses	33	{name="print_line", index=149, line=29, column=3, role=Read, code=Ordinary}
+uses	34	{name="values", index=151, line=29, column=14, role=Read, code=Ordinary}
+uses	35	{name="join", index=153, line=29, column=21, role=Field, code=Ordinary}
 constants	3
 constants	0	27
 constants	1	95
@@ -67,28 +71,31 @@ ghost_names	0
 ghost_fields	0
 loops	1
 loops	0	{first=24, past=55}
-bodies	4
+bodies	5
 bodies	0	{first=24, past=55}
 bodies	1	{first=70, past=75}
 bodies	2	{first=90, past=92}
 bodies	3	{first=81, past=93}
+bodies	4	{first=149, past=159}
 loop_bodies	1
 loop_bodies	0	{line=11, first=31, past=55}
 sites	2
 sites	0	{index=46, kind=Called("charCodeAt")}
-sites	1	{index=126, kind=Called("log")}
+sites	1	{index=153, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
-functions	3
+functions	4
 functions	0	{name="add", first=24, past=55}
 functions	1	{name="byAge", first=70, past=75}
 functions	2	{name="counter", first=81, past=93}
-bodies_typed	4
+functions	3	{name="print_untyped", first=149, past=159}
+bodies_typed	5
 bodies_typed	0	{first=24, past=55, typed=true}
 bodies_typed	1	{first=70, past=75, typed=true}
 bodies_typed	2	{first=90, past=92, typed=false}
 bodies_typed	3	{first=81, past=93, typed=false}
+bodies_typed	4	{first=149, past=159, typed=false}
 edge_guards	2
 edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=10}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=10}]}
 edge_guards	1	{name="byAge", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=14}]}

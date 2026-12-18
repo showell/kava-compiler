@@ -2,5 +2,5 @@
 const xs           = ["a"];
 for (const x of xs) {
   const n         = x;
-  console.log(n);
+  print_line(`${n}`);
 }

@@ -9,4 +9,4 @@ size total(n) {
   return [true];
 }
 
-console.log(total(true));
+print_line(`${total(true)}`);

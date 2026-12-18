@@ -749,24 +749,27 @@ a	268	2	64	23
 a	264	at	64	7
 n	1	statements	Expression
 n	281	1	Call
-n	282	1	Member
-n	283	1	Name
-a	284	1	console
-a	284	2	Global	0
-a	284	3	65	1
-a	283	2	log
-a	283	3	65	8
+n	282	1	Name
+a	283	1	print_line
+a	283	2	Global	19
+a	283	3	65	1
 n	282	2	Single
-n	285	1	Call
+n	284	1	Template
+a	285	1	
+a	285	1	 
+a	285	1	 
+a	285	1	 
+a	285	1	
+n	285	2	Call
 n	286	1	Name
 a	287	1	walked
 a	287	2	Local	0	1
-a	287	3	65	13
+a	287	3	65	15
 n	286	2	Single
 n	288	1	Name
 a	289	1	places
 a	289	2	Local	0	10
-a	289	3	65	20
+a	289	3	65	22
 n	286	2	Single
 n	290	1	Number
 a	291	1	40a5540000000000
@@ -775,234 +778,245 @@ n	286	2	Single
 n	292	1	Number
 a	293	1	0000000000000000
 a	293	2	Integer
-a	286	3	65	19
-n	282	2	Single
-n	294	1	Call
-n	295	1	Name
-a	296	1	walked
-a	296	2	Local	0	1
-a	296	3	65	38
-n	295	2	Single
-n	297	1	Name
-a	298	1	places
-a	298	2	Local	0	10
-a	298	3	65	45
-n	295	2	Single
-n	299	1	Number
-a	300	1	40affe0000000000
-a	300	2	Integer
-n	295	2	Single
-n	301	1	Number
-a	302	1	4008000000000000
-a	302	2	Integer
-a	295	3	65	44
-n	282	2	Single
-n	303	1	Call
+a	286	3	65	21
+n	285	2	Call
+n	294	1	Name
+a	295	1	walked
+a	295	2	Local	0	1
+a	295	3	65	42
+n	294	2	Single
+n	296	1	Name
+a	297	1	places
+a	297	2	Local	0	10
+a	297	3	65	49
+n	294	2	Single
+n	298	1	Number
+a	299	1	40affe0000000000
+a	299	2	Integer
+n	294	2	Single
+n	300	1	Number
+a	301	1	4008000000000000
+a	301	2	Integer
+a	294	3	65	48
+n	285	2	Call
+n	302	1	Name
+a	303	1	walked
+a	303	2	Local	0	1
+a	303	3	65	69
+n	302	2	Single
 n	304	1	Name
-a	305	1	walked
-a	305	2	Local	0	1
-a	305	3	65	63
-n	304	2	Single
-n	306	1	Name
-a	307	1	places
-a	307	2	Local	0	10
-a	307	3	65	70
-n	304	2	Single
+a	305	1	places
+a	305	2	Local	0	10
+a	305	3	65	76
+n	302	2	Single
+n	306	1	Number
+a	307	1	4095540000000000
+a	307	2	Integer
+n	302	2	Single
 n	308	1	Number
-a	309	1	4095540000000000
+a	309	1	4022000000000000
 a	309	2	Integer
-n	304	2	Single
-n	310	1	Number
-a	311	1	4022000000000000
-a	311	2	Integer
-a	304	3	65	69
-n	282	2	Single
-n	312	1	Call
-n	313	1	Name
-a	314	1	walked
-a	314	2	Local	0	1
-a	314	3	65	88
-n	313	2	Single
-n	315	1	ArrayLit
-a	316	2	65	95
-n	313	2	Single
-n	317	1	Number
-a	318	1	4014000000000000
+a	302	3	65	75
+n	285	2	Call
+n	310	1	Name
+a	311	1	walked
+a	311	2	Local	0	1
+a	311	3	65	96
+n	310	2	Single
+n	312	1	ArrayLit
+a	313	2	65	103
+n	310	2	Single
+n	314	1	Number
+a	315	1	4014000000000000
+a	315	2	Integer
+n	310	2	Single
+n	316	1	Unary
+a	317	1	Negate
+n	317	2	Number
+a	318	1	4000000000000000
 a	318	2	Integer
-n	313	2	Single
-n	319	1	Unary
-a	320	1	Negate
-n	320	2	Number
-a	321	1	4000000000000000
-a	321	2	Integer
-a	320	3	65	102
-a	313	3	65	94
-a	282	3	65	12
+a	317	3	65	110
+a	310	3	65	102
+a	285	3	65	13
+a	285	3	65	40
+a	285	3	65	67
+a	285	3	65	94
+a	282	3	65	11
 n	1	statements	Expression
-n	322	1	Call
-n	323	1	Member
+n	319	1	Call
+n	320	1	Name
+a	321	1	print_line
+a	321	2	Global	19
+a	321	3	66	1
+n	320	2	Single
+n	322	1	Template
+a	323	1	
+a	323	1	 
+a	323	1	 
+a	323	1	
+n	323	2	Call
 n	324	1	Name
-a	325	1	console
-a	325	2	Global	0
-a	325	3	66	1
-a	324	2	log
-a	324	3	66	8
-n	323	2	Single
-n	326	1	Call
-n	327	1	Name
-a	328	1	narrowed
-a	328	2	Local	0	3
-a	328	3	66	13
-n	327	2	Single
-n	329	1	Number
-a	330	1	0000000000000000
-a	330	2	Integer
-a	327	3	66	21
-n	323	2	Single
-n	331	1	Call
+a	325	1	narrowed
+a	325	2	Local	0	3
+a	325	3	66	15
+n	324	2	Single
+n	326	1	Number
+a	327	1	0000000000000000
+a	327	2	Integer
+a	324	3	66	23
+n	323	2	Call
+n	328	1	Name
+a	329	1	narrowed
+a	329	2	Local	0	3
+a	329	3	66	30
+n	328	2	Single
+n	330	1	Number
+a	331	1	4008000000000000
+a	331	2	Integer
+a	328	3	66	38
+n	323	2	Call
 n	332	1	Name
 a	333	1	narrowed
 a	333	2	Local	0	3
-a	333	3	66	26
+a	333	3	66	45
 n	332	2	Single
 n	334	1	Number
-a	335	1	4008000000000000
+a	335	1	40e6a08000000000
 a	335	2	Integer
-a	332	3	66	34
-n	323	2	Single
+a	332	3	66	53
+a	323	3	66	13
+a	323	3	66	28
+a	323	3	66	43
+a	320	3	66	11
+n	1	statements	Expression
 n	336	1	Call
 n	337	1	Name
-a	338	1	narrowed
-a	338	2	Local	0	3
-a	338	3	66	39
+a	338	1	print_line
+a	338	2	Global	19
+a	338	3	67	1
 n	337	2	Single
-n	339	1	Number
-a	340	1	40e6a08000000000
-a	340	2	Integer
-a	337	3	66	47
-a	323	3	66	12
-n	1	statements	Expression
-n	341	1	Call
-n	342	1	Member
-n	343	1	Name
-a	344	1	console
-a	344	2	Global	0
-a	344	3	67	1
-a	343	2	log
-a	343	3	67	8
-n	342	2	Single
-n	345	1	Call
-n	346	1	Name
-a	347	1	edges
-a	347	2	Local	0	5
-a	347	3	67	13
-n	346	2	Single
-n	348	1	Number
-a	349	1	0000000000000000
-a	349	2	Integer
-n	346	2	Single
-n	350	1	Number
-a	351	1	433fffffffffffff
-a	351	2	Integer
-a	346	3	67	18
-n	342	2	Single
-n	352	1	Call
+n	339	1	Template
+a	340	1	
+a	340	1	 
+a	340	1	 
+a	340	1	
+n	340	2	Call
+n	341	1	Name
+a	342	1	edges
+a	342	2	Local	0	5
+a	342	3	67	15
+n	341	2	Single
+n	343	1	Number
+a	344	1	0000000000000000
+a	344	2	Integer
+n	341	2	Single
+n	345	1	Number
+a	346	1	433fffffffffffff
+a	346	2	Integer
+a	341	3	67	20
+n	340	2	Call
+n	347	1	Name
+a	348	1	edges
+a	348	2	Local	0	5
+a	348	3	67	45
+n	347	2	Single
+n	349	1	Number
+a	350	1	4000000000000000
+a	350	2	Integer
+n	347	2	Single
+n	351	1	Number
+a	352	1	433fffffffffffff
+a	352	2	Integer
+a	347	3	67	50
+n	340	2	Call
 n	353	1	Name
 a	354	1	edges
 a	354	2	Local	0	5
-a	354	3	67	41
+a	354	3	67	75
 n	353	2	Single
 n	355	1	Number
-a	356	1	4000000000000000
+a	356	1	3ff0000000000000
 a	356	2	Integer
 n	353	2	Single
-n	357	1	Number
-a	358	1	433fffffffffffff
-a	358	2	Integer
-a	353	3	67	46
-n	342	2	Single
-n	359	1	Call
-n	360	1	Name
-a	361	1	edges
-a	361	2	Local	0	5
-a	361	3	67	69
-n	360	2	Single
-n	362	1	Number
-a	363	1	3ff0000000000000
-a	363	2	Integer
-n	360	2	Single
-n	364	1	Unary
-a	365	1	Negate
-n	365	2	Number
-a	366	1	433ffffffffffffe
-a	366	2	Integer
-a	365	3	67	78
-a	360	3	67	74
-a	342	3	67	12
+n	357	1	Unary
+a	358	1	Negate
+n	358	2	Number
+a	359	1	433ffffffffffffe
+a	359	2	Integer
+a	358	3	67	84
+a	353	3	67	80
+a	340	3	67	13
+a	340	3	67	43
+a	340	3	67	73
+a	337	3	67	11
 n	1	statements	Expression
-n	367	1	Call
-n	368	1	Member
+n	360	1	Call
+n	361	1	Name
+a	362	1	print_line
+a	362	2	Global	19
+a	362	3	68	1
+n	361	2	Single
+n	363	1	Template
+a	364	1	
+a	364	1	 
+a	364	1	 
+a	364	1	 
+a	364	1	
+n	364	2	Call
+n	365	1	Name
+a	366	1	halves
+a	366	2	Local	0	7
+a	366	3	68	15
+n	365	2	Single
+n	367	1	Number
+a	368	1	0000000000000000
+a	368	2	Integer
+a	365	3	68	21
+n	364	2	Call
 n	369	1	Name
-a	370	1	console
-a	370	2	Global	0
-a	370	3	68	1
-a	369	2	log
-a	369	3	68	8
-n	368	2	Single
-n	371	1	Call
-n	372	1	Name
-a	373	1	halves
-a	373	2	Local	0	7
-a	373	3	68	13
-n	372	2	Single
-n	374	1	Number
-a	375	1	0000000000000000
-a	375	2	Integer
-a	372	3	68	19
-n	368	2	Single
-n	376	1	Call
+a	370	1	halves
+a	370	2	Local	0	7
+a	370	3	68	28
+n	369	2	Single
+n	371	1	Number
+a	372	1	4008000000000000
+a	372	2	Integer
+a	369	3	68	34
+n	364	2	Call
+n	373	1	Name
+a	374	1	wholes
+a	374	2	Local	0	9
+a	374	3	68	41
+n	373	2	Single
+n	375	1	Number
+a	376	1	0000000000000000
+a	376	2	Integer
+a	373	3	68	47
+n	364	2	Call
 n	377	1	Name
-a	378	1	halves
-a	378	2	Local	0	7
-a	378	3	68	24
+a	378	1	wholes
+a	378	2	Local	0	9
+a	378	3	68	54
 n	377	2	Single
 n	379	1	Number
-a	380	1	4008000000000000
+a	380	1	4010000000000000
 a	380	2	Integer
-a	377	3	68	30
-n	368	2	Single
-n	381	1	Call
-n	382	1	Name
-a	383	1	wholes
-a	383	2	Local	0	9
-a	383	3	68	35
-n	382	2	Single
-n	384	1	Number
-a	385	1	0000000000000000
-a	385	2	Integer
-a	382	3	68	41
-n	368	2	Single
-n	386	1	Call
-n	387	1	Name
-a	388	1	wholes
-a	388	2	Local	0	9
-a	388	3	68	46
-n	387	2	Single
-n	389	1	Number
-a	390	1	4010000000000000
-a	390	2	Integer
-a	387	3	68	52
-a	368	3	68	12
+a	377	3	68	60
+a	364	3	68	13
+a	364	3	68	26
+a	364	3	68	39
+a	364	3	68	52
+a	361	3	68	11
 n	1	scoping	Scoped
-a	391	1	step
-a	391	1	walked
-a	391	1	narrow
-a	391	1	narrowed
-a	391	1	edge
-a	391	1	edges
-a	391	1	half
-a	391	1	halves
-a	391	1	scaled
-a	391	1	wholes
-a	391	1	places
+a	381	1	step
+a	381	1	walked
+a	381	1	narrow
+a	381	1	narrowed
+a	381	1	edge
+a	381	1	edges
+a	381	1	half
+a	381	1	halves
+a	381	1	scaled
+a	381	1	wholes
+a	381	1	places
 a	1	capture	Captures

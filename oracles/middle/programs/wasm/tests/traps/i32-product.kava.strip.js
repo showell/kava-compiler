@@ -2,6 +2,6 @@
 // An i32's `*` past 2^31 - 1 traps where wasm keeps its product an i64's
 // (wasm/roc/LowerOperators.roc, `integer_product`), after a product that fits.
 function f(s, d, k) { return s + d * k; }
-console.log(f(1, 46340, 46340));
+console.log(`${f(1, 46340, 46340)}`);
 function g(s, d, k) { return s + d * k; }
-console.log(g(1, 46341, 46341));
+console.log(`${g(1, 46341, 46341)}`);

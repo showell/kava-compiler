@@ -3,7 +3,7 @@ file	"array-free.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	315
+uses	307
 uses	0	{name="weighed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=8, column=18, role=Bound, code=Ordinary}
 uses	2	{name="t", index=7, line=9, column=7, role=Bound, code=Ordinary}
@@ -295,30 +295,22 @@ uses	287	{name="weighed", index=978, line=124, column=14, role=Read, code=Ordina
 uses	288	{name="before", index=980, line=124, column=22, role=Read, code=Ordinary}
 uses	289	{name="weighed", index=983, line=124, column=32, role=Read, code=Ordinary}
 uses	290	{name="after", index=985, line=124, column=40, role=Read, code=Ordinary}
-uses	291	{name="console", index=989, line=127, column=1, role=Read, code=Ordinary}
-uses	292	{name="log", index=991, line=127, column=9, role=Field, code=Ordinary}
-uses	293	{name="interleaved", index=993, line=127, column=13, role=Read, code=Ordinary}
-uses	294	{name="console", index=999, line=128, column=1, role=Read, code=Ordinary}
-uses	295	{name="log", index=1001, line=128, column=9, role=Field, code=Ordinary}
-uses	296	{name="aliased", index=1003, line=128, column=13, role=Read, code=Ordinary}
-uses	297	{name="console", index=1009, line=129, column=1, role=Read, code=Ordinary}
-uses	298	{name="log", index=1011, line=129, column=9, role=Field, code=Ordinary}
-uses	299	{name="held", index=1013, line=129, column=13, role=Read, code=Ordinary}
-uses	300	{name="console", index=1019, line=130, column=1, role=Read, code=Ordinary}
-uses	301	{name="log", index=1021, line=130, column=9, role=Field, code=Ordinary}
-uses	302	{name="passed", index=1023, line=130, column=13, role=Read, code=Ordinary}
-uses	303	{name="console", index=1029, line=131, column=1, role=Read, code=Ordinary}
-uses	304	{name="log", index=1031, line=131, column=9, role=Field, code=Ordinary}
-uses	305	{name="flags", index=1033, line=131, column=13, role=Read, code=Ordinary}
-uses	306	{name="console", index=1039, line=132, column=1, role=Read, code=Ordinary}
-uses	307	{name="log", index=1041, line=132, column=9, role=Field, code=Ordinary}
-uses	308	{name="small", index=1043, line=132, column=13, role=Read, code=Ordinary}
-uses	309	{name="console", index=1049, line=133, column=1, role=Read, code=Ordinary}
-uses	310	{name="log", index=1051, line=133, column=9, role=Field, code=Ordinary}
-uses	311	{name="objects", index=1053, line=133, column=13, role=Read, code=Ordinary}
-uses	312	{name="console", index=1059, line=134, column=1, role=Read, code=Ordinary}
-uses	313	{name="log", index=1061, line=134, column=9, role=Field, code=Ordinary}
-uses	314	{name="passes", index=1063, line=134, column=13, role=Read, code=Ordinary}
+uses	291	{name="print_line", index=989, line=127, column=1, role=Read, code=Ordinary}
+uses	292	{name="interleaved", index=992, line=127, column=15, role=Read, code=Ordinary}
+uses	293	{name="print_line", index=999, line=128, column=1, role=Read, code=Ordinary}
+uses	294	{name="aliased", index=1002, line=128, column=15, role=Read, code=Ordinary}
+uses	295	{name="print_line", index=1009, line=129, column=1, role=Read, code=Ordinary}
+uses	296	{name="held", index=1012, line=129, column=15, role=Read, code=Ordinary}
+uses	297	{name="print_line", index=1019, line=130, column=1, role=Read, code=Ordinary}
+uses	298	{name="passed", index=1022, line=130, column=15, role=Read, code=Ordinary}
+uses	299	{name="print_line", index=1029, line=131, column=1, role=Read, code=Ordinary}
+uses	300	{name="flags", index=1032, line=131, column=15, role=Read, code=Ordinary}
+uses	301	{name="print_line", index=1039, line=132, column=1, role=Read, code=Ordinary}
+uses	302	{name="small", index=1042, line=132, column=15, role=Read, code=Ordinary}
+uses	303	{name="print_line", index=1049, line=133, column=1, role=Read, code=Ordinary}
+uses	304	{name="objects", index=1052, line=133, column=15, role=Read, code=Ordinary}
+uses	305	{name="print_line", index=1059, line=134, column=1, role=Read, code=Ordinary}
+uses	306	{name="passes", index=1062, line=134, column=15, role=Read, code=Ordinary}
 constants	27
 constants	0	53
 constants	1	59
@@ -409,7 +401,7 @@ loop_bodies	19	{line=117, first=895, past=904}
 loop_bodies	20	{line=119, first=924, past=931}
 loop_bodies	21	{line=115, first=868, past=946}
 loop_bodies	22	{line=123, first=966, past=975}
-sites	33
+sites	25
 sites	0	{index=29, kind=GrownBy("t")}
 sites	1	{index=81, kind=Called("push")}
 sites	2	{index=88, kind=Called("push")}
@@ -435,14 +427,6 @@ sites	21	{index=897, kind=Called("push")}
 sites	22	{index=926, kind=Called("push")}
 sites	23	{index=933, kind=GrownBy("t")}
 sites	24	{index=968, kind=Called("push")}
-sites	25	{index=991, kind=Called("log")}
-sites	26	{index=1001, kind=Called("log")}
-sites	27	{index=1011, kind=Called("log")}
-sites	28	{index=1021, kind=Called("log")}
-sites	29	{index=1031, kind=Called("log")}
-sites	30	{index=1041, kind=Called("log")}
-sites	31	{index=1051, kind=Called("log")}
-sites	32	{index=1061, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -3,7 +3,7 @@ file	"kinds-settle-to-number.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	24
+uses	23
 uses	0	{name="step", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="i", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="i", index=7, line=6, column=27, role=Read, code=Ordinary}
@@ -24,10 +24,9 @@ uses	16	{name="h", index=62, line=13, column=8, role=Read, code=Ordinary}
 uses	17	{name="h", index=66, line=13, column=15, role=Assigned, code=Ordinary}
 uses	18	{name="half", index=68, line=13, column=19, role=Read, code=Ordinary}
 uses	19	{name="h", index=70, line=13, column=24, role=Read, code=Ordinary}
-uses	20	{name="console", index=73, line=14, column=1, role=Read, code=Ordinary}
-uses	21	{name="log", index=75, line=14, column=9, role=Field, code=Ordinary}
-uses	22	{name="total", index=77, line=14, column=13, role=Read, code=Ordinary}
-uses	23	{name="h", index=79, line=14, column=20, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=73, line=14, column=1, role=Read, code=Ordinary}
+uses	21	{name="total", index=76, line=14, column=15, role=Read, code=Ordinary}
+uses	22	{name="h", index=78, line=14, column=24, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -40,9 +39,8 @@ bodies	1	{first=18, past=23}
 loop_bodies	2
 loop_bodies	0	{line=9, first=47, past=55}
 loop_bodies	1	{line=13, first=66, past=73}
-sites	2
+sites	1
 sites	0	{index=50, kind=GrownBy("total")}
-sites	1	{index=75, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -15,7 +15,7 @@ trap	10	25	18	Indexed	-
 trap	11	26	17	Indexed	-
 trap	12	26	38	Indexed	-
 trap	13	26	1	Stored	-
-trap	14	28	18	Indexed	-
+trap	14	28	20	Indexed	-
 declared-fields	0
 bindings	11
 binding	0	3	16	i32
@@ -58,8 +58,8 @@ expression	24	26	17	Index	boolean
 expression	25	26	21	Binary	boolean
 expression	26	26	38	Index	boolean
 expression	27	26	42	Binary	boolean
-expression	28	28	18	Index	boolean
-expression	29	28	22	Binary	boolean
-expression	30	28	37	Member	i64
+expression	28	28	20	Index	boolean
+expression	29	28	24	Binary	boolean
+expression	30	28	41	Member	i64
 signatures	1
 signature	0	3	1	"sieve"	Proved(Items(boolean))	[("n", Proved(i32))]

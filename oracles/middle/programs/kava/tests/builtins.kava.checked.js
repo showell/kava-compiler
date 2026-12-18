@@ -4,12 +4,12 @@
 function f(xs, n, s, r) {
   console.log(xs.slice(0, n).join("-"), xs.indexOf(2), xs.slice(n, xs.length).includes(3));
   console.log(s.slice(1, n), s.padStart(5, "*"), parseInt("12", 10), isNaN(1.5));
-  console.log($kava_item(r, (0), "`[]`", "builtins.kava, line 7, column 16"), xs.slice(0, xs.length).sort((a, b) => a - b).join(","));
+  console.log($kava_item(r, (0), "`[]`", "builtins.kava, line 7, column 18"), xs.slice(0, xs.length).sort((a, b) => a - b).join(","));
   $kava_slot(r, (0), "`[]`", "builtins.kava, line 8, column 4").item = 7;
   xs.forEach(() => console.log("row " + xs.join(",")));
   const g = [10, 1, 9]; if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type g: number[] failed (builtins.kava, line 10)");
   const words = ["b", "a"]; if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === "string")))) $kava_fail("kava: type words: string[] failed (builtins.kava, line 11)");
-  console.log(g.slice(0, g.length).sort((a, b) => b - a).join(","), words.slice(0, words.length).sort((p, q) => (p < q ? -1 : p > q ? 1 : 0)).join(""), $kava_item(r, (0), "`[]`", "builtins.kava, line 12, column 154"));
+  console.log(g.slice(0, g.length).sort((a, b) => b - a).join(","), words.slice(0, words.length).sort((p, q) => (p < q ? -1 : p > q ? 1 : 0)).join(""), $kava_item(r, (0), "`[]`", "builtins.kava, line 12, column 160"));
 }
 f([3, 1, 2], 2, "abc", [5, 6]);
 function $kava_fail(message) {

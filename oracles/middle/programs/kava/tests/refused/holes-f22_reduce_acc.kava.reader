@@ -9,7 +9,7 @@ checked_edits	1	{start=228, end=228, text=" if (!((Array.isArray(XS) && XS.every
 checked_edits	2	{start=237, end=244, text=""}
 checked_edits	3	{start=250, end=250, text=" if (!((Array.isArray(YS) && YS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type YS: i64[] failed (holes-f22_reduce_acc.kava, line 3)\");"}
 body_wraps	0
-uses	16
+uses	15
 uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="YS", index=12, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="u", index=22, line=4, column=10, role=Bound, code=Ordinary}
@@ -22,10 +22,9 @@ uses	8	{name="length", index=39, line=6, column=9, role=FieldWritten, code=Ordin
 uses	9	{name="acc", index=44, line=7, column=12, role=Read, code=Ordinary}
 uses	10	{name="YS", index=48, line=8, column=6, role=Read, code=Ordinary}
 uses	11	{name="u", index=52, line=10, column=1, role=Read, code=Ordinary}
-uses	12	{name="console", index=56, line=11, column=1, role=Read, code=Ordinary}
-uses	13	{name="log", index=58, line=11, column=9, role=Field, code=Ordinary}
-uses	14	{name="YS", index=60, line=11, column=13, role=Read, code=Ordinary}
-uses	15	{name="length", index=62, line=11, column=16, role=Field, code=Ordinary}
+uses	12	{name="print_line", index=56, line=11, column=1, role=Read, code=Ordinary}
+uses	13	{name="YS", index=59, line=11, column=15, role=Read, code=Ordinary}
+uses	14	{name="length", index=61, line=11, column=18, role=Field, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	12
@@ -36,9 +35,8 @@ bodies	2
 bodies	0	{first=37, past=46}
 bodies	1	{first=26, past=51}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=28, kind=Called("reduce")}
-sites	1	{index=58, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

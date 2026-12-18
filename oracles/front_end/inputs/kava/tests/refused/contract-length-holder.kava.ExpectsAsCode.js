@@ -1,4 +1,4 @@
-// refused: `positive`'s `requires n >= 1` isn't proved at this call (it passes `toI32(...)` for `n`): here `n` is known only as 0..2147483647: add an `if` before the call, a `requires` to `main`, or an `ensures` to what the value comes from (line 13, column 25)
+// refused: `positive`'s `requires n >= 1` isn't proved at this call (it passes `toI32(...)` for `n`): here `n` is known only as 0..2147483647: add an `if` before the call, a `requires` to `main`, or an `ensures` to what the value comes from (line 13, column 27)
                            
 function positive(n     )                      {
   return n;
@@ -10,7 +10,7 @@ function main(xs       )       {
   const holder         = { a: xs };
   if (xs.length >= 1) {
     drop(holder);
-    console.log(positive(toI32(xs.length)));
+    print_line(`${positive(toI32(xs.length))}`);
   }
 }
 main([1]);

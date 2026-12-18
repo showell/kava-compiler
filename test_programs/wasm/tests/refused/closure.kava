@@ -4,4 +4,4 @@ function bump() {
   count += 1;
   return count;
 }
-console.log(bump());
+print_line(`${bump()}`);

@@ -14,7 +14,7 @@ checked_edits	4	{start=275, end=275, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	5	{start=290, end=295, text=""}
 checked_edits	6	{start=310, end=310, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-floor-past.kava, line 8)\");"}
 body_wraps	0
-uses	17
+uses	15
 uses	0	{name="floor32", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=18, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=26, role=Bound, code=Ordinary}
@@ -22,16 +22,14 @@ uses	3	{name="divFloor", index=15, line=5, column=10, role=Read, code=Ordinary}
 uses	4	{name="a", index=17, line=5, column=19, role=Read, code=Ordinary}
 uses	5	{name="b", index=19, line=5, column=22, role=Read, code=Ordinary}
 uses	6	{name="least", index=24, line=8, column=7, role=Bound, code=Ordinary}
-uses	7	{name="console", index=31, line=9, column=1, role=Read, code=Ordinary}
-uses	8	{name="log", index=33, line=9, column=9, role=Field, code=Ordinary}
-uses	9	{name="floor32", index=35, line=9, column=13, role=Read, code=Ordinary}
-uses	10	{name="least", index=37, line=9, column=21, role=Read, code=Ordinary}
-uses	11	{name="floor32", index=45, line=9, column=37, role=Read, code=Ordinary}
-uses	12	{name="least", index=47, line=9, column=45, role=Read, code=Ordinary}
-uses	13	{name="console", index=53, line=10, column=1, role=Read, code=Ordinary}
-uses	14	{name="log", index=55, line=10, column=9, role=Field, code=Ordinary}
-uses	15	{name="floor32", index=57, line=10, column=13, role=Read, code=Ordinary}
-uses	16	{name="least", index=59, line=10, column=21, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=31, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="floor32", index=34, line=9, column=15, role=Read, code=Ordinary}
+uses	9	{name="least", index=36, line=9, column=23, role=Read, code=Ordinary}
+uses	10	{name="floor32", index=44, line=9, column=41, role=Read, code=Ordinary}
+uses	11	{name="least", index=46, line=9, column=49, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=53, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="floor32", index=56, line=10, column=15, role=Read, code=Ordinary}
+uses	14	{name="least", index=58, line=10, column=23, role=Read, code=Ordinary}
 constants	1
 constants	0	24
 ghost_names	0
@@ -40,9 +38,7 @@ loops	0
 bodies	1
 bodies	0	{first=14, past=22}
 loop_bodies	0
-sites	2
-sites	0	{index=33, kind=Called("log")}
-sites	1	{index=55, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

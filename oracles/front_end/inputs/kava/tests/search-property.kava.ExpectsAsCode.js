@@ -2,7 +2,7 @@
 // JavaScript's in every build; a property of that name is an object's own,
 // called or read, and left as written.
 const o = { indexOfFrom: (a, b, c) => 7 };
-console.log(o.indexOfFrom("ab", "b", 0));
+print_line(`${o.indexOfFrom("ab", "b", 0)}`);
 const kept = o.indexOfFrom;
-console.log(kept("ab", "b", 0));
-console.log(indexOfFrom("abcabc", "b", 2));
+print_line(`${kept("ab", "b", 0)}`);
+print_line(`${indexOfFrom("abcabc", "b", 2)}`);

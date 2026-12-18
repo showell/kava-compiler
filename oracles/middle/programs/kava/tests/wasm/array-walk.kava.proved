@@ -2,7 +2,7 @@ kava-proved 1
 judged	true
 traps	7
 trap	0	5	36	Stepped(Increment, Postfix)	i64
-trap	1	5	57	Indexed	-
+trap	1	5	61	Indexed	-
 trap	2	9	24	Overflow	i32
 trap	3	10	9	Overflow	i32
 trap	4	17	9	Overflow	i32
@@ -29,12 +29,12 @@ expression	0	4	18	ArrayLit	Items(i32)
 expression	1	5	24	Binary	boolean
 expression	2	5	27	Member	i64
 expression	3	5	36	Step	i64
-expression	4	5	57	Index	i32
+expression	4	5	61	Index	i32
 expression	5	9	9	Binary	boolean
 expression	6	9	21	Call	i64
 expression	7	9	24	Binary	i32
 expression	8	10	9	Binary	i32
-expression	9	12	17	Member	i64
+expression	9	12	21	Member	i64
 expression	10	15	9	Binary	boolean
 expression	11	16	9	Binary	boolean
 expression	12	17	9	Binary	i32

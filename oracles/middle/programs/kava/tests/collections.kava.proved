@@ -22,7 +22,7 @@ binding	11	26	9	Items(string)
 binding	12	27	14	Record([("first", string), ("last", string)])
 binding	13	31	7	Items(number)
 binding	14	36	7	Record([("owner", string), ("balance", i64)])
-expressions	29
+expressions	34
 expression	0	7	23	Binary	number
 expression	1	12	22	ArrayLit	Items(i32)
 expression	2	13	26	Binary	boolean
@@ -41,17 +41,22 @@ expression	14	27	54	Binary	string
 expression	15	27	59	Member	string
 expression	16	31	22	ArrayLit	Items(number)
 expression	17	32	8	Call	i64
-expression	18	34	18	Call	number
-expression	19	34	26	Member	i64
-expression	20	34	46	Call	boolean
-expression	21	34	61	Call	i64
-expression	22	34	73	Call	string
-expression	23	35	18	Call	Items(i32)
-expression	24	37	21	Call	Record([("owner", string), ("balance", i64)])
-expression	25	39	20	Member	i64
-expression	26	40	18	Call	Items(string)
-expression	27	40	19	ArrayLit	Items(Record([("first", string), ("last", string)]))
-expression	28	42	20	Member	i64
+expression	18	34	20	Call	number
+expression	19	34	30	Member	i64
+expression	20	34	52	Call	boolean
+expression	21	34	69	Call	i64
+expression	22	34	83	Call	string
+expression	23	35	17	Call	Items(i32)
+expression	24	35	25	Call	string
+expression	25	37	23	Call	Record([("owner", string), ("balance", i64)])
+expression	26	37	36	Member	string
+expression	27	37	54	Call	Record([("owner", string), ("balance", i64)])
+expression	28	37	67	Member	i64
+expression	29	39	22	Member	i64
+expression	30	40	17	Call	Items(string)
+expression	31	40	18	ArrayLit	Items(Record([("first", string), ("last", string)]))
+expression	32	40	95	Call	string
+expression	33	42	22	Member	i64
 signatures	5
 signature	0	5	1	"total"	Proved(number)	[("xs", Proved(Items(number)))]
 signature	1	11	1	"evens"	Proved(Items(i32))	[("n", Proved(i32))]

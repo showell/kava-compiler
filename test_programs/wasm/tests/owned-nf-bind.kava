@@ -26,7 +26,7 @@ function main(): void {
       sums.push(t);
     }
   }
-  console.log(t, sums.length);
+  print_line(`${t} ${sums.length}`);
 }
 
 main();

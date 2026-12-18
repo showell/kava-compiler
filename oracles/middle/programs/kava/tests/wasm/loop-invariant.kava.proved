@@ -63,10 +63,10 @@ expression	19	29	15	Binary	i64
 expression	20	29	19	Binary	i64
 expression	21	29	23	Binary	i64
 expression	22	30	11	Binary	i64
-expression	23	34	17	Call	i64
-expression	24	34	31	Call	i64
-expression	25	34	44	Call	i64
-expression	26	34	93	Call	i64
+expression	23	34	19	Call	i64
+expression	24	34	35	Call	i64
+expression	25	34	50	Call	i64
+expression	26	34	101	Call	i64
 signatures	4
 signature	0	5	1	"grid"	Proved(i64)	[("rows", Proved(i64)), ("width", Proved(i64))]
 signature	1	12	1	"sevens"	Proved(i64)	[("k", Proved(i64)), ("n", Proved(i64))]

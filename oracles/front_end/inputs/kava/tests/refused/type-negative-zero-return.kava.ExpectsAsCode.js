@@ -3,4 +3,4 @@
 function f()      {
   return -0;
 }
-console.log(f());
+print_line(`${f()}`);

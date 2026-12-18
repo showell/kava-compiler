@@ -15,4 +15,4 @@ function main(xs       )                             {
                                                   
  
 
-console.log(main([1, 2, 3]));
+print_line(`${main([1, 2, 3])}`);

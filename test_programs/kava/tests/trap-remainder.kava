@@ -4,5 +4,5 @@ function rest(a: i32, b: i32): i32 {
   return a % b;
 }
 
-console.log(rest(-7, 3));
-console.log(rest(7, 0));
+print_line(`${rest(-7, 3)}`);
+print_line(`${rest(7, 0)}`);

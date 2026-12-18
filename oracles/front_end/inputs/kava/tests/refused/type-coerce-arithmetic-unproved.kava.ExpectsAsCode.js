@@ -8,4 +8,4 @@ function f(n     )      {
   const w = u * v;
   return 1;
 }
-console.log(f(1));
+print_line(`${f(1)}`);

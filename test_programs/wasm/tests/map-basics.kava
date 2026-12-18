@@ -17,49 +17,49 @@ function total(m: Map<string, i64>): i64 {
 }
 function main(): void {
   const m = made(60);
-  console.log(m.size, total(m), m.get("key0"), m.get("key59"), m.has("key60"), m.has("key7"));
+  print_line(`${m.size} ${total(m)} ${m.get("key0")} ${m.get("key59")} ${m.has("key60")} ${m.has("key7")}`);
   m.set("key5", 1000);
   let first = "";
   for (const k of m.keys()) { first = k; break; }
-  console.log(first, m.get("key5"));
-  console.log(m.delete("key0"), m.delete("key0"), m.size);
+  print_line(`${first} ${m.get("key5")}`);
+  print_line(`${m.delete("key0")} ${m.delete("key0")} ${m.size}`);
   m.set("key0", 7);
   let order = "";
   let i: i32 = 0;
   for (const [k, v] of m) { if (i < 3 || i > 57) order += k + "=" + String(v) + " "; i++; }
-  console.log(order);
+  print_line(order);
   const long = "a very long key, longer than thirty-two bytes, to take the rounds";
   const u: Map<string, string> = new Map();
   u.set(long, "L"); u.set("é ü 🙂", "U"); u.set("", "E");
   u.set(long + "!", "M");
-  console.log(u.get(long), u.get("é ü 🙂"), u.get(""), u.get(long + "!"), u.size);
+  print_line(`${u.get(long)} ${u.get("é ü 🙂")} ${u.get("")} ${u.get(long + "!")} ${u.size}`);
   const ids: Map<i64, Count> = new Map();
   for (let j: i64 = -5; j < 40; j++) ids.set(j * 1000003, { n: 0, total: j });
   ids.get(5 * 1000003).n += 2;
-  console.log(ids.size, ids.get(5 * 1000003).n, ids.get(-5 * 1000003).total, ids.has(-1), ids.has(-5000015));
+  print_line(`${ids.size} ${ids.get(5 * 1000003).n} ${ids.get(-5 * 1000003).total} ${ids.has(-1)} ${ids.has(-5000015)}`);
   const lists: Map<string, string[]> = new Map();
   for (const w of ["a", "b", "a", "c", "a"]) {
     if (!lists.has(w)) lists.set(w, []);
     lists.get(w).push(w + String(lists.get(w).length));
   }
-  for (const [k, l] of lists.entries()) console.log(k, l.join(","));
+  for (const [k, l] of lists.entries()) print_line(`${k} ${l.join(",")}`);
   const s: Set<i64> = new Set();
   for (let j: i64 = 0; j < 30; j++) s.add(j % 7);
   s.delete(3);
   s.add(3);
   let ss = "";
   for (const x of s) ss += String(x);
-  console.log(ss, s.size, s.has(3), s.has(9));
+  print_line(`${ss} ${s.size} ${s.has(3)} ${s.has(9)}`);
   const h: Holder = { m: made(3), s };
-  console.log(h.m.size, h.s.size, total(h.m));
+  print_line(`${h.m.size} ${h.s.size} ${total(h.m)}`);
   const churn: Map<string, i64> = new Map();
   for (let j: i32 = 0; j < 200; j++) { churn.set("x" + String(j), 1); if (j > 2) churn.delete("x" + String(j - 2)); }
   let cs = "";
   for (const k of churn.keys()) cs += k + " ";
-  console.log(churn.size, cs);
+  print_line(`${churn.size} ${cs}`);
   const walkDel: Map<string, i64> = made(10);
   let seen = "";
   for (const [k, v] of walkDel) { seen += k + " "; if (k === "key2") { walkDel.delete("key5"); walkDel.set("new", 1); } }
-  console.log(seen);
+  print_line(seen);
 }
 main();

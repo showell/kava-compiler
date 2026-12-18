@@ -23,6 +23,6 @@ function main(): void {
     }
     t = t + toNumber(ys.length);
   }
-  console.log(t);
+  print_line(`${t}`);
 }
 main();

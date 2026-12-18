@@ -5,7 +5,7 @@
 function main() {
   const h = { items: [5, 6] }; if (!(($kava_is_record(h, ["items"]) && (Array.isArray(h.items) && h.items.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail("kava: type h: Holder failed (words-fallback-field.kava, line 6)");
   h.items.push(7);
-  console.log(h.items.length, $kava_item(h.items, (2), "`[]`", "words-fallback-field.kava, line 8, column 38"));
+  console.log(h.items.length, $kava_item(h.items, (2), "`[]`", "words-fallback-field.kava, line 8, column 42"));
 }
 main();
 function $kava_fail(message) {

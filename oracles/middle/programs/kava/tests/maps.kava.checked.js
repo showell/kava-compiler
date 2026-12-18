@@ -33,7 +33,7 @@ $kava_held(accounts.get("ada"), "`get`", "maps.kava, line 32, column 10").balanc
 const counts = counted(["a", "b", "a"]); if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === "string" && $kava_is_i32($kava_value_1))))) $kava_fail("kava: type counts: Map<string, i32> failed (maps.kava, line 33)");
 let most = 0; if (!($kava_is_i32(most))) $kava_fail("kava: type most: i32 failed (maps.kava, line 34)");
 for (const n of counts.values()) if (n > most) most = n;
-console.log(total(accounts), $kava_held(counts.get("a"), "`get`", "maps.kava, line 36, column 37"), counts.size, most, distinct([4, 4, 7]), accounts.delete("alan"), accounts.has("alan"));
+console.log(total(accounts), $kava_held(counts.get("a"), "`get`", "maps.kava, line 36, column 41"), counts.size, most, distinct([4, 4, 7]), accounts.delete("alan"), accounts.has("alan"));
 function $kava_fail(message) {
   throw new Error(message);
 }

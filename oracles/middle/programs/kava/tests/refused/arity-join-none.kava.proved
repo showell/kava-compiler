@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	20	arity: `an array's join` takes exactly 1 argument, and is given 0: pass the separator, `join(",")`
+refused	typing	3	22	arity: `an array's join` takes exactly 1 argument, and is given 0: pass the separator, `join(",")`

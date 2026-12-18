@@ -2,4 +2,4 @@
 // A Map's value is held to its type at every `set`.
 const m                   = new Map();
 m.set("a", "one");
-console.log(m.size);
+print_line(`${m.size}`);

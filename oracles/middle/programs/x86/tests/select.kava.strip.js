@@ -33,11 +33,11 @@ function carries(limbs) {
 }
 
 function run() {
-  console.log(picks(1, 2), picks(2, 2), picks(3, 2));
-  console.log(picks(0 / 0, 2), picks(2, 0 / 0));
-  console.log(picks(-0, 0), picks(-1.5, -2.5));
-  console.log(near(1, 2), near(4, 3));
-  console.log(carries([9, 9, 3, 7, 5]));
+  console.log(`${picks(1, 2)} ${picks(2, 2)} ${picks(3, 2)}`);
+  console.log(`${picks(0 / 0, 2)} ${picks(2, 0 / 0)}`);
+  console.log(`${picks(-0, 0)} ${picks(-1.5, -2.5)}`);
+  console.log(`${near(1, 2)} ${near(4, 3)}`);
+  console.log(`${carries([9, 9, 3, 7, 5])}`);
 }
 
 run();

@@ -12,7 +12,7 @@ checked_edits	3	{start=145, end=145, text=" if (!((Array.isArray(xs) && xs.every
 checked_edits	4	{start=181, end=187, text="{ const result ="}
 checked_edits	5	{start=198, end=198, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (store-ternary.kava, line 2)\"); return result; }"}
 body_wraps	0
-uses	11
+uses	10
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="c", index=3, line=2, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=11, line=3, column=9, role=Bound, code=Ordinary}
@@ -21,9 +21,8 @@ uses	4	{name="xs", index=24, line=4, column=8, role=Read, code=Ordinary}
 uses	5	{name="xs", index=33, line=4, column=22, role=Read, code=Ordinary}
 uses	6	{name="xs", index=42, line=5, column=10, role=Read, code=Ordinary}
 uses	7	{name="length", index=44, line=5, column=13, role=Field, code=Ordinary}
-uses	8	{name="console", index=47, line=7, column=1, role=Read, code=Ordinary}
-uses	9	{name="log", index=49, line=7, column=9, role=Field, code=Ordinary}
-uses	10	{name="g", index=51, line=7, column=13, role=Read, code=Ordinary}
+uses	8	{name="print_line", index=47, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="g", index=50, line=7, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	11
 ghost_names	0
@@ -32,8 +31,7 @@ loops	0
 bodies	1
 bodies	0	{first=10, past=46}
 loop_bodies	0
-sites	1
-sites	0	{index=49, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

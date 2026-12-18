@@ -4,4 +4,4 @@ function g(k): i64 {
   xs[k] = 1;
   return xs.length;
 }
-console.log(g("length"));
+print_line(`${g("length")}`);

@@ -119,36 +119,41 @@ a	3	at	3	1
 a	2	2	Local	0	0
 n	1	statements	Expression
 n	51	1	Call
-n	52	1	Member
-n	53	1	Name
-a	54	1	console
-a	54	2	Global	0
-a	54	3	19	1
-a	53	2	log
-a	53	3	19	8
+n	52	1	Name
+a	53	1	print_line
+a	53	2	Global	19
+a	53	3	19	1
 n	52	2	Single
-n	55	1	Call
-n	56	1	Name
-a	57	1	dedupe
-a	57	2	Local	0	0
-a	57	3	19	13
-n	56	2	Single
-n	58	1	ArrayLit
-n	59	1	Single
-n	60	1	Text
-a	61	1	kava
-n	59	1	Single
-n	62	1	Text
-a	63	1	java
-n	59	1	Single
-n	64	1	Text
-a	65	1	kava
-n	59	1	Single
-n	66	1	Text
-a	67	1	roc
-a	59	2	19	20
-a	56	3	19	19
-a	52	3	19	12
+n	54	1	Call
+n	55	1	Member
+n	56	1	Call
+n	57	1	Name
+a	58	1	dedupe
+a	58	2	Local	0	0
+a	58	3	19	12
+n	57	2	Single
+n	59	1	ArrayLit
+n	60	1	Single
+n	61	1	Text
+a	62	1	kava
+n	60	1	Single
+n	63	1	Text
+a	64	1	java
+n	60	1	Single
+n	65	1	Text
+a	66	1	kava
+n	60	1	Single
+n	67	1	Text
+a	68	1	roc
+a	60	2	19	19
+a	57	3	19	18
+a	56	2	join
+a	56	3	19	51
+n	55	2	Single
+n	69	1	Text
+a	70	1	,
+a	55	3	19	56
+a	52	3	19	11
 n	1	scoping	Scoped
-a	68	1	dedupe
+a	71	1	dedupe
 a	1	capture	Captures

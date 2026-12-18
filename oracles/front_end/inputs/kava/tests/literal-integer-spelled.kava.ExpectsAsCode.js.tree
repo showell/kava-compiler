@@ -183,79 +183,86 @@ a	79	2	Integer
 a	75	at	16	7
 n	1	statements	Expression
 n	80	1	Call
-n	81	1	Member
-n	82	1	Name
-a	83	1	console
-a	83	2	Global	0
-a	83	3	17	1
-a	82	2	log
-a	82	3	17	8
+n	81	1	Name
+a	82	1	print_line
+a	82	2	Global	19
+a	82	3	17	1
 n	81	2	Single
-n	84	1	Name
+n	83	1	Template
+a	84	1	
+a	84	1	 
+a	84	1	 
+a	84	1	 
+a	84	1	 
+a	84	1	 
+a	84	1	 
+a	84	1	
+n	84	2	Name
 a	85	1	i
 a	85	2	Local	0	0
-a	85	3	17	13
-n	81	2	Single
-n	86	1	Name
-a	87	1	j
-a	87	2	Local	0	1
-a	87	3	17	16
-n	81	2	Single
-n	88	1	Call
-n	89	1	Name
-a	90	1	f
-a	90	2	Local	0	2
-a	90	3	17	19
-n	89	2	Single
-n	91	1	Number
-a	92	1	4000000000000000
-a	92	2	Integer
-a	89	3	17	20
-n	81	2	Single
-n	93	1	Member
-n	94	1	Call
-n	95	1	Name
-a	96	1	C
-a	96	2	Local	0	5
-a	96	3	17	29
-a	95	3	17	25
-a	94	2	n
-a	94	3	17	32
-n	81	2	Single
-n	97	1	Call
-n	98	1	Name
-a	99	1	g
-a	99	2	Local	0	6
-a	99	3	17	36
-a	98	3	17	37
-n	81	2	Single
-n	100	1	Member
-n	101	1	Name
-a	102	1	xs
-a	102	2	Local	0	7
-a	102	3	17	41
-a	101	2	length
-a	101	3	17	43
-n	81	2	Single
-n	103	1	Binary
-a	104	1	Less
-n	104	2	Name
-a	105	1	k
-a	105	2	Local	0	8
-a	105	3	17	52
-n	104	3	Number
-a	106	1	4000000000000000
-a	106	2	Integer
-a	104	4	17	54
-a	81	3	17	12
+a	85	3	17	15
+n	84	2	Name
+a	86	1	j
+a	86	2	Local	0	1
+a	86	3	17	20
+n	84	2	Call
+n	87	1	Name
+a	88	1	f
+a	88	2	Local	0	2
+a	88	3	17	25
+n	87	2	Single
+n	89	1	Number
+a	90	1	4000000000000000
+a	90	2	Integer
+a	87	3	17	26
+n	84	2	Member
+n	91	1	Call
+n	92	1	Name
+a	93	1	C
+a	93	2	Local	0	5
+a	93	3	17	37
+a	92	3	17	33
+a	91	2	n
+a	91	3	17	40
+n	84	2	Call
+n	94	1	Name
+a	95	1	g
+a	95	2	Local	0	6
+a	95	3	17	46
+a	94	3	17	47
+n	84	2	Member
+n	96	1	Name
+a	97	1	xs
+a	97	2	Local	0	7
+a	97	3	17	53
+a	96	2	length
+a	96	3	17	55
+n	84	2	Binary
+a	98	1	Less
+n	98	2	Name
+a	99	1	k
+a	99	2	Local	0	8
+a	99	3	17	66
+n	98	3	Number
+a	100	1	4000000000000000
+a	100	2	Integer
+a	98	4	17	68
+a	84	3	17	13
+a	84	3	17	18
+a	84	3	17	23
+a	84	3	17	31
+a	84	3	17	44
+a	84	3	17	51
+a	84	3	17	64
+a	81	3	17	11
 n	1	scoping	Scoped
-a	107	1	i
-a	107	1	j
-a	107	1	f
-a	107	1	#methods C
-a	107	1	#construct C
-a	107	1	C
-a	107	1	g
-a	107	1	xs
-a	107	1	k
+a	101	1	i
+a	101	1	j
+a	101	1	f
+a	101	1	#methods C
+a	101	1	#construct C
+a	101	1	C
+a	101	1	g
+a	101	1	xs
+a	101	1	k
 a	1	capture	Captures

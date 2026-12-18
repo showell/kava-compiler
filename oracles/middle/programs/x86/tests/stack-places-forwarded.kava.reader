@@ -3,7 +3,7 @@ file	"stack-places-forwarded.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	129
+uses	124
 uses	0	{name="straight", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="pool", index=3, line=11, column=19, role=Bound, code=Ordinary}
 uses	2	{name="base", index=5, line=11, column=25, role=Bound, code=Ordinary}
@@ -104,35 +104,30 @@ uses	96	{name="j", index=300, line=54, column=20, role=Read, code=Ordinary}
 uses	97	{name="arr", index=302, line=54, column=24, role=Read, code=Ordinary}
 uses	98	{name="base", index=304, line=54, column=28, role=Read, code=Ordinary}
 uses	99	{name="pool", index=309, line=57, column=7, role=Bound, code=Ordinary}
-uses	100	{name="console", index=341, line=58, column=1, role=Read, code=Ordinary}
-uses	101	{name="log", index=343, line=58, column=9, role=Field, code=Ordinary}
-uses	102	{name="straight", index=345, line=58, column=13, role=Read, code=Ordinary}
-uses	103	{name="pool", index=347, line=58, column=22, role=Read, code=Ordinary}
-uses	104	{name="straight", index=354, line=58, column=35, role=Read, code=Ordinary}
-uses	105	{name="pool", index=356, line=58, column=44, role=Read, code=Ordinary}
-uses	106	{name="straight", index=363, line=58, column=57, role=Read, code=Ordinary}
-uses	107	{name="pool", index=365, line=58, column=66, role=Read, code=Ordinary}
-uses	108	{name="console", index=373, line=59, column=1, role=Read, code=Ordinary}
-uses	109	{name="log", index=375, line=59, column=9, role=Field, code=Ordinary}
-uses	110	{name="rewritten", index=377, line=59, column=13, role=Read, code=Ordinary}
-uses	111	{name="rewritten", index=384, line=59, column=30, role=Read, code=Ordinary}
-uses	112	{name="rewritten", index=392, line=59, column=50, role=Read, code=Ordinary}
-uses	113	{name="console", index=400, line=60, column=1, role=Read, code=Ordinary}
-uses	114	{name="log", index=402, line=60, column=9, role=Field, code=Ordinary}
-uses	115	{name="joins", index=404, line=60, column=13, role=Read, code=Ordinary}
-uses	116	{name="joins", index=413, line=60, column=32, role=Read, code=Ordinary}
-uses	117	{name="joins", index=422, line=60, column=52, role=Read, code=Ordinary}
-uses	118	{name="joins", index=432, line=60, column=73, role=Read, code=Ordinary}
-uses	119	{name="console", index=442, line=61, column=1, role=Read, code=Ordinary}
-uses	120	{name="log", index=444, line=61, column=9, role=Field, code=Ordinary}
-uses	121	{name="walk", index=446, line=61, column=13, role=Read, code=Ordinary}
-uses	122	{name="walk", index=467, line=61, column=45, role=Read, code=Ordinary}
-uses	123	{name="walk", index=482, line=61, column=68, role=Read, code=Ordinary}
-uses	124	{name="console", index=502, line=62, column=1, role=Read, code=Ordinary}
-uses	125	{name="log", index=504, line=62, column=9, role=Field, code=Ordinary}
-uses	126	{name="walk", index=506, line=62, column=13, role=Read, code=Ordinary}
-uses	127	{name="walk", index=531, line=62, column=59, role=Read, code=Ordinary}
-uses	128	{name="walk", index=542, line=62, column=76, role=Read, code=Ordinary}
+uses	100	{name="print_line", index=341, line=58, column=1, role=Read, code=Ordinary}
+uses	101	{name="straight", index=344, line=58, column=15, role=Read, code=Ordinary}
+uses	102	{name="pool", index=346, line=58, column=24, role=Read, code=Ordinary}
+uses	103	{name="straight", index=353, line=58, column=39, role=Read, code=Ordinary}
+uses	104	{name="pool", index=355, line=58, column=48, role=Read, code=Ordinary}
+uses	105	{name="straight", index=362, line=58, column=63, role=Read, code=Ordinary}
+uses	106	{name="pool", index=364, line=58, column=72, role=Read, code=Ordinary}
+uses	107	{name="print_line", index=373, line=59, column=1, role=Read, code=Ordinary}
+uses	108	{name="rewritten", index=376, line=59, column=15, role=Read, code=Ordinary}
+uses	109	{name="rewritten", index=383, line=59, column=34, role=Read, code=Ordinary}
+uses	110	{name="rewritten", index=391, line=59, column=56, role=Read, code=Ordinary}
+uses	111	{name="print_line", index=400, line=60, column=1, role=Read, code=Ordinary}
+uses	112	{name="joins", index=403, line=60, column=15, role=Read, code=Ordinary}
+uses	113	{name="joins", index=412, line=60, column=36, role=Read, code=Ordinary}
+uses	114	{name="joins", index=421, line=60, column=58, role=Read, code=Ordinary}
+uses	115	{name="joins", index=431, line=60, column=81, role=Read, code=Ordinary}
+uses	116	{name="print_line", index=442, line=61, column=1, role=Read, code=Ordinary}
+uses	117	{name="walk", index=445, line=61, column=15, role=Read, code=Ordinary}
+uses	118	{name="walk", index=466, line=61, column=49, role=Read, code=Ordinary}
+uses	119	{name="walk", index=481, line=61, column=74, role=Read, code=Ordinary}
+uses	120	{name="print_line", index=502, line=62, column=1, role=Read, code=Ordinary}
+uses	121	{name="walk", index=505, line=62, column=15, role=Read, code=Ordinary}
+uses	122	{name="walk", index=530, line=62, column=63, role=Read, code=Ordinary}
+uses	123	{name="walk", index=541, line=62, column=82, role=Read, code=Ordinary}
 constants	9
 constants	0	11
 constants	1	23
@@ -154,16 +149,11 @@ bodies	2	{first=134, past=199}
 bodies	3	{first=210, past=307}
 loop_bodies	1
 loop_bodies	0	{line=44, first=231, past=295}
-sites	9
+sites	4
 sites	0	{index=107, kind=GrownBy("u")}
 sites	1	{index=251, kind=GrownBy("j")}
 sites	2	{index=260, kind=GrownBy("t")}
 sites	3	{index=290, kind=GrownBy("i")}
-sites	4	{index=343, kind=Called("log")}
-sites	5	{index=375, kind=Called("log")}
-sites	6	{index=402, kind=Called("log")}
-sites	7	{index=444, kind=Called("log")}
-sites	8	{index=504, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

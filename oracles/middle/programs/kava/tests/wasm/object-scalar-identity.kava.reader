@@ -26,7 +26,7 @@ checked_edits	12	{start=473, end=478, text=""}
 checked_edits	13	{start=483, end=483, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-scalar-identity.kava, line 14)\");"}
 checked_edits	14	{start=494, end=499, text=""}
 body_wraps	0
-uses	35
+uses	34
 uses	0	{name="same", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
 uses	2	{name="a", index=11, line=5, column=9, role=Bound, code=Ordinary}
@@ -59,9 +59,8 @@ uses	28	{name="t", index=121, line=15, column=34, role=Assigned, code=Ordinary}
 uses	29	{name="t", index=123, line=15, column=38, role=Read, code=Ordinary}
 uses	30	{name="same", index=125, line=15, column=42, role=Read, code=Ordinary}
 uses	31	{name="i", index=127, line=15, column=47, role=Read, code=Ordinary}
-uses	32	{name="console", index=130, line=16, column=1, role=Read, code=Ordinary}
-uses	33	{name="log", index=132, line=16, column=9, role=Field, code=Ordinary}
-uses	34	{name="t", index=134, line=16, column=13, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=130, line=16, column=1, role=Read, code=Ordinary}
+uses	33	{name="t", index=133, line=16, column=15, role=Read, code=Ordinary}
 constants	3
 constants	0	11
 constants	1	26
@@ -74,11 +73,10 @@ bodies	1
 bodies	0	{first=10, past=97}
 loop_bodies	1
 loop_bodies	0	{line=15, first=121, past=130}
-sites	4
+sites	3
 sites	0	{index=66, kind=GrownBy("found")}
 sites	1	{index=78, kind=GrownBy("found")}
 sites	2	{index=123, kind=GrownBy("t")}
-sites	3	{index=132, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

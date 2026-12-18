@@ -252,19 +252,20 @@ a	90	4	15	34
 a	75	capture	CapturesNothing
 n	1	statements	Expression
 n	98	1	Call
-n	99	1	Member
-n	100	1	Name
-a	101	1	console
-a	101	2	Global	0
-a	101	3	16	1
-a	100	2	log
-a	100	3	16	8
+n	99	1	Name
+a	100	1	print_line
+a	100	2	Global	19
+a	100	3	16	1
 n	99	2	Single
-n	102	1	Name
+n	101	1	Template
+a	102	1	
+a	102	1	
+n	102	2	Name
 a	103	1	t
 a	103	2	Local	0	1
-a	103	3	16	13
-a	99	3	16	12
+a	103	3	16	15
+a	102	3	16	13
+a	99	3	16	11
 n	1	scoping	Scoped
 a	104	1	same
 a	104	1	t

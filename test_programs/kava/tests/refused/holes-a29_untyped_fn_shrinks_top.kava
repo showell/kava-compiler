@@ -5,4 +5,4 @@ function u() {
   XS.splice(1, 0, 5);
 }
 u();
-console.log(XS.length);
+print_line(`${XS.length}`);

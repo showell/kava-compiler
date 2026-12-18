@@ -64,16 +64,18 @@ code 1: form Ordinary
 9  CallMethod 26:39
 10  MakeArray 26:13
 11  CallMethod 26:12
-14  MethodLookup 27:14
-16  LoadBoxed 27:22
-17  GetProperty 27:26
-20  MethodLookup 27:51
-22  CallMethod 27:51
+15  LoadBoxed 27:21
+16  GetProperty 27:25
+17  TemplatePart 27:19
+19  MethodLookup 27:49
+21  CallMethod 27:49
+22  TemplatePart 27:37
 24  MethodLookup 27:66
 26  CallMethod 27:66
-27  CallMethod 27:14
-29  LoadBoxed 28:3
-30  Call 28:7
+27  TemplatePart 27:54
+28  Call 27:13
+30  LoadBoxed 28:3
+31  Call 28:7
 code 2 (main): form Ordinary
 declaration 0 3:7
 declaration 1 4:7

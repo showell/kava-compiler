@@ -119,7 +119,7 @@ function transfers(accounts: Map<string, Account>, names: string[], inout ledger
 // its usage line; typed KavaScript can't exit, so it prints the line and
 // makes no transfers, and the race's check fails it.
 const count: i64 = process.argv.length > 2 ? toI64(Number(process.argv[2])) : TRANSFERS;
-if (count < CHECK_AT) console.log("usage: bank N, N at least " + CHECK_AT);
+if (count < CHECK_AT) print_line("usage: bank N, N at least " + CHECK_AT);
 else {
   // The bank at the start: every account opened, the generator seeded.
   const names: string[] = [];
@@ -137,7 +137,7 @@ else {
   const early = checksum(accounts, names);
   transfers(accounts, names, inout ledger, inout random, CHECK_AT, count);
   const verdict = early === CHECKSUM_AT ? "as expected" : "not " + CHECKSUM_AT;
-  console.log("checksum after " + CHECK_AT + " transfers " + early + ", " + verdict);
-  console.log("audits " + ledger.audits + ", unbalanced " + ledger.unbalanced);
-  console.log("made " + count + " transfers, final checksum " + checksum(accounts, names));
+  print_line("checksum after " + CHECK_AT + " transfers " + early + ", " + verdict);
+  print_line("audits " + ledger.audits + ", unbalanced " + ledger.unbalanced);
+  print_line("made " + count + " transfers, final checksum " + checksum(accounts, names));
 }

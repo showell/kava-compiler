@@ -32,6 +32,6 @@ function main(): void {
   }
   let e: number = 0;
   for (let i: i64 = 0; i < 700; i++) e = e + early(i);
-  console.log(t, e);
+  print_line(`${t} ${e}`);
 }
 main();

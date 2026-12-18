@@ -6,4 +6,4 @@ function drain(own m, n) {
   }
   return got;
 }
-console.log(drain(new Map([[0, [1]], [1, [2, 3]]]), 2));
+print_line(`${drain(new Map([[0, [1]], [1, [2, 3]]]), 2)}`);

@@ -10,4 +10,4 @@ function digits(k     )      {
   }
   return i;
 }
-console.log(digits(5));
+print_line(`${digits(5)}`);

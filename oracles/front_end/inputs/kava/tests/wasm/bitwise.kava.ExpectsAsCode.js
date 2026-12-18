@@ -17,7 +17,7 @@ function wrap(x        )      {
 function show(x        , y        )       {
   const a      = wrap(x);
   const b      = wrap(y);
-  console.log(a & b, a | b, a ^ b, a << b, a >> b, a >>> b, ~a, ~b);
+  print_line(`${a & b} ${a | b} ${a ^ b} ${a << b} ${a >> b} ${a >>> b} ${~a} ${~b}`);
 }
 
 show(12, 10);
@@ -47,7 +47,7 @@ function hash(n     )         {
   }
   return h;
 }
-console.log(hash(10), hash(1000));
+print_line(`${hash(10)} ${hash(1000)}`);
 
 function bits(x        )      {
   let count      = 0;
@@ -58,7 +58,7 @@ function bits(x        )      {
   }
   return count;
 }
-console.log(bits(0), bits(255), bits(-1), bits(2863311530));
+print_line(`${bits(0)} ${bits(255)} ${bits(-1)} ${bits(2863311530)}`);
 let flags      = 0;
 flags |= 4;
 flags |= 1;
@@ -66,4 +66,4 @@ flags &= ~4;
 flags ^= 8;
 flags <<= 2;
 flags >>= 1;
-console.log(flags, flags >>> 0, ~~wrap(-5.9), 1 << 31, (1 << 31) >>> 0);
+print_line(`${flags} ${flags >>> 0} ${~~wrap(-5.9)} ${1 << 31} ${(1 << 31) >>> 0}`);

@@ -18,9 +18,9 @@ function upto(n) {
 const words = ["one", "two", "three"]; if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === "string")))) $kava_fail("kava: type words: string[] failed (array-strings.kava, line 18)");
 words.push("four");
 $kava_slot(words, (1), "`[]`", "array-strings.kava, line 20, column 6").item = "TWO";
-console.log(words.length, $kava_item(words, (0), "`[]`", "array-strings.kava, line 21, column 32"), $kava_item(words, (1), "`[]`", "array-strings.kava, line 21, column 42"), $kava_item(words, (3), "`[]`", "array-strings.kava, line 21, column 52").length);
+console.log(words.length, $kava_item(words, (0), "`[]`", "array-strings.kava, line 21, column 36"), $kava_item(words, (1), "`[]`", "array-strings.kava, line 21, column 48"), $kava_item(words, (3), "`[]`", "array-strings.kava, line 21, column 60").length);
 console.log(joined(words, ", "));
-console.log($kava_item(words, (0), "`[]`", "array-strings.kava, line 23, column 18") === "one", $kava_item(words, (1), "`[]`", "array-strings.kava, line 23, column 38") === "two", $kava_item(words, (2), "`[]`", "array-strings.kava, line 23, column 58") < $kava_item(words, (3), "`[]`", "array-strings.kava, line 23, column 69"));
+console.log($kava_item(words, (0), "`[]`", "array-strings.kava, line 23, column 20") === "one", $kava_item(words, (1), "`[]`", "array-strings.kava, line 23, column 42") === "two", $kava_item(words, (2), "`[]`", "array-strings.kava, line 23, column 64") < $kava_item(words, (3), "`[]`", "array-strings.kava, line 23, column 75"));
 let n = 0; if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (array-strings.kava, line 24)");
 for (const w of words) n = $kava_i64(n + w.length, "`+`", "array-strings.kava, line 25, column 30");
 console.log(n);

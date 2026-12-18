@@ -35,8 +35,8 @@ function halves(words) {
 
 function run() {
   const a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  console.log(sums(a));
-  console.log(halves(["zero", "one", "two", "three"]));
+  console.log(`${sums(a)}`);
+  console.log(`${halves(["zero", "one", "two", "three"])}`);
 }
 
 run();

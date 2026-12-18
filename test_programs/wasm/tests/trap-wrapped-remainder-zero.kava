@@ -3,9 +3,9 @@
 // reaches it, after two trips that `continue` before it.
 function walk(n: i64): void {
   for (let i: i64 = 0; i < 5; i++) {
-    console.log(`trip ${i}`);
+    print_line(`trip ${i}`);
     if (i < 2) continue;
-    console.log(i % n);
+    print_line(`${i % n}`);
   }
 }
 

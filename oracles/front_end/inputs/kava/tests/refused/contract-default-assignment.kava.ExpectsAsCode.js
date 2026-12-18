@@ -4,4 +4,4 @@ function q(x     )                      {
 }
 let a = 0;
 [a = q(-7)] = [];
-console.log(a);
+print_line(`${a}`);

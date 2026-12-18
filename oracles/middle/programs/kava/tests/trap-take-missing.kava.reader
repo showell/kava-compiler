@@ -29,9 +29,9 @@ uses	5	{name="a", index=37, line=5, column=16, role=Handed, code=Ordinary}
 uses	6	{name="row", index=41, line=6, column=7, role=Bound, code=Ordinary}
 uses	7	{name="m", index=47, line=6, column=23, role=Read, code=Ordinary}
 uses	8	{name="take", index=49, line=6, column=25, role=Field, code=Ordinary}
-uses	9	{name="console", index=54, line=7, column=1, role=Read, code=Ordinary}
-uses	10	{name="log", index=56, line=7, column=9, role=Field, code=Ordinary}
-uses	11	{name="row", index=58, line=7, column=13, role=Read, code=Ordinary}
+uses	9	{name="print_line", index=54, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="row", index=56, line=7, column=12, role=Read, code=Ordinary}
+uses	11	{name="join", index=58, line=7, column=16, role=Field, code=Ordinary}
 constants	1
 constants	0	41
 ghost_names	0
@@ -42,7 +42,7 @@ loop_bodies	0
 sites	3
 sites	0	{index=32, kind=Called("set")}
 sites	1	{index=49, kind=Called("take")}
-sites	2	{index=56, kind=Called("log")}
+sites	2	{index=58, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0

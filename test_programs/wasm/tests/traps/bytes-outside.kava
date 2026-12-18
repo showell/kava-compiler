@@ -3,5 +3,5 @@
 // (wasm/roc/Arrays.roc's `item_shift`), after a read at its last item.
 function at(flags: boolean[], i: i64): boolean { return flags[i]; }
 const flags: boolean[] = [true, false, true];
-console.log(at(flags, 2));
-console.log(at(flags, 3));
+print_line(`${at(flags, 2)}`);
+print_line(`${at(flags, 3)}`);

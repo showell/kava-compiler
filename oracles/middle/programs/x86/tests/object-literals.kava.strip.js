@@ -8,8 +8,8 @@ function show(label, o) {
   const ks = Object.keys(o);
   const seen = [];
   for (const [k, v] of Object.entries(o)) seen.push(k + "=" + v);
-  console.log(label, ks.length, ks.join(","), Object.values(o).length, seen.join(" "));
-  console.log(label, o);
+  console.log(`${label} ${ks.length} ${ks.join(",")} ${Object.values(o).length} ${seen.join(" ")}`);
+  console.log(`${label} ${o}`);
 }
 
 // One to twenty keys: the record's 4 entries, then 8, 16 and 32.
@@ -38,8 +38,8 @@ show("eight", eight);
 show("nine", nine);
 show("sixteen", sixteen);
 show("twenty", twenty);
-console.log(one.a, two.b, three.z, four.w, five.e, eight.h, nine.i, nine.a);
-console.log(sixteen.k15, sixteen.k0, sixteen["k9"], twenty.k19, twenty.k10, twenty.k0, twenty.nope);
+console.log(`${one.a} ${two.b} ${three.z} ${four.w} ${five.e} ${eight.h} ${nine.i} ${nine.a}`);
+console.log(`${sixteen.k15} ${sixteen.k0} ${sixteen["k9"]} ${twenty.k19} ${twenty.k10} ${twenty.k0} ${twenty.nope}`);
 
 // Keys added after a literal: the record's room filled, then grown, then
 // hashed; an index key put first.
@@ -57,7 +57,7 @@ twenty.k5 = "five";
 show("four+", four);
 show("five+", five);
 show("nine+", nine);
-console.log(five.j, five.a, nine[0], nine.j, nine.e, twenty.k20, twenty.k5, Object.keys(twenty).length);
+console.log(`${five.j} ${five.a} ${nine[0]} ${nine.j} ${nine.e} ${twenty.k20} ${twenty.k5} ${Object.keys(twenty).length}`);
 
 // A key written twice keeps its first place and its last value: the
 // general writes.
@@ -65,19 +65,19 @@ const twice = { x: 1, y: 2, x: 3 };
 const thrice = { p: "a", q: "b", p: "c", r: "d", p: "e" };
 show("twice", twice);
 show("thrice", thrice);
-console.log(twice.x, thrice.p, thrice.r);
+console.log(`${twice.x} ${thrice.p} ${thrice.r}`);
 
 // Index keys go first, in order: the general writes.
 const indexed = { b: 1, 2: "two", a: 3, 0: "zero", 10: "ten" };
 const digits = { x: 1, "01": "not an index", 7: "seven" };
 show("indexed", indexed);
 show("digits", digits);
-console.log(indexed[0], indexed[2], indexed["10"], digits["01"], digits[7]);
+console.log(`${indexed[0]} ${indexed[2]} ${indexed["10"]} ${digits["01"]} ${digits[7]}`);
 
 // Keys that are strings: spaces, the empty key, a digit inside.
 const odd = { "a b": 1, "": 2, x0: 3, $: 4, _y: 5 };
 show("odd", odd);
-console.log(odd["a b"], odd[""], odd.x0, odd.$, odd._y);
+console.log(`${odd["a b"]} ${odd[""]} ${odd.x0} ${odd.$} ${odd._y}`);
 
 // Values that allocate: strings made as it runs, arrays, nested literals,
 // a literal inside a literal inside a call's argument.
@@ -95,7 +95,7 @@ const made_list = [];
 for (let i = 0; i < 40; i++) made_list.push(made(i));
 let total = 0;
 for (const m of made_list) total += m.items[2][0] + m.inner.b.c + m.last + m.copy.q;
-console.log(total, made_list[39].name, made_list[7].inner.b.d, made_list[3]);
+console.log(`${total} ${made_list[39].name} ${made_list[7].inner.b.d} ${made_list[3]}`);
 show("made", made(5));
 
 // Many small literals in a loop, as the Rocco race makes them, so the
@@ -111,7 +111,7 @@ for (let i = 0; i < 3000; i++) {
   const step = scale({ x: i, y: -i, z: 0.5 }, 0.25);
   acc = add(acc, step);
 }
-console.log(acc, scale(acc, 2));
+console.log(`${acc} ${scale(acc, 2)}`);
 
 // A value that throws: the half-made literal is dropped, and the next one
 // is whole.
@@ -124,14 +124,14 @@ for (let n = 0; n < 4; n++) {
     const o = { a: "first", b: boom(n), c: "last" };
     show("whole " + n, o);
   } catch (e) {
-    console.log("caught", e.message);
+    console.log(`caught ${e.message}`);
   }
 }
 try {
   const deep = { a: 1, b: { c: 2, d: boom(3), e: 4 }, f: 5 };
-  console.log(deep);
+  console.log(`${deep}`);
 } catch (e) {
-  console.log("caught", e.message);
+  console.log(`caught ${e.message}`);
 }
 
 // A value with a jump in it, and a spread: the general writes.
@@ -144,4 +144,4 @@ const spread = { a: 1, ...two, z: 26 };
 show("spread", spread);
 
 // A literal as an argument, an array's item and a method's receiver.
-console.log(Object.keys({ m: 1, n: 2 }), [{ p: 1 }, { q: 2, r: 3 }], { s: [1, 2] }.s.length);
+console.log(`${Object.keys({ m: 1, n: 2 })} ${[{ p: 1 }, { q: 2, r: 3 }]} ${{ s: [1, 2] }.s.length}`);

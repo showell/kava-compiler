@@ -3,8 +3,8 @@
 // them: a start of 0, inside the string, at its length and past it, and
 // negative, which reads as 0. index-of-from.kava holds the same over ASCII.
 const t         = "aé日😀b日";
-console.log(indexOfFrom(t, "日", 0), indexOfFrom(t, "日", 3), indexOfFrom(t, "b", 3), indexOfFrom(t, "😀", 3));
-console.log(indexOfFrom(t, "z", 0), indexOfFrom(t, "日", t.length), indexOfFrom(t, "", t.length));
+print_line(`${indexOfFrom(t, "日", 0)} ${indexOfFrom(t, "日", 3)} ${indexOfFrom(t, "b", 3)} ${indexOfFrom(t, "😀", 3)}`);
+print_line(`${indexOfFrom(t, "z", 0)} ${indexOfFrom(t, "日", t.length)} ${indexOfFrom(t, "", t.length)}`);
 let line         = "";
 for (let i      = -2; i <= 8; i++) line = line + i + ":" + indexOfFrom(t, "日", i) + " ";
-console.log(line);
+print_line(line);

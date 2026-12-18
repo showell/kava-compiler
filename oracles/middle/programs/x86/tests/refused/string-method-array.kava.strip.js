@@ -3,4 +3,4 @@
 // (node throws a TypeError, as the method is undefined).
 const values = [[1, 2], "a"];
 console.log("before");
-console.log(values[0].trim());
+console.log(`${values[0].trim()}`);

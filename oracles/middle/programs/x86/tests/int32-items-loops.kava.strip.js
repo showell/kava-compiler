@@ -51,18 +51,18 @@ function rounds(v) {
   return out;
 }
 
-console.log(rounds(9));
-console.log(rounds(-1));
-console.log(rounds("s"));
-console.log(rounds(undefined));
-console.log(rounds(null));
-console.log(rounds(-2147483648));
-console.log(rounds(2147483648));
+console.log(`${rounds(9)}`);
+console.log(`${rounds(-1)}`);
+console.log(`${rounds("s")}`);
+console.log(`${rounds(undefined)}`);
+console.log(`${rounds(null)}`);
+console.log(`${rounds(-2147483648)}`);
+console.log(`${rounds(2147483648)}`);
 // A fraction stored mid-loop lowers the kind to Numbers; its items are
 // doubles from then on.
 const fractions = { a: [0, 1, 2, 3, 4, 5] };
 flip(fractions, 3, 2.5);
-console.log(sum(fractions) * 2, fractions.a[3] * 4, fractions.a[4], fractions.a.indexOf(5));
+console.log(`${sum(fractions) * 2} ${fractions.a[3] * 4} ${fractions.a[4]} ${fractions.a.indexOf(5)}`);
 
 // A loop that pushes and pops as it reads, the array changing length.
 function churn(st) {
@@ -77,5 +77,5 @@ function churn(st) {
   }
   return [seen, a.length, a];
 }
-console.log(churn({ a: [2, 4, 7, 9, 10] }));
-console.log(churn({ a: [] }), churn({ a: [1] }));
+console.log(`${churn({ a: [2, 4, 7, 9, 10] })}`);
+console.log(`${churn({ a: [] })} ${churn({ a: [1] })}`);

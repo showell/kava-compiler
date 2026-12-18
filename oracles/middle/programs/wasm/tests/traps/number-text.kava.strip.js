@@ -3,4 +3,4 @@
 // `Number` of a fraction's text, which js-to-wasm reads no further than a
 // sign and 15 digits, stops rather than guess.
 const args = process.argv;
-console.log(Number(args[2]));
+console.log(`${Number(args[2])}`);

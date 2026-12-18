@@ -4,6 +4,6 @@
 // once a is 90 or more.
 const xs: i64[] = [];
 for (let i: i64 = 0; i < 100; i++) xs.push((i * 37) % 101);
-console.log(xs.length);
+print_line(`${xs.length}`);
 xs.sort((a, b) => (toI32(a * 23860930 + b) > -1 ? a - b : b - a));
-console.log("never printed");
+print_line("never printed");

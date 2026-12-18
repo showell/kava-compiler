@@ -6,7 +6,7 @@ checked_edits	2
 checked_edits	0	{start=586, end=591, text=""}
 checked_edits	1	{start=622, end=622, text=" if (!($kava_is_i32(order))) $kava_fail(\"kava: type order: i32 failed (sort-not-typed-array.kava, line 7)\");"}
 body_wraps	0
-uses	13
+uses	12
 uses	0	{name="shelf", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="compare", index=6, line=6, column=22, role=Bound, code=Ordinary}
 uses	2	{name="compare", index=10, line=6, column=40, role=Read, code=Ordinary}
@@ -17,9 +17,8 @@ uses	6	{name="a", index=30, line=7, column=32, role=Bound, code=Ordinary}
 uses	7	{name="b", index=32, line=7, column=35, role=Bound, code=Ordinary}
 uses	8	{name="a", index=35, line=7, column=41, role=Read, code=Ordinary}
 uses	9	{name="b", index=37, line=7, column=45, role=Read, code=Ordinary}
-uses	10	{name="console", index=40, line=8, column=1, role=Read, code=Ordinary}
-uses	11	{name="log", index=42, line=8, column=9, role=Field, code=Ordinary}
-uses	12	{name="order", index=44, line=8, column=13, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=40, line=8, column=1, role=Read, code=Ordinary}
+uses	11	{name="order", index=43, line=8, column=15, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	21
@@ -30,9 +29,8 @@ bodies	2
 bodies	0	{first=9, past=17}
 bodies	1	{first=35, past=38}
 loop_bodies	0
-sites	2
+sites	1
 sites	0	{index=27, kind=Called("sort")}
-sites	1	{index=42, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0

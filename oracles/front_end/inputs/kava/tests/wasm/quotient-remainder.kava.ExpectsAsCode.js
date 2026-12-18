@@ -18,10 +18,10 @@ function halves(n     , d     )      {
 }
 function main()       {
   const places        = [1024, 256, 64, 16, 4, 1];
-  console.log(digits(2023, places), digits(-2023, places), digits(4095, places));
-  console.log(floors(17, 4), floors(-17, 4), floors(17, -4), floors(-17, -4), floors(0, 5));
-  console.log(halves(7, 2), halves(-7, 2), halves(9007199254740991, 3));
+  print_line(`${digits(2023, places)} ${digits(-2023, places)} ${digits(4095, places)}`);
+  print_line(`${floors(17, 4)} ${floors(-17, 4)} ${floors(17, -4)} ${floors(-17, -4)} ${floors(0, 5)}`);
+  print_line(`${halves(7, 2)} ${halves(-7, 2)} ${halves(9007199254740991, 3)}`);
   const d         = 2.5;
-  console.log(Math.trunc(10 / d) % 3);
+  print_line(`${Math.trunc(10 / d) % 3}`);
 }
 main();

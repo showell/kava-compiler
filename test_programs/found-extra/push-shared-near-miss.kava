@@ -3,4 +3,4 @@ own const queue = [];
 own let first = ["x"];
 queue.push(own first);
 const back = queue.take(0);
-console.log(back.length);
+print_line(`${back.length}`);

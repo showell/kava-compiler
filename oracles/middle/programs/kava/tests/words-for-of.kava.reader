@@ -8,10 +8,10 @@ strip_edits	3	{start=587, end=592, text=""}
 strip_edits	4	{start=688, end=694, text=""}
 strip_edits	5	{start=710, end=717, text=""}
 strip_edits	6	{start=741, end=746, text=""}
-strip_edits	7	{start=908, end=915, text=""}
-strip_edits	8	{start=974, end=979, text=""}
-strip_edits	9	{start=1101, end=1112, text=""}
-strip_edits	10	{start=1150, end=1155, text=""}
+strip_edits	7	{start=918, end=925, text=""}
+strip_edits	8	{start=984, end=989, text=""}
+strip_edits	9	{start=1117, end=1128, text=""}
+strip_edits	10	{start=1166, end=1171, text=""}
 checked_edits	20
 checked_edits	0	{start=552, end=559, text=""}
 checked_edits	1	{start=566, end=571, text=""}
@@ -25,16 +25,16 @@ checked_edits	8	{start=710, end=717, text=""}
 checked_edits	9	{start=730, end=730, text=" if (!((Array.isArray(grown) && grown.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type grown: i64[] failed (words-for-of.kava, line 17)\");"}
 checked_edits	10	{start=741, end=746, text=""}
 checked_edits	11	{start=751, end=751, text=" if (!($kava_is_i64(seen))) $kava_fail(\"kava: type seen: i64 failed (words-for-of.kava, line 18)\");"}
-checked_edits	12	{start=908, end=915, text=""}
-checked_edits	13	{start=962, end=962, text=" if (!((Array.isArray(values) && values.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type values: i64[] failed (words-for-of.kava, line 24)\");"}
-checked_edits	14	{start=974, end=979, text=""}
-checked_edits	15	{start=984, end=984, text=" if (!($kava_is_i64(below))) $kava_fail(\"kava: type below: i64 failed (words-for-of.kava, line 25)\");"}
-checked_edits	16	{start=1101, end=1112, text=""}
-checked_edits	17	{start=1141, end=1141, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (words-for-of.kava, line 28)\");"}
-checked_edits	18	{start=1150, end=1155, text=""}
-checked_edits	19	{start=1160, end=1160, text=" if (!($kava_is_i64(on))) $kava_fail(\"kava: type on: i64 failed (words-for-of.kava, line 29)\");"}
+checked_edits	12	{start=918, end=925, text=""}
+checked_edits	13	{start=972, end=972, text=" if (!((Array.isArray(values) && values.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type values: i64[] failed (words-for-of.kava, line 24)\");"}
+checked_edits	14	{start=984, end=989, text=""}
+checked_edits	15	{start=994, end=994, text=" if (!($kava_is_i64(below))) $kava_fail(\"kava: type below: i64 failed (words-for-of.kava, line 25)\");"}
+checked_edits	16	{start=1117, end=1128, text=""}
+checked_edits	17	{start=1157, end=1157, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (words-for-of.kava, line 28)\");"}
+checked_edits	18	{start=1166, end=1171, text=""}
+checked_edits	19	{start=1176, end=1176, text=" if (!($kava_is_i64(on))) $kava_fail(\"kava: type on: i64 failed (words-for-of.kava, line 29)\");"}
 body_wraps	0
-uses	58
+uses	55
 uses	0	{name="count_below", index=1, line=9, column=10, role=Bound, code=Ordinary}
 uses	1	{name="items", index=3, line=9, column=22, role=Bound, code=Ordinary}
 uses	2	{name="limit", index=9, line=9, column=36, role=Bound, code=Ordinary}
@@ -58,41 +58,38 @@ uses	19	{name="x", index=93, line=21, column=9, role=Read, code=Ordinary}
 uses	20	{name="grown", index=97, line=21, column=16, role=Read, code=Ordinary}
 uses	21	{name="push", index=99, line=21, column=22, role=Field, code=Ordinary}
 uses	22	{name="x", index=101, line=21, column=27, role=Read, code=Ordinary}
-uses	23	{name="console", index=107, line=23, column=3, role=Read, code=Ordinary}
-uses	24	{name="log", index=109, line=23, column=11, role=Field, code=Ordinary}
-uses	25	{name="seen", index=111, line=23, column=15, role=Read, code=Ordinary}
-uses	26	{name="grown", index=113, line=23, column=21, role=Read, code=Ordinary}
-uses	27	{name="length", index=115, line=23, column=27, role=Field, code=Ordinary}
-uses	28	{name="grown", index=117, line=23, column=35, role=Read, code=Ordinary}
-uses	29	{name="grown", index=122, line=23, column=45, role=Read, code=Ordinary}
-uses	30	{name="values", index=129, line=24, column=9, role=Bound, code=Ordinary}
-uses	31	{name="below", index=147, line=25, column=7, role=Bound, code=Ordinary}
-uses	32	{name="x", index=156, line=26, column=14, role=Bound, code=Ordinary}
-uses	33	{name="values", index=158, line=26, column=19, role=Read, code=Ordinary}
-uses	34	{name="below", index=160, line=26, column=27, role=Assigned, code=Ordinary}
-uses	35	{name="below", index=162, line=26, column=35, role=Read, code=Ordinary}
-uses	36	{name="count_below", index=164, line=26, column=43, role=Read, code=Ordinary}
-uses	37	{name="values", index=166, line=26, column=55, role=Read, code=Ordinary}
-uses	38	{name="x", index=168, line=26, column=63, role=Read, code=Ordinary}
-uses	39	{name="console", index=171, line=27, column=3, role=Read, code=Ordinary}
-uses	40	{name="log", index=173, line=27, column=11, role=Field, code=Ordinary}
-uses	41	{name="below", index=175, line=27, column=15, role=Read, code=Ordinary}
-uses	42	{name="values", index=177, line=27, column=22, role=Read, code=Ordinary}
-uses	43	{name="length", index=179, line=27, column=29, role=Field, code=Ordinary}
-uses	44	{name="flags", index=183, line=28, column=9, role=Bound, code=Ordinary}
-uses	45	{name="on", index=200, line=29, column=7, role=Bound, code=Ordinary}
-uses	46	{name="f", index=209, line=30, column=14, role=Bound, code=Ordinary}
-uses	47	{name="flags", index=211, line=30, column=19, role=Read, code=Ordinary}
-uses	48	{name="f", index=216, line=31, column=9, role=Read, code=Ordinary}
-uses	49	{name="on", index=218, line=31, column=12, role=Assigned, code=Ordinary}
-uses	50	{name="on", index=220, line=31, column=17, role=Read, code=Ordinary}
-uses	51	{name="console", index=225, line=33, column=3, role=Read, code=Ordinary}
-uses	52	{name="log", index=227, line=33, column=11, role=Field, code=Ordinary}
-uses	53	{name="on", index=229, line=33, column=15, role=Read, code=Ordinary}
-uses	54	{name="flags", index=231, line=33, column=19, role=Read, code=Ordinary}
-uses	55	{name="length", index=233, line=33, column=25, role=Field, code=Ordinary}
-uses	56	{name="flags", index=235, line=33, column=33, role=Read, code=Ordinary}
-uses	57	{name="main", index=242, line=35, column=1, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=107, line=23, column=3, role=Read, code=Ordinary}
+uses	24	{name="seen", index=110, line=23, column=17, role=Read, code=Ordinary}
+uses	25	{name="grown", index=112, line=23, column=25, role=Read, code=Ordinary}
+uses	26	{name="length", index=114, line=23, column=31, role=Field, code=Ordinary}
+uses	27	{name="grown", index=116, line=23, column=41, role=Read, code=Ordinary}
+uses	28	{name="grown", index=121, line=23, column=53, role=Read, code=Ordinary}
+uses	29	{name="values", index=129, line=24, column=9, role=Bound, code=Ordinary}
+uses	30	{name="below", index=147, line=25, column=7, role=Bound, code=Ordinary}
+uses	31	{name="x", index=156, line=26, column=14, role=Bound, code=Ordinary}
+uses	32	{name="values", index=158, line=26, column=19, role=Read, code=Ordinary}
+uses	33	{name="below", index=160, line=26, column=27, role=Assigned, code=Ordinary}
+uses	34	{name="below", index=162, line=26, column=35, role=Read, code=Ordinary}
+uses	35	{name="count_below", index=164, line=26, column=43, role=Read, code=Ordinary}
+uses	36	{name="values", index=166, line=26, column=55, role=Read, code=Ordinary}
+uses	37	{name="x", index=168, line=26, column=63, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=171, line=27, column=3, role=Read, code=Ordinary}
+uses	39	{name="below", index=174, line=27, column=17, role=Read, code=Ordinary}
+uses	40	{name="values", index=176, line=27, column=26, role=Read, code=Ordinary}
+uses	41	{name="length", index=178, line=27, column=33, role=Field, code=Ordinary}
+uses	42	{name="flags", index=183, line=28, column=9, role=Bound, code=Ordinary}
+uses	43	{name="on", index=200, line=29, column=7, role=Bound, code=Ordinary}
+uses	44	{name="f", index=209, line=30, column=14, role=Bound, code=Ordinary}
+uses	45	{name="flags", index=211, line=30, column=19, role=Read, code=Ordinary}
+uses	46	{name="f", index=216, line=31, column=9, role=Read, code=Ordinary}
+uses	47	{name="on", index=218, line=31, column=12, role=Assigned, code=Ordinary}
+uses	48	{name="on", index=220, line=31, column=17, role=Read, code=Ordinary}
+uses	49	{name="print_line", index=225, line=33, column=3, role=Read, code=Ordinary}
+uses	50	{name="on", index=228, line=33, column=17, role=Read, code=Ordinary}
+uses	51	{name="flags", index=230, line=33, column=23, role=Read, code=Ordinary}
+uses	52	{name="length", index=232, line=33, column=29, role=Field, code=Ordinary}
+uses	53	{name="flags", index=234, line=33, column=39, role=Read, code=Ordinary}
+uses	54	{name="main", index=242, line=35, column=1, role=Read, code=Ordinary}
 constants	7
 constants	0	26
 constants	1	56
@@ -116,15 +113,12 @@ loop_bodies	0	{line=11, first=30, past=44}
 loop_bodies	1	{line=19, first=84, past=107}
 loop_bodies	2	{line=26, first=160, past=171}
 loop_bodies	3	{line=30, first=213, past=225}
-sites	8
+sites	5
 sites	0	{index=39, kind=GrownBy("n")}
 sites	1	{index=87, kind=GrownBy("seen")}
 sites	2	{index=99, kind=Called("push")}
-sites	3	{index=109, kind=Called("log")}
-sites	4	{index=162, kind=GrownBy("below")}
-sites	5	{index=173, kind=Called("log")}
-sites	6	{index=220, kind=GrownBy("on")}
-sites	7	{index=227, kind=Called("log")}
+sites	3	{index=162, kind=GrownBy("below")}
+sites	4	{index=220, kind=GrownBy("on")}
 cost_claims	0
 loop_claims	0
 sizes	0

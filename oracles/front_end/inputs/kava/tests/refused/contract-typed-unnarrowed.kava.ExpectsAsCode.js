@@ -4,4 +4,4 @@ function first(xs       )                          {
   const x0      = xs[0];
   return x0;
 }
-console.log(first([5]));
+print_line(`${first([5])}`);

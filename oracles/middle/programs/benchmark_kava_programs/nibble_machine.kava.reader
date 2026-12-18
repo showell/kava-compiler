@@ -79,7 +79,7 @@ checked_edits	49	{start=2160, end=2165, text=""}
 checked_edits	50	{start=2170, end=2170, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (nibble_machine.kava, line 49)\");"}
 checked_edits	51	{start=2188, end=2193, text=""}
 body_wraps	0
-uses	94
+uses	91
 uses	0	{name="ROUNDS", index=1, line=13, column=7, role=Bound, code=Ordinary}
 uses	1	{name="ACCEPTED", index=8, line=14, column=7, role=Bound, code=Ordinary}
 uses	2	{name="REJECTED", index=15, line=15, column=7, role=Bound, code=Ordinary}
@@ -160,20 +160,17 @@ uses	76	{name="wrong", index=340, line=54, column=33, role=Read, code=Ordinary}
 uses	77	{name="total", index=344, line=55, column=5, role=Assigned, code=Ordinary}
 uses	78	{name="total", index=346, line=55, column=13, role=Read, code=Ordinary}
 uses	79	{name="count", index=348, line=55, column=21, role=Read, code=Ordinary}
-uses	80	{name="console", index=351, line=57, column=3, role=Read, code=Ordinary}
-uses	81	{name="log", index=353, line=57, column=11, role=Field, code=Ordinary}
-uses	82	{name="first", index=357, line=57, column=30, role=Read, code=Ordinary}
-uses	83	{name="POINTS", index=361, line=57, column=47, role=Read, code=Ordinary}
-uses	84	{name="console", index=366, line=58, column=3, role=Read, code=Ordinary}
-uses	85	{name="log", index=368, line=58, column=11, role=Field, code=Ordinary}
-uses	86	{name="rounds", index=370, line=58, column=15, role=Read, code=Ordinary}
-uses	87	{name="total", index=374, line=58, column=38, role=Read, code=Ordinary}
-uses	88	{name="console", index=379, line=59, column=3, role=Read, code=Ordinary}
-uses	89	{name="log", index=381, line=59, column=11, role=Field, code=Ordinary}
-uses	90	{name="wrong", index=383, line=59, column=15, role=Read, code=Ordinary}
-uses	91	{name="wrong", index=391, line=59, column=49, role=Read, code=Ordinary}
-uses	92	{name="main", index=397, line=62, column=1, role=Read, code=Ordinary}
-uses	93	{name="rounds", index=399, line=62, column=6, role=Read, code=Ordinary}
+uses	80	{name="print_line", index=351, line=57, column=3, role=Read, code=Ordinary}
+uses	81	{name="first", index=355, line=57, column=29, role=Read, code=Ordinary}
+uses	82	{name="POINTS", index=359, line=57, column=46, role=Read, code=Ordinary}
+uses	83	{name="print_line", index=364, line=58, column=3, role=Read, code=Ordinary}
+uses	84	{name="rounds", index=366, line=58, column=14, role=Read, code=Ordinary}
+uses	85	{name="total", index=370, line=58, column=37, role=Read, code=Ordinary}
+uses	86	{name="print_line", index=375, line=59, column=3, role=Read, code=Ordinary}
+uses	87	{name="wrong", index=377, line=59, column=14, role=Read, code=Ordinary}
+uses	88	{name="wrong", index=385, line=59, column=48, role=Read, code=Ordinary}
+uses	89	{name="main", index=391, line=62, column=1, role=Read, code=Ordinary}
+uses	90	{name="rounds", index=393, line=62, column=6, role=Read, code=Ordinary}
 constants	10
 constants	0	1
 constants	1	8
@@ -194,29 +191,26 @@ loops	2	{first=265, past=351}
 bodies	3
 bodies	0	{first=79, past=139}
 bodies	1	{first=156, past=212}
-bodies	2	{first=223, past=396}
+bodies	2	{first=223, past=390}
 loop_bodies	3
 loop_bodies	0	{line=39, first=191, past=207}
 loop_bodies	1	{line=50, first=305, past=322}
 loop_bodies	2	{line=48, first=281, past=351}
-sites	6
+sites	3
 sites	0	{index=317, kind=GrownBy("count")}
 sites	1	{index=340, kind=GrownBy("wrong")}
 sites	2	{index=346, kind=GrownBy("total")}
-sites	3	{index=353, kind=Called("log")}
-sites	4	{index=368, kind=Called("log")}
-sites	5	{index=381, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	3
 functions	0	{name="step", first=79, past=139}
 functions	1	{name="f", first=156, past=212}
-functions	2	{name="main", first=223, past=396}
+functions	2	{name="main", first=223, past=390}
 bodies_typed	3
 bodies_typed	0	{first=79, past=139, typed=true}
 bodies_typed	1	{first=156, past=212, typed=true}
-bodies_typed	2	{first=223, past=396, typed=true}
+bodies_typed	2	{first=223, past=390, typed=true}
 edge_guards	3
 edge_guards	0	{name="step", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type run: i64", line=23}, {position=1, test="$kava_is_i64($kava_a[1])", what="type op: i64", line=23}]}
 edge_guards	1	{name="f", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type bits: i64", line=35}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=35}]}

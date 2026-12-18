@@ -3,4 +3,4 @@
 function g()      {
   return 2.0;
 }
-console.log(g());
+print_line(`${g()}`);

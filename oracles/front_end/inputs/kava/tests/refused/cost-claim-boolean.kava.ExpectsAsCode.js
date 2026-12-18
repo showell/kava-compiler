@@ -9,4 +9,4 @@ function total(b         )                     {
                 
  
 
-console.log(total(true));
+print_line(`${total(true)}`);

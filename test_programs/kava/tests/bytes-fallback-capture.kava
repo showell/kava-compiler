@@ -7,6 +7,6 @@ function f(a: boolean[]): boolean {
   return g();
 }
 function main(): void {
-  console.log(f([true, false]));
+  print_line(`${f([true, false])}`);
 }
 main();

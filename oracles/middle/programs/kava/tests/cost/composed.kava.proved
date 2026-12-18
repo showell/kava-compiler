@@ -36,14 +36,14 @@ expression	9	30	23	Binary	i64
 expression	10	40	27	Binary	i64
 expression	11	40	35	Call	i64
 expression	12	50	26	Binary	string
-expression	13	58	24	Call	i64
-expression	14	58	25	ArrayLit	Items(i64)
-expression	15	58	45	Call	i64
-expression	16	58	46	ArrayLit	Items(Items(i64))
-expression	17	58	47	ArrayLit	Items(i64)
-expression	18	58	55	ArrayLit	Items(i64)
-expression	19	58	68	Call	string
-expression	20	58	69	ArrayLit	Items(string)
+expression	13	58	26	Call	i64
+expression	14	58	27	ArrayLit	Items(i64)
+expression	15	58	49	Call	i64
+expression	16	58	50	ArrayLit	Items(Items(i64))
+expression	17	58	51	ArrayLit	Items(i64)
+expression	18	58	59	ArrayLit	Items(i64)
+expression	19	58	74	Call	string
+expression	20	58	75	ArrayLit	Items(string)
 signatures	5
 signature	0	10	1	"seenBefore"	Proved(boolean)	[("xs", Proved(Items(i64))), ("i", Proved(i64))]
 signature	1	14	1	"uniqueCount"	Proved(i64)	[("xs", Proved(Items(i64)))]

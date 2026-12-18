@@ -45,8 +45,8 @@ function withAdd(st, n) {
   }
   return [s, st.count, st.total, st.extra2, st.extra5];
 }
-console.log(withAdd(new State(3), 8));
-console.log(withAdd({ count: 1, total: 2 }, 7));
+print_line(`${withAdd(new State(3), 8)}`);
+print_line(`${withAdd({ count: 1, total: 2 }, 7)}`);
 
 // An index key goes in among the entries, moving the others up one.
 function withIndex(st, n) {
@@ -58,7 +58,7 @@ function withIndex(st, n) {
   }
   return [s, st.count, st.total, st[1], st[4], st.items.length];
 }
-console.log(withIndex(new State(2), 7));
+print_line(`${withIndex(new State(2), 7)}`);
 
 // A callee that writes only keys the object has: no shape changes.
 function withWrites(st, n) {
@@ -69,7 +69,7 @@ function withWrites(st, n) {
   }
   return [s, st.count, st.total];
 }
-console.log(withWrites(new State(1), 9));
+print_line(`${withWrites(new State(1), 9)}`);
 
 // A callee that adds no key anywhere: no test after its call.
 function withPure(st, n) {
@@ -80,7 +80,7 @@ function withPure(st, n) {
   }
   return [s, st.total];
 }
-console.log(withPure(new State(4), 6));
+print_line(`${withPure(new State(4), 6)}`);
 
 // A call through a value: anything may happen, so every shape is tested.
 function withUnknown(st, f, n) {
@@ -92,8 +92,8 @@ function withUnknown(st, f, n) {
   }
   return s;
 }
-console.log(withUnknown(new State(1), writeOnly, 5), withUnknown(new State(1), addKey, 5));
-console.log(withUnknown(new State(1), addIndex, 5));
+print_line(`${withUnknown(new State(1), writeOnly, 5)} ${withUnknown(new State(1), addKey, 5)}`);
+print_line(`${withUnknown(new State(1), addIndex, 5)}`);
 
 // The guard misses at the entry: keys the other way round, a key missing,
 // and an object that gains the missing key in the loop.
@@ -105,7 +105,7 @@ function reads(st, n) {
   }
   return s;
 }
-console.log(reads({ total: 1, count: 2 }, 3), reads({ total: 1 }, 2), reads(new State(5), 2));
+print_line(`${reads({ total: 1, count: 2 }, 3)} ${reads({ total: 1 }, 2)} ${reads(new State(5), 2)}`);
 function gains(st, n) {
   let s = "";
   for (let i = 0; i < n; i++) {
@@ -115,7 +115,7 @@ function gains(st, n) {
   }
   return s;
 }
-console.log(gains({ total: 0 }, 4));
+print_line(`${gains({ total: 0 }, 4)}`);
 
 // A parameter written again: nothing kept for it.
 function rebound(st, other, n) {
@@ -127,7 +127,7 @@ function rebound(st, other, n) {
   }
   return [s, st.count];
 }
-console.log(rebound(new State(1), { total: 0, count: 100 }, 5));
+print_line(`${rebound(new State(1), { total: 0, count: 100 }, 5)}`);
 
 // A `const` read in the loop: guarded after its one write.
 function local(n) {
@@ -140,4 +140,4 @@ function local(n) {
   }
   return [s, st.count, st.total, st.extra3];
 }
-console.log(local(5));
+print_line(`${local(5)}`);

@@ -50,15 +50,15 @@ strip_edits	45	{start=4097, end=4103, text=""}
 strip_edits	46	{start=4305, end=4311, text=""}
 strip_edits	47	{start=4335, end=4341, text=""}
 strip_edits	48	{start=4847, end=4852, text=""}
-strip_edits	49	{start=5093, end=5103, text=""}
-strip_edits	50	{start=5126, end=5148, text=""}
-strip_edits	51	{start=5179, end=5184, text=""}
-strip_edits	52	{start=5409, end=5417, text=""}
-strip_edits	53	{start=5488, end=5496, text=""}
-strip_edits	54	{start=5696, end=5702, text=""}
-strip_edits	55	{start=5710, end=5716, text=""}
-strip_edits	56	{start=5837, end=5843, text=""}
-strip_edits	57	{start=5851, end=5857, text=""}
+strip_edits	49	{start=5092, end=5102, text=""}
+strip_edits	50	{start=5125, end=5147, text=""}
+strip_edits	51	{start=5178, end=5183, text=""}
+strip_edits	52	{start=5408, end=5416, text=""}
+strip_edits	53	{start=5487, end=5495, text=""}
+strip_edits	54	{start=5695, end=5701, text=""}
+strip_edits	55	{start=5709, end=5715, text=""}
+strip_edits	56	{start=5836, end=5842, text=""}
+strip_edits	57	{start=5850, end=5856, text=""}
 checked_edits	86
 checked_edits	0	{start=1157, end=1162, text=""}
 checked_edits	1	{start=1175, end=1175, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (bank.kava, line 20)\");"}
@@ -133,21 +133,21 @@ checked_edits	69	{start=4305, end=4311, text=""}
 checked_edits	70	{start=4335, end=4341, text=""}
 checked_edits	71	{start=4847, end=4852, text=""}
 checked_edits	72	{start=4924, end=4924, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (bank.kava, line 121)\");"}
-checked_edits	73	{start=5093, end=5103, text=""}
-checked_edits	74	{start=5109, end=5109, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
-checked_edits	75	{start=5126, end=5148, text=""}
-checked_edits	76	{start=5161, end=5161, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
-checked_edits	77	{start=5179, end=5184, text=""}
-checked_edits	78	{start=5409, end=5417, text=""}
-checked_edits	79	{start=5473, end=5473, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
-checked_edits	80	{start=5488, end=5496, text=""}
-checked_edits	81	{start=5520, end=5520, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
-checked_edits	82	{start=5696, end=5702, text=""}
-checked_edits	83	{start=5710, end=5716, text=""}
-checked_edits	84	{start=5837, end=5843, text=""}
-checked_edits	85	{start=5851, end=5857, text=""}
+checked_edits	73	{start=5092, end=5102, text=""}
+checked_edits	74	{start=5108, end=5108, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
+checked_edits	75	{start=5125, end=5147, text=""}
+checked_edits	76	{start=5160, end=5160, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
+checked_edits	77	{start=5178, end=5183, text=""}
+checked_edits	78	{start=5408, end=5416, text=""}
+checked_edits	79	{start=5472, end=5472, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
+checked_edits	80	{start=5487, end=5495, text=""}
+checked_edits	81	{start=5519, end=5519, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
+checked_edits	82	{start=5695, end=5701, text=""}
+checked_edits	83	{start=5709, end=5715, text=""}
+checked_edits	84	{start=5836, end=5842, text=""}
+checked_edits	85	{start=5850, end=5856, text=""}
 body_wraps	0
-uses	237
+uses	233
 uses	0	{name="TRANSFERS", index=1, line=20, column=7, role=Bound, code=Ordinary}
 uses	1	{name="ACCOUNT_COUNT", index=8, line=21, column=7, role=Bound, code=Ordinary}
 uses	2	{name="FIRST_SEED", index=15, line=22, column=7, role=Bound, code=Ordinary}
@@ -318,73 +318,69 @@ uses	166	{name="argv", index=644, line=121, column=67, role=Field, code=Ordinary
 uses	167	{name="TRANSFERS", index=651, line=121, column=79, role=Read, code=Ordinary}
 uses	168	{name="count", index=655, line=122, column=5, role=Read, code=Ordinary}
 uses	169	{name="CHECK_AT", index=657, line=122, column=13, role=Read, code=Ordinary}
-uses	170	{name="console", index=659, line=122, column=23, role=Read, code=Ordinary}
-uses	171	{name="log", index=661, line=122, column=31, role=Field, code=Ordinary}
-uses	172	{name="CHECK_AT", index=665, line=122, column=66, role=Read, code=Ordinary}
-uses	173	{name="names", index=671, line=125, column=9, role=Bound, code=Ordinary}
-uses	174	{name="accounts", index=681, line=126, column=9, role=Bound, code=Ordinary}
-uses	175	{name="Map", index=691, line=126, column=46, role=Read, code=Ordinary}
-uses	176	{name="number", index=698, line=127, column=12, role=Bound, code=Ordinary}
-uses	177	{name="number", index=704, line=127, column=29, role=Read, code=Ordinary}
-uses	178	{name="ACCOUNT_COUNT", index=706, line=127, column=38, role=Read, code=Ordinary}
-uses	179	{name="number", index=708, line=127, column=53, role=Updated, code=Ordinary}
-uses	180	{name="name", index=713, line=128, column=11, role=Bound, code=Ordinary}
-uses	181	{name="number", index=717, line=128, column=28, role=Read, code=Ordinary}
-uses	182	{name="names", index=719, line=129, column=5, role=Read, code=Ordinary}
-uses	183	{name="push", index=721, line=129, column=11, role=Field, code=Ordinary}
-uses	184	{name="name", index=723, line=129, column=16, role=Read, code=Ordinary}
-uses	185	{name="accounts", index=726, line=130, column=5, role=Read, code=Ordinary}
-uses	186	{name="set", index=728, line=130, column=14, role=Field, code=Ordinary}
-uses	187	{name="name", index=730, line=130, column=18, role=Read, code=Ordinary}
-uses	188	{name="name", index=735, line=130, column=32, role=Read, code=Ordinary}
-uses	189	{name="opening", index=739, line=130, column=47, role=Read, code=Ordinary}
-uses	190	{name="number", index=741, line=130, column=55, role=Read, code=Ordinary}
-uses	191	{name="ledger", index=760, line=132, column=9, role=Bound, code=Ordinary}
-uses	192	{name="audit", index=767, line=132, column=35, role=Read, code=Ordinary}
-uses	193	{name="accounts", index=769, line=132, column=41, role=Read, code=Ordinary}
-uses	194	{name="random", index=782, line=133, column=9, role=Bound, code=Ordinary}
-uses	195	{name="FIRST_SEED", index=789, line=133, column=34, role=Read, code=Ordinary}
-uses	196	{name="transfers", index=792, line=136, column=3, role=Read, code=Ordinary}
-uses	197	{name="accounts", index=794, line=136, column=13, role=Read, code=Ordinary}
-uses	198	{name="names", index=796, line=136, column=23, role=Read, code=Ordinary}
-uses	199	{name="ledger", index=799, line=136, column=36, role=Read, code=Ordinary}
-uses	200	{name="random", index=802, line=136, column=50, role=Read, code=Ordinary}
-uses	201	{name="count", index=806, line=136, column=61, role=Read, code=Ordinary}
-uses	202	{name="CHECK_AT", index=808, line=136, column=69, role=Read, code=Ordinary}
-uses	203	{name="count", index=810, line=136, column=80, role=Read, code=Ordinary}
-uses	204	{name="CHECK_AT", index=812, line=136, column=88, role=Read, code=Ordinary}
-uses	205	{name="early", index=816, line=137, column=9, role=Bound, code=Ordinary}
-uses	206	{name="checksum", index=818, line=137, column=17, role=Read, code=Ordinary}
-uses	207	{name="accounts", index=820, line=137, column=26, role=Read, code=Ordinary}
-uses	208	{name="names", index=822, line=137, column=36, role=Read, code=Ordinary}
-uses	209	{name="transfers", index=825, line=138, column=3, role=Read, code=Ordinary}
-uses	210	{name="accounts", index=827, line=138, column=13, role=Read, code=Ordinary}
-uses	211	{name="names", index=829, line=138, column=23, role=Read, code=Ordinary}
-uses	212	{name="ledger", index=832, line=138, column=36, role=Read, code=Ordinary}
-uses	213	{name="random", index=835, line=138, column=50, role=Read, code=Ordinary}
-uses	214	{name="CHECK_AT", index=837, line=138, column=58, role=Read, code=Ordinary}
-uses	215	{name="count", index=839, line=138, column=68, role=Read, code=Ordinary}
-uses	216	{name="verdict", index=843, line=139, column=9, role=Bound, code=Ordinary}
-uses	217	{name="early", index=845, line=139, column=19, role=Read, code=Ordinary}
-uses	218	{name="CHECKSUM_AT", index=847, line=139, column=29, role=Read, code=Ordinary}
-uses	219	{name="CHECKSUM_AT", index=853, line=139, column=68, role=Read, code=Ordinary}
-uses	220	{name="console", index=855, line=140, column=3, role=Read, code=Ordinary}
-uses	221	{name="log", index=857, line=140, column=11, role=Field, code=Ordinary}
-uses	222	{name="CHECK_AT", index=861, line=140, column=35, role=Read, code=Ordinary}
-uses	223	{name="early", index=865, line=140, column=62, role=Read, code=Ordinary}
-uses	224	{name="verdict", index=869, line=140, column=77, role=Read, code=Ordinary}
-uses	225	{name="console", index=872, line=141, column=3, role=Read, code=Ordinary}
-uses	226	{name="log", index=874, line=141, column=11, role=Field, code=Ordinary}
-uses	227	{name="ledger", index=878, line=141, column=27, role=Read, code=Ordinary}
-uses	228	{name="audits", index=880, line=141, column=34, role=Field, code=Ordinary}
-uses	229	{name="ledger", index=884, line=141, column=61, role=Read, code=Ordinary}
-uses	230	{name="unbalanced", index=886, line=141, column=68, role=Field, code=Ordinary}
-uses	231	{name="console", index=889, line=142, column=3, role=Read, code=Ordinary}
-uses	232	{name="log", index=891, line=142, column=11, role=Field, code=Ordinary}
-uses	233	{name="count", index=895, line=142, column=25, role=Read, code=Ordinary}
-uses	234	{name="checksum", index=899, line=142, column=65, role=Read, code=Ordinary}
-uses	235	{name="accounts", index=901, line=142, column=74, role=Read, code=Ordinary}
-uses	236	{name="names", index=903, line=142, column=84, role=Read, code=Ordinary}
+uses	170	{name="print_line", index=659, line=122, column=23, role=Read, code=Ordinary}
+uses	171	{name="CHECK_AT", index=663, line=122, column=65, role=Read, code=Ordinary}
+uses	172	{name="names", index=669, line=125, column=9, role=Bound, code=Ordinary}
+uses	173	{name="accounts", index=679, line=126, column=9, role=Bound, code=Ordinary}
+uses	174	{name="Map", index=689, line=126, column=46, role=Read, code=Ordinary}
+uses	175	{name="number", index=696, line=127, column=12, role=Bound, code=Ordinary}
+uses	176	{name="number", index=702, line=127, column=29, role=Read, code=Ordinary}
+uses	177	{name="ACCOUNT_COUNT", index=704, line=127, column=38, role=Read, code=Ordinary}
+uses	178	{name="number", index=706, line=127, column=53, role=Updated, code=Ordinary}
+uses	179	{name="name", index=711, line=128, column=11, role=Bound, code=Ordinary}
+uses	180	{name="number", index=715, line=128, column=28, role=Read, code=Ordinary}
+uses	181	{name="names", index=717, line=129, column=5, role=Read, code=Ordinary}
+uses	182	{name="push", index=719, line=129, column=11, role=Field, code=Ordinary}
+uses	183	{name="name", index=721, line=129, column=16, role=Read, code=Ordinary}
+uses	184	{name="accounts", index=724, line=130, column=5, role=Read, code=Ordinary}
+uses	185	{name="set", index=726, line=130, column=14, role=Field, code=Ordinary}
+uses	186	{name="name", index=728, line=130, column=18, role=Read, code=Ordinary}
+uses	187	{name="name", index=733, line=130, column=32, role=Read, code=Ordinary}
+uses	188	{name="opening", index=737, line=130, column=47, role=Read, code=Ordinary}
+uses	189	{name="number", index=739, line=130, column=55, role=Read, code=Ordinary}
+uses	190	{name="ledger", index=758, line=132, column=9, role=Bound, code=Ordinary}
+uses	191	{name="audit", index=765, line=132, column=35, role=Read, code=Ordinary}
+uses	192	{name="accounts", index=767, line=132, column=41, role=Read, code=Ordinary}
+uses	193	{name="random", index=780, line=133, column=9, role=Bound, code=Ordinary}
+uses	194	{name="FIRST_SEED", index=787, line=133, column=34, role=Read, code=Ordinary}
+uses	195	{name="transfers", index=790, line=136, column=3, role=Read, code=Ordinary}
+uses	196	{name="accounts", index=792, line=136, column=13, role=Read, code=Ordinary}
+uses	197	{name="names", index=794, line=136, column=23, role=Read, code=Ordinary}
+uses	198	{name="ledger", index=797, line=136, column=36, role=Read, code=Ordinary}
+uses	199	{name="random", index=800, line=136, column=50, role=Read, code=Ordinary}
+uses	200	{name="count", index=804, line=136, column=61, role=Read, code=Ordinary}
+uses	201	{name="CHECK_AT", index=806, line=136, column=69, role=Read, code=Ordinary}
+uses	202	{name="count", index=808, line=136, column=80, role=Read, code=Ordinary}
+uses	203	{name="CHECK_AT", index=810, line=136, column=88, role=Read, code=Ordinary}
+uses	204	{name="early", index=814, line=137, column=9, role=Bound, code=Ordinary}
+uses	205	{name="checksum", index=816, line=137, column=17, role=Read, code=Ordinary}
+uses	206	{name="accounts", index=818, line=137, column=26, role=Read, code=Ordinary}
+uses	207	{name="names", index=820, line=137, column=36, role=Read, code=Ordinary}
+uses	208	{name="transfers", index=823, line=138, column=3, role=Read, code=Ordinary}
+uses	209	{name="accounts", index=825, line=138, column=13, role=Read, code=Ordinary}
+uses	210	{name="names", index=827, line=138, column=23, role=Read, code=Ordinary}
+uses	211	{name="ledger", index=830, line=138, column=36, role=Read, code=Ordinary}
+uses	212	{name="random", index=833, line=138, column=50, role=Read, code=Ordinary}
+uses	213	{name="CHECK_AT", index=835, line=138, column=58, role=Read, code=Ordinary}
+uses	214	{name="count", index=837, line=138, column=68, role=Read, code=Ordinary}
+uses	215	{name="verdict", index=841, line=139, column=9, role=Bound, code=Ordinary}
+uses	216	{name="early", index=843, line=139, column=19, role=Read, code=Ordinary}
+uses	217	{name="CHECKSUM_AT", index=845, line=139, column=29, role=Read, code=Ordinary}
+uses	218	{name="CHECKSUM_AT", index=851, line=139, column=68, role=Read, code=Ordinary}
+uses	219	{name="print_line", index=853, line=140, column=3, role=Read, code=Ordinary}
+uses	220	{name="CHECK_AT", index=857, line=140, column=34, role=Read, code=Ordinary}
+uses	221	{name="early", index=861, line=140, column=61, role=Read, code=Ordinary}
+uses	222	{name="verdict", index=865, line=140, column=76, role=Read, code=Ordinary}
+uses	223	{name="print_line", index=868, line=141, column=3, role=Read, code=Ordinary}
+uses	224	{name="ledger", index=872, line=141, column=26, role=Read, code=Ordinary}
+uses	225	{name="audits", index=874, line=141, column=33, role=Field, code=Ordinary}
+uses	226	{name="ledger", index=878, line=141, column=60, role=Read, code=Ordinary}
+uses	227	{name="unbalanced", index=880, line=141, column=67, role=Field, code=Ordinary}
+uses	228	{name="print_line", index=883, line=142, column=3, role=Read, code=Ordinary}
+uses	229	{name="count", index=887, line=142, column=24, role=Read, code=Ordinary}
+uses	230	{name="checksum", index=891, line=142, column=64, role=Read, code=Ordinary}
+uses	231	{name="accounts", index=893, line=142, column=73, role=Read, code=Ordinary}
+uses	232	{name="names", index=895, line=142, column=83, role=Read, code=Ordinary}
 constants	26
 constants	0	1
 constants	1	8
@@ -405,20 +401,20 @@ constants	15	520
 constants	16	531
 constants	17	541
 constants	18	626
-constants	19	671
-constants	20	681
-constants	21	713
-constants	22	760
-constants	23	782
-constants	24	816
-constants	25	843
+constants	19	669
+constants	20	679
+constants	21	711
+constants	22	758
+constants	23	780
+constants	24	814
+constants	25	841
 ghost_names	0
 ghost_fields	0
 loops	4
 loops	0	{first=289, past=313}
 loops	1	{first=345, past=420}
 loops	2	{first=470, past=624}
-loops	3	{first=695, past=759}
+loops	3	{first=693, past=757}
 bodies	7
 bodies	0	{first=110, past=130}
 bodies	1	{first=146, past=192}
@@ -431,8 +427,8 @@ loop_bodies	4
 loop_bodies	0	{line=75, first=300, past=313}
 loop_bodies	1	{line=83, first=352, past=420}
 loop_bodies	2	{line=97, first=476, past=624}
-loop_bodies	3	{line=127, first=711, past=759}
-sites	13
+loop_bodies	3	{line=127, first=709, past=757}
+sites	9
 sites	0	{index=296, kind=Called("keys")}
 sites	1	{index=302, kind=GrownBy("total")}
 sites	2	{index=306, kind=Called("get")}
@@ -440,12 +436,8 @@ sites	3	{index=358, kind=Called("get")}
 sites	4	{index=535, kind=Called("get")}
 sites	5	{index=545, kind=Called("get")}
 sites	6	{index=578, kind=GrownBy("step")}
-sites	7	{index=661, kind=Called("log")}
-sites	8	{index=721, kind=Called("push")}
-sites	9	{index=728, kind=Called("set")}
-sites	10	{index=857, kind=Called("log")}
-sites	11	{index=874, kind=Called("log")}
-sites	12	{index=891, kind=Called("log")}
+sites	7	{index=719, kind=Called("push")}
+sites	8	{index=726, kind=Called("set")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -485,10 +477,10 @@ argument_holds	1	{index=498, hold=InOut}
 argument_holds	2	{index=516, hold=InOut}
 argument_holds	3	{index=562, hold=InOut}
 argument_holds	4	{index=570, hold=InOut}
-argument_holds	5	{index=799, hold=InOut}
-argument_holds	6	{index=802, hold=InOut}
-argument_holds	7	{index=832, hold=InOut}
-argument_holds	8	{index=835, hold=InOut}
+argument_holds	5	{index=797, hold=InOut}
+argument_holds	6	{index=800, hold=InOut}
+argument_holds	7	{index=830, hold=InOut}
+argument_holds	8	{index=833, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
@@ -507,11 +499,11 @@ typed_names	10	{index=283, shape=i64, text="i64"}
 typed_names	11	{index=339, shape=i64, text="i64"}
 typed_names	12	{index=464, shape=i64, text="i64"}
 typed_names	13	{index=626, shape=i64, text="i64"}
-typed_names	14	{index=671, shape=Items(string), text="string[]"}
-typed_names	15	{index=681, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), text="Map<string, Account>"}
-typed_names	16	{index=698, shape=i64, text="i64"}
-typed_names	17	{index=760, shape=Record([("total", i64), ("audits", i64), ("unbalanced", i64)]), text="Ledger"}
-typed_names	18	{index=782, shape=Record([("seed", i64)]), text="Random"}
+typed_names	14	{index=669, shape=Items(string), text="string[]"}
+typed_names	15	{index=679, shape=Keyed(string, Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)])), text="Map<string, Account>"}
+typed_names	16	{index=696, shape=i64, text="i64"}
+typed_names	17	{index=758, shape=Record([("total", i64), ("audits", i64), ("unbalanced", i64)]), text="Ledger"}
+typed_names	18	{index=780, shape=Record([("seed", i64)]), text="Random"}
 signatures	7
 signatures	0	{site=95, parameters=[{name="account", shape=Typed(Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Void}
 signatures	1	{site=131, parameters=[{name="account", shape=Typed(Record([("name", string), ("balance", i64), ("deposits", i64), ("withdrawals", i64), ("declined", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}

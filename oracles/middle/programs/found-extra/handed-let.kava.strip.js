@@ -2,4 +2,4 @@
 let s = "ab";
 s += "c";
 const t = s;
-console.log(t);
+console.log(`${t}`);

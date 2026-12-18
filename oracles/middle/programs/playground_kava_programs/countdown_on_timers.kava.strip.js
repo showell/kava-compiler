@@ -23,7 +23,7 @@ function countdown() {
   show(`${left}...`, COUNT_COLOR, 64);
   const tick = setInterval(() => {
     left--;
-    console.log("left", left);
+    console.log(`left ${left}`);
     if (left > 0) {
       show(`${left}...`, COUNT_COLOR, 64);
     } else {

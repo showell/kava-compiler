@@ -12,7 +12,7 @@ strip_edits	7	{start=479, end=484, text=""}
 strip_edits	8	{start=485, end=490, text=""}
 strip_edits	9	{start=529, end=534, text=""}
 strip_edits	10	{start=550, end=555, text=""}
-strip_edits	11	{start=682, end=687, text=""}
+strip_edits	11	{start=692, end=697, text=""}
 checked_edits	20
 checked_edits	0	{start=303, end=308, text=""}
 checked_edits	1	{start=311, end=316, text=""}
@@ -32,10 +32,10 @@ checked_edits	14	{start=520, end=520, text=" if (!($kava_is_i64(result))) $kava_
 checked_edits	15	{start=529, end=534, text=""}
 checked_edits	16	{start=539, end=539, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (wraps.kava, line 17)\");"}
 checked_edits	17	{start=550, end=555, text=""}
-checked_edits	18	{start=682, end=687, text=""}
-checked_edits	19	{start=693, end=693, text=" if (!($kava_is_i32(minusSeven))) $kava_fail(\"kava: type minusSeven: i32 failed (wraps.kava, line 20)\");"}
+checked_edits	18	{start=692, end=697, text=""}
+checked_edits	19	{start=703, end=703, text=" if (!($kava_is_i32(minusSeven))) $kava_fail(\"kava: type minusSeven: i32 failed (wraps.kava, line 20)\");"}
 body_wraps	0
-uses	45
+uses	42
 uses	0	{name="mix", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="h", index=3, line=5, column=14, role=Bound, code=Ordinary}
 uses	2	{name="c", index=7, line=5, column=22, role=Bound, code=Ordinary}
@@ -64,23 +64,20 @@ uses	24	{name="h", index=100, line=18, column=35, role=Assigned, code=Ordinary}
 uses	25	{name="mix", index=102, line=18, column=39, role=Read, code=Ordinary}
 uses	26	{name="h", index=104, line=18, column=43, role=Read, code=Ordinary}
 uses	27	{name="i", index=106, line=18, column=46, role=Read, code=Ordinary}
-uses	28	{name="console", index=109, line=19, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=111, line=19, column=9, role=Field, code=Ordinary}
-uses	30	{name="h", index=113, line=19, column=13, role=Read, code=Ordinary}
-uses	31	{name="wrapI32", index=115, line=19, column=16, role=Read, code=Ordinary}
-uses	32	{name="wrapI32", index=122, line=19, column=41, role=Read, code=Ordinary}
-uses	33	{name="wrapI32", index=127, line=19, column=62, role=Read, code=Ordinary}
-uses	34	{name="minusSeven", index=135, line=20, column=7, role=Bound, code=Ordinary}
-uses	35	{name="console", index=142, line=21, column=1, role=Read, code=Ordinary}
-uses	36	{name="log", index=144, line=21, column=9, role=Field, code=Ordinary}
-uses	37	{name="cell", index=146, line=21, column=13, role=Read, code=Ordinary}
-uses	38	{name="cell", index=154, line=21, column=26, role=Read, code=Ordinary}
-uses	39	{name="divTrunc", index=161, line=21, column=38, role=Read, code=Ordinary}
-uses	40	{name="minusSeven", index=163, line=21, column=47, role=Read, code=Ordinary}
-uses	41	{name="longCell", index=168, line=21, column=63, role=Read, code=Ordinary}
-uses	42	{name="console", index=177, line=22, column=1, role=Read, code=Ordinary}
-uses	43	{name="log", index=179, line=22, column=9, role=Field, code=Ordinary}
-uses	44	{name="cell", index=181, line=22, column=13, role=Read, code=Ordinary}
+uses	28	{name="print_line", index=109, line=19, column=1, role=Read, code=Ordinary}
+uses	29	{name="h", index=112, line=19, column=15, role=Read, code=Ordinary}
+uses	30	{name="wrapI32", index=114, line=19, column=20, role=Read, code=Ordinary}
+uses	31	{name="wrapI32", index=121, line=19, column=47, role=Read, code=Ordinary}
+uses	32	{name="wrapI32", index=126, line=19, column=70, role=Read, code=Ordinary}
+uses	33	{name="minusSeven", index=135, line=20, column=7, role=Bound, code=Ordinary}
+uses	34	{name="print_line", index=142, line=21, column=1, role=Read, code=Ordinary}
+uses	35	{name="cell", index=145, line=21, column=15, role=Read, code=Ordinary}
+uses	36	{name="cell", index=153, line=21, column=30, role=Read, code=Ordinary}
+uses	37	{name="divTrunc", index=160, line=21, column=44, role=Read, code=Ordinary}
+uses	38	{name="minusSeven", index=162, line=21, column=53, role=Read, code=Ordinary}
+uses	39	{name="longCell", index=167, line=21, column=71, role=Read, code=Ordinary}
+uses	40	{name="print_line", index=177, line=22, column=1, role=Read, code=Ordinary}
+uses	41	{name="cell", index=180, line=22, column=15, role=Read, code=Ordinary}
 constants	1
 constants	0	135
 ghost_names	0
@@ -93,10 +90,7 @@ bodies	1	{first=45, past=53}
 bodies	2	{first=68, past=76}
 loop_bodies	1
 loop_bodies	0	{line=18, first=100, past=109}
-sites	3
-sites	0	{index=111, kind=Called("log")}
-sites	1	{index=144, kind=Called("log")}
-sites	2	{index=179, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

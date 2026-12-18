@@ -6,6 +6,6 @@ bindings	2
 binding	0	4	7	i64
 binding	1	6	7	string
 expressions	2
-expression	0	5	23	Call	string
-expression	1	7	23	Call	string
+expression	0	5	22	Call	string
+expression	1	7	22	Call	string
 signatures	0

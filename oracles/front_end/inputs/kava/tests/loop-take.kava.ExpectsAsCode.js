@@ -48,4 +48,4 @@ function settled(    m, n) {
     const a = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
     const b = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
     const c = new Map([[0, [1]], [1, [2, 3]], [2, [4]]]);
-console.log(drain(    a, 3), nested(    b, 3), settled(    c, 3));
+print_line(`${drain(    a, 3)} ${nested(    b, 3)} ${settled(    c, 3)}`);

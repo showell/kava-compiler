@@ -32,6 +32,6 @@ expression	8	23	26	ArrayLit	Items(boolean)
 expression	9	24	24	Binary	boolean
 expression	10	24	32	Step	i64
 expression	11	24	47	Call	i64
-expression	12	25	14	Call	i64
+expression	12	25	16	Call	i64
 signatures	1
 signature	0	4	1	"f"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64))]

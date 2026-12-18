@@ -4,5 +4,5 @@ function narrow(v) {
   return (v);
 }
 
-console.log(narrow((-2147483648)));
-console.log(narrow((2147483647) + 1));
+console.log(`${narrow((-2147483648))}`);
+console.log(`${narrow((2147483647) + 1)}`);

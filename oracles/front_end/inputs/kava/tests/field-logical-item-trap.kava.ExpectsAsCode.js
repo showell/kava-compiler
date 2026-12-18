@@ -5,9 +5,9 @@
 const rs                   = [{ f: false }];
 const xs        = [0];
 function pick(ys                  , k     )                 {
-  console.log("pick", k);
+  print_line(`pick ${k}`);
   return ys[0];
 }
 let i      = 3;
 pick(rs, xs[i]).f ||= true;
-console.log(rs[0].f);
+print_line(`${rs[0].f}`);

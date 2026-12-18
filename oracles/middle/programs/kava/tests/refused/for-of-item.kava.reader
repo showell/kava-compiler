@@ -9,15 +9,14 @@ checked_edits	1	{start=120, end=120, text=" if (!((Array.isArray(xs) && xs.every
 checked_edits	2	{start=152, end=160, text=""}
 checked_edits	3	{start=165, end=165, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (for-of-item.kava, line 4)\");"}
 body_wraps	0
-uses	8
+uses	7
 uses	0	{name="xs", index=1, line=2, column=7, role=Bound, code=Ordinary}
 uses	1	{name="x", index=14, line=3, column=12, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=16, line=3, column=17, role=Read, code=Ordinary}
 uses	3	{name="n", index=20, line=4, column=9, role=Bound, code=Ordinary}
 uses	4	{name="x", index=24, line=4, column=21, role=Read, code=Ordinary}
-uses	5	{name="console", index=26, line=5, column=3, role=Read, code=Ordinary}
-uses	6	{name="log", index=28, line=5, column=11, role=Field, code=Ordinary}
-uses	7	{name="n", index=30, line=5, column=15, role=Read, code=Ordinary}
+uses	5	{name="print_line", index=26, line=5, column=3, role=Read, code=Ordinary}
+uses	6	{name="n", index=29, line=5, column=17, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	14
@@ -29,8 +28,7 @@ loops	0	{first=11, past=34}
 bodies	0
 loop_bodies	1
 loop_bodies	0	{line=3, first=18, past=34}
-sites	1
-sites	0	{index=28, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

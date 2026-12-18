@@ -24,6 +24,6 @@ function main(): void {
     }
     if (i % 1000 === 0) kept.push(t);
   }
-  console.log(t, kept.length);
+  print_line(`${t} ${kept.length}`);
 }
 main();

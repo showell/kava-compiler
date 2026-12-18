@@ -3,5 +3,5 @@
 // radix 16 print first.
 const n: i64 = 255;
 const radix: i64 = 37;
-console.log(n.toString(16));
-console.log(n.toString(radix));
+print_line(n.toString(16));
+print_line(n.toString(radix));

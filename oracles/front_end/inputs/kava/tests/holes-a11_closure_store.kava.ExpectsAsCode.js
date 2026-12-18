@@ -6,4 +6,4 @@ function g()      {
   put(3);
   return xs.length;
 }
-console.log(g());
+print_line(`${g()}`);

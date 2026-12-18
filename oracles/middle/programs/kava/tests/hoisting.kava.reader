@@ -2,49 +2,47 @@ kava-reader 1
 file	"hoisting.kava"
 strip_edits	7
 strip_edits	0	{start=281, end=287, text=""}
-strip_edits	1	{start=336, end=367, text=""}
-strip_edits	2	{start=385, end=390, text=""}
-strip_edits	3	{start=391, end=396, text=""}
-strip_edits	4	{start=431, end=437, text=""}
-strip_edits	5	{start=438, end=443, text=""}
-strip_edits	6	{start=487, end=492, text=""}
+strip_edits	1	{start=340, end=371, text=""}
+strip_edits	2	{start=389, end=394, text=""}
+strip_edits	3	{start=395, end=400, text=""}
+strip_edits	4	{start=435, end=441, text=""}
+strip_edits	5	{start=442, end=447, text=""}
+strip_edits	6	{start=491, end=496, text=""}
 checked_edits	13
 checked_edits	0	{start=281, end=287, text=""}
 checked_edits	1	{start=305, end=305, text=" if (!(($kava_is_record(first, [\"a\", \"b\"]) && $kava_is_i32(first.a) && $kava_is_i32(first.b)))) $kava_fail(\"kava: type first: Pair failed (hoisting.kava, line 5)\");"}
-checked_edits	2	{start=336, end=367, text=""}
-checked_edits	3	{start=385, end=390, text=""}
-checked_edits	4	{start=391, end=396, text=""}
-checked_edits	5	{start=401, end=407, text="{ const result ="}
-checked_edits	6	{start=414, end=414, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=431, end=437, text=""}
-checked_edits	8	{start=438, end=443, text=""}
-checked_edits	9	{start=448, end=454, text="{ const result ="}
-checked_edits	10	{start=473, end=473, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 11)\"); return result; }"}
-checked_edits	11	{start=487, end=492, text=""}
-checked_edits	12	{start=497, end=497, text=" if (!($kava_is_i32(extra))) $kava_fail(\"kava: type extra: i32 failed (hoisting.kava, line 14)\");"}
+checked_edits	2	{start=340, end=371, text=""}
+checked_edits	3	{start=389, end=394, text=""}
+checked_edits	4	{start=395, end=400, text=""}
+checked_edits	5	{start=405, end=411, text="{ const result ="}
+checked_edits	6	{start=418, end=418, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 8)\"); return result; }"}
+checked_edits	7	{start=435, end=441, text=""}
+checked_edits	8	{start=442, end=447, text=""}
+checked_edits	9	{start=452, end=458, text="{ const result ="}
+checked_edits	10	{start=477, end=477, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (hoisting.kava, line 11)\"); return result; }"}
+checked_edits	11	{start=491, end=496, text=""}
+checked_edits	12	{start=501, end=501, text=" if (!($kava_is_i32(extra))) $kava_fail(\"kava: type extra: i32 failed (hoisting.kava, line 14)\");"}
 body_wraps	0
-uses	21
+uses	19
 uses	0	{name="first", index=1, line=5, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=15, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=17, line=6, column=9, role=Field, code=Ordinary}
-uses	3	{name="double", index=19, line=6, column=13, role=Read, code=Ordinary}
-uses	4	{name="first", index=21, line=6, column=20, role=Read, code=Ordinary}
-uses	5	{name="a", index=23, line=6, column=26, role=Field, code=Ordinary}
-uses	6	{name="double", index=41, line=8, column=10, role=Bound, code=Ordinary}
-uses	7	{name="x", index=43, line=8, column=17, role=Bound, code=Ordinary}
-uses	8	{name="x", index=51, line=9, column=10, role=Read, code=Ordinary}
-uses	9	{name="sum", index=57, line=11, column=10, role=Bound, code=Ordinary}
-uses	10	{name="p", index=59, line=11, column=14, role=Bound, code=Ordinary}
-uses	11	{name="p", index=67, line=12, column=10, role=Read, code=Ordinary}
-uses	12	{name="a", index=69, line=12, column=12, role=Field, code=Ordinary}
-uses	13	{name="p", index=71, line=12, column=16, role=Read, code=Ordinary}
-uses	14	{name="b", index=73, line=12, column=18, role=Field, code=Ordinary}
-uses	15	{name="extra", index=75, line=12, column=22, role=Read, code=Ordinary}
-uses	16	{name="extra", index=79, line=14, column=7, role=Bound, code=Ordinary}
-uses	17	{name="console", index=85, line=15, column=1, role=Read, code=Ordinary}
-uses	18	{name="log", index=87, line=15, column=9, role=Field, code=Ordinary}
-uses	19	{name="sum", index=89, line=15, column=13, role=Read, code=Ordinary}
-uses	20	{name="first", index=91, line=15, column=17, role=Read, code=Ordinary}
+uses	1	{name="print_line", index=15, line=6, column=1, role=Read, code=Ordinary}
+uses	2	{name="double", index=18, line=6, column=15, role=Read, code=Ordinary}
+uses	3	{name="first", index=20, line=6, column=22, role=Read, code=Ordinary}
+uses	4	{name="a", index=22, line=6, column=28, role=Field, code=Ordinary}
+uses	5	{name="double", index=41, line=8, column=10, role=Bound, code=Ordinary}
+uses	6	{name="x", index=43, line=8, column=17, role=Bound, code=Ordinary}
+uses	7	{name="x", index=51, line=9, column=10, role=Read, code=Ordinary}
+uses	8	{name="sum", index=57, line=11, column=10, role=Bound, code=Ordinary}
+uses	9	{name="p", index=59, line=11, column=14, role=Bound, code=Ordinary}
+uses	10	{name="p", index=67, line=12, column=10, role=Read, code=Ordinary}
+uses	11	{name="a", index=69, line=12, column=12, role=Field, code=Ordinary}
+uses	12	{name="p", index=71, line=12, column=16, role=Read, code=Ordinary}
+uses	13	{name="b", index=73, line=12, column=18, role=Field, code=Ordinary}
+uses	14	{name="extra", index=75, line=12, column=22, role=Read, code=Ordinary}
+uses	15	{name="extra", index=79, line=14, column=7, role=Bound, code=Ordinary}
+uses	16	{name="print_line", index=85, line=15, column=1, role=Read, code=Ordinary}
+uses	17	{name="sum", index=88, line=15, column=15, role=Read, code=Ordinary}
+uses	18	{name="first", index=90, line=15, column=19, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	79
@@ -55,9 +53,7 @@ bodies	2
 bodies	0	{first=50, past=55}
 bodies	1	{first=66, past=77}
 loop_bodies	0
-sites	2
-sites	0	{index=17, kind=Called("log")}
-sites	1	{index=87, kind=Called("log")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

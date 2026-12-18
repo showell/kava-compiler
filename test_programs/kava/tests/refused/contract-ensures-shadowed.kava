@@ -11,4 +11,4 @@ function f(x: i32): i32 requires 0 <= x && x <= 10 ensures 0 <= result && result
   }
 }
 
-console.log(digit16(f(5)));
+print_line(`${digit16(f(5))}`);

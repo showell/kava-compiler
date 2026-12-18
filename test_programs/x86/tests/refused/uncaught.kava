@@ -1,8 +1,8 @@
 // stops: x86: a throw that nothing catches, which node reports with its source line, is not compiled yet
 try {
-  console.log("tried");
+  print_line("tried");
 } catch (e) {
-  console.log("caught", e);
+  print_line(`caught ${e}`);
 }
-console.log("before");
+print_line("before");
 throw 1;

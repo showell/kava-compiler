@@ -3,4 +3,4 @@ function grow(xs) {
   const n = xs?.length;
   return n + xs?.indexOf(1);
 }
-console.log(grow([0]));
+console.log(`${grow([0])}`);

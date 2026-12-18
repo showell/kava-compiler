@@ -3,66 +3,56 @@ file	"array-from-length.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	38
+uses	33
 uses	0	{name="length", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	1	{name="Infinity", index=8, line=5, column=35, role=Read, code=Ordinary}
 uses	2	{name="made", index=19, line=7, column=11, role=Bound, code=Ordinary}
 uses	3	{name="Array", index=21, line=7, column=18, role=Read, code=Ordinary}
 uses	4	{name="from", index=23, line=7, column=24, role=Field, code=Ordinary}
 uses	5	{name="length", index=28, line=7, column=39, role=Read, code=Ordinary}
-uses	6	{name="console", index=32, line=8, column=5, role=Read, code=Ordinary}
-uses	7	{name="log", index=34, line=8, column=13, role=Field, code=Ordinary}
-uses	8	{name="made", index=38, line=8, column=25, role=Read, code=Ordinary}
-uses	9	{name="length", index=40, line=8, column=30, role=Field, code=Ordinary}
-uses	10	{name="e", index=46, line=9, column=12, role=Bound, code=Ordinary}
-uses	11	{name="console", index=49, line=10, column=5, role=Read, code=Ordinary}
-uses	12	{name="log", index=51, line=10, column=13, role=Field, code=Ordinary}
-uses	13	{name="length", index=53, line=10, column=17, role=Read, code=Ordinary}
-uses	14	{name="e", index=55, line=10, column=25, role=Read, code=Ordinary}
-uses	15	{name="name", index=57, line=10, column=27, role=Field, code=Ordinary}
-uses	16	{name="e", index=59, line=10, column=33, role=Read, code=Ordinary}
-uses	17	{name="message", index=61, line=10, column=35, role=Field, code=Ordinary}
-uses	18	{name="console", index=66, line=14, column=1, role=Read, code=Ordinary}
-uses	19	{name="log", index=68, line=14, column=9, role=Field, code=Ordinary}
-uses	20	{name="Array", index=70, line=14, column=13, role=Read, code=Ordinary}
-uses	21	{name="from", index=72, line=14, column=19, role=Field, code=Ordinary}
-uses	22	{name="Infinity", index=78, line=14, column=35, role=Read, code=Ordinary}
-uses	23	{name="length", index=82, line=14, column=47, role=Field, code=Ordinary}
-uses	24	{name="Array", index=84, line=14, column=55, role=Read, code=Ordinary}
-uses	25	{name="from", index=86, line=14, column=61, role=Field, code=Ordinary}
-uses	26	{name="NaN", index=91, line=14, column=76, role=Read, code=Ordinary}
-uses	27	{name="length", index=95, line=14, column=83, role=Field, code=Ordinary}
-uses	28	{name="console", index=98, line=15, column=1, role=Read, code=Ordinary}
-uses	29	{name="log", index=100, line=15, column=9, role=Field, code=Ordinary}
-uses	30	{name="Array", index=102, line=15, column=13, role=Read, code=Ordinary}
-uses	31	{name="from", index=104, line=15, column=19, role=Field, code=Ordinary}
-uses	32	{name="length", index=113, line=15, column=41, role=Field, code=Ordinary}
-uses	33	{name="Array", index=115, line=15, column=49, role=Read, code=Ordinary}
-uses	34	{name="from", index=117, line=15, column=55, role=Field, code=Ordinary}
-uses	35	{name="length", index=127, line=15, column=76, role=Field, code=Ordinary}
-uses	36	{name="console", index=130, line=16, column=1, role=Read, code=Ordinary}
-uses	37	{name="log", index=132, line=16, column=9, role=Field, code=Ordinary}
+uses	6	{name="print_line", index=32, line=8, column=5, role=Read, code=Ordinary}
+uses	7	{name="made", index=35, line=8, column=24, role=Read, code=Ordinary}
+uses	8	{name="length", index=37, line=8, column=29, role=Field, code=Ordinary}
+uses	9	{name="e", index=44, line=9, column=12, role=Bound, code=Ordinary}
+uses	10	{name="print_line", index=47, line=10, column=5, role=Read, code=Ordinary}
+uses	11	{name="length", index=50, line=10, column=19, role=Read, code=Ordinary}
+uses	12	{name="e", index=52, line=10, column=29, role=Read, code=Ordinary}
+uses	13	{name="name", index=54, line=10, column=31, role=Field, code=Ordinary}
+uses	14	{name="e", index=56, line=10, column=39, role=Read, code=Ordinary}
+uses	15	{name="message", index=58, line=10, column=41, role=Field, code=Ordinary}
+uses	16	{name="print_line", index=64, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="Array", index=67, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="from", index=69, line=14, column=21, role=Field, code=Ordinary}
+uses	19	{name="Infinity", index=75, line=14, column=37, role=Read, code=Ordinary}
+uses	20	{name="length", index=79, line=14, column=49, role=Field, code=Ordinary}
+uses	21	{name="Array", index=81, line=14, column=59, role=Read, code=Ordinary}
+uses	22	{name="from", index=83, line=14, column=65, role=Field, code=Ordinary}
+uses	23	{name="NaN", index=88, line=14, column=80, role=Read, code=Ordinary}
+uses	24	{name="length", index=92, line=14, column=87, role=Field, code=Ordinary}
+uses	25	{name="print_line", index=96, line=15, column=1, role=Read, code=Ordinary}
+uses	26	{name="Array", index=99, line=15, column=15, role=Read, code=Ordinary}
+uses	27	{name="from", index=101, line=15, column=21, role=Field, code=Ordinary}
+uses	28	{name="length", index=110, line=15, column=43, role=Field, code=Ordinary}
+uses	29	{name="Array", index=112, line=15, column=53, role=Read, code=Ordinary}
+uses	30	{name="from", index=114, line=15, column=59, role=Field, code=Ordinary}
+uses	31	{name="length", index=124, line=15, column=80, role=Field, code=Ordinary}
+uses	32	{name="print_line", index=128, line=16, column=1, role=Read, code=Ordinary}
 constants	2
 constants	0	3
 constants	1	19
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=0, past=66}
+loops	0	{first=0, past=64}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=5, first=15, past=66}
-sites	10
+loop_bodies	0	{line=5, first=15, past=64}
+sites	5
 sites	0	{index=23, kind=Called("from")}
-sites	1	{index=34, kind=Called("log")}
-sites	2	{index=51, kind=Called("log")}
-sites	3	{index=68, kind=Called("log")}
-sites	4	{index=72, kind=Called("from")}
-sites	5	{index=86, kind=Called("from")}
-sites	6	{index=100, kind=Called("log")}
-sites	7	{index=104, kind=Called("from")}
-sites	8	{index=117, kind=Called("from")}
-sites	9	{index=132, kind=Called("log")}
+sites	1	{index=69, kind=Called("from")}
+sites	2	{index=83, kind=Called("from")}
+sites	3	{index=101, kind=Called("from")}
+sites	4	{index=114, kind=Called("from")}
 cost_claims	0
 loop_claims	0
 sizes	0

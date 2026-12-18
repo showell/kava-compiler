@@ -3,14 +3,12 @@ file	"string-method-array.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	7
+uses	5
 uses	0	{name="values", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="console", index=13, line=5, column=1, role=Read, code=Ordinary}
-uses	2	{name="log", index=15, line=5, column=9, role=Field, code=Ordinary}
-uses	3	{name="console", index=20, line=6, column=1, role=Read, code=Ordinary}
-uses	4	{name="log", index=22, line=6, column=9, role=Field, code=Ordinary}
-uses	5	{name="values", index=24, line=6, column=13, role=Read, code=Ordinary}
-uses	6	{name="trim", index=29, line=6, column=23, role=Field, code=Ordinary}
+uses	1	{name="print_line", index=13, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="print_line", index=18, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="values", index=21, line=6, column=15, role=Read, code=Ordinary}
+uses	4	{name="trim", index=26, line=6, column=25, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -18,10 +16,8 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	3
-sites	0	{index=15, kind=Called("log")}
-sites	1	{index=22, kind=Called("log")}
-sites	2	{index=29, kind=Called("trim")}
+sites	1
+sites	0	{index=26, kind=Called("trim")}
 cost_claims	0
 loop_claims	0
 sizes	0

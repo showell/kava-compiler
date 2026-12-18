@@ -16,9 +16,9 @@ function outer(n: i32): i32 {
     function small(): i32 {
       return 99;
     }
-    console.log(small());
+    print_line(`${small()}`);
   }
   return digit16(small());
 }
 
-console.log(outer(1));
+print_line(`${outer(1)}`);

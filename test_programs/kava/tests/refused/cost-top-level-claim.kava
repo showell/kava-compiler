@@ -8,4 +8,4 @@ function f() cost linear(G.length) {
 size f(n) {
   return [];
 }
-console.log(f());
+print_line(`${f()}`);
