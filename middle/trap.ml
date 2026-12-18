@@ -25,8 +25,6 @@ type anchor = { span : Edits.span; operator : position }
 
 type t = { position : position; operation : operation; anchor : anchor }
 
-let is_same_trap one other : bool = one.position.offset = other.position.offset && one.operation = other.operation
-
 let compound_assignment : Ast.binary_operator -> compound_operator option = function
   | Add -> Some Add_assign
   | Subtract -> Some Subtract_assign

@@ -244,9 +244,6 @@ let () =
   check "a sum's roots" (roots "n + m" = Some [ "n"; "m" ]);
   check "a parameter called `length` is a name" (roots "length" = Some [ "length" ]);
   check "a call is no sum" (Claim_sizes.parse "Math.min(xs.length, ys.length)" = None);
-  check "`x` is no length where `xx.length` is"
-    (Option.map (fun size -> Claim_sizes.is_length size "x") (Claim_sizes.parse "x + xx.length") = Some false);
-  check "near miss: `xx` is" (Option.map (fun size -> Claim_sizes.is_length size "xx") (Claim_sizes.parse "x + xx.length") = Some true);
   same "spaces out" (Claim_sizes.without_spaces "0 <= k && k <= n") "0<=k&&k<=n";
   check "a difference's roots are both its names" (roots "n - k + xs.length" = Some [ "n"; "k"; "xs" ]);
   check "near miss: a difference's smaller side is one name" (Claim_sizes.parse "n - xs.length" = None);
@@ -1000,8 +997,8 @@ let () =
     "floor ceil round trunc abs sign sqrt min max random fround imul PI E";
   check "near miss: `pow` has a signature but is no member of `Math`'s allow-list"
     (Builtin_table.signature (Of_math "pow") = Some [ Number; Number ] && not (List.mem "pow" Builtin_table.math_members));
-  check "the cost table names `includes`" (Builtin_table.is_costed_method "includes");
-  check "near miss: `flatMap` has a signature and no cost" (not (Builtin_table.is_costed_method "flatMap") && Builtin_table.signature (Of_array "flatMap") = Some [ Passed ]);
+  check "the cost table names `includes`" (Builtin_table.cost_measure Array "includes" <> None);
+  check "near miss: `flatMap` has a signature and no cost" (Builtin_table.cost_measure Array "flatMap" = None && Builtin_table.signature (Of_array "flatMap") = Some [ Passed ]);
   check "a Map's `get` costs one" (Builtin_table.cost_measure Map "get" = Some One);
   check "near miss: an array's `get` is no builtin" (Builtin_table.cost_measure Array "get" = None && Builtin_table.signature (Of_array "get") = None);
   check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);

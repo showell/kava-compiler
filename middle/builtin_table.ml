@@ -126,14 +126,7 @@ let by_key =
     rows;
   table
 
-let costed_names =
-  let table = Hashtbl.create 64 in
-  List.iter (fun r -> if r.measure <> None then Hashtbl.replace table r.name ()) rows;
-  table
-
 let cost_measure owner method_name : measure option = match Hashtbl.find_opt by_key (Method_of owner, method_name) with Some r -> r.measure | None -> None
-
-let is_costed_method method_name : bool = Hashtbl.mem costed_names method_name
 
 let math_members = List.filter_map (fun r -> if r.row_owner = Method_of Math && r.measure <> None then Some r.name else None) rows
 

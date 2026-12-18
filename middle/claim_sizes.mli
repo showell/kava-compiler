@@ -12,6 +12,4 @@ val unread_text : string -> string
 
 val roots : claim_size -> string list
 
-val is_length : claim_size -> string -> bool
-
 val without_spaces : string -> string

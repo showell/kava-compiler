@@ -8,7 +8,6 @@ type builtin = Of_array of string | Of_text of string | Of_global of string | Of
 
 val cost_measure : owner -> string -> measure option
 
-val is_costed_method : string -> bool
 
 val math_members : string list
 

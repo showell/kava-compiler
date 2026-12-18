@@ -31,4 +31,3 @@ type t = { position : position; operation : operation; anchor : anchor }
 
 val compound_assignment : Ast.binary_operator -> compound_operator option
 
-val is_same_trap : t -> t -> bool

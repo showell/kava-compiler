@@ -61,16 +61,8 @@ let () =
   refuses "near miss: a literal given another type is refused" (fun () -> Typing_facts.literal_added literal (written_at 6) Number);
   let fielded = Typing_facts.declared_field_met (Typing_facts.declared_field_met facts (written_at 10)) (written_at 20) in
   check "the first declared field met is kept" (Option.map (fun (p : Lexer.source_position) -> p.offset) fielded.first_declared_field = Some 10);
-  let anchor : Trap.anchor = { span = { start = 0; stop = 5 }; operator = written_at 2 } in
-  let trap operation offset : Trap.t = { position = written_at offset; operation; anchor } in
-  check "two traps at one offset of one operation are one"
-    (Trap.is_same_trap (trap (Integer_trap (Overflow, I32)) 2) { (trap (Integer_trap (Overflow, I32)) 2) with anchor = { anchor with span = { start = 1; stop = 5 } } });
-  check "near miss: one operation on another integer type is another trap"
-    (not (Trap.is_same_trap (trap (Integer_trap (Overflow, I32)) 2) (trap (Integer_trap (Overflow, I64)) 2)));
-  check "near miss: `toNumber`'s kept value and toI64's are two traps" (not (Trap.is_same_trap (trap (Kept Kept_number) 2) (trap (Kept (Kept_integer I64)) 2)));
   check "the compound assignments that trap" (List.filter_map Trap.compound_assignment [ Add; Subtract; Multiply; Remainder ] = [ Add_assign; Subtract_assign; Multiply_assign; Remainder_assign ]);
-  check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = []);
-  check "near miss: an item read and an item store at one offset are two traps" (not (Trap.is_same_trap (trap (Item_trap Indexed) 2) (trap (Item_trap Stored) 2)))
+  check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = [])
 
 let name text : Ast.expression = Name (text, Unresolved, written_at 0)
 
