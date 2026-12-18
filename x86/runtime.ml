@@ -508,7 +508,9 @@ let heap_init cap =
     ]
 
 (* rt.allocate: a block for rdi bytes of value of kind rsi, its value's
-   address in rax (the block's + 8). Spoils rcx, rdx, rsi, r8, r9. *)
+   address in rax (the block's + 8): a freed block of its class when one
+   is on the class's list (rt.free), else the bump's next. Spoils rcx,
+   rdx, rsi, r8, r9. *)
 let allocate =
   Assembly.
     [
@@ -523,17 +525,45 @@ let allocate =
       i (Alu_ri (Add, R8, 1l));
       i (Jmp "rt.allocate.class");
       Label "rt.allocate.sized";
+      i (Lea (R9, Rip_label "rt.free_lists"));
+      i (Load (Rax, Memory { base = Some R9; index = Some (R8, 8); displacement = 0l }));
+      i (Test_rr (Rax, Rax));
+      i (Jcc (E, "rt.allocate.bump"));
+      i (Load (Rcx, at ~displacement:8l Rax));
+      i (Store (Memory { base = Some R9; index = Some (R8, 8); displacement = 0l }, Rcx));
+      i (Jmp "rt.allocate.header");
+      Label "rt.allocate.bump";
       i (Load (Rax, Rip_label "rt.heap"));
       i (Lea (Rcx, Memory { base = Some Rax; index = Some (Rdx, 1); displacement = 0l }));
       i (Load (R9, Rip_label "rt.heap_end"));
       i (Alu_rr (Cmp, Rcx, R9));
       i (Jcc (A, "rt.out_of_memory"));
       i (Store (Rip_label "rt.heap", Rcx));
+      Label "rt.allocate.header";
       i (Shift_ri (Shl, R8, 32));
       i (Shift_ri (Shl, Rsi, 40));
       i (Alu_rr (Or, R8, Rsi));
       i (Store (at Rax, R8));
       i (Alu_ri (Add, Rax, 8l));
+      i Ret;
+    ]
+
+(* rt.free: the block whose value is at rdi put on its class's list (the
+   class from its header, bits 32 to 39: x86's own, so a free takes the
+   address alone), the list's next in its value's first word, for
+   rt.allocate to hand out again. Spoils rax, rcx, rdx, r9. *)
+let free =
+  Assembly.
+    [
+      Function "rt.free";
+      i (Lea (Rax, at ~displacement:(-8l) Rdi));
+      i (Load (Rcx, at Rax));
+      i (Shift_ri (Shr, Rcx, 32));
+      i (Alu_ri (And, Rcx, 0xFFl));
+      i (Lea (R9, Rip_label "rt.free_lists"));
+      i (Load (Rdx, Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }));
+      i (Store (at ~displacement:8l Rax, Rdx));
+      i (Store (Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }, Rax));
       i Ret;
     ]
 
@@ -772,7 +802,10 @@ let array_new =
 
 (* rt.array_push: the item rsi (rdx bytes wide: 8, or 1 for a boolean)
    appended to the array at rdi, its items moved to a block of twice the
-   capacity (at least 4) when full; the new length in rax. SysV. *)
+   capacity (at least 4) when full, the old items' block freed when it is
+   one of its own (not a literal's inline room, just past the record): the
+   record is its only holder, and no items address is kept across a
+   growth (a fast copy holds no push). The new length in rax. SysV. *)
 let array_push =
   let l s = "rt.array_push." ^ s in
   Assembly.
@@ -801,6 +834,14 @@ let array_push =
       i (Load (Rdx, at ~displacement:8l Rsp));
       i (Imul_rr (Rcx, Rdx));
       i (Call "rt.copy_bytes");
+      i (Load (Rdi, at R10));
+      i (Lea (Rcx, at ~displacement:24l R10));
+      i (Alu_rr (Cmp, Rdi, Rcx));
+      i (Jcc (E, l "inline"));
+      i (Push R9);
+      i (Call "rt.free");
+      i (Pop R9);
+      Label (l "inline");
       i (Store (at R10, R9));
       i (Pop Rax);
       i (Store (at ~displacement:16l R10, Rax));
@@ -1246,7 +1287,7 @@ let routines ?(heap_cap = heap_cap) () =
   List.concat_map Fun.id
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
-      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
+      free; copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
       trap_value; trap_string; number_of_text; slice; remainder;
       out_of_memory;
     ]
@@ -1272,6 +1313,7 @@ let zeroed =
       Bss ("rt.overflow_action", 32);
       Bss ("rt.heap", 8);
       Bss ("rt.heap_end", 8);
+      Bss ("rt.free_lists", 8 * 33);
       Bss ("rt.start_stack", 8);
       Bss ("rt.arguments_array", 8);
     ]

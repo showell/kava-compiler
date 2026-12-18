@@ -215,6 +215,19 @@ let () =
   check "refused: a switch on a number" (refused_with "const x: number = 1.5;\nswitch (x) { case 1.5: console.log(1); }" "a `switch` on something other than an integer or a string")
     "not compiled yet: a `switch` on something other than an integer or a string;"
 
+
+(* X3 step 10's first part: a growth frees its old items block (when it is
+   a block of its own), and rt.allocate hands a freed block of its class
+   out again. 100 arrays each grown to 4096 items take about 12.8 MB
+   without the frees and about 6.5 MB with them (each array's last block
+   is kept: its record has no free yet), so a 10 MB heap holds the run;
+   a literal's inline room is never freed. *)
+let () =
+  check "a growth's old items block freed and handed out again"
+    (ran ~heap_cap:10_000_000L
+       "function grown(n: i64): i64 {\n  const xs: i64[] = [];\n  for (let i: i64 = 0; i < n; i++) xs.push(i);\n  return xs.length + xs[n - 1];\n}\nlet total: i64 = 0;\nfor (let k: i64 = 0; k < 100; k++) total = total + grown(4096);\nconst lit: i64[] = [1, 2, 3];\nfor (let i: i64 = 0; i < 100; i++) lit.push(i);\nconsole.log(total, lit.length, lit[2], lit[102]);\n")
+    "819100 103 3 99\n[exit 0]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
