@@ -59,6 +59,15 @@ let () =
   check "the heap's cap reached: kava's out-of-memory stop, exit 1"
     (ran ~heap_cap:65536L "let s: string = \"ab\";\nconsole.log(\"before\");\nwhile (s.length < 1000000) s = s + s;\nconsole.log(s.length);")
     ("before\n" ^ Lowering_facts.Stop_texts.out_of_memory ^ "[exit 1]");
+  (* The x86 string review's finding: `||` and `&&` answer an operand, so
+     one of strings or integers is refused (it printed a boolean). *)
+  check "refused: a logical of strings"
+    (refused_with "const e: string = \"\";\nconsole.log(e || \"fallback\");" "a logical of something other than booleans (its answer an operand: X3)")
+    "not compiled yet: a logical of something other than booleans (its answer an operand: X3);";
+  check "refused: a logical of integers"
+    (refused_with "const n: i64 = 0;\nconst m: i64 = 7;\nconsole.log(n || m);" "a logical of something other than booleans (its answer an operand: X3)")
+    "not compiled yet: a logical of something other than booleans (its answer an operand: X3);";
+  check "near miss: a logical of booleans" (ran "const a: boolean = false;\nconst b: boolean = true;\nconsole.log(a || b, a && b);") "true false\n[exit 0]";
   check "near miss: under the cap, the doubled string's length" (ran ~heap_cap:65536L "let s: string = \"ab\";\nwhile (s.length < 1000) s = s + s;\nconsole.log(s.length);") "1024\n[exit 0]"
 
 let () =

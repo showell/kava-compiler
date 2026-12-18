@@ -314,7 +314,7 @@ let heap_init cap =
     ]
 
 (* rt.allocate: a block for rdi bytes of value of kind rsi, its value's
-   address in rax (the block's + 8). Spoils rcx, rdx, r8, r9. *)
+   address in rax (the block's + 8). Spoils rcx, rdx, rsi, r8, r9. *)
 let allocate =
   Assembly.
     [
