@@ -54,12 +54,7 @@ each layer, so two backends may meet one obligation two different ways.
 That is not duplication. Backend independence (the middle holds intent,
 each backend chooses its encodings) depends on it.
 
-The worked example: String_counts' header lists every backend's
-obligations, the one list. Obligation 2 says no drop may meet a string its
-path never made. x86 drops what a skipped branch made at that branch's end.
-wasm zeroes its locals and drops at the statement's end, where a drop
-skips 0. Both meet the obligation, neither copies the other, and making
-them match would be a change with no fact behind it.
+docs/WORKED_EXAMPLES.md shows these rules on real cases.
 
 ## Changes need facts
 
