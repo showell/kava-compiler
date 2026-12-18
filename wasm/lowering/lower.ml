@@ -1106,7 +1106,8 @@ let owner_released ctx binding =
       add ctx (Wasm_instr.I64_const 0L);
       place_written ctx place
 
-(* ---- Counted strings (String_counts; Frees_runtime's counts). ---- *)
+(* ---- Counted strings (String_counts; Frees_runtime's counts): its
+   header's BACKENDS' OBLIGATIONS, the one list, carried out here. ---- *)
 
 let counts ctx = match ctx.shared.frees with Some f -> f.counts | None -> String_counts.none
 

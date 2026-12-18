@@ -45,17 +45,49 @@
    Moved from wasm's lowering into lowering_facts (the x86 X3 design's
    step 9): what it asked of wasm's modules is a parameter each backend
    answers (in_reset_pass, scalar_replaced, answers, is_constant_text).
-   BACKENDS' OBLIGATIONS, for these counts to hold: a slot is released
-   exactly at is_slotted_site's points (each return of its function and the
-   end of the statement the rule names, no earlier and no later), since a
-   local is Borrowed when its value's site keeps a slot; a holder count
-   changes only where an action says (Share, Drop_after, Held,
-   Share_drop_after, Share_held); a constant (a text in the read-only
-   image, is_constant_text) is never counted or freed; and a growth's old
-   items block is freed by the growth itself, never by a fact. Answering
-   in_reset_pass false makes more strings Owned, which costs counts only.
-   A backend that keeps no slots (keeps_slots false: x86) has no site
-   slotted, so every new string is Owned and its count alone frees it. *)
+   BACKENDS' OBLIGATIONS (the one list: wasm's Lower and x86's Walk each
+   carry out exactly these; Steve 12-18: facts next to obligations). The
+   facts above hold only if every backend:
+   1. carries out each string node's action (action) where the node's
+      value is made, and changes a holder count nowhere else;
+   2. drops a statement's temporaries (Drop_after, Share_drop_after) at
+      the end of each part parts(s) names, in the order it runs them: an
+      expression statement's expression, a declaration, a test, an update,
+      a returned value (before the releases of 4), a for-of's iterable, a
+      switch's discriminant and each case's test; a part some paths skip
+      (a conditional's arm, a logical's right side) drops what it made on
+      its own path before the paths join (x86's region; wasm's locals start
+      at 0 and are zeroed once dropped);
+   3. holds each Held and Share_held value, and each Holding local, in its
+      scope (a block, a function, an inlined copy, a for with its init, a
+      for-of's trip, a switch and each of its cases), dropped at the
+      scope's falling end;
+   4. on every way out (break, continue, return, a copy's return) drops
+      what each scope it leaves holds, no scope it stays in;
+   5. writes a counted name (is_counted_name: a Holding local, a global)
+      with the old string dropped after the new took its unit, and a
+      string item stored over an old one likewise; a Holding parameter
+      takes its unit at its function's entry (a copy's too: a Fresh one);
+   6. writes an Owned conditional (is_owned_conditional) as a branch, never
+      a select; carries out a counted name's append_plan as planned, the
+      old held while the right side runs (old_held, is_target_read_held);
+   7. drops each string it makes itself (an integer's or a number's text, a
+      join's own operand) once used, never giving it a node's action;
+   8. refuses what these facts don't read: a form Facts_refusal names, and
+      a string assignment used as a value (String_counts reads a
+      statement's own assignment alone: one inside an expression has no
+      action and gives its name no value);
+   9. releases a slot exactly at is_slotted_site's points (each return of
+      its function and the end of the statement the rule names, no earlier
+      and no later), since a local is Borrowed when its value's site keeps
+      a slot; a backend that keeps no slots (keeps_slots false: x86) has no
+      site slotted, so every new string is Owned and its count alone frees
+      it;
+   10. never counts or frees a constant (a text in the read-only image,
+      is_constant_text), and frees a growth's old items block in the growth
+      itself, never by a fact.
+   Answering in_reset_pass false makes more strings Owned, which costs
+   counts only. *)
 
 open Ast
 

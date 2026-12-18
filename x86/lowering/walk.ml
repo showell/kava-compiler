@@ -349,10 +349,11 @@ let read ctx binding position : value =
 let integer_variable ctx binding : Ir.integer option =
   match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with Some (Integer_local r) -> Some r | _ -> None
 
-(* ---- Counted strings (String_counts; the X3 design's step 10): each
-   string node's action carried out where it is made, a statement's
-   temporaries dropped at its end, a scope's strings at its end and at
-   every way out of it. Runtime's rt.text_shared and rt.text_dropped keep
+(* ---- Counted strings (String_counts; the X3 design's step 10): its
+   header's BACKENDS' OBLIGATIONS, the one list, carried out here: each
+   string node's action where it is made, a statement's temporaries
+   dropped at its end, a scope's strings at its end and at every way out
+   of it. Runtime's rt.text_shared and rt.text_dropped keep
    every register and skip a constant (below rt.heap_base). ---- *)
 
 (* [r] in a variable of its own, so a later write to the name it came from
