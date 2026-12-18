@@ -12,7 +12,7 @@
  (name test_middle)
  (modules test_middle)
  (deps (glob_files_rec ../test_programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
- (libraries harness roc compiler middle tree_invariants strip_refusals vm)
+ (libraries harness middle_pins roc compiler middle tree_invariants strip_refusals vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing leaves' unit cases (test_typing.ml): the Roc test blocks of
@@ -30,7 +30,7 @@
 (test
  (name test_unions)
  (modules test_unions)
- (libraries harness compiler middle)
+ (libraries harness middle_pins compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing walk's pins (test_typing_walk.ml): each beside its near
@@ -71,7 +71,7 @@
 (test
  (name test_long_inputs)
  (modules test_long_inputs)
- (libraries harness compiler middle tree_invariants)
+ (libraries harness middle_pins compiler middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The ops rope Compile emits (vm/emitted_ops.ml): long ropes either way,
@@ -324,4 +324,12 @@
  (name wasm_pins)
  (modules wasm_pins)
  (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The middle tests' outcomes of a pin (middle_pins.ml): a place, the
+; ownership rules' Found or refusal, and the owned program's.
+(library
+ (name middle_pins)
+ (modules middle_pins)
+ (libraries compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

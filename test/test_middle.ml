@@ -1,6 +1,7 @@
 open Harness
 
 open Middle
+open Middle_pins
 
 let span start stop : Edits.span = { start; stop }
 
@@ -618,27 +619,6 @@ let () =
   check "near miss: with its own scope open at the `try`, it is maybe spent in the catch"
     (status_of (Ownership_paths.caught_path ~tried:nothing_out ~flow:{ path = Ownership_paths.empty_path; walk = inner } ~spent_before:before) 2 = Some (Maybe_spent 5))
 
-let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
-
-let ownership_outcome text =
-  match Kava_reader.read ~file:"t.kava" text with
-  | Error refusal -> "reader: " ^ refusal.why
-  | Ok reader -> (
-    let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
-    match Ownership.parse_blanked reader Expects_as_code with
-    | Error refusal -> refused refusal
-    | Ok tree -> (
-      match Expects_read_only.expects_read_only reader tree.tree with
-      | Error refusal -> refused refusal
-      | Ok () -> (
-        match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
-        | Error refusal -> refused refusal
-        | Ok found ->
-          let places items = String.concat "," (List.map place items) in
-          Printf.sprintf "moves [%s] appends [%s] takes [%s]" (places found.moves)
-            (String.concat "," (List.map (fun (a : Ownership_facts.append) -> place a.name ^ "+" ^ place a.operator) found.appends))
-            (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes)))))
-
 let handovers_outcome text =
   match Kava_reader.read ~file:"t.kava" text with
   | Error refusal -> "reader: " ^ refusal.why
@@ -1053,11 +1033,6 @@ let () =
   same "a number as an index is refused" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped Number) "n" ]))
     "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `toI64(...)`";
   same "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
-
-let found_of_outcome text =
-  match Kava_program.owned ~file:"t.kava" text with
-  | Ok _ -> "found"
-  | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
 
 let () =
   let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nconsole.log(total(2));\n" in

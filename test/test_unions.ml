@@ -1,8 +1,7 @@
 open Harness
 
 open Middle
-
-let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
+open Middle_pins
 
 let outcome text =
   match Kava_program.typed ~file:"t.kava" text with
