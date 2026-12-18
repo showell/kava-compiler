@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	early-calls	99	9	`label` is written here, but it is declared in another case of this switch, `case "x":` (line 96): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `label` above the switch

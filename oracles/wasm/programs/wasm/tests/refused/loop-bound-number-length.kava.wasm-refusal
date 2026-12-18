@@ -1,2 +1,2 @@
-js-to-wasm: kava: type: `i < o.length` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(i)`) (line 8, column 37)
+js-to-wasm: kava: type: `i < o.length` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`) (line 8, column 37)
 [exit 1]

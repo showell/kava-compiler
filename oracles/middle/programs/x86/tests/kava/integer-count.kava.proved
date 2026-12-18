@@ -1,12 +1,2 @@
 kava-proved 1
-judged	true
-traps	1
-trap	0	7	12	Overflow	i32
-declared-fields	0
-bindings	1
-binding	0	6	13	i32
-expressions	2
-expression	0	7	12	Binary	i32
-expression	1	9	15	Call	i32
-signatures	1
-signature	0	6	1	"sq"	Proved(i32)	[("n", Proved(i32))]
+refused	typing	9	13	type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)

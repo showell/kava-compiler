@@ -27,12 +27,11 @@
 
 ; Which strip refusals the reader strips compare holds end to end
 ; (strip_refusals.ml), a library so the unit tests (test/test_middle.ml)
-; can hold its rule; with it, the corpus programs kava refuses beyond the
-; Roc's oracles (beyond_roc.ml), which the middle's compares count apart.
+; can hold its rule.
 (library
  (name strip_refusals)
  (wrapped false)
- (modules strip_refusals beyond_roc)
+ (modules strip_refusals)
  (libraries middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

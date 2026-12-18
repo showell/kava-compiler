@@ -1,0 +1,1 @@
+kava: `label` is written here, but it is declared in another case of this switch, `case "x":` (line 96): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `label` above the switch (line 99, column 9)

@@ -1956,16 +1956,6 @@ let () =
   ()
 
 let () =
-  let path = "oracles/middle/programs/kava/tests/refused/type-mixed.kava" in
-  let roc = "kava: type: `a + b` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`)" in
-  same "Beyond_roc: a listed program's oracle gets kava's words, Typing_texts.i64_to_number_why"
-    (Beyond_roc.as_held ~path roc)
-    ("kava: type: `a + b` adds i64 and number, and " ^ Typing_texts.i64_to_number_why ^ ": convert one (`toNumber(a)`)");
-  check "Beyond_roc: a listed program's oracle without the Roc's text fails as a stale entry"
-    (match Beyond_roc.as_held ~path "kava: type: something else" with _ -> false | exception Failure _ -> true);
-  same "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"kava/tests/not-listed.kava" roc) roc
-
-let () =
   let outcome text =
     match Kava_program.typed ~file:"t.kava" text with
     | Ok _ -> "accepted"

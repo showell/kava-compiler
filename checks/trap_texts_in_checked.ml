@@ -55,17 +55,17 @@ let passed_text = function Quoted_and_place text | Place_alone text -> text | No
 
 let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) result) =
   let proved =
-    match Strip_refusals.proved_outcome (Beyond_roc.as_held ~path (read (path ^ ".proved"))) with
+    match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
     | Some proved -> proved
     | None ->
       Printf.printf "trap texts: %s.proved is no `kava-proved 1` oracle\n" path;
       exit 2
   in
   let middle = match port with Error (r : Middle.Refusal.t) -> Some (Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column) | Ok _ -> None in
-  Strip_refusals.verdict ~strip:(Beyond_roc.as_held ~path (read (path ^ ".checked.refusal"))) ~proved ~middle
+  Strip_refusals.verdict ~strip:(read (path ^ ".checked.refusal")) ~proved ~middle
 
 let checked_builds folder =
-  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and beyond = ref 0 and no_checked_build = ref 0 in
+  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and no_checked_build = ref 0 in
   List.iter
     (fun path ->
       let file = Filename.basename path in
@@ -78,7 +78,6 @@ let checked_builds folder =
         | Later_cost | Later_contracts -> incr later_layer
         | Matched _ -> incr refused_alike
         | Differs | Oracles_apart -> differ path ("checked mode refused it, and the port doesn't say so: " ^ String.trim (read (path ^ ".checked.refusal"))))
-      | Ok (Error (refusal : Middle.Refusal.t)) when Beyond_roc.is_beyond ~path ~step:(Middle.Refusal.step_word refusal.rule) ~why:refusal.why -> incr beyond
       | Ok (Error (refusal : Middle.Refusal.t)) -> differ path ("the port refuses what checked mode built: " ^ refusal.why)
       | Ok (Ok program) ->
         incr checked_programs;
@@ -95,8 +94,8 @@ let checked_builds folder =
           wanted;
         List.iter (fun got -> if not (List.mem got wanted) then differ path ("its .checked.js passes strings no trap gives: " ^ passed_text got)) found)
     (Corpus.programs folder ~marker:".proved");
-  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc); %d with no checked build" !held !with_texts
-    !checked_programs !no_text !refused_alike !later_layer !beyond !no_checked_build
+  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d with no checked build" !held !with_texts
+    !checked_programs !no_text !refused_alike !later_layer !no_checked_build
 
 let is_message line (messages : Middle.Trap_texts.messages) : bool =
   match messages with

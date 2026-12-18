@@ -14,10 +14,6 @@ let middle_strip ~file text =
     | Strip_text js -> Strip js
   with e -> Broke (Printexc.to_string e)
 
-let is_beyond ~path line : bool =
-  let why = if String.starts_with ~prefix:"kava: " line then String.sub line 6 (String.length line - 6) else line in
-  Beyond_roc.is_beyond_text ~path ~why
-
 let () =
   match Sys.argv with
   | [| _; folder |] | [| _; folder; "take" |] ->
@@ -26,7 +22,7 @@ let () =
     let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let all = programs folder in
     let texts = ref 0 and texts_matched = ref 0 and refusals = ref 0 and refusals_matched = ref 0 in
-    let later_cost = ref 0 and later_contracts = ref 0 and beyond = ref 0 and differing = ref [] in
+    let later_cost = ref 0 and later_contracts = ref 0 and differing = ref [] in
     let differs path detail = differing := (path, detail) :: !differing in
     let first_difference path oracle got =
       match Oracle_compare.first_difference oracle got with
@@ -39,15 +35,14 @@ let () =
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
         incr (if oracle_is_refusal then refusals else texts);
-        let oracle = if oracle_is_refusal then Beyond_roc.as_held ~path (read refusal) else if Sys.file_exists js then read js else "(no strip oracle)\n" in
+        let oracle = if oracle_is_refusal then read refusal else if Sys.file_exists js then read js else "(no strip oracle)\n" in
         match got with
         | Broke why -> differs path ("the middle broke: " ^ why)
         | Strip got when not oracle_is_refusal -> if got = oracle then (sorted path "strip text"; incr texts_matched) else first_difference path oracle got
-        | Refusal got when (not oracle_is_refusal) && is_beyond ~path got -> sorted path "refused beyond the Roc"; incr beyond
         | Refusal got when not oracle_is_refusal -> first_difference path oracle got
         | Strip _ | Refusal _ -> (
           let proved =
-            match Strip_refusals.proved_outcome (Beyond_roc.as_held ~path (read (path ^ ".proved"))) with
+            match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
             | Some proved -> proved
             | None ->
               Printf.printf "strip: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
@@ -64,8 +59,8 @@ let () =
     let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "strip_outcomes.txt") !outcomes in
     List.iter (fun line -> differs line ("its outcome moved; this run's outcomes: " ^ written)) moved;
     let differing = List.rev !differing in
-    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d refusals a later layer, not compared (%d cost (U6), %d contracts (U7)); %d refused beyond the Roc (Beyond_roc); %d differ\n" !texts_matched !texts !refusals_matched !refusals
-      (!later_cost + !later_contracts) !later_cost !later_contracts !beyond (List.length differing);
+    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d refusals a later layer, not compared (%d cost (U6), %d contracts (U7)); %d differ\n" !texts_matched !texts !refusals_matched !refusals
+      (!later_cost + !later_contracts) !later_cost !later_contracts (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

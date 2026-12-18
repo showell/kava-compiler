@@ -1376,7 +1376,7 @@ oracles/middle/programs/x86/tests/class-methods.kava	strip text
 oracles/middle/programs/x86/tests/class-shadow.kava	strip text
 oracles/middle/programs/x86/tests/classes.kava	strip text
 oracles/middle/programs/x86/tests/closures.kava	strip text
-oracles/middle/programs/x86/tests/coercion.kava	refused beyond the Roc
+oracles/middle/programs/x86/tests/coercion.kava	refused alike
 oracles/middle/programs/x86/tests/collections-big.kava	strip text
 oracles/middle/programs/x86/tests/collections-fast.kava	strip text
 oracles/middle/programs/x86/tests/collections-hashed.kava	strip text
@@ -1430,8 +1430,8 @@ oracles/middle/programs/x86/tests/integers.kava	strip text
 oracles/middle/programs/x86/tests/join-deep-caught.kava	strip text
 oracles/middle/programs/x86/tests/join.kava	strip text
 oracles/middle/programs/x86/tests/kava/boxed-owned.kava	strip text
-oracles/middle/programs/x86/tests/kava/integer-count-nested.kava	refused beyond the Roc
-oracles/middle/programs/x86/tests/kava/integer-count.kava	refused beyond the Roc
+oracles/middle/programs/x86/tests/kava/integer-count-nested.kava	refused alike
+oracles/middle/programs/x86/tests/kava/integer-count.kava	refused alike
 oracles/middle/programs/x86/tests/kept-hashes.kava	strip text
 oracles/middle/programs/x86/tests/kinds-many-callers.kava	strip text
 oracles/middle/programs/x86/tests/kinds-result-into-parameter.kava	strip text
@@ -1483,7 +1483,7 @@ oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-length-near-heap.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-length-past-heap.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-method.kava	strip text
-oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused beyond the Roc
+oracles/middle/programs/x86/tests/refused/assigned-unready.kava	refused alike
 oracles/middle/programs/x86/tests/refused/bitwise-not-boolean.kava	strip text
 oracles/middle/programs/x86/tests/refused/bitwise-string.kava	strip text
 oracles/middle/programs/x86/tests/refused/bitwise-value-boolean.kava	strip text

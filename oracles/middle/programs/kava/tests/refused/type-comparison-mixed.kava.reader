@@ -1,13 +1,13 @@
 kava-reader 1
 file	"type-comparison-mixed.kava"
 strip_edits	2
-strip_edits	0	{start=274, end=279, text=""}
-strip_edits	1	{start=292, end=300, text=""}
+strip_edits	0	{start=327, end=332, text=""}
+strip_edits	1	{start=345, end=353, text=""}
 checked_edits	4
-checked_edits	0	{start=274, end=279, text=""}
-checked_edits	1	{start=284, end=284, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (type-comparison-mixed.kava, line 4)\");"}
-checked_edits	2	{start=292, end=300, text=""}
-checked_edits	3	{start=307, end=307, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (type-comparison-mixed.kava, line 5)\");"}
+checked_edits	0	{start=327, end=332, text=""}
+checked_edits	1	{start=337, end=337, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (type-comparison-mixed.kava, line 4)\");"}
+checked_edits	2	{start=345, end=353, text=""}
+checked_edits	3	{start=360, end=360, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (type-comparison-mixed.kava, line 5)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}

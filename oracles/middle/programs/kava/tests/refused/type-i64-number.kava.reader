@@ -1,13 +1,13 @@
 kava-reader 1
 file	"type-i64-number.kava"
 strip_edits	2
-strip_edits	0	{start=336, end=341, text=""}
-strip_edits	1	{start=354, end=362, text=""}
+strip_edits	0	{start=389, end=394, text=""}
+strip_edits	1	{start=407, end=415, text=""}
 checked_edits	4
-checked_edits	0	{start=336, end=341, text=""}
-checked_edits	1	{start=346, end=346, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (type-i64-number.kava, line 5)\");"}
-checked_edits	2	{start=354, end=362, text=""}
-checked_edits	3	{start=367, end=367, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-i64-number.kava, line 6)\");"}
+checked_edits	0	{start=389, end=394, text=""}
+checked_edits	1	{start=399, end=399, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (type-i64-number.kava, line 5)\");"}
+checked_edits	2	{start=407, end=415, text=""}
+checked_edits	3	{start=420, end=420, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-i64-number.kava, line 6)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="n", index=1, line=5, column=7, role=Bound, code=Ordinary}
