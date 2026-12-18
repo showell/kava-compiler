@@ -1,21 +1,6 @@
+open Harness
+
 open Middle
-
-let failures = ref 0
-let checks = ref 0
-
-let check name ok =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" name
-  end
-
-let same_text name actual expected =
-  incr checks;
-  if actual <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got:      %S\n  expected: %S\n" name actual expected
-  end
 
 let stack_mark_kb () =
   let status = In_channel.with_open_bin "/proc/self/status" In_channel.input_all in
@@ -40,7 +25,7 @@ let held name ok =
   stack_held_after name
 
 let held_text name actual expected =
-  same_text name actual expected;
+  same name actual expected;
   stack_held_after name
 
 let repeated count ~between piece =
@@ -230,5 +215,4 @@ let () =
   held_text (Printf.sprintf "a %d-long left-deep `+` chain holds" n) (spans_outcome ("x = " ^ repeated n ~between:" + " (fun _ -> "1") ^ ";\n")) "holds"
 
 let () =
-  Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "LONG INPUTS"

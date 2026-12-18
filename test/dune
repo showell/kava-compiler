@@ -1,7 +1,7 @@
 (tests
  (names test_roc test_compiler)
  (modules test_roc test_compiler)
- (libraries roc compiler)
+ (libraries harness roc compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The hand-written middle's unit tests (middle/): its own stanza, for its
@@ -12,7 +12,7 @@
  (name test_middle)
  (modules test_middle)
  (deps (glob_files_rec ../test_programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
- (libraries roc compiler middle tree_invariants strip_refusals vm)
+ (libraries harness roc compiler middle tree_invariants strip_refusals vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing leaves' unit cases (test_typing.ml): the Roc test blocks of
@@ -30,7 +30,7 @@
 (test
  (name test_unions)
  (modules test_unions)
- (libraries compiler middle)
+ (libraries harness compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing walk's plants (test_typing_walk.ml): each beside its near
@@ -38,7 +38,7 @@
 (test
  (name test_typing_walk)
  (modules test_typing_walk)
- (libraries compiler middle)
+ (libraries harness compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The VM's printing of values, run through js-vm's body (vm_commands).
@@ -61,7 +61,7 @@
 (test
  (name test_text_value)
  (modules test_text_value)
- (libraries roc vm)
+ (libraries harness roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The front end and the middle on big flat inputs (test_long_inputs.ml): a
@@ -71,7 +71,7 @@
 (test
  (name test_long_inputs)
  (modules test_long_inputs)
- (libraries compiler middle tree_invariants)
+ (libraries harness compiler middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The ops rope Compile emits (vm/emitted_ops.ml): long ropes either way,
@@ -87,7 +87,7 @@
 (test
  (name test_js_word)
  (modules test_js_word)
- (libraries vm)
+ (libraries harness vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Array indices and split's limit past a 31- or 32-bit int, run on the VM
@@ -104,7 +104,7 @@
 (test
  (name test_properties)
  (modules test_properties)
- (libraries roc vm)
+ (libraries harness roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; An array's items (vm/heap.ml's Heap.Items): a random walk of writes,
@@ -113,7 +113,7 @@
 (test
  (name test_items)
  (modules test_items)
- (libraries roc vm)
+ (libraries harness roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The wasm backend's encoder (wasm/): Wasm.roc's and Names.roc's expects
@@ -122,7 +122,7 @@
 (test
  (name test_wasm_encode)
  (modules test_wasm_encode)
- (libraries wasm_backend)
+ (libraries harness wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The machine's number slots (vm/machine.ml): numbers the value stack holds
@@ -130,7 +130,7 @@
 (test
  (name test_number_slots)
  (modules test_number_slots)
- (libraries roc compiler vm)
+ (libraries harness roc compiler vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The wasm lowering's refusals (wasm/lowering/): a plant for each "not
@@ -138,7 +138,7 @@
 (test
  (name test_wasm_lowering)
  (modules test_wasm_lowering)
- (libraries lowering_facts wasm_lowering)
+ (libraries harness lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The string counts' invariants (lowering_facts/string_counts.ml,
@@ -148,7 +148,7 @@
 (test
  (name test_wasm_string_counts)
  (modules test_wasm_string_counts)
- (libraries wasm_backend wasm_lowering)
+ (libraries harness wasm_backend wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Map and Set in the wasm lowering (lowering_facts/map_forms.ml,
@@ -157,7 +157,7 @@
 (test
  (name test_wasm_maps)
  (modules test_wasm_maps)
- (libraries wasm_lowering wasm_backend)
+ (libraries harness wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The inliner (lowering_facts/inlining.ml): each verdict beside its
@@ -167,7 +167,7 @@
  (name test_lowering_facts_inlining)
  (modules test_lowering_facts_inlining)
  (deps ../benchmark_kava_programs/nibble_machine.kava ../test_programs/wasm/plants/trap-inline-hot-cold-copies.kava)
- (libraries lowering_facts wasm_lowering wasm_backend middle)
+ (libraries harness lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Narrow_division (wasm/lowering/narrow_division.ml): each division's
@@ -176,7 +176,7 @@
 (test
  (name test_wasm_narrow_division)
  (modules test_wasm_narrow_division)
- (libraries lowering_facts wasm_lowering wasm_backend middle)
+ (libraries harness lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Loop_spans (lowering_facts/loop_spans.ml): each verdict beside its near
@@ -184,7 +184,7 @@
 (test
  (name test_lowering_facts_loop_spans)
  (modules test_lowering_facts_loop_spans)
- (libraries lowering_facts wasm_lowering middle)
+ (libraries harness lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Small_products (lowering_facts/small_products.ml): each kind of bounded
@@ -193,7 +193,7 @@
 (test
  (name test_lowering_facts_small_products)
  (modules test_lowering_facts_small_products)
- (libraries wasm_lowering)
+ (libraries harness wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 lowering (x86/lowering/): plants compiled, run and held to what
@@ -202,7 +202,7 @@
 (test
  (name test_x86_lowering)
  (modules test_x86_lowering)
- (libraries x86_lowering)
+ (libraries harness x86_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; If_conversion (lowering_facts/if_conversion.ml): each converted shape
@@ -211,7 +211,7 @@
 (test
  (name test_lowering_facts_if_conversion)
  (modules test_lowering_facts_if_conversion)
- (libraries wasm_lowering wasm_backend)
+ (libraries harness wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Outlining (wasm/lowering/outlining.ml): each rule beside its near miss,
@@ -221,7 +221,7 @@
  (modules test_wasm_outlining)
  (deps ../benchmark_kava_programs/nibble_machine.kava ../benchmark_kava_programs/squares_race.kava ../benchmark_kava_programs/rocco.kava
   (glob_files ../test_programs/wasm/plants/outlining-*.kava))
- (libraries wasm_lowering wasm_backend middle)
+ (libraries harness wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Wrapped_remainders (wasm/lowering/wrapped_remainders.ml): which loop
@@ -232,7 +232,7 @@
  (name test_wasm_wrapped_remainders)
  (modules test_wasm_wrapped_remainders)
  (deps ../test_programs/wasm/plants/wrapped-remainders.kava ../test_programs/wasm/plants/wrapped-remainders-exits.kava)
- (libraries lowering_facts wasm_lowering wasm_backend middle)
+ (libraries harness lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Range_facts (lowering_facts/range_facts.ml): each fact beside its near
@@ -241,7 +241,7 @@
 (test
  (name test_lowering_facts_range_facts)
  (modules test_lowering_facts_range_facts)
- (libraries lowering_facts wasm_lowering middle)
+ (libraries harness lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,
@@ -251,7 +251,7 @@
  (name test_wasm_unrolled_loops)
  (modules test_wasm_unrolled_loops)
  (deps ../test_programs/wasm/plants/unroll-items.kava)
- (libraries lowering_facts wasm_lowering middle compiler)
+ (libraries harness lowering_facts wasm_lowering middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
@@ -259,7 +259,7 @@
 (test
  (name test_wasm_counter)
  (modules test_wasm_counter)
- (libraries wasm_backend)
+ (libraries harness wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Tagged unions on wasm (test_wasm_unions.ml): the union record, its tag
@@ -269,7 +269,7 @@
 (test
  (name test_wasm_unions)
  (modules test_wasm_unions)
- (libraries lowering_facts wasm_lowering middle)
+ (libraries harness lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The memory facts' escapes and liveness (lowering_facts/escapes.ml,
@@ -282,7 +282,7 @@
  (modules test_wasm_escapes)
  (deps ../benchmark_kava_programs/rocco.kava ../test_programs/canvas/campfire_page.kava
   ../test_programs/canvas/queens_page.kava ../test_programs/canvas/corner_page.kava)
- (libraries lowering_facts wasm_lowering growth_shapes)
+ (libraries harness lowering_facts wasm_lowering growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Workloads at sizes (growth_counted.ml), each counted alone under
@@ -301,4 +301,11 @@
 (library
  (name growth_shapes)
  (modules growth_shapes)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The tests' shared counting and report (harness.ml): a check, a
+; compare, and the line each test ends on.
+(library
+ (name harness)
+ (modules harness)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

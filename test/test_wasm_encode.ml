@@ -1,14 +1,6 @@
+open Harness
+
 open Wasm_backend
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let hex_text bytes =
   let out = Buffer.create (3 * String.length bytes) in
@@ -17,13 +9,6 @@ let hex_text bytes =
       Buffer.add_string out (Printf.sprintf "%02x" (Char.code c)))
     bytes;
   Buffer.contents out
-
-let check_hex what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
 
 let written write value =
   let buffer = Buffer.create 16 in
@@ -46,16 +31,16 @@ let code ?(locals = []) ?name body : Wasm_module.code =
 
 let modules () =
   let open Wasm_module in
-  check_hex "a module with nothing in it is the magic and the version" (hex_text (Encode.module_bytes empty))
+  same "a module with nothing in it is the magic and the version" (hex_text (Encode.module_bytes empty))
     "00 61 73 6d 01 00 00 00";
-  check_hex "one function exported as f, doing nothing"
+  same "one function exported as f, doing nothing"
     (hex_text (Encode.module_bytes { empty with
                                      types = [ { parameters = []; results = [] } ];
                                      codes = [ code [] ];
                                      exports = [ { export_name = "f"; target = Function (func 0) } ] }))
     (String.concat " " [ "00 61 73 6d 01 00 00 00"; "01 04 01 60 00 00"; "03 02 01 00"; "07 05 01 01 66 00 00";
                          "0a 04 01 02 00 0b" ]);
-  check_hex "an import, a memory exported, and a data segment"
+  same "an import, a memory exported, and a data segment"
     (sections_hex { empty with
                     types = [ { parameters = [ I32 ]; results = [ I64 ] } ];
                     function_imports = [ { module_name = "m"; name = "g"; type_index = type_index 0 } ];
@@ -64,7 +49,7 @@ let modules () =
                     data_segments = [ { data_offset = i32 16; bytes = "ok" } ] })
     (String.concat " " [ "01 06 01 60 01 7f 01 7e"; "02 07 01 01 6d 01 67 00 00"; "05 03 01 00 02";
                          "07 07 01 03 6d 65 6d 02 00"; "0b 08 01 00 41 10 0b 02 6f 6b" ]);
-  check_hex "a call through a table: the table before the elements, the elements before the code"
+  same "a call through a table: the table before the elements, the elements before the code"
     (sections_hex { empty with
                     types = [ { parameters = []; results = [ I32 ] } ];
                     codes = [ code [ I32_const (i32 7) ];
@@ -73,12 +58,12 @@ let modules () =
                     element_segments = [ { element_offset = i32 0; functions = [ func 0 ] } ] })
     (String.concat " " [ "01 05 01 60 00 01 7f"; "03 03 02 00 00"; "04 04 01 70 00 01"; "09 07 01 00 41 00 0b 01 00";
                          "0a 0e 02 04 00 41 07 0b 07 00 41 00 11 00 00 0b" ]);
-  check_hex "two globals: a mutable i64 of -1, a constant f64 of 1.5"
+  same "two globals: a mutable i64 of -1, a constant f64 of 1.5"
     (sections_hex { empty with
                     globals = [ { mutability = Mutable; initial_value = Initial_i64 (-1L) };
                                 { mutability = Constant; initial_value = Initial_f64 1.5 } ] })
     (String.concat " " [ "06 12 02"; "7e 01 42 7f 0b"; "7c 00 44 00 00 00 00 00 00 f8 3f 0b" ]);
-  check_hex "a body with a block, a loop and an if, each closed by End (its i32s one group)"
+  same "a body with a block, a loop and an if, each closed by End (its i32s one group)"
     (hex_text (written Encode.write_code_entry
                  (code ~locals:[ I32; I32 ]
                     [ I32_const (i32 3); Local_set (local 0);
@@ -90,10 +75,10 @@ let modules () =
                       I32_const (i32 1); Local_set (local 1); End ])))
     ("26 " ^ String.concat " " [ "01 02 7f"; "41 03 21 00"; "02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b";
                                  "20 00 45 04 40 41 01 21 01 0b 0b" ]);
-  check_hex "a code entry: its size, its locals one group each, its body and end"
+  same "a code entry: its size, its locals one group each, its body and end"
     (hex_text (written Encode.write_code_entry (code ~locals:[ I32; F64 ] [ Local_get (local 0); Drop ])))
     "09 02 01 7f 01 7c 20 00 1a 0b";
-  check_hex "a name is its UTF-8 bytes after their count, which is not its letters'"
+  same "a name is its UTF-8 bytes after their count, which is not its letters'"
     (hex_text (written Encode.write_name "\xc3\xa9")) "02 c3 a9"
 
 let instructions () =
@@ -152,7 +137,7 @@ let instructions () =
     Memory_copy, "fc 0a 00 00";
   ] in
   List.iter (fun (instruction, expected) ->
-      check_hex ("instruction " ^ expected) (instruction_hex instruction) expected)
+      same ("instruction " ^ expected) (instruction_hex instruction) expected)
     cases
 
 let bytes_hex list = hex_text (String.concat "" (List.rev (List.rev_map (fun b -> String.make 1 (Char.chr b)) list)))
@@ -161,28 +146,28 @@ let repeated count byte = String.concat " " (List.init count (fun _ -> Printf.sp
 let leb128 () =
   let unsigned value = hex_text (written Leb.write_unsigned value) in
   let signed value = hex_text (written Leb.write_signed value) in
-  check_hex "unsigned 0" (unsigned 0L) "00";
-  check_hex "unsigned 127" (unsigned 127L) "7f";
-  check_hex "unsigned 128" (unsigned 128L) (bytes_hex [ 0x80; 0x01 ]);
-  check_hex "unsigned 16383" (unsigned 16383L) "ff 7f";
-  check_hex "unsigned 16384" (unsigned 16384L) "80 80 01";
-  check_hex "unsigned 624485, the specification's example" (unsigned 624485L) "e5 8e 26";
-  check_hex "unsigned 2^64 - 1" (unsigned (-1L)) (repeated 9 0xFF ^ " 01");
-  check_hex "unsigned appends: after 0xAA, 1"
+  same "unsigned 0" (unsigned 0L) "00";
+  same "unsigned 127" (unsigned 127L) "7f";
+  same "unsigned 128" (unsigned 128L) (bytes_hex [ 0x80; 0x01 ]);
+  same "unsigned 16383" (unsigned 16383L) "ff 7f";
+  same "unsigned 16384" (unsigned 16384L) "80 80 01";
+  same "unsigned 624485, the specification's example" (unsigned 624485L) "e5 8e 26";
+  same "unsigned 2^64 - 1" (unsigned (-1L)) (repeated 9 0xFF ^ " 01");
+  same "unsigned appends: after 0xAA, 1"
     (hex_text (let buffer = Buffer.create 4 in Buffer.add_char buffer '\xAA'; Leb.write_unsigned buffer 1L; Buffer.contents buffer))
     "aa 01";
-  check_hex "signed 0" (signed 0L) "00";
-  check_hex "signed 63" (signed 63L) "3f";
-  check_hex "signed 64" (signed 64L) "c0 00";
-  check_hex "signed 127" (signed 127L) "ff 00";
-  check_hex "signed 128" (signed 128L) "80 01";
-  check_hex "signed -1" (signed (-1L)) "7f";
-  check_hex "signed -64" (signed (-64L)) "40";
-  check_hex "signed -65" (signed (-65L)) "bf 7f";
-  check_hex "signed -128" (signed (-128L)) "80 7f";
-  check_hex "signed -123456" (signed (-123456L)) "c0 bb 78";
-  check_hex "signed 2^63 - 1" (signed Int64.max_int) (repeated 9 0xFF ^ " 00");
-  check_hex "signed -2^63" (signed Int64.min_int) (repeated 9 0x80 ^ " 7f")
+  same "signed 0" (signed 0L) "00";
+  same "signed 63" (signed 63L) "3f";
+  same "signed 64" (signed 64L) "c0 00";
+  same "signed 127" (signed 127L) "ff 00";
+  same "signed 128" (signed 128L) "80 01";
+  same "signed -1" (signed (-1L)) "7f";
+  same "signed -64" (signed (-64L)) "40";
+  same "signed -65" (signed (-65L)) "bf 7f";
+  same "signed -128" (signed (-128L)) "80 7f";
+  same "signed -123456" (signed (-123456L)) "c0 bb 78";
+  same "signed 2^63 - 1" (signed Int64.max_int) (repeated 9 0xFF ^ " 00");
+  same "signed -2^63" (signed Int64.min_int) (repeated 9 0x80 ^ " 7f")
 
 let name_section () =
   let open Wasm_module in
@@ -200,10 +185,10 @@ let name_section () =
     let past = String.length unnamed in
     hex_text (String.sub bytes past (String.length bytes - past))
   in
-  check_hex "the name section of f and main after two imports"
+  same "the name section of f and main after two imports"
     (named [ code ~name:"f" []; code ~name:"main" [] ])
     "00 11 04 6e 61 6d 65 01 0a 02 02 01 66 03 04 6d 61 69 6e";
-  check_hex "a runtime routine after them is function 4, runtime.r"
+  same "a runtime routine after them is function 4, runtime.r"
     (named [ code ~name:"f" []; code ~name:"main" []; code ~name:"runtime.r" [] ])
     ("00 1c 04 6e 61 6d 65 01 15 03 02 01 66 03 04 6d 61 69 6e 04 09 " ^ hex_text "runtime.r")
 
@@ -222,11 +207,11 @@ let own_rules () =
   check "a branch past the body is refused" (is_refused (fun () -> written Encode.write_code_entry (code [ Br 1 ])));
   check "near miss: a branch to the body itself (depth 0, nothing open) is written"
     (hex_text (written Encode.write_code_entry (code [ Br 0 ])) = "04 00 0c 00 0b");
-  check_hex "locals i32 i32 f64 i32 are three groups: 2 i32, 1 f64, 1 i32"
+  same "locals i32 i32 f64 i32 are three groups: 2 i32, 1 f64, 1 i32"
     (hex_text (written Encode.write_code_entry (code ~locals:[ I32; I32; F64; I32 ] [])))
     "08 03 02 7f 01 7c 01 7f 0b";
-  check_hex "near miss: no locals is zero groups" (hex_text (written Encode.write_code_entry (code []))) "02 00 0b";
-  check_hex "a run of 200 i64s is one group, its length a two-byte LEB128"
+  same "near miss: no locals is zero groups" (hex_text (written Encode.write_code_entry (code []))) "02 00 0b";
+  same "a run of 200 i64s is one group, its length a two-byte LEB128"
     (hex_text (written Encode.write_code_entry (code ~locals:(List.init 200 (fun _ -> Value_type.I64)) [])))
     "05 01 c8 01 7e 0b";
   check "a negative index is refused" (is_refused (fun () -> Func_index.of_int (-1)));
@@ -247,9 +232,9 @@ let own_rules () =
   check "a memory of 65537 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:65537));
   check "near miss: a memory of 65536 pages is made" (not (is_refused (fun () -> Limits.memory ~min_pages:65536)));
   check "a memory of -1 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:(-1)));
-  check_hex "Leb.write_u32 at 2^32 - 1 is five bytes, as write_unsigned's"
+  same "Leb.write_u32 at 2^32 - 1 is five bytes, as write_unsigned's"
     (hex_text (written Leb.write_u32 0xFFFF_FFFF)) (hex_text (written Leb.write_unsigned 0xFFFF_FFFFL));
-  check_hex "near miss: Leb.write_u32 at 2^32 - 1 is ff ff ff ff 0f" (hex_text (written Leb.write_u32 0xFFFF_FFFF)) "ff ff ff ff 0f";
+  same "near miss: Leb.write_u32 at 2^32 - 1 is ff ff ff ff 0f" (hex_text (written Leb.write_u32 0xFFFF_FFFF)) "ff ff ff ff 0f";
   check "Leb.write_u32 past 2^32 - 1 is refused" (is_refused (fun () -> written Leb.write_u32 (1 lsl 32)));
   check "Leb.write_u32 of a negative is refused" (is_refused (fun () -> written Leb.write_u32 (-1)));
   let built = Code.create () in
@@ -273,7 +258,7 @@ let own_rules () =
   Code.add built (I32_const (i32 1));
   Code.add built (Local_set (local 1));
   Code.end_ built reached;
-  check_hex "Code by labels writes the same body as Wasm.roc's by depths"
+  same "Code by labels writes the same body as Wasm.roc's by depths"
     (hex_text (written Encode.write_code_entry
                  { (code ~locals:[ I32; I32 ] []) with body = Code.instructions built }))
     ("26 01 02 7f 41 03 21 00 02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b "
@@ -293,7 +278,7 @@ let own_rules () =
   Code.br_table closed [| inner; reopened |] reopened;
   Code.end_ closed inner;
   Code.end_ closed reopened;
-  check_hex "br_table's depths from labels, inner 0 and outer 1"
+  same "br_table's depths from labels, inner 0 and outer 1"
     (hex_text (String.concat "" (Array.to_list (Array.map (fun i -> written Encode.write_instruction i) (Code.instructions closed)))))
     "02 40 0b 02 40 0c 00 03 40 0e 02 00 01 01 0b 0b";
   let first = Code.create () in

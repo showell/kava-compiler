@@ -1,12 +1,4 @@
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
+open Harness
 
 let () =
   let open Js_word in
@@ -28,5 +20,4 @@ let () =
     (shift_right_unsigned (-1.0) 0.0 = 4294967295.0 && shift_right_unsigned (-1.0) 31.0 = 1.0);
   check "near miss: a count is taken modulo 32 after ToUint32 (8 >> -1 is 0, 8 >> 33 is 4)"
     (shift_right 8.0 (-1.0) = 0.0 && shift_right 8.0 33.0 = 4.0);
-  Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "JS WORD"

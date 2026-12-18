@@ -1,14 +1,6 @@
+open Harness
+
 module T = Text_value
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let text_is what t expected = check (Printf.sprintf "%s reads %S" what expected) (T.to_string t = expected)
 
@@ -221,5 +213,4 @@ let () =
   check "near miss: not int32_holds -2^31 - 1" (not (T.int32_holds (-2_147_483_649)))
 
 let () =
-  Printf.printf "text_value: %d of %d checks pass\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "TEXT VALUE"

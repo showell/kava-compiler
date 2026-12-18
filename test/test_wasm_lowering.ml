@@ -1,8 +1,7 @@
+open Harness
+
 open Wasm_lowering
 open Lowering_facts
-
-let failures = ref 0
-let checks = ref 0
 
 let outcome_exporting exports text =
   match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
@@ -12,20 +11,7 @@ let outcome_exporting exports text =
 
 let outcome = outcome_exporting []
 
-let check text expected =
-  incr checks;
-  let got = outcome text in
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" text got expected
-  end
-
-let check_value what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
+let check text expected = same text (outcome text) expected
 
 let refused text what = check text what
 let compiled text = check text "compiled"
@@ -94,9 +80,9 @@ let () =
                | _ -> None)
              read.compilers_tree.statements)
   in
-  check_value "a top-level const of a literal is a constant, negated too"
+  same "a top-level const of a literal is a constant, negated too"
     (constants "const BASE: i64 = 10000000;\nconst N: i64 = -3;\nconst H: number = 0.5;\nconsole.log(BASE + N, H);") "BASE=1e+07,N=-3,H=0.5";
-  check_value "near miss: a let, and a const of an operation, are no constants"
+  same "near miss: a let, and a const of an operation, are no constants"
     (constants "let B: i64 = 5;\nconst C: i64 = 2 * 3;\nB = B + C;\nconsole.log(B, C);") "";
   let natural_kind text =
     match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
@@ -113,14 +99,14 @@ let () =
         | _ -> "no console.log")
   in
   let own_line = "console.log(\"ab\".length % 0, \"ab\".indexOf(\"x\") / 2, \"ab\".length * 1e300, -\"ab\".indexOf(\"a\"), \"ab\".length | 0);" in
-  check_value "untyped arithmetic, unjudged" (natural_kind own_line) "f64,f64,f64,f64,i64";
-  check_value "untyped arithmetic, judged" (natural_kind ("console.log(indexOfFrom(\"a\", \"b\", 0));\n" ^ own_line)) "f64,f64,f64,f64,i64";
+  same "untyped arithmetic, unjudged" (natural_kind own_line) "f64,f64,f64,f64,i64";
+  same "untyped arithmetic, judged" (natural_kind ("console.log(indexOfFrom(\"a\", \"b\", 0));\n" ^ own_line)) "f64,f64,f64,f64,i64";
   let judged = "console.log(indexOfFrom(\"a\", \"b\", 0));\n" in
-  check_value "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "console.log(1 << 31, ~0);")) "i64,i64";
-  check_value "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "console.log(2 * 3, 7);")) "none,none";
-  check_value "near miss: a fractional literal nothing settles has no kind (Node_kinds.literal: a number)" (natural_kind (judged ^ "console.log(2.5);")) "none";
-  check_value "a literal beside an integer is the integer's" (natural_kind (judged ^ "const n: i64 = 4;\nconsole.log(n + 1, 1 + n);")) "i64,i64";
-  check_value "typed arithmetic keeps its integer" (natural_kind "console.log(indexOfFrom(\"a\", \"b\", 0));\nconst s: string = \"ab\";\nconsole.log(s.length % 2);") "i64";
+  same "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "console.log(1 << 31, ~0);")) "i64,i64";
+  same "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "console.log(2 * 3, 7);")) "none,none";
+  same "near miss: a fractional literal nothing settles has no kind (Node_kinds.literal: a number)" (natural_kind (judged ^ "console.log(2.5);")) "none";
+  same "a literal beside an integer is the integer's" (natural_kind (judged ^ "const n: i64 = 4;\nconsole.log(n + 1, 1 + n);")) "i64,i64";
+  same "typed arithmetic keeps its integer" (natural_kind "console.log(indexOfFrom(\"a\", \"b\", 0));\nconst s: string = \"ab\";\nconsole.log(s.length % 2);") "i64";
   refused "console.log(~true);" "`~` of a value that is not an integer";
   compiled "console.log(~1);";
   compiled "console.log(~-1, -1 | 0, 1 << 31);";
@@ -225,16 +211,16 @@ let () =
     | Compiled { wasm; _ } -> String.concat "," (List.map (fun (i : Wasm_backend.Wasm_module.function_import) -> i.name) wasm.function_imports)
     | _ -> "not compiled"
   in
-  check_value "imports with exports" (imports [ "v" ]) "fd_write,proc_exit";
-  check_value "imports with none" (imports []) "fd_write,proc_exit,args_sizes_get,args_get";
+  same "imports with exports" (imports [ "v" ]) "fd_write,proc_exit";
+  same "imports with none" (imports []) "fd_write,proc_exit,args_sizes_get,args_get";
   let globals exports text =
     match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
     | Compiled { wasm; _ } -> string_of_int (List.length wasm.globals)
     | _ -> "not compiled"
   in
   let two = "let s: string = \"\";\nlet n: i32 = 0;\nfunction v(x: number): number { return x + n; }\nfor (let i: i32 = 0; i < 3; i++) s = s + \"ab\";\nconsole.log(s.length, v(1));" in
-  check_value "top-level bindings a function names, as globals" (globals [] two) "3";
-  check_value "top-level bindings in a module with exports, as globals" (globals [ "v" ] two) "4";
+  same "top-level bindings a function names, as globals" (globals [] two) "3";
+  same "top-level bindings in a module with exports, as globals" (globals [ "v" ] two) "4";
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => a - b);\nconsole.log(xs.length);";
   refused "const xs: number[] = [2, 1];\nconst ys: number[] = xs.sort((a, b) => a - b);\nconsole.log(ys.length);"
     "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)";
@@ -261,7 +247,7 @@ let () =
   refused "const bs: boolean[] = [true, false];\nbs.sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));\nconsole.log(bs.length);"
     "a sort of anything but an array of numbers, integers, strings, arrays or objects";
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const d: number = a - b;\n  return d;\n});\nconsole.log(xs.length);";
-  check_value "a comparator's object literal is refused at its `{`"
+  same "a comparator's object literal is refused at its `{`"
     (match
        Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing
          "type P = { n: number };\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const p: P = { n: a };\n  return p.n - b;\n});\nconsole.log(xs.length);"
@@ -275,9 +261,8 @@ let () =
     "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   List.iter
     (fun key ->
-      check_value ("Text_methods.is_remade " ^ key)
+      same ("Text_methods.is_remade " ^ key)
         (string_of_bool (Text_methods.is_remade key))
         (string_of_bool (Wasm_backend.String_methods.routine_of_key key <> None && key <> "split")))
     [ "trim"; "toUpperCase"; "toLowerCase"; "repeat"; "padEnd"; "replaceAll"; "split"; "slice"; "indexOf"; "charCodeAt"; "padStart"; "at" ];
-  Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM LOWERING"

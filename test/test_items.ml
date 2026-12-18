@@ -1,14 +1,6 @@
+open Harness
+
 module I = Heap.Items
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let numbers (listed : Heap.value Roc.Rlist.t) : float list =
   List.rev (Roc.Rlist.fold_left (fun out (v : Heap.value) -> (match v with Heap.Number n -> n | _ -> nan) :: out) [] listed)
@@ -63,5 +55,4 @@ let () =
   done
 
 let () =
-  Printf.printf "items: %d of %d checks pass\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "ITEMS"

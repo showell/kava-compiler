@@ -1,14 +1,6 @@
+open Harness
+
 module P = Heap.Properties
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let number_of (v : Heap.value) : float = match v with Heap.Number n -> n | _ -> nan
 
@@ -54,5 +46,4 @@ let () =
   check "fold_values visits every value once" (sum = List.fold_left (fun acc (_, n) -> acc +. n) 0.0 !model)
 
 let () =
-  Printf.printf "properties: %d of %d checks pass\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "PROPERTIES"

@@ -1,22 +1,7 @@
+open Harness
+
 open Wasm_lowering
 open Lowering_facts
-
-let failures = ref 0
-let checks = ref 0
-
-let check what (ok : bool) =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
-
-let check_text what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
 
 exception Stopped of string
 
@@ -42,7 +27,7 @@ let outcomes ?exports text ~owner form =
   String.concat "; "
     (List.filter_map (fun (s : Escapes.site) -> if s.owner = owner && s.form = form then Some (outcome_text s.outcome) else None) (Escapes.sites e))
 
-let plant what text ~owner form expected = guarded what (fun () -> check_text what (outcomes text ~owner form) expected)
+let plant what text ~owner form expected = guarded what (fun () -> same what (outcomes text ~owner form) expected)
 
 let without_places text =
   let b = Buffer.create (String.length text) in
@@ -68,7 +53,7 @@ let values_dump text =
   let read, facts, _ = analysed text in
   without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))
 
-let values what text expected = guarded what (fun () -> check_text what (values_dump text) expected)
+let values what text expected = guarded what (fun () -> same what (values_dump text) expected)
 
 let values_unrefused what text expected =
   guarded what (fun () ->
@@ -77,7 +62,7 @@ let values_unrefused what text expected =
       | Ok read ->
           let read = Comparators.lifted read in
           let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
-          check_text what (without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))) expected)
+          same what (without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))) expected)
 
 let read_text path = In_channel.with_open_bin path In_channel.input_all
 
@@ -254,7 +239,7 @@ let passes text ~owner =
   List.iter walk statements;
   String.concat " " (List.rev_map (fun s -> if Pass_reset.is_proved p s then "proved" else "kept") !found)
 
-let reset what text ~owner expected = guarded what (fun () -> check_text what (passes text ~owner) expected)
+let reset what text ~owner expected = guarded what (fun () -> same what (passes text ~owner) expected)
 
 let freeable_in_proved text =
   let read, facts, e = analysed text in
@@ -278,7 +263,7 @@ let replaced text =
   let read, facts, e = analysed text in
   String.trim (Scalar_sites.dump (Scalar_sites.of_program read facts e))
 
-let scalar what text expected = guarded what (fun () -> check_text what (replaced text) expected)
+let scalar what text expected = guarded what (fun () -> same what (replaced text) expected)
 
 let words text =
   let read, facts, _ = analysed text in
@@ -359,151 +344,151 @@ let () =
   plant "printed: local" "function f(t: string): void { console.log(t + \"!\"); }\nf(\"a\");" ~owner:"f" Text_joined "local";
   plant "a conditional's arms share a fate"
     "function f(b: boolean): number[] { const x: number[] = [1]; const y: number[] = [2]; return b ? x : y; }\nconsole.log(f(true).length);" ~owner:"f" Array_literal "returned; returned";
-  check_text "kava refuses `t = p` for a lent p, so the flow-insensitive alarm has no route through it today"
+  same "kava refuses `t = p` for a lent p, so the flow-insensitive alarm has no route through it today"
     (refusal_of "function k(lent p: string): string { let t: string = p; t = t + \"x\"; return t; }\nconst v: string = \"a\";\nconsole.log(k(lent v));")
     "kava refused: `p` is lent: it can't be handed over (line 1, column 54)";
   let lent = "function k(lent p: string): string { let t: string = p + \"x\"; return t; }\nfunction f(u: string): i64 { const v: string = u + \"!\"; return k(lent v).length; }\nconsole.log(f(\"a\"));" in
-  check_text "the lent case compiles through escapes" (refusal_of lent) "compiled";
+  same "the lent case compiles through escapes" (refusal_of lent) "compiled";
   check "a lent parameter is not kept, by kava's proof" (not (kept lent "k" 0));
   plant "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
   plant "an owned value returned: its handover"
     "function f(t: string): string { own let s: string = t + \"!\"; return s; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
-  check_text "a thrown owned value is refused before escapes runs" (refusal_of "own let s: number[] = [1];\nthrow s;\n")
+  same "a thrown owned value is refused before escapes runs" (refusal_of "own let s: number[] = [1];\nthrow s;\n")
     "kava refused: type: `throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program (line 2, column 1)";
-  check_text "an unpacked owned value is refused before escapes runs"
+  same "an unpacked owned value is refused before escapes runs"
     (refusal_of "own let s: number[] = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "a destructuring";
-  check_text "a captured owned value is refused before escapes runs"
+  same "a captured owned value is refused before escapes runs"
     (refusal_of "own let s: number[] = [1];\nconst g = (): i64 => s.length;\nconsole.log(g());\n") "a function value (closures come later)";
-  check_text "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
+  same "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
     (refusal_of "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
-  check_text "near miss: a plain top-level array read by a top-level function compiles, with no handover"
+  same "near miss: a plain top-level array read by a top-level function compiles, with no handover"
     (refusal_of "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; i++) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nconsole.log(f(3));" in
-  check_text "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";
+  same "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";
   let scratch = "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const a: number[] = [i];\n    t = t + a[0];\n  }\n  return t;\n}\nconsole.log(f(3));" in
-  check_text "near miss: a scratch array's own name, written by it, is not live after it" (live_names scratch ~owner:"f" Array_literal) "";
+  same "near miss: a scratch array's own name, written by it, is not live after it" (live_names scratch ~owner:"f" Array_literal) "";
   let outer = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    t = t + held.length;\n    held = \"g\";\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" in
-  check_text "an inner loop's site sees what the outer loop's next pass reads first" (live_names outer ~owner:"f" Text_joined) "held";
+  same "an inner loop's site sees what the outer loop's next pass reads first" (live_names outer ~owner:"f" Text_joined) "held";
   let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" in
-  check_text "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
-  check_text "a frame's push onto a `_start` array is refused"
+  same "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
+  same "a frame's push onto a `_start` array is refused"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: a frame's own array is kept"
+  same "near miss: a frame's own array is kept"
     (page ~exports:[ "draw" ] "function draw(t: number): number { const xs: number[] = []; xs.push(t); return toNumber(xs.length); }\nconsole.log(draw(1));") "kept";
-  check_text "near miss: `_start`'s own push is kept"
+  same "near miss: `_start`'s own push is kept"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nHELD.push(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));") "kept";
   let shared_maker frame_body =
     Printf.sprintf "type V = { x: number };\nfunction vec(x: number): V { return { x: x }; }\nconst ORIGIN: V = vec(0);\nlet LAST: V = ORIGIN;\nfunction draw(t: number): number { %s }\nconsole.log(draw(1));" frame_body
   in
-  check_text "a maker `_start` uses for a global, called by a frame for its own value, is kept"
+  same "a maker `_start` uses for a global, called by a frame for its own value, is kept"
     (page ~exports:[ "draw" ] (shared_maker "const v: V = vec(t); return v.x + ORIGIN.x;")) "kept";
-  check_text "near miss: the frame storing the maker's value in a global is refused"
+  same "near miss: the frame storing the maker's value in a global is refused"
     (page ~exports:[ "draw" ] (shared_maker "const v: V = vec(t); LAST = v; return v.x;"))
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `vec`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: a frame growing an array `_start` filled through a shared helper is refused"
+  same "near miss: a frame growing an array `_start` filled through a shared helper is refused"
     (page ~exports:[ "draw" ]
        "const HELD: number[] = [];\nfunction keep(t: number): void { HELD.push(t); }\nkeep(1);\nfunction draw(t: number): number { keep(t); return HELD[0]; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `keep`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: the same helper called by `_start` alone is kept"
+  same "near miss: the same helper called by `_start` alone is kept"
     (page ~exports:[ "draw" ]
        "const HELD: number[] = [];\nfunction keep(t: number): void { HELD.push(t); }\nkeep(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));")
     "kept";
-  check_text "a frame storing its own value into a field of a `_start` object is refused"
+  same "a frame storing its own value into a field of a `_start` object is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction draw(t: number): number { G.v = { x: t }; return G.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: storing a top-level binding's own value there is kept"
+  same "near miss: storing a top-level binding's own value there is kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nconst O: V = { x: 2 };\nfunction draw(t: number): number { G.v = O; return G.v.x + t; }\nconsole.log(draw(1));")
     "kept";
-  check_text "a frame's own new object, one class with a global through a shared helper, written: kept"
+  same "a frame's own new object, one class with a global through a shared helper, written: kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction draw(t: number): number { const mine: H = { v: { x: 1 } }; const h: H = pick(G, mine, t); mine.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "kept";
-  check_text "near miss: writing the helper's answer, which may be the global, is refused"
+  same "near miss: writing the helper's answer, which may be the global, is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction draw(t: number): number { const mine: H = { v: { x: 1 } }; const h: H = pick(G, mine, t); h.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "a frame pushing onto its own array, listed beside a global's: kept"
+  same "a frame pushing onto its own array, listed beside a global's: kept"
     (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; mine.push([t]); return toNumber(all.length); }\nconsole.log(draw(1));")
     "kept";
-  check_text "near miss: pushing onto each listed item, one of which is the global, is refused"
+  same "near miss: pushing onto each listed item, one of which is the global, is refused"
     (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return toNumber(all.length); }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a array literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "a frame's put into a `_start` Map grows its table there: refused"
+  same "a frame's put into a `_start` Map grows its table there: refused"
     (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { M.set(toI32(t), 1); return toNumber(M.size); }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: a frame's put into its own Map is kept"
+  same "near miss: a frame's put into its own Map is kept"
     (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { const mine: Map<i32, number> = new Map(); mine.set(toI32(t), 1); return toNumber(mine.size + M.size); }\nconsole.log(draw(1));")
     "kept";
-  check_text "a frame's add into a `_start` Set: refused"
+  same "a frame's add into a `_start` Set: refused"
     (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nfunction draw(t: number): number { S.add(toI32(t)); return toNumber(S.size); }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: `_start`'s own add is kept"
+  same "near miss: `_start`'s own add is kept"
     (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nS.add(1);\nfunction draw(t: number): number { return toNumber(S.size) + t; }\nconsole.log(draw(1));")
     "kept";
-  check_text "an object a function always makes new, written by a frame: kept"
+  same "an object a function always makes new, written by a frame: kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "kept";
-  check_text "near miss: a maker that may answer the global, its answer written, is refused"
+  same "near miss: a maker that may answer the global, its answer written, is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "a recursive helper growing its parameter, which the frames give only a new array: kept"
+  same "a recursive helper growing its parameter, which the frames give only a new array: kept"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); return len(mine) + len(G) + t; }\nconsole.log(draw(1));")
     "kept";
-  check_text "near miss: a frame also giving it the global is refused"
+  same "near miss: a frame also giving it the global is refused"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); fill(G, 1); return len(mine) + len(G) + t; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `fill`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: an export's own parameter is the page's, never new"
+  same "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; i++) a.push(1); return a; }\n%s\nconsole.log(made(1).length);" in
   let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
-  check_text "a later frame growing the array the page passed it is refused"
+  same "a later frame growing the array the page passed it is refused"
     (page ~keep:[ "made" ] ~exports:[ "made"; "extend" ] extend)
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `extend`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
-  check_text "near miss: the same growth in a keep export is kept"
+  same "near miss: the same growth in a keep export is kept"
     (page ~keep:[ "made"; "extend" ] ~exports:[ "made"; "extend" ] extend) "kept";
-  check_text "an export growing its parameter, which shares no class with a global: refused"
+  same "an export growing its parameter, which shares no class with a global: refused"
     (page ~exports:[ "draw" ] "function draw(xs: number[]): number { xs.push(1); return toNumber(xs.length); }\nconsole.log(draw([2]));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
-  check_text "near miss: writing its items in place traps only at the append"
+  same "near miss: writing its items in place traps only at the append"
     (trapped_appends ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nconsole.log(draw([2]));") "line 1";
-  check_text "near miss: a keep export's own store is the keep frame's block, never trapped"
+  same "near miss: a keep export's own store is the keep frame's block, never trapped"
     (trapped_appends ~keep:[ "draw" ] ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nconsole.log(draw([2]));") "";
   let shared_grow frame_body = made_and (Printf.sprintf "function grow(a: number[]): number { a.push(3); return toNumber(a.length); }\nfunction frame(a: number[]): number { %s }" frame_body) in
-  check_text "a keep export a later frame hands the page's array is refused"
+  same "a keep export a later frame hands the page's array is refused"
     (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "return grow(a);"))
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `grow`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
-  check_text "near miss: the later frame handing it its own new array is kept"
+  same "near miss: the later frame handing it its own new array is kept"
     (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "const mine: number[] = []; return grow(mine) + toNumber(a.length);")) "kept";
-  check_text "a page contract refusal leads with the contract, not a form not compiled yet"
+  same "a page contract refusal leads with the contract, not a form not compiled yet"
     (page_lead_in ~exports:[ "made"; "extend" ] extend) "breaks the page contract";
-  check_text "near miss: a boundary refusal is a form not compiled yet"
+  same "near miss: a boundary refusal is a form not compiled yet"
     (page_lead_in ~exports:[ "draw" ] "function draw(s: string): number { return 1; }\nconsole.log(draw(\"a\"));") "not compiled yet";
-  check_text "a keep set naming no export is refused, naming what keep takes"
+  same "a keep set naming no export is refused, naming what keep takes"
     (lowered_page ~keep:[ "draw" ] ~exports:[ "made" ] (made_and ""))
     "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";
-  check_text "near miss: a keep set naming an export compiles"
+  same "near miss: a keep set naming an export compiles"
     (lowered_page ~keep:[ "made" ] ~exports:[ "made" ] (made_and "")) "compiled";
   let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; i++) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nconsole.log(sum(0));" in
-  check_text "the review's idx_page compiles, its store at G's length trapping at the append"
+  same "the review's idx_page compiles, its store at G's length trapping at the append"
     (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";
-  check_text "near miss: an append to the frame's own array keeps its append"
+  same "near miss: an append to the frame's own array keeps its append"
     (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; i++) xs[xs.length] = t; return toNumber(xs.length); }\nconsole.log(appended(2));") "";
-  check_text "near miss: a store `_start` makes is `_start`'s own, never trapped"
+  same "near miss: a store `_start` makes is `_start`'s own, never trapped"
     (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; i++) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nconsole.log(draw(1));") "";
-  check_text "every method Lower_refusals compiles has a Receiver_writes answer"
+  same "every method Lower_refusals compiles has a Receiver_writes answer"
     (String.concat " " (List.filter (fun key -> Receiver_writes.of_method key = None) Lower_refusals.compiled_methods)) "";
   check "near miss: a name the lowering doesn't compile has none" (Receiver_writes.of_method "copyWithin" = None);
-  check_text "the lowering refuses a page breaking the contract"
+  same "the lowering refuses a page breaking the contract"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  check_text "near miss: the lowering compiles a page keeping it"
+  same "near miss: the lowering compiles a page keeping it"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [1];\nfunction draw(t: number): number { const xs: number[] = []; xs.push(t); return HELD[0] + toNumber(xs.length); }\nconsole.log(draw(1));")
     "compiled";
   let corpus_page name = page (read_text ("../test_programs/canvas/" ^ name ^ ".kava")) in
-  check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
-  check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
-  check_text "corner_page keeps the page contract" (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ]) "kept";
-  check_text "a frame storing a global's value into its own object is kept"
+  same "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
+  same "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
+  same "corner_page keeps the page contract" (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ]) "kept";
+  same "a frame storing a global's value into its own object is kept"
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")
     "kept";
@@ -530,7 +515,7 @@ let () =
     ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0]; return 0; }" "save([s])") ~owner:"f" Text_joined "into a global";
   plant "(d) near miss: writing a new string keeps nothing of it"
     ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "passed down";
-  check_text "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
+  same "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
     (refusal_of "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
   plant "near miss: a value only read into an inout parameter's item is local"
@@ -552,70 +537,70 @@ let () =
   let alias first second = Printf.sprintf "type P = { x: string, y: string };\nconst G: string[] = [];\nfunction m(o: P): void { o.%s = o.%s; G.push(o.%s); }\nfunction h(): void { const s: string = \"a\" + G.length; const o: P = { %s: \"\", %s: s }; m(o); }\nh();\nconsole.log(G[0]);" first second first first second in
   plant "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
   plant "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
-  check_text "q/f: the aliased field's reader holds the value"
+  same "q/f: the aliased field's reader holds the value"
     (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "o s u";
   plant "q/g: appended after it went through a forwarder into a global"
     "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return toNumber(s.length); }\nconsole.log(h(1));\nconsole.log(G[0]);"
     ~owner:"h" Text_appended "into a global";
-  check_text "r/h: a recursive rotation's push reaches the caller's array: z holds s"
+  same "r/h: a recursive rotation's push reaches the caller's array: z holds s"
     (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "(for-of) a b c q s z";
   plant "r/i: a rotation that pushes into a global"
     "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nconsole.log(f(3));"
     ~owner:"f" Text_joined "into a global";
-  check_text "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
+  same "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
     (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + toNumber(x.length);\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Array_literal)
     "(for-of) o x";
-  check_text "r/k: past a break and a continue, last is live"
+  same "r/k: past a break and a continue, last is live"
     (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + toNumber(last.length);\n}\nconsole.log(f(9));" ~owner:"f" Text_joined)
     "last";
-  check_text "r/l: past a switch's fall-through, keep is live"
+  same "r/l: past a switch's fall-through, keep is live"
     (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + toNumber(k.length); }\n  return t;\n}\nconsole.log(f(9));" ~owner:"f" Text_joined)
     "keep";
-  check_text "r/m: an inner loop's site, hold read after it"
+  same "r/m: an inner loop's site, hold read after it"
     (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; j++) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "hold";
   plant "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
-  check_text "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
-  check_text "s/b: String(s) of a string is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
+  same "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
+  same "s/b: String(s) of a string is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
     "`String` of a value that is not a number or an integer";
-  check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
-  check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
+  same "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
+  same "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    console.log(cur);\n  }\n  return 0;\n}\nconsole.log(f(3));"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    console.log(row[0]);" else "const c: string = \"c\" + i;\n    cur = c;")
   in
-  check_text "c4: the previous value sits in the array the statement builds (row lives on): kept" (freeable (c4 true) ~owner:"f" Text_joined) "kept";
-  check_text "c4 near miss: a plain declaration of the site: freeable after it" (freeable (c4 false) ~owner:"f" Text_joined) "freeable";
+  same "c4: the previous value sits in the array the statement builds (row lives on): kept" (freeable (c4 true) ~owner:"f" Text_joined) "kept";
+  same "c4 near miss: a plain declaration of the site: freeable after it" (freeable (c4 false) ~owner:"f" Text_joined) "freeable";
   let c1 operand = Printf.sprintf "function pick(a: string, b: string): string { console.log(a); return b; }\nfunction f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    cur = %s;\n  }\n  return 0;\n}\nconsole.log(f(3));"
       (if operand then "pick(cur, \"c\" + i)" else "\"c\" + i")
   in
-  check_text "c1: the previous value is an earlier operand, and cur, not the site's whole target, reads it again: kept" (freeable (c1 true) ~owner:"f" Text_joined) "kept";
-  check_text "c1 near miss: `cur = \"c\" + i`, the site its whole value: freeable" (freeable (c1 false) ~owner:"f" Text_joined) "freeable";
+  same "c1: the previous value is an earlier operand, and cur, not the site's whole target, reads it again: kept" (freeable (c1 true) ~owner:"f" Text_joined) "kept";
+  same "c1 near miss: `cur = \"c\" + i`, the site its whole value: freeable" (freeable (c1 false) ~owner:"f" Text_joined) "freeable";
   let b8 to_global = Printf.sprintf "let G: string = \"\";\nfunction show(): void { console.log(G); }\nlet s: string = \"\";\nfor (let i: number = 0; i < 3; i++) {\n  s = \"a\" + i;\n  %s\n}\nshow();\nconsole.log(s);"
       (if to_global then "if (i === 0) { G = s; }" else "console.log(s);")
   in
-  check_text "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
-  check_text "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
-  check_text "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" ~owner:"f" Grown) "kept";
+  same "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
+  same "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
+  same "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" ~owner:"f" Grown) "kept";
   let reassigned b = Printf.sprintf "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction written(v: V): void { v.x = 0; }\nfunction f(n: number): number {\n  let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    g = { a: { x: i, y: 1 }, b: %s };\n    t = t + g.a.x + g.b.y;\n  }\n  return t + g.b.x;\n}\nconsole.log(f(3));" b in
-  check_text "a nested literal of a value made whole by its statement, in a loop: freeable" (freeable ~nth:4 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "freeable";
-  check_text "near miss: a field reads the binding's older block (`b: g.b`): kept" (freeable ~nth:4 (reassigned "g.b") ~owner:"f" Object_literal) "kept";
-  check_text "near miss: the same nested literal in a declaration outside a loop: kept" (freeable ~nth:1 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "kept";
+  same "a nested literal of a value made whole by its statement, in a loop: freeable" (freeable ~nth:4 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "freeable";
+  same "near miss: a field reads the binding's older block (`b: g.b`): kept" (freeable ~nth:4 (reassigned "g.b") ~owner:"f" Object_literal) "kept";
+  same "near miss: the same nested literal in a declaration outside a loop: kept" (freeable ~nth:1 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "kept";
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
-  check_text "(e) `keep.push(s)` in a loop: keep holds s's site" (holder_names (kept_in_loop true) ~owner:"f" Text_joined) "keep s";
-  check_text "(e) near miss: `keep.push(s.length)`: s alone" (holder_names (kept_in_loop false) ~owner:"f" Text_joined) "s";
+  same "(e) `keep.push(s)` in a loop: keep holds s's site" (holder_names (kept_in_loop true) ~owner:"f" Text_joined) "keep s";
+  same "(e) near miss: `keep.push(s.length)`: s alone" (holder_names (kept_in_loop false) ~owner:"f" Text_joined) "s";
   let last_v wrapped = Printf.sprintf "type P = { v: number[] };\nfunction f(n: number): number {\n  let last: P = { v: [0] };\n  for (let i: number = 0; i < n; i++) {\n    const cur: number[] = [i];\n    last = { v: %s };\n  }\n  return last.v[0];\n}\nconsole.log(f(3));" (if wrapped then "cur" else "[cur[0]]") in
-  check_text "(f) `last = { v: cur }`: last holds cur's site" (holder_names ~nth:1 (last_v true) ~owner:"f" Array_literal) "cur last";
-  check_text "(f) near miss: `last = { v: [cur[0]] }`: cur alone" (holder_names ~nth:1 (last_v false) ~owner:"f" Array_literal) "cur";
+  same "(f) `last = { v: cur }`: last holds cur's site" (holder_names ~nth:1 (last_v true) ~owner:"f" Array_literal) "cur last";
+  same "(f) near miss: `last = { v: [cur[0]] }`: cur alone" (holder_names ~nth:1 (last_v false) ~owner:"f" Array_literal) "cur";
   let append_after pushed = Printf.sprintf "function f(n: number): i64 {\n  const arr: string[] = [];\n  let s: string = \"a\" + n;\n  for (let i: number = 0; i < n; i++) {\n    arr.push(%s);\n    s += \"c\";\n  }\n  return arr[0].length;\n}\nconsole.log(f(3));" (if pushed then "s" else "s + \"\"") in
-  check_text "(g) `arr.push(s); s += \"c\"`: arr holds the appended string" (holder_names (append_after true) ~owner:"f" Text_appended) "arr s";
-  check_text "(g) near miss: `arr.push(s + \"\")`: s alone" (holder_names (append_after false) ~owner:"f" Text_appended) "s";
+  same "(g) `arr.push(s); s += \"c\"`: arr holds the appended string" (holder_names (append_after true) ~owner:"f" Text_appended) "arr s";
+  same "(g) near miss: `arr.push(s + \"\")`: s alone" (holder_names (append_after false) ~owner:"f" Text_appended) "s";
   let for_of reassigned = Printf.sprintf "function f(n: number): number {\n  let xs: number[] = [0, 0];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    %s {\n      xs = [x + 1, x + 2];\n      t = t + x;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" (if reassigned then "for (const x of xs)" else "for (let x: number = 0; x < 2; x++)") in
-  check_text "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
-  check_text "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
-  check_text "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
+  same "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
+  same "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
+  same "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
   let fn body = "function f(n: i32): number {\n  let t: number = 0;\n" ^ body ^ "  return t;\n}\nconsole.log(f(3));\n" in
   reset "dropped each pass: an array, a string, an object" ~owner:"f"
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
@@ -643,7 +628,7 @@ let () =
     "kept";
   reset "near miss: a pass that allocates nothing" ~owner:"f" (fn "  for (let i: i32 = 0; i < n; i++) t = t + 1;\n") "kept";
   guarded "an append site inside a proved loop: freeable, so no slot" (fun () ->
-      check_text "an append site inside a proved loop: freeable, so no slot"
+      same "an append site inside a proved loop: freeable, so no slot"
         (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
            (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; i++) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
         "true/true");
@@ -693,10 +678,10 @@ let () =
       match read.compilers_tree.statements with
       | [ (Declare _ as declared); (Expression (Call { arguments = [ Single (Member { position; _ } as field) ]; _ }) as printed) ] ->
           let arrow = arrow position in
-          check_text "the closure-free program: replaced" (decided [ declared; printed ]) "_start {x} replaced";
-          check_text "near miss: an arrow reading `o.x` keeps o allocated"
+          same "the closure-free program: replaced" (decided [ declared; printed ]) "_start {x} replaced";
+          same "near miss: an arrow reading `o.x` keeps o allocated"
             (decided [ declared; printed; Expression (arrow [ Return field ]) ]) "";
-          check_text "near miss: the literal inside an arrow is never replaced"
+          same "near miss: the literal inside an arrow is never replaced"
             (decided [ Expression (arrow [ declared; printed ]) ]) ""
       | _ -> raise (Stopped "the plant's tree is not a declaration then a print"));
   scalar "top-level code's own binding: replaced" "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" "_start {x} replaced";
@@ -790,7 +775,7 @@ let () =
   plant "near miss: an item moved into another array: no box" ~owner:"main"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
   let owned text = guarded text (fun () -> ()) ; let read, facts, e = analysed text in Owned_frees.dump (Owned_frees.of_program read facts e) e in
-  let owned_plant what text expected = guarded what (fun () -> check_text what (owned text) expected) in
+  let owned_plant what text expected = guarded what (fun () -> same what (owned text) expected) in
   let rows = "type R = { n: i32, s: string };\n" in
   owned_plant "an owned array of records: its literal and its records held, its string not"
     (rows ^ "function main(): void {\n  own const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  console.log(rs.length);\n}\nmain();\n")
@@ -818,5 +803,4 @@ let () =
   grows "a wide record shared by many functions" wide 5;
   lowering_grows "a wide record shared by many functions" wide ~n:40;
   lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8;
-  Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM ESCAPES"

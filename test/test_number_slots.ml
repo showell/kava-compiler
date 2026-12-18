@@ -1,14 +1,6 @@
+open Harness
+
 open Roc
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let is_same (a : Heap.value) (b : Heap.value) : bool =
   match (a, b) with
@@ -175,5 +167,4 @@ let () =
   done
 
 let () =
-  Printf.printf "number slots: %d of %d checks pass\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "NUMBER SLOTS"

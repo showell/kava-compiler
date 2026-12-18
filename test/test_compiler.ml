@@ -1,12 +1,4 @@
-let failures = ref 0
-let checks = ref 0
-
-let check name ok =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" name
-  end
+open Harness
 
 let fault_of text = match Lexer.tokens text with Ok _ -> None | Error (fault : Lexer.fault) -> Some fault.why
 
@@ -450,5 +442,4 @@ let () =
   check "parentheses nested one past the limit are refused at the token inside the last `(`"
     (fault_place (parens (limit - 1)) = Printf.sprintf "1:%d %s" (9 + limit - 1) too_deep);
   check "the limit is 1000, the refusal's text" (limit = 1000);
-  Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "COMPILER"

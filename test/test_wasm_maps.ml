@@ -1,7 +1,6 @@
-open Wasm_lowering
+open Harness
 
-let failures = ref 0
-let checks = ref 0
+open Wasm_lowering
 
 let outcome text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
@@ -10,15 +9,8 @@ let outcome text =
   | Lowering_refused refusal -> refusal.what
   | exception Failure why -> "crashed: " ^ why
 
-let check what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
-
-let refused text what = check text (outcome text) what
-let compiled text = check text (outcome text) "compiled"
+let refused text what = same text (outcome text) what
+let compiled text = same text (outcome text) "compiled"
 
 let () =
   let walks loop = "type Walks = { distance: Map<string, i64>, ds: i64[] };\nfunction g(w: Walks): i64 {\n  let t: i64 = 0;\n  " ^ loop ^ "\n  return t;\n}\nconsole.log(1);" in
@@ -39,5 +31,4 @@ let () =
   compiled "const m: Map<string, i64> = new Map();\nconsole.log(m.size);";
   compiled "const m: Map<i64, string> = new Map();\nm.set(-1, \"a\");\nconst s: Set<i32> = new Set();\ns.add(3);\nconsole.log(m.get(-1), s.has(3));";
 
-  Printf.printf "WASM MAPS: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM MAPS"

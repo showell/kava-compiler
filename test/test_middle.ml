@@ -1,21 +1,6 @@
+open Harness
+
 open Middle
-
-let failures = ref 0
-let checks = ref 0
-
-let check name ok =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" name
-  end
-
-let same_text name actual expected =
-  incr checks;
-  if actual <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got:      %S\n  expected: %S\n" name actual expected
-  end
 
 let span start stop : Edits.span = { start; stop }
 
@@ -23,53 +8,53 @@ let applied text edits = match Edits.text_with text edits with Ok made -> made |
 
 let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
-  same_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
+  same "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
     "tokens reader claims ghosts tree expects defaults math searches builtins found";
   let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
-  same_text "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
+  same "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
     "handovers block-functions early-calls cost enforced-only typing contracts arity"
 
 let () =
   let swapped = Edits.replacement (span 1 4) "(n = n + 1)" in
   let opened = Edits.insertion 1 "{ " in
-  same_text "an insertion before a replacement at one start, given after it" (applied "xn++;" [ swapped; opened ]) "x{ (n = n + 1);";
-  same_text "near miss: given before it, the same" (applied "xn++;" [ opened; swapped ]) "x{ (n = n + 1);";
-  same_text "insertions at one place in the order given"
+  same "an insertion before a replacement at one start, given after it" (applied "xn++;" [ swapped; opened ]) "x{ (n = n + 1);";
+  same "near miss: given before it, the same" (applied "xn++;" [ opened; swapped ]) "x{ (n = n + 1);";
+  same "insertions at one place in the order given"
     (applied "ab" [ Edits.insertion 1 "y"; Edits.insertion 1 "z"; Edits.insertion 0 "x" ])
     "xayzb";
-  same_text "near miss: the other order given, the other order written" (applied "ab" [ Edits.insertion 1 "z"; Edits.insertion 1 "y" ]) "azyb";
-  same_text "two replacements at one start overlap" (applied "abcd" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 3) "Y" ]) "<overlapping at 1>";
-  same_text "near miss: a replacement starting where the last ends" (applied "abcd" [ Edits.replacement (span 2 3) "Y"; Edits.replacement (span 1 2) "X" ]) "aXYd";
-  same_text "an insertion inside a replacement overlaps" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 2 "!" ]) "<overlapping at 2>";
-  same_text "near miss: an insertion at a replacement's end" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 3 "!" ]) "a!d";
+  same "near miss: the other order given, the other order written" (applied "ab" [ Edits.insertion 1 "z"; Edits.insertion 1 "y" ]) "azyb";
+  same "two replacements at one start overlap" (applied "abcd" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 3) "Y" ]) "<overlapping at 1>";
+  same "near miss: a replacement starting where the last ends" (applied "abcd" [ Edits.replacement (span 2 3) "Y"; Edits.replacement (span 1 2) "X" ]) "aXYd";
+  same "an insertion inside a replacement overlaps" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 2 "!" ]) "<overlapping at 2>";
+  same "near miss: an insertion at a replacement's end" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 3 "!" ]) "a!d";
   check "an empty replacement is an insertion" (match Edits.replacement (span 2 2) "t" with Edits.Insert { at = 2; text = "t" } -> true | _ -> false);
   check "near miss: a one-byte span is a replacement" (match Edits.replacement (span 2 3) "t" with Edits.Replace _ -> true | Edits.Insert _ -> false);
-  same_text "an empty replacement goes before a replacement at its start"
+  same "an empty replacement goes before a replacement at its start"
     (applied "abc" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 1) "i" ])
     "aiXc";
-  same_text "a replaced span's line breaks follow its text" (applied "a\nb\nc" [ Edits.replacement (span 0 4) "Z" ]) "Z\n\nc";
-  same_text "no edits: the text as it is" (applied "a b\n" []) "a b\n"
+  same "a replaced span's line breaks follow its text" (applied "a\nb\nc" [ Edits.replacement (span 0 4) "Z" ]) "Z\n\nc";
+  same "no edits: the text as it is" (applied "a b\n" []) "a b\n"
 
 let () =
   let cut_with text start stop side = applied text [ Edits.cut (Edits.deletion text (span start stop) side) ] in
-  same_text "a clause's deletion takes the spaces before it" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_before) "function f(a) {\n";
-  same_text "near miss: taking the spaces after it instead" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_after) "function f(a) {\n";
+  same "a clause's deletion takes the spaces before it" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_before) "function f(a) {\n";
+  same "near miss: taking the spaces after it instead" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_after) "function f(a) {\n";
   check "near miss: the spans differ though the texts agree"
     (Edits.deletion "function f(a) requires a > 0 {\n" (span 14 28) Edits.Spaces_before = span 13 28
     && Edits.deletion "function f(a) requires a > 0 {\n" (span 14 28) Edits.Spaces_after = span 14 29);
-  same_text "a statement alone on its line takes the line's spaces" (cut_with "  ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "\nx\n";
-  same_text "near miss: with a word before it on the line, only its side" (cut_with "a ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "a \nx\n";
-  same_text "`own` with the space after it" (cut_with "f(own a)" 2 5 Edits.Spaces_after) "f(a)";
-  same_text "near miss: `own` with the spaces before it (none)" (cut_with "f(own a)" 2 5 Edits.Spaces_before) "f( a)";
-  same_text "a deletion across lines keeps each line break" (cut_with "ghost {\n    a\n}\nb" 0 15 Edits.Spaces_after) "\n\n\nb";
+  same "a statement alone on its line takes the line's spaces" (cut_with "  ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "\nx\n";
+  same "near miss: with a word before it on the line, only its side" (cut_with "a ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "a \nx\n";
+  same "`own` with the space after it" (cut_with "f(own a)" 2 5 Edits.Spaces_after) "f(a)";
+  same "near miss: `own` with the spaces before it (none)" (cut_with "f(own a)" 2 5 Edits.Spaces_before) "f( a)";
+  same "a deletion across lines keeps each line break" (cut_with "ghost {\n    a\n}\nb" 0 15 Edits.Spaces_after) "\n\n\nb";
   check "a tab and a carriage return are spaces" (Edits.deletion "a\t\r b c" (span 4 5) Edits.Spaces_before = span 1 5);
   check "near miss: a line break is no space" (Edits.deletion "a\n b c" (span 3 4) Edits.Spaces_before = span 2 4);
   check "at the text's end, the line ends" (Edits.deletion "x  " (span 0 1) Edits.Spaces_after = span 0 3)
 
 let () =
-  same_text "blanking keeps each byte's place" (Edits.blanked "f(own a,\n b)" [ span 2 6 ]) "f(    a,\n b)";
-  same_text "blanking across a line keeps the line break" (Edits.blanked "ab\ncd" [ span 1 4 ]) "a \n d";
-  same_text "near miss: no spans, the text as it is" (Edits.blanked "ab\ncd" []) "ab\ncd"
+  same "blanking keeps each byte's place" (Edits.blanked "f(own a,\n b)" [ span 2 6 ]) "f(    a,\n b)";
+  same "blanking across a line keeps the line break" (Edits.blanked "ab\ncd" [ span 1 4 ]) "a \n d";
+  same "near miss: no spans, the text as it is" (Edits.blanked "ab\ncd" []) "ab\ncd"
 
 let tokens_of text = match Tokens.of_text text with Ok t -> t | Error _ -> failwith ("the lexer refused " ^ text)
 
@@ -147,27 +132,27 @@ let () =
 
 let () =
   let open Kava_types in
-  same_text "an i32's check" (Kava_types.check_text (Whole Kava_integers.I32) "x") "$kava_is_i32(x)";
-  same_text "an array's check tests every item" (Kava_types.check_text (Array_of Number) "xs")
+  same "an i32's check" (Kava_types.check_text (Whole Kava_integers.I32) "x") "$kava_is_i32(x)";
+  same "an array's check tests every item" (Kava_types.check_text (Array_of Number) "xs")
     "(Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\"))";
-  same_text "a record's check" (Kava_types.check_text (Record [ ("a", Text) ]) "r") "($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\")";
-  same_text "a record's check names its fields as written, unsorted"
+  same "a record's check" (Kava_types.check_text (Record [ ("a", Text) ]) "r") "($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\")";
+  same "a record's check names its fields as written, unsorted"
     (Kava_types.check_text (Record [ ("b", Boolean); ("a", Big) ]) "r")
     "($kava_is_record(r, [\"b\", \"a\"]) && typeof r.b === \"boolean\" && typeof r.a === \"bigint\")";
-  same_text "nested arrays name their items apart"
+  same "nested arrays name their items apart"
     (Kava_types.check_text (Array_of (Array_of (Whole Kava_integers.I64))) "m")
     "(Array.isArray(m) && m.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))";
-  same_text "a Map's check" (Kava_types.check_text (Map_of (Text, Number)) "m")
+  same "a Map's check" (Kava_types.check_text (Map_of (Text, Number)) "m")
     "(m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"number\"))";
-  same_text "a Set's check" (Kava_types.check_text (Set_of (Whole Kava_integers.I32)) "s")
+  same "a Set's check" (Kava_types.check_text (Set_of (Whole Kava_integers.I32)) "s")
     "(s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i32($kava_member_1)))";
-  same_text "an instance's check" (Kava_types.check_text (Instance "Point") "p") "p instanceof Point";
-  same_text "a record whose fields arrive unsorted spells them sorted"
+  same "an instance's check" (Kava_types.check_text (Instance "Point") "p") "p instanceof Point";
+  same "a record whose fields arrive unsorted spells them sorted"
     (spelling (Record [ ("name", Text); ("age", Whole Kava_integers.I32); ("id", Number) ]))
     "{ age: i32, id: number, name: string }";
-  same_text "the texts sort, not the names: `a1: ` before `a: `" (spelling (Record [ ("a", Number); ("a1", Number) ])) "{ a1: number, a: number }";
-  same_text "the empty record" (spelling (Record [])) "{  }";
-  same_text "the other spellings"
+  same "the texts sort, not the names: `a1: ` before `a: `" (spelling (Record [ ("a", Number); ("a1", Number) ])) "{ a1: number, a: number }";
+  same "the empty record" (spelling (Record [])) "{  }";
+  same "the other spellings"
     (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Map_of (Text, Set_of Text); Instance "C"; Big; Boolean ]))
     "i64[] Map<string, Set<string>> C bigint boolean";
   check "two records of the same fields in two orders are one type"
@@ -181,56 +166,56 @@ let read_type text n =
   | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
 
 let () =
-  same_text "a word, then an array of it" (read_type "x: own Map<string, i64[]>[] = y" 2) "Map<string, i64[]>[], next 13";
-  same_text "`lent` is carried, never a type" (read_type "lent number" 0) "number, next 2";
-  same_text "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
-  same_text "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
+  same "a word, then an array of it" (read_type "x: own Map<string, i64[]>[] = y" 2) "Map<string, i64[]>[], next 13";
+  same "`lent` is carried, never a type" (read_type "lent number" 0) "number, next 2";
+  same "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
+  same "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
   check "the record keeps its written order"
     (match Type_syntax.shape_at (tokens_of "{ b: i32, a: string }") Tokens.first with
      | Ok { shape = Kava_types.Record [ ("b", _); ("a", _) ]; _ } -> true
      | _ -> false);
-  same_text "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
-  same_text "a class's instance; `Map` without `<` is one" (read_type "Map x" 0) "Map, next 1";
-  same_text "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
-  same_text "a Map's key is no number" (read_type "Map<number, i64>" 0)
+  same "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
+  same "a class's instance; `Map` without `<` is one" (read_type "Map x" 0) "Map, next 1";
+  same "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
+  same "a Map's key is no number" (read_type "Map<number, i64>" 0)
     "fault at 2: a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
-  same_text "a `>>` closes two at once" (read_type "Map<string, Set<i32>> x" 0) "Map<string, Set<i32>>, next 8";
-  same_text "a `>>>` closes three" (read_type "Map<string, Map<i64, Set<i32>>> x" 0) "Map<string, Map<i64, Set<i32>>>, next 12";
-  same_text "near miss: a `>>` with one list open is a `>` too many" (read_type "Set<i32>> x" 0)
+  same "a `>>` closes two at once" (read_type "Map<string, Set<i32>> x" 0) "Map<string, Set<i32>>, next 8";
+  same "a `>>>` closes three" (read_type "Map<string, Map<i64, Set<i32>>> x" 0) "Map<string, Map<i64, Set<i32>>>, next 12";
+  same "near miss: a `>>` with one list open is a `>` too many" (read_type "Set<i32>> x" 0)
     "fault at 3: a `>` too many: this `>` closes more type lists than are open";
-  same_text "near miss: `> >>` closes one more than is open" (read_type "Map<string, Set<i32> >>" 0)
+  same "near miss: `> >>` closes one more than is open" (read_type "Map<string, Set<i32> >>" 0)
     "fault at 8: a `>` too many: this `>` closes more type lists than are open";
-  same_text "near miss: `> >` closes both" (read_type "Map<string, Set<i32> >" 0) "Map<string, Set<i32>>, next 9";
-  same_text "a Map without its comma" (read_type "Map<string i64>" 0) "fault at 3: expected `,` after a Map's key type: `Map<string, i64>`";
-  same_text "a Set without its `>`" (read_type "Set<string" 0) "fault at 3: expected `>` to close a Map's or a Set's type";
-  same_text "an unclosed parenthesis faults at End" (read_type "(number" 0) "fault at 2: expected `)` to close a type";
-  same_text "a field without its colon" (read_type "{ a number }" 0) "fault at 2: expected `:` after a field's name in a record type";
-  same_text "two fields without a comma" (read_type "{ a: number b: i32 }" 0) "fault at 4: expected `,` or `}` in a record type";
-  same_text "a field's name is a name" (read_type "{ 1: number }" 0) "fault at 1: expected a field's name in a record type";
-  same_text "an unclosed record faults at End" (read_type "{ a: i32," 0) "fault at 5: expected a field's name in a record type";
-  same_text "no type at a punctuator" (read_type "= x" 0) "fault at 0: expected a type";
-  same_text "no type past the end" (read_type "x" 5) "fault at 5: expected a type"
+  same "near miss: `> >` closes both" (read_type "Map<string, Set<i32> >" 0) "Map<string, Set<i32>>, next 9";
+  same "a Map without its comma" (read_type "Map<string i64>" 0) "fault at 3: expected `,` after a Map's key type: `Map<string, i64>`";
+  same "a Set without its `>`" (read_type "Set<string" 0) "fault at 3: expected `>` to close a Map's or a Set's type";
+  same "an unclosed parenthesis faults at End" (read_type "(number" 0) "fault at 2: expected `)` to close a type";
+  same "a field without its colon" (read_type "{ a number }" 0) "fault at 2: expected `:` after a field's name in a record type";
+  same "two fields without a comma" (read_type "{ a: number b: i32 }" 0) "fault at 4: expected `,` or `}` in a record type";
+  same "a field's name is a name" (read_type "{ 1: number }" 0) "fault at 1: expected a field's name in a record type";
+  same "an unclosed record faults at End" (read_type "{ a: i32," 0) "fault at 5: expected a field's name in a record type";
+  same "no type at a punctuator" (read_type "= x" 0) "fault at 0: expected a type";
+  same "no type past the end" (read_type "x" 5) "fault at 5: expected a type"
 
 let () =
-  same_text "a string literal escapes quotes and backslashes" (Check_texts.string_literal "a \"b\" \\ c") "\"a \\\"b\\\" \\\\ c\"";
-  same_text "a line break is escaped; a tab, a CR and a byte above 127 are not"
+  same "a string literal escapes quotes and backslashes" (Check_texts.string_literal "a \"b\" \\ c") "\"a \\\"b\\\" \\\\ c\"";
+  same "a line break is escaped; a tab, a CR and a byte above 127 are not"
     (Check_texts.string_literal "a\nb\tc\rd\xc3\xa9") "\"a\\nb\tc\rd\xc3\xa9\"";
   let failure : Check_texts.failure = { file = "f.kava"; what = "requires x > 0"; line = 3 } in
-  same_text "a guard" (Check_texts.guard "x > 0" failure) "if (!(x > 0)) $kava_fail(\"kava: requires x > 0 failed (f.kava, line 3)\");";
+  same "a guard" (Check_texts.guard "x > 0" failure) "if (!(x > 0)) $kava_fail(\"kava: requires x > 0 failed (f.kava, line 3)\");";
   let typed_n : Check_texts.parameter =
     { name = Named "n"; shape = Typed { shape = Whole Kava_integers.I32; written = "i32" }; hold = Shared; rest = false; line = 3; index = Tokens.first }
   in
   let contract : Check_texts.contract =
     { parameters = [ { typed_n with shape = Untyped }; typed_n ]; result = Void; required = []; ensured = []; invariants = []; olds = [] }
   in
-  same_text "each typed parameter guarded by its place"
+  same "each typed parameter guarded by its place"
     (String.concat "; " (List.map (fun (g : Check_texts.edge_guard) -> Printf.sprintf "%d %s" g.argument_index (Check_texts.edge_guard_test g)) (Check_texts.edge_guards contract)))
     "1 $kava_is_i32($kava_a[1])";
-  same_text "near miss: a rest parameter tests the arguments from its place"
+  same "near miss: a rest parameter tests the arguments from its place"
     (String.concat "; "
        (List.map (fun (g : Check_texts.edge_guard) -> Check_texts.edge_guard_test g ^ " / " ^ g.what) (Check_texts.edge_guards { contract with parameters = [ { typed_n with rest = true } ] })))
     "$kava_is_i32($kava_a.slice(0)) / type n: i32";
-  same_text "a pattern is never guarded" (string_of_int (List.length (Check_texts.edge_guards { contract with parameters = [ { typed_n with name = Patterned } ] }))) "0";
+  same "a pattern is never guarded" (string_of_int (List.length (Check_texts.edge_guards { contract with parameters = [ { typed_n with name = Patterned } ] }))) "0";
   let lent_xs : Check_texts.parameter = { typed_n with name = Named "xs"; shape = Untyped; hold = Lent; line = 4 } in
   let full : Check_texts.contract =
     { parameters = [ lent_xs; typed_n ];
@@ -240,14 +225,14 @@ let () =
       invariants = [ { text = "this.k >= 0"; code = "this.k >= 0"; line = 8 } ];
       olds = [ { local = "$kava_old_n"; code = "n" } ] }
   in
-  same_text "the entry: types, requires, olds, then lent"
+  same "the entry: types, requires, olds, then lent"
     (Check_texts.entry_checks "f.kava" full)
     "if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (f.kava, line 3)\"); if (!(n > 0)) $kava_fail(\"kava: requires n > 0 failed (f.kava, line 6)\"); const $kava_old_n = (n); xs = $kava_lend(xs, \"kava: lent xs failed: it was written (f.kava, line 4)\");";
-  same_text "the exits: the result's type, ensures, then invariants"
+  same "the exits: the result's type, ensures, then invariants"
     (Check_texts.exit_checks "f.kava" full)
     "if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (f.kava, line 5)\"); if (!(result != $kava_old_n)) $kava_fail(\"kava: ensures result != old(n) failed (f.kava, line 7)\"); if (!(this.k >= 0)) $kava_fail(\"kava: invariant this.k >= 0 failed (f.kava, line 8)\");";
-  same_text "near miss: no contract, no checks" (let bare = { contract with parameters = [] } in Check_texts.entry_checks "f.kava" bare ^ Check_texts.exit_checks "f.kava" bare) "";
-  same_text "a hand-over's poison" (Check_texts.handed_over ~file:"f.kava" ~name:"a" ~line:2)
+  same "near miss: no contract, no checks" (let bare = { contract with parameters = [] } in Check_texts.entry_checks "f.kava" bare ^ Check_texts.exit_checks "f.kava" bare) "";
+  same "a hand-over's poison" (Check_texts.handed_over ~file:"f.kava" ~name:"a" ~line:2)
     "((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (f.kava, line 2)\"), v))($kava_live(a))";
   let checked = read_file "../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js" in
   let rec holds text piece at = at + String.length piece <= String.length text && (String.sub text at (String.length piece) = piece || holds text piece (at + 1)) in
@@ -262,12 +247,12 @@ let () =
   check "`x` is no length where `xx.length` is"
     (Option.map (fun size -> Claim_sizes.is_length size "x") (Claim_sizes.parse "x + xx.length") = Some false);
   check "near miss: `xx` is" (Option.map (fun size -> Claim_sizes.is_length size "xx") (Claim_sizes.parse "x + xx.length") = Some true);
-  same_text "spaces out" (Claim_sizes.without_spaces "0 <= k && k <= n") "0<=k&&k<=n";
+  same "spaces out" (Claim_sizes.without_spaces "0 <= k && k <= n") "0<=k&&k<=n";
   check "a difference's roots are both its names" (roots "n - k + xs.length" = Some [ "n"; "k"; "xs" ]);
   check "near miss: a difference's smaller side is one name" (Claim_sizes.parse "n - xs.length" = None);
   check "a name starting with a digit is none" (Claim_sizes.parse "1n" = None && Claim_sizes.parse "" = None);
   check "the text is kept as written" (Option.map (fun (size : Claim_sizes.claim_size) -> size.text) (Claim_sizes.parse "n +  m") = Some "n +  m");
-  same_text "an unread size's message" (Claim_sizes.unread_text "f(n)")
+  same "an unread size's message" (Claim_sizes.unread_text "f(n)")
     "the claim's size `f(n)` isn't a sum of names and `.length`s, `xs.length + k`, or a difference `a - b` only when the function's `requires` proves `0 <= b` and `b <= a`: write the size as one"
 
 let expression_text source =
@@ -278,7 +263,7 @@ let expression_text source =
 
 let () =
   List.iter
-    (fun (source, expected) -> same_text ("spelling " ^ source) (expression_text source) expected)
+    (fun (source, expected) -> same ("spelling " ^ source) (expression_text source) expected)
     [ ("a + b * c;", "a + (b * c)");
       ("(a + b) * c;", "(a + b) * c");
       ("!(a && b);", "!(a && b)");
@@ -295,7 +280,7 @@ let () =
       ("f(\"q\\\"\\n\", `t`, {}, () => 1, null, undefined, true);", "f(\"q\\\"\\n\", a template, { ... }, a function, null, undefined, true)");
       ("~a >>> 2;", "~a >>> 2") ];
   List.iter
-    (fun (value, expected) -> same_text (Printf.sprintf "number_text %h" value) (Expression_text.number_text value) expected)
+    (fun (value, expected) -> same (Printf.sprintf "number_text %h" value) (Expression_text.number_text value) expected)
     [ (0., "0"); (-0., "0"); (12., "12"); (0.5, "0.5"); (1e-7, "1e-7"); (0.0001, "0.0001"); (1.5e-5, "1.5e-5");
       (9007199254740993., "9007199254740992"); (1e21, "1e21"); (123456789012345680000., "1.2345678901234568e20");
       (-2.5, "-2.5"); (-3., "-3"); (Float.infinity, "inf"); (Float.nan, "nan") ]
@@ -312,16 +297,16 @@ let () =
   let guarded = "if (!(" ^ Kava_types.check_text day "result" ^ ")) $kava_fail(" in
   let rec holds at = at + String.length guarded <= String.length line_433 && (String.sub line_433 at (String.length guarded) = guarded || holds (at + 1)) in
   check "a record holding arrays checks its fields at its own depth, as the seed's city.kava.checked.js:433" (holds 0);
-  same_text "a record holding an array" (Kava_types.check_text (Record [ ("a", Array_of Number) ]) "r")
+  same "a record holding an array" (Kava_types.check_text (Record [ ("a", Array_of Number) ]) "r")
     "($kava_is_record(r, [\"a\"]) && (Array.isArray(r.a) && r.a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))"
 
 let () =
-  same_text "spelling a ? (b ? c : d) : e" (expression_text "a ? (b ? c : d) : e;") "a ? (b ? c : d) : e";
-  same_text "spelling (a+b).k = 1, its target's object bare as the Roc's" (expression_text "(a+b).k = 1;") "a + b.k = 1"
+  same "spelling a ? (b ? c : d) : e" (expression_text "a ? (b ? c : d) : e;") "a ? (b ? c : d) : e";
+  same "spelling (a+b).k = 1, its target's object bare as the Roc's" (expression_text "(a+b).k = 1;") "a + b.k = 1"
 
 let () =
-  same_text "test mode's call after the program" Check_texts.expects_reported "$kava_expects_reported();\n";
-  same_text "test mode's functions" Check_texts.expect_helpers
+  same "test mode's call after the program" Check_texts.expects_reported "$kava_expects_reported();\n";
+  same "test mode's functions" Check_texts.expect_helpers
     (String.concat "\n"
        [ "function $kava_expect(place, text, check) {"; "  let held = false;"; "  let threw = \"\";"; "  try {"; "    held = check() === true;";
          "  } catch (e) {"; "    const said = e instanceof Error ? e.message : String(e);"; "    threw = \" (it threw: \" + said + \")\";"; "  }";
@@ -351,40 +336,40 @@ let resolved_spelling text name =
   | Error fault -> "<refused: " ^ fault.why ^ ">"
 
 let () =
-  same_text "an alias names one declared after it" (resolved_spelling "type P = { at: Q };\ntype Q = i32[];\n" "P") "{ at: i32[] }";
-  same_text "near miss: a name no alias declares is left for the class rules"
+  same "an alias names one declared after it" (resolved_spelling "type P = { at: Q };\ntype Q = i32[];\n" "P") "{ at: i32[] }";
+  same "near miss: a name no alias declares is left for the class rules"
     (match aliases_of "type P = i32;" with Ok a -> Kava_types.spelling (Type_aliases.resolved a (Kava_types.Instance "C")) | Error _ -> "")
     "C";
-  same_text "a diamond's shared alias, written out on each arm"
+  same "a diamond's shared alias, written out on each arm"
     (resolved_spelling "type A = { b: B, c: C };\ntype B = { d: D };\ntype C = { d: D };\ntype D = Map<string, number>;\n" "A")
     "{ b: { d: Map<string, number> }, c: { d: Map<string, number> } }";
   check "a Map's value type is resolved"
     (match aliases_of "type K = string;\ntype M = Map<string, K>;\n" with
      | Ok a -> Type_aliases.resolved a (Kava_types.Instance "M") = Kava_types.Map_of (Kava_types.Text, Kava_types.Text)
      | Error _ -> false);
-  same_text "near miss: an alias as a Set's item is Type_syntax's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
+  same "near miss: an alias as a Set's item is Type_syntax's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
     "10 a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`K`), even one that aliases a string: write the type itself, or key an object by a string or an integer id";
   check "a record's fields keep their written order"
     (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with
      | Ok a -> Type_aliases.resolved a (Kava_types.Instance "R") = Kava_types.Record [ ("z", Kava_types.Number); ("a", Kava_types.Whole I64) ]
      | Error _ -> false);
-  same_text "an alias that names itself, through others"
+  same "an alias that names itself, through others"
     (alias_refusal "type A = { b: B };\ntype B = C[];\ntype C = A;\n")
     "1 type: the alias `A` names itself, through `B` and `C`: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
-  same_text "near miss: directly" (alias_refusal "type A = A[];")
+  same "near miss: directly" (alias_refusal "type A = A[];")
     "1 type: the alias `A` names itself: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
-  same_text "a name no type of the program, by the outermost alias" (alias_refusal "type A = B;\ntype B = { x: Nope };\n")
+  same "a name no type of the program, by the outermost alias" (alias_refusal "type A = B;\ntype B = { x: Nope };\n")
     "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
-  same_text "near miss: a class's name is a type" (alias_refusal "class Nope {}\ntype A = B;\ntype B = { x: Nope };\n") "<scanned>";
-  same_text "an alias named as a class" (alias_refusal "type C = number;\nclass C {}\n") "1 type: `C` names both a class and an alias: rename one";
-  same_text "an alias named as a builtin" (alias_refusal "type i32 = number;")
+  same "near miss: a class's name is a type" (alias_refusal "class Nope {}\ntype A = B;\ntype B = { x: Nope };\n") "<scanned>";
+  same "an alias named as a class" (alias_refusal "type C = number;\nclass C {}\n") "1 type: `C` names both a class and an alias: rename one";
+  same "an alias named as a builtin" (alias_refusal "type i32 = number;")
     "1 type: `i32` is a builtin type, so an alias can't be named it: name the alias otherwise";
-  same_text "a second alias of one name" (alias_refusal "type A = number;\ntype A = string;\n")
+  same "a second alias of one name" (alias_refusal "type A = number;\ntype A = string;\n")
     "6 type: a second alias `A`: an alias is declared once: rename this one, or delete it";
-  same_text "no `;` after the type" (alias_refusal "type A = number\nlet x = 1;\n") "4 expected `;` to end the alias `A`: write `type A = <type>;`";
-  same_text "the first refusal in written order wins over a later alias's" (alias_refusal "type A = Nope;\ntype B = B;\n")
+  same "no `;` after the type" (alias_refusal "type A = number\nlet x = 1;\n") "4 expected `;` to end the alias `A`: write `type A = <type>;`";
+  same "the first refusal in written order wins over a later alias's" (alias_refusal "type A = Nope;\ntype B = B;\n")
     "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
-  same_text "a type it can't read is Type_syntax's refusal" (alias_refusal "type A = ;") "3 expected a type";
+  same "a type it can't read is Type_syntax's refusal" (alias_refusal "type A = ;") "3 expected a type";
   check "an alias inside a block is not scanned"
     (match aliases_of "function f() { type A = number; }" with Ok a -> not (Type_aliases.is_declaration_start a (at 5)) | Error _ -> false);
   check "near miss: at the top level it is, at its `type`"
@@ -407,10 +392,10 @@ let refused_why outcome = match outcome with Ok _ -> "<read>" | Error (refusal :
 
 let () =
   let st = state_of "a  b\n(c)" in
-  same_text "one_line: one space where the source had space or a line" (Reader_state.one_line st { first = at 0; past = at 5 }) "a b (c)";
-  same_text "near miss: no space where the source had none" (Reader_state.one_line st { first = at 2; past = at 5 }) "(c)";
-  same_text "a token's spelling" (Reader_state.spelling st (at 1)) "`b`";
-  same_text "End's spelling" (Reader_state.spelling st (at 9)) "the end of the program";
+  same "one_line: one space where the source had space or a line" (Reader_state.one_line st { first = at 0; past = at 5 }) "a b (c)";
+  same "near miss: no space where the source had none" (Reader_state.one_line st { first = at 2; past = at 5 }) "(c)";
+  same "a token's spelling" (Reader_state.spelling st (at 1)) "`b`";
+  same "End's spelling" (Reader_state.spelling st (at 9)) "the end of the program";
   check "before the first token is the first" ((Reader_state.previous_token st).kind = Lexer.Name "a");
   Reader_state.set_place st (at 5);
   Reader_state.advance st;
@@ -421,11 +406,11 @@ let () =
 
 let () =
   let st = state_of "let x = 1;\nf(x);" in
-  same_text "refuse_at a token" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 6) "no"))) "2:2 no";
-  same_text "refuse_at past the end is End's place" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 99) "no"))) "2:6 no";
-  same_text "expect_punct names what it found" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.expect_punct st "(")))
+  same "refuse_at a token" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 6) "no"))) "2:2 no";
+  same "refuse_at past the end is End's place" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 99) "no"))) "2:6 no";
+  same "expect_punct names what it found" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.expect_punct st "(")))
     "1:1 expected `(`, found `let`";
-  same_text "near miss: the punctuation it wants" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.set_place st (at 6); Reader_state.expect_punct st "(")))
+  same "near miss: the punctuation it wants" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.set_place st (at 6); Reader_state.expect_punct st "(")))
     "<read>"
 
 let () =
@@ -455,7 +440,7 @@ let () =
         Reader_state.set_olds_count st 4;
         Reader_state.with_code st Clausal (fun () -> Reader_state.refuse st "dropped"))
   in
-  same_text "speculating gives the refusal" (refused_why guessed) "1:5 dropped";
+  same "speculating gives the refusal" (refused_why guessed) "1:5 dropped";
   check "and puts the state back as it was"
     ((Reader_state.at st :> int) = 0 && Reader_state.code st = Ordinary && not (Reader_state.is_in_function st)
     && Reader_state.olds_count st = 0
@@ -502,8 +487,8 @@ let () =
   match Reader_state.read_whole st (fun () -> ()) with
   | Error _ -> check "the deletions read" false
   | Ok facts ->
-    same_text "strip mode: the clause and the whole ghost" (applied text (List.map Edits.cut facts.strip_cuts)) "f(a) {\n\n}";
-    same_text "checked mode: the clause and the ghost's word" (applied text facts.checked_edits) "f(a) {\n  n = 1;\n}"
+    same "strip mode: the clause and the whole ghost" (applied text (List.map Edits.cut facts.strip_cuts)) "f(a) {\n\n}";
+    same "checked mode: the clause and the ghost's word" (applied text facts.checked_edits) "f(a) {\n  n = 1;\n}"
 
 let () =
   let st = state_of "x;\nexpect  y > 0;\n" in
@@ -521,16 +506,16 @@ let facts_of text = match Kava_reader.read ~file:"t.kava" text with Ok facts -> 
 
 let () =
   let old = "`cost O(...)` is the old spelling of a claim: write " in
-  same_text "the old spelling, its size from `where n = e`" (reader_refusal "function f(xs) cost O(n) where n = xs.length { return 1; }")
+  same "the old spelling, its size from `where n = e`" (reader_refusal "function f(xs) cost O(n) where n = xs.length { return 1; }")
     ("1:16 " ^ old ^ "`cost linear(xs.length)`");
-  same_text "past another name's `m = e`, to `n`'s" (reader_refusal "function f(xs) cost O(n^2) where m = 2, n = xs.length { return 1; }")
+  same "past another name's `m = e`, to `n`'s" (reader_refusal "function f(xs) cost O(n^2) where m = 2, n = xs.length { return 1; }")
     ("1:16 " ^ old ^ "`cost quadratic(xs.length)`");
-  same_text "near miss: no `where`, the size is `size`" (reader_refusal "function f(xs) cost O(log n) { return 1; }")
+  same "near miss: no `where`, the size is `size`" (reader_refusal "function f(xs) cost O(log n) { return 1; }")
     ("1:16 " ^ old ^ "`cost logarithmic(size)`");
-  same_text "near miss: no `(` after `O`" (reader_refusal "function f(xs) cost O n { return 1; }") ("1:16 " ^ old ^ Reader_claims.enforced_spellings);
-  same_text "a claim holding `*/`" (reader_refusal "function f(xs) cost linear(xs.length /* a */) { return 1; }") "1:16 a carried addition can't hold `*/`";
-  same_text "near miss: a claim with none" (reader_refusal "function f(xs) cost linear(xs.length) { return 1; }") "<read>";
-  same_text "a `}` that closes nothing" (reader_refusal "let x = 1;\n}") "2:1 a `}` that closes nothing"
+  same "near miss: no `(` after `O`" (reader_refusal "function f(xs) cost O n { return 1; }") ("1:16 " ^ old ^ Reader_claims.enforced_spellings);
+  same "a claim holding `*/`" (reader_refusal "function f(xs) cost linear(xs.length /* a */) { return 1; }") "1:16 a carried addition can't hold `*/`";
+  same "near miss: a claim with none" (reader_refusal "function f(xs) cost linear(xs.length) { return 1; }") "<read>";
+  same "a `}` that closes nothing" (reader_refusal "let x = 1;\n}") "2:1 a `}` that closes nothing"
 
 let () =
   let drafted text = List.map (fun (draft : Reader_facts.draft) -> (Reader_facts.drafted_text draft.addition, (draft.index :> int))) (facts_of text).drafted in
@@ -545,15 +530,15 @@ let () =
 let () =
   let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in
   let facts = facts_of text in
-  same_text "strip mode deletes the generator whole" (applied text (List.map Edits.cut facts.strip_cuts)) "function f(xs) { return 1; }\n\n";
+  same "strip mode deletes the generator whole" (applied text (List.map Edits.cut facts.strip_cuts)) "function f(xs) { return 1; }\n\n";
   check "its typed parameter's cut is dropped for the whole" (List.length facts.strip_cuts = 1);
   check "it sizes `f`" (facts.sized_functions = [ "f" ]);
   check "a checked build renames it"
     (List.exists (function Edits.Replace { text = "function $kava_size_f"; _ } -> true | _ -> false) facts.checked_edits);
-  same_text "a second generator for one function"
+  same "a second generator for one function"
     (reader_refusal "size f(n) { return [n]; }\nsize f(n) { return [n]; }")
     "2:1 a second `size` generator for `f`";
-  same_text "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
+  same "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
 
 let () =
   let facts = facts_of "class P {\n  x: i32\n  y: string;\n}" in
@@ -563,8 +548,8 @@ let () =
   check "near miss: with a `;`, no cut is backwards"
     (let facts = facts_of "class P {\n  x: i32;\n  y: string;\n}" in
      List.length (Reader_facts.tree_cut_spans facts) = List.length facts.tree_cuts);
-  same_text "an unclosed class" (reader_refusal "class C {\n m() {\n return 1;\n") "4:1 expected `}`, found the end of the program";
-  same_text "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
+  same "an unclosed class" (reader_refusal "class C {\n m() {\n return 1;\n") "4:1 expected `}`, found the end of the program";
+  same "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
 
 let () =
   let facts = Ownership_facts.facts (facts_of "own let s = \"a\";\nown const t: string = \"b\";\nlet u = 1;\n") in
@@ -690,204 +675,204 @@ let handovers_outcome text =
              (List.map (fun (h : Ownership_facts.handover) -> Printf.sprintf "%s %s %s" h.name (place h.at) (into h.into)) found.handovers))))
 
 let () =
-  same_text "a declaration binds a handed-over owned value: Bound, to its new name"
+  same "a declaration binds a handed-over owned value: Bound, to its new name"
     (handovers_outcome "own let s = \"a\";\nlet t = s;\nconsole.log(t);\n") "held [s#0 Owned top] handovers [s 2:9 Bound #1]";
-  same_text "near miss: a read of it lends it, and hands nothing over"
+  same "near miss: a read of it lends it, and hands nothing over"
     (handovers_outcome "own let s = \"a\";\nlet n = s.length;\nconsole.log(n, s);\n") "held [s#0 Owned top] handovers []";
-  same_text "an `own` argument to a declared function: Own_argument, its callee and number; and its parameter returned"
+  same "an `own` argument to a declared function: Own_argument, its callee and number; and its parameter returned"
     (handovers_outcome "function f(own x) {\n  return x;\n}\nown let s = [1];\nconsole.log(f(own s));\n")
     "held [s#1 Owned top, x#2 Owned function] handovers [x 2:10 Returned, s 5:19 Own_argument #0 0]";
-  same_text "near miss: lent to a `lent` parameter, it is a Lent hold and no handover"
+  same "near miss: lent to a `lent` parameter, it is a Lent hold and no handover"
     (handovers_outcome "function f(lent x) {\n  return x.length;\n}\nown let s = [1];\nconsole.log(f(lent s));\n")
     "held [s#1 Owned top, x#2 Lent function] handovers []";
-  same_text "a method's `own` argument: Stored, into its receiver"
+  same "a method's `own` argument: Stored, into its receiver"
     (handovers_outcome "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
     "held [q#0 Owned_const top, v#1 Owned top] handovers [v 3:12 Stored]";
-  same_text "near miss: a plain variable handed with `own` is spent, but holds nothing proved"
+  same "near miss: a plain variable handed with `own` is spent, but holds nothing proved"
     (handovers_outcome "own const q = [];\nlet v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
     "held [q#0 Owned_const top] handovers []";
-  same_text "a closure written here takes an owned value: Captured, at its function"
+  same "a closure written here takes an owned value: Captured, at its function"
     (handovers_outcome "own let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [s#0 Owned top] handovers [s 2:11 Captured]";
-  same_text "near miss: a closure over a plain variable takes nothing owned"
+  same "near miss: a closure over a plain variable takes nothing owned"
     (handovers_outcome "let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [] handovers []";
-  same_text "a destructuring takes it apart: Unpacked"
+  same "a destructuring takes it apart: Unpacked"
     (handovers_outcome "own let s = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "held [s#0 Owned top] handovers [s 2:16 Unpacked]";
-  same_text "`lent` and `inout` parameters are holds, with no handover"
+  same "`lent` and `inout` parameters are holds, with no handover"
     (handovers_outcome
        "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nconsole.log(b.length);\n")
     "held [a#1 Owned_const top, b#2 Owned_const top, a#3 Lent function, b#4 In_out function] handovers []";
-  same_text "a loop's body, walked until its head settles, gives its handover once"
+  same "a loop's body, walked until its head settles, gives its handover once"
     (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
     "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
-  same_text "a method's `own` parameter handed over twice is refused"
+  same "a method's `own` parameter handed over twice is refused"
     (handovers_outcome
        "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return y; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
     "found: `y` is spent: it was handed over at line 1";
-  same_text "near miss: handed over once, it is the method's Owned hold, stored"
+  same "near miss: handed over once, it is the method's Owned hold, stored"
     (handovers_outcome
        "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
     "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:23 Stored]";
-  same_text "a constructor's `own` parameter is handed over at `new`"
+  same "a constructor's `own` parameter is handed over at `new`"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nconsole.log(c.x);\n")
     "held [v#3 Owned top, y#6 Owned function, y#7 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, v 3:21 Own_argument #2 0]";
-  same_text "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
+  same "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
     (handovers_outcome
        "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nconsole.log(d.k());\n")
     "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `super.m` to a local, write `inout` before the local, and store it back";
-  same_text "a spread into an `own` parameter is refused at the spread"
+  same "a spread into an `own` parameter is refused at the spread"
     (handovers_outcome "function take(own y) { return y.length; }\nown let v = [1];\nconst args = [v];\nconsole.log(take(...args));\n")
     "found: `take` holds its parameter `y` (`own`), which a spread can't give: pass each argument by name";
-  same_text "near miss: a spread into a shared parameter is given"
+  same "near miss: a spread into a shared parameter is given"
     (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nconsole.log(look(...args));\n")
     "held [] handovers []";
-  same_text "a derived class's default constructor can't forward an `own` parameter"
+  same "a derived class's default constructor can't forward an `own` parameter"
     (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
     "found: `P`'s constructor holds its parameter `y` (`own`), which a spread can't give: write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`";
-  same_text "near miss: its own constructor forwards it to super"
+  same "near miss: its own constructor forwards it to super"
     (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { constructor(own y) { super(own y); } }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
     "held [v#7 Owned top, y#10 Owned function, y#11 Owned function, y#14 Owned function, y#15 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, y 2:52 Own_argument #1 1, y 2:1 Own_argument #5 1, v 4:21 Own_argument #6 0]";
-  same_text "near miss: given bare, it is refused at the argument, naming the class"
+  same "near miss: given bare, it is refused at the argument, naming the class"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nconsole.log(c.x);\n")
     "found: `C` takes its parameter `y`: hand `v` over (`own v`)";
-  same_text "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
-  same_text "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
-  same_text "a pattern's default is bound to its name: Bound, not Unpacked"
+  same "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
+  same "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
+  same "a pattern's default is bound to its name: Bound, not Unpacked"
     (handovers_outcome "own let s = [1];\nconst [a = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:12 Bound #1]";
-  same_text "near miss: given to a nested pattern, it is Unpacked"
+  same "near miss: given to a nested pattern, it is Unpacked"
     (handovers_outcome "own let s = [1];\nconst [[a] = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:14 Unpacked]";
-  same_text "handed to console.log, which keeps nothing: Printed"
+  same "handed to console.log, which keeps nothing: Printed"
     (handovers_outcome "own let s = [1];\nconsole.log(own s);\n") "held [s#0 Owned top] handovers [s 2:17 Printed]";
-  same_text "near miss: lent to console.log, it is no handover"
+  same "near miss: lent to console.log, it is no handover"
     (handovers_outcome "own let s = [1];\nconsole.log(s);\n") "held [s#0 Owned top] handovers []";
-  same_text "near miss: two places in the body are two handovers"
+  same "near miss: two places in the body are two handovers"
     (handovers_outcome
        "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nconsole.log(t, u);\n")
     "held [s#0 Owned top] handovers [s 5:7 Bound #1, s 7:7 Bound #2]"
 
 let () =
-  same_text "a use of a variable spent on one way is refused"
+  same "a use of a variable spent on one way is refused"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n}\nconsole.log(s, t);\n")
     "found 6:13 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
-  same_text "near miss: a new value on that way makes it live"
+  same "near miss: a new value on that way makes it live"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n  s = \"b\";\n}\nconsole.log(s, t);\n")
     "moves [4:7] appends [] takes []";
-  same_text "an owned `const` given a value is refused" (ownership_outcome "own const s = \"a\";\ns = \"b\";\nconsole.log(s);\n")
+  same "an owned `const` given a value is refused" (ownership_outcome "own const s = \"a\";\ns = \"b\";\nconsole.log(s);\n")
     "found 2:1 `s` is an owned `const`: it can't be given a new value";
-  same_text "near miss: an owned `let` takes one" (ownership_outcome "own let s = \"a\";\ns = \"b\";\nconsole.log(s);\n") "moves [] appends [] takes []";
-  same_text "a take of a `lent` parameter is refused"
+  same "near miss: an owned `let` takes one" (ownership_outcome "own let s = \"a\";\ns = \"b\";\nconsole.log(s);\n") "moves [] appends [] takes []";
+  same "a take of a `lent` parameter is refused"
     (ownership_outcome "function first(lent q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(lent q).length, q.length);\n")
     "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
-  same_text "near miss: of an `inout` one, placed by its dot and its call"
+  same "near miss: of an `inout` one, placed by its dot and its call"
     (ownership_outcome "function first(inout q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(inout q).length, q.length);\n")
     "moves [] appends [] takes [2:11/2:16]";
-  same_text "an owned argument shared with a method is refused"
+  same "an owned argument shared with a method is refused"
     (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(first);\nconsole.log(queue.length);\n")
     "found 3:12 `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)";
-  same_text "near miss: handed over with `own`, it is spent there"
+  same "near miss: handed over with `own`, it is spent there"
     (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nconsole.log(queue.length);\n") "moves [] appends [] takes []";
   let lent_streets loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner, path: string[] };\nfunction g(s: string): i64 { return 1; }\nfunction f(lent streets: Map<string, Street[]>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  own const paths: string[][] = [];\n  let t: i64 = 0;\n  for (const street of streets.get(\"x\")) " ^ loop ^ "\n  return t + d.size + kept.length + paths.length;\n}\nconsole.log(1);\n" in
-  same_text "a string field of a lent Map's item, as a Map's key" (ownership_outcome (lent_streets "d.set(street.to, 1);")) "moves [] appends [] takes []";
-  same_text "a string field of a lent Map's item, as an argument" (ownership_outcome (lent_streets "t += g(street.to);")) "moves [] appends [] takes []";
-  same_text "near miss: a record field of it, kept by an owned array"
+  same "a string field of a lent Map's item, as a Map's key" (ownership_outcome (lent_streets "d.set(street.to, 1);")) "moves [] appends [] takes []";
+  same "a string field of a lent Map's item, as an argument" (ownership_outcome (lent_streets "t += g(street.to);")) "moves [] appends [] takes []";
+  same "near miss: a record field of it, kept by an owned array"
     (ownership_outcome (lent_streets "kept.push(street.inner);"))
     "found 9:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  same_text "near miss: an array field of it, kept by an owned array"
+  same "near miss: an array field of it, kept by an owned array"
     (ownership_outcome (lent_streets "paths.push(street.path);"))
     "found 9:53 `street.path` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
   let lent_values loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Map<string, Street>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  for (const street of streets.values()) " ^ loop ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
-  same_text "a string field of a lent Map's values() item, as a Map's key" (ownership_outcome (lent_values "d.set(street.to, 1);")) "moves [] appends [] takes []";
-  same_text "near miss: its record field, kept by an owned array"
+  same "a string field of a lent Map's values() item, as a Map's key" (ownership_outcome (lent_values "d.set(street.to, 1);")) "moves [] appends [] takes []";
+  same "near miss: its record field, kept by an owned array"
     (ownership_outcome (lent_values "kept.push(street.inner);"))
     "found 6:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
   let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
-  same_text "a string field of a lent array's find, as a Map's key"
+  same "a string field of a lent array's find, as a Map's key"
     (ownership_outcome (lent_found "d.set(streets.find((s) => s.to === \"x\").to, 1);")) "moves [] appends [] takes []";
-  same_text "near miss: its record field, kept by an owned array"
+  same "near miss: its record field, kept by an owned array"
     (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
     "found 6:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
-  same_text "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
-  same_text "near miss: its value, an array, kept"
+  same "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
+  same "near miss: its value, an array, kept"
     (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last: number[] = [];\nfor (const [key, row] of m) last = row;\nconsole.log(last, m.size);\n")
     "found 3:36 `row` is an item lent by `m`, and this use would keep it: use it in place, or take it out of `m` (`m.take(...)`)";
-  same_text "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
-  same_text "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n") "moves [] appends [] takes []";
-  same_text "near miss: an array got from an owned Map is lent by it"
+  same "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
+  same "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n") "moves [] appends [] takes []";
+  same "near miss: an array got from an owned Map is lent by it"
     (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n")
     "found 3:11 `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`)";
-  same_text "an outer owned name given a new value inside a function is refused"
+  same "an outer owned name given a new value inside a function is refused"
     (ownership_outcome "own let a: number[] = [1];\nown let b: number[] = [2];\nfunction swap(): void {\n  const t = a.length;\n  a = [t];\n}\nswap();\nconsole.log(a.length, b.length);\n")
     "found 5:3 wrong: `a` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
-  same_text "near miss: an outer owned string appended inside a closure (a value)"
+  same "near miss: an outer owned string appended inside a closure (a value)"
     (ownership_outcome "own let s = \"\";\nconst add = () => {\n  s += \"b\";\n  return s.length;\n};\nconsole.log(add());\n")
     "moves [] appends [] takes []";
-  same_text "near miss: the new value made by the function and given there"
+  same "near miss: the new value made by the function and given there"
     (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nconsole.log(a.length);\n")
     "moves [4:10] appends [] takes []";
   let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return toNumber(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  console.log(t);\n}\nmain();\n" in
-  same_text "an owned root handed over inside its walk is refused"
+  same "an owned root handed over inside its walk is refused"
     (ownership_outcome (consumer "  for (const x of xs) {\n    t = t + x.n;\n    if (t > 1) t = t + consume(own xs);\n  }"))
     "found 10:36 `xs` may be spent here: it was handed over at line 10 on a way that reaches here";
-  same_text "an owned root lent for change inside a walk of its part is refused"
+  same "an owned root lent for change inside a walk of its part is refused"
     (ownership_outcome
        "type R = { n: number };\ntype S = { players: R[] };\nfunction cleared(inout s: S): void {\n  s.players = [];\n}\nfunction main(): void {\n  own const s: S = { players: [{ n: 1 }, { n: 2 }] };\n  let t: number = 0;\n  for (const p of s.players) {\n    t = t + p.n;\n    cleared(inout s);\n  }\n  console.log(t);\n}\nmain();\n")
     "found 11:19 wrong: `inout s` hands `s` over or lends it for change while a loop walks `s.players`, which would free or change what the loop still walks: do it after the loop";
-  same_text "near miss: handed over after the loop"
+  same "near miss: handed over after the loop"
     (ownership_outcome (consumer "  for (const x of xs) t = t + x.n;\n  t = t + consume(own xs);"))
     "moves [] appends [] takes []";
   let walker body =
     "type R = { n: number, parts: number[] };\ntype S = { players: R[], spare: R[] };\nfunction main(): void {\n  own const s: S = { players: [{ n: 1, parts: [1] }], spare: [] };\n  own const xs: number[][] = [[1, 2], [3]];\n  own const m: Map<string, number[]> = new Map();\n  let t: number = 0;\n"
     ^ body ^ "\n  console.log(t, s.players.length, xs.length, m.size);\n}\nmain();\n"
   in
-  same_text "a walked record field given a new value in its walk is refused"
+  same "a walked record field given a new value in its walk is refused"
     (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.players = [];\n  }"))
     "found 10:5 wrong: this assignment drops what a loop walks, `s.players`, which would free it while the loop still walks it: do it after the loop";
-  same_text "a walked item given a new value in its walk is refused"
+  same "a walked item given a new value in its walk is refused"
     (ownership_outcome (walker "  for (const v of xs[0]) {\n    t = t + v;\n    xs[0] = [9];\n  }"))
     "found 10:5 wrong: this assignment drops what a loop walks, `xs[0]`, which would free it while the loop still walks it: do it after the loop";
-  same_text "a walked Map value set over in its walk is refused"
+  same "a walked Map value set over in its walk is refused"
     (ownership_outcome (walker "  for (const v of m.get(\"a\")) {\n    t = t + v;\n    m.set(\"a\", [9]);\n  }"))
     "found 10:6 wrong: `set` drops what a loop walks, `m.get(\"a\")`, which would free it while the loop still walks it: do it after the loop";
-  same_text "near miss: a field beside the walked one given a new value"
+  same "near miss: a field beside the walked one given a new value"
     (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.spare = [];\n  }"))
     "moves [] appends [] takes []";
-  same_text "near miss: an item of the walked array given a new value"
+  same "near miss: an item of the walked array given a new value"
     (ownership_outcome (walker "  for (const v of xs) {\n    t = t + v.length;\n    xs[1] = [9];\n  }"))
     "moves [] appends [] takes []";
-  same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
+  same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
     "found 1:9 `own let` and `own const` declare one name";
-  same_text "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nconsole.log(a, b);\n") "moves [] appends [] takes []";
-  same_text "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
-  same_text "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
-  same_text "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
+  same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nconsole.log(a, b);\n") "moves [] appends [] takes []";
+  same "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
+  same "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
+  same "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
     "found 3:11 `s[...]` is lent by `s`, and this use would keep it: use it in place, or take it out (`s.take(i)`)";
-  same_text "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
+  same "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
     (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nconsole.log(s);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";
-  same_text "a hand-over in a loop's body, used on the next pass, is refused"
+  same "a hand-over in a loop's body, used on the next pass, is refused"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n}\nconsole.log(t);\n")
     "found 4:7 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
-  same_text "near miss: given a new value in the body, it is live again"
+  same "near miss: given a new value in the body, it is live again"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
     "moves [4:7] appends [] takes []";
-  same_text "an `expect` holding a take is refused"
+  same "an `expect` holding a take is refused"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nconsole.log(m.size);\n")
     "expects 2:9 an `expect` only reads, so it can't hold `.take(...)`, which changes what it is called on";
-  same_text "near miss: an `expect` reading the map"
+  same "near miss: an `expect` reading the map"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nconsole.log(m.size);\n") "moves [] appends [] takes []";
   let expecting claim = ownership_outcome ("const q = [1];\nconst k = \"at\";\nexpect " ^ claim ^ ";\nconsole.log(q.length);\n") in
   let refused at what = Printf.sprintf "expects 3:%d an `expect` only reads, so it can't hold %s" at what in
   let push = "`.push(...)`, which changes what it is called on" in
-  same_text "an `expect` holding `q.push?.(2)` is refused" (expecting "q.push?.(2) === 2") (refused 9 push);
-  same_text "an `expect` holding `q[\"push\"](2)` is refused" (expecting "q[\"push\"](2) === 2") (refused 9 push);
-  same_text "an `expect` holding `q?.[\"push\"](2)` is refused" (expecting "q?.[\"push\"](2) === 2") (refused 9 push);
-  same_text "an `expect` holding `(q.push)(2)` is refused" (expecting "(q.push)(2) === 2") (refused 10 push);
-  same_text "an `expect` holding `q.push(2)` is refused, as the Roc refuses it" (expecting "q.push(2) === 2") (refused 9 push);
-  same_text "an `expect` holding a call by a computed key is refused" (expecting "q[k](0) === 1")
+  same "an `expect` holding `q.push?.(2)` is refused" (expecting "q.push?.(2) === 2") (refused 9 push);
+  same "an `expect` holding `q[\"push\"](2)` is refused" (expecting "q[\"push\"](2) === 2") (refused 9 push);
+  same "an `expect` holding `q?.[\"push\"](2)` is refused" (expecting "q?.[\"push\"](2) === 2") (refused 9 push);
+  same "an `expect` holding `(q.push)(2)` is refused" (expecting "(q.push)(2) === 2") (refused 10 push);
+  same "an `expect` holding `q.push(2)` is refused, as the Roc refuses it" (expecting "q.push(2) === 2") (refused 9 push);
+  same "an `expect` holding a call by a computed key is refused" (expecting "q[k](0) === 1")
     (refused 9 "a method called by a computed key (`[...](...)`), which may change what it is called on");
-  same_text "near miss: `q.at?.(0)` only reads" (expecting "q.at?.(0) === 1") "moves [] appends [] takes []";
-  same_text "near miss: `q[\"at\"](0)` only reads" (expecting "q[\"at\"](0) === 1") "moves [] appends [] takes []";
-  same_text "near miss: an item by a computed key, not called, only reads" (expecting "q[0] === 1") "moves [] appends [] takes []";
-  same_text "near miss: a changing method read, not called, only reads" (expecting "q.push !== undefined") "moves [] appends [] takes []";
-  same_text "near miss: a changing method called outside the `expect` is the program's own"
+  same "near miss: `q.at?.(0)` only reads" (expecting "q.at?.(0) === 1") "moves [] appends [] takes []";
+  same "near miss: `q[\"at\"](0)` only reads" (expecting "q[\"at\"](0) === 1") "moves [] appends [] takes []";
+  same "near miss: an item by a computed key, not called, only reads" (expecting "q[0] === 1") "moves [] appends [] takes []";
+  same "near miss: a changing method read, not called, only reads" (expecting "q.push !== undefined") "moves [] appends [] takes []";
+  same "near miss: a changing method called outside the `expect` is the program's own"
     (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nconsole.log(q.length);\n") "moves [] appends [] takes []";
   check "the blanked text keeps every byte's place"
     (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nconsole.log(s);\n" with
@@ -895,49 +880,49 @@ let () =
      | Error _ -> false)
 
 let () =
-  same_text "a spread of an owned container of arrays is refused"
+  same "a spread of an owned container of arrays is refused"
     (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nconsole.log(ys.length);\n")
     "found 2:16 `...xs` copies `xs`'s items into another value, which would share them: hand `xs` over whole, or take each item out (`xs.take(...)`)";
-  same_text "near miss: of an owned container typed as numbers, it copies values"
+  same "near miss: of an owned container typed as numbers, it copies values"
     (ownership_outcome "own const xs: number[] = [1, 2];\nconst ys = [...xs];\nconsole.log(ys.length);\n") "moves [] appends [] takes []";
-  same_text "a callback over an owned container's items not written in place is refused"
+  same "a callback over an owned container's items not written in place is refused"
     (ownership_outcome "own const xs = [[1]];\nfunction f(x) { return x.length; }\nconsole.log(xs.map(f).length);\n")
     "found 3:20 `xs.map`'s callback must be written in place, so its use of each item can be held: write `xs.map((item) => ...)`";
-  same_text "near miss: written in place"
+  same "near miss: written in place"
     (ownership_outcome "own const xs = [[1]];\nconsole.log(xs.map((x) => x.length).length);\n") "moves [] appends [] takes []";
-  same_text "a closure taking a `lent` parameter is refused"
+  same "a closure taking a `lent` parameter is refused"
     (ownership_outcome "function g(lent q) {\n  const h = () => q.length;\n  return h();\n}\nconst q = [1];\nconsole.log(g(lent q));\n")
     "found 2:19 `q` is lent, and a closure can't take a loan";
-  same_text "near miss: the function reads it itself"
+  same "near miss: the function reads it itself"
     (ownership_outcome "function g(lent q) {\n  return q.length;\n}\nconst q = [1];\nconsole.log(g(lent q));\n") "moves [] appends [] takes []";
-  same_text "a variable lent for change and used again in the call is refused"
+  same "a variable lent for change and used again in the call is refused"
     (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, s);\nconsole.log(s);\n")
     "found 5:9 `s` is lent for change in this call, and used in it again";
-  same_text "near miss: another value beside it"
+  same "near miss: another value beside it"
     (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, [2]);\nconsole.log(s);\n") "moves [] appends [] takes []";
-  same_text "a method named `take` is refused"
+  same "a method named `take` is refused"
     (ownership_outcome "const o = { take: function () { return 1; } };\nconsole.log(o.take());\n")
     "found 1:19 `take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise";
-  same_text "near miss: a method named otherwise"
+  same "near miss: a method named otherwise"
     (ownership_outcome "const o = { took: function () { return 1; } };\nconsole.log(o.took());\n") "moves [] appends [] takes []";
-  same_text "a `take` called by `?.()` is refused"
+  same "a `take` called by `?.()` is refused"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take?.(\"a\"));\n") "found 2:14 a `take` is called with its arguments at once: write `m.take(k)`";
-  same_text "near miss: called with its arguments at once"
+  same "near miss: called with its arguments at once"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take(\"a\"));\n") "moves [] appends [] takes [2:14/2:19]";
-  same_text "a variable handed over in a `try` is maybe spent in its `catch`"
+  same "a variable handed over in a `try` is maybe spent in its `catch`"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  console.log(s);\n}\n")
     "found 7:15 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
-  same_text "near miss: given a new value in the `catch` first"
+  same "near miss: given a new value in the `catch` first"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  s = \"b\";\n  console.log(s);\n}\n") "moves [4:7] appends [] takes []";
-  same_text "a hand-over falling through to the next case is maybe spent there"
+  same "a hand-over falling through to the next case is maybe spent there"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n  case 2:\n    console.log(s);\n    break;\n}\n")
     "found 8:17 `s` may be spent here: it was handed over at line 6 on a way that reaches here";
-  same_text "near miss: a `break` ends the case"
+  same "near miss: a `break` ends the case"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n    break;\n  case 2:\n    console.log(s);\n    break;\n}\n") "moves [6:9] appends [] takes []";
-  same_text "a labelled `break` carries its path out of the outer loop"
+  same "a labelled `break` carries its path out of the outer loop"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break outer;\n  }\n}\nconsole.log(s);\n")
     "found 9:13 `s` may be spent here: it was handed over at line 5 on a way that reaches here";
-  same_text "near miss: a plain `break` carries it to the outer loop's next pass"
+  same "near miss: a plain `break` carries it to the outer loop's next pass"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break;\n  }\n}\nconsole.log(s);\n")
     "found 5:9 `s` may be spent here: it was handed over at line 5 on a way that reaches here"
 
@@ -969,7 +954,7 @@ let words_ratio_bound = 5.0
 
 let () =
   let parts = linked ~start:"own const xs = [[1], [2]];\nconsole.log(xs" ~link:".toReversed()" ~finish:".length);\n" in
-  same_text "a chain of item-giving methods walks whole" (ownership_outcome (parts 3)) "moves [] appends [] takes []";
+  same "a chain of item-giving methods walks whole" (ownership_outcome (parts 3)) "moves [] appends [] takes []";
   let ratio = found_words (parts 2000) /. found_words (parts 500) in
   check (Printf.sprintf "a chain of item-giving methods grows linearly: words ratio %.2f at 500 against 2000 links (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
@@ -985,7 +970,7 @@ let () =
     Buffer.add_string text "console.log(c);\n";
     Buffer.contents text
   in
-  same_text "owned variables and `if`s walk whole" (ownership_outcome (owned_and_ifs 3)) "moves [] appends [] takes []";
+  same "owned variables and `if`s walk whole" (ownership_outcome (owned_and_ifs 3)) "moves [] appends [] takes []";
   let ratio = found_words (owned_and_ifs 2000) /. found_words (owned_and_ifs 500) in
   check (Printf.sprintf "joins of N owned variables at N `if`s grow linearly: words ratio %.2f at 500 against 2000 (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
@@ -1001,8 +986,8 @@ let () =
     Buffer.add_string text ";\n";
     Buffer.contents text
   in
-  same_text "a chain of calls each lending its own variable for change walks whole" (ownership_outcome (inout_chain 3)) "moves [] appends [] takes []";
-  same_text "near miss: a variable lent for change in a chain that names it below is refused"
+  same "a chain of calls each lending its own variable for change walks whole" (ownership_outcome (inout_chain 3)) "moves [] appends [] takes []";
+  same "near miss: a variable lent for change in a chain that names it below is refused"
     (ownership_outcome "let q = [1];\nlet t = [0];\nt.f(q).f(inout q);\n") "found 3:16 `q` is lent for change in this call, and used in it again";
   let ratio = found_words (inout_chain 2000) /. found_words (inout_chain 500) in
   check (Printf.sprintf "a chain of `inout` calls grows linearly: words ratio %.2f at 500 against 2000 links (bound %.1f)" ratio words_ratio_bound)
@@ -1011,7 +996,7 @@ let () =
 let fault_text outcome = match outcome with Ok () -> "<held>" | Error why -> why
 
 let () =
-  same_text "`Math`'s members, in the cost table's order" (String.concat " " Builtin_table.math_members)
+  same "`Math`'s members, in the cost table's order" (String.concat " " Builtin_table.math_members)
     "floor ceil round trunc abs sign sqrt min max random fround imul PI E";
   check "near miss: `pow` has a signature but is no member of `Math`'s allow-list"
     (Builtin_table.signature (Of_math "pow") = Some [ Number; Number ] && not (List.mem "pow" Builtin_table.math_members));
@@ -1027,50 +1012,50 @@ let () =
 
 let () =
   let given ?(spread = false) count receiver : Coercions.call_given = { argument_count = count; has_spread = spread; receiver } in
-  same_text "a string's `slice` given one argument is refused, its fix naming the receiver"
+  same "a string's `slice` given one argument is refused, its fix naming the receiver"
     (fault_text (Coercions.arity_fault (Of_text "slice") (given 1 (Spelled "s"))))
     "arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, s.length)`";
-  same_text "near miss: given two" (fault_text (Coercions.arity_fault (Of_text "slice") (given 2 (Spelled "s")))) "<held>";
-  same_text "a spread is refused whatever it passes" (fault_text (Coercions.arity_fault (Of_math "max") (given ~spread:true 2 Unspelled)))
+  same "near miss: given two" (fault_text (Coercions.arity_fault (Of_text "slice") (given 2 (Spelled "s")))) "<held>";
+  same "a spread is refused whatever it passes" (fault_text (Coercions.arity_fault (Of_math "max") (given ~spread:true 2 Unspelled)))
     "arity: `Math.max` takes exactly 2 arguments, and a spread passes any number: compare two at a time, `Math.max(a, Math.max(b, c))`";
-  same_text "an array's `pop` given one: no arguments, call it with none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 1 Unspelled)))
+  same "an array's `pop` given one: no arguments, call it with none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 1 Unspelled)))
     "arity: `an array's pop` takes no arguments, and is given 1: call it with none";
-  same_text "an unspelled array's `slice` names it `xs`" (fault_text (Coercions.arity_fault (Of_array "slice") (given 3 Unspelled)))
+  same "an unspelled array's `slice` names it `xs`" (fault_text (Coercions.arity_fault (Of_array "slice") (given 3 Unspelled)))
     "arity: `an array's slice` takes exactly 2 arguments, and is given 3: pass both ends, `slice(start, xs.length)`, or copy with `[...xs]`";
-  same_text "near miss: a builtin the table doesn't name is never held" (fault_text (Coercions.arity_fault (Of_array "flat") (given 5 Unspelled))) "<held>";
-  same_text "a name an array and a string share, held by the shared arity"
+  same "near miss: a builtin the table doesn't name is never held" (fault_text (Coercions.arity_fault (Of_array "flat") (given 5 Unspelled))) "<held>";
+  same "a name an array and a string share, held by the shared arity"
     (fault_text (Coercions.method_arity_fault "slice" (given 1 (Spelled "v"))))
     "arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, v.length)`, or copy an array with `[...v]`";
-  same_text "a name only a string has, held by the string's" (fault_text (Coercions.method_arity_fault "padStart" (given 1 Unspelled)))
+  same "a name only a string has, held by the string's" (fault_text (Coercions.method_arity_fault "padStart" (given 1 Unspelled)))
     "arity: `a string's padStart` takes exactly 2 arguments, and is given 1: pass the width and the fill, `padStart(n, \" \")`";
-  same_text "a shared name with no fix of its own gives both fixes when they differ"
+  same "a shared name with no fix of its own gives both fixes when they differ"
     (fault_text (Coercions.method_arity_fault "lastIndexOf" (given 2 (Spelled "w"))))
     "arity: `an array's or a string's lastIndexOf` takes exactly 1 argument, and is given 2: for an array, search back from a position with a loop; for a string, search back with `w.slice(0, from + t.length).lastIndexOf(t)`";
-  same_text "near miss: a name neither has is never held" (fault_text (Coercions.method_arity_fault "flat" (given 9 Unspelled))) "<held>"
+  same "near miss: a name neither has is never held" (fault_text (Coercions.method_arity_fault "flat" (given 9 Unspelled))) "<held>"
 
 let () =
   let parameters_text outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
-  same_text "a timer is refused in typed code" (parameters_text (Coercions.parameters (Of_global "setTimeout") 2))
+  same "a timer is refused in typed code" (parameters_text (Coercions.parameters (Of_global "setTimeout") 2))
     "`setTimeout`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead";
-  same_text "`localeCompare` is refused for its collation" (parameters_text (Coercions.parameters (Of_text "localeCompare") 1))
+  same "`localeCompare` is refused for its collation" (parameters_text (Coercions.parameters (Of_text "localeCompare") 1))
     "`localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`";
-  same_text "an unlisted builtin is refused" (parameters_text (Coercions.parameters (Of_array "flat") 0))
+  same "an unlisted builtin is refused" (parameters_text (Coercions.parameters (Of_array "flat") 0))
     "kava doesn't know `an array's flat`'s types yet: write what it does with the built-ins it knows, or out of typed code";
-  same_text "near miss: a listed one gives its first parameters" (parameters_text (Coercions.parameters (Of_text "padEnd") 1)) "1";
+  same "near miss: a listed one gives its first parameters" (parameters_text (Coercions.parameters (Of_text "padEnd") 1)) "1";
   let spelled (s : Coercions.spelling) = match s with Spelled text -> text | Unspelled -> "<unspelled>" in
-  same_text "a short plain string literal is spelled" (spelled (Coercions.receiver_spelled (Text "abcdefghijkl"))) "\"abcdefghijkl\"";
-  same_text "near miss: thirteen bytes are not" (spelled (Coercions.receiver_spelled (Text "abcdefghijklm"))) "<unspelled>";
-  same_text "near miss: a quote is not" (spelled (Coercions.receiver_spelled (Text "a\"b"))) "<unspelled>";
+  same "a short plain string literal is spelled" (spelled (Coercions.receiver_spelled (Text "abcdefghijkl"))) "\"abcdefghijkl\"";
+  same "near miss: thirteen bytes are not" (spelled (Coercions.receiver_spelled (Text "abcdefghijklm"))) "<unspelled>";
+  same "near miss: a quote is not" (spelled (Coercions.receiver_spelled (Text "a\"b"))) "<unspelled>";
   let operand evidence text : Coercions.operand = { evidence; text = (fun () -> text) } in
-  same_text "an array joined to a string is refused" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped (Array_of Number)) "xs" ]))
+  same "an array joined to a string is refused" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped (Array_of Number)) "xs" ]))
     "`xs` is joined to a string by `+`, which converts it to text, but it is an array: write `.join(\",\")` of it, or the one item you mean";
-  same_text "near miss: a string is taken" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped Text) "s" ])) "<held>";
-  same_text "a comparison with a side of no proved type names it" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand Unproved "x" ]))
+  same "near miss: a string is taken" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped Text) "s" ])) "<held>";
+  same "a comparison with a side of no proved type names it" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand Unproved "x" ]))
     "`1` and `x` are compared, but `x` has no proved type: annotate where it comes from with its type";
-  same_text "near miss: two numbers are compared" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand (Shaped (Whole I32)) "x" ])) "<held>";
-  same_text "a number as an index is refused" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped Number) "n" ]))
+  same "near miss: two numbers are compared" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand (Shaped (Whole I32)) "x" ])) "<held>";
+  same "a number as an index is refused" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped Number) "n" ]))
     "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `toI64(...)`";
-  same_text "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
+  same "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
 
 let found_of_outcome text =
   match Kava_program.owned ~file:"t.kava" text with
@@ -1079,55 +1064,55 @@ let found_of_outcome text =
 
 let () =
   let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nconsole.log(total(2));\n" in
-  same_text "a claim measuring a number's length is refused" (found_of_outcome (total "n.length"))
+  same "a claim measuring a number's length is refused" (found_of_outcome (total "n.length"))
     "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
-  same_text "near miss: claiming the number itself" (found_of_outcome (total "n")) "found";
-  same_text "a claim naming no parameter is refused" (found_of_outcome (total "m"))
+  same "near miss: claiming the number itself" (found_of_outcome (total "n")) "found";
+  same "a claim naming no parameter is refused" (found_of_outcome (total "m"))
     "claims 1:29 cost: the claim's size names `m`, which is no parameter of `total`: a claim's size comes from its function's typed parameters alone: pass `m` as a typed parameter, `m: i64`, and claim it there";
-  same_text "a difference's smaller side must be a number"
+  same "a difference's smaller side must be a number"
     (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, [n]];\n}\nconsole.log(total(2, [1]));\n")
     "claims 1:39 cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64`";
-  same_text "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nconsole.log(total(2));\n")
+  same "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nconsole.log(total(2));\n")
     "claims 1:29 a `cost` claim on `total`, which has no `size` generator, isn't enforced yet, so a program can't use it";
   let loop = "for (const x of [1]) cost constant {\n}\n" in
-  same_text "an unbuilt addition drafted before the claim is refused first, at the claims step" (found_of_outcome (loop ^ total "n.length"))
+  same "an unbuilt addition drafted before the claim is refused first, at the claims step" (found_of_outcome (loop ^ total "n.length"))
     "claims 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
-  same_text "near miss: drafted after it, the claim's own fault comes first" (found_of_outcome (total "n.length" ^ loop))
+  same "near miss: drafted after it, the claim's own fault comes first" (found_of_outcome (total "n.length" ^ loop))
     "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
-  same_text "a claim on an arrow isn't enforced yet" (found_of_outcome "const f = (n: i64): i64 cost linear(n) => n;\nconsole.log(f(1));\n")
+  same "a claim on an arrow isn't enforced yet" (found_of_outcome "const f = (n: i64): i64 cost linear(n) => n;\nconsole.log(f(1));\n")
     "claims 1:25 a `cost` claim on an arrow function isn't enforced yet, so a program can't use it"
 
 let () =
   let ghostly body = "let balance = 10;\nghost let audited = 0;\nghost { " ^ body ^ " }\nconsole.log(balance);\n" in
-  same_text "a ghost writing an ordinary variable is refused" (found_of_outcome (ghostly "balance = 0;")) "ghosts 3:9 a ghost may not write `balance`, which is no ghost";
-  same_text "near miss: a ghost writing a ghost" (found_of_outcome (ghostly "audited = 1;")) "found";
-  same_text "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nconsole.log(total);\n")
+  same "a ghost writing an ordinary variable is refused" (found_of_outcome (ghostly "balance = 0;")) "ghosts 3:9 a ghost may not write `balance`, which is no ghost";
+  same "near miss: a ghost writing a ghost" (found_of_outcome (ghostly "audited = 1;")) "found";
+  same "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nconsole.log(total);\n")
     "ghosts 2:13 ordinary code may not read or write the ghost `total`";
-  same_text "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nconsole.log(1);\n") "found";
-  same_text "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nconsole.log(f());\n")
+  same "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nconsole.log(1);\n") "found";
+  same "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nconsole.log(f());\n")
     "ghosts 3:7 `seen` is a ghost's name, and ordinary code may not declare it"
 
 let () =
-  same_text "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nconsole.log(f(2));\n")
+  same "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nconsole.log(f(2));\n")
     "defaults 1:12 defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nconsole.log(f(2));\n") "found";
-  same_text "a constructor's parameter's default names its class"
+  same "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nconsole.log(f(2));\n") "found";
+  same "a constructor's parameter's default names its class"
     (found_of_outcome "class C {\n  constructor(a = 1) {\n    this.a = a;\n  }\n}\nconsole.log(new C(2).a);\n")
     "defaults 2:15 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nconsole.log(g(2));\n")
+  same "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nconsole.log(g(2));\n")
     "defaults 1:12 defaults: `g`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "an arrow written in place names no function" (found_of_outcome "console.log([1].map((a = 1) => a));\n")
+  same "an arrow written in place names no function" (found_of_outcome "console.log([1].map((a = 1) => a));\n")
     "defaults 1:22 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "an arrow's default inside a constructor is the arrow's, not the constructor's (the Roc names it the constructor's)"
+  same "an arrow's default inside a constructor is the arrow's, not the constructor's (the Roc names it the constructor's)"
     (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nconsole.log(new C().a);\n")
     "defaults 3:23 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "near miss: the constructor's own parameter's default is the constructor's, with a callback in its body"
+  same "near miss: the constructor's own parameter's default is the constructor's, with a callback in its body"
     (found_of_outcome "class C {\n  constructor(b = 2) {\n    this.a = [2].map((a) => a);\n  }\n}\nconsole.log(new C().a);\n")
     "defaults 2:15 defaults: class `C`'s constructor's parameter `b` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
 
-  same_text "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nconsole.log(a);\n")
+  same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nconsole.log(a);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
-  same_text "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
+  same "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
   let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
   let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
   let library name library_name note =
@@ -1135,36 +1120,36 @@ let () =
       "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do"
       name library_name note
   in
-  same_text "`Math.pow` is refused, naming the library's" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ library "pow" "math_pow" " (`**` is the integer power)");
-  same_text "`Math.sin` is refused, naming the library's" (found_of_outcome "console.log(Math.sin(1));\n") ("math 1:13 " ^ library "sin" "math_sin" "");
-  same_text "`Math.atan2` is refused, naming the library's" (found_of_outcome "console.log(Math.atan2(1, 2));\n") ("math 1:13 " ^ library "atan2" "math_atan2" "");
-  same_text "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.hypot(3, 4));\n")
+  same "`Math.pow` is refused, naming the library's" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ library "pow" "math_pow" " (`**` is the integer power)");
+  same "`Math.sin` is refused, naming the library's" (found_of_outcome "console.log(Math.sin(1));\n") ("math 1:13 " ^ library "sin" "math_sin" "");
+  same "`Math.atan2` is refused, naming the library's" (found_of_outcome "console.log(Math.atan2(1, 2));\n") ("math 1:13 " ^ library "atan2" "math_atan2" "");
+  same "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.hypot(3, 4));\n")
     ("math 1:13 " ^ math "`Math.hypot` isn't one of kava's `Math` members");
-  same_text "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.asin(1));\n")
+  same "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.asin(1));\n")
     ("math 1:13 " ^ math "`Math.asin` isn't one of kava's `Math` members");
-  same_text "near miss: `Math.floor`" (found_of_outcome "console.log(Math.floor(2.5));\n") "found";
-  same_text "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
-  same_text "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";
-  same_text "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nconsole.log(f);\n")
+  same "near miss: `Math.floor`" (found_of_outcome "console.log(Math.floor(2.5));\n") "found";
+  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
+  same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";
+  same "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nconsole.log(f);\n")
     "searches 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
-  same_text "near miss: called" (found_of_outcome "console.log(indexOfFrom(\"ab\", \"b\", 0));\n") "found";
-  same_text "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nconsole.log(o.indexOfFrom);\n") "found";
-  same_text "the search calls, by their callee's place"
+  same "near miss: called" (found_of_outcome "console.log(indexOfFrom(\"ab\", \"b\", 0));\n") "found";
+  same "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nconsole.log(o.indexOfFrom);\n") "found";
+  same "the search calls, by their callee's place"
     (match Kava_program.owned ~file:"t.kava" "console.log(indexOfFrom(\"ab\", \"b\", 0), indexOfFrom(\"a\", \"a\", 0));\n" with
      | Ok owned -> String.concat " " (List.map place (Rules_on_bindings.search_calls owned.bindings))
      | Error refusal -> refusal.why)
     "1:13 1:40";
   let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
-  same_text "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(xs);\n") ("builtins 2:1 " ^ over "an array's" "push");
-  same_text "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nconsole.log(xs);\n") "found";
-  same_text "near miss: an array's `at`, costed but with no signature" (found_of_outcome "const xs = [1];\nxs.at = 1;\nconsole.log(xs);\n") "found";
-  same_text "a string's, through another variable" (found_of_outcome "const a = \"s\";\nconst b = a;\nb[\"slice\"] = 1;\nconsole.log(b);\n") ("builtins 3:1 " ^ over "a string's" "slice");
-  same_text "near miss: of a parameter, whose kind the rules don't read" (found_of_outcome "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n") "found";
-  same_text "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nconsole.log(a);\n") "found";
-  same_text "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nconsole.log(a);\n") "found";
-  same_text "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
+  same "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(xs);\n") ("builtins 2:1 " ^ over "an array's" "push");
+  same "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nconsole.log(xs);\n") "found";
+  same "near miss: an array's `at`, costed but with no signature" (found_of_outcome "const xs = [1];\nxs.at = 1;\nconsole.log(xs);\n") "found";
+  same "a string's, through another variable" (found_of_outcome "const a = \"s\";\nconst b = a;\nb[\"slice\"] = 1;\nconsole.log(b);\n") ("builtins 3:1 " ^ over "a string's" "slice");
+  same "near miss: of a parameter, whose kind the rules don't read" (found_of_outcome "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n") "found";
+  same "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nconsole.log(a);\n") "found";
+  same "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nconsole.log(a);\n") "found";
+  same "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
     "builtins 1:1 builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead";
-  same_text "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
+  same "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
 
 let ruled_outcome text =
   let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
@@ -1174,55 +1159,55 @@ let ruled_outcome text =
 
 let () =
   let judged text = match Kava_reader.read ~file:"t.kava" text with Ok reader -> string_of_bool (Judged.is_judged reader) | Error refusal -> refusal.why in
-  same_text "a typed `const` is judged" (judged "const n: i32 = 1;\nconsole.log(n);\n") "true";
-  same_text "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nconsole.log(f(1));\n") "true";
-  same_text "a conversion named is judged" (judged "console.log(toI32(1));\n") "true";
-  same_text "near miss: no type and no conversion" (judged "const n = 1;\nconsole.log(n);\n") "false";
+  same "a typed `const` is judged" (judged "const n: i32 = 1;\nconsole.log(n);\n") "true";
+  same "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nconsole.log(f(1));\n") "true";
+  same "a conversion named is judged" (judged "console.log(toI32(1));\n") "true";
+  same "near miss: no type and no conversion" (judged "const n = 1;\nconsole.log(n);\n") "false";
   let handover = "function keep(own list) { return list.length; }\n" in
-  same_text "a `const` handed over is refused" (ruled_outcome (handover ^ "const xs = [1, 2];\nkeep(own xs);\n"))
+  same "a `const` handed over is refused" (ruled_outcome (handover ^ "const xs = [1, 2];\nkeep(own xs);\n"))
     "handovers 3:10 `own` hands over a variable it can then poison, and `xs` is a `const`: declare it `own let xs`, or pass it without `own`";
-  same_text "near miss: a `let` handed over" (ruled_outcome (handover ^ "let xs = [1, 2];\nkeep(own xs);\n")) "read";
-  same_text "near miss: a function's own `let` of a `const`'s name"
+  same "near miss: a `let` handed over" (ruled_outcome (handover ^ "let xs = [1, 2];\nkeep(own xs);\n")) "read";
+  same "near miss: a function's own `let` of a `const`'s name"
     (ruled_outcome (handover ^ "function g() {\n  own let xs = [1];\n  return keep(own xs);\n}\nconst xs = [1, 2];\nconsole.log(g(), xs);\n")) "read";
   let outer body = "function outer(n) {\n  if (n > 0) {\n" ^ body ^ "    console.log(small());\n  }\n  return n;\n}\nconsole.log(outer(1));\n" in
-  same_text "a function declared inside a block is refused" (ruled_outcome (outer "    function small() {\n      return 99;\n    }\n"))
+  same "a function declared inside a block is refused" (ruled_outcome (outer "    function small() {\n      return 99;\n    }\n"))
     "block-functions 3:5 `small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`";
-  same_text "near miss: bound with `const` in the block" (ruled_outcome (outer "    const small = function () {\n      return 99;\n    };\n")) "read";
-  same_text "near miss: declared at a function's top"
+  same "near miss: bound with `const` in the block" (ruled_outcome (outer "    const small = function () {\n      return 99;\n    };\n")) "read";
+  same "near miss: declared at a function's top"
     (ruled_outcome "function outer(n) {\n  function small() {\n    return 99;\n  }\n  return small() + n;\n}\nconsole.log(outer(1));\n") "read";
   let functions = "function report() {\n  console.log(total());\n}\nfunction total() {\n  return base + 1;\n}\n" in
-  same_text "a top-level call before a `const` its callee's callee reads is refused" (ruled_outcome (functions ^ "report();\nconst base = 2;\n"))
+  same "a top-level call before a `const` its callee's callee reads is refused" (ruled_outcome (functions ^ "report();\nconst base = 2;\n"))
     "early-calls 7:1 `report` reads `base`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
-  same_text "near miss: the `const` above the call" (ruled_outcome (functions ^ "const base = 2;\nreport();\n")) "read";
-  same_text "near miss: a parameter of the `const`'s name hides it"
+  same "near miss: the `const` above the call" (ruled_outcome (functions ^ "const base = 2;\nreport();\n")) "read";
+  same "near miss: a parameter of the `const`'s name hides it"
     (ruled_outcome "function total(base) {\n  return base + 1;\n}\nconsole.log(total(1));\nconst base = 2;\n") "read";
-  same_text "near miss: a call inside a function body is no top-level call"
+  same "near miss: a call inside a function body is no top-level call"
     (ruled_outcome (functions ^ "function later() {\n  report();\n}\nconst base = 2;\nlater();\n")) "read";
-  same_text "a cycle of calls reaches the `const` too"
+  same "a cycle of calls reaches the `const` too"
     (ruled_outcome "function a() {\n  return b() + K;\n}\nfunction b() {\n  return a();\n}\nconsole.log(b());\nconst K = 1;\n")
     "early-calls 7:13 `b` reads `K`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
-  same_text "the earliest later `const` is named"
+  same "the earliest later `const` is named"
     (ruled_outcome "function f() {\n  return J + K;\n}\nconsole.log(f());\nconst K = 1;\nconst J = 2;\n")
     "early-calls 4:13 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
   let switch_of cases = "const k = 1;\nswitch (k) {\n" ^ cases ^ "}\n" in
-  same_text "a case reads another case's `let`"
+  same "a case reads another case's `let`"
     (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    break;\n  case 1:\n    console.log(x);\n"))
     "early-calls 7:17 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
-  same_text "a case writes another case's `let`"
+  same "a case writes another case's `let`"
     (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  default:\n    x = 2;\n"))
     "early-calls 8:5 `x` is written here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
-  same_text "a function written in another case reads it"
+  same "a function written in another case reads it"
     (ruled_outcome (switch_of "  case 0:\n    const x = 1;\n    break;\n  case 1:\n    console.log([1].map((v) => v + x));\n"))
     "early-calls 7:36 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
-  same_text "near miss: a `let` read in its own case" (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  case 1:\n    console.log(2);\n")) "read";
-  same_text "near miss: each case's declaration in a block of its own"
+  same "near miss: a `let` read in its own case" (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  case 1:\n    console.log(2);\n")) "read";
+  same "near miss: each case's declaration in a block of its own"
     (ruled_outcome (switch_of "  case 0: {\n    let x = 1;\n    console.log(x);\n    break;\n  }\n  case 1: {\n    let x = 2;\n    console.log(x);\n  }\n"))
     "read";
-  same_text "near miss: declared above the switch" (ruled_outcome ("let x = 0;\n" ^ switch_of "  case 0:\n    x = 1;\n    break;\n  case 1:\n    console.log(x);\n")) "read";
+  same "near miss: declared above the switch" (ruled_outcome ("let x = 0;\n" ^ switch_of "  case 0:\n    x = 1;\n    break;\n  case 1:\n    console.log(x);\n")) "read";
   let g = "function g() {\n  return X;\n}\n" in
   let pair name before after expected =
-    same_text name (ruled_outcome (g ^ before ^ "const X = 1;\n" ^ after)) expected;
-    same_text ("near miss: " ^ name ^ ", the declaration first") (ruled_outcome (g ^ "const X = 1;\n" ^ before ^ after)) "read"
+    same name (ruled_outcome (g ^ before ^ "const X = 1;\n" ^ after)) expected;
+    same ("near miss: " ^ name ^ ", the declaration first") (ruled_outcome (g ^ "const X = 1;\n" ^ before ^ after)) "read"
   in
   let throws = "JavaScript throws if it's read before then: move the declaration above this call" in
   pair "an arrow bound by `const`, called" "const k = () => g();\nk();\n" "" ("early-calls 5:1 `k` reads `X`, which is declared at line 6; " ^ throws);
@@ -1231,25 +1216,25 @@ let () =
     ("early-calls 4:20 this call may run `g`, which reads `X`, which is declared at line 5; " ^ throws);
   pair "a method of an object it is stored in" "const o = { g };\no.g();\n" ""
     ("early-calls 5:4 this call may run `g`, which reads `X`, which is declared at line 6; " ^ throws);
-  same_text "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconsole.log(new C().m());\nconst X = 1;\n")
+  same "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconsole.log(new C().m());\nconst X = 1;\n")
     ("early-calls 6:17 this call may run `m`, which reads `X`, which is declared at line 7; " ^ throws);
-  same_text "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nconsole.log(new C().m());\n") "read";
-  same_text "a `let` counts as a `const` does" (ruled_outcome (g ^ "g();\nlet X = 1;\n")) ("early-calls 4:1 `g` reads `X`, which is declared at line 5; " ^ throws);
-  same_text "near miss: the `let` first" (ruled_outcome (g ^ "let X = 1;\ng();\n")) "read";
-  same_text "a top-level read before the declaration, in an untyped program" (ruled_outcome "console.log(X);\nconst X = 1;\n")
+  same "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nconsole.log(new C().m());\n") "read";
+  same "a `let` counts as a `const` does" (ruled_outcome (g ^ "g();\nlet X = 1;\n")) ("early-calls 4:1 `g` reads `X`, which is declared at line 5; " ^ throws);
+  same "near miss: the `let` first" (ruled_outcome (g ^ "let X = 1;\ng();\n")) "read";
+  same "a top-level read before the declaration, in an untyped program" (ruled_outcome "console.log(X);\nconst X = 1;\n")
     "early-calls 1:13 `X` is read here, but it is declared at line 2; JavaScript throws if it's read before then: move the declaration above this read";
-  same_text "near miss: `typeof` of a function reads it, and runs nothing" (ruled_outcome (g ^ "const t = typeof g;\nconsole.log(t);\nconst X = 1;\n")) "read";
-  same_text "near miss: a function used as a value only after the declaration" (ruled_outcome (g ^ "console.log(1);\nconst X = 1;\nconsole.log([1].map(g));\n")) "read";
-  same_text "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  console.log(x);\n}\n")
+  same "near miss: `typeof` of a function reads it, and runs nothing" (ruled_outcome (g ^ "const t = typeof g;\nconsole.log(t);\nconst X = 1;\n")) "read";
+  same "near miss: a function used as a value only after the declaration" (ruled_outcome (g ^ "console.log(1);\nconst X = 1;\nconsole.log([1].map(g));\n")) "read";
+  same "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  console.log(x);\n}\n")
     "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
-  same_text "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  console.log(x);\n}\n") "read";
-  same_text "a `Math` member given no argument is refused" (ruled_outcome "console.log(Math.floor());\n")
+  same "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  console.log(x);\n}\n") "read";
+  same "a `Math` member given no argument is refused" (ruled_outcome "console.log(Math.floor());\n")
     "arity 1:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
-  same_text "near miss: given one" (ruled_outcome "console.log(Math.floor(1));\n") "read";
-  same_text "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
+  same "near miss: given one" (ruled_outcome "console.log(Math.floor(1));\n") "read";
+  same "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
     "arity 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
-  same_text "near miss: a parameter's push, of a kind the rules don't read" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n") "read";
-  same_text "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nconsole.log(Math.floor(), n);\n") "read"
+  same "near miss: a parameter's push, of a kind the rules don't read" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n") "read";
+  same "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nconsole.log(Math.floor(), n);\n") "read"
 
 let () =
   let chain links =
@@ -1273,12 +1258,12 @@ let () =
     (ratio <= words_ratio_bound)
 
 let () =
-  same_text "a named function expression's `lent` parameter is held in its own body"
+  same "a named function expression's `lent` parameter is held in its own body"
     (found_of_outcome "const f = function g(lent q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(lent a));\n")
     "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
-  same_text "near miss: `inout`, placed" (found_of_outcome "const f = function g(inout q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(inout a));\n")
+  same "near miss: `inout`, placed" (found_of_outcome "const f = function g(inout q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(inout a));\n")
     "found";
-  same_text "a named function expression's typed parameter, read once at its offset"
+  same "a named function expression's typed parameter, read once at its offset"
     (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nconsole.log(f(own a));\n") "found";
   (match Parser.unresolved_program "const f = function g() { return 1; };\n" with
    | Error _ -> check "the F1 plant's program parses" false
@@ -1313,20 +1298,20 @@ let binary_end_planted end_offset (tree : Ast.program) : Ast.program =
   | _ -> invalid_arg "binary_end_planted: no Binary first"
 
 let () =
-  same_text "near miss: `a + 1`, as parsed, holds" (spans_outcome "a + 1;\n") "holds";
-  same_text "`a + 1` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 3) "a + 1;\n")
+  same "near miss: `a + 1`, as parsed, holds" (spans_outcome "a + 1;\n") "holds";
+  same "`a + 1` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 3) "a + 1;\n")
     "F6: a Binary at 1:3 spans bytes 0 to 3, but its operands and tokens span 0 to 5";
-  same_text "`(1) + (2 && 3)` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 5) "(1) + (2 && 3);\n")
+  same "`(1) + (2 && 3)` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 5) "(1) + (2 && 3);\n")
     "F6: a Binary at 1:5 spans bytes 0 to 5, but its operands and tokens span 0 to 14";
-  same_text "near miss: `(1) + (2 && 3)`, as parsed, holds" (spans_outcome "(1) + (2 && 3);\n") "holds";
-  same_text "literal and positionless operands at both ends hold"
+  same "near miss: `(1) + (2 && 3)`, as parsed, holds" (spans_outcome "(1) + (2 && 3);\n") "holds";
+  same "literal and positionless operands at both ends hold"
     (spans_outcome
        "let o = {};\nf(1, 'a',);\nf({ a: 1 });\nx[0] = -1;\ny = true ? null : `t`;\nz = (1 || 2) * f(x => ({}));\nnew C(1);\nw = [1][0];\nv = !(undefined ?? 0);\n")
     "holds";
   List.iter
-    (fun text -> same_text ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
+    (fun text -> same ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
     [ "({}).x = 1;\n"; "({})[k] = 1;\n"; "`a`.x = 1;\n"; "(true ? {} : {}).x = 1;\n"; "({}).x++;\n"; "++({}).x;\n"; "(({}).x) = 1;\n" ];
-  same_text "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
+  same "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =
   let bindings_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
@@ -1336,13 +1321,13 @@ let () =
     | Error _ -> "no parse"
   in
   let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
-  same_text "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
+  same "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
   let unscoped (tree : Ast.program) : Ast.program =
     match tree.statements with
     | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with bound = Option.map (fun (bound, (declared : Ast.scope)) -> (bound, { declared with names = [] })) clause.bound } } :: rest }
     | _ -> invalid_arg "unscoped: no try first"
   in
-  same_text "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
+  same "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
   (match Parser.parsed_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
    | Ok parsed ->
      let resolved = Resolve.program parsed Ast.Core in
@@ -1351,19 +1336,19 @@ let () =
    | Error _ -> check "the unscoped block's program parses" false)
 
 let () =
-  same_text "an item of numbers written out is no array" (found_of_outcome "for (const n of [1, 2]) {\n  n.join = 0;\n}\n") "found";
-  same_text "near miss: an item of arrays written out is an array"
+  same "an item of numbers written out is no array" (found_of_outcome "for (const n of [1, 2]) {\n  n.join = 0;\n}\n") "found";
+  same "near miss: an item of arrays written out is an array"
     (found_of_outcome "for (const n of [[1], [2]]) {\n  n.join = 0;\n}\n")
     "builtins 2:3 builtins: this writes over an array's `join`, and kava's builtins are fixed: name your own function instead";
-  same_text "an item of strings and arrays mixed is unknown" (found_of_outcome "for (const n of [\"a\", [2]]) {\n  n.slice = 0;\n}\n") "found";
-  same_text "an item of a spread is unread" (found_of_outcome "const xs = [[1]];\nfor (const n of [...xs]) {\n  n.join = 0;\n}\n") "found";
-  same_text "an inner array shadowing an outer string is an array"
+  same "an item of strings and arrays mixed is unknown" (found_of_outcome "for (const n of [\"a\", [2]]) {\n  n.slice = 0;\n}\n") "found";
+  same "an item of a spread is unread" (found_of_outcome "const xs = [[1]];\nfor (const n of [...xs]) {\n  n.join = 0;\n}\n") "found";
+  same "an inner array shadowing an outer string is an array"
     (found_of_outcome "const xs = \"s\";\nfunction f() {\n  const xs = [1];\n  xs.push = 1;\n}\nf();\n")
     "builtins 4:3 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead";
-  same_text "near miss: an inner string shadowing an outer array is a string, whose `push` is no builtin"
+  same "near miss: an inner string shadowing an outer array is a string, whose `push` is no builtin"
     (found_of_outcome "const xs = [1];\nfunction f() {\n  const xs = \"s\";\n  xs.push = 1;\n}\nf();\n") "found";
   List.iter
-    (fun (said, text) -> same_text ("known gap, passes today: " ^ said) (found_of_outcome text) "found")
+    (fun (said, text) -> same ("known gap, passes today: " ^ said) (found_of_outcome text) "found")
     [ ("a write through a parameter", "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n");
       ("a write of a builtin's name on a member's value", "const o = { a: [1] };\no.a.push = 1;\n");
       ("a global's prototype through an alias", "const A = Array;\nA.prototype.push = 1;\n");
@@ -1372,7 +1357,7 @@ let () =
   let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
   let assign = "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`" in
   List.iter
-    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("a write through `__proto__`", "[].__proto__.push = 1;\n", "builtins 1:3 " ^ proto);
       ("`__proto__` read", "const o = {};\nconsole.log(o.__proto__);\n", "builtins 2:14 " ^ proto);
       ("`__proto__` written", "const o = {};\no.__proto__ = {};\n", "builtins 2:1 " ^ proto);
@@ -1404,10 +1389,10 @@ let () =
   let not_member name = Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins" name in
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
-  same_text "`Object`'s allow-list is the table's" (String.concat " " Builtin_table.object_members) "keys values entries";
+  same "`Object`'s allow-list is the table's" (String.concat " " Builtin_table.object_members) "keys values entries";
   check "an `Object` member takes the object it reads" (Builtin_table.signature (Of_object "keys") = Some [ Passed ] && Builtin_table.signature (Of_object "assign") = None);
   List.iter
-    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("`Object.defineProperty` called", "Object.defineProperty({}, \"a\", { value: 1 });\n", "builtins 1:7 " ^ not_member "defineProperty");
       ("`Object.setPrototypeOf` called", "Object.setPrototypeOf({}, null);\n", "builtins 1:7 " ^ not_member "setPrototypeOf");
       ("`Object.create` as a value", "const make = Object.create;\n", "builtins 1:20 " ^ not_member "create");
@@ -1422,7 +1407,7 @@ let () =
       ("near miss: a property named `Function`", "const o = { Function: 1 };\nconsole.log(o.Function);\n", "found") ];
   let over said = Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said in
   List.iter
-    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
       ("`console.log` written", "console.log = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
@@ -1437,25 +1422,25 @@ let () =
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
       ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nconsole.log(o);\n", "found") ];
   let write_text = "builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" in
-  same_text "a builtin's write before a `globalThis` is the one reported"
+  same "a builtin's write before a `globalThis` is the one reported"
     (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(globalThis);\n") ("builtins 2:1 " ^ write_text);
-  same_text "a `globalThis` before a builtin's write is the one reported"
+  same "a `globalThis` before a builtin's write is the one reported"
     (found_of_outcome "console.log(globalThis);\nconst xs = [1];\nxs.push = 1;\n") ("builtins 1:13 " ^ global)
 
 let () =
-  same_text "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nconsole.log(f(1));\n") "found";
-  same_text "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nconsole.log(f());\n") "found";
-  same_text "near miss: a difference's smaller side a number"
+  same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nconsole.log(f(1));\n") "found";
+  same "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nconsole.log(f());\n") "found";
+  same "near miss: a difference's smaller side a number"
     (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nconsole.log(total(2, 1));\n") "found";
   let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in
-  same_text "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
-  same_text "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
+  same "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
+  same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
   let parameters_count outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
-  same_text "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parseFloat") 1)) "1";
-  same_text "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "toLowerCase") 0)) "0";
+  same "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parseFloat") 1)) "1";
+  same "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "toLowerCase") 0)) "0";
   check "`Math.PI` is a constant with no signature" (Builtin_table.is_constant (Of_math "PI") && Builtin_table.signature (Of_math "PI") = None);
   check "near miss: `Math.sqrt` is called with one number" (not (Builtin_table.is_constant (Of_math "sqrt")) && Builtin_table.signature (Of_math "sqrt") = Some [ Number ]);
-  same_text "a constant called is refused" (fault_text (Coercions.arity_fault (Of_math "E") (given 0))) "arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call";
+  same "a constant called is refused" (fault_text (Coercions.arity_fault (Of_math "E") (given 0))) "arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call";
   check "both are still `Math`'s allow-listed members" (List.mem "PI" Builtin_table.math_members && List.mem "E" Builtin_table.math_members)
 
 let () =
@@ -1487,79 +1472,79 @@ let class_table_outcome ?(plant = fun (table : Class_desugaring.class_table) -> 
 
 let () =
   let base = "class A {\n  constructor(x) {\n    this.x = x;\n  }\n  get() {\n    return this.x;\n  }\n}\n" in
-  same_text "inheritance: the child's entry names its parent"
+  same "inheritance: the child's entry names its parent"
     (class_table_outcome (base ^ "class B extends A {\n  constructor(x) {\n    super(x);\n  }\n  more() {\n    return super.get();\n  }\n}\n"))
     "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<A constructor 3 maker 5 [more 4] 4 declarators";
-  same_text "near miss: a second class that extends nothing has no parent"
+  same "near miss: a second class that extends nothing has no parent"
     (class_table_outcome (base ^ "class B {\n  more() {\n    return 1;\n  }\n}\n"))
     "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<- constructor 4 maker 5 [more 3] 3 declarators";
-  same_text "static methods are marked static, after the instance methods"
+  same "static methods are marked static, after the instance methods"
     (class_table_outcome "class A {\n  static make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
     "0 A<- constructor 2 maker 3 [plain 1, static make 0] 4 declarators";
-  same_text "near miss: without `static`, both are instance methods"
+  same "near miss: without `static`, both are instance methods"
     (class_table_outcome "class A {\n  make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
     "0 A<- constructor 2 maker 3 [make 0, plain 1] 3 declarators";
-  same_text "a class with no constructor: the default constructor's number"
+  same "a class with no constructor: the default constructor's number"
     (class_table_outcome "class A {\n  f() {\n    return 1;\n  }\n}\n")
     "0 A<- constructor 1 maker 2 [f 0] 3 declarators";
-  same_text "near miss: a written constructor's number"
+  same "near miss: a written constructor's number"
     (class_table_outcome "class A {\n  constructor() {}\n  f() {\n    return 1;\n  }\n}\n")
     "0 A<- constructor 0 maker 2 [f 1] 3 declarators";
-  same_text "a derived class with no constructor"
+  same "a derived class with no constructor"
     (class_table_outcome "class A {}\nclass B extends A {}\n")
     "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<A constructor 2 maker 3 [] 4 declarators";
-  same_text "nested classes: in a function and in a method, each keyed at its keyword"
+  same "nested classes: in a function and in a method, each keyed at its keyword"
     (class_table_outcome "function f() {\n  class A {}\n  return new A();\n}\nclass B {\n  m() {\n    class C {}\n    return new C();\n  }\n}\n")
     "17 A<- constructor 0 maker 1 [] 3 declarators; 48 B<- constructor 6 maker 7 [m 5] 3 declarators; 70 C<- constructor 3 maker 4 [] 3 declarators";
-  same_text "near miss: the same classes at the top level"
+  same "near miss: the same classes at the top level"
     (class_table_outcome "class A {}\nclass B {\n  m() {\n    return 1;\n  }\n}\nclass C {}\n")
     "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<- constructor 3 maker 4 [m 2] 3 declarators; 49 C<- constructor 5 maker 6 [] 3 declarators";
-  same_text "a class expression is refused, so no table"
+  same "a class expression is refused, so no table"
     (class_table_outcome "const A = class {};\n")
     "fault: unsupported: class expressions";
-  same_text "near miss: a class declaration has its entry"
+  same "near miss: a class declaration has its entry"
     (class_table_outcome "class A {}\n")
     "0 A<- constructor 0 maker 1 [] 3 declarators";
-  same_text "`extends` of a class declared in a function that has ended is refused"
+  same "`extends` of a class declared in a function that has ended is refused"
     (class_table_outcome "function f() {\n  class A {}\n}\nclass B extends A {}\n")
     "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same_text "`extends` of a class declared in a block that has ended is refused"
+  same "`extends` of a class declared in a block that has ended is refused"
     (class_table_outcome "{\n  class A {}\n}\nclass B extends A {}\n")
     "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same_text "`extends` of a class declared in a switch's case is refused after the switch"
+  same "`extends` of a class declared in a switch's case is refused after the switch"
     (class_table_outcome "switch (1) {\n  case 1:\n    class A {}\n}\nclass B extends A {}\n")
     "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
-  same_text "near miss: `extends` of a class declared earlier in the same scope"
+  same "near miss: `extends` of a class declared earlier in the same scope"
     (class_table_outcome "function f() {\n  class A {}\n  class B extends A {}\n}\n")
     "17 A<- constructor 0 maker 1 [] 3 declarators; 30 B<A constructor 2 maker 3 [] 4 declarators";
-  same_text "near miss: `extends` of a class declared earlier in an enclosing scope"
+  same "near miss: `extends` of a class declared earlier in an enclosing scope"
     (class_table_outcome "class A {}\nfunction f() {\n  class B extends A {}\n}\n")
     "0 A<- constructor 0 maker 1 [] 3 declarators; 28 B<A constructor 2 maker 3 [] 4 declarators";
-  same_text "near miss: `extends` of a class declared later keeps its own refusal"
+  same "near miss: `extends` of a class declared later keeps its own refusal"
     (class_table_outcome "class B extends A {}\nclass A {}\n")
     "fault: unsupported: `extends` of anything but a class declared above";
-  same_text "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
+  same "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
   let renamed table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with class_name = "Z" }) table in
-  same_text "a planted entry with the wrong name breaks F8" (class_table_outcome ~plant:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
+  same "a planted entry with the wrong name breaks F8" (class_table_outcome ~plant:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
   let dropped table = Class_desugaring.Offset_map.remove 0 table in
-  same_text "a class with no entry breaks F8" (class_table_outcome ~plant:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
+  same "a class with no entry breaks F8" (class_table_outcome ~plant:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
   let extra table = Class_desugaring.Offset_map.add 99 (Class_desugaring.Offset_map.find 0 table) table in
-  same_text "an entry with no class breaks F8" (class_table_outcome ~plant:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
+  same "an entry with no class breaks F8" (class_table_outcome ~plant:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
   let static_flipped table =
     Class_desugaring.Offset_map.map
       (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = List.map (fun (own : Class_desugaring.class_method) -> { own with is_static = not own.is_static }) entry.own_methods })
       table
   in
-  same_text "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
+  same "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
   let four = "class A {\n  a() {\n    return 1;\n  }\n  b() {\n    return 2;\n  }\n  static s() {\n    return 3;\n  }\n  static t() {\n    return 4;\n  }\n}\n" in
   let methods_planted change table =
     Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = change entry.own_methods }) table
   in
-  same_text "near miss: two methods and two statics, as parsed, hold" (class_table_outcome four) "0 A<- constructor 4 maker 5 [a 0, b 1, static s 2, static t 3] 5 declarators";
+  same "near miss: two methods and two statics, as parsed, hold" (class_table_outcome four) "0 A<- constructor 4 maker 5 [a 0, b 1, static s 2, static t 3] 5 declarators";
   let without_b = List.filter (fun (own : Class_desugaring.class_method) -> own.method_name <> "b") in
-  same_text "a dropped method breaks F8" (class_table_outcome ~plant:(methods_planted without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
-  same_text "an emptied method list breaks F8" (class_table_outcome ~plant:(methods_planted (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
-  same_text "a duplicated method breaks F8" (class_table_outcome ~plant:(methods_planted (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
+  same "a dropped method breaks F8" (class_table_outcome ~plant:(methods_planted without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
+  same "an emptied method list breaks F8" (class_table_outcome ~plant:(methods_planted (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
+  same "a duplicated method breaks F8" (class_table_outcome ~plant:(methods_planted (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
   let numbers_swapped (owns : Class_desugaring.class_method list) =
     let number_of name = (List.find (fun (own : Class_desugaring.class_method) -> own.method_name = name) owns).method_number in
     List.map
@@ -1567,15 +1552,15 @@ let () =
         match own.method_name with "s" -> { own with method_number = number_of "t" } | "t" -> { own with method_number = number_of "s" } | _ -> own)
       owns
   in
-  same_text "statics with their numbers swapped break F8" (class_table_outcome ~plant:(methods_planted numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
+  same "statics with their numbers swapped break F8" (class_table_outcome ~plant:(methods_planted numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
   let static_renamed = List.map (fun (own : Class_desugaring.class_method) -> if own.method_name = "s" then { own with method_name = "u" } else own) in
-  same_text "a renamed static breaks F8" (class_table_outcome ~plant:(methods_planted static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
+  same "a renamed static breaks F8" (class_table_outcome ~plant:(methods_planted static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
   let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
-  same_text "a child planted with no parent breaks F8" (class_table_outcome ~plant:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
-  same_text "a derived class's constructor's parameter's default names its class"
+  same "a child planted with no parent breaks F8" (class_table_outcome ~plant:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
+  same "a derived class's constructor's parameter's default names its class"
     (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nconsole.log(new B(2).a);\n")
     "defaults 3:15 defaults: class `B`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "near miss: a method's parameter's default names the method"
+  same "near miss: a method's parameter's default names the method"
     (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nconsole.log(new B().m(2));\n")
     "defaults 3:5 defaults: `m`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call"
 
@@ -1589,7 +1574,7 @@ let parse_words text =
   Gc.minor_words () -. before
 
 let () =
-  same_text "near miss: a three-class chain parses, its last class the second's child"
+  same "near miss: a three-class chain parses, its last class the second's child"
     (match Parser.parsed_program (class_chain 3) with
      | Ok parsed -> (
        match List.rev (Class_desugaring.Offset_map.bindings parsed.classes) with
@@ -1602,22 +1587,22 @@ let () =
 
 let () =
   let word line = Option.value ~default:"(none)" (Strip_refusals.why_word line) in
-  same_text "a strip refusal's why opens with its word" (word "kava: type: x (line 1, column 1)\n") "type";
-  same_text "near miss: a capitalized word is none" (word "kava: Type: x (line 1, column 1)\n") "(none)";
-  same_text "near miss: two words before the colon are none" (word "kava: a cost: x (line 1, column 1)\n") "(none)";
-  same_text "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
-  same_text "near miss: a line without `kava: ` is none" (word "cost: x (line 1, column 1)\n") "(none)";
+  same "a strip refusal's why opens with its word" (word "kava: type: x (line 1, column 1)\n") "type";
+  same "near miss: a capitalized word is none" (word "kava: Type: x (line 1, column 1)\n") "(none)";
+  same "near miss: two words before the colon are none" (word "kava: a cost: x (line 1, column 1)\n") "(none)";
+  same "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
+  same "near miss: a line without `kava: ` is none" (word "cost: x (line 1, column 1)\n") "(none)";
   let proved text =
     match Strip_refusals.proved_outcome text with
     | Some Proved_reads -> "reads"
     | Some (Proved_refuses { step; line }) -> step ^ " " ^ line
     | None -> "none"
   in
-  same_text "a `.proved` refusal reads as its step and its strip line" (proved "kava-proved 1\nrefused\ttyping\t2\t7\ttype: x\n")
+  same "a `.proved` refusal reads as its step and its strip line" (proved "kava-proved 1\nrefused\ttyping\t2\t7\ttype: x\n")
     "typing kava: type: x (line 2, column 7)\n";
-  same_text "a `.proved` read reads" (proved "kava-proved 1\njudged\tfalse\n") "reads";
-  same_text "near miss: a refusal line short a field is none" (proved "kava-proved 1\nrefused\ttyping\t2\ttype: x\n") "none";
-  same_text "near miss: no header is none" (proved "refused\ttyping\t2\t7\ttype: x\n") "none";
+  same "a `.proved` read reads" (proved "kava-proved 1\njudged\tfalse\n") "reads";
+  same "near miss: a refusal line short a field is none" (proved "kava-proved 1\nrefused\ttyping\t2\ttype: x\n") "none";
+  same "near miss: no header is none" (proved "refused\ttyping\t2\t7\ttype: x\n") "none";
   let said (verdict : Strip_refusals.verdict) =
     match verdict with
     | Matched Typing -> "matched at typing"
@@ -1631,41 +1616,41 @@ let () =
   let at step line : Strip_refusals.proved = Proved_refuses { step; line } in
   let verdict strip proved middle = said (Strip_refusals.verdict ~strip ~proved ~middle) in
   let typed = "kava: type: `x` is declared i32 but given a string (line 2, column 7)\n" in
-  same_text "a typing refusal the middle makes too matches" (verdict typed (at "typing" typed) (Some typed)) "matched at typing";
-  same_text "near miss: the middle's line a column off differs"
+  same "a typing refusal the middle makes too matches" (verdict typed (at "typing" typed) (Some typed)) "matched at typing";
+  same "near miss: the middle's line a column off differs"
     (verdict typed (at "typing" typed) (Some "kava: type: `x` is declared i32 but given a string (line 2, column 8)\n")) "differs";
-  same_text "near miss: the middle reading the program differs" (verdict typed (at "typing" typed) None) "differs";
+  same "near miss: the middle reading the program differs" (verdict typed (at "typing" typed) None) "differs";
   let arity = "kava: arity: `f` takes 2 arguments, given 1 (line 3, column 1)\n" in
-  same_text "an arity refusal the middle makes too matches" (verdict arity (at "arity" arity) (Some arity)) "matched at arity";
-  same_text "near miss: an arity: refusal made at typing is counted at typing" (verdict arity (at "typing" arity) (Some arity)) "matched at typing";
+  same "an arity refusal the middle makes too matches" (verdict arity (at "arity" arity) (Some arity)) "matched at arity";
+  same "near miss: an arity: refusal made at typing is counted at typing" (verdict arity (at "typing" arity) (Some arity)) "matched at typing";
   let found = "kava: `xs` is handed to `f` and then read (line 6, column 3)\n" in
-  same_text "an earlier step's refusal the middle makes too matches" (verdict found (at "found" found) (Some found)) "matched at the earlier steps";
-  same_text "near miss: an earlier step's refusal where the middle refuses at typing differs" (verdict found (at "found" found) (Some typed)) "differs";
+  same "an earlier step's refusal the middle makes too matches" (verdict found (at "found" found) (Some found)) "matched at the earlier steps";
+  same "near miss: an earlier step's refusal where the middle refuses at typing differs" (verdict found (at "found" found) (Some typed)) "differs";
   let claim = "kava: cost: `xs` is claimed but never measured (line 1, column 1)\n" in
-  same_text "a cost: refusal at the claims step is compared" (verdict claim (at "claims" claim) (Some claim)) "matched at the earlier steps";
-  same_text "near miss: a cost: refusal `.proved` reads past is the cost step's" (verdict claim Proved_reads None) "later, cost";
-  same_text "near miss: a cost: refusal `.proved` refuses later, at typing, is the cost step's" (verdict claim (at "typing" typed) (Some typed)) "later, cost";
+  same "a cost: refusal at the claims step is compared" (verdict claim (at "claims" claim) (Some claim)) "matched at the earlier steps";
+  same "near miss: a cost: refusal `.proved` reads past is the cost step's" (verdict claim Proved_reads None) "later, cost";
+  same "near miss: a cost: refusal `.proved` refuses later, at typing, is the cost step's" (verdict claim (at "typing" typed) (Some typed)) "later, cost";
   let contract = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
-  same_text "near miss: `.proved` reads past a cost: refusal, and the middle refuses: differs" (verdict claim Proved_reads (Some typed)) "differs";
-  same_text "near miss: `.proved` refuses at typing past a cost: refusal, and the middle reads: differs" (verdict claim (at "typing" typed) None) "differs";
-  same_text "a cost: refusal `.proved` refuses past at the contracts, the middle reading, is the cost step's" (verdict claim (at "contracts" contract) None) "later, cost";
-  same_text "near miss: the same, the middle refusing: differs" (verdict claim (at "contracts" contract) (Some typed)) "differs";
-  same_text "near miss: a cost: refusal `.proved` refuses before cost with another line: the oracles part" (verdict claim (at "found" found) (Some found)) "oracles apart";
-  same_text "a refusal `.proved` makes at the contracts is a later layer's" (verdict contract (at "contracts" contract) None) "later, contracts";
-  same_text "near miss: the middle refusing what `.proved` refuses at the contracts differs" (verdict contract (at "contracts" contract) (Some typed)) "differs";
-  same_text "near miss: `.proved` at the contracts with another line: the oracles part" (verdict contract (at "contracts" typed) None) "oracles apart";
-  same_text "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
-  same_text "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
+  same "near miss: `.proved` reads past a cost: refusal, and the middle refuses: differs" (verdict claim Proved_reads (Some typed)) "differs";
+  same "near miss: `.proved` refuses at typing past a cost: refusal, and the middle reads: differs" (verdict claim (at "typing" typed) None) "differs";
+  same "a cost: refusal `.proved` refuses past at the contracts, the middle reading, is the cost step's" (verdict claim (at "contracts" contract) None) "later, cost";
+  same "near miss: the same, the middle refusing: differs" (verdict claim (at "contracts" contract) (Some typed)) "differs";
+  same "near miss: a cost: refusal `.proved` refuses before cost with another line: the oracles part" (verdict claim (at "found" found) (Some found)) "oracles apart";
+  same "a refusal `.proved` makes at the contracts is a later layer's" (verdict contract (at "contracts" contract) None) "later, contracts";
+  same "near miss: the middle refusing what `.proved` refuses at the contracts differs" (verdict contract (at "contracts" contract) (Some typed)) "differs";
+  same "near miss: `.proved` at the contracts with another line: the oracles part" (verdict contract (at "contracts" typed) None) "oracles apart";
+  same "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
+  same "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
 
 let () =
   let text = "const a = 1;\n  expect a === 1;\nconsole.log(a);\n" in
   match Kava_reader.read ~file:"plant.kava" text with
-  | Error (refusal : Refusal.t) -> same_text "the expect plant reads" refusal.why ""
+  | Error (refusal : Refusal.t) -> same "the expect plant reads" refusal.why ""
   | Ok facts ->
     let erased_with edits = applied text (Expect_edits.erased facts edits) in
-    same_text "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
+    same "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
       (erased_with [ Edits.insertion 15 "X" ]) "const a = 1;\n\nconsole.log(a);\n";
-    same_text "near miss: an insertion at the deletion's start belongs to the code beside it"
+    same "near miss: an insertion at the deletion's start belongs to the code beside it"
       (erased_with [ Edits.insertion 13 "X" ]) "const a = 1;\nX\nconsole.log(a);\n"
 
 let () =
@@ -1675,47 +1660,47 @@ let () =
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
   in
   let typed_half = "function h(n: i32): i32 { return divTrunc(n, 2); }\nconsole.log(h(7));\n" in
-  same_text "a proved divTrunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
+  same "a proved divTrunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(h(7));\n";
-  same_text "a proved divFloor is Math.floor, its first comma at depth 0"
+  same "a proved divFloor is Math.floor, its first comma at depth 0"
     (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nconsole.log(h(-7));\n")
     "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(h(-7));\n";
-  same_text "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nconsole.log(h(70000));\n")
+  same "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nconsole.log(h(70000));\n")
     "function h(n) { return ((n * n) | 0); }\nconsole.log(h(70000));\n";
-  same_text "a trailing comma goes from a division, a wrap and a conversion"
+  same "a trailing comma goes from a division, a wrap and a conversion"
     (stripped "function h(n: i32, m: i64): i32 { return divTrunc(n, 2,) + wrapI32(n,) + toI32(m,); }\nconsole.log(h(7, 8));\n")
     "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(h(7, 8));\n";
-  same_text "near miss: a search's trailing comma stays, in JavaScript's own call"
+  same "near miss: a search's trailing comma stays, in JavaScript's own call"
     (stripped "console.log(indexOfFrom(\"a,b\", \",\", 0,));\n")
     "console.log((\"a,b\").indexOf( \",\", 0,));\n";
-  same_text "a narrowing toI32 and a kept toNumber lose their names"
+  same "a narrowing toI32 and a kept toNumber lose their names"
     (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nconsole.log(h(7));\n")
     "function h(n) { return ((n)); }\nconsole.log(h(7));\n";
-  same_text "near miss: an untyped value's divTrunc is refused, never left a call"
+  same "near miss: an untyped value's divTrunc is refused, never left a call"
     (stripped "function h(n) { return divTrunc(n, 2); }\nconsole.log(h(7));\n")
     "refused: type: `divTrunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
-  same_text "near miss: an object's property named divTrunc is no call of kava's"
+  same "near miss: an object's property named divTrunc is no call of kava's"
     (stripped "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n")
     "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n";
-  same_text "near miss: a local function named divTrunc can't shadow kava's: it is refused"
+  same "near miss: a local function named divTrunc can't shadow kava's: it is refused"
     (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nconsole.log(u());\n")
     "refused: type: `divTrunc` is kava's own conversion: a program may not declare it: rename it";
-  same_text "a search is JavaScript's indexOf, from its first comma at depth 0"
+  same "a search is JavaScript's indexOf, from its first comma at depth 0"
     (stripped "console.log(indexOfFrom([\"a,b\"].join(\",\"), \",\", 0));\n")
     "console.log(([\"a,b\"].join(\",\")).indexOf( \",\", 0));\n";
-  same_text "near miss: an object's property named indexOfFrom is left alone"
+  same "near miss: an object's property named indexOfFrom is left alone"
     (stripped "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n")
     "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n";
-  same_text "a take is kava's method, and the method follows the program on a line of its own"
+  same "a take is kava's method, and the method follows the program on a line of its own"
     (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nconsole.log(a.length);")
     ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(a.length);\n" ^ Check_texts.take_method);
-  same_text "the take method's text" Check_texts.take_method "function $kava_take() {\n  if ($kava_take.key === undefined) {\n    const key = Symbol(\"kava take\");\n    const put = (proto, value) => Object.defineProperty(proto, key, { value });\n    put(Map.prototype, function (k) {\n      const v = this.get(k);\n      this.delete(k);\n      return v;\n    });\n    put(Array.prototype, function (i) { return this.splice(i, 1)[0]; });\n    put(Object.prototype, function () {\n      throw new Error(\"kava: `take` moves an item out of a Map or an Array\");\n    });\n    $kava_take.key = key;\n  }\n  return $kava_take.key;\n}\n";
-  same_text "an optional take keeps its `?.`"
+  same "the take method's text" Check_texts.take_method "function $kava_take() {\n  if ($kava_take.key === undefined) {\n    const key = Symbol(\"kava take\");\n    const put = (proto, value) => Object.defineProperty(proto, key, { value });\n    put(Map.prototype, function (k) {\n      const v = this.get(k);\n      this.delete(k);\n      return v;\n    });\n    put(Array.prototype, function (i) { return this.splice(i, 1)[0]; });\n    put(Object.prototype, function () {\n      throw new Error(\"kava: `take` moves an item out of a Map or an Array\");\n    });\n    $kava_take.key = key;\n  }\n  return $kava_take.key;\n}\n";
+  same "an optional take keeps its `?.`"
     (stripped "own const m = new Map([[\"k\", [4]]]);\nconst b = m?.take(\"k\");\nconsole.log(b);\n")
     ("const m = new Map([[\"k\", [4]]]);\nconst b = m?.[$kava_take()](\"k\");\nconsole.log(b);\n" ^ Check_texts.take_method);
-  same_text "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nconsole.log(xs.length);\n")
+  same "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nconsole.log(xs.length);\n")
     "const xs = [[1], [2]];\nconsole.log(xs.length);\n";
-  same_text "a typed edit inside an expect goes with the expect; one beside it stays"
+  same "a typed edit inside an expect goes with the expect; one beside it stays"
     (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nconsole.log(divTrunc(nine, 2));\n")
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
 
@@ -1726,8 +1711,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "F1: a Plain parameter given to an owned const"
     "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nconsole.log(f([]));\n"
@@ -1814,8 +1799,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A2: a loop's item lent beside its array lent for change"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nfor (const r of grid) f(lent r, inout grid);\nconsole.log(grid.length);\n"
@@ -1838,8 +1823,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "D1: `lent` on a number parameter"
     "function f(lent n: number): number {\n  return n + 1;\n}\nconsole.log(f(1));\n"
@@ -1902,8 +1887,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A4: a store into the array while its item is in use"
     "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs[0] = { x: 2, tags: [] };\n  console.log(p.x);\n}\n"
@@ -1930,8 +1915,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   let made = "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n" in
   let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
@@ -1976,12 +1961,12 @@ let () =
 let () =
   let path = "oracles/middle/programs/kava/tests/refused/type-mixed.kava" in
   let roc = "kava: type: `a + b` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`)" in
-  same_text "Beyond_roc: a listed program's oracle gets kava's words, Typing_texts.i64_to_number_why"
+  same "Beyond_roc: a listed program's oracle gets kava's words, Typing_texts.i64_to_number_why"
     (Beyond_roc.as_held ~path roc)
     ("kava: type: `a + b` adds i64 and number, and " ^ Typing_texts.i64_to_number_why ^ ": convert one (`toNumber(a)`)");
   check "Beyond_roc: a listed program's oracle without the Roc's text fails as a stale entry"
     (match Beyond_roc.as_held ~path "kava: type: something else" with _ -> false | exception Failure _ -> true);
-  same_text "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"kava/tests/not-listed.kava" roc) roc
+  same "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"kava/tests/not-listed.kava" roc) roc
 
 let () =
   let outcome text =
@@ -2011,7 +1996,7 @@ let () =
           check
             (Printf.sprintf "global loans class: %s, %s, is refused (%s)" how order_name got)
             (String.starts_with ~prefix:"found " got && contains got "`g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over");
-          same_text (Printf.sprintf "global loans class near miss: %s, %s, lent" how order_name) (outcome (program lent)) "accepted")
+          same (Printf.sprintf "global loans class near miss: %s, %s, lent" how order_name) (outcome (program lent)) "accepted")
         orders)
     handovers;
   let returner = "function b(): own i64[] {\n  return g;\n}\n" in
@@ -2022,39 +2007,39 @@ let () =
         (Printf.sprintf "global loans class: returned, %s, is refused (%s)" order_name got)
         (String.starts_with ~prefix:"found " got && contains got "`g` is read by the top-level function `b`, a loan for the program's whole run, so it can't be returned"))
     [ ("the function first", returner ^ declared ^ "console.log(b().length);\n"); ("the variable first", declared ^ returner ^ "console.log(b().length);\n") ];
-  same_text "global loans: the repro (p03b), the function above the variable"
+  same "global loans: the repro (p03b), the function above the variable"
     (outcome "function a(): i64 { g.push(9); return g.length; }\nown let g: i64[] = [1, 2];\nown let h = g;\nconsole.log(a(), h.length);\n")
     "found 3:13 `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over: lend it (`lent g`), or build a new value from it";
   List.iter
     (fun (order_name, place, text) ->
-      same_text ("global loans: a closure's capture of a loaned variable, " ^ order_name) (outcome text)
+      same ("global loans: a closure's capture of a loaned variable, " ^ order_name) (outcome text)
         ("found " ^ place ^ " `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be captured: lend it (`lent g`), or build a new value from it"))
     [ ("the function first (fn_then_cap)", "6:11", declared ^ reader ^ "const f = (): i64 => g.length;\nconsole.log(a(), f());\n");
       ("the closure first (cap_before_fn)", "2:11", declared ^ "const f = (): i64 => g.length;\n" ^ reader ^ "console.log(f(), a());\n") ];
-  same_text "global loans: an item lent across a call that changes the variable"
+  same "global loans: an item lent across a call that changes the variable"
     (outcome
        "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction swap(): void {\n  g[1] = { s: \"z\", xs: [] };\n}\nfunction f(lent it: R): i64 {\n  swap();\n  return it.xs.length;\n}\nconsole.log(f(lent g[1]));\n")
     "found 10:20 `lent g[1]` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
-  same_text "global loans: a change through a loop's item counts as a change of the global (R1)"
+  same "global loans: a change through a loop's item counts as a change of the global (R1)"
     (outcome
        "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction clear(inout r: R): void {\n  r.xs = [\"z\"];\n}\nfunction swap(): void {\n  for (const r of g) {\n    clear(inout r);\n  }\n}\nfunction f(lent xs: string[]): i64 {\n  swap();\n  return xs.length;\n}\nconsole.log(f(lent g[1].xs));\n")
     "found 15:20 `lent g[1].xs` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
-  same_text "global loans: `inout g` to a function that changes g by name too (F3)"
+  same "global loans: `inout g` to a function that changes g by name too (F3)"
     (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nconsole.log(f(inout g));\n"))
     "found 7:21 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
-  same_text "global loans: a function only giving the variable a new value is refused first, by the function rule"
+  same "global loans: a function only giving the variable a new value is refused first, by the function rule"
     (outcome (declared ^ "function reset(): void {\n  g = [7];\n}\nfunction f(lent xs: i64[]): i64 {\n  reset();\n  return xs.length;\n}\nconsole.log(f(lent g));\n"))
     "found 3:3 wrong: `g` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
-  same_text "near miss: global loans: a loan across a call that only reads the variable"
+  same "near miss: global loans: a loan across a call that only reads the variable"
     (outcome (declared ^ "function n(): i64 {\n  return g.length;\n}\nfunction f(lent xs: i64[]): i64 {\n  return xs.length + n();\n}\nconsole.log(f(lent g));\n"))
     "accepted";
-  same_text "near miss: global loans: two functions read one owned variable, and the top level reads it after them"
+  same "near miss: global loans: two functions read one owned variable, and the top level reads it after them"
     (outcome (declared ^ reader ^ "function b(): i64 {\n  return g.length;\n}\nconsole.log(a(), b(), g.length);\n"))
     "accepted";
-  same_text "near miss: global loans: the top level gives the variable a new value"
+  same "near miss: global loans: the top level gives the variable a new value"
     (outcome (declared ^ reader ^ "g = [5, 6, 7];\nconsole.log(a(), g.length);\n"))
     "accepted";
-  same_text "near miss: global loans: a plain top-level variable read by a function is shared freely"
+  same "near miss: global loans: a plain top-level variable read by a function is shared freely"
     (outcome "let g: i64[] = [1, 2];\nfunction a(): i64 {\n  const h = g;\n  return h.length;\n}\nconst k = g;\nconsole.log(a(), k.length);\n")
     "accepted";
   ()
@@ -2077,19 +2062,19 @@ let () =
         (of_f (fun f b -> Global_uses.function_reads owned.uses ~function_binding:f b))
         (of_f (fun f b -> Global_uses.function_gives_new_value owned.uses ~function_binding:f b))
   in
-  same_text "global uses: a read, an assignment and a step, in Tree_nodes' order; a compound assignment's target is a new value, not a read; the entry's own write is no function's"
+  same "global uses: a read, an assignment and a step, in Tree_nodes' order; a compound assignment's target is a new value, not a read; the entry's own write is no function's"
     (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  console.log(r);\n  w = 5;\n  s++;\n  s += r;\n}\nf();\ne = r + w + s;\nconsole.log(e);\n")
     "named: s r w; new values: s w; f reads: r; f writes: s w";
-  same_text "global uses: a function written inside a top-level function's body is walked with it"
+  same "global uses: a function written inside a top-level function's body is walked with it"
     (uses "let t: i64 = 0;\nfunction f(): void {\n  const g = (): void => {\n    t = 5;\n  };\n  g();\n}\nf();\nconsole.log(t);\n")
     "named: t; new values: t; f reads: ; f writes: t";
-  same_text "global uses: a comparator written at a top-level sort is a function of each backend's tree (Sort_comparators)"
+  same "global uses: a comparator written at a top-level sort is a function of each backend's tree (Sort_comparators)"
     (uses "const pivot: i64 = 50;\nconst xs: i64[] = [3, 70, 1];\nxs.sort((a, b) => ((a < pivot) === (b < pivot) ? a - b : a < pivot ? 1 : -1));\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(xs.length, f());\n")
     "named: pivot; new values: ; f reads: ; f writes: ";
-  same_text "near miss: global uses: a function written at the top level as a value is no top-level function (closures come later)"
+  same "near miss: global uses: a function written at the top level as a value is no top-level function (closures come later)"
     (uses "let u: i64 = 0;\nconst h = (): void => {\n  u = 1;\n};\nh();\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(u, f());\n")
     "named: ; new values: ; f reads: ; f writes: ";
-  same_text "near miss: global uses: a top-level function a function calls is no variable"
+  same "near miss: global uses: a top-level function a function calls is no variable"
     (uses "function f(): i64 {\n  return g();\n}\nfunction g(): i64 {\n  return 1;\n}\nconsole.log(f());\n")
     "named: ; new values: ; f reads: ; f writes: "
 
@@ -2156,27 +2141,27 @@ let () =
       let got = outcome (in_main refused) in
       check ("Q8 class: " ^ name ^ " is refused as an own result no owner holds (" ^ got ^ ")")
         (String.starts_with ~prefix:"found " got && contains got "`made`'s result is `own`" && contains got "so nothing would free it");
-      same_text ("Q8 class near miss: " ^ name ^ ", held") (outcome (in_main held)) "accepted")
+      same ("Q8 class near miss: " ^ name ^ ", held") (outcome (in_main held)) "accepted")
     places;
-  same_text "Q8: an own result in a literal given to a plain name"
+  same "Q8: an own result in a literal given to a plain name"
     (outcome (in_main "  const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n"))
     "found 8:21 fact left out: `made`'s result is `own`, put in the literal given to the plain name `w`, which doesn't hold it, so nothing would free it: hold it, `own const w = ...`";
-  same_text "Q8: an own result pushed into what no owner holds"
+  same "Q8: an own result pushed into what no owner holds"
     (outcome (in_main "  const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n"))
     "found 9:11 fact left out: `made`'s result is `own`, and it is put in `xs`, which no `own` name holds, so nothing would free it: hold it, declare `xs` with `own` (`own const xs = ...`)";
-  same_text "Q8: an own result stored in a plain parameter's field"
+  same "Q8: an own result stored in a plain parameter's field"
     (outcome (made ^ "function put(w: W): void {\n  w.p = made(1);\n}\n"))
     "found 8:9 fact left out: `made`'s result is `own`, and it is put in `w`, which no `own` name holds, so nothing would free it: hold it, take it as `inout w`";
-  same_text "Q8: an own result pushed into a class's field from its constructor"
+  same "Q8: an own result pushed into a class's field from its constructor"
     (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push(made(1));\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
     "found 10:18 fact left out: `made`'s result is `own`, and it is put in `this.ps`, which no `own` name holds, so nothing would free it: a class's field can't hold an `own` result: build the value here instead, a literal of its fields";
-  same_text "near miss: Q8: a class's field given a literal, as the fix says"
+  same "near miss: Q8: a class's field given a literal, as the fix says"
     (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push({ tags: [\"1\"] });\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
     "accepted";
-  same_text "near miss: Q8: a parameter lent for change holds it"
+  same "near miss: Q8: a parameter lent for change holds it"
     (outcome (made ^ "function put(inout w: W): void {\n  w.p = made(1);\n}\n"))
     "accepted";
-  same_text "Q8: a top-level plain declaration's literal is made once"
+  same "Q8: a top-level plain declaration's literal is made once"
     (outcome (made ^ "const xs: P[] = [made(1)];\nconsole.log(xs.length);\n"))
     "accepted";
   ()
@@ -2188,8 +2173,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   let in_main loop = "type R = { n: number, parts: number[][] };\nfunction main(): void {\n  own let a: R = { n: 0, parts: [[1, 2]] };\n  own let b: R = { n: 0, parts: [[3, 4]] };\n  let t: number = 0;\n" ^ loop ^ "  console.log(t, a.parts.length, b.parts.length);\n}\nmain();\n" in
   pair "F1: a store into an arm's part while a conditional walks it"
@@ -2209,8 +2194,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "fill puts one value in every item"
     "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 1, tags: [] }];\nxs.fill({ n: 0, tags: [] });\nconsole.log(xs.length);\n"
@@ -2289,18 +2274,18 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let g = "function g(a: i64[], b: i64[]): i64 {\n  b.push(1);\n  return a.length;\n}\n" in
-  same_text "one array given twice is refused at the second"
+  same "one array given twice is refused at the second"
     (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, xs));\n"))
     "typing 6:19 type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one";
-  same_text "near miss: two arrays" (outcome (g ^ "const xs: i64[] = [1];\nconst ys: i64[] = [2];\nconsole.log(g(xs, ys));\n")) "accepted";
-  same_text "near miss: a copy" (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, [...xs]));\n")) "accepted";
+  same "near miss: two arrays" (outcome (g ^ "const xs: i64[] = [1];\nconst ys: i64[] = [2];\nconsole.log(g(xs, ys));\n")) "accepted";
+  same "near miss: a copy" (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, [...xs]));\n")) "accepted";
   let h = "type R = { items: i64[] };\nfunction h(r: R, b: i64[]): i64 {\n  b.push(1);\n  return r.items.length;\n}\n" in
-  same_text "a record and the array it holds are one array"
+  same "a record and the array it holds are one array"
     (outcome (h ^ "const r: R = { items: [1] };\nconsole.log(h(r, r.items));\n"))
     "typing 7:18 type: `h` is given one array twice: `r.items` (its parameter `b`) is, holds or is part of `r` (its parameter `r`): give the call two arrays, copying one (`[...xs]`), or give it one";
   let rows = "function rows(lent a: i64[], lent b: i64[]): i64 {\n  return a.length + b.length;\n}\nown const grid: i64[][] = [[1], [2]];\n" in
-  same_text "near miss: two items of one array, their keys unknown" (outcome (rows ^ "console.log(rows(lent grid[0], lent grid[1]));\n")) "accepted";
-  same_text "near miss: a record of numbers given twice holds no array"
+  same "near miss: two items of one array, their keys unknown" (outcome (rows ^ "console.log(rows(lent grid[0], lent grid[1]));\n")) "accepted";
+  same "near miss: a record of numbers given twice holds no array"
     (outcome "type V = { x: number, y: number };\nfunction dot(a: V, b: V): number {\n  return a.x * b.x + a.y * b.y;\n}\nconst v: V = { x: 1, y: 2 };\nconsole.log(dot(v, v));\n")
     "accepted";
   ()
@@ -2312,8 +2297,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "R1: a bare item read passed to a lent parameter"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(xs[0]));\n"
@@ -2384,8 +2369,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A4: a for-of over a Map's value, changed through get"
     "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  m.get(\"a\").push({ x: 2, tags: [] });\n  console.log(p.x);\n}\n"
@@ -2424,8 +2409,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "R5a: a loan given a name"
     "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w = lent xs[0];\nconsole.log(w.x);\n"
@@ -2452,8 +2437,8 @@ let () =
     | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
   in
   let pair name refused fixed expected =
-    same_text name (outcome refused) expected;
-    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+    same name (outcome refused) expected;
+    same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "B's freeze: the root changed through its loop item"
     "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nfor (const r of xs) console.log(h(lent xs[0], r.tags.push(1)));\n"
@@ -2502,10 +2487,10 @@ let () =
   check "near miss: a program's every statement is kept" (List.length (kept with_expect) = 2 && List.length (kept without) = 2);
   let lines_of traps = String.concat " " (List.map (fun (trap : Trap.t) -> string_of_int trap.position.line) traps) in
   let split = read "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) + 1 === 10;\nconsole.log(sq(4) + 1);\n" in
-  same_text "a trap inside an expect lands in the expect traps" (lines_of split.expect_traps) "2";
-  same_text "near miss: the same trap beside the expect, and the function's, are the program's" (lines_of split.program_traps) "1 3";
-  same_text "the split keeps every trap, in typing's order" (lines_of (List.filter (fun trap -> List.memq trap split.program_traps || List.memq trap split.expect_traps) split.typed.proved.traps)) "1 2 3";
-  same_text "near miss: a program with no expect has no expect traps" (lines_of without.expect_traps) "";
+  same "a trap inside an expect lands in the expect traps" (lines_of split.expect_traps) "2";
+  same "near miss: the same trap beside the expect, and the function's, are the program's" (lines_of split.program_traps) "1 3";
+  same "the split keeps every trap, in typing's order" (lines_of (List.filter (fun trap -> List.memq trap split.program_traps || List.memq trap split.expect_traps) split.typed.proved.traps)) "1 2 3";
+  same "near miss: a program with no expect has no expect traps" (lines_of without.expect_traps) "";
   let functions (statements : Ast.statement list) =
     let found = ref [] in
     Tree_nodes.iter
@@ -2514,8 +2499,8 @@ let () =
     String.concat " " (List.sort compare !found)
   in
   let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs.map((y) => y)[0]);\n" in
-  same_text "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@69";
-  same_text "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@69";
+  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@69";
+  same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@69";
   check "C3 captures: the arrow beside the expect is left" arrow.compilers_tree.captures;
   let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs[0]);\n" in
   check "the rules' tree captures: the parser counted the expect's arrow" (rules_tree arrow_only).captures;
@@ -2527,17 +2512,17 @@ let () =
     | _ -> "no such statement"
   in
   let outcome text = match Kava_program.read ~file:"plant.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
-  same_text "a name bound only inside an expect is no binding outside it"
+  same "a name bound only inside an expect is no binding outside it"
     (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "undeclared";
-  same_text "near miss: the name declared beside the expect is a local"
+  same "near miss: the name declared beside the expect is a local"
     (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "local";
   let statement_count text = string_of_int (List.length (read text).compilers_tree.statements) in
-  same_text "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nconsole.log(typeof x);\n") "2";
-  same_text "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nconsole.log(typeof x);\n") "3";
-  same_text "a statement starting right after an expect's `;` is kept"
+  same "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nconsole.log(typeof x);\n") "2";
+  same "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nconsole.log(typeof x);\n") "3";
+  same "a statement starting right after an expect's `;` is kept"
     (match (read "const a = 1;\nexpect a === 1;console.log(a);\n").compilers_tree.statements with [ Declare _; Expression (Call _) ] -> "kept" | _ -> "lost")
     "kept";
-  same_text "near miss: the expect before it is dropped, with a space or none"
+  same "near miss: the expect before it is dropped, with a space or none"
     (statement_count "const a = 1;\nexpect a === 1; console.log(a);\n") "2"
 
 let () =
@@ -2549,10 +2534,10 @@ let () =
       Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
       Printf.sprintf "%d of %d" !count resolved.function_count
   in
-  same_text "a function in a template's part" (visited "console.log(`a${(() => 1)()}b`);\n") "1 of 1";
-  same_text "a function in a for loop's update" (visited "for (let i = 0; i < 2; i = (() => i + 1)()) {}\n") "1 of 1";
-  same_text "a function in a parameter pattern's default" (visited "function f({ g = () => 1 }) { return g(); }\nconsole.log(f({}));\n") "2 of 2";
-  same_text "near miss: a function in a plain call's argument" (visited "console.log((() => 1)());\n") "1 of 1"
+  same "a function in a template's part" (visited "console.log(`a${(() => 1)()}b`);\n") "1 of 1";
+  same "a function in a for loop's update" (visited "for (let i = 0; i < 2; i = (() => i + 1)()) {}\n") "1 of 1";
+  same "a function in a parameter pattern's default" (visited "function f({ g = () => 1 }) { return g(); }\nconsole.log(f({}));\n") "2 of 2";
+  same "near miss: a function in a plain call's argument" (visited "console.log((() => 1)());\n") "1 of 1"
 
 let () =
   let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
@@ -2565,8 +2550,8 @@ let () =
     (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
   in
   (match Kava_program.read ~file:"t.kava" (program 3) with
-   | Ok read -> same_text "the growth program's expects are dropped" (string_of_int (List.length read.compilers_tree.statements)) "2"
-   | Error refusal -> same_text "the growth program reads" refusal.why "");
+   | Ok read -> same "the growth program's expects are dropped" (string_of_int (List.length read.compilers_tree.statements)) "2"
+   | Error refusal -> same "the growth program reads" refusal.why "");
   let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
   if word_ratio >= 6.0 then Printf.printf "read at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
   check "read at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0)
@@ -2581,8 +2566,8 @@ let () =
           match site.operation with Unary_operation -> rows ^ Printf.sprintf "%d:%d " site.position.line site.position.column | _ -> rows)
         typed.proved.typing.operation_shapes ""
   in
-  same_text "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nconsole.log(Math.sqrt(-1), n);\n") "2:23 ";
-  same_text "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
+  same "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nconsole.log(Math.sqrt(-1), n);\n") "2:23 ";
+  same "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
     (unary_rows "const n: number = 2;\nconsole.log(-1, n);\n") ""
 
 let () =
@@ -2594,7 +2579,7 @@ let () =
     (match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ());
     (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
   in
-  same_text "the typed growth program types" (match Kava_program.typed ~file:"t.kava" (program 3) with Ok _ -> "typed" | Error refusal -> refusal.why) "typed";
+  same "the typed growth program types" (match Kava_program.typed ~file:"t.kava" (program 3) with Ok _ -> "typed" | Error refusal -> refusal.why) "typed";
   let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
   if word_ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
   check "typed at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0)
@@ -2636,32 +2621,32 @@ let () =
   in
   List.iter
     (fun (name, right, miscounted, mistyped) ->
-      same_text (Printf.sprintf "the canvas's `%s` called right is typed" name) (typed_outcome (typed_call right)) "typed";
+      same (Printf.sprintf "the canvas's `%s` called right is typed" name) (typed_outcome (typed_call right)) "typed";
       check (Printf.sprintf "near miss: `%s` of another count is refused by its arity" name) (is_arity (typed_outcome (typed_call miscounted)));
       if mistyped <> "" then
-        same_text (Printf.sprintf "near miss: `%s` given the wrong kind is refused at typing" name) (step_of (typed_outcome (typed_call mistyped))) "typing")
+        same (Printf.sprintf "near miss: `%s` given the wrong kind is refused at typing" name) (step_of (typed_outcome (typed_call mistyped))) "typing")
     calls;
-  same_text "`stroke` leaves its width out" (typed_outcome (typed_call "stroke(s)")) "typed";
-  same_text "`text` leaves its size out" (typed_outcome (typed_call "text(s, n, n)")) "typed";
-  same_text "`stroke` given three, its exact refusal" (typed_outcome (typed_call "stroke(s, n, n)"))
+  same "`stroke` leaves its width out" (typed_outcome (typed_call "stroke(s)")) "typed";
+  same "`text` leaves its size out" (typed_outcome (typed_call "text(s, n, n)")) "typed";
+  same "`stroke` given three, its exact refusal" (typed_outcome (typed_call "stroke(s, n, n)"))
     "typing 2:9 arity: `stroke` takes 1 or 2 arguments, and is given 3: pass the color, and the width if it isn't 1, `stroke(c, w)`";
-  same_text "a string where `line` takes a number, its exact refusal" (typed_outcome (typed_call "line(n, n, n, s)"))
+  same "a string where `line` takes a number, its exact refusal" (typed_outcome (typed_call "line(n, n, n, s)"))
     "typing 2:17 type: `s` is a built-in's number, which it converts to one, but it is a string: write `Number(s)` of it";
-  same_text "`polygon` is refused in typed code, honestly" (typed_outcome (typed_call "polygon([[n, n], [n, n], [n, n]])"))
+  same "`polygon` is refused in typed code, honestly" (typed_outcome (typed_call "polygon([[n, n], [n, n], [n, n]])"))
     "typing 2:10 type: `polygon` takes an array of [x, y] arrays, which the type rules don't type for the canvas host yet: draw the polygon from untyped code, or as lines";
-  same_text "`onClick` is refused in typed code, honestly" (typed_outcome (typed_call "onClick(s)"))
+  same "`onClick` is refused in typed code, honestly" (typed_outcome (typed_call "onClick(s)"))
     "typing 2:10 type: `onClick` takes a function the canvas host calls later, which typed code can't hand to the host: call `onClick` from untyped code";
-  same_text "untyped `stroke` of three is accepted, as before the rows" (typed_outcome "stroke(\"red\", 1, 2);\n") "typed";
-  same_text "near miss: `polygon` in untyped code is held as before" (typed_outcome "polygon([[1, 2], [3, 4], [5, 6]]);\n") "typed";
-  same_text "near miss: `stroke` of one in untyped code is held" (typed_outcome "stroke(\"red\");\n") "typed";
-  same_text "untyped `noFill(1)` is accepted, as the VM runs it" (typed_outcome "noFill(1);\n") "typed";
-  same_text "untyped `background(\"red\", 1)` is accepted, as the VM runs it" (typed_outcome "background(\"red\", 1);\n") "typed";
-  same_text "untyped `goto.speed = 1` is accepted: the host's name is no builtin global" (typed_outcome "goto.speed = 1;\n") "typed";
-  same_text "near miss: typed `noFill(1)` is refused by its arity" (typed_outcome (typed_call "noFill(n)"))
+  same "untyped `stroke` of three is accepted, as before the rows" (typed_outcome "stroke(\"red\", 1, 2);\n") "typed";
+  same "near miss: `polygon` in untyped code is held as before" (typed_outcome "polygon([[1, 2], [3, 4], [5, 6]]);\n") "typed";
+  same "near miss: `stroke` of one in untyped code is held" (typed_outcome "stroke(\"red\");\n") "typed";
+  same "untyped `noFill(1)` is accepted, as the VM runs it" (typed_outcome "noFill(1);\n") "typed";
+  same "untyped `background(\"red\", 1)` is accepted, as the VM runs it" (typed_outcome "background(\"red\", 1);\n") "typed";
+  same "untyped `goto.speed = 1` is accepted: the host's name is no builtin global" (typed_outcome "goto.speed = 1;\n") "typed";
+  same "near miss: typed `noFill(1)` is refused by its arity" (typed_outcome (typed_call "noFill(n)"))
     "typing 2:9 arity: `noFill` takes no arguments, and is given 1: call it with none";
   let natives = Roc.Rlist.to_list (Roc.Rlist.map Builtin_rules.canvas_natives Heap.native_name) in
   let untyped_natives = [ "polygon"; "onClick"; "onCollect" ] in
-  same_text "every canvas native has a row, but the three typed code can't call"
+  same "every canvas native has a row, but the three typed code can't call"
     (String.concat " " (List.filter (fun name -> not (List.mem name untyped_natives)) natives))
     (String.concat " " Builtin_table.canvas_host_names);
   check "every row names a canvas native" (List.for_all (fun name -> List.mem name natives) Builtin_table.canvas_host_names);
@@ -2687,7 +2672,7 @@ let () =
       | Conversion_message { before; after } -> before ^ "<value>" ^ after
       | Silent -> "nothing"
     in
-    same_text "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
+    same "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
       (String.concat "\n"
          [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 4)";
            "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
@@ -2702,12 +2687,12 @@ let () =
 let () =
   let program body = "let n: i64 = 0;\nfunction a(): void { n += 1; }\nfunction b(): void { n += 100; }\nlet t: boolean = n === 0;\n" ^ body in
   let refusal = "`a`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `a` its result's type" in
-  same_text "a void call as a conditional's arm is refused" (typed_outcome (program "t ? a() : b();\n")) ("typing 5:5 type: " ^ refusal);
-  same_text "near miss: the same as an if" (typed_outcome (program "if (t) a(); else b();\n")) "typed";
-  same_text "a void call as a logical's operand is refused" (typed_outcome (program "t && a();\n")) ("typing 5:6 type: " ^ refusal);
-  same_text "near miss: the same as an if" (typed_outcome (program "if (t) a();\n")) "typed";
-  same_text "a void call printed is refused" (typed_outcome (program "console.log(a());\n")) ("typing 5:13 type: " ^ refusal);
-  same_text "near miss: the call, then a print" (typed_outcome (program "a();\nconsole.log(n);\n")) "typed"
+  same "a void call as a conditional's arm is refused" (typed_outcome (program "t ? a() : b();\n")) ("typing 5:5 type: " ^ refusal);
+  same "near miss: the same as an if" (typed_outcome (program "if (t) a(); else b();\n")) "typed";
+  same "a void call as a logical's operand is refused" (typed_outcome (program "t && a();\n")) ("typing 5:6 type: " ^ refusal);
+  same "near miss: the same as an if" (typed_outcome (program "if (t) a();\n")) "typed";
+  same "a void call printed is refused" (typed_outcome (program "console.log(a());\n")) ("typing 5:13 type: " ^ refusal);
+  same "near miss: the call, then a print" (typed_outcome (program "a();\nconsole.log(n);\n")) "typed"
 
 let () =
   let program body = "let n: i64 = 0;\nfunction a(): void { n += 1; }\nfunction u() { n += 1; }\nlet t: boolean = n === 0;\n" ^ body in
@@ -2715,8 +2700,8 @@ let () =
   let unsaid =
     "`u` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `u` and give it its result's type"
   in
-  let refused name body at text = same_text name (typed_outcome (program body)) ("typing " ^ at ^ " type: " ^ text) in
-  let typed name body = same_text name (typed_outcome (program body)) "typed" in
+  let refused name body at text = same name (typed_outcome (program body)) ("typing " ^ at ^ " type: " ^ text) in
+  let typed name body = same name (typed_outcome (program body)) "typed" in
   refused "an unannotated void function's call printed is refused" "console.log(u());\n" "5:13" unsaid;
   typed "near miss: the call, then a print" "u();\nconsole.log(n);\n";
   typed "near miss: a function with no result type that returns a value" "function v() { return 1; }\nconsole.log(v());\n";
@@ -2738,14 +2723,13 @@ let () =
 let () =
   let program body = "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nfunction g(...xs: i64[]): i64 { return 0; }\nfunction h() { return 2; }\n" ^ body in
   let outcome body = typed_outcome (program body) in
-  same_text "an extra argument is refused" (outcome "console.log(f(one, one));\n")
+  same "an extra argument is refused" (outcome "console.log(f(one, one));\n")
     "typing 5:20 type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)";
-  same_text "near miss: exactly one" (outcome "console.log(f(one));\n") "typed";
-  same_text "one to a function of no parameters" (outcome "console.log(h(one));\n")
+  same "near miss: exactly one" (outcome "console.log(f(one));\n") "typed";
+  same "one to a function of no parameters" (outcome "console.log(h(one));\n")
     "typing 5:15 type: `h` takes 0 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would drop the rest)";
-  same_text "near miss: none to it" (outcome "console.log(h());\n") "typed";
-  same_text "near miss: a rest parameter takes them all" (outcome "console.log(g(one, one, one));\n") "typed"
+  same "near miss: none to it" (outcome "console.log(h());\n") "typed";
+  same "near miss: a rest parameter takes them all" (outcome "console.log(g(one, one, one));\n") "typed"
 
 let () =
-  Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "MIDDLE"

@@ -1,14 +1,6 @@
+open Harness
+
 open Roc
-
-let failures = ref 0
-let checks = ref 0
-
-let check name ok =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL: %s\n" name
-  end
 
 let crashes name f =
   incr checks;
@@ -559,5 +551,4 @@ let () =
   let least = if is_full then 100000 else 60000 in
   check (Printf.sprintf "F64.shortest compared on at least %d doubles (%d)" least !compared) (!compared >= least);
   check "F64.to_str of the zeros" (F64.to_str 0.0 = "0" && F64.to_str (-0.0) = "-0" && F64.to_str (-1.5) = "-1.5");
-  Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "ROC"

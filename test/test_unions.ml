@@ -1,14 +1,6 @@
+open Harness
+
 open Middle
-
-let failures = ref 0
-let checks = ref 0
-
-let same_text name actual expected =
-  incr checks;
-  if actual <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got:      %S\n  expected: %S\n" name actual expected
-  end
 
 let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
 
@@ -17,8 +9,8 @@ let outcome text =
   | Ok _ -> "accepted"
   | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
 
-let accepted name text = same_text name (outcome text) "accepted"
-let refused name text expected = same_text name (outcome text) expected
+let accepted name text = same name (outcome text) "accepted"
+let refused name text expected = same name (outcome text) expected
 
 let program lines = String.concat "\n" lines ^ "\n"
 
@@ -202,5 +194,4 @@ let () =
     "found 3:3 `p` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place"
 
 let () =
-  Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "UNIONS"

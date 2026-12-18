@@ -1,14 +1,6 @@
+open Harness
+
 open Wasm_backend
-
-let failures = ref 0
-let checks = ref 0
-
-let check what truth =
-  incr checks;
-  if not truth then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let hex_text bytes =
   let out = Buffer.create (3 * String.length bytes) in
@@ -18,13 +10,6 @@ let hex_text bytes =
       Buffer.add_string out (Printf.sprintf "%02x" (Char.code c)))
     bytes;
   Buffer.contents out
-
-let check_same what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
 
 let local = Local_index.of_int
 let i32 value = Wasm_i32.of_int32 (Int32.of_int value)
@@ -51,13 +36,13 @@ let roc_expects () =
     List.concat
       [ counter g 2; [ I32_const (i32 1); If Empty ]; counter g 2; [ Nop; Else ]; counter g 2; [ Nop; End ]; counter g 1; [ Nop ] ]
   in
-  check_same "the counted body: each block's counter before it, into global 4"
+  same "the counted body: each block's counter before it, into global 4"
     (hex_text (body_bytes (Counter.counted_body (Array.of_list body) g)))
     (hex_text (body_bytes (Array.of_list wanted)));
   check "an empty body has no counter" (Counter.counted_body [||] (Global_index.of_int 0) = [||]);
   check "a body ending in a block's start has none after it" (lengths [ Nop; Return ] = [ 2 ]);
   let bytes = Encode.module_bytes (Counter.counted_module Wasm_module.empty) in
-  check_same "the counted module has one global more, a mutable i64 from 0, exported as `counted`"
+  same "the counted module has one global more, a mutable i64 from 0, exported as `counted`"
     (hex_text (String.sub bytes 8 (String.length bytes - 8)))
     "06 06 01 7e 01 42 00 0b 07 0b 01 07 63 6f 75 6e 74 65 64 03 00"
 
@@ -84,5 +69,4 @@ let own_rules () =
 let () =
   roc_expects ();
   own_rules ();
-  Printf.printf "COUNTER: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "COUNTER"

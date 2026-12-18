@@ -1,15 +1,7 @@
+open Harness
+
 open Wasm_backend
 open Wasm_lowering
-
-let failures = ref 0
-let checks = ref 0
-
-let check what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
 
 let get x = Wasm_instr.Local_get (Local_index.of_int x)
 let set x = Wasm_instr.Local_set (Local_index.of_int x)
@@ -39,113 +31,113 @@ let around region = (Wasm_instr.Loop Empty :: region) @ [ Wasm_instr.Br 0; Wasm_
 let nest inside = [ Wasm_instr.Block Empty; Wasm_instr.Loop Empty ] @ inside @ [ Wasm_instr.End; Wasm_instr.End ]
 
 let () =
-  check "a set first, its get after: the local is the added function's own"
+  same "a set first, its get after: the local is the added function's own"
     (outlined [ lowered (around (nest [ Wasm_instr.I64_const 1L; set 0; get 0; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a get before the set in flat order (set x (x + 1)): a parameter, and a result"
+  same "a get before the set in flat order (set x (x + 1)): a parameter, and a result"
     (outlined [ lowered (around (nest [ get 0; set 0 ])) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "a set in an if's then-arm, its get in the else-arm: a parameter"
+  same "a set in an if's then-arm, its get in the else-arm: a parameter"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 1l); Wasm_instr.If Empty; Wasm_instr.I64_const 1L; set 0; Wasm_instr.Else; get 0; Wasm_instr.Drop; Wasm_instr.End ])) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "a set and its get in the same arm: own"
+  same "a set and its get in the same arm: own"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 1l); Wasm_instr.If Empty; Wasm_instr.I64_const 1L; set 0; get 0; Wasm_instr.Drop; Wasm_instr.End ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a set in a block after its br_if 0, the get after the block: a parameter"
+  same "a set in a block after its br_if 0, the get after the block: a parameter"
     (outlined [ lowered (around (nest [ Wasm_instr.Block Empty; Wasm_instr.I32_const (Wasm_i32.of_int32 1l); Wasm_instr.Br_if 0; Wasm_instr.I64_const 1L; set 0; Wasm_instr.End; get 0; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "the set before the block with the br_if, the get after it: own"
+  same "the set before the block with the br_if, the get after it: own"
     (outlined [ lowered (around (nest [ Wasm_instr.I64_const 1L; set 0; Wasm_instr.Block Empty; Wasm_instr.I32_const (Wasm_i32.of_int32 1l); Wasm_instr.Br_if 0; Wasm_instr.End; get 0; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a loop region whose second pass reads what its first set: a parameter"
+  same "a loop region whose second pass reads what its first set: a parameter"
     (outlined [ lowered (around [ Wasm_instr.Loop Empty; get 0; Wasm_instr.Drop; Wasm_instr.I64_const 1L; set 0; Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_if 0; Wasm_instr.End ]) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "a loop region that sets before it reads, each pass: own"
+  same "a loop region that sets before it reads, each pass: own"
     (outlined [ lowered (around [ Wasm_instr.Loop Empty; Wasm_instr.I64_const 1L; set 0; get 0; Wasm_instr.Drop; Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_if 0; Wasm_instr.End ]) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a local written on some paths and read after the loop: a parameter and a result"
+  same "a local written on some paths and read after the loop: a parameter and a result"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 1l); Wasm_instr.If Empty; Wasm_instr.I64_const 1L; set 0; Wasm_instr.End ]) @ [ get 0; Wasm_instr.Drop ]) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "written on every path and read after the loop: a parameter and a result too"
+  same "written on every path and read after the loop: a parameter and a result too"
     (outlined [ lowered (around (nest [ Wasm_instr.I64_const 1L; set 0 ]) @ [ get 0; Wasm_instr.Drop ]) ])
     "_start_outlined_1: 1 in, 1 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 1 out";
-  check "only read in the region: a parameter, no result"
+  same "only read in the region: a parameter, no result"
     (outlined [ lowered (around (nest [ get 1; Wasm_instr.Drop ]) @ [ Wasm_instr.I64_const 1L; set 1 ]) ])
     "_start_outlined_1: 1 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 0 out";
-  check "a branch to the region's own label: inside it"
+  same "a branch to the region's own label: inside it"
     (outlined [ lowered (around (nest [ Wasm_instr.Br 1 ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a branch past the region's label: refused, its inner block tried"
+  same "a branch past the region's label: refused, its inner block tried"
     (outlined [ lowered (around ([ Wasm_instr.Block Empty; Wasm_instr.Br 1 ] @ nest [] @ [ Wasm_instr.End ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 refused: a branch leaves it; _start: the block at 3 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a br_table whose default leaves the region: refused"
+  same "a br_table whose default leaves the region: refused"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 0 |], 2) ])) ])
     "_start: the block at 1 refused: a branch leaves it; _start: the block at 2 refused: a branch leaves it";
-  check "a br_table whose every target is inside: moved"
+  same "a br_table whose every target is inside: moved"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 0 |], 1) ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a return: refused"
+  same "a return: refused"
     (outlined [ lowered (around (nest [ Wasm_instr.Return ])) ])
     "_start: the block at 1 refused: a return in it; _start: the block at 2 refused: a return in it";
-  check "a loop with no loop inside: nothing moves"
+  same "a loop with no loop inside: nothing moves"
     (outlined [ lowered (around [ Wasm_instr.Block Empty; get 0; Wasm_instr.Drop; Wasm_instr.End ]) ])
     "";
-  check "a value-typed block holding a loop is not taken, its empty block inside it is"
+  same "a value-typed block holding a loop is not taken, its empty block inside it is"
     (outlined [ lowered (around ([ Wasm_instr.Block (Value I64) ] @ nest [] @ [ Wasm_instr.I64_const 1L; Wasm_instr.End; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 2 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a three-deep nest: the round moves, and its middle loop again"
+  same "a three-deep nest: the round moves, and its middle loop again"
     (outlined [ lowered (around (nest (nest []))) ])
     "_start_outlined_1: 0 in, 0 out; _start_outlined_2: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out; _start_outlined_1: the block at 2 outlined as _start_outlined_2, 0 in, 0 out";
-  check "a name taken by another code is stepped around"
+  same "a name taken by another code is stepped around"
     (outlined ~taken:[ "_start_outlined_1" ] [ lowered (around (nest [])) ])
     "_start_outlined_2: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_2, 0 in, 0 out";
   let nested = lowered (around (nest [])) in
-  check "called once from _start, outside a loop: moved"
+  same "called once from _start, outside a loop: moved"
     (outlined [ lowered [ call 11 ]; nested ])
     "f1_outlined_1: 0 in, 0 out; f1: the block at 1 outlined as f1_outlined_1, 0 in, 0 out";
-  check "called twice: not moved" (outlined [ lowered [ call 11; call 11 ]; nested ]) "";
-  check "called once, inside a loop: not moved" (outlined [ lowered [ Wasm_instr.Loop Empty; call 11; Wasm_instr.End ]; nested ]) "";
-  check "called once from a function that runs once: moved"
+  same "called twice: not moved" (outlined [ lowered [ call 11; call 11 ]; nested ]) "";
+  same "called once, inside a loop: not moved" (outlined [ lowered [ Wasm_instr.Loop Empty; call 11; Wasm_instr.End ]; nested ]) "";
+  same "called once from a function that runs once: moved"
     (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; nested ])
     "f2_outlined_1: 0 in, 0 out; f2: the block at 1 outlined as f2_outlined_1, 0 in, 0 out";
-  check "called once from _start and once by itself: not moved"
+  same "called once from _start and once by itself: not moved"
     (outlined [ lowered [ call 11 ]; lowered (call 11 :: around (nest [])) ])
     "";
-  check "never called: not moved" (outlined [ lowered []; nested ]) "";
-  check "f1 and f2 calling each other once, _start calling f1: neither runs once"
+  same "never called: not moved" (outlined [ lowered []; nested ]) "";
+  same "f1 and f2 calling each other once, _start calling f1: neither runs once"
     (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; lowered (call 11 :: around (nest [])) ])
     "";
-  check "f1 and f2 calling each other once, no call from _start: neither runs once"
+  same "f1 and f2 calling each other once, no call from _start: neither runs once"
     (outlined [ lowered []; lowered (call 12 :: around (nest [])); lowered (call 11 :: around (nest [])) ])
     "";
-  check "the near miss, f2 called once by f1 alone: moved"
+  same "the near miss, f2 called once by f1 alone: moved"
     (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; lowered (around (nest [])) ])
     "f2_outlined_1: 0 in, 0 out; f2: the block at 1 outlined as f2_outlined_1, 0 in, 0 out";
   let one = Wasm_instr.I32_const (Wasm_i32.of_int32 1l) in
-  check "a region in an if's else arm: moved"
+  same "a region in an if's else arm: moved"
     (outlined [ lowered (around ([ one; Wasm_instr.If Empty; Wasm_instr.Else ] @ nest [] @ [ Wasm_instr.End ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 4 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a region in an if's then arm whose branch leaves the if: refused"
+  same "a region in an if's then arm whose branch leaves the if: refused"
     (outlined [ lowered (around ([ one; Wasm_instr.If Empty ] @ nest [ Wasm_instr.Br 2 ] @ [ Wasm_instr.Else; Wasm_instr.End ])) ])
     "_start: the block at 3 refused: a branch leaves it; _start: the block at 4 refused: a branch leaves it";
-  check "a br_table whose non-default target leaves the region: refused"
+  same "a br_table whose non-default target leaves the region: refused"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 2 |], 0) ])) ])
     "_start: the block at 1 refused: a branch leaves it; _start: the block at 2 refused: a branch leaves it";
-  check "a br_table whose non-default target is the region's own label: moved"
+  same "a br_table whose non-default target is the region's own label: moved"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 1 |], 0) ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
   let reading n = List.concat (List.init n (fun x -> [ get x; Wasm_instr.Drop ])) in
-  check "a region of 33 parameters: refused, its inner block moved"
+  same "a region of 33 parameters: refused, its inner block moved"
     (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 33 @ nest [] @ [ Wasm_instr.End ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 refused: 33 parameters, past 32; _start: the block at 68 outlined as _start_outlined_1, 0 in, 0 out";
-  check "a region of 32 parameters: moved"
+  same "a region of 32 parameters: moved"
     (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 32 @ nest [] @ [ Wasm_instr.End ])) ])
     "_start_outlined_1: 32 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 32 in, 0 out";
   let rec nests k = if k = 0 then [] else nest (nests (k - 1)) in
-  check "a nest 5 deep: 3 levels of added functions, the third not searched again (its 3 loops kept)"
+  same "a nest 5 deep: 3 levels of added functions, the third not searched again (its 3 loops kept)"
     (deepest_shape [ lowered (around (nests 5)) ])
     "_start_outlined_1: 1 loop; _start_outlined_2: 1 loop; _start_outlined_3: 3 loops";
-  check "a nest 3 deep: 3 levels, each keeping its own loop"
+  same "a nest 3 deep: 3 levels, each keeping its own loop"
     (deepest_shape [ lowered (around (nests 3)) ])
     "_start_outlined_1: 1 loop; _start_outlined_2: 1 loop; _start_outlined_3: 1 loop"
 
@@ -169,21 +161,20 @@ let added path =
 let plant name = "../test_programs/wasm/plants/" ^ name
 
 let () =
-  check "squares: race_line's two nests, count_squares copied in"
+  same "squares: race_line's two nests, count_squares copied in"
     (added "../benchmark_kava_programs/squares_race.kava") "race_line_outlined_1 (5 in, 1 out), race_line_outlined_2 (5 in, 1 out)";
-  check "rocco: nothing moved" (added "../benchmark_kava_programs/rocco.kava") "";
-  check "nibble: main's round (the bits loop's own round holds no loop since the unroll)"
+  same "rocco: nothing moved" (added "../benchmark_kava_programs/rocco.kava") "";
+  same "nibble: main's round (the bits loop's own round holds no loop since the unroll)"
     (added "../benchmark_kava_programs/nibble_machine.kava")
     "main_outlined_1 (4 in, 3 out)";
-  check "written on some paths: last and every, in and out, with r"
+  same "written on some paths: last and every, in and out, with r"
     (added (plant "outlining-written-some-paths.kava")) "_start_outlined_1 (3 in, 2 out)";
-  check "branches: inner's and outerContinue's rounds move, outerBreak's (a break of the outer loop) stays"
+  same "branches: inner's and outerContinue's rounds move, outerBreak's (a break of the outer loop) stays"
     (added (plant "outlining-branches.kava")) "_start_outlined_1 (1 in, 1 out), _start_outlined_2 (2 in, 1 out)";
-  check "return: after's round moves, inside's (a return in the inner loop) stays"
+  same "return: after's round moves, inside's (a return in the inner loop) stays"
     (added (plant "outlining-return.kava")) "_start_outlined_1 (2 in, 1 out)";
-  check "trap: the round holding the item read moves" (added (plant "outlining-trap.kava")) "main_outlined_1 (2 in, 0 out)";
-  check "runs once: the program's own _start_outlined_1, deep's round, the top-level nest, deep's middle loop; twice stays"
+  same "trap: the round holding the item read moves" (added (plant "outlining-trap.kava")) "main_outlined_1 (2 in, 0 out)";
+  same "runs once: the program's own _start_outlined_1, deep's round, the top-level nest, deep's middle loop; twice stays"
     (added (plant "outlining-runs-once.kava"))
     "_start_outlined_1 (1 in, 1 out), _start_outlined_2 (2 in, 1 out), _start_outlined_3 (2 in, 1 out), _start_outlined_4 (3 in, 1 out)";
-  Printf.printf "WASM OUTLINING: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM OUTLINING"

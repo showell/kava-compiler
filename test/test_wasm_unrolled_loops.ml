@@ -1,15 +1,7 @@
+open Harness
+
 open Wasm_lowering
 open Lowering_facts
-
-let failures = ref 0
-let checks = ref 0
-
-let check what got expected =
-  incr checks;
-  if got <> expected then begin
-    incr failures;
-    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
-  end
 
 let decided ?(exports = []) text =
   match Program_module.analysed ~file:"plant.kava" ~exports ~keep:[] text with
@@ -77,66 +69,66 @@ let plant ?(before = "") ?(items = "[1, 2, 3]") body =
 let sum = "for (const p of ps) t = t + p;"
 
 let () =
-  check "a local literal only walked: unrolled" (decided (plant sum)) "3 items";
-  check "read by item and length too: unrolled" (decided (plant (sum ^ " t = t + ps[0] + ps.length;"))) "3 items";
-  check "near miss: pushed later" (decided (plant (sum ^ " ps.push(4);"))) "kept";
-  check "near miss: an item stored" (decided (plant (sum ^ " ps[0] = 5;"))) "kept";
-  check "near miss: aliased" (decided (plant (sum ^ " const qs: i64[] = ps; t = t + qs[0];"))) "kept";
-  check "near miss: held in a record's field" (decided (plant (sum ^ " const r: { a: i64[] } = { a: ps }; t = t + r.a[0];"))) "kept";
-  check "near miss: one item a negated literal (no fact)" (decided (plant ~items:"[1, 2, -3]" sum)) "kept";
+  same "a local literal only walked: unrolled" (decided (plant sum)) "3 items";
+  same "read by item and length too: unrolled" (decided (plant (sum ^ " t = t + ps[0] + ps.length;"))) "3 items";
+  same "near miss: pushed later" (decided (plant (sum ^ " ps.push(4);"))) "kept";
+  same "near miss: an item stored" (decided (plant (sum ^ " ps[0] = 5;"))) "kept";
+  same "near miss: aliased" (decided (plant (sum ^ " const qs: i64[] = ps; t = t + qs[0];"))) "kept";
+  same "near miss: held in a record's field" (decided (plant (sum ^ " const r: { a: i64[] } = { a: ps }; t = t + r.a[0];"))) "kept";
+  same "near miss: one item a negated literal (no fact)" (decided (plant ~items:"[1, 2, -3]" sum)) "kept";
   let walker = "function w(xs: i64[]): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return s; }\n" in
-  check "passed to a function only called directly: unrolled there" (decided (plant ~before:walker "t = w(ps);")) "3 items";
-  check "two callers passing equal items: unrolled"
+  same "passed to a function only called directly: unrolled there" (decided (plant ~before:walker "t = w(ps);")) "3 items";
+  same "two callers passing equal items: unrolled"
     (decided (plant ~before:walker "const qs: i64[] = [1, 2, 3];\nt = w(ps) + w(qs);")) "3 items";
-  check "near miss: two callers passing different items"
+  same "near miss: two callers passing different items"
     (decided (plant ~before:walker "const qs: i64[] = [1, 2, 4];\nt = w(ps) + w(qs);")) "kept";
-  check "near miss: one caller passing a literal, no name"
+  same "near miss: one caller passing a literal, no name"
     (decided (plant ~before:walker "t = w(ps) + w([1, 2, 3]);")) "kept";
-  check "near miss: the callee stores into it (an inout loan)"
+  same "near miss: the callee stores into it (an inout loan)"
     (decided (plant ~before:"function s(inout xs: i64[]): void { xs[0] = 9; }\n" (sum ^ " s(inout ps);"))) "kept";
-  check "a recursive caller with a root: unrolled"
+  same "a recursive caller with a root: unrolled"
     (decided (plant ~before:"function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\n" "t = r(ps, 2);"))
     "3 items";
-  check "near miss: a parameter only its own cycle passes"
+  same "near miss: a parameter only its own cycle passes"
     (decided "function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\nconsole.log(1);")
     "kept";
-  check "near miss: a break" (decided (plant "for (const p of ps) { if (p > 1) break; t = t + p; }")) "kept";
-  check "near miss: a continue" (decided (plant "for (const p of ps) { if (p > 1) continue; t = t + p; }")) "kept";
-  check "near miss: labelled" (decided (plant "outer: for (const p of ps) t = t + p;")) "kept";
-  check "near miss: an empty array" (decided (plant ~items:"[]" sum)) "kept";
-  check "8 items: unrolled" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" sum)) "8 items";
-  check "near miss: 9 items" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" sum)) "kept";
-  check "near miss: a body that allocates (an Escapes site)"
+  same "near miss: a break" (decided (plant "for (const p of ps) { if (p > 1) break; t = t + p; }")) "kept";
+  same "near miss: a continue" (decided (plant "for (const p of ps) { if (p > 1) continue; t = t + p; }")) "kept";
+  same "near miss: labelled" (decided (plant "outer: for (const p of ps) t = t + p;")) "kept";
+  same "near miss: an empty array" (decided (plant ~items:"[]" sum)) "kept";
+  same "8 items: unrolled" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" sum)) "8 items";
+  same "near miss: 9 items" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" sum)) "kept";
+  same "near miss: a body that allocates (an Escapes site)"
     (decided (plant "let s: string = \"\";\nfor (const p of ps) { s = s + \"x\"; t = t + s.length + p; }")) "kept";
-  check "the same without the string: unrolled"
+  same "the same without the string: unrolled"
     (decided (plant "for (const p of ps) { t = t + 1 + p; }")) "3 items";
   let big = String.concat " " (List.init 12 (fun _ -> "t = t + p * p - p;")) in
-  check "near miss: 8 copies past the node bound" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" ("for (const p of ps) { " ^ big ^ " }"))) "kept";
-  check "the same body, 3 copies: under the bound" (decided (plant ("for (const p of ps) { " ^ big ^ " }"))) "3 items";
-  check "nested, 3 by 3: both unrolled"
+  same "near miss: 8 copies past the node bound" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" ("for (const p of ps) { " ^ big ^ " }"))) "kept";
+  same "the same body, 3 copies: under the bound" (decided (plant ("for (const p of ps) { " ^ big ^ " }"))) "3 items";
+  same "nested, 3 by 3: both unrolled"
     (decided (plant "for (const p of ps) { for (const q of ps) t = t + p * q; }")) "3 items; 3 items";
-  check "near miss: nested 8 by 8 past the bound: the inner one alone"
+  same "near miss: nested 8 by 8 past the bound: the inner one alone"
     (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" "for (const p of ps) { for (const q of ps) t = t + p * q + p - q; }")) "kept; 8 items";
-  check "an unrolled body's traps: one each, as the loop's"
+  same "an unrolled body's traps: one each, as the loop's"
     (census (plant "for (const p of ps) t = t + divTrunc(100, p) + p;"))
     (census (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
-  check "test_programs/wasm/plants/unroll-items.kava, each for-of in Tree_nodes' order"
+  same "test_programs/wasm/plants/unroll-items.kava, each for-of in Tree_nodes' order"
     (decided (In_channel.with_open_bin "../test_programs/wasm/plants/unroll-items.kava" In_channel.input_all))
     "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";
-  check "a function only called: direct" (direct "function tick(): void { console.log(1); }\ntick();" "tick") "direct";
-  check "near miss: a function named as a value"
+  same "a function only called: direct" (direct "function tick(): void { console.log(1); }\ntick();" "tick") "direct";
+  same "near miss: a function named as a value"
     (direct "function tick(): void { console.log(1); }\nconst h = tick;\nh();\ntick();" "tick") "not direct";
   let walker32 = "function w(xs: i32[]): i32 { let s: i32 = 0; for (const x of xs) s = s + x; return s; }\n" in
   let main32 = walker32 ^ "function main(): void { const ps: i32[] = [1, 2, 3]; console.log(w(ps)); }\nmain();" in
-  check "an i32[] walked in a function only called: unrolled" (decided main32) "3 items";
-  check "near miss: the same function exported (a page passes what it likes)" (decided ~exports:[ "w" ] main32) "kept";
-  check "near miss: returned"
+  same "an i32[] walked in a function only called: unrolled" (decided main32) "3 items";
+  same "near miss: the same function exported (a page passes what it likes)" (decided ~exports:[ "w" ] main32) "kept";
+  same "near miss: returned"
     (decided "function mk(): i64[] { const ps: i64[] = [1, 2, 3]; let t: i64 = 0; for (const p of ps) t = t + p; console.log(t); return ps; }\nfunction main(): void { const qs: i64[] = mk(); console.log(qs.length); }\nmain();")
     "kept";
-  check "the plain plant's array: 3 items" (array_items (plant sum) "ps") "3 items";
-  check "near miss: spread into another array" (array_items (plant (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
-  check "near miss: taken apart by a pattern" (array_items (plant (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
-  check "near miss: printed" (array_items (plant (sum ^ " console.log(ps);")) "ps") "none"
+  same "the plain plant's array: 3 items" (array_items (plant sum) "ps") "3 items";
+  same "near miss: spread into another array" (array_items (plant (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
+  same "near miss: taken apart by a pattern" (array_items (plant (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
+  same "near miss: printed" (array_items (plant (sum ^ " console.log(ps);")) "ps") "none"
 let at offset : Lexer.source_position = { line = 1; column = 1; offset; origin = Written }
 
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
@@ -203,22 +195,21 @@ let direct_with extra =
   !found
 
 let () =
-  check "Local_writes: a destructuring's x at the declarator's own offset is still a write" (writes_of_x 0) "declared, bound";
-  check "near miss: the same at its own offset" (writes_of_x 5) "declared, bound";
-  check "Constant_arrays: ps pushed at its for-of's naming's offset drops it" (items_with (plant sum) (renamed pushed)) "none";
-  check "near miss: its length read there keeps it" (items_with (plant sum) (renamed length_of)) "3 items";
-  check "near miss: nothing added" (items_with (plant sum) (fun _ -> [])) "3 items";
-  check "Constant_arrays: ps read inside a function nested in main (a capture) drops it"
+  same "Local_writes: a destructuring's x at the declarator's own offset is still a write" (writes_of_x 0) "declared, bound";
+  same "near miss: the same at its own offset" (writes_of_x 5) "declared, bound";
+  same "Constant_arrays: ps pushed at its for-of's naming's offset drops it" (items_with (plant sum) (renamed pushed)) "none";
+  same "near miss: its length read there keeps it" (items_with (plant sum) (renamed length_of)) "3 items";
+  same "near miss: nothing added" (items_with (plant sum) (fun _ -> [])) "3 items";
+  same "Constant_arrays: ps read inside a function nested in main (a capture) drops it"
     (array_items (plant (sum ^ " function g(): i64 { return ps[0]; } t = t + g();")) "ps") "none";
-  check "near miss: the same read in main itself" (array_items (plant (sum ^ " t = t + ps[0];")) "ps") "3 items";
-  check "Constant_arrays: allowed namings nested in allowed parents, each counted once"
+  same "near miss: the same read in main itself" (array_items (plant (sum ^ " t = t + ps[0];")) "ps") "3 items";
+  same "Constant_arrays: allowed namings nested in allowed parents, each counted once"
     (array_items (plant (sum ^ " t = t + ps[ps[ps.length - 3]];")) "ps") "3 items";
   let with_qs = plant (sum ^ " const qs: i64[] = [4, 5]; qs.push(6); t = t + qs.length;") in
-  check "Unrolled_loops: a twin for-of at one offset by another name is kept" (twin_plans with_qs) "3 items; kept";
-  check "Call_graph: tick named as a value at its call's offset is not direct" (direct_with (fun callee -> [ Ast.Expression callee ])) "not direct";
-  check "near miss: called again there, direct"
+  same "Unrolled_loops: a twin for-of at one offset by another name is kept" (twin_plans with_qs) "3 items; kept";
+  same "Call_graph: tick named as a value at its call's offset is not direct" (direct_with (fun callee -> [ Ast.Expression callee ])) "not direct";
+  same "near miss: called again there, direct"
     (direct_with (fun callee -> [ Ast.Expression (Call { callee; arguments = []; position = at 0; span = no_span }) ])) "direct"
 
 let () =
-  Printf.printf "WASM UNROLLED LOOPS: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM UNROLLED LOOPS"

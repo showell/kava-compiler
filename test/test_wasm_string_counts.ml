@@ -1,15 +1,7 @@
+open Harness
+
 open Wasm_backend
 open Wasm_lowering
-
-let failures = ref 0
-let checks = ref 0
-
-let check what (ok : bool) =
-  incr checks;
-  if not ok then begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
 
 let is_word_store ~(op : Memory_access.store_op) (i : Wasm_instr.t) : bool =
   match i with Store s -> s.store_op = op && s.offset = String_layout.bytes_offset | _ -> false
@@ -65,5 +57,4 @@ let () =
   appends "a global"
     "let s: string = \"\";\nfunction grow(): void {\n  s += \"x\";\n}\nfor (let i: i64 = 0; i < 10; i++) grow();\nconsole.log(s);\n"
     ~caller:"grow";
-  Printf.printf "WASM STRING COUNTS: %d of %d cases\n" (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  finish "WASM STRING COUNTS"
