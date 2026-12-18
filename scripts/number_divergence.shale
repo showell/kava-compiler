@@ -1,7 +1,8 @@
 -- budget: steps=150000000 arena_bytes=268435456
 -- scripts/number_divergence.shale: every place the port's numbers can
 -- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
--- number divergence report"). It never fails. From the repository's root:
+-- number divergence report"). It fails only when it can't read all of
+-- the support library (a submodule, below). From the repository's root:
 --
 --   shale scripts/number_divergence.shale              the full list
 --   shale scripts/number_divergence.shale summary=1    one line (gates.shale)
@@ -32,8 +33,8 @@
 -- `s.[i]`, which raise Invalid_argument out of bounds; Rlist indexes its
 -- own arrays); a wrap whose name doesn't end in `_wrap` (silent wraps are
 -- found by name); and a function defined inside a submodule (`module M =
--- struct ... end`), which it doesn't read: it names any such submodule on
--- a line of its own, so none goes unseen.
+-- struct ... end`), which it doesn't read: any such submodule fails the
+-- report, named, so none goes unseen.
 
 const WHO = "scripts/number_divergence.shale"
 const SUMMARY = arg("summary", false)
@@ -240,6 +241,10 @@ function sites()
 end
 
 function main()
+  -- A submodule's functions are not read, so the report would undercount;
+  -- none exists, and one is a failure, named.
+  local unread = submodules()
+  if #unread > 0 then fail(WHO .. ": a support library file defines a submodule, whose functions this report does not read: " .. join(unread, ", ")) end
   local all = sites()
   local found = all.found
   local by_kind = {}
@@ -252,13 +257,11 @@ function main()
   local counts = {}
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
-    for s in submodules() do print("WARN number divergence: " .. s .. " (its functions are not read)") end
-    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
+        print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
     return nil
   end
   print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
   for k in {"past 63 bits", "unsupported", "silent wrap", "F64 text", "other raise"} do print(k .. ": " .. join(all.by_kind[k], ", ")) end
-  for s in submodules() do print("not read: " .. s) end
   for k in KINDS do
     print("")
     print("== " .. k .. ": " .. by_kind[k] .. " sites")

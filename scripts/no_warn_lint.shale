@@ -1,0 +1,24 @@
+-- scripts/no_warn_lint.shale: no tracked code prints WARN. A WARN is a
+-- failure that lets the run pass, read by nobody once the run exits 0
+-- (Steve 12-18: every check passes or fails on facts). From the
+-- repository's root:
+--
+--   shale scripts/no_warn_lint.shale
+--
+-- It reads every tracked file but the docs (*.md) and fails naming each
+-- line that holds the text WARN: make it a failure, a fact the check holds,
+-- or delete it.
+
+const WHO = "scripts/no_warn_lint.shale"
+
+function main()
+  local r = run({"git", "grep", "-n", "-I", "-e", "WARN", "--", ".", ":!*.md", ":!scripts/no_warn_lint.shale"}, {timeout_ms = 30000, whole = 4000000})
+  if r.code == 0 then
+    print(r.out)
+    fail(WHO .. ": tracked code prints WARN (above); make each a failure or a held fact")
+  end
+  if r.code ~= 1 then fail(WHO .. ": git grep stopped: " .. r.out) end
+  print("ok   no warn lint: no tracked code prints WARN")
+end
+
+main()

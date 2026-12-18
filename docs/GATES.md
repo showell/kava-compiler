@@ -96,7 +96,7 @@ gate 3's fault-text inventory holds that: all but three of 113. Two are
 takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
-Gate 2 ends with four checks of the repository itself. The dune path
+Gate 2 ends with five checks of the repository itself. The dune path
 lint (scripts/dune_path_lint.shale) holds every script to the prelude's
 `dune_exe()`, never a dune PATH finds. The one-copy check
 (scripts/one_copy.shale) holds each program to one copy and fails on any
@@ -104,7 +104,9 @@ symbolic link. The race timing rules are held to planted numbers
 (benchmark_races/test_race_timing.shale). The script runs lint
 (scripts/script_runs_lint.shale) holds every tracked .shale file to being
 run from gates.shale, or marked `-- on demand: <when>` in its header, or
-reached from one of those; a script nothing runs fails it, by name.
+reached from one of those; a script nothing runs fails it, by name. The no-warn lint
+(scripts/no_warn_lint.shale) fails on any tracked code, docs aside, that
+holds the text WARN: a warning is a failure that lets the run pass.
 
 **3. Oracle compare.** The oracles are golden files (oracles/README.md):
 each is held byte for byte, so an edit to one is a diff the commit
@@ -823,7 +825,8 @@ The port holds Roc's numbers pragmatically (docs/PLAN.md, docs/builtins.md):
 U64 and I64 in OCaml's 63-bit int, Dec as an int where it is only ever a
 whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
-every run in one line, which never fails:
+every run in one line. The counts fail nothing; the report stopping, or
+meeting code it can't read, fails the run:
 
     --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
 
@@ -864,8 +867,8 @@ literal such as '"' starts none), each newline kept so line numbers hold.
 and `s.[i]` out of bounds; Rlist indexes its own arrays); a wrap whose name
 doesn't end in `_wrap`, since silent wraps are found by name; and a
 function defined inside a submodule (`module M = struct ... end`), which it
-doesn't read. It names any such submodule, in the full list and as a
-warning on the gates' line, so none goes unseen; roc_builtins/ has none now (Rdict's
+doesn't read. Any such submodule fails the report, named, so none goes
+unseen; roc_builtins/ has none now (Rdict's
 and Rset's modules are functor applications, with no code of their own).
 
 **Native int in hand-owned code, not counted.** Where `front_end/` has been
