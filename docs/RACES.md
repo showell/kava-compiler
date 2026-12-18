@@ -135,7 +135,7 @@ race's row here (its frame in the commit message); git keeps the old ones.
 
 | race | size | `--no-liftoff` | defaults | kava-compiler |
 |---|---|---|---|---|
-| fib | F(740,000) | 23.78 s vs 54.68 s, 57% faster | 25.08 s vs 95.90 s, 74% faster | c8011c84 |
+| fib | F(740,000) | 26.70 s vs 60.62 s, 56% faster | 23.68 s vs 104.81 s, 77% faster | bbfef558 |
 | nibble | 21,000 rounds | 4.86 s vs 10.98 s, 56% faster | 5.04 s vs 17.47 s, 71% faster | c8011c84 |
 | squares | 400 maps | 5.10 s vs 9.90 s, 48% faster | 4.88 s vs 11.58 s, 58% faster | c8011c84 |
 | city | 1,000 days (middle) | 2.28 s vs 4.15 s, 45% faster | 2.35 s vs 5.18 s, 55% faster | c8011c84 |
