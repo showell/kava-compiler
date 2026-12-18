@@ -633,7 +633,17 @@ let rec expression ctx (e : expression) : value =
       Dbl (as_double ctx (expression ctx a))
   | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
   | Text s -> Ref (Ir.text_constant ctx.ir s)
-  | Template _ -> refuse "a template (X3)" (expression_place e)
+  | Template (parts, expressions, _) -> (
+      (* Its first text, then each substitution's piece (kava's piece rule,
+         each made as it is met, in order) joined with the text after it. *)
+      match parts with
+      | [] -> kava_bug "a template with no text"
+      | first :: rest ->
+          let joined acc s = if s = "" then acc else Ir.concatenated ctx.ir acc (Ir.text_constant ctx.ir s) in
+          Ref
+            (List.fold_left2
+               (fun acc e after -> joined (Ir.concatenated ctx.ir acc (piece ctx e (expression ctx e))) after)
+               (Ir.text_constant ctx.ir first) expressions rest))
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
 
 (* A call of [f]: its arguments in order, each kept from what a later one
@@ -1258,29 +1268,43 @@ and loop_placed ctx ~labels ~test_first ~body ~update ~test_after =
   ctx.depth <- ctx.depth - 1;
   Ir.place ctx.ir exit_label ~depth:ctx.depth
 
-(* A switch: the discriminant once; each case's test in written order,
+(* A switch on an integer or a string: the discriminant once; each case's test in written order,
    `===` to it, the first that holds jumping to its case; none holding,
    to the default wherever written, or out. Each case runs on into the
    next (fall-through); `break` leaves. *)
 and switched ctx discriminant cases =
-  if Node_kinds.arm_kind ctx.facts discriminant <> Some Value_kind.Integer then
-    refuse "a `switch` on something other than an integer" (expression_place discriminant);
-  let d = Ir.integer_variable ctx.ir in
-  Ir.move ctx.ir d (as_integer ctx (expression ctx discriminant));
+  let kind =
+    match Node_kinds.arm_kind ctx.facts discriminant with
+    | Some ((Value_kind.Integer | Value_kind.Text) as k) -> k
+    | _ -> refuse "a `switch` on something other than an integer or a string" (expression_place discriminant)
+  in
+  (* The discriminant once, in a variable of its kind; a string's case
+     compared by its text (===). *)
+  let matched : expression -> Ir.boolean =
+    match kind with
+    | Value_kind.Text ->
+        let d = Ir.reference_variable ctx.ir in
+        Ir.reference_move ctx.ir d (as_reference (expression ctx discriminant));
+        fun test -> Ir.texts_equal ctx.ir d (as_reference (expression ctx test))
+    | _ ->
+        let d = Ir.integer_variable ctx.ir in
+        Ir.move ctx.ir d (as_integer ctx (expression ctx discriminant));
+        fun test -> Ir.compare ctx.ir Equal d (as_source ctx (expression ctx test))
+  in
   let exit_label = Ir.new_label ctx.ir in
   let labels = Long_lists.map (fun _ -> Ir.new_label ctx.ir) cases in
   List.iter2
     (fun (case : case) case_label ->
       match case.test with
       | Some test -> (
-          match Node_kinds.compared_kinds (Some Value_kind.Integer) (Node_kinds.arm_kind ctx.facts test) with
-          | Compared Value_kind.Integer ->
-              let c = Ir.compare ctx.ir Equal d (as_source ctx (expression ctx test)) in
+          match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind ctx.facts test) with
+          | Compared k when Value_kind.equal k kind ->
+              let c = matched test in
               let next = Ir.new_label ctx.ir in
               Ir.terminate ctx.ir (Branch (c, case_label, next));
               Ir.place ctx.ir next ~depth:ctx.depth
           | Never_equal -> ignore (expression ctx test)
-          | Compared _ -> refuse "a case of another kind than its integer discriminant" (expression_place test))
+          | Compared _ -> refuse "a case of another kind than its discriminant" (expression_place test))
       | None -> ())
     cases labels;
   let default = List.fold_left2 (fun found (case : case) l -> match found, case.test with None, None -> Some l | _ -> found) None cases labels in

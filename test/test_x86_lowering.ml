@@ -203,6 +203,18 @@ let () =
     (ran "console.log(\"a\" + 1.5, String(-0), \"\" + 2 / 4);\nif (-0) console.log(\"yes\"); else console.log(\"no\");")
     "a1.5 0 0.5\nno\n[exit 0]"
 
+
+(* Templates and a switch on a string (X3): a template's first text, then
+   each substitution's piece by kava's piece rule (a number's text, -0
+   "0"), in order; a string discriminant's cases compared by text, with
+   fall-through and a default. *)
+let () =
+  check "a template's pieces, and a switch on a string"
+    (ran "const n: i64 = 7;\nconst name: string = \"kava\";\nconst half: number = 0.5;\nconsole.log(`n is ${n}, ${name}!`, `${half * 3}|${n > 3}|${-0}|`, `plain`, `${name}`);\nfunction kind(s: string): string {\n  switch (s) {\n    case \"a\": return \"first\";\n    case \"b\":\n    case \"c\": return \"second or third\";\n    default: return \"other\";\n  }\n}\nconsole.log(kind(\"a\"), kind(\"c\"), kind(\"zz\"), kind(\"\"));\n")
+    "n is 7, kava! 1.5|true|0| plain kava\nfirst second or third other other\n[exit 0]";
+  check "refused: a switch on a number" (refused_with "const x: number = 1.5;\nswitch (x) { case 1.5: console.log(1); }" "a `switch` on something other than an integer or a string")
+    "not compiled yet: a `switch` on something other than an integer or a string;"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
