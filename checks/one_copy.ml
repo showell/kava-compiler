@@ -45,7 +45,7 @@ let files_under dir =
 
 let derived_suffixes = [ ".strip.js"; ".checked.js"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
 
-let is_program path =
+let is_program path : bool =
   (Filename.check_suffix path ".kava" || Filename.check_suffix path ".js" || Filename.check_suffix path ".roc")
   && not (List.exists (Filename.check_suffix path) derived_suffixes)
 
