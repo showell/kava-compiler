@@ -1,6 +1,6 @@
 # oracles/programs-extra/PROGRAMS: the whole programs the programs compare
 # holds end to end (checks/compare_programs.ml, run by
-# scripts/programs_compare.shale; docs/GATES.md), one a line, in the order
+# scripts/programs_compare.shale), one a line, in the order
 # it runs them. Fields, apart by spaces:
 #
 #   <source> <tier> <kind> <verdict> <expected> [<arguments>]

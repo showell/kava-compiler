@@ -1,5 +1,5 @@
 -- programs_compare.shale: the real programs, whole, end to end: the fast
--- tier, which the gates hold (docs/GATES.md, "The programs compare"). From
+-- tier, which the gates hold. From
 -- the repository's root:
 --
 --   shale scripts/programs_compare.shale
@@ -9,8 +9,7 @@
 -- prints one line, `programs: N of M match (...); R refused as expected
 -- (...); F fail`, which gates.shale holds exactly, then each failing
 -- program and the time. The `slow` programs are
--- scripts/programs_compare_slow.shale's, on demand. Its cost is in
--- docs/GATES.md.
+-- scripts/programs_compare_slow.shale's, on demand.
 
 use("./programs_tiers.shale")
 

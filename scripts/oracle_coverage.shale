@@ -9,7 +9,7 @@
 -- like; from the resolved `.tree` files), with its count, then the kinds
 -- oracles/front_end/DECLARED lists that no oracle holds. A kind no oracle holds is a
 -- place the oracles are blind: the fix is an input that uses it. Nothing is
--- held and no finding fails (docs/GATES.md); gates.shale coverage=1 fails
+-- held and no finding fails; gates.shale coverage=1 fails
 -- only when the script itself stops. The fault texts the compiler declares,
 -- against the oracles and the tests, are a gate of their own:
 -- scripts/fault_texts.shale.

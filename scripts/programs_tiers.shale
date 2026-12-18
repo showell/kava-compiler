@@ -1,5 +1,5 @@
 -- programs_tiers.shale: the programs compare's one body, a library for
--- its two scripts (docs/GATES.md, "The programs compare"):
+-- its two scripts:
 -- scripts/programs_compare.shale runs the fast tier, which the gates hold,
 -- and scripts/programs_compare_slow.shale the slow one, on demand.
 --

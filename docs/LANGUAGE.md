@@ -652,7 +652,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ## 4. Where kava-compiler stands
 
-This table orients and is expected to drift: each lane that moves a layer is meant to update it, but trust the code and the gates (docs/GATES.md) over it.
+This table orients and is expected to drift: each lane that moves a layer is meant to update it, but trust the code and the gates over it.
 
 | Part | Today |
 |---|---|

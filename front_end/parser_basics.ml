@@ -2,7 +2,7 @@
    the shared fault texts (and Shared_refusal's as faults), and the
    lookups of a bracket's matching close (a table built once,
    [close_indices]). The token index and the function
-   count are plain ints (docs/GATES.md, the number divergence report): they
+   count are plain ints: they
    count tokens of a text in memory, so they never come near 2^62. *)
 
 module String_set = Set.Make (String)

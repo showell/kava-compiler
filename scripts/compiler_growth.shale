@@ -19,7 +19,7 @@
 -- typed's k at N = 100, 250 and 500 alike. So each probe's bar is its
 -- pristine k (measured at its N, in its comment) plus the cheapest
 -- quadratic it must catch, named in its comment, and plants prove the
--- bars bite at these N (docs/GATES.md has the table).
+-- bars bite at these N.
 --
 -- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
 -- inside it (read is about 85% of typed's count; the lexer plant moved
@@ -44,8 +44,7 @@ const CPU_BUDGET_MS = 90000
 -- tenths of an instruction a pair, and what it holds. The comment above
 -- each: pristine k at its N, and the cheapest quadratic its bar catches.
 const PROBES = {
-  -- The resolved-tree compare's parse, resolution and printing (gate 3's
-  -- wall-time bound on it retired for this count). Pristine 145 a pair of
+  -- The resolved-tree compare's parse, resolution and printing. Pristine 145 a pair of
   -- functions at N = 10 and 213 at 5 (about 150 tokens a function); a
   -- scan of the tokens so far at each token (3 instructions a token) reads
   -- 22,000. Catches a quadratic over tokens of any cost, or one over
@@ -109,8 +108,7 @@ const PROBES = {
   -- read 3^n. Catches 155.
   {name = "refusals:many_params", n = 8, k_bar_tenths = 3000, holds = "a callee of many string[] parameters, summed back, checked for refusals"},
   -- The backends whole, from kava's read to the bytes (q241): every stage
-  -- after Lower_refusals, which no probe above runs (docs/GATES.md, "The
-  -- stages and their probes"). Pristine 236.5 a pair of functions; a hash
+  -- after Lower_refusals, which no probe above runs. Pristine 236.5 a pair of functions; a hash
   -- of every function's name at each function in module_of_read read
   -- 405.6. Catches 94. A List.length of the functions at each function
   -- (about 7 a pair) is under it: read 243.5.

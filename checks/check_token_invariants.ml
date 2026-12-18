@@ -1,8 +1,7 @@
 (* Gate 3's token check, which needs no oracle:
    every input under the folders given (each file whose name ends in `.js`)
-   is lexed, and each token must agree with the source it came from. The
-   token oracle retired (docs/GATES.md); this holds what it held for every
-   input, the inputs whose parse faults included.
+   is lexed, and each token must agree with the source it came from, the
+   inputs whose parse faults included.
 
      check_token_invariants.exe <folder>...
 

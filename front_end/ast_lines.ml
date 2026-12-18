@@ -15,9 +15,7 @@ type printer = { out : Buffer.t; mutable last_node : int }
 
 let header = "kava-tree 1"
 
-(* The helpers below came from TokenLines (kava-tokens 1), the token
-   oracle's printer, which retired with its oracle (docs/GATES.md); the
-   tree's texts, numbers and fault line keep its format. *)
+(* The tree's texts, numbers and fault line, in the oracle's format. *)
 
 (* A text as the oracle prints it: a tab, a newline and a backslash as
    `\t`, `\n` and `\\`, any other control byte as `\xhh`, every other byte

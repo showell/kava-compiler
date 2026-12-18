@@ -3,8 +3,7 @@
    text the program's one source, Corpus) is printed by the port and
    compared byte for byte with that oracle. It stops at the first file that
    differs, naming its first differing line, and says how many matched.
-   First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print; the token and
-   unresolved-tree compares retired with their oracles (docs/GATES.md). *)
+   First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print. *)
 
 (* Every input of a layer's folder of outputs, by its outputs' stem: one for
    each oracle named <stem><suffix> (`.tree` for the front end), sorted. Its

@@ -355,7 +355,7 @@ let () =
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   (* Resolve's slots, read from the printed tree: the last read or write of
      a name. The oracles are written with the core library alone, so the
-     canvas's names have no oracle (docs/GATES.md). *)
+     canvas's names have no oracle. *)
   let slot_of library text name =
     match Front_end.resolved_program text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
@@ -423,8 +423,7 @@ let () =
   in
   check "a function declaration's slot is read where it is declared" (declaration_slot "let a = 1; function f(p) {}" "f" = "Local 0 1");
   check "a nested one's slot is in its enclosing function" (declaration_slot "let a = 1; function f(p) { function g() {} }" "g" = "Local 0 1");
-  (* The lexer's tokens, every field: what the token oracle held before it
-     retired (docs/GATES.md). A tree shows a token's kind and spelling only
+  (* The lexer's tokens, every field. A tree shows a token's kind and spelling only
      through the node it builds, and never a token's line break before it
      or a template head's or middle's substitution place. Each beside its
      near miss. A token's end_offset is not printed here: gate 3's token

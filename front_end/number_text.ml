@@ -4,8 +4,7 @@
    before the point, `0.000ddd` down to 6 zeros, else `d.ddde+x`).
 
    The decimal point's place comes from the program's own number, so its
-   arithmetic stays the library's checked I64 (docs/GATES.md, the number
-   divergence report). The digits are a string of ASCII digits. *)
+   arithmetic stays the library's checked I64. The digits are a string of ASCII digits. *)
 
 open Roc
 

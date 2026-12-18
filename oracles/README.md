@@ -76,7 +76,7 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
   fault (format `kava-tree 1`, in the header of roc-js-interpreter's
   `js/roc/AstLines.roc`). The token (`.tokens`) and unresolved-tree
   (`.tree-unresolved`) oracles retired once the layer after each matched
-  its own (docs/GATES.md); kava's modes for them stay.
+  its own; kava's modes for them stay.
 - A `.kava` program gives the texts its parser reads (kava's `blanked`
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
   `<program>.kava.ExpectsCut.js` when that text differs, kept here (each
@@ -139,9 +139,7 @@ outcome, edited by hand, its reason in the commit.
 ## The VM's oracles (`vm/`)
 
 The proof for the port of the bytecode compiler and VM: what roc-js-interpreter's js-vm and js-canvas print, and the
-bytecode's places. Seeded by `scripts/refresh_vm_oracles.shale` (the VM
-cutover's S8 took the `.dump` and `.canvas-dump` files and their MANIFEST
-lines away, docs/GATES.md); checked by `scripts/vm_oracles_gate.shale`
+bytecode's places. Checked by `scripts/vm_oracles_gate.shale`
 (gate 3). Each output is what
 the command printed, then a line `[exit <code>]`.
 
@@ -158,8 +156,7 @@ the command printed, then a line `[exit <code>]`.
   every cell, so a newly seeded doubling-schedule counts line may differ
   from our VM, and checks/compare_vm.ml is what catches it)
   and, for a program that compiles, `.places` (the bytecode's
-  places, in the format of the port's printer, checks/bytecode_places.ml;
-  docs/GATES.md, "The places oracle and its compare").
+  places, in the format of the port's printer, checks/bytecode_places.ml).
 - The canvas inputs are the playground's canvas programs, each with
   `.canvas-places` (its places on the canvas library; every canvas input
   must compile) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks

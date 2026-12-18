@@ -1,4 +1,4 @@
-(* The programs compare (docs/GATES.md): the
+(* The programs compare: the
    real programs, whole, end to end. For each program
    oracles/programs-extra/PROGRAMS lists (its header says the fields), in
    its order:

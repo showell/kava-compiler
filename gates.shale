@@ -1,46 +1,11 @@
--- gates.shale: kava-compiler's gates, the ones docs/GATES.md designs. From
--- the repository's root:
+-- gates.shale: kava-compiler's gates (docs/GATES.md: the rules and the
+-- shape). From the repository's root:
 --
---   shale gates.shale              the gates
---   shale gates.shale coverage=1   and the coverage report too (about 6 s
---                                  more; it fails the run only if it stops)
+--   shale gates.shale                   the gates
+--   shale gates.shale coverage=1        and the coverage report too
+--   shale gates.shale take_outcomes=1   write this run's outcome lists
 --
--- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
--- ones they turn off, which its line lists), gate 2 runs dune test (the
--- support library's, the compiler's, the middle's and the VM's tests) and
--- the name lint (scripts/name_lint.shale), the stack-safe lint
--- (scripts/stack_safe_lint.shale), the scan-in-walk lint
--- (scripts/scan_in_walk_lint.shale) and the product-purity lint
--- (scripts/product_purity_lint.shale), gate 3
--- compares the port's resolved trees with every
--- oracle (the token and unresolved-tree oracles
--- retired), checks every input's tokens and tree against its source, runs the
--- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
--- checks the middle layers' oracles (scripts/middle_oracles_gate.shale)
--- and holds the hand reader's facts to the `kava-reader 1` oracles
--- (checks/compare_reader.ml, READER) and its strip texts to the strip
--- oracles (checks/compare_reader_strips.ml, READER_STRIPS) and the hand
--- ownership rules to the `kava-found 1` oracles (checks/compare_found.ml,
--- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale)
--- and holds the compiler's bytecode places to the `.places`
--- oracles (checks/compare_places.ml) and the VM's values to the
--- `vm-numbers 1` oracles (checks/compare_numbers.ml) and the VM, run by
--- its drivers, to the `.out`, `.counts` (both schedules) and `.log`
--- oracles end to end (checks/compare_vm.ml), and runs the linear-time
--- tripwires, and builds and runs the compares for the browser's two
--- targets (scripts/browser_targets.shale), and builds and checks the
--- playground (scripts/build_playground.shale). Any failing stops the run, but
--- for gate 3's held lines (READER, STRIP and the rest; gates_derived.shale
--- builds the ones that follow from the oracles, WASM RUNS among them): one
--- that moved is printed as MOVED, gate 3 runs on, and at its end every
--- moved line is listed, the constant's name, held and now, and the run
--- fails. Gates 1 and 2 still stop at once. The oracles are
--- kava-compiler's own (oracles/README.md): the gates read no other
--- repository. The numbers line counts the sites where the port's numbers
--- can diverge from Roc's (scripts/number_divergence.shale); it fails the
--- run only when the report stops.
--- It lives at the root, beside dune-project, since it is the one entry a
--- merge runs; scripts/ holds what runs on demand.
+-- Each check's comment beside its call says what it holds.
 
 use("./scripts/found_format.shale")
 use("./scripts/proved_format.shale")
@@ -96,9 +61,7 @@ end
 
 -- Gate 3, all of it: the resolved trees against their
 -- oracles, the end-to-end proof; every input's tokens
--- against its source, which needs no oracle; and the cut fuzz. The token
--- and unresolved-tree oracles retired once the layer after each matched
--- its own (docs/GATES.md).
+-- against its source, which needs no oracle; and the cut fuzz.
 function oracle_gate()
   compare_oracle("resolved trees", checks_dir() .. "/compare_resolved_trees.exe")
   local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/check_token_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
@@ -814,7 +777,7 @@ function main()
     fail(three.error)
   end
   held_verdict(misses)
-  -- The number divergence report's one line (docs/GATES.md): a report, but
+  -- The number divergence report's one line: a report, but
   -- its stopping fails the run, so a broken report never reads as a quiet one.
   local numbers = run({"shale", "scripts/number_divergence.shale", "summary=1"}, {timeout_ms = 60000, tail = 3, not_re = "^── "})
   if numbers.code ~= 0 then

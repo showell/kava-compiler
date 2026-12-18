@@ -1,6 +1,6 @@
 -- budget: steps=20000000 programs=200
 -- scripts/speeds.shale: the compiler's three speeds, a report, and a
--- tripwire for the VM's quadratic shapes (docs/GATES.md, "Speeds"). From
+-- tripwire for the VM's quadratic shapes. From
 -- the repository's root:
 --
 --   shale scripts/speeds.shale

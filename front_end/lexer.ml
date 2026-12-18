@@ -1,6 +1,5 @@
 (* The lexer: a source's text to its tokens, or the first fault. Byte
-   indices, lines, columns and depths are native ints (docs/GATES.md, the
-   number divergence report): they count bytes of a text in memory. *)
+   indices, lines, columns and depths are native ints: they count bytes of a text in memory. *)
 
 open Roc
 

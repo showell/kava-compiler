@@ -1,7 +1,6 @@
 -- budget: steps=150000000 arena_bytes=268435456
 -- scripts/number_divergence.shale: every place the port's numbers can
--- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
--- number divergence report"). It fails only when it can't read all of
+-- diverge from Roc's, found in the code as it is now. It fails only when it can't read all of
 -- the support library (a submodule, below). From the repository's root:
 --
 --   shale scripts/number_divergence.shale              the full list
@@ -257,7 +256,7 @@ function main()
   local counts = {}
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
-        print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
+        print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted; the list: shale scripts/number_divergence.shale")
     return nil
   end
   print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
