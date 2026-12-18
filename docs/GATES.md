@@ -637,8 +637,8 @@ program whose oracle refuses at `defaults` refused by the port at `tree`
 Then **the wasm programs compare** (`scripts/wasm_programs_compare.shale`,
 its WASM RUNS line derived by gates_derived.shale): every program with a `.wasm-run` oracle,
 under `oracles/wasm/programs/` (its count held to `oracles/wasm/MANIFEST`'s
-`runs`) and `oracles/wasm/extra/` (held to that folder's MANIFEST, one
-program a line, each expected output node's), compiled to wasm by
+`runs`) and `oracles/wasm/extra/` (each expected output node's; every
+plant has one, which the one-copy check holds), compiled to wasm by
 `wasm/lowering/` (`checks/compare_wasm_programs.exe`) and run under node by
 `checks/wasm_programs.mjs`, a WASI host of fd_write, proc_exit, args_sizes_get
 and args_get (each program's arguments from its `// arguments:` or

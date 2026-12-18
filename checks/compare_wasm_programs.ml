@@ -1,9 +1,8 @@
 (* The wasm programs' compare, its compiling half (scripts/wasm_programs_compare.shale):
    every `.wasm-run` oracle under oracles/wasm/programs/ and
    oracles/wasm/extra/, its program (its one source, Corpus) compiled by
-   Program_module. oracles/wasm/extra/MANIFEST, one program a line, is held
-   first against extra/'s `.wasm-run` files, so a missing oracle fails the
-   compare. A module is written to the output
+   Program_module (checks/one_copy.ml holds that every plant has its
+   `.wasm-run`). A module is written to the output
    folder and named in its manifest.txt with the oracle's path and its
    poisoned build (Strings_runtime's Poisoning free, the wasm design's F7),
    for checks/wasm_programs.mjs to run and hold, with its pages after the
@@ -351,13 +350,6 @@ let () =
       let programs = oracles_under (Filename.concat oracles "programs") in
       let extra_folder = Filename.concat oracles "extra" in
       let extra = oracles_under extra_folder in
-      let listed =
-        List.filter_map
-          (fun line -> if line = "" then None else Some (Filename.concat extra_folder (line ^ ".wasm-run")))
-          (file_lines (Filename.concat extra_folder "MANIFEST"))
-      in
-      if List.sort compare listed <> extra then
-        stop "oracles/wasm/extra/MANIFEST and the extra folder's .wasm-run files differ";
       let runs = Long_lists.append programs extra in
       let canvases = canvas_modules oracles in
       let pages = Buffer.create 1024 in

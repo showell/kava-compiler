@@ -1,5 +1,8 @@
+oracles/wasm/programs/benchmark_kava_programs/bank.kava	31462 bytes, md5 284dc9f5e9792d740ece0ff2bf0436a2
+oracles/wasm/programs/benchmark_kava_programs/city.kava	82772 bytes, md5 f8715c9005a725d0907246dbb7d6f231
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	24590 bytes, md5 20efc1565e5d424b8520c61f1876ca8d
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	22992 bytes, md5 64b09bac465df64eed2d52f58d5203fb
+oracles/wasm/programs/benchmark_kava_programs/rocco.kava	34461 bytes, md5 fbf7e22d2f424e711b673916df217978
 oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	23678 bytes, md5 57058f0bc630d9406bb5907b2cc95726
 oracles/wasm/programs/canvas/campfire_digest.kava	172481 bytes, md5 a0b6672ddceea140309247ffaeedc43f
 oracles/wasm/programs/canvas/corner_digest.kava	303895 bytes, md5 bd6b4488a99179e1d11396079c97da4e
@@ -133,7 +136,6 @@ oracles/wasm/extra/array-loops-nested.kava	19516 bytes, md5 32a2310f8a2dd99490c5
 oracles/wasm/extra/array-methods.kava	26988 bytes, md5 191fdf2785c6ed2314284c1e72853771
 oracles/wasm/extra/array-store-order.kava	19122 bytes, md5 741a03c37995cb052949ce75d3fc0485
 oracles/wasm/extra/array-strings-nested.kava	22262 bytes, md5 7fc9170120fb4bd074e0fd4328c4fdbb
-oracles/wasm/extra/bank.kava	31462 bytes, md5 284dc9f5e9792d740ece0ff2bf0436a2
 oracles/wasm/extra/bitwise-edges.kava	19176 bytes, md5 a51f0ff2d967793553a6cdf0bb9d41c7
 oracles/wasm/extra/bitwise-literals-judged.kava	13233 bytes, md5 20383f8005917a1045cc427b2693227b
 oracles/wasm/extra/bitwise-literals.kava	13482 bytes, md5 f4819332a6615bddaae03b1f652bc9dc
@@ -144,7 +146,6 @@ oracles/wasm/extra/case-i32-on-fraction.kava	1672 bytes, md5 4ea3bc5e67fa82877a7
 oracles/wasm/extra/case-number-on-boolean.kava	1678 bytes, md5 e696d0e515161d56bb389e3c816d0805
 oracles/wasm/extra/case-number-on-string.kava	1798 bytes, md5 0dbff30e2d1e316d294b06fc79e14734
 oracles/wasm/extra/case-string-on-number.kava	1689 bytes, md5 a814949a73718905759121f065738651
-oracles/wasm/extra/city.kava	82772 bytes, md5 f8715c9005a725d0907246dbb7d6f231
 oracles/wasm/extra/compare-widened.kava	13424 bytes, md5 dfa97f27c3aa8132ae332a1423a2cff7
 oracles/wasm/extra/conditional-mixed.kava	13128 bytes, md5 a16b1149be78a55bdcfe3d8f7373bfbf
 oracles/wasm/extra/delete-map-only.kava	22027 bytes, md5 db467ffd27fc2f07cd8b931f9f304d00
@@ -239,7 +240,6 @@ oracles/wasm/extra/reassigned-nested-free.kava	20776 bytes, md5 6db1bed22f495e9c
 oracles/wasm/extra/reassigned-nested-kept.kava	23482 bytes, md5 ff346ca47d6a78d8e7c7c0565048ff0f
 oracles/wasm/extra/risk-arg-sibling.kava	19478 bytes, md5 5b5e89ae4313ca852143b9f42c8585e4
 oracles/wasm/extra/risk-global-arg.kava	18474 bytes, md5 9fd10e86adbc9848e9087989ebf56795
-oracles/wasm/extra/rocco.kava	34461 bytes, md5 fbf7e22d2f424e711b673916df217978
 oracles/wasm/extra/set-has-built-keys.kava	21664 bytes, md5 7dacfd1ea0cb7df04005c54aa61c13e9
 oracles/wasm/extra/set-walk-live-string.kava	21955 bytes, md5 363af164554c911329442fad3134e80f
 oracles/wasm/extra/short-circuit.kava	13580 bytes, md5 3ebd722f8d990b39601e47c31124c903

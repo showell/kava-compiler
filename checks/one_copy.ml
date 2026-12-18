@@ -12,8 +12,12 @@
      "We should try to avoid symlinks"); a link is not followed.
    - Outputs resolve: every file in a layer's folder (Corpus.layer_folders)
      is an output of a program, <stem><suffix> with <stem> ending .kava,
-     .js or .program, and Corpus.source finds that program's file; but the layer's own
-     list, its MANIFEST.
+     .js or .program, and Corpus.source finds that program's file.
+   - Programs run: every wasm plant (test_programs/wasm/plants/<name>) has
+     its run, oracles/wasm/extra/<name>.wasm-run, and every benchmark
+     (benchmark_kava_programs/<name>) its
+     oracles/wasm/programs/benchmark_kava_programs/<name>.wasm-run: a
+     program with none would be compiled by nothing.
    - Paths named exist: every path under oracles/, test_programs/ or
      benchmark_kava_programs/ ending .kava or .js that a script, check,
      test, doc or oracle list names is a file, or a program's outputs' stem
@@ -88,12 +92,21 @@ let outputs_resolve all =
     (fun (folder, _) ->
       List.iter
         (fun path ->
-          if starts_with path folder && not (is_program path) && Filename.basename path <> "MANIFEST" then
+          if starts_with path folder && not (is_program path) then
             match stem path with
             | None -> break "outputs resolve" (path ^ " is no program's output")
             | Some s -> if not (Sys.file_exists (Corpus.source s)) then break "outputs resolve" (path ^ ": no program at " ^ Corpus.source s))
         all)
     Corpus.layer_folders
+
+let programs_run all =
+  let expect path run = if not (Sys.file_exists run) then break "programs run" (path ^ " has no " ^ run) in
+  List.iter
+    (fun path ->
+      if starts_with path "test_programs/wasm/plants/" then expect path ("oracles/wasm/extra/" ^ Filename.basename path ^ ".wasm-run")
+      else if starts_with path "benchmark_kava_programs/" && Filename.check_suffix path ".kava" then
+        expect path ("oracles/wasm/programs/" ^ path ^ ".wasm-run"))
+    all
 
 let path_char c = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '.' | '/' | '-' -> true | _ -> false
 
@@ -139,6 +152,7 @@ let () =
   one_copy programs;
   outputs_only programs;
   outputs_resolve all;
+  programs_run all;
   paths_named_exist all;
   List.iter (fun (fact, detail) -> print_endline (fact ^ ": " ^ detail)) (List.rev !broken);
   if !broken = [] then print_endline "ONE COPY: holds"

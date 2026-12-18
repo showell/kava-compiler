@@ -1,6 +1,8 @@
+oracles/middle/programs/benchmark_kava_programs/bank.kava	strip text
 oracles/middle/programs/benchmark_kava_programs/city.kava	strip text
 oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava	strip text
 oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava	strip text
+oracles/middle/programs/benchmark_kava_programs/rocco.kava	strip text
 oracles/middle/programs/benchmark_races/squares/examples.kava	refused alike
 oracles/middle/programs/benchmark_races/squares/squares_race.kava	refused alike
 oracles/middle/programs/benchmark_races/squares/squares_solution.kava	strip text

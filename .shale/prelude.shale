@@ -43,8 +43,6 @@ function corpus_source(stem)
       local rest = sub(stem, #layer.folder + 1)
       local key = layer.prefix .. rest
       if ends_with(key, ".kava.strip.js") then return oracles_middle_programs() .. "/" .. key end
-      -- A plant named for a benchmark the races run is that benchmark.
-      if layer.prefix == "wasm/plants/" and exists("benchmark_kava_programs/" .. rest) then key = "benchmark_kava_programs/" .. rest end
       local tested = "test_programs/" .. key
       if exists(tested) then return tested end
       return key

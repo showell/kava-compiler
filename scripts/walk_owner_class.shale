@@ -144,7 +144,6 @@ function main()
       end
     end
   end
-  create(root .. "/extra/MANIFEST", join(accepted, "\n") .. "\n")
   local out = fresh_dir("scratch:", "walk-owner-class-out")
   local compiled = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
   if not exists(out .. "/manifest.txt") then

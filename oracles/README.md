@@ -221,7 +221,7 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   links in, seeded from a Roc printer; held by
   `scripts/wasm_runtime_compare.shale`.
 - `wasm/extra/`: this repository's own wasm programs, each `.kava` beside
-  its `.wasm-run`, listed in its MANIFEST; held by
+  its `.wasm-run` (every plant has one: the one-copy check); held by
   `scripts/wasm_programs_compare.shale`. A run's printed lines are node's,
   running the program's strip, which `dune exec commands/kava_strip.exe --
   <plant>.kava` prints (never written by hand), run with the plant's

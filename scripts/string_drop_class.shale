@@ -152,7 +152,6 @@ function main()
   end
   create(plants .. "/drop-class-append.kava", "// The string drop class (scripts/string_drop_class.shale), appends to a for-of's subject.\n" .. APPENDS)
   push(names, "drop-class-append.kava")
-  create(root .. "/extra/MANIFEST", join(names, "\n") .. "\n")
   -- Each program's expected output: node over its strip.
   for name in names do
     local strip = must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(plants .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000}))

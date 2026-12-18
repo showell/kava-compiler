@@ -1,5 +1,8 @@
+oracles/wasm/programs/benchmark_kava_programs/bank.kava	40 traps: 32 checked, 0 kept, 8 elided
+oracles/wasm/programs/benchmark_kava_programs/city.kava	165 traps: 142 checked, 1 kept, 22 elided
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	31 traps: 19 checked, 0 kept, 12 elided
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	13 traps: 7 checked, 0 kept, 6 elided
+oracles/wasm/programs/benchmark_kava_programs/rocco.kava	39 traps: 27 checked, 1 kept, 11 elided
 oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	33 traps: 25 checked, 0 kept, 8 elided
 oracles/wasm/programs/canvas/campfire_digest.kava	96 traps: 69 checked, 14 kept, 13 elided
 oracles/wasm/programs/canvas/corner_digest.kava	429 traps: 351 checked, 32 kept, 46 elided
@@ -133,7 +136,6 @@ oracles/wasm/extra/array-loops-nested.kava	3 traps: 3 checked, 0 kept, 0 elided
 oracles/wasm/extra/array-methods.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-store-order.kava	10 traps: 9 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-strings-nested.kava	16 traps: 12 checked, 0 kept, 4 elided
-oracles/wasm/extra/bank.kava	40 traps: 32 checked, 0 kept, 8 elided
 oracles/wasm/extra/bitwise-edges.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/bitwise-literals-judged.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/bitwise-literals.kava	0 traps: 0 checked, 0 kept, 0 elided
@@ -144,7 +146,6 @@ oracles/wasm/extra/case-i32-on-fraction.kava	0 traps: 0 checked, 0 kept, 0 elide
 oracles/wasm/extra/case-number-on-boolean.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/case-number-on-string.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/case-string-on-number.kava	0 traps: 0 checked, 0 kept, 0 elided
-oracles/wasm/extra/city.kava	165 traps: 142 checked, 1 kept, 22 elided
 oracles/wasm/extra/compare-widened.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/delete-map-only.kava	4 traps: 2 checked, 0 kept, 2 elided
@@ -239,7 +240,6 @@ oracles/wasm/extra/reassigned-nested-free.kava	8 traps: 1 checked, 5 kept, 2 eli
 oracles/wasm/extra/reassigned-nested-kept.kava	13 traps: 0 checked, 8 kept, 5 elided
 oracles/wasm/extra/risk-arg-sibling.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/extra/risk-global-arg.kava	4 traps: 3 checked, 0 kept, 1 elided
-oracles/wasm/extra/rocco.kava	39 traps: 27 checked, 1 kept, 11 elided
 oracles/wasm/extra/set-has-built-keys.kava	7 traps: 2 checked, 0 kept, 5 elided
 oracles/wasm/extra/set-walk-live-string.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided

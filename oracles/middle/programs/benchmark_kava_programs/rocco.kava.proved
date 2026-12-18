@@ -1,0 +1,508 @@
+kava-proved 1
+judged	true
+traps	39
+trap	0	131	16	Overflow	i64
+trap	1	131	25	Remainder	i64
+trap	2	136	10	Kept	number
+trap	3	159	35	Stepped(Increment, Postfix)	i64
+trap	4	167	22	Indexed	-
+trap	5	167	48	Overflow	i64
+trap	6	167	41	Indexed	-
+trap	7	167	71	Overflow	i64
+trap	8	167	64	Indexed	-
+trap	9	176	35	Stepped(Increment, Postfix)	i64
+trap	10	188	40	Stepped(Increment, Postfix)	i64
+trap	11	230	35	Stepped(Increment, Postfix)	i64
+trap	12	231	35	Indexed	-
+trap	13	231	56	Indexed	-
+trap	14	231	5	Stored	-
+trap	15	233	33	Indexed	-
+trap	16	233	3	Stored	-
+trap	17	234	35	Stepped(Increment, Postfix)	i64
+trap	18	235	52	Overflow	i64
+trap	19	235	41	Divided	i64
+trap	20	235	40	Indexed	-
+trap	21	235	73	Indexed	-
+trap	22	235	5	Stored	-
+trap	23	237	35	Stepped(Increment, Postfix)	i64
+trap	24	238	53	Indexed	-
+trap	25	238	73	Indexed	-
+trap	26	241	36	Stepped(Increment, Postfix)	i64
+trap	27	242	56	Remainder	i64
+trap	28	242	53	Indexed	-
+trap	29	242	83	Indexed	-
+trap	30	254	34	Overflow	i64
+trap	31	254	72	Overflow	i64
+trap	32	254	69	Indexed	-
+trap	33	254	44	Converted(i64)	i64
+trap	34	270	35	Stepped(Increment, Postfix)	i64
+trap	35	271	40	Indexed	-
+trap	36	272	40	Indexed	-
+trap	37	275	36	Stepped(Increment, Postfix)	i64
+trap	38	279	25	Converted(i64)	i64
+declared-fields	0
+bindings	89
+binding	0	30	7	i64
+binding	1	31	7	i64
+binding	2	32	7	i64
+binding	3	39	25	Record([("x", number), ("y", number), ("z", number)])
+binding	4	39	44	Record([("x", number), ("y", number), ("z", number)])
+binding	5	43	27	Record([("x", number), ("y", number), ("z", number)])
+binding	6	43	43	number
+binding	7	47	25	Record([("x", number), ("y", number), ("z", number)])
+binding	8	47	44	Record([("x", number), ("y", number), ("z", number)])
+binding	9	52	27	Record([("x", number), ("y", number), ("z", number)])
+binding	10	52	46	Record([("x", number), ("y", number), ("z", number)])
+binding	11	60	28	Record([("x", number), ("y", number), ("z", number)])
+binding	12	65	31	Record([("x", number), ("y", number), ("z", number)])
+binding	13	66	9	number
+binding	14	80	32	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	15	80	54	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	16	90	31	Record([("x", number), ("y", number), ("z", number)])
+binding	17	90	50	Record([("x", number), ("y", number), ("z", number)])
+binding	18	91	9	number
+binding	19	93	11	Record([("x", number), ("y", number), ("z", number)])
+binding	20	94	15	Record([("x", number), ("y", number), ("z", number)])
+binding	21	97	15	Record([("x", number), ("y", number), ("z", number)])
+binding	22	99	11	number
+binding	23	100	11	number
+binding	24	106	30	Record([("x", number), ("y", number), ("z", number)])
+binding	25	106	51	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	26	107	9	Record([("x", number), ("y", number), ("z", number)])
+binding	27	108	13	Record([("x", number), ("y", number), ("z", number)])
+binding	28	118	27	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	29	118	46	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	30	128	7	i64
+binding	31	130	19	i64
+binding	32	135	17	i64
+binding	33	140	30	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	34	141	9	number
+binding	35	156	16	i64
+binding	36	156	27	i64
+binding	37	157	7	i64
+binding	38	158	13	Items(number)
+binding	39	159	12	i64
+binding	40	166	24	Items(number)
+binding	41	166	43	i64
+binding	42	170	16	i64
+binding	43	170	28	i64
+binding	44	171	7	i64
+binding	45	172	13	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+binding	46	173	13	Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))
+binding	47	174	13	Items(Record([("x", number), ("y", number), ("z", number)]))
+binding	48	175	13	Items(Record([("x", number), ("y", number), ("z", number)]))
+binding	49	176	12	i64
+binding	50	177	15	Record([("numbers", Items(number)), ("seed", i64)])
+binding	51	179	15	Record([("x", number), ("y", number), ("z", number)])
+binding	52	180	15	Record([("x", number), ("y", number), ("z", number)])
+binding	53	181	15	Record([("x", number), ("y", number), ("z", number)])
+binding	54	183	15	Record([("x", number), ("y", number), ("z", number)])
+binding	55	184	15	Record([("x", number), ("y", number), ("z", number)])
+binding	56	188	12	i64
+binding	57	189	15	Record([("numbers", Items(number)), ("seed", i64)])
+binding	58	197	22	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	59	206	22	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	60	206	40	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	61	215	25	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	62	215	43	Record([("x", number), ("y", number), ("z", number)])
+binding	63	220	26	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+binding	64	220	44	Record([("x", number), ("y", number), ("z", number)])
+binding	65	228	22	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+binding	66	228	44	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+binding	67	228	65	Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))])
+binding	68	228	79	i64
+binding	69	228	91	i64
+binding	70	229	7	number
+binding	71	230	12	i64
+binding	72	234	12	i64
+binding	73	237	12	i64
+binding	74	238	15	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+binding	75	241	12	i64
+binding	76	242	15	Record([("x", number), ("y", number), ("z", number)])
+binding	77	253	20	i64
+binding	78	253	32	i64
+binding	79	258	9	i64
+binding	80	259	9	i64
+binding	81	260	9	i64
+binding	82	265	13	Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))])
+binding	83	268	13	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+binding	84	269	13	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+binding	85	270	12	i64
+binding	86	274	7	number
+binding	87	275	12	i64
+binding	88	279	9	i64
+expressions	350
+expression	0	40	19	Member	number
+expression	1	40	22	Binary	number
+expression	2	40	29	Member	number
+expression	3	40	40	Member	number
+expression	4	40	43	Binary	number
+expression	5	40	50	Member	number
+expression	6	40	61	Member	number
+expression	7	40	64	Binary	number
+expression	8	40	71	Member	number
+expression	9	44	21	Member	number
+expression	10	44	24	Binary	number
+expression	11	44	43	Member	number
+expression	12	44	46	Binary	number
+expression	13	44	65	Member	number
+expression	14	44	68	Binary	number
+expression	15	48	14	Member	number
+expression	16	48	17	Binary	number
+expression	17	48	24	Member	number
+expression	18	48	27	Binary	number
+expression	19	48	33	Member	number
+expression	20	48	36	Binary	number
+expression	21	48	43	Member	number
+expression	22	48	46	Binary	number
+expression	23	48	52	Member	number
+expression	24	48	55	Binary	number
+expression	25	48	62	Member	number
+expression	26	54	12	Member	number
+expression	27	54	15	Binary	number
+expression	28	54	22	Member	number
+expression	29	54	25	Binary	number
+expression	30	54	31	Member	number
+expression	31	54	34	Binary	number
+expression	32	54	41	Member	number
+expression	33	55	12	Member	number
+expression	34	55	15	Binary	number
+expression	35	55	22	Member	number
+expression	36	55	25	Binary	number
+expression	37	55	31	Member	number
+expression	38	55	34	Binary	number
+expression	39	55	41	Member	number
+expression	40	56	12	Member	number
+expression	41	56	15	Binary	number
+expression	42	56	22	Member	number
+expression	43	56	25	Binary	number
+expression	44	56	31	Member	number
+expression	45	56	34	Binary	number
+expression	46	56	41	Member	number
+expression	47	61	19	Call	number
+expression	48	61	29	Call	number
+expression	49	66	36	Call	number
+expression	50	67	12	Binary	boolean
+expression	51	70	23	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	52	70	34	Binary	number
+expression	53	82	13	Member	number
+expression	54	82	16	Binary	number
+expression	55	82	23	Member	number
+expression	56	82	26	Binary	number
+expression	57	82	33	Member	number
+expression	58	82	36	Binary	number
+expression	59	82	43	Member	number
+expression	60	82	46	Binary	number
+expression	61	82	53	Member	number
+expression	62	82	56	Binary	number
+expression	63	82	63	Member	number
+expression	64	82	66	Binary	number
+expression	65	82	73	Member	number
+expression	66	82	76	Binary	number
+expression	67	82	83	Member	number
+expression	68	83	13	Member	number
+expression	69	83	16	Binary	number
+expression	70	83	23	Member	number
+expression	71	83	26	Binary	number
+expression	72	83	33	Member	number
+expression	73	83	36	Binary	number
+expression	74	83	43	Member	number
+expression	75	83	46	Binary	number
+expression	76	83	53	Member	number
+expression	77	83	56	Binary	number
+expression	78	83	63	Member	number
+expression	79	83	66	Binary	number
+expression	80	83	73	Member	number
+expression	81	83	76	Binary	number
+expression	82	83	83	Member	number
+expression	83	84	13	Member	number
+expression	84	84	16	Binary	number
+expression	85	84	23	Member	number
+expression	86	84	26	Binary	number
+expression	87	84	33	Member	number
+expression	88	84	36	Binary	number
+expression	89	84	43	Member	number
+expression	90	84	46	Binary	number
+expression	91	84	53	Member	number
+expression	92	84	56	Binary	number
+expression	93	84	63	Member	number
+expression	94	84	66	Binary	number
+expression	95	84	73	Member	number
+expression	96	84	76	Binary	number
+expression	97	84	83	Member	number
+expression	98	85	13	Member	number
+expression	99	85	16	Binary	number
+expression	100	85	23	Member	number
+expression	101	85	26	Binary	number
+expression	102	85	33	Member	number
+expression	103	85	36	Binary	number
+expression	104	85	43	Member	number
+expression	105	85	46	Binary	number
+expression	106	85	53	Member	number
+expression	107	85	56	Binary	number
+expression	108	85	63	Member	number
+expression	109	85	66	Binary	number
+expression	110	85	73	Member	number
+expression	111	85	76	Binary	number
+expression	112	85	83	Member	number
+expression	113	91	28	Binary	number
+expression	114	91	39	Call	number
+expression	115	92	14	Binary	boolean
+expression	116	93	34	Call	number
+expression	117	93	39	Member	number
+expression	118	93	43	Binary	boolean
+expression	119	94	45	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	120	94	57	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	121	95	21	Member	number
+expression	122	95	32	Member	number
+expression	123	95	43	Member	number
+expression	124	97	44	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	125	99	43	Member	number
+expression	126	99	46	Binary	number
+expression	127	99	55	Member	number
+expression	128	99	58	Binary	number
+expression	129	99	67	Member	number
+expression	130	99	70	Binary	number
+expression	131	99	79	Member	number
+expression	132	99	82	Binary	number
+expression	133	99	91	Member	number
+expression	134	99	94	Binary	number
+expression	135	99	103	Member	number
+expression	136	100	35	Call	number
+expression	137	100	51	Binary	number
+expression	138	100	60	Binary	number
+expression	139	101	24	Member	number
+expression	140	101	27	Binary	number
+expression	141	101	45	Member	number
+expression	142	101	48	Binary	number
+expression	143	101	66	Member	number
+expression	144	101	69	Binary	number
+expression	145	101	87	Binary	number
+expression	146	107	37	Member	number
+expression	147	107	48	Member	number
+expression	148	107	59	Member	number
+expression	149	108	45	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	150	108	57	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	151	109	19	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	152	109	37	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	153	109	49	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	154	109	66	Member	number
+expression	155	109	82	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	156	120	24	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	157	120	31	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	158	120	56	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	159	120	62	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	160	120	79	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	161	121	31	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	162	121	38	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	163	121	54	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	164	131	16	Binary	i64
+expression	165	131	25	Binary	i64
+expression	166	136	18	Call	number
+expression	167	136	25	Binary	number
+expression	168	136	40	Binary	number
+expression	169	141	35	Call	number
+expression	170	141	40	Member	number
+expression	171	141	43	Binary	number
+expression	172	141	49	Member	number
+expression	173	141	52	Binary	number
+expression	174	141	58	Member	number
+expression	175	141	61	Binary	number
+expression	176	141	67	Member	number
+expression	177	141	70	Binary	number
+expression	178	141	76	Member	number
+expression	179	141	79	Binary	number
+expression	180	141	85	Member	number
+expression	181	141	88	Binary	number
+expression	182	141	94	Member	number
+expression	183	141	97	Binary	number
+expression	184	141	103	Member	number
+expression	185	142	14	Binary	boolean
+expression	186	145	21	Member	number
+expression	187	145	24	Binary	number
+expression	188	145	41	Member	number
+expression	189	145	44	Binary	number
+expression	190	145	61	Member	number
+expression	191	145	64	Binary	number
+expression	192	145	81	Member	number
+expression	193	145	84	Binary	number
+expression	194	158	33	ArrayLit	Items(number)
+expression	195	159	26	Binary	boolean
+expression	196	159	35	Step	i64
+expression	197	160	20	Call	i64
+expression	198	161	17	Call	i64
+expression	199	161	24	Call	number
+expression	200	167	22	Index	number
+expression	201	167	41	Index	number
+expression	202	167	48	Binary	i64
+expression	203	167	64	Index	number
+expression	204	167	71	Binary	i64
+expression	205	172	30	ArrayLit	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+expression	206	173	33	ArrayLit	Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))
+expression	207	174	30	ArrayLit	Items(Record([("x", number), ("y", number), ("z", number)]))
+expression	208	175	32	ArrayLit	Items(Record([("x", number), ("y", number), ("z", number)]))
+expression	209	176	26	Binary	boolean
+expression	210	176	35	Step	i64
+expression	211	177	35	Call	Record([("numbers", Items(number)), ("seed", i64)])
+expression	212	178	17	Member	i64
+expression	213	179	42	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	214	179	53	Member	Items(number)
+expression	215	180	45	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	216	180	54	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	217	180	65	Member	Items(number)
+expression	218	181	43	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	219	181	52	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	220	181	63	Member	Items(number)
+expression	221	182	16	Call	i64
+expression	222	182	64	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	223	183	42	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	224	183	51	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	225	183	62	Member	Items(number)
+expression	226	184	47	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	227	184	57	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	228	185	15	Call	i64
+expression	229	185	31	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	230	186	14	Call	i64
+expression	231	186	30	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	232	186	39	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	233	186	50	Member	Items(number)
+expression	234	188	26	Binary	boolean
+expression	235	188	40	Step	i64
+expression	236	189	35	Call	Record([("numbers", Items(number)), ("seed", i64)])
+expression	237	190	17	Member	i64
+expression	238	191	16	Call	i64
+expression	239	191	25	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	240	191	36	Member	Items(number)
+expression	241	199	24	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	242	199	33	Member	number
+expression	243	199	44	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	244	199	53	Member	number
+expression	245	199	64	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	246	199	73	Member	number
+expression	247	200	24	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	248	200	33	Member	number
+expression	249	200	44	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	250	200	53	Member	number
+expression	251	200	64	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	252	200	73	Member	number
+expression	253	200	84	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	254	200	93	Member	number
+expression	255	208	25	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	256	208	34	Member	number
+expression	257	208	46	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	258	208	55	Member	number
+expression	259	208	67	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	260	208	76	Member	number
+expression	261	209	29	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	262	209	46	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	263	209	52	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	264	216	25	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	265	216	41	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	266	216	47	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	267	216	73	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	268	216	85	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	269	221	19	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	270	221	25	Member	Record([("x", number), ("y", number), ("z", number)])
+expression	271	221	50	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	272	221	63	Member	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	273	230	26	Binary	boolean
+expression	274	230	35	Step	i64
+expression	275	231	23	Call	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	276	231	35	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	277	231	50	Member	Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))
+expression	278	231	56	Index	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	279	233	21	Call	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	280	233	33	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	281	234	26	Binary	boolean
+expression	282	234	35	Step	i64
+expression	283	235	28	Call	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	284	235	40	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	285	235	49	Call	i64
+expression	286	235	52	Binary	i64
+expression	287	235	73	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	288	237	26	Binary	boolean
+expression	289	237	35	Step	i64
+expression	290	238	41	Call	Record([("x", number), ("y", number), ("z", number), ("w", number)])
+expression	291	238	53	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	292	238	68	Member	Items(Record([("x", number), ("y", number), ("z", number)]))
+expression	293	238	73	Index	Record([("x", number), ("y", number), ("z", number)])
+expression	294	239	15	Binary	number
+expression	295	239	21	Member	number
+expression	296	239	24	Binary	number
+expression	297	239	30	Member	number
+expression	298	239	33	Binary	number
+expression	299	239	39	Member	number
+expression	300	239	42	Binary	number
+expression	301	239	48	Member	number
+expression	302	241	26	Binary	boolean
+expression	303	241	36	Step	i64
+expression	304	242	41	Call	Record([("x", number), ("y", number), ("z", number)])
+expression	305	242	53	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	306	242	56	Binary	i64
+expression	307	242	76	Member	Items(Record([("x", number), ("y", number), ("z", number)]))
+expression	308	242	83	Index	Record([("x", number), ("y", number), ("z", number)])
+expression	309	243	15	Binary	number
+expression	310	243	22	Member	number
+expression	311	243	25	Binary	number
+expression	312	243	32	Member	number
+expression	313	243	35	Binary	number
+expression	314	243	42	Member	number
+expression	315	254	17	Member	Items(string)
+expression	316	254	22	Member	i64
+expression	317	254	30	Binary	boolean
+expression	318	254	34	Binary	i64
+expression	319	254	49	Call	i64
+expression	320	254	56	Call	number
+expression	321	254	64	Member	Items(string)
+expression	322	254	69	Index	string
+expression	323	254	72	Binary	i64
+expression	324	258	32	Call	i64
+expression	325	259	31	Call	i64
+expression	326	260	32	Call	i64
+expression	327	261	14	Binary	boolean
+expression	328	261	27	Binary	boolean
+expression	329	261	41	Binary	boolean
+expression	330	265	32	Call	Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))])
+expression	331	268	30	ArrayLit	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+expression	332	269	30	ArrayLit	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+expression	333	270	26	Binary	boolean
+expression	334	270	35	Step	i64
+expression	335	271	16	Call	i64
+expression	336	271	23	Call	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	337	271	33	Member	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+expression	338	271	40	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	339	272	16	Call	i64
+expression	340	272	23	Call	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	341	272	33	Member	Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))
+expression	342	272	40	Index	Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])
+expression	343	275	26	Binary	boolean
+expression	344	275	36	Step	i64
+expression	345	276	15	Binary	number
+expression	346	276	22	Call	number
+expression	347	279	30	Call	i64
+expression	348	279	41	Call	number
+expression	349	279	46	Binary	number
+signatures	23
+signature	0	39	1	"vectorAdd"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("left", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("right", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	1	43	1	"vectorScale"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("vector", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("factor", Proved(number))]
+signature	2	47	1	"vectorDot"	Proved(number)	[("left", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("right", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	3	52	1	"vectorCross"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("left", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("right", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	4	60	1	"vectorLength"	Proved(number)	[("vector", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	5	65	1	"vectorNormalize"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("vector", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	6	80	1	"rotationMultiply"	Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)]))	[("outer", Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("inner", Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)])))]
+signature	7	90	1	"rotationBetween"	Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)]))	[("from", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("to", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	8	106	1	"rotationRotate"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("vector", Proved(Record([("x", number), ("y", number), ("z", number)]))), ("turn", Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)])))]
+signature	9	118	1	"poseCompose"	Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))	[("parent", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("local", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])))]
+signature	10	130	1	"nextSeed"	Proved(i64)	[("seed", Proved(i64))]
+signature	11	135	1	"unitOf"	Proved(number)	[("seed", Proved(i64))]
+signature	12	140	1	"normalizedTurn"	Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)]))	[("turn", Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)])))]
+signature	13	156	1	"draws"	Proved(Record([("numbers", Items(number)), ("seed", i64)]))	[("seed", Proved(i64)), ("count", Proved(i64))]
+signature	14	166	1	"vectorAt"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("numbers", Proved(Items(number))), ("place", Proved(i64))]
+signature	15	170	1	"scene"	Proved(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]))	[("nodes", Proved(i64)), ("pointCount", Proved(i64))]
+signature	16	197	1	"copied"	Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))	[("pose", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])))]
+signature	17	206	1	"turned"	Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))	[("local", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spin", Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)])))]
+signature	18	215	1	"worldTurn"	Proved(Record([("x", number), ("y", number), ("z", number), ("w", number)]))	[("world", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("axis", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	19	220	1	"movedPoint"	Proved(Record([("x", number), ("y", number), ("z", number)]))	[("world", Proved(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("point", Proved(Record([("x", number), ("y", number), ("z", number)])))]
+signature	20	228	1	"frame"	Proved(number)	[("locals", Proved(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])))), ("worlds", Proved(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])))), ("given", Proved(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]))), ("nodes", Proved(i64)), ("points", Proved(i64))]
+signature	21	253	1	"sizeGiven"	Proved(i64)	[("place", Proved(i64)), ("full", Proved(i64))]
+signature	22	257	1	"main"	Unknown	[]

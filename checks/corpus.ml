@@ -28,10 +28,7 @@ let split path =
       Option.map
         (fun i ->
           let root = String.sub path 0 i and rest = String.sub path (i + String.length folder) (String.length path - i - String.length folder) in
-          (* A plant named for a benchmark the races run is that benchmark
-             (city, bank, rocco): its key is the benchmark's. *)
-          let benchmark = "benchmark_kava_programs/" ^ rest in
-          if prefix = "wasm/plants/" && Sys.file_exists (root ^ benchmark) then (root, benchmark) else (root, prefix ^ rest))
+          (root, prefix ^ rest))
         (first_index path folder))
     layer_folders
 
