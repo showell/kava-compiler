@@ -10,6 +10,7 @@ oracles/wasm/extra/if-conversion-step-traps.kava
 oracles/wasm/extra/inline-global-arguments.kava
 oracles/wasm/extra/inline-nested.kava
 oracles/wasm/extra/inline-returns.kava
+oracles/wasm/extra/out-of-memory-string-loop.kava
 oracles/wasm/extra/outlining-branches.kava
 oracles/wasm/extra/outlining-return.kava
 oracles/wasm/extra/outlining-written-some-paths.kava
@@ -18,7 +19,10 @@ oracles/wasm/extra/range-step-at-least.kava
 oracles/wasm/extra/range-step-at-most.kava
 oracles/wasm/extra/range-step-edges.kava
 oracles/wasm/extra/range-step-past-two.kava
+oracles/wasm/extra/risk-global-arg.kava
+oracles/wasm/extra/string-order-equal.kava
 oracles/wasm/extra/strings-as-values.kava
+oracles/wasm/extra/strings-counted-append-global.kava
 oracles/wasm/extra/switch-case-scopes.kava
 oracles/wasm/extra/trap-i32-add.kava
 oracles/wasm/extra/trap-i32-compound-remainder.kava
@@ -48,6 +52,9 @@ oracles/wasm/programs/kava/tests/wasm/hoisted-product-fits.kava
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava
 oracles/wasm/programs/kava/tests/wasm/nested-loops.kava
 oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava
+oracles/wasm/programs/kava/tests/wasm/string-calls.kava
+oracles/wasm/programs/kava/tests/wasm/string-grow.kava
+oracles/wasm/programs/kava/tests/wasm/string-length.kava
 oracles/wasm/programs/kava/tests/wasm/string.kava
 oracles/wasm/programs/wasm/tests/traps/div-floor-i32.kava
 oracles/wasm/programs/wasm/tests/traps/div-floor-zero.kava

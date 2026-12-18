@@ -31,7 +31,7 @@ type outcome = Compiled of executable | Kava_refused of string | Lowering_refuse
 
 let supported =
   "x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, \
-   wrapI32 and Math's integer methods, strings held as values (no string operation yet), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings"
+   wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings"
 
 (* A refusal's text, as the wasm lowering's (Lower_refusals.text) reads. *)
 let refusal_text (r : refusal) =
@@ -94,7 +94,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
    = 2^54 - 2), then runs the top-level statements, its stubs after it;
    then each function, the runtime, the texts and the zeroed words (the
    runtime's and the top-level bindings' the functions name). *)
-let executable (program : Walk.program) ~(census : Trap_census.census) : executable =
+let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census) : executable =
   let open X86_instr in
   let selected = Select.selected ~part:Elf.entry program.entry in
   let allocation = Allocate.allocated selected in
@@ -104,6 +104,7 @@ let executable (program : Walk.program) ~(census : Trap_census.census) : executa
       [
         Function Elf.entry;
         Instruction (Call "rt.guard");
+        Instruction (Call "rt.heap_init");
         Instruction (Mov_rr (Register.Rbp, Register.Rsp));
         Instruction (Alu_ri (Sub, Register.Rsp, Int32.of_int frame));
         Instruction (Movabs (Select.range_offset, 0x1FFFFFFFFFFFFFL));
@@ -120,7 +121,7 @@ let executable (program : Walk.program) ~(census : Trap_census.census) : executa
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines; Runtime.texts; [ Assembly.Align 8 ]; selected.texts ];
+           [ Runtime.routines ?heap_cap ~out_of_memory_text:Stop_texts.out_of_memory (); Runtime.texts ~out_of_memory_text:Stop_texts.out_of_memory; [ Assembly.Align 8 ]; selected.texts ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])
@@ -157,19 +158,21 @@ let inliner_off : Inlining.limits = { bound = 0; largest_hot = 0; growth = 0; la
 
 (* The executable of a program kava has read, by [limits] (the growth
    probes count this part alone). *)
-let limited ~limits ~file (read : Kava_program.read) : outcome =
+let limited ?heap_cap ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
   let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
   match Walk.program ~facts ~census:checks.census ~inlining read.compilers_tree.statements with
-  | program -> Compiled (executable program ~census:checks.census)
+  | program -> Compiled (executable ?heap_cap program ~census:checks.census)
   | exception Refusals.Refused refusal -> Lowering_refused refusal
 
 (* The executable of a program kava has read: x86's own inliner limits. *)
-let of_read ~file read = limited ~limits:inlining_limits ~file read
+let of_read ?heap_cap ~file read = limited ?heap_cap ~limits:inlining_limits ~file read
 
-let compiled ~file text : outcome =
+(* [heap_cap]: the heap's bytes, Runtime's 4 GiB unless a test asks fewer
+   (its out-of-memory stop). *)
+let compiled ?heap_cap ~file text : outcome =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
-  | Ok read -> of_read ~file read
+  | Ok read -> of_read ?heap_cap ~file read

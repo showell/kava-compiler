@@ -93,6 +93,11 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
     x86.check_writes;
   List.rev !differences
 
+(* The compare's heap: 1 GiB, not the 4 GiB a program gets (the X3
+   design's section 1): enough to show a program that needs the frees (step
+   10) stopping at the cap, and room left on the box. *)
+let check_heap_cap = 0x4000_0000L
+
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
@@ -105,7 +110,7 @@ let () =
           incr n;
           let program = Filename.chop_suffix oracle ".wasm-run" in
           let text = Corpus.read_source program in
-          match X86_lowering.Program_executable.compiled ~file:(Filename.basename program) text with
+          match X86_lowering.Program_executable.compiled ~heap_cap:check_heap_cap ~file:(Filename.basename program) text with
           | exception Failure why -> incr differ; Printf.printf "DIFFER %s: %s\n" program why
           | exception Invalid_argument why -> incr differ; Printf.printf "DIFFER %s: kava bug: %s\n" program why
           | Kava_refused why -> incr differ; Printf.printf "DIFFER %s: kava refused it: %s\n" program why
@@ -142,6 +147,9 @@ let () =
         incr differ;
         Printf.printf "DIFFER oracles/wasm/x86_compiled.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_compiled.txt")
       end;
+      (* kava's out-of-memory text, for the script to tell a run that stopped
+         at the heap's cap (Lowering_facts.Stop_texts, its one home). *)
+      Out_channel.with_open_bin (Filename.concat output "out_of_memory.txt") (fun c -> output_string c Lowering_facts.Stop_texts.out_of_memory);
       let counted = Hashtbl.fold (fun what count found -> (what, count) :: found) reasons [] in
       List.iter (fun (what, count) -> Printf.printf "refused %d: %s\n" count what) (List.sort compare counted);
       Printf.printf "X86 CENSUS: %d of %d programs' traps equal to wasm's, each Checked with its branch\n" (!census_compared - !census_differ) !census_compared;

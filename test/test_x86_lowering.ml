@@ -24,8 +24,8 @@ let check what got expected =
 
 (* [text] compiled and run: its stdout and stderr, then [exit n]; or the
    lowering's refusal text. *)
-let ran text =
-  match X86_lowering.Program_executable.compiled ~file:"plant.kava" text with
+let ran ?heap_cap text =
+  match X86_lowering.Program_executable.compiled ?heap_cap ~file:"plant.kava" text with
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
   | Compiled { bytes; _ } ->
@@ -43,6 +43,23 @@ let refused_with text what =
   let got = ran text in
   let prefix = "not compiled yet: " ^ what ^ ";" in
   if String.length got >= String.length prefix && String.sub got 0 (String.length prefix) = prefix then prefix else got
+
+(* Strings (the X3 design's step 3): every piece of a `+`, `+=`, a
+   length in UTF-16 units, === and the code-unit order (the surrogate case
+   both ways), a string's truth and a conditional; and the heap's
+   out-of-memory stop, a heap of 64 KiB filled by doubling a string. *)
+let () =
+  check "strings: pieces, +=, length, ===, order, truth"
+    (ran
+       "function main(): void {\n  const n: i64 = 1234;\n  let a: string = \"F(\" + n + \"): \";\n  a += \"x\";\n  a += true;\n\
+        console.log(a, a.length, \"é€😀\".length, \"a\" === \"a\", \"ab\" !== \"ab\");\n\
+        console.log(\"ab\" < \"abc\", \"\" < \"𐀀\", \"𐀀\" < \"\", \"z\" > \"é\");\n\
+        const e: string = \"\";\n  console.log(e ? \"full\" : \"empty\");\n}\nmain();")
+    "F(1234): xtrue 14 4 true false\ntrue false true false\nempty\n[exit 0]";
+  check "the heap's cap reached: kava's out-of-memory stop, exit 1"
+    (ran ~heap_cap:65536L "let s: string = \"ab\";\nconsole.log(\"before\");\nwhile (s.length < 1000000) s = s + s;\nconsole.log(s.length);")
+    ("before\n" ^ Lowering_facts.Stop_texts.out_of_memory ^ "[exit 1]");
+  check "near miss: under the cap, the doubled string's length" (ran ~heap_cap:65536L "let s: string = \"ab\";\nwhile (s.length < 1000) s = s + s;\nconsole.log(s.length);") "1024\n[exit 0]"
 
 let () =
   check "every boolean producer, through === with true and false"
@@ -88,7 +105,7 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings held as values (no string operation yet), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
+    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a number's conditional, as a number (f64)"

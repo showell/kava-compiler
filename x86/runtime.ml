@@ -277,9 +277,321 @@ let print_string =
       [ i Ret ];
     ]
 
-(* Every routine, its read-only texts, and its zeroed words. *)
-let routines = List.concat_map Fun.id [ write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow ]
-let texts = Assembly.[ Align 8; Label "rt.true"; Data "true"; Label "rt.false"; Data "false" ]
+(* The heap (the X3 design's section 1): one region of [heap_cap] bytes
+   mapped at the entry (rt.heap_init: mmap, the answer checked, a negative
+   errno stopping the run with kava's out-of-memory text before any kava
+   code), then bumped (rt.heap, its end rt.heap_end); each block 2^k bytes
+   (k from 4), an 8-byte header word (its class k in bits 32-39, its kind in
+   40-47, holders past the first in 0-31) before the value, so step 10's
+   frees take an address alone. No frees yet: a run that reaches the cap
+   stops with the same text and exit 1, never the box's OOM killer. *)
+let heap_cap = 0x1_0000_0000L
+let sys_mmap = 9l
+let string_kind = 1l
+
+(* rt.heap_init: the region of [cap] bytes mapped (PROT_READ | PROT_WRITE,
+   MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE). At the entry, where nothing
+   is live. *)
+let heap_init cap =
+  Assembly.
+    [
+      Function "rt.heap_init";
+      i (Mov_r32_imm (Rax, sys_mmap));
+      i (Alu32_rr (Xor, Rdi, Rdi));
+      i (Movabs (Rsi, cap));
+      i (Mov_r32_imm (Rdx, 3l));
+      i (Mov_r32_imm (R10, 0x4022l));
+      i (Mov_r64_simm (R8, -1l));
+      i (Alu32_rr (Xor, R9, R9));
+      i Syscall;
+      i (Alu_ri (Cmp, Rax, -4096l));
+      i (Jcc (A, "rt.out_of_memory"));
+      i (Store (Rip_label "rt.heap", Rax));
+      i (Movabs (Rcx, cap));
+      i (Alu_rr (Add, Rax, Rcx));
+      i (Store (Rip_label "rt.heap_end", Rax));
+      i Ret;
+    ]
+
+(* rt.allocate: a block for rdi bytes of value of kind rsi, its value's
+   address in rax (the block's + 8). Spoils rcx, rdx, r8, r9. *)
+let allocate =
+  Assembly.
+    [
+      Function "rt.allocate";
+      i (Lea (Rcx, at ~displacement:8l Rdi));
+      i (Mov_r32_imm (R8, 4l));
+      i (Mov_r32_imm (Rdx, 16l));
+      Label "rt.allocate.class";
+      i (Alu_rr (Cmp, Rdx, Rcx));
+      i (Jcc (Ae, "rt.allocate.sized"));
+      i (Shift_ri (Shl, Rdx, 1));
+      i (Alu_ri (Add, R8, 1l));
+      i (Jmp "rt.allocate.class");
+      Label "rt.allocate.sized";
+      i (Load (Rax, Rip_label "rt.heap"));
+      i (Lea (Rcx, Memory { base = Some Rax; index = Some (Rdx, 1); displacement = 0l }));
+      i (Load (R9, Rip_label "rt.heap_end"));
+      i (Alu_rr (Cmp, Rcx, R9));
+      i (Jcc (A, "rt.out_of_memory"));
+      i (Store (Rip_label "rt.heap", Rcx));
+      i (Shift_ri (Shl, R8, 32));
+      i (Shift_ri (Shl, Rsi, 40));
+      i (Alu_rr (Or, R8, Rsi));
+      i (Store (at Rax, R8));
+      i (Alu_ri (Add, Rax, 8l));
+      i Ret;
+    ]
+
+(* rt.copy_bytes: rcx bytes from rsi to rdi, both advanced past them.
+   Spoils rcx, rdx. *)
+let copy_bytes =
+  Assembly.
+    [
+      Function "rt.copy_bytes";
+      Label "rt.copy_bytes.loop";
+      i (Test_rr (Rcx, Rcx));
+      i (Jcc (E, "rt.copy_bytes.done"));
+      i (Load_byte (Rdx, at Rsi));
+      i (Store_byte (at Rdi, Rdx));
+      i (Alu_ri (Add, Rsi, 1l));
+      i (Alu_ri (Add, Rdi, 1l));
+      i (Alu_ri (Sub, Rcx, 1l));
+      i (Jmp "rt.copy_bytes.loop");
+      Label "rt.copy_bytes.done";
+      i Ret;
+    ]
+
+(* rt.concat: a new string of the string at rdi then the string at rsi
+   (units and bytes summed), its address in rax. SysV: spoils the
+   caller-saved registers, never r14 or r15. *)
+let concat =
+  Assembly.
+    [
+      Function "rt.concat";
+      i (Mov_rr (R10, Rdi));
+      i (Mov_rr (R11, Rsi));
+      i (Load (Rdi, at ~displacement:8l R10));
+      i (Load (Rax, at ~displacement:8l R11));
+      i (Alu_rr (Add, Rdi, Rax));
+      i (Alu_ri (Add, Rdi, 16l));
+      i (Mov_r32_imm (Rsi, string_kind));
+      i (Call "rt.allocate");
+      i (Load (Rcx, at R10));
+      i (Load (Rdx, at R11));
+      i (Alu_rr (Add, Rcx, Rdx));
+      i (Store (at Rax, Rcx));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Load (Rdx, at ~displacement:8l R11));
+      i (Alu_rr (Add, Rcx, Rdx));
+      i (Store (at ~displacement:8l Rax, Rcx));
+      i (Lea (Rdi, at ~displacement:16l Rax));
+      i (Lea (Rsi, at ~displacement:16l R10));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Call "rt.copy_bytes");
+      i (Lea (Rsi, at ~displacement:16l R11));
+      i (Load (Rcx, at ~displacement:8l R11));
+      i (Call "rt.copy_bytes");
+      i Ret;
+    ]
+
+(* rt.integer_text: a new string of the integer in rdi in decimal (a `-`
+   first when negative), its address in rax. SysV. *)
+let integer_text =
+  Assembly.
+    [
+      Function "rt.integer_text";
+      i (Lea (Rsi, Rip_label "rt.digits"));
+      i (Alu_ri (Add, Rsi, 32l));
+      i (Mov_rr (Rax, Rdi));
+      i (Test_rr (Rax, Rax));
+      i (Jcc (Ns, "rt.integer_text.digit"));
+      i (Neg Rax);
+      Label "rt.integer_text.digit";
+      i (Mov_r32_imm (Rcx, 10l));
+      i (Alu32_rr (Xor, Rdx, Rdx));
+      i (Idiv Rcx);
+      i (Alu_ri (Add, Rdx, 48l));
+      i (Alu_ri (Sub, Rsi, 1l));
+      i (Store_byte (at Rsi, Rdx));
+      i (Test_rr (Rax, Rax));
+      i (Jcc (Ne, "rt.integer_text.digit"));
+      i (Test_rr (Rdi, Rdi));
+      i (Jcc (Ns, "rt.integer_text.written"));
+      i (Alu_ri (Sub, Rsi, 1l));
+      i (Mov_r32_imm (Rcx, 45l));
+      i (Store_byte (at Rsi, Rcx));
+      Label "rt.integer_text.written";
+      i (Lea (R11, Rip_label "rt.digits"));
+      i (Alu_ri (Add, R11, 32l));
+      i (Alu_rr (Sub, R11, Rsi));
+      i (Mov_rr (R10, Rsi));
+      i (Lea (Rdi, at ~displacement:16l R11));
+      i (Mov_r32_imm (Rsi, string_kind));
+      i (Call "rt.allocate");
+      i (Store (at Rax, R11));
+      i (Store (at ~displacement:8l Rax, R11));
+      i (Lea (Rdi, at ~displacement:16l Rax));
+      i (Mov_rr (Rsi, R10));
+      i (Mov_rr (Rcx, R11));
+      i (Call "rt.copy_bytes");
+      i Ret;
+    ]
+
+(* rt.boolean_text: the constant string "true" when rdi is 1, "false"
+   when 0, in rax. SysV. *)
+let boolean_text =
+  Assembly.
+    [
+      Function "rt.boolean_text";
+      i (Lea (Rax, Rip_label "rt.false_string"));
+      i (Lea (Rcx, Rip_label "rt.true_string"));
+      i (Test_rr (Rdi, Rdi));
+      i (Cmov (Ne, Rax, Rcx));
+      i Ret;
+    ]
+
+(* rt.strings_equal: 1 in rax when the strings at rdi and rsi hold the same
+   bytes (so the same text), else 0. SysV. *)
+let strings_equal =
+  Assembly.
+    [
+      Function "rt.strings_equal";
+      i (Alu_rr (Cmp, Rdi, Rsi));
+      i (Jcc (E, "rt.strings_equal.yes"));
+      i (Load (Rcx, at ~displacement:8l Rdi));
+      i (Load (Rdx, at ~displacement:8l Rsi));
+      i (Alu_rr (Cmp, Rcx, Rdx));
+      i (Jcc (Ne, "rt.strings_equal.no"));
+      i (Alu_ri (Add, Rdi, 16l));
+      i (Alu_ri (Add, Rsi, 16l));
+      Label "rt.strings_equal.loop";
+      i (Test_rr (Rcx, Rcx));
+      i (Jcc (E, "rt.strings_equal.yes"));
+      i (Load_byte (Rax, at Rdi));
+      i (Load_byte (Rdx, at Rsi));
+      i (Alu_rr (Cmp, Rax, Rdx));
+      i (Jcc (Ne, "rt.strings_equal.no"));
+      i (Alu_ri (Add, Rdi, 1l));
+      i (Alu_ri (Add, Rsi, 1l));
+      i (Alu_ri (Sub, Rcx, 1l));
+      i (Jmp "rt.strings_equal.loop");
+      Label "rt.strings_equal.yes";
+      i (Mov_r32_imm (Rax, 1l));
+      i Ret;
+      Label "rt.strings_equal.no";
+      i (Alu32_rr (Xor, Rax, Rax));
+      i Ret;
+    ]
+
+(* rt.string_order: -1, 0 or 1 in rax, the string at rdi against the one at
+   rsi in UTF-16 code-unit order (JavaScript's `<`). UTF-8's byte order is
+   code-point order, which is code-unit order but where the first
+   differing characters are one past U+FFFF (a lead byte 0xF0 or more,
+   whose first unit is a high surrogate) and one in U+E000..U+FFFF (a lead
+   0xEE or 0xEF): there the unit order is the byte order reversed. A string
+   that is a prefix of the other comes first. SysV. *)
+let string_order =
+  let lead = "rt.string_order" in
+  let l s = lead ^ "." ^ s in
+  Assembly.
+    [
+      Function lead;
+      i (Load (R8, at ~displacement:8l Rdi));
+      i (Load (R9, at ~displacement:8l Rsi));
+      i (Mov_rr (Rcx, R8));
+      i (Alu_rr (Cmp, R9, Rcx));
+      i (Cmov (B, Rcx, R9));
+      i (Alu_ri (Add, Rdi, 16l));
+      i (Alu_ri (Add, Rsi, 16l));
+      Label (l "loop");
+      i (Test_rr (Rcx, Rcx));
+      i (Jcc (E, l "by_length"));
+      i (Load_byte (Rax, at Rdi));
+      i (Load_byte (R10, at Rsi));
+      i (Alu_rr (Cmp, Rax, R10));
+      i (Jcc (Ne, l "differ"));
+      i (Alu_ri (Add, Rdi, 1l));
+      i (Alu_ri (Add, Rsi, 1l));
+      i (Alu_ri (Sub, Rcx, 1l));
+      i (Jmp (l "loop"));
+      Label (l "differ");
+      i (Alu_ri (Cmp, Rax, 0xF0l));
+      i (Jcc (B, l "second"));
+      i (Alu_ri (Cmp, R10, 0xEEl));
+      i (Jcc (B, l "plain"));
+      i (Alu_ri (Cmp, R10, 0xEFl));
+      i (Jcc (A, l "plain"));
+      i (Jmp (l "less"));
+      Label (l "second");
+      i (Alu_ri (Cmp, R10, 0xF0l));
+      i (Jcc (B, l "plain"));
+      i (Alu_ri (Cmp, Rax, 0xEEl));
+      i (Jcc (B, l "plain"));
+      i (Alu_ri (Cmp, Rax, 0xEFl));
+      i (Jcc (A, l "plain"));
+      i (Jmp (l "greater"));
+      Label (l "plain");
+      i (Alu_rr (Cmp, Rax, R10));
+      i (Jcc (B, l "less"));
+      i (Jmp (l "greater"));
+      Label (l "by_length");
+      i (Alu_rr (Cmp, R8, R9));
+      i (Jcc (B, l "less"));
+      i (Jcc (A, l "greater"));
+      i (Alu32_rr (Xor, Rax, Rax));
+      i Ret;
+      Label (l "less");
+      i (Mov_r64_simm (Rax, -1l));
+      i Ret;
+      Label (l "greater");
+      i (Mov_r32_imm (Rax, 1l));
+      i Ret;
+    ]
+
+(* rt.out_of_memory: the buffer flushed, kava's out-of-memory text
+   (lowering_facts' Stop_texts, given to [routines]) to file 2, exit 1. *)
+let out_of_memory text =
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.out_of_memory";
+          i (Call "rt.flush");
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Lea (Rsi, Rip_label "rt.out_of_memory_text"));
+          i (Mov_r32_imm (Rdx, Int32.of_int (String.length text)));
+          i (Call "rt.write_all");
+        ];
+      exited 1l;
+    ]
+
+(* A constant string's place (Select's layout): its UTF-16 units and bytes,
+   then its bytes; ASCII here, so both counts are its length. *)
+let constant_string label text =
+  let words = Bytes.create 16 in
+  Bytes.set_int64_le words 0 (Int64.of_int (String.length text));
+  Bytes.set_int64_le words 8 (Int64.of_int (String.length text));
+  Assembly.[ Align 8; Label label; Data (Bytes.to_string words ^ text) ]
+
+(* Every routine, its read-only texts, and its zeroed words; the
+   out-of-memory text is kava's, the lowering's to give (no backend names
+   it: the X3 design's Q4). *)
+let routines ?(heap_cap = heap_cap) ~out_of_memory_text () =
+  List.concat_map Fun.id
+    [
+      write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
+      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; out_of_memory out_of_memory_text;
+    ]
+
+let texts ~out_of_memory_text =
+  List.concat_map Fun.id
+    [
+      Assembly.[ Align 8; Label "rt.true"; Data "true"; Label "rt.false"; Data "false" ];
+      constant_string "rt.true_string" "true";
+      constant_string "rt.false_string" "false";
+      Assembly.[ Label "rt.out_of_memory_text"; Data out_of_memory_text ];
+    ]
 let zeroed =
   Assembly.
     [
@@ -289,4 +601,6 @@ let zeroed =
       Bss ("rt.signal_stack", signal_stack_size);
       Bss ("rt.signal_stack_record", 24);
       Bss ("rt.overflow_action", 32);
+      Bss ("rt.heap", 8);
+      Bss ("rt.heap_end", 8);
     ]

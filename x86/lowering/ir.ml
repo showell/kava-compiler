@@ -62,6 +62,13 @@ type instruction =
   | Text_constant of reference * string
   | Reference_move of reference * reference
   | Print_string of reference
+  | Concatenated of reference * reference * reference
+  | Integer_text of reference * integer
+  | Boolean_text of reference * boolean
+  | Text_length of integer * reference
+  | Texts_equal of boolean * reference * reference
+  | Text_order of integer * reference * reference
+  | Reference_select of { destination : reference; test : boolean; yes : reference; no : reference }
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
@@ -173,6 +180,13 @@ let reference_variable t : reference = fresh t
 let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
 let reference_move t d s = add t (Reference_move (d, s))
 let print_string t r = add t (Print_string r)
+let concatenated t a b = let d = fresh t in add t (Concatenated (d, a, b)); d
+let integer_text t a = let d = fresh t in add t (Integer_text (d, a)); d
+let boolean_text t a = let d = fresh t in add t (Boolean_text (d, a)); d
+let text_length t a = let d = fresh t in add t (Text_length (d, a)); d
+let texts_equal t a b = let d = fresh t in add t (Texts_equal (d, a, b)); d
+let text_order t a b = let d = fresh t in add t (Text_order (d, a, b)); d
+let reference_select t test ~yes ~no = let d = fresh t in add t (Reference_select { destination = d; test; yes; no }); d
 let of_class t (c : register_class) : register =
   match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d

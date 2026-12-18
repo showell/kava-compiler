@@ -67,6 +67,15 @@ let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?
 let into_fixed r v = instruction ~uses:[ v ] ~clobbers:[ r ] ~moves_into:(r, v) (fun m -> Mov_rr (r, m v))
 let fixed i = instruction (fun _ -> i)
 
+(* A call of a runtime routine that follows SysV (the string routines,
+   which allocate or loop: Runtime), its arguments moved into rdi, rsi, ...,
+   its result from rax: marked a call, so Allocate saves what is live
+   across it, as around a kava function's. *)
+let runtime_call emit name (arguments : int list) result =
+  List.iteri (fun k v -> emit (into_fixed (List.nth [ Register.Rdi; Register.Rsi ] k) v)) arguments;
+  emit (instruction ~is_call:true (fun _ -> Call name));
+  emit (instruction ~defs:[ result ] ~clobbers:[ Register.Rax ] ~fixed_source:(result, Register.Rax) (fun m -> Mov_rr (m result, Register.Rax)))
+
 (* The pinned range-test constants (docs/X86.md's overflow check): r14 =
    2^53 - 1, r15 = 2^54 - 2, set once at the program's entry. *)
 let range_offset = Register.R14
@@ -182,7 +191,8 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
         (fun (i : Ir.instruction) ->
           match i with
           | Integer_of_boolean (_, t) | Boolean_move (_, t) | Boolean_not (_, t) | Print_boolean t -> read (Ir.boolean_number t)
-          | Integer_select { test; _ } -> read (Ir.boolean_number test)
+          | Integer_select { test; _ } | Reference_select { test; _ } -> read (Ir.boolean_number test)
+          | Boolean_text (_, t) -> read (Ir.boolean_number t)
           | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
           | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
           | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ | Reference_register _ -> ()) arguments
@@ -420,6 +430,19 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 let v = Ir.reference_number v in
                 emit (into_fixed Register.Rdi v);
                 emit (fixed (Call "rt.print_string"))
+            | Concatenated (d, a, b) -> runtime_call emit "rt.concat" [ Ir.reference_number a; Ir.reference_number b ] (Ir.reference_number d)
+            | Integer_text (d, a) -> runtime_call emit "rt.integer_text" [ Ir.integer_number a ] (Ir.reference_number d)
+            | Boolean_text (d, a) -> runtime_call emit "rt.boolean_text" [ Ir.boolean_number a ] (Ir.reference_number d)
+            | Texts_equal (d, a, b) -> runtime_call emit "rt.strings_equal" [ Ir.reference_number a; Ir.reference_number b ] (Ir.boolean_number d)
+            | Text_order (d, a, b) -> runtime_call emit "rt.string_order" [ Ir.reference_number a; Ir.reference_number b ] (Ir.integer_number d)
+            | Text_length (d, s) ->
+                let d = Ir.integer_number d and s = Ir.reference_number s in
+                emit (instruction ~uses:[ s ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at (m s))))
+            | Reference_select { destination; test; yes; no } ->
+                let d = Ir.reference_number destination and t = Ir.boolean_number test and y = Ir.reference_number yes in
+                emit (move d (Ir.reference_number no));
+                emit (instruction ~uses:[ t ] (fun m -> Test_rr (m t, m t)));
+                emit (instruction ~uses:[ d; y ] ~defs:[ d ] (fun m -> Cmov (Ne, m d, m y)))
             | Parameter (d, index) -> (
                 let d = Ir.register_number d in
                 match List.nth_opt argument_registers index with

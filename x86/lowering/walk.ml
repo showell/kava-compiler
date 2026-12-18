@@ -16,8 +16,10 @@
    calls of the program's own functions (recursion included) and
    console.log of integers, booleans and string literals. X3 adds strings
    held as values (a Reference register: a constant's address, a local, a
-   parameter, a result, a .bss word) and console.log of them; no string
-   operation yet. A local is a
+   parameter, a result, a .bss word), console.log of them, and their
+   operations (a `+` and `+=` of strings, integers and booleans by
+   kava's piece rule, `.length`, ===, !== and the code-unit order, truth,
+   conditionals), each a runtime routine (Runtime) on the heap. A local is a
    register; a top-level binding a function names is a .bss word (its
    `<name>.word<n>` label), read and written there by every part; any
    other top-level binding is a register of the entry. *)
@@ -318,6 +320,12 @@ let rec expression ctx (e : expression) : value =
           | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Elided; Int (Ir.negated ctx.ir (as_integer ctx x))
           | None -> Int (Ir.negated ctx.ir (as_integer ctx x)))
   | Binary { operator; left; right; position; _ } when Node_kinds.is_comparison operator -> compared ctx operator left right position
+  | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text ->
+      let a = piece ctx left (kept ctx (expression ctx left) ~later:right) in
+      let b = piece ctx right (expression ctx right) in
+      Ref (Ir.concatenated ctx.ir a b)
+  | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      Int (Ir.text_length ctx.ir (as_reference (expression ctx receiver)))
   | Binary { operator; left; right; position; _ } ->
       integer_only ctx e (fun () ->
           let a = kept ctx (expression ctx left) ~later:right in
@@ -329,9 +337,15 @@ let rec expression ctx (e : expression) : value =
       let v = expression ctx value in
       stored ctx binding v position;
       v
+  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine Add; value; position; _ }
+    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text ->
+      let current = as_reference (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
+      let joined = Ref (Ir.concatenated ctx.ir current (piece ctx value (expression ctx value))) in
+      stored ctx binding joined position;
+      joined
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; position; _ }
     when Program_facts.binding_kind ctx.facts binding <> Some Value_kind.Integer ->
-      refuse "a compound assignment to something other than an integer (a string's `+=`: X3)" (Some position)
+      refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
   | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine operator; value; position; _ } ->
       let current = kept ctx (expression ctx (Name (name, slot, place))) ~later:value in
       let v = expression ctx value in
@@ -503,6 +517,17 @@ and math ctx key arguments position : value =
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
   | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
 
+(* A piece of a string's `+` (kava's piece rule, LANGUAGE.md): a string
+   itself, an integer's decimal text, a boolean's "true" or "false"; a
+   number's text is X3's step 8. *)
+and piece ctx (operand : expression) (v : value) : Ir.reference =
+  match Node_kinds.natural ctx.facts operand with
+  | Some Value_kind.Text -> as_reference v
+  | Some Value_kind.Integer -> Ir.integer_text ctx.ir (as_integer ctx v)
+  | Some Value_kind.Boolean -> Ir.boolean_text ctx.ir (as_boolean v)
+  | Some Value_kind.Number -> refuse "a number's text in a string (X3)" (expression_place operand)
+  | _ -> refuse "a piece of a string other than a string, an integer or a boolean" (expression_place operand)
+
 (* [run ()], where [e] is an integer: a number's or another kind's is X3's. *)
 and integer_only ctx e run : value =
   match Node_kinds.natural ctx.facts e with
@@ -515,7 +540,8 @@ and tested ctx (e : expression) : Ir.boolean =
   match Node_kinds.natural ctx.facts e with
   | Some Value_kind.Boolean -> as_boolean (expression ctx e)
   | Some Value_kind.Integer -> Ir.compare ctx.ir Unequal (as_integer ctx (expression ctx e)) (Immediate 0l)
-  | _ -> refuse "the truth of something other than an integer or a boolean" (expression_place e)
+  | Some Value_kind.Text -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (as_reference (expression ctx e))) (Immediate 0l)
+  | _ -> refuse "the truth of something other than an integer, a boolean or a string" (expression_place e)
 
 and compared ctx operator left right position : value =
   match Node_kinds.compared ctx.facts ~operator left right with
@@ -532,7 +558,16 @@ and compared ctx operator left right position : value =
       ignore (expression ctx left);
       ignore (expression ctx right);
       Bool (Ir.boolean_constant ctx.ir (operator = Strict_not_equal))
-  | Compared _ -> refuse "a comparison of numbers or strings (X3)" (Some position)
+  | Compared Value_kind.Text ->
+      (* JavaScript's: === by the texts, < and the rest in UTF-16 code-unit
+         order (Runtime's rt.string_order), its -1, 0 or 1 against 0. *)
+      let a = as_reference (kept ctx (expression ctx left) ~later:right) in
+      let b = as_reference (expression ctx right) in
+      (match operator with
+       | Strict_equal -> Bool (Ir.texts_equal ctx.ir a b)
+       | Strict_not_equal -> Bool (Ir.boolean_not ctx.ir (Ir.texts_equal ctx.ir a b))
+       | _ -> Bool (Ir.compare ctx.ir (ir_comparison operator) (Ir.text_order ctx.ir a b) (Immediate 0l)))
+  | Compared _ -> refuse "a comparison of numbers (X3)" (Some position)
 
 and logical ctx e operator left right : value =
   if Node_kinds.natural ctx.facts e <> Some Value_kind.Boolean then refuse "a logical of something other than booleans" (expression_place e);
@@ -558,9 +593,9 @@ and logical ctx e operator left right : value =
 and conditional ctx e test yes no : value =
   let kind =
     match Node_kinds.natural ctx.facts e with
-    | Some ((Value_kind.Integer | Value_kind.Boolean) as k) -> k
+    | Some ((Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) as k) -> k
     | Some Value_kind.Number | None -> refuse "a number (f64) conditional (X3)" (expression_place e)
-    | Some _ -> refuse "a conditional of something other than integers, booleans or numbers (X3)" (expression_place e)
+    | Some _ -> refuse "a conditional of something other than integers, booleans, strings or numbers (X3)" (expression_place e)
   in
   let as_kind (v : value) : value = if kind = Value_kind.Integer then Int (as_integer ctx v) else v in
   match If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e with
@@ -573,6 +608,7 @@ and conditional ctx e test yes no : value =
       let y = as_kind (expression ctx yes) in
       let n = as_kind (expression ctx no) in
       if kind = Value_kind.Integer then Int (Ir.integer_select ctx.ir t ~yes:(as_integer ctx y) ~no:(as_integer ctx n))
+      else if kind = Value_kind.Text then Ref (Ir.reference_select ctx.ir t ~yes:(as_reference y) ~no:(as_reference n))
       else Bool (Ir.boolean_select ctx.ir t ~yes:(as_boolean y) ~no:(as_boolean n))
   | Branch | Combined | Guarded_read ->
       let t = tested ctx test in
@@ -582,6 +618,9 @@ and conditional ctx e test yes no : value =
         if kind = Value_kind.Integer then
           let r = Ir.integer_variable ctx.ir in
           (Int r, fun v -> Ir.move ctx.ir r (as_integer ctx v))
+        else if kind = Value_kind.Text then
+          let r = Ir.reference_variable ctx.ir in
+          (Ref r, fun v -> Ir.reference_move ctx.ir r (as_reference v))
         else
           let r = Ir.boolean_variable ctx.ir in
           (Bool r, fun v -> Ir.boolean_move ctx.ir r (as_boolean v))
