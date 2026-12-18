@@ -2,7 +2,7 @@
 # with its sines and cosines from kava's own library, lib/math.kava, put
 # in front of it as the canvas scenes do (docs/LANGUAGE.md, section 2.19);
 # the functions that call the library are typed, as the library's callers
-# must be. One path a line, under oracles/programs-extra/inputs/, in the
+# must be. One path a line, under test_programs/, in the
 # order the program is put together.
 kava/lib/math.kava
 playground_kava_programs/ticking_clock.kava

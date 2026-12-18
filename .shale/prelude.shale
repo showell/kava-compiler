@@ -59,7 +59,7 @@ function scratch_wasm_corpus(name)
   return {root = scratch .. "/oracles/wasm", plants = scratch .. "/test_programs/wasm/plants"}
 end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
-function oracles_programs_extra_inputs() return "oracles/programs-extra/inputs" end
+function test_programs_dir() return "test_programs" end
 function oracles_vm() return "oracles/vm" end
 function oracles_vm_manifest() return "oracles/vm/MANIFEST" end
 function oracles_vm_goldens() return "oracles/vm/goldens.txt" end

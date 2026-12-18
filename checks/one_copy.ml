@@ -46,7 +46,7 @@ let files_under dir =
 let derived_suffixes = [ ".strip.js"; ".checked.js"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
 
 let is_program path : bool =
-  (Filename.check_suffix path ".kava" || Filename.check_suffix path ".js" || Filename.check_suffix path ".roc")
+  (Filename.check_suffix path ".kava" || Filename.check_suffix path ".js" || Filename.check_suffix path ".roc" || Filename.check_suffix path ".program")
   && not (List.exists (Filename.check_suffix path) derived_suffixes)
 
 let starts_with s prefix = String.length s >= String.length prefix && String.sub s 0 (String.length prefix) = prefix
@@ -66,12 +66,12 @@ let one_copy programs =
 
 let outputs_only programs = List.iter (fun path -> if starts_with path "oracles/" then break "outputs only" path) programs
 
-(* The stem of an output's [path]: through the first .kava or .js of its
-   file's name, or None. *)
+(* The stem of an output's [path]: through the first .kava, .js or .program
+   of its file's name, or None. *)
 let stem path =
   let base = Filename.basename path and dir = Filename.dirname path in
   let cut ext = Option.map (fun i -> i + String.length ext) (Corpus.first_index base ext) in
-  let ends = List.filter_map cut [ ".kava"; ".js" ] in
+  let ends = List.filter_map cut [ ".kava"; ".js"; ".program" ] in
   match List.sort compare ends with
   | [] -> None
   | e :: _ -> Some (Filename.concat dir (String.sub base 0 e))

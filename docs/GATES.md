@@ -731,9 +731,9 @@ quietly. `oracles/programs-extra/PROGRAMS` lists them in a fixed order
 playground, the x86 kernels, `kava/lib/scene.kava`, the campfire's raster,
 and the 15 `.program` compositions (the squares race and examples, the
 campfire's, the corner's, the font's and the queens' digests, pages and
-reports, and fractal_tree and ticking_clock on kava/lib/math.kava), put together from their pieces, which
-`oracles/programs-extra/inputs/` holds under the old repository's paths, as
-its program_pieces did. For each: the middle accepts it, or refuses it at
+reports, and fractal_tree and ticking_clock on kava/lib/math.kava), each in `test_programs/` and put together from its pieces, keys under
+`test_programs/` (the corpus's one copy), as the old repository's
+program_pieces did. For each: the middle accepts it, or refuses it at
 the listed step with the middle oracles' own refusal line; an accepted
 program's strip text (`Middle.Kava_output.strip`) runs on the VM, as js-vm
 or, for a canvas program, as js-canvas at `oracles/vm/goldens.txt`'s

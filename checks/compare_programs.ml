@@ -16,8 +16,8 @@
 
    It runs the programs of the tier named (PROGRAMS' second field).
 
-   A `.program` source is put together from its pieces, paths under
-   <composition inputs>. Node is scripts/programs_compare.shale's to run:
+   A `.program` source is put together from its pieces, keys under
+   <composition inputs> (test_programs/, the corpus's one copy). Node is scripts/programs_compare.shale's to run:
    for each console program the middle accepts, this writes the strip text
    to <out folder>/<n>.js and prints a `node` line naming it, its expected
    file and its arguments. For each canvas `.program` the middle accepts,
@@ -168,12 +168,12 @@ let with_arguments ~name arguments text =
    with `.log` added, so goldens.txt's line is the source's name. *)
 let canvas_oracle_path source ~expected =
   let tested = "test_programs/" in
-  if String.starts_with ~prefix:tested source then
-    "oracles/vm/programs/" ^ String.sub source (String.length tested) (String.length source - String.length tested)
-  else if Filename.check_suffix source ".program" then (
+  if Filename.check_suffix source ".program" then (
     let named = Filename.basename source ^ ".log" in
     if Filename.basename expected <> named then failwith (Printf.sprintf "a canvas composition's expected file is named %s, for %s, not %s" named source (Filename.basename expected));
     Filename.chop_suffix expected ".log")
+  else if String.starts_with ~prefix:tested source then
+    "oracles/vm/programs/" ^ String.sub source (String.length tested) (String.length source - String.length tested)
   else failwith ("a canvas program's source is under test_programs/, or is a `.program`, not " ^ source)
 
 (* What a run printed, then `[exit <code>]`. *)

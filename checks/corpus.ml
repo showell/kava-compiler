@@ -12,7 +12,7 @@
    (oracles/wasm/extra/<name>) are keyed wasm/plants/<name>. *)
 let layer_folders =
   [ ("oracles/middle/programs/", ""); ("oracles/wasm/programs/", ""); ("oracles/wasm/extra/", "wasm/plants/"); ("oracles/vm/programs/", "");
-    ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/inputs/", "") ]
+    ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/expected/", "") ]
 
 let first_index text sub =
   let n = String.length text and m = String.length sub in
