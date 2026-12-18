@@ -135,6 +135,8 @@ function main()
     fail(WHO .. ": a generated program's run differs from node's (above)")
   end
   print("GLOBAL LOAN CLASS: " .. n .. " of " .. n .. " near misses run and match, plain and poisoned; " .. refused .. " of " .. pairs .. " pairs refused as global loans")
+  remove_tree(out)
+  remove_tree(corpus.dir)
 end
 
 main()

@@ -26,6 +26,7 @@ function main()
   local r = run({"node", checks_dir() .. "/wasm_validate.mjs", real(folder)}, {timeout_ms = 60000, tail = 40, want = NODE_WANT})
   print(trim(r.out))
   if r.code ~= 0 then fail(WHO .. ": node refused a module or a call (above)") end
+  remove_tree(folder)
   return nil
 end
 

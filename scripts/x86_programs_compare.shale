@@ -70,6 +70,7 @@ function main()
   print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. differ .. " differ")
   if differ > 0 then fail(WHO .. ": " .. differ .. " differ (above)") end
   if census_differ > 0 then fail(WHO .. ": " .. census_differ .. " programs' trap censuses differ from wasm's or miss a stub's branch (CENSUS DIFFERS, above)") end
+  remove_tree(folder)
 end
 
 main()

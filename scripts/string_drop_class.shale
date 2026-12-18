@@ -178,6 +178,8 @@ function main()
   local count = 2
   for kind in KINDS do count = count + #positions_of(kind) end
   print("STRING DROP CLASS: " .. n .. " of " .. n .. " programs (" .. count .. " positions) run and match, plain and poisoned")
+  remove_tree(out)
+  remove_tree(corpus.dir)
 end
 
 main()

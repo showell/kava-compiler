@@ -109,6 +109,7 @@ function main()
     fail(WHO .. ": " .. #broken .. " fire facts broke (above): an optimization no longer fires as it did")
   end
   print("FIRE CHECKS: 2 of 2 optimizations fire (" .. facts .. " facts)")
+  remove_tree(folder)
   return nil
 end
 

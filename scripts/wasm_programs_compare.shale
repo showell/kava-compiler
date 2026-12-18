@@ -49,6 +49,8 @@ function main()
   if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
   if counts.ended ~= "exited" or counts.code ~= 0 then fail(WHO .. ": a counted module differs (above)") end
   if pages.ended ~= "exited" or pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
+  remove_tree(folder)
+  remove_tree(logs)
   return nil
 end
 

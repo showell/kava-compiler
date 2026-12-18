@@ -82,6 +82,7 @@ function main()
     if contains(code[k].text, "+0x8]") then length_reads = length_reads + 1 end
   end
   print("X86 HOT LOOP: fib's addInto, its fast copy: " .. (back - head + 1) .. " instructions a limb, " .. branches .. " conditional branches, " .. length_reads .. " length reads; " .. loops .. " loops")
+  remove_tree(folder)
 end
 
 main()

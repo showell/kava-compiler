@@ -165,6 +165,8 @@ function main()
     fail(WHO .. ": " .. #broken .. " pair(s) break the rule (above)")
   end
   print("WALK OWNER CLASS: " .. pairs .. " of " .. pairs .. " pairs follow the rule; " .. n .. " of " .. n .. " accepted programs run and match, plain and poisoned; " .. refused .. " refused")
+  remove_tree(out)
+  remove_tree(corpus.dir)
 end
 
 main()

@@ -165,5 +165,6 @@ function compare_tier(who, tier, head, each_time)
     for t in times do print(t) end
   end
   print("--   " .. programs .. " programs; the slowest in the check " .. slowest.source .. " (" .. slowest.ms .. " ms CPU); the check " .. r.ms .. " ms, node " .. node_all .. " ms")
+  remove_tree(scratch)
   return nil
 end

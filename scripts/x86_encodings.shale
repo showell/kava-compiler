@@ -28,6 +28,7 @@ function main()
   local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/x86_encodings.exe", "--", "compare", real(folder)}, {timeout_ms = 60000, tail = 60})
   print(trim(r.out))
   if r.code ~= 0 then fail(WHO .. ": the encoder differs from binutils (above)") end
+  remove_tree(folder)
 end
 
 main()

@@ -49,12 +49,13 @@ end
 -- <scratch>/test_programs/wasm/tests, their outputs under
 -- <scratch>/oracles/wasm/programs/wasm/tests. {root = the wasm oracles'
 -- folder, the one compare_wasm_programs.exe is given; pins = the
--- programs' folder; runs = their outputs' folder}.
+-- programs' folder; runs = their outputs' folder; dir = the whole corpus,
+-- the caller's to remove when done}.
 function scratch_wasm_corpus(name)
   local scratch = fresh_dir("scratch:", name)
   for d in {"/oracles", "/oracles/wasm", "/oracles/wasm/programs", "/oracles/wasm/programs/wasm", "/oracles/wasm/programs/wasm/tests", "/test_programs", "/test_programs/wasm", "/test_programs/wasm/tests"} do mkdir(scratch .. d) end
   create(scratch .. "/oracles/wasm/MANIFEST", "")
-  return {root = scratch .. "/oracles/wasm", pins = scratch .. "/test_programs/wasm/tests", runs = scratch .. "/oracles/wasm/programs/wasm/tests"}
+  return {dir = scratch, root = scratch .. "/oracles/wasm", pins = scratch .. "/test_programs/wasm/tests", runs = scratch .. "/oracles/wasm/programs/wasm/tests"}
 end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
 function test_programs_dir() return "test_programs" end

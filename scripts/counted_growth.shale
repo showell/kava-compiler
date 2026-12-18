@@ -71,6 +71,7 @@ function counted_instructions(who, specs, cpu_budget_ms)
   for spec in specs do
     if not has_key(counts, spec) then fail(who .. ": no count for " .. spec .. " (is valgrind's callgrind.h where counted_stubs.c looks?)") end
   end
+  remove_tree(dir)
   return counts
 end
 
