@@ -133,7 +133,7 @@ let rec expr w ~recording (e : expression) live =
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live
   | Chain inner -> expr w ~recording inner live
   | New _ when Map_forms.is_made e -> live
-  | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ -> invalid_arg "Liveness: a form Lower_refusals refuses"
+  | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
 
 let jump_target targets ~is_continue (label : label option) =
   let rec go = function

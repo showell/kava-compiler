@@ -349,9 +349,11 @@ let () =
     "compiled";
   (* A break keeps no place: the refusal names the last one met before it,
      here its if's test, the === at line 3, column 13. *)
-  check "refused with its place: a labelled break out of a block"
+  (* A form the memory facts don't read is their refusal (Facts_refusal),
+     reported as x86's, by name: a labelled block. *)
+  check "the facts' refusal, by name: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    ("not compiled yet: a labelled `break` out of a statement other than a loop; " ^ X86_lowering.Program_executable.supported ^ " (line 3, column 13)");
+    ("not compiled yet: a label on a statement that is not a loop; " ^ X86_lowering.Program_executable.supported);
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a conditional of untyped literals (no known kind)"

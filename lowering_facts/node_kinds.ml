@@ -24,8 +24,6 @@
 
 open Ast
 
-let kava_bug what (position : Lexer.source_position) =
-  failwith (Printf.sprintf "kava bug: %s has no shape typing proved (line %d, column %d)" what position.line position.column)
 
 let is_comparison operator : bool =
   match operator with
@@ -50,7 +48,7 @@ let site_kind (facts : Program_facts.t) operation position ~what ~expected =
   else
     let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
-    | None -> kava_bug what position
+    | None -> Facts_refusal.refuse (Printf.sprintf "%s typing proves no shape for (line %d, column %d)" what position.line position.column)
     | Some shape -> (
         let proved = Value_kind.of_shape shape in
         match expected with

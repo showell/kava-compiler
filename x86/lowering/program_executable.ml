@@ -187,21 +187,20 @@ let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
-  (* One walk over its own census (Proved_checks' census records each
-     trap's outcome once). *)
-  let walked ~counts =
-    let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
-    (Walk.program ~facts ~census:checks.census ~inlining ~counts read.compilers_tree.statements, checks.census)
-  in
-  (* The memory facts read a program x86 compiles (Escapes meets no
-     function value, typing has every call's shape), and the walk is where
-     x86 refuses: so a walk with counting off meets any refusal first, then
-     the facts, then the walk that counts. *)
-  match walked ~counts:String_counts.none with
+  (* The builtins x86 doesn't compile, refused by name; then the facts
+     (total: a form they don't read is their refusal, Facts_refusal, never
+     a crash); then the one walk, which refuses what else x86 doesn't
+     compile. *)
+  let facts_refused what = Lowering_refused { Refusals.what; position = None } in
+  match Walk.unknown_builtins_refused read.compilers_tree.statements; string_counts facts read with
   | exception Refusals.Refused refusal -> Lowering_refused refusal
-  | _ ->
-      let program, census = walked ~counts:(string_counts facts read) in
-      Compiled (executable ?heap_cap ?poison program ~census)
+  | exception Facts_refusal.Refused what -> facts_refused what
+  | counts -> (
+      let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
+      match Walk.program ~facts ~census:checks.census ~inlining ~counts read.compilers_tree.statements with
+      | program -> Compiled (executable ?heap_cap ?poison program ~census:checks.census)
+      | exception Refusals.Refused refusal -> Lowering_refused refusal
+      | exception Facts_refusal.Refused what -> facts_refused what)
 
 (* The executable of a program kava has read: x86's own inliner limits. *)
 let of_read ?heap_cap ?poison ~file read = limited ?heap_cap ?poison ~limits:inlining_limits ~file read

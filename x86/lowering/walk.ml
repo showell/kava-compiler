@@ -1663,7 +1663,6 @@ let unknown_builtins_refused (statements : statement list) =
     statements
 
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~(counts : String_counts.t) (statements : statement list) : program =
-  unknown_builtins_refused statements;
   let carried = Constant_bindings.carried_table () in
   let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
   let declared =

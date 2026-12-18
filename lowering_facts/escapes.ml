@@ -84,7 +84,7 @@ let reason_text = function
   | Unknown_call -> "an unknown call"
 
 let kava_fault what = invalid_arg ("Escapes: kava's fault: " ^ what)
-let refused_form what = invalid_arg ("Escapes: " ^ what ^ ", a form Lower_refusals refuses")
+let refused_form what = Facts_refusal.refuse what
 
 (* A class's flags, kept on its root and joined at each union. *)
 let flag_top = 1  (* holds a global: a top-level binding a function reads, or process.argv *)
