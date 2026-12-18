@@ -27,8 +27,6 @@ let functions_by_number (tree : Ast.program) ~literal_methods =
     tree.statements;
   found
 
-let is_scalar (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big -> true | _ -> false
-
 let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Lexer.source_position -> bool)
     ~(is_changing_builtin : string -> bool) : t =
   let literal_methods = ref [] in
@@ -63,7 +61,7 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
   let has_kept_initializer name : bool =
     List.exists
       (fun (field : Reader_facts.typed_field) ->
-        field.class_name = Some name && (not (is_scalar field.shape)) && match field.value with Initialized _ -> true | Uninitialized _ -> false)
+        field.class_name = Some name && (not (Kava_types.is_value field.shape)) && match field.value with Initialized _ -> true | Uninitialized _ -> false)
       reader.typed_fields
   in
   let does_nothing number =
@@ -79,7 +77,7 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
     | None -> false
     | Some line ->
       let fields = List.concat_map (fun (entry : Class_desugaring.class_entry) -> class_fields entry.class_name) line in
-      let all_scalar = fields <> [] && List.for_all is_scalar fields in
+      let all_scalar = fields <> [] && List.for_all Kava_types.is_value fields in
       let keeps_nothing =
         List.for_all
           (fun (entry : Class_desugaring.class_entry) ->

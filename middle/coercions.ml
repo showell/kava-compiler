@@ -17,13 +17,13 @@ let is_number (shape : Kava_types.shape) : bool = match shape with Number | Whol
 
 (* The scalars whose text is short: numbers, booleans and strings; a bigint's
    text grows with its digits. *)
-let is_scalar (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Boolean | Text -> true | _ -> false
+let has_short_text (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Boolean | Text -> true | _ -> false
 
 (* Whether a site takes a value. The allow-list: anything unnamed is refused. *)
 let takes site value =
   match (site, value) with
   | (Concatenated | Slot), Literal -> true
-  | (Concatenated | Slot), Shaped shape -> is_scalar shape
+  | (Concatenated | Slot), Shaped shape -> has_short_text shape
   | Signed, Literal -> true
   | Signed, Shaped shape -> is_number shape
   | Argument Passed, _ -> true
@@ -33,13 +33,13 @@ let takes site value =
   | Argument Number, Literal -> true
   | Argument Number, Shaped shape -> is_number shape
   | Argument Scalar, Literal -> true
-  | Argument Scalar, Shaped shape -> is_scalar shape
+  | Argument Scalar, Shaped shape -> has_short_text shape
   | Argument Convertible, Literal -> true
   | Argument Convertible, Shaped Big -> true
-  | Argument Convertible, Shaped shape -> is_scalar shape
+  | Argument Convertible, Shaped shape -> has_short_text shape
   | Key, Literal -> true
   | Key, Shaped (Text | Whole _) -> true
-  | Joined, Shaped item -> is_scalar item
+  | Joined, Shaped item -> has_short_text item
   | _ -> false
 
 let parameter_text parameter =
