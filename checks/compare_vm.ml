@@ -1,7 +1,8 @@
 (* Hand-written, not generated. The VM's end-to-end compare (docs/VM.md,
    lane 5): the transpiled VM, run by the hand drivers' bodies
    (commands/vm_commands.ml), against every oracle the refresh wrote under
-   oracles/vm/programs, byte for byte:
+   oracles/vm/programs, byte for byte (each input by its outputs' stem, its
+   text the program's one source, Corpus):
 
    - each console input (a file with an `.out` beside it), run as js-vm
      with --counts on the doubling schedule: what it printed but the
@@ -26,15 +27,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every file under [folder] with a `<suffix>` oracle beside it, sorted. *)
-let rec inputs ~suffix folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then inputs ~suffix path
-         else if Filename.check_suffix name suffix then []
-         else if Sys.file_exists (path ^ suffix) then [ path ]
-         else [])
+(* Every input of [folder] with a `<suffix>` oracle, by its outputs'
+   stem (its text the program's one source, Corpus), sorted. *)
+let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
 
 (* What a run printed, and its exit code, or the exception it raised. *)
 let captured run =
@@ -103,7 +98,7 @@ let () =
     let out_differ = ref 0 and counts_differ = ref 0 and every_differ = ref 0 in
     List.iter
       (fun path ->
-        let src = read path in
+        let src = Oracle_compare.text path in
         (* js-vm's three runs, with the refresh's arguments. *)
         let run arguments out = Vm_commands.js_vm_main ~out (src :: arguments) in
         match captured (run []) with
@@ -130,7 +125,7 @@ let () =
     let logs_differ =
       List.fold_left
         (fun differ path ->
-          match captured (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path (read path))) with
+          match captured (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path (Oracle_compare.text path))) with
           | Ok (printed, code) -> differ + note (verdict path (path ^ ".log") (Printf.sprintf "%s[exit %d]\n" printed code))
           | Error raised -> differ + note (Some (path ^ ", the run broke: " ^ raised)))
         0 canvas

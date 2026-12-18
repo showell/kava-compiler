@@ -47,7 +47,6 @@
    faults), <tokens> tokens hold`, or the first token that breaks a rule,
    with its file, index, place and the rule, and exits 1. *)
 
-let read path = In_channel.with_open_bin path In_channel.input_all
 
 (* Every punctuator the subset reads: JavaScript's, as the lexer knows
    them, `}` included (the lexer reads it apart, for templates). *)
@@ -262,11 +261,11 @@ let check_tokens text (tokens : Lexer.token array) =
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
-    let all = List.concat_map Oracle_compare.inputs folders in
+    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
     let inputs, faults, tokens =
       List.fold_left
         (fun (inputs, faults, tokens) path ->
-          let text = read path in
+          let text = Oracle_compare.text path in
           let lexed = Lexer.tokens text in
           match lexed with
           | Error _ -> (inputs + 1, faults + 1, tokens)

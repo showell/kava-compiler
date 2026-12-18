@@ -6,11 +6,11 @@
      oracle_print files <program path>
 
    <kind> is the oracle file's suffix (the file is `<program path><kind>`):
-   `.tree` for a front-end input (oracles/front_end/inputs/**.js); `.reader`,
+   `.tree` for a front-end input (oracles/front_end/inputs/**.js, its `.tree`'s
+   stem); `.reader`,
    `.found`, `.proved`, `.strip.js` and `.strip.refusal` for a middle program
    (oracles/middle/programs/**.kava); `.places` and `.canvas-places` for a
-   VM input (oracles/vm/programs/, a file with its `.out` or `.log` beside
-   it); `.wasm-exports` for a wasm program (oracles/wasm/programs/**.kava,
+   VM input (oracles/vm/programs/, the stem of its `.out` or `.log`); `.wasm-exports` for a wasm program (oracles/wasm/programs/**.kava,
    oracles/wasm/extra/**.kava). It prints exactly the bytes the port's file
    holds and exits 0; or, when the port writes no file of that kind for the
    program (a strip refusal has no `.strip.js`, an input that doesn't
@@ -77,15 +77,17 @@ let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst laye
 let layers = [ front_end; middle; vm; wasm ]
 
 let accepted_paths =
-  "a program under oracles/, given from the repository's root: oracles/front_end/inputs/**.js, oracles/middle/programs/**.kava (its outputs' stem; its source is test_programs/'s), an input under oracles/vm/programs/ (its .out or .log beside it), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
+  "a program under oracles/ by its outputs' stem (its source is test_programs/'s), given from the repository's root: oracles/front_end/inputs/**.js (its .tree's stem), oracles/middle/programs/**.kava, an input under oracles/vm/programs/ (the stem of its .out or .log), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
 
-(* Whether [path] names a program: a middle or a wasm program by its
-   outputs' stem (its source is the corpus's one copy, Corpus), any other by
-   its file. *)
+(* Whether [path] names a program by its outputs' stem (its source is the
+   corpus's one copy, Corpus): an output every program of its layer has is
+   there. *)
 let is_program_stem path : bool =
   if String.starts_with ~prefix:"oracles/middle/programs/" path then Sys.file_exists (path ^ ".proved")
   else if String.starts_with ~prefix:"oracles/wasm/" path then List.exists (fun suffix -> Sys.file_exists (path ^ suffix)) [ ".wasm-run"; ".wasm-refusal"; ".wasm-exports" ]
-  else Sys.file_exists path && not (Sys.is_directory path)
+  else if String.starts_with ~prefix:"oracles/front_end/inputs/" path then Sys.file_exists (path ^ ".tree")
+  else if String.starts_with ~prefix:"oracles/vm/programs/" path then Sys.file_exists (path ^ ".out") || Sys.file_exists (path ^ ".log")
+  else false
 
 let program_layer path =
   let parts = String.split_on_char '/' path in
@@ -122,7 +124,7 @@ let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js
    bytes, or None when it writes none. *)
 let rec printed layer kind path =
   let file = Filename.basename path in
-  let text = if layer.name = "middle" || layer.name = "wasm" then Corpus.read_source path else read path in
+  let text = Corpus.read_source path in
   match (layer.name, kind) with
   | "front_end", ".tree" -> Some (Oracle_texts.tree text)
   | "middle", ".reader" -> Some (Oracle_texts.reader ~file text)

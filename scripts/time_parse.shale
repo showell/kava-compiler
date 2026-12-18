@@ -39,7 +39,7 @@ end
 
 function inputs()
   local found = {}
-  for p in sort(glob(oracles_front_end_inputs() .. "/**/*.js")) do push(found, p) end
+  for t in sort(glob(oracles_front_end_inputs() .. "/**/*.tree")) do push(found, corpus_source(sub(t, 1, #t - #".tree"))) end
   return found
 end
 

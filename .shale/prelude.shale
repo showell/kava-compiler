@@ -19,21 +19,25 @@ function oracles_found_extra() return "test_programs/found-extra" end
 function oracles_front_end() return "oracles/front_end" end
 function oracles_front_end_declared() return "oracles/front_end/DECLARED" end
 function oracles_front_end_manifest() return "oracles/front_end/MANIFEST" end
-function oracles_front_end_extra() return "oracles/front_end/extra" end
 function oracles_front_end_inputs() return "oracles/front_end/inputs" end
 function oracles_middle() return "oracles/middle" end
 function oracles_middle_programs() return "oracles/middle/programs" end
 -- A program's one source (checks/corpus.ml's rule, in Shale), by its
 -- outputs' stem under a layer whose sources have moved to the corpus:
 -- test_programs/<key>, or <key> at the repository's root (a benchmark the
--- races run). A layer still holding its sources gives the stem itself, until
--- the one-copy move reaches it (corpus_moved_layers).
-function corpus_moved_layers() return {{folder = "oracles/middle/programs/", prefix = ""}, {folder = "oracles/wasm/programs/", prefix = ""}, {folder = "oracles/wasm/extra/", prefix = "wasm/plants/"}} end
+-- races run). A text kept in its layer's folder (the front end's texts of a
+-- middle program) is the stem itself, and a VM input that is a middle
+-- program's strip is the middle's output. A layer still holding its
+-- sources gives the stem itself, until the one-copy move reaches it
+-- (corpus_moved_layers).
+function corpus_moved_layers() return {{folder = "oracles/middle/programs/", prefix = ""}, {folder = "oracles/wasm/programs/", prefix = ""}, {folder = "oracles/wasm/extra/", prefix = "wasm/plants/"}, {folder = "oracles/vm/programs/", prefix = ""}, {folder = "oracles/front_end/inputs/", prefix = ""}} end
 function corpus_source(stem)
+  if exists(stem) and not is_dir(stem) then return stem end
   for layer in corpus_moved_layers() do
     if starts_with(stem, layer.folder) then
       local rest = sub(stem, #layer.folder + 1)
       local key = layer.prefix .. rest
+      if ends_with(key, ".kava.strip.js") then return oracles_middle_programs() .. "/" .. key end
       -- A plant named for a benchmark the races run is that benchmark.
       if layer.prefix == "wasm/plants/" and exists("benchmark_kava_programs/" .. rest) then key = "benchmark_kava_programs/" .. rest end
       local tested = "test_programs/" .. key
@@ -57,7 +61,6 @@ end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
 function oracles_programs_extra_inputs() return "oracles/programs-extra/inputs" end
 function oracles_vm() return "oracles/vm" end
-function oracles_vm_extra() return "oracles/vm-extra" end
 function oracles_vm_manifest() return "oracles/vm/MANIFEST" end
 function oracles_vm_goldens() return "oracles/vm/goldens.txt" end
 function oracles_vm_numbers() return "oracles/vm/numbers" end

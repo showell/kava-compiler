@@ -14,5 +14,5 @@
 (executables
  (names compare_numbers compare_vm compare_resolved_trees test_js_word test_big_indices)
  (modes exe js wasm)
- (libraries compiler vm roc oracle_compare vm_commands middle)
+ (libraries corpus compiler vm roc oracle_compare vm_commands middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

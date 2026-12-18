@@ -6,17 +6,15 @@
 
 open Tree_invariants
 
-let read path = In_channel.with_open_bin path In_channel.input_all
-
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
-    let all = List.concat_map Oracle_compare.inputs folders in
+    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
     let positions = ref 0 and keys = ref 0 and spans = ref 0 and bindings = ref 0 and classes = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left
         (fun (inputs, faults, functions, operators) path ->
-          let text = read path in
+          let text = Oracle_compare.text path in
           match (Parser.parsed_program text, Lexer.tokens text) with
           | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)

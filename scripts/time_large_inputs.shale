@@ -44,12 +44,15 @@ function main()
   must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
   local tree = real(build_default() .. "/" .. commands_dir() .. "/tree.exe")
   local sized = {}
-  for p in glob(oracles_front_end_inputs() .. "/**/*.js") do push(sized, {size = #read(p), path = p}) end
+  for t in glob(oracles_front_end_inputs() .. "/**/*.tree") do
+    local p = corpus_source(sub(t, 1, #t - #".tree"))
+    push(sized, {size = #read(p), path = p})
+  end
   local order = {}
   for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
   order = sort(order)
   local picks = last(order, LARGEST)
-  push(picks, "0\t" .. oracles_front_end_inputs() .. "/js/tests/01-hello.js")
+  push(picks, "0\t" .. corpus_source(oracles_front_end_inputs() .. "/js/tests/01-hello.js"))
   for line in picks do
     local p = split(line, "\t")[2]
     local text = read(p)

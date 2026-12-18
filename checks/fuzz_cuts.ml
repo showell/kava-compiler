@@ -19,7 +19,7 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: every :: (_ :: _ as folders) ->
     let every = int_of_string every in
-    let all = List.concat_map Oracle_compare.inputs folders in
+    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
     let line_starts text =
       let starts = ref [ 0 ] in
       String.iteri (fun i c -> if c = '\n' then starts := (i + 1) :: !starts) text;
@@ -28,7 +28,7 @@ let () =
     let cuts = ref 0 and trees = ref 0 and faults = ref 0 and cut_inputs = ref 0 and skipped = ref 0 in
     List.iter
       (fun path ->
-        let text = Oracle_compare.read path in
+        let text = Oracle_compare.text path in
         match Lexer.tokens text with
         | Error _ -> incr skipped
         | Ok lexed ->

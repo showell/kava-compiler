@@ -90,7 +90,7 @@ values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
 hand, read from the Roc's source but never run by Roc. Every fault text
 the compiler declares that kava can be given has an oracle too
-(`oracles/front_end/extra` holds an input for each the corpus never raises), and
+(`test_programs/front-end-extra` holds an input for each the corpus never raises), and
 gate 3's fault-text inventory holds that: all but three of 113. Two are
 "test only", the NUL byte and a source that is not UTF-8, since kava
 takes its text as arguments, which can hold neither; their hand-written
@@ -113,8 +113,8 @@ there was one.
 
 Then **the token invariants**, which need no oracle
 (`checks/check_token_invariants.exe`, its header states each rule): every
-input under `oracles/front_end/inputs` (which holds the refreshed copies of
-`oracles/front_end/extra`, so each input is read once) is lexed, and each token
+input of `oracles/front_end/inputs` (its text the program's one source,
+test_programs/, the extras among them) is lexed, and each token
 must agree with its source. Its line and column name one byte of the text;
 the source there is the token (a name's spelling; a punctuator's, which
 must be on the check's own list of punctuators and the longest of them the
@@ -222,7 +222,7 @@ added where it is raised, by its start); a tie fails. So a text with
 `^`-joined parts (`expected .*, found .*`) can't count another site's line
 as its own; until cleanup-3's review it could, and name_here's "expected
 a name to declare" counted as held while no oracle held it (it has
-`oracles/front_end/extra/parser-name-to-declare-missing.js` now). The tests'
+`test_programs/front-end-extra/parser-name-to-declare-missing.js` now). The tests'
 literals are given out the same way. The script's allowed() excuses
 three, exactly, each with its reason: two
 "test only", which test/test_compiler.ml must hold, and "a program that
@@ -287,12 +287,14 @@ Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
 collection schedules for each console input (the corpus, the refused
 programs, the playground's console programs and its two kava programs as
 kava strips them), and js-canvas's log for each canvas sample and rails
-program, and for this repository's own inputs (`oracles/vm-extra/`,
+program, and for this repository's own inputs (`test_programs/vm-extra/`,
 limits the corpus never reaches), with the bytecode's places for each
 input that compiles, written into `oracles/vm/` when they were seeded
 (oracles/README.md). Three compares read them:
 checks/compare_places.ml, checks/compare_numbers.ml and
-checks/compare_vm.ml (below). Five checks, each planted by hand when
+checks/compare_vm.ml (below). Each input is its outputs' stem, its text
+the program's one source (checks/corpus.ml; a playground kava program's
+strip is the middle's output). Three checks, each planted by hand when
 written:
 - *The outputs*: every console input has its `.out`, `.counts` and
   `.every.counts`, every canvas input its `.log`, every console input that
@@ -312,12 +314,6 @@ written:
 - *The playground*: each program the MANIFEST's `playground <kind> <file>`
   lines name has its oracle (planted: a canvas line's file renamed in the
   MANIFEST; failed, naming the missing `.log`).
-- *The extras*: oracles/vm-extra/*.js are the inputs under
-  `programs/vm-extra/`, byte for byte (planted: a line appended to one
-  extra; failed, naming it).
-- *The strips*: the 2 kava strips here are oracles/middle's byte for byte
-  (planted: a line appended to one of oracles/middle's strips; failed,
-  naming the copy here).
 It never reads roc-js-interpreter.
 
 **The bytecode oracle retired at the VM cutover's S8.** Until then every
@@ -803,7 +799,7 @@ piece's opening place, columns in bytes) beside its near miss. The
 unresolved trees held nothing more than which of Parser and Resolve a
 wrong slot came from. Faults lost nothing: a resolved tree
 prints the lexer's or the parser's fault with its position, and the
-lexer-fault inputs in `oracles/front_end/extra` keep their `.tree` oracles.
+lexer-fault inputs in `test_programs/front-end-extra` keep their `.tree` oracles.
 The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)` in the Roc; in the port too, through
 `Ast_lines.resolved_lines` and `Front_end.resolved_program`), so

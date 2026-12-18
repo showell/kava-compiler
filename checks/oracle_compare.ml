@@ -1,22 +1,36 @@
 (* Hand-written, not generated. Gate 3's compare, one for every oracle kind:
-   each input under the oracle folder (every file whose name ends in `.js`)
-   is printed by the port and compared byte for byte with the oracle beside
-   it (`<input><suffix>`). It stops at the first file that differs, naming
-   its first differing line (or the missing oracle), and says how many
-   matched. First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print; the token and
+   each input of the oracle folder (each `<stem><suffix>` oracle there, its
+   text the program's one source, Corpus) is printed by the port and
+   compared byte for byte with that oracle. It stops at the first file that
+   differs, naming its first differing line, and says how many matched.
+   First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print; the token and
    unresolved-tree compares retired with their oracles (docs/GATES.md). *)
 
-let rec inputs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then inputs path else if Filename.check_suffix name ".js" then [ path ] else [])
+(* Every input of a layer's folder of outputs, by its outputs' stem: one for
+   each oracle named <stem><suffix> (`.tree` for the front end), sorted. Its
+   text is [text]'s: the program's one source (Corpus), or the text itself
+   where the front end keeps one of a middle program's. *)
+let inputs ~suffix folder =
+  let rec walk folder =
+    Sys.readdir folder |> Array.to_list |> List.sort compare
+    |> List.concat_map (fun name ->
+           let path = Filename.concat folder name in
+           if Sys.is_directory path then walk path else if Filename.check_suffix name suffix then [ Filename.chop_suffix path suffix ] else [])
+  in
+  List.sort compare (walk folder)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every file under [folder] that is neither an input nor an input's
-   oracle (`<input><suffix>` beside it): an orphan, left by an input taken
-   away or a name mistyped. *)
+(* The text of the input whose outputs' stem is [stem]. *)
+let text stem = read (Corpus.source stem)
+
+(* A text the front end keeps of a middle program, an input itself. *)
+let is_kept_text path : bool = Filename.check_suffix path ".ExpectsAsCode.js" || Filename.check_suffix path ".ExpectsCut.js"
+
+(* Every file under [folder] that is neither an input's oracle
+   (`<stem><suffix>`, its stem's text found) nor a kept text with its
+   oracle beside it: an orphan, left by an input taken away or a name
+   mistyped. *)
 let orphans folder ~suffix =
   let rec all folder =
     Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -27,9 +41,8 @@ let orphans folder ~suffix =
   List.filter
     (fun path ->
       not
-        (Filename.check_suffix path ".js"
-        || (Filename.check_suffix path suffix && Filename.check_suffix (Filename.chop_suffix path suffix) ".js"
-           && Sys.file_exists (Filename.chop_suffix path suffix))))
+        ((Filename.check_suffix path suffix && Sys.file_exists (Corpus.source (Filename.chop_suffix path suffix)))
+        || (is_kept_text path && Sys.file_exists (path ^ suffix))))
     (all folder)
 
 (* The first line where two texts differ, 1-based, with each side's line. *)
@@ -79,7 +92,7 @@ let canvas_arguments goldens ~path src =
 let main ~what ~suffix ~print =
   match Sys.argv with
   | [| _; folder |] ->
-    let all = inputs folder in
+    let all = inputs ~suffix folder in
     let total = List.length all in
     (match orphans folder ~suffix with
      | [] -> ()
@@ -90,14 +103,10 @@ let main ~what ~suffix ~print =
       | [] -> Printf.printf "%s: %d of %d match\n" what matched total
       | path :: rest -> (
         let oracle = path ^ suffix in
-        if not (Sys.file_exists oracle) then begin
-          Printf.printf "%s: %d of %d match; %s has no oracle %s\n" what matched total path oracle;
-          exit 1
-        end;
         (* A crash or a failed invariant prints as a line, so the compare
            names the input it came from. *)
         let got =
-          try print (read path) with
+          try print (text path) with
           | Roc.Crash.Crash why -> "crash: " ^ why ^ "\n"
           | Invalid_argument why -> "invalid_arg: " ^ why ^ "\n"
         in

@@ -464,7 +464,7 @@ function main()
       if e.kind == "test only" and not tested then push(findings, d.place .. " " .. d.pattern .. ": allowed() says test only, but test/test_compiler.ml doesn't hold it") end
       counts[e.kind] = counts[e.kind] + 1
     elseif tested then
-      push(findings, d.place .. " " .. d.pattern .. ": only test/test_compiler.ml holds it; give it an oracle (" .. oracles_front_end_extra() .. "), or an allowed() entry with its reason")
+      push(findings, d.place .. " " .. d.pattern .. ": only test/test_compiler.ml holds it; give it an oracle (an input in test_programs/front-end-extra), or an allowed() entry with its reason")
     else
       push(findings, d.place .. " " .. d.pattern .. ": no oracle and no test holds it")
     end

@@ -226,7 +226,7 @@ live cells with start-up's in them (Canvas.sweep, vm/machine.ml), since
 that is what the program sees; so a new builtin moves such a log
 (`garbage_collection_heard.kava.log`).
 
-Beside the corpus, **this repository's own inputs**, `oracles/vm-extra/*.js`,
+Beside the corpus, **this repository's own inputs**, `test_programs/vm-extra/*.js`,
 for limits the corpus never reaches, each run as a console input (all its
 outputs): `core-library-forward.js` (`forward(10)` on the core library, a
 ReferenceError) and `callback-depth.js` (the 400-callback limit, which stops
@@ -239,7 +239,7 @@ version rule, against Roc's VM, which copies at every append) and
 `method_edges.js` (the string methods at their edges: empty texts, negative,
 past-the-end and NaN positions, empty phrases, a text built by appends, and
 multibyte text, ending at Roc's refusal of `toUpperCase` on it). Each input's first line says
-what it holds; the gate checks each is its copy under `vm-extra/`.
+what it holds; its outputs are under `oracles/vm/programs/vm-extra/`.
 
 **Canvas programs have no `.dump`.** js-dump parses on the core library only
 (JsDump.roc:34, `Parser.program_of(src, Core)`), and pointing it at the
@@ -610,7 +610,7 @@ change; port against one pinned commit per unit, as the middle does.
    by design (docs/builtins.md): the language is for useful arithmetic, so
    VALUES holds none there (1e20 and up are past every integer), and large numbers short of the
    extremes (2^32's and 2^53's neighbours, Fibonacci past 2^53) are held
-   end to end by oracles/vm-extra's fib-boundaries.js and big-neighbors.js.
+   end to end by test_programs/vm-extra's fib-boundaries.js and big-neighbors.js.
    *Done (the vm-numbers branch):* oracles/roc/NumberDump.roc and
    scripts/refresh_vm_numbers.shale write oracles/vm/numbers/ (20,334
    lines; two refreshes gave the same bytes), and

@@ -1,0 +1,13 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Index
+n	3	1	Name
+a	4	1	o
+a	4	2	Undeclared
+a	4	3	1	1
+n	3	2	Text
+a	5	1	#a
+a	3	3	1	2
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

@@ -37,13 +37,20 @@ let split path =
 
 let key path = match split path with Some (_, key) -> key | None -> invalid_arg ("Corpus.key: no layer's folder in " ^ path)
 
-(* The file holding the program whose outputs' stem is [path]. *)
+(* The file holding the program whose outputs' stem is [path]. Two inputs
+   are another output, read where it is: a text the front end holds of a
+   middle program (`<program>.kava.ExpectsAsCode.js`, `.ExpectsCut.js`),
+   kept in its layer's folder, so [path] itself; and a VM input that is a
+   middle program's strip (`<key>.kava.strip.js`), the middle's output. *)
 let source path =
   match split path with
   | None -> invalid_arg ("Corpus.source: no layer's folder in " ^ path)
   | Some (root, key) ->
     let tested = root ^ "test_programs/" ^ key in
-    if Sys.file_exists tested then tested else root ^ key
+    if Sys.file_exists path && not (Sys.is_directory path) then path
+    else if Filename.check_suffix key ".kava.strip.js" then root ^ "oracles/middle/programs/" ^ key
+    else if Sys.file_exists tested then tested
+    else root ^ key
 
 let read_source path = In_channel.with_open_bin (source path) In_channel.input_all
 

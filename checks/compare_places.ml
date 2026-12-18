@@ -14,15 +14,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every file under [folder] with a `<suffix>` oracle beside it, sorted. *)
-let rec inputs ~suffix folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then inputs ~suffix path
-         else if Filename.check_suffix name suffix then []
-         else if Sys.file_exists (path ^ suffix) then [ path ]
-         else [])
+(* Every input of [folder] with a `<suffix>` oracle, by its outputs'
+   stem (its text the program's one source, Corpus), sorted. *)
+let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
 
 (* What the oracle holds of a run: the places and `[exit 0]`, or the refusal
    and `[exit 1]`. *)
@@ -38,7 +32,7 @@ let () =
       List.filter_map
         (fun (path, oracle_path, library) ->
           let oracle = read oracle_path in
-          match port_places library (read path) with
+          match port_places library (Oracle_compare.text path) with
           | got when got = oracle -> None
           | got -> (
             match Oracle_compare.first_difference oracle got with

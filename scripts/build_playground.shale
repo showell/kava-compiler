@@ -19,7 +19,7 @@
 -- - js_samples.js, written here: the playground's JavaScript samples, in
 --   the page's order (oracles/vm/MANIFEST's `playground` lines, the order
 --   roc-js-interpreter's js/playground.shale sets), each from
---   oracles/vm/programs/playground_kava_programs/, its title its first
+--   test_programs/playground_kava_programs/, its title its first
 --   line's comment. The 2 Kava samples are left out: they wait for the
 --   middle's strip (U9).
 --
@@ -33,7 +33,7 @@ const NODE_WANT = "check: the playground's page under node"
 const BUILD_BOUND_MS = 580000
 const SITE = build_scratch() .. "/playground-site"
 const BUILT = build_scratch() .. "/playground-dune"
-const PROGRAMS = oracles_vm_programs() .. "/playground_kava_programs"
+const PROGRAMS = "test_programs/playground_kava_programs"
 const WEB = browser_playground_web()
 const WEB_FILES = {"index.html", "js_page.js", "js_painter.js", "js_memory.js", "ocaml_runner.js"}
 
@@ -53,7 +53,7 @@ function samples_module()
       push(items, "  { title: " .. json_write(sub(first, 4, #first)) .. ", name: " .. json_write(name) .. ", source: " .. json_write(source) .. console .. " },")
     end
   end
-  return "// Written by scripts/build_playground.shale from " .. oracles_vm_programs() .. "/playground_kava_programs/, in " .. oracles_vm_manifest() .. "'s order; not checked in.\nexport const SAMPLES = [\n" .. join(items, "\n") .. "\n];\n"
+  return "// Written by scripts/build_playground.shale from " .. PROGRAMS .. "/, in " .. oracles_vm_manifest() .. "'s order; not checked in.\nexport const SAMPLES = [\n" .. join(items, "\n") .. "\n];\n"
 end
 
 function main()

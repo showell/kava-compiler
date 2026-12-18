@@ -6,7 +6,7 @@
 (library
  (name oracle_compare)
  (modules oracle_compare)
- (libraries roc)
+ (libraries roc corpus)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The corpus (corpus.ml): where each program's one source is, and which

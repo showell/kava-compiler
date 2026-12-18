@@ -10,6 +10,10 @@
 -- see. Each check that fails stops the run; it prints one `ok   3 vm ...`
 -- line a check:
 --
+-- Each input is its outputs' stem; its text is the program's one source
+-- (checks/corpus.ml: test_programs/<key>, or a playground kava program's
+-- strip, the middle's output).
+--
 -- - counts: every console input has exactly its `.out`, `.counts` and
 --   `.every.counts`, every canvas input its `.log`, and nothing else is
 --   there but the places oracles; each output ends `[exit <code>]`; each
@@ -28,16 +32,10 @@
 -- - playground: each program the MANIFEST's `playground <kind> <file>` lines
 --   name has its oracle (`.out`, a kava program's strip's `.out`, a canvas
 --   program's `.log`);
--- - extras: oracles/vm-extra/*.js are the inputs under vm-extra/, byte for
---   byte;
--- - strips: the playground's kava strips here are oracles/middle's, byte for
---   byte.
 
 const WHO = "scripts/vm_oracles_gate.shale"
 const PROGRAMS = oracles_vm_programs()
 const MANIFEST = oracles_vm_manifest()
-const MIDDLE = oracles_middle()
-const EXTRA = oracles_vm_extra()
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
 const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
@@ -93,8 +91,7 @@ function check_counts()
   local start_up = nil
   local start_up_file = nil
   for i in sort(console) do
-    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".out is no input's") end
-    owned[i] = true
+    if not exists(corpus_source(i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".out is no program's (no " .. corpus_source(i) .. ")") end
     for o in CONSOLE_OUTPUTS do
       if not has_key(files, i .. o) then fail(WHO .. ": 3 vm counts: " .. i .. " has no " .. o) end
       owned[i .. o] = true
@@ -123,8 +120,7 @@ function check_counts()
     c.places = c.places + owned_places(files, owned, i, compiled, ".places")
   end
   for i in canvas do
-    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no input's") end
-    owned[i] = true
+    if not exists(corpus_source(i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no program's (no " .. corpus_source(i) .. ")") end
     owned[i .. ".log"] = true
     exit_of(i .. ".log")
     -- Every canvas input compiles (the refresh stops on one that doesn't):
@@ -151,18 +147,20 @@ end
 
 function check_refusals()
   local wrong = {}
-  local refused = sort(glob(PROGRAMS .. "/js/tests/refused/*.js"))
+  local refused = {}
+  for o in sort(glob(PROGRAMS .. "/js/tests/refused/*.js.out")) do push(refused, sub(o, 1, #o - #".out")) end
   for p in refused do
-    local why = stated(p, "// refused: ")
+    local why = stated(corpus_source(p), "// refused: ")
     if why == nil then
       push(wrong, p .. ": its first line states no refusal")
     elseif exit_of(p .. ".out") ~= "1" or last_said(p .. ".out") ~= "js: " .. why then
       push(wrong, p .. ".out: `" .. last_said(p .. ".out") .. "`, not `js: " .. why .. "` and exit 1")
     end
   end
-  local rails = sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js"))
+  local rails = {}
+  for o in sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js.log")) do push(rails, sub(o, 1, #o - #".log")) end
   for p in rails do
-    local why = stated(p, "// stops: ")
+    local why = stated(corpus_source(p), "// stops: ")
     if why == nil then
       push(wrong, p .. ": its first line states no stop")
     elseif exit_of(p .. ".log") ~= "1" or last_said(p .. ".log") ~= "js: " .. why then
@@ -208,38 +206,6 @@ function check_playground()
   return nil
 end
 
-function check_extras()
-  local sources = sort(glob(EXTRA .. "/*.js"))
-  local copies = sort(glob(PROGRAMS .. "/vm-extra/*.js"))
-  if #sources == 0 then fail(WHO .. ": 3 vm extras: no input under " .. EXTRA) end
-  if #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", but " .. #copies .. " under " .. PROGRAMS .. "/vm-extra: a new extra is copied there with its oracles written by hand") end
-  for p in sources do
-    local copy = PROGRAMS .. "/vm-extra/" .. basename(p)
-    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: an edited extra is copied again with its oracles edited by hand") end
-  end
-  print("ok   3 vm extras: " .. #sources .. " inputs of " .. EXTRA .. ", each its copy byte for byte")
-  return nil
-end
-
-function check_strips()
-  local differ = {}
-  local n = 0
-  for p in playground() do
-    if p.kind == "kava" then
-      n = n + 1
-      local here = PROGRAMS .. "/" .. p.file .. ".strip.js"
-      local there = MIDDLE .. "/programs/" .. p.file .. ".strip.js"
-      if read_or(here, "") ~= read_or(there, "-") then push(differ, here) end
-    end
-  end
-  if n == 0 then fail(WHO .. ": 3 vm strips: the MANIFEST names no kava program") end
-  if #differ > 0 then fail(WHO .. ": 3 vm strips: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s") end
-  print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte")
-  return nil
-end
-
 check_counts()
 check_refusals()
 check_playground()
-check_extras()
-check_strips()

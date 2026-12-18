@@ -1417,7 +1417,7 @@ each oracle line to the one most specific declared text that matches it
 whole (a tie fails), so its counts are true: the "110 in an oracle"
 above had counted name_here's "expected .*, found .*" by other sites'
 lines. name_here's reachable "expected" text has an oracle now
-(oracles/front_end/extra/parser-name-to-declare-missing.js, beside its near miss),
+(now test_programs/front-end-extra/parser-name-to-declare-missing.js, beside its near miss),
 so the counts are again 113 declared, 110 in an oracle, 2 test only, 1
 never, each now owned.
 

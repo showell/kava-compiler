@@ -6,21 +6,23 @@ compiler's intended behaviour; roc-js-interpreter's programs seeded them,
 and they are this repository's own:
 
 - `front_end/`: the front end's (the lexer, parser and resolver);
-- `middle/`, with `found-extra/`: the middle layers';
-- `vm/`, with `vm-extra/`: the bytecode compiler's and the VM's;
+- `middle/`: the middle layers';
+- `vm/`: the bytecode compiler's and the VM's;
 - `wasm/`: the wasm backend's, behaviour rather than bytes.
 
 A deliberate edit to an oracle is a normal commit (below).
 
 ## The corpus is ours
 
-Every program the gates compare has its copy here, under
-`front_end/inputs` and `*/programs`, and no gate reads
-roc-js-interpreter. New tests are written in this repository, never in
-roc-js-interpreter: a new program goes in its layer's own-inputs folder
-(`front_end/extra`, `found-extra`, `vm-extra`), which the layer's gate
-holds its copy to. The wasm layer has no such folder yet; its first new
-test makes one.
+Every program the gates compare lives once, in `test_programs/<key>` (or
+at the root for a benchmark the races run, checks/corpus.ml), and the
+layers' folders here hold its outputs only, each at
+`<layer folder>/<key><suffix>` (Steve 12-18: "The problem is that there
+are two copies of something. The solution is to have one copy."). No gate
+reads roc-js-interpreter. New tests are written in this repository: a new
+program goes in its own folder of `test_programs/` (`front-end-extra`,
+`found-extra`, `vm-extra`, `wasm/plants`), its outputs in each layer that
+holds it. scripts/one_copy.shale holds that.
 
 ## Where they came from
 
@@ -67,28 +69,30 @@ yet, is held as a later layer, and the port prints its own outcome.
 What the front end prints for the parser's corpus, seeded from
 roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
 
-- `front_end/inputs/` mirrors roc-js-interpreter's folders. Each input is a file
-  whose name ends in `.js`, and beside it is its oracle, `<input>.tree`:
+- `front_end/inputs/` mirrors roc-js-interpreter's folders. Each input is a
+  program whose name ends in `.js` (its text test_programs/<key>), and its
+  oracle is `front_end/inputs/<key>.tree`:
   kava's `tree` mode on the input's text, the resolved tree or the first
   fault (format `kava-tree 1`, in the header of roc-js-interpreter's
   `js/roc/AstLines.roc`). The token (`.tokens`) and unresolved-tree
   (`.tree-unresolved`) oracles retired once the layer after each matched
   its own (docs/GATES.md); kava's modes for them stay.
-- A `.js` input is the test file itself, copied.
 - A `.kava` program gives the texts its parser reads (kava's `blanked`
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
-  `<program>.kava.ExpectsCut.js` when that text differs. A program with
+  `<program>.kava.ExpectsCut.js` when that text differs, kept here (each
+  is an output of the program, and an input of the front end). A program with
   one text (no `expect` in it) is listed in `front_end/MANIFEST` as `one-text`.
-- `front_end/extra/` holds this repository's own inputs, written by hand for paths
+- `test_programs/front-end-extra/` holds this repository's own inputs, written by hand for paths
   the corpus never takes: one small `.js` per fault path of Lexer.roc
   (`lexer-*`; all the corpus's faults come from the parser), a few lexer
   rules no corpus input holds (a `\r\n` line break, a tab's column, an
   accepted `\0` escape beside the refused `\01`, a string the text's end
   cuts off beside one a newline does), and one per
   parser or class refusal the corpus never raises (`parser-*`, `class-*`),
-  each beside its accepted near miss (`<name>-near-miss.js`). The refresh
-  copies each to `front_end/inputs/extra/` and writes its oracle beside it, as for
-  any input; each holds its fault, with its position. Two
+  each beside its accepted near miss (`<name>-near-miss.js`, each its own
+  program, never another's bytes); their oracles are under
+  `front_end/inputs/front-end-extra/`, as for any input; each holds its
+  fault, with its position. Two
   paths share the why "a string that never ends" (a newline or the end in
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which
@@ -111,11 +115,11 @@ outcome, edited by hand, its reason in the commit.
   file git tracks under the corpus folders the MANIFEST's `source` lines
   name (kava/tests with its subfolders, the benchmark, playground and
   canvas programs, kava/lib, the squares race, x86/tests and wasm/tests),
-  copied as `<path>`; and `middle/programs/found-extra/` holds copies of
-  this repository's `found-extra/*.kava`, programs written to exercise the
+  by its key; and `middle/programs/found-extra/` holds the outputs of
+  this repository's `test_programs/found-extra/*.kava`, programs written to exercise the
   ownership rules on purpose (a refusal at each of U3's steps, named
   `<refusal>.kava`, beside its accepted `<refusal>-near-miss.kava`, as
-  `front_end/extra/` names them), with the same files beside each.
+  `front-end-extra` names them).
 - Beside each, for each mode, `strip` and `checked`: `<path>.<mode>.js`,
   kava's JavaScript when it exits 0, or `<path>.<mode>.refusal`, its line
   `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the
@@ -150,7 +154,7 @@ the command printed, then a line `[exit <code>]`.
 - `vm/programs/` mirrors roc-js-interpreter's folders. The console inputs
   are js/tests/*.js, js/tests/refused/*.js, the playground's console
   programs, and its kava programs as kava strips them
-  (`<name>.kava.strip.js`, from `middle/`); beside each, `.out` (js-vm),
+  (`<name>.kava.strip.js`, the middle's output, read there); for each, `.out` (js-vm),
   `.counts` and `.every.counts` (js-vm's `--counts` lines, on the doubling
   schedule and collecting at every allocation: `js-vm start-up: cells <n>
   live <n>`, what the builtins take before the first step, then the
@@ -168,9 +172,9 @@ the command printed, then a line `[exit <code>]`.
   (equal to roc-js-interpreter's golden, which the refresh checks), and
   js/tests/canvas_rails, each with its `.log` at 3 frames (and its
   `.canvas-places` likewise).
-- `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this
-  repository's own console inputs for limits the corpus never reaches
-  (docs/VM.md, section 3), with the console outputs each.
+- `vm/programs/vm-extra/` holds the console outputs of
+  `test_programs/vm-extra/*.js`, this repository's own console inputs for
+  limits the corpus never reaches (docs/VM.md, section 3).
 - `vm/MANIFEST` lists the playground's programs (`playground <kind>
   <file>`), in the page's order.
 
