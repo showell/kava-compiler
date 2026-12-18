@@ -77,6 +77,7 @@ type context = {
   mutable temporaries : Ir.reference list;  (* the statement's strings dropped at its end (String_counts' Drop_after), newest first *)
   mutable scopes : Ir.reference list list;  (* each open scope's counted strings, innermost first: a Holding local's register, a Held value's *)
   mutable copy_depth : int;  (* inside an inlined copy: the scopes open at its entry, which its return leaves open *)
+  mutable statement_root : expression option;  (* the expression an expression statement or a for's update runs for its effect: the one place an assignment or a step compiles *)
 }
 
 (* x86's If_conversion budget: an integer's and a boolean's truth are a
@@ -439,6 +440,14 @@ let appended_right ctx (e : expression) : expression option =
   | Some { in_place = true; _ }, Assign { operator = Set; value = Binary { operator = Add; right; _ }; _ } -> Some right
   | _ -> None
 
+(* Whether an assignment's [target] holds a string: a string name, or a
+   string[]'s item. *)
+let is_text_target ctx (target : target) : bool =
+  match target with
+  | To_name (_, Local { binding; _ }, _) -> Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text
+  | To_index { receiver; _ } -> Node_kinds.natural ctx.facts receiver = Some (Value_kind.Array Kava_types.Text)
+  | _ -> false
+
 (* Whether [receiver] is a string[] (its items counted). *)
 let is_text_array ctx (receiver : expression) : bool = Node_kinds.natural ctx.facts receiver = Some (Value_kind.Array Kava_types.Text)
 
@@ -492,6 +501,12 @@ and lowered ctx (e : expression) : value =
   let facts = ctx.facts in
   (match expression_place e with Some p -> ctx.place <- Some p | None -> ());
   match e with
+  (* A string's assignment inside an expression: the memory facts read
+     none (String_counts gives its value no unit and its name no value),
+     and wasm refuses every assignment used as a value. An integer's, a
+     boolean's or a number's holds no string, and compiles. *)
+  | Assign { target; _ } when is_text_target ctx target && not (match ctx.statement_root with Some root -> root == e | None -> false) ->
+      refuse "a string assignment used as a value" (expression_place e)
   | Number _ -> (
       match Node_kinds.literal facts e with
       | { kind = Value_kind.Integer; value } -> Known (Int64.of_float value)
@@ -1298,9 +1313,9 @@ and declared ctx (d : declarator) =
 (* [e] for its effect alone, its value unread: a step in its prefix form,
    so no copy of the value before is kept. *)
 and effect ctx (e : expression) =
-  match e with
-  | Update u -> ignore (expression ctx (Update { u with fixity = Prefix }))
-  | _ -> ignore (expression ctx e)
+  let e = match e with Update u -> Update { u with fixity = Prefix } | _ -> e in
+  ctx.statement_root <- Some e;
+  ignore (expression ctx e)
 
 and labelled ctx label =
   match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
@@ -1342,8 +1357,13 @@ and statement ctx (s : statement) =
   | While { test; body; order = Test_first; labels } -> loop ctx s ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
   | While { test; body; order = Test_after; labels } -> loop ctx s ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
   | For { init; test; update; body; labels; _ } ->
+      (* Its own scope: a Holding name its init declares is the loop's, dropped
+         where the loop ends, never by a scope around it on a path that
+         skipped the loop. *)
+      scope_entered ctx;
       statement ctx init;
-      loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
+      loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None;
+      scope_left ctx
   | Block_statement { statements; _ } ->
       scope_entered ctx;
       List.iter (statement ctx) statements;
@@ -1692,6 +1712,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       temporaries = [];
       scopes = [ [] ];
       copy_depth = 0;
+      statement_root = None;
     }
   in
   let function_graph (binding, (definition : declared_function)) =

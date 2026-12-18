@@ -287,6 +287,26 @@ let () =
   check "the counts free every string: 100,000 passes in a 1 MB heap" (ran ~heap_cap:1_000_000L counted_strings) expected;
   check "the counts under the poison check build" (ran ~poison:true counted_strings) expected
 
+(* The step 10 review's findings: an assignment used as a value is
+   refused (the memory facts read none, and wasm refuses it), its near
+   miss an assignment of its own; and a for's init a scope of its own, so
+   a Holding name it declares is dropped where the loop ends, never on a
+   path that skipped the loop. *)
+let () =
+  check "refused: a string assignment used as a value"
+    (refused_with "function f(): void {\n  let s: string = \"a\" + String(1);\n  console.log(s, s = \"q\");\n}\nf();" "a string assignment used as a value")
+    "not compiled yet: a string assignment used as a value;";
+  check "near miss: the assignment its own statement"
+    (ran ~poison:true "function f(): void {\n  let s: string = \"a\" + String(1);\n  console.log(s);\n  s = \"q\";\n  console.log(s);\n}\nf();")
+    "a1\nq\n[exit 0]";
+  check "a for's init in its own scope, under a brace-less if"
+    (ran ~poison:true "function f(n: i64): void {\n  if (n > 0) for (let s: string = \"a\"; s.length < 3; s += \"b\") console.log(s);\n}\nf(1);\nf(0);\nf(2);")
+    "a\nab\na\nab\n[exit 0]";
+  check "a for's init in its own scope: a brace-less for in a loop, 100,000 trips in a 1 MB heap"
+    (ran ~heap_cap:1_000_000L
+       "function g(): i64 {\n  let n: i64 = 0;\n  for (let k: i64 = 0; k < 100000; k++) for (let s: string = \"a\" + String(k); s.length < 8; s += \"b\") n += 1;\n  return n;\n}\nconsole.log(g());")
+    "211110\n[exit 0]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
