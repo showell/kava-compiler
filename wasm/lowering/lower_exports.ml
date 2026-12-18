@@ -244,10 +244,9 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
 let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.expression list, refusal) result =
   if not (Program_facts.is_exported facts) then Ok []
   else begin
-    (* A module with exports keeps every record an object (Program_module).
-       The whole program's call graph finds what the exports reach; the
+    (* The whole program's call graph finds what the exports reach; the
        frames' walk then reads those functions alone. *)
-    let values = Value_records.none in
+    let values = Value_records.of_program read facts in
     let whole = Escapes.of_program read facts ~values in
     let reached = Hashtbl.create 16 in
     let rec visit = function

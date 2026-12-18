@@ -33,7 +33,7 @@ let decided ?(exports = []) text =
       let liveness = Liveness.of_program read facts escapes in
       let exported : bool = exports <> [] in
       let inlining =
-        Wasm_inlining.decided facts read.compilers_tree ~values:(if exported then Value_records.none else Value_records.of_program read facts)
+        Wasm_inlining.decided facts read.compilers_tree ~values:(Value_records.of_program read facts)
           ~frees:(if exported then None else Some (escapes, passes, scalars))
           ~owner_functions:(if exported then [] else Owned_frees.owner_functions owned)
       in

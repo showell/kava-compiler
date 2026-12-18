@@ -420,7 +420,10 @@ let rec flat_form t (e : expression) =
       Nodes.replace t.flat_forms e b;
       b
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
+let rec of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
+  if Program_facts.is_exported facts then none else of_walked read facts
+
+and of_walked (read : Kava_program.read) (facts : Program_facts.t) : t =
   let t = empty (Some facts) in
   let w = { w = t; facts_w = facts; near = None; met = [] } in
   (* Every function's parameters and result are met, used or not. *)

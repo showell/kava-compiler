@@ -73,7 +73,9 @@ val none : t
 val widest : int
 
 (* The one entry: one walk of the program's tree, then the sets' fixed
-   point. *)
+   point; [none] for a module with exports, whose boundary keeps every
+   record an object (the one home of that rule: every backend's caller
+   asks here). *)
 val of_program : Kava_program.read -> Program_facts.t -> t
 
 (* Whether [kind] is a record of a value set: the one function that maps
