@@ -69,7 +69,9 @@ type context = {
 
 (* x86's If_conversion budget: an integer's and a boolean's truth are a
    test and a setcc, cheap on every path (a number's joins in X3). *)
-let budget : If_conversion.budget = { light_truths = (function Value_kind.Boolean | Integer -> true | _ -> false) }
+(* No guarded reads until x86 maps its guard word (the X3 design's 1b and
+   section 4): a false guard's address must be readable. *)
+let budget : If_conversion.budget = { light_truths = (function Value_kind.Boolean | Integer -> true | _ -> false); guarded_reads = false }
 
 let constant_kind ctx binding =
   Option.map (fun (c : Constant_bindings.constant) -> c.kind) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding)

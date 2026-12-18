@@ -17,7 +17,7 @@
    local Lower.truth takes is not given back when the span is rewound, so
    leaving it to the measure would leave a dead local in the module. *)
 let budget : If_conversion.budget =
-  { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ | Map _ | Set _ -> false) }
+  { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ | Map _ | Set _ -> false); guarded_reads = true }
 
 (* The most instructions the light parts of one converted expression may
    run on every path: measured against fib's carry (two literals, 2) and

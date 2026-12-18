@@ -45,8 +45,9 @@
    receiver that could still be 0 before its first write would break it.
    The tree's shape bounds its cost on wasm (Converted_spans'
    most_guarded_instructions), so the plan is made from the tree alone (a
-   second lowering of the read would meet its trap twice); no budget field
-   lets a backend decline it yet (docs/X86.md, owed before X3).
+   second lowering of the read would meet its trap twice). A backend that
+   can't yet keep the obligation declines the form by its budget's
+   [guarded_reads] (x86 until its guard word, the X3 design's 1b).
 
    [planned_step] is the statements' entry: `if (c) x++` (or x--), x an
    integer in a local of the target's, written as x + c (x - c) with the
@@ -62,8 +63,10 @@ type plan =
   | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then their and *)
 
 (* A backend's budget for the light parts (the header): [light_truths], the
-   kinds whose `!` is cheap enough to run on every path. *)
-type budget = { light_truths : Value_kind.t -> bool }
+   kinds whose `!` is cheap enough to run on every path; [guarded_reads],
+   whether it keeps a guarded read's obligation (the header), so
+   `g && a[k]` may be planned a Guarded_read. *)
+type budget = { light_truths : Value_kind.t -> bool; guarded_reads : bool }
 
 let is_scalar (kind : Value_kind.t option) : bool =
   match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> false
@@ -132,7 +135,7 @@ let is_guardable_read facts ~constant_kind ~is_proved_read (e : expression) : bo
 let planned (facts : Program_facts.t) census ~(budget : budget) ~constant_kind ~is_proved_read ~(kind : Value_kind.t) (e : expression) =
   match e with
   | Logical ((And | Or), _, right) when is_light facts census ~budget ~constant_kind right -> Combined
-  | Logical (And, _, right) when is_guardable_read facts ~constant_kind ~is_proved_read right -> Guarded_read
+  | Logical (And, _, right) when budget.guarded_reads && is_guardable_read facts ~constant_kind ~is_proved_read right -> Guarded_read
   | Conditional (_, yes, no) when is_scalar (Some kind) ->
       if is_literal kind 1 yes && is_literal kind 0 no then Integer_of_test { negated = false }
       else if is_literal kind 0 yes && is_literal kind 1 no then Integer_of_test { negated = true }

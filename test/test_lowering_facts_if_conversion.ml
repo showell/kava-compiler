@@ -72,7 +72,7 @@ let planned_with ~light_truths text =
       | None -> "no logical"
       | Some e -> (
           match
-            Lowering_facts.If_conversion.planned facts census ~budget:{ light_truths } ~constant_kind:(fun _ -> None)
+            Lowering_facts.If_conversion.planned facts census ~budget:{ light_truths; guarded_reads = true } ~constant_kind:(fun _ -> None)
               ~is_proved_read:(fun _ -> false) ~kind:Lowering_facts.Value_kind.Boolean e
           with
           | Branch -> "Branch"
