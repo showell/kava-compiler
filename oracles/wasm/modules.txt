@@ -240,6 +240,9 @@ oracles/wasm/extra/reassigned-nested-free.kava	20766 bytes, md5 24969dd15f7be601
 oracles/wasm/extra/reassigned-nested-kept.kava	23472 bytes, md5 3e52088b776e478a12ca36e4600ec504
 oracles/wasm/extra/risk-arg-sibling.kava	19468 bytes, md5 1d0246ad06edf6e6af355af30e96f862
 oracles/wasm/extra/risk-global-arg.kava	18464 bytes, md5 c6135324c3be0dfea1ffa0bd183c9b7e
+oracles/wasm/extra/scalar-field-trap.kava	13495 bytes, md5 9f0f3ebf2b23d844b4783a4bbcb4bce4
+oracles/wasm/extra/scalar-near-misses.kava	19411 bytes, md5 cb17de789932601e1cd29d5fe39c8781
+oracles/wasm/extra/scalar-replaced.kava	21372 bytes, md5 029e4e41c3dbb61945f2b49016862798
 oracles/wasm/extra/set-has-built-keys.kava	21654 bytes, md5 a3ce3907d5b58ce67a8acf584d16243c
 oracles/wasm/extra/set-walk-live-string.kava	21945 bytes, md5 eac774ec3d26a33cc46091f8e1b81eec
 oracles/wasm/extra/short-circuit.kava	13580 bytes, md5 3ebd722f8d990b39601e47c31124c903

@@ -1,0 +1,41 @@
+// Scalar replacement's plant (W8's L5): each object literal here is
+// replaced, its fields wasm locals. Read, set, `+=`, `++` and `--` either
+// way round as values, copies through plain names, a key written twice, a
+// field holding an array, a string field's `+=`, and a literal made each
+// pass of a loop.
+function steps(n: i32): i32 {
+  const o: { x: i32, y: i32 } = { x: n, y: 2 };
+  const q: { x: i32, y: i32 } = o;
+  q.x = q.x + 1;
+  o.y++;
+  o.x += 3;
+  const a: i32 = o.x++;
+  const b: i32 = ++q.y;
+  const c: i32 = o.y--;
+  return o.x + q.y + a * 100 + b * 10000 + c;
+}
+function texts(n: i32): string {
+  const t: { s: string, k: number, on: boolean } = { s: "a", k: 0.5, on: false };
+  for (let i: i32 = 0; i < n; i++) {
+    t.s += "b" + i;
+    t.k = t.k * 2;
+    t.on = !t.on;
+  }
+  return t.s + " " + t.k + " " + (t.on ? "on" : "off");
+}
+function held(n: i32): i64 {
+  const xs: i32[] = [n, n + 1];
+  const p: { arr: i32[], k: i32 } = { arr: xs, k: n };
+  p.arr.push(7);
+  return p.arr[2] + p.k + p.arr.length;
+}
+function passes(n: i32): number {
+  let t: number = 0;
+  for (let i: i32 = 0; i < n; i++) {
+    const p: { x: i32, y: number } = { x: i, y: toNumber(i) / 2 };
+    t = t + toNumber(p.x) + p.y;
+  }
+  return t;
+}
+const twice: { a: i32, b: i32 } = { a: 1, b: 2, a: 3 };
+console.log(steps(4), texts(3), held(5), passes(10), twice.a, twice.b);

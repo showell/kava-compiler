@@ -240,6 +240,9 @@ oracles/wasm/extra/reassigned-nested-free.kava	8 traps: 1 checked, 5 kept, 2 eli
 oracles/wasm/extra/reassigned-nested-kept.kava	13 traps: 0 checked, 8 kept, 5 elided
 oracles/wasm/extra/risk-arg-sibling.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/extra/risk-global-arg.kava	4 traps: 3 checked, 0 kept, 1 elided
+oracles/wasm/extra/scalar-field-trap.kava	2 traps: 1 checked, 0 kept, 1 elided
+oracles/wasm/extra/scalar-near-misses.kava	6 traps: 5 checked, 0 kept, 1 elided
+oracles/wasm/extra/scalar-replaced.kava	20 traps: 16 checked, 2 kept, 2 elided
 oracles/wasm/extra/set-has-built-keys.kava	7 traps: 2 checked, 0 kept, 5 elided
 oracles/wasm/extra/set-walk-live-string.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided

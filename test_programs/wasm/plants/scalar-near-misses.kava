@@ -1,0 +1,53 @@
+// Scalar replacement's near misses (W8's L5): each object literal here
+// misses one condition and stays allocated, and each prints what the heap
+// object's sharing makes it print.
+function g(p: { x: i32 }): i32 {
+  return p.x;
+}
+function made(n: i32): { x: i32 } {
+  const o: { x: i32 } = { x: n };
+  return o;
+}
+function identity(n: i32): i32 {
+  const o: { x: i32 } = { x: n };
+  const q: { x: i32 } = o;
+  q.x = 5;
+  return (q === o ? 100 : 0) + o.x;
+}
+function passed(n: i32): i32 {
+  const o: { x: i32 } = { x: n };
+  o.x = o.x + 1;
+  return g(o);
+}
+function stored(n: i32): i32 {
+  const o: { x: i32 } = { x: n };
+  const a: { x: i32 }[] = [o];
+  a[0].x = 9;
+  return o.x;
+}
+function two(n: i32): i32 {
+  let o: { x: i32 } = { x: n };
+  if (n > 1) o = { x: 2 };
+  return o.x;
+}
+function loopTwo(n: i32): i32 {
+  let t: i32 = 0;
+  for (let i: i32 = 0; i < n; i++) {
+    const p: { x: i32 } = { x: i };
+    const q: { x: i32 } = p;
+    q.x = q.x + 1;
+    t = t + p.x;
+  }
+  return t;
+}
+function tested(n: i32): i32 {
+  const o: { x: i32 } = { x: n };
+  if (o) return o.x;
+  return 0;
+}
+const shared: { x: i32 } = { x: 1 };
+function readsShared(): i32 {
+  return shared.x;
+}
+shared.x = 4;
+console.log(identity(3), passed(3), stored(3), two(3), loopTwo(4), tested(3), made(6).x, readsShared());
