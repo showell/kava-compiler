@@ -37,8 +37,8 @@
 -- It builds first (dune build), so the printers are the source's.
 --
 -- Then it prints every changed line (git diff), refuses if any path
--- outside the planned ones moved, and runs scripts/oracle_edit.shale with
--- the same count, which recounts the digests and MANIFEST counts.
+-- outside the planned ones moved, and runs the middle, VM and wasm oracle
+-- gates.
 
 const WHO = "scripts/oracle_regen.shale"
 const PRINT = {"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
@@ -203,7 +203,9 @@ for n in lines(untracked) do
   end
 end
 for m in moved do print("changed: " .. m) end
-print(WHO .. ": " .. #programs .. " programs, " .. #moved .. " paths changed; recounting")
-local use_edit = run({"shale", "scripts/oracle_edit.shale", "files=" .. files}, {timeout_ms = 1800000, tail = 40, want = "oracle-edit: the recount after a regeneration, oracle_edit.shale itself"})
-print(use_edit.out)
-if use_edit.code ~= 0 then fail(WHO .. ": scripts/oracle_edit.shale failed (above)") end
+print(WHO .. ": " .. #programs .. " programs, " .. #moved .. " paths changed; the oracle gates")
+for gate in {"scripts/middle_oracles_gate.shale", "scripts/vm_oracles_gate.shale", "scripts/wasm_oracles_gate.shale"} do
+  local g = run({"shale", gate}, {timeout_ms = 600000, tail = 40})
+  print(g.out)
+  if g.code ~= 0 then fail(WHO .. ": " .. gate .. " failed (above)") end
+end

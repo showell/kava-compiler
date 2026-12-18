@@ -50,8 +50,8 @@
 ; Its libraries are listed again in browser/compares/dune, the browser
 ; build of three of these compares; change the two together.
 (executables
- (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found compare_proved compare_strips)
- (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found handover_census compare_proved compare_strips)
+ (names compare_resolved_trees check_token_invariants check_tree_invariants fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found compare_proved compare_strips)
+ (modules compare_resolved_trees check_token_invariants check_tree_invariants fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found handover_census compare_proved compare_strips)
  (libraries corpus compiler vm roc oracle_compare vm_commands middle tree_invariants strip_refusals oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

@@ -1,29 +1,3 @@
-kava-vm-oracles 1
-commit	13fc2eb6e5129bdf383930293d0ee8503452a124
-branch	master
-js-vm	757eb71c8a39eec4
-js-canvas	d855892ad688c040
-inputs	215
-files	1005
-digest	8625650457a3cc0da8f1185776a2d0a7
-out-exit-0	93
-out-exit-1	109
-counts	158
-counts-none	44
-logs	7
-rails	6
-extras	15
-playground-kava	2
-playground-console	9
-playground-canvas	7
-middle-commit	13fc2eb6e5129bdf383930293d0ee8503452a124
-middle-digest	a4bc53953b4ff083eda11ead38a43374
-strips-watched	kava/roc
-places-dump	2fffcc41cf3e71c3
-places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8
-places-printer	oracles/roc/BytecodePlaces.roc	fb4bd3ed1e9030061606a03f193eeb0ad7bca5d0
-places	158
-canvas-places	13
 playground	kava	playground_kava_programs/types_contracts_and_cost_claims.kava
 playground	kava	playground_kava_programs/shopping_cart_ownership.kava
 playground	console	playground_kava_programs/all_features_city_day.kava
@@ -42,9 +16,3 @@ playground	console	playground_kava_programs/word_count.kava
 playground	console	playground_kava_programs/quicksort.kava
 playground	console	playground_kava_programs/timers.kava
 playground	console	playground_kava_programs/maps_patterns_and_errors.kava
-watched	js/roc
-watched	roc-version
-source	js/tests
-source	playground_kava_programs
-source	playground_canvas_goldens
-source	js/playground.shale

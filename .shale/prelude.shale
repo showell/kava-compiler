@@ -13,7 +13,6 @@ function browser_playground_web() return "browser/playground/web" end
 function build_scratch() return "build:scratch" end
 function checks_dir() return "checks" end
 function checks_linear_time() return "checks/linear_time" end
-function oracle_digest_exe() return "checks/oracle_digest.exe" end
 function commands_dir() return "commands" end
 function oracles_root() return "oracles" end
 function oracles_found_extra() return "test_programs/found-extra" end
@@ -23,7 +22,6 @@ function oracles_front_end_manifest() return "oracles/front_end/MANIFEST" end
 function oracles_front_end_extra() return "oracles/front_end/extra" end
 function oracles_front_end_inputs() return "oracles/front_end/inputs" end
 function oracles_middle() return "oracles/middle" end
-function oracles_middle_manifest() return "oracles/middle/MANIFEST" end
 function oracles_middle_programs() return "oracles/middle/programs" end
 -- A program's one source (checks/corpus.ml's rule, in Shale), by its
 -- outputs' stem under a layer whose sources have moved to the corpus:
@@ -53,18 +51,16 @@ end
 function scratch_wasm_corpus(name)
   local scratch = fresh_dir("scratch:", name)
   for d in {"/oracles", "/oracles/wasm", "/oracles/wasm/extra", "/oracles/wasm/programs", "/test_programs", "/test_programs/wasm", "/test_programs/wasm/plants"} do mkdir(scratch .. d) end
-  create(scratch .. "/oracles/wasm/MANIFEST", "runs\t0\n")
+  create(scratch .. "/oracles/wasm/MANIFEST", "")
   return {root = scratch .. "/oracles/wasm", plants = scratch .. "/test_programs/wasm/plants"}
 end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
 function oracles_programs_extra_inputs() return "oracles/programs-extra/inputs" end
-function oracles_roc() return "oracles/roc" end
 function oracles_vm() return "oracles/vm" end
 function oracles_vm_extra() return "oracles/vm-extra" end
 function oracles_vm_manifest() return "oracles/vm/MANIFEST" end
 function oracles_vm_goldens() return "oracles/vm/goldens.txt" end
 function oracles_vm_numbers() return "oracles/vm/numbers" end
-function oracles_vm_numbers_manifest() return "oracles/vm/numbers/MANIFEST" end
 function oracles_vm_programs() return "oracles/vm/programs" end
 function oracles_wasm() return "oracles/wasm" end
 function oracles_wasm_manifest() return "oracles/wasm/MANIFEST" end
@@ -72,6 +68,5 @@ function oracles_wasm_census() return "oracles/wasm/census.txt" end
 function oracles_wasm_programs() return "oracles/wasm/programs" end
 function oracles_wasm_refusals() return "oracles/wasm/refusals.txt" end
 function oracles_wasm_runtime() return "oracles/wasm/runtime" end
-function oracles_wasm_runtime_manifest() return "oracles/wasm/runtime/MANIFEST" end
 function oracles_wasm_runtime_oracle() return "oracles/wasm/runtime/oracle" end
 function oracles_wasm_runtime_text() return "oracles/wasm/runtime/oracle/runtime.txt" end

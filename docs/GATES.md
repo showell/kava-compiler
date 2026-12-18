@@ -45,7 +45,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds | under a second | always |
-| 3. Oracle compare | the port disagreeing with its oracles on any corpus input; an oracle edited and not recounted; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the hand reader's facts disagreeing with `kava-reader 1`, or its strip text or refusal with kava's; the hand ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with its oracles on any corpus input; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the hand reader's facts disagreeing with `kava-reader 1`, or its strip text or refusal with kava's; the hand ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with their oracles; the VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -96,14 +96,10 @@ gate 3's fault-text inventory holds that: all but three of 113. Two are
 takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
-**3. Oracle compare.** First the digest: `checks/oracle_digest.exe` hashes
-every file under `oracles/front_end/inputs` and `oracles/front_end/extra` (its path relative to its folder, and bytes;
-so an extra input edited and not refreshed fails too, and a moved folder changes no digest; the scripts name each
-folder only through `.shale/prelude.shale`), and the gate fails
-unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
-`oracles/front_end/MANIFEST`, so an input or oracle edited, added or taken away and
-not recounted (scripts/oracle_edit.shale) is caught before anything is compared; the files counted must be the
-manifest's `files` too. Then, for each input under `oracles/front_end/inputs`, the
+**3. Oracle compare.** The oracles are golden files (oracles/README.md):
+each is held byte for byte, so an edit to one is a diff the commit
+explains; the digests and counts that guarded the seeding retired with it
+(Steve, 12-18). For each input under `oracles/front_end/inputs`, the
 OCaml port prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`checks/compare_resolved_trees.exe`,
@@ -112,9 +108,8 @@ oracle). On a mismatch it names the oracle file, the line number where
 they first differ, and that line from each side. It stops at
 the first file that fails and says how many passed before it. It refuses
 a folder holding any file that is neither an input nor an input's oracle
-(an orphan). The gate fails unless the inputs compared are as many as
-`oracles/front_end/MANIFEST`'s `inputs` line says, that is above 0, and every one
-matched.
+(an orphan). The gate fails unless every input compared matched, and
+there was one.
 
 Then **the token invariants**, which need no oracle
 (`checks/check_token_invariants.exe`, its header states each rule): every
@@ -253,73 +248,39 @@ Then **the middle layers' oracles** (`scripts/middle_oracles_gate.shale`,
 about 0.5 s, most of it two walks of `oracles/middle/programs`)
 (docs/MIDDLE.md): kava's `strip` and `checked` output, or its refusal, and
 the `kava-found 1` oracle, for each `.kava` program of the corpus, written
-by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
-(oracles/README.md). Six checks, each planted by hand when written:
-- *The digest*: `checks/oracle_digest.exe` over `oracles/middle/programs`
-  must give the MANIFEST's `files` and `digest` (planted: a line appended
-  to one `.checked.js`; failed, naming the refresh).
+into `oracles/middle/` when they were seeded (oracles/README.md). Five
+checks, each planted by hand when written:
 - *The stated refusals*: each `kava/tests/refused` program's oracle, in
   both modes, must be exactly `kava: ` and the refusal its first line
   states (`// refused: <why> (line <n>, column <n>)`), so the oracles agree
   with what kava/programs.shale holds kava to (planted: one `.strip.refusal`
-  rewritten, the digest made to agree; failed, naming both texts).
-- *The counts*: every program has exactly one output a mode, every output
-  its program, and the programs and each mode's JavaScript outputs and
-  refusals are the MANIFEST's counts (planted: one `.checked.js` removed,
-  the digest made to agree, failed naming the program; `strip-js` misstated
-  in the MANIFEST, failed naming both counts). They count each program's
-  `.found` too (one a program; Found, and refused per step, as the
-  MANIFEST's `found-found` and `found-refused` lines say), and read each
-  back by the format (scripts/found_format.shale: a refusal's one line of
-  five fields; a Found's four sections in order, each count its items,
-  numbered 0 to n-1, of the format's fields), which the refresh also
-  checks before it writes one (planted: a stripped program's `.found` made
-  a refusal, digest check off, failed naming both counts; the format's own
-  first run caught its author's miscount of an append's fields).
-- *The found printer*: `oracles/roc/FoundLines.roc`'s git hash is the
-  MANIFEST's `printer` line, so the `.found` oracles are the committed
-  printer's output; the refresh refuses a printer with uncommitted changes
-  (planted: a line added to the printer; failed, naming the refresh). Its
-  steps are `KavaProgram.found_of`, the prefix `KavaProgram.read` goes on
-  from, so they have one home in kava; the refresh holds
-  `KavaProgram.Step`'s tags, the order of `found_of`'s `at_step` calls,
-  and the printer's `step_word` to `FOUND_STEPS`, in order, before it
-  seeds (scripts/found_format.shale's `step_words_drift`;
-  checks/compare_found.ml ranks steps by that order; planted when this
-  gate held it: two tags swapped, two `at_step` calls swapped with the
-  union unmoved, a word misspelled, and KavaProgram.roc before
-  `found_of`, with no `Step`; each failed, naming both lists).
+  rewritten; failed, naming both texts).
+- *The outputs*: every program has exactly one output a mode (checked at
+  most one), one `.found`, one `.reader` and one `.proved`, and every
+  output its program (planted: one `.checked.js` removed, failed naming
+  the program). Each `.found`, `.reader` and `.proved` is read back by
+  its format (scripts/found_format.shale, reader_format.shale,
+  proved_format.shale) for the refusal step the checks below compare;
+  checks/compare_found.ml ranks steps by `FOUND_STEPS`'s order.
 - *Found agrees with kava strip*: each `.found` refusal, rebuilt as kava's
   line, must be its program's `.strip.refusal` byte for byte, and every
   program kava strips must have a Found (planted: a `kava/tests/refused`
-  program's `.found` why rewritten, digest check off; failed, naming both
-  texts). A Found's contents are `read`'s own by construction
-  (docs/MIDDLE.md, "What holds the printer to kava").
+  program's `.found` why rewritten; failed, naming both texts).
 - *The found extras*: each program of `oracles/found-extra/` (written to
   exercise the ownership rules, docs/MIDDLE.md, section 3) must be its copy
-  under `programs/found-extra/` byte for byte, as many as the MANIFEST's
-  `found-extras`; each Found there must hold an item; each refused one must
+  under `programs/found-extra/` byte for byte; each Found there must hold an item; each refused one must
   be refused at exactly the U3 step (`tree`, `expects`, `found`) its first
   line states (`// Refused at `found`: ...`), and a Found's first line
   states none; each refused one must have its `<name>-near-miss` beside
   it, a Found, and each near miss its refused program; and the folder and
-  its copies hold no subfolder, which the gate and the refresh refuse
-  rather than skip (the refresh refuses uncommitted or untracked files
-  there too). The `.found` oracles already pin every position, so this
+  its copies hold no subfolder, which the gate refuses rather than
+  skip. The `.found` oracles already pin every position, so this
   holds only the invariants (planted on a scratch copy: a Found emptied, a
-  copy edited, a near miss refused, the count misstated, a refusal at
+  copy edited, a near miss refused, a refusal at
   another step than its first line states, a subfolder in each place;
   each failed, naming the file).
 It never reads roc-js-interpreter. Its read budget (50,000) holds about
 2,500 programs; past that it needs raising.
-
-Each count the middle, VM and wasm gates hold against a MANIFEST, they
-compare all at once: every count that differs is printed as a
-`MANIFEST-COUNT <manifest> <key> <counted> (MANIFEST says <n>)` line, and
-then the check fails. `scripts/oracle_edit.shale` reads those lines after
-a deliberate edit (oracles/README.md, "Editing an oracle"): it recomputes
-each digest, runs each gate, takes its counts and runs it again until it
-passes, so the counts have one home, the gate.
 
 Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
 (docs/VM.md, section 3): js-vm's output and its `--counts` line on both
@@ -328,21 +289,12 @@ programs, the playground's console programs and its two kava programs as
 kava strips them), and js-canvas's log for each canvas sample and rails
 program, and for this repository's own inputs (`oracles/vm-extra/`,
 limits the corpus never reaches), with the bytecode's places for each
-input that compiles, written by `scripts/refresh_vm_oracles.shale`
-into `oracles/vm/` (oracles/README.md). Three checks read them:
+input that compiles, written into `oracles/vm/` when they were seeded
+(oracles/README.md). Three compares read them:
 checks/compare_places.ml, checks/compare_numbers.ml and
-checks/compare_vm.ml (below). The refresh itself checks that each run
-collecting at every allocation prints what the doubling run prints, that
-each sample's log is its golden, that the places printer refuses exactly
-the console inputs js-vm refuses (no counts line) and no canvas input,
-that no output holds Roc's
-crash banner, that each line of the playground list is `<kind> <file>`,
-and that oracles/middle's programs are its MANIFEST's digest before it
-copies two strips from them. Six checks, each planted by hand when
+checks/compare_vm.ml (below). Five checks, each planted by hand when
 written:
-- *The digest*: as the middle's, over `oracles/vm/programs` (planted: a
-  line appended to one `.out`; failed, naming the refresh).
-- *The counts*: every console input has its `.out`, `.counts` and
+- *The outputs*: every console input has its `.out`, `.counts` and
   `.every.counts`, every canvas input its `.log`, every console input that
   compiles (its counts line is not `none`) its `.places` and a refused one
   none, and every canvas input its `.canvas-places` (a canvas log's `js: `
@@ -352,32 +304,21 @@ written:
   each output ends `[exit 0]` or `[exit 1]`, a counts file is a start-up
   line then a counts line, or `none`, on both schedules alike, the
   start-up line the same in every counts file (planted: one file's
-  start-up made 43; failed, naming both files), and the counts are the MANIFEST's
-  (planted: `logs` misstated in the MANIFEST; failed, naming both counts).
+  start-up made 43; failed, naming both files).
 - *The stated refusals and stops*: each js/tests/refused program's `.out`
   ends `js: ` and what its first line states, exit 1, and each
   canvas_rails program's `.log` ends `js: ` and its `// stops:` text, exit 1
-  (planted: one refusal's line rewritten, the digest made to agree; failed,
-  naming both texts).
+  (planted: one refusal's line rewritten; failed, naming both texts).
 - *The playground*: each program the MANIFEST's `playground <kind> <file>`
-  lines name (js/playground_list.shale's, at the refresh) has its oracle,
-  and the names by kind are the MANIFEST's `playground-kava`, `-console`
-  and `-canvas` (planted: a canvas line's file renamed in the MANIFEST;
-  failed, naming the missing `.log`).
+  lines name has its oracle (planted: a canvas line's file renamed in the
+  MANIFEST; failed, naming the missing `.log`).
 - *The extras*: oracles/vm-extra/*.js are the inputs under
-  `programs/vm-extra/`, byte for byte, as many as the MANIFEST's `extras`
-  (planted: a line appended to one extra; failed, naming the refresh).
+  `programs/vm-extra/`, byte for byte (planted: a line appended to one
+  extra; failed, naming it).
 - *The strips*: the 2 kava strips here are oracles/middle's byte for byte
-  while oracles/middle is at the MANIFEST's `middle-commit` and
-  `middle-digest`; once the middle is refreshed alone, a strip that differs
-  is a WARN naming the stale copy (planted: a line appended to one of
-  oracles/middle's strips; failed, naming the copy here).
+  (planted: a line appended to one of oracles/middle's strips; failed,
+  naming the copy here).
 It never reads roc-js-interpreter.
-
-Its seventh check, **the places printer**: oracles/roc/PlacesDump.roc
-(the app) and BytecodePlaces.roc (the module) are the files the
-MANIFEST's two `places-printer <file> <git hash>` lines name; the refresh
-refuses uncommitted printer files.
 
 **The bytecode oracle retired at the VM cutover's S8.** Until then every
 console input had a `.dump`, js-dump's bytecode (and every canvas input a
@@ -416,46 +357,31 @@ change (the speed work's P5 owns it) as long as those hold.
 **The places oracle and its compare** (`checks/compare_places.exe`, about
 0.2 s; gate 3's `vm places N of N` line). The bytecode carries source
 places the backends join their facts by (a declaration's `at`,
-MakeArray's, GetIndex's), which no output prints; so the refresh writes,
-for every console input that compiles, `<input>.places`, and for every
-canvas input (each must compile), `<input>.canvas-places`:
-oracles/roc/BytecodePlaces.roc's text, run by the places printer app,
-oracles/roc/PlacesDump.roc. Its format, per code:
+MakeArray's, GetIndex's), which no output prints; so every console input
+that compiles has `<input>.places`, and every canvas input (each must
+compile) `<input>.canvas-places`, seeded from a Roc printer. Its format,
+per code:
 `code <n>[ (main)]: form <Form>`, then `declaration <slot> <line>:<column>`
 for each declaration, then `<pc>  <Tag> <line>:<column>` for every
 instruction that carries a place (MakeClosure's is its function's), and
 last the program's `frame Slot <n>`, `frame Boxed <n>` or `frame none`.
 The trees some instructions carry (Construct's callee, IterStart's and
 AppendSpread's source, a destructure's origin) are not printed. The port's
-places are printed by a hand printer, `checks/bytecode_places.ml`, and
-held byte for byte; their count must be the VM MANIFEST's `places` plus
-`canvas-places`. The VM gate checks that every compiled console input has
-its places oracle and a refused one none, each ending `[exit 0]`, and that
-the printer is the one the MANIFEST's `places-printer` lines name.
+places are printed by a hand printer, `checks/bytecode_places.ml` (the
+format's home now), and held byte for byte. The VM gate checks that every
+compiled console input has its places oracle and a refused one none, each
+ending `[exit 0]`.
 Planted when written: a column + 1 in one `.places` file failed the
 compare, naming the file and line. This oracle outlived the bytecode
 compare (S8): it retires only when the backends' own oracles hold their
 joins.
 
-The VM gate's last two checks, **the numbers oracle** and **its copies**:
-oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
-holds each group its MANIFEST names with its line count, and nothing else;
-oracles/roc/NumberDump.roc is the printer the MANIFEST's `printer` line's
-hash names, and its MANIFEST names the VM MANIFEST's seed commit. Its
-copies are held when it is seeded: scripts/refresh_vm_numbers.shale
-checks, before it writes, that each piece of the printer's code marked as
-copied (`# copy: <File>.roc after: <anchor>` to `# end copy`:
-BuiltinRules' Math lambdas, Canvas's heading and direction) is
-js/roc/<File>.roc's in its place, the anchor on one line and the piece's
-lines one after the other within 8 lines of it (trimmed, comments left
-out, `BuiltinRules.` and `Canvas.` taken off), so a change to the Roc the
-printer repeats stops the seed (planted when the gate held it:
-`floored + 1.0` made `floored + 2.0` in the round piece failed it, naming
-the piece). Then **the numbers compare**
+The numbers oracle, oracles/vm/numbers/ (`vm-numbers 1`, one file a
+group, seeded from a Roc printer), is read by **the numbers compare**
 (`checks/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
 lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
-byte for byte; every one must match, as many as the MANIFEST's lines.
+byte for byte; every one must match.
 
 Then **the VM end to end** (`checks/compare_vm.exe`, about 10 to 18 s,
 bound 60 s, lane 5's minute), the VM's V5 and everything under it
@@ -479,9 +405,8 @@ start-up line: a canvas program that hears collections is told cells and
 live with start-up's in them (Canvas.sweep), so a new builtin moves its
 log too (`garbage_collection_heard.kava.log`). It prints a line a kind (`vm out`, `vm counts`, `vm
 every counts`, `vm logs`: N of M match), each differing input's first
-differing line after them; gates.shale requires each kind N of N, as many
-as the VM MANIFEST's `out-exit-0` and `out-exit-1` (the console kinds) and
-`logs` and `rails`. A run that raises differs. Planted when written, all
+differing line after them; gates.shale requires each kind N of N (the VM
+oracles' gate holds that each input has its outputs). A run that raises differs. Planted when written, all
 at once in a scratch copy of the oracles: `[exit 0]` made `[exit 1]` in an
 `.out`, a digit added to a `.counts`' steps and to an `.every.counts`' live,
 a frame's number changed in a sample's `.log`; each kind failed, naming the
@@ -672,8 +597,7 @@ Middle.Kava_reader, then Middle.Ownership.parse_blanked,
 Middle.Expects_read_only and Middle.Ownership.found (the hand U3).
 The steps' order is
 scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
-passes it to the driver, and the middle refresh holds FoundLines.roc's
-`Step` to it before it seeds. Where the port departs from the Roc on
+passes it to the driver. Where the port departs from the Roc on
 purpose (the owner's call), the oracle says the port's outcome, edited by
 hand (oracles/README.md, "Editing an oracle"), so the compare holds every
 program to its oracle alike. gates.shale's `FOUND` holds the summary line exactly.

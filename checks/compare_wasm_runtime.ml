@@ -1,7 +1,7 @@
 (* The runtime's compare (the wasm design's tier R): holds wasm/runtime.ml
    and its routines to oracles/wasm/runtime/oracle/runtime.txt, the
-   `wasm-runtime 2` oracle (oracles/roc/WasmRuntime.roc's header says the
-   format), and writes the modules node validates and runs
+   `wasm-runtime 2` oracle (its lines are read below, kind by kind), and
+   writes the modules node validates and runs
    (scripts/wasm_runtime_compare.shale):
 
      compare_wasm_runtime <runtime.txt> <folder>

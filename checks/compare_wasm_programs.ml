@@ -1,10 +1,9 @@
 (* The wasm programs' compare, its compiling half (scripts/wasm_programs_compare.shale):
    every `.wasm-run` oracle under oracles/wasm/programs/ and
    oracles/wasm/extra/, its program (its one source, Corpus) compiled by
-   Program_module. The oracles' counts are held first: oracles/wasm/MANIFEST's
-   `runs` against the `.wasm-run` files under programs/, and
-   oracles/wasm/extra/MANIFEST, one program a line, against extra/'s, so a
-   missing oracle fails the compare. A module is written to the output
+   Program_module. oracles/wasm/extra/MANIFEST, one program a line, is held
+   first against extra/'s `.wasm-run` files, so a missing oracle fails the
+   compare. A module is written to the output
    folder and named in its manifest.txt with the oracle's path and its
    poisoned build (Strings_runtime's Poisoning free, the wasm design's F7),
    for checks/wasm_programs.mjs to run and hold, with its pages after the
@@ -350,15 +349,6 @@ let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
       let programs = oracles_under (Filename.concat oracles "programs") in
-      let runs_held =
-        List.find_map
-          (fun line -> match String.split_on_char '\t' line with [ "runs"; n ] -> int_of_string_opt n | _ -> None)
-          (file_lines (Filename.concat oracles "MANIFEST"))
-      in
-      (match runs_held with
-       | Some n when n = List.length programs -> ()
-       | Some n -> stop (Printf.sprintf "oracles/wasm/MANIFEST holds %d runs, and programs/ has %d .wasm-run files" n (List.length programs))
-       | None -> stop "oracles/wasm/MANIFEST names no `runs` count");
       let extra_folder = Filename.concat oracles "extra" in
       let extra = oracles_under extra_folder in
       let listed =

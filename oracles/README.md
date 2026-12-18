@@ -8,8 +8,7 @@ and they are this repository's own:
 - `front_end/`: the front end's (the lexer, parser and resolver);
 - `middle/`, with `found-extra/`: the middle layers';
 - `vm/`, with `vm-extra/`: the bytecode compiler's and the VM's;
-- `wasm/`: the wasm backend's, behaviour rather than bytes;
-- `roc/`: the Roc printers that wrote some of them.
+- `wasm/`: the wasm backend's, behaviour rather than bytes.
 
 A deliberate edit to an oracle is a normal commit (below).
 
@@ -27,21 +26,21 @@ test makes one.
 
 roc-js-interpreter's programs and printers seeded these oracles once.
 Seeding is retired (Steve, 12-18): no script writes them from the Roc
-again, and they change only by a deliberate edit, which follows.
+again, and they change only by a deliberate edit, which follows. They are
+golden files: a compare holds the port to each byte for byte, so any
+change shows as a diff, a regression or a change made on purpose. The
+seeding's scaffolding (the Roc printers, the MANIFESTs' digests, counts
+and printer hashes, scripts/oracle_edit.shale) went with it.
 
 ## Editing an oracle
 
 An oracle that should say what the OCaml does on purpose (the owner's
 call) is edited by hand: its files (a `.found`, a `.proved`, a refusal, a
-program's copy and its stated first line), then
-`shale scripts/oracle_edit.shale`. It lists every path under `oracles/`
-that differs from the last commit (added, modified, deleted), refuses more
-than a few unless `files=<their count>` confirms them, then recomputes
-every digest and every count the gates check and prints what moved. The
-commit gives the reason. The gates' digests stay strict, so an edit not
-recounted fails them; and an edit that breaks another check (a stated
-refusal, a format, a `.found` that disagrees with its `.strip.refusal`)
-stops oracle_edit, with the gate's words.
+program's copy and its stated first line), committed with the reason. The
+layer's gate (`scripts/middle_oracles_gate.shale`, `vm_oracles_gate.shale`,
+`wasm_oracles_gate.shale`) holds the facts an edit could break (a stated
+refusal, a `.found` that disagrees with its `.strip.refusal`, an output
+without its program), and the compares hold the port to the edited bytes.
 
 A program's port-printed files are regenerated, not typed:
 `shale scripts/oracle_regen.shale programs=<path>,<path> files=<n>` after
@@ -57,8 +56,8 @@ its file's path; a middle program's `.ExpectsAsCode.js` and
 `.ExpectsCut.js` are its front-end texts, under `front_end/inputs`): `.checked.js`
 and `.checked.refusal` (no checked mode yet), the VM's runs (`.out`,
 `.counts`, `.every.counts`, `.log`), the wasm layer's `.wasm-run` (node's)
-and `.wasm-refusal` (the Roc's words), and `.wasm-counted`, the Roc's
-count and pages, a baseline never regenerated. The
+and `.wasm-refusal` (the Roc's words), and `.wasm-counted`, our own
+count, edited from the counted compare's DIFFER line. The
 port's file is not always the oracle's: a strip or `.proved` refusal at
 the cost check or the contracts (U6, U7), which the port doesn't have
 yet, is held as a later layer, and the port prints its own outcome.
@@ -94,12 +93,9 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which
   cannot hold a NUL byte.
-- `front_end/MANIFEST` names the roc-js-interpreter commit and the kava build (its
-  build-cache key) that wrote them, the modules they depend on
-  (`watched`, which scripts/seed_status.shale reads), the source
-  folders, the counts, the digest of `front_end/inputs/` and `front_end/extra/` (gate 3 checks it, so an
-  edit `scripts/oracle_edit.shale` has not recounted fails the gates), and each `.kava` program the reader refuses with
-  its refusal (not an input, since it never reaches the parser).
+- `front_end/MANIFEST` lists the `.kava` programs with one text
+  (`one-text`) and each `.kava` program the reader refuses with its
+  refusal (`refusal`; not an input, since it never reaches the parser).
 - `front_end/DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
 ## The middle layers' oracles (`middle/`)
@@ -127,27 +123,19 @@ outcome, edited by hand, its reason in the commit.
   checked mode's messages name the file the same way.
 - Beside each too, `<path>.found`: the `kava-found 1` oracle (docs/MIDDLE.md,
   section 3), the ownership rules' Found or the first refusal up to them,
-  printed by `roc/FoundLines.roc` given the same file name.
+  first printed by a Roc printer, now by the port's (checks/oracle_texts.ml).
 - Beside each too, `<path>.reader`: the `kava-reader 1` oracle, the
   reader's state (KavaState.State) field by field, or the `tokens` or
-  `reader` refusal before it (the `.found` oracle's own), printed by
-  `roc/ReaderLines.roc`, whose header says the format; it holds the
+  `reader` refusal before it (the `.found` oracle's own); its format's
+  home is the port's printer, checks/reader_lines.ml. It holds the
   hand-written reader.
 - Beside each too, `<path>.proved`: the `kava-proved 1` oracle, every step
   of KavaProgram.read with the claims left to be measured, printed as what
   the type rules proved (whether the program is judged, its traps, declared
   fields, bindings, expressions and signatures) or as its first refusal and
-  its step (one at found_of's steps is the `.found` oracle's own), printed
-  by `roc/ProvedLines.roc`, whose header says the format; it holds the
+  its step (one at found_of's steps is the `.found` oracle's own); its
+  format's home is the port's printer, checks/proved_lines.ml. It holds the
   hand-written typing (U5) and the rules after found_of (U4).
-- `middle/MANIFEST` names the roc-js-interpreter commit, the kava build and
-  the printers' builds (`found-lines`, `reader-lines`, `proved-lines`) that
-  wrote them, each printer's git hash (a `printer` line each), the counts
-  (`programs`, `files`, per mode `-js` and `-refusal`, `found-found` and
-  `found-refused` per step, `reader-read` and `reader-refused` per step,
-  `proved-read`, `proved-judged` and `proved-refused` per step), the digest of
-  `middle/programs/`, the watched folders and the sources, and
-  `found-extra/` (`source-extra`) with its count (`found-extras`).
 
 ## The VM's oracles (`vm/`)
 
@@ -172,9 +160,8 @@ the command printed, then a line `[exit <code>]`.
   every cell, so a newly seeded doubling-schedule counts line may differ
   from our VM, and checks/compare_vm.ml is what catches it)
   and, for a program that compiles, `.places` (the bytecode's
-  places: `roc/BytecodePlaces.roc`, run by the places printer,
-  `roc/PlacesDump.roc`; docs/GATES.md, "The places oracle and its
-  compare").
+  places, in the format of the port's printer, checks/bytecode_places.ml;
+  docs/GATES.md, "The places oracle and its compare").
 - The canvas inputs are the playground's canvas programs, each with
   `.canvas-places` (its places on the canvas library; every canvas input
   must compile) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
@@ -184,16 +171,8 @@ the command printed, then a line `[exit <code>]`.
 - `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this
   repository's own console inputs for limits the corpus never reaches
   (docs/VM.md, section 3), with the console outputs each.
-- `vm/MANIFEST` names the commit, the three builds, the counts, the digest
-  of `vm/programs/`, the playground list it read (`playground <kind>
-  <file>` and the counts by kind), the middle's commit and digest the
-  strips were copied at, the strips' writer (`strips-watched`), the
-  watched files and the sources.
-
-- The places printer: `roc/BytecodePlaces.roc`, the module, and
-  `roc/PlacesDump.roc`, the app that runs it; the refresh builds it, and
-  the MANIFEST's `places-printer` lines name the files by their git
-  hashes.
+- `vm/MANIFEST` lists the playground's programs (`playground <kind>
+  <file>`), in the page's order.
 
 ## The wasm backend's oracles (`wasm/`)
 
@@ -216,9 +195,8 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   - `.wasm-run`: what the module printed under wasmtime, then `[exit <n>]`
     (node through wasm/host.mjs printed the same, which the refresh checks);
   - `.wasm-counted`, for a run that exits 0: `counted <n>`, the
-    instructions its counted module's blocks ran (Counter.roc's rule, which
-    the OCaml's counted mode ports), and `pages <n>`, the memory's pages
-    once it returned;
+    instructions our counted module's blocks ran (wasm/counter.ml), held
+    exactly (Steve 12-18: our own counts replaced the Roc's);
   - `.wasm-exports`, for a canvas module: its export section, one export a
     line, each function with its type (`draw func (i64 i64) -> (f64)`), no
     index. The three digests (queens, campfire, corner), WASI commands that
@@ -227,27 +205,17 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
     their boundary alone.
 - Each race's run is also what node prints running the race's strip with
   the same arguments, which the refresh checks.
-- `wasm/MANIFEST` names the commit, the builds (`js-to-wasm`, `kava`), the
-  counts, the digest of `wasm/programs/`, each race (`race-input <name> <input>
+- `wasm/MANIFEST` lists each race (`race-input <name> <input>
   <file> <arguments>`) and canvas module (`canvas-module <name> <input>
   <manifest> <file> <exports> run|boundary <keep>`, the keep set kava's alone:
   the exports its page calls in the frame whose memory it keeps, `-` for
-  none), the last line of roc-js-interpreter's own
-  wasm/programs.shale at the commit (`programs-verdict`), the watched
-  files and folders, the sources, wasmtime's and node's versions (for the
-  reader), and last `manifest-digest`, git's hash of the lines above it,
-  which the gate checks. `programs-verdict` records the seed's run; the
-  gate doesn't hold the counts to it, since a deliberate edit moves them.
+  none).
 - The gate holds one recorded golden (fib-recursive's) to node running its
   original's strip from `middle/`.
 - `wasm/runtime/oracle/runtime.txt`, held byte for byte (the design's
-  tier R), its MANIFEST and SEEDS beside `oracle/`: the `wasm-runtime 2` oracle of the runtime block every module links in,
-  printed by `roc/WasmRuntime.roc` (its header says the format) and
-  seeded by `scripts/refresh_wasm_runtime_oracle.shale`, which stages the
-  printer with copies of wasm/roc's runtime modules at the seed commit in
-  an untracked folder of roc-js-interpreter and takes it away; held by
-  `scripts/wasm_runtime_compare.shale`, and the oracle's digest and count
-  by `scripts/wasm_runtime_oracle_gate.shale`.
+  tier R): the `wasm-runtime 2` oracle of the runtime block every module
+  links in, seeded from a Roc printer; held by
+  `scripts/wasm_runtime_compare.shale`.
 - `wasm/extra/`: this repository's own wasm programs, each `.kava` beside
   its `.wasm-run`, listed in its MANIFEST; held by
   `scripts/wasm_programs_compare.shale`. A run's printed lines are node's,
@@ -310,7 +278,3 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   kava's refusal, or `compiled`), written by the compare and held byte for
   byte, so a crash on a refused program fails it. A deliberate change takes
   the compare's new file by hand, as the census.
-
-Oracles for later layers come from small Roc apps in this repository
-(`oracles/roc/`) that import roc-js-interpreter's packages by path and
-print; kava's four modes above stay as they are (docs/PLAN.md).

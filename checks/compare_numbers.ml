@@ -1,11 +1,10 @@
 (* Hand-written, not generated. The VM's V1 compare against `vm-numbers 1`
    (docs/VM.md, lane 3): every line of oracles/vm/numbers/<group>.txt,
-   which oracles/roc/NumberDump.roc printed (its header says the format),
+   a call a line (the function's name, its arguments, `=>`, the answer),
    has its call made again here, on the inputs read back from the line, and
    its line written again, byte for byte. ValueRules' functions are V1's
    (vm/value_rules.ml); the Math functions are BuiltinRules.native_called's
-   (V3), and the turtle's heading and direction Canvas's (V4), the code
-   NumberDump.roc copies from them.
+   (V3), and the turtle's heading and direction Canvas's (V4).
 
      compare_numbers.exe <oracles/vm/numbers>
 

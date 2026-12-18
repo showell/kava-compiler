@@ -1,6 +1,6 @@
 (* Hand-written. The `kava-reader 1` oracle's printer, on the hand reader
    (middle/kava_reader.ml): a program's reader facts, or its refusal, in the
-   grammar oracles/roc/ReaderLines.roc's header gives. This is the one
+   oracle's grammar, whose home this printer is. This is the one
    place the hand types are bent back into the Roc's text: a missing name
    prints as "", a fact keyed by offset prints its token's index, a line
    and a column come from the token, `contracts` prints `Proved` (the hand

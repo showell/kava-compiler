@@ -1,66 +1,43 @@
 -- budget: steps=300000000 reads=20000 read_bytes=1073741824 arena_bytes=1073741824
 -- scripts/vm_oracles_gate.shale: gate 3's checks of the VM's oracles
--- (oracles/vm/, written by scripts/refresh_vm_oracles.shale; docs/VM.md,
--- section 3). gates.shale runs it; from the repository's root:
+-- (oracles/vm/; docs/VM.md, section 3). gates.shale runs it; from the
+-- repository's root:
 --
 --   shale scripts/vm_oracles_gate.shale
 --
--- It needs `dune build` first (checks/oracle_digest.exe), and never reads
--- roc-js-interpreter: the oracles are this repository's own
--- (oracles/README.md). Each check that fails stops the run; it prints one
--- `ok   3 vm ...` line a check:
+-- The oracles are golden files (oracles/README.md): the compares hold the
+-- port to them byte for byte; this gate holds the facts the compares can't
+-- see. Each check that fails stops the run; it prints one `ok   3 vm ...`
+-- line a check:
 --
--- - digest: oracles/vm/programs is what the refresh wrote, its file count
---   and digest the MANIFEST's, so nothing was edited, added or taken away
---   by hand;
 -- - counts: every console input has exactly its `.out`, `.counts` and
 --   `.every.counts`, every canvas input its `.log`, and nothing else is
 --   there but the places oracles; each output ends `[exit <code>]`; each
 --   counts file is `none` or two lines, start-up's (START_UP) then the
 --   program's own (COUNTS), `none` on both schedules or on neither; the
 --   start-up line is the same in every counts file (start-up is the VM's,
---   not a program's); and the counts (inputs, outputs by exit code,
---   counted inputs, logs, rails) are the MANIFEST's;
+--   not a program's);
 -- - places: every console input that compiles (its counts line is not
 --   `none`) has its `.places` and a refused one none; every canvas input
---   has its `.canvas-places` (the refresh stops on a canvas input that
---   doesn't compile); each ends `[exit 0]`, and the two
---   counts are the MANIFEST's `places` and `canvas-places`
---   (checks/compare_places.ml holds the port to them);
+--   has its `.canvas-places`; each ends `[exit 0]` (checks/compare_places.ml
+--   holds the port to them);
 -- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
---   first line states (`// refused: <text>`) as its last line, exit 1, as
---   js/oracle.shale holds js-vm to it; each canvas_rails program's `.log`
---   ends `js: ` and its `// stops: <text>`, exit 1;
+--   first line states (`// refused: <text>`) as its last line, exit 1; each
+--   canvas_rails program's `.log` ends `js: ` and its `// stops: <text>`,
+--   exit 1;
 -- - playground: each program the MANIFEST's `playground <kind> <file>` lines
---   name (js/playground_list.shale's, at the refresh) has its oracle (`.out`,
---   a kava program's strip's `.out`, a canvas program's `.log`), and the
---   names by kind are the MANIFEST's playground counts;
+--   name has its oracle (`.out`, a kava program's strip's `.out`, a canvas
+--   program's `.log`);
 -- - extras: oracles/vm-extra/*.js are the inputs under vm-extra/, byte for
---   byte, as many as the MANIFEST's `extras`;
+--   byte;
 -- - strips: the playground's kava strips here are oracles/middle's, byte for
---   byte, while oracles/middle is at the MANIFEST's `middle-commit` and
---   `middle-digest`; once the middle has been refreshed alone (the staggered
---   policy allows it), a strip that differs is a WARN naming the stale copy.
---
--- - places printer: oracles/roc/PlacesDump.roc and BytecodePlaces.roc are
---   the files the MANIFEST's `places-printer <file> <git hash>` lines name,
---   the committed printer that wrote the places oracles.
---
--- - numbers: oracles/vm/numbers/ (scripts/refresh_vm_numbers.shale's,
---   `vm-numbers 1`) has each group's file with its MANIFEST's line count,
---   and oracles/roc/NumberDump.roc is the printer the MANIFEST's hash names;
---   (scripts/refresh_vm_numbers.shale holds the printer's copied pieces to
---   the Roc's before it seeds).
---
--- Whether roc-js-interpreter moved since the seed is
--- scripts/seed_status.shale's, which the gates never run.
+--   byte.
 
 const WHO = "scripts/vm_oracles_gate.shale"
 const PROGRAMS = oracles_vm_programs()
 const MANIFEST = oracles_vm_manifest()
 const MIDDLE = oracles_middle()
 const EXTRA = oracles_vm_extra()
-const KINDS = {"kava", "console", "canvas"}
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
 const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
@@ -70,78 +47,6 @@ const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
 function is_counts_text(text)
   local both = lines(text)
   return #both == 2 and re_find(both[1], START_UP) ~= nil and re_find(both[2], COUNTS) ~= nil
-end
-
--- The MANIFEST's one-value line [name].
-function manifest_value(name)
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then return parts[2] end
-  end
-  fail(WHO .. ": " .. MANIFEST .. " has no " .. name .. " line")
-  return nil
-end
-
-function manifest_values(name)
-  local out = {}
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then push(out, parts[2]) end
-  end
-  return out
-end
-
--- The count named [key] in [manifest] (its fields but the last, joined
--- by tabs: `programs`, `found-refused<tab>tokens`), or nil when no line or
--- more than one has it.
-function manifest_count(manifest, key)
-  local found = nil
-  local n = 0
-  for l in lines(read(manifest)) do
-    local parts = split(l, "\t")
-    if #parts >= 2 and join(take(parts, #parts - 1), "\t") == key and parse_int(parts[#parts]) ~= nil then
-      found = parts[#parts]
-      n = n + 1
-    end
-  end
-  if n ~= 1 then return nil end
-  return found
-end
-
--- Each count of [held] ({key, counted} pairs) against [manifest]'s. Each
--- that differs is printed as one line, `MANIFEST-COUNT <manifest> <key>
--- <counted> (MANIFEST says <n>)`, tab-separated, which
--- scripts/oracle_edit.shale reads to recount after a deliberate edit; then
--- the check fails. A key with no count line, or several, fails at once.
-function counts_held(manifest, held, label)
-  local differ = 0
-  for h in held do
-    local said = manifest_count(manifest, h[1])
-    if said == nil then fail(WHO .. ": " .. label .. ": " .. manifest .. " has no single count line `" .. h[1] .. "`") end
-    if said ~= tostring(h[2]) then
-      print("MANIFEST-COUNT\t" .. manifest .. "\t" .. h[1] .. "\t" .. h[2] .. "\t(MANIFEST says " .. said .. ")")
-      differ = differ + 1
-    end
-  end
-  if differ > 0 then fail(WHO .. ": " .. label .. ": " .. differ .. " counts differ from " .. manifest .. "'s (above); after a deliberate edit, scripts/oracle_edit.shale recounts them") end
-  return nil
-end
-
-function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
-  if r.code ~= 0 or m == nil then
-    print(r.out)
-    fail(WHO .. ": 3 vm oracle digest failed")
-  end
-  if m.groups[1] ~= manifest_value("files") then
-    fail(WHO .. ": 3 vm oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
-  end
-  if m.groups[2] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 vm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale")
-  end
-  print("ok   3 vm oracle digest: " .. m.groups[1] .. " files as the refresh left them (" .. r.ms .. " ms)")
-  return nil
 end
 
 -- An output's exit code, from its last line `[exit <n>]`.
@@ -232,11 +137,8 @@ function check_counts()
   for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
   if #orphans > 0 then fail(WHO .. ": 3 vm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
   local inputs = #console + #canvas
-  counts_held(MANIFEST, {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1},
-    {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails},
-    {"places", c.places}, {"canvas-places", c.canvas_places}}, "3 vm counts")
-  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
-  print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, one for each canvas input, as " .. MANIFEST .. " says")
+  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, each with exactly its outputs")
+  print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, one for each canvas input")
   return nil
 end
 
@@ -302,9 +204,6 @@ function check_playground()
     if not exists(oracle) then push(missing, oracle) end
   end
   if #missing > 0 then fail(WHO .. ": 3 vm playground: no oracle for " .. join(missing, ", ")) end
-  local held = {}
-  for k in KINDS do push(held, {"playground-" .. k, by[k]}) end
-  counts_held(MANIFEST, held, "3 vm playground")
   print("ok   3 vm playground: " .. #listed .. " programs (" .. by.kava .. " kava, " .. by.console .. " console, " .. by.canvas .. " canvas), each with its oracle")
   return nil
 end
@@ -313,7 +212,6 @@ function check_extras()
   local sources = sort(glob(EXTRA .. "/*.js"))
   local copies = sort(glob(PROGRAMS .. "/vm-extra/*.js"))
   if #sources == 0 then fail(WHO .. ": 3 vm extras: no input under " .. EXTRA) end
-  counts_held(MANIFEST, {{"extras", #sources}}, "3 vm extras")
   if #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", but " .. #copies .. " under " .. PROGRAMS .. "/vm-extra: a new extra is copied there with its oracles written by hand") end
   for p in sources do
     local copy = PROGRAMS .. "/vm-extra/" .. basename(p)
@@ -323,18 +221,7 @@ function check_extras()
   return nil
 end
 
--- The middle's MANIFEST's one-value line [name].
-function middle_value(name)
-  for l in lines(read(MIDDLE .. "/MANIFEST")) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then return parts[2] end
-  end
-  fail(WHO .. ": " .. MIDDLE .. "/MANIFEST has no " .. name .. " line")
-  return nil
-end
-
 function check_strips()
-  local same = middle_value("commit") == manifest_value("middle-commit") and middle_value("digest") == manifest_value("middle-digest")
   local differ = {}
   local n = 0
   for p in playground() do
@@ -346,84 +233,13 @@ function check_strips()
     end
   end
   if n == 0 then fail(WHO .. ": 3 vm strips: the MANIFEST names no kava program") end
-  if #differ > 0 and same then fail(WHO .. ": 3 vm strips: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, at the same middle commit and digest: an oracle was edited by hand") end
-  if #differ > 0 then
-    print("WARN vm strips stale: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, refreshed since (now " .. sub(middle_value("commit"), 1, 8) .. ")")
-  elseif same then
-    print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte, at its commit " .. sub(middle_value("commit"), 1, 8))
-  else
-    print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte (the middle refreshed since, its strips unchanged)")
-  end
+  if #differ > 0 then fail(WHO .. ": 3 vm strips: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s") end
+  print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte")
   return nil
 end
 
--- The places printer (oracles/roc) is the committed one that wrote the
--- places oracles at the refresh.
-const PLACES_PRINTER = {oracles_roc() .. "/PlacesDump.roc", oracles_roc() .. "/BytecodePlaces.roc"}
-
-function check_places_printer()
-  local named = {}
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == "places-printer" and #parts == 3 then named[parts[2]] = parts[3] end
-  end
-  for f in PLACES_PRINTER do
-    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no places-printer line for " .. f .. "") end
-    local r = must(run({"git", "hash-object", "--no-filters", f}, {timeout_ms = 10000, tail = 2}))
-    if trim(r.out) ~= named[f] then
-      fail(WHO .. ": 3 vm places printer: " .. f .. " differs from the one that wrote the places oracles (" .. MANIFEST .. "'s places-printer line)")
-    end
-  end
-  if #keys(named) ~= #PLACES_PRINTER then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " places-printer files, not " .. #PLACES_PRINTER) end
-  print("ok   3 vm places printer: " .. oracles_roc() .. "/PlacesDump.roc and BytecodePlaces.roc are the ones that wrote the .places and .canvas-places oracles at the refresh")
-  return nil
-end
-
-const NUMBERS = oracles_vm_numbers()
-const NUMBER_PRINTER = oracles_roc() .. "/NumberDump.roc"
-
--- The numbers MANIFEST's lines named [name], each split at tabs.
-function numbers_manifest(name)
-  local out = {}
-  for l in lines(read(NUMBERS .. "/MANIFEST")) do
-    local parts = split(l, "\t")
-    if parts[1] == name then push(out, parts) end
-  end
-  return out
-end
-
-function check_numbers()
-  if lines(read(NUMBERS .. "/MANIFEST"))[1] ~= "kava-vm-numbers 1" then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST is not `kava-vm-numbers 1`") end
-  local total = 0
-  local groups = numbers_manifest("lines")
-  if #groups == 0 then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST names no group") end
-  local named = {MANIFEST = true}
-  for g in groups do
-    local path = NUMBERS .. "/" .. g[2] .. ".txt"
-    named[g[2] .. ".txt"] = true
-    if not exists(path) then fail(WHO .. ": 3 vm numbers: no " .. path) end
-    total = total + parse_int(g[3])
-  end
-  local held = {}
-  for g in groups do if exists(NUMBERS .. "/" .. g[2] .. ".txt") then push(held, {"lines\t" .. g[2], count_lines(NUMBERS .. "/" .. g[2] .. ".txt")}) end end
-  counts_held(NUMBERS .. "/MANIFEST", held, "3 vm numbers")
-  for p in glob(NUMBERS .. "/*") do
-    if not has_key(named, basename(p)) then fail(WHO .. ": 3 vm numbers: " .. p .. " is no group's file") end
-  end
-  local printer = numbers_manifest("printer")
-  local hash = trim(must(run({"git", "hash-object", "--no-filters", NUMBER_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
-  if #printer ~= 1 or printer[1][2] ~= NUMBER_PRINTER or printer[1][3] ~= hash then
-    fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line)")
-  end
-  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed")
-  return nil
-end
-
-check_digest()
 check_counts()
 check_refusals()
 check_playground()
 check_extras()
 check_strips()
-check_places_printer()
-check_numbers()

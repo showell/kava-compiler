@@ -1,7 +1,6 @@
--- scripts/reader_format.shale: the `kava-reader 1` format (its grammar is
--- in oracles/roc/ReaderLines.roc's header) read back, the one home of it
--- for the refresh (scripts/refresh_middle_oracles.shale, before it writes
--- an oracle) and the gate. A library: `use("./reader_format.shale")`.
+-- scripts/reader_format.shale: the `kava-reader 1` format read back, for
+-- the gate (scripts/middle_oracles_gate.shale), which reads each
+-- `.reader`'s refusal step. A library: `use("./reader_format.shale")`.
 
 -- The steps a refusal names: KavaProgram.found_of's first two, the only
 -- ones the printer runs.

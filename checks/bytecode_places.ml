@@ -1,5 +1,5 @@
 (* Hand-written, not generated. The places the compiler's bytecode carries,
-   printed as oracles/roc/BytecodePlaces.roc prints them, for the places
+   printed in the `.places` oracles' format (this printer is its home), for the places
    compare (checks/compare_places.ml): each code's form, its declarations'
    places, each instruction's OWN place where it carries one (MakeClosure's
    is its function's), then the program's frame. Places nested in a

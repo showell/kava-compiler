@@ -1,6 +1,5 @@
 (* Hand-written. The `kava-proved 1` oracle's printer for a program the
-   hand middle reads (oracles/roc/ProvedLines.roc's header gives the
-   format): whether typing judges it, then what typing proved, its traps in
+   hand middle reads (this printer is the format's home): whether typing judges it, then what typing proved, its traps in
    met order and its tables sorted by line, column and node word. The one
    place the hand types are bent back into the Roc's text: a site's
    operation prints as the bytecode's node word, a signature with no name

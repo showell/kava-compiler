@@ -102,7 +102,9 @@ the hand-shaped Ast (options, lists, renamed fields).
 for the corpus are the middle's final proof, and stay after every per-layer
 oracle has retired. The OCaml driver prints the same bytes.
 
-**Per-layer oracles** come from small Roc apps under `oracles/roc/` that
+**Per-layer oracles** came from small Roc apps (since deleted, with the
+seeding, Steve 12-18; the port's printers in checks/ are the formats'
+homes now) that
 import `kava/roc/main.roc` by path (docs/PLAN.md, "Oracles for later
 layers"). No new mode goes into kava. The package exposes KavaProgram,
 KavaOwnership, KavaTyping, KavaTypingProved, KavaTypes, KavaProved,
@@ -134,7 +136,7 @@ row in the expressions table, since literals alone agree on no type
 (LANGUAGE.md), so a backend gives it its context's kind; a literal argument
 of a number-valued Math call is settled to number, so it has one.
 
-**The `kava-found 1` format.** The printer (`oracles/roc/`) runs
+**The `kava-found 1` format.** The Roc printer that seeded it ran
 `KavaProgram.found_of`, the prefix of `KavaProgram.read` that ends at
 `found_in` and that `read` itself goes on from, as kava's modes call it
 (`additions: EnforcedOnly`; `claims` is read only after it), and prints
@@ -173,12 +175,8 @@ ends with `\n`.
 `KavaProgram.found_of` is their one home, `read` goes on from its answer,
 and the printer prints that answer, so every Found is `read`'s, a program
 `read` refuses after `found_in` included. The printer holds only the
-format. Two checks remain:
+format. One check remains, the printer gone:
 
-- *The step words*: the refresh and the gate hold `KavaProgram.Step`'s
-  tags (at the MANIFEST's commit, for the gate), the order of `found_of`'s
-  `at_step` calls, and the printer's `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
-  `step_words_drift`), the list gates.shale gives the found compare.
 - *Against kava strip*: the gate holds each `.found` refusal to the
   program's `.strip.refusal`, byte for byte, and gives every stripped
   program a Found.

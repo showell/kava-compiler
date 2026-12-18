@@ -2,10 +2,9 @@
    console input under oracles/vm/programs with a `.places` beside it
    compiled by the port on the core library, and every canvas input with a
    `.canvas-places` on the canvas library, its places printed by the hand
-   printer (checks/bytecode_places.ml), then the refresh's `[exit 0]` line,
-   against that oracle (oracles/roc/BytecodePlaces.roc's) byte for byte. The
-   refresh writes one for each input that compiles, so a refusal here
-   differs. A run that raises differs too.
+   printer (checks/bytecode_places.ml), then an `[exit 0]` line, against
+   that oracle byte for byte. Each input that compiles has one (the VM
+   oracles' gate holds that), so a refusal here differs. A run that raises differs too.
 
      compare_places.exe <oracles/vm/programs>
 

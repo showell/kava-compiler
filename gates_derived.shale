@@ -8,9 +8,9 @@
 -- oracles already hold, and what must not change silently is held per
 -- program, where a new plant adds its own line:
 --
--- - the programs run: oracles/wasm/MANIFEST's `runs` and
---   oracles/wasm/extra/MANIFEST's lines (the compare checks both against
---   the .wasm-run files);
+-- - the programs run: the `.wasm-run` files under oracles/wasm/programs
+--   and oracles/wasm/extra/MANIFEST's lines (the compare checks those
+--   against extra/'s .wasm-run files);
 -- - the programs wasm refuses "not compiled yet": oracles/wasm/lowering_refused.txt;
 -- - the programs x86 compiles: oracles/wasm/x86_compiled.txt;
 -- - each program's traps: oracles/wasm/census.txt.
@@ -28,15 +28,9 @@ function listed(path)
   return n
 end
 
--- Every program with a .wasm-run oracle: the Roc's runs and the plants.
+-- Every program with a .wasm-run oracle: the corpus's runs and the plants.
 function wasm_runs_total()
-  local runs = nil
-  for l in lines(read("oracles/wasm/MANIFEST")) do
-    local f = split(l, "\t")
-    if #f == 2 and f[1] == "runs" then runs = parse_int(f[2]) end
-  end
-  if runs == nil then fail("gates_derived.shale: oracles/wasm/MANIFEST names no `runs` count") end
-  return runs + listed("oracles/wasm/extra/MANIFEST")
+  return #glob("oracles/wasm/programs/**/*.wasm-run") + listed("oracles/wasm/extra/MANIFEST")
 end
 
 function derived_wasm_runs()

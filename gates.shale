@@ -12,7 +12,7 @@
 -- (scripts/stack_safe_lint.shale), the scan-in-walk lint
 -- (scripts/scan_in_walk_lint.shale) and the product-purity lint
 -- (scripts/product_purity_lint.shale), gate 3
--- checks the oracles' digest, compares the port's resolved trees with every
+-- compares the port's resolved trees with every
 -- oracle (the token and unresolved-tree oracles
 -- retired), checks every input's tokens and tree against its source, runs the
 -- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
@@ -36,8 +36,7 @@
 -- moved line is listed, the constant's name, held and now, and the run
 -- fails. Gates 1 and 2 still stop at once. The oracles are
 -- kava-compiler's own (oracles/README.md): the gates read no other
--- repository; scripts/seed_status.shale says, on demand, how a layer's seed
--- stands against roc-js-interpreter. The numbers line counts the sites where the port's numbers
+-- repository. The numbers line counts the sites where the port's numbers
 -- can diverge from Roc's (scripts/number_divergence.shale), and never fails.
 -- It lives at the root, beside dune-project, since it is the one entry a
 -- merge runs; scripts/ holds what runs on demand.
@@ -46,7 +45,6 @@ use("./scripts/found_format.shale")
 use("./scripts/proved_format.shale")
 
 const WHO = "gates.shale"
-const MANIFEST = oracles_front_end_manifest()
 const COVERAGE = arg("coverage", false)
 -- take_outcomes=1: the strip, reader-strip and proved compares write this
 -- run's outcome of each program as their held list (oracles/middle/
@@ -79,65 +77,28 @@ function gate(name, argv)
   return nil
 end
 
--- The manifest's one-value line [name] (`inputs`, `digest`).
-function manifest_value(name)
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then return parts[2] end
-  end
-  fail(WHO .. ": " .. MANIFEST .. " has no " .. name .. " line")
-  return nil
-end
-
--- Gate 3's first check: oracles/front_end/inputs and oracles/front_end/extra are what the
--- refresh wrote and read, their digest (checks/oracle_digest.exe) the
--- manifest's, so no input or oracle was edited, added or taken away by
--- hand, and no extra input was changed without a refresh.
-function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", oracles_front_end_inputs(), oracles_front_end_extra()}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) under " .. oracles_front_end_inputs() .. ", (\\d+) under " .. oracles_front_end_extra() .. "; digest ([0-9a-f]+)")
-  if r.code ~= 0 or m == nil then
-    print(r.out)
-    fail(WHO .. ": 3 oracle digest failed")
-  end
-  if m.groups[1] ~= manifest_value("files") then
-    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under " .. oracles_front_end_inputs() .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
-  end
-  if m.groups[3] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 oracle digest: " .. oracles_front_end_inputs() .. " or " .. oracles_front_end_extra() .. " differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand without recounting, or an extra input changed: run scripts/oracle_edit.shale")
-  end
-  print("ok   3 oracle digest: " .. m.groups[1] .. " oracle files and " .. m.groups[2] .. " extra inputs as the refresh left them (" .. r.ms .. " ms)")
-  return nil
-end
-
--- One of gate 3's compares: every input's printed output matches its oracle,
--- and the inputs compared are as many as the manifest's `inputs` line says.
+-- One of gate 3's compares: every input's printed output matches its oracle
+-- (the compare names a missing oracle and an orphan itself).
 function compare_oracle(what, driver)
-  local expected = parse_int(manifest_value("inputs"))
   local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, what .. ": (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 oracle compare, " .. what .. " failed")
   end
-  if expected == nil or expected <= 0 then fail(WHO .. ": 3 oracle compare: " .. MANIFEST .. "'s inputs line is not a count above 0") end
-  if parse_int(m.groups[2]) ~= expected then
-    fail(WHO .. ": 3 oracle compare, " .. what .. ": " .. m.groups[2] .. " inputs compared, but " .. MANIFEST .. " says " .. expected)
-  end
-  if m.groups[1] ~= m.groups[2] then
+  if m.groups[1] ~= m.groups[2] or m.groups[2] == "0" then
     fail(WHO .. ": 3 oracle compare, " .. what .. ": only " .. m.groups[1] .. " of " .. m.groups[2] .. " match")
   end
-  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms)")
+  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. m.groups[2] .. " match (" .. r.ms .. " ms)")
   return nil
 end
 
--- Gate 3, all of it: the oracles' digest; the resolved trees against their
+-- Gate 3, all of it: the resolved trees against their
 -- oracles, the end-to-end proof; every input's tokens
 -- against its source, which needs no oracle; and the cut fuzz. The token
 -- and unresolved-tree oracles retired once the layer after each matched
 -- its own (docs/GATES.md).
 function oracle_gate()
-  check_digest()
   compare_oracle("resolved trees", checks_dir() .. "/compare_resolved_trees.exe")
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/check_token_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
@@ -319,45 +280,32 @@ end
 -- Gate 3's compare of the bytecode's places (checks/compare_places.ml,
 -- docs/VM.md): the port's places, printed by the hand printer
 -- (checks/bytecode_places.ml), against every compiled input's `.places` and
--- `.canvas-places` (oracles/roc/BytecodePlaces.roc's); every one must
--- match, and they must be as many as oracles/vm/MANIFEST's `places` and
--- `canvas-places`. About 0.2 s.
+-- `.canvas-places`; every one must match (the VM oracles' gate holds that
+-- each compiled input has its places). About 0.2 s.
 function places()
-  local manifest = read(oracles_vm_manifest())
-  local console = re_find(manifest, "\nplaces\t(\\d+)\n")
-  local canvas = re_find(manifest, "\ncanvas-places\t(\\d+)\n")
-  if console == nil or canvas == nil then fail(WHO .. ": 3 vm places: " .. oracles_vm_manifest() .. " has no places or canvas-places line") end
-  local expected = parse_int(console.groups[1]) + parse_int(canvas.groups[1])
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_places.exe", "--", oracles_vm_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "vm places: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
-    fail(WHO .. ": 3 vm places failed: the port's bytecode places differ from BytecodePlaces.roc's (above)")
+    fail(WHO .. ": 3 vm places failed: the port's bytecode places differ from their oracles (above)")
   end
-  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm places: " .. m.groups[2] .. " inputs compared, where " .. oracles_vm_manifest() .. " has " .. expected) end
-  print("ok   3 vm places " .. m.groups[1] .. " of " .. m.groups[2] .. " match (every compiled input's .places and .canvas-places, as " .. oracles_vm_manifest() .. " counts them; " .. r.ms .. " ms)")
+  if m.groups[1] ~= m.groups[2] or m.groups[2] == "0" then fail(WHO .. ": 3 vm places: " .. m.text) end
+  print("ok   3 vm places " .. m.groups[1] .. " of " .. m.groups[2] .. " match (every compiled input's .places and .canvas-places; " .. r.ms .. " ms)")
   return nil
 end
 
 -- Gate 3's compare of the VM's V1 against `vm-numbers 1`
 -- (checks/compare_numbers.ml, docs/VM.md lane 3): every line of
 -- oracles/vm/numbers/ made again by the VM's value rules and the
--- library's F64; every one must match, and they must be as many as the
--- numbers MANIFEST's lines. About 0.4 s.
+-- library's F64; every one must match. About 0.4 s.
 function numbers()
-  local expected = 0
-  for l in lines(read(oracles_vm_numbers_manifest())) do
-    local parts = split(l, "\t")
-    if parts[1] == "lines" then expected = expected + parse_int(parts[3]) end
-  end
-  if expected == 0 then fail(WHO .. ": 3 vm numbers: " .. oracles_vm_numbers_manifest() .. " counts no line") end
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_numbers.exe", "--", oracles_vm_numbers()}, {timeout_ms = 120000, tail = 60})
   local m = re_find(r.out, "numbers: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 vm numbers failed: the port's V1 differs from Roc's (above)")
   end
-  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm numbers: " .. m.groups[2] .. " lines compared, where " .. oracles_vm_numbers_manifest() .. " has " .. expected) end
+  if m.groups[1] ~= m.groups[2] or m.groups[2] == "0" then fail(WHO .. ": 3 vm numbers: " .. m.text) end
   print("ok   3 vm numbers: " .. m.groups[1] .. " of " .. m.groups[2] .. " match (" .. r.ms .. " ms)")
   return nil
 end
@@ -366,33 +314,24 @@ end
 -- lane 5): the VM run by the drivers' bodies
 -- (commands/vm_commands.ml, JsVm.roc's and JsCanvas.roc's) against every
 -- console input's `.out`, `.counts` and `.every.counts` and every canvas
--- input's `.log`; each kind N of N, as many as oracles/vm/MANIFEST counts.
--- About 10 to 18 s.
+-- input's `.log`; each kind N of N (the VM oracles' gate holds that each
+-- input has its outputs). About 10 to 18 s.
 function vm_end_to_end()
-  local manifest = read(oracles_vm_manifest())
-  local wanted = {}
-  for name in {"out-exit-0", "out-exit-1", "counts", "counts-none", "logs", "rails"} do
-    local m = re_find(manifest, "\n" .. name .. "\t(\\d+)\n")
-    if m == nil then fail(WHO .. ": 3 vm end to end: " .. oracles_vm_manifest() .. " has no " .. name .. " line") end
-    wanted[name] = parse_int(m.groups[1])
-  end
-  local console = wanted["out-exit-0"] + wanted["out-exit-1"]
-  if wanted["counts"] + wanted["counts-none"] ~= console then fail(WHO .. ": 3 vm end to end: " .. oracles_vm_manifest() .. " counts " .. console .. " outs but " .. (wanted["counts"] + wanted["counts-none"]) .. " counts") end
-  local expected = {{kind = "vm out", n = console}, {kind = "vm counts", n = console}, {kind = "vm every counts", n = console}, {kind = "vm logs", n = wanted["logs"] + wanted["rails"]}}
+  local expected = {"vm out", "vm counts", "vm every counts", "vm logs"}
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_vm.exe", "--", oracles_vm_programs(), oracles_vm_goldens()}, {timeout_ms = 120000, tail = 60})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 3 vm end to end failed: the port's VM differs from js-vm's or js-canvas's (above)")
   end
   local said = {}
-  for e in expected do
-    local m = re_find(r.out, e.kind .. ": (\\d+) of (\\d+) match")
+  for kind in expected do
+    local m = re_find(r.out, kind .. ": (\\d+) of (\\d+) match")
     if m == nil then
       print(r.out)
-      fail(WHO .. ": 3 vm end to end: no `" .. e.kind .. "` line")
+      fail(WHO .. ": 3 vm end to end: no `" .. kind .. "` line")
     end
-    if parse_int(m.groups[2]) ~= e.n or m.groups[1] ~= m.groups[2] then fail(WHO .. ": 3 vm end to end: " .. m.text .. ", where " .. oracles_vm_manifest() .. " has " .. e.n) end
-    push(said, e.kind .. " " .. m.groups[1] .. " of " .. m.groups[2])
+    if m.groups[1] ~= m.groups[2] or m.groups[2] == "0" then fail(WHO .. ": 3 vm end to end: " .. m.text) end
+    push(said, kind .. " " .. m.groups[1] .. " of " .. m.groups[2])
   end
   print("ok   3 vm end to end: " .. join(said, ", ") .. " match (" .. r.ms .. " ms)")
   return nil
@@ -501,12 +440,6 @@ function wasm_validate()
 end
 
 function wasm_runtime(misses)
-  local o = run({"shale", "scripts/wasm_runtime_oracle_gate.shale"}, {timeout_ms = 60000, tail = 20})
-  if o.ended ~= "exit" or o.code ~= 0 then
-    print(o.out)
-    fail(WHO .. ": 3 wasm runtime oracle gate failed")
-  end
-  print(trim(o.out))
   local r = run({"shale", "scripts/wasm_runtime_compare.shale"}, {timeout_ms = 300000, tail = 40})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
@@ -632,11 +565,10 @@ function gate_three(misses)
     fail(WHO .. ": 3 fault texts failed")
   end
   print(texts_line.text .. " (" .. texts.ms .. " ms)")
-  -- The middle layers' oracles (scripts/middle_oracles_gate.shale): their
-  -- digest, the stated refusals, the counts and format, the `kava-found 1`
-  -- printer's hash and steps, each `.found` refusal held to kava's strip
-  -- refusal, and oracles/found-extra's programs, their Founds' items and
-  -- their near-miss pairs (docs/MIDDLE.md). The reader strips below compare
+  -- The middle layers' oracles (scripts/middle_oracles_gate.shale): the
+  -- stated refusals, each program's outputs, each `.found` refusal held to
+  -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
+  -- items and their near-miss pairs (docs/MIDDLE.md). The reader strips below compare
   -- the OCaml with the strip and checked outputs, and the found compare
   -- (FOUND) with the `.found` oracles.
   local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
@@ -647,8 +579,8 @@ function gate_three(misses)
   local said = {}
   for h in re_lines(middle.out, "^(ok|WARN|skip) ") do push(said, h.text) end
   print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
-  -- The VM's oracles (scripts/vm_oracles_gate.shale, docs/VM.md): their
-  -- digest, counts and stated refusals and stops; the compares below read them.
+  -- The VM's oracles (scripts/vm_oracles_gate.shale, docs/VM.md): each
+  -- input's outputs and stated refusals and stops; the compares below read them.
   local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if vm.ended ~= "exit" or vm.code ~= 0 then
     print(vm.out)
@@ -658,7 +590,7 @@ function gate_three(misses)
   for h in re_lines(vm.out, "^(ok|WARN|skip) ") do push(vm_said, h.text) end
   print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
   -- The wasm backend's oracles (scripts/wasm_oracles_gate.shale,
-  -- oracles/README.md): digest, counts, refusals, races and canvas modules,
+  -- oracles/README.md): each input's outputs, refusals, races and canvas modules,
   -- and the one golden held to node. About 0.2 s.
   local wasm = run({"shale", "scripts/wasm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if wasm.ended ~= "exit" or wasm.code ~= 0 then

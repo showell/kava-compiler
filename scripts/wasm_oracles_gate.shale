@@ -1,28 +1,19 @@
 -- budget: steps=300000000 reads=20000 read_bytes=1073741824 arena_bytes=1073741824
 -- scripts/wasm_oracles_gate.shale: gate 3's checks of the wasm backend's
--- oracles (oracles/wasm/, written by scripts/refresh_wasm_oracles.shale,
--- whose header says what each file holds). From the repository's root:
+-- oracles (oracles/wasm/). From the repository's root:
 --
 --   shale scripts/wasm_oracles_gate.shale
 --
--- It needs `dune build` first (checks/oracle_digest.exe) and node, and
--- never reads roc-js-interpreter: the oracles are this repository's own
--- (oracles/README.md). Each check that fails stops the run; it prints one
--- `ok   3 wasm ...` line a check:
+-- It needs node. The oracles are golden files (oracles/README.md): the
+-- compares hold the port to them byte for byte; this gate holds the facts
+-- the compares can't see. Each check that fails stops the run; it prints
+-- one `ok   3 wasm ...` line a check:
 --
--- - digest: oracles/wasm/programs is what the refresh wrote, its file count
---   and digest the MANIFEST's, and the MANIFEST is what the refresh wrote,
---   its last line's `manifest-digest` git's hash of the lines above, so
---   nothing was edited, added or taken away by hand;
--- - format and counts: every `.kava` input under it has exactly one of
---   `.wasm-run` and `.wasm-refusal`, but a canvas module, which has its
---   `.wasm-exports` (never empty) and a `.wasm-run` when it is run, and an
---   original of wasm/tests/*.kava, which is its port's arguments; every
---   `.wasm-counted` (our own count, a golden) is beside a run
---   that exits 0, never another; each file
---   is in its format (`[exit <n>]` last; `counted <n>`;
---   one export a line); nothing else is there; and the counts are the
---   MANIFEST's;
+-- - outputs: every `.kava` input under it has exactly one of `.wasm-run`
+--   and `.wasm-refusal`, but a canvas module, which has its `.wasm-exports`
+--   and a `.wasm-run` when it is run, and an original of wasm/tests/*.kava,
+--   which is its port's arguments; a `.wasm-counted` is beside a run that
+--   exits 0, never another; nothing else is there;
 -- - refusals and traps: each wasm/tests/refused program's `.wasm-refusal`
 --   ends `js-to-wasm: ` and its first line's `// refused: <text>`, exit 1;
 --   each trap program's `.wasm-run` holds its `// trap: <text>`, exit 1;
@@ -31,13 +22,7 @@
 --   (a digest) or not (its boundary alone) as its line says;
 -- - golden (M5): one recorded golden held to node: GOLDEN_PORT's
 --   `.wasm-run` is what node prints running its original as kava strips it
---   (oracles/middle's strip, as it stands). (The MANIFEST's
---   `programs-verdict`, the seed's verdict, is a record of the seed; the
---   gate no longer holds the counts to it, since a deliberate edit to a
---   port's outcome moves them.)
---
--- Whether roc-js-interpreter moved since the seed is
--- scripts/seed_status.shale's, which the gates never run.
+--   (oracles/middle's strip, as it stands).
 
 const WHO = "scripts/wasm_oracles_gate.shale"
 const PROGRAMS = oracles_wasm_programs()
@@ -49,15 +34,6 @@ const GOLDEN_PORT = "fib-recursive"
 const WANT_NODE = "node: the original's strip, the oracle a recorded golden is held to"
 const EXIT = "\\[exit (\\d+)\\]\\n$"
 
-function manifest_value(name)
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then return parts[2] end
-  end
-  fail(WHO .. ": " .. MANIFEST .. " has no " .. name .. " line")
-  return nil
-end
-
 function manifest_values(name)
   local out = {}
   for l in lines(read(MANIFEST)) do
@@ -65,62 +41,6 @@ function manifest_values(name)
     if parts[1] == name then push(out, parts) end
   end
   return out
-end
-
--- The count named [key] in [manifest] (its fields but the last, joined
--- by tabs: `programs`, `found-refused<tab>tokens`), or nil when no line or
--- more than one has it.
-function manifest_count(manifest, key)
-  local found = nil
-  local n = 0
-  for l in lines(read(manifest)) do
-    local parts = split(l, "\t")
-    if #parts >= 2 and join(take(parts, #parts - 1), "\t") == key and parse_int(parts[#parts]) ~= nil then
-      found = parts[#parts]
-      n = n + 1
-    end
-  end
-  if n ~= 1 then return nil end
-  return found
-end
-
--- Each count of [held] ({key, counted} pairs) against [manifest]'s. Each
--- that differs is printed as one line, `MANIFEST-COUNT <manifest> <key>
--- <counted> (MANIFEST says <n>)`, tab-separated, which
--- scripts/oracle_edit.shale reads to recount after a deliberate edit; then
--- the check fails. A key with no count line, or several, fails at once.
-function counts_held(manifest, held, label)
-  local differ = 0
-  for h in held do
-    local said = manifest_count(manifest, h[1])
-    if said == nil then fail(WHO .. ": " .. label .. ": " .. manifest .. " has no single count line `" .. h[1] .. "`") end
-    if said ~= tostring(h[2]) then
-      print("MANIFEST-COUNT\t" .. manifest .. "\t" .. h[1] .. "\t" .. h[2] .. "\t(MANIFEST says " .. said .. ")")
-      differ = differ + 1
-    end
-  end
-  if differ > 0 then fail(WHO .. ": " .. label .. ": " .. differ .. " counts differ from " .. manifest .. "'s (above); after a deliberate edit, scripts/oracle_edit.shale recounts them") end
-  return nil
-end
-
-function check_digest()
-  if lines(read(MANIFEST))[1] ~= "kava-wasm-oracles 1" then fail(WHO .. ": 3 wasm: " .. MANIFEST .. " is not `kava-wasm-oracles 1`") end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
-  if r.code ~= 0 or m == nil then
-    print(r.out)
-    fail(WHO .. ": 3 wasm oracle digest failed")
-  end
-  if m.groups[1] ~= manifest_value("files") then fail(WHO .. ": 3 wasm oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files")) end
-  if m.groups[2] ~= manifest_value("digest") then fail(WHO .. ": 3 wasm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale") end
-  local all = lines(trim(read(MANIFEST)))
-  local own = re_find(all[#all], "^manifest-digest\t([0-9a-f]+)$")
-  if own == nil then fail(WHO .. ": 3 wasm oracle digest: " .. MANIFEST .. "'s last line is no `manifest-digest <hash>`") end
-  local body = join(take(all, #all - 1), "\n") .. "\n"
-  local hash = trim(must(run({"git", "hash-object", "--no-filters", "--stdin"}, {stdin = body, timeout_ms = 30000, tail = 2})).out)
-  if hash ~= own.group then fail(WHO .. ": 3 wasm oracle digest: " .. MANIFEST .. " differs from the refresh's (its manifest-digest); it was edited and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale") end
-  print("ok   3 wasm oracle digest: " .. m.groups[1] .. " files and " .. MANIFEST .. " as the refresh left them (" .. r.ms .. " ms)")
-  return nil
 end
 
 -- An output's exit code, from its last line.
@@ -147,11 +67,11 @@ function check_counts()
   local files = {}
   for p in glob(PROGRAMS .. "/**/*") do if not is_dir(p) then files[p] = true end end
   local owned = {}
-  local c = {inputs = 0, runs = 0, refusals = 0, counted = 0, exports = 0, compiled = 0, refused = 0, checked = 0, traps = 0, refused_programs = 0}
+  local inputs = 0
   for p in sort(keys(wasm_stems(files))) do
     if not starts_with(p, PROGRAMS .. "/wasm/tests/") or contains(p, "/wasm/tests/traps/") or contains(p, "/wasm/tests/refused/") then
       owned[p] = true
-      c.inputs = c.inputs + 1
+      inputs = inputs + 1
       local run_at = p .. ".wasm-run"
       local refusal_at = p .. ".wasm-refusal"
       local exports_at = p .. ".wasm-exports"
@@ -163,49 +83,25 @@ function check_counts()
       if not is_canvas and there ~= 1 then fail(WHO .. ": 3 wasm counts: " .. p .. " has " .. there .. " of .wasm-run and .wasm-refusal, not one") end
       if is_canvas then
         owned[exports_at] = true
-        c.exports = c.exports + 1
-        if trim(read(exports_at)) == "" then fail(WHO .. ": 3 wasm format: " .. exports_at .. " is empty") end
-        for l in lines(trim(read(exports_at))) do
-          if re_find(l, "^[A-Za-z_$][A-Za-z0-9_$]* (func \\([a-z0-9 ]*\\) -> \\([a-z0-9 ]*\\)|global [a-z0-9]+ (const|var)|memory|table)$") == nil then fail(WHO .. ": 3 wasm format: " .. exports_at .. ": `" .. l .. "` is no export line") end
-        end
       end
       if has_key(files, refusal_at) then
         owned[refusal_at] = true
-        c.refusals = c.refusals + 1
-        if exit_of(refusal_at) ~= 1 then fail(WHO .. ": 3 wasm format: " .. refusal_at .. " does not end `[exit 1]`") end
-        if re_find(read(refusal_at), "\\njs-to-wasm: [^\\n]+\\n\\[exit 1\\]\\n$|^js-to-wasm: [^\\n]+\\n\\[exit 1\\]\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. refusal_at .. "'s last line is no `js-to-wasm: ` line") end
       elseif has_key(files, run_at) then
         owned[run_at] = true
-        c.runs = c.runs + 1
         local counted_at = p .. ".wasm-counted"
         if exit_of(run_at) == 0 then
-          if has_key(files, counted_at) then
-            if re_find(read(counted_at), "^counted [0-9]+\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. counted_at .. " is not `counted <n>`") end
-            owned[counted_at] = true
-            c.counted = c.counted + 1
-          end
+          if has_key(files, counted_at) then owned[counted_at] = true end
         elseif has_key(files, counted_at) then
           fail(WHO .. ": 3 wasm counts: " .. p .. " ran to exit " .. exit_of(run_at) .. ", but has a .wasm-counted")
         end
       end
-      if starts_with(p, PROGRAMS .. "/kava/tests/wasm/") then
-        if has_key(files, refusal_at) then c.refused = c.refused + 1 else c.compiled = c.compiled + 1 end
-        local held = p .. ".checked.out"
-        if has_key(files, held) then
-          owned[held] = true
-          c.checked = c.checked + 1
-        end
-      end
-      if contains(p, "/wasm/tests/traps/") then c.traps = c.traps + 1 end
-      if contains(p, "/wasm/tests/refused/") then c.refused_programs = c.refused_programs + 1 end
+      if starts_with(p, PROGRAMS .. "/kava/tests/wasm/") and has_key(files, p .. ".checked.out") then owned[p .. ".checked.out"] = true end
     end
   end
   local orphans = {}
   for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
   if #orphans > 0 then fail(WHO .. ": 3 wasm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
-  counts_held(MANIFEST, {{"ports-compiled", c.compiled}, {"ports-refused", c.refused}, {"ports", c.compiled + c.refused}, {"checked-out", c.checked},
-    {"traps", c.traps}, {"refused", c.refused_programs}, {"runs", c.runs}, {"refusals", c.refusals}, {"counted", c.counted}, {"exports", c.exports}}, "3 wasm counts")
-  print("ok   3 wasm counts: " .. c.inputs .. " inputs (" .. c.compiled .. " ports compiled, " .. c.refused .. " refused, " .. c.traps .. " traps, " .. c.refused_programs .. " refused programs, " .. manifest_value("races") .. " races, " .. c.exports .. " canvas modules); " .. c.runs .. " runs, " .. c.counted .. " counted with pages, " .. c.refusals .. " refusals, " .. c.exports .. " export boundaries, each in its format, as " .. MANIFEST .. " says")
+  print("ok   3 wasm outputs: " .. inputs .. " inputs, each with exactly its outputs, and nothing else under " .. PROGRAMS)
   return nil
 end
 
@@ -284,7 +180,6 @@ function check_races_and_canvas()
       end
     end
   end
-  counts_held(MANIFEST, {{"races", #races}, {"canvas", #canvas}}, "3 wasm races")
   local all_canvas = glob(PROGRAMS .. "/canvas/*.kava.wasm-exports")
   if #all_canvas ~= #canvas then fail(WHO .. ": 3 wasm canvas: " .. #all_canvas .. " canvas inputs, " .. #canvas .. " named") end
   print("ok   3 wasm races and canvas: " .. #races .. " races, each run to exit 0 and counted, and " .. #canvas .. " canvas modules, each with its export boundary, " .. digests .. " digests run and counted")
@@ -304,7 +199,6 @@ function check_golden()
   return nil
 end
 
-check_digest()
 check_counts()
 check_refusals()
 check_races_and_canvas()

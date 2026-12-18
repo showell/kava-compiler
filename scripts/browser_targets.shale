@@ -85,11 +85,6 @@ function built_and_checked(build_dir)
     end
   end
 
-  local total = 0
-  for l in lines(read(oracles_vm_numbers_manifest())) do
-    local parts = split(l, "\t")
-    if parts[1] == "lines" then total = total + parse_int(parts[3]) end
-  end
   for k in KINDS do
     local expected = {}
     for l in lines(read(browser_dir() .. "/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
@@ -101,8 +96,9 @@ function built_and_checked(build_dir)
       print(n.out)
       fail("browser targets: the numbers compare (" .. k.name .. ") printed no summary (above)")
     end
+    local total = parse_int(summary.groups[2])
     local wanted_matching = total - #expected
-    local same = parse_int(summary.groups[2]) == total and parse_int(summary.groups[1]) == wanted_matching
+    local same = total > 0 and parse_int(summary.groups[1]) == wanted_matching
       and join(sort(got), "\n") == join(sort(expected), "\n")
     if not same then
       print(n.out)
