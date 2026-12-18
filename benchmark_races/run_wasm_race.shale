@@ -47,6 +47,7 @@
 -- and spreads, the worst health, and each flag set's verdict. The middle size times the same way, a few seconds a run, a
 -- quick look before the full size's verdict. The small size runs one
 -- round, unguarded: no verdict.
+-- on demand: a race, its verdict recorded in docs/RACES.md.
 
 use("./race_timing.shale")
 

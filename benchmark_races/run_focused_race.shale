@@ -42,6 +42,7 @@
 -- prints the instructions each executed: exact, where this box's times
 -- differ by about 15% run to run, so it shows a small step the timing can't
 -- (wasm_race_contestants.shale's `counted_by`, shared with run_wasm_race.shale).
+-- on demand: to time one optimization, kava against kava (benchmark_races/README.md).
 
 use("./race_timing.shale")
 

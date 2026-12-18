@@ -40,6 +40,7 @@
 -- Then it prints every changed line (git diff), refuses if any path
 -- outside the planned ones moved, and runs the middle, VM and wasm oracle
 -- gates.
+-- on demand: after a deliberate edit to a program's source.
 
 const WHO = "scripts/oracle_regen.shale"
 const PRINT = {dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}

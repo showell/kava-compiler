@@ -1,0 +1,92 @@
+-- budget: steps=50000000
+-- scripts/script_runs_lint.shale: every script runs, by the gates or by a
+-- person who knows when. The playground's check sat unrun for four days
+-- (12-14 to 12-18) because nothing ran it and nothing said who should. From
+-- the repository's root:
+--
+--   shale scripts/script_runs_lint.shale
+--
+-- It reads every .shale file git tracks. The roots are gates.shale, the
+-- prelude (Shale loads it into every script), and each file whose leading
+-- comment holds a line starting "-- on demand:", which says when a person
+-- runs it. A file is reached when a reached file's code (its comment lines
+-- aside) names its path from the root, or, beside it, use("./<name>").
+-- It fails naming each file no root reaches: run it from the gates, mark it
+-- on demand, or delete it.
+
+const WHO = "scripts/script_runs_lint.shale"
+const MARK = "-- on demand:"
+
+-- The file's leading comment marks it on demand.
+function on_demand(text)
+  for l in lines(text) do
+    if not starts_with(l, "--") then return false end
+    if starts_with(l, MARK) then return true end
+  end
+  return false
+end
+
+-- The file's code: its lines that are not whole-line comments.
+function code_of(text)
+  local kept = {}
+  for l in lines(text) do
+    if not starts_with(trim(l), "--") then push(kept, l) end
+  end
+  return join(kept, "\n")
+end
+
+function folder_of(path)
+  local m = re_find(path, "^(.*)/[^/]+$")
+  if m == nil then return "" end
+  return m.groups[1]
+end
+
+function base_of(path)
+  local m = re_find(path, "([^/]+)$")
+  return m.groups[1]
+end
+
+-- Does the code of `from` (at path `at`) name the file at `path`?
+function names(at, from, path)
+  if contains(from, path) then return true end
+  return folder_of(at) == folder_of(path) and contains(from, "use(\"./" .. base_of(path) .. "\")")
+end
+
+function main()
+  local tracked = must(run({"git", "ls-files", "*.shale"}, {timeout_ms = 30000, whole = 1000000})).out
+  local paths = {}
+  local code = {}
+  local reached = {}
+  local todo = {}
+  for path in lines(trim(tracked)) do
+    push(paths, path)
+    local text = read(path)
+    code[path] = code_of(text)
+    if path == "gates.shale" or path == ".shale/prelude.shale" or on_demand(text) then
+      reached[path] = true
+      push(todo, path)
+    end
+  end
+  local i = 1
+  while i <= #todo do
+    local at = todo[i]
+    i = i + 1
+    for path in paths do
+      if not has_key(reached, path) and names(at, code[at], path) then
+        reached[path] = true
+        push(todo, path)
+      end
+    end
+  end
+  local unrun = {}
+  for path in paths do
+    if not has_key(reached, path) then push(unrun, path) end
+  end
+  if #unrun > 0 then
+    for p in unrun do print("unrun: " .. p) end
+    fail(WHO .. ": " .. #unrun .. " script(s) nothing runs (above): run each from the gates, mark it \"" .. MARK .. " <when>\" in its header, or delete it")
+  end
+  print("ok   script runs lint: each of " .. #paths .. " scripts is run by the gates or marked on demand")
+end
+
+main()

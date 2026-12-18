@@ -45,6 +45,7 @@
 -- library's functions, so the rounds that use race_timing.shale and
 -- prod_box.shale together live in a script, and one script keeps them in
 -- one copy.
+-- on demand: a study (benchmark_races/README.md, "Studies").
 
 use("./race_timing.shale")
 

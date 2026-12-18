@@ -19,6 +19,7 @@
 -- race's build folder (race_dir), never in the repository, and summarized by
 -- benchmark_races/summarize_wasm_cpu_profile.mjs.
 -- A function the module's name section doesn't name shows as `wasm-function[N]`.
+-- on demand: when a race needs to show where each side's time goes.
 
 use("./wasm_race_contestants.shale")
 

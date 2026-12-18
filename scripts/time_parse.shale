@@ -12,6 +12,7 @@
 -- kava is built by roc-js-interpreter's own tools/roc_build.shale (as
 -- scripts/refresh_oracles.shale does). The box's load is printed before and
 -- after, since the times mean little on a busy box.
+-- on demand: milestone 7's timing, recorded, not raced.
 
 const WHO = "scripts/time_parse.shale"
 const SOURCE = "repos:roc-js-interpreter"

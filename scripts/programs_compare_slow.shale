@@ -13,6 +13,7 @@
 -- match (...); F fail`, then each failing program, each program's time in
 -- the check and on node, and the total. It fails nothing itself.
 -- docs/GATES.md gives its cost, each program's VM time beside node's.
+-- on demand: after any change to the VM, to strip mode, or to the programs it holds.
 
 use("./programs_tiers.shale")
 

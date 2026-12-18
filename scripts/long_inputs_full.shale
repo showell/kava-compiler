@@ -18,6 +18,7 @@
 --                               compares a sample that keeps every path
 --
 -- It builds both first and fails unless both pass. About 30 s.
+-- on demand: after any change to a walker or to F64.shortest (above).
 
 function main()
   must(run({dune_exe(), "build", "--root", ".", "test/test_long_inputs.exe", "test/test_roc.exe"}, {timeout_ms = 300000, tail = 20}))

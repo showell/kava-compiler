@@ -9,6 +9,7 @@
 --
 --   shale scripts/time_large_inputs.shale                 the 8 largest, best of 3
 --   shale scripts/time_large_inputs.shale largest=20 runs=5
+-- on demand: milestone 7's per-input timing, recorded, not raced.
 
 const LARGEST = arg("largest", 8)
 const RUNS = arg("runs", 3)

@@ -21,6 +21,7 @@
 -- pinned_run, unguarded). It prints the probes' lines and the run's time.
 -- `iterations` is the passes a probe, below 2^32 (each loop counts in an
 -- i32, compared unsigned).
+-- on demand: a study, when a race's verdict needs what the machine charges.
 
 use("./race_timing.shale")
 

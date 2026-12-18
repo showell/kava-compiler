@@ -13,6 +13,7 @@
 -- timed run is mid-run; a module younger than that may belong to a race
 -- between its rounds, and is left, counted. The host files stay. It prints
 -- each module deleted, then a count of those deleted and those left.
+-- on demand: when a race run stopped before deleting its modules on the prod box.
 
 use("./prod_box.shale")
 

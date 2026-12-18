@@ -775,6 +775,25 @@ function main()
     fail(WHO .. ": 2 one copy failed")
   end
   print("ok   2 one copy: holds")
+  -- The race timing rules held to planted numbers
+  -- (benchmark_races/test_race_timing.shale): no program runs; well under
+  -- a second.
+  local timing = run({"shale", "benchmark_races/test_race_timing.shale"}, {timeout_ms = 60000, tail = 40})
+  if timing.ended ~= "exit" or timing.code ~= 0 or not contains(timing.out, "test_race_timing: every check passed") then
+    print(timing.out)
+    fail(WHO .. ": 2 race timing rules failed")
+  end
+  print("ok   2 race timing rules: every check passed")
+  -- The script runs lint (scripts/script_runs_lint.shale): every script is
+  -- run from here or marked "-- on demand:" in its header, so none sits
+  -- unrun with nobody told to run it; about 0.3 s.
+  local unrun = run({"shale", "scripts/script_runs_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local unrun_line = re_find(unrun.out, "ok   [^\n]*")
+  if unrun.ended ~= "exit" or unrun.code ~= 0 or unrun_line == nil then
+    print(unrun.out)
+    fail(WHO .. ": 2 script runs lint failed")
+  end
+  print("ok   2 " .. sub(unrun_line.text, 6))
   -- Gate 3: a held line that moved is listed, with every other, once all
   -- of gate 3 has run; a check that fails stops it, the moved lines so far
   -- listed first.

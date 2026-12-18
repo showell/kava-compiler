@@ -33,6 +33,7 @@
 -- tripwire: a probe that is QUADRATIC and not in KNOWN_QUADRATIC, and a probe
 -- in KNOWN_QUADRATIC that is no longer QUADRATIC (its step has landed:
 -- delete its entry). The script runs to its end first, so every line shows.
+-- on demand: a report of the compiler's speeds.
 
 const WHO = "scripts/speeds.shale"
 const SOURCE = "repos:roc-js-interpreter"

@@ -96,6 +96,16 @@ gate 3's fault-text inventory holds that: all but three of 113. Two are
 takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
+Gate 2 ends with four checks of the repository itself. The dune path
+lint (scripts/dune_path_lint.shale) holds every script to the prelude's
+`dune_exe()`, never a dune PATH finds. The one-copy check
+(scripts/one_copy.shale) holds each program to one copy and fails on any
+symbolic link. The race timing rules are held to planted numbers
+(benchmark_races/test_race_timing.shale). The script runs lint
+(scripts/script_runs_lint.shale) holds every tracked .shale file to being
+run from gates.shale, or marked `-- on demand: <when>` in its header, or
+reached from one of those; a script nothing runs fails it, by name.
+
 **3. Oracle compare.** The oracles are golden files (oracles/README.md):
 each is held byte for byte, so an edit to one is a diff the commit
 explains; the digests and counts that guarded the seeding retired with it
