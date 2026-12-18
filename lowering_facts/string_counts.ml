@@ -54,10 +54,11 @@
       the end of each part parts(s) names, in the order it runs them: an
       expression statement's expression, a declaration, a test, an update,
       a returned value (before the releases of 4), a for-of's iterable, a
-      switch's discriminant and each case's test; a part some paths skip
-      (a conditional's arm, a logical's right side) drops what it made on
-      its own path before the paths join (x86's region; wasm's locals start
-      at 0 and are zeroed once dropped);
+      switch's discriminant and each case's test; and no drop meets a
+      string its path never made, where a part some paths skip (a
+      conditional's arm, a logical's right side) made one: each backend's
+      own encoding (x86 drops the part's at its end, its region; wasm's
+      locals start at 0, are zeroed once dropped, and a drop skips 0);
    3. holds each Held and Share_held value, and each Holding local, in its
       scope (a block, a function, an inlined copy, a for with its init, a
       for-of's trip, a switch and each of its cases), dropped at the
