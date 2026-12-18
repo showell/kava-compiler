@@ -9,7 +9,8 @@
 -- with a `.wasm-run` oracle under oracles/wasm/programs and
 -- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
 -- reason, printed; kava's refusal, kava's bug and a program needing
--- arguments are differences), then runs each executable (no arguments),
+-- JSON-list arguments are differences), then runs each executable with its
+-- arguments (Program_arguments' rule, one a line in the row's file),
 -- what it printed and `[exit <n>]` held to the oracle byte for byte. A run
 -- that ends by a signal or past its guard is a difference, named plainly
 -- with no diff (a segfault is X2's deep recursion, Steve 12-17; what it
@@ -50,7 +51,13 @@ function main()
     local row = manifest[i]
     if row ~= "" then
       local fields = split(row, "\t")
-      local r = run({real(folder .. "/" .. fields[1])}, {timeout_ms = GUARD_MS, whole = 4000000, want = RUN_WANT})
+      local argv = {real(folder .. "/" .. fields[1])}
+      if fields[3] ~= "-" then
+        for a in lines(read(folder .. "/" .. fields[3])) do
+          if a ~= "" then push(argv, a) end
+        end
+      end
+      local r = run(argv, {timeout_ms = GUARD_MS, whole = 4000000, want = RUN_WANT})
       local got = r.out .. "[exit " .. get(r, "code", -1) .. "]\n"
       local expected = read(fields[2])
       if r.ended == "exit" and got == expected then

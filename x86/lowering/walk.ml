@@ -649,7 +649,8 @@ and compared ctx operator left right position : value =
        | Strict_equal -> Bool (Ir.texts_equal ctx.ir a b)
        | Strict_not_equal -> Bool (Ir.boolean_not ctx.ir (Ir.texts_equal ctx.ir a b))
        | _ -> Bool (Ir.compare ctx.ir (ir_comparison operator) (Ir.text_order ctx.ir a b) (Immediate 0l)))
-  | Compared _ -> refuse "a comparison of numbers (X3)" (Some position)
+  | Compared Value_kind.Number -> refuse "a comparison of numbers (X3)" (Some position)
+  | Compared _ -> refuse "a comparison of arrays, records, Maps or Sets (their identity)" (Some position)
 
 and logical ctx e operator left right : value =
   (* JavaScript's `||` and `&&` answer an operand: Node_kinds names a

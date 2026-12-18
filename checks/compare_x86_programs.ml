@@ -38,12 +38,6 @@ let files_under ~suffix folder =
   in
   List.rev (walk folder [])
 
-(* Whether the program's first two lines give it arguments. *)
-let has_arguments text : bool =
-  match String.split_on_char '\n' text with
-  | first :: second :: _ -> String.starts_with ~prefix:"// arguments" first || String.starts_with ~prefix:"// arguments" second
-  | [ first ] -> String.starts_with ~prefix:"// arguments" first
-  | [] -> false
 
 (* [x86]'s census against wasm's build of [text], and its stub count:
    each difference's text. *)
@@ -101,6 +95,7 @@ let check_heap_cap = 0x4000_0000L
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
+      let races = Program_arguments.races oracles in
       let runs = List.rev_append (List.rev (files_under ~suffix:".wasm-run" (Filename.concat oracles "programs"))) (files_under ~suffix:".wasm-run" (Filename.concat oracles "extra")) in
       let reasons = Hashtbl.create 16 and rows = Buffer.create 256 in
       let refused = ref 0 and differ = ref 0 and n = ref 0 and census_compared = ref 0 and census_differ = ref 0 in
@@ -123,15 +118,25 @@ let () =
               (match census_differences ~file:(Filename.basename program) text x86 with
                | [] -> ()
                | found -> incr census_differ; List.iter (fun d -> Printf.printf "CENSUS DIFFERS %s: %s\n" program d) found);
-              if has_arguments text then begin
-                incr differ;
-                Printf.printf "DIFFER %s: compiled, but its arguments are not passed yet\n" program
-              end
-              else begin
-                let file = Printf.sprintf "program%d" !n in
-                Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_trunc; Open_binary ] 0o755 (Filename.concat output file) (fun c -> output_string c bytes);
-                Buffer.add_string rows (Printf.sprintf "%s\t%s\n" file oracle)
-              end)
+              (* Its arguments by their one rule (Program_arguments), one a line
+                 in <file>.args, named in the row; a JSON list (an argument
+                 with a space) is not passed yet, a difference named. *)
+              match Program_arguments.of_program ~races program with
+              | Json _ ->
+                  incr differ;
+                  Printf.printf "DIFFER %s: compiled, but its arguments are a JSON list, not passed yet\n" program
+              | Words words ->
+                  let file = Printf.sprintf "program%d" !n in
+                  Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_trunc; Open_binary ] 0o755 (Filename.concat output file) (fun c -> output_string c bytes);
+                  let arguments =
+                    if words = [] then "-"
+                    else begin
+                      let named = file ^ ".args" in
+                      Out_channel.with_open_bin (Filename.concat output named) (fun c -> List.iter (fun w -> output_string c (w ^ "\n")) words);
+                      named
+                    end
+                  in
+                  Buffer.add_string rows (Printf.sprintf "%s\t%s\t%s\n" file oracle arguments))
         runs;
       (* The programs x86 compiles held to oracles/wasm/x86_compiled.txt, one
          path a line, byte for byte: a program that stops compiling, or one

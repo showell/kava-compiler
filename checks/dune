@@ -88,7 +88,7 @@
 (executable
  (name compare_wasm_programs)
  (modules compare_wasm_programs)
- (libraries corpus compiler lowering_facts wasm_lowering oracle_texts)
+ (libraries corpus compiler lowering_facts wasm_lowering oracle_texts program_arguments)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 programs' compare (scripts/x86_programs_compare.shale): each
@@ -97,7 +97,7 @@
 (executable
  (name compare_x86_programs)
  (modules compare_x86_programs)
- (libraries corpus x86_lowering wasm_lowering)
+ (libraries corpus x86_lowering wasm_lowering program_arguments)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 encoder's check (scripts/x86_encodings.shale): its cases, and
@@ -121,6 +121,14 @@
  (name corpus_sources)
  (modules corpus_sources)
  (libraries corpus)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; A program's arguments (program_arguments.ml), the rule both programs
+; compares run a program by.
+(library
+ (name program_arguments)
+ (modules program_arguments)
+ (libraries corpus compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The one-copy check (scripts/one_copy.shale): each program's file once in
