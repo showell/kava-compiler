@@ -1,1 +1,0 @@
-../../test/test_big_indices.ml

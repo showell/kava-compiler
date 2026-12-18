@@ -204,13 +204,13 @@ function main()
   local build = nil
   for k = 1, RUNS do
     build = real(dir) .. "/build-" .. k
-    local r = timed({"dune", "build", "--root", ".", "--build-dir", build, "@install", "@check"}, "dune build")
+    local r = timed({dune_exe(), "build", "--root", ".", "--build-dir", build, "@install", "@check"}, "dune build")
     push(walls, r.ms)
     push(cpus, r.cpu_ms)
   end
   print("build: dune build @install @check, clean, wall " .. median(walls) .. " ms, CPU " .. median(cpus) .. " ms (median of " .. RUNS .. ")")
 
-  timed({"dune", "build", "--root", ".", "--build-dir", build, "./" .. commands_dir() .. "/resolve_corpus.exe", "./" .. commands_dir() .. "/js_vm.exe"}, "dune build of the drivers")
+  timed({dune_exe(), "build", "--root", ".", "--build-dir", build, "./" .. commands_dir() .. "/resolve_corpus.exe", "./" .. commands_dir() .. "/js_vm.exe"}, "dune build of the drivers")
   local resolve = build .. "/default/" .. commands_dir() .. "/resolve_corpus.exe"
   local js_vm = build .. "/default/" .. commands_dir() .. "/js_vm.exe"
   walls = {}

@@ -37,7 +37,7 @@ const PLANTS = "test_programs/wasm/plants"
 -- The module's text of the plant [name] (no .kava), compiled into [folder].
 function module_text(name, folder)
   local out = folder .. "/" .. name .. ".wasm"
-  must(run({"dune", "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", PLANTS .. "/" .. name .. ".kava", real(out)}, {timeout_ms = 30000, tail = 20}))
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", PLANTS .. "/" .. name .. ".kava", real(out)}, {timeout_ms = 30000, tail = 20}))
   return must(run({"wasm-dis", real(out)}, {timeout_ms = 30000, whole = 16000000})).out
 end
 
@@ -86,7 +86,7 @@ function fact(broken, what, got, want)
 end
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./commands/kava_to_wasm.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_wasm.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "fire-checks")
   local broken = {}
   local facts = 0

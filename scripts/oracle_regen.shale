@@ -42,7 +42,7 @@
 -- gates.
 
 const WHO = "scripts/oracle_regen.shale"
-const PRINT = {"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
+const PRINT = {dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
 const MIDDLE = oracles_middle_programs() .. "/"
 
 function oracle_print(kind, path)
@@ -77,7 +77,7 @@ if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,
 if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under " .. oracles_root() .. "/ that will differ") end
 
 -- The printers are built first, so they are never older than the source.
-must(run({"dune", "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
+must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
 
 local front_manifest = read(oracles_front_end_manifest())
 local census = read(oracles_wasm_census())

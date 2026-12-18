@@ -39,10 +39,10 @@ function target(text)
 end
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./commands/kava_to_x86.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_x86.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "x86-hot-loop")
   local exe = real(folder .. "/add_into_integers")
-  must(run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_to_x86.exe", "--", PROGRAM, exe}, {timeout_ms = 60000, tail = 20}))
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_to_x86.exe", "--", PROGRAM, exe}, {timeout_ms = 60000, tail = 20}))
   local dump = must(run({"objdump", "-d", "-M", "intel", "--no-show-raw-insn", exe}, {timeout_ms = 60000, whole = 4000000, want = WANT}))
   local code = {}
   local inside = false

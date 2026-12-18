@@ -65,7 +65,7 @@ end
 -- The program compiled by `checkout`'s compiler to `out`. Its path.
 function compiled_by(checkout, program, out)
   if exists(out) then remove(out) end
-  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
     {timeout_ms = 120000, tail = 30, nice = 19, cwd = checkout}))
   return out
 end

@@ -20,9 +20,9 @@
 -- It builds both first and fails unless both pass. About 30 s.
 
 function main()
-  must(run({"dune", "build", "--root", ".", "test/test_long_inputs.exe", "test/test_roc.exe"}, {timeout_ms = 300000, tail = 20}))
+  must(run({dune_exe(), "build", "--root", ".", "test/test_long_inputs.exe", "test/test_roc.exe"}, {timeout_ms = 300000, tail = 20}))
   for suite in {"test_long_inputs", "test_roc"} do
-    local r = run({"dune", "exec", "--root", ".", "--no-build", "test/" .. suite .. ".exe", "--", "full"}, {timeout_ms = 300000, tail = 30})
+    local r = run({dune_exe(), "exec", "--root", ".", "--no-build", "test/" .. suite .. ".exe", "--", "full"}, {timeout_ms = 300000, tail = 30})
     must(r)
     print("ok   " .. suite .. " full: " .. last(lines(trim(r.out)), 1)[1] .. " (" .. (r.ms // 1000) .. " s)")
   end

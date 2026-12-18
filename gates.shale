@@ -80,7 +80,7 @@ end
 -- One of gate 3's compares: every input's printed output matches its oracle
 -- (the compare names a missing oracle and an orphan itself).
 function compare_oracle(what, driver)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", driver, "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, what .. ": (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -100,7 +100,7 @@ end
 -- its own (docs/GATES.md).
 function oracle_gate()
   compare_oracle("resolved trees", checks_dir() .. "/compare_resolved_trees.exe")
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/check_token_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/check_token_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -109,14 +109,14 @@ function oracle_gate()
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   -- The facts the front end adds for the middle (docs/MIDDLE_TYPES.md), held on
   -- every input's tree (checks/check_tree_invariants.ml).
-  local t = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/check_tree_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
+  local t = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/check_tree_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local tm = re_find(t.out, "tree invariants: [^\n]*")
   if t.code ~= 0 or tm == nil then
     print(t.out)
     fail(WHO .. ": 3 tree invariants failed")
   end
   print("ok   3 " .. tm.text .. " (" .. t.ms .. " ms)")
-  local f = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/fuzz_cuts.exe", "--", tostring(CUT_EVERY), oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
+  local f = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/fuzz_cuts.exe", "--", tostring(CUT_EVERY), oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local fm = re_find(f.out, "cut fuzz: [^\n]*")
   if f.code ~= 0 or fm == nil then
     print(f.out)
@@ -219,7 +219,7 @@ end
 -- Gate 3's compare of U2: the hand reader's facts against the
 -- `kava-reader 1` oracles (READER).
 function reader(misses)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -231,7 +231,7 @@ end
 
 -- Gate 3's trap texts (U8-b): TRAP_TEXTS and TRAP_RUNS, held exactly.
 function trap_texts(misses)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_texts_in_checked.exe", "--", oracles_middle_programs(), oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_texts_in_checked.exe", "--", oracles_middle_programs(), oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
   local t = re_find(r.out, "trap texts: [^\n]*")
   local u = re_find(r.out, "trap runs: [^\n]*")
   if r.ended ~= "exit" or r.code ~= 0 or t == nil or u == nil then
@@ -251,7 +251,7 @@ function proved_rules(misses)
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
   for s in READ_STEPS do push(steps, s) end
-  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}), {timeout_ms = 120000, tail = 40})
+  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "proved rules: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -265,7 +265,7 @@ end
 
 function found(misses)
   -- The steps' order from their one home (scripts/found_format.shale).
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_found.exe", "--", oracles_middle_programs(), join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_found.exe", "--", oracles_middle_programs(), join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "found: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -283,7 +283,7 @@ end
 -- `.canvas-places`; every one must match (the VM oracles' gate holds that
 -- each compiled input has its places). About 0.2 s.
 function places()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_places.exe", "--", oracles_vm_programs()}, {timeout_ms = 120000, tail = 40})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_places.exe", "--", oracles_vm_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "vm places: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -299,7 +299,7 @@ end
 -- oracles/vm/numbers/ made again by the VM's value rules and the
 -- library's F64; every one must match. About 0.4 s.
 function numbers()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_numbers.exe", "--", oracles_vm_numbers()}, {timeout_ms = 120000, tail = 60})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_numbers.exe", "--", oracles_vm_numbers()}, {timeout_ms = 120000, tail = 60})
   local m = re_find(r.out, "numbers: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -318,7 +318,7 @@ end
 -- input has its outputs). About 10 to 18 s.
 function vm_end_to_end()
   local expected = {"vm out", "vm counts", "vm every counts", "vm logs"}
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_vm.exe", "--", oracles_vm_programs(), oracles_vm_goldens()}, {timeout_ms = 120000, tail = 60})
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_vm.exe", "--", oracles_vm_programs(), oracles_vm_goldens()}, {timeout_ms = 120000, tail = 60})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 3 vm end to end failed: the port's VM differs from js-vm's or js-canvas's (above)")
@@ -338,7 +338,7 @@ function vm_end_to_end()
 end
 
 function strips(misses)
-  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
+  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -360,7 +360,7 @@ function programs(misses)
 end
 
 function reader_strips(misses)
-  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
+  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -676,12 +676,12 @@ function gate_three(misses)
 end
 
 function main()
-  gate("1 build", {"dune", "build"})
+  gate("1 build", {dune_exe(), "build"})
   libraries_held("wasm independent", "wasm", WASM_LIBRARIES)
   libraries_held("lowering facts independent", "lowering_facts", FACTS_LIBRARIES)
   libraries_held("x86 independent", "x86", X86_LIBRARIES)
   print("--   1 warnings off: " .. warnings_off())
-  gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
+  gate("2 tests (dune test: support library, compiler, middle, VM)", {dune_exe(), "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
   -- says exactly what it reads and what it leaves out.
   local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
@@ -738,6 +738,26 @@ function main()
     fail(WHO .. ": 2 stale-read lint failed")
   end
   print("ok   2 stale-read lint: " .. stale_line.text)
+  -- The dune path lint (scripts/dune_path_lint.shale): every script runs
+  -- dune by its path, the prelude's dune_exe(), never through PATH.
+  local dunes = run({"shale", "scripts/dune_path_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local dunes_line = re_find(dunes.out, "ok   [^\n]*")
+  if dunes.ended ~= "exit" or dunes.code ~= 0 or dunes_line == nil then
+    print(dunes.out)
+    fail(WHO .. ": 2 dune path lint failed")
+  end
+  print("ok   2 " .. sub(dunes_line.text, 6))
+  -- The one-copy check (scripts/one_copy.shale, checks/one_copy.ml): each
+  -- program lives once (Steve 12-18: "The problem is that there are two
+  -- copies of something. The solution is to have one copy."), the oracles'
+  -- folders hold outputs only, and no file has a second name (a symbolic
+  -- link); about 1 s.
+  local copies = run({"shale", "scripts/one_copy.shale"}, {timeout_ms = 300000, tail = 40})
+  if copies.ended ~= "exit" or copies.code ~= 0 or not contains(copies.out, "ONE COPY: holds") then
+    print(copies.out)
+    fail(WHO .. ": 2 one copy failed")
+  end
+  print("ok   2 one copy: holds")
   -- Gate 3: a held line that moved is listed, with every other, once all
   -- of gate 3 has run; a check that fails stops it, the moved lines so far
   -- listed first.

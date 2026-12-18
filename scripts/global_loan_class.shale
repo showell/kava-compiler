@@ -74,11 +74,11 @@ end
 
 function strip_of(root, name, text)
   create(root .. "/" .. name, text)
-  return run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(root .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
+  return run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(root .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
 end
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("global-loan-class")
   local root = corpus.root
   local plants = corpus.plants
@@ -120,7 +120,7 @@ function main()
   end
   create(root .. "/extra/MANIFEST", join(accepted, "\n") .. "\n")
   local out = fresh_dir("scratch:", "global-loan-class-out")
-  local compiled = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
+  local compiled = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
   if not exists(out .. "/manifest.txt") then
     print(compiled.out)
     fail(WHO .. ": compiling the generated programs failed (above)")

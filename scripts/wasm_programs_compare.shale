@@ -32,9 +32,9 @@ const WHO = "scripts/wasm_programs_compare.shale"
 const NODE_WANT = "wasm-programs: node runs the compiled kava modules"
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "wasm-programs")
-  local written = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 60})
+  local written = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 60})
   print(trim(written.out))
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
   local logs = fresh_dir("scratch:", "wasm-programs-logs")

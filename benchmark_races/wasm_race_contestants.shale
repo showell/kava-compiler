@@ -143,10 +143,10 @@ end
 -- race's program. Its path.
 function kava_module(race, dir)
   local r = races()[race]
-  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19}))
   local out = dir .. "/kava-" .. race .. ".wasm"
   if exists(out) then remove(out) end
-  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", r.kava, real(dir) .. "/kava-" .. race .. ".wasm"}, {timeout_ms = 120000, tail = 30, nice = 19}))
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", r.kava, real(dir) .. "/kava-" .. race .. ".wasm"}, {timeout_ms = 120000, tail = 30, nice = 19}))
   return out
 end
 
@@ -255,7 +255,7 @@ end
 function compiler_ready(checkout)
   local targets = {"./" .. commands_dir() .. "/kava_to_wasm.exe"}
   if counts_in(checkout) then push(targets, "./" .. commands_dir() .. "/kava_to_counted_wasm.exe") end
-  local argv = {"dune", "build", "--root", "."}
+  local argv = {dune_exe(), "build", "--root", "."}
   for t in targets do push(argv, t) end
   must(run(argv, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
 end
@@ -267,7 +267,7 @@ end
 -- the calling script in a stop.
 function counted_by(who, checkout, program, out, given, oracled)
   if exists(out) then remove(out) end
-  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_counted_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_counted_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
     {timeout_ms = 120000, tail = 30, nice = 19, cwd = checkout}))
   local argv = {"node", "--no-liftoff", benchmark_races_dir() .. "/wasm_counted_host.mjs", real(out)}
   for g in given do push(argv, g) end

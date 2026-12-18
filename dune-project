@@ -1,2 +1,2 @@
-(lang dune 3.14)
+(lang dune 3.17)
 (name kava_compiler)

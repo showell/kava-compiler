@@ -1,0 +1,32 @@
+-- scripts/dune_path_lint.shale: every script runs dune by its path, the
+-- prelude's dune_exe() (Steve 12-18: "Why can't we just explicitly use" a
+-- path?), never a bare `dune` that PATH resolves: a PATH lookup is how the
+-- gates and the browser build came to run two dunes. From the repository's
+-- root:
+--
+--   shale scripts/dune_path_lint.shale
+--
+-- It reads every .shale file git tracks and fails on a line, comments
+-- aside, that holds the string literal "dune" (quoted), naming each.
+
+const WHO = "scripts/dune_path_lint.shale"
+const BARE = "\"dune\""
+
+function main()
+  local tracked = must(run({"git", "ls-files", "*.shale"}, {timeout_ms = 30000, whole = 1000000})).out
+  local found = {}
+  for path in lines(trim(tracked)) do
+    local n = 0
+    for l in lines(read(path)) do
+      n = n + 1
+      if not starts_with(trim(l), "--") and contains(l, BARE) then push(found, path .. ":" .. n .. ": " .. trim(l)) end
+    end
+  end
+  if #found > 0 then
+    for f in found do print(f) end
+    fail(WHO .. ": a script runs a bare dune (above); run dune_exe() from the prelude")
+  end
+  print("ok   dune path lint: every script runs dune by its path")
+end
+
+main()

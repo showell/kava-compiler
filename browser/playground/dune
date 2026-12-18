@@ -1,9 +1,13 @@
 ; The JavaScript playground's VM for the browser (playground.ml), built for
 ; wasm_of_ocaml (the page's) and js_of_ocaml (the fallback).
 ; scripts/build_playground.shale builds it, assembles the page and runs
-; check.mjs.
+; check.mjs. Only that script builds it, under the opam switch's
+; wasm_of_ocaml and js_of_ocaml, in the release profile: enabled there alone
+; (and in `browser`, scripts/browser_targets.shale's), so the gates' build
+; (the default profile) never reaches it.
 (executable
  (name playground)
  (modes wasm js)
+ (enabled_if (or (= %{profile} release) (= %{profile} browser)))
  (libraries compiler vm roc js_of_ocaml)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

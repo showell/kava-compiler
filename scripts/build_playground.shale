@@ -58,8 +58,7 @@ end
 
 function main()
   mkdir(BUILT)
-  local r = run({real("opam:bin") .. "/dune", "build", "--root", ".", "--profile", "release", "--build-dir", real(BUILT), "playground/playground.bc.wasm.js"}, {
-    cwd = browser_dir(),
+  local r = run({dune_exe(), "build", "--root", ".", "--profile", "release", "--build-dir", real(BUILT), browser_playground() .. "/playground.bc.wasm.js"}, {
     timeout_ms = BUILD_BOUND_MS,
     tail = 60,
     env = {PATH = real("opam:bin") .. ":/usr/bin:/bin", OPAM_SWITCH_PREFIX = real("opam:.")},
@@ -71,7 +70,7 @@ function main()
   end
   print("ok   built with wasm_of_ocaml (" .. r.ms .. " ms)")
 
-  local built = BUILT .. "/default/playground"
+  local built = BUILT .. "/default/" .. browser_playground()
   if exists(SITE) then remove_tree(SITE) end
   mkdir(SITE .. "/playground.bc.wasm.assets")
   copy(built .. "/playground.bc.wasm.js", SITE .. "/playground.bc.wasm.js")

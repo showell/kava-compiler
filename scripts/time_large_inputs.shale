@@ -41,7 +41,7 @@ function main()
   local exe = nil
   for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
   if b.code ~= 0 or exe == nil then fail("scripts/time_large_inputs.shale: roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. commands_dir() .. "/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
   local tree = real(build_default() .. "/" .. commands_dir() .. "/tree.exe")
   local sized = {}
   for t in glob(oracles_front_end_inputs() .. "/**/*.tree") do

@@ -42,7 +42,7 @@ const RUNAWAY_WALL_MS = 600000
 -- words) executes, as a map from spec to count; [who] names the caller in
 -- a failure; [cpu_budget_ms] is the run's CPU bound.
 function counted_instructions(who, specs, cpu_budget_ms)
-  must(run({"dune", "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
+  must(run({dune_exe(), "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
   local dir = fresh_dir("scratch:", "counted-growth")
   local argv = {"valgrind", "--tool=callgrind", "--instr-atstart=no", "--collect-atstart=no", "--callgrind-out-file=" .. real(dir) .. "/counts", build_default() .. "/test/growth_counted.exe"}
   for spec in specs do push(argv, spec) end

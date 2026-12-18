@@ -8,9 +8,11 @@
      derived output: .strip.js, .checked.js, .ExpectsAsCode.js,
      .ExpectsCut.js) hold the same bytes.
    - Outputs only: no program file is under oracles/.
+   - No links: no file has a second name, a symbolic link (Steve 12-18:
+     "We should try to avoid symlinks"); a link is not followed.
    - Outputs resolve: every file in a layer's folder (Corpus.layer_folders)
-     is an output of a program, <stem><suffix> with <stem> ending .kava or
-     .js, and Corpus.source finds that program's file; but the layer's own
+     is an output of a program, <stem><suffix> with <stem> ending .kava,
+     .js or .program, and Corpus.source finds that program's file; but the layer's own
      list, its MANIFEST.
    - Paths named exist: every path under oracles/, test_programs/ or
      benchmark_kava_programs/ ending .kava or .js that a script, check,
@@ -22,6 +24,9 @@
    `ONE COPY: holds` or `ONE COPY: broken`, and exits 1 when broken. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
+
+let broken = ref []
+let break fact path = broken := (fact, path) :: !broken
 
 let skipped_dirs = [ "_build"; ".git"; "node_modules"; "_opam" ]
 
@@ -35,9 +40,10 @@ let files_under dir =
         Array.fold_left
           (fun (found, dirs) name ->
             let path = if d = "." then name else Filename.concat d name in
-            (* A symbolic link is another name for a file already walked
-               (browser/checks is ../checks), never a copy: skipped. *)
-            if (Unix.lstat path).st_kind = Unix.S_LNK then (found, dirs)
+            (* A symbolic link gives a file a second name, the same smell as a
+               copy (Steve 12-18: "We should try to avoid symlinks"): broken,
+               and not followed. *)
+            if (Unix.lstat path).st_kind = Unix.S_LNK then (break "no links" (path ^ " is a symbolic link"); (found, dirs))
             else if Sys.is_directory path then (found, if List.mem name skipped_dirs then dirs else path :: dirs)
             else (path :: found, dirs))
           (found, rest) (Sys.readdir d)
@@ -54,8 +60,6 @@ let is_program path : bool =
 
 let starts_with s prefix = String.length s >= String.length prefix && String.sub s 0 (String.length prefix) = prefix
 
-let broken = ref []
-let break fact path = broken := (fact, path) :: !broken
 
 let one_copy programs =
   let seen = Hashtbl.create 4096 in

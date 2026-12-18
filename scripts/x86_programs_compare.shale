@@ -27,9 +27,9 @@ const RUN_WANT = "x86-programs: the compare runs the executables kava_to_x86's l
 const GUARD_MS = 20000
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/compare_x86_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/compare_x86_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "x86-programs")
-  local written = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_x86_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 80})
+  local written = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_x86_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 80})
   if trim(written.out) ~= "" then print(trim(written.out)) end
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
   local manifest = lines(read(folder .. "/manifest.txt"))

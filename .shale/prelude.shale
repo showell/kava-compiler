@@ -4,6 +4,11 @@
 -- repository's root, but build_scratch, a Shale mount path (never an argv's).
 -- Add no other logic and no other kind of function.
 function build_default() return "_build/default" end
+-- The one dune every build runs, by its path (Steve 12-18: "Why can't we
+-- just explicitly use" a path; no PATH lookup): the opam switch's, 3.17 or
+-- past, which the browser modes need. scripts/dune_path_lint.shale fails a
+-- script that runs a bare `dune`.
+function dune_exe() return real("opam:bin") .. "/dune" end
 function benchmark_kava_programs_dir() return "benchmark_kava_programs" end
 function benchmark_races_dir() return "benchmark_races" end
 function benchmark_roc_programs_dir() return "benchmark_roc_programs" end

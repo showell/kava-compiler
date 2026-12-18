@@ -3,16 +3,23 @@
 ; two unit tests whose answers must not change with the int's width:
 ; scripts/browser_targets.shale builds and runs them, and fails on any
 ; integer overflow the compilers report. The compares' sources are
-; checks/'s own, the tests' (linked here) test/'s.
+; checks/'s own and the tests' test/'s, named by their real paths (no
+; links, no copies in the repository: copy_files copies them into the
+; build alone). Only scripts/browser_targets.shale builds them, under the
+; opam switch's js_of_ocaml and wasm_of_ocaml, in the `browser` profile:
+; enabled there alone, so the gates' build (the default profile) never
+; reaches them.
 ;
 ; The library list holds what these three compares need from checks/dune's
 ; executables' list (and test/dune's for the tests): a library one of
 ; them starts using goes in both. oracle_texts, which they don't use,
 ; stays out, since it brings the wasm backend.
-(copy_files# (files ../checks/{compare_numbers,compare_vm,compare_resolved_trees}.ml))
+(copy_files# (files ../../checks/{compare_numbers,compare_vm,compare_resolved_trees}.ml))
+(copy_files# (files ../../test/{test_js_word,test_big_indices}.ml))
 
 (executables
  (names compare_numbers compare_vm compare_resolved_trees test_js_word test_big_indices)
  (modes exe js wasm)
+ (enabled_if (= %{profile} browser))
  (libraries corpus compiler vm roc oracle_compare vm_commands middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

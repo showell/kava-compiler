@@ -18,9 +18,9 @@ const WHO = "scripts/wasm_validate.shale"
 const NODE_WANT = "wasm-validate: node validates and runs the wasm encoder's modules"
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/wasm_validate.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/wasm_validate.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "wasm-validate")
-  local written = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/wasm_validate.exe", "--", real(folder)}, {timeout_ms = 60000, tail = 20})
+  local written = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/wasm_validate.exe", "--", real(folder)}, {timeout_ms = 60000, tail = 20})
   print(trim(written.out))
   if written.code ~= 0 then fail(WHO .. ": a bad build was not refused before encoding (above)") end
   local r = run({"node", checks_dir() .. "/wasm_validate.mjs", real(folder)}, {timeout_ms = 60000, tail = 40, want = NODE_WANT})
