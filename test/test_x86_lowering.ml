@@ -70,6 +70,19 @@ let () =
   check "near miss: a logical of booleans" (ran "const a: boolean = false;\nconst b: boolean = true;\nconsole.log(a || b, a && b);") "true false\n[exit 0]";
   check "near miss: under the cap, the doubled string's length" (ran ~heap_cap:65536L "let s: string = \"ab\";\nwhile (s.length < 1000) s = s + s;\nconsole.log(s.length);") "1024\n[exit 0]"
 
+(* Arrays (the X3 design's step 4): fib's addInto (a read, a store, a
+   push past the end), a for-of, a boolean[]'s bytes and the append rule,
+   growth through several classes, and a string[]'s join; and each item
+   check's trap, its census message and exit 1. *)
+let () =
+  check "arrays: addInto, for-of, booleans, growth, join" (ran "function addInto(a: i64[], b: i64[]): void {\n  let carry: i64 = 0;\n  for (let i: i64 = 0; i < b.length; i++) {\n    const s: i64 = a[i] + b[i] + carry;\n    carry = s >= 10 ? 1 : 0;\n    a[i] = s - carry * 10;\n  }\n  if (carry > 0) a.push(carry);\n}\nfunction digits(a: i64[]): string {\n  const out: string[] = [];\n  for (const d of a) out.push(\"\" + d);\n  return out.join(\"\");\n}\nfunction main(): void {\n  let lo: i64[] = [9, 9];\n  let hi: i64[] = [1, 0];\n  addInto(lo, hi);\n  console.log(digits(lo), lo.length);\n  const flags: boolean[] = [true, false];\n  flags.push(true);\n  flags[3] = false;\n  let n: i64 = 0;\n  for (const f of flags) if (f) n++;\n  console.log(n, flags.length, flags[2], flags[3]);\n  const grow: i64[] = [];\n  for (let k: i64 = 0; k < 20; k++) grow.push(k * k);\n  let sum: i64 = 0;\n  for (const g of grow) sum += g;\n  console.log(sum, grow[19], grow.length);\n  const words: string[] = [\"a\", \"é\", \"😀\"];\n  words[1] = \"b\";\n  console.log(words.join(\"-\"), words.join(\"\"), words.length);\n}\nmain();\n") "001 3\n2 4 true false\n2470 361 20\na-b-😀 ab😀 3\n[exit 0]";
+  check "an item read past the length traps"
+    (ran "const xs: i64[] = [1, 2];\nconsole.log(xs[1]);\nconsole.log(xs[2]);")
+    "2\nkava: item read outside the array: `[]` (plant.kava, line 3, column 15)\n[exit 1]";
+  check "an item stored past the length traps; at the length it appends"
+    (ran "const xs: i64[] = [1];\nxs[1] = 5;\nconsole.log(xs.length, xs[1]);\nxs[3] = 7;")
+    "2 5\nkava: item stored outside the array: `[]` (plant.kava, line 4, column 3)\n[exit 1]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
@@ -114,7 +127,7 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
+    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a number's conditional, as a number (f64)"
@@ -140,8 +153,8 @@ let () =
     "8589934592\nkava: i64 overflow: `*` (plant.kava, line 4, column 15)\n[exit 1]";
   check "a function with a string parameter prints it" (ran "function f(s: string): void { console.log(s); }\nf(\"a\");") "a\n[exit 0]";
   check "refused: a function with a number parameter"
-    (refused_with "function f(x: number): void { console.log(x); }\nf(1.5);" "a parameter of a kind other than an integer, a boolean or a string (X3)")
-    "not compiled yet: a parameter of a kind other than an integer, a boolean or a string (X3);";
+    (refused_with "function f(x: number): void { console.log(x); }\nf(1.5);" "a parameter of a kind other than an integer, a boolean, a string or an array of them (X3)")
+    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string or an array of them (X3);";
   check "near miss: a function with an integer parameter" (ran "function f(i: i64): void { console.log(i); }\nf(3);") "3\n[exit 0]";
   (* Typing lets a rest parameter and an unsigned function past (the x23
      review's F2, F3): each a refusal by name, never a kava bug, beside its
@@ -198,8 +211,8 @@ let () =
   check "a trap in a function: its message and place, stdout before it"
     (ran "function square(x: i64): i64 {\n  return x * x;\n}\nconsole.log(square(3));\nconsole.log(square(4294967296));")
     "9\nkava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
-  check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer, a boolean or a string (X3)")
-    "not compiled yet: a binding of a kind other than an integer, a boolean or a string (X3);";
+  check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)")
+    "not compiled yet: a binding of a kind other than an integer, a boolean, a string or an array of them (X3);";
   check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
   check "divTrunc and divFloor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
     (ran
@@ -219,8 +232,8 @@ let () =
     (ran "let a: i32 = -2147483648;\nconsole.log(Math.abs(a));") "kava: i32 overflow: `Math.abs` (plant.kava, line 2, column 13)\n[exit 1]";
   check "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
-  check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "a binding of a kind other than an integer, a boolean or a string (X3)")
-    "not compiled yet: a binding of a kind other than an integer, a boolean or a string (X3);";
+  check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)")
+    "not compiled yet: a binding of a kind other than an integer, a boolean, a string or an array of them (X3);";
   check "refused: a call of a builtin X2 doesn't compile"
     (refused_with "let a: i64 = 7;\nconsole.log(toI32(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
     "not compiled yet: a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods;";
@@ -229,8 +242,8 @@ let () =
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
   check "a function's string result prints" (ran "function s(): string { return \"a\"; }\nconsole.log(s());") "a\n[exit 0]";
   check "refused: a function's result of a kind other than an integer, a boolean or a string"
-    (refused_with "function s(): number { return 1.5; }\nconsole.log(\"x\");" "a function's result of a kind other than an integer, a boolean or a string (X3)")
-    "not compiled yet: a function's result of a kind other than an integer, a boolean or a string (X3);";
+    (refused_with "function s(): number { return 1.5; }\nconsole.log(\"x\");" "a function's result of a kind other than an integer, a boolean, a string or an array of them (X3)")
+    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string or an array of them (X3);";
   check "near miss: an integer result" (ran "function s(): i64 { return 1; }\nconsole.log(\"x\", s());") "x 1\n[exit 0]";
   check "console.log of a void call's value: typing refuses it (Typing_texts.void_value_refusal)"
     (ran "function a(): void { }\nconsole.log(a());")

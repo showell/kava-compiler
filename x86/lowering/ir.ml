@@ -18,14 +18,22 @@ type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_
 
 type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
 
+(* An array's items as x86 lays them out (the X3 design's section 1): a
+   word each (an i64, or a string's or an array's address), or a byte (a
+   boolean, 0 or 1). *)
+type item_layout = Word | Byte
+
+let item_width = function Word -> 8 | Byte -> 1
+
 type check =
+  | Item_outside of { index : integer; array : reference; stored : bool }
   | Outside of integer * Kava_integers.integer_type
   | Product_outside of { product : integer; left : integer; right : source }
   | Zero of integer
 
 type stub = { stub : int; message : string; trap : Trap.t; writes : int }
 
-let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ -> 1
+let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ -> 1
 
 type register_class = Integer_class | Boolean_class | Reference_class
 
@@ -69,6 +77,12 @@ type instruction =
   | Texts_equal of boolean * reference * reference
   | Text_order of integer * reference * reference
   | Reference_select of { destination : reference; test : boolean; yes : reference; no : reference }
+  | Array_new of { destination : reference; count : int; layout : item_layout }
+  | Array_length of integer * reference
+  | Item_load of { destination : register; array : reference; index : integer; layout : item_layout }
+  | Item_store of { array : reference; index : integer; value : register; layout : item_layout }
+  | Array_push of { array : reference; value : register; layout : item_layout }
+  | Array_join of reference * reference * reference
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
@@ -180,6 +194,8 @@ let reference_variable t : reference = fresh t
 let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
 let reference_move t d s = add t (Reference_move (d, s))
 let print_string t r = add t (Print_string r)
+let of_class_fresh t (c : register_class) : register =
+  match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let concatenated t a b = let d = fresh t in add t (Concatenated (d, a, b)); d
 let integer_text t a = let d = fresh t in add t (Integer_text (d, a)); d
 let boolean_text t a = let d = fresh t in add t (Boolean_text (d, a)); d
@@ -187,6 +203,12 @@ let text_length t a = let d = fresh t in add t (Text_length (d, a)); d
 let texts_equal t a b = let d = fresh t in add t (Texts_equal (d, a, b)); d
 let text_order t a b = let d = fresh t in add t (Text_order (d, a, b)); d
 let reference_select t test ~yes ~no = let d = fresh t in add t (Reference_select { destination = d; test; yes; no }); d
+let array_new t ~count layout = let d = fresh t in add t (Array_new { destination = d; count; layout }); d
+let array_length t a = let d = fresh t in add t (Array_length (d, a)); d
+let item_load t c a i layout = let d = of_class_fresh t c in add t (Item_load { destination = d; array = a; index = i; layout }); d
+let item_store t a i v layout = add t (Item_store { array = a; index = i; value = v; layout })
+let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
+let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
 let of_class t (c : register_class) : register =
   match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d

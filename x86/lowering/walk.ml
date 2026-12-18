@@ -151,14 +151,36 @@ let moved_into ctx (r : Ir.register) (v : value) =
   | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v)
   | Reference_register r, _ -> Ir.reference_move ctx.ir r (as_reference v)
 
-(* An integer's, a boolean's or a string's class; other kinds have none
-   yet. *)
+(* An array's items as x86 lays them out, and an item's class: an i64 a
+   word, a string or such an array its address (a word), a boolean a
+   byte; an i32's, a number's and any other kind's are later steps (X3). *)
+let rec item_layout (item : Kava_types.shape) : (Ir.item_layout * Ir.register_class) option =
+  match item with
+  | Whole I64 -> Some (Word, Integer_class)
+  | Text -> Some (Word, Reference_class)
+  | Boolean -> Some (Byte, Boolean_class)
+  | Array_of inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
+  | _ -> None
+
+(* An integer's, a boolean's, a string's or such an array's class; other
+   kinds have none yet. *)
 let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
   match k with
   | Some Value_kind.Integer -> Some Integer_class
   | Some Value_kind.Boolean -> Some Boolean_class
   | Some Value_kind.Text -> Some Reference_class
+  | Some (Value_kind.Array item) when item_layout item <> None -> Some Reference_class
   | _ -> None
+
+(* The layout and the items' class of an array expression's kind, or a
+   refusal by name. *)
+let array_layout facts (e : expression) : Ir.item_layout * Ir.register_class =
+  match Node_kinds.natural facts e with
+  | Some (Value_kind.Array item) -> (
+      match item_layout item with
+      | Some l -> l
+      | None -> refuse "an array of items other than i64s, strings, booleans or such arrays (X3)" (expression_place e))
+  | _ -> refuse "an item of something other than an array" (expression_place e)
 
 let fits_int32 (n : int64) : bool = Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n (Int64.of_int32 Int32.max_int) <= 0
 
@@ -326,6 +348,54 @@ let rec expression ctx (e : expression) : value =
       Ref (Ir.concatenated ctx.ir a b)
   | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       Int (Ir.text_length ctx.ir (as_reference (expression ctx receiver)))
+  | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
+      ignore (array_layout facts receiver);
+      Int (Ir.array_length ctx.ir (as_reference (expression ctx receiver)))
+  | Array_lit (items, position) -> (
+      let layout, c = array_layout facts e in
+      let singles = Long_lists.map (function Single x -> x | Spread (_, p) -> refuse "an array literal with a spread (X3)" (Some p)) items in
+      ignore position;
+      let laters = writes_later items in
+      let values = Long_lists.map (fun (x, later) -> let v = expression ctx x in if later then copied ctx v else v) (Long_lists.combine singles laters) in
+      let a = Ir.array_new ctx.ir ~count:(List.length values) layout in
+      List.iteri (fun k v -> Ir.item_store ctx.ir a (Ir.constant ctx.ir (Int64.of_int k)) (as_register ctx c v) layout) values;
+      Ref a)
+  | Index { receiver; key; position; _ } ->
+      let layout, c = array_layout facts receiver in
+      let a = as_reference (kept ctx (expression ctx receiver) ~later:key) in
+      let i = as_integer ctx (expression ctx key) in
+      item_checked ctx position ~stored:false a i;
+      of_register (Ir.item_load ctx.ir c a i layout)
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; position; _ } ->
+      (* LANGUAGE.md 2.2's order: the receiver, the index, the value; then
+         the check (past the length traps); at the length it appends. *)
+      let layout, c = array_layout facts receiver in
+      let a = let v = expression ctx receiver in as_reference (if writes key || writes value then copied ctx v else v) in
+      let i = as_integer ctx (kept ctx (expression ctx key) ~later:value) in
+      let v = expression ctx value in
+      let r = as_register ctx c v in
+      item_checked ctx position ~stored:true a i;
+      let at_length = Ir.compare ctx.ir Equal i (Register (Ir.array_length ctx.ir a)) in
+      let push_label = Ir.new_label ctx.ir and store_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+      Ir.terminate ctx.ir (Branch (at_length, push_label, store_label));
+      Ir.place ctx.ir push_label ~depth:ctx.depth;
+      Ir.array_push ctx.ir a r layout;
+      Ir.terminate ctx.ir (Jump done_label);
+      Ir.place ctx.ir store_label ~depth:ctx.depth;
+      Ir.item_store ctx.ir a i r layout;
+      place ctx done_label;
+      of_register r
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
+      let layout, c = array_layout facts receiver in
+      let a = as_reference (kept ctx (expression ctx receiver) ~later:x) in
+      Ir.array_push ctx.ir a (as_register ctx c (expression ctx x)) layout;
+      Int (Ir.array_length ctx.ir a)
+  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; position; _ }
+    when Node_kinds.natural facts receiver = Some (Value_kind.Array Text) ->
+      if Node_kinds.natural facts separator <> Some Value_kind.Text then refuse "a join's separator other than a string" (Some position);
+      let a = as_reference (kept ctx (expression ctx receiver) ~later:separator) in
+      Ref (Ir.array_join ctx.ir a (as_reference (expression ctx separator)))
   | Binary { operator; left; right; position; _ } ->
       integer_only ctx e (fun () ->
           let a = kept ctx (expression ctx left) ~later:right in
@@ -517,6 +587,18 @@ and math ctx key arguments position : value =
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
   | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
 
+(* An item's read (or, [stored], its store) at [position], checked by the
+   trap kava proved there: the index unsigned against the length, always
+   Checked here, as wasm's Lower_traps.item_checked records it (Loop_spans'
+   fast copy is step 5). *)
+and item_checked ctx position ~stored a i =
+  let operation : Trap.item_operation = if stored then Stored else Indexed in
+  match Trap_census.found ctx.census position ~is_wanted:(fun op -> op = Trap.Item_trap operation) with
+  | None -> kava_bug "an item's read or store with no trap proved"
+  | Some trap ->
+      let message = match ctx.census.messages trap with Trap_texts.Outside_message s -> s | _ -> kava_bug "an item trap with no outside message" in
+      Ir.trap_branch ctx.ir ctx.census trap ~message (Item_outside { index = i; array = a; stored })
+
 (* A piece of a string's `+` (kava's piece rule, LANGUAGE.md): a string
    itself, an integer's decimal text, a boolean's "true" or "false"; a
    number's text is X3's step 8. *)
@@ -680,7 +762,7 @@ and declared ctx (d : declarator) =
       | Some _ -> ()  (* a top-level constant: every read is its literal *)
       | None -> (
           match Program_facts.binding_kind ctx.facts binding with
-          | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) when Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
+          | Some k when class_of_kind (Some k) <> None && Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
           | Some Value_kind.Integer ->
               let v = expression ctx init in
               let r = Ir.integer_variable ctx.ir in
@@ -691,12 +773,12 @@ and declared ctx (d : declarator) =
               let r = Ir.boolean_variable ctx.ir in
               Ir.boolean_move ctx.ir r (as_boolean v);
               Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
-          | Some Value_kind.Text ->
+          | Some k when class_of_kind (Some k) = Some Reference_class ->
               let v = expression ctx init in
               let r = Ir.reference_variable ctx.ir in
               Ir.reference_move ctx.ir r (as_reference v);
               Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
-          | _ -> refuse "a binding of a kind other than an integer, a boolean or a string (X3)" (Some d.position)))
+          | _ -> refuse "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)" (Some d.position)))
   | _ -> refuse "a declaration other than one name with its value" (Some d.position)
 
 (* [e] for its effect alone, its value unread: a step in its prefix form,
@@ -766,6 +848,30 @@ and statement ctx (s : statement) =
       | Function_body { result = None } -> (match e with Undefined -> () | e -> effect ctx e); ended ctx (Return None)
       | Function_body { result = Some c } -> ended ctx (Return (Some (as_register ctx c (expression ctx e))))
       | Entry -> let form, place = statement_form s in refuse form place)
+  | For_of { labels; pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; body; _ } ->
+      (* An index loop over the array (the X3 design's section 4): each trip
+         reads the length and the item again, as JavaScript's iterator
+         does, so a push through another name under the loop is seen. *)
+      let layout, c = array_layout ctx.facts iterable in
+      let a = Ir.reference_variable ctx.ir in
+      Ir.reference_move ctx.ir a (as_reference (expression ctx iterable));
+      let i = Ir.integer_variable ctx.ir in
+      ignore (Ir.constant ~into:i ctx.ir 0L);
+      let top = Ir.new_label ctx.ir and body_label = Ir.new_label ctx.ir and continue_label = Ir.new_label ctx.ir and exit_label = Ir.new_label ctx.ir in
+      ctx.depth <- ctx.depth + 1;
+      place ctx top;
+      let more = Ir.compare ctx.ir Less i (Register (Ir.array_length ctx.ir a)) in
+      Ir.terminate ctx.ir (Branch (more, body_label, exit_label));
+      Ir.place ctx.ir body_label ~depth:ctx.depth;
+      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register (Ir.item_load ctx.ir c a i layout));
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      statement ctx body;
+      ctx.loops <- List.tl ctx.loops;
+      place ctx continue_label;
+      ignore (Ir.arithmetic ~into:i ctx.ir Add i (Immediate 1l));
+      Ir.terminate ctx.ir (Jump top);
+      ctx.depth <- ctx.depth - 1;
+      Ir.place ctx.ir exit_label ~depth:ctx.depth
   | Throw _ | Try _ | For_of _ | Function_declaration _ | Declare (Self_name, _) ->
       let form, place = statement_form s in
       refuse form place
@@ -862,7 +968,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
-        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean or a string (X3)" (Some p.position))
+        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string or an array of them (X3)" (Some p.position))
       (Long_lists.combine kinds definition.parameters.names)
   in
   let result =
@@ -871,7 +977,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
     | Value shape -> (
         match class_of_kind (Value_kind.of_shape shape) with
         | Some c -> Some c
-        | None -> refuse "a function's result of a kind other than an integer, a boolean or a string (X3)" position)
+        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string or an array of them (X3)" position)
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 

@@ -72,7 +72,7 @@ let fixed i = instruction (fun _ -> i)
    its result from rax: marked a call, so Allocate saves what is live
    across it, as around a kava function's. *)
 let runtime_call emit name (arguments : int list) result =
-  List.iteri (fun k v -> emit (into_fixed (List.nth [ Register.Rdi; Register.Rsi ] k) v)) arguments;
+  List.iteri (fun k v -> emit (into_fixed (List.nth [ Register.Rdi; Register.Rsi; Register.Rdx ] k) v)) arguments;
   emit (instruction ~is_call:true (fun _ -> Call name));
   emit (instruction ~defs:[ result ] ~clobbers:[ Register.Rax ] ~fixed_source:(result, Register.Rax) (fun m -> Mov_rr (m result, Register.Rax)))
 
@@ -193,6 +193,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Integer_of_boolean (_, t) | Boolean_move (_, t) | Boolean_not (_, t) | Print_boolean t -> read (Ir.boolean_number t)
           | Integer_select { test; _ } | Reference_select { test; _ } -> read (Ir.boolean_number test)
           | Boolean_text (_, t) -> read (Ir.boolean_number t)
+          | Item_store { value = Boolean_register t; _ } | Array_push { value = Boolean_register t; _ } -> read (Ir.boolean_number t)
           | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
           | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
           | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ | Reference_register _ -> ()) arguments
@@ -392,6 +393,11 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                   emit (fixed (Jcc (A, target)))
                 in
                 match check with
+                | Item_outside { index; array; stored } ->
+                    let i = Ir.integer_number index and a = Ir.reference_number array and t = temporary () in
+                    emit (instruction ~uses:[ a ] ~defs:[ t ] (fun m -> Load (m t, X86_instr.at ~displacement:8l (m a))));
+                    emit (instruction ~uses:[ i; t ] (fun m -> Alu_rr (Cmp, m i, m t)));
+                    emit (fixed (Jcc ((if stored then A else Ae), target)))
                 | Outside (v, I64) -> range_tested (Ir.integer_number v)
                 | Outside (v, I32) ->
                     let v = Ir.integer_number v and t = temporary () in
@@ -438,6 +444,39 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Text_length (d, s) ->
                 let d = Ir.integer_number d and s = Ir.reference_number s in
                 emit (instruction ~uses:[ s ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at (m s))))
+            | Array_new { destination; count; layout } ->
+                let c = temporary () and w = temporary () in
+                emit (instruction ~defs:[ c ] (fun m -> Mov_r32_imm (m c, Int32.of_int count)));
+                emit (instruction ~defs:[ w ] (fun m -> Mov_r32_imm (m w, Int32.of_int (Ir.item_width layout))));
+                runtime_call emit "rt.array_new" [ c; w ] (Ir.reference_number destination)
+            | Array_length (d, a) ->
+                let d = Ir.integer_number d and a = Ir.reference_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at ~displacement:8l (m a))))
+            | Item_load { destination; array; index; layout } ->
+                let d = Ir.register_number destination and a = Ir.reference_number array and i = Ir.integer_number index in
+                let items = temporary () in
+                emit (instruction ~uses:[ a ] ~defs:[ items ] (fun m -> Load (m items, X86_instr.at (m a))));
+                (match layout with
+                 | Word -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load (m d, Memory { base = Some (m items); index = Some (m i, 8); displacement = 0l })))
+                 | Byte -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load_byte (m d, Memory { base = Some (m items); index = Some (m i, 1); displacement = 0l }))))
+            | Item_store { array; index; value; layout } ->
+                let a = Ir.reference_number array and i = Ir.integer_number index and v = Ir.register_number value in
+                let items = temporary () in
+                emit (instruction ~uses:[ a ] ~defs:[ items ] (fun m -> Load (m items, X86_instr.at (m a))));
+                (* At most two virtual registers an instruction (the header): the
+                   item's address first, then the store through it. *)
+                let address = temporary () in
+                emit
+                  (instruction ~uses:[ items; i ] ~defs:[ address ] (fun m ->
+                       Lea (m address, Memory { base = Some (m items); index = Some (m i, Ir.item_width layout); displacement = 0l })));
+                (match layout with
+                 | Word -> emit (instruction ~uses:[ address; v ] (fun m -> Store (X86_instr.at (m address), m v)))
+                 | Byte -> emit (instruction ~uses:[ address; v ] (fun m -> Store_byte (X86_instr.at (m address), m v))))
+            | Array_push { array; value; layout } ->
+                let w = temporary () and ignored = temporary () in
+                emit (instruction ~defs:[ w ] (fun m -> Mov_r32_imm (m w, Int32.of_int (Ir.item_width layout))));
+                runtime_call emit "rt.array_push" [ Ir.reference_number array; Ir.register_number value; w ] ignored
+            | Array_join (d, a, s) -> runtime_call emit "rt.join" [ Ir.reference_number a; Ir.reference_number s ] (Ir.reference_number d)
             | Reference_select { destination; test; yes; no } ->
                 let d = Ir.reference_number destination and t = Ir.boolean_number test and y = Ir.reference_number yes in
                 emit (move d (Ir.reference_number no));

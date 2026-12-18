@@ -47,8 +47,16 @@ type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_
 
 type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
 
+(* An array's items as x86 lays them out (the X3 design's section 1): a
+   word each (an i64, or a string's or an array's address), or a byte (a
+   boolean, 0 or 1). *)
+type item_layout = Word | Byte
+
+val item_width : item_layout -> int
+
 (* A check's condition, true when the trap fires. *)
 type check =
+  | Item_outside of { index : integer; array : reference; stored : bool }  (* the index unsigned at or past the array's length (a read's), or past it (a store's: at it appends) *)
   | Outside of integer * Kava_integers.integer_type  (* the value past its type's range *)
   | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
   | Zero of integer  (* a divisor of 0 *)
@@ -113,6 +121,12 @@ type instruction = private
   | Texts_equal of boolean * reference * reference  (* d = whether the two strings hold the same text *)
   | Text_order of integer * reference * reference  (* d = -1, 0 or 1: a against b in UTF-16 code-unit order *)
   | Reference_select of { destination : reference; test : boolean; yes : reference; no : reference }
+  | Array_new of { destination : reference; count : int; layout : item_layout }  (* a new array of [count] items, its length [count], each stored after (Item_store) *)
+  | Array_length of integer * reference
+  | Item_load of { destination : register; array : reference; index : integer; layout : item_layout }  (* the item at [index], below the length (its check before) *)
+  | Item_store of { array : reference; index : integer; value : register; layout : item_layout }  (* the item at [index] written, below the length *)
+  | Array_push of { array : reference; value : register; layout : item_layout }  (* [value] appended, the items grown when full *)
+  | Array_join of reference * reference * reference  (* d = a string[]'s items joined by the separator *)
   | Parameter of register * int  (* a parameter's register and its index (0 the first): its definition at the function's entry *)
   | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
   | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
@@ -220,6 +234,15 @@ val text_length : t -> reference -> integer
 val texts_equal : t -> reference -> reference -> boolean
 val text_order : t -> reference -> reference -> integer
 val reference_select : t -> boolean -> yes:reference -> no:reference -> reference
+
+(* Arrays (the X3 design's step 4): a record (its items' address, length
+   and capacity) that never moves, its items a block that may. *)
+val array_new : t -> count:int -> item_layout -> reference
+val array_length : t -> reference -> integer
+val item_load : t -> register_class -> reference -> integer -> item_layout -> register
+val item_store : t -> reference -> integer -> register -> item_layout -> unit
+val array_push : t -> reference -> register -> item_layout -> unit
+val array_join : t -> reference -> reference -> reference
 
 (* Parameter [index]'s register, defined at the function's entry (Allocate's
    invariant: every register written before it is read). *)

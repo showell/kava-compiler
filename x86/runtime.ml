@@ -549,6 +549,153 @@ let string_order =
       i Ret;
     ]
 
+let array_kind = 2l
+let items_kind = 3l
+
+(* An array (the X3 design's section 1): its value the address of a record
+   that never moves, (+0) its items' address, (+8) its length, (+16) its
+   capacity; a new array's items lie in the record's own block, past it,
+   and move to a block of their own at the first growth. *)
+
+(* rt.array_new: an array of rdi items of rsi bytes each, its length rdi
+   (its items written after, by the lowering), in rax. SysV. *)
+let array_new =
+  Assembly.
+    [
+      Function "rt.array_new";
+      i (Mov_rr (R10, Rdi));
+      i (Mov_rr (Rax, Rdi));
+      i (Imul_rr (Rax, Rsi));
+      i (Lea (Rdi, at ~displacement:24l Rax));
+      i (Mov_r32_imm (Rsi, array_kind));
+      i (Call "rt.allocate");
+      i (Lea (Rcx, at ~displacement:24l Rax));
+      i (Store (at Rax, Rcx));
+      i (Store (at ~displacement:8l Rax, R10));
+      i (Store (at ~displacement:16l Rax, R10));
+      i Ret;
+    ]
+
+(* rt.array_push: the item rsi (rdx bytes wide: 8, or 1 for a boolean)
+   appended to the array at rdi, its items moved to a block of twice the
+   capacity (at least 4) when full; the new length in rax. SysV. *)
+let array_push =
+  let l s = "rt.array_push." ^ s in
+  Assembly.
+    [
+      Function "rt.array_push";
+      i (Mov_rr (R10, Rdi));
+      i (Mov_rr (R11, Rsi));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Load (R8, at ~displacement:16l R10));
+      i (Alu_rr (Cmp, Rcx, R8));
+      i (Jcc (B, l "room"));
+      i (Push Rdx);
+      i (Lea (Rax, Memory { base = Some R8; index = Some (R8, 1); displacement = 0l }));
+      i (Mov_r32_imm (R9, 4l));
+      i (Alu_rr (Cmp, Rax, R9));
+      i (Cmov (B, Rax, R9));
+      i (Push Rax);
+      i (Imul_rr (Rax, Rdx));
+      i (Mov_rr (Rdi, Rax));
+      i (Mov_r32_imm (Rsi, items_kind));
+      i (Call "rt.allocate");
+      i (Mov_rr (R9, Rax));
+      i (Mov_rr (Rdi, Rax));
+      i (Load (Rsi, at R10));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Load (Rdx, at ~displacement:8l Rsp));
+      i (Imul_rr (Rcx, Rdx));
+      i (Call "rt.copy_bytes");
+      i (Store (at R10, R9));
+      i (Pop Rax);
+      i (Store (at ~displacement:16l R10, Rax));
+      i (Pop Rdx);
+      Label (l "room");
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Load (Rax, at R10));
+      i (Alu_ri (Cmp, Rdx, 1l));
+      i (Jcc (E, l "byte"));
+      i (Store (Memory { base = Some Rax; index = Some (Rcx, 8); displacement = 0l }, R11));
+      i (Jmp (l "stored"));
+      Label (l "byte");
+      i (Store_byte (Memory { base = Some Rax; index = Some (Rcx, 1); displacement = 0l }, R11));
+      Label (l "stored");
+      i (Alu_ri (Add, Rcx, 1l));
+      i (Store (at ~displacement:8l R10, Rcx));
+      i (Mov_rr (Rax, Rcx));
+      i Ret;
+    ]
+
+(* rt.join: a new string of the string[] at rdi's items, the string at rsi
+   between each two, in rax. SysV. *)
+let join =
+  let l s = "rt.join." ^ s in
+  Assembly.
+    [
+      Function "rt.join";
+      i (Mov_rr (R10, Rdi));
+      i (Mov_rr (R11, Rsi));
+      i (Alu32_rr (Xor, Rcx, Rcx));
+      i (Alu32_rr (Xor, R8, R8));
+      i (Alu32_rr (Xor, R9, R9));
+      Label (l "sum");
+      i (Load (Rdi, at ~displacement:8l R10));
+      i (Alu_rr (Cmp, Rcx, Rdi));
+      i (Jcc (Ae, l "summed"));
+      i (Load (Rax, at R10));
+      i (Load (Rax, Memory { base = Some Rax; index = Some (Rcx, 8); displacement = 0l }));
+      i (Load (Rdx, at ~displacement:8l Rax));
+      i (Alu_rr (Add, R8, Rdx));
+      i (Load (Rdx, at Rax));
+      i (Alu_rr (Add, R9, Rdx));
+      i (Alu_ri (Add, Rcx, 1l));
+      i (Jmp (l "sum"));
+      Label (l "summed");
+      i (Test_rr (Rcx, Rcx));
+      i (Jcc (E, l "sized"));
+      i (Alu_ri (Sub, Rcx, 1l));
+      i (Load (Rdx, at ~displacement:8l R11));
+      i (Imul_rr (Rdx, Rcx));
+      i (Alu_rr (Add, R8, Rdx));
+      i (Load (Rdx, at R11));
+      i (Imul_rr (Rdx, Rcx));
+      i (Alu_rr (Add, R9, Rdx));
+      Label (l "sized");
+      i (Push R9);
+      i (Push R8);
+      i (Lea (Rdi, at ~displacement:16l R8));
+      i (Mov_r32_imm (Rsi, string_kind));
+      i (Call "rt.allocate");
+      i (Pop R8);
+      i (Pop R9);
+      i (Store (at Rax, R9));
+      i (Store (at ~displacement:8l Rax, R8));
+      i (Push Rax);
+      i (Lea (Rdi, at ~displacement:16l Rax));
+      i (Alu32_rr (Xor, R8, R8));
+      Label (l "copy");
+      i (Load (Rax, at ~displacement:8l R10));
+      i (Alu_rr (Cmp, R8, Rax));
+      i (Jcc (Ae, l "copied"));
+      i (Test_rr (R8, R8));
+      i (Jcc (E, l "item"));
+      i (Lea (Rsi, at ~displacement:16l R11));
+      i (Load (Rcx, at ~displacement:8l R11));
+      i (Call "rt.copy_bytes");
+      Label (l "item");
+      i (Load (Rax, at R10));
+      i (Load (Rax, Memory { base = Some Rax; index = Some (R8, 8); displacement = 0l }));
+      i (Lea (Rsi, at ~displacement:16l Rax));
+      i (Load (Rcx, at ~displacement:8l Rax));
+      i (Call "rt.copy_bytes");
+      i (Alu_ri (Add, R8, 1l));
+      i (Jmp (l "copy"));
+      Label (l "copied");
+      i (Pop Rax);
+      i Ret;
+    ]
+
 (* rt.out_of_memory: the buffer flushed, kava's out-of-memory text
    (lowering_facts' Stop_texts, given to [routines]) to file 2, exit 1. *)
 let out_of_memory text =
@@ -581,7 +728,7 @@ let routines ?(heap_cap = heap_cap) ~out_of_memory_text () =
   List.concat_map Fun.id
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
-      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; out_of_memory out_of_memory_text;
+      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; out_of_memory out_of_memory_text;
     ]
 
 let texts ~out_of_memory_text =
