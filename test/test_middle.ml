@@ -828,11 +828,16 @@ let () =
     (handovers_outcome
        "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
     "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:23 Stored]";
-  (* Not fixed here, reported: a constructor's `own` parameter can't be
-     given one, as the desugared maker forwards its parameters bare. *)
-  same_text "a constructor's `own` parameter is still refused, at the maker's forwarding"
+  (* A constructor's `own` parameter is handed over at `new`: the class's
+     maker takes its constructor's holds and forwards each as its
+     constructor's parameter asks (Ownership_scopes.maker_parameters;
+     desugared code writes no hold). *)
+  same_text "a constructor's `own` parameter is handed over at `new`"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nconsole.log(c.x);\n")
-    "found: `#construct C` takes its parameter `y`: hand `y` over (`own y`)";
+    "held [v#3 Owned top, y#6 Owned function, y#7 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, v 3:21 Own_argument #2 0]";
+  same_text "near miss: given bare, it is refused at the argument, naming the class"
+    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nconsole.log(c.x);\n")
+    "found: `C` takes its parameter `y`: hand `v` over (`own v`)";
   same_text "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
   same_text "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
   same_text "a pattern's default is bound to its name: Bound, not Unpacked"

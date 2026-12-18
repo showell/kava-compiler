@@ -54,10 +54,31 @@ let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_fa
     { holds = Long_lists.append (Long_lists.map shared_hold added_names) fact.holds;
       shapes = (if fact.shapes = [] then [] else Long_lists.append (Long_lists.map (fun _ -> None) added_names) fact.shapes) }
 
+(* A class's maker (Class_desugaring: `C`, which makes the instance and
+   calls `#construct C` with it and its own parameters) writes no hold of
+   its own: its parameters' holds are its constructor's written ones, past
+   the constructor's `this`, read from the constructor known as a callee
+   (declared before the maker). None for any other function, and for a
+   maker whose constructor's parameters are a pattern. *)
+let maker_parameters (definition : 'name Ast.function_shape) walk : Ownership_facts.parameters option =
+  match (definition.form, definition.parameters.binding, definition.statements) with
+  | Makes_instances, Plain, [ _; Expression (Call { callee = Name (_, slot, _); _ }); _ ] -> (
+    match Option.bind (Ownership_names.variable slot) (callee walk) with
+    | Some (found : callee) ->
+      let past_this list = match list with [] -> [] | _ :: rest -> rest in
+      Some { holds = past_this found.holds; shapes = past_this found.shapes }
+    | None -> None)
+  | _ -> None
+
+(* A function's parameters as the reader holds them, or, for a class's
+   maker, its constructor's ([maker_parameters]). *)
+let parameters_known (definition : 'name Ast.function_shape) walk : Ownership_facts.parameters option =
+  match maker_parameters definition walk with Some held -> Some held | None -> Ownership_facts.parameters_at (facts walk) definition.position
+
 (* The flow knowing a function's parameters' holds, by its binding
    ([parameters_held]'s). *)
 let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
-  let held = parameters_held definition (Ownership_facts.parameters_at (facts flow.walk) definition.position) in
+  let held = parameters_held definition (parameters_known definition flow.walk) in
   let result = Ownership_facts.result_at (facts flow.walk) definition.position in
   (match Ownership_names.variable slot with
    | Some binding ->

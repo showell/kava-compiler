@@ -12,6 +12,11 @@ val scope : Binding.t -> string list -> Ownership_paths.scope
    functions' holds known, before its first statement. *)
 val hoisted_flow : Ast.statement list -> Ownership_paths.flow -> Ownership_paths.flow
 
+(* A function's parameters as the reader holds them, or, for a class's
+   maker (Class_desugaring's `C`, which writes no hold of its own), its
+   constructor's written ones, past its `this`. *)
+val parameters_known : 'name Ast.function_shape -> Ownership_paths.walk -> Ownership_facts.parameters option
+
 (* The flow with each held parameter of a function tracked, owned by the
    function, given the reader's holds and types for it and the items it is
    lent, if it is a callback over a held container's; a parameter written

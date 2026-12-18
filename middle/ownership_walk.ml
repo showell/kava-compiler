@@ -410,11 +410,11 @@ and pattern_into (code : Ast.pattern) : Ownership_facts.into =
 and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
  fun definition flow lent_items ->
   let outer_path = flow.path and outer_walk = flow.walk in
-  let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position in
+  let fact = Ownership_scopes.parameters_known definition outer_walk in
   let scope = Ownership_scopes.scope definition.base definition.locals in
   let walk = in_function (scope_entered outer_walk scope) definition.number ~result:(Ownership_facts.result_at (facts outer_walk) definition.position) in
   captures_entered walk;
-  if fact <> None then add_matched walk definition.position.offset;
+  if Ownership_facts.parameters_at (facts outer_walk) definition.position <> None then add_matched walk definition.position.offset;
   (match definition.parameters.binding with
    | Plain -> List.iteri (fun number _ -> add_parameter walk (Binding.nth definition.base number)) (Ast.parameter_names definition.parameters)
    | Patterned _ -> ());
@@ -758,8 +758,16 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                  method_name container method_name)
           | Single tree, _ -> (
             let place = Ownership_holds.first_place tree in
-            let hold : Kava_types.hold = match place with Some at -> argument_hold flow.walk at | None -> Shared in
             let parameter = Ownership_handlings.parameter ~callee ~number flow in
+            (* Desugared code (a class's maker forwarding its parameters to
+               its constructor) writes no hold: it forwards the one its
+               callee's parameter asks. *)
+            let hold : Kava_types.hold =
+              match (place, parameter) with
+              | Some { origin = Desugared; _ }, Some held -> held.hold
+              | Some at, _ -> argument_hold flow.walk at
+              | None, _ -> Shared
+            in
             (* A refusal names a callee the program declares, which has a place. *)
             let refused why =
               let refused_at =
