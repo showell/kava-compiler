@@ -602,6 +602,12 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 **[Status: Decided]** An item read out of an array of records, even one whose fields are all scalars, is lent, not copied, since in JavaScript `const r = held[i]` names the same object as `held[i]`. The oracles and the type rules hold the old split: typing treats such a read as a copy, while ownership treats the item as lent. The rule moves to one home, which both read, and typing follows ownership.
 
+### Output: `print_line` and `dbg`
+
+**[Status: Decided]** (Steve, 12-07, held again 12-18: "I never want to inherit this kind of baggage from JS.") Kava's output is its own, not JavaScript's `console.log`: a different contract deserves a different name. `print_line(s)` takes exactly one string and writes it as one line. A program formats its own text with templates, as Roc's `Stdout.line!` does, so there are no format directives and no printing of several values at once. In the playground `print_line` writes the page's console; in strip and checked modes it is a thin wrapper over node's `console.log`; the compiled targets write it to standard output. `console.log` is refused by name, and the refusal names `print_line`. Today every target reads `console.log` (sections 2.5 and 2.9), and x86 refuses a format directive only in a first string whose text it knows; this replaces both.
+
+**[Status: Decided]** `dbg`, for debugging, in kava's own format, comes after `print_line`; its design is settled with Steve first. `show` waits.
+
 ### Style guidance
 
 **[Status: Guidance]** This is guidance, and no rule enforces it. A function should be pure from the outside: it changes nothing it didn't create. Owned values are passed in and handed back, as `push(own xs, x): own number[]` does in `refused/own-used-after.kava`. A `break` that only guards the loop's own bound is a loop with the wrong bound: put the real limit in the loop's header (`for (let right = left + 1; right < width; right++)`, not a loop over `side` that breaks when `left + side` reaches `width`).
