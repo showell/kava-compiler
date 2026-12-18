@@ -10,8 +10,8 @@
 
    Two ways to name a place, kept apart by their names. A fact the
    ownership rules join to a tree node names its token by byte offset
-   ([*_offset], docs/MIDDLE_TYPES.md C1; a function by its written offset,
-   the owner's call after C1). A fact about the tokens themselves names a
+   ([*_offset], docs/ARCHITECTURE.md's keys; a function by its written
+   offset). A fact about the tokens themselves names a
    token index ([Tokens.index]). A line or a column is never copied: the
    token at the index holds it. *)
 

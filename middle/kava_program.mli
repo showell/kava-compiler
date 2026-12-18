@@ -51,7 +51,7 @@ val typed : file:string -> string -> (typed, Refusal.t) result
 
 (* A program read through every step: what a backend walks. The static
    cost check (U6) and the contracts (U7) are later layers, not run yet.
-   [compilers_tree] is the tree the compilers read (C3, docs/MIDDLE_TYPES.md):
+   [compilers_tree] is the tree the compilers read (docs/ARCHITECTURE.md, one parse):
    the typed tree with its top-level expects dropped, every node left as it
    was, so its places, bindings and function numbers are the typed
    tables'. [program_traps] and [expect_traps] split [typed.proved.traps],

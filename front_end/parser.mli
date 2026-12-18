@@ -1,7 +1,7 @@
 (* The parser: JavaScript text to its tree (parser.ml). *)
 
 (* A parsed program: its tree, and beside it the class table
-   (docs/MIDDLE_TYPES.md, F8), each class the desugaring replaced; the byte
+  , each class the desugaring replaced; the byte
    offset of each top-level statement's first token, one for each of
    [tree.statements], in order; and how many functions the parse numbered
    (every function number is below it). *)

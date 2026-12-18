@@ -90,7 +90,7 @@ let outside_spans (spans : Edits.span list) starts statements =
   in
   go spans starts statements [] 0
 
-(* The compilers' tree (C3, docs/MIDDLE_TYPES.md): the typed tree with its
+(* The compilers' tree (docs/ARCHITECTURE.md, one parse): the typed tree with its
    top-level `expect` statements dropped, so every node, binding and
    function number is the typed tree's; the program block captures only if
    a function is left in it (the parser counted those inside an expect). An

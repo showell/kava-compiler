@@ -1,6 +1,6 @@
 # Kava: the language
 
-This is the reference for Kava as a language. Its main readers are agents porting code into it, so it says what a program may write, what the compiler proves, and what each refusal asks for. It describes Kava as kava-compiler implements it, or as decided. How the compiler is built is in [ARCHITECTURE.md](ARCHITECTURE.md), [MIDDLE_TYPES.md](MIDDLE_TYPES.md) for what the middle gives a backend, and [oracles/README.md](../oracles/README.md) for the oracles.
+This is the reference for Kava as a language. Its main readers are agents porting code into it, so it says what a program may write, what the compiler proves, and what each refusal asks for. It describes Kava as kava-compiler implements it, or as decided. How the compiler is built is in [ARCHITECTURE.md](ARCHITECTURE.md), and [oracles/README.md](../oracles/README.md) for the oracles.
 
 Where a rule names a test, the test is one of the middle oracles' programs. `refused/x.kava` means the program `kava/tests/refused/x.kava` under `test_programs/`, whose first line is its exact refusal, held as its `.strip.refusal` under `oracles/middle/programs/`. Every other program path (`kava/tests/...`, `kava/lib/...`, `canvas/...`, `wasm/tests/...`) is under `test_programs/`, its outputs under `oracles/middle/programs/`. A path under `test/` is one of kava-compiler's own OCaml tests.
 
@@ -476,7 +476,7 @@ Every expect ends with its own `;`, at the end of the file too (`refused/expect-
 
 The rules read `e` as ordinary code of the top level, where it stands: ownership and the type rules judge it as they judge any top-level statement, and **[Status: Held]** so do the contracts and the cost check (it may call claimed functions; it is not itself claimed). **[Status: Built]** In a typed program `e` must be a boolean (`refused/expect-not-boolean.kava`); in an untyped one it is held to nothing more than the top level is.
 
-Strip and checked modes erase every expect, its line kept, so a program prints exactly what it prints without them. The output is not always the same bytes as the program's without them: a helper an expect's `take` or conversion called for is still written. The compilers' tree has none either: no backend meets an expect (MIDDLE_TYPES.md, C3).
+Strip and checked modes erase every expect, its line kept, so a program prints exactly what it prints without them. The output is not always the same bytes as the program's without them: a helper an expect's `take` or conversion called for is still written. The compilers' tree has none either: no backend meets an expect (docs/ARCHITECTURE.md, the middle's record).
 
 **Test mode** writes the checked build with each expect kept as a check where it is written, `$kava_expect("<file>, line <n>", "<e>", () => (e))`, so the checked edits inside `e` stay with it. Each expect runs where it stands, reading the program as it is at that line, as the passes judged it. One that is not `true`, or that throws, is kept as `expect failed (<file>, line <n>): <e>` (with `(it threw: <message>)` after a throw), and the run goes on; once the top level has run, every failure is printed in the order the expects ran, and the program exits 1 if any failed. A trap in an expect still ends the run, as a trap anywhere does. **[Status: Unverified]** No oracle holds test mode's output; kava-compiler has no test mode yet.
 
@@ -648,7 +648,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Refusals say their kind
 
-**[Status: Decided]** Every refusal starts with its kind, so a programmer knows whether to change the program or wait for the compiler: a fact the program left out (an annotation to write), a part of the compiler not built yet (refused by name, rule 5), or code or a claim that is wrong. Built as one sweep over kava's refusals, a test holding each kind ([ITEM_LOANS.md](ITEM_LOANS.md), open question 5). Today a refusal names its area (`kava: type: ...`, `kava: cost: ...`) and not its kind; MIDDLE_TYPES.md's C4 keeps each refusal's text byte for byte until the sweep.
+**[Status: Decided]** Every refusal starts with its kind, so a programmer knows whether to change the program or wait for the compiler: a fact the program left out (an annotation to write), a part of the compiler not built yet (refused by name, rule 5), or code or a claim that is wrong. Built as one sweep over kava's refusals, a test holding each kind ([ITEM_LOANS.md](ITEM_LOANS.md), open question 5). Today a refusal names its area (`kava: type: ...`, `kava: cost: ...`) and not its kind; Each refusal's text stays byte for byte until the sweep.
 
 ## 4. Where kava-compiler stands
 

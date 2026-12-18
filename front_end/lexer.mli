@@ -5,7 +5,7 @@ type spelling = Integer | Decimal
 (* Whether a line break comes before a token. *)
 type break = Same_line | New_line
 
-(* Where a position comes from (docs/MIDDLE_TYPES.md, F1): the text as
+(* Where a position comes from: the text as
    written (the lexer's and so the parser's), or the class desugaring, which
    builds nodes no text spells and gives them its class keyword's place.
    Only a Written position is ever a key. *)

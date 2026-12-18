@@ -1,4 +1,4 @@
-(* A local declaration's identity (binding.ml; docs/MIDDLE_TYPES.md, F7):
+(* A local declaration's identity (binding.ml):
    the one home of a binding id. Resolve mints them, one scope at a time:
    each scope Resolve enters gets a base, and the name at index i of that
    scope's names is [nth base i]. Ids are unique per program and below its

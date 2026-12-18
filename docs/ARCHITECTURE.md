@@ -20,6 +20,25 @@ Each layer's own doc holds its detail.
 - **checks/** and the gates: hold each layer's output to its oracles
   (docs/GATES.md).
 
+## The middle's record
+
+`Kava_program.read` is what every later layer reads. Its rules:
+
+- **Keys.** A written node's fact is keyed by its token's byte offset, an
+  operation's by (operation, offset), a function's by its number, a
+  parameter's by its name's written position. A desugared node is marked
+  where it is made and never keyed. There is no general node id; binding
+  ids stay inside the middle.
+- **One parse.** The compilers' tree is the rules' tree with the top-level
+  `expect`s dropped and the program block's captures recomputed.
+- **The refusal** is `{ rule; why; position }`, the rules in report order.
+  A kava bug is an assertion, never a refusal.
+- **Earning.** Each field names the layer that earns it and its reader. The
+  record carries facts, not rendered text; a view is a function over it.
+- **The typing walk** walks each expression once, in source order. A want
+  known before the walk is passed down; only a want learned from a sibling
+  is settled after. Its tables are insert-only.
+
 ## Facts and obligations
 
 Each layer adds facts while taking care of obligations (Steve, 12-18). An

@@ -21,7 +21,7 @@ type receiver = Outside_class_members | Constructing of Class_desugaring.class_c
    closes it (any of `)`, `]` or `}`, as the Roc counts them), or of End
    when none does. [functions] counts functions as the Roc does, for
    captures; [next_number] is the number the next finished function takes,
-   one per function in the tree (docs/MIDDLE_TYPES.md, F2). [class_names] holds every class the program declares
+   one per function in the tree. [class_names] holds every class the program declares
    (read before the parse); [classes], each class parsed so far in scope
    here (this scope or one around it), by name, restored as a block or a
    switch ends; [parsed_class_names], every class parsed so far, in scope

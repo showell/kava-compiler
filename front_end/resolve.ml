@@ -3,7 +3,7 @@
    names), global (one of the library's names) or undeclared. ScopeLayout
    gave every scope its names as the parser read them; this pass looks
    them up, and gives each scope it enters a base and each local slot its
-   binding (docs/MIDDLE_TYPES.md, F7). It is pure and total: it raises
+   binding. It is pure and total: it raises
    nothing, and its one counter, the next scope's base, lives in one call
    of [program]. *)
 

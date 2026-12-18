@@ -1,4 +1,4 @@
-(* Why a program is refused, and where (docs/MIDDLE_TYPES.md, C4, FROZEN).
+(* Why a program is refused, and where (docs/ARCHITECTURE.md, the middle's record).
    Roc oracle: Lexer.Fault and KavaProgram.Step (kava/roc/KavaProgram.roc). *)
 
 (* The rule that refused, in report order. [Parse] is the parse of the

@@ -1,5 +1,5 @@
 (* What typing (U5) hands the backends: each binding's and each operation's
-   proved type, by its key (docs/MIDDLE_TYPES.md C1), each function's
+   proved type, by its key (docs/ARCHITECTURE.md, the middle's record), each function's
    signature, by its number, and the first declared field. Roc oracle:
    KavaTypingProved.Proved (kava/roc/KavaTypingProved.roc:34-46), as the
    U4/U5 design's 2.7 and 11 change it: no trap list inside (typing's entry

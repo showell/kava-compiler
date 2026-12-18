@@ -1,7 +1,7 @@
 (* The rules of gate 3's tree check (its driver is check_tree_invariants.ml), which needs no oracle:
    every input under the folders given (each file whose name ends in `.js`)
    is parsed, and the facts the front end adds for the middle
-   (docs/MIDDLE_TYPES.md, "The front-end changes") must hold on its tree.
+   must hold on its tree.
 
      check_tree_invariants.exe <folder>...
 
@@ -198,7 +198,7 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
   !checked
 
-(* C1's operation kinds (docs/MIDDLE_TYPES.md, "The keys"), this check's own. *)
+(* C1's operation kinds, this check's own. *)
 type operation = Binary_operation | Unary_operation | Step | Call | Member_read | Index_read | Array_literal | Rest_copy
 
 let operation_name operation =

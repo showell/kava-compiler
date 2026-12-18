@@ -89,7 +89,7 @@ let static_name class_name key = class_name ^ "." ^ key
 (* Whether [name] is a static method's ([static_name]'s). *)
 let is_static_name name : bool = String.contains name '.'
 
-(* The class table (docs/MIDDLE_TYPES.md, F8): what the desugaring knows
+(* The class table: what the desugaring knows
    of each class, handed on beside the tree, so no later pass decodes a
    desugared name. A method the class writes itself: its name, its
    function's number, and whether it is static. *)
@@ -217,7 +217,7 @@ let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 
 let super_method key = match String.split_on_char ' ' key with [ "\195\190super"; _; method_name ] -> Some method_name | _ -> None
 
-(* [position] marked as the desugaring's (docs/MIDDLE_TYPES.md, F1): every
+(* [position] marked as the desugaring's: every
    position this module builds goes through here, keeping its line and
    column (the class keyword's, or `super`'s) for messages. *)
 let desugared (position : Lexer.source_position) : Lexer.source_position = { position with origin = Desugared }

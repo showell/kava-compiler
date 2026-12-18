@@ -53,7 +53,7 @@ type class_refusal =
   | Assigns_static
   | Instanceof_other
 
-(* The class table (docs/MIDDLE_TYPES.md, F8): what the desugaring knows
+(* The class table: what the desugaring knows
    of each class, handed on beside the tree, so no later pass decodes a
    desugared name. A method the class writes itself: its name, its
    function's number, and whether it is static. *)

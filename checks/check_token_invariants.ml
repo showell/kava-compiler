@@ -41,7 +41,7 @@
 
    - Offset: every place's offset (a token's, a template piece's
      substitution place's) is the byte its line and column name
-     (docs/MIDDLE_TYPES.md, F5).
+    .
 
    It prints one line, `token invariants: <inputs> inputs (<faults> lexer
    faults), <tokens> tokens hold`, or the first token that breaks a rule,

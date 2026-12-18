@@ -4,7 +4,7 @@
    way it takes. Roc oracle: KavaOwnershipPaths and KavaOwnershipTypes
    (kava/roc/KavaOwnershipPaths.roc, KavaOwnershipTypes.roc).
 
-   A variable is its binding (docs/MIDDLE_TYPES.md, F7): Resolve gives it,
+   A variable is its binding: Resolve gives it,
    so no walk keeps a scope stack to place a name. A scope is its node's
    base and its names' count: its bindings are the [count] from [base]. *)
 

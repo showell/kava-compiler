@@ -9,11 +9,11 @@ type fixity = Prefix | Postfix
 type form = Ordinary | Makes_instances | Method
 
 (* A function's number, unique in its program's parse: the parser's
-   next_number when the function was finished (docs/MIDDLE_TYPES.md, F2). *)
+   next_number when the function was finished. *)
 type function_number = int
 
 (* A name's slot. A Local's [binding] is its declaration's identity
-   (docs/MIDDLE_TYPES.md, F7): Binding.nth of the base of the scope [hops]
+  : Binding.nth of the base of the scope [hops]
    out and [index]. *)
 type slot = Unresolved | Local of { hops : int; index : int; binding : Binding.t } | Global of int | Undeclared
 
@@ -26,7 +26,7 @@ type step = Increment | Decrement
 
 type unary_operator = Not | Negate | Plus | Type_of | Bit_not
 
-(* The bytes a node spans (docs/MIDDLE_TYPES.md, F6): its first token's
+(* The bytes a node spans: its first token's
    offset, and the offset past its last token. Only the ten nodes a trap
    may wrap carry one: Binary, Unary, Assign, Update, Call, Index, Member
    and the three optional forms. A Binary starts where its left operand's
@@ -36,7 +36,7 @@ type span = { start_offset : int; end_offset : int }
 
 (* An Assign's and an Update's [position] is the node's own: an Assign's
    and a postfix Update's at its target's first token, a prefix Update's at
-   its operator. [operator_position] is its operator's (docs/MIDDLE_TYPES.md, F3),
+   its operator. [operator_position] is its operator's,
    so for a prefix Update the two are equal. *)
 type expression = Number of float * Lexer.spelling * Lexer.source_position | Text of string | Template of string list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list * Lexer.source_position | Unary of { operator : unary_operator; operand : expression; position : Lexer.source_position; span : span } | Binary of { operator : binary_operator; left : expression; right : expression; position : Lexer.source_position; span : span } | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Member of { receiver : expression; key : string; position : Lexer.source_position; span : span } | Index of { receiver : expression; key : expression; position : Lexer.source_position; span : span } | Call of { callee : expression; arguments : element list; position : Lexer.source_position; span : span } | Optional_member of { receiver : expression; key : string; position : Lexer.source_position; span : span } | Optional_index of { receiver : expression; key : expression; position : Lexer.source_position; span : span } | Optional_call of { callee : expression; arguments : element list; position : Lexer.source_position; span : span } | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of string list * expression | Instance_of of expression * expression * string * Lexer.source_position
 
@@ -63,8 +63,7 @@ and declared_function = string function_shape
 and parameters = { names : parameter_name list; binding : parameter_binding }
 
 (* A parameter's name and the position of the name as written (Desugared
-   for a name the class desugaring adds: `this`, `#arguments`;
-   docs/MIDDLE_TYPES.md, F1). *)
+   for a name the class desugaring adds: `this`, `#arguments`). *)
 and parameter_name = { name : string; position : Lexer.source_position }
 
 and parameter_binding = Plain | Patterned of { items : defaulted_pattern list; rest : pattern option }

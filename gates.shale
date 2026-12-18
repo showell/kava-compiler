@@ -108,7 +108,7 @@ function oracle_gate()
     fail(WHO .. ": 3 token invariants failed")
   end
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
-  -- The facts the front end adds for the middle (docs/MIDDLE_TYPES.md), held on
+  -- The facts the front end adds for the middle, held on
   -- every input's tree (checks/check_tree_invariants.ml).
   local t = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/check_tree_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local tm = re_find(t.out, "tree invariants: [^\n]*")
