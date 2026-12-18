@@ -79,10 +79,12 @@ let layers = [ front_end; middle; vm; wasm ]
 let accepted_paths =
   "a program under oracles/, given from the repository's root: oracles/front_end/inputs/**.js, oracles/middle/programs/**.kava (its outputs' stem; its source is test_programs/'s), an input under oracles/vm/programs/ (its .out or .log beside it), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
 
-(* Whether [path] names a program: a middle program by its outputs' stem
-   (its source is the corpus's one copy, Corpus), any other by its file. *)
+(* Whether [path] names a program: a middle or a wasm program by its
+   outputs' stem (its source is the corpus's one copy, Corpus), any other by
+   its file. *)
 let is_program_stem path : bool =
   if String.starts_with ~prefix:"oracles/middle/programs/" path then Sys.file_exists (path ^ ".proved")
+  else if String.starts_with ~prefix:"oracles/wasm/" path then List.exists (fun suffix -> Sys.file_exists (path ^ suffix)) [ ".wasm-run"; ".wasm-refusal"; ".wasm-exports" ]
   else Sys.file_exists path && not (Sys.is_directory path)
 
 let program_layer path =
@@ -120,7 +122,7 @@ let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js
    bytes, or None when it writes none. *)
 let rec printed layer kind path =
   let file = Filename.basename path in
-  let text = if layer.name = "middle" then Corpus.read_source path else read path in
+  let text = if layer.name = "middle" || layer.name = "wasm" then Corpus.read_source path else read path in
   match (layer.name, kind) with
   | "front_end", ".tree" -> Some (Oracle_texts.tree text)
   | "middle", ".reader" -> Some (Oracle_texts.reader ~file text)

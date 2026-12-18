@@ -130,13 +130,26 @@ function exit_of(path)
   return parse_int(m.group)
 end
 
+-- Each program of the layer by its outputs' stem: a `.kava` path with a
+-- .wasm-run, a .wasm-refusal or a .wasm-exports beside it (its source is the
+-- corpus's one copy, corpus_source).
+function wasm_stems(files)
+  local stems = {}
+  for p in keys(files) do
+    for suffix in {".wasm-run", ".wasm-refusal", ".wasm-exports"} do
+      if ends_with(p, ".kava" .. suffix) then stems[sub(p, 1, #p - #suffix)] = true end
+    end
+  end
+  return stems
+end
+
 function check_counts()
   local files = {}
   for p in glob(PROGRAMS .. "/**/*") do if not is_dir(p) then files[p] = true end end
   local owned = {}
   local c = {inputs = 0, runs = 0, refusals = 0, counted = 0, exports = 0, compiled = 0, refused = 0, checked = 0, traps = 0, refused_programs = 0}
-  for p in sort(keys(files)) do
-    if ends_with(p, ".kava") and not starts_with(p, PROGRAMS .. "/wasm/tests/") or ends_with(p, ".kava") and (contains(p, "/wasm/tests/traps/") or contains(p, "/wasm/tests/refused/")) then
+  for p in sort(keys(wasm_stems(files))) do
+    if not starts_with(p, PROGRAMS .. "/wasm/tests/") or contains(p, "/wasm/tests/traps/") or contains(p, "/wasm/tests/refused/") then
       owned[p] = true
       c.inputs = c.inputs + 1
       local run_at = p .. ".wasm-run"
@@ -176,8 +189,7 @@ function check_counts()
       end
       if starts_with(p, PROGRAMS .. "/kava/tests/wasm/") then
         local original = PROGRAMS .. "/wasm/tests/" .. basename(p)
-        if not has_key(files, original) then fail(WHO .. ": 3 wasm counts: the port " .. p .. " has no original " .. original) end
-        owned[original] = true
+        if not exists(corpus_source(original)) then fail(WHO .. ": 3 wasm counts: the port " .. p .. " has no original " .. corpus_source(original)) end
         if has_key(files, refusal_at) then c.refused = c.refused + 1 else c.compiled = c.compiled + 1 end
         local held = re_replace(p, "\\.kava$", ".checked.out")
         if has_key(files, held) then
@@ -207,9 +219,10 @@ end
 
 function check_refusals()
   local wrong = {}
-  local refused = sort(glob(PROGRAMS .. "/wasm/tests/refused/*.kava"))
+  local refused = {}
+  for o in sort(glob(PROGRAMS .. "/wasm/tests/refused/*.kava.wasm-refusal")) do push(refused, sub(o, 1, #o - #".wasm-refusal")) end
   for p in refused do
-    local why = stated(p, "// refused: ")
+    local why = stated(corpus_source(p), "// refused: ")
     local said = read_or(p .. ".wasm-refusal", "")
     if why == nil then
       push(wrong, p .. ": its first line states no refusal")
@@ -217,9 +230,10 @@ function check_refusals()
       push(wrong, p .. ".wasm-refusal is not `js-to-wasm: " .. why .. "` and exit 1")
     end
   end
-  local traps = sort(glob(PROGRAMS .. "/wasm/tests/traps/*.kava"))
+  local traps = {}
+  for o in sort(glob(PROGRAMS .. "/wasm/tests/traps/*.kava.wasm-run")) do push(traps, sub(o, 1, #o - #".wasm-run")) end
   for p in traps do
-    local why = stated(p, "// trap: ")
+    local why = stated(corpus_source(p), "// trap: ")
     local said = read_or(p .. ".wasm-run", "")
     if why == nil then
       push(wrong, p .. ": its first line states no trap")
@@ -243,7 +257,7 @@ function check_races_and_canvas()
   for r in races do
     if #r ~= 5 then fail(WHO .. ": 3 wasm races: " .. MANIFEST .. "'s line `" .. join(r, "\t") .. "` is not `race-input <name> <input> <file> <arguments>`") end
     local at = PROGRAMS .. "/" .. r[3]
-    if not exists(at) or not exists(at .. ".wasm-run") or not exists(at .. ".wasm-counted") or exit_of(at .. ".wasm-run") ~= 0 then fail(WHO .. ": 3 wasm races: " .. r[2] .. "'s input " .. at .. " has no run to exit 0 with its counts") end
+    if not exists(corpus_source(at)) or not exists(at .. ".wasm-run") or not exists(at .. ".wasm-counted") or exit_of(at .. ".wasm-run") ~= 0 then fail(WHO .. ": 3 wasm races: " .. r[2] .. "'s input " .. at .. " has no run to exit 0 with its counts") end
   end
   for m in canvas do
     if #m ~= 8 or (m[7] ~= "run" and m[7] ~= "boundary") then fail(WHO .. ": 3 wasm canvas: " .. MANIFEST .. "'s line `" .. join(m, "\t") .. "` is not `canvas-module <name> <input> <manifest> <file> <exports> run|boundary <keep>`") end
@@ -272,7 +286,7 @@ function check_races_and_canvas()
     end
   end
   counts_held(MANIFEST, {{"races", #races}, {"canvas", #canvas}}, "3 wasm races")
-  local all_canvas = glob(PROGRAMS .. "/canvas/*.kava")
+  local all_canvas = glob(PROGRAMS .. "/canvas/*.kava.wasm-exports")
   if #all_canvas ~= #canvas then fail(WHO .. ": 3 wasm canvas: " .. #all_canvas .. " canvas inputs, " .. #canvas .. " named") end
   print("ok   3 wasm races and canvas: " .. #races .. " races, each run to exit 0 and counted, and " .. #canvas .. " canvas modules, each with its export boundary, " .. digests .. " digests run and counted")
   return nil

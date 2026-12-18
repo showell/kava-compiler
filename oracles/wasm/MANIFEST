@@ -20,7 +20,7 @@ exports	7
 programs-verdict	wasm/programs: 79 typed ports printed under node and under wasmtime what node prints running their originals (3 what their checked builds print, an integer's -0 being 0), 3 ports came to the refusals they wait on, 39 trapped as checked mode traps, exit 1 and its message, under both, and 37 programs came to their refusals
 race-input	fib	benchmark_kava_programs/fibonacci_bignum.kava	fibonacci_bignum.kava	1000
 race-input	nibble	benchmark_kava_programs/nibble_machine.kava	nibble_machine.kava	2
-race-input	squares	races/squares_race.kava	squares_race.kava	2 40 40 20261203
+race-input	squares	benchmark_kava_programs/squares_race.kava	squares_race.kava	2 40 40 20261203
 canvas-module	campfire_page	canvas/campfire_page.kava	canvas/campfire/page.program	kava_scene.kava	buffer,draw	boundary	buffer
 canvas-module	corner_page	canvas/corner_page.kava	canvas/corner/page.program	kava_scene.kava	buffer,draw	boundary	buffer
 canvas-module	queens_page	canvas/queens_page.kava	canvas/queens/page.program	queens_wasm.kava	state_numbers,plan_numbers	boundary	-

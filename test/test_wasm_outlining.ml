@@ -191,7 +191,7 @@ let added path =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-let plant name = "../oracles/wasm/extra/" ^ name
+let plant name = "../test_programs/wasm/plants/" ^ name
 
 let () =
   (* Since Unrolled_loops writes f's for-of over places once per item, the

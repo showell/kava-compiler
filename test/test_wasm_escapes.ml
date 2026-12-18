@@ -592,7 +592,7 @@ let () =
   (* The corpus's pages: each one's frames keep the contract (corner's
      fonts built in `_start`; its codes_digits grows a parameter the
      frames give only new arrays, one class with REPLAY_CODES). *)
-  let corpus_page name = page (read_text ("../oracles/wasm/programs/canvas/" ^ name ^ ".kava")) in
+  let corpus_page name = page (read_text ("../test_programs/canvas/" ^ name ^ ".kava")) in
   check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
   check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
   check_text "corner_page keeps the page contract" (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ]) "kept";

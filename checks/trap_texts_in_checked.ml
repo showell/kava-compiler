@@ -30,12 +30,6 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
-
 let differing = ref []
 let differ path detail = differing := (path, detail) :: !differing
 
@@ -165,7 +159,7 @@ let trap_runs folder =
         if printed <> [] then begin
           incr runs;
           let file = Filename.basename path in
-          match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
+          match (try Ok (Middle.Kava_program.read ~file (Corpus.read_source path)) with e -> Error (Printexc.to_string e)) with
           | Error why -> differ path ("the read broke: " ^ why)
           | Ok (Error (refusal : Middle.Refusal.t)) -> differ path ("the port refuses a program whose run traps: " ^ refusal.why)
           | Ok (Ok program) ->
@@ -174,7 +168,7 @@ let trap_runs folder =
             let unsaid = List.filter (fun line -> not (List.exists (is_message line) messages)) printed in
             if unsaid = [] then incr held else differ path ("its run prints no trap's message: " ^ String.concat " / " unsaid)
         end)
-    (programs folder);
+    (Corpus.programs folder ~marker:".wasm-run");
   Printf.sprintf "trap runs: %d of %d runs that trap print one of their traps' messages" !held !runs
 
 (* The plants' trap lines, read without Trap_texts: each `kava: ` line a
@@ -273,10 +267,10 @@ let plant_traps folder =
           let printed = List.filter (String.starts_with ~prefix:"kava: ") (String.split_on_char '\n' (read run)) in
           if printed <> [] then begin
             incr plants;
-            let faults = List.filter_map (plant_line_fault ~file:(Filename.basename path) ~source:(read path)) printed in
+            let faults = List.filter_map (plant_line_fault ~file:(Filename.basename path) ~source:(Corpus.read_source path)) printed in
             if faults = [] then incr held else differ path (String.concat " / " faults)
           end)
-      (programs folder);
+      (Corpus.programs folder ~marker:".wasm-run");
   Printf.sprintf "plant traps: %d of %d plants that trap print a line in kava's trap form, its operation the source's at its place" !held !plants
 
 let () =

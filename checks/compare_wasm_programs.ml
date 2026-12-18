@@ -1,6 +1,6 @@
 (* The wasm programs' compare, its compiling half (scripts/wasm_programs_compare.shale):
    every `.wasm-run` oracle under oracles/wasm/programs/ and
-   oracles/wasm/extra/, its program (the `.kava` beside it) compiled by
+   oracles/wasm/extra/, its program (its one source, Corpus) compiled by
    Program_module. The oracles' counts are held first: oracles/wasm/MANIFEST's
    `runs` against the `.wasm-run` files under programs/, and
    oracles/wasm/extra/MANIFEST, one program a line, against extra/'s, so a
@@ -67,8 +67,8 @@ let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
    census is held to typing's own list, as an extra plant's is. The one
    allow-list; any other program with no `.proved` is a difference. *)
 let programs_middle_lacks =
-  [ (* The squares race's wasm contestant; middle copies benchmark_races/squares, whose program is examples.kava. *)
-    "races/squares_race.kava";
+  [ (* The squares race's wasm contestant, the race's own program (benchmark_kava_programs/); middle holds the seed's pieces, benchmark_races/squares/. *)
+    "benchmark_kava_programs/squares_race.kava";
     (* The canvas digests, each assembled from its scene's parts (the MANIFEST's canvas-module
        rows); middle holds the parts (canvas/queens/queens.kava, ...), not the assembled program. *)
     "canvas/campfire_digest.kava";
@@ -111,7 +111,7 @@ let words_of_text s =
    or the MANIFEST's `race-input` for it; else none. *)
 let program_arguments ~races source =
   let arguments_line path =
-    if not (Sys.file_exists path) then None
+    if not (Sys.file_exists (Corpus.source path)) then None
     else
       List.find_map
         (fun line ->
@@ -121,7 +121,7 @@ let program_arguments ~races source =
               let words = words_of_text (String.sub line 13 (String.length line - 13)) in
               Some ("[" ^ String.concat "," (Long_lists.map json_string words) ^ "]")
           | _ -> None)
-        (List.filteri (fun i _ -> i < 2) (file_lines path))
+        (List.filteri (fun i _ -> i < 2) (file_lines (Corpus.source path)))
   in
   let twin =
     let marker = "/kava/tests/wasm/" in
@@ -155,7 +155,7 @@ let header_value path prefix =
         else look rest
     | _ -> None
   in
-  look (file_lines path)
+  look (file_lines (Corpus.source path))
 
 (* The exports a program compiles with: its canvas row's, else its
    `// exports: a,b` line's, else none. *)
@@ -397,7 +397,7 @@ let () =
       List.iteri
         (fun i run ->
           let source = Filename.chop_suffix run ".wasm-run" in
-          let text = In_channel.with_open_bin source In_channel.input_all in
+          let text = Corpus.read_source source in
           let exports = program_exports canvases source in
           let calls = Option.value ~default:"" (header_value source "// export-calls-json:") in
           match program_keep canvases source ~calls with
@@ -546,7 +546,7 @@ let () =
       List.iter
         (fun oracle ->
           let source = Filename.chop_suffix oracle ".wasm-refusal" in
-          let text = In_channel.with_open_bin source In_channel.input_all in
+          let text = Corpus.read_source source in
           let outcome =
             match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Listing text with
             | exception (Failure why | Invalid_argument why) ->
@@ -577,7 +577,7 @@ let () =
         (fun c ->
           let held_at = c.input ^ ".wasm-exports" in
           let held = In_channel.with_open_bin held_at In_channel.input_all in
-          let text = In_channel.with_open_bin c.input In_channel.input_all in
+          let text = Corpus.read_source c.input in
           match Wasm_lowering.Program_module.compiled ~file:(Filename.basename c.input) ~exports:c.canvas_exports ~keep:c.canvas_keep ~free_body:Listing text with
           | exception (Failure why | Invalid_argument why) -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" c.input why
           | Kava_refused why -> incr pages_differ; Printf.printf "DIFFER %s: kava refused it: %s\n" c.input why

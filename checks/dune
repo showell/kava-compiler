@@ -88,7 +88,7 @@
 (executable
  (name compare_wasm_programs)
  (modules compare_wasm_programs)
- (libraries compiler lowering_facts wasm_lowering oracle_texts)
+ (libraries corpus compiler lowering_facts wasm_lowering oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 programs' compare (scripts/x86_programs_compare.shale): each
@@ -97,7 +97,7 @@
 (executable
  (name compare_x86_programs)
  (modules compare_x86_programs)
- (libraries x86_lowering wasm_lowering)
+ (libraries corpus x86_lowering wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 encoder's check (scripts/x86_encodings.shale): its cases, and

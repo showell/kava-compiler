@@ -7,8 +7,12 @@
    the program's outputs only, each at <layer folder>/<key><suffix>, so a
    compare names a program by that path, its outputs' stem. *)
 
-(* The oracle layers' folders, each holding outputs keyed by program. *)
-let layer_folders = [ "oracles/middle/programs/"; "oracles/wasm/programs/"; "oracles/vm/programs/"; "oracles/front_end/inputs/"; "oracles/programs-extra/inputs/" ]
+(* The oracle layers' folders, each holding outputs keyed by program, and
+   the prefix a program's key takes there: a wasm plant's outputs
+   (oracles/wasm/extra/<name>) are keyed wasm/plants/<name>. *)
+let layer_folders =
+  [ ("oracles/middle/programs/", ""); ("oracles/wasm/programs/", ""); ("oracles/wasm/extra/", "wasm/plants/"); ("oracles/vm/programs/", "");
+    ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/inputs/", "") ]
 
 let first_index text sub =
   let n = String.length text and m = String.length sub in
@@ -19,7 +23,17 @@ let first_index text sub =
    repository's root as the caller names it ("" from the root, "../" from a
    test's folder) and the key. *)
 let split path =
-  List.find_map (fun folder -> Option.map (fun i -> (String.sub path 0 i, String.sub path (i + String.length folder) (String.length path - i - String.length folder))) (first_index path folder)) layer_folders
+  List.find_map
+    (fun (folder, prefix) ->
+      Option.map
+        (fun i ->
+          let root = String.sub path 0 i and rest = String.sub path (i + String.length folder) (String.length path - i - String.length folder) in
+          (* A plant named for a benchmark the races run is that benchmark
+             (city, bank, rocco): its key is the benchmark's. *)
+          let benchmark = "benchmark_kava_programs/" ^ rest in
+          if prefix = "wasm/plants/" && Sys.file_exists (root ^ benchmark) then (root, benchmark) else (root, prefix ^ rest))
+        (first_index path folder))
+    layer_folders
 
 let key path = match split path with Some (_, key) -> key | None -> invalid_arg ("Corpus.key: no layer's folder in " ^ path)
 

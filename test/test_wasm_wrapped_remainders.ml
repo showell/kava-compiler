@@ -99,8 +99,8 @@ let () =
     (census (plant "for (let i: i64 = 0; i < 10; i++) { t = t + i % n; }"))
     (census (plant "for (let i: i64 = 10; i > 0; i--) { t = t + i % n; }"));
   check "oracles/wasm/extra/wrapped-remainders.kava keeps all nine (the walk's order)"
-    (kept (In_channel.with_open_bin "../oracles/wasm/extra/wrapped-remainders.kava" In_channel.input_all)) "59:66, 51:53, 42:24, 37:11, 30:59, 20:51, 20:59, 14:54, 12:54";
+    (kept (In_channel.with_open_bin "../test_programs/wasm/plants/wrapped-remainders.kava" In_channel.input_all)) "59:66, 51:53, 42:24, 37:11, 30:59, 20:51, 20:59, 14:54, 12:54";
   check "oracles/wasm/extra/wrapped-remainders-exits.kava keeps every one by n, none by a literal (the walk's order)"
-    (kept (In_channel.with_open_bin "../oracles/wasm/extra/wrapped-remainders-exits.kava" In_channel.input_all)) "44:15, 51:22, 37:20, 30:19, 29:15, 26:20, 14:18";
+    (kept (In_channel.with_open_bin "../test_programs/wasm/plants/wrapped-remainders-exits.kava" In_channel.input_all)) "44:15, 51:22, 37:20, 30:19, 29:15, 26:20, 14:18";
   Printf.printf "WASM WRAPPED REMAINDERS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

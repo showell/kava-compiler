@@ -104,7 +104,7 @@ let () =
         (fun oracle ->
           incr n;
           let program = Filename.chop_suffix oracle ".wasm-run" in
-          let text = In_channel.with_open_bin program In_channel.input_all in
+          let text = Corpus.read_source program in
           match X86_lowering.Program_executable.compiled ~file:(Filename.basename program) text with
           | exception Failure why -> incr differ; Printf.printf "DIFFER %s: %s\n" program why
           | exception Invalid_argument why -> incr differ; Printf.printf "DIFFER %s: kava bug: %s\n" program why

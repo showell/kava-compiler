@@ -33,11 +33,14 @@ function oracles_middle_programs() return "oracles/middle/programs" end
 -- test_programs/<key>, or <key> at the repository's root (a benchmark the
 -- races run). A layer still holding its sources gives the stem itself, until
 -- the one-copy move reaches it (corpus_moved_layers).
-function corpus_moved_layers() return {"oracles/middle/programs/"} end
+function corpus_moved_layers() return {{folder = "oracles/middle/programs/", prefix = ""}, {folder = "oracles/wasm/programs/", prefix = ""}, {folder = "oracles/wasm/extra/", prefix = "wasm/plants/"}} end
 function corpus_source(stem)
-  for folder in corpus_moved_layers() do
-    if starts_with(stem, folder) then
-      local key = sub(stem, #folder + 1)
+  for layer in corpus_moved_layers() do
+    if starts_with(stem, layer.folder) then
+      local rest = sub(stem, #layer.folder + 1)
+      local key = layer.prefix .. rest
+      -- A plant named for a benchmark the races run is that benchmark.
+      if layer.prefix == "wasm/plants/" and exists("benchmark_kava_programs/" .. rest) then key = "benchmark_kava_programs/" .. rest end
       local tested = "test_programs/" .. key
       if exists(tested) then return tested end
       return key
