@@ -2,8 +2,6 @@ open Wasm_backend
 
 let oracles_under = Corpus.files_under ~suffix:".wasm-run"
 
-let file_lines path = String.split_on_char '\n' (In_channel.with_open_bin path In_channel.input_all)
-
 let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
 
 let programs_middle_lacks =
@@ -26,7 +24,7 @@ let header_value path prefix =
         else look rest
     | _ -> None
   in
-  look (file_lines (Corpus.source path))
+  look (Program_arguments.file_lines (Corpus.source path))
 
 let program_exports canvases source =
   match List.find_opt (fun c -> c.input = source) canvases with
@@ -244,7 +242,7 @@ let () =
                     else
                       List.find_map
                         (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
-                        (file_lines proved)
+                        (Program_arguments.file_lines proved)
                   in
                   match held with
                   | Some n -> n - expect_traps

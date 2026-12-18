@@ -7,8 +7,6 @@ type output =
   | Refusal of string
   | Broke of string
 
-let refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %d, column %d)\n" refusal.why refusal.position.line refusal.position.column
-
 let erased (facts : Middle.Reader_facts.t) =
   let spans = Long_lists.map (Middle.Reader_facts.expect_span facts) facts.expects in
   let is_inside (cut : Middle.Edits.span) : bool =
@@ -26,7 +24,7 @@ let erased (facts : Middle.Reader_facts.t) =
 let reader_strip ~file text =
   try
     match Middle.Kava_reader.read ~file text with
-    | Error refusal -> Refusal (refusal_line refusal)
+    | Error refusal -> Refusal (Oracle_texts.strip_refusal_line refusal)
     | Ok facts -> (
       match Middle.Edits.text_with text (erased facts) with
       | Ok stripped -> Strip stripped
@@ -38,7 +36,7 @@ let reader_strip ~file text =
 let middle_refusal ~file text =
   try
     match Middle.Kava_program.typed ~file text with
-    | Error refusal -> Ok (Some (refusal_line refusal))
+    | Error refusal -> Ok (Some (Oracle_texts.strip_refusal_line refusal))
     | Ok _ -> Ok None
   with e -> Error (Printexc.to_string e)
 
