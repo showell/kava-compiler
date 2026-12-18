@@ -1,15 +1,6 @@
 open Roc
 open Emitted_ops
-
-let failures = ref 0
-let passed = ref 0
-
-let check what ok =
-  if ok then incr passed
-  else begin
-    incr failures;
-    Printf.printf "FAIL %s\n" what
-  end
+open Harness
 
 let finished_list rope = Rlist.to_list (finished rope)
 
@@ -39,5 +30,4 @@ let () =
   let inner_chain = resolved_chain (of_list [ Short; pushed 1 ]) in
   let chain = resolved_chain (concat (of_list [ Short ]) (append inner_chain (pushed 2))) in
   check "each short jumps to its own chain's end" (finished_list chain = [ Bytecode.Short_if_nullish 3; Bytecode.Short_if_nullish 1; Bytecode.Push_number 1.0; Bytecode.Push_number 2.0 ]);
-  Printf.printf "%d of %d checks passed\n" !passed (!passed + !failures);
-  if !failures > 0 then exit 1
+  finish "EMITTED OPS"

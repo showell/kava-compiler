@@ -1,32 +1,5 @@
-let failures = ref 0
-let passed = ref 0
-
-let printed program =
-  let buffer = Buffer.create 64 in
-  let options = match Vm_commands.js_vm_options [] with Ok options -> options | Error word -> failwith word in
-  let code = Vm_commands.js_vm ~out:(Buffer.add_string buffer) program options in
-  (code, Buffer.contents buffer)
-
-let check what program expected =
-  let code, out = printed program in
-  if code = 0 && out = expected then incr passed
-  else begin
-    incr failures;
-    Printf.printf "FAIL %s: exit %d, printed %S, wanted %S\n" what code out expected
-  end
-
-let contains text piece =
-  let n = String.length piece in
-  let rec from i = i + n <= String.length text && (String.sub text i n = piece || from (i + 1)) in
-  from 0
-
-let check_refused what program refusal =
-  let code, out = printed program in
-  if code <> 0 && contains out refusal then incr passed
-  else begin
-    incr failures;
-    Printf.printf "FAIL %s: exit %d, printed %S, wanted a refusal holding %S\n" what code out refusal
-  end
+open Harness
+open Printed
 
 let () =
   check "a read past the end, by number"
@@ -52,5 +25,4 @@ let () =
   check "split's limit 2^31 takes all" {|console.log("a,b".split(",", 2147483648));|} "[ 'a', 'b' ]\n";
   check "split's limit -1 takes all" {|console.log("a,b".split(",", -1));|} "[ 'a', 'b' ]\n";
   check "near miss: split's limit 1" {|console.log("a,b".split(",", 1));|} "[ 'a' ]\n";
-  Printf.printf "%d of %d checks passed\n" !passed (!passed + !failures);
-  if !failures > 0 then exit 1
+  finish "BIG INDICES"

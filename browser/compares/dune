@@ -15,7 +15,7 @@
 ; them starts using goes in both. oracle_texts, which they don't use,
 ; stays out, since it brings the wasm backend.
 (copy_files# (files ../../checks/{compare_numbers,compare_vm,compare_resolved_trees}.ml))
-(copy_files# (files ../../test/{test_js_word,test_big_indices,harness}.ml))
+(copy_files# (files ../../test/{test_js_word,test_big_indices,harness,printed}.ml))
 
 (executables
  (names compare_numbers compare_vm compare_resolved_trees test_js_word test_big_indices)

@@ -1,32 +1,5 @@
-let failures = ref 0
-let passed = ref 0
-
-let printed program =
-  let buffer = Buffer.create 64 in
-  let options = match Vm_commands.js_vm_options [] with Ok options -> options | Error word -> failwith word in
-  let code = Vm_commands.js_vm ~out:(Buffer.add_string buffer) program options in
-  (code, Buffer.contents buffer)
-
-let check what program expected =
-  let code, out = printed program in
-  if code = 0 && out = expected then incr passed
-  else begin
-    incr failures;
-    Printf.printf "FAIL %s: exit %d, printed %S, wanted %S\n" what code out expected
-  end
-
-let contains text piece =
-  let n = String.length piece in
-  let rec from i = i + n <= String.length text && (String.sub text i n = piece || from (i + 1)) in
-  from 0
-
-let check_refused what program refusal =
-  let code, out = printed program in
-  if code <> 0 && contains out refusal then incr passed
-  else begin
-    incr failures;
-    Printf.printf "FAIL %s: exit %d, printed %S, wanted a refusal holding %S\n" what code out refusal
-  end
+open Harness
+open Printed
 
 let nested_array_text depth = Printf.sprintf {|let a = [1]; for (let i = 1; i < %d; i++) { a = [a]; } console.log("" + a);|} depth
 
@@ -42,5 +15,4 @@ let () =
   check_refused "a `__proto__` write is refused" {|const o = {}; o.__proto__ = { a: 1 }; console.log(o.a);|} "unsupported: writing `__proto__`, which sets an object's prototype";
   check_refused "a `[\"__proto__\"]` write is refused" {|const o = {}; o["__proto__"] = 1;|} "unsupported: writing `__proto__`, which sets an object's prototype";
   check "near miss: a `proto` write is a property" {|const o = {}; o.proto = 1; console.log(o.proto);|} "1\n";
-  Printf.printf "%d of %d checks passed\n" !passed (!passed + !failures);
-  if !failures > 0 then exit 1
+  finish "VM PRINTING"
