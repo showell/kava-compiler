@@ -104,8 +104,7 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
 ## The middle layers' oracles (`middle/`)
 
 The end-to-end proof for the port of kava's middle layers (docs/MIDDLE.md,
-section 3): what kava writes for each Kava program. Seeded by
-`scripts/refresh_middle_oracles.shale`; checked by
+section 3): what kava writes for each Kava program; checked by
 `scripts/middle_oracles_gate.shale` (gate 3). Where the OCaml departs from
 the Roc on purpose (the owner's call), the oracle says the OCaml's
 outcome, edited by hand, its reason in the commit.
@@ -180,9 +179,8 @@ the command printed, then a line `[exit <code>]`.
 
 What the OCaml wasm backend is held to (the wasm design's tier P):
 behaviour, not bytes, since the OCaml lowers the typed tree and a module's
-bytes are only the Roc's choices. Seeded by
-`scripts/refresh_wasm_oracles.shale` from roc-js-interpreter's js-to-wasm at
-the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
+bytes are only the Roc's choices; checked by
+`scripts/wasm_oracles_gate.shale`.
 
 - `wasm/programs/` mirrors roc-js-interpreter's folders: each typed port
   (kava/tests/wasm/*.kava, with its `.checked.out` where it has one) beside

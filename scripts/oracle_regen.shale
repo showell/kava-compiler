@@ -6,11 +6,12 @@
 --
 --   shale scripts/oracle_regen.shale programs=<path>,<path> files=<n>
 --
--- programs= names each program by its path under oracles/, every copy of
--- it named (a middle program and its wasm copy are two paths); files= is
--- how many paths under oracles/ differ from the last commit once it has
--- run, exactly (the programs' own sources included), so the change is
--- confirmed by whoever makes it, having read its list.
+-- programs= names each program by its outputs' stem under oracles/ (a
+-- middle program and its wasm outputs are two stems), its source (its one
+-- copy, test_programs/ or the root: checks/corpus.ml) edited by hand
+-- first; files= is how many paths under oracles/ differ from the last
+-- commit once it has run, exactly, so the change is confirmed by whoever
+-- makes it, having read its list.
 --
 -- For each program, commands/oracle_print.exe's `files` says its files:
 -- each `write` file is written with the port's bytes (a front-end text
@@ -21,8 +22,7 @@
 -- or refusals.txt. It refuses, changing nothing:
 --
 -- - anything under oracles/ that differs from the last commit but the
---   named programs' sources (and copies of them, byte for byte, such as
---   oracles/found-extra/'s) and their files to edit by hand;
+--   files to edit by hand;
 -- - a program whose committed strip refusal is a later layer's (`later
 --   cost`, `later contracts`: its port files are not the oracle's);
 -- - a middle program whose strip is a VM input too (its outputs under
@@ -40,7 +40,6 @@
 -- on demand: after a deliberate edit to a program's source.
 
 const WHO = "scripts/oracle_regen.shale"
-const SOURCES = corpus_sources()
 const PRINT = {dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
 const MIDDLE = oracles_middle_programs() .. "/"
 
@@ -120,18 +119,13 @@ for p in programs do
   if contains(wasm_refusals, p .. "\t") then push(by_hand, oracles_wasm_refusals() .. " (" .. p .. "'s line)") end
 end
 
--- What may differ before it starts: the programs' sources, a copy of one
--- byte for byte (found-extra/ and the like, which a layer's gate holds its
--- copy to), and the files to edit by hand.
+-- What may differ before it starts: the files to edit by hand (each by its
+-- path, the first word of its line), and nothing else under oracles/,
+-- where no program's source lives.
 local allowed = {}
-local sources = {}
-for p in programs do
-  push(allowed, p)
-  push(sources, read(corpus_source(SOURCES, p)))
-end
-for h in by_hand do push(allowed, h) end
+for h in by_hand do push(allowed, words(h)[1]) end
 for c in changed_paths() do
-  if not in_list(allowed, c) and not (exists(c) and in_list(sources, read(c))) then fail(WHO .. ": " .. c .. " differs from the last commit, and is no named program's source nor a file to edit by hand; nothing changed") end
+  if not in_list(allowed, c) then fail(WHO .. ": " .. c .. " differs from the last commit, and is no file to edit by hand; nothing changed") end
 end
 
 -- Only now, every oracle file on disk the committed one, do the refusals
