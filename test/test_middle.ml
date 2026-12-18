@@ -229,7 +229,12 @@ let () =
   same_text "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
   same_text "a Map's key is no number" (read_type "Map<number, i64>" 0)
     "fault at 2: a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
-  same_text "a `>>` closes two at once" (read_type "Map<string, Set<i32>>" 0) "fault at 7: a `>>` closes two types at once: write `> >`";
+  same_text "a `>>` closes two at once" (read_type "Map<string, Set<i32>> x" 0) "Map<string, Set<i32>>, next 8";
+  same_text "a `>>>` closes three" (read_type "Map<string, Map<i64, Set<i32>>> x" 0) "Map<string, Map<i64, Set<i32>>>, next 12";
+  same_text "near miss: a `>>` with one list open is a `>` too many" (read_type "Set<i32>> x" 0)
+    "fault at 3: a `>` too many: this `>` closes more type lists than are open";
+  same_text "near miss: `> >>` closes one more than is open" (read_type "Map<string, Set<i32> >>" 0)
+    "fault at 8: a `>` too many: this `>` closes more type lists than are open";
   same_text "near miss: `> >` closes both" (read_type "Map<string, Set<i32> >" 0) "Map<string, Set<i32>>, next 9";
   same_text "a Map without its comma" (read_type "Map<string i64>" 0) "fault at 3: expected `,` after a Map's key type: `Map<string, i64>`";
   same_text "a Set without its `>`" (read_type "Set<string" 0) "fault at 3: expected `>` to close a Map's or a Set's type";
@@ -835,6 +840,10 @@ let () =
   same_text "a constructor's `own` parameter is handed over at `new`"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nconsole.log(c.x);\n")
     "held [v#3 Owned top, y#6 Owned function, y#7 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, v 3:21 Own_argument #2 0]";
+  same_text "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
+    (handovers_outcome
+       "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nconsole.log(d.k());\n")
+    "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `this.\195\190super P m` to a local, write `inout` before the local, and store it back";
   same_text "near miss: given bare, it is refused at the argument, naming the class"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nconsole.log(c.x);\n")
     "found: `C` takes its parameter `y`: hand `v` over (`own v`)";

@@ -4,6 +4,7 @@
      type    := [own | lent] primary ("[" "]")*
      primary := number | i32 | i64 | string | boolean | bigint
               | Map "<" key "," type ">" | Set "<" key ">"
+     (a `>>` or `>>>` closes two or three lists at once)
               | Name | "{" [field ("," field)* [","]] "}" | "(" type ")"
      field   := Name ":" type
      key     := string | i32 | i64 *)

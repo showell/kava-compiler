@@ -32,14 +32,24 @@ let literal_type_refusal =
     [ "a string literal is a type only as a union variant's `tag`, written first, in a type alias:";
       "`type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };`" ]
 
-let rec shape_at tokens at =
+(* A type and how many `>` of the token at its [next] its own closes took:
+   a `>>` (or `>>>`) closes two (or three) type lists at once, the
+   innermost taking the first `>`, so a list it closes only in part owes
+   the rest to the lists around it (Steve 12-17: printed types paste back,
+   and TypeScript's `Map<K, Set<T>>` reads). Only a Map's value or a Set's
+   item can end owing; shape_at refuses one left owing. *)
+let rec owing_at tokens at =
   let after_word = match kind_at tokens at with Lexer.Name ("own" | "lent") -> Tokens.next at | _ -> at in
-  let* primary = primary_at tokens after_word in
+  let* primary, owed = primary_at tokens after_word in
   let rec arrays shape next =
     if is_punct tokens next "[" && is_punct tokens (Tokens.next next) "]" then arrays (Array_of shape) (Tokens.plus next 2)
-    else Ok { shape; next }
+    else Ok ({ shape; next }, 0)
   in
-  arrays primary.shape primary.next
+  if owed > 0 then Ok (primary, owed) else arrays primary.shape primary.next
+
+and shape_at tokens at =
+  let* read, owed = owing_at tokens at in
+  if owed > 0 then refused read.next "a `>` too many: this `>` closes more type lists than are open" else Ok read
 
 and primary_at tokens at =
   match kind_at tokens at with
@@ -47,19 +57,19 @@ and primary_at tokens at =
     let* key = key_at tokens (Tokens.plus at 2) in
     if not (is_punct tokens key.next ",") then refused key.next "expected `,` after a Map's key type: `Map<string, i64>`"
     else
-      let* value = shape_at tokens (Tokens.next key.next) in
-      let* next = closed_at tokens value.next in
-      Ok { shape = Map_of (key.shape, value.shape); next }
+      let* value, owed = owing_at tokens (Tokens.next key.next) in
+      let* next, owed = closed_at tokens value.next ~owed in
+      Ok ({ shape = Map_of (key.shape, value.shape); next }, owed)
   | Lexer.Name "Set" when is_punct tokens (Tokens.next at) "<" ->
     let* item = key_at tokens (Tokens.plus at 2) in
-    let* next = closed_at tokens item.next in
-    Ok { shape = Set_of item.shape; next }
-  | Lexer.Name word -> Ok { shape = named_shape word; next = Tokens.next at }
+    let* next, owed = closed_at tokens item.next ~owed:0 in
+    Ok ({ shape = Set_of item.shape; next }, owed)
+  | Lexer.Name word -> Ok ({ shape = named_shape word; next = Tokens.next at }, 0)
   | Lexer.Punct "(" ->
     let* inner = shape_at tokens (Tokens.next at) in
-    if is_punct tokens inner.next ")" then Ok { shape = inner.shape; next = Tokens.next inner.next }
+    if is_punct tokens inner.next ")" then Ok ({ shape = inner.shape; next = Tokens.next inner.next }, 0)
     else refused inner.next "expected `)` to close a type"
-  | Lexer.Punct "{" -> record_at tokens (Tokens.next at)
+  | Lexer.Punct "{" -> let* read = record_at tokens (Tokens.next at) in Ok (read, 0)
   | Lexer.Text _ -> refused at literal_type_refusal
   | _ -> refused at "expected a type"
 
@@ -81,11 +91,13 @@ and key_at tokens at =
          [ "a Map's key or a Set's item is a string, an i32 or an i64,"; "not " ^ spelling other ^ ":";
            "a number may be NaN or -0, and an object is keyed by its identity:"; "key by a string or an integer id" ])
 
-(* The token past a Map's or a Set's closing `>`. *)
-and closed_at tokens at =
+(* A Map's or a Set's close, at the token [at], of which the lists inside
+   took [owed] `>`: past it when this takes its last `>`, else still at it,
+   owing one more. *)
+and closed_at tokens at ~owed =
   match kind_at tokens at with
-  | Lexer.Punct ">" -> Ok (Tokens.next at)
-  | Lexer.Punct ">>" -> refused at "a `>>` closes two types at once: write `> >`"
+  | Lexer.Punct (">" | ">>" | ">>>" as closers) ->
+    if owed + 1 = String.length closers then Ok (Tokens.next at, 0) else Ok (at, owed + 1)
   | _ -> refused at "expected `>` to close a Map's or a Set's type"
 
 (* A record's fields, from the token after its `{`, in written order. *)
