@@ -151,9 +151,22 @@ type use = Use_returned | Use_stored | Use_bound | Use_argument | Use_printed
    top-level binding's. *)
 type mutation = { container : int; field : string; receiver : expression; is_global_stored : bool }
 
+(* What a backend answers of its own layouts (X3's step 9: each a
+   parameter, never a backend's module): a literal's record kind and
+   whether a value record is boxed or a literal kept flat (wasm's
+   Value_records; x86 keeps no value records: None, false, false), and
+   whether a string method's answer is a fresh string (the methods the
+   backend compiles: wasm's String_methods). *)
+type backend_answers = {
+  record_kind : expression -> Value_kind.t option;
+  boxed : expression -> bool;
+  flat_literal : expression -> bool;
+  fresh_string_method : string -> bool;
+}
+
 type state = {
   facts : Program_facts.t;
-  values : Value_records.t;
+  answers : backend_answers;
   parent : Ints.t;
   size : Ints.t;
   flags : Ints.t;
@@ -361,12 +374,12 @@ let site st u form ~position (e : expression) ~keys =
    | None -> Physical.replace st.objects e number);
   n
 
-(* A Boxed site at [e] (Value_records.is_boxed): a fresh block, made from
+(* A Boxed site at [e] (the backend's boxed): a fresh block, made from
    slots, keyed by its node. *)
 let boxed_site st u (e : expression) =
   let n = fresh st 0 in
   let number = st.made_count in
-  let keys = match Value_records.record_kind st.values e with Some (Value_kind.Object fields) -> Record_layout.names_once fields | _ -> [] in
+  let keys = match st.answers.record_kind e with Some (Value_kind.Object fields) -> Record_layout.names_once fields | _ -> [] in
   st.made <- { made_form = Boxed; made_unit = u; made_position = None; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
   st.made_count <- number + 1;
   Physical.replace st.boxes e number;
@@ -416,7 +429,7 @@ let elements_walked arguments ~each =
     arguments
 
 let rec value st u (e : expression) : int option =
-  if Value_records.is_boxed st.values e then begin
+  if st.answers.boxed e then begin
     ignore (unboxed_value st u e);
     Some (boxed_site st u e)
   end
@@ -549,7 +562,7 @@ and plain_value st u (e : expression) : int option =
         items;
       Some n
   (* A literal kept as slots: no site, no heap value; its values walked. *)
-  | Object_lit (parts, _) when Value_records.is_flat_literal st.values e ->
+  | Object_lit (parts, _) when st.answers.flat_literal e ->
       List.iter
         (function
           | Field { value = item; _ } -> ignore (value st u item); plain st item Use_stored
@@ -639,10 +652,10 @@ and plain_value st u (e : expression) : int option =
       ignore (value st u a);
       ignore (value st u b);
       Some (site st u Sliced ~position:(Some position) e ~keys:[])
-  (* A String_methods call: a new string, or split's new string[]; it
-     keeps none of its operands. *)
+  (* A string method whose answer is fresh (the backend's list): a new
+     string, or split's new string[]; it keeps none of its operands. *)
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text ->
+    when st.answers.fresh_string_method key && Node_kinds.natural facts receiver = Some Value_kind.Text ->
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
       Some (site st u (if key = "split" then Split else Remade) ~position:(Some position) e ~keys:[])
@@ -819,13 +832,13 @@ type t = {
    its class (below). *)
 type context = Whole_program | Frames_only of (string, unit) Hashtbl.t  (* the functions an export reaches *)
 
-let walked (context : context) (read : Kava_program.read) (facts : Program_facts.t) ~(values : Value_records.t) : t =
+let walked (context : context) (read : Kava_program.read) (facts : Program_facts.t) ~(answers : backend_answers) : t =
   let functions = Array.of_list facts.function_order in
   let function_units = Program_facts.Binding_table.create 16 in
   Program_facts.Binding_table.iter (fun binding (order, _) -> Program_facts.Binding_table.replace function_units binding (order + 1)) facts.functions;
   let found = read.typed.ruled.owned.found in
   let st =
-    { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
+    { facts; answers; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
       owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [];
@@ -1164,11 +1177,11 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   { all; trapped_appends = !trapped_appends; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
     global_uses = st.facts.global_uses }
 
-let of_program read facts ~values = walked Whole_program read facts ~values
-let of_frames read facts ~values ~reached =
+let of_program read facts ~answers = walked Whole_program read facts ~answers
+let of_frames read facts ~answers ~reached =
   let names = Hashtbl.create 16 in
   List.iter (fun name -> Hashtbl.replace names name ()) reached;
-  walked (Frames_only names) read facts ~values
+  walked (Frames_only names) read facts ~answers
 
 (* ---- Queries. ---- *)
 

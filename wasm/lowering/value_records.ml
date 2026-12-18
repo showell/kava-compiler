@@ -506,3 +506,14 @@ let dump t =
       t.sets []
   in
   String.concat "" (Long_lists.map (fun l -> l ^ "\n") (List.sort compare lines))
+
+(* Escapes' answers of wasm's layouts (Escapes.backend_answers, the x86 X3
+   design's step 9): this module's record kinds, boxes and flat literals,
+   and String_methods' list of the methods whose answer is a fresh string. *)
+let escapes_answers values : Escapes.backend_answers =
+  {
+    record_kind = record_kind values;
+    boxed = is_boxed values;
+    flat_literal = is_flat_literal values;
+    fresh_string_method = (fun key -> Option.is_some (String_methods.routine_of_key key));
+  }

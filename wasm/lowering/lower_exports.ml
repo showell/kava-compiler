@@ -247,7 +247,7 @@ let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.exp
     (* The whole program's call graph finds what the exports reach; the
        frames' walk then reads those functions alone. *)
     let values = Value_records.of_program read facts in
-    let whole = Escapes.of_program read facts ~values in
+    let whole = Escapes.of_program read facts ~answers:(Value_records.escapes_answers values) in
     let reached = Hashtbl.create 16 in
     let rec visit = function
       | [] -> ()
@@ -259,7 +259,7 @@ let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.exp
           end
     in
     visit facts.exports;
-    let escapes = Escapes.of_frames read facts ~values ~reached:(Hashtbl.fold (fun name () names -> name :: names) reached []) in
+    let escapes = Escapes.of_frames read facts ~answers:(Value_records.escapes_answers values) ~reached:(Hashtbl.fold (fun name () names -> name :: names) reached []) in
     let is_kept_globally (reason : Escapes.reason) : bool =
       match reason with Into_global | Into_page_array -> true | _ -> false
     in

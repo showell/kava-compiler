@@ -117,3 +117,7 @@ val is_flat_literal : t -> Ast.expression -> bool
 (* The review aid: one line a field set met, `{names} -> value (n slots)`
    or `{names} -> reference: why (line:column)`, sorted. *)
 val dump : t -> string
+
+(* Escapes' answers of wasm's layouts: these records' kinds, boxes and flat
+   literals, and String_methods' fresh strings. *)
+val escapes_answers : t -> Escapes.backend_answers

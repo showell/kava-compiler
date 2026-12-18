@@ -1,4 +1,4 @@
-(* The wasm lowering's escape and liveness facts (wasm/lowering/escapes.ml,
+(* The memory facts' escapes and liveness (lowering_facts/escapes.ml,
    liveness.ml; W8's L2): a plant for each escape rule beside its near
    miss, kava's ownership facts read, the refusals that come before the
    analysis, the page contract's check, and the two analyses' growth held
@@ -317,7 +317,7 @@ let words text =
   let read, facts, _ = analysed text in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
-  let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
+  let e = Escapes.of_program read facts ~answers:(Value_records.escapes_answers (Value_records.of_program read facts)) in
   ignore (Liveness.of_program read facts e);
   ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)

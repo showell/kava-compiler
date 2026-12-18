@@ -40,7 +40,20 @@
    true is Share_drop_after. Hold: Owned is Held (dropped at its scope's
    end), a heap read under drops Share_held. A conditional of an Owned arm
    is Owned: its borrowed arms Share inside the arm, and Lower writes it as
-   a branch, never a select. *)
+   a branch, never a select.
+
+   Moved from wasm's lowering into lowering_facts (the x86 X3 design's
+   step 9): what it asked of wasm's modules is a parameter each backend
+   answers (in_reset_pass, scalar_replaced, answers, is_constant_text).
+   BACKENDS' OBLIGATIONS, for these counts to hold: a slot is released
+   exactly at is_slotted_site's points (each return of its function and the
+   end of the statement the rule names, no earlier and no later), since a
+   local is Borrowed when its value's site keeps a slot; a holder count
+   changes only where an action says (Share, Drop_after, Held,
+   Share_drop_after, Share_held); a constant (a text in the read-only
+   image, is_constant_text) is never counted or freed; and a growth's old
+   items block is freed by the growth itself, never by a fact. Answering
+   in_reset_pass false makes more strings Owned, which costs counts only. *)
 
 open Ast
 
@@ -99,11 +112,11 @@ let none =
    Local or Passed_down, but a push's growth, a site in a proved loop (its
    pass's reset hands it back), a replaced literal and a block an owner
    holds. The one home of the rule, for Lower's slots and for this. *)
-let is_slotted ~passes ~scalars ~owned n (site : Escapes.site) : bool =
+let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : bool =
   match site with
   | { outcome = Local | Passed_down; form; _ } ->
       form <> Escapes.Grown
-      && not (Pass_reset.is_in_proved_loop passes n || Scalar_sites.is_replaced_site scalars n || Owned_frees.is_owner_held owned n)
+      && not (in_reset_pass n || scalar_replaced n || Owned_frees.is_owner_held owned n)
   | _ -> false
 
 let is_text_form (form : Escapes.form) : bool =
@@ -137,9 +150,10 @@ type source = Value of expression | Fresh_character | Heap_item
 type walk = {
   facts : Program_facts.t;
   escapes : Escapes.t;
-  values : Value_records.t;
+  answers : Escapes.backend_answers;
   owned : Owned_frees.t;
-  passes : Pass_reset.t;
+  in_reset_pass : int -> bool;
+  constant_text : expression -> bool;
   sites : Escapes.site array;
   slotted : int -> bool;
   t : t;
@@ -190,7 +204,7 @@ let is_held_root w receiver : bool = Owned_frees.is_held_place w.owned receiver
 (* A slotted block site's kind: an object literal's from its place
    (Value_records), any other's its own. *)
 let block_kind w (e : expression) =
-  match e with Object_lit _ -> Value_records.record_kind w.values e | _ -> kind w e
+  match e with Object_lit _ -> w.answers.record_kind e | _ -> kind w e
 
 (* ---- Pass 1: drop points, calls, the values given to string locals. ---- *)
 
@@ -372,14 +386,14 @@ let fresh_site w e =
   | Some site, Some n when is_text_form site.form -> Some n
   | _ -> None
 
-let is_stable_site w n : bool = (w.slotted n && not (Hashtbl.mem w.t.taken n)) || Pass_reset.is_in_proved_loop w.passes n
+let is_stable_site w n : bool = (w.slotted n && not (Hashtbl.mem w.t.taken n)) || w.in_reset_pass n
 
 let rank = function Static -> 0 | Stable -> 1 | Local_held -> 2 | Heap_read -> 3 | Owned -> 4
 let joined a b = if rank a >= rank b then a else b
 
 let rec value_class w (f : fn) (e : expression) : value =
   match e with
-  | _ when Constant_texts.is_constant e -> Static
+  | _ when w.constant_text e -> Static
   | Conditional (_, a, b) -> joined (value_class w f a) (value_class w f b)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Owned
   | Name (_, Local { binding; _ }, _) ->
@@ -556,17 +570,17 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
       | Inner s -> placed_statement w f ~result_text s)
     (parts s)
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~passes ~scalars ~owned ~values : t =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in_reset_pass ~scalar_replaced ~owned ~answers ~is_constant_text : t =
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
       drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
       appends = Nodes.create 16; held_reads = Nodes.create 16 }
   in
   let sites = Array.of_list (Escapes.sites escapes) in
-  let slotted_all = Array.mapi (fun n site -> is_slotted ~passes ~scalars ~owned n site) sites in
+  let slotted_all = Array.mapi (fun n site -> is_slotted ~in_reset_pass ~scalar_replaced ~owned n site) sites in
   let slotted n = slotted_all.(n) in
   let w =
-    { facts; escapes; values; owned; passes; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref [] }
+    { facts; escapes; answers; owned; in_reset_pass; constant_text = is_constant_text; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref [] }
   in
   let start = { name = "_start"; is_start = true; statements = read.compilers_tree.statements; parameters = [] } in
   let functions =
@@ -645,7 +659,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
 
 (* Whether site [n] keeps a slot (is_slotted), counted strings considered:
    a site a store takes at once keeps none. Lower's slots ask this. *)
-let is_slotted_site t ~passes ~scalars ~owned n site : bool = is_slotted ~passes ~scalars ~owned n site && not (Hashtbl.mem t.taken n)
+let is_slotted_site t ~in_reset_pass ~scalar_replaced ~owned n site : bool = is_slotted ~in_reset_pass ~scalar_replaced ~owned n site && not (Hashtbl.mem t.taken n)
 let is_taken t n : bool = Hashtbl.mem t.taken n
 (* The plan of a counted name's append, by its statement's expression; None
    for any other statement. *)

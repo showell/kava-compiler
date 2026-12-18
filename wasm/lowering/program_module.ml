@@ -51,11 +51,14 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let frees : Lower.frees option =
         if exported then None
         else
-          let escapes = Escapes.of_program read facts ~values in
+          let escapes = Escapes.of_program read facts ~answers:(Value_records.escapes_answers values) in
           let owned = Owned_frees.of_program read facts escapes in
           let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) ~counted:true read facts escapes in
           let passes = Pass_reset.proved_loops read facts escapes scalars in
-          let counts = String_counts.of_program read facts ~escapes ~passes ~scalars ~owned ~values in
+          let counts =
+            String_counts.of_program read facts ~escapes ~in_reset_pass:(Pass_reset.is_in_proved_loop passes) ~scalar_replaced:(Scalar_sites.is_replaced_site scalars)
+              ~owned ~answers:(Value_records.escapes_answers values) ~is_constant_text:Constant_texts.is_constant
+          in
           Some { escapes; liveness = Liveness.of_program read facts escapes; passes; scalars; owned; counts }
       in
       let inlining =
@@ -403,4 +406,4 @@ let analysed ~file ~exports ~keep text =
       let facts = Program_facts.of_read ~exports ~keep read in
       match Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts) with
       | Error refusal -> Error refusal.what
-      | Ok () -> Ok (read, facts, Escapes.of_program read facts ~values:(Value_records.of_program read facts)))
+      | Ok () -> Ok (read, facts, Escapes.of_program read facts ~answers:(Value_records.escapes_answers (Value_records.of_program read facts))))

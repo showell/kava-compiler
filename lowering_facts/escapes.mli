@@ -12,10 +12,14 @@
    name returned or stored, an owned name's handover met). It runs only
    on a program Lower_refusals let through.
 
-   Value records (Value_records): a literal kept as slots is no site and
-   no heap value; an expression boxed where a place holds an object is a
-   site of its own, form Boxed, a fresh block nothing else names, so its
-   class joins nothing it was made from. *)
+   Value records (the backend's answers: wasm's Value_records): a literal
+   kept as slots is no site and no heap value; an expression boxed where a
+   place holds an object is a site of its own, form Boxed, a fresh block
+   nothing else names, so its class joins nothing it was made from.
+
+   Moved from wasm's lowering into lowering_facts (the x86 X3 design's
+   step 9): what it asked of wasm's modules is now [backend_answers], a
+   parameter each backend fills with its own answers. *)
 
 (* The allocating nodes, the one allow-list (site_of in escapes.ml). *)
 type form =
@@ -32,7 +36,7 @@ type form =
   | Split  (* `s.split(sep)`: a new string[] (its pieces have no site) *)
   | Array_sliced  (* `xs.slice(a, b)`: a new array of xs's items, shared *)
   | Collection  (* `new Map()` or `new Set()`: its record; its entries and buckets hang off it *)
-  | Boxed  (* a value record's slots made an object where a place holds one (Value_records.is_boxed); its nested records' blocks hang off it *)
+  | Boxed  (* a value record's slots made an object where a place holds one (the backend's boxed); its nested records' blocks hang off it *)
   | Collection_grown  (* `m.set(k, v)` or `s.add(x)`, in the frames' walk alone (of_frames): its growth makes the collection's next table *)
 
 (* Why a site's value may outlive its function, or be reached from where
@@ -55,19 +59,34 @@ type site = {
   outcome : outcome;
 }
 
+(* What a backend answers of its own layouts: a literal's record kind and
+   whether a value record is boxed or a literal kept flat (wasm's
+   Value_records; x86 keeps no value records: None, false, false), and
+   whether a string method's answer is a fresh string, a block of its own,
+   never its receiver or a part of it (the methods the backend compiles:
+   wasm's String_methods). BACKENDS' OBLIGATION: a method answered true
+   here makes a new block every call, so a site's release frees only what
+   the method made. *)
+type backend_answers = {
+  record_kind : Ast.expression -> Value_kind.t option;
+  boxed : Ast.expression -> bool;
+  flat_literal : Ast.expression -> bool;
+  fresh_string_method : string -> bool;
+}
+
 type t
 
 (* The one entry: every site's outcome and every function's summary. A
    derived fact that contradicts kava's proof is kava's fault
    (Invalid_argument). *)
-val of_program : Kava_program.read -> Program_facts.t -> values:Value_records.t -> t
+val of_program : Kava_program.read -> Program_facts.t -> answers:backend_answers -> t
 
 (* A page's frames alone (escapes.ml's `context` says why): the
    functions [reached] (those the exports reach, and theirs) walked,
    `_start`'s statements and the functions only it reaches not, so a
    function `_start` also calls is read as the frames call it. Its sites
    are the reached functions' only; Lower_exports.page_checked's input. *)
-val of_frames : Kava_program.read -> Program_facts.t -> values:Value_records.t -> reached:string list -> t
+val of_frames : Kava_program.read -> Program_facts.t -> answers:backend_answers -> reached:string list -> t
 
 (* The site at [e], the node itself (an object literal) or its form and
    place (every other); None for a node that allocates nothing. *)

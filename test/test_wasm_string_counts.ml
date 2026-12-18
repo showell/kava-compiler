@@ -1,4 +1,4 @@
-(* The string counts' invariants (wasm/lowering/string_counts.ml,
+(* The string counts' invariants (lowering_facts/string_counts.ml,
    wasm/frees_runtime.ml): every routine that makes a string writes its
    count of bytes' word whole (an i64 store at offset 0), never its low i32
    alone, so the word's high half, the string's count of holders past its

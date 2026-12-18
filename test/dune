@@ -142,7 +142,7 @@
  (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The string counts' invariants (wasm/lowering/string_counts.ml,
+; The string counts' invariants (lowering_facts/string_counts.ml,
 ; wasm/frees_runtime.ml): every string maker writes its count of bytes'
 ; word whole, and a Holding local's or a global's `s += x` lowers to
 ; append. It prints `WASM STRING COUNTS: N of N cases`.
@@ -273,7 +273,7 @@
  (libraries lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The wasm lowering's escape and liveness facts (wasm/lowering/escapes.ml,
+; The memory facts' escapes and liveness (lowering_facts/escapes.ml,
 ; liveness.ml): each rule's plant beside a near miss, kava's ownership
 ; facts read, the refusals before the analysis, the page contract's
 ; check, and the analyses' growth held by words. It prints

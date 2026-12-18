@@ -125,10 +125,11 @@ let prepared spec =
     match String.split_on_char ':' other with
     | [ "escapes"; shape ] ->
       let read, facts = analysed (shape_of shape n) in
+      let open Lowering_facts in
       let open Wasm_lowering in
       ( nothing,
         fun () ->
-          let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
+          let e = Escapes.of_program read facts ~answers:(Value_records.escapes_answers (Value_records.of_program read facts)) in
           ignore (Liveness.of_program read facts e);
           ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e)) )
     | [ "refusals"; shape ] ->

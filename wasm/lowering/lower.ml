@@ -177,7 +177,10 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~t
          (fun (frees : frees) ->
            List.iteri
              (fun n (s : Escapes.site) ->
-               if String_counts.is_slotted_site frees.counts ~passes:frees.passes ~scalars:frees.scalars ~owned:frees.owned n s then
+               if
+                 String_counts.is_slotted_site frees.counts ~in_reset_pass:(Pass_reset.is_in_proved_loop frees.passes)
+                   ~scalar_replaced:(Scalar_sites.is_replaced_site frees.scalars) ~owned:frees.owned n s
+               then
                  Hashtbl.add by_owner s.owner (n, s.form))
              (Escapes.sites frees.escapes))
          frees;
