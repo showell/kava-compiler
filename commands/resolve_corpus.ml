@@ -1,7 +1,7 @@
 let () =
   match Sys.argv with
   | [| _; folder |] ->
-    let all = Oracle_compare.inputs ~suffix:".tree" folder in
+    let all = Corpus.programs folder ~marker:".tree" in
     let refused =
       List.fold_left
         (fun refused path ->

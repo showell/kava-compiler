@@ -193,7 +193,7 @@ let check_tokens text (tokens : Lexer.token array) =
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
-    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
+    let all = List.concat_map (fun folder -> Corpus.programs folder ~marker:".tree") folders in
     let inputs, faults, tokens =
       List.fold_left
         (fun (inputs, faults, tokens) path ->

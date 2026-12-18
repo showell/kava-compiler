@@ -1,7 +1,5 @@
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
-
 let captured run =
   let buffer = Buffer.create 4096 in
   match run (Buffer.add_string buffer) with
@@ -51,7 +49,7 @@ let () =
     let goldens = Oracle_compare.parsed_goldens (read goldens_path) in
     let differing = ref [] in
     let note = function None -> 0 | Some detail -> differing := detail :: !differing; 1 in
-    let console = inputs ~suffix:".out" folder in
+    let console = Corpus.programs folder ~marker:".out" in
     let out_differ = ref 0 and counts_differ = ref 0 and every_differ = ref 0 in
     List.iter
       (fun path ->
@@ -77,7 +75,7 @@ let () =
           counts_differ := !counts_differ + counted "--counts" [ "--counts" ] ".counts";
           every_differ := !every_differ + counted "--collect-at-every-allocation --counts" [ "--collect-at-every-allocation"; "--counts" ] ".every.counts")
       console;
-    let canvas = inputs ~suffix:".log" folder in
+    let canvas = Corpus.programs folder ~marker:".log" in
     let logs_differ =
       List.fold_left
         (fun differ path ->

@@ -32,9 +32,6 @@ type tree_facts = {
   parameters : (int, Binding.t option list) Hashtbl.t;
 }
 
-let is_console_log (callee : Ast.expression) : bool =
-  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
-
 let pattern_destination (pattern : Ast.pattern) = match pattern with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
 
 let first_index name names =
@@ -152,7 +149,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       | Destructure (p, given, _) -> pattern p; expression ~into:(pattern_destination p) given
       | Call { callee; arguments = items; _ } | Optional_call { callee; arguments = items; _ } ->
         let into =
-          if is_console_log callee then Printed
+          if Ast.is_console_log callee then Printed
           else match callee with Member _ | Optional_member _ -> Stored | _ -> Own_argument
         in
         expression callee;

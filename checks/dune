@@ -14,6 +14,7 @@
 (library
  (name corpus)
  (modules corpus)
+ (libraries roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The tree invariants' rules (tree_invariants.ml), a library so the unit
@@ -88,7 +89,7 @@
 (executable
  (name compare_wasm_programs)
  (modules compare_wasm_programs)
- (libraries corpus compiler lowering_facts wasm_lowering oracle_texts program_arguments)
+ (libraries roc corpus compiler lowering_facts wasm_lowering oracle_texts program_arguments)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 programs' compare (scripts/x86_programs_compare.shale): each
@@ -105,7 +106,7 @@
 (executable
  (name x86_encodings)
  (modules x86_encodings)
- (libraries compiler x86_backend)
+ (libraries roc compiler x86_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`
@@ -128,7 +129,7 @@
 (library
  (name program_arguments)
  (modules program_arguments)
- (libraries corpus compiler)
+ (libraries roc corpus compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The one-copy check (scripts/one_copy.shale): each program's file once in

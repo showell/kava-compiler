@@ -239,11 +239,6 @@ let cases : case list =
   in
   Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward; floats ]
 
-let substring_at s needle =
-  let n = String.length needle and m = String.length s in
-  let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
-  look 0
-
 let to_hex s = String.concat " " (List.init (String.length s) (fun i -> Printf.sprintf "%02x" (Char.code s.[i])))
 
 let normalized text =
@@ -310,13 +305,13 @@ let () =
           offset := ends;
           let expected =
             let marker = "+REL]" in
-            match substring_at c.objdump_text marker with
+            match Roc.Rstr.find c.objdump_text marker 0 with
             | Some at ->
                 let rel = -ends in
                 let shown = Printf.sprintf "+0x%Lx]" (Int64.of_int rel) in
                 String.sub c.objdump_text 0 at ^ shown ^ String.sub c.objdump_text (at + String.length marker) (String.length c.objdump_text - at - String.length marker)
             | None -> (
-                match substring_at c.objdump_text "THERE" with
+                match Roc.Rstr.find c.objdump_text "THERE" 0 with
                 | Some at -> String.sub c.objdump_text 0 at ^ hex block_size
                 | None -> c.objdump_text)
           in

@@ -57,10 +57,6 @@ let store_length = Strings_runtime.store_length
 let store_units = Strings_runtime.store_units
 let text_start = Strings_runtime.text_start
 
-let byte_at ~text ~place ~ahead =
-  [ local_get text; local_get place; num I32_add;
-    load Memory_access.I32_load8_u ~align:0 ~offset:(String_layout.text_offset + ahead) ]
-
 let byte_stored ~made ~place ~b =
   [ local_get made; local_get place; num I32_add; local_get b;
     store Memory_access.I32_store8 ~align:0 ~offset:String_layout.text_offset ]
@@ -89,18 +85,18 @@ let space_width ~text ~place ~limit ~w ~b0 ~b1 ~b2 =
   let all = combined I32_and and any = combined I32_or in
   instructions [
     [ i32_const 0; local_set w ];
-    byte_at ~text ~place ~ahead:0;
+    String_reads.byte_instructions ~text ~place ~ahead:0;
     [ local_tee b0; i32_const 0x20; num I32_eq; local_get b0; i32_const 9; num I32_sub; i32_const 5; num I32_lt_u;
       num I32_or; if_; i32_const 1; local_set w; Wasm_instr.Else ];
     is b0 0xC2; fits 2; [ num I32_and; if_ ];
-    byte_at ~text ~place ~ahead:1;
+    String_reads.byte_instructions ~text ~place ~ahead:1;
     [ i32_const 0xA0; num I32_eq; i32_const 1; num I32_shl; local_set w; Wasm_instr.Else ];
     [ local_get b0; i32_const 0xE1; num I32_sub; i32_const (0xEF - 0xE1 + 1); num I32_lt_u ];
     fits 3;
     [ num I32_and; if_ ];
-    byte_at ~text ~place ~ahead:1;
+    String_reads.byte_instructions ~text ~place ~ahead:1;
     [ local_set b1 ];
-    byte_at ~text ~place ~ahead:2;
+    String_reads.byte_instructions ~text ~place ~ahead:2;
     [ local_set b2 ];
     any [
       all [ is b0 0xE1; is b1 0x9A; is b2 0x80 ];
@@ -154,7 +150,7 @@ let cased_instructions ~allocate ~trap =
     [ Wasm_instr.End ];
     string_made ~allocate ~count:size ~made ~units:[ local_get size; num I64_extend_i32_u ];
     [ block; loop; local_get place; local_get size; num I32_ge_u; Wasm_instr.Br_if 1 ];
-    byte_at ~text ~place ~ahead:0;
+    String_reads.byte_instructions ~text ~place ~ahead:0;
     [ local_set b; local_get b; i32_const 0x20; num I32_xor; local_get b; local_get b; i32_const 0x61; i32_const 0x41;
       local_get upper; Wasm_instr.Select; num I32_sub; i32_const 26; num I32_lt_u; Wasm_instr.Select; local_set b ];
     byte_stored ~made ~place ~b;
@@ -240,7 +236,7 @@ let replace_all_instructions ~allocate ~trap =
       local_get 1; num I32_wrap_i64; local_tee sought; load_word; local_set sought_size;
       local_get 2; num I32_wrap_i64; local_tee with_; load_word; local_set with_size ];
     [ block; loop; local_get place; local_get with_size; num I32_ge_u; Wasm_instr.Br_if 1 ];
-    byte_at ~text:with_ ~place ~ahead:0;
+    String_reads.byte_instructions ~text:with_ ~place ~ahead:0;
     [ i32_const 0x24; num I32_eq; local_get found; num I32_or; local_set found;
       local_get place; i32_const 1; num I32_add; local_set place; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
     [ local_get found; local_get sought_size; num I32_eqz; num I32_or; if_ ];
@@ -270,7 +266,7 @@ let replace_all_instructions ~allocate ~trap =
     [ local_get with_; text_start; num I32_add; local_get with_size; Wasm_instr.Memory_copy;
       local_get out; local_get with_size; num I32_add; local_set out;
       local_get place; local_get sought_size; num I32_add; local_set place; Wasm_instr.Else ];
-    byte_at ~text ~place ~ahead:0;
+    String_reads.byte_instructions ~text ~place ~ahead:0;
     [ local_set b ];
     byte_stored ~made ~place:out ~b;
     [ local_get out; i32_const 1; num I32_add; local_set out; local_get place; i32_const 1; num I32_add; local_set place;
@@ -289,7 +285,7 @@ let split_instructions ~allocate ~trap ~new_array ~value_push =
       ascii ~text;
       [ num I32_eqz; if_; i32_const 0; local_set units; local_get from; local_set offset; block; loop;
         local_get offset; local_get to_; num I32_ge_u; Wasm_instr.Br_if 1 ];
-      byte_at ~text ~place:offset ~ahead:0;
+      String_reads.byte_instructions ~text ~place:offset ~ahead:0;
       [ local_tee b; i32_const String_layout.continuation_mask; num I32_and; i32_const String_layout.continuation_low;
         num I32_ne; local_get units; num I32_add; local_get b; i32_const String_layout.lead_four_bytes; num I32_ge_u;
         num I32_add; local_set units; local_get offset; i32_const 1; num I32_add; local_set offset; Wasm_instr.Br 0;
@@ -309,14 +305,14 @@ let split_instructions ~allocate ~trap ~new_array ~value_push =
       local_set array ];
     [ local_get sought_size; num I32_eqz; if_ ];
     [ block; loop; local_get place; local_get size; num I32_ge_u; Wasm_instr.Br_if 1 ];
-    byte_at ~text ~place ~ahead:0;
+    String_reads.byte_instructions ~text ~place ~ahead:0;
     [ i32_const String_layout.lead_four_bytes; num I32_ge_u; if_ ];
     stopped ~trap ~why ~why_length;
     [ Wasm_instr.End; local_get place; i32_const 1; num I32_add; local_set place; Wasm_instr.Br 0; Wasm_instr.End;
       Wasm_instr.End ];
     [ i32_const 0; local_set place; block; loop; local_get place; local_get size; num I32_ge_u; Wasm_instr.Br_if 1;
       local_get place; local_set from ];
-    byte_at ~text ~place ~ahead:0;
+    String_reads.byte_instructions ~text ~place ~ahead:0;
     [ local_tee lead; i32_const String_layout.lead_two_bytes; num I32_ge_u; i32_const 1; num I32_add; local_get lead;
       i32_const String_layout.lead_three_bytes; num I32_ge_u; num I32_add; local_get place; num I32_add; local_set place ];
     pushed ~to_:place;

@@ -2,7 +2,6 @@ val is_self_giving_method : string -> bool
 
 val is_lengthening : Ast.expression -> bool
 
-val is_console_log : Ast.expression -> bool
 
 val names_variable : Ast.expression -> Binding.t -> bool
 

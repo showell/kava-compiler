@@ -2,7 +2,7 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: every :: (_ :: _ as folders) ->
     let every = int_of_string every in
-    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
+    let all = List.concat_map (fun folder -> Corpus.programs folder ~marker:".tree") folders in
     let line_starts text =
       let starts = ref [ 0 ] in
       String.iteri (fun i c -> if c = '\n' then starts := (i + 1) :: !starts) text;

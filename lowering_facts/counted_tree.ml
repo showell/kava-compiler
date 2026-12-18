@@ -299,9 +299,6 @@ let exit_index b ~is_target =
   in
   find 0 b.breakables
 
-let is_console_log (e : Ast.expression) : bool =
-  match e with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
-
 let loop_body b ~labels ~is_loop make =
   b.breakables <- { labels; is_loop; depth = List.length b.blocks } :: b.breakables;
   let result = make () in

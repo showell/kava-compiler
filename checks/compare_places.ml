@@ -1,14 +1,12 @@
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
-
 let port_places library text = Oracle_texts.places_text (Oracle_texts.places_outcome library text)
 
 let () =
   match Sys.argv with
   | [| _; folder |] ->
-    let corpus = Long_lists.map (fun path -> (path, path ^ ".places", Ast.Core)) (inputs ~suffix:".places" folder) in
-    let canvas = Long_lists.map (fun path -> (path, path ^ ".canvas-places", Ast.Canvas)) (inputs ~suffix:".canvas-places" folder) in
+    let corpus = Long_lists.map (fun path -> (path, path ^ ".places", Ast.Core)) (Corpus.programs folder ~marker:".places") in
+    let canvas = Long_lists.map (fun path -> (path, path ^ ".canvas-places", Ast.Canvas)) (Corpus.programs folder ~marker:".canvas-places") in
     let all = Long_lists.append corpus canvas in
     let differing =
       List.filter_map

@@ -1,15 +1,3 @@
-let files_under ~suffix folder =
-  let rec walk folder found =
-    let entries = Sys.readdir folder in
-    Array.sort compare entries;
-    Array.fold_left
-      (fun found entry ->
-        let path = Filename.concat folder entry in
-        if Sys.is_directory path then walk path found else if Filename.check_suffix entry suffix then path :: found else found)
-      found entries
-  in
-  List.rev (walk folder [])
-
 let census_differences ~file text (x86 : X86_lowering.Program_executable.executable) : string list =
   let differences = ref [] in
   let differ s = differences := s :: !differences in
@@ -58,7 +46,7 @@ let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
       let races = Program_arguments.races oracles in
-      let runs = List.rev_append (List.rev (files_under ~suffix:".wasm-run" (Filename.concat oracles "programs"))) (files_under ~suffix:".wasm-run" (Filename.concat oracles "extra")) in
+      let runs = List.rev_append (List.rev (Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "programs"))) (Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "extra")) in
       let reasons = Hashtbl.create 16 and rows = Buffer.create 256 in
       let refused = ref 0 and differ = ref 0 and n = ref 0 and census_compared = ref 0 and census_differ = ref 0 in
       let compiled = ref [] in

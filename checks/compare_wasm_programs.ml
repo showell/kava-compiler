@@ -1,20 +1,6 @@
 open Wasm_backend
 
-let files_under ~suffix folder =
-  let rec walk folder found =
-    let entries = Sys.readdir folder in
-    Array.sort compare entries;
-    Array.fold_left
-      (fun found entry ->
-        let path = Filename.concat folder entry in
-        if Sys.is_directory path then walk path found
-        else if Filename.check_suffix entry suffix then path :: found
-        else found)
-      found entries
-  in
-  List.rev (walk folder [])
-
-let oracles_under = files_under ~suffix:".wasm-run"
+let oracles_under = Corpus.files_under ~suffix:".wasm-run"
 
 let file_lines path = String.split_on_char '\n' (In_channel.with_open_bin path In_channel.input_all)
 
@@ -26,11 +12,6 @@ let programs_middle_lacks =
     "canvas/campfire_digest.kava";
     "canvas/corner_digest.kava";
     "canvas/queens_digest.kava" ]
-
-let substring_at s needle =
-  let n = String.length needle and m = String.length s in
-  let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
-  look 0
 
 let program_arguments ~races source = Program_arguments.json (Program_arguments.of_program ~races source)
 
@@ -144,7 +125,7 @@ let hand_trips = [ 0; 1; 10; 1000 ]
 
 let hand_source trips =
   let marker = "TRIPS" in
-  match substring_at hand_loop marker with
+  match Roc.Rstr.find hand_loop marker 0 with
   | Some at ->
       String.sub hand_loop 0 at ^ string_of_int trips
       ^ String.sub hand_loop (at + String.length marker) (String.length hand_loop - at - String.length marker)
@@ -340,7 +321,7 @@ let () =
             | Lowering_refused refusal -> incr lowering_refused; Wasm_lowering.Lower_refusals.text refusal
           in
           Buffer.add_string refusal_lines (Printf.sprintf "%s\t%s\n" source outcome))
-        (files_under ~suffix:".wasm-refusal" (Filename.concat oracles "programs"));
+        (Corpus.files_under ~suffix:".wasm-refusal" (Filename.concat oracles "programs"));
       let refusals_text = Buffer.contents refusal_lines in
       Out_channel.with_open_bin (Filename.concat output "refusals.txt") (fun c -> output_string c refusals_text);
       let held_refusals = Filename.concat oracles "refusals.txt" in

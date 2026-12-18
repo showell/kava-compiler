@@ -7,9 +7,6 @@ let is_self_giving_method method_name : bool =
 
 let is_lengthening (tree : Ast.expression) : bool = match tree with Text text -> text <> "" | Number _ -> true | _ -> false
 
-let is_console_log (callee : Ast.expression) : bool =
-  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
-
 let names_met (code : Ast.expression) (met : Binding.t -> bool) : bool =
   let elements items pending = List.fold_left (fun pending (item : Ast.element) -> match item with Single inner | Spread (inner, _) -> inner :: pending) pending items in
   let rec any (pending : Ast.expression list) =

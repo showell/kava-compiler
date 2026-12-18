@@ -238,7 +238,7 @@ let reference_variable t : reference = fresh t
 let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
 let reference_move t d s = add t (Reference_move (d, s))
 let print_string t r = add t (Print_string r)
-let of_class_fresh t (c : register_class) : register =
+let of_class t (c : register_class) : register =
   match c with
   | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
   | Double_class -> Double_register (fresh_double t)
@@ -253,17 +253,13 @@ let reference_select t test ~yes ~no = let d = fresh t in add t (Reference_selec
 let array_new t ~count layout = let d = fresh t in add t (Array_new { destination = d; count; layout }); d
 let array_length t a = let d = fresh t in add t (Array_length (d, a)); d
 let items_address t a = let d = fresh t in add t (Items_address (d, a)); d
-let item_load t c items i layout = let d = of_class_fresh t c in add t (Item_load { destination = d; items; index = i; layout }); d
+let item_load t c items i layout = let d = of_class t c in add t (Item_load { destination = d; items; index = i; layout }); d
 let item_store t items i v layout = add t (Item_store { items; index = i; value = v; layout })
 let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
 let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
 let program_arguments t = let d = fresh t in add t (Program_arguments d); d
 let number_of_text t s = let d = fresh t in add t (Number_of_text (d, s)); d
 let text_slice t s a b = let d = fresh t in add t (Text_slice (d, s, a, b)); d
-let of_class t (c : register_class) : register =
-  match c with
-  | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
-  | Double_class -> Double_register (fresh_double t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d
 let call t callee arguments ~result =
   let result = Option.map (of_class t) result in

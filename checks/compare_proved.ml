@@ -4,10 +4,6 @@ let programs folder = Corpus.programs folder ~marker:".proved"
 
 let later_steps = [ "contracts" ]
 
-let rank order step =
-  let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
-  go 0 order
-
 type outcome = Refused of string | Read of string
 
 let with_expects = ref 0 and functions_held = ref 0 and read_faults = ref []
@@ -77,7 +73,7 @@ let () =
     let outcomes = ref [] in
     let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let order = String.split_on_char ',' steps in
-    (match List.filter (fun s -> rank order s = None) later_steps with
+    (match List.filter (fun s -> Oracle_compare.rank order s = None) later_steps with
      | [] -> ()
      | missing ->
        Printf.printf "proved rules: the steps given (%s) don't name %s\n" steps (String.concat ", " missing);
@@ -94,7 +90,7 @@ let () =
           match oracle with
           | Refused line when List.mem (step_word line) later_steps -> (
             match got with
-            | Refused port_line when rank order (step_word port_line) < rank order (step_word line) ->
+            | Refused port_line when Oracle_compare.rank order (step_word port_line) < Oracle_compare.rank order (step_word line) ->
               differ path (Printf.sprintf "the port refuses before the oracle's %s, which kava reached:\n    port:   %s" (step_word line) port_line)
             | Refused _ | Read _ -> sorted path "a later layer's"; incr later_layer)
           | _ when got = oracle -> ( match oracle with Read _ -> sorted path "reads"; incr reads | Refused _ -> sorted path "refused alike"; incr refusals)

@@ -1,11 +1,6 @@
-let inputs ~suffix folder =
-  let rec walk folder =
-    Sys.readdir folder |> Array.to_list |> List.sort compare
-    |> List.concat_map (fun name ->
-           let path = Filename.concat folder name in
-           if Sys.is_directory path then walk path else if Filename.check_suffix name suffix then [ Filename.chop_suffix path suffix ] else [])
-  in
-  List.sort compare (walk folder)
+let rank order step =
+  let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
+  go 0 order
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
@@ -64,7 +59,7 @@ let canvas_arguments goldens ~path src =
 let main ~what ~suffix ~print =
   match Sys.argv with
   | [| _; folder |] ->
-    let all = inputs ~suffix folder in
+    let all = Corpus.programs folder ~marker:suffix in
     let total = List.length all in
     (match orphans folder ~suffix with
      | [] -> ()

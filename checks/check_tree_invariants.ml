@@ -3,7 +3,7 @@ open Tree_invariants
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
-    let all = List.concat_map (Oracle_compare.inputs ~suffix:".tree") folders in
+    let all = List.concat_map (fun folder -> Corpus.programs folder ~marker:".tree") folders in
     let positions = ref 0 and keys = ref 0 and spans = ref 0 and bindings = ref 0 and classes = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left

@@ -4,10 +4,6 @@ let programs folder = Corpus.programs folder ~marker:".proved"
 
 let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "defaults"; "math"; "searches"; "builtins"; "found" ]
 
-let rank order step =
-  let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
-  go 0 order
-
 type census = {
   mutable programs : int;
   into_counts : int array;
@@ -57,7 +53,7 @@ let () =
   match Sys.argv with
   | [| _; folder; steps |] ->
     let order = String.split_on_char ',' steps in
-    (match List.filter (fun s -> rank order s = None) ported_steps with
+    (match List.filter (fun s -> Oracle_compare.rank order s = None) ported_steps with
      | [] -> ()
      | missing ->
        Printf.printf "found: the port runs %s, which the steps given (%s) don't name\n" (String.concat ", " missing) steps;
@@ -74,7 +70,7 @@ let () =
         | Ok got when (match step with Some s -> List.mem s later_steps | None -> false) -> (
           let oracle_at = Option.get step in
           match oracle_step got with
-          | Some port_at when rank order port_at < rank order oracle_at ->
+          | Some port_at when Oracle_compare.rank order port_at < Oracle_compare.rank order oracle_at ->
             differing :=
               (path, Printf.sprintf "the port refuses at %s, before the oracle's %s, which kava reached:\n    port:   %s" port_at oracle_at
                  (List.nth (String.split_on_char '\n' got) 1))

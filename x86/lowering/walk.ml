@@ -378,9 +378,6 @@ let stored ?(appended = false) ctx binding (v : value) position =
       | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
       | None -> refuse "a write to a binding X2 doesn't compile" (Some position))
 
-let is_console_log (e : expression) : bool =
-  match e with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
-
 let callee_text (callee : expression) : string =
   match callee with
   | Name (name, _, _) -> "a call of " ^ name

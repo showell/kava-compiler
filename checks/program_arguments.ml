@@ -20,11 +20,6 @@ let json_string s =
   Buffer.add_char b '"';
   Buffer.contents b
 
-let substring_at s needle =
-  let n = String.length needle and m = String.length s in
-  let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
-  look 0
-
 let races oracles =
   List.filter_map
     (fun line ->
@@ -47,7 +42,7 @@ let of_program ~races source : t =
   in
   let twin =
     let marker = "/kava/tests/wasm/" in
-    match substring_at source marker with
+    match Roc.Rstr.find source marker 0 with
     | Some at -> Some (String.sub source 0 at ^ "/wasm/tests/" ^ String.sub source (at + String.length marker) (String.length source - at - String.length marker))
     | None -> None
   in

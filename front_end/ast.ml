@@ -110,3 +110,6 @@ let global_names (library : library) : string list =
       "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ]
   in
   match library with Core -> core | Canvas -> Long_lists.append core canvas
+
+let is_console_log (callee : expression) : bool =
+  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
