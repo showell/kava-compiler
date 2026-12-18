@@ -2898,7 +2898,7 @@ let owner_given ctx binding right =
        let old = new_local ctx kind in
        place_read ctx place;
        local_set ctx old;
-       walk_event ctx (Walk_holds.Owner_given { owner = binding; old; release = (fun () -> plan_released ctx plan) }));
+       walk_event ctx (Walk_holds.Owner_given { owner = binding; old; release = (fun () -> plan_released ctx plan); is_given_back }));
   local_get ctx fresh;
   place_written ctx place
 

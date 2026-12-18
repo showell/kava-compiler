@@ -34,7 +34,12 @@
    A held release runs when the walk's flag is set and no open walk around
    it, of the same owner, lies in the same value: that outer walk had its
    flag set by the same Owner_given, so it releases the value at its own
-   exit instead. *)
+   exit instead.
+
+   A for-of over a string's characters holds no owner here: a string has
+   no owner to release, and its guard is String_counts' (action_at's Hold:
+   the walked string takes a unit for the loop's scope, so neither an
+   append to its name nor a drop touches the block under the walk). *)
 
 open Ast
 
@@ -50,7 +55,7 @@ type event =
   | Loop_met of expression  (* the for-of's iterable *)
   | Loop_entered of { iterable_value : int; depth : int }  (* the iterable's local; the loop's depth in Lower's loops, its own entry counted *)
   | Loop_left
-  | Owner_given of { owner : Binding.t; old : int; release : unit -> unit }  (* [release] releases the old value on the stack *)
+  | Owner_given of { owner : Binding.t; old : int; release : unit -> unit; is_given_back : bool }  (* [release] releases the old value on the stack *)
   | Jumped of { depth : int }  (* the depth of the loop jumped to; 0 for a return *)
   | Copy_entered
   | Copy_left
@@ -140,8 +145,14 @@ let left t l =
           held_released t l w)
         walks
 
-let given t l ~owner ~old ~release =
+let given t l ~owner ~old ~release ~is_given_back =
   let walks = List.filter (is_owner_walked owner) t.walks in
+  (* A walk's held release is its owner's deep plan (held_released), right
+     for every new value but a give-back's (`xs = xs.filter(...)`), whose
+     old value keeps only its record and items block. The ownership rules
+     refuse a give-back inside a walk of its owner, so none reaches here; one
+     that does stops, never released by the wrong plan (q239). *)
+  if is_given_back && walks <> [] then invalid_arg "Walk_holds: a give-back inside a walk of its owner, whose held release would take the deep plan (q239)";
   (* Each walk of the old value takes its release (its flag set). *)
   List.iter
     (fun (w : walk) ->
@@ -159,7 +170,7 @@ let event t l = function
   | Loop_met iterable -> met t l iterable
   | Loop_entered { iterable_value; depth } -> entered t ~iterable_value ~depth
   | Loop_left -> left t l
-  | Owner_given { owner; old; release } -> given t l ~owner ~old ~release
+  | Owner_given { owner; old; release; is_given_back } -> given t l ~owner ~old ~release ~is_given_back
   | Jumped { depth } -> List.iter (fun (w : walk) -> if w.depth > depth then held_released t l w) t.walks
   | Copy_entered ->
       t.hidden <- t.walks :: t.hidden;

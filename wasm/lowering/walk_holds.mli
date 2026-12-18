@@ -14,7 +14,7 @@ type event =
   | Loop_met of Ast.expression  (* a for-of's iterable, before the loop's blocks *)
   | Loop_entered of { iterable_value : int; depth : int }  (* after the loop's entry in Lower's loops: the iterable's local; the loop's depth, its own entry counted *)
   | Loop_left  (* the loop's falling exit, a break to it *)
-  | Owner_given of { owner : Binding.t; old : int; release : unit -> unit }  (* an owner given a new value, its old one in [old]; [release] releases the old value on the stack *)
+  | Owner_given of { owner : Binding.t; old : int; release : unit -> unit; is_given_back : bool }  (* an owner given a new value, its old one in [old]; [release] releases the old value on the stack *)
   | Jumped of { depth : int }  (* a break or a continue to the loop at [depth]; a return is depth 0 *)
   | Copy_entered  (* an inlined copy: the walks around hidden from it *)
   | Copy_left
