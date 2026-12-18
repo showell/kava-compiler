@@ -32,11 +32,10 @@
    node's side) and named in pages.txt, for checks/wasm_pages.mjs to drive
    both as the page does and hold each call's answer equal.
 
-   Counts (W7): every program with a Roc count (`.wasm-counted`, under
-   programs/) is also written counted (wasm/counter.ml, Counter.roc's rule)
-   and named in counted.txt, for checks/wasm_counted.mjs to run and hold
-   at or below the Roc's count, but for oracles/wasm/count_exceptions.txt's
-   rows; the races' counts are reported apart, not held. counted.txt also
+   Counts (W7): every program with a `.wasm-counted` golden (our own
+   count, under programs/) is also written counted (wasm/counter.ml) and
+   named in counted.txt, for checks/wasm_counted.mjs to run and hold to
+   its golden exactly. counted.txt also
    carries the hand count (below), wasm/counted.shale's ported. Usage:
    compare_wasm_programs <oracles/wasm> <out folder>. *)
 
@@ -427,20 +426,14 @@ let () =
                | Ok poisoned -> Out_channel.with_open_bin (Filename.concat output poisoned_name) (fun c -> output_string c poisoned)
                | Error why -> incr kava_bugs; Printf.printf "DIFFER %s: %s\n" source why);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\t%s\n" name run (program_arguments ~races source) poisoned_name);
-              (* A program with the Roc's count is written counted too. *)
+              (* A program with a counted golden is written counted too. *)
               let counted_oracle = source ^ ".wasm-counted" in
               if Sys.file_exists counted_oracle then begin
                 let counted_name = Printf.sprintf "c%03d.wasm" i in
                 Out_channel.with_open_bin (Filename.concat output counted_name) (fun c ->
                     output_string c (Encode.module_bytes (Counter.counted_module compiled.wasm)));
-                let kind = if List.exists (fun (path, _) -> Filename.check_suffix source ("/" ^ path)) races then "race" else "program" in
-                let program =
-                  if String.starts_with ~prefix:programs_prefix source then
-                    String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix)
-                  else source
-                in
                 Buffer.add_string counted_rows
-                  (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\n" kind counted_name program counted_oracle run (program_arguments ~races source))
+                  (Printf.sprintf "%s\t%s\t%s\t%s\n" counted_name counted_oracle run (program_arguments ~races source))
               end;
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept, %d elided\n" source census.traps census.checked census.kept census.elided);
@@ -610,10 +603,7 @@ let () =
           Buffer.add_string counted_rows (Printf.sprintf "hand\t%d\t%s\t%s\t%s\n" trips loop_name plain_name print_name))
         hand_trips;
       Out_channel.with_open_bin (Filename.concat output "counted.txt") (fun c ->
-          Printf.fprintf c "rule\t%d\t%d\t%d\t%s\t%d\n%s" hand_once hand_per_trip hand_print_main
-            (Filename.concat oracles "count_exceptions.txt")
-            (List.length (files_under ~suffix:".wasm-counted" (Filename.concat oracles "programs")))
-            (Buffer.contents counted_rows));
+          Printf.fprintf c "rule\t%d\t%d\t%d\n%s" hand_once hand_per_trip hand_print_main (Buffer.contents counted_rows));
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
           Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d census-differ %d\n%s" (List.length runs) !refused
             !kava_refused !kava_bugs !census_differ (Buffer.contents manifest))

@@ -68,7 +68,7 @@ let wasm =
   { name = "wasm"; folders = [ "oracles/wasm/programs/"; "oracles/wasm/extra/" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ];
     unprinted =
       [ (".wasm-run", "node's run of the program (the strip, for an extra plant; oracles/README.md), not the port's");
-        (".wasm-counted", "a baseline, never regenerated: the Roc module's count and pages (scripts/refresh_wasm_oracles.shale), which the port's are held at or below; scripts/oracle_regen.shale deletes it with counted=drop");
+        (".wasm-counted", "our module's count of instructions run, a golden held exactly (checks/wasm_counted.mjs); edited by hand from the compare's DIFFER line");
         (".wasm-refusal", "the Roc's refusal, whose words are not ours; the port's outcome is a line of oracles/wasm/refusals.txt") ] }
 
 (* Every kind the layer names, printed ones first. *)

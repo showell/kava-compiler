@@ -4,46 +4,30 @@
 // under checks/wasi_host.mjs's host with its program's arguments. A counted
 // module must print its `.wasm-run` oracle byte for byte (the counter
 // changes no output), and its exported `counted` global, read after the run
-// (wasm/counter.ml, Counter.roc's rule, so the counts compare), is held to
-// the Roc module's `.wasm-counted`:
+// (wasm/counter.ml), must be the program's `.wasm-counted` golden exactly,
+// `counted <n>`: the instructions our module executes, our own count, so
+// any change to them is a reviewed edit (Steve 12-18: "replace the Roc
+// counts with our own"). A difference names the program with both counts.
 //
-// - a program's count at or below the Roc's is held; one above is excepted
-//   when oracles/wasm/count_exceptions.txt names it (the design's Q6), else
-//   named with our count, the Roc's and the ratio. A row of the exceptions
-//   naming no program above is stale, a difference.
-// - a race's count is reported, not held (its size is small).
-// - the hand count (counted.txt's `hand` rows, wasm/counted.shale ported):
-//   LOOP at n trips counts exactly once + per_trip n + what printing n
-//   costs (`console.log(n);`'s count less its print_main), the same on a
-//   second run, and printed `n`; its uncounted module printed `n` too.
+// The hand count (counted.txt's `hand` rows, wasm/counted.shale ported):
+// LOOP at n trips counts exactly once + per_trip n + what printing n costs
+// (`console.log(n);`'s count less its print_main), the same on a second
+// run, and printed `n`; its uncounted module printed `n` too.
 //
-// Every count, ours, the Roc's and the ratio, a line a program, goes to the
-// folder's counted-table.txt, for reading. It prints each difference, each program above, the race table, then
-// `COUNTED: c of n at or below Roc; x excepted (named); m above (named)`
-// (n the programs with a Roc count that compile; R of them all) and the hand
-// count's line, and exits 1 on any difference. A program above is no
-// difference: the line holds how many.
-import { readFileSync, writeFileSync } from "node:fs";
+// It prints each difference, then `COUNTED: n programs counted as held`
+// and the hand count's line, and exits 1 on any difference.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ran, ROC_COUNTED_ARGV0 } from "./wasi_host.mjs";
 
-// Argument 0 of every counted run is the Roc's counted runs' length
-// (checks/wasi_host.mjs's ROC_COUNTED_ARGV0, which says why).
+// Argument 0 of every counted run has a fixed length (checks/wasi_host.mjs's
+// ROC_COUNTED_ARGV0, which says why), so a count never moves with the path.
 
 const folder = process.argv[2];
 const [ruleRow, ...rows] = readFileSync(join(folder, "counted.txt"), "utf8").split("\n");
-const [, once, perTrip, printMain, exceptionsPath, rocCounted] = ruleRow.split("\t");
+const [, once, perTrip, printMain] = ruleRow.split("\t");
 let differ = 0;
 const difference = (text) => { differ++; console.log(`DIFFER ${text}`); };
-
-// The exceptions: program -> its row.
-const exceptions = new Map();
-for (const line of readFileSync(exceptionsPath, "utf8").split("\n")) {
-  if (line === "" || line.startsWith("#")) continue;
-  const fields = line.split("\t");
-  if (fields.length !== 3 || fields.some((f) => f.trim() === "")) difference(`${exceptionsPath}: not <program> <optimization> <gain>: ${JSON.stringify(line)}`);
-  else exceptions.set(fields[0], { optimization: fields[1], gain: fields[2] });
-}
 
 // A counted module's run: its count, or null after a difference.
 async function counted(path, args, expected, what) {
@@ -57,10 +41,8 @@ async function counted(path, args, expected, what) {
   return global.value;
 }
 
-const ratio = (ours, roc) => (Number(ours) / Number(roc)).toFixed(3);
-let held = 0, at = 0, excepted = [], above = [], races = [], hands = [], table = [];
-const seenExceptions = new Set();
-
+let held = 0;
+const hands = [];
 for (const row of rows) {
   if (row === "") continue;
   const fields = row.split("\t");
@@ -81,29 +63,13 @@ for (const row of rows) {
     else hands.push(`${trips}: ${wanted}, ${printing} of them printing`);
     continue;
   }
-  const [kind, file, program, countedOracle, runOracle, argumentsJson] = fields;
-  const rocText = readFileSync(countedOracle, "utf8");
-  const roc = BigInt(/^counted ([0-9]+)\n/.exec(rocText)[1]);
-  const ours = await counted(join(folder, file), [ROC_COUNTED_ARGV0, ...JSON.parse(argumentsJson)], readFileSync(runOracle, "utf8"), program);
+  const [file, countedGolden, runOracle, argumentsJson] = fields;
+  const ours = await counted(join(folder, file), [ROC_COUNTED_ARGV0, ...JSON.parse(argumentsJson)], readFileSync(runOracle, "utf8"), countedGolden);
   if (ours === null) continue;
-  table.push(`${program}\t${ours}\t${roc}\t${ratio(ours, roc)}\n`);
-  if (kind === "race") { races.push({ program, ours, roc }); continue; }
-  held++;
-  if (ours <= roc) {
-    at++;
-    if (exceptions.has(program)) { seenExceptions.add(program); difference(`${exceptionsPath}: ${program} counts ${ours}, at or below the Roc's ${roc}: a stale exception`); }
-  } else if (exceptions.has(program)) {
-    seenExceptions.add(program);
-    excepted.push(`${program} (${exceptions.get(program).optimization})`);
-  } else above.push({ program, ours, roc });
+  const golden = readFileSync(countedGolden, "utf8");
+  if (golden === `counted ${ours}\n`) held++;
+  else difference(`${countedGolden}: counted ${ours}, held ${JSON.stringify(golden)}`);
 }
-for (const program of exceptions.keys())
-  if (!seenExceptions.has(program)) difference(`${exceptionsPath}: ${program} names no counted program`);
-
-writeFileSync(join(folder, "counted-table.txt"), table.join(""));
-above.sort((a, b) => Number(b.ours) / Number(b.roc) - Number(a.ours) / Number(a.roc));
-for (const a of above) console.log(`above ${a.program}: ${a.ours} against the Roc's ${a.roc}, ${ratio(a.ours, a.roc)}`);
-for (const r of races) console.log(`race ${r.program}: ${r.ours} against the Roc's ${r.roc}, ${ratio(r.ours, r.roc)}`);
-console.log(`COUNTED: ${at} of ${held} at or below Roc; ${excepted.length} excepted${excepted.length ? ` (${excepted.join(", ")})` : ""}; ${above.length} above${above.length ? ` (${above.map((a) => a.program.split("/").pop()).join(", ")})` : ""}; ${held + races.length} of ${rocCounted} Roc-counted programs compiled, ${races.length} races reported`);
+console.log(`COUNTED: ${held} programs counted as held`);
 console.log(`COUNTED HAND: a loop of n trips counted ${once} + ${perTrip} n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (${hands.join("; ")}), the same on a second run; uncounted, it printed its line alone`);
 process.exit(differ === 0 ? 0 : 1);

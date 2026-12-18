@@ -18,9 +18,9 @@
 --   `.wasm-run` and `.wasm-refusal`, but a canvas module, which has its
 --   `.wasm-exports` (never empty) and a `.wasm-run` when it is run, and an
 --   original of wasm/tests/*.kava, which is its port's arguments; every
---   `.wasm-counted` (the Roc's count, where the Roc ran it) is beside a run
+--   `.wasm-counted` (our own count, a golden) is beside a run
 --   that exits 0, never another; each file
---   is in its format (`[exit <n>]` last; `counted <n>` and `pages <n>`;
+--   is in its format (`[exit <n>]` last; `counted <n>`;
 --   one export a line); nothing else is there; and the counts are the
 --   MANIFEST's;
 -- - refusals and traps: each wasm/tests/refused program's `.wasm-refusal`
@@ -180,7 +180,7 @@ function check_counts()
         local counted_at = p .. ".wasm-counted"
         if exit_of(run_at) == 0 then
           if has_key(files, counted_at) then
-            if re_find(read(counted_at), "^counted [0-9]+\\npages [0-9]+\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. counted_at .. " is not `counted <n>` and `pages <n>`") end
+            if re_find(read(counted_at), "^counted [0-9]+\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. counted_at .. " is not `counted <n>`") end
             owned[counted_at] = true
             c.counted = c.counted + 1
           end

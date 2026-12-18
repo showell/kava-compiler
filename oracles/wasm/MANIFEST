@@ -3,8 +3,8 @@ commit	13fc2eb6e5129bdf383930293d0ee8503452a124
 branch	master
 js-to-wasm	e18562312f1e1cdc
 kava	d1180a42998739e8
-files	259
-digest	53ea685bc49c462605eb167f96c005b9
+files	255
+digest	4382b1945d4f204b2dcefb5a1c4a2cf6
 ports	82
 ports-compiled	80
 ports-refused	2
@@ -15,7 +15,7 @@ races	3
 canvas	7
 runs	125
 refusals	39
-counted	85
+counted	81
 exports	7
 programs-verdict	wasm/programs: 79 typed ports printed under node and under wasmtime what node prints running their originals (3 what their checked builds print, an integer's -0 being 0), 3 ports came to the refusals they wait on, 39 trapped as checked mode traps, exit 1 and its message, under both, and 37 programs came to their refusals
 race-input	fib	benchmark_kava_programs/fibonacci_bignum.kava	fibonacci_bignum.kava	1000
@@ -46,4 +46,4 @@ source	canvas
 source	kava/lib
 wasmtime-version	wasmtime 51.0.0 (32656dc48 2026-11-20)
 node-version	v22.23.2
-manifest-digest	3a2210e8966b28d96c0085a174a8bd6bfd40319c
+manifest-digest	d8c6bdca68ca92ed5cec5a68f1f1aed884643a72

@@ -33,7 +33,7 @@ name its risk doesn't run.
   deliberate move, whose diff names every program moved. A fact about one
   named thing is held exactly (fib's hot loop, 25 instructions a limb): an
   improvement fails until its commit moves the number, which is the
-  signal. Still held as tallies, to go: PAGES, WALK OWNER CLASS's pairs
+  signal. Still held as tallies, to go: WALK OWNER CLASS's pairs
   and the wasm REFUSALS line (gates_held.shale).
 - **Wall time is the budget.** The whole set targets under a minute.
   Anything slower runs only when what it guards has changed, by its own
@@ -720,12 +720,7 @@ stopping on kava's bug, is a difference. A missing oracle fails it.
 Argument 0 of every run has the length of the Roc's own runs'
 (`checks/wasi_host.mjs`'s `ROC_PLAIN_ARGV0`, 48 bytes; the runtime keeps
 argv[0] on the heap). Its line: `WASM RUNS: r of T run and match; k refused
-not compiled yet; d differ`. The same run holds the pages (W8, the wasm
-design's 2.2): each program with the Roc's `.wasm-counted` has the Roc
-module's memory pages after its run, and ours must be at or below them; a
-program above is named with both figures and counted in the line, not
-failed, so the line rises as W8's frees land. Its line: `PAGES: p of P at
-or below Roc; m above (named)`. Each program is also built with the
+not compiled yet; d differ`. Each program is also built with the
 poisoned free (the design's F7; `wasm/strings_runtime.ml`'s `Poisoning`,
 chosen by `Program_module.compiled`'s `free_body`): a freed block is filled
 with 0xFF and never handed out again, so a value read after its free reads
@@ -765,28 +760,22 @@ which must be exactly its text. Its line:
 poisoned build is driven the same; a module with exports frees nothing, so
 no call may differ: `POISONED FRAMES: f of F page calls under the poisoned
 free equal to node over the strip`.
-Then `checks/wasm_counted.mjs` holds the counts (W7). Each program with the
-Roc's count (a `.wasm-counted` under `oracles/wasm/programs/`) is also
+Then `checks/wasm_counted.mjs` holds the counts (W7). Each program with a
+`.wasm-counted` golden under `oracles/wasm/programs/` is also
 compiled counted by `wasm/counter.ml`, which ports Counter.roc's rule
 exactly: at each block's start, an exported i64 global `counted` gains the
 block's static instruction count. Counter.roc's expects are its unit tests
 (`test/test_wasm_counter.ml`). The counted module must print its
-`.wasm-run` byte for byte, and its count must be at or below the Roc
-module's, unless `oracles/wasm/count_exceptions.txt` names the program, an
-optimization and its measured time gain (the wasm design's Q6). A stale
-exception is a difference. A program above is named and counted in the
-line rather than failing it, so the held line falls as W8 on land. The
-races' counts are reported, not held, since their sizes are small. The
-hand count is wasm/counted.shale's, ported: a loop of n trips counts
+`.wasm-run` byte for byte, and its count must be the golden's exactly:
+our own count, so any change to the instructions a program runs is a
+deliberate edit whose diff names it (Steve 12-18: "replace the Roc counts
+with our own"; the Roc's counts, a frozen baseline, were retired, and the
+comparison with the Roc lives in the races). The hand count is wasm/counted.shale's, ported: a loop of n trips counts
 exactly the constants worked out by hand in `compare_wasm_programs.ml`, plus
 the printing's cost, measured, the same on a second run, with the
-uncounted module printing the same. Every count, ours against the Roc's,
-goes to the folder's `counted-table.txt`. Its lines: `COUNTED: c of n at or
-below Roc; x excepted (named); m above (named); k of K Roc-counted programs
-compiled, r races reported` and `COUNTED HAND: ...`. gates.shale prints the
-`COUNTED:` line as a report and holds only `COUNTED HAND` (Steve 12-16:
-racing ourselves is the measure now, so a count against Roc's is watched,
-not held; the focused races count instructions kava against kava).
+uncounted module printing the same. A count that moved is a difference
+naming the golden, our count and the held text. Its lines: `COUNTED: n
+programs counted as held` and `COUNTED HAND: ...`.
 
 Then **the no-crashes sweep** (`scripts/wasm_no_crashes.shale`, which runs
 `checks/wasm_no_crashes.exe`): every `.kava` under `oracles/` (middle and

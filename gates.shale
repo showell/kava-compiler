@@ -610,8 +610,7 @@ function wasm_programs(misses)
   local all = held(misses, "WASM_TRAPS", derived_wasm_traps(), t == nil and "missing" or t.text)
   local f = re_find(r.out, "REFUSALS: [^\n]*")
   if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
-  for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
-  for line in {{name = "WASM_EXPORTS", label = "EXPORTS: "}, {name = "WASM_FRAMES", label = "FRAMES: "}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", label = "HELD PAGES: "}, {name = "WASM_POISONED_FRAMES", label = "POISONED FRAMES: "}} do
+  for line in {{name = "WASM_EXPORTS", label = "EXPORTS: "}, {name = "WASM_FRAMES", label = "FRAMES: "}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", label = "HELD PAGES: "}, {name = "WASM_POISONED_FRAMES", label = "POISONED FRAMES: "}} do
     if has_key(line, "label") then
       if all_pass_in(misses, line.name, r.out, line.label) == nil then all = false end
     elseif not held_in(misses, line.name, r.out, line.text) then all = false end

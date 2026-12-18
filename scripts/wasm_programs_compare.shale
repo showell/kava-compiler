@@ -9,23 +9,20 @@
 -- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
 -- reason, printed), each also built with the poisoned free, then node
 -- runs checks/wasm_programs.mjs on it: each module's output and exit held
--- byte for byte, its pages after the run held at or below the Roc's, and
--- its poisoned build's output held the same. Then node runs
+-- byte for byte, and its poisoned build's output held the same. Then node runs
 -- checks/wasm_pages.mjs on the same folder: each module with exports
 -- driven as its page drives it, every call held to node over the strip,
 -- and its poisoned build the same.
--- Then node runs checks/wasm_counted.mjs on it: each program with a Roc
--- count run counted, its count held at or below the Roc's (but for
--- oracles/wasm/count_exceptions.txt's rows), the races reported, and the
--- hand count of a loop held exactly.
+-- Then node runs checks/wasm_counted.mjs on it: each program with a
+-- `.wasm-counted` golden run counted, its count held to the golden exactly,
+-- and the hand count of a loop held exactly.
 -- It prints the held lines,
 -- `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`,
--- `PAGES: p of P at or below Roc; m above (named)`,
 -- `POISONED: q of Q run and match under the poisoned free`,
 -- `EXPORTS: e of E canvas modules' boundaries equal`,
 -- `FRAMES: f of F page calls equal to node over the strip`,
 -- `POISONED FRAMES: ...`,
--- `COUNTED: c of n at or below Roc; x excepted (named); m above (named); ...`
+-- `COUNTED: n programs counted as held`
 -- and `COUNTED HAND: ...`, and fails on any difference. The three node
 -- checks only read the folder, so the pages and counted checks run as jobs
 -- beside the programs check (2 cores), their output printed after it in

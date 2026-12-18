@@ -5,7 +5,6 @@
 -- repository's root, after `dune build`:
 --
 --   shale scripts/oracle_regen.shale programs=<path>,<path> files=<n>
---   shale scripts/oracle_regen.shale programs=<path> files=<n> counted=drop
 --
 -- programs= names each program by its path under oracles/, every copy of
 -- it named (a middle program and its wasm copy are two paths); files= is
@@ -30,8 +29,6 @@
 -- - a middle program the front end's MANIFEST lists as refused, or whose
 --   texts would go from one to two or back (the MANIFEST's `one-text`
 --   listing would move);
--- - a `.wasm-counted` (the Roc's count and pages, a baseline the port is
---   held to, never regenerated), unless counted=drop deletes it;
 -- - an existing `.places` or `.canvas-places` the port no longer writes
 --   (it refuses the program): whether it goes is a hand decision;
 -- - a files= count that isn't the number of paths that would differ,
@@ -75,10 +72,8 @@ end
 
 local programs = split(arg("programs", ""), ",")
 local files = arg("files", -1)
-local counted = arg("counted", "")
 if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,<path> (each under " .. oracles_root() .. "/)") end
 if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under " .. oracles_root() .. "/ that will differ") end
-if counted ~= "" and counted ~= "drop" then fail(WHO .. ": counted= takes only `drop`") end
 
 -- The printers are built first, so they are never older than the source.
 must(run({"dune", "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
@@ -113,12 +108,7 @@ for p in programs do
       end
     elseif w[1] == "unprinted" then
       if exists(w[3]) then
-        if w[2] == ".wasm-counted" then
-          if counted == "drop" then push(deletes, w[3])
-          else push(refusals, p .. ": " .. w[3] .. " is the Roc's count, a baseline never regenerated: give counted=drop to delete it") end
-        else
-          push(by_hand, w[3])
-        end
+        push(by_hand, w[3])
       end
     else
       fail(WHO .. ": oracle_print files " .. p .. " said `" .. l .. "`")
