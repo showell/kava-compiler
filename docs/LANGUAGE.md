@@ -11,7 +11,7 @@ Every claim here has a status. A claim that doesn't have the default status of i
 | Status | Meaning | Its tag |
 |---|---|---|
 | Built | kava-compiler enforces it today; the claim names the module or the test that shows it | none in section 2, where a claim is Built unless it is tagged or is about what a program does when it runs (section 2's opening says how); elsewhere `**[Status: Built]**` |
-| Held | the language's rule, held by the oracles (the cited test's refusal or output), but the middle layer that enforces it isn't written yet (section 4) | `**[Status: Held]**` |
+| Held | the language's rule, held by the oracles (the cited test's refusal or output), but the middle layer that enforces it isn't written yet | `**[Status: Held]**` |
 | Decided | decided and not built, and no oracle holds it, or the oracles still hold the old behaviour; the claim says how | `**[Status: Decided]**` |
 | In progress | decided and being built | `**[Status: In progress: branch <name>]**` |
 | Planned | not decided: an open question or a possibility | `**[Status: Planned]**` |
@@ -59,7 +59,7 @@ So the working loop is to compile, read the refusal, apply the fix it names, and
 
 A refusal that asks for an explicit type or conversion also says why, when the reason is short: "an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: write `toNumber(n)`" (Steve, 12-17: an i64 is held to ±(2^53 - 1), so the reason is the visible change of arithmetic, not rounding), or "a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(x))`". This is a general policy for every refusal, not a rule of one feature: being strict costs a porter a step, and the reason tells them the step buys something. The fix stays at the end of the message.
 
-**Kava's syntax only adds to JavaScript's.** Where Kava says more than JavaScript can (a type, an ownership word, a cost claim, a contract, a ghost), it writes an annotation added to JavaScript's own syntax, never a different syntax for something JavaScript already says. The point is that every Kava program transpiles to JavaScript with ease. Strip mode is that transpile: it runs after kava has parsed the program and passed its rules, the reader having recorded each annotation's exact span as it parsed, and it takes those spans out of the program's own text, so every other byte and every line number is kept. Node runs the result, the oracle that finds bugs (section 2.1, "No -0", says where Kava's meaning differs from node's on purpose). Checked mode writes the run-time checks in and is also run under node. **[Status: Held]** kava-compiler's reader records the spans today (middle/kava_reader.ml), but no command writes strip or checked output yet: the middle's last layer, U9, writes them, and until then each program's `.strip.js` and `.checked.js` oracles hold what they write.
+**Kava's syntax only adds to JavaScript's.** Where Kava says more than JavaScript can (a type, an ownership word, a cost claim, a contract, a ghost), it writes an annotation added to JavaScript's own syntax, never a different syntax for something JavaScript already says. The point is that every Kava program transpiles to JavaScript with ease. Strip mode is that transpile: it runs after kava has parsed the program and passed its rules, the reader having recorded each annotation's exact span as it parsed, and it takes those spans out of the program's own text, so every other byte and every line number is kept. Node runs the result, the oracle that finds bugs (section 2.1, "No -0", says where Kava's meaning differs from node's on purpose). Checked mode writes the run-time checks in and is also run under node. **[Status: Built]** Strip mode: Kava_output.strip (`commands/kava_strip`), held to each program's `.strip.js`. **[Status: Held]** Checked mode is not written; each program's `.checked.js` oracle holds what it writes.
 
 An annotation whose proof isn't built is refused in every mode, naming it (`refused/unenforced-loop-invariant.kava`). **[Status: Built]** (middle/rules_on_reader.ml, `enforced_only`)
 
@@ -649,19 +649,3 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 ### Refusals say their kind
 
 **[Status: Decided]** Every refusal starts with its kind, so a programmer knows whether to change the program or wait for the compiler: a fact the program left out (an annotation to write), a part of the compiler not built yet (refused by name, rule 5), or code or a claim that is wrong. Built as one sweep over kava's refusals, a test holding each kind ([ITEM_LOANS.md](ITEM_LOANS.md), open question 5). Today a refusal names its area (`kava: type: ...`, `kava: cost: ...`) and not its kind; Each refusal's text stays byte for byte until the sweep.
-
-## 4. Where kava-compiler stands
-
-This table orients and is expected to drift: each lane that moves a layer is meant to update it, but trust the code and the gates over it.
-
-| Part | Today |
-|---|---|
-| the front end (`front_end/`) | built, held to `oracles/front_end/` |
-| the middle, through the type rules (`middle/`): the reader, the claims, the ghosts, the parse, the expects, the defaults, `Math`, the searches, the builtins, ownership, the hand-overs, the block functions, the early calls, the additions enforced, the type rules (U5: middle/typing.ml and middle/typing_walk.ml) and the arity rule | built, held to each program's `.reader`, `.found` and `.proved` oracles, the `.proved` whole, every program but those the contracts refuse; where kava-compiler departs from the seed on purpose (the builtins rule refuses more), the oracle says kava-compiler's outcome |
-| the contracts (U7) | next; each program's `.proved` and `.strip.refusal` oracles hold them |
-| the `read` record (U8-a: middle/kava_program.ml's `read`, the compilers' tree and the traps' split) | built, held by checks/compare_proved.ml (C3 against the reparse with the expects cut, on every program with expects) and test/test_middle.ml's plants |
-| the static cost check (U6) and the trap texts (U8-b) | not written; each program's `.strip.refusal` and `.checked.js` oracles hold them |
-| strip and checked modes (U9) | not written; each program's `.strip.js` and `.checked.js` oracles hold them |
-| the VM (`vm/`) | built: runs plain JavaScript, held to `oracles/vm/`; the playground refuses a program marked `// Kava:` until U9 lands; trapping and running typed Kava are decided (sections 2.4 and 3, "Targets") |
-| wasm | next; `oracles/wasm/` holds the behaviour it is to match |
-| x86 | after wasm |
