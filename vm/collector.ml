@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Collector.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 (* The ids still to visit: a stack in a growable int array, written in

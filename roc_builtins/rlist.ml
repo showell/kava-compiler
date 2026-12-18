@@ -371,17 +371,14 @@ let map_with_index t f =
 let join_map t f = fold_left (fun out item -> concat out (f item)) empty t
 
 (* Roc's List.keep_oks: the Ok values [f] gives, in order. The function's
-   Try is a local one with one bare error tag, which the transpiler writes
-   as an option (Checked_type.is_local_optional_result), so [f] gives an
-   option here; a function with any other error is a result, and fails to
-   build against this one, never silently. *)
+   Try is a local one with one bare error tag, an option here. *)
 let keep_oks t f =
   fold_left (fun out item -> match f item with Some value -> append out value | None -> out) empty t
 
 (* Roc's List.sum: the items added from the item type's zero with that
    type's own plus (Builtin.roc's `list.iter().sum()`), so a U8 sum crashes
-   past 255 and an I64 sum is signed. The transpiler passes the item's
-   number module's `plus` and zero (translate.ml's summed_items). *)
+   past 255 and an I64 sum is signed. A caller passes the item's number
+   module's `plus` and zero. *)
 let sum ~plus ~zero t = fold_left plus zero t
 
 (* Roc's List.from_iter: an iterator's items, in order (U64.until's). *)

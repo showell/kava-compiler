@@ -1,10 +1,6 @@
 (* Node's global names, which the VM refuses as unsupported builtins
    (`unsupported: the builtin `X``) rather than reporting them undefined.
-   Moved by hand from the transpiler's output for js/roc/Ast.roc at
-   roc-js-interpreter f7166ccb (Ast.node_global_names and
-   Ast.is_node_global), when the VM left the transpile run and the middle's
-   generated tree module stopped emitting them; the list is Roc's, byte
-   for byte. Read by Compile and Value_rules. *)
+   The list is Roc's, byte for byte. Read by Compile and Value_rules. *)
 
 open Roc
 

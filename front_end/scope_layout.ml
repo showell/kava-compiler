@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/ScopeLayout.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 (* Scope layout, as the parser builds it: the names a block (or a function,
    or a `for`) declares, in order, and the redeclarations JavaScript
    refuses. A function declaration may repeat a name only before a `let` or

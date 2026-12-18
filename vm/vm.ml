@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Vm.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type ending = Finished | Faulted of Rstr.t | Uncaught of Rstr.t

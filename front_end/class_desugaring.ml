@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/ClassDesugaring.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 (* Classes become plain functions as they are parsed, so nothing after the
    parser meets a class. A class `C` becomes three `let` declarators: `#methods
    C`, the methods table (the parent's methods spread in, then C's own, then

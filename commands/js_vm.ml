@@ -1,4 +1,4 @@
-(* Hand-written, not generated. js-vm (roc-js-interpreter's
+(* js-vm (roc-js-interpreter's
    js/roc/JsVm.roc) on the transpiled VM: one program's text in, what it
    logs out, as it logs it.
 

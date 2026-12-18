@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Gate 3 for the resolved trees
+(* Gate 3 for the resolved trees
    (oracle_compare.ml): Ast_lines.resolved_lines, as kava's tree mode
    prints, against `<input>.tree`. *)
 

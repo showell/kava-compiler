@@ -1,4 +1,4 @@
-(* Hand-written, not generated. kava's `tree` mode in OCaml: prints the
+(* kava's `tree` mode in OCaml: prints the
    resolved tree of a file's text (Ast_lines.resolved_lines), as one process
    per input, for the timing (scripts/time_parse.shale).
 

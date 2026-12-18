@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Gate 3's cut fuzz: each input under the
+(* Gate 3's cut fuzz: each input under the
    folders given (each file whose name ends in `.js`) is cut short at the
    start of every [every]th token, or of its middle token when it has fewer
    (so every input the lexer reads is cut at least once; End is never cut

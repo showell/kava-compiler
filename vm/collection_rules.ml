@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/CollectionRules.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type iterated = { machine : Value_rules.machine; values : Heap.value Rlist.t option }

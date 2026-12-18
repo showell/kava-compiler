@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Inspect.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type context = { store : Heap_store.t; indent : int; depth_now : int; seen : int Rlist.t }

@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The VM's end-to-end compare: the transpiled VM, run by the hand drivers' bodies
+(* The VM's end-to-end compare: the transpiled VM, run by the hand drivers' bodies
    (commands/vm_commands.ml), against every oracle the refresh wrote under
    oracles/vm/programs, byte for byte (each input by its outputs' stem, its
    text the program's one source, Corpus):

@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/NumberText.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 (* A number's text as JavaScript's Number#toString writes it, for the
    parser's fault texts and property keys: Roc's shortest round-trip digits
    (F64.to_str), laid out by JavaScript's rules (plain up to 21 digits

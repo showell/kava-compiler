@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The middle's end-to-end gate for its first
+(* The middle's end-to-end gate for its first
    written unit, U1+U2: for every program under
    oracles/middle/programs, the hand-written reader (Middle.Kava_reader.read,
    middle/kava_reader.ml) and its strip edits applied as kava's

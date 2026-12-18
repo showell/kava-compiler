@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The middle's compare for its unit U3, the
+(* The middle's compare for its unit U3, the
    ownership rules: every program under
    oracles/middle/programs, read by the hand middle's steps of
    KavaProgram.read up to the ownership rules' found (Middle.Kava_program,

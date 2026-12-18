@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The places compare: every
+(* The places compare: every
    console input under oracles/vm/programs with a `.places` beside it
    compiled by the port on the core library, and every canvas input with a
    `.canvas-places` on the canvas library, its places printed by the hand

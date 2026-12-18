@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The one-copy check (Steve 12-18:
+(* The one-copy check (Steve 12-18:
    "Information should live in only one place"): the facts that make each
    program live once in the repository, read from its files.
 

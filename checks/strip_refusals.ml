@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Which of kava's strip refusals the reader
+(* Which of kava's strip refusals the reader
    strips compare (compare_reader_strips.ml) holds end to end against the
    middle's own refusal, and which it leaves to a later layer: a library so
    the unit tests (test/test_middle.ml) can hold its rule.

@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The trap texts' check (U8-b): the words
+(* The trap texts' check (U8-b): the words
    Middle.Trap_texts gives each trap, held to oracles we already own, both
    ways, with no new oracle file.
 

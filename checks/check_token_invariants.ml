@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Gate 3's token check, which needs no oracle:
+(* Gate 3's token check, which needs no oracle:
    every input under the folders given (each file whose name ends in `.js`)
    is lexed, and each token must agree with the source it came from. The
    token oracle retired (docs/GATES.md); this holds what it held for every

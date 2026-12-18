@@ -1,7 +1,6 @@
 (* Roc's Dict, for keys OCaml's [compare] tells apart exactly as Roc's [==]
-   does: Strs, whole numbers, and records of only those (the transpiler
-   writes such a Dict as an Rdict, docs/builtins.md; kava's ownership walk
-   keys its callees by a `{ scope, index }` Variable). A persistent AVL tree.
+   does: Strs, whole numbers, and records of only those (kava's ownership
+   walk keys its callees by a `{ scope, index }` Variable). A persistent AVL tree.
    Nothing iterates over a Dict yet, so Roc's insertion order is never seen
    here; a Dict iterated over needs that order first. *)
 

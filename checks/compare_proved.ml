@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The middle's compare of the steps after
+(* The middle's compare of the steps after
    the ownership rules, the type rules among them (the U4/U5 design's steps
    U4-4, U5-1 and U5-2), with the `kava-proved 1` oracles: every program
    under oracles/middle/programs, read by the hand middle's steps of

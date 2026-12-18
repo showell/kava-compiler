@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The middle's strip compare (the U6-U9
+(* The middle's strip compare (the U6-U9
    design's step U9-1): for every program under oracles/middle/programs,
    the middle's read (Middle.Kava_program.typed) and strip mode's text
    (Middle.Kava_output.strip), compared byte for byte with kava's own

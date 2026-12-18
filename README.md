@@ -1,15 +1,10 @@
 # kava-compiler
 
-The kava compiler, being ported from Roc to OCaml. The Roc original is a
-compiler for Kava. Kava is a cousin of TypeScript: familiar JavaScript
-syntax, with types and constraints the compiler enforces, compiled to
-native code and WebAssembly. Kava is still mostly a research project, but
-we have built non-trivial toy apps from it. The port starts with the parser (its lexer, parser, class desugaring, scope layout and
-name resolution). The front end and the VM were first translated to OCaml
-mechanically, by a transpiler, held to the Roc's oracles, then cut over to
-`front_end/` and `vm/`, where they are owned and improved by hand. Kava's
-middle is written by hand (`middle/`). The transpiler and its output were
-deleted on 2026-12-14 and are in git history.
+The compiler for Kava, in OCaml. Kava is a cousin of TypeScript: familiar
+JavaScript syntax, with types and constraints the compiler enforces,
+compiled to JavaScript, WebAssembly and native x86-64. Kava is still mostly
+a research project, but we have built non-trivial toy apps from it.
+docs/ARCHITECTURE.md says how the compiler is laid out.
 
 ## What is here
 

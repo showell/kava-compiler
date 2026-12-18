@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Ast.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 type binary_operator = Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
 type logical_operator = And | Or | Nullish

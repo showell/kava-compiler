@@ -150,8 +150,7 @@ let rlist_tests () =
   (* The canonical shape: equal items, equal structure. *)
   let built = Rlist.concat (Rlist.sublist base ~start:0 ~len:500) (Rlist.drop_first base 500) in
   check "the shape is canonical" (built = base);
-  (* The transpiler writes `=` for a compared type holding lists
-     (Equality.structural_refusal), which leans on this. *)
+  (* `=` on a type holding lists leans on this. *)
   check "the shape is canonical: mapped, dropped, repeated"
     (Rlist.map base (fun x -> x) = base
      && Rlist.drop_if (Rlist.of_list (ints 70)) (fun x -> x >= 40) = Rlist.of_list (ints 40)

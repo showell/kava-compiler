@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Lexer.roc at commit
-   a1e3cf0; owned and improved by hand since. *)
-
 (* The lexer: a source's text to its tokens, or the first fault. Byte
    indices, lines, columns and depths are native ints (docs/GATES.md, the
    number divergence report): they count bytes of a text in memory. *)

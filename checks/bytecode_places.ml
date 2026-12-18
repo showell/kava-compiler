@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The places the compiler's bytecode carries,
+(* The places the compiler's bytecode carries,
    printed in the `.places` oracles' format (this printer is its home), for the places
    compare (checks/compare_places.ml): each code's form, its declarations'
    places, each instruction's OWN place where it carries one (MakeClosure's
@@ -12,8 +12,7 @@
      <pc>  <Tag> <line>:<column>
      frame Slot <n> | frame Boxed <n> | frame none
 
-   This is what holds the bytecode's places, the bytecode
-   oracle (`.dump`) having retired at the cutover's S8. *)
+   This is what holds the bytecode's places. *)
 
 open Roc
 

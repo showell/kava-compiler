@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The rules of gate 3's tree check (its driver is check_tree_invariants.ml), which needs no oracle:
+(* The rules of gate 3's tree check (its driver is check_tree_invariants.ml), which needs no oracle:
    every input under the folders given (each file whose name ends in `.js`)
    is parsed, and the facts the front end adds for the middle
    (docs/MIDDLE_TYPES.md, "The front-end changes") must hold on its tree.

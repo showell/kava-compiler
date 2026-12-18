@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Every output stem in the oracle layers'
+(* Every output stem in the oracle layers'
    folders (Corpus.layer_folders) with its program's one source
    (Corpus.source), one `<stem>\t<source>` a line, sorted: the scripts'
    one way to find a program's source (the prelude's corpus_sources), so the

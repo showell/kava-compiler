@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/ParserBasics.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 (* The parser's state and its small steps: the current token, lookahead,
    the shared fault texts (and Shared_refusal's as faults), and the
    lookups of a bracket's matching close (a table built once,

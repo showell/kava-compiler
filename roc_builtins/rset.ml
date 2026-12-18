@@ -1,6 +1,5 @@
 (* Roc's Set, for items OCaml's [compare] tells apart exactly as Roc's [==]
-   does: Strs and whole numbers (the transpiler writes `Set(Str)` and a
-   whole number's Set as an Rset, docs/builtins.md). A persistent AVL tree.
+   does: Strs and whole numbers. A persistent AVL tree.
    Nothing iterates over a Set yet, so Roc's insertion order is never seen
    here; a Set iterated over needs that order first. *)
 

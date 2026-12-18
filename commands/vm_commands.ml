@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The bodies of the two VM commands, js-vm
+(* The bodies of the two VM commands, js-vm
    and js-canvas (roc-js-interpreter's js/roc/JsVm.roc and JsCanvas.roc),
    over the VM (vm/vm.ml): what each prints, line by
    line, handed to [out] as the Roc's `echo!` prints it, and the exit code

@@ -1,4 +1,4 @@
-; The checks gates.shale runs (hand-written, not generated): the oracle
+; The checks gates.shale runs: the oracle
 ; compares, the invariant checks, the cut fuzz and the oracles' digest.
 ; They run the compiler's OCaml as roc-js-interpreter's kava binary runs the
 ; Roc, for the oracles. oracle_compare is their shared reading and

@@ -1,7 +1,5 @@
-(* A Str built up by appending: what the transpiler writes for a string
-   accumulator that is only ever appended to and read at the end
-   (the deleted transpiler's string_builders.ml, in git history at f490236). It is not a Roc builtin; docs/builtins.md
-   lists it among the support types the transpiler adds.
+(* A Str built up by appending, for a string accumulator that is only
+   ever appended to and read at the end. It is not a Roc builtin.
 
    It is a value, as a Roc Str is: [append] gives a new builder and leaves
    the old one reading as it did. Roc appends in place to a Str it holds

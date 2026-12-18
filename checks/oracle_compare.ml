@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Gate 3's compare, one for every oracle kind:
+(* Gate 3's compare, one for every oracle kind:
    each input of the oracle folder (each `<stem><suffix>` oracle there, its
    text the program's one source, Corpus) is printed by the port and
    compared byte for byte with that oracle. It stops at the first file that

@@ -29,8 +29,7 @@
 -- oracles end to end (checks/compare_vm.ml), and runs the linear-time
 -- tripwires, and builds and runs the compares for the browser's two
 -- targets (scripts/browser_targets.shale), and builds and checks the
--- playground (scripts/build_playground.shale). Every line is hand-written OCaml since the middle's step 5
--- deleted the transpiler and generated/. Any failing stops the run, but
+-- playground (scripts/build_playground.shale). Any failing stops the run, but
 -- for gate 3's held lines (READER, STRIP and the rest; gates_derived.shale
 -- builds the ones that follow from the oracles, WASM RUNS among them): one
 -- that moved is printed as MOVED, gate 3 runs on, and at its end every

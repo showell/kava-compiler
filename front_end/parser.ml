@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Parser.roc at commit
-   18dec86; owned and improved by hand since. *)
-
 (* Recursive descent, one function per statement form and per precedence
    level. A parse step takes the state at its first token and gives its
    value and the state after it, as a pair.

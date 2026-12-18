@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The JavaScript playground's VM for the
+(* The JavaScript playground's VM for the
    browser, compiled by wasm_of_ocaml (or js_of_ocaml): what
    roc-js-interpreter's js/roc/JsApp.roc is to the Roc page, over the same
    VM (vm/vm.ml) as commands/vm_commands.ml's js-canvas.

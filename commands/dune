@@ -1,4 +1,4 @@
-; The commands a person runs (hand-written, not generated): tree prints a
+; The commands a person runs: tree prints a
 ; file's resolved tree (kava's `tree` mode), resolve_corpus times the front
 ; end on a folder of inputs, and js_vm and js_canvas run a program on the
 ; VM as roc-js-interpreter's js-vm and js-canvas do.

@@ -1,4 +1,4 @@
-(* Hand-written, not generated. The front end's speed on its corpus
+(* The front end's speed on its corpus
    (scripts/speeds.shale): every input of a folder of outputs (each `.tree`
    oracle's stem, as gate 3's compare finds them, its text the program's one
    source) parsed and resolved on the core library, in

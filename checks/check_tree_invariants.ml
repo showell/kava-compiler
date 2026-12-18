@@ -1,4 +1,4 @@
-(* Hand-written, not generated. Gate 3's tree check: its rules are
+(* Gate 3's tree check: its rules are
    tree_invariants.ml's (a library, so the unit tests plant faults in them),
    and this driver runs them on every input of the folders given.
 

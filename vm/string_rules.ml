@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/StringRules.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type side = Pad_start | Pad_end

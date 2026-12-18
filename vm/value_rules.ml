@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/ValueRules.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type machine = { store : Heap_store.t; status : Run_status.t }

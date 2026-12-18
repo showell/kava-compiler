@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/ArrayRules.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type first_place_result = 

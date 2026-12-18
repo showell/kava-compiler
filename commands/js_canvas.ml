@@ -1,4 +1,4 @@
-(* Hand-written, not generated. js-canvas (roc-js-interpreter's
+(* js-canvas (roc-js-interpreter's
    js/roc/JsCanvas.roc), the canvas playground's recording host, on the
    transpiled VM: every effect and every read a line, `frame <n> <t>`
    before each tick.

@@ -1,6 +1,3 @@
-(* Cut over from the transpiler's output for js/roc/Canvas.roc at commit
-   f7166ccb; owned and improved by hand since. *)
-
 open Roc
 
 type effect_ = Log of Rstr.t | Background of Rstr.t | Fill of Rstr.t | No_fill | Stroke of { color : Rstr.t; width : float } | No_stroke | Line of { x1 : float; y1 : float; x2 : float; y2 : float } | Rect of { x : float; y : float; w : float; h : float } | Circle of { x : float; y : float; r : float } | Ellipse of { x : float; y : float; rx : float; ry : float } | Polygon of float Rlist.t | Words of { text : Rstr.t; x : float; y : float; size : float }
