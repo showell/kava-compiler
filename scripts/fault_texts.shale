@@ -70,7 +70,7 @@ function allowed()
 end
 
 -- char_literal_close and quoted_string_close, shared with the lints.
-use("./ocaml_strings.shale")
+use("./ocaml_text.shale")
 
 -- An OCaml string literal's text: its escapes read.
 function unescaped(raw)

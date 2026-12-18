@@ -17,7 +17,7 @@
 -- middle/, lowering_facts/, wasm/ and x86/ (subfolders included).
 --
 -- What it reads, exactly: each file with its strings and character
--- literals blanked (ocaml_strings.shale, as the stack-safe lint reads
+-- literals blanked (ocaml_text.shale, as the stack-safe lint reads
 -- them). A scan is List.<name> for the names in SCANS (length, nth,
 -- mem, assoc, exists, find and their _opt, q and for_all kin); Long_lists
 -- has none of them. Its list is what is piped into it (xs |> List.length),
@@ -88,7 +88,7 @@
 -- It prints `ok   scan-in-walk lint: ...`, or each hit and fails.
 
 const WHO = "scripts/scan_in_walk_lint.shale"
-use("./ocaml_strings.shale")
+use("./ocaml_text.shale")
 const FOLDERS = {"front_end", "middle", "lowering_facts", "wasm", "x86"}
 -- The scans: List.<name>, as a pattern for the text after the dot.
 const SCANS = "^(length|nth|nth_opt|mem|memq|assoc|assoc_opt|assq|assq_opt|mem_assoc|mem_assq|exists|for_all|find|find_opt|find_map|find_all|find_index|find_mapi)([^A-Za-z0-9_']|$)"
@@ -613,20 +613,6 @@ function refused_places(text)
     at = next_match_at(text, "(?:^|[^A-Za-z0-9_'])(?:for|while)[ \t\r\n]", at + 4)
   end
   return places
-end
-
--- The top-level binding each line is in: line number -> name.
-function bindings_by_line(text)
-  local by_line = {}
-  local current = ""
-  local number = 0
-  for l in lines(text) do
-    number = number + 1
-    local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
-    if m ~= nil then current = m.groups[1] end
-    by_line[number] = current
-  end
-  return by_line
 end
 
 -- The line of each place, from sorted places.

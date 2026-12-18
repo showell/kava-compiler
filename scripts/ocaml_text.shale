@@ -1,8 +1,8 @@
--- scripts/ocaml_strings.shale: a library (use("./ocaml_strings.shale")),
--- not a script to run: OCaml text's strings, quoted strings ({|...|},
--- {id|...|id}) and character literals, read as OCaml's lexer reads them.
--- scripts/stack_safe_lint.shale, scripts/scan_in_walk_lint.shale and
--- scripts/fault_texts.shale share it. The OCaml holds no comment
+-- scripts/ocaml_text.shale: a library (use("./ocaml_text.shale")), not a
+-- script to run: OCaml text's strings, quoted strings ({|...|},
+-- {id|...|id}) and character literals, read as OCaml's lexer reads them,
+-- and the top-level binding each line is in. scripts/stack_safe_lint.shale,
+-- scripts/scan_in_walk_lint.shale and scripts/fault_texts.shale share it. The OCaml holds no comment
 -- (scripts/no_comments_lint.shale), so none is read here.
 
 -- The searches here are re_find from a place, never find: find(s, t, from)
@@ -110,4 +110,19 @@ function without_strings(text)
   end
   push(kept, sub(text, start))
   return join(kept, "")
+end
+
+-- The top-level binding each line is in: line number -> name ("" before
+-- the first).
+function bindings_by_line(text)
+  local by_line = {}
+  local current = ""
+  local number = 0
+  for l in lines(text) do
+    number = number + 1
+    local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
+    if m ~= nil then current = m.groups[1] end
+    by_line[number] = current
+  end
+  return by_line
 end

@@ -17,7 +17,7 @@
 -- can't come back one site at a time.
 --
 -- What it reads, exactly: each file with its strings, quoted strings and
--- character literals blanked first (scripts/ocaml_strings.shale, as the
+-- character literals blanked first (scripts/ocaml_text.shale, as the
 -- scan-in-walk lint reads them; newlines kept, so each line keeps its
 -- number). A hit is `List.` followed by one of the names above;
 -- `List` as a module not followed by `.name` (`open List`, `let open List
@@ -33,8 +33,8 @@
 -- prints `ok   stack-safe lint: ...`, or each hit and fails.
 
 const WHO = "scripts/stack_safe_lint.shale"
--- without_strings, shared with scan_in_walk_lint.shale.
-use("./ocaml_strings.shale")
+-- without_strings and bindings_by_line, shared with scan_in_walk_lint.shale.
+use("./ocaml_text.shale")
 const FOLDERS = {"front_end", "middle", "lowering_facts", "vm", "checks", "commands", "wasm", "x86"}
 -- The names after `List.` that are refused, as a pattern for the text
 -- after the dot.
@@ -94,21 +94,6 @@ function refused_sites(text)
     push(sites, {line = line, text = sub(text, line_start, line_end - 1)})
   end
   return sites
-end
-
--- The top-level binding each line is in: line number -> name ("" before
--- the first).
-function bindings_by_line(text)
-  local by_line = {}
-  local current = ""
-  local number = 0
-  for l in lines(text) do
-    number = number + 1
-    local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
-    if m ~= nil then current = m.groups[1] end
-    by_line[number] = current
-  end
-  return by_line
 end
 
 function main()
