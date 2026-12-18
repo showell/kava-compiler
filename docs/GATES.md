@@ -19,6 +19,22 @@ name its risk doesn't run.
   it needs no plant. Whether the oracles reach a piece of code is told by
   the corpus itself: the coverage report below.
 - **No held counts** of lint findings.
+- **A check asserts facts and passes or fails; it never holds a tally**
+  (Steve, 2026-12-18: "Each test should just pass or fail. It should
+  assert a fact or facts about the world and fail if those facts are
+  wrong."). A compare whose cases all pass asserts that its summary says
+  so, every "A of B" equal and every "N differ" 0, and prints the counts
+  for people without holding them (gates.shale's all_pass). A compare that
+  sorts programs into kinds (read, refused at typing, a later layer's, ...)
+  holds each program's kind in its own list,
+  `oracles/middle/{strip,reader_strip,proved}_outcomes.txt`, and a program
+  that moves is a difference naming it (Oracle_compare.outcomes_moved);
+  `shale gates.shale take_outcomes=1` writes this run's lists, the
+  deliberate move, whose diff names every program moved. A fact about one
+  named thing is held exactly (fib's hot loop, 25 instructions a limb): an
+  improvement fails until its commit moves the number, which is the
+  signal. Still held as tallies, to go: PAGES, WALK OWNER CLASS's pairs
+  and the wasm REFUSALS line (gates_held.shale).
 - **Wall time is the budget.** The whole set targets under a minute.
   Anything slower runs only when what it guards has changed, by its own
   script, on purpose.

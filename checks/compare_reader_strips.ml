@@ -162,11 +162,14 @@ let stray_difference ~got ~oracle =
 
 let () =
   match Sys.argv with
-  | [| _; folder |] ->
+  | [| _; folder |] | [| _; folder; "take" |] ->
+    let take = Array.length Sys.argv = 3 in
     let all = programs folder in
     let matched_text = ref 0 and matched_refusal = ref 0 and conversions = ref 0 in
     let at_typing = ref 0 and at_arity = ref 0 and at_earlier_steps = ref 0 in
     let matched = ref 0 and later_cost = ref 0 and later_contracts = ref 0 and later_edits = ref 0 and differing = ref [] in
+    let outcomes = ref [] in
+    let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
@@ -177,9 +180,11 @@ let () =
         match got with
         | Broke why -> differing := (path, "the reader broke: " ^ why) :: !differing
         | Refusal got when got = oracle ->
+          sorted path "the reader's refusal";
           incr matched;
           incr matched_refusal
         | Strip got when got = oracle ->
+          sorted path "strip text";
           incr matched;
           incr matched_text
         | Strip _ when oracle_is_refusal -> (
@@ -195,10 +200,11 @@ let () =
           | Ok middle -> (
             match Strip_refusals.verdict ~strip:oracle ~proved ~middle with
             | Matched at ->
+              sorted path (match at with Typing -> "refused at typing" | Arity -> "refused at arity" | Earlier_steps -> "refused at an earlier step");
               incr matched;
               incr (match at with Typing -> at_typing | Arity -> at_arity | Earlier_steps -> at_earlier_steps)
-            | Later_cost -> incr later_cost
-            | Later_contracts -> incr later_contracts
+            | Later_cost -> sorted path "a later layer's: cost"; incr later_cost
+            | Later_contracts -> sorted path "a later layer's: contracts"; incr later_contracts
             | Oracles_apart ->
               let said = match proved with Proved_reads -> "reads the program\n" | Proved_refuses { line; _ } -> line in
               differing := (path, Printf.sprintf "the oracles part: the strip refusal is no cost step's, and .proved doesn't make it:\n    strip:   %s    .proved: %s" oracle said) :: !differing
@@ -207,16 +213,20 @@ let () =
               match Oracle_compare.first_difference oracle got with
               | Some (line, expected, actual) -> differs path line expected actual
               | None -> differs path 1 oracle got)))
-        | Strip got when conversions_erased got = oracle -> incr conversions
+        | Strip got when conversions_erased got = oracle -> sorted path "strip text once the proved conversions are erased"; incr conversions
         | Strip got -> (
           match stray_difference ~got ~oracle with
-          | None -> incr later_edits
+          | None -> sorted path "strip text but for lines calling a later layer's edits"; incr later_edits
           | Some (line, expected, actual) -> differs path line expected actual)
         | Refusal got -> (
           match Oracle_compare.first_difference oracle got with
           | Some (line, expected, actual) -> differs path line expected actual
           | None -> ()))
       all;
+    (* Each program's outcome, held in oracles/middle/reader_strip_outcomes.txt:
+       a program that moves between kinds is named. *)
+    let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "reader_strip_outcomes.txt") !outcomes in
+    List.iter (fun line -> differing := (line, "its outcome moved; this run's outcomes: " ^ written) :: !differing) moved;
     let differing = List.rev !differing in
     Printf.printf
       "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %d refused at typing, %d at arity, %d at the earlier steps); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared (%d at cost, %d at the contracts); %d differ only on lines calling another later layer's strip edits; %d differ\n"
@@ -225,5 +235,5 @@ let () =
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->
-    Printf.eprintf "usage: %s <oracles/middle/programs>\n" Sys.argv.(0);
+    Printf.eprintf "usage: %s <oracles/middle/programs> [take]\n" Sys.argv.(0);
     exit 2

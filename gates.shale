@@ -48,6 +48,15 @@ use("./scripts/proved_format.shale")
 const WHO = "gates.shale"
 const MANIFEST = oracles_front_end_manifest()
 const COVERAGE = arg("coverage", false)
+-- take_outcomes=1: the strip, reader-strip and proved compares write this
+-- run's outcome of each program as their held list (oracles/middle/
+-- *_outcomes.txt), the deliberate move when a program's outcome changes
+-- on purpose; the diff names every program moved.
+const TAKE_OUTCOMES = arg("take_outcomes", false)
+function taking(argv)
+  if TAKE_OUTCOMES then push(argv, "take") end
+  return argv
+end
 use("./gates_held.shale")
 use("./gates_derived.shale")
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
@@ -184,6 +193,57 @@ function held_in(misses, name, out, wanted)
   return held(misses, name, wanted, now)
 end
 
+-- A check's summary line, asserted as the fact it states, never held
+-- (Steve 12-18: "Each test should just pass or fail. It should assert a
+-- fact or facts about the world and fail if those facts are wrong."):
+-- every case passes, so each "A of B" in it has A = B and each "N
+-- differ" or "N fail" is 0. The counts are printed for people; adding a
+-- case is adding its file, and nothing here moves. A line that states
+-- anything else fails, named, in the list held_verdict prints.
+function all_pass(misses, name, now)
+  local wrong = now == "missing"
+  local rest = now
+  local m = re_find(rest, "(\\d+) of (\\d+)")
+  while m ~= nil do
+    if m.groups[1] ~= m.groups[2] then wrong = true end
+    rest = sub(rest, m.at + #m.text)
+    m = re_find(rest, "(\\d+) of (\\d+)")
+  end
+  rest = now
+  m = re_find(rest, "(\\d+) (differ|fail)")
+  while m ~= nil do
+    if m.groups[1] ~= "0" then wrong = true end
+    rest = sub(rest, m.at + #m.text)
+    m = re_find(rest, "(\\d+) (differ|fail)")
+  end
+  if not wrong then return now end
+  print("FAILED 3 " .. name)
+  push(misses, {name = name, held = "every case passing", now = now})
+  return nil
+end
+
+-- A compare that sorts programs into kinds and holds each program's kind
+-- in its own list (Oracle_compare.outcomes_moved): its line holds when it
+-- says "0 differ", a moved program being one of its differences; its
+-- other counts are the kinds' sizes, printed, never held.
+function none_differ(misses, name, now)
+  local m = re_find(now, "(\\d+) differ$")
+  if now ~= "missing" and m ~= nil and m.groups[1] == "0" then return now end
+  print("FAILED 3 " .. name)
+  push(misses, {name = name, held = "0 differ", now = now})
+  return nil
+end
+
+-- all_pass of the line in `out` that starts with `label`: the line when
+-- it passes, else nil.
+function all_pass_in(misses, name, out, label)
+  local now = "missing"
+  for l in lines(out) do
+    if starts_with(l, label) and now == "missing" then now = l end
+  end
+  return all_pass(misses, name, now)
+end
+
 -- After gate 3: every moved held line, then the run fails naming them.
 function held_verdict(misses)
   if #misses == 0 then return nil end
@@ -204,7 +264,7 @@ function reader(misses)
     print(r.out)
     fail(WHO .. ": 3 reader failed: a program's reader facts differ from kava's (above)")
   end
-  if held(misses, "READER", READER, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if all_pass(misses, "READER", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
@@ -218,9 +278,9 @@ function trap_texts(misses)
     fail(WHO .. ": 3 trap texts failed (above)")
   end
   local p = re_find(r.out, "plant traps: [^\n]*")
-  local plants = held(misses, "PLANT_TRAPS", PLANT_TRAPS, p == nil and "missing" or p.text)
-  local texts = held(misses, "TRAP_TEXTS", TRAP_TEXTS, t.text)
-  local runs = held(misses, "TRAP_RUNS", TRAP_RUNS, u.text)
+  local plants = all_pass(misses, "PLANT_TRAPS", p == nil and "missing" or p.text)
+  local texts = all_pass(misses, "TRAP_TEXTS", t.text)
+  local runs = all_pass(misses, "TRAP_RUNS", u.text)
   if plants and texts and runs then print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
 end
 
@@ -230,15 +290,15 @@ function proved_rules(misses)
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
   for s in READ_STEPS do push(steps, s) end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}, {timeout_ms = 120000, tail = 40})
+  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "proved rules: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 proved rules failed: a program's rules differ from its .proved oracle (above)")
   end
-  if held(misses, "PROVED_RULES", PROVED_RULES, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if none_differ(misses, "PROVED_RULES", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   local c = re_find(r.out, "compilers' trees: [^\n]*")
-  if held(misses, "COMPILERS_TREES", COMPILERS_TREES, c == nil and "missing" or c.text) then print("ok   3 " .. c.text) end
+  if all_pass(misses, "COMPILERS_TREES", c == nil and "missing" or c.text) then print("ok   3 " .. c.text) end
   return nil
 end
 
@@ -250,9 +310,9 @@ function found(misses)
     print(r.out)
     fail(WHO .. ": 3 found failed: a program's ownership Found or refusal differs from kava's (above)")
   end
-  if held(misses, "FOUND", FOUND, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if all_pass(misses, "FOUND", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   local h = re_find(r.out, "handovers: [^\n]*")
-  if held(misses, "HANDOVERS", HANDOVERS, h == nil and "missing" or h.text) then print("ok   3 " .. h.text) end
+  if all_pass(misses, "HANDOVERS", h == nil and "missing" or h.text) then print("ok   3 " .. h.text) end
   return nil
 end
 
@@ -338,39 +398,17 @@ function vm_end_to_end()
   return nil
 end
 
--- Gate 3's end-to-end compare of the middle's written unit: the hand
--- reader's strip texts and refusals against kava's (READER_STRIPS).
--- Gate 3's strip compare (checks/compare_strips.ml): kava's strip mode
--- (U9-1: the typed, search, take and expect edits on the reader's cuts),
--- every program's text against its `.strip` oracle byte for byte. Held
--- exactly.
--- x86 lane X2.0: 820 - 2 = 818 strip texts match, 2 refused beyond the Roc:
--- the case rule's two (gates_held.shale's PROVED_RULES).
--- x23 F1 (Steve 12-17, "yes, add both to beyond_roc"): typing refuses an extra
--- argument, so x86/tests/kava/integer-count.kava and integer-count-nested.kava,
--- which the Roc refuses later (at the bytecode), are refused beyond the Roc
--- (checks/beyond_roc.ml): 818 - 2 = 816 strip texts match, 2 + 2 = 4 refused beyond the Roc.
--- new-array-fill (12-17): holes-p05, a refusal, taken away: 575 - 1, 783 - 1.
-const STRIP = "strip: 816 of 820 strip texts match; 574 of 782 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 4 refused beyond the Roc (Beyond_roc); 0 differ"
 function strips(misses)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
+  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 strip failed: a program's strip text or refusal differs from its oracle (above)")
   end
-  if held(misses, "STRIP", STRIP, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if none_differ(misses, "STRIP", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
--- Gate 3's programs compare (scripts/programs_compare.shale, its fast
--- tier): the real programs of oracles/programs-extra/PROGRAMS through the
--- middle, their strips run on node and on the VM against node's written
--- output. Held exactly; about 11 s. The slow tier is on demand
--- (scripts/programs_compare_slow.shale; docs/GATES.md).
--- 33 + 1 = 34 matched, 24 + 1 = 25 console: item loans' pose-tree frame,
--- oracles/wasm/extra/pose_tree.kava.
-const PROGRAMS = "programs: 34 of 34 match (25 console, 9 canvas); 2 refused as expected (1 typing, 1 defaults); 0 fail"
 function programs(misses)
   local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
   local m = re_find(r.out, "programs: [^\n]*")
@@ -378,18 +416,18 @@ function programs(misses)
     print(r.out)
     fail(WHO .. ": 3 programs failed (above)")
   end
-  if held(misses, "PROGRAMS", PROGRAMS, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if all_pass(misses, "PROGRAMS", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
 function reader_strips(misses)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
+  local r = run(taking({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 reader strips failed: a program's strip text or refusal differs from kava's (above)")
   end
-  if held(misses, "READER_STRIPS", READER_STRIPS, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
+  if none_differ(misses, "READER_STRIPS", m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
@@ -474,9 +512,9 @@ function wasm_runtime(misses)
     print(r.out)
     fail(WHO .. ": 3 wasm runtime compare failed (above)")
   end
-  local bodies = held_in(misses, "WASM_RUNTIME", r.out, WASM_RUNTIME)
-  local cases = held_in(misses, "WASM_RUNTIME_RUN", r.out, WASM_RUNTIME_RUN)
-  if bodies and cases then print("ok   3 wasm runtime: " .. WASM_RUNTIME .. "; " .. WASM_RUNTIME_RUN .. " (" .. r.ms .. " ms)") end
+  local bodies = all_pass_in(misses, "WASM_RUNTIME", r.out, "RUNTIME: ")
+  local cases = all_pass_in(misses, "WASM_RUNTIME_RUN", r.out, "validated ")
+  if bodies and cases then print("ok   3 wasm runtime: " .. bodies .. "; " .. cases .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's whole programs on wasm: compile each, run it under node, and hold
@@ -499,7 +537,8 @@ function string_drop_class(misses)
     print(r.out)
     fail(WHO .. ": 3 string drop class failed (above)")
   end
-  if held_in(misses, "STRING_DROP_CLASS", r.out, STRING_DROP_CLASS) then print("ok   3 " .. STRING_DROP_CLASS .. " (" .. r.ms .. " ms)") end
+  local passed = all_pass_in(misses, "STRING_DROP_CLASS", r.out, "STRING DROP CLASS: ")
+  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's class check for the owned walks (scripts/walk_owner_class.shale):
@@ -521,7 +560,8 @@ function global_loan_class(misses)
     print(r.out)
     fail(WHO .. ": 3 global loan class failed (above)")
   end
-  if held_in(misses, "GLOBAL_LOAN_CLASS", r.out, GLOBAL_LOAN_CLASS) then print("ok   3 " .. GLOBAL_LOAN_CLASS .. " (" .. r.ms .. " ms)") end
+  local passed = all_pass_in(misses, "GLOBAL_LOAN_CLASS", r.out, "GLOBAL LOAN CLASS: ")
+  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's fire checks (scripts/fire_checks.shale), that the optimizations
@@ -533,13 +573,14 @@ function fire_checks(misses)
     print(r.out)
     fail(WHO .. ": 3 fire checks failed (above)")
   end
-  if held_in(misses, "FIRE_CHECKS", r.out, FIRE_CHECKS) then print("ok   3 " .. FIRE_CHECKS .. " (" .. r.ms .. " ms)") end
+  local passed = all_pass_in(misses, "FIRE_CHECKS", r.out, "FIRE CHECKS: ")
+  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's x86 checks: each script's line held exactly.
 function x86_checks(misses)
   local x86_scripts = {
-    {script = "scripts/x86_encodings.shale", lines = {{name = "X86_ENCODINGS", line = X86_ENCODINGS}}},
+    {script = "scripts/x86_encodings.shale", lines = {{name = "X86_ENCODINGS", label = "X86 ENCODINGS: "}}},
     {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = derived_x86_runs()}, {name = "X86_CENSUS", line = derived_x86_census()}}},
     {script = "scripts/x86_hot_loop.shale", lines = {{name = "X86_HOT_LOOP", line = X86_HOT_LOOP}}},
   }
@@ -550,7 +591,10 @@ function x86_checks(misses)
       fail(WHO .. ": 3 x86: " .. check.script .. " failed (above)")
     end
     for line in check.lines do
-      if held_in(misses, line.name, r.out, line.line) then print("ok   3 " .. line.line .. " (" .. r.ms .. " ms)") end
+      if has_key(line, "label") then
+        local passed = all_pass_in(misses, line.name, r.out, line.label)
+        if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
+      elseif held_in(misses, line.name, r.out, line.line) then print("ok   3 " .. line.line .. " (" .. r.ms .. " ms)") end
     end
   end
 end
@@ -567,8 +611,10 @@ function wasm_programs(misses)
   local f = re_find(r.out, "REFUSALS: [^\n]*")
   if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
   for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
-  for line in {{name = "WASM_EXPORTS", text = WASM_EXPORTS}, {name = "WASM_FRAMES", text = WASM_FRAMES}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", text = WASM_HELD_PAGES}, {name = "WASM_POISONED_FRAMES", text = WASM_POISONED_FRAMES}} do
-    if not held_in(misses, line.name, r.out, line.text) then all = false end
+  for line in {{name = "WASM_EXPORTS", label = "EXPORTS: "}, {name = "WASM_FRAMES", label = "FRAMES: "}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", label = "HELD PAGES: "}, {name = "WASM_POISONED_FRAMES", label = "POISONED FRAMES: "}} do
+    if has_key(line, "label") then
+      if all_pass_in(misses, line.name, r.out, line.label) == nil then all = false end
+    elseif not held_in(misses, line.name, r.out, line.text) then all = false end
   end
   if not held(misses, "WASM_RUNS", derived_wasm_runs(), m.text) then all = false end
   if all then print("ok   3 " .. m.text .. "; " .. t.text .. " (" .. r.ms .. " ms)") end

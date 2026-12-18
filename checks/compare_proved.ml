@@ -127,7 +127,10 @@ let said (outcome : outcome) ~(other : outcome) =
 
 let () =
   match Sys.argv with
-  | [| _; folder; steps |] ->
+  | [| _; folder; steps |] | [| _; folder; steps; "take" |] ->
+    let take = Array.length Sys.argv = 4 in
+    let outcomes = ref [] in
+    let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let order = String.split_on_char ',' steps in
     (match List.filter (fun s -> rank order s = None) later_steps with
      | [] -> ()
@@ -150,11 +153,14 @@ let () =
             match got with
             | Refused port_line when rank order (step_word port_line) < rank order (step_word line) ->
               differ path (Printf.sprintf "the port refuses before the oracle's %s, which kava reached:\n    port:   %s" (step_word line) port_line)
-            | Refused _ | Read _ -> incr later_layer)
-          | _ when got = oracle -> ( match oracle with Read _ -> incr reads | Refused _ -> incr refusals)
-          | Read _ when (match got with Refused line -> Beyond_roc.is_beyond ~path ~step:(step_word line) ~why:(refusal_why line) | Read _ -> false) -> incr beyond
+            | Refused _ | Read _ -> sorted path "a later layer's"; incr later_layer)
+          | _ when got = oracle -> ( match oracle with Read _ -> sorted path "reads"; incr reads | Refused _ -> sorted path "refused alike"; incr refusals)
+          | Read _ when (match got with Refused line -> Beyond_roc.is_beyond ~path ~step:(step_word line) ~why:(refusal_why line) | Read _ -> false) -> sorted path "refused beyond the Roc"; incr beyond
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle ~other:got) (said got ~other:oracle))))
       all;
+    (* Each program's outcome, held in oracles/middle/proved_outcomes.txt. *)
+    let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "proved_outcomes.txt") !outcomes in
+    List.iter (fun line -> differ line ("its outcome moved; this run's outcomes: " ^ written)) moved;
     let differing = List.rev !differing in
     Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d refused beyond the Roc (Beyond_roc); %d differ\n"
       (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) !beyond (List.length differing);
@@ -165,5 +171,5 @@ let () =
     List.iteri (fun i (file, detail) -> if i < 10 then Printf.printf "  %s, %s\n" file detail) read_faults;
     if differing <> [] || read_faults <> [] then exit 1
   | _ ->
-    Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated>\n" Sys.argv.(0);
+    Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated> [take]\n" Sys.argv.(0);
     exit 2
