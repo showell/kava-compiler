@@ -48,6 +48,17 @@ function corpus_source(stem)
   end
   return stem
 end
+-- A scratch wasm corpus for a script's generated programs, laid out as
+-- the repository's (checks/corpus.ml): the programs under
+-- <scratch>/test_programs/wasm/plants, their outputs under
+-- <scratch>/oracles/wasm/extra. {root = the wasm oracles' folder, the one
+-- compare_wasm_programs.exe is given; plants = the programs' folder}.
+function scratch_wasm_corpus(name)
+  local scratch = fresh_dir("scratch:", name)
+  for d in {"/oracles", "/oracles/wasm", "/oracles/wasm/extra", "/oracles/wasm/programs", "/test_programs", "/test_programs/wasm", "/test_programs/wasm/plants"} do mkdir(scratch .. d) end
+  create(scratch .. "/oracles/wasm/MANIFEST", "runs\t0\n")
+  return {root = scratch .. "/oracles/wasm", plants = scratch .. "/test_programs/wasm/plants"}
+end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
 function oracles_programs_extra_inputs() return "oracles/programs-extra/inputs" end
 function oracles_roc() return "oracles/roc" end
