@@ -196,7 +196,14 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       match natural facts receiver with
       | Some (Value_kind.Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
-  | Logical _ -> Some Value_kind.Boolean
+  (* JavaScript's `&&` and `||` answer an operand: a boolean exactly when
+     both are booleans; any other's kind is none here (each backend refuses
+     it by name). `??` likewise (q258, the x86 string review). *)
+  | Logical ((And | Or), left, right) -> (
+      match natural facts left, natural facts right with
+      | Some Value_kind.Boolean, Some Value_kind.Boolean -> Some Value_kind.Boolean
+      | _ -> None)
+  | Logical (Nullish, _, _) -> None
   | Conditional (_, yes, no) -> (
       match arm_kind facts yes, arm_kind facts no with
       | Some a, Some b when Value_kind.equal a b -> Some a

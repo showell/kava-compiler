@@ -570,10 +570,9 @@ and compared ctx operator left right position : value =
   | Compared _ -> refuse "a comparison of numbers (X3)" (Some position)
 
 and logical ctx e operator left right : value =
-  (* JavaScript's `||` and `&&` answer an operand: a boolean only when
-     both are booleans (the x86 string review: Node_kinds names every
-     logical's kind Boolean, so its operands' kinds are the test). *)
-  if Node_kinds.natural ctx.facts left <> Some Value_kind.Boolean || Node_kinds.natural ctx.facts right <> Some Value_kind.Boolean then
+  (* JavaScript's `||` and `&&` answer an operand: Node_kinds names a
+     logical Boolean only when both operands are. *)
+  if Node_kinds.natural ctx.facts e <> Some Value_kind.Boolean then
     refuse "a logical of something other than booleans (its answer an operand: X3)" (expression_place e);
   match
     If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind:Value_kind.Boolean e
