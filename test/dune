@@ -7,13 +7,12 @@
 
 ; The hand-written middle's unit tests (middle/): its own stanza, for its
 ; corpus dependencies. The corpus programs are
-; the oracle of Tokens.past_closing at every token; two checked builds hold
-; Check_texts.helpers and a record's check.
+; the oracle of Tokens.past_closing at every token; a checked build holds
+; Check_texts.helpers, and a record's check is held against the seed's text.
 (test
  (name test_middle)
  (modules test_middle)
- (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js
-  ../oracles/middle/programs/benchmark_kava_programs/city.kava.checked.js)
+ (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
  (libraries roc compiler middle tree_invariants strip_refusals vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

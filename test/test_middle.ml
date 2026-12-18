@@ -350,7 +350,8 @@ let () =
 let () =
   (* A record holding arrays, inside a record's check at depth 1: its
      fields' checks stay at the record's depth. Held against the Roc's own
-     bytes, city.kava.checked.js:433. *)
+     bytes, line 433 of the 12-11 seed's city.kava.checked.js, copied here
+     when that build was retired with the old city (12-18). *)
   let open Kava_types in
   let resident =
     Record
@@ -358,10 +359,10 @@ let () =
         ("job", Text) ]
   in
   let day = Record [ ("sums", Array_of (Whole Kava_integers.I32)); ("residents", Array_of resident) ] in
-  let line_433 = List.nth (String.split_on_char '\n' (read_file "../oracles/middle/programs/benchmark_kava_programs/city.kava.checked.js")) 432 in
+  let line_433 = {|  { const result = { sums, residents }; if (!(($kava_is_record(result, ["sums", "residents"]) && (Array.isArray(result.sums) && result.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(result.residents) && result.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, ["id", "name", "district", "age", "house", "job"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === "string" && typeof $kava_item_1.district === "string" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === "string")))))) $kava_fail("kava: type result: Day failed (city.kava, line 212)"); return result; }|} in
   let guarded = "if (!(" ^ Kava_types.check_text day "result" ^ ")) $kava_fail(" in
   let rec holds at = at + String.length guarded <= String.length line_433 && (String.sub line_433 at (String.length guarded) = guarded || holds (at + 1)) in
-  check "a record holding arrays checks its fields at its own depth, as city.kava.checked.js:433" (holds 0);
+  check "a record holding arrays checks its fields at its own depth, as the seed's city.kava.checked.js:433" (holds 0);
   same_text "a record holding an array" (Kava_types.check_text (Record [ ("a", Array_of Number) ]) "r")
     "($kava_is_record(r, [\"a\"]) && (Array.isArray(r.a) && r.a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))"
 
