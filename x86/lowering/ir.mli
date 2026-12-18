@@ -124,8 +124,9 @@ type instruction = private
   | Reference_select of { destination : reference; test : boolean; yes : reference; no : reference }
   | Array_new of { destination : reference; count : int; layout : item_layout }  (* a new array of [count] items, its length [count], each stored after (Item_store) *)
   | Array_length of integer * reference
-  | Item_load of { destination : register; array : reference; index : integer; layout : item_layout }  (* the item at [index], below the length (its check before) *)
-  | Item_store of { array : reference; index : integer; value : register; layout : item_layout }  (* the item at [index] written, below the length *)
+  | Items_address of integer * reference  (* d = the array's items address, true until the array next grows (a push, a store at its length, a call) *)
+  | Item_load of { destination : register; items : integer; index : integer; layout : item_layout }  (* the item at [index] of the items at [items], below the length (its check, or Loop_spans' span test, before) *)
+  | Item_store of { items : integer; index : integer; value : register; layout : item_layout }  (* the item at [index] written, below the length *)
   | Array_push of { array : reference; value : register; layout : item_layout }  (* [value] appended, the items grown when full *)
   | Array_join of reference * reference * reference  (* d = a string[]'s items joined by the separator *)
   | Program_arguments of reference  (* d = process.argv, made once (Runtime's rt.arguments) *)
@@ -248,8 +249,9 @@ val reference_select : t -> boolean -> yes:reference -> no:reference -> referenc
    and capacity) that never moves, its items a block that may. *)
 val array_new : t -> count:int -> item_layout -> reference
 val array_length : t -> reference -> integer
-val item_load : t -> register_class -> reference -> integer -> item_layout -> register
-val item_store : t -> reference -> integer -> register -> item_layout -> unit
+val items_address : t -> reference -> integer
+val item_load : t -> register_class -> integer -> integer -> item_layout -> register
+val item_store : t -> integer -> integer -> register -> item_layout -> unit
 val array_push : t -> reference -> register -> item_layout -> unit
 val array_join : t -> reference -> reference -> reference
 val program_arguments : t -> reference

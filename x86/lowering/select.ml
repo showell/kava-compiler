@@ -467,17 +467,16 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Array_length (d, a) ->
                 let d = Ir.integer_number d and a = Ir.reference_number a in
                 emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at ~displacement:8l (m a))))
-            | Item_load { destination; array; index; layout } ->
-                let d = Ir.register_number destination and a = Ir.reference_number array and i = Ir.integer_number index in
-                let items = temporary () in
-                emit (instruction ~uses:[ a ] ~defs:[ items ] (fun m -> Load (m items, X86_instr.at (m a))));
+            | Items_address (d, a) ->
+                let d = Ir.integer_number d and a = Ir.reference_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at (m a))))
+            | Item_load { destination; items; index; layout } ->
+                let d = Ir.register_number destination and items = Ir.integer_number items and i = Ir.integer_number index in
                 (match layout with
                  | Word -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load (m d, Memory { base = Some (m items); index = Some (m i, 8); displacement = 0l })))
                  | Byte -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load_byte (m d, Memory { base = Some (m items); index = Some (m i, 1); displacement = 0l }))))
-            | Item_store { array; index; value; layout } ->
-                let a = Ir.reference_number array and i = Ir.integer_number index and v = Ir.register_number value in
-                let items = temporary () in
-                emit (instruction ~uses:[ a ] ~defs:[ items ] (fun m -> Load (m items, X86_instr.at (m a))));
+            | Item_store { items; index; value; layout } ->
+                let items = Ir.integer_number items and i = Ir.integer_number index and v = Ir.register_number value in
                 (* At most two virtual registers an instruction (the header): the
                    item's address first, then the store through it. *)
                 let address = temporary () in

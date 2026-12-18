@@ -107,6 +107,23 @@ let () =
   check "argv that is not UTF-8: one U+FFFD per maximal subpart" shown
     (String.concat "" [ "1 "; r; " "; r; "|\n"; "2 a"; r; " a"; r; "|\n"; "3 "; r; r; r; " "; r; r; "|\n"; "2 "; r; r; " "; r; r; "|\n"; "2 "; r; "x "; r; "x|\n"; "3 😀é 😀|\n"; "[exit 0]" ])
 
+(* X3's step 5: a loop Loop_spans proves is placed twice, its span test
+   choosing the fast copy (no item check) or the loop as it was. A span
+   inside every array runs the fast copy; one past an array's length (a
+   store at the length then appends) or from below 0 runs the checked copy,
+   which traps at the same item with the same message. *)
+let () =
+  let span last = ran ("function f(a: i64[], b: i64[], n: i64, start: i64): i64 {\n  let s: i64 = 0;\n  for (let i: i64 = start; i < n; i++) {\n    s = s + a[i];\n    b[i] = s;\n  }\n  return s;\n}\nconst a: i64[] = [1, 2, 3, 4];\nconst b: i64[] = [0, 0, 0];\nconsole.log(f(a, b, 3, 0), b[0], b[1], b[2], b.length);\nconsole.log(f(a, b, 4, 0), b.length, b[3]);\n" ^ last) in
+  check "a proved loop: the fast copy, then a span past b's length appending"
+    (span "")
+    "6 1 3 6 3\n10 4 10\n[exit 0]";
+  check "a span past a's length: the checked copy traps at the item"
+    (span "const c: i64[] = [5];\nconsole.log(f(c, b, 2, 0));\n")
+    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (plant.kava, line 4, column 14)\n[exit 1]";
+  check "a span from below 0: the checked copy traps at the item"
+    (span "console.log(f(a, b, 2, -1));\n")
+    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (plant.kava, line 4, column 14)\n[exit 1]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran

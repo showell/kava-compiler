@@ -80,8 +80,9 @@ type instruction =
   | Reference_select of { destination : reference; test : boolean; yes : reference; no : reference }
   | Array_new of { destination : reference; count : int; layout : item_layout }
   | Array_length of integer * reference
-  | Item_load of { destination : register; array : reference; index : integer; layout : item_layout }
-  | Item_store of { array : reference; index : integer; value : register; layout : item_layout }
+  | Items_address of integer * reference
+  | Item_load of { destination : register; items : integer; index : integer; layout : item_layout }
+  | Item_store of { items : integer; index : integer; value : register; layout : item_layout }
   | Array_push of { array : reference; value : register; layout : item_layout }
   | Array_join of reference * reference * reference
   | Program_arguments of reference
@@ -215,8 +216,9 @@ let text_order t a b = let d = fresh t in add t (Text_order (d, a, b)); d
 let reference_select t test ~yes ~no = let d = fresh t in add t (Reference_select { destination = d; test; yes; no }); d
 let array_new t ~count layout = let d = fresh t in add t (Array_new { destination = d; count; layout }); d
 let array_length t a = let d = fresh t in add t (Array_length (d, a)); d
-let item_load t c a i layout = let d = of_class_fresh t c in add t (Item_load { destination = d; array = a; index = i; layout }); d
-let item_store t a i v layout = add t (Item_store { array = a; index = i; value = v; layout })
+let items_address t a = let d = fresh t in add t (Items_address (d, a)); d
+let item_load t c items i layout = let d = of_class_fresh t c in add t (Item_load { destination = d; items; index = i; layout }); d
+let item_store t items i v layout = add t (Item_store { items; index = i; value = v; layout })
 let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
 let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
 let program_arguments t = let d = fresh t in add t (Program_arguments d); d

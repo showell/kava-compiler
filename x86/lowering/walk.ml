@@ -71,6 +71,7 @@ type context = {
   mutable loops : loop list;  (* innermost first *)
   mutable depth : int;  (* loop depth *)
   mutable place : Lexer.source_position option;  (* the last place met: a node that keeps none (`break`, `continue`) is refused there *)
+  proved_items : Ir.integer Program_facts.Node_table.t;  (* inside a fast copy (Loop_spans): each proved access (its node, physically), its array's items address read before the loop *)
 }
 
 (* x86's If_conversion budget: an integer's and a boolean's truth are a
@@ -359,14 +360,30 @@ let rec expression ctx (e : expression) : value =
       let laters = writes_later items in
       let values = Long_lists.map (fun (x, later) -> let v = expression ctx x in if later then copied ctx v else v) (Long_lists.combine singles laters) in
       let a = Ir.array_new ctx.ir ~count:(List.length values) layout in
-      List.iteri (fun k v -> Ir.item_store ctx.ir a (Ir.constant ctx.ir (Int64.of_int k)) (as_register ctx c v) layout) values;
+      let items = Ir.items_address ctx.ir a in
+      List.iteri (fun k v -> Ir.item_store ctx.ir items (Ir.constant ctx.ir (Int64.of_int k)) (as_register ctx c v) layout) values;
       Ref a)
+  | Index { receiver; key; _ } when Program_facts.Node_table.mem ctx.proved_items e ->
+      (* A read Loop_spans proved, in a fast copy: no check, the items
+         address read before the loop (the receiver is a name: nothing to
+         walk). *)
+      let layout, c = array_layout facts receiver in
+      let i = as_integer ctx (expression ctx key) in
+      of_register (Ir.item_load ctx.ir c (Program_facts.Node_table.find ctx.proved_items e) i layout)
   | Index { receiver; key; position; _ } ->
       let layout, c = array_layout facts receiver in
       let a = as_reference (kept ctx (expression ctx receiver) ~later:key) in
       let i = as_integer ctx (expression ctx key) in
       item_checked ctx position ~stored:false a i;
-      of_register (Ir.item_load ctx.ir c a i layout)
+      of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout)
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } when Program_facts.Node_table.mem ctx.proved_items e ->
+      (* A store Loop_spans proved, in a fast copy: the index, the value,
+         then the store inside the array, with no check and no append. *)
+      let layout, c = array_layout facts receiver in
+      let i = as_integer ctx (kept ctx (expression ctx key) ~later:value) in
+      let r = as_register ctx c (expression ctx value) in
+      Ir.item_store ctx.ir (Program_facts.Node_table.find ctx.proved_items e) i r layout;
+      of_register r
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value; position; _ } ->
       (* LANGUAGE.md 2.2's order: the receiver, the index, the value; then
          the check (past the length traps); at the length it appends. *)
@@ -383,7 +400,7 @@ let rec expression ctx (e : expression) : value =
       Ir.array_push ctx.ir a r layout;
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir store_label ~depth:ctx.depth;
-      Ir.item_store ctx.ir a i r layout;
+      Ir.item_store ctx.ir (Ir.items_address ctx.ir a) i r layout;
       place ctx done_label;
       of_register r
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
@@ -645,8 +662,8 @@ and math ctx key arguments position : value =
 
 (* An item's read (or, [stored], its store) at [position], checked by the
    trap kava proved there: the index unsigned against the length, always
-   Checked here, as wasm's Lower_traps.item_checked records it (Loop_spans'
-   fast copy is step 5). *)
+   Checked here, as wasm's Lower_traps.item_checked records it (a read or
+   store Loop_spans proved has none, in its fast copy). *)
 and item_checked ctx position ~stored a i =
   let operation : Trap.item_operation = if stored then Stored else Indexed in
   match Trap_census.found ctx.census position ~is_wanted:(fun op -> op = Trap.Item_trap operation) with
@@ -874,11 +891,11 @@ and statement ctx (s : statement) =
           Ir.place ctx.ir no_label ~depth:ctx.depth;
           statement ctx no;
           place ctx done_label)
-  | While { test; body; order = Test_first; labels } -> loop ctx ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
-  | While { test; body; order = Test_after; labels } -> loop ctx ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
+  | While { test; body; order = Test_first; labels } -> loop ctx s ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
+  | While { test; body; order = Test_after; labels } -> loop ctx s ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
   | For { init; test; update; body; labels; _ } ->
       statement ctx init;
-      loop ctx ~labels ~test_first:test ~body ~update ~test_after:None
+      loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
   | Block_statement { statements; _ } -> List.iter (statement ctx) statements
   | Break None -> (match ctx.loops with l :: _ -> ended ctx (Jump l.exit_label) | [] -> kava_bug "a break outside a loop")
   | Break (Some label) -> ended ctx (Jump (labelled ctx label).exit_label)
@@ -920,7 +937,7 @@ and statement ctx (s : statement) =
       let more = Ir.compare ctx.ir Less i (Register (Ir.array_length ctx.ir a)) in
       Ir.terminate ctx.ir (Branch (more, body_label, exit_label));
       Ir.place ctx.ir body_label ~depth:ctx.depth;
-      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register (Ir.item_load ctx.ir c a i layout));
+      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout));
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
@@ -933,7 +950,49 @@ and statement ctx (s : statement) =
       let form, place = statement_form s in
       refuse form place
 
-and loop ctx ~labels ~test_first ~body ~update ~test_after =
+(* A loop Loop_spans proves, placed twice (wasm's Lower.loop; Loop_spans
+   decides, in one home): the span test (the index at least 0, the limit at
+   most each array's length), then the fast copy, each array's items
+   address read once before it and its proved accesses with no check; else
+   the loop as it was, which traps where it always did. The fast copy meets
+   its traps as an inlined copy does (Trap_census' copying mode), so each
+   trap's one outcome is the checked copy's. Never inside a fast copy (it
+   is innermost). *)
+and loop ctx s ~labels ~test_first ~body ~update ~test_after =
+  let lays_out item = item_layout item <> None in
+  match if Program_facts.Node_table.length ctx.proved_items = 0 then Loop_spans.of_loop ~lays_out ctx.facts s else None with
+  | None -> loop_placed ctx ~labels ~test_first ~body ~update ~test_after
+  | Some plan ->
+      let position = match snd (statement_form s) with Some p -> p | None -> kava_bug "a proved loop with no place" in
+      let fast_label = Ir.new_label ctx.ir and checked_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+      let tested_next c =
+        let next = Ir.new_label ctx.ir in
+        Ir.terminate ctx.ir (Branch (c, next, checked_label));
+        Ir.place ctx.ir next ~depth:ctx.depth
+      in
+      tested_next (Ir.compare ctx.ir Greater_or_equal (as_integer ctx (read ctx plan.index position)) (Immediate 0l));
+      List.iter
+        (fun a ->
+          let length = Ir.array_length ctx.ir (as_reference (read ctx a position)) in
+          tested_next (Ir.compare ctx.ir Less_or_equal (as_integer ctx (expression ctx plan.limit)) (Register length)))
+        plan.arrays;
+      place ctx fast_label;
+      let items = Long_lists.map (fun a -> (a, Ir.items_address ctx.ir (as_reference (read ctx a position)))) plan.arrays in
+      List.iter
+        (fun ((access : expression), a) -> Program_facts.Node_table.replace ctx.proved_items access (snd (List.find (fun (b, _) -> Binding.compare a b = 0) items)))
+        plan.accesses;
+      Trap_census.copy_entered ctx.census;
+      loop_placed ctx ~labels ~test_first ~body ~update ~test_after;
+      Trap_census.copy_left ctx.census;
+      Program_facts.Node_table.reset ctx.proved_items;
+      Ir.terminate ctx.ir (Jump done_label);
+      Ir.place ctx.ir checked_label ~depth:ctx.depth;
+      loop_placed ctx ~labels ~test_first ~body ~update ~test_after;
+      place ctx done_label
+
+(* A loop: the test before the body (it leaves when false), the body, the
+   continue point, the update, the test after, then back to the top. *)
+and loop_placed ctx ~labels ~test_first ~body ~update ~test_after =
   let top = Ir.new_label ctx.ir and continue_label = Ir.new_label ctx.ir and exit_label = Ir.new_label ctx.ir in
   ctx.depth <- ctx.depth + 1;
   place ctx top;
@@ -1098,6 +1157,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       loops = [];
       depth = 0;
       place = None;
+      proved_items = Program_facts.Node_table.create 8;
     }
   in
   let function_graph (binding, (definition : declared_function)) =

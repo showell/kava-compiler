@@ -1,20 +1,25 @@
 -- x86_hot_loop.shale: the static count of fib's hot loop on x86 (the x86
--- design's F8): checks/x86_hot_loop/add_into_integers.kava, addInto's first
--- loop with its items stood in for by integers (X2 compiles no arrays),
--- compiled by kava_to_x86 and disassembled by objdump; the loop is the
--- instructions from its back jump's target to the back jump, in addInto's
--- code, each run of it one limb. From the repository's root:
+-- design's F8, X3's step 5): benchmark_kava_programs/fibonacci_bignum.kava
+-- compiled by kava_to_x86 and disassembled by objdump. addInto's first loop
+-- is one Loop_spans proves, so it is placed twice, the fast copy first;
+-- the hot loop is the fast copy, the instructions from the first back
+-- jump's target to that jump, each run of it one limb. From the
+-- repository's root:
 --
 --   shale scripts/x86_hot_loop.shale
 --
--- It prints `X86 HOT LOOP: fib's addInto, items stood in for: N instructions
--- a limb, B conditional branches`, which gate 3 holds exactly
--- (X86_HOT_LOOP): an exact count of the emitted code, never a time.
+-- It prints `X86 HOT LOOP: fib's addInto, its fast copy: N instructions a
+-- limb, B conditional branches, R length reads; L loops`, which gate 3
+-- holds exactly (X86_HOT_LOOP): exact counts of the emitted code, never a
+-- time. The length reads (an operand `+0x8]`, a record's length word) are
+-- the fire fact: the fast copy checks no item, so it reads none. The loops
+-- (back jumps) are 3: the first loop's fast and checked copies, and the
+-- second loop, a push's (the near miss Loop_spans keeps as one loop).
 -- docs/X86.md has it beside V8's code for kava-wasm's addInto.
 
 const WHO = "scripts/x86_hot_loop.shale"
 const WANT = "x86-hot-loop: objdump reads the emitted loop"
-const PROGRAM = "checks/x86_hot_loop/add_into_integers.kava"
+const PROGRAM = "benchmark_kava_programs/fibonacci_bignum.kava"
 
 function parse_hex(text)
   local digits = "0123456789abcdef"
@@ -41,7 +46,7 @@ end
 function main()
   must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_x86.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "x86-hot-loop")
-  local exe = real(folder .. "/add_into_integers")
+  local exe = real(folder .. "/fibonacci_bignum")
   must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_to_x86.exe", "--", PROGRAM, exe}, {timeout_ms = 60000, tail = 20}))
   local dump = must(run({"objdump", "-d", "-M", "intel", "--no-show-raw-insn", exe}, {timeout_ms = 60000, whole = 4000000, want = WANT}))
   local code = {}
@@ -55,21 +60,28 @@ function main()
     end
   end
   if #code == 0 then fail(WHO .. ": no addInto in the executable") end
-  -- The back jump: the first jump to an address at or before its own.
+  -- The back jump: the first jump to an address at or before its own;
+  -- every such jump is a loop's.
   local back = 0
+  local loops = 0
   for k = 1, #code do
     local t = target(code[k].text)
-    if back == 0 and t ~= nil and t <= code[k].address then back = k end
+    if t ~= nil and t <= code[k].address then
+      loops = loops + 1
+      if back == 0 then back = k end
+    end
   end
   if back == 0 then fail(WHO .. ": addInto has no loop") end
   local head = 0
   for k = 1, back do if code[k].address == target(code[back].text) then head = k end end
   if head == 0 then fail(WHO .. ": the loop's head is no instruction of addInto") end
   local branches = 0
+  local length_reads = 0
   for k = head, back do
     if starts_with(code[k].text, "j") and not starts_with(code[k].text, "jmp") then branches = branches + 1 end
+    if contains(code[k].text, "+0x8]") then length_reads = length_reads + 1 end
   end
-  print("X86 HOT LOOP: fib's addInto, items stood in for: " .. (back - head + 1) .. " instructions a limb, " .. branches .. " conditional branches")
+  print("X86 HOT LOOP: fib's addInto, its fast copy: " .. (back - head + 1) .. " instructions a limb, " .. branches .. " conditional branches, " .. length_reads .. " length reads; " .. loops .. " loops")
 end
 
 main()
