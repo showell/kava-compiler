@@ -392,6 +392,26 @@ let rec expression ctx (e : expression) : value =
       let a = as_reference (kept ctx (expression ctx receiver) ~later:x) in
       Ir.array_push ctx.ir a (as_register ctx c (expression ctx x)) layout;
       Int (Ir.array_length ctx.ir a)
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      (* An end is an integer, or a whole number written out (`slice(0, 20)`,
+         `-5`): its integer (JavaScript's slice reads a whole number as
+         one). Any other number's end is X3's. *)
+      let slice_end (e : expression) : value =
+        let rec literal (e : expression) =
+          match e with
+          | Number (f, _, _) when Float.is_integer f && Float.abs f < 9007199254740992.0 -> Some (Int64.of_float f)
+          | Unary { operator = Negate; operand; _ } -> Option.map Int64.neg (literal operand)
+          | _ -> None
+        in
+        match literal e with
+        | Some n -> Known n
+        | None when Node_kinds.natural facts e = Some Value_kind.Integer -> expression ctx e
+        | None -> refuse "a string's slice of a number's end (X3)" (Some position)
+      in
+      let s = let v = expression ctx receiver in as_reference (if writes a || writes b then copied ctx v else v) in
+      let from = as_integer ctx (kept ctx (slice_end a) ~later:b) in
+      let upto = as_integer ctx (slice_end b) in
+      Ref (Ir.text_slice ctx.ir s from upto)
   | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; position; _ }
     when Node_kinds.natural facts receiver = Some (Value_kind.Array Text) ->
       if Node_kinds.natural facts separator <> Some Value_kind.Text then refuse "a join's separator other than a string" (Some position);
@@ -453,6 +473,41 @@ let rec expression ctx (e : expression) : value =
           Int (Ir.low_word ctx.ir (as_integer ctx (expression ctx a)))
       | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> integer_only ctx e (fun () -> math ctx key arguments position)
+  (* kava's conversions to an integer, their traps at the name (wasm's
+     Lower: a number's is Checked; an integer's, Kept). x86 holds no number
+     yet, but Number(s) under the scoped grammar is an exact integer
+     (rt.number_of_text), so toI32(Number(s)) and toI64(Number(s)) read
+     it as one, its range checked, the trap printing its value. *)
+  | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
+      match Trap_census.found ctx.census at ~is_wanted:is_converted with
+      | Some trap -> (
+          match a with
+          | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text ->
+              let v = Ir.number_of_text ctx.ir (as_reference (expression ctx s)) in
+              let before, after =
+                match ctx.census.messages trap with
+                | Trap_texts.Conversion_message { before; after } -> (before, after)
+                | _ -> kava_bug "a conversion trap with no conversion message"
+              in
+              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64);
+              Int v
+          | _ when Node_kinds.natural facts a = Some Value_kind.Integer ->
+              (* An integer narrowed (an i64 to i32): checked on its value. *)
+              let v = as_integer ctx (expression ctx a) in
+              let before, after =
+                match ctx.census.messages trap with
+                | Trap_texts.Conversion_message { before; after } -> (before, after)
+                | _ -> kava_bug "a conversion trap with no conversion message"
+              in
+              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64);
+              Int v
+          | _ -> refuse ("a " ^ name ^ " of a number other than Number(s) (X3)") (Some at))
+      | None ->
+          (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
+           | Some trap -> Trap_census.kept ctx.census trap
+           | None -> ());
+          integer_only ctx a (fun () -> expression ctx a))
   | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
   | Text s -> Ref (Ir.text_constant ctx.ir s)
   | Template _ -> refuse "a template (X3)" (expression_place e)
@@ -983,7 +1038,23 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 
+(* The Math methods the walk compiles (math, below), integers' alone. *)
+let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul" ]
+
+(* Every Math method the walk doesn't compile, refused by name before the
+   walk asks any node's kind (wasm's Lower_refusals refuses them first too):
+   Node_kinds has no kind for one typing leaves unproved (Math.sign). *)
+let unknown_math_refused (statements : statement list) =
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
+        when not (List.mem key math_methods) ->
+          refuse ("Math." ^ key) (Some at)
+      | _ -> ())
+    statements
+
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) (statements : statement list) : program =
+  unknown_math_refused statements;
   let carried = Constant_bindings.carried_table () in
   let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
   let declared =

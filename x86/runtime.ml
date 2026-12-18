@@ -190,6 +190,144 @@ let trap =
   List.concat_map Fun.id
     [ [ Assembly.Function "rt.trap"; i (Call "rt.flush"); i (Mov_r32_imm (Rdi, 2l)); i (Call "rt.write_all") ]; exited 1l ]
 
+(* rt.trap_value: a conversion's trap, its value printed (Trap_texts'
+   Conversion_message): the buffer flushed, then to file 2 the rdx bytes
+   at rsi, the integer in rdi in decimal, the r9 bytes at r8; exit 1. *)
+let trap_value =
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.trap_value";
+          i (Mov_rr (R10, Rdi));
+          i (Call "rt.flush");
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+          i (Lea (Rsi, Rip_label "rt.digits"));
+          i (Alu_ri (Add, Rsi, 32l));
+          i (Mov_rr (Rax, R10));
+          i (Test_rr (Rax, Rax));
+          i (Jcc (Ns, "rt.trap_value.digit"));
+          i (Neg Rax);
+          Label "rt.trap_value.digit";
+          i (Mov_r32_imm (Rcx, 10l));
+          i (Alu32_rr (Xor, Rdx, Rdx));
+          i (Idiv Rcx);
+          i (Alu_ri (Add, Rdx, 48l));
+          i (Alu_ri (Sub, Rsi, 1l));
+          i (Store_byte (at Rsi, Rdx));
+          i (Test_rr (Rax, Rax));
+          i (Jcc (Ne, "rt.trap_value.digit"));
+          i (Test_rr (R10, R10));
+          i (Jcc (Ns, "rt.trap_value.written"));
+          i (Alu_ri (Sub, Rsi, 1l));
+          i (Mov_r32_imm (Rcx, 45l));
+          i (Store_byte (at Rsi, Rcx));
+          Label "rt.trap_value.written";
+          i (Lea (Rdx, Rip_label "rt.digits"));
+          i (Alu_ri (Add, Rdx, 32l));
+          i (Alu_rr (Sub, Rdx, Rsi));
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+          i (Mov_rr (Rsi, R8));
+          i (Mov_rr (Rdx, R9));
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+        ];
+      exited 1l;
+    ]
+
+(* rt.number_of_text: Number(s) of the string at rdi by the scoped grammar
+   both backends read (wasm's Arguments_runtime): JavaScript's whitespace
+   (a space, a tab to a carriage return) around; empty, 0; a sign; then 1
+   to 15 digits, an integer a double holds exactly, in rax (-0 is 0 here,
+   the integer toI32 or toI64 makes of it). Any other text stops the run
+   with kava's text (Stop_texts.number_of_text). SysV. *)
+let number_of_text =
+  let l s = "rt.number_of_text." ^ s in
+  let space_tested byte = [ i (Mov_rr (R11, byte)); i (Alu_ri (Sub, R11, 9l)); i (Alu_ri (Cmp, R11, 5l)) ] in
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.number_of_text";
+          i (Lea (R8, at ~displacement:16l Rdi));
+          i (Load (R9, at ~displacement:8l Rdi));
+          i (Alu_rr (Add, R9, R8));
+          Label (l "lead");
+          i (Alu_rr (Cmp, R8, R9));
+          i (Jcc (Ae, l "trimmed"));
+          i (Load_byte (Rcx, at R8));
+          i (Alu_ri (Cmp, Rcx, 32l));
+          i (Jcc (E, l "lead_next"));
+        ];
+      space_tested Rcx;
+      Assembly.
+        [
+          i (Jcc (Ae, l "trail"));
+          Label (l "lead_next");
+          i (Alu_ri (Add, R8, 1l));
+          i (Jmp (l "lead"));
+          Label (l "trail");
+          i (Alu_rr (Cmp, R9, R8));
+          i (Jcc (Be, l "trimmed"));
+          i (Load_byte (Rcx, at ~displacement:(-1l) R9));
+          i (Alu_ri (Cmp, Rcx, 32l));
+          i (Jcc (E, l "trail_next"));
+        ];
+      space_tested Rcx;
+      Assembly.
+        [
+          i (Jcc (Ae, l "trimmed"));
+          Label (l "trail_next");
+          i (Alu_ri (Sub, R9, 1l));
+          i (Jmp (l "trail"));
+          Label (l "trimmed");
+          i (Alu32_rr (Xor, Rax, Rax));
+          i (Alu_rr (Cmp, R8, R9));
+          i (Jcc (Ae, l "done"));
+          i (Alu32_rr (Xor, R10, R10));
+          i (Load_byte (Rcx, at R8));
+          i (Alu_ri (Cmp, Rcx, 45l));
+          i (Jcc (Ne, l "plus"));
+          i (Mov_r32_imm (R10, 1l));
+          i (Alu_ri (Add, R8, 1l));
+          i (Jmp (l "signed"));
+          Label (l "plus");
+          i (Alu_ri (Cmp, Rcx, 43l));
+          i (Jcc (Ne, l "signed"));
+          i (Alu_ri (Add, R8, 1l));
+          Label (l "signed");
+          i (Alu_rr (Cmp, R8, R9));
+          i (Jcc (Ae, l "stop"));
+          i (Alu32_rr (Xor, Rdx, Rdx));
+          Label (l "digit");
+          i (Alu_rr (Cmp, R8, R9));
+          i (Jcc (Ae, l "read"));
+          i (Load_byte (Rcx, at R8));
+          i (Alu_ri (Sub, Rcx, 48l));
+          i (Alu_ri (Cmp, Rcx, 9l));
+          i (Jcc (A, l "stop"));
+          i (Alu_ri (Cmp, Rdx, 15l));
+          i (Jcc (Ae, l "stop"));
+          i (Imul_rri (Rax, Rax, 10l));
+          i (Alu_rr (Add, Rax, Rcx));
+          i (Alu_ri (Add, Rdx, 1l));
+          i (Alu_ri (Add, R8, 1l));
+          i (Jmp (l "digit"));
+          Label (l "read");
+          i (Test_rr (R10, R10));
+          i (Jcc (E, l "done"));
+          i (Neg Rax);
+          Label (l "done");
+          i Ret;
+          Label (l "stop");
+          i (Lea (Rsi, Rip_label "rt.number_stop_text"));
+          i (Mov_r32_imm (Rdx, Int32.of_int (String.length Stop_texts.number_of_text + 1)));
+          i (Jmp "rt.trap");
+        ];
+    ]
+
 (* The guard against losing printed text to a SIGSEGV (the x24 review's
    F-pre). Of the three ways, flushing at safe points (each line, each
    call) costs every print a system call, and writing directly costs
@@ -805,6 +943,115 @@ let arguments =
       [ i Ret ];
     ]
 
+(* rt.slice: a new string of the string at rdi from UTF-16 unit rsi to
+   unit rdx (JavaScript's slice: a negative end counts from the length,
+   each clamped to the string, an end before the start empty), in rax. An
+   ASCII string (as many units as bytes) cuts at those bytes; any other is
+   walked from its start to each end, a cut between a surrogate pair's two
+   halves stopping the run with kava's text (Stop_texts.slice_inside_pair).
+   SysV. *)
+let slice =
+  let l s = "rt.slice." ^ s in
+  let normalized r =
+    [ i (Mov_rr (Rax, r)); i (Alu_rr (Add, Rax, R8)); i (Test_rr (r, r)); i (Cmov (S, r, Rax));
+      i (Alu32_rr (Xor, R11, R11)); i (Test_rr (r, r)); i (Cmov (S, r, R11));
+      i (Alu_rr (Cmp, r, R8)); i (Cmov (G, r, R8)) ]
+  in
+  (* The byte at which unit [target] starts, from the unit in rcx and the
+     byte in rdi (both advanced), the bytes from rax; past a pair's first
+     half, the stop. *)
+  let walked target name =
+    Assembly.
+      [
+        Label (l (name ^ "_loop"));
+        i (Alu_rr (Cmp, Rcx, target));
+        i (Jcc (Ae, l (name ^ "_found")));
+        i (Load_byte (R8, Memory { base = Some Rax; index = Some (Rdi, 1); displacement = 0l }));
+        i (Alu_ri (Cmp, R8, 0x80l));
+        i (Jcc (B, l (name ^ "_one")));
+        i (Alu_ri (Cmp, R8, 0xE0l));
+        i (Jcc (B, l (name ^ "_two")));
+        i (Alu_ri (Cmp, R8, 0xF0l));
+        i (Jcc (B, l (name ^ "_three")));
+        i (Lea (R8, at ~displacement:1l Rcx));
+        i (Alu_rr (Cmp, R8, target));
+        i (Jcc (E, l "stop"));
+        i (Alu_ri (Add, Rcx, 2l));
+        i (Alu_ri (Add, Rdi, 4l));
+        i (Jmp (l (name ^ "_loop")));
+        Label (l (name ^ "_three"));
+        i (Alu_ri (Add, Rdi, 1l));
+        Label (l (name ^ "_two"));
+        i (Alu_ri (Add, Rdi, 1l));
+        Label (l (name ^ "_one"));
+        i (Alu_ri (Add, Rdi, 1l));
+        i (Alu_ri (Add, Rcx, 1l));
+        i (Jmp (l (name ^ "_loop")));
+        Label (l (name ^ "_found"));
+      ]
+  in
+  List.concat_map Fun.id
+    [
+      Assembly.[ Function "rt.slice"; i (Mov_rr (R10, Rdi)); i (Load (R8, at R10)) ];
+      normalized Rsi;
+      normalized Rdx;
+      Assembly.
+        [
+          i (Alu_rr (Cmp, Rdx, Rsi));
+          i (Cmov (L, Rdx, Rsi));
+          (* Ends that meet make the empty string, wherever they fall (even
+             inside a pair, as node gives it): no walk, no stop. *)
+          i (Alu32_rr (Xor, R11, R11));
+          i (Alu32_rr (Xor, R9, R9));
+          i (Alu_rr (Cmp, Rdx, Rsi));
+          i (Jcc (E, l "make"));
+          i (Load (Rcx, at ~displacement:8l R10));
+          i (Alu_rr (Cmp, Rcx, R8));
+          i (Jcc (Ne, l "walk"));
+          i (Mov_rr (R11, Rsi));
+          i (Mov_rr (R9, Rdx));
+          i (Jmp (l "make"));
+          Label (l "walk");
+          i (Lea (Rax, at ~displacement:16l R10));
+          i (Alu32_rr (Xor, Rcx, Rcx));
+          i (Alu32_rr (Xor, Rdi, Rdi));
+        ];
+      walked Rsi "start";
+      [ Assembly.Instruction (Mov_rr (R11, Rdi)) ];
+      walked Rdx "end";
+      Assembly.
+        [
+          i (Mov_rr (R9, Rdi));
+          Label (l "make");
+          i (Mov_rr (Rax, Rdx));
+          i (Alu_rr (Sub, Rax, Rsi));
+          i (Push Rax);
+          i (Mov_rr (Rax, R9));
+          i (Alu_rr (Sub, Rax, R11));
+          i (Push Rax);
+          i (Push R11);
+          i (Lea (Rdi, at ~displacement:16l Rax));
+          i (Mov_r32_imm (Rsi, string_kind));
+          i (Call "rt.allocate");
+          i (Pop R11);
+          i (Pop Rcx);
+          i (Pop Rdx);
+          i (Store (at Rax, Rdx));
+          i (Store (at ~displacement:8l Rax, Rcx));
+          i (Mov_rr (R9, Rax));
+          i (Lea (Rdi, at ~displacement:16l Rax));
+          i (Lea (Rsi, at ~displacement:16l R10));
+          i (Alu_rr (Add, Rsi, R11));
+          i (Call "rt.copy_bytes");
+          i (Mov_rr (Rax, R9));
+          i Ret;
+          Label (l "stop");
+          i (Lea (Rsi, Rip_label "rt.slice_stop_text"));
+          i (Mov_r32_imm (Rdx, Int32.of_int (String.length Stop_texts.slice_inside_pair + 1)));
+          i (Jmp "rt.trap");
+        ];
+    ]
+
 (* rt.out_of_memory: the buffer flushed, kava's out-of-memory text
    (Stop_texts, its one home) to file 2, exit 1. *)
 let out_of_memory =
@@ -837,6 +1084,7 @@ let routines ?(heap_cap = heap_cap) () =
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
       copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; c_string; arguments;
+      trap_value; number_of_text; slice;
       out_of_memory;
     ]
 
@@ -847,6 +1095,8 @@ let texts =
       constant_string "rt.true_string" "true";
       constant_string "rt.false_string" "false";
       Assembly.[ Label "rt.out_of_memory_text"; Data Stop_texts.out_of_memory ];
+      Assembly.[ Label "rt.number_stop_text"; Data (Stop_texts.number_of_text ^ "\n") ];
+      Assembly.[ Label "rt.slice_stop_text"; Data (Stop_texts.slice_inside_pair ^ "\n") ];
     ]
 let zeroed =
   Assembly.

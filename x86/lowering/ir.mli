@@ -56,6 +56,7 @@ val item_width : item_layout -> int
 
 (* A check's condition, true when the trap fires. *)
 type check =
+  | Converted_outside of { value : integer; integer_type : Kava_integers.integer_type }  (* toI32's or toI64's value past its type's range; its stub prints the value *)
   | Item_outside of { index : integer; array : reference; stored : bool }  (* the index unsigned at or past the array's length (a read's), or past it (a store's: at it appends) *)
   | Outside of integer * Kava_integers.integer_type  (* the value past its type's range *)
   | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
@@ -68,7 +69,7 @@ type check =
    exactly its branches (the x23 review's F5, the x24 review's F3): a
    copy's or a second test's check that loses its branch, or a product's
    that loses one of its two, leaves its stub short. *)
-type stub = { stub : int; message : string; trap : Trap.t; writes : int }
+type stub = { stub : int; message : string; value_after : string option; trap : Trap.t; writes : int }  (* value_after: a conversion's stub prints [message], the value, then this *)
 
 (* The branches a check writes to its stub, Select's to emit: a product's
    two (the machine's overflow, `jo`, and the range test), every other
@@ -128,6 +129,8 @@ type instruction = private
   | Array_push of { array : reference; value : register; layout : item_layout }  (* [value] appended, the items grown when full *)
   | Array_join of reference * reference * reference  (* d = a string[]'s items joined by the separator *)
   | Program_arguments of reference  (* d = process.argv, made once (Runtime's rt.arguments) *)
+  | Number_of_text of integer * reference  (* d = Number(s) by the scoped grammar, an integer (a sign and up to 15 digits: exact); outside it kava's stop *)
+  | Text_slice of reference * reference * integer * integer  (* d = s.slice(a, b), a new string (Runtime's rt.slice) *)
   | Parameter of register * int  (* a parameter's register and its index (0 the first): its definition at the function's entry *)
   | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
   | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
@@ -213,6 +216,11 @@ val low_word : t -> integer -> integer
    Checked: the one place a check is recorded (the header). *)
 val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -> unit
 
+(* toI32's or toI64's check of [value] against [integer_type]'s range, its
+   trap recorded Checked; its stub prints [before], the value, [after]
+   (Trap_texts' Conversion_message). *)
+val converted_branch : t -> Trap_census.census -> Trap.t -> before:string -> after:string -> integer -> Kava_integers.integer_type -> unit
+
 val print_integer : t -> integer -> unit
 val print_boolean : t -> boolean -> unit
 val print_text : t -> string -> unit
@@ -245,6 +253,8 @@ val item_store : t -> reference -> integer -> register -> item_layout -> unit
 val array_push : t -> reference -> register -> item_layout -> unit
 val array_join : t -> reference -> reference -> reference
 val program_arguments : t -> reference
+val number_of_text : t -> reference -> integer
+val text_slice : t -> reference -> integer -> integer -> reference
 
 (* Parameter [index]'s register, defined at the function's entry (Allocate's
    invariant: every register written before it is read). *)

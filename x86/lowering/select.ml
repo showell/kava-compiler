@@ -393,6 +393,21 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                   emit (fixed (Jcc (A, target)))
                 in
                 match check with
+                | Converted_outside { value; integer_type } ->
+                    (* The range test, then the value into rdi for the stub to
+                       print (a mov leaves the flags), then the branch. *)
+                    let v = Ir.integer_number value and t = temporary () in
+                    (match integer_type with
+                     | I32 ->
+                         emit (instruction ~uses:[ v ] ~defs:[ t ] (fun m -> Movsxd (m t, m v)));
+                         emit (instruction ~uses:[ t; v ] (fun m -> Alu_rr (Cmp, m t, m v)));
+                         emit (into_fixed Register.Rdi v);
+                         emit (fixed (Jcc (Ne, target)))
+                     | I64 ->
+                         emit (instruction ~uses:[ v ] ~defs:[ t ] (fun m -> Lea (m t, Memory { base = Some (m v); index = Some (range_offset, 1); displacement = 0l })));
+                         emit (instruction ~uses:[ t ] (fun m -> Alu_rr (Cmp, m t, range_span)));
+                         emit (into_fixed Register.Rdi v);
+                         emit (fixed (Jcc (A, target))))
                 | Item_outside { index; array; stored } ->
                     let i = Ir.integer_number index and a = Ir.reference_number array and t = temporary () in
                     emit (instruction ~uses:[ a ] ~defs:[ t ] (fun m -> Load (m t, X86_instr.at ~displacement:8l (m a))));
@@ -478,6 +493,8 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 runtime_call emit "rt.array_push" [ Ir.reference_number array; Ir.register_number value; w ] ignored
             | Array_join (d, a, s) -> runtime_call emit "rt.join" [ Ir.reference_number a; Ir.reference_number s ] (Ir.reference_number d)
             | Program_arguments d -> runtime_call emit "rt.arguments" [] (Ir.reference_number d)
+            | Number_of_text (d, s) -> runtime_call emit "rt.number_of_text" [ Ir.reference_number s ] (Ir.integer_number d)
+            | Text_slice (d, s, a, b) -> runtime_call emit "rt.slice" [ Ir.reference_number s; Ir.integer_number a; Ir.integer_number b ] (Ir.reference_number d)
             | Reference_select { destination; test; yes; no } ->
                 let d = Ir.reference_number destination and t = Ir.boolean_number test and y = Ir.reference_number yes in
                 emit (move d (Ir.reference_number no));
@@ -538,14 +555,29 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
   let stubs =
     Long_lists.concat_map
       (fun (s : Ir.stub) ->
-        let message = text_label (s.message ^ "\n") in
-        Assembly.
-          [
-            Label (stub_label s);
-            Instruction (Lea (Register.Rsi, Rip_label message));
-            Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message + 1)));
-            Instruction (Jmp "rt.trap");
-          ])
+        match s.value_after with
+        | None ->
+            let message = text_label (s.message ^ "\n") in
+            Assembly.
+              [
+                Label (stub_label s);
+                Instruction (Lea (Register.Rsi, Rip_label message));
+                Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message + 1)));
+                Instruction (Jmp "rt.trap");
+              ]
+        | Some after ->
+            (* A conversion's stub: the value is in rdi (its check moved it
+               there), printed between the message's two parts. *)
+            let before = text_label s.message and after_label = text_label (after ^ "\n") in
+            Assembly.
+              [
+                Label (stub_label s);
+                Instruction (Lea (Register.Rsi, Rip_label before));
+                Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message)));
+                Instruction (Lea (Register.R8, Rip_label after_label));
+                Instruction (Mov_r32_imm (Register.R9, Int32.of_int (String.length after + 1)));
+                Instruction (Jmp "rt.trap_value");
+              ])
       graph.stubs
   in
   let stub_traps = Long_lists.map (fun (s : Ir.stub) -> (stub_label s, s)) graph.stubs in

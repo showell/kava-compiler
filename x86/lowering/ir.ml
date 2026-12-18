@@ -26,14 +26,15 @@ type item_layout = Word | Byte
 let item_width = function Word -> 8 | Byte -> 1
 
 type check =
+  | Converted_outside of { value : integer; integer_type : Kava_integers.integer_type }
   | Item_outside of { index : integer; array : reference; stored : bool }
   | Outside of integer * Kava_integers.integer_type
   | Product_outside of { product : integer; left : integer; right : source }
   | Zero of integer
 
-type stub = { stub : int; message : string; trap : Trap.t; writes : int }
+type stub = { stub : int; message : string; value_after : string option; trap : Trap.t; writes : int }
 
-let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ -> 1
+let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ | Converted_outside _ -> 1
 
 type register_class = Integer_class | Boolean_class | Reference_class
 
@@ -84,6 +85,8 @@ type instruction =
   | Array_push of { array : reference; value : register; layout : item_layout }
   | Array_join of reference * reference * reference
   | Program_arguments of reference
+  | Number_of_text of integer * reference
+  | Text_slice of reference * reference * integer * integer
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
@@ -158,8 +161,8 @@ let boolean_or t a b = let d = fresh t in add t (Boolean_or (d, a, b)); d
 let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
-let stub_made t trap message check =
-  let stub = { stub = t.next_stub; message; trap; writes = check_writes check } in
+let stub_made ?value_after t trap message check =
+  let stub = { stub = t.next_stub; message; value_after; trap; writes = check_writes check } in
   t.next_stub <- t.next_stub + 1;
   t.stubs <- stub :: t.stubs;
   stub
@@ -167,6 +170,12 @@ let stub_made t trap message check =
 let trap_branch t census trap ~message check =
   Trap_census.recorded census trap Trap_census.Checked;
   let stub = stub_made t trap message check in
+  add t (Trap_if (check, stub))
+
+let converted_branch t census trap ~before ~after value integer_type =
+  Trap_census.recorded census trap Trap_census.Checked;
+  let check = Converted_outside { value; integer_type } in
+  let stub = stub_made ~value_after:after t trap before check in
   add t (Trap_if (check, stub))
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
@@ -211,6 +220,8 @@ let item_store t a i v layout = add t (Item_store { array = a; index = i; value 
 let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
 let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
 let program_arguments t = let d = fresh t in add t (Program_arguments d); d
+let number_of_text t s = let d = fresh t in add t (Number_of_text (d, s)); d
+let text_slice t s a b = let d = fresh t in add t (Text_slice (d, s, a, b)); d
 let of_class t (c : register_class) : register =
   match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d

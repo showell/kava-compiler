@@ -3,8 +3,10 @@ oracles/wasm/extra/argv-none.kava
 oracles/wasm/extra/argv-one.kava
 oracles/wasm/extra/bitwise-literals-judged.kava
 oracles/wasm/extra/bitwise-literals.kava
+oracles/wasm/extra/c-global-update.kava
 oracles/wasm/extra/division-literal-divisors.kava
 oracles/wasm/extra/evaluation-order.kava
+oracles/wasm/extra/exports-integers.kava
 oracles/wasm/extra/fire-division-constant.kava
 oracles/wasm/extra/fire-division-variable.kava
 oracles/wasm/extra/fire-inline-sites.kava
@@ -67,6 +69,9 @@ oracles/wasm/extra/trap-item-store-strings.kava
 oracles/wasm/extra/trap-loop-span-past.kava
 oracles/wasm/extra/trap-math-abs-i32.kava
 oracles/wasm/extra/trap-unroll-zero-item.kava
+oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava
+oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava
+oracles/wasm/programs/benchmark_kava_programs/squares_race.kava
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava
 oracles/wasm/programs/kava/tests/wasm/array-join.kava
 oracles/wasm/programs/kava/tests/wasm/array-strings.kava
@@ -81,6 +86,8 @@ oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava
 oracles/wasm/programs/kava/tests/wasm/string-calls.kava
 oracles/wasm/programs/kava/tests/wasm/string-grow.kava
 oracles/wasm/programs/kava/tests/wasm/string-length.kava
+oracles/wasm/programs/kava/tests/wasm/string-slice-beside-pair.kava
+oracles/wasm/programs/kava/tests/wasm/string-slice.kava
 oracles/wasm/programs/kava/tests/wasm/string.kava
 oracles/wasm/programs/kava/tests/wasm/words-nested.kava
 oracles/wasm/programs/kava/tests/wasm/words.kava
@@ -106,6 +113,7 @@ oracles/wasm/programs/wasm/tests/traps/rem-div-zero.kava
 oracles/wasm/programs/wasm/tests/traps/remainder-literal-zero.kava
 oracles/wasm/programs/wasm/tests/traps/remainder-zero.kava
 oracles/wasm/programs/wasm/tests/traps/select-product.kava
+oracles/wasm/programs/wasm/tests/traps/slice-inside-pair.kava
 oracles/wasm/programs/wasm/tests/traps/store-chained.kava
 oracles/wasm/programs/wasm/tests/traps/store-key-read.kava
 oracles/wasm/programs/wasm/tests/traps/store-literal.kava

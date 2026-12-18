@@ -24,7 +24,7 @@ let check what got expected =
 
 (* [text] compiled and run: its stdout and stderr, then [exit n]; or the
    lowering's refusal text. *)
-let ran ?heap_cap text =
+let ran ?heap_cap ?(arguments = []) text =
   match X86_lowering.Program_executable.compiled ?heap_cap ~file:"plant.kava" text with
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
@@ -33,7 +33,7 @@ let ran ?heap_cap text =
       Sys.remove exe;
       Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_excl; Open_binary ] 0o755 exe (fun o -> output_string o bytes);
       let out = exe ^ ".out" in
-      let code = Sys.command (Filename.quote_command exe [] ~stdout:out ~stderr:out) in
+      let code = Sys.command (Filename.quote_command exe arguments ~stdout:out ~stderr:out) in
       let printed = In_channel.with_open_bin out In_channel.input_all in
       Sys.remove exe;
       Sys.remove out;
@@ -83,6 +83,20 @@ let () =
     (ran "const xs: i64[] = [1];\nxs[1] = 5;\nconsole.log(xs.length, xs[1]);\nxs[3] = 7;")
     "2 5\nkava: item stored outside the array: `[]` (plant.kava, line 4, column 3)\n[exit 1]"
 
+(* fib's step 6 (the X3 design): process.argv, Number(s) by the scoped
+   grammar under toI32 (its trap printing the value, its stop kava's
+   text), and a string's slice (negative and clamped ends, a walk past a
+   4-byte character, the cut inside a pair stopping with kava's text). *)
+let () =
+  let number = "const N: i32 = 7;\nconst n: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : N;\nconsole.log(\"n\", n);\n" in
+  let said arguments = ran ~arguments number in
+  check "Number(s): digits, a sign, spaces, empty, none" (String.concat "|" (List.map said [ [ "42" ]; [ " -7 " ]; [ "" ]; [ "+3" ]; [ "-0" ]; [] ])) "n 42\n[exit 0]|n -7\n[exit 0]|n 0\n[exit 0]|n 3\n[exit 0]|n 0\n[exit 0]|n 7\n[exit 0]";
+  check "toI32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: toI32 of 3000000000 traps: no i32 holds it (plant.kava, line 2, column 42)\n[exit 1]";
+  check "Number of text outside the grammar stops with kava's text" (said [ "1e3" ]) (Stop_texts.number_of_text ^ "\n[exit 1]");
+  check "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (plant.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
+  check "a string's slice" (ran "function main(): void {\n  const s: string = \"hello world\";\n  const n: i64 = s.length;\n  console.log(s.slice(0, 5), s.slice(6, n), s.slice(-5, n), s.slice(3, 1) + \"|\", s.slice(-100, 100));\n  const u: string = \"aé😀b\";\n  const m: i64 = u.length;\n  console.log(u.slice(0, 2), u.slice(2, 4), u.slice(1, m), u.slice(4, 5), u.slice(m - 1, m));\n  const digits: string = \"354224848179261915075\";\n  const d: i64 = digits.length;\n  console.log(digits.slice(d - 12, d), digits.slice(0, 20));\n  console.log(u.slice(0, 3));\n}\nmain();\n")
+    ("hello world world | hello world\naé 😀 é😀b b b\n179261915075 35422484817926191507\n" ^ Stop_texts.slice_inside_pair ^ "\n[exit 1]")
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
@@ -127,7 +141,7 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
+    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), process.argv, toI32 and toI64 of Number(s), a string's slice, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a number's conditional, as a number (f64)"
@@ -234,10 +248,15 @@ let () =
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
   check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)")
     "not compiled yet: a binding of a kind other than an integer, a boolean, a string or an array of them (X3);";
-  check "refused: a call of a builtin X2 doesn't compile"
-    (refused_with "let a: i64 = 7;\nconsole.log(toI32(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
+  check "refused: a call of a builtin x86 doesn't compile"
+    (refused_with "let a: i64 = 7;\nconsole.log(String(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
     "not compiled yet: a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods;";
   check "near miss: divTrunc" (ran "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));") "3\n[exit 0]";
+  check "a Math method x86 doesn't compile is refused by name, before any kind is asked"
+    (refused_with "let a: i64 = 7;\nconsole.log(Math.sign(a));" "Math.sign") "not compiled yet: Math.sign;";
+  check "toI32 of an i64 narrows it, checked; past i32 its value printed"
+    (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nconsole.log(toI32(a));\nconsole.log(toI32(b));")
+    "7\nkava: toI32 of 3000000000 traps: no i32 holds it (plant.kava, line 4, column 13)\n[exit 1]";
   check "a string binding prints" (ran "let s: string = \"a\";\nconsole.log(s);") "a\n[exit 0]";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
   check "a function's string result prints" (ran "function s(): string { return \"a\"; }\nconsole.log(s());") "a\n[exit 0]";
