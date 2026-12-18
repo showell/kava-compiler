@@ -94,6 +94,7 @@ const REVIEWED = {
   ["vm/instructions.ml:fields_spread:machine"] = "the store is the machine's own, written in place and given back by with_store; the properties were copied first (Properties.listed)",
   ["vm/instructions.ml:closure_entered:machine"] = "the consume line only reads the environment's cell; place_receiver is the first write",
   ["vm/instructions.ml:constructed:machine"] = "rules_view lends the store to Builtin_rules.constructed, which runs no callback and writes only the store and its status; top reads the stack, untouched",
+  ["vm/instructions.ml:array_of_length:machine"] = "rules_view lends the store to Builtin_rules.array_of_length, which runs no callback and writes only the store and its status; with_rule_answer takes it back, the stack's top read before the lend",
   ["vm/instructions.ml:iteration_started:machine"] = "the consume is the text arm; the read is the next arm, another path",
   ["vm/instructions.ml:iterated:machine"] = "the consume is the then branch; the read is the else branch, another path",
   ["vm/value_rules.ml:alloc:machine"] = "placed writes the shell's store in place; the record built next carries that same store",
