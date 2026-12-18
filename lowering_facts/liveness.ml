@@ -355,23 +355,3 @@ let freeable_after t (statement : statement) : (expression * bool) list =
       done;
       List.rev !found
 
-let dump t =
-  let b = Buffer.create 4096 in
-  List.iteri
-    (fun n (s : Escapes.site) ->
-      let live =
-        match t.answers.(n) with
-        | Some holders ->
-            String.concat ", "
-              (List.rev
-                 (List.rev_map
-                    (fun (h : Escapes.holder) ->
-                      match h with
-                      | Named x -> Option.value ~default:"?" (Program_facts.Binding_table.find_opt t.names x)
-                      | Iterated at -> Printf.sprintf "the for-of at %d:%d" at.line at.column)
-                    holders))
-        | None -> "(not reached)"
-      in
-      Buffer.add_string b (Printf.sprintf "%s %s: live after: %s\n" s.owner (Escapes.form_text s.form) live))
-    (Escapes.sites t.escapes);
-  Buffer.contents b

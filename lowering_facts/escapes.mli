@@ -66,7 +66,6 @@ type holder = Named of Binding.t | Iterated of Lexer.source_position
 
 val holders : t -> Ast.expression -> holder list
 
-val dump : t -> string
 
 val is_heap : Value_kind.t option -> bool
 

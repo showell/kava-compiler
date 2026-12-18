@@ -1021,18 +1021,3 @@ let holders t e =
       done;
       List.sort_uniq compare !found
 
-let outcome_text = function
-  | Local -> "local"
-  | Passed_down -> "passed down"
-  | Escapes reasons -> "escapes: " ^ String.concat ", " (List.rev (List.rev_map reason_text reasons))
-
-let place_text (s : site) =
-  match s.position, s.near with
-  | Some p, _ -> Printf.sprintf "%d:%d" p.line p.column
-  | None, Some p -> Printf.sprintf "{%s} near %d:%d" (String.concat ", " s.keys) p.line p.column
-  | None, None -> Printf.sprintf "{%s}" (String.concat ", " s.keys)
-
-let dump t =
-  let b = Buffer.create 4096 in
-  Array.iter (fun s -> Buffer.add_string b (Printf.sprintf "%s %s %s -> %s\n" s.owner (form_text s.form) (place_text s) (outcome_text s.outcome))) t.all;
-  Buffer.contents b

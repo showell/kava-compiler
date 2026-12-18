@@ -57,12 +57,6 @@
  (modules kava_to_counted_wasm)
  (libraries wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
-; kava_escapes prints a program's escape facts, a review aid (lowering_facts/escapes.ml).
-(executable
- (name kava_escapes)
- (modules kava_escapes)
- (libraries wasm_lowering)
- (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 ; kava_strip prints a kava program's strip text (Kava_output.strip), which
 ; node runs to give an oracles/wasm/programs run its printed lines.
 (executable

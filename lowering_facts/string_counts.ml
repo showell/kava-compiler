@@ -532,18 +532,3 @@ let action_text = function
   | Nothing -> "nothing" | Share -> "share" | Drop_after -> "drop after" | Share_drop_after -> "share, drop after"
   | Held -> "held" | Share_held -> "share, held"
 
-let dump (facts : Program_facts.t) t =
-  let b = Buffer.create 256 in
-  let names = List.sort compare (Hashtbl.fold (fun k _ acc -> k :: acc) t.drops []) in
-  List.iter (fun n -> Buffer.add_string b (Printf.sprintf "drops %s %b\n" n (Hashtbl.find t.drops n))) names;
-  let lines =
-    List.sort compare
-      (B.fold (fun binding () acc -> match B.find_opt facts.declarations binding with Some (p : Lexer.source_position) -> p.line :: acc | None -> acc) t.holding [])
-  in
-  Buffer.add_string b (Printf.sprintf "holding locals %d, declared at lines %s\n" (B.length t.holding) (String.concat " " (Long_lists.map string_of_int lines)));
-  let counts = Hashtbl.create 8 in
-  Nodes.iter (fun _ a -> Hashtbl.replace counts a (1 + Option.value ~default:0 (Hashtbl.find_opt counts a))) t.actions;
-  List.iter
-    (fun a -> Buffer.add_string b (Printf.sprintf "%s %d\n" (action_text a) (Option.value ~default:0 (Hashtbl.find_opt counts a))))
-    [ Share; Drop_after; Share_drop_after; Held; Share_held ];
-  Buffer.contents b
