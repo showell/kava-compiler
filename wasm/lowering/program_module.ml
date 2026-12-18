@@ -73,7 +73,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let wrapped = Wrapped_remainders.of_program facts ranges read.compilers_tree.statements in
       let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~trapped_appends in
       let start = Lower.start shared read.compilers_tree in
-      let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
+      let functions = Long_lists.mapi (fun order f -> Lower.top_function shared ~order f) facts.function_order in
       (* Each comparator's two sort routines (Sort_runtime), just past the
          functions, among the program's codes, so Outlining reads their
          calls of the comparators. *)

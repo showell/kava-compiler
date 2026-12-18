@@ -3612,7 +3612,7 @@ let start shared (program : program) =
     shared.frame_flag;
   finished ctx ~parameters:[]
 
-let top_function shared (f : Program_facts.top_function) =
+let top_function shared ~order (f : Program_facts.top_function) =
   let definition = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
   let result = match f.signature with Some { result = Value shape; _ } -> Value_kind.of_shape shape | _ -> None in
@@ -3637,7 +3637,7 @@ let top_function shared (f : Program_facts.top_function) =
     | _ -> None
   in
   let ctx = context ?flat_result shared ~is_start:false ~result ~next_local:count in
-  ctx.inline_context <- Inlining.standalone_of_function shared.inlining f;
+  ctx.inline_context <- Inlining.standalone_of_order shared.inlining order;
   slots_made ctx ~owner:definition.name;
   let next = ref 0 in
   let parameters =

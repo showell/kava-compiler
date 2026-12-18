@@ -368,10 +368,12 @@ let call_graph t = t.graph
 let standalone_context t binding =
   match Option.bind binding (Call_graph.unit_of_binding t.graph) with Some u -> t.standalone.(u) | None -> Cold
 
-(* The context the top-level function [f]'s own body is lowered in. *)
-let standalone_of_function t (f : Program_facts.top_function) =
-  let rec find u = if u >= Array.length t.graph.names then Cold else if u <> Call_graph.start_unit && t.graph.names.(u) = f.definition.name then t.standalone.(u) else find (u + 1) in
-  find 1
+(* The context the top-level function at [order] in Program_facts'
+   function order lowers its own body in: its unit, 1 + its order
+   (Call_graph's numbering), never found by its name (q218). *)
+let standalone_of_order t order =
+  let u = order + 1 in
+  if u < 1 || u >= Array.length t.standalone then invalid_arg "Inlining.standalone_of_order: no top-level function at that order" else t.standalone.(u)
 
 (* The callee [call] copies in a body lowered in [context], and the copy's
    context, else None. Unrolled_loops counts a copy's nodes where it lands. *)

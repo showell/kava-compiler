@@ -111,7 +111,13 @@ let lowered_checks text ~twin =
         | Ast.For loop when twin -> Ast.For { loop with body = Ast.Block_statement { statements = [ loop.body; Ast.Expression twin_read ]; scope = None; captures = false } }
         | _ -> s
       in
-      let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = "f") facts.function_order in
+      let order, f =
+        let rec find order = function
+          | [] -> invalid_arg "no function f"
+          | (f : Program_facts.top_function) :: rest -> if f.definition.name = "f" then (order, f) else find (order + 1) rest
+        in
+        find 0 facts.function_order
+      in
       let f = { f with definition = { f.definition with statements = List.map with_twin f.definition.statements } } in
       let inlining = Wasm_inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[] in
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
@@ -121,7 +127,7 @@ let lowered_checks text ~twin =
       let unrolled = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
       let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled ~values:Value_records.none ~wrapped:Wrapped_remainders.none ~trapped_appends:[] in
       Trap_census.copy_entered census;
-      let lowered = Lower.top_function shared f in
+      let lowered = Lower.top_function shared ~order f in
       let trap_routine = shared.runtime_first + Lower.own_routine Wasm_backend.Runtime.trap_routine in
       let calls = Array.fold_left (fun n (i : Wasm_backend.Wasm_instr.t) -> match i with Call index when (index :> int) = trap_routine -> n + 1 | _ -> n) 0 lowered.body in
       string_of_int calls

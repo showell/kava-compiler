@@ -124,7 +124,13 @@ let planned text ~caller =
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> (
       let t = decided_as_compiled read facts escapes in
-      let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = caller) facts.function_order in
+      let order, f =
+        let rec find order = function
+          | [] -> invalid_arg "planned: no such caller"
+          | (f : Program_facts.top_function) :: rest -> if f.definition.name = caller then (order, f) else find (order + 1) rest
+        in
+        find 0 facts.function_order
+      in
       let first = ref None in
       Middle.Tree_nodes.iter
         (function
@@ -136,7 +142,7 @@ let planned text ~caller =
       match !first with
       | None -> "no call"
       | Some (binding, arguments, call) -> (
-          match Inlining.plan t ~context:(Inlining.standalone_of_function t f) ~in_start:false ~read_literal:(fun b ->
+          match Inlining.plan t ~context:(Inlining.standalone_of_order t order) ~in_start:false ~read_literal:(fun b ->
               Option.map (fun (c : Constant_bindings.constant) -> c.literal)
                 (Constant_bindings.constant facts.constant_bindings (Constant_bindings.carried_table ()) b))
               ~call binding arguments with
