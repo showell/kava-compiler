@@ -22,7 +22,7 @@
 (test
  (name test_typing)
  (modules test_typing)
- (deps (glob_files_rec ../test_programs/*.kava) (glob_files ../benchmark_kava_programs/*.kava) (glob_files_rec ../oracles/middle/programs/*.strip.refusal) (glob_files_rec ../oracles/middle/programs/*.proved))
+ (deps (glob_files_rec ../test_programs/*.kava) (glob_files_rec ../test_programs/*.js) (glob_files ../benchmark_kava_programs/*.kava) (glob_files_rec ../oracles/middle/programs/*.strip.refusal) (glob_files_rec ../oracles/middle/programs/*.proved))
  (libraries corpus compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
