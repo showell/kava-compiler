@@ -144,7 +144,8 @@ let operands (i : X86_instr.t) : (Register.t * bool) list =
   | Mov_rr (d, s) | Alu_rr (_, d, s) | Imul_rr (d, s) | Imul_rri (d, s, _) | Alu32_rr (_, d, s) | Imul32_rr (d, s) | Imul32_rri (d, s, _)
   | Test_rr (d, s) | Movsxd (d, s) | Mov32_rr (d, s) | Movzx_r32_r8 (d, s) | Cmov (_, d, s) -> [ gp d; gp s ]
   | Load (r, a) | Store (a, r) | Lea (r, a) | Load_byte (r, a) | Store_byte (a, r) -> addressed [ gp r ] a
-  | Cqo | Call _ | Jmp _ | Jcc _ | Ret | Syscall -> []
+  | Fld_m64 a | Fstp_m64 a -> addressed [] a
+  | Cqo | Call _ | Jmp _ | Jcc _ | Ret | Syscall | Fstp_top | Fprem | Fnstsw_ax -> []
 
 let instruction (i : X86_instr.t) : encoded =
   List.iter
@@ -180,6 +181,11 @@ let instruction (i : X86_instr.t) : encoded =
    | Cqo -> Buffer.add_string b "\x48\x99"
    | Idiv r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:7 (Direct r)
    | Mul r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:4 (Direct r)
+   | Fld_m64 a -> modrm_form b fixups ~w:false ~opcode:[ 0xDD ] ~reg:0 (Indirect a)
+   | Fstp_m64 a -> modrm_form b fixups ~w:false ~opcode:[ 0xDD ] ~reg:3 (Indirect a)
+   | Fstp_top -> Buffer.add_string b "\xDD\xD8"
+   | Fprem -> Buffer.add_string b "\xD9\xF8"
+   | Fnstsw_ax -> Buffer.add_string b "\xDF\xE0"
    | Movsxd (dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x63 ] ~reg:(Register.number dst) (Direct src)
    | Mov32_rr (dst, src) -> modrm_form b fixups ~w:false ~opcode:[ 0x89 ] ~reg:(Register.number src) (Direct dst)
    | Setcc (c, r) -> modrm_form ~byte_rex:(Register.byte_needs_rex r) b fixups ~w:false ~opcode:[ 0x0F; 0x90 + condition_number c ] ~reg:0 (Direct r)

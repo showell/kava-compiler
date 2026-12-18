@@ -33,6 +33,9 @@ oracles/wasm/extra/inline-nested.kava
 oracles/wasm/extra/inline-returns.kava
 oracles/wasm/extra/loop-spans-alias.kava
 oracles/wasm/extra/loop-spans-exits.kava
+oracles/wasm/extra/math-integers.kava
+oracles/wasm/extra/math-round-edges.kava
+oracles/wasm/extra/math-round-sweep.kava
 oracles/wasm/extra/out-of-memory-string-loop.kava
 oracles/wasm/extra/outlining-branches.kava
 oracles/wasm/extra/outlining-return.kava
@@ -52,6 +55,7 @@ oracles/wasm/extra/strings-as-values.kava
 oracles/wasm/extra/strings-counted-append-global.kava
 oracles/wasm/extra/sum-i32-fraction.kava
 oracles/wasm/extra/switch-case-scopes.kava
+oracles/wasm/extra/to-number.kava
 oracles/wasm/extra/trap-i32-add.kava
 oracles/wasm/extra/trap-i32-compound-remainder.kava
 oracles/wasm/extra/trap-i32-compound.kava
@@ -100,6 +104,7 @@ oracles/wasm/programs/kava/tests/wasm/array-booleans.kava
 oracles/wasm/programs/kava/tests/wasm/array-join.kava
 oracles/wasm/programs/kava/tests/wasm/array-kinds.kava
 oracles/wasm/programs/kava/tests/wasm/array-strings.kava
+oracles/wasm/programs/kava/tests/wasm/bitwise.kava
 oracles/wasm/programs/kava/tests/wasm/boolean-functions.kava
 oracles/wasm/programs/kava/tests/wasm/boolean-locals.kava
 oracles/wasm/programs/kava/tests/wasm/branch-free.kava
@@ -108,15 +113,19 @@ oracles/wasm/programs/kava/tests/wasm/constant-divisors.kava
 oracles/wasm/programs/kava/tests/wasm/div-rem-pairs.kava
 oracles/wasm/programs/kava/tests/wasm/fib-iterative.kava
 oracles/wasm/programs/kava/tests/wasm/fib-recursive.kava
+oracles/wasm/programs/kava/tests/wasm/fib-remainder.kava
 oracles/wasm/programs/kava/tests/wasm/header-reads.kava
 oracles/wasm/programs/kava/tests/wasm/hoisted-product-fits.kava
 oracles/wasm/programs/kava/tests/wasm/integer-checked.kava
+oracles/wasm/programs/kava/tests/wasm/integer-floor.kava
+oracles/wasm/programs/kava/tests/wasm/integer-parameters.kava
 oracles/wasm/programs/kava/tests/wasm/integer-under-conversion.kava
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava
 oracles/wasm/programs/kava/tests/wasm/nested-loops.kava
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava
 oracles/wasm/programs/kava/tests/wasm/pattern-item-read.kava
 oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava
+oracles/wasm/programs/kava/tests/wasm/quotient-remainder.kava
 oracles/wasm/programs/kava/tests/wasm/string-calls.kava
 oracles/wasm/programs/kava/tests/wasm/string-grow.kava
 oracles/wasm/programs/kava/tests/wasm/string-length.kava

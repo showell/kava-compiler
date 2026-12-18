@@ -167,6 +167,9 @@ type instruction = private
   | Table_word of { destination : integer; label : string; index : integer; word : int }  (* d = the 8 bytes at [label] + 16 index + 8 word: a table of pairs in the read-only image *)
   | Integer_of_double of integer * double  (* d = a truncated (cvttsd2si: 2^63's bits when outside) *)
   | Double_bits of integer * double  (* d = a's 64 bits *)
+  | Double_of_bits of double * integer  (* d = the double of a's 64 bits *)
+  | Double_sqrt of double * double  (* d = the square root of a, IEEE's (sqrtsd) *)
+  | Double_remainder of double * double * double  (* d = a % b, JavaScript's (Runtime's rt.remainder) *)
 
 type terminator =
   | Jump of label
@@ -327,6 +330,9 @@ val high_product : t -> integer -> integer -> integer
 val table_word : t -> label:string -> index:integer -> word:int -> integer
 val integer_of_double : t -> double -> integer
 val double_bits : t -> double -> integer
+val double_of_bits : t -> integer -> double
+val double_sqrt : t -> double -> double
+val double_remainder : t -> double -> double -> double
 
 (* The graph built: every block ended (a block still open is the
    builder's bug). *)

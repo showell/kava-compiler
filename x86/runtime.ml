@@ -237,6 +237,36 @@ let trap_value =
       exited 1l;
     ]
 
+(* rt.remainder: JavaScript's % of the doubles whose bits are in rdi and
+   rsi (the dividend's sign, NaN for a 0 divisor or an infinite dividend,
+   the dividend for an infinite divisor), its bits in rax: x87's fprem,
+   repeated while C2 says it is unfinished (each pass closes up to 63 bits
+   of the exponents' gap: about 34 passes at worst, 2^1023 % 5e-324). The
+   remainder is exact, so the x87 precision doesn't matter; the stack is
+   left empty. The X3 design's one hand-allocated number routine (no IR
+   class models the x87 stack). SysV. *)
+let remainder =
+  let l s = "rt.remainder." ^ s in
+  Assembly.
+    [
+      Function "rt.remainder";
+      i (Alu_ri (Sub, Rsp, 16l));
+      i (Store (at Rsp, Rsi));
+      i (Store (at ~displacement:8l Rsp, Rdi));
+      i (Fld_m64 (at Rsp));
+      i (Fld_m64 (at ~displacement:8l Rsp));
+      Label (l "pass");
+      i Fprem;
+      i Fnstsw_ax;
+      i (Alu32_ri (And, Rax, 0x400l));
+      i (Jcc (Ne, l "pass"));
+      i (Fstp_m64 (at ~displacement:8l Rsp));
+      i Fstp_top;
+      i (Load (Rax, at ~displacement:8l Rsp));
+      i (Alu_ri (Add, Rsp, 16l));
+      i Ret;
+    ]
+
 (* rt.trap_string: a number's conversion trap, its value's text printed
    (Trap_texts' Conversion_message; the stub made the text by
    rt.number_text): the buffer flushed, then to file 2 the rdx bytes at rsi,
@@ -1217,7 +1247,7 @@ let routines ?(heap_cap = heap_cap) () =
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
       copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
-      trap_value; trap_string; number_of_text; slice;
+      trap_value; trap_string; number_of_text; slice; remainder;
       out_of_memory;
     ]
 

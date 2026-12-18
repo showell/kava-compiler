@@ -263,6 +263,14 @@ let cases : case list =
               both (Movq_of_xmm (r, xr)) (Printf.sprintf "movq %s, %s" (r64 r) (x xr)) (Printf.sprintf "movq %s,%s" (r64 r) (x xr)) ])
           registers;
         [ case (Movsd_load (Register.Xmm12, Rip_label "check.here")) "movsd xmm12,QWORD PTR [rip+REL]" ];
+        (* rt.remainder's x87 forms. *)
+        [ both Fstp_top "fstp st(0)" "fstp st(0)"; both Fprem "fprem" "fprem"; both Fnstsw_ax "fnstsw ax" "fnstsw ax" ];
+        Long_lists.concat_map
+          (fun m ->
+            let as_m, dump_m = memory_texts m in
+            [ both (Fld_m64 (Memory m)) ("fld QWORD PTR " ^ as_m) ("fld QWORD PTR " ^ dump_m);
+              both (Fstp_m64 (Memory m)) ("fstp QWORD PTR " ^ as_m) ("fstp QWORD PTR " ^ dump_m) ])
+          memories;
       ]
   in
   Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward; floats ]

@@ -162,6 +162,27 @@ let () =
          "kava: toI64 of -1e+300 traps: no i64 holds it (plant.kava, line 2, column 13)\n[exit 1]";
          "kava: toI32 of 2147483647.5 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]" ])
 
+
+(* Math of numbers (X3 step 7) by SSE2 alone: floor, ceil, round, trunc
+   and abs over the edges (each half, 0.49999999999999994, -0, 2^52's
+   neighbours, the infinities, NaN), min and max over every pair of 0, -0,
+   1, -1, NaN and the infinities (1 / x showing -0's sign), and sqrt; the
+   expected text is JavaScript's. *)
+let () =
+  check "Math of numbers: the roundings, abs, min, max and sqrt at their edges"
+    (ran "const xs: number[] = [0.5, -0.5, 1.5, -1.5, 2.5, -2.5, 0.49999999999999994, -0.49999999999999994, -0, 0, 0.3, -0.3, 4503599627370495.5, -4503599627370495.5, 4503599627370497, 1e300, -1e300, Infinity, -Infinity, NaN, 2.7, -2.7];\nfor (const x of xs) console.log(x, Math.floor(x), Math.ceil(x), Math.round(x), Math.trunc(x), Math.abs(x));\nconst ys: number[] = [0, -0, 1, -1, NaN, Infinity, -Infinity];\nfor (const a of ys) { let line: string = \"\"; for (const b of ys) line = line + \" \" + Math.min(a, b) + \"/\" + Math.max(a, b) + \"/\" + (1 / Math.min(a, b)) + \"/\" + (1 / Math.max(a, b)); console.log(line); }\nconsole.log(Math.sqrt(2), Math.sqrt(-1), Math.sqrt(-0), Math.min(3, Math.min(1.5, 2)), Math.max(-1, Math.max(-0.5, -3)));\n")
+    "0.5 0 1 1 0 0.5\n-0.5 -1 -0 -0 -0 0.5\n1.5 1 2 2 1 1.5\n-1.5 -2 -1 -1 -1 1.5\n2.5 2 3 3 2 2.5\n-2.5 -3 -2 -2 -2 2.5\n0.49999999999999994 0 1 0 0 0.49999999999999994\n-0.49999999999999994 -1 -0 -0 -0 0.49999999999999994\n-0 -0 -0 -0 -0 0\n0 0 0 0 0 0\n0.3 0 1 0 0 0.3\n-0.3 -1 -0 -0 -0 0.3\n4503599627370495.5 4503599627370495 4503599627370496 4503599627370496 4503599627370495 4503599627370495.5\n-4503599627370495.5 -4503599627370496 -4503599627370495 -4503599627370495 -4503599627370495 4503599627370495.5\n4503599627370497 4503599627370497 4503599627370497 4503599627370497 4503599627370497 4503599627370497\n1e+300 1e+300 1e+300 1e+300 1e+300 1e+300\n-1e+300 -1e+300 -1e+300 -1e+300 -1e+300 1e+300\nInfinity Infinity Infinity Infinity Infinity Infinity\n-Infinity -Infinity -Infinity -Infinity -Infinity Infinity\nNaN NaN NaN NaN NaN NaN\n2.7 2 3 3 2 2.7\n-2.7 -3 -2 -3 -2 2.7\n 0/0/Infinity/Infinity 0/0/-Infinity/Infinity 0/1/Infinity/1 -1/0/-1/Infinity NaN/NaN/NaN/NaN 0/Infinity/Infinity/0 -Infinity/0/0/Infinity\n 0/0/-Infinity/Infinity 0/0/-Infinity/-Infinity 0/1/-Infinity/1 -1/0/-1/-Infinity NaN/NaN/NaN/NaN 0/Infinity/-Infinity/0 -Infinity/0/0/-Infinity\n 0/1/Infinity/1 0/1/-Infinity/1 1/1/1/1 -1/1/-1/1 NaN/NaN/NaN/NaN 1/Infinity/1/0 -Infinity/1/0/1\n -1/0/-1/Infinity -1/0/-1/-Infinity -1/1/-1/1 -1/-1/-1/-1 NaN/NaN/NaN/NaN -1/Infinity/-1/0 -Infinity/-1/0/-1\n NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN\n 0/Infinity/Infinity/0 0/Infinity/-Infinity/0 1/Infinity/1/0 -1/Infinity/-1/0 NaN/NaN/NaN/NaN Infinity/Infinity/0/0 -Infinity/Infinity/0/0\n -Infinity/0/0/Infinity -Infinity/0/0/-Infinity -Infinity/1/0/1 -Infinity/-1/0/-1 NaN/NaN/NaN/NaN -Infinity/Infinity/0/0 -Infinity/-Infinity/0/0\n1.4142135623730951 NaN -0 1.5 -0.5\n[exit 0]"
+
+
+(* A number's % (X3 step 7, Runtime's rt.remainder on x87's fprem): every
+   pair of 15 numbers (signs, 0 and -0, the infinities, NaN, 1e300 against
+   5e-324, so fprem's passes repeat), each zero's sign shown, and %=; the
+   expected text is JavaScript's. *)
+let () =
+  check "a number's %: every pair of signs, zeros, infinities, NaN and far exponents"
+    (ran "const vs: number[] = [5.5, -5.5, 0, -0, 1, -1, 2.5, 1e300, -1e300, 5e-324, Infinity, -Infinity, NaN, 0.1, 3];\nfor (const a of vs) { let line: string = \"\"; for (const b of vs) { const r: number = a % b; line = line + \" \" + r + (r === 0 ? (1 / r > 0 ? \"+\" : \"-\") : \"\"); } console.log(line); }\nlet m: number = 17.25;\nm %= 5;\nconsole.log(m);\n")
+    " 0+ 0+ NaN NaN 0.5 0.5 0.5 5.5 5.5 0+ 5.5 5.5 NaN 0.0999999999999997 2.5\n 0- 0- NaN NaN -0.5 -0.5 -0.5 -5.5 -5.5 0- -5.5 -5.5 NaN -0.0999999999999997 -2.5\n 0+ 0+ NaN NaN 0+ 0+ 0+ 0+ 0+ 0+ 0+ 0+ NaN 0+ 0+\n 0- 0- NaN NaN 0- 0- 0- 0- 0- 0- 0- 0- NaN 0- 0-\n 1 1 NaN NaN 0+ 0+ 1 1 1 0+ 1 1 NaN 0.09999999999999995 1\n -1 -1 NaN NaN 0- 0- -1 -1 -1 0- -1 -1 NaN -0.09999999999999995 -1\n 2.5 2.5 NaN NaN 0.5 0.5 0+ 2.5 2.5 0+ 2.5 2.5 NaN 0.09999999999999987 2.5\n 1.5 1.5 NaN NaN 0+ 0+ 0+ 0+ 0+ 0+ 1e+300 1e+300 NaN 0.00011215964963492975 0+\n -1.5 -1.5 NaN NaN 0- 0- 0- 0- 0- 0- -1e+300 -1e+300 NaN -0.00011215964963492975 0-\n 5e-324 5e-324 NaN NaN 5e-324 5e-324 5e-324 5e-324 5e-324 0+ 5e-324 5e-324 NaN 5e-324 5e-324\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n 0.1 0.1 NaN NaN 0.1 0.1 0.1 0.1 0.1 0+ 0.1 0.1 NaN 0+ 0.1\n 3 3 NaN NaN 0+ 0+ 0.5 3 3 0+ 3 3 NaN 0.09999999999999984 0+\n2.25\n[exit 0]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran

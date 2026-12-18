@@ -376,6 +376,11 @@ let rec expression ctx (e : expression) : value =
   | Unary { operator = Negate; operand; _ } when is_number facts e ->
       Dbl (Ir.double_negated ctx.ir (as_double ctx (expression ctx operand)))
   | Unary { operator = Plus; operand; _ } when is_number facts e -> Dbl (as_double ctx (expression ctx operand))
+  | Binary { operator = Remainder; left; right; _ } when is_number facts e ->
+      (* JavaScript's remainder of numbers (rt.remainder): the dividend's sign. *)
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
+      let b = as_double ctx (expression ctx right) in
+      Dbl (Ir.double_remainder ctx.ir a b)
   | Binary { operator = (Add | Subtract | Multiply | Divide) as operator; left; right; _ } when is_number facts e ->
       (* IEEE's arithmetic, each side a number or an i32 widened. *)
       let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
@@ -507,13 +512,18 @@ let rec expression ctx (e : expression) : value =
       let joined = Ref (Ir.concatenated ctx.ir current (piece ctx value (expression ctx value))) in
       stored ctx binding joined position;
       joined
-  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine ((Add | Subtract | Multiply | Divide) as operator); value; position; _ }
+  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; position; _ }
     when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
-      (* A number's compound: IEEE's operation, the target read first. *)
+      (* A number's compound: IEEE's operation (%: rt.remainder), the target read first. *)
       let current = as_double ctx (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
       let v = as_double ctx (expression ctx value) in
-      let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
-      let result = Dbl (Ir.double_arithmetic ctx.ir op current v) in
+      let result =
+        match operator with
+        | Remainder -> Dbl (Ir.double_remainder ctx.ir current v)
+        | _ ->
+            let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
+            Dbl (Ir.double_arithmetic ctx.ir op current v)
+      in
       stored ctx binding result position;
       result
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; position; _ }
@@ -563,6 +573,8 @@ let rec expression ctx (e : expression) : value =
            | None -> kava_bug "a wrapI32 with no trap proved");
           Int (Ir.low_word ctx.ir (as_integer ctx (expression ctx a)))
       | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
+  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
+      math_number ctx key arguments position
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> integer_only ctx e (fun () -> math ctx key arguments position)
   (* kava's conversions to an integer, their traps at the name (wasm's
      Lower: a number's is Checked; an integer's, Kept). x86 holds no number
@@ -753,6 +765,71 @@ and math ctx key arguments position : value =
       | None -> Int d)
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
   | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
+
+(* Math of numbers (X3 step 7), JavaScript's answers by SSE2 alone (x86-64
+   v1: no roundsd): sqrt by sqrtsd; abs the sign bit cleared; trunc below
+   2^52 an integer's double made back, x's sign kept (trunc(-0.3) is -0),
+   else x itself (NaN, the infinities, the integral); floor and ceil one
+   from trunc where it passed x; round floor, plus one where x is at least
+   half past it, x's sign kept (round(-0.5) is -0, round(0.49999999999999994)
+   0); min and max NaN when either is, else the lesser or greater, and of
+   equals (0 and -0) min's -0 and max's 0, by the bits or-ed or and-ed. *)
+and math_number ctx key arguments position : value =
+  let singles = Long_lists.map (function Single a -> a | Spread (_, p) -> refuse "a spread argument of Math's" (Some p)) arguments in
+  let values = Long_lists.map (fun (a, later) -> let v = expression ctx a in if later then copied ctx v else v) (Long_lists.combine singles (writes_later arguments)) in
+  let ir = ctx.ir in
+  let word n = Ir.Register (Ir.constant ir n) in
+  let bits x = Ir.double_bits ir x and of_bits b = Ir.double_of_bits ir b in
+  let constant f = Ir.double_constant ir f in
+  let magnitude x = of_bits (Ir.word_bitwise ir Word_and (bits x) (word Int64.max_int)) in
+  let signed r x = of_bits (Ir.word_bitwise ir Word_or (bits r) (Register (Ir.word_bitwise ir Word_and (bits x) (word Int64.min_int)))) in
+  (* A double from one of two blocks, [test] choosing. *)
+  let chosen test ~yes ~no =
+    let r = Ir.double_variable ir in
+    let y = Ir.new_label ir and n = Ir.new_label ir and after = Ir.new_label ir in
+    Ir.terminate ir (Branch (test, y, n));
+    Ir.place ir y ~depth:ctx.depth;
+    Ir.double_move ir r (yes ());
+    Ir.terminate ir (Jump after);
+    Ir.place ir n ~depth:ctx.depth;
+    Ir.double_move ir r (no ());
+    Ir.terminate ir (Jump after);
+    Ir.place ir after ~depth:ctx.depth;
+    r
+  in
+  let truncated x =
+    chosen (Ir.double_compare ir Less (magnitude x) (constant 4503599627370496.0))
+      ~yes:(fun () -> signed (Ir.double_of_integer ir (Ir.integer_of_double ir x)) x)
+      ~no:(fun () -> x)
+  in
+  let floored x = let t = truncated x in chosen (Ir.double_compare ir Greater t x) ~yes:(fun () -> Ir.double_arithmetic ir Double_subtract t (constant 1.0)) ~no:(fun () -> t) in
+  let ceiled x = let t = truncated x in chosen (Ir.double_compare ir Less t x) ~yes:(fun () -> Ir.double_arithmetic ir Double_add t (constant 1.0)) ~no:(fun () -> t) in
+  let rounded x =
+    let r = floored x in
+    let up = Ir.double_compare ir Greater_or_equal (Ir.double_arithmetic ir Double_subtract x r) (constant 0.5) in
+    signed (chosen up ~yes:(fun () -> Ir.double_arithmetic ir Double_add r (constant 1.0)) ~no:(fun () -> r)) x
+  in
+  let picked a b =
+    let either_nan = Ir.boolean_or ir (Ir.double_compare ir Unequal a a) (Ir.double_compare ir Unequal b b) in
+    chosen either_nan
+      ~yes:(fun () -> constant Float.nan)
+      ~no:(fun () ->
+        chosen (Ir.double_compare ir (if key = "min" then Less else Greater) a b)
+          ~yes:(fun () -> a)
+          ~no:(fun () ->
+            chosen (Ir.double_compare ir Equal a b)
+              ~yes:(fun () -> of_bits (Ir.word_bitwise ir (if key = "min" then Word_or else Word_and) (bits a) (Register (bits b))))
+              ~no:(fun () -> b)))
+  in
+  match key, Long_lists.map (as_double ctx) values with
+  | "sqrt", [ a ] -> Dbl (Ir.double_sqrt ir a)
+  | "abs", [ a ] -> Dbl (magnitude a)
+  | "trunc", [ a ] -> Dbl (truncated a)
+  | "floor", [ a ] -> Dbl (floored a)
+  | "ceil", [ a ] -> Dbl (ceiled a)
+  | "round", [ a ] -> Dbl (rounded a)
+  | ("min" | "max"), first :: rest -> Dbl (List.fold_left picked first rest)
+  | _ -> refuse ("Math." ^ key ^ " of numbers") (Some position)
 
 (* An item's read (or, [stored], its store) at [position], checked by the
    trap kava proved there: the index unsigned against the length, always
@@ -1226,8 +1303,8 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 
-(* The Math methods the walk compiles (math, below), integers' alone. *)
-let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul" ]
+(* The Math methods the walk compiles (math and math_number, below). *)
+let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
 
 (* The global functions the walk compiles by name. *)
 let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]

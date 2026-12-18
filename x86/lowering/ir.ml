@@ -112,6 +112,9 @@ type instruction =
   | Table_word of { destination : integer; label : string; index : integer; word : int }
   | Integer_of_double of integer * double
   | Double_bits of integer * double
+  | Double_of_bits of double * integer
+  | Double_sqrt of double * double
+  | Double_remainder of double * double * double
 
 type terminator = Jump of label | Branch of boolean * label * label | Exit | Return of register option
 
@@ -285,6 +288,9 @@ let high_product t a b = let d = fresh t in add t (High_product (d, a, b)); d
 let table_word t ~label ~index ~word = let d = fresh t in add t (Table_word { destination = d; label; index; word }); d
 let integer_of_double t a = let d = fresh t in add t (Integer_of_double (d, a)); d
 let double_bits t a = let d = fresh t in add t (Double_bits (d, a)); d
+let double_of_bits t a = let d = fresh_double t in add t (Double_of_bits (d, a)); d
+let double_sqrt t a = let d = fresh_double t in add t (Double_sqrt (d, a)); d
+let double_remainder t a b = let d = fresh_double t in add t (Double_remainder (d, a, b)); d
 
 let finished t =
   (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d left open" b.open_label) | None -> ());

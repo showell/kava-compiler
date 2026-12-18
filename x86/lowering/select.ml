@@ -696,7 +696,19 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Cvttsd2si (m d, m a)))
             | Double_bits (d, a) ->
                 let d = Ir.integer_number d and a = Ir.double_number a in
-                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Movq_of_xmm (m d, m a))))
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Movq_of_xmm (m d, m a)))
+            | Double_of_bits (d, a) ->
+                let d = Ir.double_number d and a = Ir.integer_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Movq_to_xmm (m d, m a)))
+            | Double_sqrt (d, a) ->
+                let d = Ir.double_number d and a = Ir.double_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Float_rr (Sqrtsd, m d, m a)))
+            | Double_remainder (d, a, b) ->
+                (* rt.remainder, its doubles' bits in rdi and rsi, its answer's in rax. *)
+                emit (into_fixed_word Register.Rdi (Ir.double_number a));
+                emit (into_fixed_word Register.Rsi (Ir.double_number b));
+                emit (instruction ~is_call:true (fun _ -> Call "rt.remainder"));
+                emit (of_fixed_word (Ir.double_number d) Register.Rax))
           b.instructions;
         let jump_unless_next l = if following <> Some l then emit (fixed (Jmp (block_label l))) in
         let successors =
