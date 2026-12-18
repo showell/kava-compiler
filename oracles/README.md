@@ -81,7 +81,7 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
   `<program>.kava.ExpectsCut.js` when that text differs, kept here (each
   is an output of the program, and an input of the front end). A program with
-  one text (no `expect` in it) is listed in `front_end/MANIFEST` as `one-text`.
+  one text (no `expect` in it) has no `.ExpectsCut.js`.
 - `test_programs/front-end-extra/` holds this repository's own inputs, written by hand for paths
   the corpus never takes: one small `.js` per fault path of Lexer.roc
   (`lexer-*`; all the corpus's faults come from the parser), a few lexer
@@ -97,9 +97,8 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which
   cannot hold a NUL byte.
-- `front_end/MANIFEST` lists the `.kava` programs with one text
-  (`one-text`) and each `.kava` program the reader refuses with its
-  refusal (`refusal`; not an input, since it never reaches the parser).
+- A `.kava` program the reader refuses has no front-end text: its
+  refusal is its middle oracles' (`middle/programs/<program>.strip.refusal`).
 - `front_end/DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
 ## The middle layers' oracles (`middle/`)
@@ -112,8 +111,7 @@ the Roc on purpose (the owner's call), the oracle says the OCaml's
 outcome, edited by hand, its reason in the commit.
 
 - `middle/programs/` mirrors roc-js-interpreter's folders: each `.kava`
-  file git tracks under the corpus folders the MANIFEST's `source` lines
-  name (kava/tests with its subfolders, the benchmark, playground and
+  file git tracks under the corpus folders (kava/tests with its subfolders, the benchmark, playground and
   canvas programs, kava/lib, the squares race, x86/tests and wasm/tests),
   by its key; and `middle/programs/found-extra/` holds the outputs of
   this repository's `test_programs/found-extra/*.kava`, programs written to exercise the

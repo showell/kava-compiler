@@ -117,7 +117,7 @@ let target kind path =
   else path ^ kind
 
 (* Whether the front end holds the program's texts: its first text is
-   there (a program the front end's MANIFEST lists as refused has none). *)
+   there (a program the reader refuses has none). *)
 let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js" path)
 
 (* The port's file of [kind] for the program at [path] of [layer]: Some

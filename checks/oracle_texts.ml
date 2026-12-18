@@ -139,9 +139,9 @@ let export_lines (m : Wasm_backend.Wasm_module.t) =
 (* kava's blanked mode, the front end's texts of a middle program
    (oracles/front_end/inputs/<program>.ExpectsAsCode.js and
    `.ExpectsCut.js`): the reader's refusal, or the text with each `expect`
-   kept as code and, when it differs, the text with each cut. The front
-   end's MANIFEST lists a refused program (kava's blanked mode refuses at
-   later steps too) and a program with one text, so neither is a file. *)
+   kept as code and, when it differs, the text with each cut. A refused
+   program (kava's blanked mode refuses at later steps too) has no text
+   file, and a program with one text no `.ExpectsCut.js`. *)
 type blanked = Blanked_refused of string | Blanked_texts of { as_code : string; cut : string option }
 
 let blanked ~file text =

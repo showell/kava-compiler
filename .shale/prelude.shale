@@ -23,7 +23,6 @@ function oracles_root() return "oracles" end
 function oracles_found_extra() return "test_programs/found-extra" end
 function oracles_front_end() return "oracles/front_end" end
 function oracles_front_end_declared() return "oracles/front_end/DECLARED" end
-function oracles_front_end_manifest() return "oracles/front_end/MANIFEST" end
 function oracles_front_end_inputs() return "oracles/front_end/inputs" end
 function oracles_middle() return "oracles/middle" end
 function oracles_middle_programs() return "oracles/middle/programs" end

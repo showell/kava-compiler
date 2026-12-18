@@ -27,9 +27,6 @@
 --   cost`, `later contracts`: its port files are not the oracle's);
 -- - a middle program whose strip is a VM input too (its outputs under
 --   oracles/vm/programs/<p>.strip.js), which this script doesn't write;
--- - a middle program the front end's MANIFEST lists as refused, or whose
---   texts would go from one to two or back (the MANIFEST's `one-text`
---   listing would move);
 -- - an existing `.places` or `.canvas-places` the port no longer writes
 --   (it refuses the program): whether it goes is a hand decision;
 -- - a files= count that isn't the number of paths that would differ,
@@ -80,7 +77,6 @@ if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under 
 -- The printers are built first, so they are never older than the source.
 must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
 
-local front_manifest = read(oracles_front_end_manifest())
 local census = read(oracles_wasm_census())
 local wasm_refusals = read(oracles_wasm_refusals())
 
@@ -92,8 +88,6 @@ for p in programs do
   local r = oracle_print("files", p)
   if r.code ~= 0 then fail(WHO .. ": " .. p .. ": " .. trim(r.out)) end
   local listed = lines(trim(r.out))
-  local front_before = {}
-  local front_after = {}
   for l in listed do
     local w = split(l, " ")
     if w[1] == "later" then
@@ -115,24 +109,11 @@ for p in programs do
     else
       fail(WHO .. ": oracle_print files " .. p .. " said `" .. l .. "`")
     end
-    if #w == 3 and (w[2] == ".ExpectsAsCode.js" or w[2] == ".ExpectsCut.js") then
-      front_before[w[2]] = exists(w[3])
-      front_after[w[2]] = w[1] == "write"
-    end
   end
   if starts_with(p, MIDDLE) then
     local rel = sub(p, #MIDDLE + 1)
     local vm_input = oracles_vm_programs() .. "/" .. rel .. ".strip.js"
     if exists(vm_input .. ".out") then push(refusals, p .. ": its strip is a VM input too, " .. vm_input .. ", whose outputs this script doesn't write yet") end
-    if contains(front_manifest, "\nrefusal\t" .. rel .. "\t") then
-      push(refusals, p .. ": " .. oracles_front_end_manifest() .. " lists it as refused; its listing is edited by hand")
-    end
-    if has_key(front_before, ".ExpectsCut.js") and front_before[".ExpectsCut.js"] ~= front_after[".ExpectsCut.js"] then
-      push(refusals, p .. ": its front-end texts would go from " .. (front_before[".ExpectsCut.js"] and "two to one" or "one to two") .. ", which moves " .. oracles_front_end_manifest() .. "'s one-text listing; edit by hand")
-    end
-    if has_key(front_before, ".ExpectsAsCode.js") and not front_after[".ExpectsAsCode.js"] then
-      push(refusals, p .. ": the port's reader now refuses it, which moves " .. oracles_front_end_manifest() .. "'s refusal listing; edit by hand")
-    end
   end
   if contains(census, p .. "\t") then push(by_hand, oracles_wasm_census() .. " (" .. p .. "'s line)") end
   if contains(wasm_refusals, p .. "\t") then push(by_hand, oracles_wasm_refusals() .. " (" .. p .. "'s line)") end

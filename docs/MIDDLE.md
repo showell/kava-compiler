@@ -207,8 +207,7 @@ them. The refresh writes their oracles under
 `oracles/middle/programs/found-extra/`, and the gate holds the copies to
 the programs, every Found there to at least one item, and the pairs.
 
-**The corpus**: every `.kava` of the folders `oracles/front_end/MANIFEST` already
-names (kava/tests, benchmark_kava_programs, canvas, kava/lib,
+**The corpus**: every `.kava` of the corpus folders (kava/tests, benchmark_kava_programs, canvas, kava/lib,
 benchmark_races/squares), plus `playground_kava_programs` (20),
 `x86/tests` (244 `.kava`, 91 of them refused) and `wasm/tests` (158 `.kava`,
 37 refused). In all, about 1,530 programs. kava/tests holds 723 refused
