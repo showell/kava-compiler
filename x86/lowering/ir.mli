@@ -22,9 +22,15 @@
 type integer
 type boolean
 
-(* A register's number, unique across both classes in one graph. *)
+(* A string's address (X3's Reference class, the X3 design's section 2):
+   made only by a text constant's address, a parameter, a call's result, a
+   .bss word's load or a move of a reference. No arithmetic takes one. *)
+type reference
+
+(* A register's number, unique across every class in one graph. *)
 val integer_number : integer -> int
 val boolean_number : boolean -> int
+val reference_number : reference -> int
 
 type label = int
 
@@ -65,9 +71,9 @@ val check_writes : check -> int
 (* A register of either class, where a call, a parameter or a .bss word
    takes both: a kava function's parameters and result, a top-level
    binding's word. *)
-type register_class = Integer_class | Boolean_class
+type register_class = Integer_class | Boolean_class | Reference_class
 
-type register = Integer_register of integer | Boolean_register of boolean
+type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference
 
 val register_number : register -> int
 
@@ -97,6 +103,9 @@ type instruction = private
   | Print_integer of integer
   | Print_boolean of boolean
   | Print_text of string
+  | Text_constant of reference * string  (* the address of the text's constant in the read-only image: its UTF-16 units and bytes, then its UTF-8 bytes *)
+  | Reference_move of reference * reference  (* destination, source *)
+  | Print_string of reference  (* the string's bytes into the output buffer *)
   | Parameter of register * int  (* a parameter's register and its index (0 the first): its definition at the function's entry *)
   | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
   | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
@@ -185,6 +194,15 @@ val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -
 val print_integer : t -> integer -> unit
 val print_boolean : t -> boolean -> unit
 val print_text : t -> string -> unit
+
+(* A fresh reference register, written by the moves into it (a local). *)
+val reference_variable : t -> reference
+
+(* The address of [text]'s constant, in a fresh register. *)
+val text_constant : t -> string -> reference
+
+val reference_move : t -> reference -> reference -> unit
+val print_string : t -> reference -> unit
 
 (* Parameter [index]'s register, defined at the function's entry (Allocate's
    invariant: every register written before it is read). *)

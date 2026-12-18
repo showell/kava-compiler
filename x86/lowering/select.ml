@@ -86,6 +86,13 @@ let inverted (c : condition) : condition =
   | E -> Ne | Ne -> E | L -> Ge | Ge -> L | Le -> G | G -> Le | B -> Ae | Ae -> B | Be -> A | A -> Be
   | O -> No | No -> O | S -> Ns | Ns -> S | P -> Np | Np -> P
 
+(* A UTF-8 text's length in UTF-16 units, JavaScript's `.length`: one a
+   code point, two for one past U+FFFF (a 4-byte sequence's lead byte). *)
+let utf16_units (s : string) : int =
+  let units = ref 0 in
+  String.iter (fun c -> let b = Char.code c in if b land 0xC0 <> 0x80 then incr units; if b >= 0xF0 then incr units) s;
+  !units
+
 let constant_instruction r (n : int64) : X86_instr.t =
   if Int64.compare n 0L >= 0 && Int64.compare n 0xFFFFFFFFL <= 0 then Mov_r32_imm (r, Int64.to_int32 n)
   else if Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n 0L < 0 then Mov_r64_simm (r, Int64.to_int32 n)
@@ -149,6 +156,22 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     texts := Assembly.Data s :: Assembly.Label l :: !texts;
     l
   in
+  (* A string constant's place (the X3 design's section 1): 8-aligned, its
+     UTF-16 units and its bytes (an i64 each), then its UTF-8 bytes; each
+     text once a part. *)
+  let strings = Hashtbl.create 8 in
+  let string_label s =
+    match Hashtbl.find_opt strings s with
+    | Some l -> l
+    | None ->
+        let l = Printf.sprintf "%s.string%d" part (Hashtbl.length strings) in
+        Hashtbl.replace strings s l;
+        let words = Bytes.create 16 in
+        Bytes.set_int64_le words 0 (Int64.of_int (utf16_units s));
+        Bytes.set_int64_le words 8 (Int64.of_int (String.length s));
+        texts := Assembly.Data (Bytes.to_string words ^ s) :: Assembly.Label l :: Assembly.Align 8 :: !texts;
+        l
+  in
   (* How many times each boolean is read: a compare read only by its
      block's branch is fused. *)
   let reads = Hashtbl.create 64 in
@@ -162,7 +185,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Integer_select { test; _ } -> read (Ir.boolean_number test)
           | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
           | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
-          | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ -> ()) arguments
+          | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ | Reference_register _ -> ()) arguments
           | Global_store (_, Boolean_register a) -> read (Ir.boolean_number a)
           | _ -> ())
         b.instructions;
@@ -389,6 +412,14 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~clobbers:[ Register.Rsi ] (fun _ -> Lea (Register.Rsi, Rip_label l)));
                 emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s))));
                 emit (fixed (Call "rt.write_text"))
+            | Text_constant (d, s) ->
+                let d = Ir.reference_number d and l = string_label s in
+                emit (instruction ~defs:[ d ] (fun m -> Lea (m d, Rip_label l)))
+            | Reference_move (d, s) -> emit (move (Ir.reference_number d) (Ir.reference_number s))
+            | Print_string v ->
+                let v = Ir.reference_number v in
+                emit (into_fixed Register.Rdi v);
+                emit (fixed (Call "rt.print_string"))
             | Parameter (d, index) -> (
                 let d = Ir.register_number d in
                 match List.nth_opt argument_registers index with

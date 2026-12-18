@@ -2,9 +2,11 @@
 
 type integer = int
 type boolean = int
+type reference = int
 
 let integer_number (r : integer) = r
 let boolean_number (r : boolean) = r
+let reference_number (r : reference) = r
 
 type label = int
 
@@ -25,11 +27,11 @@ type stub = { stub : int; message : string; trap : Trap.t; writes : int }
 
 let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ -> 1
 
-type register_class = Integer_class | Boolean_class
+type register_class = Integer_class | Boolean_class | Reference_class
 
-type register = Integer_register of integer | Boolean_register of boolean
+type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference
 
-let register_number (r : register) = match r with Integer_register r | Boolean_register r -> r
+let register_number (r : register) = match r with Integer_register r | Boolean_register r | Reference_register r -> r
 
 type instruction =
   | Integer_constant of integer * int64
@@ -57,6 +59,9 @@ type instruction =
   | Print_integer of integer
   | Print_boolean of boolean
   | Print_text of string
+  | Text_constant of reference * string
+  | Reference_move of reference * reference
+  | Print_string of reference
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
@@ -164,7 +169,12 @@ let checked_product ?into t census trap ~message left right =
 let print_integer t r = add t (Print_integer r)
 let print_boolean t r = add t (Print_boolean r)
 let print_text t s = add t (Print_text s)
-let of_class t (c : register_class) : register = match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t)
+let reference_variable t : reference = fresh t
+let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
+let reference_move t d s = add t (Reference_move (d, s))
+let print_string t r = add t (Print_string r)
+let of_class t (c : register_class) : register =
+  match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d
 let call t callee arguments ~result =
   let result = Option.map (of_class t) result in

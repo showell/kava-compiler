@@ -262,6 +262,7 @@ oracles/wasm/extra/string-of-number.kava	18746 bytes, md5 3f9c97034e382b6ce4574e
 oracles/wasm/extra/string-order-equal.kava	6437 bytes, md5 4a94cf5939f90fa87108fa97867ee387
 oracles/wasm/extra/string-slices.kava	18874 bytes, md5 3cece02f01a1f18882d92c564d8ddfdd
 oracles/wasm/extra/string-utf16-lengths.kava	18552 bytes, md5 fded67937ae6e9bb31565e29b3807714
+oracles/wasm/extra/strings-as-values.kava	17912 bytes, md5 86bdac582eec8a14c7e459944031f1df
 oracles/wasm/extra/strings-counted-append-global.kava	17868 bytes, md5 495f9e366afa52abf268642690ee5871
 oracles/wasm/extra/strings-counted-append-holding.kava	19210 bytes, md5 555112cbf263dea44e02402b91c2185d
 oracles/wasm/extra/strings-counted-churn.kava	27663 bytes, md5 503c200f038839c843f25d5ca59fb243

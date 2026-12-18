@@ -1,0 +1,20 @@
+// strings-as-values.kava: strings held as values, no operation on them:
+// a top-level string constant, a string local given a new value, a
+// string parameter and result, and console.log of strings beside an i64
+// and a boolean; ASCII, a 2-byte and a 4-byte character. x86's first
+// strings (the X3 design's step 2: the Reference class, constants in the
+// read-only image). Each line node's over the strip.
+const GREETING = "héllo";
+function named(s: string, n: i64): string {
+  console.log("named", s, n);
+  return s;
+}
+function main(): void {
+  let a: string = "a";
+  const b: string = named("bé😀", 3);
+  a = b;
+  const seven: i64 = 7;
+  console.log(a, GREETING, true, seven, "end");
+  console.log(named(GREETING, 1));
+}
+main();

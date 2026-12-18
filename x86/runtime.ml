@@ -10,7 +10,7 @@
    overflow: deep recursion stays a plain segfault in X2, Steve's call of
    12-17), by rt.overflow on its own stack (rt.guard), so no text printed
    before it is lost (the x24 review's F-pre). The routines the lowering calls (rt.write_text,
-   rt.print_i64, rt.print_boolean) preserve every register, so a call
+   rt.print_i64, rt.print_boolean, rt.print_string) preserve every register, so a call
    spoils only the argument registers loaded for it (Select). *)
 
 open X86_instr
@@ -263,8 +263,22 @@ let overflow =
       Assembly.[ Function "rt.overflow_restorer"; i (Mov_r32_imm (Rax, sys_rt_sigreturn)); i Syscall ];
     ]
 
+(* rt.print_string: the string at rdi (its units at +0, its bytes' count
+   at +8, its UTF-8 bytes from +16: the X3 design's section 1) into the
+   buffer. Preserves every register. *)
+let print_string =
+  let saved = [ Rsi; Rdx ] in
+  List.concat_map Fun.id
+    [
+      [ Assembly.Function "rt.print_string" ];
+      pushed saved;
+      [ i (Lea (Rsi, at ~displacement:16l Rdi)); i (Load (Rdx, at ~displacement:8l Rdi)); i (Call "rt.write_text") ];
+      popped saved;
+      [ i Ret ];
+    ]
+
 (* Every routine, its read-only texts, and its zeroed words. *)
-let routines = List.concat_map Fun.id [ write_all; flush; write_text; print_i64; print_boolean; exit_routine; trap; guard; overflow ]
+let routines = List.concat_map Fun.id [ write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow ]
 let texts = Assembly.[ Align 8; Label "rt.true"; Data "true"; Label "rt.false"; Data "false" ]
 let zeroed =
   Assembly.

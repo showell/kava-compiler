@@ -18,6 +18,7 @@ oracles/wasm/extra/range-step-at-least.kava
 oracles/wasm/extra/range-step-at-most.kava
 oracles/wasm/extra/range-step-edges.kava
 oracles/wasm/extra/range-step-past-two.kava
+oracles/wasm/extra/strings-as-values.kava
 oracles/wasm/extra/switch-case-scopes.kava
 oracles/wasm/extra/trap-i32-add.kava
 oracles/wasm/extra/trap-i32-compound-remainder.kava

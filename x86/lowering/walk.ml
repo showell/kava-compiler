@@ -14,7 +14,10 @@
    divTrunc, divFloor, wrapI32 and Math's integer methods, comparisons, the logicals
    and conditionals, if, while, do, for, break, continue, switch, return,
    calls of the program's own functions (recursion included) and
-   console.log of integers, booleans and string literals. A local is a
+   console.log of integers, booleans and string literals. X3 adds strings
+   held as values (a Reference register: a constant's address, a local, a
+   parameter, a result, a .bss word) and console.log of them; no string
+   operation yet. A local is a
    register; a top-level binding a function names is a .bss word (its
    `<name>.word<n>` label), read and written there by every part; any
    other top-level binding is a register of the entry. *)
@@ -29,10 +32,11 @@ type value =
   | Int of Ir.integer
   | Known of int64
   | Bool of Ir.boolean
+  | Ref of Ir.reference  (* a string's address (X3) *)
   | Nothing  (* a void call's: typing refuses its use *)
   | Unkept  (* a call's of a function with no result type (Typing_facts.Untyped): X2 keeps no value of one *)
 
-type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean
+type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean | Reference_local of Ir.reference
 
 (* A loop's or a switch's labels: where `break` goes, where `continue`
    goes (a switch has none), and the source's labels it carries. *)
@@ -101,20 +105,58 @@ let as_integer ctx (v : value) : Ir.integer =
   | Int r -> r
   | Known n -> Ir.constant ctx.ir n
   | Bool _ -> kava_bug "a boolean where an integer was wanted"
+  | Ref _ -> kava_bug "a string where an integer was wanted"
   | Nothing -> void_read ()
   | Unkept -> unkept_read ()
 
 let as_boolean (v : value) : Ir.boolean =
-  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> void_read () | Unkept -> unkept_read ()
+  match v with
+  | Bool r -> r
+  | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted"
+  | Ref _ -> kava_bug "a string where a boolean was wanted"
+  | Nothing -> void_read ()
+  | Unkept -> unkept_read ()
+
+let as_reference (v : value) : Ir.reference =
+  match v with
+  | Ref r -> r
+  | Int _ | Known _ | Bool _ -> kava_bug "an integer or a boolean where a string was wanted"
+  | Nothing -> void_read ()
+  | Unkept -> unkept_read ()
 
 let as_register ctx (c : Ir.register_class) (v : value) : Ir.register =
-  match c with Integer_class -> Integer_register (as_integer ctx v) | Boolean_class -> Boolean_register (as_boolean v)
+  match c with
+  | Integer_class -> Integer_register (as_integer ctx v)
+  | Boolean_class -> Boolean_register (as_boolean v)
+  | Reference_class -> Reference_register (as_reference v)
 
-let of_register (r : Ir.register) : value = match r with Integer_register r -> Int r | Boolean_register r -> Bool r
+let of_register (r : Ir.register) : value = match r with Integer_register r -> Int r | Boolean_register r -> Bool r | Reference_register r -> Ref r
 
-(* An integer's or a boolean's class; other kinds have none in X2. *)
+let local_of_register (r : Ir.register) : local =
+  match r with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r | Reference_register r -> Reference_local r
+
+(* A fresh variable of [c]'s class, its value [v] moved in. *)
+let register_variable ctx (c : Ir.register_class) : Ir.register =
+  match c with
+  | Integer_class -> Integer_register (Ir.integer_variable ctx.ir)
+  | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir)
+  | Reference_class -> Reference_register (Ir.reference_variable ctx.ir)
+
+let moved_into ctx (r : Ir.register) (v : value) =
+  match r, v with
+  | Integer_register r, Known n -> ignore (Ir.constant ~into:r ctx.ir n)
+  | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
+  | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v)
+  | Reference_register r, _ -> Ir.reference_move ctx.ir r (as_reference v)
+
+(* An integer's, a boolean's or a string's class; other kinds have none
+   yet. *)
 let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
-  match k with Some Value_kind.Integer -> Some Integer_class | Some Value_kind.Boolean -> Some Boolean_class | _ -> None
+  match k with
+  | Some Value_kind.Integer -> Some Integer_class
+  | Some Value_kind.Boolean -> Some Boolean_class
+  | Some Value_kind.Text -> Some Reference_class
+  | _ -> None
 
 let fits_int32 (n : int64) : bool = Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n (Int64.of_int32 Int32.max_int) <= 0
 
@@ -138,6 +180,7 @@ let copied ctx (v : value) : value =
   match v with
   | Int r -> let d = Ir.integer_variable ctx.ir in Ir.move ctx.ir d r; Int d
   | Bool r -> let d = Ir.boolean_variable ctx.ir in Ir.boolean_move ctx.ir d r; Bool d
+  | Ref r -> let d = Ir.reference_variable ctx.ir in Ir.reference_move ctx.ir d r; Ref d
   | Known _ | Nothing | Unkept -> v
 
 (* [v] kept as it is now, when [later] could write what it reads. *)
@@ -218,12 +261,14 @@ let read ctx binding position : value =
   let constant = Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding in
   match constant, Option.bind constant Constant_bindings.number with
   | Some { literal = Boolean b; kind = Value_kind.Boolean }, _ -> Bool (Ir.boolean_constant ctx.ir b)
+  | Some { literal = Text s; _ }, _ -> Ref (Ir.text_constant ctx.ir s)
   | _, Some (Value_kind.Integer, v) -> Known (Int64.of_float v)
   | _, Some _ -> refuse "a number (f64)" (Some position)
   | _, None -> (
       match Hashtbl.find_opt ctx.locals (Binding.to_int binding), Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some (Integer_local r), _ -> Int r
       | Some (Boolean_local r), _ -> Bool r
+      | Some (Reference_local r), _ -> Ref r
       | None, Some g -> of_register (Ir.global_load ctx.ir g.class_of g.word)
       | None, None -> refuse "a binding of a kind other than an integer or a boolean" (Some position))
 
@@ -239,6 +284,7 @@ let stored ctx binding (v : value) position =
       | Int d when Ir.integer_number d = Ir.integer_number r -> ()
       | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
+  | Some (Reference_local r) -> Ir.reference_move ctx.ir r (as_reference v)
   | None -> (
       match Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
@@ -283,6 +329,9 @@ let rec expression ctx (e : expression) : value =
       let v = expression ctx value in
       stored ctx binding v position;
       v
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; position; _ }
+    when Program_facts.binding_kind ctx.facts binding <> Some Value_kind.Integer ->
+      refuse "a compound assignment to something other than an integer (a string's `+=`: X3)" (Some position)
   | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine operator; value; position; _ } ->
       let current = kept ctx (expression ctx (Name (name, slot, place))) ~later:value in
       let v = expression ctx value in
@@ -320,7 +369,8 @@ let rec expression ctx (e : expression) : value =
       | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> integer_only ctx e (fun () -> math ctx key arguments position)
   | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
-  | Text _ | Template _ -> refuse "a string other than a literal console.log prints (X3)" (expression_place e)
+  | Text s -> Ref (Ir.text_constant ctx.ir s)
+  | Template _ -> refuse "a template (X3)" (expression_place e)
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
 
 (* A call of [f]: its arguments in order, each kept from what a later one
@@ -367,14 +417,10 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
   let carried_before = ref [] in
   let bind i ((argument : element), (p : Inlining.argument), (value : value option)) =
     let binding = Binding.nth definition.base i and c = classes.(i) in
-    let register_local (r : Ir.register) = match r with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r in
     let fresh (v : value) =
-      let r : Ir.register = match c with Integer_class -> Integer_register (Ir.integer_variable ctx.ir) | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir) in
-      (match r, v with
-       | Integer_register r, Known n -> ignore (Ir.constant ~into:r ctx.ir n)
-       | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
-       | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v));
-      Hashtbl.replace ctx.locals (Binding.to_int binding) (register_local r)
+      let r = register_variable ctx c in
+      moved_into ctx r v;
+      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register r)
     in
     match argument, p, value with
     | Spread (_, position), _, _ -> refuse "a call with a spread argument" (Some position)
@@ -383,7 +429,7 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
         | Some local -> Hashtbl.replace ctx.locals (Binding.to_int binding) local
         | None -> kava_bug "an aliased argument that is no local")
     | Single _, Constant literal, _ ->
-        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean in
+        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text in
         carried_before := (binding, Constant_bindings.carried_now ctx.carried binding) :: !carried_before;
         Constant_bindings.carry ctx.carried binding { literal; kind }
     | Single _, Fresh, Some v -> fresh v
@@ -391,7 +437,7 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
   in
   List.iteri bind values;
   let result : Ir.register option =
-    Option.map (fun (c : Ir.register_class) : Ir.register -> match c with Integer_class -> Integer_register (Ir.integer_variable ctx.ir) | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir)) f.result
+    Option.map (register_variable ctx) f.result
   in
   let exit_label = Ir.new_label ctx.ir in
   let outer_context = ctx.context and outer_exit = ctx.copy_exit in
@@ -562,8 +608,8 @@ and printed ctx (arguments : element list) position =
         (* A step's or an assignment's kind is its binding's (None here);
            the walk refuses any other kind where it reads one. *)
         (match Node_kinds.natural ctx.facts e with
-         | Some (Value_kind.Integer | Value_kind.Boolean) | None -> ()
-         | Some _ -> refuse "console.log of anything but integers, booleans and string literals" (match expression_place e with Some p -> Some p | None -> Some position));
+         | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) | None -> ()
+         | Some _ -> refuse "console.log of anything but integers, booleans and strings" (match expression_place e with Some p -> Some p | None -> Some position));
         let v = expression ctx e in
         let v = if later then copied ctx v else v in
         values (`Value v :: acc) laters rest
@@ -577,6 +623,7 @@ and printed ctx (arguments : element list) position =
       match piece with
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
+      | `Value (Ref r) -> flush (); Ir.print_string ctx.ir r
       | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
@@ -591,7 +638,7 @@ and declared ctx (d : declarator) =
       | Some _ -> ()  (* a top-level constant: every read is its literal *)
       | None -> (
           match Program_facts.binding_kind ctx.facts binding with
-          | Some (Value_kind.Integer | Value_kind.Boolean) when Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
+          | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) when Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
           | Some Value_kind.Integer ->
               let v = expression ctx init in
               let r = Ir.integer_variable ctx.ir in
@@ -602,7 +649,12 @@ and declared ctx (d : declarator) =
               let r = Ir.boolean_variable ctx.ir in
               Ir.boolean_move ctx.ir r (as_boolean v);
               Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
-          | _ -> refuse "a binding of a kind other than an integer or a boolean (X3)" (Some d.position)))
+          | Some Value_kind.Text ->
+              let v = expression ctx init in
+              let r = Ir.reference_variable ctx.ir in
+              Ir.reference_move ctx.ir r (as_reference v);
+              Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
+          | _ -> refuse "a binding of a kind other than an integer, a boolean or a string (X3)" (Some d.position)))
   | _ -> refuse "a declaration other than one name with its value" (Some d.position)
 
 (* [e] for its effect alone, its value unread: a step in its prefix form,
@@ -663,11 +715,7 @@ and statement ctx (s : statement) =
       | Some (exit, result), _ ->
           (match result, e with
            | Some r, _ -> (
-               let v = expression ctx e in
-               match r, v with
-               | Integer_register r, Known n -> ignore (Ir.constant ~into:r ctx.ir n)
-               | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
-               | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v))
+               moved_into ctx r (expression ctx e))
            | None, Undefined -> ()
            | None, e -> effect ctx e);
           ended ctx (Jump exit)
@@ -772,7 +820,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
-        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer or a boolean (X3)" (Some p.position))
+        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean or a string (X3)" (Some p.position))
       (Long_lists.combine kinds definition.parameters.names)
   in
   let result =
@@ -781,7 +829,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
     | Value shape -> (
         match class_of_kind (Value_kind.of_shape shape) with
         | Some c -> Some c
-        | None -> refuse "a function's result of a kind other than an integer or a boolean (X3)" position)
+        | None -> refuse "a function's result of a kind other than an integer, a boolean or a string (X3)" position)
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 
@@ -837,7 +885,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
     Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
     List.iteri
       (fun i c ->
-        let local = match Ir.parameter ctx.ir c i with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r in
+        let local = local_of_register (Ir.parameter ctx.ir c i) in
         Hashtbl.replace ctx.locals (Binding.to_int (Binding.nth definition.base i)) local)
       f.parameters;
     List.iter (statement ctx) definition.statements;
