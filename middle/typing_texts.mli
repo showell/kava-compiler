@@ -150,6 +150,9 @@ val bit_not_refusal : operand:Ast.expression -> Kava_types.shape -> string
 val typed_function_assigned_refusal : string -> string
 val step_refusal : text:string -> local:string -> Kava_types.shape -> string
 val typed_member_reach_refusal : text:string -> object_text:string -> string -> string
+(* One array given to two parameters of one call. *)
+val shared_arguments_refusal : function_name:string -> first:string -> second:string -> first_text:string -> second_text:string -> string
+
 val spread_parameters_refusal : string -> string
 (* A call with more arguments than its function declares parameters (no
    rest), at the first one past them (the x23 review's F1). *)

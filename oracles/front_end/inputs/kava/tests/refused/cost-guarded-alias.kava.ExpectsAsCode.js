@@ -1,4 +1,4 @@
-// refused: cost: the loop at line 6 walks `a.length`, tied to `c`, another parameter its body may grow at line 8, which a call may pass the walked array for, so kava can't bound its trips by the claim `a.length`: grow a fresh array instead, and walk it after the loop (line 6, column 3)
+// refused: type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one (line 16, column 16)
 function g(a       , b       )                            {
   const n0 = a.length;
   const c = b;

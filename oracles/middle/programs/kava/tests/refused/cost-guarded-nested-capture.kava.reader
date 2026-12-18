@@ -1,43 +1,43 @@
 kava-reader 1
 file	"cost-guarded-nested-capture.kava"
 strip_edits	14
-strip_edits	0	{start=301, end=308, text=""}
-strip_edits	1	{start=311, end=318, text=""}
-strip_edits	2	{start=319, end=324, text=""}
-strip_edits	3	{start=324, end=346, text=""}
-strip_edits	4	{start=379, end=384, text=""}
-strip_edits	5	{start=402, end=407, text=""}
-strip_edits	6	{start=515, end=521, text=""}
-strip_edits	7	{start=556, end=563, text=""}
-strip_edits	8	{start=564, end=570, text=""}
-strip_edits	9	{start=594, end=662, text=""}
-strip_edits	10	{start=676, end=683, text=""}
-strip_edits	11	{start=684, end=689, text=""}
-strip_edits	12	{start=689, end=712, text=""}
-strip_edits	13	{start=737, end=801, text=""}
+strip_edits	0	{start=222, end=229, text=""}
+strip_edits	1	{start=232, end=239, text=""}
+strip_edits	2	{start=240, end=245, text=""}
+strip_edits	3	{start=245, end=267, text=""}
+strip_edits	4	{start=300, end=305, text=""}
+strip_edits	5	{start=323, end=328, text=""}
+strip_edits	6	{start=436, end=442, text=""}
+strip_edits	7	{start=477, end=484, text=""}
+strip_edits	8	{start=485, end=491, text=""}
+strip_edits	9	{start=515, end=583, text=""}
+strip_edits	10	{start=597, end=604, text=""}
+strip_edits	11	{start=605, end=610, text=""}
+strip_edits	12	{start=610, end=633, text=""}
+strip_edits	13	{start=658, end=722, text=""}
 checked_edits	22
-checked_edits	0	{start=301, end=308, text=""}
-checked_edits	1	{start=311, end=318, text=""}
-checked_edits	2	{start=319, end=324, text=""}
-checked_edits	3	{start=325, end=325, text="/* "}
-checked_edits	4	{start=346, end=346, text=" */"}
-checked_edits	5	{start=379, end=384, text=""}
-checked_edits	6	{start=389, end=389, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-guarded-nested-capture.kava, line 4)\");"}
-checked_edits	7	{start=402, end=407, text=""}
-checked_edits	8	{start=515, end=521, text=""}
-checked_edits	9	{start=556, end=563, text=""}
-checked_edits	10	{start=564, end=570, text=""}
-checked_edits	11	{start=488, end=494, text="{ const result ="}
-checked_edits	12	{start=497, end=497, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 2)\"); return result; }"}
-checked_edits	13	{start=592, end=592, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 2)\"); } "}
-checked_edits	14	{start=594, end=600, text="function $kava_size_g"}
-checked_edits	15	{start=676, end=683, text=""}
-checked_edits	16	{start=684, end=689, text=""}
-checked_edits	17	{start=690, end=690, text="/* "}
-checked_edits	18	{start=712, end=712, text=" */"}
-checked_edits	19	{start=717, end=723, text="{ const result ="}
-checked_edits	20	{start=734, end=734, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 20)\"); return result; }"}
-checked_edits	21	{start=737, end=743, text="function $kava_size_f"}
+checked_edits	0	{start=222, end=229, text=""}
+checked_edits	1	{start=232, end=239, text=""}
+checked_edits	2	{start=240, end=245, text=""}
+checked_edits	3	{start=246, end=246, text="/* "}
+checked_edits	4	{start=267, end=267, text=" */"}
+checked_edits	5	{start=300, end=305, text=""}
+checked_edits	6	{start=310, end=310, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-guarded-nested-capture.kava, line 4)\");"}
+checked_edits	7	{start=323, end=328, text=""}
+checked_edits	8	{start=436, end=442, text=""}
+checked_edits	9	{start=477, end=484, text=""}
+checked_edits	10	{start=485, end=491, text=""}
+checked_edits	11	{start=409, end=415, text="{ const result ="}
+checked_edits	12	{start=418, end=418, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 2)\"); return result; }"}
+checked_edits	13	{start=513, end=513, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 2)\"); } "}
+checked_edits	14	{start=515, end=521, text="function $kava_size_g"}
+checked_edits	15	{start=597, end=604, text=""}
+checked_edits	16	{start=605, end=610, text=""}
+checked_edits	17	{start=611, end=611, text="/* "}
+checked_edits	18	{start=633, end=633, text=" */"}
+checked_edits	19	{start=638, end=644, text="{ const result ="}
+checked_edits	20	{start=655, end=655, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-guarded-nested-capture.kava, line 20)\"); return result; }"}
+checked_edits	21	{start=658, end=664, text="function $kava_size_f"}
 body_wraps	0
 uses	52
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -116,8 +116,8 @@ sites	2	{index=124, kind=Called("from")}
 sites	3	{index=184, kind=Called("from")}
 sites	4	{index=205, kind=Called("log")}
 cost_claims	2
-cost_claims	0	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=17, line=2, column=37}, body=Framed({open=348, close=592}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
-cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=157, line=20, column=28}, body=Framed({open=714, close=735}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=20, index=149}], result_said=true, bound_to=""}
+cost_claims	0	{name="g", claim={over=Over({class=Linear, size={text="a.length", terms=[Plain({root="a", measure=Length})]}}), token=17, line=2, column=37}, body=Framed({open=269, close=513}), kind=Function, parameters=[{name=Named("a"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("b"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
+cost_claims	1	{name="f", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=157, line=20, column=28}, body=Framed({open=635, close=656}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=20, index=149}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"g"

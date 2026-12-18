@@ -2583,6 +2583,31 @@ let () =
     "typing 1:1 wrong: `own` on a result of a number does nothing, since a scalar is copied: drop it, `): number`";
   ()
 
+(* ---- One array given to two parameters of one call (Steve 12-17, the x86 X3 design's Q2) ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let g = "function g(a: i64[], b: i64[]): i64 {\n  b.push(1);\n  return a.length;\n}\n" in
+  same_text "one array given twice is refused at the second"
+    (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, xs));\n"))
+    "typing 6:19 type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one";
+  same_text "near miss: two arrays" (outcome (g ^ "const xs: i64[] = [1];\nconst ys: i64[] = [2];\nconsole.log(g(xs, ys));\n")) "accepted";
+  same_text "near miss: a copy" (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, [...xs]));\n")) "accepted";
+  let h = "type R = { items: i64[] };\nfunction h(r: R, b: i64[]): i64 {\n  b.push(1);\n  return r.items.length;\n}\n" in
+  same_text "a record and the array it holds are one array"
+    (outcome (h ^ "const r: R = { items: [1] };\nconsole.log(h(r, r.items));\n"))
+    "typing 7:18 type: `h` is given one array twice: `r.items` (its parameter `b`) is, holds or is part of `r` (its parameter `r`): give the call two arrays, copying one (`[...xs]`), or give it one";
+  let rows = "function rows(lent a: i64[], lent b: i64[]): i64 {\n  return a.length + b.length;\n}\nown const grid: i64[][] = [[1], [2]];\n" in
+  same_text "near miss: two items of one array, their keys unknown" (outcome (rows ^ "console.log(rows(lent grid[0], lent grid[1]));\n")) "accepted";
+  same_text "near miss: a record of numbers given twice holds no array"
+    (outcome "type V = { x: number, y: number };\nfunction dot(a: V, b: V): number {\n  return a.x * b.x + a.y * b.y;\n}\nconst v: V = { x: 1, y: 2 };\nconsole.log(dot(v, v));\n")
+    "accepted";
+  ()
+
 (* ---- B: the loan f(lent xs[i]) (docs/ITEM_LOANS.md, B): each refusal beside its fix, and the forms that compose ---- *)
 
 let () =

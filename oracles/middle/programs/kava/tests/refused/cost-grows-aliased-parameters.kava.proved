@@ -1,26 +1,2 @@
 kava-proved 1
-judged	true
-traps	2
-trap	0	6	5	Compound("+=")	i64
-trap	1	7	23	Overflow	i64
-declared-fields	0
-bindings	6
-binding	0	2	12	Items(i64)
-binding	1	2	22	Items(i64)
-binding	2	3	9	i64
-binding	3	4	7	i64
-binding	4	5	14	i64
-binding	5	14	12	Items(i64)
-expressions	9
-expression	0	3	15	Member	i64
-expression	1	6	5	Binary	i64
-expression	2	7	10	Member	i64
-expression	3	7	18	Binary	boolean
-expression	4	7	23	Binary	i64
-expression	5	7	35	Call	i64
-expression	6	15	11	Call	i64
-expression	7	20	14	Call	i64
-expression	8	20	15	ArrayLit	Items(i64)
-signatures	2
-signature	0	2	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
-signature	1	14	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]
+refused	typing	15	16	type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one

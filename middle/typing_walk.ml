@@ -1947,6 +1947,77 @@ and arity_held (state : State.t) ~function_name ~variable ~(arguments : Ast.elem
   | None -> ()
 
 (* A call of a function the program declares. *)
+(* No two arguments of a call give its typed parameters one array (Steve
+   12-17, the x86 X3 design's Q2: "There's almost never a reason to pass the
+   same array twice"): one argument's places (Ownership_freeze.reached) a
+   path that starts another's, the same array or a value holding it. Only
+   an argument that names a place (a name, a field, an item) is judged: a
+   fresh value, `[...xs]` or a call's answer, is a new array. And only
+   one whose type is an array or may hold one (a record's field, a
+   Map's value, at any depth) is judged, so `dot(v, v)` of a record of
+   numbers stays; one whose places are Undecided is passed by. Two items
+   (`xs[i]`, `xs[j]`) are never judged one place, as their keys aren't
+   known; an array and an item of it are. A backend
+   may then treat two array parameters as two arrays. *)
+and shared_arguments_held (state : State.t) ~function_name ~(arguments : Ast.element list) ~filled ~at =
+  (* An argument that names a place: a name, a field or an item of one. A
+     fresh value (a literal, a copy, a call's answer) is a new array. *)
+  let rec is_place (code : Ast.expression) : bool =
+    match code with
+    | Name _ -> true
+    | Member { receiver; _ } | Index { receiver; _ } -> is_place receiver
+    | _ -> false
+  in
+  let rec may_hold_array (shape : Kava_types.shape) : bool =
+    match shape with
+    | Array_of _ -> true
+    | Record fields -> List.exists (fun (_, field) -> may_hold_array field) fields
+    | Map_of (_, value) -> may_hold_array value
+    | Number | Whole _ | Text | Boolean | Big | Set_of _ | Instance _ | Union _ -> false
+  in
+  let rec starts (a : Ownership_freeze.step list) (b : Ownership_freeze.step list) : bool =
+    match (a, b) with
+    | [], _ -> true
+    | Ownership_freeze.Field x :: a, Ownership_freeze.Field y :: b -> String.equal x y && starts a b
+    | _ :: _, _ :: _ -> false
+    | _ :: _, [] -> false
+  in
+  let held =
+    List.rev
+      (List.fold_left2
+         (fun found (argument : Ast.element) (typed : Typing_shapes.parameter_types option) ->
+           match (argument, typed) with
+           | Single value, Some { name = parameter; shape = Some shape; is_rest = false } when may_hold_array shape -> (
+             if not (is_place value) then found
+             else match Ownership_freeze.reached value with Paths (_ :: _ as paths) -> (value, parameter, paths) :: found | _ -> found)
+           | _ -> found)
+         [] arguments filled)
+  in
+  (* The earlier arguments' places, by their root's binding. *)
+  let by_root = Hashtbl.create 8 in
+  let rec check = function
+    | [] -> ()
+    | (value, parameter, paths) :: rest -> (
+      let clash (root, steps) =
+        List.find_opt
+          (fun (earlier, _, _) -> starts steps earlier || starts earlier steps)
+          (Option.value ~default:[] (Hashtbl.find_opt by_root (Binding.to_int root)))
+      in
+      match List.find_map clash paths with
+      | Some (_, first_value, first) ->
+        State.refused state
+          (match first_place value with Some place -> place | None -> at)
+          (Typing_texts.shared_arguments_refusal ~function_name ~first ~second:parameter ~first_text:(spelling first_value) ~second_text:(spelling value))
+      | None ->
+        List.iter
+          (fun (root, steps) ->
+            let key = Binding.to_int root in
+            Hashtbl.replace by_root key ((steps, value, parameter) :: Option.value ~default:[] (Hashtbl.find_opt by_root key)))
+          paths;
+        check rest)
+  in
+  check held
+
 and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.function_types) ~(arguments : Ast.element list) ~at =
   let filled = Typing_shapes.filled_parameters signature (List.length arguments) in
   List.iter2
@@ -1967,6 +2038,7 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
         in
         untyped_reached state ~values:[ argument ] ~place)
     arguments filled;
+  shared_arguments_held state ~function_name ~arguments ~filled ~at;
   List.iteri
     (fun index (parameter : Typing_shapes.parameter_types) ->
       match parameter with

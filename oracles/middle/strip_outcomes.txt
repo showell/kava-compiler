@@ -481,7 +481,7 @@ oracles/middle/programs/kava/tests/refused/cost-fresh-self-concat.kava	a later l
 oracles/middle/programs/kava/tests/refused/cost-fresh-self-counter.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-fresh-splice.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-grown-string.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-aliased-parameters.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-grows-aliased-parameters.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-grows-captured.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-grows-default-parameter.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-grows-for-of.kava	a later layer's: cost
@@ -498,8 +498,8 @@ oracles/middle/programs/kava/tests/refused/cost-grows-rest-target.kava	a later l
 oracles/middle/programs/kava/tests/refused/cost-grows-three-calls-down.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-grows-through-field.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-grows-walked.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-guarded-alias.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-guarded-nested-capture.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-guarded-alias.kava	refused alike
+oracles/middle/programs/kava/tests/refused/cost-guarded-nested-capture.kava	refused alike
 oracles/middle/programs/kava/tests/refused/cost-guarded-prefix-length.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-halving-power-range.kava	a later layer's: cost
 oracles/middle/programs/kava/tests/refused/cost-halving-stands-still.kava	a later layer's: cost

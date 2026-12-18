@@ -550,6 +550,13 @@ let step_refusal ~text ~local shape = "`" ^ text ^ "` steps a number, and `" ^ l
 let typed_member_reach_refusal ~text ~object_text method_name =
   "`" ^ text ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ method_name ^ "`, which this call could reach: type `" ^ object_text ^ "`"
 
+(* Two arguments of one call that reach one array (Steve 12-17:
+   "I think we should just refuse this. There's almost never a reason to
+   pass the same array twice"). *)
+let shared_arguments_refusal ~function_name ~first ~second ~first_text ~second_text =
+  "`" ^ function_name ^ "` is given one array twice: `" ^ second_text ^ "` (its parameter `" ^ second ^ "`) is, holds or is part of `" ^ first_text
+  ^ "` (its parameter `" ^ first ^ "`): give the call two arrays, copying one (`[...xs]`), or give it one"
+
 let spread_parameters_refusal function_name = "a spread can't give `" ^ function_name ^ "`'s typed parameters their values: pass each one"
 
 let extra_argument_refusal ~function_name ~parameters ~arguments =
