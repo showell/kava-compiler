@@ -10,7 +10,7 @@
 (* The oracle layers' folders, each holding outputs keyed by program. *)
 let layer_folders = [ "oracles/middle/programs/"; "oracles/wasm/programs/"; "oracles/vm/programs/"; "oracles/front_end/inputs/"; "oracles/programs-extra/inputs/" ]
 
-let find_from text sub =
+let first_index text sub =
   let n = String.length text and m = String.length sub in
   let rec at i = if i + m > n then None else if String.sub text i m = sub then Some i else at (i + 1) in
   at 0
@@ -19,7 +19,7 @@ let find_from text sub =
    repository's root as the caller names it ("" from the root, "../" from a
    test's folder) and the key. *)
 let split path =
-  List.find_map (fun folder -> Option.map (fun i -> (String.sub path 0 i, String.sub path (i + String.length folder) (String.length path - i - String.length folder))) (find_from path folder)) layer_folders
+  List.find_map (fun folder -> Option.map (fun i -> (String.sub path 0 i, String.sub path (i + String.length folder) (String.length path - i - String.length folder))) (first_index path folder)) layer_folders
 
 let key path = match split path with Some (_, key) -> key | None -> invalid_arg ("Corpus.key: no layer's folder in " ^ path)
 
