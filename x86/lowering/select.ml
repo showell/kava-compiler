@@ -89,7 +89,9 @@ let argument_registers = Register.[ Rdi; Rsi; Rdx; Rcx; R8; R9 ]
 let return_label part = part ^ ".return"
 
 let jump_condition (c : Ir.comparison) : condition =
-  match c with Equal -> E | Unequal -> Ne | Less -> L | Less_or_equal -> Le | Greater -> G | Greater_or_equal -> Ge
+  match c with
+  | Equal -> E | Unequal -> Ne | Less -> L | Less_or_equal -> Le | Greater -> G | Greater_or_equal -> Ge
+  | Below -> B | Below_or_equal -> Be | Above -> A | Above_or_equal -> Ae
 
 let inverted (c : condition) : condition =
   match c with
@@ -612,7 +614,8 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 | Greater -> emit (ucomisd a b); set A d
                 | Greater_or_equal -> emit (ucomisd a b); set Ae d
                 | Equal -> both E Np And
-                | Unequal -> both Ne P Or)
+                | Unequal -> both Ne P Or
+                | Below | Below_or_equal | Above | Above_or_equal -> failwith "x86 bug: an unsigned comparison of doubles")
             | Double_truth (d, a) ->
                 (* a against 0: ZF set for 0, -0 and NaN (unordered), so setne. *)
                 let d = Ir.boolean_number d and a = Ir.double_number a and zero = double_temporary () in
@@ -622,7 +625,55 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movzx_r32_r8 (m d, m d)))
             | Double_of_integer (d, a) ->
                 let d = Ir.double_number d and a = Ir.integer_number a in
-                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Cvtsi2sd (m d, m a))))
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Cvtsi2sd (m d, m a)))
+            | Word_bitwise (op, d, a, b) -> (
+                let d = Ir.integer_number d in
+                let b =
+                  (* d = a op d: b kept in a temporary before d is written. *)
+                  match operand b with
+                  | Virtual r when r = d && Ir.integer_number a <> d ->
+                      let t = temporary () in
+                      emit (move t d);
+                      Virtual t
+                  | b -> b
+                in
+                emit (move d (Ir.integer_number a));
+                let shift s =
+                  match b with
+                  | Virtual r ->
+                      emit (into_fixed Register.Rcx r);
+                      emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift_cl (s, m d)))
+                  | Immediate n ->
+                      let count = Int32.to_int n land 63 in
+                      if count <> 0 then emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift_ri (s, m d, count)))
+                in
+                match op with
+                | Word_and -> emit (alu And d b)
+                | Word_or -> emit (alu Or d b)
+                | Word_shift_left -> shift Shl
+                | Word_shift_right -> shift Shr
+                | Word_shift_right_signed -> shift Sar)
+            | High_product (d, a, b) ->
+                (* mul: rdx:rax = rax * b, unsigned; the high half in rdx. *)
+                let d = Ir.integer_number d and a = Ir.integer_number a and b = Ir.integer_number b in
+                emit (into_fixed Register.Rax a);
+                emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Mul (m b)));
+                emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rdx) (fun m -> Mov_rr (m d, Register.Rdx)))
+            | Table_word { destination; label; index; word } ->
+                (* At most two virtual registers an instruction: the table's
+                   address, 2 index, then the entry's address, then the word. *)
+                let d = Ir.integer_number destination and i = Ir.integer_number index in
+                let base = temporary () and at = temporary () in
+                emit (instruction ~defs:[ base ] (fun m -> Lea (m base, Rip_label label)));
+                emit (instruction ~uses:[ i ] ~defs:[ at ] (fun m -> Lea (m at, Memory { base = Some (m i); index = Some (m i, 1); displacement = 0l })));
+                emit (instruction ~uses:[ base; at ] ~defs:[ at ] (fun m -> Lea (m at, Memory { base = Some (m base); index = Some (m at, 8); displacement = 0l })));
+                emit (instruction ~uses:[ at ] ~defs:[ d ] (fun m -> Load (m d, X86_instr.at ~displacement:(Int32.of_int (8 * word)) (m at))))
+            | Integer_of_double (d, a) ->
+                let d = Ir.integer_number d and a = Ir.double_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Cvttsd2si (m d, m a)))
+            | Double_bits (d, a) ->
+                let d = Ir.integer_number d and a = Ir.double_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Movq_of_xmm (m d, m a))))
           b.instructions;
         let jump_unless_next l = if following <> Some l then emit (fixed (Jmp (block_label l))) in
         let successors =

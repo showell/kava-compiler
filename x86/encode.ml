@@ -140,7 +140,7 @@ let operands (i : X86_instr.t) : (Register.t * bool) list =
   | Movsd_load (x, a) | Movsd_store (a, x) -> addressed [ xmm x ] a
   | Cvtsi2sd (x, r) | Movq_to_xmm (x, r) | Cvttsd2si (r, x) | Movq_of_xmm (r, x) -> [ xmm x; gp r ]
   | Mov_r32_imm (r, _) | Mov_r64_simm (r, _) | Movabs (r, _) | Alu_ri (_, r, _) | Alu32_ri (_, r, _) | Neg r | Neg32 r | Not32 r
-  | Shift_cl (_, r) | Shift32_cl (_, r) | Shift_ri (_, r, _) | Shift32_ri (_, r, _) | Idiv r | Setcc (_, r) | Push r | Pop r -> [ gp r ]
+  | Shift_cl (_, r) | Shift32_cl (_, r) | Shift_ri (_, r, _) | Shift32_ri (_, r, _) | Idiv r | Mul r | Setcc (_, r) | Push r | Pop r -> [ gp r ]
   | Mov_rr (d, s) | Alu_rr (_, d, s) | Imul_rr (d, s) | Imul_rri (d, s, _) | Alu32_rr (_, d, s) | Imul32_rr (d, s) | Imul32_rri (d, s, _)
   | Test_rr (d, s) | Movsxd (d, s) | Mov32_rr (d, s) | Movzx_r32_r8 (d, s) | Cmov (_, d, s) -> [ gp d; gp s ]
   | Load (r, a) | Store (a, r) | Lea (r, a) | Load_byte (r, a) | Store_byte (a, r) -> addressed [ gp r ] a
@@ -179,6 +179,7 @@ let instruction (i : X86_instr.t) : encoded =
    | Shift32_ri (s, r, n) -> shift_immediate b fixups ~w:false ~bits:32 s r n
    | Cqo -> Buffer.add_string b "\x48\x99"
    | Idiv r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:7 (Direct r)
+   | Mul r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:4 (Direct r)
    | Movsxd (dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x63 ] ~reg:(Register.number dst) (Direct src)
    | Mov32_rr (dst, src) -> modrm_form b fixups ~w:false ~opcode:[ 0x89 ] ~reg:(Register.number src) (Direct dst)
    | Setcc (c, r) -> modrm_form ~byte_rex:(Register.byte_needs_rex r) b fixups ~w:false ~opcode:[ 0x0F; 0x90 + condition_number c ] ~reg:0 (Direct r)

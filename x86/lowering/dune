@@ -5,5 +5,5 @@
 ; pipeline; Refusals the one home of "not compiled yet".
 (library
  (name x86_lowering)
- (libraries lowering_facts x86_backend middle compiler)
+ (libraries lowering_facts x86_backend number_table middle compiler)
  (flags (:standard -open Middle -open Lowering_facts -open X86_backend -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

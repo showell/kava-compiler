@@ -134,6 +134,7 @@ let cases : case list =
           [
             [ both (Neg r) ("neg " ^ q) ("neg " ^ q); both (Neg32 r) ("neg " ^ d) ("neg " ^ d); both (Not32 r) ("not " ^ d) ("not " ^ d);
               both (Idiv r) ("idiv " ^ q) ("idiv " ^ q);
+              both (Mul r) ("mul " ^ q) ("mul " ^ q);
               both (Setcc (E, r)) ("sete " ^ Register.name8 r) ("sete " ^ Register.name8 r);
               both (Movzx_r32_r8 (Register.Rax, r)) ("movzx eax, " ^ Register.name8 r) ("movzx eax," ^ Register.name8 r);
               both (Movzx_r32_r8 (r, Register.Rcx)) ("movzx " ^ d ^ ", cl") ("movzx " ^ d ^ ",cl");

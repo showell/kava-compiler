@@ -1,0 +1,7 @@
+; Schubfach's table of powers of ten (number_table.ml), a leaf library:
+; data each backend's number text reads (wasm's Number_shortest and
+; Number_text, x86's Number_text), so it has one home and depends on
+; nothing (the standard library alone), as stop_texts/ does.
+(library
+ (name number_table)
+ (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

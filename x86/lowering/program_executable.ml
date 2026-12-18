@@ -31,7 +31,7 @@ type outcome = Compiled of executable | Kava_refused of string | Lowering_refuse
 
 let supported =
   "x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, \
-   wrapI32 and Math's integer methods, numbers (IEEE's arithmetic, comparisons, truth, steps and compound assignments, an i32 widened, toNumber), strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, numbers, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), process.argv, toI32 and toI64 of Number(s), a string's slice, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings"
+   wrapI32 and Math's integer methods, numbers (IEEE's arithmetic, comparisons, truth, steps and compound assignments, an i32 widened, toNumber), strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, numbers, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), process.argv, toI32 and toI64 of Number(s), a string's slice, if, while, do, for, switch, break, continue, return, calls of the program's functions, String(x), and console.log of integers, booleans, strings and numbers"
 
 (* A refusal's text, as the wasm lowering's (Lower_refusals.text) reads. *)
 let refusal_text (r : refusal) =
@@ -112,7 +112,13 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
         Instruction (Movabs (Select.range_span, 0x3FFFFFFFFFFFFEL));
       ]
   in
-  let functions = Long_lists.map (fun (name, graph) -> function_code name graph) program.functions in
+  (* rt.number_text (Number_text's graph) and its table, when a part calls it. *)
+  let calls_number_text (g : Ir.graph) : bool =
+    List.exists (fun (b : Ir.block) -> List.exists (function Ir.Call { callee; _ } -> callee = Number_text.name | _ -> false) b.instructions) g.blocks
+  in
+  let numbers_written : bool = calls_number_text program.entry || List.exists (fun (_, g) -> calls_number_text g) program.functions in
+  let routine_graphs = if numbers_written then [ (Number_text.name, Number_text.graph ()) ] else [] in
+  let functions = Long_lists.map (fun (name, graph) -> function_code name graph) (Long_lists.append program.functions routine_graphs) in
   let code (c, _, _, _) = c and texts (_, t, _, _) = t in
   let parts = ([], [], selected, stub_branches selected allocation.items) :: functions in
   let words = Long_lists.map (fun word -> Assembly.Bss (word, 8)) program.words in
@@ -122,7 +128,7 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines ?heap_cap (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts ];
+           [ Runtime.routines ?heap_cap (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])

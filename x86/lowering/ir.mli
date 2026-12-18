@@ -55,7 +55,12 @@ type arithmetic = Add | Subtract | Multiply
    is its low 5 bits. *)
 type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
-type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+(* Signed, then unsigned (the runtime's graphs: Number_text). *)
+type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal | Below | Below_or_equal | Above | Above_or_equal
+
+(* The 64-bit bitwise operations of a runtime graph (Number_text), no
+   check; a shift's count is its low 6 bits. *)
+type word_bitwise = Word_and | Word_or | Word_shift_left | Word_shift_right | Word_shift_right_signed
 
 (* A number's arithmetic, IEEE's (JavaScript's), no check. *)
 type double_arithmetic = Double_add | Double_subtract | Double_multiply | Double_divide
@@ -156,6 +161,11 @@ type instruction = private
   | Double_compare of boolean * comparison * double * double  (* d = a op b, JavaScript's: false for NaN on either side, but !== true *)
   | Double_truth of boolean * double  (* d = a's truth: false for 0, -0 and NaN *)
   | Double_of_integer of double * integer  (* d = the integer as a double, exact *)
+  | Word_bitwise of word_bitwise * integer * integer * source  (* d = a op b, 64 bits *)
+  | High_product of integer * integer * integer  (* d = the high 64 bits of a * b, unsigned *)
+  | Table_word of { destination : integer; label : string; index : integer; word : int }  (* d = the 8 bytes at [label] + 16 index + 8 word: a table of pairs in the read-only image *)
+  | Integer_of_double of integer * double  (* d = a truncated (cvttsd2si: 2^63's bits when outside) *)
+  | Double_bits of integer * double  (* d = a's 64 bits *)
 
 type terminator =
   | Jump of label
@@ -301,6 +311,14 @@ val double_negated : t -> double -> double
 val double_compare : t -> comparison -> double -> double -> boolean
 val double_truth : t -> double -> boolean
 val double_of_integer : t -> integer -> double
+
+(* A runtime graph's word operations (Number_text): raw machine words, no
+   kava rule, no check. *)
+val word_bitwise : ?into:integer -> t -> word_bitwise -> integer -> source -> integer
+val high_product : t -> integer -> integer -> integer
+val table_word : t -> label:string -> index:integer -> word:int -> integer
+val integer_of_double : t -> double -> integer
+val double_bits : t -> double -> integer
 
 (* The graph built: every block ended (a block still open is the
    builder's bug). *)

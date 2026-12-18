@@ -13,8 +13,9 @@
 ; wasm/roc/Wasm.roc's and Names.roc's expects) and by
 ; scripts/wasm_validate.shale (node's WebAssembly.validate and runs).
 ; Wrapped, so its short names (Code, Encode, Leb) stay inside it. It
-; depends on the standard library and stop_texts (kava's stop texts) alone.
+; depends on the standard library, stop_texts (kava's stop texts) and
+; number_table (Schubfach's powers of ten) alone.
 (library
  (name wasm_backend)
- (libraries stop_texts)
+ (libraries stop_texts number_table)
  (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

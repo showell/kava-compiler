@@ -403,12 +403,12 @@ end
 -- that names lowering_facts and is named by it is a cycle dune refuses.
 -- wasm/: the front end, the middle, the lowering's facts and its own
 -- encoder and runtime (`wasm_backend`, which wasm/lowering builds on).
-const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend", "stop_texts"}
+const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend", "stop_texts", "number_table"}
 -- lowering_facts/: the front end and the middle alone.
 const FACTS_LIBRARIES = {"compiler", "middle"}
 -- x86/: the front end, the middle, the lowering's facts and its own
 -- encoder and runtime (`x86_backend`, which x86/lowering builds on).
-const X86_LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend", "stop_texts"}
+const X86_LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend", "stop_texts", "number_table"}
 function library_allowed(allowed, name)
   for a in allowed do if a == name then return true end end
   return false
@@ -519,6 +519,7 @@ function x86_checks(misses)
     {script = "scripts/x86_encodings.shale", lines = {{name = "X86_ENCODINGS", label = "X86 ENCODINGS: "}}},
     {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = derived_x86_runs()}, {name = "X86_CENSUS", line = derived_x86_census()}}},
     {script = "scripts/x86_hot_loop.shale", lines = {{name = "X86_HOT_LOOP", line = X86_HOT_LOOP}}},
+    {script = "scripts/x86_number_text.shale", lines = {{name = "X86_NUMBER_TEXT", label = "X86 NUMBER TEXT: "}}},
   }
   for check in x86_scripts do
     local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})

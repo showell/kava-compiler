@@ -52,6 +52,7 @@ type t =
   | Shift32_ri of shift * Register.t * int  (* 1 to 31: D1 /n or C1 /n ib *)
   | Cqo  (* rdx:rax from rax's sign: REX.W 99 *)
   | Idiv of Register.t  (* rdx:rax / r, quotient in rax, remainder in rdx (64 bits): REX.W F7 /7 *)
+  | Mul of Register.t  (* rdx:rax = rax * r, unsigned (64 bits): REX.W F7 /4 *)
   | Movsxd of Register.t * Register.t  (* dst = src's low 32 bits sign-extended: REX.W 63 /r *)
   | Mov32_rr of Register.t * Register.t  (* dst = src's low 32 bits zero-extended: 89 /r *)
   | Setcc of condition * Register.t  (* the low byte of r = 1 when the condition holds, else 0: 0F 90+cc /0; a REX prefix for spl, bpl, sil and dil, which without one are ah, ch, dh and bh *)

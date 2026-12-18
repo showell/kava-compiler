@@ -18,7 +18,9 @@ type arithmetic = Add | Subtract | Multiply
 
 type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
-type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal | Below | Below_or_equal | Above | Above_or_equal
+
+type word_bitwise = Word_and | Word_or | Word_shift_left | Word_shift_right | Word_shift_right_signed
 
 type double_arithmetic = Double_add | Double_subtract | Double_multiply | Double_divide
 
@@ -103,6 +105,11 @@ type instruction =
   | Double_compare of boolean * comparison * double * double
   | Double_truth of boolean * double
   | Double_of_integer of double * integer
+  | Word_bitwise of word_bitwise * integer * integer * source
+  | High_product of integer * integer * integer
+  | Table_word of { destination : integer; label : string; index : integer; word : int }
+  | Integer_of_double of integer * double
+  | Double_bits of integer * double
 
 type terminator = Jump of label | Branch of boolean * label * label | Exit | Return of register option
 
@@ -260,6 +267,12 @@ let double_negated t a = let d = fresh_double t in add t (Double_negated (d, a))
 let double_compare t op a b = let d = fresh t in add t (Double_compare (d, op, a, b)); d
 let double_truth t a = let d = fresh t in add t (Double_truth (d, a)); d
 let double_of_integer t a = let d = fresh_double t in add t (Double_of_integer (d, a)); d
+
+let word_bitwise ?into t op a b = let d = destination t into in add t (Word_bitwise (op, d, a, b)); d
+let high_product t a b = let d = fresh t in add t (High_product (d, a, b)); d
+let table_word t ~label ~index ~word = let d = fresh t in add t (Table_word { destination = d; label; index; word }); d
+let integer_of_double t a = let d = fresh t in add t (Integer_of_double (d, a)); d
+let double_bits t a = let d = fresh t in add t (Double_bits (d, a)); d
 
 let finished t =
   (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d left open" b.open_label) | None -> ());

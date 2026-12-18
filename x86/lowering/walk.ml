@@ -222,6 +222,23 @@ let rec writes (e : expression) : bool =
   | Conditional (a, b, c) -> writes a || writes b || writes c
   | _ -> false
 
+(* Whether [e] is a number: typing's kind, or an expression typing leaves
+   untyped that is made of number literals and + - * / alone (`-1.5`,
+   `3 / 2 * 2`, `-0`), which JavaScript computes as a number (the step 7
+   review's gap). *)
+let rec is_number facts (e : expression) : bool =
+  match Node_kinds.natural facts e with
+  | Some Value_kind.Number -> true
+  | Some _ -> false
+  | None -> (
+      match e with
+      | Number _ -> true
+      | Unary { operator = Negate | Plus; operand; _ } -> is_numeric facts operand
+      | Binary { operator = Add | Subtract | Multiply | Divide; left; right; _ } -> is_numeric facts left && is_numeric facts right
+      | _ -> false)
+
+and is_numeric facts (e : expression) : bool = Node_kinds.natural facts e = Some Value_kind.Integer || is_number facts e
+
 (* [v] copied into a fresh register, so a later write of what it read
    leaves it. *)
 let copied ctx (v : value) : value =
@@ -356,10 +373,10 @@ let rec expression ctx (e : expression) : value =
       | _ -> refuse "a number (f64)" (expression_place e))
   | Name ("Infinity", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.infinity)
   | Name ("NaN", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.nan)
-  | Unary { operator = Negate; operand; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
+  | Unary { operator = Negate; operand; _ } when is_number facts e ->
       Dbl (Ir.double_negated ctx.ir (as_double ctx (expression ctx operand)))
-  | Unary { operator = Plus; operand; _ } when Node_kinds.natural facts e = Some Value_kind.Number -> Dbl (as_double ctx (expression ctx operand))
-  | Binary { operator = (Add | Subtract | Multiply | Divide) as operator; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
+  | Unary { operator = Plus; operand; _ } when is_number facts e -> Dbl (as_double ctx (expression ctx operand))
+  | Binary { operator = (Add | Subtract | Multiply | Divide) as operator; left; right; _ } when is_number facts e ->
       (* IEEE's arithmetic, each side a number or an i32 widened. *)
       let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
       let b = as_double ctx (expression ctx right) in
@@ -582,6 +599,9 @@ let rec expression ctx (e : expression) : value =
            | Some trap -> Trap_census.kept ctx.census trap
            | None -> ());
           integer_only ctx a (fun () -> expression ctx a))
+  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
+      (* String(x): its text by kava's piece rule (a number's -0 is "0"). *)
+      Ref (piece ctx a (expression ctx a))
   | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       (* toNumber keeps its value (exact), its trap Kept, as wasm's. *)
       (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
@@ -736,15 +756,21 @@ and item_checked ctx position ~stored a i =
       Ir.trap_branch ctx.ir ctx.census trap ~message (Item_outside { index = i; array = a; stored })
 
 (* A piece of a string's `+` (kava's piece rule, LANGUAGE.md): a string
-   itself, an integer's decimal text, a boolean's "true" or "false"; a
-   number's text is X3's step 8. *)
+   itself, an integer's decimal text, a boolean's "true" or "false", a
+   number's text (rt.number_text: -0 is "0"). *)
 and piece ctx (operand : expression) (v : value) : Ir.reference =
   match Node_kinds.natural ctx.facts operand with
   | Some Value_kind.Text -> as_reference v
   | Some Value_kind.Integer -> Ir.integer_text ctx.ir (as_integer ctx v)
   | Some Value_kind.Boolean -> Ir.boolean_text ctx.ir (as_boolean v)
-  | Some Value_kind.Number -> refuse "a number's text in a string (X3)" (expression_place operand)
+  | Some Value_kind.Number -> number_text ctx (as_double ctx v)
   | _ -> refuse "a piece of a string other than a string, an integer or a boolean" (expression_place operand)
+
+(* A number's text, JavaScript's String(n) (Number_text's routine). *)
+and number_text ctx (d : Ir.double) : Ir.reference =
+  match Ir.call ctx.ir Number_text.name [ Double_register d ] ~result:(Some Reference_class) with
+  | Some (Reference_register r) -> r
+  | _ -> kava_bug "rt.number_text with no string"
 
 (* [run ()], where [e] is an integer: a number's or another kind's is X3's. *)
 and integer_only ctx e run : value =
@@ -881,8 +907,8 @@ and printed ctx (arguments : element list) position =
         (* A step's or an assignment's kind is its binding's (None here);
            the walk refuses any other kind where it reads one. *)
         (match Node_kinds.natural ctx.facts e with
-         | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) | None -> ()
-         | Some _ -> refuse "console.log of anything but integers, booleans and strings" (match expression_place e with Some p -> Some p | None -> Some position));
+         | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text | Value_kind.Number) | None -> ()
+         | Some _ -> refuse "console.log of anything but integers, booleans, strings and numbers" (match expression_place e with Some p -> Some p | None -> Some position));
         let v = expression ctx e in
         let v = if later then copied ctx v else v in
         values (`Value v :: acc) laters rest
@@ -897,7 +923,18 @@ and printed ctx (arguments : element list) position =
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
       | `Value (Ref r) -> flush (); Ir.print_string ctx.ir r
-      | `Value (Dbl _) -> refuse "console.log of a number (X3 step 8: its text)" (Some position)
+      | `Value (Dbl d) ->
+          (* console.log writes -0 as "-0" (node's inspect), where its text is "0". *)
+          flush ();
+          let negative_zero = Ir.compare ctx.ir Equal (Ir.double_bits ctx.ir d) (Register (Ir.constant ctx.ir Int64.min_int)) in
+          let zero_label = Ir.new_label ctx.ir and text_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+          Ir.terminate ctx.ir (Branch (negative_zero, zero_label, text_label));
+          Ir.place ctx.ir zero_label ~depth:ctx.depth;
+          Ir.print_text ctx.ir "-0";
+          Ir.terminate ctx.ir (Jump done_label);
+          Ir.place ctx.ir text_label ~depth:ctx.depth;
+          Ir.print_string ctx.ir (number_text ctx d);
+          place ctx done_label
       | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
@@ -1181,20 +1218,31 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
 (* The Math methods the walk compiles (math, below), integers' alone. *)
 let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul" ]
 
-(* Every Math method the walk doesn't compile, refused by name before the
-   walk asks any node's kind (wasm's Lower_refusals refuses them first too):
-   Node_kinds has no kind for one typing leaves unproved (Math.sign). *)
-let unknown_math_refused (statements : statement list) =
+(* The global functions the walk compiles by name. *)
+let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]
+
+(* Every builtin the walk doesn't compile, refused by name before the walk
+   asks any node's kind (wasm's Lower_refusals refuses them first too):
+   Node_kinds has no kind for a call typing leaves unproved (Math.sign,
+   isNaN, Number.isFinite). Math's methods but the walk's, any other global
+   function, and a method of any other global (Number, Object, JSON...)
+   but console.log. *)
+let unknown_builtins_refused (statements : statement list) =
   Tree_nodes.iter
     (function
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
         when not (List.mem key math_methods) ->
           refuse ("Math." ^ key) (Some at)
+      | Tree_nodes.An_expression (Call { callee = Member { receiver = Name (owner, (Global _ | Undeclared), _); key; position = at; _ }; _ })
+        when owner <> "Math" && not (owner = "console" && key = "log") ->
+          refuse (owner ^ "." ^ key) (Some at)
+      | Tree_nodes.An_expression (Call { callee = Name (name, (Global _ | Undeclared), at); _ }) when not (List.mem name global_functions) ->
+          refuse ("a call of " ^ name) (Some at)
       | _ -> ())
     statements
 
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) (statements : statement list) : program =
-  unknown_math_refused statements;
+  unknown_builtins_refused statements;
   let carried = Constant_bindings.carried_table () in
   let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
   let declared =

@@ -26,11 +26,12 @@
 
 const WHO = "scripts/product_purity_lint.shale"
 use("./ocaml_comments.shale")
-const FOLDERS = {"x86", "lowering_facts", "stop_texts"}
+const FOLDERS = {"x86", "lowering_facts", "stop_texts", "number_table"}
 -- The libraries the product's code under FOLDERS may link: the front end,
--- the middle, the lowering's facts, x86's own encoder and kava's stop texts
--- (stop_texts/, a leaf of strings, held to the same rules).
-const LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend", "stop_texts"}
+-- the middle, the lowering's facts, x86's own encoder, kava's stop texts
+-- (stop_texts/, a leaf of strings) and Schubfach's table (number_table/, a
+-- leaf of data), both held to the same rules.
+const LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend", "stop_texts", "number_table"}
 
 -- Whether [list] holds [item].
 function contains_item(list, item)

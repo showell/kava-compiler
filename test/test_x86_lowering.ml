@@ -268,8 +268,9 @@ let () =
   check "a trap in a function: its message and place, stdout before it"
     (ran "function square(x: i64): i64 {\n  return x * x;\n}\nconsole.log(square(3));\nconsole.log(square(4294967296));")
     "9\nkava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
-  check "refused: console.log of a number, until its text (X3 step 8)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "console.log of anything but integers, booleans and strings")
-    "not compiled yet: console.log of anything but integers, booleans and strings;";
+  check "a number's text (X3 step 8): console.log's -0, String's and a piece's 0"
+    (ran "let z: number = 1.5;\nconst m: number = -0;\nconsole.log(z, -z, 0.1 + 0.2, z * 1e21, m, String(m) + \"|\", \"n\" + m, 1 / m, z / 0 - z / 0);")
+    "1.5 -1.5 0.30000000000000004 1.5e+21 -0 0| n0 -Infinity NaN\n[exit 0]";
   check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
   check "divTrunc and divFloor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
     (ran
@@ -291,9 +292,10 @@ let () =
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
   check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "wrapI32 of a number (f64) (X3)")
     "not compiled yet: wrapI32 of a number (f64) (X3);";
-  check "refused: a call of a builtin x86 doesn't compile"
-    (refused_with "let a: i64 = 7;\nconsole.log(String(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
-    "not compiled yet: a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods;";
+  check "refused before any kind is asked: a global builtin x86 doesn't compile (typing proves no shape for its call)"
+    (String.concat "|" [ refused_with "let a: i64 = 7;\nconsole.log(isNaN(toNumber(a)));" "a call of isNaN"; refused_with "let a: i64 = 7;\nconsole.log(Number.isFinite(toNumber(a)));" "Number.isFinite" ])
+    "not compiled yet: a call of isNaN;|not compiled yet: Number.isFinite;";
+  check "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nconsole.log(String(a) + String(z) + String(a > 1));") "70true\n[exit 0]";
   check "near miss: divTrunc" (ran "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));") "3\n[exit 0]";
   check "a Math method x86 doesn't compile is refused by name, before any kind is asked"
     (refused_with "let a: i64 = 7;\nconsole.log(Math.sign(a));" "Math.sign") "not compiled yet: Math.sign;";

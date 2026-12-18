@@ -1,8 +1,10 @@
 (* Schubfach's table of powers of ten (roc-js-interpreter
    wasm/roc/NumberTable.roc, which wasm/number_table.mjs writes there): for
    each k from -324 to 292, in order, the pair (g1, g0) of the 126 leading
-   bits of 10^-k, rounded up, as Number_text reads them. Copied entry for
-   entry from that file; runtime.txt's area lines hold its bytes. *)
+   bits of 10^-k, rounded up, as each backend's number text reads them
+   (wasm's Number_text and Number_shortest, x86's Number_text): one table,
+   data both read, so it is a leaf library of its own. Copied entry for entry from that file;
+   runtime.txt's area lines hold its bytes. *)
 
 (* The decimal exponent of the first entry. *)
 let first_exponent = -324
