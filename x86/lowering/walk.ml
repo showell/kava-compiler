@@ -381,6 +381,13 @@ let stored ?(appended = false) ctx binding (v : value) position =
 let is_console_log (e : expression) : bool =
   match e with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
 
+let callee_text (callee : expression) : string =
+  match callee with
+  | Name (name, _, _) -> "a call of " ^ name
+  | Member { receiver = Name (owner, _, _); key; _ } -> "a call of " ^ owner ^ "." ^ key
+  | Member { key; _ } -> "a call of a value's method " ^ key
+  | _ -> "a call of a function value"
+
 let rec expression ctx (e : expression) : value =
   let v = lowered ctx e in
   counted ctx e v;
@@ -642,7 +649,7 @@ and lowered ctx (e : expression) : value =
        | Some trap -> Trap_census.kept ctx.census trap
        | None -> ());
       Dbl (as_double ctx (expression ctx a))
-  | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
+  | Call { callee; position; _ } -> refuse (callee_text callee) (Some position)
   | Text s -> Ref (Ir.text_constant ctx.ir s)
   | Template (parts, expressions, _) -> (
       match parts with

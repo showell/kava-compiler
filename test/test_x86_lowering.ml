@@ -25,8 +25,9 @@ let ran ?heap_cap ?poison ?(arguments = []) text =
 
 let refused_with text what =
   let got = ran text in
-  let prefix = "not compiled yet: " ^ what ^ ";" in
-  if String.length got >= String.length prefix && String.sub got 0 (String.length prefix) = prefix then prefix else got
+  let prefix = "not compiled yet: " ^ what in
+  let rest = if String.starts_with ~prefix got then String.sub got (String.length prefix) (String.length got - String.length prefix) else "" in
+  if String.starts_with ~prefix got && (rest = "" || String.starts_with ~prefix:" (line " rest) then prefix else got
 
 let () =
   check "strings: pieces, +=, length, ===, order, truth"
@@ -41,10 +42,10 @@ let () =
     ("before\n" ^ Stop_texts.out_of_memory ^ "[exit 1]");
   check "refused: a logical of strings"
     (refused_with "const e: string = \"\";\nconsole.log(e || \"fallback\");" "a logical of something other than booleans (its answer an operand: X3)")
-    "not compiled yet: a logical of something other than booleans (its answer an operand: X3);";
+    "not compiled yet: a logical of something other than booleans (its answer an operand: X3)";
   check "refused: a logical of integers"
     (refused_with "const n: i64 = 0;\nconst m: i64 = 7;\nconsole.log(n || m);" "a logical of something other than booleans (its answer an operand: X3)")
-    "not compiled yet: a logical of something other than booleans (its answer an operand: X3);";
+    "not compiled yet: a logical of something other than booleans (its answer an operand: X3)";
   check "near miss: a logical of booleans" (ran "const a: boolean = false;\nconst b: boolean = true;\nconsole.log(a || b, a && b);") "true false\n[exit 0]";
   check "near miss: under the cap, the doubled string's length" (ran ~heap_cap:65536L "let s: string = \"ab\";\nwhile (s.length < 1000) s = s + s;\nconsole.log(s.length);") "1024\n[exit 0]"
 
@@ -127,7 +128,7 @@ let () =
     (String.concat "|"
        [ refused_with "console.log(\"x%sy\", 3);" "console.log format directives (`%`)";
          refused_with "console.log(\"before\", \"%s\");\nconsole.log(\"x\" + \"%d\", 2.5);" "console.log format directives (`%`)" ])
-    "not compiled yet: console.log format directives (`%`);|not compiled yet: console.log format directives (`%`);";
+    "not compiled yet: console.log format directives (`%`)|not compiled yet: console.log format directives (`%`)";
   check "an untyped number literal as a piece, String's argument and a truth"
     (ran "console.log(\"a\" + 1.5, String(-0), \"\" + 2 / 4);\nif (-0) console.log(\"yes\"); else console.log(\"no\");")
     "a1.5 0 0.5\nno\n[exit 0]"
@@ -137,7 +138,7 @@ let () =
     (ran "const n: i64 = 7;\nconst name: string = \"kava\";\nconst half: number = 0.5;\nconsole.log(`n is ${n}, ${name}!`, `${half * 3}|${n > 3}|${-0}|`, `plain`, `${name}`);\nfunction kind(s: string): string {\n  switch (s) {\n    case \"a\": return \"first\";\n    case \"b\":\n    case \"c\": return \"second or third\";\n    default: return \"other\";\n  }\n}\nconsole.log(kind(\"a\"), kind(\"c\"), kind(\"zz\"), kind(\"\"));\n")
     "n is 7, kava! 1.5|true|0| plain kava\nfirst second or third other other\n[exit 0]";
   check "refused: a switch on a number" (refused_with "const x: number = 1.5;\nswitch (x) { case 1.5: console.log(1); }" "a `switch` on something other than an integer or a string")
-    "not compiled yet: a `switch` on something other than an integer or a string;"
+    "not compiled yet: a `switch` on something other than an integer or a string"
 
 let () =
   check "a growth's old items block freed and handed out again"
@@ -195,7 +196,7 @@ let () =
 let () =
   check "refused: a string assignment used as a value"
     (refused_with "function f(): void {\n  let s: string = \"a\" + String(1);\n  console.log(s, s = \"q\");\n}\nf();" "a string assignment used as a value")
-    "not compiled yet: a string assignment used as a value;";
+    "not compiled yet: a string assignment used as a value";
   check "near miss: the assignment its own statement"
     (ran ~poison:true "function f(): void {\n  let s: string = \"a\" + String(1);\n  console.log(s);\n  s = \"q\";\n  console.log(s);\n}\nf();")
     "a1\nq\n[exit 0]";
@@ -249,11 +250,11 @@ let () =
     "compiled";
   check "the facts' refusal, by name: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    ("not compiled yet: a label on a statement that is not a loop; " ^ X86_lowering.Program_executable.supported);
+    "not compiled yet: a label on a statement that is not a loop";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a conditional of untyped literals (no known kind)"
-    (refused_with "let i: i64 = 3;\nconsole.log(i > 2 ? 10 : 20);" "a conditional of no known kind") "not compiled yet: a conditional of no known kind;";
+    (refused_with "let i: i64 = 3;\nconsole.log(i > 2 ? 10 : 20);" "a conditional of no known kind") "not compiled yet: a conditional of no known kind";
   check "near miss: an integer's conditional" (ran "let i: i64 = 3;\nlet j: i64 = i > 2 ? 10 : 20;\nconsole.log(j);") "10\n[exit 0]";
   check "fourteen values live around a loop: some spilled, every one right"
     (ran
@@ -276,7 +277,7 @@ let () =
   check "a function with a string parameter prints it" (ran "function f(s: string): void { console.log(s); }\nf(\"a\");") "a\n[exit 0]";
   check "refused: a function with a number parameter"
     (refused_with "function f(x: Map<string, i64>): void { console.log(x.size); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
-    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3);";
+    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)";
   check "near miss: a function with an integer parameter" (ran "function f(i: i64): void { console.log(i); }\nf(3);") "3\n[exit 0]";
   let extra = "a call with other than one argument for each parameter" in
   let typing_extra at = "kava refused: type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (" ^ at ^ ")" in
@@ -287,11 +288,11 @@ let () =
     (typing_extra "line 2, column 64");
   check "near miss: one argument each" (ran "let one: i64 = 1;\nfunction f(a: i64): i64 { if (a > 5) return a; return f(a + 1); }\nconsole.log(f(one));") "6\n[exit 0]";
   check "refused: a rest parameter"
-    (refused_with "function f(...xs: i64[]): i64 { return 0; }\nconsole.log(1);" "a function's rest parameter (X3)") "not compiled yet: a function's rest parameter (X3);";
+    (refused_with "function f(...xs: i64[]): i64 { return 0; }\nconsole.log(1);" "a function's rest parameter (X3)") "not compiled yet: a function's rest parameter (X3)";
   check "near miss: an i64 parameter" (ran "function f(x: i64): i64 { return 0; }\nlet k: i64 = 1;\nconsole.log(k);") "1\n[exit 0]";
   check "refused: a function with no signature"
     (refused_with "function f(a) { return a; }\nconsole.log(1);" "a function with no signature (no type written on its parameters or result)")
-    "not compiled yet: a function with no signature (no type written on its parameters or result);";
+    "not compiled yet: a function with no signature (no type written on its parameters or result)";
   check "near miss: its signature written" (ran "function f(a: i64): i64 { return a; }\nlet k: i64 = 1;\nconsole.log(k);") "1\n[exit 0]";
   check "recursion: fib(20), n and fib(n - 1) live across calls"
     (ran "function fib(n: i64): i64 {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(20));")
@@ -352,14 +353,14 @@ let () =
   check "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
   check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "wrapI32 of a number (f64) (X3)")
-    "not compiled yet: wrapI32 of a number (f64) (X3);";
+    "not compiled yet: wrapI32 of a number (f64) (X3)";
   check "refused before any kind is asked: a global builtin x86 doesn't compile (typing proves no shape for its call)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nconsole.log(isNaN(toNumber(a)));" "a call of isNaN"; refused_with "let a: i64 = 7;\nconsole.log(Number.isFinite(toNumber(a)));" "Number.isFinite" ])
-    "not compiled yet: a call of isNaN;|not compiled yet: Number.isFinite;";
+    "not compiled yet: a call of isNaN|not compiled yet: Number.isFinite";
   check "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nconsole.log(String(a) + String(z) + String(a > 1));") "70true\n[exit 0]";
   check "near miss: divTrunc" (ran "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));") "3\n[exit 0]";
   check "a Math method x86 doesn't compile is refused by name, before any kind is asked"
-    (refused_with "let a: i64 = 7;\nconsole.log(Math.sign(a));" "Math.sign") "not compiled yet: Math.sign;";
+    (refused_with "let a: i64 = 7;\nconsole.log(Math.sign(a));" "Math.sign") "not compiled yet: Math.sign";
   check "toI32 of an i64 narrows it, checked; past i32 its value printed"
     (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nconsole.log(toI32(a));\nconsole.log(toI32(b));")
     "7\nkava: toI32 of 3000000000 traps: no i32 holds it (plant.kava, line 4, column 13)\n[exit 1]";
@@ -368,7 +369,7 @@ let () =
   check "a function's string result prints" (ran "function s(): string { return \"a\"; }\nconsole.log(s());") "a\n[exit 0]";
   check "refused: a function's result of a kind other than an integer, a boolean, a string or a number"
     (refused_with "function s(): Map<string, i64> { return new Map(); }\nconsole.log(s().size);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
-    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3);";
+    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)";
   check "near miss: an integer result" (ran "function s(): i64 { return 1; }\nconsole.log(\"x\", s());") "x 1\n[exit 0]";
   check "console.log of a void call's value: typing refuses it (Typing_texts.void_value_refusal)"
     (ran "function a(): void { }\nconsole.log(a());")
@@ -448,7 +449,7 @@ let () =
     "u=Void a=Void w=Void k=Untyped t=i64";
   check "an untyped function's value printed: refused by its own rule, not as a void's"
     (refused_with "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction k() { return n; }\nconsole.log(k());" "console.log of a value of a function with no result type")
-    "not compiled yet: console.log of a value of a function with no result type;";
+    "not compiled yet: console.log of a value of a function with no result type";
   check "near miss: the untyped call as a statement of its own, its value dropped" (ran "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction k() { n += 2; return n; }\nk();\nconsole.log(n);") "2\n[exit 0]";
   check "a function found void passes on a void call (`return u()`), called as a statement"
     (ran "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction w1() { return u(); }\nfunction w2() { return w1(); }\nw2();\nw2();\nconsole.log(n);") "2\n[exit 0]";

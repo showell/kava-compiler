@@ -12,13 +12,9 @@ type executable = {
 
 type outcome = Compiled of executable | Kava_refused of string | Lowering_refused of refusal
 
-let supported =
-  "x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, \
-   wrapI32 and Math's integer methods, numbers (IEEE's arithmetic, comparisons, truth, steps and compound assignments, an i32 widened, toNumber), strings (their `+` of strings, integers, booleans and numbers, templates, length, comparisons and truth), arrays of i64s, numbers, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), process.argv, toI32 and toI64 of Number(s), a string's slice, if, while, do, for, switch on an integer or a string, break, continue, return, calls of the program's functions, String(x), and console.log of integers, booleans, strings and numbers"
-
 let refusal_text (r : refusal) =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
-  Printf.sprintf "not compiled yet: %s; %s%s" r.what supported place
+  Printf.sprintf "not compiled yet: %s%s" r.what place
 
 let stub_branches (selected : Select.selected) (items : Assembly.item list) : Ir.stub list =
   let by_label = Hashtbl.create 16 in
