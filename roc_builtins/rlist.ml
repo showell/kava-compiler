@@ -326,8 +326,7 @@ let with_capacity (_capacity : int) = empty
 let count_if t predicate = fold_left (fun n item -> if predicate item then n + 1 else n) 0 t
 
 (* Not a Roc builtin: the items as an OCaml array, in order, for hand-owned
-   code that reads them by index (docs/builtins.md, "Conversions for
-   hand-owned code"). *)
+   code that reads them by index. *)
 let to_array t =
   if t.count = 0 then [||]
   else
@@ -341,7 +340,7 @@ let to_array t =
 (* Roc's List.join: each list's items, the lists in order (Builtin.roc's `join`). *)
 let join lists = fold_left concat empty lists
 
-(* The VM's builtins (docs/builtins.md, the V1+V2 rows). *)
+(* The VM's builtins. *)
 
 type update_error = Out_of_bounds
 type find_first_index_error = No_match

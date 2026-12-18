@@ -23,7 +23,7 @@
 --   checked-u64-sub  the transpiler's marker: a U64 `-` that crashes below 0,
 --                    as Roc does
 --   F64 text         a call of F64.to_str or F64.from_str, whose rules the
---                    library writes itself (docs/builtins.md)
+--                    library writes itself
 --   other raise      the same as past 63 bits for OCaml's own raises, not
 --                    Crash: invalid_arg, failwith, int_of_string,
 --                    float_of_string and Char.chr (OTHER_RAISES), where Roc

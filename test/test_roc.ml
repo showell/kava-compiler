@@ -1,5 +1,4 @@
-(* Tests for the support library: each builtin in docs/builtins.md, with its
-   edge cases. *)
+(* Tests for the support library: each builtin, with its edge cases. *)
 
 open Roc
 
@@ -280,7 +279,7 @@ let number_tests () =
   crashes "U8.div_trunc_by 0" (fun () -> U8.div_trunc_by 7 0);
   check "U8.rem_by" (U8.rem_by 255 16 = 15 && U8.rem_by 16 16 = 0);
   crashes "U8.rem_by 0" (fun () -> U8.rem_by 7 0);
-  (* The VM's V1+V2 builtins (docs/builtins.md); Builtin.roc's examples where it gives one. *)
+  (* The VM's V1+V2 builtins; Builtin.roc's examples where it gives one. *)
   check "F64.rem_by (Builtin.roc: 7.5 by 2.0 is 1.5, -7.5 by 2.0 is -1.5)" (F64.rem_by 7.5 2.0 = 1.5 && F64.rem_by (-7.5) 2.0 = -1.5);
   check "F64.max (Builtin.roc: 5 and 3 is 5, -3 and -1 is -1); a NaN first gives the second"
     (F64.max 5.0 3.0 = 5.0 && F64.max (-3.0) (-1.0) = -1.0 && F64.max Float.nan 1.0 = 1.0);
@@ -327,7 +326,7 @@ let number_tests () =
   check "F64.to_f32_wrap: 0.1 is 0.10000000149011612, 16777217 is 16777216, 1e39 is infinity (js/tests/64-fround.js)"
     (F32.to_f64 (F64.to_f32_wrap 0.1) = 0.10000000149011612 && F32.to_f64 (F64.to_f32_wrap 16777217.0) = 16777216.0
      && F32.to_f64 (F64.to_f32_wrap 1e39) = Float.infinity);
-  (* V3 and V4's builtins (docs/builtins.md). *)
+  (* V3 and V4's builtins. *)
   check "List.count_if: the items the predicate accepts" (Rlist.count_if (Rlist.of_list [ 1; 2; 3; 4 ]) (fun x -> x mod 2 = 0) = 2);
   check "near miss: List.count_if of an empty list is 0" (Rlist.count_if (Rlist.of_list []) (fun _ -> true) = 0);
   check "List.with_capacity is empty, whatever the room" (Rlist.len (Rlist.with_capacity 10) = 0);

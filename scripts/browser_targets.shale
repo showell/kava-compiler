@@ -12,8 +12,7 @@
 -- - on any warning of either compiler that an integer constant passes its
 --   int (`Warning [integer-overflow]: integer 0xffffffff (4294967295)
 --   truncated ...`): code that holds a number past 2^30 in an int gives
---   other answers in the browser than natively (docs/builtins.md,
---   "Numbers");
+--   other answers in the browser than natively;
 -- - when either unit test fails on either target;
 -- - when the numbers compare differs on either target from its expected
 --   list, browser/numbers_differ.js.txt or .wasm.txt, line for line: a new

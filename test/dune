@@ -1,7 +1,6 @@
 (tests
  (names test_roc test_compiler)
  (modules test_roc test_compiler)
- (deps (glob_files %{project_root}/roc_builtins/*.ml) %{project_root}/docs/builtins.md)
  (libraries roc compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

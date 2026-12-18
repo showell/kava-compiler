@@ -61,7 +61,7 @@ type to_u64_try_error = Out_of_range
 (* Roc's F64.to_u64_try: truncated toward zero, `Err(OutOfRange)` for NaN,
    the infinities, and a truncated value below 0 or at or past 2^64
    (Builtin.roc's `to_u64_try`, numeric_conversions.zig's floatToIntTry: so
-   -0.5 is Ok(0)). The port's U64 is an int (docs/builtins.md), so a value
+   -0.5 is Ok(0)). The port's U64 is an int, so a value
    from the int's top (Int_bound: 2^62 natively) up to 2^64 is refused,
    Crash.past_63_bits, not wrapped. *)
 let to_u64_try (a : t) : (int, to_u64_try_error) result =

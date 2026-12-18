@@ -22,10 +22,6 @@ docs/ARCHITECTURE.md says how the compiler is laid out.
   `Rlist` (List, a persistent vector), `Rstr` (Str), `U8`, `U64`,
   `I64`, `F64`, `Rdict` (Dict), `Rset` (Set) and `Rbox` (Box). When Roc
   crashes, the library raises `Roc.Crash.Crash`.
-- `docs/builtins.md`: the library's allow-list. It lists every builtin the
-  parser calls, with its meaning in Roc and its home here. The library
-  implements exactly these. A builtin missing from the list is missing from
-  the library, so code that calls one fails to compile.
 - `test/`: a test for each builtin, edge cases included.
 - `oracles/`: what the Roc compiler's front end prints for the parser's
   corpus (tokens, the tree before and after name resolution), which the
