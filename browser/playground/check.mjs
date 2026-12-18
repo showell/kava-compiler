@@ -22,8 +22,8 @@
 //   does, a frame at a time until it ends or MOST_TICKS have run, and holds
 //   what it printed, then `[exit <code>]`, to js-vm's output for it,
 //   `<name>.kava.out`, byte for byte;
-// - runs each canvas sample goldens.txt names as js-canvas
-//   does (its reads answered and logged as js-canvas answers and logs them,
+// - runs each canvas sample the page offers, at its goldens.txt line, as
+//   js-canvas does (its reads answered and logged as js-canvas answers and logs them,
 //   its clicks queued before their frames) and holds its lines to the
 //   sample's golden log, `<name>.kava.log`, byte for byte;
 // - builds the page itself, js_page.js, on a stand-in document and canvas,
@@ -118,20 +118,24 @@ function recorded(src, frames, keyFrames, clicks) {
   return log.map((l) => l + "\n").join("") + `[exit ${code}]\n`;
 }
 
-const goldens = readFileSync(join(oraclesDir, "goldens.txt"), "utf8").trim().split("\n");
-const canvasNames = new Set();
-for (const entry of goldens) {
-  const [name, frames, keys = "", clickText = ""] = entry.split(" ");
-  canvasNames.add(name);
-  const sample = SAMPLES.find((s) => s.name === name);
-  if (!sample) { fail(`canvas ${name}: the page offers no such sample`); continue; }
+// goldens.txt also names the programs compare's canvas compositions
+// (fractal_tree, ticking_clock: oracles/programs-extra/PROGRAMS), which are
+// no samples of the page; so each canvas sample the page offers is held at
+// its line, and a line no sample has is not the page's.
+const goldens = new Map();
+for (const entry of readFileSync(join(oraclesDir, "goldens.txt"), "utf8").trim().split("\n")) goldens.set(entry.split(" ")[0], entry);
+for (const sample of SAMPLES) {
+  if (sample.console) continue;
+  const name = sample.name;
+  const entry = goldens.get(name);
+  if (entry === undefined) { fail(`canvas ${name}: no golden names it`); continue; }
+  const [, frames, keys = "", clickText = ""] = entry.split(" ");
   const clicks = clickText === "" ? [] : clickText.split(",").map((c) => c.split(":").map(Number));
   const want = readFileSync(join(programsDir, `${name}.kava.log`), "utf8");
   const got = recorded(sample.source, Number(frames), (keys === "-" ? "" : keys).split(","), clicks);
   if (got !== want) firstDifference(want, got, `canvas ${name}`);
   else passed.push(`canvas ${name}`);
 }
-for (const s of SAMPLES) if (!s.console && !canvasNames.has(s.name)) fail(`canvas ${s.name}: no golden names it`);
 
 // ── the page itself, on a stand-in document ───────────────────────────────
 
@@ -203,4 +207,4 @@ const TIMED_FRAMES = 300;
 for (const p of passed) console.log(`ok   ${p}`);
 const total = SAMPLES.length;
 if (failures > 0) { console.error(`check: ${failures} failed; ${passed.length} of ${total} samples match`); process.exit(1); }
-console.log(`check: ${passed.length} of ${total} samples match (${SAMPLES.filter((s) => s.console).length} console, ${goldens.length} canvas); ${onPage} run on the page`);
+console.log(`check: ${passed.length} of ${total} samples match (${SAMPLES.filter((s) => s.console).length} console, ${SAMPLES.filter((s) => !s.console).length} canvas); ${onPage} run on the page`);
