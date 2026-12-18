@@ -426,52 +426,20 @@ function wasm_no_crashes(misses)
   if held_in(misses, "WASM_NO_CRASHES", r.out, no_crashes) then print("ok   3 " .. no_crashes .. " (" .. r.ms .. " ms)") end
 end
 
--- Gate 3's class check for the string counts (scripts/string_drop_class.shale):
--- the script failing stops the run; its line, STRING_DROP_CLASS, held.
-function string_drop_class(misses)
-  local r = run({"shale", "scripts/string_drop_class.shale"}, {timeout_ms = 120000, tail = 40})
+-- Gate 3's scripts whose one line is held: the script failing stops the
+-- run; its line, held under its name in capitals (scripts/fire_checks.shale's
+-- FIRE_CHECKS). The class checks for the string counts, the owned walks and
+-- the global loans, and the fire checks, that the optimizations won still
+-- fire.
+function held_script(misses, path)
+  local name = sub(basename(path), 1, -7)
+  local label = upper(join(split(name, "_"), " "))
+  local r = run({"shale", path}, {timeout_ms = 120000, tail = 40})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
-    fail(WHO .. ": 3 string drop class failed (above)")
+    fail(WHO .. ": 3 " .. lower(label) .. " failed (above)")
   end
-  local passed = all_pass_in(misses, "STRING_DROP_CLASS", r.out, "STRING DROP CLASS: ")
-  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
-end
-
--- Gate 3's class check for the owned walks (scripts/walk_owner_class.shale):
--- the script failing stops the run; each pair's outcome is its rule's.
-function walk_owner_class(misses)
-  local r = run({"shale", "scripts/walk_owner_class.shale"}, {timeout_ms = 120000, tail = 60})
-  if r.ended ~= "exit" or r.code ~= 0 then
-    print(r.out)
-    fail(WHO .. ": 3 walk owner class failed (above)")
-  end
-  local passed = all_pass_in(misses, "WALK_OWNER_CLASS", r.out, "WALK OWNER CLASS: ")
-  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
-end
-
--- Gate 3's class check for the global loans (scripts/global_loan_class.shale):
--- the script failing stops the run; its line, GLOBAL_LOAN_CLASS, held.
-function global_loan_class(misses)
-  local r = run({"shale", "scripts/global_loan_class.shale"}, {timeout_ms = 120000, tail = 60})
-  if r.ended ~= "exit" or r.code ~= 0 then
-    print(r.out)
-    fail(WHO .. ": 3 global loan class failed (above)")
-  end
-  local passed = all_pass_in(misses, "GLOBAL_LOAN_CLASS", r.out, "GLOBAL LOAN CLASS: ")
-  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
-end
-
--- Gate 3's fire checks (scripts/fire_checks.shale), that the optimizations
--- won still fire: the script failing stops the run; its line, FIRE_CHECKS,
--- held.
-function fire_checks(misses)
-  local r = run({"shale", "scripts/fire_checks.shale"}, {timeout_ms = 120000, tail = 40})
-  if r.ended ~= "exit" or r.code ~= 0 then
-    print(r.out)
-    fail(WHO .. ": 3 fire checks failed (above)")
-  end
-  local passed = all_pass_in(misses, "FIRE_CHECKS", r.out, "FIRE CHECKS: ")
+  local passed = all_pass_in(misses, upper(name), r.out, label .. ": ")
   if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
 end
 
@@ -579,10 +547,7 @@ function gate_three(misses)
   wasm_runtime(misses)
   wasm_programs(misses)
   wasm_no_crashes(misses)
-  string_drop_class(misses)
-  walk_owner_class(misses)
-  global_loan_class(misses)
-  fire_checks(misses)
+  for path in {"scripts/string_drop_class.shale", "scripts/walk_owner_class.shale", "scripts/global_loan_class.shale", "scripts/fire_checks.shale"} do held_script(misses, path) end
   x86_checks(misses)
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
