@@ -5,8 +5,8 @@
 --   shale scripts/wasm_programs_compare.shale
 --
 -- It builds checks/compare_wasm_programs.exe, which compiles every
--- program with a `.wasm-run` oracle under oracles/wasm/programs and
--- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
+-- program with a `.wasm-run` oracle under oracles/wasm/programs into a
+-- fresh scratch folder (a refusal counted by its
 -- reason, printed), each also built with the poisoned free, then node
 -- runs checks/wasm_programs.mjs on it: each module's output and exit held
 -- byte for byte, and its poisoned build's output held the same. Then node runs

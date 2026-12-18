@@ -18,7 +18,7 @@ hold its outputs only, each at `<layer folder>/<key><suffix>` (Steve: "The
 problem is that there are two copies of something. The solution is to have
 one copy."). scripts/one_copy.shale holds that. A new program goes in its
 own folder of `test_programs/` (`front-end-extra`, `found-extra`,
-`vm-extra`, `wasm/plants`), its outputs in each layer that holds it.
+`vm-extra`, `wasm/tests`), its outputs in each layer that holds it.
 
 ## Editing an oracle
 
@@ -93,19 +93,18 @@ printed, then `[exit <code>]`.
 Behaviour, not bytes; checked by `scripts/wasm_oracles_gate.shale`, and run
 by both backends' compares.
 
-- `wasm/programs/`: the typed programs (each beside its untyped original,
-  kept for its `// arguments:` line), the trap programs, the refused ones,
-  the races at small sizes, and the canvas modules. Beside each:
-  `.wasm-refusal`; `.wasm-run`, what it printed, then `[exit <n>]`;
+- `wasm/programs/`: the programs (each typed one beside its untyped
+  original, kept for its `// arguments:` line), the trap programs, the
+  refused ones, the races at small sizes, and the canvas modules. Beside
+  each: `.wasm-refusal`; `.wasm-run`, what it printed, then `[exit <n>]` (a
+  run of `wasm/tests/` is node's lines running its strip, `commands/kava_strip`,
+  with its arguments: `// arguments: a b`, or `// arguments-json: [...]`; a
+  trap's message follows them, checks/trap_texts_in_checked.ml holds it);
   `.wasm-counted` for a run that exits 0, the instructions our counted
-  module ran; `.wasm-exports` for a canvas module, its export section.
-- `wasm/extra/`: this repository's own programs, each `.kava` beside its
-  `.wasm-run`: node's lines running its strip (`commands/kava_strip`) with
-  its arguments (`// arguments: a b`, or `// arguments-json: [...]`); a trap
-  plant's message follows them (checks/trap_texts_in_checked.ml holds it). A
-  plant with exports names them (`// exports: a,b`) and its page's calls
+  module ran; `.wasm-exports` for a canvas module, its export section. A
+  program with exports names them (`// exports: a,b`) and its page's calls
   (`// export-calls-json:`), which checks/wasm_pages.mjs drives against node.
-  A `.wasm-pages` beside a plant holds its memory's pages after the run at
+  A `.wasm-pages` beside a program holds its memory's pages after the run at
   or below it.
 - `wasm/MANIFEST`: each race and canvas module, with its keep set.
 - `wasm/runtime/oracle/runtime.txt` (`wasm-runtime 2`): the runtime block

@@ -112,8 +112,8 @@ let () =
   same "an unrolled body's traps: one each, as the loop's"
     (census (plant "for (const p of ps) t = t + divTrunc(100, p) + p;"))
     (census (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
-  same "test_programs/wasm/plants/unroll-items.kava, each for-of in Tree_nodes' order"
-    (decided (In_channel.with_open_bin "../test_programs/wasm/plants/unroll-items.kava" In_channel.input_all))
+  same "test_programs/wasm/tests/unroll-items.kava, each for-of in Tree_nodes' order"
+    (decided (In_channel.with_open_bin "../test_programs/wasm/tests/unroll-items.kava" In_channel.input_all))
     "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";
   same "a function only called: direct" (direct "function tick(): void { console.log(1); }\ntick();" "tick") "direct";
   same "near miss: a function named as a value"

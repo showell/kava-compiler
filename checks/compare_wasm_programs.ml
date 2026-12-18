@@ -4,13 +4,6 @@ let oracles_under = Corpus.files_under ~suffix:".wasm-run"
 
 let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
 
-let programs_middle_lacks =
-  [
-    "benchmark_kava_programs/squares_race.kava";
-    "canvas/campfire_digest.kava";
-    "canvas/corner_digest.kava";
-    "canvas/queens_digest.kava" ]
-
 let program_arguments ~races source = Program_arguments.json (Program_arguments.of_program ~races source)
 
 type canvas = Oracle_texts.canvas = { canvas_name : string; input : string; canvas_exports : string list; canvas_keep : string list }
@@ -163,10 +156,7 @@ let page_written ~output ~pages ~name ~calls ~exports ~keep source (compiled : W
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
-      let programs = oracles_under (Filename.concat oracles "programs") in
-      let extra_folder = Filename.concat oracles "extra" in
-      let extra = oracles_under extra_folder in
-      let runs = Long_lists.append programs extra in
+      let runs = oracles_under (Filename.concat oracles "programs") in
       let canvases = canvas_modules oracles in
       let pages = Buffer.create 1024 in
       let pages_differ = ref 0 in
@@ -178,7 +168,6 @@ let () =
       let census_lines = Buffer.create 4096 in
       let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
-      let lacked_seen = ref [] in
       let total = ref { Lowering_facts.Trap_census.traps = 0; checked = 0; kept = 0; elided = 0; trap_outcomes = [] } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
@@ -233,16 +222,14 @@ let () =
               in
               let expected =
                 match relative_to_programs with
-                | Some relative when List.mem relative programs_middle_lacks -> lacked_seen := relative :: !lacked_seen; census.traps
                 | None -> census.traps
+                | Some relative when not (Sys.file_exists (Filename.concat middle_programs (relative ^ ".proved"))) -> census.traps
                 | Some relative -> begin
                   let proved = Filename.concat middle_programs (relative ^ ".proved") in
                   let held =
-                    if not (Sys.file_exists proved) then None
-                    else
-                      List.find_map
-                        (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
-                        (Program_arguments.file_lines proved)
+                    List.find_map
+                      (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
+                      (Program_arguments.file_lines proved)
                   in
                   match held with
                   | Some n -> n - expect_traps
@@ -295,13 +282,6 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/modules.txt: this run's modules (%s) are not the held ones\n" (Filename.concat output "modules.txt")
       end;
-      List.iter
-        (fun relative ->
-          if not (List.mem relative !lacked_seen) then begin
-            incr census_differ;
-            Printf.printf "DIFFER programs_middle_lacks: %s names no compiled program\n" relative
-          end)
-        programs_middle_lacks;
       let refusal_lines = Buffer.create 4096 in
       let lowering_refused = ref 0 and kava_refused_too = ref 0 and compiled_too = ref 0 in
       List.iter

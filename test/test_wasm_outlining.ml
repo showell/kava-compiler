@@ -158,7 +158,7 @@ let added path =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-let plant name = "../test_programs/wasm/plants/" ^ name
+let plant name = "../test_programs/wasm/tests/" ^ name
 
 let () =
   same "squares: race_line's two nests, count_squares copied in"

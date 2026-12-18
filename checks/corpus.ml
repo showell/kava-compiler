@@ -1,5 +1,5 @@
 let layer_folders =
-  [ ("oracles/middle/programs/", ""); ("oracles/wasm/programs/", ""); ("oracles/wasm/extra/", "wasm/plants/"); ("oracles/vm/programs/", "");
+  [ ("oracles/middle/programs/", ""); ("oracles/wasm/programs/", ""); ("oracles/vm/programs/", "");
     ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/expected/", "") ]
 
 let split path =

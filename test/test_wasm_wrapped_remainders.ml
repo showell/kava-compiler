@@ -75,8 +75,8 @@ let () =
   same "a kept %'s census: its zero test checked, as the division's"
     (census (plant "for (let i: i64 = 0; i < 10; i++) { t = t + i % n; }"))
     (census (plant "for (let i: i64 = 10; i > 0; i--) { t = t + i % n; }"));
-  same "test_programs/wasm/plants/wrapped-remainders.kava keeps all nine (the walk's order)"
-    (kept (In_channel.with_open_bin "../test_programs/wasm/plants/wrapped-remainders.kava" In_channel.input_all)) "59:66, 51:53, 42:24, 37:11, 30:59, 20:51, 20:59, 14:54, 12:54";
-  same "test_programs/wasm/plants/wrapped-remainders-exits.kava keeps every one by n, none by a literal (the walk's order)"
-    (kept (In_channel.with_open_bin "../test_programs/wasm/plants/wrapped-remainders-exits.kava" In_channel.input_all)) "44:15, 51:22, 37:20, 30:19, 29:15, 26:20, 14:18";
+  same "test_programs/wasm/tests/wrapped-remainders.kava keeps all nine (the walk's order)"
+    (kept (In_channel.with_open_bin "../test_programs/wasm/tests/wrapped-remainders.kava" In_channel.input_all)) "59:66, 51:53, 42:24, 37:11, 30:59, 20:51, 20:59, 14:54, 12:54";
+  same "test_programs/wasm/tests/wrapped-remainders-exits.kava keeps every one by n, none by a literal (the walk's order)"
+    (kept (In_channel.with_open_bin "../test_programs/wasm/tests/wrapped-remainders-exits.kava" In_channel.input_all)) "44:15, 51:22, 37:20, 30:19, 29:15, 26:20, 14:18";
   finish "WASM WRAPPED REMAINDERS"

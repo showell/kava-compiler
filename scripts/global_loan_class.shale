@@ -108,7 +108,7 @@ function main()
         else
           create(plants .. "/" .. name .. ".js", strip.out)
           local r = must(run({"node", real(plants .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
-          create(root .. "/extra/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
+          create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
           push(accepted, name)
         end
       end

@@ -9,11 +9,11 @@
 -- the compares can't see. Each check that fails stops the run; it prints
 -- one `ok   3 wasm ...` line a check:
 --
--- - outputs: every `.kava` input under it has exactly one of `.wasm-run`
---   and `.wasm-refusal`, but a canvas module, which has its `.wasm-exports`
---   and a `.wasm-run` when it is run, and an original of wasm/tests/*.kava,
---   which is its port's arguments; a `.wasm-counted` is beside a run that
---   exits 0, never another; nothing else is there;
+-- - outputs: every `.kava` input under it (a program with a wasm output)
+--   has exactly one of `.wasm-run` and `.wasm-refusal`, but a canvas
+--   module, which has its `.wasm-exports` and a `.wasm-run` when it is run;
+--   a `.wasm-counted` is beside a run that exits 0, never another, and a
+--   `.wasm-pages` beside a run; nothing else is there;
 -- - refusals and traps: each wasm/tests/refused program's `.wasm-refusal`
 --   ends `js-to-wasm: ` and its first line's `// refused: <text>`, exit 1;
 --   each trap program's `.wasm-run` holds its `// trap: <text>`, exit 1;
@@ -70,7 +70,7 @@ function check_counts()
   local owned = {}
   local inputs = 0
   for p in sort(keys(wasm_stems(files))) do
-    if not starts_with(p, PROGRAMS .. "/wasm/tests/") or contains(p, "/wasm/tests/traps/") or contains(p, "/wasm/tests/refused/") then
+    do
       owned[p] = true
       inputs = inputs + 1
       local run_at = p .. ".wasm-run"
@@ -89,6 +89,7 @@ function check_counts()
         owned[refusal_at] = true
       elseif has_key(files, run_at) then
         owned[run_at] = true
+        if has_key(files, p .. ".wasm-pages") then owned[p .. ".wasm-pages"] = true end
         local counted_at = p .. ".wasm-counted"
         if exit_of(run_at) == 0 then
           if has_key(files, counted_at) then owned[counted_at] = true end

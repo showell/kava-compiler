@@ -12,14 +12,14 @@
 --
 --   division guard (wasm/lowering/narrow_division.ml, planned), by the
 --   divisor's kind:
---     constant  test_programs/wasm/plants/fire-division-constant.kava: main's 4
+--     constant  test_programs/wasm/tests/fire-division-constant.kava: main's 4
 --               divisions, by a literal and by each unrolled copy's item,
 --               are 4 i64.div_s and no i32.div_s (no guard);
---     variable  test_programs/wasm/plants/fire-division-variable.kava: main's
+--     variable  test_programs/wasm/tests/fire-division-variable.kava: main's
 --               division by a variable is guarded: 1 i64.div_s and the
 --               guard's 1 i32.div_s.
 --   per-site inlining (lowering_facts/inlining.ml, decided), in
---   test_programs/wasm/plants/fire-inline-sites.kava, one callee g between the
+--   test_programs/wasm/tests/fire-inline-sites.kava, one callee g between the
 --   small tier and the largest hot callee:
 --     hot site   _start holds g's body (its marker, `i64.const 7919`) once,
 --                the loop's copy;
@@ -30,7 +30,7 @@
 -- or each fact that broke, by its optimization and side, and fails.
 
 const WHO = "scripts/fire_checks.shale"
-const PLANTS = "test_programs/wasm/plants"
+const PLANTS = "test_programs/wasm/tests"
 
 -- The module's text of the plant [name] (no .kava), compiled into [folder].
 function module_text(name, folder)

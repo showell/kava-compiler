@@ -24,9 +24,9 @@ let vm =
         (".log", "js-canvas's run, compared in checks/compare_vm.ml, which the browser build shares; not yet in checks/oracle_texts.ml") ] }
 
 let wasm =
-  { name = "wasm"; folders = [ "oracles/wasm/programs/"; "oracles/wasm/extra/" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ];
+  { name = "wasm"; folders = [ "oracles/wasm/programs/" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ];
     unprinted =
-      [ (".wasm-run", "node's run of the program (the strip, for an extra plant; oracles/README.md), not the port's");
+      [ (".wasm-run", "node's run of the program (oracles/README.md), not the port's");
         (".wasm-counted", "our module's count of instructions run, a golden held exactly (checks/wasm_counted.mjs); edited by hand from the compare's DIFFER line");
         (".wasm-refusal", "the Roc's refusal, whose words are not ours; the port's outcome is a line of oracles/wasm/refusals.txt") ] }
 
@@ -35,7 +35,7 @@ let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst laye
 let layers = [ front_end; middle; vm; wasm ]
 
 let accepted_paths =
-  "a program under oracles/ by its outputs' stem (its source is test_programs/'s), given from the repository's root: oracles/front_end/inputs/**.js (its .tree's stem), oracles/middle/programs/** (a .kava or .js program, its .proved there), an input under oracles/vm/programs/ (the stem of its .out or .log), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
+  "a program under oracles/ by its outputs' stem (its source is test_programs/'s), given from the repository's root: oracles/front_end/inputs/**.js (its .tree's stem), oracles/middle/programs/** (a .kava or .js program, its .proved there), an input under oracles/vm/programs/ (the stem of its .out or .log), or oracles/wasm/programs/**.kava"
 
 let is_program_stem path : bool =
   if String.starts_with ~prefix:"oracles/middle/programs/" path then Sys.file_exists (path ^ ".proved")

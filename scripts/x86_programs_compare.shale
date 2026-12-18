@@ -6,8 +6,8 @@
 --   shale scripts/x86_programs_compare.shale
 --
 -- It builds checks/compare_x86_programs.exe, which compiles every program
--- with a `.wasm-run` oracle under oracles/wasm/programs and
--- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
+-- with a `.wasm-run` oracle under oracles/wasm/programs into a fresh
+-- scratch folder (a refusal counted by its
 -- reason, printed; kava's refusal, kava's bug and a program needing
 -- JSON-list arguments are differences), then runs each executable with its
 -- arguments (Program_arguments' rule, one a line in the row's file),

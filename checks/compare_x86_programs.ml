@@ -46,7 +46,7 @@ let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
       let races = Program_arguments.races oracles in
-      let runs = List.rev_append (List.rev (Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "programs"))) (Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "extra")) in
+      let runs = Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "programs") in
       let reasons = Hashtbl.create 16 and rows = Buffer.create 256 in
       let refused = ref 0 and differ = ref 0 and n = ref 0 and census_compared = ref 0 and census_differ = ref 0 in
       let compiled = ref [] in

@@ -223,7 +223,7 @@ let () =
   | [| _; checked_folder; runs_folder |] ->
     let texts = checked_builds checked_folder in
     let runs = trap_runs runs_folder in
-    let plants = plant_traps (Filename.concat (Filename.dirname runs_folder) "extra") in
+    let plants = plant_traps runs_folder in
     let differing = List.rev !differing in
     Printf.printf "%s; %d differ\n%s\n%s\n" texts (List.length differing) runs plants;
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
