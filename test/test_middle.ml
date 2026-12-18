@@ -844,6 +844,20 @@ let () =
     (handovers_outcome
        "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nconsole.log(d.k());\n")
     "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `this.\195\190super P m` to a local, write `inout` before the local, and store it back";
+  (* q256: a spread gives its items with no hold, so it can't give a held
+     parameter (a derived class's default constructor forwards a spread). *)
+  same_text "a spread into an `own` parameter is refused at the spread"
+    (handovers_outcome "function take(own y) { return y.length; }\nown let v = [1];\nconst args = [v];\nconsole.log(take(...args));\n")
+    "found: `take` holds its parameter `y` (`own`), which a spread can't give: pass each argument by name";
+  same_text "near miss: a spread into a shared parameter is given"
+    (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nconsole.log(look(...args));\n")
+    "held [] handovers []";
+  same_text "a derived class's default constructor can't forward an `own` parameter"
+    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
+    "found: `P`'s constructor holds its parameter `y` (`own`), which a spread can't give: write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`";
+  same_text "near miss: its own constructor forwards it to super"
+    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { constructor(own y) { super(own y); } }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
+    "held [v#7 Owned top, y#10 Owned function, y#11 Owned function, y#14 Owned function, y#15 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, y 2:52 Own_argument #1 1, y 2:1 Own_argument #5 1, v 4:21 Own_argument #6 0]";
   same_text "near miss: given bare, it is refused at the argument, naming the class"
     (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nconsole.log(c.x);\n")
     "found: `C` takes its parameter `y`: hand `v` over (`own v`)";

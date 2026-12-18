@@ -743,7 +743,26 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
         let walked =
           match (argument, visiting) with
           | Spread (tree, _), _ when is_log -> expression tree Lent walked
-          | Spread (tree, _), _ -> spread_walked tree walked
+          | Spread (tree, spread_at), _ -> (
+            (* A spread gives its items bare: no hold, so a parameter at or
+               after it that holds one (`own`, `lent`, `inout`) can't be
+               given it (q256). *)
+            let held_after =
+              match declared with
+              | Some found -> Option.map (fun held -> (found.name, held)) (List.find_opt (fun (held : Ownership_facts.parameter_hold) -> held.hold <> Shared) (List.filteri (fun i _ -> i >= number) found.holds))
+              | None -> None
+            in
+            match held_after with
+            | Some (callee_name, held) ->
+              let word = match held.hold with Owned -> "own" | Lent -> "lent" | In_out -> "inout" | Shared -> "" in
+              let who, fix =
+                match Class_desugaring.constructed_class callee_name with
+                | Some class_name ->
+                  ("`" ^ class_name ^ "`'s constructor", "write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`")
+                | None -> ("`" ^ callee_name ^ "`", "pass each argument by name")
+              in
+              refuse spread_at (Printf.sprintf "%s holds its parameter `%s` (`%s`), which a spread can't give: %s" who held.name word fix)
+            | None -> spread_walked tree walked)
           | Single (Function definition), Some items when number = 0 -> function_made definition walked (Some items)
           | Single tree, Some items when number = 0 ->
             let method_name = match callee with Member { key; _ } -> key | _ -> "the method" in

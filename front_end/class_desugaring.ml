@@ -79,6 +79,8 @@ let constructor_name class_name = "#construct " ^ class_name
 (* Whether [name] is a constructor's ([constructor_name]'s). *)
 let is_constructor_name name : bool = String.starts_with ~prefix:"#construct " name
 
+let constructed_class name = if is_constructor_name name then Some (String.sub name 11 (String.length name - 11)) else None
+
 (* The methods table of class [class_name]. *)
 let methods_name class_name = "#methods " ^ class_name
 

@@ -96,6 +96,9 @@ type class_desugared = { parsed_class : parsed_class; entry : class_entry; decla
 (* The constructor's desugared name for a class's name. *)
 val constructor_name : string -> string
 
+(* The class whose constructor [name] is ([constructor_name]'s), or None. *)
+val constructed_class : string -> string option
+
 (* Whether a name is a static method's desugared name. *)
 val is_static_name : string -> bool
 
