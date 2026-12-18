@@ -11,7 +11,7 @@
 -- commit (added, modified, deleted: git's two-letter status and the path).
 -- More than FEW of them is refused unless `files=` gives their count
 -- exactly, so a large edit is confirmed by whoever makes it, having read
--- the list (a refresh's seed_settled passes the count it installed).
+-- the list.
 --
 -- The oracles are this repository's own (oracles/README.md): an edit is a
 -- normal commit, its reason in the commit message. The gates stay strict:

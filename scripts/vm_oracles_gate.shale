@@ -314,10 +314,10 @@ function check_extras()
   local copies = sort(glob(PROGRAMS .. "/vm-extra/*.js"))
   if #sources == 0 then fail(WHO .. ": 3 vm extras: no input under " .. EXTRA) end
   counts_held(MANIFEST, {{"extras", #sources}}, "3 vm extras")
-  if #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", but " .. #copies .. " under " .. PROGRAMS .. "/vm-extra: a new extra is seeded by scripts/refresh_vm_oracles.shale, or copied with its oracles written by hand") end
+  if #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", but " .. #copies .. " under " .. PROGRAMS .. "/vm-extra: a new extra is copied there with its oracles written by hand") end
   for p in sources do
     local copy = PROGRAMS .. "/vm-extra/" .. basename(p)
-    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: an edited extra is reseeded (scripts/refresh_vm_oracles.shale reseed=vm-extra/" .. basename(p) .. ") or copied with its oracles edited by hand") end
+    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: an edited extra is copied again with its oracles edited by hand") end
   end
   print("ok   3 vm extras: " .. #sources .. " inputs of " .. EXTRA .. ", each its copy byte for byte")
   return nil
@@ -348,7 +348,7 @@ function check_strips()
   if n == 0 then fail(WHO .. ": 3 vm strips: the MANIFEST names no kava program") end
   if #differ > 0 and same then fail(WHO .. ": 3 vm strips: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, at the same middle commit and digest: an oracle was edited by hand") end
   if #differ > 0 then
-    print("WARN vm strips stale: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, refreshed since (now " .. sub(middle_value("commit"), 1, 8) .. "); run scripts/refresh_vm_oracles.shale")
+    print("WARN vm strips stale: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, refreshed since (now " .. sub(middle_value("commit"), 1, 8) .. ")")
   elseif same then
     print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte, at its commit " .. sub(middle_value("commit"), 1, 8))
   else
@@ -368,10 +368,10 @@ function check_places_printer()
     if parts[1] == "places-printer" and #parts == 3 then named[parts[2]] = parts[3] end
   end
   for f in PLACES_PRINTER do
-    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no places-printer line for " .. f .. ": run scripts/refresh_vm_oracles.shale") end
+    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no places-printer line for " .. f .. "") end
     local r = must(run({"git", "hash-object", "--no-filters", f}, {timeout_ms = 10000, tail = 2}))
     if trim(r.out) ~= named[f] then
-      fail(WHO .. ": 3 vm places printer: " .. f .. " differs from the one that wrote the places oracles (" .. MANIFEST .. "'s places-printer line): run scripts/refresh_vm_oracles.shale")
+      fail(WHO .. ": 3 vm places printer: " .. f .. " differs from the one that wrote the places oracles (" .. MANIFEST .. "'s places-printer line)")
     end
   end
   if #keys(named) ~= #PLACES_PRINTER then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " places-printer files, not " .. #PLACES_PRINTER) end
@@ -397,7 +397,7 @@ function check_numbers()
   local total = 0
   local groups = numbers_manifest("lines")
   if #groups == 0 then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST names no group") end
-  local named = {MANIFEST = true, SEEDS = true}
+  local named = {MANIFEST = true}
   for g in groups do
     local path = NUMBERS .. "/" .. g[2] .. ".txt"
     named[g[2] .. ".txt"] = true
@@ -413,7 +413,7 @@ function check_numbers()
   local printer = numbers_manifest("printer")
   local hash = trim(must(run({"git", "hash-object", "--no-filters", NUMBER_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
   if #printer ~= 1 or printer[1][2] ~= NUMBER_PRINTER or printer[1][3] ~= hash then
-    fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line): run scripts/refresh_vm_numbers.shale")
+    fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line)")
   end
   print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed")
   return nil

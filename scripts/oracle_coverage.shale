@@ -64,7 +64,7 @@ function print_names(title, names)
 end
 
 function main()
-  if not exists(DECLARED) then fail(WHO .. ": no " .. DECLARED .. ": run scripts/refresh_oracles.shale") end
+  if not exists(DECLARED) then fail(WHO .. ": no " .. DECLARED .. "") end
   local declared = {node = {}, tag = {}}
   for l in lines(trim(read(DECLARED))) do
     local parts = split(l, "\t")

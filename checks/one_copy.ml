@@ -114,7 +114,7 @@ let text_suffixes = [ ".ml"; ".mli"; ".shale"; ".md"; ".mjs"; ".txt" ]
 let names_paths path =
   let base = Filename.basename path in
   (not (starts_with path "test_programs/"))
-  && (List.exists (Filename.check_suffix path) text_suffixes || List.mem base [ "dune"; "MANIFEST"; "PROGRAMS"; "SEEDS"; "DECLARED" ])
+  && (List.exists (Filename.check_suffix path) text_suffixes || List.mem base [ "dune"; "MANIFEST"; "PROGRAMS"; "DECLARED" ])
 
 let names_something path =
   Sys.file_exists path || (Option.is_some (Corpus.split path) && Sys.file_exists (Corpus.source path))

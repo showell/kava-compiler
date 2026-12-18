@@ -898,22 +898,6 @@ The resolved oracles are written with the `Core` library only
 checks its slots instead. Covering it takes an oracle input written here
 with the `Canvas` library, and a front-end compare that reads it.
 
-## The seed status, not a gate
-
-The gates never read roc-js-interpreter: every oracle is this
-repository's own (oracles/README.md), and the Roc only seeds a layer or a
-program not yet here. Whether roc-js-interpreter has moved since a layer
-was seeded is `scripts/seed_status.shale`'s, run on demand. It holds each
-program to its own seed, the commit its layer's `SEEDS` file names: a
-program moved when its MANIFEST's `watched` files (the Roc that writes
-it) or its own source differ between that commit and the local
-roc-js-interpreter checkout's local `master` branch, as it stands (it
-never fetches or merges). It prints one line a layer, `ok` or `MOVED`
-with a few named; without a checkout it says so. It fails nothing.
-A move matters only for a layer not yet ported; a ported layer's oracles
-say the OCaml's intended behaviour, and follow the Roc only by a
-deliberate reseed (oracles/README.md, "Seeding").
-
 ## The number divergence report, not a gate
 
 The port holds Roc's numbers pragmatically (docs/PLAN.md, docs/builtins.md):

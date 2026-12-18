@@ -2,8 +2,7 @@
 -- a script spells a folder only by calling its function here, so moving a
 -- folder is one edit on one line. Each returns the path as spelled from the
 -- repository's root, but build_scratch, a Shale mount path (never an argv's).
--- The _seeding/ ones join their oracle folder's function, so a move stays
--- one edit. Add no other logic and no other kind of function.
+-- Add no other logic and no other kind of function.
 function build_default() return "_build/default" end
 function benchmark_kava_programs_dir() return "benchmark_kava_programs" end
 function benchmark_races_dir() return "benchmark_races" end
@@ -21,12 +20,10 @@ function oracles_found_extra() return "test_programs/found-extra" end
 function oracles_front_end() return "oracles/front_end" end
 function oracles_front_end_declared() return "oracles/front_end/DECLARED" end
 function oracles_front_end_manifest() return "oracles/front_end/MANIFEST" end
-function oracles_front_end_seeds() return "oracles/front_end/SEEDS" end
 function oracles_front_end_extra() return "oracles/front_end/extra" end
 function oracles_front_end_inputs() return "oracles/front_end/inputs" end
 function oracles_middle() return "oracles/middle" end
 function oracles_middle_manifest() return "oracles/middle/MANIFEST" end
-function oracles_middle_seeds() return "oracles/middle/SEEDS" end
 function oracles_middle_programs() return "oracles/middle/programs" end
 -- A program's one source (checks/corpus.ml's rule, in Shale), by its
 -- outputs' stem under a layer whose sources have moved to the corpus:
@@ -65,35 +62,16 @@ function oracles_roc() return "oracles/roc" end
 function oracles_vm() return "oracles/vm" end
 function oracles_vm_extra() return "oracles/vm-extra" end
 function oracles_vm_manifest() return "oracles/vm/MANIFEST" end
-function oracles_vm_seeds() return "oracles/vm/SEEDS" end
 function oracles_vm_goldens() return "oracles/vm/goldens.txt" end
 function oracles_vm_numbers() return "oracles/vm/numbers" end
 function oracles_vm_numbers_manifest() return "oracles/vm/numbers/MANIFEST" end
-function oracles_vm_numbers_seeds() return "oracles/vm/numbers/SEEDS" end
 function oracles_vm_programs() return "oracles/vm/programs" end
 function oracles_wasm() return "oracles/wasm" end
 function oracles_wasm_manifest() return "oracles/wasm/MANIFEST" end
-function oracles_wasm_seeds() return "oracles/wasm/SEEDS" end
 function oracles_wasm_census() return "oracles/wasm/census.txt" end
 function oracles_wasm_programs() return "oracles/wasm/programs" end
 function oracles_wasm_refusals() return "oracles/wasm/refusals.txt" end
 function oracles_wasm_runtime() return "oracles/wasm/runtime" end
 function oracles_wasm_runtime_manifest() return "oracles/wasm/runtime/MANIFEST" end
-function oracles_wasm_runtime_seeds() return "oracles/wasm/runtime/SEEDS" end
 function oracles_wasm_runtime_oracle() return "oracles/wasm/runtime/oracle" end
 function oracles_wasm_runtime_text() return "oracles/wasm/runtime/oracle/runtime.txt" end
-function seeding_dir() return "_seeding" end
--- The staging copies a refresh writes: the seeding folder, then the live folder's path.
-function seeding_oracles_front_end_declared() return seeding_dir() .. "/" .. oracles_front_end_declared() end
-function seeding_oracles_front_end_inputs() return seeding_dir() .. "/" .. oracles_front_end_inputs() end
-function seeding_oracles_front_end_manifest() return seeding_dir() .. "/" .. oracles_front_end_manifest() end
-function seeding_oracles_middle_manifest() return seeding_dir() .. "/" .. oracles_middle_manifest() end
-function seeding_oracles_middle_programs() return seeding_dir() .. "/" .. oracles_middle_programs() end
-function seeding_oracles_vm() return seeding_dir() .. "/" .. oracles_vm() end
-function seeding_oracles_vm_goldens() return seeding_dir() .. "/" .. oracles_vm_goldens() end
-function seeding_oracles_vm_manifest() return seeding_dir() .. "/" .. oracles_vm_manifest() end
-function seeding_oracles_vm_numbers() return seeding_dir() .. "/" .. oracles_vm_numbers() end
-function seeding_oracles_vm_programs() return seeding_dir() .. "/" .. oracles_vm_programs() end
-function seeding_oracles_wasm_manifest() return seeding_dir() .. "/" .. oracles_wasm_manifest() end
-function seeding_oracles_wasm_programs() return seeding_dir() .. "/" .. oracles_wasm_programs() end
-function seeding_oracles_wasm_runtime() return seeding_dir() .. "/" .. oracles_wasm_runtime() end

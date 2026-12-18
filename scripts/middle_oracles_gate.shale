@@ -327,7 +327,7 @@ function check_reader_printer()
   if line == nil then fail(WHO .. ": " .. MANIFEST .. " has no printer line for " .. READER_PRINTER) end
   local r = must(run({"git", "hash-object", "--no-filters", READER_PRINTER}, {timeout_ms = 10000, tail = 2}))
   if trim(r.out) ~= line[3] then
-    fail(WHO .. ": 3 middle reader printer: " .. READER_PRINTER .. " differs from the printer that wrote the .reader oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
+    fail(WHO .. ": 3 middle reader printer: " .. READER_PRINTER .. " differs from the printer that wrote the .reader oracles (" .. MANIFEST .. "'s printer line)")
   end
   print("ok   3 middle reader printer: " .. READER_PRINTER .. " wrote the .reader oracles")
   return nil
@@ -370,7 +370,7 @@ function check_proved_printer()
   if line == nil then fail(WHO .. ": " .. MANIFEST .. " has no printer line for " .. PROVED_PRINTER) end
   local r = must(run({"git", "hash-object", "--no-filters", PROVED_PRINTER}, {timeout_ms = 10000, tail = 2}))
   if trim(r.out) ~= line[3] then
-    fail(WHO .. ": 3 middle proved printer: " .. PROVED_PRINTER .. " differs from the printer that wrote the .proved oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
+    fail(WHO .. ": 3 middle proved printer: " .. PROVED_PRINTER .. " differs from the printer that wrote the .proved oracles (" .. MANIFEST .. "'s printer line)")
   end
   print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles")
   return nil
@@ -415,7 +415,7 @@ function check_found_printer()
   if line == nil then fail(WHO .. ": " .. MANIFEST .. " has no printer line for " .. PRINTER) end
   local r = must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2}))
   if trim(r.out) ~= line[3] then
-    fail(WHO .. ": 3 middle found printer: " .. PRINTER .. " differs from the printer that wrote the .found oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
+    fail(WHO .. ": 3 middle found printer: " .. PRINTER .. " differs from the printer that wrote the .found oracles (" .. MANIFEST .. "'s printer line)")
   end
   print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles")
   return nil

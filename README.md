@@ -35,9 +35,8 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
 - `oracles/`: what the Roc compiler's front end prints for the parser's
   corpus (tokens, the tree before and after name resolution), which the
   port is held to byte for byte; `oracles/README.md` says the layout.
-- `scripts/refresh_oracles.shale` writes the oracles again from a
-  roc-js-interpreter checkout; `scripts/oracle_coverage.shale` reports
-  which token and node kinds they reach.
+- `scripts/oracle_coverage.shale` reports which token and node kinds the
+  oracles reach.
 - `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
 - `docs/X86.md`: the x86-64 backend: what it is, the facts it shares with
   wasm and the obligations they put on every backend, and its steps.

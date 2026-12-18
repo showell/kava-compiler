@@ -1,4 +1,3 @@
 _build/
-_seeding/
 # benchmark_races/run_wasm_race.shale compiles benchmark_roc_programs/wasm_platform/host.c here, where Roc's link finds it.
 /benchmark_roc_programs/wasm_platform/targets/

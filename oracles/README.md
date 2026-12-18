@@ -11,8 +11,7 @@ and they are this repository's own:
 - `wasm/`: the wasm backend's, behaviour rather than bytes;
 - `roc/`: the Roc printers that wrote some of them.
 
-A part's refresh script seeds it; a deliberate edit to an oracle is a
-normal commit (below).
+A deliberate edit to an oracle is a normal commit (below).
 
 ## The corpus is ours
 
@@ -22,35 +21,13 @@ roc-js-interpreter. New tests are written in this repository, never in
 roc-js-interpreter: a new program goes in its layer's own-inputs folder
 (`front_end/extra`, `found-extra`, `vm-extra`), which the layer's gate
 holds its copy to. The wasm layer has no such folder yet; its first new
-test makes one. Whether roc-js-interpreter has moved since a layer was
-seeded is `scripts/seed_status.shale`'s, run on demand, never by the gates.
+test makes one.
 
-## Seeding
+## Where they came from
 
-roc-js-interpreter is the seed only, for a layer or a program not yet
-here. Every refresh script follows one policy (scripts/seed_policy.shale,
-whose header says how): a layer with no MANIFEST seeds whole; otherwise
-the refresh keeps every program the layer holds, byte for byte, with its
-MANIFEST's lines, and seeds only programs new to the layer. Overwriting
-takes an explicit `reseed=`: the layer's name (`front_end`, `middle`,
-`vm`, `wasm`, `numbers`) writes the whole layer again, and
-`reseed=<path>,<path>` (paths under the layer's programs folder) writes
-those programs again. A refresh writes everything under `_seeding/`
-first and installs it only once the Roc has finished, so a run that stops
-partway changes nothing (the next run refuses while `_seeding/` is
-there); it refuses uncommitted changes under its layer, and recounts with
-`scripts/oracle_edit.shale` after. The VM layer's `.counts`,
-`.every.counts` and `.log` files are never the Roc's once here (our
-start-up line, our doubling schedule): scripts/refresh_vm_oracles.shale
-refuses, naming them, any reseed that would overwrite one, `reseed=vm`
-included; a change to one is a deliberate edit.
-
-Each layer's `SEEDS` file (`front_end/SEEDS`, `middle/SEEDS`, `vm/SEEDS`,
-`vm/numbers/SEEDS`, `wasm/SEEDS`) names the roc-js-interpreter commit each
-program was seeded at, the one home of seeds; a MANIFEST's `commit` is
-only the layer's first seed. No check ties one layer's seed to
-another's: the layers' files are held, not their seeds' commits.
-`scripts/seed_status.shale` holds each program to its own seed.
+roc-js-interpreter's programs and printers seeded these oracles once.
+Seeding is retired (Steve, 12-18): no script writes them from the Roc
+again, and they change only by a deliberate edit, which follows.
 
 ## Editing an oracle
 

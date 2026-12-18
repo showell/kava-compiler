@@ -31,8 +31,7 @@
 --   (a digest) or not (its boundary alone) as its line says;
 -- - golden (M5): one recorded golden held to node: GOLDEN_PORT's
 --   `.wasm-run` is what node prints running its original as kava strips it
---   (oracles/middle's strip, as it stands: the files are held, not their
---   seeds' commits, which oracles/*/SEEDS record each on its own). (The MANIFEST's
+--   (oracles/middle's strip, as it stands). (The MANIFEST's
 --   `programs-verdict`, the seed's verdict, is a record of the seed; the
 --   gate no longer holds the counts to it, since a deliberate edit to a
 --   port's outcome moves them.)
