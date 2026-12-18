@@ -37,6 +37,8 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
   port is held to byte for byte; `oracles/README.md` says the layout.
 - `scripts/oracle_coverage.shale` reports which token and node kinds the
   oracles reach.
+- `docs/ARCHITECTURE.md`: the layers and the rules between them: facts,
+  obligations stated once, encodings each layer's own.
 - `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
 - `docs/X86.md`: the x86-64 backend: what it is, the facts it shares with
   wasm and the obligations they put on every backend, and its steps.
