@@ -6,7 +6,10 @@
    or in a function `_start` calls once would run in Liftoff to the end.
    Moved, the nest runs TurboFan's code from its function's second call on.
    One algorithm over the lowered wasm, after the lowering; one entry,
-   outlined. docs/RACES.md has the races that time it.
+   outlined. Timed on the prod box: nibble under node's defaults 64% faster;
+   a call per outer pass costs a shape with few outer rounds about 8% under
+   --no-liftoff, kept for the defaults' gain, nested search included
+   (Steve, 12-17).
 
    - Runs once: `_start` (the host calls it once: every module exports
      `main` and `_start` as one function), and a program function the

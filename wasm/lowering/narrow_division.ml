@@ -18,12 +18,11 @@
    0 for -2^31 % -1 and can't trap, which is kava's answer, so a remainder
    has no such test.
 
-   An I64 division, by the divisor's kind (the prod box's races decide,
-   2026-12-17, docs/RACES.md):
+   An I64 division, by the divisor's kind (the prod box's races decide):
    - by a constant (below): as i64s alone. V8's TurboFan strength-reduces a
      constant divisor to a multiply and shifts, so there is no idiv for a
      guard to save, and the guard's test and branch only cost (nibble 14%
-     faster without it, docs/RACES.md's q201 entry);
+     faster without it);
    - by anything else: guarded at run time (W10): when both operands lie
      in [-2^30, 2^30) it takes the i32 path, else the i64 one. An i32 idiv
      is cheaper than an i64 one, and removing the guard made squares, which

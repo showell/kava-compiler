@@ -1,7 +1,7 @@
 -- budget: steps=50000000
 -- benchmark_races/run_wasm_race.shale: one wasm race, this compiler's module of a kava
 -- program against Roc's module of the same program, both run by node under
--- one host. docs/RACES.md has the method and every verdict. From the
+-- one host. docs/RACES.md has the method and the standings. From the
 -- repository's root:
 --
 --   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size on the prod box: a warm-up, then the timed rounds, the verdicts
@@ -47,7 +47,7 @@
 -- and spreads, the worst health, and each flag set's verdict. The middle size times the same way, a few seconds a run, a
 -- quick look before the full size's verdict. The small size runs one
 -- round, unguarded: no verdict.
--- on demand: a race, its verdict recorded in docs/RACES.md.
+-- on demand: a race, its verdict replacing its race's standing in docs/RACES.md.
 
 use("./race_timing.shale")
 
