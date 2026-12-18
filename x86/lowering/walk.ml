@@ -26,6 +26,7 @@
 
 open Ast
 open Refusals
+open Ast_places
 
 (* An expression's value: an integer register, an integer known when
    compiling (a literal or a constant, written as an immediate where one
