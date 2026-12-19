@@ -30,7 +30,7 @@ Kava is a strict, typed language whose syntax is JavaScript's: a JavaScript subs
 
 | Reader | What it does with a program | What it requires of the program |
 |---|---|---|
-| the x86 and wasm backends | compile it to fast x86-64 and wasm | every fact the code generator would otherwise have to guess, starting with the types of parameters, results and items (**[Status: Decided]**, section 3, "Targets") |
+| the x86 and wasm backends | compile it to x86-64 and wasm: fast where its types are written, correct where they aren't | nothing: a type that is written makes the code fast, and code that leaves types out runs correctly, more slowly (gradual typing, **[Status: Decided]**, section 3, "Targets") |
 | the VM (`vm/`) | interprets it, with a garbage collector | no types: every program in the playground runs, typed or not (**[Status: Decided]**, section 3, "Targets"; today the VM runs plain JavaScript, and the playground refuses a program marked `// Kava:` until its build links the middle's strip, browser/playground/playground.ml) |
 | strip mode | writes plain JavaScript that node runs, in nearly every case; node is the oracle that finds bugs, never a speed check | no types; a program that writes an annotation must pass every rule for it |
 | checked mode | the same, with the run-time traps written in | the same as strip mode |
@@ -41,7 +41,7 @@ Speed matters more than memory, and the memory a program takes should still be r
 
 **Strict on purpose.** Kava's compiler exists to make bad code hard to get past, whoever wrote it, agent or person. A program that leaves out what a compiler would otherwise have to guess is refused, and the refusal says what to add.
 
-1. **Nothing is guessed.** Where a compiler would have to guess a fact (what type a value is, who owns it, how big it is), it refuses and names the annotation that would state it. It infers only what it can prove. The compiled targets are to refuse code that leaves out a type, while the VM and strip mode run it (**[Status: Decided]**, section 3, "Targets").
+1. **Nothing is guessed.** Where a compiler would have to guess a fact (what type a value is, who owns it, how big it is), it refuses and names the annotation that would state it. It infers only what it can prove. Code that leaves out a type isn't guessed at either: its values are dynamic, checked as they run, with JavaScript's meaning (gradual typing, **[Status: Decided]**, section 3, "Targets").
 2. **A claim pulls in what's below it.** A claim (a cost claim, an ownership hold, a contract, an invariant) is optional where it is written, and once written, everything beneath it must back it: a typed value is strict along every path it takes, and a function with a cost claim needs a claim on every function it calls (**[Status: Decided]**, section 3, "Claims pull in their callees").
 3. **A claim is checked, never trusted.** What the compiler can't prove, it refuses, even when the claim is true. "Can't prove" refuses just as "false" does, and nothing falls back to a check at run time.
 4. **A claim is exact.** One looser than the code is refused too, since a loose claim hides what the code really does.
@@ -51,7 +51,7 @@ Speed matters more than memory, and the memory a program takes should still be r
 8. **When in doubt, strict.** A construct that is clearly worse than a plain replacement is refused in every program kava reads, typed or not: `5 ** 2.0` where `5 ** 2` says it, `const i: i32 = 2.0`, a parameter's default where the caller can pass the value. JavaScript is the honesty check, not the standard: kava must solve every problem JavaScript solves, but not in JavaScript's every way. Where the replacement is clearly better, the construct goes; where the replacement would be awkward in its own right, the case is decided on its own, with the JavaScript and the kava written side by side. **[Status: Built]** for these three refusals; **[Status: Decided]** that each refused construct has one test showing its replacement, beside the refused form.
 9. **Refused until a program proves a need.** A JavaScript feature that reaches past the rules (a prototype, a global object, a function made from text) is refused until a real program needs it, and is then designed with its rules (section 2.19). **[Status: Built]**
 
-Porting starts from plain JavaScript. Write the code as ordinary JavaScript first; the VM and strip mode run it as it is. Then add annotations until the compiled targets take it: a type, an ownership hold, a cost claim. One annotation tends to call for the next. The compiler asks for each one by refusing the program, and every refusal names its fix:
+Porting starts from plain JavaScript. Write the code as ordinary JavaScript first; the VM and strip mode run it as it is. Every target runs it as it is; add annotations where it should be fast or proved: a type, an ownership hold, a cost claim. One annotation tends to call for the next. The compiler asks for each one by refusing the program, and every refusal names its fix:
 
     kava: type: `n` has no known type (it is a parameter with no type), and `post`'s parameter `amount` is i32: type the parameter `n` as `i32`
 
@@ -617,7 +617,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Targets
 
-**[Status: Decided]** The compiled targets, x86 and wasm, compile only typed Kava: a program that leaves out a type either of them would need is refused, and the refusal can name the target and the type to write. The VM runs every Kava program, typed or not; strip and checked modes run it under node. The wasm oracles (`oracles/wasm/`) compile each program from its typed port. **[Status: Built]** wasm has no collector and frees what the escape and liveness facts prove dead; x86 frees strings by their counts. **[Status: Decided]** frees from ownership (lowering_facts/owned_frees.ml).
+**[Status: Decided]** Kava is gradually typed, on every target (Steve, 12-19: "We expect programs to run fast when types are provided statically; we only expect programs to be correct (not necessarily blazing fast) when kava developers choose dynamic mode"). A value whose type is written or proved is compiled as that type, at full speed. A value whose type isn't is dynamic: x86 and wasm carry its kind with it and check it as it runs, with JavaScript's meaning, held to node as typed code is. Leaving types out is never refused for want of a type; the program is only slower. The VM runs every Kava program, typed or not; strip and checked modes run it under node. The wasm oracles (`oracles/wasm/`) compile each program from its typed port. **[Status: Built]** wasm has no collector and frees what the escape and liveness facts prove dead; x86 frees strings by their counts. **[Status: Decided]** frees from ownership (lowering_facts/owned_frees.ml).
 
 ### Pages: a wasm module's exports
 
