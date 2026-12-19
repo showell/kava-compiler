@@ -67,11 +67,9 @@ and place = local
 
 and part = { run : expression; then_dropped : temporary list }
 
-type printed = Printed_text of string | Printed_value of expression
-
 type statement =
   | Run of part
-  | Print of { printed : printed list; then_dropped : temporary list }
+  | Print of part
   | Declare of { local : local; value : part; held : hold option }
   | Text_write of { place : place; value : part; old : old_text }
   | Text_append of { place : place; right : piece; then_dropped : temporary list; append : append }
@@ -337,13 +335,8 @@ and text_piece_part b (e : Ast.expression) =
 
 and statement b (s : Ast.statement) : statement list =
   match s with
-  | Expression (Call { callee; arguments; _ }) when is_print_line callee ->
-      let outer = b.temporaries in
-      b.temporaries <- [];
-      let printed = Long_lists.map (function Ast.Text t -> Printed_text t | e -> Printed_value (expression b e)) (singles arguments) in
-      let then_dropped = List.rev b.temporaries in
-      b.temporaries <- outer;
-      [ Print { printed; then_dropped } ]
+  | Expression (Call { callee; arguments = [ Single text ]; _ }) when is_print_line callee -> [ Print (part b text) ]
+  | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e binding ]
   | Expression e -> [ Run (part b e) ]
   | Declare ((Let | Const), declarators) ->
@@ -455,6 +448,72 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
   in
   let inner = statements b definition.statements in
   { binding; parameters; held_parameters; body = closed b inner; source = definition }
+
+let expressions (p : program) : expression list =
+  let found = ref [] in
+  let rec expression (e : expression) =
+    found := e :: !found;
+    form e.form
+  and form (f : form) =
+    match f with
+    | Constant_text _ | Integer_constant _ | Number_constant _ | Boolean_constant _ | Read _ | Program_arguments | Step _ -> ()
+    | Counted (_, e) | Unary (_, e) | Text_length e | Array_length e | Write { value = e; _ } | Compound { value = e; _ } -> expression e
+    | Binary (_, a, c) | Item { array = a; index = c } | Push { array = a; value = c } | Joined_items { array = a; separator = c } ->
+        expression a;
+        expression c
+    | Joined_text (a, c) ->
+        piece a;
+        piece c
+    | Template (_, pieces) -> List.iter (fun (p, _) -> piece p) pieces
+    | Text_of m -> made m
+    | Text_slice { text; from; upto } -> List.iter expression [ text; from; upto ]
+    | Store_item { array; index; value; _ } -> List.iter expression [ array; index; value ]
+    | Array_literal es | Call { arguments = es; _ } | Builtin (_, es) -> List.iter expression es
+    | Logical { left; right; _ } ->
+        expression left;
+        part right
+    | Conditional { test; arms } -> (
+        expression test;
+        match arms with
+        | Selectable (y, n) ->
+            expression y;
+            expression n
+        | Branched (y, n) ->
+            part y;
+            part n)
+  and piece (p : piece) = match p with Text_piece e -> expression e | Made m -> made m
+  and made (m : made) = match m with Of_integer e | Of_boolean e | Of_number e -> expression e
+  and part (p : part) = expression p.run
+  and statement (s : statement) =
+    match s with
+    | Run p | Print p | Declare { value = p; _ } | Text_write { value = p; _ } -> part p
+    | Text_append { right; _ } -> piece right
+    | If { test; yes; no; _ } ->
+        part test;
+        block yes;
+        block no
+    | Loop { test_first; body; update; test_after; _ } ->
+        Option.iter part test_first;
+        block body;
+        List.iter statement update;
+        Option.iter part test_after
+    | Items { array; body; _ } ->
+        part array;
+        block body
+    | Switch { discriminant; cases; _ } ->
+        part discriminant;
+        List.iter
+          (fun (c : case) ->
+            Option.iter part c.test;
+            block c.body)
+          cases
+    | Scope b -> block b
+    | Leave _ -> ()
+    | Return { value; _ } -> Option.iter part value
+  and block (b : block) = List.iter statement b.statements in
+  List.iter (fun (f : function_body) -> block f.body) p.functions;
+  block p.entry;
+  List.rev !found
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) : (program, refusal) result =
   let b = { facts; counts; next = 0; temporaries = []; blocks = []; breakables = [] } in
