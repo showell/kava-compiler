@@ -6,7 +6,7 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 
 ## The principles
 
-**I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: In progress: branch master, column 0]** x86 still looks up if-conversion, inlining and its globals by key (a constant is its value on the tree; x86 keeps by binding only the constants its own inlining carries), each lookup marked `(* debt q283: ... *)` (the debt ledger is q279). wasm still walks the typed tree until q282.
+**I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: In progress: branch master, column 0]** x86 still looks up inlining and its globals by key (a constant is its value on the tree; x86 keeps by binding only the constants its own inlining carries), each lookup marked `(* debt q283: ... *)` (the debt ledger is q279). wasm still walks the typed tree until q282.
 
 **I2. One class algebra.** `Classes.t` (`lowering_facts/classes.ml`) is the lowered view of a `Kava_types.shape`, derived only by `Classes.of_shape`; a union is lowered as a record (`Union_facts`) on the way. An integer keeps its width, and a Map's or Set's key is its own type (text or an integer), so a key of any other class can't be written down. **[Status: Built]** for arrays' items, locals, parameters and results. `Value_kind` dissolves as wasm moves onto the tree.
 
@@ -15,7 +15,7 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 **Tactics belong to the backends.** Steve (12-19): "each backend should be smart enough to do its own inlining... It's NOT code duplication if two backends do similar tasks but with different tactics." So where a choice is a tactic, the tree states the facts and each backend decides with its own budget:
 
 - **inlining:** facts on each `func` (its size, whether it's recursive, whether it owns an allocation site or holds a proved loop) and on each call (whether it sits in a loop);
-- **if-conversion:** for each conditional and logical, whether both sides are safe and cheap to evaluate (no trap that can fire, no call, nothing to drop).
+- **if-conversion:** no field of its own: whether a side is safe and cheap to evaluate is read off the tree, from its forms (constants, scalar reads, scalar arithmetic and comparisons, no call, nothing to drop) and each operation's `trapped` check. **[Status: Built]** for x86 (`Walk.is_light_*`).
 
 **Proofs live in the tree.** A loop span is a proof, not a tactic: it is a field on its loop, and each item read inside it names the span that proved it. A trap's check is a proof too: every node that can trap carries its `trapped`, the middle's trap with its message and its check (proved safe, written, kept, or a division's divisor tests), and a backend records what it did with it. **[Status: Built]** (`Counted_tree.trapped`, a loop's `span` and an access's `proved`); which loops a backend versions into a fast copy stays its own tactic.
 

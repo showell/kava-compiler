@@ -23,8 +23,6 @@ type exit = Break_to of int | Continue_to of int
 
 type key = Ast.expression
 
-type statement_key = Ast.statement
-
 type func = {
   func : int;
   name : string;
@@ -147,8 +145,8 @@ type statement =
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
-  | If of { test : boolean part; yes : block; no : block; key : statement_key }
-  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key; span : span option }
+  | If of { test : boolean part; yes : block; no : block }
+  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; span : span option }
   | Items of { array : array part; item : local; item_held : hold option; body : block; labels : int list }
   | Switch of { switched : switched; discriminant_held : hold option }
   | Scope of block
@@ -739,16 +737,16 @@ and statement b (s : Ast.statement) : statement list =
   | If (condition, yes, no) ->
       let test = part b (test b) condition in
       let yes = nested_block b yes in
-      [ If { test; yes; no = nested_block b no; key = s } ]
+      [ If { test; yes; no = nested_block b no } ]
   | While { test = condition; body; order = Test_first; labels } ->
       spanned b s (fun span ->
           let test_first = part b (test b) condition in
           let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-          [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; key = s; span } ])
+          [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; span } ])
   | While { test = condition; body; order = Test_after; labels } ->
       spanned b s (fun span ->
           let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-          [ Loop { test_first = None; body; update = []; test_after = Some (part b (test b) condition); labels; key = s; span } ])
+          [ Loop { test_first = None; body; update = []; test_after = Some (part b (test b) condition); labels; span } ])
   | For { init; test = condition; update; body; labels; _ } ->
       opened b;
       let init = statement b init in
@@ -757,7 +755,7 @@ and statement b (s : Ast.statement) : statement list =
             let test_first = Option.map (part b (test b)) condition in
             let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
             let update = match update with Some u -> statement b (Expression u) | None -> [] in
-            [ Loop { test_first; body; update; test_after = None; labels; key = s; span } ])
+            [ Loop { test_first; body; update; test_after = None; labels; span } ])
       in
       [ Scope (closed b (Long_lists.append init loop)) ]
   | For_of { labels; pattern = Leaf (To_name (name, Local { binding; _ }, _)); iterable; body; _ }
@@ -1011,15 +1009,11 @@ let counted_nodes (p : program) : (counted * key * key) list =
   block p.entry;
   List.rev !found
 
-(* debt q279: lookups by key (node_key, Key_table, planned, planned_step, inlining_plan), each deleted when its fact moves onto the node *)
+(* debt q279: lookups by key (node_key, Key_table, inlining_plan), each deleted when its fact moves onto the node *)
 let node_key (e : Ast.expression) : key = e
 
 module Key_table = Program_facts.Node_table
 
-let planned facts census ~budget ~constant_kind ~kind (e : 'form node) : If_conversion.plan =
-  If_conversion.planned facts census ~budget ~constant_kind ~is_proved_read:(fun _ -> false) ~kind e.key
-
-let planned_step facts ~constant_kind ~is_target_local (s : statement_key) = If_conversion.planned_step facts ~constant_kind ~is_target_local s
 
 let inlining_plan inlining ~context ~in_start ~read_literal (e : 'form node) binding : Inlining.plan option =
   let given = match e.key with Call { arguments; _ } -> arguments | _ -> [] in

@@ -23,8 +23,6 @@ type exit = Break_to of int | Continue_to of int
 
 type key
 
-type statement_key
-
 type func = {
   func : int;
   name : string;
@@ -147,8 +145,8 @@ type statement =
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
-  | If of { test : boolean part; yes : block; no : block; key : statement_key }
-  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key; span : span option }
+  | If of { test : boolean part; yes : block; no : block }
+  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; span : span option }
   | Items of { array : array part; item : local; item_held : hold option; body : block; labels : int list }
   | Switch of { switched : switched; discriminant_held : hold option }
   | Scope of block
@@ -185,10 +183,6 @@ val node_key : Ast.expression -> key
 
 module Key_table : Hashtbl.S with type key = key
 
-val planned :
-  Program_facts.t -> Trap_census.census -> budget:If_conversion.budget -> constant_kind:(Binding.t -> Value_kind.t option) -> kind:Value_kind.t -> 'form node -> If_conversion.plan
-
-val planned_step : Program_facts.t -> constant_kind:(Binding.t -> Value_kind.t option) -> is_target_local:(Binding.t -> bool) -> statement_key -> If_conversion.step_plan
 
 val inlining_plan :
   Inlining.t -> context:Inlining.context -> in_start:bool -> read_literal:(Binding.t -> Ast.expression option) -> 'form node -> Binding.t -> Inlining.plan option

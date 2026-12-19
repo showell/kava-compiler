@@ -38,11 +38,33 @@ type context = {
   holds : (int, Ir.reference) Hashtbl.t;
 }
 
-let budget : If_conversion.budget = { light_truths = (function Value_kind.Boolean | Integer -> true | _ -> false); guarded_reads = false }
+let is_safe (trapped : Counted_tree.trapped option) : bool = match trapped with None | Some { check = Proved_safe; _ } -> true | Some _ -> false
 
-(* debt q283: if-conversion reads constants' kinds by binding until it is a fact on the tree (column 0, commit 7) *)
-let constant_kind ctx binding =
-  Option.map (fun (c : Constant_bindings.constant) -> c.kind) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding)
+let rec is_light_integer (e : Counted_tree.integer) : bool =
+  match e.form with
+  | Integer_constant _ | Integer_common (Read _) -> true
+  | Negated { value; trapped } -> is_light_integer value && is_safe trapped
+  | Arithmetic { operator = Add | Subtract | Multiply; left; right; trapped } -> is_light_integer left && is_light_integer right && is_safe trapped
+  | _ -> false
+
+let rec is_light_number (e : Counted_tree.number) : bool =
+  match e.form with
+  | Number_constant _ | Number_common (Read _) -> true
+  | Widened i -> is_light_integer i
+  | Number_negated x -> is_light_number x
+  | Number_arithmetic ((Add | Subtract | Multiply), l, r) -> is_light_number l && is_light_number r
+  | _ -> false
+
+let rec is_light_boolean (e : Counted_tree.boolean) : bool =
+  match e.form with
+  | Boolean_constant _ | Boolean_common (Read _) -> true
+  | Integer_truth i -> is_light_integer i
+  | Number_truth n -> is_light_number n
+  | Not b -> is_light_boolean b && (match b.form with Number_truth _ | Text_truth _ -> false | _ -> true)
+  | Compared (Integers_compared (_, l, r)) -> is_light_integer l && is_light_integer r
+  | Compared (Numbers_compared (_, l, r)) -> is_light_number l && is_light_number r
+  | Compared (Booleans_equal { left; right; _ }) -> is_light_boolean left && is_light_boolean right
+  | _ -> false
 
 let kava_bug what = failwith ("x86 bug: " ^ what)
 
@@ -377,7 +399,7 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       item_stored ctx ~is_text:(old = Old_dropped) (Ir.items_address ctx.ir items) i r layout;
       place ctx done_label;
       of_value l (of_register r)
-  | Conditional { test; arms } -> conditional ctx e l lower test arms
+  | Conditional { test; arms } -> conditional ctx l lower test arms
 
 and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.func -> Counted_tree.value list -> Ir.register option =
  fun ctx e callee arguments ->
@@ -395,6 +417,15 @@ and integer ctx (e : Counted_tree.integer) : whole =
   placed ctx e;
   match e.form with
   | Integer_constant n -> Known n
+  | Integer_common (Conditional { test; arms = Selectable (yes, no) }) when is_light_integer yes && is_light_integer no -> (
+      match yes.form, no.form with
+      | Integer_constant 1L, Integer_constant 0L -> Int (Ir.integer_of_boolean ctx.ir (tested ctx test ~negated:false))
+      | Integer_constant 0L, Integer_constant 1L -> Int (Ir.integer_of_boolean ctx.ir (tested ctx test ~negated:true))
+      | _ ->
+          let t = boolean ctx test in
+          let y = as_integer ctx (integer ctx yes) in
+          let n = as_integer ctx (integer ctx no) in
+          Int (Ir.integer_select ctx.ir t ~yes:y ~no:n))
   | Integer_common c -> common ctx e Integers integer c
   | Negated { value = operand; trapped } -> (
       let x = integer ctx operand in
@@ -511,13 +542,21 @@ and boolean ctx (e : Counted_tree.boolean) : Ir.boolean =
   placed ctx e;
   match e.form with
   | Boolean_constant b -> Ir.boolean_constant ctx.ir b
+  | Boolean_common (Conditional { test; arms = Selectable (yes, no) }) when is_light_boolean yes && is_light_boolean no -> (
+      match yes.form, no.form with
+      | Boolean_constant true, Boolean_constant false -> tested ctx test ~negated:false
+      | Boolean_constant false, Boolean_constant true -> tested ctx test ~negated:true
+      | _ ->
+          let t = boolean ctx test in
+          let y = boolean ctx yes in
+          Ir.boolean_select ctx.ir t ~yes:y ~no:(boolean ctx no))
   | Boolean_common c -> common ctx e Booleans boolean c
   | Not operand -> Ir.boolean_not ctx.ir (boolean ctx operand)
   | Integer_truth x -> Ir.compare ctx.ir Unequal (as_integer ctx (integer ctx x)) (Immediate 0l)
   | Number_truth x -> Ir.double_truth ctx.ir (number ctx x)
   | Text_truth x -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (text ctx x)) (Immediate 0l)
   | Compared c -> compared ctx c
-  | Logical { operator; left; right } -> logical ctx e operator left right
+  | Logical { operator; left; right } -> logical ctx operator left right
 
 and compared ctx (c : Counted_tree.compared) : Ir.boolean =
   match c with
@@ -779,14 +818,13 @@ and parted : 'run 'lowered. context -> (context -> 'run -> 'lowered) -> 'run Cou
 
 and part_value ctx (p : Counted_tree.value Counted_tree.part) : value = parted ctx value p
 
-and logical ctx (e : Counted_tree.boolean) operator (left : Counted_tree.boolean) (right : Counted_tree.boolean Counted_tree.part) : Ir.boolean =
-  match Counted_tree.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~kind:Value_kind.Boolean e with
-  | Combined ->
-      let l = kept ctx Booleans (boolean ctx left) ~later:(Counted_tree.writes right.run) in
-      let r = parted ctx boolean right in
-      if operator = And then Ir.boolean_and ctx.ir l r else Ir.boolean_or ctx.ir l r
-  | Guarded_read -> refuse "a guarded item read (arrays: X3)" e.position
-  | Branch | Integer_of_test _ | Selected ->
+and logical ctx operator (left : Counted_tree.boolean) (right : Counted_tree.boolean Counted_tree.part) : Ir.boolean =
+  if is_light_boolean right.run then begin
+    let l = kept ctx Booleans (boolean ctx left) ~later:(Counted_tree.writes right.run) in
+    let r = parted ctx boolean right in
+    if operator = And then Ir.boolean_and ctx.ir l r else Ir.boolean_or ctx.ir l r
+  end
+  else
       let result = Ir.boolean_variable ctx.ir in
       let l = boolean ctx left in
       Ir.boolean_move ctx.ir result l;
@@ -797,10 +835,8 @@ and logical ctx (e : Counted_tree.boolean) operator (left : Counted_tree.boolean
       place ctx done_label;
       result
 
-and conditional : type form r. context -> form Counted_tree.node -> r lowering -> (context -> form Counted_tree.node -> r) -> Counted_tree.boolean -> form Counted_tree.arms -> r =
- fun ctx e l lower test arms ->
-  let kind : Value_kind.t = match l with Integers -> Integer | Booleans -> Boolean | References -> Text | Doubles -> Number in
-  let plan = Counted_tree.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~kind e in
+and conditional : type form r. context -> r lowering -> (context -> form Counted_tree.node -> r) -> Counted_tree.boolean -> form Counted_tree.arms -> r =
+ fun ctx l lower test arms ->
   let branched (yes : _ Counted_tree.part) (no : _ Counted_tree.part) =
     let t = boolean ctx test in
     let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
@@ -814,26 +850,9 @@ and conditional : type form r. context -> form Counted_tree.node -> r lowering -
     place ctx done_label;
     result
   in
-  match l, arms, plan with
-  | _, Branched (yes, no), _ -> branched yes no
-  | Doubles, Selectable (yes, no), _ | _, Selectable (yes, no), (Branch | Combined | Guarded_read) ->
-      branched { run = yes; then_dropped = [] } { run = no; then_dropped = [] }
-  | Integers, Selectable _, Integer_of_test { negated } -> Int (Ir.integer_of_boolean ctx.ir (tested ctx test ~negated))
-  | Booleans, Selectable _, Integer_of_test { negated } -> (tested ctx test ~negated : Ir.boolean)
-  | References, Selectable _, Integer_of_test _ -> kava_bug "a string conditional planned as an integer of its test"
-  | Integers, Selectable (yes, no), Selected ->
-      let t = boolean ctx test in
-      let y = as_integer ctx (lower ctx yes) in
-      let n = as_integer ctx (lower ctx no) in
-      Int (Ir.integer_select ctx.ir t ~yes:y ~no:n)
-  | References, Selectable (yes, no), Selected ->
-      let t = boolean ctx test in
-      let y = lower ctx yes in
-      Ir.reference_select ctx.ir t ~yes:y ~no:(lower ctx no)
-  | Booleans, Selectable (yes, no), Selected ->
-      let t = boolean ctx test in
-      let y = lower ctx yes in
-      Ir.boolean_select ctx.ir t ~yes:y ~no:(lower ctx no)
+  match arms with
+  | Branched (yes, no) -> branched yes no
+  | Selectable (yes, no) -> branched { run = yes; then_dropped = [] } { run = no; then_dropped = [] }
 
 and tested ctx test ~negated =
   let t = boolean ctx test in
@@ -907,10 +926,10 @@ and statement ctx (s : Counted_tree.statement) =
       if old_held then Ir.text_dropped ctx.ir current;
       stored ~old_dropped:(old = Old_dropped) ctx References binding joined position;
       temporaries_dropped ctx then_dropped
-  | If { test; yes; no; key } -> (
-      let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
-      match Counted_tree.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local key, yes.statements with
-      | Test_added, [ Run { run = Integer { form = Integer_step { place = { binding; _ }; step; trapped; _ }; position = Some position; _ }; _ } ] ->
+  | If { test; yes; no; _ } -> (
+      match yes, no.statements with
+      | { statements = [ Run { run = Integer { form = Integer_step { place = { binding; _ }; step; trapped; _ }; position = Some position; _ }; then_dropped = [] } ]; holds = [] }, []
+        when Hashtbl.mem ctx.locals (Binding.to_int binding) ->
           let c = Ir.integer_of_boolean ctx.ir (parted ctx boolean test) in
           let current = read ctx Integers binding position in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
