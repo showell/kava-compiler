@@ -202,7 +202,7 @@ let normal_digits_instructions ~shortest ~exponent =
 let nan_text = (0, 3)
 let infinity_text = (4, 8)
 let negative_infinity_text = (3, 9)
-let zero_text = (13, 1)
+let zero_text = (12, 1)
 
 let number_text_instructions ~shortest ~layout ~exponent ~texts =
   let x = number in

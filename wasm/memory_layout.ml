@@ -2,17 +2,13 @@ let data_start = 8
 
 let iovec_count_offset = 4
 let written_offset = 8
-let space_offset = 12
-let newline_offset = space_offset + 1
+let newline_offset = 12
 let buffer_offset = 16
 let exponent_offset = 72
 let texts_offset = 80
-let booleans_offset = 96
-let table_offset = 112
+let table_offset = 96
 
-let number_texts = "NaN-Infinity-0"
-
-let minus_zero_offset = texts_offset + 12
+let number_texts = "NaN-Infinity0"
 
 let table_entries = 617
 let table_entry_bytes = 16
@@ -34,13 +30,11 @@ let out_of_memory_text = Stop_texts.out_of_memory
 
 let small_area_bytes =
   let b = Buffer.create table_offset in
-  Buffer.add_string b (String.make space_offset '\000');
-  Buffer.add_string b " \n";
-  Buffer.add_string b (String.make (texts_offset - space_offset - 2) '\000');
+  Buffer.add_string b (String.make newline_offset '\000');
+  Buffer.add_string b "\n";
+  Buffer.add_string b (String.make (texts_offset - newline_offset - 1) '\000');
   Buffer.add_string b number_texts;
-  Buffer.add_string b "\000\000";
-  Buffer.add_string b "falsetrue";
-  Buffer.add_string b (String.make (table_offset - booleans_offset - 9) '\000');
+  Buffer.add_string b (String.make (table_offset - texts_offset - String.length number_texts) '\000');
   Buffer.contents b
 
 let numbered_area_length ~table_kept =

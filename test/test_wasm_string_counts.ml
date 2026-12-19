@@ -12,7 +12,7 @@ let maker name (body : Wasm_instr.t list) =
 
 let makers () =
   let strings =
-    Strings_runtime.routines ~allocate:1 ~concat3:1 ~heap:0 ~table:0 ~write:1 ~number_text:1 ~space:0 ~newline:0 ~scratch:0 ~trap:1 ~cut:0
+    Strings_runtime.routines ~allocate:1 ~concat3:1 ~heap:0 ~table:0 ~write:1 ~number_text:1 ~newline:0 ~scratch:0 ~trap:1 ~cut:0
       ~area:0 ~out_of_memory:0 ~free_body:Listing
   in
   maker "concat" strings.concat.body;

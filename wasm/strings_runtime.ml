@@ -315,12 +315,12 @@ let slice_instructions ~allocate ~trap ~cut =
     boxed_instructions made;
   ]
 
-let handed_instructions ~write ~separator =
+let printed_instructions ~write ~newline =
   let text = 1 in
   instructions [
     [ local_get 0; num I32_wrap_i64; local_tee text; text_start; num I32_add ];
     [ local_get text; load_word; call write ];
-    [ i32_const separator; i32_const 1; call write ];
+    [ i32_const newline; i32_const 1; call write ];
   ]
 
 type routines = {
@@ -330,7 +330,6 @@ type routines = {
   length : Runtime_routine.t;
   number_joined : Runtime_routine.t;
   print : Runtime_routine.t;
-  write : Runtime_routine.t;
   compare : Runtime_routine.t;
   concat3 : Runtime_routine.t;
   free : Runtime_routine.t;
@@ -341,7 +340,7 @@ type routines = {
 
 let repeat n value_type = List.init n (fun _ -> value_type)
 
-let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut ~area ~out_of_memory ~free_body =
+let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~newline ~scratch ~trap ~cut ~area ~out_of_memory ~free_body =
   let routine parameters results locals body : Runtime_routine.t =
     { signature = { parameters; results }; locals; body }
   in
@@ -353,8 +352,7 @@ let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline
     length = routine [ I64 ] [ F64 ] [] length_instructions;
     number_joined = routine [ F64; I64; I64 ] [ I64 ] [ I32 ]
         (number_joined_instructions ~concat3 ~scratch ~text:number_text);
-    print = routine [ I64 ] [] [ I32 ] (handed_instructions ~write ~separator:newline);
-    write = routine [ I64 ] [] [ I32 ] (handed_instructions ~write ~separator:space);
+    print = routine [ I64 ] [] [ I32 ] (printed_instructions ~write ~newline);
     compare = routine [ I64; I64 ] [ I32 ] (repeat 9 Value_type.I32) compare_instructions;
     concat3 = routine [ I64; I64; I64 ] [ I64 ] (repeat 7 Value_type.I32) (concat3_instructions allocate);
     free =

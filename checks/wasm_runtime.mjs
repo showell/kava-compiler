@@ -105,13 +105,9 @@ const EXPECTED = {
   string_concat3: ([a, b, c]) => ({ answer: stringText(a + b + c) }),
   string_slice: ([s, from, to]) => ({ answer: stringText(s.slice(from, to)) }),
   string_print: ([s]) => ({ answer: "undefined", stdout: s + "\n" }),
-  string_write: ([s]) => ({ answer: "undefined", stdout: s + " " }),
   string_char_code_at: ([s, index]) => ({ answer: shown(s.charCodeAt(index)) }),
   string_index_of: ([s, sought, from]) => ({ answer: shown(s.indexOf(sought, from)) }),
   string_character: ([s, place]) => ({ answer: stringText(characterAt(s, place)) }),
-  // console.log writes -0 as `-0`; String(-0) is "0".
-  number_print: ([x]) => ({ answer: "undefined", stdout: shown(x) + "\n" }),
-  number_write: ([x]) => ({ answer: "undefined", stdout: shown(x) + " " }),
   string_number_joined: ([x, a, b]) => ({ answer: stringText(a + String(x) + b) }),
   // Its answer is the count of bytes; the case reads the text it wrote.
   number_text: ([x]) => ({ answer: `"${String(x)}"`, written: true }),

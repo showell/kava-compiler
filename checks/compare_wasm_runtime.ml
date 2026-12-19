@@ -88,8 +88,8 @@ let expected_keys =
     (fun heap ->
       List.iter
         (fun frees ->
-          for mask = 0 to 255 do
-            let calls = String.init 8 (fun k -> if (mask lsr k) land 1 = 1 then '1' else '0') in
+          for mask = 0 to 15 do
+            let calls = String.init 4 (fun k -> if (mask lsr k) land 1 = 1 then '1' else '0') in
             add (Printf.sprintf "kept first=%d heap=%b frees=%b calls=%s" first heap frees calls)
           done)
         [ false; true ])
@@ -110,10 +110,7 @@ let differ counts what =
 
 let deciding_calls ~first =
   let own = first + Runtime.own_offset in
-  [ own + Runtime.print_number_routine; own + Runtime.write_number_routine;
-    first + Runtime.number_joined_routine; own + Runtime.remainder_routine;
-    own + Runtime.print_boolean_routine; own + Runtime.write_boolean_routine;
-    own + Runtime.trap_routine; first + Runtime.slice_routine ]
+  [ first + Runtime.number_joined_routine; own + Runtime.remainder_routine; own + Runtime.trap_routine; first + Runtime.slice_routine ]
 
 let chosen_calls ~first mask_text =
   List.filteri (fun k _ -> mask_text.[k] = '1') (deciding_calls ~first)
@@ -122,7 +119,7 @@ let variant_calls ~first ~every_call =
   if every_call then deciding_calls ~first
   else
     let own = first + Runtime.own_offset in
-    [ own + Runtime.remainder_routine; own + Runtime.print_boolean_routine ]
+    [ own + Runtime.remainder_routine ]
 
 let map_hash_texts_first = 25
 let map_hash_text_answers = [ "1851953479792705235"; "-856263486281859080"; "361272922866898106"; "-4998680791510180000"; "2020262028519599928"; "2540710255731506290"; "-804779167581732848"; "292259147152677785"; "-3427336360426162928"; "-6635811915828611712"; "-1451335732915884792"; "8413496010710457988"; "8897100540567464510"; "2957932567248111574"; "298207157307686434"; "2193477230753263832"; "9040605587010589459"; "2306076491195330902"; "-3175720972299766975"; "-673285858144699503"; "5689379226144695908"; "6640165694617685128"; "2555821460030321187"; "-2416239969591496946"; "-7767977383517610056"; "-4469596397108008908"; "1681025336139983611"; "2905752304674859888"; "752468194947154917"; "8277603772586252041"; "3586700044020967711"; "7643971679930262415"; "-4092420581280033816"; "9203373497139695289"; "7927135238347528551"; "-4184005887121688314"; "3179055505106072281"; "5896016571707967794"; "8379931792756359662"; "8143985728973314607"; "-5002720548877504121"; "-1434019152937042041"; "4982208441650136222"; "3705458412099875099"; "-5169065443155300305"; "-2271693721862648391" ]
@@ -244,7 +241,7 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     "1e308,1e-308"; "1e16,0.1"; "0.30000000000000004,0.1";
     "123456789.125,0.001"; "9007199254740993,10"; "-1e-7,1e-8"; "2.2250738585072014e-308,1e-308";
   ] in
-  let texts = area + Memory_layout.booleans_offset in
+  let texts = area + Memory_layout.texts_offset in
   let call f name args out err exit = Printf.sprintf "call\t%s\t%s\t%s\t%s\t%s\t%d" f name args out err exit in
   let js f name args = Printf.sprintf "js\t%s\t%s\t%s" f name args in
   let answer f name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" f name args result in
@@ -261,7 +258,6 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
              "s7,-Infinity,Infinity"; "s7,Infinity,-Infinity"; "s7,0,-Infinity"; "s2,-1,Infinity" ];
     [ call every_call_file "string_slice" "s2,2,3" "" (Memory_layout.cut_text ^ "\\n") 1 ];
     each "string_print" [ "s2"; "s0" ];
-    each "string_write" [ "s1" ];
     each "string_char_code_at" [ "s1,1"; "s2,1"; "s2,2"; "s2,3"; "s2,4"; "s2,-1"; "s2,NaN"; "s1,1.9";
                                  "s0,0"; "s1,-0"; "s1,-0.5"; "s1,Infinity"; "s1,-Infinity";
                                  "s1,2.999"; "s1,4294967296"; "s2,2.999" ];
@@ -271,8 +267,6 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     each "string_character" [ "s2,0"; "s2,2"; "s2,6" ];
   ] in
   let printed = Long_lists.concat_map Fun.id [
-    Long_lists.map (fun x -> js every_call_file "number_print" x) number_edges;
-    Long_lists.map (fun x -> js every_call_file "number_write" x) [ "-0"; "1e21"; "0.1" ];
     Long_lists.map (fun x -> js every_call_file "string_number_joined" (x ^ ",s1,s2"))
       [ "-0"; "NaN"; "-Infinity"; "5e-324"; "1.7976931348623157e308"; "0.30000000000000004" ];
     Long_lists.map (fun x -> js every_call_file "number_text" x)
@@ -300,21 +294,16 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
   Long_lists.concat_map Fun.id [
     Long_lists.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders;
     [
-    call file "boolean_print" "0" "false\\n" "" 0;
-    call file "boolean_print" "1" "true\\n" "" 0;
-    call file "boolean_write" "1" "true " "" 0;
-    call file "write_all" (Printf.sprintf "%d,9" texts) "falsetrue" "" 0;
-    call file "write_all" (Printf.sprintf "%d,1" texts) "f" "" 0;
-    call every_call_file "number_print" "-0" "-0\\n" "" 0;
-    call every_call_file "number_write" "-0" "-0 " "" 0;
+    call file "write_all" (Printf.sprintf "%d,12" texts) "NaN-Infinity" "" 0;
+    call file "write_all" (Printf.sprintf "%d,1" texts) "N" "" 0;
     ];
     strings;
     printed;
     [ Printf.sprintf "sweep\t%s" every_call_file ];
     sequence;
     [
-    call every_call_file "trap" (Printf.sprintf "%d,5,0,0,0,0" texts) "" "false\\n" 1;
-    call every_call_file "trap" (Printf.sprintf "%d,4,0,0,%d,5" (texts + 5) texts) "" "true\\n" 1;
+    call every_call_file "trap" (Printf.sprintf "%d,3,0,0,0,0" texts) "" "NaN\\n" 1;
+    call every_call_file "trap" (Printf.sprintf "%d,9,0,0,%d,3" (texts + 3) texts) "" "-Infinity\\n" 1;
     ];
   ]
 
