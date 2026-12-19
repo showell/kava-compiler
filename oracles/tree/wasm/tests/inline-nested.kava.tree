@@ -1,7 +1,8 @@
-(function #0 (#3@5:12 #4@5:20) held []
+(function g(i64, i64): i64 parameters (#3@5:12 #4@5:20) held []
   (body holds [] (return releases [] (+ (* (read:int #3@5:12) 10) (read:int #4@5:20)))))
-(function #1 (#5@6:14) held [] (body holds [] (return releases [] (+ (read:int #5@6:14) 1))))
-(function #2 () held []
+(function inc(i64): i64 parameters (#5@6:14) held []
+  (body holds [] (return releases [] (+ (read:int #5@6:14) 1))))
+(function main(): void parameters () held []
   (body holds []
     (declare #6@8:9 3)
     (declare #7@9:9 4)
@@ -9,22 +10,20 @@
       (then-drop [t1]
         (counted no-share until-statement-end t1
           (template ""
-            (of-int
-              (call:int #0 (read:int #6@8:9) (call:int #0 (read:int #6@8:9) (read:int #7@9:9))))
+            (of-int (call:int g (read:int #6@8:9) (call:int g (read:int #6@8:9) (read:int #7@9:9))))
             ""))))
     (print
       (then-drop [t2]
         (counted no-share until-statement-end t2
           (template ""
-            (of-int
-              (call:int #0 (call:int #0 (read:int #7@9:9) (read:int #6@8:9)) (read:int #6@8:9)))
+            (of-int (call:int g (call:int g (read:int #7@9:9) (read:int #6@8:9)) (read:int #6@8:9)))
             ""))))
     (print
       (then-drop [t3]
         (counted no-share until-statement-end t3
-          (template "" (of-int (call:int #1 (call:int #1 1))) ""))))
+          (template "" (of-int (call:int inc (call:int inc 1))) ""))))
     (print
       (then-drop [t4]
         (counted no-share until-statement-end t4
-          (template "" (of-int (call:int #0 1 (call:int #0 2 3))) ""))))))
-(entry holds [] (run (call:effect #2)))
+          (template "" (of-int (call:int g 1 (call:int g 2 3))) ""))))))
+(entry holds [] (run (call:effect main)))

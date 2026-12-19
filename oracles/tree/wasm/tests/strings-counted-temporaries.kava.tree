@@ -1,11 +1,11 @@
-(function #0 (#3@4:15) held []
+(function word(i64): string parameters (#3@4:15) held []
   (body holds [] (return releases [] (joined "w" (of-int (read:int #3@4:15))))))
-(function #1 (#4@7:15) held []
+(function size(i64): i64 parameters (#4@7:15) held []
   (body holds []
     (return releases []
       (then-drop [t1]
-        (text-length (counted no-share until-statement-end t1 (call:text #0 (read:int #4@7:15))))))))
-(function #2 () held []
+        (text-length (counted no-share until-statement-end t1 (call:text word (read:int #4@7:15))))))))
+(function main(): void parameters () held []
   (body holds []
     (declare #5@11:7 0)
     (scope holds []
@@ -17,7 +17,7 @@
             (then-drop [t2]
               (>:int
                 (text-length
-                  (counted no-share until-statement-end t2 (call:text #0 (read:int #6@12:12))))
+                  (counted no-share until-statement-end t2 (call:text word (read:int #6@12:12))))
                 2))
             (then holds [] (run (write:int #5@11:7 (+ (read:int #5@11:7) 1))))
             (else holds []))
@@ -27,14 +27,14 @@
               (then-drop [t3]
                 (<:int
                   (text-length
-                    (counted no-share until-statement-end t3 (call:text #0 (read:int #7@14:9))))
+                    (counted no-share until-statement-end t3 (call:text word (read:int #7@14:9))))
                   3)))
             (body holds [] (run (write:int #7@14:9 (+ (read:int #7@14:9) 1))))
             (update)
             no-test-after)
           (scope holds [h4]
             (switch:text held h4
-              (counted no-share until-scope-end h4 (call:text #0 (% (read:int #6@12:12) 3)))
+              (counted no-share until-scope-end h4 (call:text word (% (read:int #6@12:12) 3)))
               (case
                 (equal-to "w0")
                 (body holds []
@@ -48,7 +48,7 @@
               (case default (body holds [] (run (write:int #5@11:7 (+ (read:int #5@11:7) 3)))))))
           (run
             (write:int #5@11:7
-              (+ (+ (read:int #5@11:7) (read:int #7@14:9)) (call:int #1 (read:int #6@12:12))))))
+              (+ (+ (read:int #5@11:7) (read:int #7@14:9)) (call:int size (read:int #6@12:12))))))
         (update
           (run
             (then-drop [t5]
@@ -57,10 +57,10 @@
                   (+
                     (read:int #6@12:12)
                     (text-length
-                      (counted no-share until-statement-end t5 (call:text #0 (read:int #6@12:12)))))
+                      (counted no-share until-statement-end t5 (call:text word (read:int #6@12:12)))))
                   1)))))
         no-test-after))
     (print
       (then-drop [t6]
         (counted no-share until-statement-end t6 (template "" (of-int (read:int #5@11:7)) ""))))))
-(entry holds [] (run (call:effect #2)))
+(entry holds [] (run (call:effect main)))

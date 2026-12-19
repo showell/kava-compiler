@@ -1,4 +1,4 @@
-(function #0 (#2@3:18) held []
+(function running(i64[]): void parameters (#2@3:18) held []
   (body holds []
     (declare #3@4:9 (read:array i64 #2@3:18))
     (scope holds []
@@ -15,10 +15,10 @@
                 (item:int (read:array i64 #3@4:9) (read:int #4@5:12))))))
         (update (run (step x++ #4@5:12)))
         no-test-after))))
-(function #1 () held []
+(function main(): void parameters () held []
   (body holds []
     (declare #5@10:9 (literal:array i64 1 2 3 4))
-    (run (call:effect #0 (read:array i64 #5@10:9)))
+    (run (call:effect running (read:array i64 #5@10:9)))
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
@@ -31,4 +31,4 @@
             " "
             (of-int (item:int (read:array i64 #5@10:9) 3))
             ""))))))
-(entry holds [] (run (call:effect #1)))
+(entry holds [] (run (call:effect main)))

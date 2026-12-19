@@ -20,6 +20,14 @@ type key
 
 type statement_key
 
+type func = {
+  func : int;
+  name : string;
+  parameters : Classes.t list;
+  result : Classes.t option;
+  binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
+}
+
 type 'form node = { form : 'form; key : key; position : Lexer.source_position option }
 
 type 'run part = { run : 'run; then_dropped : temporary list }
@@ -41,7 +49,7 @@ and value = Integer of integer | Number of number | Boolean of boolean | Text of
 and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
-  | Call of { callee : Binding.t; arguments : value list }
+  | Call of { callee : func; arguments : value list }
   | Item of { array : array; index : integer }
   | Store_item of { array : array; index : integer; value : 'form node; old : old_text }
   | Conditional of { test : boolean; arms : 'form arms }
@@ -114,7 +122,7 @@ and array_form = { items : Classes.t; made : array_made }
 
 and array_made = Array_common of array_form common | Array_literal of value list | Program_arguments
 
-and effect_form = Effect_call of { callee : Binding.t; arguments : value list }
+and effect_form = Effect_call of { callee : func; arguments : value list }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -138,7 +146,7 @@ and 'form case = { test : 'form case_test option; body : block }
 
 and block = { statements : statement list; holds : hold list }
 
-type function_body = { binding : Binding.t; parameters : local list; held_parameters : (local * hold) list; body : block }
+type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block }
 
 type program = { functions : function_body list; entry : block }
 

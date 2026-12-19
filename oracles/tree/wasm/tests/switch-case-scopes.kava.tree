@@ -1,4 +1,4 @@
-(function #0 (#1@6:15) held []
+(function pick(i64): i64 parameters (#1@6:15) held []
   (body holds []
     (scope holds []
       (switch:int
@@ -24,9 +24,9 @@
     (then-drop [t1]
       (counted no-share until-statement-end t1
         (template ""
-          (of-int (call:int #0 0))
+          (of-int (call:int pick 0))
           " "
-          (of-int (call:int #0 1))
+          (of-int (call:int pick 1))
           " "
-          (of-int (call:int #0 5))
+          (of-int (call:int pick 5))
           "")))))

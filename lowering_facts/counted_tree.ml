@@ -20,6 +20,14 @@ type key = Ast.expression
 
 type statement_key = Ast.statement
 
+type func = {
+  func : int;
+  name : string;
+  parameters : Classes.t list;
+  result : Classes.t option;
+  binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
+}
+
 type 'form node = { form : 'form; key : key; position : Lexer.source_position option }
 
 type 'run part = { run : 'run; then_dropped : temporary list }
@@ -41,7 +49,7 @@ and value = Integer of integer | Number of number | Boolean of boolean | Text of
 and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
-  | Call of { callee : Binding.t; arguments : value list }
+  | Call of { callee : func; arguments : value list }
   | Item of { array : array; index : integer }
   | Store_item of { array : array; index : integer; value : 'form node; old : old_text }
   | Conditional of { test : boolean; arms : 'form arms }
@@ -114,7 +122,7 @@ and array_form = { items : Classes.t; made : array_made }
 
 and array_made = Array_common of array_form common | Array_literal of value list | Program_arguments
 
-and effect_form = Effect_call of { callee : Binding.t; arguments : value list }
+and effect_form = Effect_call of { callee : func; arguments : value list }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -138,7 +146,7 @@ and 'form case = { test : 'form case_test option; body : block }
 
 and block = { statements : statement list; holds : hold list }
 
-type function_body = { binding : Binding.t; parameters : local list; held_parameters : (local * hold) list; body : block }
+type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block }
 
 type program = { functions : function_body list; entry : block }
 
@@ -165,13 +173,14 @@ type breakable = { labels : int list; is_loop : bool; depth : int }
 
 type builder = {
   facts : Program_facts.t;
+  funcs : func Program_facts.Binding_table.t;
   counts : String_counts.t;
   mutable next : int;
   mutable temporaries : temporary list;
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
   mutable root : Ast.expression option;
-  mutable returns : Value_kind.t option;
+  mutable returns : Classes.t option;
 }
 
 let fresh b =
@@ -264,11 +273,10 @@ let rec value b (e : Ast.expression) : value =
 
 and slotted b ~(widens : bool) (e : Ast.expression) : value = if widens then Number (number b e) else value b e
 
-and passed b callee (given : Ast.element list) : value list =
+and passed b (callee : func) (given : Ast.element list) : value list =
   let given = singles "a call with a spread argument" given in
-  let kinds = Program_facts.parameter_kinds (snd (Program_facts.Binding_table.find b.facts.functions callee)) in
-  if List.length kinds <> List.length given then Long_lists.map (value b) given
-  else Long_lists.map (fun (k, x) -> slotted b ~widens:(k = Some Value_kind.Number) x) (Long_lists.combine kinds given)
+  if List.length callee.parameters <> List.length given then Long_lists.map (value b) given
+  else Long_lists.map (fun (c, x) -> slotted b ~widens:(c = Classes.Number) x) (Long_lists.combine callee.parameters given)
 
 and integer b (e : Ast.expression) : integer =
   match classified b e with
@@ -329,7 +337,8 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
   | Name (_, Local { binding; _ }, _) -> Some (Read binding)
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> Some (Write { place = binding; value = build value })
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
-      Some (Call { callee = binding; arguments = passed b binding arguments })
+      let callee = Program_facts.Binding_table.find b.funcs binding in
+      Some (Call { callee; arguments = passed b callee arguments })
   | Index { receiver; key; _ } ->
       let array = array b receiver in
       Some (Item { array; index = integer b key })
@@ -523,7 +532,8 @@ and array_node b items (e : Ast.expression) : array =
 and effect_node b (e : Ast.expression) : effect =
   match e with
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
-      node e (Effect_call { callee = binding; arguments = passed b binding arguments })
+      let callee = Program_facts.Binding_table.find b.funcs binding in
+      node e (Effect_call { callee; arguments = passed b callee arguments })
   | _ -> unbuilt e
 
 let opened b = b.blocks <- ref [] :: b.blocks
@@ -700,7 +710,7 @@ and statement b (s : Ast.statement) : statement list =
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]
   | Return Undefined -> [ Return { value = None; releases = releases b ~depth:0 } ]
   | Return e ->
-      let value = part b (slotted b ~widens:(b.returns = Some Value_kind.Number)) e in
+      let value = part b (slotted b ~widens:(b.returns = Some Classes.Number)) e in
       [ Return { value = Some value; releases = releases b ~depth:0 } ]
   | Empty -> []
   | Function_declaration { slot = Local { binding; _ }; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> []
@@ -708,8 +718,9 @@ and statement b (s : Ast.statement) : statement list =
 
 let function_body b (binding, (f : Program_facts.top_function)) : function_body =
   let definition = f.definition in
+  let signature = Program_facts.Binding_table.find b.funcs binding in
   let parameters = Long_lists.mapi (fun i _ -> Binding.nth definition.base i) definition.parameters.names in
-  b.returns <- Program_facts.result_kind b.facts binding;
+  b.returns <- signature.result;
   opened b;
   let held_parameters =
     List.filter_map
@@ -723,7 +734,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
       parameters
   in
   let inner = statements b definition.statements in
-  { binding; parameters; held_parameters; body = closed b inner }
+  { signature; parameters; held_parameters; body = closed b inner }
 
 let top_functions (facts : Program_facts.t) : (Binding.t * Program_facts.top_function) list =
   Long_lists.map (fun (binding, (_, f)) -> (binding, f))
@@ -936,9 +947,35 @@ let value_writes (v : value) : bool =
 let piece_writes (p : piece) : bool =
   match p with Text_piece e -> writes e | Made (Of_integer e) -> writes e | Made (Of_boolean e) -> writes e | Made (Of_number e) -> writes e
 
+let func_record i (binding, (f : Program_facts.top_function)) : func =
+  let definition = f.definition in
+  let position = Some definition.position in
+  (match definition.parameters.binding with
+   | Plain -> ()
+   | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter" position
+   | Patterned { rest = None; _ } -> refuse "a function's parameter pattern or default" position);
+  let signature = match f.signature with Some s -> s | None -> refuse "a function with no signature (no type written on its parameters or result)" position in
+  if List.length signature.parameters <> List.length definition.parameters.names then refuse "a function whose signature has no entry for each parameter" position;
+  let parameters =
+    Long_lists.map
+      (fun ((p : Typing_facts.parameter), (name : parameter_name)) ->
+        match Option.bind p.shape Classes.of_shape with
+        | Some c -> c
+        | None -> refuse "a parameter of no class (untyped, a bigint or a class instance)" (Some name.position))
+      (Long_lists.combine signature.parameters definition.parameters.names)
+  in
+  let result =
+    match signature.result with
+    | Void | Untyped -> None
+    | Value shape -> ( match Classes.of_shape shape with Some c -> Some c | None -> refuse "a function's result of no class (a bigint or a class instance)" position)
+  in
+  { func = i; name = definition.name; parameters; result; binding }
+
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) : (program, refusal) result =
-  let b = { facts; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
   match
+    let funcs = Program_facts.Binding_table.create 16 in
+    List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record i top)) (top_functions facts);
+    let b = { facts; funcs; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
     let entry = closed b (statements b read.compilers_tree.statements) in

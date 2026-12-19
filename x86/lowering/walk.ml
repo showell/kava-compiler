@@ -373,14 +373,14 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       of_value l (of_register r)
   | Conditional { test; arms } -> conditional ctx e l lower test arms
 
-and call : 'form. context -> 'form Counted_tree.node -> Binding.t -> Counted_tree.value list -> Ir.register option =
+and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.func -> Counted_tree.value list -> Ir.register option =
  fun ctx e callee arguments ->
-  match Hashtbl.find_opt ctx.functions (Binding.to_int callee) with
+  match Hashtbl.find_opt ctx.functions callee.func with
   | None -> kava_bug "a call of a function with no callee"
   | Some f -> (
       if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some (node_place e));
       let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
-      match Counted_tree.inlining_plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal e callee with
+      match Counted_tree.inlining_plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal e callee.binding with
       | Some plan -> inlined ctx f callee plan arguments
       | None -> called ctx f arguments)
 
@@ -594,9 +594,9 @@ and called ctx (f : callee) (arguments : Counted_tree.value list) : Ir.register 
   let values = evaluated_in_order ctx arguments in
   let registers = Long_lists.map (fun (c, v) -> value_register ctx c v) (Long_lists.combine f.parameters values) in
   Ir.call ctx.ir f.label registers ~result:f.result
-and inlined ctx (f : callee) binding (plan : Inlining.plan) (arguments : Counted_tree.value list) : Ir.register option =
+and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan) (arguments : Counted_tree.value list) : Ir.register option =
   let body : Counted_tree.function_body =
-    match Hashtbl.find_opt ctx.bodies (Binding.to_int binding) with Some b -> b | None -> kava_bug "an inlined function with no body in the counted tree"
+    match Hashtbl.find_opt ctx.bodies target.func with Some b -> b | None -> kava_bug "an inlined function with no body in the counted tree"
   in
   let rec evaluated acc = function
     | [] -> List.rev acc
@@ -1100,37 +1100,36 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
     statements;
   names
 
-let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
-  let position = Some definition.position in
-  (match definition.parameters.binding with
-   | Plain -> ()
-   | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter" position
-   | Patterned { rest = None; _ } -> refuse "a function's parameter pattern or default" position);
-  let f = snd (Program_facts.Binding_table.find facts.functions binding) in
-  let signature = match f.signature with Some s -> s | None -> refuse "a function with no signature (no type written on its parameters or result)" position in
-  let kinds = Program_facts.parameter_kinds f in
-  if List.length kinds <> List.length definition.parameters.names then refuse "a function whose signature has no entry for each parameter" position;
+let class_of_class (c : Classes.t) : Ir.register_class option =
+  match c with
+  | Integer _ -> Some Integer_class
+  | Boolean -> Some Boolean_class
+  | Text -> Some Reference_class
+  | Number -> Some Double_class
+  | Array item when item_layout item <> None -> Some Reference_class
+  | Array _ | Record _ | Map _ | Set _ -> None
+
+let declared_callee (facts : Program_facts.t) (f : Counted_tree.func) : callee =
+  let definition = (snd (Program_facts.Binding_table.find facts.functions f.binding)).definition in
   let parameters =
     Long_lists.map
-      (fun (k, (p : parameter_name)) ->
-        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.position))
-      (Long_lists.combine kinds definition.parameters.names)
+      (fun (c, (p : parameter_name)) ->
+        match class_of_class c with Some r -> r | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.position))
+      (Long_lists.combine f.parameters definition.parameters.names)
   in
   let result =
-    match signature.result with
-    | Void | Untyped -> None
-    | Value shape -> (
-        match class_of_kind (Value_kind.of_shape shape) with
-        | Some c -> Some c
-        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" position)
+    match f.result with
+    | None -> None
+    | Some c -> (
+        match class_of_class c with
+        | Some r -> Some r
+        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" (Some definition.position))
   in
-  { label = definition.name; parameters; result }
+  { label = f.name; parameters; result }
 
-let callees (facts : Program_facts.t) : (int, callee) Hashtbl.t =
+let callees (facts : Program_facts.t) (tree : Counted_tree.program) : (int, callee) Hashtbl.t =
   let functions = Hashtbl.create 16 in
-  List.iter
-    (fun (binding, (f : Program_facts.top_function)) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding f.definition))
-    (Counted_tree.top_functions facts);
+  List.iter (fun (body : Counted_tree.function_body) -> Hashtbl.replace functions body.signature.func (declared_callee facts body.signature)) tree.functions;
   functions
 
 let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
@@ -1155,7 +1154,7 @@ let unknown_builtins_refused (statements : statement list) =
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~functions ~(statements : statement list) (tree : Counted_tree.program) : program =
   let carried = Constant_bindings.carried_table () in
   let globals = Hashtbl.create 16 and bodies = Hashtbl.create 16 in
-  List.iter (fun (f : Counted_tree.function_body) -> Hashtbl.replace bodies (Binding.to_int f.binding) f) tree.functions;
+  List.iter (fun (f : Counted_tree.function_body) -> Hashtbl.replace bodies f.signature.func f) tree.functions;
   let names = top_level_names statements in
   let named = Global_uses.named facts.global_uses in
   let words =
@@ -1195,8 +1194,8 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
     }
   in
   let function_graph (body : Counted_tree.function_body) =
-    let f = Hashtbl.find functions (Binding.to_int body.binding) in
-    let ctx = context (Function_body { result = f.result }) ~standalone:(Some body.binding) in
+    let f = Hashtbl.find functions body.signature.func in
+    let ctx = context (Function_body { result = f.result }) ~standalone:(Some body.signature.binding) in
     Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
     let parameters = Array.of_list body.parameters in
     List.iteri

@@ -1,4 +1,4 @@
-(function #0 (#4@9:17) held []
+(function filled(i64): i64[] parameters (#4@9:17) held []
   (body holds []
     (declare #5@10:9 (literal:array i64))
     (scope holds []
@@ -10,14 +10,14 @@
         (update (run (step x++ #6@11:12)))
         no-test-after))
     (return releases [] (read:array i64 #5@10:9))))
-(function #1 (#7@14:16) held []
+(function total(i64[]): i64 parameters (#7@14:16) held []
   (body holds []
     (declare #8@15:7 0)
     (items #9@16:14 labels []
       (read:array i64 #7@14:16)
       (body holds [] (run (write:int #8@15:7 (+ (read:int #8@15:7) (read:int #9@16:14))))))
     (return releases [] (read:int #8@15:7))))
-(function #2 (#10@19:19) held []
+(function swapEnds(i64[]): void parameters (#10@19:19) held []
   (body holds []
     (declare #11@20:9 (- (array-length (read:array i64 #10@19:19)) 1))
     (declare #12@21:9 (item:int (read:array i64 #10@19:19) 0))
@@ -28,7 +28,7 @@
         (item:int (read:array i64 #10@19:19) (read:int #11@20:9))))
     (run
       (store-item:int old-kept (read:array i64 #10@19:19) (read:int #11@20:9) (read:int #12@21:9)))))
-(function #3 () held []
+(function main(): void parameters () held []
   (body holds []
     (declare #13@26:9 (literal:array i64 9007199254740991 (negated 9007199254740991) 0 (negated 1)))
     (print
@@ -45,7 +45,7 @@
             " "
             (of-int (array-length (read:array i64 #13@26:9)))
             ""))))
-    (declare #14@28:9 (call:array i64 #0 40))
+    (declare #14@28:9 (call:array i64 filled 40))
     (print
       (then-drop [t2]
         (counted no-share until-statement-end t2
@@ -56,9 +56,9 @@
             " "
             (of-int (item:int (read:array i64 #14@28:9) 39))
             " "
-            (of-int (call:int #1 (read:array i64 #14@28:9)))
+            (of-int (call:int total (read:array i64 #14@28:9)))
             ""))))
-    (run (call:effect #2 (read:array i64 #14@28:9)))
+    (run (call:effect swapEnds (read:array i64 #14@28:9)))
     (print
       (then-drop [t3]
         (counted no-share until-statement-end t3
@@ -111,6 +111,6 @@
             " "
             (of-int (array-length (read:array i64 #16@37:9)))
             " "
-            (of-int (call:int #1 (read:array i64 #16@37:9)))
+            (of-int (call:int total (read:array i64 #16@37:9)))
             ""))))))
-(entry holds [] (run (call:effect #3)))
+(entry holds [] (run (call:effect main)))

@@ -1,19 +1,19 @@
-(function #0 (#17@15:15 #18@15:23 #19@15:31) held []
+(function wide(i64, i64, i64): i64 parameters (#17@15:15 #18@15:23 #19@15:31) held []
   (body holds []
     (return releases [] (+ (read:int #17@15:15) (* (read:int #18@15:23) (read:int #19@15:31))))))
-(function #1 (#20@18:14 #21@18:22 #22@18:30) held []
+(function lin(i64, i64, i64): i64 parameters (#20@18:14 #21@18:22 #22@18:30) held []
   (body holds []
     (return releases [] (+ (* (read:int #20@18:14) (read:int #21@18:22)) (read:int #22@18:30)))))
-(function #2 (#23@21:16 #24@21:24) held []
+(function trunc(i64, i64): i64 parameters (#23@21:16 #24@21:24) held []
   (body holds [] (return releases [] (divided@22:10 (read:int #23@21:16) (read:int #24@21:24)))))
-(function #3 (#25@24:16 #26@24:24) held []
+(function floor(i64, i64): i64 parameters (#25@24:16 #26@24:24) held []
   (body holds []
     (return releases [] (divided-floored@25:10 (read:int #25@24:16) (read:int #26@24:24)))))
-(function #4 (#27@27:14 #28@27:22) held []
+(function rem(i64, i64): i64 parameters (#27@27:14 #28@27:22) held []
   (body holds [] (return releases [] (% (read:int #27@27:14) (read:int #28@27:22)))))
-(function #11 (#37@55:18) held []
+(function negated(i64): i64 parameters (#37@55:18) held []
   (body holds [] (return releases [] (negated (read:int #37@55:18)))))
-(function #12 (#38@58:20) held []
+(function negated32(i32): i32 parameters (#38@58:20) held []
   (body holds [] (return releases [] (negated (read:int #38@58:20)))))
 (entry holds []
   (declare #5@30:7
@@ -43,7 +43,7 @@
               (%
                 (+
                   (* (read:int #6@31:5) 31)
-                  (% (call:int #0 0 (read:int #29@32:12) (read:int #30@33:14)) 1000000007))
+                  (% (call:int wide 0 (read:int #29@32:12) (read:int #30@33:14)) 1000000007))
                 1000000007)))))))
   (print
     (then-drop [t1]
@@ -52,45 +52,45 @@
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-int (call:int #0 0 67108864 67108864))
+          (of-int (call:int wide 0 67108864 67108864))
           " "
-          (of-int (call:int #0 0 (negated 67108864) 67108864))
+          (of-int (call:int wide 0 (negated 67108864) 67108864))
           " "
-          (of-int (call:int #0 1 67108863 67108863))
+          (of-int (call:int wide 1 67108863 67108863))
           ""))))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
         (template ""
-          (of-int (call:int #0 0 2147483648 4194303))
+          (of-int (call:int wide 0 2147483648 4194303))
           " "
-          (of-int (call:int #0 (negated 1) (negated 2147483648) 4194303))
+          (of-int (call:int wide (negated 1) (negated 2147483648) 4194303))
           " "
-          (of-int (call:int #0 0 4194303 (negated 2147483648)))
+          (of-int (call:int wide 0 4194303 (negated 2147483648)))
           ""))))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4
         (template ""
-          (of-int (call:int #0 0 9007199254740991 1))
+          (of-int (call:int wide 0 9007199254740991 1))
           " "
-          (of-int (call:int #0 0 (negated 9007199254740991) 1))
+          (of-int (call:int wide 0 (negated 9007199254740991) 1))
           " "
-          (of-int (call:int #0 0 9007199254740991 (negated 1)))
+          (of-int (call:int wide 0 9007199254740991 (negated 1)))
           " "
-          (of-int (call:int #0 0 1 (negated 9007199254740991)))
+          (of-int (call:int wide 0 1 (negated 9007199254740991)))
           ""))))
   (print
     (then-drop [t5]
       (counted no-share until-statement-end t5
         (template ""
-          (of-int (call:int #0 0 94906265 94906265))
+          (of-int (call:int wide 0 94906265 94906265))
           " "
-          (of-int (call:int #0 (negated 9007199254740991) 94906265 94906265))
+          (of-int (call:int wide (negated 9007199254740991) 94906265 94906265))
           " "
-          (of-int (call:int #0 5 0 (negated 9007199254740991)))
+          (of-int (call:int wide 5 0 (negated 9007199254740991)))
           " "
-          (of-int (call:int #0 (negated 5) (negated 9007199254740991) 0))
+          (of-int (call:int wide (negated 5) (negated 9007199254740991) 0))
           ""))))
   (declare #7@40:7
     (literal:array i64
@@ -147,11 +147,11 @@
                 " "
                 (of-int (read:int #33@43:9))
                 " "
-                (of-int (call:int #2 (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int trunc (read:int #32@42:9) (read:int #33@43:9)))
                 " "
-                (of-int (call:int #3 (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int floor (read:int #32@42:9) (read:int #33@43:9)))
                 " "
-                (of-int (call:int #4 (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int rem (read:int #32@42:9) (read:int #33@43:9)))
                 "")))))
       (update (run (compound += #31@41:10 2)))
       no-test-after))
@@ -159,15 +159,15 @@
     (then-drop [t7]
       (counted no-share until-statement-end t7
         (template ""
-          (of-int (call:int #1 (negated 5) 0 0))
+          (of-int (call:int lin (negated 5) 0 0))
           " "
-          (of-int (call:int #1 0 (negated 5) 0))
+          (of-int (call:int lin 0 (negated 5) 0))
           " "
-          (of-int (call:int #1 199 200 199))
+          (of-int (call:int lin 199 200 199))
           " "
-          (of-int (call:int #1 (negated 94906265) 94906265 5))
+          (of-int (call:int lin (negated 94906265) 94906265 5))
           " "
-          (of-int (call:int #1 2147483648 4194303 (negated 1)))
+          (of-int (call:int lin 2147483648 4194303 (negated 1)))
           ""))))
   (declare #8@47:5 0)
   (scope holds []
@@ -218,9 +218,9 @@
     (then-drop [t10]
       (counted no-share until-statement-end t10
         (template ""
-          (of-int (call:int #11 0))
+          (of-int (call:int negated 0))
           " "
-          (of-int (call:int #12 0))
+          (of-int (call:int negated32 0))
           " "
           (of-int (read:int #14@62:5))
           " "
@@ -238,9 +238,9 @@
     (then-drop [t11]
       (counted no-share until-statement-end t11
         (template ""
-          (of-int (math:int min 0 (call:int #4 (negated 6) 3)))
+          (of-int (math:int min 0 (call:int rem (negated 6) 3)))
           " "
-          (of-int (math:int max (call:int #4 (negated 4) 2) 0))
+          (of-int (math:int max (call:int rem (negated 4) 2) 0))
           " "
           (of-int (divided@69:69 (- (read:int #10@52:5) (read:int #10@52:5)) (negated 3)))
           "")))))

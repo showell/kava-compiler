@@ -111,7 +111,7 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
   match c with
   | Read l -> Leaf ("(read:" ^ kind ^ " " ^ local facts l ^ ")")
   | Write { place = l; value = v } -> Node ("write:" ^ kind ^ " " ^ local facts l, [ print facts v ])
-  | Call { callee; arguments } -> Node ("call:" ^ kind ^ " " ^ local facts callee, Long_lists.map (value facts) arguments)
+  | Call { callee; arguments } -> Node ("call:" ^ kind ^ " " ^ callee.name, Long_lists.map (value facts) arguments)
   | Item { array = a; index } -> Node ("item:" ^ kind, [ array facts a; integer facts index ])
   | Store_item { array = a; index; value = v; old } -> Node ("store-item:" ^ kind ^ " " ^ old_text old, [ array facts a; integer facts index; print facts v ])
   | Conditional { test; arms } -> (
@@ -200,7 +200,7 @@ and array facts (a : array) : doc =
   | Program_arguments -> Leaf ("(program-arguments:" ^ kind ^ ")")
 
 and effect facts (e : effect) : doc =
-  match e.form with Effect_call { callee; arguments } -> Node ("call:effect " ^ local facts callee, Long_lists.map (value facts) arguments)
+  match e.form with Effect_call { callee; arguments } -> Node ("call:effect " ^ callee.name, Long_lists.map (value facts) arguments)
 
 let case_test : 'f. (Program_facts.t -> 'f node -> doc) -> Program_facts.t -> 'f case_test -> doc =
  fun print facts t ->
@@ -248,7 +248,9 @@ and block facts (name : string) (b : block) : doc = Node (name ^ " holds " ^ hol
 let function_body facts (f : function_body) : doc =
   let held = Long_lists.map (fun (l, h) -> local facts l ^ " " ^ hold h) f.held_parameters in
   Node
-    ( "function " ^ local facts f.binding ^ " (" ^ words (Long_lists.map (local facts) f.parameters) ^ ") held [" ^ String.concat ", " held ^ "]",
+    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map Classes.spelling f.signature.parameters) ^ "): "
+      ^ (match f.signature.result with Some c -> Classes.spelling c | None -> "void")
+      ^ " parameters (" ^ words (Long_lists.map (local facts) f.parameters) ^ ") held [" ^ String.concat ", " held ^ "]",
       [ block facts "body" f.body ] )
 
 let program_text (facts : Program_facts.t) (p : program) : string =

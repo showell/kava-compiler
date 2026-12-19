@@ -147,14 +147,14 @@ let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome
   | exception Refusals.Refused refusal -> Lowering_refused refusal
   | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
   | counts -> (
-      match
-        let functions = Walk.callees facts in
-        (functions, Counted_tree.of_program read facts counts)
-      with
+      match Counted_tree.of_program read facts counts with
       | exception Refusals.Refused refusal -> Lowering_refused refusal
       | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
-      | _, Error (r : Counted_tree.refusal) -> Lowering_refused { Refusals.what = r.what; position = r.position; layer = Band }
-      | functions, Ok tree -> (
+      | Error (r : Counted_tree.refusal) -> Lowering_refused { Refusals.what = r.what; position = r.position; layer = Band }
+      | Ok tree -> (
+          match Walk.callees facts tree with
+          | exception Refusals.Refused refusal -> Lowering_refused refusal
+          | functions ->
           let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
           match Walk.program ~facts ~census:checks.census ~inlining ~functions ~statements:read.compilers_tree.statements tree with
           | program -> Compiled (executable ?heap_cap ?poison program ~census:checks.census)

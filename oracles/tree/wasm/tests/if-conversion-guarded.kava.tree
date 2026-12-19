@@ -1,8 +1,8 @@
-(function #0 (#9@8:14 #10@8:27 #11@8:45) held []
+(function hit(boolean, boolean[], i64): boolean parameters (#9@8:14 #10@8:27 #11@8:45) held []
   (body holds []
     (return releases []
       (&& (read:bool #9@8:14) (item:bool (read:array boolean #10@8:27) (read:int #11@8:45))))))
-(function #4 (#13@14:18) held []
+(function seen_in(boolean[]): i64 parameters (#13@14:18) held []
   (body holds []
     (declare #14@15:7 0)
     (scope holds []
@@ -18,7 +18,7 @@
         (update (run (step x++ #15@16:12)))
         no-test-after))
     (return releases [] (read:int #14@15:7))))
-(function #5 () held []
+(function ends(): void parameters () held []
   (body holds []
     (declare #17@24:9 false)
     (declare #18@25:7 9007199254740991)
@@ -41,9 +41,9 @@
             " "
             (of-num (/:num 1 (read:num #21@31:7)))
             ""))))))
-(function #7 () held []
+(function bump(): boolean parameters () held []
   (body holds [] (run (write:int #6@36:5 (+ (read:int #6@36:5) 1))) (return releases [] true)))
-(function #8 (#22@40:18 #23@40:30) held []
+(function stepped(boolean, i64): i64 parameters (#22@40:18 #23@40:30) held []
   (body holds []
     (declare #24@41:7 (read:int #23@40:30))
     (if (read:bool #22@40:18) (then holds [] (run (step x++ #24@41:7))) (else holds []))
@@ -55,17 +55,17 @@
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-bool (call:bool #0 false (read:array boolean #1@9:7) (negated 1)))
+          (of-bool (call:bool hit false (read:array boolean #1@9:7) (negated 1)))
           " "
-          (of-bool (call:bool #0 false (read:array boolean #1@9:7) 3))
+          (of-bool (call:bool hit false (read:array boolean #1@9:7) 3))
           " "
-          (of-bool (call:bool #0 false (read:array boolean #2@10:7) 0))
+          (of-bool (call:bool hit false (read:array boolean #2@10:7) 0))
           " "
-          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 0))
+          (of-bool (call:bool hit true (read:array boolean #1@9:7) 0))
           " "
-          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 1))
+          (of-bool (call:bool hit true (read:array boolean #1@9:7) 1))
           " "
-          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 2))
+          (of-bool (call:bool hit true (read:array boolean #1@9:7) 2))
           ""))))
   (declare #3@12:7 (literal:array boolean))
   (scope holds []
@@ -79,10 +79,10 @@
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
-        (template "" (of-int (call:int #4 (read:array boolean #3@12:7))) ""))))
-  (run (call:effect #5))
+        (template "" (of-int (call:int seen_in (read:array boolean #3@12:7))) ""))))
+  (run (call:effect ends))
   (declare #6@36:5 0)
-  (if (call:bool #7) (then holds [] (run (step x++ #6@36:5))) (else holds []))
+  (if (call:bool bump) (then holds [] (run (step x++ #6@36:5))) (else holds []))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4 (template "" (of-int (read:int #6@36:5)) ""))))
@@ -90,9 +90,9 @@
     (then-drop [t5]
       (counted no-share until-statement-end t5
         (template ""
-          (of-int (call:int #8 true 1))
+          (of-int (call:int stepped true 1))
           " "
-          (of-int (call:int #8 false 1))
+          (of-int (call:int stepped false 1))
           " "
-          (of-int (call:int #8 true 5))
+          (of-int (call:int stepped true 5))
           "")))))

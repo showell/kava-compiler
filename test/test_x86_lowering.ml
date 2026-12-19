@@ -262,8 +262,8 @@ let () =
     (ran "let a: i64 = 4294967296;\nlet b: i64 = 4294967296;\nprint_line(`${a * 2}`);\nprint_line(`${a * b}`);")
     "8589934592\nkava: i64 overflow: `*` (pin.kava, line 4, column 17)\n[exit 1]";
   same "a function with a string parameter prints it" (ran "function f(s: string): void { print_line(`${s}`); }\nf(\"a\");") "a\n[exit 0]";
-  same "refused: a function with a number parameter"
-    (refused_with "function f(x: Map<string, i64>): void { print_line(`${x.size}`); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them")
+  same "refused: a function with a parameter of a class x86 has no layout for (an i32 array)"
+    (refused_with "function f(x: i32[]): void { print_line(`${1}`); }\nf([1]);" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them")
     "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them";
   same "near miss: a function with an integer parameter" (ran "function f(i: i64): void { print_line(`${i}`); }\nf(3);") "3\n[exit 0]";
   let extra = "a call with other than one argument for each parameter" in
@@ -354,8 +354,8 @@ let () =
   same "a string binding prints" (ran "let s: string = \"a\";\nprint_line(`${s}`);") "a\n[exit 0]";
   same "near miss: a string literal printed" (ran "let one: i64 = 1;\nprint_line(`a ${one} ${true}`);") "a 1 true\n[exit 0]";
   same "a function's string result prints" (ran "function s(): string { return \"a\"; }\nprint_line(`${s()}`);") "a\n[exit 0]";
-  same "refused: a function's result of a kind other than an integer, a boolean, a string or a number"
-    (refused_with "function s(): Map<string, i64> { return new Map(); }\nprint_line(`${s().size}`);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them")
+  same "refused: a function's result of a class x86 has no layout for (an i32 array)"
+    (refused_with "function s(): i32[] { return [1]; }\nprint_line(`${s().length}`);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them")
     "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them";
   same "near miss: an integer result" (ran "function s(): i64 { return 1; }\nprint_line(`x ${s()}`);") "x 1\n[exit 0]";
   same "a void call's value printed: typing refuses it (Typing_texts.void_value_refusal)"
