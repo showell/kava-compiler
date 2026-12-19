@@ -348,3 +348,4 @@ wasm/tests/widen-store.kava	compiled
 wasm/tests/wrap-i32-edges.kava	compiled
 wasm/tests/wrapped-remainders-exits.kava	compiled
 wasm/tests/wrapped-remainders.kava	compiled
+x86/tests/dynamic-scalars.kava	refused	x86	7:15	a dynamic value (x86 folds Dynamic in column 1's last commit, q283)

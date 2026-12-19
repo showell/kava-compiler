@@ -1,0 +1,11 @@
+3 -1 -1 false true false
+3
+x1 NaN NaN false false false
+x1
+1.5 0.5 -1 false false false
+1.5
+NaN NaN 0 false false true
+NaN
+NaN 0 a 11
+1 1 s
+[exit 0]

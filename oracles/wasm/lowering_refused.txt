@@ -2,3 +2,4 @@ oracles/wasm/programs/kava/tests/wasm/array-empty-untyped.kava	`eldest` has no t
 oracles/wasm/programs/kava/tests/wasm/boolean-printing.kava	an array written with no typed place
 oracles/wasm/programs/kava/tests/wasm/object-scalar-written.kava	an assignment used as a value
 oracles/wasm/programs/kava/tests/wasm/words-returned.kava	a function value (closures come later)
+oracles/wasm/programs/x86/tests/dynamic-scalars.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
