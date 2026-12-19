@@ -3,7 +3,7 @@
     (declare s:string held h1 "")
     (scope holds []
       (declare i#3:i64 0)
-      (loop labels []
+      (loop labels [] span1 i#3:i64 < words#0:string[].length [words#0:string[]]
         (test-first (<:int (read:int i#3:i64) (array-length (read:array string words#0:string[]))))
         (body holds []
           (if
@@ -11,7 +11,7 @@
             (then holds [] (text-append s:string in-place then-drop []@6:16 (read:text gap:string)))
             (else holds []))
           (text-append s:string in-place then-drop []@7:5
-            (item:text checked (read:array string words#0:string[]) (read:int i#3:i64))))
+            (item:text checked span1 (read:array string words#0:string[]) (read:int i#3:i64))))
         (update (run (step x++ i#3:i64 safe)))
         no-test-after))
     (return releases [h1] (counted shares given (read:text s:string)))))

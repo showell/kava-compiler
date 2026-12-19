@@ -4,7 +4,7 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: loop spans, if-conversion and inlining find a local's facts by its binding until column 0's commits 6, 7 and 9 *)
+  binding : Binding.t; (* debt q283: if-conversion and inlining find a local's facts by its binding until column 0's commits 7 and 9 *)
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -33,6 +33,12 @@ type func = {
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
 }
 
+type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
+
+type span = { span_id : int; index : local; limit : limit; arrays : local list; span_at : Lexer.source_position }
+
+type proved_access = { span_id : int; proved_array : local }
+
 type check = Proved_safe | Written | Divisor_tested of Trap_census.division_tests | Kept
 
 type trapped = { trap : Trap.t; check : check; message : Trap_texts.messages }
@@ -59,8 +65,8 @@ and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
   | Call of { callee : func; arguments : value list }
-  | Item of { array : array; index : integer; trapped : trapped option }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option }
+  | Item of { array : array; index : integer; trapped : trapped option; proved : proved_access option }
+  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option; proved : proved_access option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -142,7 +148,7 @@ type statement =
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
   | If of { test : boolean part; yes : block; no : block; key : statement_key }
-  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key }
+  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key; span : span option }
   | Items of { array : array part; item : local; item_held : hold option; body : block; labels : int list }
   | Switch of { switched : switched; discriminant_held : hold option }
   | Scope of block
@@ -187,6 +193,8 @@ type builder = {
   counts : String_counts.t;
   census : Trap_census.census;
   mutable next : int;
+  mutable spans : int;
+  mutable span_accesses : (Ast.expression * proved_access) list;
   mutable temporaries : temporary list;
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
@@ -228,6 +236,32 @@ let local b name binding : local =
       let l = { local = Program_facts.Binding_table.length b.locals; name; cls; binding } in
       Program_facts.Binding_table.replace b.locals binding l;
       l
+
+let declared_local b binding : local =
+  match Program_facts.Binding_table.find_opt b.locals binding with Some l -> l | None -> failwith "kava bug: a proved loop's local, never declared"
+
+(* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
+let loop_span b (s : Ast.statement) : span option * (Ast.expression * proved_access) list =
+  match Loop_spans.of_loop ~lays_out:(fun shape -> Classes.of_shape shape <> None) b.facts s with
+  | None -> (None, [])
+  | Some plan ->
+      let limit =
+        match plan.limit with
+        | Number (f, _, _) -> Constant_limit (Int64.of_float f)
+        | Name (_, Local { binding; _ }, _) -> (
+            match Option.bind (Constant_bindings.top_constant b.facts.constant_bindings binding) Constant_bindings.number with
+            | Some (_, value) -> Constant_limit (Int64.of_float value)
+            | None -> Local_limit (declared_local b binding))
+        | Member { receiver = Name (_, Local { binding; _ }, _); key = "length"; _ } -> Length_limit (declared_local b binding)
+        | _ -> failwith "kava bug: a proved loop's limit of another form"
+      in
+      let span_at = match snd (Ast_places.statement_form s) with Some p -> p | None -> failwith "kava bug: a proved loop with no place" in
+      b.spans <- b.spans + 1;
+      let span_id = b.spans in
+      let span = { span_id; index = declared_local b plan.index; limit; arrays = Long_lists.map (declared_local b) plan.arrays; span_at } in
+      (Some span, Long_lists.map (fun (access, a) -> (access, { span_id; proved_array = declared_local b a })) plan.accesses)
+
+let proved_in_span b (e : Ast.expression) : proved_access option = List.find_map (fun (access, p) -> if access == e then Some p else None) b.span_accesses
 
 let is_text_binding b binding : bool = Program_facts.binding_kind b.facts binding = Some Value_kind.Text
 
@@ -378,14 +412,17 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
       Some (Call { callee; arguments = passed b callee arguments })
   | Index { receiver; key; _ } ->
       let array = array b receiver in
-      Some (Item { array; index = integer b key; trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Indexed) })
+      Some
+        (Item
+           { array; index = integer b key; trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Indexed);
+             proved = proved_in_span b e })
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } ->
       let array = array b receiver in
       let index = integer b key in
       Some
         (Store_item
            { array; index; value = build value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
-             trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Stored) })
+             trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b e })
   | Conditional (test_e, yes, no) ->
       let test = test b test_e in
       let yes = part b build yes and no = part b build no in
@@ -662,6 +699,15 @@ and text_piece_part b (e : Ast.expression) =
   b.temporaries <- outer;
   (p, then_dropped)
 
+and spanned : 'a. builder -> Ast.statement -> (span option -> 'a) -> 'a =
+ fun b s build ->
+  let span, accesses = loop_span b s in
+  let outer = b.span_accesses in
+  b.span_accesses <- Long_lists.append accesses outer;
+  let built = build span in
+  b.span_accesses <- outer;
+  built
+
 and statement b (s : Ast.statement) : statement list =
   match s with
   | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
@@ -695,19 +741,25 @@ and statement b (s : Ast.statement) : statement list =
       let yes = nested_block b yes in
       [ If { test; yes; no = nested_block b no; key = s } ]
   | While { test = condition; body; order = Test_first; labels } ->
-      let test_first = part b (test b) condition in
-      let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-      [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; key = s } ]
+      spanned b s (fun span ->
+          let test_first = part b (test b) condition in
+          let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
+          [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; key = s; span } ])
   | While { test = condition; body; order = Test_after; labels } ->
-      let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-      [ Loop { test_first = None; body; update = []; test_after = Some (part b (test b) condition); labels; key = s } ]
+      spanned b s (fun span ->
+          let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
+          [ Loop { test_first = None; body; update = []; test_after = Some (part b (test b) condition); labels; key = s; span } ])
   | For { init; test = condition; update; body; labels; _ } ->
       opened b;
       let init = statement b init in
-      let test_first = Option.map (part b (test b)) condition in
-      let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-      let update = match update with Some u -> statement b (Expression u) | None -> [] in
-      [ Scope (closed b (Long_lists.append init [ Loop { test_first; body; update; test_after = None; labels; key = s } ])) ]
+      let loop =
+        spanned b s (fun span ->
+            let test_first = Option.map (part b (test b)) condition in
+            let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
+            let update = match update with Some u -> statement b (Expression u) | None -> [] in
+            [ Loop { test_first; body; update; test_after = None; labels; key = s; span } ])
+      in
+      [ Scope (closed b (Long_lists.append init loop)) ]
   | For_of { labels; pattern = Leaf (To_name (name, Local { binding; _ }, _)); iterable; body; _ }
     when (match Node_kinds.natural b.facts iterable with Some (Value_kind.Array _) -> true | _ -> false) ->
       let array = part b (array b) iterable in
@@ -973,26 +1025,6 @@ let inlining_plan inlining ~context ~in_start ~read_literal (e : 'form node) bin
   let given = match e.key with Call { arguments; _ } -> arguments | _ -> [] in
   Inlining.plan inlining ~context ~in_start ~read_literal ~call:e.key binding given
 
-(* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
-type limit = Constant_limit of int64 | Local_limit of Binding.t | Length_limit of Binding.t
-
-type span = { index : Binding.t; limit : limit; arrays : Binding.t list; accesses : (key * Binding.t) list; span_at : Lexer.source_position option }
-
-let loop_span ~lays_out (facts : Program_facts.t) (s : statement_key) : span option =
-  Option.map
-    (fun (plan : Loop_spans.t) ->
-      let limit =
-        match plan.limit with
-        | Number (f, _, _) -> Constant_limit (Int64.of_float f)
-        | Name (_, Local { binding; _ }, _) -> (
-            match Option.bind (Constant_bindings.top_constant facts.constant_bindings binding) Constant_bindings.number with
-            | Some (_, value) -> Constant_limit (Int64.of_float value)
-            | None -> Local_limit binding)
-        | Member { receiver = Name (_, Local { binding; _ }, _); key = "length"; _ } -> Length_limit binding
-        | _ -> failwith "kava bug: a proved loop's limit of another form"
-      in
-      { index = plan.index; limit; arrays = plan.arrays; accesses = plan.accesses; span_at = snd (Ast_places.statement_form s) })
-    (Loop_spans.of_loop ~lays_out facts s)
 
 let rec source_writes (e : Ast.expression) : bool =
   match e with
@@ -1045,7 +1077,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
   match
     let funcs = Program_facts.Binding_table.create 16 in
     List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record i top)) (top_functions facts);
-    let b = { facts; funcs; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
+    let b = { facts; funcs; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
     let entry = closed b (statements b read.compilers_tree.statements) in

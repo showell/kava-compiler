@@ -116,13 +116,22 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
   | Read l -> Leaf ("(read:" ^ kind ^ " " ^ local facts l ^ ")")
   | Write { place = l; value = v } -> Node ("write:" ^ kind ^ " " ^ local facts l, [ print facts v ])
   | Call { callee; arguments } -> Node ("call:" ^ kind ^ " " ^ callee.name, Long_lists.map (value facts) arguments)
-  | Item { array = a; index; trapped = t } -> Node ("item:" ^ kind ^ trapped t, [ array facts a; integer facts index ])
-  | Store_item { array = a; index; value = v; old; trapped = t } ->
-      Node ("store-item:" ^ kind ^ " " ^ old_text old ^ trapped t, [ array facts a; integer facts index; print facts v ])
+  | Item { array = a; index; trapped = t; proved = p } -> Node ("item:" ^ kind ^ trapped t ^ proved p, [ array facts a; integer facts index ])
+  | Store_item { array = a; index; value = v; old; trapped = t; proved = p } ->
+      Node ("store-item:" ^ kind ^ " " ^ old_text old ^ trapped t ^ proved p, [ array facts a; integer facts index; print facts v ])
   | Conditional { test; arms } -> (
       match arms with
       | Selectable (yes, no) -> Node ("conditional-selectable:" ^ kind, [ boolean facts test; print facts yes; print facts no ])
       | Branched (yes, no) -> Node ("conditional-branched:" ^ kind, [ boolean facts test; part print facts yes; part print facts no ]))
+
+and span_text facts (s : span option) : string =
+  match s with
+  | None -> ""
+  | Some { span_id; index; limit; arrays; _ } ->
+      let limit = match limit with Constant_limit n -> Int64.to_string n | Local_limit l -> local facts l | Length_limit l -> local facts l ^ ".length" in
+      " span" ^ string_of_int span_id ^ " " ^ local facts index ^ " < " ^ limit ^ " [" ^ words (Long_lists.map (local facts) arrays) ^ "]"
+
+and proved (p : proved_access option) : string = match p with None -> "" | Some { span_id; _ } -> " span" ^ string_of_int span_id
 
 and trapped (t : trapped option) : string =
   match t with
@@ -232,9 +241,9 @@ let rec statement facts (s : statement) : doc =
         ( "text-append " ^ local facts l ^ " " ^ append_text append ^ " then-drop [" ^ words (Long_lists.map temporary then_dropped) ^ "]@" ^ place position,
           [ piece facts right ] )
   | If { test; yes; no; _ } -> Node ("if", [ part boolean facts test; block facts "then" yes; block facts "else" no ])
-  | Loop { test_first; body; update; test_after; labels = ls; _ } ->
+  | Loop { test_first; body; update; test_after; labels = ls; span; _ } ->
       Node
-        ( "loop " ^ labels ls,
+        ( "loop " ^ labels ls ^ span_text facts span,
           [ (match test_first with Some t -> Node ("test-first", [ part boolean facts t ]) | None -> Leaf "no-test-first");
             block facts "body" body;
             Node ("update", Long_lists.map (statement facts) update);

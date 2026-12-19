@@ -9,13 +9,13 @@
     (declare seen:i64 0)
     (scope holds []
       (declare k#5:i64 0)
-      (loop labels []
+      (loop labels [] span1 k#5:i64 < 40 [a:boolean[]]
         (test-first (<:int (read:int k#5:i64) 40))
         (body holds []
           (declare on:boolean
             (&&
               (<:int (read:int k#5:i64) (array-length (read:array boolean a:boolean[])))
-              (item:bool checked (read:array boolean a:boolean[]) (read:int k#5:i64))))
+              (item:bool checked span1 (read:array boolean a:boolean[]) (read:int k#5:i64))))
           (if
             (read:bool on:boolean)
             (then holds [] (run (step x++ seen:i64 checked)))

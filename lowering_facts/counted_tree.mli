@@ -4,7 +4,7 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: loop spans, if-conversion and inlining find a local's facts by its binding until column 0's commits 6, 7 and 9 *)
+  binding : Binding.t; (* debt q283: if-conversion and inlining find a local's facts by its binding until column 0's commits 7 and 9 *)
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -33,6 +33,12 @@ type func = {
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
 }
 
+type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
+
+type span = { span_id : int; index : local; limit : limit; arrays : local list; span_at : Lexer.source_position }
+
+type proved_access = { span_id : int; proved_array : local }
+
 type check = Proved_safe | Written | Divisor_tested of Trap_census.division_tests | Kept
 
 type trapped = { trap : Trap.t; check : check; message : Trap_texts.messages }
@@ -59,8 +65,8 @@ and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
   | Call of { callee : func; arguments : value list }
-  | Item of { array : array; index : integer; trapped : trapped option }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option }
+  | Item of { array : array; index : integer; trapped : trapped option; proved : proved_access option }
+  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option; proved : proved_access option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -142,7 +148,7 @@ type statement =
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
   | If of { test : boolean part; yes : block; no : block; key : statement_key }
-  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key }
+  | Loop of { test_first : boolean part option; body : block; update : statement list; test_after : boolean part option; labels : int list; key : statement_key; span : span option }
   | Items of { array : array part; item : local; item_held : hold option; body : block; labels : int list }
   | Switch of { switched : switched; discriminant_held : hold option }
   | Scope of block
@@ -187,8 +193,3 @@ val planned_step : Program_facts.t -> constant_kind:(Binding.t -> Value_kind.t o
 val inlining_plan :
   Inlining.t -> context:Inlining.context -> in_start:bool -> read_literal:(Binding.t -> Ast.expression option) -> 'form node -> Binding.t -> Inlining.plan option
 
-type limit = Constant_limit of int64 | Local_limit of Binding.t | Length_limit of Binding.t
-
-type span = { index : Binding.t; limit : limit; arrays : Binding.t list; accesses : (key * Binding.t) list; span_at : Lexer.source_position option }
-
-val loop_span : lays_out:(Kava_types.shape -> bool) -> Program_facts.t -> statement_key -> span option

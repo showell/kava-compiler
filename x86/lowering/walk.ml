@@ -32,7 +32,7 @@ type context = {
   mutable loops : loop list;
   mutable depth : int;
   mutable place : Lexer.source_position option;
-  proved_items : Ir.integer Counted_tree.Key_table.t;
+  mutable fast_copy : (int * (int, Ir.integer) Hashtbl.t) option;
   bodies : (int, Counted_tree.function_body) Hashtbl.t;
   temporaries : (int, Ir.reference) Hashtbl.t;
   holds : (int, Ir.reference) Hashtbl.t;
@@ -345,21 +345,21 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       v
   | Call { callee; arguments } -> (
       match call ctx e callee arguments with Some r -> of_value l (of_register r) | None -> kava_bug "a call with no result read as a value")
-  | Item { array = a; index; _ } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
+  | Item { array = a; index; proved = Some access; _ } when fast_items ctx access <> None ->
       let layout, c = array_layout a in
       let i = as_integer ctx (integer ctx index) in
-      of_value l (of_register (Ir.item_load ctx.ir c (Counted_tree.Key_table.find ctx.proved_items e.key) i layout))
+      of_value l (of_register (Ir.item_load ctx.ir c (Option.get (fast_items ctx access)) i layout))
   | Item { array = a; index; trapped } ->
       let layout, c = array_layout a in
       let r = kept ctx References (array ctx a) ~later:(Counted_tree.writes index) in
       let i = as_integer ctx (integer ctx index) in
       item_checked ctx trapped ~stored:false r i;
       of_value l (of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir r) i layout))
-  | Store_item { array = a; index; value; old; _ } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
+  | Store_item { array = a; index; value; old; proved = Some access; _ } when fast_items ctx access <> None ->
       let layout, c = array_layout a in
       let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.writes value)) in
       let r = value_register ctx c (Value (l, lower ctx value)) in
-      item_stored ctx ~is_text:(old = Old_dropped) (Counted_tree.Key_table.find ctx.proved_items e.key) i r layout;
+      item_stored ctx ~is_text:(old = Old_dropped) (Option.get (fast_items ctx access)) i r layout;
       of_value l (of_register r)
   | Store_item { array = a; index; value; old; trapped } ->
       let layout, c = array_layout a in
@@ -925,7 +925,7 @@ and statement ctx (s : Counted_tree.statement) =
           Ir.place ctx.ir no_label ~depth:ctx.depth;
           block ctx no;
           place ctx done_label)
-  | Loop { test_first; body; update; test_after; key; _ } -> loop ctx key ~test_first ~body ~update ~test_after
+  | Loop { test_first; body; update; test_after; span; _ } -> loop ctx span ~test_first ~body ~update ~test_after
   | Items { array = array_of; item; item_held; body; _ } ->
       let layout, c = array_layout array_of.run in
       let a = Ir.reference_variable ctx.ir in
@@ -984,38 +984,42 @@ and statement ctx (s : Counted_tree.statement) =
           | None -> refuse "an expression other than an integer's or a boolean's" ctx.place)
       | None, Entry -> kava_bug "a return at the top level")
 
+and fast_items ctx (access : Counted_tree.proved_access) : Ir.integer option =
+  match ctx.fast_copy with
+  | Some (span_id, items) when span_id = access.span_id -> Hashtbl.find_opt items access.proved_array.local
+  | _ -> None
+
 and limit_read ctx (limit : Counted_tree.limit) position : whole =
   match limit with
   | Constant_limit n -> Known n
-  | Local_limit binding -> read ctx Integers binding position
-  | Length_limit binding -> Int (Ir.array_length ctx.ir (read ctx References binding position))
+  | Local_limit l -> read ctx Integers l.binding position
+  | Length_limit l -> Int (Ir.array_length ctx.ir (read ctx References l.binding position))
 
-and loop ctx (key : Counted_tree.statement_key) ~test_first ~body ~update ~test_after =
-  match if Counted_tree.Key_table.length ctx.proved_items = 0 then Counted_tree.loop_span ~lays_out ctx.facts key else None with
+and loop ctx (span : Counted_tree.span option) ~test_first ~body ~update ~test_after =
+  match if ctx.fast_copy = None then span else None with
   | None -> loop_placed ctx ~test_first ~body ~update ~test_after
   | Some plan ->
-      let position = match plan.span_at with Some p -> p | None -> kava_bug "a proved loop with no place" in
+      let position = plan.span_at in
       let checked_label = Ir.new_label ctx.ir and fast_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       let tested_next c =
         let next = Ir.new_label ctx.ir in
         Ir.terminate ctx.ir (Branch (c, next, checked_label));
         Ir.place ctx.ir next ~depth:ctx.depth
       in
-      tested_next (Ir.compare ctx.ir Greater_or_equal (as_integer ctx (read ctx Integers plan.index position)) (Immediate 0l));
+      tested_next (Ir.compare ctx.ir Greater_or_equal (as_integer ctx (read ctx Integers plan.index.binding position)) (Immediate 0l));
       List.iter
-        (fun a ->
-          let length = Ir.array_length ctx.ir (read ctx References a position) in
+        (fun (a : Counted_tree.local) ->
+          let length = Ir.array_length ctx.ir (read ctx References a.binding position) in
           tested_next (Ir.compare ctx.ir Less_or_equal (as_integer ctx (limit_read ctx plan.limit position)) (Register length)))
         plan.arrays;
       place ctx fast_label;
-      let items = Long_lists.map (fun a -> (a, Ir.items_address ctx.ir (read ctx References a position))) plan.arrays in
-      List.iter
-        (fun (access, a) -> Counted_tree.Key_table.replace ctx.proved_items access (snd (List.find (fun (b, _) -> Binding.compare a b = 0) items)))
-        plan.accesses;
+      let items = Hashtbl.create 4 in
+      List.iter (fun (a : Counted_tree.local) -> Hashtbl.replace items a.local (Ir.items_address ctx.ir (read ctx References a.binding position))) plan.arrays;
+      ctx.fast_copy <- Some (plan.span_id, items);
       Trap_census.copy_entered ctx.census;
       loop_placed ctx ~test_first ~body ~update ~test_after;
       Trap_census.copy_left ctx.census;
-      Counted_tree.Key_table.reset ctx.proved_items;
+      ctx.fast_copy <- None;
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir checked_label ~depth:ctx.depth;
       loop_placed ctx ~test_first ~body ~update ~test_after;
@@ -1179,7 +1183,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       loops = [];
       depth = 0;
       place = None;
-      proved_items = Counted_tree.Key_table.create 8;
+      fast_copy = None;
       bodies;
       temporaries = Hashtbl.create 16;
       holds = Hashtbl.create 16;

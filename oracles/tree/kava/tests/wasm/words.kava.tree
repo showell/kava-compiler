@@ -86,14 +86,14 @@
     (declare counted:i64 0)
     (scope holds []
       (declare i#12:i64 0)
-      (loop labels []
+      (loop labels [] span1 i#12:i64 < grown:i64[].length [grown:i64[]]
         (test-first (<:int (read:int i#12:i64) (array-length (read:array i64 grown:i64[]))))
         (body holds []
           (run
             (write:int counted:i64
               (+ checked
                 (read:int counted:i64)
-                (% safe (item:int checked (read:array i64 grown:i64[]) (read:int i#12:i64)) 7)))))
+                (% safe (item:int checked span1 (read:array i64 grown:i64[]) (read:int i#12:i64)) 7)))))
         (update (run (step x++ i#12:i64 safe)))
         no-test-after))
     (print

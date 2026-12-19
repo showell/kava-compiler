@@ -3,16 +3,16 @@
     (declare c:i64[] (read:array i64 a#0:i64[]))
     (scope holds []
       (declare i:i64 1)
-      (loop labels []
+      (loop labels [] span1 i:i64 < a#0:i64[].length [a#0:i64[] c:i64[]]
         (test-first (<:int (read:int i:i64) (array-length (read:array i64 a#0:i64[]))))
         (body holds []
           (run
-            (store-item:int old-kept checked
+            (store-item:int old-kept checked span1
               (read:array i64 a#0:i64[])
               (read:int i:i64)
               (+ checked
                 (item:int checked (read:array i64 c:i64[]) (- safe (read:int i:i64) 1))
-                (item:int checked (read:array i64 c:i64[]) (read:int i:i64))))))
+                (item:int checked span1 (read:array i64 c:i64[]) (read:int i:i64))))))
         (update (run (step x++ i:i64 safe)))
         no-test-after))))
 (function main(): void parameters () held []

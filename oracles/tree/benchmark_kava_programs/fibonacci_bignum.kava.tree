@@ -4,20 +4,20 @@
     (declare bLength:i64 (array-length (read:array i64 b:i64[])))
     (declare carry:i64 0)
     (declare i#5:i64 0)
-    (loop labels []
+    (loop labels [] span1 i#5:i64 < aLength:i64 [a:i64[] b:i64[]]
       (test-first (<:int (read:int i#5:i64) (read:int aLength:i64)))
       (body holds []
         (declare s#6:i64
           (+ checked
             (+ checked
-              (item:int checked (read:array i64 a:i64[]) (read:int i#5:i64))
-              (item:int checked (read:array i64 b:i64[]) (read:int i#5:i64)))
+              (item:int checked span1 (read:array i64 a:i64[]) (read:int i#5:i64))
+              (item:int checked span1 (read:array i64 b:i64[]) (read:int i#5:i64)))
             (read:int carry:i64)))
         (run
           (write:int carry:i64
             (conditional-selectable:int (>=:int (read:int s#6:i64) 10000000) 1 0)))
         (run
-          (store-item:int old-kept checked
+          (store-item:int old-kept checked span1
             (read:array i64 a:i64[])
             (read:int i#5:i64)
             (- checked (read:int s#6:i64) (* safe (read:int carry:i64) 10000000))))
