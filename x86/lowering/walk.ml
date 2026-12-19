@@ -13,7 +13,7 @@ type value =
 
 type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean | Reference_local of Ir.reference | Double_local of Ir.double
 
-type loop = { exit_label : Ir.label; continue_label : Ir.label option; labels : int list; scope_depth : int }
+type loop = { exit_label : Ir.label; continue_label : Ir.label option }
 
 type callee = { label : string; parameters : Ir.register_class list; result : Ir.register_class option; is_untyped : bool }
 
@@ -37,11 +37,9 @@ type context = {
   mutable depth : int;
   mutable place : Lexer.source_position option;
   proved_items : Ir.integer Program_facts.Node_table.t;
-  counts : String_counts.t;
-  mutable temporaries : Ir.reference list;
-  mutable scopes : Ir.reference list list;
-  mutable copy_depth : int;
-  mutable statement_root : expression option;
+  bodies : (int, Counted_tree.function_body) Hashtbl.t;
+  temporaries : (int, Ir.reference) Hashtbl.t;
+  holds : (int, Ir.reference) Hashtbl.t;
 }
 
 let budget : If_conversion.budget = { light_truths = (function Value_kind.Boolean | Integer -> true | _ -> false); guarded_reads = false }
@@ -168,19 +166,6 @@ let rec writes (e : expression) : bool =
   | Conditional (a, b, c) -> writes a || writes b || writes c
   | _ -> false
 
-let rec is_number facts (e : expression) : bool =
-  match Node_kinds.natural facts e with
-  | Some Value_kind.Number -> true
-  | Some _ -> false
-  | None -> (
-      match e with
-      | Number _ -> true
-      | Unary { operator = Negate | Plus; operand; _ } -> is_numeric facts operand
-      | Binary { operator = Add | Subtract | Multiply | Divide; left; right; _ } -> is_numeric facts left && is_numeric facts right
-      | _ -> false)
-
-and is_numeric facts (e : expression) : bool = Node_kinds.natural facts e = Some Value_kind.Integer || is_number facts e
-
 let copied ctx (v : value) : value =
   match v with
   | Int r -> let d = Ir.integer_variable ctx.ir in Ir.move ctx.ir d r; Int d
@@ -191,11 +176,8 @@ let copied ctx (v : value) : value =
 
 let kept ctx (v : value) ~(later : expression) : value = if writes later then copied ctx v else v
 
-let writes_later (arguments : element list) : bool list =
-  snd
-    (List.fold_left
-       (fun (seen, laters) argument -> (seen || (match argument with Single e -> writes e | Spread _ -> true), seen :: laters))
-       (false, []) (List.rev arguments))
+let writes_later (arguments : Counted_tree.expression list) : bool list =
+  snd (List.fold_left (fun (seen, laters) (argument : Counted_tree.expression) -> (seen || writes argument.source, seen :: laters)) (false, []) (List.rev arguments))
 
 let overflow_message ctx trap =
   match ctx.census.messages trap with Trap_texts.Overflow_message s -> s | _ -> kava_bug "an overflow trap with no overflow message"
@@ -278,73 +260,36 @@ let own_copy ctx r =
   Ir.reference_move ctx.ir k r;
   k
 
-let dropped_later ctx r = ctx.temporaries <- r :: ctx.temporaries
+let temporary_kept ctx (Counted_tree.Temporary t) r = Hashtbl.replace ctx.temporaries t r
 
-let temporaries_dropped ctx =
-  List.iter (Ir.text_dropped ctx.ir) (List.rev ctx.temporaries);
-  ctx.temporaries <- []
+let hold_kept ctx (Counted_tree.Hold h) r = Hashtbl.replace ctx.holds h r
 
-let scope_entered ctx = ctx.scopes <- [] :: ctx.scopes
+let temporaries_dropped ctx (dropped : Counted_tree.temporary list) =
+  List.iter
+    (fun (Counted_tree.Temporary t) ->
+      match Hashtbl.find_opt ctx.temporaries t with
+      | Some r ->
+          Ir.text_dropped ctx.ir r;
+          Hashtbl.remove ctx.temporaries t
+      | None -> ())
+    dropped
 
-let held ctx r =
-  match ctx.scopes with
-  | scoped :: outer -> ctx.scopes <- (r :: scoped) :: outer
-  | [] -> kava_bug "a string held outside every scope"
+let released ctx (holds : Counted_tree.hold list) =
+  List.iter (fun (Counted_tree.Hold h) -> Option.iter (Ir.text_dropped ctx.ir) (Hashtbl.find_opt ctx.holds h)) holds
 
-let scope_left ctx =
-  match ctx.scopes with
-  | scoped :: outer ->
-      List.iter (Ir.text_dropped ctx.ir) scoped;
-      ctx.scopes <- outer
-  | [] -> kava_bug "a scope left that was never entered"
+let holds_left ctx (holds : Counted_tree.hold list) =
+  released ctx holds;
+  List.iter (fun (Counted_tree.Hold h) -> Hashtbl.remove ctx.holds h) holds
 
-let scopes_released ctx ~depth =
-  let open_scopes = List.length ctx.scopes in
-  List.iteri (fun i scoped -> if open_scopes - i > depth then List.iter (Ir.text_dropped ctx.ir) scoped) ctx.scopes
-
-let counted ctx (e : expression) (v : value) =
+let counted ctx ({ shares; kept } : Counted_tree.counted) (v : value) =
   match v with
   | Ref r -> (
-      match String_counts.action ctx.counts e with
-      | Nothing -> ()
-      | Share -> Ir.text_shared ctx.ir r
-      | Drop_after -> dropped_later ctx (own_copy ctx r)
-      | Share_drop_after ->
-          Ir.text_shared ctx.ir r;
-          dropped_later ctx (own_copy ctx r)
-      | Held -> held ctx (own_copy ctx r)
-      | Share_held ->
-          Ir.text_shared ctx.ir r;
-          held ctx (own_copy ctx r))
+      if shares then Ir.text_shared ctx.ir r;
+      match kept with
+      | Given_to_its_place -> ()
+      | Until_statement_end t -> temporary_kept ctx t (own_copy ctx r)
+      | Until_scope_end h -> hold_kept ctx h (own_copy ctx r))
   | Int _ | Known _ | Bool _ | Dbl _ | Nothing | Unkept -> ()
-
-let region ctx run =
-  let outer = ctx.temporaries in
-  ctx.temporaries <- [];
-  let v = run () in
-  temporaries_dropped ctx;
-  ctx.temporaries <- outer;
-  v
-
-let is_counted_name ctx binding : bool =
-  Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text && String_counts.is_counted_name ctx.counts binding
-
-let is_holding_text ctx binding : bool =
-  Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text && String_counts.is_holding ctx.counts binding
-
-let appended_right ctx (e : expression) : expression option =
-  match String_counts.append_plan ctx.counts e, e with
-  | Some { in_place = true; _ }, Assign { operator = Combine Add; value; _ } -> Some value
-  | Some { in_place = true; _ }, Assign { operator = Set; value = Binary { operator = Add; right; _ }; _ } -> Some right
-  | _ -> None
-
-let is_text_target ctx (target : target) : bool =
-  match target with
-  | To_name (_, Local { binding; _ }, _) -> Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text
-  | To_index { receiver; _ } -> Node_kinds.natural ctx.facts receiver = Some (Value_kind.Array Kava_types.Text)
-  | _ -> false
-
-let is_text_array ctx (receiver : expression) : bool = Node_kinds.natural ctx.facts receiver = Some (Value_kind.Array Kava_types.Text)
 
 let text_item ctx items i layout : Ir.reference =
   match Ir.item_load ctx.ir Reference_class items i layout with
@@ -356,8 +301,7 @@ let item_stored ctx ~is_text items i r layout =
   Ir.item_store ctx.ir items i r layout;
   Option.iter (Ir.text_dropped ctx.ir) old
 
-let stored ?(appended = false) ctx binding (v : value) position =
-  let is_counted : bool = (not appended) && is_counted_name ctx binding in
+let stored ?(old_dropped = false) ctx binding (v : value) position =
   match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
   | Some (Integer_local r) -> (
       match v with
@@ -366,115 +310,141 @@ let stored ?(appended = false) ctx binding (v : value) position =
       | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
   | Some (Reference_local r) ->
-      if is_counted then Ir.text_dropped ctx.ir r;
+      if old_dropped then Ir.text_dropped ctx.ir r;
       Ir.reference_move ctx.ir r (as_reference v)
   | Some (Double_local r) -> Ir.double_move ctx.ir r (as_double ctx v)
   | None -> (
       match Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
-      | Some g when is_counted ->
+      | Some g when old_dropped ->
           let old = as_reference (of_register (Ir.global_load ctx.ir g.class_of g.word)) in
           Ir.global_store ctx.ir g.word (as_register ctx g.class_of v);
           Ir.text_dropped ctx.ir old
       | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
       | None -> refuse "a write to a binding X2 doesn't compile" (Some position))
 
-let callee_text (callee : expression) : string =
-  match callee with
-  | Name (name, _, _) -> "a call of " ^ name
-  | Member { receiver = Name (owner, _, _); key; _ } -> "a call of " ^ owner ^ "." ^ key
-  | Member { key; _ } -> "a call of a value's method " ^ key
-  | _ -> "a call of a function value"
+let node_place (e : Counted_tree.expression) : Lexer.source_position =
+  match expression_place e.source with Some p -> p | None -> kava_bug "a node with no place"
 
-let rec expression ctx (e : expression) : value =
-  let v = lowered ctx e in
-  counted ctx e v;
-  v
+let callee_place (e : Counted_tree.expression) : Lexer.source_position =
+  match e.source with
+  | Call { callee = Name (_, _, at); _ } -> at
+  | Call { callee = Member { position; _ }; _ } | Call { position; _ } -> position
+  | _ -> node_place e
 
-and lowered ctx (e : expression) : value =
+let rec expression ctx (e : Counted_tree.expression) : value =
+  match e.form with
+  | Counted (c, inner) ->
+      let v = expression ctx inner in
+      counted ctx c v;
+      v
+  | _ -> lowered ctx e
+
+and lowered ctx (e : Counted_tree.expression) : value =
   let facts = ctx.facts in
-  (match expression_place e with Some p -> ctx.place <- Some p | None -> ());
-  match e with
-  | Assign { target; _ } when is_text_target ctx target && not (match ctx.statement_root with Some root -> root == e | None -> false) ->
-      refuse "a string assignment used as a value" (expression_place e)
-  | Number _ -> (
-      match Node_kinds.literal facts e with
-      | { kind = Value_kind.Integer; value } -> Known (Int64.of_float value)
-      | { kind = Value_kind.Number; value } -> Dbl (Ir.double_constant ctx.ir value)
-      | _ -> refuse "a number (f64)" (expression_place e))
-  | Name ("Infinity", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.infinity)
-  | Name ("NaN", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.nan)
-  | Unary { operator = Negate; operand; _ } when is_number facts e ->
-      Dbl (Ir.double_negated ctx.ir (as_double ctx (expression ctx operand)))
-  | Unary { operator = Plus; operand; _ } when is_number facts e -> Dbl (as_double ctx (expression ctx operand))
-  | Binary { operator = Remainder; left; right; _ } when is_number facts e ->
-      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
-      let b = as_double ctx (expression ctx right) in
-      Dbl (Ir.double_remainder ctx.ir a b)
-  | Binary { operator = (Add | Subtract | Multiply | Divide) as operator; left; right; _ } when is_number facts e ->
-      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
-      let b = as_double ctx (expression ctx right) in
-      let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
-      Dbl (Ir.double_arithmetic ctx.ir op a b)
-  | Boolean b -> Bool (Ir.boolean_constant ctx.ir b)
-  | Name (_, Local { binding; _ }, position) -> read ctx binding position
-  | Unary { operator = Plus; operand; _ } -> integer_only ctx e (fun () -> expression ctx operand)
-  | Unary { operator = Not; operand; _ } -> Bool (Ir.boolean_not ctx.ir (tested ctx operand))
-  | Unary { operator = Bit_not; operand; _ } -> Int (Ir.bit_not ctx.ir (as_integer ctx (expression ctx operand)))
-  | Unary { operator = Negate; operand; position; _ } ->
-      integer_only ctx e (fun () ->
+  let source = e.source in
+  (match expression_place source with Some p -> ctx.place <- Some p | None -> ());
+  match e.form with
+  | Counted _ -> expression ctx e
+  | Constant_text s -> Ref (Ir.text_constant ctx.ir s)
+  | Integer_constant n -> Known n
+  | Number_constant f -> Dbl (Ir.double_constant ctx.ir f)
+  | Boolean_constant b -> Bool (Ir.boolean_constant ctx.ir b)
+  | Read binding -> read ctx binding (node_place e)
+  | Program_arguments -> Ref (Ir.program_arguments ctx.ir)
+  | Unary (Negate, operand) when Counted_tree.is_number facts source -> Dbl (Ir.double_negated ctx.ir (as_double ctx (expression ctx operand)))
+  | Unary (Plus, operand) when Counted_tree.is_number facts source -> Dbl (as_double ctx (expression ctx operand))
+  | Unary (Plus, operand) -> integer_only ctx source (fun () -> expression ctx operand)
+  | Unary (Not, operand) -> Bool (Ir.boolean_not ctx.ir (tested ctx operand))
+  | Unary (Bit_not, operand) -> Int (Ir.bit_not ctx.ir (as_integer ctx (expression ctx operand)))
+  | Unary (Negate, operand) ->
+      integer_only ctx source (fun () ->
           let x = expression ctx operand in
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Trap.Negated, _) -> true | _ -> false in
-          match Trap_census.found ctx.census position ~is_wanted with
+          match Trap_census.found ctx.census (node_place e) ~is_wanted with
           | Some trap when Trap_census.is_written ctx.census trap None ->
               let d = Ir.negated ctx.ir (as_integer ctx x) in
               Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, Trap_census.trap_integer_type trap));
               Int d
           | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Elided; Int (Ir.negated ctx.ir (as_integer ctx x))
           | None -> Int (Ir.negated ctx.ir (as_integer ctx x)))
-  | Binary { operator; left; right; position; _ } when Node_kinds.is_comparison operator -> compared ctx operator left right position
-  | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text ->
-      let a = piece ctx left (kept ctx (expression ctx left) ~later:right) in
-      let b = piece ctx right (expression ctx right) in
+  | Unary _ -> refuse Counted_tree.other_expression (expression_place source)
+  | Binary (Remainder, left, right) when Counted_tree.is_number facts source ->
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right.source) in
+      let b = as_double ctx (expression ctx right) in
+      Dbl (Ir.double_remainder ctx.ir a b)
+  | Binary (((Add | Subtract | Multiply | Divide) as operator), left, right) when Counted_tree.is_number facts source ->
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right.source) in
+      let b = as_double ctx (expression ctx right) in
+      let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
+      Dbl (Ir.double_arithmetic ctx.ir op a b)
+  | Binary (operator, left, right) when Node_kinds.is_comparison operator -> compared ctx operator left right (node_place e)
+  | Binary (operator, left, right) ->
+      integer_only ctx source (fun () ->
+          let a = kept ctx (expression ctx left) ~later:right.source in
+          let b = expression ctx right in
+          integer_operation ctx operator a b (node_place e) ~is_wanted:is_operation_trap)
+  | Joined_text (left, right) ->
+      let a = piece ctx left ~later:(piece_source right) in
+      let b = piece ctx right in
       Ref (pieces_joined ctx a b)
-  | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
-      Int (Ir.text_length ctx.ir (as_reference (expression ctx receiver)))
-  | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
-      ignore (array_layout facts receiver);
-      Int (Ir.array_length ctx.ir (as_reference (expression ctx receiver)))
-  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Ref (Ir.program_arguments ctx.ir)
-  | Array_lit (items, position) -> (
-      let layout, c = array_layout facts e in
-      let singles = Long_lists.map (function Single x -> x | Spread (_, p) -> refuse "an array literal with a spread (X3)" (Some p)) items in
-      ignore position;
-      let laters = writes_later items in
-      let values = Long_lists.map (fun (x, later) -> let v = expression ctx x in if later then copied ctx v else v) (Long_lists.combine singles laters) in
+  | Template (first, pieces) ->
+      let step acc (p, after) =
+        let joined = pieces_joined ctx acc (piece ctx p) in
+        if after = "" then (joined, true) else (pieces_joined ctx (joined, true) (Ir.text_constant ctx.ir after, false), true)
+      in
+      Ref (fst (List.fold_left step (Ir.text_constant ctx.ir first, false) pieces))
+  | Text_of made -> Ref (fst (piece ctx (Made made)))
+  | Text_length text -> Int (Ir.text_length ctx.ir (as_reference (expression ctx text)))
+  | Text_slice { text; from; upto } ->
+      let slice_end (x : Counted_tree.expression) : value =
+        let rec literal (x : expression) =
+          match x with
+          | Number (f, _, _) when Float.is_integer f && Float.abs f < 9007199254740992.0 -> Some (Int64.of_float f)
+          | Unary { operator = Negate; operand; _ } -> Option.map Int64.neg (literal operand)
+          | _ -> None
+        in
+        match literal x.source with
+        | Some n -> Known n
+        | None when Node_kinds.natural facts x.source = Some Value_kind.Integer -> expression ctx x
+        | None -> refuse "a string's slice of a number's end (X3)" (Some (callee_place e))
+      in
+      let s = let v = expression ctx text in as_reference (if writes from.source || writes upto.source then copied ctx v else v) in
+      let a = as_integer ctx (kept ctx (slice_end from) ~later:upto.source) in
+      let b = as_integer ctx (slice_end upto) in
+      Ref (Ir.text_slice ctx.ir s a b)
+  | Array_literal items ->
+      let layout, c = array_layout facts source in
+      let values = Long_lists.map (fun (x, later) -> let v = expression ctx x in if later then copied ctx v else v) (Long_lists.combine items (writes_later items)) in
       let a = Ir.array_new ctx.ir ~count:(List.length values) layout in
-      let items = Ir.items_address ctx.ir a in
-      List.iteri (fun k v -> Ir.item_store ctx.ir items (Ir.constant ctx.ir (Int64.of_int k)) (as_register ctx c v) layout) values;
-      Ref a)
-  | Index { receiver; key; _ } when Program_facts.Node_table.mem ctx.proved_items e ->
-      let layout, c = array_layout facts receiver in
-      let i = as_integer ctx (expression ctx key) in
-      of_register (Ir.item_load ctx.ir c (Program_facts.Node_table.find ctx.proved_items e) i layout)
-  | Index { receiver; key; position; _ } ->
-      let layout, c = array_layout facts receiver in
-      let a = as_reference (kept ctx (expression ctx receiver) ~later:key) in
-      let i = as_integer ctx (expression ctx key) in
-      item_checked ctx position ~stored:false a i;
+      let stored_items = Ir.items_address ctx.ir a in
+      List.iteri (fun k v -> Ir.item_store ctx.ir stored_items (Ir.constant ctx.ir (Int64.of_int k)) (as_register ctx c v) layout) values;
+      Ref a
+  | Array_length array ->
+      ignore (array_layout facts array.source);
+      Int (Ir.array_length ctx.ir (as_reference (expression ctx array)))
+  | Item { array; index } when Program_facts.Node_table.mem ctx.proved_items source ->
+      let layout, c = array_layout facts array.source in
+      let i = as_integer ctx (expression ctx index) in
+      of_register (Ir.item_load ctx.ir c (Program_facts.Node_table.find ctx.proved_items source) i layout)
+  | Item { array; index } ->
+      let layout, c = array_layout facts array.source in
+      let a = as_reference (kept ctx (expression ctx array) ~later:index.source) in
+      let i = as_integer ctx (expression ctx index) in
+      item_checked ctx (node_place e) ~stored:false a i;
       of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout)
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } when Program_facts.Node_table.mem ctx.proved_items e ->
-      let layout, c = array_layout facts receiver in
-      let i = as_integer ctx (kept ctx (expression ctx key) ~later:value) in
+  | Store_item { array; index; value; old } when Program_facts.Node_table.mem ctx.proved_items source ->
+      let layout, c = array_layout facts array.source in
+      let i = as_integer ctx (kept ctx (expression ctx index) ~later:value.source) in
       let r = as_register ctx c (expression ctx value) in
-      item_stored ctx ~is_text:(is_text_array ctx receiver) (Program_facts.Node_table.find ctx.proved_items e) i r layout;
+      item_stored ctx ~is_text:(old = Old_dropped) (Program_facts.Node_table.find ctx.proved_items source) i r layout;
       of_register r
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; position; _ } ->
-      let layout, c = array_layout facts receiver in
-      let a = let v = expression ctx receiver in as_reference (if writes key || writes value then copied ctx v else v) in
-      let i = as_integer ctx (kept ctx (expression ctx key) ~later:value) in
+  | Store_item { array; index; value; old } ->
+      let layout, c = array_layout facts array.source in
+      let a = let v = expression ctx array in as_reference (if writes index.source || writes value.source then copied ctx v else v) in
+      let i = as_integer ctx (kept ctx (expression ctx index) ~later:value.source) in
       let v = expression ctx value in
       let r = as_register ctx c v in
-      item_checked ctx position ~stored:true a i;
+      item_checked ctx (node_place e) ~stored:true a i;
       let at_length = Ir.compare ctx.ir Equal i (Register (Ir.array_length ctx.ir a)) in
       let push_label = Ir.new_label ctx.ir and store_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (Branch (at_length, push_label, store_label));
@@ -482,69 +452,28 @@ and lowered ctx (e : expression) : value =
       Ir.array_push ctx.ir a r layout;
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir store_label ~depth:ctx.depth;
-      item_stored ctx ~is_text:(is_text_array ctx receiver) (Ir.items_address ctx.ir a) i r layout;
+      item_stored ctx ~is_text:(old = Old_dropped) (Ir.items_address ctx.ir a) i r layout;
       place ctx done_label;
       of_register r
-  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
-      let layout, c = array_layout facts receiver in
-      let a = as_reference (kept ctx (expression ctx receiver) ~later:x) in
-      Ir.array_push ctx.ir a (as_register ctx c (expression ctx x)) layout;
+  | Push { array; value } ->
+      let layout, c = array_layout facts array.source in
+      let a = as_reference (kept ctx (expression ctx array) ~later:value.source) in
+      Ir.array_push ctx.ir a (as_register ctx c (expression ctx value)) layout;
       Int (Ir.array_length ctx.ir a)
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
-      let slice_end (e : expression) : value =
-        let rec literal (e : expression) =
-          match e with
-          | Number (f, _, _) when Float.is_integer f && Float.abs f < 9007199254740992.0 -> Some (Int64.of_float f)
-          | Unary { operator = Negate; operand; _ } -> Option.map Int64.neg (literal operand)
-          | _ -> None
-        in
-        match literal e with
-        | Some n -> Known n
-        | None when Node_kinds.natural facts e = Some Value_kind.Integer -> expression ctx e
-        | None -> refuse "a string's slice of a number's end (X3)" (Some position)
-      in
-      let s = let v = expression ctx receiver in as_reference (if writes a || writes b then copied ctx v else v) in
-      let from = as_integer ctx (kept ctx (slice_end a) ~later:b) in
-      let upto = as_integer ctx (slice_end b) in
-      Ref (Ir.text_slice ctx.ir s from upto)
-  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; position; _ }
-    when Node_kinds.natural facts receiver = Some (Value_kind.Array Text) ->
-      if Node_kinds.natural facts separator <> Some Value_kind.Text then refuse "a join's separator other than a string" (Some position);
-      let a = as_reference (kept ctx (expression ctx receiver) ~later:separator) in
+  | Joined_items { array; separator } ->
+      if Node_kinds.natural facts separator.source <> Some Value_kind.Text then refuse "a join's separator other than a string" (Some (callee_place e));
+      let a = as_reference (kept ctx (expression ctx array) ~later:separator.source) in
       Ref (Ir.array_join ctx.ir a (as_reference (expression ctx separator)))
-  | Binary { operator; left; right; position; _ } ->
-      integer_only ctx e (fun () ->
-          let a = kept ctx (expression ctx left) ~later:right in
-          let b = expression ctx right in
-          integer_operation ctx operator a b position ~is_wanted:is_operation_trap)
-  | Logical (((And | Or) as operator), left, right) -> logical ctx e operator left right
-  | Conditional (test, yes, no) -> conditional ctx e test yes no
-  | Assign { target = To_name (_, Local { binding; _ }, _); position; _ } when appended_right ctx e <> None ->
-      let right = Option.get (appended_right ctx e) in
-      let current = as_reference (kept ctx (read ctx binding position) ~later:right) in
-      let appended = Ref (Ir.text_appended ctx.ir current (as_reference (expression ctx right))) in
-      stored ~appended:true ctx binding appended position;
-      appended
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; position; _ } ->
+  | Logical { operator = (And | Or) as operator; left; right } -> logical ctx e operator left right
+  | Logical _ -> refuse "an expression other than an integer's or a boolean's" (expression_place source)
+  | Conditional { test; arms } -> conditional ctx e test arms
+  | Write { place = binding; value } ->
       let v = expression ctx value in
-      stored ctx binding v position;
+      stored ctx binding v (node_place e);
       v
-  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine Add; value; position; _ }
-    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text ->
-      let current = as_reference (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
-      let is_old_held : bool =
-        String_counts.is_target_read_held ctx.counts e
-        || (match String_counts.append_plan ctx.counts e with Some plan -> plan.old_held | None -> false)
-      in
-      if is_old_held then Ir.text_shared ctx.ir current;
-      let joined = pieces_joined ctx (current, false) (piece ctx value (expression ctx value)) in
-      if is_old_held then Ir.text_dropped ctx.ir current;
-      stored ctx binding (Ref joined) position;
-      Ref joined
-  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; position; _ }
-    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
-      let current = as_double ctx (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
+  | Compound { place = binding; operator = (Add | Subtract | Multiply | Divide | Remainder) as operator; value }
+    when Program_facts.binding_kind facts binding = Some Value_kind.Number ->
+      let current = as_double ctx (kept ctx (read ctx binding (node_place e)) ~later:value.source) in
       let v = as_double ctx (expression ctx value) in
       let result =
         match operator with
@@ -553,195 +482,174 @@ and lowered ctx (e : expression) : value =
             let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
             Dbl (Ir.double_arithmetic ctx.ir op current v)
       in
-      stored ctx binding result position;
+      stored ctx binding result (node_place e);
       result
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; position; _ }
-    when Program_facts.binding_kind ctx.facts binding <> Some Value_kind.Integer ->
-      refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
-  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine operator; value; position; _ } ->
-      let current = kept ctx (expression ctx (Name (name, slot, place))) ~later:value in
+  | Compound { place = binding; _ } when Program_facts.binding_kind facts binding <> Some Value_kind.Integer ->
+      refuse "a compound assignment to something other than an integer or a string's `+=`" (Some (node_place e))
+  | Compound { place = binding; operator; value } ->
+      let current = kept ctx (read ctx binding (node_place e)) ~later:value.source in
       let v = expression ctx value in
-      let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v position ~is_wanted:is_compound_trap in
-      stored ctx binding result position;
+      let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v (node_place e) ~is_wanted:is_compound_trap in
+      stored ctx binding result (node_place e);
       result
-  | Update { target = To_name (name, (Local { binding; _ } as slot), place); step; fixity; position; _ }
-    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
-      let current = as_double ctx (expression ctx (Name (name, slot, place))) in
+  | Step { place = binding; step; fixity } when Program_facts.binding_kind facts binding = Some Value_kind.Number ->
+      let current = as_double ctx (read ctx binding (node_place e)) in
       let before = match fixity with Postfix -> Some (copied ctx (Dbl current)) | Prefix -> None in
       let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
       let after = Dbl (Ir.double_arithmetic ctx.ir op current (Ir.double_constant ctx.ir 1.0)) in
-      stored ctx binding after position;
+      stored ctx binding after (node_place e);
       (match before with Some b -> b | None -> after)
-  | Update { target = To_name (name, (Local { binding; _ } as slot), place); step; fixity; position; _ } ->
-      let current = expression ctx (Name (name, slot, place)) in
+  | Step { place = binding; step; fixity } ->
+      let current = read ctx binding (node_place e) in
       let before = match fixity with Postfix -> Some (copied ctx current) | Prefix -> None in
       let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let after = integer_operation ?into:(integer_variable ctx binding) ctx operator current (Known 1L) position ~is_wanted:is_step_trap in
-      stored ctx binding after position;
+      let after = integer_operation ?into:(integer_variable ctx binding) ctx operator current (Known 1L) (node_place e) ~is_wanted:is_step_trap in
+      stored ctx binding after (node_place e);
       (match before with Some b -> b | None -> after)
-  | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
-  | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) -> (
-      let f = Hashtbl.find ctx.functions (Binding.to_int binding) in
-      if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some position);
-      let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
-      match Inlining.plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal ~call:e binding arguments with
-      | Some plan -> inlined ctx f plan arguments
-      | None -> called ctx f arguments)
-  | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } ->
-      integer_only ctx e (fun () -> divided ctx ~floored:(name = "divFloor") a b at)
-  | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
-      match Node_kinds.natural ctx.facts a with
+  | Call { callee = binding; arguments } -> (
+      match Hashtbl.find_opt ctx.functions (Binding.to_int binding) with
+      | None -> refuse (Counted_tree.callee_text (match source with Call { callee; _ } -> callee | _ -> source)) (Some (node_place e))
+      | Some f -> (
+          if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some (node_place e));
+          let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
+          let given = match source with Call { arguments; _ } -> arguments | _ -> [] in
+          match Inlining.plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal ~call:source binding given with
+          | Some plan -> inlined ctx f binding plan arguments
+          | None -> called ctx f arguments))
+  | Builtin (((Div_trunc | Div_floor) as divided_by), [ a; b ]) -> integer_only ctx source (fun () -> divided ctx ~floored:(divided_by = Div_floor) a b (callee_place e))
+  | Builtin (Wrap_i32, [ a ]) -> (
+      match Node_kinds.natural facts a.source with
       | Some Value_kind.Integer ->
-          (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
+          (match Trap_census.found ctx.census (callee_place e) ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
            | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Kept
            | None -> kava_bug "a wrapI32 with no trap proved");
           Int (Ir.low_word ctx.ir (as_integer ctx (expression ctx a)))
-      | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
-      math_number ctx key arguments position
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> integer_only ctx e (fun () -> math ctx key arguments position)
-  | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some (callee_place e)))
+  | Builtin (Math key, arguments) when Node_kinds.natural facts source = Some Value_kind.Number -> math_number ctx key arguments (node_place e)
+  | Builtin (Math key, arguments) -> integer_only ctx source (fun () -> math ctx key arguments (node_place e))
+  | Builtin (((To_i32 | To_i64) as converted), [ a ]) -> (
+      let at = callee_place e in
+      let name = if converted = To_i32 then "toI32" else "toI64" in
+      let width : Kava_integers.integer_type = if converted = To_i32 then I32 else I64 in
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
+      let messages trap =
+        match ctx.census.messages trap with
+        | Trap_texts.Conversion_message { before; after } -> (before, after)
+        | _ -> kava_bug "a conversion trap with no conversion message"
+      in
       match Trap_census.found ctx.census at ~is_wanted:is_converted with
       | Some trap -> (
-          match a with
-          | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text ->
+          match a.form with
+          | Builtin (Number_of_text, [ s ]) when Node_kinds.natural facts s.source = Some Value_kind.Text ->
               let v = Ir.number_of_text ctx.ir (as_reference (expression ctx s)) in
-              let before, after =
-                match ctx.census.messages trap with
-                | Trap_texts.Conversion_message { before; after } -> (before, after)
-                | _ -> kava_bug "a conversion trap with no conversion message"
-              in
-              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64);
+              let before, after = messages trap in
+              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v width;
               Int v
-          | _ when Node_kinds.natural facts a = Some Value_kind.Integer ->
+          | _ when Node_kinds.natural facts a.source = Some Value_kind.Integer ->
               let v = as_integer ctx (expression ctx a) in
-              let before, after =
-                match ctx.census.messages trap with
-                | Trap_texts.Conversion_message { before; after } -> (before, after)
-                | _ -> kava_bug "a conversion trap with no conversion message"
-              in
-              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64);
+              let before, after = messages trap in
+              Ir.converted_branch ctx.ir ctx.census trap ~before ~after v width;
               Int v
-          | _ when is_number facts a ->
+          | _ when Counted_tree.is_number facts a.source ->
               let v = as_double ctx (expression ctx a) in
-              let before, after =
-                match ctx.census.messages trap with
-                | Trap_texts.Conversion_message { before; after } -> (before, after)
-                | _ -> kava_bug "a conversion trap with no conversion message"
-              in
-              Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64))
+              let before, after = messages trap in
+              Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v width)
           | _ -> refuse ("a " ^ name ^ " of something other than a number or an integer") (Some at))
       | None ->
           (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
            | Some trap -> Trap_census.kept ctx.census trap
            | None -> ());
-          integer_only ctx a (fun () -> expression ctx a))
-  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
-      if Node_kinds.natural facts a = Some Value_kind.Text then refuse "`String` of a string (its text is itself)" (Some position);
-      Ref (fst (piece ctx a (expression ctx a)))
-  | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
-      (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
+          integer_only ctx a.source (fun () -> expression ctx a))
+  | Builtin (To_number, [ a ]) ->
+      (match Trap_census.found ctx.census (callee_place e) ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
        | Some trap -> Trap_census.kept ctx.census trap
        | None -> ());
       Dbl (as_double ctx (expression ctx a))
-  | Call { callee; position; _ } -> refuse (callee_text callee) (Some position)
-  | Text s -> Ref (Ir.text_constant ctx.ir s)
-  | Template (parts, expressions, _) -> (
-      match parts with
-      | [] -> kava_bug "a template with no text"
-      | first :: rest ->
-          let step acc e after =
-            let joined = pieces_joined ctx acc (piece ctx e (expression ctx e)) in
-            if after = "" then (joined, true) else (pieces_joined ctx (joined, true) (Ir.text_constant ctx.ir after, false), true)
-          in
-          Ref (fst (List.fold_left2 step (Ir.text_constant ctx.ir first, false) expressions rest)))
-  | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
+  | Builtin _ -> refuse (Counted_tree.callee_text (match source with Call { callee; _ } -> callee | _ -> source)) (Some (node_place e))
 
-and called ctx (f : callee) arguments : value =
-  let rec values acc laters arguments =
-    match (arguments, laters) with
-    | [], _ -> List.rev acc
-    | Spread (_, p) :: _, _ -> refuse "a call with a spread argument" (Some p)
-    | Single e :: rest, later :: laters ->
-        let v = expression ctx e in
-        values ((if later then copied ctx v else v) :: acc) laters rest
-    | Single _ :: _, [] -> invalid_arg "Walk: an argument with no later-writes flag"
-  in
-  let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] (writes_later arguments) arguments)) in
-  match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
+and piece_source (p : Counted_tree.piece) : expression =
+  match p with Text_piece e | Made (Of_integer e | Of_boolean e | Of_number e | Of_value e) -> e.source
 
-and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
+and piece ?later ctx (p : Counted_tree.piece) : Ir.reference * bool =
+  let value (x : Counted_tree.expression) = let v = expression ctx x in match later with Some l -> kept ctx v ~later:l | None -> v in
+  match p with
+  | Text_piece x -> (as_reference (value x), false)
+  | Made (Of_integer x) -> (Ir.integer_text ctx.ir (as_integer ctx (value x)), true)
+  | Made (Of_boolean x) -> (Ir.boolean_text ctx.ir (as_boolean (value x)), false)
+  | Made (Of_number x) -> (number_text ctx (as_double ctx (value x)), true)
+  | Made (Of_value x) -> (
+      match value x with
+      | Bool b -> (Ir.boolean_text ctx.ir b, false)
+      | Dbl d -> (number_text ctx d, true)
+      | Ref _ | Nothing | Unkept -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place x.source)
+      | v -> (Ir.integer_text ctx.ir (as_integer ctx v), true))
+
+and called ctx (f : callee) (arguments : Counted_tree.expression list) : value =
+  let values = Long_lists.map (fun (x, later) -> let v = expression ctx x in if later then copied ctx v else v) (Long_lists.combine arguments (writes_later arguments)) in
+  let registers = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters values) in
+  match Ir.call ctx.ir f.label registers ~result:f.result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
+
+and inlined ctx (f : callee) binding (plan : Inlining.plan) (arguments : Counted_tree.expression list) : value =
   let definition = plan.copy.callee.definition in
+  let body : Counted_tree.function_body =
+    match Hashtbl.find_opt ctx.bodies (Binding.to_int binding) with Some b -> b | None -> kava_bug "an inlined function with no body in the counted tree"
+  in
   let rec evaluated acc = function
     | [] -> List.rev acc
-    | (((argument : element), (p : Inlining.argument)), later) :: rest -> (
-        match argument, p with
-        | Spread (_, position), _ -> refuse "a call with a spread argument" (Some position)
-        | Single e, Fresh ->
-            let v = expression ctx e in
-            evaluated ((argument, p, Some (if later then copied ctx v else v)) :: acc) rest
-        | Single _, (Aliased _ | Constant _) -> evaluated ((argument, p, None) :: acc) rest)
+    | (((argument : Counted_tree.expression), (p : Inlining.argument)), later) :: rest -> (
+        match p with
+        | Fresh ->
+            let v = expression ctx argument in
+            evaluated ((p, Some (if later then copied ctx v else v)) :: acc) rest
+        | Aliased _ | Constant _ -> evaluated ((p, None) :: acc) rest)
   in
   let values = evaluated [] (Long_lists.combine (Long_lists.combine arguments plan.arguments) (writes_later arguments)) in
   let classes = Array.of_list f.parameters in
   let carried_before = ref [] in
-  let bind i ((argument : element), (p : Inlining.argument), (value : value option)) =
-    let binding = Binding.nth definition.base i and c = classes.(i) in
-    let fresh (v : value) =
-      let r = register_variable ctx c in
-      moved_into ctx r v;
-      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register r)
-    in
-    match argument, p, value with
-    | Spread (_, position), _, _ -> refuse "a call with a spread argument" (Some position)
-    | Single _, Aliased caller, _ -> (
+  let fresh_parameters = Hashtbl.create 8 in
+  let bind i ((p : Inlining.argument), (value : value option)) =
+    let parameter = Binding.nth definition.base i and c = classes.(i) in
+    match p, value with
+    | Aliased caller, _ -> (
         match Hashtbl.find_opt ctx.locals (Binding.to_int caller) with
-        | Some local -> Hashtbl.replace ctx.locals (Binding.to_int binding) local
+        | Some local -> Hashtbl.replace ctx.locals (Binding.to_int parameter) local
         | None -> kava_bug "an aliased argument that is no local")
-    | Single _, Constant literal, _ ->
+    | Constant literal, _ ->
         let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text | Double_class -> Value_kind.Number in
-        carried_before := (binding, Constant_bindings.carried_now ctx.carried binding) :: !carried_before;
-        Constant_bindings.carry ctx.carried binding { literal; kind }
-    | Single _, Fresh, Some v -> fresh v
-    | Single _, Fresh, None -> kava_bug "a Fresh argument with no value"
+        carried_before := (parameter, Constant_bindings.carried_now ctx.carried parameter) :: !carried_before;
+        Constant_bindings.carry ctx.carried parameter { literal; kind }
+    | Fresh, Some v ->
+        Hashtbl.replace fresh_parameters (Binding.to_int parameter) ();
+        let r = register_variable ctx c in
+        moved_into ctx r v;
+        Hashtbl.replace ctx.locals (Binding.to_int parameter) (local_of_register r)
+    | Fresh, None -> kava_bug "a Fresh argument with no value"
   in
   List.iteri bind values;
-  let temporaries = ctx.temporaries and copy_depth = ctx.copy_depth in
-  ctx.temporaries <- [];
-  ctx.copy_depth <- List.length ctx.scopes;
-  scope_entered ctx;
-  List.iteri
-    (fun i (_, (p : Inlining.argument), _) ->
-      let binding = Binding.nth definition.base i in
-      match p, Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
-      | Fresh, Some (Reference_local r) when is_holding_text ctx binding ->
+  List.iter
+    (fun (parameter, h) ->
+      match Hashtbl.find_opt ctx.locals (Binding.to_int parameter) with
+      | Some (Reference_local r) when Hashtbl.mem fresh_parameters (Binding.to_int parameter) ->
           Ir.text_shared ctx.ir r;
-          held ctx r
+          hold_kept ctx h r
       | _ -> ())
-    values;
-  let result : Ir.register option =
-    Option.map (register_variable ctx) f.result
-  in
+    body.held_parameters;
+  let result : Ir.register option = Option.map (register_variable ctx) f.result in
   let exit_label = Ir.new_label ctx.ir in
   let outer_context = ctx.context and outer_exit = ctx.copy_exit in
   ctx.context <- plan.context;
   ctx.copy_exit <- Some (exit_label, result);
   Trap_census.copy_entered ctx.census;
-  List.iter (statement ctx) definition.statements;
-  scope_left ctx;
+  block ctx body.body;
   Trap_census.copy_left ctx.census;
   ctx.context <- outer_context;
   ctx.copy_exit <- outer_exit;
   place ctx exit_label;
-  ctx.copy_depth <- copy_depth;
-  ctx.temporaries <- temporaries;
-  List.iter (fun (binding, before) -> match before with Some c -> Constant_bindings.carry ctx.carried binding c | None -> Constant_bindings.dropped ctx.carried binding) !carried_before;
+  List.iter (fun (b, before) -> match before with Some c -> Constant_bindings.carry ctx.carried b c | None -> Constant_bindings.dropped ctx.carried b) !carried_before;
   match result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
 
-and divided ctx ~floored a b at : value =
-  let a = as_integer ctx (kept ctx (expression ctx a) ~later:b) in
+and divided ctx ~floored (a : Counted_tree.expression) (b : Counted_tree.expression) at : value =
+  let a = as_integer ctx (kept ctx (expression ctx a) ~later:b.source) in
   let b = as_integer ctx (expression ctx b) in
   let is_wanted (operation : Trap.operation) : bool =
     match operation with Trap.Integer_trap (Divided, _) -> not floored | Trap.Integer_trap (Floored, _) -> floored | _ -> false
@@ -761,10 +669,11 @@ and divided ctx ~floored a b at : value =
       let zero = if tests.zero_tested then Some zero else None and overflow = if tests.overflow_tested then Some overflow else None in
       Int (Ir.checked_quotient ctx.ir ctx.census trap ~floored ~zero ~overflow a b)
 
-and math ctx key arguments position : value =
-  let singles = Long_lists.map (function Single a -> a | Spread (_, p) -> refuse "a spread argument of Math's" (Some p)) arguments in
-  let values = Long_lists.map (fun (a, later) -> let v = expression ctx a in if later then copied ctx v else v) (Long_lists.combine singles (writes_later arguments)) in
-  match key, values with
+and evaluated_in_order ctx (arguments : Counted_tree.expression list) : value list =
+  Long_lists.map (fun (a, later) -> let v = expression ctx a in if later then copied ctx v else v) (Long_lists.combine arguments (writes_later arguments))
+
+and math ctx key (arguments : Counted_tree.expression list) position : value =
+  match key, evaluated_in_order ctx arguments with
   | ("min" | "max"), first :: rest ->
       let comparison : Ir.comparison = if key = "min" then Less else Greater in
       Int
@@ -782,9 +691,8 @@ and math ctx key arguments position : value =
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
   | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
 
-and math_number ctx key arguments position : value =
-  let singles = Long_lists.map (function Single a -> a | Spread (_, p) -> refuse "a spread argument of Math's" (Some p)) arguments in
-  let values = Long_lists.map (fun (a, later) -> let v = expression ctx a in if later then copied ctx v else v) (Long_lists.combine singles (writes_later arguments)) in
+and math_number ctx key (arguments : Counted_tree.expression list) position : value =
+  let values = evaluated_in_order ctx arguments in
   let ir = ctx.ir in
   let word n = Ir.Register (Ir.constant ir n) in
   let bits x = Ir.double_bits ir x and of_bits b = Ir.double_of_bits ir b in
@@ -846,21 +754,6 @@ and item_checked ctx position ~stored a i =
       let message = match ctx.census.messages trap with Trap_texts.Outside_message s -> s | _ -> kava_bug "an item trap with no outside message" in
       Ir.trap_branch ctx.ir ctx.census trap ~message (Item_outside { index = i; array = a; stored })
 
-and piece ctx (operand : expression) (v : value) : Ir.reference * bool =
-  match Node_kinds.natural ctx.facts operand with
-  | Some Value_kind.Text -> (as_reference v, false)
-  | Some Value_kind.Integer -> (Ir.integer_text ctx.ir (as_integer ctx v), true)
-  | Some Value_kind.Boolean -> (Ir.boolean_text ctx.ir (as_boolean v), false)
-  | Some Value_kind.Number -> (number_text ctx (as_double ctx v), true)
-  | None when is_number ctx.facts operand -> (number_text ctx (as_double ctx v), true)
-  | None -> (
-      match v with
-      | Bool b -> (Ir.boolean_text ctx.ir b, false)
-      | Dbl d -> (number_text ctx d, true)
-      | Ref _ | Nothing | Unkept -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
-      | _ -> (Ir.integer_text ctx.ir (as_integer ctx v), true))
-  | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
-
 and pieces_joined ctx ((a, a_made) : Ir.reference * bool) ((b, b_made) : Ir.reference * bool) : Ir.reference =
   let joined = Ir.concatenated ctx.ir a b in
   if a_made then Ir.text_dropped ctx.ir a;
@@ -878,23 +771,33 @@ and integer_only ctx e run : value =
   | Some Value_kind.Number -> refuse "a number (f64) operation" (expression_place e)
   | _ -> refuse "an operation on something other than integers" (expression_place e)
 
-and tested ctx (e : expression) : Ir.boolean =
-  match Node_kinds.natural ctx.facts e with
+and tested ctx (e : Counted_tree.expression) : Ir.boolean =
+  match Node_kinds.natural ctx.facts e.source with
   | Some Value_kind.Boolean -> as_boolean (expression ctx e)
   | Some Value_kind.Integer -> Ir.compare ctx.ir Unequal (as_integer ctx (expression ctx e)) (Immediate 0l)
   | Some Value_kind.Text -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (as_reference (expression ctx e))) (Immediate 0l)
   | Some Value_kind.Number -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
-  | None when is_number ctx.facts e -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
-  | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (expression_place e)
+  | None when Counted_tree.is_number ctx.facts e.source -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
+  | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (expression_place e.source)
 
-and compared ctx operator left right position : value =
-  match Node_kinds.compared ctx.facts ~operator left right with
+and part_tested ctx (p : Counted_tree.part) : Ir.boolean =
+  let t = tested ctx p.run in
+  temporaries_dropped ctx p.then_dropped;
+  t
+
+and part_value ctx (p : Counted_tree.part) : value =
+  let v = expression ctx p.run in
+  temporaries_dropped ctx p.then_dropped;
+  v
+
+and compared ctx operator (left : Counted_tree.expression) (right : Counted_tree.expression) position : value =
+  match Node_kinds.compared ctx.facts ~operator left.source right.source with
   | Compared Value_kind.Integer ->
-      let a = kept ctx (expression ctx left) ~later:right in
+      let a = kept ctx (expression ctx left) ~later:right.source in
       let b = expression ctx right in
       Bool (Ir.compare ctx.ir (ir_comparison operator) (as_integer ctx a) (as_source ctx b))
   | Compared Value_kind.Boolean when operator = Strict_equal || operator = Strict_not_equal ->
-      let a = kept ctx (expression ctx left) ~later:right in
+      let a = kept ctx (expression ctx left) ~later:right.source in
       let b = expression ctx right in
       let equal = Ir.boolean_equal ctx.ir (as_boolean a) (as_boolean b) in
       Bool (if operator = Strict_equal then equal else Ir.boolean_not ctx.ir equal)
@@ -903,29 +806,29 @@ and compared ctx operator left right position : value =
       ignore (expression ctx right);
       Bool (Ir.boolean_constant ctx.ir (operator = Strict_not_equal))
   | Compared Value_kind.Text ->
-      let a = as_reference (kept ctx (expression ctx left) ~later:right) in
+      let a = as_reference (kept ctx (expression ctx left) ~later:right.source) in
       let b = as_reference (expression ctx right) in
       (match operator with
        | Strict_equal -> Bool (Ir.texts_equal ctx.ir a b)
        | Strict_not_equal -> Bool (Ir.boolean_not ctx.ir (Ir.texts_equal ctx.ir a b))
        | _ -> Bool (Ir.compare ctx.ir (ir_comparison operator) (Ir.text_order ctx.ir a b) (Immediate 0l)))
   | Compared Value_kind.Number ->
-      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right.source) in
       let b = as_double ctx (expression ctx right) in
       Bool (Ir.double_compare ctx.ir (ir_comparison operator) a b)
   | Compared _ -> refuse "a comparison of arrays, records, Maps or Sets (their identity)" (Some position)
 
-and logical ctx e operator left right : value =
-  if Node_kinds.natural ctx.facts e <> Some Value_kind.Boolean then
-    refuse "a logical of something other than booleans (its answer an operand: X3)" (expression_place e);
+and logical ctx (e : Counted_tree.expression) operator (left : Counted_tree.expression) (right : Counted_tree.part) : value =
+  if Node_kinds.natural ctx.facts e.source <> Some Value_kind.Boolean then
+    refuse "a logical of something other than booleans (its answer an operand: X3)" (expression_place e.source);
   match
-    If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind:Value_kind.Boolean e
+    If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind:Value_kind.Boolean e.source
   with
   | Combined ->
-      let l = as_boolean (kept ctx (Bool (tested ctx left)) ~later:right) in
-      let r = tested ctx right in
+      let l = as_boolean (kept ctx (Bool (tested ctx left)) ~later:right.run.source) in
+      let r = part_tested ctx right in
       Bool (if operator = And then Ir.boolean_and ctx.ir l r else Ir.boolean_or ctx.ir l r)
-  | Guarded_read -> refuse "a guarded item read (arrays: X3)" (expression_place e)
+  | Guarded_read -> refuse "a guarded item read (arrays: X3)" (expression_place e.source)
   | Branch | Integer_of_test _ | Selected ->
       let result = Ir.boolean_variable ctx.ir in
       let l = tested ctx left in
@@ -933,201 +836,149 @@ and logical ctx e operator left right : value =
       let right_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (if operator = And then Branch (l, right_label, done_label) else Branch (l, done_label, right_label));
       Ir.place ctx.ir right_label ~depth:ctx.depth;
-      Ir.boolean_move ctx.ir result (region ctx (fun () -> tested ctx right));
+      Ir.boolean_move ctx.ir result (part_tested ctx right);
       place ctx done_label;
       Bool result
 
-and conditional ctx e test yes no : value =
+and conditional ctx (e : Counted_tree.expression) (test : Counted_tree.expression) (arms : Counted_tree.arms) : value =
   let kind =
-    match Node_kinds.natural ctx.facts e with
+    match Node_kinds.natural ctx.facts e.source with
     | Some ((Value_kind.Integer | Value_kind.Boolean | Value_kind.Text | Value_kind.Number) as k) -> k
-    | None -> refuse "a conditional of no known kind" (expression_place e)
-    | Some _ -> refuse "a conditional of something other than integers, booleans, strings or numbers (X3)" (expression_place e)
+    | None -> refuse "a conditional of no known kind" (expression_place e.source)
+    | Some _ -> refuse "a conditional of something other than integers, booleans, strings or numbers (X3)" (expression_place e.source)
   in
   let as_kind (v : value) : value = if kind = Value_kind.Integer then Int (as_integer ctx v) else v in
-  let plan = If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e in
-  match if kind = Value_kind.Number || String_counts.is_owned_conditional ctx.counts e then If_conversion.Branch else plan with
-  | Integer_of_test { negated } ->
+  let plan = If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e.source in
+  let branched (yes : Counted_tree.part) (no : Counted_tree.part) =
+    let t = tested ctx test in
+    let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+    Ir.terminate ctx.ir (Branch (t, yes_label, no_label));
+    let result, assign =
+      if kind = Value_kind.Integer then
+        let r = Ir.integer_variable ctx.ir in
+        (Int r, fun v -> Ir.move ctx.ir r (as_integer ctx v))
+      else if kind = Value_kind.Text then
+        let r = Ir.reference_variable ctx.ir in
+        (Ref r, fun v -> Ir.reference_move ctx.ir r (as_reference v))
+      else if kind = Value_kind.Number then
+        let r = Ir.double_variable ctx.ir in
+        (Dbl r, fun v -> Ir.double_move ctx.ir r (as_double ctx v))
+      else
+        let r = Ir.boolean_variable ctx.ir in
+        (Bool r, fun v -> Ir.boolean_move ctx.ir r (as_boolean v))
+    in
+    Ir.place ctx.ir yes_label ~depth:ctx.depth;
+    assign (part_value ctx yes);
+    Ir.terminate ctx.ir (Jump done_label);
+    Ir.place ctx.ir no_label ~depth:ctx.depth;
+    assign (part_value ctx no);
+    place ctx done_label;
+    result
+  in
+  match arms, (if kind = Value_kind.Number then If_conversion.Branch else plan) with
+  | Branched (yes, no), _ -> branched yes no
+  | Selectable _, Integer_of_test { negated } ->
       let t = tested ctx test in
       let t = if negated then Ir.boolean_not ctx.ir t else t in
       if kind = Value_kind.Integer then Int (Ir.integer_of_boolean ctx.ir t) else Bool t
-  | Selected ->
+  | Selectable (yes, no), Selected ->
       let t = tested ctx test in
       let y = as_kind (expression ctx yes) in
       let n = as_kind (expression ctx no) in
       if kind = Value_kind.Integer then Int (Ir.integer_select ctx.ir t ~yes:(as_integer ctx y) ~no:(as_integer ctx n))
       else if kind = Value_kind.Text then Ref (Ir.reference_select ctx.ir t ~yes:(as_reference y) ~no:(as_reference n))
       else Bool (Ir.boolean_select ctx.ir t ~yes:(as_boolean y) ~no:(as_boolean n))
-  | Branch | Combined | Guarded_read ->
-      let t = tested ctx test in
-      let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
-      Ir.terminate ctx.ir (Branch (t, yes_label, no_label));
-      let result, assign =
-        if kind = Value_kind.Integer then
+  | Selectable (yes, no), (Branch | Combined | Guarded_read) -> branched { run = yes; then_dropped = [] } { run = no; then_dropped = [] }
+
+and declared ctx binding (value : Counted_tree.part) (held : Counted_tree.hold option) position =
+  match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
+  | Some _ -> ()
+  | None -> (
+      match Program_facts.binding_kind ctx.facts binding with
+      | Some k when class_of_kind (Some k) <> None && Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (part_value ctx value) position
+      | Some Value_kind.Integer ->
+          let v = part_value ctx value in
           let r = Ir.integer_variable ctx.ir in
-          (Int r, fun v -> Ir.move ctx.ir r (as_integer ctx v))
-        else if kind = Value_kind.Text then
-          let r = Ir.reference_variable ctx.ir in
-          (Ref r, fun v -> Ir.reference_move ctx.ir r (as_reference v))
-        else if kind = Value_kind.Number then
-          let r = Ir.double_variable ctx.ir in
-          (Dbl r, fun v -> Ir.double_move ctx.ir r (as_double ctx v))
-        else
+          Hashtbl.replace ctx.locals (Binding.to_int binding) (Integer_local r);
+          stored ctx binding v position
+      | Some Value_kind.Boolean ->
+          let v = part_value ctx value in
           let r = Ir.boolean_variable ctx.ir in
-          (Bool r, fun v -> Ir.boolean_move ctx.ir r (as_boolean v))
-      in
-      Ir.place ctx.ir yes_label ~depth:ctx.depth;
-      assign (region ctx (fun () -> expression ctx yes));
-      Ir.terminate ctx.ir (Jump done_label);
-      Ir.place ctx.ir no_label ~depth:ctx.depth;
-      assign (region ctx (fun () -> expression ctx no));
-      place ctx done_label;
-      result
+          Ir.boolean_move ctx.ir r (as_boolean v);
+          Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
+      | Some k when class_of_kind (Some k) = Some Reference_class ->
+          let v = expression ctx value.run in
+          let r = Ir.reference_variable ctx.ir in
+          Ir.reference_move ctx.ir r (as_reference v);
+          Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r);
+          Option.iter (fun h -> hold_kept ctx h r) held;
+          temporaries_dropped ctx value.then_dropped
+      | Some Value_kind.Number ->
+          let v = part_value ctx value in
+          let r = Ir.double_variable ctx.ir in
+          Ir.double_move ctx.ir r (as_double ctx v);
+          Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
+      | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some position))
 
-and printed ctx (arguments : element list) position =
-  match arguments with
-  | [ Single e ] -> (
-      match expression ctx e with
-      | Ref r ->
-          Ir.print_line ctx.ir r
-      | _ -> refuse "print_line of a value other than a string" (Some position))
-  | _ -> refuse "print_line of other than one string" (Some position)
+and effect ctx (p : Counted_tree.part) =
+  let run : Counted_tree.expression = match p.run.form with Step s -> { p.run with form = Step { s with fixity = Prefix } } | _ -> p.run in
+  ignore (part_value ctx { p with run })
 
-and declared ctx (d : declarator) =
-  match d.pattern, d.init with
-  | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> (
-      match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
-      | Some _ -> ()
-      | None -> (
-          match Program_facts.binding_kind ctx.facts binding with
-          | Some k when class_of_kind (Some k) <> None && Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
-          | Some Value_kind.Integer ->
-              let v = expression ctx init in
-              let r = Ir.integer_variable ctx.ir in
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Integer_local r);
-              stored ctx binding v d.position
-          | Some Value_kind.Boolean ->
-              let v = expression ctx init in
-              let r = Ir.boolean_variable ctx.ir in
-              Ir.boolean_move ctx.ir r (as_boolean v);
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
-          | Some k when class_of_kind (Some k) = Some Reference_class ->
-              let v = expression ctx init in
-              let r = Ir.reference_variable ctx.ir in
-              Ir.reference_move ctx.ir r (as_reference v);
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r);
-              if is_counted_name ctx binding then held ctx r
-          | Some Value_kind.Number ->
-              let v = expression ctx init in
-              let r = Ir.double_variable ctx.ir in
-              Ir.double_move ctx.ir r (as_double ctx v);
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
-          | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some d.position)))
-  | _ -> refuse "a declaration other than one name with its value" (Some d.position)
+and loop_at ctx index : loop =
+  match List.filteri (fun i _ -> i = index) ctx.loops with l :: _ -> l | [] -> kava_bug "an exit past every loop"
 
-and effect ctx (e : expression) =
-  let e = match e with Update u -> Update { u with fixity = Prefix } | _ -> e in
-  ctx.statement_root <- Some e;
-  ignore (expression ctx e)
+and block ctx (b : Counted_tree.block) =
+  List.iter (statement ctx) b.statements;
+  holds_left ctx b.holds
 
-and labelled ctx label =
-  match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
-  | Some l -> l
-  | None -> refuse "a labelled `break` out of a statement other than a loop" ctx.place
-
-and statement ctx (s : statement) =
-  (match snd (statement_form s) with Some p -> ctx.place <- Some p | None -> ());
+and statement ctx (s : Counted_tree.statement) =
   match s with
-  | Expression (Call { callee; arguments; position; _ }) when is_print_line callee ->
-      printed ctx arguments position;
-      temporaries_dropped ctx
-  | Expression e ->
-      effect ctx e;
-      temporaries_dropped ctx
-  | Declare ((Let | Const), declarators) ->
-      List.iter (declared ctx) declarators;
-      temporaries_dropped ctx
-  | If (test, yes, no) -> (
+  | Print p -> (
+      match expression ctx p.run with
+      | Ref r ->
+          Ir.print_line ctx.ir r;
+          temporaries_dropped ctx p.then_dropped
+      | _ -> refuse "print_line of a value other than a string" (expression_place p.run.source))
+  | Run p -> effect ctx p
+  | Declare { local; value; held; position } -> declared ctx local value held position
+  | Text_write { place = binding; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx binding (part_value ctx value) position
+  | Text_append { place = binding; right; then_dropped; append = In_place; position } ->
+      let current = as_reference (kept ctx (read ctx binding position) ~later:(piece_source right)) in
+      let text, made = piece ctx right in
+      let appended = Ir.text_appended ctx.ir current text in
+      if made then Ir.text_dropped ctx.ir text;
+      stored ctx binding (Ref appended) position;
+      temporaries_dropped ctx then_dropped
+  | Text_append { place = binding; right; then_dropped; append = Joined { old_held; old }; position } ->
+      let current = as_reference (kept ctx (read ctx binding position) ~later:(piece_source right)) in
+      if old_held then Ir.text_shared ctx.ir current;
+      let joined = pieces_joined ctx (current, false) (piece ctx right) in
+      if old_held then Ir.text_dropped ctx.ir current;
+      stored ~old_dropped:(old = Old_dropped) ctx binding (Ref joined) position;
+      temporaries_dropped ctx then_dropped
+  | If { test; yes; no; source } -> (
       let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
-      match If_conversion.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local s, yes with
-      | Test_added, Expression (Update { target = To_name (name, (Local { binding; _ } as slot), place); step; position; _ }) ->
-          let c = Ir.integer_of_boolean ctx.ir (tested ctx test) in
-          temporaries_dropped ctx;
-          let current = expression ctx (Name (name, slot, place)) in
+      match If_conversion.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local source, source with
+      | Test_added, If (_, Expression (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ }), _) ->
+          let c = Ir.integer_of_boolean ctx.ir (part_tested ctx test) in
+          let current = read ctx binding position in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
           stored ctx binding (integer_operation ?into:(integer_variable ctx binding) ctx operator current (Int c) position ~is_wanted:is_step_trap) position
       | _ ->
-          let t = tested ctx test in
-          temporaries_dropped ctx;
+          let t = part_tested ctx test in
           let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
           Ir.terminate ctx.ir (Branch (t, yes_label, no_label));
           Ir.place ctx.ir yes_label ~depth:ctx.depth;
-          statement ctx yes;
+          block ctx yes;
           Ir.terminate ctx.ir (Jump done_label);
           Ir.place ctx.ir no_label ~depth:ctx.depth;
-          statement ctx no;
+          block ctx no;
           place ctx done_label)
-  | While { test; body; order = Test_first; labels } -> loop ctx s ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
-  | While { test; body; order = Test_after; labels } -> loop ctx s ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
-  | For { init; test; update; body; labels; _ } ->
-      scope_entered ctx;
-      statement ctx init;
-      loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None;
-      scope_left ctx
-  | Block_statement { statements; _ } ->
-      scope_entered ctx;
-      List.iter (statement ctx) statements;
-      scope_left ctx
-  | Break None -> (
-      match ctx.loops with
-      | l :: _ ->
-          scopes_released ctx ~depth:l.scope_depth;
-          ended ctx (Jump l.exit_label)
-      | [] -> kava_bug "a break outside a loop")
-  | Break (Some label) ->
-      let l = labelled ctx label in
-      scopes_released ctx ~depth:l.scope_depth;
-      ended ctx (Jump l.exit_label)
-  | Continue None -> (
-      match List.find_opt (fun l -> l.continue_label <> None) ctx.loops with
-      | Some { continue_label = Some c; scope_depth; _ } ->
-          scopes_released ctx ~depth:scope_depth;
-          ended ctx (Jump c)
-      | _ -> kava_bug "a continue outside a loop")
-  | Continue (Some _) -> refuse "a labelled `continue` (no program needs one)" ctx.place
-  | Labelled (_, inner) -> statement ctx inner
-  | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
-  | Empty -> ()
-  | Function_declaration { slot = Local { binding; _ }; _ } when ctx.part = Entry && Hashtbl.mem ctx.functions (Binding.to_int binding) -> ()
-  | Return e -> (
-      match ctx.copy_exit, ctx.part with
-      | Some (exit, result), _ ->
-          (match result, e with
-           | Some r, _ -> (
-               moved_into ctx r (expression ctx e))
-           | None, Undefined -> ()
-           | None, e -> effect ctx e);
-          temporaries_dropped ctx;
-          scopes_released ctx ~depth:ctx.copy_depth;
-          ended ctx (Jump exit)
-      | None, part ->
-      match part with
-      | Function_body { result = None } ->
-          (match e with Undefined -> () | e -> effect ctx e);
-          temporaries_dropped ctx;
-          scopes_released ctx ~depth:0;
-          ended ctx (Return None)
-      | Function_body { result = Some c } ->
-          let r = as_register ctx c (expression ctx e) in
-          temporaries_dropped ctx;
-          scopes_released ctx ~depth:0;
-          ended ctx (Return (Some r))
-      | Entry -> let form, place = statement_form s in refuse form place)
-  | For_of { labels; pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; body; _ } ->
-      let layout, c = array_layout ctx.facts iterable in
+  | Loop { test_first; body; update; test_after; source; _ } -> loop ctx source ~test_first ~body ~update ~test_after
+  | Items { array; item; item_held; body; _ } ->
+      let layout, c = array_layout ctx.facts array.run.source in
       let a = Ir.reference_variable ctx.ir in
-      Ir.reference_move ctx.ir a (as_reference (expression ctx iterable));
-      temporaries_dropped ctx;
+      Ir.reference_move ctx.ir a (as_reference (part_value ctx array));
       let i = Ir.integer_variable ctx.ir in
       ignore (Ir.constant ~into:i ctx.ir 0L);
       let top = Ir.new_label ctx.ir and body_label = Ir.new_label ctx.ir and continue_label = Ir.new_label ctx.ir and exit_label = Ir.new_label ctx.ir in
@@ -1136,36 +987,66 @@ and statement ctx (s : statement) =
       let more = Ir.compare ctx.ir Less i (Register (Ir.array_length ctx.ir a)) in
       Ir.terminate ctx.ir (Branch (more, body_label, exit_label));
       Ir.place ctx.ir body_label ~depth:ctx.depth;
-      let item = Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout in
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.scopes } :: ctx.loops;
-      let is_holding : bool = is_holding_text ctx binding in
-      (if is_holding then begin
-         let r = own_copy ctx (as_reference (of_register item)) in
-         Ir.text_shared ctx.ir r;
-         scope_entered ctx;
-         held ctx r;
-         Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
-       end
-       else Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register item));
-      statement ctx body;
-      if is_holding then scope_left ctx;
+      let loaded = Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout in
+      ctx.loops <- { exit_label; continue_label = Some continue_label } :: ctx.loops;
+      (match item_held with
+       | Some h ->
+           let r = own_copy ctx (as_reference (of_register loaded)) in
+           Ir.text_shared ctx.ir r;
+           hold_kept ctx h r;
+           Hashtbl.replace ctx.locals (Binding.to_int item) (Reference_local r)
+       | None -> Hashtbl.replace ctx.locals (Binding.to_int item) (local_of_register loaded));
+      block ctx body;
       ctx.loops <- List.tl ctx.loops;
       place ctx continue_label;
       ignore (Ir.arithmetic ~into:i ctx.ir Add i (Immediate 1l));
       Ir.terminate ctx.ir (Jump top);
       ctx.depth <- ctx.depth - 1;
       Ir.place ctx.ir exit_label ~depth:ctx.depth
-  | Throw _ | Try _ | For_of _ | Function_declaration _ | Declare (Self_name, _) ->
-      let form, place = statement_form s in
-      refuse form place
+  | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
+  | Scope b -> block ctx b
+  | Leave { exit = Break_to i; releases } ->
+      released ctx releases;
+      ended ctx (Jump (loop_at ctx i).exit_label)
+  | Leave { exit = Continue_to i; releases } -> (
+      released ctx releases;
+      match (loop_at ctx i).continue_label with Some c -> ended ctx (Jump c) | None -> kava_bug "a continue to a switch")
+  | Return { value; releases } -> (
+      match ctx.copy_exit, ctx.part with
+      | Some (exit, result), _ ->
+          (match result, value with
+           | Some r, Some p -> moved_into ctx r (part_value ctx p)
+           | None, Some p -> effect ctx p
+           | _, None -> ());
+          released ctx releases;
+          ended ctx (Jump exit)
+      | None, Function_body { result = None } ->
+          Option.iter (effect ctx) value;
+          released ctx releases;
+          ended ctx (Return None)
+      | None, Function_body { result = Some c } -> (
+          match value with
+          | Some p ->
+              let r = as_register ctx c (part_value ctx p) in
+              released ctx releases;
+              ended ctx (Return (Some r))
+          | None -> refuse "an expression other than an integer's or a boolean's" ctx.place)
+      | None, Entry -> kava_bug "a return at the top level")
 
-and loop ctx s ~labels ~test_first ~body ~update ~test_after =
+and limit_read ctx (limit : expression) position : value =
+  match limit with
+  | Number (f, _, _) -> Known (Int64.of_float f)
+  | Name (_, Local { binding; _ }, _) -> read ctx binding position
+  | Member { receiver = Name (_, Local { binding; _ }, _); key = "length"; _ } -> Int (Ir.array_length ctx.ir (as_reference (read ctx binding position)))
+  | _ -> kava_bug "a proved loop's limit of another form"
+
+and loop ctx (source : statement) ~test_first ~body ~update ~test_after =
   let lays_out item = item_layout item <> None in
-  match if Program_facts.Node_table.length ctx.proved_items = 0 then Loop_spans.of_loop ~lays_out ctx.facts s else None with
-  | None -> loop_placed ctx ~labels ~test_first ~body ~update ~test_after
+  match if Program_facts.Node_table.length ctx.proved_items = 0 then Loop_spans.of_loop ~lays_out ctx.facts source else None with
+  | None -> loop_placed ctx ~test_first ~body ~update ~test_after
   | Some plan ->
-      let position = match snd (statement_form s) with Some p -> p | None -> kava_bug "a proved loop with no place" in
-      let fast_label = Ir.new_label ctx.ir and checked_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+      let position = match snd (statement_form source) with Some p -> p | None -> kava_bug "a proved loop with no place" in
+      let checked_label = Ir.new_label ctx.ir and fast_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       let tested_next c =
         let next = Ir.new_label ctx.ir in
         Ir.terminate ctx.ir (Branch (c, next, checked_label));
@@ -1175,7 +1056,7 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
       List.iter
         (fun a ->
           let length = Ir.array_length ctx.ir (as_reference (read ctx a position)) in
-          tested_next (Ir.compare ctx.ir Less_or_equal (as_integer ctx (expression ctx plan.limit)) (Register length)))
+          tested_next (Ir.compare ctx.ir Less_or_equal (as_integer ctx (limit_read ctx plan.limit position)) (Register length)))
         plan.arrays;
       place ctx fast_label;
       let items = Long_lists.map (fun a -> (a, Ir.items_address ctx.ir (as_reference (read ctx a position)))) plan.arrays in
@@ -1183,91 +1064,81 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
         (fun ((access : expression), a) -> Program_facts.Node_table.replace ctx.proved_items access (snd (List.find (fun (b, _) -> Binding.compare a b = 0) items)))
         plan.accesses;
       Trap_census.copy_entered ctx.census;
-      loop_placed ctx ~labels ~test_first ~body ~update ~test_after;
+      loop_placed ctx ~test_first ~body ~update ~test_after;
       Trap_census.copy_left ctx.census;
       Program_facts.Node_table.reset ctx.proved_items;
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir checked_label ~depth:ctx.depth;
-      loop_placed ctx ~labels ~test_first ~body ~update ~test_after;
+      loop_placed ctx ~test_first ~body ~update ~test_after;
       place ctx done_label
 
-and loop_placed ctx ~labels ~test_first ~body ~update ~test_after =
+and loop_placed ctx ~test_first ~body ~update ~test_after =
   let top = Ir.new_label ctx.ir and continue_label = Ir.new_label ctx.ir and exit_label = Ir.new_label ctx.ir in
   ctx.depth <- ctx.depth + 1;
   place ctx top;
   Option.iter
     (fun test ->
-      let c = tested ctx test in
-      temporaries_dropped ctx;
+      let c = part_tested ctx test in
       let body_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (Branch (c, body_label, exit_label));
       Ir.place ctx.ir body_label ~depth:ctx.depth)
     test_first;
-  ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.scopes } :: ctx.loops;
-  statement ctx body;
+  ctx.loops <- { exit_label; continue_label = Some continue_label } :: ctx.loops;
+  block ctx body;
   ctx.loops <- List.tl ctx.loops;
   place ctx continue_label;
-  Option.iter (fun u -> effect ctx u; temporaries_dropped ctx) update;
+  List.iter (statement ctx) update;
   (match test_after with
-   | Some test ->
-       let c = tested ctx test in
-       temporaries_dropped ctx;
-       Ir.terminate ctx.ir (Branch (c, top, exit_label))
+   | Some test -> Ir.terminate ctx.ir (Branch (part_tested ctx test, top, exit_label))
    | None -> Ir.terminate ctx.ir (Jump top));
   ctx.depth <- ctx.depth - 1;
   Ir.place ctx.ir exit_label ~depth:ctx.depth
 
-and switched ctx discriminant cases =
+and switched ctx (discriminant : Counted_tree.part) (cases : Counted_tree.case list) =
   let kind =
-    match Node_kinds.arm_kind ctx.facts discriminant with
+    match Node_kinds.arm_kind ctx.facts discriminant.run.source with
     | Some ((Value_kind.Integer | Value_kind.Text) as k) -> k
-    | _ -> refuse "a `switch` on something other than an integer or a string" (expression_place discriminant)
+    | _ -> refuse "a `switch` on something other than an integer or a string" (expression_place discriminant.run.source)
   in
-  scope_entered ctx;
-  let matched : expression -> Ir.boolean =
+  let matched : Counted_tree.expression -> Ir.boolean =
     match kind with
     | Value_kind.Text ->
         let d = Ir.reference_variable ctx.ir in
-        Ir.reference_move ctx.ir d (as_reference (expression ctx discriminant));
+        Ir.reference_move ctx.ir d (as_reference (expression ctx discriminant.run));
         fun test -> Ir.texts_equal ctx.ir d (as_reference (expression ctx test))
     | _ ->
         let d = Ir.integer_variable ctx.ir in
-        Ir.move ctx.ir d (as_integer ctx (expression ctx discriminant));
+        Ir.move ctx.ir d (as_integer ctx (expression ctx discriminant.run));
         fun test -> Ir.compare ctx.ir Equal d (as_source ctx (expression ctx test))
   in
-  temporaries_dropped ctx;
+  temporaries_dropped ctx discriminant.then_dropped;
   let exit_label = Ir.new_label ctx.ir in
   let labels = Long_lists.map (fun _ -> Ir.new_label ctx.ir) cases in
   List.iter2
-    (fun (case : case) case_label ->
+    (fun (case : Counted_tree.case) case_label ->
       match case.test with
       | Some test -> (
-          match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind ctx.facts test) with
+          match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind ctx.facts test.run.source) with
           | Compared k when Value_kind.equal k kind ->
-              let c = matched test in
-              temporaries_dropped ctx;
+              let c = matched test.run in
+              temporaries_dropped ctx test.then_dropped;
               let next = Ir.new_label ctx.ir in
               Ir.terminate ctx.ir (Branch (c, case_label, next));
               Ir.place ctx.ir next ~depth:ctx.depth
-          | Never_equal ->
-              ignore (expression ctx test);
-              temporaries_dropped ctx
-          | Compared _ -> refuse "a case of another kind than its discriminant" (expression_place test))
+          | Never_equal -> ignore (part_value ctx test)
+          | Compared _ -> refuse "a case of another kind than its discriminant" (expression_place test.run.source))
       | None -> ())
     cases labels;
-  let default = List.fold_left2 (fun found (case : case) l -> match found, case.test with None, None -> Some l | _ -> found) None cases labels in
+  let default = List.fold_left2 (fun found (case : Counted_tree.case) l -> match found, case.test with None, None -> Some l | _ -> found) None cases labels in
   Ir.terminate ctx.ir (Jump (match default with Some l -> l | None -> exit_label));
-  ctx.loops <- { exit_label; continue_label = None; labels = []; scope_depth = List.length ctx.scopes } :: ctx.loops;
+  ctx.loops <- { exit_label; continue_label = None } :: ctx.loops;
   List.iter2
-    (fun (case : case) l ->
+    (fun (case : Counted_tree.case) l ->
       place ctx l;
-      scope_entered ctx;
-      List.iter (statement ctx) case.statements;
-      scope_left ctx)
+      block ctx case.body)
     cases labels;
   ctx.loops <- List.tl ctx.loops;
-  place ctx exit_label;
-  scope_left ctx
+  place ctx exit_label
 
 type program = { functions : (string * Ir.graph) list; entry : Ir.graph; words : string list }
 
@@ -1310,6 +1181,13 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 
+let callees (facts : Program_facts.t) : (int, callee) Hashtbl.t =
+  let functions = Hashtbl.create 16 in
+  List.iter
+    (fun (binding, (f : Program_facts.top_function)) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding f.definition))
+    (Counted_tree.top_functions facts);
+  functions
+
 let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
 
 let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]
@@ -1329,18 +1207,10 @@ let unknown_builtins_refused (statements : statement list) =
       | _ -> ())
     statements
 
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~(counts : String_counts.t) (statements : statement list) : program =
+let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~functions ~(statements : statement list) (tree : Counted_tree.program) : program =
   let carried = Constant_bindings.carried_table () in
-  let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
-  let declared =
-    List.filter_map
-      (function
-        | Function_declaration { definition; slot = Local { binding; _ } } when Program_facts.Binding_table.mem facts.functions binding ->
-            Some (binding, definition)
-        | _ -> None)
-      statements
-  in
-  List.iter (fun (binding, definition) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding definition)) declared;
+  let globals = Hashtbl.create 16 and bodies = Hashtbl.create 16 in
+  List.iter (fun (f : Counted_tree.function_body) -> Hashtbl.replace bodies (Binding.to_int f.binding) f) tree.functions;
   let names = top_level_names statements in
   let named = Global_uses.named facts.global_uses in
   let words =
@@ -1374,41 +1244,35 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       depth = 0;
       place = None;
       proved_items = Program_facts.Node_table.create 8;
-      counts;
-      temporaries = [];
-      scopes = [ [] ];
-      copy_depth = 0;
-      statement_root = None;
+      bodies;
+      temporaries = Hashtbl.create 16;
+      holds = Hashtbl.create 16;
     }
   in
-  let function_graph (binding, (definition : declared_function)) =
-    let f = Hashtbl.find functions (Binding.to_int binding) in
-    let ctx = context (Function_body { result = f.result }) ~standalone:(Some binding) in
+  let function_graph (body : Counted_tree.function_body) =
+    let f = Hashtbl.find functions (Binding.to_int body.binding) in
+    let ctx = context (Function_body { result = f.result }) ~standalone:(Some body.binding) in
     Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
     List.iteri
       (fun i c ->
         let local = local_of_register (Ir.parameter ctx.ir c i) in
-        Hashtbl.replace ctx.locals (Binding.to_int (Binding.nth definition.base i)) local)
+        Hashtbl.replace ctx.locals (Binding.to_int (Binding.nth body.source.base i)) local)
       f.parameters;
-    List.iteri
-      (fun i _ ->
-        let binding = Binding.nth definition.base i in
-        match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
-        | Some (Reference_local r) when is_holding_text ctx binding ->
+    List.iter
+      (fun (parameter, h) ->
+        match Hashtbl.find_opt ctx.locals (Binding.to_int parameter) with
+        | Some (Reference_local r) ->
             Ir.text_shared ctx.ir r;
-            held ctx r
+            hold_kept ctx h r
         | _ -> ())
-      f.parameters;
-    List.iter (statement ctx) definition.statements;
-    if Ir.is_open ctx.ir then begin
-      scopes_released ctx ~depth:0;
-      Ir.terminate ctx.ir (Return None)
-    end;
+      body.held_parameters;
+    block ctx body.body;
+    if Ir.is_open ctx.ir then Ir.terminate ctx.ir (Return None);
     (f.label, Ir.finished ctx.ir)
   in
-  let functions_graphs = Long_lists.map function_graph declared in
+  let functions_graphs = Long_lists.map function_graph tree.functions in
   let ctx = context Entry ~standalone:None in
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
-  List.iter (statement ctx) statements;
+  List.iter (statement ctx) tree.entry.statements;
   Ir.terminate ctx.ir Exit;
   { functions = functions_graphs; entry = Ir.finished ctx.ir; words }
