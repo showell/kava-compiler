@@ -18,9 +18,14 @@
 --   first column) and the queue item that restores it (qNNN);
 -- - a changed tree dump (oracles/tree/) not named after the message's
 --   "Expected:" line.
+--
+-- A verdict line of the file's first form (69bb96b0) named its program by
+-- its oracle path (OLD_KEY and the key) and said `refused by <layer>` in
+-- one column; such a line is read as its key, refused.
 
 const WHO = "scripts/commit_check.shale"
 const VERDICTS = "oracles/wasm/x86_verdicts.txt"
+const OLD_KEY = "oracles/wasm/programs/"
 
 -- A file's text at a revision, or "" where it doesn't exist.
 function shown(revision, path)
@@ -34,7 +39,7 @@ function refusals(text)
   local refused = {}
   for l in lines(text) do
     local fields = split(l, "\t")
-    if #fields >= 2 and fields[2] == "refused" then refused[fields[1]] = true end
+    if #fields >= 2 and starts_with(fields[2], "refused") then refused[fields[1]] = true end
   end
   return refused
 end
@@ -68,7 +73,7 @@ function main()
       if held_before == "" then print("first listing of " .. VERDICTS .. ": its refusals aren't new") end
       for l in lines(shown(commit, VERDICTS)) do
         local fields = split(l, "\t")
-        if held_before ~= "" and #fields == 5 and fields[2] == "refused" and not has_key(before, fields[1]) then
+        if held_before ~= "" and #fields == 5 and fields[2] == "refused" and not has_key(before, fields[1]) and not has_key(before, OLD_KEY .. fields[1]) then
           local key = fields[1]
           local said = false
           for line in refused_for_now do
