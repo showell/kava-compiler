@@ -89,6 +89,7 @@ and integer_form =
   | Pushed of { array : array; value : value }
   | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position; trapped : trapped }
   | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
+  | Number_wrapped of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
   | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
@@ -103,6 +104,7 @@ and number_form =
   | Number_compound of { place : local; operator : binary_operator; value : number }
   | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
+  | Text_read of text
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =

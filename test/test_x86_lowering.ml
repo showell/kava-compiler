@@ -240,8 +240,8 @@ let () =
     "not compiled yet: a label on a statement that is not a loop";
   same "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nprint_line(`${i}`);") "0\n[exit 0]";
-  same "refused: a conditional of untyped literals (no known kind)"
-    (refused_with "let i: i64 = 3;\nprint_line(`${i > 2 ? 10 : 20}`);" "a conditional of no known kind") "not compiled yet: a conditional of no known kind";
+  same "a conditional of untyped literals: a number, its arms number-shaped"
+    (ran "let i: i64 = 3;\nprint_line(`${i > 2 ? 10 : 20} ${i > 5 ? 0.5 : -0}`);") "10 0\n[exit 0]";
   same "near miss: an integer's conditional" (ran "let i: i64 = 3;\nlet j: i64 = i > 2 ? 10 : 20;\nprint_line(`${j}`);") "10\n[exit 0]";
   same "fourteen values live around a loop: some spilled, every one right"
     (ran
@@ -339,8 +339,8 @@ let () =
     (ran "let a: i32 = -2147483648;\nprint_line(`${Math.abs(a)}`);") "kava: i32 overflow: `Math.abs` (pin.kava, line 2, column 15)\n[exit 1]";
   same "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrapI32(a)} ${wrapI32(b)}`);") "1 -2147483648\n[exit 0]";
-  same "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nprint_line(`${wrapI32(z)}`);" "wrapI32 of a number (f64)")
-    "not compiled yet: wrapI32 of a number (f64)";
+  same "wrapI32 of a number: truncated, then its low word (past 2^63 too)"
+    (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${wrapI32(z)} ${wrapI32(h)}`);") "1 -1661992960\n[exit 0]";
   same "refused by the band: a global builtin it doesn't build (isNaN named at its call; Number.isFinite's call has no shape typing proves, found first)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
     "not compiled yet: a call of isNaN|not compiled yet: a call typing proves no shape for (line 2, column 16)";

@@ -270,6 +270,23 @@ let number_of_text =
         ];
     ]
 
+let number_value_of_text =
+  let l s = "rt.number_value_of_text." ^ s in
+  Assembly.
+    [
+      Function "rt.number_value_of_text";
+      i (Alu32_rr (Xor, R10, R10));
+      i (Call "rt.number_of_text");
+      i (Cvtsi2sd (Xmm0, Rax));
+      i (Movq_of_xmm (Rax, Xmm0));
+      i (Test_rr (R10, R10));
+      i (Jcc (E, l "done"));
+      i (Movabs (R11, Int64.min_int));
+      i (Alu_rr (Or, Rax, R11));
+      Label (l "done");
+      i Ret;
+    ]
+
 let guard =
   let sa_flags = Int64.logor 0x08000000L (Int64.logor 0x80000000L (Int64.logor 0x40000000L 0x04000000L)) in
   Assembly.

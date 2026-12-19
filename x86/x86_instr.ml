@@ -10,7 +10,7 @@ type alu = Add | Or | And | Sub | Xor | Cmp
 
 type shift = Shl | Shr | Sar
 
-type float_op = Addsd | Subsd | Mulsd | Divsd | Sqrtsd | Ucomisd | Xorpd | Andpd
+type float_op = Addsd | Subsd | Mulsd | Divsd | Sqrtsd | Ucomisd | Xorpd | Andpd | Cvtsd2ss | Cvtss2sd
 
 type t =
   | Mov_r32_imm of Register.t * int32
@@ -75,10 +75,10 @@ let shift_number = function Shl -> 4 | Shr -> 5 | Sar -> 7
 
 let float_op_encoding = function
   | Addsd -> (0xF2, 0x58) | Mulsd -> (0xF2, 0x59) | Subsd -> (0xF2, 0x5C) | Divsd -> (0xF2, 0x5E) | Sqrtsd -> (0xF2, 0x51)
-  | Ucomisd -> (0x66, 0x2E) | Xorpd -> (0x66, 0x57) | Andpd -> (0x66, 0x54)
+  | Ucomisd -> (0x66, 0x2E) | Xorpd -> (0x66, 0x57) | Andpd -> (0x66, 0x54) | Cvtsd2ss -> (0xF2, 0x5A) | Cvtss2sd -> (0xF3, 0x5A)
 
 let float_op_name = function
-  | Addsd -> "addsd" | Subsd -> "subsd" | Mulsd -> "mulsd" | Divsd -> "divsd" | Sqrtsd -> "sqrtsd" | Ucomisd -> "ucomisd" | Xorpd -> "xorpd" | Andpd -> "andpd"
+  | Addsd -> "addsd" | Subsd -> "subsd" | Mulsd -> "mulsd" | Divsd -> "divsd" | Sqrtsd -> "sqrtsd" | Ucomisd -> "ucomisd" | Xorpd -> "xorpd" | Andpd -> "andpd" | Cvtsd2ss -> "cvtsd2ss" | Cvtss2sd -> "cvtss2sd"
 
 let alu_number = function Add -> 0 | Or -> 1 | And -> 4 | Sub -> 5 | Xor -> 6 | Cmp -> 7
 

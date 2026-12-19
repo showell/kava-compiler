@@ -589,6 +589,14 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Double_sqrt (d, a) ->
                 let d = Ir.double_number d and a = Ir.double_number a in
                 emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Float_rr (Sqrtsd, m d, m a)))
+            | Double_single (d, a) ->
+                let d = Ir.double_number d and a = Ir.double_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Float_rr (Cvtsd2ss, m d, m a)));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Float_rr (Cvtss2sd, m d, m d)))
+            | Double_of_text (d, s) ->
+                emit (into_fixed Register.Rdi (Ir.reference_number s));
+                emit (instruction ~is_call:true (fun _ -> Call "rt.number_value_of_text"));
+                emit (of_fixed_word (Ir.double_number d) Register.Rax)
             | Text_shared s ->
                 emit (into_fixed Register.Rdi (Ir.reference_number s));
                 emit (fixed (Call "rt.text_shared"))

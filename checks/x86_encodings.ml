@@ -200,7 +200,7 @@ let cases : case list =
   let x = Register.xmm_name in
   let floats =
     let xmm_pairs = Long_lists.map (fun r -> (r, List.nth Register.xmms ((Register.number r + 5) mod 16))) Register.xmms in
-    let ops = [ Addsd; Subsd; Mulsd; Divsd; Sqrtsd; Ucomisd; Xorpd; Andpd ] in
+    let ops = [ Addsd; Subsd; Mulsd; Divsd; Sqrtsd; Ucomisd; Xorpd; Andpd; Cvtsd2ss; Cvtss2sd ] in
     Long_lists.concat_map Fun.id
       [
         Long_lists.concat_map

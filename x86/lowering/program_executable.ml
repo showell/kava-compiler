@@ -73,12 +73,19 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
         Instruction (Movabs (Select.range_span, 0x3FFFFFFFFFFFFEL));
       ]
   in
-  let calls_number_text (g : Ir.graph) : bool =
-    List.exists (fun (b : Ir.block) -> List.exists (function Ir.Call { callee; _ } -> callee = Number_text.name | _ -> false) b.instructions) g.blocks
-    || List.exists (fun (s : Ir.stub) -> s.prints_number) g.stubs
+  let uses (is_wanted : Ir.instruction -> bool) (g : Ir.graph) : bool = List.exists (fun (b : Ir.block) -> List.exists is_wanted b.instructions) g.blocks in
+  let used is_wanted : bool = uses is_wanted program.entry || List.exists (fun (_, g) -> uses is_wanted g) program.functions in
+  let called name : bool = used (function Ir.Call { callee; _ } -> callee = name | _ -> false) in
+  let reads_numbers : bool = used (function Ir.Double_of_text _ -> true | _ -> false) in
+  let prints_number (g : Ir.graph) : bool = List.exists (fun (s : Ir.stub) -> s.prints_number) g.stubs in
+  let numbers_written : bool = called Number_text.name || prints_number program.entry || List.exists (fun (_, g) -> prints_number g) program.functions in
+  let routine_graphs =
+    List.filter_map Fun.id
+      [
+        (if numbers_written then Some (Number_text.name, Number_text.graph ()) else None);
+        (if called Wrap_i32.name then Some (Wrap_i32.name, Wrap_i32.graph ()) else None);
+      ]
   in
-  let numbers_written : bool = calls_number_text program.entry || List.exists (fun (_, g) -> calls_number_text g) program.functions in
-  let routine_graphs = if numbers_written then [ (Number_text.name, Number_text.graph ()) ] else [] in
   let functions = Long_lists.map (fun (name, graph) -> function_code name graph) (Long_lists.append program.functions routine_graphs) in
   let code (c, _, _, _) = c and texts (_, t, _, _) = t in
   let parts = ([], [], selected, stub_branches selected allocation.items) :: functions in
@@ -89,7 +96,7 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines ?heap_cap ?poison (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
+           [ Runtime.routines ?heap_cap ?poison (); (if reads_numbers then Runtime.number_value_of_text else []); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])

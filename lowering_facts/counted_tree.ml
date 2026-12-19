@@ -89,6 +89,7 @@ and integer_form =
   | Pushed of { array : array; value : value }
   | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position; trapped : trapped }
   | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
+  | Number_wrapped of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
   | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
@@ -103,6 +104,7 @@ and number_form =
   | Number_compound of { place : local; operator : binary_operator; value : number }
   | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
+  | Text_read of text
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -185,6 +187,7 @@ let rec number_shaped facts (e : Ast.expression) : bool =
       | Number _ -> true
       | Unary { operator = Negate | Plus; operand; _ } -> numeric_shaped facts operand
       | Binary { operator = Add | Subtract | Multiply | Divide; left; right; _ } -> numeric_shaped facts left && numeric_shaped facts right
+      | Conditional (_, yes, no) -> numeric_shaped facts yes && numeric_shaped facts no
       | _ -> false)
 
 and numeric_shaped facts (e : Ast.expression) : bool = Node_kinds.natural facts e = Some Value_kind.Integer || number_shaped facts e
@@ -293,7 +296,7 @@ let counting b (action : String_counts.action) : counted option =
   | Held -> Some { shares = false; kept = scope_hold () }
   | Share_held -> Some { shares = true; kept = scope_hold () }
 
-let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
+let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt"; "fround" ]
 
 let math_method key at = if not (List.mem key math_methods) then refuse ("a call of Math." ^ key) (Some at)
 
@@ -529,7 +532,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
           match classified b a with
           | Some Integer_class -> node e (Wrapped { value = integer_node b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) })
-          | _ -> refuse "wrapI32 of a number (f64)" (Some at))
+          | _ -> node e (Number_wrapped { value = number b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) }))
       | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
           let width : Kava_integers.integer_type = if name = "toI32" then I32 else I64 in
           let source =
@@ -580,6 +583,7 @@ and number_node b (e : Ast.expression) : number =
           node e (Number_compound { place = local b name binding; operator; value = number b value })
       | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
       | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
+      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
           math_method key at;
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
@@ -969,7 +973,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
         value v
     | Converted { source = Text_number t; _ } -> text t
     | Converted { source = Integer_source x; _ } -> integer x
-    | Converted { source = Number_source x; _ } -> number x
+    | Converted { source = Number_source x; _ } | Number_wrapped { value = x; _ } -> number x
     | Integer_math { arguments; _ } -> List.iter integer arguments
   and number (e : number) =
     match e.form with
@@ -981,6 +985,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
         number l;
         number r
     | Number_math { arguments; _ } -> List.iter number arguments
+    | Text_read t -> text t
   and boolean (e : boolean) =
     match e.form with
     | Boolean_constant _ -> ()

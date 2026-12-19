@@ -490,6 +490,13 @@ and integer ctx (e : Counted_tree.integer) : whole =
        | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Kept
        | None -> kava_bug "a wrapI32 with no trap proved");
       Int (Ir.low_word ctx.ir (as_integer ctx (integer ctx a)))
+  | Number_wrapped { value = a; trapped; _ } -> (
+      (match trapped with
+       | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Kept
+       | None -> kava_bug "a wrapI32 with no trap proved");
+      match Ir.call ctx.ir Wrap_i32.name [ Double_register (number ctx a) ] ~result:(Some Integer_class) with
+      | Some (Integer_register r) -> Int r
+      | _ -> kava_bug "rt.wrap_i32 with no integer")
   | Converted { width; source; at; trapped } -> (
       let messages (message : Trap_texts.messages) =
         match message with
@@ -555,6 +562,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
        | None -> ());
       number ctx a
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
+  | Text_read s -> Ir.double_of_text ctx.ir (text ctx s)
 
 and double_operation (operator : binary_operator) : Ir.double_arithmetic =
   match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide
@@ -805,6 +813,7 @@ and math_number ctx key (arguments : Counted_tree.number list) position : Ir.dou
   in
   match key, Long_lists.map (of_value Doubles) values with
   | "sqrt", [ a ] -> Ir.double_sqrt ir a
+  | "fround", [ a ] -> Ir.double_single ir a
   | "abs", [ a ] -> magnitude a
   | "trunc", [ a ] -> truncated a
   | "floor", [ a ] -> floored a

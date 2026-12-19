@@ -162,6 +162,7 @@ and integer facts (i : integer) : doc =
   | Divided { floored; left; right; at; trapped = t } ->
       Node ((if floored then "divided-floored@" else "divided@") ^ place at ^ trapped (Some t), [ integer facts left; integer facts right ])
   | Wrapped { value = v; at; trapped = t } -> Node ("wrapped@" ^ place at ^ trapped t, [ integer facts v ])
+  | Number_wrapped { value = v; at; trapped = t } -> Node ("wrapped@" ^ place at ^ trapped t, [ number_node facts v ])
   | Converted { width = w; source; at; trapped = t } -> Node ("converted " ^ width_text w ^ "@" ^ place at ^ trapped t, [ convertible facts source ])
   | Integer_math { name; arguments; trapped = t } -> Node ("math:int " ^ name ^ trapped t, Long_lists.map (integer facts) arguments)
 
@@ -179,6 +180,7 @@ and number_node facts (n : number) : doc =
   | Number_step { place = l; step = s; fixity } -> Leaf ("(step:num " ^ step s fixity ^ " " ^ local facts l ^ ")")
   | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node facts v ])
   | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map (number_node facts) arguments)
+  | Text_read t -> Node ("of-text:num", [ text facts t ])
 
 and boolean facts (b : boolean) : doc =
   match b.form with

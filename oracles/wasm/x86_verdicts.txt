@@ -40,11 +40,11 @@ kava/tests/wasm/integer-floor.kava	compiled
 kava/tests/wasm/integer-ops.kava	refused	band	51:23	an expression other than an integer's or a boolean's
 kava/tests/wasm/integer-parameters.kava	compiled
 kava/tests/wasm/integer-product.kava	refused	x86	18:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
-kava/tests/wasm/integer-select.kava	refused	band	41:21	a number (f64) operation on something other than a number or an integer
+kava/tests/wasm/integer-select.kava	compiled
 kava/tests/wasm/integer-under-conversion.kava	compiled
-kava/tests/wasm/integer-wrap.kava	refused	band	10:41	wrapI32 of a number (f64)
+kava/tests/wasm/integer-wrap.kava	refused	x86	12:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/loop-invariant.kava	compiled
-kava/tests/wasm/math-edges.kava	refused	band	44:19	a call of Math.fround
+kava/tests/wasm/math-edges.kava	compiled
 kava/tests/wasm/nested-loops.kava	compiled
 kava/tests/wasm/number-sweep.kava	compiled
 kava/tests/wasm/number-text-joined.kava	compiled
@@ -63,12 +63,12 @@ kava/tests/wasm/owned-free.kava	refused	band	-	an expression other than an integ
 kava/tests/wasm/pass-reset.kava	refused	x86	107:18	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/pattern-item-read.kava	compiled
 kava/tests/wasm/printing.kava	refused	band	10:18	an expression other than an integer's or a boolean's
-kava/tests/wasm/process-argv.kava	refused	band	8:59	a call of Number
+kava/tests/wasm/process-argv.kava	compiled
 kava/tests/wasm/quotient-edges.kava	compiled
 kava/tests/wasm/quotient-remainder.kava	compiled
 kava/tests/wasm/string-calls.kava	compiled
 kava/tests/wasm/string-char-codes.kava	refused	band	5:27	a call of the method charCodeAt
-kava/tests/wasm/string-compare.kava	refused	band	5:17	a conditional of no known kind
+kava/tests/wasm/string-compare.kava	compiled
 kava/tests/wasm/string-concat.kava	compiled
 kava/tests/wasm/string-grow.kava	compiled
 kava/tests/wasm/string-length.kava	compiled
@@ -92,7 +92,7 @@ wasm/tests/app-forof-holding.kava	refused	band	6:19	an item of something other t
 wasm/tests/argv-body-comment.kava	compiled
 wasm/tests/argv-none.kava	compiled
 wasm/tests/argv-one.kava	compiled
-wasm/tests/argv-several.kava	refused	band	8:21	a call of Number
+wasm/tests/argv-several.kava	refused	band	8:43	a comparison of arrays, records, Maps or Sets (their identity)
 wasm/tests/array-edges.kava	refused	x86	23:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/array-empty-typed.kava	compiled
 wasm/tests/array-fill-length-trap.kava	refused	band	4:32	a call of the method fill
@@ -132,7 +132,7 @@ wasm/tests/fire-division-constant.kava	compiled
 wasm/tests/fire-division-variable.kava	compiled
 wasm/tests/fire-inline-sites.kava	compiled
 wasm/tests/for-of-written.kava	refused	band	4:16	an item of something other than an array
-wasm/tests/if-conversion-arms.kava	refused	band	23:20	a conditional of no known kind
+wasm/tests/if-conversion-arms.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/if-conversion-guarded-traps.kava	compiled
 wasm/tests/if-conversion-guarded.kava	compiled
 wasm/tests/if-conversion-left-traps.kava	compiled
@@ -142,7 +142,7 @@ wasm/tests/if-conversion-step-down-traps.kava	compiled
 wasm/tests/if-conversion-step-i32-traps.kava	compiled
 wasm/tests/if-conversion-step-test-traps.kava	compiled
 wasm/tests/if-conversion-step-traps.kava	compiled
-wasm/tests/if-conversion-test-traps.kava	refused	band	6:23	a conditional of no known kind
+wasm/tests/if-conversion-test-traps.kava	compiled
 wasm/tests/inline-constant-kinds.kava	refused	band	6:20	an item of something other than an array
 wasm/tests/inline-global-arguments.kava	compiled
 wasm/tests/inline-labelled-loops.kava	compiled
@@ -168,11 +168,11 @@ wasm/tests/math-integers.kava	compiled
 wasm/tests/math-round-edges.kava	compiled
 wasm/tests/math-round-sweep.kava	compiled
 wasm/tests/new-map.kava	refused	band	2:32	an expression other than an integer's or a boolean's
-wasm/tests/number-edges.kava	refused	band	4:61	a call of Number
-wasm/tests/number-stop-digits.kava	refused	band	2:21	a call of Number
-wasm/tests/number-stop-exponent.kava	refused	band	2:21	a call of Number
-wasm/tests/number-stop-hex.kava	refused	band	2:21	a call of Number
-wasm/tests/number-stop-sign.kava	refused	band	2:21	a call of Number
+wasm/tests/number-edges.kava	compiled
+wasm/tests/number-stop-digits.kava	compiled
+wasm/tests/number-stop-exponent.kava	compiled
+wasm/tests/number-stop-hex.kava	compiled
+wasm/tests/number-stop-sign.kava	compiled
 wasm/tests/object-field-order.kava	refused	band	16:11	an expression other than an integer's or a boolean's
 wasm/tests/object-free-reused.kava	refused	band	16:11	an expression other than an integer's or a boolean's
 wasm/tests/object-grown.kava	refused	band	-	an expression other than an integer's or a boolean's
@@ -227,7 +227,7 @@ wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	3:32	a call of
 wasm/tests/string-methods-stop-replace-all.kava	refused	band	4:28	a call of the method replaceAll
 wasm/tests/string-methods-stop-split.kava	refused	band	4:22	a call of the method split
 wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
-wasm/tests/string-of-number.kava	refused	band	10:46	a conditional of no known kind
+wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
 wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method charCodeAt
@@ -306,7 +306,7 @@ wasm/tests/traps/index-difference-past-range.kava	refused	x86	5:43	an array of i
 wasm/tests/traps/index-sum-outside.kava	refused	x86	5:43	an array of items other than i64s, numbers, strings, booleans or such arrays
 wasm/tests/traps/index-sum-past-range.kava	refused	x86	6:43	an array of items other than i64s, numbers, strings, booleans or such arrays
 wasm/tests/traps/item-outside.kava	refused	x86	3:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
-wasm/tests/traps/number-text.kava	refused	band	6:21	a call of Number
+wasm/tests/traps/number-text.kava	compiled
 wasm/tests/traps/rem-div-zero.kava	compiled
 wasm/tests/traps/remainder-literal-zero.kava	compiled
 wasm/tests/traps/remainder-zero.kava	compiled
@@ -345,6 +345,6 @@ wasm/tests/widen-item-literal.kava	compiled
 wasm/tests/widen-items.kava	compiled
 wasm/tests/widen-push.kava	compiled
 wasm/tests/widen-store.kava	compiled
-wasm/tests/wrap-i32-edges.kava	refused	band	4:41	wrapI32 of a number (f64)
+wasm/tests/wrap-i32-edges.kava	compiled
 wasm/tests/wrapped-remainders-exits.kava	compiled
 wasm/tests/wrapped-remainders.kava	compiled
