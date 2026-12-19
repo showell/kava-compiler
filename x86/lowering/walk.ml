@@ -111,14 +111,16 @@ let moved_into ctx (r : Ir.register) (v : value) =
   | Reference_register r -> Ir.reference_move ctx.ir r (of_value References v)
   | Double_register r -> Ir.double_move ctx.ir r (of_value Doubles v)
 
-let rec item_layout (item : Kava_types.shape) : (Ir.item_layout * Ir.register_class) option =
+let rec item_layout (item : Classes.t) : (Ir.item_layout * Ir.register_class) option =
   match item with
-  | Whole I64 -> Some (Word, Integer_class)
+  | Integer I64 -> Some (Word, Integer_class)
   | Number -> Some (Word, Double_class)
   | Text -> Some (Word, Reference_class)
   | Boolean -> Some (Byte, Boolean_class)
-  | Array_of inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
-  | _ -> None
+  | Array inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
+  | Integer I32 | Record _ | Map _ | Set _ -> None
+
+let lays_out (shape : Kava_types.shape) : bool = match Classes.of_shape shape with Some c -> item_layout c <> None | None -> false
 
 let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
   match k with
@@ -126,7 +128,7 @@ let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
   | Some Value_kind.Boolean -> Some Boolean_class
   | Some Value_kind.Text -> Some Reference_class
   | Some Value_kind.Number -> Some Double_class
-  | Some (Value_kind.Array item) when item_layout item <> None -> Some Reference_class
+  | Some (Value_kind.Array item) when lays_out item -> Some Reference_class
   | _ -> None
 
 let array_layout (a : Counted_tree.array) : Ir.item_layout * Ir.register_class =
@@ -989,7 +991,6 @@ and limit_read ctx (limit : Counted_tree.limit) position : whole =
   | Length_limit binding -> Int (Ir.array_length ctx.ir (read ctx References binding position))
 
 and loop ctx (key : Counted_tree.statement_key) ~test_first ~body ~update ~test_after =
-  let lays_out item = item_layout item <> None in
   match if Counted_tree.Key_table.length ctx.proved_items = 0 then Counted_tree.loop_span ~lays_out ctx.facts key else None with
   | None -> loop_placed ctx ~test_first ~body ~update ~test_after
   | Some plan ->

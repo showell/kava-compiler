@@ -193,7 +193,7 @@ and made facts (m : made) : doc =
   | Of_number n -> Node ("of-num", [ number_node facts n ])
 
 and array facts (a : array) : doc =
-  let kind = "array " ^ Kava_types.spelling a.form.items in
+  let kind = "array " ^ Classes.spelling a.form.items in
   match a.form.made with
   | Array_common c -> common kind array facts c
   | Array_literal items -> Node ("literal:" ^ kind, Long_lists.map (value facts) items)

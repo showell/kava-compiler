@@ -110,7 +110,7 @@ and piece = Text_piece of text | Made of made
 
 and made = Of_integer of integer | Of_boolean of boolean | Of_number of number
 
-and array_form = { items : Kava_types.shape; made : array_made }
+and array_form = { items : Classes.t; made : array_made }
 
 and array_made = Array_common of array_form common | Array_literal of value list | Program_arguments
 
@@ -214,7 +214,7 @@ let callee_text (callee : Ast.expression) : string =
 
 let other_expression = "an expression other than an integer's or a boolean's"
 
-type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Kava_types.shape | Effect_class
+type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class
 
 let of_kind (k : Value_kind.t option) : class_ option =
   match k with
@@ -222,7 +222,7 @@ let of_kind (k : Value_kind.t option) : class_ option =
   | Some Value_kind.Number -> Some Number_class
   | Some Value_kind.Boolean -> Some Boolean_class
   | Some Value_kind.Text -> Some Text_class
-  | Some (Value_kind.Array items) -> Some (Array_class items)
+  | Some (Value_kind.Array items) -> Option.map (fun c -> Array_class c) (Classes.of_shape items)
   | Some _ | None -> None
 
 let classified b (e : Ast.expression) : class_ option =
@@ -262,14 +262,13 @@ let rec value b (e : Ast.expression) : value =
   | Some Effect_class -> Effect (effect_node b e)
   | None -> unbuilt e
 
-and slotted b (kind : Value_kind.t option) (e : Ast.expression) : value =
-  match kind with Some Value_kind.Number -> Number (number b e) | _ -> value b e
+and slotted b ~(widens : bool) (e : Ast.expression) : value = if widens then Number (number b e) else value b e
 
 and passed b callee (given : Ast.element list) : value list =
   let given = singles "a call with a spread argument" given in
   let kinds = Program_facts.parameter_kinds (snd (Program_facts.Binding_table.find b.facts.functions callee)) in
   if List.length kinds <> List.length given then Long_lists.map (value b) given
-  else Long_lists.map (fun (k, x) -> slotted b k x) (Long_lists.combine kinds given)
+  else Long_lists.map (fun (k, x) -> slotted b ~widens:(k = Some Value_kind.Number) x) (Long_lists.combine kinds given)
 
 and integer b (e : Ast.expression) : integer =
   match classified b e with
@@ -394,7 +393,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
-          node e (Pushed { array; value = slotted b (Value_kind.of_shape array.form.items) x })
+          node e (Pushed { array; value = slotted b ~widens:(array.form.items = Classes.Number) x })
       | _ -> unbuilt e)
 
 and number_node b (e : Ast.expression) : number =
@@ -517,7 +516,7 @@ and array_node b items (e : Ast.expression) : array =
       | Some c -> array_made (Array_common c)
       | None -> (
           match e with
-          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b (Value_kind.of_shape items)) (singles "an array literal with a spread" elements)))
+          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b ~widens:(items = Classes.Number)) (singles "an array literal with a spread" elements)))
           | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> array_made Program_arguments
           | _ -> unbuilt e))
 
@@ -601,7 +600,7 @@ and statement b (s : Ast.statement) : statement list =
         (fun (d : Ast.declarator) ->
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, _)), Some init ->
-              let value = part b (slotted b (Program_facts.binding_kind b.facts binding)) init in
+              let value = part b (slotted b ~widens:(Program_facts.binding_kind b.facts binding = Some Value_kind.Number)) init in
               let held =
                 if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
                   let h = Hold (fresh b) in
@@ -701,7 +700,7 @@ and statement b (s : Ast.statement) : statement list =
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]
   | Return Undefined -> [ Return { value = None; releases = releases b ~depth:0 } ]
   | Return e ->
-      let value = part b (slotted b b.returns) e in
+      let value = part b (slotted b ~widens:(b.returns = Some Value_kind.Number)) e in
       [ Return { value = Some value; releases = releases b ~depth:0 } ]
   | Empty -> []
   | Function_declaration { slot = Local { binding; _ }; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> []

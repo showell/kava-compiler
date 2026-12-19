@@ -110,7 +110,7 @@ and piece = Text_piece of text | Made of made
 
 and made = Of_integer of integer | Of_boolean of boolean | Of_number of number
 
-and array_form = { items : Kava_types.shape; made : array_made }
+and array_form = { items : Classes.t; made : array_made }
 
 and array_made = Array_common of array_form common | Array_literal of value list | Program_arguments
 
