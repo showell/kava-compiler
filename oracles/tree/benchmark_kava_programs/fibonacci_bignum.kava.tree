@@ -1,146 +1,153 @@
-(function addInto(i64[], i64[]): void parameters (#10@48:18 #11@48:28) held []
+(function addInto(i64[], i64[]): void parameters (a:i64[] b:i64[]) held []
   (body holds []
-    (declare #12@49:9 (array-length (read:array i64 #10@48:18)))
-    (declare #13@50:9 (array-length (read:array i64 #11@48:28)))
-    (declare #14@51:7 0)
-    (declare #15@52:7 0)
+    (declare aLength:i64 (array-length (read:array i64 a:i64[])))
+    (declare bLength:i64 (array-length (read:array i64 b:i64[])))
+    (declare carry:i64 0)
+    (declare i#5:i64 0)
     (loop labels []
-      (test-first (<:int (read:int #15@52:7) (read:int #12@49:9)))
+      (test-first (<:int (read:int i#5:i64) (read:int aLength:i64)))
       (body holds []
-        (declare #16@54:11
+        (declare s#6:i64
           (+
             (+
-              (item:int (read:array i64 #10@48:18) (read:int #15@52:7))
-              (item:int (read:array i64 #11@48:28) (read:int #15@52:7)))
-            (read:int #14@51:7)))
+              (item:int (read:array i64 a:i64[]) (read:int i#5:i64))
+              (item:int (read:array i64 b:i64[]) (read:int i#5:i64)))
+            (read:int carry:i64)))
         (run
-          (write:int #14@51:7
-            (conditional-selectable:int (>=:int (read:int #16@54:11) (read:int #1@42:7)) 1 0)))
+          (write:int carry:i64
+            (conditional-selectable:int (>=:int (read:int s#6:i64) (read:int BASE:i64)) 1 0)))
         (run
           (store-item:int old-kept
-            (read:array i64 #10@48:18)
-            (read:int #15@52:7)
-            (- (read:int #16@54:11) (* (read:int #14@51:7) (read:int #1@42:7)))))
-        (run (write:int #15@52:7 (+ (read:int #15@52:7) 1))))
+            (read:array i64 a:i64[])
+            (read:int i#5:i64)
+            (- (read:int s#6:i64) (* (read:int carry:i64) (read:int BASE:i64)))))
+        (run (write:int i#5:i64 (+ (read:int i#5:i64) 1))))
       (update)
       no-test-after)
     (loop labels []
-      (test-first (<:int (read:int #15@52:7) (read:int #13@50:9)))
+      (test-first (<:int (read:int i#5:i64) (read:int bLength:i64)))
       (body holds []
-        (declare #17@60:11
-          (+ (item:int (read:array i64 #11@48:28) (read:int #15@52:7)) (read:int #14@51:7)))
+        (declare s#8:i64
+          (+ (item:int (read:array i64 b:i64[]) (read:int i#5:i64)) (read:int carry:i64)))
         (run
-          (write:int #14@51:7
-            (conditional-selectable:int (>=:int (read:int #17@60:11) (read:int #1@42:7)) 1 0)))
+          (write:int carry:i64
+            (conditional-selectable:int (>=:int (read:int s#8:i64) (read:int BASE:i64)) 1 0)))
         (run
           (pushed
-            (read:array i64 #10@48:18)
-            (- (read:int #17@60:11) (* (read:int #14@51:7) (read:int #1@42:7)))))
-        (run (write:int #15@52:7 (+ (read:int #15@52:7) 1))))
+            (read:array i64 a:i64[])
+            (- (read:int s#8:i64) (* (read:int carry:i64) (read:int BASE:i64)))))
+        (run (write:int i#5:i64 (+ (read:int i#5:i64) 1))))
       (update)
       no-test-after)
     (if
-      (>:int (read:int #14@51:7) 0)
-      (then holds [] (run (pushed (read:array i64 #10@48:18) (read:int #14@51:7))))
+      (>:int (read:int carry:i64) 0)
+      (then holds [] (run (pushed (read:array i64 a:i64[]) (read:int carry:i64))))
       (else holds []))))
-(function seven(i64): string parameters (#18@69:16) held []
+(function seven(i64): string parameters (limb:i64) held []
   (body holds [h1]
-    (declare #19@70:7 held h1 (joined "" (of-int (read:int #18@69:16))))
+    (declare s#10:string held h1 (joined "" (of-int (read:int limb:i64))))
     (loop labels []
-      (test-first (<:int (text-length (read:text #19@70:7)) 7))
-      (body holds [] (text-write #19@70:7 old-dropped@71:24 (joined "0" (read:text #19@70:7))))
+      (test-first (<:int (text-length (read:text s#10:string)) 7))
+      (body holds []
+        (text-write s#10:string old-dropped@71:24 (joined "0" (read:text s#10:string))))
       (update)
       no-test-after)
-    (return releases [h1] (counted shares given (read:text #19@70:7)))))
-(function digitsOf(i64[]): string parameters (#20@77:19) held []
+    (return releases [h1] (counted shares given (read:text s#10:string)))))
+(function digitsOf(i64[]): string parameters (limbs#11:i64[]) held []
   (body holds []
-    (declare #21@78:9
+    (declare parts:string[]
       (literal:array string
         (joined
           ""
           (of-int
-            (item:int (read:array i64 #20@77:19) (- (array-length (read:array i64 #20@77:19)) 1))))))
-    (declare #22@79:7 (- (array-length (read:array i64 #20@77:19)) 2))
+            (item:int
+              (read:array i64 limbs#11:i64[])
+              (- (array-length (read:array i64 limbs#11:i64[])) 1))))))
+    (declare i#13:i64 (- (array-length (read:array i64 limbs#11:i64[])) 2))
     (loop labels []
-      (test-first (>=:int (read:int #22@79:7) 0))
+      (test-first (>=:int (read:int i#13:i64) 0))
       (body holds []
         (run
           (pushed
-            (read:array string #21@78:9)
-            (call:text seven (item:int (read:array i64 #20@77:19) (read:int #22@79:7)))))
-        (run (write:int #22@79:7 (- (read:int #22@79:7) 1))))
+            (read:array string parts:string[])
+            (call:text seven (item:int (read:array i64 limbs#11:i64[]) (read:int i#13:i64)))))
+        (run (write:int i#13:i64 (- (read:int i#13:i64) 1))))
       (update)
       no-test-after)
-    (return releases [] (join (read:array string #21@78:9) ""))))
-(function digitCount(i64[]): i64 parameters (#23@87:21) held []
+    (return releases [] (join (read:array string parts:string[]) ""))))
+(function digitCount(i64[]): i64 parameters (limbs#14:i64[]) held []
   (body holds []
     (return releases []
       (then-drop [t2]
         (+
-          (* (- (array-length (read:array i64 #23@87:21)) 1) 7)
+          (* (- (array-length (read:array i64 limbs#14:i64[])) 1) 7)
           (text-length
             (counted no-share until-statement-end t2
               (joined
                 ""
                 (of-int
                   (item:int
-                    (read:array i64 #23@87:21)
-                    (- (array-length (read:array i64 #23@87:21)) 1)))))))))))
-(function steps(i64[], i64[], i64): void parameters (#24@94:16 #25@94:27 #26@94:38) held []
+                    (read:array i64 limbs#14:i64[])
+                    (- (array-length (read:array i64 limbs#14:i64[])) 1)))))))))))
+(function steps(i64[], i64[], i64): void parameters (lo#15:i64[] hi#16:i64[] k:i64) held []
   (body holds []
-    (declare #27@95:7 0)
+    (declare j:i64 0)
     (loop labels []
-      (test-first (<:int (+ (read:int #27@95:7) 1) (read:int #26@94:38)))
+      (test-first (<:int (+ (read:int j:i64) 1) (read:int k:i64)))
       (body holds []
-        (run (call:effect addInto (read:array i64 #24@94:16) (read:array i64 #25@94:27)))
-        (run (call:effect addInto (read:array i64 #25@94:27) (read:array i64 #24@94:16)))
-        (run (write:int #27@95:7 (+ (read:int #27@95:7) 2))))
+        (run (call:effect addInto (read:array i64 lo#15:i64[]) (read:array i64 hi#16:i64[])))
+        (run (call:effect addInto (read:array i64 hi#16:i64[]) (read:array i64 lo#15:i64[])))
+        (run (write:int j:i64 (+ (read:int j:i64) 2))))
       (update)
       no-test-after)
     (if
-      (<:int (read:int #27@95:7) (read:int #26@94:38))
+      (<:int (read:int j:i64) (read:int k:i64))
       (then holds []
-        (run (call:effect addInto (read:array i64 #24@94:16) (read:array i64 #25@94:27))))
+        (run (call:effect addInto (read:array i64 lo#15:i64[]) (read:array i64 hi#16:i64[]))))
       (else holds []))))
-(function race(i64): void parameters (#28@117:15) held []
+(function race(i64): void parameters (n#19:i64) held []
   (body holds [h5 h4 h3]
-    (declare #29@118:7 (literal:array i64 0))
-    (declare #30@119:7 (literal:array i64 1))
-    (run (call:effect steps (read:array i64 #29@118:7) (read:array i64 #30@119:7) 99))
-    (declare #31@121:7 (read:array i64 #29@118:7))
-    (run (write:array i64 #29@118:7 (read:array i64 #30@119:7)))
-    (run (write:array i64 #30@119:7 (read:array i64 #31@121:7)))
-    (declare #32@124:9 held h3 (call:text digitsOf (read:array i64 #30@119:7)))
-    (run (call:effect steps (read:array i64 #29@118:7) (read:array i64 #30@119:7) 900))
-    (declare #33@126:9 held h4 (call:text digitsOf (read:array i64 #30@119:7)))
-    (declare #34@127:9 (- (read:int #28@117:15) 1000))
+    (declare lo#20:i64[] (literal:array i64 0))
+    (declare hi#21:i64[] (literal:array i64 1))
+    (run (call:effect steps (read:array i64 lo#20:i64[]) (read:array i64 hi#21:i64[]) 99))
+    (declare t:i64[] (read:array i64 lo#20:i64[]))
+    (run (write:array i64 lo#20:i64[] (read:array i64 hi#21:i64[])))
+    (run (write:array i64 hi#21:i64[] (read:array i64 t:i64[])))
+    (declare f100:string held h3 (call:text digitsOf (read:array i64 hi#21:i64[])))
+    (run (call:effect steps (read:array i64 lo#20:i64[]) (read:array i64 hi#21:i64[]) 900))
+    (declare f1000:string held h4 (call:text digitsOf (read:array i64 hi#21:i64[])))
+    (declare rest:i64 (- (read:int n#19:i64) 1000))
     (run
-      (call:effect steps (read:array i64 #29@118:7) (read:array i64 #30@119:7) (read:int #34@127:9)))
+      (call:effect steps
+        (read:array i64 lo#20:i64[])
+        (read:array i64 hi#21:i64[])
+        (read:int rest:i64)))
     (if
-      (===:int (% (read:int #34@127:9) 2) 1)
+      (===:int (% (read:int rest:i64) 2) 1)
       (then holds []
-        (run (write:array i64 #31@121:7 (read:array i64 #29@118:7)))
-        (run (write:array i64 #29@118:7 (read:array i64 #30@119:7)))
-        (run (write:array i64 #30@119:7 (read:array i64 #31@121:7))))
+        (run (write:array i64 t:i64[] (read:array i64 lo#20:i64[])))
+        (run (write:array i64 lo#20:i64[] (read:array i64 hi#21:i64[])))
+        (run (write:array i64 hi#21:i64[] (read:array i64 t:i64[]))))
       (else holds []))
-    (declare #35@135:9 held h5 (call:text digitsOf (read:array i64 #30@119:7)))
+    (declare digits:string held h5 (call:text digitsOf (read:array i64 hi#21:i64[])))
     (print
       (then-drop [t9]
         (counted no-share until-statement-end t9
           (conditional-branched:text
-            (===:text (read:text #32@124:9) (read:text #7@106:7))
+            (===:text (read:text f100:string) (read:text F100:string))
             (then-drop [t6]
               (joined
-                (counted no-share until-statement-end t6 (joined "F(100) is " (read:text #7@106:7)))
+                (counted no-share until-statement-end t6
+                  (joined "F(100) is " (read:text F100:string)))
                 ", as expected"))
             (then-drop [t7 t8]
               (joined
                 (counted no-share until-statement-end t8
                   (joined
                     (counted no-share until-statement-end t7
-                      (joined "F(100) is " (read:text #32@124:9)))
+                      (joined "F(100) is " (read:text f100:string)))
                     ", not "))
-                (read:text #7@106:7)))))))
+                (read:text F100:string)))))))
     (print
       (then-drop [t10 t11]
         (counted no-share until-statement-end t11
@@ -148,9 +155,9 @@
             "F(1000) ends "
             (counted no-share until-statement-end t10
               (slice
-                (read:text #33@126:9)
-                (- (text-length (read:text #33@126:9)) 12)
-                (text-length (read:text #33@126:9))))))))
+                (read:text f1000:string)
+                (- (text-length (read:text f1000:string)) 12)
+                (text-length (read:text f1000:string))))))))
     (print
       (then-drop [t12 t13 t14 t15]
         (counted no-share until-statement-end t15
@@ -160,9 +167,9 @@
                 (counted no-share until-statement-end t13
                   (joined
                     (counted no-share until-statement-end t12
-                      (joined "F(" (of-int (read:int #28@117:15))))
+                      (joined "F(" (of-int (read:int n#19:i64))))
                     "): "))
-                (of-int (call:int digitCount (read:array i64 #30@119:7)))))
+                (of-int (call:int digitCount (read:array i64 hi#21:i64[])))))
             " digits"))))
     (print
       (then-drop [t16 t17 t18 t19 t20]
@@ -173,21 +180,22 @@
                 (counted no-share until-statement-end t17
                   (joined
                     "first digits "
-                    (counted no-share until-statement-end t16 (slice (read:text #35@135:9) 0 20))))
+                    (counted no-share until-statement-end t16
+                      (slice (read:text digits:string) 0 20))))
                 ", last digits "))
             (counted no-share until-statement-end t19
               (slice
-                (read:text #35@135:9)
-                (- (text-length (read:text #35@135:9)) 20)
-                (text-length (read:text #35@135:9))))))))
-    (print (read:text #35@135:9))))
+                (read:text digits:string)
+                (- (text-length (read:text digits:string)) 20)
+                (text-length (read:text digits:string))))))))
+    (print (read:text digits:string))))
 (entry holds []
-  (declare #0@41:7 740000)
-  (declare #1@42:7 10000000)
-  (declare #7@106:7 "354224848179261915075")
-  (declare #8@111:7
+  (declare N:i32 740000)
+  (declare BASE:i64 10000000)
+  (declare F100:string "354224848179261915075")
+  (declare n#29:i64
     (conditional-selectable:int
       (>:int (array-length (program-arguments:array string)) 2)
       (| (converted i32@111:42 (of-text (item:text (program-arguments:array string) 2))) 0)
-      (read:int #0@41:7)))
-  (run (call:effect race (read:int #8@111:7))))
+      (read:int N:i32)))
+  (run (call:effect race (read:int n#29:i64))))

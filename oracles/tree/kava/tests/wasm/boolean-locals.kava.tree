@@ -1,85 +1,85 @@
 (entry holds []
-  (declare #0@3:5 false)
-  (declare #1@4:5 0)
+  (declare done:boolean false)
+  (declare n:i32 0)
   (loop labels []
-    (test-first (not (read:bool #0@3:5)))
+    (test-first (not (read:bool done:boolean)))
     (body holds []
-      (run (step x++ #1@4:5))
+      (run (step x++ n:i32))
       (if
-        (>:int (* (read:int #1@4:5) (read:int #1@4:5)) 50)
-        (then holds [] (run (write:bool #0@3:5 true)))
+        (>:int (* (read:int n:i32) (read:int n:i32)) 50)
+        (then holds [] (run (write:bool done:boolean true)))
         (else holds [])))
     (update)
     no-test-after)
   (print
     (then-drop [t1]
       (counted no-share until-statement-end t1
-        (template "" (of-bool (read:bool #0@3:5)) " " (of-int (read:int #1@4:5)) ""))))
-  (declare #2@10:5 false)
+        (template "" (of-bool (read:bool done:boolean)) " " (of-int (read:int n:i32)) ""))))
+  (declare seen:boolean false)
   (scope holds []
-    (declare #7@11:10 0)
+    (declare i#3:i32 0)
     (loop labels []
-      (test-first (<:int (read:int #7@11:10) 10))
+      (test-first (<:int (read:int i#3:i32) 10))
       (body holds []
         (if
-          (===:int (read:int #7@11:10) 7)
-          (then holds [] (run (write:bool #2@10:5 true)))
+          (===:int (read:int i#3:i32) 7)
+          (then holds [] (run (write:bool seen:boolean true)))
           (else holds [])))
-      (update (run (step x++ #7@11:10)))
+      (update (run (step x++ i#3:i32)))
       no-test-after))
   (print
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-bool (read:bool #2@10:5))
+          (of-bool (read:bool seen:boolean))
           " "
-          (of-bool (not (read:bool #2@10:5)))
+          (of-bool (not (read:bool seen:boolean)))
           " "
-          (of-bool (not (not (read:bool #2@10:5))))
+          (of-bool (not (not (read:bool seen:boolean))))
           ""))))
-  (declare #3@15:7 (<:num 1 2))
-  (declare #4@16:7 (<:num 2 1))
+  (declare yes:boolean (<:num 1 2))
+  (declare no:boolean (<:num 2 1))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
         (template ""
-          (of-bool (&& (read:bool #3@15:7) (read:bool #4@16:7)))
+          (of-bool (&& (read:bool yes:boolean) (read:bool no:boolean)))
           " "
-          (of-bool (|| (read:bool #3@15:7) (read:bool #4@16:7)))
+          (of-bool (|| (read:bool yes:boolean) (read:bool no:boolean)))
           " "
-          (of-bool (|| (read:bool #4@16:7) (read:bool #4@16:7)))
+          (of-bool (|| (read:bool no:boolean) (read:bool no:boolean)))
           " "
-          (of-bool (&& (read:bool #3@15:7) (read:bool #3@15:7)))
+          (of-bool (&& (read:bool yes:boolean) (read:bool yes:boolean)))
           ""))))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4
         (template ""
-          (of-bool (===:bool (read:bool #3@15:7) (read:bool #4@16:7)))
+          (of-bool (===:bool (read:bool yes:boolean) (read:bool no:boolean)))
           " "
-          (of-bool (!==:bool (read:bool #3@15:7) (read:bool #4@16:7)))
+          (of-bool (!==:bool (read:bool yes:boolean) (read:bool no:boolean)))
           " "
-          (of-bool (===:bool (read:bool #3@15:7) true))
+          (of-bool (===:bool (read:bool yes:boolean) true))
           " "
-          (of-bool (===:bool (read:bool #4@16:7) false))
+          (of-bool (===:bool (read:bool no:boolean) false))
           ""))))
-  (declare #5@19:5 true)
+  (declare flip:boolean true)
   (scope holds []
-    (declare #8@20:10 0)
+    (declare i#7:i32 0)
     (loop labels []
-      (test-first (<:int (read:int #8@20:10) 5))
-      (body holds [] (run (write:bool #5@19:5 (not (read:bool #5@19:5)))))
-      (update (run (step x++ #8@20:10)))
+      (test-first (<:int (read:int i#7:i32) 5))
+      (body holds [] (run (write:bool flip:boolean (not (read:bool flip:boolean)))))
+      (update (run (step x++ i#7:i32)))
       no-test-after))
   (print
     (then-drop [t5]
-      (counted no-share until-statement-end t5 (template "" (of-bool (read:bool #5@19:5)) ""))))
-  (declare #6@24:5 (read:bool #3@15:7))
-  (run (write:bool #6@24:5 (&& (read:bool #6@24:5) (not (read:bool #4@16:7)))))
+      (counted no-share until-statement-end t5 (template "" (of-bool (read:bool flip:boolean)) ""))))
+  (declare both:boolean (read:bool yes:boolean))
+  (run (write:bool both:boolean (&& (read:bool both:boolean) (not (read:bool no:boolean)))))
   (print
     (then-drop [t6]
-      (counted no-share until-statement-end t6 (template "" (of-bool (read:bool #6@24:5)) ""))))
+      (counted no-share until-statement-end t6 (template "" (of-bool (read:bool both:boolean)) ""))))
   (if
-    (&& (read:bool #2@10:5) (read:bool #0@3:5))
+    (&& (read:bool seen:boolean) (read:bool done:boolean))
     (then holds [] (print "both set"))
     (else holds [])))

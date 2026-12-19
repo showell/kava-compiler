@@ -1,38 +1,39 @@
 (entry holds [h4 h2 h1]
-  (declare #0@3:5 held h1 "")
+  (declare s:string held h1 "")
   (scope holds []
-    (declare #4@4:10 0)
+    (declare i#1:i32 0)
     (loop labels []
-      (test-first (<:int (read:int #4@4:10) 10))
+      (test-first (<:int (read:int i#1:i32) 10))
       (body holds []
-        (text-write #0@3:5 old-dropped@5:3 (joined (read:text #0@3:5) (of-int (read:int #4@4:10)))))
-      (update (run (step x++ #4@4:10)))
+        (text-write s:string old-dropped@5:3
+          (joined (read:text s:string) (of-int (read:int i#1:i32)))))
+      (update (run (step x++ i#1:i32)))
       no-test-after))
-  (print (read:text #0@3:5))
-  (declare #1@8:5 held h2 "x")
+  (print (read:text s:string))
+  (declare t:string held h2 "x")
   (scope holds []
-    (declare #5@9:10 0)
+    (declare i#3:i32 0)
     (loop labels []
-      (test-first (<:int (read:int #5@9:10) 200))
-      (body holds [] (text-append #1@8:5 in-place then-drop []@10:3 "ab"))
-      (update (run (step x++ #5@9:10)))
+      (test-first (<:int (read:int i#3:i32) 200))
+      (body holds [] (text-append t:string in-place then-drop []@10:3 "ab"))
+      (update (run (step x++ i#3:i32)))
       no-test-after))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
-        (template "" (of-int (text-length (read:text #1@8:5))) ""))))
-  (declare #2@13:5 held h4 "")
-  (declare #3@14:5 0)
+        (template "" (of-int (text-length (read:text t:string))) ""))))
+  (declare u:string held h4 "")
+  (declare n:i32 0)
   (loop labels []
-    (test-first (<:int (read:int #3@14:5) 5))
+    (test-first (<:int (read:int n:i32) 5))
     (body holds []
-      (text-append #2@13:5 joined old-unheld old-dropped then-drop []@16:3
-        (of-num (*:num (to-number@16:8 (widened (read:int #3@14:5))) 1.5)))
-      (text-append #2@13:5 in-place then-drop []@17:3 ",")
-      (run (step x++ #3@14:5)))
+      (text-append u:string joined old-unheld old-dropped then-drop []@16:3
+        (of-num (*:num (to-number@16:8 (widened (read:int n:i32))) 1.5)))
+      (text-append u:string in-place then-drop []@17:3 ",")
+      (run (step x++ n:i32)))
     (update)
     no-test-after)
-  (print (read:text #2@13:5))
+  (print (read:text u:string))
   (print
     (then-drop [t5 t6 t7 t8 t9 t10 t11]
       (counted no-share until-statement-end t11

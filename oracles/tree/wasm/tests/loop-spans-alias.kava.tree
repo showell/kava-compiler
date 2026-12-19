@@ -1,34 +1,34 @@
-(function running(i64[]): void parameters (#2@3:18) held []
+(function running(i64[]): void parameters (a#0:i64[]) held []
   (body holds []
-    (declare #3@4:9 (read:array i64 #2@3:18))
+    (declare c:i64[] (read:array i64 a#0:i64[]))
     (scope holds []
-      (declare #4@5:12 1)
+      (declare i:i64 1)
       (loop labels []
-        (test-first (<:int (read:int #4@5:12) (array-length (read:array i64 #2@3:18))))
+        (test-first (<:int (read:int i:i64) (array-length (read:array i64 a#0:i64[]))))
         (body holds []
           (run
             (store-item:int old-kept
-              (read:array i64 #2@3:18)
-              (read:int #4@5:12)
+              (read:array i64 a#0:i64[])
+              (read:int i:i64)
               (+
-                (item:int (read:array i64 #3@4:9) (- (read:int #4@5:12) 1))
-                (item:int (read:array i64 #3@4:9) (read:int #4@5:12))))))
-        (update (run (step x++ #4@5:12)))
+                (item:int (read:array i64 c:i64[]) (- (read:int i:i64) 1))
+                (item:int (read:array i64 c:i64[]) (read:int i:i64))))))
+        (update (run (step x++ i:i64)))
         no-test-after))))
 (function main(): void parameters () held []
   (body holds []
-    (declare #5@10:9 (literal:array i64 1 2 3 4))
-    (run (call:effect running (read:array i64 #5@10:9)))
+    (declare a#3:i64[] (literal:array i64 1 2 3 4))
+    (run (call:effect running (read:array i64 a#3:i64[])))
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
           (template ""
-            (of-int (item:int (read:array i64 #5@10:9) 0))
+            (of-int (item:int (read:array i64 a#3:i64[]) 0))
             " "
-            (of-int (item:int (read:array i64 #5@10:9) 1))
+            (of-int (item:int (read:array i64 a#3:i64[]) 1))
             " "
-            (of-int (item:int (read:array i64 #5@10:9) 2))
+            (of-int (item:int (read:array i64 a#3:i64[]) 2))
             " "
-            (of-int (item:int (read:array i64 #5@10:9) 3))
+            (of-int (item:int (read:array i64 a#3:i64[]) 3))
             ""))))))
 (entry holds [] (run (call:effect main)))

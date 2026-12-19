@@ -1,22 +1,20 @@
-(function wide(i64, i64, i64): i64 parameters (#17@15:15 #18@15:23 #19@15:31) held []
+(function wide(i64, i64, i64): i64 parameters (s:i64 d#1:i64 k#2:i64) held []
   (body holds []
-    (return releases [] (+ (read:int #17@15:15) (* (read:int #18@15:23) (read:int #19@15:31))))))
-(function lin(i64, i64, i64): i64 parameters (#20@18:14 #21@18:22 #22@18:30) held []
-  (body holds []
-    (return releases [] (+ (* (read:int #20@18:14) (read:int #21@18:22)) (read:int #22@18:30)))))
-(function trunc(i64, i64): i64 parameters (#23@21:16 #24@21:24) held []
-  (body holds [] (return releases [] (divided@22:10 (read:int #23@21:16) (read:int #24@21:24)))))
-(function floor(i64, i64): i64 parameters (#25@24:16 #26@24:24) held []
-  (body holds []
-    (return releases [] (divided-floored@25:10 (read:int #25@24:16) (read:int #26@24:24)))))
-(function rem(i64, i64): i64 parameters (#27@27:14 #28@27:22) held []
-  (body holds [] (return releases [] (% (read:int #27@27:14) (read:int #28@27:22)))))
-(function negated(i64): i64 parameters (#37@55:18) held []
-  (body holds [] (return releases [] (negated (read:int #37@55:18)))))
-(function negated32(i32): i32 parameters (#38@58:20) held []
-  (body holds [] (return releases [] (negated (read:int #38@58:20)))))
+    (return releases [] (+ (read:int s:i64) (* (read:int d#1:i64) (read:int k#2:i64))))))
+(function lin(i64, i64, i64): i64 parameters (r#3:i64 w:i64 c:i64) held []
+  (body holds [] (return releases [] (+ (* (read:int r#3:i64) (read:int w:i64)) (read:int c:i64)))))
+(function trunc(i64, i64): i64 parameters (a#6:i64 b#7:i64) held []
+  (body holds [] (return releases [] (divided@22:10 (read:int a#6:i64) (read:int b#7:i64)))))
+(function floor(i64, i64): i64 parameters (a#8:i64 b#9:i64) held []
+  (body holds [] (return releases [] (divided-floored@25:10 (read:int a#8:i64) (read:int b#9:i64)))))
+(function rem(i64, i64): i64 parameters (a#10:i64 b#11:i64) held []
+  (body holds [] (return releases [] (% (read:int a#10:i64) (read:int b#11:i64)))))
+(function negated(i64): i64 parameters (a#12:i64) held []
+  (body holds [] (return releases [] (negated (read:int a#12:i64)))))
+(function negated32(i32): i32 parameters (a#13:i32) held []
+  (body holds [] (return releases [] (negated (read:int a#13:i32)))))
 (entry holds []
-  (declare #5@30:7
+  (declare edges:i64[]
     (literal:array i64
       0
       1
@@ -31,23 +29,23 @@
       (negated 67108865)
       94906265
       (negated 94906265)))
-  (declare #6@31:5 0)
-  (items #29@32:12 labels []
-    (read:array i64 #5@30:7)
+  (declare sum:i64 0)
+  (items d#16:i64 labels []
+    (read:array i64 edges:i64[])
     (body holds []
-      (items #30@33:14 labels []
-        (read:array i64 #5@30:7)
+      (items k#17:i64 labels []
+        (read:array i64 edges:i64[])
         (body holds []
           (run
-            (write:int #6@31:5
+            (write:int sum:i64
               (%
                 (+
-                  (* (read:int #6@31:5) 31)
-                  (% (call:int wide 0 (read:int #29@32:12) (read:int #30@33:14)) 1000000007))
+                  (* (read:int sum:i64) 31)
+                  (% (call:int wide 0 (read:int d#16:i64) (read:int k#17:i64)) 1000000007))
                 1000000007)))))))
   (print
     (then-drop [t1]
-      (counted no-share until-statement-end t1 (template "" (of-int (read:int #6@31:5)) ""))))
+      (counted no-share until-statement-end t1 (template "" (of-int (read:int sum:i64)) ""))))
   (print
     (then-drop [t2]
       (counted no-share until-statement-end t2
@@ -92,7 +90,7 @@
           " "
           (of-int (call:int wide (negated 5) (negated 9007199254740991) 0))
           ""))))
-  (declare #7@40:7
+  (declare pairs:i64[]
     (literal:array i64
       7
       2
@@ -133,27 +131,27 @@
       (negated 2147483648)
       (negated 1)))
   (scope holds []
-    (declare #31@41:10 0)
+    (declare i#19:i64 0)
     (loop labels []
-      (test-first (<:int (+ (read:int #31@41:10) 1) (array-length (read:array i64 #7@40:7))))
+      (test-first (<:int (+ (read:int i#19:i64) 1) (array-length (read:array i64 pairs:i64[]))))
       (body holds []
-        (declare #32@42:9 (item:int (read:array i64 #7@40:7) (read:int #31@41:10)))
-        (declare #33@43:9 (item:int (read:array i64 #7@40:7) (+ (read:int #31@41:10) 1)))
+        (declare a#20:i64 (item:int (read:array i64 pairs:i64[]) (read:int i#19:i64)))
+        (declare b#21:i64 (item:int (read:array i64 pairs:i64[]) (+ (read:int i#19:i64) 1)))
         (print
           (then-drop [t6]
             (counted no-share until-statement-end t6
               (template ""
-                (of-int (read:int #32@42:9))
+                (of-int (read:int a#20:i64))
                 " "
-                (of-int (read:int #33@43:9))
+                (of-int (read:int b#21:i64))
                 " "
-                (of-int (call:int trunc (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int trunc (read:int a#20:i64) (read:int b#21:i64)))
                 " "
-                (of-int (call:int floor (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int floor (read:int a#20:i64) (read:int b#21:i64)))
                 " "
-                (of-int (call:int rem (read:int #32@42:9) (read:int #33@43:9)))
+                (of-int (call:int rem (read:int a#20:i64) (read:int b#21:i64)))
                 "")))))
-      (update (run (compound += #31@41:10 2)))
+      (update (run (compound += i#19:i64 2)))
       no-test-after))
   (print
     (then-drop [t7]
@@ -169,51 +167,51 @@
           " "
           (of-int (call:int lin 2147483648 4194303 (negated 1)))
           ""))))
-  (declare #8@47:5 0)
+  (declare near:i64 0)
   (scope holds []
-    (declare #34@48:10 9007199254740985)
+    (declare i#23:i64 9007199254740985)
     (loop labels []
-      (test-first (<:int (read:int #34@48:10) 9007199254740991))
+      (test-first (<:int (read:int i#23:i64) 9007199254740991))
       (body holds []
-        (run (write:int #8@47:5 (+ (read:int #8@47:5) (- (read:int #34@48:10) 9007199254740985)))))
-      (update (run (step x++ #34@48:10)))
+        (run (write:int near:i64 (+ (read:int near:i64) (- (read:int i#23:i64) 9007199254740985)))))
+      (update (run (step x++ i#23:i64)))
       no-test-after))
-  (declare #9@49:7 9007199254740991)
+  (declare top:i64 9007199254740991)
   (scope holds []
-    (declare #35@50:10 (- (read:int #9@49:7) 3))
+    (declare i#25:i64 (- (read:int top:i64) 3))
     (loop labels []
-      (test-first (<:int (read:int #35@50:10) (read:int #9@49:7)))
-      (body holds [] (run (write:int #8@47:5 (+ (read:int #8@47:5) 1))))
-      (update (run (step x++ #35@50:10)))
+      (test-first (<:int (read:int i#25:i64) (read:int top:i64)))
+      (body holds [] (run (write:int near:i64 (+ (read:int near:i64) 1))))
+      (update (run (step x++ i#25:i64)))
       no-test-after))
   (print
     (then-drop [t8]
-      (counted no-share until-statement-end t8 (template "" (of-int (read:int #8@47:5)) ""))))
-  (declare #10@52:5 0)
+      (counted no-share until-statement-end t8 (template "" (of-int (read:int near:i64)) ""))))
+  (declare walked:i64 0)
   (scope holds []
-    (declare #36@53:10 (negated 50))
+    (declare i#27:i64 (negated 50))
     (loop labels []
-      (test-first (<:int (read:int #36@53:10) 50))
+      (test-first (<:int (read:int i#27:i64) 50))
       (body holds []
         (run
-          (write:int #10@52:5
+          (write:int walked:i64
             (+
               (+
-                (+ (read:int #10@52:5) (* (divided@53:55 (read:int #36@53:10) 7) 3))
-                (divided-floored@53:76 (read:int #36@53:10) 7))
-              (% (read:int #36@53:10) 7)))))
-      (update (run (step x++ #36@53:10)))
+                (+ (read:int walked:i64) (* (divided@53:55 (read:int i#27:i64) 7) 3))
+                (divided-floored@53:76 (read:int i#27:i64) 7))
+              (% (read:int i#27:i64) 7)))))
+      (update (run (step x++ i#27:i64)))
       no-test-after))
   (print
     (then-drop [t9]
-      (counted no-share until-statement-end t9 (template "" (of-int (read:int #10@52:5)) ""))))
-  (declare #13@61:7 (negated:num 0))
-  (declare #14@62:5 0)
-  (run (write:int #14@62:5 (negated (read:int #14@62:5))))
-  (declare #15@64:5 (negated 5))
-  (run (compound *= #15@64:5 0))
-  (declare #16@66:5 (negated 6))
-  (run (compound %= #16@66:5 3))
+      (counted no-share until-statement-end t9 (template "" (of-int (read:int walked:i64)) ""))))
+  (declare n:number (negated:num 0))
+  (declare x:i64 0)
+  (run (write:int x:i64 (negated (read:int x:i64))))
+  (declare m:i64 (negated 5))
+  (run (compound *= m:i64 0))
+  (declare r#31:i64 (negated 6))
+  (run (compound %= r#31:i64 3))
   (print
     (then-drop [t10]
       (counted no-share until-statement-end t10
@@ -222,15 +220,15 @@
           " "
           (of-int (call:int negated32 0))
           " "
-          (of-int (read:int #14@62:5))
+          (of-int (read:int x:i64))
           " "
-          (of-int (read:int #15@64:5))
+          (of-int (read:int m:i64))
           " "
-          (of-int (read:int #16@66:5))
+          (of-int (read:int r#31:i64))
           " "
-          (of-int (converted i64@68:60 (read:num #13@61:7)))
+          (of-int (converted i64@68:60 (read:num n:number)))
           " "
-          (of-int (converted i32@68:72 (read:num #13@61:7)))
+          (of-int (converted i32@68:72 (read:num n:number)))
           " "
           (of-int (converted i64@68:84 (negated:num 0)))
           ""))))
@@ -242,5 +240,5 @@
           " "
           (of-int (math:int max (call:int rem (negated 4) 2) 0))
           " "
-          (of-int (divided@69:69 (- (read:int #10@52:5) (read:int #10@52:5)) (negated 3)))
+          (of-int (divided@69:69 (- (read:int walked:i64) (read:int walked:i64)) (negated 3)))
           "")))))

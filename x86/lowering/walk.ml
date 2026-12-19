@@ -131,6 +131,15 @@ let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
   | Some (Value_kind.Array item) when lays_out item -> Some Reference_class
   | _ -> None
 
+let class_of_class (c : Classes.t) : Ir.register_class option =
+  match c with
+  | Integer _ -> Some Integer_class
+  | Boolean -> Some Boolean_class
+  | Text -> Some Reference_class
+  | Number -> Some Double_class
+  | Array item when item_layout item <> None -> Some Reference_class
+  | Array _ | Record _ | Map _ | Set _ -> None
+
 let array_layout (a : Counted_tree.array) : Ir.item_layout * Ir.register_class =
   match item_layout a.form.items with
   | Some l -> l
@@ -332,8 +341,8 @@ and effect_call ctx (e : Counted_tree.effect) =
 and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (context -> 'form Counted_tree.node -> 'r) -> 'form Counted_tree.common -> 'r =
  fun ctx e l lower c ->
   match c with
-  | Read binding -> read ctx l binding (node_place e)
-  | Write { place = binding; value } ->
+  | Read { binding; _ } -> read ctx l binding (node_place e)
+  | Write { place = { binding; _ }; value } ->
       let v = lower ctx value in
       stored ctx l binding v (node_place e);
       v
@@ -404,13 +413,13 @@ and integer ctx (e : Counted_tree.integer) : whole =
       let a = kept ctx Integers (integer ctx left) ~later:(Counted_tree.writes right) in
       let b = integer ctx right in
       integer_operation ctx operator a b (node_place e) ~is_wanted:is_operation_trap
-  | Integer_compound { place = binding; operator; value } ->
+  | Integer_compound { place = { binding; _ }; operator; value } ->
       let current = kept ctx Integers (read ctx Integers binding (node_place e)) ~later:(Counted_tree.writes value) in
       let v = integer ctx value in
       let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v (node_place e) ~is_wanted:is_compound_trap in
       stored ctx Integers binding result (node_place e);
       result
-  | Integer_step { place = binding; step; fixity } ->
+  | Integer_step { place = { binding; _ }; step; fixity } ->
       let current = read ctx Integers binding (node_place e) in
       let before = match fixity with Postfix -> Some (copied ctx Integers current) | Prefix -> None in
       let operator = match step with Increment -> Add | Decrement -> Subtract in
@@ -477,13 +486,13 @@ and number ctx (e : Counted_tree.number) : Ir.double =
       let a = kept ctx Doubles (number ctx left) ~later:(Counted_tree.writes right) in
       let b = number ctx right in
       Ir.double_arithmetic ctx.ir (double_operation operator) a b
-  | Number_compound { place = binding; operator; value } ->
+  | Number_compound { place = { binding; _ }; operator; value } ->
       let current = kept ctx Doubles (read ctx Doubles binding (node_place e)) ~later:(Counted_tree.writes value) in
       let v = number ctx value in
       let result = match operator with Remainder -> Ir.double_remainder ctx.ir current v | _ -> Ir.double_arithmetic ctx.ir (double_operation operator) current v in
       stored ctx Doubles binding result (node_place e);
       result
-  | Number_step { place = binding; step; fixity } ->
+  | Number_step { place = { binding; _ }; step; fixity } ->
       let current = read ctx Doubles binding (node_place e) in
       let before = match fixity with Postfix -> Some (copied ctx Doubles current) | Prefix -> None in
       let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
@@ -616,24 +625,24 @@ and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan)
     match p, value with
     | Aliased caller, _ -> (
         match Hashtbl.find_opt ctx.locals (Binding.to_int caller) with
-        | Some local -> Hashtbl.replace ctx.locals (Binding.to_int parameter) local
+        | Some local -> Hashtbl.replace ctx.locals (Binding.to_int parameter.binding) local
         | None -> kava_bug "an aliased argument that is no local")
     | Constant literal, _ ->
         let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text | Double_class -> Value_kind.Number in
-        carried_before := (parameter, Constant_bindings.carried_now ctx.carried parameter) :: !carried_before;
-        Constant_bindings.carry ctx.carried parameter { literal; kind }
+        carried_before := (parameter.binding, Constant_bindings.carried_now ctx.carried parameter.binding) :: !carried_before;
+        Constant_bindings.carry ctx.carried parameter.binding { literal; kind }
     | Fresh, Some v ->
-        Hashtbl.replace fresh_parameters (Binding.to_int parameter) ();
+        Hashtbl.replace fresh_parameters (Binding.to_int parameter.binding) ();
         let r = register_variable ctx c in
         moved_into ctx r v;
-        Hashtbl.replace ctx.locals (Binding.to_int parameter) (local_of_register r)
+        Hashtbl.replace ctx.locals (Binding.to_int parameter.binding) (local_of_register r)
     | Fresh, None -> kava_bug "a Fresh argument with no value"
   in
   List.iteri bind values;
   List.iter
-    (fun (parameter, h) ->
-      match Hashtbl.find_opt ctx.locals (Binding.to_int parameter) with
-      | Some (Reference_local r) when Hashtbl.mem fresh_parameters (Binding.to_int parameter) ->
+    (fun ((parameter : Counted_tree.local), h) ->
+      match Hashtbl.find_opt ctx.locals (Binding.to_int parameter.binding) with
+      | Some (Reference_local r) when Hashtbl.mem fresh_parameters (Binding.to_int parameter.binding) ->
           Ir.text_shared ctx.ir r;
           hold_kept ctx h r
       | _ -> ())
@@ -837,36 +846,37 @@ and tested ctx test ~negated =
   let t = boolean ctx test in
   if negated then Ir.boolean_not ctx.ir t else t
 
-and declared ctx binding (initial : Counted_tree.value Counted_tree.part) (held : Counted_tree.hold option) position =
+and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.value Counted_tree.part) (held : Counted_tree.hold option) position =
+  let binding = declared_local.binding in
   match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
   | Some _ -> ()
   | None -> (
-      match Program_facts.binding_kind ctx.facts binding with
-      | Some k when class_of_kind (Some k) <> None && Hashtbl.mem ctx.globals (Binding.to_int binding) -> (
+      match Option.bind declared_local.cls class_of_class with
+      | Some _ when Hashtbl.mem ctx.globals (Binding.to_int binding) -> (
           match part_value ctx initial with Value (l, v) -> stored ctx l binding v position)
-      | Some Value_kind.Integer ->
+      | Some Integer_class ->
           let v = of_value Integers (part_value ctx initial) in
           let r = Ir.integer_variable ctx.ir in
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Integer_local r);
           stored ctx Integers binding v position
-      | Some Value_kind.Boolean ->
+      | Some Boolean_class ->
           let v = part_value ctx initial in
           let r = Ir.boolean_variable ctx.ir in
           Ir.boolean_move ctx.ir r (of_value Booleans v);
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
-      | Some k when class_of_kind (Some k) = Some Reference_class ->
+      | Some Reference_class ->
           let v = value ctx initial.run in
           let r = Ir.reference_variable ctx.ir in
           Ir.reference_move ctx.ir r (of_value References v);
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r);
           Option.iter (fun h -> hold_kept ctx h r) held;
           temporaries_dropped ctx initial.then_dropped
-      | Some Value_kind.Number ->
+      | Some Double_class ->
           let v = part_value ctx initial in
           let r = Ir.double_variable ctx.ir in
           Ir.double_move ctx.ir r (of_value Doubles v);
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
-      | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position))
+      | None -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position))
 
 and effect ctx (p : Counted_tree.value Counted_tree.part) =
   let run : Counted_tree.value =
@@ -892,15 +902,15 @@ and statement ctx (s : Counted_tree.statement) =
       temporaries_dropped ctx p.then_dropped
   | Run p -> effect ctx p
   | Declare { local; value; held; position } -> declared ctx local value held position
-  | Text_write { place = binding; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx References binding (parted ctx text value) position
-  | Text_append { place = binding; right; then_dropped; append = In_place; position } ->
+  | Text_write { place = { binding; _ }; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx References binding (parted ctx text value) position
+  | Text_append { place = { binding; _ }; right; then_dropped; append = In_place; position } ->
       let current = kept ctx References (read ctx References binding position) ~later:(Counted_tree.piece_writes right) in
       let added, made = piece ctx right in
       let appended = Ir.text_appended ctx.ir current added in
       if made then Ir.text_dropped ctx.ir added;
       stored ctx References binding appended position;
       temporaries_dropped ctx then_dropped
-  | Text_append { place = binding; right; then_dropped; append = Joined { old_held; old }; position } ->
+  | Text_append { place = { binding; _ }; right; then_dropped; append = Joined { old_held; old }; position } ->
       let current = kept ctx References (read ctx References binding position) ~later:(Counted_tree.piece_writes right) in
       if old_held then Ir.text_shared ctx.ir current;
       let joined = pieces_joined ctx (current, false) (piece ctx right) in
@@ -910,7 +920,7 @@ and statement ctx (s : Counted_tree.statement) =
   | If { test; yes; no; key } -> (
       let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
       match Counted_tree.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local key, yes.statements with
-      | Test_added, [ Run { run = Integer { form = Integer_step { place = binding; step; _ }; position = Some position; _ }; _ } ] ->
+      | Test_added, [ Run { run = Integer { form = Integer_step { place = { binding; _ }; step; _ }; position = Some position; _ }; _ } ] ->
           let c = Ir.integer_of_boolean ctx.ir (parted ctx boolean test) in
           let current = read ctx Integers binding position in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
@@ -945,8 +955,8 @@ and statement ctx (s : Counted_tree.statement) =
            let r = own_copy ctx (of_value References (of_register loaded)) in
            Ir.text_shared ctx.ir r;
            hold_kept ctx h r;
-           Hashtbl.replace ctx.locals (Binding.to_int item) (Reference_local r)
-       | None -> Hashtbl.replace ctx.locals (Binding.to_int item) (local_of_register loaded));
+           Hashtbl.replace ctx.locals (Binding.to_int item.binding) (Reference_local r)
+       | None -> Hashtbl.replace ctx.locals (Binding.to_int item.binding) (local_of_register loaded));
       block ctx body;
       ctx.loops <- List.tl ctx.loops;
       place ctx continue_label;
@@ -1100,15 +1110,6 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
     statements;
   names
 
-let class_of_class (c : Classes.t) : Ir.register_class option =
-  match c with
-  | Integer _ -> Some Integer_class
-  | Boolean -> Some Boolean_class
-  | Text -> Some Reference_class
-  | Number -> Some Double_class
-  | Array item when item_layout item <> None -> Some Reference_class
-  | Array _ | Record _ | Map _ | Set _ -> None
-
 let declared_callee (facts : Program_facts.t) (f : Counted_tree.func) : callee =
   let definition = (snd (Program_facts.Binding_table.find facts.functions f.binding)).definition in
   let parameters =
@@ -1201,11 +1202,11 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
     List.iteri
       (fun i c ->
         let local = local_of_register (Ir.parameter ctx.ir c i) in
-        Hashtbl.replace ctx.locals (Binding.to_int parameters.(i)) local)
+        Hashtbl.replace ctx.locals (Binding.to_int parameters.(i).Counted_tree.binding) local)
       f.parameters;
     List.iter
-      (fun (parameter, h) ->
-        match Hashtbl.find_opt ctx.locals (Binding.to_int parameter) with
+      (fun ((parameter : Counted_tree.local), h) ->
+        match Hashtbl.find_opt ctx.locals (Binding.to_int parameter.binding) with
         | Some (Reference_local r) ->
             Ir.text_shared ctx.ir r;
             hold_kept ctx h r

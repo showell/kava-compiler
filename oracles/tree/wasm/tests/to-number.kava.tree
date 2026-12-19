@@ -1,23 +1,23 @@
 (entry holds []
-  (declare #0@2:7 (negated 3))
-  (declare #1@3:7 9007199254740991)
+  (declare a:i64 (negated 3))
+  (declare edge:i64 9007199254740991)
   (print
     (then-drop [t1]
       (counted no-share until-statement-end t1
         (template ""
-          (of-num (math:num abs (to-number@4:24 (widened (read:int #0@2:7)))))
+          (of-num (math:num abs (to-number@4:24 (widened (read:int a:i64)))))
           " "
-          (of-num (math:num min (to-number@4:49 (widened (read:int #0@2:7))) 1.5))
+          (of-num (math:num min (to-number@4:49 (widened (read:int a:i64))) 1.5))
           " "
-          (of-num (math:num floor (to-number@4:81 (widened (read:int #0@2:7)))))
+          (of-num (math:num floor (to-number@4:81 (widened (read:int a:i64)))))
           ""))))
   (print
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-num (to-number@5:15 (widened (read:int #1@3:7))))
+          (of-num (to-number@5:15 (widened (read:int edge:i64))))
           " "
-          (of-num (-:num (to-number@5:33 (widened (read:int #1@3:7))) 1))
+          (of-num (-:num (to-number@5:33 (widened (read:int edge:i64))) 1))
           " "
-          (of-num (negated:num (to-number@5:56 (widened (read:int #1@3:7)))))
+          (of-num (negated:num (to-number@5:56 (widened (read:int edge:i64)))))
           "")))))

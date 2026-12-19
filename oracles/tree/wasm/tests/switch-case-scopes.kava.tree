@@ -1,24 +1,24 @@
-(function pick(i64): i64 parameters (#1@6:15) held []
+(function pick(i64): i64 parameters (k:i64) held []
   (body holds []
     (scope holds []
       (switch:int
-        (read:int #1@6:15)
+        (read:int k:i64)
         (case
           (equal-to 0)
           (body holds []
-            (declare #2@9:11 10)
-            (run (write:int #2@9:11 (+ (read:int #2@9:11) 1)))
-            (return releases [] (read:int #2@9:11))))
+            (declare x:i64 10)
+            (run (write:int x:i64 (+ (read:int x:i64) 1)))
+            (return releases [] (read:int x:i64))))
         (case
           (equal-to 1)
           (body holds []
-            (scope holds [] (declare #3@13:13 20) (return releases [] (read:int #3@13:13)))))
+            (scope holds [] (declare y#2:i64 20) (return releases [] (read:int y#2:i64)))))
         (case
           default
           (body holds []
             (scope holds []
-              (declare #4@17:13 30)
-              (return releases [] (+ (read:int #4@17:13) (read:int #1@6:15))))))))))
+              (declare y#3:i64 30)
+              (return releases [] (+ (read:int y#3:i64) (read:int k:i64))))))))))
 (entry holds []
   (print
     (then-drop [t1]

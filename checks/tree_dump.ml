@@ -87,9 +87,13 @@ let labels (ls : int list) : string = "labels [" ^ words (Long_lists.map string_
 
 let holds (hs : hold list) : string = "[" ^ words (Long_lists.map hold hs) ^ "]"
 
-let local (facts : Program_facts.t) (b : Binding.t) : string =
-  let n = "#" ^ string_of_int (Binding.to_int b) in
-  match Program_facts.Binding_table.find_opt facts.declarations b with Some p -> n ^ "@" ^ place p | None -> n
+let names_seen : (string, int list) Hashtbl.t = Hashtbl.create 64
+
+let local (_ : Program_facts.t) (l : local) : string =
+  let ids = Option.value ~default:[] (Hashtbl.find_opt names_seen l.name) in
+  if not (List.mem l.local ids) then Hashtbl.replace names_seen l.name (l.local :: ids);
+  let shown = if List.length ids > 1 || (ids <> [] && not (List.mem l.local ids)) then l.name ^ "#" ^ string_of_int l.local else l.name in
+  shown ^ ":" ^ match l.cls with Some c -> Classes.spelling c | None -> "?"
 
 let rec value facts (v : value) : doc =
   match v with
@@ -254,6 +258,8 @@ let function_body facts (f : function_body) : doc =
       [ block facts "body" f.body ] )
 
 let program_text (facts : Program_facts.t) (p : program) : string =
+  Hashtbl.reset names_seen;
+  ignore (Long_lists.map (function_body facts) p.functions, block facts "entry" p.entry);
   let out = Buffer.create 4096 in
   List.iter
     (fun d ->

@@ -1,91 +1,93 @@
-(function hit(boolean, boolean[], i64): boolean parameters (#9@8:14 #10@8:27 #11@8:45) held []
+(function hit(boolean, boolean[], i64): boolean parameters (ok:boolean flags#1:boolean[] i:i64) held []
   (body holds []
     (return releases []
-      (&& (read:bool #9@8:14) (item:bool (read:array boolean #10@8:27) (read:int #11@8:45))))))
-(function seen_in(boolean[]): i64 parameters (#13@14:18) held []
+      (&&
+        (read:bool ok:boolean)
+        (item:bool (read:array boolean flags#1:boolean[]) (read:int i:i64))))))
+(function seen_in(boolean[]): i64 parameters (a:boolean[]) held []
   (body holds []
-    (declare #14@15:7 0)
+    (declare seen:i64 0)
     (scope holds []
-      (declare #15@16:12 0)
+      (declare k#5:i64 0)
       (loop labels []
-        (test-first (<:int (read:int #15@16:12) 40))
+        (test-first (<:int (read:int k#5:i64) 40))
         (body holds []
-          (declare #16@17:11
+          (declare on:boolean
             (&&
-              (<:int (read:int #15@16:12) (array-length (read:array boolean #13@14:18)))
-              (item:bool (read:array boolean #13@14:18) (read:int #15@16:12))))
-          (if (read:bool #16@17:11) (then holds [] (run (step x++ #14@15:7))) (else holds [])))
-        (update (run (step x++ #15@16:12)))
+              (<:int (read:int k#5:i64) (array-length (read:array boolean a:boolean[])))
+              (item:bool (read:array boolean a:boolean[]) (read:int k#5:i64))))
+          (if (read:bool on:boolean) (then holds [] (run (step x++ seen:i64))) (else holds [])))
+        (update (run (step x++ k#5:i64)))
         no-test-after))
-    (return releases [] (read:int #14@15:7))))
+    (return releases [] (read:int seen:i64))))
 (function ends(): void parameters () held []
   (body holds []
-    (declare #17@24:9 false)
-    (declare #18@25:7 9007199254740991)
-    (if (read:bool #17@24:9) (then holds [] (run (step x++ #18@25:7))) (else holds []))
-    (declare #19@27:7 (negated 9007199254740991))
-    (if (read:bool #17@24:9) (then holds [] (run (step x-- #19@27:7))) (else holds []))
-    (declare #20@29:7 2147483647)
-    (if (read:bool #17@24:9) (then holds [] (run (step x++ #20@29:7))) (else holds []))
-    (declare #21@31:7 (negated:num 0))
-    (if (read:bool #17@24:9) (then holds [] (run (step:num x++ #21@31:7))) (else holds []))
+    (declare no:boolean false)
+    (declare x:i64 9007199254740991)
+    (if (read:bool no:boolean) (then holds [] (run (step x++ x:i64))) (else holds []))
+    (declare y:i64 (negated 9007199254740991))
+    (if (read:bool no:boolean) (then holds [] (run (step x-- y:i64))) (else holds []))
+    (declare w:i32 2147483647)
+    (if (read:bool no:boolean) (then holds [] (run (step x++ w:i32))) (else holds []))
+    (declare z:number (negated:num 0))
+    (if (read:bool no:boolean) (then holds [] (run (step:num x++ z:number))) (else holds []))
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
           (template ""
-            (of-int (read:int #18@25:7))
+            (of-int (read:int x:i64))
             " "
-            (of-int (read:int #19@27:7))
+            (of-int (read:int y:i64))
             " "
-            (of-int (read:int #20@29:7))
+            (of-int (read:int w:i32))
             " "
-            (of-num (/:num 1 (read:num #21@31:7)))
+            (of-num (/:num 1 (read:num z:number)))
             ""))))))
 (function bump(): boolean parameters () held []
-  (body holds [] (run (write:int #6@36:5 (+ (read:int #6@36:5) 1))) (return releases [] true)))
-(function stepped(boolean, i64): i64 parameters (#22@40:18 #23@40:30) held []
+  (body holds [] (run (write:int count:i64 (+ (read:int count:i64) 1))) (return releases [] true)))
+(function stepped(boolean, i64): i64 parameters (c:boolean n:i64) held []
   (body holds []
-    (declare #24@41:7 (read:int #23@40:30))
-    (if (read:bool #22@40:18) (then holds [] (run (step x++ #24@41:7))) (else holds []))
-    (return releases [] (read:int #24@41:7))))
+    (declare m:i64 (read:int n:i64))
+    (if (read:bool c:boolean) (then holds [] (run (step x++ m:i64))) (else holds []))
+    (return releases [] (read:int m:i64))))
 (entry holds []
-  (declare #1@9:7 (literal:array boolean true false true))
-  (declare #2@10:7 (literal:array boolean))
+  (declare flags#16:boolean[] (literal:array boolean true false true))
+  (declare none:boolean[] (literal:array boolean))
   (print
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-bool (call:bool hit false (read:array boolean #1@9:7) (negated 1)))
+          (of-bool (call:bool hit false (read:array boolean flags#16:boolean[]) (negated 1)))
           " "
-          (of-bool (call:bool hit false (read:array boolean #1@9:7) 3))
+          (of-bool (call:bool hit false (read:array boolean flags#16:boolean[]) 3))
           " "
-          (of-bool (call:bool hit false (read:array boolean #2@10:7) 0))
+          (of-bool (call:bool hit false (read:array boolean none:boolean[]) 0))
           " "
-          (of-bool (call:bool hit true (read:array boolean #1@9:7) 0))
+          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 0))
           " "
-          (of-bool (call:bool hit true (read:array boolean #1@9:7) 1))
+          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 1))
           " "
-          (of-bool (call:bool hit true (read:array boolean #1@9:7) 2))
+          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 2))
           ""))))
-  (declare #3@12:7 (literal:array boolean))
+  (declare grown:boolean[] (literal:array boolean))
   (scope holds []
-    (declare #12@13:10 0)
+    (declare k#19:i64 0)
     (loop labels []
-      (test-first (<:int (read:int #12@13:10) 40))
+      (test-first (<:int (read:int k#19:i64) 40))
       (body holds []
-        (run (pushed (read:array boolean #3@12:7) (===:int (% (read:int #12@13:10) 3) 0))))
-      (update (run (step x++ #12@13:10)))
+        (run (pushed (read:array boolean grown:boolean[]) (===:int (% (read:int k#19:i64) 3) 0))))
+      (update (run (step x++ k#19:i64)))
       no-test-after))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
-        (template "" (of-int (call:int seen_in (read:array boolean #3@12:7))) ""))))
+        (template "" (of-int (call:int seen_in (read:array boolean grown:boolean[]))) ""))))
   (run (call:effect ends))
-  (declare #6@36:5 0)
-  (if (call:bool bump) (then holds [] (run (step x++ #6@36:5))) (else holds []))
+  (declare count:i64 0)
+  (if (call:bool bump) (then holds [] (run (step x++ count:i64))) (else holds []))
   (print
     (then-drop [t4]
-      (counted no-share until-statement-end t4 (template "" (of-int (read:int #6@36:5)) ""))))
+      (counted no-share until-statement-end t4 (template "" (of-int (read:int count:i64)) ""))))
   (print
     (then-drop [t5]
       (counted no-share until-statement-end t5

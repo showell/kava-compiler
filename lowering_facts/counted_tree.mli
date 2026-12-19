@@ -1,6 +1,11 @@
 open Ast
 
-type local = Binding.t
+type local = {
+  local : int;
+  name : string;
+  cls : Classes.t option;
+  binding : Binding.t; (* debt q283: constants, loop spans and inlining find a local's facts by its binding until column 0's commits 4, 6 and 9 *)
+}
 
 type temporary = Temporary of int [@@unboxed]
 
@@ -178,8 +183,8 @@ val planned_step : Program_facts.t -> constant_kind:(Binding.t -> Value_kind.t o
 val inlining_plan :
   Inlining.t -> context:Inlining.context -> in_start:bool -> read_literal:(Binding.t -> Ast.expression option) -> 'form node -> Binding.t -> Inlining.plan option
 
-type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
+type limit = Constant_limit of int64 | Local_limit of Binding.t | Length_limit of Binding.t
 
-type span = { index : local; limit : limit; arrays : local list; accesses : (key * local) list; span_at : Lexer.source_position option }
+type span = { index : Binding.t; limit : limit; arrays : Binding.t list; accesses : (key * Binding.t) list; span_at : Lexer.source_position option }
 
 val loop_span : lays_out:(Kava_types.shape -> bool) -> Program_facts.t -> statement_key -> span option

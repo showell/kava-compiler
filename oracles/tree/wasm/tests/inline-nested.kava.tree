@@ -1,22 +1,24 @@
-(function g(i64, i64): i64 parameters (#3@5:12 #4@5:20) held []
-  (body holds [] (return releases [] (+ (* (read:int #3@5:12) 10) (read:int #4@5:20)))))
-(function inc(i64): i64 parameters (#5@6:14) held []
-  (body holds [] (return releases [] (+ (read:int #5@6:14) 1))))
+(function g(i64, i64): i64 parameters (a#0:i64 b#1:i64) held []
+  (body holds [] (return releases [] (+ (* (read:int a#0:i64) 10) (read:int b#1:i64)))))
+(function inc(i64): i64 parameters (a#2:i64) held []
+  (body holds [] (return releases [] (+ (read:int a#2:i64) 1))))
 (function main(): void parameters () held []
   (body holds []
-    (declare #6@8:9 3)
-    (declare #7@9:9 4)
+    (declare a#3:i64 3)
+    (declare b#4:i64 4)
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
           (template ""
-            (of-int (call:int g (read:int #6@8:9) (call:int g (read:int #6@8:9) (read:int #7@9:9))))
+            (of-int
+              (call:int g (read:int a#3:i64) (call:int g (read:int a#3:i64) (read:int b#4:i64))))
             ""))))
     (print
       (then-drop [t2]
         (counted no-share until-statement-end t2
           (template ""
-            (of-int (call:int g (call:int g (read:int #7@9:9) (read:int #6@8:9)) (read:int #6@8:9)))
+            (of-int
+              (call:int g (call:int g (read:int b#4:i64) (read:int a#3:i64)) (read:int a#3:i64)))
             ""))))
     (print
       (then-drop [t3]

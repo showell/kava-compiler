@@ -1,6 +1,11 @@
 open Ast
 
-type local = Binding.t
+type local = {
+  local : int;
+  name : string;
+  cls : Classes.t option;
+  binding : Binding.t; (* debt q283: constants, loop spans and inlining find a local's facts by its binding until column 0's commits 4, 6 and 9 *)
+}
 
 type temporary = Temporary of int [@@unboxed]
 
@@ -174,6 +179,7 @@ type breakable = { labels : int list; is_loop : bool; depth : int }
 type builder = {
   facts : Program_facts.t;
   funcs : func Program_facts.Binding_table.t;
+  locals : local Program_facts.Binding_table.t;
   counts : String_counts.t;
   mutable next : int;
   mutable temporaries : temporary list;
@@ -191,6 +197,15 @@ let held_in_block b h =
   match b.blocks with
   | holds :: _ -> holds := h :: !holds
   | [] -> refuse "a value held outside every block" None
+
+let local b name binding : local =
+  match Program_facts.Binding_table.find_opt b.locals binding with
+  | Some l -> l
+  | None ->
+      let cls = Option.bind (Program_facts.binding_shape b.facts binding) Classes.of_shape in
+      let l = { local = Program_facts.Binding_table.length b.locals; name; cls; binding } in
+      Program_facts.Binding_table.replace b.locals binding l;
+      l
 
 let is_text_binding b binding : bool = Program_facts.binding_kind b.facts binding = Some Value_kind.Text
 
@@ -334,8 +349,8 @@ and piece b (e : Ast.expression) : piece =
 and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression -> 'form common option =
  fun b build e ->
   match e with
-  | Name (_, Local { binding; _ }, _) -> Some (Read binding)
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> Some (Write { place = binding; value = build value })
+  | Name (name, Local { binding; _ }, _) -> Some (Read (local b name binding))
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ } -> Some (Write { place = local b name binding; value = build value })
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
       let callee = Program_facts.Binding_table.find b.funcs binding in
       Some (Call { callee; arguments = passed b callee arguments })
@@ -373,9 +388,9 @@ and integer_node b (e : Ast.expression) : integer =
       | Binary { operator; left; right; _ } ->
           let l = integer b left in
           node e (Arithmetic (operator, l, integer b right))
-      | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
-          node e (Integer_compound { place = binding; operator; value = integer b value })
-      | Update { target = To_name (_, Local { binding; _ }, _); step; fixity; _ } -> node e (Integer_step { place = binding; step; fixity })
+      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
+          node e (Integer_compound { place = local b name binding; operator; value = integer b value })
+      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Integer_step { place = local b name binding; step; fixity })
       | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b ~what:other_expression receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
@@ -425,9 +440,9 @@ and number_node b (e : Ast.expression) : number =
           let l = number b left in
           node e (Number_arithmetic (operator, l, number b right))
       | Binary _ -> refuse "a number (f64) operation" place
-      | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ } ->
-          node e (Number_compound { place = binding; operator; value = number b value })
-      | Update { target = To_name (_, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = binding; step; fixity })
+      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ } ->
+          node e (Number_compound { place = local b name binding; operator; value = number b value })
+      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
       | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at })
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ }; arguments; _ } ->
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
@@ -573,7 +588,8 @@ and nested_block b (s : Ast.statement) : block =
   let inner = match s with Block_statement { statements = ss; _ } -> statements b ss | s -> statement b s in
   closed b inner
 
-and text_write b (e : Ast.expression) binding : statement =
+and text_write b (e : Ast.expression) name binding : statement =
+  let place = local b name binding in
   let text_part = part b (text b ~what:"a string write of something other than a string") in
   let counted : bool = String_counts.is_counted_name b.counts binding in
   let position = match e with Assign { position; _ } -> position | _ -> refuse "a string write that is no assignment" (Ast_places.expression_place e) in
@@ -581,12 +597,12 @@ and text_write b (e : Ast.expression) binding : statement =
   | Assign { operator = Combine Add; value; _ }, Some { in_place = true; _ }
   | Assign { operator = Set; value = Binary { operator = Add; right = value; _ }; _ }, Some { in_place = true; _ } ->
       let r = text_piece_part b value in
-      Text_append { place = binding; right = fst r; then_dropped = snd r; append = In_place; position }
+      Text_append { place; right = fst r; then_dropped = snd r; append = In_place; position }
   | Assign { operator = Combine Add; value; _ }, plan ->
       let old_held : bool = String_counts.is_target_read_held b.counts e || (match plan with Some p -> p.old_held | None -> false) in
       let r = text_piece_part b value in
-      Text_append { place = binding; right = fst r; then_dropped = snd r; append = Joined { old_held; old = (if counted then Old_dropped else Old_kept) }; position }
-  | Assign { operator = Set; value; _ }, _ -> Text_write { place = binding; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
+      Text_append { place; right = fst r; then_dropped = snd r; append = Joined { old_held; old = (if counted then Old_dropped else Old_kept) }; position }
+  | Assign { operator = Set; value; _ }, _ -> Text_write { place; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
   | _ -> refuse "a compound assignment to something other than an integer or a string's `+=`" (Ast_places.expression_place e)
 
 and text_piece_part b (e : Ast.expression) =
@@ -601,7 +617,7 @@ and statement b (s : Ast.statement) : statement list =
   match s with
   | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
   | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e binding ]
+  | Expression (Assign { target = To_name (name, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e name binding ]
   | Expression e ->
       b.root <- Some e;
       [ Run (part b (value b) e) ]
@@ -609,8 +625,9 @@ and statement b (s : Ast.statement) : statement list =
       Long_lists.map
         (fun (d : Ast.declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init ->
-              let value = part b (slotted b ~widens:(Program_facts.binding_kind b.facts binding = Some Value_kind.Number)) init in
+          | Leaf (To_name (name, Local { binding; _ }, _)), Some init ->
+              let declared = local b name binding in
+              let value = part b (slotted b ~widens:(declared.cls = Some Classes.Number)) init in
               let held =
                 if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
                   let h = Hold (fresh b) in
@@ -619,7 +636,7 @@ and statement b (s : Ast.statement) : statement list =
                 end
                 else None
               in
-              Declare { local = binding; value; held; position = d.position }
+              Declare { local = declared; value; held; position = d.position }
           | _ -> refuse "a declaration other than one name with its value" (Some d.position))
         declarators
   | Declare (Self_name, _) | Throw _ | Try _ -> refused_form s
@@ -641,7 +658,7 @@ and statement b (s : Ast.statement) : statement list =
       let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
       let update = match update with Some u -> statement b (Expression u) | None -> [] in
       [ Scope (closed b (Long_lists.append init [ Loop { test_first; body; update; test_after = None; labels; key = s } ])) ]
-  | For_of { labels; pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; body; _ }
+  | For_of { labels; pattern = Leaf (To_name (name, Local { binding; _ }, _)); iterable; body; _ }
     when (match Node_kinds.natural b.facts iterable with Some (Value_kind.Array _) -> true | _ -> false) ->
       let array = part b (array b) iterable in
       let item_held = ref None in
@@ -656,7 +673,7 @@ and statement b (s : Ast.statement) : statement list =
             let inner = match body with Block_statement { statements = ss; _ } -> statements b ss | s -> statement b s in
             closed b inner)
       in
-      [ Items { array; item = binding; item_held = !item_held; body; labels } ]
+      [ Items { array; item = local b name binding; item_held = !item_held; body; labels } ]
   | For_of { pattern = Leaf _; iterable; _ } -> refuse "an item of something other than an array" (Ast_places.expression_place iterable)
   | For_of _ -> refused_form s
   | Block_statement { statements = ss; _ } ->
@@ -719,13 +736,13 @@ and statement b (s : Ast.statement) : statement list =
 let function_body b (binding, (f : Program_facts.top_function)) : function_body =
   let definition = f.definition in
   let signature = Program_facts.Binding_table.find b.funcs binding in
-  let parameters = Long_lists.mapi (fun i _ -> Binding.nth definition.base i) definition.parameters.names in
+  let parameters = Long_lists.mapi (fun i (p : parameter_name) -> local b p.name (Binding.nth definition.base i)) definition.parameters.names in
   b.returns <- signature.result;
   opened b;
   let held_parameters =
     List.filter_map
-      (fun p ->
-        if is_text_binding b p && String_counts.is_holding b.counts p then begin
+      (fun (p : local) ->
+        if is_text_binding b p.binding && String_counts.is_holding b.counts p.binding then begin
           let h = Hold (fresh b) in
           held_in_block b h;
           Some (p, h)
@@ -907,9 +924,9 @@ let inlining_plan inlining ~context ~in_start ~read_literal (e : 'form node) bin
   Inlining.plan inlining ~context ~in_start ~read_literal ~call:e.key binding given
 
 (* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
-type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
+type limit = Constant_limit of int64 | Local_limit of Binding.t | Length_limit of Binding.t
 
-type span = { index : local; limit : limit; arrays : local list; accesses : (key * local) list; span_at : Lexer.source_position option }
+type span = { index : Binding.t; limit : limit; arrays : Binding.t list; accesses : (key * Binding.t) list; span_at : Lexer.source_position option }
 
 let loop_span ~lays_out facts (s : statement_key) : span option =
   Option.map
@@ -975,7 +992,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
   match
     let funcs = Program_facts.Binding_table.create 16 in
     List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record i top)) (top_functions facts);
-    let b = { facts; funcs; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
+    let b = { facts; funcs; locals = Program_facts.Binding_table.create 64; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
     let entry = closed b (statements b read.compilers_tree.statements) in

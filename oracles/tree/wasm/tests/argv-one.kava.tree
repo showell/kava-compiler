@@ -1,12 +1,12 @@
 (entry holds []
-  (declare #0@3:7 (program-arguments:array string))
+  (declare args:string[] (program-arguments:array string))
   (print
     (then-drop [t1]
       (counted no-share until-statement-end t1
         (template ""
-          (of-int (array-length (read:array string #0@3:7)))
+          (of-int (array-length (read:array string args:string[])))
           " "
-          (item:text (read:array string #0@3:7) 2)
+          (item:text (read:array string args:string[]) 2)
           " "
-          (of-int (text-length (item:text (read:array string #0@3:7) 2)))
+          (of-int (text-length (item:text (read:array string args:string[]) 2)))
           "")))))

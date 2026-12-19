@@ -169,13 +169,15 @@ let is_exported facts : bool = facts.exports <> []
 
 let is_comparator facts binding : bool = Binding_table.mem facts.comparators binding
 
-let binding_kind facts binding =
+let binding_shape facts binding : Kava_types.shape option =
   match Binding_table.find_opt facts.declarations binding with
   | None -> None
   | Some position -> (
       match Typing_facts.Position_map.find_opt position facts.typing.binding_shapes with
-      | Some shape -> Value_kind.of_shape shape
-      | None -> Option.bind (Binding_table.find_opt facts.comparator_parameters binding) Value_kind.of_shape)
+      | Some shape -> Some shape
+      | None -> Binding_table.find_opt facts.comparator_parameters binding)
+
+let binding_kind facts binding = Option.bind (binding_shape facts binding) Value_kind.of_shape
 
 let parameter_kinds (f : top_function) =
   match f.signature with
