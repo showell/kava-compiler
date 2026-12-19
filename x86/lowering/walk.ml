@@ -313,6 +313,7 @@ and effect_call ctx (e : Counted_tree.effect) =
   placed ctx e;
   match e.form with Effect_call { callee; arguments } -> ignore (call ctx e callee arguments)
 
+(* debt q280: the forms every class shares lower through the register sum and an as_* projection *)
 and common : 'form. context -> 'form Counted_tree.node -> Ir.register_class -> (context -> 'form Counted_tree.node -> value) -> 'form Counted_tree.common -> value =
  fun ctx e class_of lower c ->
   match c with
@@ -1074,6 +1075,7 @@ and switch_cases : 'form. context -> Counted_tree.temporary list -> ('form Count
 
 type program = { functions : (string * Ir.graph) list; entry : Ir.graph; words : string list }
 
+(* debt q279: top_level_names, declared_callee and unknown_builtins_refused read the AST before the tree is built *)
 let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
   let names = Hashtbl.create 16 in
   List.iter

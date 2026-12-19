@@ -1,6 +1,6 @@
 -- scripts/no_comments_lint.shale: no tracked OCaml file holds a comment
--- (Steve 12-18: "A module's contract is its types."). From the
--- repository's root:
+-- (Steve 12-18: "A module's contract is its types."), but a debt marker.
+-- From the repository's root:
 --
 --   shale scripts/no_comments_lint.shale
 --
@@ -8,17 +8,45 @@
 -- .mli. The check lexes each file with OCaml's own lexer and fails naming
 -- each comment's file and line: delete the comment, and say what it said
 -- in a type or a name.
+--
+-- The one exception is a debt marker, `(* debt q279: what it is, what
+-- deletes it *)` (Steve 12-19: during the counted tree's transition "we
+-- can re-allow comments temporarily"). A marker names a queue item, and
+-- this lint fails when that item is no longer open in the private queue
+-- (build:queue/queue.txt), so a debt outlives its item by no commit. The
+-- exception goes when q279, the transition's ledger, closes.
 
 const WHO = "scripts/no_comments_lint.shale"
+const QUEUE = "build:queue/queue.txt"
 
 function main()
   must(run({dune_exe(), "build", "--root", ".", "./checks/no_comments.exe"}, {timeout_ms = 300000, tail = 30}))
   local files = lines(trim(must(run({"git", "ls-files", "*.ml", "*.mli"}, {timeout_ms = 30000, whole = 1000000})).out))
   local argv = {dune_exe(), "exec", "--root", ".", "--no-build", "./checks/no_comments.exe", "--"}
   for f in files do push(argv, f) end
-  local r = run(argv, {timeout_ms = 120000, tail = 300})
+  local r = run(argv, {timeout_ms = 120000, whole = 1000000})
   print(trim(r.out))
   if r.code ~= 0 then fail(WHO .. ": an OCaml file holds a comment (above)") end
+  local ids = {}
+  for line in lines(trim(r.out)) do
+    local w = words(line)
+    if #w == 3 and w[1] == "debt" then push(ids, w[2]) end
+  end
+  if #ids == 0 then return end
+  if not exists(QUEUE) then fail(WHO .. ": " .. #ids .. " debt markers, and no queue at " .. QUEUE .. " to hold them to") end
+  local open = {}
+  for line in lines(read(QUEUE)) do
+    local w = words(line)
+    if #w >= 2 and w[1] == "##" then open[w[2]] = true end
+  end
+  local closed = 0
+  for id in ids do
+    if not has_key(open, id) then
+      print("debt marker names " .. id .. ", which is not open in the queue: delete the debt or the marker")
+      closed = closed + 1
+    end
+  end
+  if closed > 0 then fail(WHO .. ": " .. closed .. " debt markers name closed queue items (above)") end
 end
 
 main()

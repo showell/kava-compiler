@@ -49,7 +49,9 @@ never guesses.
 
 **An obligation is stated once, as a type beside the facts it protects,
 and may have several encodings.** OCaml holds no comments (Steve, 12-18:
-"A module's contract is its types"), so the statement is a type every
+"A module's contract is its types") but debt markers, `(* debt qNNN: ... *)`,
+each naming an open queue item, while the counted tree's transition lasts
+(Steve, 12-19), so the statement is a type every
 layer that must meet it matches. How it is met belongs to
 each layer, so two backends may meet one obligation two different ways.
 That is not duplication. Backend independence (the middle holds intent,

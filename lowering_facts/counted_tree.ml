@@ -872,6 +872,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
   block p.entry;
   List.rev !found
 
+(* debt q279: lookups by key (node_key, Key_table, planned, planned_step, inlining_plan), each deleted when its fact moves onto the node *)
 let node_key (e : Ast.expression) : key = e
 
 module Key_table = Program_facts.Node_table
@@ -885,6 +886,7 @@ let inlining_plan inlining ~context ~in_start ~read_literal (e : 'form node) bin
   let given = match e.key with Call { arguments; _ } -> arguments | _ -> [] in
   Inlining.plan inlining ~context ~in_start ~read_literal ~call:e.key binding given
 
+(* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
 type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
 
 type span = { index : local; limit : limit; arrays : local list; accesses : (key * local) list; span_at : Lexer.source_position option }
