@@ -45,7 +45,7 @@ let reason_text = function
   | Unknown_call -> "an unknown call"
 
 let kava_fault what = invalid_arg ("Escapes: kava's fault: " ^ what)
-let refused_form what = Facts_refusal.refuse what
+let refused_form ?at what = Facts_refusal.refuse ?at what
 
 let flag_top = 1
 let flag_unknown = 2
@@ -322,7 +322,7 @@ let elements_walked arguments ~each =
     (fun number argument ->
       match argument with
       | Single a -> each number a
-      | Spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
+      | Spread (_, p) -> refused_form ~at:p "a spread")
     arguments
 
 let rec value st u (e : expression) : int option =
@@ -420,10 +420,10 @@ and plain_value st u (e : expression) : int option =
       receiver_written st u e ~receiver ~r ~position:(Some position) ~growth_site:None Receiver_writes.item_store;
       plain st right Use_stored;
       v
-  | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
+  | Assign { position; _ } -> refused_form ~at:position "an assignment"
   | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver); None
   | Update { target = To_name _; _ } -> None
-  | Update { position; _ } -> refused_form (Printf.sprintf "a step of an item (line %d)" position.line)
+  | Update { position; _ } -> refused_form ~at:position "a step of an item"
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
   | Member { receiver = Name ("Math", Global _, _); _ } -> None
   | Member { receiver; key = "length"; _ } when not (is_heap_value facts e) -> ignore (value st u receiver); None
@@ -449,7 +449,7 @@ and plain_value st u (e : expression) : int option =
       List.iter
         (function
           | Field { value = item; _ } -> ignore (value st u item); plain st item Use_stored
-          | Object_spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
+          | Object_spread (_, p) -> refused_form ~at:p "a spread")
         parts;
       None
   | Object_lit (parts, _) ->
@@ -460,7 +460,7 @@ and plain_value st u (e : expression) : int option =
           | Field { key; value = item } ->
               Option.iter (fun v -> stored st v n ~key) (value st u item);
               plain st item Use_stored
-          | Object_spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
+          | Object_spread (_, p) -> refused_form ~at:p "a spread")
         parts;
       Some n
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
@@ -554,12 +554,12 @@ and plain_value st u (e : expression) : int option =
           | None -> ());
       answer
   | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ -> refused_form "an optional form"
-  | Function f -> refused_form (Printf.sprintf "a function value (line %d)" f.position.line)
-  | Destructure (_, _, p) -> refused_form (Printf.sprintf "a destructuring (line %d)" p.line)
+  | Function f -> refused_form ~at:f.position "a function value"
+  | Destructure (_, _, p) -> refused_form ~at:p "a destructuring"
   | New (_, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
-  | New (_, _, p) -> refused_form (Printf.sprintf "`new` (line %d)" p.line)
+  | New (_, _, p) -> refused_form ~at:p "`new`"
   | Instance _ -> refused_form "a class instance"
-  | Instance_of (_, _, _, p) -> refused_form (Printf.sprintf "`instanceof` (line %d)" p.line)
+  | Instance_of (_, _, _, p) -> refused_form ~at:p "`instanceof`"
 
 let rec statement st u (s : statement) =
   match s with
@@ -582,7 +582,7 @@ and collection_walk st u ({ pattern; body; position = at; _ } : for_of_loop) (wa
        | (Keys | Items), Some t, _ -> bound t key_field
        | Values, Some t, _ -> bound t ""
        | Entries, _, Some (k, v) -> bound k key_field; bound v ""
-       | _ -> refused_form (Printf.sprintf "a walk of a Map or a Set into a pattern (line %d)" at.line));
+       | _ -> refused_form ~at:at "a walk of a Map or a Set into a pattern");
       statement st u body
 
 and plain_statement st u (s : statement) =
@@ -598,10 +598,10 @@ and plain_statement st u (s : statement) =
               let v = value st u init in
               direct st init Use_bound ~is_known:true ~is_top_target:(u = 0 && Program_facts.Binding_table.mem st.facts.top_level binding);
               ignore (joined st (binding_node st u binding) v)
-          | _ -> refused_form (Printf.sprintf "a declaration that binds no one name (line %d)" d.position.line))
+          | _ -> refused_form ~at:d.position "a declaration that binds no one name")
         declarators
   | Function_declaration { definition; _ } ->
-      if u <> 0 then refused_form (Printf.sprintf "a function declared inside a function (line %d)" definition.position.line)
+      if u <> 0 then refused_form ~at:definition.position "a function declared inside a function"
   | If (test, yes, no) -> ignore (value st u test); statement st u yes; statement st u no
   | While { test; body; _ } -> ignore (value st u test); statement st u body
   | For { init; test; update; body; _ } ->
@@ -617,7 +617,7 @@ and plain_statement st u (s : statement) =
        | Some r, Some x -> union st x (if Node_kinds.natural st.facts iterable = Some Value_kind.Text then r else contents_class st r ~key:"")
        | _ -> ());
       statement st u body
-  | For_of { position; _ } -> refused_form (Printf.sprintf "a for-of into a pattern (line %d)" position.line)
+  | For_of { position; _ } -> refused_form ~at:position "a for-of into a pattern"
   | Block_statement { statements; _ } -> List.iter (statement st u) statements
   | Return Undefined -> ()
   | Return e ->
@@ -632,7 +632,7 @@ and plain_statement st u (s : statement) =
           Option.iter (fun e -> ignore (value st u e)) case.test;
           List.iter (statement st u) case.statements)
         cases
-  | Throw (_, p) -> refused_form (Printf.sprintf "throw (line %d)" p.line)
+  | Throw (_, p) -> refused_form ~at:p "throw"
   | Try _ -> refused_form "try"
   | Labelled _ -> refused_form "a label on a statement that is not a loop"
 
@@ -718,7 +718,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
          (fun key (h : Ownership_facts.handover) ->
            if not (Hashtbl.mem st.met key) then
              match h.into with
-             | Thrown | Unpacked | Captured -> refused_form (Printf.sprintf "the handover of `%s` (line %d)" h.name h.at.line)
+             | Thrown | Unpacked | Captured -> refused_form ~at:h.at (Printf.sprintf "the handover of `%s`" h.name)
              | Own_argument _ | Returned | Stored | Bound _ | Printed ->
                  kava_fault (Printf.sprintf "the handover of `%s` at line %d, which the walk never met" h.name h.at.line))
          st.handovers

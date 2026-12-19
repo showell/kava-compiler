@@ -61,13 +61,13 @@ let () =
           | Kava_refused why -> incr differ; Printf.printf "DIFFER %s: kava refused it: %s\n" program why
           | Lowering_refused refusal ->
               incr refused;
+              let place = match refusal.position with Some p -> Printf.sprintf "%d:%d" p.line p.column | None -> "-" in
               verdicts :=
-                Printf.sprintf "%s\trefused by %s\t%s\n" program (X86_lowering.Refusals.layer_word refusal.layer)
-                  (X86_lowering.Program_executable.refusal_text refusal)
+                Printf.sprintf "%s\trefused\t%s\t%s\t%s\n" (Corpus.key program) (X86_lowering.Refusals.layer_word refusal.layer) place refusal.what
                 :: !verdicts
           | Compiled ({ bytes; _ } as x86) ->
               incr census_compared;
-              verdicts := (program ^ "\tcompiled\n") :: !verdicts;
+              verdicts := (Corpus.key program ^ "\tcompiled\n") :: !verdicts;
               (match census_differences ~file:(Filename.basename program) text x86 with
                | [] -> ()
                | found -> incr census_differ; List.iter (fun d -> Printf.printf "CENSUS DIFFERS %s: %s\n" program d) found);

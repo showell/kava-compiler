@@ -124,8 +124,9 @@ by both backends' compares.
   Checked: a check that can fire, written at its operation; kept: a trap
   that can't fire on its proved kind.
 - `wasm/lowering_refused.txt`: each program wasm's lowering refuses, with
-  why. `wasm/x86_verdicts.txt`: x86's verdict on every program, `compiled`
-  or `refused by` the layer that refused it (`band`, the tree's builder and
-  the lowering facts, or `x86`) with why. Both are held byte for byte;
+  why. `wasm/x86_verdicts.txt`: x86's verdict on every program, one line of
+  tab-separated columns: the program's key, then `compiled`, or `refused`,
+  the layer that refused it (`band`: the tree's builder and the lowering
+  facts; `x86`: its walk), `line:column` (`-` for none) and why. Both are held byte for byte;
   gates_derived.shale counts the RUNS and CENSUS lines from them. A deliberate change takes the
   compare's new file.

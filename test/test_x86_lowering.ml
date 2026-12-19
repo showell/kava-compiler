@@ -263,8 +263,8 @@ let () =
     "8589934592\nkava: i64 overflow: `*` (pin.kava, line 4, column 17)\n[exit 1]";
   same "a function with a string parameter prints it" (ran "function f(s: string): void { print_line(`${s}`); }\nf(\"a\");") "a\n[exit 0]";
   same "refused: a function with a number parameter"
-    (refused_with "function f(x: Map<string, i64>): void { print_line(`${x.size}`); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
-    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)";
+    (refused_with "function f(x: Map<string, i64>): void { print_line(`${x.size}`); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them")
+    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them";
   same "near miss: a function with an integer parameter" (ran "function f(i: i64): void { print_line(`${i}`); }\nf(3);") "3\n[exit 0]";
   let extra = "a call with other than one argument for each parameter" in
   let typing_extra at = "kava refused: type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (" ^ at ^ ")" in
@@ -275,7 +275,7 @@ let () =
     (typing_extra "line 2, column 64");
   same "near miss: one argument each" (ran "let one: i64 = 1;\nfunction f(a: i64): i64 { if (a > 5) return a; return f(a + 1); }\nprint_line(`${f(one)}`);") "6\n[exit 0]";
   same "refused: a rest parameter"
-    (refused_with "function f(...xs: i64[]): i64 { return 0; }\nprint_line(`${1}`);" "a function's rest parameter (X3)") "not compiled yet: a function's rest parameter (X3)";
+    (refused_with "function f(...xs: i64[]): i64 { return 0; }\nprint_line(`${1}`);" "a function's rest parameter") "not compiled yet: a function's rest parameter";
   same "near miss: an i64 parameter" (ran "function f(x: i64): i64 { return 0; }\nlet k: i64 = 1;\nprint_line(`${k}`);") "1\n[exit 0]";
   same "refused: a function with no signature"
     (refused_with "function f(a) { return a; }\nprint_line(`${1}`);" "a function with no signature (no type written on its parameters or result)")
@@ -339,15 +339,15 @@ let () =
     (ran "let a: i32 = -2147483648;\nprint_line(`${Math.abs(a)}`);") "kava: i32 overflow: `Math.abs` (pin.kava, line 2, column 15)\n[exit 1]";
   same "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrapI32(a)} ${wrapI32(b)}`);") "1 -2147483648\n[exit 0]";
-  same "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nprint_line(`${wrapI32(z)}`);" "wrapI32 of a number (f64) (X3)")
-    "not compiled yet: wrapI32 of a number (f64) (X3)";
+  same "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nprint_line(`${wrapI32(z)}`);" "wrapI32 of a number (f64)")
+    "not compiled yet: wrapI32 of a number (f64)";
   same "refused before any kind is asked: a global builtin x86 doesn't compile (typing proves no shape for its call)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
     "not compiled yet: a call of isNaN|not compiled yet: Number.isFinite";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
   same "near miss: divTrunc" (ran "let a: i64 = 7;\nprint_line(`${divTrunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
-    (refused_with "let a: i64 = 7;\nMath.sign(toNumber(a));" "Math.sign") "not compiled yet: Math.sign";
+    (refused_with "let a: i64 = 7;\nMath.sign(toNumber(a));" "a call of Math.sign") "not compiled yet: a call of Math.sign";
   same "toI32 of an i64 narrows it, checked; past i32 its value printed"
     (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nprint_line(`${toI32(a)}`);\nprint_line(`${toI32(b)}`);")
     "7\nkava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 15)\n[exit 1]";
@@ -355,8 +355,8 @@ let () =
   same "near miss: a string literal printed" (ran "let one: i64 = 1;\nprint_line(`a ${one} ${true}`);") "a 1 true\n[exit 0]";
   same "a function's string result prints" (ran "function s(): string { return \"a\"; }\nprint_line(`${s()}`);") "a\n[exit 0]";
   same "refused: a function's result of a kind other than an integer, a boolean, a string or a number"
-    (refused_with "function s(): Map<string, i64> { return new Map(); }\nprint_line(`${s().size}`);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
-    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)";
+    (refused_with "function s(): Map<string, i64> { return new Map(); }\nprint_line(`${s().size}`);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them")
+    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them";
   same "near miss: an integer result" (ran "function s(): i64 { return 1; }\nprint_line(`x ${s()}`);") "x 1\n[exit 0]";
   same "a void call's value printed: typing refuses it (Typing_texts.void_value_refusal)"
     (ran "function a(): void { }\nprint_line(`${a()}`);")

@@ -14,14 +14,13 @@
 --
 -- - a program whose verdict in oracles/wasm/x86_verdicts.txt became a
 --   refusal (or a new program refused) with no message line starting
---   "Refused for now:" that names the program (its path under
---   oracles/wasm/programs/) and the queue item that restores it (qNNN);
+--   "Refused for now:" that names the program (its key, the verdict line's
+--   first column) and the queue item that restores it (qNNN);
 -- - a changed tree dump (oracles/tree/) not named after the message's
 --   "Expected:" line.
 
 const WHO = "scripts/commit_check.shale"
 const VERDICTS = "oracles/wasm/x86_verdicts.txt"
-const PROGRAMS = "oracles/wasm/programs/"
 
 -- A file's text at a revision, or "" where it doesn't exist.
 function shown(revision, path)
@@ -35,7 +34,7 @@ function refusals(text)
   local refused = {}
   for l in lines(text) do
     local fields = split(l, "\t")
-    if #fields >= 2 and starts_with(fields[2], "refused") then refused[fields[1]] = true end
+    if #fields >= 2 and fields[2] == "refused" then refused[fields[1]] = true end
   end
   return refused
 end
@@ -69,16 +68,14 @@ function main()
       if held_before == "" then print("first listing of " .. VERDICTS .. ": its refusals aren't new") end
       for l in lines(shown(commit, VERDICTS)) do
         local fields = split(l, "\t")
-        if held_before ~= "" and #fields >= 3 and starts_with(fields[2], "refused") and not has_key(before, fields[1]) then
+        if held_before ~= "" and #fields == 5 and fields[2] == "refused" and not has_key(before, fields[1]) then
           local key = fields[1]
-          local under = re_find(key, "^" .. PROGRAMS .. "(.*)$")
-          if under ~= nil then key = under.groups[1] end
           local said = false
           for line in refused_for_now do
             if contains(line, key) and re_find(line, "q[0-9]+") ~= nil then said = true end
           end
           if not said then
-            print("new refusal with no 'Refused for now:' line naming " .. key .. " and its qNNN: " .. fields[2] .. ": " .. fields[3])
+            print("new refusal with no 'Refused for now:' line naming " .. key .. " and its qNNN: refused by " .. fields[3] .. " at " .. fields[4] .. ": " .. fields[5])
             problems = problems + 1
           end
         end

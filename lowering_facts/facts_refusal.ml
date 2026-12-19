@@ -1,3 +1,3 @@
-exception Refused of string
+exception Refused of { what : string; position : Lexer.source_position option }
 
-let refuse what = raise (Refused what)
+let refuse ?at what = raise (Refused { what; position = at })

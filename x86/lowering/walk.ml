@@ -132,7 +132,7 @@ let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
 let array_layout (a : Counted_tree.array) : Ir.item_layout * Ir.register_class =
   match item_layout a.form.items with
   | Some l -> l
-  | None -> refuse "an array of items other than i64s, numbers, strings, booleans or such arrays (X3)" a.position
+  | None -> refuse "an array of items other than i64s, numbers, strings, booleans or such arrays" a.position
 
 let fits_int32 (n : int64) : bool = Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n (Int64.of_int32 Int32.max_int) <= 0
 
@@ -691,7 +691,7 @@ and math ctx key (arguments : Counted_tree.integer list) position : whole =
           Int d
       | None -> Int d)
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
-  | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
+  | _ -> refuse ("a call of Math." ^ key ^ " on integers") (Some position)
 
 and math_number ctx key (arguments : Counted_tree.number list) position : Ir.double =
   let values = evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Number a) arguments) in
@@ -746,7 +746,7 @@ and math_number ctx key (arguments : Counted_tree.number list) position : Ir.dou
   | "ceil", [ a ] -> ceiled a
   | "round", [ a ] -> rounded a
   | ("min" | "max"), first :: rest -> List.fold_left picked first rest
-  | _ -> refuse ("Math." ^ key ^ " of numbers") (Some position)
+  | _ -> refuse ("a call of Math." ^ key ^ " on numbers") (Some position)
 
 and item_checked ctx position ~stored a i =
   let operation : Trap.item_operation = if stored then Stored else Indexed in
@@ -864,7 +864,7 @@ and declared ctx binding (initial : Counted_tree.value Counted_tree.part) (held 
           let r = Ir.double_variable ctx.ir in
           Ir.double_move ctx.ir r (of_value Doubles v);
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
-      | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some position))
+      | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position))
 
 and effect ctx (p : Counted_tree.value Counted_tree.part) =
   let run : Counted_tree.value =
@@ -1103,7 +1103,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   let position = Some definition.position in
   (match definition.parameters.binding with
    | Plain -> ()
-   | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter (X3)" position
+   | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter" position
    | Patterned { rest = None; _ } -> refuse "a function's parameter pattern or default" position);
   let f = snd (Program_facts.Binding_table.find facts.functions binding) in
   let signature = match f.signature with Some s -> s | None -> refuse "a function with no signature (no type written on its parameters or result)" position in
@@ -1112,7 +1112,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
-        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some p.position))
+        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.position))
       (Long_lists.combine kinds definition.parameters.names)
   in
   let result =
@@ -1121,7 +1121,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
     | Value shape -> (
         match class_of_kind (Value_kind.of_shape shape) with
         | Some c -> Some c
-        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" position)
+        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" position)
   in
   { label = definition.name; parameters; result }
 
@@ -1142,7 +1142,7 @@ let unknown_builtins_refused (statements : statement list) =
       | Tree_nodes.An_expression (Call { callee; _ }) when is_print_line callee -> ()
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
         when not (List.mem key math_methods) ->
-          refuse ("Math." ^ key) (Some at)
+          refuse ("a call of Math." ^ key) (Some at)
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name (owner, (Global _ | Undeclared), _); key; position = at; _ }; _ })
         when owner <> "Math" ->
           refuse (owner ^ "." ^ key) (Some at)

@@ -209,8 +209,7 @@ let counting b (action : String_counts.action) : counted option =
 let callee_text (callee : Ast.expression) : string =
   match callee with
   | Name (name, _, _) -> "a call of " ^ name
-  | Member { receiver = Name (owner, _, _); key; _ } -> "a call of " ^ owner ^ "." ^ key
-  | Member { key; _ } -> "a call of a value's method " ^ key
+  | Member { key; _ } -> "a call of the method " ^ key
   | _ -> "a call of a function value"
 
 let other_expression = "an expression other than an integer's or a boolean's"
@@ -378,7 +377,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
           match classified b a with
           | Some Integer_class -> node e (Wrapped { value = integer_node b a; at })
-          | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
+          | _ -> refuse "wrapI32 of a number (f64)" (Some at))
       | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
           let width : Kava_integers.integer_type = if name = "toI32" then I32 else I64 in
           let source =
@@ -507,18 +506,18 @@ and slice_end b ~at (e : Ast.expression) : slice_end =
   match literal e, classified b e with
   | Some n, _ -> Literal_end n
   | None, Some Integer_class -> Integer_end (integer_node b e)
-  | None, _ -> refuse "a string's slice of a number's end (X3)" (Some at)
+  | None, _ -> refuse "a string's slice of a number's end" (Some at)
 
 and array_node b items (e : Ast.expression) : array =
   let array_made made = node e { items; made } in
   match e with
-  | Conditional _ -> refuse "a conditional of something other than integers, booleans, strings or numbers (X3)" (Ast_places.expression_place e)
+  | Conditional _ -> refuse "a conditional of something other than integers, booleans, strings or numbers" (Ast_places.expression_place e)
   | _ -> (
       match common b (array b) e with
       | Some c -> array_made (Array_common c)
       | None -> (
           match e with
-          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b (Value_kind.of_shape items)) (singles "an array literal with a spread (X3)" elements)))
+          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b (Value_kind.of_shape items)) (singles "an array literal with a spread" elements)))
           | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> array_made Program_arguments
           | _ -> unbuilt e))
 
