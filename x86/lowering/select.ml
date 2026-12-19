@@ -401,6 +401,8 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 let d = Ir.reference_number d and l = string_label s in
                 emit (instruction ~defs:[ d ] (fun m -> Lea (m d, Rip_label l)))
             | Reference_move (d, s) -> emit (move (Ir.reference_number d) (Ir.reference_number s))
+            | Word_of_reference (d, s) -> emit (move (Ir.integer_number d) (Ir.reference_number s))
+            | Reference_of_word (d, s) -> emit (move (Ir.reference_number d) (Ir.integer_number s))
             | Print_line v ->
                 let v = Ir.reference_number v in
                 emit (into_fixed Register.Rdi v);

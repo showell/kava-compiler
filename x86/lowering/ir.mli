@@ -110,6 +110,8 @@ type instruction = private
   | Double_sqrt of double * double
   | Double_single of double * double
   | Double_of_text of double * reference
+  | Word_of_reference of integer * reference
+  | Reference_of_word of reference * integer
   | Double_remainder of double * double * double
   | Text_shared of reference
   | Text_dropped of reference
@@ -228,6 +230,8 @@ val double_of_bits : t -> integer -> double
 val double_sqrt : t -> double -> double
 val double_single : t -> double -> double
 val double_of_text : t -> reference -> double
+val word_of_reference : t -> reference -> integer
+val reference_of_word : t -> integer -> reference
 val double_remainder : t -> double -> double -> double
 
 val text_shared : t -> reference -> unit

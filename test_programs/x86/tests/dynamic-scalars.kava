@@ -2,13 +2,20 @@
 // dynamic, and so is what is computed from it, a local it starts and a
 // result that returns one, through a call too (docs/BAND.md, gradual
 // typing); a conditional whose arms differ is dynamic. The band builds
-// each as Dynamic, boxing a typed value where it enters; x86 refuses a
-// dynamic value until column 1's fold.
+// each as Dynamic, boxing a typed value where it enters. A string reaches
+// ToNumber only as a sign and up to 15 digits (Number(text)'s stop), so the
+// strings here meet +, ===, < of two strings and truth.
 function show(a, b) {
   const sum = a + b;
   print_line(`${sum} ${a - b} ${-a} ${a === b} ${a < b} ${!a}`);
   print_line(sum);
   return sum;
+}
+function joined(a, b) {
+  const both = a + b;
+  print_line(`${both} ${a === b} ${a < b} ${!a} ${a + 1}`);
+  print_line(both);
+  return both;
 }
 function either(a, b) {
   if (a) return a || b;
@@ -31,9 +38,12 @@ function pick(c) {
 }
 function main(z) {
   show(z, 2);
-  show("x", 1);
   show(true, 0.5);
-  print_line(`${show(null, undefined)} ${either(0, "y")} ${either("a", 2)} ${counted(2.5)}`);
+  show(-0, -0);
+  joined("x", "y");
+  joined("", "b");
+  joined("b", "b");
+  print_line(`${show(null, undefined)} ${either(0, "y")} ${either("a", 2)} ${counted(2.5)} ${joined(z, "7")}`);
   print_line(`${passed(z)} ${pick(z)} ${pick(0)}`);
 }
 const one: i64 = 1;

@@ -176,9 +176,7 @@ let class_of_class (c : Classes.t) : Ir.register_class option =
   | Array item when item_layout item <> None -> Some Reference_class
   | Array _ | Record _ | Map _ | Set _ -> None
 
-let dynamic_refusal = "a dynamic value (x86 folds Dynamic in column 1's last commit, q283)"
-
-let class_of_held (h : Counted_tree.held) : Ir.register_class option = match h with Static c -> class_of_class c | Dynamic -> None
+let class_of_held (h : Counted_tree.held) : Ir.register_class option = match h with Static c -> class_of_class c | Dynamic -> Some Integer_class
 
 let array_layout (a : Counted_tree.array) : Ir.item_layout * Ir.register_class =
   match item_layout a.form.items with
@@ -364,7 +362,84 @@ let rec value ctx (v : Counted_tree.value) : value =
   | Text e -> Value (References, text ctx e)
   | Array e -> Value (References, array ctx e)
   | Effect _ -> refuse "a value of a function with no result" ctx.place
-  | Dynamic _ -> refuse dynamic_refusal ctx.place
+  | Dynamic e -> Value (Integers, Int (dynamic ctx e))
+
+and dynamic_called ctx name (arguments : Ir.register list) (c : Ir.register_class) : Ir.register =
+  match Ir.call ctx.ir name arguments ~result:(Some c) with Some r -> r | None -> kava_bug (name ^ " with no result")
+
+and dynamic_number ctx (w : Ir.integer) : Ir.double =
+  match dynamic_called ctx Dynamic_runtime.number_name [ Integer_register w ] Double_class with Double_register d -> d | _ -> kava_bug "rt.dyn_number's class"
+
+and dynamic_truth ctx (w : Ir.integer) : Ir.boolean =
+  match dynamic_called ctx Dynamic_runtime.truth_name [ Integer_register w ] Boolean_class with Boolean_register b -> b | _ -> kava_bug "rt.dyn_truth's class"
+
+and dynamic_text ctx (w : Ir.integer) : Ir.reference =
+  match dynamic_called ctx Dynamic_runtime.text_name [ Integer_register w ] Reference_class with Reference_register r -> r | _ -> kava_bug "rt.dyn_text's class"
+
+and boxed ctx (v : Counted_tree.value) : Ir.integer =
+  match v with
+  | Integer e -> Ir.double_bits ctx.ir (widened ctx (integer ctx e))
+  | Number e -> Dynamic_runtime.box_number ctx.ir (number ctx e)
+  | Boolean e -> Dynamic_runtime.box_boolean ctx.ir (boolean ctx e)
+  | Text e ->
+      let r = text ctx e in
+      (match e.form with Counted ({ kept = Given_to_its_place; _ }, _) -> () | _ -> Ir.text_shared ctx.ir r);
+      Dynamic_runtime.box_text ctx.ir r
+  | Dynamic e -> dynamic ctx e
+  | Array _ -> refuse "an array as a dynamic value (column 3)" ctx.place
+  | Effect _ -> refuse "a value of a function with no result" ctx.place
+
+and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
+  placed ctx d;
+  let ir = ctx.ir in
+  let operated (operator : binary_operator) a b =
+    let name =
+      match operator with
+      | Add -> Dynamic_runtime.add_name
+      | Subtract -> Dynamic_runtime.arithmetic_name Double_subtract
+      | Multiply -> Dynamic_runtime.arithmetic_name Double_multiply
+      | Divide -> Dynamic_runtime.arithmetic_name Double_divide
+      | Remainder -> Dynamic_runtime.remainder_name
+      | _ -> refuse "a dynamic operator other than + - * / % (ToInt32's comes with a site that needs it)" (Some (node_place d))
+    in
+    match dynamic_called ctx name [ Integer_register a; Integer_register b ] Integer_class with Integer_register w -> w | _ -> kava_bug (name ^ "'s class")
+  in
+  match d.form with
+  | Boxed v -> boxed ctx v
+  | Dynamic_common c -> as_integer ctx (common ctx d Integers (fun ctx x -> Int (dynamic ctx x)) c)
+  | Undefined_value -> Ir.constant ir Dynamic_runtime.undefined_word
+  | Null_value -> Ir.constant ir Dynamic_runtime.null_word
+  | Dynamic_unary (Negate, x) -> Dynamic_runtime.box_number ir (Ir.double_negated ir (dynamic_number ctx (dynamic ctx x)))
+  | Dynamic_unary (Plus, x) -> Dynamic_runtime.box_number ir (dynamic_number ctx (dynamic ctx x))
+  | Dynamic_unary _ -> refuse "a dynamic unary operator other than - and + (ToInt32's comes with a site that needs it)" (Some (node_place d))
+  | Dynamic_binary (operator, left, right) ->
+      let a = as_integer ctx (kept ctx Integers (Int (dynamic ctx left)) ~later:(Counted_tree.writes right)) in
+      operated operator a (dynamic ctx right)
+  | Dynamic_logical { operator; left; right } ->
+      let a = dynamic ctx left in
+      let result = Ir.integer_variable ir in
+      Ir.move ir result a;
+      let t = dynamic_truth ctx a in
+      let evaluated = Ir.new_label ir and after = Ir.new_label ir in
+      (match operator with
+       | And -> Ir.terminate ir (Branch (t, evaluated, after))
+       | Or -> Ir.terminate ir (Branch (t, after, evaluated))
+       | Nullish -> kava_bug "a dynamic ?? the band builds no form for");
+      Ir.place ir evaluated ~depth:ctx.depth;
+      Ir.move ir result (parted ctx dynamic right);
+      place ctx after;
+      result
+  | Dynamic_compound { place = { local = local_id; _ }; operator; value } ->
+      let current = as_integer ctx (kept ctx Integers (read ctx Integers local_id (node_place d)) ~later:(Counted_tree.writes value)) in
+      let w = operated operator current (dynamic ctx value) in
+      stored ctx Integers local_id (Int w) (node_place d);
+      w
+  | Dynamic_step { place = { local = local_id; _ }; step; fixity } -> (
+      let n = dynamic_number ctx (as_integer ctx (read ctx Integers local_id (node_place d))) in
+      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
+      let stepped = Dynamic_runtime.box_number ir (Ir.double_arithmetic ir op n (Ir.double_constant ir 1.0)) in
+      stored ctx Integers local_id (Int stepped) (node_place d);
+      match fixity with Postfix -> Dynamic_runtime.box_number ir n | Prefix -> stepped)
 
 and discarded ctx (v : Counted_tree.value) =
   match v with Effect e -> effect_call ctx e | v -> ignore (value ctx v)
@@ -429,7 +504,7 @@ and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.call_site -
       | None -> called ctx f arguments)
 
 and bound_as ctx (((argument : Counted_tree.value), (passing : Counted_tree.passing)), (parameter : Counted_tree.parameter)) : bound =
-  if parameter.written then Fresh
+  if parameter.written || parameter.parameter_class = Dynamic then Fresh
   else
     match passing with
     | Literal_argument -> Constant (literal_constant argument)
@@ -568,7 +643,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
       number ctx a
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
   | Text_read s -> Ir.double_of_text ctx.ir (text ctx s)
-  | Number_of_dynamic _ -> refuse dynamic_refusal (Some (node_place e))
+  | Number_of_dynamic d -> dynamic_number ctx (dynamic ctx d)
 
 and double_operation (operator : binary_operator) : Ir.double_arithmetic =
   match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide
@@ -592,7 +667,7 @@ and boolean ctx (e : Counted_tree.boolean) : Ir.boolean =
   | Text_truth x -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (text ctx x)) (Immediate 0l)
   | Compared c -> compared ctx c
   | Logical { operator; left; right } -> logical ctx operator left right
-  | Dynamic_truth _ -> refuse dynamic_refusal (Some (node_place e))
+  | Dynamic_truth d -> dynamic_truth ctx (dynamic ctx d)
 
 and compared ctx (c : Counted_tree.compared) : Ir.boolean =
   match c with
@@ -619,7 +694,22 @@ and compared ctx (c : Counted_tree.compared) : Ir.boolean =
       let a = kept ctx Doubles (number ctx left) ~later:(Counted_tree.writes right) in
       let b = number ctx right in
       Ir.double_compare ctx.ir (ir_comparison operator) a b
-  | Dynamics_compared _ -> refuse dynamic_refusal ctx.place
+  | Dynamics_compared (operator, left, right) -> (
+      let a = as_integer ctx (kept ctx Integers (Int (dynamic ctx left)) ~later:(Counted_tree.writes right)) in
+      let b = dynamic ctx right in
+      let asked name x y =
+        match dynamic_called ctx name [ Integer_register x; Integer_register y ] Boolean_class with
+        | Boolean_register r -> r
+        | _ -> kava_bug (name ^ "'s class")
+      in
+      match operator with
+      | Strict_equal -> asked Dynamic_runtime.equal_name a b
+      | Strict_not_equal -> Ir.boolean_not ctx.ir (asked Dynamic_runtime.equal_name a b)
+      | Less -> asked Dynamic_runtime.less_name a b
+      | Greater -> asked Dynamic_runtime.less_name b a
+      | Less_or_equal -> asked Dynamic_runtime.less_or_equal_name a b
+      | Greater_or_equal -> asked Dynamic_runtime.less_or_equal_name b a
+      | _ -> kava_bug "a dynamic comparison of no comparing operator")
 
 and text ctx (e : Counted_tree.text) : Ir.reference =
   placed ctx e;
@@ -672,7 +762,7 @@ and piece ?later ctx (p : Counted_tree.piece) : Ir.reference * bool =
   | Made (Of_integer x) -> (Ir.integer_text ctx.ir (as_integer ctx (kept ctx Integers (integer ctx x) ~later)), true)
   | Made (Of_boolean x) -> (Ir.boolean_text ctx.ir (kept ctx Booleans (boolean ctx x) ~later), false)
   | Made (Of_number x) -> (number_text ctx (kept ctx Doubles (number ctx x) ~later), true)
-  | Made (Of_dynamic _) -> refuse dynamic_refusal ctx.place
+  | Made (Of_dynamic x) -> (dynamic_text ctx (as_integer ctx (kept ctx Integers (Int (dynamic ctx x)) ~later)), true)
 
 and called ctx (f : callee) (arguments : Counted_tree.value list) : Ir.register option =
   let values = evaluated_in_order ctx arguments in
@@ -900,7 +990,6 @@ and tested ctx test ~negated =
 and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.value Counted_tree.part) (held : Counted_tree.hold option) position =
   let local_id = declared_local.local in
       match Option.bind declared_local.cls class_of_held with
-      | None when declared_local.cls = Some Dynamic -> refuse dynamic_refusal (Some position)
       | Some _ when Hashtbl.mem ctx.globals (local_id) -> (
           match part_value ctx initial with Value (l, v) -> stored ctx l local_id v position)
       | Some Integer_class ->
@@ -949,7 +1038,15 @@ and statement ctx (s : Counted_tree.statement) =
   | Print p ->
       Ir.print_line ctx.ir (text ctx p.run);
       temporaries_dropped ctx p.then_dropped
-  | Print_dynamic _ -> refuse dynamic_refusal ctx.place
+  | Print_dynamic p ->
+      let r =
+        match dynamic_called ctx Dynamic_runtime.printed_name [ Integer_register (dynamic ctx p.run) ] Reference_class with
+        | Reference_register r -> r
+        | _ -> kava_bug "rt.dyn_printed's class"
+      in
+      Ir.print_line ctx.ir r;
+      Ir.text_dropped ctx.ir r;
+      temporaries_dropped ctx p.then_dropped
   | Run p -> effect ctx p
   | Declare { local; value; held; position } -> declared ctx local value held position
   | Text_write { place = { local = local_id; _ }; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx References local_id (parted ctx text value) position
@@ -1156,7 +1253,6 @@ let declared_callee (f : Counted_tree.func) : callee =
       (fun (p : Counted_tree.parameter) ->
         match class_of_held p.parameter_class with
         | Some r -> r
-        | None when p.parameter_class = Dynamic -> refuse dynamic_refusal (Some p.parameter_at)
         | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.parameter_at))
       f.parameters
   in
@@ -1166,7 +1262,6 @@ let declared_callee (f : Counted_tree.func) : callee =
     | Some c -> (
         match class_of_held c with
         | Some r -> Some r
-        | None when c = Dynamic -> refuse dynamic_refusal (Some f.defined_at)
         | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" (Some f.defined_at))
   in
   { label = f.name; parameters; result }

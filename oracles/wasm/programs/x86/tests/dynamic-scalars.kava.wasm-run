@@ -1,11 +1,19 @@
 3 -1 -1 false true false
 3
-x1 NaN NaN false false false
-x1
 1.5 0.5 -1 false false false
 1.5
+0 0 0 true false true
+-0
+xy false true false x1
+xy
+b false true true 1
+b
+bb true false false b1
+bb
 NaN NaN 0 false false true
 NaN
-NaN 0 a 11
+17 false true false 2
+17
+NaN 0 a 11 17
 1 1 s
 [exit 0]

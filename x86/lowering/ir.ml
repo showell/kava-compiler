@@ -109,6 +109,8 @@ type instruction =
   | Double_sqrt of double * double
   | Double_single of double * double
   | Double_of_text of double * reference
+  | Word_of_reference of integer * reference
+  | Reference_of_word of reference * integer
   | Double_remainder of double * double * double
   | Text_shared of reference
   | Text_dropped of reference
@@ -282,6 +284,8 @@ let double_of_bits t a = let d = fresh_double t in add t (Double_of_bits (d, a))
 let double_sqrt t a = let d = fresh_double t in add t (Double_sqrt (d, a)); d
 let double_single t a = let d = fresh_double t in add t (Double_single (d, a)); d
 let double_of_text t s = let d = fresh_double t in add t (Double_of_text (d, s)); d
+let word_of_reference t r = let d = fresh t in add t (Word_of_reference (d, r)); d
+let reference_of_word t w = let d = fresh t in add t (Reference_of_word (d, w)); d
 let text_shared t s = add t (Text_shared s)
 let text_dropped t s = add t (Text_dropped s)
 let double_remainder t a b = let d = fresh_double t in add t (Double_remainder (d, a, b)); d

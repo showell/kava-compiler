@@ -89,7 +89,24 @@ function derived_x86_runs()
   return "X86 RUNS: " .. compiled .. " of " .. total .. " run and match; " .. (total - compiled) .. " refused not compiled yet; 0 differ"
 end
 
+-- The programs whose x86 census is held to wasm's: those x86 compiles but
+-- for the ones wasm refuses (oracles/wasm/lowering_refused.txt), which have
+-- no wasm census to compare with.
+function x86_census_compared()
+  local refused = {}
+  for l in lines(read("oracles/wasm/lowering_refused.txt")) do
+    local fields = split(l, "\t")
+    if fields[1] ~= "" then refused[sub(fields[1], #"oracles/wasm/programs/" + 1)] = true end
+  end
+  local n = 0
+  for l in lines(read("oracles/wasm/x86_verdicts.txt")) do
+    local fields = split(l, "\t")
+    if #fields == 2 and fields[2] == "compiled" and not has_key(refused, fields[1]) then n = n + 1 end
+  end
+  return n
+end
+
 function derived_x86_census()
-  local compiled = x86_compiled()
-  return "X86 CENSUS: " .. compiled .. " of " .. compiled .. " programs' traps equal to wasm's, each Checked with its branch"
+  local compared = x86_census_compared()
+  return "X86 CENSUS: " .. compared .. " of " .. compared .. " programs' traps equal to wasm's, each Checked with its branch"
 end

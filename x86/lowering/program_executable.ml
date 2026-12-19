@@ -74,18 +74,30 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
       ]
   in
   let uses (is_wanted : Ir.instruction -> bool) (g : Ir.graph) : bool = List.exists (fun (b : Ir.block) -> List.exists is_wanted b.instructions) g.blocks in
-  let used is_wanted : bool = uses is_wanted program.entry || List.exists (fun (_, g) -> uses is_wanted g) program.functions in
-  let called name : bool = used (function Ir.Call { callee; _ } -> callee = name | _ -> false) in
-  let reads_numbers : bool = used (function Ir.Double_of_text _ -> true | _ -> false) in
   let prints_number (g : Ir.graph) : bool = List.exists (fun (s : Ir.stub) -> s.prints_number) g.stubs in
-  let numbers_written : bool = called Number_text.name || prints_number program.entry || List.exists (fun (_, g) -> prints_number g) program.functions in
-  let routine_graphs =
-    List.filter_map Fun.id
-      [
-        (if numbers_written then Some (Number_text.name, Number_text.graph ()) else None);
-        (if called Wrap_i32.name then Some (Wrap_i32.name, Wrap_i32.graph ()) else None);
-      ]
+  let routines : (string * (unit -> Ir.graph)) list = (Number_text.name, Number_text.graph) :: (Wrap_i32.name, Wrap_i32.graph) :: Dynamic_runtime.routines in
+  let builders = Hashtbl.create 16 in
+  List.iter (fun (name, build) -> Hashtbl.replace builders name build) routines;
+  let callees (g : Ir.graph) : string list =
+    List.concat_map (fun (b : Ir.block) -> List.filter_map (function Ir.Call { callee; _ } when Hashtbl.mem builders callee -> Some callee | _ -> None) b.instructions) g.blocks
   in
+  let program_graphs = program.entry :: Long_lists.map snd program.functions in
+  let needed = Hashtbl.create 8 in
+  let rec linked (names : string list) =
+    List.iter
+      (fun name ->
+        if not (Hashtbl.mem needed name) then begin
+          let g = (Hashtbl.find builders name) () in
+          Hashtbl.replace needed name g;
+          linked (callees g)
+        end)
+      names
+  in
+  linked (List.concat_map callees program_graphs);
+  if List.exists prints_number program_graphs then linked [ Number_text.name ];
+  let routine_graphs = List.filter_map (fun (name, _) -> Option.map (fun g -> (name, g)) (Hashtbl.find_opt needed name)) routines in
+  let numbers_written : bool = Hashtbl.mem needed Number_text.name in
+  let reads_numbers : bool = List.exists (uses (function Ir.Double_of_text _ -> true | _ -> false)) (Long_lists.append program_graphs (Long_lists.map snd routine_graphs)) in
   let functions = Long_lists.map (fun (name, graph) -> function_code name graph) (Long_lists.append program.functions routine_graphs) in
   let code (c, _, _, _) = c and texts (_, t, _, _) = t in
   let parts = ([], [], selected, stub_branches selected allocation.items) :: functions in

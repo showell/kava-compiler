@@ -1,4 +1,4 @@
-let census_differences ~file text (x86 : X86_lowering.Program_executable.executable) : string list =
+let census_differences ~file text (x86 : X86_lowering.Program_executable.executable) : bool * string list =
   let differences = ref [] in
   let differ s = differences := s :: !differences in
   let key = Lowering_facts.Trap_census.key in
@@ -6,6 +6,7 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
   let outcome_text (o : Lowering_facts.Trap_census.outcome option) =
     match o with Some Checked -> "Checked" | Some Kept -> "Kept" | Some Elided -> "Elided" | None -> "no outcome"
   in
+  let compared =
   (match Wasm_lowering.Program_module.compiled ~file ~exports:[] ~keep:[] ~free_body:Listing text with
    | Compiled w ->
        let wasm = Hashtbl.create 64 in
@@ -18,9 +19,11 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
            | Some w when w = o -> ()
            | Some w -> differ (Printf.sprintf "%s: x86 %s, wasm %s" (named trap) (outcome_text o) (outcome_text w))
            | None -> differ (Printf.sprintf "%s: in x86's census, not wasm's" (named trap)))
-         x86.census.trap_outcomes
-   | Kava_refused why -> differ ("wasm's build: kava refused it: " ^ why)
-   | Lowering_refused _ -> differ "wasm's build refused it");
+         x86.census.trap_outcomes;
+       true
+   | Kava_refused why -> differ ("wasm's build: kava refused it: " ^ why); true
+   | Lowering_refused _ -> false)
+  in
   let branches = Hashtbl.create 64 in
   List.iter (fun trap -> Hashtbl.replace branches (key trap) (1 + Option.value ~default:0 (Hashtbl.find_opt branches (key trap)))) x86.stub_branches;
   List.iter
@@ -38,7 +41,7 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
       if w.branches <> w.writes then
         differ (Printf.sprintf "%s: a check written with %d branches to its stub, %d reaching it" (named w.trap) w.writes w.branches))
     x86.check_writes;
-  List.rev !differences
+  (compared, List.rev !differences)
 
 let check_heap_cap = 0x4000_0000L
 
@@ -66,9 +69,10 @@ let () =
                 Printf.sprintf "%s\trefused\t%s\t%s\t%s\n" (Corpus.key program) (X86_lowering.Refusals.layer_word refusal.layer) place refusal.what
                 :: !verdicts
           | Compiled ({ bytes; _ } as x86) ->
-              incr census_compared;
               verdicts := (Corpus.key program ^ "\tcompiled\n") :: !verdicts;
-              (match census_differences ~file:(Filename.basename program) text x86 with
+              let compared, found = census_differences ~file:(Filename.basename program) text x86 in
+              if compared then incr census_compared;
+              (match found with
                | [] -> ()
                | found -> incr census_differ; List.iter (fun d -> Printf.printf "CENSUS DIFFERS %s: %s\n" program d) found);
               match Program_arguments.of_program ~races program with

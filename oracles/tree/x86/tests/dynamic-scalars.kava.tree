@@ -19,36 +19,58 @@
             ""))))
     (print:dyn (read:dyn sum:dynamic))
     (return releases [] (read:dyn sum:dynamic))))
-(function either(dynamic, dynamic): dynamic size 11 parameters (a#3:dynamic b#4:dynamic) held []
+(function joined(dynamic, dynamic): dynamic size 26 parameters (a#3:dynamic b#4:dynamic) held []
+  (body holds []
+    (declare both:dynamic (+:dyn (read:dyn a#3:dynamic) (read:dyn b#4:dynamic)))
+    (print
+      (then-drop [t2]
+        (counted no-share until-statement-end t2
+          (template ""
+            (of-dyn (read:dyn both:dynamic))
+            " "
+            (of-bool (===:dyn (read:dyn a#3:dynamic) (read:dyn b#4:dynamic)))
+            " "
+            (of-bool (<:dyn (read:dyn a#3:dynamic) (read:dyn b#4:dynamic)))
+            " "
+            (of-bool (not (truth:dyn (read:dyn a#3:dynamic))))
+            " "
+            (of-dyn (+:dyn (read:dyn a#3:dynamic) (boxed 1)))
+            ""))))
+    (print:dyn (read:dyn both:dynamic))
+    (return releases [] (read:dyn both:dynamic))))
+(function either(dynamic, dynamic): dynamic size 11 parameters (a#6:dynamic b#7:dynamic) held []
   (body holds []
     (if
-      (truth:dyn (read:dyn a#3:dynamic))
-      (then holds [] (return releases [] (||:dyn (read:dyn a#3:dynamic) (read:dyn b#4:dynamic))))
+      (truth:dyn (read:dyn a#6:dynamic))
+      (then holds [] (return releases [] (||:dyn (read:dyn a#6:dynamic) (read:dyn b#7:dynamic))))
       (else holds []))
-    (return releases [] (&&:dyn (read:dyn b#4:dynamic) (read:dyn a#3:dynamic)))))
-(function counted(dynamic): dynamic size 14 parameters (a#5:dynamic) held []
+    (return releases [] (&&:dyn (read:dyn b#7:dynamic) (read:dyn a#6:dynamic)))))
+(function counted(dynamic): dynamic size 14 parameters (a#8:dynamic) held []
   (body holds []
-    (declare n:dynamic (read:dyn a#5:dynamic))
+    (declare n:dynamic (read:dyn a#8:dynamic))
     (run (compound:dyn += n:dynamic (boxed 2)))
     (run (step:dyn x++ n:dynamic))
     (return releases []
-      (*:dyn (read:dyn n:dynamic) (boxed (math:num floor (to-number:dyn (read:dyn a#5:dynamic))))))))
-(function same(dynamic): dynamic size 2 parameters (a#7:dynamic) held []
-  (body holds [] (return releases [] (read:dyn a#7:dynamic))))
-(function passed(dynamic): dynamic size 4 parameters (a#8:dynamic) held []
-  (body holds [] (return releases [] (call:dyn same passing [local] (read:dyn a#8:dynamic)))))
+      (*:dyn (read:dyn n:dynamic) (boxed (math:num floor (to-number:dyn (read:dyn a#8:dynamic))))))))
+(function same(dynamic): dynamic size 2 parameters (a#10:dynamic) held []
+  (body holds [] (return releases [] (read:dyn a#10:dynamic))))
+(function passed(dynamic): dynamic size 4 parameters (a#11:dynamic) held []
+  (body holds [] (return releases [] (call:dyn same passing [local] (read:dyn a#11:dynamic)))))
 (function pick(dynamic): dynamic size 5 parameters (c:dynamic) held []
   (body holds []
     (return releases []
       (conditional-selectable:dyn (truth:dyn (read:dyn c:dynamic)) (boxed 1) (boxed "s")))))
-(function main(dynamic): void size 47 parameters (z:dynamic) held []
+(function main(dynamic): void size 68 parameters (z:dynamic) held []
   (body holds []
     (run (call:dyn show passing [local literal] (read:dyn z:dynamic) (boxed 2)))
-    (run (call:dyn show passing [literal literal] (boxed "x") (boxed 1)))
     (run (call:dyn show passing [literal literal] (boxed true) (boxed 0.5)))
+    (run (call:dyn show (boxed (negated:num 0)) (boxed (negated:num 0))))
+    (run (call:dyn joined passing [literal literal] (boxed "x") (boxed "y")))
+    (run (call:dyn joined passing [literal literal] (boxed "") (boxed "b")))
+    (run (call:dyn joined passing [literal literal] (boxed "b") (boxed "b")))
     (print
-      (then-drop [t2]
-        (counted no-share until-statement-end t2
+      (then-drop [t3]
+        (counted no-share until-statement-end t3
           (template ""
             (of-dyn (call:dyn show null undefined))
             " "
@@ -57,10 +79,12 @@
             (of-dyn (call:dyn either passing [literal literal] (boxed "a") (boxed 2)))
             " "
             (of-dyn (call:dyn counted passing [literal] (boxed 2.5)))
+            " "
+            (of-dyn (call:dyn joined passing [local literal] (read:dyn z:dynamic) (boxed "7")))
             ""))))
     (print
-      (then-drop [t3]
-        (counted no-share until-statement-end t3
+      (then-drop [t4]
+        (counted no-share until-statement-end t4
           (template ""
             (of-dyn (call:dyn passed passing [local] (read:dyn z:dynamic)))
             " "
@@ -68,4 +92,4 @@
             " "
             (of-dyn (call:dyn pick passing [literal] (boxed 0)))
             ""))))))
-(entry size 124 holds [] (run (call:effect main passing [literal] (boxed 1))))
+(entry size 172 holds [] (run (call:effect main passing [literal] (boxed 1))))
