@@ -13,7 +13,9 @@ Each layer's own doc holds its detail.
   A program it can't prove is refused with kava's reason.
 - **lowering_facts/**: facts every backend reads, decided once: each
   node's kind (Node_kinds), the inliner's plans, the traps' census, and the
-  memory facts (Escapes, Liveness, Owned_frees, String_counts).
+  memory facts (Escapes, Liveness, Owned_frees, String_counts). Its
+  counted tree, the band every backend is to read alone, is designed in
+  docs/BAND.md.
 - **wasm/** and **x86/**: the backends. Each writes its own code from the
   same facts (docs/X86.md).
 - **vm/**: the VM, which runs kava programs.

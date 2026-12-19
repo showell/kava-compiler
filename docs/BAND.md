@@ -1,0 +1,76 @@
+# The band: between the middle and the backends
+
+The band is the layer between the middle's `Kava_program.read` and the backends. It decides once what every backend needs and hands it down as one tree, the counted tree (`lowering_facts/counted_tree.mli`), built by `Counted_tree.of_program`. This page holds the band's design: its principles, its class algebra, its order of work, and gradual typing's design in it. How x86 reads the tree is in [X86.md](X86.md); the layers around it are in [ARCHITECTURE.md](ARCHITECTURE.md). Owed work, including where column 0 stands, is queue item q283.
+
+Claims carry LANGUAGE.md's status tags (its "How to read this document"). A claim with no tag here is Decided; Built claims name their module.
+
+## The principles
+
+**I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: In progress: branch master, column 0]** x86 still looks up constants, traps, loop spans, if-conversion and inlining by key, each lookup marked `(* debt q283: ... *)` (the debt ledger is q279). wasm still walks the typed tree until q282.
+
+**I2. One class algebra.** `Classes.t` (`lowering_facts/classes.ml`) is the lowered view of a `Kava_types.shape`, derived only by `Classes.of_shape`; a union is lowered as a record (`Union_facts`) on the way. An integer keeps its width, and a Map's or Set's key is its own type (text or an integer), so a key of any other class can't be written down. **[Status: Built]** for arrays' items, locals, parameters and results. `Value_kind` dissolves as wasm moves onto the tree.
+
+**R. The builder is the one home of what the band accepts.** A form the band doesn't take yet is refused by the builder, with its reason; a backend refuses only a node it can't lower yet. Every refusal names its layer, `band` or `x86`, in `oracles/wasm/x86_verdicts.txt`, one line per program. **[Status: Built]** for the verdict file and functions' and locals' classes; x86's last acceptance checks move into the builder in column 0.
+
+**Tactics belong to the backends.** Steve (12-19): "each backend should be smart enough to do its own inlining... It's NOT code duplication if two backends do similar tasks but with different tactics." So where a choice is a tactic, the tree states the facts and each backend decides with its own budget:
+
+- **inlining:** facts on each `func` (its size, whether it's recursive, whether it owns an allocation site or holds a proved loop) and on each call (whether it sits in a loop);
+- **if-conversion:** for each conditional and logical, whether both sides are safe and cheap to evaluate (no trap that can fire, no call, nothing to drop).
+
+**Proofs live in the tree.** A loop span is a proof, not a tactic: it is a field on its loop, and each item read inside it names the span that proved it.
+
+**Type style.** A form type per class (`integer_form`, `text_form`, ...) with a shared `'form common` for reads, writes and calls, and no GADT: matches stay exhaustive and plain, and the dumps read like the type. Functions and locals are the tree's own records, `func` and `local`, with the tree's own ids, never an open pointer back to the middle's bindings. **[Status: Built]**
+
+## Scope
+
+The band's breadth is wasm's language. Closures, function values, classes (desugared high when they come), bigint and exceptions are postponed, each a column of its own when it comes.
+
+Optimizations only wasm has today start empty when wasm moves onto the tree (q282), and each comes back only when a race measures it, at the layer that owns its computation.
+
+## The order of work: layers first, then columns
+
+The compiler is a grid. Its rows are layers (parsing, the middle, the band, the backends); its columns are the language's families. The band's types were designed for the whole breadth first; it is built a column at a time, each column using only earlier columns' types:
+
+| column | family | brings in |
+|---|---|---|
+| 0 | what x86 compiles today | no language: every key lookup becomes a field |
+| 1 | scalars complete | `Dynamic`'s class (below), conversions, number printing's edges |
+| 2 | strings | string methods, each method's result class |
+| 3 | arrays | array methods, owner frees (memory's first appearance beyond string counts) |
+| 4 | records and unions | field layouts, frees of fields that own |
+| 5 | Maps | key and value layouts, a missing key's trap |
+| 6 | Sets | built on Maps first for correctness, optimized later; `Set` stays a class of its own so that change touches only the backends |
+| 7 | sort with comparators | the comparator's body, inlined |
+
+A builtin is no column: it joins its receiver's column, as one closed variant typed by `Builtin_table.signature`.
+
+Each column has two steps. **Build:** the tree takes the family, and its chosen dumps join `oracles/tree/`. **Fold:** x86 lowers it, and its verdict lines turn from refused to compiled. Then wasm moves onto the tree (q282).
+
+**Every commit is held to exact artifacts, never counts:** x86's runs, census and hot loop; the verdict file; the tree dumps, which move only as the message's `Expected:` lines say; and `scripts/commit_check.shale`, which fails a new refusal not explained under `Refused for now:` with its queue item. The dump language may be written directly as a backend's test input if a need comes.
+
+## Gradual typing in the band
+
+LANGUAGE.md section 3, "Targets", holds the language's rule: typing is per value, strictness is local, and code that writes no type runs correctly, more slowly, on every target. This section is how the band compiles that. All of it is Decided, built from column 1 on.
+
+**One class, `Dynamic`, for every value whose type isn't written or proved:** the values of unjudged programs, untyped locals and untyped parameters. Dynamic comes only from a stated fact of the middle (an untyped local, or `Known.Unknown` with its reason), never from a missing shape, which would hide a typing gap.
+
+**The boundary stays where the middle puts it.** A dynamic value never fills a typed place. A typed value enters dynamic code only as a scalar, which never changes in place, by `Boxed`. A dynamic value becomes a scalar only inside an expression, by a named conversion: `To_number`, `To_int32`, `To_integer_or_infinity`, `To_string` or `To_boolean`, in the four scalar forms only. A conversion never traps.
+
+**The forms.** `dynamic_form` has `Boxed`, `Undefined`, `Null`, the unary, binary and logical operators, compounds and steps on a `dynamic_place` (a local, a member or an index), member and index reads and stores, `Dynamic_method`, array and object literals, and `Type_of`. The scalar forms gain `Converted`; booleans gain `Dynamic_truth` and `Dynamics_compared`; templates gain `Of_dynamic`; and there's a `Dynamic_switch` and a `Dynamic_items` for `for-of`. Calls stay `Call`: an untyped parameter is a dynamic local of its `func`.
+
+**The meaning is JavaScript's, sloppy mode,** with node as the oracle: `+` joining once either side is a string, `===` by content for strings and by identity for arrays and objects, truthiness, `undefined` for an out-of-range read, holes, node's `typeof` words and number printing, and JavaScript's order of an object's keys. A call with too few arguments fills in `undefined`, and extra arguments are dropped.
+
+**The only failures are TypeErrors,** and each is a trap: reading or writing a member of `undefined` or `null`, calling what isn't a function (including a method the receiver lacks), and a `for-of` over what can't be iterated. A trap prints node's first line on stderr and exits 1. Every node that can raise one carries its `trapped`. `toString` and `valueOf` are refused as a dynamic object's keys, so every conversion stays total.
+
+**Operations are tables that grow with the columns.** A dynamic operator, `Dynamics_compared`, `Of_dynamic`, `Type_of` and `Dynamic_method` each dispatch on the value's tag, one table per operation in each backend's runtime, a row per tag. A method's row is written out for every argument count, as JavaScript handles it. Column 1 brings the class and the tags of numbers, booleans, strings, `undefined` and `null`; each later column adds its tag's rows in its own build commit. Until then the band refuses a dynamic value of that kind, or a method with no row, naming the column. No column is reopened.
+
+**Encoding.** A dynamic value is one 64-bit word, NaN-boxed. NaN is canonicalized wherever a dynamic number is made, and the payload's width is each backend's choice. The tree says only `Dynamic`.
+
+**Memory.** Every dynamic heap value is a shared, counted reference, as x86 counts strings; a drop checks the tag first. Cycles leak in dynamic mode (LANGUAGE.md, "Targets").
+
+**What it asks of the middle.** Two changes, both new facts and neither a changed one:
+
+- The middle states a `Type_error` trap at every dynamic site, in every program. That is a new walk for unjudged programs, for which the middle returns early today.
+- Coercions' refusals of an unknown operand narrow to where a typed place takes the result (LANGUAGE.md, "Targets").
+
+`Node_kinds`' untyped branches go in column 1. The corpus's unjudged programs then compile as written.

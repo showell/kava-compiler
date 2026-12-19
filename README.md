@@ -9,7 +9,7 @@ docs/ARCHITECTURE.md says how the compiler is laid out.
 ## What is here
 
 - The compiler, layer by layer (docs/ARCHITECTURE.md): `front_end/`,
-  `middle/`, `lowering_facts/`, and the backends `wasm/` and `x86/`
+  `middle/`, `lowering_facts/` (docs/BAND.md), and the backends `wasm/` and `x86/`
   (docs/X86.md); `stop_texts/` and `number_table/`, what the backends share.
 - `vm/`: the VM, which runs kava programs; `roc_builtins/`: the support
   library `roc`, Roc's builtins with Roc's meanings, which the front end
