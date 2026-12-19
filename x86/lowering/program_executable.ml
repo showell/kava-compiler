@@ -126,6 +126,19 @@ let string_counts facts (read : Kava_program.read) : Lowering_facts.String_count
   String_counts.of_program read facts ~escapes ~in_reset_pass:(fun _ -> false) ~scalar_replaced:(fun _ -> false) ~owned ~answers ~is_constant_text
     ~keeps_slots:false
 
+type counted_tree = {
+  lifted : Kava_program.read;
+  facts : Program_facts.t;
+  counts : String_counts.t;
+  tree : (Counted_tree.program, Counted_tree.refusal) result;
+}
+
+let counted_tree (read : Kava_program.read) : counted_tree =
+  let lifted = Comparators.lifted read in
+  let facts = Program_facts.of_read ~exports:[] ~keep:[] lifted in
+  let counts = string_counts facts lifted in
+  { lifted; facts; counts; tree = Counted_tree.of_program lifted facts counts }
+
 let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in

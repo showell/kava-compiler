@@ -1,0 +1,85 @@
+(entry holds []
+  (declare #0@3:5 false)
+  (declare #1@4:5 0)
+  (loop labels []
+    (test-first (not (read:bool #0@3:5)))
+    (body holds []
+      (run (step x++ #1@4:5))
+      (if
+        (>:int (* (read:int #1@4:5) (read:int #1@4:5)) 50)
+        (then holds [] (run (write:bool #0@3:5 true)))
+        (else holds [])))
+    (update)
+    no-test-after)
+  (print
+    (then-drop [t1]
+      (counted no-share until-statement-end t1
+        (template "" (of-bool (read:bool #0@3:5)) " " (of-int (read:int #1@4:5)) ""))))
+  (declare #2@10:5 false)
+  (scope holds []
+    (declare #7@11:10 0)
+    (loop labels []
+      (test-first (<:int (read:int #7@11:10) 10))
+      (body holds []
+        (if
+          (===:int (read:int #7@11:10) 7)
+          (then holds [] (run (write:bool #2@10:5 true)))
+          (else holds [])))
+      (update (run (step x++ #7@11:10)))
+      no-test-after))
+  (print
+    (then-drop [t2]
+      (counted no-share until-statement-end t2
+        (template ""
+          (of-bool (read:bool #2@10:5))
+          " "
+          (of-bool (not (read:bool #2@10:5)))
+          " "
+          (of-bool (not (not (read:bool #2@10:5))))
+          ""))))
+  (declare #3@15:7 (<:num 1 2))
+  (declare #4@16:7 (<:num 2 1))
+  (print
+    (then-drop [t3]
+      (counted no-share until-statement-end t3
+        (template ""
+          (of-bool (&& (read:bool #3@15:7) (read:bool #4@16:7)))
+          " "
+          (of-bool (|| (read:bool #3@15:7) (read:bool #4@16:7)))
+          " "
+          (of-bool (|| (read:bool #4@16:7) (read:bool #4@16:7)))
+          " "
+          (of-bool (&& (read:bool #3@15:7) (read:bool #3@15:7)))
+          ""))))
+  (print
+    (then-drop [t4]
+      (counted no-share until-statement-end t4
+        (template ""
+          (of-bool (===:bool (read:bool #3@15:7) (read:bool #4@16:7)))
+          " "
+          (of-bool (!==:bool (read:bool #3@15:7) (read:bool #4@16:7)))
+          " "
+          (of-bool (===:bool (read:bool #3@15:7) true))
+          " "
+          (of-bool (===:bool (read:bool #4@16:7) false))
+          ""))))
+  (declare #5@19:5 true)
+  (scope holds []
+    (declare #8@20:10 0)
+    (loop labels []
+      (test-first (<:int (read:int #8@20:10) 5))
+      (body holds [] (run (write:bool #5@19:5 (not (read:bool #5@19:5)))))
+      (update (run (step x++ #8@20:10)))
+      no-test-after))
+  (print
+    (then-drop [t5]
+      (counted no-share until-statement-end t5 (template "" (of-bool (read:bool #5@19:5)) ""))))
+  (declare #6@24:5 (read:bool #3@15:7))
+  (run (write:bool #6@24:5 (&& (read:bool #6@24:5) (not (read:bool #4@16:7)))))
+  (print
+    (then-drop [t6]
+      (counted no-share until-statement-end t6 (template "" (of-bool (read:bool #6@24:5)) ""))))
+  (if
+    (&& (read:bool #2@10:5) (read:bool #0@3:5))
+    (then holds [] (print "both set"))
+    (else holds [])))

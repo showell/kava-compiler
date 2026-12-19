@@ -1,0 +1,246 @@
+(function #0 (#17@15:15 #18@15:23 #19@15:31) held []
+  (body holds []
+    (return releases [] (+ (read:int #17@15:15) (* (read:int #18@15:23) (read:int #19@15:31))))))
+(function #1 (#20@18:14 #21@18:22 #22@18:30) held []
+  (body holds []
+    (return releases [] (+ (* (read:int #20@18:14) (read:int #21@18:22)) (read:int #22@18:30)))))
+(function #2 (#23@21:16 #24@21:24) held []
+  (body holds [] (return releases [] (divided@22:10 (read:int #23@21:16) (read:int #24@21:24)))))
+(function #3 (#25@24:16 #26@24:24) held []
+  (body holds []
+    (return releases [] (divided-floored@25:10 (read:int #25@24:16) (read:int #26@24:24)))))
+(function #4 (#27@27:14 #28@27:22) held []
+  (body holds [] (return releases [] (% (read:int #27@27:14) (read:int #28@27:22)))))
+(function #11 (#37@55:18) held []
+  (body holds [] (return releases [] (negated (read:int #37@55:18)))))
+(function #12 (#38@58:20) held []
+  (body holds [] (return releases [] (negated (read:int #38@58:20)))))
+(entry holds []
+  (declare #5@30:7
+    (literal:array i64
+      0
+      1
+      (negated 1)
+      2
+      (negated 2)
+      67108863
+      (negated 67108863)
+      67108864
+      (negated 67108864)
+      67108865
+      (negated 67108865)
+      94906265
+      (negated 94906265)))
+  (declare #6@31:5 0)
+  (items #29@32:12 labels []
+    (read:array i64 #5@30:7)
+    (body holds []
+      (items #30@33:14 labels []
+        (read:array i64 #5@30:7)
+        (body holds []
+          (run
+            (write:int #6@31:5
+              (%
+                (+
+                  (* (read:int #6@31:5) 31)
+                  (% (call:int #0 0 (read:int #29@32:12) (read:int #30@33:14)) 1000000007))
+                1000000007)))))))
+  (print
+    (then-drop [t1]
+      (counted no-share until-statement-end t1 (template "" (of-int (read:int #6@31:5)) ""))))
+  (print
+    (then-drop [t2]
+      (counted no-share until-statement-end t2
+        (template ""
+          (of-int (call:int #0 0 67108864 67108864))
+          " "
+          (of-int (call:int #0 0 (negated 67108864) 67108864))
+          " "
+          (of-int (call:int #0 1 67108863 67108863))
+          ""))))
+  (print
+    (then-drop [t3]
+      (counted no-share until-statement-end t3
+        (template ""
+          (of-int (call:int #0 0 2147483648 4194303))
+          " "
+          (of-int (call:int #0 (negated 1) (negated 2147483648) 4194303))
+          " "
+          (of-int (call:int #0 0 4194303 (negated 2147483648)))
+          ""))))
+  (print
+    (then-drop [t4]
+      (counted no-share until-statement-end t4
+        (template ""
+          (of-int (call:int #0 0 9007199254740991 1))
+          " "
+          (of-int (call:int #0 0 (negated 9007199254740991) 1))
+          " "
+          (of-int (call:int #0 0 9007199254740991 (negated 1)))
+          " "
+          (of-int (call:int #0 0 1 (negated 9007199254740991)))
+          ""))))
+  (print
+    (then-drop [t5]
+      (counted no-share until-statement-end t5
+        (template ""
+          (of-int (call:int #0 0 94906265 94906265))
+          " "
+          (of-int (call:int #0 (negated 9007199254740991) 94906265 94906265))
+          " "
+          (of-int (call:int #0 5 0 (negated 9007199254740991)))
+          " "
+          (of-int (call:int #0 (negated 5) (negated 9007199254740991) 0))
+          ""))))
+  (declare #7@40:7
+    (literal:array i64
+      7
+      2
+      (negated 7)
+      2
+      7
+      (negated 2)
+      (negated 7)
+      (negated 2)
+      0
+      (negated 5)
+      0
+      5
+      (negated 1)
+      5
+      1
+      (negated 5)
+      6
+      (negated 3)
+      (negated 6)
+      3
+      9007199254740991
+      2
+      (negated 9007199254740991)
+      3
+      9007199254740991
+      (negated 1)
+      (negated 9007199254740991)
+      (negated 1)
+      9007199254740991
+      9007199254740990
+      9007199254740990
+      9007199254740991
+      (negated 9007199254740990)
+      9007199254740991
+      2147483647
+      (negated 1)
+      (negated 2147483648)
+      (negated 1)))
+  (scope holds []
+    (declare #31@41:10 0)
+    (loop labels []
+      (test-first (<:int (+ (read:int #31@41:10) 1) (array-length (read:array i64 #7@40:7))))
+      (body holds []
+        (declare #32@42:9 (item:int (read:array i64 #7@40:7) (read:int #31@41:10)))
+        (declare #33@43:9 (item:int (read:array i64 #7@40:7) (+ (read:int #31@41:10) 1)))
+        (print
+          (then-drop [t6]
+            (counted no-share until-statement-end t6
+              (template ""
+                (of-int (read:int #32@42:9))
+                " "
+                (of-int (read:int #33@43:9))
+                " "
+                (of-int (call:int #2 (read:int #32@42:9) (read:int #33@43:9)))
+                " "
+                (of-int (call:int #3 (read:int #32@42:9) (read:int #33@43:9)))
+                " "
+                (of-int (call:int #4 (read:int #32@42:9) (read:int #33@43:9)))
+                "")))))
+      (update (run (compound += #31@41:10 2)))
+      no-test-after))
+  (print
+    (then-drop [t7]
+      (counted no-share until-statement-end t7
+        (template ""
+          (of-int (call:int #1 (negated 5) 0 0))
+          " "
+          (of-int (call:int #1 0 (negated 5) 0))
+          " "
+          (of-int (call:int #1 199 200 199))
+          " "
+          (of-int (call:int #1 (negated 94906265) 94906265 5))
+          " "
+          (of-int (call:int #1 2147483648 4194303 (negated 1)))
+          ""))))
+  (declare #8@47:5 0)
+  (scope holds []
+    (declare #34@48:10 9007199254740985)
+    (loop labels []
+      (test-first (<:int (read:int #34@48:10) 9007199254740991))
+      (body holds []
+        (run (write:int #8@47:5 (+ (read:int #8@47:5) (- (read:int #34@48:10) 9007199254740985)))))
+      (update (run (step x++ #34@48:10)))
+      no-test-after))
+  (declare #9@49:7 9007199254740991)
+  (scope holds []
+    (declare #35@50:10 (- (read:int #9@49:7) 3))
+    (loop labels []
+      (test-first (<:int (read:int #35@50:10) (read:int #9@49:7)))
+      (body holds [] (run (write:int #8@47:5 (+ (read:int #8@47:5) 1))))
+      (update (run (step x++ #35@50:10)))
+      no-test-after))
+  (print
+    (then-drop [t8]
+      (counted no-share until-statement-end t8 (template "" (of-int (read:int #8@47:5)) ""))))
+  (declare #10@52:5 0)
+  (scope holds []
+    (declare #36@53:10 (negated 50))
+    (loop labels []
+      (test-first (<:int (read:int #36@53:10) 50))
+      (body holds []
+        (run
+          (write:int #10@52:5
+            (+
+              (+
+                (+ (read:int #10@52:5) (* (divided@53:55 (read:int #36@53:10) 7) 3))
+                (divided-floored@53:76 (read:int #36@53:10) 7))
+              (% (read:int #36@53:10) 7)))))
+      (update (run (step x++ #36@53:10)))
+      no-test-after))
+  (print
+    (then-drop [t9]
+      (counted no-share until-statement-end t9 (template "" (of-int (read:int #10@52:5)) ""))))
+  (declare #13@61:7 (negated:num 0))
+  (declare #14@62:5 0)
+  (run (write:int #14@62:5 (negated (read:int #14@62:5))))
+  (declare #15@64:5 (negated 5))
+  (run (compound *= #15@64:5 0))
+  (declare #16@66:5 (negated 6))
+  (run (compound %= #16@66:5 3))
+  (print
+    (then-drop [t10]
+      (counted no-share until-statement-end t10
+        (template ""
+          (of-int (call:int #11 0))
+          " "
+          (of-int (call:int #12 0))
+          " "
+          (of-int (read:int #14@62:5))
+          " "
+          (of-int (read:int #15@64:5))
+          " "
+          (of-int (read:int #16@66:5))
+          " "
+          (of-int (converted i64@68:60 (read:num #13@61:7)))
+          " "
+          (of-int (converted i32@68:72 (read:num #13@61:7)))
+          " "
+          (of-int (converted i64@68:84 (negated:num 0)))
+          ""))))
+  (print
+    (then-drop [t11]
+      (counted no-share until-statement-end t11
+        (template ""
+          (of-int (math:int min 0 (call:int #4 (negated 6) 3)))
+          " "
+          (of-int (math:int max (call:int #4 (negated 4) 2) 0))
+          " "
+          (of-int (divided@69:69 (- (read:int #10@52:5) (read:int #10@52:5)) (negated 3)))
+          "")))))

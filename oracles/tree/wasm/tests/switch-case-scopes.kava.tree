@@ -1,0 +1,32 @@
+(function #0 (#1@6:15) held []
+  (body holds []
+    (scope holds []
+      (switch:int
+        (read:int #1@6:15)
+        (case
+          (equal-to 0)
+          (body holds []
+            (declare #2@9:11 10)
+            (run (write:int #2@9:11 (+ (read:int #2@9:11) 1)))
+            (return releases [] (read:int #2@9:11))))
+        (case
+          (equal-to 1)
+          (body holds []
+            (scope holds [] (declare #3@13:13 20) (return releases [] (read:int #3@13:13)))))
+        (case
+          default
+          (body holds []
+            (scope holds []
+              (declare #4@17:13 30)
+              (return releases [] (+ (read:int #4@17:13) (read:int #1@6:15))))))))))
+(entry holds []
+  (print
+    (then-drop [t1]
+      (counted no-share until-statement-end t1
+        (template ""
+          (of-int (call:int #0 0))
+          " "
+          (of-int (call:int #0 1))
+          " "
+          (of-int (call:int #0 5))
+          "")))))

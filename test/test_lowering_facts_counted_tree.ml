@@ -19,10 +19,8 @@ let held_both_ways program =
   match Kava_program.read ~file:(Filename.basename program) (Corpus.read_source program) with
   | Error (refusal : Refusal.t) -> check (program ^ ": kava reads it: " ^ refusal.why) false
   | Ok read -> (
-      let read = Comparators.lifted read in
-      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
-      let counts = X86_lowering.Program_executable.string_counts facts read in
-      match Counted_tree.of_program read facts counts with
+      let { X86_lowering.Program_executable.lifted = read; counts; tree; _ } = X86_lowering.Program_executable.counted_tree read in
+      match tree with
       | Error (r : Counted_tree.refusal) -> check (program ^ ": the counted tree takes it, not: " ^ r.what) false
       | Ok tree ->
           let decided = Counted_tree.Key_table.create 64 in

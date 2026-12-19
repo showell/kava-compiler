@@ -1,0 +1,48 @@
+(entry holds []
+  (declare #0@12:7 2147483647)
+  (declare #1@13:5 20261128)
+  (declare #2@14:5 0)
+  (loop labels []
+    (test-first (<:int (read:int #2@14:5) 4000))
+    (body holds []
+      (run (write:int #1@13:5 (% (* (read:int #1@13:5) 16807) (read:int #0@12:7))))
+      (declare #3@17:9 (read:int #1@13:5))
+      (run (write:int #1@13:5 (% (* (read:int #1@13:5) 16807) (read:int #0@12:7))))
+      (declare #4@19:7
+        (/:num
+          (to-number@19:19 (widened (read:int #3@17:9)))
+          (to-number@19:35 (widened (read:int #1@13:5)))))
+      (run (write:int #1@13:5 (% (* (read:int #1@13:5) 16807) (read:int #0@12:7))))
+      (declare #5@21:7 (- (% (read:int #1@13:5) 63) 32))
+      (loop labels []
+        (test-first (>:int (read:int #5@21:7) 0))
+        (body holds []
+          (run (write:num #4@19:7 (*:num (read:num #4@19:7) 10000000000)))
+          (run (step x-- #5@21:7)))
+        (update)
+        no-test-after)
+      (loop labels []
+        (test-first (<:int (read:int #5@21:7) 0))
+        (body holds []
+          (run (write:num #4@19:7 (/:num (read:num #4@19:7) 10000000000)))
+          (run (step x++ #5@21:7)))
+        (update)
+        no-test-after)
+      (run (write:int #1@13:5 (% (* (read:int #1@13:5) 16807) (read:int #0@12:7))))
+      (declare #6@31:9
+        (conditional-selectable:num (===:int (% (read:int #1@13:5) 2) 0) 1 (negated:num 1)))
+      (run (write:int #1@13:5 (% (* (read:int #1@13:5) 16807) (read:int #0@12:7))))
+      (print
+        (then-drop [t1]
+          (counted no-share until-statement-end t1
+            (template ""
+              (of-num (*:num (read:num #6@31:9) (read:num #4@19:7)))
+              " "
+              (of-num
+                (+:num
+                  (*:num (read:num #4@19:7) 9.9999999999999995e-08)
+                  (to-number@33:40 (widened (% (read:int #1@13:5) 1000)))))
+              ""))))
+      (run (compound += #2@14:5 2)))
+    (update)
+    no-test-after))

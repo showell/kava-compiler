@@ -1,0 +1,90 @@
+(function #0 (#6@3:17 #7@3:34) held []
+  (body holds [h1]
+    (declare #8@4:7 held h1 "")
+    (scope holds []
+      (declare #9@5:12 0)
+      (loop labels []
+        (test-first (<:int (read:int #9@5:12) (array-length (read:array string #6@3:17))))
+        (body holds []
+          (if
+            (>:int (read:int #9@5:12) 0)
+            (then holds [] (text-append #8@4:7 in-place then-drop []@6:16 (read:text #7@3:34)))
+            (else holds []))
+          (text-append #8@4:7 in-place then-drop []@7:5
+            (item:text (read:array string #6@3:17) (read:int #9@5:12))))
+        (update (run (step x++ #9@5:12)))
+        no-test-after))
+    (return releases [h1] (counted shares given (read:text #8@4:7)))))
+(function #1 (#10@12:15) held []
+  (body holds []
+    (declare #11@13:9 (literal:array string))
+    (scope holds []
+      (declare #12@14:12 0)
+      (loop labels []
+        (test-first (<:int (read:int #12@14:12) (read:int #10@12:15)))
+        (body holds []
+          (run (pushed (read:array string #11@13:9) (joined "w" (of-int (read:int #12@14:12))))))
+        (update (run (step x++ #12@14:12)))
+        no-test-after))
+    (return releases [] (read:array string #11@13:9))))
+(entry holds []
+  (declare #2@18:7 (literal:array string "one" "two" "three"))
+  (run (pushed (read:array string #2@18:7) "four"))
+  (run
+    (then-drop [t2]
+      (counted shares until-statement-end t2
+        (store-item:text old-dropped (read:array string #2@18:7) 1 "TWO"))))
+  (print
+    (then-drop [t3]
+      (counted no-share until-statement-end t3
+        (template ""
+          (of-int (array-length (read:array string #2@18:7)))
+          " "
+          (item:text (read:array string #2@18:7) 0)
+          " "
+          (item:text (read:array string #2@18:7) 1)
+          " "
+          (of-int (text-length (item:text (read:array string #2@18:7) 3)))
+          ""))))
+  (print
+    (then-drop [t4]
+      (counted no-share until-statement-end t4 (call:text #0 (read:array string #2@18:7) ", "))))
+  (print
+    (then-drop [t5]
+      (counted no-share until-statement-end t5
+        (template ""
+          (of-bool (===:text (item:text (read:array string #2@18:7) 0) "one"))
+          " "
+          (of-bool (===:text (item:text (read:array string #2@18:7) 1) "two"))
+          " "
+          (of-bool
+            (<:text
+              (item:text (read:array string #2@18:7) 2)
+              (item:text (read:array string #2@18:7) 3)))
+          ""))))
+  (declare #3@24:5 0)
+  (items #13@25:12 held h6 labels []
+    (read:array string #2@18:7)
+    (body holds [h6]
+      (run (write:int #3@24:5 (+ (read:int #3@24:5) (text-length (read:text #13@25:12)))))))
+  (print
+    (then-drop [t7]
+      (counted no-share until-statement-end t7 (template "" (of-int (read:int #3@24:5)) ""))))
+  (declare #4@27:7 (call:array string #1 9))
+  (print
+    (then-drop [t8 t9]
+      (counted no-share until-statement-end t9
+        (template ""
+          (of-int (array-length (read:array string #4@27:7)))
+          " "
+          (counted no-share until-statement-end t8 (call:text #0 (read:array string #4@27:7) "-"))
+          ""))))
+  (declare #5@29:7
+    (literal:array string "\195\169" "\230\151\165\230\156\172" "\240\159\152\128" ""))
+  (items #14@30:12 held h10 labels []
+    (read:array string #5@29:7)
+    (body holds [h10]
+      (print
+        (then-drop [t11]
+          (counted no-share until-statement-end t11
+            (template "" (read:text #14@30:12) " " (of-int (text-length (read:text #14@30:12))) "")))))))

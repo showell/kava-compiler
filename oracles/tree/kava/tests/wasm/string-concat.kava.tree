@@ -1,0 +1,61 @@
+(entry holds [h4 h2 h1]
+  (declare #0@3:5 held h1 "")
+  (scope holds []
+    (declare #4@4:10 0)
+    (loop labels []
+      (test-first (<:int (read:int #4@4:10) 10))
+      (body holds []
+        (text-write #0@3:5 old-dropped@5:3 (joined (read:text #0@3:5) (of-int (read:int #4@4:10)))))
+      (update (run (step x++ #4@4:10)))
+      no-test-after))
+  (print (read:text #0@3:5))
+  (declare #1@8:5 held h2 "x")
+  (scope holds []
+    (declare #5@9:10 0)
+    (loop labels []
+      (test-first (<:int (read:int #5@9:10) 200))
+      (body holds [] (text-append #1@8:5 in-place then-drop []@10:3 "ab"))
+      (update (run (step x++ #5@9:10)))
+      no-test-after))
+  (print
+    (then-drop [t3]
+      (counted no-share until-statement-end t3
+        (template "" (of-int (text-length (read:text #1@8:5))) ""))))
+  (declare #2@13:5 held h4 "")
+  (declare #3@14:5 0)
+  (loop labels []
+    (test-first (<:int (read:int #3@14:5) 5))
+    (body holds []
+      (text-append #2@13:5 joined old-unheld old-dropped then-drop []@16:3
+        (of-num (*:num (to-number@16:8 (widened (read:int #3@14:5))) 1.5)))
+      (text-append #2@13:5 in-place then-drop []@17:3 ",")
+      (run (step x++ #3@14:5)))
+    (update)
+    no-test-after)
+  (print (read:text #2@13:5))
+  (print
+    (then-drop [t5 t6 t7 t8 t9 t10 t11]
+      (counted no-share until-statement-end t11
+        (template ""
+          (counted no-share until-statement-end t5 (joined (of-num 1) "a"))
+          " "
+          (counted no-share until-statement-end t6 (joined "a" (of-num 1)))
+          " "
+          (counted no-share until-statement-end t7
+            (joined (of-num (+:num 0.10000000000000001 0.20000000000000001)) "!"))
+          " "
+          (counted no-share until-statement-end t8 (joined "" (of-num (negated:num 0))))
+          " "
+          (counted no-share until-statement-end t9 (joined "" (of-num 1e+21)))
+          " "
+          (counted no-share until-statement-end t10 (joined "" (of-num (/:num 1 0))))
+          ""))))
+  (print
+    (then-drop [t12 t13 t14]
+      (counted no-share until-statement-end t14
+        (joined
+          (counted no-share until-statement-end t13
+            (joined
+              (counted no-share until-statement-end t12 (joined (of-num (+:num 1 2)) "3"))
+              (of-num 4)))
+          (of-num 5))))))

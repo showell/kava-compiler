@@ -450,6 +450,7 @@ function x86_checks(misses)
     {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = derived_x86_runs()}, {name = "X86_CENSUS", line = derived_x86_census()}}},
     {script = "scripts/x86_hot_loop.shale", lines = {{name = "X86_HOT_LOOP", line = X86_HOT_LOOP}}},
     {script = "scripts/x86_number_text.shale", lines = {{name = "X86_NUMBER_TEXT", label = "X86 NUMBER TEXT: "}}},
+    {script = "scripts/tree_dumps_compare.shale", lines = {{name = "TREE_DUMPS", label = "TREE DUMPS: "}}},
   }
   for check in x86_scripts do
     local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})

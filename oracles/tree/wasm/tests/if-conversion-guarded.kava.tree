@@ -1,0 +1,98 @@
+(function #0 (#9@8:14 #10@8:27 #11@8:45) held []
+  (body holds []
+    (return releases []
+      (&& (read:bool #9@8:14) (item:bool (read:array boolean #10@8:27) (read:int #11@8:45))))))
+(function #4 (#13@14:18) held []
+  (body holds []
+    (declare #14@15:7 0)
+    (scope holds []
+      (declare #15@16:12 0)
+      (loop labels []
+        (test-first (<:int (read:int #15@16:12) 40))
+        (body holds []
+          (declare #16@17:11
+            (&&
+              (<:int (read:int #15@16:12) (array-length (read:array boolean #13@14:18)))
+              (item:bool (read:array boolean #13@14:18) (read:int #15@16:12))))
+          (if (read:bool #16@17:11) (then holds [] (run (step x++ #14@15:7))) (else holds [])))
+        (update (run (step x++ #15@16:12)))
+        no-test-after))
+    (return releases [] (read:int #14@15:7))))
+(function #5 () held []
+  (body holds []
+    (declare #17@24:9 false)
+    (declare #18@25:7 9007199254740991)
+    (if (read:bool #17@24:9) (then holds [] (run (step x++ #18@25:7))) (else holds []))
+    (declare #19@27:7 (negated 9007199254740991))
+    (if (read:bool #17@24:9) (then holds [] (run (step x-- #19@27:7))) (else holds []))
+    (declare #20@29:7 2147483647)
+    (if (read:bool #17@24:9) (then holds [] (run (step x++ #20@29:7))) (else holds []))
+    (declare #21@31:7 (negated:num 0))
+    (if (read:bool #17@24:9) (then holds [] (run (step:num x++ #21@31:7))) (else holds []))
+    (print
+      (then-drop [t1]
+        (counted no-share until-statement-end t1
+          (template ""
+            (of-int (read:int #18@25:7))
+            " "
+            (of-int (read:int #19@27:7))
+            " "
+            (of-int (read:int #20@29:7))
+            " "
+            (of-num (/:num 1 (read:num #21@31:7)))
+            ""))))))
+(function #7 () held []
+  (body holds [] (run (write:int #6@36:5 (+ (read:int #6@36:5) 1))) (return releases [] true)))
+(function #8 (#22@40:18 #23@40:30) held []
+  (body holds []
+    (declare #24@41:7 (read:int #23@40:30))
+    (if (read:bool #22@40:18) (then holds [] (run (step x++ #24@41:7))) (else holds []))
+    (return releases [] (read:int #24@41:7))))
+(entry holds []
+  (declare #1@9:7 (literal:array boolean true false true))
+  (declare #2@10:7 (literal:array boolean))
+  (print
+    (then-drop [t2]
+      (counted no-share until-statement-end t2
+        (template ""
+          (of-bool (call:bool #0 false (read:array boolean #1@9:7) (negated 1)))
+          " "
+          (of-bool (call:bool #0 false (read:array boolean #1@9:7) 3))
+          " "
+          (of-bool (call:bool #0 false (read:array boolean #2@10:7) 0))
+          " "
+          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 0))
+          " "
+          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 1))
+          " "
+          (of-bool (call:bool #0 true (read:array boolean #1@9:7) 2))
+          ""))))
+  (declare #3@12:7 (literal:array boolean))
+  (scope holds []
+    (declare #12@13:10 0)
+    (loop labels []
+      (test-first (<:int (read:int #12@13:10) 40))
+      (body holds []
+        (run (pushed (read:array boolean #3@12:7) (===:int (% (read:int #12@13:10) 3) 0))))
+      (update (run (step x++ #12@13:10)))
+      no-test-after))
+  (print
+    (then-drop [t3]
+      (counted no-share until-statement-end t3
+        (template "" (of-int (call:int #4 (read:array boolean #3@12:7))) ""))))
+  (run (call:effect #5))
+  (declare #6@36:5 0)
+  (if (call:bool #7) (then holds [] (run (step x++ #6@36:5))) (else holds []))
+  (print
+    (then-drop [t4]
+      (counted no-share until-statement-end t4 (template "" (of-int (read:int #6@36:5)) ""))))
+  (print
+    (then-drop [t5]
+      (counted no-share until-statement-end t5
+        (template ""
+          (of-int (call:int #8 true 1))
+          " "
+          (of-int (call:int #8 false 1))
+          " "
+          (of-int (call:int #8 true 5))
+          "")))))

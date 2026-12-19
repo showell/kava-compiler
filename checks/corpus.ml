@@ -1,6 +1,6 @@
 let layer_folders =
   [ ("oracles/middle/programs/", ""); ("oracles/wasm/programs/", ""); ("oracles/vm/programs/", "");
-    ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/expected/", "") ]
+    ("oracles/front_end/inputs/", ""); ("oracles/programs-extra/expected/", ""); ("oracles/tree/", "") ]
 
 let split path =
   List.find_map

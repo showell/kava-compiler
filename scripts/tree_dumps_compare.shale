@@ -1,0 +1,32 @@
+-- scripts/tree_dumps_compare.shale: the counted tree of chosen programs,
+-- printed long and held exactly (q283's scaffolding, listed in q279's
+-- ledger; deleted when both backends fold over the tree). From the
+-- repository's root:
+--
+--   shale scripts/tree_dumps_compare.shale
+--   shale scripts/tree_dumps_compare.shale take=1
+--
+-- The set of files under oracles/tree/ is the list: oracles/tree/<key>.tree
+-- holds the tree of test_programs/<key> (checks/corpus.ml), as
+-- checks/tree_dump.ml prints it. It builds checks/compare_tree_dumps.exe,
+-- prints `TREE DUMPS: n of n held dumps equal`, and fails on any
+-- difference, naming the held file and this run's copy. take=1 writes this
+-- run's dumps over the held ones, for a commit that moves them on purpose;
+-- its message names each moved dump after 'Expected:'
+-- (scripts/commit_check.shale). A new dump starts as an empty file there.
+
+const WHO = "scripts/tree_dumps_compare.shale"
+
+function main()
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/compare_tree_dumps.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "tree-dumps")
+  local mode = "hold"
+  if arg("take", "0") == "1" then mode = "take" end
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_tree_dumps.exe", "--", "oracles/tree", real(folder), mode}, {timeout_ms = 120000, tail = 40})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": the dumps couldn't be made (above)") end
+  if re_find(r.out, "DIFFER") ~= nil then fail(WHO .. ": a dump differs from its held file (above); this run's copies are in " .. real(folder)) end
+  remove_tree(folder)
+end
+
+main()

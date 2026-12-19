@@ -5,7 +5,9 @@ What the compiler is held to, byte for byte, one folder for each part:
 - `front_end/`: the front end's (the lexer, parser and resolver);
 - `middle/`: the middle layers';
 - `vm/`: the bytecode compiler's and the VM's;
-- `wasm/`: the backends' runs, behaviour rather than bytes.
+- `wasm/`: the backends' runs, behaviour rather than bytes;
+- `tree/`: the band's tree of chosen programs, scaffolding while the
+  backends move onto it.
 
 They are golden files: a compare holds each to the compiler's output, so
 any change shows as a diff, a regression or a change made on purpose.
@@ -130,3 +132,16 @@ by both backends' compares.
   facts; `x86`: its walk), `line:column` (`-` for none) and why. Both are held byte for byte;
   gates_derived.shale counts the RUNS and CENSUS lines from them. A deliberate change takes the
   compare's new file.
+
+## The band's tree (`tree/`)
+
+Scaffolding of the move of both backends onto the counted tree: it is
+deleted when both fold over the tree. `tree/<key>.tree` is the counted tree
+of `test_programs/<key>`, printed long by checks/tree_dump.ml and held byte
+for byte by `scripts/tree_dumps_compare.shale`. The set of files is the list
+of programs dumped, chosen rather than the whole corpus: fibonacci_bignum,
+one or two programs for each family the tree compiles, and one for each
+shared decision (inlining, if-conversion, a loop's span). A deliberate move
+is `shale scripts/tree_dumps_compare.shale take=1`, each moved dump named
+after `Expected:` in the commit message (scripts/commit_check.shale). A new
+dump starts as an empty file.

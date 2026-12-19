@@ -1,0 +1,192 @@
+(function #2 (#10@48:18 #11@48:28) held []
+  (body holds []
+    (declare #12@49:9 (array-length (read:array i64 #10@48:18)))
+    (declare #13@50:9 (array-length (read:array i64 #11@48:28)))
+    (declare #14@51:7 0)
+    (declare #15@52:7 0)
+    (loop labels []
+      (test-first (<:int (read:int #15@52:7) (read:int #12@49:9)))
+      (body holds []
+        (declare #16@54:11
+          (+
+            (+
+              (item:int (read:array i64 #10@48:18) (read:int #15@52:7))
+              (item:int (read:array i64 #11@48:28) (read:int #15@52:7)))
+            (read:int #14@51:7)))
+        (run
+          (write:int #14@51:7
+            (conditional-selectable:int (>=:int (read:int #16@54:11) (read:int #1@42:7)) 1 0)))
+        (run
+          (store-item:int old-kept
+            (read:array i64 #10@48:18)
+            (read:int #15@52:7)
+            (- (read:int #16@54:11) (* (read:int #14@51:7) (read:int #1@42:7)))))
+        (run (write:int #15@52:7 (+ (read:int #15@52:7) 1))))
+      (update)
+      no-test-after)
+    (loop labels []
+      (test-first (<:int (read:int #15@52:7) (read:int #13@50:9)))
+      (body holds []
+        (declare #17@60:11
+          (+ (item:int (read:array i64 #11@48:28) (read:int #15@52:7)) (read:int #14@51:7)))
+        (run
+          (write:int #14@51:7
+            (conditional-selectable:int (>=:int (read:int #17@60:11) (read:int #1@42:7)) 1 0)))
+        (run
+          (pushed
+            (read:array i64 #10@48:18)
+            (- (read:int #17@60:11) (* (read:int #14@51:7) (read:int #1@42:7)))))
+        (run (write:int #15@52:7 (+ (read:int #15@52:7) 1))))
+      (update)
+      no-test-after)
+    (if
+      (>:int (read:int #14@51:7) 0)
+      (then holds [] (run (pushed (read:array i64 #10@48:18) (read:int #14@51:7))))
+      (else holds []))))
+(function #3 (#18@69:16) held []
+  (body holds [h1]
+    (declare #19@70:7 held h1 (joined "" (of-int (read:int #18@69:16))))
+    (loop labels []
+      (test-first (<:int (text-length (read:text #19@70:7)) 7))
+      (body holds [] (text-write #19@70:7 old-dropped@71:24 (joined "0" (read:text #19@70:7))))
+      (update)
+      no-test-after)
+    (return releases [h1] (counted shares given (read:text #19@70:7)))))
+(function #4 (#20@77:19) held []
+  (body holds []
+    (declare #21@78:9
+      (literal:array string
+        (joined
+          ""
+          (of-int
+            (item:int (read:array i64 #20@77:19) (- (array-length (read:array i64 #20@77:19)) 1))))))
+    (declare #22@79:7 (- (array-length (read:array i64 #20@77:19)) 2))
+    (loop labels []
+      (test-first (>=:int (read:int #22@79:7) 0))
+      (body holds []
+        (run
+          (pushed
+            (read:array string #21@78:9)
+            (call:text #3 (item:int (read:array i64 #20@77:19) (read:int #22@79:7)))))
+        (run (write:int #22@79:7 (- (read:int #22@79:7) 1))))
+      (update)
+      no-test-after)
+    (return releases [] (join (read:array string #21@78:9) ""))))
+(function #5 (#23@87:21) held []
+  (body holds []
+    (return releases []
+      (then-drop [t2]
+        (+
+          (* (- (array-length (read:array i64 #23@87:21)) 1) 7)
+          (text-length
+            (counted no-share until-statement-end t2
+              (joined
+                ""
+                (of-int
+                  (item:int
+                    (read:array i64 #23@87:21)
+                    (- (array-length (read:array i64 #23@87:21)) 1)))))))))))
+(function #6 (#24@94:16 #25@94:27 #26@94:38) held []
+  (body holds []
+    (declare #27@95:7 0)
+    (loop labels []
+      (test-first (<:int (+ (read:int #27@95:7) 1) (read:int #26@94:38)))
+      (body holds []
+        (run (call:effect #2 (read:array i64 #24@94:16) (read:array i64 #25@94:27)))
+        (run (call:effect #2 (read:array i64 #25@94:27) (read:array i64 #24@94:16)))
+        (run (write:int #27@95:7 (+ (read:int #27@95:7) 2))))
+      (update)
+      no-test-after)
+    (if
+      (<:int (read:int #27@95:7) (read:int #26@94:38))
+      (then holds [] (run (call:effect #2 (read:array i64 #24@94:16) (read:array i64 #25@94:27))))
+      (else holds []))))
+(function #9 (#28@117:15) held []
+  (body holds [h5 h4 h3]
+    (declare #29@118:7 (literal:array i64 0))
+    (declare #30@119:7 (literal:array i64 1))
+    (run (call:effect #6 (read:array i64 #29@118:7) (read:array i64 #30@119:7) 99))
+    (declare #31@121:7 (read:array i64 #29@118:7))
+    (run (write:array i64 #29@118:7 (read:array i64 #30@119:7)))
+    (run (write:array i64 #30@119:7 (read:array i64 #31@121:7)))
+    (declare #32@124:9 held h3 (call:text #4 (read:array i64 #30@119:7)))
+    (run (call:effect #6 (read:array i64 #29@118:7) (read:array i64 #30@119:7) 900))
+    (declare #33@126:9 held h4 (call:text #4 (read:array i64 #30@119:7)))
+    (declare #34@127:9 (- (read:int #28@117:15) 1000))
+    (run
+      (call:effect #6 (read:array i64 #29@118:7) (read:array i64 #30@119:7) (read:int #34@127:9)))
+    (if
+      (===:int (% (read:int #34@127:9) 2) 1)
+      (then holds []
+        (run (write:array i64 #31@121:7 (read:array i64 #29@118:7)))
+        (run (write:array i64 #29@118:7 (read:array i64 #30@119:7)))
+        (run (write:array i64 #30@119:7 (read:array i64 #31@121:7))))
+      (else holds []))
+    (declare #35@135:9 held h5 (call:text #4 (read:array i64 #30@119:7)))
+    (print
+      (then-drop [t9]
+        (counted no-share until-statement-end t9
+          (conditional-branched:text
+            (===:text (read:text #32@124:9) (read:text #7@106:7))
+            (then-drop [t6]
+              (joined
+                (counted no-share until-statement-end t6 (joined "F(100) is " (read:text #7@106:7)))
+                ", as expected"))
+            (then-drop [t7 t8]
+              (joined
+                (counted no-share until-statement-end t8
+                  (joined
+                    (counted no-share until-statement-end t7
+                      (joined "F(100) is " (read:text #32@124:9)))
+                    ", not "))
+                (read:text #7@106:7)))))))
+    (print
+      (then-drop [t10 t11]
+        (counted no-share until-statement-end t11
+          (joined
+            "F(1000) ends "
+            (counted no-share until-statement-end t10
+              (slice
+                (read:text #33@126:9)
+                (- (text-length (read:text #33@126:9)) 12)
+                (text-length (read:text #33@126:9))))))))
+    (print
+      (then-drop [t12 t13 t14 t15]
+        (counted no-share until-statement-end t15
+          (joined
+            (counted no-share until-statement-end t14
+              (joined
+                (counted no-share until-statement-end t13
+                  (joined
+                    (counted no-share until-statement-end t12
+                      (joined "F(" (of-int (read:int #28@117:15))))
+                    "): "))
+                (of-int (call:int #5 (read:array i64 #30@119:7)))))
+            " digits"))))
+    (print
+      (then-drop [t16 t17 t18 t19 t20]
+        (counted no-share until-statement-end t20
+          (joined
+            (counted no-share until-statement-end t18
+              (joined
+                (counted no-share until-statement-end t17
+                  (joined
+                    "first digits "
+                    (counted no-share until-statement-end t16 (slice (read:text #35@135:9) 0 20))))
+                ", last digits "))
+            (counted no-share until-statement-end t19
+              (slice
+                (read:text #35@135:9)
+                (- (text-length (read:text #35@135:9)) 20)
+                (text-length (read:text #35@135:9))))))))
+    (print (read:text #35@135:9))))
+(entry holds []
+  (declare #0@41:7 740000)
+  (declare #1@42:7 10000000)
+  (declare #7@106:7 "354224848179261915075")
+  (declare #8@111:7
+    (conditional-selectable:int
+      (>:int (array-length (program-arguments:array string)) 2)
+      (| (converted i32@111:42 (of-text (item:text (program-arguments:array string) 2))) 0)
+      (read:int #0@41:7)))
+  (run (call:effect #9 (read:int #8@111:7))))
