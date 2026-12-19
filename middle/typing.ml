@@ -77,6 +77,15 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
   in
   let bindings = List.fold_left (fun bindings (parameter : Reader_facts.typed_parameter) -> Places.add (place parameter.name_offset) parameter.shape bindings) bindings reader.typed_parameters in
   let facts = Places.fold (fun at shape facts -> Typing_facts.binding_added facts at shape) bindings state.facts in
+  let unknowns =
+    List.fold_left
+      (fun unknowns (at, variable) ->
+        match State.variable_binding state variable with
+        | Local (Unknown { why; _ }) when (at : Lexer.source_position).origin = Lexer.Written -> Places.add at why unknowns
+        | _ -> unknowns)
+      Places.empty (List.rev state.declared)
+  in
+  let facts = Places.fold (fun at why facts -> Typing_facts.unknown_binding_added facts at why) unknowns facts in
   let facts =
     match reader.typed_fields with field :: _ -> Typing_facts.declared_field_met facts (Tokens.get reader.tokens field.name_index).position | [] -> facts
   in

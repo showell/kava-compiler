@@ -114,7 +114,8 @@ let token_before state (position : position) =
 let add_operation_shape state operation position (known : Known.known) =
   match known with
   | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
-  | Literal | Unassigned | Unknown _ -> ()
+  | Unknown { why; _ } when position.origin = Lexer.Written -> state.facts <- Typing_facts.unknown_added state.facts { operation; position } why
+  | Unknown _ | Literal | Unassigned -> ()
 
 let add_literal_shape state position (known : Known.known) =
   match known with

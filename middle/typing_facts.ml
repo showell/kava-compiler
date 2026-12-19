@@ -33,10 +33,20 @@ type t = {
   signatures : signature Function_map.t;
   first_declared_field : position option;
   literal_shapes : Kava_types.shape Position_map.t;
+  unknown_sites : Known.unknowing Site_map.t;
+  unknown_bindings : Known.unknowing Position_map.t;
 }
 
 let nothing_proved =
-  { binding_shapes = Position_map.empty; operation_shapes = Site_map.empty; signatures = Function_map.empty; first_declared_field = None; literal_shapes = Position_map.empty }
+  {
+    binding_shapes = Position_map.empty;
+    operation_shapes = Site_map.empty;
+    signatures = Function_map.empty;
+    first_declared_field = None;
+    literal_shapes = Position_map.empty;
+    unknown_sites = Site_map.empty;
+    unknown_bindings = Position_map.empty;
+  }
 
 let written_key table (position : position) =
   match position.origin with
@@ -48,10 +58,24 @@ let binding_added facts position shape =
   if Position_map.mem position facts.binding_shapes then invalid_arg (Printf.sprintf "Typing_facts.binding_added: byte %d holds a binding" position.offset);
   { facts with binding_shapes = Position_map.add position shape facts.binding_shapes }
 
+let site_met table facts (site : site) =
+  written_key table site.position;
+  if Site_map.mem site facts.operation_shapes || Site_map.mem site facts.unknown_sites then
+    invalid_arg (Printf.sprintf "Typing_facts.%s: byte %d holds that operation" table site.position.offset)
+
 let operation_added facts (site : site) shape =
-  written_key "operation_added" site.position;
-  if Site_map.mem site facts.operation_shapes then invalid_arg (Printf.sprintf "Typing_facts.operation_added: byte %d holds that operation" site.position.offset);
+  site_met "operation_added" facts site;
   { facts with operation_shapes = Site_map.add site shape facts.operation_shapes }
+
+let unknown_added facts (site : site) why =
+  site_met "unknown_added" facts site;
+  { facts with unknown_sites = Site_map.add site why facts.unknown_sites }
+
+let unknown_binding_added facts position why =
+  written_key "unknown_binding_added" position;
+  if Position_map.mem position facts.binding_shapes || Position_map.mem position facts.unknown_bindings then
+    invalid_arg (Printf.sprintf "Typing_facts.unknown_binding_added: byte %d holds a binding" position.offset);
+  { facts with unknown_bindings = Position_map.add position why facts.unknown_bindings }
 
 let literal_added facts position shape =
   written_key "literal_added" position;

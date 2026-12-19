@@ -30,12 +30,16 @@ type t = {
   signatures : signature Function_map.t;
   first_declared_field : position option;
   literal_shapes : Kava_types.shape Position_map.t;
+  unknown_sites : Known.unknowing Site_map.t;
+  unknown_bindings : Known.unknowing Position_map.t;
 }
 
 val nothing_proved : t
 
 val binding_added : t -> position -> Kava_types.shape -> t
 val operation_added : t -> site -> Kava_types.shape -> t
+val unknown_added : t -> site -> Known.unknowing -> t
+val unknown_binding_added : t -> position -> Known.unknowing -> t
 val signature_added : t -> Ast.function_number -> signature -> t
 
 val literal_added : t -> position -> Kava_types.shape -> t
