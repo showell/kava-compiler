@@ -133,11 +133,12 @@ type counted_tree = {
   tree : (Counted_tree.program, Counted_tree.refusal) result;
 }
 
-let counted_tree (read : Kava_program.read) : counted_tree =
+let counted_tree ~file (read : Kava_program.read) : counted_tree =
   let lifted = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] lifted in
   let counts = string_counts facts lifted in
-  { lifted; facts; counts; tree = Counted_tree.of_program lifted facts counts }
+  let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts lifted.compilers_tree) facts lifted in
+  { lifted; facts; counts; tree = Counted_tree.of_program lifted facts counts checks.census }
 
 let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
@@ -147,7 +148,8 @@ let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome
   | exception Refusals.Refused refusal -> Lowering_refused refusal
   | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
   | counts -> (
-      match Counted_tree.of_program read facts counts with
+      let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
+      match Counted_tree.of_program read facts counts checks.census with
       | exception Refusals.Refused refusal -> Lowering_refused refusal
       | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
       | Error (r : Counted_tree.refusal) -> Lowering_refused { Refusals.what = r.what; position = r.position; layer = Band }
@@ -155,7 +157,6 @@ let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome
           match Walk.callees facts tree with
           | exception Refusals.Refused refusal -> Lowering_refused refusal
           | functions ->
-          let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
           match Walk.program ~facts ~census:checks.census ~inlining ~functions ~statements:read.compilers_tree.statements tree with
           | program -> Compiled (executable ?heap_cap ?poison program ~census:checks.census)
           | exception Refusals.Refused refusal -> Lowering_refused refusal

@@ -3,7 +3,7 @@
     (return releases []
       (&&
         (read:bool ok:boolean)
-        (item:bool (read:array boolean flags#1:boolean[]) (read:int i:i64))))))
+        (item:bool checked (read:array boolean flags#1:boolean[]) (read:int i:i64))))))
 (function seen_in(boolean[]): i64 parameters (a:boolean[]) held []
   (body holds []
     (declare seen:i64 0)
@@ -15,20 +15,23 @@
           (declare on:boolean
             (&&
               (<:int (read:int k#5:i64) (array-length (read:array boolean a:boolean[])))
-              (item:bool (read:array boolean a:boolean[]) (read:int k#5:i64))))
-          (if (read:bool on:boolean) (then holds [] (run (step x++ seen:i64))) (else holds [])))
-        (update (run (step x++ k#5:i64)))
+              (item:bool checked (read:array boolean a:boolean[]) (read:int k#5:i64))))
+          (if
+            (read:bool on:boolean)
+            (then holds [] (run (step x++ seen:i64 checked)))
+            (else holds [])))
+        (update (run (step x++ k#5:i64 safe)))
         no-test-after))
     (return releases [] (read:int seen:i64))))
 (function ends(): void parameters () held []
   (body holds []
     (declare no:boolean false)
     (declare x:i64 9007199254740991)
-    (if (read:bool no:boolean) (then holds [] (run (step x++ x:i64))) (else holds []))
+    (if (read:bool no:boolean) (then holds [] (run (step x++ x:i64 checked))) (else holds []))
     (declare y:i64 (negated 9007199254740991))
-    (if (read:bool no:boolean) (then holds [] (run (step x-- y:i64))) (else holds []))
+    (if (read:bool no:boolean) (then holds [] (run (step x-- y:i64 checked))) (else holds []))
     (declare w:i32 2147483647)
-    (if (read:bool no:boolean) (then holds [] (run (step x++ w:i32))) (else holds []))
+    (if (read:bool no:boolean) (then holds [] (run (step x++ w:i32 checked))) (else holds []))
     (declare z:number (negated:num 0))
     (if (read:bool no:boolean) (then holds [] (run (step:num x++ z:number))) (else holds []))
     (print
@@ -44,11 +47,13 @@
             (of-num (/:num 1 (read:num z:number)))
             ""))))))
 (function bump(): boolean parameters () held []
-  (body holds [] (run (write:int count:i64 (+ (read:int count:i64) 1))) (return releases [] true)))
+  (body holds []
+    (run (write:int count:i64 (+ checked (read:int count:i64) 1)))
+    (return releases [] true)))
 (function stepped(boolean, i64): i64 parameters (c:boolean n:i64) held []
   (body holds []
     (declare m:i64 (read:int n:i64))
-    (if (read:bool c:boolean) (then holds [] (run (step x++ m:i64))) (else holds []))
+    (if (read:bool c:boolean) (then holds [] (run (step x++ m:i64 checked))) (else holds []))
     (return releases [] (read:int m:i64))))
 (entry holds []
   (declare flags#16:boolean[] (literal:array boolean true false true))
@@ -75,8 +80,9 @@
     (loop labels []
       (test-first (<:int (read:int k#19:i64) 40))
       (body holds []
-        (run (pushed (read:array boolean grown:boolean[]) (===:int (% (read:int k#19:i64) 3) 0))))
-      (update (run (step x++ k#19:i64)))
+        (run
+          (pushed (read:array boolean grown:boolean[]) (===:int (% safe (read:int k#19:i64) 3) 0))))
+      (update (run (step x++ k#19:i64 safe)))
       no-test-after))
   (print
     (then-drop [t3]
@@ -84,7 +90,7 @@
         (template "" (of-int (call:int seen_in (read:array boolean grown:boolean[]))) ""))))
   (run (call:effect ends))
   (declare count:i64 0)
-  (if (call:bool bump) (then holds [] (run (step x++ count:i64))) (else holds []))
+  (if (call:bool bump) (then holds [] (run (step x++ count:i64 checked))) (else holds []))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4 (template "" (of-int (read:int count:i64)) ""))))

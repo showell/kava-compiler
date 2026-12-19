@@ -7,13 +7,13 @@
         (test-first (<:int (read:int i:i64) (array-length (read:array i64 a#0:i64[]))))
         (body holds []
           (run
-            (store-item:int old-kept
+            (store-item:int old-kept checked
               (read:array i64 a#0:i64[])
               (read:int i:i64)
-              (+
-                (item:int (read:array i64 c:i64[]) (- (read:int i:i64) 1))
-                (item:int (read:array i64 c:i64[]) (read:int i:i64))))))
-        (update (run (step x++ i:i64)))
+              (+ checked
+                (item:int checked (read:array i64 c:i64[]) (- safe (read:int i:i64) 1))
+                (item:int checked (read:array i64 c:i64[]) (read:int i:i64))))))
+        (update (run (step x++ i:i64 safe)))
         no-test-after))))
 (function main(): void parameters () held []
   (body holds []
@@ -23,12 +23,12 @@
       (then-drop [t1]
         (counted no-share until-statement-end t1
           (template ""
-            (of-int (item:int (read:array i64 a#3:i64[]) 0))
+            (of-int (item:int checked (read:array i64 a#3:i64[]) 0))
             " "
-            (of-int (item:int (read:array i64 a#3:i64[]) 1))
+            (of-int (item:int checked (read:array i64 a#3:i64[]) 1))
             " "
-            (of-int (item:int (read:array i64 a#3:i64[]) 2))
+            (of-int (item:int checked (read:array i64 a#3:i64[]) 2))
             " "
-            (of-int (item:int (read:array i64 a#3:i64[]) 3))
+            (of-int (item:int checked (read:array i64 a#3:i64[]) 3))
             ""))))))
 (entry holds [] (run (call:effect main)))

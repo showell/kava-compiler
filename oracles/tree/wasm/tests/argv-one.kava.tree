@@ -6,7 +6,7 @@
         (template ""
           (of-int (array-length (read:array string args:string[])))
           " "
-          (item:text (read:array string args:string[]) 2)
+          (item:text checked (read:array string args:string[]) 2)
           " "
-          (of-int (text-length (item:text (read:array string args:string[]) 2)))
+          (of-int (text-length (item:text checked (read:array string args:string[]) 2)))
           "")))))

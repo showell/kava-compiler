@@ -1,23 +1,23 @@
 (function square(i32): i32 parameters (x#0:i32) held []
-  (body holds [] (return releases [] (* (read:int x#0:i32) (read:int x#0:i32)))))
+  (body holds [] (return releases [] (* checked (read:int x#0:i32) (read:int x#0:i32)))))
 (function hypotenuse_squared(i32, i32): i32 parameters (a#1:i32 b#2:i32) held []
   (body holds []
     (return releases []
-      (+ (call:int square (read:int a#1:i32)) (call:int square (read:int b#2:i32))))))
+      (+ checked (call:int square (read:int a#1:i32)) (call:int square (read:int b#2:i32))))))
 (function is_even(i32): i32 parameters (n#3:i32) held []
   (body holds []
     (if (===:int (read:int n#3:i32) 0) (then holds [] (return releases [] 1)) (else holds []))
-    (return releases [] (call:int is_odd (- (read:int n#3:i32) 1)))))
+    (return releases [] (call:int is_odd (- checked (read:int n#3:i32) 1)))))
 (function is_odd(i32): i32 parameters (n#4:i32) held []
   (body holds []
     (if (===:int (read:int n#4:i32) 0) (then holds [] (return releases [] 0)) (else holds []))
-    (return releases [] (call:int is_even (- (read:int n#4:i32) 1)))))
+    (return releases [] (call:int is_even (- checked (read:int n#4:i32) 1)))))
 (function mean(number, number, number): number parameters (a#5:number b#6:number c:number) held []
   (body holds []
     (return releases []
       (/:num (+:num (+:num (read:num a#5:number) (read:num b#6:number)) (read:num c:number)) 3))))
 (function triple(i32): i32 parameters (x#8:i32) held []
-  (body holds [] (return releases [] (* 3 (read:int x#8:i32)))))
+  (body holds [] (return releases [] (* checked 3 (read:int x#8:i32)))))
 (entry holds []
   (print
     (then-drop [t1]

@@ -33,6 +33,10 @@ type func = {
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
 }
 
+type check = Proved_safe | Written | Divisor_tested of Trap_census.division_tests | Kept
+
+type trapped = { trap : Trap.t; check : check; message : Trap_texts.messages }
+
 type 'form node = { form : 'form; key : key; position : Lexer.source_position option }
 
 type 'run part = { run : 'run; then_dropped : temporary list }
@@ -55,8 +59,8 @@ and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
   | Call of { callee : func; arguments : value list }
-  | Item of { array : array; index : integer }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text }
+  | Item of { array : array; index : integer; trapped : trapped option }
+  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -64,18 +68,18 @@ and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node 
 and integer_form =
   | Integer_constant of int64
   | Integer_common of integer_form common
-  | Negated of integer
+  | Negated of { value : integer; trapped : trapped option }
   | Bit_not of integer
-  | Arithmetic of binary_operator * integer * integer
-  | Integer_compound of { place : local; operator : binary_operator; value : integer }
-  | Integer_step of { place : local; step : step; fixity : fixity }
+  | Arithmetic of { operator : binary_operator; left : integer; right : integer; trapped : trapped option }
+  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
+  | Integer_step of { place : local; step : step; fixity : fixity; trapped : trapped option }
   | Text_length of text
   | Array_length of array
   | Pushed of { array : array; value : value }
-  | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position }
-  | Wrapped of { value : integer; at : Lexer.source_position }
-  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position }
-  | Integer_math of { name : string; arguments : integer list }
+  | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position; trapped : trapped }
+  | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
+  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
+  | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
 and convertible = Text_number of text | Integer_source of integer | Number_source of number
 
@@ -87,7 +91,7 @@ and number_form =
   | Number_arithmetic of binary_operator * number * number
   | Number_compound of { place : local; operator : binary_operator; value : number }
   | Number_step of { place : local; step : step; fixity : fixity }
-  | To_number of { value : number; at : Lexer.source_position }
+  | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -163,7 +167,7 @@ val counted_nodes : program -> (counted * key * key) list
 
 val top_functions : Program_facts.t -> (Binding.t * Program_facts.top_function) list
 
-val of_program : Kava_program.read -> Program_facts.t -> String_counts.t -> (program, refusal) result
+val of_program : Kava_program.read -> Program_facts.t -> String_counts.t -> Trap_census.census -> (program, refusal) result
 
 val writes : 'form node -> bool
 

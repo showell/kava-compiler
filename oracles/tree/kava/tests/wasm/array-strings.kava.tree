@@ -11,8 +11,8 @@
             (then holds [] (text-append s:string in-place then-drop []@6:16 (read:text gap:string)))
             (else holds []))
           (text-append s:string in-place then-drop []@7:5
-            (item:text (read:array string words#0:string[]) (read:int i#3:i64))))
-        (update (run (step x++ i#3:i64)))
+            (item:text checked (read:array string words#0:string[]) (read:int i#3:i64))))
+        (update (run (step x++ i#3:i64 safe)))
         no-test-after))
     (return releases [h1] (counted shares given (read:text s:string)))))
 (function upto(i32): string[] parameters (n#4:i32) held []
@@ -24,7 +24,7 @@
         (test-first (<:int (read:int i#6:i32) (read:int n#4:i32)))
         (body holds []
           (run (pushed (read:array string out:string[]) (joined "w" (of-int (read:int i#6:i32))))))
-        (update (run (step x++ i#6:i32)))
+        (update (run (step x++ i#6:i32 safe)))
         no-test-after))
     (return releases [] (read:array string out:string[]))))
 (entry holds []
@@ -33,18 +33,18 @@
   (run
     (then-drop [t2]
       (counted shares until-statement-end t2
-        (store-item:text old-dropped (read:array string words#7:string[]) 1 "TWO"))))
+        (store-item:text old-dropped checked (read:array string words#7:string[]) 1 "TWO"))))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
         (template ""
           (of-int (array-length (read:array string words#7:string[])))
           " "
-          (item:text (read:array string words#7:string[]) 0)
+          (item:text checked (read:array string words#7:string[]) 0)
           " "
-          (item:text (read:array string words#7:string[]) 1)
+          (item:text checked (read:array string words#7:string[]) 1)
           " "
-          (of-int (text-length (item:text (read:array string words#7:string[]) 3)))
+          (of-int (text-length (item:text checked (read:array string words#7:string[]) 3)))
           ""))))
   (print
     (then-drop [t4]
@@ -54,20 +54,20 @@
     (then-drop [t5]
       (counted no-share until-statement-end t5
         (template ""
-          (of-bool (===:text (item:text (read:array string words#7:string[]) 0) "one"))
+          (of-bool (===:text (item:text checked (read:array string words#7:string[]) 0) "one"))
           " "
-          (of-bool (===:text (item:text (read:array string words#7:string[]) 1) "two"))
+          (of-bool (===:text (item:text checked (read:array string words#7:string[]) 1) "two"))
           " "
           (of-bool
             (<:text
-              (item:text (read:array string words#7:string[]) 2)
-              (item:text (read:array string words#7:string[]) 3)))
+              (item:text checked (read:array string words#7:string[]) 2)
+              (item:text checked (read:array string words#7:string[]) 3)))
           ""))))
   (declare n#8:i64 0)
   (items w#9:string held h6 labels []
     (read:array string words#7:string[])
     (body holds [h6]
-      (run (write:int n#8:i64 (+ (read:int n#8:i64) (text-length (read:text w#9:string)))))))
+      (run (write:int n#8:i64 (+ checked (read:int n#8:i64) (text-length (read:text w#9:string)))))))
   (print
     (then-drop [t7]
       (counted no-share until-statement-end t7 (template "" (of-int (read:int n#8:i64)) ""))))

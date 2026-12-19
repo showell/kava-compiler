@@ -33,6 +33,10 @@ type func = {
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
 }
 
+type check = Proved_safe | Written | Divisor_tested of Trap_census.division_tests | Kept
+
+type trapped = { trap : Trap.t; check : check; message : Trap_texts.messages }
+
 type 'form node = { form : 'form; key : key; position : Lexer.source_position option }
 
 type 'run part = { run : 'run; then_dropped : temporary list }
@@ -55,8 +59,8 @@ and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
   | Call of { callee : func; arguments : value list }
-  | Item of { array : array; index : integer }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text }
+  | Item of { array : array; index : integer; trapped : trapped option }
+  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -64,18 +68,18 @@ and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node 
 and integer_form =
   | Integer_constant of int64
   | Integer_common of integer_form common
-  | Negated of integer
+  | Negated of { value : integer; trapped : trapped option }
   | Bit_not of integer
-  | Arithmetic of binary_operator * integer * integer
-  | Integer_compound of { place : local; operator : binary_operator; value : integer }
-  | Integer_step of { place : local; step : step; fixity : fixity }
+  | Arithmetic of { operator : binary_operator; left : integer; right : integer; trapped : trapped option }
+  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
+  | Integer_step of { place : local; step : step; fixity : fixity; trapped : trapped option }
   | Text_length of text
   | Array_length of array
   | Pushed of { array : array; value : value }
-  | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position }
-  | Wrapped of { value : integer; at : Lexer.source_position }
-  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position }
-  | Integer_math of { name : string; arguments : integer list }
+  | Divided of { floored : bool; left : integer; right : integer; at : Lexer.source_position; trapped : trapped }
+  | Wrapped of { value : integer; at : Lexer.source_position; trapped : trapped option }
+  | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
+  | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
 and convertible = Text_number of text | Integer_source of integer | Number_source of number
 
@@ -87,7 +91,7 @@ and number_form =
   | Number_arithmetic of binary_operator * number * number
   | Number_compound of { place : local; operator : binary_operator; value : number }
   | Number_step of { place : local; step : step; fixity : fixity }
-  | To_number of { value : number; at : Lexer.source_position }
+  | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -181,6 +185,7 @@ type builder = {
   funcs : func Program_facts.Binding_table.t;
   locals : local Program_facts.Binding_table.t;
   counts : String_counts.t;
+  census : Trap_census.census;
   mutable next : int;
   mutable temporaries : temporary list;
   mutable blocks : hold list ref list;
@@ -192,6 +197,23 @@ type builder = {
 let fresh b =
   b.next <- b.next + 1;
   b.next
+
+let proved_check (census : Trap_census.census) (trap : Trap.t) operator : check =
+  match trap.operation with
+  | Trap.Kept _ | Trap.Integer_trap (Trap.Wrapped, _) -> Kept
+  | Trap.Integer_trap ((Trap.Divided | Trap.Floored), _) ->
+      if Trap_census.is_written census trap None then Divisor_tested (Trap_census.division_tests census trap) else Proved_safe
+  | _ -> if Trap_census.is_written census trap operator then Written else Proved_safe
+
+let trapped_at b ?operator (at : Lexer.source_position option) is_wanted : trapped option =
+  Option.bind at (fun at ->
+      Option.map (fun (trap : Trap.t) -> { trap; check = proved_check b.census trap operator; message = b.census.messages trap }) (Trap_census.found b.census at ~is_wanted))
+
+let is_integer_trap wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (o, _) -> wanted o | _ -> false
+let is_kept_trap (operation : Trap.operation) : bool = match operation with Trap.Kept _ -> true | _ -> false
+
+let is_bitwise (operator : binary_operator) : bool =
+  match operator with Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true | _ -> false
 
 let held_in_block b h =
   match b.blocks with
@@ -356,11 +378,14 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
       Some (Call { callee; arguments = passed b callee arguments })
   | Index { receiver; key; _ } ->
       let array = array b receiver in
-      Some (Item { array; index = integer b key })
+      Some (Item { array; index = integer b key; trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Indexed) })
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } ->
       let array = array b receiver in
       let index = integer b key in
-      Some (Store_item { array; index; value = build value; old = (if is_text_array b receiver then Old_dropped else Old_kept) })
+      Some
+        (Store_item
+           { array; index; value = build value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
+             trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Stored) })
   | Conditional (test_e, yes, no) ->
       let test = test b test_e in
       let yes = part b build yes and no = part b build no in
@@ -388,24 +413,36 @@ and integer_node b (e : Ast.expression) : integer =
           match Node_kinds.literal facts e with
           | { kind = Value_kind.Integer; value } -> node e (Integer_constant (Int64.of_float value))
           | _ -> refuse "a number (f64)" place)
-      | Unary { operator = Negate; operand; _ } -> node e (Negated (integer b operand))
+      | Unary { operator = Negate; operand; _ } ->
+          node e (Negated { value = integer b operand; trapped = trapped_at b place (is_integer_trap (fun o -> o = Trap.Negated)) })
       | Unary { operator = Plus; operand; _ } -> integer b operand
       | Unary { operator = Bit_not; operand; _ } -> node e (Bit_not (integer b operand))
       | Binary { operator; left; right; _ } ->
           let l = integer b left in
-          node e (Arithmetic (operator, l, integer b right))
+          let trapped = if is_bitwise operator then None else trapped_at b ~operator place (is_integer_trap (function Trap.Overflow | Trap.Remainder -> true | _ -> false)) in
+          node e (Arithmetic { operator; left = l; right = integer b right; trapped })
       | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
-          node e (Integer_compound { place = local b name binding; operator; value = integer b value })
-      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Integer_step { place = local b name binding; step; fixity })
+          let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Compound _ -> true | _ -> false)) in
+          node e (Integer_compound { place = local b name binding; operator; value = integer b value; trapped })
+      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } ->
+          let operator : binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+          let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Stepped _ -> true | _ -> false)) in
+          node e (Integer_step { place = local b name binding; step; fixity; trapped })
       | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b ~what:other_expression receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
       | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single l; Single r ]; _ } ->
           let left = integer b l in
-          node e (Divided { floored = name = "divFloor"; left; right = integer b r; at })
+          let floored = name = "divFloor" in
+          let trapped =
+            match trapped_at b (Some at) (is_integer_trap (fun o -> o = if floored then Trap.Floored else Trap.Divided)) with
+            | Some t -> t
+            | None -> failwith "kava bug: a division with no trap stated"
+          in
+          node e (Divided { floored; left; right = integer b r; at; trapped })
       | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
           match classified b a with
-          | Some Integer_class -> node e (Wrapped { value = integer_node b a; at })
+          | Some Integer_class -> node e (Wrapped { value = integer_node b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) })
           | _ -> refuse "wrapI32 of a number (f64)" (Some at))
       | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
           let width : Kava_integers.integer_type = if name = "toI32" then I32 else I64 in
@@ -417,9 +454,13 @@ and integer_node b (e : Ast.expression) : integer =
             | _, Some Number_class -> Number_source (number_node b a)
             | _ -> refuse ("a " ^ name ^ " of something other than a number or an integer") (Some at)
           in
-          node e (Converted { width; source; at })
+          let trapped =
+            match trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Converted)) with Some t -> Some t | None -> trapped_at b (Some at) is_kept_trap
+          in
+          node e (Converted { width; source; at; trapped })
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ }; arguments; _ } ->
-          node e (Integer_math { name = key; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments) })
+          let trapped = if key = "abs" then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
+          node e (Integer_math { name = key; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
@@ -451,7 +492,7 @@ and number_node b (e : Ast.expression) : number =
       | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ } ->
           node e (Number_compound { place = local b name binding; operator; value = number b value })
       | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
-      | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at })
+      | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ }; arguments; _ } ->
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
       | _ -> unbuilt e)
@@ -801,8 +842,8 @@ let counted_nodes (p : program) : (counted * key * key) list =
     match e.form with
     | Integer_constant _ | Integer_step _ -> ()
     | Integer_common c -> common integer c
-    | Negated x | Bit_not x | Integer_compound { value = x; _ } | Wrapped { value = x; _ } -> integer x
-    | Arithmetic (_, l, r) | Divided { left = l; right = r; _ } ->
+    | Negated { value = x; _ } | Bit_not x | Integer_compound { value = x; _ } | Wrapped { value = x; _ } -> integer x
+    | Arithmetic { left = l; right = r; _ } | Divided { left = l; right = r; _ } ->
         integer l;
         integer r
     | Text_length t -> text t
@@ -1000,11 +1041,11 @@ let func_record i (binding, (f : Program_facts.top_function)) : func =
   in
   { func = i; name = definition.name; parameters; result; binding }
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) : (program, refusal) result =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) (census : Trap_census.census) : (program, refusal) result =
   match
     let funcs = Program_facts.Binding_table.create 16 in
     List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record i top)) (top_functions facts);
-    let b = { facts; funcs; locals = Program_facts.Binding_table.create 64; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
+    let b = { facts; funcs; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
     let entry = closed b (statements b read.compilers_tree.statements) in

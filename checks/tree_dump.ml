@@ -116,30 +116,40 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
   | Read l -> Leaf ("(read:" ^ kind ^ " " ^ local facts l ^ ")")
   | Write { place = l; value = v } -> Node ("write:" ^ kind ^ " " ^ local facts l, [ print facts v ])
   | Call { callee; arguments } -> Node ("call:" ^ kind ^ " " ^ callee.name, Long_lists.map (value facts) arguments)
-  | Item { array = a; index } -> Node ("item:" ^ kind, [ array facts a; integer facts index ])
-  | Store_item { array = a; index; value = v; old } -> Node ("store-item:" ^ kind ^ " " ^ old_text old, [ array facts a; integer facts index; print facts v ])
+  | Item { array = a; index; trapped = t } -> Node ("item:" ^ kind ^ trapped t, [ array facts a; integer facts index ])
+  | Store_item { array = a; index; value = v; old; trapped = t } ->
+      Node ("store-item:" ^ kind ^ " " ^ old_text old ^ trapped t, [ array facts a; integer facts index; print facts v ])
   | Conditional { test; arms } -> (
       match arms with
       | Selectable (yes, no) -> Node ("conditional-selectable:" ^ kind, [ boolean facts test; print facts yes; print facts no ])
       | Branched (yes, no) -> Node ("conditional-branched:" ^ kind, [ boolean facts test; part print facts yes; part print facts no ]))
 
+and trapped (t : trapped option) : string =
+  match t with
+  | None -> ""
+  | Some { check = Proved_safe; _ } -> " safe"
+  | Some { check = Written; _ } -> " checked"
+  | Some { check = Kept; _ } -> " kept"
+  | Some { check = Divisor_tested { zero_tested; overflow_tested }; _ } ->
+      " tests" ^ (if zero_tested then " zero" else "") ^ if overflow_tested then " overflow" else ""
+
 and integer facts (i : integer) : doc =
   match i.form with
   | Integer_constant n -> Leaf (Int64.to_string n)
   | Integer_common c -> common "int" integer facts c
-  | Negated x -> Node ("negated", [ integer facts x ])
+  | Negated { value = x; trapped = t } -> Node ("negated" ^ trapped t, [ integer facts x ])
   | Bit_not x -> Node ("bit-not", [ integer facts x ])
-  | Arithmetic (o, a, b) -> Node (operator o, [ integer facts a; integer facts b ])
-  | Integer_compound { place = l; operator = o; value = v } -> Node ("compound " ^ operator o ^ "= " ^ local facts l, [ integer facts v ])
-  | Integer_step { place = l; step = s; fixity } -> Leaf ("(step " ^ step s fixity ^ " " ^ local facts l ^ ")")
+  | Arithmetic { operator = o; left = a; right = b; trapped = t } -> Node (operator o ^ trapped t, [ integer facts a; integer facts b ])
+  | Integer_compound { place = l; operator = o; value = v; trapped = t } -> Node ("compound " ^ operator o ^ "= " ^ local facts l ^ trapped t, [ integer facts v ])
+  | Integer_step { place = l; step = s; fixity; trapped = t } -> Leaf ("(step " ^ step s fixity ^ " " ^ local facts l ^ trapped t ^ ")")
   | Text_length t -> Node ("text-length", [ text facts t ])
   | Array_length a -> Node ("array-length", [ array facts a ])
   | Pushed { array = a; value = v } -> Node ("pushed", [ array facts a; value facts v ])
-  | Divided { floored; left; right; at } ->
-      Node ((if floored then "divided-floored@" else "divided@") ^ place at, [ integer facts left; integer facts right ])
-  | Wrapped { value = v; at } -> Node ("wrapped@" ^ place at, [ integer facts v ])
-  | Converted { width = w; source; at } -> Node ("converted " ^ width_text w ^ "@" ^ place at, [ convertible facts source ])
-  | Integer_math { name; arguments } -> Node ("math:int " ^ name, Long_lists.map (integer facts) arguments)
+  | Divided { floored; left; right; at; trapped = t } ->
+      Node ((if floored then "divided-floored@" else "divided@") ^ place at ^ trapped (Some t), [ integer facts left; integer facts right ])
+  | Wrapped { value = v; at; trapped = t } -> Node ("wrapped@" ^ place at ^ trapped t, [ integer facts v ])
+  | Converted { width = w; source; at; trapped = t } -> Node ("converted " ^ width_text w ^ "@" ^ place at ^ trapped t, [ convertible facts source ])
+  | Integer_math { name; arguments; trapped = t } -> Node ("math:int " ^ name ^ trapped t, Long_lists.map (integer facts) arguments)
 
 and convertible facts (c : convertible) : doc =
   match c with Text_number t -> Node ("of-text", [ text facts t ]) | Integer_source i -> integer facts i | Number_source n -> number_node facts n
@@ -153,7 +163,7 @@ and number_node facts (n : number) : doc =
   | Number_arithmetic (o, a, b) -> Node (operator o ^ ":num", [ number_node facts a; number_node facts b ])
   | Number_compound { place = l; operator = o; value = v } -> Node ("compound:num " ^ operator o ^ "= " ^ local facts l, [ number_node facts v ])
   | Number_step { place = l; step = s; fixity } -> Leaf ("(step:num " ^ step s fixity ^ " " ^ local facts l ^ ")")
-  | To_number { value = v; at } -> Node ("to-number@" ^ place at, [ number_node facts v ])
+  | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node facts v ])
   | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map (number_node facts) arguments)
 
 and boolean facts (b : boolean) : doc =

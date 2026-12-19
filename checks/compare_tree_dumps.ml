@@ -2,7 +2,7 @@ let dumped (program : string) : string =
   match Middle.Kava_program.read ~file:(Filename.basename program) (Corpus.read_source program) with
   | Error (refusal : Middle.Refusal.t) -> "kava refused it: " ^ refusal.why ^ "\n"
   | Ok read -> (
-      let built = X86_lowering.Program_executable.counted_tree read in
+      let built = X86_lowering.Program_executable.counted_tree ~file:(Filename.basename program) read in
       match built.tree with
       | Ok tree -> Tree_dump.program_text built.facts tree
       | Error (r : Lowering_facts.Counted_tree.refusal) -> "the tree refused it: " ^ r.what ^ "\n")

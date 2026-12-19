@@ -1,18 +1,23 @@
 (function wide(i64, i64, i64): i64 parameters (s:i64 d#1:i64 k#2:i64) held []
   (body holds []
-    (return releases [] (+ (read:int s:i64) (* (read:int d#1:i64) (read:int k#2:i64))))))
+    (return releases []
+      (+ checked (read:int s:i64) (* checked (read:int d#1:i64) (read:int k#2:i64))))))
 (function lin(i64, i64, i64): i64 parameters (r#3:i64 w:i64 c:i64) held []
-  (body holds [] (return releases [] (+ (* (read:int r#3:i64) (read:int w:i64)) (read:int c:i64)))))
+  (body holds []
+    (return releases []
+      (+ checked (* checked (read:int r#3:i64) (read:int w:i64)) (read:int c:i64)))))
 (function trunc(i64, i64): i64 parameters (a#6:i64 b#7:i64) held []
-  (body holds [] (return releases [] (divided@22:10 (read:int a#6:i64) (read:int b#7:i64)))))
+  (body holds []
+    (return releases [] (divided@22:10 tests zero (read:int a#6:i64) (read:int b#7:i64)))))
 (function floor(i64, i64): i64 parameters (a#8:i64 b#9:i64) held []
-  (body holds [] (return releases [] (divided-floored@25:10 (read:int a#8:i64) (read:int b#9:i64)))))
+  (body holds []
+    (return releases [] (divided-floored@25:10 tests zero (read:int a#8:i64) (read:int b#9:i64)))))
 (function rem(i64, i64): i64 parameters (a#10:i64 b#11:i64) held []
-  (body holds [] (return releases [] (% (read:int a#10:i64) (read:int b#11:i64)))))
+  (body holds [] (return releases [] (% checked (read:int a#10:i64) (read:int b#11:i64)))))
 (function negated(i64): i64 parameters (a#12:i64) held []
-  (body holds [] (return releases [] (negated (read:int a#12:i64)))))
+  (body holds [] (return releases [] (negated safe (read:int a#12:i64)))))
 (function negated32(i32): i32 parameters (a#13:i32) held []
-  (body holds [] (return releases [] (negated (read:int a#13:i32)))))
+  (body holds [] (return releases [] (negated checked (read:int a#13:i32)))))
 (entry holds []
   (declare edges:i64[]
     (literal:array i64
@@ -38,10 +43,10 @@
         (body holds []
           (run
             (write:int sum:i64
-              (%
-                (+
-                  (* (read:int sum:i64) 31)
-                  (% (call:int wide 0 (read:int d#16:i64) (read:int k#17:i64)) 1000000007))
+              (% safe
+                (+ checked
+                  (* safe (read:int sum:i64) 31)
+                  (% safe (call:int wide 0 (read:int d#16:i64) (read:int k#17:i64)) 1000000007))
                 1000000007)))))))
   (print
     (then-drop [t1]
@@ -133,10 +138,12 @@
   (scope holds []
     (declare i#19:i64 0)
     (loop labels []
-      (test-first (<:int (+ (read:int i#19:i64) 1) (array-length (read:array i64 pairs:i64[]))))
+      (test-first
+        (<:int (+ checked (read:int i#19:i64) 1) (array-length (read:array i64 pairs:i64[]))))
       (body holds []
-        (declare a#20:i64 (item:int (read:array i64 pairs:i64[]) (read:int i#19:i64)))
-        (declare b#21:i64 (item:int (read:array i64 pairs:i64[]) (+ (read:int i#19:i64) 1)))
+        (declare a#20:i64 (item:int checked (read:array i64 pairs:i64[]) (read:int i#19:i64)))
+        (declare b#21:i64
+          (item:int checked (read:array i64 pairs:i64[]) (+ checked (read:int i#19:i64) 1)))
         (print
           (then-drop [t6]
             (counted no-share until-statement-end t6
@@ -151,7 +158,7 @@
                 " "
                 (of-int (call:int rem (read:int a#20:i64) (read:int b#21:i64)))
                 "")))))
-      (update (run (compound += i#19:i64 2)))
+      (update (run (compound += i#19:i64 checked 2)))
       no-test-after))
   (print
     (then-drop [t7]
@@ -173,15 +180,17 @@
     (loop labels []
       (test-first (<:int (read:int i#23:i64) 9007199254740991))
       (body holds []
-        (run (write:int near:i64 (+ (read:int near:i64) (- (read:int i#23:i64) 9007199254740985)))))
-      (update (run (step x++ i#23:i64)))
+        (run
+          (write:int near:i64
+            (+ checked (read:int near:i64) (- safe (read:int i#23:i64) 9007199254740985)))))
+      (update (run (step x++ i#23:i64 safe)))
       no-test-after))
   (scope holds []
-    (declare i#24:i64 (- 9007199254740991 3))
+    (declare i#24:i64 (- safe 9007199254740991 3))
     (loop labels []
       (test-first (<:int (read:int i#24:i64) 9007199254740991))
-      (body holds [] (run (write:int near:i64 (+ (read:int near:i64) 1))))
-      (update (run (step x++ i#24:i64)))
+      (body holds [] (run (write:int near:i64 (+ checked (read:int near:i64) 1))))
+      (update (run (step x++ i#24:i64 safe)))
       no-test-after))
   (print
     (then-drop [t8]
@@ -194,22 +203,24 @@
       (body holds []
         (run
           (write:int walked:i64
-            (+
-              (+
-                (+ (read:int walked:i64) (* (divided@53:55 (read:int i#27:i64) 7) 3))
-                (divided-floored@53:76 (read:int i#27:i64) 7))
-              (% (read:int i#27:i64) 7)))))
-      (update (run (step x++ i#27:i64)))
+            (+ checked
+              (+ checked
+                (+ checked
+                  (read:int walked:i64)
+                  (* checked (divided@53:55 safe (read:int i#27:i64) 7) 3))
+                (divided-floored@53:76 safe (read:int i#27:i64) 7))
+              (% safe (read:int i#27:i64) 7)))))
+      (update (run (step x++ i#27:i64 safe)))
       no-test-after))
   (print
     (then-drop [t9]
       (counted no-share until-statement-end t9 (template "" (of-int (read:int walked:i64)) ""))))
   (declare x:i64 0)
-  (run (write:int x:i64 (negated (read:int x:i64))))
+  (run (write:int x:i64 (negated safe (read:int x:i64))))
   (declare m:i64 (negated 5))
-  (run (compound *= m:i64 0))
+  (run (compound *= m:i64 checked 0))
   (declare r#30:i64 (negated 6))
-  (run (compound %= r#30:i64 3))
+  (run (compound %= r#30:i64 safe 3))
   (print
     (then-drop [t10]
       (counted no-share until-statement-end t10
@@ -224,11 +235,11 @@
           " "
           (of-int (read:int r#30:i64))
           " "
-          (of-int (converted i64@68:60 -0))
+          (of-int (converted i64@68:60 checked -0))
           " "
-          (of-int (converted i32@68:72 -0))
+          (of-int (converted i32@68:72 checked -0))
           " "
-          (of-int (converted i64@68:84 (negated:num 0)))
+          (of-int (converted i64@68:84 checked (negated:num 0)))
           ""))))
   (print
     (then-drop [t11]
@@ -238,5 +249,8 @@
           " "
           (of-int (math:int max (call:int rem (negated 4) 2) 0))
           " "
-          (of-int (divided@69:69 (- (read:int walked:i64) (read:int walked:i64)) (negated 3)))
+          (of-int
+            (divided@69:69 tests zero
+              (- checked (read:int walked:i64) (read:int walked:i64))
+              (negated 3)))
           "")))))

@@ -175,17 +175,13 @@ let copied_value ctx (v : value) : value = match v with Value (l, x) -> Value (l
 let writes_later (arguments : Counted_tree.value list) : bool list =
   snd (List.fold_left (fun (seen, laters) argument -> (seen || Counted_tree.value_writes argument, seen :: laters)) (false, []) (List.rev arguments))
 
-let overflow_message ctx trap =
-  match ctx.census.messages trap with Trap_texts.Overflow_message s -> s | _ -> kava_bug "an overflow trap with no overflow message"
+let overflow_message (message : Trap_texts.messages) =
+  match message with Trap_texts.Overflow_message s -> s | _ -> kava_bug "an overflow trap with no overflow message"
 
-let zero_message ctx trap =
-  match ctx.census.messages trap with
+let zero_message (message : Trap_texts.messages) =
+  match message with
   | Trap_texts.Remainder_messages { zero } -> zero
   | _ -> kava_bug "a remainder trap with no remainder message"
-
-let is_operation_trap (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Trap.Overflow | Trap.Remainder), _) -> true | _ -> false
-let is_compound_trap (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Trap.Compound _, _) -> true | _ -> false
-let is_step_trap (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Trap.Stepped _, _) -> true | _ -> false
 
 let arithmetic_operation (operator : binary_operator) : Ir.arithmetic option =
   match operator with Add -> Some Ir.Add | Subtract -> Some Ir.Subtract | Multiply -> Some Ir.Multiply | _ -> None
@@ -208,26 +204,26 @@ let plain ?into ctx (operator : binary_operator) a b position : whole =
   | None, Remainder -> Int (Ir.remainder ?into ctx.ir (as_integer ctx a) (as_integer ctx b))
   | None, _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)
 
-let integer_operation ?into ctx (operator : binary_operator) a b position ~is_wanted : whole =
+let integer_operation ?into ctx (operator : binary_operator) a b position (trapped : Counted_tree.trapped option) : whole =
   match bitwise_operation operator with
   | Some op -> Int (Ir.bitwise ?into ctx.ir op (as_integer ctx a) (as_source ctx b))
   | None -> (
-      match Trap_census.found ctx.census position ~is_wanted with
+      match trapped with
       | None -> plain ?into ctx operator a b position
-      | Some trap when not (Trap_census.is_written ctx.census trap (Some operator)) ->
+      | Some { trap; check = Proved_safe; _ } ->
           Trap_census.recorded ctx.census trap Trap_census.Elided;
           plain ?into ctx operator a b position
-      | Some trap -> (
+      | Some { trap; message; _ } -> (
           let integer_type = Trap_census.trap_integer_type trap in
           match operator, integer_type with
           | (Add | Subtract), _ | Multiply, I32 ->
               let d = Ir.arithmetic ?into ctx.ir (Option.get (arithmetic_operation operator)) (as_integer ctx a) (as_source ctx b) in
-              Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, integer_type));
+              Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message message) (Outside (d, integer_type));
               Int d
-          | Multiply, I64 -> Int (Ir.checked_product ?into ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (as_integer ctx a) (as_source ctx b))
+          | Multiply, I64 -> Int (Ir.checked_product ?into ctx.ir ctx.census trap ~message:(overflow_message message) (as_integer ctx a) (as_source ctx b))
           | Remainder, _ ->
               let divisor = as_integer ctx b in
-              Ir.trap_branch ctx.ir ctx.census trap ~message:(zero_message ctx trap) (Zero divisor);
+              Ir.trap_branch ctx.ir ctx.census trap ~message:(zero_message message) (Zero divisor);
               Int (Ir.remainder ?into ctx.ir (as_integer ctx a) divisor)
           | _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)))
 
@@ -349,28 +345,28 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       v
   | Call { callee; arguments } -> (
       match call ctx e callee arguments with Some r -> of_value l (of_register r) | None -> kava_bug "a call with no result read as a value")
-  | Item { array = a; index } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
+  | Item { array = a; index; _ } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
       let layout, c = array_layout a in
       let i = as_integer ctx (integer ctx index) in
       of_value l (of_register (Ir.item_load ctx.ir c (Counted_tree.Key_table.find ctx.proved_items e.key) i layout))
-  | Item { array = a; index } ->
+  | Item { array = a; index; trapped } ->
       let layout, c = array_layout a in
       let r = kept ctx References (array ctx a) ~later:(Counted_tree.writes index) in
       let i = as_integer ctx (integer ctx index) in
-      item_checked ctx (node_place e) ~stored:false r i;
+      item_checked ctx trapped ~stored:false r i;
       of_value l (of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir r) i layout))
-  | Store_item { array = a; index; value; old } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
+  | Store_item { array = a; index; value; old; _ } when Counted_tree.Key_table.mem ctx.proved_items e.key ->
       let layout, c = array_layout a in
       let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.writes value)) in
       let r = value_register ctx c (Value (l, lower ctx value)) in
       item_stored ctx ~is_text:(old = Old_dropped) (Counted_tree.Key_table.find ctx.proved_items e.key) i r layout;
       of_value l (of_register r)
-  | Store_item { array = a; index; value; old } ->
+  | Store_item { array = a; index; value; old; trapped } ->
       let layout, c = array_layout a in
       let items = kept ctx References (array ctx a) ~later:(Counted_tree.writes index || Counted_tree.writes value) in
       let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.writes value)) in
       let r = value_register ctx c (Value (l, lower ctx value)) in
-      item_checked ctx (node_place e) ~stored:true items i;
+      item_checked ctx trapped ~stored:true items i;
       let at_length = Ir.compare ctx.ir Equal i (Register (Ir.array_length ctx.ir items)) in
       let push_label = Ir.new_label ctx.ir and store_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (Branch (at_length, push_label, store_label));
@@ -400,32 +396,31 @@ and integer ctx (e : Counted_tree.integer) : whole =
   match e.form with
   | Integer_constant n -> Known n
   | Integer_common c -> common ctx e Integers integer c
-  | Negated operand -> (
+  | Negated { value = operand; trapped } -> (
       let x = integer ctx operand in
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Trap.Negated, _) -> true | _ -> false in
-      match Trap_census.found ctx.census (node_place e) ~is_wanted with
-      | Some trap when Trap_census.is_written ctx.census trap None ->
+      match trapped with
+      | Some { trap; check = Written; message } ->
           let d = Ir.negated ctx.ir (as_integer ctx x) in
-          Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, Trap_census.trap_integer_type trap));
+          Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message message) (Outside (d, Trap_census.trap_integer_type trap));
           Int d
-      | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Elided; Int (Ir.negated ctx.ir (as_integer ctx x))
+      | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Elided; Int (Ir.negated ctx.ir (as_integer ctx x))
       | None -> Int (Ir.negated ctx.ir (as_integer ctx x)))
   | Bit_not operand -> Int (Ir.bit_not ctx.ir (as_integer ctx (integer ctx operand)))
-  | Arithmetic (operator, left, right) ->
+  | Arithmetic { operator; left; right; trapped } ->
       let a = kept ctx Integers (integer ctx left) ~later:(Counted_tree.writes right) in
       let b = integer ctx right in
-      integer_operation ctx operator a b (node_place e) ~is_wanted:is_operation_trap
-  | Integer_compound { place = { binding; _ }; operator; value } ->
+      integer_operation ctx operator a b (node_place e) trapped
+  | Integer_compound { place = { binding; _ }; operator; value; trapped } ->
       let current = kept ctx Integers (read ctx Integers binding (node_place e)) ~later:(Counted_tree.writes value) in
       let v = integer ctx value in
-      let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v (node_place e) ~is_wanted:is_compound_trap in
+      let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v (node_place e) trapped in
       stored ctx Integers binding result (node_place e);
       result
-  | Integer_step { place = { binding; _ }; step; fixity } ->
+  | Integer_step { place = { binding; _ }; step; fixity; trapped } ->
       let current = read ctx Integers binding (node_place e) in
       let before = match fixity with Postfix -> Some (copied ctx Integers current) | Prefix -> None in
       let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let after = integer_operation ?into:(integer_variable ctx binding) ctx operator current (Known 1L) (node_place e) ~is_wanted:is_step_trap in
+      let after = integer_operation ?into:(integer_variable ctx binding) ctx operator current (Known 1L) (node_place e) trapped in
       stored ctx Integers binding after (node_place e);
       (match before with Some b -> b | None -> after)
   | Text_length t -> Int (Ir.text_length ctx.ir (text ctx t))
@@ -437,42 +432,43 @@ and integer ctx (e : Counted_tree.integer) : whole =
       let r = kept ctx References (array ctx a) ~later:(Counted_tree.value_writes v) in
       Ir.array_push ctx.ir r (value_register ctx c (value ctx v)) layout;
       Int (Ir.array_length ctx.ir r)
-  | Divided { floored; left; right; at } -> divided ctx ~floored left right at
-  | Wrapped { value = a; at } ->
-      (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
-       | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Kept
+  | Divided { floored; left; right; trapped; _ } -> divided ctx ~floored left right trapped
+  | Wrapped { value = a; trapped; _ } ->
+      (match trapped with
+       | Some { trap; _ } -> Trap_census.recorded ctx.census trap Trap_census.Kept
        | None -> kava_bug "a wrapI32 with no trap proved");
       Int (Ir.low_word ctx.ir (as_integer ctx (integer ctx a)))
-  | Converted { width; source; at } -> (
-      let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
-      let messages trap =
-        match ctx.census.messages trap with
+  | Converted { width; source; at; trapped } -> (
+      let messages (message : Trap_texts.messages) =
+        match message with
         | Trap_texts.Conversion_message { before; after } -> (before, after)
         | _ -> kava_bug "a conversion trap with no conversion message"
       in
-      match Trap_census.found ctx.census at ~is_wanted:is_converted, source with
-      | Some trap, Text_number s ->
+      let unconverted () =
+        match source with
+        | Integer_source a -> integer ctx a
+        | Number_source _ | Text_number _ -> refuse "a number (f64) operation" (Some at)
+      in
+      match trapped, source with
+      | None, _ -> unconverted ()
+      | Some { trap; check = Kept; _ }, _ ->
+          Trap_census.kept ctx.census trap;
+          unconverted ()
+      | Some { trap; message; _ }, Text_number s ->
           let v = Ir.number_of_text ctx.ir (text ctx s) in
-          let before, after = messages trap in
+          let before, after = messages message in
           Ir.converted_branch ctx.ir ctx.census trap ~before ~after v width;
           Int v
-      | Some trap, Integer_source a ->
+      | Some { trap; message; _ }, Integer_source a ->
           let v = as_integer ctx (integer ctx a) in
-          let before, after = messages trap in
+          let before, after = messages message in
           Ir.converted_branch ctx.ir ctx.census trap ~before ~after v width;
           Int v
-      | Some trap, Number_source a ->
+      | Some { trap; message; _ }, Number_source a ->
           let v = number ctx a in
-          let before, after = messages trap in
-          Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v width)
-      | None, _ -> (
-          (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
-           | Some trap -> Trap_census.kept ctx.census trap
-           | None -> ());
-          match source with
-          | Integer_source a -> integer ctx a
-          | Number_source _ | Text_number _ -> refuse "a number (f64) operation" (Some at)))
-  | Integer_math { name; arguments } -> math ctx name arguments (node_place e)
+          let before, after = messages message in
+          Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v width))
+  | Integer_math { name; arguments; trapped } -> math ctx name arguments trapped (node_place e)
 
 and number ctx (e : Counted_tree.number) : Ir.double =
   placed ctx e;
@@ -501,9 +497,9 @@ and number ctx (e : Counted_tree.number) : Ir.double =
       let after = Ir.double_arithmetic ctx.ir op current (Ir.double_constant ctx.ir 1.0) in
       stored ctx Doubles binding after (node_place e);
       (match before with Some b -> b | None -> after)
-  | To_number { value = a; at } ->
-      (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
-       | Some trap -> Trap_census.kept ctx.census trap
+  | To_number { value = a; trapped; _ } ->
+      (match trapped with
+       | Some { trap; _ } -> Trap_census.kept ctx.census trap
        | None -> ());
       number ctx a
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
@@ -663,21 +659,17 @@ and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan)
   List.iter (fun (b, before) -> match before with Some c -> Constant_bindings.carry ctx.carried b c | None -> Constant_bindings.dropped ctx.carried b) !carried_before;
   result
 
-and divided ctx ~floored (a : Counted_tree.integer) (b : Counted_tree.integer) at : whole =
+and divided ctx ~floored (a : Counted_tree.integer) (b : Counted_tree.integer) ({ trap; check; message } : Counted_tree.trapped) : whole =
   let a = as_integer ctx (kept ctx Integers (integer ctx a) ~later:(Counted_tree.writes b)) in
   let b = as_integer ctx (integer ctx b) in
-  let is_wanted (operation : Trap.operation) : bool =
-    match operation with Trap.Integer_trap (Divided, _) -> not floored | Trap.Integer_trap (Floored, _) -> floored | _ -> false
-  in
-  match Trap_census.found ctx.census at ~is_wanted with
-  | None -> kava_bug "a division with no trap proved"
-  | Some trap when not (Trap_census.is_written ctx.census trap None) ->
+  match check with
+  | Proved_safe ->
       Trap_census.recorded ctx.census trap Trap_census.Elided;
       Int (Ir.quotient ctx.ir ~floored a b)
-  | Some trap ->
-      let tests = Trap_census.division_tests ctx.census trap in
+  | Written | Kept -> kava_bug "a division's check with no divisor tests"
+  | Divisor_tested tests ->
       let overflow, zero =
-        match ctx.census.messages trap with
+        match message with
         | Trap_texts.Division_messages { overflow; zero } -> (overflow, zero)
         | _ -> kava_bug "a division trap with no division messages"
       in
@@ -687,7 +679,7 @@ and divided ctx ~floored (a : Counted_tree.integer) (b : Counted_tree.integer) a
 and evaluated_in_order ctx (arguments : Counted_tree.value list) : value list =
   Long_lists.map (fun (a, later) -> let v = value ctx a in if later then copied_value ctx v else v) (Long_lists.combine arguments (writes_later arguments))
 
-and math ctx key (arguments : Counted_tree.integer list) position : whole =
+and math ctx key (arguments : Counted_tree.integer list) (trapped : Counted_tree.trapped option) position : whole =
   match key, Long_lists.map (of_value Integers) (evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Integer a) arguments)) with
   | ("min" | "max"), first :: rest ->
       let comparison : Ir.comparison = if key = "min" then Less else Greater in
@@ -698,9 +690,9 @@ and math ctx key (arguments : Counted_tree.integer list) position : whole =
   | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> Int (as_integer ctx a)
   | "abs", [ a ] -> (
       let d = Ir.absolute ctx.ir (as_integer ctx a) in
-      match Trap_census.found ctx.census position ~is_wanted:(function Trap.Integer_trap (Absolute, _) -> true | _ -> false) with
-      | Some trap ->
-          Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, Trap_census.trap_integer_type trap));
+      match trapped with
+      | Some { trap; message; _ } ->
+          Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message message) (Outside (d, Trap_census.trap_integer_type trap));
           Int d
       | None -> Int d)
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
@@ -761,12 +753,11 @@ and math_number ctx key (arguments : Counted_tree.number list) position : Ir.dou
   | ("min" | "max"), first :: rest -> List.fold_left picked first rest
   | _ -> refuse ("a call of Math." ^ key ^ " on numbers") (Some position)
 
-and item_checked ctx position ~stored a i =
-  let operation : Trap.item_operation = if stored then Stored else Indexed in
-  match Trap_census.found ctx.census position ~is_wanted:(fun op -> op = Trap.Item_trap operation) with
+and item_checked ctx (trapped : Counted_tree.trapped option) ~stored a i =
+  match trapped with
   | None -> kava_bug "an item's read or store with no trap proved"
-  | Some trap ->
-      let message = match ctx.census.messages trap with Trap_texts.Outside_message s -> s | _ -> kava_bug "an item trap with no outside message" in
+  | Some { trap; message; _ } ->
+      let message = match message with Trap_texts.Outside_message s -> s | _ -> kava_bug "an item trap with no outside message" in
       Ir.trap_branch ctx.ir ctx.census trap ~message (Item_outside { index = i; array = a; stored })
 
 and pieces_joined ctx ((a, a_made) : Ir.reference * bool) ((b, b_made) : Ir.reference * bool) : Ir.reference =
@@ -919,11 +910,11 @@ and statement ctx (s : Counted_tree.statement) =
   | If { test; yes; no; key } -> (
       let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
       match Counted_tree.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local key, yes.statements with
-      | Test_added, [ Run { run = Integer { form = Integer_step { place = { binding; _ }; step; _ }; position = Some position; _ }; _ } ] ->
+      | Test_added, [ Run { run = Integer { form = Integer_step { place = { binding; _ }; step; trapped; _ }; position = Some position; _ }; _ } ] ->
           let c = Ir.integer_of_boolean ctx.ir (parted ctx boolean test) in
           let current = read ctx Integers binding position in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
-          stored ctx Integers binding (integer_operation ?into:(integer_variable ctx binding) ctx operator current (Int c) position ~is_wanted:is_step_trap) position
+          stored ctx Integers binding (integer_operation ?into:(integer_variable ctx binding) ctx operator current (Int c) position trapped) position
       | _ ->
           let t = parted ctx boolean test in
           let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in

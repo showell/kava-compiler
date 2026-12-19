@@ -4,9 +4,9 @@
   (loop labels []
     (test-first (not (read:bool done:boolean)))
     (body holds []
-      (run (step x++ n:i32))
+      (run (step x++ n:i32 checked))
       (if
-        (>:int (* (read:int n:i32) (read:int n:i32)) 50)
+        (>:int (* checked (read:int n:i32) (read:int n:i32)) 50)
         (then holds [] (run (write:bool done:boolean true)))
         (else holds [])))
     (update)
@@ -25,7 +25,7 @@
           (===:int (read:int i#3:i32) 7)
           (then holds [] (run (write:bool seen:boolean true)))
           (else holds [])))
-      (update (run (step x++ i#3:i32)))
+      (update (run (step x++ i#3:i32 safe)))
       no-test-after))
   (print
     (then-drop [t2]
@@ -69,7 +69,7 @@
     (loop labels []
       (test-first (<:int (read:int i#7:i32) 5))
       (body holds [] (run (write:bool flip:boolean (not (read:bool flip:boolean)))))
-      (update (run (step x++ i#7:i32)))
+      (update (run (step x++ i#7:i32 safe)))
       no-test-after))
   (print
     (then-drop [t5]
