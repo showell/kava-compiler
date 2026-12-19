@@ -27,15 +27,12 @@ let held_both_ways program =
       | Ok tree ->
           let decided = Counted_tree.Key_table.create 64 in
           List.iter
-            (fun (e : Counted_tree.expression) ->
-              match e.form with
-              | Counted (c, inner) ->
-                  check (program ^ ": a node is counted once") (not (Counted_tree.Key_table.mem decided e.key));
-                  Counted_tree.Key_table.replace decided e.key (decision c);
-                  check (program ^ ": a counted node wraps its own node") (Counted_tree.Key_table.mem decided inner.key);
-                  tallied (decision c)
-              | _ -> ())
-            (Counted_tree.expressions tree);
+            (fun ((c : Counted_tree.counted), key, inner) ->
+              check (program ^ ": a node is counted once") (not (Counted_tree.Key_table.mem decided key));
+              Counted_tree.Key_table.replace decided key (decision c);
+              check (program ^ ": a counted node wraps its own node") (Counted_tree.Key_table.mem decided inner);
+              tallied (decision c))
+            (Counted_tree.counted_nodes tree);
           let met = Counted_tree.Key_table.create 64 in
           Tree_nodes.iter
             (function
