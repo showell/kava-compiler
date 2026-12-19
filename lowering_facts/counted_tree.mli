@@ -140,6 +140,7 @@ and text_form =
   | Text_of of made
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
+  | Type_text of dynamic
 
 and slice_end = Literal_end of int64 | Integer_end of integer
 

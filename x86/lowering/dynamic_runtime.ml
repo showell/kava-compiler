@@ -23,6 +23,7 @@ let arithmetic_name (op : double_arithmetic) =
   match op with Double_add -> add_name | Double_subtract -> "rt.dyn_subtract" | Double_multiply -> "rt.dyn_multiply" | Double_divide -> "rt.dyn_divide"
 
 let remainder_name = "rt.dyn_remainder"
+let type_of_name = "rt.dyn_type_of"
 
 let box_number t d = integer_select t (double_compare t Unequal d d) ~yes:(constant t canonical_nan) ~no:(double_bits t d)
 let box_boolean t b = word_bitwise t Word_or (integer_of_boolean t b) (Register (constant t false_word))
@@ -212,10 +213,30 @@ let ordered_graph (op : comparison) () =
       s.jump ();
       Boolean_register result)
 
+let type_of_graph () =
+  shaped [ Integer_class ] (fun s given ->
+      let t = s.t and w = word (List.hd given) in
+      let result = reference_variable t in
+      let named test text =
+        let yes, no = s.branch test in
+        s.place yes;
+        reference_move t result (text_constant t text);
+        s.jump ();
+        s.place no
+      in
+      named (tagged_number t w) "number";
+      named (tagged_string t w) "string";
+      named (compare t Equal w (Register (constant t undefined_word))) "undefined";
+      named (compare t Equal w (Register (constant t null_word))) "object";
+      reference_move t result (text_constant t "boolean");
+      s.jump ();
+      Reference_register result)
+
 let routines : (string * (unit -> Ir.graph)) list =
   [
     (number_name, number_graph); (truth_name, truth_graph); (text_name, text_graph); (printed_name, printed_graph);
     (add_name, arithmetic_graph Double_add); (arithmetic_name Double_subtract, arithmetic_graph Double_subtract);
     (arithmetic_name Double_multiply, arithmetic_graph Double_multiply); (arithmetic_name Double_divide, arithmetic_graph Double_divide);
     (remainder_name, remainder_graph); (equal_name, equal_graph); (less_name, ordered_graph Less); (less_or_equal_name, ordered_graph Less_or_equal);
+    (type_of_name, type_of_graph);
   ]

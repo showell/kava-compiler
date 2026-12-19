@@ -18,7 +18,8 @@
             (of-bool (not (truth:dyn (read:dyn a#0:dynamic))))
             ""))))
     (print:dyn (read:dyn sum:dynamic))
-    (return releases [] (read:dyn sum:dynamic))))
+    (return releases [] (read:dyn sum:dynamic))
+    (return releases [] undefined)))
 (function joined(dynamic, dynamic): dynamic size 26 parameters (a#3:dynamic b#4:dynamic) held []
   (body holds []
     (declare both:dynamic (+:dyn (read:dyn a#3:dynamic) (read:dyn b#4:dynamic)))
@@ -37,30 +38,63 @@
             (of-dyn (+:dyn (read:dyn a#3:dynamic) (boxed 1)))
             ""))))
     (print:dyn (read:dyn both:dynamic))
-    (return releases [] (read:dyn both:dynamic))))
+    (return releases [] (read:dyn both:dynamic))
+    (return releases [] undefined)))
 (function either(dynamic, dynamic): dynamic size 11 parameters (a#6:dynamic b#7:dynamic) held []
   (body holds []
     (if
       (truth:dyn (read:dyn a#6:dynamic))
       (then holds [] (return releases [] (||:dyn (read:dyn a#6:dynamic) (read:dyn b#7:dynamic))))
       (else holds []))
-    (return releases [] (&&:dyn (read:dyn b#7:dynamic) (read:dyn a#6:dynamic)))))
+    (return releases [] (&&:dyn (read:dyn b#7:dynamic) (read:dyn a#6:dynamic)))
+    (return releases [] undefined)))
 (function counted(dynamic): dynamic size 14 parameters (a#8:dynamic) held []
   (body holds []
     (declare n:dynamic (read:dyn a#8:dynamic))
     (run (compound:dyn += n:dynamic (boxed 2)))
     (run (step:dyn x++ n:dynamic))
     (return releases []
-      (*:dyn (read:dyn n:dynamic) (boxed (math:num floor (to-number:dyn (read:dyn a#8:dynamic))))))))
+      (*:dyn (read:dyn n:dynamic) (boxed (math:num floor (to-number:dyn (read:dyn a#8:dynamic))))))
+    (return releases [] undefined)))
 (function same(dynamic): dynamic size 2 parameters (a#10:dynamic) held []
-  (body holds [] (return releases [] (read:dyn a#10:dynamic))))
+  (body holds [] (return releases [] (read:dyn a#10:dynamic)) (return releases [] undefined)))
 (function passed(dynamic): dynamic size 4 parameters (a#11:dynamic) held []
-  (body holds [] (return releases [] (call:dyn same passing [local] (read:dyn a#11:dynamic)))))
+  (body holds []
+    (return releases [] (call:dyn same passing [local] (read:dyn a#11:dynamic)))
+    (return releases [] undefined)))
 (function pick(dynamic): dynamic size 5 parameters (c:dynamic) held []
   (body holds []
     (return releases []
-      (conditional-selectable:dyn (truth:dyn (read:dyn c:dynamic)) (boxed 1) (boxed "s")))))
-(function main(dynamic): void size 68 parameters (z:dynamic) held []
+      (conditional-selectable:dyn (truth:dyn (read:dyn c:dynamic)) (boxed 1) (boxed "s")))
+    (return releases [] undefined)))
+(function kinds(dynamic): dynamic size 7 parameters (a#13:dynamic) held []
+  (body holds []
+    (return releases []
+      (then-drop [t3]
+        (boxed
+          (counted no-share until-statement-end t3
+            (template ""
+              (typeof (read:dyn a#13:dynamic))
+              " "
+              (of-dyn (??:dyn (read:dyn a#13:dynamic) (boxed "none")))
+              "")))))
+    (return releases [] undefined)))
+(function maybe(dynamic): dynamic size 5 parameters (a#14:dynamic) held []
+  (body holds []
+    (if
+      (truth:dyn (read:dyn a#14:dynamic))
+      (then holds [] (return releases [] (read:dyn a#14:dynamic)))
+      (else holds []))
+    (return releases [] undefined)))
+(function bare(dynamic): dynamic size 7 parameters (a#15:dynamic) held []
+  (body holds []
+    (if
+      (truth:dyn (read:dyn a#15:dynamic))
+      (then holds [] (return releases [] undefined))
+      (else holds []))
+    (return releases [] (read:dyn a#15:dynamic))
+    (return releases [] undefined)))
+(function main(dynamic): void size 106 parameters (z:dynamic) held []
   (body holds []
     (run (call:dyn show passing [local literal] (read:dyn z:dynamic) (boxed 2)))
     (run (call:dyn show passing [literal literal] (boxed true) (boxed 0.5)))
@@ -69,8 +103,8 @@
     (run (call:dyn joined passing [literal literal] (boxed "") (boxed "b")))
     (run (call:dyn joined passing [literal literal] (boxed "b") (boxed "b")))
     (print
-      (then-drop [t3]
-        (counted no-share until-statement-end t3
+      (then-drop [t4]
+        (counted no-share until-statement-end t4
           (template ""
             (of-dyn (call:dyn show null undefined))
             " "
@@ -83,13 +117,41 @@
             (of-dyn (call:dyn joined passing [local literal] (read:dyn z:dynamic) (boxed "7")))
             ""))))
     (print
-      (then-drop [t4]
-        (counted no-share until-statement-end t4
+      (then-drop [t5]
+        (counted no-share until-statement-end t5
           (template ""
             (of-dyn (call:dyn passed passing [local] (read:dyn z:dynamic)))
             " "
             (of-dyn (call:dyn pick passing [local] (read:dyn z:dynamic)))
             " "
             (of-dyn (call:dyn pick passing [literal] (boxed 0)))
+            ""))))
+    (print
+      (then-drop [t6]
+        (counted no-share until-statement-end t6
+          (template ""
+            (of-dyn (call:dyn maybe passing [literal] (boxed 0)))
+            " "
+            (of-dyn (call:dyn maybe passing [literal] (boxed 5)))
+            " "
+            (of-dyn (call:dyn bare passing [literal] (boxed 1)))
+            " "
+            (of-dyn (call:dyn bare passing [literal] (boxed 0)))
+            ""))))
+    (print
+      (then-drop [t7]
+        (counted no-share until-statement-end t7
+          (template ""
+            (of-dyn (call:dyn kinds passing [local] (read:dyn z:dynamic)))
+            " | "
+            (of-dyn (call:dyn kinds passing [literal] (boxed "s")))
+            " | "
+            (of-dyn (call:dyn kinds passing [literal] (boxed true)))
+            " | "
+            (of-dyn (call:dyn kinds undefined))
+            " | "
+            (of-dyn (call:dyn kinds null))
+            " | "
+            (of-dyn (call:dyn kinds passing [literal] (boxed 0)))
             ""))))))
-(entry size 172 holds [] (run (call:effect main passing [literal] (boxed 1))))
+(entry size 232 holds [] (run (call:effect main passing [literal] (boxed 1))))

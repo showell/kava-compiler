@@ -140,6 +140,7 @@ and text_form =
   | Text_of of made
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
+  | Type_text of dynamic
 
 and slice_end = Literal_end of int64 | Integer_end of integer
 
@@ -375,6 +376,7 @@ let rec stated_dynamic (facts : Program_facts.t) ~untyped_code ~local_dynamic ~c
   | Unary { operator = Negate | Plus | Bit_not; position; _ } -> stated Unary_operation position
   | Call { position; _ } -> stated Call position
   | Logical ((And | Or), left, right) -> again left || again right
+  | Logical (Nullish, _, _) -> untyped_code
   | Conditional (_, yes, no) -> again yes || again no || (untyped_code && arms_differ facts yes no)
   | _ -> false
 
@@ -710,6 +712,7 @@ and text_node b (e : Ast.expression) : text =
         | None -> (
             match e with
             | Text s -> node e (Constant_text s)
+            | Unary { operator = Type_of; operand; _ } -> node e (Type_text (dynamic b operand))
             | Template (first :: _, [], _) -> node e (Constant_text first)
             | Template (first :: rest, expressions, _) ->
                 node e (Template (first, Long_lists.map (fun (x, after) -> (piece b x, after)) (Long_lists.combine expressions rest)))
@@ -782,7 +785,7 @@ and dynamic_node b (e : Ast.expression) : dynamic =
       | Binary { operator; left; right; _ } ->
           let l = dynamic b left in
           node e (Dynamic_binary (operator, l, dynamic b right))
-      | Logical (((And | Or) as operator), left, right) ->
+      | Logical (operator, left, right) ->
           let l = dynamic b left in
           node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
       | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
@@ -823,6 +826,8 @@ let loop_body b ~labels ~is_loop make =
 let refused_form (s : Ast.statement) =
   let what, place = Ast_places.statement_form s in
   refuse what place
+
+let undefined_returned () : value part = { run = Dynamic (node Ast.Undefined Undefined_value); then_dropped = [] }
 
 let rec statements b (ss : Ast.statement list) : statement list = List.concat_map (statement b) ss
 
@@ -986,6 +991,7 @@ and statement b (s : Ast.statement) : statement list =
         | _ -> refuse "a `switch` on something other than an integer or a string" place
       in
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]
+  | Return Undefined when b.returns = Some Dynamic -> [ Return { value = Some (undefined_returned ()); releases = releases b ~depth:0 } ]
   | Return Undefined -> [ Return { value = None; releases = releases b ~depth:0 } ]
   | Return e ->
       let value = part b (slotted b ~into:b.returns) e in
@@ -1036,6 +1042,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
       (Long_lists.mapi (fun i p -> (p, Binding.nth definition.base i)) parameters)
   in
   let inner = statements b definition.statements in
+  let inner = if signature.result = Some Dynamic then Long_lists.append inner [ Return { value = Some (undefined_returned ()); releases = releases b ~depth:0 } ] else inner in
   b.untyped_code <- false;
   { signature; parameters; held_parameters; body = closed b inner; calls }
 
@@ -1165,6 +1172,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Joined_items { array = a; separator } ->
         array a;
         text separator
+    | Type_text d -> dynamic d
   and slice_end (s : slice_end) = match s with Literal_end _ -> () | Integer_end x -> integer x
   and piece (p : piece) = match p with Text_piece x -> text x | Made m -> made m
   and made (m : made) = match m with Of_integer x -> integer x | Of_boolean x -> boolean x | Of_number x -> number x | Of_dynamic x -> dynamic x
@@ -1261,7 +1269,7 @@ and statement_returns_one gives (s : Ast.statement) : bool =
       || (match finalizer with Some final -> returns_one gives final.statements | None -> false)
   | _ -> false
 
-let func_record (facts : Program_facts.t) (graph : Call_graph.t) ~call_dynamic i (binding, (f : Program_facts.top_function)) : func =
+let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_function)) : func =
   let definition = f.definition in
   let position = Some definition.position in
   (match definition.parameters.binding with
@@ -1286,15 +1294,7 @@ let func_record (facts : Program_facts.t) (graph : Call_graph.t) ~call_dynamic i
   let result : held option =
     match signature.result with
     | Void -> None
-    | Untyped ->
-        let untyped_parameters =
-          List.filter_map
-            (fun (b, (p : Typing_facts.parameter)) -> if p.shape = None then Some b else None)
-            (Long_lists.combine (Long_lists.mapi (fun i _ -> Binding.nth definition.base i) definition.parameters.names) signature.parameters)
-        in
-        let local_dynamic binding = List.mem binding untyped_parameters || Program_facts.binding_unknown facts binding <> None in
-        let gives = stated_dynamic facts ~untyped_code:true ~local_dynamic ~call_dynamic in
-        if returns_one gives definition.statements then Some Dynamic else None
+    | Untyped -> if returns_one (fun _ -> true) definition.statements then Some Dynamic else None
     | Value shape -> ( match Classes.of_shape shape with Some c -> Some (Static c) | None -> refuse "a function's result of no class (a bigint or a class instance)" position)
   in
   let recursive = match Call_graph.unit_of_binding graph binding with Some u -> graph.recursive_by_unit.(u) | None -> failwith "kava bug: a top-level function with no unit" in
@@ -1304,28 +1304,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
   match
     let graph = Call_graph.of_program facts read.compilers_tree in
     let funcs = Program_facts.Binding_table.create 16 in
-    List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record facts graph ~call_dynamic:(fun _ -> false) i top)) (top_functions facts);
-    let call_dynamic callee = match Program_facts.Binding_table.find_opt funcs callee with Some { result = Some Dynamic; _ } -> true | _ -> false in
-    let untyped_voids () =
-      List.filter_map
-        (fun (i, ((binding, (f : Program_facts.top_function)) as top)) ->
-          match f.signature, Program_facts.Binding_table.find_opt funcs binding with
-          | Some { result = Untyped; _ }, Some { result = None; _ } -> Some (i, top)
-          | _ -> None)
-        (Long_lists.mapi (fun i top -> (i, top)) (top_functions facts))
-    in
-    let rec settled () =
-      let grown =
-        List.filter_map
-          (fun (i, ((binding, _) as top)) ->
-            let again = func_record facts graph ~call_dynamic i top in
-            if again.result = Some Dynamic then Some (binding, again) else None)
-          (untyped_voids ())
-      in
-      List.iter (fun (binding, f) -> Program_facts.Binding_table.replace funcs binding f) grown;
-      if grown <> [] then settled ()
-    in
-    settled ();
+    List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record graph i top)) (top_functions facts);
     let b = { facts; funcs; graph; sites = Program_facts.Node_table.create 64; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; root = None; returns = None; untyped_code = false } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     let entry_calls = call_sites b read.compilers_tree.statements in

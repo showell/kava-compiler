@@ -419,12 +419,14 @@ and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
       let a = dynamic ctx left in
       let result = Ir.integer_variable ir in
       Ir.move ir result a;
-      let t = dynamic_truth ctx a in
       let evaluated = Ir.new_label ir and after = Ir.new_label ir in
       (match operator with
-       | And -> Ir.terminate ir (Branch (t, evaluated, after))
-       | Or -> Ir.terminate ir (Branch (t, after, evaluated))
-       | Nullish -> kava_bug "a dynamic ?? the band builds no form for");
+       | And -> Ir.terminate ir (Branch (dynamic_truth ctx a, evaluated, after))
+       | Or -> Ir.terminate ir (Branch (dynamic_truth ctx a, after, evaluated))
+       | Nullish ->
+           let equals word = Ir.compare ir Equal a (Register (Ir.constant ir word)) in
+           let nullish = Ir.boolean_or ir (equals Dynamic_runtime.undefined_word) (equals Dynamic_runtime.null_word) in
+           Ir.terminate ir (Branch (nullish, evaluated, after)));
       Ir.place ir evaluated ~depth:ctx.depth;
       Ir.move ir result (parted ctx dynamic right);
       place ctx after;
@@ -741,6 +743,10 @@ and text ctx (e : Counted_tree.text) : Ir.reference =
   | Joined_items { array = a; separator } ->
       let r = kept ctx References (array ctx a) ~later:(Counted_tree.writes separator) in
       Ir.array_join ctx.ir r (text ctx separator)
+  | Type_text d -> (
+      match dynamic_called ctx Dynamic_runtime.type_of_name [ Integer_register (dynamic ctx d) ] Reference_class with
+      | Reference_register r -> r
+      | _ -> kava_bug "rt.dyn_type_of's class")
 
 and array ctx (e : Counted_tree.array) : Ir.reference =
   placed ctx e;

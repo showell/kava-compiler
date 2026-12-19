@@ -36,6 +36,16 @@ function passed(a) {
 function pick(c) {
   return c ? 1 : "s";
 }
+function kinds(a) {
+  return `${typeof a} ${a ?? "none"}`;
+}
+function maybe(a) {
+  if (a) return a;
+}
+function bare(a) {
+  if (a) return;
+  return a;
+}
 function main(z) {
   show(z, 2);
   show(true, 0.5);
@@ -45,6 +55,8 @@ function main(z) {
   joined("b", "b");
   print_line(`${show(null, undefined)} ${either(0, "y")} ${either("a", 2)} ${counted(2.5)} ${joined(z, "7")}`);
   print_line(`${passed(z)} ${pick(z)} ${pick(0)}`);
+  print_line(`${maybe(0)} ${maybe(5)} ${bare(1)} ${bare(0)}`);
+  print_line(`${kinds(z)} | ${kinds("s")} | ${kinds(true)} | ${kinds(undefined)} | ${kinds(null)} | ${kinds(0)}`);
 }
 const one: i64 = 1;
 main(one);

@@ -232,6 +232,7 @@ and text facts (t : text) : doc =
   | Text_of m -> Node ("text-of", [ made facts m ])
   | Text_slice { text = s; from; upto } -> Node ("slice", [ text facts s; slice_end facts from; slice_end facts upto ])
   | Joined_items { array = a; separator } -> Node ("join", [ array facts a; text facts separator ])
+  | Type_text d -> Node ("typeof", [ dynamic facts d ])
 
 and slice_end facts (e : slice_end) : doc = match e with Literal_end n -> Leaf (Int64.to_string n) | Integer_end i -> integer facts i
 
