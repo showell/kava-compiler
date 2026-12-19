@@ -25,28 +25,29 @@ let held_both_ways program =
       match Counted_tree.of_program read facts counts with
       | Error (r : Counted_tree.refusal) -> check (program ^ ": the counted tree takes it, not: " ^ r.what) false
       | Ok tree ->
-          let counted = Program_facts.Node_table.create 64 in
-          let nodes = Counted_tree.expressions tree in
+          let decided = Counted_tree.Key_table.create 64 in
           List.iter
             (fun (e : Counted_tree.expression) ->
               match e.form with
               | Counted (c, inner) ->
-                  Program_facts.Node_table.replace counted e.source ();
-                  tallied (decision c);
-                  check (program ^ ": a counted node's decision is String_counts' action") (decision c = String_counts.action counts e.source && inner.source == e.source)
+                  check (program ^ ": a node is counted once") (not (Counted_tree.Key_table.mem decided e.key));
+                  Counted_tree.Key_table.replace decided e.key (decision c);
+                  check (program ^ ": a counted node wraps its own node") (Counted_tree.Key_table.mem decided inner.key);
+                  tallied (decision c)
               | _ -> ())
-            nodes;
-          List.iter
-            (fun (e : Counted_tree.expression) ->
-              if not (Program_facts.Node_table.mem counted e.source) then
-                check (program ^ ": a node the tree leaves uncounted has no action") (String_counts.action counts e.source = Nothing))
-            nodes;
+            (Counted_tree.expressions tree);
+          let met = Counted_tree.Key_table.create 64 in
           Tree_nodes.iter
             (function
-              | Tree_nodes.An_expression e when String_counts.action counts e <> Nothing ->
-                  check (program ^ ": a node String_counts acts on is counted in the tree") (Program_facts.Node_table.mem counted e)
+              | Tree_nodes.An_expression e ->
+                  let key = Counted_tree.node_key e in
+                  let decided_here = Counted_tree.Key_table.find_opt decided key in
+                  if decided_here <> None then Counted_tree.Key_table.replace met key ();
+                  check (program ^ ": the tree counts each node as String_counts acts on it")
+                    (Option.value ~default:String_counts.Nothing decided_here = String_counts.action counts e)
               | _ -> ())
-            read.compilers_tree.statements)
+            read.compilers_tree.statements;
+          check (program ^ ": every counted node is a node of the program") (Counted_tree.Key_table.length met = Counted_tree.Key_table.length decided))
 
 let () =
   let compiled = String.split_on_char '\n' (In_channel.with_open_bin "../oracles/wasm/x86_compiled.txt" In_channel.input_all) in

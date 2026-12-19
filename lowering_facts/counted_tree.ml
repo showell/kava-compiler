@@ -26,7 +26,11 @@ type append = In_place | Joined of { old_held : bool; old : old_text }
 
 type exit = Break_to of int | Continue_to of int
 
-type expression = { form : form; source : Ast.expression }
+type key = Ast.expression
+
+type statement_key = Ast.statement
+
+type expression = { form : form; key : key; position : Lexer.source_position option }
 
 and form =
   | Constant_text of string
@@ -41,16 +45,16 @@ and form =
   | Template of string * (piece * string) list
   | Text_of of made
   | Text_length of expression
-  | Text_slice of { text : expression; from : expression; upto : expression }
+  | Text_slice of { text : expression; from : expression; upto : expression; at : Lexer.source_position }
   | Array_literal of expression list
   | Array_length of expression
   | Item of { array : expression; index : expression }
   | Store_item of { array : expression; index : expression; value : expression; old : old_text }
   | Push of { array : expression; value : expression }
-  | Joined_items of { array : expression; separator : expression }
+  | Joined_items of { array : expression; separator : expression; at : Lexer.source_position }
   | Program_arguments
   | Call of { callee : Binding.t; arguments : expression list }
-  | Builtin of builtin * expression list
+  | Builtin of { builtin : builtin; arguments : expression list; at : Lexer.source_position }
   | Logical of { operator : logical_operator; left : expression; right : part }
   | Conditional of { test : expression; arms : arms }
   | Write of { place : place; value : expression }
@@ -73,8 +77,8 @@ type statement =
   | Declare of { local : local; value : part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : place; value : part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : place; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
-  | If of { test : part; yes : block; no : block; source : Ast.statement }
-  | Loop of { test_first : part option; body : block; update : statement list; test_after : part option; labels : int list; source : Ast.statement }
+  | If of { test : part; yes : block; no : block; key : statement_key }
+  | Loop of { test_first : part option; body : block; update : statement list; test_after : part option; labels : int list; key : statement_key }
   | Items of { array : part; item : local; item_held : hold option; body : block; labels : int list }
   | Switch of { discriminant : part; discriminant_held : hold option; cases : case list }
   | Scope of block
@@ -85,7 +89,7 @@ and block = { statements : statement list; holds : hold list }
 
 and case = { test : part option; body : block }
 
-type function_body = { binding : Binding.t; parameters : local list; held_parameters : (local * hold) list; body : block; source : Ast.declared_function }
+type function_body = { binding : Binding.t; parameters : local list; held_parameters : (local * hold) list; body : block }
 
 type program = { functions : function_body list; entry : block }
 
@@ -95,18 +99,18 @@ exception Refused of refusal
 
 let refuse what position = raise (Refused { what; position })
 
-let rec is_number facts (e : Ast.expression) : bool =
+let rec number_shaped facts (e : Ast.expression) : bool =
   match Node_kinds.natural facts e with
   | Some Value_kind.Number -> true
   | Some _ -> false
   | None -> (
       match e with
       | Number _ -> true
-      | Unary { operator = Negate | Plus; operand; _ } -> is_numeric facts operand
-      | Binary { operator = Add | Subtract | Multiply | Divide; left; right; _ } -> is_numeric facts left && is_numeric facts right
+      | Unary { operator = Negate | Plus; operand; _ } -> numeric_shaped facts operand
+      | Binary { operator = Add | Subtract | Multiply | Divide; left; right; _ } -> numeric_shaped facts left && numeric_shaped facts right
       | _ -> false)
 
-and is_numeric facts (e : Ast.expression) : bool = Node_kinds.natural facts e = Some Value_kind.Integer || is_number facts e
+and numeric_shaped facts (e : Ast.expression) : bool = Node_kinds.natural facts e = Some Value_kind.Integer || number_shaped facts e
 
 type breakable = { labels : int list; is_loop : bool; depth : int }
 
@@ -152,6 +156,11 @@ let counting b (action : String_counts.action) : counted option =
   | Held -> Some { shares = false; kept = scope_hold () }
   | Share_held -> Some { shares = true; kept = scope_hold () }
 
+let builtin_names = [ ("divTrunc", Div_trunc); ("divFloor", Div_floor); ("wrapI32", Wrap_i32); ("toI32", To_i32); ("toI64", To_i64); ("toNumber", To_number); ("Number", Number_of_text) ]
+
+let builtin_text (f : builtin) : string =
+  match f with Math key -> "a call of Math." ^ key | _ -> "a call of " ^ fst (List.find (fun (_, g) -> g = f) builtin_names)
+
 let callee_text (callee : Ast.expression) : string =
   match callee with
   | Name (name, _, _) -> "a call of " ^ name
@@ -161,15 +170,11 @@ let callee_text (callee : Ast.expression) : string =
 
 let other_expression = "an expression other than an integer's or a boolean's"
 
-let math_value (e : Ast.expression) =
-  match e with
-  | Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ } -> Some key
-  | _ -> None
-
 let rec expression b (e : Ast.expression) : expression =
-  let made = { form = form b e; source = e } in
+  let position = Ast_places.expression_place e in
+  let made = { form = form b e; key = e; position } in
   match counting b (String_counts.action b.counts e) with
-  | Some c -> { form = Counted (c, made); source = e }
+  | Some c -> { form = Counted (c, made); key = e; position }
   | None -> made
 
 and part b (e : Ast.expression) : part =
@@ -186,7 +191,7 @@ and piece b (e : Ast.expression) : piece =
   | Some Value_kind.Integer -> Made (Of_integer (expression b e))
   | Some Value_kind.Boolean -> Made (Of_boolean (expression b e))
   | Some Value_kind.Number -> Made (Of_number (expression b e))
-  | None when is_number b.facts e -> Made (Of_number (expression b e))
+  | None when number_shaped b.facts e -> Made (Of_number (expression b e))
   | None -> Made (Of_value (expression b e))
   | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (Ast_places.expression_place e)
 
@@ -256,35 +261,24 @@ and form b (e : Ast.expression) : form =
       match piece b a with
       | Made m -> Text_of m
       | Text_piece _ -> refuse "`String` of a string (its text is itself)" (Some position))
-  | Call { callee = Name (name, (Global _ | Undeclared), _) as callee; arguments; position; _ } -> (
-      let builtin : builtin option =
-        match name with
-        | "divTrunc" -> Some Div_trunc
-        | "divFloor" -> Some Div_floor
-        | "wrapI32" -> Some Wrap_i32
-        | "toI32" -> Some To_i32
-        | "toI64" -> Some To_i64
-        | "toNumber" -> Some To_number
-        | "Number" -> Some Number_of_text
-        | _ -> None
-      in
-      match builtin with
-      | Some f -> Builtin (f, Long_lists.map (expression b) (singles (callee_text callee) arguments))
+  | Call { callee = Name (name, (Global _ | Undeclared), at) as callee; arguments; position; _ } -> (
+      match List.assoc_opt name builtin_names with
+      | Some builtin -> Builtin { builtin; arguments = Long_lists.map (expression b) (singles (callee_text callee) arguments); at }
       | None -> refuse (callee_text callee) (Some position))
-  | Call { callee; arguments; _ } when math_value callee <> None ->
-      Builtin (Math (Option.get (math_value callee)), Long_lists.map (expression b) (singles "a spread argument of Math's" arguments))
+  | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+      Builtin { builtin = Math key; arguments = Long_lists.map (expression b) (singles "a spread argument of Math's" arguments); at }
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
       let array = expression b receiver in
       Push { array; value = expression b x }
-  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single z ]; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+  | Call { callee = Member { receiver; key = "slice"; position = at; _ }; arguments = [ Single a; Single z ]; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       let text = expression b receiver in
       let from = expression b a in
-      Text_slice { text; from; upto = expression b z }
-  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ }
+      Text_slice { text; from; upto = expression b z; at }
+  | Call { callee = Member { receiver; key = "join"; position = at; _ }; arguments = [ Single separator ]; _ }
     when Node_kinds.natural facts receiver = Some (Value_kind.Array Kava_types.Text) ->
       let array = expression b receiver in
-      Joined_items { array; separator = expression b separator }
+      Joined_items { array; separator = expression b separator; at }
   | Call { callee; position; _ } -> refuse (callee_text callee) (Some position)
   | Null | Undefined | Object_lit _ | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ | Function _ | Destructure _ | New _ | Instance _
   | Instance_of _ ->
@@ -379,21 +373,21 @@ and statement b (s : Ast.statement) : statement list =
   | If (test, yes, no) ->
       let test = part b test in
       let yes = nested_block b yes in
-      [ If { test; yes; no = nested_block b no; source = s } ]
+      [ If { test; yes; no = nested_block b no; key = s } ]
   | While { test; body; order = Test_first; labels } ->
       let test_first = part b test in
       let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-      [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; source = s } ]
+      [ Loop { test_first = Some test_first; body; update = []; test_after = None; labels; key = s } ]
   | While { test; body; order = Test_after; labels } ->
       let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-      [ Loop { test_first = None; body; update = []; test_after = Some (part b test); labels; source = s } ]
+      [ Loop { test_first = None; body; update = []; test_after = Some (part b test); labels; key = s } ]
   | For { init; test; update; body; labels; _ } ->
       opened b;
       let init = statement b init in
       let test_first = Option.map (part b) test in
       let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
       let update = match update with Some u -> statement b (Expression u) | None -> [] in
-      [ Scope (closed b (Long_lists.append init [ Loop { test_first; body; update; test_after = None; labels; source = s } ])) ]
+      [ Scope (closed b (Long_lists.append init [ Loop { test_first; body; update; test_after = None; labels; key = s } ])) ]
   | For_of { labels; pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; body; _ }
     when (match Node_kinds.natural b.facts iterable with Some (Value_kind.Array _) -> true | _ -> false) ->
       let array = part b iterable in
@@ -466,7 +460,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
       parameters
   in
   let inner = statements b definition.statements in
-  { binding; parameters; held_parameters; body = closed b inner; source = definition }
+  { binding; parameters; held_parameters; body = closed b inner }
 
 let expressions (p : program) : expression list =
   let found = ref [] in
@@ -477,7 +471,7 @@ let expressions (p : program) : expression list =
     match f with
     | Constant_text _ | Integer_constant _ | Number_constant _ | Boolean_constant _ | Read _ | Program_arguments | Step _ -> ()
     | Counted (_, e) | Unary (_, e) | Text_length e | Array_length e | Write { value = e; _ } | Compound { value = e; _ } -> expression e
-    | Binary (_, a, c) | Item { array = a; index = c } | Push { array = a; value = c } | Joined_items { array = a; separator = c } ->
+    | Binary (_, a, c) | Item { array = a; index = c } | Push { array = a; value = c } | Joined_items { array = a; separator = c; _ } ->
         expression a;
         expression c
     | Joined_text (a, c) ->
@@ -485,9 +479,9 @@ let expressions (p : program) : expression list =
         piece c
     | Template (_, pieces) -> List.iter (fun (p, _) -> piece p) pieces
     | Text_of m -> made m
-    | Text_slice { text; from; upto } -> List.iter expression [ text; from; upto ]
+    | Text_slice { text; from; upto; _ } -> List.iter expression [ text; from; upto ]
     | Store_item { array; index; value; _ } -> List.iter expression [ array; index; value ]
-    | Array_literal es | Call { arguments = es; _ } | Builtin (_, es) -> List.iter expression es
+    | Array_literal es | Call { arguments = es; _ } | Builtin { arguments = es; _ } -> List.iter expression es
     | Logical { left; right; _ } ->
         expression left;
         part right
@@ -537,6 +531,59 @@ let expressions (p : program) : expression list =
 let top_functions (facts : Program_facts.t) : (Binding.t * Program_facts.top_function) list =
   Long_lists.map (fun (binding, (_, f)) -> (binding, f))
     (List.sort (fun (_, (a, _)) (_, (c, _)) -> compare a c) (Program_facts.Binding_table.fold (fun binding entry acc -> (binding, entry) :: acc) facts.functions []))
+
+let node_key (e : Ast.expression) : key = e
+
+module Key_table = Program_facts.Node_table
+
+let natural facts (e : expression) : Value_kind.t option = Node_kinds.natural facts e.key
+
+let arm_kind facts (e : expression) : Value_kind.t option = Node_kinds.arm_kind facts e.key
+
+let compared facts ~operator (left : expression) (right : expression) = Node_kinds.compared facts ~operator left.key right.key
+
+let is_number facts (e : expression) : bool = number_shaped facts e.key
+
+let planned facts census ~budget ~constant_kind ~kind (e : expression) : If_conversion.plan =
+  If_conversion.planned facts census ~budget ~constant_kind ~is_proved_read:(fun _ -> false) ~kind e.key
+
+let planned_step facts ~constant_kind ~is_target_local (s : statement_key) = If_conversion.planned_step facts ~constant_kind ~is_target_local s
+
+let inlining_plan inlining ~context ~in_start ~read_literal (e : expression) binding : Inlining.plan option =
+  let given = match e.key with Call { arguments; _ } -> arguments | _ -> [] in
+  Inlining.plan inlining ~context ~in_start ~read_literal ~call:e.key binding given
+
+type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
+
+type span = { index : local; limit : limit; arrays : local list; accesses : (key * local) list; span_at : Lexer.source_position option }
+
+let loop_span ~lays_out facts (s : statement_key) : span option =
+  Option.map
+    (fun (plan : Loop_spans.t) ->
+      let limit =
+        match plan.limit with
+        | Number (f, _, _) -> Constant_limit (Int64.of_float f)
+        | Name (_, Local { binding; _ }, _) -> Local_limit binding
+        | Member { receiver = Name (_, Local { binding; _ }, _); key = "length"; _ } -> Length_limit binding
+        | _ -> failwith "kava bug: a proved loop's limit of another form"
+      in
+      { index = plan.index; limit; arrays = plan.arrays; accesses = plan.accesses; span_at = snd (Ast_places.statement_form s) })
+    (Loop_spans.of_loop ~lays_out facts s)
+
+let rec writes (e : expression) : bool =
+  match e.form with
+  | Write _ | Compound _ | Step _ | Store_item _ | Call _ | Builtin _ | Push _ | Text_slice _ | Joined_items _ | Text_of _ -> true
+  | Counted (_, inner) | Unary (_, inner) -> writes inner
+  | Binary (_, left, right) -> writes left || writes right
+  | Joined_text (left, right) -> piece_writes left || piece_writes right
+  | Logical { left; right; _ } -> writes left || writes right.run
+  | Conditional { test; arms = Selectable (yes, no) } -> writes test || writes yes || writes no
+  | Conditional { test; arms = Branched (yes, no) } -> writes test || writes yes.run || writes no.run
+  | Constant_text _ | Integer_constant _ | Number_constant _ | Boolean_constant _ | Read _ | Template _ | Array_literal _ | Text_length _ | Array_length _ | Item _
+  | Program_arguments ->
+      false
+
+and piece_writes (p : piece) : bool = match p with Text_piece e | Made (Of_integer e | Of_boolean e | Of_number e | Of_value e) -> writes e
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) : (program, refusal) result =
   let b = { facts; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None } in
