@@ -52,7 +52,9 @@ Each column has two steps. **Build:** the tree takes the family, and its chosen 
 
 LANGUAGE.md section 3, "Targets", holds the language's rule: typing is per value, strictness is local, and code that writes no type runs correctly, more slowly, on every target. This section is how the band compiles that. All of it is Decided, built from column 1 on.
 
-**One class, `Dynamic`, for every value whose type isn't written or proved:** the values of unjudged programs, untyped locals and untyped parameters. Dynamic comes only from a stated fact of the middle (an untyped local, or `Known.Unknown` with its reason), never from a missing shape, which would hide a typing gap.
+**Typing is per value, and one typing runs on every program** (Steve, 12-19: no program-wide switch; `Judged.is_judged` goes). A type that is inferred is static, as a written one is (`let x = 1` is a number). Two types assigned to one variable are refused in every program, as a likely mistake.
+
+**One class, `Dynamic`, for every value whose type isn't written or proved:** an untyped parameter (Steve, 12-19: a function's types come from its own code, never from its callers), and what is computed from a dynamic value (a local it initializes, an operator with a dynamic operand, a result that returns one). Dynamic comes only from a stated fact of the middle (`Known.Unknown` with its reason), never from a missing shape, which would hide a typing gap. Dynamic is held where a local's, parameter's or result's class is held, never inside `Classes.t`, so a container of dynamic values can't be written down before its column.
 
 **The boundary stays where the middle puts it.** A dynamic value never fills a typed place. A typed value enters dynamic code only as a scalar, which never changes in place, by `Boxed`. A dynamic value becomes a scalar only inside an expression, by a named conversion: `To_number`, `To_int32`, `To_integer_or_infinity`, `To_string` or `To_boolean`, in the four scalar forms only. A conversion never traps.
 
@@ -70,7 +72,8 @@ LANGUAGE.md section 3, "Targets", holds the language's rule: typing is per value
 
 **What it asks of the middle.** Two changes, both new facts and neither a changed one:
 
-- The middle states a `Type_error` trap at every dynamic site, in every program. That is a new walk for unjudged programs, for which the middle returns early today.
+- The middle types every program: the early return for a program that writes no type (`middle/typing.ml`) goes, and an untyped parameter becomes `Known.Unknown` with its reason, where today it is a refusal.
+- The middle states a `Type_error` trap at every dynamic site. It comes with the first column that has a site able to raise one; column 1's scalars have none.
 - Coercions' refusals of an unknown operand narrow to where a typed place takes the result (LANGUAGE.md, "Targets").
 
-`Node_kinds`' untyped branches go in column 1. The corpus's unjudged programs then compile as written.
+`Node_kinds`' untyped branches go in column 1, since every site then has the middle's shape. The corpus's programs that write no type are then typed by inference.
