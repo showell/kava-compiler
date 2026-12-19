@@ -176,13 +176,12 @@
         (run (write:int near:i64 (+ (read:int near:i64) (- (read:int i#23:i64) 9007199254740985)))))
       (update (run (step x++ i#23:i64)))
       no-test-after))
-  (declare top:i64 9007199254740991)
   (scope holds []
-    (declare i#25:i64 (- (read:int top:i64) 3))
+    (declare i#24:i64 (- 9007199254740991 3))
     (loop labels []
-      (test-first (<:int (read:int i#25:i64) (read:int top:i64)))
+      (test-first (<:int (read:int i#24:i64) 9007199254740991))
       (body holds [] (run (write:int near:i64 (+ (read:int near:i64) 1))))
-      (update (run (step x++ i#25:i64)))
+      (update (run (step x++ i#24:i64)))
       no-test-after))
   (print
     (then-drop [t8]
@@ -205,13 +204,12 @@
   (print
     (then-drop [t9]
       (counted no-share until-statement-end t9 (template "" (of-int (read:int walked:i64)) ""))))
-  (declare n:number (negated:num 0))
   (declare x:i64 0)
   (run (write:int x:i64 (negated (read:int x:i64))))
   (declare m:i64 (negated 5))
   (run (compound *= m:i64 0))
-  (declare r#31:i64 (negated 6))
-  (run (compound %= r#31:i64 3))
+  (declare r#30:i64 (negated 6))
+  (run (compound %= r#30:i64 3))
   (print
     (then-drop [t10]
       (counted no-share until-statement-end t10
@@ -224,11 +222,11 @@
           " "
           (of-int (read:int m:i64))
           " "
-          (of-int (read:int r#31:i64))
+          (of-int (read:int r#30:i64))
           " "
-          (of-int (converted i64@68:60 (read:num n:number)))
+          (of-int (converted i64@68:60 -0))
           " "
-          (of-int (converted i32@68:72 (read:num n:number)))
+          (of-int (converted i32@68:72 -0))
           " "
           (of-int (converted i64@68:84 (negated:num 0)))
           ""))))

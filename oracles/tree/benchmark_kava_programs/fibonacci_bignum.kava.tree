@@ -15,12 +15,12 @@
             (read:int carry:i64)))
         (run
           (write:int carry:i64
-            (conditional-selectable:int (>=:int (read:int s#6:i64) (read:int BASE:i64)) 1 0)))
+            (conditional-selectable:int (>=:int (read:int s#6:i64) 10000000) 1 0)))
         (run
           (store-item:int old-kept
             (read:array i64 a:i64[])
             (read:int i#5:i64)
-            (- (read:int s#6:i64) (* (read:int carry:i64) (read:int BASE:i64)))))
+            (- (read:int s#6:i64) (* (read:int carry:i64) 10000000))))
         (run (write:int i#5:i64 (+ (read:int i#5:i64) 1))))
       (update)
       no-test-after)
@@ -31,11 +31,9 @@
           (+ (item:int (read:array i64 b:i64[]) (read:int i#5:i64)) (read:int carry:i64)))
         (run
           (write:int carry:i64
-            (conditional-selectable:int (>=:int (read:int s#8:i64) (read:int BASE:i64)) 1 0)))
+            (conditional-selectable:int (>=:int (read:int s#8:i64) 10000000) 1 0)))
         (run
-          (pushed
-            (read:array i64 a:i64[])
-            (- (read:int s#8:i64) (* (read:int carry:i64) (read:int BASE:i64)))))
+          (pushed (read:array i64 a:i64[]) (- (read:int s#8:i64) (* (read:int carry:i64) 10000000))))
         (run (write:int i#5:i64 (+ (read:int i#5:i64) 1))))
       (update)
       no-test-after)
@@ -190,12 +188,10 @@
                 (text-length (read:text digits:string))))))))
     (print (read:text digits:string))))
 (entry holds []
-  (declare N:i32 740000)
-  (declare BASE:i64 10000000)
   (declare F100:string "354224848179261915075")
-  (declare n#29:i64
+  (declare n#28:i64
     (conditional-selectable:int
       (>:int (array-length (program-arguments:array string)) 2)
       (| (converted i32@111:42 (of-text (item:text (program-arguments:array string) 2))) 0)
-      (read:int N:i32)))
-  (run (call:effect race (read:int n#29:i64))))
+      740000))
+  (run (call:effect race (read:int n#28:i64))))

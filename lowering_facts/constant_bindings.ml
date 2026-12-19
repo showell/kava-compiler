@@ -39,10 +39,12 @@ let dropped (carried : carried) (binding : Binding.t) = Hashtbl.remove carried (
 
 let carried_now (carried : carried) (binding : Binding.t) : constant option = Hashtbl.find_opt carried (Binding.to_int binding)
 
+let top_constant t (binding : Binding.t) : constant option = Hashtbl.find_opt t.top (Binding.to_int binding)
+
 let constant t (carried : carried) (binding : Binding.t) : constant option =
   match Hashtbl.find_opt carried (Binding.to_int binding) with
   | Some c -> Some c
-  | None -> Hashtbl.find_opt t.top (Binding.to_int binding)
+  | None -> top_constant t binding
 
 let number (c : constant) : (Value_kind.t * float) option =
   match c.kind, literal_value c.literal with

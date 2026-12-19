@@ -40,6 +40,7 @@ type context = {
 
 let budget : If_conversion.budget = { light_truths = (function Value_kind.Boolean | Integer -> true | _ -> false); guarded_reads = false }
 
+(* debt q283: if-conversion reads constants' kinds by binding until it is a fact on the tree (column 0, commit 7) *)
 let constant_kind ctx binding =
   Option.map (fun (c : Constant_bindings.constant) -> c.kind) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding)
 
@@ -231,7 +232,7 @@ let integer_operation ?into ctx (operator : binary_operator) a b position ~is_wa
           | _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)))
 
 let binding_value ctx binding position : value =
-  let constant = Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding in
+  let constant = Constant_bindings.carried_now ctx.carried binding in
   match constant, Option.bind constant Constant_bindings.number with
   | Some { literal = Boolean b; kind = Value_kind.Boolean }, _ -> Value (Booleans, Ir.boolean_constant ctx.ir b)
   | Some { literal = Text s; _ }, _ -> Value (References, Ir.text_constant ctx.ir s)
@@ -388,6 +389,7 @@ and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.func -> Cou
   | None -> kava_bug "a call of a function with no callee"
   | Some f -> (
       if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some (node_place e));
+      (* debt q283: inlining reads constants by binding until x86 decides it over the tree (column 0, commit 9) *)
       let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
       match Counted_tree.inlining_plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal e callee.binding with
       | Some plan -> inlined ctx f callee plan arguments
@@ -848,9 +850,6 @@ and tested ctx test ~negated =
 
 and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.value Counted_tree.part) (held : Counted_tree.hold option) position =
   let binding = declared_local.binding in
-  match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
-  | Some _ -> ()
-  | None -> (
       match Option.bind declared_local.cls class_of_class with
       | Some _ when Hashtbl.mem ctx.globals (Binding.to_int binding) -> (
           match part_value ctx initial with Value (l, v) -> stored ctx l binding v position)
@@ -876,7 +875,7 @@ and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.v
           let r = Ir.double_variable ctx.ir in
           Ir.double_move ctx.ir r (of_value Doubles v);
           Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
-      | None -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position))
+      | None -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position)
 
 and effect ctx (p : Counted_tree.value Counted_tree.part) =
   let run : Counted_tree.value =
@@ -1162,7 +1161,8 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
     List.filter_map
       (fun binding ->
         let key = Binding.to_int binding in
-        if Constant_bindings.constant facts.constant_bindings carried binding <> None then None
+        (* debt q283: a constant needs no word; x86 finds its globals by binding until the tree lists them (column 0, commit 8) *)
+        if Constant_bindings.top_constant facts.constant_bindings binding <> None then None
         else
           match class_of_kind (Program_facts.binding_kind facts binding) with
           | Some c ->

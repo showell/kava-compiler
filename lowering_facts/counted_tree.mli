@@ -4,7 +4,7 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: constants, loop spans and inlining find a local's facts by its binding until column 0's commits 4, 6 and 9 *)
+  binding : Binding.t; (* debt q283: loop spans, if-conversion and inlining find a local's facts by its binding until column 0's commits 6, 7 and 9 *)
 }
 
 type temporary = Temporary of int [@@unboxed]

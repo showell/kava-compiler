@@ -4,7 +4,7 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: constants, loop spans and inlining find a local's facts by its binding until column 0's commits 4, 6 and 9 *)
+  binding : Binding.t; (* debt q283: loop spans, if-conversion and inlining find a local's facts by its binding until column 0's commits 6, 7 and 9 *)
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -371,12 +371,18 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
       Some (Conditional { test; arms })
   | _ -> None
 
+and constant_number b (e : Ast.expression) : (Value_kind.t * float) option =
+  match e with
+  | Name (_, Local { binding; _ }, _) -> Option.bind (Constant_bindings.top_constant b.facts.constant_bindings binding) Constant_bindings.number
+  | _ -> None
+
 and integer_node b (e : Ast.expression) : integer =
   let facts = b.facts in
   let place = Ast_places.expression_place e in
-  match common b (integer b) e with
-  | Some c -> node e (Integer_common c)
-  | None -> (
+  match constant_number b e, common b (integer b) e with
+  | Some (Value_kind.Integer, value), _ -> node e (Integer_constant (Int64.of_float value))
+  | _, Some c -> node e (Integer_common c)
+  | _, None -> (
       match e with
       | Number _ -> (
           match Node_kinds.literal facts e with
@@ -423,9 +429,11 @@ and integer_node b (e : Ast.expression) : integer =
 and number_node b (e : Ast.expression) : number =
   let facts = b.facts in
   let place = Ast_places.expression_place e in
-  match common b (number b) e with
-  | Some c -> node e (Number_common c)
-  | None -> (
+  match constant_number b e, common b (number b) e with
+  | Some (Value_kind.Number, value), _ -> node e (Number_constant value)
+  | Some (Value_kind.Integer, value), _ -> node e (Widened (node e (Integer_constant (Int64.of_float value))))
+  | _, Some c -> node e (Number_common c)
+  | _, None -> (
       match e with
       | Number _ -> (
           match Node_kinds.literal facts e with
@@ -622,9 +630,10 @@ and statement b (s : Ast.statement) : statement list =
       b.root <- Some e;
       [ Run (part b (value b) e) ]
   | Declare ((Let | Const), declarators) ->
-      Long_lists.map
+      Long_lists.concat_map
         (fun (d : Ast.declarator) ->
           match d.pattern, d.init with
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some _ when Constant_bindings.top_constant b.facts.constant_bindings binding <> None -> []
           | Leaf (To_name (name, Local { binding; _ }, _)), Some init ->
               let declared = local b name binding in
               let value = part b (slotted b ~widens:(declared.cls = Some Classes.Number)) init in
@@ -636,7 +645,7 @@ and statement b (s : Ast.statement) : statement list =
                 end
                 else None
               in
-              Declare { local = declared; value; held; position = d.position }
+              [ Declare { local = declared; value; held; position = d.position } ]
           | _ -> refuse "a declaration other than one name with its value" (Some d.position))
         declarators
   | Declare (Self_name, _) | Throw _ | Try _ -> refused_form s
@@ -928,13 +937,16 @@ type limit = Constant_limit of int64 | Local_limit of Binding.t | Length_limit o
 
 type span = { index : Binding.t; limit : limit; arrays : Binding.t list; accesses : (key * Binding.t) list; span_at : Lexer.source_position option }
 
-let loop_span ~lays_out facts (s : statement_key) : span option =
+let loop_span ~lays_out (facts : Program_facts.t) (s : statement_key) : span option =
   Option.map
     (fun (plan : Loop_spans.t) ->
       let limit =
         match plan.limit with
         | Number (f, _, _) -> Constant_limit (Int64.of_float f)
-        | Name (_, Local { binding; _ }, _) -> Local_limit binding
+        | Name (_, Local { binding; _ }, _) -> (
+            match Option.bind (Constant_bindings.top_constant facts.constant_bindings binding) Constant_bindings.number with
+            | Some (_, value) -> Constant_limit (Int64.of_float value)
+            | None -> Local_limit binding)
         | Member { receiver = Name (_, Local { binding; _ }, _); key = "length"; _ } -> Length_limit binding
         | _ -> failwith "kava bug: a proved loop's limit of another form"
       in

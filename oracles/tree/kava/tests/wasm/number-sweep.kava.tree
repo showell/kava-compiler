@@ -1,18 +1,17 @@
 (entry holds []
-  (declare m:i64 2147483647)
   (declare seed:i64 20261128)
   (declare count:i32 0)
   (loop labels []
     (test-first (<:int (read:int count:i32) 4000))
     (body holds []
-      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) (read:int m:i64))))
+      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) 2147483647)))
       (declare top:i64 (read:int seed:i64))
-      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) (read:int m:i64))))
+      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) 2147483647)))
       (declare x:number
         (/:num
           (to-number@19:19 (widened (read:int top:i64)))
           (to-number@19:35 (widened (read:int seed:i64)))))
-      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) (read:int m:i64))))
+      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) 2147483647)))
       (declare steps:i64 (- (% (read:int seed:i64) 63) 32))
       (loop labels []
         (test-first (>:int (read:int steps:i64) 0))
@@ -28,10 +27,10 @@
           (run (step x++ steps:i64)))
         (update)
         no-test-after)
-      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) (read:int m:i64))))
+      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) 2147483647)))
       (declare sign:number
         (conditional-selectable:num (===:int (% (read:int seed:i64) 2) 0) 1 (negated:num 1)))
-      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) (read:int m:i64))))
+      (run (write:int seed:i64 (% (* (read:int seed:i64) 16807) 2147483647)))
       (print
         (then-drop [t1]
           (counted no-share until-statement-end t1
