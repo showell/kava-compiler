@@ -1,0 +1,125 @@
+-- budget: steps=50000000 read_bytes=2000000000
+-- scripts/x86_listings_diff.shale: every compiled program's x86 listing at
+-- two commits, diffed, so a commit that says x86's code is unchanged can
+-- show it for the whole corpus, not only the runs, the census and fib's hot
+-- loop (those are the gates'). From the repository's root:
+--
+--   shale scripts/x86_listings_diff.shale from=HEAD
+--   shale scripts/x86_listings_diff.shale from=568a0a5e to=HEAD
+--
+-- on demand: when a commit changes how x86 chooses its code (a tactic, an
+-- allocator, a table's keys) and its message says what moved or that
+-- nothing did; never a standing gate (it builds the compiler twice).
+--
+-- `from` is a commit; `to` is a commit, or, left out, this checkout as it
+-- stands, edits included. Each commit is built in a detached worktree in a
+-- fresh scratch folder (removed after). Each side builds
+-- checks/compare_x86_programs.exe, which compiles every program with a
+-- `.wasm-run` oracle (as x86_programs_compare.shale does, its manifest's
+-- rows keyed by the oracle's path), and objdump lists each executable. It
+-- prints each program whose listing differs with its diff's first lines,
+-- each program compiled on one side only, and
+-- `X86 LISTINGS: s same; d differ; o on one side only`. It reports and never
+-- fails on a difference: what a difference means is the commit's to say.
+
+const WHO = "scripts/x86_listings_diff.shale"
+const WANT = "x86-listings-diff: objdump lists the executables compare_x86_programs wrote"
+const DIFF_LINES = 40
+
+-- A side's checkout: a worktree of `rev` under `scratch`, or this one.
+function checkout(rev, scratch, name)
+  if rev == "" then return "." end
+  local dir = scratch .. "/" .. name
+  must(run({"git", "worktree", "add", "--detach", "-q", real(scratch) .. "/" .. name, rev}, {timeout_ms = 60000, whole = 20000}))
+  return dir
+end
+
+-- One side's executables, compiled under `out`: oracle path -> the
+-- executable's path.
+function executables(root, out)
+  must(run({dune_exe(), "build", "--root", real(root), "./" .. checks_dir() .. "/compare_x86_programs.exe"}, {timeout_ms = 600000, tail = 30, cwd = root}))
+  local written = run({dune_exe(), "exec", "--root", real(root), "--no-build", checks_dir() .. "/compare_x86_programs.exe", "--", oracles_wasm(), real(out)}, {timeout_ms = 300000, tail = 80, cwd = root})
+  -- A difference in runs or censuses is the gates' to judge, not this
+  -- script's: the executables are written either way.
+  if not exists(out .. "/manifest.txt") then fail(WHO .. ": " .. root .. " wrote no manifest:\n" .. written.out) end
+  local got = {}
+  local n = 0
+  for row in lines(read(out .. "/manifest.txt")) do
+    n = n + 1
+    if n > 1 and row ~= "" then
+      local fields = split(row, "\t")
+      got[fields[2]] = out .. "/" .. fields[1]
+    end
+  end
+  return got
+end
+
+-- An executable's listing in a file beside it, for diff: objdump's text
+-- past its header, whose first lines name the file and so differ by side.
+function listing(exe)
+  local dump = must(run({"objdump", "-d", "-M", "intel", "--no-show-raw-insn", real(exe)}, {timeout_ms = 60000, whole = 64000000, want = WANT}))
+  local at = find(dump.out, "Disassembly of section")
+  local path = exe .. ".listing"
+  replace(path, at == nil and dump.out or sub(dump.out, at))
+  return real(path)
+end
+
+-- The compare itself, each side's checkout pushed on `roots` as it is made;
+-- gives the closing line.
+function compare(from, to, scratch, roots)
+  local a_root = checkout(from, scratch, "from")
+  push(roots, a_root)
+  local b_root = checkout(to, scratch, "to")
+  push(roots, b_root)
+  mkdir(scratch .. "/from-out")
+  mkdir(scratch .. "/to-out")
+  local a = executables(a_root, scratch .. "/from-out")
+  local b = executables(b_root, scratch .. "/to-out")
+  local same = 0
+  local differ = 0
+  local one_side = 0
+  for key in sort(keys(a)) do
+    if not has_key(b, key) then
+      one_side = one_side + 1
+      print("ONLY AT " .. from .. ": " .. key)
+    elseif read(a[key]) == read(b[key]) then
+      -- The same bytes are the same listing.
+      same = same + 1
+    else
+      local d = run({"diff", "-u", listing(a[key]), listing(b[key])}, {timeout_ms = 60000, head = DIFF_LINES})
+      if d.code == 0 then
+        same = same + 1
+      else
+        differ = differ + 1
+        print("DIFFER " .. key .. "\n" .. d.out)
+      end
+    end
+  end
+  for key in sort(keys(b)) do
+    if not has_key(a, key) then
+      one_side = one_side + 1
+      print("ONLY AT " .. (to == "" and "this checkout" or to) .. ": " .. key)
+    end
+  end
+  return "X86 LISTINGS: " .. same .. " same; " .. differ .. " differ; " .. one_side .. " on one side only"
+end
+
+
+function main()
+  local from = arg("from", "")
+  local to = arg("to", "")
+  if from == "" then fail(WHO .. ": give from=<commit> (to= another, or left out for this checkout)") end
+  local scratch = fresh_dir("scratch:", "x86-listings-diff")
+  local roots = {}
+  local done = attempt(compare, from, to, scratch, roots)
+  -- The worktrees and the scratch folder go, whether the compare ended or
+  -- stopped.
+  for root in roots do
+    if root ~= "." then must(run({"git", "worktree", "remove", "--force", real(root)}, {timeout_ms = 120000, whole = 20000})) end
+  end
+  remove_tree(scratch)
+  if not done.ok then fail(done.error) end
+  print(done.value)
+end
+
+main()
