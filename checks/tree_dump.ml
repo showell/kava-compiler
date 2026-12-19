@@ -271,7 +271,7 @@ and block facts (name : string) (b : block) : doc = Node (name ^ " holds " ^ hol
 let function_body facts (f : function_body) : doc =
   let held = Long_lists.map (fun (l, h) -> local facts l ^ " " ^ hold h) f.held_parameters in
   Node
-    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map Classes.spelling f.signature.parameters) ^ "): "
+    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map (fun (p : parameter) -> Classes.spelling p.parameter_class) f.signature.parameters) ^ "): "
       ^ (match f.signature.result with Some c -> Classes.spelling c | None -> "void")
       ^ " parameters (" ^ words (Long_lists.map (local facts) f.parameters) ^ ") held [" ^ String.concat ", " held ^ "]",
       [ block facts "body" f.body ] )
@@ -284,5 +284,6 @@ let program_text (facts : Program_facts.t) (p : program) : string =
     (fun d ->
       render out 0 d;
       Buffer.add_char out '\n')
-    (Long_lists.append (Long_lists.map (function_body facts) p.functions) [ block facts "entry" p.entry ]);
+    (Long_lists.append (Long_lists.map (function_body facts) p.functions)
+       (block facts "entry" p.entry :: (if p.globals = [] then [] else [ Leaf ("(globals [" ^ words (Long_lists.map (local facts) p.globals) ^ "])") ])));
   Buffer.contents out

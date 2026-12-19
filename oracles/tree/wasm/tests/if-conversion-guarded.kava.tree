@@ -104,3 +104,4 @@
           " "
           (of-int (call:int stepped true 5))
           "")))))
+(globals [count:i64])

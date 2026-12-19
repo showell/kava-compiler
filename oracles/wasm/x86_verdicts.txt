@@ -44,7 +44,7 @@ kava/tests/wasm/integer-select.kava	refused	band	41:21	a number (f64) operation 
 kava/tests/wasm/integer-under-conversion.kava	compiled
 kava/tests/wasm/integer-wrap.kava	refused	band	10:41	wrapI32 of a number (f64)
 kava/tests/wasm/loop-invariant.kava	compiled
-kava/tests/wasm/math-edges.kava	refused	x86	47:58	a call of Math.fround
+kava/tests/wasm/math-edges.kava	refused	band	44:19	a call of Math.fround
 kava/tests/wasm/nested-loops.kava	compiled
 kava/tests/wasm/number-sweep.kava	compiled
 kava/tests/wasm/number-text-joined.kava	compiled
@@ -75,7 +75,7 @@ kava/tests/wasm/string-length.kava	compiled
 kava/tests/wasm/string-order.kava	compiled
 kava/tests/wasm/string-owned.kava	refused	band	31:5	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
 kava/tests/wasm/string-printing.kava	compiled
-kava/tests/wasm/string-search.kava	refused	x86	8:111	a call of indexOfFrom
+kava/tests/wasm/string-search.kava	refused	band	5:24	a call of the method indexOf
 kava/tests/wasm/string-slice-beside-pair.kava	compiled
 kava/tests/wasm/string-slice.kava	compiled
 kava/tests/wasm/string-utf16.kava	compiled

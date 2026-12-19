@@ -341,9 +341,9 @@ let () =
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrapI32(a)} ${wrapI32(b)}`);") "1 -2147483648\n[exit 0]";
   same "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nprint_line(`${wrapI32(z)}`);" "wrapI32 of a number (f64)")
     "not compiled yet: wrapI32 of a number (f64)";
-  same "refused before any kind is asked: a global builtin x86 doesn't compile (typing proves no shape for its call)"
+  same "refused by the band: a global builtin it doesn't build (isNaN named at its call; Number.isFinite's call has no shape typing proves, found first)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
-    "not compiled yet: a call of isNaN|not compiled yet: Number.isFinite";
+    "not compiled yet: a call of isNaN|not compiled yet: a call typing proves no shape for (line 2, column 16)";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
   same "near miss: divTrunc" (ran "let a: i64 = 7;\nprint_line(`${divTrunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"

@@ -1109,27 +1109,14 @@ and switch_cases : 'form. context -> Counted_tree.temporary list -> ('form Count
 
 type program = { functions : (string * Ir.graph) list; entry : Ir.graph; words : string list }
 
-(* debt q279: top_level_names, declared_callee and unknown_builtins_refused read the AST before the tree is built *)
-let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
-  let names = Hashtbl.create 16 in
-  List.iter
-    (function
-      | Declare (_, declarators) ->
-          List.iter
-            (fun (d : declarator) ->
-              match d.pattern with Leaf (To_name (name, Local { binding; _ }, _)) -> Hashtbl.replace names (Binding.to_int binding) name | _ -> ())
-            declarators
-      | _ -> ())
-    statements;
-  names
-
-let declared_callee (facts : Program_facts.t) (f : Counted_tree.func) : callee =
-  let definition = (snd (Program_facts.Binding_table.find facts.functions f.binding)).definition in
+let declared_callee (f : Counted_tree.func) : callee =
   let parameters =
     Long_lists.map
-      (fun (c, (p : parameter_name)) ->
-        match class_of_class c with Some r -> r | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.position))
-      (Long_lists.combine f.parameters definition.parameters.names)
+      (fun (p : Counted_tree.parameter) ->
+        match class_of_class p.parameter_class with
+        | Some r -> r
+        | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.parameter_at))
+      f.parameters
   in
   let result =
     match f.result with
@@ -1137,54 +1124,30 @@ let declared_callee (facts : Program_facts.t) (f : Counted_tree.func) : callee =
     | Some c -> (
         match class_of_class c with
         | Some r -> Some r
-        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" (Some definition.position))
+        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" (Some f.defined_at))
   in
   { label = f.name; parameters; result }
 
-let callees (facts : Program_facts.t) (tree : Counted_tree.program) : (int, callee) Hashtbl.t =
+let callees (tree : Counted_tree.program) : (int, callee) Hashtbl.t =
   let functions = Hashtbl.create 16 in
-  List.iter (fun (body : Counted_tree.function_body) -> Hashtbl.replace functions body.signature.func (declared_callee facts body.signature)) tree.functions;
+  List.iter (fun (body : Counted_tree.function_body) -> Hashtbl.replace functions body.signature.func (declared_callee body.signature)) tree.functions;
   functions
 
-let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
-
-let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]
-
-let unknown_builtins_refused (statements : statement list) =
-  Tree_nodes.iter
-    (function
-      | Tree_nodes.An_expression (Call { callee; _ }) when is_print_line callee -> ()
-      | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
-        when not (List.mem key math_methods) ->
-          refuse ("a call of Math." ^ key) (Some at)
-      | Tree_nodes.An_expression (Call { callee = Member { receiver = Name (owner, (Global _ | Undeclared), _); key; position = at; _ }; _ })
-        when owner <> "Math" ->
-          refuse (owner ^ "." ^ key) (Some at)
-      | Tree_nodes.An_expression (Call { callee = Name (name, (Global _ | Undeclared), at); _ }) when not (List.mem name global_functions) ->
-          refuse ("a call of " ^ name) (Some at)
-      | _ -> ())
-    statements
-
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~functions ~(statements : statement list) (tree : Counted_tree.program) : program =
+let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~functions (tree : Counted_tree.program) : program =
   let carried = Constant_bindings.carried_table () in
   let globals = Hashtbl.create 16 and bodies = Hashtbl.create 16 in
   List.iter (fun (f : Counted_tree.function_body) -> Hashtbl.replace bodies f.signature.func f) tree.functions;
-  let names = top_level_names statements in
-  let named = Global_uses.named facts.global_uses in
   let words =
     List.filter_map
-      (fun binding ->
-        let key = Binding.to_int binding in
-        (* debt q283: a constant needs no word; x86 finds its globals by binding until the tree lists them (column 0, commit 8) *)
-        if Constant_bindings.top_constant facts.constant_bindings binding <> None then None
-        else
-          match class_of_kind (Program_facts.binding_kind facts binding) with
-          | Some c ->
-              let word = Printf.sprintf "%s.word%d" (Option.value ~default:"top" (Hashtbl.find_opt names key)) key in
-              Hashtbl.replace globals key { word; class_of = c };
-              Some word
-          | None -> None)
-      (List.sort (fun a b -> compare (Binding.to_int a) (Binding.to_int b)) named)
+      (fun (l : Counted_tree.local) ->
+        match Option.bind l.cls class_of_class with
+        | Some c ->
+            let key = Binding.to_int l.binding in
+            let word = Printf.sprintf "%s.word%d" l.name key in
+            Hashtbl.replace globals key { word; class_of = c };
+            Some word
+        | None -> None)
+      tree.globals
   in
   let context part ~standalone =
     {

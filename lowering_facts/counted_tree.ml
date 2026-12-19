@@ -23,12 +23,15 @@ type exit = Break_to of int | Continue_to of int
 
 type key = Ast.expression
 
+type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position }
+
 type func = {
   func : int;
   name : string;
-  parameters : Classes.t list;
+  parameters : parameter list;
   result : Classes.t option;
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
+  defined_at : Lexer.source_position;
 }
 
 type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
@@ -161,7 +164,7 @@ and block = { statements : statement list; holds : hold list }
 
 type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block }
 
-type program = { functions : function_body list; entry : block }
+type program = { functions : function_body list; entry : block; globals : local list }
 
 type refusal = { what : string; position : Lexer.source_position option }
 
@@ -284,9 +287,14 @@ let counting b (action : String_counts.action) : counted option =
   | Held -> Some { shares = false; kept = scope_hold () }
   | Share_held -> Some { shares = true; kept = scope_hold () }
 
+let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt" ]
+
+let math_method key at = if not (List.mem key math_methods) then refuse ("a call of Math." ^ key) (Some at)
+
 let callee_text (callee : Ast.expression) : string =
   match callee with
   | Name (name, _, _) -> "a call of " ^ name
+  | Member { receiver = Name (owner, (Global _ | Undeclared), _); key; _ } -> "a call of " ^ owner ^ "." ^ key
   | Member { key; _ } -> "a call of the method " ^ key
   | _ -> "a call of a function value"
 
@@ -303,7 +311,18 @@ let of_kind (k : Value_kind.t option) : class_ option =
   | Some (Value_kind.Array items) -> Option.map (fun c -> Array_class c) (Classes.of_shape items)
   | Some _ | None -> None
 
+let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]
+
+let builtin_built (e : Ast.expression) =
+  match e with
+  | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ } -> math_method key at
+  | Call { callee = Member { receiver = Name (_, (Global _ | Undeclared), _); position = at; _ } as callee; _ } -> refuse (callee_text callee) (Some at)
+  | Call { callee = Name (name, (Global _ | Undeclared), at) as callee; _ } when name <> "print_line" && not (List.mem name global_functions) ->
+      refuse (callee_text callee) (Some at)
+  | _ -> ()
+
 let classified b (e : Ast.expression) : class_ option =
+  builtin_built e;
   match Node_kinds.natural b.facts e with
   | Some _ as k -> of_kind k
   | None when number_shaped b.facts e -> Some Number_class
@@ -345,7 +364,7 @@ and slotted b ~(widens : bool) (e : Ast.expression) : value = if widens then Num
 and passed b (callee : func) (given : Ast.element list) : value list =
   let given = singles "a call with a spread argument" given in
   if List.length callee.parameters <> List.length given then Long_lists.map (value b) given
-  else Long_lists.map (fun (c, x) -> slotted b ~widens:(c = Classes.Number) x) (Long_lists.combine callee.parameters given)
+  else Long_lists.map (fun ((p : parameter), x) -> slotted b ~widens:(p.parameter_class = Classes.Number) x) (Long_lists.combine callee.parameters given)
 
 and integer b (e : Ast.expression) : integer =
   match classified b e with
@@ -493,7 +512,8 @@ and integer_node b (e : Ast.expression) : integer =
             match trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Converted)) with Some t -> Some t | None -> trapped_at b (Some at) is_kept_trap
           in
           node e (Converted { width; source; at; trapped })
-      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ }; arguments; _ } ->
+      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+          math_method key at;
           let trapped = if key = "abs" then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
           node e (Integer_math { name = key; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
@@ -528,7 +548,8 @@ and number_node b (e : Ast.expression) : number =
           node e (Number_compound { place = local b name binding; operator; value = number b value })
       | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
       | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
-      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; _ }; arguments; _ } ->
+      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+          math_method key at;
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
       | _ -> unbuilt e)
 
@@ -1056,7 +1077,7 @@ let func_record i (binding, (f : Program_facts.top_function)) : func =
     Long_lists.map
       (fun ((p : Typing_facts.parameter), (name : parameter_name)) ->
         match Option.bind p.shape Classes.of_shape with
-        | Some c -> c
+        | Some c -> { parameter_class = c; parameter_at = name.position }
         | None -> refuse "a parameter of no class (untyped, a bigint or a class instance)" (Some name.position))
       (Long_lists.combine signature.parameters definition.parameters.names)
   in
@@ -1065,7 +1086,7 @@ let func_record i (binding, (f : Program_facts.top_function)) : func =
     | Void | Untyped -> None
     | Value shape -> ( match Classes.of_shape shape with Some c -> Some c | None -> refuse "a function's result of no class (a bigint or a class instance)" position)
   in
-  { func = i; name = definition.name; parameters; result; binding }
+  { func = i; name = definition.name; parameters; result; binding; defined_at = definition.position }
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) (census : Trap_census.census) : (program, refusal) result =
   match
@@ -1075,7 +1096,12 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
     let entry = closed b (statements b read.compilers_tree.statements) in
-    { functions; entry }
+    let globals =
+      List.filter_map
+        (fun binding -> if Constant_bindings.top_constant facts.constant_bindings binding <> None then None else Program_facts.Binding_table.find_opt b.locals binding)
+        (List.sort (fun x y -> compare (Binding.to_int x) (Binding.to_int y)) (Global_uses.named facts.global_uses))
+    in
+    { functions; entry; globals }
   with
   | program -> Ok program
   | exception Refused r -> Error r

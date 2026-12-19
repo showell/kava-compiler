@@ -23,12 +23,15 @@ type exit = Break_to of int | Continue_to of int
 
 type key
 
+type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position }
+
 type func = {
   func : int;
   name : string;
-  parameters : Classes.t list;
+  parameters : parameter list;
   result : Classes.t option;
   binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
+  defined_at : Lexer.source_position;
 }
 
 type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
@@ -161,7 +164,7 @@ and block = { statements : statement list; holds : hold list }
 
 type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block }
 
-type program = { functions : function_body list; entry : block }
+type program = { functions : function_body list; entry : block; globals : local list }
 
 type refusal = { what : string; position : Lexer.source_position option }
 

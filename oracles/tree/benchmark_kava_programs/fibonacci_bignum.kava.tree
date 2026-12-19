@@ -202,3 +202,4 @@
         0)
       740000))
   (run (call:effect race (read:int n#28:i64))))
+(globals [F100:string])
