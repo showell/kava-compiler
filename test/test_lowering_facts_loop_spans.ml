@@ -24,7 +24,7 @@ let verdicts text =
       String.concat "; " (List.sort compare !found)
 
 let pin body =
-  "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 2, 3], [4, 5, 6, 7])); }\nmain();"
+  "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { print_line(`${f([1, 2, 3], [4, 5, 6, 7])}`); }\nmain();"
 
 let twin_reads text =
   match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
@@ -114,7 +114,7 @@ let () =
     (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
   same "near miss: a call in the body (it could push)"
-    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + 1; console.log(i); }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + 1; print_line(`${i}`); }\nreturn a[0];"))
     "kept";
   same "near miss: a push in the body"
     (verdicts (pin "for (let i: i64 = 0; i < 2; i++) { b.push(a[i]); }\nreturn b[0];"))

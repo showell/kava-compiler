@@ -853,6 +853,12 @@ and piece ctx (operand : expression) (v : value) : Ir.reference * bool =
   | Some Value_kind.Boolean -> (Ir.boolean_text ctx.ir (as_boolean v), false)
   | Some Value_kind.Number -> (number_text ctx (as_double ctx v), true)
   | None when is_number ctx.facts operand -> (number_text ctx (as_double ctx v), true)
+  | None -> (
+      match v with
+      | Bool b -> (Ir.boolean_text ctx.ir b, false)
+      | Dbl d -> (number_text ctx d, true)
+      | Ref _ | Nothing | Unkept -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
+      | _ -> (Ir.integer_text ctx.ir (as_integer ctx v), true))
   | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
 
 and pieces_joined ctx ((a, a_made) : Ir.reference * bool) ((b, b_made) : Ir.reference * bool) : Ir.reference =

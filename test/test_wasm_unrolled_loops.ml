@@ -59,7 +59,7 @@ let array_items text name =
       !found
 
 let pin ?(before = "") ?(items = "[1, 2, 3]") body =
-  before ^ "function main(): void {\nconst ps: i64[] = " ^ items ^ ";\nlet t: i64 = 0;\n" ^ body ^ "\nconsole.log(t);\n}\nmain();"
+  before ^ "function main(): void {\nconst ps: i64[] = " ^ items ^ ";\nlet t: i64 = 0;\n" ^ body ^ "\nprint_line(`${t}`);\n}\nmain();"
 
 let sum = "for (const p of ps) t = t + p;"
 
@@ -85,7 +85,7 @@ let () =
     (decided (pin ~before:"function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\n" "t = r(ps, 2);"))
     "3 items";
   same "near miss: a parameter only its own cycle passes"
-    (decided "function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\nconsole.log(1);")
+    (decided "function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\nprint_line(`${1}`);")
     "kept";
   same "near miss: a break" (decided (pin "for (const p of ps) { if (p > 1) break; t = t + p; }")) "kept";
   same "near miss: a continue" (decided (pin "for (const p of ps) { if (p > 1) continue; t = t + p; }")) "kept";
@@ -110,20 +110,20 @@ let () =
   same "test_programs/wasm/tests/unroll-items.kava, each for-of in Tree_nodes' order"
     (decided (In_channel.with_open_bin "../test_programs/wasm/tests/unroll-items.kava" In_channel.input_all))
     "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";
-  same "a function only called: direct" (direct "function tick(): void { console.log(1); }\ntick();" "tick") "direct";
+  same "a function only called: direct" (direct "function tick(): void { print_line(`${1}`); }\ntick();" "tick") "direct";
   same "near miss: a function named as a value"
-    (direct "function tick(): void { console.log(1); }\nconst h = tick;\nh();\ntick();" "tick") "not direct";
+    (direct "function tick(): void { print_line(`${1}`); }\nconst h = tick;\nh();\ntick();" "tick") "not direct";
   let walker32 = "function w(xs: i32[]): i32 { let s: i32 = 0; for (const x of xs) s = s + x; return s; }\n" in
-  let main32 = walker32 ^ "function main(): void { const ps: i32[] = [1, 2, 3]; console.log(w(ps)); }\nmain();" in
+  let main32 = walker32 ^ "function main(): void { const ps: i32[] = [1, 2, 3]; print_line(`${w(ps)}`); }\nmain();" in
   same "an i32[] walked in a function only called: unrolled" (decided main32) "3 items";
   same "near miss: the same function exported (a page passes what it likes)" (decided ~exports:[ "w" ] main32) "kept";
   same "near miss: returned"
-    (decided "function mk(): i64[] { const ps: i64[] = [1, 2, 3]; let t: i64 = 0; for (const p of ps) t = t + p; console.log(t); return ps; }\nfunction main(): void { const qs: i64[] = mk(); console.log(qs.length); }\nmain();")
+    (decided "function mk(): i64[] { const ps: i64[] = [1, 2, 3]; let t: i64 = 0; for (const p of ps) t = t + p; print_line(`${t}`); return ps; }\nfunction main(): void { const qs: i64[] = mk(); print_line(`${qs.length}`); }\nmain();")
     "kept";
   same "the plain pin's array: 3 items" (array_items (pin sum) "ps") "3 items";
   same "near miss: spread into another array" (array_items (pin (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
   same "near miss: taken apart by a pattern" (array_items (pin (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
-  same "near miss: printed" (array_items (pin (sum ^ " console.log(ps);")) "ps") "none"
+  same "near miss: printed" (array_items (pin (sum ^ " print_line(ps.join(\",\"));")) "ps") "none"
 let at offset : Lexer.source_position = { line = 1; column = 1; offset; origin = Written }
 
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
@@ -179,7 +179,7 @@ let twin_plans text =
   said (Ast.For_of loop) ^ "; " ^ said twin
 
 let direct_with extra =
-  let read, callee = first_found "function tick(): void { console.log(1); }\ntick();" (function Middle.Tree_nodes.An_expression (Ast.Call { callee = Ast.Name ("tick", _, _) as c; _ }) -> Some c | _ -> None) in
+  let read, callee = first_found "function tick(): void { print_line(`${1}`); }\ntick();" (function Middle.Tree_nodes.An_expression (Ast.Call { callee = Ast.Name ("tick", _, _) as c; _ }) -> Some c | _ -> None) in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let program = { read.compilers_tree with statements = read.compilers_tree.statements @ extra callee } in
   let graph = Call_graph.of_program facts program in

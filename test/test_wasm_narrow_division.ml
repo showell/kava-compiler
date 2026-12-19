@@ -75,10 +75,10 @@ let () =
   same "the i64 zero test comes before the guard"
     (string_of_bool (let unreachable = first instructions Wasm_instr.Unreachable in unreachable >= 0 && unreachable < first instructions (Wasm_instr.If (Block_type.Value Value_type.I64)))) "true";
   same "an i32's divisions copied twice: one trap each, checked once"
-    (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
+    (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
   same "an i64's divisions copied twice: one trap each, checked once"
-    (census "function q(a: i64, b: i64): i64 { return divTrunc(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
+    (census "function q(a: i64, b: i64): i64 { return divTrunc(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
   same "a divisor of any value: both an i32 quotient's tests" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:None ~constant_divisor:false)) "zero true, overflow true";
   same "a literal 4: no test" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:(Some (only 4)) ~constant_divisor:false)) "zero false, overflow false";
@@ -89,31 +89,31 @@ let () =
   same "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps ";
   same "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps ";
   same "a % by a literal 4, divTrunc by 3, divFloor by 2: elided (the two sums checked)"
-    (census "function q(a: i64): i64 { return a % 4 + divTrunc(a, 3) + divFloor(a, 2); }\nconsole.log(q(-9));")
+    (census "function q(a: i64): i64 { return a % 4 + divTrunc(a, 3) + divFloor(a, 2); }\nprint_line(`${q(-9)}`);")
     "5 traps, 2 checked, 0 kept, 3 elided";
   same "near miss: a % by a variable, divTrunc by a literal 0: checked (and the sum)"
-    (census "function q(a: i64, b: i64): i64 { return a % b + divTrunc(a, 0); }\nconsole.log(q(9, 2));")
+    (census "function q(a: i64, b: i64): i64 { return a % b + divTrunc(a, 0); }\nprint_line(`${q(9, 2)}`);")
     "3 traps, 3 checked, 0 kept, 0 elided";
   same "an i32's divTrunc by a literal 1 (-2^31 / 1 is no overflow) and %= by 5: elided (the sum checked)"
-    (census "function q(a: i32): i32 { let x: i32 = a; x %= 5; return divTrunc(a, 1) + x; }\nconsole.log(q(-2147483647));")
+    (census "function q(a: i32): i32 { let x: i32 = a; x %= 5; return divTrunc(a, 1) + x; }\nprint_line(`${q(-2147483647)}`);")
     "3 traps, 1 checked, 0 kept, 2 elided";
   same "near miss: an i32's divTrunc by -1 (a negated literal, no fact): checked"
-    (census "function q(a: i32): i32 { return divTrunc(a, -1); }\nconsole.log(q(5));")
+    (census "function q(a: i32): i32 { return divTrunc(a, -1); }\nprint_line(`${q(5)}`);")
     "1 traps, 1 checked, 0 kept, 0 elided";
   same "a for-of kept as a loop (9 items) dividing by its item: guarded"
-    (guards "function main(): void { const ds: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); console.log(t); }\nmain();") "1";
+    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); return t; }\nprint_line(`${main()}`);") "1";
   same "the same, 3 items, unrolled: no guard in any copy"
-    (guards "function main(): void { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); console.log(t); }\nmain();") "0";
+    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); return t; }\nprint_line(`${main()}`);") "0";
   same "a divisor in a counted loop: guarded (main itself and its inlined copy in _start)"
-    (guards "function main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + 100 % d; console.log(t); }\nmain();") "2";
+    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + 100 % d; return t; }\nprint_line(`${main()}`);") "2";
   same "an inlined constant parameter as the divisor: no guard in the copies (q itself, lowered alone, keeps its 1)"
-    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(x, 7); console.log(t); }\nmain();") "1";
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(x, 7); return t; }\nprint_line(`${main()}`);") "1";
   same "near miss: the same called with a variable: guarded in q itself, main's copy and _start's"
-    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(9, x); console.log(t); }\nmain();") "3";
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(9, x); return t; }\nprint_line(`${main()}`);") "3";
   same "a top-level constant as the divisor (Constant_bindings): no guard"
-    (guards "const M: i64 = 7;\nfunction main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; console.log(t); }\nmain();") "0";
+    (guards "const M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; return t; }\nprint_line(`${main()}`);") "0";
   same "near miss: a top-level let as the divisor: guarded (main and its copy in _start)"
-    (guards "let M: i64 = 7;\nfunction main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; console.log(t); }\nmain();") "2";
+    (guards "let M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; return t; }\nprint_line(`${main()}`);") "2";
   same "a literal divisor: no guard"
-    (guards "function main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % 7; console.log(t); }\nmain();") "0";
+    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % 7; return t; }\nprint_line(`${main()}`);") "0";
   finish "WASM NARROW DIVISION"

@@ -9,7 +9,7 @@ let elided text =
   | Lowering_refused r -> r.what
 
 let pin ?(before = "") body =
-  before ^ "function f(xs: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 9, 4])); }\nmain();"
+  before ^ "function f(xs: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { print_line(`${f([1, 9, 4])}`); }\nmain();"
 
 let () =
   same "a carry of a select of 0 and 1 times 10^7: elided"
@@ -25,7 +25,7 @@ let () =
     (elided (pin ~before:"const BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))
     "1 elided";
   same "a top-level constant after a statement that runs code: elided (a read before its set sees 0)"
-    (elided (pin ~before:"console.log(0);\nconst BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))
+    (elided (pin ~before:"print_line(`${0}`);\nconst BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))
     "1 elided";
   same "near miss: a top-level let a function writes from an item, times 2: checked"
     (elided (pin ~before:"let scale: i64 = 3;\n" "scale = xs[0]; let c: i64 = 2; return c * scale;"))
@@ -40,12 +40,12 @@ let () =
     (elided (pin "let k: i64 = 134217728; return k * k + xs.length;"))
     "0 elided";
   same "near miss: a parameter is never bounded: checked"
-    (elided "function g(c: i64): i64 { return c * 3; }\nfunction main(): void { console.log(g(2)); }\nmain();")
+    (elided "function g(c: i64): i64 { return c * 3; }\nfunction main(): void { print_line(`${g(2)}`); }\nmain();")
     "0 elided";
   same "an i32 square inside 2^31: elided"
-    (elided "function g(): i32 { let a: i32 = 46340; return a * a; }\nfunction main(): void { console.log(g()); }\nmain();")
+    (elided "function g(): i32 { let a: i32 = 46340; return a * a; }\nfunction main(): void { print_line(`${g()}`); }\nmain();")
     "1 elided";
   same "near miss: an i32 square past 2^31: checked"
-    (elided "function g(): i32 { let a: i32 = 65536; return a * a; }\nfunction main(): void { console.log(g()); }\nmain();")
+    (elided "function g(): i32 { let a: i32 = 65536; return a * a; }\nfunction main(): void { print_line(`${g()}`); }\nmain();")
     "0 elided";
   finish "LOWERING FACTS SMALL PRODUCTS"

@@ -20,9 +20,9 @@ let shape text =
   | Lowering_refused r -> r.what
 
 let pin ?(before = "") answer body =
-  before ^ "function g(): i64 { console.log(\"g\"); return 7; }\n"
+  before ^ "function g(): i64 { print_line(\"g\"); return 7; }\n"
   ^ "function f(t: boolean, x: i64, y: i64, a: number, b: number, xs: i64[], s: string, bs: boolean[]): " ^ answer ^ " {\n" ^ body ^ "\n}\n"
-  ^ "function main(): void { console.log(f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])); }\n"
+  ^ "function main(): void { print_line(`${f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])}`); }\n"
   ^ "function xs0(): i64 { return 2; }\nmain();"
 
 let planned_with ~light_truths text =
@@ -56,7 +56,7 @@ let planned_with ~light_truths text =
           | Guarded_read -> "Guarded_read"))
 
 let logical_pin =
-  "function f(b: boolean, n: number): boolean { return b && !n; }\nfunction main(): void { console.log(f(true, 0.5)); }\nmain();"
+  "function f(b: boolean, n: number): boolean { return b && !n; }\nfunction main(): void { print_line(`${f(true, 0.5)}`); }\nmain();"
 
 let none = "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 0"
 
@@ -92,8 +92,8 @@ let () =
   same "a product Small_products bounds (its check elided): a select"
     (shape (pin ~before:"const BASE: i64 = 10000000;\n" "i64" "let c: i64 = 0; c = t ? 1 : 0; return t ? c * BASE : y;"))
     "select 1, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
-  same "an integer beside a number: a select, the integer widened"
-    (shape (pin "i64" "console.log(t ? x : 0.5); return 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  same "near miss: an integer converted beside a number: a branch (the conversion is a call)"
+    (shape (pin "i64" "print_line(`${t ? toNumber(x) : 0.5}`); return 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a comparison and false: a select of booleans"
     (shape (pin "boolean" "return t ? x < y : false;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: strings: a branch"
@@ -150,7 +150,7 @@ let () =
   same "if (c) y++, c reading an item (its check): y + c"
     (shape (pin "i64" "if (bs[x]) y++; return y;")) "select 0, if 2, extend 1, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) z++, z a number: a branch"
-    (shape (pin "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "let z: number = -0; if (t) z++; print_line(`${z}`); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) total++, total a top-level binding: a branch"
     (shape (pin ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a budget with every truth light (x86's kind of budget): b && !n Combined"

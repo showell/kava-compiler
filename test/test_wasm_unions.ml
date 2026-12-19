@@ -74,7 +74,7 @@ let () =
   let text =
     piece ^ "type Pen = { x: number, last: Fit };\n" ^ fit
     ^ main_of
-        "  const ps: Piece[] = [];\n  ps.push({ tag: \"Break\", start: 1 });\n  let pen: Pen = { x: 0, last: { tag: \"NoRoom\" } };\n  for (const p of ps) {\n    if (p.tag === \"Break\") pen = { x: pen.x + 1, last: { tag: \"Prefix\", len: p.start } };\n  }\n  const l = pen.last;\n  console.log(l.tag === \"Prefix\" ? l.len : 0);\n"
+        "  const ps: Piece[] = [];\n  ps.push({ tag: \"Break\", start: 1 });\n  let pen: Pen = { x: 0, last: { tag: \"NoRoom\" } };\n  for (const p of ps) {\n    if (p.tag === \"Break\") pen = { x: pen.x + 1, last: { tag: \"Prefix\", len: p.start } };\n  }\n  const l = pen.last;\n  print_line(`${l.tag === \"Prefix\" ? l.len : 0}`);\n"
   in
   let read, facts, escapes = analysed text in
   same "unions in locals, a record's field and an array: values"
@@ -83,7 +83,7 @@ let () =
   same "no union literal is an Escapes site (a union holds no heap)"
     (string_of_int (List.length (List.filter (fun (s : Escapes.site) -> s.form = Object_literal) (Escapes.sites escapes)))) "0";
   same "near miss: a Map's value makes the union record a reference (an object, still lowered)"
-    (let text = fit ^ main_of "  const m: Map<string, Fit> = new Map();\n  m.set(\"a\", { tag: \"Prefix\", len: 4 });\n  const k = m.get(\"a\");\n  console.log(k.tag === \"Prefix\" ? k.len : 0);\n" in
+    (let text = fit ^ main_of "  const m: Map<string, Fit> = new Map();\n  m.set(\"a\", { tag: \"Prefix\", len: 4 });\n  const k = m.get(\"a\");\n  print_line(`${k.tag === \"Prefix\" ? k.len : 0}`);\n" in
      let read, facts, _ = analysed text in
      String.trim (Value_records.dump (Value_records.of_program read facts)) ^ " / " ^ outcome text)
     "{len, tag} -> reference: a literal in a place the allow-list doesn't name (4:3) / compiled"
@@ -95,29 +95,29 @@ let () =
   in
   let pens = "type Pen = { x: number, last: Fit };\n" ^ fit in
   same "an array of unions and an array of records holding one: inline"
-    (dump (pens ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  const ps: Pen[] = [];\n  for (const f of fs) ps.push({ x: 1, last: f });\n  fs[0] = ps[1].last;\n  const l = fs[0];\n  console.log(l.tag === \"Prefix\" ? l.len : 0, ps.length);\n"))
+    (dump (pens ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  const ps: Pen[] = [];\n  for (const f of fs) ps.push({ x: 1, last: f });\n  fs[0] = ps[1].last;\n  const l = fs[0];\n  print_line(`${l.tag === \"Prefix\" ? l.len : 0} ${ps.length}`);\n"))
     "{last, x} -> value\n{len, tag} -> value";
   same "near miss: an array of unions given unshift holds objects"
-    (dump (fit ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  fs.unshift({ tag: \"Prefix\", len: 5 });\n  const l = fs[0];\n  console.log(l.tag === \"Prefix\" ? l.len : 0);\n"))
+    (dump (fit ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  fs.unshift({ tag: \"Prefix\", len: 5 });\n  const l = fs[0];\n  print_line(`${l.tag === \"Prefix\" ? l.len : 0}`);\n"))
     "{len, tag} -> value; its arrays hold objects: a use of its array rule 6 doesn't name (5:3)"
 
 let () =
   let k = "const k: Fit = { tag: \"NoRoom\" };\n" in
-  same "printing a union" (outcome (fit ^ k ^ "console.log(k);\n")) "printing an object";
-  same "near miss: printing its tag compared" (outcome (fit ^ k ^ "console.log(k.tag === \"NoRoom\");\n")) "compiled";
-  same "a tag used as a string" (outcome (fit ^ k ^ "const s: string = k.tag;\nconsole.log(s);\n"))
+  same "printing a union" (outcome (fit ^ k ^ "print_line(`${k}`);\n")) "kava refused: type: `k` is a template's slot, which converts it to text, but it is Fit, not a number, a boolean or a string: write the field or the text you mean (line 3, column 15)";
+  same "near miss: printing its tag compared" (outcome (fit ^ k ^ "print_line(`${k.tag === \"NoRoom\"}`);\n")) "compiled";
+  same "a tag used as a string" (outcome (fit ^ k ^ "const s: string = k.tag;\nprint_line(`${s}`);\n"))
     "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)";
-  same "a tag in a template" (outcome (fit ^ k ^ "console.log(`${k.tag}`);\n"))
+  same "a tag in a template" (outcome (fit ^ k ^ "print_line(`${k.tag}`);\n"))
     "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)";
   same "a tag ordered is kava's refusal, never the lowering's crash"
-    (outcome (fit ^ k ^ "console.log(k.tag < \"Zebra\");\n"))
-    "kava refused: type: wrong: `k.tag < \"Zebra\"` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `<` (line 3, column 13)";
-  same "near miss: a tag compared either way round" (outcome (fit ^ k ^ "console.log(\"Prefix\" !== k.tag);\n")) "compiled";
+    (outcome (fit ^ k ^ "print_line(`${k.tag < \"Zebra\"}`);\n"))
+    "kava refused: type: wrong: `k.tag < \"Zebra\"` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `<` (line 3, column 15)";
+  same "near miss: a tag compared either way round" (outcome (fit ^ k ^ "print_line(`${\"Prefix\" !== k.tag}`);\n")) "compiled";
   same "one field name, two types across the variants"
-    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? toNumber(t.n) : t.n;\n}\nconsole.log(f({ tag: \"B\", n: 1.5 }));\n")
+    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? toNumber(t.n) : t.n;\n}\nprint_line(`${f({ tag: \"B\", n: 1.5 })}`);\n")
     "a union whose variants give the field `n` two types (one name holds one type across a union's variants: rename one of them)";
   same "near miss: one name, one type"
-    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: i64 };\nfunction f(t: T): i64 {\n  return t.n;\n}\nconsole.log(f({ tag: \"B\", n: 1 }));\n")
+    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: i64 };\nfunction f(t: T): i64 {\n  return t.n;\n}\nprint_line(`${f({ tag: \"B\", n: 1 })}`);\n")
     "compiled"
 
 let () =

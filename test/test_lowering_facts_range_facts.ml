@@ -37,7 +37,7 @@ let twin_sum text ~twin =
 
 let pin ?(before = "") body =
   before ^ "function f(xs: i64[], n: i64, m: i64, k: i32): i64 {\nlet t: i64 = 0;\n" ^ body
-  ^ "\nreturn t;\n}\nfunction main(): void { console.log(f([1, 9, 4], 3, -2, 5)); }\nmain();"
+  ^ "\nreturn t;\n}\nfunction main(): void { print_line(`${f([1, 9, 4], 3, -2, 5)}`); }\nmain();"
 
 let () =
   same "i < n, i++: proved"

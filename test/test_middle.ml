@@ -653,101 +653,101 @@ let handovers_outcome text =
 
 let () =
   same "a declaration binds a handed-over owned value: Bound, to its new name"
-    (handovers_outcome "own let s = \"a\";\nlet t = s;\nconsole.log(t);\n") "held [s#0 Owned top] handovers [s 2:9 Bound #1]";
+    (handovers_outcome "own let s = \"a\";\nlet t = s;\nprint_line(`${t}`);\n") "held [s#0 Owned top] handovers [s 2:9 Bound #1]";
   same "near miss: a read of it lends it, and hands nothing over"
-    (handovers_outcome "own let s = \"a\";\nlet n = s.length;\nconsole.log(n, s);\n") "held [s#0 Owned top] handovers []";
+    (handovers_outcome "own let s = \"a\";\nlet n = s.length;\nprint_line(`${n} ${s}`);\n") "held [s#0 Owned top] handovers []";
   same "an `own` argument to a declared function: Own_argument, its callee and number; and its parameter returned"
-    (handovers_outcome "function f(own x) {\n  return x;\n}\nown let s = [1];\nconsole.log(f(own s));\n")
-    "held [s#1 Owned top, x#2 Owned function] handovers [x 2:10 Returned, s 5:19 Own_argument #0 0]";
+    (handovers_outcome "function f(own x) {\n  return x;\n}\nown let s = [1];\nprint_line(`${f(own s)}`);\n")
+    "held [s#1 Owned top, x#2 Owned function] handovers [x 2:10 Returned, s 5:21 Own_argument #0 0]";
   same "near miss: lent to a `lent` parameter, it is a Lent hold and no handover"
-    (handovers_outcome "function f(lent x) {\n  return x.length;\n}\nown let s = [1];\nconsole.log(f(lent s));\n")
+    (handovers_outcome "function f(lent x) {\n  return x.length;\n}\nown let s = [1];\nprint_line(`${f(lent s)}`);\n")
     "held [s#1 Owned top, x#2 Lent function] handovers []";
   same "a method's `own` argument: Stored, into its receiver"
-    (handovers_outcome "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
+    (handovers_outcome "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nprint_line(`${q.length}`);\n")
     "held [q#0 Owned_const top, v#1 Owned top] handovers [v 3:12 Stored]";
   same "near miss: a plain variable handed with `own` is spent, but holds nothing proved"
-    (handovers_outcome "own const q = [];\nlet v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
+    (handovers_outcome "own const q = [];\nlet v = [\"x\"];\nq.push(own v);\nprint_line(`${q.length}`);\n")
     "held [q#0 Owned_const top] handovers []";
   same "a closure written here takes an owned value: Captured, at its function"
-    (handovers_outcome "own let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [s#0 Owned top] handovers [s 2:11 Captured]";
+    (handovers_outcome "own let s = [1];\nconst g = () => s.length;\nprint_line(`${g()}`);\n") "held [s#0 Owned top] handovers [s 2:11 Captured]";
   same "near miss: a closure over a plain variable takes nothing owned"
-    (handovers_outcome "let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [] handovers []";
+    (handovers_outcome "let s = [1];\nconst g = () => s.length;\nprint_line(`${g()}`);\n") "held [] handovers []";
   same "a destructuring takes it apart: Unpacked"
-    (handovers_outcome "own let s = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "held [s#0 Owned top] handovers [s 2:16 Unpacked]";
+    (handovers_outcome "own let s = [1, 2];\nconst [x, y] = s;\nprint_line(`${x} ${y}`);\n") "held [s#0 Owned top] handovers [s 2:16 Unpacked]";
   same "`lent` and `inout` parameters are holds, with no handover"
     (handovers_outcome
-       "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nconsole.log(b.length);\n")
+       "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nprint_line(`${b.length}`);\n")
     "held [a#1 Owned_const top, b#2 Owned_const top, a#3 Lent function, b#4 In_out function] handovers []";
   same "a loop's body, walked until its head settles, gives its handover once"
-    (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
+    (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
   same "a method's `own` parameter handed over twice is refused"
     (handovers_outcome
-       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return y; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
+       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return y; } }\nconst c = new C();\nown let v = [1];\nprint_line(`${c.put(own v)}`);\n")
     "found: `y` is spent: it was handed over at line 1";
   same "near miss: handed over once, it is the method's Owned hold, stored"
     (handovers_outcome
-       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
-    "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:23 Stored]";
+       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nprint_line(`${c.put(own v)}`);\n")
+    "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:25 Stored]";
   same "a constructor's `own` parameter is handed over at `new`"
-    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nconsole.log(c.x);\n")
+    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nprint_line(`${c.x}`);\n")
     "held [v#3 Owned top, y#6 Owned function, y#7 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, v 3:21 Own_argument #2 0]";
   same "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
     (handovers_outcome
-       "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nconsole.log(d.k());\n")
+       "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nprint_line(`${d.k()}`);\n")
     "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `super.m` to a local, write `inout` before the local, and store it back";
   same "a spread into an `own` parameter is refused at the spread"
-    (handovers_outcome "function take(own y) { return y.length; }\nown let v = [1];\nconst args = [v];\nconsole.log(take(...args));\n")
+    (handovers_outcome "function take(own y) { return y.length; }\nown let v = [1];\nconst args = [v];\nprint_line(`${take(...args)}`);\n")
     "found: `take` holds its parameter `y` (`own`), which a spread can't give: pass each argument by name";
   same "near miss: a spread into a shared parameter is given"
-    (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nconsole.log(look(...args));\n")
+    (handovers_outcome "function look(y) { return y.length; }\nlet v = [1];\nconst args = [v];\nprint_line(`${look(...args)}`);\n")
     "held [] handovers []";
   same "a derived class's default constructor can't forward an `own` parameter"
-    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
+    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { }\nown let v = [1];\nconst d = new D(own v);\nprint_line(`${d.x}`);\n")
     "found: `P`'s constructor holds its parameter `y` (`own`), which a spread can't give: write the constructor out, each of its parameters a name (no pattern), and a derived class's own constructor handing each to `super(...)`";
   same "near miss: its own constructor forwards it to super"
-    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { constructor(own y) { super(own y); } }\nown let v = [1];\nconst d = new D(own v);\nconsole.log(d.x);\n")
+    (handovers_outcome "class P { constructor(own y) { this.x = y; } }\nclass D extends P { constructor(own y) { super(own y); } }\nown let v = [1];\nconst d = new D(own v);\nprint_line(`${d.x}`);\n")
     "held [v#7 Owned top, y#10 Owned function, y#11 Owned function, y#14 Owned function, y#15 Owned function] handovers [y 1:41 Stored, y 1:1 Own_argument #1 1, y 2:52 Own_argument #1 1, y 2:1 Own_argument #5 1, v 4:21 Own_argument #6 0]";
   same "near miss: given bare, it is refused at the argument, naming the class"
-    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nconsole.log(c.x);\n")
+    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(v);\nprint_line(`${c.x}`);\n")
     "found: `C` takes its parameter `y`: hand `v` over (`own v`)";
   same "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
   same "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
   same "a pattern's default is bound to its name: Bound, not Unpacked"
-    (handovers_outcome "own let s = [1];\nconst [a = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:12 Bound #1]";
+    (handovers_outcome "own let s = [1];\nconst [a = s] = [];\nprint_line(`${a}`);\n") "held [s#0 Owned top] handovers [s 2:12 Bound #1]";
   same "near miss: given to a nested pattern, it is Unpacked"
-    (handovers_outcome "own let s = [1];\nconst [[a] = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:14 Unpacked]";
-  same "handed to console.log, which keeps nothing: Printed"
-    (handovers_outcome "own let s = [1];\nconsole.log(own s);\n") "held [s#0 Owned top] handovers [s 2:17 Printed]";
-  same "near miss: lent to console.log, it is no handover"
-    (handovers_outcome "own let s = [1];\nconsole.log(s);\n") "held [s#0 Owned top] handovers []";
+    (handovers_outcome "own let s = [1];\nconst [[a] = s] = [];\nprint_line(`${a}`);\n") "held [s#0 Owned top] handovers [s 2:14 Unpacked]";
+  same "handed to print_line, which keeps nothing: Printed"
+    (handovers_outcome "own let s = \"a\";\nprint_line(own s);\n") "held [s#0 Owned top] handovers [s 2:16 Printed]";
+  same "near miss: lent to print_line, it is no handover"
+    (handovers_outcome "own let s = \"a\";\nprint_line(s);\n") "held [s#0 Owned top] handovers []";
   same "near miss: two places in the body are two handovers"
     (handovers_outcome
-       "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nconsole.log(t, u);\n")
+       "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nprint_line(`${t} ${u}`);\n")
     "held [s#0 Owned top] handovers [s 5:7 Bound #1, s 7:7 Bound #2]"
 
 let () =
   same "a use of a variable spent on one way is refused"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n}\nconsole.log(s, t);\n")
-    "found 6:13 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n}\nprint_line(`${s} ${t}`);\n")
+    "found 6:15 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
   same "near miss: a new value on that way makes it live"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n  s = \"b\";\n}\nconsole.log(s, t);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${s} ${t}`);\n")
     "moves [4:7] appends [] takes []";
-  same "an owned `const` given a value is refused" (ownership_outcome "own const s = \"a\";\ns = \"b\";\nconsole.log(s);\n")
+  same "an owned `const` given a value is refused" (ownership_outcome "own const s = \"a\";\ns = \"b\";\nprint_line(`${s}`);\n")
     "found 2:1 `s` is an owned `const`: it can't be given a new value";
-  same "near miss: an owned `let` takes one" (ownership_outcome "own let s = \"a\";\ns = \"b\";\nconsole.log(s);\n") "moves [] appends [] takes []";
+  same "near miss: an owned `let` takes one" (ownership_outcome "own let s = \"a\";\ns = \"b\";\nprint_line(`${s}`);\n") "moves [] appends [] takes []";
   same "a take of a `lent` parameter is refused"
-    (ownership_outcome "function first(lent q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(lent q).length, q.length);\n")
+    (ownership_outcome "function first(lent q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nprint_line(`${first(lent q).length} ${q.length}`);\n")
     "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
   same "near miss: of an `inout` one, placed by its dot and its call"
-    (ownership_outcome "function first(inout q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(inout q).length, q.length);\n")
+    (ownership_outcome "function first(inout q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nprint_line(`${first(inout q).length} ${q.length}`);\n")
     "moves [] appends [] takes [2:11/2:16]";
   same "an owned argument shared with a method is refused"
-    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(first);\nconsole.log(queue.length);\n")
+    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(first);\nprint_line(`${queue.length}`);\n")
     "found 3:12 `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)";
   same "near miss: handed over with `own`, it is spent there"
-    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nconsole.log(queue.length);\n") "moves [] appends [] takes []";
-  let lent_streets loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner, path: string[] };\nfunction g(s: string): i64 { return 1; }\nfunction f(lent streets: Map<string, Street[]>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  own const paths: string[][] = [];\n  let t: i64 = 0;\n  for (const street of streets.get(\"x\")) " ^ loop ^ "\n  return t + d.size + kept.length + paths.length;\n}\nconsole.log(1);\n" in
+    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nprint_line(`${queue.length}`);\n") "moves [] appends [] takes []";
+  let lent_streets loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner, path: string[] };\nfunction g(s: string): i64 { return 1; }\nfunction f(lent streets: Map<string, Street[]>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  own const paths: string[][] = [];\n  let t: i64 = 0;\n  for (const street of streets.get(\"x\")) " ^ loop ^ "\n  return t + d.size + kept.length + paths.length;\n}\nprint_line(`${1}`);\n" in
   same "a string field of a lent Map's item, as a Map's key" (ownership_outcome (lent_streets "d.set(street.to, 1);")) "moves [] appends [] takes []";
   same "a string field of a lent Map's item, as an argument" (ownership_outcome (lent_streets "t += g(street.to);")) "moves [] appends [] takes []";
   same "near miss: a record field of it, kept by an owned array"
@@ -756,49 +756,49 @@ let () =
   same "near miss: an array field of it, kept by an owned array"
     (ownership_outcome (lent_streets "paths.push(street.path);"))
     "found 9:53 `street.path` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  let lent_values loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Map<string, Street>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  for (const street of streets.values()) " ^ loop ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
+  let lent_values loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Map<string, Street>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  for (const street of streets.values()) " ^ loop ^ "\n  return d.size + kept.length;\n}\nprint_line(`${1}`);\n" in
   same "a string field of a lent Map's values() item, as a Map's key" (ownership_outcome (lent_values "d.set(street.to, 1);")) "moves [] appends [] takes []";
   same "near miss: its record field, kept by an owned array"
     (ownership_outcome (lent_values "kept.push(street.inner);"))
     "found 6:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
-  let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
+  let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return d.size + kept.length;\n}\nprint_line(`${1}`);\n" in
   same "a string field of a lent array's find, as a Map's key"
     (ownership_outcome (lent_found "d.set(streets.find((s) => s.to === \"x\").to, 1);")) "moves [] appends [] takes []";
   same "near miss: its record field, kept by an owned array"
     (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
     "found 6:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
-  same "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
+  same "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nprint_line(`${last} ${m.size}`);\n") "moves [] appends [] takes []";
   same "near miss: its value, an array, kept"
-    (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last: number[] = [];\nfor (const [key, row] of m) last = row;\nconsole.log(last, m.size);\n")
+    (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last: number[] = [];\nfor (const [key, row] of m) last = row;\nprint_line(`${last} ${m.size}`);\n")
     "found 3:36 `row` is an item lent by `m`, and this use would keep it: use it in place, or take it out of `m` (`m.take(...)`)";
-  same "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
-  same "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n") "moves [] appends [] takes []";
+  same "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nprint_line(`${last} ${m.size}`);\n") "moves [] appends [] takes []";
+  same "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nprint_line(`${s} ${m.size}`);\n") "moves [] appends [] takes []";
   same "near miss: an array got from an owned Map is lent by it"
-    (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n")
+    (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nprint_line(`${s} ${m.size}`);\n")
     "found 3:11 `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`)";
   same "an outer owned name given a new value inside a function is refused"
-    (ownership_outcome "own let a: number[] = [1];\nown let b: number[] = [2];\nfunction swap(): void {\n  const t = a.length;\n  a = [t];\n}\nswap();\nconsole.log(a.length, b.length);\n")
+    (ownership_outcome "own let a: number[] = [1];\nown let b: number[] = [2];\nfunction swap(): void {\n  const t = a.length;\n  a = [t];\n}\nswap();\nprint_line(`${a.length} ${b.length}`);\n")
     "found 5:3 wrong: `a` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
   same "near miss: an outer owned string appended inside a closure (a value)"
-    (ownership_outcome "own let s = \"\";\nconst add = () => {\n  s += \"b\";\n  return s.length;\n};\nconsole.log(add());\n")
+    (ownership_outcome "own let s = \"\";\nconst add = () => {\n  s += \"b\";\n  return s.length;\n};\nprint_line(`${add()}`);\n")
     "moves [] appends [] takes []";
   same "near miss: the new value made by the function and given there"
-    (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nconsole.log(a.length);\n")
+    (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nprint_line(`${a.length}`);\n")
     "moves [4:10] appends [] takes []";
-  let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return toNumber(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  console.log(t);\n}\nmain();\n" in
+  let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return toNumber(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  print_line(`${t}`);\n}\nmain();\n" in
   same "an owned root handed over inside its walk is refused"
     (ownership_outcome (consumer "  for (const x of xs) {\n    t = t + x.n;\n    if (t > 1) t = t + consume(own xs);\n  }"))
     "found 10:36 `xs` may be spent here: it was handed over at line 10 on a way that reaches here";
   same "an owned root lent for change inside a walk of its part is refused"
     (ownership_outcome
-       "type R = { n: number };\ntype S = { players: R[] };\nfunction cleared(inout s: S): void {\n  s.players = [];\n}\nfunction main(): void {\n  own const s: S = { players: [{ n: 1 }, { n: 2 }] };\n  let t: number = 0;\n  for (const p of s.players) {\n    t = t + p.n;\n    cleared(inout s);\n  }\n  console.log(t);\n}\nmain();\n")
+       "type R = { n: number };\ntype S = { players: R[] };\nfunction cleared(inout s: S): void {\n  s.players = [];\n}\nfunction main(): void {\n  own const s: S = { players: [{ n: 1 }, { n: 2 }] };\n  let t: number = 0;\n  for (const p of s.players) {\n    t = t + p.n;\n    cleared(inout s);\n  }\n  print_line(`${t}`);\n}\nmain();\n")
     "found 11:19 wrong: `inout s` hands `s` over or lends it for change while a loop walks `s.players`, which would free or change what the loop still walks: do it after the loop";
   same "near miss: handed over after the loop"
     (ownership_outcome (consumer "  for (const x of xs) t = t + x.n;\n  t = t + consume(own xs);"))
     "moves [] appends [] takes []";
   let walker body =
     "type R = { n: number, parts: number[] };\ntype S = { players: R[], spare: R[] };\nfunction main(): void {\n  own const s: S = { players: [{ n: 1, parts: [1] }], spare: [] };\n  own const xs: number[][] = [[1, 2], [3]];\n  own const m: Map<string, number[]> = new Map();\n  let t: number = 0;\n"
-    ^ body ^ "\n  console.log(t, s.players.length, xs.length, m.size);\n}\nmain();\n"
+    ^ body ^ "\n  print_line(`${t} ${s.players.length} ${xs.length} ${m.size}`);\n}\nmain();\n"
   in
   same "a walked record field given a new value in its walk is refused"
     (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.players = [];\n  }"))
@@ -815,27 +815,27 @@ let () =
   same "near miss: an item of the walked array given a new value"
     (ownership_outcome (walker "  for (const v of xs) {\n    t = t + v.length;\n    xs[1] = [9];\n  }"))
     "moves [] appends [] takes []";
-  same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
+  same "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nprint_line(`${a} ${b}`);\n")
     "found 1:9 `own let` and `own const` declare one name";
-  same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nconsole.log(a, b);\n") "moves [] appends [] takes []";
-  same "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
-  same "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
-  same "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
+  same "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nprint_line(`${a} ${b}`);\n") "moves [] appends [] takes []";
+  same "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
+  same "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") "moves [] appends [] takes []";
+  same "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nprint_line(`${c}`);\n") 
     "found 3:11 `s[...]` is lent by `s`, and this use would keep it: use it in place, or take it out (`s.take(i)`)";
   same "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
-    (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nconsole.log(s);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";
+    (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nprint_line(`${s}`);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";
   same "a hand-over in a loop's body, used on the next pass, is refused"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n}\nconsole.log(t);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n}\nprint_line(`${t}`);\n")
     "found 4:7 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
   same "near miss: given a new value in the body, it is live again"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "moves [4:7] appends [] takes []";
   same "an `expect` holding a take is refused"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nconsole.log(m.size);\n")
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nprint_line(`${m.size}`);\n")
     "expects 2:9 an `expect` only reads, so it can't hold `.take(...)`, which changes what it is called on";
   same "near miss: an `expect` reading the map"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nconsole.log(m.size);\n") "moves [] appends [] takes []";
-  let expecting claim = ownership_outcome ("const q = [1];\nconst k = \"at\";\nexpect " ^ claim ^ ";\nconsole.log(q.length);\n") in
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nprint_line(`${m.size}`);\n") "moves [] appends [] takes []";
+  let expecting claim = ownership_outcome ("const q = [1];\nconst k = \"at\";\nexpect " ^ claim ^ ";\nprint_line(`${q.length}`);\n") in
   let refused at what = Printf.sprintf "expects 3:%d an `expect` only reads, so it can't hold %s" at what in
   let push = "`.push(...)`, which changes what it is called on" in
   same "an `expect` holding `q.push?.(2)` is refused" (expecting "q.push?.(2) === 2") (refused 9 push);
@@ -850,57 +850,57 @@ let () =
   same "near miss: an item by a computed key, not called, only reads" (expecting "q[0] === 1") "moves [] appends [] takes []";
   same "near miss: a changing method read, not called, only reads" (expecting "q.push !== undefined") "moves [] appends [] takes []";
   same "near miss: a changing method called outside the `expect` is the program's own"
-    (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nconsole.log(q.length);\n") "moves [] appends [] takes []";
+    (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nprint_line(`${q.length}`);\n") "moves [] appends [] takes []";
   check "the blanked text keeps every byte's place"
-    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nconsole.log(s);\n" with
-     | Ok reader -> Ownership.blanked_text reader Expects_as_code = "    let s = \"a\";\nconsole.log(s);\n"
+    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nprint_line(`${s}`);\n" with
+     | Ok reader -> Ownership.blanked_text reader Expects_as_code = "    let s = \"a\";\nprint_line(`${s}`);\n"
      | Error _ -> false)
 
 let () =
   same "a spread of an owned container of arrays is refused"
-    (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nconsole.log(ys.length);\n")
+    (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nprint_line(`${ys.length}`);\n")
     "found 2:16 `...xs` copies `xs`'s items into another value, which would share them: hand `xs` over whole, or take each item out (`xs.take(...)`)";
   same "near miss: of an owned container typed as numbers, it copies values"
-    (ownership_outcome "own const xs: number[] = [1, 2];\nconst ys = [...xs];\nconsole.log(ys.length);\n") "moves [] appends [] takes []";
+    (ownership_outcome "own const xs: number[] = [1, 2];\nconst ys = [...xs];\nprint_line(`${ys.length}`);\n") "moves [] appends [] takes []";
   same "a callback over an owned container's items not written in place is refused"
-    (ownership_outcome "own const xs = [[1]];\nfunction f(x) { return x.length; }\nconsole.log(xs.map(f).length);\n")
-    "found 3:20 `xs.map`'s callback must be written in place, so its use of each item can be held: write `xs.map((item) => ...)`";
+    (ownership_outcome "own const xs = [[1]];\nfunction f(x) { return x.length; }\nprint_line(`${xs.map(f).length}`);\n")
+    "found 3:22 `xs.map`'s callback must be written in place, so its use of each item can be held: write `xs.map((item) => ...)`";
   same "near miss: written in place"
-    (ownership_outcome "own const xs = [[1]];\nconsole.log(xs.map((x) => x.length).length);\n") "moves [] appends [] takes []";
+    (ownership_outcome "own const xs = [[1]];\nprint_line(`${xs.map((x) => x.length).length}`);\n") "moves [] appends [] takes []";
   same "a closure taking a `lent` parameter is refused"
-    (ownership_outcome "function g(lent q) {\n  const h = () => q.length;\n  return h();\n}\nconst q = [1];\nconsole.log(g(lent q));\n")
+    (ownership_outcome "function g(lent q) {\n  const h = () => q.length;\n  return h();\n}\nconst q = [1];\nprint_line(`${g(lent q)}`);\n")
     "found 2:19 `q` is lent, and a closure can't take a loan";
   same "near miss: the function reads it itself"
-    (ownership_outcome "function g(lent q) {\n  return q.length;\n}\nconst q = [1];\nconsole.log(g(lent q));\n") "moves [] appends [] takes []";
+    (ownership_outcome "function g(lent q) {\n  return q.length;\n}\nconst q = [1];\nprint_line(`${g(lent q)}`);\n") "moves [] appends [] takes []";
   same "a variable lent for change and used again in the call is refused"
-    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, s);\nconsole.log(s);\n")
+    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, s);\nprint_line(`${s}`);\n")
     "found 5:9 `s` is lent for change in this call, and used in it again";
   same "near miss: another value beside it"
-    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, [2]);\nconsole.log(s);\n") "moves [] appends [] takes []";
+    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, [2]);\nprint_line(`${s}`);\n") "moves [] appends [] takes []";
   same "a method named `take` is refused"
-    (ownership_outcome "const o = { take: function () { return 1; } };\nconsole.log(o.take());\n")
+    (ownership_outcome "const o = { take: function () { return 1; } };\nprint_line(`${o.take()}`);\n")
     "found 1:19 `take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise";
   same "near miss: a method named otherwise"
-    (ownership_outcome "const o = { took: function () { return 1; } };\nconsole.log(o.took());\n") "moves [] appends [] takes []";
+    (ownership_outcome "const o = { took: function () { return 1; } };\nprint_line(`${o.took()}`);\n") "moves [] appends [] takes []";
   same "a `take` called by `?.()` is refused"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take?.(\"a\"));\n") "found 2:14 a `take` is called with its arguments at once: write `m.take(k)`";
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.take?.(\"a\")}`);\n") "found 2:16 a `take` is called with its arguments at once: write `m.take(k)`";
   same "near miss: called with its arguments at once"
-    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take(\"a\"));\n") "moves [] appends [] takes [2:14/2:19]";
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.take(\"a\")}`);\n") "moves [] appends [] takes [2:16/2:21]";
   same "a variable handed over in a `try` is maybe spent in its `catch`"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  console.log(s);\n}\n")
-    "found 7:15 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  print_line(`${s}`);\n}\n")
+    "found 7:17 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
   same "near miss: given a new value in the `catch` first"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  s = \"b\";\n  console.log(s);\n}\n") "moves [4:7] appends [] takes []";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  s = \"b\";\n  print_line(`${s}`);\n}\n") "moves [4:7] appends [] takes []";
   same "a hand-over falling through to the next case is maybe spent there"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n  case 2:\n    console.log(s);\n    break;\n}\n")
-    "found 8:17 `s` may be spent here: it was handed over at line 6 on a way that reaches here";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n  case 2:\n    print_line(`${s}`);\n    break;\n}\n")
+    "found 8:19 `s` may be spent here: it was handed over at line 6 on a way that reaches here";
   same "near miss: a `break` ends the case"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n    break;\n  case 2:\n    console.log(s);\n    break;\n}\n") "moves [6:9] appends [] takes []";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n    break;\n  case 2:\n    print_line(`${s}`);\n    break;\n}\n") "moves [6:9] appends [] takes []";
   same "a labelled `break` carries its path out of the outer loop"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break outer;\n  }\n}\nconsole.log(s);\n")
-    "found 9:13 `s` may be spent here: it was handed over at line 5 on a way that reaches here";
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break outer;\n  }\n}\nprint_line(`${s}`);\n")
+    "found 9:15 `s` may be spent here: it was handed over at line 5 on a way that reaches here";
   same "near miss: a plain `break` carries it to the outer loop's next pass"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break;\n  }\n}\nconsole.log(s);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break;\n  }\n}\nprint_line(`${s}`);\n")
     "found 5:9 `s` may be spent here: it was handed over at line 5 on a way that reaches here"
 
 let linked ~start ~link ~finish links =
@@ -944,7 +944,7 @@ let () =
     for i = 0 to n - 1 do
       Buffer.add_string text (Printf.sprintf "if (c > %d) {\n  c = 1;\n} else {\n  c = 2;\n}\n" i)
     done;
-    Buffer.add_string text "console.log(c);\n";
+    Buffer.add_string text "print_line(`${c}`);\n";
     Buffer.contents text
   in
   same "owned variables and `if`s walk whole" (ownership_outcome (owned_and_ifs 3)) "moves [] appends [] takes []";
@@ -1035,56 +1035,56 @@ let () =
   same "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
 
 let () =
-  let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nconsole.log(total(2));\n" in
+  let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nprint_line(`${total(2)}`);\n" in
   same "a claim measuring a number's length is refused" (found_of_outcome (total "n.length"))
     "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
   same "near miss: claiming the number itself" (found_of_outcome (total "n")) "found";
   same "a claim naming no parameter is refused" (found_of_outcome (total "m"))
     "claims 1:29 cost: the claim's size names `m`, which is no parameter of `total`: a claim's size comes from its function's typed parameters alone: pass `m` as a typed parameter, `m: i64`, and claim it there";
   same "a difference's smaller side must be a number"
-    (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, [n]];\n}\nconsole.log(total(2, [1]));\n")
+    (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, [n]];\n}\nprint_line(`${total(2, [1])}`);\n")
     "claims 1:39 cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64`";
-  same "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nconsole.log(total(2));\n")
+  same "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nprint_line(`${total(2)}`);\n")
     "claims 1:29 a `cost` claim on `total`, which has no `size` generator, isn't enforced yet, so a program can't use it";
   let loop = "for (const x of [1]) cost constant {\n}\n" in
   same "an unbuilt addition drafted before the claim is refused first, at the claims step" (found_of_outcome (loop ^ total "n.length"))
     "claims 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
   same "near miss: drafted after it, the claim's own fault comes first" (found_of_outcome (total "n.length" ^ loop))
     "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
-  same "a claim on an arrow isn't enforced yet" (found_of_outcome "const f = (n: i64): i64 cost linear(n) => n;\nconsole.log(f(1));\n")
+  same "a claim on an arrow isn't enforced yet" (found_of_outcome "const f = (n: i64): i64 cost linear(n) => n;\nprint_line(`${f(1)}`);\n")
     "claims 1:25 a `cost` claim on an arrow function isn't enforced yet, so a program can't use it"
 
 let () =
-  let ghostly body = "let balance = 10;\nghost let audited = 0;\nghost { " ^ body ^ " }\nconsole.log(balance);\n" in
+  let ghostly body = "let balance = 10;\nghost let audited = 0;\nghost { " ^ body ^ " }\nprint_line(`${balance}`);\n" in
   same "a ghost writing an ordinary variable is refused" (found_of_outcome (ghostly "balance = 0;")) "ghosts 3:9 a ghost may not write `balance`, which is no ghost";
   same "near miss: a ghost writing a ghost" (found_of_outcome (ghostly "audited = 1;")) "found";
-  same "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nconsole.log(total);\n")
-    "ghosts 2:13 ordinary code may not read or write the ghost `total`";
-  same "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nconsole.log(1);\n") "found";
-  same "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nconsole.log(f());\n")
+  same "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nprint_line(`${total}`);\n")
+    "ghosts 2:15 ordinary code may not read or write the ghost `total`";
+  same "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nprint_line(`${1}`);\n") "found";
+  same "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nprint_line(`${f()}`);\n")
     "ghosts 3:7 `seen` is a ghost's name, and ordinary code may not declare it"
 
 let () =
-  same "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nconsole.log(f(2));\n")
+  same "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nprint_line(`${f(2)}`);\n")
     "defaults 1:12 defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nconsole.log(f(2));\n") "found";
+  same "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nprint_line(`${f(2)}`);\n") "found";
   same "a constructor's parameter's default names its class"
-    (found_of_outcome "class C {\n  constructor(a = 1) {\n    this.a = a;\n  }\n}\nconsole.log(new C(2).a);\n")
+    (found_of_outcome "class C {\n  constructor(a = 1) {\n    this.a = a;\n  }\n}\nprint_line(`${new C(2).a}`);\n")
     "defaults 2:15 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nconsole.log(g(2));\n")
+  same "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nprint_line(`${g(2)}`);\n")
     "defaults 1:12 defaults: `g`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same "an arrow written in place names no function" (found_of_outcome "console.log([1].map((a = 1) => a));\n")
-    "defaults 1:22 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same "an arrow written in place names no function" (found_of_outcome "print_line(`${[1].map((a = 1) => a)}`);\n")
+    "defaults 1:24 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "an arrow's default inside a constructor is the arrow's, not the constructor's (the Roc names it the constructor's)"
-    (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nconsole.log(new C().a);\n")
+    (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nprint_line(`${new C().a}`);\n")
     "defaults 3:23 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "near miss: the constructor's own parameter's default is the constructor's, with a callback in its body"
-    (found_of_outcome "class C {\n  constructor(b = 2) {\n    this.a = [2].map((a) => a);\n  }\n}\nconsole.log(new C().a);\n")
+    (found_of_outcome "class C {\n  constructor(b = 2) {\n    this.a = [2].map((a) => a);\n  }\n}\nprint_line(`${new C().a}`);\n")
     "defaults 2:15 defaults: class `C`'s constructor's parameter `b` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
 
-  same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nconsole.log(a);\n")
+  same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nprint_line(`${a}`);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
-  same "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
+  same "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nprint_line(`${a}`);\n") "found";
   let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
   let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
   let library name library_name note =
@@ -1092,36 +1092,36 @@ let () =
       "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do"
       name library_name note
   in
-  same "`Math.pow` is refused, naming the library's" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ library "pow" "math_pow" " (`**` is the integer power)");
-  same "`Math.sin` is refused, naming the library's" (found_of_outcome "console.log(Math.sin(1));\n") ("math 1:13 " ^ library "sin" "math_sin" "");
-  same "`Math.atan2` is refused, naming the library's" (found_of_outcome "console.log(Math.atan2(1, 2));\n") ("math 1:13 " ^ library "atan2" "math_atan2" "");
-  same "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.hypot(3, 4));\n")
-    ("math 1:13 " ^ math "`Math.hypot` isn't one of kava's `Math` members");
-  same "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.asin(1));\n")
-    ("math 1:13 " ^ math "`Math.asin` isn't one of kava's `Math` members");
-  same "near miss: `Math.floor`" (found_of_outcome "console.log(Math.floor(2.5));\n") "found";
-  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
-  same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";
-  same "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nconsole.log(f);\n")
+  same "`Math.pow` is refused, naming the library's" (found_of_outcome "print_line(`${Math.pow(2, 3)}`);\n") ("math 1:15 " ^ library "pow" "math_pow" " (`**` is the integer power)");
+  same "`Math.sin` is refused, naming the library's" (found_of_outcome "print_line(`${Math.sin(1)}`);\n") ("math 1:15 " ^ library "sin" "math_sin" "");
+  same "`Math.atan2` is refused, naming the library's" (found_of_outcome "print_line(`${Math.atan2(1, 2)}`);\n") ("math 1:15 " ^ library "atan2" "math_atan2" "");
+  same "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.hypot(3, 4)}`);\n")
+    ("math 1:15 " ^ math "`Math.hypot` isn't one of kava's `Math` members");
+  same "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.asin(1)}`);\n")
+    ("math 1:15 " ^ math "`Math.asin` isn't one of kava's `Math` members");
+  same "near miss: `Math.floor`" (found_of_outcome "print_line(`${Math.floor(2.5)}`);\n") "found";
+  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
+  same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
+  same "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nprint_line(`${f}`);\n")
     "calls-only 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
-  same "near miss: called" (found_of_outcome "console.log(indexOfFrom(\"ab\", \"b\", 0));\n") "found";
-  same "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nconsole.log(o.indexOfFrom);\n") "found";
+  same "near miss: called" (found_of_outcome "print_line(`${indexOfFrom(\"ab\", \"b\", 0)}`);\n") "found";
+  same "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nprint_line(`${o.indexOfFrom}`);\n") "found";
   same "the search calls, by their callee's place"
-    (match Kava_program.owned ~file:"t.kava" "console.log(indexOfFrom(\"ab\", \"b\", 0), indexOfFrom(\"a\", \"a\", 0));\n" with
-     | Ok owned -> String.concat " " (List.map (fun (_, p) -> place p) (Rules_on_bindings.own_calls owned.bindings))
+    (match Kava_program.owned ~file:"t.kava" "print_line(`${indexOfFrom(\"ab\", \"b\", 0)} ${indexOfFrom(\"a\", \"a\", 0)}`);\n" with
+     | Ok owned -> String.concat " " (List.filter_map (fun (name, p) -> if name = "indexOfFrom" then Some (place p) else None) (Rules_on_bindings.own_calls owned.bindings))
      | Error refusal -> refusal.why)
-    "1:13 1:40";
+    "1:15 1:44";
   let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
-  same "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(xs);\n") ("builtins 2:1 " ^ over "an array's" "push");
-  same "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nconsole.log(xs);\n") "found";
-  same "near miss: an array's `at`, costed but with no signature" (found_of_outcome "const xs = [1];\nxs.at = 1;\nconsole.log(xs);\n") "found";
-  same "a string's, through another variable" (found_of_outcome "const a = \"s\";\nconst b = a;\nb[\"slice\"] = 1;\nconsole.log(b);\n") ("builtins 3:1 " ^ over "a string's" "slice");
+  same "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nprint_line(`${xs}`);\n") ("builtins 2:1 " ^ over "an array's" "push");
+  same "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nprint_line(`${xs}`);\n") "found";
+  same "near miss: an array's `at`, costed but with no signature" (found_of_outcome "const xs = [1];\nxs.at = 1;\nprint_line(`${xs}`);\n") "found";
+  same "a string's, through another variable" (found_of_outcome "const a = \"s\";\nconst b = a;\nb[\"slice\"] = 1;\nprint_line(`${b}`);\n") ("builtins 3:1 " ^ over "a string's" "slice");
   same "near miss: of a parameter, whose kind the rules don't read" (found_of_outcome "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n") "found";
-  same "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nconsole.log(a);\n") "found";
-  same "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nconsole.log(a);\n") "found";
+  same "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nprint_line(`${a}`);\n") "found";
+  same "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nprint_line(`${a}`);\n") "found";
   same "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
     "builtins 1:1 builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead";
-  same "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
+  same "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nprint_line(`${Thing}`);\n") "found"
 
 let ruled_outcome text =
   let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
@@ -1131,51 +1131,51 @@ let ruled_outcome text =
 
 let () =
   let judged text = match Kava_reader.read ~file:"t.kava" text with Ok reader -> string_of_bool (Judged.is_judged reader) | Error refusal -> refusal.why in
-  same "a typed `const` is judged" (judged "const n: i32 = 1;\nconsole.log(n);\n") "true";
-  same "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nconsole.log(f(1));\n") "true";
-  same "a conversion named is judged" (judged "console.log(toI32(1));\n") "true";
-  same "near miss: no type and no conversion" (judged "const n = 1;\nconsole.log(n);\n") "false";
+  same "a typed `const` is judged" (judged "const n: i32 = 1;\nprint_line(`${n}`);\n") "true";
+  same "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nprint_line(`${f(1)}`);\n") "true";
+  same "a conversion named is judged" (judged "print_line(`${toI32(1)}`);\n") "true";
+  same "near miss: no type and no conversion" (judged "const n = 1;\nprint_line(`${n}`);\n") "false";
   let handover = "function keep(own list) { return list.length; }\n" in
   same "a `const` handed over is refused" (ruled_outcome (handover ^ "const xs = [1, 2];\nkeep(own xs);\n"))
     "handovers 3:10 `own` hands over a variable it can then poison, and `xs` is a `const`: declare it `own let xs`, or pass it without `own`";
   same "near miss: a `let` handed over" (ruled_outcome (handover ^ "let xs = [1, 2];\nkeep(own xs);\n")) "read";
   same "near miss: a function's own `let` of a `const`'s name"
-    (ruled_outcome (handover ^ "function g() {\n  own let xs = [1];\n  return keep(own xs);\n}\nconst xs = [1, 2];\nconsole.log(g(), xs);\n")) "read";
-  let outer body = "function outer(n) {\n  if (n > 0) {\n" ^ body ^ "    console.log(small());\n  }\n  return n;\n}\nconsole.log(outer(1));\n" in
+    (ruled_outcome (handover ^ "function g() {\n  own let xs = [1];\n  return keep(own xs);\n}\nconst xs = [1, 2];\nprint_line(`${g()} ${xs}`);\n")) "read";
+  let outer body = "function outer(n) {\n  if (n > 0) {\n" ^ body ^ "    print_line(`${small()}`);\n  }\n  return n;\n}\nprint_line(`${outer(1)}`);\n" in
   same "a function declared inside a block is refused" (ruled_outcome (outer "    function small() {\n      return 99;\n    }\n"))
     "block-functions 3:5 `small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`";
   same "near miss: bound with `const` in the block" (ruled_outcome (outer "    const small = function () {\n      return 99;\n    };\n")) "read";
   same "near miss: declared at a function's top"
-    (ruled_outcome "function outer(n) {\n  function small() {\n    return 99;\n  }\n  return small() + n;\n}\nconsole.log(outer(1));\n") "read";
-  let functions = "function report() {\n  console.log(total());\n}\nfunction total() {\n  return base + 1;\n}\n" in
+    (ruled_outcome "function outer(n) {\n  function small() {\n    return 99;\n  }\n  return small() + n;\n}\nprint_line(`${outer(1)}`);\n") "read";
+  let functions = "function report() {\n  print_line(`${total()}`);\n}\nfunction total() {\n  return base + 1;\n}\n" in
   same "a top-level call before a `const` its callee's callee reads is refused" (ruled_outcome (functions ^ "report();\nconst base = 2;\n"))
     "early-calls 7:1 `report` reads `base`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
   same "near miss: the `const` above the call" (ruled_outcome (functions ^ "const base = 2;\nreport();\n")) "read";
   same "near miss: a parameter of the `const`'s name hides it"
-    (ruled_outcome "function total(base) {\n  return base + 1;\n}\nconsole.log(total(1));\nconst base = 2;\n") "read";
+    (ruled_outcome "function total(base) {\n  return base + 1;\n}\nprint_line(`${total(1)}`);\nconst base = 2;\n") "read";
   same "near miss: a call inside a function body is no top-level call"
     (ruled_outcome (functions ^ "function later() {\n  report();\n}\nconst base = 2;\nlater();\n")) "read";
   same "a cycle of calls reaches the `const` too"
-    (ruled_outcome "function a() {\n  return b() + K;\n}\nfunction b() {\n  return a();\n}\nconsole.log(b());\nconst K = 1;\n")
-    "early-calls 7:13 `b` reads `K`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
+    (ruled_outcome "function a() {\n  return b() + K;\n}\nfunction b() {\n  return a();\n}\nprint_line(`${b()}`);\nconst K = 1;\n")
+    "early-calls 7:15 `b` reads `K`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
   same "the earliest later `const` is named"
-    (ruled_outcome "function f() {\n  return J + K;\n}\nconsole.log(f());\nconst K = 1;\nconst J = 2;\n")
-    "early-calls 4:13 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
+    (ruled_outcome "function f() {\n  return J + K;\n}\nprint_line(`${f()}`);\nconst K = 1;\nconst J = 2;\n")
+    "early-calls 4:15 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
   let switch_of cases = "const k = 1;\nswitch (k) {\n" ^ cases ^ "}\n" in
   same "a case reads another case's `let`"
-    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    break;\n  case 1:\n    console.log(x);\n"))
-    "early-calls 7:17 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
+    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    break;\n  case 1:\n    print_line(`${x}`);\n"))
+    "early-calls 7:19 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
   same "a case writes another case's `let`"
-    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  default:\n    x = 2;\n"))
+    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    print_line(`${x}`);\n    break;\n  default:\n    x = 2;\n"))
     "early-calls 8:5 `x` is written here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
   same "a function written in another case reads it"
-    (ruled_outcome (switch_of "  case 0:\n    const x = 1;\n    break;\n  case 1:\n    console.log([1].map((v) => v + x));\n"))
-    "early-calls 7:36 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
-  same "near miss: a `let` read in its own case" (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  case 1:\n    console.log(2);\n")) "read";
+    (ruled_outcome (switch_of "  case 0:\n    const x = 1;\n    break;\n  case 1:\n    print_line(`${[1].map((v) => v + x)}`);\n"))
+    "early-calls 7:38 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
+  same "near miss: a `let` read in its own case" (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    print_line(`${x}`);\n    break;\n  case 1:\n    print_line(`${2}`);\n")) "read";
   same "near miss: each case's declaration in a block of its own"
-    (ruled_outcome (switch_of "  case 0: {\n    let x = 1;\n    console.log(x);\n    break;\n  }\n  case 1: {\n    let x = 2;\n    console.log(x);\n  }\n"))
+    (ruled_outcome (switch_of "  case 0: {\n    let x = 1;\n    print_line(`${x}`);\n    break;\n  }\n  case 1: {\n    let x = 2;\n    print_line(`${x}`);\n  }\n"))
     "read";
-  same "near miss: declared above the switch" (ruled_outcome ("let x = 0;\n" ^ switch_of "  case 0:\n    x = 1;\n    break;\n  case 1:\n    console.log(x);\n")) "read";
+  same "near miss: declared above the switch" (ruled_outcome ("let x = 0;\n" ^ switch_of "  case 0:\n    x = 1;\n    break;\n  case 1:\n    print_line(`${x}`);\n")) "read";
   let g = "function g() {\n  return X;\n}\n" in
   let pair name before after expected =
     same name (ruled_outcome (g ^ before ^ "const X = 1;\n" ^ after)) expected;
@@ -1184,29 +1184,29 @@ let () =
   let throws = "JavaScript throws if it's read before then: move the declaration above this call" in
   pair "an arrow bound by `const`, called" "const k = () => g();\nk();\n" "" ("early-calls 5:1 `k` reads `X`, which is declared at line 6; " ^ throws);
   pair "a function called where it is written" "(function () {\n  g();\n})();\n" "" ("early-calls 4:2 this function reads `X`, which is declared at line 7; " ^ throws);
-  pair "a callback a builtin runs" "console.log([1].map((v) => g()));\n" ""
-    ("early-calls 4:20 this call may run `g`, which reads `X`, which is declared at line 5; " ^ throws);
+  pair "a callback a builtin runs" "print_line(`${[1].map((v) => g())}`);\n" ""
+    ("early-calls 4:22 this call may run `g`, which reads `X`, which is declared at line 5; " ^ throws);
   pair "a method of an object it is stored in" "const o = { g };\no.g();\n" ""
     ("early-calls 5:4 this call may run `g`, which reads `X`, which is declared at line 6; " ^ throws);
-  same "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconsole.log(new C().m());\nconst X = 1;\n")
-    ("early-calls 6:17 this call may run `m`, which reads `X`, which is declared at line 7; " ^ throws);
-  same "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nconsole.log(new C().m());\n") "read";
+  same "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nprint_line(`${new C().m()}`);\nconst X = 1;\n")
+    ("early-calls 6:19 this call may run `m`, which reads `X`, which is declared at line 7; " ^ throws);
+  same "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nprint_line(`${new C().m()}`);\n") "read";
   same "a `let` counts as a `const` does" (ruled_outcome (g ^ "g();\nlet X = 1;\n")) ("early-calls 4:1 `g` reads `X`, which is declared at line 5; " ^ throws);
   same "near miss: the `let` first" (ruled_outcome (g ^ "let X = 1;\ng();\n")) "read";
-  same "a top-level read before the declaration, in an untyped program" (ruled_outcome "console.log(X);\nconst X = 1;\n")
-    "early-calls 1:13 `X` is read here, but it is declared at line 2; JavaScript throws if it's read before then: move the declaration above this read";
-  same "near miss: `typeof` of a function reads it, and runs nothing" (ruled_outcome (g ^ "const t = typeof g;\nconsole.log(t);\nconst X = 1;\n")) "read";
-  same "near miss: a function used as a value only after the declaration" (ruled_outcome (g ^ "console.log(1);\nconst X = 1;\nconsole.log([1].map(g));\n")) "read";
-  same "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  console.log(x);\n}\n")
+  same "a top-level read before the declaration, in an untyped program" (ruled_outcome "print_line(`${X}`);\nconst X = 1;\n")
+    "early-calls 1:15 `X` is read here, but it is declared at line 2; JavaScript throws if it's read before then: move the declaration above this read";
+  same "near miss: `typeof` of a function reads it, and runs nothing" (ruled_outcome (g ^ "const t = typeof g;\nprint_line(`${t}`);\nconst X = 1;\n")) "read";
+  same "near miss: a function used as a value only after the declaration" (ruled_outcome (g ^ "print_line(`${1}`);\nconst X = 1;\nprint_line(`${[1].map(g)}`);\n")) "read";
+  same "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  print_line(`${x}`);\n}\n")
     "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
-  same "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  console.log(x);\n}\n") "read";
-  same "a `Math` member given no argument is refused" (ruled_outcome "console.log(Math.floor());\n")
-    "arity 1:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
-  same "near miss: given one" (ruled_outcome "console.log(Math.floor(1));\n") "read";
+  same "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  print_line(`${x}`);\n}\n") "read";
+  same "a `Math` member given no argument is refused" (ruled_outcome "print_line(`${Math.floor()}`);\n")
+    "arity 1:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
+  same "near miss: given one" (ruled_outcome "print_line(`${Math.floor(1)}`);\n") "read";
   same "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
     "arity 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
   same "near miss: a parameter's push, of a kind the rules don't read" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n") "read";
-  same "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nconsole.log(Math.floor(), n);\n") "read"
+  same "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nprint_line(`${Math.floor()} ${n}`);\n") "read"
 
 let () =
   let chain links =
@@ -1231,12 +1231,12 @@ let () =
 
 let () =
   same "a named function expression's `lent` parameter is held in its own body"
-    (found_of_outcome "const f = function g(lent q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(lent a));\n")
+    (found_of_outcome "const f = function g(lent q) {\n  return q.take(0);\n};\nown const a = [[1]];\nprint_line(`${f(lent a)}`);\n")
     "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
-  same "near miss: `inout`, placed" (found_of_outcome "const f = function g(inout q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(inout a));\n")
+  same "near miss: `inout`, placed" (found_of_outcome "const f = function g(inout q) {\n  return q.take(0);\n};\nown const a = [[1]];\nprint_line(`${f(inout a)}`);\n")
     "found";
   same "a named function expression's typed parameter, read once at its offset"
-    (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nconsole.log(f(own a));\n") "found";
+    (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nprint_line(`${f(own a)}`);\n") "found";
   (match Parser.unresolved_program "const f = function g() { return 1; };\n" with
    | Error _ -> check "the F1 pin's program parses" false
    | Ok tree ->
@@ -1324,40 +1324,40 @@ let () =
     [ ("a write through a parameter", "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n");
       ("a write of a builtin's name on a member's value", "const o = { a: [1] };\no.a.push = 1;\n");
       ("a global's prototype through an alias", "const A = Array;\nA.prototype.push = 1;\n");
-      ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nconsole.log(o[k]);\n") ];
+      ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nprint_line(`${o[k]}`);\n") ];
   let proto = "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else" in
   let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
   let assign = "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`" in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("a write through `__proto__`", "[].__proto__.push = 1;\n", "builtins 1:3 " ^ proto);
-      ("`__proto__` read", "const o = {};\nconsole.log(o.__proto__);\n", "builtins 2:14 " ^ proto);
+      ("`__proto__` read", "const o = {};\nprint_line(`${o.__proto__}`);\n", "builtins 2:16 " ^ proto);
       ("`__proto__` written", "const o = {};\no.__proto__ = {};\n", "builtins 2:1 " ^ proto);
       ("`[\"__proto__\"]` written", "const o = {};\no[\"__proto__\"] = 1;\n", "builtins 2:1 " ^ proto);
-      ("`__proto__` destructured", "const { __proto__: p } = {};\nconsole.log(p);\n", "builtins 1:20 " ^ proto);
-      ("`__proto__` as a shorthand key", "const __proto__ = 1;\nconsole.log({ __proto__ });\n", "builtins 2:15 " ^ proto);
-      ("near miss: a property named `proto`", "const o = { proto: 1 };\no.proto = 2;\nconsole.log(o.proto, o[\"proto\"]);\n", "found");
+      ("`__proto__` destructured", "const { __proto__: p } = {};\nprint_line(`${p}`);\n", "builtins 1:20 " ^ proto);
+      ("`__proto__` as a shorthand key", "const __proto__ = 1;\nprint_line(`${{ __proto__ }}`);\n", "builtins 2:17 " ^ proto);
+      ("near miss: a property named `proto`", "const o = { proto: 1 };\no.proto = 2;\nprint_line(`${o.proto} ${o[\"proto\"]}`);\n", "found");
       ("`Object.assign` on a prototype", "Object.assign(Array.prototype, { push: 1 });\n", "builtins 1:7 " ^ assign);
       ("`Object.assign` as a value", "const f = Object.assign;\n", "builtins 1:17 " ^ assign);
       ("`Object[\"assign\"]` called", "Object[\"assign\"]({}, {});\n", "builtins 1:7 " ^ assign);
-      ("near miss: an object with an `assign` method", "const o = { assign: (a) => a };\nconsole.log(o.assign(1), Object.keys(o));\n", "found");
+      ("near miss: an object with an `assign` method", "const o = { assign: (a) => a };\nprint_line(`${o.assign(1)} ${Object.keys(o)}`);\n", "found");
       ("a global's prototype reached through `globalThis`", "globalThis.Array.prototype.push = 1;\n", "builtins 1:1 " ^ global);
-      ("`Math` reached through `globalThis`", "console.log(globalThis.Math.pow(2, 3));\n", "builtins 1:13 " ^ global);
+      ("`Math` reached through `globalThis`", "print_line(`${globalThis.Math.pow(2, 3)}`);\n", "builtins 1:15 " ^ global);
       ("`globalThis` declared as a local", "function f() {\n  const globalThis = 1;\n  return globalThis;\n}\nf();\n", "builtins 2:9 " ^ global);
       ("`globalThis` as a parameter", "function f(globalThis) {\n  return 1;\n}\nf(1);\n", "builtins 1:12 " ^ global);
-      ("near miss: a local named `globalThat`", "const globalThat = 1;\nconsole.log(globalThat);\n", "found");
-      ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nconsole.log(o.globalThis);\n", "found");
-      ("near miss: an object's method named `globalThis`", "const o = { globalThis() { return 1; } };\nconsole.log(o.globalThis());\n", "found");
-      ("near miss: a class's method named `globalThis`", "class C {\n  globalThis() {\n    return 1;\n  }\n}\nconsole.log(new C().globalThis());\n", "found");
+      ("near miss: a local named `globalThat`", "const globalThat = 1;\nprint_line(`${globalThat}`);\n", "found");
+      ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nprint_line(`${o.globalThis}`);\n", "found");
+      ("near miss: an object's method named `globalThis`", "const o = { globalThis() { return 1; } };\nprint_line(`${o.globalThis()}`);\n", "found");
+      ("near miss: a class's method named `globalThis`", "class C {\n  globalThis() {\n    return 1;\n  }\n}\nprint_line(`${new C().globalThis()}`);\n", "found");
       ("a function declared as `globalThis`", "function globalThis() {\n  return 1;\n}\n", "builtins 1:1 " ^ global);
       ("a function expression named `globalThis`", "const f = function globalThis() {\n  return 1;\n};\n", "builtins 1:11 " ^ global);
-      ("`__proto__` read by a template key", "const o = {};\nconsole.log(o[`__proto__`]);\n", "builtins 2:14 " ^ proto);
+      ("`__proto__` read by a template key", "const o = {};\nprint_line(`${o[`__proto__`]}`);\n", "builtins 2:16 " ^ proto);
       ("`__proto__` written by a template key", "const o = {};\no[`__proto__`] = 1;\n", "builtins 2:1 " ^ proto);
       ("`Object.assign` by a template key", "Object[`assign`]({}, {});\n", "builtins 1:7 " ^ assign);
       ("`assign` destructured from `Object`", "const { assign } = Object;\n", "builtins 1:9 " ^ assign);
       ("`assign` destructured from `Object` and renamed", "const { assign: a } = Object;\n", "builtins 1:17 " ^ assign);
-      ("near miss: `keys` destructured from `Object`", "const { keys } = Object;\nconsole.log(keys({ a: 1 }));\n", "found");
-      ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nconsole.log(assign);\n", "found") ];
+      ("near miss: `keys` destructured from `Object`", "const { keys } = Object;\nprint_line(`${keys({ a: 1 })}`);\n", "found");
+      ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nprint_line(`${assign}`);\n", "found") ];
   let not_member name = Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins" name in
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
@@ -1368,15 +1368,15 @@ let () =
     [ ("`Object.defineProperty` called", "Object.defineProperty({}, \"a\", { value: 1 });\n", "builtins 1:7 " ^ not_member "defineProperty");
       ("`Object.setPrototypeOf` called", "Object.setPrototypeOf({}, null);\n", "builtins 1:7 " ^ not_member "setPrototypeOf");
       ("`Object.create` as a value", "const make = Object.create;\n", "builtins 1:20 " ^ not_member "create");
-      ("`Object.prototype` read", "console.log(Object.prototype);\n", "builtins 1:19 " ^ not_member "prototype");
+      ("`Object.prototype` read", "print_line(`${Object.prototype}`);\n", "builtins 1:21 " ^ not_member "prototype");
       ("`getPrototypeOf` destructured from `Object`", "const { getPrototypeOf } = Object;\n", "builtins 1:9 " ^ not_member "getPrototypeOf");
-      ("near miss: `Object.keys`, `values` and `entries`", "const o = { a: 1 };\nconsole.log(Object.keys(o), Object.values(o), Object.entries(o));\n", "found");
+      ("near miss: `Object.keys`, `values` and `entries`", "const o = { a: 1 };\nprint_line(`${Object.keys(o)} ${Object.values(o)} ${Object.entries(o)}`);\n", "found");
       ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
       ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);
-      ("near miss: a local named `Reflection`", "const Reflection = 1;\nconsole.log(Reflection);\n", "found");
+      ("near miss: a local named `Reflection`", "const Reflection = 1;\nprint_line(`${Reflection}`);\n", "found");
       ("`Function` called", "const f = Function(\"return 1\");\n", "builtins 1:11 " ^ maker);
       ("`Function` as a parameter", "function g(Function) {\n  return 1;\n}\ng(1);\n", "builtins 1:12 " ^ maker);
-      ("near miss: a property named `Function`", "const o = { Function: 1 };\nconsole.log(o.Function);\n", "found") ];
+      ("near miss: a property named `Function`", "const o = { Function: 1 };\nprint_line(`${o.Function}`);\n", "found") ];
   let over said = Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
@@ -1390,20 +1390,20 @@ let () =
       ("a member of `console` written by a computed key", "const k = \"log\";\nconsole[k] = 1;\n", "builtins 2:1 " ^ over "into `console`");
       ("`console.log` as a destructuring target", "[console.log] = [1];\n", "builtins 1:1 " ^ over "over `console.log`");
       ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
-      ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nconsole.log(f());\n", "found");
+      ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nprint_line(`${f()}`);\n", "found");
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
-      ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nconsole.log(o);\n", "found") ];
+      ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nprint_line(`${o}`);\n", "found") ];
   let write_text = "builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" in
   same "a builtin's write before a `globalThis` is the one reported"
-    (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(globalThis);\n") ("builtins 2:1 " ^ write_text);
+    (found_of_outcome "const xs = [1];\nxs.push = 1;\nprint_line(`${globalThis}`);\n") ("builtins 2:1 " ^ write_text);
   same "a `globalThis` before a builtin's write is the one reported"
-    (found_of_outcome "console.log(globalThis);\nconst xs = [1];\nxs.push = 1;\n") ("builtins 1:13 " ^ global)
+    (found_of_outcome "print_line(`${globalThis}`);\nconst xs = [1];\nxs.push = 1;\n") ("builtins 1:15 " ^ global)
 
 let () =
-  same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nconsole.log(f(1));\n") "found";
-  same "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nconsole.log(f());\n") "found";
+  same "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nprint_line(`${f(1)}`);\n") "found";
+  same "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nprint_line(`${f()}`);\n") "found";
   same "near miss: a difference's smaller side a number"
-    (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nconsole.log(total(2, 1));\n") "found";
+    (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nprint_line(`${total(2, 1)}`);\n") "found";
   let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in
   same "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
   same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
@@ -1418,7 +1418,7 @@ let () =
 let () =
   let claimed n =
     let names = List.init n (fun i -> Printf.sprintf "p%d" i) in
-    Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nconsole.log(1);\n"
+    Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nprint_line(`${1}`);\n"
       (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
   in
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
@@ -1530,10 +1530,10 @@ let () =
   let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
   same "a child pinned with no parent breaks F8" (class_table_outcome ~pin:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
   same "a derived class's constructor's parameter's default names its class"
-    (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nconsole.log(new B(2).a);\n")
+    (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nprint_line(`${new B(2).a}`);\n")
     "defaults 3:15 defaults: class `B`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same "near miss: a method's parameter's default names the method"
-    (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nconsole.log(new B().m(2));\n")
+    (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nprint_line(`${new B().m(2)}`);\n")
     "defaults 3:5 defaults: `m`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call"
 
 let class_chain length =
@@ -1615,15 +1615,15 @@ let () =
   same "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
 
 let () =
-  let text = "const a = 1;\n  expect a === 1;\nconsole.log(a);\n" in
+  let text = "const a = 1;\n  expect a === 1;\nprint_line(`${a}`);\n" in
   match Kava_reader.read ~file:"pin.kava" text with
   | Error (refusal : Refusal.t) -> same "the expect pin reads" refusal.why ""
   | Ok facts ->
     let erased_with edits = applied text (Expect_edits.erased facts edits) in
     same "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
-      (erased_with [ Edits.insertion 15 "X" ]) "const a = 1;\n\nconsole.log(a);\n";
+      (erased_with [ Edits.insertion 15 "X" ]) "const a = 1;\n\nprint_line(`${a}`);\n";
     same "near miss: an insertion at the deletion's start belongs to the code beside it"
-      (erased_with [ Edits.insertion 13 "X" ]) "const a = 1;\nX\nconsole.log(a);\n"
+      (erased_with [ Edits.insertion 13 "X" ]) "const a = 1;\nX\nprint_line(`${a}`);\n"
 
 let () =
   let stripped text =
@@ -1631,55 +1631,55 @@ let () =
     | Ok typed -> Kava_output.strip typed
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
   in
-  let typed_half = "function h(n: i32): i32 { return divTrunc(n, 2); }\nconsole.log(h(7));\n" in
+  let typed_half = "function h(n: i32): i32 { return divTrunc(n, 2); }\nprint_line(`${h(7)}`);\n" in
   same "a proved divTrunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
-    "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(h(7));\n";
+    "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(`${h(7)}`);\n";
   same "a proved divFloor is Math.floor, its first comma at depth 0"
-    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nconsole.log(h(-7));\n")
-    "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(h(-7));\n";
-  same "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nconsole.log(h(70000));\n")
-    "function h(n) { return ((n * n) | 0); }\nconsole.log(h(70000));\n";
+    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nprint_line(`${h(-7)}`);\n")
+    "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(`${h(-7)}`);\n";
+  same "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nprint_line(`${h(70000)}`);\n")
+    "function h(n) { return ((n * n) | 0); }\nconsole.log(`${h(70000)}`);\n";
   same "a trailing comma goes from a division, a wrap and a conversion"
-    (stripped "function h(n: i32, m: i64): i32 { return divTrunc(n, 2,) + wrapI32(n,) + toI32(m,); }\nconsole.log(h(7, 8));\n")
-    "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(h(7, 8));\n";
+    (stripped "function h(n: i32, m: i64): i32 { return divTrunc(n, 2,) + wrapI32(n,) + toI32(m,); }\nprint_line(`${h(7, 8)}`);\n")
+    "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
   same "near miss: a search's trailing comma stays, in JavaScript's own call"
-    (stripped "console.log(indexOfFrom(\"a,b\", \",\", 0,));\n")
-    "console.log((\"a,b\").indexOf( \",\", 0,));\n";
+    (stripped "print_line(`${indexOfFrom(\"a,b\", \",\", 0,)}`);\n")
+    "console.log(`${(\"a,b\").indexOf( \",\", 0,)}`);\n";
   same "a narrowing toI32 and a kept toNumber lose their names"
-    (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nconsole.log(h(7));\n")
-    "function h(n) { return ((n)); }\nconsole.log(h(7));\n";
+    (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nprint_line(`${h(7)}`);\n")
+    "function h(n) { return ((n)); }\nconsole.log(`${h(7)}`);\n";
   same "near miss: an untyped value's divTrunc is refused, never left a call"
-    (stripped "function h(n) { return divTrunc(n, 2); }\nconsole.log(h(7));\n")
+    (stripped "function h(n) { return divTrunc(n, 2); }\nprint_line(`${h(7)}`);\n")
     "refused: type: `divTrunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
   same "near miss: an object's property named divTrunc is no call of kava's"
-    (stripped "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n")
-    "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n";
+    (stripped "const o = { divTrunc: (a, b) => a - b };\nprint_line(`${o.divTrunc(7, 2)}`);\n")
+    "const o = { divTrunc: (a, b) => a - b };\nconsole.log(`${o.divTrunc(7, 2)}`);\n";
   same "near miss: a local function named divTrunc can't shadow kava's: it is refused"
-    (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nconsole.log(u());\n")
+    (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nprint_line(`${u()}`);\n")
     "refused: type: `divTrunc` is kava's own builtin: a program may not declare it: rename it";
   same "a search is JavaScript's indexOf, from its first comma at depth 0"
-    (stripped "console.log(indexOfFrom([\"a,b\"].join(\",\"), \",\", 0));\n")
-    "console.log(([\"a,b\"].join(\",\")).indexOf( \",\", 0));\n";
+    (stripped "print_line(`${indexOfFrom([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
+    "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
   same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
   same "print_line of a number is refused" (stripped "const n: i32 = 4;\nprint_line(n);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
     "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
   same "near miss: an object's property named indexOfFrom is left alone"
-    (stripped "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n")
-    "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n";
+    (stripped "const o = { indexOfFrom: (a, b) => a };\nprint_line(`${o.indexOfFrom(1, 2)}`);\n")
+    "const o = { indexOfFrom: (a, b) => a };\nconsole.log(`${o.indexOfFrom(1, 2)}`);\n";
   same "a take is kava's method, and the method follows the program on a line of its own"
-    (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nconsole.log(a.length);")
-    ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(a.length);\n" ^ Check_texts.take_method);
+    (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nprint_line(`${a.length}`);")
+    ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(`${a.length}`);\n" ^ Check_texts.take_method);
   same "the take method's text" Check_texts.take_method "function $kava_take() {\n  if ($kava_take.key === undefined) {\n    const key = Symbol(\"kava take\");\n    const put = (proto, value) => Object.defineProperty(proto, key, { value });\n    put(Map.prototype, function (k) {\n      const v = this.get(k);\n      this.delete(k);\n      return v;\n    });\n    put(Array.prototype, function (i) { return this.splice(i, 1)[0]; });\n    put(Object.prototype, function () {\n      throw new Error(\"kava: `take` moves an item out of a Map or an Array\");\n    });\n    $kava_take.key = key;\n  }\n  return $kava_take.key;\n}\n";
   same "an optional take keeps its `?.`"
-    (stripped "own const m = new Map([[\"k\", [4]]]);\nconst b = m?.take(\"k\");\nconsole.log(b);\n")
-    ("const m = new Map([[\"k\", [4]]]);\nconst b = m?.[$kava_take()](\"k\");\nconsole.log(b);\n" ^ Check_texts.take_method);
-  same "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nconsole.log(xs.length);\n")
-    "const xs = [[1], [2]];\nconsole.log(xs.length);\n";
+    (stripped "own const m = new Map([[\"k\", [4]]]);\nconst b = m?.take(\"k\");\nprint_line(`${b}`);\n")
+    ("const m = new Map([[\"k\", [4]]]);\nconst b = m?.[$kava_take()](\"k\");\nconsole.log(`${b}`);\n" ^ Check_texts.take_method);
+  same "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nprint_line(`${xs.length}`);\n")
+    "const xs = [[1], [2]];\nconsole.log(`${xs.length}`);\n";
   same "a typed edit inside an expect goes with the expect; one beside it stays"
-    (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nconsole.log(divTrunc(nine, 2));\n")
-    "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
+    (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nprint_line(`${divTrunc(nine, 2)}`);\n")
+    "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(`${Math.trunc((nine) / ( 2))}`);\n"
 
 let () =
   let outcome text =
@@ -1692,80 +1692,80 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "F1: a Plain parameter given to an owned const"
-    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nconsole.log(f([]));\n"
-    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nprint_line(`${f([])}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nprint_line(`${f([])}`);\n"
     "found 3:23 fact left out: `xs` isn't held, so another name may share it, and `ys` would share it too: take it as an `own` parameter (`own xs`), or build a new value from its fields";
   pair "F2: a spread of records that can change"
-    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [...xs];\n  return ys.length;\n}\nconsole.log(f([]));\n"
-    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [];\n  for (const x of xs) ys.push({ n: x.n, tags: [] });\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [...xs];\n  return ys.length;\n}\nprint_line(`${f([])}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [];\n  for (const x of xs) ys.push({ n: x.n, tags: [] });\n  return ys.length;\n}\nprint_line(`${f([])}`);\n"
     "found 3:24 wrong: `...xs` copies items that can change, so `ys` would share them: build a new value from each";
   pair "F3: a Plain array's loop item pushed into an owned one"
-    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push(e);\nconsole.log(ys.length);\n"
-    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push({ n: e.n, tags: [] });\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push(e);\nprint_line(`${ys.length}`);\n"
+    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push({ n: e.n, tags: [] });\nprint_line(`${ys.length}`);\n"
     "found 4:29 fact left out: `e` is an item of `xs`, which isn't held, so `ys` would share it: build a new value from its fields";
   pair "F4: one Plain record pushed into a held array"
-    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(q);\nconsole.log(a.length);\n"
-    "type P = { n: number, tags: string[] };\nown let q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(own q);\nconsole.log(a.length);\n"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(q);\nprint_line(`${a.length}`);\n"
+    "type P = { n: number, tags: string[] };\nown let q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(own q);\nprint_line(`${a.length}`);\n"
     "found 4:8 fact left out: `q` isn't held, so another name may share it, and `a` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
   pair "F7: an own result that returns a Plain parameter"
-    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): own P[] {\n  return xs;\n}\nconsole.log(f([]).length);\n"
-    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): own P[] {\n  return xs;\n}\nconsole.log(f([]).length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): own P[] {\n  return xs;\n}\nprint_line(`${f([]).length}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): own P[] {\n  return xs;\n}\nprint_line(`${f([]).length}`);\n"
     "found 3:10 fact left out: `xs` isn't held, so another name may share it, and this function's `own` result would share it too: take it as an `own` parameter (`own xs`), or build a new value from its fields";
   pair "F8: a Plain let handed to an own parameter"
-    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nlet a: P[] = [];\nconsole.log(g(own a));\n"
-    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nown let a: P[] = [];\nconsole.log(g(own a));\n"
-    "found 6:19 fact left out: `a` isn't held, so another name may share it, and `g`'s parameter `xs` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields";
+    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nlet a: P[] = [];\nprint_line(`${g(own a)}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nown let a: P[] = [];\nprint_line(`${g(own a)}`);\n"
+    "found 6:21 fact left out: `a` isn't held, so another name may share it, and `g`'s parameter `xs` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields";
   pair "F9: a spread argument of records that can change"
-    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  a.push(...xs);\n  return a.length;\n}\nconsole.log(f([]));\n"
-    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  for (const x of xs) a.push({ n: x.n, tags: [] });\n  return a.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  a.push(...xs);\n  return a.length;\n}\nprint_line(`${f([])}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  for (const x of xs) a.push({ n: x.n, tags: [] });\n  return a.length;\n}\nprint_line(`${f([])}`);\n"
     "found 4:10 wrong: `...xs` copies items that can change, so `a` would share them: build a new value from each";
   pair "F10: an own result from a call whose result isn't own"
-    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): P[] {\n  return f(n);\n}\nconsole.log(f(2).length);\n"
-    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): own P[] {\n  return f(n);\n}\nconsole.log(f(2).length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): P[] {\n  return f(n);\n}\nprint_line(`${f(2).length}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): own P[] {\n  return f(n);\n}\nprint_line(`${f(2).length}`);\n"
     "found 3:18 fact left out: `g`'s result isn't declared new, so this function's `own` result would share it: declare it `): own P[]`";
   pair "an untyped owned record given a Plain name"
-    "const shared = [1];\nown const r = { x: shared };\nconsole.log(r.x.length);\n"
-    "own const r = { x: [1] };\nconsole.log(r.x.length);\n"
+    "const shared = [1];\nown const r = { x: shared };\nprint_line(`${r.x.length}`);\n"
+    "own const r = { x: [1] };\nprint_line(`${r.x.length}`);\n"
     "found 2:20 fact left out: `shared` isn't held, so another name may share it, and `r` would share it too: hold it (`own let shared = ...`, with a new value) and hand it over (`own shared`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "a Plain let handed over with own: refused where typed (F8), poisoned where untyped"
-    "function keep(own xs: number[][]): i64 {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nconsole.log(keep(own ys));\n"
-    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nconsole.log(keep(own ys));\n"
-    "found 5:22 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields";
+    "function keep(own xs: number[][]): i64 {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nprint_line(`${keep(own ys)}`);\n"
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nprint_line(`${keep(own ys)}`);\n"
+    "found 5:24 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields";
   pair "a logical assignment gives an owned name a Plain value"
-    "let g = [1];\nown let ys = [2];\nys &&= g;\nconsole.log(ys.length);\n"
-    "own let ys = [2];\nys &&= [3];\nconsole.log(ys.length);\n"
+    "let g = [1];\nown let ys = [2];\nys &&= g;\nprint_line(`${ys.length}`);\n"
+    "own let ys = [2];\nys &&= [3];\nprint_line(`${ys.length}`);\n"
     "found 3:8 fact left out: `g` isn't held, so another name may share it, and `ys` would share it too: hold it (`own let g = ...`, with a new value) and hand it over (`own g`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "an own arrow's result counts as new; a Plain arrow's doesn't"
-    "type P = { n: number, tags: string[] };\nconst mk = (): P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nconsole.log(ys.length);\n"
-    "type P = { n: number, tags: string[] };\nconst mk = (): own P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nconst mk = (): P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
+    "type P = { n: number, tags: string[] };\nconst mk = (): own P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nprint_line(`${ys.length}`);\n"
     "found 4:9 fact left out: `mk`'s result isn't declared new, so `ys` would share it: declare it `): own P`";
   pair "an own method's result counts as new, but not under a builtin's name"
-    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  set(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.set());\nconsole.log(ys.length);\n"
-    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  made(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.made());\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  set(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.set());\nprint_line(`${ys.length}`);\n"
+    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  made(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.made());\nprint_line(`${ys.length}`);\n"
     "found 10:9 fact left out: `m.set()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
   pair "a class that may keep what it is given can't be owned"
-    "type P = { n: number, tags: string[] };\nclass Box {\n  items: P[] = [];\n  keep(q: P): void {\n    this.items.push(q);\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
-    "class Box {\n  count: number = 0;\n  bump(): void {\n    this.count += 1;\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "type P = { n: number, tags: string[] };\nclass Box {\n  items: P[] = [];\n  keep(q: P): void {\n    this.items.push(q);\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
+    "class Box {\n  count: number = 0;\n  bump(): void {\n    this.count += 1;\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
     "found 9:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
   pair "a Map's entries are each new (the orchestrator's 12-17 decision)"
-    "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nconsole.log(m.size);\n"
-    "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nconsole.log(m.size);\n"
+    "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nprint_line(`${m.size}`);\n"
+    "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
     "found 2:53 fact left out: `xs` isn't held, so another name may share it, and `m` would share it too: hold it (`own let xs = ...`, with a new value) and hand it over (`own xs`), or build a new value from its fields";
   pair "a loan of a value that can change takes a held one"
-    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nconst ps: P[] = [];\nconsole.log(f(lent ps));\n"
-    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const ps: P[] = [];\nconsole.log(f(lent ps));\n"
-    "found 6:20 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own const ps = ...`, with a new value) and lend it (`lent ps`)";
+    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nconst ps: P[] = [];\nprint_line(`${f(lent ps)}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const ps: P[] = [];\nprint_line(`${f(lent ps)}`);\n"
+    "found 6:22 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own const ps = ...`, with a new value) and lend it (`lent ps`)";
   pair "an owned array given another's filter"
-    "const zs = [[1]];\nown let ys = [[2]];\nys = zs.filter((z) => z.length > 0);\nconsole.log(ys.length);\n"
-    "own let ys = [[2]];\nys = ys.filter((y) => y.length > 0);\nconsole.log(ys.length);\n"
+    "const zs = [[1]];\nown let ys = [[2]];\nys = zs.filter((z) => z.length > 0);\nprint_line(`${ys.length}`);\n"
+    "own let ys = [[2]];\nys = ys.filter((y) => y.length > 0);\nprint_line(`${ys.length}`);\n"
     "found 3:6 fact left out: `zs.filter(a function)` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
   pair "a store into a held record's field"
-    "type P = { n: number, tags: string[] };\nconst t: string[] = [];\nown const q: P = { n: 1, tags: [] };\nq.tags = t;\nconsole.log(q.tags.length);\n"
-    "type P = { n: number, tags: string[] };\nown const q: P = { n: 1, tags: [] };\nq.tags = [\"a\"];\nconsole.log(q.tags.length);\n"
+    "type P = { n: number, tags: string[] };\nconst t: string[] = [];\nown const q: P = { n: 1, tags: [] };\nq.tags = t;\nprint_line(`${q.tags.length}`);\n"
+    "type P = { n: number, tags: string[] };\nown const q: P = { n: 1, tags: [] };\nq.tags = [\"a\"];\nprint_line(`${q.tags.length}`);\n"
     "found 4:10 fact left out: `t` isn't held, so another name may share it, and `q` would share it too: hold it (`own let t = ...`, with a new value) and hand it over (`own t`), or build a new value from its fields";
   pair "a store into a held record's part, from a part of a Plain value"
-    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = other.tags;\nconsole.log(q.inner.n);\n"
-    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = [\"a\"];\nconsole.log(q.inner.n);\n"
+    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = other.tags;\nprint_line(`${q.inner.n}`);\n"
+    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = [\"a\"];\nprint_line(`${q.inner.n}`);\n"
     "found 5:16 fact left out: `other.tags` is part of a value that isn't held, so `q` would share it: build a new value from its fields";
   ()
 
@@ -1780,16 +1780,16 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A2: a loop's item lent beside its array lent for change"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nfor (const r of grid) f(lent r, inout grid);\nconsole.log(grid.length);\n"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nfor (const r of grid) f(lent r, inout grid);\nprint_line(`${grid.length}`);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
     "found 9:39 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: an item of an item, counted by the outer array"
-    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.forEach((row) => row.forEach((c) => f(lent c, inout grid)));\nconsole.log(grid.length);\n"
-    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nown const other: C[][] = [];\nfor (const row of grid) for (const c of row) f(lent c, inout other);\nconsole.log(grid.length, other.length);\n"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.forEach((row) => row.forEach((c) => f(lent c, inout grid)));\nprint_line(`${grid.length}`);\n"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nown const other: C[][] = [];\nfor (const row of grid) for (const c of row) f(lent c, inout other);\nprint_line(`${grid.length} ${other.length}`);\n"
     "found 6:58 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: a callback's item lent beside its array lent for change"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nconsole.log(grid.length);\n"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nprint_line(`${grid.length}`);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
     "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   ()
 
@@ -1804,56 +1804,56 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "D1: `lent` on a number parameter"
-    "function f(lent n: number): number {\n  return n + 1;\n}\nconsole.log(f(1));\n"
-    "function f(n: number): number {\n  return n + 1;\n}\nconsole.log(f(1));\n"
+    "function f(lent n: number): number {\n  return n + 1;\n}\nprint_line(`${f(1)}`);\n"
+    "function f(n: number): number {\n  return n + 1;\n}\nprint_line(`${f(1)}`);\n"
     "typing 1:17 wrong: `lent` on `n`, a number, does nothing, since a scalar is copied: drop it, `n: number`";
   pair "D3: `inout` on a number parameter"
-    "function f(inout n: number): void {\n  console.log(n);\n}\nlet x: number = 1;\nf(inout x);\n"
-    "function f(n: number): number {\n  return n + 1;\n}\nlet x: number = 1;\nx = f(x);\nconsole.log(x);\n"
+    "function f(inout n: number): void {\n  print_line(`${n}`);\n}\nlet x: number = 1;\nf(inout x);\n"
+    "function f(n: number): number {\n  return n + 1;\n}\nlet x: number = 1;\nx = f(x);\nprint_line(`${x}`);\n"
     "typing 1:18 wrong: `inout` on `n`, a number, can't reach the caller, since a call can't change a scalar: drop `inout` and return the new value, `f(n: number): number`";
   pair "D5: `own` on an i64 parameter; a string's `own` stays"
-    "function f(own n: i64): i64 {\n  return n;\n}\nconsole.log(f(1));\n"
-    "function f(own s: string): i64 {\n  return s.length;\n}\nconsole.log(f(\"ab\"));\n"
+    "function f(own n: i64): i64 {\n  return n;\n}\nprint_line(`${f(1)}`);\n"
+    "function f(own s: string): i64 {\n  return s.length;\n}\nprint_line(`${f(\"ab\")}`);\n"
     "typing 1:16 wrong: `own` on `n`, an i64, does nothing, since a scalar is copied: drop it, `n: i64`";
   pair "D5: an owned declaration of a declared number"
-    "own let x: number = 2.5;\nx = x + 1;\nconsole.log(x);\n"
-    "let x: number = 2.5;\nx = x + 1;\nconsole.log(x);\n"
+    "own let x: number = 2.5;\nx = x + 1;\nprint_line(`${x}`);\n"
+    "let x: number = 2.5;\nx = x + 1;\nprint_line(`${x}`);\n"
     "typing 1:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
   pair "D5: an owned declaration typed by its value; a bare integer literal has no type yet"
-    "const k: number = 1;\nown let x = 2.5;\nconsole.log(x, k);\n"
-    "const k: number = 1;\nown let n = 0;\nconsole.log(n, k);\n"
+    "const k: number = 1;\nown let x = 2.5;\nprint_line(`${x} ${k}`);\n"
+    "const k: number = 1;\nown let n = 0;\nprint_line(`${k}`);\n"
     "typing 2:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
   pair "D2: `lent` on a number argument"
-    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nconsole.log(k(lent x));\n"
-    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nconsole.log(k(x));\n"
-    "typing 5:20 wrong: `lent x` on a number does nothing, since a scalar is copied: drop it, `k(x)`";
+    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nk(lent x);\n"
+    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nk(x);\n"
+    "typing 5:8 wrong: `lent x` on a number does nothing, since a scalar is copied: drop it, `k(x)`";
   pair "D2s: `lent` on a string item"
-    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nconsole.log(k(lent names[0]));\n"
-    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nconsole.log(k(names[0]));\n"
-    "typing 5:20 wrong: `lent names[0]` lends a string item, which is copied and isn't owned: drop it, `k(names[0])`";
+    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nk(lent names[0]);\n"
+    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nk(names[0]);\n"
+    "typing 5:8 wrong: `lent names[0]` lends a string item, which is copied and isn't owned: drop it, `k(names[0])`";
   pair "D4: `inout` on a number `let`"
-    "let x: number = 1;\ng(inout x);\nconsole.log(x);\nfunction g(inout v) {\n  console.log(v);\n}\n"
-    "let x: number = 1;\nx = g(x);\nconsole.log(x);\nfunction g(v: number): number {\n  return v + 1;\n}\n"
+    "let x: number = 1;\ng(inout x);\nprint_line(`${x}`);\nfunction g(inout v) {\n  print_line(`${v}`);\n}\n"
+    "let x: number = 1;\nx = g(x);\nprint_line(`${x}`);\nfunction g(v: number): number {\n  return v + 1;\n}\n"
     "typing 2:9 wrong: `inout x` lends a number for change, which a call can't change: drop `inout` here and on `g`'s parameter, return the new value, and write `x = g(x)`";
   pair "D4c: `inout` on a number `const`; an untyped `const` keeps it (A3's near miss)"
-    "const x: number = 1;\ng(inout x);\nfunction g(inout v) {\n  console.log(v);\n}\n"
+    "const x: number = 1;\ng(inout x);\nfunction g(inout v) {\n  print_line(`${v}`);\n}\n"
     "const xs = [1];\ng(inout xs);\nfunction g(inout v) {\n  v.push(2);\n}\n"
     "typing 2:9 wrong: `inout x` lends a `const` number for change, and nothing can change it: drop `inout` here and on `g`'s parameter";
   pair "D3: `inout` on a string parameter; an array keeps it"
-    "function shouted(inout s: string): void {\n  s = s + \"!\";\n}\nlet t: string = \"a\";\nshouted(inout t);\nconsole.log(t);\n"
-    "function shouted(inout xs: string[]): void {\n  xs.push(\"!\");\n}\nown let t: string[] = [\"a\"];\nshouted(inout t);\nconsole.log(t.length);\n"
+    "function shouted(inout s: string): void {\n  s = s + \"!\";\n}\nlet t: string = \"a\";\nshouted(inout t);\nprint_line(`${t}`);\n"
+    "function shouted(inout xs: string[]): void {\n  xs.push(\"!\");\n}\nown let t: string[] = [\"a\"];\nshouted(inout t);\nprint_line(`${t.length}`);\n"
     "typing 1:24 wrong: a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `shouted(s: string): string`";
   pair "D3: `inout` on a string parameter, fixed as the message says; a record keeps it"
     "type R = { n: number };\nfunction shouted(inout s: string, inout r: R): void {\n  r.n = r.n + 1;\n}\n"
-    "type R = { n: number };\nfunction shouted(s: string, inout r: R): string {\n  r.n = r.n + 1;\n  return s + \"!\";\n}\nown let r: R = { n: 1 };\nlet t: string = \"a\";\nt = shouted(t, inout r);\nconsole.log(t, r.n);\n"
+    "type R = { n: number };\nfunction shouted(s: string, inout r: R): string {\n  r.n = r.n + 1;\n  return s + \"!\";\n}\nown let r: R = { n: 1 };\nlet t: string = \"a\";\nt = shouted(t, inout r);\nprint_line(`${t} ${r.n}`);\n"
     "typing 2:24 wrong: a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `shouted(s: string): string`";
   pair "D3: `inout` on a typed string parameter called bare; its fix applied is accepted"
-    "function g(inout v: string): void {\n  console.log(v);\n}\nlet s: string = \"a\";\ng(s);\n"
-    "function g(v: string): string {\n  return v + \"!\";\n}\nlet s: string = \"a\";\ns = g(s);\nconsole.log(s);\n"
+    "function g(inout v: string): void {\n  print_line(`${v}`);\n}\nlet s: string = \"a\";\ng(s);\n"
+    "function g(v: string): string {\n  return v + \"!\";\n}\nlet s: string = \"a\";\ns = g(s);\nprint_line(`${s}`);\n"
     "typing 1:18 wrong: a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `g(v: string): string`";
   pair "D4: `inout` on a string `let`; an array `let` keeps it"
-    "let s: string = \"a\";\ng(inout s);\nconsole.log(s);\nfunction g(inout v) {\n  console.log(v);\n}\n"
-    "own let s: string[] = [\"a\"];\ng(inout s);\nconsole.log(s.length);\nfunction g(inout v: string[]): void {\n  v.push(\"b\");\n}\n"
+    "let s: string = \"a\";\ng(inout s);\nprint_line(`${s}`);\nfunction g(inout v) {\n  print_line(`${v}`);\n}\n"
+    "own let s: string[] = [\"a\"];\ng(inout s);\nprint_line(`${s.length}`);\nfunction g(inout v: string[]): void {\n  v.push(\"b\");\n}\n"
     "typing 2:9 wrong: `inout s` lends a string for change, which a call can't change: drop `inout` here and on `g`'s parameter, return the new value, and write `s = g(s)`";
   ()
 
@@ -1868,20 +1868,20 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A4: a store into the array while its item is in use"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs[0] = { x: 2, tags: [] };\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(p.x);\n}\nxs[0] = { x: 2, tags: [] };\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs[0] = { x: 2, tags: [] };\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n}\nxs[0] = { x: 2, tags: [] };\n"
     "found 7:3 wrong: this assignment changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: the array lent for change while its item is in use"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(inout xs);\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nown const later: P[] = [];\nfor (const p of xs) {\n  console.log(p.x);\n  bump(inout later);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(inout xs);\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nown const later: P[] = [];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n  bump(inout later);\n}\n"
     "found 7:14 wrong: `inout xs` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a change in an inner loop that uses the item comes round again"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (let i: i64 = 0; i < 2; i++) {\n    console.log(p.x);\n    xs.push({ x: 0, tags: [] });\n  }\n}\n"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(p.x);\n  for (let i: i64 = 0; i < 2; i++) xs.push({ x: 0, tags: [] });\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (let i: i64 = 0; i < 2; i++) {\n    print_line(`${p.x}`);\n    xs.push({ x: 0, tags: [] });\n  }\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n  for (let i: i64 = 0; i < 2; i++) xs.push({ x: 0, tags: [] });\n}\n"
     "found 9:7 wrong: `push` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a scalar item is a copy, so its array may change"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs.pop();\n  console.log(p.x);\n}\n"
-    "const ns: number[] = [1, 2];\nfor (const n of ns) {\n  ns.pop();\n  console.log(n);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs.pop();\n  print_line(`${p.x}`);\n}\n"
+    "const ns: number[] = [1, 2];\nfor (const n of ns) {\n  ns.pop();\n  print_line(`${n}`);\n}\n"
     "found 7:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
@@ -1898,40 +1898,40 @@ let () =
   let made = "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n" in
   let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
   pair "Q8: an own result bound to a plain const"
-    (in_main "  const p = made(1);\n  console.log(p.tags.length);\n")
-    (in_main "  own const p = made(1);\n  console.log(p.tags.length);\n")
+    (in_main "  const p = made(1);\n  print_line(`${p.tags.length}`);\n")
+    (in_main "  own const p = made(1);\n  print_line(`${p.tags.length}`);\n")
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: an own result bound to a plain let"
-    (in_main "  let p: P = made(1);\n  console.log(p.tags.length);\n")
-    (in_main "  own let p: P = made(1);\n  console.log(p.tags.length);\n")
+    (in_main "  let p: P = made(1);\n  print_line(`${p.tags.length}`);\n")
+    (in_main "  own let p: P = made(1);\n  print_line(`${p.tags.length}`);\n")
     "found 6:14 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own let p = ...`";
   pair "Q8: an own result given to a plain let"
-    (in_main "  let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
-    (in_main "  own let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
+    (in_main "  let p: P = { tags: [] };\n  p = made(2);\n  print_line(`${p.tags.length}`);\n")
+    (in_main "  own let p: P = { tags: [] };\n  p = made(2);\n  print_line(`${p.tags.length}`);\n")
     "found 7:7 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
   pair "Q8 comes after the walk's other refusals: a spent name refused first"
-    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  const b = keep(own a);\n  console.log(a.length, b.length);\n}\nmain();\n")
-    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  own const b = keep(own a);\n  console.log(b.length);\n}\nmain();\n")
-    "found 11:15 `a` is spent: it was handed over at line 10";
+    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  const b = keep(own a);\n  print_line(`${a.length} ${b.length}`);\n}\nmain();\n")
+    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  own const b = keep(own a);\n  print_line(`${b.length}`);\n}\nmain();\n")
+    "found 11:17 `a` is spent: it was handed over at line 10";
   pair "Q8: of two plain names given own results, the first in written order is refused"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let q: P = { tags: [] };\n  const p = made(1);\n  q = made(2);\n  console.log(p.tags.length, q.tags.length);\n}\nmain();\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  own let q: P = { tags: [] };\n  own const p = made(1);\n  q = made(2);\n  console.log(p.tags.length, q.tags.length);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let q: P = { tags: [] };\n  const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  own let q: P = { tags: [] };\n  own const p = made(1);\n  q = made(2);\n  print_line(`${p.tags.length} ${q.tags.length}`);\n}\nmain();\n"
     "found 7:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a closure giving a captured plain let an own result"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let p: P = { tags: [] };\n  const g = (): void => { p = made(3); };\n  g();\n  console.log(p.tags.length);\n}\nmain();\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  const g = (): void => {\n    own const p = made(3);\n    console.log(p.tags.length);\n  };\n  g();\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let p: P = { tags: [] };\n  const g = (): void => { p = made(3); };\n  g();\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  const g = (): void => {\n    own const p = made(3);\n    print_line(`${p.tags.length}`);\n  };\n  g();\n}\nmain();\n"
     "found 7:31 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
   pair "Q8: a top-level name is exempt where it is declared, not where it is given a new value"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nlet p = made(1);\np = made(2);\nconsole.log(p.tags.length);\n"
-    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nown let p = made(1);\np = made(2);\nconsole.log(p.tags.length);\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nlet p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nown let p = made(1);\np = made(2);\nprint_line(`${p.tags.length}`);\n"
     "found 6:5 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
   pair "Q8: an arrow function's own result, as a declared function's"
-    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  const p = made(1);\n  console.log(p.tags.length);\n}\nmain();\n"
-    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  own const p = made(1);\n  console.log(p.tags.length);\n}\nmain();\n"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  own const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
-    (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  console.log(p.tags.length);\n}\n")
-    (made ^ "const p = made(1);\nconsole.log(p.tags.length);\n")
+    (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  print_line(`${p.tags.length}`);\n}\n")
+    (made ^ "const p = made(1);\nprint_line(`${p.tags.length}`);\n")
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
@@ -1950,15 +1950,15 @@ let () =
   let declared = "own let g: i64[] = [1, 2];\n" in
   let reader = "function a(): i64 {\n  g.push(9);\n  return g.length;\n}\n" in
   let handovers =
-    [ ("bound", "own let h = g;\nconsole.log(h.length);\n", "const n: i64 = count(lent g);\nconsole.log(n);\n");
-      ("an own argument", "console.log(keep(own g));\n", "console.log(count(lent g));\n") ]
+    [ ("bound", "own let h = g;\nprint_line(`${h.length}`);\n", "const n: i64 = count(lent g);\nprint_line(`${n}`);\n");
+      ("an own argument", "print_line(`${keep(own g)}`);\n", "print_line(`${count(lent g)}`);\n") ]
   in
   let orders = [ ("declared, read, handed", [ 0; 1; 2 ]); ("declared, handed, read", [ 0; 2; 1 ]); ("read, declared, handed", [ 1; 0; 2 ]) ] in
   List.iter
     (fun (how, handed, lent) ->
       List.iter
         (fun (order_name, order) ->
-          let program part = keep ^ String.concat "" (List.map (fun i -> List.nth [ declared; reader; part ] i) order) ^ "console.log(a());\n" in
+          let program part = keep ^ String.concat "" (List.map (fun i -> List.nth [ declared; reader; part ] i) order) ^ "print_line(`${a()}`);\n" in
           let got = outcome (program handed) in
           check
             (Printf.sprintf "global loans class: %s, %s, is refused (%s)" how order_name got)
@@ -1973,41 +1973,41 @@ let () =
       check
         (Printf.sprintf "global loans class: returned, %s, is refused (%s)" order_name got)
         (String.starts_with ~prefix:"found " got && contains got "`g` is read by the top-level function `b`, a loan for the program's whole run, so it can't be returned"))
-    [ ("the function first", returner ^ declared ^ "console.log(b().length);\n"); ("the variable first", declared ^ returner ^ "console.log(b().length);\n") ];
+    [ ("the function first", returner ^ declared ^ "print_line(`${b().length}`);\n"); ("the variable first", declared ^ returner ^ "print_line(`${b().length}`);\n") ];
   same "global loans: the repro (p03b), the function above the variable"
-    (outcome "function a(): i64 { g.push(9); return g.length; }\nown let g: i64[] = [1, 2];\nown let h = g;\nconsole.log(a(), h.length);\n")
+    (outcome "function a(): i64 { g.push(9); return g.length; }\nown let g: i64[] = [1, 2];\nown let h = g;\nprint_line(`${a()} ${h.length}`);\n")
     "found 3:13 `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over: lend it (`lent g`), or build a new value from it";
   List.iter
     (fun (order_name, place, text) ->
       same ("global loans: a closure's capture of a loaned variable, " ^ order_name) (outcome text)
         ("found " ^ place ^ " `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be captured: lend it (`lent g`), or build a new value from it"))
-    [ ("the function first (fn_then_cap)", "6:11", declared ^ reader ^ "const f = (): i64 => g.length;\nconsole.log(a(), f());\n");
-      ("the closure first (cap_before_fn)", "2:11", declared ^ "const f = (): i64 => g.length;\n" ^ reader ^ "console.log(f(), a());\n") ];
+    [ ("the function first (fn_then_cap)", "6:11", declared ^ reader ^ "const f = (): i64 => g.length;\nprint_line(`${a()} ${f()}`);\n");
+      ("the closure first (cap_before_fn)", "2:11", declared ^ "const f = (): i64 => g.length;\n" ^ reader ^ "print_line(`${f()} ${a()}`);\n") ];
   same "global loans: an item lent across a call that changes the variable"
     (outcome
-       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction swap(): void {\n  g[1] = { s: \"z\", xs: [] };\n}\nfunction f(lent it: R): i64 {\n  swap();\n  return it.xs.length;\n}\nconsole.log(f(lent g[1]));\n")
-    "found 10:20 `lent g[1]` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction swap(): void {\n  g[1] = { s: \"z\", xs: [] };\n}\nfunction f(lent it: R): i64 {\n  swap();\n  return it.xs.length;\n}\nprint_line(`${f(lent g[1])}`);\n")
+    "found 10:22 `lent g[1]` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
   same "global loans: a change through a loop's item counts as a change of the global (R1)"
     (outcome
-       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction clear(inout r: R): void {\n  r.xs = [\"z\"];\n}\nfunction swap(): void {\n  for (const r of g) {\n    clear(inout r);\n  }\n}\nfunction f(lent xs: string[]): i64 {\n  swap();\n  return xs.length;\n}\nconsole.log(f(lent g[1].xs));\n")
-    "found 15:20 `lent g[1].xs` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction clear(inout r: R): void {\n  r.xs = [\"z\"];\n}\nfunction swap(): void {\n  for (const r of g) {\n    clear(inout r);\n  }\n}\nfunction f(lent xs: string[]): i64 {\n  swap();\n  return xs.length;\n}\nprint_line(`${f(lent g[1].xs)}`);\n")
+    "found 15:22 `lent g[1].xs` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
   same "global loans: `inout g` to a function that changes g by name too (F3)"
-    (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nconsole.log(f(inout g));\n"))
-    "found 7:21 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+    (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nprint_line(`${f(inout g)}`);\n"))
+    "found 7:23 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
   same "global loans: a function only giving the variable a new value is refused first, by the function rule"
-    (outcome (declared ^ "function reset(): void {\n  g = [7];\n}\nfunction f(lent xs: i64[]): i64 {\n  reset();\n  return xs.length;\n}\nconsole.log(f(lent g));\n"))
+    (outcome (declared ^ "function reset(): void {\n  g = [7];\n}\nfunction f(lent xs: i64[]): i64 {\n  reset();\n  return xs.length;\n}\nprint_line(`${f(lent g)}`);\n"))
     "found 3:3 wrong: `g` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
   same "near miss: global loans: a loan across a call that only reads the variable"
-    (outcome (declared ^ "function n(): i64 {\n  return g.length;\n}\nfunction f(lent xs: i64[]): i64 {\n  return xs.length + n();\n}\nconsole.log(f(lent g));\n"))
+    (outcome (declared ^ "function n(): i64 {\n  return g.length;\n}\nfunction f(lent xs: i64[]): i64 {\n  return xs.length + n();\n}\nprint_line(`${f(lent g)}`);\n"))
     "accepted";
   same "near miss: global loans: two functions read one owned variable, and the top level reads it after them"
-    (outcome (declared ^ reader ^ "function b(): i64 {\n  return g.length;\n}\nconsole.log(a(), b(), g.length);\n"))
+    (outcome (declared ^ reader ^ "function b(): i64 {\n  return g.length;\n}\nprint_line(`${a()} ${b()} ${g.length}`);\n"))
     "accepted";
   same "near miss: global loans: the top level gives the variable a new value"
-    (outcome (declared ^ reader ^ "g = [5, 6, 7];\nconsole.log(a(), g.length);\n"))
+    (outcome (declared ^ reader ^ "g = [5, 6, 7];\nprint_line(`${a()} ${g.length}`);\n"))
     "accepted";
   same "near miss: global loans: a plain top-level variable read by a function is shared freely"
-    (outcome "let g: i64[] = [1, 2];\nfunction a(): i64 {\n  const h = g;\n  return h.length;\n}\nconst k = g;\nconsole.log(a(), k.length);\n")
+    (outcome "let g: i64[] = [1, 2];\nfunction a(): i64 {\n  const h = g;\n  return h.length;\n}\nconst k = g;\nprint_line(`${a()} ${k.length}`);\n")
     "accepted";
   ()
 
@@ -2030,19 +2030,19 @@ let () =
         (of_f (fun f b -> Global_uses.function_gives_new_value owned.uses ~function_binding:f b))
   in
   same "global uses: a read, an assignment and a step, in Tree_nodes' order; a compound assignment's target is a new value, not a read; the entry's own write is no function's"
-    (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  console.log(r);\n  w = 5;\n  s++;\n  s += r;\n}\nf();\ne = r + w + s;\nconsole.log(e);\n")
+    (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  print_line(`${r}`);\n  w = 5;\n  s++;\n  s += r;\n}\nf();\ne = r + w + s;\nprint_line(`${e}`);\n")
     "named: s r w; new values: s w; f reads: r; f writes: s w";
   same "global uses: a function written inside a top-level function's body is walked with it"
-    (uses "let t: i64 = 0;\nfunction f(): void {\n  const g = (): void => {\n    t = 5;\n  };\n  g();\n}\nf();\nconsole.log(t);\n")
+    (uses "let t: i64 = 0;\nfunction f(): void {\n  const g = (): void => {\n    t = 5;\n  };\n  g();\n}\nf();\nprint_line(`${t}`);\n")
     "named: t; new values: t; f reads: ; f writes: t";
   same "global uses: a comparator written at a top-level sort is a function of each backend's tree (Sort_comparators)"
-    (uses "const pivot: i64 = 50;\nconst xs: i64[] = [3, 70, 1];\nxs.sort((a, b) => ((a < pivot) === (b < pivot) ? a - b : a < pivot ? 1 : -1));\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(xs.length, f());\n")
+    (uses "const pivot: i64 = 50;\nconst xs: i64[] = [3, 70, 1];\nxs.sort((a, b) => ((a < pivot) === (b < pivot) ? a - b : a < pivot ? 1 : -1));\nfunction f(): i64 {\n  return 1;\n}\nprint_line(`${xs.length} ${f()}`);\n")
     "named: pivot; new values: ; f reads: ; f writes: ";
   same "near miss: global uses: a function written at the top level as a value is no top-level function (closures come later)"
-    (uses "let u: i64 = 0;\nconst h = (): void => {\n  u = 1;\n};\nh();\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(u, f());\n")
+    (uses "let u: i64 = 0;\nconst h = (): void => {\n  u = 1;\n};\nh();\nfunction f(): i64 {\n  return 1;\n}\nprint_line(`${u} ${f()}`);\n")
     "named: ; new values: ; f reads: ; f writes: ";
   same "near miss: global uses: a top-level function a function calls is no variable"
-    (uses "function f(): i64 {\n  return g();\n}\nfunction g(): i64 {\n  return 1;\n}\nconsole.log(f());\n")
+    (uses "function f(): i64 {\n  return g();\n}\nfunction g(): i64 {\n  return 1;\n}\nprint_line(`${f()}`);\n")
     "named: ; new values: ; f reads: ; f writes: "
 
 let () =
@@ -2063,44 +2063,44 @@ let () =
   let places =
     [
       ("an array literal given to a plain const",
-       "  const xs: P[] = [made(1)];\n  console.log(xs.length);\n",
-       "  own const xs: P[] = [made(1)];\n  console.log(xs.length);\n");
+       "  const xs: P[] = [made(1)];\n  print_line(`${xs.length}`);\n",
+       "  own const xs: P[] = [made(1)];\n  print_line(`${xs.length}`);\n");
       ("a plain record literal's field",
-       "  const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n",
-       "  own const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n");
+       "  const w: W = { p: made(1), n: 0 };\n  print_line(`${w.n}`);\n",
+       "  own const w: W = { p: made(1), n: 0 };\n  print_line(`${w.n}`);\n");
       ("a record literal inside an array literal",
-       "  const ws: W[] = [{ p: made(1), n: 0 }];\n  console.log(ws.length);\n",
-       "  own const ws: W[] = [{ p: made(1), n: 0 }];\n  console.log(ws.length);\n");
+       "  const ws: W[] = [{ p: made(1), n: 0 }];\n  print_line(`${ws.length}`);\n",
+       "  own const ws: W[] = [{ p: made(1), n: 0 }];\n  print_line(`${ws.length}`);\n");
       ("an array literal given to a plain let",
-       "  let xs: P[] = [];\n  xs = [made(1)];\n  console.log(xs.length);\n",
-       "  own let xs: P[] = [];\n  xs = [made(1)];\n  console.log(xs.length);\n");
+       "  let xs: P[] = [];\n  xs = [made(1)];\n  print_line(`${xs.length}`);\n",
+       "  own let xs: P[] = [];\n  xs = [made(1)];\n  print_line(`${xs.length}`);\n");
       ("a field store",
-       "  const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  console.log(w.n);\n",
-       "  own const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  console.log(w.n);\n");
+       "  const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  print_line(`${w.n}`);\n",
+       "  own const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  print_line(`${w.n}`);\n");
       ("an item store",
-       "  const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  console.log(xs.length);\n",
-       "  own const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  console.log(xs.length);\n");
+       "  const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  print_line(`${xs.length}`);\n",
+       "  own const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  print_line(`${xs.length}`);\n");
       ("a push",
-       "  const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n",
-       "  own const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n");
+       "  const xs: P[] = [];\n  xs.push(made(1));\n  print_line(`${xs.length}`);\n",
+       "  own const xs: P[] = [];\n  xs.push(made(1));\n  print_line(`${xs.length}`);\n");
       ("an unshift",
-       "  const xs: P[] = [];\n  xs.unshift(made(1));\n  console.log(xs.length);\n",
-       "  own const xs: P[] = [];\n  xs.unshift(made(1));\n  console.log(xs.length);\n");
+       "  const xs: P[] = [];\n  xs.unshift(made(1));\n  print_line(`${xs.length}`);\n",
+       "  own const xs: P[] = [];\n  xs.unshift(made(1));\n  print_line(`${xs.length}`);\n");
       ("a Map's set",
-       "  const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n",
-       "  own const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n");
+       "  const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  print_line(`${m.size}`);\n",
+       "  own const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  print_line(`${m.size}`);\n");
       ("a conditional in a record literal's field",
-       "  const b: boolean = true;\n  const w: W = { p: b ? made(1) : made(0), n: 0 };\n  console.log(w.n);\n",
-       "  const b: boolean = true;\n  own const w: W = { p: b ? made(1) : made(0), n: 0 };\n  console.log(w.n);\n");
+       "  const b: boolean = true;\n  const w: W = { p: b ? made(1) : made(0), n: 0 };\n  print_line(`${w.n}`);\n",
+       "  const b: boolean = true;\n  own const w: W = { p: b ? made(1) : made(0), n: 0 };\n  print_line(`${w.n}`);\n");
       ("a conditional bound to a plain name",
-       "  const b: boolean = true;\n  const p: P = b ? made(1) : made(0);\n  console.log(p.tags.length);\n",
-       "  const b: boolean = true;\n  own const p: P = b ? made(1) : made(0);\n  console.log(p.tags.length);\n");
+       "  const b: boolean = true;\n  const p: P = b ? made(1) : made(0);\n  print_line(`${p.tags.length}`);\n",
+       "  const b: boolean = true;\n  own const p: P = b ? made(1) : made(0);\n  print_line(`${p.tags.length}`);\n");
       ("a record literal pushed",
-       "  const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n",
-       "  own const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n");
+       "  const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  print_line(`${ws.length}`);\n",
+       "  own const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  print_line(`${ws.length}`);\n");
       ("a push into a plain record's part",
-       "  const h: H = { ps: [] };\n  h.ps.push(made(1));\n  console.log(h.ps.length);\n",
-       "  own const h: H = { ps: [] };\n  h.ps.push(made(1));\n  console.log(h.ps.length);\n");
+       "  const h: H = { ps: [] };\n  h.ps.push(made(1));\n  print_line(`${h.ps.length}`);\n",
+       "  own const h: H = { ps: [] };\n  h.ps.push(made(1));\n  print_line(`${h.ps.length}`);\n");
     ]
   in
   List.iter
@@ -2111,25 +2111,25 @@ let () =
       same ("Q8 class near miss: " ^ name ^ ", held") (outcome (in_main held)) "accepted")
     places;
   same "Q8: an own result in a literal given to a plain name"
-    (outcome (in_main "  const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n"))
+    (outcome (in_main "  const w: W = { p: made(1), n: 0 };\n  print_line(`${w.n}`);\n"))
     "found 8:21 fact left out: `made`'s result is `own`, put in the literal given to the plain name `w`, which doesn't hold it, so nothing would free it: hold it, `own const w = ...`";
   same "Q8: an own result pushed into what no owner holds"
-    (outcome (in_main "  const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n"))
+    (outcome (in_main "  const xs: P[] = [];\n  xs.push(made(1));\n  print_line(`${xs.length}`);\n"))
     "found 9:11 fact left out: `made`'s result is `own`, and it is put in `xs`, which no `own` name holds, so nothing would free it: hold it, declare `xs` with `own` (`own const xs = ...`)";
   same "Q8: an own result stored in a plain parameter's field"
     (outcome (made ^ "function put(w: W): void {\n  w.p = made(1);\n}\n"))
     "found 8:9 fact left out: `made`'s result is `own`, and it is put in `w`, which no `own` name holds, so nothing would free it: hold it, take it as `inout w`";
   same "Q8: an own result pushed into a class's field from its constructor"
-    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push(made(1));\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
+    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push(made(1));\n  }\n}\nfunction main(): void {\n  const c = new C();\n  print_line(`${c.ps.length}`);\n}\nmain();\n"))
     "found 10:18 fact left out: `made`'s result is `own`, and it is put in `this.ps`, which no `own` name holds, so nothing would free it: a class's field can't hold an `own` result: build the value here instead, a literal of its fields";
   same "near miss: Q8: a class's field given a literal, as the fix says"
-    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push({ tags: [\"1\"] });\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
+    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push({ tags: [\"1\"] });\n  }\n}\nfunction main(): void {\n  const c = new C();\n  print_line(`${c.ps.length}`);\n}\nmain();\n"))
     "accepted";
   same "near miss: Q8: a parameter lent for change holds it"
     (outcome (made ^ "function put(inout w: W): void {\n  w.p = made(1);\n}\n"))
     "accepted";
   same "Q8: a top-level plain declaration's literal is made once"
-    (outcome (made ^ "const xs: P[] = [made(1)];\nconsole.log(xs.length);\n"))
+    (outcome (made ^ "const xs: P[] = [made(1)];\nprint_line(`${xs.length}`);\n"))
     "accepted";
   ()
 
@@ -2143,7 +2143,7 @@ let () =
     same name (outcome refused) expected;
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
-  let in_main loop = "type R = { n: number, parts: number[][] };\nfunction main(): void {\n  own let a: R = { n: 0, parts: [[1, 2]] };\n  own let b: R = { n: 0, parts: [[3, 4]] };\n  let t: number = 0;\n" ^ loop ^ "  console.log(t, a.parts.length, b.parts.length);\n}\nmain();\n" in
+  let in_main loop = "type R = { n: number, parts: number[][] };\nfunction main(): void {\n  own let a: R = { n: 0, parts: [[1, 2]] };\n  own let b: R = { n: 0, parts: [[3, 4]] };\n  let t: number = 0;\n" ^ loop ^ "  print_line(`${t} ${a.parts.length} ${b.parts.length}`);\n}\nmain();\n" in
   pair "F1: a store into an arm's part while a conditional walks it"
     (in_main "  for (const p of (t > 0 ? a.parts : b.parts)) {\n    a.parts = [[5, 6]];\n    t = t + p[0];\n  }\n")
     (in_main "  for (const p of (t > 0 ? a.parts : b.parts)) {\n    a = { n: 1, parts: [[5, 6]] };\n    t = t + p[0];\n  }\n")
@@ -2165,72 +2165,72 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "fill puts one value in every item"
-    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 1, tags: [] }];\nxs.fill({ n: 0, tags: [] });\nconsole.log(xs.length);\n"
-    "own const ns: number[] = [1, 2];\nns.fill(0);\nconsole.log(ns.length);\n"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 1, tags: [] }];\nxs.fill({ n: 0, tags: [] });\nprint_line(`${xs.length}`);\n"
+    "own const ns: number[] = [1, 2];\nns.fill(0);\nprint_line(`${ns.length}`);\n"
     "found 3:8 wrong: `fill` puts one value in every item of `xs`, so its items would share it: push a new value for each item instead";
   pair "a Set's add is a store"
-    "own const s = new Set();\nconst a = [1];\ns.add(a);\nconsole.log(s.size);\n"
-    "own const s = new Set();\ns.add([1]);\nconsole.log(s.size);\n"
+    "own const s = new Set();\nconst a = [1];\ns.add(a);\nprint_line(`${s.size}`);\n"
+    "own const s = new Set();\ns.add([1]);\nprint_line(`${s.size}`);\n"
     "found 3:7 fact left out: `a` isn't held, so another name may share it, and `s` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "unshift is a store"
-    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [];\nxs.unshift(q);\nconsole.log(xs.length);\n"
-    "type P = { n: number, tags: string[] };\nown const xs: P[] = [];\nxs.unshift({ n: 1, tags: [] });\nconsole.log(xs.length);\n"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [];\nxs.unshift(q);\nprint_line(`${xs.length}`);\n"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [];\nxs.unshift({ n: 1, tags: [] });\nprint_line(`${xs.length}`);\n"
     "found 4:12 fact left out: `q` isn't held, so another name may share it, and `xs` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
   pair "an index store is a store"
-    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = q;\nconsole.log(xs.length);\n"
-    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = { n: 1, tags: [] };\nconsole.log(xs.length);\n"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = q;\nprint_line(`${xs.length}`);\n"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = { n: 1, tags: [] };\nprint_line(`${xs.length}`);\n"
     "found 4:9 fact left out: `q` isn't held, so another name may share it, and `xs` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
   pair "an inout loan of a value that can change takes a held one"
-    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nconst ps: P[] = [];\nf(inout ps);\nconsole.log(ps.length);\n"
-    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nown const ps: P[] = [];\nf(inout ps);\nconsole.log(ps.length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nconst ps: P[] = [];\nf(inout ps);\nprint_line(`${ps.length}`);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nown const ps: P[] = [];\nf(inout ps);\nprint_line(`${ps.length}`);\n"
     "found 6:9 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own const ps = ...`, with a new value) and lend it (`inout ps`)";
   pair "a take from a Plain array isn't new"
-    "const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nconsole.log(xs.length);\n"
-    "own const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nconsole.log(xs.length);\n"
+    "const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nprint_line(`${xs.length}`);\n"
+    "own const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nprint_line(`${xs.length}`);\n"
     "found 3:9 fact left out: `zs.take(0)` is part of a value that isn't held, so `xs` would share it: build a new value from its fields";
   pair "Array.from's answer is new by its callback"
-    "const xs = [[1]];\nown const ys = Array.from(xs);\nconsole.log(ys.length);\n"
-    "own const ys = Array.from([1, 2], () => [0]);\nconsole.log(ys.length);\n"
+    "const xs = [[1]];\nown const ys = Array.from(xs);\nprint_line(`${ys.length}`);\n"
+    "own const ys = Array.from([1, 2], () => [0]);\nprint_line(`${ys.length}`);\n"
     "found 2:16 fact left out: `Array.from(xs)` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
   pair "a spread inside a new Map's entries"
-    "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nconsole.log(m.size);\n"
-    "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.size);\n"
+    "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nprint_line(`${m.size}`);\n"
+    "own const m = new Map([[\"a\", [1]]]);\nprint_line(`${m.size}`);\n"
     "found 2:24 wrong: `...es` copies entries that can change, so `m` would share them: write each entry in place";
   pair "a class field given a value that can change, with no constructor"
-    "const SHARED: number[] = [1];\nclass Box {\n  items: number[] = SHARED;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
-    "class Box {\n  count: number = 0;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "const SHARED: number[] = [1];\nclass Box {\n  items: number[] = SHARED;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
+    "class Box {\n  count: number = 0;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nprint_line(`${boxes.length}`);\n"
     "found 6:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
   pair "a program's method named like a builtin's copy is no copy"
-    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nown const ys: number[] = b.slice();\nconsole.log(ys.length);\n"
-    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nconst ks: number[] = b.kept;\nown const ys: number[] = ks.slice(0, ks.length);\nconsole.log(ys.length);\n"
+    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nown const ys: number[] = b.slice();\nprint_line(`${ys.length}`);\n"
+    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nconst ks: number[] = b.kept;\nown const ys: number[] = ks.slice(0, ks.length);\nprint_line(`${ys.length}`);\n"
     "found 8:26 fact left out: `b.slice()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
   pair "a typed value into an untyped place is held to F8"
-    "function keep(own xs) {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nconsole.log(keep(own ys));\n"
-    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nconsole.log(keep(own ys));\n"
-    "found 5:22 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nprint_line(`${keep(own ys)}`);\n"
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nprint_line(`${keep(own ys)}`);\n"
+    "found 5:24 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "A2: an item of a container handed over with own"
-    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => console.log(f(lent r, own grid)));\n"
-    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const a: R = { xs: [1] };\nown const other: R[] = [];\nconsole.log(f(lent a, own other));\n"
-    "found 6:47 wrong: `r` is an item of `grid`, and this call hands over (`own grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => print_line(`${f(lent r, own grid)}`));\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const a: R = { xs: [1] };\nown const other: R[] = [];\nprint_line(`${f(lent a, own other)}`);\n"
+    "found 6:49 wrong: `r` is an item of `grid`, and this call hands over (`own grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2 the other way: an item lent for change beside its container"
     "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(inout r, lent grid));\n"
     "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\nown const other: R[] = [];\nfor (const r of grid) f(inout r, lent other);\n"
     "found 6:29 wrong: `r` is an item of `grid`, and this call lends for change (`inout r`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "D2 on an item: f(lent ns[k])"
-    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nconsole.log(k(lent ns[0]));\n"
-    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nconsole.log(k(ns[0]));\n"
-    "typing 5:20 wrong: `lent ns[0]` on a number does nothing, since a scalar is copied: drop it, `k(ns[0])`";
+    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nk(lent ns[0]);\n"
+    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nk(ns[0]);\n"
+    "typing 5:8 wrong: `lent ns[0]` on a number does nothing, since a scalar is copied: drop it, `k(ns[0])`";
   pair "D2 on a field: f(lent p.x)"
-    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nconsole.log(k(lent p.x));\n"
-    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nconsole.log(k(p.x));\n"
-    "typing 6:20 wrong: `lent p.x` on a number does nothing, since a scalar is copied: drop it, `k(p.x)`";
+    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nk(lent p.x);\n"
+    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nk(p.x);\n"
+    "typing 6:8 wrong: `lent p.x` on a number does nothing, since a scalar is copied: drop it, `k(p.x)`";
   pair "D2 on a call: f(lent g())"
-    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nconsole.log(k(lent g()));\n"
-    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nconsole.log(k(g()));\n"
-    "typing 7:20 wrong: `lent g()` on a number does nothing, since a scalar is copied: drop it, `k(g())`";
+    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nk(lent g());\n"
+    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nk(g());\n"
+    "typing 7:8 wrong: `lent g()` on a number does nothing, since a scalar is copied: drop it, `k(g())`";
   pair "D5 on a result: ): own number"
-    "function g(): own number {\n  return 1;\n}\nconsole.log(g());\n"
-    "function g(): number {\n  return 1;\n}\nconsole.log(g());\n"
+    "function g(): own number {\n  return 1;\n}\nprint_line(`${g()}`);\n"
+    "function g(): number {\n  return 1;\n}\nprint_line(`${g()}`);\n"
     "typing 1:1 wrong: `own` on a result of a number does nothing, since a scalar is copied: drop it, `): number`";
   ()
 
@@ -2242,18 +2242,18 @@ let () =
   in
   let g = "function g(a: i64[], b: i64[]): i64 {\n  b.push(1);\n  return a.length;\n}\n" in
   same "one array given twice is refused at the second"
-    (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, xs));\n"))
-    "typing 6:19 type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one";
-  same "near miss: two arrays" (outcome (g ^ "const xs: i64[] = [1];\nconst ys: i64[] = [2];\nconsole.log(g(xs, ys));\n")) "accepted";
-  same "near miss: a copy" (outcome (g ^ "const xs: i64[] = [1];\nconsole.log(g(xs, [...xs]));\n")) "accepted";
+    (outcome (g ^ "const xs: i64[] = [1];\nprint_line(`${g(xs, xs)}`);\n"))
+    "typing 6:21 type: `g` is given one array twice: `xs` (its parameter `b`) is, holds or is part of `xs` (its parameter `a`): give the call two arrays, copying one (`[...xs]`), or give it one";
+  same "near miss: two arrays" (outcome (g ^ "const xs: i64[] = [1];\nconst ys: i64[] = [2];\nprint_line(`${g(xs, ys)}`);\n")) "accepted";
+  same "near miss: a copy" (outcome (g ^ "const xs: i64[] = [1];\nprint_line(`${g(xs, [...xs])}`);\n")) "accepted";
   let h = "type R = { items: i64[] };\nfunction h(r: R, b: i64[]): i64 {\n  b.push(1);\n  return r.items.length;\n}\n" in
   same "a record and the array it holds are one array"
-    (outcome (h ^ "const r: R = { items: [1] };\nconsole.log(h(r, r.items));\n"))
-    "typing 7:18 type: `h` is given one array twice: `r.items` (its parameter `b`) is, holds or is part of `r` (its parameter `r`): give the call two arrays, copying one (`[...xs]`), or give it one";
+    (outcome (h ^ "const r: R = { items: [1] };\nprint_line(`${h(r, r.items)}`);\n"))
+    "typing 7:20 type: `h` is given one array twice: `r.items` (its parameter `b`) is, holds or is part of `r` (its parameter `r`): give the call two arrays, copying one (`[...xs]`), or give it one";
   let rows = "function rows(lent a: i64[], lent b: i64[]): i64 {\n  return a.length + b.length;\n}\nown const grid: i64[][] = [[1], [2]];\n" in
-  same "near miss: two items of one array, their keys unknown" (outcome (rows ^ "console.log(rows(lent grid[0], lent grid[1]));\n")) "accepted";
+  same "near miss: two items of one array, their keys unknown" (outcome (rows ^ "print_line(`${rows(lent grid[0], lent grid[1])}`);\n")) "accepted";
   same "near miss: a record of numbers given twice holds no array"
-    (outcome "type V = { x: number, y: number };\nfunction dot(a: V, b: V): number {\n  return a.x * b.x + a.y * b.y;\n}\nconst v: V = { x: 1, y: 2 };\nconsole.log(dot(v, v));\n")
+    (outcome "type V = { x: number, y: number };\nfunction dot(a: V, b: V): number {\n  return a.x * b.x + a.y * b.y;\n}\nconst v: V = { x: 1, y: 2 };\nprint_line(`${dot(v, v)}`);\n")
     "accepted";
   ()
 
@@ -2268,65 +2268,65 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "R1: a bare item read passed to a lent parameter"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(xs[0]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "typing 9:17 fact left out: `xs[0]`: an item read of a { x: number, tags: number[] }[] would share the item, which can change: lend it to the call, `lent xs[0]`";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(xs[0])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "typing 9:19 fact left out: `xs[0]`: an item read of a { x: number, tags: number[] }[] would share the item, which can change: lend it to the call, `lent xs[0]`";
   pair "R1: a bare item read anywhere else"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nconst a = ys[0];\nconsole.log(a.x);\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nfor (const a of ys) console.log(a.x);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nconst a = ys[0];\nprint_line(`${a.x}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nfor (const a of ys) print_line(`${a.x}`);\n"
     "typing 9:11 fact left out: `ys[0]`: an item read of a { x: number, tags: number[] }[] would share the item, which can change: pass it straight to a function's `lent` parameter (`f(lent ys[0])`), or loop with `for (const item of ...)`, where each item is lent in place";
   pair "R4: a closure in the call names the root; two loans and a length beside one compose"
-    "function c(lent a, g) {\n  return a.length + g();\n}\nown const xs = [[1], [2]];\nconsole.log(c(lent xs[0], () => xs.length));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(f(lent xs[0], lent xs[1]), one(lent xs[0]), xs.length);\n"
-    "found 5:27 wrong: `lent xs[0]` lends `xs` to this call, and a closure in the call names it, so could change it during the call: read what the closure needs before the call, and pass that";
+    "function c(lent a, g) {\n  return a.length + g();\n}\nown const xs = [[1], [2]];\nprint_line(`${c(lent xs[0], () => xs.length)}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${f(lent xs[0], lent xs[1])} ${one(lent xs[0])} ${xs.length}`);\n"
+    "found 5:29 wrong: `lent xs[0]` lends `xs` to this call, and a closure in the call names it, so could change it during the call: read what the closure needs before the call, and pass that";
   pair "R4: the array lent for change beside a loan"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction g(lent a: V, inout b: V[]): void {\n  b.push({ x: a.x, tags: [] });\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\ng(lent xs[0], inout xs);\n"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction g(lent a: V, inout b: V[]): void {\n  b.push({ x: a.x, tags: [] });\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [];\ng(lent xs[0], inout ys);\n"
     "found 12:21 wrong: `lent xs[0]` lends `xs` to this call, and `inout xs` would change it during the call: make the change in a statement of its own, before or after the call";
   pair "R4: a changing method in the call"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(h(lent xs[0], xs.push({ x: 3, tags: [] })));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst n: i64 = xs.push({ x: 3, tags: [] });\nconsole.log(h(lent xs[0], n));\n"
-    "found 12:29 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${h(lent xs[0], xs.push({ x: 3, tags: [] }))}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst n: i64 = xs.push({ x: 3, tags: [] });\nprint_line(`${h(lent xs[0], n)}`);\n"
+    "found 12:31 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
   pair "R4: a change in the loan's own index"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[k(inout xs)]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst i: i64 = k(inout xs);\nconsole.log(one(lent xs[i]));\n"
-    "found 12:33 wrong: `lent xs[k(xs)]` lends `xs` to this call, and `inout xs` would change it during the call: make the change in a statement of its own, before or after the call";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[k(inout xs)])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst i: i64 = k(inout xs);\nprint_line(`${one(lent xs[i])}`);\n"
+    "found 12:35 wrong: `lent xs[k(xs)]` lends `xs` to this call, and `inout xs` would change it during the call: make the change in a statement of its own, before or after the call";
   pair "R2: the root is a Plain local"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst xs: V[] = [{ x: 1, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "found 9:22 fact left out: `lent xs[0]` reaches into `xs`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const xs` with a new value";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst xs: V[] = [{ x: 1, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "found 9:24 fact left out: `lent xs[0]` reaches into `xs`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const xs` with a new value";
   pair "R2: the root is a Plain parameter"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(ws: V[]): number {\n  return one(lent ws[0]);\n}\nconsole.log(m([{ x: 1, tags: [] }]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(m(lent xs));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(ws: V[]): number {\n  return one(lent ws[0]);\n}\nprint_line(`${m([{ x: 1, tags: [] }])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${m(lent xs)}`);\n"
     "found 9:19 fact left out: `lent ws[0]` reaches into `ws`, which isn't held, so nothing keeps it unchanged during the call: take it as `lent ws` (`inout ws` if this function changes it)";
   pair "R3: a Plain parameter takes no loan"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(p(lent xs[0]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "found 12:20 fact left out: `p`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${p(lent xs[0])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "found 12:22 fact left out: `p`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
   pair "R3o: an own parameter takes no loan"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(own a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(p(lent xs[0]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "found 12:20 wrong: `p`'s parameter `a` takes what it is given, and `lent xs[0]` only lends it: take the item out, `xs.take(k)`";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(own a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${p(lent xs[0])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "found 12:22 wrong: `p`'s parameter `a` takes what it is given, and `lent xs[0]` only lends it: take the item out, `xs.take(k)`";
   pair "R3i: an inout parameter takes no item loan"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(inout a: V): void {\n  a.tags.push(1);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\np(lent xs[0]);\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
     "found 12:8 not built yet: `p`'s parameter `a` changes what it is lent, and an item can't be lent for change yet: pass `inout xs` and the index";
   pair "R7: a method callee takes no item loan"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst o = { m: function (a) { return 1; } };\nconsole.log(o.m(lent xs[0]));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
-    "found 10:22 not built yet: `lent xs[0]` goes to `o.m`, and only a declared function's `lent` parameter takes a loan of an item yet: call a declared function whose parameter is `lent`";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst o = { m: function (a) { return 1; } };\nprint_line(`${o.m(lent xs[0])}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
+    "found 10:24 not built yet: `lent xs[0]` goes to `o.m`, and only a declared function's `lent` parameter takes a loan of an item yet: call a declared function whose parameter is `lent`";
   pair "R9: a Map's value isn't lent"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const m: Map<string, V> = new Map();\nconsole.log(one(lent m.get(\"a\")));\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction inMap(lent m: Map<string, V>, key: string): number {\n  return 0;\n}\nown const m: Map<string, V> = new Map();\nconsole.log(inMap(lent m, \"a\"));\n"
-    "found 9:22 not built yet: `lent m.get(\"a\")` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key";
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const m: Map<string, V> = new Map();\nprint_line(`${one(lent m.get(\"a\"))}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction inMap(lent m: Map<string, V>, key: string): number {\n  return 0;\n}\nown const m: Map<string, V> = new Map();\nprint_line(`${inMap(lent m, \"a\")}`);\n"
+    "found 9:24 not built yet: `lent m.get(\"a\")` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key";
   pair "R10: a callback's item as root"
-    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.forEach((w) => console.log(one(lent w.vs[0])));\n"
-    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nfor (const w of ws) console.log(one(lent w.vs[0]));\n"
-    "found 10:40 not built yet: `w` is a callback's item of `ws`, which kava can't lend from yet: loop by index, `f(lent ws[i]...)`";
+    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.forEach((w) => print_line(`${one(lent w.vs[0])}`));\n"
+    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nfor (const w of ws) print_line(`${one(lent w.vs[0])}`);\n"
+    "found 10:42 not built yet: `w` is a callback's item of `ws`, which kava can't lend from yet: loop by index, `f(lent ws[i]...)`";
   pair "a field loan's root is held (open question 2), and an index then a field is lent"
-    "type H = { v: V };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst h: H = { v: { x: 1, tags: [] } };\nconsole.log(one(lent h.v));\n"
-    "type H = { v: V };\ntype HS = { hs: H[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const s: HS = { hs: [{ v: { x: 1, tags: [] } }] };\nconsole.log(one(lent s.hs[0].v));\n"
-    "found 10:22 fact left out: `lent h.v` reaches into `h`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const h` with a new value";
+    "type H = { v: V };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst h: H = { v: { x: 1, tags: [] } };\nprint_line(`${one(lent h.v)}`);\n"
+    "type H = { v: V };\ntype HS = { hs: H[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const s: HS = { hs: [{ v: { x: 1, tags: [] } }] };\nprint_line(`${one(lent s.hs[0].v)}`);\n"
+    "found 10:24 fact left out: `lent h.v` reaches into `h`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const h` with a new value";
   ()
 
 let () =
@@ -2340,32 +2340,32 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "A4: a for-of over a Map's value, changed through get"
-    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  m.get(\"a\").push({ x: 2, tags: [] });\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  console.log(p.x);\n}\nm.get(\"a\").push({ x: 2, tags: [] });\n"
+    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  m.get(\"a\").push({ x: 2, tags: [] });\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  print_line(`${p.x}`);\n}\nm.get(\"a\").push({ x: 2, tags: [] });\n"
     "found 5:13 wrong: `push` changes `m.get(\"a\")` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: an item passed to a call stays in use until the call ends"
-    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  console.log(a.x, n);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) show(lent p, xs.push({ x: 2, tags: [] }));\n"
-    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  console.log(a.x, n);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  show(lent p, 0);\n  xs.push({ x: 2, tags: [] });\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) show(lent p, xs.push({ x: 2, tags: [] }));\n"
+    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  print_line(`${a.x} ${n}`);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  show(lent p, 0);\n  xs.push({ x: 2, tags: [] });\n}\n"
     "found 6:36 wrong: `push` changes `xs` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a program's method that stores into this changes its receiver"
-    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  b.grow();\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  console.log(p.x);\n  b.grow();\n}\n"
+    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  b.grow();\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  print_line(`${p.x}`);\n  b.grow();\n}\n"
     "found 10:4 wrong: `grow` changes `b.ps` while its item `p` is still in use (line 11): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: the array passed bare to a parameter with no type"
-    "type P = { x: number, tags: string[] };\nfunction bump(ps) {\n  ps.pop();\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(xs);\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\nfunction count(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(count(lent xs));\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(ps) {\n  ps.pop();\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(xs);\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction count(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${count(lent xs)}`);\n  print_line(`${p.x}`);\n}\n"
     "found 7:8 wrong: passing `xs` to `bump`, whose parameter has no type and may change it, changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a call by a text key changes the array"
-    "const xs = [[1]];\nfor (const p of xs) {\n  xs[\"pop\"]();\n  console.log(p.length);\n}\n"
-    "const xs = [[1]];\nfor (const p of xs) {\n  console.log(p.length);\n  xs[\"pop\"]();\n}\n"
+    "const xs = [[1]];\nfor (const p of xs) {\n  xs[\"pop\"]();\n  print_line(`${p.length}`);\n}\n"
+    "const xs = [[1]];\nfor (const p of xs) {\n  print_line(`${p.length}`);\n  xs[\"pop\"]();\n}\n"
     "found 3:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 4): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: an optional call changes the array"
-    "const xs = [[1]];\nfor (const p of xs) {\n  xs?.pop();\n  console.log(p.length);\n}\n"
-    "const xs = [[1]];\nconst ys = [[2]];\nfor (const p of xs) {\n  ys?.pop();\n  console.log(p.length);\n}\n"
+    "const xs = [[1]];\nfor (const p of xs) {\n  xs?.pop();\n  print_line(`${p.length}`);\n}\n"
+    "const xs = [[1]];\nconst ys = [[2]];\nfor (const p of xs) {\n  ys?.pop();\n  print_line(`${p.length}`);\n}\n"
     "found 3:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 4): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4 near misses: a sibling field's store, a Map walk by its key, a nested walk, break and continue, the name given a new value"
-    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.players.pop();\n  console.log(p.x);\n}\n"
-    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.keeper = \"k\";\n  console.log(p.x);\n}\nown const m: Map<string, P> = new Map();\nm.set(\"a\", { x: 1, tags: [] });\nfor (const [k] of m) {\n  m.set(\"b\", { x: 2, tags: [] });\n  console.log(k);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (const q of xs) {\n    if (q.x > 5) break;\n    if (p.x > 5) continue;\n    console.log(p.x + q.x);\n  }\n}\nown let ws: P[] = [{ x: 1, tags: [] }];\nfor (const w of ws) {\n  ws = [];\n  console.log(w.x);\n}\n"
+    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.players.pop();\n  print_line(`${p.x}`);\n}\n"
+    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.keeper = \"k\";\n  print_line(`${p.x}`);\n}\nown const m: Map<string, P> = new Map();\nm.set(\"a\", { x: 1, tags: [] });\nfor (const [k] of m) {\n  m.set(\"b\", { x: 2, tags: [] });\n  print_line(\"key\");\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (const q of xs) {\n    if (q.x > 5) break;\n    if (p.x > 5) continue;\n    print_line(`${p.x + q.x}`);\n  }\n}\nown let ws: P[] = [{ x: 1, tags: [] }];\nfor (const w of ws) {\n  ws = [];\n  print_line(`${w.x}`);\n}\n"
     "found 5:12 wrong: `pop` changes `s.players` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
@@ -2380,20 +2380,20 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "R5a: a loan given a name"
-    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w = lent xs[0];\nconsole.log(w.x);\n"
-    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w = lent xs[0];\nprint_line(`${w.x}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
     "reader 6:11 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
   pair "R5b: a loan returned"
-    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): V {\n  return lent ws[0];\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(first(lent xs).x);\n"
-    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(first(lent xs));\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): V {\n  return lent ws[0];\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${first(lent xs).x}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${first(lent xs)}`);\n"
     "reader 6:10 wrong: a loan lives only for its call, so it can't be returned, stored, written in a literal or used as an operand: pass the loan to a function, and build a new value there";
   pair "R8: a loan read with ?."
-    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs?.[0]));\n"
-    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs[0]));\n"
-    "found 5:22 wrong: `lent xs?.[0]` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`";
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nprint_line(`${one(lent xs?.[0])}`);\n"
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nprint_line(`${one(lent xs[0])}`);\n"
+    "found 5:24 wrong: `lent xs?.[0]` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`";
   pair "a loan inside another call's argument, and an item of an item, compose"
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, b: number): number {\n  return a.x + b;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, inout g: V[][]): void {\n  g.push([]);\n}\nown const grid: V[][] = [[{ x: 1, tags: [] }]];\nh(lent grid[0][0], inout grid);\n"
-    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, b: number): number {\n  return a.x + b;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const grid: V[][] = [[{ x: 1, tags: [] }]];\nconsole.log(f(lent xs[0], one(lent xs[1])), one(lent grid[0][0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, b: number): number {\n  return a.x + b;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const grid: V[][] = [[{ x: 1, tags: [] }]];\nprint_line(`${f(lent xs[0], one(lent xs[1]))} ${one(lent grid[0][0])}`);\n"
     "found 12:26 wrong: `lent grid[0][0]` lends `grid` to this call, and `inout grid` would change it during the call: make the change in a statement of its own, before or after the call";
   ()
 
@@ -2408,32 +2408,32 @@ let () =
     same ("near miss: " ^ name) (outcome fixed) "accepted"
   in
   pair "B's freeze: the root changed through its loop item"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nfor (const r of xs) console.log(h(lent xs[0], r.tags.push(1)));\n"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [{ x: 1, tags: [] }];\nfor (const r of ys) console.log(h(lent xs[0], r.tags.push(1)));\n"
-    "found 9:53 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nfor (const r of xs) print_line(`${h(lent xs[0], r.tags.push(1))}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [{ x: 1, tags: [] }];\nfor (const r of ys) print_line(`${h(lent xs[0], r.tags.push(1))}`);\n"
+    "found 9:55 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
   pair "B: a loan inside a callback reaches a root that isn't the callback's"
-    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => console.log(h(lent xs[0], r.push(1))));\n"
-    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => console.log(r.length));\nconsole.log(h(lent xs[0], 1));\n"
-    "found 5:38 fact left out: `lent xs[0]` reaches into `xs`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter";
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => print_line(`${h(lent xs[0], r.push(1))}`));\n"
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => print_line(`${r.length}`));\nprint_line(`${h(lent xs[0], 1)}`);\n"
+    "found 5:40 fact left out: `lent xs[0]` reaches into `xs`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter";
   pair "B: a loan where the callee takes no parameter"
-    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1], [2]];\nconsole.log(one(lent xs[0], lent xs[1]));\n"
-    "function two(lent a, lent b) {\n  return a.length + b.length;\n}\nown const xs = [[1], [2]];\nconsole.log(two(lent xs[0], lent xs[1]));\n"
-    "found 5:34 wrong: `lent xs[1]` goes to `one` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter";
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1], [2]];\nprint_line(`${one(lent xs[0], lent xs[1])}`);\n"
+    "function two(lent a, lent b) {\n  return a.length + b.length;\n}\nown const xs = [[1], [2]];\nprint_line(`${two(lent xs[0], lent xs[1])}`);\n"
+    "found 5:36 wrong: `lent xs[1]` goes to `one` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter";
   pair "B: a loan after a spread argument"
-    "function f(a, lent b) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nconst rs = [0];\nconsole.log(f(...rs, lent xs[0]));\n"
-    "function f(lent b, a) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nconsole.log(f(lent xs[0], 0));\n"
-    "found 6:27 wrong: `lent xs[0]` comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one";
+    "function f(a, lent b) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nconst rs = [0];\nprint_line(`${f(...rs, lent xs[0])}`);\n"
+    "function f(lent b, a) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nprint_line(`${f(lent xs[0], 0)}`);\n"
+    "found 6:29 wrong: `lent xs[0]` comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one";
   pair "R5a: a typed declaration names a loan"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w: V = lent xs[0];\nconsole.log(w.x);\n"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w: V = lent xs[0];\nprint_line(`${w.x}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nprint_line(`${one(lent xs[0])}`);\n"
     "reader 9:14 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
   pair "R5a: a later declarator names a loan"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = 0, w = lent xs[0];\nconsole.log(a, w.x);\n"
-    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = one(lent xs[0]);\nconsole.log(a);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = 0, w = lent xs[0];\nprint_line(`${a} ${w.x}`);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = one(lent xs[0]);\nprint_line(`${a}`);\n"
     "reader 9:24 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
   pair "a loan to new C(...) is refused"
-    "class C {\n  constructor(a) {\n    console.log(a.length);\n  }\n}\nown const xs = [[1]];\nnew C(lent xs[0]);\n"
-    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs[0]));\n"
+    "class C {\n  constructor(a) {\n    print_line(`${a.length}`);\n  }\n}\nown const xs = [[1]];\nnew C(lent xs[0]);\n"
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nprint_line(`${one(lent xs[0])}`);\n"
     "found 7:12 fact left out: `C`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
   ()
 
@@ -2441,7 +2441,7 @@ let () =
   let read text = match Kava_program.read ~file:"pin.kava" text with Ok read -> read | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why) in
   let rules_tree (read : Kava_program.read) = read.typed.ruled.owned.tree.tree in
   let kept (read : Kava_program.read) = List.filter (fun statement -> List.memq statement read.compilers_tree.statements) (rules_tree read).statements in
-  let squares = "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) === 9;\nconsole.log(sq(4));\n" in
+  let squares = "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) === 9;\nprint_line(`${sq(4)}`);\n" in
   let with_expect = read squares in
   (match (rules_tree with_expect).statements with
    | [ declared; _; logged ] ->
@@ -2449,11 +2449,11 @@ let () =
        (match with_expect.compilers_tree.statements with [ first; second ] -> first == declared && second == logged | _ -> false)
    | _ -> check "the rules' tree holds the expect as a statement" false);
   check "C3 still captures: a function is left" with_expect.compilers_tree.captures;
-  let without = read "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(4));\n" in
+  let without = read "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(4)}`);\n" in
   check "near miss: with no expect, C3 is the rules' tree itself" (without.compilers_tree == rules_tree without);
   check "near miss: a program's every statement is kept" (List.length (kept with_expect) = 2 && List.length (kept without) = 2);
   let lines_of traps = String.concat " " (List.map (fun (trap : Trap.t) -> string_of_int trap.position.line) traps) in
-  let split = read "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) + 1 === 10;\nconsole.log(sq(4) + 1);\n" in
+  let split = read "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) + 1 === 10;\nprint_line(`${sq(4) + 1}`);\n" in
   same "a trap inside an expect lands in the expect traps" (lines_of split.expect_traps) "2";
   same "near miss: the same trap beside the expect, and the function's, are the program's" (lines_of split.program_traps) "1 3";
   same "the split keeps every trap, in typing's order" (lines_of (List.filter (fun trap -> List.memq trap split.program_traps || List.memq trap split.expect_traps) split.typed.proved.traps)) "1 2 3";
@@ -2465,32 +2465,32 @@ let () =
       statements;
     String.concat " " (List.sort compare !found)
   in
-  let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs.map((y) => y)[0]);\n" in
-  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@69";
-  same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@69";
+  let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${xs.map((y) => y)[0]}`);\n" in
+  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@71";
+  same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@71";
   check "C3 captures: the arrow beside the expect is left" arrow.compilers_tree.captures;
-  let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs[0]);\n" in
+  let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${xs[0]}`);\n" in
   check "the rules' tree captures: the parser counted the expect's arrow" (rules_tree arrow_only).captures;
   check "near miss: C3 doesn't capture when the only function was the expect's" (not arrow_only.compilers_tree.captures);
   let slot_text (slot : Ast.slot) = match slot with Local _ -> "local" | Global _ -> "global" | Undeclared -> "undeclared" | Unresolved -> "unresolved" in
   let logged_slot (read : Kava_program.read) =
     match List.rev read.compilers_tree.statements with
-    | Expression (Call { arguments = [ Single (Unary { operand = Name ("x", slot, _); _ }) ]; _ }) :: _ -> slot_text slot
+    | Expression (Call { arguments = [ Single (Template (_, [ Unary { operand = Name ("x", slot, _); _ } ], _)) ]; _ }) :: _ -> slot_text slot
     | _ -> "no such statement"
   in
   let outcome text = match Kava_program.read ~file:"pin.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
   same "a name bound only inside an expect is no binding outside it"
-    (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "undeclared";
+    (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${typeof x}`);\n") "undeclared";
   same "near miss: the name declared beside the expect is a local"
-    (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "local";
+    (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nprint_line(`${typeof x}`);\n") "local";
   let statement_count text = string_of_int (List.length (read text).compilers_tree.statements) in
-  same "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nconsole.log(typeof x);\n") "2";
-  same "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nconsole.log(typeof x);\n") "3";
+  same "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nprint_line(`${typeof x}`);\n") "2";
+  same "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nprint_line(`${typeof x}`);\n") "3";
   same "a statement starting right after an expect's `;` is kept"
-    (match (read "const a = 1;\nexpect a === 1;console.log(a);\n").compilers_tree.statements with [ Declare _; Expression (Call _) ] -> "kept" | _ -> "lost")
+    (match (read "const a = 1;\nexpect a === 1;print_line(`${a}`);\n").compilers_tree.statements with [ Declare _; Expression (Call _) ] -> "kept" | _ -> "lost")
     "kept";
   same "near miss: the expect before it is dropped, with a space or none"
-    (statement_count "const a = 1;\nexpect a === 1; console.log(a);\n") "2"
+    (statement_count "const a = 1;\nexpect a === 1; print_line(`${a}`);\n") "2"
 
 let () =
   let visited text =
@@ -2501,13 +2501,13 @@ let () =
       Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
       Printf.sprintf "%d of %d" !count resolved.function_count
   in
-  same "a function in a template's part" (visited "console.log(`a${(() => 1)()}b`);\n") "1 of 1";
+  same "a function in a template's part" (visited "print_line(`a${(() => 1)()}b`);\n") "1 of 1";
   same "a function in a for loop's update" (visited "for (let i = 0; i < 2; i = (() => i + 1)()) {}\n") "1 of 1";
-  same "a function in a parameter pattern's default" (visited "function f({ g = () => 1 }) { return g(); }\nconsole.log(f({}));\n") "2 of 2";
-  same "near miss: a function in a plain call's argument" (visited "console.log((() => 1)());\n") "1 of 1"
+  same "a function in a parameter pattern's default" (visited "function f({ g = () => 1 }) { return g(); }\nprint_line(`${f({})}`);\n") "2 of 2";
+  same "near miss: a function in a plain call's argument" (visited "print_line(`${(() => 1)()}`);\n") "1 of 1"
 
 let () =
-  let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "print_line(`${a}`);\n" in
   let read_once text = match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> () in
   let words n =
     let text = program n in
@@ -2533,12 +2533,12 @@ let () =
           match site.operation with Unary_operation -> rows ^ Printf.sprintf "%d:%d " site.position.line site.position.column | _ -> rows)
         typed.proved.typing.operation_shapes ""
   in
-  same "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nconsole.log(Math.sqrt(-1), n);\n") "2:23 ";
+  same "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nprint_line(`${Math.sqrt(-1)} ${n}`);\n") "2:25 ";
   same "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
-    (unary_rows "const n: number = 2;\nconsole.log(-1, n);\n") ""
+    (unary_rows "const n: number = 2;\nprint_line(`${-1} ${n}`);\n") ""
 
 let () =
-  let program n = "const a: number = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  let program n = "const a: number = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "print_line(`${a}`);\n" in
   let words n =
     let text = program n in
     Gc.full_major ();
@@ -2625,7 +2625,7 @@ let () =
       [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  n++;"; "  xs[i] = Math.abs(n);";
         "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = divTrunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
         "  const g: i32 = toI32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrapI32(x);";
-        "  return a + b;"; "}"; "console.log(f([1], 0, new Map(), 1.5));"; "" ]
+        "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
   in
   match Kava_program.read ~file:"t.kava" text with
   | Error refusal -> check ("the trap texts' program reads: " ^ refusal.why) false
@@ -2658,8 +2658,8 @@ let () =
   same "near miss: the same as an if" (typed_outcome (program "if (t) a(); else b();\n")) "typed";
   same "a void call as a logical's operand is refused" (typed_outcome (program "t && a();\n")) ("typing 5:6 type: " ^ refusal);
   same "near miss: the same as an if" (typed_outcome (program "if (t) a();\n")) "typed";
-  same "a void call printed is refused" (typed_outcome (program "console.log(a());\n")) ("typing 5:13 type: " ^ refusal);
-  same "near miss: the call, then a print" (typed_outcome (program "a();\nconsole.log(n);\n")) "typed"
+  same "a void call printed is refused" (typed_outcome (program "print_line(`${a()}`);\n")) ("typing 5:15 type: " ^ refusal);
+  same "near miss: the call, then a print" (typed_outcome (program "a();\nprint_line(`${n}`);\n")) "typed"
 
 let () =
   let program body = "let n: i64 = 0;\nfunction a(): void { n += 1; }\nfunction u() { n += 1; }\nlet t: boolean = n === 0;\n" ^ body in
@@ -2669,34 +2669,34 @@ let () =
   in
   let refused name body at text = same name (typed_outcome (program body)) ("typing " ^ at ^ " type: " ^ text) in
   let typed name body = same name (typed_outcome (program body)) "typed" in
-  refused "an unannotated void function's call printed is refused" "console.log(u());\n" "5:13" unsaid;
-  typed "near miss: the call, then a print" "u();\nconsole.log(n);\n";
-  typed "near miss: a function with no result type that returns a value" "function v() { return 1; }\nconsole.log(v());\n";
-  refused "a function passing on a void call's value is void" "function w() { return u(); }\nconsole.log(w());\n" "6:13" "`w` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `w` and give it its result's type";
+  refused "an unannotated void function's call printed is refused" "print_line(`${u()}`);\n" "5:15" unsaid;
+  typed "near miss: the call, then a print" "u();\nprint_line(`${n}`);\n";
+  typed "near miss: a function with no result type that returns a value" "function v() { return 1; }\nv();\n";
+  refused "a function passing on a void call's value is void" "function w() { return u(); }\nprint_line(`${w()}`);\n" "6:15" "`w` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `w` and give it its result's type";
   typed "near miss: it called as a statement" "function w() { return u(); }\nw();\n";
   refused "an if's test" "if (a()) n += 1;\n" "5:5" said;
   refused "an unannotated one's, too" "if (u()) n += 1;\n" "5:5" unsaid;
   typed "near miss: a boolean test" "if (t) a();\n";
   refused "a while's test" "while (a()) n += 1;\n" "5:8" said;
-  refused "a not" "console.log(!a());\n" "5:14" said;
+  refused "a not" "print_line(`${!a()}`);\n" "5:16" said;
   refused "a switch's discriminant" "switch (a()) { case 1: n += 1; }\n" "5:9" said;
   refused "a let's initializer" "let w = a();\n" "5:9" said;
   refused "an array's item" "const xs: i64[] = [a()];\n" "5:20" said;
-  refused "a comparison's operand" "console.log(a() === undefined);\n" "5:13" said;
-  refused "typeof's operand" "console.log(typeof a());\n" "5:20" said;
+  refused "a comparison's operand" "print_line(`${a() === undefined}`);\n" "5:15" said;
+  refused "typeof's operand" "print_line(`${typeof a()}`);\n" "5:22" said;
   typed "near miss: a loop's update discards it" "for (let i: i64 = 0; i < 3; a()) { i += 1; }\n";
   typed "near miss: a callback that passes it on" "const xs: i64[] = [1, 2];\nxs.forEach((x) => a());\n"
 
 let () =
   let program body = "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nfunction g(...xs: i64[]): i64 { return 0; }\nfunction h() { return 2; }\n" ^ body in
   let outcome body = typed_outcome (program body) in
-  same "an extra argument is refused" (outcome "console.log(f(one, one));\n")
-    "typing 5:20 type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)";
-  same "near miss: exactly one" (outcome "console.log(f(one));\n") "typed";
-  same "one to a function of no parameters" (outcome "console.log(h(one));\n")
-    "typing 5:15 type: `h` takes 0 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would drop the rest)";
-  same "near miss: none to it" (outcome "console.log(h());\n") "typed";
-  same "near miss: a rest parameter takes them all" (outcome "console.log(g(one, one, one));\n") "typed"
+  same "an extra argument is refused" (outcome "print_line(`${f(one, one)}`);\n")
+    "typing 5:22 type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)";
+  same "near miss: exactly one" (outcome "print_line(`${f(one)}`);\n") "typed";
+  same "one to a function of no parameters" (outcome "print_line(`${h(one)}`);\n")
+    "typing 5:17 type: `h` takes 0 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would drop the rest)";
+  same "near miss: none to it" (outcome "h();\n") "typed";
+  same "near miss: a rest parameter takes them all" (outcome "print_line(`${g(one, one, one)}`);\n") "typed"
 
 let () =
   finish "MIDDLE"

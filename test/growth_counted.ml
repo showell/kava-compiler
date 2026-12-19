@@ -5,16 +5,16 @@ external counting_stop : string -> bool -> unit = "growth_counting_stop"
 
 let claimed n =
   let names = List.init n (fun i -> Printf.sprintf "p%d" i) in
-  Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nconsole.log(1);\n"
+  Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nprint_line(`${1}`);\n"
     (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
 
 let expects ~typed n =
-  (if typed then "const a: number = 1;\n" else "const a = 1;\n") ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n"
+  (if typed then "const a: number = 1;\n" else "const a = 1;\n") ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "print_line(`${a}`);\n"
 
 let return_chain n =
   "let n: i64 = 0;\n"
   ^ String.concat "" (List.init (n - 1) (fun i -> Printf.sprintf "function f%d() { return f%d(); }\n" i (i + 1)))
-  ^ Printf.sprintf "function f%d() { n += 1; }\nf0();\nconsole.log(n);\n" (n - 1)
+  ^ Printf.sprintf "function f%d() { n += 1; }\nf0();\nprint_line(`${n}`);\n" (n - 1)
 
 let shapes =
   Growth_shapes.
@@ -40,7 +40,7 @@ let read_of text =
 let functions n =
   String.concat ""
     (List.init n (fun i ->
-         Printf.sprintf "function f%d(a) {\n  let x = a + %d;\n  if (x > 2) { return [x, \"s\" + x]; }\n  for (let k = 0; k < 2; k++) { x = x * k; }\n  return { k: x, f: () => x };\n}\nconsole.log(f%d(1).k);\n" i i i))
+         Printf.sprintf "function f%d(a) {\n  let x = a + %d;\n  if (x > 2) { return [x, \"s\" + x]; }\n  for (let k = 0; k < 2; k++) { x = x * k; }\n  return { k: x, f: () => x };\n}\nprint_line(`${f%d(1).k}`);\n" i i i))
 
 let js_run text () =
   match Vm_commands.js_vm_main ~out:ignore [ text ] with
@@ -142,7 +142,7 @@ let () =
   | [] -> failwith ("growth_counted: give probes as <probe>:<n>; " ^ probes)
   | specs ->
     List.iter (fun spec -> if not (String.contains spec ':') then failwith ("growth_counted: " ^ spec ^ " is not <probe>:<n>; " ^ probes)) specs;
-    js_run "console.log(1);" ();
+    js_run "print_line(`${1}`);" ();
     let rec each = function
       | [] -> ()
       | spec :: rest ->

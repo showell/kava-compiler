@@ -299,7 +299,7 @@ let () =
     (Class_table.descends classes ~child:"C" ~ancestor:"A" && not (Class_table.descends classes ~child:"D" ~ancestor:"A"));
   refuses "two classes of one name are refused" (fun () -> Class_table.indexed [ class_named "A" None; class_named "A" None ]);
   let program =
-    "class A {\n  n: i32 = 1;\n  get(): i32 {\n    return this.n;\n  }\n}\nclass B extends A {\n  put(x: i32): void {\n    this.n = x;\n  }\n}\nclass U {\n  m() {\n    return 1;\n  }\n}\nfunction f() {\n  class Inner {}\n  return new Inner();\n}\nconsole.log(new B().get(), new U().m(), f());\n"
+    "class A {\n  n: i32 = 1;\n  get(): i32 {\n    return this.n;\n  }\n}\nclass B extends A {\n  put(x: i32): void {\n    this.n = x;\n  }\n}\nclass U {\n  m() {\n    return 1;\n  }\n}\nfunction f() {\n  class Inner {}\n  return new Inner();\n}\nprint_line(`${new B().get()} ${new U().m()} ${f()}`);\n"
   in
   let classes = classes_read program in
   same_text "the top-level classes, in written order, each typed or not; a class inside a function is none of them"
@@ -314,14 +314,14 @@ let () =
   check "near miss: a parent has no child's member" (Class_table.inherited_method classes ~class_name:"A" "put" = None);
   check "a typed class's members are typed members" (Class_table.has_typed_member classes "put" && Class_table.has_typed_member classes "n");
   check "near miss: an untyped class's are not" (not (Class_table.has_typed_member classes "m"));
-  let lineage = classes_read "class A {}\nclass B extends A {}\nclass C extends B {\n  f(x: i32): i32 {\n    return x;\n  }\n}\nclass D {}\nconsole.log(new C().f(1), new D());\n" in
+  let lineage = classes_read "class A {}\nclass B extends A {}\nclass C extends B {\n  f(x: i32): i32 {\n    return x;\n  }\n}\nclass D {}\nprint_line(`${new C().f(1)} ${new D()}`);\n" in
   same_text "a typed child types its whole lineage, and no stranger"
     (String.concat " " (List.map (fun (facts : Class_table.class_facts) -> Printf.sprintf "%s=%b" facts.class_name facts.is_typed) (Class_table.classes_in_order lineage)))
     "A=true B=true C=true D=false";
   let chain length =
     "class C0 {\n  m0(): i32 {\n    return 0;\n  }\n}\n"
     ^ String.concat "" (List.init (length - 1) (fun i -> Printf.sprintf "class C%d extends C%d {\n  m%d(): i32 {\n    return %d;\n  }\n}\n" (i + 1) i (i + 1) (i + 1)))
-    ^ "console.log(new C0().m0());\n"
+    ^ "print_line(`${new C0().m0()}`);\n"
   in
   let long = classes_read (chain 400) in
   check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None);
@@ -343,28 +343,28 @@ let contains text word =
 
 let () =
   section "class_checks";
-  same_text "a type naming no class" (class_outcome "function f(p: Nope): i32 {\n  return 1;\n}\nconsole.log(f(null));\n")
+  same_text "a type naming no class" (class_outcome "function f(p: Nope): i32 {\n  return 1;\n}\nprint_line(`${f(null)}`);\n")
     "kava: type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares (line 1, column 1)";
-  same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nconsole.log(f(new P()));\n") "ok";
-  same_text "TypeScript's `any`" (class_outcome "let x: any = 1;\nconsole.log(x);\n")
+  same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nprint_line(`${f(new P())}`);\n") "ok";
+  same_text "TypeScript's `any`" (class_outcome "let x: any = 1;\nprint_line(`${x}`);\n")
     "kava: type: `any` is TypeScript's, and KavaScript has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class (line 1, column 5)";
-  same_text "`void` as a value's type" (class_outcome "let x: void[] = [];\nconsole.log(x);\n")
+  same_text "`void` as a value's type" (class_outcome "let x: void[] = [];\nprint_line(`${x}`);\n")
     "kava: type: `void` is only a function's result, written `): void`; a value has a type: name it (line 1, column 5)";
   same_text "a class inside a record's field and an array"
-    (class_outcome "class P {}\nlet r: { ps: Q[] } = { ps: [] };\nconsole.log(r, new P());\n")
+    (class_outcome "class P {}\nlet r: { ps: Q[] } = { ps: [] };\nprint_line(`${r} ${new P()}`);\n")
     "kava: type: `Q` names no class of this program: declare `class Q`, or name a class it declares (line 2, column 5)";
-  same_text "a field with no value" (class_outcome "class C {\n  n: number;\n}\nconsole.log(new C());\n")
+  same_text "a field with no value" (class_outcome "class C {\n  n: number;\n}\nprint_line(`${new C()}`);\n")
     "kava: type: `C`'s field `n` has no value: write `n: number = <a literal>;` (line 2, column 3)";
-  same_text "a field given no literal" (class_outcome "class C {\n  n: number = 1 + 2;\n}\nconsole.log(new C());\n")
+  same_text "a field given no literal" (class_outcome "class C {\n  n: number = 1 + 2;\n}\nprint_line(`${new C()}`);\n")
     "kava: type: `C`'s field `n` is given `1 + 2`, and a declared field's value is a literal of its type: write `n: number = <a literal>;` and set `this.n = 1 + 2` in the constructor (line 2, column 3)";
-  same_text "an i32 field spelled `2.0`" (class_outcome "class C {\n  n: i32 = -2.0;\n}\nconsole.log(new C());\n")
+  same_text "an i32 field spelled `2.0`" (class_outcome "class C {\n  n: i32 = -2.0;\n}\nprint_line(`${new C()}`);\n")
     "kava: type: `-2.0` is spelled with a decimal point or an exponent, and an i32 takes an integer literal: write `-2` (line 2, column 3)";
   same_text "near miss: literals of each type pass"
-    (class_outcome "class C {\n  a: i32 = -2;\n  b: i64 = 9007199254740991;\n  c: number = -0.5;\n  d: string = \"s\";\n  e: boolean = false;\n  f: i32[] = [];\n}\nconsole.log(new C());\n")
+    (class_outcome "class C {\n  a: i32 = -2;\n  b: i64 = 9007199254740991;\n  c: number = -0.5;\n  d: string = \"s\";\n  e: boolean = false;\n  f: i32[] = [];\n}\nprint_line(`${new C()}`);\n")
     "ok";
-  same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nconsole.log(new C());\n")
+  same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nprint_line(`${new C()}`);\n")
     "kava: type: `C`'s field `n` is given `2147483648`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = 2147483648` in the constructor (line 2, column 3)";
-  let field_outcome written = class_outcome ("class C {\n  n: " ^ written ^ ";\n}\nconsole.log(new C());\n") in
+  let field_outcome written = class_outcome ("class C {\n  n: " ^ written ^ ";\n}\nprint_line(`${new C()}`);\n") in
   same_text "a negative i32 field past i32's range" (field_outcome "i32 = -3000000000")
     "kava: type: `C`'s field `n` is given `-3000000000`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -3000000000` in the constructor (line 2, column 3)";
   same_text "near miss: i32's least value" (field_outcome "i32 = -2147483648") "ok";
@@ -377,36 +377,36 @@ let () =
   same_text "one past i64's greatest value" (field_outcome "i64 = 9007199254740992")
     "kava: type: `C`'s field `n` is given `9007199254740992`, and a declared field's value is a literal of its type: write `n: i64 = <a literal>;` and set `this.n = 9007199254740992` in the constructor (line 2, column 3)";
   same_text "a field redeclared at another type"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: number = 1;\n}\nconsole.log(new B());\n")
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: number = 1;\n}\nprint_line(`${new B()}`);\n")
     "kava: type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types (line 5, column 3)";
   same_text "near miss: redeclared at its type"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: i32 = 2;\n}\nconsole.log(new B());\n")
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: i32 = 2;\n}\nprint_line(`${new B()}`);\n")
     "ok";
   same_text "a method overriding with another result"
-    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get(): number {\n    return 1;\n  }\n}\nconsole.log(new B().get());\n")
+    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get(): number {\n    return 1;\n  }\n}\nprint_line(`${new B().get()}`);\n")
     "kava: type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
   same_text "an untyped override of a typed method"
-    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get() {\n    return 1;\n  }\n}\nconsole.log(new B().get());\n")
+    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get() {\n    return 1;\n  }\n}\nprint_line(`${new B().get()}`);\n")
     "kava: type: `B.get` is untyped, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
   same_text "near miss: an override with its parent's types, a parameter renamed"
     (class_outcome "class A {\n  put(x: i32): void {}\n}\nclass B extends A {\n  put(y: i32): void {}\n}\nnew B().put(1);\n")
     "ok";
   same_text "a rest parameter for an array parameter"
-    (class_outcome "class A {\n  f(xs: i32[]): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  f(...xs: i32[]): i32 {\n    return 2;\n  }\n}\nconsole.log(new B().f(1));\n")
+    (class_outcome "class A {\n  f(xs: i32[]): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  f(...xs: i32[]): i32 {\n    return 2;\n  }\n}\nprint_line(`${new B().f(1)}`);\n")
     "kava: type: `B.f` is `f(...xs: i32[]): i32`, and the method it overrides is `f(xs: i32[]): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
   same_text "a field shadowing a method"
-    (class_outcome "class A {\n  n(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  n: i32 = 1;\n}\nconsole.log(new B());\n")
+    (class_outcome "class A {\n  n(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  n: i32 = 1;\n}\nprint_line(`${new B()}`);\n")
     "kava: type: `B.n` is a field, and `n` above it a method: a subclass's member keeps its parent's types: rename one (line 7, column 3)";
   same_text "a method shadowing a field"
-    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nconsole.log(new B().n());\n")
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nprint_line(`${new B().n()}`);\n")
     "kava: type: `B.n` is a method, and `n` above it a field: a subclass's member keeps its parent's types: rename one (line 5, column 3)";
   let parse_refused = "before typing: the program without its additions is not in the JavaScript subset: unsupported: " in
-  same_text "a subclass before its parent is the front end's refusal" (class_outcome "class B extends A {}\nclass A {}\nconsole.log(new B());\n")
+  same_text "a subclass before its parent is the front end's refusal" (class_outcome "class B extends A {}\nclass A {}\nprint_line(`${new B()}`);\n")
     (parse_refused ^ "`extends` of anything but a class declared above");
-  same_text "near miss: its parent first" (class_outcome "class A {}\nclass B extends A {}\nconsole.log(new B());\n") "ok";
-  same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nconsole.log(new A());\n")
+  same_text "near miss: its parent first" (class_outcome "class A {}\nclass B extends A {}\nprint_line(`${new B()}`);\n") "ok";
+  same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nprint_line(`${new A()}`);\n")
     (parse_refused ^ "two classes named `A`");
-  same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nconsole.log(new A(), new B());\n") "ok";
+  same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nprint_line(`${new A()} ${new B()}`);\n") "ok";
   let compared = ref 0 and differing = ref [] in
   List.iter
     (fun path ->

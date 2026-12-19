@@ -103,16 +103,16 @@ let () =
 
 let () =
   let terms = size_of 200_000 in
-  let chain first link = linked ~start:("own const o = { k: 1 };\nlet a = 1;\nlet x = " ^ first) ~link ~finish:";\nconsole.log(x);\n" (terms - 1) in
+  let chain first link = linked ~start:("own const o = { k: 1 };\nlet a = 1;\nlet x = " ^ first) ~link ~finish:";\nprint_line(`${x}`);\n" (terms - 1) in
   held_text (Printf.sprintf "a %d-term sum walks whole" terms) (ownership_outcome (chain "a" " + a")) nothing_found;
   held_text (Printf.sprintf "a %d-link member chain of an owned record walks whole, to the refusal at its root" terms) (ownership_outcome (chain "o" ".k"))
     "found 3:9 `o.k` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole";
   let links = size_of 100_000 in
   held_text (Printf.sprintf "a %d-link `.map(f)` chain walks whole" links)
-    (ownership_outcome (linked ~start:"function f(x) { return x; }\nlet a = [1];\nlet b = a" ~link:".map(f)" ~finish:";\nconsole.log(b);\n" links))
+    (ownership_outcome (linked ~start:"function f(x) { return x; }\nlet a = [1];\nlet b = a" ~link:".map(f)" ~finish:";\nprint_line(`${b}`);\n" links))
     nothing_found;
   held_text (Printf.sprintf "a %d-link optional chain walks whole" links)
-    (ownership_outcome (linked ~start:"let a = [1];\nlet b = a" ~link:"?.at(0)" ~finish:";\nconsole.log(b);\n" links))
+    (ownership_outcome (linked ~start:"let a = [1];\nlet b = a" ~link:"?.at(0)" ~finish:";\nprint_line(`${b}`);\n" links))
     nothing_found;
   held_text (Printf.sprintf "a %d-link chain of changes of an `inout` parameter walks whole" links)
     (ownership_outcome (linked ~start:"function f(inout q) {\n  q" ~link:".sort()" ~finish:";\n}\nlet q = [1];\nf(inout q);\n" links))
@@ -122,16 +122,16 @@ let () =
     "found 2:3 `q` is lent, and `sort` would change it: lend it for change instead (`inout q`)";
   held_text (Printf.sprintf "an `inout` call's other argument, a %d-term sum, is read whole" links)
     (ownership_outcome
-       (linked ~start:"function g(inout a, b) { return b; }\nlet s = [1];\nlet t = 0;\ng(inout s, t" ~link:" + t" ~finish:");\nconsole.log(s);\n" links))
+       (linked ~start:"function g(inout a, b) { return b; }\nlet s = [1];\nlet t = 0;\ng(inout s, t" ~link:" + t" ~finish:");\nprint_line(`${s}`);\n" links))
     nothing_found;
-  let refused = ownership_outcome (linked ~start:"function g(inout a) { a.push(1); }\nlet t = [0];\ng(t" ~link:".at(0)" ~finish:");\nconsole.log(t);\n" links) in
+  let refused = ownership_outcome (linked ~start:"function g(inout a) { a.push(1); }\nlet t = [0];\ng(t" ~link:".at(0)" ~finish:");\nprint_line(`${t}`);\n" links) in
   let says = "found 3:3 `g` lends its parameter `a` for change, and `inout` lends only a variable: copy `t.at(0).at(0)" in
   held (Printf.sprintf "a %d-link argument that can't be lent for change is spelled whole in its refusal" links)
     (String.length refused > 6 * links && String.sub refused 0 (String.length says) = says)
 
 let () =
   let terms = size_of 100_000 in
-  let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nconsole.log(x);\n" terms in
+  let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nprint_line(`${x}`);\n" terms in
   held (Printf.sprintf "a `Math.pow` at the end of a %d-term sum is refused" terms) (String.starts_with ~prefix:"math 2:" (found_of_outcome sum));
   let links = size_of 100_000 in
   let chain = "let a0 = [];\n" ^ repeated links ~between:"" (fun i -> Printf.sprintf "let a%d = a%d;\n" i (i - 1)) ^ Printf.sprintf "a%d.push = 1;\n" links in
@@ -150,15 +150,15 @@ let () =
   let links = size_of 100_000 in
   let chain = repeated links ~between:"" (fun i -> if i < links then Printf.sprintf "function f%d() { return f%d(); }\n" i (i + 1) else Printf.sprintf "function f%d() { return K; }\n" i) in
   held_text (Printf.sprintf "a top-level call reaching a later `const` through a %d-function chain is refused" links)
-    (ruled_outcome (chain ^ "console.log(f1());\nconst K = 1;\n"))
-    (Printf.sprintf "early-calls %d:13 `f1` reads `K`, which is declared at line %d; JavaScript throws if it's read before then: move the declaration above this call"
+    (ruled_outcome (chain ^ "print_line(`${f1()}`);\nconst K = 1;\n"))
+    (Printf.sprintf "early-calls %d:15 `f1` reads `K`, which is declared at line %d; JavaScript throws if it's read before then: move the declaration above this call"
        (links + 1) (links + 2));
   held_text (Printf.sprintf "near miss: the `const` above the call, through the %d-function chain" links)
-    (ruled_outcome (chain ^ "const K = 1;\nconsole.log(f1());\n")) "read";
+    (ruled_outcome (chain ^ "const K = 1;\nprint_line(`${f1()}`);\n")) "read";
   let calls = size_of 100_000 in
   held_text (Printf.sprintf "%d top-level calls of `Math.floor`, the last with no argument, are held to their arity" calls)
-    (ruled_outcome (repeated calls ~between:"" (fun _ -> "console.log(Math.floor(1));\n") ^ "console.log(Math.floor());\n"))
-    (Printf.sprintf "arity %d:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
+    (ruled_outcome (repeated calls ~between:"" (fun _ -> "print_line(`${Math.floor(1)}`);\n") ^ "print_line(`${Math.floor()}`);\n"))
+    (Printf.sprintf "arity %d:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
 
 let typed_outcome text =
   match Kava_program.typed ~file:"t.kava" text with
@@ -168,17 +168,17 @@ let typed_outcome text =
 let () =
   let terms = size_of 100_000 in
   held_text (Printf.sprintf "a %d-term typed sum is typed whole" terms)
-    (typed_outcome (linked ~start:"const a: i32 = 1;\nconst x: i32 = a" ~link:" + a" ~finish:";\nconsole.log(x);\n" terms)) "typed";
+    (typed_outcome (linked ~start:"const a: i32 = 1;\nconst x: i32 = a" ~link:" + a" ~finish:";\nprint_line(`${x}`);\n" terms)) "typed";
   held_text (Printf.sprintf "a %d-term sum of integer literals is settled whole" terms)
-    (typed_outcome (linked ~start:"const x: i64 = 1" ~link:" + 1" ~finish:";\nconsole.log(x);\n" terms)) "typed";
+    (typed_outcome (linked ~start:"const x: i64 = 1" ~link:" + 1" ~finish:";\nprint_line(`${x}`);\n" terms)) "typed";
   let links = size_of 100_000 in
   held_text (Printf.sprintf "a %d-link `.slice(0, 1)` chain of a typed array is typed whole" links)
-    (typed_outcome (linked ~start:"const a: i32[] = [1];\nconst b: i32[] = a" ~link:".slice(0, 1)" ~finish:";\nconsole.log(b);\n" links)) "typed";
+    (typed_outcome (linked ~start:"const a: i32[] = [1];\nconst b: i32[] = a" ~link:".slice(0, 1)" ~finish:";\nprint_line(`${b.length}`);\n" links)) "typed";
   let items = size_of 100_000 in
   held_text (Printf.sprintf "a %d-item typed array literal is typed whole" items)
-    (typed_outcome ("const a: i32[] = [" ^ repeated items ~between:", " (fun _ -> "1") ^ "];\nconsole.log(a);\n")) "typed";
+    (typed_outcome ("const a: i32[] = [" ^ repeated items ~between:", " (fun _ -> "1") ^ "];\nprint_line(`${a.length}`);\n")) "typed";
   held_text (Printf.sprintf "a %d-long `&&` chain in a typed program is typed whole" terms)
-    (typed_outcome (linked ~start:"const t: boolean = true;\nconst b: boolean = t" ~link:" && t" ~finish:";\nconsole.log(b);\n" terms)) "typed";
+    (typed_outcome (linked ~start:"const t: boolean = true;\nconst b: boolean = t" ~link:" && t" ~finish:";\nprint_line(`${b}`);\n" terms)) "typed";
   let lines = size_of 60_000 in
   held_text (Printf.sprintf "%d typed declarations are typed whole" lines)
     (typed_outcome (repeated lines ~between:"" (fun n -> Printf.sprintf "let a%d: i32 = %d;\n" n n))) "typed"

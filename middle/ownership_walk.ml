@@ -486,7 +486,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     let handling = match handling with Moved into when argument_hold flow.walk at = Owned -> Handed into | _ -> handling in
     name_used ~name ~slot ~at ~handling flow
   | Template (texts, parts, _) ->
-    let part_handling = if List.exists (fun text -> text <> "") texts then Lent else Kept in
+    let part_handling = if handling = Lent || List.exists (fun text -> text <> "") texts then Lent else Kept in
     List.fold_left (fun flow part -> expression part part_handling flow) flow parts
   | Array_lit (items, _) -> elements items (Moved Stored) flow
   | Object_lit (parts, _) ->
