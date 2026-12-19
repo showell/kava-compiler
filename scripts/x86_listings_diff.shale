@@ -1,4 +1,4 @@
--- budget: steps=50000000 read_bytes=2000000000
+-- budget: steps=400000000 read_bytes=2000000000 arena_bytes=1073741824 change_bytes=4000000000
 -- scripts/x86_listings_diff.shale: every compiled program's x86 listing at
 -- two commits, diffed, so a commit that says x86's code is unchanged can
 -- show it for the whole corpus, not only the runs, the census and fib's hot
@@ -25,6 +25,10 @@
 const WHO = "scripts/x86_listings_diff.shale"
 const WANT = "x86-listings-diff: objdump lists the executables compare_x86_programs wrote"
 const DIFF_LINES = 40
+-- Diffs shown in full; past them a differing program is named alone, so a
+-- change that moves every listing (a runtime routine's addresses) stays
+-- inside the output budget, whose stop would skip the cleanup.
+const DIFFS_SHOWN = 5
 
 -- A side's checkout: a worktree of `rev` under `scratch`, or this one.
 function checkout(rev, scratch, name)
@@ -91,7 +95,7 @@ function compare(from, to, scratch, roots)
         same = same + 1
       else
         differ = differ + 1
-        print("DIFFER " .. key .. "\n" .. d.out)
+        if differ <= DIFFS_SHOWN then print("DIFFER " .. key .. "\n" .. d.out) else print("DIFFER " .. key) end
       end
     end
   end
