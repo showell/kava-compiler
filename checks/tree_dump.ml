@@ -49,6 +49,11 @@ let operator (o : Ast.binary_operator) : string =
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
+let unary (o : Ast.unary_operator) : string =
+  match o with Negate -> "negated" | Plus -> "plus" | Bit_not -> "bit-not" | Not -> "not" | Type_of -> "typeof"
+
+let held_text (h : held) : string = match h with Static c -> Classes.spelling c | Dynamic -> "dynamic"
+
 let logical (o : Ast.logical_operator) : string = match o with And -> "&&" | Or -> "||" | Nullish -> "??"
 
 let step (s : Ast.step) (f : Ast.fixity) : string =
@@ -93,7 +98,7 @@ let local (_ : Program_facts.t) (l : local) : string =
   let ids = Option.value ~default:[] (Hashtbl.find_opt names_seen l.name) in
   if not (List.mem l.local ids) then Hashtbl.replace names_seen l.name (l.local :: ids);
   let shown = if List.length ids > 1 || (ids <> [] && not (List.mem l.local ids)) then l.name ^ "#" ^ string_of_int l.local else l.name in
-  shown ^ ":" ^ match l.cls with Some c -> Classes.spelling c | None -> "?"
+  shown ^ ":" ^ match l.cls with Some h -> held_text h | None -> "?"
 
 let rec value facts (v : value) : doc =
   match v with
@@ -103,6 +108,19 @@ let rec value facts (v : value) : doc =
   | Text t -> text facts t
   | Array a -> array facts a
   | Effect e -> effect facts e
+  | Dynamic d -> dynamic facts d
+
+and dynamic facts (d : dynamic) : doc =
+  match d.form with
+  | Boxed v -> Node ("boxed", [ value facts v ])
+  | Dynamic_common c -> common "dyn" dynamic facts c
+  | Undefined_value -> Leaf "undefined"
+  | Null_value -> Leaf "null"
+  | Dynamic_unary (o, x) -> Node (unary o ^ ":dyn", [ dynamic facts x ])
+  | Dynamic_binary (o, a, b) -> Node (operator o ^ ":dyn", [ dynamic facts a; dynamic facts b ])
+  | Dynamic_logical { operator = o; left; right } -> Node (logical o ^ ":dyn", [ dynamic facts left; part dynamic facts right ])
+  | Dynamic_compound { place = l; operator = o; value = v } -> Node ("compound:dyn " ^ operator o ^ "= " ^ local facts l, [ dynamic facts v ])
+  | Dynamic_step { place = l; step = s; fixity } -> Leaf ("(step:dyn " ^ step s fixity ^ " " ^ local facts l ^ ")")
 
 and part : 'r. (Program_facts.t -> 'r -> doc) -> Program_facts.t -> 'r part -> doc =
  fun print facts p ->
@@ -180,6 +198,7 @@ and number_node facts (n : number) : doc =
   | Number_step { place = l; step = s; fixity } -> Leaf ("(step:num " ^ step s fixity ^ " " ^ local facts l ^ ")")
   | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node facts v ])
   | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map (number_node facts) arguments)
+  | Number_of_dynamic d -> Node ("to-number:dyn", [ dynamic facts d ])
   | Text_read t -> Node ("of-text:num", [ text facts t ])
 
 and boolean facts (b : boolean) : doc =
@@ -190,6 +209,7 @@ and boolean facts (b : boolean) : doc =
   | Integer_truth i -> Node ("truth:int", [ integer facts i ])
   | Number_truth n -> Node ("truth:num", [ number_node facts n ])
   | Text_truth t -> Node ("truth:text", [ text facts t ])
+  | Dynamic_truth d -> Node ("truth:dyn", [ dynamic facts d ])
   | Compared c -> compared facts c
   | Logical { operator = o; left; right } -> Node (logical o, [ boolean facts left; part boolean facts right ])
 
@@ -199,6 +219,7 @@ and compared facts (c : compared) : doc =
   | Booleans_equal { equal; left; right } -> Node ((if equal then "===" else "!==") ^ ":bool", [ boolean facts left; boolean facts right ])
   | Texts_compared (o, a, b) -> Node (operator o ^ ":text", [ text facts a; text facts b ])
   | Numbers_compared (o, a, b) -> Node (operator o ^ ":num", [ number_node facts a; number_node facts b ])
+  | Dynamics_compared (o, a, b) -> Node (operator o ^ ":dyn", [ dynamic facts a; dynamic facts b ])
   | Never_equal { unequal; left; right } -> Node ((if unequal then "never-equal !==" else "never-equal ==="), [ value facts left; value facts right ])
 
 and text facts (t : text) : doc =
@@ -221,6 +242,7 @@ and made facts (m : made) : doc =
   | Of_integer i -> Node ("of-int", [ integer facts i ])
   | Of_boolean b -> Node ("of-bool", [ boolean facts b ])
   | Of_number n -> Node ("of-num", [ number_node facts n ])
+  | Of_dynamic d -> Node ("of-dyn", [ dynamic facts d ])
 
 and array facts (a : array) : doc =
   let kind = "array " ^ Classes.spelling a.form.items in
@@ -240,6 +262,7 @@ let rec statement facts (s : statement) : doc =
   match s with
   | Run p -> Node ("run", [ part value facts p ])
   | Print p -> Node ("print", [ part text facts p ])
+  | Print_dynamic p -> Node ("print:dyn", [ part dynamic facts p ])
   | Declare { local = l; value = v; held; _ } ->
       Node ("declare " ^ local facts l ^ (match held with Some h -> " held " ^ hold h | None -> ""), [ part value facts v ])
   | Text_write { place = l; value = v; old; position } -> Node ("text-write " ^ local facts l ^ " " ^ old_text old ^ "@" ^ place position, [ part text facts v ])
@@ -278,8 +301,8 @@ and block facts (name : string) (b : block) : doc = Node (name ^ " holds " ^ hol
 let function_body facts (f : function_body) : doc =
   let held = Long_lists.map (fun (l, h) -> local facts l ^ " " ^ hold h) f.held_parameters in
   Node
-    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map (fun (p : parameter) -> Classes.spelling p.parameter_class ^ if p.written then " written" else "") f.signature.parameters) ^ "): "
-      ^ (match f.signature.result with Some c -> Classes.spelling c | None -> "void")
+    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map (fun (p : parameter) -> held_text p.parameter_class ^ if p.written then " written" else "") f.signature.parameters) ^ "): "
+      ^ (match f.signature.result with Some h -> held_text h | None -> "void")
       ^ " size " ^ string_of_int f.signature.size ^ (if f.signature.recursive then " recursive" else "")
       ^ " parameters (" ^ words (Long_lists.map (local facts) f.parameters) ^ ") held [" ^ String.concat ", " held ^ "]",
       [ block facts "body" f.body ] )

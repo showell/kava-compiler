@@ -111,10 +111,14 @@ let token_before state (position : position) =
   | Some index -> (Tokens.get state.tokens (Tokens.previous index)).position
   | None -> invalid_arg (Printf.sprintf "Typing_state.token_before: no token starts at line %d, column %d" position.line position.column)
 
+let is_untyped_code state : bool =
+  match state.frames with { result = Typing_shapes.Untyped_result; _ } :: _ -> true | _ :: _ -> false | [] -> not state.is_typed_program
+
 let add_operation_shape state operation position (known : Known.known) =
   match known with
   | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
-  | Unknown { why; _ } when position.origin = Lexer.Written -> state.facts <- Typing_facts.unknown_added state.facts { operation; position } why
+  | Unknown { why; _ } when position.origin = Lexer.Written && is_untyped_code state ->
+      state.facts <- Typing_facts.unknown_added state.facts { operation; position } why
   | Unknown _ | Literal | Unassigned -> ()
 
 let add_literal_shape state position (known : Known.known) =

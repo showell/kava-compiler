@@ -2103,7 +2103,7 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
     | Void_result -> Void
     | Untyped_result -> if is_body_valueless state definition.statements then Void else Untyped
   in
-  state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
+  state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result; typed_code = signature.result <> Untyped_result };
   state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
   let outer_narrowed = state.narrowed in
   state.narrowed <- Typing_narrowing.B.empty;

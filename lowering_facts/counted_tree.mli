@@ -1,9 +1,11 @@
 open Ast
 
+type held = Static of Classes.t | Dynamic
+
 type local = {
   local : int;
   name : string;
-  cls : Classes.t option;
+  cls : held option;
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -22,13 +24,13 @@ type exit = Break_to of int | Continue_to of int
 
 type key
 
-type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position; written : bool }
+type parameter = { parameter_class : held; parameter_at : Lexer.source_position; written : bool }
 
 type func = {
   func : int;
   name : string;
   parameters : parameter list;
-  result : Classes.t option;
+  result : held option;
   size : int;
   recursive : bool;
   defined_at : Lexer.source_position;
@@ -64,7 +66,9 @@ and array = array_form node
 
 and effect = effect_form node
 
-and value = Integer of integer | Number of number | Boolean of boolean | Text of text | Array of array | Effect of effect
+and dynamic = dynamic_form node
+
+and value = Integer of integer | Number of number | Boolean of boolean | Text of text | Array of array | Effect of effect | Dynamic of dynamic
 
 and 'form common =
   | Read of local
@@ -105,6 +109,7 @@ and number_form =
   | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
+  | Number_of_dynamic of dynamic
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -115,6 +120,7 @@ and boolean_form =
   | Number_truth of number
   | Text_truth of text
   | Compared of compared
+  | Dynamic_truth of dynamic
   | Logical of { operator : logical_operator; left : boolean; right : boolean part }
 
 and compared =
@@ -123,6 +129,7 @@ and compared =
   | Texts_compared of binary_operator * text * text
   | Numbers_compared of binary_operator * number * number
   | Never_equal of { unequal : bool; left : value; right : value }
+  | Dynamics_compared of binary_operator * dynamic * dynamic
 
 and text_form =
   | Constant_text of string
@@ -138,7 +145,7 @@ and slice_end = Literal_end of int64 | Integer_end of integer
 
 and piece = Text_piece of text | Made of made
 
-and made = Of_integer of integer | Of_boolean of boolean | Of_number of number
+and made = Of_integer of integer | Of_boolean of boolean | Of_number of number | Of_dynamic of dynamic
 
 and array_form = { items : Classes.t; made : array_made }
 
@@ -146,11 +153,23 @@ and array_made = Array_common of array_form common | Array_literal of value list
 
 and effect_form = Effect_call of { site : call_site; arguments : value list; passing : passing list }
 
+and dynamic_form =
+  | Boxed of value
+  | Dynamic_common of dynamic_form common
+  | Undefined_value
+  | Null_value
+  | Dynamic_unary of unary_operator * dynamic
+  | Dynamic_binary of binary_operator * dynamic * dynamic
+  | Dynamic_logical of { operator : logical_operator; left : dynamic; right : dynamic part }
+  | Dynamic_compound of { place : local; operator : binary_operator; value : dynamic }
+  | Dynamic_step of { place : local; step : step; fixity : fixity }
+
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
 type statement =
   | Run of value part
   | Print of text part
+  | Print_dynamic of dynamic part
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }

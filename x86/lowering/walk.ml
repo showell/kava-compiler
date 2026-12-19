@@ -176,6 +176,10 @@ let class_of_class (c : Classes.t) : Ir.register_class option =
   | Array item when item_layout item <> None -> Some Reference_class
   | Array _ | Record _ | Map _ | Set _ -> None
 
+let dynamic_refusal = "a dynamic value (x86 folds Dynamic in column 1's last commit, q283)"
+
+let class_of_held (h : Counted_tree.held) : Ir.register_class option = match h with Static c -> class_of_class c | Dynamic -> None
+
 let array_layout (a : Counted_tree.array) : Ir.item_layout * Ir.register_class =
   match item_layout a.form.items with
   | Some l -> l
@@ -360,6 +364,7 @@ let rec value ctx (v : Counted_tree.value) : value =
   | Text e -> Value (References, text ctx e)
   | Array e -> Value (References, array ctx e)
   | Effect _ -> refuse "a value of a function with no result" ctx.place
+  | Dynamic _ -> refuse dynamic_refusal ctx.place
 
 and discarded ctx (v : Counted_tree.value) =
   match v with Effect e -> effect_call ctx e | v -> ignore (value ctx v)
@@ -563,6 +568,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
       number ctx a
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
   | Text_read s -> Ir.double_of_text ctx.ir (text ctx s)
+  | Number_of_dynamic _ -> refuse dynamic_refusal (Some (node_place e))
 
 and double_operation (operator : binary_operator) : Ir.double_arithmetic =
   match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide
@@ -586,6 +592,7 @@ and boolean ctx (e : Counted_tree.boolean) : Ir.boolean =
   | Text_truth x -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (text ctx x)) (Immediate 0l)
   | Compared c -> compared ctx c
   | Logical { operator; left; right } -> logical ctx operator left right
+  | Dynamic_truth _ -> refuse dynamic_refusal (Some (node_place e))
 
 and compared ctx (c : Counted_tree.compared) : Ir.boolean =
   match c with
@@ -612,6 +619,7 @@ and compared ctx (c : Counted_tree.compared) : Ir.boolean =
       let a = kept ctx Doubles (number ctx left) ~later:(Counted_tree.writes right) in
       let b = number ctx right in
       Ir.double_compare ctx.ir (ir_comparison operator) a b
+  | Dynamics_compared _ -> refuse dynamic_refusal ctx.place
 
 and text ctx (e : Counted_tree.text) : Ir.reference =
   placed ctx e;
@@ -664,6 +672,7 @@ and piece ?later ctx (p : Counted_tree.piece) : Ir.reference * bool =
   | Made (Of_integer x) -> (Ir.integer_text ctx.ir (as_integer ctx (kept ctx Integers (integer ctx x) ~later)), true)
   | Made (Of_boolean x) -> (Ir.boolean_text ctx.ir (kept ctx Booleans (boolean ctx x) ~later), false)
   | Made (Of_number x) -> (number_text ctx (kept ctx Doubles (number ctx x) ~later), true)
+  | Made (Of_dynamic _) -> refuse dynamic_refusal ctx.place
 
 and called ctx (f : callee) (arguments : Counted_tree.value list) : Ir.register option =
   let values = evaluated_in_order ctx arguments in
@@ -890,7 +899,8 @@ and tested ctx test ~negated =
 
 and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.value Counted_tree.part) (held : Counted_tree.hold option) position =
   let local_id = declared_local.local in
-      match Option.bind declared_local.cls class_of_class with
+      match Option.bind declared_local.cls class_of_held with
+      | None when declared_local.cls = Some Dynamic -> refuse dynamic_refusal (Some position)
       | Some _ when Hashtbl.mem ctx.globals (local_id) -> (
           match part_value ctx initial with Value (l, v) -> stored ctx l local_id v position)
       | Some Integer_class ->
@@ -939,6 +949,7 @@ and statement ctx (s : Counted_tree.statement) =
   | Print p ->
       Ir.print_line ctx.ir (text ctx p.run);
       temporaries_dropped ctx p.then_dropped
+  | Print_dynamic _ -> refuse dynamic_refusal ctx.place
   | Run p -> effect ctx p
   | Declare { local; value; held; position } -> declared ctx local value held position
   | Text_write { place = { local = local_id; _ }; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx References local_id (parted ctx text value) position
@@ -1143,8 +1154,9 @@ let declared_callee (f : Counted_tree.func) : callee =
   let parameters =
     Long_lists.map
       (fun (p : Counted_tree.parameter) ->
-        match class_of_class p.parameter_class with
+        match class_of_held p.parameter_class with
         | Some r -> r
+        | None when p.parameter_class = Dynamic -> refuse dynamic_refusal (Some p.parameter_at)
         | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them" (Some p.parameter_at))
       f.parameters
   in
@@ -1152,8 +1164,9 @@ let declared_callee (f : Counted_tree.func) : callee =
     match f.result with
     | None -> None
     | Some c -> (
-        match class_of_class c with
+        match class_of_held c with
         | Some r -> Some r
+        | None when c = Dynamic -> refuse dynamic_refusal (Some f.defined_at)
         | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them" (Some f.defined_at))
   in
   { label = f.name; parameters; result }
@@ -1170,7 +1183,7 @@ let program ~(census : Trap_census.census) ~(inlining : Inline_decisions.t) ~fun
   let words =
     List.filter_map
       (fun (l : Counted_tree.local) ->
-        match Option.bind l.cls class_of_class with
+        match Option.bind l.cls class_of_held with
         | Some c ->
             let key = l.local in
             let word = Printf.sprintf "%s.word%d" l.name key in

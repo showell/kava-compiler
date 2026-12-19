@@ -2718,8 +2718,8 @@ let () =
       in
       Typing_facts.Position_map.fold (fun p why rows -> rows ^ Printf.sprintf "binding %s %s; " (at p) (Typing_texts.reason why)) facts.unknown_bindings sites
   in
-  same "an untyped function's values: each unknown site and local with its reason"
+  same "an untyped function's values: each unknown site and local with its reason (the typed top level's call of it states none)"
     (unknown_rows "function show(a, b) {\n  const t = a + b;\n  print_line(`${t} ${-a}`);\n}\nconst z: i64 = 1;\nshow(z, 2);\n")
-    "site 2:15 is a parameter with no type; site 3:22 has no known type; site 3:13 has no known type: it is a builtin's answer; site 6:5 is a call of `show`, whose body returns no value; binding 2:9 is a parameter with no type; ";
-  same "near miss: typed code states no unknown value, only print_line's answer, a statement's"
-    (unknown_rows "const z: i64 = 1;\nconst y: i64 = z + 2;\nprint_line(`${y}`);\n") "site 3:11 has no known type: it is a builtin's answer; "
+    "site 2:15 is a parameter with no type; site 3:22 has no known type; site 3:13 has no known type: it is a builtin's answer; binding 2:9 is a parameter with no type; ";
+  same "near miss: typed code states no unknown, not even print_line's answer"
+    (unknown_rows "const z: i64 = 1;\nconst y: i64 = z + 2;\nprint_line(`${y}`);\n") ""

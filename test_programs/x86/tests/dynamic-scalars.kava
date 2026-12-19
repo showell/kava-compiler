@@ -1,0 +1,40 @@
+// Untyped functions in a typed program: a parameter with no type is
+// dynamic, and so is what is computed from it, a local it starts and a
+// result that returns one, through a call too (docs/BAND.md, gradual
+// typing); a conditional whose arms differ is dynamic. The band builds
+// each as Dynamic, boxing a typed value where it enters; x86 refuses a
+// dynamic value until column 1's fold.
+function show(a, b) {
+  const sum = a + b;
+  print_line(`${sum} ${a - b} ${-a} ${a === b} ${a < b} ${!a}`);
+  print_line(sum);
+  return sum;
+}
+function either(a, b) {
+  if (a) return a || b;
+  return b && a;
+}
+function counted(a) {
+  let n = a;
+  n += 2;
+  n++;
+  return n * Math.floor(a);
+}
+function same(a) {
+  return a;
+}
+function passed(a) {
+  return same(a);
+}
+function pick(c) {
+  return c ? 1 : "s";
+}
+function main(z) {
+  show(z, 2);
+  show("x", 1);
+  show(true, 0.5);
+  print_line(`${show(null, undefined)} ${either(0, "y")} ${either("a", 2)} ${counted(2.5)}`);
+  print_line(`${passed(z)} ${pick(z)} ${pick(0)}`);
+}
+const one: i64 = 1;
+main(one);

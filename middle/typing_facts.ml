@@ -23,7 +23,7 @@ type parameter = { name : string; position : position; shape : Kava_types.shape 
 
 type result = Value of Kava_types.shape | Void | Untyped
 
-type signature = { name : string option; position : position; parameters : parameter list; result : result }
+type signature = { name : string option; position : position; parameters : parameter list; result : result; typed_code : bool }
 
 let result_shape = function Value shape -> Some shape | Void | Untyped -> None
 

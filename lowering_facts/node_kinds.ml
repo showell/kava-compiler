@@ -17,6 +17,7 @@ let site_kind (facts : Program_facts.t) operation position ~what ~expected =
   else
     let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
+    | None when Typing_facts.Site_map.mem site facts.typing.unknown_sites -> None
     | None -> Facts_refusal.refuse ~at:position (what ^ " typing proves no shape for")
     | Some shape -> (
         let proved = Value_kind.of_shape shape in

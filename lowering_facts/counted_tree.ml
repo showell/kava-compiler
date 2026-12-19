@@ -1,9 +1,11 @@
 open Ast
 
+type held = Static of Classes.t | Dynamic
+
 type local = {
   local : int;
   name : string;
-  cls : Classes.t option;
+  cls : held option;
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -22,13 +24,13 @@ type exit = Break_to of int | Continue_to of int
 
 type key = Ast.expression
 
-type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position; written : bool }
+type parameter = { parameter_class : held; parameter_at : Lexer.source_position; written : bool }
 
 type func = {
   func : int;
   name : string;
   parameters : parameter list;
-  result : Classes.t option;
+  result : held option;
   size : int;
   recursive : bool;
   defined_at : Lexer.source_position;
@@ -64,7 +66,9 @@ and array = array_form node
 
 and effect = effect_form node
 
-and value = Integer of integer | Number of number | Boolean of boolean | Text of text | Array of array | Effect of effect
+and dynamic = dynamic_form node
+
+and value = Integer of integer | Number of number | Boolean of boolean | Text of text | Array of array | Effect of effect | Dynamic of dynamic
 
 and 'form common =
   | Read of local
@@ -105,6 +109,7 @@ and number_form =
   | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
+  | Number_of_dynamic of dynamic
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -115,6 +120,7 @@ and boolean_form =
   | Number_truth of number
   | Text_truth of text
   | Compared of compared
+  | Dynamic_truth of dynamic
   | Logical of { operator : logical_operator; left : boolean; right : boolean part }
 
 and compared =
@@ -123,6 +129,7 @@ and compared =
   | Texts_compared of binary_operator * text * text
   | Numbers_compared of binary_operator * number * number
   | Never_equal of { unequal : bool; left : value; right : value }
+  | Dynamics_compared of binary_operator * dynamic * dynamic
 
 and text_form =
   | Constant_text of string
@@ -138,7 +145,7 @@ and slice_end = Literal_end of int64 | Integer_end of integer
 
 and piece = Text_piece of text | Made of made
 
-and made = Of_integer of integer | Of_boolean of boolean | Of_number of number
+and made = Of_integer of integer | Of_boolean of boolean | Of_number of number | Of_dynamic of dynamic
 
 and array_form = { items : Classes.t; made : array_made }
 
@@ -146,11 +153,23 @@ and array_made = Array_common of array_form common | Array_literal of value list
 
 and effect_form = Effect_call of { site : call_site; arguments : value list; passing : passing list }
 
+and dynamic_form =
+  | Boxed of value
+  | Dynamic_common of dynamic_form common
+  | Undefined_value
+  | Null_value
+  | Dynamic_unary of unary_operator * dynamic
+  | Dynamic_binary of binary_operator * dynamic * dynamic
+  | Dynamic_logical of { operator : logical_operator; left : dynamic; right : dynamic part }
+  | Dynamic_compound of { place : local; operator : binary_operator; value : dynamic }
+  | Dynamic_step of { place : local; step : step; fixity : fixity }
+
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
 type statement =
   | Run of value part
   | Print of text part
+  | Print_dynamic of dynamic part
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
@@ -209,7 +228,8 @@ type builder = {
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
   mutable root : Ast.expression option;
-  mutable returns : Classes.t option;
+  mutable returns : held option;
+  mutable untyped_code : bool;
 }
 
 let fresh b =
@@ -242,7 +262,11 @@ let local b name binding : local =
   match Program_facts.Binding_table.find_opt b.locals binding with
   | Some l -> l
   | None ->
-      let cls = Option.bind (Program_facts.binding_shape b.facts binding) Classes.of_shape in
+      let cls : held option =
+        match Option.bind (Program_facts.binding_shape b.facts binding) Classes.of_shape with
+        | Some c -> Some (Static c)
+        | None -> if Program_facts.binding_unknown b.facts binding <> None then Some Dynamic else None
+      in
       let l = { local = Program_facts.Binding_table.length b.locals; name; cls } in
       Program_facts.Binding_table.replace b.locals binding l;
       l
@@ -309,7 +333,7 @@ let callee_text (callee : Ast.expression) : string =
 
 let other_expression = "an expression other than an integer's or a boolean's"
 
-type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class
+type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class | Dynamic_class
 
 let of_kind (k : Value_kind.t option) : class_ option =
   match k with
@@ -330,8 +354,45 @@ let builtin_built (e : Ast.expression) =
       refuse (callee_text callee) (Some at)
   | _ -> ()
 
+let is_dynamic_local b binding : bool =
+  match Program_facts.Binding_table.find_opt b.locals binding with
+  | Some { cls = Some Dynamic; _ } -> true
+  | Some _ -> false
+  | None -> Program_facts.binding_unknown b.facts binding <> None
+
+let program_function b binding : func option = Program_facts.Binding_table.find_opt b.funcs binding
+
+let rec stated_dynamic (facts : Program_facts.t) ~untyped_code ~local_dynamic ~call_dynamic (e : Ast.expression) : bool =
+  let stated operation position = untyped_code && Program_facts.site_unknown facts operation position <> None in
+  let again = stated_dynamic facts ~untyped_code ~local_dynamic ~call_dynamic in
+  match e with
+  | Undefined | Null -> untyped_code
+  | Name (_, Local { binding; _ }, _) -> local_dynamic binding
+  | Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ } -> local_dynamic binding
+  | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.Binding_table.mem facts.functions binding -> call_dynamic binding
+  | Binary { operator; _ } when Node_kinds.is_comparison operator -> false
+  | Binary { position; _ } -> stated Binary_operation position
+  | Unary { operator = Negate | Plus | Bit_not; position; _ } -> stated Unary_operation position
+  | Call { position; _ } -> stated Call position
+  | Logical ((And | Or), left, right) -> again left || again right
+  | Conditional (_, yes, no) -> again yes || again no || (untyped_code && arms_differ facts yes no)
+  | _ -> false
+
+and arms_differ facts yes no : bool =
+  let is_numeric (k : Value_kind.t) : bool = match k with Integer | Number -> true | _ -> false in
+  let arm (e : Ast.expression) : Value_kind.t option =
+    match Node_kinds.natural facts e with Some k -> Some k | None when number_shaped facts e -> Some Value_kind.Number | None -> None
+  in
+  match arm yes, arm no with Some a, Some b -> (not (Value_kind.equal a b)) && not (is_numeric a && is_numeric b) | _ -> false
+
+let is_dynamic b (e : Ast.expression) : bool =
+  let call_dynamic binding = match program_function b binding with Some { result = Some Dynamic; _ } -> true | _ -> false in
+  stated_dynamic b.facts ~untyped_code:b.untyped_code ~local_dynamic:(is_dynamic_local b) ~call_dynamic e
+
 let classified b (e : Ast.expression) : class_ option =
   builtin_built e;
+  if is_dynamic b e then Some Dynamic_class
+  else
   match Node_kinds.natural b.facts e with
   | Some _ as k -> of_kind k
   | None when number_shaped b.facts e -> Some Number_class
@@ -366,14 +427,20 @@ let rec value b (e : Ast.expression) : value =
   | Some Text_class -> Text (text_node b e)
   | Some (Array_class items) -> Array (array_node b items e)
   | Some Effect_class -> Effect (effect_node b e)
+  | Some Dynamic_class -> Dynamic (dynamic_node b e)
   | None -> unbuilt e
 
-and slotted b ~(widens : bool) (e : Ast.expression) : value = if widens then Number (number b e) else value b e
+and slotted b ~(into : held option) (e : Ast.expression) : value =
+  match into with
+  | Some Dynamic -> Dynamic (dynamic b e)
+  | Some (Static _) when classified b e = Some Dynamic_class -> refuse "a dynamic value in a typed place (typing refuses it first)" (Ast_places.expression_place e)
+  | Some (Static Classes.Number) -> Number (number b e)
+  | _ -> value b e
 
 and passed b (callee : func) (given : Ast.element list) : value list =
   let given = singles "a call with a spread argument" given in
   if List.length callee.parameters <> List.length given then Long_lists.map (value b) given
-  else Long_lists.map (fun ((p : parameter), x) -> slotted b ~widens:(p.parameter_class = Classes.Number) x) (Long_lists.combine callee.parameters given)
+  else Long_lists.map (fun ((p : parameter), x) -> slotted b ~into:(Some p.parameter_class) x) (Long_lists.combine callee.parameters given)
 
 and listed_site b (e : Ast.expression) : call_site =
   match Program_facts.Node_table.find_opt b.sites e with Some s -> s | None -> failwith "kava bug: a call of a program function its body never listed"
@@ -404,12 +471,14 @@ and integer b (e : Ast.expression) : integer =
   match classified b e with
   | Some Integer_class -> integer_node b e
   | Some Number_class -> refuse "a number (f64) operation" (Ast_places.expression_place e)
+  | Some Dynamic_class -> refuse "an integer of a dynamic value (a conversion to an integer comes with the first site that needs one)" (Ast_places.expression_place e)
   | _ -> refuse "an operation on something other than integers" (Ast_places.expression_place e)
 
 and number b (e : Ast.expression) : number =
   match classified b e with
   | Some Number_class -> number_node b e
   | Some Integer_class -> node e (Widened (integer_node b e))
+  | Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b e))
   | _ -> refuse "a number (f64) operation on something other than a number or an integer" (Ast_places.expression_place e)
 
 and boolean b (e : Ast.expression) : boolean =
@@ -433,6 +502,7 @@ and test b (e : Ast.expression) : boolean =
   | Some Integer_class -> node e (Integer_truth (integer_node b e))
   | Some Number_class -> node e (Number_truth (number_node b e))
   | Some Text_class -> node e (Text_truth (text_node b e))
+  | Some Dynamic_class -> node e (Dynamic_truth (dynamic_node b e))
   | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (Ast_places.expression_place e)
 
 and part : 'run. builder -> (Ast.expression -> 'run) -> Ast.expression -> 'run part =
@@ -450,6 +520,7 @@ and piece b (e : Ast.expression) : piece =
   | Some Integer_class -> Made (Of_integer (integer_node b e))
   | Some Boolean_class -> Made (Of_boolean (boolean_node b e))
   | Some Number_class -> Made (Of_number (number_node b e))
+  | Some Dynamic_class -> Made (Of_dynamic (dynamic_node b e))
   | None -> unbuilt e
   | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (Ast_places.expression_place e)
 
@@ -554,7 +625,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
-          node e (Pushed { array; value = slotted b ~widens:(array.form.items = Classes.Number) x })
+          node e (Pushed { array; value = slotted b ~into:(Some (Static array.form.items)) x })
       | _ -> unbuilt e)
 
 and number_node b (e : Ast.expression) : number =
@@ -597,6 +668,10 @@ and boolean_node b (e : Ast.expression) : boolean =
       match e with
       | Boolean v -> node e (Boolean_constant v)
       | Unary { operator = Not; operand; _ } -> node e (Not (test b operand))
+      | Binary { operator; left; right; _ }
+        when Node_kinds.is_comparison operator && (classified b left = Some Dynamic_class || classified b right = Some Dynamic_class) ->
+          let l = dynamic b left in
+          node e (Compared (Dynamics_compared (operator, l, dynamic b right)))
       | Binary { operator; left; right; position; _ } when Node_kinds.is_comparison operator -> (
           match Node_kinds.compared b.facts ~operator left right with
           | Compared Value_kind.Integer ->
@@ -681,7 +756,7 @@ and array_node b items (e : Ast.expression) : array =
       | Some c -> array_made (Array_common c)
       | None -> (
           match e with
-          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b ~widens:(items = Classes.Number)) (singles "an array literal with a spread" elements)))
+          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b ~into:(Some (Static items))) (singles "an array literal with a spread" elements)))
           | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> array_made Program_arguments
           | _ -> unbuilt e))
 
@@ -692,6 +767,32 @@ and effect_node b (e : Ast.expression) : effect =
       let arguments_built = passed b site.callee arguments in
       node e (Effect_call { site; arguments = arguments_built; passing = passing b binding arguments })
   | _ -> unbuilt e
+
+and dynamic b (e : Ast.expression) : dynamic =
+  match classified b e with Some Dynamic_class -> dynamic_node b e | Some _ -> node e (Boxed (value b e)) | None -> unbuilt e
+
+and dynamic_node b (e : Ast.expression) : dynamic =
+  match common b (dynamic b) e with
+  | Some c -> node e (Dynamic_common c)
+  | None -> (
+      match e with
+      | Undefined -> node e Undefined_value
+      | Null -> node e Null_value
+      | Unary { operator = (Negate | Plus | Bit_not) as operator; operand; _ } -> node e (Dynamic_unary (operator, dynamic b operand))
+      | Binary { operator; left; right; _ } ->
+          let l = dynamic b left in
+          node e (Dynamic_binary (operator, l, dynamic b right))
+      | Logical (((And | Or) as operator), left, right) ->
+          let l = dynamic b left in
+          node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
+      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
+          node e (Dynamic_compound { place = local b name binding; operator; value = dynamic b value })
+      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Dynamic_step { place = local b name binding; step; fixity })
+      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+          math_method key at;
+          let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
+          node e (Boxed (Number (node e (Number_math { name = key; arguments }))))
+      | _ -> unbuilt e)
 
 let opened b = b.blocks <- ref [] :: b.blocks
 
@@ -766,6 +867,8 @@ and spanned : 'a. builder -> Ast.statement -> (span option -> 'a) -> 'a =
 
 and statement b (s : Ast.statement) : statement list =
   match s with
+  | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee && classified b printed = Some Dynamic_class ->
+      [ Print_dynamic (part b (dynamic b) printed) ]
   | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
   | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
   | Expression (Assign { target = To_name (name, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e name binding ]
@@ -779,7 +882,7 @@ and statement b (s : Ast.statement) : statement list =
           | Leaf (To_name (_, Local { binding; _ }, _)), Some _ when Constant_bindings.top_constant b.facts.constant_bindings binding <> None -> []
           | Leaf (To_name (name, Local { binding; _ }, _)), Some init ->
               let declared = local b name binding in
-              let value = part b (slotted b ~widens:(declared.cls = Some Classes.Number)) init in
+              let value = part b (slotted b ~into:declared.cls) init in
               let held =
                 if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
                   let h = Hold (fresh b) in
@@ -885,7 +988,7 @@ and statement b (s : Ast.statement) : statement list =
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]
   | Return Undefined -> [ Return { value = None; releases = releases b ~depth:0 } ]
   | Return e ->
-      let value = part b (slotted b ~widens:(b.returns = Some Classes.Number)) e in
+      let value = part b (slotted b ~into:b.returns) e in
       [ Return { value = Some value; releases = releases b ~depth:0 } ]
   | Empty -> []
   | Function_declaration { slot = Local { binding; _ }; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> []
@@ -905,9 +1008,21 @@ let call_sites b (statements : Ast.statement list) : call_site list =
 let function_body b (binding, (f : Program_facts.top_function)) : function_body =
   let definition = f.definition in
   let signature = Program_facts.Binding_table.find b.funcs binding in
-  let parameters = Long_lists.mapi (fun i (p : parameter_name) -> local b p.name (Binding.nth definition.base i)) definition.parameters.names in
+  let parameters =
+    Long_lists.mapi
+      (fun i ((p : parameter_name), (given : parameter)) ->
+        let binding = Binding.nth definition.base i in
+        match given.parameter_class with
+        | Dynamic ->
+            let l = { local = Program_facts.Binding_table.length b.locals; name = p.name; cls = Some Dynamic } in
+            Program_facts.Binding_table.replace b.locals binding l;
+            l
+        | Static _ -> local b p.name binding)
+      (Long_lists.combine definition.parameters.names signature.parameters)
+  in
   let calls = call_sites b definition.statements in
   b.returns <- signature.result;
+  b.untyped_code <- (match f.signature with Some { typed_code; _ } -> not typed_code | None -> false);
   opened b;
   let held_parameters =
     List.filter_map
@@ -921,6 +1036,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
       (Long_lists.mapi (fun i p -> (p, Binding.nth definition.base i)) parameters)
   in
   let inner = statements b definition.statements in
+  b.untyped_code <- false;
   { signature; parameters; held_parameters; body = closed b inner; calls }
 
 let top_functions (facts : Program_facts.t) : (Binding.t * Program_facts.top_function) list =
@@ -937,6 +1053,19 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Text x -> text x
     | Array x -> array x
     | Effect { form = Effect_call { arguments; _ }; _ } -> List.iter value arguments
+    | Dynamic x -> dynamic x
+  and dynamic (e : dynamic) =
+    match e.form with
+    | Boxed v -> value v
+    | Dynamic_common c -> common dynamic c
+    | Undefined_value | Null_value | Dynamic_step _ -> ()
+    | Dynamic_unary (_, x) | Dynamic_compound { value = x; _ } -> dynamic x
+    | Dynamic_binary (_, l, r) ->
+        dynamic l;
+        dynamic r
+    | Dynamic_logical { left; right; _ } ->
+        dynamic left;
+        dynamic right.run
   and common : 'form. ('form node -> unit) -> 'form common -> unit =
    fun visit c ->
     match c with
@@ -986,6 +1115,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
         number r
     | Number_math { arguments; _ } -> List.iter number arguments
     | Text_read t -> text t
+    | Number_of_dynamic x -> dynamic x
   and boolean (e : boolean) =
     match e.form with
     | Boolean_constant _ -> ()
@@ -994,6 +1124,10 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Integer_truth x -> integer x
     | Number_truth x -> number x
     | Text_truth x -> text x
+    | Dynamic_truth x -> dynamic x
+    | Compared (Dynamics_compared (_, l, r)) ->
+        dynamic l;
+        dynamic r
     | Compared (Integers_compared (_, l, r)) ->
         integer l;
         integer r
@@ -1033,7 +1167,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
         text separator
   and slice_end (s : slice_end) = match s with Literal_end _ -> () | Integer_end x -> integer x
   and piece (p : piece) = match p with Text_piece x -> text x | Made m -> made m
-  and made (m : made) = match m with Of_integer x -> integer x | Of_boolean x -> boolean x | Of_number x -> number x
+  and made (m : made) = match m with Of_integer x -> integer x | Of_boolean x -> boolean x | Of_number x -> number x | Of_dynamic x -> dynamic x
   and array (e : array) =
     match e.form.made with
     | Array_common c -> common array c
@@ -1045,6 +1179,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
     match s with
     | Run p | Declare { value = p; _ } -> value p.run
     | Print p | Text_write { value = p; _ } -> text p.run
+    | Print_dynamic p -> dynamic p.run
     | Text_append { right; _ } -> piece right
     | If { test; yes; no; _ } ->
         boolean test.run;
@@ -1105,11 +1240,28 @@ let value_writes (v : value) : bool =
   | Text e -> writes e
   | Array e -> writes e
   | Effect e -> writes e
+  | Dynamic e -> writes e
 
 let piece_writes (p : piece) : bool =
-  match p with Text_piece e -> writes e | Made (Of_integer e) -> writes e | Made (Of_boolean e) -> writes e | Made (Of_number e) -> writes e
+  match p with Text_piece e -> writes e | Made (Of_integer e) -> writes e | Made (Of_boolean e) -> writes e | Made (Of_number e) -> writes e | Made (Of_dynamic e) -> writes e
 
-let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_function)) : func =
+let rec returns_one (gives : Ast.expression -> bool) (statements : Ast.statement list) : bool = List.exists (statement_returns_one gives) statements
+
+and statement_returns_one gives (s : Ast.statement) : bool =
+  match s with
+  | Return Undefined -> false
+  | Return e -> gives e
+  | If (_, yes, no) -> statement_returns_one gives yes || statement_returns_one gives no
+  | While { body; _ } | For { body; _ } | For_of { body; _ } | Labelled (_, body) -> statement_returns_one gives body
+  | Block_statement { statements; _ } -> returns_one gives statements
+  | Switch { cases; _ } -> List.exists (fun (c : Ast.case) -> returns_one gives c.statements) cases
+  | Try { block; handler; finalizer } ->
+      returns_one gives block.statements
+      || (match handler with Some clause -> returns_one gives clause.body.statements | None -> false)
+      || (match finalizer with Some final -> returns_one gives final.statements | None -> false)
+  | _ -> false
+
+let func_record (facts : Program_facts.t) (graph : Call_graph.t) ~call_dynamic i (binding, (f : Program_facts.top_function)) : func =
   let definition = f.definition in
   let position = Some definition.position in
   (match definition.parameters.binding with
@@ -1122,15 +1274,28 @@ let func_record (graph : Call_graph.t) i (binding, (f : Program_facts.top_functi
   let parameters =
     Long_lists.mapi
       (fun i ((p : Typing_facts.parameter), (name : parameter_name)) ->
-        match Option.bind p.shape Classes.of_shape with
-        | Some c -> { parameter_class = c; parameter_at = name.position; written = Program_facts.Binding_table.mem written (Binding.nth definition.base i) }
-        | None -> refuse "a parameter of no class (untyped, a bigint or a class instance)" (Some name.position))
+        let written = Program_facts.Binding_table.mem written (Binding.nth definition.base i) in
+        match p.shape with
+        | None -> { parameter_class = Dynamic; parameter_at = name.position; written }
+        | Some shape -> (
+            match Classes.of_shape shape with
+            | Some c -> { parameter_class = Static c; parameter_at = name.position; written }
+            | None -> refuse "a parameter of no class (a bigint or a class instance)" (Some name.position)))
       (Long_lists.combine signature.parameters definition.parameters.names)
   in
-  let result =
+  let result : held option =
     match signature.result with
-    | Void | Untyped -> None
-    | Value shape -> ( match Classes.of_shape shape with Some c -> Some c | None -> refuse "a function's result of no class (a bigint or a class instance)" position)
+    | Void -> None
+    | Untyped ->
+        let untyped_parameters =
+          List.filter_map
+            (fun (b, (p : Typing_facts.parameter)) -> if p.shape = None then Some b else None)
+            (Long_lists.combine (Long_lists.mapi (fun i _ -> Binding.nth definition.base i) definition.parameters.names) signature.parameters)
+        in
+        let local_dynamic binding = List.mem binding untyped_parameters || Program_facts.binding_unknown facts binding <> None in
+        let gives = stated_dynamic facts ~untyped_code:true ~local_dynamic ~call_dynamic in
+        if returns_one gives definition.statements then Some Dynamic else None
+    | Value shape -> ( match Classes.of_shape shape with Some c -> Some (Static c) | None -> refuse "a function's result of no class (a bigint or a class instance)" position)
   in
   let recursive = match Call_graph.unit_of_binding graph binding with Some u -> graph.recursive_by_unit.(u) | None -> failwith "kava bug: a top-level function with no unit" in
   { func = i; name = definition.name; parameters; result; size = Inlining.source_size definition.statements; recursive; defined_at = definition.position }
@@ -1139,8 +1304,29 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
   match
     let graph = Call_graph.of_program facts read.compilers_tree in
     let funcs = Program_facts.Binding_table.create 16 in
-    List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record graph i top)) (top_functions facts);
-    let b = { facts; funcs; graph; sites = Program_facts.Node_table.create 64; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
+    List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record facts graph ~call_dynamic:(fun _ -> false) i top)) (top_functions facts);
+    let call_dynamic callee = match Program_facts.Binding_table.find_opt funcs callee with Some { result = Some Dynamic; _ } -> true | _ -> false in
+    let untyped_voids () =
+      List.filter_map
+        (fun (i, ((binding, (f : Program_facts.top_function)) as top)) ->
+          match f.signature, Program_facts.Binding_table.find_opt funcs binding with
+          | Some { result = Untyped; _ }, Some { result = None; _ } -> Some (i, top)
+          | _ -> None)
+        (Long_lists.mapi (fun i top -> (i, top)) (top_functions facts))
+    in
+    let rec settled () =
+      let grown =
+        List.filter_map
+          (fun (i, ((binding, _) as top)) ->
+            let again = func_record facts graph ~call_dynamic i top in
+            if again.result = Some Dynamic then Some (binding, again) else None)
+          (untyped_voids ())
+      in
+      List.iter (fun (binding, f) -> Program_facts.Binding_table.replace funcs binding f) grown;
+      if grown <> [] then settled ()
+    in
+    settled ();
+    let b = { facts; funcs; graph; sites = Program_facts.Node_table.create 64; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; root = None; returns = None; untyped_code = false } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     let entry_calls = call_sites b read.compilers_tree.statements in
     opened b;

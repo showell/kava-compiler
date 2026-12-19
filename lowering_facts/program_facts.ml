@@ -179,6 +179,13 @@ let binding_shape facts binding : Kava_types.shape option =
 
 let binding_kind facts binding = Option.bind (binding_shape facts binding) Value_kind.of_shape
 
+let binding_unknown facts binding : Known.unknowing option =
+  match Binding_table.find_opt facts.declarations binding with
+  | None -> None
+  | Some position -> Typing_facts.Position_map.find_opt position facts.typing.unknown_bindings
+
+let site_unknown facts operation position : Known.unknowing option = Typing_facts.Site_map.find_opt { operation; position } facts.typing.unknown_sites
+
 let parameter_kinds (f : top_function) =
   match f.signature with
   | None -> []
