@@ -149,7 +149,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       | Destructure (p, given, _) -> pattern p; expression ~into:(pattern_destination p) given
       | Call { callee; arguments = items; _ } | Optional_call { callee; arguments = items; _ } ->
         let into =
-          if Ast.is_console_log callee then Printed
+          if Ast.is_print_line callee then Printed
           else match callee with Member _ | Optional_member _ -> Stored | _ -> Own_argument
         in
         expression callee;

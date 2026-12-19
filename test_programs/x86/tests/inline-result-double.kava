@@ -3,7 +3,7 @@
 // one return a double among Integers (`scaled`'s half), and one whose
 // returns are an Integer and a string. Their results meet as a number and
 // as a value, and must give what node gives, the half included (the
-// total less it, since console.log prints whole numbers alone yet).
+// total less it).
 function scaled(n) {
   if (n === 3) return 0.5;
   if (n > 5) return n - 5;

@@ -358,7 +358,7 @@ let () =
     (refused_with "function s(): Map<string, i64> { return new Map(); }\nprint_line(`${s().size}`);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
     "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)";
   same "near miss: an integer result" (ran "function s(): i64 { return 1; }\nprint_line(`x ${s()}`);") "x 1\n[exit 0]";
-  same "console.log of a void call's value: typing refuses it (Typing_texts.void_value_refusal)"
+  same "a void call's value printed: typing refuses it (Typing_texts.void_value_refusal)"
     (ran "function a(): void { }\nprint_line(`${a()}`);")
     "kava refused: type: `a`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `a` its result's type (line 2, column 15)";
   same "near miss: the void call as a statement of its own" (ran "function a(): void { print_line(\"a\"); }\na();") "a\n[exit 0]";

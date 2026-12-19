@@ -1,5 +1,5 @@
 // Maps and Sets: insertion order, SameValueZero keys, their methods, live
-// walks that meet entries set during them, iterators and console.log.
+// walks that meet entries set during them, iterators and printing.
 const m = new Map();
 m.set("a", 1).set("b", 2).set(1, "one");
 console.log(`${m} ${m.size} ${m.get("a")} ${m.get("zz")} ${m.has("b")} ${m.has("1")}`);

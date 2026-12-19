@@ -19,7 +19,7 @@ let event_offset (met : event) =
 let is_inert (callee : Ast.expression) : bool =
   match callee with
   | Name (_, (Global _ | Undeclared), _) -> true
-  | Member { receiver = Name (("console" | "Math"), (Global _ | Undeclared), _); _ } -> true
+  | Member { receiver = Name ("Math", (Global _ | Undeclared), _); _ } -> true
   | _ -> false
 
 let read_why (named : declared) name =

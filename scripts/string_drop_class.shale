@@ -12,7 +12,7 @@
 -- return, a template's part, an array's and an object's literal item, a
 -- Map's set, a for-of's subject, an if's and a while's condition, a
 -- switch's subject and case test, a for's test and update, a string
--- method's receiver and argument, console.log, a nested call, an item and
+-- method's receiver and argument, a printed template, a nested call, an item and
 -- a field store, a global's = and +=, a Holding local's += and s = s + x,
 -- two declarators, push, a conditional's test, String(n); a drop two calls
 -- deep; the place's own compound assignment (READ += DROP, whose read of
@@ -55,7 +55,7 @@ const POSITIONS = {
   {"index_of", "const s: string = \"x\" + READ.indexOf(DROP);"},
   {"includes", "const s: string = READ.includes(DROP) ? \"y\" : \"n\";"},
   {"pad", "const s: string = READ.padEnd(DROP.length + 4, \"-\");"},
-  {"console", "console.log(READ, DROP);\n    const s: string = \"c\";"},
+  {"printed", "print_line(`${READ} ${DROP}`);\n    const s: string = \"c\";"},
   {"nested_call", "const s: string = two(READ, two(\"x\", DROP));"},
   {"index_store", "const xs: string[] = [\"\", \"\"];\n    xs[0] = READ + DROP;\n    const s: string = xs[0];"},
   {"field_store", "const o: P = { a: \"\", b: \"\" };\n    o.a = two(READ, DROP);\n    const s: string = o.a;"},
@@ -107,7 +107,7 @@ const COMMON = "type P = { a: string, b: string };\nlet g2: string = \"g\" + 2;\
 
 -- A for-of whose body appends to its own subject: a Holding local (given a
 -- call's answer) and a global.
-const APPENDS = "function label(n: i64): string {\n  return \"L\" + n;\n}\nlet gs: string = \"G\" + 1;\nfunction grown(): void {\n  for (const c of gs) gs += c + \"x\";\n}\nfunction main(): void {\n  let s: string = label(123);\n  for (const c of s) s += c + \"x\";\n  console.log(\"holding\", s);\n  grown();\n  console.log(\"global\", gs);\n}\nmain();\n"
+const APPENDS = "function label(n: i64): string {\n  return \"L\" + n;\n}\nlet gs: string = \"G\" + 1;\nfunction grown(): void {\n  for (const c of gs) gs += c + \"x\";\n}\nfunction main(): void {\n  let s: string = label(123);\n  for (const c of s) s += c + \"x\";\n  print_line(`holding ${s}`);\n  grown();\n  print_line(`global ${gs}`);\n}\nmain();\n"
 
 function replaced(text, old, new)
   return join(split(text, old), new)
@@ -115,7 +115,7 @@ end
 
 function position(kind, p)
   local body = replaced(replaced(replaced(replaced(p[2], "READ", kind.read), "DROP2", "drop2(" .. kind.args .. ")"), "DROP", kind.dropping), "RET", kind.ret)
-  return "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  console.log(\"" .. p[1] .. "\", total, last);\n}\n"
+  return "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  print_line(`" .. p[1] .. " ${total} ${last}`);\n}\n"
 end
 
 -- A kind's positions: every one, and the assigning ones where the place

@@ -1,4 +1,4 @@
-// console.log evaluates every argument before it writes any: f prints first.
+// A template evaluates every slot before its line is printed: f prints first.
 function f(): number { print_line("inside"); return 2; }
 print_line(`${1} ${f()}`);
 print_line(`${f()} after ${f()}`);

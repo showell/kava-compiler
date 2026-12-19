@@ -45,166 +45,166 @@ strip_edits	40	{start=4392, end=4397, text=""}
 strip_edits	41	{start=4410, end=4415, text=""}
 strip_edits	42	{start=4495, end=4500, text=""}
 strip_edits	43	{start=4520, end=4525, text=""}
-strip_edits	44	{start=5106, end=5116, text=""}
-strip_edits	45	{start=5122, end=5130, text=""}
-strip_edits	46	{start=5137, end=5145, text=""}
-strip_edits	47	{start=5152, end=5157, text=""}
-strip_edits	48	{start=5158, end=5166, text=""}
-strip_edits	49	{start=5711, end=5716, text=""}
-strip_edits	50	{start=5725, end=5737, text=""}
-strip_edits	51	{start=5743, end=5748, text=""}
-strip_edits	52	{start=5749, end=5754, text=""}
-strip_edits	53	{start=5766, end=5771, text=""}
-strip_edits	54	{start=5883, end=5891, text=""}
-strip_edits	55	{start=5892, end=5900, text=""}
-strip_edits	56	{start=6202, end=6210, text=""}
-strip_edits	57	{start=6211, end=6216, text=""}
-strip_edits	58	{start=6230, end=6235, text=""}
-strip_edits	59	{start=6477, end=6482, text=""}
-strip_edits	60	{start=6483, end=6491, text=""}
-strip_edits	61	{start=6609, end=6614, text=""}
-strip_edits	62	{start=6617, end=6622, text=""}
-strip_edits	63	{start=6623, end=6631, text=""}
-strip_edits	64	{start=6872, end=6878, text=""}
-strip_edits	65	{start=6885, end=6908, text=""}
-strip_edits	66	{start=6910, end=6915, text=""}
-strip_edits	67	{start=6921, end=6934, text=""}
-strip_edits	68	{start=6937, end=6945, text=""}
-strip_edits	69	{start=6948, end=6956, text=""}
-strip_edits	70	{start=6964, end=6969, text=""}
-strip_edits	71	{start=6970, end=6976, text=""}
-strip_edits	72	{start=7037, end=7044, text=""}
-strip_edits	73	{start=7407, end=7412, text=""}
-strip_edits	74	{start=7419, end=7442, text=""}
-strip_edits	75	{start=7449, end=7457, text=""}
-strip_edits	76	{start=7458, end=7469, text=""}
-strip_edits	77	{start=7474, end=7478, text=""}
-strip_edits	78	{start=7492, end=7510, text=""}
-strip_edits	79	{start=7552, end=7556, text=""}
-strip_edits	80	{start=7570, end=7591, text=""}
-strip_edits	81	{start=7607, end=7611, text=""}
-strip_edits	82	{start=7621, end=7634, text=""}
-strip_edits	83	{start=8550, end=8602, text=""}
-strip_edits	84	{start=8715, end=8790, text=""}
-strip_edits	85	{start=8865, end=8907, text=""}
-strip_edits	86	{start=8962, end=9002, text=""}
-strip_edits	87	{start=9059, end=9101, text=""}
-strip_edits	88	{start=9103, end=9198, text=""}
-strip_edits	89	{start=9257, end=9307, text=""}
-strip_edits	90	{start=9326, end=9331, text=""}
-strip_edits	91	{start=9337, end=9346, text=""}
-strip_edits	92	{start=9347, end=9356, text=""}
-strip_edits	93	{start=9373, end=9381, text=""}
-strip_edits	94	{start=9417, end=9427, text=""}
-strip_edits	95	{start=9444, end=9448, text=""}
-strip_edits	96	{start=9458, end=9465, text=""}
-strip_edits	97	{start=9579, end=9584, text=""}
-strip_edits	98	{start=9643, end=9649, text=""}
-strip_edits	99	{start=9685, end=9691, text=""}
-strip_edits	100	{start=9752, end=9758, text=""}
-strip_edits	101	{start=9812, end=9818, text=""}
-strip_edits	102	{start=9914, end=9924, text=""}
-strip_edits	103	{start=9961, end=9967, text=""}
-strip_edits	104	{start=9997, end=10003, text=""}
-strip_edits	105	{start=10122, end=10126, text=""}
-strip_edits	106	{start=10141, end=10153, text=""}
-strip_edits	107	{start=10261, end=10271, text=""}
-strip_edits	108	{start=10637, end=10655, text=""}
-strip_edits	109	{start=10851, end=10879, text=""}
-strip_edits	110	{start=11051, end=11056, text=""}
-strip_edits	111	{start=11073, end=11078, text=""}
-strip_edits	112	{start=11099, end=11108, text=""}
-strip_edits	113	{start=11133, end=11142, text=""}
-strip_edits	114	{start=11162, end=11167, text=""}
-strip_edits	115	{start=11290, end=11305, text=""}
-strip_edits	116	{start=11734, end=11740, text=""}
-strip_edits	117	{start=11864, end=11870, text=""}
-strip_edits	118	{start=12083, end=12093, text=""}
-strip_edits	119	{start=12385, end=12395, text=""}
-strip_edits	120	{start=12509, end=12519, text=""}
-strip_edits	121	{start=12583, end=12593, text=""}
-strip_edits	122	{start=12949, end=12964, text=""}
-strip_edits	123	{start=12990, end=12995, text=""}
-strip_edits	124	{start=13076, end=13081, text=""}
-strip_edits	125	{start=13100, end=13105, text=""}
-strip_edits	126	{start=13122, end=13129, text=""}
-strip_edits	127	{start=13233, end=13239, text=""}
-strip_edits	128	{start=13375, end=13381, text=""}
-strip_edits	129	{start=13674, end=13681, text=""}
-strip_edits	130	{start=13700, end=13705, text=""}
-strip_edits	131	{start=13782, end=13787, text=""}
-strip_edits	132	{start=13923, end=13930, text=""}
-strip_edits	133	{start=13985, end=13990, text=""}
-strip_edits	134	{start=14011, end=14018, text=""}
-strip_edits	135	{start=14183, end=14192, text=""}
-strip_edits	136	{start=14213, end=14218, text=""}
-strip_edits	137	{start=14315, end=14320, text=""}
-strip_edits	138	{start=14359, end=14365, text=""}
-strip_edits	139	{start=14426, end=14436, text=""}
-strip_edits	140	{start=14667, end=14673, text=""}
-strip_edits	141	{start=14866, end=14876, text=""}
-strip_edits	142	{start=15118, end=15123, text=""}
-strip_edits	143	{start=15161, end=15165, text=""}
-strip_edits	144	{start=15178, end=15201, text=""}
-strip_edits	145	{start=15217, end=15221, text=""}
-strip_edits	146	{start=15233, end=15246, text=""}
-strip_edits	147	{start=15272, end=15277, text=""}
-strip_edits	148	{start=15315, end=15320, text=""}
-strip_edits	149	{start=15380, end=15386, text=""}
-strip_edits	150	{start=15484, end=15489, text=""}
-strip_edits	151	{start=15527, end=15532, text=""}
-strip_edits	152	{start=15622, end=15628, text=""}
-strip_edits	153	{start=15637, end=15642, text=""}
-strip_edits	154	{start=15683, end=15689, text=""}
-strip_edits	155	{start=15735, end=15741, text=""}
-strip_edits	156	{start=15750, end=15755, text=""}
-strip_edits	157	{start=15796, end=15802, text=""}
-strip_edits	158	{start=15828, end=15832, text=""}
-strip_edits	159	{start=15843, end=15850, text=""}
-strip_edits	160	{start=15867, end=15872, text=""}
-strip_edits	161	{start=15993, end=15998, text=""}
-strip_edits	162	{start=16036, end=16041, text=""}
-strip_edits	163	{start=16236, end=16246, text=""}
-strip_edits	164	{start=16431, end=16436, text=""}
-strip_edits	165	{start=16572, end=16578, text=""}
-strip_edits	166	{start=17258, end=17269, text=""}
-strip_edits	167	{start=17288, end=17293, text=""}
-strip_edits	168	{start=17350, end=17355, text=""}
-strip_edits	169	{start=17436, end=17441, text=""}
-strip_edits	170	{start=17532, end=17537, text=""}
-strip_edits	171	{start=17555, end=17560, text=""}
-strip_edits	172	{start=17673, end=17678, text=""}
-strip_edits	173	{start=17809, end=17815, text=""}
-strip_edits	174	{start=18147, end=18155, text=""}
-strip_edits	175	{start=18178, end=18183, text=""}
-strip_edits	176	{start=18241, end=18247, text=""}
-strip_edits	177	{start=18424, end=18442, text=""}
-strip_edits	178	{start=18798, end=18807, text=""}
-strip_edits	179	{start=19095, end=19100, text=""}
-strip_edits	180	{start=19148, end=19154, text=""}
-strip_edits	181	{start=19214, end=19220, text=""}
-strip_edits	182	{start=19399, end=19409, text=""}
-strip_edits	183	{start=19430, end=19435, text=""}
-strip_edits	184	{start=19823, end=19828, text=""}
-strip_edits	185	{start=19859, end=19865, text=""}
-strip_edits	186	{start=19903, end=19908, text=""}
-strip_edits	187	{start=20081, end=20093, text=""}
-strip_edits	188	{start=20297, end=20301, text=""}
-strip_edits	189	{start=20313, end=20318, text=""}
-strip_edits	190	{start=20364, end=20369, text=""}
-strip_edits	191	{start=20404, end=20408, text=""}
-strip_edits	192	{start=20419, end=20424, text=""}
-strip_edits	193	{start=20471, end=20476, text=""}
-strip_edits	194	{start=20528, end=20538, text=""}
-strip_edits	195	{start=20574, end=20580, text=""}
-strip_edits	196	{start=20656, end=20660, text=""}
-strip_edits	197	{start=20974, end=20979, text=""}
-strip_edits	198	{start=21051, end=21056, text=""}
-strip_edits	199	{start=21106, end=21116, text=""}
-strip_edits	200	{start=21165, end=21171, text=""}
-strip_edits	201	{start=21219, end=21229, text=""}
-strip_edits	202	{start=21246, end=21251, text=""}
-strip_edits	203	{start=21391, end=21401, text=""}
+strip_edits	44	{start=5114, end=5124, text=""}
+strip_edits	45	{start=5130, end=5138, text=""}
+strip_edits	46	{start=5145, end=5153, text=""}
+strip_edits	47	{start=5160, end=5165, text=""}
+strip_edits	48	{start=5166, end=5174, text=""}
+strip_edits	49	{start=5719, end=5724, text=""}
+strip_edits	50	{start=5733, end=5745, text=""}
+strip_edits	51	{start=5751, end=5756, text=""}
+strip_edits	52	{start=5757, end=5762, text=""}
+strip_edits	53	{start=5774, end=5779, text=""}
+strip_edits	54	{start=5891, end=5899, text=""}
+strip_edits	55	{start=5900, end=5908, text=""}
+strip_edits	56	{start=6210, end=6218, text=""}
+strip_edits	57	{start=6219, end=6224, text=""}
+strip_edits	58	{start=6238, end=6243, text=""}
+strip_edits	59	{start=6485, end=6490, text=""}
+strip_edits	60	{start=6491, end=6499, text=""}
+strip_edits	61	{start=6617, end=6622, text=""}
+strip_edits	62	{start=6625, end=6630, text=""}
+strip_edits	63	{start=6631, end=6639, text=""}
+strip_edits	64	{start=6880, end=6886, text=""}
+strip_edits	65	{start=6893, end=6916, text=""}
+strip_edits	66	{start=6918, end=6923, text=""}
+strip_edits	67	{start=6929, end=6942, text=""}
+strip_edits	68	{start=6945, end=6953, text=""}
+strip_edits	69	{start=6956, end=6964, text=""}
+strip_edits	70	{start=6972, end=6977, text=""}
+strip_edits	71	{start=6978, end=6984, text=""}
+strip_edits	72	{start=7045, end=7052, text=""}
+strip_edits	73	{start=7415, end=7420, text=""}
+strip_edits	74	{start=7427, end=7450, text=""}
+strip_edits	75	{start=7457, end=7465, text=""}
+strip_edits	76	{start=7466, end=7477, text=""}
+strip_edits	77	{start=7482, end=7486, text=""}
+strip_edits	78	{start=7500, end=7518, text=""}
+strip_edits	79	{start=7560, end=7564, text=""}
+strip_edits	80	{start=7578, end=7599, text=""}
+strip_edits	81	{start=7615, end=7619, text=""}
+strip_edits	82	{start=7629, end=7642, text=""}
+strip_edits	83	{start=8558, end=8610, text=""}
+strip_edits	84	{start=8723, end=8798, text=""}
+strip_edits	85	{start=8873, end=8915, text=""}
+strip_edits	86	{start=8970, end=9010, text=""}
+strip_edits	87	{start=9067, end=9109, text=""}
+strip_edits	88	{start=9111, end=9206, text=""}
+strip_edits	89	{start=9265, end=9315, text=""}
+strip_edits	90	{start=9334, end=9339, text=""}
+strip_edits	91	{start=9345, end=9354, text=""}
+strip_edits	92	{start=9355, end=9364, text=""}
+strip_edits	93	{start=9381, end=9389, text=""}
+strip_edits	94	{start=9425, end=9435, text=""}
+strip_edits	95	{start=9452, end=9456, text=""}
+strip_edits	96	{start=9466, end=9473, text=""}
+strip_edits	97	{start=9587, end=9592, text=""}
+strip_edits	98	{start=9651, end=9657, text=""}
+strip_edits	99	{start=9693, end=9699, text=""}
+strip_edits	100	{start=9760, end=9766, text=""}
+strip_edits	101	{start=9820, end=9826, text=""}
+strip_edits	102	{start=9922, end=9932, text=""}
+strip_edits	103	{start=9969, end=9975, text=""}
+strip_edits	104	{start=10005, end=10011, text=""}
+strip_edits	105	{start=10130, end=10134, text=""}
+strip_edits	106	{start=10149, end=10161, text=""}
+strip_edits	107	{start=10269, end=10279, text=""}
+strip_edits	108	{start=10645, end=10663, text=""}
+strip_edits	109	{start=10859, end=10887, text=""}
+strip_edits	110	{start=11059, end=11064, text=""}
+strip_edits	111	{start=11081, end=11086, text=""}
+strip_edits	112	{start=11107, end=11116, text=""}
+strip_edits	113	{start=11141, end=11150, text=""}
+strip_edits	114	{start=11170, end=11175, text=""}
+strip_edits	115	{start=11298, end=11313, text=""}
+strip_edits	116	{start=11742, end=11748, text=""}
+strip_edits	117	{start=11872, end=11878, text=""}
+strip_edits	118	{start=12091, end=12101, text=""}
+strip_edits	119	{start=12393, end=12403, text=""}
+strip_edits	120	{start=12517, end=12527, text=""}
+strip_edits	121	{start=12591, end=12601, text=""}
+strip_edits	122	{start=12957, end=12972, text=""}
+strip_edits	123	{start=12998, end=13003, text=""}
+strip_edits	124	{start=13084, end=13089, text=""}
+strip_edits	125	{start=13108, end=13113, text=""}
+strip_edits	126	{start=13130, end=13137, text=""}
+strip_edits	127	{start=13241, end=13247, text=""}
+strip_edits	128	{start=13383, end=13389, text=""}
+strip_edits	129	{start=13682, end=13689, text=""}
+strip_edits	130	{start=13708, end=13713, text=""}
+strip_edits	131	{start=13790, end=13795, text=""}
+strip_edits	132	{start=13931, end=13938, text=""}
+strip_edits	133	{start=13993, end=13998, text=""}
+strip_edits	134	{start=14019, end=14026, text=""}
+strip_edits	135	{start=14191, end=14200, text=""}
+strip_edits	136	{start=14221, end=14226, text=""}
+strip_edits	137	{start=14323, end=14328, text=""}
+strip_edits	138	{start=14367, end=14373, text=""}
+strip_edits	139	{start=14434, end=14444, text=""}
+strip_edits	140	{start=14675, end=14681, text=""}
+strip_edits	141	{start=14874, end=14884, text=""}
+strip_edits	142	{start=15126, end=15131, text=""}
+strip_edits	143	{start=15169, end=15173, text=""}
+strip_edits	144	{start=15186, end=15209, text=""}
+strip_edits	145	{start=15225, end=15229, text=""}
+strip_edits	146	{start=15241, end=15254, text=""}
+strip_edits	147	{start=15280, end=15285, text=""}
+strip_edits	148	{start=15323, end=15328, text=""}
+strip_edits	149	{start=15388, end=15394, text=""}
+strip_edits	150	{start=15492, end=15497, text=""}
+strip_edits	151	{start=15535, end=15540, text=""}
+strip_edits	152	{start=15630, end=15636, text=""}
+strip_edits	153	{start=15645, end=15650, text=""}
+strip_edits	154	{start=15691, end=15697, text=""}
+strip_edits	155	{start=15743, end=15749, text=""}
+strip_edits	156	{start=15758, end=15763, text=""}
+strip_edits	157	{start=15804, end=15810, text=""}
+strip_edits	158	{start=15836, end=15840, text=""}
+strip_edits	159	{start=15851, end=15858, text=""}
+strip_edits	160	{start=15875, end=15880, text=""}
+strip_edits	161	{start=16001, end=16006, text=""}
+strip_edits	162	{start=16044, end=16049, text=""}
+strip_edits	163	{start=16244, end=16254, text=""}
+strip_edits	164	{start=16439, end=16444, text=""}
+strip_edits	165	{start=16580, end=16586, text=""}
+strip_edits	166	{start=17266, end=17277, text=""}
+strip_edits	167	{start=17296, end=17301, text=""}
+strip_edits	168	{start=17358, end=17363, text=""}
+strip_edits	169	{start=17444, end=17449, text=""}
+strip_edits	170	{start=17540, end=17545, text=""}
+strip_edits	171	{start=17563, end=17568, text=""}
+strip_edits	172	{start=17681, end=17686, text=""}
+strip_edits	173	{start=17817, end=17823, text=""}
+strip_edits	174	{start=18155, end=18163, text=""}
+strip_edits	175	{start=18186, end=18191, text=""}
+strip_edits	176	{start=18249, end=18255, text=""}
+strip_edits	177	{start=18432, end=18450, text=""}
+strip_edits	178	{start=18806, end=18815, text=""}
+strip_edits	179	{start=19103, end=19108, text=""}
+strip_edits	180	{start=19156, end=19162, text=""}
+strip_edits	181	{start=19222, end=19228, text=""}
+strip_edits	182	{start=19407, end=19417, text=""}
+strip_edits	183	{start=19438, end=19443, text=""}
+strip_edits	184	{start=19831, end=19836, text=""}
+strip_edits	185	{start=19867, end=19873, text=""}
+strip_edits	186	{start=19911, end=19916, text=""}
+strip_edits	187	{start=20089, end=20101, text=""}
+strip_edits	188	{start=20305, end=20309, text=""}
+strip_edits	189	{start=20321, end=20326, text=""}
+strip_edits	190	{start=20372, end=20377, text=""}
+strip_edits	191	{start=20412, end=20416, text=""}
+strip_edits	192	{start=20427, end=20432, text=""}
+strip_edits	193	{start=20479, end=20484, text=""}
+strip_edits	194	{start=20536, end=20546, text=""}
+strip_edits	195	{start=20582, end=20588, text=""}
+strip_edits	196	{start=20664, end=20668, text=""}
+strip_edits	197	{start=20982, end=20987, text=""}
+strip_edits	198	{start=21059, end=21064, text=""}
+strip_edits	199	{start=21114, end=21124, text=""}
+strip_edits	200	{start=21173, end=21179, text=""}
+strip_edits	201	{start=21227, end=21237, text=""}
+strip_edits	202	{start=21254, end=21259, text=""}
+strip_edits	203	{start=21399, end=21409, text=""}
 checked_edits	343
 checked_edits	0	{start=1278, end=1283, text=""}
 checked_edits	1	{start=1289, end=1289, text=" if (!($kava_is_i32(SIZE))) $kava_fail(\"kava: type SIZE: i32 failed (city.kava, line 19)\");"}
@@ -289,266 +289,266 @@ checked_edits	79	{start=4155, end=4161, text="{ const result ="}
 checked_edits	80	{start=4168, end=4168, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (city.kava, line 84)\"); return result; }"}
 checked_edits	81	{start=4630, end=4636, text="{ const result ="}
 checked_edits	82	{start=4713, end=4713, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (city.kava, line 84)\"); return result; }"}
-checked_edits	83	{start=5106, end=5116, text=""}
-checked_edits	84	{start=5122, end=5130, text=""}
-checked_edits	85	{start=5137, end=5145, text=""}
-checked_edits	86	{start=5152, end=5157, text=""}
-checked_edits	87	{start=5158, end=5166, text=""}
-checked_edits	88	{start=5439, end=5445, text="{ const result ="}
-checked_edits	89	{start=5475, end=5475, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 104)\"); return result; }"}
-checked_edits	90	{start=5526, end=5532, text="{ const result ="}
-checked_edits	91	{start=5615, end=5615, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 104)\"); return result; }"}
-checked_edits	92	{start=5711, end=5716, text=""}
-checked_edits	93	{start=5725, end=5737, text=""}
-checked_edits	94	{start=5743, end=5748, text=""}
-checked_edits	95	{start=5749, end=5754, text=""}
-checked_edits	96	{start=5766, end=5771, text=""}
-checked_edits	97	{start=5776, end=5776, text=" if (!($kava_is_i32(lit))) $kava_fail(\"kava: type lit: i32 failed (city.kava, line 117)\");"}
-checked_edits	98	{start=5756, end=5756, text=" residents = $kava_lend(residents, \"kava: lent residents failed: it was written (city.kava, line 116)\");"}
-checked_edits	99	{start=5847, end=5853, text="{ const result ="}
-checked_edits	100	{start=5858, end=5858, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 116)\"); return result; }"}
-checked_edits	101	{start=5883, end=5891, text=""}
-checked_edits	102	{start=5892, end=5900, text=""}
-checked_edits	103	{start=5963, end=5969, text="{ const result ="}
-checked_edits	104	{start=5979, end=5979, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
-checked_edits	105	{start=6022, end=6028, text="{ const result ="}
-checked_edits	106	{start=6037, end=6037, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
-checked_edits	107	{start=6057, end=6063, text="{ const result ="}
-checked_edits	108	{start=6072, end=6072, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
-checked_edits	109	{start=6099, end=6105, text="{ const result ="}
-checked_edits	110	{start=6116, end=6116, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
-checked_edits	111	{start=6121, end=6121, text="{ const result = undefined; if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); } "}
-checked_edits	112	{start=6202, end=6210, text=""}
-checked_edits	113	{start=6211, end=6216, text=""}
-checked_edits	114	{start=6230, end=6235, text=""}
-checked_edits	115	{start=6240, end=6240, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 139)\");"}
-checked_edits	116	{start=6385, end=6391, text="{ const result ="}
-checked_edits	117	{start=6398, end=6398, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 138)\"); return result; }"}
-checked_edits	118	{start=6477, end=6482, text=""}
-checked_edits	119	{start=6483, end=6491, text=""}
-checked_edits	120	{start=6522, end=6528, text="{ const result ="}
-checked_edits	121	{start=6548, end=6548, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 153)\"); return result; }"}
-checked_edits	122	{start=6551, end=6557, text="{ const result ="}
-checked_edits	123	{start=6561, end=6561, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 153)\"); return result; }"}
-checked_edits	124	{start=6609, end=6614, text=""}
-checked_edits	125	{start=6617, end=6622, text=""}
-checked_edits	126	{start=6623, end=6631, text=""}
-checked_edits	127	{start=6636, end=6642, text="{ const result ="}
-checked_edits	128	{start=6655, end=6655, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 159)\"); return result; }"}
-checked_edits	129	{start=6872, end=6878, text=""}
-checked_edits	130	{start=6885, end=6908, text=""}
-checked_edits	131	{start=6910, end=6915, text=""}
-checked_edits	132	{start=6921, end=6934, text=""}
-checked_edits	133	{start=6937, end=6945, text=""}
-checked_edits	134	{start=6948, end=6956, text=""}
-checked_edits	135	{start=6964, end=6969, text=""}
-checked_edits	136	{start=6970, end=6976, text=""}
-checked_edits	137	{start=7037, end=7044, text=""}
-checked_edits	138	{start=7088, end=7088, text=" if (!((Array.isArray(ways) && ways.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"from\", \"to\"]) && typeof $kava_item_1.from === \"string\" && typeof $kava_item_1.to === \"string\"))))) $kava_fail(\"kava: type ways: Way[] failed (city.kava, line 168)\");"}
-checked_edits	139	{start=6978, end=6978, text=" closed = $kava_lend(closed, \"kava: lent closed failed: it was written (city.kava, line 166)\");"}
-checked_edits	140	{start=7407, end=7412, text=""}
-checked_edits	141	{start=7419, end=7442, text=""}
-checked_edits	142	{start=7449, end=7457, text=""}
-checked_edits	143	{start=7458, end=7469, text=""}
-checked_edits	144	{start=7474, end=7478, text=""}
-checked_edits	145	{start=7478, end=7483, text="let"}
-checked_edits	146	{start=7492, end=7510, text=""}
-checked_edits	147	{start=7523, end=7523, text=" if (!((distance instanceof Map && Array.from(distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type distance: Map<string, i64> failed (city.kava, line 178)\");"}
-checked_edits	148	{start=7552, end=7556, text=""}
-checked_edits	149	{start=7556, end=7561, text="let"}
-checked_edits	150	{start=7570, end=7591, text=""}
-checked_edits	151	{start=7604, end=7604, text=" if (!((previous instanceof Map && Array.from(previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\")))) $kava_fail(\"kava: type previous: Map<string, string> failed (city.kava, line 180)\");"}
-checked_edits	152	{start=7607, end=7611, text=""}
-checked_edits	153	{start=7611, end=7616, text="let"}
-checked_edits	154	{start=7621, end=7634, text=""}
-checked_edits	155	{start=7647, end=7647, text=" if (!((done instanceof Set && Array.from(done).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type done: Set<string> failed (city.kava, line 181)\");"}
-checked_edits	156	{start=7471, end=7471, text=" streets = $kava_lend(streets, \"kava: lent streets failed: it was written (city.kava, line 177)\");"}
-checked_edits	157	{start=8212, end=8218, text="{ const result ="}
-checked_edits	158	{start=8242, end=8242, text=" if (!(($kava_is_record(result, [\"distance\", \"previous\"]) && (result.distance instanceof Map && Array.from(result.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (result.previous instanceof Map && Array.from(result.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type result: own Walks failed (city.kava, line 177)\"); return result; }"}
-checked_edits	159	{start=8550, end=8602, text=""}
-checked_edits	160	{start=8715, end=8790, text=""}
-checked_edits	161	{start=8865, end=8907, text=""}
-checked_edits	162	{start=8962, end=9002, text=""}
-checked_edits	163	{start=9059, end=9101, text=""}
-checked_edits	164	{start=9103, end=9198, text=""}
-checked_edits	165	{start=9257, end=9307, text=""}
-checked_edits	166	{start=9326, end=9331, text=""}
-checked_edits	167	{start=9337, end=9346, text=""}
-checked_edits	168	{start=9347, end=9356, text=""}
-checked_edits	169	{start=9373, end=9381, text=""}
-checked_edits	170	{start=9400, end=9400, text=" if (!(($kava_is_record(random, [\"state\"]) && $kava_is_i32(random.state)))) $kava_fail(\"kava: type random: Random failed (city.kava, line 227)\");"}
-checked_edits	171	{start=9417, end=9427, text=""}
-checked_edits	172	{start=9441, end=9441, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (city.kava, line 228)\");"}
-checked_edits	173	{start=9444, end=9448, text=""}
-checked_edits	174	{start=9448, end=9453, text="let"}
-checked_edits	175	{start=9458, end=9465, text=""}
-checked_edits	176	{start=9471, end=9471, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (city.kava, line 229)\");"}
-checked_edits	177	{start=9579, end=9584, text=""}
-checked_edits	178	{start=9643, end=9649, text=""}
-checked_edits	179	{start=9685, end=9691, text=""}
-checked_edits	180	{start=9752, end=9758, text=""}
-checked_edits	181	{start=9812, end=9818, text=""}
-checked_edits	182	{start=9914, end=9924, text=""}
-checked_edits	183	{start=9961, end=9967, text=""}
-checked_edits	184	{start=9997, end=10003, text=""}
-checked_edits	185	{start=10025, end=10025, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 239)\");"}
-checked_edits	186	{start=10122, end=10126, text=""}
-checked_edits	187	{start=10126, end=10131, text="let"}
-checked_edits	188	{start=10141, end=10153, text=""}
-checked_edits	189	{start=10159, end=10159, text=" if (!((Array.isArray(residents) && residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type residents: Resident[] failed (city.kava, line 244)\");"}
-checked_edits	190	{start=10261, end=10271, text=""}
-checked_edits	191	{start=10277, end=10277, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 247)\");"}
-checked_edits	192	{start=10637, end=10655, text=""}
-checked_edits	193	{start=10668, end=10668, text=" if (!((sectors instanceof Map && Array.from(sectors).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type sectors: Map<string, i32> failed (city.kava, line 254)\");"}
-checked_edits	194	{start=10851, end=10879, text=""}
-checked_edits	195	{start=10892, end=10892, text=" if (!((byDistrict instanceof Map && Array.from(byDistrict).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"people\", \"totalAge\"]) && $kava_is_i32($kava_value_1.people) && $kava_is_i32($kava_value_1.totalAge)))))) $kava_fail(\"kava: type byDistrict: Map<string, DistrictCount> failed (city.kava, line 260)\");"}
-checked_edits	196	{start=11051, end=11056, text=""}
-checked_edits	197	{start=11061, end=11061, text=" if (!($kava_is_i64(oldest))) $kava_fail(\"kava: type oldest: i64 failed (city.kava, line 263)\");"}
-checked_edits	198	{start=11073, end=11078, text=""}
-checked_edits	199	{start=11083, end=11083, text=" if (!($kava_is_i64(place))) $kava_fail(\"kava: type place: i64 failed (city.kava, line 264)\");"}
-checked_edits	200	{start=11099, end=11108, text=""}
-checked_edits	201	{start=11117, end=11117, text=" if (!(typeof anyDoctor === \"boolean\")) $kava_fail(\"kava: type anyDoctor: boolean failed (city.kava, line 265)\");"}
-checked_edits	202	{start=11133, end=11142, text=""}
-checked_edits	203	{start=11150, end=11150, text=" if (!(typeof allAdults === \"boolean\")) $kava_fail(\"kava: type allAdults: boolean failed (city.kava, line 266)\");"}
-checked_edits	204	{start=11162, end=11167, text=""}
-checked_edits	205	{start=11172, end=11172, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 267)\");"}
-checked_edits	206	{start=11290, end=11305, text=""}
-checked_edits	207	{start=11389, end=11389, text=" if (!(($kava_is_record(entry, [\"people\", \"totalAge\"]) && $kava_is_i32(entry.people) && $kava_is_i32(entry.totalAge)))) $kava_fail(\"kava: type entry: DistrictCount failed (city.kava, line 271)\");"}
-checked_edits	208	{start=11734, end=11740, text=""}
-checked_edits	209	{start=11864, end=11870, text=""}
-checked_edits	210	{start=12083, end=12093, text=""}
-checked_edits	211	{start=12363, end=12363, text=" if (!((Array.isArray(oldestParts) && oldestParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type oldestParts: string[] failed (city.kava, line 288)\");"}
-checked_edits	212	{start=12385, end=12395, text=""}
-checked_edits	213	{start=12401, end=12401, text=" if (!((Array.isArray(sectorParts) && sectorParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type sectorParts: string[] failed (city.kava, line 289)\");"}
-checked_edits	214	{start=12509, end=12519, text=""}
-checked_edits	215	{start=12567, end=12567, text=" if (!((Array.isArray(flagParts) && flagParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type flagParts: string[] failed (city.kava, line 291)\");"}
-checked_edits	216	{start=12583, end=12593, text=""}
-checked_edits	217	{start=12760, end=12760, text=" if (!((Array.isArray(shown) && shown.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type shown: string[] failed (city.kava, line 292)\");"}
-checked_edits	218	{start=12949, end=12964, text=""}
-checked_edits	219	{start=12977, end=12977, text=" if (!((registry instanceof Map && Array.from(registry).every(([$kava_key_1, $kava_value_1]) => $kava_is_i64($kava_key_1) && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type registry: Map<i64, i64> failed (city.kava, line 299)\");"}
-checked_edits	220	{start=12990, end=12995, text=""}
-checked_edits	221	{start=13076, end=13081, text=""}
-checked_edits	222	{start=13086, end=13086, text=" if (!($kava_is_i32(lookups))) $kava_fail(\"kava: type lookups: i32 failed (city.kava, line 302)\");"}
-checked_edits	223	{start=13100, end=13105, text=""}
-checked_edits	224	{start=13110, end=13110, text=" if (!($kava_is_i32(missing))) $kava_fail(\"kava: type missing: i32 failed (city.kava, line 303)\");"}
-checked_edits	225	{start=13122, end=13129, text=""}
-checked_edits	226	{start=13161, end=13161, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (city.kava, line 304)\");"}
-checked_edits	227	{start=13233, end=13239, text=""}
-checked_edits	228	{start=13375, end=13381, text=""}
-checked_edits	229	{start=13674, end=13681, text=""}
-checked_edits	230	{start=13687, end=13687, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (city.kava, line 317)\");"}
-checked_edits	231	{start=13700, end=13705, text=""}
-checked_edits	232	{start=13782, end=13787, text="$kava_lend("}
-checked_edits	233	{start=13796, end=13796, text=", \"kava: lent residents failed: it was written (city.kava, line 319)\")"}
-checked_edits	234	{start=13923, end=13930, text=""}
-checked_edits	235	{start=13936, end=13936, text=" if (!((Array.isArray(keys) && keys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type keys: i64[] failed (city.kava, line 322)\");"}
-checked_edits	236	{start=13985, end=13990, text="$kava_lend("}
-checked_edits	237	{start=13991, end=13991, text=", \"kava: lent r failed: it was written (city.kava, line 323)\")"}
-checked_edits	238	{start=14011, end=14018, text=""}
-checked_edits	239	{start=14031, end=14031, text=" if (!((Array.isArray(expected) && expected.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type expected: i64[] failed (city.kava, line 324)\");"}
-checked_edits	240	{start=14183, end=14192, text=""}
-checked_edits	241	{start=14200, end=14200, text=" if (!(typeof agrees === \"boolean\")) $kava_fail(\"kava: type agrees: boolean failed (city.kava, line 327)\");"}
-checked_edits	242	{start=14213, end=14218, text=""}
-checked_edits	243	{start=14315, end=14320, text=""}
-checked_edits	244	{start=14359, end=14365, text=""}
-checked_edits	245	{start=14426, end=14436, text=""}
-checked_edits	246	{start=14442, end=14442, text=" if (!((Array.isArray(eldest) && eldest.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type eldest: string[] failed (city.kava, line 330)\");"}
-checked_edits	247	{start=14667, end=14673, text=""}
-checked_edits	248	{start=14866, end=14876, text=""}
-checked_edits	249	{start=14882, end=14882, text=" if (!((Array.isArray(eldestParts) && eldestParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type eldestParts: string[] failed (city.kava, line 345)\");"}
-checked_edits	250	{start=15118, end=15123, text=""}
-checked_edits	251	{start=15158, end=15158, text=" if (!($kava_is_i32(WIDTH))) $kava_fail(\"kava: type WIDTH: i32 failed (city.kava, line 352)\");"}
-checked_edits	252	{start=15161, end=15165, text=""}
-checked_edits	253	{start=15165, end=15170, text="let"}
-checked_edits	254	{start=15178, end=15201, text=""}
-checked_edits	255	{start=15214, end=15214, text=" if (!((streets instanceof Map && Array.from(streets).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => ($kava_is_record($kava_item_2, [\"to\", \"length\"]) && typeof $kava_item_2.to === \"string\" && $kava_is_i64($kava_item_2.length)))))))) $kava_fail(\"kava: type streets: Map<string, Street[]> failed (city.kava, line 353)\");"}
-checked_edits	256	{start=15217, end=15221, text=""}
-checked_edits	257	{start=15221, end=15226, text="let"}
-checked_edits	258	{start=15233, end=15246, text=""}
-checked_edits	259	{start=15259, end=15259, text=" if (!((closed instanceof Set && Array.from(closed).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type closed: Set<string> failed (city.kava, line 354)\");"}
-checked_edits	260	{start=15272, end=15277, text=""}
-checked_edits	261	{start=15315, end=15320, text=""}
-checked_edits	262	{start=15380, end=15386, text=""}
-checked_edits	263	{start=15484, end=15489, text=""}
-checked_edits	264	{start=15527, end=15532, text=""}
-checked_edits	265	{start=15622, end=15628, text=""}
-checked_edits	266	{start=15637, end=15642, text="$kava_lend("}
-checked_edits	267	{start=15648, end=15648, text=", \"kava: lent closed failed: it was written (city.kava, line 365)\")"}
-checked_edits	268	{start=15683, end=15689, text=""}
-checked_edits	269	{start=15735, end=15741, text=""}
-checked_edits	270	{start=15750, end=15755, text="$kava_lend("}
-checked_edits	271	{start=15761, end=15761, text=", \"kava: lent closed failed: it was written (city.kava, line 366)\")"}
-checked_edits	272	{start=15796, end=15802, text=""}
-checked_edits	273	{start=15828, end=15832, text=""}
-checked_edits	274	{start=15832, end=15837, text="let"}
-checked_edits	275	{start=15843, end=15850, text=""}
-checked_edits	276	{start=15867, end=15872, text="$kava_lend("}
-checked_edits	277	{start=15879, end=15879, text=", \"kava: lent streets failed: it was written (city.kava, line 370)\")"}
-checked_edits	278	{start=15895, end=15895, text=" if (!(($kava_is_record(walks, [\"distance\", \"previous\"]) && (walks.distance instanceof Map && Array.from(walks.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (walks.previous instanceof Map && Array.from(walks.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type walks: Walks failed (city.kava, line 370)\");"}
-checked_edits	279	{start=15993, end=15998, text=""}
-checked_edits	280	{start=16036, end=16041, text=""}
-checked_edits	281	{start=16236, end=16246, text=""}
-checked_edits	282	{start=16252, end=16252, text=" if (!((Array.isArray(walk) && walk.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type walk: string[] failed (city.kava, line 384)\");"}
-checked_edits	283	{start=16431, end=16436, text=""}
-checked_edits	284	{start=16441, end=16441, text=" if (!($kava_is_i64(totalDistance))) $kava_fail(\"kava: type totalDistance: i64 failed (city.kava, line 391)\");"}
-checked_edits	285	{start=16572, end=16578, text=""}
-checked_edits	286	{start=17258, end=17269, text=""}
-checked_edits	287	{start=17275, end=17275, text=" if (!((Array.isArray(isPrime) && isPrime.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type isPrime: boolean[] failed (city.kava, line 405)\");"}
-checked_edits	288	{start=17288, end=17293, text=""}
-checked_edits	289	{start=17350, end=17355, text=""}
-checked_edits	290	{start=17436, end=17441, text=""}
-checked_edits	291	{start=17532, end=17537, text=""}
-checked_edits	292	{start=17542, end=17542, text=" if (!($kava_is_i32(primeCount))) $kava_fail(\"kava: type primeCount: i32 failed (city.kava, line 411)\");"}
-checked_edits	293	{start=17555, end=17560, text=""}
-checked_edits	294	{start=17673, end=17678, text=""}
-checked_edits	295	{start=17683, end=17683, text=" if (!($kava_is_i32(lucky))) $kava_fail(\"kava: type lucky: i32 failed (city.kava, line 414)\");"}
-checked_edits	296	{start=17809, end=17815, text=""}
-checked_edits	297	{start=18147, end=18155, text=""}
-checked_edits	298	{start=18161, end=18161, text=" if (!(typeof newsletter === \"string\")) $kava_fail(\"kava: type newsletter: string failed (city.kava, line 423)\");"}
-checked_edits	299	{start=18178, end=18183, text=""}
-checked_edits	300	{start=18241, end=18247, text=""}
-checked_edits	301	{start=18424, end=18442, text=""}
-checked_edits	302	{start=18455, end=18455, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type counts: Map<string, i32> failed (city.kava, line 429)\");"}
-checked_edits	303	{start=18798, end=18807, text=""}
-checked_edits	304	{start=18813, end=18813, text=" if (!((Array.isArray(ranked) && ranked.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"word\", \"count\"]) && typeof $kava_item_1.word === \"string\" && $kava_is_i32($kava_item_1.count)))))) $kava_fail(\"kava: type ranked: Usage[] failed (city.kava, line 437)\");"}
-checked_edits	305	{start=19095, end=19100, text=""}
-checked_edits	306	{start=19148, end=19154, text=""}
-checked_edits	307	{start=19214, end=19220, text=""}
-checked_edits	308	{start=19399, end=19409, text=""}
-checked_edits	309	{start=19415, end=19415, text=" if (!((Array.isArray(most) && most.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type most: string[] failed (city.kava, line 447)\");"}
-checked_edits	310	{start=19430, end=19435, text=""}
-checked_edits	311	{start=19823, end=19828, text=""}
-checked_edits	312	{start=19859, end=19865, text=""}
-checked_edits	313	{start=19903, end=19908, text="$kava_lend("}
-checked_edits	314	{start=19917, end=19917, text=", \"kava: lent residents failed: it was written (city.kava, line 455)\")"}
-checked_edits	315	{start=19959, end=19965, text="{ const result ="}
-checked_edits	316	{start=19986, end=19986, text=" if (!(($kava_is_record(result, [\"sums\", \"residents\"]) && (Array.isArray(result.sums) && result.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(result.residents) && result.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type result: own Day failed (city.kava, line 226)\"); return result; }"}
-checked_edits	317	{start=20081, end=20093, text=""}
-checked_edits	318	{start=20099, end=20099, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (city.kava, line 463)\");"}
-checked_edits	319	{start=20297, end=20301, text=""}
-checked_edits	320	{start=20313, end=20318, text=""}
-checked_edits	321	{start=20349, end=20349, text=" if (!(($kava_is_record(lastCity, [\"sums\", \"residents\"]) && (Array.isArray(lastCity.sums) && lastCity.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(lastCity.residents) && lastCity.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type lastCity: Day failed (city.kava, line 467)\");"}
-checked_edits	322	{start=20364, end=20369, text=""}
-checked_edits	323	{start=20404, end=20408, text=""}
-checked_edits	324	{start=20408, end=20413, text="let"}
-checked_edits	325	{start=20419, end=20424, text=""}
-checked_edits	326	{start=20458, end=20458, text=" if (!(($kava_is_record(today, [\"sums\", \"residents\"]) && (Array.isArray(today.sums) && today.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(today.residents) && today.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type today: Day failed (city.kava, line 469)\");"}
-checked_edits	327	{start=20471, end=20476, text=""}
-checked_edits	328	{start=20528, end=20538, text=""}
-checked_edits	329	{start=20565, end=20565, text=" if (!(($kava_is_record(ledger, [\"sum\"]) && $kava_is_i32(ledger.sum)))) $kava_fail(\"kava: type ledger: Checksum failed (city.kava, line 471)\");"}
-checked_edits	330	{start=20574, end=20580, text=""}
-checked_edits	331	{start=20656, end=20665, text="((v) => (today = $kava_poison(\"kava: today is spent: it was handed over (city.kava, line 475)\"), v))($kava_live(today))"}
-checked_edits	332	{start=20974, end=20979, text=""}
-checked_edits	333	{start=21051, end=21056, text="$kava_lend("}
-checked_edits	334	{start=21074, end=21074, text=", \"kava: lent lastCity.residents failed: it was written (city.kava, line 483)\")"}
-checked_edits	335	{start=21106, end=21116, text=""}
-checked_edits	336	{start=21130, end=21130, text=" if (!(($kava_is_record(combined, [\"sum\"]) && $kava_is_i32(combined.sum)))) $kava_fail(\"kava: type combined: Checksum failed (city.kava, line 484)\");"}
-checked_edits	337	{start=21165, end=21171, text=""}
-checked_edits	338	{start=21219, end=21229, text=""}
-checked_edits	339	{start=21235, end=21235, text=" if (!((Array.isArray(stageSums) && stageSums.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type stageSums: string[] failed (city.kava, line 486)\");"}
-checked_edits	340	{start=21246, end=21251, text=""}
-checked_edits	341	{start=21391, end=21401, text=""}
-checked_edits	342	{start=21486, end=21486, text=" if (!((Array.isArray(report) && report.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type report: string[] failed (city.kava, line 489)\");"}
+checked_edits	83	{start=5114, end=5124, text=""}
+checked_edits	84	{start=5130, end=5138, text=""}
+checked_edits	85	{start=5145, end=5153, text=""}
+checked_edits	86	{start=5160, end=5165, text=""}
+checked_edits	87	{start=5166, end=5174, text=""}
+checked_edits	88	{start=5447, end=5453, text="{ const result ="}
+checked_edits	89	{start=5483, end=5483, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 104)\"); return result; }"}
+checked_edits	90	{start=5534, end=5540, text="{ const result ="}
+checked_edits	91	{start=5623, end=5623, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 104)\"); return result; }"}
+checked_edits	92	{start=5719, end=5724, text=""}
+checked_edits	93	{start=5733, end=5745, text=""}
+checked_edits	94	{start=5751, end=5756, text=""}
+checked_edits	95	{start=5757, end=5762, text=""}
+checked_edits	96	{start=5774, end=5779, text=""}
+checked_edits	97	{start=5784, end=5784, text=" if (!($kava_is_i32(lit))) $kava_fail(\"kava: type lit: i32 failed (city.kava, line 117)\");"}
+checked_edits	98	{start=5764, end=5764, text=" residents = $kava_lend(residents, \"kava: lent residents failed: it was written (city.kava, line 116)\");"}
+checked_edits	99	{start=5855, end=5861, text="{ const result ="}
+checked_edits	100	{start=5866, end=5866, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 116)\"); return result; }"}
+checked_edits	101	{start=5891, end=5899, text=""}
+checked_edits	102	{start=5900, end=5908, text=""}
+checked_edits	103	{start=5971, end=5977, text="{ const result ="}
+checked_edits	104	{start=5987, end=5987, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
+checked_edits	105	{start=6030, end=6036, text="{ const result ="}
+checked_edits	106	{start=6045, end=6045, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
+checked_edits	107	{start=6065, end=6071, text="{ const result ="}
+checked_edits	108	{start=6080, end=6080, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
+checked_edits	109	{start=6107, end=6113, text="{ const result ="}
+checked_edits	110	{start=6124, end=6124, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); return result; }"}
+checked_edits	111	{start=6129, end=6129, text="{ const result = undefined; if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 122)\"); } "}
+checked_edits	112	{start=6210, end=6218, text=""}
+checked_edits	113	{start=6219, end=6224, text=""}
+checked_edits	114	{start=6238, end=6243, text=""}
+checked_edits	115	{start=6248, end=6248, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 139)\");"}
+checked_edits	116	{start=6393, end=6399, text="{ const result ="}
+checked_edits	117	{start=6406, end=6406, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 138)\"); return result; }"}
+checked_edits	118	{start=6485, end=6490, text=""}
+checked_edits	119	{start=6491, end=6499, text=""}
+checked_edits	120	{start=6530, end=6536, text="{ const result ="}
+checked_edits	121	{start=6556, end=6556, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 153)\"); return result; }"}
+checked_edits	122	{start=6559, end=6565, text="{ const result ="}
+checked_edits	123	{start=6569, end=6569, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 153)\"); return result; }"}
+checked_edits	124	{start=6617, end=6622, text=""}
+checked_edits	125	{start=6625, end=6630, text=""}
+checked_edits	126	{start=6631, end=6639, text=""}
+checked_edits	127	{start=6644, end=6650, text="{ const result ="}
+checked_edits	128	{start=6663, end=6663, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 159)\"); return result; }"}
+checked_edits	129	{start=6880, end=6886, text=""}
+checked_edits	130	{start=6893, end=6916, text=""}
+checked_edits	131	{start=6918, end=6923, text=""}
+checked_edits	132	{start=6929, end=6942, text=""}
+checked_edits	133	{start=6945, end=6953, text=""}
+checked_edits	134	{start=6956, end=6964, text=""}
+checked_edits	135	{start=6972, end=6977, text=""}
+checked_edits	136	{start=6978, end=6984, text=""}
+checked_edits	137	{start=7045, end=7052, text=""}
+checked_edits	138	{start=7096, end=7096, text=" if (!((Array.isArray(ways) && ways.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"from\", \"to\"]) && typeof $kava_item_1.from === \"string\" && typeof $kava_item_1.to === \"string\"))))) $kava_fail(\"kava: type ways: Way[] failed (city.kava, line 168)\");"}
+checked_edits	139	{start=6986, end=6986, text=" closed = $kava_lend(closed, \"kava: lent closed failed: it was written (city.kava, line 166)\");"}
+checked_edits	140	{start=7415, end=7420, text=""}
+checked_edits	141	{start=7427, end=7450, text=""}
+checked_edits	142	{start=7457, end=7465, text=""}
+checked_edits	143	{start=7466, end=7477, text=""}
+checked_edits	144	{start=7482, end=7486, text=""}
+checked_edits	145	{start=7486, end=7491, text="let"}
+checked_edits	146	{start=7500, end=7518, text=""}
+checked_edits	147	{start=7531, end=7531, text=" if (!((distance instanceof Map && Array.from(distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type distance: Map<string, i64> failed (city.kava, line 178)\");"}
+checked_edits	148	{start=7560, end=7564, text=""}
+checked_edits	149	{start=7564, end=7569, text="let"}
+checked_edits	150	{start=7578, end=7599, text=""}
+checked_edits	151	{start=7612, end=7612, text=" if (!((previous instanceof Map && Array.from(previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\")))) $kava_fail(\"kava: type previous: Map<string, string> failed (city.kava, line 180)\");"}
+checked_edits	152	{start=7615, end=7619, text=""}
+checked_edits	153	{start=7619, end=7624, text="let"}
+checked_edits	154	{start=7629, end=7642, text=""}
+checked_edits	155	{start=7655, end=7655, text=" if (!((done instanceof Set && Array.from(done).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type done: Set<string> failed (city.kava, line 181)\");"}
+checked_edits	156	{start=7479, end=7479, text=" streets = $kava_lend(streets, \"kava: lent streets failed: it was written (city.kava, line 177)\");"}
+checked_edits	157	{start=8220, end=8226, text="{ const result ="}
+checked_edits	158	{start=8250, end=8250, text=" if (!(($kava_is_record(result, [\"distance\", \"previous\"]) && (result.distance instanceof Map && Array.from(result.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (result.previous instanceof Map && Array.from(result.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type result: own Walks failed (city.kava, line 177)\"); return result; }"}
+checked_edits	159	{start=8558, end=8610, text=""}
+checked_edits	160	{start=8723, end=8798, text=""}
+checked_edits	161	{start=8873, end=8915, text=""}
+checked_edits	162	{start=8970, end=9010, text=""}
+checked_edits	163	{start=9067, end=9109, text=""}
+checked_edits	164	{start=9111, end=9206, text=""}
+checked_edits	165	{start=9265, end=9315, text=""}
+checked_edits	166	{start=9334, end=9339, text=""}
+checked_edits	167	{start=9345, end=9354, text=""}
+checked_edits	168	{start=9355, end=9364, text=""}
+checked_edits	169	{start=9381, end=9389, text=""}
+checked_edits	170	{start=9408, end=9408, text=" if (!(($kava_is_record(random, [\"state\"]) && $kava_is_i32(random.state)))) $kava_fail(\"kava: type random: Random failed (city.kava, line 227)\");"}
+checked_edits	171	{start=9425, end=9435, text=""}
+checked_edits	172	{start=9449, end=9449, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (city.kava, line 228)\");"}
+checked_edits	173	{start=9452, end=9456, text=""}
+checked_edits	174	{start=9456, end=9461, text="let"}
+checked_edits	175	{start=9466, end=9473, text=""}
+checked_edits	176	{start=9479, end=9479, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (city.kava, line 229)\");"}
+checked_edits	177	{start=9587, end=9592, text=""}
+checked_edits	178	{start=9651, end=9657, text=""}
+checked_edits	179	{start=9693, end=9699, text=""}
+checked_edits	180	{start=9760, end=9766, text=""}
+checked_edits	181	{start=9820, end=9826, text=""}
+checked_edits	182	{start=9922, end=9932, text=""}
+checked_edits	183	{start=9969, end=9975, text=""}
+checked_edits	184	{start=10005, end=10011, text=""}
+checked_edits	185	{start=10033, end=10033, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 239)\");"}
+checked_edits	186	{start=10130, end=10134, text=""}
+checked_edits	187	{start=10134, end=10139, text="let"}
+checked_edits	188	{start=10149, end=10161, text=""}
+checked_edits	189	{start=10167, end=10167, text=" if (!((Array.isArray(residents) && residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type residents: Resident[] failed (city.kava, line 244)\");"}
+checked_edits	190	{start=10269, end=10279, text=""}
+checked_edits	191	{start=10285, end=10285, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 247)\");"}
+checked_edits	192	{start=10645, end=10663, text=""}
+checked_edits	193	{start=10676, end=10676, text=" if (!((sectors instanceof Map && Array.from(sectors).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type sectors: Map<string, i32> failed (city.kava, line 254)\");"}
+checked_edits	194	{start=10859, end=10887, text=""}
+checked_edits	195	{start=10900, end=10900, text=" if (!((byDistrict instanceof Map && Array.from(byDistrict).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"people\", \"totalAge\"]) && $kava_is_i32($kava_value_1.people) && $kava_is_i32($kava_value_1.totalAge)))))) $kava_fail(\"kava: type byDistrict: Map<string, DistrictCount> failed (city.kava, line 260)\");"}
+checked_edits	196	{start=11059, end=11064, text=""}
+checked_edits	197	{start=11069, end=11069, text=" if (!($kava_is_i64(oldest))) $kava_fail(\"kava: type oldest: i64 failed (city.kava, line 263)\");"}
+checked_edits	198	{start=11081, end=11086, text=""}
+checked_edits	199	{start=11091, end=11091, text=" if (!($kava_is_i64(place))) $kava_fail(\"kava: type place: i64 failed (city.kava, line 264)\");"}
+checked_edits	200	{start=11107, end=11116, text=""}
+checked_edits	201	{start=11125, end=11125, text=" if (!(typeof anyDoctor === \"boolean\")) $kava_fail(\"kava: type anyDoctor: boolean failed (city.kava, line 265)\");"}
+checked_edits	202	{start=11141, end=11150, text=""}
+checked_edits	203	{start=11158, end=11158, text=" if (!(typeof allAdults === \"boolean\")) $kava_fail(\"kava: type allAdults: boolean failed (city.kava, line 266)\");"}
+checked_edits	204	{start=11170, end=11175, text=""}
+checked_edits	205	{start=11180, end=11180, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 267)\");"}
+checked_edits	206	{start=11298, end=11313, text=""}
+checked_edits	207	{start=11397, end=11397, text=" if (!(($kava_is_record(entry, [\"people\", \"totalAge\"]) && $kava_is_i32(entry.people) && $kava_is_i32(entry.totalAge)))) $kava_fail(\"kava: type entry: DistrictCount failed (city.kava, line 271)\");"}
+checked_edits	208	{start=11742, end=11748, text=""}
+checked_edits	209	{start=11872, end=11878, text=""}
+checked_edits	210	{start=12091, end=12101, text=""}
+checked_edits	211	{start=12371, end=12371, text=" if (!((Array.isArray(oldestParts) && oldestParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type oldestParts: string[] failed (city.kava, line 288)\");"}
+checked_edits	212	{start=12393, end=12403, text=""}
+checked_edits	213	{start=12409, end=12409, text=" if (!((Array.isArray(sectorParts) && sectorParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type sectorParts: string[] failed (city.kava, line 289)\");"}
+checked_edits	214	{start=12517, end=12527, text=""}
+checked_edits	215	{start=12575, end=12575, text=" if (!((Array.isArray(flagParts) && flagParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type flagParts: string[] failed (city.kava, line 291)\");"}
+checked_edits	216	{start=12591, end=12601, text=""}
+checked_edits	217	{start=12768, end=12768, text=" if (!((Array.isArray(shown) && shown.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type shown: string[] failed (city.kava, line 292)\");"}
+checked_edits	218	{start=12957, end=12972, text=""}
+checked_edits	219	{start=12985, end=12985, text=" if (!((registry instanceof Map && Array.from(registry).every(([$kava_key_1, $kava_value_1]) => $kava_is_i64($kava_key_1) && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type registry: Map<i64, i64> failed (city.kava, line 299)\");"}
+checked_edits	220	{start=12998, end=13003, text=""}
+checked_edits	221	{start=13084, end=13089, text=""}
+checked_edits	222	{start=13094, end=13094, text=" if (!($kava_is_i32(lookups))) $kava_fail(\"kava: type lookups: i32 failed (city.kava, line 302)\");"}
+checked_edits	223	{start=13108, end=13113, text=""}
+checked_edits	224	{start=13118, end=13118, text=" if (!($kava_is_i32(missing))) $kava_fail(\"kava: type missing: i32 failed (city.kava, line 303)\");"}
+checked_edits	225	{start=13130, end=13137, text=""}
+checked_edits	226	{start=13169, end=13169, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (city.kava, line 304)\");"}
+checked_edits	227	{start=13241, end=13247, text=""}
+checked_edits	228	{start=13383, end=13389, text=""}
+checked_edits	229	{start=13682, end=13689, text=""}
+checked_edits	230	{start=13695, end=13695, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (city.kava, line 317)\");"}
+checked_edits	231	{start=13708, end=13713, text=""}
+checked_edits	232	{start=13790, end=13795, text="$kava_lend("}
+checked_edits	233	{start=13804, end=13804, text=", \"kava: lent residents failed: it was written (city.kava, line 319)\")"}
+checked_edits	234	{start=13931, end=13938, text=""}
+checked_edits	235	{start=13944, end=13944, text=" if (!((Array.isArray(keys) && keys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type keys: i64[] failed (city.kava, line 322)\");"}
+checked_edits	236	{start=13993, end=13998, text="$kava_lend("}
+checked_edits	237	{start=13999, end=13999, text=", \"kava: lent r failed: it was written (city.kava, line 323)\")"}
+checked_edits	238	{start=14019, end=14026, text=""}
+checked_edits	239	{start=14039, end=14039, text=" if (!((Array.isArray(expected) && expected.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type expected: i64[] failed (city.kava, line 324)\");"}
+checked_edits	240	{start=14191, end=14200, text=""}
+checked_edits	241	{start=14208, end=14208, text=" if (!(typeof agrees === \"boolean\")) $kava_fail(\"kava: type agrees: boolean failed (city.kava, line 327)\");"}
+checked_edits	242	{start=14221, end=14226, text=""}
+checked_edits	243	{start=14323, end=14328, text=""}
+checked_edits	244	{start=14367, end=14373, text=""}
+checked_edits	245	{start=14434, end=14444, text=""}
+checked_edits	246	{start=14450, end=14450, text=" if (!((Array.isArray(eldest) && eldest.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type eldest: string[] failed (city.kava, line 330)\");"}
+checked_edits	247	{start=14675, end=14681, text=""}
+checked_edits	248	{start=14874, end=14884, text=""}
+checked_edits	249	{start=14890, end=14890, text=" if (!((Array.isArray(eldestParts) && eldestParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type eldestParts: string[] failed (city.kava, line 345)\");"}
+checked_edits	250	{start=15126, end=15131, text=""}
+checked_edits	251	{start=15166, end=15166, text=" if (!($kava_is_i32(WIDTH))) $kava_fail(\"kava: type WIDTH: i32 failed (city.kava, line 352)\");"}
+checked_edits	252	{start=15169, end=15173, text=""}
+checked_edits	253	{start=15173, end=15178, text="let"}
+checked_edits	254	{start=15186, end=15209, text=""}
+checked_edits	255	{start=15222, end=15222, text=" if (!((streets instanceof Map && Array.from(streets).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => ($kava_is_record($kava_item_2, [\"to\", \"length\"]) && typeof $kava_item_2.to === \"string\" && $kava_is_i64($kava_item_2.length)))))))) $kava_fail(\"kava: type streets: Map<string, Street[]> failed (city.kava, line 353)\");"}
+checked_edits	256	{start=15225, end=15229, text=""}
+checked_edits	257	{start=15229, end=15234, text="let"}
+checked_edits	258	{start=15241, end=15254, text=""}
+checked_edits	259	{start=15267, end=15267, text=" if (!((closed instanceof Set && Array.from(closed).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type closed: Set<string> failed (city.kava, line 354)\");"}
+checked_edits	260	{start=15280, end=15285, text=""}
+checked_edits	261	{start=15323, end=15328, text=""}
+checked_edits	262	{start=15388, end=15394, text=""}
+checked_edits	263	{start=15492, end=15497, text=""}
+checked_edits	264	{start=15535, end=15540, text=""}
+checked_edits	265	{start=15630, end=15636, text=""}
+checked_edits	266	{start=15645, end=15650, text="$kava_lend("}
+checked_edits	267	{start=15656, end=15656, text=", \"kava: lent closed failed: it was written (city.kava, line 365)\")"}
+checked_edits	268	{start=15691, end=15697, text=""}
+checked_edits	269	{start=15743, end=15749, text=""}
+checked_edits	270	{start=15758, end=15763, text="$kava_lend("}
+checked_edits	271	{start=15769, end=15769, text=", \"kava: lent closed failed: it was written (city.kava, line 366)\")"}
+checked_edits	272	{start=15804, end=15810, text=""}
+checked_edits	273	{start=15836, end=15840, text=""}
+checked_edits	274	{start=15840, end=15845, text="let"}
+checked_edits	275	{start=15851, end=15858, text=""}
+checked_edits	276	{start=15875, end=15880, text="$kava_lend("}
+checked_edits	277	{start=15887, end=15887, text=", \"kava: lent streets failed: it was written (city.kava, line 370)\")"}
+checked_edits	278	{start=15903, end=15903, text=" if (!(($kava_is_record(walks, [\"distance\", \"previous\"]) && (walks.distance instanceof Map && Array.from(walks.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (walks.previous instanceof Map && Array.from(walks.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type walks: Walks failed (city.kava, line 370)\");"}
+checked_edits	279	{start=16001, end=16006, text=""}
+checked_edits	280	{start=16044, end=16049, text=""}
+checked_edits	281	{start=16244, end=16254, text=""}
+checked_edits	282	{start=16260, end=16260, text=" if (!((Array.isArray(walk) && walk.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type walk: string[] failed (city.kava, line 384)\");"}
+checked_edits	283	{start=16439, end=16444, text=""}
+checked_edits	284	{start=16449, end=16449, text=" if (!($kava_is_i64(totalDistance))) $kava_fail(\"kava: type totalDistance: i64 failed (city.kava, line 391)\");"}
+checked_edits	285	{start=16580, end=16586, text=""}
+checked_edits	286	{start=17266, end=17277, text=""}
+checked_edits	287	{start=17283, end=17283, text=" if (!((Array.isArray(isPrime) && isPrime.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type isPrime: boolean[] failed (city.kava, line 405)\");"}
+checked_edits	288	{start=17296, end=17301, text=""}
+checked_edits	289	{start=17358, end=17363, text=""}
+checked_edits	290	{start=17444, end=17449, text=""}
+checked_edits	291	{start=17540, end=17545, text=""}
+checked_edits	292	{start=17550, end=17550, text=" if (!($kava_is_i32(primeCount))) $kava_fail(\"kava: type primeCount: i32 failed (city.kava, line 411)\");"}
+checked_edits	293	{start=17563, end=17568, text=""}
+checked_edits	294	{start=17681, end=17686, text=""}
+checked_edits	295	{start=17691, end=17691, text=" if (!($kava_is_i32(lucky))) $kava_fail(\"kava: type lucky: i32 failed (city.kava, line 414)\");"}
+checked_edits	296	{start=17817, end=17823, text=""}
+checked_edits	297	{start=18155, end=18163, text=""}
+checked_edits	298	{start=18169, end=18169, text=" if (!(typeof newsletter === \"string\")) $kava_fail(\"kava: type newsletter: string failed (city.kava, line 423)\");"}
+checked_edits	299	{start=18186, end=18191, text=""}
+checked_edits	300	{start=18249, end=18255, text=""}
+checked_edits	301	{start=18432, end=18450, text=""}
+checked_edits	302	{start=18463, end=18463, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type counts: Map<string, i32> failed (city.kava, line 429)\");"}
+checked_edits	303	{start=18806, end=18815, text=""}
+checked_edits	304	{start=18821, end=18821, text=" if (!((Array.isArray(ranked) && ranked.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"word\", \"count\"]) && typeof $kava_item_1.word === \"string\" && $kava_is_i32($kava_item_1.count)))))) $kava_fail(\"kava: type ranked: Usage[] failed (city.kava, line 437)\");"}
+checked_edits	305	{start=19103, end=19108, text=""}
+checked_edits	306	{start=19156, end=19162, text=""}
+checked_edits	307	{start=19222, end=19228, text=""}
+checked_edits	308	{start=19407, end=19417, text=""}
+checked_edits	309	{start=19423, end=19423, text=" if (!((Array.isArray(most) && most.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type most: string[] failed (city.kava, line 447)\");"}
+checked_edits	310	{start=19438, end=19443, text=""}
+checked_edits	311	{start=19831, end=19836, text=""}
+checked_edits	312	{start=19867, end=19873, text=""}
+checked_edits	313	{start=19911, end=19916, text="$kava_lend("}
+checked_edits	314	{start=19925, end=19925, text=", \"kava: lent residents failed: it was written (city.kava, line 455)\")"}
+checked_edits	315	{start=19967, end=19973, text="{ const result ="}
+checked_edits	316	{start=19994, end=19994, text=" if (!(($kava_is_record(result, [\"sums\", \"residents\"]) && (Array.isArray(result.sums) && result.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(result.residents) && result.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type result: own Day failed (city.kava, line 226)\"); return result; }"}
+checked_edits	317	{start=20089, end=20101, text=""}
+checked_edits	318	{start=20107, end=20107, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (city.kava, line 463)\");"}
+checked_edits	319	{start=20305, end=20309, text=""}
+checked_edits	320	{start=20321, end=20326, text=""}
+checked_edits	321	{start=20357, end=20357, text=" if (!(($kava_is_record(lastCity, [\"sums\", \"residents\"]) && (Array.isArray(lastCity.sums) && lastCity.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(lastCity.residents) && lastCity.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type lastCity: Day failed (city.kava, line 467)\");"}
+checked_edits	322	{start=20372, end=20377, text=""}
+checked_edits	323	{start=20412, end=20416, text=""}
+checked_edits	324	{start=20416, end=20421, text="let"}
+checked_edits	325	{start=20427, end=20432, text=""}
+checked_edits	326	{start=20466, end=20466, text=" if (!(($kava_is_record(today, [\"sums\", \"residents\"]) && (Array.isArray(today.sums) && today.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(today.residents) && today.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type today: Day failed (city.kava, line 469)\");"}
+checked_edits	327	{start=20479, end=20484, text=""}
+checked_edits	328	{start=20536, end=20546, text=""}
+checked_edits	329	{start=20573, end=20573, text=" if (!(($kava_is_record(ledger, [\"sum\"]) && $kava_is_i32(ledger.sum)))) $kava_fail(\"kava: type ledger: Checksum failed (city.kava, line 471)\");"}
+checked_edits	330	{start=20582, end=20588, text=""}
+checked_edits	331	{start=20664, end=20673, text="((v) => (today = $kava_poison(\"kava: today is spent: it was handed over (city.kava, line 475)\"), v))($kava_live(today))"}
+checked_edits	332	{start=20982, end=20987, text=""}
+checked_edits	333	{start=21059, end=21064, text="$kava_lend("}
+checked_edits	334	{start=21082, end=21082, text=", \"kava: lent lastCity.residents failed: it was written (city.kava, line 483)\")"}
+checked_edits	335	{start=21114, end=21124, text=""}
+checked_edits	336	{start=21138, end=21138, text=" if (!(($kava_is_record(combined, [\"sum\"]) && $kava_is_i32(combined.sum)))) $kava_fail(\"kava: type combined: Checksum failed (city.kava, line 484)\");"}
+checked_edits	337	{start=21173, end=21179, text=""}
+checked_edits	338	{start=21227, end=21237, text=""}
+checked_edits	339	{start=21243, end=21243, text=" if (!((Array.isArray(stageSums) && stageSums.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type stageSums: string[] failed (city.kava, line 486)\");"}
+checked_edits	340	{start=21254, end=21259, text=""}
+checked_edits	341	{start=21399, end=21409, text=""}
+checked_edits	342	{start=21494, end=21494, text=" if (!((Array.isArray(report) && report.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type report: string[] failed (city.kava, line 489)\");"}
 body_wraps	0
 uses	1170
 uses	0	{name="SIZE", index=1, line=19, column=7, role=Bound, code=Ordinary}

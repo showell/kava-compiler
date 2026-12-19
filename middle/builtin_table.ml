@@ -138,7 +138,6 @@ let builtin_globals =
   List.iter
     (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global -> Hashtbl.replace table r.name () | Canvas_host -> ())
     rows;
-  Hashtbl.replace table "console" ();
   table
 
 let is_builtin_global name : bool = Hashtbl.mem builtin_globals name

@@ -1361,6 +1361,7 @@ let () =
   let not_member name = Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins" name in
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
+  let console_said = "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`" in
   same "`Object`'s allow-list is the table's" (String.concat " " Builtin_table.object_members) "keys values entries";
   check "an `Object` member takes the object it reads" (Builtin_table.signature (Of_object "keys") = Some [ Passed ] && Builtin_table.signature (Of_object "assign") = None);
   List.iter
@@ -1374,6 +1375,9 @@ let () =
       ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
       ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);
       ("near miss: a local named `Reflection`", "const Reflection = 1;\nprint_line(`${Reflection}`);\n", "found");
+      ("`console.log` called", "console.log(\"a\");\n", "builtins 1:1 " ^ console_said);
+      ("`console` read as a value", "const c = console;\n", "builtins 1:11 " ^ console_said);
+      ("`console.log` written", "console.log = 1;\n", "builtins 1:1 " ^ console_said);
       ("`Function` called", "const f = Function(\"return 1\");\n", "builtins 1:11 " ^ maker);
       ("`Function` as a parameter", "function g(Function) {\n  return 1;\n}\ng(1);\n", "builtins 1:12 " ^ maker);
       ("near miss: a property named `Function`", "const o = { Function: 1 };\nprint_line(`${o.Function}`);\n", "found") ];
@@ -1382,13 +1386,12 @@ let () =
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
-      ("`console.log` written", "console.log = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
       ("`String.fromCharCode` written by a compound assignment", "String.fromCharCode += 1;\n", "builtins 1:1 " ^ over "over `String.fromCharCode`");
       ("`Number.x` stepped", "Number.x++;\n", "builtins 1:1 " ^ over "over `Number.x`");
-      ("`console.log` written by a string key", "console[\"log\"] = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
-      ("`console.log` written by a template key", "console[`log`] = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
-      ("a member of `console` written by a computed key", "const k = \"log\";\nconsole[k] = 1;\n", "builtins 2:1 " ^ over "into `console`");
-      ("`console.log` as a destructuring target", "[console.log] = [1];\n", "builtins 1:1 " ^ over "over `console.log`");
+      ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
+      ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
+      ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ over "into `Object`");
+      ("`Object.keys` as a destructuring target", "[Object.keys] = [1];\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
       ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nprint_line(`${f()}`);\n", "found");
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");

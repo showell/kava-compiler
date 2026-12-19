@@ -97,7 +97,7 @@ function mergeSort(     residents            , items       )        {
 }
 
 // node's layout of a value's parts inside `open` and `close`, as
-// console.log writes them `depth` columns in: on one line when they fit its
+// node's util.inspect writes them `depth` columns in: on one line when they fit its
 // 80 columns, else a part a line, indented two more. (node also groups an
 // array of more than six items, and keeps only three levels on one line;
 // nothing the race prints is either.) The census prints its object by it.

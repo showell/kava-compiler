@@ -636,7 +636,7 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
   | _ -> ()
 
 and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) ~callee_ids (flow : flow) (called : flow) : flow =
-  let is_log : bool = Ast.is_console_log callee in
+  let is_log : bool = Ast.is_print_line callee in
   Ownership_holds.method_change_met callee ~receiver called;
   Ownership_holds.take_met ~callee ~call_at called;
   let visiting = Ownership_holds.visiting ~callee ~receiver ~count:(List.length arguments) in

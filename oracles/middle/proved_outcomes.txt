@@ -66,8 +66,6 @@ oracles/middle/programs/found-extra/takes-array-and-map.kava	reads
 oracles/middle/programs/found-extra/try-move.kava	reads
 oracles/middle/programs/found-extra/var-move-near-miss.kava	reads
 oracles/middle/programs/found-extra/var-move.kava	refused alike
-oracles/middle/programs/js/tests/65-named-function-expressions.js	reads
-oracles/middle/programs/js/tests/70-sort-order.js	reads
 oracles/middle/programs/kava/lib/digest.kava	refused alike
 oracles/middle/programs/kava/lib/ease.kava	reads
 oracles/middle/programs/kava/lib/font.kava	reads
@@ -1381,8 +1379,6 @@ oracles/middle/programs/x86/tests/collections-big.kava	reads
 oracles/middle/programs/x86/tests/collections-fast.kava	reads
 oracles/middle/programs/x86/tests/collections-hashed.kava	reads
 oracles/middle/programs/x86/tests/collections.kava	reads
-oracles/middle/programs/x86/tests/columns.kava	reads
-oracles/middle/programs/x86/tests/console-percent.kava	reads
 oracles/middle/programs/x86/tests/constant-capture.kava	reads
 oracles/middle/programs/x86/tests/conversion-passed-over.kava	reads
 oracles/middle/programs/x86/tests/conversions.kava	reads
@@ -1469,7 +1465,6 @@ oracles/middle/programs/x86/tests/one-byte-strings.kava	reads
 oracles/middle/programs/x86/tests/operators.kava	reads
 oracles/middle/programs/x86/tests/parameters.kava	reads
 oracles/middle/programs/x86/tests/places-made-numbers.kava	reads
-oracles/middle/programs/x86/tests/printed-cycle-dropped.kava	reads
 oracles/middle/programs/x86/tests/process-argv-given.kava	reads
 oracles/middle/programs/x86/tests/process-argv.kava	reads
 oracles/middle/programs/x86/tests/property-update.kava	reads
@@ -1493,9 +1488,6 @@ oracles/middle/programs/x86/tests/refused/call-not-function.kava	reads
 oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	reads
 oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	reads
 oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	reads
-oracles/middle/programs/x86/tests/refused/class-instance-printed.kava	reads
-oracles/middle/programs/x86/tests/refused/console-format-spread.kava	reads
-oracles/middle/programs/x86/tests/refused/console-format.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-join.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-plus.kava	reads
@@ -1504,7 +1496,6 @@ oracles/middle/programs/x86/tests/refused/conversion-template.kava	reads
 oracles/middle/programs/x86/tests/refused/conversion-value-of-after.kava	reads
 oracles/middle/programs/x86/tests/refused/date-new.kava	reads
 oracles/middle/programs/x86/tests/refused/date-property.kava	reads
-oracles/middle/programs/x86/tests/refused/error-written.kava	reads
 oracles/middle/programs/x86/tests/refused/function-plus.kava	reads
 oracles/middle/programs/x86/tests/refused/function-text.kava	reads
 oracles/middle/programs/x86/tests/refused/index-key-fraction.kava	reads
@@ -1521,7 +1512,6 @@ oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	reads
 oracles/middle/programs/x86/tests/refused/join-deep.kava	reads
 oracles/middle/programs/x86/tests/refused/join-separator.kava	reads
 oracles/middle/programs/x86/tests/refused/loop-widenings.kava	reads
-oracles/middle/programs/x86/tests/refused/many-items.kava	reads
 oracles/middle/programs/x86/tests/refused/map-get-read.kava	reads
 oracles/middle/programs/x86/tests/refused/map-shrinking.kava	reads
 oracles/middle/programs/x86/tests/refused/math-value-of.kava	reads

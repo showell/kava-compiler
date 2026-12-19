@@ -2,7 +2,7 @@
 // numbers, fractions either side of 0, -0 and the -0 a rounding of a small
 // negative number gives, numbers near and past 2^52 and 2^63, a NaN and the
 // infinities. Each rounding printed is a whole number of at most 2^53,
-// which console.log writes; a larger one is held to itself.
+// which a template writes as node does; a larger one is held to itself.
 const numbers = [0, 1, -1, 0.5, -0.5, 0.25, -0.75, 1.5, -1.5, 2.999, -2.999, 7, -7, 4095.9, 16383, -16383.5, 4503599627370495.5, -4503599627370495.5, 4503599627370496, 9007199254740991, -9007199254740991, 5e-324, -5e-324];
 
 function rounded(n) {

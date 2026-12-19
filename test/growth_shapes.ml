@@ -34,7 +34,7 @@ let linked_ring n =
 let wide n =
   let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
   let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + toNumber(r.f%d.length);\n" i)) in
-  Printf.sprintf "type R = { %s };\nfunction h(r: R): number {\n  let t: number = 0;\n%s  return t;\n}\n%sconst o: R = { %s };\nlet u: number = 0;\n%sconsole.log(u);\n"
+  Printf.sprintf "type R = { %s };\nfunction h(r: R): number {\n  let t: number = 0;\n%s  return t;\n}\n%sconst o: R = { %s };\nlet u: number = 0;\n%sprint_line(`${u}`);\n"
     fields reads
     (repeat n (fun i -> Printf.sprintf "function g%d(r: R): number { return h(r); }\n" i))
     (String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)))

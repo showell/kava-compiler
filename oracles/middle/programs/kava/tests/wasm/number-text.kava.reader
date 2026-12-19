@@ -1,16 +1,16 @@
 kava-reader 1
 file	"number-text.kava"
 strip_edits	3
-strip_edits	0	{start=369, end=377, text=""}
-strip_edits	1	{start=673, end=681, text=""}
-strip_edits	2	{start=907, end=915, text=""}
+strip_edits	0	{start=362, end=370, text=""}
+strip_edits	1	{start=666, end=674, text=""}
+strip_edits	2	{start=900, end=908, text=""}
 checked_edits	6
-checked_edits	0	{start=369, end=377, text=""}
-checked_edits	1	{start=387, end=387, text=" if (!(typeof tiny === \"number\")) $kava_fail(\"kava: type tiny: number failed (number-text.kava, line 6)\");"}
-checked_edits	2	{start=673, end=681, text=""}
-checked_edits	3	{start=689, end=689, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-text.kava, line 10)\");"}
-checked_edits	4	{start=907, end=915, text=""}
-checked_edits	5	{start=935, end=935, text=" if (!(typeof two53 === \"number\")) $kava_fail(\"kava: type two53: number failed (number-text.kava, line 13)\");"}
+checked_edits	0	{start=362, end=370, text=""}
+checked_edits	1	{start=380, end=380, text=" if (!(typeof tiny === \"number\")) $kava_fail(\"kava: type tiny: number failed (number-text.kava, line 6)\");"}
+checked_edits	2	{start=666, end=674, text=""}
+checked_edits	3	{start=682, end=682, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-text.kava, line 10)\");"}
+checked_edits	4	{start=900, end=908, text=""}
+checked_edits	5	{start=928, end=928, text=" if (!(typeof two53 === \"number\")) $kava_fail(\"kava: type two53: number failed (number-text.kava, line 13)\");"}
 body_wraps	0
 uses	29
 uses	0	{name="tiny", index=1, line=6, column=7, role=Bound, code=Ordinary}

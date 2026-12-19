@@ -76,6 +76,7 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
     | Reflect_object -> "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name"
     | Function_maker -> "builtins: `Function` makes functions from text, past every rule: write the function out"
     | Object_assign -> "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`"
+    | Console_object -> "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`"
     | Object_member name ->
       let listed = Long_lists.map (fun member -> "`" ^ member ^ "`") Builtin_table.object_members in
       let said = match List.rev listed with last :: (_ :: _ as before) -> String.concat ", " (List.rev before) ^ " and " ^ last | _ -> String.concat ", " listed in

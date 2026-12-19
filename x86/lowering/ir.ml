@@ -68,12 +68,9 @@ type instruction =
   | Boolean_equal of boolean * boolean * boolean
   | Boolean_select of { destination : boolean; test : boolean; yes : boolean; no : boolean }
   | Trap_if of check * stub
-  | Print_integer of integer
-  | Print_boolean of boolean
-  | Print_text of string
   | Text_constant of reference * string
   | Reference_move of reference * reference
-  | Print_string of reference
+  | Print_line of reference
   | Concatenated of reference * reference * reference
   | Text_appended of reference * reference * reference
   | Integer_text of reference * integer
@@ -231,13 +228,10 @@ let checked_product ?into t census trap ~message left right =
   trap_branch t census trap ~message (Product_outside { product; left; right });
   product
 
-let print_integer t r = add t (Print_integer r)
-let print_boolean t r = add t (Print_boolean r)
-let print_text t s = add t (Print_text s)
 let reference_variable t : reference = fresh t
 let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
 let reference_move t d s = add t (Reference_move (d, s))
-let print_string t r = add t (Print_string r)
+let print_line t r = add t (Print_line r)
 let of_class t (c : register_class) : register =
   match c with
   | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)

@@ -6,7 +6,7 @@
 // program's own (which keeps places of its own in the same registers), a
 // recursive call, a call of the runtime and a callback the runtime makes,
 // NaN and -0 carried round a loop, and integers and doubles mixed in one
-// loop. Every value printed is whole, so console.log writes it as node
+// loop. Every value printed is whole, so a template writes it as node
 // does, and every line must be node's.
 
 // Fourteen doubles carried round one loop: more than the twelve spare xmm
@@ -96,7 +96,7 @@ function down(n, x) {
 }
 
 // Doubles live across the runtime's calls: a push, a Map's get, a string's
-// concatenation and a write to the console.
+// concatenation and a printed line.
 function runtime(n) {
   const out = [];
   const m = new Map();

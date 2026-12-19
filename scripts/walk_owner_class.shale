@@ -106,7 +106,7 @@ function program(form, k)
     .. "      t = t + " .. item_read(form) .. " + z[0];\n"
     .. "    }\n"
     .. "  }\n"
-    .. "  console.log(t, a.parts.length, b.parts.length, xs.length, ys.length, h.m.size, w.name.length);\n"
+    .. "  print_line(`${t} ${a.parts.length} ${b.parts.length} ${xs.length} ${ys.length} ${h.m.size} ${w.name.length}`);\n"
   local head = "// The owned walks' class check (scripts/walk_owner_class.shale): " .. form[1] .. " walked, " .. WRITES[k] .. " inside.\n" .. PRELUDE
   if is_top_level(form) then return head .. body end
   return head .. "function main(): void {\n" .. body .. "}\nmain();\n"

@@ -1,3 +1,0 @@
-// stops: x86: console.log of an error, which node writes with its stack, is not compiled yet
-print_line(`${{ message: "plain" }}`);
-print_line(`${new Error("e")}`);

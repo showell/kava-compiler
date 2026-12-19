@@ -11,7 +11,7 @@
 //
 // The hand count (counted.txt's `hand` rows, wasm/counted.shale ported):
 // LOOP at n trips counts exactly once + per_trip n + what printing n costs
-// (`console.log(n);`'s count less its print_main), the same on a second
+// (`const i: i32 = n; print_line(`${i}`);`'s count less its print_main), the same on a second
 // run, and printed `n`; its uncounted module printed `n` too.
 //
 // It prints each difference, then `COUNTED: n programs counted as held`
@@ -49,7 +49,7 @@ for (const row of rows) {
   if (fields[0] === "hand") {
     const [, trips, loop, plain, print] = fields;
     const n = BigInt(trips);
-    const printed = await counted(join(folder, print), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand console.log(${trips})`);
+    const printed = await counted(join(folder, print), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand print_line of ${trips}`);
     const first = await counted(join(folder, loop), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand loop of ${trips}`);
     const second = await counted(join(folder, loop), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand loop of ${trips}, again`);
     const plainRun = await ran(readFileSync(join(folder, plain)), ["loop.kava"]);

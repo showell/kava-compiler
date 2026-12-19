@@ -1,5 +1,5 @@
 // `+` makes undefined, null and the booleans numbers; objects order their
-// index keys first; strings are quoted by node's rule inside an array.
+// index keys first.
 print_line(`${true + 1} ${1 + false} ${null + 1} ${undefined + 1} ${true + true} ${null + null} ${2 + undefined}`);
 function either(n) {
   return n > 1 ? true : null;
@@ -13,11 +13,11 @@ byNumber.name = "numbers";
 byNumber["1"] = "one";
 byNumber["01"] = "zero one";
 byNumber[0] = "zero";
-print_line(`${byNumber} ${Object.keys(byNumber)}`);
-print_line(`${{ z: 0, 2: "two", ...{ 1: "one", y: 9 } }} ${{ ...[10, 20] }} ${{ ..."hi" }}`);
+print_line(`${Object.keys(byNumber)}`);
+print_line(`${Object.keys({ z: 0, 2: "two", ...{ 1: "one", y: 9 } })} ${Object.keys({ ...[10, 20] })} ${Object.keys({ ..."hi" })}`);
 
 print_line(`${["plain", "it's", 'say "hi"', `both ' and "`, "tab\there", "bell\x07", "del\x7f", "esc\x1b["]}`);
-print_line(`${["all ' \" `", "a ' \" ${", "back`tick"]} ${{ "key-with-dash": 1, $dollar: 3, "": 6 }}`);
+print_line(`${["all ' \" `", "a ' \" ${", "back`tick"]}`);
 
 const s = "Hello, World";
 print_line(`${s.slice(7, s.length)} ${s.slice(-5, -1)} ${s.slice(3, 1)} ${s.slice(0, s.length)} ${"abc".slice(-10, 3)}`);
@@ -112,5 +112,4 @@ for (const c of thrown) {
     print_line(`${e.name} ${e.message}`);
   }
 }
-print_line(`${{ text: "first line\nsecond line\nthird line, which is long enough to make the whole thing wrap around" }}`);
 print_line(`${[["short\nbreak", "a longer string\nwith a break in it that runs past the line's own width of eighty"]]}`);

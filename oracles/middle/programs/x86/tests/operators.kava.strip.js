@@ -5,7 +5,7 @@ const f = () => 1;
 function g() {
   return 2;
 }
-console.log(`${typeof 1} ${typeof "s"} ${typeof true} ${typeof null} ${typeof undefined} ${typeof {}} ${typeof []} ${typeof f} ${typeof g} ${typeof console} ${typeof console.log}`);
+console.log(`${typeof 1} ${typeof "s"} ${typeof true} ${typeof null} ${typeof undefined} ${typeof {}} ${typeof []} ${typeof f} ${typeof g}`);
 const kinds = [1, "two", false, null, undefined, [3], { four: 4 }, f];
 for (const k of kinds) console.log(typeof k);
 console.log(`${null ?? "d"} ${0 ?? "d"} ${undefined ?? null} ${"" ?? "x"} ${false ?? true}`);

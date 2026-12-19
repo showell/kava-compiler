@@ -12,18 +12,18 @@ print_line(xs.join(" "));
 print_line([...["a", 1], ...[]].join(" "));
 const base = { a: 1, b: 2 };
 const merged = { ...base, b: 20, c: 3, ...{ d: 4 } };
-print_line(`${merged} ${base} ${{ ...null, ...undefined, ...5, ...true }} ${{ ...[] }} ${{ ..."" }}`);
+print_line(`${Object.keys(merged)} ${merged.b} ${Object.keys(base)} ${Object.keys({ ...null, ...undefined, ...5, ...true }).length} ${Object.keys({ ...[10] })} ${Object.keys({ ..."hi" })}`);
 const copy = { ...base };
 copy.a = 100;
 print_line(`${copy.a} ${base.a}`);
 const counted = (o) => ({ ...o, count: (o.count ?? 0) + 1 });
-print_line(`${counted(counted({ name: "n" }))}`);
+print_line(`${counted(counted({ name: "n" })).count}`);
 const { p, q: why = 2, ...others } = { p: 1, r: 3, s: 4 };
-print_line(`${p} ${why} ${others}`);
+print_line(`${p} ${why} ${Object.keys(others)}`);
 const { a, ...noA } = merged;
-print_line(`${a} ${noA}`);
+print_line(`${a} ${Object.keys(noA)}`);
 const { ...all } = base;
-print_line(`${all} ${all === base}`);
+print_line(`${Object.keys(all)} ${all === base}`);
 function pick({ name, ...rest }) {
   return [name, Object.keys(rest)];
 }

@@ -1,12 +1,12 @@
 kava-reader 1
 file	"words-fallback-printed.kava"
 strip_edits	2
-strip_edits	0	{start=252, end=258, text=""}
-strip_edits	1	{start=272, end=279, text=""}
+strip_edits	0	{start=251, end=257, text=""}
+strip_edits	1	{start=271, end=278, text=""}
 checked_edits	3
-checked_edits	0	{start=252, end=258, text=""}
-checked_edits	1	{start=272, end=279, text=""}
-checked_edits	2	{start=293, end=293, text=" if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type few: i64[] failed (words-fallback-printed.kava, line 6)\");"}
+checked_edits	0	{start=251, end=257, text=""}
+checked_edits	1	{start=271, end=278, text=""}
+checked_edits	2	{start=292, end=292, text=" if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type few: i64[] failed (words-fallback-printed.kava, line 6)\");"}
 body_wraps	0
 uses	11
 uses	0	{name="main", index=1, line=5, column=10, role=Bound, code=Ordinary}

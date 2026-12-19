@@ -76,7 +76,7 @@ function near_limit(n) {
     g = h;
   }
   for (let i = 0; i < 34; i++) q = q * 3;
-  // console.log writes no number past 2^53 yet, so those are compared.
+  // A number past 2^53 is compared, not printed.
   return [
     a,
     b,

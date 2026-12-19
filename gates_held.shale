@@ -30,6 +30,6 @@ const X86_HOT_LOOP = "X86 HOT LOOP: fib's addInto, its fast copy: 27 instruction
 -- focused races count instructions kava against kava). The hand count is
 -- held exactly: it checks the counter itself. 21 n became 19 n when the
 -- range check became one unsigned compare (Lower_traps.range_checked_with).
-const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 261, 228 of them printing; 10: 463, 259 of them printing; 1000: 19335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
+const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 287, 273 of them printing; 1: 432, 399 of them printing; 10: 634, 430 of them printing; 1000: 19506, 492 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: every program and page run again under the poisoned free, which
 -- fills a freed block and never reuses it.

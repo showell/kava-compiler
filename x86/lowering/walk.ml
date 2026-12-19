@@ -984,76 +984,14 @@ and conditional ctx e test yes no : value =
       place ctx done_label;
       result
 
-and known_text ctx (e : expression) : string option =
-  match e with
-  | Text s -> Some s
-  | Name (_, Local { binding; _ }, _) -> (
-      match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
-      | Some { literal = Text s; _ } -> Some s
-      | _ -> None)
-  | Binary { operator = Add; left; right; _ } when Node_kinds.natural ctx.facts e = Some Value_kind.Text -> (
-      match known_text ctx left, known_text ctx right with Some a, Some b -> Some (a ^ b) | _ -> None)
-  | _ -> None
-
-and format_refused ctx (arguments : element list) position =
-  match arguments with
-  | Single first :: _ :: _ when Node_kinds.natural ctx.facts first = Some Value_kind.Text || (match first with Text _ -> true | _ -> false) -> (
-      let directive s =
-        let n = String.length s in
-        let rec at k = k + 1 < n && ((s.[k] = '%' && String.contains "sdifjoOc%" s.[k + 1]) || at (k + 1)) in
-        at 0
-      in
-      match known_text ctx first with
-      | Some s when not (directive s) -> ()
-      | Some _ -> refuse "console.log format directives (`%`)" (Some position)
-      | None -> ())
-  | _ -> ()
-
 and printed ctx (arguments : element list) position =
-  format_refused ctx arguments position;
-  let rec values acc laters arguments =
-    match (arguments, laters) with
-    | [], _ -> List.rev acc
-    | Spread (_, p) :: _, _ -> refuse "console.log of a spread argument" (Some p)
-    | Single (Text s) :: rest, _ :: laters -> values (`Text s :: acc) laters rest
-    | Single _ :: _, [] -> invalid_arg "Walk: an argument with no later-writes flag"
-    | Single e :: rest, later :: laters ->
-        (match Node_kinds.natural ctx.facts e with
-         | Some (Value_kind.Integer | Value_kind.Boolean | Value_kind.Text | Value_kind.Number) | None -> ()
-         | Some _ -> refuse "console.log of anything but integers, booleans, strings and numbers" (match expression_place e with Some p -> Some p | None -> Some position));
-        let v = expression ctx e in
-        let v = if later then copied ctx v else v in
-        values (`Value v :: acc) laters rest
-  in
-  let pieces = values [] (writes_later arguments) arguments in
-  let pending = Buffer.create 16 in
-  let flush () = if Buffer.length pending > 0 then begin Ir.print_text ctx.ir (Buffer.contents pending); Buffer.clear pending end in
-  List.iteri
-    (fun i piece ->
-      if i > 0 then Buffer.add_char pending ' ';
-      match piece with
-      | `Text s -> Buffer.add_string pending s
-      | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
-      | `Value (Ref r) -> flush (); Ir.print_string ctx.ir r
-      | `Value (Dbl d) ->
-          flush ();
-          let negative_zero = Ir.compare ctx.ir Equal (Ir.double_bits ctx.ir d) (Register (Ir.constant ctx.ir Int64.min_int)) in
-          let zero_label = Ir.new_label ctx.ir and text_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
-          Ir.terminate ctx.ir (Branch (negative_zero, zero_label, text_label));
-          Ir.place ctx.ir zero_label ~depth:ctx.depth;
-          Ir.print_text ctx.ir "-0";
-          Ir.terminate ctx.ir (Jump done_label);
-          Ir.place ctx.ir text_label ~depth:ctx.depth;
-          let text = number_text ctx d in
-          Ir.print_string ctx.ir text;
-          Ir.text_dropped ctx.ir text;
-          place ctx done_label
-      | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
-      | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
-      | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
-    pieces;
-  Buffer.add_char pending '\n';
-  flush ()
+  match arguments with
+  | [ Single e ] -> (
+      match expression ctx e with
+      | Ref r ->
+          Ir.print_line ctx.ir r
+      | _ -> refuse "print_line of a value other than a string" (Some position))
+  | _ -> refuse "print_line of other than one string" (Some position)
 
 and declared ctx (d : declarator) =
   match d.pattern, d.init with
@@ -1100,7 +1038,7 @@ and labelled ctx label =
 and statement ctx (s : statement) =
   (match snd (statement_form s) with Some p -> ctx.place <- Some p | None -> ());
   match s with
-  | Expression (Call { callee; arguments; position; _ }) when is_console_log callee ->
+  | Expression (Call { callee; arguments; position; _ }) when is_print_line callee ->
       printed ctx arguments position;
       temporaries_dropped ctx
   | Expression e ->
@@ -1379,7 +1317,7 @@ let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divT
 let unknown_builtins_refused (statements : statement list) =
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Call { callee; _ }) when is_console_log callee -> ()
+      | Tree_nodes.An_expression (Call { callee; _ }) when is_print_line callee -> ()
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
         when not (List.mem key math_methods) ->
           refuse ("Math." ^ key) (Some at)

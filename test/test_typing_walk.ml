@@ -124,7 +124,7 @@ let () =
     let values = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)) in
     let callers = String.concat "" (List.init n (fun i -> Printf.sprintf "function g%d(r: R): i64 { return h(r); }\n" i)) in
     let calls = String.concat "" (List.init n (fun i -> Printf.sprintf "u = u + g%d(o);\n" i)) in
-    Printf.sprintf "type R = { %s };\nfunction h(r: R): i64 { return r.f0.length; }\n%sconst o: R = { %s };\nlet u: i64 = 0;\n%sconsole.log(u);\n" fields callers values calls
+    Printf.sprintf "type R = { %s };\nfunction h(r: R): i64 { return r.f0.length; }\n%sconst o: R = { %s };\nlet u: i64 = 0;\n%sprint_line(`${u}`);\n" fields callers values calls
   in
   let ratio = typing_words (wide 400) /. typing_words (wide 100) in
   Printf.printf "a wide record: typing's words at 400 fields / at 100: %.2f\n" ratio;
@@ -142,9 +142,9 @@ let () =
   let small = place_steps (joined 500) and large = place_steps (joined 2000) in
   Printf.printf "an `||` chain: place steps at 2000 terms / at 500: %d / %d\n" large small;
   check "an `||` chain finds no place per level (place steps at 2000 terms at most 8 times those at 500)" (large <= 8 * max 1 small);
-  let held count = "function f(n: i32): i32 {\n  return n;\n}\nconst n: i32 = 1;\nconsole.log(" ^ String.concat ", " (List.init count (fun _ -> "f(n)")) ^ ");\n" in
+  let held count = "function f(n: i32): i32 {\n  return n;\n}\nconst n: i32 = 1;\nprint_line(`" ^ String.concat " " (List.init count (fun _ -> "${f(n)}")) ^ "`);\n" in
   let small = place_steps (held 500) and large = place_steps (held 2000) in
-  check (Printf.sprintf "near miss: arguments held find their places, linearly (%d at 500, %d at 2000)" small large) (small > 0 && large > small && large <= 8 * small)
+  check (Printf.sprintf "near miss: a template's slots held find their places, linearly (%d at 500, %d at 2000)" small large) (small > 0 && large > small && large <= 8 * small)
 
 let () =
   let program declared call = declared ^ "const p: i32 = " ^ call ^ ";\nprint_line(`${p}`);\n" in
@@ -210,7 +210,7 @@ let () =
   same "near miss: the key type written out is read" (outcome (program "string")) "ok"
 
 let () =
-  let set_of item added = "const s: Set<" ^ item ^ "> = new Set();\ns.add(" ^ added ^ ");\nconsole.log(s.has(" ^ added ^ "));\n" in
+  let set_of item added = "const s: Set<" ^ item ^ "> = new Set();\ns.add(" ^ added ^ ");\nprint_line(`${s.has(" ^ added ^ ")}`);\n" in
   same "a number literal in a Set<string> is refused: convert it" (outcome (set_of "string" "3.5"))
     "kava: type: `3.5` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(3.5)` (line 2, column 6)";
   same "near miss: the fix, converted, is read" (outcome (set_of "string" "String(3.5)")) "ok";
@@ -226,7 +226,7 @@ let () =
   same "a number in a Set<string>'s source is refused as the Set's item: convert it" (outcome (set_made "1, 2"))
     "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
   same "near miss: the source's items converted are read" (outcome (set_made "String(1)")) "ok";
-  let map_keyed key = "const m: Map<string, i64> = new Map();\nm.set(" ^ key ^ ", 2);\nconsole.log(m.has(" ^ key ^ "));\n" in
+  let map_keyed key = "const m: Map<string, i64> = new Map();\nm.set(" ^ key ^ ", 2);\nprint_line(`${m.has(" ^ key ^ ")}`);\n" in
   same "a number as a Map<string, i64>'s key is refused: convert it" (outcome (map_keyed "1"))
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 2, column 6)";
   same "near miss: the fix, converted, is read" (outcome (map_keyed "String(1)")) "ok";

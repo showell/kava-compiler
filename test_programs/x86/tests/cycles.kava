@@ -1,6 +1,5 @@
-// A value met inside its own walk: join writes it as the empty text (as
-// V8 joins a cycle), and console.log as node's [Circular *n] after
-// <ref *n> (Runtime's "THE WALKS UNDER WAY").
+// A value met inside its own walk: join writes it as the empty text, as
+// V8 joins a cycle (Runtime's "THE WALKS UNDER WAY").
 print_line("first line, written before any cycle");
 
 // join and String of a cyclic array
@@ -17,46 +16,4 @@ const twice = [7, 8];
 print_line(`${[twice, twice].join("|")} ${[[twice], twice].join(",")}`);
 print_line(`${[1, [2, [3, [4]]]].join("-")}`);
 
-// console.log of cyclic objects and arrays
-const a = { n: 1 };
-a.self = a;
-print_line(`${a}`);
-const arr = [1, 2];
-arr.push(arr);
-print_line(`${arr}`);
-const p = { name: "p" };
-const q = { name: "q", p };
-p.q = q;
-print_line(`${p}`);
-print_line(`${[p, q]}`);
-const two = { left: {}, right: {} };
-two.left.up = two;
-two.right.up = two;
-two.left.self = two.left;
-print_line(`${two}`);
-print_line(`${{ twice: [twice, twice], same: twice }}`);
-const m = new Map();
-m.set("self", m);
-print_line(`${m}`);
-const s = new Set([1]);
-s.add(s);
-print_line(`${s}`);
-print_line(`${a} ${arr}`);
-const deep = { k: { k: { k: {} } } };
-deep.k.k.k.k = deep;
-print_line(`${deep}`);
-const wide = { aaaaaaaaaaaaaaaa: 1, bbbbbbbbbbbbbbbb: 2, cccccccccccccccc: 3, dd: 4 };
-wide.e = wide;
-print_line(`${wide}`);
-const wide2 = { aaaaaaaaaaaaaaaa: 1, bbbbbbbbbbbbbbbb: 2, cccccccccccccccc: 3, d: 4 };
-wide2.e = wide2;
-print_line(`${wide2}`);
-// `<ref *1>` counts in the line's width, without its space: node writes
-// the first on one line and the second one key a line.
-const fits = { k: "x".repeat(36) };
-fits.e = fits;
-print_line(`${fits}`);
-const over = { k: "x".repeat(37) };
-over.e = over;
-print_line(`${over}`);
 print_line("last line");

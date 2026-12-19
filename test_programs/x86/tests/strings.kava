@@ -1,5 +1,5 @@
 // Strings: literals, `+` with strings and numbers, templates, `.length`,
-// `===` and the orderings, and console.log of strings.
+// `===` and the orderings, and printing them.
 const greeting = "Hello";
 const name = "Roc";
 print_line(greeting + ", " + name + "!");

@@ -91,67 +91,6 @@ let write_text =
       [ i Ret ];
     ]
 
-let print_i64 =
-  let saved = [ Rax; Rcx; Rdx; Rsi ] in
-  List.concat_map Fun.id
-    [
-      [ Assembly.Function "rt.print_i64" ];
-      pushed saved;
-      Assembly.
-        [
-          i (Lea (Rsi, Rip_label "rt.digits"));
-          i (Alu_ri (Add, Rsi, 32l));
-          i (Mov_rr (Rax, Rdi));
-          i (Test_rr (Rax, Rax));
-          i (Jcc (Ns, "rt.print_i64.digit"));
-          i (Neg Rax);
-          Label "rt.print_i64.digit";
-          i (Mov_r32_imm (Rcx, 10l));
-          i (Alu32_rr (Xor, Rdx, Rdx));
-          i (Idiv Rcx);
-          i (Alu_ri (Add, Rdx, 48l));
-          i (Alu_ri (Sub, Rsi, 1l));
-          i (Store_byte (at Rsi, Rdx));
-          i (Test_rr (Rax, Rax));
-          i (Jcc (Ne, "rt.print_i64.digit"));
-          i (Test_rr (Rdi, Rdi));
-          i (Jcc (Ns, "rt.print_i64.written"));
-          i (Alu_ri (Sub, Rsi, 1l));
-          i (Mov_r32_imm (Rcx, 45l));
-          i (Store_byte (at Rsi, Rcx));
-          Label "rt.print_i64.written";
-          i (Lea (Rdx, Rip_label "rt.digits"));
-          i (Alu_ri (Add, Rdx, 32l));
-          i (Alu_rr (Sub, Rdx, Rsi));
-          i (Call "rt.write_text");
-        ];
-      popped saved;
-      [ i Ret ];
-    ]
-
-let print_boolean =
-  let saved = [ Rsi; Rdx ] in
-  List.concat_map Fun.id
-    [
-      [ Assembly.Function "rt.print_boolean" ];
-      pushed saved;
-      Assembly.
-        [
-          i (Test_rr (Rdi, Rdi));
-          i (Jcc (Ne, "rt.print_boolean.true"));
-          i (Lea (Rsi, Rip_label "rt.false"));
-          i (Mov_r32_imm (Rdx, 5l));
-          i (Jmp "rt.print_boolean.written");
-          Label "rt.print_boolean.true";
-          i (Lea (Rsi, Rip_label "rt.true"));
-          i (Mov_r32_imm (Rdx, 4l));
-          Label "rt.print_boolean.written";
-          i (Call "rt.write_text");
-        ];
-      popped saved;
-      [ i Ret ];
-    ]
-
 let exit_routine = List.concat_map Fun.id [ [ Assembly.Function "rt.exit"; i (Call "rt.flush") ]; exited 0l ]
 
 let trap =
@@ -377,13 +316,20 @@ let overflow =
       Assembly.[ Function "rt.overflow_restorer"; i (Mov_r32_imm (Rax, sys_rt_sigreturn)); i Syscall ];
     ]
 
-let print_string =
+let print_line =
   let saved = [ Rsi; Rdx ] in
   List.concat_map Fun.id
     [
-      [ Assembly.Function "rt.print_string" ];
+      [ Assembly.Function "rt.print_line" ];
       pushed saved;
-      [ i (Lea (Rsi, at ~displacement:16l Rdi)); i (Load (Rdx, at ~displacement:8l Rdi)); i (Call "rt.write_text") ];
+      [
+        i (Lea (Rsi, at ~displacement:16l Rdi));
+        i (Load (Rdx, at ~displacement:8l Rdi));
+        i (Call "rt.write_text");
+        i (Lea (Rsi, Rip_label "rt.newline"));
+        i (Mov_r32_imm (Rdx, 1l));
+        i (Call "rt.write_text");
+      ];
       popped saved;
       [ i Ret ];
     ]
@@ -1296,7 +1242,7 @@ let constant_string label text =
 let routines ?(heap_cap = heap_cap) ?(poison = false) () =
   List.concat_map Fun.id
     [
-      write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
+      write_all; flush; write_text; print_line; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
       free ~poison; text_shared ~poison; text_dropped ~poison; poisoned; copy_bytes; concat; append; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
       trap_value; trap_string; number_of_text; slice; remainder;
       out_of_memory;
@@ -1305,7 +1251,7 @@ let routines ?(heap_cap = heap_cap) ?(poison = false) () =
 let texts =
   List.concat_map Fun.id
     [
-      Assembly.[ Align 8; Label "rt.true"; Data "true"; Label "rt.false"; Data "false" ];
+      Assembly.[ Label "rt.newline"; Data "\n" ];
       constant_string "rt.true_string" "true";
       constant_string "rt.false_string" "false";
       Assembly.[ Label "rt.out_of_memory_text"; Data Stop_texts.out_of_memory ];

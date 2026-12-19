@@ -92,13 +92,14 @@ let facts (resolved : Resolve.resolved_program) =
   let expressions listed = Long_lists.map (fun e -> Expression e) listed in
   let elements (listed : Ast.element list) = Long_lists.map (fun (element : Ast.element) -> match element with Single e | Spread (e, _) -> Expression e) listed in
   let statements listed = Long_lists.map (fun s -> Statement s) listed in
+  let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
   let globals_met name (slot : Ast.slot) position =
     match (name, slot) with
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
+    | "console", Global _ -> reflective position Console_object
     | ("indexOfFrom" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
-  let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
   let object_key key position =
     if key = "assign" then reflective position Object_assign
     else if not (List.mem key Builtin_table.object_members) then reflective position (Object_member key)

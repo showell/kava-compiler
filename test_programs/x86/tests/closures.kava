@@ -20,7 +20,7 @@ const c = makeCounter(10);
 c.up();
 c.up();
 c.down();
-print_line(`${c.get()} ${c}`);
+print_line(`${c.get()}`);
 
 function makeAdder(k) {
   return (x) => x + k;
@@ -51,5 +51,5 @@ function few(a, b, c) {
 }
 const loose = few;
 print_line(`${loose(1)} ${loose(1, 2, 3, 4)}`);
-print_line(`${double} ${g} ${[double, (() => 1)]} ${{ f: function () {} }}`);
+print_line(`${double} ${g} ${[double, (() => 1)]}`);
 print_line(`${double === double} ${double === g} ${loose === few}`);

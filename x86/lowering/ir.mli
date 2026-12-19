@@ -69,12 +69,9 @@ type instruction = private
   | Boolean_equal of boolean * boolean * boolean
   | Boolean_select of { destination : boolean; test : boolean; yes : boolean; no : boolean }
   | Trap_if of check * stub
-  | Print_integer of integer
-  | Print_boolean of boolean
-  | Print_text of string
   | Text_constant of reference * string
   | Reference_move of reference * reference
-  | Print_string of reference
+  | Print_line of reference
   | Concatenated of reference * reference * reference
   | Text_appended of reference * reference * reference
   | Integer_text of reference * integer
@@ -176,16 +173,13 @@ val converted_number : t -> Trap_census.census -> Trap.t -> before:string -> aft
 
 val converted_branch : t -> Trap_census.census -> Trap.t -> before:string -> after:string -> integer -> Kava_integers.integer_type -> unit
 
-val print_integer : t -> integer -> unit
-val print_boolean : t -> boolean -> unit
-val print_text : t -> string -> unit
 
 val reference_variable : t -> reference
 
 val text_constant : t -> string -> reference
 
 val reference_move : t -> reference -> reference -> unit
-val print_string : t -> reference -> unit
+val print_line : t -> reference -> unit
 
 val concatenated : t -> reference -> reference -> reference
 val text_appended : t -> reference -> reference -> reference

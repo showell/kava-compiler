@@ -1,8 +1,8 @@
 // The hard cases of a number's text (wasm/roc/NumberText.roc): the least
 // and the greatest doubles, sums that are not what they look, the doubles
 // either side of each place the layout changes form (1e21, 1e-6, 1e-7), 2^53
-// and its neighbours, -0, NaN and the infinities, printed by console.log
-// and spelled by a string's `+`, which writes -0 as "0".
+// and its neighbours, -0, NaN and the infinities, printed in a template,
+// which writes -0 as "0", as a string's `+` does.
 const tiny: number = 5e-324;
 print_line(`${tiny} ${2 * tiny} ${3 * tiny} ${1e-323} ${2.2250738585072014e-308} ${2.225073858507201e-308}`);
 print_line(`${1.7976931348623157e308} ${1.7976931348623155e308} ${8.98846567431158e307}`);

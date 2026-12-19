@@ -108,10 +108,10 @@ let program_keep canvases source ~calls =
   | Some c -> c.canvas_keep
   | None -> if calls = "" then [] else keep_of_calls calls
 
-let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } console.log(i);"
+let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } print_line(`${i}`);"
 let hand_once = 14
 let hand_per_trip = 19
-let hand_print_main = 4
+let hand_print_main = 7
 let hand_trips = [ 0; 1; 10; 1000 ]
 
 let hand_source trips =
@@ -339,7 +339,7 @@ let () =
           let print_name = Printf.sprintf "hand-print-%d.wasm" trips in
           hand_written ~output ~counted:true loop_name (hand_source trips);
           hand_written ~output ~counted:false plain_name (hand_source trips);
-          hand_written ~output ~counted:true print_name (Printf.sprintf "console.log(%d);" trips);
+          hand_written ~output ~counted:true print_name (Printf.sprintf "const i: i32 = %d; print_line(`${i}`);" trips);
           Buffer.add_string counted_rows (Printf.sprintf "hand\t%d\t%s\t%s\t%s\n" trips loop_name plain_name print_name))
         hand_trips;
       Out_channel.with_open_bin (Filename.concat output "counted.txt") (fun c ->

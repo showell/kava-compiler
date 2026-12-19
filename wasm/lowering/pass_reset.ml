@@ -97,7 +97,7 @@ and plain_expression w (e : expression) =
   | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ }
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ } ->
       elements arguments
-  | Call { callee; arguments; _ } when Ast.is_console_log callee ->
+  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
       elements arguments
   | New _ when Map_forms.is_made e -> met w Off_list
   | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->

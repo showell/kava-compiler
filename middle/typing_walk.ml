@@ -231,7 +231,7 @@ let is_method_callee (receiver : Ast.expression) key : bool =
   match receiver with
   | Name ("Math", Global _, _) -> false
   | Name ("Array", Global _, _) when key = "isArray" -> false
-  | Name (("console" | "JSON" | "String" | "Number"), Global _, _) -> false
+  | Name (("JSON" | "String" | "Number"), Global _, _) -> false
   | _ -> true
 
 let site_kept state operation position known = State.add_operation_shape state operation position known
@@ -1395,7 +1395,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
-  | Member { receiver = Name (("console" | "JSON" | "String" | "Number"), Global _, _); _ } ->
+  | Member { receiver = Name (("JSON" | "String" | "Number"), Global _, _); _ } ->
     elements_walked state arguments;
     unknown (Written code) Builtin_answer
   | Member { receiver; key = method_name; _ } -> method_call state ~code ~receiver ~method_name ~arguments ~at ~span

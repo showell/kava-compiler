@@ -66,8 +66,6 @@ oracles/middle/programs/found-extra/takes-array-and-map.kava	strip text but for 
 oracles/middle/programs/found-extra/try-move.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/var-move-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/var-move.kava	refused at an earlier step
-oracles/middle/programs/js/tests/65-named-function-expressions.js	strip text
-oracles/middle/programs/js/tests/70-sort-order.js	strip text
 oracles/middle/programs/kava/lib/digest.kava	refused at typing
 oracles/middle/programs/kava/lib/ease.kava	strip text
 oracles/middle/programs/kava/lib/font.kava	strip text but for lines calling a later layer's edits
@@ -1381,8 +1379,6 @@ oracles/middle/programs/x86/tests/collections-big.kava	strip text but for lines 
 oracles/middle/programs/x86/tests/collections-fast.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/collections-hashed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/collections.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/columns.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/console-percent.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/constant-capture.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/conversion-passed-over.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/conversions.kava	strip text but for lines calling a later layer's edits
@@ -1469,7 +1465,6 @@ oracles/middle/programs/x86/tests/one-byte-strings.kava	strip text but for lines
 oracles/middle/programs/x86/tests/operators.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/parameters.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/places-made-numbers.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/printed-cycle-dropped.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/process-argv-given.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/process-argv.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/property-update.kava	strip text but for lines calling a later layer's edits
@@ -1493,9 +1488,6 @@ oracles/middle/programs/x86/tests/refused/call-not-function.kava	strip text but 
 oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/class-instance-printed.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/console-format-spread.kava	strip text
-oracles/middle/programs/x86/tests/refused/console-format.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/conversion-join.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/conversion-plus.kava	strip text but for lines calling a later layer's edits
@@ -1504,7 +1496,6 @@ oracles/middle/programs/x86/tests/refused/conversion-template.kava	strip text bu
 oracles/middle/programs/x86/tests/refused/conversion-value-of-after.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/date-new.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/date-property.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/error-written.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/function-plus.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/function-text.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/index-key-fraction.kava	strip text but for lines calling a later layer's edits
@@ -1521,7 +1512,6 @@ oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	strip text but
 oracles/middle/programs/x86/tests/refused/join-deep.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/join-separator.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/loop-widenings.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/many-items.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/map-get-read.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/map-shrinking.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/math-value-of.kava	strip text but for lines calling a later layer's edits

@@ -8,7 +8,7 @@
 // and below it, 1e-6 and 1e-7), short decimals, sums like 0.1 + 0.2, and
 // 2500 uniform bit patterns from a fixed seed, then NaN and the infinities.
 // A literal is node's own text of its number, so kava reads back the same
-// double; console.log writes -0 as "-0".
+// double; a template writes -0 as "0", as String does.
 //
 //   node checks/x86_number_text.mjs <folder>
 
@@ -34,9 +34,8 @@ for (let i = 0; i < 2500; i++) {
   if (Number.isFinite(x)) numbers.push(x);
 }
 
-const text = (x) => (Object.is(x, -0) ? "-0" : String(x));
 const literal = (x) => (Object.is(x, -0) ? "-0" : x < 0 ? "-" + String(-x) : String(x));
-const program = numbers.map((x) => "console.log(" + literal(x) + ");").join("\n") + "\nconsole.log(NaN, Infinity, -Infinity);\n";
-const expected = numbers.map(text).join("\n") + "\nNaN Infinity -Infinity\n";
+const program = numbers.map((x) => "print_line(`${" + literal(x) + "}`);").join("\n") + "\nprint_line(`${NaN} ${Infinity} ${-Infinity}`);\n";
+const expected = numbers.map(String).join("\n") + "\nNaN Infinity -Infinity\n";
 writeFileSync(join(folder, "numbers.kava"), program);
 writeFileSync(join(folder, "numbers.expected"), expected);

@@ -20,7 +20,7 @@ const c = makeCounter(10);
 c.up();
 c.up();
 c.down();
-console.log(`${c.get()} ${c}`);
+console.log(`${c.get()}`);
 
 function makeAdder(k) {
   return (x) => x + k;
@@ -51,5 +51,5 @@ function few(a, b, c) {
 }
 const loose = few;
 console.log(`${loose(1)} ${loose(1, 2, 3, 4)}`);
-console.log(`${double} ${g} ${[double, (() => 1)]} ${{ f: function () {} }}`);
+console.log(`${double} ${g} ${[double, (() => 1)]}`);
 console.log(`${double === double} ${double === g} ${loose === few}`);

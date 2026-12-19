@@ -158,7 +158,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
       List.iter
         (fun (i : Ir.instruction) ->
           match i with
-          | Integer_of_boolean (_, t) | Boolean_move (_, t) | Boolean_not (_, t) | Print_boolean t -> read (Ir.boolean_number t)
+          | Integer_of_boolean (_, t) | Boolean_move (_, t) | Boolean_not (_, t) -> read (Ir.boolean_number t)
           | Integer_select { test; _ } | Reference_select { test; _ } -> read (Ir.boolean_number test)
           | Boolean_text (_, t) -> read (Ir.boolean_number t)
           | Item_store { value = Boolean_register t; _ } | Array_push { value = Boolean_register t; _ } -> read (Ir.boolean_number t)
@@ -397,27 +397,14 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                     let v = Ir.integer_number v in
                     emit (instruction ~uses:[ v ] (fun m -> Test_rr (m v, m v)));
                     emit (fixed (Jcc (E, target))))
-            | Print_integer v ->
-                let v = Ir.integer_number v in
-                emit (into_fixed Register.Rdi v);
-                emit (fixed (Call "rt.print_i64"))
-            | Print_boolean v ->
-                let v = Ir.boolean_number v in
-                emit (into_fixed Register.Rdi v);
-                emit (fixed (Call "rt.print_boolean"))
-            | Print_text s ->
-                let l = text_label s in
-                emit (instruction ~clobbers:[ Register.Rsi ] (fun _ -> Lea (Register.Rsi, Rip_label l)));
-                emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s))));
-                emit (fixed (Call "rt.write_text"))
             | Text_constant (d, s) ->
                 let d = Ir.reference_number d and l = string_label s in
                 emit (instruction ~defs:[ d ] (fun m -> Lea (m d, Rip_label l)))
             | Reference_move (d, s) -> emit (move (Ir.reference_number d) (Ir.reference_number s))
-            | Print_string v ->
+            | Print_line v ->
                 let v = Ir.reference_number v in
                 emit (into_fixed Register.Rdi v);
-                emit (fixed (Call "rt.print_string"))
+                emit (fixed (Call "rt.print_line"))
             | Concatenated (d, a, b) -> runtime_call emit "rt.concat" [ Ir.reference_number a; Ir.reference_number b ] (Ir.reference_number d)
             | Text_appended (d, s, x) -> runtime_call emit "rt.append" [ Ir.reference_number s; Ir.reference_number x ] (Ir.reference_number d)
             | Integer_text (d, a) -> runtime_call emit "rt.integer_text" [ Ir.integer_number a ] (Ir.reference_number d)

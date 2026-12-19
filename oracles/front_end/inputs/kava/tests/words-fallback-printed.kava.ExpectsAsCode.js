@@ -1,4 +1,4 @@
-// An `i64[]` printed whole by console.log, which x86/roc/LaidOut.roc's
+// An `i64[]` printed whole in a template, which x86/roc/LaidOut.roc's
 // allow-list for words doesn't hold until slice W2: js-x86 keeps the
 // program's `i64[]`s boxed (its `layout` remark: ReadOffList) and prints
 // what node prints.

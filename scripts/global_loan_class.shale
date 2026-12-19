@@ -43,19 +43,19 @@ const CHANGES = {
 -- The near misses' `swap`: it reads g, or changes another global, h,
 -- through a loop's item, so no loan of g is crossed.
 const NEAR = {
-  {"read_only", "console.log(g.length);"},
-  {"other_loop_item_field", "for (const r of h) {\n    r.xs = [\"z\"];\n  }\n  console.log(g.length);"},
-  {"other_loop_item_inout", "for (const r of h) {\n    clear(inout r);\n  }\n  console.log(g.length);"},
+  {"read_only", "print_line(`${g.length}`);"},
+  {"other_loop_item_field", "for (const r of h) {\n    r.xs = [\"z\"];\n  }\n  print_line(`${g.length}`);"},
+  {"other_loop_item_inout", "for (const r of h) {\n    clear(inout r);\n  }\n  print_line(`${g.length}`);"},
 }
 
 -- Each loan: its name and the top-level code that makes it.
 const LOANS = {
-  {"lent_name", "console.log(useAll(lent g));\n"},
-  {"lent_item", "console.log(useItem(lent g[1]));\n"},
-  {"lent_field", "console.log(useXs(lent g[1].xs));\n"},
-  {"inout", "console.log(useInout(inout g));\n"},
-  {"for_of_top", "let t: i64 = 0;\nfor (const it of g) {\n  swap();\n  const pad: string[] = [];\n  pad.push(\"yyyyyyyyyyyyyyyyyyyy\");\n  t = t + it.xs.length;\n}\nconsole.log(t);\n"},
-  {"for_of_function", "console.log(walkAll());\n"},
+  {"lent_name", "print_line(`${useAll(lent g)}`);\n"},
+  {"lent_item", "print_line(`${useItem(lent g[1])}`);\n"},
+  {"lent_field", "print_line(`${useXs(lent g[1].xs)}`);\n"},
+  {"inout", "print_line(`${useInout(inout g)}`);\n"},
+  {"for_of_top", "let t: i64 = 0;\nfor (const it of g) {\n  swap();\n  const pad: string[] = [];\n  pad.push(\"yyyyyyyyyyyyyyyyyyyy\");\n  t = t + it.xs.length;\n}\nprint_line(`${t}`);\n"},
+  {"for_of_function", "print_line(`${walkAll()}`);\n"},
 }
 
 const USERS = "function clear(inout r: R): void {\n  r.xs = [\"z\"];\n}\nfunction pad(): i64 {\n  const p: string[] = [];\n  p.push(\"yyyyyyyyyyyyyyyyyyyy\");\n  return p.length;\n}\n"

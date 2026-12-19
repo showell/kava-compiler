@@ -1,6 +1,6 @@
 // strings-as-values.kava: strings held as values, no operation on them:
 // a top-level string constant, a string local given a new value, a
-// string parameter and result, and console.log of strings beside an i64
+// string parameter and result, and print_line of strings beside an i64
 // and a boolean; ASCII, a 2-byte and a 4-byte character. x86's first
 // strings (the X3 design's step 2: the Reference class, constants in the
 // read-only image). Each line node's over the strip.

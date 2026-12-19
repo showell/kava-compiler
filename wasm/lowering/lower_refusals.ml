@@ -6,7 +6,7 @@ type refusal = { what : string; position : Lexer.source_position option; kind : 
 
 exception Refused of refusal
 
-let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, Maps and Sets, if, loops, switch, functions, Math's instructions and console.log"
+let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, Maps and Sets, if, loops, switch, functions, Math's instructions and print_line"
 
 let page_allows =
   "a page's call may make values for its own use and write items in place; only `_start` keeps values in globals, and only a keep export grows an array the page passed"
@@ -219,8 +219,8 @@ and plain_expression facts own ~at (e : expression) =
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
       arguments_checked facts own ~at:(Some position) arguments;
       numeric_arguments facts arguments ~what:(Printf.sprintf "`Math.%s` of a value that is not a number or an integer" key) (Some position)
-  | Call { callee; position; _ } when Ast.is_console_log callee ->
-      refuse "console.log used as a value" (Some position)
+  | Call { callee; position; _ } when Ast.is_print_line callee ->
+      refuse "print_line used as a value" (Some position)
   | Call { callee = Name ((("toNumber" | "toI32" | "toI64" | "wrapI32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a;
       numeric_operand facts a ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" name) (Some position)
@@ -399,20 +399,10 @@ let statement_expression facts own ~at (e : expression) =
       match Node_kinds.natural facts receiver with
       | Some (Array item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
       | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
-  | Call { callee; arguments; position; _ } when Ast.is_console_log callee ->
-      List.iter
-        (function
-          | Single (Text _) -> ()
-          | Single e ->
-              expression facts own ~at:(Some position) e;
-              (match Node_kinds.natural facts e with
-               | Some (Array _) -> refuse "printing an array" (Some position)
-               | Some (Object _) -> refuse "printing an object" (Some position)
-               | Some (Map _ | Set _) -> refuse "printing a Map or a Set" (Some position)
-               | None when Map_forms.is_made e -> refuse "printing a Map or a Set" (Some position)
-               | _ -> ())
-          | Spread (_, p) -> refuse "a spread argument" (Some p))
-        arguments
+  | Call { callee; arguments; position; _ } when Ast.is_print_line callee -> (
+      match arguments with
+      | [ Single e ] -> expression facts own ~at:(Some position) e
+      | _ -> refuse "print_line of other than one string" (Some position))
   | New (_, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made and dropped" (Some position)
   | _ -> expression facts own ~at e
 
@@ -579,7 +569,7 @@ and comparator_checked facts (comparator : declared_function) =
             Program_facts.Binding_table.replace visited binding ();
             function_read (snd (Program_facts.Binding_table.find facts.functions binding)).definition
           end
-      | Call { callee; position; _ } when Ast.is_console_log callee -> refused "prints" (Some position)
+      | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
       | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
       | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ } ->

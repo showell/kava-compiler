@@ -1,7 +1,5 @@
 // Arrays and plain objects: literals, index and property reads and writes,
-// `.length`, `push` and `pop`, shared references, and console.log's layout
-// of them (node's util.inspect): one line when it fits, one item a line
-// when it doesn't, `[Array]` and `[Object]` past depth 2, quoted strings.
+// `.length`, `push` and `pop`, and shared references.
 const xs = [];
 for (let i = 0; i < 6; i++) xs.push(i * 3);
 console.log(`${xs} ${xs.length}`);
@@ -13,29 +11,18 @@ ys[4] = 6;
 ys[0] = "first";
 console.log(`${ys} ${ys[0].length}`);
 const empty = [];
-console.log(`${empty.pop()} ${empty} ${[]} ${{}}`);
+console.log(`${empty.pop()} ${empty} ${[]}`);
 const o = { a: 1, b: "x", c: true, d: null, e: undefined };
-console.log(`${o}`);
+console.log(`${Object.keys(o)}`);
 o.a = o.a + 41;
 o.f = [1, 2];
 o["g h"] = "spaced";
-console.log(`${o.a} ${o.f} ${o.missing} ${o["b"]}`);
-console.log(`${o}`);
+console.log(`${o.a} ${o.f} ${o.missing} ${o["b"]} ${o["g h"]}`);
 const shared = { n: 0 };
 const pair = [shared, shared];
 shared.n = 7;
-console.log(`${pair} ${pair[0] === pair[1]} ${pair[0] === { n: 7 }}`);
-console.log(`${{ a: { b: { c: { d: 1 } } } }}`);
+console.log(`${pair[1].n} ${pair[0] === pair[1]} ${pair[0] === { n: 7 }}`);
 console.log(`${[[1, [2, [3, [4]]]]]}`);
-console.log(`${{ list: [1, 2, 3], nested: { deep: [{ x: 1 }, { y: [2] }] } }}`);
-console.log(`${[{}, [], { a: [] }, [{}]]}`);
-const long = { alpha: "some longer string here", beta: [1, 2, 3], gamma: { delta: "more text to make it long", eps: 12345 } };
-console.log(`${long}`);
-console.log(`${[long, long]}`);
-console.log(`${["it's", 'say "hi"', "tab\there", "new\nline", "back\\slash"]}`);
-console.log(`${{ "key-with-dash": 1, valid_name: 2, $dollar: 3, _under: 4, "": 6 }}`);
-console.log(`${["a very long string that goes on and on and on, well past the line's width of eighty columns"]}`);
-console.log(`${{ text: "first line\nsecond line" }}`);
 const words = ["apple", "pear", "fig"];
 const counts = {};
 for (let i = 0; i < words.length; i++) {
@@ -44,7 +31,7 @@ for (let i = 0; i < words.length; i++) {
   counts[w] = counts[w] + 1;
 }
 counts["pear"] = counts["pear"] + 10;
-console.log(`${counts} ${words.length} ${"abc"[1]} ${"abc"[5]}`);
+console.log(`${counts.apple} ${counts.pear} ${counts.fig} ${words.length} ${"abc"[1]} ${"abc"[5]}`);
 let total = 0;
 const grid = [[1, 2], [3, 4], [5, 6]];
 for (let r = 0; r < grid.length; r++) {
@@ -53,4 +40,4 @@ for (let r = 0; r < grid.length; r++) {
 console.log(`${total} ${grid}`);
 const big = [];
 for (let i = 0; i < 6; i++) big.push({ id: i, name: "item" + i });
-console.log(`${big}`);
+console.log(`${big[5].id} ${big[5].name} ${big.length}`);

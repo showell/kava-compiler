@@ -2195,52 +2195,17 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   ctx.inline_context <- inline_context;
   if into <> None then None else result
 
-let print_routine (kind : Value_kind.t) ~is_last =
-  match kind, is_last with
-  | (Array _ | Object _ | Map _ | Set _), _ -> invalid_arg "Lower: an array or an object printed"
-  | (Number | Integer), true -> own_routine Runtime.print_number_routine
-  | (Number | Integer), false -> own_routine Runtime.write_number_routine
-  | Boolean, true -> own_routine Runtime.print_boolean_routine
-  | Boolean, false -> own_routine Runtime.write_boolean_routine
-  | Text, true -> Runtime.print_routine
-  | Text, false -> Runtime.write_routine
-
-type printed_value = Printed_text of string | Printed_local of int * Value_kind.t
-
 let printed ctx arguments =
-  let count = List.length arguments in
-  let text_written text =
-    i32_const ctx (constant_address ctx.shared text);
-    i32_const ctx (String.length text);
-    runtime_call ctx (own_routine Runtime.write_all_routine)
-  in
-  if count = 0 then text_written "\n";
-  let evaluated =
-    Long_lists.map
-      (fun argument ->
-        match argument with
-        | Single (Text s) -> Printed_text s
-        | Single e ->
-            let kind =
-              match number_or (value ctx e) with
-              | Integer -> numeric ctx Numeric_op.F64_convert_i64_s; Value_kind.Number
-              | kind -> kind
-            in
-            let local = new_local ctx kind in
-            add ctx (Wasm_instr.Local_set (Local_index.of_int local));
-            Printed_local (local, kind)
-        | Spread _ -> invalid_arg "Lower: a spread")
-      arguments
-  in
-  List.iteri
-    (fun i printed_value ->
-      let is_last : bool = i = count - 1 in
-      match printed_value with
-      | Printed_text s -> text_written (s ^ if is_last then "\n" else " ")
-      | Printed_local (local, kind) ->
-          add ctx (Wasm_instr.Local_get (Local_index.of_int local));
-          runtime_call ctx (print_routine kind ~is_last))
-    evaluated
+  match arguments with
+  | [ Single (Text s) ] ->
+      let text = s ^ "\n" in
+      i32_const ctx (constant_address ctx.shared text);
+      i32_const ctx (String.length text);
+      runtime_call ctx (own_routine Runtime.write_all_routine)
+  | [ Single e ] ->
+      ignore (value ctx e);
+      runtime_call ctx Runtime.print_routine
+  | _ -> invalid_arg "Lower: print_line of other than one argument"
 
 let scalar_bound ctx binding (v : expression) =
   match v, scalar_site ctx binding with
@@ -2380,7 +2345,7 @@ let statement_expression ctx (e : expression) =
       let place = place_of_binding ctx (slot_binding slot) in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer, position))
         ~site:None ~position ~is_wanted:is_stepped_trap
-  | Call { callee; arguments; _ } when Ast.is_console_log callee ->
+  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
       printed ctx arguments
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
     when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->

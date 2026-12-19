@@ -111,5 +111,4 @@ let global_names (library : library) : string list =
   in
   match library with Core -> core | Canvas -> Long_lists.append core canvas
 
-let is_console_log (callee : expression) : bool =
-  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } | Name ("print_line", Global _, _) -> true | _ -> false
+let is_print_line (callee : expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false

@@ -337,7 +337,7 @@ and text_piece_part b (e : Ast.expression) =
 
 and statement b (s : Ast.statement) : statement list =
   match s with
-  | Expression (Call { callee; arguments; _ }) when is_console_log callee ->
+  | Expression (Call { callee; arguments; _ }) when is_print_line callee ->
       let outer = b.temporaries in
       b.temporaries <- [];
       let printed = Long_lists.map (function Ast.Text t -> Printed_text t | e -> Printed_value (expression b e)) (singles arguments) in

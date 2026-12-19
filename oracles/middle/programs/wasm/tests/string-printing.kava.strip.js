@@ -1,4 +1,4 @@
-// console.log of strings and numbers mixed, the empty string, text that
+// Strings and numbers printed in one template, the empty string, text that
 // isn't ASCII, and a string with spaces and a tab inside.
 console.log(`a ${1} b ${-0} ${NaN}`);
 console.log(`${1} two ${3}`);

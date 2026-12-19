@@ -1,6 +1,6 @@
 // Math.fround, in line: cvtsd2ss then cvtss2sd. Each value is held to the
 // nearest single by an exact comparison, or printed as a whole number, so
-// console.log writes it as node does: values that round (to nearest, ties
+// its text is node's: values that round (to nearest, ties
 // to even), NaN, the infinities, -0, a value past a single's largest, the
 // subnormals, an integer argument and no argument, and a sum carried in
 // singles round a loop as Rocco's F32 math is.

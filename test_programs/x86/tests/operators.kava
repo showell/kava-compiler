@@ -5,7 +5,7 @@ const f = () => 1;
 function g() {
   return 2;
 }
-print_line(`${typeof 1} ${typeof "s"} ${typeof true} ${typeof null} ${typeof undefined} ${typeof {}} ${typeof []} ${typeof f} ${typeof g} ${typeof console} ${typeof console.log}`);
+print_line(`${typeof 1} ${typeof "s"} ${typeof true} ${typeof null} ${typeof undefined} ${typeof {}} ${typeof []} ${typeof f} ${typeof g}`);
 const kinds = [1, "two", false, null, undefined, [3], { four: 4 }, f];
 for (const k of kinds) print_line(typeof k);
 print_line(`${null ?? "d"} ${0 ?? "d"} ${undefined ?? null} ${"" ?? "x"} ${false ?? true}`);
