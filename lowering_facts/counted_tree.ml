@@ -171,6 +171,7 @@ type builder = {
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
   mutable root : Ast.expression option;
+  mutable returns : Value_kind.t option;
 }
 
 let fresh b =
@@ -262,6 +263,15 @@ let rec value b (e : Ast.expression) : value =
   | Some Effect_class -> Effect (effect_node b e)
   | None -> unbuilt e
 
+and slotted b (kind : Value_kind.t option) (e : Ast.expression) : value =
+  match kind with Some Value_kind.Number -> Number (number b e) | _ -> value b e
+
+and passed b callee (given : Ast.element list) : value list =
+  let given = singles "a call with a spread argument" given in
+  let kinds = Program_facts.parameter_kinds (snd (Program_facts.Binding_table.find b.facts.functions callee)) in
+  if List.length kinds <> List.length given then Long_lists.map (value b) given
+  else Long_lists.map (fun (k, x) -> slotted b k x) (Long_lists.combine kinds given)
+
 and integer b (e : Ast.expression) : integer =
   match classified b e with
   | Some Integer_class -> integer_node b e
@@ -321,7 +331,7 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
   | Name (_, Local { binding; _ }, _) -> Some (Read binding)
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> Some (Write { place = binding; value = build value })
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
-      Some (Call { callee = binding; arguments = Long_lists.map (value b) (singles "a call with a spread argument" arguments) })
+      Some (Call { callee = binding; arguments = passed b binding arguments })
   | Index { receiver; key; _ } ->
       let array = array b receiver in
       Some (Item { array; index = integer b key })
@@ -385,7 +395,7 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
         when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           let array = array b receiver in
-          node e (Pushed { array; value = value b x })
+          node e (Pushed { array; value = slotted b (Value_kind.of_shape array.form.items) x })
       | _ -> unbuilt e)
 
 and number_node b (e : Ast.expression) : number =
@@ -508,14 +518,14 @@ and array_node b items (e : Ast.expression) : array =
       | Some c -> array_made (Array_common c)
       | None -> (
           match e with
-          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (value b) (singles "an array literal with a spread (X3)" elements)))
+          | Array_lit (elements, _) -> array_made (Array_literal (Long_lists.map (slotted b (Value_kind.of_shape items)) (singles "an array literal with a spread (X3)" elements)))
           | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> array_made Program_arguments
           | _ -> unbuilt e))
 
 and effect_node b (e : Ast.expression) : effect =
   match e with
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
-      node e (Effect_call { callee = binding; arguments = Long_lists.map (value b) (singles "a call with a spread argument" arguments) })
+      node e (Effect_call { callee = binding; arguments = passed b binding arguments })
   | _ -> unbuilt e
 
 let opened b = b.blocks <- ref [] :: b.blocks
@@ -592,7 +602,7 @@ and statement b (s : Ast.statement) : statement list =
         (fun (d : Ast.declarator) ->
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, _)), Some init ->
-              let value = part b (value b) init in
+              let value = part b (slotted b (Program_facts.binding_kind b.facts binding)) init in
               let held =
                 if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
                   let h = Hold (fresh b) in
@@ -692,7 +702,7 @@ and statement b (s : Ast.statement) : statement list =
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]
   | Return Undefined -> [ Return { value = None; releases = releases b ~depth:0 } ]
   | Return e ->
-      let value = part b (value b) e in
+      let value = part b (slotted b b.returns) e in
       [ Return { value = Some value; releases = releases b ~depth:0 } ]
   | Empty -> []
   | Function_declaration { slot = Local { binding; _ }; _ } when Program_facts.Binding_table.mem b.facts.functions binding -> []
@@ -701,6 +711,7 @@ and statement b (s : Ast.statement) : statement list =
 let function_body b (binding, (f : Program_facts.top_function)) : function_body =
   let definition = f.definition in
   let parameters = Long_lists.mapi (fun i _ -> Binding.nth definition.base i) definition.parameters.names in
+  b.returns <- Program_facts.result_kind b.facts binding;
   opened b;
   let held_parameters =
     List.filter_map
@@ -928,7 +939,7 @@ let piece_writes (p : piece) : bool =
   match p with Text_piece e -> writes e | Made (Of_integer e) -> writes e | Made (Of_boolean e) -> writes e | Made (Of_number e) -> writes e
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : String_counts.t) : (program, refusal) result =
-  let b = { facts; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None } in
+  let b = { facts; counts; next = 0; temporaries = []; blocks = []; breakables = []; root = None; returns = None } in
   match
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     opened b;
