@@ -1,0 +1,95 @@
+-- scripts/commit_check.shale: what a commit moved, and that its message
+-- says why. From the repository's root:
+--
+--   shale scripts/commit_check.shale commit=<sha>
+--
+-- on demand: before pushing a commit that moves an artifact under oracles/,
+-- and by a review agent given the commit (commit= defaults to HEAD).
+--
+-- Steve (12-19): gates hold no counts; "a shale script that looks at each
+-- diff in git. If the diff introduces refusals, require something in the
+-- commit message that justifies the temporary refusals." So the artifacts
+-- are held exactly by the compares, and this script holds the message to
+-- them. It prints every artifact the commit changed, then fails on:
+--
+-- - a program whose verdict in oracles/wasm/x86_verdicts.txt became a
+--   refusal (or a new program refused) with no message line starting
+--   "Refused for now:" that names the program (its path under
+--   oracles/wasm/programs/) and the queue item that restores it (qNNN);
+-- - a changed tree dump (oracles/tree/) not named after the message's
+--   "Expected:" line.
+
+const WHO = "scripts/commit_check.shale"
+const VERDICTS = "oracles/wasm/x86_verdicts.txt"
+const PROGRAMS = "oracles/wasm/programs/"
+
+-- A file's text at a revision, or "" where it doesn't exist.
+function shown(revision, path)
+  local r = run({"git", "show", revision .. ":" .. path}, {timeout_ms = 30000, whole = 16000000})
+  if r.code ~= 0 then return "" end
+  return r.out
+end
+
+-- Each verdict line's program, and whether it is refused.
+function refusals(text)
+  local refused = {}
+  for l in lines(text) do
+    local fields = split(l, "\t")
+    if #fields >= 2 and starts_with(fields[2], "refused") then refused[fields[1]] = true end
+  end
+  return refused
+end
+
+function main()
+  local commit = arg("commit", "HEAD")
+  local message = must(run({"git", "log", "-1", "--format=%B", commit}, {timeout_ms = 30000, whole = 1000000})).out
+  local changed = must(run({"git", "show", "--name-status", "--format=", commit}, {timeout_ms = 30000, whole = 1000000})).out
+  local paths = {}
+  for l in lines(trim(changed)) do
+    local fields = split(l, "\t")
+    local path = fields[#fields]
+    if starts_with(path, "oracles/") then
+      print("artifact " .. fields[1] .. " " .. path)
+      push(paths, path)
+    end
+  end
+  local refused_for_now = {}
+  local expected = ""
+  local after_expected = false
+  for l in lines(message) do
+    if starts_with(l, "Refused for now:") then push(refused_for_now, l) end
+    if starts_with(l, "Expected:") then after_expected = true end
+    if after_expected then expected = expected .. l .. "\n" end
+  end
+  local problems = 0
+  for path in paths do
+    if path == VERDICTS then
+      local held_before = shown(commit .. "^", VERDICTS)
+      local before = refusals(held_before)
+      if held_before == "" then print("first listing of " .. VERDICTS .. ": its refusals aren't new") end
+      for l in lines(shown(commit, VERDICTS)) do
+        local fields = split(l, "\t")
+        if held_before ~= "" and #fields >= 3 and starts_with(fields[2], "refused") and not has_key(before, fields[1]) then
+          local key = fields[1]
+          local under = re_find(key, "^" .. PROGRAMS .. "(.*)$")
+          if under ~= nil then key = under.groups[1] end
+          local said = false
+          for line in refused_for_now do
+            if contains(line, key) and re_find(line, "q[0-9]+") ~= nil then said = true end
+          end
+          if not said then
+            print("new refusal with no 'Refused for now:' line naming " .. key .. " and its qNNN: " .. fields[2] .. ": " .. fields[3])
+            problems = problems + 1
+          end
+        end
+      end
+    end
+    if starts_with(path, "oracles/tree/") and not contains(expected, path) then
+      print("changed dump not named under 'Expected:': " .. path)
+      problems = problems + 1
+    end
+  end
+  if problems > 0 then fail(WHO .. ": moves the message doesn't account for: " .. problems .. " (above)") end
+end
+
+main()

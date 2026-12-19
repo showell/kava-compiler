@@ -123,8 +123,9 @@ by both backends' compares.
   trap count, so a trap the lowering drops can't pass as a faster module.
   Checked: a check that can fire, written at its operation; kept: a trap
   that can't fire on its proved kind.
-- `wasm/lowering_refused.txt`, `wasm/x86_compiled.txt`: each program's
-  outcome (refused by wasm's lowering, compiled by x86's), held byte for
-  byte; gates_derived.shale
-  counts the RUNS and CENSUS lines from them. A deliberate change takes the
+- `wasm/lowering_refused.txt`: each program wasm's lowering refuses, with
+  why. `wasm/x86_verdicts.txt`: x86's verdict on every program, `compiled`
+  or `refused by` the layer that refused it (`band`, the tree's builder and
+  the lowering facts, or `x86`) with why. Both are held byte for byte;
+  gates_derived.shale counts the RUNS and CENSUS lines from them. A deliberate change takes the
   compare's new file.

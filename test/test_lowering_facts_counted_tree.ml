@@ -47,8 +47,9 @@ let held_both_ways program =
           check (program ^ ": every counted node is a node of the program") (Counted_tree.Key_table.length met = Counted_tree.Key_table.length decided))
 
 let () =
-  let compiled = String.split_on_char '\n' (In_channel.with_open_bin "../oracles/wasm/x86_compiled.txt" In_channel.input_all) in
-  List.iter (fun line -> if line <> "" then held_both_ways (Filename.concat ".." line)) compiled;
+  let verdicts = String.split_on_char '\n' (In_channel.with_open_bin "../oracles/wasm/x86_verdicts.txt" In_channel.input_all) in
+  let compiled = List.filter_map (fun line -> match String.split_on_char '\t' line with [ program; "compiled" ] -> Some program | _ -> None) verdicts in
+  List.iter (fun program -> held_both_ways (Filename.concat ".." program)) compiled;
   List.iter
     (fun (action : String_counts.action) ->
       let n = Option.value ~default:0 (Hashtbl.find_opt tallies action) in

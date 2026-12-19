@@ -1,0 +1,350 @@
+oracles/wasm/programs/benchmark_kava_programs/bank.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 39, column 24)
+oracles/wasm/programs/benchmark_kava_programs/city.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 31, column 21)
+oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	compiled
+oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	compiled
+oracles/wasm/programs/benchmark_kava_programs/rocco.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 39, column 25)
+oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	compiled
+oracles/wasm/programs/canvas/campfire_digest.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 218, column 1)
+oracles/wasm/programs/canvas/corner_digest.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 467, column 27)
+oracles/wasm/programs/canvas/queens_digest.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 267, column 1)
+oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/array-bytes.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/kava/tests/wasm/array-empty-untyped.kava	refused by band	not compiled yet: a call typing proves no shape for (line 5, column 39)
+oracles/wasm/programs/kava/tests/wasm/array-free.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 98, column 1)
+oracles/wasm/programs/kava/tests/wasm/array-join.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/array-kinds.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/array-literal.kava	refused by band	not compiled yet: a comparison of arrays, records, Maps or Sets (their identity) (line 16, column 17)
+oracles/wasm/programs/kava/tests/wasm/array-nested.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 7, column 1)
+oracles/wasm/programs/kava/tests/wasm/array-objects.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 7, column 1)
+oracles/wasm/programs/kava/tests/wasm/array-push.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 10, column 7)
+oracles/wasm/programs/kava/tests/wasm/array-span.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 6, column 16)
+oracles/wasm/programs/kava/tests/wasm/array-strings.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/array-walk.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 4, column 7)
+oracles/wasm/programs/kava/tests/wasm/bitwise.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/boolean-functions.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/boolean-locals.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/boolean-printing.kava	refused by band	not compiled yet: a number (f64) operation on something other than a number or an integer (line 9, column 45)
+oracles/wasm/programs/kava/tests/wasm/branch-free.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/calls.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/constant-divisors.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/div-rem-pairs.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/fib-iterative.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/fib-recursive.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/fib-remainder.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/header-reads.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/hoisted-product-fits.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/integer-checked.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/integer-edges.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 18, column 18)
+oracles/wasm/programs/kava/tests/wasm/integer-floor.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/integer-ops.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 51, column 23)
+oracles/wasm/programs/kava/tests/wasm/integer-parameters.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/integer-product.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 18, column 7)
+oracles/wasm/programs/kava/tests/wasm/integer-select.kava	refused by band	not compiled yet: a number (f64) operation on something other than a number or an integer (line 41, column 21)
+oracles/wasm/programs/kava/tests/wasm/integer-under-conversion.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/integer-wrap.kava	refused by band	not compiled yet: wrapI32 of a number (f64) (X3) (line 10, column 41)
+oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/math-edges.kava	refused by x86	not compiled yet: Math.fround (line 47, column 58)
+oracles/wasm/programs/kava/tests/wasm/nested-loops.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/number-text-joined.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/number-text.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/object-fields.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/kava/tests/wasm/object-functions.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 9, column 15)
+oracles/wasm/programs/kava/tests/wasm/object-heap.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 6, column 1)
+oracles/wasm/programs/kava/tests/wasm/object-literal.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/kava/tests/wasm/object-sat-push.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 9, column 15)
+oracles/wasm/programs/kava/tests/wasm/object-scalar-branch.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 12, column 1)
+oracles/wasm/programs/kava/tests/wasm/object-scalar-identity.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/kava/tests/wasm/object-scalar-written.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/kava/tests/wasm/object-scalar.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 11, column 1)
+oracles/wasm/programs/kava/tests/wasm/owned-again.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 19, column 18)
+oracles/wasm/programs/kava/tests/wasm/owned-free.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 33, column 18)
+oracles/wasm/programs/kava/tests/wasm/pass-reset.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 107, column 18)
+oracles/wasm/programs/kava/tests/wasm/pattern-item-read.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/printing.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 10, column 18)
+oracles/wasm/programs/kava/tests/wasm/process-argv.kava	refused by band	not compiled yet: a call of Number (line 8, column 59)
+oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/quotient-remainder.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-calls.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-char-codes.kava	refused by band	not compiled yet: a call of t.charCodeAt (line 5, column 27)
+oracles/wasm/programs/kava/tests/wasm/string-compare.kava	refused by band	not compiled yet: a conditional of no known kind (line 5, column 17)
+oracles/wasm/programs/kava/tests/wasm/string-concat.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-grow.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-length.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-order.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-owned.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 27, column 17)
+oracles/wasm/programs/kava/tests/wasm/string-printing.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-search.kava	refused by x86	not compiled yet: a call of indexOfFrom (line 8, column 111)
+oracles/wasm/programs/kava/tests/wasm/string-slice-beside-pair.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-slice.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-utf16.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/string-walk.kava	refused by band	not compiled yet: an item of something other than an array
+oracles/wasm/programs/kava/tests/wasm/string.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/template-literals.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/top-level-constants.kava	refused by x86	not compiled yet: an array of items other than i64s, numbers, strings, booleans or such arrays (X3) (line 21, column 23)
+oracles/wasm/programs/kava/tests/wasm/walks-counted.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/words-nested.kava	compiled
+oracles/wasm/programs/kava/tests/wasm/words-returned.kava	refused by band	not compiled yet: a function value (line 11)
+oracles/wasm/programs/kava/tests/wasm/words.kava	compiled
+oracles/wasm/programs/wasm/tests/app-forof-global.kava	refused by band	not compiled yet: an item of something other than an array (line 5, column 17)
+oracles/wasm/programs/wasm/tests/app-forof-holding.kava	refused by band	not compiled yet: an item of something other than an array (line 6, column 19)
+oracles/wasm/programs/wasm/tests/argv-body-comment.kava	compiled
+oracles/wasm/programs/wasm/tests/argv-none.kava	compiled
+oracles/wasm/programs/wasm/tests/argv-one.kava	compiled
+oracles/wasm/programs/wasm/tests/argv-several.kava	refused by band	not compiled yet: a call of Number (line 8, column 21)
+oracles/wasm/programs/wasm/tests/array-edges.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 23, column 7)
+oracles/wasm/programs/wasm/tests/array-empty-typed.kava	compiled
+oracles/wasm/programs/wasm/tests/array-fill-length-trap.kava	refused by band	not compiled yet: a call of a value's method fill (line 4, column 32)
+oracles/wasm/programs/wasm/tests/array-fill.kava	refused by band	not compiled yet: a call of a value's method fill (line 6, column 32)
+oracles/wasm/programs/wasm/tests/array-loops-nested.kava	refused by band	not compiled yet: an item of something other than an array (line 6, column 37)
+oracles/wasm/programs/wasm/tests/array-methods.kava	refused by band	not compiled yet: an array literal with a spread (X3) (line 35, column 11)
+oracles/wasm/programs/wasm/tests/array-store-order.kava	refused by band	not compiled yet: a comparison of arrays, records, Maps or Sets (their identity) (line 13, column 20)
+oracles/wasm/programs/wasm/tests/array-strings-nested.kava	refused by band	not compiled yet: a comparison of arrays, records, Maps or Sets (their identity) (line 34, column 20)
+oracles/wasm/programs/wasm/tests/bitwise-edges.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 5, column 7)
+oracles/wasm/programs/wasm/tests/bitwise-literals-judged.kava	compiled
+oracles/wasm/programs/wasm/tests/bitwise-literals.kava	compiled
+oracles/wasm/programs/wasm/tests/c-for-update.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 2, column 15)
+oracles/wasm/programs/wasm/tests/c-global-update.kava	compiled
+oracles/wasm/programs/wasm/tests/case-fraction-on-i32.kava	refused by band	not compiled yet: a case of another kind than its discriminant (line 5, column 8)
+oracles/wasm/programs/wasm/tests/case-i32-on-fraction.kava	refused by band	not compiled yet: a `switch` on something other than an integer or a string (line 4, column 9)
+oracles/wasm/programs/wasm/tests/case-number-on-boolean.kava	refused by band	not compiled yet: a `switch` on something other than an integer or a string (line 4, column 9)
+oracles/wasm/programs/wasm/tests/case-number-on-string.kava	compiled
+oracles/wasm/programs/wasm/tests/case-string-on-number.kava	refused by band	not compiled yet: a `switch` on something other than an integer or a string (line 3, column 9)
+oracles/wasm/programs/wasm/tests/compare-widened.kava	refused by band	not compiled yet: a `switch` on something other than an integer or a string (line 8, column 9)
+oracles/wasm/programs/wasm/tests/conditional-mixed.kava	compiled
+oracles/wasm/programs/wasm/tests/delete-map-only.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 3, column 34)
+oracles/wasm/programs/wasm/tests/delete-missing.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 3, column 34)
+oracles/wasm/programs/wasm/tests/delete-set-only.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 3, column 34)
+oracles/wasm/programs/wasm/tests/divide-signs.kava	compiled
+oracles/wasm/programs/wasm/tests/division-literal-divisors.kava	compiled
+oracles/wasm/programs/wasm/tests/division-narrow-edges.kava	compiled
+oracles/wasm/programs/wasm/tests/equal-i32-fraction.kava	compiled
+oracles/wasm/programs/wasm/tests/evaluation-order.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-arrays.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-integers.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-numbers.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-page-append.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-start-fills-through-helper.kava	compiled
+oracles/wasm/programs/wasm/tests/exports-start-grows-through-frame-step.kava	compiled
+oracles/wasm/programs/wasm/tests/fc-combine.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 2, column 15)
+oracles/wasm/programs/wasm/tests/fire-division-constant.kava	compiled
+oracles/wasm/programs/wasm/tests/fire-division-variable.kava	compiled
+oracles/wasm/programs/wasm/tests/fire-inline-sites.kava	compiled
+oracles/wasm/programs/wasm/tests/for-of-written.kava	refused by band	not compiled yet: an item of something other than an array (line 4, column 16)
+oracles/wasm/programs/wasm/tests/if-conversion-arms.kava	refused by band	not compiled yet: a conditional of no known kind (line 23, column 20)
+oracles/wasm/programs/wasm/tests/if-conversion-guarded-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-guarded.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-left-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-logicals.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/if-conversion-step-call.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-step-down-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-step-i32-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-step-test-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-step-traps.kava	compiled
+oracles/wasm/programs/wasm/tests/if-conversion-test-traps.kava	refused by band	not compiled yet: a conditional of no known kind (line 6, column 23)
+oracles/wasm/programs/wasm/tests/inline-constant-kinds.kava	refused by band	not compiled yet: an item of something other than an array (line 6, column 20)
+oracles/wasm/programs/wasm/tests/inline-global-arguments.kava	compiled
+oracles/wasm/programs/wasm/tests/inline-labelled-loops.kava	compiled
+oracles/wasm/programs/wasm/tests/inline-loop-exits.kava	compiled
+oracles/wasm/programs/wasm/tests/inline-nested.kava	compiled
+oracles/wasm/programs/wasm/tests/inline-returns.kava	compiled
+oracles/wasm/programs/wasm/tests/literal-answer-arithmetic.kava	refused by band	not compiled yet: a call of a value's method indexOf (line 4, column 30)
+oracles/wasm/programs/wasm/tests/literal-fold.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 4, column 42)
+oracles/wasm/programs/wasm/tests/loop-spans-alias.kava	compiled
+oracles/wasm/programs/wasm/tests/loop-spans-exits.kava	compiled
+oracles/wasm/programs/wasm/tests/loops-labelled.kava	refused by band	not compiled yet: an item of something other than an array
+oracles/wasm/programs/wasm/tests/map-basics.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 8, column 1)
+oracles/wasm/programs/wasm/tests/map-churn.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 6, column 28)
+oracles/wasm/programs/wasm/tests/map-delete-growth.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 5, column 31)
+oracles/wasm/programs/wasm/tests/map-get-missing-chained.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/map-get-missing-inlined.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 3, column 13)
+oracles/wasm/programs/wasm/tests/map-memory-drop.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 6, column 28)
+oracles/wasm/programs/wasm/tests/map-number-values.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 8, column 36)
+oracles/wasm/programs/wasm/tests/map-set-value-order.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 4, column 15)
+oracles/wasm/programs/wasm/tests/map-type-arguments.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 4, column 16)
+oracles/wasm/programs/wasm/tests/math-constants-division.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 3, column 19)
+oracles/wasm/programs/wasm/tests/math-integers.kava	compiled
+oracles/wasm/programs/wasm/tests/math-round-edges.kava	compiled
+oracles/wasm/programs/wasm/tests/math-round-sweep.kava	compiled
+oracles/wasm/programs/wasm/tests/new-map.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 2, column 32)
+oracles/wasm/programs/wasm/tests/number-edges.kava	refused by band	not compiled yet: a call of Number (line 4, column 61)
+oracles/wasm/programs/wasm/tests/number-stop-digits.kava	refused by band	not compiled yet: a call of Number (line 2, column 21)
+oracles/wasm/programs/wasm/tests/number-stop-exponent.kava	refused by band	not compiled yet: a call of Number (line 2, column 21)
+oracles/wasm/programs/wasm/tests/number-stop-hex.kava	refused by band	not compiled yet: a call of Number (line 2, column 21)
+oracles/wasm/programs/wasm/tests/number-stop-sign.kava	refused by band	not compiled yet: a call of Number (line 2, column 21)
+oracles/wasm/programs/wasm/tests/object-field-order.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 15, column 17)
+oracles/wasm/programs/wasm/tests/object-free-reused.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 15, column 18)
+oracles/wasm/programs/wasm/tests/object-grown.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/out-of-memory-string-loop.kava	compiled
+oracles/wasm/programs/wasm/tests/outlining-branches.kava	compiled
+oracles/wasm/programs/wasm/tests/outlining-return.kava	compiled
+oracles/wasm/programs/wasm/tests/outlining-runs-once.kava	compiled
+oracles/wasm/programs/wasm/tests/outlining-trap.kava	compiled
+oracles/wasm/programs/wasm/tests/outlining-written-some-paths.kava	compiled
+oracles/wasm/programs/wasm/tests/owned-case-unbraced.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-global-read-by-function.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 12, column 31)
+oracles/wasm/programs/wasm/tests/owned-handed-over.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 5, column 1)
+oracles/wasm/programs/wasm/tests/owned-nf-bind.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 10, column 1)
+oracles/wasm/programs/wasm/tests/owned-part-walked-reassigned.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-reassigned.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 6, column 1)
+oracles/wasm/programs/wasm/tests/owned-result-bound.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 7, column 1)
+oracles/wasm/programs/wasm/tests/owned-walk-drops.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-walk-exits.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 11, column 1)
+oracles/wasm/programs/wasm/tests/owned-walk-inlined-break.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-walk-map-set.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-walk-set-add.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/owned-walked-reassigned.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 6, column 1)
+oracles/wasm/programs/wasm/tests/pose_tree.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 14, column 23)
+oracles/wasm/programs/wasm/tests/print-i64-edges.kava	compiled
+oracles/wasm/programs/wasm/tests/print-order.kava	compiled
+oracles/wasm/programs/wasm/tests/range-step-at-least.kava	compiled
+oracles/wasm/programs/wasm/tests/range-step-at-most.kava	compiled
+oracles/wasm/programs/wasm/tests/range-step-edges.kava	compiled
+oracles/wasm/programs/wasm/tests/range-step-past-two.kava	compiled
+oracles/wasm/programs/wasm/tests/reassigned-nested-free.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 15, column 16)
+oracles/wasm/programs/wasm/tests/reassigned-nested-kept.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 12, column 16)
+oracles/wasm/programs/wasm/tests/risk-arg-sibling.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 2, column 17)
+oracles/wasm/programs/wasm/tests/risk-global-arg.kava	compiled
+oracles/wasm/programs/wasm/tests/scalar-field-trap.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/scalar-near-misses.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 4, column 12)
+oracles/wasm/programs/wasm/tests/scalar-replaced.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/set-has-built-keys.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 7, column 26)
+oracles/wasm/programs/wasm/tests/set-walk-live-string.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 4, column 26)
+oracles/wasm/programs/wasm/tests/short-circuit.kava	compiled
+oracles/wasm/programs/wasm/tests/sort-comparators.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 40, column 14)
+oracles/wasm/programs/wasm/tests/sort-scratch-poison.kava	refused by band	not compiled yet: a call of xs.sort (line 6, column 8)
+oracles/wasm/programs/wasm/tests/sort-trap-merge.kava	refused by band	not compiled yet: a call of xs.sort (line 8, column 8)
+oracles/wasm/programs/wasm/tests/sort-trap-short.kava	refused by band	not compiled yet: a call of xs.sort (line 7, column 8)
+oracles/wasm/programs/wasm/tests/split-hole-a.kava	refused by band	not compiled yet: a call of a value's method split (line 10, column 49)
+oracles/wasm/programs/wasm/tests/split-hole-c.kava	refused by band	not compiled yet: a call of a value's method split (line 9, column 47)
+oracles/wasm/programs/wasm/tests/string-joins.kava	compiled
+oracles/wasm/programs/wasm/tests/string-methods-stop-case.kava	refused by band	not compiled yet: a call of a value's method toUpperCase (line 3, column 29)
+oracles/wasm/programs/wasm/tests/string-methods-stop-repeat-fraction.kava	refused by band	not compiled yet: a call of a value's method repeat (line 2, column 23)
+oracles/wasm/programs/wasm/tests/string-methods-stop-repeat.kava	refused by band	not compiled yet: a call of a value's method repeat (line 3, column 23)
+oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-long.kava	refused by band	not compiled yet: a call of a value's method repeat (line 4, column 32)
+oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-over.kava	refused by band	not compiled yet: a call of a value's method repeat (line 3, column 32)
+oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all.kava	refused by band	not compiled yet: a call of a value's method replaceAll (line 4, column 28)
+oracles/wasm/programs/wasm/tests/string-methods-stop-split.kava	refused by band	not compiled yet: a call of a value's method split (line 4, column 22)
+oracles/wasm/programs/wasm/tests/string-methods.kava	refused by band	not compiled yet: a call of spaced.trim (line 6, column 27)
+oracles/wasm/programs/wasm/tests/string-of-number.kava	refused by band	not compiled yet: a conditional of no known kind (line 10, column 46)
+oracles/wasm/programs/wasm/tests/string-order-equal.kava	compiled
+oracles/wasm/programs/wasm/tests/string-slices.kava	refused by band	not compiled yet: an item of something other than an array (line 5, column 18)
+oracles/wasm/programs/wasm/tests/string-utf16-lengths.kava	refused by band	not compiled yet: a call of t.charCodeAt (line 4, column 27)
+oracles/wasm/programs/wasm/tests/strings-as-values.kava	compiled
+oracles/wasm/programs/wasm/tests/strings-counted-append-global.kava	compiled
+oracles/wasm/programs/wasm/tests/strings-counted-append-holding.kava	compiled
+oracles/wasm/programs/wasm/tests/strings-counted-churn.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's (line 11, column 34)
+oracles/wasm/programs/wasm/tests/strings-counted-conditional.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 7, column 15)
+oracles/wasm/programs/wasm/tests/strings-counted-risky-use.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 7, column 17)
+oracles/wasm/programs/wasm/tests/strings-counted-scalar-fields.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/strings-counted-share-then-drop.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 6, column 15)
+oracles/wasm/programs/wasm/tests/strings-counted-split-item.kava	refused by band	not compiled yet: a call of a value's method split (line 9, column 49)
+oracles/wasm/programs/wasm/tests/strings-counted-temporaries.kava	compiled
+oracles/wasm/programs/wasm/tests/sum-i32-fraction.kava	compiled
+oracles/wasm/programs/wasm/tests/switch-case-scopes.kava	compiled
+oracles/wasm/programs/wasm/tests/switch-edges.kava	refused by band	not compiled yet: a `switch` on something other than an integer or a string (line 41, column 9)
+oracles/wasm/programs/wasm/tests/to-number.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-field-compound.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/trap-field-step.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/trap-i32-add.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-compound-remainder.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-compound.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-divide-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-floor-overflow.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-floor-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-negate.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-product.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-step.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-subtract.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-trunc-negated-literal.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i32-trunc-overflow.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-add.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-compound-product.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-decrement.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-divide-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-floor-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-product-edge.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-product.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-i64-remainder.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-inline-copy.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-inline-hot-cold-copies.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-item-read-length.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-item-read-negative.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-item-read-strings.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-item-store-negative.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-item-store-past.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 2, column 7)
+oracles/wasm/programs/wasm/tests/trap-item-store-strings.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-loop-span-past.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-math-abs-i32.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-to-i32-low.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-to-i32.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-to-i64-low.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-to-i64.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-unroll-zero-item.kava	compiled
+oracles/wasm/programs/wasm/tests/trap-wrapped-remainder-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/branch-free-outside.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/bytes-outside.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/div-floor-i32.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/div-floor-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/div-rem-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/div-trunc-i32.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/div-trunc-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/hoisted-product.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i32-add.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i32-product.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i32-step.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-add.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-product-later.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-product-wrap.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-product.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-step-at-most.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-step-written.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/i64-step.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/index-difference-below.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 5, column 7)
+oracles/wasm/programs/wasm/tests/traps/index-difference-past-range.kava	refused by x86	not compiled yet: an array of items other than i64s, numbers, strings, booleans or such arrays (X3) (line 5, column 43)
+oracles/wasm/programs/wasm/tests/traps/index-sum-outside.kava	refused by x86	not compiled yet: an array of items other than i64s, numbers, strings, booleans or such arrays (X3) (line 5, column 43)
+oracles/wasm/programs/wasm/tests/traps/index-sum-past-range.kava	refused by x86	not compiled yet: an array of items other than i64s, numbers, strings, booleans or such arrays (X3) (line 6, column 43)
+oracles/wasm/programs/wasm/tests/traps/item-outside.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 3, column 7)
+oracles/wasm/programs/wasm/tests/traps/number-text.kava	refused by band	not compiled yet: a call of Number (line 6, column 21)
+oracles/wasm/programs/wasm/tests/traps/rem-div-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/remainder-literal-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/remainder-zero.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/select-product.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/slice-inside-pair.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/span-below-zero.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 4, column 19)
+oracles/wasm/programs/wasm/tests/traps/span-past-end.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 5, column 19)
+oracles/wasm/programs/wasm/tests/traps/store-chained.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/store-key-read.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/store-literal.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/store-outside.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/store-ternary.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/sum-under-conversion.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/to-i32.kava	compiled
+oracles/wasm/programs/wasm/tests/traps/words-read-outside.kava	compiled
+oracles/wasm/programs/wasm/tests/typed-answer-arithmetic.kava	refused by band	not compiled yet: a call of s.indexOf (line 4, column 24)
+oracles/wasm/programs/wasm/tests/unions-containers.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 15, column 18)
+oracles/wasm/programs/wasm/tests/unions-locals.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 14, column 1)
+oracles/wasm/programs/wasm/tests/unions-memory.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 8, column 1)
+oracles/wasm/programs/wasm/tests/unroll-items.kava	refused by x86	not compiled yet: a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 13, column 9)
+oracles/wasm/programs/wasm/tests/value-records-boxed-copy.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 8, column 1)
+oracles/wasm/programs/wasm/tests/value-records-inline.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 16, column 1)
+oracles/wasm/programs/wasm/tests/value-records-map-walk.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 11, column 1)
+oracles/wasm/programs/wasm/tests/value-records-nested-free.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 13, column 1)
+oracles/wasm/programs/wasm/tests/value-records-same-names.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 13, column 15)
+oracles/wasm/programs/wasm/tests/value-records-store-value.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/value-records-strides.kava	refused by x86	not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 13, column 1)
+oracles/wasm/programs/wasm/tests/value-records.kava	refused by x86	not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3) (line 12, column 14)
+oracles/wasm/programs/wasm/tests/widen-binary-items.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/widen-binary.kava	compiled
+oracles/wasm/programs/wasm/tests/widen-declared-argument.kava	compiled
+oracles/wasm/programs/wasm/tests/widen-field-compound.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/widen-field-literal.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/widen-field-store.kava	refused by band	not compiled yet: an expression other than an integer's or a boolean's
+oracles/wasm/programs/wasm/tests/widen-item-literal.kava	compiled
+oracles/wasm/programs/wasm/tests/widen-items.kava	compiled
+oracles/wasm/programs/wasm/tests/widen-push.kava	compiled
+oracles/wasm/programs/wasm/tests/widen-store.kava	compiled
+oracles/wasm/programs/wasm/tests/wrap-i32-edges.kava	refused by band	not compiled yet: wrapI32 of a number (f64) (X3) (line 4, column 41)
+oracles/wasm/programs/wasm/tests/wrapped-remainders-exits.kava	compiled
+oracles/wasm/programs/wasm/tests/wrapped-remainders.kava	compiled

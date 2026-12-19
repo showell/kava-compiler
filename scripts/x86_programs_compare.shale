@@ -7,8 +7,8 @@
 --
 -- It builds checks/compare_x86_programs.exe, which compiles every program
 -- with a `.wasm-run` oracle under oracles/wasm/programs into a fresh
--- scratch folder (a refusal counted by its
--- reason, printed; kava's refusal, kava's bug and a program needing
+-- scratch folder (a refusal is its program's verdict line,
+-- oracles/wasm/x86_verdicts.txt, held byte for byte; kava's refusal, kava's bug and a program needing
 -- JSON-list arguments are differences), then runs each executable with its
 -- arguments (Program_arguments' rule, one a line in the row's file),
 -- what it printed and `[exit <n>]` held to the oracle byte for byte. A run

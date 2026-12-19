@@ -11,7 +11,8 @@
 -- - the programs run: the `.wasm-run` files under oracles/wasm/programs
 --   (checks/one_copy.ml holds that every wasm test is held by some layer);
 -- - the programs wasm refuses "not compiled yet": oracles/wasm/lowering_refused.txt;
--- - the programs x86 compiles: oracles/wasm/x86_compiled.txt;
+-- - x86's verdict on each program, compiled or refused by a named layer:
+--   oracles/wasm/x86_verdicts.txt;
 -- - each program's traps: oracles/wasm/census.txt.
 --
 -- The compares hold each list byte for byte (a program that silently stops
@@ -72,13 +73,23 @@ function derived_no_crashes(out)
   return "NO CRASHES: " .. m.groups[1] .. " of " .. m.groups[1] .. " programs kava accepts compile or are refused by name"
 end
 
+-- The programs x86 compiles: the verdict lines that say compiled.
+function x86_compiled()
+  local n = 0
+  for l in lines(read("oracles/wasm/x86_verdicts.txt")) do
+    local fields = split(l, "\t")
+    if #fields == 2 and fields[2] == "compiled" then n = n + 1 end
+  end
+  return n
+end
+
 function derived_x86_runs()
   local total = wasm_runs_total()
-  local compiled = listed("oracles/wasm/x86_compiled.txt")
+  local compiled = x86_compiled()
   return "X86 RUNS: " .. compiled .. " of " .. total .. " run and match; " .. (total - compiled) .. " refused not compiled yet; 0 differ"
 end
 
 function derived_x86_census()
-  local compiled = listed("oracles/wasm/x86_compiled.txt")
+  local compiled = x86_compiled()
   return "X86 CENSUS: " .. compiled .. " of " .. compiled .. " programs' traps equal to wasm's, each Checked with its branch"
 end

@@ -47,9 +47,9 @@ let () =
   | [| _; oracles; output |] ->
       let races = Program_arguments.races oracles in
       let runs = Corpus.files_under ~suffix:".wasm-run" (Filename.concat oracles "programs") in
-      let reasons = Hashtbl.create 16 and rows = Buffer.create 256 in
+      let rows = Buffer.create 256 in
       let refused = ref 0 and differ = ref 0 and n = ref 0 and census_compared = ref 0 and census_differ = ref 0 in
-      let compiled = ref [] in
+      let verdicts = ref [] in
       List.iter
         (fun oracle ->
           incr n;
@@ -61,10 +61,13 @@ let () =
           | Kava_refused why -> incr differ; Printf.printf "DIFFER %s: kava refused it: %s\n" program why
           | Lowering_refused refusal ->
               incr refused;
-              Hashtbl.replace reasons refusal.what (1 + Option.value ~default:0 (Hashtbl.find_opt reasons refusal.what))
+              verdicts :=
+                Printf.sprintf "%s\trefused by %s\t%s\n" program (X86_lowering.Refusals.layer_word refusal.layer)
+                  (X86_lowering.Program_executable.refusal_text refusal)
+                :: !verdicts
           | Compiled ({ bytes; _ } as x86) ->
               incr census_compared;
-              compiled := (program ^ "\n") :: !compiled;
+              verdicts := (program ^ "\tcompiled\n") :: !verdicts;
               (match census_differences ~file:(Filename.basename program) text x86 with
                | [] -> ()
                | found -> incr census_differ; List.iter (fun d -> Printf.printf "CENSUS DIFFERS %s: %s\n" program d) found);
@@ -85,16 +88,14 @@ let () =
                   in
                   Buffer.add_string rows (Printf.sprintf "%s\t%s\t%s\n" file oracle arguments))
         runs;
-      let compiled_text = String.concat "" (List.sort compare !compiled) in
-      Out_channel.with_open_bin (Filename.concat output "x86_compiled.txt") (fun c -> output_string c compiled_text);
-      let held_compiled = Filename.concat oracles "x86_compiled.txt" in
-      if (if Sys.file_exists held_compiled then In_channel.with_open_bin held_compiled In_channel.input_all else "") <> compiled_text
+      let verdicts_text = String.concat "" (List.sort compare !verdicts) in
+      Out_channel.with_open_bin (Filename.concat output "x86_verdicts.txt") (fun c -> output_string c verdicts_text);
+      let held_verdicts = Filename.concat oracles "x86_verdicts.txt" in
+      if (if Sys.file_exists held_verdicts then In_channel.with_open_bin held_verdicts In_channel.input_all else "") <> verdicts_text
       then begin
         incr differ;
-        Printf.printf "DIFFER oracles/wasm/x86_compiled.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_compiled.txt")
+        Printf.printf "DIFFER oracles/wasm/x86_verdicts.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_verdicts.txt")
       end;
-      let counted = Hashtbl.fold (fun what count found -> (what, count) :: found) reasons [] in
-      List.iter (fun (what, count) -> Printf.printf "refused %d: %s\n" count what) (List.sort compare counted);
       Printf.printf "X86 CENSUS: %d of %d programs' traps equal to wasm's, each Checked with its branch\n" (!census_compared - !census_differ) !census_compared;
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
           Printf.fprintf c "total %d refused %d differ %d census-differ %d\n%s" !n !refused !differ !census_differ (Buffer.contents rows))

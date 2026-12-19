@@ -6,8 +6,8 @@
 -- moved it.
 
 -- X86 RUNS and X86 CENSUS are derived (gates_derived.shale): every program
--- with a .wasm-run oracle, and oracles/wasm/x86_compiled.txt, the programs
--- x86 compiles, which the compare holds byte for byte. The census test (the
+-- with a .wasm-run oracle, and oracles/wasm/x86_verdicts.txt, x86's verdict
+-- on each program, which the compare holds byte for byte. The census test (the
 -- X2 design's section 4, F5): each program x86 compiles has every trap's
 -- outcome equal to wasm's build of it, each Checked trap a branch to its stub.
 -- Gate 3's static count of fib's hot loop on x86 (the x86 design's F8;
