@@ -1,4 +1,4 @@
-(entry holds []
+(entry size 115 holds []
   (declare seed:i64 20261128)
   (declare count:i32 0)
   (loop labels []

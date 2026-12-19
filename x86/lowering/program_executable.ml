@@ -102,20 +102,6 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
     check_writes = Long_lists.concat_map (fun (_, _, s, b) -> check_writes s b) parts;
   }
 
-let inlining_limits : Inlining.limits = { bound = 77; largest_hot = 160; growth = 2; largest_plan = 1600 }
-
-let inlining_memory (facts : Program_facts.t) : Inlining.memory =
-  {
-    flat_receivers = (fun _ -> false);
-    flat_literals = (fun _ -> false);
-    owning_functions = [];
-    proved_loops = (fun _ -> false);
-    start_locals = (fun binding -> not (Global_uses.is_named facts.global_uses binding));
-    replaced_bindings = (fun _ -> false);
-  }
-
-let inliner_off : Inlining.limits = { bound = 0; largest_hot = 0; growth = 0; largest_plan = 0 }
-
 let string_counts facts (read : Kava_program.read) : Lowering_facts.String_counts.t =
   let answers : Escapes.backend_answers =
     { record_kind = (fun _ -> None); boxed = (fun _ -> false); flat_literal = (fun _ -> false); fresh_string_method = (fun _ -> false) }
@@ -143,12 +129,11 @@ let counted_tree ~file (read : Kava_program.read) : counted_tree =
 let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
-  let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
   match string_counts facts read with
   | exception Refusals.Refused refusal -> Lowering_refused refusal
   | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
   | counts -> (
-      let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
+      let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
       match Counted_tree.of_program read facts counts checks.census with
       | exception Refusals.Refused refusal -> Lowering_refused refusal
       | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }
@@ -157,12 +142,12 @@ let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome
           match Walk.callees tree with
           | exception Refusals.Refused refusal -> Lowering_refused refusal
           | functions ->
-          match Walk.program ~facts ~census:checks.census ~inlining ~functions tree with
+          match Walk.program ~census:checks.census ~inlining:(Inline_decisions.decided ~limits tree) ~functions tree with
           | program -> Compiled (executable ?heap_cap ?poison program ~census:checks.census)
           | exception Refusals.Refused refusal -> Lowering_refused refusal
           | exception Facts_refusal.Refused { what; position } -> Lowering_refused { what; position; layer = Band }))
 
-let of_read ?heap_cap ?poison ~file read = limited ?heap_cap ?poison ~limits:inlining_limits ~file read
+let of_read ?heap_cap ?poison ~file read = limited ?heap_cap ?poison ~limits:Inline_decisions.limits ~file read
 
 let compiled ?heap_cap ?poison ~file text : outcome =
   match Kava_program.read ~file text with

@@ -1,4 +1,4 @@
-(entry holds [h4 h2 h1]
+(entry size 102 holds [h4 h2 h1]
   (declare s:string held h1 "")
   (scope holds []
     (declare i#1:i32 0)

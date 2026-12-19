@@ -1,4 +1,4 @@
-(function pick(i64): i64 parameters (k:i64) held []
+(function pick(i64): i64 size 25 parameters (k:i64) held []
   (body holds []
     (scope holds []
       (switch:int
@@ -19,14 +19,14 @@
             (scope holds []
               (declare y#3:i64 30)
               (return releases [] (+ checked (read:int y#3:i64) (read:int k:i64))))))))))
-(entry holds []
+(entry size 39 holds []
   (print
     (then-drop [t1]
       (counted no-share until-statement-end t1
         (template ""
-          (of-int (call:int pick 0))
+          (of-int (call:int pick passing [literal] 0))
           " "
-          (of-int (call:int pick 1))
+          (of-int (call:int pick passing [literal] 1))
           " "
-          (of-int (call:int pick 5))
+          (of-int (call:int pick passing [literal] 5))
           "")))))

@@ -17,17 +17,20 @@ type global = { word : string; class_of : Ir.register_class }
 
 type part = Entry | Function_body of { result : Ir.register_class option }
 
+type known = Known_integer of int64 | Known_double of float | Known_boolean of bool | Known_text of string
+
+type bound = Fresh | Aliased of Counted_tree.local | Constant of known
+
 type context = {
   ir : Ir.t;
   part : part;
-  inlining : Inlining.t;
-  mutable context : Inlining.context;
+  inlining : Inline_decisions.t;
+  mutable context : Inline_decisions.context;
   mutable copy_exit : (Ir.label * Ir.register option) option;
   functions : (int, callee) Hashtbl.t;
   globals : (int, global) Hashtbl.t;
-  facts : Program_facts.t;
   census : Trap_census.census;
-  carried : Constant_bindings.carried;
+  carried : (int, known) Hashtbl.t;
   locals : (int, local) Hashtbl.t;
   mutable loops : loop list;
   mutable depth : int;
@@ -67,6 +70,16 @@ let rec is_light_boolean (e : Counted_tree.boolean) : bool =
   | _ -> false
 
 let kava_bug what = failwith ("x86 bug: " ^ what)
+
+let rec literal_constant (v : Counted_tree.value) : known =
+  match v with
+  | Integer { form = Integer_constant n; _ } -> Known_integer n
+  | Number { form = Number_constant v; _ } -> Known_double v
+  | Number { form = Widened { form = Integer_constant n; _ }; _ } -> Known_integer n
+  | Boolean { form = Boolean_constant b; _ } -> Known_boolean b
+  | Text { form = Constant_text s; _ } -> Known_text s
+  | Text { form = Counted (_, t); _ } -> literal_constant (Text t)
+  | _ -> kava_bug "a literal argument the band built as no constant"
 
 let place ctx label =
   if Ir.is_open ctx.ir then Ir.terminate ctx.ir (Ir.Jump label);
@@ -250,14 +263,12 @@ let integer_operation ?into ctx (operator : binary_operator) a b position (trapp
           | _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)))
 
 let binding_value ctx binding position : value =
-  let constant = Constant_bindings.carried_now ctx.carried binding in
-  match constant, Option.bind constant Constant_bindings.number with
-  | Some { literal = Boolean b; kind = Value_kind.Boolean }, _ -> Value (Booleans, Ir.boolean_constant ctx.ir b)
-  | Some { literal = Text s; _ }, _ -> Value (References, Ir.text_constant ctx.ir s)
-  | _, Some (Value_kind.Integer, v) -> Value (Integers, Known (Int64.of_float v))
-  | _, Some (Value_kind.Number, v) -> Value (Doubles, Ir.double_constant ctx.ir v)
-  | _, Some _ -> refuse "a number (f64)" (Some position)
-  | _, None -> (
+  match Hashtbl.find_opt ctx.carried (Binding.to_int binding) with
+  | Some (Known_boolean b) -> Value (Booleans, Ir.boolean_constant ctx.ir b)
+  | Some (Known_text s) -> Value (References, Ir.text_constant ctx.ir s)
+  | Some (Known_integer n) -> Value (Integers, Known n)
+  | Some (Known_double v) -> Value (Doubles, Ir.double_constant ctx.ir v)
+  | None -> (
       match Hashtbl.find_opt ctx.locals (Binding.to_int binding), Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some (Integer_local r), _ -> Value (Integers, Int r)
       | Some (Boolean_local r), _ -> Value (Booleans, r)
@@ -355,7 +366,7 @@ and discarded ctx (v : Counted_tree.value) =
 
 and effect_call ctx (e : Counted_tree.effect) =
   placed ctx e;
-  match e.form with Effect_call { callee; arguments } -> ignore (call ctx e callee arguments)
+  match e.form with Effect_call { site; arguments; passing } -> ignore (call ctx e site arguments passing)
 
 and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (context -> 'form Counted_tree.node -> 'r) -> 'form Counted_tree.common -> 'r =
  fun ctx e l lower c ->
@@ -365,8 +376,8 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       let v = lower ctx value in
       stored ctx l binding v (node_place e);
       v
-  | Call { callee; arguments } -> (
-      match call ctx e callee arguments with Some r -> of_value l (of_register r) | None -> kava_bug "a call with no result read as a value")
+  | Call { site; arguments; passing } -> (
+      match call ctx e site arguments passing with Some r -> of_value l (of_register r) | None -> kava_bug "a call with no result read as a value")
   | Item { array = a; index; proved = Some access; _ } when fast_items ctx access <> None ->
       let layout, c = array_layout a in
       let i = as_integer ctx (integer ctx index) in
@@ -401,17 +412,27 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       of_value l (of_register r)
   | Conditional { test; arms } -> conditional ctx l lower test arms
 
-and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.func -> Counted_tree.value list -> Ir.register option =
- fun ctx e callee arguments ->
+and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.call_site -> Counted_tree.value list -> Counted_tree.passing list -> Ir.register option =
+ fun ctx e site arguments passing ->
+  let callee = site.callee in
   match Hashtbl.find_opt ctx.functions callee.func with
   | None -> kava_bug "a call of a function with no callee"
   | Some f -> (
       if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some (node_place e));
-      (* debt q283: inlining reads constants by binding until x86 decides it over the tree (column 0, commit 9) *)
-      let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
-      match Counted_tree.inlining_plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal e callee.binding with
-      | Some plan -> inlined ctx f callee plan arguments
+      match Inline_decisions.copied ctx.inlining ctx.context site with
+      | Some context -> inlined ctx f callee context (Long_lists.map (bound_as ctx) (Long_lists.combine (Long_lists.combine arguments passing) callee.parameters)) arguments
       | None -> called ctx f arguments)
+
+and bound_as ctx (((argument : Counted_tree.value), (passing : Counted_tree.passing)), (parameter : Counted_tree.parameter)) : bound =
+  if parameter.written then Fresh
+  else
+    match passing with
+    | Literal_argument -> Constant (literal_constant argument)
+    | Local_argument { local; aliasable } -> (
+        match Hashtbl.find_opt ctx.carried (Binding.to_int local.binding) with
+        | Some k -> Constant k
+        | None -> if aliasable && not (Hashtbl.mem ctx.globals (Binding.to_int local.binding)) then Aliased local else Fresh)
+    | Evaluated_argument -> Fresh
 
 and integer ctx (e : Counted_tree.integer) : whole =
   placed ctx e;
@@ -640,34 +661,34 @@ and called ctx (f : callee) (arguments : Counted_tree.value list) : Ir.register 
   let values = evaluated_in_order ctx arguments in
   let registers = Long_lists.map (fun (c, v) -> value_register ctx c v) (Long_lists.combine f.parameters values) in
   Ir.call ctx.ir f.label registers ~result:f.result
-and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan) (arguments : Counted_tree.value list) : Ir.register option =
+and inlined ctx (f : callee) (target : Counted_tree.func) (copy_context : Inline_decisions.context) (plan : bound list) (arguments : Counted_tree.value list) : Ir.register option =
   let body : Counted_tree.function_body =
     match Hashtbl.find_opt ctx.bodies target.func with Some b -> b | None -> kava_bug "an inlined function with no body in the counted tree"
   in
   let rec evaluated acc = function
     | [] -> List.rev acc
-    | (((argument : Counted_tree.value), (p : Inlining.argument)), later) :: rest -> (
+    | (((argument : Counted_tree.value), (p : bound)), later) :: rest -> (
         match p with
         | Fresh ->
             let v = value ctx argument in
             evaluated ((p, Some (if later then copied_value ctx v else v)) :: acc) rest
         | Aliased _ | Constant _ -> evaluated ((p, None) :: acc) rest)
   in
-  let values = evaluated [] (Long_lists.combine (Long_lists.combine arguments plan.arguments) (writes_later arguments)) in
+  let values = evaluated [] (Long_lists.combine (Long_lists.combine arguments plan) (writes_later arguments)) in
   let classes = Array.of_list f.parameters and parameters = Array.of_list body.parameters in
   let carried_before = ref [] in
   let fresh_parameters = Hashtbl.create 8 in
-  let bind i ((p : Inlining.argument), (value : value option)) =
+  let bind i ((p : bound), (value : value option)) =
     let parameter = parameters.(i) and c = classes.(i) in
     match p, value with
     | Aliased caller, _ -> (
-        match Hashtbl.find_opt ctx.locals (Binding.to_int caller) with
+        match Hashtbl.find_opt ctx.locals (Binding.to_int caller.binding) with
         | Some local -> Hashtbl.replace ctx.locals (Binding.to_int parameter.binding) local
         | None -> kava_bug "an aliased argument that is no local")
-    | Constant literal, _ ->
-        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text | Double_class -> Value_kind.Number in
-        carried_before := (parameter.binding, Constant_bindings.carried_now ctx.carried parameter.binding) :: !carried_before;
-        Constant_bindings.carry ctx.carried parameter.binding { literal; kind }
+    | Constant k, _ ->
+        let k = match c, k with Integer_class, Known_double v -> Known_integer (Int64.of_float v) | Double_class, Known_integer n -> Known_double (Int64.to_float n) | _ -> k in
+        carried_before := (parameter.binding, Hashtbl.find_opt ctx.carried (Binding.to_int parameter.binding)) :: !carried_before;
+        Hashtbl.replace ctx.carried (Binding.to_int parameter.binding) k
     | Fresh, Some v ->
         Hashtbl.replace fresh_parameters (Binding.to_int parameter.binding) ();
         let r = register_variable ctx c in
@@ -687,7 +708,7 @@ and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan)
   let result : Ir.register option = Option.map (register_variable ctx) f.result in
   let exit_label = Ir.new_label ctx.ir in
   let outer_context = ctx.context and outer_exit = ctx.copy_exit in
-  ctx.context <- plan.context;
+  ctx.context <- copy_context;
   ctx.copy_exit <- Some (exit_label, result);
   Trap_census.copy_entered ctx.census;
   block ctx body.body;
@@ -695,7 +716,7 @@ and inlined ctx (f : callee) (target : Counted_tree.func) (plan : Inlining.plan)
   ctx.context <- outer_context;
   ctx.copy_exit <- outer_exit;
   place ctx exit_label;
-  List.iter (fun (b, before) -> match before with Some c -> Constant_bindings.carry ctx.carried b c | None -> Constant_bindings.dropped ctx.carried b) !carried_before;
+  List.iter (fun (b, before) -> match before with Some k -> Hashtbl.replace ctx.carried (Binding.to_int b) k | None -> Hashtbl.remove ctx.carried (Binding.to_int b)) !carried_before;
   result
 
 and divided ctx ~floored (a : Counted_tree.integer) (b : Counted_tree.integer) ({ trap; check; message } : Counted_tree.trapped) : whole =
@@ -1133,8 +1154,8 @@ let callees (tree : Counted_tree.program) : (int, callee) Hashtbl.t =
   List.iter (fun (body : Counted_tree.function_body) -> Hashtbl.replace functions body.signature.func (declared_callee body.signature)) tree.functions;
   functions
 
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~functions (tree : Counted_tree.program) : program =
-  let carried = Constant_bindings.carried_table () in
+let program ~(census : Trap_census.census) ~(inlining : Inline_decisions.t) ~functions (tree : Counted_tree.program) : program =
+  let carried = Hashtbl.create 4 in
   let globals = Hashtbl.create 16 and bodies = Hashtbl.create 16 in
   List.iter (fun (f : Counted_tree.function_body) -> Hashtbl.replace bodies f.signature.func f) tree.functions;
   let words =
@@ -1154,11 +1175,10 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       ir = Ir.create ();
       part;
       inlining;
-      context = Inlining.standalone_context inlining standalone;
+      context = (match standalone with Some f -> Inline_decisions.standalone inlining f | None -> Cold);
       copy_exit = None;
       functions;
       globals;
-      facts;
       census;
       carried;
       locals = Hashtbl.create 32;
@@ -1173,7 +1193,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
   in
   let function_graph (body : Counted_tree.function_body) =
     let f = Hashtbl.find functions body.signature.func in
-    let ctx = context (Function_body { result = f.result }) ~standalone:(Some body.signature.binding) in
+    let ctx = context (Function_body { result = f.result }) ~standalone:(Some body.signature) in
     Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
     let parameters = Array.of_list body.parameters in
     List.iteri

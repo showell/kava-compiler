@@ -1,4 +1,4 @@
-(function running(i64[]): void parameters (a#0:i64[]) held []
+(function running(i64[]): void size 24 parameters (a#0:i64[]) held []
   (body holds []
     (declare c:i64[] (read:array i64 a#0:i64[]))
     (scope holds []
@@ -15,10 +15,10 @@
                 (item:int checked span1 (read:array i64 c:i64[]) (read:int i:i64))))))
         (update (run (step x++ i:i64 safe)))
         no-test-after))))
-(function main(): void parameters () held []
+(function main(): void size 26 parameters () held []
   (body holds []
     (declare a#3:i64[] (literal:array i64 1 2 3 4))
-    (run (call:effect running (read:array i64 a#3:i64[])))
+    (run (call:effect running passing [aliasable] (read:array i64 a#3:i64[])))
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
@@ -31,4 +31,4 @@
             " "
             (of-int (item:int checked (read:array i64 a#3:i64[]) 3))
             ""))))))
-(entry holds [] (run (call:effect main)))
+(entry size 55 holds [] (run (call:effect main)))

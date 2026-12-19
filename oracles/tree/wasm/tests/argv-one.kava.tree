@@ -1,4 +1,4 @@
-(entry holds []
+(entry size 16 holds []
   (declare args:string[] (program-arguments:array string))
   (print
     (then-drop [t1]

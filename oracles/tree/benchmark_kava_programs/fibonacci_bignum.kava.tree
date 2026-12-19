@@ -1,4 +1,4 @@
-(function addInto(i64[], i64[]): void parameters (a:i64[] b:i64[]) held []
+(function addInto(i64[], i64[]): void size 90 parameters (a:i64[] b:i64[]) held []
   (body holds []
     (declare aLength:i64 (array-length (read:array i64 a:i64[])))
     (declare bLength:i64 (array-length (read:array i64 b:i64[])))
@@ -45,7 +45,7 @@
       (>:int (read:int carry:i64) 0)
       (then holds [] (run (pushed (read:array i64 a:i64[]) (read:int carry:i64))))
       (else holds []))))
-(function seven(i64): string parameters (limb:i64) held []
+(function seven(i64): string size 16 parameters (limb:i64) held []
   (body holds [h1]
     (declare s#10:string held h1 (joined "" (of-int (read:int limb:i64))))
     (loop labels []
@@ -55,7 +55,7 @@
       (update)
       no-test-after)
     (return releases [h1] (counted shares given (read:text s#10:string)))))
-(function digitsOf(i64[]): string parameters (limbs#11:i64[]) held []
+(function digitsOf(i64[]): string size 39 parameters (limbs#11:i64[]) held []
   (body holds []
     (declare parts:string[]
       (literal:array string
@@ -72,12 +72,13 @@
         (run
           (pushed
             (read:array string parts:string[])
-            (call:text seven (item:int checked (read:array i64 limbs#11:i64[]) (read:int i#13:i64)))))
+            (call:text seven loops 1
+              (item:int checked (read:array i64 limbs#11:i64[]) (read:int i#13:i64)))))
         (run (write:int i#13:i64 (- safe (read:int i#13:i64) 1))))
       (update)
       no-test-after)
     (return releases [] (join (read:array string parts:string[]) ""))))
-(function digitCount(i64[]): i64 parameters (limbs#14:i64[]) held []
+(function digitCount(i64[]): i64 size 17 parameters (limbs#14:i64[]) held []
   (body holds []
     (return releases []
       (then-drop [t2]
@@ -91,36 +92,55 @@
                   (item:int checked
                     (read:array i64 limbs#14:i64[])
                     (- safe (array-length (read:array i64 limbs#14:i64[])) 1)))))))))))
-(function steps(i64[], i64[], i64): void parameters (lo#15:i64[] hi#16:i64[] k:i64) held []
+(function steps(i64[], i64[], i64): void size 34 parameters (lo#15:i64[] hi#16:i64[] k:i64) held []
   (body holds []
     (declare j:i64 0)
     (loop labels []
       (test-first (<:int (+ checked (read:int j:i64) 1) (read:int k:i64)))
       (body holds []
-        (run (call:effect addInto (read:array i64 lo#15:i64[]) (read:array i64 hi#16:i64[])))
-        (run (call:effect addInto (read:array i64 hi#16:i64[]) (read:array i64 lo#15:i64[])))
+        (run
+          (call:effect addInto loops 1 passing [aliasable aliasable]
+            (read:array i64 lo#15:i64[])
+            (read:array i64 hi#16:i64[])))
+        (run
+          (call:effect addInto loops 1 passing [aliasable aliasable]
+            (read:array i64 hi#16:i64[])
+            (read:array i64 lo#15:i64[])))
         (run (write:int j:i64 (+ checked (read:int j:i64) 2))))
       (update)
       no-test-after)
     (if
       (<:int (read:int j:i64) (read:int k:i64))
       (then holds []
-        (run (call:effect addInto (read:array i64 lo#15:i64[]) (read:array i64 hi#16:i64[]))))
+        (run
+          (call:effect addInto passing [aliasable aliasable]
+            (read:array i64 lo#15:i64[])
+            (read:array i64 hi#16:i64[]))))
       (else holds []))))
-(function race(i64): void parameters (n#19:i64) held []
+(function race(i64): void size 138 parameters (n#19:i64) held []
   (body holds [h5 h4 h3]
     (declare lo#20:i64[] (literal:array i64 0))
     (declare hi#21:i64[] (literal:array i64 1))
-    (run (call:effect steps (read:array i64 lo#20:i64[]) (read:array i64 hi#21:i64[]) 99))
+    (run
+      (call:effect steps passing [aliasable aliasable literal]
+        (read:array i64 lo#20:i64[])
+        (read:array i64 hi#21:i64[])
+        99))
     (declare t:i64[] (read:array i64 lo#20:i64[]))
     (run (write:array i64 lo#20:i64[] (read:array i64 hi#21:i64[])))
     (run (write:array i64 hi#21:i64[] (read:array i64 t:i64[])))
-    (declare f100:string held h3 (call:text digitsOf (read:array i64 hi#21:i64[])))
-    (run (call:effect steps (read:array i64 lo#20:i64[]) (read:array i64 hi#21:i64[]) 900))
-    (declare f1000:string held h4 (call:text digitsOf (read:array i64 hi#21:i64[])))
+    (declare f100:string held h3
+      (call:text digitsOf passing [aliasable] (read:array i64 hi#21:i64[])))
+    (run
+      (call:effect steps passing [aliasable aliasable literal]
+        (read:array i64 lo#20:i64[])
+        (read:array i64 hi#21:i64[])
+        900))
+    (declare f1000:string held h4
+      (call:text digitsOf passing [aliasable] (read:array i64 hi#21:i64[])))
     (declare rest:i64 (- checked (read:int n#19:i64) 1000))
     (run
-      (call:effect steps
+      (call:effect steps passing [aliasable aliasable aliasable]
         (read:array i64 lo#20:i64[])
         (read:array i64 hi#21:i64[])
         (read:int rest:i64)))
@@ -131,7 +151,8 @@
         (run (write:array i64 lo#20:i64[] (read:array i64 hi#21:i64[])))
         (run (write:array i64 hi#21:i64[] (read:array i64 t:i64[]))))
       (else holds []))
-    (declare digits:string held h5 (call:text digitsOf (read:array i64 hi#21:i64[])))
+    (declare digits:string held h5
+      (call:text digitsOf passing [aliasable] (read:array i64 hi#21:i64[])))
     (print
       (then-drop [t9]
         (counted no-share until-statement-end t9
@@ -171,7 +192,7 @@
                     (counted no-share until-statement-end t12
                       (joined "F(" (of-int (read:int n#19:i64))))
                     "): "))
-                (of-int (call:int digitCount (read:array i64 hi#21:i64[])))))
+                (of-int (call:int digitCount passing [aliasable] (read:array i64 hi#21:i64[])))))
             " digits"))))
     (print
       (then-drop [t16 t17 t18 t19 t20]
@@ -191,7 +212,7 @@
                 (- safe (text-length (read:text digits:string)) 20)
                 (text-length (read:text digits:string))))))))
     (print (read:text digits:string))))
-(entry holds []
+(entry size 368 holds []
   (declare F100:string "354224848179261915075")
   (declare n#28:i64
     (conditional-selectable:int
@@ -201,5 +222,5 @@
           (of-text (item:text checked (program-arguments:array string) 2)))
         0)
       740000))
-  (run (call:effect race (read:int n#28:i64))))
+  (run (call:effect race passing [aliasable] (read:int n#28:i64))))
 (globals [F100:string])

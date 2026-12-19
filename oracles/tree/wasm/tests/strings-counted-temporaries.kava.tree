@@ -1,11 +1,13 @@
-(function word(i64): string parameters (i#0:i64) held []
+(function word(i64): string size 4 parameters (i#0:i64) held []
   (body holds [] (return releases [] (joined "w" (of-int (read:int i#0:i64))))))
-(function size(i64): i64 parameters (i#1:i64) held []
+(function size(i64): i64 size 5 parameters (i#1:i64) held []
   (body holds []
     (return releases []
       (then-drop [t1]
-        (text-length (counted no-share until-statement-end t1 (call:text word (read:int i#1:i64))))))))
-(function main(): void parameters () held []
+        (text-length
+          (counted no-share until-statement-end t1
+            (call:text word passing [aliasable] (read:int i#1:i64))))))))
+(function main(): void size 84 parameters () held []
   (body holds []
     (declare total:i64 0)
     (scope holds []
@@ -17,7 +19,8 @@
             (then-drop [t2]
               (>:int
                 (text-length
-                  (counted no-share until-statement-end t2 (call:text word (read:int i#3:i64))))
+                  (counted no-share until-statement-end t2
+                    (call:text word loops 1 passing [aliasable] (read:int i#3:i64))))
                 2))
             (then holds [] (run (write:int total:i64 (+ checked (read:int total:i64) 1))))
             (else holds []))
@@ -27,14 +30,16 @@
               (then-drop [t3]
                 (<:int
                   (text-length
-                    (counted no-share until-statement-end t3 (call:text word (read:int j:i64))))
+                    (counted no-share until-statement-end t3
+                      (call:text word loops 2 passing [aliasable] (read:int j:i64))))
                   3)))
             (body holds [] (run (write:int j:i64 (+ checked (read:int j:i64) 1))))
             (update)
             no-test-after)
           (scope holds [h4]
             (switch:text held h4
-              (counted no-share until-scope-end h4 (call:text word (% safe (read:int i#3:i64) 3)))
+              (counted no-share until-scope-end h4
+                (call:text word loops 1 (% safe (read:int i#3:i64) 3)))
               (case
                 (equal-to "w0")
                 (body holds []
@@ -52,7 +57,7 @@
             (write:int total:i64
               (+ checked
                 (+ checked (read:int total:i64) (read:int j:i64))
-                (call:int size (read:int i#3:i64))))))
+                (call:int size loops 1 passing [aliasable] (read:int i#3:i64))))))
         (update
           (run
             (then-drop [t5]
@@ -61,10 +66,11 @@
                   (+ checked
                     (read:int i#3:i64)
                     (text-length
-                      (counted no-share until-statement-end t5 (call:text word (read:int i#3:i64)))))
+                      (counted no-share until-statement-end t5
+                        (call:text word loops 1 passing [aliasable] (read:int i#3:i64)))))
                   1)))))
         no-test-after))
     (print
       (then-drop [t6]
         (counted no-share until-statement-end t6 (template "" (of-int (read:int total:i64)) ""))))))
-(entry holds [] (run (call:effect main)))
+(entry size 99 holds [] (run (call:effect main)))

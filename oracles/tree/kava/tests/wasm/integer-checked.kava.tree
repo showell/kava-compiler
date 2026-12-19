@@ -1,24 +1,24 @@
-(function wide(i64, i64, i64): i64 parameters (s:i64 d#1:i64 k#2:i64) held []
+(function wide(i64, i64, i64): i64 size 6 parameters (s:i64 d#1:i64 k#2:i64) held []
   (body holds []
     (return releases []
       (+ checked (read:int s:i64) (* checked (read:int d#1:i64) (read:int k#2:i64))))))
-(function lin(i64, i64, i64): i64 parameters (r#3:i64 w:i64 c:i64) held []
+(function lin(i64, i64, i64): i64 size 6 parameters (r#3:i64 w:i64 c:i64) held []
   (body holds []
     (return releases []
       (+ checked (* checked (read:int r#3:i64) (read:int w:i64)) (read:int c:i64)))))
-(function trunc(i64, i64): i64 parameters (a#6:i64 b#7:i64) held []
+(function trunc(i64, i64): i64 size 5 parameters (a#6:i64 b#7:i64) held []
   (body holds []
     (return releases [] (divided@22:10 tests zero (read:int a#6:i64) (read:int b#7:i64)))))
-(function floor(i64, i64): i64 parameters (a#8:i64 b#9:i64) held []
+(function floor(i64, i64): i64 size 5 parameters (a#8:i64 b#9:i64) held []
   (body holds []
     (return releases [] (divided-floored@25:10 tests zero (read:int a#8:i64) (read:int b#9:i64)))))
-(function rem(i64, i64): i64 parameters (a#10:i64 b#11:i64) held []
+(function rem(i64, i64): i64 size 4 parameters (a#10:i64 b#11:i64) held []
   (body holds [] (return releases [] (% checked (read:int a#10:i64) (read:int b#11:i64)))))
-(function negated(i64): i64 parameters (a#12:i64) held []
+(function negated(i64): i64 size 3 parameters (a#12:i64) held []
   (body holds [] (return releases [] (negated safe (read:int a#12:i64)))))
-(function negated32(i32): i32 parameters (a#13:i32) held []
+(function negated32(i32): i32 size 3 parameters (a#13:i32) held []
   (body holds [] (return releases [] (negated checked (read:int a#13:i32)))))
-(entry holds []
+(entry size 458 holds []
   (declare edges:i64[]
     (literal:array i64
       0
@@ -46,7 +46,12 @@
               (% safe
                 (+ checked
                   (* safe (read:int sum:i64) 31)
-                  (% safe (call:int wide 0 (read:int d#16:i64) (read:int k#17:i64)) 1000000007))
+                  (% safe
+                    (call:int wide loops 2 passing [literal aliasable aliasable]
+                      0
+                      (read:int d#16:i64)
+                      (read:int k#17:i64))
+                    1000000007))
                 1000000007)))))))
   (print
     (then-drop [t1]
@@ -55,45 +60,51 @@
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-int (call:int wide 0 67108864 67108864))
+          (of-int (call:int wide passing [literal literal literal] 0 67108864 67108864))
           " "
-          (of-int (call:int wide 0 (negated 67108864) 67108864))
+          (of-int (call:int wide passing [literal value literal] 0 (negated 67108864) 67108864))
           " "
-          (of-int (call:int wide 1 67108863 67108863))
+          (of-int (call:int wide passing [literal literal literal] 1 67108863 67108863))
           ""))))
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
         (template ""
-          (of-int (call:int wide 0 2147483648 4194303))
+          (of-int (call:int wide passing [literal literal literal] 0 2147483648 4194303))
           " "
-          (of-int (call:int wide (negated 1) (negated 2147483648) 4194303))
+          (of-int
+            (call:int wide passing [value value literal] (negated 1) (negated 2147483648) 4194303))
           " "
-          (of-int (call:int wide 0 4194303 (negated 2147483648)))
+          (of-int (call:int wide passing [literal literal value] 0 4194303 (negated 2147483648)))
           ""))))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4
         (template ""
-          (of-int (call:int wide 0 9007199254740991 1))
+          (of-int (call:int wide passing [literal literal literal] 0 9007199254740991 1))
           " "
-          (of-int (call:int wide 0 (negated 9007199254740991) 1))
+          (of-int (call:int wide passing [literal value literal] 0 (negated 9007199254740991) 1))
           " "
-          (of-int (call:int wide 0 9007199254740991 (negated 1)))
+          (of-int (call:int wide passing [literal literal value] 0 9007199254740991 (negated 1)))
           " "
-          (of-int (call:int wide 0 1 (negated 9007199254740991)))
+          (of-int (call:int wide passing [literal literal value] 0 1 (negated 9007199254740991)))
           ""))))
   (print
     (then-drop [t5]
       (counted no-share until-statement-end t5
         (template ""
-          (of-int (call:int wide 0 94906265 94906265))
+          (of-int (call:int wide passing [literal literal literal] 0 94906265 94906265))
           " "
-          (of-int (call:int wide (negated 9007199254740991) 94906265 94906265))
+          (of-int
+            (call:int wide passing [value literal literal]
+              (negated 9007199254740991)
+              94906265
+              94906265))
           " "
-          (of-int (call:int wide 5 0 (negated 9007199254740991)))
+          (of-int (call:int wide passing [literal literal value] 5 0 (negated 9007199254740991)))
           " "
-          (of-int (call:int wide (negated 5) (negated 9007199254740991) 0))
+          (of-int
+            (call:int wide passing [value value literal] (negated 5) (negated 9007199254740991) 0))
           ""))))
   (declare pairs:i64[]
     (literal:array i64
@@ -152,11 +163,20 @@
                 " "
                 (of-int (read:int b#21:i64))
                 " "
-                (of-int (call:int trunc (read:int a#20:i64) (read:int b#21:i64)))
+                (of-int
+                  (call:int trunc loops 1 passing [aliasable aliasable]
+                    (read:int a#20:i64)
+                    (read:int b#21:i64)))
                 " "
-                (of-int (call:int floor (read:int a#20:i64) (read:int b#21:i64)))
+                (of-int
+                  (call:int floor loops 1 passing [aliasable aliasable]
+                    (read:int a#20:i64)
+                    (read:int b#21:i64)))
                 " "
-                (of-int (call:int rem (read:int a#20:i64) (read:int b#21:i64)))
+                (of-int
+                  (call:int rem loops 1 passing [aliasable aliasable]
+                    (read:int a#20:i64)
+                    (read:int b#21:i64)))
                 "")))))
       (update (run (compound += i#19:i64 checked 2)))
       no-test-after))
@@ -164,15 +184,15 @@
     (then-drop [t7]
       (counted no-share until-statement-end t7
         (template ""
-          (of-int (call:int lin (negated 5) 0 0))
+          (of-int (call:int lin passing [value literal literal] (negated 5) 0 0))
           " "
-          (of-int (call:int lin 0 (negated 5) 0))
+          (of-int (call:int lin passing [literal value literal] 0 (negated 5) 0))
           " "
-          (of-int (call:int lin 199 200 199))
+          (of-int (call:int lin passing [literal literal literal] 199 200 199))
           " "
-          (of-int (call:int lin (negated 94906265) 94906265 5))
+          (of-int (call:int lin passing [value literal literal] (negated 94906265) 94906265 5))
           " "
-          (of-int (call:int lin 2147483648 4194303 (negated 1)))
+          (of-int (call:int lin passing [literal literal value] 2147483648 4194303 (negated 1)))
           ""))))
   (declare near:i64 0)
   (scope holds []
@@ -225,9 +245,9 @@
     (then-drop [t10]
       (counted no-share until-statement-end t10
         (template ""
-          (of-int (call:int negated 0))
+          (of-int (call:int negated passing [literal] 0))
           " "
-          (of-int (call:int negated32 0))
+          (of-int (call:int negated32 passing [literal] 0))
           " "
           (of-int (read:int x:i64))
           " "
@@ -245,9 +265,9 @@
     (then-drop [t11]
       (counted no-share until-statement-end t11
         (template ""
-          (of-int (math:int min 0 (call:int rem (negated 6) 3)))
+          (of-int (math:int min 0 (call:int rem passing [value literal] (negated 6) 3)))
           " "
-          (of-int (math:int max (call:int rem (negated 4) 2) 0))
+          (of-int (math:int max (call:int rem passing [value literal] (negated 4) 2) 0))
           " "
           (of-int
             (divided@69:69 tests zero

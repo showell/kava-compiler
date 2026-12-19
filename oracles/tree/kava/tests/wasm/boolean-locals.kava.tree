@@ -1,4 +1,4 @@
-(entry holds []
+(entry size 135 holds []
   (declare done:boolean false)
   (declare n:i32 0)
   (loop labels []

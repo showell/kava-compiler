@@ -115,7 +115,7 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
   match c with
   | Read l -> Leaf ("(read:" ^ kind ^ " " ^ local facts l ^ ")")
   | Write { place = l; value = v } -> Node ("write:" ^ kind ^ " " ^ local facts l, [ print facts v ])
-  | Call { callee; arguments } -> Node ("call:" ^ kind ^ " " ^ callee.name, Long_lists.map (value facts) arguments)
+  | Call { site; arguments; passing } -> Node ("call:" ^ kind ^ " " ^ site.callee.name ^ site_text site passing, Long_lists.map (value facts) arguments)
   | Item { array = a; index; trapped = t; proved = p } -> Node ("item:" ^ kind ^ trapped t ^ proved p, [ array facts a; integer facts index ])
   | Store_item { array = a; index; value = v; old; trapped = t; proved = p } ->
       Node ("store-item:" ^ kind ^ " " ^ old_text old ^ trapped t ^ proved p, [ array facts a; integer facts index; print facts v ])
@@ -123,6 +123,11 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
       match arms with
       | Selectable (yes, no) -> Node ("conditional-selectable:" ^ kind, [ boolean facts test; print facts yes; print facts no ])
       | Branched (yes, no) -> Node ("conditional-branched:" ^ kind, [ boolean facts test; part print facts yes; part print facts no ]))
+
+and site_text (s : call_site) (passing : passing list) : string =
+  let given = function Literal_argument -> "literal" | Local_argument { aliasable = true; _ } -> "aliasable" | Local_argument _ -> "local" | Evaluated_argument -> "value" in
+  (if s.loops > 0 then " loops " ^ string_of_int s.loops else "")
+  ^ if List.for_all (( = ) Evaluated_argument) passing then "" else " passing [" ^ words (Long_lists.map given passing) ^ "]"
 
 and span_text facts (s : span option) : string =
   match s with
@@ -223,7 +228,7 @@ and array facts (a : array) : doc =
   | Program_arguments -> Leaf ("(program-arguments:" ^ kind ^ ")")
 
 and effect facts (e : effect) : doc =
-  match e.form with Effect_call { callee; arguments } -> Node ("call:effect " ^ callee.name, Long_lists.map (value facts) arguments)
+  match e.form with Effect_call { site; arguments; passing } -> Node ("call:effect " ^ site.callee.name ^ site_text site passing, Long_lists.map (value facts) arguments)
 
 let case_test : 'f. (Program_facts.t -> 'f node -> doc) -> Program_facts.t -> 'f case_test -> doc =
  fun print facts t ->
@@ -271,19 +276,22 @@ and block facts (name : string) (b : block) : doc = Node (name ^ " holds " ^ hol
 let function_body facts (f : function_body) : doc =
   let held = Long_lists.map (fun (l, h) -> local facts l ^ " " ^ hold h) f.held_parameters in
   Node
-    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map (fun (p : parameter) -> Classes.spelling p.parameter_class) f.signature.parameters) ^ "): "
+    ( "function " ^ f.signature.name ^ "(" ^ String.concat ", " (Long_lists.map (fun (p : parameter) -> Classes.spelling p.parameter_class ^ if p.written then " written" else "") f.signature.parameters) ^ "): "
       ^ (match f.signature.result with Some c -> Classes.spelling c | None -> "void")
+      ^ " size " ^ string_of_int f.signature.size ^ (if f.signature.recursive then " recursive" else "")
       ^ " parameters (" ^ words (Long_lists.map (local facts) f.parameters) ^ ") held [" ^ String.concat ", " held ^ "]",
       [ block facts "body" f.body ] )
 
+let entry_name (p : program) = "entry size " ^ string_of_int p.entry_size
+
 let program_text (facts : Program_facts.t) (p : program) : string =
   Hashtbl.reset names_seen;
-  ignore (Long_lists.map (function_body facts) p.functions, block facts "entry" p.entry);
+  ignore (Long_lists.map (function_body facts) p.functions, block facts (entry_name p) p.entry);
   let out = Buffer.create 4096 in
   List.iter
     (fun d ->
       render out 0 d;
       Buffer.add_char out '\n')
     (Long_lists.append (Long_lists.map (function_body facts) p.functions)
-       (block facts "entry" p.entry :: (if p.globals = [] then [] else [ Leaf ("(globals [" ^ words (Long_lists.map (local facts) p.globals) ^ "])") ])));
+       (block facts (entry_name p) p.entry :: (if p.globals = [] then [] else [ Leaf ("(globals [" ^ words (Long_lists.map (local facts) p.globals) ^ "])") ])));
   Buffer.contents out

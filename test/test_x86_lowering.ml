@@ -377,7 +377,7 @@ let () =
         function three(a: i64, b: i64, c: i64): i64 { return a * 1000000 + b * 1000 + c; }\ng = 1;\nprint_line(`${three(g++, ++g, g)} ${g}`);\n\
         function inner(): i64 { g += inc(); return g; }\ng = 2;\nprint_line(`${inner()} ${g}`);")
     "12\n264\n264\n1003003 3\n14 14\n[exit 0]";
-  same "inlined copies (Inlining's plan): a copy in another copy's arguments binds its parameters only after every argument"
+  same "inlined copies (x86's own decisions): a copy in another copy's arguments binds its parameters only after every argument"
     (ran "function f(a: i64, b: i64): i64 { return a * 1000 + b; }\nprint_line(`${f(f(f(1, 2), f(3, 4)), f(f(5, 6), f(7, 8)))}`);") "1010017008\n[exit 0]";
   same "a trap in an inlined copy: its function's message and place"
     (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 40; i++) { v = step(v); }\nprint_line(`${v}`);")

@@ -52,16 +52,20 @@ type t = {
 
 let context_index = function Cold -> 0 | Hot -> 1
 
-let own_size (memory : memory) statements =
+let counted_size ~(is_flat : expression -> bool) statements =
   let n = ref 0 in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Member { receiver; _ }) when memory.flat_receivers receiver -> ()
-      | Tree_nodes.An_expression (Object_lit _ as e) when memory.flat_literals e -> ()
+      | Tree_nodes.An_expression e when is_flat e -> ()
       | Tree_nodes.An_expression _ | Tree_nodes.A_statement _ -> incr n
       | Tree_nodes.A_pattern _ -> ())
     statements;
   !n
+
+let own_size (memory : memory) =
+  counted_size ~is_flat:(function Member { receiver; _ } -> memory.flat_receivers receiver | Object_lit _ as e -> memory.flat_literals e | _ -> false)
+
+let source_size = counted_size ~is_flat:(fun _ -> false)
 
 let holds_a_proved_loop (memory : memory) statements : bool =
   let found = ref false in
@@ -240,9 +244,6 @@ let plan_lines t =
   Long_lists.concat_map (fun u -> if u = Call_graph.start_unit then [ line u Cold ] else [ line u Cold; line u Hot ]) (List.init (Array.length t.verdicts) Fun.id)
 
 let call_graph t = t.graph
-
-let standalone_context t binding =
-  match Option.bind binding (Call_graph.unit_of_binding t.graph) with Some u -> t.standalone.(u) | None -> Cold
 
 let standalone_of_order t order =
   let u = order + 1 in

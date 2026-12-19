@@ -4,7 +4,7 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: if-conversion and inlining find a local's facts by its binding until column 0's commits 7 and 9 *)
+  binding : Binding.t; (* debt q283: x86 keys its tables of registers, globals and carried constants by a local's binding, where the local's own number would do *)
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -23,16 +23,21 @@ type exit = Break_to of int | Continue_to of int
 
 type key
 
-type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position }
+type parameter = { parameter_class : Classes.t; parameter_at : Lexer.source_position; written : bool }
 
 type func = {
   func : int;
   name : string;
   parameters : parameter list;
   result : Classes.t option;
-  binding : Binding.t; (* debt q283: x86 asks Inlining for a call's plan by its callee's binding until it decides inlining over the tree (column 0, commit 9) *)
+  size : int;
+  recursive : bool;
   defined_at : Lexer.source_position;
 }
+
+type call_site = { site : int; callee : func; loops : int; site_at : Lexer.source_position }
+
+type passing = Literal_argument | Local_argument of { local : local; aliasable : bool } | Evaluated_argument
 
 type limit = Constant_limit of int64 | Local_limit of local | Length_limit of local
 
@@ -65,7 +70,7 @@ and value = Integer of integer | Number of number | Boolean of boolean | Text of
 and 'form common =
   | Read of local
   | Write of { place : local; value : 'form node }
-  | Call of { callee : func; arguments : value list }
+  | Call of { site : call_site; arguments : value list; passing : passing list }
   | Item of { array : array; index : integer; trapped : trapped option; proved : proved_access option }
   | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option; proved : proved_access option }
   | Conditional of { test : boolean; arms : 'form arms }
@@ -138,7 +143,7 @@ and array_form = { items : Classes.t; made : array_made }
 
 and array_made = Array_common of array_form common | Array_literal of value list | Program_arguments
 
-and effect_form = Effect_call of { callee : func; arguments : value list }
+and effect_form = Effect_call of { site : call_site; arguments : value list; passing : passing list }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -162,9 +167,9 @@ and 'form case = { test : 'form case_test option; body : block }
 
 and block = { statements : statement list; holds : hold list }
 
-type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block }
+type function_body = { signature : func; parameters : local list; held_parameters : (local * hold) list; body : block; calls : call_site list }
 
-type program = { functions : function_body list; entry : block; globals : local list }
+type program = { functions : function_body list; entry : block; entry_size : int; entry_calls : call_site list; globals : local list }
 
 type refusal = { what : string; position : Lexer.source_position option }
 
@@ -186,7 +191,4 @@ val node_key : Ast.expression -> key
 
 module Key_table : Hashtbl.S with type key = key
 
-
-val inlining_plan :
-  Inlining.t -> context:Inlining.context -> in_start:bool -> read_literal:(Binding.t -> Ast.expression option) -> 'form node -> Binding.t -> Inlining.plan option
 

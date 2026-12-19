@@ -133,17 +133,17 @@ const PROBES = {
   -- compacted heap (growth_counted.ml). A List.length of the assembly's
   -- items at each item read 6280. Catches 81.
   {name = "x86:integer_body", n = 100, k_bar_tenths = 600, holds = "the x86 backend on a long body: Program_executable.of_read"},
-  -- The inliner's planner alone, Inlining.decided by x86's limits: the
+  -- x86's inliner alone, Inline_decisions.decided over a built tree: the
   -- x86 probes run it with the inliner off, since with it on a chain's
   -- copies grow by design (above). On a call chain: pristine -0.2 a pair
   -- of functions in this order, 0.2 alone (2.5 at 100); a scan of the call graph's units at each
   -- unit (Array.exists over callee_first) read 14.7. Catches 5.
-  {name = "planner:integer_chain", n = 200, k_bar_tenths = 50, holds = "the inliner's plans over a call chain: Inlining.decided"},
+  {name = "planner:integer_chain", n = 200, k_bar_tenths = 50, holds = "x86's inlining decisions over a call chain: Inline_decisions.decided"},
   -- One loop calling 200 recursive functions, which stay calls: pristine
   -- -0.5 a pair of callees (-0.4 alone) (-4.1 at 50, 3.0 at 100); the List.mem that
   -- kept each body's hot calls, each callee once, read 95 (fixed, q246),
   -- and the scan of the units at each unit 13.9. Catches 5.
-  {name = "planner:wide_calls", n = 200, k_bar_tenths = 50, holds = "the inliner's plans over a body calling many functions: Inlining.decided (each body's hot calls listed once, q246)"},
+  {name = "planner:wide_calls", n = 200, k_bar_tenths = 50, holds = "x86's inlining decisions over a body calling many functions: Inline_decisions.decided (each body's hot calls listed once, q246)"},
 }
 
 function main()

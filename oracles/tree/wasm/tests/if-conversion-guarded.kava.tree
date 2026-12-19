@@ -1,10 +1,10 @@
-(function hit(boolean, boolean[], i64): boolean parameters (ok:boolean flags#1:boolean[] i:i64) held []
+(function hit(boolean, boolean[], i64): boolean size 6 parameters (ok:boolean flags#1:boolean[] i:i64) held []
   (body holds []
     (return releases []
       (&&
         (read:bool ok:boolean)
         (item:bool checked (read:array boolean flags#1:boolean[]) (read:int i:i64))))))
-(function seen_in(boolean[]): i64 parameters (a:boolean[]) held []
+(function seen_in(boolean[]): i64 size 26 parameters (a:boolean[]) held []
   (body holds []
     (declare seen:i64 0)
     (scope holds []
@@ -23,7 +23,7 @@
         (update (run (step x++ k#5:i64 safe)))
         no-test-after))
     (return releases [] (read:int seen:i64))))
-(function ends(): void parameters () held []
+(function ends(): void size 42 parameters () held []
   (body holds []
     (declare no:boolean false)
     (declare x:i64 9007199254740991)
@@ -46,33 +46,57 @@
             " "
             (of-num (/:num 1 (read:num z:number)))
             ""))))))
-(function bump(): boolean parameters () held []
+(function bump(): boolean size 7 parameters () held []
   (body holds []
     (run (write:int count:i64 (+ checked (read:int count:i64) 1)))
     (return releases [] true)))
-(function stepped(boolean, i64): i64 parameters (c:boolean n:i64) held []
+(function stepped(boolean, i64): i64 size 9 parameters (c:boolean n:i64) held []
   (body holds []
     (declare m:i64 (read:int n:i64))
     (if (read:bool c:boolean) (then holds [] (run (step x++ m:i64 checked))) (else holds []))
     (return releases [] (read:int m:i64))))
-(entry holds []
+(entry size 194 holds []
   (declare flags#16:boolean[] (literal:array boolean true false true))
   (declare none:boolean[] (literal:array boolean))
   (print
     (then-drop [t2]
       (counted no-share until-statement-end t2
         (template ""
-          (of-bool (call:bool hit false (read:array boolean flags#16:boolean[]) (negated 1)))
+          (of-bool
+            (call:bool hit passing [literal aliasable value]
+              false
+              (read:array boolean flags#16:boolean[])
+              (negated 1)))
           " "
-          (of-bool (call:bool hit false (read:array boolean flags#16:boolean[]) 3))
+          (of-bool
+            (call:bool hit passing [literal aliasable literal]
+              false
+              (read:array boolean flags#16:boolean[])
+              3))
           " "
-          (of-bool (call:bool hit false (read:array boolean none:boolean[]) 0))
+          (of-bool
+            (call:bool hit passing [literal aliasable literal]
+              false
+              (read:array boolean none:boolean[])
+              0))
           " "
-          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 0))
+          (of-bool
+            (call:bool hit passing [literal aliasable literal]
+              true
+              (read:array boolean flags#16:boolean[])
+              0))
           " "
-          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 1))
+          (of-bool
+            (call:bool hit passing [literal aliasable literal]
+              true
+              (read:array boolean flags#16:boolean[])
+              1))
           " "
-          (of-bool (call:bool hit true (read:array boolean flags#16:boolean[]) 2))
+          (of-bool
+            (call:bool hit passing [literal aliasable literal]
+              true
+              (read:array boolean flags#16:boolean[])
+              2))
           ""))))
   (declare grown:boolean[] (literal:array boolean))
   (scope holds []
@@ -87,7 +111,9 @@
   (print
     (then-drop [t3]
       (counted no-share until-statement-end t3
-        (template "" (of-int (call:int seen_in (read:array boolean grown:boolean[]))) ""))))
+        (template ""
+          (of-int (call:int seen_in passing [aliasable] (read:array boolean grown:boolean[])))
+          ""))))
   (run (call:effect ends))
   (declare count:i64 0)
   (if (call:bool bump) (then holds [] (run (step x++ count:i64 checked))) (else holds []))
@@ -98,10 +124,10 @@
     (then-drop [t5]
       (counted no-share until-statement-end t5
         (template ""
-          (of-int (call:int stepped true 1))
+          (of-int (call:int stepped passing [literal literal] true 1))
           " "
-          (of-int (call:int stepped false 1))
+          (of-int (call:int stepped passing [literal literal] false 1))
           " "
-          (of-int (call:int stepped true 5))
+          (of-int (call:int stepped passing [literal literal] true 5))
           "")))))
 (globals [count:i64])

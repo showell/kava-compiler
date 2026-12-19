@@ -102,10 +102,12 @@ let prepared spec =
       let open Lowering_facts in
       ((fun () -> Program_facts.Node_table.reset facts.kinds), fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
     | [ "planner"; shape ] ->
-      let read = Lowering_facts.Comparators.lifted (read_of (shape_of shape n)) in
-      let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in
-      let limits = X86_lowering.Program_executable.inlining_limits and memory = X86_lowering.Program_executable.inlining_memory facts in
-      (nothing, fun () -> ignore (Lowering_facts.Inlining.decided facts read.compilers_tree ~limits ~memory : Lowering_facts.Inlining.t))
+      let tree =
+        match (X86_lowering.Program_executable.counted_tree ~file:"pin.kava" (read_of (shape_of shape n))).tree with
+        | Ok tree -> tree
+        | Error refusal -> failwith ("growth_counted: the band refused: " ^ refusal.what)
+      in
+      (nothing, fun () -> ignore (X86_lowering.Inline_decisions.decided ~limits:X86_lowering.Inline_decisions.limits tree : X86_lowering.Inline_decisions.t))
     | [ "wasm"; shape ] ->
       let read = read_of (shape_of shape n) in
       ( nothing,
@@ -115,7 +117,7 @@ let prepared spec =
           | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
     | [ (("x86" | "x86-uninlined") as backend); shape ] ->
       let read = read_of (shape_of shape n) in
-      let limits = if backend = "x86" then X86_lowering.Program_executable.inlining_limits else X86_lowering.Program_executable.inliner_off in
+      let limits = if backend = "x86" then X86_lowering.Inline_decisions.limits else X86_lowering.Inline_decisions.off in
       ( nothing,
         fun () ->
           match X86_lowering.Program_executable.limited ~limits ~file:"pin.kava" read with
