@@ -4,7 +4,6 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: x86 keys its tables of registers, globals and carried constants by a local's binding, where the local's own number would do *)
 }
 
 type temporary = Temporary of int [@@unboxed]

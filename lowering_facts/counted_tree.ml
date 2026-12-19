@@ -4,7 +4,6 @@ type local = {
   local : int;
   name : string;
   cls : Classes.t option;
-  binding : Binding.t; (* debt q283: x86 keys its tables of registers, globals and carried constants by a local's binding, where the local's own number would do *)
 }
 
 type temporary = Temporary of int [@@unboxed]
@@ -241,7 +240,7 @@ let local b name binding : local =
   | Some l -> l
   | None ->
       let cls = Option.bind (Program_facts.binding_shape b.facts binding) Classes.of_shape in
-      let l = { local = Program_facts.Binding_table.length b.locals; name; cls; binding } in
+      let l = { local = Program_facts.Binding_table.length b.locals; name; cls } in
       Program_facts.Binding_table.replace b.locals binding l;
       l
 
@@ -908,14 +907,14 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
   opened b;
   let held_parameters =
     List.filter_map
-      (fun (p : local) ->
-        if is_text_binding b p.binding && String_counts.is_holding b.counts p.binding then begin
+      (fun ((p : local), binding) ->
+        if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
           let h = Hold (fresh b) in
           held_in_block b h;
           Some (p, h)
         end
         else None)
-      parameters
+      (Long_lists.mapi (fun i p -> (p, Binding.nth definition.base i)) parameters)
   in
   let inner = statements b definition.statements in
   { signature; parameters; held_parameters; body = closed b inner; calls }

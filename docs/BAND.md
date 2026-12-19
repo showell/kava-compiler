@@ -6,7 +6,7 @@ Claims carry LANGUAGE.md's status tags (its "How to read this document"). A clai
 
 ## The principles
 
-**I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: In progress: branch master, column 0]** x86 reads no fact by key: every fact it uses is on its node. It still keys its own tables (registers, globals, the constants its copies carry) by a local's binding, marked `(* debt q283: ... *)` (the debt ledger is q279). wasm still walks the typed tree until q282.
+**I1. The tree is the only thing a backend reads.** Every fact a backend needs is a field on its node, or the tree's shape. Lookups by key (a binding, a source position, a node's key) leave the backends. **[Status: Built for x86 (column 0); wasm still walks the typed tree until q282]** x86 reads no fact by key: every fact it uses is on its node, and it keys its own tables by a local's number. The band's remaining lookups by key are its own, marked `(* debt q279: ... *)`.
 
 **I2. One class algebra.** `Classes.t` (`lowering_facts/classes.ml`) is the lowered view of a `Kava_types.shape`, derived only by `Classes.of_shape`; a union is lowered as a record (`Union_facts`) on the way. An integer keeps its width, and a Map's or Set's key is its own type (text or an integer), so a key of any other class can't be written down. **[Status: Built]** for arrays' items, locals, parameters and results. `Value_kind` dissolves as wasm moves onto the tree.
 
