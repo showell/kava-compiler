@@ -1,0 +1,29 @@
+-- scripts/push.shale: pushes the branch once the gates have passed on
+-- HEAD's tree. From the repository's root:
+--
+--   shale scripts/push.shale
+--
+-- on demand: every push (docs/GATES.md).
+--
+-- gates.shale writes the tree it judged to _build/gates-passed when it
+-- passes with nothing unstaged or untracked; this refuses unless that tree
+-- is HEAD's. Only HEAD is judged, so commits under it go out on its run.
+-- 5eee93b0, "script-only", went out with no gate run, and the next run
+-- found it.
+
+const WHO = "scripts/push.shale"
+const STAMP = "_build/gates-passed"
+
+function main()
+  local head = trim(must(run({"git", "rev-parse", "HEAD^{tree}"}, {timeout_ms = 30000, tail = 2})).out)
+  local stamped = "none"
+  if exists(STAMP) then stamped = trim(read(STAMP)) end
+  if stamped ~= head then
+    fail(WHO .. ": the gates last passed on tree " .. stamped .. ", not HEAD's " .. head .. "; stage everything and run shale gates.shale")
+  end
+  git_push("repos:kava-compiler")
+  print(trim(must(run({"git", "log", "--oneline", "-1"}, {timeout_ms = 30000, tail = 3})).out) .. ": pushed, gated on tree " .. head)
+  return nil
+end
+
+main()

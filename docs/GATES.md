@@ -33,18 +33,22 @@ rules and the shape.
   message=<file> files=<paths>` (or `all=1`), which runs it on the staged
   change (`staged=1`) and commits only when it passes and the staged set is
   the one named; it also runs on demand and in review.
+- **A push carries a gate run.** `shale scripts/push.shale` pushes only
+  when gates.shale last passed on HEAD's tree (its stamp, written when
+  nothing was unstaged or untracked).
 - **Wall time is the budget.** Anything slower than the set runs by its own
   script, on purpose, when what it guards has changed.
 
 ## The three gates
 
-1. **Build**: `dune build`, warnings as errors but for those the dune
+1. **Build** (scripts/build.shale, also run after each edit): `dune build`
+   and the name lint, warnings as errors but for those the dune
    flags turn off, which the gate's line lists. With it, the libraries'
    allow-lists: wasm/ and x86/ each name only the front end, the middle,
    lowering_facts/ and their own encoder; lowering_facts/ names only the
    front end and the middle (docs/ARCHITECTURE.md).
 2. **Tests**: `dune test` (the support library, the compiler, the middle,
-   the VM, the backends' pins), then the lints: names, stack safety,
+   the VM, the backends' pins), then the lints: stack safety,
    scans in walks, product purity, and no comments in OCaml but debt
    markers naming open queue items (scripts/no_comments_lint.shale).
 3. **Oracle compares**: every layer held to its oracles (oracles/README.md),

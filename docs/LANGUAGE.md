@@ -73,7 +73,7 @@ A refusal in this section is Built unless it is tagged: kava-compiler's middle r
 |---|---|
 | `i32` | whole numbers from -2^31 to 2^31 - 1 |
 | `i64` | whole numbers from -(2^53 - 1) to 2^53 - 1, the safe integers, which a double holds exactly |
-| `number` | any JavaScript number |
+| `number` | any JavaScript number; a literal is the double JavaScript rounds it to, past 2^53 too (Steve 12-20, dropping a refusal of such literals) |
 | `string`, `boolean`, `bigint` | as in JavaScript |
 
 An `i64` holds exactly the integers a JavaScript number holds exactly, so an `i64` means the same everywhere kava runs, JavaScript included: one range, and node is its oracle. A result past the range traps (section 2.4). **[Status: Decided]** The range stays ±(2^53 - 1); `i64` doesn't become a 64-bit machine integer. A 64-bit wrapping type for hashes and bit work may come later, as an opaque type of its own, but only once a real program needs one (**[Status: Planned]**).

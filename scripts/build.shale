@@ -1,0 +1,28 @@
+-- scripts/build.shale: the build, then the name lint, the check a build
+-- alone misses most often. From the repository's root:
+--
+--   shale scripts/build.shale
+--
+-- Gate 1 of gates.shale runs it; run it after each edit too. The name lint
+-- lived in gate 2 only, so it waited for a full gate run (it failed three
+-- times in one session, 12-20).
+
+const WHO = "scripts/build.shale"
+
+function main()
+  local built = run({dune_exe(), "build"}, {timeout_ms = 300000, tail = 60})
+  if built.ended ~= "exit" or built.code ~= 0 then
+    print(built.out)
+    fail(WHO .. ": dune build failed (" .. built.ms .. " ms)")
+  end
+  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local line = re_find(names.out, "ok   name lint: [^\n]*")
+  if names.ended ~= "exit" or names.code ~= 0 or line == nil then
+    print(names.out)
+    fail(WHO .. ": the name lint failed")
+  end
+  print("ok   built (" .. built.ms .. " ms); " .. sub(line.text, 6) .. " (" .. names.ms .. " ms)")
+  return nil
+end
+
+main()

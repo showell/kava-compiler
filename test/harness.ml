@@ -23,4 +23,4 @@ let same what got expected =
 let finish label =
   is_counted_out := true;
   Printf.printf "%s: %d of %d cases\n" label (!checks - !failures) !checks;
-  if !failures > 0 then exit 1
+  if !failures > 0 || !checks = 0 then exit 1

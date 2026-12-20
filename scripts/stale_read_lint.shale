@@ -426,6 +426,7 @@ function main()
   interface_consumers(VM .. "/heap_store.mli", "Heap_store", {"t", "placed", "swept"}, consumers)
   -- every vm/ function giving one of the result types, called from another module
   local files = sort(glob(VM .. "/*.ml"))
+  if #files == 0 then fail(WHO .. ": no .ml file under " .. VM .. "/ (moved? run it from the repository's root)") end
   for file in files do
     local ls = lines(read(file))
     local results = result_types(file)

@@ -11,6 +11,7 @@ use("./scripts/found_format.shale")
 use("./scripts/proved_format.shale")
 
 const WHO = "gates.shale"
+const STAMP = "_build/gates-passed"
 const COVERAGE = arg("coverage", false)
 -- take_outcomes=1: the strip, reader-strip and proved compares write this
 -- run's outcome of each program as their held list (oracles/middle/
@@ -41,6 +42,30 @@ function gate(name, argv)
   end
   print("ok   " .. name .. " (" .. r.ms .. " ms)")
   return nil
+end
+
+-- One of gate 2's lints: its script exits 0 and prints its "ok   " line,
+-- printed here as gate 2's.
+function lint(name, script)
+  local r = run({"shale", script}, {timeout_ms = 300000, tail = 40})
+  local line = re_find(r.out, "ok   [^\n]*")
+  if r.ended ~= "exit" or r.code ~= 0 or line == nil then
+    print(r.out)
+    fail(WHO .. ": 2 " .. name .. " failed")
+  end
+  print("ok   2 " .. sub(line.text, 6))
+  return nil
+end
+
+-- The tree this run judges, for scripts/push.shale: the index's tree when
+-- nothing is unstaged or untracked, else nil (a stamp then would vouch for
+-- files the run never saw).
+function judged_tree()
+  local status = must(run({"git", "status", "--porcelain"}, {timeout_ms = 30000, whole = 1000000})).out
+  for l in lines(status) do
+    if l ~= "" and sub(l, 2, 2) ~= " " then return nil end
+  end
+  return trim(must(run({"git", "write-tree"}, {timeout_ms = 30000, tail = 2})).out)
 end
 
 -- One of gate 3's compares: every input's printed output matches its oracle
@@ -130,7 +155,7 @@ function all_pass(misses, name, now)
   local rest = now
   local m = re_find(rest, "(\\d+) of (\\d+)")
   while m ~= nil do
-    if m.groups[1] ~= m.groups[2] then wrong = true end
+    if m.groups[1] ~= m.groups[2] or m.groups[2] == "0" then wrong = true end
     rest = sub(rest, m.at + #m.text)
     m = re_find(rest, "(\\d+) of (\\d+)")
   end
@@ -153,7 +178,7 @@ end
 -- other counts are the kinds' sizes, printed, never held.
 function none_differ(misses, name, now)
   local m = re_find(now, "(\\d+) differ$")
-  if now ~= "missing" and m ~= nil and m.groups[1] == "0" then return now end
+  if now ~= "missing" and m ~= nil and m.groups[1] == "0" and re_find(now, "(^|[^0-9])[1-9]") ~= nil then return now end
   print("FAILED 3 " .. name)
   push(misses, {name = name, held = "0 differ", now = now})
   return nil
@@ -623,57 +648,28 @@ function gate_three(misses)
 end
 
 function main()
-  gate("1 build", {dune_exe(), "build"})
+  local judged = judged_tree()
+  -- The build and the name lint (scripts/build.shale).
+  gate("1 build and name lint", {"shale", "scripts/build.shale"})
   libraries_held("wasm independent", "wasm", WASM_LIBRARIES)
   libraries_held("lowering facts independent", "lowering_facts", FACTS_LIBRARIES)
   libraries_held("x86 independent", "x86", X86_LIBRARIES)
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, middle, VM)", {dune_exe(), "test", "--force"})
-  -- The name lint (scripts/name_lint.shale): a gate, fast; its header
-  -- says exactly what it reads and what it leaves out.
-  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  if names.ended ~= "exit" or names.code ~= 0 then
-    print(names.out)
-    fail(WHO .. ": 2 name lint failed")
-  end
-  local summary = re_find(names.out, "ok   name lint: [^\n]*")
-  if summary == nil then
-    print(names.out)
-    fail(WHO .. ": 2 name lint printed no summary")
-  end
-  print("ok   2 " .. sub(summary.text, 6))
   -- The stack-safe lint (scripts/stack_safe_lint.shale): the List forms
   -- that grow OCaml's stack on input-sized lists stay out of hand-owned
   -- code, each exception allowed by name; about 0.3 s.
-  local stack = run({"shale", "scripts/stack_safe_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local stack_line = re_find(stack.out, "ok   [^\n]*")
-  if stack.ended ~= "exit" or stack.code ~= 0 or stack_line == nil then
-    print(stack.out)
-    fail(WHO .. ": 2 stack-safe lint failed")
-  end
-  print("ok   2 " .. sub(stack_line.text, 6))
+  lint("stack-safe lint", "scripts/stack_safe_lint.shale")
   -- The scan-in-walk lint (scripts/scan_in_walk_lint.shale): no
   -- List.length, nth, mem, assoc, exists or find of a list inside a walk
   -- over that list (quadratic, and allocating nothing, so no words check
   -- sees it), each short list allowed by name; about 1 s.
-  local scans = run({"shale", "scripts/scan_in_walk_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local scans_line = re_find(scans.out, "ok   [^\n]*")
-  if scans.ended ~= "exit" or scans.code ~= 0 or scans_line == nil then
-    print(scans.out)
-    fail(WHO .. ": 2 scan-in-walk lint failed")
-  end
-  print("ok   2 " .. sub(scans_line.text, 6))
+  lint("scan-in-walk lint", "scripts/scan_in_walk_lint.shale")
   -- The product-purity lint (scripts/product_purity_lint.shale): code
   -- under x86/ and lowering_facts/ links only an allow-list of libraries
   -- and names no Sys, so binutils stays the checks' oracle, never the
   -- product's; about 0.3 s.
-  local purity = run({"shale", "scripts/product_purity_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local purity_line = re_find(purity.out, "ok   [^\n]*")
-  if purity.ended ~= "exit" or purity.code ~= 0 or purity_line == nil then
-    print(purity.out)
-    fail(WHO .. ": 2 product-purity lint failed")
-  end
-  print("ok   2 " .. sub(purity_line.text, 6))
+  lint("product-purity lint", "scripts/product_purity_lint.shale")
   -- The stale-read lint (scripts/stale_read_lint.shale): a machine or store
   -- read after an operation consumed it, each reviewed hit named with its
   -- reason; the machine mutates in place since P3, so such a read sees the
@@ -687,13 +683,7 @@ function main()
   print("ok   2 stale-read lint: " .. stale_line.text)
   -- The dune path lint (scripts/dune_path_lint.shale): every script runs
   -- dune by its path, the prelude's dune_exe(), never through PATH.
-  local dunes = run({"shale", "scripts/dune_path_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local dunes_line = re_find(dunes.out, "ok   [^\n]*")
-  if dunes.ended ~= "exit" or dunes.code ~= 0 or dunes_line == nil then
-    print(dunes.out)
-    fail(WHO .. ": 2 dune path lint failed")
-  end
-  print("ok   2 " .. sub(dunes_line.text, 6))
+  lint("dune path lint", "scripts/dune_path_lint.shale")
   -- The one-copy check (scripts/one_copy.shale, checks/one_copy.ml): each
   -- program lives once (Steve 12-18: "The problem is that there are two
   -- copies of something. The solution is to have one copy."), the oracles'
@@ -717,32 +707,14 @@ function main()
   -- The script runs lint (scripts/script_runs_lint.shale): every script is
   -- run from here or marked "-- on demand:" in its header, so none sits
   -- unrun with nobody told to run it; about 0.3 s.
-  local unrun = run({"shale", "scripts/script_runs_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local unrun_line = re_find(unrun.out, "ok   [^\n]*")
-  if unrun.ended ~= "exit" or unrun.code ~= 0 or unrun_line == nil then
-    print(unrun.out)
-    fail(WHO .. ": 2 script runs lint failed")
-  end
-  print("ok   2 " .. sub(unrun_line.text, 6))
+  lint("script runs lint", "scripts/script_runs_lint.shale")
   -- The no-comments lint (scripts/no_comments_lint.shale): no tracked
   -- OCaml file holds a comment; a module's contract is its types (Steve
   -- 12-18).
-  local comments = run({"shale", "scripts/no_comments_lint.shale"}, {timeout_ms = 300000, tail = 40})
-  local comments_line = re_find(comments.out, "ok   [^\n]*")
-  if comments.ended ~= "exit" or comments.code ~= 0 or comments_line == nil then
-    print(comments.out)
-    fail(WHO .. ": 2 no-comments lint failed")
-  end
-  print("ok   2 " .. sub(comments_line.text, 6))
+  lint("no-comments lint", "scripts/no_comments_lint.shale")
   -- The no-warn lint (scripts/no_warn_lint.shale): no tracked code prints
   -- a warning line; each is a failure or a held fact; about 0.1 s.
-  local warns = run({"shale", "scripts/no_warn_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local warns_line = re_find(warns.out, "ok   [^\n]*")
-  if warns.ended ~= "exit" or warns.code ~= 0 or warns_line == nil then
-    print(warns.out)
-    fail(WHO .. ": 2 no-warn lint failed")
-  end
-  print("ok   2 " .. sub(warns_line.text, 6))
+  lint("no-warn lint", "scripts/no_warn_lint.shale")
   -- Gate 3: a held line that moved is listed, with every other, once all
   -- of gate 3 has run; a check that fails stops it, the moved lines so far
   -- listed first.
@@ -769,6 +741,14 @@ function main()
     if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": the coverage report stopped") end
   else
     print("--   coverage report: shale gates.shale coverage=1")
+  end
+  -- The stamp scripts/push.shale reads: this tree passed, unchanged during
+  -- the run.
+  if judged ~= nil and judged_tree() == judged then
+    replace(STAMP, judged .. "\n")
+    print("--   passed on tree " .. judged .. " (" .. STAMP .. ")")
+  else
+    print("--   no stamp for scripts/push.shale: files were unstaged or untracked, or changed during the run")
   end
   return nil
 end
