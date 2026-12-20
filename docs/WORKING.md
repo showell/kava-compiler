@@ -5,7 +5,7 @@ and the day-to-day commands. The language is [LANGUAGE.md](LANGUAGE.md),
 the layers are [ARCHITECTURE.md](ARCHITECTURE.md), the band's design and
 where it stands are [BAND.md](BAND.md) and queue item q283, the gates are
 [GATES.md](GATES.md), and races are [RACES.md](RACES.md). Owed work is the
-queue (`shale cookbook:queue.shale do=list`); landed work is git.
+queue (`shale cookbook:queue.shale queue=kava do=list`); landed work is git.
 
 ## Steve's standing calls
 
