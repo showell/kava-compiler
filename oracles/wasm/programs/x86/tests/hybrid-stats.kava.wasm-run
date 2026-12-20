@@ -1,0 +1,10 @@
+squares = 20802093.75
+limit = 100
+below = 400
+squares = 20802093.75
+limit = 7
+below = 28
+squares = 20802093.75
+limit = 12
+below = 48
+[exit 0]

@@ -1,0 +1,37 @@
+// A hybrid program (Steve 12-20: typed chunks run fast, loosely typed
+// chunks run correctly): typed functions build a string and sum digits in
+// loops; untyped glue takes loosely given words and counts, converts each
+// by name where a typed function takes it (String, Number, toI64), and
+// writes a dynamic value into a local whose type came from its first
+// write, which checks it there (BAND.md, checked narrowing).
+// held fast: repeated, digitSum
+function repeated(word: string, times: i64): string {
+  let out: string = "";
+  for (let i: i64 = 0; i < times; i++) out = out + word;
+  return out;
+}
+function digitSum(n: i64): i64 {
+  let sum: i64 = 0;
+  let rest: i64 = n;
+  while (rest > 0) {
+    sum = sum + rest % 10;
+    rest = divTrunc(rest, 10);
+  }
+  return sum;
+}
+function shout(word, count) {
+  let text = "";
+  text = repeated(String(word), toI64(Number(count)));
+  text = text + (count > 2 ? "!" : ".");
+  const total = digitSum(toI64(Number(count)) * 1234);
+  let name = "anonymous";
+  if (typeof word === "string") name = word;
+  return `${name}: ${text} ${total} ${typeof count}`;
+}
+function main() {
+  print_line(shout("ab", 3));
+  print_line(shout(7, "2"));
+  print_line(shout(true, 1));
+  print_line(shout("x", 0));
+}
+main();

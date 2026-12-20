@@ -670,6 +670,7 @@ and number_node b (e : Ast.expression) : number =
       | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
       | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
+      | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
           math_method key at;
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
@@ -785,7 +786,10 @@ and effect_node b (e : Ast.expression) : effect =
   | _ -> unbuilt e
 
 and dynamic b (e : Ast.expression) : dynamic =
-  match classified b e with Some Dynamic_class -> dynamic_node b e | Some _ -> node e (Boxed (value b e)) | None -> unbuilt e
+  match (e, classified b e) with
+  | (Undefined | Null), _ | _, Some Dynamic_class -> dynamic_node b e
+  | _, Some _ -> node e (Boxed (value b e))
+  | _, None -> unbuilt e
 
 and dynamic_node b (e : Ast.expression) : dynamic =
   let is_dynamic_receiver receiver : bool = classified b receiver = Some Dynamic_class in

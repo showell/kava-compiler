@@ -1,0 +1,36 @@
+// A hybrid program (Steve 12-20: typed chunks run fast, loosely typed
+// chunks run correctly): typed functions do the numeric work over a
+// number[]; untyped glue scales loosely given settings, defaults the
+// missing ones and words the report. The glue converts a setting by name
+// where a typed function takes it; a typed answer enters the glue boxed.
+// held fast: sumOfSquares, countBelow
+function sumOfSquares(xs: number[]): number {
+  let total: number = 0;
+  for (const x of xs) total = total + x * x;
+  return total;
+}
+function countBelow(xs: number[], limit: number): i64 {
+  let count: i64 = 0;
+  for (const x of xs) {
+    if (x < limit) count++;
+  }
+  return count;
+}
+function scaled(raw, factor) {
+  return raw * (factor ?? 1);
+}
+function described(label, value) {
+  if (typeof value === "number") return label + " = " + value;
+  return label + " is " + typeof value;
+}
+const samples: number[] = [];
+for (let i: i64 = 0; i < 1000; i++) samples.push(toNumber(i) * 0.25);
+function report(base, factor) {
+  const limit = scaled(base, factor);
+  print_line(`${described("squares", sumOfSquares(samples))}`);
+  print_line(`${described("limit", limit)}`);
+  print_line(`${described("below", countBelow(samples, Number(limit)))}`);
+}
+report(40, 2.5);
+report(7, undefined);
+report("12", null);

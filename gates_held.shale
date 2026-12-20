@@ -20,6 +20,10 @@
 -- unmet); 4 conditional branches = the loop's exit and the three checks'
 -- `ja`. docs/X86.md has it beside V8's 30 for
 -- kava-wasm's addInto, items included.
+-- Gate 3's hybrid drivers (Steve 12-20, Q2; scripts/x86_hybrid_listings.shale):
+-- each driver's typed functions, counted in the emitted code, none holding
+-- dynamic code, each compiled uninlined so its listing is the code that runs.
+const X86_HYBRID = "X86 HYBRID: hybrid-stats.kava: sumOfSquares 19, countBelow 24; hybrid-words.kava: repeated 32, digitSum 27 instructions; 4 typed functions, none with dynamic code"
 const X86_HOT_LOOP = "X86 HOT LOOP: fib's addInto, its fast copy: 27 instructions a limb, 4 conditional branches, 0 length reads; 3 loops"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.

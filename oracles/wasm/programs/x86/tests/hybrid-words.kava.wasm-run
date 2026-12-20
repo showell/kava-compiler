@@ -1,0 +1,5 @@
+ab: ababab! 12 number
+anonymous: 77. 20 string
+anonymous: true. 10 number
+x: . 0 number
+[exit 0]

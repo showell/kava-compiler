@@ -1,0 +1,91 @@
+-- x86_hybrid_listings.shale: the hybrid drivers' typed functions, read in
+-- the emitted code (Steve 12-20: "statically typed chunks of kava code
+-- should run fast, loosely typed chunks of otherwise sane kava code should
+-- run correctly"; and his Q2, a hybrid driver's typed function held to its
+-- x86 listing). Each test_programs/x86/tests/hybrid-*.kava names its typed
+-- functions on a line `// held fast: f, g`. From the repository's root:
+--
+--   shale scripts/x86_hybrid_listings.shale
+--
+-- Each driver is compiled by kava_to_x86 with the inliner off (its
+-- `uninlined` mode) and disassembled by objdump. Inlining copies a
+-- function's tree into its caller, so with it on a small typed function runs
+-- only as a copy inside its glue and its own symbol is dead code (2e's
+-- review); with it off, every held function runs as itself, and its listing
+-- is the lowering of its own tree, which each inlined copy shares. It fails
+-- when a held function has no call (so its listing isn't what runs), when
+-- one holds dynamic code (a call of an rt.dyn_ routine; a NaN-boxing
+-- constant, a tag in the top 16 bits, 0xfff8 to 0xffff, or 0x7ff8's
+-- canonical NaN; or an unboxing, a compare of a shifted tag with 0xfff8 to
+-- 0xffff or the 48-bit payload mask), or when the driver's other functions
+-- call no rt.dyn_ routine (glue the types made static proves nothing about
+-- loosely typed code). It prints `X86 HYBRID: ...`, each held
+-- function's instruction count, which gate 3 holds exactly (X86_HYBRID).
+
+const WHO = "scripts/x86_hybrid_listings.shale"
+const WANT = "x86-hybrid-listings: objdump reads the hybrid drivers' emitted code"
+const DRIVERS = "test_programs/x86/tests/hybrid-*.kava"
+
+function held_names(path)
+  for line in lines(read(path)) do
+    local m = re_find(line, "^// held fast: (.*)$")
+    if m ~= nil then return split(m.groups[1], ", ") end
+  end
+  fail(WHO .. ": " .. path .. " names no `// held fast:` functions")
+end
+
+function is_dynamic(line)
+  return contains(line, "<rt.dyn_") or re_find(line, "0x(fff[89a-f]|7ff8)[0-9a-f]{12}") ~= nil or re_find(line, "(cmp\\s+[a-z0-9]+,0xfff[89a-f]|,0xffffffffffff)$") ~= nil
+end
+
+function main()
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_x86.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "x86-hybrid")
+  local drivers = glob(DRIVERS)
+  if #drivers == 0 then fail(WHO .. ": no driver matches " .. DRIVERS) end
+  local parts = {}
+  local held_count = 0
+  for path in drivers do
+    local names = held_names(path)
+    local held = {}
+    for f in names do held[f] = true end
+    local exe = real(folder .. "/driver")
+    must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_to_x86.exe", "--", path, exe, "uninlined"}, {timeout_ms = 60000, tail = 20}))
+    local dump = must(run({"objdump", "-d", "-M", "intel", "--no-show-raw-insn", exe}, {timeout_ms = 60000, whole = 8000000, want = WANT}))
+    local counts = {}
+    local called = {}
+    local glue_dynamic = 0
+    local name = ""
+    for line in lines(dump.out) do
+      local m = re_find(line, "^[0-9a-f]+ <([^>]+)>:")
+      if m ~= nil then
+        name = m.groups[1]
+      elseif re_find(line, "^\\s+[0-9a-f]+:\\t") ~= nil and not starts_with(name, "rt.") then
+        local target = re_find(line, "call\\s+[0-9a-f]+ <([^>+]+)>$")
+        if target ~= nil then called[target.groups[1]] = true end
+        if has_key(held, name) then
+          local k = get(counts, name, {n = 0, dynamic = 0})
+          k.n = k.n + 1
+          if is_dynamic(line) then k.dynamic = k.dynamic + 1 end
+          counts[name] = k
+        elseif contains(line, "<rt.dyn_") then
+          glue_dynamic = glue_dynamic + 1
+        end
+      end
+    end
+    local said = {}
+    for f in names do
+      if not has_key(counts, f) then fail(WHO .. ": " .. path .. ": `" .. f .. "` has no code of its own, so its listing can't be held") end
+      if not has_key(called, f) then fail(WHO .. ": " .. path .. ": `" .. f .. "` is never called, so its listing isn't the code that runs") end
+      if counts[f].dynamic > 0 then fail(WHO .. ": " .. path .. ": `" .. f .. "` holds " .. counts[f].dynamic .. " lines of dynamic code") end
+      push(said, f .. " " .. counts[f].n)
+      held_count = held_count + 1
+    end
+    if glue_dynamic == 0 then fail(WHO .. ": " .. path .. ": its glue calls no rt.dyn_ routine, so it is not loosely typed") end
+    push(parts, basename(path) .. ": " .. join(said, ", "))
+  end
+  print("X86 HYBRID: " .. join(parts, "; ") .. " instructions; " .. held_count .. " typed functions, none with dynamic code")
+  remove_tree(folder)
+end
+
+main()
