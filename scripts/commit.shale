@@ -6,6 +6,8 @@
 --
 -- message= is a path as Shale reads it (a scratch file is scratch:...).
 --
+-- on demand: every commit (docs/GATES.md).
+--
 -- commit_check could only judge a commit already made, so run before a
 -- commit it judged the one before (3bb0ec6b went out with a moved dump
 -- not named under 'Expected:'). Committing through here makes the check
