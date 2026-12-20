@@ -2,6 +2,46 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	10
+binding	0	28	9	number
+binding	1	35	7	number
+binding	2	36	7	number
+binding	3	37	12	number
+binding	4	64	7	number
+binding	5	65	7	number
+binding	6	82	7	number
+binding	7	83	7	number
+binding	8	84	7	number
+binding	9	86	11	number
+expressions	21
+expression	0	28	22	Binary	number
+expression	1	28	30	Binary	number
+expression	2	29	12	Binary	number
+expression	3	36	14	Unary	number
+expression	4	37	21	Binary	boolean
+expression	5	37	26	Step	number
+expression	6	38	11	Binary	number
+expression	7	38	15	Binary	number
+expression	8	41	12	Binary	number
+expression	9	46	9	Binary	boolean
+expression	10	66	12	Binary	boolean
+expression	11	68	11	Binary	boolean
+expression	12	69	13	Binary	number
+expression	13	73	11	Binary	number
+expression	14	75	12	Binary	number
+expression	15	75	18	Binary	number
+expression	16	85	12	Binary	boolean
+expression	17	86	17	Binary	number
+expression	18	89	11	Binary	number
+expression	19	91	12	Binary	number
+expression	20	91	19	Binary	number
+signatures	9
+signature	0	12	1	"copies"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	21	1	"meets"	Unknown	[("flag", Unknown), ("x", Unknown)]
+signature	2	34	1	"carried"	Unknown	[("n", Unknown)]
+signature	3	45	1	"depth"	Unknown	[("n", Unknown)]
+signature	4	52	1	"twice"	Unknown	[("f", Unknown), ("x", Unknown)]
+signature	5	61	1	"sums"	Unknown	[("st", Unknown)]
+signature	6	81	1	"backward"	Unknown	[("n", Unknown)]
+signature	7	98	21	""	Unknown	[("v", Unknown)]
+signature	8	98	47	""	Unknown	[("v", Unknown)]

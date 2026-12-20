@@ -2,6 +2,66 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	8
+binding	0	11	7	number
+binding	1	37	9	number
+binding	2	66	7	number
+binding	3	67	7	number
+binding	4	77	7	string
+binding	5	78	12	number
+binding	6	92	7	number
+binding	7	93	12	number
+expressions	33
+expression	0	14	12	Binary	boolean
+expression	1	17	12	Binary	boolean
+expression	2	20	12	Binary	boolean
+expression	3	24	9	Binary	boolean
+expression	4	28	15	Binary	boolean
+expression	5	33	10	Binary	boolean
+expression	6	37	15	Binary	boolean
+expression	7	37	34	Unary	number
+expression	8	41	13	Binary	boolean
+expression	9	41	26	Binary	number
+expression	10	47	12	Binary	boolean
+expression	11	50	12	Binary	boolean
+expression	12	53	12	Binary	boolean
+expression	13	56	12	Binary	boolean
+expression	14	59	12	Binary	boolean
+expression	15	59	26	Unary	number
+expression	16	62	12	Binary	boolean
+expression	17	68	12	Binary	boolean
+expression	18	70	11	Binary	boolean
+expression	19	71	18	Binary	number
+expression	20	72	11	Binary	number
+expression	21	74	9	Binary	boolean
+expression	22	78	21	Binary	boolean
+expression	23	78	33	Step	number
+expression	24	78	48	Binary	string
+expression	25	78	54	Binary	string
+expression	26	93	21	Binary	boolean
+expression	27	93	26	Step	number
+expression	28	94	11	Binary	boolean
+expression	29	95	19	Binary	number
+expression	30	95	23	Binary	number
+expression	31	98	16	Binary	number
+expression	32	98	20	Binary	number
+signatures	19
+signature	0	13	1	"carry"	Unknown	[("s", Unknown)]
+signature	1	16	1	"notCarry"	Unknown	[("s", Unknown)]
+signature	2	19	1	"pick"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	22	1	"above"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	4	27	1	"same"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	5	31	1	"apart"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown)]
+signature	6	36	1	"small"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	40	1	"halved"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	8	43	1	"twice"	Unknown	[("x", Unknown)]
+signature	9	46	1	"called"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	10	49	1	"fraction"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	11	52	1	"doubled"	Unknown	[("a", Unknown), ("b", Unknown), ("d", Unknown)]
+signature	12	55	1	"past"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	13	58	1	"upTo"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	14	61	1	"negativeZero"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	15	65	1	"addInto"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	16	76	1	"limbs"	Unknown	[("a", Unknown)]
+signature	17	81	1	"sums"	Unknown	[]
+signature	18	90	1	"scaled"	Unknown	[("k", Unknown), ("n", Unknown)]

@@ -2,6 +2,66 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	16
+binding	0	10	12	number
+binding	1	17	7	number
+binding	2	18	12	number
+binding	3	29	7	number
+binding	4	30	7	number
+binding	5	31	12	number
+binding	6	43	7	number
+binding	7	50	7	number
+binding	8	62	12	number
+binding	9	69	12	number
+binding	10	70	7	number
+binding	11	71	7	number
+binding	12	82	12	number
+binding	13	84	14	number
+binding	14	92	7	number
+binding	15	101	10	number
+expressions	36
+expression	0	10	21	Binary	boolean
+expression	1	10	33	Step	number
+expression	2	18	21	Binary	boolean
+expression	3	18	33	Step	number
+expression	4	19	14	Binary	boolean
+expression	5	20	17	Binary	number
+expression	6	29	14	Unary	number
+expression	7	31	21	Binary	boolean
+expression	8	31	33	Step	number
+expression	9	34	5	Step	number
+expression	10	44	12	Binary	boolean
+expression	11	46	11	Binary	number
+expression	12	46	15	Binary	boolean
+expression	13	47	11	Binary	number
+expression	14	51	12	Binary	boolean
+expression	15	53	5	Step	number
+expression	16	62	21	Binary	boolean
+expression	17	62	34	Step	number
+expression	18	69	21	Binary	boolean
+expression	19	69	33	Step	number
+expression	20	72	12	Binary	boolean
+expression	21	73	11	Binary	number
+expression	22	74	5	Step	number
+expression	23	82	21	Binary	boolean
+expression	24	82	36	Step	number
+expression	25	84	23	Binary	boolean
+expression	26	84	37	Step	number
+expression	27	84	62	Binary	number
+expression	28	93	12	Binary	boolean
+expression	29	94	18	Binary	boolean
+expression	30	94	32	Binary	number
+expression	31	95	11	Binary	number
+expression	32	101	19	Binary	boolean
+expression	33	101	27	Step	number
+expression	34	101	44	Binary	number
+expression	35	101	49	Binary	number
+signatures	8
+signature	0	8	1	"summed"	Unknown	[("a", Unknown)]
+signature	1	15	1	"grown"	Unknown	[]
+signature	2	27	1	"shrunk"	Unknown	[]
+signature	3	40	1	"spliced"	Unknown	[]
+signature	4	59	1	"past"	Unknown	[]
+signature	5	67	1	"letters"	Unknown	[("s", Unknown)]
+signature	6	80	1	"rows"	Unknown	[("grid", Unknown)]
+signature	7	90	1	"chase"	Unknown	[]

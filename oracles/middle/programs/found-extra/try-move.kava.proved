@@ -1,7 +1,10 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	5	9	Narrowed	string
 declared-fields	0
-bindings	0
+bindings	1
+binding	0	3	7	string
 expressions	0
-signatures	0
+signatures	1
+signature	0	2	1	"f"	Unknown	[("s", Unknown)]

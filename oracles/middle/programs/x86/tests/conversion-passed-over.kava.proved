@@ -3,5 +3,8 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
+expressions	3
+expression	0	6	18	Binary	string
+expression	1	6	36	Call	string
+expression	2	8	17	Binary	string
 signatures	0

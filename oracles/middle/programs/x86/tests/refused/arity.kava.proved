@@ -4,4 +4,5 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	0
-signatures	0
+signatures	1
+signature	0	2	1	"f"	Unknown	[("a", Unknown), ("b", Unknown)]

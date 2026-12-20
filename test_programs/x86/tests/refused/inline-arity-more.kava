@@ -1,8 +1,6 @@
-// refused: the function `more`, instruction 18: a call with 3 arguments to 2 parameters
-// A leaf called in a loop, which Inlining would put in line, with more
-// arguments than its parameters, the third made for its push: as
-// inline-arity-fewer.js, Inlining declines the site and the lowering
-// refuses the call, never a crash.
+// refused: type: `pair` takes 2 parameters, and this call passes 3 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 11, column 24)
+// A call with more arguments than its function's parameters, the third
+// made for its push, which JavaScript would drop: kava refuses it.
 function pair(a, b) {
   return b === undefined ? a : a + b;
 }

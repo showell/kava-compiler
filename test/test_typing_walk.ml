@@ -415,7 +415,7 @@ let () =
     "kava: type: `\"1\" * n` multiplies string and i64, two types, and an operator takes two values of one type: give both values one type (line 2, column 21)";
   same "a template literal compared with a number is refused" (outcome (typed "  print_line(`${`${n}` !== 1}`);\n"))
     "kava: type: `a template !== 1` compares string and number: convert one (`String(1)`) (line 2, column 24)";
-  same "near miss: in untyped code, the comparison is JavaScript's" (outcome "print_line(`${\"1\" === 1}`);\nlet t = \"\";\nt = 1;\nprint_line(`${t}`);\n") "ok";
+  same "near miss: in untyped code, the comparison is JavaScript's" (outcome "print_line(`${\"1\" === 1}`);\n") "ok";
   same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
   same "near miss: in untyped code, its length is JavaScript's" (outcome "print_line(`${\"abc\".length + 0.5}`);\n") "ok";

@@ -2,6 +2,41 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	26	10	number
+binding	1	28	12	number
+binding	2	37	10	number
+binding	3	49	10	number
+binding	4	62	10	number
+expressions	22
+expression	0	7	29	Unary	number
+expression	1	7	40	Unary	number
+expression	2	7	53	Unary	number
+expression	3	7	76	Unary	number
+expression	4	8	54	Unary	number
+expression	5	11	45	Unary	number
+expression	6	12	46	Unary	number
+expression	7	13	24	Unary	number
+expression	8	14	10	Unary	number
+expression	9	14	26	Unary	number
+expression	10	26	19	Binary	boolean
+expression	11	26	33	Step	number
+expression	12	28	21	Binary	boolean
+expression	13	28	38	Step	number
+expression	14	37	19	Binary	boolean
+expression	15	37	33	Step	number
+expression	16	49	19	Binary	boolean
+expression	17	49	35	Step	number
+expression	18	50	9	Binary	boolean
+expression	19	59	9	Binary	boolean
+expression	20	62	19	Binary	boolean
+expression	21	62	36	Step	number
+signatures	8
+signature	0	18	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	19	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	20	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	21	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	22	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	23	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	24	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	58	1	"pick"	Unknown	[("n", Unknown)]

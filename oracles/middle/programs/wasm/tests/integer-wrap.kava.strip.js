@@ -10,5 +10,5 @@ let quotients = "";
 for (const p of pairs) quotients = quotients + " " + Math.floor(p[0] / p[1]);
 console.log(`${quotients}`);
 let h = 0;
-for (let i = 0; i < 1000; i++) h = (h * 31 + i) | 0;
+for (let i = 0; i < 1000; i++) h = (((h) * 31 + (i)) | 0);
 console.log(`${h}`);

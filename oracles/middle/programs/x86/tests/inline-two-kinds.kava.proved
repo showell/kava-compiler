@@ -1,7 +1,20 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	16	16	Narrowed	string
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	12	7	string
+binding	1	14	12	number
+expressions	8
+expression	0	14	21	Binary	boolean
+expression	1	14	33	Binary	number
+expression	2	15	27	Binary	number
+expression	3	19	27	Member	i64
+expression	4	21	54	Call	string
+expression	5	21	69	Binary	boolean
+expression	6	21	81	Binary	boolean
+expression	7	22	51	Member	i64
+signatures	2
+signature	0	6	1	"pair"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	10	1	"main"	Unknown	[]

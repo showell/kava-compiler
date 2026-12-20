@@ -2468,11 +2468,11 @@ let () =
       statements;
     String.concat " " (List.sort compare !found)
   in
-  let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${xs.map((y) => y)[0]}`);\n" in
-  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@71";
-  same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@71";
+  let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${xs.map((y) => y)[0]}`);\n" in
+  same "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@80";
+  same "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@80";
   check "C3 captures: the arrow beside the expect is left" arrow.compilers_tree.captures;
-  let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${xs[0]}`);\n" in
+  let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${xs[0]}`);\n" in
   check "the rules' tree captures: the parser counted the expect's arrow" (rules_tree arrow_only).captures;
   check "near miss: C3 doesn't capture when the only function was the expect's" (not arrow_only.compilers_tree.captures);
   let slot_text (slot : Ast.slot) = match slot with Local _ -> "local" | Global _ -> "global" | Undeclared -> "undeclared" | Unresolved -> "unresolved" in
@@ -2483,11 +2483,11 @@ let () =
   in
   let outcome text = match Kava_program.read ~file:"pin.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
   same "a name bound only inside an expect is no binding outside it"
-    (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nprint_line(`${typeof x}`);\n") "undeclared";
+    (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${typeof x}`);\n") "undeclared";
   same "near miss: the name declared beside the expect is a local"
-    (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nprint_line(`${typeof x}`);\n") "local";
+    (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0) === true;\nprint_line(`${typeof x}`);\n") "local";
   let statement_count text = string_of_int (List.length (read text).compilers_tree.statements) in
-  same "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nprint_line(`${typeof x}`);\n") "2";
+  same "an expect is dropped from the compilers' tree" (statement_count "const x = 1;\nexpect x === 1;\nprint_line(`${typeof x}`);\n") "2";
   same "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nprint_line(`${typeof x}`);\n") "3";
   same "a statement starting right after an expect's `;` is kept"
     (match (read "const a = 1;\nexpect a === 1;print_line(`${a}`);\n").compilers_tree.statements with [ Declare _; Expression (Call _) ] -> "kept" | _ -> "lost")

@@ -2,6 +2,19 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	17	12	number
+binding	1	48	12	number
+expressions	4
+expression	0	17	21	Binary	boolean
+expression	1	17	33	Step	number
+expression	2	48	27	Binary	boolean
+expression	3	48	35	Binary	number
+signatures	7
+signature	0	8	1	"ops"	Unknown	[("program", Unknown), ("places", Unknown)]
+signature	1	15	1	"squares"	Unknown	[("a", Unknown)]
+signature	2	22	1	"divided"	Unknown	[("a", Unknown), ("n", Unknown)]
+signature	3	27	1	"negatives"	Unknown	[("a", Unknown), ("z", Unknown)]
+signature	4	32	1	"written"	Unknown	[("a", Unknown)]
+signature	5	39	1	"pushed"	Unknown	[("a", Unknown)]
+signature	6	45	1	"main"	Unknown	[]

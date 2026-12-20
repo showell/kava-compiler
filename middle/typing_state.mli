@@ -38,6 +38,7 @@ type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
+  inferred_names : (int, Kava_types.shape) Hashtbl.t;
   typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   expect_spans : Edits.span array;
@@ -81,6 +82,7 @@ val start :
   tokens:Tokens.t ->
   classes:Class_table.t ->
   typed_names:(int, Kava_types.shape) Hashtbl.t ->
+  inferred_names:(int, Kava_types.shape) Hashtbl.t ->
   typed_makes:(int, Kava_types.shape) Hashtbl.t ->
   signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
   expect_spans:Edits.span list ->

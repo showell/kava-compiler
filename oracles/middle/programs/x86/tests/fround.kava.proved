@@ -2,6 +2,65 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
+bindings	6
+binding	0	14	7	number
+binding	1	25	7	number
+binding	2	30	5	number
+binding	3	31	10	number
+binding	4	35	5	number
+binding	5	36	10	number
+expressions	53
+expression	0	9	26	Call	number
+expression	1	9	32	Binary	boolean
+expression	2	9	70	Call	number
+expression	3	9	76	Binary	boolean
+expression	4	10	26	Call	number
+expression	5	10	51	Call	number
+expression	6	10	76	Call	number
+expression	7	11	26	Call	number
+expression	8	11	27	Unary	number
+expression	9	11	52	Call	number
+expression	10	11	58	Binary	boolean
+expression	11	14	24	Call	number
+expression	12	14	27	Binary	number
+expression	13	15	19	Binary	boolean
+expression	14	15	41	Call	number
+expression	15	15	44	Binary	number
+expression	16	15	63	Call	number
+expression	17	15	67	Binary	number
+expression	18	16	17	Binary	number
+expression	19	16	30	Call	number
+expression	20	16	31	Unary	number
+expression	21	16	40	Binary	number
+expression	22	16	53	Call	number
+expression	23	20	26	Call	number
+expression	24	20	47	Call	number
+expression	25	20	48	Unary	number
+expression	26	21	26	Call	number
+expression	27	21	50	Binary	boolean
+expression	28	26	26	Call	number
+expression	29	26	34	Binary	boolean
+expression	30	26	58	Call	number
+expression	31	26	80	Call	number
+expression	32	26	90	Binary	number
+expression	33	27	17	Binary	number
+expression	34	27	30	Call	number
+expression	35	27	31	Unary	number
+expression	36	27	53	Call	number
+expression	37	27	69	Binary	boolean
+expression	38	31	19	Binary	boolean
+expression	39	31	25	Step	number
+expression	40	31	44	Binary	number
+expression	41	31	57	Call	number
+expression	42	31	60	Binary	number
+expression	43	36	19	Binary	boolean
+expression	44	36	27	Step	number
+expression	45	36	47	Call	number
+expression	46	36	50	Binary	number
+expression	47	36	63	Call	number
+expression	48	36	66	Binary	number
+expression	49	37	17	Binary	number
+expression	50	37	37	Call	number
+expression	51	37	47	Call	number
+expression	52	37	52	Binary	boolean
 signatures	0

@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	78	19	type: `program >> 6` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`

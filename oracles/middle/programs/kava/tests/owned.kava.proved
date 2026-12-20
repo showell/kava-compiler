@@ -2,6 +2,21 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	20	11	string
+binding	1	21	12	number
+binding	2	24	9	string
+expressions	8
+expression	0	21	21	Binary	boolean
+expression	1	21	26	Step	number
+expression	2	21	37	Binary	string
+expression	3	22	3	Binary	string
+expression	4	23	18	Member	i64
+expression	5	23	46	Call	i64
+expression	6	23	63	Binary	string
+expression	7	26	18	Member	i64
+signatures	4
+signature	0	5	1	"push3"	Unknown	[("xs", Unknown)]
+signature	1	9	1	"total"	Unknown	[("xs", Unknown)]
+signature	2	15	1	"keep"	Unknown	[("list", Unknown)]
+signature	3	19	1	"built"	Unknown	[("n", Unknown)]

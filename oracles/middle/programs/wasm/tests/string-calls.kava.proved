@@ -1,7 +1,30 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	33	40	Narrowed	string
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	16	12	number
+binding	1	32	5	string
+binding	2	33	10	number
+expressions	13
+expression	0	5	20	Binary	string
+expression	1	11	9	Binary	boolean
+expression	2	16	21	Binary	boolean
+expression	3	16	26	Step	number
+expression	4	16	31	Binary	string
+expression	5	20	19	Binary	boolean
+expression	6	23	9	Binary	boolean
+expression	7	24	12	Binary	string
+expression	8	24	18	Binary	string
+expression	9	33	19	Binary	boolean
+expression	10	33	24	Step	number
+expression	11	33	45	Binary	string
+expression	12	34	25	Member	i64
+signatures	6
+signature	0	4	1	"greet"	Unknown	[("name", Unknown)]
+signature	1	7	1	"twice"	Unknown	[("s", Unknown)]
+signature	2	10	1	"repeat"	Unknown	[("s", Unknown), ("n", Unknown)]
+signature	3	14	1	"shout"	Unknown	[("s", Unknown), ("n", Unknown)]
+signature	4	19	1	"longer"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	22	1	"countdown"	Unknown	[("n", Unknown)]

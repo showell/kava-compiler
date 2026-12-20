@@ -2,6 +2,13 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
+bindings	1
+binding	0	40	12	string
 expressions	0
-signatures	0
+signatures	6
+signature	0	4	1	"greet"	Unknown	[("name", Unknown), ("greeting", Unknown), ("punctuation", Unknown)]
+signature	1	10	1	"sum"	Unknown	[("first", Unknown), ("rest", Unknown)]
+signature	2	16	14	"tail"	Unknown	[("items", Unknown)]
+signature	3	18	1	"area"	Unknown	[("width", Unknown), ("height", Unknown)]
+signature	4	22	1	"point"	Unknown	[("x", Unknown), ("y", Unknown), ("scale", Unknown)]
+signature	5	26	14	"swap"	Unknown	[("m", Unknown), ("n", Unknown)]

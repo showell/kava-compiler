@@ -2,6 +2,21 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	9	12	number
+binding	1	15	12	number
+binding	2	19	12	number
+expressions	7
+expression	0	9	21	Binary	boolean
+expression	1	9	37	Step	number
+expression	2	10	18	Binary	boolean
+expression	3	15	21	Binary	boolean
+expression	4	15	30	Step	number
+expression	5	19	21	Binary	boolean
+expression	6	19	37	Step	number
+signatures	5
+signature	0	3	1	"sum"	Unknown	[("items", Unknown)]
+signature	1	8	1	"has"	Unknown	[("items", Unknown), ("wanted", Unknown)]
+signature	2	14	1	"filled"	Unknown	[("items", Unknown), ("count", Unknown)]
+signature	3	18	1	"scale"	Unknown	[("items", Unknown), ("k", Unknown)]
+signature	4	22	1	"main"	Unknown	[]

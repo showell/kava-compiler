@@ -2,6 +2,26 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	9
+binding	0	3	7	number
+binding	1	4	7	string
+binding	2	5	7	number
+binding	3	6	7	number
+binding	4	7	7	string
+binding	5	9	5	number
+binding	6	9	13	number
+binding	7	10	5	number
+binding	8	10	19	number
+expressions	10
+expression	0	17	3	Binary	number
+expression	1	18	3	Binary	number
+expression	2	19	9	Binary	boolean
+expression	3	19	28	Binary	boolean
+expression	4	19	34	Binary	number
+expression	5	19	54	Unary	number
+expression	6	20	9	Binary	boolean
+expression	7	20	28	Binary	boolean
+expression	8	20	34	Binary	number
+expression	9	20	54	Unary	number
+signatures	1
+signature	0	12	1	"frame"	Unknown	[("t", Unknown)]

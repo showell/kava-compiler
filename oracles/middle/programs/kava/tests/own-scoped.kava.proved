@@ -4,4 +4,7 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	0
-signatures	0
+signatures	3
+signature	0	5	1	"count"	Unknown	[("list", Unknown)]
+signature	1	9	1	"sorted"	Unknown	[]
+signature	2	14	1	"handed"	Unknown	[]

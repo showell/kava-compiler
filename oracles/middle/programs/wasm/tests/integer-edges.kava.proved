@@ -2,6 +2,68 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
+bindings	14
+binding	0	7	5	number
+binding	1	9	5	number
+binding	2	11	5	number
+binding	3	15	5	number
+binding	4	16	5	number
+binding	5	22	5	number
+binding	6	28	5	number
+binding	7	29	5	number
+binding	8	35	5	number
+binding	9	36	10	number
+binding	10	40	5	number
+binding	11	41	10	number
+binding	12	45	5	number
+binding	13	46	10	number
+expressions	48
+expression	0	8	19	Binary	number
+expression	1	8	26	Unary	number
+expression	2	8	31	Binary	number
+expression	3	8	38	Unary	number
+expression	4	8	43	Binary	number
+expression	5	8	54	Binary	number
+expression	6	10	20	Binary	number
+expression	7	10	32	Binary	number
+expression	8	10	39	Unary	number
+expression	9	10	45	Binary	number
+expression	10	10	52	Unary	number
+expression	11	10	58	Binary	number
+expression	12	12	20	Binary	number
+expression	13	12	22	Unary	number
+expression	14	12	28	Unary	number
+expression	15	12	31	Binary	number
+expression	16	12	46	Binary	number
+expression	17	12	48	Unary	number
+expression	18	12	51	Binary	number
+expression	19	12	60	Binary	number
+expression	20	14	17	Binary	number
+expression	21	14	27	Unary	number
+expression	22	14	30	Binary	number
+expression	23	14	45	Binary	number
+expression	24	14	57	Binary	number
+expression	25	17	10	Binary	boolean
+expression	26	18	3	Step	number
+expression	27	19	3	Step	number
+expression	28	22	9	Unary	number
+expression	29	23	10	Binary	boolean
+expression	30	23	12	Unary	number
+expression	31	24	3	Binary	number
+expression	32	30	10	Binary	boolean
+expression	33	31	9	Binary	number
+expression	34	32	3	Step	number
+expression	35	36	19	Binary	boolean
+expression	36	36	25	Step	number
+expression	37	37	9	Binary	number
+expression	38	41	19	Binary	boolean
+expression	39	41	25	Step	number
+expression	40	42	10	Binary	number
+expression	41	42	15	Binary	number
+expression	42	42	20	Binary	number
+expression	43	46	19	Binary	boolean
+expression	44	46	24	Step	number
+expression	45	47	15	Binary	number
+expression	46	49	28	Binary	number
+expression	47	49	40	Binary	number
 signatures	0

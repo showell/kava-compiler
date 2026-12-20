@@ -1,7 +1,41 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	38	9	Overflow	i64
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	8
+binding	0	16	5	number
+binding	1	17	5	number
+binding	2	18	5	number
+binding	3	23	7	string
+binding	4	30	5	string
+binding	5	35	5	i64
+binding	6	36	10	number
+binding	7	37	9	string
+expressions	23
+expression	0	13	14	Binary	string
+expression	1	13	18	Binary	string
+expression	2	17	9	Unary	number
+expression	3	21	16	Binary	string
+expression	4	21	20	Binary	string
+expression	5	22	16	Binary	string
+expression	6	22	21	Binary	number
+expression	7	22	26	Binary	string
+expression	8	23	18	Binary	string
+expression	9	24	20	Binary	string
+expression	10	25	17	Binary	string
+expression	11	26	21	Binary	string
+expression	12	26	26	Binary	string
+expression	13	28	40	Binary	number
+expression	14	31	1	Binary	string
+expression	15	32	1	Binary	string
+expression	16	33	1	Binary	string
+expression	17	36	19	Binary	boolean
+expression	18	36	26	Step	number
+expression	19	37	23	Binary	number
+expression	20	37	32	Binary	string
+expression	21	38	9	Binary	i64
+expression	22	38	12	Member	i64
+signatures	2
+signature	0	8	1	"label"	Unknown	[("n", Unknown)]
+signature	1	12	1	"inner"	Unknown	[("k", Unknown)]

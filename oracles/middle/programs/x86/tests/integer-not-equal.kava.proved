@@ -2,6 +2,45 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	10	7	number
+binding	1	11	7	number
+binding	2	12	7	number
+binding	3	13	7	number
+binding	4	14	12	number
+binding	5	28	12	number
+expressions	32
+expression	0	14	21	Binary	boolean
+expression	1	14	26	Step	number
+expression	2	15	11	Binary	boolean
+expression	3	15	28	Binary	number
+expression	4	17	17	Binary	number
+expression	5	17	22	Binary	number
+expression	6	17	27	Binary	number
+expression	7	18	19	Binary	number
+expression	8	20	11	Binary	boolean
+expression	9	20	30	Binary	number
+expression	10	21	22	Binary	number
+expression	11	21	27	Binary	number
+expression	12	21	32	Binary	number
+expression	13	22	11	Binary	boolean
+expression	14	22	34	Binary	number
+expression	15	23	26	Binary	number
+expression	16	23	32	Binary	number
+expression	17	23	37	Binary	number
+expression	18	23	42	Binary	number
+expression	19	23	47	Binary	number
+expression	20	24	11	Binary	boolean
+expression	21	24	32	Binary	number
+expression	22	24	37	Binary	number
+expression	23	24	42	Binary	number
+expression	24	25	24	Binary	number
+expression	25	28	16	Unary	number
+expression	26	28	22	Binary	boolean
+expression	27	28	27	Step	number
+expression	28	29	11	Binary	boolean
+expression	29	29	15	Unary	number
+expression	30	30	22	Binary	number
+expression	31	30	27	Binary	number
+signatures	1
+signature	0	8	1	"main"	Unknown	[]

@@ -1,7 +1,30 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	28	35	Stepped(Increment, Postfix)	i64
 declared-fields	0
-bindings	0
-expressions	0
+bindings	5
+binding	0	4	10	number
+binding	1	28	10	i64
+binding	2	37	10	number
+binding	3	38	12	number
+binding	4	42	10	number
+expressions	17
+expression	0	4	19	Binary	boolean
+expression	1	4	24	Step	number
+expression	2	4	39	Binary	number
+expression	3	24	36	Binary	boolean
+expression	4	24	59	Binary	boolean
+expression	5	28	19	Binary	boolean
+expression	6	28	26	Member	i64
+expression	7	28	35	Step	i64
+expression	8	30	17	Binary	boolean
+expression	9	34	65	Member	i64
+expression	10	37	19	Binary	boolean
+expression	11	37	34	Step	number
+expression	12	38	21	Binary	boolean
+expression	13	38	39	Step	number
+expression	14	42	19	Binary	boolean
+expression	15	42	24	Step	number
+expression	16	42	60	Binary	string
 signatures	0

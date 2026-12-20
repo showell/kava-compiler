@@ -3,5 +3,14 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	6
+expression	0	7	24	Binary	boolean
+expression	1	9	13	Binary	boolean
+expression	2	18	24	Binary	boolean
+expression	3	23	24	Binary	boolean
+expression	4	24	15	Binary	boolean
+expression	5	25	15	Binary	boolean
+signatures	3
+signature	0	6	1	"blend"	Unknown	[("px", Unknown), ("row", Unknown), ("from", Unknown), ("to", Unknown), ("add", Unknown)]
+signature	1	17	1	"fill"	Unknown	[("px", Unknown), ("row", Unknown), ("from", Unknown), ("to", Unknown), ("v", Unknown)]
+signature	2	21	1	"first_over"	Unknown	[("px", Unknown), ("from", Unknown), ("to", Unknown), ("limit", Unknown)]

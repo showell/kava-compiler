@@ -2,6 +2,14 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
+bindings	2
+binding	0	4	5	string
+binding	1	5	10	number
+expressions	6
+expression	0	5	19	Binary	boolean
+expression	1	5	27	Step	number
+expression	2	6	3	Binary	string
+expression	3	8	18	Member	i64
+expression	4	8	33	Binary	boolean
+expression	5	8	41	Binary	string
 signatures	0

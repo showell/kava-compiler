@@ -2,6 +2,23 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	4	7	string
+binding	1	5	12	number
+binding	2	14	12	number
+expressions	12
+expression	0	5	21	Binary	boolean
+expression	1	5	37	Step	number
+expression	2	6	11	Binary	boolean
+expression	3	6	22	Binary	string
+expression	4	7	11	Binary	string
+expression	5	14	21	Binary	boolean
+expression	6	14	26	Step	number
+expression	7	14	44	Binary	string
+expression	8	21	20	Member	i64
+expression	9	23	24	Binary	boolean
+expression	10	23	46	Binary	boolean
+expression	11	23	68	Binary	boolean
+signatures	2
+signature	0	3	1	"joined"	Unknown	[("words", Unknown), ("gap", Unknown)]
+signature	1	12	1	"upto"	Unknown	[("n", Unknown)]

@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	3	1	type: `1` is an integer literal, and `flag` is boolean, the type its declaration at line 2 gave it: write the value to a local of its own

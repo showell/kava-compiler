@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	31	30	type: `quiet` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `quiet` and give it its result's type

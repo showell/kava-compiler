@@ -2,6 +2,56 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	3	7	string
+binding	1	4	7	string
+binding	2	10	5	string
+binding	3	11	10	number
+binding	4	18	5	string
+binding	5	32	10	number
+expressions	42
+expression	0	5	21	Binary	string
+expression	1	5	28	Binary	string
+expression	2	5	35	Binary	string
+expression	3	6	19	Binary	string
+expression	4	6	23	Binary	string
+expression	5	6	36	Binary	string
+expression	6	6	49	Binary	string
+expression	7	6	61	Binary	string
+expression	8	6	68	Binary	string
+expression	9	6	75	Binary	string
+expression	10	7	39	Member	i64
+expression	11	11	19	Binary	boolean
+expression	12	11	24	Step	number
+expression	13	12	3	Binary	string
+expression	14	12	10	Binary	string
+expression	15	14	21	Member	i64
+expression	16	14	34	Binary	boolean
+expression	17	14	56	Binary	boolean
+expression	18	15	21	Binary	boolean
+expression	19	15	40	Binary	boolean
+expression	20	15	58	Binary	boolean
+expression	21	15	74	Binary	boolean
+expression	22	15	88	Binary	boolean
+expression	23	16	23	Binary	boolean
+expression	24	16	41	Binary	boolean
+expression	25	16	56	Binary	boolean
+expression	26	16	70	Binary	boolean
+expression	27	16	84	Binary	boolean
+expression	28	16	99	Binary	boolean
+expression	29	20	5	Unary	boolean
+expression	30	21	15	Unary	boolean
+expression	31	21	21	Unary	boolean
+expression	32	21	22	Unary	boolean
+expression	33	21	28	Unary	boolean
+expression	34	21	37	Unary	boolean
+expression	35	23	15	Binary	string
+expression	36	27	9	Binary	boolean
+expression	37	30	45	Binary	boolean
+expression	38	30	62	Binary	boolean
+expression	39	32	19	Binary	boolean
+expression	40	32	24	Step	number
+expression	41	33	17	Binary	string
+signatures	2
+signature	0	22	1	"shout"	Unknown	[("text", Unknown)]
+signature	1	26	1	"pick"	Unknown	[("n", Unknown)]

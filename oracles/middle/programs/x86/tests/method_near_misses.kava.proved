@@ -2,6 +2,23 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	44	10	number
+expressions	3
+expression	0	44	19	Binary	boolean
+expression	1	44	24	Step	number
+expression	2	89	40	Binary	string
+signatures	13
+signature	0	6	3	""	Unknown	[("this", Unknown), ("name", Unknown), ("balance", Unknown)]
+signature	1	11	3	"deposit"	Unknown	[("this", Unknown), ("amount", Unknown)]
+signature	2	16	3	"describe"	Unknown	[("this", Unknown)]
+signature	3	20	3	"pair"	Unknown	[("this", Unknown), ("a", Unknown), ("b", Unknown)]
+signature	4	26	3	""	Unknown	[("this", Unknown), ("name", Unknown), ("balance", Unknown), ("rate", Unknown)]
+signature	5	32	3	"deposit"	Unknown	[("this", Unknown), ("amount", Unknown)]
+signature	6	38	1	""	Unknown	[("this", Unknown), ("#arguments", Unknown)]
+signature	7	51	26	"deposit"	Unknown	[("amount", Unknown)]
+signature	8	51	62	"describe"	Unknown	[]
+signature	9	69	1	"counterClass"	Unknown	[("step", Unknown)]
+signature	10	71	5	""	Unknown	[("this", Unknown)]
+signature	11	74	5	"bump"	Unknown	[("this", Unknown)]
+signature	12	89	13	""	Unknown	[("amount", Unknown)]

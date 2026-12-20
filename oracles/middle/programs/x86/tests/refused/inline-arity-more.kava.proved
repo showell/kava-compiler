@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	11	24	type: `pair` takes 2 parameters, and this call passes 3 arguments: pass exactly one for each parameter (JavaScript would drop the rest)

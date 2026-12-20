@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	29	3	type: `b = c` is a value with no known type, and `b` is an array written with no type (number[]), the type its declaration at line 27 gave it: write the value to a local of its own

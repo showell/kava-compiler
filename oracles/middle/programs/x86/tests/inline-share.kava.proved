@@ -3,5 +3,12 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	4
+expression	0	11	9	Binary	boolean
+expression	1	12	9	Binary	boolean
+expression	2	13	9	Binary	boolean
+expression	3	14	9	Binary	boolean
+signatures	3
+signature	0	9	1	"mid"	Unknown	[("x", Unknown)]
+signature	1	18	1	"spread"	Unknown	[]
+signature	2	45	1	"main"	Unknown	[]

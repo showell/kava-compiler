@@ -3,5 +3,10 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	3
+expression	0	8	35	Unary	string
+expression	1	15	15	Unary	string
+expression	2	17	41	Unary	string
+signatures	2
+signature	0	9	1	""	Unknown	[("this", Unknown)]
+signature	1	10	3	"toString"	Unknown	[("this", Unknown)]

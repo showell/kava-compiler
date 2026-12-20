@@ -2,6 +2,16 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	24	5	number
+binding	1	25	10	number
+expressions	5
+expression	0	25	14	Unary	number
+expression	1	25	20	Binary	boolean
+expression	2	25	25	Step	number
+expression	3	25	36	Binary	number
+expression	4	26	22	Binary	number
+signatures	3
+signature	0	6	1	"blend"	Unknown	[("s", Unknown), ("d", Unknown), ("keep", Unknown)]
+signature	1	9	1	"less"	Unknown	[("s", Unknown), ("d", Unknown), ("keep", Unknown)]
+signature	2	12	1	"wide"	Unknown	[("s", Unknown), ("d", Unknown), ("k", Unknown)]

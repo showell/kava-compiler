@@ -2,6 +2,74 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	15
+binding	0	20	12	number
+binding	1	23	12	number
+binding	2	26	12	number
+binding	3	33	12	number
+binding	4	41	12	number
+binding	5	54	12	number
+binding	6	66	12	number
+binding	7	77	12	number
+binding	8	88	12	number
+binding	9	101	7	string
+binding	10	102	12	number
+binding	11	110	7	string
+binding	12	111	12	number
+binding	13	123	12	number
+binding	14	136	12	number
+expressions	39
+expression	0	20	21	Binary	boolean
+expression	1	20	26	Step	number
+expression	2	20	42	Binary	string
+expression	3	23	21	Binary	boolean
+expression	4	23	26	Step	number
+expression	5	26	21	Binary	boolean
+expression	6	26	26	Step	number
+expression	7	33	21	Binary	boolean
+expression	8	33	26	Step	number
+expression	9	41	21	Binary	boolean
+expression	10	41	26	Step	number
+expression	11	43	11	Binary	boolean
+expression	12	43	22	Binary	boolean
+expression	13	54	21	Binary	boolean
+expression	14	54	26	Step	number
+expression	15	56	11	Binary	number
+expression	16	56	15	Binary	boolean
+expression	17	66	21	Binary	boolean
+expression	18	66	26	Step	number
+expression	19	77	21	Binary	boolean
+expression	20	77	26	Step	number
+expression	21	88	21	Binary	boolean
+expression	22	88	26	Step	number
+expression	23	102	21	Binary	boolean
+expression	24	102	26	Step	number
+expression	25	103	11	Binary	string
+expression	26	103	22	Binary	string
+expression	27	103	28	Binary	string
+expression	28	111	21	Binary	boolean
+expression	29	111	26	Step	number
+expression	30	112	11	Binary	string
+expression	31	112	22	Binary	string
+expression	32	112	28	Binary	string
+expression	33	113	11	Binary	boolean
+expression	34	123	21	Binary	boolean
+expression	35	123	26	Step	number
+expression	36	126	11	Binary	boolean
+expression	37	136	21	Binary	boolean
+expression	38	136	26	Step	number
+signatures	14
+signature	0	11	3	""	Unknown	[("this", Unknown), ("n", Unknown)]
+signature	1	19	1	"addKey"	Unknown	[("st", Unknown), ("i", Unknown)]
+signature	2	22	1	"addIndex"	Unknown	[("st", Unknown), ("i", Unknown)]
+signature	3	25	1	"writeOnly"	Unknown	[("st", Unknown), ("i", Unknown)]
+signature	4	31	1	"pure"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	39	1	"withAdd"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	6	52	1	"withIndex"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	7	64	1	"withWrites"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	8	75	1	"withPure"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	9	86	1	"withUnknown"	Unknown	[("st", Unknown), ("f", Unknown), ("n", Unknown)]
+signature	10	100	1	"reads"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	11	109	1	"gains"	Unknown	[("st", Unknown), ("n", Unknown)]
+signature	12	121	1	"rebound"	Unknown	[("st", Unknown), ("other", Unknown), ("n", Unknown)]
+signature	13	133	1	"local"	Unknown	[("n", Unknown)]

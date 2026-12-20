@@ -2,6 +2,11 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	10	7	number
+expressions	3
+expression	0	11	12	Binary	boolean
+expression	1	14	13	Binary	boolean
+expression	2	16	11	Binary	number
+signatures	1
+signature	0	7	1	"weighted"	Unknown	[("st", Unknown), ("extra", Unknown)]

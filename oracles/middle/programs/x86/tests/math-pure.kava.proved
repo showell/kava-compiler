@@ -2,6 +2,26 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	14	12	number
+binding	1	20	12	number
+binding	2	33	12	number
+expressions	10
+expression	0	8	108	Call	number
+expression	1	8	109	Unary	number
+expression	2	14	21	Binary	boolean
+expression	3	14	33	Step	number
+expression	4	20	21	Binary	boolean
+expression	5	20	33	Step	number
+expression	6	27	20	Binary	boolean
+expression	7	33	21	Binary	boolean
+expression	8	33	33	Step	number
+expression	9	42	24	Binary	boolean
+signatures	7
+signature	0	6	1	"walked"	Unknown	[("places", Unknown), ("program", Unknown)]
+signature	1	12	1	"counted"	Unknown	[("a", Unknown)]
+signature	2	18	1	"shadowedParameter"	Unknown	[("Math", Unknown), ("a", Unknown)]
+signature	3	24	1	"shadowedLocal"	Unknown	[("a", Unknown)]
+signature	4	26	5	"floor"	Unknown	[("x", Unknown)]
+signature	5	37	1	"main"	Unknown	[]
+signature	6	41	5	"floor"	Unknown	[("x", Unknown)]

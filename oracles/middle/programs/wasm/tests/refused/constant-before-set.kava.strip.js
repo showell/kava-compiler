@@ -1,4 +1,4 @@
-// refused: not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 3, column 10)
+// refused: not compiled yet: a value returned from a function with no result type (line 2, column 1)
 function f() {
   return K;
 }

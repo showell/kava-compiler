@@ -3,5 +3,6 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
+expressions	1
+expression	0	5	44	Call	number
 signatures	0

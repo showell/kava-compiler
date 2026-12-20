@@ -2,6 +2,21 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	4
+binding	0	6	12	number
+binding	1	8	14	number
+binding	2	29	10	number
+binding	3	31	12	number
+expressions	10
+expression	0	6	21	Binary	boolean
+expression	1	6	29	Step	number
+expression	2	8	23	Binary	boolean
+expression	3	8	31	Step	number
+expression	4	29	19	Binary	boolean
+expression	5	29	24	Step	number
+expression	6	31	21	Binary	boolean
+expression	7	31	27	Step	number
+expression	8	31	50	Binary	number
+expression	9	31	55	Binary	number
+signatures	1
+signature	0	4	1	"grid"	Unknown	[("rows", Unknown), ("cols", Unknown)]

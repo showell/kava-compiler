@@ -2,6 +2,53 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	10
+binding	0	16	12	number
+binding	1	31	12	number
+binding	2	45	12	number
+binding	3	56	12	number
+binding	4	68	7	string
+binding	5	69	12	number
+binding	6	78	12	number
+binding	7	93	12	number
+binding	8	104	12	number
+binding	9	105	14	number
+expressions	27
+expression	0	16	21	Binary	boolean
+expression	1	16	26	Step	number
+expression	2	17	20	Binary	number
+expression	3	31	21	Binary	boolean
+expression	4	31	26	Step	number
+expression	5	33	11	Binary	boolean
+expression	6	33	24	Binary	string
+expression	7	34	11	Binary	boolean
+expression	8	45	21	Binary	boolean
+expression	9	45	26	Step	number
+expression	10	47	11	Binary	string
+expression	11	47	16	Binary	number
+expression	12	56	21	Binary	boolean
+expression	13	56	26	Step	number
+expression	14	69	21	Binary	boolean
+expression	15	69	26	Step	number
+expression	16	69	37	Binary	string
+expression	17	78	21	Binary	boolean
+expression	18	78	26	Step	number
+expression	19	81	11	Binary	boolean
+expression	20	89	9	Binary	string
+expression	21	93	21	Binary	boolean
+expression	22	93	26	Step	number
+expression	23	104	21	Binary	boolean
+expression	24	104	26	Step	number
+expression	25	105	23	Binary	boolean
+expression	26	105	28	Step	number
+signatures	10
+signature	0	8	3	""	Unknown	[("this", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	1	15	1	"walk"	Unknown	[("p", Unknown), ("n", Unknown)]
+signature	2	30	1	"grown"	Unknown	[("p", Unknown), ("q", Unknown), ("n", Unknown)]
+signature	3	44	1	"many"	Unknown	[("p", Unknown), ("n", Unknown)]
+signature	4	55	1	"both"	Unknown	[("p", Unknown), ("a", Unknown), ("n", Unknown)]
+signature	5	67	1	"read"	Unknown	[("v", Unknown), ("n", Unknown)]
+signature	6	75	1	"alternate"	Unknown	[("p", Unknown), ("q", Unknown), ("n", Unknown)]
+signature	7	88	1	"addField"	Unknown	[("p", Unknown), ("i", Unknown)]
+signature	8	91	1	"called"	Unknown	[("p", Unknown), ("n", Unknown)]
+signature	9	103	1	"nested"	Unknown	[("p", Unknown), ("n", Unknown)]

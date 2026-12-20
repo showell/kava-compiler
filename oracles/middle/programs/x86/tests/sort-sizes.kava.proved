@@ -2,6 +2,29 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	10	12	number
+binding	1	20	9	boolean
+binding	2	21	14	number
+expressions	13
+expression	0	10	21	Binary	boolean
+expression	1	10	26	Step	number
+expression	2	21	23	Binary	boolean
+expression	3	21	40	Step	number
+expression	4	22	20	Binary	number
+expression	5	22	27	Binary	boolean
+expression	6	22	55	Binary	number
+expression	7	22	62	Binary	boolean
+expression	8	24	64	Binary	string
+expression	9	24	70	Binary	string
+expression	10	28	46	Binary	boolean
+expression	11	31	46	Binary	boolean
+expression	12	31	59	Binary	boolean
+signatures	7
+signature	0	7	1	"made"	Unknown	[("n", Unknown), ("seed", Unknown)]
+signature	1	19	31	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	24	53	""	Unknown	[("p", Unknown)]
+signature	3	28	32	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	29	31	""	Unknown	[("p", Unknown)]
+signature	5	30	32	""	Unknown	[("p", Unknown)]
+signature	6	31	33	""	Unknown	[("a", Unknown), ("b", Unknown)]

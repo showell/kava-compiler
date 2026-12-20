@@ -946,8 +946,13 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
       State.refused state (place ()) (Typing_texts.misspelled_operand_refusal ~text:(text ()) shape value);
       unknown (Named (text ())) Refused
     | None -> (
-      let shaped (known : known) = match known with Declared shape -> `Shaped (shape, true) | Plain shape -> `Shaped (shape, false) | Literal -> `Literally | _ -> `Shapeless in
-      let left_shape = shaped left_known and right_shape = shaped right_known in
+      let is_literal_local operand (known : known) : bool =
+        match (known, operand_code operand) with Unknown { why = Starts_as_literal; _ }, Some (Ast.Name _) -> true | _ -> false
+      in
+      let shaped operand (known : known) =
+        match known with Declared shape -> `Shaped (shape, true) | Plain shape -> `Shaped (shape, false) | Literal -> `Literally | _ when is_literal_local operand known -> `Literally | _ -> `Shapeless
+      in
+      let left_shape = shaped left left_known and right_shape = shaped right right_known in
       let operands =
         match (left_shape, right_shape) with
         | `Shaped (one, one_declared), `Shaped (other, other_declared) -> (
@@ -1853,9 +1858,14 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
    | _ -> ());
   match declarator.pattern with
   | Leaf (To_name (local, Local { binding = variable; _ }, at)) -> (
-    match Hashtbl.find_opt state.typed_names at.offset with
-    | Some shape -> (
-      State.bound state variable (Typed shape);
+    let held =
+      match Hashtbl.find_opt state.typed_names at.offset with
+      | Some shape -> Some (shape, State.Typed shape)
+      | None -> Option.map (fun shape -> (shape, State.Local (Declared shape))) (Hashtbl.find_opt state.inferred_names at.offset)
+    in
+    match held with
+    | Some (shape, bound) -> (
+      State.bound state variable bound;
       match declarator.init with
       | Some value -> place_held ~is_key_place:false state ~code:value ~place:("`" ^ local ^ "`") ~shape
       | None -> State.refused state at (Typing_texts.valueless_refusal local shape))

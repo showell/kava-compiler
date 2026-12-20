@@ -2,6 +2,58 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	13
+binding	0	9	7	number
+binding	1	10	12	number
+binding	2	16	7	number
+binding	3	17	12	number
+binding	4	23	7	number
+binding	5	24	12	number
+binding	6	31	7	number
+binding	7	32	7	number
+binding	8	33	7	number
+binding	9	34	12	number
+binding	10	49	7	number
+binding	11	56	7	number
+binding	12	57	12	number
+expressions	32
+expression	0	10	21	Binary	boolean
+expression	1	10	26	Step	number
+expression	2	11	11	Binary	boolean
+expression	3	11	41	Step	number
+expression	4	17	21	Binary	boolean
+expression	5	17	27	Step	number
+expression	6	18	12	Binary	boolean
+expression	7	18	22	Binary	boolean
+expression	8	18	32	Binary	boolean
+expression	9	18	39	Step	number
+expression	10	24	21	Binary	boolean
+expression	11	24	34	Step	number
+expression	12	24	50	Step	number
+expression	13	28	16	Binary	boolean
+expression	14	34	21	Binary	boolean
+expression	15	34	34	Step	number
+expression	16	35	26	Step	number
+expression	17	36	11	Binary	number
+expression	18	36	15	Binary	boolean
+expression	19	36	35	Binary	number
+expression	20	36	41	Step	number
+expression	21	37	16	Binary	number
+expression	22	39	17	Binary	number
+expression	23	39	25	Binary	number
+expression	24	39	32	Binary	number
+expression	25	39	38	Binary	number
+expression	26	50	24	Binary	boolean
+expression	27	51	24	Step	number
+expression	28	57	21	Binary	boolean
+expression	29	57	26	Step	number
+expression	30	58	23	Binary	boolean
+expression	31	58	28	Step	number
+signatures	7
+signature	0	8	1	"bounded"	Unknown	[("xs", Unknown), ("flag", Unknown), ("n", Unknown)]
+signature	1	15	1	"between"	Unknown	[("lo", Unknown), ("hi", Unknown)]
+signature	2	22	1	"trees"	Unknown	[("xs", Unknown)]
+signature	3	27	1	"odd"	Unknown	[("k", Unknown)]
+signature	4	30	1	"kept"	Unknown	[("xs", Unknown)]
+signature	5	48	1	"guarded"	Unknown	[("xs", Unknown), ("flag", Unknown), ("from", Unknown), ("n", Unknown)]
+signature	6	55	1	"positive"	Unknown	[("ys", Unknown), ("flag", Unknown), ("n", Unknown)]

@@ -1,7 +1,39 @@
 kava-proved 1
 judged	false
-traps	0
+traps	7
+trap	0	6	26	Indexed	-
+trap	1	6	44	Indexed	-
+trap	2	8	26	Indexed	-
+trap	3	8	44	Indexed	-
+trap	4	8	56	Indexed	-
+trap	5	9	26	Indexed	-
+trap	6	12	50	Indexed	-
 declared-fields	0
-bindings	0
-expressions	0
+bindings	1
+binding	0	4	7	Items(string)
+expressions	24
+expression	0	4	21	Member	Items(string)
+expression	1	5	19	Member	i64
+expression	2	6	15	Unary	string
+expression	3	6	26	Index	string
+expression	4	6	33	Unary	string
+expression	5	6	44	Index	string
+expression	6	7	25	Call	Items(string)
+expression	7	7	33	Member	i64
+expression	8	8	21	Call	number
+expression	9	8	26	Index	string
+expression	10	8	31	Binary	number
+expression	11	8	39	Call	number
+expression	12	8	44	Index	string
+expression	13	8	56	Index	string
+expression	14	8	60	Binary	string
+expression	15	9	21	Call	number
+expression	16	9	26	Index	string
+expression	17	10	22	Member	Items(string)
+expression	18	10	28	Binary	boolean
+expression	19	11	10	Call	i64
+expression	20	12	22	Member	Items(string)
+expression	21	12	27	Member	i64
+expression	22	12	45	Member	Items(string)
+expression	23	12	50	Index	string
 signatures	0

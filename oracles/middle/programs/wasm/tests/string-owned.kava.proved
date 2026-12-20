@@ -2,6 +2,130 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	32
+binding	0	12	7	string
+binding	1	19	9	string
+binding	2	20	9	string
+binding	3	27	12	number
+binding	4	28	11	string
+binding	5	48	12	number
+binding	6	49	11	string
+binding	7	60	7	string
+binding	8	61	12	number
+binding	9	62	11	string
+binding	10	64	11	string
+binding	11	74	7	string
+binding	12	75	12	number
+binding	13	77	11	string
+binding	14	86	7	string
+binding	15	87	12	number
+binding	16	89	11	string
+binding	17	96	7	string
+binding	18	97	12	number
+binding	19	100	11	string
+binding	20	107	7	string
+binding	21	108	12	number
+binding	22	111	11	string
+binding	23	120	12	number
+binding	24	121	9	string
+binding	25	123	11	string
+binding	26	133	7	string
+binding	27	134	12	number
+binding	28	135	11	string
+binding	29	147	7	string
+binding	30	148	12	number
+binding	31	159	10	number
+expressions	78
+expression	0	13	32	Binary	string
+expression	1	13	36	Binary	string
+expression	2	19	23	Binary	string
+expression	3	20	20	Binary	string
+expression	4	20	24	Binary	string
+expression	5	20	33	Member	i64
+expression	6	27	21	Binary	boolean
+expression	7	27	26	Step	number
+expression	8	28	23	Binary	string
+expression	9	29	21	Binary	string
+expression	10	30	19	Binary	string
+expression	11	31	20	Member	i64
+expression	12	48	21	Binary	boolean
+expression	13	48	26	Step	number
+expression	14	49	22	Binary	string
+expression	15	51	27	Binary	string
+expression	16	61	21	Binary	boolean
+expression	17	61	26	Step	number
+expression	18	63	5	Binary	string
+expression	19	64	23	Binary	string
+expression	20	65	16	Binary	string
+expression	21	65	23	Member	i64
+expression	22	67	22	Binary	string
+expression	23	75	21	Binary	boolean
+expression	24	75	26	Step	number
+expression	25	76	5	Binary	string
+expression	26	76	12	Binary	number
+expression	27	76	16	Binary	boolean
+expression	28	77	23	Binary	string
+expression	29	78	5	Binary	string
+expression	30	78	15	Member	i64
+expression	31	78	23	Binary	boolean
+expression	32	80	12	Binary	string
+expression	33	87	21	Binary	boolean
+expression	34	87	26	Step	number
+expression	35	88	5	Binary	string
+expression	36	88	12	Binary	number
+expression	37	88	16	Binary	boolean
+expression	38	89	23	Binary	string
+expression	39	90	5	Binary	string
+expression	40	90	15	Member	i64
+expression	41	90	23	Binary	boolean
+expression	42	97	21	Binary	boolean
+expression	43	97	26	Step	number
+expression	44	98	5	Binary	string
+expression	45	99	11	Binary	number
+expression	46	99	15	Binary	boolean
+expression	47	100	23	Binary	string
+expression	48	103	22	Binary	string
+expression	49	108	21	Binary	boolean
+expression	50	108	26	Step	number
+expression	51	109	5	Binary	string
+expression	52	110	11	Binary	number
+expression	53	110	15	Binary	boolean
+expression	54	111	23	Binary	string
+expression	55	120	21	Binary	boolean
+expression	56	120	26	Step	number
+expression	57	122	11	Binary	string
+expression	58	123	23	Binary	string
+expression	59	125	15	Member	i64
+expression	60	125	23	Binary	boolean
+expression	61	134	21	Binary	boolean
+expression	62	134	26	Step	number
+expression	63	135	40	Binary	number
+expression	64	136	16	Member	i64
+expression	65	141	15	Binary	string
+expression	66	141	21	Binary	string
+expression	67	148	21	Binary	boolean
+expression	68	148	29	Step	number
+expression	69	149	16	Binary	string
+expression	70	149	20	Binary	string
+expression	71	149	26	Binary	string
+expression	72	149	30	Binary	number
+expression	73	150	19	Member	i64
+expression	74	151	11	Binary	boolean
+expression	75	153	15	Binary	string
+expression	76	159	19	Binary	boolean
+expression	77	159	25	Step	number
+signatures	14
+signature	0	11	1	"joined"	Unknown	[("a", Unknown)]
+signature	1	18	1	"returned"	Unknown	[("k", Unknown)]
+signature	2	25	1	"stored"	Unknown	[("box", Unknown), ("into", Unknown), ("n", Unknown)]
+signature	3	39	1	"same"	Unknown	[("s", Unknown)]
+signature	4	42	1	"width"	Unknown	[("s", Unknown)]
+signature	5	45	1	"passed"	Unknown	[("n", Unknown)]
+signature	6	58	1	"aliased"	Unknown	[("n", Unknown)]
+signature	7	73	1	"carried"	Unknown	[("n", Unknown)]
+signature	8	85	1	"carriedOut"	Unknown	[("n", Unknown)]
+signature	9	94	1	"carriedPushed"	Unknown	[("n", Unknown)]
+signature	10	105	1	"carriedHanded"	Unknown	[("n", Unknown)]
+signature	11	118	1	"constants"	Unknown	[("n", Unknown)]
+signature	12	131	1	"templates"	Unknown	[("n", Unknown)]
+signature	13	145	1	"broken"	Unknown	[("n", Unknown)]

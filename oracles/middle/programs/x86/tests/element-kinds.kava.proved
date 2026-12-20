@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	typing	116	1	type: `1` is a number, and the string[]'s item is string: type the string[]'s item as `number`

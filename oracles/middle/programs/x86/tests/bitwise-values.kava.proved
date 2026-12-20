@@ -1,7 +1,27 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	35	37	Stepped(Increment, Postfix)	i64
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	35	10	i64
+expressions	10
+expression	0	15	36	Unary	number
+expression	1	15	64	Unary	number
+expression	2	17	27	Unary	number
+expression	3	17	55	Unary	number
+expression	4	18	34	Unary	number
+expression	5	33	29	Unary	number
+expression	6	33	42	Unary	number
+expression	7	35	19	Binary	boolean
+expression	8	35	28	Member	i64
+expression	9	35	37	Step	i64
+signatures	8
+signature	0	7	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	8	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	9	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	10	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	11	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	12	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	13	3	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	44	1	"mask"	Unknown	[("x", Unknown), ("bits", Unknown)]

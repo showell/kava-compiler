@@ -4,4 +4,14 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	0
-signatures	0
+signatures	10
+signature	0	6	15	"noted"	Unknown	[("label", Unknown), ("value", Unknown)]
+signature	1	10	19	"receivers"	Unknown	[("real", Unknown)]
+signature	2	11	15	"tried"	Unknown	[("family", Unknown), ("call", Unknown)]
+signature	3	23	8	"run"	Unknown	[("v", Unknown)]
+signature	4	27	8	"run"	Unknown	[("v", Unknown)]
+signature	5	31	8	"run"	Unknown	[("v", Unknown)]
+signature	6	35	8	"run"	Unknown	[("v", Unknown)]
+signature	7	39	8	"run"	Unknown	[("v", Unknown)]
+signature	8	43	8	"run"	Unknown	[("v", Unknown)]
+signature	9	47	8	"run"	Unknown	[("v", Unknown)]

@@ -2,6 +2,16 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	22	12	number
+expressions	6
+expression	0	8	9	Binary	boolean
+expression	1	9	9	Binary	boolean
+expression	2	14	13	Binary	boolean
+expression	3	22	21	Binary	boolean
+expression	4	22	33	Binary	number
+expression	5	27	23	Binary	number
+signatures	3
+signature	0	7	1	"scaled"	Unknown	[("n", Unknown)]
+signature	1	13	1	"label"	Unknown	[("n", Unknown)]
+signature	2	18	1	"main"	Unknown	[]

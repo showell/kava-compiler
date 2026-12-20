@@ -3,5 +3,11 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	3
+expression	0	5	17	Binary	boolean
+expression	1	8	41	Binary	boolean
+expression	2	10	44	Binary	boolean
+signatures	3
+signature	0	4	1	"quicksort"	Unknown	[("xs", Unknown)]
+signature	1	8	32	""	Unknown	[("x", Unknown)]
+signature	2	10	35	""	Unknown	[("x", Unknown)]

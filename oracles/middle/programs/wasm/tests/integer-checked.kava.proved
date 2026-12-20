@@ -2,6 +2,58 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	11
+binding	0	41	10	number
+binding	1	47	5	number
+binding	2	48	10	number
+binding	3	49	7	number
+binding	4	50	10	number
+binding	5	52	5	number
+binding	6	53	10	number
+binding	7	61	7	number
+binding	8	62	5	number
+binding	9	64	5	number
+binding	10	66	5	number
+expressions	34
+expression	0	41	19	Binary	number
+expression	1	41	23	Binary	boolean
+expression	2	41	39	Binary	number
+expression	3	43	21	Binary	number
+expression	4	48	34	Binary	boolean
+expression	5	48	54	Step	number
+expression	6	48	71	Binary	number
+expression	7	48	76	Binary	number
+expression	8	50	18	Binary	number
+expression	9	50	25	Binary	boolean
+expression	10	50	32	Step	number
+expression	11	50	49	Binary	number
+expression	12	53	14	Unary	number
+expression	13	53	21	Binary	boolean
+expression	14	53	27	Step	number
+expression	15	53	48	Binary	number
+expression	16	53	60	Call	number
+expression	17	53	65	Binary	number
+expression	18	53	73	Binary	number
+expression	19	53	77	Binary	number
+expression	20	53	89	Call	number
+expression	21	53	94	Binary	number
+expression	22	53	102	Binary	number
+expression	23	53	106	Binary	number
+expression	24	61	11	Unary	number
+expression	25	63	5	Unary	number
+expression	26	64	9	Unary	number
+expression	27	65	1	Binary	number
+expression	28	66	9	Unary	number
+expression	29	67	1	Binary	number
+expression	30	69	79	Call	number
+expression	31	69	88	Binary	number
+expression	32	69	98	Binary	number
+expression	33	69	102	Unary	number
+signatures	7
+signature	0	15	1	"wide"	Unknown	[("s", Unknown), ("d", Unknown), ("k", Unknown)]
+signature	1	18	1	"lin"	Unknown	[("r", Unknown), ("w", Unknown), ("c", Unknown)]
+signature	2	21	1	"trunc"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	24	1	"floor"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	27	1	"rem"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	55	1	"negated"	Unknown	[("a", Unknown)]
+signature	6	58	1	"negated32"	Unknown	[("a", Unknown)]

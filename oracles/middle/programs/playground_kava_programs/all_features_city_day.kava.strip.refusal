@@ -1,1 +1,1 @@
-kava: type: this `**` isn't an integer power, since a program with no types holds no i32 or i64: `**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator (line 319, column 40)
+kava: arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, items.length)`, or copy an array with `[...items]` (line 215, column 38)

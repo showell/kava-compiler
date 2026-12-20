@@ -2,6 +2,10 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	6	12	number
+expressions	2
+expression	0	6	21	Binary	boolean
+expression	1	6	26	Step	number
+signatures	1
+signature	0	3	1	"fib_remainder"	Unknown	[("n", Unknown), ("m", Unknown)]

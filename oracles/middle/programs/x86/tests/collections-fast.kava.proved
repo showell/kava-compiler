@@ -2,6 +2,75 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	8
+binding	0	16	12	number
+binding	1	52	10	number
+binding	2	57	10	number
+binding	3	59	10	number
+binding	4	60	9	number
+binding	5	119	5	number
+binding	6	128	10	number
+binding	7	154	10	number
+expressions	38
+expression	0	7	41	Binary	number
+expression	1	16	21	Binary	boolean
+expression	2	16	26	Step	number
+expression	3	40	23	Binary	boolean
+expression	4	40	89	Binary	number
+expression	5	50	21	Binary	boolean
+expression	6	51	24	Binary	boolean
+expression	7	52	19	Binary	boolean
+expression	8	52	25	Step	number
+expression	9	52	38	Binary	number
+expression	10	57	19	Binary	boolean
+expression	11	57	26	Step	number
+expression	12	57	44	Binary	number
+expression	13	59	19	Binary	boolean
+expression	14	59	27	Step	number
+expression	15	60	15	Binary	number
+expression	16	62	9	Binary	boolean
+expression	17	63	9	Binary	number
+expression	18	63	13	Binary	boolean
+expression	19	64	9	Binary	number
+expression	20	64	14	Binary	boolean
+expression	21	64	31	Binary	number
+expression	22	79	21	Binary	string
+expression	23	82	23	Binary	string
+expression	24	82	29	Binary	string
+expression	25	86	14	Binary	boolean
+expression	26	89	23	Binary	string
+expression	27	97	24	Binary	string
+expression	28	99	17	Binary	boolean
+expression	29	108	16	Binary	boolean
+expression	30	110	28	Binary	boolean
+expression	31	115	16	Binary	boolean
+expression	32	122	3	Step	number
+expression	33	128	27	Binary	boolean
+expression	34	128	32	Step	number
+expression	35	154	19	Binary	boolean
+expression	36	154	25	Step	number
+expression	37	155	17	Binary	number
+signatures	23
+signature	0	10	21	"functionKey"	Unknown	[]
+signature	1	15	1	"fill"	Unknown	[("m", Unknown), ("n", Unknown)]
+signature	2	20	1	"probe"	Unknown	[("m", Unknown)]
+signature	3	75	3	""	Unknown	[("this", Unknown)]
+signature	4	78	3	"get"	Unknown	[("this", Unknown), ("k", Unknown)]
+signature	5	81	3	"set"	Unknown	[("this", Unknown), ("k", Unknown), ("v", Unknown)]
+signature	6	85	3	"has"	Unknown	[("this", Unknown), ("k", Unknown)]
+signature	7	88	3	"delete"	Unknown	[("this", Unknown), ("k", Unknown)]
+signature	8	91	3	"add"	Unknown	[("this", Unknown), ("k", Unknown)]
+signature	9	97	8	"get"	Unknown	[("k", Unknown)]
+signature	10	98	8	"set"	Unknown	[("k", Unknown), ("v", Unknown)]
+signature	11	99	8	"has"	Unknown	[("k", Unknown)]
+signature	12	100	11	"delete"	Unknown	[]
+signature	13	101	8	"add"	Unknown	[("k", Unknown)]
+signature	14	106	1	"useAll"	Unknown	[("r", Unknown), ("i", Unknown)]
+signature	15	127	46	"get"	Unknown	[("k", Unknown)]
+signature	16	138	16	""	Unknown	[("x", Unknown)]
+signature	17	138	33	""	Unknown	[("x", Unknown)]
+signature	18	138	50	""	Unknown	[("x", Unknown)]
+signature	19	138	80	""	Unknown	[("x", Unknown)]
+signature	20	139	25	""	Unknown	[("f", Unknown)]
+signature	21	146	3	""	Unknown	[("this", Unknown), ("n", Unknown)]
+signature	22	151	25	""	Unknown	[("x", Unknown)]

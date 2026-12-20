@@ -15,7 +15,7 @@ const PROVED_SECTIONS = {
   {"traps", "trap", 6}, {"declared-fields", "declared-field", 4}, {"bindings", "binding", 5},
   {"expressions", "expression", 6}, {"signatures", "signature", 7},
 }
-const TRAP_TYPES = {i32 = true, i64 = true, number = true, ["-"] = true}
+const TRAP_TYPES = {i32 = true, i64 = true, number = true, string = true, boolean = true, ["-"] = true}
 
 -- The oracle `text` (of `where`) read back, `found_steps` FOUND_STEPS: `{step, judged}`, its step a
 -- refusal's ("" for a program read) and whether a program read is judged
@@ -53,7 +53,7 @@ function proved_oracle_read(text, found_steps, where)
       local item = split(get(ls, at, ""), "\t")
       if item[1] ~= section[2] or #item ~= section[3] or item[2] ~= tostring(i) then fail(bad .. "line " .. at .. " is not `" .. section[2] .. "` " .. i .. " of " .. section[3] .. " fields") end
       if parse_int(item[3]) == nil or parse_int(item[4]) == nil then fail(bad .. "line " .. at .. ": its line and column are no integers") end
-      if section[2] == "trap" and not has_key(TRAP_TYPES, item[6]) then fail(bad .. "line " .. at .. ": a trap's type is no `i32`, `i64`, `number` or `-`") end
+      if section[2] == "trap" and not has_key(TRAP_TYPES, item[6]) then fail(bad .. "line " .. at .. ": a trap's type is no `i32`, `i64`, `number`, `string`, `boolean` or `-`") end
       at = at + 1
     end
   end

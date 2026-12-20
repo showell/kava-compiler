@@ -2,6 +2,84 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	18
+binding	0	10	12	number
+binding	1	19	12	number
+binding	2	24	12	number
+binding	3	32	12	number
+binding	4	33	12	number
+binding	5	35	12	number
+binding	6	45	12	number
+binding	7	50	12	number
+binding	8	58	12	number
+binding	9	72	12	number
+binding	10	74	12	number
+binding	11	85	12	number
+binding	12	102	12	number
+binding	13	113	12	number
+binding	14	115	12	number
+binding	15	117	14	number
+binding	16	119	14	number
+binding	17	123	12	number
+expressions	49
+expression	0	10	21	Binary	boolean
+expression	1	10	33	Step	number
+expression	2	10	56	Binary	number
+expression	3	19	21	Binary	boolean
+expression	4	19	26	Step	number
+expression	5	24	21	Binary	boolean
+expression	6	24	26	Step	number
+expression	7	24	40	Binary	number
+expression	8	32	21	Binary	boolean
+expression	9	32	26	Step	number
+expression	10	33	21	Binary	boolean
+expression	11	33	26	Step	number
+expression	12	33	40	Binary	number
+expression	13	35	21	Binary	boolean
+expression	14	35	26	Step	number
+expression	15	45	21	Binary	boolean
+expression	16	45	26	Step	number
+expression	17	50	21	Binary	boolean
+expression	18	50	26	Step	number
+expression	19	50	42	Binary	number
+expression	20	58	21	Binary	boolean
+expression	21	58	26	Step	number
+expression	22	58	40	Binary	number
+expression	23	72	21	Binary	boolean
+expression	24	72	26	Step	number
+expression	25	72	41	Binary	number
+expression	26	72	45	Binary	boolean
+expression	27	74	21	Binary	boolean
+expression	28	74	26	Step	number
+expression	29	74	46	Binary	string
+expression	30	85	21	Binary	boolean
+expression	31	85	26	Step	number
+expression	32	87	14	Binary	number
+expression	33	102	21	Binary	boolean
+expression	34	102	26	Step	number
+expression	35	113	21	Binary	boolean
+expression	36	113	28	Step	number
+expression	37	115	21	Binary	boolean
+expression	38	115	26	Step	number
+expression	39	117	23	Binary	boolean
+expression	40	117	28	Binary	number
+expression	41	117	33	Binary	number
+expression	42	117	39	Step	number
+expression	43	117	53	Binary	number
+expression	44	119	23	Binary	boolean
+expression	45	119	29	Step	number
+expression	46	123	21	Binary	boolean
+expression	47	123	28	Step	number
+expression	48	123	46	Binary	number
+signatures	11
+signature	0	8	1	"weighed"	Unknown	[("a", Unknown)]
+signature	1	16	1	"interleaved"	Unknown	[("n", Unknown)]
+signature	2	29	1	"aliased"	Unknown	[("n", Unknown)]
+signature	3	41	1	"held"	Unknown	[("n", Unknown)]
+signature	4	57	1	"grow"	Unknown	[("a", Unknown), ("n", Unknown)]
+signature	5	61	1	"passed"	Unknown	[("n", Unknown)]
+signature	6	70	1	"flags"	Unknown	[("n", Unknown)]
+signature	7	83	1	"small"	Unknown	[("n", Unknown)]
+signature	8	97	1	"wide"	Unknown	[("i", Unknown)]
+signature	9	100	1	"objects"	Unknown	[("n", Unknown)]
+signature	10	111	1	"passes"	Unknown	[("n", Unknown)]

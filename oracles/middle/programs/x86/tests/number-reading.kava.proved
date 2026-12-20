@@ -2,6 +2,70 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
+bindings	2
+binding	0	33	5	number
+binding	1	34	10	number
+expressions	62
+expression	0	14	21	Binary	string
+expression	1	14	25	Binary	string
+expression	2	14	40	Call	number
+expression	3	14	52	Call	boolean
+expression	4	16	21	Call	number
+expression	5	16	37	Call	number
+expression	6	16	54	Call	number
+expression	7	16	70	Call	number
+expression	8	17	21	Call	number
+expression	9	17	34	Call	number
+expression	10	17	35	Unary	number
+expression	11	17	50	Call	number
+expression	12	17	65	Call	number
+expression	13	17	72	Binary	number
+expression	14	18	20	Call	boolean
+expression	15	18	34	Call	boolean
+expression	16	18	48	Call	boolean
+expression	17	18	51	Binary	number
+expression	18	18	64	Call	boolean
+expression	19	18	84	Call	boolean
+expression	20	18	99	Call	boolean
+expression	21	19	20	Call	boolean
+expression	22	19	35	Call	boolean
+expression	23	19	48	Call	boolean
+expression	24	19	62	Call	boolean
+expression	25	26	21	Binary	string
+expression	26	26	25	Binary	string
+expression	27	26	42	Call	number
+expression	28	28	23	Call	number
+expression	29	28	45	Call	number
+expression	30	28	69	Call	number
+expression	31	28	93	Call	number
+expression	32	29	23	Call	number
+expression	33	29	44	Call	number
+expression	34	29	66	Call	number
+expression	35	29	87	Call	number
+expression	36	30	23	Call	number
+expression	37	30	44	Call	number
+expression	38	30	64	Call	number
+expression	39	30	84	Call	number
+expression	40	31	23	Call	number
+expression	41	31	46	Call	number
+expression	42	31	69	Call	number
+expression	43	31	92	Call	number
+expression	44	32	23	Call	number
+expression	45	32	45	Call	number
+expression	46	32	73	Call	number
+expression	47	32	95	Call	number
+expression	48	34	19	Binary	boolean
+expression	49	34	24	Step	number
+expression	50	35	25	Call	number
+expression	51	35	49	Call	number
+expression	52	35	53	Binary	string
+expression	53	35	66	Call	boolean
+expression	54	35	75	Call	number
+expression	55	36	17	Binary	number
+expression	56	38	21	Call	string
+expression	57	38	36	Call	string
+expression	58	38	52	Call	string
+expression	59	38	67	Call	string
+expression	60	38	83	Call	string
+expression	61	38	97	Call	string
 signatures	0

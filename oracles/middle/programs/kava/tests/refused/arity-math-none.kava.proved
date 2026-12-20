@@ -1,2 +1,2 @@
 kava-proved 1
-refused	arity	5	25	arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those
+refused	typing	5	25	arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those

@@ -1,7 +1,118 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	24	39	Indexed	-
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	20
+binding	0	10	10	number
+binding	1	13	9	string
+binding	2	34	10	number
+binding	3	42	5	number
+binding	4	43	5	number
+binding	5	45	10	number
+binding	6	46	12	number
+binding	7	57	5	number
+binding	8	58	10	number
+binding	9	68	5	string
+binding	10	69	10	number
+binding	11	74	5	number
+binding	12	75	10	number
+binding	13	76	9	string
+binding	14	83	12	string
+binding	15	88	10	number
+binding	16	89	9	string
+binding	17	93	10	number
+binding	18	106	10	number
+binding	19	111	10	number
+expressions	89
+expression	0	10	19	Binary	boolean
+expression	1	10	25	Step	number
+expression	2	10	49	Binary	string
+expression	3	13	21	Binary	string
+expression	4	16	13	Binary	string
+expression	5	16	21	Call	string
+expression	6	17	10	Binary	string
+expression	7	17	18	Binary	string
+expression	8	18	16	Binary	string
+expression	9	18	20	Binary	string
+expression	10	18	33	Call	string
+expression	11	18	42	Member	i64
+expression	12	19	14	Binary	string
+expression	13	19	18	Binary	string
+expression	14	19	40	Member	i64
+expression	15	20	5	ArrayLit	Items(string)
+expression	16	20	20	Call	string
+expression	17	20	29	Call	string
+expression	18	21	14	Binary	string
+expression	19	21	30	Call	string
+expression	20	22	14	Binary	string
+expression	21	22	30	Call	string
+expression	22	22	44	Call	string
+expression	23	23	14	Binary	string
+expression	24	24	14	Binary	string
+expression	25	24	18	Binary	string
+expression	26	24	34	Call	Items(string)
+expression	27	24	39	Index	string
+expression	28	34	19	Binary	boolean
+expression	29	34	35	Step	number
+expression	30	35	15	Binary	number
+expression	31	35	19	Binary	boolean
+expression	32	38	12	Binary	number
+expression	33	45	27	Binary	boolean
+expression	34	45	32	Step	number
+expression	35	46	21	Binary	boolean
+expression	36	46	37	Step	number
+expression	37	48	20	Binary	boolean
+expression	38	48	46	Binary	boolean
+expression	39	48	52	Binary	number
+expression	40	48	58	Step	number
+expression	41	49	12	Step	number
+expression	42	58	20	Binary	boolean
+expression	43	58	26	Step	number
+expression	44	60	9	Unary	boolean
+expression	45	60	22	Unary	boolean
+expression	46	60	40	Binary	boolean
+expression	47	60	55	Step	number
+expression	48	69	19	Binary	boolean
+expression	49	69	26	Step	number
+expression	50	72	3	Binary	string
+expression	51	72	34	Binary	number
+expression	52	72	39	Binary	number
+expression	53	75	19	Binary	boolean
+expression	54	75	26	Step	number
+expression	55	76	21	Binary	string
+expression	56	76	28	Binary	string
+expression	57	76	40	Call	string
+expression	58	76	46	Binary	number
+expression	59	77	25	Binary	boolean
+expression	60	77	49	Binary	boolean
+expression	61	77	56	Step	number
+expression	62	84	57	Call	string
+expression	63	88	19	Binary	boolean
+expression	64	88	26	Step	number
+expression	65	89	19	Call	string
+expression	66	89	22	Binary	number
+expression	67	93	19	Binary	boolean
+expression	68	93	25	Step	number
+expression	69	93	49	Binary	string
+expression	70	93	69	Call	string
+expression	71	94	83	Call	string
+expression	72	98	21	Call	string
+expression	73	99	22	Call	string
+expression	74	100	57	Binary	string
+expression	75	100	66	Binary	string
+expression	76	100	120	Call	string
+expression	77	100	132	Call	string
+expression	78	106	19	Binary	boolean
+expression	79	106	25	Step	number
+expression	80	106	41	Binary	string
+expression	81	108	12	Binary	string
+expression	82	111	19	Binary	boolean
+expression	83	111	26	Step	number
+expression	84	111	52	Binary	string
+expression	85	111	62	Call	string
+expression	86	111	72	Binary	string
+expression	87	111	76	Member	i64
+expression	88	112	35	Binary	string
+signatures	1
+signature	0	12	1	"ways"	Unknown	[("i", Unknown)]

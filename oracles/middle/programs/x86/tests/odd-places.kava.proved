@@ -3,5 +3,24 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
+expressions	19
+expression	0	7	27	Unary	number
+expression	1	7	50	Unary	number
+expression	2	7	63	Unary	number
+expression	3	10	92	Call	string
+expression	4	10	114	Call	string
+expression	5	11	21	Binary	string
+expression	6	11	36	Call	string
+expression	7	11	40	Binary	string
+expression	8	11	66	Call	number
+expression	9	19	27	Call	string
+expression	10	19	54	Call	string
+expression	11	19	55	Unary	number
+expression	12	20	27	Unary	number
+expression	13	22	27	Call	string
+expression	14	22	52	Call	number
+expression	15	22	73	Call	string
+expression	16	22	99	Call	string
+expression	17	23	55	Call	string
+expression	18	23	81	Call	number
 signatures	0

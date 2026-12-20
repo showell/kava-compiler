@@ -3,5 +3,10 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	1
+expression	0	10	42	Binary	boolean
+signatures	4
+signature	0	7	56	""	Unknown	[("k", Unknown), ("v", Unknown)]
+signature	1	9	1	"best"	Unknown	[("first", Unknown), ("rest", Unknown), ("key", Unknown)]
+signature	2	10	22	""	Unknown	[("top", Unknown), ("x", Unknown)]
+signature	3	12	30	""	Unknown	[("score", Unknown)]

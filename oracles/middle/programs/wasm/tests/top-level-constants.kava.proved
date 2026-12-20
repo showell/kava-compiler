@@ -2,6 +2,22 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	4
+binding	0	5	7	number
+binding	1	6	7	number
+binding	2	7	7	string
+binding	3	9	5	number
+expressions	6
+expression	0	6	21	Binary	number
+expression	1	31	9	Binary	boolean
+expression	2	36	19	Binary	string
+expression	3	36	29	Binary	string
+expression	4	36	35	Member	i64
+expression	5	36	43	Binary	string
+signatures	6
+signature	0	11	1	"scaled"	Unknown	[("x", Unknown)]
+signature	1	15	1	"shadowed"	Unknown	[("LIMIT", Unknown)]
+signature	2	19	1	"sum_places"	Unknown	[]
+signature	3	25	1	"grown"	Unknown	[]
+signature	4	30	1	"outer"	Unknown	[("n", Unknown)]
+signature	5	35	1	"named"	Unknown	[]

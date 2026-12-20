@@ -3,5 +3,8 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	2
+expression	0	6	36	Binary	boolean
+expression	1	6	50	Binary	boolean
+signatures	1
+signature	0	2	1	"f"	Unknown	[("n", Unknown)]

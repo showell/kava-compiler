@@ -1,0 +1,1 @@
+kava: type: `i & 7` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 15, column 15)

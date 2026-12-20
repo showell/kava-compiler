@@ -2,6 +2,9 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
+bindings	2
+binding	0	5	9	string
+binding	1	8	7	string
 expressions	0
-signatures	0
+signatures	1
+signature	0	2	1	"keep"	Unknown	[("t", Unknown)]

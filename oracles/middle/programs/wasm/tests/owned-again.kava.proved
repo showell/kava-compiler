@@ -2,6 +2,51 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	8
+binding	0	13	12	number
+binding	1	27	12	number
+binding	2	41	12	number
+binding	3	56	12	number
+binding	4	68	12	number
+binding	5	82	12	number
+binding	6	84	14	number
+binding	7	101	10	number
+expressions	29
+expression	0	13	21	Binary	boolean
+expression	1	13	33	Step	number
+expression	2	13	56	Binary	number
+expression	3	27	21	Binary	boolean
+expression	4	27	26	Step	number
+expression	5	29	17	Binary	number
+expression	6	41	21	Binary	boolean
+expression	7	41	26	Step	number
+expression	8	42	23	Binary	number
+expression	9	44	35	Binary	number
+expression	10	56	21	Binary	boolean
+expression	11	56	29	Step	number
+expression	12	57	18	Binary	number
+expression	13	57	25	Binary	number
+expression	14	59	11	Binary	boolean
+expression	15	68	21	Binary	boolean
+expression	16	68	26	Step	number
+expression	17	69	21	Binary	number
+expression	18	70	11	Binary	number
+expression	19	70	15	Binary	boolean
+expression	20	82	21	Binary	boolean
+expression	21	82	26	Step	number
+expression	22	84	23	Binary	boolean
+expression	23	84	28	Step	number
+expression	24	85	24	Binary	number
+expression	25	101	19	Binary	boolean
+expression	26	101	25	Step	number
+expression	27	102	55	Binary	number
+expression	28	102	85	Binary	number
+signatures	8
+signature	0	11	1	"weighed"	Unknown	[("a", Unknown)]
+signature	1	17	1	"sumPair"	Unknown	[("p", Unknown)]
+signature	2	23	1	"chained"	Unknown	[("n", Unknown)]
+signature	3	38	1	"gathered"	Unknown	[("n", Unknown)]
+signature	4	53	1	"broken"	Unknown	[("n", Unknown)]
+signature	5	65	1	"skipping"	Unknown	[("n", Unknown)]
+signature	6	80	1	"nested"	Unknown	[("n", Unknown)]
+signature	7	94	1	"churn"	Unknown	[("n", Unknown)]

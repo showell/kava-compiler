@@ -2,6 +2,84 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	4
+binding	0	30	7	number
+binding	1	31	7	number
+binding	2	41	5	number
+binding	3	42	10	number
+expressions	72
+expression	0	6	33	Unary	number
+expression	1	6	45	Unary	number
+expression	2	6	57	Unary	number
+expression	3	6	70	Unary	number
+expression	4	6	100	Unary	number
+expression	5	6	130	Unary	number
+expression	6	6	214	Unary	number
+expression	7	18	34	Unary	number
+expression	8	18	74	Unary	number
+expression	9	18	117	Unary	number
+expression	10	18	146	Unary	number
+expression	11	20	31	Binary	boolean
+expression	12	20	53	Binary	boolean
+expression	13	20	76	Binary	boolean
+expression	14	24	25	Call	number
+expression	15	24	26	Unary	number
+expression	16	24	42	Call	number
+expression	17	24	43	Unary	number
+expression	18	24	60	Call	number
+expression	19	24	61	Unary	number
+expression	20	25	24	Call	number
+expression	21	25	25	Unary	number
+expression	22	25	44	Call	number
+expression	23	25	45	Unary	number
+expression	24	25	64	Call	number
+expression	25	25	65	Unary	number
+expression	26	26	24	Call	number
+expression	27	26	25	Unary	number
+expression	28	26	47	Call	number
+expression	29	26	48	Unary	number
+expression	30	26	69	Call	number
+expression	31	27	17	Binary	number
+expression	32	27	28	Call	number
+expression	33	27	29	Unary	number
+expression	34	27	36	Binary	boolean
+expression	35	27	45	Binary	number
+expression	36	27	57	Call	number
+expression	37	27	64	Binary	boolean
+expression	38	27	73	Binary	number
+expression	39	27	85	Call	number
+expression	40	27	86	Unary	number
+expression	41	27	93	Binary	boolean
+expression	42	30	15	Binary	number
+expression	43	31	15	Binary	number
+expression	44	32	25	Call	number
+expression	45	32	31	Binary	boolean
+expression	46	32	45	Call	number
+expression	47	32	63	Call	number
+expression	48	32	69	Binary	boolean
+expression	49	32	90	Call	number
+expression	50	32	91	Unary	number
+expression	51	32	97	Binary	boolean
+expression	52	32	101	Unary	number
+expression	53	32	119	Call	number
+expression	54	32	120	Unary	number
+expression	55	32	126	Binary	boolean
+expression	56	32	130	Unary	number
+expression	57	38	33	Unary	number
+expression	58	38	99	Unary	number
+expression	59	42	25	Binary	boolean
+expression	60	42	33	Step	number
+expression	61	43	17	Binary	number
+expression	62	43	30	Call	number
+expression	63	43	36	Binary	number
+expression	64	43	44	Binary	number
+expression	65	43	49	Binary	number
+expression	66	43	61	Call	number
+expression	67	43	67	Binary	number
+expression	68	43	75	Binary	number
+expression	69	43	86	Call	number
+expression	70	43	92	Binary	number
+expression	71	43	98	Binary	number
+signatures	2
+signature	0	8	1	"rounded"	Unknown	[("n", Unknown)]
+signature	1	35	1	"first"	Unknown	[("xs", Unknown)]

@@ -3,5 +3,14 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
+expressions	9
+expression	0	5	17	Binary	boolean
+expression	1	5	26	Binary	boolean
+expression	2	7	19	Binary	boolean
+expression	3	7	34	Unary	boolean
+expression	4	8	20	Unary	boolean
+expression	5	9	15	Unary	boolean
+expression	6	9	22	Unary	boolean
+expression	7	9	34	Binary	boolean
+expression	8	9	49	Binary	boolean
 signatures	0

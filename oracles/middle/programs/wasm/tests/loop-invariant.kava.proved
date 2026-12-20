@@ -2,6 +2,25 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	7	12	number
+binding	1	8	14	number
+binding	2	14	7	number
+binding	3	23	12	number
+binding	4	28	12	number
+expressions	10
+expression	0	7	21	Binary	boolean
+expression	1	7	29	Step	number
+expression	2	8	23	Binary	boolean
+expression	3	8	32	Step	number
+expression	4	15	12	Binary	boolean
+expression	5	17	5	Step	number
+expression	6	23	21	Binary	boolean
+expression	7	23	26	Step	number
+expression	8	28	21	Binary	boolean
+expression	9	28	26	Step	number
+signatures	4
+signature	0	5	1	"grid"	Unknown	[("rows", Unknown), ("width", Unknown)]
+signature	1	12	1	"sevens"	Unknown	[("k", Unknown), ("n", Unknown)]
+signature	2	21	1	"never"	Unknown	[("a", Unknown), ("b", Unknown), ("n", Unknown)]
+signature	3	26	1	"changing"	Unknown	[("a", Unknown), ("n", Unknown)]

@@ -3,5 +3,16 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	5
+expression	0	32	15	Unary	string
+expression	1	32	31	Unary	string
+expression	2	32	49	Call	string
+expression	3	32	63	Binary	boolean
+expression	4	32	74	Binary	boolean
+signatures	6
+signature	0	4	3	""	Unknown	[("this", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	1	8	3	"plus"	Unknown	[("this", Unknown), ("other", Unknown)]
+signature	2	11	3	"toText"	Unknown	[("this", Unknown)]
+signature	3	14	10	"origin"	Unknown	[]
+signature	4	19	3	""	Unknown	[("this", Unknown), ("name", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	5	23	3	"toText"	Unknown	[("this", Unknown)]

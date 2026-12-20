@@ -2,6 +2,21 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	16	7	boolean
+binding	1	20	5	number
+binding	2	21	10	number
+expressions	7
+expression	0	4	16	Binary	boolean
+expression	1	14	10	Unary	boolean
+expression	2	16	17	Binary	boolean
+expression	3	21	19	Binary	boolean
+expression	4	21	25	Step	number
+expression	5	23	13	Step	number
+expression	6	28	30	Unary	boolean
+signatures	5
+signature	0	3	1	"is_even"	Unknown	[("n", Unknown)]
+signature	1	6	1	"choose"	Unknown	[("flag", Unknown), ("a", Unknown), ("b", Unknown)]
+signature	2	10	1	"both"	Unknown	[("x", Unknown), ("y", Unknown)]
+signature	3	13	1	"negate"	Unknown	[("b", Unknown)]
+signature	4	17	1	"debugging"	Unknown	[]

@@ -2,6 +2,22 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	8
+binding	0	4	7	number
+binding	1	5	7	number
+binding	2	6	7	number
+binding	3	7	7	string
+binding	4	8	7	string
+binding	5	9	7	string
+binding	6	11	5	number
+binding	7	12	5	boolean
+expressions	3
+expression	0	25	5	Step	number
+expression	1	27	14	Binary	boolean
+expression	2	42	7	Unary	boolean
+signatures	5
+signature	0	14	1	"show"	Unknown	[("words", Unknown), ("color", Unknown), ("size", Unknown)]
+signature	1	20	1	"countdown"	Unknown	[]
+signature	2	24	28	""	Unknown	[]
+signature	3	32	18	""	Unknown	[]
+signature	4	41	9	""	Unknown	[]

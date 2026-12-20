@@ -2,6 +2,78 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	17
+binding	0	10	7	number
+binding	1	11	12	number
+binding	2	18	10	number
+binding	3	23	5	number
+binding	4	24	5	number
+binding	5	25	10	number
+binding	6	31	5	number
+binding	7	32	10	number
+binding	8	34	5	number
+binding	9	35	5	number
+binding	10	36	10	number
+binding	11	41	5	number
+binding	12	42	10	number
+binding	13	44	5	number
+binding	14	45	10	number
+binding	15	47	5	number
+binding	16	48	10	number
+expressions	53
+expression	0	11	21	Binary	boolean
+expression	1	11	30	Step	number
+expression	2	12	11	Binary	number
+expression	3	12	15	Binary	boolean
+expression	4	12	22	Step	number
+expression	5	18	25	Binary	boolean
+expression	6	18	33	Step	number
+expression	7	25	19	Binary	boolean
+expression	8	25	25	Step	number
+expression	9	26	9	Binary	number
+expression	10	26	13	Binary	number
+expression	11	27	9	Binary	number
+expression	12	28	9	Binary	number
+expression	13	28	13	Binary	boolean
+expression	14	28	24	Binary	boolean
+expression	15	28	26	Unary	number
+expression	16	28	39	Binary	number
+expression	17	30	27	Binary	boolean
+expression	18	30	36	Binary	boolean
+expression	19	30	46	Binary	boolean
+expression	20	30	57	Binary	boolean
+expression	21	32	19	Binary	boolean
+expression	22	32	26	Step	number
+expression	23	32	31	Step	number
+expression	24	33	28	Binary	number
+expression	25	33	49	Binary	number
+expression	26	36	19	Binary	boolean
+expression	27	36	24	Step	number
+expression	28	37	15	Binary	number
+expression	29	38	3	Binary	number
+expression	30	42	19	Binary	boolean
+expression	31	42	24	Step	number
+expression	32	42	35	Binary	number
+expression	33	42	37	Unary	number
+expression	34	43	32	Binary	number
+expression	35	43	34	Unary	number
+expression	36	45	14	Unary	number
+expression	37	45	20	Binary	boolean
+expression	38	45	26	Binary	number
+expression	39	45	40	Binary	number
+expression	40	45	45	Binary	number
+expression	41	48	14	Unary	number
+expression	42	48	21	Binary	boolean
+expression	43	48	27	Binary	number
+expression	44	48	41	Binary	number
+expression	45	48	53	Call	number
+expression	46	48	56	Binary	number
+expression	47	49	30	Call	number
+expression	48	49	34	Binary	number
+expression	49	49	52	Call	number
+expression	50	49	55	Binary	number
+expression	51	49	74	Call	number
+expression	52	49	78	Binary	number
+signatures	2
+signature	0	6	1	"digit"	Unknown	[("bits", Unknown), ("place", Unknown)]
+signature	1	9	1	"count_below"	Unknown	[("limit", Unknown)]

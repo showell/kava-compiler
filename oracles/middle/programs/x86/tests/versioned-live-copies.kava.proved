@@ -2,6 +2,40 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	9
+binding	0	18	7	number
+binding	1	19	7	number
+binding	2	23	9	number
+binding	3	24	9	number
+binding	4	41	10	number
+binding	5	55	7	number
+binding	6	73	7	number
+binding	7	74	7	number
+binding	8	98	7	number
+expressions	21
+expression	0	20	12	Binary	boolean
+expression	1	25	14	Binary	boolean
+expression	2	28	13	Binary	number
+expression	3	29	22	Binary	boolean
+expression	4	31	15	Binary	number
+expression	5	34	17	Binary	number
+expression	6	35	11	Binary	number
+expression	7	41	19	Binary	boolean
+expression	8	41	25	Step	number
+expression	9	41	42	Binary	number
+expression	10	56	12	Binary	boolean
+expression	11	58	11	Binary	number
+expression	12	73	12	Unary	number
+expression	13	75	12	Binary	boolean
+expression	14	77	14	Binary	boolean
+expression	15	81	11	Binary	number
+expression	16	83	10	Binary	boolean
+expression	17	83	26	Binary	number
+expression	18	99	12	Binary	boolean
+expression	19	101	16	Binary	boolean
+expression	20	103	11	Binary	number
+signatures	4
+signature	0	13	1	"compacted"	Unknown	[("o", Unknown)]
+signature	1	51	1	"last_of"	Unknown	[("o", Unknown)]
+signature	2	68	1	"found"	Unknown	[("o", Unknown)]
+signature	3	93	1	"scaled"	Unknown	[("o", Unknown)]

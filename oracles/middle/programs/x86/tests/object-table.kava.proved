@@ -2,6 +2,24 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	8	5	number
+binding	1	31	12	string
+binding	2	49	12	string
+binding	3	50	5	string
+binding	4	51	12	string
+expressions	11
+expression	0	9	10	Binary	boolean
+expression	1	10	14	Binary	string
+expression	2	10	23	Binary	number
+expression	3	11	9	Binary	number
+expression	4	15	10	Binary	boolean
+expression	5	16	26	Binary	string
+expression	6	17	9	Binary	number
+expression	7	32	22	Binary	string
+expression	8	49	90	Binary	string
+expression	9	51	88	Binary	string
+expression	10	51	111	Binary	string
+signatures	2
+signature	0	56	3	""	Unknown	[("this", Unknown)]
+signature	1	68	3	"total"	Unknown	[("this", Unknown)]

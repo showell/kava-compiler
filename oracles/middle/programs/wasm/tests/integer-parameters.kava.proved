@@ -2,6 +2,31 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	30	10	number
+binding	1	33	10	number
+binding	2	36	10	number
+binding	3	38	5	number
+binding	4	39	10	number
+binding	5	43	10	number
+expressions	13
+expression	0	20	9	Binary	boolean
+expression	1	30	19	Binary	boolean
+expression	2	30	25	Step	number
+expression	3	30	55	Binary	number
+expression	4	33	19	Binary	boolean
+expression	5	33	25	Step	number
+expression	6	33	59	Binary	number
+expression	7	36	19	Binary	boolean
+expression	8	36	24	Step	number
+expression	9	39	19	Binary	boolean
+expression	10	39	25	Step	number
+expression	11	43	25	Binary	boolean
+expression	12	43	33	Step	number
+signatures	6
+signature	0	9	1	"scaled"	Unknown	[("i", Unknown), ("k", Unknown)]
+signature	1	12	1	"halves"	Unknown	[("n", Unknown), ("x", Unknown)]
+signature	2	15	1	"rewritten"	Unknown	[("n", Unknown)]
+signature	3	19	1	"down"	Unknown	[("n", Unknown)]
+signature	4	23	1	"bucket"	Unknown	[("n", Unknown), ("w", Unknown)]
+signature	5	26	1	"digit"	Unknown	[("bits", Unknown), ("place", Unknown)]

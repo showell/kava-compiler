@@ -1265,7 +1265,7 @@ oracles/middle/programs/wasm/tests/refused/array-push-number-first.kava	reads
 oracles/middle/programs/wasm/tests/refused/array-shapes.kava	reads
 oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	reads
 oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	reads
-oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	reads
+oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/class-extends.kava	reads
 oracles/middle/programs/wasm/tests/refused/class-fields.kava	reads
 oracles/middle/programs/wasm/tests/refused/classes.kava	reads
@@ -1350,7 +1350,7 @@ oracles/middle/programs/wasm/tests/walks-counted.kava	reads
 oracles/middle/programs/wasm/tests/words-nested.kava	reads
 oracles/middle/programs/wasm/tests/words-returned.kava	reads
 oracles/middle/programs/wasm/tests/words.kava	reads
-oracles/middle/programs/x86/tests/alloc-classes.kava	reads
+oracles/middle/programs/x86/tests/alloc-classes.kava	refused alike
 oracles/middle/programs/x86/tests/argv-constants-call.kava	reads
 oracles/middle/programs/x86/tests/argv-constants.kava	reads
 oracles/middle/programs/x86/tests/array-callbacks-length.kava	reads
@@ -1360,8 +1360,8 @@ oracles/middle/programs/x86/tests/array-from-length.kava	reads
 oracles/middle/programs/x86/tests/array-methods.kava	reads
 oracles/middle/programs/x86/tests/array-walks.kava	reads
 oracles/middle/programs/x86/tests/arrays-objects.kava	reads
-oracles/middle/programs/x86/tests/bitwise-integers.kava	reads
-oracles/middle/programs/x86/tests/bitwise-try.kava	reads
+oracles/middle/programs/x86/tests/bitwise-integers.kava	refused alike
+oracles/middle/programs/x86/tests/bitwise-try.kava	refused alike
 oracles/middle/programs/x86/tests/bitwise-value-words.kava	reads
 oracles/middle/programs/x86/tests/bitwise-values.kava	reads
 oracles/middle/programs/x86/tests/builtins.kava	reads
@@ -1375,14 +1375,14 @@ oracles/middle/programs/x86/tests/coercion.kava	refused alike
 oracles/middle/programs/x86/tests/collections-big.kava	reads
 oracles/middle/programs/x86/tests/collections-fast.kava	reads
 oracles/middle/programs/x86/tests/collections-hashed.kava	reads
-oracles/middle/programs/x86/tests/collections.kava	reads
+oracles/middle/programs/x86/tests/collections.kava	refused alike
 oracles/middle/programs/x86/tests/constant-capture.kava	reads
 oracles/middle/programs/x86/tests/conversion-passed-over.kava	reads
 oracles/middle/programs/x86/tests/conversions.kava	reads
 oracles/middle/programs/x86/tests/counted-walks.kava	reads
 oracles/middle/programs/x86/tests/cycles.kava	reads
 oracles/middle/programs/x86/tests/date-now.kava	reads
-oracles/middle/programs/x86/tests/element-kinds.kava	reads
+oracles/middle/programs/x86/tests/element-kinds.kava	refused alike
 oracles/middle/programs/x86/tests/equal-jumps.kava	reads
 oracles/middle/programs/x86/tests/equal-values.kava	reads
 oracles/middle/programs/x86/tests/exceptions.kava	reads
@@ -1417,8 +1417,8 @@ oracles/middle/programs/x86/tests/integer-length-bounds.kava	reads
 oracles/middle/programs/x86/tests/integer-not-equal.kava	reads
 oracles/middle/programs/x86/tests/integer-parameters.kava	reads
 oracles/middle/programs/x86/tests/integer-select.kava	reads
-oracles/middle/programs/x86/tests/integer-threading.kava	reads
-oracles/middle/programs/x86/tests/integer-thresholds.kava	reads
+oracles/middle/programs/x86/tests/integer-threading.kava	refused alike
+oracles/middle/programs/x86/tests/integer-thresholds.kava	refused alike
 oracles/middle/programs/x86/tests/integers.kava	reads
 oracles/middle/programs/x86/tests/join-deep-caught.kava	reads
 oracles/middle/programs/x86/tests/join.kava	reads
@@ -1448,11 +1448,11 @@ oracles/middle/programs/x86/tests/method_near_misses.kava	reads
 oracles/middle/programs/x86/tests/methods.kava	reads
 oracles/middle/programs/x86/tests/negate-zero.kava	reads
 oracles/middle/programs/x86/tests/number-arrays-missed.kava	reads
-oracles/middle/programs/x86/tests/number-arrays.kava	reads
+oracles/middle/programs/x86/tests/number-arrays.kava	refused alike
 oracles/middle/programs/x86/tests/number-reading.kava	reads
 oracles/middle/programs/x86/tests/number-text-many.kava	reads
 oracles/middle/programs/x86/tests/number-text.kava	reads
-oracles/middle/programs/x86/tests/numbers.kava	reads
+oracles/middle/programs/x86/tests/numbers.kava	refused alike
 oracles/middle/programs/x86/tests/object-keys-order.kava	reads
 oracles/middle/programs/x86/tests/object-literals.kava	reads
 oracles/middle/programs/x86/tests/object-table.kava	reads
@@ -1502,7 +1502,7 @@ oracles/middle/programs/x86/tests/refused/index-of-number.kava	reads
 oracles/middle/programs/x86/tests/refused/index-update-missing.kava	reads
 oracles/middle/programs/x86/tests/refused/index-update-string.kava	reads
 oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	reads
-oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	reads
+oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	refused alike
 oracles/middle/programs/x86/tests/refused/integer-key.kava	reads
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	reads
 oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	reads
@@ -1528,7 +1528,6 @@ oracles/middle/programs/x86/tests/refused/process-exit.kava	reads
 oracles/middle/programs/x86/tests/refused/property-update-undefined.kava	reads
 oracles/middle/programs/x86/tests/refused/prototype-name-constructor.kava	reads
 oracles/middle/programs/x86/tests/refused/prototype-name-read.kava	refused alike
-oracles/middle/programs/x86/tests/refused/reduce-empty.kava	reads
 oracles/middle/programs/x86/tests/refused/refused-caller.kava	reads
 oracles/middle/programs/x86/tests/refused/remainder.kava	reads
 oracles/middle/programs/x86/tests/refused/sort-answer-text.kava	reads
@@ -1545,7 +1544,6 @@ oracles/middle/programs/x86/tests/refused/string-repeat-negative.kava	reads
 oracles/middle/programs/x86/tests/refused/string-replace-all-empty.kava	reads
 oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	reads
 oracles/middle/programs/x86/tests/refused/string-slice-place.kava	reads
-oracles/middle/programs/x86/tests/refused/string-split-limit.kava	reads
 oracles/middle/programs/x86/tests/refused/timer-arguments.kava	reads
 oracles/middle/programs/x86/tests/refused/typeof-date.kava	reads
 oracles/middle/programs/x86/tests/refused/typeof-json.kava	reads

@@ -2,6 +2,108 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	21
+binding	0	5	7	string
+binding	1	6	23	number
+binding	2	7	23	number
+binding	3	8	23	number
+binding	4	9	23	number
+binding	5	10	23	number
+binding	6	11	23	number
+binding	7	12	23	number
+binding	8	13	23	number
+binding	9	14	23	number
+binding	10	15	23	number
+binding	11	16	23	number
+binding	12	17	23	number
+binding	13	18	23	number
+binding	14	19	23	number
+binding	15	20	23	number
+binding	16	21	23	number
+binding	17	22	23	number
+binding	18	23	23	number
+binding	19	24	23	number
+binding	20	25	23	number
+expressions	80
+expression	0	6	32	Binary	boolean
+expression	1	6	37	Step	number
+expression	2	6	50	Binary	boolean
+expression	3	6	72	Binary	string
+expression	4	7	32	Binary	boolean
+expression	5	7	37	Step	number
+expression	6	7	50	Binary	boolean
+expression	7	7	72	Binary	string
+expression	8	8	32	Binary	boolean
+expression	9	8	37	Step	number
+expression	10	8	50	Binary	boolean
+expression	11	8	72	Binary	string
+expression	12	9	32	Binary	boolean
+expression	13	9	37	Step	number
+expression	14	9	50	Binary	boolean
+expression	15	9	72	Binary	string
+expression	16	10	32	Binary	boolean
+expression	17	10	37	Step	number
+expression	18	10	50	Binary	boolean
+expression	19	10	72	Binary	string
+expression	20	11	32	Binary	boolean
+expression	21	11	37	Step	number
+expression	22	11	50	Binary	boolean
+expression	23	11	72	Binary	string
+expression	24	12	32	Binary	boolean
+expression	25	12	37	Step	number
+expression	26	12	50	Binary	boolean
+expression	27	12	72	Binary	string
+expression	28	13	32	Binary	boolean
+expression	29	13	37	Step	number
+expression	30	13	50	Binary	boolean
+expression	31	13	72	Binary	string
+expression	32	14	32	Binary	boolean
+expression	33	14	37	Step	number
+expression	34	14	50	Binary	boolean
+expression	35	14	72	Binary	string
+expression	36	15	32	Binary	boolean
+expression	37	15	37	Step	number
+expression	38	15	50	Binary	boolean
+expression	39	15	72	Binary	string
+expression	40	16	32	Binary	boolean
+expression	41	16	37	Step	number
+expression	42	16	50	Binary	boolean
+expression	43	16	72	Binary	string
+expression	44	17	32	Binary	boolean
+expression	45	17	37	Step	number
+expression	46	17	50	Binary	boolean
+expression	47	17	72	Binary	string
+expression	48	18	32	Binary	boolean
+expression	49	18	37	Step	number
+expression	50	18	50	Binary	boolean
+expression	51	18	72	Binary	string
+expression	52	19	32	Binary	boolean
+expression	53	19	37	Step	number
+expression	54	19	50	Binary	boolean
+expression	55	19	72	Binary	string
+expression	56	20	32	Binary	boolean
+expression	57	20	37	Step	number
+expression	58	20	50	Binary	boolean
+expression	59	20	72	Binary	string
+expression	60	21	32	Binary	boolean
+expression	61	21	37	Step	number
+expression	62	21	50	Binary	boolean
+expression	63	21	72	Binary	string
+expression	64	22	32	Binary	boolean
+expression	65	22	37	Step	number
+expression	66	22	50	Binary	boolean
+expression	67	22	72	Binary	string
+expression	68	23	32	Binary	boolean
+expression	69	23	37	Step	number
+expression	70	23	50	Binary	boolean
+expression	71	23	72	Binary	string
+expression	72	24	32	Binary	boolean
+expression	73	24	37	Step	number
+expression	74	24	50	Binary	boolean
+expression	75	24	72	Binary	string
+expression	76	25	32	Binary	boolean
+expression	77	25	37	Step	number
+expression	78	25	50	Binary	boolean
+expression	79	25	72	Binary	string
+signatures	1
+signature	0	4	1	"day"	Unknown	[("n", Unknown)]

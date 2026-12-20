@@ -2,6 +2,21 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	42	7	number
+binding	1	43	7	number
+expressions	9
+expression	0	32	28	Binary	boolean
+expression	1	33	20	Binary	boolean
+expression	2	44	12	Binary	boolean
+expression	3	46	11	Binary	boolean
+expression	4	47	13	Binary	number
+expression	5	49	31	Binary	number
+expression	6	52	11	Binary	number
+expression	7	54	12	Binary	number
+expression	8	54	18	Binary	number
+signatures	4
+signature	0	11	1	"straight"	Unknown	[("pool", Unknown), ("base", Unknown), ("i", Unknown)]
+signature	1	20	1	"rewritten"	Unknown	[("x", Unknown), ("y", Unknown)]
+signature	2	30	1	"joins"	Unknown	[("flag", Unknown), ("p", Unknown), ("q", Unknown)]
+signature	3	40	1	"walk"	Unknown	[("arr", Unknown), ("base", Unknown), ("n", Unknown)]

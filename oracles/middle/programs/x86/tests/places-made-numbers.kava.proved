@@ -3,5 +3,11 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
+expressions	6
+expression	0	10	21	Binary	string
+expression	1	10	25	Binary	string
+expression	2	12	15	ArrayLit	Items(number)
+expression	3	12	32	Call	boolean
+expression	4	19	141	Call	string
+expression	5	19	166	Call	number
 signatures	0

@@ -3,5 +3,14 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	6
+expression	0	7	15	Binary	boolean
+expression	1	7	23	Binary	boolean
+expression	2	7	32	Binary	boolean
+expression	3	7	40	Binary	boolean
+expression	4	25	12	Binary	boolean
+expression	5	28	12	Binary	boolean
+signatures	3
+signature	0	6	1	"all"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	24	1	"least"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	27	1	"most"	Unknown	[("a", Unknown), ("b", Unknown)]

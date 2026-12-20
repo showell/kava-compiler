@@ -2,6 +2,11 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	2	9	string
+expressions	3
+expression	0	3	1	Binary	string
+expression	1	5	3	Binary	string
+expression	2	6	11	Member	i64
+signatures	1
+signature	0	4	13	"add"	Unknown	[]

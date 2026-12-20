@@ -2,6 +2,26 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	8	7	number
+binding	1	9	7	number
+binding	2	10	7	number
+binding	3	14	5	number
+binding	4	31	10	number
+binding	5	32	12	number
+expressions	11
+expression	0	16	3	Step	number
+expression	1	20	11	Binary	number
+expression	2	20	20	Binary	number
+expression	3	20	25	Binary	number
+expression	4	31	27	Binary	boolean
+expression	5	31	38	Step	number
+expression	6	32	21	Binary	boolean
+expression	7	32	32	Step	number
+expression	8	37	21	Binary	boolean
+expression	9	37	34	Binary	number
+expression	10	37	43	Binary	number
+signatures	3
+signature	0	15	11	""	Unknown	[("cells", Unknown), ("live", Unknown)]
+signature	1	24	1	"piece"	Unknown	[("round", Unknown), ("i", Unknown)]
+signature	2	26	10	""	Unknown	[]

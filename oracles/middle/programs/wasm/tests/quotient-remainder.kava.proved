@@ -2,6 +2,17 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	9	7	string
+binding	1	24	9	number
+expressions	5
+expression	0	10	41	Binary	string
+expression	1	10	47	Binary	string
+expression	2	25	27	Call	number
+expression	3	25	31	Binary	number
+expression	4	25	36	Binary	number
+signatures	4
+signature	0	8	1	"digits"	Unknown	[("n", Unknown), ("places", Unknown)]
+signature	1	13	1	"floors"	Unknown	[("n", Unknown), ("d", Unknown)]
+signature	2	16	1	"halves"	Unknown	[("n", Unknown), ("d", Unknown)]
+signature	3	19	1	"main"	Unknown	[]

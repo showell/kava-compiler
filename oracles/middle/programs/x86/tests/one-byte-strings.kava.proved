@@ -1,7 +1,98 @@
 kava-proved 1
 judged	false
-traps	0
+traps	7
+trap	0	14	33	Stepped(Increment, Postfix)	i64
+trap	1	17	28	Overflow	i64
+trap	2	18	32	Overflow	i64
+trap	3	29	3	Compound("+=")	i64
+trap	4	36	65	Indexed	-
+trap	5	40	45	Indexed	-
+trap	6	40	64	Indexed	-
 declared-fields	0
-bindings	0
-expressions	0
+bindings	19
+binding	0	8	5	string
+binding	1	9	10	number
+binding	2	12	5	number
+binding	3	14	10	i64
+binding	4	16	9	string
+binding	5	17	9	string
+binding	6	25	5	number
+binding	7	26	5	i64
+binding	8	27	12	string
+binding	9	35	7	Items(string)
+binding	10	39	7	Items(string)
+binding	11	46	12	string
+binding	12	48	7	string
+binding	13	55	12	string
+binding	14	59	12	string
+binding	15	63	5	string
+binding	16	64	10	number
+binding	17	67	10	number
+binding	18	68	9	string
+expressions	65
+expression	0	9	19	Binary	boolean
+expression	1	9	26	Step	number
+expression	2	9	31	Binary	string
+expression	3	10	18	Member	i64
+expression	4	14	19	Binary	boolean
+expression	5	14	24	Member	i64
+expression	6	14	33	Step	i64
+expression	7	16	23	Call	string
+expression	8	17	22	Call	string
+expression	9	17	28	Binary	i64
+expression	10	18	32	Binary	i64
+expression	11	20	9	Binary	boolean
+expression	12	20	20	Binary	boolean
+expression	13	20	31	Binary	boolean
+expression	14	20	42	Binary	boolean
+expression	15	20	60	Binary	boolean
+expression	16	20	67	Step	number
+expression	17	21	42	Call	number
+expression	18	28	3	Binary	number
+expression	19	28	26	Call	number
+expression	20	29	3	Binary	i64
+expression	21	29	14	Member	i64
+expression	22	34	85	Binary	boolean
+expression	23	35	25	Call	Items(string)
+expression	24	36	21	Member	i64
+expression	25	36	43	Call	string
+expression	26	36	48	Binary	boolean
+expression	27	36	65	Index	string
+expression	28	36	70	Binary	boolean
+expression	29	39	36	Call	Items(string)
+expression	30	40	29	Member	i64
+expression	31	40	45	Index	string
+expression	32	40	49	Binary	boolean
+expression	33	40	64	Index	string
+expression	34	40	68	Binary	boolean
+expression	35	41	24	Call	Items(string)
+expression	36	41	34	Call	string
+expression	37	41	52	Call	Items(string)
+expression	38	41	57	Member	i64
+expression	39	41	76	Call	Items(string)
+expression	40	41	81	Member	i64
+expression	41	42	26	Call	string
+expression	42	42	47	Call	string
+expression	43	42	68	Call	string
+expression	44	42	90	Call	string
+expression	45	42	97	Binary	boolean
+expression	46	48	25	Call	string
+expression	47	50	58	Binary	string
+expression	48	53	38	Call	Items(string)
+expression	49	54	63	Binary	string
+expression	50	64	19	Binary	boolean
+expression	51	64	25	Step	number
+expression	52	64	30	Binary	string
+expression	53	64	46	Call	string
+expression	54	65	31	Call	string
+expression	55	65	35	Binary	boolean
+expression	56	65	53	Binary	boolean
+expression	57	65	70	Call	string
+expression	58	65	84	Call	string
+expression	59	67	19	Binary	boolean
+expression	60	67	26	Step	number
+expression	61	68	21	Call	string
+expression	62	68	24	Binary	number
+expression	63	75	37	Call	string
+expression	64	75	43	Binary	boolean
 signatures	0

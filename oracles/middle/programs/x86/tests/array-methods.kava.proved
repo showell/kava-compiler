@@ -3,5 +3,25 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	5
+expression	0	5	38	Binary	boolean
+expression	1	18	69	Call	string
+expression	2	18	88	Call	string
+expression	3	18	92	Binary	boolean
+expression	4	23	49	Binary	boolean
+signatures	15
+signature	0	3	22	""	Unknown	[("x", Unknown)]
+signature	1	4	22	""	Unknown	[("x", Unknown), ("i", Unknown)]
+signature	2	4	49	""	Unknown	[("x", Unknown), ("i", Unknown), ("a", Unknown)]
+signature	3	5	25	""	Unknown	[("x", Unknown)]
+signature	4	5	58	""	Unknown	[]
+signature	5	6	25	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	6	58	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	7	25	""	Unknown	[("acc", Unknown), ("x", Unknown), ("i", Unknown)]
+signature	8	10	12	""	Unknown	[("x", Unknown), ("i", Unknown)]
+signature	9	14	43	""	Unknown	[]
+signature	10	18	25	""	Unknown	[("w", Unknown)]
+signature	11	19	1	"square"	Unknown	[("n", Unknown)]
+signature	12	22	51	""	Unknown	[("a", Unknown)]
+signature	13	23	23	""	Unknown	[("x", Unknown)]
+signature	14	23	40	""	Unknown	[("y", Unknown)]

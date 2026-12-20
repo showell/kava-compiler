@@ -281,10 +281,7 @@ let () =
   same "refused: a rest parameter"
     (refused_with "function f(...xs: i64[]): i64 { return 0; }\nprint_line(`${1}`);" "a function's rest parameter") "not compiled yet: a function's rest parameter";
   same "near miss: an i64 parameter" (ran "function f(x: i64): i64 { return 0; }\nlet k: i64 = 1;\nprint_line(`${k}`);") "1\n[exit 0]";
-  same "refused: a function with no signature"
-    (refused_with "function f(a) { return a; }\nprint_line(`${1}`);" "a function with no signature (no type written on its parameters or result)")
-    "not compiled yet: a function with no signature (no type written on its parameters or result)";
-  same "near miss: its signature written" (ran "function f(a: i64): i64 { return a; }\nlet k: i64 = 1;\nprint_line(`${k}`);") "1\n[exit 0]";
+  same "a function with no signature" (ran "function f(a) { return a; }\nprint_line(`${1}`);") "1\n[exit 0]";
   same "recursion: fib(20), n and fib(n - 1) live across calls"
     (ran "function fib(n: i64): i64 {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\nprint_line(`${fib(20)}`);")
     "6765\n[exit 0]";

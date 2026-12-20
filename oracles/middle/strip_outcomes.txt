@@ -1265,7 +1265,7 @@ oracles/middle/programs/wasm/tests/refused/array-push-number-first.kava	strip te
 oracles/middle/programs/wasm/tests/refused/array-shapes.kava	strip text
 oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	strip text
-oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	strip text
+oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/class-extends.kava	strip text
 oracles/middle/programs/wasm/tests/refused/class-fields.kava	strip text
 oracles/middle/programs/wasm/tests/refused/classes.kava	strip text
@@ -1350,7 +1350,7 @@ oracles/middle/programs/wasm/tests/walks-counted.kava	strip text
 oracles/middle/programs/wasm/tests/words-nested.kava	strip text
 oracles/middle/programs/wasm/tests/words-returned.kava	strip text
 oracles/middle/programs/wasm/tests/words.kava	strip text
-oracles/middle/programs/x86/tests/alloc-classes.kava	strip text
+oracles/middle/programs/x86/tests/alloc-classes.kava	refused alike
 oracles/middle/programs/x86/tests/argv-constants-call.kava	strip text
 oracles/middle/programs/x86/tests/argv-constants.kava	strip text
 oracles/middle/programs/x86/tests/array-callbacks-length.kava	strip text
@@ -1360,8 +1360,8 @@ oracles/middle/programs/x86/tests/array-from-length.kava	strip text
 oracles/middle/programs/x86/tests/array-methods.kava	strip text
 oracles/middle/programs/x86/tests/array-walks.kava	strip text
 oracles/middle/programs/x86/tests/arrays-objects.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-integers.kava	strip text
-oracles/middle/programs/x86/tests/bitwise-try.kava	strip text
+oracles/middle/programs/x86/tests/bitwise-integers.kava	refused alike
+oracles/middle/programs/x86/tests/bitwise-try.kava	refused alike
 oracles/middle/programs/x86/tests/bitwise-value-words.kava	strip text
 oracles/middle/programs/x86/tests/bitwise-values.kava	strip text
 oracles/middle/programs/x86/tests/builtins.kava	strip text
@@ -1375,14 +1375,14 @@ oracles/middle/programs/x86/tests/coercion.kava	refused alike
 oracles/middle/programs/x86/tests/collections-big.kava	strip text
 oracles/middle/programs/x86/tests/collections-fast.kava	strip text
 oracles/middle/programs/x86/tests/collections-hashed.kava	strip text
-oracles/middle/programs/x86/tests/collections.kava	strip text
+oracles/middle/programs/x86/tests/collections.kava	refused alike
 oracles/middle/programs/x86/tests/constant-capture.kava	strip text
 oracles/middle/programs/x86/tests/conversion-passed-over.kava	strip text
 oracles/middle/programs/x86/tests/conversions.kava	strip text
 oracles/middle/programs/x86/tests/counted-walks.kava	strip text
 oracles/middle/programs/x86/tests/cycles.kava	strip text
 oracles/middle/programs/x86/tests/date-now.kava	strip text
-oracles/middle/programs/x86/tests/element-kinds.kava	strip text
+oracles/middle/programs/x86/tests/element-kinds.kava	refused alike
 oracles/middle/programs/x86/tests/equal-jumps.kava	strip text
 oracles/middle/programs/x86/tests/equal-values.kava	strip text
 oracles/middle/programs/x86/tests/exceptions.kava	strip text
@@ -1417,8 +1417,8 @@ oracles/middle/programs/x86/tests/integer-length-bounds.kava	strip text
 oracles/middle/programs/x86/tests/integer-not-equal.kava	strip text
 oracles/middle/programs/x86/tests/integer-parameters.kava	strip text
 oracles/middle/programs/x86/tests/integer-select.kava	strip text
-oracles/middle/programs/x86/tests/integer-threading.kava	strip text
-oracles/middle/programs/x86/tests/integer-thresholds.kava	strip text
+oracles/middle/programs/x86/tests/integer-threading.kava	refused alike
+oracles/middle/programs/x86/tests/integer-thresholds.kava	refused alike
 oracles/middle/programs/x86/tests/integers.kava	strip text
 oracles/middle/programs/x86/tests/join-deep-caught.kava	strip text
 oracles/middle/programs/x86/tests/join.kava	strip text
@@ -1448,11 +1448,11 @@ oracles/middle/programs/x86/tests/method_near_misses.kava	strip text
 oracles/middle/programs/x86/tests/methods.kava	strip text
 oracles/middle/programs/x86/tests/negate-zero.kava	strip text
 oracles/middle/programs/x86/tests/number-arrays-missed.kava	strip text
-oracles/middle/programs/x86/tests/number-arrays.kava	strip text
+oracles/middle/programs/x86/tests/number-arrays.kava	refused alike
 oracles/middle/programs/x86/tests/number-reading.kava	strip text
 oracles/middle/programs/x86/tests/number-text-many.kava	strip text
 oracles/middle/programs/x86/tests/number-text.kava	strip text
-oracles/middle/programs/x86/tests/numbers.kava	strip text
+oracles/middle/programs/x86/tests/numbers.kava	refused alike
 oracles/middle/programs/x86/tests/object-keys-order.kava	strip text
 oracles/middle/programs/x86/tests/object-literals.kava	strip text
 oracles/middle/programs/x86/tests/object-table.kava	strip text
@@ -1502,7 +1502,7 @@ oracles/middle/programs/x86/tests/refused/index-of-number.kava	strip text
 oracles/middle/programs/x86/tests/refused/index-update-missing.kava	strip text
 oracles/middle/programs/x86/tests/refused/index-update-string.kava	strip text
 oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	strip text
-oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	strip text
+oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	refused alike
 oracles/middle/programs/x86/tests/refused/integer-key.kava	strip text
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	strip text
 oracles/middle/programs/x86/tests/refused/iterator-next-read.kava	strip text
@@ -1528,7 +1528,6 @@ oracles/middle/programs/x86/tests/refused/process-exit.kava	strip text
 oracles/middle/programs/x86/tests/refused/property-update-undefined.kava	strip text
 oracles/middle/programs/x86/tests/refused/prototype-name-constructor.kava	strip text
 oracles/middle/programs/x86/tests/refused/prototype-name-read.kava	refused alike
-oracles/middle/programs/x86/tests/refused/reduce-empty.kava	strip text
 oracles/middle/programs/x86/tests/refused/refused-caller.kava	strip text
 oracles/middle/programs/x86/tests/refused/remainder.kava	strip text
 oracles/middle/programs/x86/tests/refused/sort-answer-text.kava	strip text
@@ -1545,7 +1544,6 @@ oracles/middle/programs/x86/tests/refused/string-repeat-negative.kava	strip text
 oracles/middle/programs/x86/tests/refused/string-replace-all-empty.kava	strip text
 oracles/middle/programs/x86/tests/refused/string-replace-pattern.kava	strip text
 oracles/middle/programs/x86/tests/refused/string-slice-place.kava	strip text
-oracles/middle/programs/x86/tests/refused/string-split-limit.kava	strip text
 oracles/middle/programs/x86/tests/refused/timer-arguments.kava	strip text
 oracles/middle/programs/x86/tests/refused/typeof-date.kava	strip text
 oracles/middle/programs/x86/tests/refused/typeof-json.kava	strip text

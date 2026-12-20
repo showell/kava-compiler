@@ -2,6 +2,10 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	4	12	number
+expressions	2
+expression	0	4	21	Binary	boolean
+expression	1	4	26	Step	number
+signatures	1
+signature	0	2	1	"drain"	Unknown	[("m", Unknown), ("n", Unknown)]

@@ -33,7 +33,6 @@ val power_allowed : string
 
 val reserved_name_refusal : string -> string
 
-val unjudged_power_refusal : string
 
 val comparator_name : string
 

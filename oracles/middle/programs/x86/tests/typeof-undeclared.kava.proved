@@ -2,6 +2,18 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	5	7	string
+expressions	10
+expression	0	3	12	Unary	string
+expression	1	4	12	Unary	string
+expression	2	4	31	Binary	boolean
+expression	3	5	11	Unary	string
+expression	4	6	21	Member	i64
+expression	5	7	23	Unary	string
+expression	6	8	22	Unary	string
+expression	7	11	15	Unary	string
+expression	8	11	34	Unary	string
+expression	9	11	50	Unary	string
+signatures	1
+signature	0	7	1	"f"	Unknown	[]

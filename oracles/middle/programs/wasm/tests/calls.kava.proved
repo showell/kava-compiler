@@ -3,5 +3,13 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	2
+expression	0	10	9	Binary	boolean
+expression	1	14	9	Binary	boolean
+signatures	6
+signature	0	3	1	"square"	Unknown	[("x", Unknown)]
+signature	1	6	1	"hypotenuse_squared"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	9	1	"is_even"	Unknown	[("n", Unknown)]
+signature	3	13	1	"is_odd"	Unknown	[("n", Unknown)]
+signature	4	17	1	"mean"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
+signature	5	24	1	"triple"	Unknown	[("x", Unknown)]

@@ -2,6 +2,18 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	16	5	string
+binding	1	17	10	number
+expressions	8
+expression	0	17	19	Binary	boolean
+expression	1	17	26	Step	number
+expression	2	18	24	Binary	number
+expression	3	19	47	Binary	number
+expression	4	19	51	Binary	boolean
+expression	5	25	9	Binary	boolean
+expression	6	25	28	Binary	string
+expression	7	25	37	Binary	string
+signatures	2
+signature	0	6	1	"area"	Unknown	[("w", Unknown), ("h", Unknown)]
+signature	1	11	1	"point"	Unknown	[("x", Unknown), ("y", Unknown)]

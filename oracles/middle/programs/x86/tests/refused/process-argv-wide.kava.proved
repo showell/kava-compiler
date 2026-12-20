@@ -1,7 +1,11 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	5	27	Indexed	-
 declared-fields	0
 bindings	0
-expressions	0
+expressions	3
+expression	0	5	22	Member	Items(string)
+expression	1	5	27	Index	string
+expression	2	5	30	Member	i64
 signatures	0

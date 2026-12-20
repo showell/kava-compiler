@@ -2,6 +2,51 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	12
+binding	0	6	7	number
+binding	1	7	7	number
+binding	2	8	7	number
+binding	3	9	7	number
+binding	4	10	7	number
+binding	5	47	7	number
+binding	6	48	7	number
+binding	7	64	5	number
+binding	8	65	10	number
+binding	9	71	5	number
+binding	10	72	5	number
+binding	11	73	10	number
+expressions	27
+expression	0	10	19	Unary	number
+expression	1	12	154	Unary	number
+expression	2	17	35	Unary	number
+expression	3	17	75	Unary	number
+expression	4	38	35	Unary	number
+expression	5	38	38	Binary	number
+expression	6	38	62	Unary	number
+expression	7	38	66	Binary	number
+expression	8	47	15	Binary	number
+expression	9	48	15	Binary	number
+expression	10	49	19	Binary	number
+expression	11	49	30	Binary	number
+expression	12	49	37	Unary	number
+expression	13	49	42	Binary	number
+expression	14	49	57	Binary	number
+expression	15	65	25	Binary	boolean
+expression	16	65	36	Step	number
+expression	17	66	12	Binary	number
+expression	18	66	20	Binary	boolean
+expression	19	66	43	Binary	number
+expression	20	73	19	Binary	boolean
+expression	21	73	27	Step	number
+expression	22	74	16	Binary	number
+expression	23	74	25	Binary	number
+expression	24	75	14	Binary	number
+expression	25	75	22	Binary	number
+expression	26	75	30	Binary	number
+signatures	6
+signature	0	19	1	"byLiterals"	Unknown	[("n", Unknown)]
+signature	1	23	1	"byConstants"	Unknown	[("n", Unknown)]
+signature	2	30	1	"pastLargest"	Unknown	[("n", Unknown)]
+signature	3	41	1	"first"	Unknown	[("xs", Unknown)]
+signature	4	52	1	"byVariable"	Unknown	[("n", Unknown), ("d", Unknown)]
+signature	5	58	1	"byEither"	Unknown	[("n", Unknown), ("c", Unknown)]

@@ -2,6 +2,16 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	18	5	number
+binding	1	36	5	number
+expressions	6
+expression	0	14	41	Unary	string
+expression	1	21	11	Binary	boolean
+expression	2	21	30	Binary	number
+expression	3	29	9	Binary	boolean
+expression	4	38	17	Binary	number
+expression	5	39	9	Binary	boolean
+signatures	2
+signature	0	5	1	"sum"	Unknown	[("xs", Unknown)]
+signature	1	44	1	"lines"	Unknown	[("program", Unknown), ("at", Unknown)]

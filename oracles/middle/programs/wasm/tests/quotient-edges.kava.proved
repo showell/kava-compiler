@@ -4,4 +4,6 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	0
-signatures	0
+signatures	2
+signature	0	7	1	"truncated"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	10	1	"floored"	Unknown	[("a", Unknown), ("b", Unknown)]

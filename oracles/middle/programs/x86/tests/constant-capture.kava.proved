@@ -2,6 +2,10 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	4	7	number
+expressions	1
+expression	0	14	15	Unary	string
+signatures	2
+signature	0	5	1	"plusK"	Unknown	[("x", Unknown)]
+signature	1	8	1	"twice"	Unknown	[("x", Unknown)]

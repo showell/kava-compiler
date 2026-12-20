@@ -2,6 +2,50 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	6	7	number
+binding	1	7	7	number
+binding	2	54	5	number
+binding	3	59	7	number
+binding	4	60	7	number
+expressions	22
+expression	0	10	12	Binary	boolean
+expression	1	13	12	Binary	boolean
+expression	2	16	12	Binary	boolean
+expression	3	19	12	Binary	boolean
+expression	4	19	26	Unary	number
+expression	5	22	12	Binary	boolean
+expression	6	25	12	Binary	boolean
+expression	7	28	12	Binary	boolean
+expression	8	31	12	Binary	boolean
+expression	9	34	13	Binary	boolean
+expression	10	40	12	Binary	boolean
+expression	11	43	12	Binary	boolean
+expression	12	46	12	Binary	boolean
+expression	13	49	12	Binary	boolean
+expression	14	52	12	Binary	boolean
+expression	15	56	12	Binary	boolean
+expression	16	56	18	Step	number
+expression	17	61	12	Binary	boolean
+expression	18	63	11	Binary	boolean
+expression	19	64	18	Binary	number
+expression	20	65	11	Binary	number
+expression	21	67	9	Binary	boolean
+signatures	17
+signature	0	9	1	"carry"	Unknown	[("s", Unknown)]
+signature	1	12	1	"notCarry"	Unknown	[("s", Unknown)]
+signature	2	15	1	"pick"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	18	1	"upTo"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	21	1	"above"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	5	24	1	"same"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown), ("y", Unknown)]
+signature	6	27	1	"apart"	Unknown	[("a", Unknown), ("b", Unknown), ("x", Unknown)]
+signature	7	30	1	"small"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	8	33	1	"widened"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	9	36	1	"twice"	Unknown	[("x", Unknown)]
+signature	10	39	1	"called"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	11	42	1	"doubled"	Unknown	[("a", Unknown), ("b", Unknown), ("d", Unknown)]
+signature	12	45	1	"past"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	13	48	1	"held"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	14	51	1	"negativeZero"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	15	55	1	"stepped"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	16	58	1	"addInto"	Unknown	[("a", Unknown), ("b", Unknown)]

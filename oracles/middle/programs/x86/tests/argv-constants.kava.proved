@@ -1,7 +1,20 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	7	61	Indexed	-
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	6	7	number
+binding	1	9	7	number
+expressions	9
+expression	0	7	23	Member	Items(string)
+expression	1	7	28	Member	i64
+expression	2	7	36	Binary	boolean
+expression	3	7	48	Call	number
+expression	4	7	56	Member	Items(string)
+expression	5	7	61	Index	string
+expression	6	8	47	Call	number
+expression	7	8	54	Call	number
+expression	8	8	61	Unary	number
+signatures	1
+signature	0	10	1	"plusBase"	Unknown	[("x", Unknown)]

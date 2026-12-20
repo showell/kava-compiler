@@ -24,17 +24,16 @@ show(9223372036854775808, 4);
 show(-9223372036854777856, 6);
 
 // In loops: a hash folded with `^` and `>>>`, and bits counted.
-function hash(n) {
-  let h = 2166136261;
+function hash(n, h) {
   let i = 0;
   while (i < n) {
-    h = h ^ (i & 255);
+    h = h ^ ((i) & 255);
     h = (h * 16777619) >>> 0;
     i = i + 1;
   }
   return h;
 }
-console.log(`${hash(10)} ${hash(1000)}`);
+console.log(`${hash(10, 2166136261)} ${hash(1000, 2166136261)}`);
 
 function bits(x) {
   let count = 0;
@@ -45,7 +44,7 @@ function bits(x) {
   return count;
 }
 console.log(`${bits(0)} ${bits(255)} ${bits(-1)} ${bits(2863311530)}`);
-let flags = 0;
+let flags = (0);
 flags |= 4;
 flags |= 1;
 flags &= ~4;

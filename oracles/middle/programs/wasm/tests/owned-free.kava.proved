@@ -2,6 +2,74 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	13
+binding	0	14	12	number
+binding	1	23	12	number
+binding	2	88	12	number
+binding	3	100	12	number
+binding	4	134	10	number
+binding	5	143	10	number
+binding	6	152	10	number
+binding	7	163	10	number
+binding	8	171	10	number
+binding	9	179	10	number
+binding	10	186	10	number
+binding	11	193	10	number
+binding	12	202	10	number
+expressions	39
+expression	0	14	21	Binary	boolean
+expression	1	14	33	Step	number
+expression	2	14	56	Binary	number
+expression	3	23	21	Binary	boolean
+expression	4	23	27	Step	number
+expression	5	88	21	Binary	boolean
+expression	6	88	28	Step	number
+expression	7	91	11	Binary	boolean
+expression	8	92	11	Binary	boolean
+expression	9	100	21	Binary	boolean
+expression	10	100	28	Step	number
+expression	11	126	9	Binary	boolean
+expression	12	134	19	Binary	boolean
+expression	13	134	26	Step	number
+expression	14	143	19	Binary	boolean
+expression	15	143	26	Step	number
+expression	16	144	27	Binary	number
+expression	17	144	31	Binary	boolean
+expression	18	152	19	Binary	boolean
+expression	19	152	26	Step	number
+expression	20	163	19	Binary	boolean
+expression	21	163	26	Step	number
+expression	22	171	19	Binary	boolean
+expression	23	171	26	Step	number
+expression	24	179	19	Binary	boolean
+expression	25	179	26	Step	number
+expression	26	180	27	Binary	number
+expression	27	186	19	Binary	boolean
+expression	28	186	26	Step	number
+expression	29	193	19	Binary	boolean
+expression	30	193	25	Step	number
+expression	31	202	19	Binary	boolean
+expression	32	202	26	Step	number
+expression	33	203	31	Binary	number
+expression	34	203	35	Binary	boolean
+expression	35	204	29	Binary	number
+expression	36	204	33	Binary	boolean
+expression	37	205	37	Binary	number
+expression	38	205	41	Binary	boolean
+signatures	16
+signature	0	12	1	"weighed"	Unknown	[("a", Unknown)]
+signature	1	20	1	"churn"	Unknown	[("n", Unknown)]
+signature	2	29	1	"sumPair"	Unknown	[("p", Unknown)]
+signature	3	34	1	"made"	Unknown	[("n", Unknown)]
+signature	4	41	1	"maybe"	Unknown	[("n", Unknown), ("flag", Unknown)]
+signature	5	49	1	"fill"	Unknown	[("box", Unknown), ("n", Unknown)]
+signature	6	59	1	"shelve"	Unknown	[("shelf", Unknown), ("n", Unknown)]
+signature	7	70	1	"keep"	Unknown	[("a", Unknown)]
+signature	8	74	1	"look"	Unknown	[("a", Unknown)]
+signature	9	77	1	"handed"	Unknown	[("n", Unknown)]
+signature	10	85	1	"early"	Unknown	[("n", Unknown)]
+signature	11	98	1	"grown"	Unknown	[("n", Unknown)]
+signature	12	108	1	"chosen"	Unknown	[("n", Unknown), ("c", Unknown), ("p", Unknown)]
+signature	13	112	1	"chosenOut"	Unknown	[("n", Unknown), ("c", Unknown), ("p", Unknown)]
+signature	14	116	1	"chosenStored"	Unknown	[("n", Unknown), ("c", Unknown), ("p", Unknown), ("shelf", Unknown)]
+signature	15	124	1	"depth"	Unknown	[("n", Unknown)]

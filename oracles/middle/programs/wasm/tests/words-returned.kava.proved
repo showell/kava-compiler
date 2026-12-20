@@ -3,5 +3,13 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	2
+expression	0	13	9	Binary	boolean
+expression	1	34	27	Binary	boolean
+signatures	6
+signature	0	5	1	"mk"	Unknown	[]
+signature	1	8	1	"id"	Unknown	[("a", Unknown)]
+signature	2	11	14	"made"	Unknown	[]
+signature	3	12	1	"build"	Unknown	[("n", Unknown)]
+signature	4	21	1	"pick"	Unknown	[("c", Unknown), ("a", Unknown), ("b", Unknown)]
+signature	5	24	1	"main"	Unknown	[]

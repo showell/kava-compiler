@@ -2,6 +2,50 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	4
+binding	0	6	7	number
+binding	1	43	10	number
+binding	2	44	12	number
+binding	3	68	5	number
+expressions	31
+expression	0	6	15	Binary	number
+expression	1	9	9	Binary	boolean
+expression	2	14	9	Binary	boolean
+expression	3	20	49	Binary	boolean
+expression	4	20	68	Binary	boolean
+expression	5	26	8	Binary	number
+expression	6	26	15	Binary	number
+expression	7	27	8	Binary	number
+expression	8	28	11	Binary	number
+expression	9	35	11	Binary	boolean
+expression	10	36	10	Binary	boolean
+expression	11	36	23	Binary	boolean
+expression	12	37	10	Binary	boolean
+expression	13	37	23	Binary	boolean
+expression	14	38	10	Binary	boolean
+expression	15	39	10	Binary	boolean
+expression	16	43	23	Binary	boolean
+expression	17	43	28	Step	number
+expression	18	44	23	Binary	boolean
+expression	19	44	28	Step	number
+expression	20	51	9	Binary	boolean
+expression	21	51	20	Binary	boolean
+expression	22	51	31	Binary	boolean
+expression	23	55	18	Binary	boolean
+expression	24	62	9	Binary	boolean
+expression	25	62	20	Binary	boolean
+expression	26	65	72	Binary	number
+expression	27	65	79	Binary	number
+expression	28	69	10	Binary	boolean
+expression	29	69	24	Binary	number
+expression	30	77	9	Binary	boolean
+signatures	9
+signature	0	8	1	"same"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	13	1	"differ"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	19	1	"both"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	34	1	"step"	Unknown	[("run", Unknown), ("op", Unknown)]
+signature	4	50	1	"all3"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
+signature	5	54	1	"kept"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	61	1	"either"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	73	1	"first"	Unknown	[("xs", Unknown)]
+signature	8	76	1	"sameValue"	Unknown	[("a", Unknown), ("b", Unknown)]

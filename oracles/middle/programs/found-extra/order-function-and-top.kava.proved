@@ -2,6 +2,12 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	2	9	string
+binding	1	5	11	string
+expressions	3
+expression	0	3	1	Binary	string
+expression	1	6	3	Binary	string
+expression	2	9	11	Binary	string
+signatures	1
+signature	0	4	1	"inner"	Unknown	[]

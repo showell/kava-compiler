@@ -2,6 +2,29 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	54	10	number
+binding	1	57	7	Items(string)
+binding	2	59	12	string
+binding	3	60	7	string
+binding	4	61	14	string
+expressions	10
+expression	0	4	48	Call	Items(string)
+expression	1	26	19	Unary	string
+expression	2	26	31	Binary	boolean
+expression	3	26	67	Binary	boolean
+expression	4	53	28	Binary	boolean
+expression	5	54	19	Binary	boolean
+expression	6	54	24	Step	number
+expression	7	57	57	Call	Items(string)
+expression	8	60	29	Call	string
+expression	9	61	66	Call	string
+signatures	8
+signature	0	4	58	""	Unknown	[("field", Unknown)]
+signature	1	7	15	"shout"	Unknown	[("x", Unknown)]
+signature	2	8	29	"toUpperCase"	Unknown	[]
+signature	3	8	60	"trim"	Unknown	[]
+signature	4	12	3	""	Unknown	[("this", Unknown), ("n", Unknown)]
+signature	5	15	3	"toUpperCase"	Unknown	[("this", Unknown)]
+signature	6	18	3	"padEnd"	Unknown	[("this", Unknown), ("width", Unknown), ("fill", Unknown)]
+signature	7	53	14	"pick"	Unknown	[("i", Unknown)]

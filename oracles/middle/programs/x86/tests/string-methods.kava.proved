@@ -2,6 +2,71 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	12	7	string
+binding	1	27	7	string
+expressions	62
+expression	0	5	34	Call	string
+expression	1	6	27	Call	string
+expression	2	6	49	Call	string
+expression	3	7	31	Call	string
+expression	4	7	53	Call	string
+expression	5	7	75	Call	string
+expression	6	7	97	Call	string
+expression	7	9	45	Call	string
+expression	8	9	81	Call	string
+expression	9	10	34	Call	string
+expression	10	10	60	Call	string
+expression	11	10	91	Call	string
+expression	12	10	121	Call	string
+expression	13	13	52	Member	i64
+expression	14	13	80	Member	i64
+expression	15	14	56	Member	i64
+expression	16	17	26	Call	string
+expression	17	17	49	Call	string
+expression	18	17	71	Call	string
+expression	19	17	89	Call	string
+expression	20	19	27	Call	string
+expression	21	19	49	Call	string
+expression	22	19	59	Binary	string
+expression	23	19	87	Call	string
+expression	24	19	117	Call	string
+expression	25	20	34	Call	string
+expression	26	20	64	Call	string
+expression	27	20	96	Call	string
+expression	28	20	127	Call	string
+expression	29	21	34	Call	string
+expression	30	21	60	Call	string
+expression	31	21	91	Call	string
+expression	32	22	33	Call	string
+expression	33	24	27	Call	boolean
+expression	34	24	51	Call	boolean
+expression	35	24	75	Call	boolean
+expression	36	24	95	Call	boolean
+expression	37	24	114	Call	boolean
+expression	38	24	117	Binary	string
+expression	39	25	25	Call	boolean
+expression	40	25	45	Call	boolean
+expression	41	25	66	Call	boolean
+expression	42	25	84	Call	boolean
+expression	43	25	101	Call	boolean
+expression	44	25	106	Binary	string
+expression	45	25	125	Call	boolean
+expression	46	28	52	Call	string
+expression	47	28	105	Call	string
+expression	48	29	33	Call	string
+expression	49	29	87	Call	string
+expression	50	29	119	Call	string
+expression	51	30	126	Call	string
+expression	52	33	29	Call	Items(string)
+expression	53	33	39	Call	string
+expression	54	33	59	Call	Items(string)
+expression	55	33	68	Call	string
+expression	56	33	85	Call	Items(string)
+expression	57	33	90	Member	i64
+expression	58	33	109	Call	Items(string)
+expression	59	33	113	Member	i64
+expression	60	34	27	Call	string
+expression	61	34	50	Call	number
+signatures	1
+signature	0	3	14	"show"	Unknown	[("s", Unknown)]

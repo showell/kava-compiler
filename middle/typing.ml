@@ -12,15 +12,6 @@ let reserved_name_refusal (reader : Reader_facts.t) =
       else None)
     reader.uses
 
-let unjudged_power_refusal (reader : Reader_facts.t) =
-  let rec first (index : Tokens.index) =
-    if (index :> int) >= Tokens.count reader.tokens then None
-    else
-      let token = Tokens.get reader.tokens index in
-      match token.kind with Punct ("**" | "**=") -> Some (refusal Typing_texts.unjudged_power_refusal token.position) | _ -> first (Tokens.next index)
-  in
-  first Tokens.first
-
 let power_literals (reader : Reader_facts.t) =
   let found = Hashtbl.create 4 in
   let count = Tokens.count reader.tokens in
@@ -39,8 +30,6 @@ let power_literals (reader : Reader_facts.t) =
     end
   done;
   found
-
-let nothing_proved = { typing = Typing_facts.nothing_proved; traps = [] }
 
 type flat = { faults : Refusal.t list; coercion_faults : Refusal.t list; traps : Trap.t list }
 
@@ -123,10 +112,8 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
     Long_lists.map (fun (expected : Reader_facts.expected) -> (Reader_facts.expect_span reader expected, (Tokens.get reader.tokens expected.keyword).position)) reader.expects
   in
   let walk inferred =
-    let names = Hashtbl.copy typed_names in
-    Hashtbl.iter (fun offset shape -> Hashtbl.replace names offset shape) inferred;
     let state =
-      State.start ~tokens:reader.tokens ~classes ~typed_names:names ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
+      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
         ~is_typed_program:(Judged.writes_types reader) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
     in
     Typing_walk.program state resolved.tree;
@@ -135,6 +122,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   let rec settled inferred =
     let state = walk inferred in
     let grown = Hashtbl.copy inferred in
+    let defaulted = ref [] in
     List.iter
       (fun ((at : Lexer.source_position), variable) ->
         match State.variable_binding state variable with
@@ -150,10 +138,15 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
           | None -> (
             match settled_shape ~writes:[] ~reads with
             | Some shape -> Hashtbl.replace grown at.offset shape
-            | None -> if reads = [] && Hashtbl.mem state.untyped_declared variable then Hashtbl.replace grown at.offset Kava_types.Number))
+            | None -> if reads = [] && Hashtbl.mem state.untyped_declared variable then defaulted := at.offset :: !defaulted))
         | _ -> ())
       state.declared;
-    if Hashtbl.length grown > Hashtbl.length inferred then settled grown else state
+    if Hashtbl.length grown > Hashtbl.length inferred then settled grown
+    else if !defaulted <> [] then begin
+      List.iter (fun offset -> Hashtbl.replace grown offset Kava_types.Number) !defaulted;
+      settled grown
+    end
+    else state
   in
   let state = settled (Hashtbl.create 8) in
   let flat = flattened state in
@@ -168,5 +161,4 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
 let proved_program ?(loans = []) ?(bare_items = []) (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods =
   match reserved_name_refusal reader with
   | Some refused -> Error refused
-  | None when not (Judged.is_judged reader) -> ( match unjudged_power_refusal reader with Some refused -> Error refused | None -> Ok nothing_proved)
   | None -> ( match Class_checks.checked_classes reader resolved with Error refused -> Error refused | Ok classes -> walked reader resolved ~written_methods ~loans ~bare_items classes)

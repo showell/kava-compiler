@@ -3,5 +3,7 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	1
+expression	0	5	17	Binary	string
+signatures	1
+signature	0	3	13	"valueOf"	Unknown	[]

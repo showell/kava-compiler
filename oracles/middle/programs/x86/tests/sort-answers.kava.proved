@@ -3,5 +3,24 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	8
+expression	0	6	47	Binary	boolean
+expression	1	8	47	Binary	boolean
+expression	2	8	59	Binary	boolean
+expression	3	9	47	Binary	boolean
+expression	4	9	59	Binary	boolean
+expression	5	10	47	Binary	boolean
+expression	6	10	59	Binary	boolean
+expression	7	17	45	Binary	boolean
+signatures	11
+signature	0	6	34	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	8	34	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	9	34	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	10	34	""	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	13	31	""	Unknown	[]
+signature	5	13	52	""	Unknown	[("p", Unknown)]
+signature	6	14	31	""	Unknown	[]
+signature	7	14	48	""	Unknown	[("p", Unknown)]
+signature	8	15	31	""	Unknown	[]
+signature	9	15	47	""	Unknown	[("p", Unknown)]
+signature	10	17	33	""	Unknown	[("a", Unknown), ("b", Unknown)]

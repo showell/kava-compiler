@@ -1,7 +1,95 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	94	10	Narrowed	string
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	22
+binding	0	6	12	number
+binding	1	16	7	number
+binding	2	23	5	number
+binding	3	24	10	number
+binding	4	29	10	number
+binding	5	31	10	number
+binding	6	44	12	string
+binding	7	54	10	number
+binding	8	55	12	number
+binding	9	58	10	number
+binding	10	61	12	string
+binding	11	64	10	number
+binding	12	70	10	number
+binding	13	85	10	number
+binding	14	86	10	number
+binding	15	88	10	number
+binding	16	89	10	number
+binding	17	90	5	number
+binding	18	91	5	string
+binding	19	103	10	number
+binding	20	134	10	number
+binding	21	137	10	number
+expressions	60
+expression	0	6	21	Binary	boolean
+expression	1	6	26	Step	number
+expression	2	16	22	Unary	number
+expression	3	16	25	Binary	number
+expression	4	18	29	Binary	number
+expression	5	18	58	Call	number
+expression	6	18	59	Unary	number
+expression	7	18	99	Unary	number
+expression	8	19	31	Binary	number
+expression	9	19	54	Binary	number
+expression	10	19	84	Call	number
+expression	11	21	15	Binary	number
+expression	12	24	19	Binary	boolean
+expression	13	24	25	Step	number
+expression	14	25	37	Binary	number
+expression	15	29	19	Binary	boolean
+expression	16	29	25	Step	number
+expression	17	29	49	Binary	number
+expression	18	31	19	Binary	boolean
+expression	19	31	25	Step	number
+expression	20	31	75	Binary	number
+expression	21	31	80	Binary	number
+expression	22	44	94	Member	i64
+expression	23	54	19	Binary	boolean
+expression	24	54	25	Step	number
+expression	25	55	21	Binary	boolean
+expression	26	55	27	Step	number
+expression	27	55	56	Binary	number
+expression	28	55	62	Binary	number
+expression	29	58	19	Binary	boolean
+expression	30	58	25	Step	number
+expression	31	58	70	Binary	number
+expression	32	61	93	Call	Items(string)
+expression	33	61	112	Binary	string
+expression	34	64	19	Binary	boolean
+expression	35	64	25	Step	number
+expression	36	64	67	Call	string
+expression	37	70	19	Binary	boolean
+expression	38	70	25	Step	number
+expression	39	79	58	Binary	boolean
+expression	40	85	19	Binary	boolean
+expression	41	85	25	Step	number
+expression	42	86	19	Binary	boolean
+expression	43	86	31	Binary	number
+expression	44	88	20	Binary	boolean
+expression	45	88	27	Step	number
+expression	46	89	19	Binary	boolean
+expression	47	89	25	Step	number
+expression	48	89	49	Unary	number
+expression	49	93	19	Binary	number
+expression	50	103	19	Binary	boolean
+expression	51	103	25	Step	number
+expression	52	107	9	Binary	boolean
+expression	53	113	9	Binary	boolean
+expression	54	118	9	Binary	boolean
+expression	55	126	23	Binary	boolean
+expression	56	134	19	Binary	boolean
+expression	57	134	25	Step	number
+expression	58	137	20	Binary	boolean
+expression	59	137	26	Step	number
+signatures	5
+signature	0	5	16	"filler"	Unknown	[("m", Unknown), ("n", Unknown)]
+signature	1	76	12	"fn"	Unknown	[]
+signature	2	79	42	""	Unknown	[("t", Unknown)]
+signature	3	80	106	""	Unknown	[("t", Unknown)]
+signature	4	117	14	""	Unknown	[("v", Unknown), ("k", Unknown)]

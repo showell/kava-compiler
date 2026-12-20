@@ -2,6 +2,73 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	17
+binding	0	10	12	number
+binding	1	18	12	number
+binding	2	19	14	number
+binding	3	20	14	number
+binding	4	28	7	string
+binding	5	29	12	number
+binding	6	38	12	number
+binding	7	40	14	number
+binding	8	48	7	number
+binding	9	63	7	number
+binding	10	64	12	number
+binding	11	74	12	number
+binding	12	82	12	number
+binding	13	94	12	number
+binding	14	106	7	number
+binding	15	122	12	number
+binding	16	128	12	number
+expressions	37
+expression	0	10	21	Binary	boolean
+expression	1	10	33	Step	number
+expression	2	18	21	Binary	boolean
+expression	3	18	26	Step	number
+expression	4	19	23	Binary	boolean
+expression	5	19	35	Step	number
+expression	6	20	23	Binary	boolean
+expression	7	20	35	Step	number
+expression	8	29	21	Binary	boolean
+expression	9	29	34	Step	number
+expression	10	29	45	Binary	string
+expression	11	29	52	Binary	string
+expression	12	38	21	Binary	boolean
+expression	13	38	33	Step	number
+expression	14	40	23	Binary	boolean
+expression	15	40	37	Step	number
+expression	16	40	62	Binary	number
+expression	17	50	12	Binary	boolean
+expression	18	52	11	Binary	number
+expression	19	53	15	Binary	boolean
+expression	20	64	21	Binary	boolean
+expression	21	64	33	Step	number
+expression	22	65	14	Binary	boolean
+expression	23	66	11	Binary	number
+expression	24	74	21	Binary	boolean
+expression	25	74	26	Step	number
+expression	26	82	21	Binary	boolean
+expression	27	82	33	Step	number
+expression	28	94	21	Binary	boolean
+expression	29	94	26	Step	number
+expression	30	96	11	Binary	boolean
+expression	31	107	18	Binary	boolean
+expression	32	109	11	Binary	number
+expression	33	122	21	Binary	boolean
+expression	34	122	29	Step	number
+expression	35	128	21	Binary	boolean
+expression	36	128	29	Step	number
+signatures	13
+signature	0	8	1	"sum"	Unknown	[("a", Unknown)]
+signature	1	16	1	"dot"	Unknown	[("x", Unknown), ("y", Unknown)]
+signature	2	27	1	"past"	Unknown	[("a", Unknown)]
+signature	3	36	1	"total"	Unknown	[("m", Unknown)]
+signature	4	47	1	"evens"	Unknown	[("a", Unknown)]
+signature	5	62	1	"grow"	Unknown	[("a", Unknown)]
+signature	6	73	1	"append"	Unknown	[("a", Unknown)]
+signature	7	77	1	"popped"	Unknown	[("a", Unknown)]
+signature	8	80	1	"shrink"	Unknown	[("a", Unknown)]
+signature	9	91	1	"swapping"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	10	104	1	"guarded"	Unknown	[("a", Unknown), ("go", Unknown)]
+signature	11	119	1	"held"	Unknown	[("st", Unknown)]
+signature	12	126	1	"scaled"	Unknown	[("st", Unknown)]

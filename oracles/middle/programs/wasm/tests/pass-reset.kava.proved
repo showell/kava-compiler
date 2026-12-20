@@ -1,7 +1,70 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	100	11	Overflow	i64
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	13
+binding	0	8	12	number
+binding	1	19	12	number
+binding	2	32	12	number
+binding	3	45	12	number
+binding	4	57	12	number
+binding	5	59	14	number
+binding	6	76	12	number
+binding	7	89	7	string
+binding	8	90	12	number
+binding	9	91	11	string
+binding	10	97	7	i64
+binding	11	98	12	number
+binding	12	99	11	string
+expressions	39
+expression	0	8	21	Binary	boolean
+expression	1	8	26	Step	number
+expression	2	9	21	Binary	number
+expression	3	9	28	Binary	number
+expression	4	19	21	Binary	boolean
+expression	5	19	26	Step	number
+expression	6	20	18	Binary	number
+expression	7	21	21	Binary	number
+expression	8	21	30	Binary	number
+expression	9	21	39	Binary	number
+expression	10	22	17	Binary	boolean
+expression	11	32	21	Binary	boolean
+expression	12	32	26	Step	number
+expression	13	33	21	Binary	number
+expression	14	36	16	Binary	boolean
+expression	15	45	21	Binary	boolean
+expression	16	45	26	Step	number
+expression	17	46	21	Binary	number
+expression	18	47	11	Binary	boolean
+expression	19	49	16	Binary	boolean
+expression	20	57	21	Binary	boolean
+expression	21	57	26	Step	number
+expression	22	58	23	Binary	number
+expression	23	59	23	Binary	boolean
+expression	24	59	28	Step	number
+expression	25	76	21	Binary	boolean
+expression	26	76	26	Step	number
+expression	27	77	26	Binary	number
+expression	28	90	21	Binary	boolean
+expression	29	90	26	Step	number
+expression	30	91	19	Binary	string
+expression	31	92	11	Binary	string
+expression	32	92	15	Binary	string
+expression	33	98	21	Binary	boolean
+expression	34	98	26	Step	number
+expression	35	99	22	Binary	string
+expression	36	100	11	Binary	i64
+expression	37	100	14	Member	i64
+expression	38	109	24	Binary	boolean
+signatures	10
+signature	0	6	1	"safeSum"	Unknown	[("n", Unknown)]
+signature	1	17	1	"keptOut"	Unknown	[("n", Unknown)]
+signature	2	30	1	"outer"	Unknown	[("n", Unknown)]
+signature	3	44	1	"found"	Unknown	[("n", Unknown)]
+signature	4	55	1	"nested"	Unknown	[("n", Unknown)]
+signature	5	70	1	"keepIt"	Unknown	[("a", Unknown)]
+signature	6	74	1	"keeper"	Unknown	[("n", Unknown)]
+signature	7	88	1	"joined"	Unknown	[("n", Unknown)]
+signature	8	96	1	"lengths"	Unknown	[("n", Unknown)]
+signature	9	107	1	"spanSum"	Unknown	[("px", Unknown), ("from", Unknown), ("to", Unknown)]

@@ -2,6 +2,100 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	17
+binding	0	13	5	number
+binding	1	14	10	number
+binding	2	16	5	number
+binding	3	17	10	number
+binding	4	19	5	number
+binding	5	20	10	number
+binding	6	22	5	number
+binding	7	23	10	number
+binding	8	25	5	number
+binding	9	26	10	number
+binding	10	28	5	number
+binding	11	29	10	number
+binding	12	31	10	number
+binding	13	34	10	number
+binding	14	35	9	number
+binding	15	38	5	number
+binding	16	39	10	number
+expressions	76
+expression	0	10	24	Binary	boolean
+expression	1	14	19	Binary	boolean
+expression	2	14	25	Step	number
+expression	3	14	42	Binary	number
+expression	4	14	54	Call	number
+expression	5	14	58	Binary	number
+expression	6	14	64	Binary	number
+expression	7	17	19	Binary	boolean
+expression	8	17	25	Binary	number
+expression	9	17	47	Binary	number
+expression	10	17	59	Call	number
+expression	11	17	63	Binary	number
+expression	12	17	69	Binary	number
+expression	13	20	19	Binary	boolean
+expression	14	20	24	Step	number
+expression	15	20	39	Binary	number
+expression	16	20	51	Call	number
+expression	17	20	55	Binary	number
+expression	18	20	60	Binary	number
+expression	19	20	65	Binary	number
+expression	20	20	70	Binary	number
+expression	21	20	82	Call	number
+expression	22	20	86	Binary	number
+expression	23	20	91	Binary	number
+expression	24	23	19	Binary	boolean
+expression	25	23	24	Step	number
+expression	26	23	39	Binary	number
+expression	27	23	51	Call	number
+expression	28	23	70	Binary	number
+expression	29	23	75	Binary	number
+expression	30	26	19	Binary	boolean
+expression	31	26	24	Step	number
+expression	32	26	41	Binary	number
+expression	33	26	53	Call	number
+expression	34	26	57	Binary	number
+expression	35	26	77	Binary	number
+expression	36	29	19	Binary	boolean
+expression	37	29	24	Step	number
+expression	38	29	37	Binary	number
+expression	39	29	49	Call	number
+expression	40	29	53	Binary	number
+expression	41	29	58	Binary	number
+expression	42	31	19	Binary	boolean
+expression	43	31	24	Step	number
+expression	44	32	19	Binary	number
+expression	45	32	36	Call	number
+expression	46	32	39	Binary	number
+expression	47	32	44	Binary	number
+expression	48	32	63	Call	number
+expression	49	32	67	Binary	number
+expression	50	32	72	Binary	number
+expression	51	32	77	Binary	number
+expression	52	32	96	Call	number
+expression	53	32	99	Binary	number
+expression	54	32	104	Binary	number
+expression	55	34	19	Binary	boolean
+expression	56	34	25	Binary	number
+expression	57	35	15	Binary	number
+expression	58	36	24	Binary	number
+expression	59	36	33	Binary	number
+expression	60	36	42	Binary	number
+expression	61	36	47	Binary	number
+expression	62	36	65	Call	number
+expression	63	36	68	Binary	number
+expression	64	36	86	Call	number
+expression	65	36	89	Binary	number
+expression	66	39	19	Binary	boolean
+expression	67	39	25	Step	number
+expression	68	39	40	Binary	number
+expression	69	39	45	Binary	number
+expression	70	40	32	Call	number
+expression	71	40	36	Binary	number
+expression	72	40	54	Call	number
+expression	73	40	57	Binary	number
+expression	74	40	76	Call	number
+expression	75	40	80	Binary	number
+signatures	1
+signature	0	8	1	"floor_sum"	Unknown	[("from", Unknown), ("to", Unknown), ("by", Unknown)]

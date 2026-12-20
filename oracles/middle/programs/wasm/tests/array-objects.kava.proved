@@ -2,6 +2,22 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	20	12	number
+binding	1	25	10	number
+binding	2	39	10	number
+expressions	9
+expression	0	20	21	Binary	boolean
+expression	1	20	34	Step	number
+expression	2	25	19	Binary	boolean
+expression	3	25	25	Step	number
+expression	4	25	49	Binary	number
+expression	5	34	49	Binary	boolean
+expression	6	34	72	Binary	boolean
+expression	7	39	19	Binary	boolean
+expression	8	39	42	Step	number
+signatures	4
+signature	0	4	1	"point"	Unknown	[("x", Unknown), ("y", Unknown)]
+signature	1	8	1	"moved"	Unknown	[("p", Unknown), ("d", Unknown)]
+signature	2	12	1	"total"	Unknown	[("ps", Unknown)]
+signature	3	18	1	"shifted"	Unknown	[("ps", Unknown), ("d", Unknown)]

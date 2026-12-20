@@ -2,6 +2,37 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	5
+binding	0	40	9	number
+binding	1	41	9	boolean
+binding	2	42	9	string
+binding	3	53	5	number
+binding	4	93	12	number
+expressions	10
+expression	0	9	15	Binary	boolean
+expression	1	33	13	Binary	boolean
+expression	2	33	22	Binary	boolean
+expression	3	41	13	Unary	boolean
+expression	4	42	13	Unary	string
+expression	5	55	17	Binary	number
+expression	6	85	17	Binary	boolean
+expression	7	93	21	Binary	boolean
+expression	8	93	26	Step	number
+expression	9	95	11	Binary	boolean
+signatures	16
+signature	0	7	1	"unwritten"	Unknown	[("n", Unknown)]
+signature	1	14	1	"added"	Unknown	[("n", Unknown)]
+signature	2	22	1	"indexed"	Unknown	[("n", Unknown)]
+signature	3	30	1	"identity"	Unknown	[("n", Unknown)]
+signature	4	38	1	"tests"	Unknown	[("n", Unknown), ("c", Unknown)]
+signature	5	54	1	"bump"	Unknown	[]
+signature	6	58	1	"skipped"	Unknown	[("n", Unknown)]
+signature	7	66	1	"spread"	Unknown	[("n", Unknown)]
+signature	8	74	1	"nested"	Unknown	[("n", Unknown)]
+signature	9	81	1	"pushed"	Unknown	[("n", Unknown)]
+signature	10	90	1	"made_again"	Unknown	[("n", Unknown)]
+signature	11	103	1	"method"	Unknown	[("n", Unknown)]
+signature	12	104	21	"f"	Unknown	[("v", Unknown)]
+signature	13	110	1	"same_scope"	Unknown	[("n", Unknown)]
+signature	14	112	13	"g"	Unknown	[]
+signature	15	118	1	"trying"	Unknown	[("n", Unknown)]

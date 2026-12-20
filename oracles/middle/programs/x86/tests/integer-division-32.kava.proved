@@ -2,6 +2,32 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	12	12	number
+binding	1	20	12	number
+binding	2	27	12	number
+binding	3	35	12	number
+binding	4	43	12	number
+binding	5	51	12	number
+expressions	13
+expression	0	12	30	Binary	boolean
+expression	1	12	44	Step	number
+expression	2	20	30	Binary	boolean
+expression	3	20	44	Step	number
+expression	4	27	30	Binary	boolean
+expression	5	27	44	Step	number
+expression	6	35	21	Binary	boolean
+expression	7	35	26	Step	number
+expression	8	43	16	Unary	number
+expression	9	43	22	Binary	boolean
+expression	10	43	28	Step	number
+expression	11	51	33	Binary	boolean
+expression	12	51	41	Step	number
+signatures	7
+signature	0	11	1	"near_top"	Unknown	[("divisors", Unknown)]
+signature	1	19	1	"past_top"	Unknown	[("divisors", Unknown)]
+signature	2	26	1	"wide_divisor"	Unknown	[("divisors", Unknown)]
+signature	3	34	1	"zero_divisor"	Unknown	[("divisors", Unknown)]
+signature	4	42	1	"negative_dividend"	Unknown	[("divisors", Unknown)]
+signature	5	49	1	"places"	Unknown	[("steps", Unknown)]
+signature	6	59	1	"main"	Unknown	[]

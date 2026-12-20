@@ -1,7 +1,14 @@
 kava-proved 1
 judged	false
-traps	0
+traps	1
+trap	0	7	29	Indexed	-
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	1
+binding	0	10	7	number
+expressions	3
+expression	0	7	16	Call	number
+expression	1	7	24	Member	Items(string)
+expression	2	7	29	Index	string
+signatures	2
+signature	0	6	1	"first"	Unknown	[]
+signature	1	11	1	"plusBase"	Unknown	[("x", Unknown)]

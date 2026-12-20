@@ -2,6 +2,57 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	10
+binding	0	12	7	number
+binding	1	23	7	number
+binding	2	24	7	number
+binding	3	37	7	number
+binding	4	53	7	number
+binding	5	67	7	number
+binding	6	79	7	string
+binding	7	80	7	number
+binding	8	94	7	number
+binding	9	96	9	number
+expressions	33
+expression	0	13	12	Binary	boolean
+expression	1	15	11	Binary	number
+expression	2	25	12	Binary	boolean
+expression	3	27	11	Binary	boolean
+expression	4	27	38	Binary	number
+expression	5	28	11	Binary	number
+expression	6	38	12	Binary	boolean
+expression	7	39	11	Binary	boolean
+expression	8	41	11	Binary	number
+expression	9	54	12	Binary	boolean
+expression	10	55	11	Binary	boolean
+expression	11	56	9	Unary	string
+expression	12	56	21	Binary	boolean
+expression	13	57	11	Binary	number
+expression	14	68	12	Binary	boolean
+expression	15	69	11	Binary	boolean
+expression	16	71	11	Binary	number
+expression	17	81	12	Binary	boolean
+expression	18	82	15	Binary	string
+expression	19	82	22	Binary	string
+expression	20	83	11	Binary	boolean
+expression	21	84	11	Binary	boolean
+expression	22	85	11	Binary	number
+expression	23	95	12	Binary	boolean
+expression	24	97	14	Binary	boolean
+expression	25	98	15	Binary	number
+expression	26	98	19	Binary	number
+expression	27	98	34	Binary	number
+expression	28	98	38	Binary	number
+expression	29	98	47	Binary	number
+expression	30	99	13	Binary	number
+expression	31	101	11	Binary	number
+expression	32	115	48	Binary	boolean
+signatures	8
+signature	0	9	1	"sum_of"	Unknown	[("st", Unknown)]
+signature	1	21	1	"past_end"	Unknown	[("st", Unknown)]
+signature	2	35	1	"stores"	Unknown	[("st", Unknown), ("v", Unknown)]
+signature	3	47	1	"spoil"	Unknown	[("st", Unknown)]
+signature	4	50	1	"called"	Unknown	[("st", Unknown)]
+signature	5	63	1	"aliased"	Unknown	[("st", Unknown)]
+signature	6	77	1	"swapped"	Unknown	[("st", Unknown)]
+signature	7	91	1	"grid"	Unknown	[("st", Unknown)]

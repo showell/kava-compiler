@@ -3,5 +3,14 @@ judged	false
 traps	0
 declared-fields	0
 bindings	0
-expressions	0
-signatures	0
+expressions	1
+expression	0	44	22	Binary	boolean
+signatures	8
+signature	0	6	1	"forward"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	1	11	1	"reverse"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	2	16	1	"floored"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	3	21	1	"flooredAfter"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	4	26	1	"narrow"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	5	31	1	"written"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	37	1	"crossed"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	42	1	"walk"	Unknown	[("n", Unknown), ("w", Unknown)]

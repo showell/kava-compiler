@@ -2,6 +2,68 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	12
+binding	0	15	9	number
+binding	1	16	7	number
+binding	2	18	7	number
+binding	3	19	12	number
+binding	4	20	11	number
+binding	5	38	12	number
+binding	6	54	7	number
+binding	7	55	9	number
+binding	8	56	7	number
+binding	9	76	12	number
+binding	10	77	11	number
+binding	11	81	11	boolean
+expressions	45
+expression	0	19	21	Binary	boolean
+expression	1	19	30	Step	number
+expression	2	20	26	Call	number
+expression	3	20	29	Binary	number
+expression	4	20	35	Binary	number
+expression	5	23	12	Binary	boolean
+expression	6	23	19	Step	number
+expression	7	24	14	Binary	boolean
+expression	8	25	26	Binary	boolean
+expression	9	25	34	Step	number
+expression	10	38	16	Unary	number
+expression	11	38	22	Binary	boolean
+expression	12	38	28	Step	number
+expression	13	39	27	Call	number
+expression	14	39	30	Binary	number
+expression	15	40	27	Call	number
+expression	16	40	30	Binary	number
+expression	17	42	18	Binary	number
+expression	18	44	18	Binary	number
+expression	19	55	17	Unary	number
+expression	20	60	7	Binary	number
+expression	21	61	15	Call	number
+expression	22	61	18	Binary	number
+expression	23	62	7	Binary	number
+expression	24	63	15	Call	number
+expression	25	63	18	Binary	number
+expression	26	64	7	Binary	number
+expression	27	64	19	Call	number
+expression	28	64	22	Binary	number
+expression	29	65	7	Binary	number
+expression	30	65	12	Binary	number
+expression	31	66	7	Binary	number
+expression	32	67	15	Call	number
+expression	33	67	18	Binary	number
+expression	34	68	15	Call	number
+expression	35	76	21	Binary	boolean
+expression	36	76	26	Step	number
+expression	37	77	28	Call	number
+expression	38	77	31	Binary	number
+expression	39	78	14	Binary	boolean
+expression	40	79	11	Binary	number
+expression	41	79	15	Binary	boolean
+expression	42	80	14	Binary	boolean
+expression	43	80	20	Binary	number
+expression	44	81	25	Binary	boolean
+signatures	5
+signature	0	12	1	"hot"	Unknown	[]
+signature	1	33	1	"signs"	Unknown	[]
+signature	2	51	1	"divisors"	Unknown	[]
+signature	3	74	1	"equalities"	Unknown	[]
+signature	4	87	1	"main"	Unknown	[]

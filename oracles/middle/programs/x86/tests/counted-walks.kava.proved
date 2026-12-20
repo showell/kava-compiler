@@ -2,6 +2,22 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	2
+binding	0	63	7	number
+binding	1	64	12	number
+expressions	8
+expression	0	16	11	Binary	boolean
+expression	1	44	16	Unary	string
+expression	2	45	18	Binary	boolean
+expression	3	54	15	Binary	boolean
+expression	4	64	21	Binary	boolean
+expression	5	64	34	Step	number
+expression	6	66	17	Binary	boolean
+expression	7	66	36	Binary	number
+signatures	6
+signature	0	11	1	"pushed"	Unknown	[]
+signature	1	22	1	"shortened"	Unknown	[]
+signature	2	40	1	"undefinedItems"	Unknown	[]
+signature	3	51	1	"skipped"	Unknown	[("xs", Unknown)]
+signature	4	62	1	"nested"	Unknown	[("xs", Unknown)]
+signature	5	73	1	"letters"	Unknown	[("s", Unknown)]

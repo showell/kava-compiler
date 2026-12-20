@@ -2,6 +2,30 @@ kava-proved 1
 judged	false
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	6
+binding	0	5	12	number
+binding	1	6	12	number
+binding	2	8	16	number
+binding	3	15	5	number
+binding	4	16	5	string
+binding	5	17	10	number
+expressions	17
+expression	0	5	21	Binary	boolean
+expression	1	5	26	Step	number
+expression	2	5	44	Binary	boolean
+expression	3	6	21	Binary	number
+expression	4	6	25	Binary	boolean
+expression	5	6	30	Step	number
+expression	6	8	22	Binary	number
+expression	7	8	29	Binary	boolean
+expression	8	8	40	Binary	number
+expression	9	17	19	Binary	boolean
+expression	10	17	35	Step	number
+expression	11	19	5	Step	number
+expression	12	20	17	Binary	string
+expression	13	20	21	Binary	string
+expression	14	25	12	Unary	boolean
+expression	15	28	24	Binary	boolean
+expression	16	28	41	Member	i64
+signatures	1
+signature	0	3	1	"sieve"	Unknown	[("n", Unknown)]
