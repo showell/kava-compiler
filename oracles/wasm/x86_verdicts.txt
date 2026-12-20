@@ -349,6 +349,7 @@ wasm/tests/wrapped-remainders-exits.kava	compiled
 wasm/tests/wrapped-remainders.kava	compiled
 x86/tests/checked-narrowing.kava	compiled
 x86/tests/dynamic-scalars.kava	compiled
+x86/tests/dynamic-string-drops.kava	compiled
 x86/tests/hybrid-stats.kava	compiled
 x86/tests/hybrid-words.kava	compiled
 x86/tests/number-of-text.kava	compiled

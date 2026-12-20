@@ -4,5 +4,6 @@ oracles/wasm/programs/kava/tests/wasm/object-scalar-written.kava	an assignment u
 oracles/wasm/programs/kava/tests/wasm/words-returned.kava	a function value (closures come later)
 oracles/wasm/programs/x86/tests/checked-narrowing.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
 oracles/wasm/programs/x86/tests/dynamic-scalars.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
+oracles/wasm/programs/x86/tests/dynamic-string-drops.kava	a value returned from a function with no result type
 oracles/wasm/programs/x86/tests/hybrid-stats.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set
 oracles/wasm/programs/x86/tests/hybrid-words.kava	a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set

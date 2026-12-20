@@ -32,12 +32,13 @@ type t = {
   appends : append_plan Nodes.t;
   counted_names : unit B.t;
   held_reads : unit Nodes.t;
+  owned_texts : unit Nodes.t;
 }
 
 let none =
   { counting = false; actions = Nodes.create 1; holding = B.create 1; owned_conditionals = Nodes.create 1; site_kinds = Hashtbl.create 1;
     drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; under_risk = Nodes.create 1;
-    appends = Nodes.create 1; held_reads = Nodes.create 1; counted_names = B.create 1 }
+    appends = Nodes.create 1; held_reads = Nodes.create 1; counted_names = B.create 1; owned_texts = Nodes.create 1 }
 
 let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : bool =
   match site with
@@ -86,10 +87,15 @@ type walk = {
   called : (string, string list) Hashtbl.t;
   dropping : (string, unit) Hashtbl.t;
   appends : (fn * expression * Binding.t * expression) list ref;
+  narrowed_texts : (int, unit) Hashtbl.t;
 }
+
+let is_narrowed_text w (e : expression) : bool =
+  match Ast_places.expression_place e with Some at -> Hashtbl.mem w.narrowed_texts at.offset | None -> false
 
 let kind w (e : expression) =
   match e with
+  | _ when is_narrowed_text w e -> Some Value_kind.Text
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Program_facts.result_kind w.facts binding
   | Call { position; _ }
     when not (Typing_facts.Site_map.mem { operation = Call; position } w.facts.typing.operation_shapes)
@@ -291,6 +297,7 @@ let joined a b = if rank a >= rank b then a else b
 
 let rec value_class w (f : fn) (e : expression) : value =
   match e with
+  | _ when is_narrowed_text w e -> Owned
   | _ when w.constant_text e -> Static
   | Conditional (_, a, b) -> joined (value_class w f a) (value_class w f b)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Owned
@@ -342,6 +349,7 @@ let action_at w ~(risky : bool) (place : place) (v : value) =
 let rec placed w (f : fn) (place : place) (e : expression) =
   if is_text w e then begin
     let v = value_class w f e in
+    if v = Owned then Nodes.replace w.t.owned_texts e ();
     recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v);
     match e with
     | Conditional (test, a, b) ->
@@ -442,13 +450,15 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
       drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
-      appends = Nodes.create 16; held_reads = Nodes.create 16; counted_names = B.create 16 }
+      appends = Nodes.create 16; held_reads = Nodes.create 16; counted_names = B.create 16; owned_texts = Nodes.create 64 }
   in
   let sites = Array.of_list (Escapes.sites escapes) in
   let slotted_all = Array.mapi (fun n site -> keeps_slots && is_slotted ~in_reset_pass ~scalar_replaced ~owned n site) sites in
   let slotted n = slotted_all.(n) in
+  let narrowed_texts = Hashtbl.create 8 in
+  List.iter (fun (trap : Trap.t) -> match trap.operation with Narrowed Kava_types.Text -> Hashtbl.replace narrowed_texts trap.position.offset () | _ -> ()) read.program_traps;
   let w =
-    { facts; escapes; answers; owned; in_reset_pass; constant_text = is_constant_text; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref [] }
+    { facts; escapes; answers; owned; in_reset_pass; constant_text = is_constant_text; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref []; narrowed_texts }
   in
   let start = { name = "_start"; is_start = true; statements = read.compilers_tree.statements; parameters = [] } in
   let functions =
@@ -523,6 +533,7 @@ let counting t = t.counting
 let action t e = if t.counting then Option.value ~default:Nothing (Nodes.find_opt t.actions e) else Nothing
 let is_holding t binding : bool = t.counting && B.mem t.holding binding
 let is_counted_name t binding : bool = t.counting && B.mem t.counted_names binding
+let is_owned_text t e : bool = t.counting && Nodes.mem t.owned_texts e
 let is_owned_conditional t e : bool = t.counting && Nodes.mem t.owned_conditionals e
 let site_kind t n = Hashtbl.find_opt t.site_kinds n
 let needs_plans t = t.needs_plans

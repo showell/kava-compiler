@@ -1,12 +1,12 @@
-(function twice(dynamic): dynamic size 4 parameters (s:dynamic) held []
-  (body holds []
-    (return releases [] (+:dyn (read:dyn s:dynamic) (read:dyn s:dynamic)))
-    (return releases [] undefined)))
-(function same(dynamic): dynamic size 2 parameters (x:dynamic) held []
-  (body holds [] (return releases [] (read:dyn x:dynamic)) (return releases [] undefined)))
-(function glue(dynamic): void size 54 parameters (n:dynamic) held []
+(function twice(dynamic): dynamic size 4 parameters (s:dynamic) held [s:dynamic h1]
   (body holds [h1]
-    (declare text:string held h1 "")
+    (return releases [h1] (+:dyn (read:dyn s:dynamic) (read:dyn s:dynamic)))
+    (return releases [h1] undefined)))
+(function same(dynamic): dynamic size 2 parameters (x:dynamic) held [x:dynamic h2]
+  (body holds [h2] (return releases [h2] (read:dyn x:dynamic)) (return releases [h2] undefined)))
+(function glue(dynamic): void size 54 parameters (n:dynamic) held [n:dynamic h3]
+  (body holds [h4 h3]
+    (declare text:string held h4 "")
     (text-write text:string old-dropped@12:3
       (narrowed:text checked (call:dyn twice passing [literal] (boxed "ab"))))
     (declare total:number 0.5)
@@ -18,27 +18,27 @@
       (write:bool seen:boolean
         (narrowed:bool checked (call:dyn same (boxed (>:dyn (read:dyn n:dynamic) (boxed 1)))))))
     (text-write text:string old-dropped@17:3
-      (then-drop [t2]
+      (then-drop [t5]
         (narrowed:text checked
           (call:dyn same
-            (boxed (counted no-share until-statement-end t2 (joined (read:text text:string) "!")))))))
+            (boxed (counted no-share until-statement-end t5 (joined (read:text text:string) "!")))))))
     (scope holds []
       (declare i:number 0)
       (loop labels []
         (test-first (<:num (read:num i:number) 3))
         (body holds []
           (text-write text:string old-dropped@19:5
-            (then-drop [t3]
+            (then-drop [t6]
               (narrowed:text checked
                 (call:dyn same loops 1
                   (boxed
-                    (counted no-share until-statement-end t3
+                    (counted no-share until-statement-end t6
                       (joined (read:text text:string) (of-num (read:num i:number))))))))))
         (update (run (step:num x++ i:number)))
         no-test-after))
     (print
-      (then-drop [t4]
-        (counted no-share until-statement-end t4
+      (then-drop [t7]
+        (counted no-share until-statement-end t7
           (template ""
             (read:text text:string)
             " "

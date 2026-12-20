@@ -24,6 +24,8 @@ let arithmetic_name (op : double_arithmetic) =
 
 let remainder_name = "rt.dyn_remainder"
 let type_of_name = "rt.dyn_type_of"
+let shared_name = "rt.dyn_shared"
+let dropped_name = "rt.dyn_dropped"
 
 let box_number t d = integer_select t (double_compare t Unequal d d) ~yes:(constant t canonical_nan) ~no:(double_bits t d)
 let box_boolean t b = word_bitwise t Word_or (integer_of_boolean t b) (Register (constant t false_word))
@@ -233,11 +235,22 @@ let type_of_graph () =
       s.jump ();
       Reference_register result)
 
+let counted_graph (counted : Ir.t -> Ir.reference -> unit) () =
+  shaped [ Integer_class ] (fun s given ->
+      let t = s.t and w = word (List.hd given) in
+      let text, other = s.branch (tagged_string t w) in
+      s.place text;
+      counted t (payload_text t w);
+      s.jump ();
+      s.place other;
+      s.jump ();
+      Integer_register w)
+
 let routines : (string * (unit -> Ir.graph)) list =
   [
     (number_name, number_graph); (truth_name, truth_graph); (text_name, text_graph); (printed_name, printed_graph);
     (add_name, arithmetic_graph Double_add); (arithmetic_name Double_subtract, arithmetic_graph Double_subtract);
     (arithmetic_name Double_multiply, arithmetic_graph Double_multiply); (arithmetic_name Double_divide, arithmetic_graph Double_divide);
     (remainder_name, remainder_graph); (equal_name, equal_graph); (less_name, ordered_graph Less); (less_or_equal_name, ordered_graph Less_or_equal);
-    (type_of_name, type_of_graph);
+    (type_of_name, type_of_graph); (shared_name, counted_graph text_shared); (dropped_name, counted_graph text_dropped);
   ]

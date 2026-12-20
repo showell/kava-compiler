@@ -1,0 +1,155 @@
+// Dynamic strings are counted and dropped on x86: each loop below makes a
+// fresh 1 KB string a trip, 20000 trips, so one count leaked a trip passes
+// this program's check heap (its unpoisoned build), and a count dropped
+// twice meets the poisoned free. Untyped code throughout, beside the typed
+// helpers it calls.
+// x86 check heap: 16 MB
+function makePad() {
+  let s = "x";
+  for (let k = 0; k < 10; k++) s = s + s;
+  return s;
+}
+
+function typedPad(i: i64): string {
+  let s = "x";
+  for (let k: i64 = 0; k < 10; k++) s = s + s;
+  return s + `${i}`;
+}
+
+function lengthOf(x) {
+  return String(x).length;
+}
+
+function made(pad, i) {
+  return pad + i;
+}
+
+function madeDeep(pad, i, depth) {
+  if (depth === 0) return pad + i;
+  return madeDeep(pad, i, depth - 1);
+}
+
+function second(x, y) {
+  return y;
+}
+
+function dropDeep(x, depth) {
+  if (depth === 0) return x;
+  return dropDeep(x, depth - 1);
+}
+
+function passed(pad) {
+  let last = pad;
+  for (let i = 0; i < 20000; i++) last = second(pad + i, pad);
+  for (let i = 0; i < 20000; i++) last = dropDeep(pad + i, 2);
+  return last;
+}
+
+function reassigned(pad) {
+  let s = pad;
+  for (let i = 0; i < 20000; i++) s = pad + i;
+  return s;
+}
+
+function compounded(pad) {
+  let last = pad;
+  for (let i = 0; i < 20000; i++) {
+    let t = pad;
+    t += "y";
+    last = t;
+  }
+  return last;
+}
+
+function templated(pad) {
+  let n = 0;
+  for (let i = 0; i < 20000; i++) {
+    const t = `${pad}${i}`;
+    n = t.length;
+  }
+  return n;
+}
+
+function narrowed(pad) {
+  let s = "";
+  for (let i = 0; i < 20000; i++) s = made(pad, i);
+  return s;
+}
+
+function chosen(pad) {
+  let last = pad;
+  for (let i = 0; i < 20000; i++) {
+    const a = pad + i;
+    const b = pad + "b";
+    last = (i % 2 === 0 ? null : a) ?? b;
+  }
+  return last;
+}
+
+function found(pad, k) {
+  for (let j = 0; j < 1000; j++) {
+    const t = pad + j;
+    if (j === k) return t;
+  }
+  return pad;
+}
+
+function early(pad) {
+  let last = pad;
+  for (let i = 0; i < 20000; i++) last = found(pad, i % 3);
+  return last;
+}
+
+let shared = makePad();
+
+function setShared(pad, i) {
+  shared = pad + i;
+}
+
+function globals(pad) {
+  for (let i = 0; i < 20000; i++) setShared(pad, i);
+  for (let i = 0; i < 20000; i++) shared = typedPad(i) + "x";
+  return shared;
+}
+
+function nested(pad) {
+  let s = pad;
+  let t = pad;
+  for (let i = 0; i < 20000; i++) {
+    s = pad + i;
+    t = (s += "x");
+    s += (s = "y");
+  }
+  return t + s;
+}
+
+function skipped(pad) {
+  let n = 0;
+  for (let i = 0; i < 20000; i++) {
+    const t = pad + i;
+    if (i % 3 === 0) continue;
+    if (i === 19999) break;
+    n = n + 1;
+  }
+  return n;
+}
+
+function deep(pad) {
+  let last = pad;
+  for (let i = 0; i < 20000; i++) last = madeDeep(pad, i, 2);
+  return last;
+}
+
+const pad = makePad();
+print_line(`reassigned ${lengthOf(reassigned(pad))}`);
+print_line(`compounded ${lengthOf(compounded(pad))}`);
+print_line(`templated ${templated(pad)}`);
+print_line(`narrowed ${lengthOf(narrowed(pad))}`);
+print_line(`chosen ${lengthOf(chosen(pad))}`);
+print_line(`early ${lengthOf(early(pad))}`);
+print_line(`globals ${lengthOf(globals(pad))}`);
+print_line(`nested ${lengthOf(nested(pad))}`);
+print_line(`skipped ${skipped(pad)}`);
+print_line(`deep ${lengthOf(deep(pad))}`);
+print_line(`passed ${lengthOf(passed(pad))}`);
+print_line(`pad ${lengthOf(pad)}`);

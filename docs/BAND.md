@@ -68,7 +68,7 @@ LANGUAGE.md section 3, "Targets", holds the language's rule: typing is per value
 
 **Encoding.** A dynamic value is one 64-bit word, NaN-boxed. NaN is canonicalized wherever a dynamic number is made, and the payload's width is each backend's choice. The tree says only `Dynamic`.
 
-**Memory.** Every dynamic heap value is a shared, counted reference, as x86 counts strings; a drop checks the tag first. Cycles leak in dynamic mode (LANGUAGE.md, "Targets").
+**Memory.** Every dynamic heap value is a shared, counted reference, as x86 counts strings; a drop checks the tag first. Cycles leak in dynamic mode (LANGUAGE.md, "Targets"). **[Status: Built]** on x86 for strings: every dynamic word is owned, so a read shares, a consumer drops what it reads, a write drops the old word, and a dynamic local or parameter keeps its word until its scope ends; a narrowing to a string hands its count to the typed side (`test_programs/x86/tests/dynamic-string-drops.kava`, run poisoned and, unpoisoned, at its stated 16 MB check heap, which one leaked count a trip passes).
 
 **What it asks of the middle.** Two changes, both new facts and neither a changed one:
 

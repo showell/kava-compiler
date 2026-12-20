@@ -20,7 +20,11 @@
 -- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
 -- and fails on any difference (each program is compiled with a 1 GiB heap
 -- as the poison check build, so a run
--- that stops at the heap's cap, or meets a freed string, differs). The
+-- that stops at the heap's cap, or meets a freed string, differs). A
+-- program with a line `// x86 check heap: <n> MB` runs again, unpoisoned,
+-- with that heap: the poisoned free never reuses a block, so only that run
+-- stops at a leak (its row's file ends -capped; a match adds no count,
+-- a difference is one). The
 -- compiling half also holds each
 -- compiled program's trap census to wasm's build of it and counts its
 -- stubs' branches (`X86 CENSUS: ...`),
@@ -61,7 +65,7 @@ function main()
       local got = r.out .. "[exit " .. get(r, "code", -1) .. "]\n"
       local expected = read(fields[2])
       if r.ended == "exit" and got == expected then
-        matched = matched + 1
+        if sub(fields[1], -7) ~= "-capped" then matched = matched + 1 end
       elseif r.ended ~= "exit" then
         differ = differ + 1
         print("DIFFER " .. fields[2] .. ": ended by a " .. r.ended .. ", not an exit")

@@ -500,7 +500,9 @@ and boolean b (e : Ast.expression) : boolean =
 and text b ~what (e : Ast.expression) : text =
   match classified b e with
   | Some Text_class -> text_node b e
-  | Some Dynamic_class when narrowing_trap b e <> None -> node e (Text_narrowed (narrowing b e))
+  | Some Dynamic_class when narrowing_trap b e <> None -> (
+      let made = node e (Text_narrowed (narrowing b e)) in
+      match counting b (String_counts.action b.counts e) with Some c -> node e (Counted (c, made)) | None -> made)
   | _ -> refuse what (Ast_places.expression_place e)
 
 and narrowing_trap b (e : Ast.expression) : trapped option = trapped_at b (Ast_places.expression_place e) (function Trap.Narrowed _ -> true | _ -> false)
@@ -788,7 +790,11 @@ and effect_node b (e : Ast.expression) : effect =
 and dynamic b (e : Ast.expression) : dynamic =
   match (e, classified b e) with
   | (Undefined | Null), _ | _, Some Dynamic_class -> dynamic_node b e
-  | _, Some _ -> node e (Boxed (value b e))
+  | _, Some _ -> (
+      match value b e with
+      | Text ({ form = Counted _; _ } as t) -> node e (Boxed (Text t))
+      | Text t when String_counts.is_owned_text b.counts e -> node e (Boxed (Text (node e (Counted ({ shares = false; kept = Given_to_its_place }, t)))))
+      | v -> node e (Boxed v))
   | _, None -> unbuilt e
 
 and dynamic_node b (e : Ast.expression) : dynamic =
@@ -912,7 +918,7 @@ and statement b (s : Ast.statement) : statement list =
               let declared = local b name binding in
               let value = part b (slotted b ~into:declared.cls) init in
               let held =
-                if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
+                if (is_text_binding b binding && String_counts.is_holding b.counts binding) || (declared.cls = Some Dynamic && not (Program_facts.Binding_table.mem b.facts.top_level binding && List.mem binding (Global_uses.named b.facts.global_uses))) then begin
                   let h = Hold (fresh b) in
                   held_in_block b h;
                   Some h
@@ -1056,7 +1062,7 @@ let function_body b (binding, (f : Program_facts.top_function)) : function_body 
   let held_parameters =
     List.filter_map
       (fun ((p : local), binding) ->
-        if is_text_binding b binding && String_counts.is_holding b.counts binding then begin
+        if (is_text_binding b binding && String_counts.is_holding b.counts binding) || p.cls = Some Dynamic then begin
           let h = Hold (fresh b) in
           held_in_block b h;
           Some (p, h)

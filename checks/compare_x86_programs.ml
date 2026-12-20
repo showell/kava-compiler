@@ -45,6 +45,17 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
 
 let check_heap_cap = 0x4000_0000L
 
+let stated_heap_cap text : (int64 option, string) result =
+  let marked = List.filter (fun line -> String.starts_with ~prefix:"// x86 check heap" line) (String.split_on_char '\n' text) in
+  let parsed line = try Some (Scanf.sscanf line "// x86 check heap: %d MB%!" (fun mb -> mb)) with Scanf.Scan_failure _ | Failure _ | End_of_file -> None in
+  match marked with
+  | [] -> Ok None
+  | [ line ] -> (
+      match parsed line with
+      | Some mb when mb > 0 -> Ok (Some (Int64.mul (Int64.of_int mb) 0x10_0000L))
+      | _ -> Error (Printf.sprintf "its line %S is no `// x86 check heap: <n> MB`" line))
+  | _ -> Error "it states its check heap twice"
+
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
@@ -90,7 +101,17 @@ let () =
                       named
                     end
                   in
-                  Buffer.add_string rows (Printf.sprintf "%s\t%s\t%s\n" file oracle arguments))
+                  Buffer.add_string rows (Printf.sprintf "%s\t%s\t%s\n" file oracle arguments);
+                  match stated_heap_cap text with
+                  | Ok None -> ()
+                  | Error why -> incr differ; Printf.printf "DIFFER %s: %s\n" program why
+                  | Ok (Some heap_cap) -> (
+                      match X86_lowering.Program_executable.compiled ~heap_cap ~file:(Filename.basename program) text with
+                      | Compiled { bytes; _ } ->
+                          let capped = file ^ "-capped" in
+                          Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_trunc; Open_binary ] 0o755 (Filename.concat output capped) (fun c -> output_string c bytes);
+                          Buffer.add_string rows (Printf.sprintf "%s\t%s\t%s\n" capped oracle arguments)
+                      | _ -> incr differ; Printf.printf "DIFFER %s: its build at its stated check heap is not compiled\n" program))
         runs;
       let verdicts_text = String.concat "" (List.sort compare !verdicts) in
       Out_channel.with_open_bin (Filename.concat output "x86_verdicts.txt") (fun c -> output_string c verdicts_text);
