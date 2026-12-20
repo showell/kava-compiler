@@ -392,7 +392,18 @@ and boxed ctx (v : Counted_tree.value) : Ir.integer =
 and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
   placed ctx d;
   let ir = ctx.ir in
+  let int32 w =
+    match Ir.call ir Wrap_i32.name [ Double_register (dynamic_number ctx w) ] ~result:(Some Integer_class) with
+    | Some (Integer_register r) -> r
+    | _ -> kava_bug "rt.wrap_i32 with no integer"
+  in
+  let as_number (i : Ir.integer) = Ir.double_bits ir (Ir.double_of_integer ir i) in
   let operated (operator : binary_operator) a b =
+    match bitwise_operation operator with
+    | Some op ->
+        let x = int32 a in
+        as_number (Ir.bitwise ir op x (Register (int32 b)))
+    | None ->
     let name =
       match operator with
       | Add -> Dynamic_runtime.add_name
@@ -400,7 +411,7 @@ and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
       | Multiply -> Dynamic_runtime.arithmetic_name Double_multiply
       | Divide -> Dynamic_runtime.arithmetic_name Double_divide
       | Remainder -> Dynamic_runtime.remainder_name
-      | _ -> refuse "a dynamic operator other than + - * / % (ToInt32's comes with a site that needs it)" (Some (node_place d))
+      | _ -> refuse "a dynamic operator other than + - * / % and the bitwise ones (a power of numbers is math_pow)" (Some (node_place d))
     in
     match dynamic_called ctx name [ Integer_register a; Integer_register b ] Integer_class with Integer_register w -> w | _ -> kava_bug (name ^ "'s class")
   in
@@ -411,7 +422,8 @@ and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
   | Null_value -> Ir.constant ir Dynamic_runtime.null_word
   | Dynamic_unary (Negate, x) -> Dynamic_runtime.box_number ir (Ir.double_negated ir (dynamic_number ctx (dynamic ctx x)))
   | Dynamic_unary (Plus, x) -> Dynamic_runtime.box_number ir (dynamic_number ctx (dynamic ctx x))
-  | Dynamic_unary _ -> refuse "a dynamic unary operator other than - and + (ToInt32's comes with a site that needs it)" (Some (node_place d))
+  | Dynamic_unary (Bit_not, x) -> as_number (Ir.bit_not ir (int32 (dynamic ctx x)))
+  | Dynamic_unary _ -> kava_bug "a dynamic unary operator the band builds no form for"
   | Dynamic_binary (operator, left, right) ->
       let a = as_integer ctx (kept ctx Integers (Int (dynamic ctx left)) ~later:(Counted_tree.writes right)) in
       operated operator a (dynamic ctx right)

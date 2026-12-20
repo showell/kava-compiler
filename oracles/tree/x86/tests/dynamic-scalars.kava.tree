@@ -62,10 +62,10 @@
   (body holds []
     (return releases [] (call:dyn same passing [local] (read:dyn a#11:dynamic)))
     (return releases [] undefined)))
-(function pick(dynamic): dynamic size 5 parameters (c:dynamic) held []
+(function pick(dynamic): dynamic size 5 parameters (c#12:dynamic) held []
   (body holds []
     (return releases []
-      (conditional-selectable:dyn (truth:dyn (read:dyn c:dynamic)) (boxed 1) (boxed "s")))
+      (conditional-selectable:dyn (truth:dyn (read:dyn c#12:dynamic)) (boxed 1) (boxed "s")))
     (return releases [] undefined)))
 (function kinds(dynamic): dynamic size 7 parameters (a#13:dynamic) held []
   (body holds []
@@ -94,7 +94,37 @@
       (else holds []))
     (return releases [] (read:dyn a#15:dynamic))
     (return releases [] undefined)))
-(function main(dynamic): void size 106 parameters (z:dynamic) held []
+(function bits(dynamic, dynamic): dynamic size 22 parameters (a#16:dynamic b#17:dynamic) held []
+  (body holds []
+    (return releases []
+      (then-drop [t4]
+        (boxed
+          (counted no-share until-statement-end t4
+            (template ""
+              (of-dyn (|:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (&:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (^:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (<<:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (>>:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (>>>:dyn (read:dyn a#16:dynamic) (read:dyn b#17:dynamic)))
+              " "
+              (of-dyn (bit-not:dyn (read:dyn a#16:dynamic)))
+              "")))))
+    (return releases [] undefined)))
+(function compounded(dynamic, dynamic): dynamic size 13 parameters (a#18:dynamic b#19:dynamic) held []
+  (body holds []
+    (declare c#20:dynamic (read:dyn a#18:dynamic))
+    (run (compound:dyn |= c#20:dynamic (read:dyn b#19:dynamic)))
+    (run (compound:dyn <<= c#20:dynamic (boxed 1)))
+    (run (compound:dyn >>>= c#20:dynamic (boxed 0)))
+    (return releases [] (read:dyn c#20:dynamic))
+    (return releases [] undefined)))
+(function main(dynamic): void size 168 parameters (z:dynamic) held []
   (body holds []
     (run (call:dyn show passing [local literal] (read:dyn z:dynamic) (boxed 2)))
     (run (call:dyn show passing [literal literal] (boxed true) (boxed 0.5)))
@@ -103,8 +133,8 @@
     (run (call:dyn joined passing [literal literal] (boxed "") (boxed "b")))
     (run (call:dyn joined passing [literal literal] (boxed "b") (boxed "b")))
     (print
-      (then-drop [t4]
-        (counted no-share until-statement-end t4
+      (then-drop [t5]
+        (counted no-share until-statement-end t5
           (template ""
             (of-dyn (call:dyn show null undefined))
             " "
@@ -117,8 +147,8 @@
             (of-dyn (call:dyn joined passing [local literal] (read:dyn z:dynamic) (boxed "7")))
             ""))))
     (print
-      (then-drop [t5]
-        (counted no-share until-statement-end t5
+      (then-drop [t6]
+        (counted no-share until-statement-end t6
           (template ""
             (of-dyn (call:dyn passed passing [local] (read:dyn z:dynamic)))
             " "
@@ -127,8 +157,8 @@
             (of-dyn (call:dyn pick passing [literal] (boxed 0)))
             ""))))
     (print
-      (then-drop [t6]
-        (counted no-share until-statement-end t6
+      (then-drop [t7]
+        (counted no-share until-statement-end t7
           (template ""
             (of-dyn (call:dyn maybe passing [literal] (boxed 0)))
             " "
@@ -139,8 +169,40 @@
             (of-dyn (call:dyn bare passing [literal] (boxed 0)))
             ""))))
     (print
-      (then-drop [t7]
-        (counted no-share until-statement-end t7
+      (then-drop [t8]
+        (counted no-share until-statement-end t8
+          (template ""
+            (of-dyn (call:dyn bits passing [literal literal] (boxed 5) (boxed 3)))
+            " | "
+            (of-dyn (call:dyn bits passing [value literal] (boxed (negated:num 1)) (boxed 28)))
+            " | "
+            (of-dyn (call:dyn bits passing [literal literal] (boxed "6") (boxed 1)))
+            " | "
+            (of-dyn (call:dyn bits passing [literal literal] (boxed 1.8999999999999999) (boxed 33)))
+            " | "
+            (of-dyn (call:dyn bits passing [value literal] null (boxed true)))
+            " | "
+            (of-dyn (call:dyn bits passing [literal local] (boxed 4294967301) (read:dyn z:dynamic)))
+            ""))))
+    (print
+      (then-drop [t9]
+        (counted no-share until-statement-end t9
+          (template ""
+            (of-dyn (call:dyn bits passing [value literal] (boxed (negated:num 8)) (boxed 32)))
+            " | "
+            (of-dyn (call:dyn bits (boxed (negated:num 1)) (boxed (negated:num 1))))
+            " | "
+            (of-dyn (call:dyn bits passing [value literal] (boxed (negated:num 1)) (boxed 0)))
+            " | "
+            (of-dyn (call:dyn bits undefined (boxed inf)))
+            " | "
+            (of-dyn (call:dyn compounded passing [value literal] (boxed (negated:num 3)) (boxed 4)))
+            " | "
+            (of-dyn (call:dyn compounded passing [local literal] (read:dyn z:dynamic) (boxed "2")))
+            ""))))
+    (print
+      (then-drop [t10]
+        (counted no-share until-statement-end t10
           (template ""
             (of-dyn (call:dyn kinds passing [local] (read:dyn z:dynamic)))
             " | "
@@ -154,4 +216,4 @@
             " | "
             (of-dyn (call:dyn kinds passing [literal] (boxed 0)))
             ""))))))
-(entry size 232 holds [] (run (call:effect main passing [literal] (boxed 1))))
+(entry size 331 holds [] (run (call:effect main passing [literal] (boxed 1))))

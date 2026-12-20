@@ -46,6 +46,16 @@ function bare(a) {
   if (a) return;
   return a;
 }
+function bits(a, b) {
+  return `${a | b} ${a & b} ${a ^ b} ${a << b} ${a >> b} ${a >>> b} ${~a}`;
+}
+function compounded(a, b) {
+  let c = a;
+  c |= b;
+  c <<= 1;
+  c >>>= 0;
+  return c;
+}
 function main(z) {
   show(z, 2);
   show(true, 0.5);
@@ -56,6 +66,8 @@ function main(z) {
   print_line(`${show(null, undefined)} ${either(0, "y")} ${either("a", 2)} ${counted(2.5)} ${joined(z, "7")}`);
   print_line(`${passed(z)} ${pick(z)} ${pick(0)}`);
   print_line(`${maybe(0)} ${maybe(5)} ${bare(1)} ${bare(0)}`);
+  print_line(`${bits(5, 3)} | ${bits(-1, 28)} | ${bits("6", 1)} | ${bits(1.9, 33)} | ${bits(null, true)} | ${bits(4294967301, z)}`);
+  print_line(`${bits(-8, 32)} | ${bits(-1, -1)} | ${bits(-1, 0)} | ${bits(undefined, Infinity)} | ${compounded(-3, 4)} | ${compounded(z, "2")}`);
   print_line(`${kinds(z)} | ${kinds("s")} | ${kinds(true)} | ${kinds(undefined)} | ${kinds(null)} | ${kinds(0)}`);
 }
 const one: i64 = 1;
