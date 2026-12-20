@@ -344,6 +344,17 @@ let () =
   same "refused by the band: a global builtin it doesn't build (isNaN named at its call; Number.isFinite's call has no shape typing proves, found first)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
     "not compiled yet: a call of isNaN|not compiled yet: a call typing proves no shape for (line 2, column 16)";
+  same "refused, naming its column: a member, an item and a method of a dynamic value"
+    (String.concat "|"
+       [ refused_with "function f(a) { return a.size; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "a member of a dynamic value";
+         refused_with "function f(a) { return a[0]; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "an item of a dynamic value";
+         refused_with "function f(a) { return a.trim(); }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "a method of a dynamic value" ])
+    "not compiled yet: a member of a dynamic value, `.size` (column 4, records; a string's own, column 2) (line 1, column 25)|not compiled yet: an item of a dynamic value (column 3, arrays) (line 1, column 25)|not compiled yet: a method of a dynamic value, `.trim` (column 2, strings, and the columns after it) (line 1, column 25)";
+  same "near miss: an unknown member or item of a typed value names no dynamic value"
+    (String.concat "|"
+       [ refused_with "function f() { const s: string = \"a\"; return s.foo; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf();" "s.foo";
+         refused_with "function f(i) { const xs: i64[] = [1]; return xs[i]; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "xs[i]" ])
+    "not compiled yet: an expression other than an integer's or a boolean's (line 1, column 47)|not compiled yet: an integer of a dynamic value (a conversion to an integer comes with the first site that needs one) (line 1, column 50)";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
   same "near miss: divTrunc" (ran "let a: i64 = 7;\nprint_line(`${divTrunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"

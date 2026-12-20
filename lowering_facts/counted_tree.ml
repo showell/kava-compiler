@@ -375,6 +375,8 @@ let rec stated_dynamic (facts : Program_facts.t) ~untyped_code ~local_dynamic ~c
   | Binary { position; _ } -> stated Binary_operation position
   | Unary { operator = Negate | Plus | Bit_not; position; _ } -> stated Unary_operation position
   | Call { position; _ } -> stated Call position
+  | Member { position; _ } -> stated Member_read position
+  | Index { position; _ } -> stated Index_read position
   | Logical ((And | Or), left, right) -> again left || again right
   | Logical (Nullish, _, _) -> untyped_code
   | Conditional (_, yes, no) -> again yes || again no || (untyped_code && arms_differ facts yes no)
@@ -775,6 +777,10 @@ and dynamic b (e : Ast.expression) : dynamic =
   match classified b e with Some Dynamic_class -> dynamic_node b e | Some _ -> node e (Boxed (value b e)) | None -> unbuilt e
 
 and dynamic_node b (e : Ast.expression) : dynamic =
+  let is_dynamic_receiver receiver : bool = classified b receiver = Some Dynamic_class in
+  match e with
+  | Index { receiver; position; _ } when is_dynamic_receiver receiver -> refuse "an item of a dynamic value (column 3, arrays)" (Some position)
+  | _ ->
   match common b (dynamic b) e with
   | Some c -> node e (Dynamic_common c)
   | None -> (
@@ -795,6 +801,8 @@ and dynamic_node b (e : Ast.expression) : dynamic =
           math_method key at;
           let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
           node e (Boxed (Number (node e (Number_math { name = key; arguments }))))
+      | Call { callee = Member { receiver; key; position; _ }; _ } when is_dynamic_receiver receiver -> refuse ("a method of a dynamic value, `." ^ key ^ "` (column 2, strings, and the columns after it)") (Some position)
+      | Member { receiver; key; position; _ } when is_dynamic_receiver receiver -> refuse ("a member of a dynamic value, `." ^ key ^ "` (column 4, records; a string's own, column 2)") (Some position)
       | _ -> unbuilt e)
 
 let opened b = b.blocks <- ref [] :: b.blocks
