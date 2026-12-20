@@ -10,7 +10,7 @@ Every claim here has a status. A claim that doesn't have the default status of i
 
 | Status | Meaning | Its tag |
 |---|---|---|
-| Built | kava-compiler enforces it today; the claim names the module or the test that shows it | none in section 2, where a claim is Built unless it is tagged or is about what a program does when it runs (section 2's opening says how); elsewhere `**[Status: Built]**` |
+| Built | kava-compiler enforces it today; the claim names the test that shows it | none in section 2, where a claim is Built unless it is tagged or is about what a program does when it runs (section 2's opening says how); elsewhere `**[Status: Built]**` |
 | Held | the language's rule, held by the oracles (the cited test's refusal or output), but the middle layer that enforces it isn't written yet | `**[Status: Held]**` |
 | Decided | decided and not built, and no oracle holds it, or the oracles still hold the old behaviour; the claim says how | `**[Status: Decided]**` |
 | In progress | decided and being built | `**[Status: In progress: branch <name>]**` |
@@ -20,7 +20,9 @@ Every claim here has a status. A claim that doesn't have the default status of i
 
 A tag covers what follows it, to the next tag or the end of its paragraph, list item or table cell; a tag on a line of its own under a section 3 heading covers that item to its next tag.
 
-**Before relying on a claim, an agent checks it.** Anything not Built is checked against the code first: a decision may be unbuilt, built in part, or changed since it was written. A Held claim is checked against its oracle. A claim that cites no test is suspect: find its test, or treat it as Unverified. No gate checks this document's citations yet.
+**Before relying on a claim, an agent checks it.** Anything not Built is checked against the code first: a decision may be unbuilt, built in part, or changed since it was written. A Held claim is checked against its oracle. A claim that cites no test is suspect: find its test, or treat it as Unverified.
+
+**What this document holds** (Steve, 12-20: trim as you go): each rule, the decision behind it in its maker's words, and the test that holds it. Never mechanism: a sentence that a refactor changing no behaviour would make false (a module's or a function's name, how a check walks the code) belongs in the code, not here. An edit to a section trims the mechanism it finds there.
 
 ## 1. What Kava is
 
