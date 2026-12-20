@@ -7,14 +7,15 @@ trap	2	11	60	Overflow	i32
 trap	3	11	87	Remainder	i32
 trap	4	15	12	Overflow	i32
 declared-fields	0
-bindings	6
+bindings	7
 binding	0	10	20	Record([("sum", i32)])
 binding	1	10	40	string
 binding	2	11	14	string
 binding	3	14	16	i32
 binding	4	14	24	i32
-binding	5	23	7	Record([("sum", i32)])
-expressions	9
+binding	5	19	7	number
+binding	6	23	7	Record([("sum", i32)])
+expressions	10
 expression	0	11	50	Member	i32
 expression	1	11	55	Binary	i32
 expression	2	11	60	Binary	i32
@@ -22,8 +23,9 @@ expression	3	11	67	Call	i32
 expression	4	11	81	Call	number
 expression	5	11	87	Binary	i32
 expression	6	15	12	Binary	i32
-expression	7	27	23	Member	i32
-expression	8	27	43	Call	i32
+expression	7	20	16	Step	number
+expression	8	27	23	Member	i32
+expression	9	27	43	Call	i32
 signatures	5
 signature	0	10	1	"add"	Unknown	[("checksum", Proved(Record([("sum", i32)]))), ("text", Proved(string))]
 signature	1	14	1	"byAge"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]

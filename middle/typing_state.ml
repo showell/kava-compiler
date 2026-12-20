@@ -37,6 +37,7 @@ type t = {
   literal_given : (Binding.t, literal_given) Hashtbl.t;
   literal_wanted : (Binding.t, Kava_types.shape list) Hashtbl.t;
   literal_free : (Binding.t, unit) Hashtbl.t;
+  untyped_declared : (Binding.t, unit) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
   untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;
   valueless_settled : (Binding.t, bool) Hashtbl.t;
@@ -73,7 +74,7 @@ let start ~tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans ~
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
   { tokens; classes; typed_names; typed_makes; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
-    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
+    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;
@@ -94,8 +95,11 @@ let variable_binding state variable = match Hashtbl.find_opt state.bindings vari
 
 let bound state variable binding = Hashtbl.replace state.bindings variable binding
 
+let is_typed_code state : bool = match state.frames with { result = Untyped_result; _ } :: _ -> false | _ :: _ -> true | [] -> state.is_typed_program
+
 let with_declared state at variable =
   state.declared <- (at, variable) :: state.declared;
+  if not (is_typed_code state) then Hashtbl.replace state.untyped_declared variable ();
   Hashtbl.replace state.declared_places variable at
 
 let refused state at why = state.findings <- Fault { rule = Typing; why = "type: " ^ why; position = at } :: state.findings
@@ -131,7 +135,6 @@ let add_literal_shape state position (known : Known.known) =
 let signature_at state (position : position) : Typing_shapes.function_types =
   match Hashtbl.find_opt state.signatures position.offset with Some signature -> signature | None -> { name = None; parameters = []; result = Untyped_result }
 
-let is_typed_code state : bool = match state.frames with { result = Untyped_result; _ } :: _ -> false | _ :: _ -> true | [] -> state.is_typed_program
 
 let is_held_code state : bool =
   match state.frames with [] -> is_typed_code state | frames -> List.exists (fun frame -> frame.result <> Typing_shapes.Untyped_result) frames

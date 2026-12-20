@@ -147,7 +147,10 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
             match settled_shape ~writes:[ written ] ~reads with
             | Some shape -> Hashtbl.replace grown at.offset shape
             | None -> Hashtbl.replace state.literal_given variable { before with widest = Apart (written, List.hd reads) })
-          | None -> ( match settled_shape ~writes:[] ~reads with Some shape -> Hashtbl.replace grown at.offset shape | None -> ()))
+          | None -> (
+            match settled_shape ~writes:[] ~reads with
+            | Some shape -> Hashtbl.replace grown at.offset shape
+            | None -> if reads = [] && Hashtbl.mem state.untyped_declared variable then Hashtbl.replace grown at.offset Kava_types.Number))
         | _ -> ())
       state.declared;
     if Hashtbl.length grown > Hashtbl.length inferred then settled grown else state

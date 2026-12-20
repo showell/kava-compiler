@@ -15,6 +15,9 @@ function glue(n) {
   let seen = false;
   seen = same(n > 1);
   text = same(text + "!");
+  for (let i = 0; i < 3; i++) {
+    text = same(text + i);
+  }
   print_line(`${text} ${total + 1} ${seen}`);
 }
 const k: number = 2.25;

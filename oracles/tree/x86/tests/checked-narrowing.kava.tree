@@ -4,7 +4,7 @@
     (return releases [] undefined)))
 (function same(dynamic): dynamic size 2 parameters (x:dynamic) held []
   (body holds [] (return releases [] (read:dyn x:dynamic)) (return releases [] undefined)))
-(function glue(dynamic): void size 39 parameters (n:dynamic) held []
+(function glue(dynamic): void size 54 parameters (n:dynamic) held []
   (body holds [h1]
     (declare text:string held h1 "")
     (text-write text:string old-dropped@12:3
@@ -22,9 +22,23 @@
         (narrowed:text checked
           (call:dyn same
             (boxed (counted no-share until-statement-end t2 (joined (read:text text:string) "!")))))))
+    (scope holds []
+      (declare i:number 0)
+      (loop labels []
+        (test-first (<:num (read:num i:number) 3))
+        (body holds []
+          (text-write text:string old-dropped@19:5
+            (then-drop [t3]
+              (narrowed:text checked
+                (call:dyn same loops 1
+                  (boxed
+                    (counted no-share until-statement-end t3
+                      (joined (read:text text:string) (of-num (read:num i:number))))))))))
+        (update (run (step:num x++ i:number)))
+        no-test-after))
     (print
-      (then-drop [t3]
-        (counted no-share until-statement-end t3
+      (then-drop [t4]
+        (counted no-share until-statement-end t4
           (template ""
             (read:text text:string)
             " "
@@ -32,4 +46,4 @@
             " "
             (of-bool (read:bool seen:boolean))
             ""))))))
-(entry size 54 holds [] (run (call:effect glue passing [literal] (boxed 2.25))))
+(entry size 69 holds [] (run (call:effect glue passing [literal] (boxed 2.25))))

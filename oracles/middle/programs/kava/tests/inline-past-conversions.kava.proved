@@ -15,7 +15,7 @@ trap	10	57	32	Stepped(Increment, Postfix)	i64
 trap	11	57	53	Divided	i64
 trap	12	57	51	Overflow	i64
 declared-fields	0
-bindings	18
+bindings	19
 binding	0	11	15	i64
 binding	1	11	25	i64
 binding	2	16	19	Items(i64)
@@ -31,10 +31,11 @@ binding	11	34	12	i64
 binding	12	39	17	i64
 binding	13	40	7	i64
 binding	14	41	12	i64
-binding	15	55	18	i64
-binding	16	56	7	i64
-binding	17	57	12	i64
-expressions	39
+binding	15	51	12	number
+binding	16	55	18	i64
+binding	17	56	7	i64
+binding	18	57	12	i64
+expressions	40
 expression	0	12	10	Binary	boolean
 expression	1	12	28	Binary	i64
 expression	2	13	14	Binary	i64
@@ -55,25 +56,26 @@ expression	16	41	31	Step	i64
 expression	17	41	46	Call	i64
 expression	18	41	54	Binary	boolean
 expression	19	51	21	Binary	boolean
-expression	20	57	26	Binary	boolean
-expression	21	57	32	Step	i64
-expression	22	57	51	Binary	i64
-expression	23	57	61	Call	i64
-expression	24	61	23	Call	i64
-expression	25	61	24	ArrayLit	Items(i64)
-expression	26	61	68	Call	i64
-expression	27	61	69	ArrayLit	Items(i64)
-expression	28	62	22	Call	i64
-expression	29	62	36	Call	i64
-expression	30	62	50	Call	i64
-expression	31	63	21	Call	i64
-expression	32	63	34	Call	i64
-expression	33	63	47	Call	i64
-expression	34	64	21	Call	i64
-expression	35	64	34	Call	i64
-expression	36	64	47	Call	i64
-expression	37	66	22	Call	i64
-expression	38	66	36	Call	i64
+expression	20	51	26	Step	number
+expression	21	57	26	Binary	boolean
+expression	22	57	32	Step	i64
+expression	23	57	51	Binary	i64
+expression	24	57	61	Call	i64
+expression	25	61	23	Call	i64
+expression	26	61	24	ArrayLit	Items(i64)
+expression	27	61	68	Call	i64
+expression	28	61	69	ArrayLit	Items(i64)
+expression	29	62	22	Call	i64
+expression	30	62	36	Call	i64
+expression	31	62	50	Call	i64
+expression	32	63	21	Call	i64
+expression	33	63	34	Call	i64
+expression	34	63	47	Call	i64
+expression	35	64	21	Call	i64
+expression	36	64	34	Call	i64
+expression	37	64	47	Call	i64
+expression	38	66	22	Call	i64
+expression	39	66	36	Call	i64
 signatures	10
 signature	0	11	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
 signature	1	16	1	"quarters"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]

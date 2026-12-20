@@ -2,31 +2,41 @@ kava-proved 1
 judged	true
 traps	0
 declared-fields	0
-bindings	3
-binding	0	21	11	string
-binding	1	37	9	string
-binding	2	38	11	string
-expressions	20
+bindings	6
+binding	0	12	12	number
+binding	1	21	11	string
+binding	2	24	12	number
+binding	3	37	9	string
+binding	4	38	11	string
+binding	5	48	12	number
+expressions	27
 expression	0	12	21	Binary	boolean
-expression	1	12	45	Binary	string
-expression	2	24	21	Binary	boolean
-expression	3	25	11	Binary	string
-expression	4	26	16	Binary	boolean
-expression	5	28	19	Member	i64
-expression	6	28	40	Call	number
-expression	7	29	27	Member	i64
-expression	8	29	63	Call	i64
-expression	9	32	3	Binary	string
-expression	10	33	3	Binary	string
-expression	11	34	18	Member	i64
-expression	12	34	32	Member	i64
-expression	13	34	51	Member	i64
-expression	14	34	77	Binary	string
-expression	15	34	82	Member	i64
-expression	16	36	38	Binary	boolean
-expression	17	39	9	Binary	string
-expression	18	43	9	Binary	string
-expression	19	48	21	Binary	boolean
+expression	1	12	26	Step	number
+expression	2	12	45	Binary	string
+expression	3	24	21	Binary	boolean
+expression	4	24	28	Step	number
+expression	5	25	11	Binary	string
+expression	6	25	36	Binary	number
+expression	7	25	41	Binary	number
+expression	8	26	11	Binary	number
+expression	9	26	16	Binary	boolean
+expression	10	28	19	Member	i64
+expression	11	28	40	Call	number
+expression	12	29	27	Member	i64
+expression	13	29	63	Call	i64
+expression	14	32	3	Binary	string
+expression	15	33	3	Binary	string
+expression	16	34	18	Member	i64
+expression	17	34	32	Member	i64
+expression	18	34	51	Member	i64
+expression	19	34	77	Binary	string
+expression	20	34	82	Member	i64
+expression	21	36	38	Binary	boolean
+expression	22	39	9	Binary	string
+expression	23	43	9	Binary	string
+expression	24	48	21	Binary	boolean
+expression	25	48	33	Step	number
+expression	26	48	72	Binary	number
 signatures	5
 signature	0	7	1	"keep"	Unknown	[("text", Unknown)]
 signature	1	11	1	"grown"	Unknown	[("start", Unknown), ("n", Unknown)]
