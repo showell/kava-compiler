@@ -1,3 +1,0 @@
-// Number of a sign alone stops; of a signed digit it reads.
-print_line(`${Number("-1")}`);
-print_line(`${Number("-")}`);

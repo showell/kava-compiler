@@ -608,10 +608,9 @@ and integer ctx (e : Counted_tree.integer) : whole =
           Trap_census.kept ctx.census trap;
           unconverted ()
       | Some { trap; message; _ }, Text_number s ->
-          let v = Ir.number_of_text ctx.ir (text ctx s) in
+          let v = Text_number.read ctx.ir (text ctx s) in
           let before, after = messages message in
-          Ir.converted_branch ctx.ir ctx.census trap ~before ~after v width;
-          Int v
+          Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v width)
       | Some { trap; message; _ }, Integer_source a ->
           let v = as_integer ctx (integer ctx a) in
           let before, after = messages message in
@@ -656,7 +655,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
        | None -> ());
       number ctx a
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
-  | Text_read s -> Ir.double_of_text ctx.ir (text ctx s)
+  | Text_read s -> Text_number.read ctx.ir (text ctx s)
   | Number_of_dynamic d -> dynamic_number ctx (dynamic ctx d)
 
 and double_operation (operator : binary_operator) : Ir.double_arithmetic =

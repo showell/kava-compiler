@@ -70,7 +70,7 @@ let number_graph () =
       s.place other;
       let text, scalar = s.branch (tagged_string t w) in
       s.place text;
-      double_move t result (double_of_text t (payload_text t w));
+      double_move t result (Text_number.read t (payload_text t w));
       s.jump ();
       s.place scalar;
       let undefined, rest = s.branch (compare t Equal w (Register (constant t undefined_word))) in

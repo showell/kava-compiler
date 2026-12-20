@@ -87,7 +87,6 @@ type instruction =
   | Array_push of { array : reference; value : register; layout : item_layout }
   | Array_join of reference * reference * reference
   | Program_arguments of reference
-  | Number_of_text of integer * reference
   | Text_slice of reference * reference * integer * integer
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
@@ -108,7 +107,6 @@ type instruction =
   | Double_of_bits of double * integer
   | Double_sqrt of double * double
   | Double_single of double * double
-  | Double_of_text of double * reference
   | Word_of_reference of integer * reference
   | Reference_of_word of reference * integer
   | Double_remainder of double * double * double
@@ -256,7 +254,6 @@ let item_store t items i v layout = add t (Item_store { items; index = i; value 
 let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
 let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
 let program_arguments t = let d = fresh t in add t (Program_arguments d); d
-let number_of_text t s = let d = fresh t in add t (Number_of_text (d, s)); d
 let text_slice t s a b = let d = fresh t in add t (Text_slice (d, s, a, b)); d
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d
 let call t callee arguments ~result =
@@ -283,7 +280,6 @@ let double_bits t a = let d = fresh t in add t (Double_bits (d, a)); d
 let double_of_bits t a = let d = fresh_double t in add t (Double_of_bits (d, a)); d
 let double_sqrt t a = let d = fresh_double t in add t (Double_sqrt (d, a)); d
 let double_single t a = let d = fresh_double t in add t (Double_single (d, a)); d
-let double_of_text t s = let d = fresh_double t in add t (Double_of_text (d, s)); d
 let word_of_reference t r = let d = fresh t in add t (Word_of_reference (d, r)); d
 let reference_of_word t w = let d = fresh t in add t (Reference_of_word (d, w)); d
 let text_shared t s = add t (Text_shared s)

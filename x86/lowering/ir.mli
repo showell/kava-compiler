@@ -88,7 +88,6 @@ type instruction = private
   | Array_push of { array : reference; value : register; layout : item_layout }
   | Array_join of reference * reference * reference
   | Program_arguments of reference
-  | Number_of_text of integer * reference
   | Text_slice of reference * reference * integer * integer
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
@@ -109,7 +108,6 @@ type instruction = private
   | Double_of_bits of double * integer
   | Double_sqrt of double * double
   | Double_single of double * double
-  | Double_of_text of double * reference
   | Word_of_reference of integer * reference
   | Reference_of_word of reference * integer
   | Double_remainder of double * double * double
@@ -202,7 +200,6 @@ val item_store : t -> integer -> integer -> register -> item_layout -> unit
 val array_push : t -> reference -> register -> item_layout -> unit
 val array_join : t -> reference -> reference -> reference
 val program_arguments : t -> reference
-val number_of_text : t -> reference -> integer
 val text_slice : t -> reference -> integer -> integer -> reference
 
 val parameter : t -> register_class -> int -> register
@@ -229,7 +226,6 @@ val double_bits : t -> double -> integer
 val double_of_bits : t -> integer -> double
 val double_sqrt : t -> double -> double
 val double_single : t -> double -> double
-val double_of_text : t -> reference -> double
 val word_of_reference : t -> reference -> integer
 val reference_of_word : t -> integer -> reference
 val double_remainder : t -> double -> double -> double

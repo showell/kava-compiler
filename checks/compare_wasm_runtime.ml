@@ -368,6 +368,9 @@ let () =
           counts.constants <- counts.constants + 1;
           saw "constant";
           number_text_at := Some (int_of_string at);
+          let lowest_area = List.fold_left (fun least (_, area) -> min least area) max_int printer_points in
+          if int_of_string at + String_layout.text_offset + String.length Arguments_runtime.number_text > lowest_area then
+            differ counts (Printf.sprintf "constant: the stop text, %d bytes at %s, runs into the runtime's area at %d: shorten Stop_texts.number_of_text" (String.length Arguments_runtime.number_text) at lowest_area);
           if text = Arguments_runtime.number_text then counts.same_constants <- counts.same_constants + 1
           else differ counts (Printf.sprintf "constant: oracle %S, ocaml %S" text Arguments_runtime.number_text)
       | [ "area-bytes"; heap; numbers; hex ] ->

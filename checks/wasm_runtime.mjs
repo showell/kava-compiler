@@ -436,17 +436,16 @@ function argumentsScenario(ex) {
   });
   s.check(ex.arguments_array() === array, "argv's second call is the same array");
   const places = laidOut();
-  for (const text of ["", "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007"]) {
+  for (const text of ["", "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007", "1.5", "+", "abc"]) {
     const k = TEXTS.indexOf(text);
     if (k < 0) { s.check(false, `Number's text ${JSON.stringify(text)} isn't among TEXTS`); continue; }
     const got = ex.number_of_text(TAG | BigInt(places[k]));
     s.check(Object.is(got, Number(text)), `Number(${JSON.stringify(text)}): ${got}`);
   }
   // The texts Number stops on, through the trap routine (the deliberate
-  // divergence: node reads some, and gives NaN for the rest): 16 digits, a
-  // point, a sign alone, letters, and a non-breaking space, which
-  // JavaScript trims and the runtime doesn't.
-  for (const text of ["1234567890123456", "1.5", "+", "abc", "\u00A07"]) {
+  // divergence: node reads them): 16 digits, and a non-breaking space at an
+  // end, which JavaScript trims and the runtime doesn't.
+  for (const text of ["1234567890123456", "\u00A07"]) {
     const k = TEXTS.indexOf(text);
     out = { 1: [], 2: [] };
     let code = 0;

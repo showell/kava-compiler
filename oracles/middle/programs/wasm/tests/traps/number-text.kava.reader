@@ -1,10 +1,10 @@
 kava-reader 1
 file	"number-text.kava"
 strip_edits	1
-strip_edits	0	{start=241, end=251, text=""}
+strip_edits	0	{start=217, end=227, text=""}
 checked_edits	2
-checked_edits	0	{start=241, end=251, text=""}
-checked_edits	1	{start=267, end=267, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (number-text.kava, line 5)\");"}
+checked_edits	0	{start=217, end=227, text=""}
+checked_edits	1	{start=243, end=243, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (number-text.kava, line 5)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="args", index=1, line=5, column=7, role=Bound, code=Ordinary}

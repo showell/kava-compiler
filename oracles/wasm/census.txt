@@ -168,7 +168,6 @@ oracles/wasm/programs/wasm/tests/number-edges.kava	0 traps: 0 checked, 0 kept, 0
 oracles/wasm/programs/wasm/tests/number-stop-digits.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/number-stop-exponent.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/number-stop-hex.kava	0 traps: 0 checked, 0 kept, 0 elided
-oracles/wasm/programs/wasm/tests/number-stop-sign.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/object-field-order.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/object-free-reused.kava	6 traps: 2 checked, 1 kept, 3 elided
 oracles/wasm/programs/wasm/tests/object-grown.kava	16 traps: 14 checked, 0 kept, 2 elided
@@ -344,3 +343,4 @@ oracles/wasm/programs/wasm/tests/widen-store.kava	2 traps: 2 checked, 0 kept, 0 
 oracles/wasm/programs/wasm/tests/wrap-i32-edges.kava	7 traps: 0 checked, 7 kept, 0 elided
 oracles/wasm/programs/wasm/tests/wrapped-remainders-exits.kava	18 traps: 9 checked, 0 kept, 9 elided
 oracles/wasm/programs/wasm/tests/wrapped-remainders.kava	38 traps: 29 checked, 0 kept, 9 elided
+oracles/wasm/programs/x86/tests/number-of-text.kava	1 traps: 1 checked, 0 kept, 0 elided

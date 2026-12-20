@@ -73,9 +73,8 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
         Instruction (Movabs (Select.range_span, 0x3FFFFFFFFFFFFEL));
       ]
   in
-  let uses (is_wanted : Ir.instruction -> bool) (g : Ir.graph) : bool = List.exists (fun (b : Ir.block) -> List.exists is_wanted b.instructions) g.blocks in
   let prints_number (g : Ir.graph) : bool = List.exists (fun (s : Ir.stub) -> s.prints_number) g.stubs in
-  let routines : (string * (unit -> Ir.graph)) list = (Number_text.name, Number_text.graph) :: (Wrap_i32.name, Wrap_i32.graph) :: Dynamic_runtime.routines in
+  let routines : (string * (unit -> Ir.graph)) list = (Number_text.name, Number_text.graph) :: (Wrap_i32.name, Wrap_i32.graph) :: (Text_number.name, Text_number.graph) :: Dynamic_runtime.routines in
   let builders = Hashtbl.create 16 in
   List.iter (fun (name, build) -> Hashtbl.replace builders name build) routines;
   let callees (g : Ir.graph) : string list =
@@ -97,7 +96,7 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
   if List.exists prints_number program_graphs then linked [ Number_text.name ];
   let routine_graphs = List.filter_map (fun (name, _) -> Option.map (fun g -> (name, g)) (Hashtbl.find_opt needed name)) routines in
   let numbers_written : bool = Hashtbl.mem needed Number_text.name in
-  let reads_numbers : bool = List.exists (uses (function Ir.Double_of_text _ -> true | _ -> false)) (Long_lists.append program_graphs (Long_lists.map snd routine_graphs)) in
+  let reads_numbers : bool = Hashtbl.mem needed Text_number.name in
   let functions = Long_lists.map (fun (name, graph) -> function_code name graph) (Long_lists.append program.functions routine_graphs) in
   let code (c, _, _, _) = c and texts (_, t, _, _) = t in
   let parts = ([], [], selected, stub_branches selected allocation.items) :: functions in
@@ -108,7 +107,7 @@ let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines ?heap_cap ?poison (); (if reads_numbers then Runtime.number_value_of_text else []); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
+           [ Runtime.routines ?heap_cap ?poison (); (if reads_numbers then Runtime.number_stop else []); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])

@@ -456,7 +456,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 runtime_call emit "rt.array_push" [ Ir.reference_number array; v; w ] ignored
             | Array_join (d, a, s) -> runtime_call emit "rt.join" [ Ir.reference_number a; Ir.reference_number s ] (Ir.reference_number d)
             | Program_arguments d -> runtime_call emit "rt.arguments" [] (Ir.reference_number d)
-            | Number_of_text (d, s) -> runtime_call emit "rt.number_of_text" [ Ir.reference_number s ] (Ir.integer_number d)
             | Text_slice (d, s, a, b) -> runtime_call emit "rt.slice" [ Ir.reference_number s; Ir.integer_number a; Ir.integer_number b ] (Ir.reference_number d)
             | Reference_select { destination; test; yes; no } ->
                 let d = Ir.reference_number destination and t = Ir.boolean_number test and y = Ir.reference_number yes in
@@ -595,10 +594,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 let d = Ir.double_number d and a = Ir.double_number a in
                 emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Float_rr (Cvtsd2ss, m d, m a)));
                 emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Float_rr (Cvtss2sd, m d, m d)))
-            | Double_of_text (d, s) ->
-                emit (into_fixed Register.Rdi (Ir.reference_number s));
-                emit (instruction ~is_call:true (fun _ -> Call "rt.number_value_of_text"));
-                emit (of_fixed_word (Ir.double_number d) Register.Rax)
             | Text_shared s ->
                 emit (into_fixed Register.Rdi (Ir.reference_number s));
                 emit (fixed (Call "rt.text_shared"))

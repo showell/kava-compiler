@@ -1,0 +1,17 @@
+// Number of text, as JavaScript's StringToNumber: digits, signs, fractions,
+// exponents, -0, white space trimmed, empty text 0, Infinity signed, and text
+// that is no number as NaN.
+const texts: string[] = [
+  "12", "-7", "+3", "0", "-0", "00012", "3.25", "-0.5", ".5", "5.", "+.5e1", "0.1",
+  "1e3", "2E-7", "1e+2", "1.5e-10", "123456789012345", "-999999999999999e7",
+  "1000000000000000000000", "0.000001", "0e999", "-0e5", "", "   ", " \n42\t ", "\r\v\f8",
+  "Infinity", "-Infinity", "+Infinity", "infinity", "Infinityx", "12px", "1_000",
+  "1,000", "1 2", ".", "e5", "1e", "1e+", "--1", "NaN", "-", "+", "1é2", "-0x10", "+0b1", "0x", "0xg", "0b2", "0o9", "0x1.5",
+];
+let bad: i64 = 0;
+for (const s of texts) {
+  const n: number = Number(s);
+  print_line(`${n} ${1 / n}`);
+  if (n !== n) bad++;
+}
+print_line(`${bad} of ${texts.length} are no number`);

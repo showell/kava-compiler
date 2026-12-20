@@ -172,7 +172,6 @@ wasm/tests/number-edges.kava	compiled
 wasm/tests/number-stop-digits.kava	compiled
 wasm/tests/number-stop-exponent.kava	compiled
 wasm/tests/number-stop-hex.kava	compiled
-wasm/tests/number-stop-sign.kava	compiled
 wasm/tests/object-field-order.kava	refused	band	16:11	an expression other than an integer's or a boolean's
 wasm/tests/object-free-reused.kava	refused	band	16:11	an expression other than an integer's or a boolean's
 wasm/tests/object-grown.kava	refused	band	-	an expression other than an integer's or a boolean's
@@ -349,3 +348,4 @@ wasm/tests/wrap-i32-edges.kava	compiled
 wasm/tests/wrapped-remainders-exits.kava	compiled
 wasm/tests/wrapped-remainders.kava	compiled
 x86/tests/dynamic-scalars.kava	compiled
+x86/tests/number-of-text.kava	compiled

@@ -185,106 +185,13 @@ let trap_string =
       exited 1l;
     ]
 
-let number_of_text =
-  let l s = "rt.number_of_text." ^ s in
-  let space_tested byte = [ i (Mov_rr (R11, byte)); i (Alu_ri (Sub, R11, 9l)); i (Alu_ri (Cmp, R11, 5l)) ] in
-  List.concat_map Fun.id
-    [
-      Assembly.
-        [
-          Function "rt.number_of_text";
-          i (Lea (R8, at ~displacement:16l Rdi));
-          i (Load (R9, at ~displacement:8l Rdi));
-          i (Alu_rr (Add, R9, R8));
-          Label (l "lead");
-          i (Alu_rr (Cmp, R8, R9));
-          i (Jcc (Ae, l "trimmed"));
-          i (Load_byte (Rcx, at R8));
-          i (Alu_ri (Cmp, Rcx, 32l));
-          i (Jcc (E, l "lead_next"));
-        ];
-      space_tested Rcx;
-      Assembly.
-        [
-          i (Jcc (Ae, l "trail"));
-          Label (l "lead_next");
-          i (Alu_ri (Add, R8, 1l));
-          i (Jmp (l "lead"));
-          Label (l "trail");
-          i (Alu_rr (Cmp, R9, R8));
-          i (Jcc (Be, l "trimmed"));
-          i (Load_byte (Rcx, at ~displacement:(-1l) R9));
-          i (Alu_ri (Cmp, Rcx, 32l));
-          i (Jcc (E, l "trail_next"));
-        ];
-      space_tested Rcx;
-      Assembly.
-        [
-          i (Jcc (Ae, l "trimmed"));
-          Label (l "trail_next");
-          i (Alu_ri (Sub, R9, 1l));
-          i (Jmp (l "trail"));
-          Label (l "trimmed");
-          i (Alu32_rr (Xor, Rax, Rax));
-          i (Alu_rr (Cmp, R8, R9));
-          i (Jcc (Ae, l "done"));
-          i (Alu32_rr (Xor, R10, R10));
-          i (Load_byte (Rcx, at R8));
-          i (Alu_ri (Cmp, Rcx, 45l));
-          i (Jcc (Ne, l "plus"));
-          i (Mov_r32_imm (R10, 1l));
-          i (Alu_ri (Add, R8, 1l));
-          i (Jmp (l "signed"));
-          Label (l "plus");
-          i (Alu_ri (Cmp, Rcx, 43l));
-          i (Jcc (Ne, l "signed"));
-          i (Alu_ri (Add, R8, 1l));
-          Label (l "signed");
-          i (Alu_rr (Cmp, R8, R9));
-          i (Jcc (Ae, l "stop"));
-          i (Alu32_rr (Xor, Rdx, Rdx));
-          Label (l "digit");
-          i (Alu_rr (Cmp, R8, R9));
-          i (Jcc (Ae, l "read"));
-          i (Load_byte (Rcx, at R8));
-          i (Alu_ri (Sub, Rcx, 48l));
-          i (Alu_ri (Cmp, Rcx, 9l));
-          i (Jcc (A, l "stop"));
-          i (Alu_ri (Cmp, Rdx, 15l));
-          i (Jcc (Ae, l "stop"));
-          i (Imul_rri (Rax, Rax, 10l));
-          i (Alu_rr (Add, Rax, Rcx));
-          i (Alu_ri (Add, Rdx, 1l));
-          i (Alu_ri (Add, R8, 1l));
-          i (Jmp (l "digit"));
-          Label (l "read");
-          i (Test_rr (R10, R10));
-          i (Jcc (E, l "done"));
-          i (Neg Rax);
-          Label (l "done");
-          i Ret;
-          Label (l "stop");
-          i (Lea (Rsi, Rip_label "rt.number_stop_text"));
-          i (Mov_r32_imm (Rdx, Int32.of_int (String.length Stop_texts.number_of_text + 1)));
-          i (Jmp "rt.trap");
-        ];
-    ]
-
-let number_value_of_text =
-  let l s = "rt.number_value_of_text." ^ s in
+let number_stop =
   Assembly.
     [
-      Function "rt.number_value_of_text";
-      i (Alu32_rr (Xor, R10, R10));
-      i (Call "rt.number_of_text");
-      i (Cvtsi2sd (Xmm0, Rax));
-      i (Movq_of_xmm (Rax, Xmm0));
-      i (Test_rr (R10, R10));
-      i (Jcc (E, l "done"));
-      i (Movabs (R11, Int64.min_int));
-      i (Alu_rr (Or, Rax, R11));
-      Label (l "done");
-      i Ret;
+      Function "rt.number_stop";
+      i (Lea (Rsi, Rip_label "rt.number_stop_text"));
+      i (Mov_r32_imm (Rdx, Int32.of_int (String.length Stop_texts.number_of_text + 1)));
+      i (Jmp "rt.trap");
     ]
 
 let guard =
@@ -1261,7 +1168,7 @@ let routines ?(heap_cap = heap_cap) ?(poison = false) () =
     [
       write_all; flush; write_text; print_line; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
       free ~poison; text_shared ~poison; text_dropped ~poison; poisoned; copy_bytes; concat; append; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
-      trap_value; trap_string; number_of_text; slice; remainder;
+      trap_value; trap_string; slice; remainder;
       out_of_memory;
     ]
 
