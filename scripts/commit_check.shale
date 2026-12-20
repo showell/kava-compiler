@@ -2,9 +2,12 @@
 -- says why. From the repository's root:
 --
 --   shale scripts/commit_check.shale commit=<sha>
+--   shale scripts/commit_check.shale staged=1 message=<file>
 --
--- on demand: before pushing a commit that moves an artifact under oracles/,
--- and by a review agent given the commit (commit= defaults to HEAD).
+-- on demand: a commit already made (commit= defaults to HEAD), or what is
+-- staged with the message it will carry (staged=1 message=<file>), which
+-- scripts/commit.shale runs before it commits; and by a review agent given
+-- the commit.
 --
 -- Steve (12-19): gates hold no counts; "a shale script that looks at each
 -- diff in git. If the diff introduces refusals, require something in the
@@ -46,8 +49,20 @@ end
 
 function main()
   local commit = arg("commit", "HEAD")
-  local message = must(run({"git", "log", "-1", "--format=%B", commit}, {timeout_ms = 30000, whole = 1000000})).out
-  local changed = must(run({"git", "show", "--name-status", "--format=", commit}, {timeout_ms = 30000, whole = 1000000})).out
+  local before_revision = commit .. "^"
+  local message = ""
+  local changed = ""
+  if arg("staged", "0") == "1" then
+    local file = arg("message", "")
+    if file == "" then fail(WHO .. ": staged=1 needs message=<file>, the message the commit will carry") end
+    message = read(file)
+    changed = must(run({"git", "diff", "--cached", "--name-status"}, {timeout_ms = 30000, whole = 1000000})).out
+    commit = ""
+    before_revision = "HEAD"
+  else
+    message = must(run({"git", "log", "-1", "--format=%B", commit}, {timeout_ms = 30000, whole = 1000000})).out
+    changed = must(run({"git", "show", "--name-status", "--format=", commit}, {timeout_ms = 30000, whole = 1000000})).out
+  end
   local paths = {}
   for l in lines(trim(changed)) do
     local fields = split(l, "\t")
@@ -68,7 +83,7 @@ function main()
   local problems = 0
   for path in paths do
     if path == VERDICTS then
-      local held_before = shown(commit .. "^", VERDICTS)
+      local held_before = shown(before_revision, VERDICTS)
       local before = refusals(held_before)
       if held_before == "" then print("first listing of " .. VERDICTS .. ": its refusals aren't new") end
       for l in lines(shown(commit, VERDICTS)) do

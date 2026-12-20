@@ -29,7 +29,9 @@ rules and the shape.
   commit=<sha>` lists the artifacts under oracles/ a commit changed, and
   fails on a new x86 refusal with no `Refused for now:` line naming the
   program and the queue item that restores it, or a changed tree dump not
-  named after `Expected:`. It runs on demand, before a push and in review.
+  named after `Expected:`. Every commit goes through `shale scripts/commit.shale
+  message=<file>`, which runs it on the staged change (`staged=1`) and
+  commits only when it passes; it also runs on demand and in review.
 - **Wall time is the budget.** Anything slower than the set runs by its own
   script, on purpose, when what it guards has changed.
 

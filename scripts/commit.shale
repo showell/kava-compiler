@@ -1,0 +1,28 @@
+-- scripts/commit.shale: commits what is staged, once scripts/commit_check.shale
+-- passes on it with the message it will carry. From the repository's root,
+-- after `git add`:
+--
+--   shale scripts/commit.shale message=<file>
+--
+-- message= is a path as Shale reads it (a scratch file is scratch:...).
+--
+-- commit_check could only judge a commit already made, so run before a
+-- commit it judged the one before (3bb0ec6b went out with a moved dump
+-- not named under 'Expected:'). Committing through here makes the check
+-- come first. It prints the new commit's line; it doesn't push.
+
+const WHO = "scripts/commit.shale"
+
+function main()
+  local message = arg("message", "")
+  if message == "" then fail(WHO .. ": message=<file>, the commit's message") end
+  local staged = must(run({"git", "diff", "--cached", "--name-only"}, {timeout_ms = 30000, whole = 1000000})).out
+  if trim(staged) == "" then fail(WHO .. ": nothing is staged") end
+  local checked = run({"shale", "scripts/commit_check.shale", "staged=1", "message=" .. message}, {timeout_ms = 300000, tail = 60})
+  print(trim(checked.out))
+  if checked.code ~= 0 then fail(WHO .. ": commit_check refused the staged change (above); nothing committed") end
+  must(run({"git", "commit", "-q", "-F", real(message)}, {timeout_ms = 30000, tail = 20}))
+  print(trim(must(run({"git", "log", "--oneline", "-1"}, {timeout_ms = 30000, tail = 3})).out))
+end
+
+main()
