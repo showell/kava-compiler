@@ -96,9 +96,12 @@ let () =
                  slots)
         | _ -> "no print_line of a template")
   in
-  let own_line = "print_line(`${\"ab\".length % 0} ${\"ab\".indexOf(\"x\") / 2} ${\"ab\".length * 1e300} ${-\"ab\".indexOf(\"a\")} ${\"ab\".length | 0}`);" in
-  same "untyped arithmetic, unjudged" (natural_kind own_line) "f64,f64,f64,f64,i64";
-  same "untyped arithmetic, judged" (natural_kind ("print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\n" ^ own_line)) "f64,f64,f64,f64,i64";
+  let own_line = "print_line(`${\"ab\".length % 0} ${toNumber(\"ab\".indexOf(\"x\")) / 2} ${toNumber(\"ab\".length) * 1e300} ${-\"ab\".indexOf(\"a\")} ${\"ab\".length | 0}`);" in
+  same "loose arithmetic of builtin answers" (natural_kind own_line) "f64,f64,f64,f64,i64";
+  same "loose code refuses an i64 mixed with a number (Steve 12-20: \"yes, refuse it\")" (natural_kind "print_line(`${\"abc\".length + 0.5}`);")
+    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`)";
+  same "loose code refuses an i64 division whose answer is a fraction" (natural_kind "print_line(`${\"ab\".indexOf(\"x\") / 2}`);")
+    "kava refused: type: `\"ab\".indexOf(\"x\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"ab\".indexOf(\"x\"), 2)`, or convert both (`toNumber`)";
   let judged = "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\n" in
   same "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "print_line(`${1 << 31} ${~0}`);")) "i64,i64";
   same "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "print_line(`${2 * 3} ${7}`);")) "none,none";

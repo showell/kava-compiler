@@ -1,11 +1,12 @@
 kava-proved 1
-traps	6
+traps	7
 trap	0	84	11	Narrowed	number
 trap	1	85	11	Narrowed	number
 trap	2	108	11	Narrowed	number
 trap	3	110	11	Narrowed	number
-trap	4	126	11	Narrowed	number
-trap	5	127	17	Narrowed	number
+trap	4	112	30	Kept	number
+trap	5	126	11	Narrowed	number
+trap	6	127	17	Narrowed	number
 declared-fields	0
 bindings	39
 binding	0	15	7	number
@@ -47,7 +48,7 @@ binding	35	152	7	number
 binding	36	153	7	number
 binding	37	154	12	number
 binding	38	165	10	number
-expressions	109
+expressions	111
 expression	0	29	21	Binary	boolean
 expression	1	29	26	Step	number
 expression	2	30	11	Binary	number
@@ -118,45 +119,47 @@ expression	66	108	21	Binary	number
 expression	67	109	17	Binary	string
 expression	68	112	20	Call	number
 expression	69	112	23	Binary	number
-expression	70	112	34	Member	i64
-expression	71	122	23	Binary	boolean
-expression	72	122	28	Step	number
-expression	73	125	21	Binary	boolean
-expression	74	125	34	Step	number
-expression	75	127	11	Binary	number
-expression	76	129	20	Call	number
-expression	77	129	24	Binary	number
-expression	78	129	29	Binary	number
-expression	79	135	15	Binary	number
-expression	80	136	18	Unary	number
-expression	81	137	17	Unary	number
-expression	82	138	21	Binary	boolean
-expression	83	138	26	Step	number
-expression	84	139	15	Binary	number
-expression	85	140	25	Binary	number
-expression	86	141	23	Binary	number
-expression	87	143	38	Binary	number
-expression	88	143	65	Binary	number
-expression	89	143	87	Binary	number
-expression	90	144	14	Binary	boolean
-expression	91	154	21	Binary	boolean
-expression	92	154	26	Step	number
-expression	93	155	20	Binary	number
-expression	94	155	24	Binary	number
-expression	95	155	29	Binary	number
-expression	96	156	17	Binary	number
-expression	97	156	22	Binary	number
-expression	98	156	27	Binary	number
-expression	99	157	15	Binary	number
-expression	100	157	23	Binary	number
-expression	101	159	14	Binary	number
-expression	102	159	18	Binary	number
-expression	103	165	19	Binary	boolean
-expression	104	165	25	Step	number
-expression	105	166	14	Binary	number
-expression	106	166	19	Binary	number
-expression	107	167	14	Binary	number
-expression	108	167	19	Binary	number
+expression	70	112	28	Binary	number
+expression	71	112	38	Call	number
+expression	72	112	43	Member	i64
+expression	73	122	23	Binary	boolean
+expression	74	122	28	Step	number
+expression	75	125	21	Binary	boolean
+expression	76	125	34	Step	number
+expression	77	127	11	Binary	number
+expression	78	129	20	Call	number
+expression	79	129	24	Binary	number
+expression	80	129	29	Binary	number
+expression	81	135	15	Binary	number
+expression	82	136	18	Unary	number
+expression	83	137	17	Unary	number
+expression	84	138	21	Binary	boolean
+expression	85	138	26	Step	number
+expression	86	139	15	Binary	number
+expression	87	140	25	Binary	number
+expression	88	141	23	Binary	number
+expression	89	143	38	Binary	number
+expression	90	143	65	Binary	number
+expression	91	143	87	Binary	number
+expression	92	144	14	Binary	boolean
+expression	93	154	21	Binary	boolean
+expression	94	154	26	Step	number
+expression	95	155	20	Binary	number
+expression	96	155	24	Binary	number
+expression	97	155	29	Binary	number
+expression	98	156	17	Binary	number
+expression	99	156	22	Binary	number
+expression	100	156	27	Binary	number
+expression	101	157	15	Binary	number
+expression	102	157	23	Binary	number
+expression	103	159	14	Binary	number
+expression	104	159	18	Binary	number
+expression	105	165	19	Binary	boolean
+expression	106	165	25	Step	number
+expression	107	166	14	Binary	number
+expression	108	166	19	Binary	number
+expression	109	167	14	Binary	number
+expression	110	167	19	Binary	number
 signatures	11
 signature	0	14	1	"many"	Unknown	[("n", Unknown)]
 signature	1	51	1	"dot"	Unknown	[("x", Unknown), ("y", Unknown)]

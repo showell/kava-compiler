@@ -3,7 +3,7 @@ file	"xmm-places.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	328
+uses	329
 uses	0	{name="many", index=1, line=14, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=14, column=15, role=Bound, code=Ordinary}
 uses	2	{name="a", index=7, line=15, column=7, role=Bound, code=Ordinary}
@@ -206,132 +206,133 @@ uses	198	{name="length", index=641, line=110, column=17, role=Field, code=Ordina
 uses	199	{name="Math", index=647, line=112, column=10, role=Read, code=Ordinary}
 uses	200	{name="floor", index=649, line=112, column=15, role=Field, code=Ordinary}
 uses	201	{name="s", index=651, line=112, column=21, role=Read, code=Ordinary}
-uses	202	{name="text", index=656, line=112, column=30, role=Read, code=Ordinary}
-uses	203	{name="length", index=658, line=112, column=35, role=Field, code=Ordinary}
-uses	204	{name="callback", index=662, line=117, column=10, role=Bound, code=Ordinary}
-uses	205	{name="xs", index=664, line=117, column=19, role=Bound, code=Ordinary}
-uses	206	{name="s", index=668, line=118, column=7, role=Bound, code=Ordinary}
-uses	207	{name="t", index=673, line=119, column=7, role=Bound, code=Ordinary}
-uses	208	{name="ys", index=678, line=120, column=9, role=Bound, code=Ordinary}
-uses	209	{name="xs", index=680, line=120, column=14, role=Read, code=Ordinary}
-uses	210	{name="map", index=682, line=120, column=17, role=Field, code=Ordinary}
-uses	211	{name="v", index=685, line=120, column=22, role=Bound, code=Ordinary}
-uses	212	{name="w", index=690, line=121, column=9, role=Bound, code=Ordinary}
-uses	213	{name="v", index=692, line=121, column=13, role=Read, code=Ordinary}
-uses	214	{name="k", index=699, line=122, column=14, role=Bound, code=Ordinary}
-uses	215	{name="k", index=703, line=122, column=21, role=Read, code=Ordinary}
-uses	216	{name="k", index=707, line=122, column=28, role=Updated, code=Ordinary}
-uses	217	{name="w", index=710, line=122, column=33, role=Assigned, code=Ordinary}
-uses	218	{name="w", index=712, line=122, column=37, role=Read, code=Ordinary}
-uses	219	{name="w", index=717, line=123, column=12, role=Read, code=Ordinary}
-uses	220	{name="i", index=725, line=125, column=12, role=Bound, code=Ordinary}
-uses	221	{name="i", index=729, line=125, column=19, role=Read, code=Ordinary}
-uses	222	{name="ys", index=731, line=125, column=23, role=Read, code=Ordinary}
-uses	223	{name="length", index=733, line=125, column=26, role=Field, code=Ordinary}
-uses	224	{name="i", index=735, line=125, column=34, role=Updated, code=Ordinary}
-uses	225	{name="s", index=739, line=126, column=5, role=Assigned, code=Ordinary}
-uses	226	{name="s", index=741, line=126, column=9, role=Read, code=Ordinary}
-uses	227	{name="ys", index=743, line=126, column=13, role=Read, code=Ordinary}
-uses	228	{name="i", index=745, line=126, column=16, role=Read, code=Ordinary}
-uses	229	{name="t", index=748, line=127, column=5, role=Assigned, code=Ordinary}
-uses	230	{name="t", index=750, line=127, column=9, role=Read, code=Ordinary}
-uses	231	{name="ys", index=754, line=127, column=19, role=Read, code=Ordinary}
-uses	232	{name="i", index=756, line=127, column=22, role=Read, code=Ordinary}
-uses	233	{name="Math", index=761, line=129, column=10, role=Read, code=Ordinary}
-uses	234	{name="floor", index=763, line=129, column=15, role=Field, code=Ordinary}
-uses	235	{name="s", index=766, line=129, column=22, role=Read, code=Ordinary}
-uses	236	{name="t", index=768, line=129, column=26, role=Read, code=Ordinary}
-uses	237	{name="special", index=776, line=134, column=10, role=Bound, code=Ordinary}
-uses	238	{name="n", index=778, line=134, column=18, role=Bound, code=Ordinary}
-uses	239	{name="nan", index=782, line=135, column=7, role=Bound, code=Ordinary}
-uses	240	{name="negative", index=789, line=136, column=7, role=Bound, code=Ordinary}
-uses	241	{name="product", index=795, line=137, column=7, role=Bound, code=Ordinary}
-uses	242	{name="i", index=803, line=138, column=12, role=Bound, code=Ordinary}
-uses	243	{name="i", index=807, line=138, column=19, role=Read, code=Ordinary}
-uses	244	{name="n", index=809, line=138, column=23, role=Read, code=Ordinary}
-uses	245	{name="i", index=811, line=138, column=26, role=Updated, code=Ordinary}
-uses	246	{name="nan", index=815, line=139, column=5, role=Assigned, code=Ordinary}
-uses	247	{name="nan", index=817, line=139, column=11, role=Read, code=Ordinary}
-uses	248	{name="negative", index=821, line=140, column=5, role=Assigned, code=Ordinary}
-uses	249	{name="negative", index=823, line=140, column=16, role=Read, code=Ordinary}
-uses	250	{name="product", index=827, line=141, column=5, role=Assigned, code=Ordinary}
-uses	251	{name="product", index=829, line=141, column=15, role=Read, code=Ordinary}
-uses	252	{name="print_line", index=834, line=143, column=3, role=Read, code=Ordinary}
-uses	253	{name="nan", index=837, line=143, column=17, role=Read, code=Ordinary}
-uses	254	{name="negative", index=839, line=143, column=24, role=Read, code=Ordinary}
-uses	255	{name="negative", index=843, line=143, column=40, role=Read, code=Ordinary}
-uses	256	{name="product", index=845, line=143, column=52, role=Read, code=Ordinary}
-uses	257	{name="product", index=849, line=143, column=67, role=Read, code=Ordinary}
-uses	258	{name="negative", index=851, line=143, column=78, role=Read, code=Ordinary}
-uses	259	{name="nan", index=858, line=144, column=10, role=Read, code=Ordinary}
-uses	260	{name="nan", index=860, line=144, column=18, role=Read, code=Ordinary}
-uses	261	{name="both", index=864, line=150, column=10, role=Bound, code=Ordinary}
-uses	262	{name="n", index=866, line=150, column=15, role=Bound, code=Ordinary}
-uses	263	{name="whole", index=870, line=151, column=7, role=Bound, code=Ordinary}
-uses	264	{name="half", index=875, line=152, column=7, role=Bound, code=Ordinary}
-uses	265	{name="sum", index=880, line=153, column=7, role=Bound, code=Ordinary}
-uses	266	{name="i", index=887, line=154, column=12, role=Bound, code=Ordinary}
-uses	267	{name="i", index=891, line=154, column=19, role=Read, code=Ordinary}
-uses	268	{name="n", index=893, line=154, column=23, role=Read, code=Ordinary}
-uses	269	{name="i", index=895, line=154, column=26, role=Updated, code=Ordinary}
-uses	270	{name="whole", index=899, line=155, column=5, role=Assigned, code=Ordinary}
-uses	271	{name="whole", index=902, line=155, column=14, role=Read, code=Ordinary}
-uses	272	{name="i", index=904, line=155, column=22, role=Read, code=Ordinary}
-uses	273	{name="half", index=911, line=156, column=5, role=Assigned, code=Ordinary}
-uses	274	{name="half", index=913, line=156, column=12, role=Read, code=Ordinary}
-uses	275	{name="i", index=916, line=156, column=20, role=Read, code=Ordinary}
-uses	276	{name="sum", index=923, line=157, column=5, role=Assigned, code=Ordinary}
-uses	277	{name="sum", index=925, line=157, column=11, role=Read, code=Ordinary}
-uses	278	{name="whole", index=927, line=157, column=17, role=Read, code=Ordinary}
-uses	279	{name="half", index=929, line=157, column=25, role=Read, code=Ordinary}
-uses	280	{name="sum", index=933, line=159, column=10, role=Read, code=Ordinary}
-uses	281	{name="whole", index=937, line=159, column=20, role=Read, code=Ordinary}
-uses	282	{name="print_line", index=940, line=162, column=1, role=Read, code=Ordinary}
-uses	283	{name="many", index=943, line=162, column=15, role=Read, code=Ordinary}
-uses	284	{name="many", index=948, line=162, column=26, role=Read, code=Ordinary}
-uses	285	{name="many", index=953, line=162, column=37, role=Read, code=Ordinary}
-uses	286	{name="xs", index=961, line=163, column=7, role=Bound, code=Ordinary}
-uses	287	{name="ys", index=967, line=164, column=7, role=Bound, code=Ordinary}
-uses	288	{name="i", index=975, line=165, column=10, role=Bound, code=Ordinary}
-uses	289	{name="i", index=979, line=165, column=17, role=Read, code=Ordinary}
-uses	290	{name="i", index=983, line=165, column=25, role=Updated, code=Ordinary}
-uses	291	{name="xs", index=987, line=166, column=3, role=Read, code=Ordinary}
-uses	292	{name="push", index=989, line=166, column=6, role=Field, code=Ordinary}
-uses	293	{name="i", index=992, line=166, column=12, role=Read, code=Ordinary}
-uses	294	{name="ys", index=1000, line=167, column=3, role=Read, code=Ordinary}
-uses	295	{name="push", index=1002, line=167, column=6, role=Field, code=Ordinary}
-uses	296	{name="i", index=1005, line=167, column=12, role=Read, code=Ordinary}
-uses	297	{name="print_line", index=1014, line=169, column=1, role=Read, code=Ordinary}
-uses	298	{name="dot", index=1017, line=169, column=15, role=Read, code=Ordinary}
-uses	299	{name="xs", index=1019, line=169, column=19, role=Read, code=Ordinary}
-uses	300	{name="ys", index=1021, line=169, column=23, role=Read, code=Ordinary}
-uses	301	{name="dot", index=1024, line=169, column=30, role=Read, code=Ordinary}
-uses	302	{name="dot", index=1033, line=169, column=45, role=Read, code=Ordinary}
-uses	303	{name="print_line", index=1046, line=170, column=1, role=Read, code=Ordinary}
-uses	304	{name="mixed", index=1049, line=170, column=15, role=Read, code=Ordinary}
-uses	305	{name="xs", index=1051, line=170, column=21, role=Read, code=Ordinary}
-uses	306	{name="ys", index=1053, line=170, column=25, role=Read, code=Ordinary}
-uses	307	{name="print_line", index=1058, line=171, column=1, role=Read, code=Ordinary}
-uses	308	{name="across", index=1061, line=171, column=15, role=Read, code=Ordinary}
-uses	309	{name="across", index=1066, line=171, column=28, role=Read, code=Ordinary}
-uses	310	{name="across", index=1071, line=171, column=41, role=Read, code=Ordinary}
-uses	311	{name="print_line", index=1078, line=172, column=1, role=Read, code=Ordinary}
-uses	312	{name="down", index=1081, line=172, column=15, role=Read, code=Ordinary}
-uses	313	{name="Math", index=1090, line=172, column=35, role=Read, code=Ordinary}
-uses	314	{name="floor", index=1092, line=172, column=40, role=Field, code=Ordinary}
-uses	315	{name="down", index=1094, line=172, column=46, role=Read, code=Ordinary}
-uses	316	{name="print_line", index=1106, line=173, column=1, role=Read, code=Ordinary}
-uses	317	{name="runtime", index=1109, line=173, column=15, role=Read, code=Ordinary}
-uses	318	{name="runtime", index=1114, line=173, column=29, role=Read, code=Ordinary}
-uses	319	{name="print_line", index=1121, line=174, column=1, role=Read, code=Ordinary}
-uses	320	{name="callback", index=1124, line=174, column=15, role=Read, code=Ordinary}
-uses	321	{name="callback", index=1137, line=174, column=43, role=Read, code=Ordinary}
-uses	322	{name="print_line", index=1145, line=175, column=1, role=Read, code=Ordinary}
-uses	323	{name="special", index=1148, line=175, column=15, role=Read, code=Ordinary}
-uses	324	{name="special", index=1153, line=175, column=29, role=Read, code=Ordinary}
-uses	325	{name="print_line", index=1160, line=176, column=1, role=Read, code=Ordinary}
-uses	326	{name="both", index=1163, line=176, column=15, role=Read, code=Ordinary}
-uses	327	{name="both", index=1168, line=176, column=26, role=Read, code=Ordinary}
+uses	202	{name="toNumber", index=656, line=112, column=30, role=Read, code=Ordinary}
+uses	203	{name="text", index=658, line=112, column=39, role=Read, code=Ordinary}
+uses	204	{name="length", index=660, line=112, column=44, role=Field, code=Ordinary}
+uses	205	{name="callback", index=665, line=117, column=10, role=Bound, code=Ordinary}
+uses	206	{name="xs", index=667, line=117, column=19, role=Bound, code=Ordinary}
+uses	207	{name="s", index=671, line=118, column=7, role=Bound, code=Ordinary}
+uses	208	{name="t", index=676, line=119, column=7, role=Bound, code=Ordinary}
+uses	209	{name="ys", index=681, line=120, column=9, role=Bound, code=Ordinary}
+uses	210	{name="xs", index=683, line=120, column=14, role=Read, code=Ordinary}
+uses	211	{name="map", index=685, line=120, column=17, role=Field, code=Ordinary}
+uses	212	{name="v", index=688, line=120, column=22, role=Bound, code=Ordinary}
+uses	213	{name="w", index=693, line=121, column=9, role=Bound, code=Ordinary}
+uses	214	{name="v", index=695, line=121, column=13, role=Read, code=Ordinary}
+uses	215	{name="k", index=702, line=122, column=14, role=Bound, code=Ordinary}
+uses	216	{name="k", index=706, line=122, column=21, role=Read, code=Ordinary}
+uses	217	{name="k", index=710, line=122, column=28, role=Updated, code=Ordinary}
+uses	218	{name="w", index=713, line=122, column=33, role=Assigned, code=Ordinary}
+uses	219	{name="w", index=715, line=122, column=37, role=Read, code=Ordinary}
+uses	220	{name="w", index=720, line=123, column=12, role=Read, code=Ordinary}
+uses	221	{name="i", index=728, line=125, column=12, role=Bound, code=Ordinary}
+uses	222	{name="i", index=732, line=125, column=19, role=Read, code=Ordinary}
+uses	223	{name="ys", index=734, line=125, column=23, role=Read, code=Ordinary}
+uses	224	{name="length", index=736, line=125, column=26, role=Field, code=Ordinary}
+uses	225	{name="i", index=738, line=125, column=34, role=Updated, code=Ordinary}
+uses	226	{name="s", index=742, line=126, column=5, role=Assigned, code=Ordinary}
+uses	227	{name="s", index=744, line=126, column=9, role=Read, code=Ordinary}
+uses	228	{name="ys", index=746, line=126, column=13, role=Read, code=Ordinary}
+uses	229	{name="i", index=748, line=126, column=16, role=Read, code=Ordinary}
+uses	230	{name="t", index=751, line=127, column=5, role=Assigned, code=Ordinary}
+uses	231	{name="t", index=753, line=127, column=9, role=Read, code=Ordinary}
+uses	232	{name="ys", index=757, line=127, column=19, role=Read, code=Ordinary}
+uses	233	{name="i", index=759, line=127, column=22, role=Read, code=Ordinary}
+uses	234	{name="Math", index=764, line=129, column=10, role=Read, code=Ordinary}
+uses	235	{name="floor", index=766, line=129, column=15, role=Field, code=Ordinary}
+uses	236	{name="s", index=769, line=129, column=22, role=Read, code=Ordinary}
+uses	237	{name="t", index=771, line=129, column=26, role=Read, code=Ordinary}
+uses	238	{name="special", index=779, line=134, column=10, role=Bound, code=Ordinary}
+uses	239	{name="n", index=781, line=134, column=18, role=Bound, code=Ordinary}
+uses	240	{name="nan", index=785, line=135, column=7, role=Bound, code=Ordinary}
+uses	241	{name="negative", index=792, line=136, column=7, role=Bound, code=Ordinary}
+uses	242	{name="product", index=798, line=137, column=7, role=Bound, code=Ordinary}
+uses	243	{name="i", index=806, line=138, column=12, role=Bound, code=Ordinary}
+uses	244	{name="i", index=810, line=138, column=19, role=Read, code=Ordinary}
+uses	245	{name="n", index=812, line=138, column=23, role=Read, code=Ordinary}
+uses	246	{name="i", index=814, line=138, column=26, role=Updated, code=Ordinary}
+uses	247	{name="nan", index=818, line=139, column=5, role=Assigned, code=Ordinary}
+uses	248	{name="nan", index=820, line=139, column=11, role=Read, code=Ordinary}
+uses	249	{name="negative", index=824, line=140, column=5, role=Assigned, code=Ordinary}
+uses	250	{name="negative", index=826, line=140, column=16, role=Read, code=Ordinary}
+uses	251	{name="product", index=830, line=141, column=5, role=Assigned, code=Ordinary}
+uses	252	{name="product", index=832, line=141, column=15, role=Read, code=Ordinary}
+uses	253	{name="print_line", index=837, line=143, column=3, role=Read, code=Ordinary}
+uses	254	{name="nan", index=840, line=143, column=17, role=Read, code=Ordinary}
+uses	255	{name="negative", index=842, line=143, column=24, role=Read, code=Ordinary}
+uses	256	{name="negative", index=846, line=143, column=40, role=Read, code=Ordinary}
+uses	257	{name="product", index=848, line=143, column=52, role=Read, code=Ordinary}
+uses	258	{name="product", index=852, line=143, column=67, role=Read, code=Ordinary}
+uses	259	{name="negative", index=854, line=143, column=78, role=Read, code=Ordinary}
+uses	260	{name="nan", index=861, line=144, column=10, role=Read, code=Ordinary}
+uses	261	{name="nan", index=863, line=144, column=18, role=Read, code=Ordinary}
+uses	262	{name="both", index=867, line=150, column=10, role=Bound, code=Ordinary}
+uses	263	{name="n", index=869, line=150, column=15, role=Bound, code=Ordinary}
+uses	264	{name="whole", index=873, line=151, column=7, role=Bound, code=Ordinary}
+uses	265	{name="half", index=878, line=152, column=7, role=Bound, code=Ordinary}
+uses	266	{name="sum", index=883, line=153, column=7, role=Bound, code=Ordinary}
+uses	267	{name="i", index=890, line=154, column=12, role=Bound, code=Ordinary}
+uses	268	{name="i", index=894, line=154, column=19, role=Read, code=Ordinary}
+uses	269	{name="n", index=896, line=154, column=23, role=Read, code=Ordinary}
+uses	270	{name="i", index=898, line=154, column=26, role=Updated, code=Ordinary}
+uses	271	{name="whole", index=902, line=155, column=5, role=Assigned, code=Ordinary}
+uses	272	{name="whole", index=905, line=155, column=14, role=Read, code=Ordinary}
+uses	273	{name="i", index=907, line=155, column=22, role=Read, code=Ordinary}
+uses	274	{name="half", index=914, line=156, column=5, role=Assigned, code=Ordinary}
+uses	275	{name="half", index=916, line=156, column=12, role=Read, code=Ordinary}
+uses	276	{name="i", index=919, line=156, column=20, role=Read, code=Ordinary}
+uses	277	{name="sum", index=926, line=157, column=5, role=Assigned, code=Ordinary}
+uses	278	{name="sum", index=928, line=157, column=11, role=Read, code=Ordinary}
+uses	279	{name="whole", index=930, line=157, column=17, role=Read, code=Ordinary}
+uses	280	{name="half", index=932, line=157, column=25, role=Read, code=Ordinary}
+uses	281	{name="sum", index=936, line=159, column=10, role=Read, code=Ordinary}
+uses	282	{name="whole", index=940, line=159, column=20, role=Read, code=Ordinary}
+uses	283	{name="print_line", index=943, line=162, column=1, role=Read, code=Ordinary}
+uses	284	{name="many", index=946, line=162, column=15, role=Read, code=Ordinary}
+uses	285	{name="many", index=951, line=162, column=26, role=Read, code=Ordinary}
+uses	286	{name="many", index=956, line=162, column=37, role=Read, code=Ordinary}
+uses	287	{name="xs", index=964, line=163, column=7, role=Bound, code=Ordinary}
+uses	288	{name="ys", index=970, line=164, column=7, role=Bound, code=Ordinary}
+uses	289	{name="i", index=978, line=165, column=10, role=Bound, code=Ordinary}
+uses	290	{name="i", index=982, line=165, column=17, role=Read, code=Ordinary}
+uses	291	{name="i", index=986, line=165, column=25, role=Updated, code=Ordinary}
+uses	292	{name="xs", index=990, line=166, column=3, role=Read, code=Ordinary}
+uses	293	{name="push", index=992, line=166, column=6, role=Field, code=Ordinary}
+uses	294	{name="i", index=995, line=166, column=12, role=Read, code=Ordinary}
+uses	295	{name="ys", index=1003, line=167, column=3, role=Read, code=Ordinary}
+uses	296	{name="push", index=1005, line=167, column=6, role=Field, code=Ordinary}
+uses	297	{name="i", index=1008, line=167, column=12, role=Read, code=Ordinary}
+uses	298	{name="print_line", index=1017, line=169, column=1, role=Read, code=Ordinary}
+uses	299	{name="dot", index=1020, line=169, column=15, role=Read, code=Ordinary}
+uses	300	{name="xs", index=1022, line=169, column=19, role=Read, code=Ordinary}
+uses	301	{name="ys", index=1024, line=169, column=23, role=Read, code=Ordinary}
+uses	302	{name="dot", index=1027, line=169, column=30, role=Read, code=Ordinary}
+uses	303	{name="dot", index=1036, line=169, column=45, role=Read, code=Ordinary}
+uses	304	{name="print_line", index=1049, line=170, column=1, role=Read, code=Ordinary}
+uses	305	{name="mixed", index=1052, line=170, column=15, role=Read, code=Ordinary}
+uses	306	{name="xs", index=1054, line=170, column=21, role=Read, code=Ordinary}
+uses	307	{name="ys", index=1056, line=170, column=25, role=Read, code=Ordinary}
+uses	308	{name="print_line", index=1061, line=171, column=1, role=Read, code=Ordinary}
+uses	309	{name="across", index=1064, line=171, column=15, role=Read, code=Ordinary}
+uses	310	{name="across", index=1069, line=171, column=28, role=Read, code=Ordinary}
+uses	311	{name="across", index=1074, line=171, column=41, role=Read, code=Ordinary}
+uses	312	{name="print_line", index=1081, line=172, column=1, role=Read, code=Ordinary}
+uses	313	{name="down", index=1084, line=172, column=15, role=Read, code=Ordinary}
+uses	314	{name="Math", index=1093, line=172, column=35, role=Read, code=Ordinary}
+uses	315	{name="floor", index=1095, line=172, column=40, role=Field, code=Ordinary}
+uses	316	{name="down", index=1097, line=172, column=46, role=Read, code=Ordinary}
+uses	317	{name="print_line", index=1109, line=173, column=1, role=Read, code=Ordinary}
+uses	318	{name="runtime", index=1112, line=173, column=15, role=Read, code=Ordinary}
+uses	319	{name="runtime", index=1117, line=173, column=29, role=Read, code=Ordinary}
+uses	320	{name="print_line", index=1124, line=174, column=1, role=Read, code=Ordinary}
+uses	321	{name="callback", index=1127, line=174, column=15, role=Read, code=Ordinary}
+uses	322	{name="callback", index=1140, line=174, column=43, role=Read, code=Ordinary}
+uses	323	{name="print_line", index=1148, line=175, column=1, role=Read, code=Ordinary}
+uses	324	{name="special", index=1151, line=175, column=15, role=Read, code=Ordinary}
+uses	325	{name="special", index=1156, line=175, column=29, role=Read, code=Ordinary}
+uses	326	{name="print_line", index=1163, line=176, column=1, role=Read, code=Ordinary}
+uses	327	{name="both", index=1166, line=176, column=15, role=Read, code=Ordinary}
+uses	328	{name="both", index=1171, line=176, column=26, role=Read, code=Ordinary}
 constants	9
 constants	0	209
 constants	1	452
@@ -339,9 +340,9 @@ constants	2	509
 constants	3	518
 constants	4	544
 constants	5	550
-constants	6	678
-constants	7	961
-constants	8	967
+constants	6	681
+constants	7	964
+constants	8	970
 ghost_names	0
 ghost_fields	0
 loops	12
@@ -352,11 +353,11 @@ loops	3	{first=394, past=416}
 loops	4	{first=436, past=476}
 loops	5	{first=557, past=582}
 loops	6	{first=592, past=646}
-loops	7	{first=696, past=716}
-loops	8	{first=722, past=760}
-loops	9	{first=800, past=834}
-loops	10	{first=884, past=932}
-loops	11	{first=972, past=1014}
+loops	7	{first=699, past=719}
+loops	8	{first=725, past=763}
+loops	9	{first=803, past=837}
+loops	10	{first=887, past=935}
+loops	11	{first=975, past=1017}
 bodies	11
 bodies	0	{first=6, past=249}
 bodies	1	{first=258, past=298}
@@ -364,11 +365,11 @@ bodies	2	{first=307, past=382}
 bodies	3	{first=389, past=419}
 bodies	4	{first=426, past=490}
 bodies	5	{first=499, past=536}
-bodies	6	{first=543, past=660}
-bodies	7	{first=689, past=719}
-bodies	8	{first=667, past=774}
-bodies	9	{first=781, past=862}
-bodies	10	{first=869, past=939}
+bodies	6	{first=543, past=663}
+bodies	7	{first=692, past=722}
+bodies	8	{first=670, past=777}
+bodies	9	{first=784, past=865}
+bodies	10	{first=872, past=942}
 loop_bodies	12
 loop_bodies	0	{line=29, first=90, past=208}
 loop_bodies	1	{line=53, first=279, past=293}
@@ -377,11 +378,11 @@ loop_bodies	3	{line=75, first=408, past=416}
 loop_bodies	4	{line=82, first=450, past=476}
 loop_bodies	5	{line=103, first=571, past=582}
 loop_bodies	6	{line=106, first=606, past=646}
-loop_bodies	7	{line=122, first=710, past=716}
-loop_bodies	8	{line=125, first=738, past=760}
-loop_bodies	9	{line=138, first=814, past=834}
-loop_bodies	10	{line=154, first=898, past=932}
-loop_bodies	11	{line=165, first=986, past=1014}
+loop_bodies	7	{line=122, first=713, past=719}
+loop_bodies	8	{line=125, first=741, past=763}
+loop_bodies	9	{line=138, first=817, past=837}
+loop_bodies	10	{line=154, first=901, past=935}
+loop_bodies	11	{line=165, first=989, past=1017}
 sites	29
 sites	0	{index=93, kind=GrownBy("a")}
 sites	1	{index=101, kind=GrownBy("b")}
@@ -402,16 +403,16 @@ sites	15	{index=622, kind=Called("get")}
 sites	16	{index=631, kind=GrownBy("text")}
 sites	17	{index=637, kind=GrownBy("s")}
 sites	18	{index=649, kind=Called("floor")}
-sites	19	{index=682, kind=Called("map")}
-sites	20	{index=712, kind=GrownBy("w")}
-sites	21	{index=741, kind=GrownBy("s")}
-sites	22	{index=763, kind=Called("floor")}
-sites	23	{index=817, kind=GrownBy("nan")}
-sites	24	{index=913, kind=GrownBy("half")}
-sites	25	{index=925, kind=GrownBy("sum")}
-sites	26	{index=989, kind=Called("push")}
-sites	27	{index=1002, kind=Called("push")}
-sites	28	{index=1092, kind=Called("floor")}
+sites	19	{index=685, kind=Called("map")}
+sites	20	{index=715, kind=GrownBy("w")}
+sites	21	{index=744, kind=GrownBy("s")}
+sites	22	{index=766, kind=Called("floor")}
+sites	23	{index=820, kind=GrownBy("nan")}
+sites	24	{index=916, kind=GrownBy("half")}
+sites	25	{index=928, kind=GrownBy("sum")}
+sites	26	{index=992, kind=Called("push")}
+sites	27	{index=1005, kind=Called("push")}
+sites	28	{index=1095, kind=Called("floor")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -422,10 +423,10 @@ functions	2	{name="mixed", first=307, past=382}
 functions	3	{name="leaf", first=389, past=419}
 functions	4	{name="across", first=426, past=490}
 functions	5	{name="down", first=499, past=536}
-functions	6	{name="runtime", first=543, past=660}
-functions	7	{name="callback", first=667, past=774}
-functions	8	{name="special", first=781, past=862}
-functions	9	{name="both", first=869, past=939}
+functions	6	{name="runtime", first=543, past=663}
+functions	7	{name="callback", first=670, past=777}
+functions	8	{name="special", first=784, past=865}
+functions	9	{name="both", first=872, past=942}
 bodies_typed	11
 bodies_typed	0	{first=6, past=249, typed=false}
 bodies_typed	1	{first=258, past=298, typed=false}
@@ -433,11 +434,11 @@ bodies_typed	2	{first=307, past=382, typed=false}
 bodies_typed	3	{first=389, past=419, typed=false}
 bodies_typed	4	{first=426, past=490, typed=false}
 bodies_typed	5	{first=499, past=536, typed=false}
-bodies_typed	6	{first=543, past=660, typed=false}
-bodies_typed	7	{first=689, past=719, typed=false}
-bodies_typed	8	{first=667, past=774, typed=false}
-bodies_typed	9	{first=781, past=862, typed=false}
-bodies_typed	10	{first=869, past=939, typed=false}
+bodies_typed	6	{first=543, past=663, typed=false}
+bodies_typed	7	{first=692, past=722, typed=false}
+bodies_typed	8	{first=670, past=777, typed=false}
+bodies_typed	9	{first=784, past=865, typed=false}
+bodies_typed	10	{first=872, past=942, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

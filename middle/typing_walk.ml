@@ -991,7 +991,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           match Typing_shapes.meeting_type one other with
           | Some met -> `Settled (met, one_declared || other_declared)
           | None when Kava_types.equal one other -> `Settled (one, one_declared || other_declared)
-          | None when one_declared || other_declared -> `Mixed (one, other)
+          | None when one_declared || other_declared || (Typing_shapes.is_numeric one && Typing_shapes.is_numeric other) -> `Mixed (one, other)
           | None -> `Loose)
         | `Shaped (one, declared), `Literally ->
           if Typing_shapes.is_numeric one then begin
@@ -1092,7 +1092,7 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
     end
     else unknown (Named (text ())) Own_arithmetic
   else if shape = Whole I32 && operator = Divide then made Number
-  else if Typing_shapes.is_integer shape && is_declared && operator = Divide then begin
+  else if Typing_shapes.is_integer shape && operator = Divide then begin
     State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left:(operand_text left) ~right:(operand_text right) shape);
     Declared Number
   end

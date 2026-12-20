@@ -421,7 +421,7 @@ let () =
     "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
   same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
-  same "near miss: in untyped code, its length is JavaScript's" (outcome "print_line(`${\"abc\".length + 0.5}`);\n") "ok";
+  same "near miss: converted, loose code adds it" (outcome "print_line(`${toNumber(\"abc\".length) + 0.5}`);\n") "ok";
   same "a string literal ordered against a number is refused" (outcome (typed "  print_line(`${\"a\" < n}`);\n"))
     "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 21)";
   same "near miss: the fix, the number converted, compiles" (outcome (typed "  print_line(`${\"a\" < String(n)}`);\n")) "ok";
