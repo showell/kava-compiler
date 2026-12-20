@@ -28,7 +28,6 @@ type t = {
   typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   expect_spans : Edits.span array;
-  is_typed_program : bool;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -66,7 +65,7 @@ type t = {
   mutable has_unions : bool;
 }
 
-let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals ~loans ~bare_items =
+let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures ~expect_spans ~written_methods ~power_literals ~loans ~bare_items =
   let table offsets =
     let found = Hashtbl.create 8 in
     List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
@@ -74,7 +73,7 @@ let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures
   in
   let expect_spans = Array.of_list expect_spans in
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
-  { tokens; classes; typed_names; inferred_names; typed_makes; signatures; expect_spans; is_typed_program; written_methods; power_literals;
+  { tokens; classes; typed_names; inferred_names; typed_makes; signatures; expect_spans; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
@@ -97,7 +96,7 @@ let variable_binding state variable = match Hashtbl.find_opt state.bindings vari
 
 let bound state variable binding = Hashtbl.replace state.bindings variable binding
 
-let is_typed_code state : bool = match state.frames with { result = Untyped_result; _ } :: _ -> false | _ :: _ -> true | [] -> state.is_typed_program
+let is_typed_code state : bool = match state.frames with { result = Untyped_result; _ } :: _ | [] -> false | _ :: _ -> true
 
 let with_declared state at variable =
   state.declared <- (at, variable) :: state.declared;
@@ -120,7 +119,7 @@ let token_before state (position : position) =
   | None -> invalid_arg (Printf.sprintf "Typing_state.token_before: no token starts at line %d, column %d" position.line position.column)
 
 let is_untyped_code state : bool =
-  match state.frames with { result = Typing_shapes.Untyped_result; _ } :: _ -> true | _ :: _ -> false | [] -> not state.is_typed_program
+  match state.frames with { result = Typing_shapes.Untyped_result; _ } :: _ | [] -> true | _ :: _ -> false
 
 let add_operation_shape state operation position (known : Known.known) =
   match known with
@@ -139,7 +138,7 @@ let signature_at state (position : position) : Typing_shapes.function_types =
 
 
 let is_held_code state : bool =
-  match state.frames with [] -> is_typed_code state | frames -> List.exists (fun frame -> frame.result <> Typing_shapes.Untyped_result) frames
+  List.exists (fun frame -> frame.result <> Typing_shapes.Untyped_result) state.frames
 
 let has_typed_parameter (signature : Typing_shapes.function_types) : bool = List.exists (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape <> None) signature.parameters
 

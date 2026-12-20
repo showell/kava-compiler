@@ -110,10 +110,10 @@ oracles/middle/programs/kava/tests/comparator-integer.kava	reads
 oracles/middle/programs/kava/tests/compile/calls.kava	refused alike
 oracles/middle/programs/kava/tests/compile/classes.kava	reads
 oracles/middle/programs/kava/tests/compile/cost_chain.kava	refused alike
-oracles/middle/programs/kava/tests/compile/cost_claims.kava	refused alike
+oracles/middle/programs/kava/tests/compile/cost_claims.kava	reads
 oracles/middle/programs/kava/tests/compile/empty_functions.kava	reads
 oracles/middle/programs/kava/tests/compile/fanout.kava	refused alike
-oracles/middle/programs/kava/tests/compile/functions.kava	refused alike
+oracles/middle/programs/kava/tests/compile/functions.kava	reads
 oracles/middle/programs/kava/tests/compile/locals.kava	refused alike
 oracles/middle/programs/kava/tests/compile/long_body.kava	reads
 oracles/middle/programs/kava/tests/compile/long_expression.kava	reads

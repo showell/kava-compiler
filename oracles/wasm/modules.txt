@@ -72,7 +72,7 @@ oracles/wasm/programs/kava/tests/wasm/string-length.kava	18212 bytes, md5 fa72a3
 oracles/wasm/programs/kava/tests/wasm/string-order.kava	9503 bytes, md5 36e6b84a05ec6a97982976ab313d38bc
 oracles/wasm/programs/kava/tests/wasm/string-owned.kava	23520 bytes, md5 992a2ee31cd4ed40569a9d68737ec200
 oracles/wasm/programs/kava/tests/wasm/string-printing.kava	18202 bytes, md5 cfdea16bc6bc37153ad7c153dcc40f3c
-oracles/wasm/programs/kava/tests/wasm/string-search.kava	19978 bytes, md5 71cd2ddacd8dcf6efa1505e46d12dd53
+oracles/wasm/programs/kava/tests/wasm/string-search.kava	19561 bytes, md5 7475053ef4699ed64b3a2b31b80cc2a4
 oracles/wasm/programs/kava/tests/wasm/string-slice-beside-pair.kava	18852 bytes, md5 18110b298a783cbe0e4ec1936774f507
 oracles/wasm/programs/kava/tests/wasm/string-slice.kava	20936 bytes, md5 49ab7eefcf778f0f7be0d7d9d662e137
 oracles/wasm/programs/kava/tests/wasm/string-utf16.kava	23155 bytes, md5 8772fe7944807396342b25d5361bfac8
@@ -145,7 +145,7 @@ oracles/wasm/programs/wasm/tests/inline-labelled-loops.kava	22104 bytes, md5 62c
 oracles/wasm/programs/wasm/tests/inline-loop-exits.kava	20086 bytes, md5 7cc0942c7c34cbad85405bd332d7f2f6
 oracles/wasm/programs/wasm/tests/inline-nested.kava	18714 bytes, md5 af08ff4f9b5948b2a2aa0ddb74e8687a
 oracles/wasm/programs/wasm/tests/inline-returns.kava	17500 bytes, md5 ae363ef4fd152e8c82bc9b28f7dfd390
-oracles/wasm/programs/wasm/tests/literal-answer-arithmetic.kava	19027 bytes, md5 01c381376572370a3a8ffad9f8aaf867
+oracles/wasm/programs/wasm/tests/literal-answer-arithmetic.kava	19036 bytes, md5 6d2f8bfc49ca861cf3f0b637eb69bccb
 oracles/wasm/programs/wasm/tests/literal-fold.kava	17904 bytes, md5 ceea131bb61fef942e2741b9a38ebd5a
 oracles/wasm/programs/wasm/tests/loop-spans-alias.kava	19629 bytes, md5 800502f438e494995815d016ef15b7f8
 oracles/wasm/programs/wasm/tests/loop-spans-exits.kava	22639 bytes, md5 3957283573aa957e5cf1282203ec9a5d

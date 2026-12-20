@@ -113,8 +113,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   in
   let walk inferred =
     let state =
-      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
-        ~is_typed_program:(Judged.writes_types reader) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+      State.start ~tokens:reader.tokens ~classes ~typed_names ~inferred_names:inferred ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
     in
     Typing_walk.program state resolved.tree;
     state

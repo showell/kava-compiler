@@ -103,7 +103,7 @@ let () =
 
 let () =
   let k = "const k: Fit = { tag: \"NoRoom\" };\n" in
-  same "printing a union" (outcome (fit ^ k ^ "print_line(`${k}`);\n")) "kava refused: type: `k` is a template's slot, which converts it to text, but it is Fit, not a number, a boolean or a string: write the field or the text you mean (line 3, column 15)";
+  same "printing a union" (outcome (fit ^ k ^ "function g(): void {\n  print_line(`${k}`);\n}\ng();\n")) "kava refused: type: `k` is a template's slot, which converts it to text, but it is Fit, not a number, a boolean or a string: write the field or the text you mean (line 4, column 17)";
   same "near miss: printing its tag compared" (outcome (fit ^ k ^ "print_line(`${k.tag === \"NoRoom\"}`);\n")) "compiled";
   same "a tag used as a string" (outcome (fit ^ k ^ "const s: string = k.tag;\nprint_line(`${s}`);\n"))
     "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)";

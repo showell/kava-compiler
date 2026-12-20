@@ -1,4 +1,7 @@
-// A string literal's builtin answer in arithmetic, in a free place: an i64
-// with its row and its trap, as a typed string's is (the near miss below).
-const z: number = 1;
-print_line(`${"hello".indexOf("l") + 1} ${1 + "abc".length} ${"ab".length * 3} ${"ab".length - 5} ${`x${"ab"}`.length + 1}`);
+// A string literal's builtin answer in arithmetic, in a free place of typed
+// code: an i64 with its row and its trap, as a typed string's is (the near
+// miss below).
+function main(): void {
+  print_line(`${"hello".indexOf("l") + 1} ${1 + "abc".length} ${"ab".length * 3} ${"ab".length - 5} ${`x${"ab"}`.length + 1}`);
+}
+main();

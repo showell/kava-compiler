@@ -1657,7 +1657,7 @@ let () =
     (stripped "print_line(`${indexOfFrom([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
     "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
   same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
-  same "print_line of a number is refused" (stripped "const n: i32 = 4;\nprint_line(n);\n")
+  same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
     "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
@@ -2708,11 +2708,11 @@ let () =
       in
       Typing_facts.Position_map.fold (fun p why rows -> rows ^ Printf.sprintf "binding %s %s; " (at p) (Typing_texts.reason why)) facts.unknown_bindings sites
   in
-  same "an untyped function's values: each unknown site and local with its reason (the typed top level's call of it states none)"
+  same "an untyped function's values: each unknown site and local with its reason (the top level is loose code, so its call of `show` states one)"
     (unknown_rows "function show(a, b) {\n  const t = a + b;\n  print_line(`${t} ${-a}`);\n}\nconst z: i64 = 1;\nshow(z, 2);\n")
-    "site 2:15 is a parameter with no type; site 3:22 has no known type; site 3:13 has no known type: it is a builtin's answer; binding 2:9 is a parameter with no type; ";
-  same "near miss: typed code states no unknown, not even print_line's answer"
-    (unknown_rows "const z: i64 = 1;\nconst y: i64 = z + 2;\nprint_line(`${y}`);\n") ""
+    "site 2:15 is a parameter with no type; site 3:22 has no known type; site 3:13 has no known type: it is a builtin's answer; site 6:5 is a call of `show`, whose body returns no value; binding 2:9 is a parameter with no type; ";
+  same "near miss: typed code states no unknown, not even print_line's answer (the loose top level's call states its void)"
+    (unknown_rows "function f(): void {\n  const z: i64 = 1;\n  const y: i64 = z + 2;\n  print_line(`${y}`);\n}\nf();\n") "site 6:2 is a call of `f`, whose result is `void`; "
 
 let () =
   let outcome text = match Kava_program.typed ~file:"t.kava" text with Ok _ -> "accepted" | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in

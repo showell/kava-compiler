@@ -10,7 +10,7 @@ canvas/queens_digest.kava	refused	band	-	an expression other than an integer's o
 kava/tests/wasm/array-arguments.kava	compiled
 kava/tests/wasm/array-booleans.kava	compiled
 kava/tests/wasm/array-bytes.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/array-empty-untyped.kava	refused	band	5:39	a call typing proves no shape for
+kava/tests/wasm/array-empty-untyped.kava	refused	band	9:1	a function's rest parameter
 kava/tests/wasm/array-free.kava	refused	band	-	an expression other than an integer's or a boolean's
 kava/tests/wasm/array-join.kava	compiled
 kava/tests/wasm/array-kinds.kava	compiled
@@ -149,7 +149,7 @@ wasm/tests/inline-labelled-loops.kava	compiled
 wasm/tests/inline-loop-exits.kava	compiled
 wasm/tests/inline-nested.kava	compiled
 wasm/tests/inline-returns.kava	compiled
-wasm/tests/literal-answer-arithmetic.kava	refused	band	4:30	a call of the method indexOf
+wasm/tests/literal-answer-arithmetic.kava	refused	band	5:32	a call of the method indexOf
 wasm/tests/literal-fold.kava	refused	band	4:42	an expression other than an integer's or a boolean's
 wasm/tests/loop-spans-alias.kava	compiled
 wasm/tests/loop-spans-exits.kava	compiled

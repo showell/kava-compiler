@@ -21,7 +21,7 @@ trap	17	40	39	Indexed	-
 trap	18	40	50	Indexed	-
 trap	19	40	43	Overflow	i64
 declared-fields	0
-bindings	17
+bindings	18
 binding	0	7	16	i64
 binding	1	7	24	i64
 binding	2	10	14	i64
@@ -39,7 +39,8 @@ binding	13	36	7	number
 binding	14	39	7	Items(i64)
 binding	15	41	7	i32
 binding	16	42	7	i64
-expressions	56
+binding	17	44	7	number
+expressions	57
 expression	0	8	12	Binary	i64
 expression	1	11	12	Binary	i64
 expression	2	14	10	Unary	i64
@@ -95,7 +96,8 @@ expression	51	40	25	Call	string
 expression	52	40	39	Index	i64
 expression	53	40	43	Binary	i64
 expression	54	40	50	Index	i64
-expression	55	45	20	Binary	number
+expression	55	44	11	Unary	number
+expression	56	45	20	Binary	number
 signatures	6
 signature	0	7	1	"times"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
 signature	1	10	1	"rem"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

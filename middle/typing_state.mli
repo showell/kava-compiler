@@ -42,7 +42,6 @@ type t = {
   typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   expect_spans : Edits.span array;
-  is_typed_program : bool;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
   bindings : (Binding.t, binding) Hashtbl.t;
@@ -87,7 +86,6 @@ val start :
   typed_makes:(int, Kava_types.shape) Hashtbl.t ->
   signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
   expect_spans:Edits.span list ->
-  is_typed_program:bool ->
   written_methods:Bindings_facts.Names.t ->
   power_literals:(int, string * string) Hashtbl.t ->
   loans:int list ->

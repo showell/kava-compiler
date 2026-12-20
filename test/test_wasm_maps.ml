@@ -27,7 +27,7 @@ let () =
     "kava refused: type: `s.values()`: `values` on a Set<string>, with these arguments, isn't among the methods the type rules know: use `add`, `has` or `delete`, or walk it with `for...of` (line 3, column 27)";
   compiled (in_set "for (const x of s) n += x.length;");
   compiled (in_function "  return m.get(\"a\");");
-  refused "const m: Map<string, i64> = new Map();\nprint_line(`${m}`);" "kava refused: type: `m` is a template's slot, which converts it to text, but it is Map<string, i64>, not a number, a boolean or a string: write the field or the text you mean (line 2, column 15)";
+  refused "const m: Map<string, i64> = new Map();\nfunction g(): void {\n  print_line(`${m}`);\n}\ng();" "kava refused: type: `m` is a template's slot, which converts it to text, but it is Map<string, i64>, not a number, a boolean or a string: write the field or the text you mean (line 3, column 17)";
   compiled "const m: Map<string, i64> = new Map();\nprint_line(`${m.size}`);";
   compiled "const m: Map<i64, string> = new Map();\nm.set(-1, \"a\");\nconst s: Set<i32> = new Set();\ns.add(3);\nprint_line(`${m.get(-1)} ${s.has(3)}`);";
 

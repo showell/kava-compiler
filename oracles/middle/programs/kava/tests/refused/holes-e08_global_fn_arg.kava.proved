@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	11	type: `setTimeout`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead
+refused	typing	4	13	type: `setTimeout`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead

@@ -110,10 +110,10 @@ oracles/middle/programs/kava/tests/comparator-integer.kava	strip text but for li
 oracles/middle/programs/kava/tests/compile/calls.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/classes.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/cost_chain.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/compile/cost_claims.kava	refused at typing
+oracles/middle/programs/kava/tests/compile/cost_claims.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/empty_functions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/fanout.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/compile/functions.kava	refused at typing
+oracles/middle/programs/kava/tests/compile/functions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/locals.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/long_body.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/long_expression.kava	strip text but for lines calling a later layer's edits

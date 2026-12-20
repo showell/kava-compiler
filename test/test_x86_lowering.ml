@@ -342,9 +342,9 @@ let () =
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrapI32(a)} ${wrapI32(b)}`);") "1 -2147483648\n[exit 0]";
   same "wrapI32 of a number: truncated, then its low word (past 2^63 too)"
     (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${wrapI32(z)} ${wrapI32(h)}`);") "1 -1661992960\n[exit 0]";
-  same "refused by the band: a global builtin it doesn't build (isNaN named at its call; Number.isFinite's call has no shape typing proves, found first)"
+  same "refused by the band: a global builtin it doesn't build (each named at its call)"
     (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
-    "not compiled yet: a call of isNaN|not compiled yet: a call typing proves no shape for (line 2, column 16)";
+    "not compiled yet: a call of isNaN|not compiled yet: a call of Number.isFinite (line 2, column 7)";
   same "refused, naming its column: a member, an item and a method of a dynamic value"
     (String.concat "|"
        [ refused_with "function f(a) { return a.size; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "a member of a dynamic value";

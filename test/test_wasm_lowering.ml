@@ -61,7 +61,7 @@ let () =
   refused "const x: number = 1;\nprint_line(`${x ?? 2}`);" "the operator `??`";
   refused "const x: number = 1;\nprint_line(`${x && 2}`);" "`&&` or `||` of values that are not booleans";
   compiled "const x: boolean = true;\nprint_line(`${x && false}`);";
-  refused "function f(): number { return 1; }\nprint_line(`${f}`);" "kava refused: type: `f` is a template's slot, which converts it to text, but it is a function: pass the value you mean (line 2, column 15)";
+  refused "function f(): number { return 1; }\nfunction g(): void {\n  print_line(`${f}`);\n}\ng();" "kava refused: type: `f` is a template's slot, which converts it to text, but it is a function: pass the value you mean (line 3, column 17)";
   refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
   refused "let x: number = 1;\nprint_line(`${x = 2}`);" "an assignment used as a value";
@@ -135,11 +135,12 @@ let () =
   compiled "for (let i: number = 0; i < 2; i++) { print_line(`${i}`); }";
   compiled "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }";
   compiled "const o: { a: number } = { a: 1 };\nprint_line(`${o.a}`);";
-  refused "const o: { a: number } = { a: 1 };\nprint_line(`${o}`);" "kava refused: type: `o` is a template's slot, which converts it to text, but it is { a: number }, not a number, a boolean or a string: write the field or the text you mean (line 2, column 15)";
+  refused "const o: { a: number } = { a: 1 };\nfunction g(): void {\n  print_line(`${o}`);\n}\ng();" "kava refused: type: `o` is a template's slot, which converts it to text, but it is { a: number }, not a number, a boolean or a string: write the field or the text you mean (line 3, column 17)";
   compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nprint_line(`${o.a} ${o.b}`);";
-  refused "const xs: number[] = [1];\nprint_line(`${xs}`);" "kava refused: type: `xs` is a template's slot, which converts it to text, but it is an array: write `.join(\",\")` of it, or the one item you mean (line 2, column 15)";
+  refused "const xs: number[] = [1];\nfunction g(): void {\n  print_line(`${xs}`);\n}\ng();" "kava refused: type: `xs` is a template's slot, which converts it to text, but it is an array: write `.join(\",\")` of it, or the one item you mean (line 3, column 17)";
+  refused "const xs: number[] = [1];\nprint_line(`${xs}`);" "an array, an object, a Map or a Set in a template's slot";
   compiled "const xs: number[] = [1];\nprint_line(`${xs.length}`);";
-  refused "const xs: number[] = [1];\nprint_line(`${xs.pop()}`);" "kava refused: type: `xs.pop()` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 2, column 15)";
+  refused "function f(xs: number[]): void {\n  print_line(`${xs.pop()}`);\n}\nf([1]);" "kava refused: type: `xs.pop()` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 2, column 17)";
   refused "const xs: number[] = [1];\nprint_line(`${xs.lastIndexOf(1)}`);" "the method `lastIndexOf` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)";
   compiled "const xs: number[] = [1];\nprint_line(`${xs.push(2)}`);";
   compiled "const xs: boolean[] = [true];\nprint_line(`${xs[0]}`);";
@@ -156,8 +157,8 @@ let () =
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";
   compiled "print_line(`${Math.PI} ${Math.E}`);";
   compiled "const xs: number[] = [1];\nprint_line(`${xs[0]}`);";
-  refused "const z: number = 1;\nconst e = [];\ne.push(z);\nprint_line(`${e.length}`);"
-    "kava refused: type: `e.length` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 4, column 15)";
+  refused "function f(z: number): void {\n  const e = [];\n  e.push(z);\n  print_line(`${e.length}`);\n}\nf(1);"
+    "kava refused: type: `e.length` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 4, column 17)";
   compiled "const z: number = 1;\nconst e: number[] = [];\ne.push(z);\nprint_line(`${e.length}`);";
   compiled "const xs: i32[] = [1];\nxs[1] = 2;\nfor (const x of xs) print_line(`${x}`);";
   refused "print_line(`${null}`);" "null or undefined";
@@ -167,12 +168,12 @@ let () =
   compiled "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }";
   refused "const f = (x: number): number => x;\nprint_line(`${1}`);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) print_line(`${c}`);";
-  check "const z: number = 1;\nprint_line(`${\"abc\".length + 0.5}`);"
-    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 20)";
+  check "function f(): void {\n  print_line(`${\"abc\".length + 0.5}`);\n}\nf();"
+    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
   check "const s: string = \"abc\";\nprint_line(`${s.length + 0.5}`);"
     "kava refused: type: `s.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(s.length)`) (line 2, column 15)";
-  check "const z: number = 1;\nprint_line(`${\"abcd\".indexOf(\"d\") / 2}`);"
-    "kava refused: type: `\"abcd\".indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"abcd\".indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 21)";
+  check "function f(): void {\n  print_line(`${\"abcd\".indexOf(\"d\") / 2}`);\n}\nf();"
+    "kava refused: type: `\"abcd\".indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"abcd\".indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 23)";
   check "const s: string = \"abcd\";\nprint_line(`${s.indexOf(\"d\") / 2}`);"
     "kava refused: type: `s.indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(s.indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 15)";
   compiled "function f(): void { print_line(`${\"abc\".length + 1}`); }\nf();";

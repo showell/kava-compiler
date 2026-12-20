@@ -292,7 +292,18 @@ and plain_expression facts own ~at (e : expression) =
   | Call { position; _ } ->
       refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()
-  | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
+  | Template (_, expressions, positions) ->
+      let rec slots expressions positions =
+        match (expressions, positions) with
+        | e :: es, p :: ps ->
+            (match Node_kinds.natural facts e with
+             | Some (Value_kind.Array _ | Object _ | Map _ | Set _) -> refuse "an array, an object, a Map or a Set in a template's slot" (Some p)
+             | _ -> ());
+            slots es ps
+        | _ -> ()
+      in
+      slots expressions positions;
+      List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; position; _ } -> (
       match Node_kinds.natural facts receiver with
       | Some Value_kind.Text -> expression facts own ~at receiver

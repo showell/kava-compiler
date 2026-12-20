@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	9	26	type: `setInterval`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead
+refused	typing	13	35	type: `clearInterval`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead

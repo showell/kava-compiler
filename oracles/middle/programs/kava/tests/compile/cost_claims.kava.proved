@@ -1,2 +1,13 @@
 kava-proved 1
-refused	typing	32	22	type: kava doesn't know `count_N`'s types yet: write what it does with the built-ins it knows, or out of typed code
+traps	1
+trap	0	20	28	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	17	18	Items(i32)
+binding	1	18	7	i32
+binding	2	19	14	i32
+expressions	2
+expression	0	20	11	Binary	boolean
+expression	1	20	28	Binary	i32
+signatures	1
+signature	0	17	1	"count_K"	Proved(i32)	[("xs", Proved(Items(i32)))]

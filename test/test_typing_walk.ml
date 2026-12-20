@@ -379,8 +379,8 @@ let () =
     "kava: a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `C` has its class's type, so write `new C(...)` (line 4, column 16)";
   same "near miss: the class's `new` with none is read" (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C();\nprint_line(`${c.n}`);\n") "ok";
   same "near miss: the comparison in parentheses is read as JavaScript reads it" (outcome "const b = (new Set()) < 3;\nprint_line(`${b}`);\n") "ok";
-  same "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nprint_line(`${b}`);\n")
-    "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 1, column 32)"
+  same "near miss: in typed code, the comparison is typing's to refuse" (outcome "function f(): boolean {\n  return (new Set()) < 3;\n}\nprint_line(`${f()}`);\n")
+    "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 2, column 22)"
 
 let () =
   let program q_type q_value = "const p: { x: i64, y: i64 } = { x: 1, y: 2 };\nconst q: " ^ q_type ^ " = " ^ q_value ^ ";\nprint_line(`${p === q}`);\n" in
