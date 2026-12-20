@@ -1,5 +1,24 @@
 # The races
 
+## The rules (Steve)
+
+- **Fair fights** ("I feel like I've said over and over that benchmarks
+  should be fair fights."): the two programs mirror each other (functions,
+  call counts, loop shapes, widths, checks), the host treats them alike
+  (wasm: `--no-liftoff` for both), wasm against wasm or ELF against ELF.
+  Fix every difference the languages don't force; disclosure is not a fix.
+  Audit before any number goes outside.
+- **Roc is the opponent; node is out of every race** (it stays the gates'
+  oracle). The contestant is always the .kava version.
+- **Race against ourselves first** (12-16): "There is almost no excuse for
+  us to be slower than Roc." Time each optimization kava against kava;
+  Roc's gap only ranks which programs have room.
+- **Precise reports:** race, size, contestants, metric, direction, in ratio
+  wording: "33% faster", "2.48x slower", never a bare 0.41.
+- **Ordinary algorithms, general tricks only;** a standard optimization
+  merges on correctness and instruction counts even when timing noise
+  hides it.
+
 Each race is one kava program compiled two ways and run as wasm under
 node: `kava-wasm`, this compiler's module (commands/kava_to_wasm.exe),
 against `roc-wasm`, Roc's module of the program's Roc port. The races are

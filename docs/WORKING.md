@@ -1,0 +1,99 @@
+# Working on kava-compiler
+
+How the compiler is worked on: Steve's standing calls, the order of work,
+and the day-to-day commands. The language is [LANGUAGE.md](LANGUAGE.md),
+the layers are [ARCHITECTURE.md](ARCHITECTURE.md), the band's design and
+where it stands are [BAND.md](BAND.md) and queue item q283, the gates are
+[GATES.md](GATES.md), and races are [RACES.md](RACES.md). Owed work is the
+queue (`shale cookbook:queue.shale do=list`); landed work is git.
+
+## Steve's standing calls
+
+When a decision touches one of these, the call is already made.
+
+- **Roc is seed and opponent, nothing more** (12-14): "Roc can't hold us
+  back." "We OWN this codebase. If mistakes were made, we will fix them down
+  to the very root." Reading Roc's code is fine for exact external facts
+  (encodings, node's print format, float algorithms).
+- **Oracles change deliberately** (12-15: "make sure that oracles are
+  changed intentionally and not accidentally"): by scripts/oracle_regen.shale,
+  the reason in the commit ([oracles/README.md](../oracles/README.md)).
+- **Explicit over convenient** (12-10: "I prefer explicitness over
+  convenience."): almost no polymorphic variants; tags where they buy
+  exhaustiveness; a representation sits behind a small module, one home each.
+- **Numbers are pragmatic** (12-14/15): LANGUAGE.md is their home; a known
+  divergence is held by name.
+- **Gates are designed, not accumulated** (12-10): each states the risk it
+  covers and its cost (GATES.md).
+- **Both backends complete, eventually;** the OCaml playground replaces the
+  Roc one at the same address.
+- **The middle holds intent; each backend decides its machine code**
+  (12-17): "The middle layers should have a common representation of the
+  programmer's intent as expressed in kava. The wasm and x86 should make
+  quite independent decisions of how to turn this into machine code. There
+  will be some places we need to compromise here, but don't immediately
+  accept compromises." So lowering_facts states facts, never a target's
+  choice; when a shared decision would cost one backend, look for the split
+  first. Layouts favour the common case, and keep the door open to
+  per-program layout later ("We're not ready for that yet").
+- **Programs drive features** (12-15): "If none of our benchmark programs or
+  playground programs or soccer/campfire/queens examples motivate the need
+  for a JS feature, we should be highly skeptical of it and just refuse it
+  for now. As long as we clearly refuse things now, I don't mind gaps that
+  are only theoretical in nature." And 12-18: "Kava must solve every problem
+  JS solves, just not in every way JS solves it."
+- **Engaged, each real design decision is one short question with a strong
+  lean;** away, decide and record where each lives. Language changes and
+  anything hard to undo wait for Steve. Thoroughness over speed.
+
+## The order of work
+
+**Name what a step depends on, and settle that first.** Steve 12-14: "If we
+make mistakes, they compound very quickly in a compiler. On the other hand,
+if we get things right early, a lot of our compiler will just be correct and
+fast by construction. Fast in all senses--we want ocaml itself to compile
+quickly, ocaml to compile kava quickly, and the kava targets to run fast.
+Correctness is table stakes too."
+
+**Rows, not columns** (12-19). The compiler is a grid: each row is a layer
+(parsing, the middle, the band), each column a family of the language
+(scalars, strings, records). Growing one feature down every layer at a time
+made the design reactive: "I don't want to be a slave to our past mistakes.
+That's not efficient." Design a layer's types for its whole breadth, then
+build the next layer against them; order the families on purpose. "Focus on
+OCaml types above all else. Once the types are sane, the functions will be
+pretty mechanical to write." The middle stays fixed and only gains fields.
+
+**Every step ends in something checkable:** an agreed note, a type that
+compiles, an exact artifact that holds, or a deletion. A layer's temporary
+oracles are scaffolding, listed in the queue with what removes them.
+
+**Races drive optimizations at the correct layer** (12-19): "we can't just
+bolt on solutions to the codebase one race at a time. We have to let each
+race drive changes at the correct layer of the compiler."
+
+**Reviews:** a review agent reads a careful brief for non-trivial design and
+code (Steve 12-20), written before the code, revised after; the brief names
+the known unknowns.
+
+## Day to day
+
+From a kava-compiler checkout, all through Shale:
+
+- **After each edit:** `shale scripts/build.shale` (dune build and the
+  name lint, seconds).
+- **Gates:** `shale gates.shale` (about 3 minutes; `take_outcomes=1`
+  writes deliberate outcome moves). Never run them in the background while
+  editing or building the same checkout: the dune builds collide.
+- **A program's oracles:** edit its source, then
+  `shale scripts/oracle_regen.shale programs=<every stem> files=<n>`.
+  Reference oracles (`.checked.js`, `.checked.refusal`) are edited by hand.
+  A bulk regeneration skips programs a later layer refuses and writes only
+  files that already exist (q302 makes it a script).
+- **Commit and push:** stage everything, pass the gates, then
+  `shale scripts/commit.shale message=<file> all=1` (commit_check wants
+  "Refused for now:" and "Expected:" lines for moved artifacts) and
+  `shale scripts/push.shale` (it pushes only a gated tree; q307: the first
+  push right after a gate run may fail, and a retry passes).
+- **Races:** `shale benchmark_races/run_wasm_race.shale race=<name>`
+  (RACES.md).
