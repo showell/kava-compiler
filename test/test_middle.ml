@@ -2702,9 +2702,6 @@ let () =
   same "near miss: a rest parameter takes them all" (outcome "print_line(`${g(one, one, one)}`);\n") "typed"
 
 let () =
-  finish "MIDDLE"
-
-let () =
   let unknown_rows text =
     match Kava_program.typed ~file:"t.kava" text with
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
@@ -2744,3 +2741,6 @@ let () =
   same "near miss: uses that disagree, an i64 and a number written, are refused"
     (outcome "function run(j: i64): number {\n  let t = 0;\n  t += j;\n  t += 0.5;\n  return t;\n}\nprint_line(`${run(2)}`);\n")
     "refused: type: `t` starts as an integer literal, so its uses give it its type, and `t += j` gives it an i64: no one type holds both an i64 and a number: write one to a typed local of its own"
+
+let () =
+  finish "MIDDLE"

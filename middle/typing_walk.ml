@@ -462,7 +462,7 @@ and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_k
      let is_bare_loan : bool = Hashtbl.mem state.bare_items at.offset in
      State.said_refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) ~is_bare_loan (Array_of item))
    | _ -> ());
-  let key_known = free state key in
+  let key_known = key_read state ~object_known key in
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span) ~is_loan
 
@@ -1303,9 +1303,12 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
     else State.refused state at (Typing_texts.stepped_field_refusal ~written field);
     Declared field
 
+and key_read (state : State.t) ~(object_known : known) (key : Ast.expression) =
+  match (object_known, key) with Declared (Array_of _), Name _ -> expression state key (Want (Whole I64)) | _ -> free state key
+
 and item_written (state : State.t) ~receiver ~key ~bracket_at ~target_span ~change ~at =
   let object_known = free state receiver in
-  let key_known = free state key in
+  let key_known = key_read state ~object_known key in
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   let written = spelling receiver ^ "[" ^ spelling key ^ "]" in
   match (object_known, change) with
