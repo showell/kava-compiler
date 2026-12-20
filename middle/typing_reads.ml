@@ -75,7 +75,13 @@ let literal_local (state : State.t) ~local ~variable ~(want : want) =
   match (state.literal_target, want) with
   | Some target, Want shape when target = variable && Typing_shapes.is_numeric shape -> Declared shape
   | Some target, _ when target = variable -> Literal
-  | _ -> unknown (Named local) Starts_as_literal
+  | _ ->
+    (match want with
+     | Want shape when Typing_shapes.is_numeric shape ->
+       let before = Option.value ~default:[] (Hashtbl.find_opt state.literal_wanted variable) in
+       Hashtbl.replace state.literal_wanted variable (shape :: before)
+     | _ -> ());
+    unknown (Named local) Starts_as_literal
 
 let name_read (state : State.t) ~local ~(slot : Ast.slot) ~at ~want =
   match slot with

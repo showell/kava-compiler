@@ -355,7 +355,11 @@ let function_value_refusal function_name =
   ^ function_name ^ "(...)`"
 
 let literal_given_refusal (given : Typing_state.literal_given) =
-  let starts = "`" ^ given.local_name ^ "` starts as an integer literal, which gives it no type" in
+  let starts =
+    match given.widest with
+    | Meets _ -> "`" ^ given.local_name ^ "` starts as an integer literal, which gives it no type"
+    | Apart _ -> "`" ^ given.local_name ^ "` starts as an integer literal, so its uses give it its type"
+  in
   let fix =
     match given.widest with
     | Meets met -> "type `" ^ given.local_name ^ "` where it is declared: `let " ^ given.local_name ^ ": " ^ name met ^ " = ...`"

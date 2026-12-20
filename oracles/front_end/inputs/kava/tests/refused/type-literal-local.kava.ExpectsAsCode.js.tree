@@ -7,52 +7,54 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	i
 a	5	2	Local	0	0
-a	5	3	2	5
+a	5	3	6	5
 n	3	init	Initialized
 n	6	1	Number
 a	7	1	0000000000000000
 a	7	2	Integer
-a	3	at	2	5
+a	3	at	6	5
 n	1	statements	Expression
-n	8	1	Update
+n	8	1	Assign
 n	9	1	ToName
 a	10	1	i
 a	10	2	Local	0	0
-a	10	3	3	1
-a	9	2	Increment
-a	9	3	Postfix
-a	9	4	3	1
+a	10	3	7	1
+a	9	2	Combine	Add
+n	9	3	Number
+a	11	1	3fe0000000000000
+a	11	2	Decimal
+a	9	4	7	1
 n	1	statements	Declare
-a	11	1	Const
-n	11	2	Declarator
-n	12	pattern	Leaf
-n	13	1	ToName
-a	14	1	n
-a	14	2	Local	0	1
-a	14	3	4	7
-n	12	init	Initialized
-n	15	1	Name
-a	16	1	i
-a	16	2	Local	0	0
-a	16	3	4	16
-a	12	at	4	7
+a	12	1	Const
+n	12	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	n
+a	15	2	Local	0	1
+a	15	3	8	7
+n	13	init	Initialized
+n	16	1	Name
+a	17	1	i
+a	17	2	Local	0	0
+a	17	3	8	16
+a	13	at	8	7
 n	1	statements	Expression
-n	17	1	Call
-n	18	1	Name
-a	19	1	print_line
-a	19	2	Global	19
-a	19	3	5	1
-n	18	2	Single
-n	20	1	Template
-a	21	1	
-a	21	1	
-n	21	2	Name
-a	22	1	n
-a	22	2	Local	0	1
-a	22	3	5	15
-a	21	3	5	13
-a	18	3	5	11
-n	1	scoping	Scoped
-a	23	1	i
+n	18	1	Call
+n	19	1	Name
+a	20	1	print_line
+a	20	2	Global	19
+a	20	3	9	1
+n	19	2	Single
+n	21	1	Template
+a	22	1	
+a	22	1	
+n	22	2	Name
 a	23	1	n
+a	23	2	Local	0	1
+a	23	3	9	15
+a	22	3	9	13
+a	19	3	9	11
+n	1	scoping	Scoped
+a	24	1	i
+a	24	1	n
 a	1	capture	CapturesNothing

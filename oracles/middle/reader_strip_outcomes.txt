@@ -943,9 +943,6 @@ oracles/middle/programs/kava/tests/refused/type-in-ghost.kava	refused at an earl
 oracles/middle/programs/kava/tests/refused/type-infinity-number.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/type-integer-divide.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/type-item-read.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/type-item-write-back.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/type-literal-given-typed.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/type-literal-given-wider.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/type-literal-local.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/type-literal-range.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/type-local-disagrees.kava	refused at typing

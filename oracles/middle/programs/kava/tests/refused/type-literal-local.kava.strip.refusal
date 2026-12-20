@@ -1,1 +1,1 @@
-kava: type: `i` has no known type (it starts as an integer literal, which gives it no type), and `n` is i32: type `i` where it is declared: `let i: i32 = ...` (line 4, column 16)
+kava: type: `i` starts as an integer literal, so its uses give it its type, and `i += 0.5` gives it a number: no one type holds both a number and an i32: write one to a typed local of its own (line 7, column 1)

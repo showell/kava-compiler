@@ -49,6 +49,8 @@ type t = {
   declared_places : (Binding.t, position) Hashtbl.t;
   bodies : (int, finding list) Hashtbl.t;
   literal_given : (Binding.t, literal_given) Hashtbl.t;
+  literal_wanted : (Binding.t, Kava_types.shape list) Hashtbl.t;
+  literal_free : (Binding.t, unit) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
   untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;
   valueless_settled : (Binding.t, bool) Hashtbl.t;

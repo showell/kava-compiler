@@ -543,6 +543,7 @@ and pattern_unknown (state : State.t) pattern why =
         | Some binding -> (
           match State.write_rule binding with
           | `Held shape | `Inferred shape -> State.refused state at (Typing_texts.pattern_write_refusal local shape)
+          | `Starts_as_literal -> Hashtbl.replace state.literal_free variable ()
           | _ -> ()))
       | To_name _ -> ()
       | To_member (receiver, _) -> pattern_place_held state ~target:leaf ~receiver ~key:None

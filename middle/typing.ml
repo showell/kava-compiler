@@ -98,6 +98,17 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
     flat.traps;
   { typing = facts; traps = flat.traps }
 
+let is_widened (one : Kava_types.shape) (other : Kava_types.shape) : bool =
+  Kava_types.equal one other || match Typing_shapes.meeting_type one other with Some met -> Kava_types.equal met other | None -> false
+
+let settled_shape ~(writes : Kava_types.shape list) ~(reads : Kava_types.shape list) : Kava_types.shape option =
+  let fits candidate = List.for_all (fun w -> is_widened w candidate) writes && List.for_all (fun r -> is_widened candidate r) reads in
+  let numeric : Kava_types.shape list = [ Whole I32; Whole I64; Number ] in
+  let candidates =
+    match writes with [] when reads = [] -> [] | [] -> Long_lists.append reads numeric | first :: rest -> [ List.fold_left (fun wide w -> if is_widened wide w then w else wide) first rest ]
+  in
+  List.find_opt fits candidates
+
 let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
   let typed_names = Hashtbl.create 16 in
   List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
@@ -111,11 +122,37 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   let expects =
     Long_lists.map (fun (expected : Reader_facts.expected) -> (Reader_facts.expect_span reader expected, (Tokens.get reader.tokens expected.keyword).position)) reader.expects
   in
-  let state =
-    State.start ~tokens:reader.tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
-      ~is_typed_program:(Judged.writes_types reader) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+  let walk inferred =
+    let names = Hashtbl.copy typed_names in
+    Hashtbl.iter (fun offset shape -> Hashtbl.replace names offset shape) inferred;
+    let state =
+      State.start ~tokens:reader.tokens ~classes ~typed_names:names ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
+        ~is_typed_program:(Judged.writes_types reader) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+    in
+    Typing_walk.program state resolved.tree;
+    state
   in
-  Typing_walk.program state resolved.tree;
+  let rec settled inferred =
+    let state = walk inferred in
+    let grown = Hashtbl.copy inferred in
+    List.iter
+      (fun ((at : Lexer.source_position), variable) ->
+        match State.variable_binding state variable with
+        | Local Literal when not (Hashtbl.mem grown at.offset || Hashtbl.mem state.literal_free variable) -> (
+          let given = Hashtbl.find_opt state.literal_given variable in
+          let reads = Option.value ~default:[] (Hashtbl.find_opt state.literal_wanted variable) in
+          match given with
+          | Some { widest = Apart _; _ } -> ()
+          | Some ({ widest = Meets written; _ } as before) -> (
+            match settled_shape ~writes:[ written ] ~reads with
+            | Some shape -> Hashtbl.replace grown at.offset shape
+            | None -> Hashtbl.replace state.literal_given variable { before with widest = Apart (written, List.hd reads) })
+          | None -> ( match settled_shape ~writes:[] ~reads with Some shape -> Hashtbl.replace grown at.offset shape | None -> ()))
+        | _ -> ())
+      state.declared;
+    if Hashtbl.length grown > Hashtbl.length inferred then settled grown else state
+  in
+  let state = settled (Hashtbl.create 8) in
   let flat = flattened state in
   let unmet = List.find_opt (fun ((span : Edits.span), _) -> not (Hashtbl.mem state.expects_met span.start)) expects in
   match (flat.faults, unmet, flat.coercion_faults) with

@@ -1822,9 +1822,9 @@ let () =
     "own let x: number = 2.5;\nx = x + 1;\nprint_line(`${x}`);\n"
     "let x: number = 2.5;\nx = x + 1;\nprint_line(`${x}`);\n"
     "typing 1:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
-  pair "D5: an owned declaration typed by its value; a bare integer literal has no type yet"
+  pair "D5: an owned declaration typed by its value (an integer literal's too, inferred from its uses, Steve 12-20)"
     "const k: number = 1;\nown let x = 2.5;\nprint_line(`${x} ${k}`);\n"
-    "const k: number = 1;\nown let n = 0;\nprint_line(`${k}`);\n"
+    "const k: number = 1;\nlet n = 0;\nprint_line(`${k}`);\n"
     "typing 2:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
   pair "D2: `lent` on a number argument"
     "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nk(lent x);\n"
@@ -2723,3 +2723,24 @@ let () =
     "site 2:15 is a parameter with no type; site 3:22 has no known type; site 3:13 has no known type: it is a builtin's answer; binding 2:9 is a parameter with no type; ";
   same "near miss: typed code states no unknown, not even print_line's answer"
     (unknown_rows "const z: i64 = 1;\nconst y: i64 = z + 2;\nprint_line(`${y}`);\n") ""
+
+let () =
+  let outcome text = match Kava_program.typed ~file:"t.kava" text with Ok _ -> "accepted" | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
+  same "a local that starts as an integer literal takes its uses' type (Steve 12-20): an i32 total, an i64 after an i32, an index"
+    (String.concat "|"
+       [ outcome "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; i++) total += i;\n  return total;\n}\nprint_line(`${sumTo(3)}`);\n";
+         outcome "function run(i: i32, j: i64): i64 {\n  let t = 0;\n  t += i;\n  t += j;\n  return t;\n}\nprint_line(`${run(1, 2)}`);\n";
+         outcome "function scale(items: number[], k: number): number[] {\n  for (let i = 0; i < items.length; i++) items[i] = items[i] * k;\n  return items;\n}\nprint_line(`${scale([1, 2], 3).join(\",\")}`);\n";
+         outcome "let i = 0;\ni++;\nconst n: i32 = i;\nprint_line(`${n}`);\n" ])
+    "accepted|accepted|accepted|accepted";
+  same "reads narrow and writes widen: two typed reads, an i32 and an i64, settle an i32; an i64 and a number too"
+    (String.concat "|"
+       [ outcome "let i = 0;\ni++;\nconst a: i32 = i;\nconst b: i64 = i;\nprint_line(`${a} ${b}`);\n";
+         outcome "let i = 0;\ni++;\nconst a: i64 = i;\nconst b: number = i;\nprint_line(`${a} ${b}`);\n" ])
+    "accepted|accepted";
+  same "a write and a read that disagree name both"
+    (outcome "function f(j: i64): number {\n  let t = 0;\n  t += j;\n  const x: number = t;\n  return x;\n}\nprint_line(`${f(2)}`);\n")
+    "refused: type: `t` starts as an integer literal, so its uses give it its type, and `t += j` gives it an i64: no one type holds both an i64 and a number: write one to a typed local of its own";
+  same "near miss: uses that disagree, an i64 and a number written, are refused"
+    (outcome "function run(j: i64): number {\n  let t = 0;\n  t += j;\n  t += 0.5;\n  return t;\n}\nprint_line(`${run(2)}`);\n")
+    "refused: type: `t` starts as an integer literal, so its uses give it its type, and `t += j` gives it an i64: no one type holds both an i64 and a number: write one to a typed local of its own"

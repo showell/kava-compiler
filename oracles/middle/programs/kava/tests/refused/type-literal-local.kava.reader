@@ -1,26 +1,27 @@
 kava-reader 1
 file	"type-literal-local.kava"
 strip_edits	1
-strip_edits	0	{start=208, end=213, text=""}
+strip_edits	0	{start=540, end=545, text=""}
 checked_edits	2
-checked_edits	0	{start=208, end=213, text=""}
-checked_edits	1	{start=218, end=218, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-literal-local.kava, line 4)\");"}
+checked_edits	0	{start=540, end=545, text=""}
+checked_edits	1	{start=550, end=550, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-literal-local.kava, line 8)\");"}
 body_wraps	0
 uses	6
-uses	0	{name="i", index=1, line=2, column=5, role=Bound, code=Ordinary}
-uses	1	{name="i", index=5, line=3, column=1, role=Updated, code=Ordinary}
-uses	2	{name="n", index=9, line=4, column=7, role=Bound, code=Ordinary}
-uses	3	{name="i", index=13, line=4, column=16, role=Read, code=Ordinary}
-uses	4	{name="print_line", index=15, line=5, column=1, role=Read, code=Ordinary}
-uses	5	{name="n", index=18, line=5, column=15, role=Read, code=Ordinary}
+uses	0	{name="i", index=1, line=6, column=5, role=Bound, code=Ordinary}
+uses	1	{name="i", index=5, line=7, column=1, role=Updated, code=Ordinary}
+uses	2	{name="n", index=10, line=8, column=7, role=Bound, code=Ordinary}
+uses	3	{name="i", index=14, line=8, column=16, role=Read, code=Ordinary}
+uses	4	{name="print_line", index=16, line=9, column=1, role=Read, code=Ordinary}
+uses	5	{name="n", index=19, line=9, column=15, role=Read, code=Ordinary}
 constants	1
-constants	0	9
+constants	0	10
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	0
+sites	1
+sites	0	{index=5, kind=Grown("i")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -34,7 +35,7 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	1
-typed_names	0	{index=9, shape=i32, text="i32"}
+typed_names	0	{index=10, shape=i32, text="i32"}
 signatures	0
 typed_parameters	0
 typed_fields	0

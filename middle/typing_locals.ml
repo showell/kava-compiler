@@ -19,7 +19,7 @@ let literal_written (state : State.t) ~variable ~local ~text ~at typed =
        | Apart _ as apart -> apart
      in
      Hashtbl.replace state.literal_given variable { before with widest }
-   | None, _ -> ());
+   | None, _ -> (match known with Literal -> () | _ -> Hashtbl.replace state.literal_free variable ()));
   known
 
 let declared_place state variable =
