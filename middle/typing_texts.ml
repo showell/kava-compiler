@@ -513,10 +513,11 @@ let shared_arguments_refusal ~function_name ~first ~second ~first_text ~second_t
 
 let spread_parameters_refusal function_name = "a spread can't give `" ^ function_name ^ "`'s typed parameters their values: pass each one"
 
-let extra_argument_refusal ~function_name ~parameters ~arguments =
+let argument_count_refusal ~function_name ~parameters ~arguments =
   let counted count noun = string_of_int count ^ " " ^ noun ^ if count = 1 then "" else "s" in
+  let javascript = if arguments > parameters then "JavaScript would drop the rest" else "JavaScript would pass `undefined`" in
   "`" ^ function_name ^ "` takes " ^ counted parameters "parameter" ^ ", and this call passes " ^ counted arguments "argument"
-  ^ ": pass exactly one for each parameter (JavaScript would drop the rest)"
+  ^ ": pass exactly one for each parameter (" ^ javascript ^ ")"
 
 let missing_argument_refusal ~function_name ~parameter shape = "`" ^ function_name ^ "`'s parameter `" ^ parameter ^ "` is " ^ name shape ^ ", and this call gives it no value"
 

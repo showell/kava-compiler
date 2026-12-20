@@ -1,8 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	1
-signature	0	2	1	"f"	Unknown	[("a", Unknown), ("b", Unknown)]
+refused	typing	5	15	type: `f` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`)

@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	40
 trap	0	40	37	Overflow	i64
 trap	1	41	39	Overflow	i64

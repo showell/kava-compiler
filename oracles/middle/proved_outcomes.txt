@@ -1467,8 +1467,7 @@ oracles/middle/programs/x86/tests/process-argv.kava	reads
 oracles/middle/programs/x86/tests/property-update.kava	reads
 oracles/middle/programs/x86/tests/prototype-names.kava	reads
 oracles/middle/programs/x86/tests/push-fast.kava	reads
-oracles/middle/programs/x86/tests/refused/anonymous-function-named-by-place.kava	reads
-oracles/middle/programs/x86/tests/refused/arity.kava	reads
+oracles/middle/programs/x86/tests/refused/arity.kava	refused alike
 oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	reads
 oracles/middle/programs/x86/tests/refused/array-hole.kava	reads
 oracles/middle/programs/x86/tests/refused/array-length-most.kava	reads
@@ -1501,7 +1500,6 @@ oracles/middle/programs/x86/tests/refused/index-key-negative.kava	reads
 oracles/middle/programs/x86/tests/refused/index-of-number.kava	reads
 oracles/middle/programs/x86/tests/refused/index-update-missing.kava	reads
 oracles/middle/programs/x86/tests/refused/index-update-string.kava	reads
-oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	reads
 oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	refused alike
 oracles/middle/programs/x86/tests/refused/integer-key.kava	reads
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	reads

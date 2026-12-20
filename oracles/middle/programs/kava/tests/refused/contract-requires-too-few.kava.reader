@@ -1,17 +1,17 @@
 kava-reader 1
 file	"contract-requires-too-few.kava"
 strip_edits	4
-strip_edits	0	{start=110, end=115, text=""}
-strip_edits	1	{start=118, end=123, text=""}
-strip_edits	2	{start=124, end=129, text=""}
-strip_edits	3	{start=129, end=145, text=""}
+strip_edits	0	{start=179, end=184, text=""}
+strip_edits	1	{start=187, end=192, text=""}
+strip_edits	2	{start=193, end=198, text=""}
+strip_edits	3	{start=198, end=214, text=""}
 checked_edits	6
-checked_edits	0	{start=110, end=115, text=""}
-checked_edits	1	{start=118, end=123, text=""}
-checked_edits	2	{start=124, end=129, text=""}
-checked_edits	3	{start=129, end=145, text=""}
-checked_edits	4	{start=150, end=156, text="{ const result ="}
-checked_edits	5	{start=163, end=163, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-requires-too-few.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=179, end=184, text=""}
+checked_edits	1	{start=187, end=192, text=""}
+checked_edits	2	{start=193, end=198, text=""}
+checked_edits	3	{start=198, end=214, text=""}
+checked_edits	4	{start=219, end=225, text="{ const result ="}
+checked_edits	5	{start=232, end=232, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-requires-too-few.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	7
 uses	0	{name="q", index=1, line=2, column=10, role=Bound, code=Ordinary}

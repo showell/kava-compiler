@@ -1467,8 +1467,7 @@ oracles/middle/programs/x86/tests/process-argv.kava	strip text
 oracles/middle/programs/x86/tests/property-update.kava	strip text
 oracles/middle/programs/x86/tests/prototype-names.kava	strip text
 oracles/middle/programs/x86/tests/push-fast.kava	strip text
-oracles/middle/programs/x86/tests/refused/anonymous-function-named-by-place.kava	strip text
-oracles/middle/programs/x86/tests/refused/arity.kava	strip text
+oracles/middle/programs/x86/tests/refused/arity.kava	refused alike
 oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text
 oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text
@@ -1501,7 +1500,6 @@ oracles/middle/programs/x86/tests/refused/index-key-negative.kava	strip text
 oracles/middle/programs/x86/tests/refused/index-of-number.kava	strip text
 oracles/middle/programs/x86/tests/refused/index-update-missing.kava	strip text
 oracles/middle/programs/x86/tests/refused/index-update-string.kava	strip text
-oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	strip text
 oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	refused alike
 oracles/middle/programs/x86/tests/refused/integer-key.kava	strip text
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	strip text

@@ -1,4 +1,4 @@
-// The same literals in a judged program (it writes a type): a literal
+// The same literals in a program that writes a type: a literal
 // operand of a bitwise operator takes JavaScript's ToInt32 of its value
 // (Node_kinds.literal). Each line's near miss follows it.
 const a: i32 = 5;

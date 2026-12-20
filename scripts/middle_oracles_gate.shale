@@ -140,7 +140,6 @@ function check_counts()
     if step == "" then reader_read = reader_read + 1 else reader_refused_at[step] = reader_refused_at[step] + 1 end
   end
   local proved_read = 0
-  local proved_judged = 0
   local proved_refused_at = {}
   for s in FOUND_STEPS do proved_refused_at[s] = 0 end
   for s in READ_STEPS do proved_refused_at[s] = 0 end
@@ -154,7 +153,6 @@ function check_counts()
     proved_steps[f] = proved.step
     if proved.step == "" then
       proved_read = proved_read + 1
-      if proved.judged then proved_judged = proved_judged + 1 end
     else
       proved_refused_at[proved.step] = proved_refused_at[proved.step] + 1
     end
@@ -198,7 +196,7 @@ function check_counts()
   for mode in MODES do push(said, mode .. " " .. counts[mode .. "-js"] .. " js, " .. counts[mode .. "-refusal"] .. " refused") end
   push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
   push(said, "reader " .. reader_read .. ", " .. (#readers - reader_read) .. " refused")
-  push(said, "proved " .. proved_read .. " (" .. proved_judged .. " judged), " .. (#proveds - proved_read) .. " refused")
+  push(said, "proved " .. proved_read .. " read, " .. (#proveds - proved_read) .. " refused")
   print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. "; each .found, .reader and .proved holds its format")
   return {found = steps, reader = reader_steps, proved = proved_steps}
 end

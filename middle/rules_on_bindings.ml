@@ -99,25 +99,6 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
   in
   match first with None -> Ok () | Some (position, why) -> refused Builtins position why
 
-let arity_held (facts : Bindings_facts.t) kinds =
-  let fault (site : builtin_call) =
-    let given : Coercions.call_given = { argument_count = site.argument_count; has_spread = site.has_spread; receiver = Unspelled } in
-    match site.callee with
-    | Method_named { method_name; receiver; spelled } -> (
-      let called = { given with receiver = spelled } in
-      match Receiver_kinds.receiver_kind kinds receiver with
-      | Of_arrays -> Coercions.arity_fault (Of_array method_name) called
-      | Of_texts -> Coercions.arity_fault (Of_text method_name) called
-      | Unknown -> Ok ())
-    | Math_named member -> Coercions.arity_fault (Of_math member) given
-    | Global_named name when Builtin_table.is_canvas_host (Of_global name) -> Ok ()
-    | Global_named name -> Coercions.arity_fault (Of_global name) given
-  in
-  let rec sites (listed : builtin_call list) =
-    match listed with [] -> Ok () | site :: rest -> ( match fault site with Ok () -> sites rest | Error why -> refused Arity site.position why)
-  in
-  sites facts.builtin_calls
-
 let block_functions_held (facts : Bindings_facts.t) =
   let is_block (declared : function_declared) : bool =
     match declared.binding with Some binding -> variable_scope facts.variables binding = Some Block_scope | None -> false

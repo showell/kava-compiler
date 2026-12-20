@@ -1,7 +1,7 @@
 // A literal operand of a bitwise operator takes JavaScript's ToInt32 of
 // its value, whatever the value: past i32's range, past kava's integers,
 // or not whole (Node_kinds.literal, the one home of a literal's kind and
-// number). Each line's near miss follows it. No types: an unjudged program.
+// number). Each line's near miss follows it. The program writes no type.
 print_line(`${4294967296 | 0} ${-2147483649 | 0} ${3000000000 & 1} ${1.5 | 0} ${9007199254740993 | 0}`);
 print_line(`${2147483647 | 0} ${-2147483648 | 0} ${3 & 1} ${2 | 0} ${9007199254740991 & 1}`);
 print_line(`${~4294967296} ${-1.5 | 0} ${1 << 40} ${4294967295 >>> 0} ${-3000000000 ^ 0}`);

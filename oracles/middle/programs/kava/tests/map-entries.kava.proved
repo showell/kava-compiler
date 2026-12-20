@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	4
 trap	0	11	55	Overflow	i64
 trap	1	11	35	Compound("+=")	i64

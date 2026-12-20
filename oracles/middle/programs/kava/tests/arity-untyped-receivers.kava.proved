@@ -1,13 +1,12 @@
 kava-proved 1
-judged	false
 traps	0
 declared-fields	0
 bindings	1
-binding	0	14	7	number
+binding	0	13	7	number
 expressions	1
-expression	0	15	25	Call	string
+expression	0	14	25	Call	string
 signatures	4
-signature	0	5	1	"tail"	Unknown	[("v", Unknown)]
-signature	1	8	29	"slice"	Unknown	[("a", Unknown)]
-signature	2	9	20	"slice"	Unknown	[("a", Unknown)]
-signature	3	10	11	""	Unknown	[("a", Unknown)]
+signature	0	4	1	"tail"	Unknown	[("v", Unknown)]
+signature	1	7	29	"slice"	Unknown	[("a", Unknown)]
+signature	2	8	20	"slice"	Unknown	[("a", Unknown)]
+signature	3	9	11	""	Unknown	[("a", Unknown)]

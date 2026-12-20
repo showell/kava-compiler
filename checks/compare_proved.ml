@@ -44,9 +44,9 @@ let oracle_outcome path oracle =
   let after_header = if String.starts_with ~prefix:header oracle then String.sub oracle (String.length header) (String.length oracle - String.length header) else "" in
   match String.split_on_char '\n' oracle with
   | "kava-proved 1" :: second :: _ when String.starts_with ~prefix:"refused\t" second -> Refused second
-  | "kava-proved 1" :: ("judged\ttrue" | "judged\tfalse") :: _ -> Read after_header
+  | "kava-proved 1" :: second :: _ when String.starts_with ~prefix:"traps\t" second -> Read after_header
   | _ ->
-    Printf.printf "proved rules: %s is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
+    Printf.printf "proved rules: %s is no `kava-proved 1` oracle: neither a refusal nor a `traps` line after its header\n" path;
     exit 2
 
 let step_word line = match String.split_on_char '\t' line with "refused" :: step :: _ -> step | _ -> ""

@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	12
 trap	0	8	12	Indexed	-
 trap	1	8	16	Overflow	i32

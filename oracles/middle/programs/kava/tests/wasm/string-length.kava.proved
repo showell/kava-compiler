@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	1
 trap	0	9	24	Overflow	i64
 declared-fields	0

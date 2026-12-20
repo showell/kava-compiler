@@ -1,4 +1,4 @@
-// refused: the program, instruction 6: a call with 1 argument to 2 parameters
+// refused: type: `f` takes 2 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would pass `undefined`) (line 5, column 15)
 function f(a, b) {
   return a;
 }

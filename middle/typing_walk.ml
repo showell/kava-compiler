@@ -169,39 +169,71 @@ and statement_returns_only gives (code : Ast.statement) : bool =
   | Labelled (_, body) -> statement_returns_only gives body
   | _ -> true
 
+type valueless_frame = { variable : Binding.t option; mutable pending : Binding.t list; mutable low : int; depth : int }
+
 let valueless_asked (state : State.t) (asked : [ `Function of Binding.t | `Body of Ast.statement list ]) : bool =
-  let visiting = Hashtbl.create 8 in
-  let earliest = ref max_int in
-  let rec valueless variable =
-    match Hashtbl.find_opt state.valueless_settled variable with
-    | Some answer -> answer
-    | None -> (
-      match Hashtbl.find_opt visiting variable with
-      | Some depth -> earliest := min !earliest depth; true
-      | None -> (
-        match Hashtbl.find_opt state.untyped_bodies variable with
-        | None -> false
-        | Some statements ->
-          let depth = Hashtbl.length visiting in
-          let outer = !earliest in
-          earliest := max_int;
-          Hashtbl.replace visiting variable depth;
-          let answer = returns_only gives_none statements in
-          Hashtbl.remove visiting variable;
-          if (not answer) || !earliest >= depth then Hashtbl.replace state.valueless_settled variable answer;
-          earliest := min outer !earliest;
-          answer))
-  and gives_none (value : Ast.expression) =
-    match value with
-    | Undefined -> true
-    | Call { callee = Name (_, Local { binding = callee; _ }, _); _ } -> (
-      match State.variable_binding state callee with
-      | Callable { result = Void_result; _ } -> true
-      | Callable { result = Untyped_result; _ } -> valueless callee
-      | _ -> false)
-    | _ -> false
+  let returned statements =
+    let gives = ref false and callees = ref [] in
+    let noted (value : Ast.expression) =
+      (match value with
+       | Undefined -> ()
+       | Call { callee = Name (_, Local { binding = callee; _ }, _); _ } -> (
+         match State.variable_binding state callee with
+         | Callable { result = Void_result; _ } -> ()
+         | Callable { result = Untyped_result; _ } -> callees := callee :: !callees
+         | _ -> gives := true)
+       | _ -> gives := true);
+      true
+    in
+    ignore (returns_only noted statements);
+    (!gives, !callees)
   in
-  match asked with `Function variable -> valueless variable | `Body statements -> returns_only gives_none statements
+  let on_stack = Hashtbl.create 8 in
+  let valueless_through ~gives first =
+    if gives then false
+    else begin
+      let frames = ref [ { variable = None; pending = first; low = max_int; depth = 0 } ] and answer = ref None in
+      while !answer = None do
+        match !frames with
+        | [] -> answer := Some true
+        | top :: below -> (
+          match top.pending with
+          | [] -> (
+            frames := below;
+            (match top.variable with
+             | Some variable ->
+               Hashtbl.remove on_stack variable;
+               if top.low >= top.depth then Hashtbl.replace state.valueless_settled variable true
+             | None -> ());
+            match below with parent :: _ -> parent.low <- min parent.low top.low | [] -> answer := Some true)
+          | variable :: rest -> (
+            top.pending <- rest;
+            match Hashtbl.find_opt on_stack variable with
+            | Some depth -> top.low <- min top.low depth
+            | None -> (
+              match (Hashtbl.find_opt state.valueless_settled variable, Hashtbl.find_opt state.untyped_bodies variable) with
+              | Some true, _ -> ()
+              | Some false, _ | None, None -> answer := Some false
+              | None, Some statements ->
+                let gives, callees = returned statements in
+                if gives then answer := Some false
+                else begin
+                  let depth = top.depth + 1 in
+                  Hashtbl.replace on_stack variable depth;
+                  frames := { variable = Some variable; pending = callees; low = max_int; depth } :: !frames
+                end)))
+      done;
+      if !answer = Some false then
+        List.iter (fun frame -> match frame.variable with Some variable -> Hashtbl.replace state.valueless_settled variable false | None -> ()) !frames;
+      Hashtbl.reset on_stack;
+      !answer = Some true
+    end
+  in
+  match asked with
+  | `Function variable -> valueless_through ~gives:false [ variable ]
+  | `Body statements ->
+    let gives, callees = returned statements in
+    valueless_through ~gives callees
 
 let is_valueless state variable : bool = valueless_asked state (`Function variable)
 
@@ -1453,7 +1485,7 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
      in
      untyped_reached state ~values:arguments ~place;
      (match known with
-      | Unknown _ when not (Bindings_facts.Names.mem method_name state.written_methods) -> (
+      | Unknown { why; _ } when why = Integer_literals_alone || not (Bindings_facts.Names.mem method_name state.written_methods) -> (
         let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
         match Coercions.method_arity_fault method_name { argument_count = List.length arguments; has_spread; receiver = spelled () } with
         | Ok () -> ()
@@ -1744,9 +1776,12 @@ and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list
 and arity_held (state : State.t) ~function_name ~variable ~(arguments : Ast.element list) ~at =
   match Hashtbl.find_opt state.parameter_counts variable with
   | Some parameters -> (
+    let is_spread (argument : Ast.element) : bool = match argument with Spread _ -> true | Single _ -> false in
     match List.nth_opt arguments parameters with
     | Some (Single value | Spread (value, _)) ->
-      State.refused state (start_place value at) (Typing_texts.extra_argument_refusal ~function_name ~parameters ~arguments:(List.length arguments))
+      State.refused state (start_place value at) (Typing_texts.argument_count_refusal ~function_name ~parameters ~arguments:(List.length arguments))
+    | None when List.length arguments < parameters && not (List.exists is_spread arguments) ->
+      State.refused state at (Typing_texts.argument_count_refusal ~function_name ~parameters ~arguments:(List.length arguments))
     | None -> ())
   | None -> ()
 

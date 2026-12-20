@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	6
 trap	0	14	10	Converted(i32)	i32
 trap	1	44	9	Kept	number

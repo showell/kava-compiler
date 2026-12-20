@@ -116,7 +116,7 @@ let () =
             match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
             | Some proved -> proved
             | None ->
-              Printf.printf "reader strips: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
+              Printf.printf "reader strips: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `traps` line after its header\n" path;
               exit 2
           in
           match middle_refusal ~file:(Filename.basename path) (Corpus.read_source path) with

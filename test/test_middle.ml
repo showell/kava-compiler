@@ -1125,16 +1125,9 @@ let () =
 
 let ruled_outcome text =
   let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
-  match Kava_program.ruled ~file:"t.kava" text with
-  | Error refusal -> refused refusal
-  | Ok ruled -> ( match Kava_program.arity_reported ruled with Error refusal -> refused refusal | Ok () -> "read")
+  match Kava_program.typed ~file:"t.kava" text with Error refusal -> refused refusal | Ok _ -> "read"
 
 let () =
-  let judged text = match Kava_reader.read ~file:"t.kava" text with Ok reader -> string_of_bool (Judged.is_judged reader) | Error refusal -> refusal.why in
-  same "a typed `const` is judged" (judged "const n: i32 = 1;\nprint_line(`${n}`);\n") "true";
-  same "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nprint_line(`${f(1)}`);\n") "true";
-  same "a conversion named is judged" (judged "print_line(`${toI32(1)}`);\n") "true";
-  same "near miss: no type and no conversion" (judged "const n = 1;\nprint_line(`${n}`);\n") "false";
   let handover = "function keep(own list) { return list.length; }\n" in
   same "a `const` handed over is refused" (ruled_outcome (handover ^ "const xs = [1, 2];\nkeep(own xs);\n"))
     "handovers 3:10 `own` hands over a variable it can then poison, and `xs` is a `const`: declare it `own let xs`, or pass it without `own`";
@@ -1201,12 +1194,12 @@ let () =
     "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
   same "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  print_line(`${x}`);\n}\n") "read";
   same "a `Math` member given no argument is refused" (ruled_outcome "print_line(`${Math.floor()}`);\n")
-    "arity 1:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
+    "typing 1:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
   same "near miss: given one" (ruled_outcome "print_line(`${Math.floor(1)}`);\n") "read";
   same "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
-    "arity 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
-  same "near miss: a parameter's push, of a kind the rules don't read" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n") "read";
-  same "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nprint_line(`${Math.floor()} ${n}`);\n") "read"
+    "typing 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
+  same "a parameter's push given two is refused by its name alone" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n")
+    "typing 2:10 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many"
 
 let () =
   let chain links =
@@ -1575,7 +1568,7 @@ let () =
   in
   same "a `.proved` refusal reads as its step and its strip line" (proved "kava-proved 1\nrefused\ttyping\t2\t7\ttype: x\n")
     "typing kava: type: x (line 2, column 7)\n";
-  same "a `.proved` read reads" (proved "kava-proved 1\njudged\tfalse\n") "reads";
+  same "a `.proved` read reads" (proved "kava-proved 1\ntraps\t0\n") "reads";
   same "near miss: a refusal line short a field is none" (proved "kava-proved 1\nrefused\ttyping\t2\ttype: x\n") "none";
   same "near miss: no header is none" (proved "refused\ttyping\t2\t7\ttype: x\n") "none";
   let said (verdict : Strip_refusals.verdict) =

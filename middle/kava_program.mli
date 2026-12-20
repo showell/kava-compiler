@@ -10,11 +10,10 @@ type owned = {
 
 val owned : file:string -> string -> (owned, Refusal.t) result
 
-type ruled = { owned : owned; is_judged : bool }
+type ruled = { owned : owned }
 
 val ruled : file:string -> string -> (ruled, Refusal.t) result
 
-val arity_reported : ruled -> (unit, Refusal.t) result
 
 type typed = { ruled : ruled; proved : Typing.proved }
 

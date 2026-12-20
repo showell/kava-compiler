@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	36
 trap	0	26	28	Overflow	i64
 trap	1	26	42	Remainder	i64

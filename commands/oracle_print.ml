@@ -107,7 +107,7 @@ let later_layer layer path =
   if layer.name <> "middle" || not (Sys.file_exists refusal_at) then None
   else
     match if Sys.file_exists proved_at then Strip_refusals.proved_outcome (read proved_at) else None with
-    | None -> Some "later unjudged"
+    | None -> Some "later unproved"
     | Some proved -> (
       match Strip_refusals.later_by_oracles ~strip:(read refusal_at) ~proved with
       | Some Later_cost -> Some "later cost"

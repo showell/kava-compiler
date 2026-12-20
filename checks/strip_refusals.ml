@@ -15,7 +15,7 @@ let proved_outcome text =
   | "kava-proved 1" :: second :: _ -> (
     match String.split_on_char '\t' second with
     | [ "refused"; step; line; column; why ] -> Some (Proved_refuses { step; line = Printf.sprintf "kava: %s (line %s, column %s)\n" why line column })
-    | [ "judged"; ("true" | "false") ] -> Some Proved_reads
+    | [ "traps"; _ ] -> Some Proved_reads
     | _ -> None)
   | _ -> None
 

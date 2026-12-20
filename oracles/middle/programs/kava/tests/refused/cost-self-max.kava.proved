@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	3
 trap	0	4	41	Overflow	i64
 trap	1	6	31	Stepped(Increment, Postfix)	i64

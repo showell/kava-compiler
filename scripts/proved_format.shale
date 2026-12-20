@@ -17,14 +17,13 @@ const PROVED_SECTIONS = {
 }
 const TRAP_TYPES = {i32 = true, i64 = true, number = true, string = true, boolean = true, ["-"] = true}
 
--- The oracle `text` (of `where`) read back, `found_steps` FOUND_STEPS: `{step, judged}`, its step a
--- refusal's ("" for a program read) and whether a program read is judged
--- (false for a refusal). Text that doesn't hold the format stops the run,
+-- The oracle `text` (of `where`) read back, `found_steps` FOUND_STEPS: `{step}`, its step a
+-- refusal's ("" for a program read). Text that doesn't hold the format stops the run,
 -- naming its first wrong line: a refusal is one line of five fields, a
--- step of `found_steps` or READ_STEPS; a program read is its `judged` line,
--- then the five sections in order, each count its items' lines, numbered 0
+-- step of `found_steps` or READ_STEPS; a program read is
+-- the five sections in order, each count its items' lines, numbered 0
 -- to n-1, each item's fields as many as the format's, its line and column
--- integers, and a trap's last field `i32`, `i64`, `number` or `-`.
+-- integers, and a trap's last field `i32`, `i64`, `number`, `string`, `boolean` or `-`.
 function proved_oracle_read(text, found_steps, where)
   local bad = where .. ": not a `kava-proved 1` oracle: "
   if not ends_with(text, "\n") then fail(bad .. "it doesn't end a line") end
@@ -34,17 +33,14 @@ function proved_oracle_read(text, found_steps, where)
     local parts = split(ls[2], "\t")
     if #ls ~= 2 or #parts ~= 5 then fail(bad .. "a refusal is one line of five fields") end
     for s in found_steps do
-      if s == parts[2] then return {step = s, judged = false} end
+      if s == parts[2] then return {step = s} end
     end
     for s in READ_STEPS do
-      if s == parts[2] then return {step = s, judged = false} end
+      if s == parts[2] then return {step = s} end
     end
     fail(bad .. "no step of the format: " .. parts[2])
   end
-  local judged = nil
-  if ls[2] == "judged\ttrue" then judged = true elseif ls[2] == "judged\tfalse" then judged = false end
-  if judged == nil then fail(bad .. "line 2 is no `judged` line") end
-  local at = 3
+  local at = 2
   for section in PROVED_SECTIONS do
     local head = split(get(ls, at, ""), "\t")
     if head[1] ~= section[1] or #head ~= 2 or parse_int(head[2]) == nil then fail(bad .. "line " .. at .. " is no `" .. section[1] .. "` heading") end
@@ -58,5 +54,5 @@ function proved_oracle_read(text, found_steps, where)
     end
   end
   if at ~= #ls + 1 then fail(bad .. "lines past its signatures section") end
-  return {step = "", judged = judged}
+  return {step = ""}
 end

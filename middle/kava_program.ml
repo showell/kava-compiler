@@ -26,7 +26,7 @@ let owned ~file text =
   let* found = Ownership.found reader tree ~uses in
   Ok { reader; tree; bindings; kinds; own_calls; uses; found }
 
-type ruled = { owned : owned; is_judged : bool }
+type ruled = { owned : owned }
 
 let ruled ~file text =
   let ( let* ) = Result.bind in
@@ -37,9 +37,7 @@ let ruled ~file text =
   let* () = Early_calls.early_calls_held owned.tree in
   let* () = Early_calls.case_declarations_held owned.tree in
   let* () = Rules_on_reader.enforced_only reader Enforced_only in
-  Ok { owned; is_judged = Judged.is_judged reader }
-
-let arity_reported (ruled : ruled) = if ruled.is_judged then Ok () else Rules_on_bindings.arity_held ruled.owned.bindings ruled.owned.kinds
+  Ok { owned }
 
 type typed = { ruled : ruled; proved : Typing.proved }
 
@@ -48,7 +46,6 @@ let typed ~file text =
   let* ruled = ruled ~file text in
   let { reader; tree; bindings; found; _ } = ruled.owned in
   let* proved = Typing.proved_program ~loans:found.loans ~bare_items:found.bare_items reader tree ~written_methods:bindings.written_methods in
-  let* () = arity_reported ruled in
   Ok { ruled; proved }
 
 type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.t list; expect_traps : Trap.t list }

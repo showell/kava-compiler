@@ -92,7 +92,7 @@ let kind w (e : expression) =
   match e with
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Program_facts.result_kind w.facts binding
   | Call { position; _ }
-    when w.facts.is_judged && not (Typing_facts.Site_map.mem { operation = Call; position } w.facts.typing.operation_shapes)
+    when not (Typing_facts.Site_map.mem { operation = Call; position } w.facts.typing.operation_shapes)
          && Global_conversions.called e = None -> None
   | _ -> Node_kinds.natural w.facts e
 let is_text w e : bool = kind w e = Some Value_kind.Text

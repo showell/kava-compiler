@@ -13,9 +13,7 @@ let is_bitwise operator : bool =
   | Greater | Greater_or_equal -> false
 
 let site_kind (facts : Program_facts.t) operation position ~what ~expected =
-  if not facts.is_judged then (match expected with Some k -> Some k | None -> Some Value_kind.Number)
-  else
-    let site : Typing_facts.site = { operation; position } in
+  let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
     | None when Typing_facts.Site_map.mem site facts.typing.unknown_sites -> None
     | None -> Facts_refusal.refuse ~at:position (what ^ " typing proves no shape for")
@@ -28,7 +26,7 @@ let site_kind (facts : Program_facts.t) operation position ~what ~expected =
         | _ -> proved)
 
 let operator_kind (facts : Program_facts.t) operation position ~what ~expected ~(own : Value_kind.t) =
-  let is_untyped : bool = (not facts.is_judged) || not (Typing_facts.Site_map.mem { operation; position } facts.typing.operation_shapes) in
+  let is_untyped : bool = not (Typing_facts.Site_map.mem { operation; position } facts.typing.operation_shapes) in
   if is_untyped then Some own else site_kind facts operation position ~what ~expected
 
 let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with Integer -> Number | k -> k
@@ -101,8 +99,6 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Member { key = "length"; position; _ } ->
       site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.Integer)
   | Array_lit (items, position) -> (
-      if not facts.is_judged then None
-      else
         match Typing_facts.Site_map.find_opt { operation = Array_literal; position } facts.typing.operation_shapes with
         | Some shape -> Value_kind.of_shape shape
         | None -> agreed_items facts items)

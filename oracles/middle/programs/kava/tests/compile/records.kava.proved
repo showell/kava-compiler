@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	5
 trap	0	24	19	Remainder	i32
 trap	1	36	17	Remainder	i32

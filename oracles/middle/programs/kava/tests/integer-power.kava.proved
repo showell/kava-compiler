@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	10
 trap	0	6	11	Powered	i32
 trap	1	9	11	Powered	i64

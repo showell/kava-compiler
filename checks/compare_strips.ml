@@ -45,7 +45,7 @@ let () =
             match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
             | Some proved -> proved
             | None ->
-              Printf.printf "strip: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
+              Printf.printf "strip: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `traps` line after its header\n" path;
               exit 2
           in
           let middle = match got with Refusal line -> Some line | Strip _ | Broke _ -> None in

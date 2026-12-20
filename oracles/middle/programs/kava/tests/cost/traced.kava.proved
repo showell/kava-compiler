@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	14
 trap	0	8	23	Compound("+=")	i64
 trap	1	18	25	Compound("+=")	i64

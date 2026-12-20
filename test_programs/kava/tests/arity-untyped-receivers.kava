@@ -1,7 +1,6 @@
-// A program with no types has a method's count judged only where its
-// receiver is known to be an array or a string (KavaRules.arity_held):
-// a receiver of any other kind, or of none kava can read, is never
-// judged by the method's name.
+// A method's count is judged by its name, on any receiver
+// (Builtin_table.signature), but a name the program writes as a method
+// of its own (`slice` here) is the program's: a call of it may be its own.
 function tail(v) {
   return v.slice(1);
 }
@@ -13,6 +12,3 @@ o.slice = function (a) {
 print_line(`${o.slice(1)}`);
 const n = 255;
 print_line(`${n.toString(16)}`);
-let t = [1, 2, 3];
-t = "abc";
-print_line(`${t.slice(1)}`);

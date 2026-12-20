@@ -38,7 +38,6 @@ type wantless = Bitwise_operand | Index_key | Case_of of Ast.expression | Answer
 
 type t = {
   typing : Typing_facts.t;
-  is_judged : bool;
   declarations : Lexer.source_position Binding_table.t;
   top_level : unit Binding_table.t;
   global_uses : Global_uses.t;
@@ -156,7 +155,7 @@ let of_read ~exports ~keep (read : Kava_program.read) : t =
             s.parameters
       | None -> ())
     !comparator_order;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; global_uses = read.typed.ruled.owned.uses; functions; function_order = List.rev !order;
+  { typing; declarations; top_level; global_uses = read.typed.ruled.owned.uses; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; keep; kinds = Node_table.create 256;
     constant_bindings =

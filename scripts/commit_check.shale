@@ -29,6 +29,9 @@
 const WHO = "scripts/commit_check.shale"
 const VERDICTS = "oracles/wasm/x86_verdicts.txt"
 const OLD_KEY = "oracles/wasm/programs/"
+-- Past this many artifacts, each kind is counted instead of each listed,
+-- so a commit regenerating every oracle stays inside the output budget.
+const LISTED = 60
 
 -- A file's text at a revision, or "" where it doesn't exist.
 function shown(revision, path)
@@ -64,13 +67,30 @@ function main()
     changed = must(run({"git", "show", "--name-status", "--format=", commit}, {timeout_ms = 30000, whole = 1000000})).out
   end
   local paths = {}
+  local listed = {}
   for l in lines(trim(changed)) do
     local fields = split(l, "\t")
     local path = fields[#fields]
     if starts_with(path, "oracles/") then
-      print("artifact " .. fields[1] .. " " .. path)
+      push(listed, "artifact " .. fields[1] .. " " .. path)
       push(paths, path)
     end
+  end
+  if #listed <= LISTED then
+    for l in listed do print(l) end
+  else
+    local kinds = {}
+    local order = {}
+    for l in listed do
+      local w = words(l)
+      local kind = w[2] .. " " .. (re_find(w[3], "(\\.[a-z-]+(\\.[a-z-]+)?)$") or {text = basename(w[3])}).text
+      if not has_key(kinds, kind) then
+        kinds[kind] = 0
+        push(order, kind)
+      end
+      kinds[kind] = kinds[kind] + 1
+    end
+    for kind in order do print("artifacts " .. kind .. ": " .. kinds[kind]) end
   end
   local refused_for_now = {}
   local expected = ""

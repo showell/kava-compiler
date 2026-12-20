@@ -139,12 +139,9 @@ let () =
     (Printf.sprintf "builtins %d:1 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" (links + 2))
 
 let ruled_outcome text =
-  match Kava_program.ruled ~file:"t.kava" text with
+  match Kava_program.typed ~file:"t.kava" text with
   | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
-  | Ok ruled -> (
-    match Kava_program.arity_reported ruled with
-    | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
-    | Ok () -> "read")
+  | Ok _ -> "read"
 
 let () =
   let links = size_of 100_000 in
@@ -158,7 +155,7 @@ let () =
   let calls = size_of 100_000 in
   held_text (Printf.sprintf "%d top-level calls of `Math.floor`, the last with no argument, are held to their arity" calls)
     (ruled_outcome (repeated calls ~between:"" (fun _ -> "print_line(`${Math.floor(1)}`);\n") ^ "print_line(`${Math.floor()}`);\n"))
-    (Printf.sprintf "arity %d:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
+    (Printf.sprintf "typing %d:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
 
 let typed_outcome text =
   match Kava_program.typed ~file:"t.kava" text with

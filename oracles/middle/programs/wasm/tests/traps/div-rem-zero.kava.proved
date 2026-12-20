@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	4
 trap	0	5	18	Divided	i64
 trap	1	6	20	Remainder	i64

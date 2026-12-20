@@ -288,7 +288,7 @@ oracles/middle/programs/kava/tests/refused/arity-math-min-one.kava	refused at ty
 oracles/middle/programs/kava/tests/refused/arity-math-none.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/arity-parseint-no-radix.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/arity-push-literal-untyped.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/arity-push-object-method.kava	refused at arity
+oracles/middle/programs/kava/tests/refused/arity-push-object-method.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/arity-push-spread.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/arity-push-two.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/arity-reduce-one.kava	refused at typing
@@ -1467,8 +1467,7 @@ oracles/middle/programs/x86/tests/process-argv.kava	strip text but for lines cal
 oracles/middle/programs/x86/tests/property-update.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/prototype-names.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/push-fast.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/anonymous-function-named-by-place.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/arity.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/refused/arity.kava	refused at typing
 oracles/middle/programs/x86/tests/refused/array-from-length-string.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/array-hole.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/array-length-most.kava	strip text but for lines calling a later layer's edits
@@ -1501,7 +1500,6 @@ oracles/middle/programs/x86/tests/refused/index-key-negative.kava	strip text but
 oracles/middle/programs/x86/tests/refused/index-of-number.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/index-update-missing.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/index-update-string.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/x86/tests/refused/inline-arity-fewer.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/inline-arity-more.kava	refused at typing
 oracles/middle/programs/x86/tests/refused/integer-key.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/refused/interval-forever.kava	strip text

@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	3
 trap	0	4	37	Divided	i32
 trap	1	7	31	Stepped(Increment, Postfix)	i64

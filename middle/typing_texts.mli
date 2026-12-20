@@ -99,7 +99,7 @@ val typed_member_reach_refusal : text:string -> object_text:string -> string -> 
 val shared_arguments_refusal : function_name:string -> first:string -> second:string -> first_text:string -> second_text:string -> string
 
 val spread_parameters_refusal : string -> string
-val extra_argument_refusal : function_name:string -> parameters:int -> arguments:int -> string
+val argument_count_refusal : function_name:string -> parameters:int -> arguments:int -> string
 val missing_argument_refusal : function_name:string -> parameter:string -> Kava_types.shape -> string
 val spread_place_refusal : Kava_types.shape -> string
 val rest_type_refusal : parameter:string -> Kava_types.shape -> string

@@ -1,5 +1,4 @@
 kava-proved 1
-judged	true
 traps	8
 trap	0	10	41	Wrapped	i32
 trap	1	19	48	Floored	i32

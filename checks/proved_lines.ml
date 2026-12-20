@@ -67,10 +67,9 @@ let section out heading item items =
   Printf.bprintf out "%s\t%d\n" heading (List.length items);
   List.iteri (fun index text -> Printf.bprintf out "%s\t%d\t%s\n" item index text) items
 
-let lines ~is_judged ~(declared_fields : Lexer.source_position list) (proved : Typing.proved) =
+let lines ~(declared_fields : Lexer.source_position list) (proved : Typing.proved) =
   let facts = proved.typing in
   let out = Buffer.create 1024 in
-  Printf.bprintf out "judged\t%s\n" (Reader_lines.bool_text is_judged);
   section out "traps" "trap" (Long_lists.map trap_text proved.traps);
   (match (declared_fields, facts.first_declared_field) with
    | first :: _, Some kept when first.offset <> kept.offset -> invalid_arg "proved_lines: typing's first declared field is not the reader's"
