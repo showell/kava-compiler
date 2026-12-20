@@ -219,7 +219,7 @@
       (>:int (array-length (program-arguments:array string)) 2)
       (|
         (converted i32@111:42 checked
-          (of-text (item:text checked (program-arguments:array string) 2)))
+          (of-text:num (item:text checked (program-arguments:array string) 2)))
         0)
       740000))
   (run (call:effect race passing [aliasable] (read:int n#28:i64))))

@@ -97,7 +97,7 @@ and integer_form =
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
   | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
-and convertible = Text_number of text | Integer_source of integer | Number_source of number
+and convertible = Integer_source of integer | Number_source of number
 
 and number_form =
   | Number_constant of float

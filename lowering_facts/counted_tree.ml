@@ -97,7 +97,7 @@ and integer_form =
   | Converted of { width : Kava_integers.integer_type; source : convertible; at : Lexer.source_position; trapped : trapped option }
   | Integer_math of { name : string; arguments : integer list; trapped : trapped option }
 
-and convertible = Text_number of text | Integer_source of integer | Number_source of number
+and convertible = Integer_source of integer | Number_source of number
 
 and number_form =
   | Number_constant of float
@@ -611,11 +611,9 @@ and integer_node b (e : Ast.expression) : integer =
       | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
           let width : Kava_integers.integer_type = if name = "toI32" then I32 else I64 in
           let source =
-            match a, classified b a with
-            | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ }, _ when Node_kinds.natural facts s = Some Value_kind.Text ->
-                Text_number (text_node b s)
-            | _, Some Integer_class -> Integer_source (integer_node b a)
-            | _, Some Number_class -> Number_source (number_node b a)
+            match classified b a with
+            | Some Integer_class -> Integer_source (integer_node b a)
+            | Some Number_class -> Number_source (number_node b a)
             | _ -> refuse ("a " ^ name ^ " of something other than a number or an integer") (Some at)
           in
           let trapped =
@@ -1115,7 +1113,6 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Pushed { array = a; value = v } ->
         array a;
         value v
-    | Converted { source = Text_number t; _ } -> text t
     | Converted { source = Integer_source x; _ } -> integer x
     | Converted { source = Number_source x; _ } | Number_wrapped { value = x; _ } -> number x
     | Integer_math { arguments; _ } -> List.iter integer arguments

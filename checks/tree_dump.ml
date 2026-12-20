@@ -185,7 +185,7 @@ and integer facts (i : integer) : doc =
   | Integer_math { name; arguments; trapped = t } -> Node ("math:int " ^ name ^ trapped t, Long_lists.map (integer facts) arguments)
 
 and convertible facts (c : convertible) : doc =
-  match c with Text_number t -> Node ("of-text", [ text facts t ]) | Integer_source i -> integer facts i | Number_source n -> number_node facts n
+  match c with Integer_source i -> integer facts i | Number_source n -> number_node facts n
 
 and number_node facts (n : number) : doc =
   match n.form with

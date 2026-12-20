@@ -600,17 +600,13 @@ and integer ctx (e : Counted_tree.integer) : whole =
       let unconverted () =
         match source with
         | Integer_source a -> integer ctx a
-        | Number_source _ | Text_number _ -> refuse "a number (f64) operation" (Some at)
+        | Number_source _ -> refuse "a number (f64) operation" (Some at)
       in
       match trapped, source with
       | None, _ -> unconverted ()
       | Some { trap; check = Kept; _ }, _ ->
           Trap_census.kept ctx.census trap;
           unconverted ()
-      | Some { trap; message; _ }, Text_number s ->
-          let v = Text_number.read ctx.ir (text ctx s) in
-          let before, after = messages message in
-          Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v width)
       | Some { trap; message; _ }, Integer_source a ->
           let v = as_integer ctx (integer ctx a) in
           let before, after = messages message in
