@@ -25,6 +25,13 @@ rules and the shape.
   A standing test's own program or fault (a unit test's input, a lint's
   self-check) is a pin, never a plant.
 - **No held counts** of lint findings.
+- **A leak is shown by a heap it can't outgrow.** Every x86 run in gate 3
+  is a check build whose free poisons each freed block, so a string read or
+  dropped after its free stops the run. That build never reuses a block
+  (X86.md), so it can't show a leak. A program that states
+  `// x86 check heap: <n> MB` runs a second time, unpoisoned, with that
+  heap, sized so one leaked count a loop trip runs it out; a malformed line
+  is a difference (`test_programs/x86/tests/dynamic-string-drops.kava`).
 - **A commit explains what it moved.** `shale scripts/commit_check.shale
   commit=<sha>` lists the artifacts under oracles/ a commit changed, and
   fails on a new x86 refusal with no `Refused for now:` line naming the
