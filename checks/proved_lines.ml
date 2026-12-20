@@ -39,6 +39,7 @@ let trap_text (trap : Trap.t) =
     | Item_trap Stored -> ("Stored", "-")
     | Item_trap Missing -> ("Missing", "-")
     | Made_length -> ("Made_length", "-")
+    | Narrowed shape -> ("Narrowed", Kava_types.spelling shape)
   in
   place trap.position ^ "\t" ^ kind ^ "\t" ^ last
 

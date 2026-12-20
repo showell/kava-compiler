@@ -29,6 +29,7 @@ let box_number t d = integer_select t (double_compare t Unequal d d) ~yes:(const
 let box_boolean t b = word_bitwise t Word_or (integer_of_boolean t b) (Register (constant t false_word))
 let box_text t r = word_bitwise t Word_or (word_of_reference t r) (Register (constant t string_tag))
 let tagged_number t w = compare t Below w (Register (constant t undefined_word))
+let tagged_boolean t w = compare t Equal (word_bitwise t Word_and w (Register (constant t (-2L)))) (Register (constant t false_word))
 let tagged_string t w = compare t Equal (word_bitwise t Word_shift_right w (Immediate 48l)) (Immediate (Int32.of_int string_tag_top))
 let payload_text t w = reference_of_word t (word_bitwise t Word_and w (Register (constant t pointer_mask)))
 

@@ -55,6 +55,10 @@ let () =
   let said arguments = ran ~arguments number in
   same "Number(s): digits, a sign, spaces, empty, none" (String.concat "|" (List.map said [ [ "42" ]; [ " -7 " ]; [ "" ]; [ "+3" ]; [ "-0" ]; [] ])) "n 42\n[exit 0]|n -7\n[exit 0]|n 0\n[exit 0]|n 3\n[exit 0]|n 0\n[exit 0]|n 7\n[exit 0]";
   same "toI32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]";
+  let narrowing value = ran ("function same(x) {\n  return x;\n}\nfunction glue(n) {\n  let text = \"\";\n  text = same(n);\n  print_line(text);\n}\nconst k: " ^ value ^ ";\nglue(k);\n") in
+  same "a dynamic value written to a local typed by its own writes is checked there: a number traps, a string is taken"
+    (String.concat "|" [ narrowing "number = 2"; narrowing "string = \"two\"" ])
+    "kava: type: a value that isn't a string written to `text` (pin.kava, line 6, column 3)\n[exit 1]|two\n[exit 0]";
   same "Number of text: an exponent reads, a power of ten past 22 stops with kava's text" (String.concat "|" (List.map said [ [ "1e3" ]; [ "1e23" ] ])) ("n 1000\n[exit 0]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
   same "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
   same "a string's slice" (ran "function main(): void {\n  const s: string = \"hello world\";\n  const n: i64 = s.length;\n  print_line(`${s.slice(0, 5)} ${s.slice(6, n)} ${s.slice(-5, n)} ${s.slice(3, 1) + \"|\"} ${s.slice(-100, 100)}`);\n  const u: string = \"aé😀b\";\n  const m: i64 = u.length;\n  print_line(`${u.slice(0, 2)} ${u.slice(2, 4)} ${u.slice(1, m)} ${u.slice(4, 5)} ${u.slice(m - 1, m)}`);\n  const digits: string = \"354224848179261915075\";\n  const d: i64 = digits.length;\n  print_line(`${digits.slice(d - 12, d)} ${digits.slice(0, 20)}`);\n  print_line(`${u.slice(0, 3)}`);\n}\nmain();\n")

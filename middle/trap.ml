@@ -19,7 +19,12 @@ type item_operation = Indexed | Stored | Missing
 
 type kept_type = Kept_integer of Kava_integers.integer_type | Kept_number
 
-type operation = Integer_trap of integer_operation * Kava_integers.integer_type | Kept of kept_type | Item_trap of item_operation | Made_length
+type operation =
+  | Integer_trap of integer_operation * Kava_integers.integer_type
+  | Kept of kept_type
+  | Item_trap of item_operation
+  | Made_length
+  | Narrowed of Kava_types.shape
 
 type anchor = { span : Edits.span; operator : position }
 

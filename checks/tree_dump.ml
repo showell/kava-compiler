@@ -199,6 +199,7 @@ and number_node facts (n : number) : doc =
   | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node facts v ])
   | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map (number_node facts) arguments)
   | Number_of_dynamic d -> Node ("to-number:dyn", [ dynamic facts d ])
+  | Number_narrowed n -> narrowed "num" facts n
   | Text_read t -> Node ("of-text:num", [ text facts t ])
 
 and boolean facts (b : boolean) : doc =
@@ -210,6 +211,7 @@ and boolean facts (b : boolean) : doc =
   | Number_truth n -> Node ("truth:num", [ number_node facts n ])
   | Text_truth t -> Node ("truth:text", [ text facts t ])
   | Dynamic_truth d -> Node ("truth:dyn", [ dynamic facts d ])
+  | Boolean_narrowed n -> narrowed "bool" facts n
   | Compared c -> compared facts c
   | Logical { operator = o; left; right } -> Node (logical o, [ boolean facts left; part boolean facts right ])
 
@@ -233,6 +235,9 @@ and text facts (t : text) : doc =
   | Text_slice { text = s; from; upto } -> Node ("slice", [ text facts s; slice_end facts from; slice_end facts upto ])
   | Joined_items { array = a; separator } -> Node ("join", [ array facts a; text facts separator ])
   | Type_text d -> Node ("typeof", [ dynamic facts d ])
+  | Text_narrowed n -> narrowed "text" facts n
+
+and narrowed class_name facts (n : narrowed) : doc = Node ("narrowed:" ^ class_name ^ trapped (Some n.trapped), [ dynamic facts n.value ])
 
 and slice_end facts (e : slice_end) : doc = match e with Literal_end n -> Leaf (Int64.to_string n) | Integer_end i -> integer facts i
 

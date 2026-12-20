@@ -1,0 +1,21 @@
+// Checked narrowing: in untyped code, a dynamic value written to a local
+// whose type came from its own writes is checked at the write (BAND.md,
+// gradual typing): a string, a number and a boolean, each taken here.
+function twice(s) {
+  return s + s;
+}
+function same(x) {
+  return x;
+}
+function glue(n) {
+  let text = "";
+  text = twice("ab");
+  let total = 0.5;
+  total = twice(n);
+  let seen = false;
+  seen = same(n > 1);
+  text = same(text + "!");
+  print_line(`${text} ${total + 1} ${seen}`);
+}
+const k: number = 2.25;
+glue(k);

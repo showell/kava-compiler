@@ -24,6 +24,7 @@ type operation =
   | Kept of kept_type
   | Item_trap of item_operation
   | Made_length
+  | Narrowed of Kava_types.shape
 
 type anchor = { span : Edits.span; operator : position }
 

@@ -2636,7 +2636,7 @@ let () =
     let tokens = read.typed.ruled.owned.reader.tokens in
     let said (messages : Trap_texts.messages) =
       match messages with
-      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text -> text
+      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text | Narrowed_message text -> text
       | Division_messages { overflow; zero } -> overflow ^ " / " ^ zero
       | Power_messages { overflow; negative } -> overflow ^ " / " ^ negative
       | Conversion_message { before; after } -> before ^ "<value>" ^ after

@@ -622,6 +622,7 @@ and comparator_checked facts (comparator : declared_function) =
 let trap_named (trap : Trap.t) =
   match trap.operation with
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
+  | Narrowed _ -> "a type check of a dynamic value written to a local"
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _)
   | Item_trap (Indexed | Stored | Missing) | Made_length | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"

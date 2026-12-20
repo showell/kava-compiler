@@ -347,5 +347,6 @@ wasm/tests/widen-store.kava	compiled
 wasm/tests/wrap-i32-edges.kava	compiled
 wasm/tests/wrapped-remainders-exits.kava	compiled
 wasm/tests/wrapped-remainders.kava	compiled
+x86/tests/checked-narrowing.kava	compiled
 x86/tests/dynamic-scalars.kava	compiled
 x86/tests/number-of-text.kava	compiled

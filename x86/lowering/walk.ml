@@ -367,6 +367,12 @@ let rec value ctx (v : Counted_tree.value) : value =
 and dynamic_called ctx name (arguments : Ir.register list) (c : Ir.register_class) : Ir.register =
   match Ir.call ctx.ir name arguments ~result:(Some c) with Some r -> r | None -> kava_bug (name ^ " with no result")
 
+and narrowed_word ctx (n : Counted_tree.narrowed) (is_tagged : Ir.t -> Ir.integer -> Ir.boolean) : Ir.integer =
+  let w = dynamic ctx n.value in
+  let message = match n.trapped.message with Trap_texts.Narrowed_message m -> m | _ -> kava_bug "a narrowing with no narrowing message" in
+  Ir.trap_branch ctx.ir ctx.census n.trapped.trap ~message (Zero (Ir.integer_of_boolean ctx.ir (is_tagged ctx.ir w)));
+  w
+
 and dynamic_number ctx (w : Ir.integer) : Ir.double =
   match dynamic_called ctx Dynamic_runtime.number_name [ Integer_register w ] Double_class with Double_register d -> d | _ -> kava_bug "rt.dyn_number's class"
 
@@ -653,6 +659,7 @@ and number ctx (e : Counted_tree.number) : Ir.double =
   | Number_math { name; arguments } -> math_number ctx name arguments (node_place e)
   | Text_read s -> Text_number.read ctx.ir (text ctx s)
   | Number_of_dynamic d -> dynamic_number ctx (dynamic ctx d)
+  | Number_narrowed n -> Ir.double_of_bits ctx.ir (narrowed_word ctx n Dynamic_runtime.tagged_number)
 
 and double_operation (operator : binary_operator) : Ir.double_arithmetic =
   match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide
@@ -677,6 +684,7 @@ and boolean ctx (e : Counted_tree.boolean) : Ir.boolean =
   | Compared c -> compared ctx c
   | Logical { operator; left; right } -> logical ctx operator left right
   | Dynamic_truth d -> dynamic_truth ctx (dynamic ctx d)
+  | Boolean_narrowed n -> Ir.compare ctx.ir Unequal (Ir.word_bitwise ctx.ir Word_and (narrowed_word ctx n Dynamic_runtime.tagged_boolean) (Immediate 1l)) (Immediate 0l)
 
 and compared ctx (c : Counted_tree.compared) : Ir.boolean =
   match c with
@@ -750,6 +758,10 @@ and text ctx (e : Counted_tree.text) : Ir.reference =
   | Joined_items { array = a; separator } ->
       let r = kept ctx References (array ctx a) ~later:(Counted_tree.writes separator) in
       Ir.array_join ctx.ir r (text ctx separator)
+  | Text_narrowed n ->
+      let r = Dynamic_runtime.payload_text ctx.ir (narrowed_word ctx n Dynamic_runtime.tagged_string) in
+      Ir.text_shared ctx.ir r;
+      r
   | Type_text d -> (
       match dynamic_called ctx Dynamic_runtime.type_of_name [ Integer_register (dynamic ctx d) ] Reference_class with
       | Reference_register r -> r

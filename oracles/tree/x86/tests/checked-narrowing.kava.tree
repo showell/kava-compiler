@@ -1,0 +1,35 @@
+(function twice(dynamic): dynamic size 4 parameters (s:dynamic) held []
+  (body holds []
+    (return releases [] (+:dyn (read:dyn s:dynamic) (read:dyn s:dynamic)))
+    (return releases [] undefined)))
+(function same(dynamic): dynamic size 2 parameters (x:dynamic) held []
+  (body holds [] (return releases [] (read:dyn x:dynamic)) (return releases [] undefined)))
+(function glue(dynamic): void size 39 parameters (n:dynamic) held []
+  (body holds [h1]
+    (declare text:string held h1 "")
+    (text-write text:string old-dropped@12:3
+      (narrowed:text checked (call:dyn twice passing [literal] (boxed "ab"))))
+    (declare total:number 0.5)
+    (run
+      (write:num total:number
+        (narrowed:num checked (call:dyn twice passing [local] (read:dyn n:dynamic)))))
+    (declare seen:boolean false)
+    (run
+      (write:bool seen:boolean
+        (narrowed:bool checked (call:dyn same (boxed (>:dyn (read:dyn n:dynamic) (boxed 1)))))))
+    (text-write text:string old-dropped@17:3
+      (then-drop [t2]
+        (narrowed:text checked
+          (call:dyn same
+            (boxed (counted no-share until-statement-end t2 (joined (read:text text:string) "!")))))))
+    (print
+      (then-drop [t3]
+        (counted no-share until-statement-end t3
+          (template ""
+            (read:text text:string)
+            " "
+            (of-num (+:num (read:num total:number) 1))
+            " "
+            (of-bool (read:bool seen:boolean))
+            ""))))))
+(entry size 54 holds [] (run (call:effect glue passing [literal] (boxed 2.25))))

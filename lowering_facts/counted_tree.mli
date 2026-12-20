@@ -110,6 +110,7 @@ and number_form =
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
   | Number_of_dynamic of dynamic
+  | Number_narrowed of narrowed
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -121,6 +122,7 @@ and boolean_form =
   | Text_truth of text
   | Compared of compared
   | Dynamic_truth of dynamic
+  | Boolean_narrowed of narrowed
   | Logical of { operator : logical_operator; left : boolean; right : boolean part }
 
 and compared =
@@ -141,12 +143,15 @@ and text_form =
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
   | Type_text of dynamic
+  | Text_narrowed of narrowed
 
 and slice_end = Literal_end of int64 | Integer_end of integer
 
 and piece = Text_piece of text | Made of made
 
 and made = Of_integer of integer | Of_boolean of boolean | Of_number of number | Of_dynamic of dynamic
+
+and narrowed = { value : dynamic; trapped : trapped }
 
 and array_form = { items : Classes.t; made : array_made }
 

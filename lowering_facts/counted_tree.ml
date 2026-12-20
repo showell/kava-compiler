@@ -110,6 +110,7 @@ and number_form =
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
   | Number_of_dynamic of dynamic
+  | Number_narrowed of narrowed
   | Number_math of { name : string; arguments : number list }
 
 and boolean_form =
@@ -121,6 +122,7 @@ and boolean_form =
   | Text_truth of text
   | Compared of compared
   | Dynamic_truth of dynamic
+  | Boolean_narrowed of narrowed
   | Logical of { operator : logical_operator; left : boolean; right : boolean part }
 
 and compared =
@@ -141,12 +143,15 @@ and text_form =
   | Text_slice of { text : text; from : slice_end; upto : slice_end }
   | Joined_items of { array : array; separator : text }
   | Type_text of dynamic
+  | Text_narrowed of narrowed
 
 and slice_end = Literal_end of int64 | Integer_end of integer
 
 and piece = Text_piece of text | Made of made
 
 and made = Of_integer of integer | Of_boolean of boolean | Of_number of number | Of_dynamic of dynamic
+
+and narrowed = { value : dynamic; trapped : trapped }
 
 and array_form = { items : Classes.t; made : array_made }
 
@@ -482,18 +487,26 @@ and number b (e : Ast.expression) : number =
   match classified b e with
   | Some Number_class -> number_node b e
   | Some Integer_class -> node e (Widened (integer_node b e))
+  | Some Dynamic_class when narrowing_trap b e <> None -> node e (Number_narrowed (narrowing b e))
   | Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b e))
   | _ -> refuse "a number (f64) operation on something other than a number or an integer" (Ast_places.expression_place e)
 
 and boolean b (e : Ast.expression) : boolean =
   match classified b e with
   | Some Boolean_class -> boolean_node b e
+  | Some Dynamic_class when narrowing_trap b e <> None -> node e (Boolean_narrowed (narrowing b e))
   | _ -> refuse "an operation on something other than booleans" (Ast_places.expression_place e)
 
 and text b ~what (e : Ast.expression) : text =
   match classified b e with
   | Some Text_class -> text_node b e
+  | Some Dynamic_class when narrowing_trap b e <> None -> node e (Text_narrowed (narrowing b e))
   | _ -> refuse what (Ast_places.expression_place e)
+
+and narrowing_trap b (e : Ast.expression) : trapped option = trapped_at b (Ast_places.expression_place e) (function Trap.Narrowed _ -> true | _ -> false)
+
+and narrowing b (e : Ast.expression) : narrowed =
+  match narrowing_trap b e with Some trapped -> { value = dynamic_node b e; trapped } | None -> failwith "kava bug: a narrowing with no trap stated"
 
 and array b (e : Ast.expression) : array =
   match classified b e with
@@ -1127,7 +1140,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
         number r
     | Number_math { arguments; _ } -> List.iter number arguments
     | Text_read t -> text t
-    | Number_of_dynamic x -> dynamic x
+    | Number_of_dynamic x | Number_narrowed { value = x; _ } -> dynamic x
   and boolean (e : boolean) =
     match e.form with
     | Boolean_constant _ -> ()
@@ -1136,7 +1149,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Integer_truth x -> integer x
     | Number_truth x -> number x
     | Text_truth x -> text x
-    | Dynamic_truth x -> dynamic x
+    | Dynamic_truth x | Boolean_narrowed { value = x; _ } -> dynamic x
     | Compared (Dynamics_compared (_, l, r)) ->
         dynamic l;
         dynamic r
@@ -1177,7 +1190,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Joined_items { array = a; separator } ->
         array a;
         text separator
-    | Type_text d -> dynamic d
+    | Type_text d | Text_narrowed { value = d; _ } -> dynamic d
   and slice_end (s : slice_end) = match s with Literal_end _ -> () | Integer_end x -> integer x
   and piece (p : piece) = match p with Text_piece x -> text x | Made m -> made m
   and made (m : made) = match m with Of_integer x -> integer x | Of_boolean x -> boolean x | Of_number x -> number x | Of_dynamic x -> dynamic x

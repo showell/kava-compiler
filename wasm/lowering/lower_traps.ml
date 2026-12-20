@@ -229,4 +229,4 @@ let is_lowered (operation : Trap.operation) : bool =
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
   | Item_trap (Indexed | Stored | Missing) | Made_length -> true
-  | Integer_trap (Powered, _) -> false
+  | Integer_trap (Powered, _) | Narrowed _ -> false

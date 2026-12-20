@@ -1118,7 +1118,11 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
           known
         | None ->
           let known = expression state value (Want shape) in
-          Typing_locals.local_held state ~local ~variable ~shape ~known ~text:(spelling value) ~written_as:Itself ~is_division:(is_quotient value) ~at:(start_place value at);
+          let is_narrowable : bool = match shape with Kava_types.Text | Number | Boolean -> true | _ -> false in
+          (match (binding, known) with
+           | Local _, Unknown _ when is_narrowable && not (State.is_typed_code state) ->
+             State.add_trap state ~at:(Option.value ~default:at (Ast_places.expression_place value)) ~span:(edits_span span) ~operator:name_at ~operation:(Narrowed shape)
+           | _ -> Typing_locals.local_held state ~local ~variable ~shape ~known ~text:(spelling value) ~written_as:Itself ~is_division:(is_quotient value) ~at:(start_place value at));
           Declared shape)
       | `Inferred shape ->
         let known = kept_value () in

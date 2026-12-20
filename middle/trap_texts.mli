@@ -17,6 +17,7 @@ type messages =
   | Outside_message of string
   | Missing_message of string
   | Length_message of string
+  | Narrowed_message of string
   | Silent
 
 val messages : file:string -> Tokens.t -> Trap.t -> messages
