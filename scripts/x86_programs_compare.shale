@@ -24,7 +24,11 @@
 -- compiling half also holds each
 -- compiled program's trap census to wasm's build of it and counts its
 -- stubs' branches (`X86 CENSUS: ...`),
--- and the script fails on any census difference.
+-- and the script fails on any census difference. take=1 writes this run's
+-- x86_verdicts.txt over the held one (scripts/held_files.shale), for a
+-- commit that moves a verdict on purpose; the scratch folder goes either way.
+
+use("./held_files.shale")
 
 const WHO = "scripts/x86_programs_compare.shale"
 const RUN_WANT = "x86-programs: the compare runs the executables kava_to_x86's lowering wrote"
@@ -68,9 +72,10 @@ function main()
     end
   end
   print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. differ .. " differ")
+  if is_taking() then taken_over(folder, {{"x86_verdicts.txt", oracles_wasm() .. "/x86_verdicts.txt"}}) end
+  remove_tree(folder)
   if differ > 0 then fail(WHO .. ": " .. differ .. " differ (above)") end
   if census_differ > 0 then fail(WHO .. ": " .. census_differ .. " programs' trap censuses differ from wasm's or miss a stub's branch (CENSUS DIFFERS, above)") end
-  remove_tree(folder)
 end
 
 main()

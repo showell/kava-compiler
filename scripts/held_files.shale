@@ -1,0 +1,41 @@
+-- A library for the compares' held files: a run writes its own copy of
+-- each beside its executables, and take=1 writes that copy over the held
+-- one, for a commit that moves them on purpose (git diff then shows what
+-- moved). use("./held_files.shale").
+
+-- Writes each pair's run copy, {name in folder, held path}, over its held
+-- file where they differ, naming each; gives how many it wrote.
+function taken_over(folder, pairs)
+  local took = 0
+  for p in pairs do
+    local made = folder .. "/" .. p[1]
+    if exists(made) and read(made) ~= read(p[2]) then
+      replace(p[2], read(made))
+      print("took " .. p[2])
+      took = took + 1
+    end
+  end
+  return took
+end
+
+-- Writes each `DIFFER <golden>: counted N, held ...` line's count over its
+-- golden; gives how many it wrote.
+function counts_taken(log_text)
+  local took = 0
+  for l in lines(log_text) do
+    if starts_with(l, "DIFFER ") and contains(l, ".wasm-counted: counted ") then
+      local golden = sub(l, 8, find(l, ": counted ") - 1)
+      local rest = sub(l, find(l, ": counted ") + 10, #l)
+      local count = sub(rest, 1, find(rest, ",") - 1)
+      replace(golden, "counted " .. count .. "\n")
+      print("took " .. golden)
+      took = took + 1
+    end
+  end
+  return took
+end
+
+-- Whether this run was asked to take its copies.
+function is_taking()
+  return arg("take", "0") == "1"
+end

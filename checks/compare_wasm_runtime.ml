@@ -364,7 +364,7 @@ let () =
       | [ "" ] -> ()
       | [ "wasm-runtime 2" ] -> port_line [ "wasm-runtime 2" ]
       | [ "constant"; text; at ] ->
-          port_line [ "constant"; text; at ];
+          port_line [ "constant"; Arguments_runtime.number_text; at ];
           counts.constants <- counts.constants + 1;
           saw "constant";
           number_text_at := Some (int_of_string at);

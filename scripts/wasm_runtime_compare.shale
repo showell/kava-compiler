@@ -10,7 +10,11 @@
 -- instantiated, each case run (the header of checks/wasm_runtime.mjs lists
 -- its kinds). It prints the compare's `RUNTIME:` line and node's `validated
 -- V of M modules; ran C of K cases; swept N of N numbers; stepped S of S
--- heap steps`, or each failure and fails.
+-- heap steps`, or each failure and fails. take=1 writes the port's text of
+-- the runtime over the oracle (scripts/held_files.shale), for a commit that
+-- moves a routine on purpose; the scratch folder goes either way.
+
+use("./held_files.shale")
 
 const WHO = "scripts/wasm_runtime_compare.shale"
 const NODE_WANT = "wasm-runtime: node validates and runs the wasm runtime's modules"
@@ -20,11 +24,15 @@ function main()
   local folder = fresh_dir("scratch:", "wasm-runtime")
   local compared = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_runtime.exe", "--", oracles_wasm_runtime_text(), real(folder)}, {timeout_ms = 60000, tail = 40})
   print(trim(compared.out))
-  if compared.code ~= 0 then fail(WHO .. ": the runtime differs from its oracle (above)") end
+  if is_taking() then taken_over(folder, {{"runtime.ocaml.txt", oracles_wasm_runtime_text()}}) end
+  if compared.code ~= 0 then
+    remove_tree(folder)
+    fail(WHO .. ": the runtime differs from its oracle (above)")
+  end
   local r = run({"node", checks_dir() .. "/wasm_runtime.mjs", real(folder)}, {timeout_ms = 60000, tail = 40, want = NODE_WANT})
   print(trim(r.out))
-  if r.code ~= 0 then fail(WHO .. ": node refused a module or a case (above)") end
   remove_tree(folder)
+  if r.code ~= 0 then fail(WHO .. ": node refused a module or a case (above)") end
   return nil
 end
 

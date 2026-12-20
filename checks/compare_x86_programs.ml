@@ -98,7 +98,7 @@ let () =
       if (if Sys.file_exists held_verdicts then In_channel.with_open_bin held_verdicts In_channel.input_all else "") <> verdicts_text
       then begin
         incr differ;
-        Printf.printf "DIFFER oracles/wasm/x86_verdicts.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_verdicts.txt")
+        print_endline "DIFFER oracles/wasm/x86_verdicts.txt: this run's is not the held one (take=1 writes it)"
       end;
       Printf.printf "X86 CENSUS: %d of %d programs' traps equal to wasm's, each Checked with its branch\n" (!census_compared - !census_differ) !census_compared;
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->

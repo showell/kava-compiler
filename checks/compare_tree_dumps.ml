@@ -21,7 +21,7 @@ let () =
           if take = "take" then Out_channel.with_open_bin path (fun c -> output_string c text)
           else if In_channel.with_open_bin path In_channel.input_all <> text then begin
             incr differ;
-            Printf.printf "DIFFER %s: this run's dump (%s) is not the held one\n" path written
+            Printf.printf "DIFFER %s: this run's dump is not the held one\n" path
           end)
         held;
       Printf.printf "TREE DUMPS: %d of %d held dumps equal\n" (List.length held - !differ) (List.length held)

@@ -263,8 +263,7 @@ let () =
       let held_text = if Sys.file_exists held_census then In_channel.with_open_bin held_census In_channel.input_all else "" in
       if held_text <> census_text then begin
         incr census_differ;
-        Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
-          (Filename.concat output "census.txt")
+        print_endline "DIFFER oracles/wasm/census.txt: this run's census is not the held one (take=1 writes it)"
       end;
       let lowering_refused_text = String.concat "" (List.sort compare !lowering_refused_lines) in
       Out_channel.with_open_bin (Filename.concat output "lowering_refused.txt") (fun c -> output_string c lowering_refused_text);
@@ -272,7 +271,7 @@ let () =
       if (if Sys.file_exists held_lowering_refused then In_channel.with_open_bin held_lowering_refused In_channel.input_all else "") <> lowering_refused_text
       then begin
         incr census_differ;
-        Printf.printf "DIFFER oracles/wasm/lowering_refused.txt: this run's (%s) is not the held one\n" (Filename.concat output "lowering_refused.txt")
+        print_endline "DIFFER oracles/wasm/lowering_refused.txt: this run's is not the held one (take=1 writes it)"
       end;
       let module_text = Buffer.contents module_lines in
       Out_channel.with_open_bin (Filename.concat output "modules.txt") (fun c -> output_string c module_text);
@@ -280,7 +279,7 @@ let () =
       let held_module_text = if Sys.file_exists held_modules then In_channel.with_open_bin held_modules In_channel.input_all else "" in
       if held_module_text <> module_text then begin
         incr census_differ;
-        Printf.printf "DIFFER oracles/wasm/modules.txt: this run's modules (%s) are not the held ones\n" (Filename.concat output "modules.txt")
+        print_endline "DIFFER oracles/wasm/modules.txt: this run's modules are not the held ones (take=1 writes them)"
       end;
       let refused_folder = Filename.concat (Filename.dirname (Filename.dirname oracles)) "test_programs/wasm/tests/refused" in
       let refused_programs = if Sys.file_exists refused_folder then Corpus.files_under ~suffix:".kava" refused_folder else [] in
