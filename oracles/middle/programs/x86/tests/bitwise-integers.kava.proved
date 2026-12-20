@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	15	15	type: `i & 7` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`
+refused	typing	19	28	type: `2654435761` is out of i32's range, from -2147483648 to 2147483647: type it `i64`

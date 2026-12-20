@@ -3,7 +3,7 @@ file	"bitwise.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	77
+uses	76
 uses	0	{name="show", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=15, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=6, column=18, role=Bound, code=Ordinary}
@@ -71,16 +71,15 @@ uses	63	{name="bits", index=285, line=46, column=26, role=Read, code=Ordinary}
 uses	64	{name="bits", index=290, line=46, column=39, role=Read, code=Ordinary}
 uses	65	{name="bits", index=296, line=46, column=51, role=Read, code=Ordinary}
 uses	66	{name="flags", index=304, line=47, column=5, role=Bound, code=Ordinary}
-uses	67	{name="toI32", index=306, line=47, column=13, role=Read, code=Ordinary}
-uses	68	{name="flags", index=311, line=48, column=1, role=Updated, code=Ordinary}
-uses	69	{name="flags", index=315, line=49, column=1, role=Updated, code=Ordinary}
-uses	70	{name="flags", index=319, line=50, column=1, role=Updated, code=Ordinary}
-uses	71	{name="flags", index=324, line=51, column=1, role=Updated, code=Ordinary}
-uses	72	{name="flags", index=328, line=52, column=1, role=Updated, code=Ordinary}
-uses	73	{name="flags", index=332, line=53, column=1, role=Updated, code=Ordinary}
-uses	74	{name="print_line", index=336, line=54, column=1, role=Read, code=Ordinary}
-uses	75	{name="flags", index=339, line=54, column=15, role=Read, code=Ordinary}
-uses	76	{name="flags", index=341, line=54, column=24, role=Read, code=Ordinary}
+uses	67	{name="flags", index=308, line=48, column=1, role=Updated, code=Ordinary}
+uses	68	{name="flags", index=312, line=49, column=1, role=Updated, code=Ordinary}
+uses	69	{name="flags", index=316, line=50, column=1, role=Updated, code=Ordinary}
+uses	70	{name="flags", index=321, line=51, column=1, role=Updated, code=Ordinary}
+uses	71	{name="flags", index=325, line=52, column=1, role=Updated, code=Ordinary}
+uses	72	{name="flags", index=329, line=53, column=1, role=Updated, code=Ordinary}
+uses	73	{name="print_line", index=333, line=54, column=1, role=Read, code=Ordinary}
+uses	74	{name="flags", index=336, line=54, column=15, role=Read, code=Ordinary}
+uses	75	{name="flags", index=338, line=54, column=24, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

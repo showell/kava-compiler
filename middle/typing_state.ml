@@ -38,6 +38,7 @@ type t = {
   literal_given : (Binding.t, literal_given) Hashtbl.t;
   literal_wanted : (Binding.t, Kava_types.shape list) Hashtbl.t;
   literal_free : (Binding.t, unit) Hashtbl.t;
+  literal_bitwise : (Binding.t, bool) Hashtbl.t;
   untyped_declared : (Binding.t, unit) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
   untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;
@@ -75,7 +76,7 @@ let start ~tokens ~classes ~typed_names ~inferred_names ~typed_makes ~signatures
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
   { tokens; classes; typed_names; inferred_names; typed_makes; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
-    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
+    literal_given = Hashtbl.create 8; literal_wanted = Hashtbl.create 8; literal_free = Hashtbl.create 8; literal_bitwise = Hashtbl.create 8; untyped_declared = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;

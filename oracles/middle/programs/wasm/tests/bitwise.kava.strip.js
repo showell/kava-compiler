@@ -44,7 +44,7 @@ function bits(x) {
   return count;
 }
 console.log(`${bits(0)} ${bits(255)} ${bits(-1)} ${bits(2863311530)}`);
-let flags = (0);
+let flags = 0;
 flags |= 4;
 flags |= 1;
 flags &= ~4;

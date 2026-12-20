@@ -136,7 +136,8 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
             | Some shape -> Hashtbl.replace grown at.offset shape
             | None -> Hashtbl.replace state.literal_given variable { before with widest = Apart (written, List.hd reads) })
           | None -> (
-            match settled_shape ~writes:[] ~reads with
+            let is_bitwise : bool = Hashtbl.find_opt state.literal_bitwise variable = Some true in
+            match settled_shape ~writes:(if is_bitwise then [ Kava_types.Whole I32 ] else []) ~reads with
             | Some shape -> Hashtbl.replace grown at.offset shape
             | None -> if reads = [] && Hashtbl.mem state.untyped_declared variable then defaulted := at.offset :: !defaulted))
         | _ -> ())

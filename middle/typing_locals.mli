@@ -4,7 +4,8 @@ val literal_written :
   variable:Binding.t ->
   local:string ->
   text:string ->
-  at:Typing_state.position -> (unit -> Known.known) -> Known.known
+  at:Typing_state.position ->
+  is_bitwise:bool -> (unit -> Known.known) -> Known.known
 val declared_place : Typing_state.t -> Binding.t -> Typing_state.position option
 val own_local_refusal :
   Typing_state.t ->

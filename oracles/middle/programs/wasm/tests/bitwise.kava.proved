@@ -1,13 +1,12 @@
 kava-proved 1
 judged	true
-traps	2
+traps	1
 trap	0	30	14	Converted(i32)	i32
-trap	1	47	13	Converted(i32)	i32
 declared-fields	0
 bindings	2
 binding	0	28	7	number
 binding	1	47	5	i32
-expressions	20
+expressions	19
 expression	0	13	11	Unary	number
 expression	1	21	8	Binary	number
 expression	2	21	15	Binary	number
@@ -18,16 +17,15 @@ expression	6	30	19	Call	i32
 expression	7	30	23	Binary	i32
 expression	8	32	11	Binary	number
 expression	9	40	12	Binary	boolean
-expression	10	47	18	Call	i32
-expression	11	48	1	Binary	i32
-expression	12	49	1	Binary	i32
-expression	13	50	1	Binary	i32
-expression	14	50	10	Unary	i32
-expression	15	51	1	Binary	i32
-expression	16	52	1	Binary	i32
-expression	17	53	1	Binary	i32
-expression	18	54	30	Binary	i64
-expression	19	54	41	Unary	number
+expression	10	48	1	Binary	i32
+expression	11	49	1	Binary	i32
+expression	12	50	1	Binary	i32
+expression	13	50	10	Unary	i32
+expression	14	51	1	Binary	i32
+expression	15	52	1	Binary	i32
+expression	16	53	1	Binary	i32
+expression	17	54	30	Binary	i64
+expression	18	54	41	Unary	number
 signatures	3
 signature	0	6	1	"show"	Unknown	[("a", Unknown), ("b", Unknown)]
 signature	1	27	1	"hash"	Unknown	[("n", Unknown), ("h", Unknown)]

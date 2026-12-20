@@ -3,7 +3,8 @@ module State = Typing_state
 
 let numeric_shape (known : known) = match known with (Declared shape | Plain shape) when Typing_shapes.is_numeric shape -> Some shape | _ -> None
 
-let literal_written (state : State.t) ~variable ~local ~text ~at typed =
+let literal_written (state : State.t) ~variable ~local ~text ~at ~is_bitwise typed =
+  Hashtbl.replace state.literal_bitwise variable (is_bitwise && Option.value ~default:true (Hashtbl.find_opt state.literal_bitwise variable));
   let outer_target = state.literal_target in
   state.literal_target <- Some variable;
   let known = typed () in

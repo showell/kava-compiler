@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	12	type: `acc << 1` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`
+refused	typing	6	12	type: `acc << 1 ^ i >>> 1` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `toI32(...)`

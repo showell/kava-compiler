@@ -416,6 +416,9 @@ let () =
   same "a template literal compared with a number is refused" (outcome (typed "  print_line(`${`${n}` !== 1}`);\n"))
     "kava: type: `a template !== 1` compares string and number: convert one (`String(1)`) (line 2, column 24)";
   same "near miss: in untyped code, the comparison is JavaScript's" (outcome "print_line(`${\"1\" === 1}`);\n") "ok";
+  same "a literal local written only by bitwise answers is an i32" (outcome "let flags = 0;\nflags |= 4;\nflags &= ~1;\nprint_line(`${flags}`);\n") "ok";
+  same "near miss: a bitwise read alone gives no i32" (outcome "let y = 1;\ny = y * 2;\nprint_line(`${y | 0}`);\n")
+    "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
   same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
   same "near miss: in untyped code, its length is JavaScript's" (outcome "print_line(`${\"abc\".length + 0.5}`);\n") "ok";

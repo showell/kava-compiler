@@ -1133,7 +1133,15 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
         let known = kept_value () in
         Typing_locals.inferred_written state ~local ~variable ~shape ~known ~text:written_text ~at;
         known
-      | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:written_text ~at kept_value
+      | `Starts_as_literal ->
+        let is_bitwise : bool =
+          match (operator, value) with
+          | Combine combined, _ -> is_bitwise combined
+          | Set, Binary { operator = written; _ } -> is_bitwise written
+          | Set, Unary { operator = Bit_not; _ } -> true
+          | _ -> false
+        in
+        Typing_locals.literal_written state ~variable ~local ~text:written_text ~at ~is_bitwise kept_value
       | `Free -> kept_value ()
       | `Unwritable -> free state value)) in
     state.narrowed <- Typing_narrowing.killed state.narrowed variable;
@@ -1155,7 +1163,7 @@ and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_
     | `Held shape | `Inferred shape ->
       if Typing_shapes.is_numeric shape then ignore (stepped (Want shape)) else State.refused state at (Typing_texts.step_refusal ~text:stepped_text ~local shape);
       Declared shape
-    | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:stepped_text ~at (fun () -> stepped Free)
+    | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:stepped_text ~at ~is_bitwise:false (fun () -> stepped Free)
     | `Free -> stepped Free
     | `Unwritable -> unknown (Named local) Typeless)
   | To_name (local, _, _) -> unknown (Named local) Declared_nowhere
