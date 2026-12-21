@@ -17,6 +17,7 @@
 -- runs roc-apps' site/check_kava_pages.mjs, which loads each page in headless
 -- Chromium and fails unless it draws cleanly. Committing roc-apps and
 -- deploying (roc-apps' site/deploy.shale) are the next steps, by hand.
+-- on demand: to publish the demo pages to roc.lynrummy.com.
 
 const WHO = "scripts/publish_pages.shale"
 const SITE = "repos:roc-apps"
