@@ -1,8 +1,8 @@
 kava-proved 1
 traps	6
-trap	0	4	44	Kept	number
+trap	0	4	45	Kept	number
 trap	1	4	17	Converted(i64)	i64
-trap	2	6	29	Overflow	i64
+trap	2	6	30	Overflow	i64
 trap	3	6	17	Divided	i64
 trap	4	7	27	Overflow	i64
 trap	5	7	46	Overflow	i64
@@ -13,14 +13,14 @@ binding	1	3	7	i64
 binding	2	4	7	i64
 binding	3	6	11	i64
 expressions	11
-expression	0	4	22	Call	i64
-expression	1	4	33	Call	number
-expression	2	4	43	Call	number
-expression	3	4	52	Call	number
-expression	4	4	55	Member	i64
+expression	0	4	23	Call	i64
+expression	1	4	34	Call	number
+expression	2	4	44	Call	number
+expression	3	4	54	Call	number
+expression	4	4	57	Member	i64
 expression	5	5	13	Binary	boolean
-expression	6	6	25	Call	i64
-expression	7	6	29	Binary	i64
+expression	6	6	26	Call	i64
+expression	7	6	30	Binary	i64
 expression	8	7	13	Binary	boolean
 expression	9	7	27	Binary	i64
 expression	10	7	46	Binary	i64

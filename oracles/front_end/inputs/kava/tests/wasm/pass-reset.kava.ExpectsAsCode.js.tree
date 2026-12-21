@@ -1072,7 +1072,7 @@ a	431	3	71	12
 n	428	statements	Return
 n	436	1	Call
 n	437	1	Name
-a	438	1	toNumber
+a	438	1	to_number
 a	438	2	Undeclared
 a	438	3	72	10
 n	437	2	Single
@@ -1080,10 +1080,10 @@ n	439	1	Member
 n	440	1	Name
 a	441	1	a
 a	441	2	Local	0	0
-a	441	3	72	19
+a	441	3	72	20
 a	440	2	length
-a	440	3	72	20
-a	437	3	72	18
+a	440	3	72	21
+a	437	3	72	19
 a	428	capture	CapturesNothing
 a	428	form	Ordinary
 a	428	at	70	1
@@ -1512,7 +1512,7 @@ a	610	2	Local	2	1
 a	610	3	100	9
 n	609	3	Call
 n	611	1	Name
-a	612	1	toNumber
+a	612	1	to_number
 a	612	2	Undeclared
 a	612	3	100	13
 n	611	2	Single
@@ -1520,10 +1520,10 @@ n	613	1	Member
 n	614	1	Name
 a	615	1	w
 a	615	2	Local	0	0
-a	615	3	100	22
+a	615	3	100	23
 a	614	2	length
-a	614	3	100	23
-a	611	3	100	21
+a	614	3	100	24
+a	611	3	100	22
 a	609	4	100	11
 a	607	4	100	5
 n	597	scoping	Scoped

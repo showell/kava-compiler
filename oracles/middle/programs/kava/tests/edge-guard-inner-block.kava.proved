@@ -5,7 +5,7 @@ declared-fields	0
 bindings	1
 binding	0	4	15	i32
 expressions	3
-expression	0	4	45	Call	i32
+expression	0	4	46	Call	i32
 expression	1	7	27	Binary	string
 expression	2	10	14	Call	i32
 signatures	4

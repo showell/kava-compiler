@@ -141,8 +141,8 @@ checked_edits	82	{start=2244, end=2249, text=""}
 checked_edits	83	{start=2254, end=2254, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (contracts.kava, line 64)\");"}
 checked_edits	84	{start=2264, end=2269, text=""}
 checked_edits	85	{start=2274, end=2274, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (contracts.kava, line 65)\");"}
-checked_edits	86	{start=2352, end=2358, text="{ const result ="}
-checked_edits	87	{start=2363, end=2363, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts.kava, line 63)\"); return result; }"}
+checked_edits	86	{start=2353, end=2359, text="{ const result ="}
+checked_edits	87	{start=2364, end=2364, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts.kava, line 63)\"); return result; }"}
 body_wraps	0
 uses	155
 uses	0	{name="clamp", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -280,8 +280,8 @@ uses	131	{name="sum", index=478, line=67, column=5, role=Updated, code=Ordinary}
 uses	132	{name="digit16", index=480, line=67, column=12, role=Read, code=Ordinary}
 uses	133	{name="v", index=482, line=67, column=20, role=Read, code=Ordinary}
 uses	134	{name="v", index=487, line=68, column=5, role=Assigned, code=Ordinary}
-uses	135	{name="divTrunc", index=489, line=68, column=9, role=Read, code=Ordinary}
-uses	136	{name="v", index=491, line=68, column=18, role=Read, code=Ordinary}
+uses	135	{name="div_trunc", index=489, line=68, column=9, role=Read, code=Ordinary}
+uses	136	{name="v", index=491, line=68, column=19, role=Read, code=Ordinary}
 uses	137	{name="sum", index=498, line=70, column=10, role=Read, code=Ordinary}
 uses	138	{name="print_line", index=501, line=73, column=1, role=Read, code=Ordinary}
 uses	139	{name="clamp", index=504, line=73, column=15, role=Read, code=Ordinary}

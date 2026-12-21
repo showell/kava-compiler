@@ -4,36 +4,36 @@ strip_edits	12
 strip_edits	0	{start=304, end=311, text=""}
 strip_edits	1	{start=312, end=317, text=""}
 strip_edits	2	{start=317, end=340, text=""}
-strip_edits	3	{start=389, end=394, text=""}
-strip_edits	4	{start=412, end=417, text=""}
-strip_edits	5	{start=465, end=534, text=""}
-strip_edits	6	{start=554, end=561, text=""}
-strip_edits	7	{start=562, end=567, text=""}
-strip_edits	8	{start=567, end=590, text=""}
-strip_edits	9	{start=640, end=645, text=""}
-strip_edits	10	{start=663, end=668, text=""}
-strip_edits	11	{start=717, end=786, text=""}
+strip_edits	3	{start=390, end=395, text=""}
+strip_edits	4	{start=413, end=418, text=""}
+strip_edits	5	{start=466, end=535, text=""}
+strip_edits	6	{start=555, end=562, text=""}
+strip_edits	7	{start=563, end=568, text=""}
+strip_edits	8	{start=568, end=591, text=""}
+strip_edits	9	{start=642, end=647, text=""}
+strip_edits	10	{start=665, end=670, text=""}
+strip_edits	11	{start=719, end=788, text=""}
 checked_edits	20
 checked_edits	0	{start=304, end=311, text=""}
 checked_edits	1	{start=312, end=317, text=""}
 checked_edits	2	{start=318, end=318, text="/* "}
 checked_edits	3	{start=340, end=340, text=" */"}
-checked_edits	4	{start=389, end=394, text=""}
-checked_edits	5	{start=399, end=399, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (divided.kava, line 7)\");"}
-checked_edits	6	{start=412, end=417, text=""}
-checked_edits	7	{start=452, end=458, text="{ const result ="}
-checked_edits	8	{start=461, end=461, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (divided.kava, line 5)\"); return result; }"}
-checked_edits	9	{start=465, end=476, text="function $kava_size_halved"}
-checked_edits	10	{start=554, end=561, text=""}
-checked_edits	11	{start=562, end=567, text=""}
-checked_edits	12	{start=568, end=568, text="/* "}
-checked_edits	13	{start=590, end=590, text=" */"}
-checked_edits	14	{start=640, end=645, text=""}
-checked_edits	15	{start=650, end=650, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (divided.kava, line 18)\");"}
-checked_edits	16	{start=663, end=668, text=""}
-checked_edits	17	{start=704, end=710, text="{ const result ="}
-checked_edits	18	{start=713, end=713, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (divided.kava, line 16)\"); return result; }"}
-checked_edits	19	{start=717, end=728, text="function $kava_size_thirds"}
+checked_edits	4	{start=390, end=395, text=""}
+checked_edits	5	{start=400, end=400, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (divided.kava, line 7)\");"}
+checked_edits	6	{start=413, end=418, text=""}
+checked_edits	7	{start=453, end=459, text="{ const result ="}
+checked_edits	8	{start=462, end=462, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (divided.kava, line 5)\"); return result; }"}
+checked_edits	9	{start=466, end=477, text="function $kava_size_halved"}
+checked_edits	10	{start=555, end=562, text=""}
+checked_edits	11	{start=563, end=568, text=""}
+checked_edits	12	{start=569, end=569, text="/* "}
+checked_edits	13	{start=591, end=591, text=" */"}
+checked_edits	14	{start=642, end=647, text=""}
+checked_edits	15	{start=652, end=652, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (divided.kava, line 18)\");"}
+checked_edits	16	{start=665, end=670, text=""}
+checked_edits	17	{start=706, end=712, text="{ const result ="}
+checked_edits	18	{start=715, end=715, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (divided.kava, line 16)\"); return result; }"}
+checked_edits	19	{start=719, end=730, text="function $kava_size_thirds"}
 body_wraps	0
 uses	51
 uses	0	{name="halved", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -41,9 +41,9 @@ uses	1	{name="xs", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=5, column=45, role=Read, code=Clausal}
 uses	3	{name="length", index=16, line=5, column=48, role=Field, code=Clausal}
 uses	4	{name="half", index=20, line=6, column=9, role=Bound, code=Ordinary}
-uses	5	{name="divTrunc", index=22, line=6, column=16, role=Read, code=Ordinary}
-uses	6	{name="xs", index=24, line=6, column=25, role=Read, code=Ordinary}
-uses	7	{name="length", index=26, line=6, column=28, role=Field, code=Ordinary}
+uses	5	{name="div_trunc", index=22, line=6, column=16, role=Read, code=Ordinary}
+uses	6	{name="xs", index=24, line=6, column=26, role=Read, code=Ordinary}
+uses	7	{name="length", index=26, line=6, column=29, role=Field, code=Ordinary}
 uses	8	{name="s", index=32, line=7, column=7, role=Bound, code=Ordinary}
 uses	9	{name="i", index=41, line=8, column=12, role=Bound, code=Ordinary}
 uses	10	{name="i", index=47, line=8, column=24, role=Read, code=Ordinary}
@@ -65,9 +65,9 @@ uses	25	{name="xs", index=97, line=16, column=17, role=Bound, code=Ordinary}
 uses	26	{name="xs", index=108, line=16, column=45, role=Read, code=Clausal}
 uses	27	{name="length", index=110, line=16, column=48, role=Field, code=Clausal}
 uses	28	{name="third", index=114, line=17, column=9, role=Bound, code=Ordinary}
-uses	29	{name="divFloor", index=116, line=17, column=17, role=Read, code=Ordinary}
-uses	30	{name="xs", index=118, line=17, column=26, role=Read, code=Ordinary}
-uses	31	{name="length", index=120, line=17, column=29, role=Field, code=Ordinary}
+uses	29	{name="div_floor", index=116, line=17, column=17, role=Read, code=Ordinary}
+uses	30	{name="xs", index=118, line=17, column=27, role=Read, code=Ordinary}
+uses	31	{name="length", index=120, line=17, column=30, role=Field, code=Ordinary}
 uses	32	{name="s", index=126, line=18, column=7, role=Bound, code=Ordinary}
 uses	33	{name="i", index=135, line=19, column=12, role=Bound, code=Ordinary}
 uses	34	{name="i", index=141, line=19, column=24, role=Read, code=Ordinary}
@@ -111,8 +111,8 @@ sites	1	{index=75, kind=Called("from")}
 sites	2	{index=148, kind=Grown("s")}
 sites	3	{index=169, kind=Called("from")}
 cost_claims	2
-cost_claims	0	{name="halved", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=5, column=33}, body=Framed({open=342, close=462}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="thirds", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=105, line=16, column=33}, body=Framed({open=592, close=714}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=16, index=97}], result_said=true, bound_to=""}
+cost_claims	0	{name="halved", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=5, column=33}, body=Framed({open=342, close=463}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="thirds", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=105, line=16, column=33}, body=Framed({open=593, close=716}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=16, index=97}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"halved"

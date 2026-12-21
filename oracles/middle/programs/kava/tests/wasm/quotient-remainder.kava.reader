@@ -5,38 +5,38 @@ strip_edits	0	{start=517, end=522, text=""}
 strip_edits	1	{start=530, end=537, text=""}
 strip_edits	2	{start=538, end=546, text=""}
 strip_edits	3	{start=558, end=566, text=""}
-strip_edits	4	{start=680, end=685, text=""}
-strip_edits	5	{start=688, end=693, text=""}
-strip_edits	6	{start=694, end=699, text=""}
-strip_edits	7	{start=787, end=792, text=""}
-strip_edits	8	{start=795, end=800, text=""}
-strip_edits	9	{start=801, end=806, text=""}
-strip_edits	10	{start=851, end=857, text=""}
-strip_edits	11	{start=874, end=881, text=""}
-strip_edits	12	{start=1196, end=1204, text=""}
+strip_edits	4	{start=681, end=686, text=""}
+strip_edits	5	{start=689, end=694, text=""}
+strip_edits	6	{start=695, end=700, text=""}
+strip_edits	7	{start=791, end=796, text=""}
+strip_edits	8	{start=799, end=804, text=""}
+strip_edits	9	{start=805, end=810, text=""}
+strip_edits	10	{start=856, end=862, text=""}
+strip_edits	11	{start=879, end=886, text=""}
+strip_edits	12	{start=1201, end=1209, text=""}
 checked_edits	22
 checked_edits	0	{start=517, end=522, text=""}
 checked_edits	1	{start=530, end=537, text=""}
 checked_edits	2	{start=538, end=546, text=""}
 checked_edits	3	{start=558, end=566, text=""}
 checked_edits	4	{start=572, end=572, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (quotient-remainder.kava, line 9)\");"}
-checked_edits	5	{start=649, end=655, text="{ const result ="}
-checked_edits	6	{start=660, end=660, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (quotient-remainder.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=680, end=685, text=""}
-checked_edits	8	{start=688, end=693, text=""}
-checked_edits	9	{start=694, end=699, text=""}
-checked_edits	10	{start=704, end=710, text="{ const result ="}
-checked_edits	11	{start=767, end=767, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 13)\"); return result; }"}
-checked_edits	12	{start=787, end=792, text=""}
-checked_edits	13	{start=795, end=800, text=""}
-checked_edits	14	{start=801, end=806, text=""}
-checked_edits	15	{start=811, end=817, text="{ const result ="}
-checked_edits	16	{start=833, end=833, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 16)\"); return result; }"}
-checked_edits	17	{start=851, end=857, text=""}
-checked_edits	18	{start=874, end=881, text=""}
-checked_edits	19	{start=910, end=910, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (quotient-remainder.kava, line 20)\");"}
-checked_edits	20	{start=1196, end=1204, text=""}
-checked_edits	21	{start=1211, end=1211, text=" if (!(typeof d === \"number\")) $kava_fail(\"kava: type d: number failed (quotient-remainder.kava, line 24)\");"}
+checked_edits	5	{start=650, end=656, text="{ const result ="}
+checked_edits	6	{start=661, end=661, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (quotient-remainder.kava, line 8)\"); return result; }"}
+checked_edits	7	{start=681, end=686, text=""}
+checked_edits	8	{start=689, end=694, text=""}
+checked_edits	9	{start=695, end=700, text=""}
+checked_edits	10	{start=705, end=711, text="{ const result ="}
+checked_edits	11	{start=771, end=771, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 13)\"); return result; }"}
+checked_edits	12	{start=791, end=796, text=""}
+checked_edits	13	{start=799, end=804, text=""}
+checked_edits	14	{start=805, end=810, text=""}
+checked_edits	15	{start=815, end=821, text="{ const result ="}
+checked_edits	16	{start=838, end=838, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 16)\"); return result; }"}
+checked_edits	17	{start=856, end=862, text=""}
+checked_edits	18	{start=879, end=886, text=""}
+checked_edits	19	{start=915, end=915, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (quotient-remainder.kava, line 20)\");"}
+checked_edits	20	{start=1201, end=1209, text=""}
+checked_edits	21	{start=1216, end=1216, text=" if (!(typeof d === \"number\")) $kava_fail(\"kava: type d: number failed (quotient-remainder.kava, line 24)\");"}
 body_wraps	0
 uses	53
 uses	0	{name="digits", index=1, line=8, column=10, role=Bound, code=Ordinary}
@@ -47,26 +47,26 @@ uses	4	{name="place", index=26, line=10, column=14, role=Bound, code=Ordinary}
 uses	5	{name="places", index=28, line=10, column=23, role=Read, code=Ordinary}
 uses	6	{name="out", index=30, line=10, column=31, role=Assigned, code=Ordinary}
 uses	7	{name="out", index=32, line=10, column=37, role=Read, code=Ordinary}
-uses	8	{name="divTrunc", index=37, line=10, column=50, role=Read, code=Ordinary}
-uses	9	{name="n", index=39, line=10, column=59, role=Read, code=Ordinary}
-uses	10	{name="place", index=41, line=10, column=62, role=Read, code=Ordinary}
+uses	8	{name="div_trunc", index=37, line=10, column=50, role=Read, code=Ordinary}
+uses	9	{name="n", index=39, line=10, column=60, role=Read, code=Ordinary}
+uses	10	{name="place", index=41, line=10, column=63, role=Read, code=Ordinary}
 uses	11	{name="out", index=48, line=11, column=10, role=Read, code=Ordinary}
 uses	12	{name="floors", index=52, line=13, column=10, role=Bound, code=Ordinary}
 uses	13	{name="n", index=54, line=13, column=17, role=Bound, code=Ordinary}
 uses	14	{name="d", index=58, line=13, column=25, role=Bound, code=Ordinary}
-uses	15	{name="divFloor", index=67, line=14, column=11, role=Read, code=Ordinary}
-uses	16	{name="n", index=69, line=14, column=20, role=Read, code=Ordinary}
-uses	17	{name="d", index=71, line=14, column=23, role=Read, code=Ordinary}
-uses	18	{name="divTrunc", index=79, line=14, column=38, role=Read, code=Ordinary}
-uses	19	{name="divTrunc", index=81, line=14, column=47, role=Read, code=Ordinary}
-uses	20	{name="n", index=83, line=14, column=56, role=Read, code=Ordinary}
-uses	21	{name="d", index=85, line=14, column=59, role=Read, code=Ordinary}
+uses	15	{name="div_floor", index=67, line=14, column=11, role=Read, code=Ordinary}
+uses	16	{name="n", index=69, line=14, column=21, role=Read, code=Ordinary}
+uses	17	{name="d", index=71, line=14, column=24, role=Read, code=Ordinary}
+uses	18	{name="div_trunc", index=79, line=14, column=39, role=Read, code=Ordinary}
+uses	19	{name="div_trunc", index=81, line=14, column=49, role=Read, code=Ordinary}
+uses	20	{name="n", index=83, line=14, column=59, role=Read, code=Ordinary}
+uses	21	{name="d", index=85, line=14, column=62, role=Read, code=Ordinary}
 uses	22	{name="halves", index=93, line=16, column=10, role=Bound, code=Ordinary}
 uses	23	{name="n", index=95, line=16, column=17, role=Bound, code=Ordinary}
 uses	24	{name="d", index=99, line=16, column=25, role=Bound, code=Ordinary}
-uses	25	{name="divTrunc", index=107, line=17, column=10, role=Read, code=Ordinary}
-uses	26	{name="n", index=109, line=17, column=19, role=Read, code=Ordinary}
-uses	27	{name="d", index=111, line=17, column=22, role=Read, code=Ordinary}
+uses	25	{name="div_trunc", index=107, line=17, column=10, role=Read, code=Ordinary}
+uses	26	{name="n", index=109, line=17, column=20, role=Read, code=Ordinary}
+uses	27	{name="d", index=111, line=17, column=23, role=Read, code=Ordinary}
 uses	28	{name="main", index=116, line=19, column=10, role=Bound, code=Ordinary}
 uses	29	{name="places", index=123, line=20, column=9, role=Bound, code=Ordinary}
 uses	30	{name="print_line", index=143, line=21, column=3, role=Read, code=Ordinary}

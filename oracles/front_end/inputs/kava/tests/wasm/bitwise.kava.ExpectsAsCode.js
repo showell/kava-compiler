@@ -11,7 +11,7 @@ function wrap(x        )      {
   if (x !== x || x === Infinity || x === -Infinity) return 0;
   const whole         = Math.trunc(x);
   const u         = whole - Math.floor(whole / 4294967296) * 4294967296;
-  return toI32(u >= 2147483648 ? u - 4294967296 : u);
+  return to_i32(u >= 2147483648 ? u - 4294967296 : u);
 }
 
 function show(x        , y        )       {
@@ -41,8 +41,8 @@ function hash(n     )         {
   let h         = 2166136261;
   let i      = 0;
   while (i < n) {
-    h = toNumber(wrap(h) ^ (i & 255));
-    h = toNumber(wrap(h * 16777619) >>> 0);
+    h = to_number(wrap(h) ^ (i & 255));
+    h = to_number(wrap(h * 16777619) >>> 0);
     i = i + 1;
   }
   return h;
@@ -54,7 +54,7 @@ function bits(x        )      {
   let v      = wrap(x);
   while (v !== 0) {
     count = count + (v & 1);
-    v = toI32(v >>> 1);
+    v = to_i32(v >>> 1);
   }
   return count;
 }

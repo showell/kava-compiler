@@ -11,7 +11,7 @@ n	5	1	Binary
 a	6	1	Multiply
 n	6	2	Call
 n	7	1	Name
-a	8	1	divTrunc
+a	8	1	div_trunc
 a	8	2	Undeclared
 a	8	3	16	10
 n	7	2	Single
@@ -20,20 +20,20 @@ a	10	1	Add
 n	10	2	Name
 a	11	1	amount
 a	11	2	Local	0	0
-a	11	3	16	19
+a	11	3	16	20
 n	10	3	Number
 a	12	1	4049000000000000
 a	12	2	Integer
-a	10	4	16	26
+a	10	4	16	27
 n	7	2	Single
 n	13	1	Number
 a	14	1	4059000000000000
 a	14	2	Integer
-a	7	3	16	18
+a	7	3	16	19
 n	6	3	Number
 a	15	1	4059000000000000
 a	15	2	Integer
-a	6	4	16	37
+a	6	4	16	38
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	15	1
@@ -80,19 +80,19 @@ a	30	3	23	9
 n	28	init	Initialized
 n	31	1	Call
 n	32	1	Name
-a	33	1	divTrunc
+a	33	1	div_trunc
 a	33	2	Undeclared
 a	33	3	23	21
 n	32	2	Single
 n	34	1	Name
 a	35	1	scaled
 a	35	2	Local	0	2
-a	35	3	23	30
+a	35	3	23	31
 n	32	2	Single
 n	36	1	Number
 a	37	1	4059000000000000
 a	37	2	Integer
-a	32	3	23	29
+a	32	3	23	30
 a	28	at	23	9
 n	17	statements	If
 n	38	1	Binary

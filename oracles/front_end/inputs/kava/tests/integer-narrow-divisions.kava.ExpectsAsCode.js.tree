@@ -35,20 +35,20 @@ a	10	names	b
 n	10	statements	Return
 n	12	1	Call
 n	13	1	Name
-a	14	1	divTrunc
+a	14	1	div_trunc
 a	14	2	Undeclared
 a	14	3	17	10
 n	13	2	Single
 n	15	1	Name
 a	16	1	a
 a	16	2	Local	0	0
-a	16	3	17	19
+a	16	3	17	20
 n	13	2	Single
 n	17	1	Name
 a	18	1	b
 a	18	2	Local	0	1
-a	18	3	17	22
-a	13	3	17	18
+a	18	3	17	23
+a	13	3	17	19
 a	10	capture	CapturesNothing
 a	10	form	Ordinary
 a	10	at	16	1
@@ -64,20 +64,20 @@ a	20	names	b
 n	20	statements	Return
 n	22	1	Call
 n	23	1	Name
-a	24	1	divFloor
+a	24	1	div_floor
 a	24	2	Undeclared
 a	24	3	20	10
 n	23	2	Single
 n	25	1	Name
 a	26	1	a
 a	26	2	Local	0	0
-a	26	3	20	19
+a	26	3	20	20
 n	23	2	Single
 n	27	1	Name
 a	28	1	b
 a	28	2	Local	0	1
-a	28	3	20	22
-a	23	3	20	18
+a	28	3	20	23
+a	23	3	20	19
 a	20	capture	CapturesNothing
 a	20	form	Ordinary
 a	20	at	19	1
@@ -117,20 +117,20 @@ a	37	names	b
 n	37	statements	Return
 n	39	1	Call
 n	40	1	Name
-a	41	1	divTrunc
+a	41	1	div_trunc
 a	41	2	Undeclared
 a	41	3	26	10
 n	40	2	Single
 n	42	1	Name
 a	43	1	a
 a	43	2	Local	0	0
-a	43	3	26	19
+a	43	3	26	20
 n	40	2	Single
 n	44	1	Name
 a	45	1	b
 a	45	2	Local	0	1
-a	45	3	26	22
-a	40	3	26	18
+a	45	3	26	23
+a	40	3	26	19
 a	37	capture	CapturesNothing
 a	37	form	Ordinary
 a	37	at	25	1
@@ -170,20 +170,20 @@ a	54	names	b
 n	54	statements	Return
 n	56	1	Call
 n	57	1	Name
-a	58	1	divTrunc
+a	58	1	div_trunc
 a	58	2	Undeclared
 a	58	3	32	10
 n	57	2	Single
 n	59	1	Name
 a	60	1	a
 a	60	2	Local	0	0
-a	60	3	32	19
+a	60	3	32	20
 n	57	2	Single
 n	61	1	Name
 a	62	1	b
 a	62	2	Local	0	1
-a	62	3	32	22
-a	57	3	32	18
+a	62	3	32	23
+a	57	3	32	19
 a	54	capture	CapturesNothing
 a	54	form	Ordinary
 a	54	at	31	1
@@ -223,20 +223,20 @@ a	71	names	b
 n	71	statements	Return
 n	73	1	Call
 n	74	1	Name
-a	75	1	divTrunc
+a	75	1	div_trunc
 a	75	2	Undeclared
 a	75	3	38	10
 n	74	2	Single
 n	76	1	Name
 a	77	1	a
 a	77	2	Local	0	0
-a	77	3	38	19
+a	77	3	38	20
 n	74	2	Single
 n	78	1	Name
 a	79	1	b
 a	79	2	Local	0	1
-a	79	3	38	22
-a	74	3	38	18
+a	79	3	38	23
+a	74	3	38	19
 a	71	capture	CapturesNothing
 a	71	form	Ordinary
 a	71	at	37	1
@@ -343,20 +343,20 @@ a	115	names	b
 n	115	statements	Return
 n	117	1	Call
 n	118	1	Name
-a	119	1	divTrunc
+a	119	1	div_trunc
 a	119	2	Undeclared
 a	119	3	46	10
 n	118	2	Single
 n	120	1	Name
 a	121	1	a
 a	121	2	Local	0	0
-a	121	3	46	19
+a	121	3	46	20
 n	118	2	Single
 n	122	1	Name
 a	123	1	b
 a	123	2	Local	0	1
-a	123	3	46	22
-a	118	3	46	18
+a	123	3	46	23
+a	118	3	46	19
 a	115	capture	CapturesNothing
 a	115	form	Ordinary
 a	115	at	45	1
@@ -434,23 +434,23 @@ n	151	3	Binary
 a	153	1	Remainder
 n	153	2	Call
 n	154	1	Name
-a	155	1	divTrunc
+a	155	1	div_trunc
 a	155	2	Undeclared
 a	155	3	52	53
 n	154	2	Single
 n	156	1	Name
 a	157	1	i
 a	157	2	Local	0	0
-a	157	3	52	62
+a	157	3	52	63
 n	154	2	Single
 n	158	1	Number
 a	159	1	4008000000000000
 a	159	2	Integer
-a	154	3	52	61
+a	154	3	52	62
 n	153	3	Number
 a	160	1	4010000000000000
 a	160	2	Integer
-a	153	4	52	68
+a	153	4	52	69
 a	151	4	52	50
 a	149	4	52	36
 a	134	capture	CapturesNothing

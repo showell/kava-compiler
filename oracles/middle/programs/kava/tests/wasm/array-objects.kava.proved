@@ -3,8 +3,8 @@ traps	7
 trap	0	31	5	Stepped(Increment)	i64
 trap	1	37	30	Stepped(Increment)	i32
 trap	2	37	49	Kept	number
-trap	3	37	73	Overflow	i32
-trap	4	37	62	Kept	number
+trap	3	37	75	Overflow	i32
+trap	4	37	63	Kept	number
 trap	5	39	1	Stored	-
 trap	6	40	1	Stored	-
 declared-fields	0
@@ -51,9 +51,9 @@ expression	15	37	24	Binary	boolean
 expression	16	37	30	Step	i32
 expression	17	37	42	Call	i64
 expression	18	37	48	Call	Record([("x", number), ("y", number)])
-expression	19	37	57	Call	number
-expression	20	37	70	Call	number
-expression	21	37	73	Binary	i32
+expression	19	37	58	Call	number
+expression	20	37	72	Call	number
+expression	21	37	75	Binary	i32
 expression	22	38	17	Member	i64
 expression	23	38	30	Call	Record([("x", number), ("y", number)])
 expression	24	38	37	Member	number

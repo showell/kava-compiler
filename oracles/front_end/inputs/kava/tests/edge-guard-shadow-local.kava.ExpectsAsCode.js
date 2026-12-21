@@ -4,7 +4,7 @@
 // the checked run failed "kava: type n: i32 failed" where node runs it.
 // The near misses that stay guarded: edge-guard-inner-block.kava and
 // edge-guard-plain.kava.
-function half(n     )      { return divTrunc(n, 2); }
+function half(n     )      { return div_trunc(n, 2); }
 function untyped() {
   const half = (s) => s + "!";
   return half("x");

@@ -11,7 +11,7 @@ function wide(x        , y        )         {
 }
 function widened(n     )         {
   let last         = 0;
-  for (let i      = 0; i < n; ++i) last = wide(toNumber(i) + 46339, toNumber(i) + 46339);
+  for (let i      = 0; i < n; ++i) last = wide(to_number(i) + 46339, to_number(i) + 46339);
   return last;
 }
 function go(n     )      {

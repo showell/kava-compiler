@@ -3,7 +3,7 @@ traps	4
 trap	0	4	23	Compound("+=")	i64
 trap	1	13	14	Kept	number
 trap	2	16	10	Converted(i64)	i64
-trap	3	16	19	Overflow	i64
+trap	3	16	20	Overflow	i64
 declared-fields	0
 bindings	7
 binding	0	2	16	Items(i64)
@@ -18,12 +18,12 @@ expression	0	4	23	Binary	i64
 expression	1	12	29	Binary	boolean
 expression	2	12	41	Step	number
 expression	3	13	11	Binary	boolean
-expression	4	13	22	Call	number
-expression	5	13	25	Member	i64
+expression	4	13	23	Call	number
+expression	5	13	26	Member	i64
 expression	6	14	5	Binary	number
-expression	7	16	15	Call	i64
-expression	8	16	19	Binary	i64
-expression	9	16	23	Member	i64
+expression	7	16	16	Call	i64
+expression	8	16	20	Binary	i64
+expression	9	16	24	Member	i64
 expression	10	22	19	Call	i64
 expression	11	22	20	ArrayLit	Items(i64)
 expression	12	22	28	ArrayLit	Items(i64)

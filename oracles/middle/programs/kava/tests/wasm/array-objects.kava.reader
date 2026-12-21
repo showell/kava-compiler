@@ -20,10 +20,10 @@ strip_edits	15	{start=952, end=978, text=""}
 strip_edits	16	{start=988, end=993, text=""}
 strip_edits	17	{start=1099, end=1127, text=""}
 strip_edits	18	{start=1144, end=1149, text=""}
-strip_edits	19	{start=1437, end=1465, text=""}
-strip_edits	20	{start=1569, end=1597, text=""}
-strip_edits	21	{start=1769, end=1835, text=""}
-strip_edits	22	{start=1995, end=2003, text=""}
+strip_edits	19	{start=1439, end=1467, text=""}
+strip_edits	20	{start=1571, end=1599, text=""}
+strip_edits	21	{start=1771, end=1837, text=""}
+strip_edits	22	{start=1997, end=2005, text=""}
 checked_edits	43
 checked_edits	0	{start=364, end=372, text=""}
 checked_edits	1	{start=375, end=383, text=""}
@@ -60,14 +60,14 @@ checked_edits	31	{start=1087, end=1087, text=" if (!(($kava_is_record(result, [\
 checked_edits	32	{start=1099, end=1127, text=""}
 checked_edits	33	{start=1133, end=1133, text=" if (!((Array.isArray(ps) && ps.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type ps: { x: number, y: number }[] failed (array-objects.kava, line 36)\");"}
 checked_edits	34	{start=1144, end=1149, text=""}
-checked_edits	35	{start=1437, end=1465, text=""}
-checked_edits	36	{start=1485, end=1485, text=" if (!((Array.isArray(qs) && qs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type qs: { x: number, y: number }[] failed (array-objects.kava, line 42)\");"}
-checked_edits	37	{start=1569, end=1597, text=""}
-checked_edits	38	{start=1627, end=1627, text=" if (!((Array.isArray(pair) && pair.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type pair: { x: number, y: number }[] failed (array-objects.kava, line 44)\");"}
-checked_edits	39	{start=1769, end=1835, text=""}
-checked_edits	40	{start=1876, end=1876, text=" if (!(($kava_is_record(scene, [\"name\", \"points\", \"count\"]) && typeof scene.name === \"string\" && (Array.isArray(scene.points) && scene.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))) && $kava_is_i32(scene.count)))) $kava_fail(\"kava: type scene: { name: string, points: { x: number, y: number }[], count: i32 } failed (array-objects.kava, line 47)\");"}
-checked_edits	41	{start=1995, end=2003, text=""}
-checked_edits	42	{start=2008, end=2008, text=" if (!(typeof last === \"number\")) $kava_fail(\"kava: type last: number failed (array-objects.kava, line 50)\");"}
+checked_edits	35	{start=1439, end=1467, text=""}
+checked_edits	36	{start=1487, end=1487, text=" if (!((Array.isArray(qs) && qs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type qs: { x: number, y: number }[] failed (array-objects.kava, line 42)\");"}
+checked_edits	37	{start=1571, end=1599, text=""}
+checked_edits	38	{start=1629, end=1629, text=" if (!((Array.isArray(pair) && pair.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type pair: { x: number, y: number }[] failed (array-objects.kava, line 44)\");"}
+checked_edits	39	{start=1771, end=1837, text=""}
+checked_edits	40	{start=1878, end=1878, text=" if (!(($kava_is_record(scene, [\"name\", \"points\", \"count\"]) && typeof scene.name === \"string\" && (Array.isArray(scene.points) && scene.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))) && $kava_is_i32(scene.count)))) $kava_fail(\"kava: type scene: { name: string, points: { x: number, y: number }[], count: i32 } failed (array-objects.kava, line 47)\");"}
+checked_edits	41	{start=1997, end=2005, text=""}
+checked_edits	42	{start=2010, end=2010, text=" if (!(typeof last === \"number\")) $kava_fail(\"kava: type last: number failed (array-objects.kava, line 50)\");"}
 body_wraps	0
 uses	151
 uses	0	{name="point", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -125,11 +125,11 @@ uses	51	{name="i", index=315, line=37, column=32, role=Updated, code=Ordinary}
 uses	52	{name="ps", index=317, line=37, column=35, role=Read, code=Ordinary}
 uses	53	{name="push", index=319, line=37, column=38, role=Field, code=Ordinary}
 uses	54	{name="point", index=321, line=37, column=43, role=Read, code=Ordinary}
-uses	55	{name="toNumber", index=323, line=37, column=49, role=Read, code=Ordinary}
-uses	56	{name="i", index=325, line=37, column=58, role=Read, code=Ordinary}
-uses	57	{name="toNumber", index=328, line=37, column=62, role=Read, code=Ordinary}
-uses	58	{name="i", index=330, line=37, column=71, role=Read, code=Ordinary}
-uses	59	{name="i", index=332, line=37, column=75, role=Read, code=Ordinary}
+uses	55	{name="to_number", index=323, line=37, column=49, role=Read, code=Ordinary}
+uses	56	{name="i", index=325, line=37, column=59, role=Read, code=Ordinary}
+uses	57	{name="to_number", index=328, line=37, column=63, role=Read, code=Ordinary}
+uses	58	{name="i", index=330, line=37, column=73, role=Read, code=Ordinary}
+uses	59	{name="i", index=332, line=37, column=77, role=Read, code=Ordinary}
 uses	60	{name="print_line", index=337, line=38, column=1, role=Read, code=Ordinary}
 uses	61	{name="ps", index=340, line=38, column=15, role=Read, code=Ordinary}
 uses	62	{name="length", index=342, line=38, column=18, role=Field, code=Ordinary}

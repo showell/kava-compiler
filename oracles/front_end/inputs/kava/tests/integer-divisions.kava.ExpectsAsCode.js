@@ -10,19 +10,19 @@ function rem(a     , b     )      {
   return a % b;
 }
 function quotient(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function floor(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function rem32(a     , b     )      {
   return a % b;
 }
 function quotient32(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function floor32(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function row(a     , b     )       {
   print_line(`${a} ${b} ${rem(a, b)} ${quotient(a, b)} ${floor(a, b)}`);
@@ -35,8 +35,8 @@ const pairs        = [7, 2, -7, 2, 7, -2, -7, -2, 6, 3, -6, 3, 6, -3, -6, -3, 0,
 let k      = 0;
 while (k + 1 < pairs.length) {
   row(pairs[k], pairs[k + 1]);
-  row32(toI32(pairs[k]), toI32(pairs[k + 1]));
-  print_line(`${pairs[k] % pairs[k + 1]} ${divTrunc(pairs[k], pairs[k + 1])} ${divFloor(pairs[k], pairs[k + 1])}`);
+  row32(to_i32(pairs[k]), to_i32(pairs[k + 1]));
+  print_line(`${pairs[k] % pairs[k + 1]} ${div_trunc(pairs[k], pairs[k + 1])} ${div_floor(pairs[k], pairs[k + 1])}`);
   k = k + 2;
 }
 
@@ -72,7 +72,7 @@ row32(least, most);
 // A literal divisor, the dividend of either sign.
 let walked      = 0;
 for (let i      = -9; i < 10; ++i) {
-  walked = walked * 3 + i % 4 + divTrunc(i, 4) * 5 + divFloor(i, -4) * 7;
+  walked = walked * 3 + i % 4 + div_trunc(i, 4) * 5 + div_floor(i, -4) * 7;
 }
 print_line(`${walked}`);
 

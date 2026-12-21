@@ -1,17 +1,17 @@
 kava-reader 1
 file	"holes-p12_string_key.kava"
 strip_edits	3
-strip_edits	0	{start=233, end=238, text=""}
-strip_edits	1	{start=251, end=258, text=""}
-strip_edits	2	{start=289, end=294, text=""}
+strip_edits	0	{start=234, end=239, text=""}
+strip_edits	1	{start=252, end=259, text=""}
+strip_edits	2	{start=290, end=295, text=""}
 checked_edits	7
-checked_edits	0	{start=233, end=238, text=""}
-checked_edits	1	{start=251, end=258, text=""}
-checked_edits	2	{start=264, end=264, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p12_string_key.kava, line 3)\");"}
-checked_edits	3	{start=289, end=294, text=""}
-checked_edits	4	{start=303, end=303, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p12_string_key.kava, line 5)\");"}
-checked_edits	5	{start=306, end=312, text="{ const result ="}
-checked_edits	6	{start=315, end=315, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p12_string_key.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=234, end=239, text=""}
+checked_edits	1	{start=252, end=259, text=""}
+checked_edits	2	{start=265, end=265, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p12_string_key.kava, line 3)\");"}
+checked_edits	3	{start=290, end=295, text=""}
+checked_edits	4	{start=304, end=304, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p12_string_key.kava, line 5)\");"}
+checked_edits	5	{start=307, end=313, text="{ const result ="}
+checked_edits	6	{start=316, end=316, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p12_string_key.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	8
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}

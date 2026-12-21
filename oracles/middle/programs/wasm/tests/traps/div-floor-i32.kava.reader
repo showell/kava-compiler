@@ -1,23 +1,23 @@
 kava-reader 1
 file	"div-floor-i32.kava"
 strip_edits	3
-strip_edits	0	{start=181, end=186, text=""}
-strip_edits	1	{start=189, end=194, text=""}
-strip_edits	2	{start=195, end=200, text=""}
+strip_edits	0	{start=182, end=187, text=""}
+strip_edits	1	{start=190, end=195, text=""}
+strip_edits	2	{start=196, end=201, text=""}
 checked_edits	5
-checked_edits	0	{start=181, end=186, text=""}
-checked_edits	1	{start=189, end=194, text=""}
-checked_edits	2	{start=195, end=200, text=""}
-checked_edits	3	{start=203, end=209, text="{ const result ="}
-checked_edits	4	{start=225, end=225, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-floor-i32.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=182, end=187, text=""}
+checked_edits	1	{start=190, end=195, text=""}
+checked_edits	2	{start=196, end=201, text=""}
+checked_edits	3	{start=204, end=210, text="{ const result ="}
+checked_edits	4	{start=227, end=227, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-floor-i32.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="d", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=20, role=Bound, code=Ordinary}
-uses	3	{name="divFloor", index=15, line=4, column=42, role=Read, code=Ordinary}
-uses	4	{name="a", index=17, line=4, column=51, role=Read, code=Ordinary}
-uses	5	{name="b", index=19, line=4, column=54, role=Read, code=Ordinary}
+uses	3	{name="div_floor", index=15, line=4, column=42, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=4, column=52, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=4, column=55, role=Read, code=Ordinary}
 uses	6	{name="print_line", index=23, line=5, column=1, role=Read, code=Ordinary}
 uses	7	{name="d", index=26, line=5, column=15, role=Read, code=Ordinary}
 uses	8	{name="d", index=35, line=5, column=37, role=Read, code=Ordinary}

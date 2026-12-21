@@ -5,7 +5,7 @@
                              
 
 function add(      checksum          , text        )       {
-  checksum.sum = checksum.sum + toI32(text.length);
+  checksum.sum = checksum.sum + to_i32(text.length);
 }
 
 const ledgers             = [{ sum: 7 }];

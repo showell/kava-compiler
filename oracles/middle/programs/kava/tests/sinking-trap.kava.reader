@@ -9,12 +9,12 @@ strip_edits	4	{start=551, end=556, text=""}
 strip_edits	5	{start=580, end=585, text=""}
 strip_edits	6	{start=614, end=619, text=""}
 strip_edits	7	{start=683, end=688, text=""}
-strip_edits	8	{start=727, end=732, text=""}
-strip_edits	9	{start=766, end=771, text=""}
-strip_edits	10	{start=828, end=833, text=""}
-strip_edits	11	{start=919, end=924, text=""}
-strip_edits	12	{start=984, end=989, text=""}
-strip_edits	13	{start=1197, end=1202, text=""}
+strip_edits	8	{start=728, end=733, text=""}
+strip_edits	9	{start=767, end=772, text=""}
+strip_edits	10	{start=829, end=834, text=""}
+strip_edits	11	{start=920, end=925, text=""}
+strip_edits	12	{start=985, end=990, text=""}
+strip_edits	13	{start=1198, end=1203, text=""}
 checked_edits	24
 checked_edits	0	{start=497, end=508, text=""}
 checked_edits	1	{start=515, end=520, text=""}
@@ -26,20 +26,20 @@ checked_edits	6	{start=580, end=585, text=""}
 checked_edits	7	{start=601, end=601, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (sinking-trap.kava, line 10)\");"}
 checked_edits	8	{start=614, end=619, text=""}
 checked_edits	9	{start=683, end=688, text=""}
-checked_edits	10	{start=710, end=710, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-trap.kava, line 13)\");"}
-checked_edits	11	{start=727, end=732, text=""}
-checked_edits	12	{start=745, end=745, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-trap.kava, line 14)\");"}
-checked_edits	13	{start=766, end=771, text=""}
-checked_edits	14	{start=828, end=833, text=""}
-checked_edits	15	{start=849, end=849, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-trap.kava, line 16)\");"}
-checked_edits	16	{start=919, end=924, text=""}
-checked_edits	17	{start=955, end=955, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-trap.kava, line 18)\");"}
-checked_edits	18	{start=984, end=989, text=""}
-checked_edits	19	{start=1011, end=1011, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-trap.kava, line 19)\");"}
-checked_edits	20	{start=1170, end=1176, text="{ const result ="}
-checked_edits	21	{start=1183, end=1183, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-trap.kava, line 8)\"); return result; }"}
-checked_edits	22	{start=1197, end=1202, text=""}
-checked_edits	23	{start=1222, end=1222, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (sinking-trap.kava, line 28)\");"}
+checked_edits	10	{start=711, end=711, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-trap.kava, line 13)\");"}
+checked_edits	11	{start=728, end=733, text=""}
+checked_edits	12	{start=746, end=746, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-trap.kava, line 14)\");"}
+checked_edits	13	{start=767, end=772, text=""}
+checked_edits	14	{start=829, end=834, text=""}
+checked_edits	15	{start=850, end=850, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-trap.kava, line 16)\");"}
+checked_edits	16	{start=920, end=925, text=""}
+checked_edits	17	{start=956, end=956, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-trap.kava, line 18)\");"}
+checked_edits	18	{start=985, end=990, text=""}
+checked_edits	19	{start=1012, end=1012, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-trap.kava, line 19)\");"}
+checked_edits	20	{start=1171, end=1177, text="{ const result ="}
+checked_edits	21	{start=1184, end=1184, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-trap.kava, line 8)\"); return result; }"}
+checked_edits	22	{start=1198, end=1203, text=""}
+checked_edits	23	{start=1223, end=1223, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (sinking-trap.kava, line 28)\");"}
 body_wraps	0
 uses	63
 uses	0	{name="count_squares", index=1, line=8, column=10, role=Bound, code=Ordinary}
@@ -57,9 +57,9 @@ uses	11	{name="i", index=50, line=11, column=42, role=Updated, code=Ordinary}
 uses	12	{name="cells", index=55, line=12, column=9, role=Read, code=Ordinary}
 uses	13	{name="i", index=57, line=12, column=15, role=Read, code=Ordinary}
 uses	14	{name="row", index=62, line=13, column=13, role=Bound, code=Ordinary}
-uses	15	{name="divTrunc", index=66, line=13, column=24, role=Read, code=Ordinary}
-uses	16	{name="i", index=68, line=13, column=33, role=Read, code=Ordinary}
-uses	17	{name="width", index=70, line=13, column=36, role=Read, code=Ordinary}
+uses	15	{name="div_trunc", index=66, line=13, column=24, role=Read, code=Ordinary}
+uses	16	{name="i", index=68, line=13, column=34, role=Read, code=Ordinary}
+uses	17	{name="width", index=70, line=13, column=37, role=Read, code=Ordinary}
 uses	18	{name="left", index=74, line=14, column=13, role=Bound, code=Ordinary}
 uses	19	{name="i", index=78, line=14, column=25, role=Read, code=Ordinary}
 uses	20	{name="width", index=80, line=14, column=29, role=Read, code=Ordinary}

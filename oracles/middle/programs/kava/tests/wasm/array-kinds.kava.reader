@@ -48,8 +48,8 @@ uses	26	{name="i", index=126, line=15, column=22, role=Read, code=Ordinary}
 uses	27	{name="i", index=131, line=15, column=31, role=Updated, code=Ordinary}
 uses	28	{name="numbers", index=133, line=15, column=34, role=Read, code=Ordinary}
 uses	29	{name="push", index=135, line=15, column=42, role=Field, code=Ordinary}
-uses	30	{name="toNumber", index=137, line=15, column=47, role=Read, code=Ordinary}
-uses	31	{name="i", index=139, line=15, column=56, role=Read, code=Ordinary}
+uses	30	{name="to_number", index=137, line=15, column=47, role=Read, code=Ordinary}
+uses	31	{name="i", index=139, line=15, column=57, role=Read, code=Ordinary}
 uses	32	{name="print_line", index=145, line=16, column=1, role=Read, code=Ordinary}
 uses	33	{name="numbers", index=148, line=16, column=15, role=Read, code=Ordinary}
 uses	34	{name="length", index=150, line=16, column=23, role=Field, code=Ordinary}

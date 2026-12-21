@@ -6,18 +6,18 @@ strip_edits	1	{start=246, end=251, text=""}
 strip_edits	2	{start=257, end=266, text=""}
 strip_edits	3	{start=267, end=272, text=""}
 strip_edits	4	{start=300, end=305, text=""}
-strip_edits	5	{start=337, end=342, text=""}
+strip_edits	5	{start=338, end=343, text=""}
 checked_edits	10
 checked_edits	0	{start=238, end=243, text=""}
 checked_edits	1	{start=246, end=251, text=""}
 checked_edits	2	{start=257, end=266, text=""}
 checked_edits	3	{start=267, end=272, text=""}
 checked_edits	4	{start=300, end=305, text=""}
-checked_edits	5	{start=323, end=323, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (trap-shared-division-joined.kava, line 6)\");"}
-checked_edits	6	{start=337, end=342, text=""}
-checked_edits	7	{start=351, end=351, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (trap-shared-division-joined.kava, line 8)\");"}
-checked_edits	8	{start=354, end=360, text="{ const result ="}
-checked_edits	9	{start=363, end=363, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-shared-division-joined.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=324, end=324, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (trap-shared-division-joined.kava, line 6)\");"}
+checked_edits	6	{start=338, end=343, text=""}
+checked_edits	7	{start=352, end=352, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (trap-shared-division-joined.kava, line 8)\");"}
+checked_edits	8	{start=355, end=361, text="{ const result ="}
+checked_edits	9	{start=364, end=364, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-shared-division-joined.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	18
 uses	0	{name="rest", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -26,9 +26,9 @@ uses	2	{name="b", index=7, line=4, column=23, role=Bound, code=Ordinary}
 uses	3	{name="both", index=11, line=4, column=31, role=Bound, code=Ordinary}
 uses	4	{name="both", index=20, line=5, column=7, role=Read, code=Ordinary}
 uses	5	{name="q", index=24, line=6, column=11, role=Bound, code=Ordinary}
-uses	6	{name="divTrunc", index=28, line=6, column=20, role=Read, code=Ordinary}
-uses	7	{name="a", index=30, line=6, column=29, role=Read, code=Ordinary}
-uses	8	{name="b", index=32, line=6, column=32, role=Read, code=Ordinary}
+uses	6	{name="div_trunc", index=28, line=6, column=20, role=Read, code=Ordinary}
+uses	7	{name="a", index=30, line=6, column=30, role=Read, code=Ordinary}
+uses	8	{name="b", index=32, line=6, column=33, role=Read, code=Ordinary}
 uses	9	{name="r", index=37, line=8, column=9, role=Bound, code=Ordinary}
 uses	10	{name="a", index=41, line=8, column=18, role=Read, code=Ordinary}
 uses	11	{name="b", index=43, line=8, column=22, role=Read, code=Ordinary}

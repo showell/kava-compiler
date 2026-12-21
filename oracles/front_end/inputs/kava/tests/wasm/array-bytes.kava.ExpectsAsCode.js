@@ -49,7 +49,7 @@ const more            = [true];
 for (let i      = 3; i < 3 + 9; ++i) more.push(i % 2 === 0);
 for (let i      = 5; i < 2; ++i) more.push(true);
 const halves           = [0.5];
-for (let i      = 0; i < more.length; ++i) halves.push(toNumber(i) / 2);
+for (let i      = 0; i < more.length; ++i) halves.push(to_number(i) / 2);
 const words           = [];
 for (let i      = 0; i < 6; ++i) words.push("w" + i);
 const cut            = [];

@@ -1,4 +1,4 @@
-// trap: kava: toI32 of 2242927477 traps: no i32 holds it
+// trap: kava: to_i32 of 2242927477 traps: no i32 holds it
 // A comparator that traps, at 64 items or more: kava's merge sort, the VM's,
 // whose comparisons are not V8's there, so the first that traps is the
 // VM's. toI32's message names the pair compared, a * 23860930 + b; it traps
@@ -6,5 +6,5 @@
 const xs: i64[] = [];
 for (let i: i64 = 0; i < 100; ++i) xs.push((i * 37) % 101);
 print_line(`${xs.length}`);
-xs.sort((a, b) => (toI32(a * 23860930 + b) > -1 ? a - b : b - a));
+xs.sort((a, b) => (to_i32(a * 23860930 + b) > -1 ? a - b : b - a));
 print_line("never printed");

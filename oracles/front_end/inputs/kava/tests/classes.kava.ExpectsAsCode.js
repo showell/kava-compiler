@@ -24,7 +24,7 @@ class Savings extends Account {
     super(owner, balance);
   }
   interest()         {
-    return toNumber(this.balance) * this.rate;
+    return to_number(this.balance) * this.rate;
   }
 }
 

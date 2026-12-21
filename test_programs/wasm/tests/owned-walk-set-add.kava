@@ -13,7 +13,7 @@ function renewed(): number {
     for (const x of h.s.add(i % 5)) {
       h = { n: 1, s: new Set() };
       const z: number[] = [7, 7];
-      t = t + toNumber(x) + z[0];
+      t = t + to_number(x) + z[0];
     }
   }
   return t;
@@ -24,7 +24,7 @@ function kept(): number {
   for (let i: i64 = 0; i < 300; ++i) {
     for (const x of h.s.add(i % 5)) {
       const z: number[] = [7, 7];
-      t = t + toNumber(x) + z[0];
+      t = t + to_number(x) + z[0];
     }
   }
   return t;

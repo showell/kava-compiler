@@ -3,7 +3,7 @@
 // a return leaving a loop body's owners release them on the way out.
 type R = { n: number, parts: number[] };
 function made(i: i64): own R {
-  own const r: R = { n: toNumber(i), parts: [1, 2, 3] };
+  own const r: R = { n: to_number(i), parts: [1, 2, 3] };
   return r;
 }
 function passed(own r: R): own R {
@@ -12,12 +12,12 @@ function passed(own r: R): own R {
 }
 function kept(own r: R): number {
   own const s: R = passed(own r);
-  return s.n + toNumber(s.parts.length);
+  return s.n + to_number(s.parts.length);
 }
 function early(limit: i64): number {
   for (let i: i64 = 0; i < 1000; ++i) {
     own const r: R = made(i);
-    if (i === limit) return toNumber(r.parts.length + i);
+    if (i === limit) return to_number(r.parts.length + i);
     if (i % 2 === 0) continue;
     if (i > 500) break;
   }

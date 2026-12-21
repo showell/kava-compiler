@@ -7,9 +7,9 @@ strip_edits	2	{start=340, end=368, text=""}
 strip_edits	3	{start=379, end=384, text=""}
 strip_edits	4	{start=398, end=403, text=""}
 strip_edits	5	{start=428, end=433, text=""}
-strip_edits	6	{start=581, end=590, text=""}
-strip_edits	7	{start=604, end=609, text=""}
-strip_edits	8	{start=703, end=770, text=""}
+strip_edits	6	{start=582, end=591, text=""}
+strip_edits	7	{start=605, end=610, text=""}
+strip_edits	8	{start=705, end=772, text=""}
 checked_edits	18
 checked_edits	0	{start=327, end=334, text=""}
 checked_edits	1	{start=335, end=340, text=""}
@@ -21,14 +21,14 @@ checked_edits	6	{start=398, end=403, text=""}
 checked_edits	7	{start=416, end=416, text=" if (!($kava_is_i64(hi))) $kava_fail(\"kava: type hi: i64 failed (cost-halving-written-elsewhere.kava, line 4)\");"}
 checked_edits	8	{start=428, end=433, text=""}
 checked_edits	9	{start=446, end=446, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (cost-halving-written-elsewhere.kava, line 5)\");"}
-checked_edits	10	{start=581, end=590, text=""}
-checked_edits	11	{start=604, end=609, text=""}
-checked_edits	12	{start=633, end=633, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (cost-halving-written-elsewhere.kava, line 11)\");"}
-checked_edits	13	{start=669, end=675, text="{ const result ="}
-checked_edits	14	{start=682, end=682, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (cost-halving-written-elsewhere.kava, line 10)\"); return result; }"}
-checked_edits	15	{start=689, end=695, text="{ const result ="}
-checked_edits	16	{start=699, end=699, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-halving-written-elsewhere.kava, line 2)\"); return result; }"}
-checked_edits	17	{start=703, end=712, text="function $kava_size_main"}
+checked_edits	10	{start=582, end=591, text=""}
+checked_edits	11	{start=605, end=610, text=""}
+checked_edits	12	{start=635, end=635, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (cost-halving-written-elsewhere.kava, line 11)\");"}
+checked_edits	13	{start=671, end=677, text="{ const result ="}
+checked_edits	14	{start=684, end=684, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (cost-halving-written-elsewhere.kava, line 10)\"); return result; }"}
+checked_edits	15	{start=691, end=697, text="{ const result ="}
+checked_edits	16	{start=701, end=701, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-halving-written-elsewhere.kava, line 2)\"); return result; }"}
+checked_edits	17	{start=705, end=714, text="function $kava_size_main"}
 body_wraps	0
 uses	40
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -45,9 +45,9 @@ uses	10	{name="length", index=42, line=5, column=23, role=Field, code=Ordinary}
 uses	11	{name="lo", index=46, line=6, column=10, role=Read, code=Ordinary}
 uses	12	{name="hi", index=48, line=6, column=15, role=Read, code=Ordinary}
 uses	13	{name="mid", index=52, line=7, column=11, role=Bound, code=Ordinary}
-uses	14	{name="divTrunc", index=54, line=7, column=17, role=Read, code=Ordinary}
-uses	15	{name="lo", index=56, line=7, column=26, role=Read, code=Ordinary}
-uses	16	{name="hi", index=58, line=7, column=31, role=Read, code=Ordinary}
+uses	14	{name="div_trunc", index=54, line=7, column=17, role=Read, code=Ordinary}
+uses	15	{name="lo", index=56, line=7, column=27, role=Read, code=Ordinary}
+uses	16	{name="hi", index=58, line=7, column=32, role=Read, code=Ordinary}
 uses	17	{name="squeeze", index=65, line=8, column=9, role=Read, code=Ordinary}
 uses	18	{name="hi", index=69, line=8, column=20, role=Assigned, code=Ordinary}
 uses	19	{name="mid", index=71, line=8, column=25, role=Read, code=Ordinary}
@@ -55,9 +55,9 @@ uses	20	{name="lo", index=76, line=8, column=39, role=Assigned, code=Ordinary}
 uses	21	{name="mid", index=78, line=8, column=44, role=Read, code=Ordinary}
 uses	22	{name="squeeze", index=84, line=10, column=12, role=Bound, code=Ordinary}
 uses	23	{name="m", index=91, line=11, column=11, role=Bound, code=Ordinary}
-uses	24	{name="divTrunc", index=95, line=11, column=20, role=Read, code=Ordinary}
-uses	25	{name="lo", index=97, line=11, column=29, role=Read, code=Ordinary}
-uses	26	{name="hi", index=99, line=11, column=34, role=Read, code=Ordinary}
+uses	24	{name="div_trunc", index=95, line=11, column=20, role=Read, code=Ordinary}
+uses	25	{name="lo", index=97, line=11, column=30, role=Read, code=Ordinary}
+uses	26	{name="hi", index=99, line=11, column=35, role=Read, code=Ordinary}
 uses	27	{name="hi", index=104, line=12, column=5, role=Assigned, code=Ordinary}
 uses	28	{name="Math", index=106, line=12, column=10, role=Read, code=Ordinary}
 uses	29	{name="min", index=108, line=12, column=15, role=Field, code=Ordinary}
@@ -90,7 +90,7 @@ sites	2
 sites	0	{index=108, kind=Called("min")}
 sites	1	{index=135, kind=Called("from")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=31}, body=Framed({open=370, close=700}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=31}, body=Framed({open=370, close=702}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"

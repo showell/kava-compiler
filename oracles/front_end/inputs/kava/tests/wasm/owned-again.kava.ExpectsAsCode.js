@@ -12,7 +12,7 @@
 // The sum of an array's items, each weighted by its place.
 function weighed(a          )         {
   let t         = 0;
-  for (let i      = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
+  for (let i      = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 

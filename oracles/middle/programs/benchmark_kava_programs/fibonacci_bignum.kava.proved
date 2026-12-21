@@ -25,7 +25,7 @@ trap	21	88	46	Indexed	-
 trap	22	88	33	Overflow	i64
 trap	23	96	12	Overflow	i64
 trap	24	99	11	Overflow	i64
-trap	25	111	67	Indexed	-
+trap	25	111	68	Indexed	-
 trap	26	111	42	Converted(i32)	i32
 trap	27	127	23	Overflow	i64
 trap	28	129	12	Remainder	i64
@@ -118,11 +118,11 @@ expression	50	101	9	Binary	boolean
 expression	51	111	23	Member	Items(string)
 expression	52	111	28	Member	i64
 expression	53	111	36	Binary	boolean
-expression	54	111	47	Call	i32
-expression	55	111	54	Call	number
-expression	56	111	62	Member	Items(string)
-expression	57	111	67	Index	string
-expression	58	111	73	Binary	i32
+expression	54	111	48	Call	i32
+expression	55	111	55	Call	number
+expression	56	111	63	Member	Items(string)
+expression	57	111	68	Index	string
+expression	58	111	74	Binary	i32
 expression	59	118	19	ArrayLit	Items(i64)
 expression	60	119	19	ArrayLit	Items(i64)
 expression	61	124	32	Call	string

@@ -20,8 +20,8 @@ expression	4	5	77	Member	i64
 expression	5	5	94	Call	boolean
 expression	6	6	24	Call	string
 expression	7	6	45	Call	string
-expression	8	6	65	Call	number
-expression	9	6	84	Call	boolean
+expression	8	6	66	Call	number
+expression	9	6	86	Call	boolean
 expression	10	7	18	Index	number
 expression	11	7	35	Call	Items(number)
 expression	12	7	41	Member	i64

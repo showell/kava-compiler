@@ -304,28 +304,28 @@ function eased_window(into: number, w: Window): number {
 // halves are multiplied in numbers (each product and sum exact below 2^53)
 // and wrapped by `wrapI32`.
 function imul(a: i32, b: i32): i32 {
-	const au: number = toNumber(a >>> 0);
-	const bu: number = toNumber(b >>> 0);
+	const au: number = to_number(a >>> 0);
+	const bu: number = to_number(b >>> 0);
 	const ahi: number = Math.floor(au / 65536);
 	const alo: number = au - ahi * 65536;
 	const bhi: number = Math.floor(bu / 65536);
 	const blo: number = bu - bhi * 65536;
-	return wrapI32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+	return wrap_i32((ahi * blo + alo * bhi) * 65536 + alo * blo);
 }
 
 const MIX_FIRST: i32 = 0x7feb352d;
-const MIX_SECOND: i32 = wrapI32(0x846ca68b);
-const SEED_GOLDEN: i32 = wrapI32(0x9e3779b1);
+const MIX_SECOND: i32 = wrap_i32(0x846ca68b);
+const SEED_GOLDEN: i32 = wrap_i32(0x9e3779b1);
 
 // A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
 function mix32(x: i32): number {
 	let h: i32 = x;
-	h = h ^ toI32(h >>> 16);
+	h = h ^ to_i32(h >>> 16);
 	h = imul(h, MIX_FIRST);
-	h = h ^ toI32(h >>> 15);
+	h = h ^ to_i32(h >>> 15);
 	h = imul(h, MIX_SECOND);
-	h = h ^ toI32(h >>> 16);
-	return toNumber(h >>> 0) / 4294967296;
+	h = h ^ to_i32(h >>> 16);
+	return to_number(h >>> 0) / 4294967296;
 }
 // kava/lib/rig.kava: draws, the pieces a scene's figures and props are
 // built from: a primitive set down at a place, size, turn and colour, and
@@ -510,7 +510,7 @@ function newell_normal(world: V3[]): V3 {
 function mesh_faces(faces: V3[][]): Face[] {
 	const out: Face[] = [];
 	for (const pts of faces) {
-		const n: number = toNumber(pts.length);
+		const n: number = to_number(pts.length);
 		let cx: number = 0;
 		let cy: number = 0;
 		let cz: number = 0;
@@ -632,7 +632,7 @@ function view_point(cam: Cam, k: i64, x: number, y: number, z: number): void {
 function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
 	let depth: number = 0;
 	for (let k: i64 = 0; k < count; ++k) depth += VIEW_Z[k];
-	const n: number = toNumber(count);
+	const n: number = to_number(count);
 	const clipped: i64 = clip_near(count);
 	if (clipped < 3) return;
 	const pts: number[] = [];
@@ -1430,11 +1430,11 @@ function campfire_emitter(kind: i32, fire: Fire): Emitter {
 
 const PARTICLE_STEPS: number = 6;
 
-const SLOT_MIX: i32 = wrapI32(0x85ebca77);
-const DRAW_MIX: i32 = wrapI32(0xc2b2ae3d);
+const SLOT_MIX: i32 = wrap_i32(0x85ebca77);
+const DRAW_MIX: i32 = wrap_i32(0xc2b2ae3d);
 
 function particle_random(seed: i32, j: number, k: i32): number {
-	return mix32(imul(seed, SEED_GOLDEN) ^ imul(wrapI32(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
+	return mix32(imul(seed, SEED_GOLDEN) ^ imul(wrap_i32(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
 }
 
 function particle_about_axis(p: V3, e: Emitter, step: number): V3 {
@@ -1683,7 +1683,7 @@ function sky_key(k: number): Rgb {
 	return BLACK;
 }
 function sky_colour_at(down: number): Rgb {
-	const keys: number = toNumber(SKY_KEYS.length);
+	const keys: number = to_number(SKY_KEYS.length);
 	const at: number = clamp01(down) * (keys - 1);
 	const i: number = Math.min(keys - 2, Math.floor(at));
 	const s: number = at - i;
@@ -1827,7 +1827,7 @@ const RASTER_FAR: number = 16777216; // 2^20 pixels, in subpixels
 
 // a div b, rounded down, for b > 0.
 function floor_div(a: i64, b: i64): i64 requires 0 < b {
-	const q: i64 = divTrunc(a, b);
+	const q: i64 = div_trunc(a, b);
 	if (q * b > a) return q - 1;
 	return q;
 }
@@ -1841,7 +1841,7 @@ function to_sub(v: number): Sub {
 	const s: number = Math.round(v * 16);
 	if (s > RASTER_FAR) return 16777216;
 	if (s < -RASTER_FAR) return -16777216;
-	return toI64(s);
+	return to_i64(s);
 }
 
 // The polygon's edges, five numbers each, top end first: x0, y0 (the top),
@@ -1916,7 +1916,7 @@ function row_crossings(edges: Sub[], yc: Sub, inout xs: Sub[], inout ws: i32[]):
 		const dy: Sub = edges[k + 3];
 		if (yc >= y0 && yc - y0 < dy) {
 			const x: Sub = edge_column(edges[k], y0, edges[k + 2], dy, yc);
-			const w: i32 = toI32(edges[k + 4]);
+			const w: i32 = to_i32(edges[k + 4]);
 			let at: i64 = m;
 			while (at > 0 && xs[at - 1] > x) {
 				xs[at] = xs[at - 1];
@@ -1974,9 +1974,9 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
 	const sg: Byte = g * alpha + 127;
 	const sb: Byte = b * alpha + 127;
 	const sa: Byte = 255 * alpha + 127;
-	const ar: Byte = divTrunc(sr, 255);
-	const ag: Byte = divTrunc(sg, 255);
-	const ab: Byte = divTrunc(sb, 255);
+	const ar: Byte = div_trunc(sr, 255);
+	const ag: Byte = div_trunc(sg, 255);
+	const ab: Byte = div_trunc(sb, 255);
 	const row: i64 = y * w;
 	if (add !== 1 && alpha === 255) {
 		const solid: Pixel = pack(r, g, b, 255);
@@ -1992,7 +1992,7 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
 		if (add === 1) {
 			px[row + x] = pack(add_clamped(dr, ar), add_clamped(dg, ag), add_clamped(db, ab), add_clamped(da, alpha));
 		} else {
-			px[row + x] = pack(divTrunc(sr + dr * keep, 255), divTrunc(sg + dg * keep, 255), divTrunc(sb + db * keep, 255), divTrunc(sa + da * keep, 255));
+			px[row + x] = pack(div_trunc(sr + dr * keep, 255), div_trunc(sg + dg * keep, 255), div_trunc(sb + db * keep, 255), div_trunc(sa + da * keep, 255));
 		}
 	}
 	return to - from;
@@ -2026,10 +2026,10 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	if (y1 > h) y1 = h;
 	const a: number = Math.round(p.a * 255);
 	if (a <= 0) return 0;
-	const alpha: Byte = byte_clamped(a > 255 ? 255 : toI32(a));
-	const r: Byte = byte_clamped(toI32(p.r));
-	const g: Byte = byte_clamped(toI32(p.g));
-	const b: Byte = byte_clamped(toI32(p.b));
+	const alpha: Byte = byte_clamped(a > 255 ? 255 : to_i32(a));
+	const r: Byte = byte_clamped(to_i32(p.r));
+	const g: Byte = byte_clamped(to_i32(p.g));
+	const b: Byte = byte_clamped(to_i32(p.b));
 	let filled: i64 = 0;
 	own let xs: Sub[] = [];
 	own let ws: i32[] = [];
@@ -2074,8 +2074,8 @@ function raster_black(w: i64, h: i64): own Pixel[] {
 // then multiply by 16777619 mod 2^32. The xor touches the low byte alone,
 // and the product is split as 2^24 + 403 so no step passes 2^53.
 function fnv_step(h: i64, d: Byte): i64 requires 0 <= d && d <= 255 {
-	const low: i32 = toI32(h % 256);
-	const x: i64 = h - toI64(low) + toI64(low ^ d);
+	const low: i32 = to_i32(h % 256);
+	const x: i64 = h - to_i64(low) + to_i64(low ^ d);
 	return ((x % 256) * 16777216 + x * 403) % 4294967296;
 }
 
@@ -2107,7 +2107,7 @@ function hex8(h: i64): string {
 	let v: i64 = h;
 	for (let k: i32 = 0; k < 8; ++k) {
 		s = hex_digit(v % 16) + s;
-		v = divTrunc(v, 16);
+		v = div_trunc(v, 16);
 	}
 	return s;
 }
@@ -2158,7 +2158,7 @@ function buffer(w: i64, h: i64): own Pixel[] {
 function draw(t: number, inout px: Pixel[], w: i64, h: i64): i64 {
 	const black: Pixel = pack(0, 0, 0, 255);
 	for (let i: i64 = 0; i < w * h; ++i) px[i] = black;
-	return raster(frame(t, toNumber(w), toNumber(h)), w, h, inout px);
+	return raster(frame(t, to_number(w), to_number(h)), w, h, inout px);
 }
 
 // The program's own calls of its exports, at 1 by 1: js-x86's analysis,

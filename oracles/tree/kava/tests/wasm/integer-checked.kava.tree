@@ -228,7 +228,7 @@
                 (+ checked
                   (read:int walked:i64)
                   (* checked (divided@53:55 safe (read:int i#27:i64) 7) 3))
-                (divided-floored@53:76 safe (read:int i#27:i64) 7))
+                (divided-floored@53:77 safe (read:int i#27:i64) 7))
               (% safe (read:int i#27:i64) 7)))))
       (update (write@53:32 (step ++ i#27:i64 safe)))
       no-test-after))
@@ -257,9 +257,9 @@
           " "
           (of-int (converted i64@68:60 checked -0))
           " "
-          (of-int (converted i32@68:72 checked -0))
+          (of-int (converted i32@68:73 checked -0))
           " "
-          (of-int (converted i64@68:84 checked (negated:num 0)))
+          (of-int (converted i64@68:86 checked (negated:num 0)))
           ""))))
   (print
     (then-drop [t11]

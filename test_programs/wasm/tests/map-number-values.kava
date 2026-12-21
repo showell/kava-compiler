@@ -6,7 +6,7 @@ m.set("a", 1);
 print_line(`${m.size}`);
 function main(): void {
   const halves: Map<i64, number> = new Map();
-  for (let i: i64 = 0; i < 20; ++i) halves.set(i, toNumber(i) / 2 + 0.25);
+  for (let i: i64 = 0; i < 20; ++i) halves.set(i, to_number(i) / 2 + 0.25);
   let t: number = 0;
   for (const v of halves.values()) t += v;
   print_line(`${halves.get(3)} ${halves.get(19)} ${t} ${halves.get(0) + m.get("a")}`);

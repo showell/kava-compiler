@@ -93,7 +93,7 @@ a	44	3	62	8
 n	42	init	Initialized
 n	45	1	Call
 n	46	1	Name
-a	47	1	divTrunc
+a	47	1	div_trunc
 a	47	2	Undeclared
 a	47	3	62	17
 n	46	2	Single
@@ -101,14 +101,14 @@ n	48	1	Member
 n	49	1	Name
 a	50	1	pts
 a	50	2	Local	0	0
-a	50	3	62	26
+a	50	3	62	27
 a	49	2	length
-a	49	3	62	29
+a	49	3	62	30
 n	46	2	Single
 n	51	1	Number
 a	52	1	4000000000000000
 a	52	2	Integer
-a	46	3	62	25
+a	46	3	62	26
 a	42	at	62	8
 n	39	statements	Declare
 a	53	1	Let
@@ -427,7 +427,7 @@ a	164	3	83	8
 n	162	init	Initialized
 n	165	1	Call
 n	166	1	Name
-a	167	1	divTrunc
+a	167	1	div_trunc
 a	167	2	Undeclared
 a	167	3	83	17
 n	166	2	Single
@@ -435,14 +435,14 @@ n	168	1	Member
 n	169	1	Name
 a	170	1	outline
 a	170	2	Local	0	0
-a	170	3	83	26
+a	170	3	83	27
 a	169	2	length
-a	169	3	83	33
+a	169	3	83	34
 n	166	2	Single
 n	171	1	Number
 a	172	1	4000000000000000
 a	172	2	Integer
-a	166	3	83	25
+a	166	3	83	26
 a	162	at	83	8
 n	159	statements	Declare
 a	173	1	Const
@@ -455,7 +455,7 @@ a	176	3	84	8
 n	174	init	Initialized
 n	177	1	Call
 n	178	1	Name
-a	179	1	divTrunc
+a	179	1	div_trunc
 a	179	2	Undeclared
 a	179	3	84	17
 n	178	2	Single
@@ -463,14 +463,14 @@ n	180	1	Member
 n	181	1	Name
 a	182	1	hole
 a	182	2	Local	0	1
-a	182	3	84	26
+a	182	3	84	27
 a	181	2	length
-a	181	3	84	30
+a	181	3	84	31
 n	178	2	Single
 n	183	1	Number
 a	184	1	4000000000000000
 a	184	2	Integer
-a	178	3	84	25
+a	178	3	84	26
 a	174	at	84	8
 n	159	statements	Declare
 a	185	1	Const
@@ -1590,29 +1590,29 @@ a	608	3	126	11
 n	607	2	Single
 n	610	1	Call
 n	611	1	Name
-a	612	1	toNumber
+a	612	1	to_number
 a	612	2	Undeclared
 a	612	3	126	17
 n	611	2	Single
 n	613	1	Call
 n	614	1	Name
-a	615	1	divTrunc
+a	615	1	div_trunc
 a	615	2	Undeclared
-a	615	3	126	26
+a	615	3	126	27
 n	614	2	Single
 n	616	1	Member
 n	617	1	Name
 a	618	1	part
 a	618	2	Local	0	0
-a	618	3	126	35
+a	618	3	126	37
 a	617	2	length
-a	617	3	126	39
+a	617	3	126	41
 n	614	2	Single
 n	619	1	Number
 a	620	1	4000000000000000
 a	620	2	Integer
-a	614	3	126	34
-a	611	3	126	25
+a	614	3	126	36
+a	611	3	126	26
 a	607	3	126	16
 n	604	statements	ForOf
 n	621	1	ForOfLoop
@@ -8074,7 +8074,7 @@ a	3708	3	265	58
 a	3706	4	265	56
 n	3705	3	Call
 n	3709	1	Name
-a	3710	1	toNumber
+a	3710	1	to_number
 a	3710	2	Undeclared
 a	3710	3	265	65
 n	3709	2	Single
@@ -8084,14 +8084,14 @@ n	3712	2	Member
 n	3713	1	Name
 a	3714	1	codes
 a	3714	2	Local	0	0
-a	3714	3	265	74
+a	3714	3	265	75
 a	3713	2	length
-a	3713	3	265	79
+a	3713	3	265	80
 n	3712	3	Number
 a	3715	1	3ff0000000000000
 a	3715	2	Integer
-a	3712	4	265	87
-a	3709	3	265	73
+a	3712	4	265	88
+a	3709	3	265	74
 a	3705	4	265	63
 a	3697	4	265	46
 a	3664	capture	CapturesNothing
@@ -8205,7 +8205,7 @@ a	3755	3	274	9
 n	3753	init	Initialized
 n	3756	1	Call
 n	3757	1	Name
-a	3758	1	toI64
+a	3758	1	to_i64
 a	3758	2	Undeclared
 a	3758	3	274	22
 n	3757	2	Single
@@ -8213,19 +8213,19 @@ n	3759	1	Index
 n	3760	1	Name
 a	3761	1	FONT_DATA
 a	3761	2	Local	3	4
-a	3761	3	274	28
+a	3761	3	274	29
 n	3760	2	Binary
 a	3762	1	Add
 n	3762	2	Name
 a	3763	1	at
 a	3763	2	Local	0	0
-a	3763	3	274	38
+a	3763	3	274	39
 n	3762	3	Number
 a	3764	1	3ff0000000000000
 a	3764	2	Integer
-a	3762	4	274	41
-a	3760	3	274	37
-a	3757	3	274	27
+a	3762	4	274	42
+a	3760	3	274	38
+a	3757	3	274	28
 a	3753	at	274	9
 n	3740	statements	Declare
 a	3765	1	Let
@@ -8296,7 +8296,7 @@ a	3793	3	277	10
 n	3791	init	Initialized
 n	3794	1	Call
 n	3795	1	Name
-a	3796	1	toI64
+a	3796	1	to_i64
 a	3796	2	Undeclared
 a	3796	3	277	19
 n	3795	2	Single
@@ -8304,13 +8304,13 @@ n	3797	1	Index
 n	3798	1	Name
 a	3799	1	FONT_DATA
 a	3799	2	Local	5	4
-a	3799	3	277	25
+a	3799	3	277	26
 n	3798	2	Name
 a	3800	1	p
 a	3800	2	Local	2	2
-a	3800	3	277	35
-a	3798	3	277	34
-a	3795	3	277	24
+a	3800	3	277	36
+a	3798	3	277	35
+a	3795	3	277	25
 a	3791	at	277	10
 n	3789	statements	Declare
 a	3801	1	Const
@@ -8771,7 +8771,7 @@ a	3968	3	295	48
 n	3967	2	Single
 n	3970	1	Call
 n	3971	1	Name
-a	3972	1	toI32
+a	3972	1	to_i32
 a	3972	2	Undeclared
 a	3972	3	295	54
 n	3971	2	Single
@@ -8780,16 +8780,16 @@ n	3974	1	Member
 n	3975	1	Name
 a	3976	1	text
 a	3976	2	Local	1	0
-a	3976	3	295	60
+a	3976	3	295	61
 a	3975	2	char_code_at
-a	3975	3	295	64
+a	3975	3	295	65
 n	3974	2	Single
 n	3977	1	Name
 a	3978	1	i
 a	3978	2	Local	0	0
-a	3978	3	295	78
-a	3974	3	295	77
-a	3971	3	295	59
+a	3978	3	295	79
+a	3974	3	295	78
+a	3971	3	295	60
 a	3967	3	295	53
 a	3951	capture	CapturesNothing
 n	3942	statements	Return

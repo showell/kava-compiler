@@ -689,19 +689,19 @@ a	261	3	68	5
 a	260	2	Set
 n	260	3	Call
 n	262	1	Name
-a	263	1	divTrunc
+a	263	1	div_trunc
 a	263	2	Undeclared
 a	263	3	68	9
 n	262	2	Single
 n	264	1	Name
 a	265	1	v
 a	265	2	Local	0	1
-a	265	3	68	18
+a	265	3	68	19
 n	262	2	Single
 n	266	1	Number
 a	267	1	4030000000000000
 a	267	2	Integer
-a	262	3	68	17
+a	262	3	68	18
 a	260	4	68	5
 n	249	scoping	Unscoped
 a	249	capture	CapturesNothing

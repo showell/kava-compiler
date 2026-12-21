@@ -7,7 +7,7 @@ type Count = { n: i32, total: i64 };
 type Holder = { m: Map<string, i64>, s: Set<i64> };
 function made(n: i32): Map<string, i64> {
   const m: Map<string, i64> = new Map();
-  for (let i: i32 = 0; i < n; ++i) m.set("key" + String(i), toI64(i) * 3);
+  for (let i: i32 = 0; i < n; ++i) m.set("key" + String(i), to_i64(i) * 3);
   return m;
 }
 function total(m: Map<string, i64>): i64 {

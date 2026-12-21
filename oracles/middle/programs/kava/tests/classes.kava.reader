@@ -12,12 +12,12 @@ strip_edits	7	{start=617, end=625, text=""}
 strip_edits	8	{start=652, end=660, text=""}
 strip_edits	9	{start=669, end=674, text=""}
 strip_edits	10	{start=721, end=729, text=""}
-strip_edits	11	{start=809, end=820, text=""}
-strip_edits	12	{start=821, end=826, text=""}
-strip_edits	13	{start=838, end=843, text=""}
-strip_edits	14	{start=933, end=942, text=""}
-strip_edits	15	{start=979, end=988, text=""}
-strip_edits	16	{start=1109, end=1120, text=""}
+strip_edits	11	{start=810, end=821, text=""}
+strip_edits	12	{start=822, end=827, text=""}
+strip_edits	13	{start=839, end=844, text=""}
+strip_edits	14	{start=934, end=943, text=""}
+strip_edits	15	{start=980, end=989, text=""}
+strip_edits	16	{start=1110, end=1121, text=""}
 checked_edits	32
 checked_edits	0	{start=278, end=286, text=""}
 checked_edits	1	{start=302, end=307, text=""}
@@ -38,19 +38,19 @@ checked_edits	15	{start=669, end=674, text=""}
 checked_edits	16	{start=677, end=677, text=" if (!(typeof owner === \"string\")) $kava_fail(\"kava: type owner: string failed (classes.kava, line 23)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (classes.kava, line 23)\");"}
 checked_edits	17	{start=721, end=729, text=""}
 checked_edits	18	{start=736, end=742, text="{ const result ="}
-checked_edits	19	{start=778, end=778, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (classes.kava, line 26)\"); return result; }"}
-checked_edits	20	{start=809, end=820, text=""}
-checked_edits	21	{start=821, end=826, text=""}
-checked_edits	22	{start=838, end=843, text=""}
-checked_edits	23	{start=848, end=848, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (classes.kava, line 32)\");"}
-checked_edits	24	{start=909, end=915, text="{ const result ="}
-checked_edits	25	{start=920, end=920, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 31)\"); return result; }"}
-checked_edits	26	{start=933, end=942, text=""}
-checked_edits	27	{start=969, end=969, text=" if (!(ada instanceof Account)) $kava_fail(\"kava: type ada: Account failed (classes.kava, line 37)\");"}
-checked_edits	28	{start=979, end=988, text=""}
-checked_edits	29	{start=1014, end=1014, text=" if (!(bob instanceof Savings)) $kava_fail(\"kava: type bob: Savings failed (classes.kava, line 38)\");"}
-checked_edits	30	{start=1109, end=1120, text=""}
-checked_edits	31	{start=1134, end=1134, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
+checked_edits	19	{start=779, end=779, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (classes.kava, line 26)\"); return result; }"}
+checked_edits	20	{start=810, end=821, text=""}
+checked_edits	21	{start=822, end=827, text=""}
+checked_edits	22	{start=839, end=844, text=""}
+checked_edits	23	{start=849, end=849, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (classes.kava, line 32)\");"}
+checked_edits	24	{start=910, end=916, text="{ const result ="}
+checked_edits	25	{start=921, end=921, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 31)\"); return result; }"}
+checked_edits	26	{start=934, end=943, text=""}
+checked_edits	27	{start=970, end=970, text=" if (!(ada instanceof Account)) $kava_fail(\"kava: type ada: Account failed (classes.kava, line 37)\");"}
+checked_edits	28	{start=980, end=989, text=""}
+checked_edits	29	{start=1015, end=1015, text=" if (!(bob instanceof Savings)) $kava_fail(\"kava: type bob: Savings failed (classes.kava, line 38)\");"}
+checked_edits	30	{start=1110, end=1121, text=""}
+checked_edits	31	{start=1135, end=1135, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
 body_wraps	0
 uses	53
 uses	0	{name="Account", index=1, line=5, column=7, role=Bound, code=Ordinary}
@@ -72,9 +72,9 @@ uses	15	{name="owner", index=92, line=23, column=15, role=Bound, code=Ordinary}
 uses	16	{name="balance", index=96, line=23, column=30, role=Bound, code=Ordinary}
 uses	17	{name="owner", index=103, line=24, column=11, role=Read, code=Ordinary}
 uses	18	{name="balance", index=105, line=24, column=18, role=Read, code=Ordinary}
-uses	19	{name="toNumber", index=116, line=27, column=12, role=Read, code=Ordinary}
-uses	20	{name="balance", index=120, line=27, column=26, role=Field, code=Ordinary}
-uses	21	{name="rate", index=125, line=27, column=42, role=Field, code=Ordinary}
+uses	19	{name="to_number", index=116, line=27, column=12, role=Read, code=Ordinary}
+uses	20	{name="balance", index=120, line=27, column=27, role=Field, code=Ordinary}
+uses	21	{name="rate", index=125, line=27, column=43, role=Field, code=Ordinary}
 uses	22	{name="total", index=130, line=31, column=10, role=Bound, code=Ordinary}
 uses	23	{name="accounts", index=132, line=31, column=16, role=Bound, code=Ordinary}
 uses	24	{name="sum", index=142, line=32, column=7, role=Bound, code=Ordinary}

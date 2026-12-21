@@ -4,11 +4,11 @@ function main(xs       )                                  {
   let hi      = xs.length;
   const end      = xs.length;
   while (lo < hi) {
-    const mid = divTrunc(lo + hi, 2);
+    const mid = div_trunc(lo + hi, 2);
     if (squeeze()) hi = mid - 1; else lo = mid + 1;
   }
   function squeeze()          {
-    const m      = divTrunc(lo + hi, 2);
+    const m      = div_trunc(lo + hi, 2);
     hi = Math.min(m + 3, end);
     return false;
   }

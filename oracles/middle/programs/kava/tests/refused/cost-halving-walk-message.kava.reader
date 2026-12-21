@@ -7,8 +7,8 @@ strip_edits	2	{start=483, end=488, text=""}
 strip_edits	3	{start=488, end=516, text=""}
 strip_edits	4	{start=527, end=532, text=""}
 strip_edits	5	{start=546, end=551, text=""}
-strip_edits	6	{start=605, end=610, text=""}
-strip_edits	7	{start=722, end=825, text=""}
+strip_edits	6	{start=606, end=611, text=""}
+strip_edits	7	{start=724, end=827, text=""}
 checked_edits	14
 checked_edits	0	{start=461, end=471, text=""}
 checked_edits	1	{start=474, end=482, text=""}
@@ -18,12 +18,12 @@ checked_edits	4	{start=516, end=516, text=" */"}
 checked_edits	5	{start=527, end=532, text=""}
 checked_edits	6	{start=537, end=537, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (cost-halving-walk-message.kava, line 5)\");"}
 checked_edits	7	{start=546, end=551, text=""}
-checked_edits	8	{start=571, end=571, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-walk-message.kava, line 6)\");"}
-checked_edits	9	{start=605, end=610, text=""}
-checked_edits	10	{start=634, end=634, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-walk-message.kava, line 8)\");"}
-checked_edits	11	{start=708, end=714, text="{ const result ="}
-checked_edits	12	{start=718, end=718, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 4)\"); return result; }"}
-checked_edits	13	{start=722, end=735, text="function $kava_size_searched"}
+checked_edits	8	{start=572, end=572, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-walk-message.kava, line 6)\");"}
+checked_edits	9	{start=606, end=611, text=""}
+checked_edits	10	{start=636, end=636, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-walk-message.kava, line 8)\");"}
+checked_edits	11	{start=710, end=716, text="{ const result ="}
+checked_edits	12	{start=720, end=720, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-walk-message.kava, line 4)\"); return result; }"}
+checked_edits	13	{start=724, end=737, text="function $kava_size_searched"}
 body_wraps	0
 uses	38
 uses	0	{name="searched", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -33,15 +33,15 @@ uses	3	{name="xs", index=18, line=4, column=66, role=Read, code=Clausal}
 uses	4	{name="length", index=20, line=4, column=69, role=Field, code=Clausal}
 uses	5	{name="lo", index=24, line=5, column=7, role=Bound, code=Ordinary}
 uses	6	{name="hi", index=31, line=6, column=7, role=Bound, code=Ordinary}
-uses	7	{name="toI32", index=35, line=6, column=17, role=Read, code=Ordinary}
-uses	8	{name="xs", index=37, line=6, column=23, role=Read, code=Ordinary}
-uses	9	{name="length", index=39, line=6, column=26, role=Field, code=Ordinary}
+uses	7	{name="to_i32", index=35, line=6, column=17, role=Read, code=Ordinary}
+uses	8	{name="xs", index=37, line=6, column=24, role=Read, code=Ordinary}
+uses	9	{name="length", index=39, line=6, column=27, role=Field, code=Ordinary}
 uses	10	{name="lo", index=44, line=7, column=10, role=Read, code=Ordinary}
 uses	11	{name="hi", index=46, line=7, column=15, role=Read, code=Ordinary}
 uses	12	{name="mid", index=50, line=8, column=11, role=Bound, code=Ordinary}
-uses	13	{name="divTrunc", index=54, line=8, column=22, role=Read, code=Ordinary}
-uses	14	{name="lo", index=56, line=8, column=31, role=Read, code=Ordinary}
-uses	15	{name="hi", index=58, line=8, column=36, role=Read, code=Ordinary}
+uses	13	{name="div_trunc", index=54, line=8, column=22, role=Read, code=Ordinary}
+uses	14	{name="lo", index=56, line=8, column=32, role=Read, code=Ordinary}
+uses	15	{name="hi", index=58, line=8, column=37, role=Read, code=Ordinary}
 uses	16	{name="xs", index=65, line=9, column=9, role=Read, code=Ordinary}
 uses	17	{name="index_of", index=67, line=9, column=12, role=Field, code=Ordinary}
 uses	18	{name="x", index=69, line=9, column=21, role=Read, code=Ordinary}
@@ -82,7 +82,7 @@ sites	2
 sites	0	{index=67, kind=Called("index_of")}
 sites	1	{index=120, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=49}, body=Framed({open=518, close=719}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="searched", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=49}, body=Framed({open=518, close=721}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"searched"

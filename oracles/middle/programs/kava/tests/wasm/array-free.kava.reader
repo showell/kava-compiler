@@ -5,193 +5,193 @@ strip_edits	0	{start=422, end=432, text=""}
 strip_edits	1	{start=433, end=441, text=""}
 strip_edits	2	{start=451, end=459, text=""}
 strip_edits	3	{start=477, end=482, text=""}
-strip_edits	4	{start=690, end=698, text=""}
-strip_edits	5	{start=699, end=707, text=""}
-strip_edits	6	{start=719, end=729, text=""}
-strip_edits	7	{start=745, end=755, text=""}
-strip_edits	8	{start=774, end=782, text=""}
-strip_edits	9	{start=849, end=859, text=""}
-strip_edits	10	{start=878, end=886, text=""}
-strip_edits	11	{start=1052, end=1060, text=""}
-strip_edits	12	{start=1061, end=1069, text=""}
-strip_edits	13	{start=1081, end=1091, text=""}
-strip_edits	14	{start=1107, end=1117, text=""}
-strip_edits	15	{start=1135, end=1143, text=""}
-strip_edits	16	{start=1184, end=1192, text=""}
-strip_edits	17	{start=1236, end=1246, text=""}
-strip_edits	18	{start=1265, end=1273, text=""}
-strip_edits	19	{start=1546, end=1554, text=""}
-strip_edits	20	{start=1555, end=1563, text=""}
-strip_edits	21	{start=1576, end=1586, text=""}
-strip_edits	22	{start=1604, end=1640, text=""}
-strip_edits	23	{start=1681, end=1693, text=""}
-strip_edits	24	{start=1714, end=1722, text=""}
-strip_edits	25	{start=1811, end=1821, text=""}
-strip_edits	26	{start=1840, end=1848, text=""}
-strip_edits	27	{start=1893, end=1901, text=""}
-strip_edits	28	{start=2088, end=2098, text=""}
-strip_edits	29	{start=2101, end=2109, text=""}
-strip_edits	30	{start=2110, end=2118, text=""}
-strip_edits	31	{start=2133, end=2141, text=""}
-strip_edits	32	{start=2222, end=2230, text=""}
-strip_edits	33	{start=2231, end=2239, text=""}
-strip_edits	34	{start=2251, end=2261, text=""}
-strip_edits	35	{start=2281, end=2289, text=""}
-strip_edits	36	{start=2313, end=2323, text=""}
-strip_edits	37	{start=2472, end=2480, text=""}
-strip_edits	38	{start=2481, end=2489, text=""}
-strip_edits	39	{start=2502, end=2513, text=""}
-strip_edits	40	{start=2532, end=2540, text=""}
-strip_edits	41	{start=2593, end=2603, text=""}
-strip_edits	42	{start=2622, end=2630, text=""}
-strip_edits	43	{start=2676, end=2684, text=""}
-strip_edits	44	{start=2947, end=2955, text=""}
-strip_edits	45	{start=2956, end=2964, text=""}
-strip_edits	46	{start=2978, end=2990, text=""}
-strip_edits	47	{start=3009, end=3017, text=""}
-strip_edits	48	{start=3048, end=3058, text=""}
-strip_edits	49	{start=3122, end=3130, text=""}
-strip_edits	50	{start=3323, end=3458, text=""}
-strip_edits	51	{start=3474, end=3482, text=""}
-strip_edits	52	{start=3483, end=3489, text=""}
-strip_edits	53	{start=3631, end=3639, text=""}
-strip_edits	54	{start=3640, end=3648, text=""}
-strip_edits	55	{start=3662, end=3670, text=""}
-strip_edits	56	{start=3689, end=3697, text=""}
-strip_edits	57	{start=3741, end=3749, text=""}
-strip_edits	58	{start=4081, end=4089, text=""}
-strip_edits	59	{start=4090, end=4098, text=""}
-strip_edits	60	{start=4115, end=4125, text=""}
-strip_edits	61	{start=4144, end=4152, text=""}
-strip_edits	62	{start=4195, end=4203, text=""}
-strip_edits	63	{start=4221, end=4229, text=""}
-strip_edits	64	{start=4260, end=4270, text=""}
-strip_edits	65	{start=4291, end=4299, text=""}
-strip_edits	66	{start=4354, end=4364, text=""}
-strip_edits	67	{start=4385, end=4393, text=""}
-strip_edits	68	{start=4472, end=4482, text=""}
-strip_edits	69	{start=4501, end=4509, text=""}
+strip_edits	4	{start=691, end=699, text=""}
+strip_edits	5	{start=700, end=708, text=""}
+strip_edits	6	{start=720, end=730, text=""}
+strip_edits	7	{start=746, end=756, text=""}
+strip_edits	8	{start=775, end=783, text=""}
+strip_edits	9	{start=850, end=860, text=""}
+strip_edits	10	{start=879, end=887, text=""}
+strip_edits	11	{start=1053, end=1061, text=""}
+strip_edits	12	{start=1062, end=1070, text=""}
+strip_edits	13	{start=1082, end=1092, text=""}
+strip_edits	14	{start=1108, end=1118, text=""}
+strip_edits	15	{start=1136, end=1144, text=""}
+strip_edits	16	{start=1185, end=1193, text=""}
+strip_edits	17	{start=1237, end=1247, text=""}
+strip_edits	18	{start=1266, end=1274, text=""}
+strip_edits	19	{start=1550, end=1558, text=""}
+strip_edits	20	{start=1559, end=1567, text=""}
+strip_edits	21	{start=1580, end=1590, text=""}
+strip_edits	22	{start=1608, end=1644, text=""}
+strip_edits	23	{start=1685, end=1697, text=""}
+strip_edits	24	{start=1718, end=1726, text=""}
+strip_edits	25	{start=1815, end=1825, text=""}
+strip_edits	26	{start=1844, end=1852, text=""}
+strip_edits	27	{start=1897, end=1905, text=""}
+strip_edits	28	{start=2092, end=2102, text=""}
+strip_edits	29	{start=2105, end=2113, text=""}
+strip_edits	30	{start=2114, end=2122, text=""}
+strip_edits	31	{start=2137, end=2145, text=""}
+strip_edits	32	{start=2227, end=2235, text=""}
+strip_edits	33	{start=2236, end=2244, text=""}
+strip_edits	34	{start=2256, end=2266, text=""}
+strip_edits	35	{start=2286, end=2294, text=""}
+strip_edits	36	{start=2318, end=2328, text=""}
+strip_edits	37	{start=2477, end=2485, text=""}
+strip_edits	38	{start=2486, end=2494, text=""}
+strip_edits	39	{start=2507, end=2518, text=""}
+strip_edits	40	{start=2537, end=2545, text=""}
+strip_edits	41	{start=2598, end=2608, text=""}
+strip_edits	42	{start=2627, end=2635, text=""}
+strip_edits	43	{start=2681, end=2689, text=""}
+strip_edits	44	{start=2953, end=2961, text=""}
+strip_edits	45	{start=2962, end=2970, text=""}
+strip_edits	46	{start=2984, end=2996, text=""}
+strip_edits	47	{start=3015, end=3023, text=""}
+strip_edits	48	{start=3054, end=3064, text=""}
+strip_edits	49	{start=3128, end=3136, text=""}
+strip_edits	50	{start=3329, end=3464, text=""}
+strip_edits	51	{start=3480, end=3488, text=""}
+strip_edits	52	{start=3489, end=3495, text=""}
+strip_edits	53	{start=3637, end=3645, text=""}
+strip_edits	54	{start=3646, end=3654, text=""}
+strip_edits	55	{start=3668, end=3676, text=""}
+strip_edits	56	{start=3695, end=3703, text=""}
+strip_edits	57	{start=3747, end=3755, text=""}
+strip_edits	58	{start=4087, end=4095, text=""}
+strip_edits	59	{start=4096, end=4104, text=""}
+strip_edits	60	{start=4121, end=4131, text=""}
+strip_edits	61	{start=4150, end=4158, text=""}
+strip_edits	62	{start=4201, end=4209, text=""}
+strip_edits	63	{start=4227, end=4235, text=""}
+strip_edits	64	{start=4266, end=4276, text=""}
+strip_edits	65	{start=4297, end=4305, text=""}
+strip_edits	66	{start=4360, end=4370, text=""}
+strip_edits	67	{start=4391, end=4399, text=""}
+strip_edits	68	{start=4478, end=4488, text=""}
+strip_edits	69	{start=4507, end=4515, text=""}
 checked_edits	120
 checked_edits	0	{start=422, end=432, text=""}
 checked_edits	1	{start=433, end=441, text=""}
 checked_edits	2	{start=451, end=459, text=""}
 checked_edits	3	{start=464, end=464, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 9)\");"}
 checked_edits	4	{start=477, end=482, text=""}
-checked_edits	5	{start=541, end=547, text="{ const result ="}
-checked_edits	6	{start=550, end=550, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 8)\"); return result; }"}
-checked_edits	7	{start=690, end=698, text=""}
-checked_edits	8	{start=699, end=707, text=""}
-checked_edits	9	{start=719, end=729, text=""}
-checked_edits	10	{start=735, end=735, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 17)\");"}
-checked_edits	11	{start=745, end=755, text=""}
-checked_edits	12	{start=761, end=761, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 18)\");"}
-checked_edits	13	{start=774, end=782, text=""}
-checked_edits	14	{start=849, end=859, text=""}
-checked_edits	15	{start=865, end=865, text=" if (!((Array.isArray(c) && c.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type c: number[] failed (array-free.kava, line 23)\");"}
-checked_edits	16	{start=878, end=886, text=""}
-checked_edits	17	{start=921, end=927, text="{ const result ="}
-checked_edits	18	{start=974, end=974, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 16)\"); return result; }"}
-checked_edits	19	{start=1052, end=1060, text=""}
-checked_edits	20	{start=1061, end=1069, text=""}
-checked_edits	21	{start=1081, end=1091, text=""}
-checked_edits	22	{start=1097, end=1097, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 30)\");"}
-checked_edits	23	{start=1107, end=1117, text=""}
-checked_edits	24	{start=1122, end=1122, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 31)\");"}
-checked_edits	25	{start=1135, end=1143, text=""}
-checked_edits	26	{start=1184, end=1192, text=""}
-checked_edits	27	{start=1236, end=1246, text=""}
-checked_edits	28	{start=1252, end=1252, text=" if (!((Array.isArray(pad) && pad.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type pad: number[] failed (array-free.kava, line 34)\");"}
-checked_edits	29	{start=1265, end=1273, text=""}
-checked_edits	30	{start=1307, end=1313, text="{ const result ="}
-checked_edits	31	{start=1403, end=1403, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 29)\"); return result; }"}
-checked_edits	32	{start=1546, end=1554, text=""}
-checked_edits	33	{start=1555, end=1563, text=""}
-checked_edits	34	{start=1576, end=1586, text=""}
-checked_edits	35	{start=1592, end=1592, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-free.kava, line 42)\");"}
-checked_edits	36	{start=1604, end=1640, text=""}
-checked_edits	37	{start=1667, end=1667, text=" if (!(($kava_is_record(box, [\"items\", \"count\"]) && (Array.isArray(box.items) && box.items.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof box.count === \"number\"))) $kava_fail(\"kava: type box: { items: number[], count: number } failed (array-free.kava, line 43)\");"}
-checked_edits	38	{start=1681, end=1693, text=""}
-checked_edits	39	{start=1701, end=1701, text=" if (!((Array.isArray(shelf) && shelf.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelf: number[][] failed (array-free.kava, line 44)\");"}
-checked_edits	40	{start=1714, end=1722, text=""}
-checked_edits	41	{start=1811, end=1821, text=""}
-checked_edits	42	{start=1827, end=1827, text=" if (!((Array.isArray(pad) && pad.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type pad: number[] failed (array-free.kava, line 49)\");"}
-checked_edits	43	{start=1840, end=1848, text=""}
-checked_edits	44	{start=1893, end=1901, text=""}
-checked_edits	45	{start=1950, end=1950, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 51)\");"}
-checked_edits	46	{start=1998, end=2004, text="{ const result ="}
-checked_edits	47	{start=2007, end=2007, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 41)\"); return result; }"}
-checked_edits	48	{start=2088, end=2098, text=""}
-checked_edits	49	{start=2101, end=2109, text=""}
-checked_edits	50	{start=2110, end=2118, text=""}
-checked_edits	51	{start=2133, end=2141, text=""}
-checked_edits	52	{start=2176, end=2182, text="{ const result ="}
-checked_edits	53	{start=2202, end=2202, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 57)\"); return result; }"}
-checked_edits	54	{start=2222, end=2230, text=""}
-checked_edits	55	{start=2231, end=2239, text=""}
-checked_edits	56	{start=2251, end=2261, text=""}
-checked_edits	57	{start=2268, end=2268, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 62)\");"}
-checked_edits	58	{start=2281, end=2289, text=""}
-checked_edits	59	{start=2303, end=2303, text=" if (!(typeof made === \"number\")) $kava_fail(\"kava: type made: number failed (array-free.kava, line 63)\");"}
-checked_edits	60	{start=2313, end=2323, text=""}
-checked_edits	61	{start=2329, end=2329, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 64)\");"}
-checked_edits	62	{start=2346, end=2352, text="{ const result ="}
-checked_edits	63	{start=2384, end=2384, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 61)\"); return result; }"}
-checked_edits	64	{start=2472, end=2480, text=""}
-checked_edits	65	{start=2481, end=2489, text=""}
-checked_edits	66	{start=2502, end=2513, text=""}
-checked_edits	67	{start=2519, end=2519, text=" if (!((Array.isArray(on) && on.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type on: boolean[] failed (array-free.kava, line 71)\");"}
-checked_edits	68	{start=2532, end=2540, text=""}
-checked_edits	69	{start=2593, end=2603, text=""}
-checked_edits	70	{start=2609, end=2609, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (array-free.kava, line 73)\");"}
-checked_edits	71	{start=2622, end=2630, text=""}
-checked_edits	72	{start=2676, end=2684, text=""}
-checked_edits	73	{start=2689, end=2689, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 75)\");"}
-checked_edits	74	{start=2785, end=2791, text="{ const result ="}
-checked_edits	75	{start=2794, end=2794, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 70)\"); return result; }"}
-checked_edits	76	{start=2947, end=2955, text=""}
-checked_edits	77	{start=2956, end=2964, text=""}
-checked_edits	78	{start=2978, end=2990, text=""}
-checked_edits	79	{start=2996, end=2996, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type all: number[][] failed (array-free.kava, line 84)\");"}
-checked_edits	80	{start=3009, end=3017, text=""}
-checked_edits	81	{start=3048, end=3058, text=""}
-checked_edits	82	{start=3074, end=3074, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 86)\");"}
-checked_edits	83	{start=3122, end=3130, text=""}
-checked_edits	84	{start=3135, end=3135, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 90)\");"}
-checked_edits	85	{start=3181, end=3187, text="{ const result ="}
-checked_edits	86	{start=3190, end=3190, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 83)\"); return result; }"}
-checked_edits	87	{start=3323, end=3458, text=""}
-checked_edits	88	{start=3474, end=3482, text=""}
-checked_edits	89	{start=3483, end=3489, text=""}
-checked_edits	90	{start=3494, end=3500, text="{ const result ="}
-checked_edits	91	{start=3610, end=3610, text=" if (!(($kava_is_record(result, [\"k0\", \"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\", \"k7\", \"k8\", \"k9\"]) && typeof result.k0 === \"number\" && typeof result.k1 === \"number\" && typeof result.k2 === \"number\" && typeof result.k3 === \"number\" && typeof result.k4 === \"number\" && typeof result.k5 === \"number\" && typeof result.k6 === \"number\" && typeof result.k7 === \"number\" && typeof result.k8 === \"number\" && typeof result.k9 === \"number\"))) $kava_fail(\"kava: type result: Wide failed (array-free.kava, line 98)\"); return result; }"}
-checked_edits	92	{start=3631, end=3639, text=""}
-checked_edits	93	{start=3640, end=3648, text=""}
-checked_edits	94	{start=3662, end=3670, text=""}
-checked_edits	95	{start=3676, end=3676, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"k0\", \"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\", \"k7\", \"k8\", \"k9\"]) && typeof $kava_item_1.k0 === \"number\" && typeof $kava_item_1.k1 === \"number\" && typeof $kava_item_1.k2 === \"number\" && typeof $kava_item_1.k3 === \"number\" && typeof $kava_item_1.k4 === \"number\" && typeof $kava_item_1.k5 === \"number\" && typeof $kava_item_1.k6 === \"number\" && typeof $kava_item_1.k7 === \"number\" && typeof $kava_item_1.k8 === \"number\" && typeof $kava_item_1.k9 === \"number\"))))) $kava_fail(\"kava: type all: Wide[] failed (array-free.kava, line 102)\");"}
-checked_edits	96	{start=3689, end=3697, text=""}
-checked_edits	97	{start=3741, end=3749, text=""}
-checked_edits	98	{start=3754, end=3754, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 104)\");"}
-checked_edits	99	{start=3827, end=3833, text="{ const result ="}
-checked_edits	100	{start=3836, end=3836, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 101)\"); return result; }"}
-checked_edits	101	{start=4081, end=4089, text=""}
-checked_edits	102	{start=4090, end=4098, text=""}
-checked_edits	103	{start=4115, end=4125, text=""}
-checked_edits	104	{start=4131, end=4131, text=" if (!((Array.isArray(before) && before.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type before: number[] failed (array-free.kava, line 113)\");"}
-checked_edits	105	{start=4144, end=4152, text=""}
-checked_edits	106	{start=4195, end=4203, text=""}
-checked_edits	107	{start=4208, end=4208, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 115)\");"}
-checked_edits	108	{start=4221, end=4229, text=""}
-checked_edits	109	{start=4260, end=4270, text=""}
-checked_edits	110	{start=4276, end=4276, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 117)\");"}
-checked_edits	111	{start=4291, end=4299, text=""}
-checked_edits	112	{start=4354, end=4364, text=""}
-checked_edits	113	{start=4370, end=4370, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 119)\");"}
-checked_edits	114	{start=4385, end=4393, text=""}
-checked_edits	115	{start=4472, end=4482, text=""}
-checked_edits	116	{start=4488, end=4488, text=" if (!((Array.isArray(after) && after.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type after: number[] failed (array-free.kava, line 123)\");"}
-checked_edits	117	{start=4501, end=4509, text=""}
-checked_edits	118	{start=4550, end=4556, text="{ const result ="}
-checked_edits	119	{start=4594, end=4594, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 112)\"); return result; }"}
+checked_edits	5	{start=542, end=548, text="{ const result ="}
+checked_edits	6	{start=551, end=551, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 8)\"); return result; }"}
+checked_edits	7	{start=691, end=699, text=""}
+checked_edits	8	{start=700, end=708, text=""}
+checked_edits	9	{start=720, end=730, text=""}
+checked_edits	10	{start=736, end=736, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 17)\");"}
+checked_edits	11	{start=746, end=756, text=""}
+checked_edits	12	{start=762, end=762, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 18)\");"}
+checked_edits	13	{start=775, end=783, text=""}
+checked_edits	14	{start=850, end=860, text=""}
+checked_edits	15	{start=866, end=866, text=" if (!((Array.isArray(c) && c.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type c: number[] failed (array-free.kava, line 23)\");"}
+checked_edits	16	{start=879, end=887, text=""}
+checked_edits	17	{start=922, end=928, text="{ const result ="}
+checked_edits	18	{start=975, end=975, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 16)\"); return result; }"}
+checked_edits	19	{start=1053, end=1061, text=""}
+checked_edits	20	{start=1062, end=1070, text=""}
+checked_edits	21	{start=1082, end=1092, text=""}
+checked_edits	22	{start=1098, end=1098, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 30)\");"}
+checked_edits	23	{start=1108, end=1118, text=""}
+checked_edits	24	{start=1123, end=1123, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 31)\");"}
+checked_edits	25	{start=1136, end=1144, text=""}
+checked_edits	26	{start=1185, end=1193, text=""}
+checked_edits	27	{start=1237, end=1247, text=""}
+checked_edits	28	{start=1253, end=1253, text=" if (!((Array.isArray(pad) && pad.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type pad: number[] failed (array-free.kava, line 34)\");"}
+checked_edits	29	{start=1266, end=1274, text=""}
+checked_edits	30	{start=1308, end=1314, text="{ const result ="}
+checked_edits	31	{start=1407, end=1407, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 29)\"); return result; }"}
+checked_edits	32	{start=1550, end=1558, text=""}
+checked_edits	33	{start=1559, end=1567, text=""}
+checked_edits	34	{start=1580, end=1590, text=""}
+checked_edits	35	{start=1596, end=1596, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (array-free.kava, line 42)\");"}
+checked_edits	36	{start=1608, end=1644, text=""}
+checked_edits	37	{start=1671, end=1671, text=" if (!(($kava_is_record(box, [\"items\", \"count\"]) && (Array.isArray(box.items) && box.items.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof box.count === \"number\"))) $kava_fail(\"kava: type box: { items: number[], count: number } failed (array-free.kava, line 43)\");"}
+checked_edits	38	{start=1685, end=1697, text=""}
+checked_edits	39	{start=1705, end=1705, text=" if (!((Array.isArray(shelf) && shelf.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type shelf: number[][] failed (array-free.kava, line 44)\");"}
+checked_edits	40	{start=1718, end=1726, text=""}
+checked_edits	41	{start=1815, end=1825, text=""}
+checked_edits	42	{start=1831, end=1831, text=" if (!((Array.isArray(pad) && pad.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type pad: number[] failed (array-free.kava, line 49)\");"}
+checked_edits	43	{start=1844, end=1852, text=""}
+checked_edits	44	{start=1897, end=1905, text=""}
+checked_edits	45	{start=1954, end=1954, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 51)\");"}
+checked_edits	46	{start=2002, end=2008, text="{ const result ="}
+checked_edits	47	{start=2011, end=2011, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 41)\"); return result; }"}
+checked_edits	48	{start=2092, end=2102, text=""}
+checked_edits	49	{start=2105, end=2113, text=""}
+checked_edits	50	{start=2114, end=2122, text=""}
+checked_edits	51	{start=2137, end=2145, text=""}
+checked_edits	52	{start=2180, end=2186, text="{ const result ="}
+checked_edits	53	{start=2207, end=2207, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 57)\"); return result; }"}
+checked_edits	54	{start=2227, end=2235, text=""}
+checked_edits	55	{start=2236, end=2244, text=""}
+checked_edits	56	{start=2256, end=2266, text=""}
+checked_edits	57	{start=2273, end=2273, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 62)\");"}
+checked_edits	58	{start=2286, end=2294, text=""}
+checked_edits	59	{start=2308, end=2308, text=" if (!(typeof made === \"number\")) $kava_fail(\"kava: type made: number failed (array-free.kava, line 63)\");"}
+checked_edits	60	{start=2318, end=2328, text=""}
+checked_edits	61	{start=2334, end=2334, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 64)\");"}
+checked_edits	62	{start=2351, end=2357, text="{ const result ="}
+checked_edits	63	{start=2389, end=2389, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 61)\"); return result; }"}
+checked_edits	64	{start=2477, end=2485, text=""}
+checked_edits	65	{start=2486, end=2494, text=""}
+checked_edits	66	{start=2507, end=2518, text=""}
+checked_edits	67	{start=2524, end=2524, text=" if (!((Array.isArray(on) && on.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type on: boolean[] failed (array-free.kava, line 71)\");"}
+checked_edits	68	{start=2537, end=2545, text=""}
+checked_edits	69	{start=2598, end=2608, text=""}
+checked_edits	70	{start=2614, end=2614, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (array-free.kava, line 73)\");"}
+checked_edits	71	{start=2627, end=2635, text=""}
+checked_edits	72	{start=2681, end=2689, text=""}
+checked_edits	73	{start=2694, end=2694, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 75)\");"}
+checked_edits	74	{start=2791, end=2797, text="{ const result ="}
+checked_edits	75	{start=2800, end=2800, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 70)\"); return result; }"}
+checked_edits	76	{start=2953, end=2961, text=""}
+checked_edits	77	{start=2962, end=2970, text=""}
+checked_edits	78	{start=2984, end=2996, text=""}
+checked_edits	79	{start=3002, end=3002, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type all: number[][] failed (array-free.kava, line 84)\");"}
+checked_edits	80	{start=3015, end=3023, text=""}
+checked_edits	81	{start=3054, end=3064, text=""}
+checked_edits	82	{start=3080, end=3080, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 86)\");"}
+checked_edits	83	{start=3128, end=3136, text=""}
+checked_edits	84	{start=3141, end=3141, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 90)\");"}
+checked_edits	85	{start=3187, end=3193, text="{ const result ="}
+checked_edits	86	{start=3196, end=3196, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 83)\"); return result; }"}
+checked_edits	87	{start=3329, end=3464, text=""}
+checked_edits	88	{start=3480, end=3488, text=""}
+checked_edits	89	{start=3489, end=3495, text=""}
+checked_edits	90	{start=3500, end=3506, text="{ const result ="}
+checked_edits	91	{start=3616, end=3616, text=" if (!(($kava_is_record(result, [\"k0\", \"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\", \"k7\", \"k8\", \"k9\"]) && typeof result.k0 === \"number\" && typeof result.k1 === \"number\" && typeof result.k2 === \"number\" && typeof result.k3 === \"number\" && typeof result.k4 === \"number\" && typeof result.k5 === \"number\" && typeof result.k6 === \"number\" && typeof result.k7 === \"number\" && typeof result.k8 === \"number\" && typeof result.k9 === \"number\"))) $kava_fail(\"kava: type result: Wide failed (array-free.kava, line 98)\"); return result; }"}
+checked_edits	92	{start=3637, end=3645, text=""}
+checked_edits	93	{start=3646, end=3654, text=""}
+checked_edits	94	{start=3668, end=3676, text=""}
+checked_edits	95	{start=3682, end=3682, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"k0\", \"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\", \"k7\", \"k8\", \"k9\"]) && typeof $kava_item_1.k0 === \"number\" && typeof $kava_item_1.k1 === \"number\" && typeof $kava_item_1.k2 === \"number\" && typeof $kava_item_1.k3 === \"number\" && typeof $kava_item_1.k4 === \"number\" && typeof $kava_item_1.k5 === \"number\" && typeof $kava_item_1.k6 === \"number\" && typeof $kava_item_1.k7 === \"number\" && typeof $kava_item_1.k8 === \"number\" && typeof $kava_item_1.k9 === \"number\"))))) $kava_fail(\"kava: type all: Wide[] failed (array-free.kava, line 102)\");"}
+checked_edits	96	{start=3695, end=3703, text=""}
+checked_edits	97	{start=3747, end=3755, text=""}
+checked_edits	98	{start=3760, end=3760, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 104)\");"}
+checked_edits	99	{start=3833, end=3839, text="{ const result ="}
+checked_edits	100	{start=3842, end=3842, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 101)\"); return result; }"}
+checked_edits	101	{start=4087, end=4095, text=""}
+checked_edits	102	{start=4096, end=4104, text=""}
+checked_edits	103	{start=4121, end=4131, text=""}
+checked_edits	104	{start=4137, end=4137, text=" if (!((Array.isArray(before) && before.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type before: number[] failed (array-free.kava, line 113)\");"}
+checked_edits	105	{start=4150, end=4158, text=""}
+checked_edits	106	{start=4201, end=4209, text=""}
+checked_edits	107	{start=4214, end=4214, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-free.kava, line 115)\");"}
+checked_edits	108	{start=4227, end=4235, text=""}
+checked_edits	109	{start=4266, end=4276, text=""}
+checked_edits	110	{start=4282, end=4282, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-free.kava, line 117)\");"}
+checked_edits	111	{start=4297, end=4305, text=""}
+checked_edits	112	{start=4360, end=4370, text=""}
+checked_edits	113	{start=4376, end=4376, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type b: number[] failed (array-free.kava, line 119)\");"}
+checked_edits	114	{start=4391, end=4399, text=""}
+checked_edits	115	{start=4478, end=4488, text=""}
+checked_edits	116	{start=4494, end=4494, text=" if (!((Array.isArray(after) && after.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type after: number[] failed (array-free.kava, line 123)\");"}
+checked_edits	117	{start=4507, end=4515, text=""}
+checked_edits	118	{start=4556, end=4562, text="{ const result ="}
+checked_edits	119	{start=4600, end=4600, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (array-free.kava, line 112)\"); return result; }"}
 body_wraps	0
 uses	313
 uses	0	{name="weighed", index=1, line=8, column=10, role=Bound, code=Ordinary}
@@ -206,8 +206,8 @@ uses	8	{name="t", index=37, line=10, column=43, role=Assigned, code=Ordinary}
 uses	9	{name="t", index=39, line=10, column=47, role=Read, code=Ordinary}
 uses	10	{name="a", index=41, line=10, column=51, role=Read, code=Ordinary}
 uses	11	{name="i", index=43, line=10, column=53, role=Read, code=Ordinary}
-uses	12	{name="toNumber", index=46, line=10, column=58, role=Read, code=Ordinary}
-uses	13	{name="i", index=48, line=10, column=67, role=Read, code=Ordinary}
+uses	12	{name="to_number", index=46, line=10, column=58, role=Read, code=Ordinary}
+uses	13	{name="i", index=48, line=10, column=68, role=Read, code=Ordinary}
 uses	14	{name="t", index=54, line=11, column=10, role=Read, code=Ordinary}
 uses	15	{name="interleaved", index=58, line=16, column=10, role=Bound, code=Ordinary}
 uses	16	{name="n", index=60, line=16, column=22, role=Bound, code=Ordinary}
@@ -268,15 +268,15 @@ uses	70	{name="weighed", index=289, line=36, column=10, role=Read, code=Ordinary
 uses	71	{name="a", index=291, line=36, column=18, role=Read, code=Ordinary}
 uses	72	{name="weighed", index=294, line=36, column=23, role=Read, code=Ordinary}
 uses	73	{name="b", index=296, line=36, column=31, role=Read, code=Ordinary}
-uses	74	{name="toNumber", index=299, line=36, column=36, role=Read, code=Ordinary}
-uses	75	{name="a", index=301, line=36, column=45, role=Read, code=Ordinary}
-uses	76	{name="length", index=303, line=36, column=47, role=Field, code=Ordinary}
-uses	77	{name="toNumber", index=306, line=36, column=57, role=Read, code=Ordinary}
-uses	78	{name="b", index=308, line=36, column=66, role=Read, code=Ordinary}
-uses	79	{name="length", index=310, line=36, column=68, role=Field, code=Ordinary}
-uses	80	{name="toNumber", index=313, line=36, column=78, role=Read, code=Ordinary}
-uses	81	{name="pad", index=315, line=36, column=87, role=Read, code=Ordinary}
-uses	82	{name="length", index=317, line=36, column=91, role=Field, code=Ordinary}
+uses	74	{name="to_number", index=299, line=36, column=36, role=Read, code=Ordinary}
+uses	75	{name="a", index=301, line=36, column=46, role=Read, code=Ordinary}
+uses	76	{name="length", index=303, line=36, column=48, role=Field, code=Ordinary}
+uses	77	{name="to_number", index=306, line=36, column=58, role=Read, code=Ordinary}
+uses	78	{name="b", index=308, line=36, column=68, role=Read, code=Ordinary}
+uses	79	{name="length", index=310, line=36, column=70, role=Field, code=Ordinary}
+uses	80	{name="to_number", index=313, line=36, column=80, role=Read, code=Ordinary}
+uses	81	{name="pad", index=315, line=36, column=90, role=Read, code=Ordinary}
+uses	82	{name="length", index=317, line=36, column=94, role=Field, code=Ordinary}
 uses	83	{name="held", index=322, line=41, column=10, role=Bound, code=Ordinary}
 uses	84	{name="n", index=324, line=41, column=15, role=Bound, code=Ordinary}
 uses	85	{name="xs", index=332, line=42, column=9, role=Bound, code=Ordinary}
@@ -330,9 +330,9 @@ uses	132	{name="a", index=524, line=58, column=39, role=Read, code=Ordinary}
 uses	133	{name="push", index=526, line=58, column=41, role=Field, code=Ordinary}
 uses	134	{name="i", index=528, line=58, column=46, role=Read, code=Ordinary}
 uses	135	{name="i", index=530, line=58, column=50, role=Read, code=Ordinary}
-uses	136	{name="toNumber", index=534, line=59, column=10, role=Read, code=Ordinary}
-uses	137	{name="a", index=536, line=59, column=19, role=Read, code=Ordinary}
-uses	138	{name="length", index=538, line=59, column=21, role=Field, code=Ordinary}
+uses	136	{name="to_number", index=534, line=59, column=10, role=Read, code=Ordinary}
+uses	137	{name="a", index=536, line=59, column=20, role=Read, code=Ordinary}
+uses	138	{name="length", index=538, line=59, column=22, role=Field, code=Ordinary}
 uses	139	{name="passed", index=543, line=61, column=10, role=Bound, code=Ordinary}
 uses	140	{name="n", index=545, line=61, column=17, role=Bound, code=Ordinary}
 uses	141	{name="a", index=553, line=62, column=9, role=Bound, code=Ordinary}
@@ -377,9 +377,9 @@ uses	179	{name="w", index=715, line=77, column=14, role=Bound, code=Ordinary}
 uses	180	{name="words", index=717, line=77, column=19, role=Read, code=Ordinary}
 uses	181	{name="t", index=719, line=77, column=26, role=Assigned, code=Ordinary}
 uses	182	{name="t", index=721, line=77, column=30, role=Read, code=Ordinary}
-uses	183	{name="toNumber", index=723, line=77, column=34, role=Read, code=Ordinary}
-uses	184	{name="w", index=725, line=77, column=43, role=Read, code=Ordinary}
-uses	185	{name="length", index=727, line=77, column=45, role=Field, code=Ordinary}
+uses	183	{name="to_number", index=723, line=77, column=34, role=Read, code=Ordinary}
+uses	184	{name="w", index=725, line=77, column=44, role=Read, code=Ordinary}
+uses	185	{name="length", index=727, line=77, column=46, role=Field, code=Ordinary}
 uses	186	{name="t", index=731, line=78, column=10, role=Read, code=Ordinary}
 uses	187	{name="small", index=735, line=83, column=10, role=Bound, code=Ordinary}
 uses	188	{name="n", index=737, line=83, column=16, role=Bound, code=Ordinary}

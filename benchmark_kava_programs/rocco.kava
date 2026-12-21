@@ -133,7 +133,7 @@ function nextSeed(seed: i64): i64 {
 
 // A seed as a number from -1 up to 1.
 function unitOf(seed: i64): number {
-  return toNumber(seed) / 1073741823.5 - 1;
+  return to_number(seed) / 1073741823.5 - 1;
 }
 
 // Not Rocco's: vectorNormalize's shape over a rotation's four components.
@@ -232,7 +232,7 @@ function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, no
   }
   worlds[0] = copied(lent locals[0]);
   for (let i: i64 = 1; i < nodes; ++i) {
-    worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
+    worlds[i] = poseCompose(lent worlds[div_trunc(i - 1, 2)], lent locals[i]);
   }
   for (let i: i64 = 0; i < nodes; ++i) {
     own const turn: Rotation = worldTurn(lent worlds[i], lent given.axes[i]);
@@ -251,7 +251,7 @@ function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, no
 // usage line; typed Kava can't exit, so the run prints the line and
 // runs no frame (main, below).
 function sizeGiven(place: i64, full: i64): i64 {
-  return process.argv.length > 2 + place ? toI64(Number(process.argv[2 + place])) : full;
+  return process.argv.length > 2 + place ? to_i64(Number(process.argv[2 + place])) : full;
 }
 
 function main(): void {
@@ -276,7 +276,7 @@ function main(): void {
     sum = sum + frame(inout locals, inout worlds, lent made, nodes, points);
   }
   // Truncated toward zero, as Roc's to_i64_wrap: far below 2^53 here.
-  const checksum: i64 = toI64(Math.trunc(sum * 1000000));
+  const checksum: i64 = to_i64(Math.trunc(sum * 1000000));
   print_line(`${rounds} rounds of ${nodes} nodes and ${points} points`);
   print_line(`checksum ${checksum}`);
 }

@@ -123,14 +123,14 @@ a	47	1
 a	47	1	
 n	47	2	Call
 n	48	1	Name
-a	49	1	indexOfFrom
+a	49	1	index_of_from
 a	49	2	Undeclared
 a	49	3	6	15
 n	48	2	Single
 n	50	1	Name
 a	51	1	t
 a	51	2	Local	0	0
-a	51	3	6	27
+a	51	3	6	29
 n	48	2	Single
 n	52	1	Text
 a	53	1	€
@@ -138,17 +138,17 @@ n	48	2	Single
 n	54	1	Number
 a	55	1	4008000000000000
 a	55	2	Integer
-a	48	3	6	26
+a	48	3	6	28
 n	47	2	Call
 n	56	1	Name
-a	57	1	indexOfFrom
+a	57	1	index_of_from
 a	57	2	Undeclared
-a	57	3	6	43
+a	57	3	6	45
 n	56	2	Single
 n	58	1	Name
 a	59	1	t
 a	59	2	Local	0	0
-a	59	3	6	55
+a	59	3	6	59
 n	56	2	Single
 n	60	1	Text
 a	61	1	€
@@ -156,17 +156,17 @@ n	56	2	Single
 n	62	1	Number
 a	63	1	4010000000000000
 a	63	2	Integer
-a	56	3	6	54
+a	56	3	6	58
 n	47	2	Call
 n	64	1	Name
-a	65	1	indexOfFrom
+a	65	1	index_of_from
 a	65	2	Undeclared
-a	65	3	6	71
+a	65	3	6	75
 n	64	2	Single
 n	66	1	Name
 a	67	1	t
 a	67	2	Local	0	0
-a	67	3	6	83
+a	67	3	6	89
 n	64	2	Single
 n	68	1	Text
 a	69	1	z
@@ -174,29 +174,29 @@ n	64	2	Single
 n	70	1	Number
 a	71	1	4010000000000000
 a	71	2	Integer
-a	64	3	6	82
+a	64	3	6	88
 n	47	2	Call
 n	72	1	Member
 n	73	1	Name
 a	74	1	t
 a	74	2	Local	0	0
-a	74	3	6	97
+a	74	3	6	103
 a	73	2	index_of
-a	73	3	6	98
+a	73	3	6	104
 n	72	2	Single
 n	75	1	Text
 a	76	1	
-a	72	3	6	107
+a	72	3	6	113
 n	47	2	Call
 n	77	1	Name
-a	78	1	indexOfFrom
+a	78	1	index_of_from
 a	78	2	Undeclared
-a	78	3	6	115
+a	78	3	6	121
 n	77	2	Single
 n	79	1	Name
 a	80	1	t
 a	80	2	Local	0	0
-a	80	3	6	127
+a	80	3	6	135
 n	77	2	Single
 n	81	1	Text
 a	82	1	
@@ -204,17 +204,17 @@ n	77	2	Single
 n	83	1	Number
 a	84	1	4010000000000000
 a	84	2	Integer
-a	77	3	6	126
+a	77	3	6	134
 n	47	2	Call
 n	85	1	Name
-a	86	1	indexOfFrom
+a	86	1	index_of_from
 a	86	2	Undeclared
-a	86	3	6	140
+a	86	3	6	148
 n	85	2	Single
 n	87	1	Name
 a	88	1	t
 a	88	2	Local	0	0
-a	88	3	6	152
+a	88	3	6	162
 n	85	2	Single
 n	89	1	Text
 a	90	1	
@@ -222,13 +222,13 @@ n	85	2	Single
 n	91	1	Number
 a	92	1	4058c00000000000
 a	92	2	Integer
-a	85	3	6	151
+a	85	3	6	161
 a	47	3	6	13
-a	47	3	6	41
-a	47	3	6	69
-a	47	3	6	95
-a	47	3	6	113
-a	47	3	6	138
+a	47	3	6	43
+a	47	3	6	73
+a	47	3	6	101
+a	47	3	6	119
+a	47	3	6	146
 a	44	3	6	11
 n	1	statements	Expression
 n	93	1	Call
@@ -291,7 +291,7 @@ a	117	1	a
 a	113	3	7	88
 n	97	2	Call
 n	118	1	Name
-a	119	1	indexOfFrom
+a	119	1	index_of_from
 a	119	2	Undeclared
 a	119	3	7	97
 n	118	2	Single
@@ -304,12 +304,12 @@ n	118	2	Single
 n	124	1	Number
 a	125	1	4000000000000000
 a	125	2	Integer
-a	118	3	7	108
+a	118	3	7	110
 n	97	2	Call
 n	126	1	Name
-a	127	1	indexOfFrom
+a	127	1	index_of_from
 a	127	2	Undeclared
-a	127	3	7	127
+a	127	3	7	129
 n	126	2	Single
 n	128	1	Text
 a	129	1	abc
@@ -320,13 +320,13 @@ n	126	2	Single
 n	132	1	Number
 a	133	1	4008000000000000
 a	133	2	Integer
-a	126	3	7	138
+a	126	3	7	142
 a	97	3	7	13
 a	97	3	7	36
 a	97	3	7	56
 a	97	3	7	75
 a	97	3	7	95
-a	97	3	7	125
+a	97	3	7	127
 a	94	3	7	11
 n	1	statements	Expression
 n	134	1	Call
@@ -371,14 +371,14 @@ n	138	2	Binary
 a	151	1	GreaterOrEqual
 n	151	2	Call
 n	152	1	Name
-a	153	1	indexOfFrom
+a	153	1	index_of_from
 a	153	2	Undeclared
 a	153	3	8	79
 n	152	2	Single
 n	154	1	Name
 a	155	1	t
 a	155	2	Local	0	0
-a	155	3	8	91
+a	155	3	8	93
 n	152	2	Single
 n	156	1	Text
 a	157	1	€
@@ -386,23 +386,23 @@ n	152	2	Single
 n	158	1	Number
 a	159	1	4018000000000000
 a	159	2	Integer
-a	152	3	8	90
+a	152	3	8	92
 n	151	3	Number
 a	160	1	0000000000000000
 a	160	2	Integer
-a	151	4	8	104
+a	151	4	8	106
 n	138	2	Binary
 a	161	1	GreaterOrEqual
 n	161	2	Call
 n	162	1	Name
-a	163	1	indexOfFrom
+a	163	1	index_of_from
 a	163	2	Undeclared
-a	163	3	8	112
+a	163	3	8	114
 n	162	2	Single
 n	164	1	Name
 a	165	1	t
 a	165	2	Local	0	0
-a	165	3	8	124
+a	165	3	8	128
 n	162	2	Single
 n	166	1	Text
 a	167	1	€
@@ -410,15 +410,15 @@ n	162	2	Single
 n	168	1	Number
 a	169	1	401c000000000000
 a	169	2	Integer
-a	162	3	8	123
+a	162	3	8	127
 n	161	3	Number
 a	170	1	0000000000000000
 a	170	2	Integer
-a	161	4	8	137
+a	161	4	8	141
 a	138	3	8	13
 a	138	3	8	40
 a	138	3	8	77
-a	138	3	8	110
+a	138	3	8	112
 a	135	3	8	11
 n	1	scoping	Scoped
 a	171	1	t

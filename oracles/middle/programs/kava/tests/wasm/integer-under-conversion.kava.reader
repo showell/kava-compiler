@@ -8,18 +8,18 @@ strip_edits	3	{start=582, end=587, text=""}
 strip_edits	4	{start=595, end=602, text=""}
 strip_edits	5	{start=603, end=608, text=""}
 strip_edits	6	{start=620, end=625, text=""}
-strip_edits	7	{start=735, end=740, text=""}
-strip_edits	8	{start=743, end=748, text=""}
-strip_edits	9	{start=751, end=756, text=""}
-strip_edits	10	{start=757, end=762, text=""}
-strip_edits	11	{start=853, end=858, text=""}
-strip_edits	12	{start=859, end=866, text=""}
-strip_edits	13	{start=977, end=985, text=""}
-strip_edits	14	{start=988, end=993, text=""}
-strip_edits	15	{start=994, end=1002, text=""}
-strip_edits	16	{start=1258, end=1265, text=""}
-strip_edits	17	{start=1300, end=1307, text=""}
-strip_edits	18	{start=1456, end=1461, text=""}
+strip_edits	7	{start=736, end=741, text=""}
+strip_edits	8	{start=744, end=749, text=""}
+strip_edits	9	{start=752, end=757, text=""}
+strip_edits	10	{start=758, end=763, text=""}
+strip_edits	11	{start=858, end=863, text=""}
+strip_edits	12	{start=864, end=871, text=""}
+strip_edits	13	{start=985, end=993, text=""}
+strip_edits	14	{start=996, end=1001, text=""}
+strip_edits	15	{start=1002, end=1010, text=""}
+strip_edits	16	{start=1268, end=1275, text=""}
+strip_edits	17	{start=1310, end=1317, text=""}
+strip_edits	18	{start=1466, end=1471, text=""}
 checked_edits	37
 checked_edits	0	{start=450, end=455, text=""}
 checked_edits	1	{start=459, end=464, text=""}
@@ -35,29 +35,29 @@ checked_edits	10	{start=595, end=602, text=""}
 checked_edits	11	{start=603, end=608, text=""}
 checked_edits	12	{start=620, end=625, text=""}
 checked_edits	13	{start=630, end=630, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (integer-under-conversion.kava, line 13)\");"}
-checked_edits	14	{start=704, end=710, text="{ const result ="}
-checked_edits	15	{start=715, end=715, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 12)\"); return result; }"}
-checked_edits	16	{start=735, end=740, text=""}
-checked_edits	17	{start=743, end=748, text=""}
-checked_edits	18	{start=751, end=756, text=""}
-checked_edits	19	{start=757, end=762, text=""}
-checked_edits	20	{start=767, end=773, text="{ const result ="}
-checked_edits	21	{start=832, end=832, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 17)\"); return result; }"}
-checked_edits	22	{start=853, end=858, text=""}
-checked_edits	23	{start=859, end=866, text=""}
-checked_edits	24	{start=871, end=877, text="{ const result ="}
-checked_edits	25	{start=954, end=954, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (integer-under-conversion.kava, line 20)\"); return result; }"}
-checked_edits	26	{start=977, end=985, text=""}
-checked_edits	27	{start=988, end=993, text=""}
-checked_edits	28	{start=994, end=1002, text=""}
-checked_edits	29	{start=1007, end=1013, text="{ const result ="}
-checked_edits	30	{start=1043, end=1043, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-under-conversion.kava, line 23)\"); return result; }"}
-checked_edits	31	{start=1258, end=1265, text=""}
-checked_edits	32	{start=1292, end=1292, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type e: i64[] failed (integer-under-conversion.kava, line 28)\");"}
-checked_edits	33	{start=1300, end=1307, text=""}
-checked_edits	34	{start=1319, end=1319, text=" if (!((Array.isArray(o) && o.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type o: i64[] failed (integer-under-conversion.kava, line 29)\");"}
-checked_edits	35	{start=1456, end=1461, text=""}
-checked_edits	36	{start=1466, end=1466, text=" if (!($kava_is_i64(seven))) $kava_fail(\"kava: type seven: i64 failed (integer-under-conversion.kava, line 32)\");"}
+checked_edits	14	{start=705, end=711, text="{ const result ="}
+checked_edits	15	{start=716, end=716, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 12)\"); return result; }"}
+checked_edits	16	{start=736, end=741, text=""}
+checked_edits	17	{start=744, end=749, text=""}
+checked_edits	18	{start=752, end=757, text=""}
+checked_edits	19	{start=758, end=763, text=""}
+checked_edits	20	{start=768, end=774, text="{ const result ="}
+checked_edits	21	{start=837, end=837, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-under-conversion.kava, line 17)\"); return result; }"}
+checked_edits	22	{start=858, end=863, text=""}
+checked_edits	23	{start=864, end=871, text=""}
+checked_edits	24	{start=876, end=882, text="{ const result ="}
+checked_edits	25	{start=962, end=962, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (integer-under-conversion.kava, line 20)\"); return result; }"}
+checked_edits	26	{start=985, end=993, text=""}
+checked_edits	27	{start=996, end=1001, text=""}
+checked_edits	28	{start=1002, end=1010, text=""}
+checked_edits	29	{start=1015, end=1021, text="{ const result ="}
+checked_edits	30	{start=1053, end=1053, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (integer-under-conversion.kava, line 23)\"); return result; }"}
+checked_edits	31	{start=1268, end=1275, text=""}
+checked_edits	32	{start=1302, end=1302, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type e: i64[] failed (integer-under-conversion.kava, line 28)\");"}
+checked_edits	33	{start=1310, end=1317, text=""}
+checked_edits	34	{start=1329, end=1329, text=" if (!((Array.isArray(o) && o.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type o: i64[] failed (integer-under-conversion.kava, line 29)\");"}
+checked_edits	35	{start=1466, end=1471, text=""}
+checked_edits	36	{start=1476, end=1476, text=" if (!($kava_is_i64(seven))) $kava_fail(\"kava: type seven: i64 failed (integer-under-conversion.kava, line 32)\");"}
 body_wraps	0
 uses	84
 uses	0	{name="step", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -79,42 +79,42 @@ uses	15	{name="places", index=72, line=14, column=23, role=Read, code=Ordinary}
 uses	16	{name="run", index=74, line=14, column=31, role=Assigned, code=Ordinary}
 uses	17	{name="step", index=76, line=14, column=37, role=Read, code=Ordinary}
 uses	18	{name="run", index=78, line=14, column=42, role=Read, code=Ordinary}
-uses	19	{name="divTrunc", index=80, line=14, column=47, role=Read, code=Ordinary}
-uses	20	{name="n", index=82, line=14, column=56, role=Read, code=Ordinary}
-uses	21	{name="place", index=84, line=14, column=59, role=Read, code=Ordinary}
+uses	19	{name="div_trunc", index=80, line=14, column=47, role=Read, code=Ordinary}
+uses	20	{name="n", index=82, line=14, column=57, role=Read, code=Ordinary}
+uses	21	{name="place", index=84, line=14, column=60, role=Read, code=Ordinary}
 uses	22	{name="run", index=91, line=15, column=10, role=Read, code=Ordinary}
 uses	23	{name="summed", index=95, line=17, column=10, role=Bound, code=Ordinary}
 uses	24	{name="a", index=97, line=17, column=17, role=Bound, code=Ordinary}
 uses	25	{name="b", index=101, line=17, column=25, role=Bound, code=Ordinary}
 uses	26	{name="c", index=105, line=17, column=33, role=Bound, code=Ordinary}
 uses	27	{name="a", index=113, line=18, column=10, role=Read, code=Ordinary}
-uses	28	{name="divTrunc", index=115, line=18, column=14, role=Read, code=Ordinary}
-uses	29	{name="b", index=117, line=18, column=23, role=Read, code=Ordinary}
-uses	30	{name="c", index=119, line=18, column=26, role=Read, code=Ordinary}
-uses	31	{name="divFloor", index=122, line=18, column=31, role=Read, code=Ordinary}
-uses	32	{name="b", index=124, line=18, column=40, role=Read, code=Ordinary}
-uses	33	{name="c", index=126, line=18, column=43, role=Read, code=Ordinary}
-uses	34	{name="toI64", index=131, line=18, column=52, role=Read, code=Ordinary}
-uses	35	{name="toI32", index=133, line=18, column=58, role=Read, code=Ordinary}
-uses	36	{name="a", index=135, line=18, column=64, role=Read, code=Ordinary}
+uses	28	{name="div_trunc", index=115, line=18, column=14, role=Read, code=Ordinary}
+uses	29	{name="b", index=117, line=18, column=24, role=Read, code=Ordinary}
+uses	30	{name="c", index=119, line=18, column=27, role=Read, code=Ordinary}
+uses	31	{name="div_floor", index=122, line=18, column=32, role=Read, code=Ordinary}
+uses	32	{name="b", index=124, line=18, column=42, role=Read, code=Ordinary}
+uses	33	{name="c", index=126, line=18, column=45, role=Read, code=Ordinary}
+uses	34	{name="to_i64", index=131, line=18, column=54, role=Read, code=Ordinary}
+uses	35	{name="to_i32", index=133, line=18, column=61, role=Read, code=Ordinary}
+uses	36	{name="a", index=135, line=18, column=68, role=Read, code=Ordinary}
 uses	37	{name="edges", index=141, line=20, column=10, role=Bound, code=Ordinary}
 uses	38	{name="big", index=143, line=20, column=16, role=Bound, code=Ordinary}
 uses	39	{name="big", index=154, line=21, column=11, role=Read, code=Ordinary}
-uses	40	{name="divTrunc", index=156, line=21, column=17, role=Read, code=Ordinary}
-uses	41	{name="big", index=158, line=21, column=26, role=Read, code=Ordinary}
-uses	42	{name="big", index=164, line=21, column=36, role=Read, code=Ordinary}
-uses	43	{name="divFloor", index=166, line=21, column=42, role=Read, code=Ordinary}
-uses	44	{name="big", index=168, line=21, column=51, role=Read, code=Ordinary}
-uses	45	{name="big", index=173, line=21, column=60, role=Read, code=Ordinary}
-uses	46	{name="divTrunc", index=175, line=21, column=66, role=Read, code=Ordinary}
-uses	47	{name="big", index=178, line=21, column=76, role=Read, code=Ordinary}
+uses	40	{name="div_trunc", index=156, line=21, column=17, role=Read, code=Ordinary}
+uses	41	{name="big", index=158, line=21, column=27, role=Read, code=Ordinary}
+uses	42	{name="big", index=164, line=21, column=37, role=Read, code=Ordinary}
+uses	43	{name="div_floor", index=166, line=21, column=43, role=Read, code=Ordinary}
+uses	44	{name="big", index=168, line=21, column=53, role=Read, code=Ordinary}
+uses	45	{name="big", index=173, line=21, column=62, role=Read, code=Ordinary}
+uses	46	{name="div_trunc", index=175, line=21, column=68, role=Read, code=Ordinary}
+uses	47	{name="big", index=178, line=21, column=79, role=Read, code=Ordinary}
 uses	48	{name="fractions", index=187, line=23, column=10, role=Bound, code=Ordinary}
 uses	49	{name="d", index=189, line=23, column=20, role=Bound, code=Ordinary}
 uses	50	{name="n", index=193, line=23, column=31, role=Bound, code=Ordinary}
 uses	51	{name="d", index=201, line=24, column=10, role=Read, code=Ordinary}
-uses	52	{name="toNumber", index=203, line=24, column=14, role=Read, code=Ordinary}
-uses	53	{name="divTrunc", index=205, line=24, column=23, role=Read, code=Ordinary}
-uses	54	{name="n", index=207, line=24, column=32, role=Read, code=Ordinary}
+uses	52	{name="to_number", index=203, line=24, column=14, role=Read, code=Ordinary}
+uses	53	{name="div_trunc", index=205, line=24, column=24, role=Read, code=Ordinary}
+uses	54	{name="n", index=207, line=24, column=34, role=Read, code=Ordinary}
 uses	55	{name="print_line", index=214, line=26, column=1, role=Read, code=Ordinary}
 uses	56	{name="walked", index=217, line=26, column=15, role=Read, code=Ordinary}
 uses	57	{name="walked", index=236, line=26, column=58, role=Read, code=Ordinary}
@@ -142,8 +142,8 @@ uses	78	{name="print_line", index=379, line=33, column=1, role=Read, code=Ordina
 uses	79	{name="process", index=382, line=33, column=15, role=Read, code=Ordinary}
 uses	80	{name="argv", index=384, line=33, column=23, role=Field, code=Ordinary}
 uses	81	{name="length", index=386, line=33, column=28, role=Field, code=Ordinary}
-uses	82	{name="divTrunc", index=394, line=33, column=50, role=Read, code=Ordinary}
-uses	83	{name="seven", index=396, line=33, column=59, role=Read, code=Ordinary}
+uses	82	{name="div_trunc", index=394, line=33, column=50, role=Read, code=Ordinary}
+uses	83	{name="seven", index=396, line=33, column=60, role=Read, code=Ordinary}
 constants	4
 constants	0	70
 constants	1	293

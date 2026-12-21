@@ -18,8 +18,8 @@ trap	14	77	24	Compound("+=")	i64
 trap	15	88	33	Stepped(Increment)	i64
 trap	16	88	45	Indexed	-
 trap	17	88	38	Compound("+=")	i64
-trap	18	101	29	Overflow	i64
-trap	19	101	34	Overflow	i64
+trap	18	101	30	Overflow	i64
+trap	19	101	35	Overflow	i64
 trap	20	101	17	Divided	i64
 trap	21	102	42	Overflow	i64
 declared-fields	0
@@ -69,8 +69,8 @@ expression	2	22	16	Member	i64
 expression	3	22	24	Binary	boolean
 expression	4	22	28	Member	i64
 expression	5	24	23	Binary	i64
-expression	6	33	24	Call	i64
-expression	7	33	27	Member	i64
+expression	6	33	25	Call	i64
+expression	7	33	28	Member	i64
 expression	8	35	26	Binary	boolean
 expression	9	35	34	Step	i64
 expression	10	35	39	Binary	i64
@@ -87,8 +87,8 @@ expression	20	57	29	Binary	boolean
 expression	21	57	35	Step	i32
 expression	22	57	40	Step	i32
 expression	23	66	29	Call	Items(i32)
-expression	24	67	15	Call	i32
-expression	25	67	18	Member	i64
+expression	24	67	16	Call	i32
+expression	25	67	19	Member	i64
 expression	26	75	22	ArrayLit	Items(i64)
 expression	27	75	25	Member	i64
 expression	28	77	24	Binary	i64
@@ -99,9 +99,9 @@ expression	32	88	38	Binary	i64
 expression	33	88	45	Index	i64
 expression	34	99	19	Member	i64
 expression	35	100	13	Binary	boolean
-expression	36	101	25	Call	i64
-expression	37	101	29	Binary	i64
-expression	38	101	34	Binary	i64
+expression	36	101	26	Call	i64
+expression	37	101	30	Binary	i64
+expression	38	101	35	Binary	i64
 expression	39	102	13	Binary	boolean
 expression	40	102	42	Binary	i64
 expression	41	111	23	Call	i64

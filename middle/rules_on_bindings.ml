@@ -38,7 +38,7 @@ let math_held (facts : Bindings_facts.t) =
 
 let own_calls (facts : Bindings_facts.t) =
   List.filter_map
-    (fun (site : builtin_call) -> match site.callee with Global_named (("indexOfFrom" | "print_line") as name) -> Some (name, site.callee_position) | _ -> None)
+    (fun (site : builtin_call) -> match site.callee with Global_named (("index_of_from" | "print_line") as name) -> Some (name, site.callee_position) | _ -> None)
     facts.builtin_calls
 
 let calls_held (facts : Bindings_facts.t) calls =
@@ -50,7 +50,7 @@ let calls_held (facts : Bindings_facts.t) calls =
     refused Calls_only position "output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed"
   | Some (_, position) ->
     refused Calls_only position
-      "search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made"
+      "search: `index_of_from` is kava's own search from a position, written only as a call, `index_of_from(s, t, start)`: call it where the search is made"
 
 let builtins_kept (facts : Bindings_facts.t) kinds =
   let replaced (member_write : member_write) =

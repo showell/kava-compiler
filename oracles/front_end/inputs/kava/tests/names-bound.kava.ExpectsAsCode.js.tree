@@ -9,7 +9,7 @@ a	3	names	text
 n	3	statements	Return
 n	5	1	Call
 n	6	1	Name
-a	7	1	toNumber
+a	7	1	to_number
 a	7	2	Undeclared
 a	7	3	5	10
 n	6	2	Single
@@ -17,10 +17,10 @@ n	8	1	Member
 n	9	1	Name
 a	10	1	text
 a	10	2	Local	0	0
-a	10	3	5	19
+a	10	3	5	20
 a	9	2	length
-a	9	3	5	23
-a	6	3	5	18
+a	9	3	5	24
+a	6	3	5	19
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	4	1

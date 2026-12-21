@@ -4,7 +4,7 @@
 function quartered(places       , program     )      {
   let total      = 0;
   for (const place of places) {
-    total = total + divTrunc(program, place);
+    total = total + div_trunc(program, place);
     print_line(`${total}`);
   }
   return total;

@@ -6,8 +6,8 @@ strip_edits	1	{start=705, end=710, text=""}
 strip_edits	2	{start=732, end=737, text=""}
 strip_edits	3	{start=806, end=811, text=""}
 strip_edits	4	{start=856, end=864, text=""}
-strip_edits	5	{start=939, end=944, text=""}
-strip_edits	6	{start=1120, end=1128, text=""}
+strip_edits	5	{start=941, end=946, text=""}
+strip_edits	6	{start=1122, end=1130, text=""}
 checked_edits	14
 checked_edits	0	{start=677, end=682, text=""}
 checked_edits	1	{start=696, end=696, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (number-sweep.kava, line 12)\");"}
@@ -18,11 +18,11 @@ checked_edits	5	{start=742, end=742, text=" if (!($kava_is_i32(count))) $kava_fa
 checked_edits	6	{start=806, end=811, text=""}
 checked_edits	7	{start=819, end=819, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (number-sweep.kava, line 17)\");"}
 checked_edits	8	{start=856, end=864, text=""}
-checked_edits	9	{start=898, end=898, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (number-sweep.kava, line 19)\");"}
-checked_edits	10	{start=939, end=944, text=""}
-checked_edits	11	{start=964, end=964, text=" if (!($kava_is_i64(steps))) $kava_fail(\"kava: type steps: i64 failed (number-sweep.kava, line 21)\");"}
-checked_edits	12	{start=1120, end=1128, text=""}
-checked_edits	13	{start=1155, end=1155, text=" if (!(typeof sign === \"number\")) $kava_fail(\"kava: type sign: number failed (number-sweep.kava, line 31)\");"}
+checked_edits	9	{start=900, end=900, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (number-sweep.kava, line 19)\");"}
+checked_edits	10	{start=941, end=946, text=""}
+checked_edits	11	{start=966, end=966, text=" if (!($kava_is_i64(steps))) $kava_fail(\"kava: type steps: i64 failed (number-sweep.kava, line 21)\");"}
+checked_edits	12	{start=1122, end=1130, text=""}
+checked_edits	13	{start=1157, end=1157, text=" if (!(typeof sign === \"number\")) $kava_fail(\"kava: type sign: number failed (number-sweep.kava, line 31)\");"}
 body_wraps	0
 uses	45
 uses	0	{name="m", index=1, line=12, column=7, role=Bound, code=Ordinary}
@@ -38,10 +38,10 @@ uses	9	{name="seed", index=45, line=18, column=3, role=Assigned, code=Ordinary}
 uses	10	{name="seed", index=48, line=18, column=11, role=Read, code=Ordinary}
 uses	11	{name="m", index=53, line=18, column=27, role=Read, code=Ordinary}
 uses	12	{name="x", index=56, line=19, column=7, role=Bound, code=Ordinary}
-uses	13	{name="toNumber", index=60, line=19, column=19, role=Read, code=Ordinary}
-uses	14	{name="top", index=62, line=19, column=28, role=Read, code=Ordinary}
-uses	15	{name="toNumber", index=65, line=19, column=35, role=Read, code=Ordinary}
-uses	16	{name="seed", index=67, line=19, column=44, role=Read, code=Ordinary}
+uses	13	{name="to_number", index=60, line=19, column=19, role=Read, code=Ordinary}
+uses	14	{name="top", index=62, line=19, column=29, role=Read, code=Ordinary}
+uses	15	{name="to_number", index=65, line=19, column=36, role=Read, code=Ordinary}
+uses	16	{name="seed", index=67, line=19, column=46, role=Read, code=Ordinary}
 uses	17	{name="seed", index=70, line=20, column=3, role=Assigned, code=Ordinary}
 uses	18	{name="seed", index=73, line=20, column=11, role=Read, code=Ordinary}
 uses	19	{name="m", index=78, line=20, column=27, role=Read, code=Ordinary}
@@ -67,8 +67,8 @@ uses	38	{name="print_line", index=163, line=33, column=3, role=Read, code=Ordina
 uses	39	{name="sign", index=166, line=33, column=17, role=Read, code=Ordinary}
 uses	40	{name="x", index=168, line=33, column=24, role=Read, code=Ordinary}
 uses	41	{name="x", index=170, line=33, column=29, role=Read, code=Ordinary}
-uses	42	{name="toNumber", index=174, line=33, column=40, role=Read, code=Ordinary}
-uses	43	{name="seed", index=176, line=33, column=49, role=Read, code=Ordinary}
+uses	42	{name="to_number", index=174, line=33, column=40, role=Read, code=Ordinary}
+uses	43	{name="seed", index=176, line=33, column=50, role=Read, code=Ordinary}
 uses	44	{name="count", index=183, line=34, column=3, role=Updated, code=Ordinary}
 constants	3
 constants	0	1

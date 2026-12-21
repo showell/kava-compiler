@@ -36,8 +36,8 @@ expression	10	38	36	Call	i32
 expression	11	38	39	Binary	i32
 expression	12	38	46	Binary	i32
 expression	13	38	52	Call	i32
-expression	14	38	61	Call	i32
-expression	15	38	64	Binary	i32
+expression	14	38	62	Call	i32
+expression	15	38	65	Binary	i32
 expression	16	42	18	Call	i32
 expression	17	42	41	Call	i64
 expression	18	42	42	ArrayLit	Items(i64)

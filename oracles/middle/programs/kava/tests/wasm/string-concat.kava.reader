@@ -41,8 +41,8 @@ uses	17	{name="u", index=75, line=13, column=5, role=Bound, code=Ordinary}
 uses	18	{name="n", index=82, line=14, column=5, role=Bound, code=Ordinary}
 uses	19	{name="n", index=90, line=15, column=8, role=Read, code=Ordinary}
 uses	20	{name="u", index=95, line=16, column=3, role=Updated, code=Ordinary}
-uses	21	{name="toNumber", index=97, line=16, column=8, role=Read, code=Ordinary}
-uses	22	{name="n", index=99, line=16, column=17, role=Read, code=Ordinary}
+uses	21	{name="to_number", index=97, line=16, column=8, role=Read, code=Ordinary}
+uses	22	{name="n", index=99, line=16, column=18, role=Read, code=Ordinary}
 uses	23	{name="u", index=104, line=17, column=3, role=Updated, code=Ordinary}
 uses	24	{name="n", index=109, line=18, column=5, role=Updated, code=Ordinary}
 uses	25	{name="print_line", index=112, line=20, column=1, role=Read, code=Ordinary}

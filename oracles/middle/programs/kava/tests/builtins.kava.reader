@@ -6,18 +6,18 @@ strip_edits	1	{start=247, end=252, text=""}
 strip_edits	2	{start=255, end=263, text=""}
 strip_edits	3	{start=266, end=276, text=""}
 strip_edits	4	{start=277, end=283, text=""}
-strip_edits	5	{start=642, end=652, text=""}
-strip_edits	6	{start=680, end=690, text=""}
+strip_edits	5	{start=644, end=654, text=""}
+strip_edits	6	{start=682, end=692, text=""}
 checked_edits	9
 checked_edits	0	{start=234, end=244, text=""}
 checked_edits	1	{start=247, end=252, text=""}
 checked_edits	2	{start=255, end=263, text=""}
 checked_edits	3	{start=266, end=276, text=""}
 checked_edits	4	{start=277, end=283, text=""}
-checked_edits	5	{start=642, end=652, text=""}
-checked_edits	6	{start=666, end=666, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type g: number[] failed (builtins.kava, line 10)\");"}
-checked_edits	7	{start=680, end=690, text=""}
-checked_edits	8	{start=704, end=704, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (builtins.kava, line 11)\");"}
+checked_edits	5	{start=644, end=654, text=""}
+checked_edits	6	{start=668, end=668, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type g: number[] failed (builtins.kava, line 10)\");"}
+checked_edits	7	{start=682, end=692, text=""}
+checked_edits	8	{start=706, end=706, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (builtins.kava, line 11)\");"}
 body_wraps	0
 uses	71
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -44,8 +44,8 @@ uses	20	{name="slice", index=73, line=6, column=19, role=Field, code=Ordinary}
 uses	21	{name="n", index=77, line=6, column=28, role=Read, code=Ordinary}
 uses	22	{name="s", index=80, line=6, column=34, role=Read, code=Ordinary}
 uses	23	{name="pad_start", index=82, line=6, column=36, role=Field, code=Ordinary}
-uses	24	{name="parseInt", index=89, line=6, column=57, role=Read, code=Ordinary}
-uses	25	{name="isNaN", index=96, line=6, column=79, role=Read, code=Ordinary}
+uses	24	{name="parse_int", index=89, line=6, column=57, role=Read, code=Ordinary}
+uses	25	{name="is_nan", index=96, line=6, column=80, role=Read, code=Ordinary}
 uses	26	{name="print_line", index=103, line=7, column=3, role=Read, code=Ordinary}
 uses	27	{name="r", index=106, line=7, column=17, role=Read, code=Ordinary}
 uses	28	{name="xs", index=112, line=7, column=27, role=Read, code=Ordinary}

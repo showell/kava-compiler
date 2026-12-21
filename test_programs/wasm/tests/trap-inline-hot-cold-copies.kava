@@ -10,7 +10,7 @@ function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a +
 function m(n: i64, d: i64): i64 {
   let s: i64 = g(n);
   for (let i: i64 = 0; i < 5; ++i) s = s + i % d;
-  return s + divTrunc(n, 1 + d);
+  return s + div_trunc(n, 1 + d);
 }
 
 function main(): void {

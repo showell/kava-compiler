@@ -5,9 +5,9 @@
         (template ""
           (of-num (math:num abs (to-number@4:24 kept (widened -3))))
           " "
-          (of-num (math:num min (to-number@4:49 kept (widened -3)) 1.5))
+          (of-num (math:num min (to-number@4:50 kept (widened -3)) 1.5))
           " "
-          (of-num (math:num floor (to-number@4:81 kept (widened -3))))
+          (of-num (math:num floor (to-number@4:83 kept (widened -3))))
           ""))))
   (print
     (then-drop [t2]
@@ -15,7 +15,7 @@
         (template ""
           (of-num (to-number@5:15 kept (widened 9007199254740991)))
           " "
-          (of-num (-:num (to-number@5:33 kept (widened 9007199254740991)) 1))
+          (of-num (-:num (to-number@5:34 kept (widened 9007199254740991)) 1))
           " "
-          (of-num (negated:num (to-number@5:56 kept (widened 9007199254740991))))
+          (of-num (negated:num (to-number@5:58 kept (widened 9007199254740991))))
           "")))))

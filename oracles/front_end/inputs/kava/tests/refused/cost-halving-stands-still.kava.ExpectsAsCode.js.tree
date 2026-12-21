@@ -34,7 +34,7 @@ a	14	3	4	7
 n	12	init	Initialized
 n	15	1	Call
 n	16	1	Name
-a	17	1	toI32
+a	17	1	to_i32
 a	17	2	Undeclared
 a	17	3	4	17
 n	16	2	Single
@@ -44,14 +44,14 @@ n	19	2	Member
 n	20	1	Name
 a	21	1	xs
 a	21	2	Local	0	0
-a	21	3	4	23
+a	21	3	4	24
 a	20	2	length
-a	20	3	4	25
+a	20	3	4	26
 n	19	3	Number
 a	22	1	3ff0000000000000
 a	22	2	Integer
-a	19	4	4	33
-a	16	3	4	22
+a	19	4	4	34
+a	16	3	4	23
 a	12	at	4	7
 n	3	statements	While
 n	23	1	WhileLoop
@@ -79,7 +79,7 @@ a	33	3	6	11
 n	31	init	Initialized
 n	34	1	Call
 n	35	1	Name
-a	36	1	divTrunc
+a	36	1	div_trunc
 a	36	2	Undeclared
 a	36	3	6	22
 n	35	2	Single
@@ -88,17 +88,17 @@ a	38	1	Add
 n	38	2	Name
 a	39	1	lo
 a	39	2	Local	1	2
-a	39	3	6	31
+a	39	3	6	32
 n	38	3	Name
 a	40	1	hi
 a	40	2	Local	1	3
-a	40	3	6	36
-a	38	4	6	34
+a	40	3	6	37
+a	38	4	6	35
 n	35	2	Single
 n	41	1	Number
 a	42	1	4000000000000000
 a	42	2	Integer
-a	35	3	6	30
+a	35	3	6	31
 a	31	at	6	11
 n	29	statements	If
 n	43	1	Binary

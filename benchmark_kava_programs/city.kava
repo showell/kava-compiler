@@ -18,8 +18,8 @@
 // compiler knows them before the run. With none, the run is the full size.
 const SIZE: i32 = 10;
 const ROUNDS: i32 = 15000;
-const rounds: i32 = process.argv.length > 2 ? toI32(Number(process.argv[2])) : ROUNDS;
-const size: i32 = process.argv.length > 3 ? toI32(Number(process.argv[3])) : SIZE;
+const rounds: i32 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) : ROUNDS;
+const size: i32 = process.argv.length > 3 ? to_i32(Number(process.argv[3])) : SIZE;
 
 // ── Two tools every stage uses: a seeded random source and a checksum ──
 
@@ -39,7 +39,7 @@ type Checksum = { sum: i32 };
 
 function add(inout checksum: Checksum, values: string[]): void {
   for (const value of values) {
-    for (const ch of value) checksum.sum = (checksum.sum * 31 + toI32(ch.char_code_at(0))) % 1000003;
+    for (const ch of value) checksum.sum = (checksum.sum * 31 + to_i32(ch.char_code_at(0))) % 1000003;
   }
 }
 
@@ -59,7 +59,7 @@ const MARKS: string[] = [",", ".", ";", "!"];
 // The subset has no parseInt, so digits are read one at a time.
 function parseNumber(text: string): i32 {
   let n: i32 = 0;
-  for (const digit of text) n = n * 10 + (toI32(digit.char_code_at(0)) - 48);
+  for (const digit of text) n = n * 10 + (to_i32(digit.char_code_at(0)) - 48);
   return n;
 }
 
@@ -75,7 +75,7 @@ function byDistrictThenAge(lent a: Resident, lent b: Resident): i64 {
 function orderKey(lent r: Resident): i64 {
   let place: i64 = 0;
   while (DISTRICTS[place] !== r.district) ++place;
-  return place * 1099511627776 + toI64(1000 - r.age) * 16777216 + r.id;
+  return place * 1099511627776 + to_i64(1000 - r.age) * 16777216 + r.id;
 }
 
 // The residents' places in `residents`, in order: the records stay where
@@ -83,7 +83,7 @@ function orderKey(lent r: Resident): i64 {
 // changed on both sides").
 function mergeSort(lent residents: Resident[], items: i64[]): i64[] {
   if (items.length <= 1) return items;
-  const middle = divTrunc(items.length, 2);
+  const middle = div_trunc(items.length, 2);
   const left = mergeSort(lent residents, items.slice(0, middle));
   const right = mergeSort(lent residents, items.slice(middle, items.length));
   const merged: i64[] = [];
@@ -349,7 +349,7 @@ function day(seed: i32, talk: boolean): own Day {
 
   // ── Stage 4: the shortest walk from city hall to each district ──
 
-  const WIDTH: i32 = 4 + toI32(Math.floor(size / 2));
+  const WIDTH: i32 = 4 + to_i32(Math.floor(size / 2));
   own const streets: Map<string, Street[]> = new Map();
   own const closed: Set<string> = new Set();
   for (let y: i32 = 0; y < WIDTH; ++y) {

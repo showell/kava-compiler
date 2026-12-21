@@ -327,7 +327,7 @@ n	135	1	Binary
 a	136	1	Add
 n	136	2	Call
 n	137	1	Name
-a	138	1	toI64
+a	138	1	to_i64
 a	138	2	Undeclared
 a	138	3	25	10
 n	137	2	Single
@@ -336,25 +336,25 @@ n	140	1	Member
 n	141	1	Name
 a	142	1	a
 a	142	2	Local	0	0
-a	142	3	25	16
+a	142	3	25	17
 a	141	2	get
-a	141	3	25	17
-a	140	3	25	21
-a	137	3	25	15
+a	141	3	25	18
+a	140	3	25	22
+a	137	3	25	16
 n	136	3	Call
 n	143	1	Member
 n	144	1	Name
 a	145	1	a
 a	145	2	Local	0	0
-a	145	3	25	27
+a	145	3	25	28
 a	144	2	scaled
-a	144	3	25	28
+a	144	3	25	29
 n	143	2	Single
 n	146	1	Number
 a	147	1	4014000000000000
 a	147	2	Integer
-a	143	3	25	35
-a	136	4	25	25
+a	143	3	25	36
+a	136	4	25	26
 a	133	capture	CapturesNothing
 a	133	form	Ordinary
 a	133	at	24	1

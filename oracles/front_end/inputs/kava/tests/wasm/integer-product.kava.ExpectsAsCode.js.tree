@@ -630,19 +630,19 @@ n	238	3	Binary
 a	240	1	Multiply
 n	240	2	Call
 n	241	1	Name
-a	242	1	toNumber
+a	242	1	to_number
 a	242	2	Undeclared
 a	242	3	28	39
 n	241	2	Single
 n	243	1	Name
 a	244	1	i
 a	244	2	Local	0	0
-a	244	3	28	48
-a	241	3	28	47
+a	244	3	28	49
+a	241	3	28	48
 n	240	3	Number
 a	245	1	0000000000000000
 a	245	2	Integer
-a	240	4	28	51
+a	240	4	28	52
 a	238	4	28	35
 a	222	capture	CapturesNothing
 n	1	statements	Expression

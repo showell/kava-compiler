@@ -6,5 +6,5 @@
 const G: number[] = [];
 function put(xs: number[], i: i64, t: number): void { xs[i] = t; }
 for (let i: i64 = 0; i < 3; ++i) put(G, i, 1);
-function draw(t: number): number { put(G, 0, t); return G[0] + toNumber(G.length); }
+function draw(t: number): number { put(G, 0, t); return G[0] + to_number(G.length); }
 print_line(`${G.length}`);

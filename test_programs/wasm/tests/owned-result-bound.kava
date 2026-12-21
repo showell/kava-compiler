@@ -6,7 +6,7 @@
 type R = { n: number, tags: number[][], parts: number[] };
 function made(i: i64): own R[] {
   own const rs: R[] = [];
-  for (let k: i64 = 0; k < 4; ++k) rs.push({ n: toNumber(i + k), tags: [[toNumber(k)]], parts: [1, 2, 3] });
+  for (let k: i64 = 0; k < 4; ++k) rs.push({ n: to_number(i + k), tags: [[to_number(k)]], parts: [1, 2, 3] });
   return rs;
 }
 function main(): void {
@@ -14,7 +14,7 @@ function main(): void {
   const kept: number[] = [];
   for (let i: i64 = 0; i < 100000; ++i) {
     own const rs: R[] = made(i);
-    for (const r of rs) t = t + r.n + toNumber(r.parts.length + r.tags.length);
+    for (const r of rs) t = t + r.n + to_number(r.parts.length + r.tags.length);
     if (i % 1000 === 0) kept.push(t);
   }
   print_line(`${t} ${kept.length}`);

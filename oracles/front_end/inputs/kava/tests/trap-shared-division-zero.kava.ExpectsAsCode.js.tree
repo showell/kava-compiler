@@ -21,20 +21,20 @@ a	8	3	5	9
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
-a	11	1	divTrunc
+a	11	1	div_trunc
 a	11	2	Undeclared
 a	11	3	5	18
 n	10	2	Single
 n	12	1	Name
 a	13	1	a
 a	13	2	Local	0	0
-a	13	3	5	27
+a	13	3	5	28
 n	10	2	Single
 n	14	1	Name
 a	15	1	b
 a	15	2	Local	0	1
-a	15	3	5	30
-a	10	3	5	26
+a	15	3	5	31
+a	10	3	5	27
 a	6	at	5	9
 n	3	statements	Declare
 a	16	1	Const

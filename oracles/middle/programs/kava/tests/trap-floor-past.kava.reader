@@ -4,23 +4,23 @@ strip_edits	4
 strip_edits	0	{start=229, end=234, text=""}
 strip_edits	1	{start=237, end=242, text=""}
 strip_edits	2	{start=243, end=248, text=""}
-strip_edits	3	{start=290, end=295, text=""}
+strip_edits	3	{start=291, end=296, text=""}
 checked_edits	7
 checked_edits	0	{start=229, end=234, text=""}
 checked_edits	1	{start=237, end=242, text=""}
 checked_edits	2	{start=243, end=248, text=""}
 checked_edits	3	{start=253, end=259, text="{ const result ="}
-checked_edits	4	{start=275, end=275, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-floor-past.kava, line 4)\"); return result; }"}
-checked_edits	5	{start=290, end=295, text=""}
-checked_edits	6	{start=310, end=310, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-floor-past.kava, line 8)\");"}
+checked_edits	4	{start=276, end=276, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-floor-past.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=291, end=296, text=""}
+checked_edits	6	{start=311, end=311, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-floor-past.kava, line 8)\");"}
 body_wraps	0
 uses	15
 uses	0	{name="floor32", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=18, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=26, role=Bound, code=Ordinary}
-uses	3	{name="divFloor", index=15, line=5, column=10, role=Read, code=Ordinary}
-uses	4	{name="a", index=17, line=5, column=19, role=Read, code=Ordinary}
-uses	5	{name="b", index=19, line=5, column=22, role=Read, code=Ordinary}
+uses	3	{name="div_floor", index=15, line=5, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=5, column=20, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=5, column=23, role=Read, code=Ordinary}
 uses	6	{name="least", index=24, line=8, column=7, role=Bound, code=Ordinary}
 uses	7	{name="print_line", index=31, line=9, column=1, role=Read, code=Ordinary}
 uses	8	{name="floor32", index=34, line=9, column=15, role=Read, code=Ordinary}

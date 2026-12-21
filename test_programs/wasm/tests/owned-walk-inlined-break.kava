@@ -21,7 +21,7 @@ function main(): void {
       if (y.n === 1) ys = [{ n: 3, parts: [1] }];
       t = t + upTo(lent y.parts);
     }
-    t = t + toNumber(ys.length);
+    t = t + to_number(ys.length);
   }
   print_line(`${t}`);
 }

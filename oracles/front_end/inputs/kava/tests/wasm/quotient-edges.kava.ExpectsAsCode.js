@@ -5,10 +5,10 @@
 // i32 quotient that does leave its range traps (traps/div-trunc-i32.kava,
 // traps/div-floor-i32.kava).
 function truncated(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function floored(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 print_line(`${truncated(9007199254740991, -1)} ${truncated(-9007199254740991, -1)} ${truncated(-9007199254740991, 1)}`);
 print_line(`${floored(-9007199254740991, 2)} ${floored(9007199254740991, -2)} ${floored(-9007199254740991, -1)}`);

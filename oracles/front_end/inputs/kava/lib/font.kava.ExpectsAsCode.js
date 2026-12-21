@@ -59,7 +59,7 @@ const FONT_FAULTS        = [];
 // Twice the signed area of a closed list of points: its sign says which
 // way round they go.
 function font_area2(pts          )         {
-	const n      = divTrunc(pts.length, 2);
+	const n      = div_trunc(pts.length, 2);
 	let sum         = 0;
 	for (let i      = 0; i < n; ++i) {
 		const j      = i + 1 === n ? 0 : i + 1;
@@ -80,8 +80,8 @@ function font_points(spec          , from     , to     )           {
 // hole is walked the other way round from the outline, so nonzero winding
 // leaves it empty. Gives no list when no edge is to its left.
 function font_bridge(outline          , hole          )           {
-	const n      = divTrunc(outline.length, 2);
-	const m      = divTrunc(hole.length, 2);
+	const n      = div_trunc(outline.length, 2);
+	const m      = div_trunc(hole.length, 2);
 	const flip          = font_area2(outline) > 0 === font_area2(hole) > 0;
 	let lead      = 0;
 	for (let k      = 1; k < m; ++k) {
@@ -123,7 +123,7 @@ function font_bridge(outline          , hole          )           {
 }
 
 function font_keep(part          )       {
-	FONT_DATA.push(toNumber(divTrunc(part.length, 2)));
+	FONT_DATA.push(to_number(div_trunc(part.length, 2)));
 	for (const v of part) FONT_DATA.push(v);
 }
 
@@ -262,7 +262,7 @@ function font_codes_width(codes       , size        , spacing        )         {
 	if (codes.length === 0) return 0;
 	let units         = 0;
 	for (const c of codes) units += FONT_DATA[FONT_AT[font_slot(c)]];
-	return (units - FONT_GAP) * size / FONT_CAP + spacing * size * toNumber(codes.length - 1);
+	return (units - FONT_GAP) * size / FONT_CAP + spacing * size * to_number(codes.length - 1);
 }
 
 // The text's polygons onto `out`, its first capital's top left at (x, y).
@@ -271,10 +271,10 @@ function font_codes_draw(codes       , x        , y        , style           , o
 	let pen         = x;
 	for (const c of codes) {
 		const at      = FONT_AT[font_slot(c)];
-		const parts      = toI64(FONT_DATA[at + 1]);
+		const parts      = to_i64(FONT_DATA[at + 1]);
 		let p      = at + 2;
 		for (let q      = 0; q < parts; ++q) {
-			const n      = toI64(FONT_DATA[p]);
+			const n      = to_i64(FONT_DATA[p]);
 			const pts           = [];
 			for (let v      = 0; v < n; ++v) {
 				const gx         = FONT_DATA[p + 1 + 2 * v];
@@ -292,7 +292,7 @@ function font_codes_draw(codes       , x        , y        , style           , o
 // A string's UTF-16 code units, for the two above.
 function font_codes(text        )        {
 	const out        = [];
-	for (let i      = 0; i < text.length; ++i) out.push(toI32(text.char_code_at(i)));
+	for (let i      = 0; i < text.length; ++i) out.push(to_i32(text.char_code_at(i)));
 	return out;
 }
 

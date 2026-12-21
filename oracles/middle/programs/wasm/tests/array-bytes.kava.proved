@@ -45,8 +45,8 @@ expression	22	50	24	Step	number
 expression	23	52	19	Binary	boolean
 expression	24	52	25	Member	i64
 expression	25	52	34	Step	i64
-expression	26	52	59	Call	number
-expression	27	52	63	Binary	number
+expression	26	52	60	Call	number
+expression	27	52	64	Binary	number
 expression	28	54	19	Binary	boolean
 expression	29	54	24	Step	number
 expression	30	54	44	Binary	string

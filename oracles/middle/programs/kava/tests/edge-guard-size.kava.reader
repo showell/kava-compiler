@@ -3,33 +3,33 @@ file	"edge-guard-size.kava"
 strip_edits	8
 strip_edits	0	{start=395, end=400, text=""}
 strip_edits	1	{start=401, end=406, text=""}
-strip_edits	2	{start=449, end=454, text=""}
-strip_edits	3	{start=455, end=460, text=""}
-strip_edits	4	{start=460, end=475, text=""}
-strip_edits	5	{start=489, end=494, text=""}
-strip_edits	6	{start=512, end=517, text=""}
-strip_edits	7	{start=562, end=598, text=""}
+strip_edits	2	{start=450, end=455, text=""}
+strip_edits	3	{start=456, end=461, text=""}
+strip_edits	4	{start=461, end=476, text=""}
+strip_edits	5	{start=490, end=495, text=""}
+strip_edits	6	{start=513, end=518, text=""}
+strip_edits	7	{start=563, end=599, text=""}
 checked_edits	14
 checked_edits	0	{start=395, end=400, text=""}
 checked_edits	1	{start=401, end=406, text=""}
 checked_edits	2	{start=409, end=415, text="{ const result ="}
-checked_edits	3	{start=431, end=431, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-size.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=449, end=454, text=""}
-checked_edits	5	{start=455, end=460, text=""}
-checked_edits	6	{start=461, end=461, text="/* "}
-checked_edits	7	{start=475, end=475, text=" */"}
-checked_edits	8	{start=489, end=494, text=""}
-checked_edits	9	{start=499, end=499, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (edge-guard-size.kava, line 9)\");"}
-checked_edits	10	{start=512, end=517, text=""}
-checked_edits	11	{start=546, end=552, text="{ const result ="}
-checked_edits	12	{start=559, end=559, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (edge-guard-size.kava, line 8)\"); return result; }"}
-checked_edits	13	{start=562, end=571, text="function $kava_size_scan"}
+checked_edits	3	{start=432, end=432, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-size.kava, line 7)\"); return result; }"}
+checked_edits	4	{start=450, end=455, text=""}
+checked_edits	5	{start=456, end=461, text=""}
+checked_edits	6	{start=462, end=462, text="/* "}
+checked_edits	7	{start=476, end=476, text=" */"}
+checked_edits	8	{start=490, end=495, text=""}
+checked_edits	9	{start=500, end=500, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (edge-guard-size.kava, line 9)\");"}
+checked_edits	10	{start=513, end=518, text=""}
+checked_edits	11	{start=547, end=553, text="{ const result ="}
+checked_edits	12	{start=560, end=560, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (edge-guard-size.kava, line 8)\"); return result; }"}
+checked_edits	13	{start=563, end=572, text="function $kava_size_scan"}
 body_wraps	0
 uses	20
 uses	0	{name="half", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="n", index=3, line=7, column=15, role=Bound, code=Ordinary}
-uses	2	{name="divTrunc", index=11, line=7, column=37, role=Read, code=Ordinary}
-uses	3	{name="n", index=13, line=7, column=46, role=Read, code=Ordinary}
+uses	2	{name="div_trunc", index=11, line=7, column=37, role=Read, code=Ordinary}
+uses	3	{name="n", index=13, line=7, column=47, role=Read, code=Ordinary}
 uses	4	{name="scan", index=20, line=8, column=10, role=Bound, code=Ordinary}
 uses	5	{name="k", index=22, line=8, column=15, role=Bound, code=Ordinary}
 uses	6	{name="k", index=31, line=8, column=40, role=Read, code=Clausal}
@@ -59,7 +59,7 @@ loop_bodies	1
 loop_bodies	0	{line=10, first=57, past=60}
 sites	0
 cost_claims	1
-cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=28, line=8, column=28}, body=Framed({open=477, close=560}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=8, index=22}], result_said=true, bound_to=""}
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=28, line=8, column=28}, body=Framed({open=478, close=561}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=8, index=22}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"scan"

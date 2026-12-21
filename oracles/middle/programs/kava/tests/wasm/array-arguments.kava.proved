@@ -35,7 +35,7 @@ expression	5	10	18	Binary	boolean
 expression	6	15	26	Binary	boolean
 expression	7	15	35	Step	i32
 expression	8	15	50	Call	i64
-expression	9	15	59	Call	number
+expression	9	15	60	Call	number
 expression	10	21	18	Binary	number
 expression	11	22	5	Step	i64
 expression	12	24	15	Member	i64

@@ -87,7 +87,7 @@ n	34	1	Binary
 a	35	1	Divide
 n	35	2	Call
 n	36	1	Name
-a	37	1	toNumber
+a	37	1	to_number
 a	37	2	Undeclared
 a	37	3	15	59
 n	36	2	Single
@@ -96,24 +96,24 @@ a	39	1	Subtract
 n	39	2	Name
 a	40	1	i
 a	40	2	Local	0	0
-a	40	3	15	68
+a	40	3	15	69
 n	39	3	Number
 a	41	1	4049000000000000
 a	41	2	Integer
-a	39	4	15	70
-a	36	3	15	67
+a	39	4	15	71
+a	36	3	15	68
 n	35	3	Call
 n	42	1	Name
-a	43	1	toNumber
+a	43	1	to_number
 a	43	2	Undeclared
-a	43	3	15	78
+a	43	3	15	79
 n	42	2	Single
 n	44	1	Name
 a	45	1	by
 a	45	2	Local	1	2
-a	45	3	15	87
-a	42	3	15	86
-a	35	4	15	76
+a	45	3	15	89
+a	42	3	15	88
+a	35	4	15	77
 a	31	3	15	58
 a	29	4	15	46
 a	27	4	15	40
@@ -201,7 +201,7 @@ n	77	1	Binary
 a	78	1	Divide
 n	78	2	Call
 n	79	1	Name
-a	80	1	toNumber
+a	80	1	to_number
 a	80	2	Undeclared
 a	80	3	19	60
 n	79	2	Single
@@ -210,16 +210,16 @@ a	82	1	Subtract
 n	82	2	Name
 a	83	1	i
 a	83	2	Local	0	0
-a	83	3	19	69
+a	83	3	19	70
 n	82	3	Number
 a	84	1	4034000000000000
 a	84	2	Integer
-a	82	4	19	71
-a	79	3	19	68
+a	82	4	19	72
+a	79	3	19	69
 n	78	3	Number
 a	85	1	4008000000000000
 a	85	2	Integer
-a	78	4	19	77
+a	78	4	19	78
 a	74	3	19	59
 a	72	4	19	47
 a	70	4	19	35
@@ -377,7 +377,7 @@ n	146	1	Binary
 a	147	1	Divide
 n	147	2	Call
 n	148	1	Name
-a	149	1	toNumber
+a	149	1	to_number
 a	149	2	Undeclared
 a	149	3	22	65
 n	148	2	Single
@@ -386,16 +386,16 @@ a	151	1	Subtract
 n	151	2	Name
 a	152	1	i
 a	152	2	Local	0	0
-a	152	3	22	74
+a	152	3	22	75
 n	151	3	Number
 a	153	1	4028000000000000
 a	153	2	Integer
-a	151	4	22	76
-a	148	3	22	73
+a	151	4	22	77
+a	148	3	22	74
 n	147	3	Number
 a	154	1	4010000000000000
 a	154	2	Integer
-a	147	4	22	82
+a	147	4	22	83
 a	143	3	22	64
 a	141	4	22	52
 a	139	4	22	38
@@ -494,7 +494,7 @@ n	192	1	Binary
 a	193	1	Divide
 n	193	2	Call
 n	194	1	Name
-a	195	1	toNumber
+a	195	1	to_number
 a	195	2	Undeclared
 a	195	3	25	57
 n	194	2	Single
@@ -503,56 +503,56 @@ a	197	1	Subtract
 n	197	2	Name
 a	198	1	i
 a	198	2	Local	0	0
-a	198	3	25	66
+a	198	3	25	67
 n	197	3	Number
 a	199	1	4010000000000000
 a	199	2	Integer
-a	197	4	25	68
-a	194	3	25	65
+a	197	4	25	69
+a	194	3	25	66
 n	193	3	Number
 a	200	1	4000000000000000
 a	200	2	Integer
-a	193	4	25	73
+a	193	4	25	74
 a	189	3	25	56
 n	188	3	Number
 a	201	1	4024000000000000
 a	201	2	Integer
-a	188	4	25	78
+a	188	4	25	79
 a	186	4	25	44
 n	185	3	Call
 n	202	1	Member
 n	203	1	Name
 a	204	1	Math
 a	204	2	Global	1
-a	204	3	25	85
+a	204	3	25	86
 a	203	2	floor
-a	203	3	25	89
+a	203	3	25	90
 n	202	2	Single
 n	205	1	Binary
 a	206	1	Divide
 n	206	2	Call
 n	207	1	Name
-a	208	1	toNumber
+a	208	1	to_number
 a	208	2	Undeclared
-a	208	3	25	96
+a	208	3	25	97
 n	207	2	Single
 n	209	1	Binary
 a	210	1	Subtract
 n	210	2	Name
 a	211	1	i
 a	211	2	Local	0	0
-a	211	3	25	105
+a	211	3	25	107
 n	210	3	Number
 a	212	1	4010000000000000
 a	212	2	Integer
-a	210	4	25	107
-a	207	3	25	104
+a	210	4	25	109
+a	207	3	25	106
 n	206	3	Number
 a	213	1	4022000000000000
 a	213	2	Integer
-a	206	4	25	112
-a	202	3	25	95
-a	185	4	25	83
+a	206	4	25	114
+a	202	3	25	96
+a	185	4	25	84
 a	183	4	25	34
 a	168	capture	CapturesNothing
 n	1	statements	Expression
@@ -650,20 +650,20 @@ a	252	1	433ffffffffffc20
 a	252	2	Integer
 n	251	3	Call
 n	253	1	Name
-a	254	1	toNumber
+a	254	1	to_number
 a	254	2	Undeclared
 a	254	3	28	77
 n	253	2	Single
 n	255	1	Name
 a	256	1	i
 a	256	2	Local	0	0
-a	256	3	28	86
-a	253	3	28	85
+a	256	3	28	87
+a	253	3	28	86
 a	251	4	28	75
 n	250	3	Number
 a	257	1	408f400000000000
 a	257	2	Integer
-a	250	4	28	90
+a	250	4	28	91
 a	246	3	28	56
 a	244	4	28	44
 a	242	4	28	34
@@ -760,23 +760,23 @@ n	294	2	Binary
 a	295	1	Subtract
 n	295	2	Call
 n	296	1	Name
-a	297	1	toNumber
+a	297	1	to_number
 a	297	2	Undeclared
 a	297	3	31	60
 n	296	2	Single
 n	298	1	Name
 a	299	1	i
 a	299	2	Local	0	0
-a	299	3	31	69
-a	296	3	31	68
+a	299	3	31	70
+a	296	3	31	69
 n	295	3	Number
 a	300	1	433ffffffffffc20
 a	300	2	Integer
-a	295	4	31	72
+a	295	4	31	73
 n	294	3	Number
 a	301	1	408f400000000000
 a	301	2	Integer
-a	294	4	31	92
+a	294	4	31	93
 a	290	3	31	58
 a	288	4	31	46
 a	286	4	31	34
@@ -874,7 +874,7 @@ a	339	1	4031000000000000
 a	339	2	Integer
 n	338	3	Call
 n	340	1	Name
-a	341	1	toNumber
+a	341	1	to_number
 a	341	2	Undeclared
 a	341	3	34	60
 n	340	2	Single
@@ -883,12 +883,12 @@ a	343	1	Add
 n	343	2	Name
 a	344	1	i
 a	344	2	Local	0	0
-a	344	3	34	69
+a	344	3	34	70
 n	343	3	Number
 a	345	1	3ff0000000000000
 a	345	2	Integer
-a	343	4	34	71
-a	340	3	34	68
+a	343	4	34	72
+a	340	3	34	69
 a	338	4	34	58
 a	334	3	34	54
 a	332	4	34	42
@@ -986,7 +986,7 @@ a	382	1	4014000000000000
 a	382	2	Integer
 n	381	3	Call
 n	383	1	Name
-a	384	1	toNumber
+a	384	1	to_number
 a	384	2	Undeclared
 a	384	3	37	41
 n	383	2	Single
@@ -995,12 +995,12 @@ a	386	1	Subtract
 n	386	2	Name
 a	387	1	d
 a	387	2	Local	0	0
-a	387	3	37	50
+a	387	3	37	51
 n	386	3	Number
 a	388	1	4000000000000000
 a	388	2	Integer
-a	386	4	37	52
-a	383	3	37	49
+a	386	4	37	53
+a	383	3	37	50
 a	381	4	37	39
 a	377	3	37	36
 n	373	2	Call
@@ -1008,9 +1008,9 @@ n	389	1	Member
 n	390	1	Name
 a	391	1	Math
 a	391	2	Global	1
-a	391	3	37	61
+a	391	3	37	62
 a	390	2	floor
-a	390	3	37	65
+a	390	3	37	66
 n	389	2	Single
 n	392	1	Binary
 a	393	1	Divide
@@ -1022,34 +1022,34 @@ a	395	2	Integer
 n	394	3	Number
 a	396	1	4014000000000000
 a	396	2	Integer
-a	394	4	37	75
+a	394	4	37	76
 n	393	3	Call
 n	397	1	Name
-a	398	1	toNumber
+a	398	1	to_number
 a	398	2	Undeclared
-a	398	3	37	82
+a	398	3	37	83
 n	397	2	Single
 n	399	1	Binary
 a	400	1	Subtract
 n	400	2	Name
 a	401	1	d
 a	401	2	Local	0	0
-a	401	3	37	91
+a	401	3	37	93
 n	400	3	Number
 a	402	1	4000000000000000
 a	402	2	Integer
-a	400	4	37	93
-a	397	3	37	90
-a	393	4	37	80
-a	389	3	37	71
+a	400	4	37	95
+a	397	3	37	92
+a	393	4	37	81
+a	389	3	37	72
 n	373	2	Call
 n	403	1	Member
 n	404	1	Name
 a	405	1	Math
 a	405	2	Global	1
-a	405	3	37	102
+a	405	3	37	104
 a	404	2	floor
-a	404	3	37	106
+a	404	3	37	108
 n	403	2	Single
 n	406	1	Binary
 a	407	1	Divide
@@ -1058,27 +1058,27 @@ a	408	1	0000000000000000
 a	408	2	Integer
 n	407	3	Call
 n	409	1	Name
-a	410	1	toNumber
+a	410	1	to_number
 a	410	2	Undeclared
-a	410	3	37	117
+a	410	3	37	119
 n	409	2	Single
 n	411	1	Binary
 a	412	1	Subtract
 n	412	2	Name
 a	413	1	d
 a	413	2	Local	0	0
-a	413	3	37	126
+a	413	3	37	129
 n	412	3	Number
 a	414	1	4000000000000000
 a	414	2	Integer
-a	412	4	37	128
-a	409	3	37	125
-a	407	4	37	115
-a	403	3	37	112
+a	412	4	37	131
+a	409	3	37	128
+a	407	4	37	117
+a	403	3	37	114
 a	373	3	37	15
 a	373	3	37	24
-a	373	3	37	59
-a	373	3	37	100
+a	373	3	37	60
+a	373	3	37	102
 a	370	3	37	13
 n	368	scoping	Unscoped
 a	368	capture	CapturesNothing
@@ -1211,53 +1211,53 @@ n	462	1	Binary
 a	463	1	Divide
 n	463	2	Call
 n	464	1	Name
-a	465	1	toNumber
+a	465	1	to_number
 a	465	2	Undeclared
 a	465	3	41	66
 n	464	2	Single
 n	466	1	Name
 a	467	1	n
 a	467	2	Local	0	0
-a	467	3	41	75
-a	464	3	41	74
+a	467	3	41	76
+a	464	3	41	75
 n	463	3	Number
 a	468	1	4000000000000000
 a	468	2	Integer
-a	463	4	41	78
+a	463	4	41	79
 a	459	3	41	65
 n	446	2	Call
 n	469	1	Member
 n	470	1	Name
 a	471	1	Math
 a	471	2	Global	1
-a	471	3	41	86
+a	471	3	41	87
 a	470	2	floor
-a	470	3	41	90
+a	470	3	41	91
 n	469	2	Single
 n	472	1	Binary
 a	473	1	Divide
 n	473	2	Call
 n	474	1	Name
-a	475	1	toNumber
+a	475	1	to_number
 a	475	2	Undeclared
-a	475	3	41	97
+a	475	3	41	98
 n	474	2	Single
 n	476	1	Name
 a	477	1	n
 a	477	2	Local	0	0
-a	477	3	41	106
-a	474	3	41	105
+a	477	3	41	108
+a	474	3	41	107
 n	473	3	Number
 a	478	1	3ff0000000000000
 a	478	2	Integer
-a	473	4	41	109
-a	469	3	41	96
+a	473	4	41	111
+a	469	3	41	97
 a	446	3	41	15
 a	446	3	41	20
 a	446	3	41	29
 a	446	3	41	38
 a	446	3	41	53
-a	446	3	41	84
+a	446	3	41	85
 a	443	3	41	13
 n	433	scoping	Scoped
 a	479	1	n

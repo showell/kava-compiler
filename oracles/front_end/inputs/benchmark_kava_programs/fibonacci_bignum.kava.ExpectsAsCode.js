@@ -108,7 +108,7 @@ const F100 = "354224848179261915075";
 // N as given, read whole, as squares_race.kava reads its own: `toI32` traps
 // on a fraction or NaN, and `| 0` is the ToInt32 js-x86 proves an integer from.
 // Below every other const: js-x86 stops treating consts as constants after a statement that can run code.
-const n      = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : N;
+const n      = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : N;
 
 // The race, all in one function, so that its state is the function's own
 // variables: js-x86 keeps a variable no function literal can capture in the

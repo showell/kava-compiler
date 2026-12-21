@@ -105,8 +105,8 @@ let () =
   same "near miss: nested 8 by 8 past the bound: the inner one alone"
     (decided (pin ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" "for (const p of ps) { for (const q of ps) t = t + p * q + p - q; }")) "kept; 8 items";
   same "an unrolled body's traps: one each, as the loop's"
-    (census (pin "for (const p of ps) t = t + divTrunc(100, p) + p;"))
-    (census (pin ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
+    (census (pin "for (const p of ps) t = t + div_trunc(100, p) + p;"))
+    (census (pin ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + div_trunc(100, p) + p;"));
   same "test_programs/wasm/tests/unroll-items.kava, each for-of in Tree_nodes' order"
     (decided (In_channel.with_open_bin "../test_programs/wasm/tests/unroll-items.kava" In_channel.input_all))
     "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";

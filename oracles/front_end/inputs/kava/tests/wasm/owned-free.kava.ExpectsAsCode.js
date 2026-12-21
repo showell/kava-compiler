@@ -15,7 +15,7 @@ const kept             = [];
 // The sum of an array's items, each weighted by its place.
 function weighed(a          )         {
   let t         = 0;
-  for (let i      = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
+  for (let i      = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 
@@ -73,7 +73,7 @@ function shelve(shelf            , n        )         {
 // only reads it: the first literal escapes, the second is freed.
 function keep(a          )         {
   kept.push(a);
-  return toNumber(a.length);
+  return to_number(a.length);
 }
 function look(a          )         {
   return a[0] + a[1];
@@ -103,7 +103,7 @@ function grown(n        )         {
   const a           = [];
   for (let i         = 0; i < 100; ++i) a.push(i + n);
   const w       = { k0: n, k1: n + 1, k2: n + 2, k3: n + 3, k4: n + 4, k5: n + 5, k6: n + 6, k7: n + 7, k8: n + 8, k9: n + 9 };
-  return weighed(a) + w.k0 + w.k9 + toNumber(a.length);
+  return weighed(a) + w.k0 + w.k9 + to_number(a.length);
 }
 
 // Merged at a join with a parameter, then only read: a read hands it to

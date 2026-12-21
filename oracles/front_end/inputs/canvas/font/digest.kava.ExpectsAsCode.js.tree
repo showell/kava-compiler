@@ -222,7 +222,7 @@ a	88	1	402a000000000000
 a	88	2	Integer
 n	87	3	Call
 n	89	1	Name
-a	90	1	toNumber
+a	90	1	to_number
 a	90	2	Undeclared
 a	90	3	20	56
 n	89	2	Single
@@ -230,10 +230,10 @@ n	91	1	Member
 n	92	1	Name
 a	93	1	p
 a	93	2	Local	0	0
-a	93	3	20	65
+a	93	3	20	66
 a	92	2	add
-a	92	3	20	66
-a	89	3	20	64
+a	92	3	20	67
+a	89	3	20	65
 a	87	4	20	54
 a	69	4	20	49
 a	67	4	20	3
@@ -262,7 +262,7 @@ n	100	3	Binary
 a	102	1	Add
 n	102	2	Call
 n	103	1	Name
-a	104	1	toNumber
+a	104	1	to_number
 a	104	2	Undeclared
 a	104	3	22	18
 n	103	2	Single
@@ -270,18 +270,18 @@ n	105	1	Member
 n	106	1	Name
 a	107	1	p
 a	107	2	Local	0	0
-a	107	3	22	27
+a	107	3	22	28
 a	106	2	layer
-a	106	3	22	28
-a	103	3	22	26
+a	106	3	22	29
+a	103	3	22	27
 n	102	3	Member
 n	108	1	Name
 a	109	1	p
 a	109	2	Local	0	0
-a	109	3	22	38
+a	109	3	22	39
 a	108	2	depth
-a	108	3	22	39
-a	102	4	22	36
+a	108	3	22	40
+a	102	4	22	37
 a	100	4	22	15
 a	98	4	22	3
 n	48	scoping	Unscoped

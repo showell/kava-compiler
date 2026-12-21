@@ -28,7 +28,7 @@ a	10	2	sum
 a	10	3	8	26
 n	9	3	Call
 n	12	1	Name
-a	13	1	toI32
+a	13	1	to_i32
 a	13	2	Undeclared
 a	13	3	8	33
 n	12	2	Single
@@ -36,10 +36,10 @@ n	14	1	Member
 n	15	1	Name
 a	16	1	text
 a	16	2	Local	0	1
-a	16	3	8	39
+a	16	3	8	40
 a	15	2	length
-a	15	3	8	43
-a	12	3	8	38
+a	15	3	8	44
+a	12	3	8	39
 a	9	4	8	31
 a	6	4	8	3
 a	3	capture	CapturesNothing

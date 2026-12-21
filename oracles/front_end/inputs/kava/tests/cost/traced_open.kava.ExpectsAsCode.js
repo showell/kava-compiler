@@ -30,7 +30,7 @@ function chosen(xs       , ys       )                                         {
  
 
 function halved(xs       )                             {
-  const half = divTrunc(xs.length, 2);
+  const half = div_trunc(xs.length, 2);
   let s      = 0;
   for (let i      = 0; i < half; ++i) s += xs[i];
   return s;
@@ -64,7 +64,7 @@ function span(from     , to     )                                               
 
 function sliced(xs       , from     , to     )                                                              {
   const ys        = xs.slice(from, to);
-  return toI32(ys.length);
+  return to_i32(ys.length);
 }
 
                 
@@ -98,7 +98,7 @@ function searched(xs       )                                  {
   let lo      = 0;
   let hi      = xs.length;
   while (lo < hi) {
-    const mid = divTrunc(lo + hi + 1, 2);
+    const mid = div_trunc(lo + hi + 1, 2);
     if (mid > 0) lo = mid; else hi = mid - 1;
   }
   return lo;

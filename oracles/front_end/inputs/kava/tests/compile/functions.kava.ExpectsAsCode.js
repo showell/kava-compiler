@@ -13,14 +13,14 @@
 //@ n 2
 //@ bound 2.15
 function rounded_0(amount     )      {
-  return divTrunc(amount + 50, 100) * 100;
+  return div_trunc(amount + 50, 100) * 100;
 }
 
 //@ repeat
 // Rule _K: the fee on an amount at a rate in hundredths, capped at the amount.
 function fee_K(amount     , rate     )      {
   const scaled      = amount * rate;
-  const kept      = divTrunc(scaled, 100);
+  const kept      = div_trunc(scaled, 100);
   if (kept > amount) {
     return amount;
   }

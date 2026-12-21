@@ -29,20 +29,20 @@ a	12	3	6	11
 n	10	init	Initialized
 n	13	1	Call
 n	14	1	Name
-a	15	1	divTrunc
+a	15	1	div_trunc
 a	15	2	Undeclared
 a	15	3	6	20
 n	14	2	Single
 n	16	1	Name
 a	17	1	a
 a	17	2	Local	1	0
-a	17	3	6	29
+a	17	3	6	30
 n	14	2	Single
 n	18	1	Name
 a	19	1	b
 a	19	2	Local	1	1
-a	19	3	6	32
-a	14	3	6	28
+a	19	3	6	33
+a	14	3	6	29
 a	10	at	6	11
 n	8	scoping	Scoped
 a	20	1	q

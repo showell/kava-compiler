@@ -5,7 +5,7 @@
 // wrappers on the checked text; a guard never fires on a program the type
 // rules accept, so this run shows the program runs as node runs it.
 function untyped() { function half(n     )      { return n; } return half(1); }
-function half(n     )      { return divTrunc(n, 2); }
+function half(n     )      { return div_trunc(n, 2); }
 function other() { return half(8); }
 print_untyped(other(), untyped());
 function print_untyped(...values) {

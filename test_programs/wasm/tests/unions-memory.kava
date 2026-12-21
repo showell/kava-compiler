@@ -11,7 +11,7 @@ function fitted(n: i64): Fit {
 
 function stepped(pen: Pen, n: i64): Pen {
   const last = pen.last;
-  const add: number = last.tag === "Prefix" ? toNumber(last.len % 7) : 0.5;
+  const add: number = last.tag === "Prefix" ? to_number(last.len % 7) : 0.5;
   return { x: pen.x + add, last: fitted(n) };
 }
 

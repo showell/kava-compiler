@@ -3,79 +3,79 @@ file	"rest-parameters.kava"
 strip_edits	19
 strip_edits	0	{start=469, end=476, text=""}
 strip_edits	1	{start=477, end=482, text=""}
-strip_edits	2	{start=598, end=605, text=""}
-strip_edits	3	{start=606, end=611, text=""}
-strip_edits	4	{start=702, end=707, text=""}
-strip_edits	5	{start=714, end=721, text=""}
-strip_edits	6	{start=722, end=727, text=""}
-strip_edits	7	{start=829, end=836, text=""}
-strip_edits	8	{start=837, end=842, text=""}
-strip_edits	9	{start=852, end=857, text=""}
-strip_edits	10	{start=1016, end=1026, text=""}
-strip_edits	11	{start=1027, end=1035, text=""}
-strip_edits	12	{start=1045, end=1053, text=""}
-strip_edits	13	{start=1162, end=1169, text=""}
-strip_edits	14	{start=1170, end=1175, text=""}
-strip_edits	15	{start=1235, end=1242, text=""}
-strip_edits	16	{start=1243, end=1248, text=""}
-strip_edits	17	{start=1291, end=1294, text=""}
-strip_edits	18	{start=1295, end=1300, text=""}
+strip_edits	2	{start=599, end=606, text=""}
+strip_edits	3	{start=607, end=612, text=""}
+strip_edits	4	{start=704, end=709, text=""}
+strip_edits	5	{start=716, end=723, text=""}
+strip_edits	6	{start=724, end=729, text=""}
+strip_edits	7	{start=832, end=839, text=""}
+strip_edits	8	{start=840, end=845, text=""}
+strip_edits	9	{start=855, end=860, text=""}
+strip_edits	10	{start=1019, end=1029, text=""}
+strip_edits	11	{start=1030, end=1038, text=""}
+strip_edits	12	{start=1048, end=1056, text=""}
+strip_edits	13	{start=1165, end=1172, text=""}
+strip_edits	14	{start=1173, end=1178, text=""}
+strip_edits	15	{start=1238, end=1245, text=""}
+strip_edits	16	{start=1246, end=1251, text=""}
+strip_edits	17	{start=1294, end=1297, text=""}
+strip_edits	18	{start=1298, end=1303, text=""}
 checked_edits	39
 checked_edits	0	{start=469, end=476, text=""}
 checked_edits	1	{start=477, end=482, text=""}
 checked_edits	2	{start=487, end=493, text="{ const result ="}
-checked_edits	3	{start=523, end=523, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 7)\"); return result; }"}
-checked_edits	4	{start=598, end=605, text=""}
-checked_edits	5	{start=606, end=611, text=""}
-checked_edits	6	{start=616, end=622, text="{ const result ="}
-checked_edits	7	{start=640, end=640, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 12)\"); return result; }"}
-checked_edits	8	{start=702, end=707, text=""}
-checked_edits	9	{start=714, end=721, text=""}
-checked_edits	10	{start=722, end=727, text=""}
-checked_edits	11	{start=732, end=738, text="{ const result ="}
-checked_edits	12	{start=760, end=760, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 17)\"); return result; }"}
-checked_edits	13	{start=829, end=836, text=""}
-checked_edits	14	{start=837, end=842, text=""}
-checked_edits	15	{start=852, end=857, text=""}
-checked_edits	16	{start=862, end=862, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (rest-parameters.kava, line 23)\");"}
-checked_edits	17	{start=895, end=901, text="{ const result ="}
-checked_edits	18	{start=904, end=904, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (rest-parameters.kava, line 22)\"); return result; }"}
-checked_edits	19	{start=1016, end=1026, text=""}
-checked_edits	20	{start=1027, end=1035, text=""}
-checked_edits	21	{start=1045, end=1053, text=""}
-checked_edits	22	{start=1058, end=1058, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (rest-parameters.kava, line 30)\");"}
-checked_edits	23	{start=1091, end=1097, text="{ const result ="}
-checked_edits	24	{start=1100, end=1100, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (rest-parameters.kava, line 29)\"); return result; }"}
-checked_edits	25	{start=1162, end=1169, text=""}
-checked_edits	26	{start=1170, end=1175, text=""}
-checked_edits	27	{start=1177, end=1177, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameters.kava, line 37)\");"}
-checked_edits	28	{start=1182, end=1188, text="{ const result ="}
-checked_edits	29	{start=1199, end=1199, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 37)\"); return result; }"}
-checked_edits	30	{start=1235, end=1242, text=""}
-checked_edits	31	{start=1243, end=1248, text=""}
-checked_edits	32	{start=1250, end=1250, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (rest-parameters.kava, line 42)\");"}
-checked_edits	33	{start=1255, end=1261, text="{ const result ="}
-checked_edits	34	{start=1272, end=1272, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 42)\"); return result; }"}
-checked_edits	35	{start=1291, end=1294, text=""}
-checked_edits	36	{start=1295, end=1300, text=""}
-checked_edits	37	{start=1305, end=1311, text="{ const result ="}
-checked_edits	38	{start=1322, end=1322, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 46)\"); return result; }"}
+checked_edits	3	{start=524, end=524, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 7)\"); return result; }"}
+checked_edits	4	{start=599, end=606, text=""}
+checked_edits	5	{start=607, end=612, text=""}
+checked_edits	6	{start=617, end=623, text="{ const result ="}
+checked_edits	7	{start=642, end=642, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 12)\"); return result; }"}
+checked_edits	8	{start=704, end=709, text=""}
+checked_edits	9	{start=716, end=723, text=""}
+checked_edits	10	{start=724, end=729, text=""}
+checked_edits	11	{start=734, end=740, text="{ const result ="}
+checked_edits	12	{start=763, end=763, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 17)\"); return result; }"}
+checked_edits	13	{start=832, end=839, text=""}
+checked_edits	14	{start=840, end=845, text=""}
+checked_edits	15	{start=855, end=860, text=""}
+checked_edits	16	{start=865, end=865, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (rest-parameters.kava, line 23)\");"}
+checked_edits	17	{start=898, end=904, text="{ const result ="}
+checked_edits	18	{start=907, end=907, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (rest-parameters.kava, line 22)\"); return result; }"}
+checked_edits	19	{start=1019, end=1029, text=""}
+checked_edits	20	{start=1030, end=1038, text=""}
+checked_edits	21	{start=1048, end=1056, text=""}
+checked_edits	22	{start=1061, end=1061, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (rest-parameters.kava, line 30)\");"}
+checked_edits	23	{start=1094, end=1100, text="{ const result ="}
+checked_edits	24	{start=1103, end=1103, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (rest-parameters.kava, line 29)\"); return result; }"}
+checked_edits	25	{start=1165, end=1172, text=""}
+checked_edits	26	{start=1173, end=1178, text=""}
+checked_edits	27	{start=1180, end=1180, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (rest-parameters.kava, line 37)\");"}
+checked_edits	28	{start=1185, end=1191, text="{ const result ="}
+checked_edits	29	{start=1202, end=1202, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 37)\"); return result; }"}
+checked_edits	30	{start=1238, end=1245, text=""}
+checked_edits	31	{start=1246, end=1251, text=""}
+checked_edits	32	{start=1253, end=1253, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (rest-parameters.kava, line 42)\");"}
+checked_edits	33	{start=1258, end=1264, text="{ const result ="}
+checked_edits	34	{start=1275, end=1275, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 42)\"); return result; }"}
+checked_edits	35	{start=1294, end=1297, text=""}
+checked_edits	36	{start=1298, end=1303, text=""}
+checked_edits	37	{start=1308, end=1314, text="{ const result ="}
+checked_edits	38	{start=1325, end=1325, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameters.kava, line 46)\"); return result; }"}
 body_wraps	0
 uses	75
 uses	0	{name="doubled", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=7, column=21, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=8, column=10, role=Read, code=Ordinary}
-uses	3	{name="toI32", index=21, line=8, column=22, role=Read, code=Ordinary}
-uses	4	{name="xs", index=23, line=8, column=28, role=Read, code=Ordinary}
-uses	5	{name="length", index=25, line=8, column=31, role=Field, code=Ordinary}
+uses	3	{name="to_i32", index=21, line=8, column=22, role=Read, code=Ordinary}
+uses	4	{name="xs", index=23, line=8, column=29, role=Read, code=Ordinary}
+uses	5	{name="length", index=25, line=8, column=32, role=Field, code=Ordinary}
 uses	6	{name="print_line", index=29, line=10, column=1, role=Read, code=Ordinary}
 uses	7	{name="doubled", index=32, line=10, column=15, role=Read, code=Ordinary}
 uses	8	{name="doubled", index=37, line=10, column=29, role=Read, code=Ordinary}
 uses	9	{name="counted", index=49, line=12, column=10, role=Bound, code=Ordinary}
 uses	10	{name="xs", index=52, line=12, column=21, role=Bound, code=Ordinary}
-uses	11	{name="toI32", index=62, line=13, column=10, role=Read, code=Ordinary}
-uses	12	{name="xs", index=64, line=13, column=16, role=Read, code=Ordinary}
-uses	13	{name="length", index=66, line=13, column=19, role=Field, code=Ordinary}
+uses	11	{name="to_i32", index=62, line=13, column=10, role=Read, code=Ordinary}
+uses	12	{name="xs", index=64, line=13, column=17, role=Read, code=Ordinary}
+uses	13	{name="length", index=66, line=13, column=20, role=Field, code=Ordinary}
 uses	14	{name="print_line", index=70, line=15, column=1, role=Read, code=Ordinary}
 uses	15	{name="counted", index=73, line=15, column=15, role=Read, code=Ordinary}
 uses	16	{name="counted", index=77, line=15, column=28, role=Read, code=Ordinary}
@@ -83,9 +83,9 @@ uses	17	{name="after", index=85, line=17, column=10, role=Bound, code=Ordinary}
 uses	18	{name="n", index=87, line=17, column=16, role=Bound, code=Ordinary}
 uses	19	{name="xs", index=92, line=17, column=27, role=Bound, code=Ordinary}
 uses	20	{name="n", index=102, line=18, column=10, role=Read, code=Ordinary}
-uses	21	{name="toI32", index=104, line=18, column=14, role=Read, code=Ordinary}
-uses	22	{name="xs", index=106, line=18, column=20, role=Read, code=Ordinary}
-uses	23	{name="length", index=108, line=18, column=23, role=Field, code=Ordinary}
+uses	21	{name="to_i32", index=104, line=18, column=14, role=Read, code=Ordinary}
+uses	22	{name="xs", index=106, line=18, column=21, role=Read, code=Ordinary}
+uses	23	{name="length", index=108, line=18, column=24, role=Field, code=Ordinary}
 uses	24	{name="print_line", index=112, line=20, column=1, role=Read, code=Ordinary}
 uses	25	{name="after", index=115, line=20, column=15, role=Read, code=Ordinary}
 uses	26	{name="after", index=120, line=20, column=27, role=Read, code=Ordinary}

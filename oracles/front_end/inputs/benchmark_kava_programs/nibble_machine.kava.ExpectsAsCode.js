@@ -16,7 +16,7 @@ const REJECTED      = 5;
 const POINTS      = 16384;
 const WANT      = 5596;
 // Below every other const: js-x86 stops treating consts as constants after a statement that can run code.
-const rounds      = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+const rounds      = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : ROUNDS;
 
 // One line: zero accepts at 0, decr rejects at 0 or takes 1 from AX, mod2
 // keeps AX's low bit, nada does nothing. A run that is done stays done.
@@ -33,10 +33,10 @@ function step(run     , op     )      {
 // line 6 still going rejects. `places` is each line's place, line 1 first:
 // 4^5, 4^4, ... 4^0.
 function f(bits     , places       )          {
-  const input      = divTrunc(bits, 4096);
+  const input      = div_trunc(bits, 4096);
   const program      = bits % 4096;
   let run      = input;
-  for (const place of places) run = step(run, divTrunc(program, place) % 4);
+  for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run === ACCEPTED;
 }
 

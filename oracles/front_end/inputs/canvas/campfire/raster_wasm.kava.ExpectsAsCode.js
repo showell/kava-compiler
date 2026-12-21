@@ -27,10 +27,10 @@ function polygons_of(stream          )         {
 	const polys         = [];
 	let at      = 0;
 	while (at < stream.length) {
-		const k      = toI64(stream[at]);
+		const k      = to_i64(stream[at]);
 		const pts           = [];
 		for (let j      = 0; j < k; ++j) pts.push(stream[at + 6 + j]);
-		polys.push(unit_poly(pts, stream[at + 1], stream[at + 2], stream[at + 3], stream[at + 4], toI32(stream[at + 5])));
+		polys.push(unit_poly(pts, stream[at + 1], stream[at + 2], stream[at + 3], stream[at + 4], to_i32(stream[at + 5])));
 		at = at + 6 + k;
 	}
 	return polys;

@@ -3,9 +3,9 @@
 // which grow by a constant step a doubling. The cost runner must pass it.
 function first_at_least(xs          , x        )                                  {
   let lo      = 0;
-  let hi      = toI32(xs.length);
+  let hi      = to_i32(xs.length);
   while (lo < hi) {
-    const mid      = divTrunc(lo + hi, 2);
+    const mid      = div_trunc(lo + hi, 2);
     if (xs[mid] < x) lo = mid + 1;
     else hi = mid - 1;
   }

@@ -16,7 +16,7 @@ while (count < 4000) {
   seed = (seed * 16807) % m;
   const top      = seed;
   seed = (seed * 16807) % m;
-  let x         = toNumber(top) / toNumber(seed);
+  let x         = to_number(top) / to_number(seed);
   seed = (seed * 16807) % m;
   let steps      = (seed % 63) - 32;
   while (steps > 0) {
@@ -30,6 +30,6 @@ while (count < 4000) {
   seed = (seed * 16807) % m;
   const sign         = seed % 2 === 0 ? 1 : -1;
   seed = (seed * 16807) % m;
-  print_line(`${sign * x} ${x * 1e-7 + toNumber(seed % 1000)}`);
+  print_line(`${sign * x} ${x * 1e-7 + to_number(seed % 1000)}`);
   count += 2;
 }

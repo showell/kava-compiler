@@ -200,15 +200,15 @@ a	77	3	15	45
 n	76	2	Single
 n	79	1	Call
 n	80	1	Name
-a	81	1	toNumber
+a	81	1	to_number
 a	81	2	Undeclared
 a	81	3	15	51
 n	80	2	Single
 n	82	1	Name
 a	83	1	i
 a	83	2	Local	0	0
-a	83	3	15	60
-a	80	3	15	59
+a	83	3	15	61
+a	80	3	15	60
 a	76	3	15	50
 a	61	capture	CapturesNothing
 n	58	statements	Return

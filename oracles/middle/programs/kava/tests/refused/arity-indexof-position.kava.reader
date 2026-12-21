@@ -1,10 +1,10 @@
 kava-reader 1
 file	"arity-indexof-position.kava"
 strip_edits	1
-strip_edits	0	{start=165, end=173, text=""}
+strip_edits	0	{start=167, end=175, text=""}
 checked_edits	2
-checked_edits	0	{start=165, end=173, text=""}
-checked_edits	1	{start=185, end=185, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-indexof-position.kava, line 2)\");"}
+checked_edits	0	{start=167, end=175, text=""}
+checked_edits	1	{start=187, end=187, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (arity-indexof-position.kava, line 2)\");"}
 body_wraps	0
 uses	4
 uses	0	{name="s", index=1, line=2, column=7, role=Bound, code=Ordinary}

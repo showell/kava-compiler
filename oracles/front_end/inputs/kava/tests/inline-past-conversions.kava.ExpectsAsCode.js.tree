@@ -104,24 +104,24 @@ n	39	1	Binary
 a	40	1	Remainder
 n	40	2	Call
 n	41	1	Name
-a	42	1	divTrunc
+a	42	1	div_trunc
 a	42	2	Undeclared
 a	42	3	18	47
 n	41	2	Single
 n	43	1	Name
 a	44	1	program
 a	44	2	Local	1	1
-a	44	3	18	56
+a	44	3	18	57
 n	41	2	Single
 n	45	1	Name
 a	46	1	place
 a	46	2	Local	0	0
-a	46	3	18	65
-a	41	3	18	55
+a	46	3	18	66
+a	41	3	18	56
 n	40	3	Number
 a	47	1	4010000000000000
 a	47	2	Integer
-a	40	4	18	72
+a	40	4	18	73
 a	35	3	18	41
 a	33	4	18	31
 a	28	capture	CapturesNothing
@@ -213,19 +213,19 @@ n	81	1	Binary
 a	82	1	Remainder
 n	82	2	Call
 n	83	1	Name
-a	84	1	toI64
+a	84	1	to_i64
 a	84	2	Undeclared
 a	84	3	24	52
 n	83	2	Single
 n	85	1	Name
 a	86	1	i
 a	86	2	Local	0	0
-a	86	3	24	58
-a	83	3	24	57
+a	86	3	24	59
+a	83	3	24	58
 n	82	3	Number
 a	87	1	4010000000000000
 a	87	2	Integer
-a	82	4	24	61
+a	82	4	24	62
 a	77	3	24	46
 a	75	4	24	36
 a	60	capture	CapturesNothing
@@ -627,20 +627,20 @@ a	238	2	Local	1	1
 a	238	3	57	45
 n	237	3	Call
 n	239	1	Name
-a	240	1	divTrunc
+a	240	1	div_trunc
 a	240	2	Undeclared
 a	240	3	57	53
 n	239	2	Single
 n	241	1	Name
 a	242	1	n
 a	242	2	Local	1	0
-a	242	3	57	62
+a	242	3	57	63
 n	239	2	Single
 n	243	1	Name
 a	244	1	i
 a	244	2	Local	0	0
-a	244	3	57	65
-a	239	3	57	61
+a	244	3	57	66
+a	239	3	57	62
 a	237	4	57	51
 a	235	4	57	37
 a	220	capture	CapturesNothing

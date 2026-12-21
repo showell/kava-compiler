@@ -4,17 +4,17 @@ strip_edits	14
 strip_edits	0	{start=700, end=705, text=""}
 strip_edits	1	{start=789, end=797, text=""}
 strip_edits	2	{start=891, end=896, text=""}
-strip_edits	3	{start=1146, end=1151, text=""}
-strip_edits	4	{start=1175, end=1180, text=""}
-strip_edits	5	{start=1265, end=1270, text=""}
-strip_edits	6	{start=1402, end=1410, text=""}
-strip_edits	7	{start=1436, end=1441, text=""}
-strip_edits	8	{start=1516, end=1524, text=""}
-strip_edits	9	{start=1540, end=1545, text=""}
-strip_edits	10	{start=1606, end=1611, text=""}
-strip_edits	11	{start=1627, end=1632, text=""}
-strip_edits	12	{start=1713, end=1718, text=""}
-strip_edits	13	{start=1734, end=1739, text=""}
+strip_edits	3	{start=1150, end=1155, text=""}
+strip_edits	4	{start=1179, end=1184, text=""}
+strip_edits	5	{start=1269, end=1274, text=""}
+strip_edits	6	{start=1406, end=1414, text=""}
+strip_edits	7	{start=1440, end=1445, text=""}
+strip_edits	8	{start=1520, end=1528, text=""}
+strip_edits	9	{start=1544, end=1549, text=""}
+strip_edits	10	{start=1610, end=1615, text=""}
+strip_edits	11	{start=1631, end=1636, text=""}
+strip_edits	12	{start=1717, end=1722, text=""}
+strip_edits	13	{start=1738, end=1743, text=""}
 checked_edits	25
 checked_edits	0	{start=700, end=705, text=""}
 checked_edits	1	{start=719, end=719, text=" if (!($kava_is_i64(big))) $kava_fail(\"kava: type big: i64 failed (integer-edges.kava, line 12)\");"}
@@ -22,25 +22,25 @@ checked_edits	2	{start=789, end=797, text=""}
 checked_edits	3	{start=817, end=817, text=" if (!(typeof edge === \"number\")) $kava_fail(\"kava: type edge: number failed (integer-edges.kava, line 14)\");"}
 checked_edits	4	{start=891, end=896, text=""}
 checked_edits	5	{start=901, end=901, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (integer-edges.kava, line 16)\");"}
-checked_edits	6	{start=1146, end=1151, text=""}
-checked_edits	7	{start=1165, end=1165, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (integer-edges.kava, line 20)\");"}
-checked_edits	8	{start=1175, end=1180, text=""}
-checked_edits	9	{start=1185, end=1185, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (integer-edges.kava, line 21)\");"}
-checked_edits	10	{start=1265, end=1270, text=""}
-checked_edits	11	{start=1285, end=1285, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-edges.kava, line 27)\");"}
-checked_edits	12	{start=1402, end=1410, text=""}
-checked_edits	13	{start=1430, end=1430, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (integer-edges.kava, line 33)\");"}
-checked_edits	14	{start=1436, end=1441, text=""}
-checked_edits	15	{start=1446, end=1446, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (integer-edges.kava, line 34)\");"}
-checked_edits	16	{start=1516, end=1524, text=""}
-checked_edits	17	{start=1529, end=1529, text=" if (!(typeof p === \"number\")) $kava_fail(\"kava: type p: number failed (integer-edges.kava, line 40)\");"}
-checked_edits	18	{start=1540, end=1545, text=""}
-checked_edits	19	{start=1606, end=1611, text=""}
-checked_edits	20	{start=1616, end=1616, text=" if (!($kava_is_i32(m))) $kava_fail(\"kava: type m: i32 failed (integer-edges.kava, line 45)\");"}
-checked_edits	21	{start=1627, end=1632, text=""}
-checked_edits	22	{start=1713, end=1718, text=""}
-checked_edits	23	{start=1723, end=1723, text=" if (!($kava_is_i32(down))) $kava_fail(\"kava: type down: i32 failed (integer-edges.kava, line 50)\");"}
-checked_edits	24	{start=1734, end=1739, text=""}
+checked_edits	6	{start=1150, end=1155, text=""}
+checked_edits	7	{start=1169, end=1169, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (integer-edges.kava, line 20)\");"}
+checked_edits	8	{start=1179, end=1184, text=""}
+checked_edits	9	{start=1189, end=1189, text=" if (!($kava_is_i32(steps))) $kava_fail(\"kava: type steps: i32 failed (integer-edges.kava, line 21)\");"}
+checked_edits	10	{start=1269, end=1274, text=""}
+checked_edits	11	{start=1289, end=1289, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-edges.kava, line 27)\");"}
+checked_edits	12	{start=1406, end=1414, text=""}
+checked_edits	13	{start=1434, end=1434, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (integer-edges.kava, line 33)\");"}
+checked_edits	14	{start=1440, end=1445, text=""}
+checked_edits	15	{start=1450, end=1450, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (integer-edges.kava, line 34)\");"}
+checked_edits	16	{start=1520, end=1528, text=""}
+checked_edits	17	{start=1533, end=1533, text=" if (!(typeof p === \"number\")) $kava_fail(\"kava: type p: number failed (integer-edges.kava, line 40)\");"}
+checked_edits	18	{start=1544, end=1549, text=""}
+checked_edits	19	{start=1610, end=1615, text=""}
+checked_edits	20	{start=1620, end=1620, text=" if (!($kava_is_i32(m))) $kava_fail(\"kava: type m: i32 failed (integer-edges.kava, line 45)\");"}
+checked_edits	21	{start=1631, end=1636, text=""}
+checked_edits	22	{start=1717, end=1722, text=""}
+checked_edits	23	{start=1727, end=1727, text=" if (!($kava_is_i32(down))) $kava_fail(\"kava: type down: i32 failed (integer-edges.kava, line 50)\");"}
+checked_edits	24	{start=1738, end=1743, text=""}
 body_wraps	0
 uses	78
 uses	0	{name="big", index=1, line=12, column=5, role=Bound, code=Ordinary}
@@ -63,14 +63,14 @@ uses	16	{name="zero", index=80, line=17, column=41, role=Read, code=Ordinary}
 uses	17	{name="zero", index=89, line=17, column=62, role=Read, code=Ordinary}
 uses	18	{name="print_line", index=93, line=18, column=1, role=Read, code=Ordinary}
 uses	19	{name="print_line", index=123, line=19, column=1, role=Read, code=Ordinary}
-uses	20	{name="toNumber", index=128, line=19, column=19, role=Read, code=Ordinary}
-uses	21	{name="zero", index=130, line=19, column=28, role=Read, code=Ordinary}
-uses	22	{name="toNumber", index=136, line=19, column=42, role=Read, code=Ordinary}
-uses	23	{name="zero", index=138, line=19, column=51, role=Read, code=Ordinary}
-uses	24	{name="toNumber", index=141, line=19, column=60, role=Read, code=Ordinary}
-uses	25	{name="zero", index=143, line=19, column=69, role=Read, code=Ordinary}
-uses	26	{name="toNumber", index=146, line=19, column=77, role=Read, code=Ordinary}
-uses	27	{name="zero", index=148, line=19, column=86, role=Read, code=Ordinary}
+uses	20	{name="to_number", index=128, line=19, column=19, role=Read, code=Ordinary}
+uses	21	{name="zero", index=130, line=19, column=29, role=Read, code=Ordinary}
+uses	22	{name="to_number", index=136, line=19, column=43, role=Read, code=Ordinary}
+uses	23	{name="zero", index=138, line=19, column=53, role=Read, code=Ordinary}
+uses	24	{name="to_number", index=141, line=19, column=62, role=Read, code=Ordinary}
+uses	25	{name="zero", index=143, line=19, column=72, role=Read, code=Ordinary}
+uses	26	{name="to_number", index=146, line=19, column=80, role=Read, code=Ordinary}
+uses	27	{name="zero", index=148, line=19, column=90, role=Read, code=Ordinary}
 uses	28	{name="i", index=158, line=20, column=5, role=Bound, code=Ordinary}
 uses	29	{name="steps", index=165, line=21, column=5, role=Bound, code=Ordinary}
 uses	30	{name="i", index=173, line=22, column=8, role=Read, code=Ordinary}

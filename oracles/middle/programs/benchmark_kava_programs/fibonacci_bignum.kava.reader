@@ -27,15 +27,15 @@ strip_edits	22	{start=4243, end=4248, text=""}
 strip_edits	23	{start=4249, end=4255, text=""}
 strip_edits	24	{start=4265, end=4270, text=""}
 strip_edits	25	{start=4881, end=4886, text=""}
-strip_edits	26	{start=5273, end=5278, text=""}
-strip_edits	27	{start=5279, end=5285, text=""}
-strip_edits	28	{start=5296, end=5303, text=""}
-strip_edits	29	{start=5327, end=5334, text=""}
-strip_edits	30	{start=5388, end=5395, text=""}
-strip_edits	31	{start=5460, end=5468, text=""}
-strip_edits	32	{start=5555, end=5563, text=""}
-strip_edits	33	{start=5592, end=5597, text=""}
-strip_edits	34	{start=5721, end=5729, text=""}
+strip_edits	26	{start=5274, end=5279, text=""}
+strip_edits	27	{start=5280, end=5286, text=""}
+strip_edits	28	{start=5297, end=5304, text=""}
+strip_edits	29	{start=5328, end=5335, text=""}
+strip_edits	30	{start=5389, end=5396, text=""}
+strip_edits	31	{start=5461, end=5469, text=""}
+strip_edits	32	{start=5556, end=5564, text=""}
+strip_edits	33	{start=5593, end=5598, text=""}
+strip_edits	34	{start=5722, end=5730, text=""}
 checked_edits	61
 checked_edits	0	{start=2452, end=2457, text=""}
 checked_edits	1	{start=2467, end=2467, text=" if (!($kava_is_i32(N))) $kava_fail(\"kava: type N: i32 failed (fibonacci_bignum.kava, line 41)\");"}
@@ -81,23 +81,23 @@ checked_edits	40	{start=4249, end=4255, text=""}
 checked_edits	41	{start=4265, end=4270, text=""}
 checked_edits	42	{start=4275, end=4275, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (fibonacci_bignum.kava, line 95)\");"}
 checked_edits	43	{start=4881, end=4886, text=""}
-checked_edits	44	{start=4954, end=4954, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (fibonacci_bignum.kava, line 111)\");"}
-checked_edits	45	{start=5273, end=5278, text=""}
-checked_edits	46	{start=5279, end=5285, text=""}
-checked_edits	47	{start=5296, end=5303, text=""}
-checked_edits	48	{start=5310, end=5310, text=" if (!((Array.isArray(lo) && lo.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type lo: i64[] failed (fibonacci_bignum.kava, line 118)\");"}
-checked_edits	49	{start=5327, end=5334, text=""}
-checked_edits	50	{start=5341, end=5341, text=" if (!((Array.isArray(hi) && hi.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type hi: i64[] failed (fibonacci_bignum.kava, line 119)\");"}
-checked_edits	51	{start=5388, end=5395, text=""}
-checked_edits	52	{start=5401, end=5401, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type t: i64[] failed (fibonacci_bignum.kava, line 121)\");"}
-checked_edits	53	{start=5460, end=5468, text=""}
-checked_edits	54	{start=5484, end=5484, text=" if (!(typeof f100 === \"string\")) $kava_fail(\"kava: type f100: string failed (fibonacci_bignum.kava, line 124)\");"}
-checked_edits	55	{start=5555, end=5563, text=""}
-checked_edits	56	{start=5579, end=5579, text=" if (!(typeof f1000 === \"string\")) $kava_fail(\"kava: type f1000: string failed (fibonacci_bignum.kava, line 126)\");"}
-checked_edits	57	{start=5592, end=5597, text=""}
-checked_edits	58	{start=5609, end=5609, text=" if (!($kava_is_i64(rest))) $kava_fail(\"kava: type rest: i64 failed (fibonacci_bignum.kava, line 127)\");"}
-checked_edits	59	{start=5721, end=5729, text=""}
-checked_edits	60	{start=5745, end=5745, text=" if (!(typeof digits === \"string\")) $kava_fail(\"kava: type digits: string failed (fibonacci_bignum.kava, line 135)\");"}
+checked_edits	44	{start=4955, end=4955, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (fibonacci_bignum.kava, line 111)\");"}
+checked_edits	45	{start=5274, end=5279, text=""}
+checked_edits	46	{start=5280, end=5286, text=""}
+checked_edits	47	{start=5297, end=5304, text=""}
+checked_edits	48	{start=5311, end=5311, text=" if (!((Array.isArray(lo) && lo.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type lo: i64[] failed (fibonacci_bignum.kava, line 118)\");"}
+checked_edits	49	{start=5328, end=5335, text=""}
+checked_edits	50	{start=5342, end=5342, text=" if (!((Array.isArray(hi) && hi.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type hi: i64[] failed (fibonacci_bignum.kava, line 119)\");"}
+checked_edits	51	{start=5389, end=5396, text=""}
+checked_edits	52	{start=5402, end=5402, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type t: i64[] failed (fibonacci_bignum.kava, line 121)\");"}
+checked_edits	53	{start=5461, end=5469, text=""}
+checked_edits	54	{start=5485, end=5485, text=" if (!(typeof f100 === \"string\")) $kava_fail(\"kava: type f100: string failed (fibonacci_bignum.kava, line 124)\");"}
+checked_edits	55	{start=5556, end=5564, text=""}
+checked_edits	56	{start=5580, end=5580, text=" if (!(typeof f1000 === \"string\")) $kava_fail(\"kava: type f1000: string failed (fibonacci_bignum.kava, line 126)\");"}
+checked_edits	57	{start=5593, end=5598, text=""}
+checked_edits	58	{start=5610, end=5610, text=" if (!($kava_is_i64(rest))) $kava_fail(\"kava: type rest: i64 failed (fibonacci_bignum.kava, line 127)\");"}
+checked_edits	59	{start=5722, end=5730, text=""}
+checked_edits	60	{start=5746, end=5746, text=" if (!(typeof digits === \"string\")) $kava_fail(\"kava: type digits: string failed (fibonacci_bignum.kava, line 135)\");"}
 body_wraps	0
 uses	185
 uses	0	{name="N", index=1, line=41, column=7, role=Bound, code=Ordinary}
@@ -212,11 +212,11 @@ uses	108	{name="n", index=411, line=111, column=7, role=Bound, code=Ordinary}
 uses	109	{name="process", index=415, line=111, column=16, role=Read, code=Ordinary}
 uses	110	{name="argv", index=417, line=111, column=24, role=Field, code=Ordinary}
 uses	111	{name="length", index=419, line=111, column=29, role=Field, code=Ordinary}
-uses	112	{name="toI32", index=423, line=111, column=42, role=Read, code=Ordinary}
-uses	113	{name="Number", index=425, line=111, column=48, role=Read, code=Ordinary}
-uses	114	{name="process", index=427, line=111, column=55, role=Read, code=Ordinary}
-uses	115	{name="argv", index=429, line=111, column=63, role=Field, code=Ordinary}
-uses	116	{name="N", index=438, line=111, column=79, role=Read, code=Ordinary}
+uses	112	{name="to_i32", index=423, line=111, column=42, role=Read, code=Ordinary}
+uses	113	{name="Number", index=425, line=111, column=49, role=Read, code=Ordinary}
+uses	114	{name="process", index=427, line=111, column=56, role=Read, code=Ordinary}
+uses	115	{name="argv", index=429, line=111, column=64, role=Field, code=Ordinary}
+uses	116	{name="N", index=438, line=111, column=80, role=Read, code=Ordinary}
 uses	117	{name="race", index=441, line=117, column=10, role=Bound, code=Ordinary}
 uses	118	{name="n", index=443, line=117, column=15, role=Bound, code=Ordinary}
 uses	119	{name="lo", index=451, line=118, column=7, role=Bound, code=Ordinary}

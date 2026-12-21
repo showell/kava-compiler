@@ -5,7 +5,7 @@
 // by 4 narrow (nibble's `places`). js-x86 prints what node prints.
 function quarters(places: i64[], program: i64): i64 {
   let run: i64 = 0;
-  for (const place of places) run = run * 4 + divTrunc(program, place) % 4;
+  for (const place of places) run = run * 4 + div_trunc(program, place) % 4;
   return run;
 }
 function main(): void {

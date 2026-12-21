@@ -16,7 +16,7 @@ function step(run     , op     )      {
 
 function walked(places       , program     , start     )      {
   let run      = start;
-  for (const place of places) run = step(run, divTrunc(program, place) % 4);
+  for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run;
 }
 
@@ -57,7 +57,7 @@ function scaled(x        )         {
 
 function wholes(n     )         {
   let total         = 0;
-  for (let i      = 0; i < n; ++i) total = scaled(toNumber(i)) + total;
+  for (let i      = 0; i < n; ++i) total = scaled(to_number(i)) + total;
   return total;
 }
 

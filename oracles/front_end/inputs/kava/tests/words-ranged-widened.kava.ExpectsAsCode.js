@@ -7,7 +7,7 @@ function main()       {
   const items        = [1, 2, 3];
   items.push(9007199254740991);
   let sum      = 0;
-  for (const x of items) sum = sum + divTrunc(x, 2);
+  for (const x of items) sum = sum + div_trunc(x, 2);
   print_line(`${sum} ${items.length} ${items[3]}`);
 }
 main();

@@ -19,7 +19,7 @@ a	8	3	6	9
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
-a	11	1	divTrunc
+a	11	1	div_trunc
 a	11	2	Undeclared
 a	11	3	6	16
 n	10	2	Single
@@ -27,14 +27,14 @@ n	12	1	Member
 n	13	1	Name
 a	14	1	xs
 a	14	2	Local	0	0
-a	14	3	6	25
+a	14	3	6	26
 a	13	2	length
-a	13	3	6	27
+a	13	3	6	28
 n	10	2	Single
 n	15	1	Number
 a	16	1	4000000000000000
 a	16	2	Integer
-a	10	3	6	24
+a	10	3	6	25
 a	6	at	6	9
 n	3	statements	Declare
 a	17	1	Let
@@ -132,7 +132,7 @@ a	52	3	17	9
 n	50	init	Initialized
 n	53	1	Call
 n	54	1	Name
-a	55	1	divFloor
+a	55	1	div_floor
 a	55	2	Undeclared
 a	55	3	17	17
 n	54	2	Single
@@ -140,14 +140,14 @@ n	56	1	Member
 n	57	1	Name
 a	58	1	xs
 a	58	2	Local	0	0
-a	58	3	17	26
+a	58	3	17	27
 a	57	2	length
-a	57	3	17	28
+a	57	3	17	29
 n	54	2	Single
 n	59	1	Number
 a	60	1	4008000000000000
 a	60	2	Integer
-a	54	3	17	25
+a	54	3	17	26
 a	50	at	17	9
 n	47	statements	Declare
 a	61	1	Let

@@ -51,16 +51,16 @@ let () =
     "2 5\nkava: item stored outside the array: `[]` (pin.kava, line 4, column 3)\n[exit 1]"
 
 let () =
-  let number = "const N: i32 = 7;\nconst n: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : N;\nprint_line(`n ${n}`);\n" in
+  let number = "const N: i32 = 7;\nconst n: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : N;\nprint_line(`n ${n}`);\n" in
   let said arguments = ran ~arguments number in
   same "Number(s): digits, a sign, spaces, empty, none" (String.concat "|" (List.map said [ [ "42" ]; [ " -7 " ]; [ "" ]; [ "+3" ]; [ "-0" ]; [] ])) "n 42\n[exit 0]|n -7\n[exit 0]|n 0\n[exit 0]|n 3\n[exit 0]|n 0\n[exit 0]|n 7\n[exit 0]";
-  same "toI32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]";
+  same "to_i32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: to_i32 of 3000000000 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]";
   let narrowing value = ran ("function same(x) {\n  return x;\n}\nfunction glue(n) {\n  let text = \"\";\n  text = same(n);\n  print_line(text);\n}\nconst k: " ^ value ^ ";\nglue(k);\n") in
   same "a dynamic value written to a local typed by its own writes is checked there: a number traps, a string is taken"
     (String.concat "|" [ narrowing "number = 2"; narrowing "string = \"two\"" ])
     "kava: type: a value that isn't a string written to `text` (pin.kava, line 6, column 3)\n[exit 1]|two\n[exit 0]";
   same "Number of text: an exponent reads, a power of ten past 22 stops with kava's text" (String.concat "|" (List.map said [ [ "1e3" ]; [ "1e23" ] ])) ("n 1000\n[exit 0]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
-  same "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
+  same "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: to_i32 of 123456789012345 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
   same "a string's slice" (ran "function main(): void {\n  const s: string = \"hello world\";\n  const n: i64 = s.length;\n  print_line(`${s.slice(0, 5)} ${s.slice(6, n)} ${s.slice(-5, n)} ${s.slice(3, 1) + \"|\"} ${s.slice(-100, 100)}`);\n  const u: string = \"aé😀b\";\n  const m: i64 = u.length;\n  print_line(`${u.slice(0, 2)} ${u.slice(2, 4)} ${u.slice(1, m)} ${u.slice(4, 5)} ${u.slice(m - 1, m)}`);\n  const digits: string = \"354224848179261915075\";\n  const d: i64 = digits.length;\n  print_line(`${digits.slice(d - 12, d)} ${digits.slice(0, 20)}`);\n  print_line(`${u.slice(0, 3)}`);\n}\nmain();\n")
     ("hello world world | hello world\naé 😀 é😀b b b\n179261915075 35422484817926191507\n" ^ Stop_texts.slice_inside_pair ^ "\n[exit 1]")
 ;
@@ -84,27 +84,27 @@ let () =
 
 let () =
   same "numbers: arithmetic, comparisons, truth, items, NaN and -0"
-    (ran "function f(x: number, y: number): number { return x * y + 0.5; }\nlet a: number = 0.1;\nlet b: number = 0.2;\nconst s: number = a + b;\nprint_line(`${s === 0.30000000000000004} ${s > 0.3} ${s < 0.3} ${s !== s}`);\nconst n: number = NaN;\nprint_line(`${n === n} ${n !== n} ${n < 1} ${n >= 1} ${n > 1} ${n <= 1}`);\nconst z: number = -0;\nprint_line(`${z === 0} ${1 / z < 0} ${z / 0 !== z / 0} ${-z === 0} ${1 / -z > 0}`);\nprint_line(`${f(3, 4) === 12.5} ${f(1e308, 10) === Infinity}`);\nlet k: i32 = 3;\nconst w: number = k + 0.25;\nprint_line(`${w === 3.25} ${w > k}`);\nconst t: i64 = 7;\nprint_line(`${toNumber(t) / 2 === 3.5}`);\nif (n) print_line(\"nan true\"); else print_line(\"nan false\");\nif (z) print_line(\"z true\"); else print_line(\"z false\");\nif (w) print_line(\"w true\");\nconst xs: number[] = [1.5, 2.5];\nxs.push(3.5);\nlet sum: number = 0;\nfor (const v of xs) sum = sum + v;\nprint_line(`${sum === 7.5} ${xs.length} ${xs[2] === 3.5}`);\nconst c: number = sum > 1 ? sum : -1;\nprint_line(`${c === 7.5}`);\n")
+    (ran "function f(x: number, y: number): number { return x * y + 0.5; }\nlet a: number = 0.1;\nlet b: number = 0.2;\nconst s: number = a + b;\nprint_line(`${s === 0.30000000000000004} ${s > 0.3} ${s < 0.3} ${s !== s}`);\nconst n: number = NaN;\nprint_line(`${n === n} ${n !== n} ${n < 1} ${n >= 1} ${n > 1} ${n <= 1}`);\nconst z: number = -0;\nprint_line(`${z === 0} ${1 / z < 0} ${z / 0 !== z / 0} ${-z === 0} ${1 / -z > 0}`);\nprint_line(`${f(3, 4) === 12.5} ${f(1e308, 10) === Infinity}`);\nlet k: i32 = 3;\nconst w: number = k + 0.25;\nprint_line(`${w === 3.25} ${w > k}`);\nconst t: i64 = 7;\nprint_line(`${to_number(t) / 2 === 3.5}`);\nif (n) print_line(\"nan true\"); else print_line(\"nan false\");\nif (z) print_line(\"z true\"); else print_line(\"z false\");\nif (w) print_line(\"w true\");\nconst xs: number[] = [1.5, 2.5];\nxs.push(3.5);\nlet sum: number = 0;\nfor (const v of xs) sum = sum + v;\nprint_line(`${sum === 7.5} ${xs.length} ${xs[2] === 3.5}`);\nconst c: number = sum > 1 ? sum : -1;\nprint_line(`${c === 7.5}`);\n")
     "true true false false\nfalse true false false false false\ntrue true true true true\ntrue true\ntrue true\ntrue\nnan false\nz false\nw true\ntrue 3 true\ntrue\n[exit 0]";
   same "numbers: spills, calls, stack arguments, a global, recursion"
     (ran "let g: number = 0.5;\nfunction bump(x: number): number { g = g + x; return g; }\nfunction many(a: number, b: number, c: number, d: number, e: number, f: number, h: number, i: number): number {\n  return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f + 7 * h + 8 * i;\n}\nfunction fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }\nlet v0: number = 1.5; let v1: number = 2.5; let v2: number = 3.5; let v3: number = 4.5;\nlet v4: number = 5.5; let v5: number = 6.5; let v6: number = 7.5; let v7: number = 8.5;\nlet v8: number = 9.5; let v9: number = 10.5; let v10: number = 11.5; let v11: number = 12.5;\nlet v12: number = 13.5; let v13: number = 14.5; let v14: number = 15.5; let v15: number = 16.5;\nlet v16: number = 17.5;\nconst before: number = bump(1);\nconst total: number = v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16;\nprint_line(`${total === 161.5} ${before === 1.5} ${g === 1.5}`);\nlet acc: number = 0;\nfor (let i: i32 = 0; i < 10; ++i) {\n  acc = acc + bump(0.25) * v16 - v0;\n}\nprint_line(`${acc > 0} ${g === 4} ${acc === 10 * 0 + 0 || acc > 0}`);\nprint_line(`${many(1, 2, 3, 4, 5, 6, 7, 8) === 204} ${many(v0, v1, v2, v3, v4, v5, v6, v7) === 1 * 1.5 + 2 * 2.5 + 3 * 3.5 + 4 * 4.5 + 5 * 5.5 + 6 * 6.5 + 7 * 7.5 + 8 * 8.5}`);\nprint_line(`${fact(20) === 2432902008176640000} ${fact(171) === Infinity}`);\n")
     "true true true\ntrue true true\ntrue true\ntrue true\n[exit 0]"
 
 let () =
-  same "toI32 and toI64 of numbers that fit, -0 as 0"
-    (ran "const a: number = 3;\nconst b: number = -0;\nconst c: number = 2147483647;\nconst big: number = 9007199254740991;\nprint_line(`${toI32(a)} ${toI32(b)} ${toI32(c)} ${toI64(big)} ${toI64(-big)} ${toI32(a * 0.5 + 0.5)}`);\n")
+  same "to_i32 and to_i64 of numbers that fit, -0 as 0"
+    (ran "const a: number = 3;\nconst b: number = -0;\nconst c: number = 2147483647;\nconst big: number = 9007199254740991;\nprint_line(`${to_i32(a)} ${to_i32(b)} ${to_i32(c)} ${to_i64(big)} ${to_i64(-big)} ${to_i32(a * 0.5 + 0.5)}`);\n")
     "3 0 2147483647 9007199254740991 -9007199254740991 2\n[exit 0]";
   let trapped name x = ran (Printf.sprintf "const x: number = %s;\nprint_line(`${%s(x)}`);\n" x name) in
-  same "toI32 and toI64 of numbers no integer type holds: each trap writes the number's text"
-    (String.concat "|" [ trapped "toI32" "1.5"; trapped "toI32" "NaN"; trapped "toI32" "-2147483649"; trapped "toI32" "Infinity"; trapped "toI64" "9007199254740992"; trapped "toI64" "-1e300"; trapped "toI32" "2147483647.5" ])
+  same "to_i32 and to_i64 of numbers no integer type holds: each trap writes the number's text"
+    (String.concat "|" [ trapped "to_i32" "1.5"; trapped "to_i32" "NaN"; trapped "to_i32" "-2147483649"; trapped "to_i32" "Infinity"; trapped "to_i64" "9007199254740992"; trapped "to_i64" "-1e300"; trapped "to_i32" "2147483647.5" ])
     (String.concat "|"
-       [ "kava: toI32 of 1.5 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI32 of NaN traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI32 of -2147483649 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI32 of Infinity traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI64 of 9007199254740992 traps: no i64 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI64 of -1e+300 traps: no i64 holds it (pin.kava, line 2, column 15)\n[exit 1]";
-         "kava: toI32 of 2147483647.5 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]" ])
+       [ "kava: to_i32 of 1.5 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i32 of NaN traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i32 of -2147483649 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i32 of Infinity traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i64 of 9007199254740992 traps: no i64 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i64 of -1e+300 traps: no i64 holds it (pin.kava, line 2, column 15)\n[exit 1]";
+         "kava: to_i32 of 2147483647.5 traps: no i32 holds it (pin.kava, line 2, column 15)\n[exit 1]" ])
 
 let () =
   same "Math of numbers: the roundings, abs, min, max and sqrt at their edges"
@@ -161,7 +161,7 @@ let counted_strings =
           keep(label(i + 1));\n\
           total += shortened(i);\n\
           const w: string = i % 2 === 0 ? label(i) : \"odd\";\n\
-          total += w.length + String(toNumber(i) * 0.5).length + label(i).slice(1, 3).length + names.join(\",\").length;\n\
+          total += w.length + String(to_number(i) * 0.5).length + label(i).slice(1, 3).length + names.join(\",\").length;\n\
           switch (label(i % 3)) {\n\
             case \"L0\":\n\
               total += 1;\n\
@@ -313,29 +313,29 @@ let () =
     (ran "let z: number = 1.5;\nconst m: number = -0;\nprint_line(`${z} ${-z} ${0.1 + 0.2} ${z * 1e21} ${m} ${String(m) + \"|\"} ${\"n\" + m} ${1 / m} ${z / 0 - z / 0}`);")
     "1.5 -1.5 0.30000000000000004 1.5e+21 0 0| n0 -Infinity NaN\n[exit 0]";
   same "near miss: an integer binding" (ran "let z: i64 = 1;\nprint_line(`${z}`);") "1\n[exit 0]";
-  same "divTrunc and divFloor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
+  same "div_trunc and div_floor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
     (ran
        "let p: i64 = -7;\nlet q: i64 = 2;\nlet r: i64 = 7;\nlet s: i64 = -8;\n\
-        print_line(`${divTrunc(p, q)} ${divTrunc(r, -q)} ${divFloor(p, q)} ${divFloor(r, -q)} ${divFloor(s, q)} ${divFloor(r, q)} ${divFloor(0, -q)}`);")
+        print_line(`${div_trunc(p, q)} ${div_trunc(r, -q)} ${div_floor(p, q)} ${div_floor(r, -q)} ${div_floor(s, q)} ${div_floor(r, q)} ${div_floor(0, -q)}`);")
     "-3 -3 -4 -4 -4 3 0\n[exit 0]";
   same "an i32's -2^31 / -1 traps with the quotient's overflow (no fault)"
-    (ran "let a: i32 = -2147483648;\nlet b: i32 = -1;\nprint_line(`${divTrunc(a, 2)}`);\nprint_line(`${divFloor(a, b)}`);")
-    "-1073741824\nkava: i32 overflow: `divFloor` (pin.kava, line 4, column 15)\n[exit 1]";
+    (ran "let a: i32 = -2147483648;\nlet b: i32 = -1;\nprint_line(`${div_trunc(a, 2)}`);\nprint_line(`${div_floor(a, b)}`);")
+    "-1073741824\nkava: i32 overflow: `div_floor` (pin.kava, line 4, column 15)\n[exit 1]";
   same "a divisor of 0 traps with the division's message"
-    (ran "let a: i64 = 7;\nlet b: i64 = 0;\nprint_line(`${divTrunc(a, b)}`);")
-    "kava: i64 division by zero: `divTrunc` (pin.kava, line 3, column 15)\n[exit 1]";
+    (ran "let a: i64 = 7;\nlet b: i64 = 0;\nprint_line(`${div_trunc(a, b)}`);")
+    "kava: i64 division by zero: `div_trunc` (pin.kava, line 3, column 15)\n[exit 1]";
   same "Math's integer methods: min, max, abs, the roundings, imul"
     (ran "let a: i64 = -5;\nlet b: i32 = 65537;\nprint_line(`${Math.min(3, a)} ${Math.max(Math.max(3, a), 9)} ${Math.abs(a)} ${Math.abs(-a)} ${Math.floor(a)} ${Math.imul(b, b)} ${Math.imul(b, 3)}`);")
     "-5 9 5 5 -5 131073 196611\n[exit 0]";
   same "Math.abs of an i32's -2^31 traps (it leaves i32)"
     (ran "let a: i32 = -2147483648;\nprint_line(`${Math.abs(a)}`);") "kava: i32 overflow: `Math.abs` (pin.kava, line 2, column 15)\n[exit 1]";
-  same "wrapI32 of an integer: its low word, sign-extended"
-    (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrapI32(a)} ${wrapI32(b)}`);") "1 -2147483648\n[exit 0]";
-  same "wrapI32 of a number: truncated, then its low word (past 2^63 too)"
-    (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${wrapI32(z)} ${wrapI32(h)}`);") "1 -1661992960\n[exit 0]";
+  same "wrap_i32 of an integer: its low word, sign-extended"
+    (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrap_i32(a)} ${wrap_i32(b)}`);") "1 -2147483648\n[exit 0]";
+  same "wrap_i32 of a number: truncated, then its low word (past 2^63 too)"
+    (ran "let z: number = 1.5;\nlet h: number = -1e20;\nprint_line(`${wrap_i32(z)} ${wrap_i32(h)}`);") "1 -1661992960\n[exit 0]";
   same "refused by the band: a global builtin it doesn't build (each named at its call)"
-    (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${isNaN(toNumber(a))}`);" "a call of isNaN"; refused_with "let a: i64 = 7;\nNumber.isFinite(toNumber(a));" "Number.isFinite" ])
-    "not compiled yet: a call of isNaN|not compiled yet: a call of Number.isFinite (line 2, column 7)";
+    (String.concat "|" [ refused_with "let a: i64 = 7;\nprint_line(`${is_nan(to_number(a))}`);" "a call of is_nan"; refused_with "let a: i64 = 7;\nNumber.is_finite(to_number(a));" "Number.is_finite" ])
+    "not compiled yet: a call of is_nan|not compiled yet: a call of Number.is_finite (line 2, column 7)";
   same "refused, naming its column: a member, an item and a method of a dynamic value"
     (String.concat "|"
        [ refused_with "function f(a) { return a.size; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "a member of a dynamic value";
@@ -350,12 +350,12 @@ let () =
   same "a local that starts as an integer literal, settled an i32 by its uses, keeps the i32 overflow trap"
     (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
-  same "near miss: divTrunc" (ran "let a: i64 = 7;\nprint_line(`${divTrunc(a, 2)}`);") "3\n[exit 0]";
+  same "near miss: div_trunc" (ran "let a: i64 = 7;\nprint_line(`${div_trunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
-    (refused_with "let a: i64 = 7;\nMath.sign(toNumber(a));" "a call of Math.sign") "not compiled yet: a call of Math.sign";
-  same "toI32 of an i64 narrows it, checked; past i32 its value printed"
-    (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nprint_line(`${toI32(a)}`);\nprint_line(`${toI32(b)}`);")
-    "7\nkava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 15)\n[exit 1]";
+    (refused_with "let a: i64 = 7;\nMath.sign(to_number(a));" "a call of Math.sign") "not compiled yet: a call of Math.sign";
+  same "to_i32 of an i64 narrows it, checked; past i32 its value printed"
+    (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nprint_line(`${to_i32(a)}`);\nprint_line(`${to_i32(b)}`);")
+    "7\nkava: to_i32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 15)\n[exit 1]";
   same "a string binding prints" (ran "let s: string = \"a\";\nprint_line(`${s}`);") "a\n[exit 0]";
   same "near miss: a string literal printed" (ran "let one: i64 = 1;\nprint_line(`a ${one} ${true}`);") "a 1 true\n[exit 0]";
   same "a function's string result prints" (ran "function s(): string { return \"a\"; }\nprint_line(`${s()}`);") "a\n[exit 0]";

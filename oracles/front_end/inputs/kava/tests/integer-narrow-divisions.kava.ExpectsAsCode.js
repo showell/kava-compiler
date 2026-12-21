@@ -14,28 +14,28 @@ function narrowRem(a     , b     )      {
   return a % b;
 }
 function narrowQuot(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function narrowFloor(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function wideRem(a     , b     )      {
   return a % b;
 }
 function wideQuot(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function signedRem(a     , b     )      {
   return a % b;
 }
 function signedQuot(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function signedDivisor(a     , b     )      {
   return a % b;
 }
 function wideDivisor(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function thirds(n     )      {
   let total      = 0;
@@ -43,13 +43,13 @@ function thirds(n     )      {
   return total;
 }
 function smallQuot(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 
 // The quotient of two at least 0 is at least 0, so its `% 4` is an `and`.
 function quarters(n     )      {
   let total      = 0;
-  for (let i      = 0; i < n; ++i) total = total + (divTrunc(i, 3) % 4);
+  for (let i      = 0; i < n; ++i) total = total + (div_trunc(i, 3) % 4);
   return total;
 }
 function masks(n     )         {

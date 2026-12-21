@@ -30,7 +30,7 @@ function inverse(x     )         {
   return 1 / -x;
 }
 function inverse64(x     )         {
-  return 1 / toNumber(-x);
+  return 1 / to_number(-x);
 }
 function negatives(n     )      {
   let s      = 0;

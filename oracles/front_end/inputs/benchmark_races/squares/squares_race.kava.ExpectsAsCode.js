@@ -41,9 +41,9 @@ function race_line(maps     , size     , density     , seed     )               
 // can't throw or exit, so it prints the same line and counts nothing, and
 // the race's check that the line names the maps fails it. Past the test each
 // number is at least 0, which `race_line`'s `requires` asks of the seed.
-const maps      = toI32(Number(process.argv[2])) | 0;
-const size      = toI32(Number(process.argv[3])) | 0;
-const density      = toI32(Number(process.argv[4])) | 0;
-const seed      = toI32(Number(process.argv[5])) | 0;
+const maps      = to_i32(Number(process.argv[2])) | 0;
+const size      = to_i32(Number(process.argv[3])) | 0;
+const density      = to_i32(Number(process.argv[4])) | 0;
+const seed      = to_i32(Number(process.argv[5])) | 0;
 if (0 <= maps && 0 <= size && 0 <= density && 0 <= seed) print_line(`${race_line(maps, size, density, seed)}`);
 else print_line("usage: race MAPS SIZE DENSITY SEED, each a number");

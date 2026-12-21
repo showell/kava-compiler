@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	37	type: `i < o.length` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`)
+refused	typing	8	37	type: `i < o.length` compares i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(i)`)

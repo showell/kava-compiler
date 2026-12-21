@@ -19,7 +19,7 @@ function joined(a          )         {
 // Returned: escapes; the scratch beside it is freed at the return.
 function returned(k        )         {
   const scratch         = "s" + k;
-  const kept         = "r" + k + toNumber(scratch.length);
+  const kept         = "r" + k + to_number(scratch.length);
   return kept;
 }
 
@@ -30,7 +30,7 @@ function stored(box     , into          , n        )         {
     const freed         = "f" + i;
     box.label = "b" + i;
     into.push("p" + i);
-    sums.push(toNumber(freed.length));
+    sums.push(to_number(freed.length));
   }
   let t         = 0;
   for (const x of sums) t = t + x;
@@ -42,7 +42,7 @@ function same(s        )         {
   return s;
 }
 function width(s        )         {
-  return toNumber(s.length);
+  return to_number(s.length);
 }
 function passed(n        )         {
   const all           = [];
@@ -64,7 +64,7 @@ function aliased(n        )         {
     const t         = s;
     s += "x";
     const churn         = "c" + i;
-    all.push(t + toNumber(churn.length));
+    all.push(t + to_number(churn.length));
   }
   return joined(all) + s;
 }
@@ -77,7 +77,7 @@ function carried(n        )         {
   for (let i         = 0; i < n; ++i) {
     s += i % 5 === 0 ? "y" : "x";
     const churn         = "q" + i;
-    s += toNumber(churn.length) > 2 ? "" : "-";
+    s += to_number(churn.length) > 2 ? "" : "-";
   }
   return s + ".";
 }
@@ -89,7 +89,7 @@ function carriedOut(n        )         {
   for (let i         = 0; i < n; ++i) {
     s += i % 4 === 0 ? "y" : "x";
     const churn         = "q" + i;
-    s += toNumber(churn.length) > 2 ? "" : "-";
+    s += to_number(churn.length) > 2 ? "" : "-";
   }
   return s;
 }
@@ -135,7 +135,7 @@ function templates(n        )         {
   let last         = "";
   for (let i         = 0; i < n; ++i) {
     const t         = `${i}:${returned(i)}:${i * 0.25}`;
-    sums.push(toNumber(t.length));
+    sums.push(to_number(t.length));
     last = t;
   }
   let w         = 0;
@@ -149,7 +149,7 @@ function broken(n        )         {
   let last         = "none";
   for (let i         = 0; i < 1000; ++i) {
     last = "b" + i + "-" + i * 3;
-    sums.push(toNumber(last.length));
+    sums.push(to_number(last.length));
     if (i >= n) break;
   }
   return last + sums.length;
@@ -159,7 +159,7 @@ const box      = { label: "", n: 0 };
 const into           = [];
 let total         = 0;
 for (let i         = 0; i < 30; ++i) {
-  total = total + stored(box, into, i) + toNumber(returned(i).length);
+  total = total + stored(box, into, i) + to_number(returned(i).length);
 }
 print_line(`${total} ${box.label} ${joined(into).length}`);
 print_line(`${returned(7)} ${passed(6)}`);

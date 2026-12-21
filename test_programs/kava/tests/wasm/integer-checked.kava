@@ -19,10 +19,10 @@ function lin(r: i64, w: i64, c: i64): i64 {
   return r * w + c;
 }
 function trunc(a: i64, b: i64): i64 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function floor(a: i64, b: i64): i64 {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function rem(a: i64, b: i64): i64 {
   return a % b;
@@ -50,7 +50,7 @@ const top: i64 = 9007199254740991;
 for (let i: i64 = top - 3; i < top; ++i) near = near + 1;
 print_line(`${near}`);
 let walked: i64 = 0;
-for (let i: i64 = -50; i < 50; ++i) walked = walked + divTrunc(i, 7) * 3 + divFloor(i, 7) + i % 7;
+for (let i: i64 = -50; i < 50; ++i) walked = walked + div_trunc(i, 7) * 3 + div_floor(i, 7) + i % 7;
 print_line(`${walked}`);
 function negated(a: i64): i64 {
   return -a;
@@ -65,5 +65,5 @@ let m: i64 = -5;
 m *= 0;
 let r: i64 = -6;
 r %= 3;
-print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${toI64(n)} ${toI32(n)} ${toI64(-0)}`);
-print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${divTrunc(walked - walked, -3)}`);
+print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
+print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${div_trunc(walked - walked, -3)}`);

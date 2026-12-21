@@ -1,11 +1,11 @@
 // wrapI32 of an i32, an i64 and a number at ToInt32's edges, held to node.
 const ns: number[] = [0, -0, 0.5, -0.5, 1.5, -1.5, 2147483647.9, 2147483648, -2147483648.5, -2147483649, 4294967295, 4294967296, -4294967296, 4294967297.5, 1e20, -1e20, 1.7976931348623157e308, 5e-324, NaN, Infinity, -Infinity];
 let line: string = "";
-for (const n of ns) line = line + " " + wrapI32(n);
+for (const n of ns) line = line + " " + wrap_i32(n);
 print_line(line);
 const ws: i64[] = [0, -1, 2147483647, 2147483648, -2147483649, 4294967296, 9007199254740991, -9007199254740991];
 line = "";
-for (const w of ws) line = line + " " + wrapI32(toNumber(w)) + "/" + wrapI32(w);
+for (const w of ws) line = line + " " + wrap_i32(to_number(w)) + "/" + wrap_i32(w);
 print_line(line);
 const i: i32 = -7;
-print_line(`${wrapI32(i)} ${wrapI32(3)} ${wrapI32(-3.75)}`);
+print_line(`${wrap_i32(i)} ${wrap_i32(3)} ${wrap_i32(-3.75)}`);

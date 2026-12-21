@@ -8,7 +8,7 @@ function count_squares(cells           , width     )      {
   const cell_count      = cells.length;
   for (let i      = 0; i < cell_count; ++i) {
     if (cells[i]) {
-      const row      = divTrunc(i, width);
+      const row      = div_trunc(i, width);
       const left      = i % width;
       for (let right      = left + 1; right < width; ++right) {
         const side      = right - left;

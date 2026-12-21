@@ -5,5 +5,5 @@
 // function answering a number stays an i64.
 function same(x: number): number { return x; }
 function negate(x: number): number { return -x; }
-function halved(n: i64): number { return toNumber(n) / 2; }
+function halved(n: i64): number { return to_number(n) / 2; }
 print_line(`${same(2)} ${negate(0)} ${halved(3)}`);

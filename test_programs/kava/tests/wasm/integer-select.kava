@@ -38,7 +38,7 @@ function small(a: i32, b: i32): i32 {
   return r;
 }
 function halved(a: i64, b: i64): number {
-  return toNumber(a < b ? 3 : 4) / 2;
+  return to_number(a < b ? 3 : 4) / 2;
 }
 function twice(x: i64): i64 {
   return x * 2;

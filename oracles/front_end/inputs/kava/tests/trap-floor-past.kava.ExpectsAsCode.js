@@ -2,7 +2,7 @@
 // the near misses beside it: one inside the range on either side. A trap
 // can't be caught (kava/LANGUAGE.md, 2.4; general policy).
 function floor32(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 
 const least      = -2147483648;

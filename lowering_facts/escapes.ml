@@ -508,7 +508,7 @@ and plain_value st u (e : expression) : int option =
           direct st a Use_argument ~is_known:false ~is_top_target:false;
           None
       | None -> invalid_arg "Escapes: a conversion recognised, then not")
-  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ }
+  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ }
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
     when not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);

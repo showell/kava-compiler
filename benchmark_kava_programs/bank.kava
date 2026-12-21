@@ -118,7 +118,7 @@ function transfers(accounts: Map<string, Account>, names: string[], inout ledger
 // traps, as Roc's `U64.from_str` crashes. Below CHECK_AT, Roc crashes with
 // its usage line; typed Kava can't exit, so it prints the line and
 // makes no transfers, and the race's check fails it.
-const count: i64 = process.argv.length > 2 ? toI64(Number(process.argv[2])) : TRANSFERS;
+const count: i64 = process.argv.length > 2 ? to_i64(Number(process.argv[2])) : TRANSFERS;
 if (count < CHECK_AT) print_line("usage: bank N, N at least " + CHECK_AT);
 else {
   // The bank at the start: every account opened, the generator seeded.

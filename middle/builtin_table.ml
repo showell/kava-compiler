@@ -155,11 +155,11 @@ let rows =
     row a "take" None (Some [ Index ]);
     row Global "String" None (Some [ Convertible ]);
     row Global "Number" None (Some [ Convertible ]);
-    row ~answer:Number Global "parseInt" None (Some [ Text; Index ]);
-    row ~answer:Number Global "parseFloat" None (Some [ Text ]);
-    row ~answer:Boolean Global "isNaN" None (Some [ Number ]);
-    row ~answer:Boolean Global "isFinite" None (Some [ Number ]);
-    row Global "indexOfFrom" None (Some [ Text; Text; Index ]);
+    row ~answer:Number Global "parse_int" None (Some [ Text; Index ]);
+    row ~answer:Number Global "parse_float" None (Some [ Text ]);
+    row ~answer:Boolean Global "is_nan" None (Some [ Number ]);
+    row ~answer:Boolean Global "is_finite" None (Some [ Number ]);
+    row Global "index_of_from" None (Some [ Text; Text; Index ]);
     row Global "print_line" None (Some [ Text ]);
     row m "atan2" None (Some [ Number; Number ]);
     row m "hypot" None (Some [ Number; Number ]);
@@ -240,7 +240,9 @@ let method_names =
 
 let is_method_name name : bool = List.mem name method_names
 
-let method_named_in_js name = List.find_opt (fun m -> Ast.js_spelling m = name && m <> name) method_names
+let global_names = List.filter_map (fun r -> match r.row_owner with Global -> Some r.name | Method_of _ | Canvas_host -> None) rows
+
+let js_name name = match name with "is_nan" -> "isNaN" | _ -> Ast.js_spelling name
 
 let is_canvas_host builtin : bool = match row_found builtin with Some { row_owner = Canvas_host; _ } -> true | Some _ | None -> false
 

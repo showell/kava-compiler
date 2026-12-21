@@ -49,7 +49,7 @@ a	19	2	Integer
 a	16	4	11	55
 n	15	3	Call
 n	20	1	Name
-a	21	1	toI32
+a	21	1	to_i32
 a	21	2	Undeclared
 a	21	3	11	62
 n	20	2	Single
@@ -58,20 +58,20 @@ n	23	1	Member
 n	24	1	Name
 a	25	1	ch
 a	25	2	Local	0	0
-a	25	3	11	68
+a	25	3	11	69
 a	24	2	char_code_at
-a	24	3	11	70
+a	24	3	11	71
 n	23	2	Single
 n	26	1	Number
 a	27	1	0000000000000000
 a	27	2	Integer
-a	23	3	11	83
-a	20	3	11	67
+a	23	3	11	84
+a	20	3	11	68
 a	15	4	11	60
 n	14	3	Number
 a	28	1	412e848600000000
 a	28	2	Integer
-a	14	4	11	89
+a	14	4	11	90
 a	11	4	11	26
 a	6	capture	CapturesNothing
 a	6	at	11	14

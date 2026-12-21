@@ -24,32 +24,32 @@ n	10	1	Binary
 a	11	1	Divide
 n	11	2	Call
 n	12	1	Name
-a	13	1	toNumber
+a	13	1	to_number
 a	13	2	Undeclared
 a	13	3	12	21
 n	12	2	Single
 n	14	1	Name
 a	15	1	bits
 a	15	2	Local	0	0
-a	15	3	12	30
-a	12	3	12	29
+a	15	3	12	31
+a	12	3	12	30
 n	11	3	Call
 n	16	1	Name
-a	17	1	toNumber
+a	17	1	to_number
 a	17	2	Undeclared
-a	17	3	12	38
+a	17	3	12	39
 n	16	2	Single
 n	18	1	Name
 a	19	1	place
 a	19	2	Local	0	1
-a	19	3	12	47
-a	16	3	12	46
-a	11	4	12	36
+a	19	3	12	49
+a	16	3	12	48
+a	11	4	12	37
 a	7	3	12	20
 n	6	3	Number
 a	20	1	4010000000000000
 a	20	2	Integer
-a	6	4	12	55
+a	6	4	12	57
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	11	1
@@ -1160,19 +1160,19 @@ n	435	1	Binary
 a	436	1	Divide
 n	436	2	Call
 n	437	1	Name
-a	438	1	toNumber
+a	438	1	to_number
 a	438	2	Undeclared
 a	438	3	53	59
 n	437	2	Single
 n	439	1	Name
 a	440	1	i
 a	440	2	Local	0	0
-a	440	3	53	68
-a	437	3	53	67
+a	440	3	53	69
+a	437	3	53	68
 n	436	3	Number
 a	441	1	4008000000000000
 a	441	2	Integer
-a	436	4	53	71
+a	436	4	53	72
 a	432	3	53	58
 a	430	4	53	46
 a	428	4	53	40

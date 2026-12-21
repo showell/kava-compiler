@@ -35,7 +35,7 @@ function byte(b     )                                  {
 // divides the interval.
 function low_bytes(ds       )      {
   let total      = 0;
-  for (const d of ds) total += byte(d & 255) + byte(divTrunc(d & 1023, 4));
+  for (const d of ds) total += byte(d & 255) + byte(div_trunc(d & 1023, 4));
   return total;
 }
 

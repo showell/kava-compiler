@@ -171,11 +171,11 @@ let () =
   same_text "a subclass's instance in its parent's place, unless the walk fits it" (refusal ~text:"B()" (Declared (Instance "B")) "`a`" (Instance "A"))
     "`B()` is B, and `a` is A: type `a` as `B`";
   same_text "a number for an i32: the rounding named" (refusal ~text:"Infinity" (Declared Number) "`n`" (Whole I32))
-    "`Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(Infinity))`";
-  same_text "a division for an i32: divTrunc named too" (refusal ~is_division:true ~text:"n / 2" (Declared Number) "`half`'s result" (Whole I32))
-    "`n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(n / 2))`, or `divTrunc(a, b)` for a division rounded toward zero";
-  same_text "an i64 for a number: toNumber" (refusal ~text:"n" (Declared (Whole I64)) "`x`" Number)
-    "`n` is i64, and `x` is number: an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: write `toNumber(n)`";
+    "`Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(Infinity))`";
+  same_text "a division for an i32: div_trunc named too" (refusal ~is_division:true ~text:"n / 2" (Declared Number) "`half`'s result" (Whole I32))
+    "`n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(n / 2))`, or `div_trunc(a, b)` for a division rounded toward zero";
+  same_text "an i64 for a number: to_number" (refusal ~text:"n" (Declared (Whole I64)) "`x`" Number)
+    "`n` is i64, and `x` is number: an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: write `to_number(n)`";
   same_text "an array for an array of another item: exact" (refusal ~text:"a" (Declared (Array_of (Whole I32))) "`b`" (Array_of Number))
     "`a` is i32[], and `b` is number[]: an array changes in place, so its item type is exact: type `b` as `i32[]`";
   same_text "near miss: a declared i32 fits an i64 place" (refusal ~text:"a" (Declared (Whole I32)) "`b`" (Whole I64)) "fits";
@@ -186,7 +186,7 @@ let () =
     "`Array(3)` has no known type (it has no known type: `Array` has no known answer), and `xs` is i64[]: make it filled, with its item type: `new Array<i64>(n).fill(v)`";
   let sqrt_call = call (member (name "Math") "sqrt") [ name "n" ] in
   same_text "Math on an i64, for a number place" (refusal ~text:(spelled sqrt_call) (Known.unknown (Written sqrt_call) (Math_on_i64 "sqrt")) "`r`" Number)
-    "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number`";
+    "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `to_number(...)` of a number, or annotate its source as `number`";
   same_text "a part taken apart, the subject the value itself" (refusal ~text:"a" (Known.unknown (Named "a") Taken_apart) "`first`'s result" (Whole I64))
     "`a` has no known type (it is a part of a typed value, taken apart), and `first`'s result is i64: a pattern's names have no type: read the part from the typed value itself, a field `<value>.a` or an item `<array>[i]`";
   let sum = binary Add (name "first") (member (name "rest") "length") in
@@ -208,10 +208,10 @@ let () =
     "`i` has no known type (it starts as an integer literal, which gives it no type), and `n` is i32: type `i` where it is declared: `let i: i32 = ...`";
   let item = index (name "items") (name "i") in
   same_text "an item read at an untyped index" (refusal ~text:(spelled (binary Multiply item (name "k"))) (Known.unknown (Written item) (Index_unknown (name "i"))) "the number[]'s item" Number)
-    "`items[i] * k` has no known type (`items[i]` is an item read at `i`, which has no known type), and the number[]'s item is number: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `toI32(...)`";
+    "`items[i] * k` has no known type (`items[i]` is an item read at `i`, which has no known type), and the number[]'s item is number: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   let quoted_item = index (name "xs") (Text "0") in
   same_text "an item read at a string" (refusal ~text:(spelled quoted_item) (Known.unknown (Written quoted_item) (Index_not_integer (Text "0", Text))) "`v`" (Whole I64))
-    "`xs[\"0\"]` has no known type (it is an item read at `\"0\"`, which is string, not an integer), and `v` is i64: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `toI32(...)`";
+    "`xs[\"0\"]` has no known type (it is an item read at `\"0\"`, which is string, not an integer), and `v` is i64: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   let first_item = index (name "xs") (integer 0.0) in
   same_text "an item of an untyped array" (refusal ~text:(spelled first_item) (Known.unknown (Written first_item) (Item_of_untyped_array (name "xs"))) "`n`" Number)
     "`xs[0]` has no known type (it is an item read of an array with no known type), and `n` is number: type `xs` where it is declared, `const xs: number[] = ...`, and loop `for (const item of xs)`, where each item has its type";
@@ -223,7 +223,7 @@ let () =
   same_text "integer literals alone" (refusal ~text:"v.length" (Known.unknown (Named "v") Integer_literals_alone) "`sized`'s result" (Whole I64))
     "`v.length` has no known type (`v` is an array of integer literals alone, which agree on no type), and `sized`'s result is i64: integer literals take their type from where they go: type the array where it is written: `const v: i64[] = [...]`, or `i32[]`";
   same_text "a reason with no fix of its own, for a number place: convert" (refusal ~text:"v_J + 1" (Known.unknown (Named "v_J") Declared_nowhere) "`v_K`" (Whole I32))
-    "`v_J + 1` has no known type (`v_J` is declared nowhere), and `v_K` is i32: convert it to its type where it comes from: `toI32(...)` of a number, or annotate its source as `i32`";
+    "`v_J + 1` has no known type (`v_J` is declared nowhere), and `v_K` is i32: convert it to its type where it comes from: `to_i32(...)` of a number, or annotate its source as `i32`";
   same_text "near miss: for an array place, annotate" (refusal ~text:"xs.concat(ys)" (Known.unknown Unnamed New_untyped_array) "`joined`'s result" (Array_of (Whole I64)))
     "`xs.concat(ys)` has no known type (it is a new array with no type), and `joined`'s result is i64[]: annotate where `xs.concat(ys)` comes from as `i64[]`";
   same_text "a string's method on an untyped receiver" (refusal ~text:"arr.indexOf(2)" (Known.unknown Unnamed (Unknown_receiver (name "arr"))) "`n`" (Whole I32))

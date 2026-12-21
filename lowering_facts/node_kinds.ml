@@ -129,9 +129,9 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | None, callee ->
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None
-        | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.Number
-        | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
-        | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.Integer
+        | Name ("to_number", (Global _ | Undeclared), _) -> Some Value_kind.Number
+        | Name (("to_i32" | "to_i64" | "div_trunc" | "div_floor" | "wrap_i32"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
+        | Name ("index_of_from", (Global _ | Undeclared), _) -> Some Value_kind.Integer
         | Member { key; _ } when is_text -> Option.bind (Typing_shapes.text_method_answer key) Value_kind.of_shape
         | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text

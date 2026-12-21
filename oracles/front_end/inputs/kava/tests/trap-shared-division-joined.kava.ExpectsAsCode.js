@@ -3,7 +3,7 @@
 // way reaches the `%` (x86/roc/TypedLowering.roc, `shared_remainder`).
 function rest(a     , b     , both         )      {
   if (both) {
-    const q      = divTrunc(a, b);
+    const q      = div_trunc(a, b);
   }
   const r      = a % b;
   return r;

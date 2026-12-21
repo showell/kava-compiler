@@ -6,25 +6,25 @@ body_wraps	0
 uses	21
 uses	0	{name="s", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=5, line=9, column=1, role=Read, code=Ordinary}
-uses	2	{name="indexOfFrom", index=8, line=9, column=15, role=Read, code=Ordinary}
-uses	3	{name="s", index=10, line=9, column=27, role=Read, code=Ordinary}
-uses	4	{name="indexOfFrom", index=17, line=9, column=41, role=Read, code=Ordinary}
-uses	5	{name="s", index=19, line=9, column=53, role=Read, code=Ordinary}
-uses	6	{name="indexOfFrom", index=26, line=9, column=67, role=Read, code=Ordinary}
-uses	7	{name="s", index=28, line=9, column=79, role=Read, code=Ordinary}
-uses	8	{name="indexOfFrom", index=37, line=9, column=101, role=Read, code=Ordinary}
+uses	2	{name="index_of_from", index=8, line=9, column=15, role=Read, code=Ordinary}
+uses	3	{name="s", index=10, line=9, column=29, role=Read, code=Ordinary}
+uses	4	{name="index_of_from", index=17, line=9, column=43, role=Read, code=Ordinary}
+uses	5	{name="s", index=19, line=9, column=57, role=Read, code=Ordinary}
+uses	6	{name="index_of_from", index=26, line=9, column=71, role=Read, code=Ordinary}
+uses	7	{name="s", index=28, line=9, column=85, role=Read, code=Ordinary}
+uses	8	{name="index_of_from", index=37, line=9, column=107, role=Read, code=Ordinary}
 uses	9	{name="p", index=51, line=14, column=12, role=Bound, code=Ordinary}
 uses	10	{name="undefined", index=64, line=14, column=48, role=Read, code=Ordinary}
 uses	11	{name="print_line", index=72, line=15, column=3, role=Read, code=Ordinary}
 uses	12	{name="p", index=77, line=15, column=23, role=Read, code=Ordinary}
-uses	13	{name="indexOfFrom", index=81, line=15, column=34, role=Read, code=Ordinary}
-uses	14	{name="p", index=87, line=15, column=59, role=Read, code=Ordinary}
-uses	15	{name="indexOfFrom", index=90, line=15, column=65, role=Read, code=Ordinary}
-uses	16	{name="p", index=96, line=15, column=90, role=Read, code=Ordinary}
+uses	13	{name="index_of_from", index=81, line=15, column=34, role=Read, code=Ordinary}
+uses	14	{name="p", index=87, line=15, column=61, role=Read, code=Ordinary}
+uses	15	{name="index_of_from", index=90, line=15, column=67, role=Read, code=Ordinary}
+uses	16	{name="p", index=96, line=15, column=94, role=Read, code=Ordinary}
 uses	17	{name="print_line", index=104, line=20, column=1, role=Read, code=Ordinary}
-uses	18	{name="indexOfFrom", index=107, line=20, column=15, role=Read, code=Ordinary}
-uses	19	{name="indexOfFrom", index=116, line=20, column=47, role=Read, code=Ordinary}
-uses	20	{name="indexOfFrom", index=127, line=20, column=84, role=Read, code=Ordinary}
+uses	18	{name="index_of_from", index=107, line=20, column=15, role=Read, code=Ordinary}
+uses	19	{name="index_of_from", index=116, line=20, column=49, role=Read, code=Ordinary}
+uses	20	{name="index_of_from", index=127, line=20, column=88, role=Read, code=Ordinary}
 constants	2
 constants	0	1
 constants	1	51

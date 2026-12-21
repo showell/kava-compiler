@@ -1,20 +1,20 @@
 kava-reader 1
 file	"holes-p26_fraction_key.kava"
 strip_edits	4
-strip_edits	0	{start=229, end=234, text=""}
-strip_edits	1	{start=247, end=254, text=""}
-strip_edits	2	{start=270, end=278, text=""}
-strip_edits	3	{start=308, end=313, text=""}
+strip_edits	0	{start=230, end=235, text=""}
+strip_edits	1	{start=248, end=255, text=""}
+strip_edits	2	{start=271, end=279, text=""}
+strip_edits	3	{start=309, end=314, text=""}
 checked_edits	9
-checked_edits	0	{start=229, end=234, text=""}
-checked_edits	1	{start=247, end=254, text=""}
-checked_edits	2	{start=260, end=260, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p26_fraction_key.kava, line 3)\");"}
-checked_edits	3	{start=270, end=278, text=""}
-checked_edits	4	{start=285, end=285, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (holes-p26_fraction_key.kava, line 4)\");"}
-checked_edits	5	{start=308, end=313, text=""}
-checked_edits	6	{start=326, end=326, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p26_fraction_key.kava, line 6)\");"}
-checked_edits	7	{start=329, end=335, text="{ const result ="}
-checked_edits	8	{start=338, end=338, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p26_fraction_key.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=230, end=235, text=""}
+checked_edits	1	{start=248, end=255, text=""}
+checked_edits	2	{start=261, end=261, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p26_fraction_key.kava, line 3)\");"}
+checked_edits	3	{start=271, end=279, text=""}
+checked_edits	4	{start=286, end=286, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (holes-p26_fraction_key.kava, line 4)\");"}
+checked_edits	5	{start=309, end=314, text=""}
+checked_edits	6	{start=327, end=327, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p26_fraction_key.kava, line 6)\");"}
+checked_edits	7	{start=330, end=336, text="{ const result ="}
+checked_edits	8	{start=339, end=339, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p26_fraction_key.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}

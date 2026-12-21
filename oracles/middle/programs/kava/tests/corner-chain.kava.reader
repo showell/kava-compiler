@@ -23,12 +23,12 @@ strip_edits	18	{start=771, end=776, text=""}
 strip_edits	19	{start=790, end=795, text=""}
 strip_edits	20	{start=813, end=818, text=""}
 strip_edits	21	{start=884, end=889, text=""}
-strip_edits	22	{start=928, end=933, text=""}
-strip_edits	23	{start=967, end=972, text=""}
-strip_edits	24	{start=1029, end=1034, text=""}
-strip_edits	25	{start=1120, end=1125, text=""}
-strip_edits	26	{start=1185, end=1190, text=""}
-strip_edits	27	{start=1365, end=1376, text=""}
+strip_edits	22	{start=929, end=934, text=""}
+strip_edits	23	{start=968, end=973, text=""}
+strip_edits	24	{start=1030, end=1035, text=""}
+strip_edits	25	{start=1121, end=1126, text=""}
+strip_edits	26	{start=1186, end=1191, text=""}
+strip_edits	27	{start=1366, end=1377, text=""}
 checked_edits	49
 checked_edits	0	{start=286, end=297, text=""}
 checked_edits	1	{start=304, end=309, text=""}
@@ -65,20 +65,20 @@ checked_edits	31	{start=790, end=795, text=""}
 checked_edits	32	{start=800, end=800, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (corner-chain.kava, line 18)\");"}
 checked_edits	33	{start=813, end=818, text=""}
 checked_edits	34	{start=884, end=889, text=""}
-checked_edits	35	{start=911, end=911, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (corner-chain.kava, line 21)\");"}
-checked_edits	36	{start=928, end=933, text=""}
-checked_edits	37	{start=946, end=946, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (corner-chain.kava, line 22)\");"}
-checked_edits	38	{start=967, end=972, text=""}
-checked_edits	39	{start=1029, end=1034, text=""}
-checked_edits	40	{start=1050, end=1050, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (corner-chain.kava, line 24)\");"}
-checked_edits	41	{start=1120, end=1125, text=""}
-checked_edits	42	{start=1156, end=1156, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (corner-chain.kava, line 26)\");"}
-checked_edits	43	{start=1185, end=1190, text=""}
-checked_edits	44	{start=1212, end=1212, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (corner-chain.kava, line 27)\");"}
-checked_edits	45	{start=1340, end=1346, text="{ const result ="}
-checked_edits	46	{start=1353, end=1353, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (corner-chain.kava, line 17)\"); return result; }"}
-checked_edits	47	{start=1365, end=1376, text=""}
-checked_edits	48	{start=1434, end=1434, text=" if (!((Array.isArray(map) && map.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type map: boolean[] failed (corner-chain.kava, line 35)\");"}
+checked_edits	35	{start=912, end=912, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (corner-chain.kava, line 21)\");"}
+checked_edits	36	{start=929, end=934, text=""}
+checked_edits	37	{start=947, end=947, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (corner-chain.kava, line 22)\");"}
+checked_edits	38	{start=968, end=973, text=""}
+checked_edits	39	{start=1030, end=1035, text=""}
+checked_edits	40	{start=1051, end=1051, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (corner-chain.kava, line 24)\");"}
+checked_edits	41	{start=1121, end=1126, text=""}
+checked_edits	42	{start=1157, end=1157, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (corner-chain.kava, line 26)\");"}
+checked_edits	43	{start=1186, end=1191, text=""}
+checked_edits	44	{start=1213, end=1213, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (corner-chain.kava, line 27)\");"}
+checked_edits	45	{start=1341, end=1347, text="{ const result ="}
+checked_edits	46	{start=1354, end=1354, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (corner-chain.kava, line 17)\"); return result; }"}
+checked_edits	47	{start=1366, end=1377, text=""}
+checked_edits	48	{start=1435, end=1435, text=" if (!((Array.isArray(map) && map.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type map: boolean[] failed (corner-chain.kava, line 35)\");"}
 body_wraps	0
 uses	109
 uses	0	{name="corner", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -131,9 +131,9 @@ uses	46	{name="i", index=180, line=19, column=44, role=Updated, code=Ordinary}
 uses	47	{name="cells", index=185, line=20, column=9, role=Read, code=Ordinary}
 uses	48	{name="i", index=187, line=20, column=15, role=Read, code=Ordinary}
 uses	49	{name="row", index=192, line=21, column=13, role=Bound, code=Ordinary}
-uses	50	{name="divTrunc", index=196, line=21, column=24, role=Read, code=Ordinary}
-uses	51	{name="i", index=198, line=21, column=33, role=Read, code=Ordinary}
-uses	52	{name="width", index=200, line=21, column=36, role=Read, code=Ordinary}
+uses	50	{name="div_trunc", index=196, line=21, column=24, role=Read, code=Ordinary}
+uses	51	{name="i", index=198, line=21, column=34, role=Read, code=Ordinary}
+uses	52	{name="width", index=200, line=21, column=37, role=Read, code=Ordinary}
 uses	53	{name="left", index=204, line=22, column=13, role=Bound, code=Ordinary}
 uses	54	{name="i", index=208, line=22, column=25, role=Read, code=Ordinary}
 uses	55	{name="width", index=210, line=22, column=29, role=Read, code=Ordinary}

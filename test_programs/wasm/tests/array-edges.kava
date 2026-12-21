@@ -4,7 +4,7 @@
 // freed), the items still in place after, held to node.
 function filled(n: i32): number[] {
   const out: number[] = [];
-  for (let i: i32 = 0; i < n; ++i) out.push(toNumber(i) + 0.25);
+  for (let i: i32 = 0; i < n; ++i) out.push(to_number(i) + 0.25);
   return out;
 }
 const d: number[] = [1.5, -0, 2];

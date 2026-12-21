@@ -2,7 +2,7 @@
 // refused/handover-const-hidden.kava, early-call-hidden.kava,
 // early-call-closure-param.kava and contract-ensures-shadowed.kava.
 function keep(own text: string[]): number {
-  return toNumber(text.length);
+  return to_number(text.length);
 }
 
 // `own x` hands over the `own let x`; the block's `const x` is out of scope.

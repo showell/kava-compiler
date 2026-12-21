@@ -7,19 +7,19 @@ checked_edits	4
 checked_edits	0	{start=177, end=182, text=""}
 checked_edits	1	{start=183, end=188, text=""}
 checked_edits	2	{start=193, end=199, text="{ const result ="}
-checked_edits	3	{start=209, end=209, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-narrow.kava, line 3)\"); return result; }"}
+checked_edits	3	{start=210, end=210, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-narrow.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	10
 uses	0	{name="narrow", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="v", index=3, line=3, column=17, role=Bound, code=Ordinary}
-uses	2	{name="toI32", index=11, line=4, column=10, role=Read, code=Ordinary}
-uses	3	{name="v", index=13, line=4, column=16, role=Read, code=Ordinary}
+uses	2	{name="to_i32", index=11, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="v", index=13, line=4, column=17, role=Read, code=Ordinary}
 uses	4	{name="print_line", index=17, line=7, column=1, role=Read, code=Ordinary}
 uses	5	{name="narrow", index=20, line=7, column=15, role=Read, code=Ordinary}
-uses	6	{name="toI64", index=22, line=7, column=22, role=Read, code=Ordinary}
+uses	6	{name="to_i64", index=22, line=7, column=22, role=Read, code=Ordinary}
 uses	7	{name="print_line", index=31, line=8, column=1, role=Read, code=Ordinary}
 uses	8	{name="narrow", index=34, line=8, column=15, role=Read, code=Ordinary}
-uses	9	{name="toI64", index=36, line=8, column=22, role=Read, code=Ordinary}
+uses	9	{name="to_i64", index=36, line=8, column=22, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0

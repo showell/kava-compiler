@@ -9,8 +9,8 @@ binding	1	7	28	i64
 binding	2	10	18	i64
 binding	3	10	26	i64
 expressions	23
-expression	0	8	18	Call	i64
-expression	1	11	18	Call	i64
+expression	0	8	19	Call	i64
+expression	1	11	19	Call	i64
 expression	2	13	24	Call	i64
 expression	3	13	43	Unary	i64
 expression	4	13	59	Call	i64

@@ -13,7 +13,7 @@
 
 const ROUNDS: i32 = 100000;
 const LENGTH: i64 = 1000;
-const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+const rounds: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : ROUNDS;
 
 function addInto(a: i64[], b: i64[]): void {
   const length: i64 = a.length;

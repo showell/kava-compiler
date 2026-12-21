@@ -265,7 +265,7 @@ a	101	3	38	48
 n	100	2	Single
 n	102	1	Call
 n	103	1	Name
-a	104	1	divTrunc
+a	104	1	div_trunc
 a	104	2	Undeclared
 a	104	3	38	53
 n	103	2	Single
@@ -274,16 +274,16 @@ a	106	1	BitAnd
 n	106	2	Name
 a	107	1	d
 a	107	2	Local	0	0
-a	107	3	38	62
+a	107	3	38	63
 n	106	3	Number
 a	108	1	408ff80000000000
 a	108	2	Integer
-a	106	4	38	64
+a	106	4	38	65
 n	103	2	Single
 n	109	1	Number
 a	110	1	4010000000000000
 a	110	2	Integer
-a	103	3	38	61
+a	103	3	38	62
 a	100	3	38	52
 a	93	4	38	46
 a	91	4	38	23

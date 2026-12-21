@@ -1,7 +1,7 @@
 // An untyped function's parameter `half` is another variable than the
 // typed `half`, so its call takes no guard (kava once guarded it by its
 // spelling, and the checked run failed where node runs it).
-function half(n: i32): i32 { return divTrunc(n, 2); }
+function half(n: i32): i32 { return div_trunc(n, 2); }
 function untyped(half) {
   return half("x");
 }

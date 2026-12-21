@@ -22,7 +22,7 @@ function push_watch(st                                                        , 
   const cap      = item(st.wcap, lit);
   if (n === cap) {
     const newcap      = 2 * cap > 4 ? 2 * cap : 4;
-    const newofs      = toI32(pool.length);
+    const newofs      = to_i32(pool.length);
     if (n > 0) {
       const oldofs      = item(wofs, lit);
       for (let i      = 0; i < 2 * n; ++i) pool.push(item(pool, oldofs + i));
@@ -43,7 +43,7 @@ function next_seed(seed     )      {
 }
 function shifted(x     , places     )      {
   let out      = x;
-  for (let i      = 0; i < places; ++i) out = divTrunc(out - (out % 2), 2);
+  for (let i      = 0; i < places; ++i) out = div_trunc(out - (out % 2), 2);
   return out;
 }
 function main() {
@@ -65,7 +65,7 @@ function main() {
       push_watch(st, seed % lits, shifted(seed, 4) % lits, 1 + 5 * k);
     }
     const pool        = st.pool;
-    total = (total + pool.length + toI64(item(pool, toI32(pool.length) - 1)) + toI64(item(st.wlen, seed % lits))) % 1000000007;
+    total = (total + pool.length + to_i64(item(pool, to_i32(pool.length) - 1)) + to_i64(item(st.wlen, seed % lits))) % 1000000007;
   }
   print_line(`${total}`);
 }

@@ -27,14 +27,14 @@ a	12	1
 a	12	1	
 n	12	2	Call
 n	13	1	Name
-a	14	1	indexOfFrom
+a	14	1	index_of_from
 a	14	2	Undeclared
 a	14	3	9	15
 n	13	2	Single
 n	15	1	Name
 a	16	1	s
 a	16	2	Local	0	0
-a	16	3	9	27
+a	16	3	9	29
 n	13	2	Single
 n	17	1	Text
 a	18	1	l
@@ -42,17 +42,17 @@ n	13	2	Single
 n	19	1	Number
 a	20	1	4010000000000000
 a	20	2	Integer
-a	13	3	9	26
+a	13	3	9	28
 n	12	2	Call
 n	21	1	Name
-a	22	1	indexOfFrom
+a	22	1	index_of_from
 a	22	2	Undeclared
-a	22	3	9	41
+a	22	3	9	43
 n	21	2	Single
 n	23	1	Name
 a	24	1	s
 a	24	2	Local	0	0
-a	24	3	9	53
+a	24	3	9	57
 n	21	2	Single
 n	25	1	Text
 a	26	1	
@@ -60,19 +60,19 @@ n	21	2	Single
 n	27	1	Number
 a	28	1	4058c00000000000
 a	28	2	Integer
-a	21	3	9	52
+a	21	3	9	56
 n	12	2	Binary
 a	29	1	GreaterOrEqual
 n	29	2	Call
 n	30	1	Name
-a	31	1	indexOfFrom
+a	31	1	index_of_from
 a	31	2	Undeclared
-a	31	3	9	67
+a	31	3	9	71
 n	30	2	Single
 n	32	1	Name
 a	33	1	s
 a	33	2	Local	0	0
-a	33	3	9	79
+a	33	3	9	85
 n	30	2	Single
 n	34	1	Text
 a	35	1	lo, 
@@ -80,16 +80,16 @@ n	30	2	Single
 n	36	1	Number
 a	37	1	4014000000000000
 a	37	2	Integer
-a	30	3	9	78
+a	30	3	9	84
 n	29	3	Number
 a	38	1	0000000000000000
 a	38	2	Integer
-a	29	4	9	93
+a	29	4	9	99
 n	12	2	Call
 n	39	1	Name
-a	40	1	indexOfFrom
+a	40	1	index_of_from
 a	40	2	Undeclared
-a	40	3	9	101
+a	40	3	9	107
 n	39	2	Single
 n	41	1	Text
 a	42	1	aaa
@@ -100,11 +100,11 @@ n	39	2	Single
 n	45	1	Number
 a	46	1	3ff0000000000000
 a	46	2	Integer
-a	39	3	9	112
+a	39	3	9	120
 a	12	3	9	13
-a	12	3	9	39
-a	12	3	9	65
-a	12	3	9	99
+a	12	3	9	41
+a	12	3	9	69
+a	12	3	9	105
 a	9	3	9	11
 n	1	statements	ForOf
 n	47	1	ForOfLoop
@@ -169,7 +169,7 @@ a	79	1	]
 a	75	4	15	25
 n	74	2	Call
 n	80	1	Name
-a	81	1	indexOfFrom
+a	81	1	index_of_from
 a	81	2	Undeclared
 a	81	3	15	34
 n	80	2	Single
@@ -182,15 +182,15 @@ n	80	2	Single
 n	86	1	Name
 a	87	1	p
 a	87	2	Local	0	0
-a	87	3	15	59
-a	80	3	15	45
+a	87	3	15	61
+a	80	3	15	47
 n	74	2	Binary
 a	88	1	GreaterOrEqual
 n	88	2	Call
 n	89	1	Name
-a	90	1	indexOfFrom
+a	90	1	index_of_from
 a	90	2	Undeclared
-a	90	3	15	65
+a	90	3	15	67
 n	89	2	Single
 n	91	1	Text
 a	92	1	abab
@@ -201,15 +201,15 @@ n	89	2	Single
 n	95	1	Name
 a	96	1	p
 a	96	2	Local	0	0
-a	96	3	15	90
-a	89	3	15	76
+a	96	3	15	94
+a	89	3	15	80
 n	88	3	Number
 a	97	1	0000000000000000
 a	97	2	Integer
-a	88	4	15	93
+a	88	4	15	97
 a	74	3	15	15
 a	74	3	15	32
-a	74	3	15	63
+a	74	3	15	65
 a	71	3	15	13
 n	69	scoping	Unscoped
 a	69	capture	CapturesNothing
@@ -229,7 +229,7 @@ a	103	1
 a	103	1	
 n	103	2	Call
 n	104	1	Name
-a	105	1	indexOfFrom
+a	105	1	index_of_from
 a	105	2	Undeclared
 a	105	3	20	15
 n	104	2	Single
@@ -241,14 +241,14 @@ a	109	1	a
 n	104	2	Single
 n	110	1	Text
 a	111	1	q
-a	104	3	20	26
+a	104	3	20	28
 n	103	2	Binary
 a	112	1	GreaterOrEqual
 n	112	2	Call
 n	113	1	Name
-a	114	1	indexOfFrom
+a	114	1	index_of_from
 a	114	2	Undeclared
-a	114	3	20	47
+a	114	3	20	49
 n	113	2	Single
 n	115	1	Text
 a	116	1	abc
@@ -258,16 +258,16 @@ a	118	1	a
 n	113	2	Single
 n	119	1	Text
 a	120	1	q
-a	113	3	20	58
+a	113	3	20	62
 n	112	3	Number
 a	121	1	0000000000000000
 a	121	2	Integer
-a	112	4	20	76
+a	112	4	20	80
 n	103	2	Call
 n	122	1	Name
-a	123	1	indexOfFrom
+a	123	1	index_of_from
 a	123	2	Undeclared
-a	123	3	20	84
+a	123	3	20	88
 n	122	2	Single
 n	124	1	Text
 a	125	1	abc
@@ -277,10 +277,10 @@ a	127	1	c
 n	122	2	Single
 n	128	1	Text
 a	129	1	q
-a	122	3	20	95
+a	122	3	20	101
 a	103	3	20	13
-a	103	3	20	45
-a	103	3	20	82
+a	103	3	20	47
+a	103	3	20	86
 a	100	3	20	11
 n	1	scoping	Scoped
 a	130	1	s

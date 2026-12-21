@@ -3,33 +3,33 @@ file	"functions.kava"
 strip_edits	7
 strip_edits	0	{start=680, end=685, text=""}
 strip_edits	1	{start=686, end=691, text=""}
-strip_edits	2	{start=852, end=857, text=""}
-strip_edits	3	{start=863, end=868, text=""}
-strip_edits	4	{start=869, end=874, text=""}
-strip_edits	5	{start=891, end=896, text=""}
-strip_edits	6	{start=926, end=931, text=""}
+strip_edits	2	{start=853, end=858, text=""}
+strip_edits	3	{start=864, end=869, text=""}
+strip_edits	4	{start=870, end=875, text=""}
+strip_edits	5	{start=892, end=897, text=""}
+strip_edits	6	{start=927, end=932, text=""}
 checked_edits	15
 checked_edits	0	{start=680, end=685, text=""}
 checked_edits	1	{start=686, end=691, text=""}
 checked_edits	2	{start=696, end=702, text="{ const result ="}
-checked_edits	3	{start=736, end=736, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 15)\"); return result; }"}
-checked_edits	4	{start=852, end=857, text=""}
-checked_edits	5	{start=863, end=868, text=""}
-checked_edits	6	{start=869, end=874, text=""}
-checked_edits	7	{start=891, end=896, text=""}
-checked_edits	8	{start=913, end=913, text=" if (!($kava_is_i64(scaled))) $kava_fail(\"kava: type scaled: i64 failed (functions.kava, line 22)\");"}
-checked_edits	9	{start=926, end=931, text=""}
-checked_edits	10	{start=956, end=956, text=" if (!($kava_is_i64(kept))) $kava_fail(\"kava: type kept: i64 failed (functions.kava, line 23)\");"}
-checked_edits	11	{start=984, end=990, text="{ const result ="}
-checked_edits	12	{start=998, end=998, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
-checked_edits	13	{start=1005, end=1011, text="{ const result ="}
-checked_edits	14	{start=1028, end=1028, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
+checked_edits	3	{start=737, end=737, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 15)\"); return result; }"}
+checked_edits	4	{start=853, end=858, text=""}
+checked_edits	5	{start=864, end=869, text=""}
+checked_edits	6	{start=870, end=875, text=""}
+checked_edits	7	{start=892, end=897, text=""}
+checked_edits	8	{start=914, end=914, text=" if (!($kava_is_i64(scaled))) $kava_fail(\"kava: type scaled: i64 failed (functions.kava, line 22)\");"}
+checked_edits	9	{start=927, end=932, text=""}
+checked_edits	10	{start=958, end=958, text=" if (!($kava_is_i64(kept))) $kava_fail(\"kava: type kept: i64 failed (functions.kava, line 23)\");"}
+checked_edits	11	{start=986, end=992, text="{ const result ="}
+checked_edits	12	{start=1000, end=1000, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
+checked_edits	13	{start=1007, end=1013, text="{ const result ="}
+checked_edits	14	{start=1030, end=1030, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (functions.kava, line 21)\"); return result; }"}
 body_wraps	0
 uses	20
 uses	0	{name="rounded_0", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="amount", index=3, line=15, column=20, role=Bound, code=Ordinary}
-uses	2	{name="divTrunc", index=11, line=16, column=10, role=Read, code=Ordinary}
-uses	3	{name="amount", index=13, line=16, column=19, role=Read, code=Ordinary}
+uses	2	{name="div_trunc", index=11, line=16, column=10, role=Read, code=Ordinary}
+uses	3	{name="amount", index=13, line=16, column=20, role=Read, code=Ordinary}
 uses	4	{name="fee_K", index=24, line=21, column=10, role=Bound, code=Ordinary}
 uses	5	{name="amount", index=26, line=21, column=16, role=Bound, code=Ordinary}
 uses	6	{name="rate", index=30, line=21, column=29, role=Bound, code=Ordinary}
@@ -37,8 +37,8 @@ uses	7	{name="scaled", index=38, line=22, column=9, role=Bound, code=Ordinary}
 uses	8	{name="amount", index=42, line=22, column=23, role=Read, code=Ordinary}
 uses	9	{name="rate", index=44, line=22, column=32, role=Read, code=Ordinary}
 uses	10	{name="kept", index=47, line=23, column=9, role=Bound, code=Ordinary}
-uses	11	{name="divTrunc", index=51, line=23, column=21, role=Read, code=Ordinary}
-uses	12	{name="scaled", index=53, line=23, column=30, role=Read, code=Ordinary}
+uses	11	{name="div_trunc", index=51, line=23, column=21, role=Read, code=Ordinary}
+uses	12	{name="scaled", index=53, line=23, column=31, role=Read, code=Ordinary}
 uses	13	{name="kept", index=60, line=24, column=7, role=Read, code=Ordinary}
 uses	14	{name="amount", index=62, line=24, column=14, role=Read, code=Ordinary}
 uses	15	{name="amount", index=66, line=25, column=12, role=Read, code=Ordinary}

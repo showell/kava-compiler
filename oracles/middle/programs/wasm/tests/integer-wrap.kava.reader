@@ -33,11 +33,11 @@ uses	25	{name="i", index=199, line=13, column=10, role=Bound, code=Ordinary}
 uses	26	{name="i", index=203, line=13, column=17, role=Read, code=Ordinary}
 uses	27	{name="i", index=208, line=13, column=29, role=Updated, code=Ordinary}
 uses	28	{name="h", index=210, line=13, column=32, role=Assigned, code=Ordinary}
-uses	29	{name="wrapI32", index=212, line=13, column=36, role=Read, code=Ordinary}
-uses	30	{name="toNumber", index=214, line=13, column=44, role=Read, code=Ordinary}
-uses	31	{name="h", index=216, line=13, column=53, role=Read, code=Ordinary}
-uses	32	{name="toNumber", index=221, line=13, column=63, role=Read, code=Ordinary}
-uses	33	{name="i", index=223, line=13, column=72, role=Read, code=Ordinary}
+uses	29	{name="wrap_i32", index=212, line=13, column=36, role=Read, code=Ordinary}
+uses	30	{name="to_number", index=214, line=13, column=45, role=Read, code=Ordinary}
+uses	31	{name="h", index=216, line=13, column=55, role=Read, code=Ordinary}
+uses	32	{name="to_number", index=221, line=13, column=65, role=Read, code=Ordinary}
+uses	33	{name="i", index=223, line=13, column=75, role=Read, code=Ordinary}
 uses	34	{name="print_line", index=227, line=14, column=1, role=Read, code=Ordinary}
 uses	35	{name="h", index=230, line=14, column=15, role=Read, code=Ordinary}
 constants	4

@@ -18,15 +18,15 @@ a	8	3	3	9
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
-a	11	1	isNaN
+a	11	1	is_nan
 a	11	2	Undeclared
 a	11	3	3	13
 n	10	2	Single
 n	12	1	Name
 a	13	1	xs
 a	13	2	Local	0	0
-a	13	3	3	19
-a	10	3	3	18
+a	13	3	3	20
+a	10	3	3	19
 a	6	at	3	9
 n	3	statements	Return
 n	14	1	Boolean

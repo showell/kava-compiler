@@ -1,7 +1,7 @@
 kava-proved 1
 traps	5
 trap	0	6	17	Converted(i32)	i32
-trap	1	8	34	Overflow	i32
+trap	1	8	35	Overflow	i32
 trap	2	8	22	Divided	i32
 trap	3	9	40	Overflow	i32
 trap	4	10	19	Overflow	i32
@@ -13,11 +13,11 @@ binding	2	5	7	i32
 binding	3	6	7	i32
 binding	4	8	11	i32
 expressions	11
-expression	0	6	22	Call	i32
-expression	1	6	25	Member	i64
+expression	0	6	23	Call	i32
+expression	1	6	26	Member	i64
 expression	2	7	13	Binary	boolean
-expression	3	8	30	Call	i32
-expression	4	8	34	Binary	i32
+expression	3	8	31	Call	i32
+expression	4	8	35	Binary	i32
 expression	5	9	20	Call	i64
 expression	6	9	24	Binary	boolean
 expression	7	9	40	Binary	i32

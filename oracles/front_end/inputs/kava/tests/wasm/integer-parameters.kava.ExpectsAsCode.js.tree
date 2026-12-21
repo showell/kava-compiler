@@ -160,27 +160,27 @@ n	55	1	Binary
 a	56	1	Divide
 n	56	2	Call
 n	57	1	Name
-a	58	1	toNumber
+a	58	1	to_number
 a	58	2	Undeclared
 a	58	3	27	21
 n	57	2	Single
 n	59	1	Name
 a	60	1	n
 a	60	2	Local	0	0
-a	60	3	27	30
-a	57	3	27	29
+a	60	3	27	31
+a	57	3	27	30
 n	56	3	Call
 n	61	1	Name
-a	62	1	toNumber
+a	62	1	to_number
 a	62	2	Undeclared
-a	62	3	27	35
+a	62	3	27	36
 n	61	2	Single
 n	63	1	Name
 a	64	1	w
 a	64	2	Local	0	1
-a	64	3	27	44
-a	61	3	27	43
-a	56	4	27	33
+a	64	3	27	46
+a	61	3	27	45
+a	56	4	27	34
 a	52	3	27	20
 a	49	capture	CapturesNothing
 a	49	form	Ordinary
@@ -210,32 +210,32 @@ n	73	1	Binary
 a	74	1	Divide
 n	74	2	Call
 n	75	1	Name
-a	76	1	toNumber
+a	76	1	to_number
 a	76	2	Undeclared
 a	76	3	30	21
 n	75	2	Single
 n	77	1	Name
 a	78	1	bits
 a	78	2	Local	0	0
-a	78	3	30	30
-a	75	3	30	29
+a	78	3	30	31
+a	75	3	30	30
 n	74	3	Call
 n	79	1	Name
-a	80	1	toNumber
+a	80	1	to_number
 a	80	2	Undeclared
-a	80	3	30	38
+a	80	3	30	39
 n	79	2	Single
 n	81	1	Name
 a	82	1	place
 a	82	2	Local	0	1
-a	82	3	30	47
-a	79	3	30	46
-a	74	4	30	36
+a	82	3	30	49
+a	79	3	30	48
+a	74	4	30	37
 a	70	3	30	20
 n	69	3	Number
 a	83	1	4010000000000000
 a	83	2	Integer
-a	69	4	30	55
+a	69	4	30	57
 a	66	capture	CapturesNothing
 a	66	form	Ordinary
 a	66	at	29	1
@@ -570,15 +570,15 @@ a	213	3	39	50
 n	212	2	Single
 n	214	1	Call
 n	215	1	Name
-a	216	1	toNumber
+a	216	1	to_number
 a	216	2	Undeclared
 a	216	3	39	57
 n	215	2	Single
 n	217	1	Name
 a	218	1	i
 a	218	2	Local	0	0
-a	218	3	39	66
-a	215	3	39	65
+a	218	3	39	67
+a	215	3	39	66
 n	212	2	Single
 n	219	1	Number
 a	220	1	3fd0000000000000
@@ -699,29 +699,29 @@ a	264	3	43	34
 n	263	2	Single
 n	265	1	Call
 n	266	1	Name
-a	267	1	toNumber
+a	267	1	to_number
 a	267	2	Undeclared
 a	267	3	43	44
 n	266	2	Single
 n	268	1	Name
 a	269	1	last
 a	269	2	Local	0	9
-a	269	3	43	53
-a	266	3	43	52
+a	269	3	43	54
+a	266	3	43	53
 a	263	3	43	43
 n	256	2	Call
 n	270	1	Name
 a	271	1	rewritten
 a	271	2	Local	0	2
-a	271	3	43	63
+a	271	3	43	64
 n	270	2	Single
 n	272	1	Number
 a	273	1	4008000000000000
 a	273	2	Integer
-a	270	3	43	72
+a	270	3	43	73
 a	256	3	43	13
 a	256	3	43	32
-a	256	3	43	61
+a	256	3	43	62
 a	253	3	43	11
 n	1	statements	Expression
 n	274	1	Call

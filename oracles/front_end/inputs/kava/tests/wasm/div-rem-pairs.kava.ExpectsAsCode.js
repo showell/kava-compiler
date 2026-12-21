@@ -4,45 +4,45 @@
 // dividend near 2^53, an i32 pair, a pair in a loop, and two that aren't
 // paired: a write between and the operands crossed.
 function forward(a     , b     )      {
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   const r      = a % b;
   return q * 1000 + r;
 }
 function reverse(a     , b     )      {
   const r      = a % b;
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   return q * 1000 + r;
 }
 function floored(a     , b     )      {
-  const q      = divFloor(a, b);
+  const q      = div_floor(a, b);
   const r      = a % b;
   return q * 1000 + r;
 }
 function flooredAfter(a     , b     )      {
   const r      = a % b;
-  const q      = divFloor(a, b);
+  const q      = div_floor(a, b);
   return q * 1000 + r;
 }
 function narrow(a     , b     )      {
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   const r      = a % b;
   return q * 1000 + r;
 }
 function written(a     , b     )      {
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   a = a + 1;
   const r      = a % b;
   return q * 1000 + r;
 }
 function crossed(a     , b     )      {
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   const r      = b % a;
   return q * 1000 + r;
 }
 function walk(n     , w     )      {
   let sum      = 0;
   for (let i      = -n; i < n; ++i) {
-    const row      = divTrunc(i, w);
+    const row      = div_trunc(i, w);
     const column      = i % w;
     sum = sum + row * 1000 + column;
   }

@@ -18,8 +18,8 @@ expression	1	4	31	Step	i32
 expression	2	4	36	Step	i32
 expression	3	11	14	Call	i32
 expression	4	11	18	Binary	i32
-expression	5	11	25	Call	i32
-expression	6	11	28	Member	i64
+expression	5	11	26	Call	i32
+expression	6	11	29	Member	i64
 expression	7	16	19	Call	i32
 expression	8	16	30	Call	i32
 expression	9	16	31	ArrayLit	Items(i32)

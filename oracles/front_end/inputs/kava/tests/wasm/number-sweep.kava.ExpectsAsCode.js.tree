@@ -130,27 +130,27 @@ n	53	1	Binary
 a	54	1	Divide
 n	54	2	Call
 n	55	1	Name
-a	56	1	toNumber
+a	56	1	to_number
 a	56	2	Undeclared
 a	56	3	19	19
 n	55	2	Single
 n	57	1	Name
 a	58	1	top
 a	58	2	Local	0	0
-a	58	3	19	28
-a	55	3	19	27
+a	58	3	19	29
+a	55	3	19	28
 n	54	3	Call
 n	59	1	Name
-a	60	1	toNumber
+a	60	1	to_number
 a	60	2	Undeclared
-a	60	3	19	35
+a	60	3	19	36
 n	59	2	Single
 n	61	1	Name
 a	62	1	seed
 a	62	2	Local	1	1
-a	62	3	19	44
-a	59	3	19	43
-a	54	4	19	33
+a	62	3	19	46
+a	59	3	19	45
+a	54	4	19	34
 a	50	at	19	7
 n	26	statements	Expression
 n	63	1	Assign
@@ -411,7 +411,7 @@ a	156	2	Decimal
 a	154	4	33	31
 n	153	3	Call
 n	157	1	Name
-a	158	1	toNumber
+a	158	1	to_number
 a	158	2	Undeclared
 a	158	3	33	40
 n	157	2	Single
@@ -420,12 +420,12 @@ a	160	1	Remainder
 n	160	2	Name
 a	161	1	seed
 a	161	2	Local	1	1
-a	161	3	33	49
+a	161	3	33	50
 n	160	3	Number
 a	162	1	408f400000000000
 a	162	2	Integer
-a	160	4	33	54
-a	157	3	33	48
+a	160	4	33	55
+a	157	3	33	49
 a	153	4	33	38
 a	149	3	33	15
 a	149	3	33	27

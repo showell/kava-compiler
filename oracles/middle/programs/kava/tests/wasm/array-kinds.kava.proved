@@ -32,8 +32,8 @@ expression	14	14	27	ArrayLit	Items(number)
 expression	15	15	24	Binary	boolean
 expression	16	15	29	Step	i32
 expression	17	15	46	Call	i64
-expression	18	15	55	Call	number
-expression	19	15	59	Binary	number
+expression	18	15	56	Call	number
+expression	19	15	60	Binary	number
 expression	20	16	22	Member	i64
 expression	21	16	40	Index	number
 signatures	0

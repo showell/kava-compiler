@@ -11,28 +11,28 @@ const texts = [
   "1.2.3", "..1", "0x10 x", "Infinityx", "+ 1",
 ];
 for (const t of texts) {
-  print_line(`${"[" + t + "]"} ${Number(t)} ${isNaN(t)}`);
+  print_line(`${"[" + t + "]"} ${Number(t)} ${is_nan(t)}`);
 }
 print_line(`${Number(true)} ${Number(false)} ${Number(null)} ${Number(undefined)}`);
 print_line(`${Number(5)} ${Number(-2.5)} ${Number(NaN)} ${Number("17") + 1}`);
-print_line(`${isNaN(1.5)} ${isNaN(NaN)} ${isNaN(0 / 0)} ${isNaN(undefined)} ${isNaN(null)} ${isNaN(true)}`);
-print_line(`${isNaN("12")} ${isNaN("")} ${isNaN("x")} ${isNaN(7)}`);
+print_line(`${is_nan(1.5)} ${is_nan(NaN)} ${is_nan(0 / 0)} ${is_nan(undefined)} ${is_nan(null)} ${is_nan(true)}`);
+print_line(`${is_nan("12")} ${is_nan("")} ${is_nan("x")} ${is_nan(7)}`);
 
 const ints = [
   "12", "  -42abc", "0x1F", "0X1f", "-0x10", "z", "", "  ", "-0", "+5",
   "12.9", "1e3", "9007199254740992", "0x", "0xg", " \n 8 ", "--3",
 ];
 for (const t of ints) {
-  print_line(`${"[" + t + "]"} ${parseInt(t, 10)}`);
+  print_line(`${"[" + t + "]"} ${parse_int(t, 10)}`);
 }
-print_line(`${parseInt("ff", 16)} ${parseInt("0xff", 16)} ${parseInt("0xff", 10)} ${parseInt("z", 36)}`);
-print_line(`${parseInt("Z", 36)} ${parseInt("101", 2)} ${parseInt("12", 1)} ${parseInt("12", 37)}`);
-print_line(`${parseInt("12", 0)} ${parseInt("7", 8)} ${parseInt("8", 8)} ${parseInt("12", undefined)}`);
-print_line(`${parseInt("12", NaN)} ${parseInt("12", 2.9)} ${parseInt("0x10", 0)} ${parseInt("-ZZ", 36)}`);
-print_line(`${parseInt("12", -1)} ${parseInt("12", Infinity)} ${parseInt("1z", 35)} ${parseInt("12", 4294967306)}`);
+print_line(`${parse_int("ff", 16)} ${parse_int("0xff", 16)} ${parse_int("0xff", 10)} ${parse_int("z", 36)}`);
+print_line(`${parse_int("Z", 36)} ${parse_int("101", 2)} ${parse_int("12", 1)} ${parse_int("12", 37)}`);
+print_line(`${parse_int("12", 0)} ${parse_int("7", 8)} ${parse_int("8", 8)} ${parse_int("12", undefined)}`);
+print_line(`${parse_int("12", NaN)} ${parse_int("12", 2.9)} ${parse_int("0x10", 0)} ${parse_int("-ZZ", 36)}`);
+print_line(`${parse_int("12", -1)} ${parse_int("12", Infinity)} ${parse_int("1z", 35)} ${parse_int("12", 4294967306)}`);
 let radix = 10;
 for (let i = 0; i < 3; ++i) {
-  print_line(`${parseInt("101", radix)} ${Number("" + i)} ${isNaN(parseInt("q", radix))}`);
+  print_line(`${parse_int("101", radix)} ${Number("" + i)} ${is_nan(parse_int("q", radix))}`);
   radix = radix - 4;
 }
 print_line(`${String(1.5)} ${String(true)} ${String("s")} ${String(null)} ${String(-0)} ${String(12)}`);

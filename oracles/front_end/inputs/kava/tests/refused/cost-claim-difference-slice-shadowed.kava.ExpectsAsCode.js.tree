@@ -81,7 +81,7 @@ a	34	3	7	5
 a	33	2	Set
 n	33	3	Call
 n	35	1	Name
-a	36	1	toI32
+a	36	1	to_i32
 a	36	2	Undeclared
 a	36	3	7	9
 n	35	2	Single
@@ -89,10 +89,10 @@ n	37	1	Member
 n	38	1	Name
 a	39	1	zs
 a	39	2	Local	0	1
-a	39	3	7	15
+a	39	3	7	16
 a	38	2	length
-a	38	3	7	17
-a	35	3	7	14
+a	38	3	7	18
+a	35	3	7	15
 a	33	4	7	5
 n	12	scoping	Scoped
 a	40	1	to

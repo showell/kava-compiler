@@ -21,20 +21,20 @@ a	8	3	6	9
 n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
-a	11	1	divTrunc
+a	11	1	div_trunc
 a	11	2	Undeclared
 a	11	3	6	18
 n	10	2	Single
 n	12	1	Name
 a	13	1	a
 a	13	2	Local	0	0
-a	13	3	6	27
+a	13	3	6	28
 n	10	2	Single
 n	14	1	Name
 a	15	1	b
 a	15	2	Local	0	1
-a	15	3	6	30
-a	10	3	6	26
+a	15	3	6	31
+a	10	3	6	27
 a	6	at	6	9
 n	3	statements	Declare
 a	16	1	Const
@@ -114,20 +114,20 @@ a	42	3	12	9
 n	40	init	Initialized
 n	43	1	Call
 n	44	1	Name
-a	45	1	divTrunc
+a	45	1	div_trunc
 a	45	2	Undeclared
 a	45	3	12	18
 n	44	2	Single
 n	46	1	Name
 a	47	1	x
 a	47	2	Local	0	2
-a	47	3	12	27
+a	47	3	12	28
 n	44	2	Single
 n	48	1	Name
 a	49	1	b
 a	49	2	Local	0	1
-a	49	3	12	30
-a	44	3	12	26
+a	49	3	12	31
+a	44	3	12	27
 a	40	at	12	9
 n	31	statements	Expression
 n	50	1	Assign
@@ -210,20 +210,20 @@ a	76	3	18	9
 n	74	init	Initialized
 n	77	1	Call
 n	78	1	Name
-a	79	1	divTrunc
+a	79	1	div_trunc
 a	79	2	Undeclared
 a	79	3	18	18
 n	78	2	Single
 n	80	1	Name
 a	81	1	a
 a	81	2	Local	0	0
-a	81	3	18	27
+a	81	3	18	28
 n	78	2	Single
 n	82	1	Name
 a	83	1	b
 a	83	2	Local	0	1
-a	83	3	18	30
-a	78	3	18	26
+a	83	3	18	31
+a	78	3	18	27
 a	74	at	18	9
 n	71	statements	Declare
 a	84	1	Const

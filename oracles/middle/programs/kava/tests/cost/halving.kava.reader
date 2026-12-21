@@ -7,8 +7,8 @@ strip_edits	2	{start=272, end=277, text=""}
 strip_edits	3	{start=277, end=305, text=""}
 strip_edits	4	{start=316, end=321, text=""}
 strip_edits	5	{start=335, end=340, text=""}
-strip_edits	6	{start=394, end=399, text=""}
-strip_edits	7	{start=502, end=611, text=""}
+strip_edits	6	{start=395, end=400, text=""}
+strip_edits	7	{start=504, end=613, text=""}
 checked_edits	14
 checked_edits	0	{start=250, end=260, text=""}
 checked_edits	1	{start=263, end=271, text=""}
@@ -18,12 +18,12 @@ checked_edits	4	{start=305, end=305, text=" */"}
 checked_edits	5	{start=316, end=321, text=""}
 checked_edits	6	{start=326, end=326, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (halving.kava, line 5)\");"}
 checked_edits	7	{start=335, end=340, text=""}
-checked_edits	8	{start=360, end=360, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (halving.kava, line 6)\");"}
-checked_edits	9	{start=394, end=399, text=""}
-checked_edits	10	{start=423, end=423, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (halving.kava, line 8)\");"}
-checked_edits	11	{start=488, end=494, text="{ const result ="}
-checked_edits	12	{start=498, end=498, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (halving.kava, line 4)\"); return result; }"}
-checked_edits	13	{start=502, end=521, text="function $kava_size_first_at_least"}
+checked_edits	8	{start=361, end=361, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (halving.kava, line 6)\");"}
+checked_edits	9	{start=395, end=400, text=""}
+checked_edits	10	{start=425, end=425, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (halving.kava, line 8)\");"}
+checked_edits	11	{start=490, end=496, text="{ const result ="}
+checked_edits	12	{start=500, end=500, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (halving.kava, line 4)\"); return result; }"}
+checked_edits	13	{start=504, end=523, text="function $kava_size_first_at_least"}
 body_wraps	0
 uses	37
 uses	0	{name="first_at_least", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -33,15 +33,15 @@ uses	3	{name="xs", index=18, line=4, column=72, role=Read, code=Clausal}
 uses	4	{name="length", index=20, line=4, column=75, role=Field, code=Clausal}
 uses	5	{name="lo", index=24, line=5, column=7, role=Bound, code=Ordinary}
 uses	6	{name="hi", index=31, line=6, column=7, role=Bound, code=Ordinary}
-uses	7	{name="toI32", index=35, line=6, column=17, role=Read, code=Ordinary}
-uses	8	{name="xs", index=37, line=6, column=23, role=Read, code=Ordinary}
-uses	9	{name="length", index=39, line=6, column=26, role=Field, code=Ordinary}
+uses	7	{name="to_i32", index=35, line=6, column=17, role=Read, code=Ordinary}
+uses	8	{name="xs", index=37, line=6, column=24, role=Read, code=Ordinary}
+uses	9	{name="length", index=39, line=6, column=27, role=Field, code=Ordinary}
 uses	10	{name="lo", index=44, line=7, column=10, role=Read, code=Ordinary}
 uses	11	{name="hi", index=46, line=7, column=15, role=Read, code=Ordinary}
 uses	12	{name="mid", index=50, line=8, column=11, role=Bound, code=Ordinary}
-uses	13	{name="divTrunc", index=54, line=8, column=22, role=Read, code=Ordinary}
-uses	14	{name="lo", index=56, line=8, column=31, role=Read, code=Ordinary}
-uses	15	{name="hi", index=58, line=8, column=36, role=Read, code=Ordinary}
+uses	13	{name="div_trunc", index=54, line=8, column=22, role=Read, code=Ordinary}
+uses	14	{name="lo", index=56, line=8, column=32, role=Read, code=Ordinary}
+uses	15	{name="hi", index=58, line=8, column=37, role=Read, code=Ordinary}
 uses	16	{name="xs", index=65, line=9, column=9, role=Read, code=Ordinary}
 uses	17	{name="mid", index=67, line=9, column=12, role=Read, code=Ordinary}
 uses	18	{name="x", index=70, line=9, column=19, role=Read, code=Ordinary}
@@ -80,7 +80,7 @@ loop_bodies	1	{line=17, first=116, past=123}
 sites	1
 sites	0	{index=118, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=307, close=499}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=307, close=501}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"first_at_least"

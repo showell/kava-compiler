@@ -33,7 +33,7 @@ checked_edits	17	{start=555, end=555, text=" if (!($kava_is_i64(result))) $kava_
 checked_edits	18	{start=574, end=577, text=""}
 checked_edits	19	{start=578, end=583, text=""}
 checked_edits	20	{start=588, end=594, text="{ const result ="}
-checked_edits	21	{start=624, end=624, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 24)\"); return result; }"}
+checked_edits	21	{start=625, end=625, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 24)\"); return result; }"}
 body_wraps	0
 uses	34
 uses	0	{name="A", index=1, line=6, column=7, role=Bound, code=Ordinary}
@@ -47,11 +47,11 @@ uses	7	{name="factor", index=64, line=20, column=10, role=Bound, code=Ordinary}
 uses	8	{name="factor", index=72, line=21, column=12, role=Read, code=Ordinary}
 uses	9	{name="f", index=79, line=24, column=10, role=Bound, code=Ordinary}
 uses	10	{name="a", index=81, line=24, column=12, role=Bound, code=Ordinary}
-uses	11	{name="toI64", index=89, line=25, column=10, role=Read, code=Ordinary}
-uses	12	{name="a", index=91, line=25, column=16, role=Read, code=Ordinary}
-uses	13	{name="get", index=93, line=25, column=18, role=Field, code=Ordinary}
-uses	14	{name="a", index=98, line=25, column=27, role=Read, code=Ordinary}
-uses	15	{name="scaled", index=100, line=25, column=29, role=Field, code=Ordinary}
+uses	11	{name="to_i64", index=89, line=25, column=10, role=Read, code=Ordinary}
+uses	12	{name="a", index=91, line=25, column=17, role=Read, code=Ordinary}
+uses	13	{name="get", index=93, line=25, column=19, role=Field, code=Ordinary}
+uses	14	{name="a", index=98, line=25, column=28, role=Read, code=Ordinary}
+uses	15	{name="scaled", index=100, line=25, column=30, role=Field, code=Ordinary}
 uses	16	{name="print_line", index=106, line=27, column=1, role=Read, code=Ordinary}
 uses	17	{name="f", index=109, line=27, column=15, role=Read, code=Ordinary}
 uses	18	{name="A", index=112, line=27, column=21, role=Read, code=Ordinary}

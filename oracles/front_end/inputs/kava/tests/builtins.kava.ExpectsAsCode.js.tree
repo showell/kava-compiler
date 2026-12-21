@@ -149,7 +149,7 @@ a	56	1	*
 a	50	3	6	45
 n	42	2	Call
 n	57	1	Name
-a	58	1	parseInt
+a	58	1	parse_int
 a	58	2	Undeclared
 a	58	3	6	57
 n	57	2	Single
@@ -159,21 +159,21 @@ n	57	2	Single
 n	61	1	Number
 a	62	1	4024000000000000
 a	62	2	Integer
-a	57	3	6	65
+a	57	3	6	66
 n	42	2	Call
 n	63	1	Name
-a	64	1	isNaN
+a	64	1	is_nan
 a	64	2	Undeclared
-a	64	3	6	79
+a	64	3	6	80
 n	63	2	Single
 n	65	1	Number
 a	66	1	3ff8000000000000
 a	66	2	Decimal
-a	63	3	6	84
+a	63	3	6	86
 a	42	3	6	15
 a	42	3	6	32
 a	42	3	6	55
-a	42	3	6	77
+a	42	3	6	78
 a	39	3	6	13
 n	3	statements	Expression
 n	67	1	Call

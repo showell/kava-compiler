@@ -3,9 +3,9 @@
 // a linear walk in its `if` makes it linearithmic, and the fault says log n.
 function searched(xs          , x        )                                  {
   let lo      = 0;
-  let hi      = toI32(xs.length);
+  let hi      = to_i32(xs.length);
   while (lo < hi) {
-    const mid      = divTrunc(lo + hi, 2);
+    const mid      = div_trunc(lo + hi, 2);
     if (xs.index_of(x) > mid) lo = mid + 1;
     else hi = mid - 1;
   }

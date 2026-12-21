@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	25	arity: `a string's index_of` takes exactly 1 argument, and is given 2: search from a position with `indexOfFrom(s, t, start)`
+refused	typing	3	25	arity: `a string's index_of` takes exactly 1 argument, and is given 2: search from a position with `index_of_from(s, t, start)`

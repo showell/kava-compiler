@@ -1,5 +1,5 @@
-// trap: kava: i32 division by zero: `divTrunc`
+// trap: kava: i32 division by zero: `div_trunc`
 // `divTrunc` by 0 traps.
-function d(a: i32, b: i32): i32 { return divTrunc(a, b); }
+function d(a: i32, b: i32): i32 { return div_trunc(a, b); }
 print_line(`${d(7, 2)}`);
 print_line(`${d(7, 0)}`);

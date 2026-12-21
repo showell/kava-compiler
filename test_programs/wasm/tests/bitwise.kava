@@ -27,7 +27,7 @@ show(-9223372036854777856, 6);
 function hash(n, h) {
   let i = 0;
   while (i < n) {
-    h = h ^ (toI32(i) & 255);
+    h = h ^ (to_i32(i) & 255);
     h = (h * 16777619) >>> 0;
     i = i + 1;
   }

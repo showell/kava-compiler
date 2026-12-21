@@ -25,8 +25,8 @@ checked_edits	10	{start=410, end=415, text=""}
 checked_edits	11	{start=428, end=433, text=""}
 checked_edits	12	{start=438, end=438, text=" if (!($kava_is_i64(last))) $kava_fail(\"kava: type last: i64 failed (trap-inlined-i64-edge.kava, line 12)\");"}
 checked_edits	13	{start=451, end=456, text=""}
-checked_edits	14	{start=559, end=565, text="{ const result ="}
-checked_edits	15	{start=571, end=571, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-i64-edge.kava, line 11)\"); return result; }"}
+checked_edits	14	{start=561, end=567, text="{ const result ="}
+checked_edits	15	{start=573, end=573, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-i64-edge.kava, line 11)\"); return result; }"}
 body_wraps	0
 uses	28
 uses	0	{name="inner", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -47,10 +47,10 @@ uses	14	{name="last", index=70, line=14, column=5, role=Assigned, code=Ordinary}
 uses	15	{name="mid", index=72, line=14, column=12, role=Read, code=Ordinary}
 uses	16	{name="top", index=74, line=14, column=16, role=Read, code=Ordinary}
 uses	17	{name="i", index=76, line=14, column=22, role=Read, code=Ordinary}
-uses	18	{name="toI64", index=79, line=14, column=27, role=Read, code=Ordinary}
-uses	19	{name="inner", index=81, line=14, column=33, role=Read, code=Ordinary}
-uses	20	{name="toI32", index=83, line=14, column=39, role=Read, code=Ordinary}
-uses	21	{name="i", index=85, line=14, column=45, role=Read, code=Ordinary}
+uses	18	{name="to_i64", index=79, line=14, column=27, role=Read, code=Ordinary}
+uses	19	{name="inner", index=81, line=14, column=34, role=Read, code=Ordinary}
+uses	20	{name="to_i32", index=83, line=14, column=40, role=Read, code=Ordinary}
+uses	21	{name="i", index=85, line=14, column=47, role=Read, code=Ordinary}
 uses	22	{name="print_line", index=90, line=15, column=5, role=Read, code=Ordinary}
 uses	23	{name="last", index=93, line=15, column=19, role=Read, code=Ordinary}
 uses	24	{name="last", index=99, line=17, column=10, role=Read, code=Ordinary}

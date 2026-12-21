@@ -45,7 +45,7 @@ function flag(b: boolean): number {
 }
 
 function counted_into(inout out: number[], xs: i32[]): void {
-	out.push(toNumber(xs.length));
+	out.push(to_number(xs.length));
 	for (const x of xs) out.push(x);
 }
 
@@ -78,7 +78,7 @@ function state_numbers(t: number): own number[] {
 	counted_into(inout out, e.after);
 	counted_into(inout out, e.earlier_cols);
 	for (const c of B.columns) out.push(c);
-	out.push(toNumber(B.queens.length));
+	out.push(to_number(B.queens.length));
 	for (const q of B.queens) {
 		out.push(q.row);
 		out.push(q.x);
@@ -94,7 +94,7 @@ function plan_numbers(): own number[] {
 	const P: Plan = plan();
 	own let out: number[] = [];
 	out.push(P.family_count);
-	out.push(toNumber(P.solutions.length));
+	out.push(to_number(P.solutions.length));
 	for (const cols of P.solutions) {
 		for (const c of cols) out.push(c);
 	}

@@ -1,3 +1,3 @@
 2147483647 -1073741824
-kava: i32 overflow: `divFloor` (div-floor-i32.kava, line 4, column 42)
+kava: i32 overflow: `div_floor` (div-floor-i32.kava, line 4, column 42)
 [exit 1]

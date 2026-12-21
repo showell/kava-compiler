@@ -69,7 +69,7 @@ function nested(n: number): number {
 const kept: number[][] = [[0, 0]];
 function keepIt(a: number[]): number {
   kept.push(a);
-  return toNumber(a.length);
+  return to_number(a.length);
 }
 function keeper(n: number): number {
   let t: number = 0;
@@ -97,7 +97,7 @@ function lengths(n: number): number {
   let t: number = 0;
   for (let i: number = 0; i < n; ++i) {
     const w: string = "item" + i;
-    t = t + toNumber(w.length);
+    t = t + to_number(w.length);
   }
   return t;
 }

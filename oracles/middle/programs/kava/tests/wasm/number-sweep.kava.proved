@@ -5,7 +5,7 @@ trap	1	16	25	Remainder	i64
 trap	2	18	16	Overflow	i64
 trap	3	18	25	Remainder	i64
 trap	4	19	19	Kept	number
-trap	5	19	35	Kept	number
+trap	5	19	36	Kept	number
 trap	6	20	16	Overflow	i64
 trap	7	20	25	Remainder	i64
 trap	8	21	26	Remainder	i64
@@ -17,7 +17,7 @@ trap	13	30	25	Remainder	i64
 trap	14	31	29	Remainder	i64
 trap	15	32	16	Overflow	i64
 trap	16	32	25	Remainder	i64
-trap	17	33	54	Remainder	i64
+trap	17	33	55	Remainder	i64
 trap	18	33	40	Kept	number
 trap	19	34	3	Compound("+=")	i32
 declared-fields	0
@@ -35,9 +35,9 @@ expression	1	16	16	Binary	i64
 expression	2	16	25	Binary	i64
 expression	3	18	16	Binary	i64
 expression	4	18	25	Binary	i64
-expression	5	19	27	Call	number
-expression	6	19	33	Binary	number
-expression	7	19	43	Call	number
+expression	5	19	28	Call	number
+expression	6	19	34	Binary	number
+expression	7	19	45	Call	number
 expression	8	20	16	Binary	i64
 expression	9	20	25	Binary	i64
 expression	10	21	26	Binary	i64
@@ -58,7 +58,7 @@ expression	24	32	25	Binary	i64
 expression	25	33	22	Binary	number
 expression	26	33	31	Binary	number
 expression	27	33	38	Binary	number
-expression	28	33	48	Call	number
-expression	29	33	54	Binary	i64
+expression	28	33	49	Call	number
+expression	29	33	55	Binary	i64
 expression	30	34	3	Binary	i32
 signatures	0

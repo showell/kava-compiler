@@ -30,7 +30,7 @@ function inverse(x: i32): number {
   return 1 / -x;
 }
 function inverse64(x: i64): number {
-  return 1 / toNumber(-x);
+  return 1 / to_number(-x);
 }
 function negatives(n: i64): i64 {
   let s: i64 = 0;

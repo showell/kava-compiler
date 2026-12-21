@@ -1,16 +1,16 @@
 kava-reader 1
 file	"type-infinity-number.kava"
 strip_edits	3
-strip_edits	0	{start=308, end=316, text=""}
-strip_edits	1	{start=317, end=325, text=""}
-strip_edits	2	{start=393, end=398, text=""}
+strip_edits	0	{start=309, end=317, text=""}
+strip_edits	1	{start=318, end=326, text=""}
+strip_edits	2	{start=394, end=399, text=""}
 checked_edits	6
-checked_edits	0	{start=308, end=316, text=""}
-checked_edits	1	{start=317, end=325, text=""}
-checked_edits	2	{start=330, end=336, text="{ const result ="}
-checked_edits	3	{start=339, end=339, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (type-infinity-number.kava, line 4)\"); return result; }"}
-checked_edits	4	{start=393, end=398, text=""}
-checked_edits	5	{start=410, end=410, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-infinity-number.kava, line 8)\");"}
+checked_edits	0	{start=309, end=317, text=""}
+checked_edits	1	{start=318, end=326, text=""}
+checked_edits	2	{start=331, end=337, text="{ const result ="}
+checked_edits	3	{start=340, end=340, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (type-infinity-number.kava, line 4)\"); return result; }"}
+checked_edits	4	{start=394, end=399, text=""}
+checked_edits	5	{start=411, end=411, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-infinity-number.kava, line 8)\");"}
 body_wraps	0
 uses	12
 uses	0	{name="low", index=1, line=4, column=10, role=Bound, code=Ordinary}

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	2	10	type: `toI32` is kava's own builtin: a program may not declare it: rename it
+refused	typing	2	10	type: `to_i32` is kava's own builtin: a program may not declare it: rename it

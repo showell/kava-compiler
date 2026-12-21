@@ -19,8 +19,8 @@ function moved(v: V): void {
 let g: P = { a: { x: 0, y: 1 }, b: { x: 2, y: 0 }, name: "g", xs: [0] };
 let t: number = 0;
 for (let i: i64 = 0; i < 100000; ++i) {
-  g = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) }, name: "g" + i, xs: [toNumber(i), 1] };
-  t = t + g.a.x + g.b.y + toNumber(g.name.length) + g.xs[0];
+  g = { a: { x: to_number(i), y: 1 }, b: { x: 2, y: to_number(i) }, name: "g" + i, xs: [to_number(i), 1] };
+  t = t + g.a.x + g.b.y + to_number(g.name.length) + g.xs[0];
 }
 moved(g.a);
 print_line(`${t} ${g.a.x} ${g.name}`);
@@ -28,7 +28,7 @@ print_line(`${t} ${g.a.x} ${g.name}`);
 let h: P = { a: { x: 0, y: 1 }, b: { x: 5, y: 6 }, name: "h", xs: [0] };
 let u: number = 0;
 for (let i: i64 = 0; i < 1000; ++i) {
-  h = { a: { x: toNumber(i), y: 1 }, b: h.b, name: "h", xs: [1] };
+  h = { a: { x: to_number(i), y: 1 }, b: h.b, name: "h", xs: [1] };
   u = u + h.a.x + h.b.x;
 }
 print_line(`${u} ${h.b.x} ${h.b.y}`);

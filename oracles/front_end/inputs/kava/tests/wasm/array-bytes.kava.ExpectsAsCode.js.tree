@@ -967,19 +967,19 @@ n	394	1	Binary
 a	395	1	Divide
 n	395	2	Call
 n	396	1	Name
-a	397	1	toNumber
+a	397	1	to_number
 a	397	2	Undeclared
 a	397	3	52	56
 n	396	2	Single
 n	398	1	Name
 a	399	1	i
 a	399	2	Local	0	0
-a	399	3	52	65
-a	396	3	52	64
+a	399	3	52	66
+a	396	3	52	65
 n	395	3	Number
 a	400	1	4000000000000000
 a	400	2	Integer
-a	395	4	52	68
+a	395	4	52	69
 a	391	3	52	55
 a	375	capture	CapturesNothing
 n	1	statements	Declare

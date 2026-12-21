@@ -2,7 +2,7 @@ kava-tree 1
 n	0	program	Block
 n	1	statements	FunctionDeclaration
 n	2	1	FunctionDefinition
-a	3	name	toI32
+a	3	name	to_i32
 a	3	parameters	x
 n	3	binding	Plain
 a	3	names	x
@@ -27,16 +27,16 @@ a	11	1
 a	11	1	
 n	11	2	Call
 n	12	1	Name
-a	13	1	toI32
+a	13	1	to_i32
 a	13	2	Local	0	0
 a	13	3	5	15
 n	12	2	Single
 n	14	1	Number
 a	15	1	3ff0000000000000
 a	15	2	Integer
-a	12	3	5	20
+a	12	3	5	21
 a	11	3	5	13
 a	8	3	5	11
 n	1	scoping	Scoped
-a	16	1	toI32
+a	16	1	to_i32
 a	1	capture	Captures

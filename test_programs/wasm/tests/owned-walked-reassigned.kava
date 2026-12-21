@@ -14,7 +14,7 @@ function main(): void {
     outer: for (const a of xs) {
       for (const b of xs) {
         t = t + a.n * b.parts[1];
-        if (b.n === 2) xs = [row(4), row(5), row(toNumber(round))];
+        if (b.n === 2) xs = [row(4), row(5), row(to_number(round))];
         if (t > 1e12) break outer;
       }
     }

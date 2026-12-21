@@ -110,9 +110,9 @@ uses	67	{name="i", index=243, line=37, column=29, role=Read, code=Ordinary}
 uses	68	{name="i", index=248, line=37, column=42, role=Read, code=Ordinary}
 uses	69	{name="t", index=250, line=38, column=3, role=Assigned, code=Ordinary}
 uses	70	{name="t", index=252, line=38, column=7, role=Read, code=Ordinary}
-uses	71	{name="toNumber", index=254, line=38, column=11, role=Read, code=Ordinary}
-uses	72	{name="k", index=256, line=38, column=20, role=Read, code=Ordinary}
-uses	73	{name="length", index=258, line=38, column=22, role=Field, code=Ordinary}
+uses	71	{name="to_number", index=254, line=38, column=11, role=Read, code=Ordinary}
+uses	72	{name="k", index=256, line=38, column=21, role=Read, code=Ordinary}
+uses	73	{name="length", index=258, line=38, column=23, role=Field, code=Ordinary}
 uses	74	{name="print_line", index=262, line=40, column=1, role=Read, code=Ordinary}
 uses	75	{name="t", index=265, line=40, column=15, role=Read, code=Ordinary}
 constants	2

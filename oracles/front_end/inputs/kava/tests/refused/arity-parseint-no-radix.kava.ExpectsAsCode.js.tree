@@ -24,15 +24,15 @@ a	12	1
 a	12	1	
 n	12	2	Call
 n	13	1	Name
-a	14	1	parseInt
+a	14	1	parse_int
 a	14	2	Undeclared
 a	14	3	4	15
 n	13	2	Single
 n	15	1	Name
 a	16	1	s
 a	16	2	Local	0	0
-a	16	3	4	24
-a	13	3	4	23
+a	16	3	4	25
+a	13	3	4	24
 a	12	3	4	13
 a	9	3	4	11
 n	1	scoping	Scoped

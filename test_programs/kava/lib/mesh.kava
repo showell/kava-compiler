@@ -104,7 +104,7 @@ function newell_normal(world: V3[]): V3 {
 function mesh_faces(faces: V3[][]): Face[] {
 	const out: Face[] = [];
 	for (const pts of faces) {
-		const n: number = toNumber(pts.length);
+		const n: number = to_number(pts.length);
 		let cx: number = 0;
 		let cy: number = 0;
 		let cz: number = 0;

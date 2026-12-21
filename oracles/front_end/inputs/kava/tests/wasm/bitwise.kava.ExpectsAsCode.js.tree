@@ -124,7 +124,7 @@ a	32	at	13	9
 n	3	statements	Return
 n	47	1	Call
 n	48	1	Name
-a	49	1	toI32
+a	49	1	to_i32
 a	49	2	Undeclared
 a	49	3	14	10
 n	48	2	Single
@@ -134,26 +134,26 @@ a	52	1	GreaterOrEqual
 n	52	2	Name
 a	53	1	u
 a	53	2	Local	0	2
-a	53	3	14	16
+a	53	3	14	17
 n	52	3	Number
 a	54	1	41e0000000000000
 a	54	2	Integer
-a	52	4	14	18
+a	52	4	14	19
 n	51	2	Binary
 a	55	1	Subtract
 n	55	2	Name
 a	56	1	u
 a	56	2	Local	0	2
-a	56	3	14	34
+a	56	3	14	35
 n	55	3	Number
 a	57	1	41f0000000000000
 a	57	2	Integer
-a	55	4	14	36
+a	55	4	14	37
 n	51	3	Name
 a	58	1	u
 a	58	2	Local	0	2
-a	58	3	14	51
-a	48	3	14	15
+a	58	3	14	52
+a	48	3	14	16
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	10	1
@@ -651,7 +651,7 @@ a	252	3	44	5
 a	251	2	Set
 n	251	3	Call
 n	253	1	Name
-a	254	1	toNumber
+a	254	1	to_number
 a	254	2	Undeclared
 a	254	3	44	9
 n	253	2	Single
@@ -661,25 +661,25 @@ n	256	2	Call
 n	257	1	Name
 a	258	1	wrap
 a	258	2	Local	1	0
-a	258	3	44	18
+a	258	3	44	19
 n	257	2	Single
 n	259	1	Name
 a	260	1	h
 a	260	2	Local	0	1
-a	260	3	44	23
-a	257	3	44	22
+a	260	3	44	24
+a	257	3	44	23
 n	256	3	Binary
 a	261	1	BitAnd
 n	261	2	Name
 a	262	1	i
 a	262	2	Local	0	2
-a	262	3	44	29
+a	262	3	44	30
 n	261	3	Number
 a	263	1	406fe00000000000
 a	263	2	Integer
-a	261	4	44	31
-a	256	4	44	26
-a	253	3	44	17
+a	261	4	44	32
+a	256	4	44	27
+a	253	3	44	18
 a	251	4	44	5
 n	249	statements	Expression
 n	264	1	Assign
@@ -690,7 +690,7 @@ a	266	3	45	5
 a	265	2	Set
 n	265	3	Call
 n	267	1	Name
-a	268	1	toNumber
+a	268	1	to_number
 a	268	2	Undeclared
 a	268	3	45	9
 n	267	2	Single
@@ -700,24 +700,24 @@ n	270	2	Call
 n	271	1	Name
 a	272	1	wrap
 a	272	2	Local	1	0
-a	272	3	45	18
+a	272	3	45	19
 n	271	2	Single
 n	273	1	Binary
 a	274	1	Multiply
 n	274	2	Name
 a	275	1	h
 a	275	2	Local	0	1
-a	275	3	45	23
+a	275	3	45	24
 n	274	3	Number
 a	276	1	4170001930000000
 a	276	2	Integer
-a	274	4	45	25
-a	271	3	45	22
+a	274	4	45	26
+a	271	3	45	23
 n	270	3	Number
 a	277	1	0000000000000000
 a	277	2	Integer
-a	270	4	45	37
-a	267	3	45	17
+a	270	4	45	38
+a	267	3	45	18
 a	265	4	45	5
 n	249	statements	Expression
 n	278	1	Assign
@@ -873,7 +873,7 @@ a	335	3	57	5
 a	334	2	Set
 n	334	3	Call
 n	336	1	Name
-a	337	1	toI32
+a	337	1	to_i32
 a	337	2	Undeclared
 a	337	3	57	9
 n	336	2	Single
@@ -882,12 +882,12 @@ a	339	1	ShiftRightUnsigned
 n	339	2	Name
 a	340	1	v
 a	340	2	Local	0	2
-a	340	3	57	15
+a	340	3	57	16
 n	339	3	Number
 a	341	1	3ff0000000000000
 a	341	2	Integer
-a	339	4	57	17
-a	336	3	57	14
+a	339	4	57	18
+a	336	3	57	15
 a	334	4	57	5
 n	324	scoping	Unscoped
 a	324	capture	CapturesNothing

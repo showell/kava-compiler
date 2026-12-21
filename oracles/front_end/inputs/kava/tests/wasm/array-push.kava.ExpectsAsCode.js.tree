@@ -101,19 +101,19 @@ n	42	1	Binary
 a	43	1	Multiply
 n	43	2	Call
 n	44	1	Name
-a	45	1	toNumber
+a	45	1	to_number
 a	45	2	Undeclared
 a	45	3	5	44
 n	44	2	Single
 n	46	1	Name
 a	47	1	i
 a	47	2	Local	0	0
-a	47	3	5	53
-a	44	3	5	52
+a	47	3	5	54
+a	44	3	5	53
 n	43	3	Number
 a	48	1	3fe0000000000000
 a	48	2	Decimal
-a	43	4	5	56
+a	43	4	5	57
 a	39	3	5	43
 a	24	capture	CapturesNothing
 n	1	statements	Expression

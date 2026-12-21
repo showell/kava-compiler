@@ -44,19 +44,19 @@ a	16	names	n
 n	16	statements	Return
 n	18	1	Call
 n	19	1	Name
-a	20	1	divTrunc
+a	20	1	div_trunc
 a	20	2	Undeclared
 a	20	3	8	37
 n	19	2	Single
 n	21	1	Name
 a	22	1	n
 a	22	2	Local	0	0
-a	22	3	8	46
+a	22	3	8	47
 n	19	2	Single
 n	23	1	Number
 a	24	1	4000000000000000
 a	24	2	Integer
-a	19	3	8	45
+a	19	3	8	46
 a	16	capture	CapturesNothing
 a	16	form	Ordinary
 a	16	at	8	1

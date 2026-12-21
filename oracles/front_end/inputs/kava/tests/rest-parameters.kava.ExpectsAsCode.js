@@ -5,17 +5,17 @@
 // items, an override whose rest keeps its parent's type, and an untyped
 // caller, whose checked build guards the arguments from the rest's place on.
 function doubled(...xs       )      {
-  return xs[0] * 2 + toI32(xs.length);
+  return xs[0] * 2 + to_i32(xs.length);
 }
 print_line(`${doubled(3)} ${doubled(3, 4, 5)}`);
 
 function counted(...xs       )      {
-  return toI32(xs.length);
+  return to_i32(xs.length);
 }
 print_line(`${counted()} ${counted(7)}`);
 
 function after(n     , ...xs       )      {
-  return n + toI32(xs.length);
+  return n + to_i32(xs.length);
 }
 print_line(`${after(2)} ${after(2, 3, 4)}`);
 

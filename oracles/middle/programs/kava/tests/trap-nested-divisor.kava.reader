@@ -9,15 +9,15 @@ checked_edits	0	{start=295, end=300, text=""}
 checked_edits	1	{start=303, end=308, text=""}
 checked_edits	2	{start=309, end=314, text=""}
 checked_edits	3	{start=319, end=325, text="{ const result ="}
-checked_edits	4	{start=345, end=345, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-nested-divisor.kava, line 5)\"); return result; }"}
+checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-nested-divisor.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	12
 uses	0	{name="quotient", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=5, column=19, role=Bound, code=Ordinary}
 uses	2	{name="i", index=7, line=5, column=27, role=Bound, code=Ordinary}
-uses	3	{name="divTrunc", index=15, line=6, column=10, role=Read, code=Ordinary}
-uses	4	{name="a", index=17, line=6, column=19, role=Read, code=Ordinary}
-uses	5	{name="i", index=21, line=6, column=26, role=Read, code=Ordinary}
+uses	3	{name="div_trunc", index=15, line=6, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=6, column=20, role=Read, code=Ordinary}
+uses	5	{name="i", index=21, line=6, column=27, role=Read, code=Ordinary}
 uses	6	{name="print_line", index=25, line=8, column=1, role=Read, code=Ordinary}
 uses	7	{name="quotient", index=28, line=8, column=15, role=Read, code=Ordinary}
 uses	8	{name="print_line", index=37, line=9, column=1, role=Read, code=Ordinary}

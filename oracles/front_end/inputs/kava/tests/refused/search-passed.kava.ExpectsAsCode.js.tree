@@ -44,7 +44,7 @@ a	20	2	Local	0	0
 a	20	3	6	15
 n	19	2	Single
 n	21	1	Name
-a	22	1	indexOfFrom
+a	22	1	index_of_from
 a	22	2	Undeclared
 a	22	3	6	24
 a	19	3	6	23

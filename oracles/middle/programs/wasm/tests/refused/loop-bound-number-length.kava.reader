@@ -1,14 +1,14 @@
 kava-reader 1
 file	"loop-bound-number-length.kava"
 strip_edits	3
-strip_edits	0	{start=499, end=531, text=""}
-strip_edits	1	{start=539, end=546, text=""}
-strip_edits	2	{start=578, end=583, text=""}
+strip_edits	0	{start=501, end=533, text=""}
+strip_edits	1	{start=541, end=548, text=""}
+strip_edits	2	{start=580, end=585, text=""}
 checked_edits	4
-checked_edits	0	{start=499, end=531, text=""}
-checked_edits	1	{start=539, end=546, text=""}
-checked_edits	2	{start=567, end=567, text=" if (!(($kava_is_record(o, [\"length\"]) && typeof o.length === \"number\"))) $kava_fail(\"kava: type o: Sized failed (loop-bound-number-length.kava, line 7)\");"}
-checked_edits	3	{start=578, end=583, text=""}
+checked_edits	0	{start=501, end=533, text=""}
+checked_edits	1	{start=541, end=548, text=""}
+checked_edits	2	{start=569, end=569, text=" if (!(($kava_is_record(o, [\"length\"]) && typeof o.length === \"number\"))) $kava_fail(\"kava: type o: Sized failed (loop-bound-number-length.kava, line 7)\");"}
+checked_edits	3	{start=580, end=585, text=""}
 body_wraps	0
 uses	8
 uses	0	{name="o", index=10, line=7, column=7, role=Bound, code=Ordinary}

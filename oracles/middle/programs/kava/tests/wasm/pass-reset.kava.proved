@@ -153,8 +153,8 @@ expression	62	63	16	Index	number
 expression	63	69	26	ArrayLit	Items(Items(number))
 expression	64	69	27	ArrayLit	Items(number)
 expression	65	71	12	Call	i64
-expression	66	72	18	Call	number
-expression	67	72	20	Member	i64
+expression	66	72	19	Call	number
+expression	67	72	21	Member	i64
 expression	68	76	29	Binary	boolean
 expression	69	76	34	Step	number
 expression	70	77	11	Binary	number
@@ -176,8 +176,8 @@ expression	85	98	29	Binary	boolean
 expression	86	98	34	Step	number
 expression	87	99	30	Binary	string
 expression	88	100	11	Binary	number
-expression	89	100	21	Call	number
-expression	90	100	23	Member	i32
+expression	89	100	22	Call	number
+expression	90	100	24	Member	i32
 expression	91	109	29	Binary	boolean
 expression	92	109	35	Step	i64
 expression	93	110	25	ArrayLit	Items(i32)

@@ -104,20 +104,20 @@ a	44	3	13	13
 n	42	init	Initialized
 n	45	1	Call
 n	46	1	Name
-a	47	1	divTrunc
+a	47	1	div_trunc
 a	47	2	Undeclared
 a	47	3	13	24
 n	46	2	Single
 n	48	1	Name
 a	49	1	i
 a	49	2	Local	1	0
-a	49	3	13	33
+a	49	3	13	34
 n	46	2	Single
 n	50	1	Name
 a	51	1	width
 a	51	2	Local	2	1
-a	51	3	13	36
-a	46	3	13	32
+a	51	3	13	37
+a	46	3	13	33
 a	42	at	13	13
 n	40	statements	Declare
 a	52	1	Const

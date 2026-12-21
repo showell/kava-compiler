@@ -2,10 +2,10 @@
 // divisions, a dividend of 0, kava's i64 edges ±(2^53 - 1) and an i32's
 // -2^31. An answer JavaScript gives as -0 is joined into a string, where
 // node writes 0 too: kava's integers have no -0, and i64 holds none.
-function t64(a: i64, b: i64): i64 { return divTrunc(a, b); }
-function f64(a: i64, b: i64): i64 { return divFloor(a, b); }
-function t32(a: i32, b: i32): i32 { return divTrunc(a, b); }
-function f32(a: i32, b: i32): i32 { return divFloor(a, b); }
+function t64(a: i64, b: i64): i64 { return div_trunc(a, b); }
+function f64(a: i64, b: i64): i64 { return div_floor(a, b); }
+function t32(a: i32, b: i32): i32 { return div_trunc(a, b); }
+function f32(a: i32, b: i32): i32 { return div_floor(a, b); }
 print_line(`${t64(7, 2)} ${t64(-7, 2)} ${t64(7, -2)} ${t64(-7, -2)} ${t64(6, -3)} ${t64(-6, -3)}`);
 print_line(`${f64(7, 2)} ${f64(-7, 2)} ${f64(7, -2)} ${f64(-7, -2)} ${f64(6, -3)} ${f64(-6, -3)}`);
 print_line(`${t32(7, 2)} ${t32(-7, 2)} ${t32(7, -2)} ${t32(-7, -2)} ${t32(1, 7)} ${t32(-1, -7)}`);

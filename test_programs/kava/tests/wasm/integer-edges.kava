@@ -16,7 +16,7 @@ print_line(`${edge + 1} ${edge + 2} ${-edge - 1} ${-edge - 2}`);
 let zero: i64 = 0;
 print_line(`${zero * -1} ${-1 * zero} ${zero * -5 + 0} ${0 - zero}`);
 print_line(`${-7 % 3} ${-6 % 3} ${7 % -3} ${-0 % 5} ${5 % -5}`);
-print_line(`${1 / toNumber(zero)} ${-1 / toNumber(zero)} ${toNumber(zero) / toNumber(zero)} ${7 / 2}`);
+print_line(`${1 / to_number(zero)} ${-1 / to_number(zero)} ${to_number(zero) / to_number(zero)} ${7 / 2}`);
 let i: i64 = 2147483640;
 let steps: i32 = 0;
 while (i < 2147483660) {

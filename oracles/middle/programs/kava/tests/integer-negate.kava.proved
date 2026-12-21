@@ -8,7 +8,7 @@ trap	4	18	10	Negated	i64
 trap	5	21	10	Negated	i32
 trap	6	27	8	Negated	i64
 trap	7	30	14	Negated	i32
-trap	8	33	23	Negated	i64
+trap	8	33	24	Negated	i64
 trap	9	33	14	Kept	number
 trap	10	37	31	Stepped(Increment)	i64
 trap	11	37	41	Negated	i64
@@ -47,8 +47,8 @@ expression	6	27	8	Unary	i64
 expression	7	30	12	Binary	number
 expression	8	30	14	Unary	i32
 expression	9	33	12	Binary	number
-expression	10	33	22	Call	number
-expression	11	33	23	Unary	i64
+expression	10	33	23	Call	number
+expression	11	33	24	Unary	i64
 expression	12	37	26	Binary	boolean
 expression	13	37	31	Step	i64
 expression	14	37	36	Binary	i64

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	11	20	type: `1 << n` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`
+refused	typing	11	20	type: `1 << n` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)`

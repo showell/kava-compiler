@@ -10,7 +10,7 @@
 // its argument, `outlined_few_rounds SIZE`, so no compiler knows it before the run.
 
 const SIZE: i32 = 20000000;
-const size: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : SIZE;
+const size: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : SIZE;
 
 function main(size: i64): void {
   let sum: i64 = 0;

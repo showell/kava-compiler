@@ -1,19 +1,19 @@
 kava-reader 1
 file	"to-i32.kava"
 strip_edits	2
-strip_edits	0	{start=132, end=140, text=""}
-strip_edits	1	{start=141, end=146, text=""}
+strip_edits	0	{start=133, end=141, text=""}
+strip_edits	1	{start=142, end=147, text=""}
 checked_edits	4
-checked_edits	0	{start=132, end=140, text=""}
-checked_edits	1	{start=141, end=146, text=""}
-checked_edits	2	{start=149, end=155, text="{ const result ="}
-checked_edits	3	{start=165, end=165, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (to-i32.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=133, end=141, text=""}
+checked_edits	1	{start=142, end=147, text=""}
+checked_edits	2	{start=150, end=156, text="{ const result ="}
+checked_edits	3	{start=167, end=167, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (to-i32.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	8
 uses	0	{name="c", index=1, line=3, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=3, column=12, role=Bound, code=Ordinary}
-uses	2	{name="toI32", index=11, line=3, column=37, role=Read, code=Ordinary}
-uses	3	{name="x", index=13, line=3, column=43, role=Read, code=Ordinary}
+uses	2	{name="to_i32", index=11, line=3, column=37, role=Read, code=Ordinary}
+uses	3	{name="x", index=13, line=3, column=44, role=Read, code=Ordinary}
 uses	4	{name="print_line", index=17, line=4, column=1, role=Read, code=Ordinary}
 uses	5	{name="c", index=20, line=4, column=15, role=Read, code=Ordinary}
 uses	6	{name="print_line", index=27, line=5, column=1, role=Read, code=Ordinary}

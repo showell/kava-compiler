@@ -28,7 +28,7 @@ function nested(limit: number): number {
       if (a.n === limit) return a.n + b.parts[0];
     }
   }
-  return toNumber(xs.length);
+  return to_number(xs.length);
 }
 function whole(limit: number): own R[] {
   own const xs: R[] = [row(1), row(2), row(3)];
@@ -40,21 +40,21 @@ function whole(limit: number): own R[] {
 function main(): void {
   let t: number = 0;
   for (let i: i64 = 0; i < 20000; ++i) {
-    t = t + first(toNumber(i % 4));
-    t = t + nested(toNumber(i % 4));
-    own const got: R[] = whole(toNumber(i % 3));
+    t = t + first(to_number(i % 4));
+    t = t + nested(to_number(i % 4));
+    own const got: R[] = whole(to_number(i % 3));
     for (const g of got) t = t + g.parts[1];
   }
   let c: number = 0;
   for (let round: i64 = 0; round < 20000; ++round) {
     outer: for (let i: i64 = 0; i < 3; ++i) {
-      own let ys: R[] = [row(toNumber(i)), row(2), row(3)];
+      own let ys: R[] = [row(to_number(i)), row(2), row(3)];
       for (const y of ys) {
         if (y.n === 2) ys = [row(5)];
         if (y.n === 2 && i === 1) break outer;
         c = c + y.parts[0];
       }
-      c = c + toNumber(ys.length);
+      c = c + to_number(ys.length);
     }
   }
   print_line(`${t} ${c}`);

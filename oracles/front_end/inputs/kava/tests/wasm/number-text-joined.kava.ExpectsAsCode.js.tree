@@ -574,7 +574,7 @@ a	211	2	Local	2	7
 a	211	3	38	7
 n	210	3	Call
 n	212	1	Name
-a	213	1	toNumber
+a	213	1	to_number
 a	213	2	Undeclared
 a	213	3	38	11
 n	212	2	Single
@@ -582,10 +582,10 @@ n	214	1	Member
 n	215	1	Name
 a	216	1	k
 a	216	2	Local	0	0
-a	216	3	38	20
+a	216	3	38	21
 a	215	2	length
-a	215	3	38	21
-a	212	3	38	19
+a	215	3	38	22
+a	212	3	38	20
 a	210	4	38	9
 a	208	4	38	3
 n	194	scoping	Scoped

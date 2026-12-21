@@ -304,28 +304,28 @@ function eased_window(into: number, w: Window): number {
 // halves are multiplied in numbers (each product and sum exact below 2^53)
 // and wrapped by `wrapI32`.
 function imul(a: i32, b: i32): i32 {
-	const au: number = toNumber(a >>> 0);
-	const bu: number = toNumber(b >>> 0);
+	const au: number = to_number(a >>> 0);
+	const bu: number = to_number(b >>> 0);
 	const ahi: number = Math.floor(au / 65536);
 	const alo: number = au - ahi * 65536;
 	const bhi: number = Math.floor(bu / 65536);
 	const blo: number = bu - bhi * 65536;
-	return wrapI32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+	return wrap_i32((ahi * blo + alo * bhi) * 65536 + alo * blo);
 }
 
 const MIX_FIRST: i32 = 0x7feb352d;
-const MIX_SECOND: i32 = wrapI32(0x846ca68b);
-const SEED_GOLDEN: i32 = wrapI32(0x9e3779b1);
+const MIX_SECOND: i32 = wrap_i32(0x846ca68b);
+const SEED_GOLDEN: i32 = wrap_i32(0x9e3779b1);
 
 // A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
 function mix32(x: i32): number {
 	let h: i32 = x;
-	h = h ^ toI32(h >>> 16);
+	h = h ^ to_i32(h >>> 16);
 	h = imul(h, MIX_FIRST);
-	h = h ^ toI32(h >>> 15);
+	h = h ^ to_i32(h >>> 15);
 	h = imul(h, MIX_SECOND);
-	h = h ^ toI32(h >>> 16);
-	return toNumber(h >>> 0) / 4294967296;
+	h = h ^ to_i32(h >>> 16);
+	return to_number(h >>> 0) / 4294967296;
 }
 // kava/lib/rig.kava: draws, the pieces a scene's figures and props are
 // built from: a primitive set down at a place, size, turn and colour, and
@@ -510,7 +510,7 @@ function newell_normal(world: V3[]): V3 {
 function mesh_faces(faces: V3[][]): Face[] {
 	const out: Face[] = [];
 	for (const pts of faces) {
-		const n: number = toNumber(pts.length);
+		const n: number = to_number(pts.length);
 		let cx: number = 0;
 		let cy: number = 0;
 		let cz: number = 0;
@@ -632,7 +632,7 @@ function view_point(cam: Cam, k: i64, x: number, y: number, z: number): void {
 function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
 	let depth: number = 0;
 	for (let k: i64 = 0; k < count; ++k) depth += VIEW_Z[k];
-	const n: number = toNumber(count);
+	const n: number = to_number(count);
 	const clipped: i64 = clip_near(count);
 	if (clipped < 3) return;
 	const pts: number[] = [];
@@ -816,9 +816,9 @@ function print_digest(t: number, polys: Polygon[]): void {
 	let at: number = 0;
 	for (const p of polys) {
 		for (const v of p.pts) coords += v;
-		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * toNumber(p.add);
+		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * to_number(p.add);
 		++at;
-		order += at * (toNumber(p.layer) + p.depth);
+		order += at * (to_number(p.layer) + p.depth);
 	}
 	print_line("t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order));
 }
@@ -1450,11 +1450,11 @@ function campfire_emitter(kind: i32, fire: Fire): Emitter {
 
 const PARTICLE_STEPS: number = 6;
 
-const SLOT_MIX: i32 = wrapI32(0x85ebca77);
-const DRAW_MIX: i32 = wrapI32(0xc2b2ae3d);
+const SLOT_MIX: i32 = wrap_i32(0x85ebca77);
+const DRAW_MIX: i32 = wrap_i32(0xc2b2ae3d);
 
 function particle_random(seed: i32, j: number, k: i32): number {
-	return mix32(imul(seed, SEED_GOLDEN) ^ imul(wrapI32(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
+	return mix32(imul(seed, SEED_GOLDEN) ^ imul(wrap_i32(j), SLOT_MIX) ^ imul(k + 1, DRAW_MIX)) * 2 - 1;
 }
 
 function particle_about_axis(p: V3, e: Emitter, step: number): V3 {
@@ -1703,7 +1703,7 @@ function sky_key(k: number): Rgb {
 	return BLACK;
 }
 function sky_colour_at(down: number): Rgb {
-	const keys: number = toNumber(SKY_KEYS.length);
+	const keys: number = to_number(SKY_KEYS.length);
 	const at: number = clamp01(down) * (keys - 1);
 	const i: number = Math.min(keys - 2, Math.floor(at));
 	const s: number = at - i;

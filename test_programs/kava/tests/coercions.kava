@@ -4,7 +4,7 @@ function f(a: number, b: i64, s: string, xs: number[], words: string[], r: { a: 
   print_line(`${"n=" + a + " b=" + b + " ok=" + true}`);
   print_line(`slot ${a} ${s}`);
   print_line(`${a < 2} ${s < "z"}`);
-  print_line(`${a + toNumber(b) - 1} ${-a} ${+a}`);
+  print_line(`${a + to_number(b) - 1} ${-a} ${+a}`);
   print_line(`${String(a)} ${Number(s)}`);
   print_line(`${Math.floor(a + 0.5)}`);
   print_line(`${s.includes("b")} ${s.index_of("c")}`);

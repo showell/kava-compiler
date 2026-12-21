@@ -197,7 +197,7 @@ a	68	1	3ff0000000000000
 a	68	2	Integer
 n	67	3	Call
 n	69	1	Name
-a	70	1	toNumber
+a	70	1	to_number
 a	70	2	Undeclared
 a	70	3	33	14
 n	69	2	Single
@@ -206,9 +206,9 @@ a	72	1	Negate
 n	72	2	Name
 a	73	1	x
 a	73	2	Local	0	0
-a	73	3	33	24
-a	72	3	33	23
-a	69	3	33	22
+a	73	3	33	25
+a	72	3	33	24
+a	69	3	33	23
 a	67	4	33	12
 a	64	capture	CapturesNothing
 a	64	form	Ordinary

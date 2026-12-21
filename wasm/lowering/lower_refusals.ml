@@ -97,7 +97,7 @@ let array_method_text key =
 
 let text_method_text key count =
   Printf.sprintf
-    "the string method `%s` of %d arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)"
+    "the string method `%s` of %d arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)"
     key count
 
 let rec expression facts own ~at (e : expression) =
@@ -223,16 +223,16 @@ and plain_expression facts own ~at (e : expression) =
       numeric_arguments facts arguments ~what:(Printf.sprintf "`Math.%s` of a value that is not a number or an integer" key) (Some position)
   | Call { callee; position; _ } when Ast.is_print_line callee ->
       refuse "print_line used as a value" (Some position)
-  | Call { callee = Name ((("toNumber" | "toI32" | "toI64" | "wrapI32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+  | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "wrap_i32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a;
       numeric_operand facts a ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" name) (Some position)
-  | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
+  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
       List.iter (fun side -> operand_wanted facts side ~wanted:Integer ~what:(Printf.sprintf "`%s` of a value that is not an integer" name) (Some position)) [ a; b ]
-  | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
+  | Call { callee = Name ("index_of_from", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
-      List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`indexOfFrom` of a value that is not a string" (Some position)) [ s; sought ];
-      numeric_operand facts from ~what:"`indexOfFrom` from a place that is not a number or an integer" (Some position)
+      List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`index_of_from` of a value that is not a string" (Some position)) [ s; sought ];
+      numeric_operand facts from ~what:"`index_of_from` from a place that is not a number or an integer" (Some position)
   | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
       match Global_conversions.called e with
       | Some (Number_of s) ->
@@ -299,7 +299,7 @@ and plain_expression facts own ~at (e : expression) =
              arguments
        | None -> numbers_wanted arguments)
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, positions) ->
       let rec slots expressions positions =
@@ -337,12 +337,12 @@ and plain_expression facts own ~at (e : expression) =
   | Index { receiver; key; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       expression facts own ~at receiver;
       expression facts own ~at key;
-      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"a string's item read at a value that is not an integer (a number's index is written toI32(x))" (Some position)
+      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"a string's item read at a value that is not an integer (a number's index is written to_i32(x))" (Some position)
   | Index { receiver; key; position; _ } ->
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
       expression facts own ~at receiver;
       expression facts own ~at key;
-      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"an array's item read at a value that is not an integer (a number's index is written toI32(x))" (Some position)
+      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"an array's item read at a value that is not an integer (a number's index is written to_i32(x))" (Some position)
   | Null | Undefined -> refuse "null or undefined" at
   | Object_lit (parts, _) ->
       List.iter
@@ -595,7 +595,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
       | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
-      | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ } ->
+      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } ->
           arguments_read arguments
       | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->
           expression receiver;

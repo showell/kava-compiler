@@ -15,13 +15,13 @@ function step(run     , op     )      {
 
 function quarters(places       , program     )      {
   let run      = 1;
-  for (const place of places) run = step(run, divTrunc(program, place) % 4);
+  for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run;
 }
 
 function widened(n     )      {
   let run      = 0;
-  for (let i      = 0; i < n; ++i) run = step(run, toI64(i) % 4);
+  for (let i      = 0; i < n; ++i) run = step(run, to_i64(i) % 4);
   return run;
 }
 
@@ -54,7 +54,7 @@ function passed(f, n) {
 
 function divided(n     )      {
   let total      = 0;
-  for (let i      = 1; i <= n; ++i) total = total + divTrunc(n, i);
+  for (let i      = 1; i <= n; ++i) total = total + div_trunc(n, i);
   return total;
 }
 

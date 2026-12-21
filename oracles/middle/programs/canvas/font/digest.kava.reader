@@ -8,7 +8,7 @@ strip_edits	3	{start=517, end=525, text=""}
 strip_edits	4	{start=543, end=551, text=""}
 strip_edits	5	{start=567, end=575, text=""}
 strip_edits	6	{start=588, end=596, text=""}
-strip_edits	7	{start=1269, end=1275, text=""}
+strip_edits	7	{start=1271, end=1277, text=""}
 checked_edits	14
 checked_edits	0	{start=429, end=435, text=""}
 checked_edits	1	{start=450, end=465, text=""}
@@ -23,7 +23,7 @@ checked_edits	9	{start=567, end=575, text=""}
 checked_edits	10	{start=580, end=580, text=" if (!(typeof order === \"number\")) $kava_fail(\"kava: type order: number failed (digest.kava, line 13)\");"}
 checked_edits	11	{start=588, end=596, text=""}
 checked_edits	12	{start=601, end=601, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 14)\");"}
-checked_edits	13	{start=1269, end=1275, text=""}
+checked_edits	13	{start=1271, end=1277, text=""}
 body_wraps	0
 uses	63
 uses	0	{name="digest_demo", index=1, line=8, column=10, role=Bound, code=Ordinary}
@@ -51,17 +51,17 @@ uses	21	{name="p", index=94, line=20, column=34, role=Read, code=Ordinary}
 uses	22	{name="b", index=96, line=20, column=36, role=Field, code=Ordinary}
 uses	23	{name="p", index=100, line=20, column=45, role=Read, code=Ordinary}
 uses	24	{name="a", index=102, line=20, column=47, role=Field, code=Ordinary}
-uses	25	{name="toNumber", index=106, line=20, column=56, role=Read, code=Ordinary}
-uses	26	{name="p", index=108, line=20, column=65, role=Read, code=Ordinary}
-uses	27	{name="add", index=110, line=20, column=67, role=Field, code=Ordinary}
+uses	25	{name="to_number", index=106, line=20, column=56, role=Read, code=Ordinary}
+uses	26	{name="p", index=108, line=20, column=66, role=Read, code=Ordinary}
+uses	27	{name="add", index=110, line=20, column=68, role=Field, code=Ordinary}
 uses	28	{name="at", index=114, line=21, column=5, role=Updated, code=Ordinary}
 uses	29	{name="order", index=116, line=22, column=3, role=Updated, code=Ordinary}
 uses	30	{name="at", index=118, line=22, column=12, role=Read, code=Ordinary}
-uses	31	{name="toNumber", index=121, line=22, column=18, role=Read, code=Ordinary}
-uses	32	{name="p", index=123, line=22, column=27, role=Read, code=Ordinary}
-uses	33	{name="layer", index=125, line=22, column=29, role=Field, code=Ordinary}
-uses	34	{name="p", index=128, line=22, column=38, role=Read, code=Ordinary}
-uses	35	{name="depth", index=130, line=22, column=40, role=Field, code=Ordinary}
+uses	31	{name="to_number", index=121, line=22, column=18, role=Read, code=Ordinary}
+uses	32	{name="p", index=123, line=22, column=28, role=Read, code=Ordinary}
+uses	33	{name="layer", index=125, line=22, column=30, role=Field, code=Ordinary}
+uses	34	{name="p", index=128, line=22, column=39, role=Read, code=Ordinary}
+uses	35	{name="depth", index=130, line=22, column=41, role=Field, code=Ordinary}
 uses	36	{name="print_line", index=134, line=24, column=2, role=Read, code=Ordinary}
 uses	37	{name="polys", index=139, line=24, column=30, role=Read, code=Ordinary}
 uses	38	{name="length", index=141, line=24, column=36, role=Field, code=Ordinary}

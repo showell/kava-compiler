@@ -2,7 +2,7 @@ kava-proved 1
 traps	5
 trap	0	15	38	Stepped(Increment)	i64
 trap	1	15	52	Indexed	-
-trap	2	15	69	Overflow	i64
+trap	2	15	70	Overflow	i64
 trap	3	15	58	Kept	number
 trap	4	99	11	Indexed	-
 declared-fields	0
@@ -51,8 +51,8 @@ expression	2	15	38	Step	i64
 expression	3	15	49	Binary	number
 expression	4	15	52	Index	number
 expression	5	15	56	Binary	number
-expression	6	15	66	Call	number
-expression	7	15	69	Binary	i64
+expression	6	15	67	Call	number
+expression	7	15	70	Binary	i64
 expression	8	20	11	Member	number
 expression	9	20	17	Binary	number
 expression	10	20	20	Member	number

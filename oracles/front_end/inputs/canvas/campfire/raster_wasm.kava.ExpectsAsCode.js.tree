@@ -141,7 +141,7 @@ a	60	3	30	9
 n	58	init	Initialized
 n	61	1	Call
 n	62	1	Name
-a	63	1	toI64
+a	63	1	to_i64
 a	63	2	Undeclared
 a	63	3	30	18
 n	62	2	Single
@@ -149,13 +149,13 @@ n	64	1	Index
 n	65	1	Name
 a	66	1	stream
 a	66	2	Local	1	0
-a	66	3	30	24
+a	66	3	30	25
 n	65	2	Name
 a	67	1	at
 a	67	2	Local	1	2
-a	67	3	30	31
-a	65	3	30	30
-a	62	3	30	23
+a	67	3	30	32
+a	65	3	30	31
+a	62	3	30	24
 a	58	at	30	9
 n	56	statements	Declare
 a	68	1	Const
@@ -331,7 +331,7 @@ a	129	3	33	83
 n	106	2	Single
 n	134	1	Call
 n	135	1	Name
-a	136	1	toI32
+a	136	1	to_i32
 a	136	2	Undeclared
 a	136	3	33	93
 n	135	2	Single
@@ -339,19 +339,19 @@ n	137	1	Index
 n	138	1	Name
 a	139	1	stream
 a	139	2	Local	1	0
-a	139	3	33	99
+a	139	3	33	100
 n	138	2	Binary
 a	140	1	Add
 n	140	2	Name
 a	141	1	at
 a	141	2	Local	1	2
-a	141	3	33	106
+a	141	3	33	107
 n	140	3	Number
 a	142	1	4014000000000000
 a	142	2	Integer
-a	140	4	33	109
-a	138	3	33	105
-a	135	3	33	98
+a	140	4	33	110
+a	138	3	33	106
+a	135	3	33	99
 a	106	3	33	23
 a	102	3	33	13
 n	56	statements	Expression

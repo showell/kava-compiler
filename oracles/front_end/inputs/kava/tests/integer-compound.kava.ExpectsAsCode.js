@@ -43,5 +43,5 @@ let product      = kept(94906265);
 product *= kept(94906265);
 product -= kept(9007199136250225);
 let mixed      = 6;
-mixed += toI64(kept32(-7));
+mixed += to_i64(kept32(-7));
 print_line(`${product} ${mixed}`);

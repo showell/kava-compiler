@@ -6,7 +6,7 @@ bindings	2
 binding	0	4	12	i32
 binding	1	4	20	i32
 expressions	9
-expression	0	4	50	Call	i32
+expression	0	4	51	Call	i32
 expression	1	5	16	Call	i32
 expression	2	5	17	Unary	i32
 expression	3	5	30	Unary	i32

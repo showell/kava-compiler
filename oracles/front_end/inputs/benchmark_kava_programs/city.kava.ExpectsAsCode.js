@@ -18,8 +18,8 @@
 // compiler knows them before the run. With none, the run is the full size.
 const SIZE      = 10;
 const ROUNDS      = 15000;
-const rounds      = process.argv.length > 2 ? toI32(Number(process.argv[2])) : ROUNDS;
-const size      = process.argv.length > 3 ? toI32(Number(process.argv[3])) : SIZE;
+const rounds      = process.argv.length > 2 ? to_i32(Number(process.argv[2])) : ROUNDS;
+const size      = process.argv.length > 3 ? to_i32(Number(process.argv[3])) : SIZE;
 
 // ── Two tools every stage uses: a seeded random source and a checksum ──
 
@@ -39,7 +39,7 @@ function draw(      random        , n     )      {
 
 function add(      checksum          , values          )       {
   for (const value of values) {
-    for (const ch of value) checksum.sum = (checksum.sum * 31 + toI32(ch.char_code_at(0))) % 1000003;
+    for (const ch of value) checksum.sum = (checksum.sum * 31 + to_i32(ch.char_code_at(0))) % 1000003;
   }
 }
 
@@ -59,7 +59,7 @@ const MARKS           = [",", ".", ";", "!"];
 // The subset has no parseInt, so digits are read one at a time.
 function parseNumber(text        )      {
   let n      = 0;
-  for (const digit of text) n = n * 10 + (toI32(digit.char_code_at(0)) - 48);
+  for (const digit of text) n = n * 10 + (to_i32(digit.char_code_at(0)) - 48);
   return n;
 }
 
@@ -75,7 +75,7 @@ function byDistrictThenAge(     a          ,      b          )      {
 function orderKey(     r          )      {
   let place      = 0;
   while (DISTRICTS[place] !== r.district) ++place;
-  return place * 1099511627776 + toI64(1000 - r.age) * 16777216 + r.id;
+  return place * 1099511627776 + to_i64(1000 - r.age) * 16777216 + r.id;
 }
 
 // The residents' places in `residents`, in order: the records stay where
@@ -83,7 +83,7 @@ function orderKey(     r          )      {
 // changed on both sides").
 function mergeSort(     residents            , items       )        {
   if (items.length <= 1) return items;
-  const middle = divTrunc(items.length, 2);
+  const middle = div_trunc(items.length, 2);
   const left = mergeSort(     residents, items.slice(0, middle));
   const right = mergeSort(     residents, items.slice(middle, items.length));
   const merged        = [];
@@ -349,7 +349,7 @@ function day(seed     , talk         )          {
 
   // ── Stage 4: the shortest walk from city hall to each district ──
 
-  const WIDTH      = 4 + toI32(Math.floor(size / 2));
+  const WIDTH      = 4 + to_i32(Math.floor(size / 2));
       const streets                        = new Map();
       const closed              = new Set();
   for (let y      = 0; y < WIDTH; ++y) {

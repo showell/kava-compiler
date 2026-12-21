@@ -20,27 +20,27 @@ strip_edits	15	{start=925, end=930, text=""}
 strip_edits	16	{start=964, end=969, text=""}
 strip_edits	17	{start=1027, end=1032, text=""}
 strip_edits	18	{start=1078, end=1083, text=""}
-strip_edits	19	{start=1141, end=1146, text=""}
-strip_edits	20	{start=1182, end=1187, text=""}
-strip_edits	21	{start=1260, end=1265, text=""}
-strip_edits	22	{start=1362, end=1367, text=""}
-strip_edits	23	{start=1490, end=1495, text=""}
-strip_edits	24	{start=1615, end=1620, text=""}
-strip_edits	25	{start=1621, end=1626, text=""}
-strip_edits	26	{start=1684, end=1689, text=""}
-strip_edits	27	{start=1697, end=1702, text=""}
-strip_edits	28	{start=1703, end=1708, text=""}
-strip_edits	29	{start=1720, end=1725, text=""}
-strip_edits	30	{start=1743, end=1748, text=""}
-strip_edits	31	{start=1853, end=1858, text=""}
-strip_edits	32	{start=1875, end=1931, text=""}
-strip_edits	33	{start=2037, end=2042, text=""}
-strip_edits	34	{start=2062, end=2067, text=""}
-strip_edits	35	{start=2085, end=2090, text=""}
-strip_edits	36	{start=2152, end=2157, text=""}
-strip_edits	37	{start=2266, end=2271, text=""}
-strip_edits	38	{start=2340, end=2345, text=""}
-strip_edits	39	{start=2540, end=2547, text=""}
+strip_edits	19	{start=1142, end=1147, text=""}
+strip_edits	20	{start=1183, end=1188, text=""}
+strip_edits	21	{start=1261, end=1266, text=""}
+strip_edits	22	{start=1363, end=1368, text=""}
+strip_edits	23	{start=1491, end=1496, text=""}
+strip_edits	24	{start=1616, end=1621, text=""}
+strip_edits	25	{start=1622, end=1627, text=""}
+strip_edits	26	{start=1685, end=1690, text=""}
+strip_edits	27	{start=1698, end=1703, text=""}
+strip_edits	28	{start=1704, end=1709, text=""}
+strip_edits	29	{start=1721, end=1726, text=""}
+strip_edits	30	{start=1744, end=1749, text=""}
+strip_edits	31	{start=1855, end=1860, text=""}
+strip_edits	32	{start=1877, end=1933, text=""}
+strip_edits	33	{start=2039, end=2044, text=""}
+strip_edits	34	{start=2064, end=2069, text=""}
+strip_edits	35	{start=2087, end=2092, text=""}
+strip_edits	36	{start=2154, end=2159, text=""}
+strip_edits	37	{start=2268, end=2273, text=""}
+strip_edits	38	{start=2342, end=2347, text=""}
+strip_edits	39	{start=2542, end=2549, text=""}
 checked_edits	66
 checked_edits	0	{start=515, end=522, text=""}
 checked_edits	1	{start=525, end=530, text=""}
@@ -73,41 +73,41 @@ checked_edits	27	{start=991, end=991, text=" if (!($kava_is_i32(cap))) $kava_fai
 checked_edits	28	{start=1027, end=1032, text=""}
 checked_edits	29	{start=1061, end=1061, text=" if (!($kava_is_i32(newcap))) $kava_fail(\"kava: type newcap: i32 failed (object-sat-push.kava, line 24)\");"}
 checked_edits	30	{start=1078, end=1083, text=""}
-checked_edits	31	{start=1105, end=1105, text=" if (!($kava_is_i32(newofs))) $kava_fail(\"kava: type newofs: i32 failed (object-sat-push.kava, line 25)\");"}
-checked_edits	32	{start=1141, end=1146, text=""}
-checked_edits	33	{start=1165, end=1165, text=" if (!($kava_is_i32(oldofs))) $kava_fail(\"kava: type oldofs: i32 failed (object-sat-push.kava, line 27)\");"}
-checked_edits	34	{start=1182, end=1187, text=""}
-checked_edits	35	{start=1260, end=1265, text=""}
-checked_edits	36	{start=1362, end=1367, text=""}
-checked_edits	37	{start=1490, end=1495, text=""}
-checked_edits	38	{start=1522, end=1522, text=" if (!($kava_is_i32(j))) $kava_fail(\"kava: type j: i32 failed (object-sat-push.kava, line 36)\");"}
-checked_edits	39	{start=1615, end=1620, text=""}
-checked_edits	40	{start=1621, end=1626, text=""}
-checked_edits	41	{start=1631, end=1637, text="{ const result ="}
-checked_edits	42	{start=1663, end=1663, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-sat-push.kava, line 41)\"); return result; }"}
-checked_edits	43	{start=1684, end=1689, text=""}
-checked_edits	44	{start=1697, end=1702, text=""}
-checked_edits	45	{start=1703, end=1708, text=""}
-checked_edits	46	{start=1720, end=1725, text=""}
-checked_edits	47	{start=1730, end=1730, text=" if (!($kava_is_i32(out))) $kava_fail(\"kava: type out: i32 failed (object-sat-push.kava, line 45)\");"}
-checked_edits	48	{start=1743, end=1748, text=""}
-checked_edits	49	{start=1809, end=1815, text="{ const result ="}
-checked_edits	50	{start=1820, end=1820, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-sat-push.kava, line 44)\"); return result; }"}
-checked_edits	51	{start=1853, end=1858, text=""}
-checked_edits	52	{start=1864, end=1864, text=" if (!($kava_is_i32(lits))) $kava_fail(\"kava: type lits: i32 failed (object-sat-push.kava, line 50)\");"}
-checked_edits	53	{start=1875, end=1931, text=""}
-checked_edits	54	{start=2026, end=2026, text=" if (!(($kava_is_record(st, [\"pool\", \"wofs\", \"wlen\", \"wcap\"]) && (Array.isArray(st.pool) && st.pool.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wofs) && st.wofs.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wlen) && st.wlen.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wcap) && st.wcap.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type st: { pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] } failed (object-sat-push.kava, line 51)\");"}
-checked_edits	55	{start=2037, end=2042, text=""}
-checked_edits	56	{start=2050, end=2050, text=" if (!($kava_is_i32(seed))) $kava_fail(\"kava: type seed: i32 failed (object-sat-push.kava, line 52)\");"}
-checked_edits	57	{start=2062, end=2067, text=""}
-checked_edits	58	{start=2072, end=2072, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (object-sat-push.kava, line 53)\");"}
-checked_edits	59	{start=2085, end=2090, text=""}
-checked_edits	60	{start=2152, end=2157, text=""}
-checked_edits	61	{start=2266, end=2271, text=""}
-checked_edits	62	{start=2340, end=2345, text=""}
-checked_edits	63	{start=2372, end=2372, text=" if (!($kava_is_i32(gone))) $kava_fail(\"kava: type gone: i32 failed (object-sat-push.kava, line 63)\");"}
-checked_edits	64	{start=2540, end=2547, text=""}
-checked_edits	65	{start=2558, end=2558, text=" if (!((Array.isArray(pool) && pool.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type pool: i32[] failed (object-sat-push.kava, line 67)\");"}
+checked_edits	31	{start=1106, end=1106, text=" if (!($kava_is_i32(newofs))) $kava_fail(\"kava: type newofs: i32 failed (object-sat-push.kava, line 25)\");"}
+checked_edits	32	{start=1142, end=1147, text=""}
+checked_edits	33	{start=1166, end=1166, text=" if (!($kava_is_i32(oldofs))) $kava_fail(\"kava: type oldofs: i32 failed (object-sat-push.kava, line 27)\");"}
+checked_edits	34	{start=1183, end=1188, text=""}
+checked_edits	35	{start=1261, end=1266, text=""}
+checked_edits	36	{start=1363, end=1368, text=""}
+checked_edits	37	{start=1491, end=1496, text=""}
+checked_edits	38	{start=1523, end=1523, text=" if (!($kava_is_i32(j))) $kava_fail(\"kava: type j: i32 failed (object-sat-push.kava, line 36)\");"}
+checked_edits	39	{start=1616, end=1621, text=""}
+checked_edits	40	{start=1622, end=1627, text=""}
+checked_edits	41	{start=1632, end=1638, text="{ const result ="}
+checked_edits	42	{start=1664, end=1664, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-sat-push.kava, line 41)\"); return result; }"}
+checked_edits	43	{start=1685, end=1690, text=""}
+checked_edits	44	{start=1698, end=1703, text=""}
+checked_edits	45	{start=1704, end=1709, text=""}
+checked_edits	46	{start=1721, end=1726, text=""}
+checked_edits	47	{start=1731, end=1731, text=" if (!($kava_is_i32(out))) $kava_fail(\"kava: type out: i32 failed (object-sat-push.kava, line 45)\");"}
+checked_edits	48	{start=1744, end=1749, text=""}
+checked_edits	49	{start=1811, end=1817, text="{ const result ="}
+checked_edits	50	{start=1822, end=1822, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-sat-push.kava, line 44)\"); return result; }"}
+checked_edits	51	{start=1855, end=1860, text=""}
+checked_edits	52	{start=1866, end=1866, text=" if (!($kava_is_i32(lits))) $kava_fail(\"kava: type lits: i32 failed (object-sat-push.kava, line 50)\");"}
+checked_edits	53	{start=1877, end=1933, text=""}
+checked_edits	54	{start=2028, end=2028, text=" if (!(($kava_is_record(st, [\"pool\", \"wofs\", \"wlen\", \"wcap\"]) && (Array.isArray(st.pool) && st.pool.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wofs) && st.wofs.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wlen) && st.wlen.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(st.wcap) && st.wcap.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type st: { pool: i32[], wofs: i32[], wlen: i32[], wcap: i32[] } failed (object-sat-push.kava, line 51)\");"}
+checked_edits	55	{start=2039, end=2044, text=""}
+checked_edits	56	{start=2052, end=2052, text=" if (!($kava_is_i32(seed))) $kava_fail(\"kava: type seed: i32 failed (object-sat-push.kava, line 52)\");"}
+checked_edits	57	{start=2064, end=2069, text=""}
+checked_edits	58	{start=2074, end=2074, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (object-sat-push.kava, line 53)\");"}
+checked_edits	59	{start=2087, end=2092, text=""}
+checked_edits	60	{start=2154, end=2159, text=""}
+checked_edits	61	{start=2268, end=2273, text=""}
+checked_edits	62	{start=2342, end=2347, text=""}
+checked_edits	63	{start=2374, end=2374, text=" if (!($kava_is_i32(gone))) $kava_fail(\"kava: type gone: i32 failed (object-sat-push.kava, line 63)\");"}
+checked_edits	64	{start=2542, end=2549, text=""}
+checked_edits	65	{start=2560, end=2560, text=" if (!((Array.isArray(pool) && pool.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type pool: i32[] failed (object-sat-push.kava, line 67)\");"}
 body_wraps	0
 uses	207
 uses	0	{name="item", index=1, line=9, column=10, role=Bound, code=Ordinary}
@@ -158,9 +158,9 @@ uses	44	{name="newcap", index=196, line=24, column=11, role=Bound, code=Ordinary
 uses	45	{name="cap", index=202, line=24, column=29, role=Read, code=Ordinary}
 uses	46	{name="cap", index=208, line=24, column=43, role=Read, code=Ordinary}
 uses	47	{name="newofs", index=213, line=25, column=11, role=Bound, code=Ordinary}
-uses	48	{name="toI32", index=217, line=25, column=25, role=Read, code=Ordinary}
-uses	49	{name="pool", index=219, line=25, column=31, role=Read, code=Ordinary}
-uses	50	{name="length", index=221, line=25, column=36, role=Field, code=Ordinary}
+uses	48	{name="to_i32", index=217, line=25, column=25, role=Read, code=Ordinary}
+uses	49	{name="pool", index=219, line=25, column=32, role=Read, code=Ordinary}
+uses	50	{name="length", index=221, line=25, column=37, role=Field, code=Ordinary}
 uses	51	{name="n", index=226, line=26, column=9, role=Read, code=Ordinary}
 uses	52	{name="oldofs", index=232, line=27, column=13, role=Bound, code=Ordinary}
 uses	53	{name="item", index=236, line=27, column=27, role=Read, code=Ordinary}
@@ -231,9 +231,9 @@ uses	117	{name="i", index=458, line=46, column=24, role=Read, code=Ordinary}
 uses	118	{name="places", index=460, line=46, column=28, role=Read, code=Ordinary}
 uses	119	{name="i", index=463, line=46, column=38, role=Updated, code=Ordinary}
 uses	120	{name="out", index=465, line=46, column=41, role=Assigned, code=Ordinary}
-uses	121	{name="divTrunc", index=467, line=46, column=47, role=Read, code=Ordinary}
-uses	122	{name="out", index=469, line=46, column=56, role=Read, code=Ordinary}
-uses	123	{name="out", index=472, line=46, column=63, role=Read, code=Ordinary}
+uses	121	{name="div_trunc", index=467, line=46, column=47, role=Read, code=Ordinary}
+uses	122	{name="out", index=469, line=46, column=57, role=Read, code=Ordinary}
+uses	123	{name="out", index=472, line=46, column=64, role=Read, code=Ordinary}
 uses	124	{name="out", index=481, line=47, column=10, role=Read, code=Ordinary}
 uses	125	{name="main", index=485, line=49, column=10, role=Bound, code=Ordinary}
 uses	126	{name="lits", index=490, line=50, column=9, role=Bound, code=Ordinary}
@@ -302,18 +302,18 @@ uses	188	{name="total", index=755, line=68, column=5, role=Assigned, code=Ordina
 uses	189	{name="total", index=758, line=68, column=14, role=Read, code=Ordinary}
 uses	190	{name="pool", index=760, line=68, column=22, role=Read, code=Ordinary}
 uses	191	{name="length", index=762, line=68, column=27, role=Field, code=Ordinary}
-uses	192	{name="toI64", index=764, line=68, column=36, role=Read, code=Ordinary}
-uses	193	{name="item", index=766, line=68, column=42, role=Read, code=Ordinary}
-uses	194	{name="pool", index=768, line=68, column=47, role=Read, code=Ordinary}
-uses	195	{name="toI32", index=770, line=68, column=53, role=Read, code=Ordinary}
-uses	196	{name="pool", index=772, line=68, column=59, role=Read, code=Ordinary}
-uses	197	{name="length", index=774, line=68, column=64, role=Field, code=Ordinary}
-uses	198	{name="toI64", index=781, line=68, column=80, role=Read, code=Ordinary}
-uses	199	{name="item", index=783, line=68, column=86, role=Read, code=Ordinary}
-uses	200	{name="st", index=785, line=68, column=91, role=Read, code=Ordinary}
-uses	201	{name="wlen", index=787, line=68, column=94, role=Field, code=Ordinary}
-uses	202	{name="seed", index=789, line=68, column=100, role=Read, code=Ordinary}
-uses	203	{name="lits", index=791, line=68, column=107, role=Read, code=Ordinary}
+uses	192	{name="to_i64", index=764, line=68, column=36, role=Read, code=Ordinary}
+uses	193	{name="item", index=766, line=68, column=43, role=Read, code=Ordinary}
+uses	194	{name="pool", index=768, line=68, column=48, role=Read, code=Ordinary}
+uses	195	{name="to_i32", index=770, line=68, column=54, role=Read, code=Ordinary}
+uses	196	{name="pool", index=772, line=68, column=61, role=Read, code=Ordinary}
+uses	197	{name="length", index=774, line=68, column=66, role=Field, code=Ordinary}
+uses	198	{name="to_i64", index=781, line=68, column=82, role=Read, code=Ordinary}
+uses	199	{name="item", index=783, line=68, column=89, role=Read, code=Ordinary}
+uses	200	{name="st", index=785, line=68, column=94, role=Read, code=Ordinary}
+uses	201	{name="wlen", index=787, line=68, column=97, role=Field, code=Ordinary}
+uses	202	{name="seed", index=789, line=68, column=103, role=Read, code=Ordinary}
+uses	203	{name="lits", index=791, line=68, column=110, role=Read, code=Ordinary}
 uses	204	{name="print_line", index=799, line=70, column=3, role=Read, code=Ordinary}
 uses	205	{name="total", index=802, line=70, column=17, role=Read, code=Ordinary}
 uses	206	{name="main", index=807, line=72, column=1, role=Read, code=Ordinary}

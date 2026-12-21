@@ -1,10 +1,10 @@
 kava-proved 1
 traps	11
 trap	0	12	48	Divided	i64
-trap	1	12	73	Remainder	i64
+trap	1	12	74	Remainder	i64
 trap	2	12	45	Overflow	i64
 trap	3	18	47	Kept	i64
-trap	4	18	60	Overflow	i64
+trap	4	18	61	Overflow	i64
 trap	5	18	45	Overflow	i64
 trap	6	24	12	Overflow	i64
 trap	7	28	19	Overflow	i64
@@ -33,19 +33,19 @@ binding	16	43	7	Items(i64)
 binding	17	44	7	Items(i64)
 expressions	36
 expression	0	12	45	Binary	i64
-expression	1	12	56	Call	i64
-expression	2	12	73	Binary	i64
+expression	1	12	57	Call	i64
+expression	2	12	74	Binary	i64
 expression	3	18	45	Binary	i64
-expression	4	18	52	Call	i64
-expression	5	18	60	Binary	i64
+expression	4	18	53	Call	i64
+expression	5	18	61	Binary	i64
 expression	6	24	12	Binary	i64
 expression	7	28	15	Call	i64
 expression	8	28	19	Binary	i64
 expression	9	33	45	Binary	i64
 expression	10	33	52	Call	i64
 expression	11	39	45	Binary	i64
-expression	12	39	55	Call	i64
-expression	13	39	65	Binary	boolean
+expression	12	39	56	Call	i64
+expression	13	39	66	Binary	boolean
 expression	14	43	23	ArrayLit	Items(i64)
 expression	15	44	22	ArrayLit	Items(i64)
 expression	16	45	24	Call	i64

@@ -340,15 +340,15 @@ a	111	1	3ff0000000000000
 a	111	2	Integer
 n	110	3	Call
 n	112	1	Name
-a	113	1	toNumber
+a	113	1	to_number
 a	113	2	Undeclared
 a	113	3	19	19
 n	112	2	Single
 n	114	1	Name
 a	115	1	zero
 a	115	2	Local	0	2
-a	115	3	19	28
-a	112	3	19	27
+a	115	3	19	29
+a	112	3	19	28
 a	110	4	19	17
 n	109	2	Binary
 a	116	1	Divide
@@ -357,44 +357,44 @@ a	117	1	Negate
 n	117	2	Number
 a	118	1	3ff0000000000000
 a	118	2	Integer
-a	117	3	19	37
+a	117	3	19	38
 n	116	3	Call
 n	119	1	Name
-a	120	1	toNumber
+a	120	1	to_number
 a	120	2	Undeclared
-a	120	3	19	42
+a	120	3	19	43
 n	119	2	Single
 n	121	1	Name
 a	122	1	zero
 a	122	2	Local	0	2
-a	122	3	19	51
-a	119	3	19	50
-a	116	4	19	40
+a	122	3	19	53
+a	119	3	19	52
+a	116	4	19	41
 n	109	2	Binary
 a	123	1	Divide
 n	123	2	Call
 n	124	1	Name
-a	125	1	toNumber
+a	125	1	to_number
 a	125	2	Undeclared
-a	125	3	19	60
+a	125	3	19	62
 n	124	2	Single
 n	126	1	Name
 a	127	1	zero
 a	127	2	Local	0	2
-a	127	3	19	69
-a	124	3	19	68
+a	127	3	19	72
+a	124	3	19	71
 n	123	3	Call
 n	128	1	Name
-a	129	1	toNumber
+a	129	1	to_number
 a	129	2	Undeclared
-a	129	3	19	77
+a	129	3	19	80
 n	128	2	Single
 n	130	1	Name
 a	131	1	zero
 a	131	2	Local	0	2
-a	131	3	19	86
-a	128	3	19	85
-a	123	4	19	75
+a	131	3	19	90
+a	128	3	19	89
+a	123	4	19	78
 n	109	2	Binary
 a	132	1	Divide
 n	132	2	Number
@@ -403,11 +403,11 @@ a	133	2	Integer
 n	132	3	Number
 a	134	1	4000000000000000
 a	134	2	Integer
-a	132	4	19	97
+a	132	4	19	101
 a	109	3	19	13
-a	109	3	19	35
-a	109	3	19	58
-a	109	3	19	93
+a	109	3	19	36
+a	109	3	19	60
+a	109	3	19	97
 a	106	3	19	11
 n	1	statements	Declare
 a	135	1	Let

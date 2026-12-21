@@ -3,15 +3,15 @@ file	"conversion-edges.kava"
 strip_edits	5
 strip_edits	0	{start=382, end=390, text=""}
 strip_edits	1	{start=391, end=397, text=""}
-strip_edits	2	{start=504, end=512, text=""}
-strip_edits	3	{start=515, end=520, text=""}
-strip_edits	4	{start=521, end=527, text=""}
+strip_edits	2	{start=506, end=514, text=""}
+strip_edits	3	{start=517, end=522, text=""}
+strip_edits	4	{start=523, end=529, text=""}
 checked_edits	5
 checked_edits	0	{start=382, end=390, text=""}
 checked_edits	1	{start=391, end=397, text=""}
-checked_edits	2	{start=504, end=512, text=""}
-checked_edits	3	{start=515, end=520, text=""}
-checked_edits	4	{start=521, end=527, text=""}
+checked_edits	2	{start=506, end=514, text=""}
+checked_edits	3	{start=517, end=522, text=""}
+checked_edits	4	{start=523, end=529, text=""}
 body_wraps	0
 uses	38
 uses	0	{name="whole", index=1, line=6, column=10, role=Bound, code=Ordinary}
@@ -20,20 +20,20 @@ uses	2	{name="print_line", index=10, line=7, column=3, role=Read, code=Ordinary}
 uses	3	{name="s", index=15, line=7, column=23, role=Read, code=Ordinary}
 uses	4	{name="Number", index=19, line=7, column=34, role=Read, code=Ordinary}
 uses	5	{name="s", index=21, line=7, column=41, role=Read, code=Ordinary}
-uses	6	{name="isNaN", index=24, line=7, column=47, role=Read, code=Ordinary}
-uses	7	{name="Number", index=26, line=7, column=53, role=Read, code=Ordinary}
-uses	8	{name="s", index=28, line=7, column=60, role=Read, code=Ordinary}
-uses	9	{name="parseInt", index=32, line=7, column=67, role=Read, code=Ordinary}
-uses	10	{name="s", index=34, line=7, column=76, role=Read, code=Ordinary}
+uses	6	{name="is_nan", index=24, line=7, column=47, role=Read, code=Ordinary}
+uses	7	{name="Number", index=26, line=7, column=54, role=Read, code=Ordinary}
+uses	8	{name="s", index=28, line=7, column=61, role=Read, code=Ordinary}
+uses	9	{name="parse_int", index=32, line=7, column=68, role=Read, code=Ordinary}
+uses	10	{name="s", index=34, line=7, column=78, role=Read, code=Ordinary}
 uses	11	{name="radix", index=43, line=9, column=10, role=Bound, code=Ordinary}
 uses	12	{name="s", index=45, line=9, column=16, role=Bound, code=Ordinary}
 uses	13	{name="r", index=49, line=9, column=27, role=Bound, code=Ordinary}
 uses	14	{name="print_line", index=56, line=10, column=3, role=Read, code=Ordinary}
 uses	15	{name="s", index=61, line=10, column=23, role=Read, code=Ordinary}
 uses	16	{name="r", index=65, line=10, column=37, role=Read, code=Ordinary}
-uses	17	{name="parseInt", index=67, line=10, column=42, role=Read, code=Ordinary}
-uses	18	{name="s", index=69, line=10, column=51, role=Read, code=Ordinary}
-uses	19	{name="r", index=71, line=10, column=54, role=Read, code=Ordinary}
+uses	17	{name="parse_int", index=67, line=10, column=42, role=Read, code=Ordinary}
+uses	18	{name="s", index=69, line=10, column=52, role=Read, code=Ordinary}
+uses	19	{name="r", index=71, line=10, column=55, role=Read, code=Ordinary}
 uses	20	{name="whole", index=77, line=12, column=1, role=Read, code=Ordinary}
 uses	21	{name="whole", index=82, line=13, column=1, role=Read, code=Ordinary}
 uses	22	{name="whole", index=87, line=14, column=1, role=Read, code=Ordinary}

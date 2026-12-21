@@ -2,7 +2,7 @@
 // same slots that shares its `idiv` (x86/roc/TypedLowering.roc,
 // `shared_remainder`): the trap is the quotient's, as checked mode's is.
 function split(a     , b     )         {
-  const q      = divTrunc(a, b);
+  const q      = div_trunc(a, b);
   const r      = a % b;
   return q + " " + r;
 }

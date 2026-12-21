@@ -116,7 +116,7 @@ a	45	3	22	30
 a	43	4	22	28
 n	42	3	Call
 n	46	1	Name
-a	47	1	toNumber
+a	47	1	to_number
 a	47	2	Undeclared
 a	47	3	22	34
 n	46	2	Single
@@ -124,10 +124,10 @@ n	48	1	Member
 n	49	1	Name
 a	50	1	scratch
 a	50	2	Local	0	1
-a	50	3	22	43
+a	50	3	22	44
 a	49	2	length
-a	49	3	22	50
-a	46	3	22	42
+a	49	3	22	51
+a	46	3	22	43
 a	42	4	22	32
 a	38	at	22	9
 n	27	statements	Return
@@ -271,7 +271,7 @@ a	104	3	33	9
 n	103	2	Single
 n	106	1	Call
 n	107	1	Name
-a	108	1	toNumber
+a	108	1	to_number
 a	108	2	Undeclared
 a	108	3	33	15
 n	107	2	Single
@@ -279,10 +279,10 @@ n	109	1	Member
 n	110	1	Name
 a	111	1	freed
 a	111	2	Local	0	0
-a	111	3	33	24
+a	111	3	33	25
 a	110	2	length
-a	110	3	33	29
-a	107	3	33	23
+a	110	3	33	30
+a	107	3	33	24
 a	103	3	33	14
 n	78	scoping	Scoped
 a	112	1	freed
@@ -368,7 +368,7 @@ a	138	names	s
 n	138	statements	Return
 n	140	1	Call
 n	141	1	Name
-a	142	1	toNumber
+a	142	1	to_number
 a	142	2	Undeclared
 a	142	3	45	10
 n	141	2	Single
@@ -376,10 +376,10 @@ n	143	1	Member
 n	144	1	Name
 a	145	1	s
 a	145	2	Local	0	0
-a	145	3	45	19
+a	145	3	45	20
 a	144	2	length
-a	144	3	45	20
-a	141	3	45	18
+a	144	3	45	21
+a	141	3	45	19
 a	138	capture	CapturesNothing
 a	138	form	Ordinary
 a	138	at	44	1
@@ -700,7 +700,7 @@ a	276	2	Local	0	0
 a	276	3	67	14
 n	275	3	Call
 n	277	1	Name
-a	278	1	toNumber
+a	278	1	to_number
 a	278	2	Undeclared
 a	278	3	67	18
 n	277	2	Single
@@ -708,10 +708,10 @@ n	279	1	Member
 n	280	1	Name
 a	281	1	churn
 a	281	2	Local	0	1
-a	281	3	67	27
+a	281	3	67	28
 a	280	2	length
-a	280	3	67	32
-a	277	3	67	26
+a	280	3	67	33
+a	277	3	67	27
 a	275	4	67	16
 a	271	3	67	13
 n	251	scoping	Scoped
@@ -859,7 +859,7 @@ n	338	1	Binary
 a	339	1	Greater
 n	339	2	Call
 n	340	1	Name
-a	341	1	toNumber
+a	341	1	to_number
 a	341	2	Undeclared
 a	341	3	80	10
 n	340	2	Single
@@ -867,14 +867,14 @@ n	342	1	Member
 n	343	1	Name
 a	344	1	churn
 a	344	2	Local	0	0
-a	344	3	80	19
+a	344	3	80	20
 a	343	2	length
-a	343	3	80	24
-a	340	3	80	18
+a	343	3	80	25
+a	340	3	80	19
 n	339	3	Number
 a	345	1	4000000000000000
 a	345	2	Integer
-a	339	4	80	33
+a	339	4	80	34
 n	338	2	Text
 a	346	1	
 n	338	3	Text
@@ -1015,7 +1015,7 @@ n	401	1	Binary
 a	402	1	Greater
 n	402	2	Call
 n	403	1	Name
-a	404	1	toNumber
+a	404	1	to_number
 a	404	2	Undeclared
 a	404	3	92	10
 n	403	2	Single
@@ -1023,14 +1023,14 @@ n	405	1	Member
 n	406	1	Name
 a	407	1	churn
 a	407	2	Local	0	0
-a	407	3	92	19
+a	407	3	92	20
 a	406	2	length
-a	406	3	92	24
-a	403	3	92	18
+a	406	3	92	25
+a	403	3	92	19
 n	402	3	Number
 a	408	1	4000000000000000
 a	408	2	Integer
-a	402	4	92	33
+a	402	4	92	34
 n	401	2	Text
 a	409	1	
 n	401	3	Text
@@ -1693,7 +1693,7 @@ a	675	3	138	9
 n	674	2	Single
 n	677	1	Call
 n	678	1	Name
-a	679	1	toNumber
+a	679	1	to_number
 a	679	2	Undeclared
 a	679	3	138	15
 n	678	2	Single
@@ -1701,10 +1701,10 @@ n	680	1	Member
 n	681	1	Name
 a	682	1	t
 a	682	2	Local	0	0
-a	682	3	138	24
+a	682	3	138	25
 a	681	2	length
-a	681	3	138	25
-a	678	3	138	23
+a	681	3	138	26
+a	678	3	138	24
 a	674	3	138	14
 n	658	statements	Expression
 n	683	1	Assign
@@ -1906,7 +1906,7 @@ a	757	3	152	9
 n	756	2	Single
 n	759	1	Call
 n	760	1	Name
-a	761	1	toNumber
+a	761	1	to_number
 a	761	2	Undeclared
 a	761	3	152	15
 n	760	2	Single
@@ -1914,10 +1914,10 @@ n	762	1	Member
 n	763	1	Name
 a	764	1	last
 a	764	2	Local	1	2
-a	764	3	152	24
+a	764	3	152	25
 a	763	2	length
-a	763	3	152	28
-a	760	3	152	23
+a	763	3	152	29
+a	760	3	152	24
 a	756	3	152	14
 n	742	statements	If
 n	765	1	Binary
@@ -2079,7 +2079,7 @@ a	824	3	162	25
 a	822	4	162	17
 n	821	3	Call
 n	832	1	Name
-a	833	1	toNumber
+a	833	1	to_number
 a	833	2	Undeclared
 a	833	3	162	42
 n	832	2	Single
@@ -2088,16 +2088,16 @@ n	835	1	Call
 n	836	1	Name
 a	837	1	returned
 a	837	2	Local	1	1
-a	837	3	162	51
+a	837	3	162	52
 n	836	2	Single
 n	838	1	Name
 a	839	1	i
 a	839	2	Local	0	0
-a	839	3	162	60
-a	836	3	162	59
+a	839	3	162	61
+a	836	3	162	60
 a	835	2	length
-a	835	3	162	62
-a	832	3	162	50
+a	835	3	162	63
+a	832	3	162	51
 a	821	4	162	40
 a	819	4	162	3
 n	817	scoping	Unscoped

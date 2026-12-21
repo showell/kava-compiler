@@ -109,7 +109,7 @@ function runtime(n) {
     text = text + "x";
     s = s + out.length * 0.25;
   }
-  return Math.floor(s * 4) + toNumber(text.length);
+  return Math.floor(s * 4) + to_number(text.length);
 }
 
 // Doubles live while the runtime calls back into the program, whose

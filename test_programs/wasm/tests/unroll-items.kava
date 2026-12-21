@@ -5,7 +5,7 @@
 // literal). Each prints what the loop would, in order.
 function walk(xs: i64[], n: i64): i64 {
   let s: i64 = 0;
-  for (const x of xs) s = s * 10 + divTrunc(n, x) % 10;
+  for (const x of xs) s = s * 10 + div_trunc(n, x) % 10;
   return s;
 }
 function main(): void {
@@ -16,7 +16,7 @@ function main(): void {
   const nine: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   const grown: i64[] = [1, 2];
   let t: i64 = 0;
-  for (const p of ps) t = t * 4 + divTrunc(3000, p) % 4;
+  for (const p of ps) t = t * 4 + div_trunc(3000, p) % 4;
   print_line(`${t}`);
   let u: i32 = 0;
   for (const k of small) u = u * 3 + k;

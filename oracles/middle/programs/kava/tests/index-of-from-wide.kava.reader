@@ -2,37 +2,37 @@ kava-reader 1
 file	"index-of-from-wide.kava"
 strip_edits	3
 strip_edits	0	{start=301, end=309, text=""}
-strip_edits	1	{start=572, end=580, text=""}
-strip_edits	2	{start=597, end=602, text=""}
+strip_edits	1	{start=586, end=594, text=""}
+strip_edits	2	{start=611, end=616, text=""}
 checked_edits	5
 checked_edits	0	{start=301, end=309, text=""}
 checked_edits	1	{start=329, end=329, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (index-of-from-wide.kava, line 5)\");"}
-checked_edits	2	{start=572, end=580, text=""}
-checked_edits	3	{start=586, end=586, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (index-of-from-wide.kava, line 8)\");"}
-checked_edits	4	{start=597, end=602, text=""}
+checked_edits	2	{start=586, end=594, text=""}
+checked_edits	3	{start=600, end=600, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (index-of-from-wide.kava, line 8)\");"}
+checked_edits	4	{start=611, end=616, text=""}
 body_wraps	0
 uses	33
 uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=6, column=1, role=Read, code=Ordinary}
-uses	2	{name="indexOfFrom", index=10, line=6, column=15, role=Read, code=Ordinary}
-uses	3	{name="t", index=12, line=6, column=27, role=Read, code=Ordinary}
-uses	4	{name="indexOfFrom", index=19, line=6, column=43, role=Read, code=Ordinary}
-uses	5	{name="t", index=21, line=6, column=55, role=Read, code=Ordinary}
-uses	6	{name="indexOfFrom", index=28, line=6, column=71, role=Read, code=Ordinary}
-uses	7	{name="t", index=30, line=6, column=83, role=Read, code=Ordinary}
-uses	8	{name="indexOfFrom", index=37, line=6, column=97, role=Read, code=Ordinary}
-uses	9	{name="t", index=39, line=6, column=109, role=Read, code=Ordinary}
+uses	2	{name="index_of_from", index=10, line=6, column=15, role=Read, code=Ordinary}
+uses	3	{name="t", index=12, line=6, column=29, role=Read, code=Ordinary}
+uses	4	{name="index_of_from", index=19, line=6, column=45, role=Read, code=Ordinary}
+uses	5	{name="t", index=21, line=6, column=59, role=Read, code=Ordinary}
+uses	6	{name="index_of_from", index=28, line=6, column=75, role=Read, code=Ordinary}
+uses	7	{name="t", index=30, line=6, column=89, role=Read, code=Ordinary}
+uses	8	{name="index_of_from", index=37, line=6, column=103, role=Read, code=Ordinary}
+uses	9	{name="t", index=39, line=6, column=117, role=Read, code=Ordinary}
 uses	10	{name="print_line", index=48, line=7, column=1, role=Read, code=Ordinary}
-uses	11	{name="indexOfFrom", index=51, line=7, column=15, role=Read, code=Ordinary}
-uses	12	{name="t", index=53, line=7, column=27, role=Read, code=Ordinary}
-uses	13	{name="indexOfFrom", index=60, line=7, column=41, role=Read, code=Ordinary}
-uses	14	{name="t", index=62, line=7, column=53, role=Read, code=Ordinary}
-uses	15	{name="t", index=66, line=7, column=63, role=Read, code=Ordinary}
-uses	16	{name="length", index=68, line=7, column=65, role=Field, code=Ordinary}
-uses	17	{name="indexOfFrom", index=71, line=7, column=76, role=Read, code=Ordinary}
-uses	18	{name="t", index=73, line=7, column=88, role=Read, code=Ordinary}
-uses	19	{name="t", index=77, line=7, column=95, role=Read, code=Ordinary}
-uses	20	{name="length", index=79, line=7, column=97, role=Field, code=Ordinary}
+uses	11	{name="index_of_from", index=51, line=7, column=15, role=Read, code=Ordinary}
+uses	12	{name="t", index=53, line=7, column=29, role=Read, code=Ordinary}
+uses	13	{name="index_of_from", index=60, line=7, column=43, role=Read, code=Ordinary}
+uses	14	{name="t", index=62, line=7, column=57, role=Read, code=Ordinary}
+uses	15	{name="t", index=66, line=7, column=67, role=Read, code=Ordinary}
+uses	16	{name="length", index=68, line=7, column=69, role=Field, code=Ordinary}
+uses	17	{name="index_of_from", index=71, line=7, column=80, role=Read, code=Ordinary}
+uses	18	{name="t", index=73, line=7, column=94, role=Read, code=Ordinary}
+uses	19	{name="t", index=77, line=7, column=101, role=Read, code=Ordinary}
+uses	20	{name="length", index=79, line=7, column=103, role=Field, code=Ordinary}
 uses	21	{name="line", index=85, line=8, column=5, role=Bound, code=Ordinary}
 uses	22	{name="i", index=94, line=9, column=10, role=Bound, code=Ordinary}
 uses	23	{name="i", index=101, line=9, column=23, role=Read, code=Ordinary}
@@ -40,9 +40,9 @@ uses	24	{name="i", index=106, line=9, column=33, role=Updated, code=Ordinary}
 uses	25	{name="line", index=108, line=9, column=36, role=Assigned, code=Ordinary}
 uses	26	{name="line", index=110, line=9, column=43, role=Read, code=Ordinary}
 uses	27	{name="i", index=112, line=9, column=50, role=Read, code=Ordinary}
-uses	28	{name="indexOfFrom", index=116, line=9, column=60, role=Read, code=Ordinary}
-uses	29	{name="t", index=118, line=9, column=72, role=Read, code=Ordinary}
-uses	30	{name="i", index=122, line=9, column=82, role=Read, code=Ordinary}
+uses	28	{name="index_of_from", index=116, line=9, column=60, role=Read, code=Ordinary}
+uses	29	{name="t", index=118, line=9, column=74, role=Read, code=Ordinary}
+uses	30	{name="i", index=122, line=9, column=84, role=Read, code=Ordinary}
 uses	31	{name="print_line", index=127, line=10, column=1, role=Read, code=Ordinary}
 uses	32	{name="line", index=129, line=10, column=12, role=Read, code=Ordinary}
 constants	1

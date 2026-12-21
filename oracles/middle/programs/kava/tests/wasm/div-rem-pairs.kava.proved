@@ -73,39 +73,39 @@ binding	31	44	12	i64
 binding	32	45	11	i64
 binding	33	46	11	i64
 expressions	111
-expression	0	7	26	Call	i64
+expression	0	7	27	Call	i64
 expression	1	8	20	Binary	i64
 expression	2	9	12	Binary	i64
 expression	3	9	19	Binary	i64
 expression	4	12	20	Binary	i64
-expression	5	13	26	Call	i64
+expression	5	13	27	Call	i64
 expression	6	14	12	Binary	i64
 expression	7	14	19	Binary	i64
-expression	8	17	26	Call	i64
+expression	8	17	27	Call	i64
 expression	9	18	20	Binary	i64
 expression	10	19	12	Binary	i64
 expression	11	19	19	Binary	i64
 expression	12	22	20	Binary	i64
-expression	13	23	26	Call	i64
+expression	13	23	27	Call	i64
 expression	14	24	12	Binary	i64
 expression	15	24	19	Binary	i64
-expression	16	27	26	Call	i32
+expression	16	27	27	Call	i32
 expression	17	28	20	Binary	i32
 expression	18	29	12	Binary	i32
 expression	19	29	19	Binary	i32
-expression	20	32	26	Call	i64
+expression	20	32	27	Call	i64
 expression	21	33	9	Binary	i64
 expression	22	34	20	Binary	i64
 expression	23	35	12	Binary	i64
 expression	24	35	19	Binary	i64
-expression	25	38	26	Call	i64
+expression	25	38	27	Call	i64
 expression	26	39	20	Binary	i64
 expression	27	40	12	Binary	i64
 expression	28	40	19	Binary	i64
 expression	29	44	21	Unary	i64
 expression	30	44	27	Binary	boolean
 expression	31	44	32	Step	i64
-expression	32	45	30	Call	i64
+expression	32	45	31	Call	i64
 expression	33	46	27	Binary	i64
 expression	34	47	15	Binary	i64
 expression	35	47	21	Binary	i64

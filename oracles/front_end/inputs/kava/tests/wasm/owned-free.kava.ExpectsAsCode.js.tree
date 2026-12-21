@@ -98,7 +98,7 @@ a	41	3	18	53
 a	39	3	18	52
 n	38	3	Call
 n	42	1	Name
-a	43	1	toNumber
+a	43	1	to_number
 a	43	2	Undeclared
 a	43	3	18	58
 n	42	2	Single
@@ -107,12 +107,12 @@ a	45	1	Add
 n	45	2	Name
 a	46	1	i
 a	46	2	Local	0	0
-a	46	3	18	67
+a	46	3	18	68
 n	45	3	Number
 a	47	1	3ff0000000000000
 a	47	2	Integer
-a	45	4	18	69
-a	42	3	18	66
+a	45	4	18	70
+a	42	3	18	67
 a	38	4	18	56
 a	36	4	18	49
 a	34	4	18	43
@@ -898,7 +898,7 @@ a	352	3	75	12
 n	349	statements	Return
 n	357	1	Call
 n	358	1	Name
-a	359	1	toNumber
+a	359	1	to_number
 a	359	2	Undeclared
 a	359	3	76	10
 n	358	2	Single
@@ -906,10 +906,10 @@ n	360	1	Member
 n	361	1	Name
 a	362	1	a
 a	362	2	Local	0	0
-a	362	3	76	19
+a	362	3	76	20
 a	361	2	length
-a	361	3	76	20
-a	358	3	76	18
+a	361	3	76	21
+a	358	3	76	19
 a	349	capture	CapturesNothing
 a	349	form	Ordinary
 a	349	at	74	1
@@ -1491,7 +1491,7 @@ a	587	3	106	31
 a	579	4	106	28
 n	578	3	Call
 n	589	1	Name
-a	590	1	toNumber
+a	590	1	to_number
 a	590	2	Undeclared
 a	590	3	106	37
 n	589	2	Single
@@ -1499,10 +1499,10 @@ n	591	1	Member
 n	592	1	Name
 a	593	1	a
 a	593	2	Local	0	1
-a	593	3	106	46
+a	593	3	106	47
 a	592	2	length
-a	592	3	106	47
-a	589	3	106	45
+a	592	3	106	48
+a	589	3	106	46
 a	578	4	106	35
 a	492	capture	CapturesNothing
 a	492	form	Ordinary

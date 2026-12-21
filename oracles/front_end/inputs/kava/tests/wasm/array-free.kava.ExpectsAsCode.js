@@ -7,7 +7,7 @@
 // The sum of an array's items, each weighted by its place.
 function weighed(a          )         {
   let t         = 0;
-  for (let i      = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
+  for (let i      = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 
@@ -33,7 +33,7 @@ function aliased(n        )         {
   for (let i         = 0; i < n; ++i) b.push(i * 2);
   const pad           = [];
   for (let i         = 0; i < n; ++i) pad.push(-1);
-  return weighed(a) + weighed(b) + toNumber(a.length) + toNumber(b.length) + toNumber(pad.length);
+  return weighed(a) + weighed(b) + to_number(a.length) + to_number(b.length) + to_number(pad.length);
 }
 
 // An array held inside an object and inside another array, grown after it
@@ -56,7 +56,7 @@ function held(n        )         {
 // An array a function grows for its caller, as its argument.
 function grow(a          , n        )         {
   for (let i         = 0; i < n; ++i) a.push(i * i);
-  return toNumber(a.length);
+  return to_number(a.length);
 }
 function passed(n        )         {
   const a           = [1];
@@ -74,7 +74,7 @@ function flags(n        )         {
   for (let i         = 0; i < n; ++i) words.push("w" + i);
   let t         = 0;
   for (const f of on) if (f) t = t + 1;
-  for (const w of words) t = t + toNumber(w.length);
+  for (const w of words) t = t + to_number(w.length);
   return t;
 }
 

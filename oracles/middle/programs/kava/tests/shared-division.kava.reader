@@ -5,57 +5,57 @@ strip_edits	0	{start=308, end=313, text=""}
 strip_edits	1	{start=316, end=321, text=""}
 strip_edits	2	{start=322, end=330, text=""}
 strip_edits	3	{start=342, end=347, text=""}
-strip_edits	4	{start=375, end=380, text=""}
-strip_edits	5	{start=434, end=439, text=""}
-strip_edits	6	{start=442, end=447, text=""}
-strip_edits	7	{start=448, end=456, text=""}
-strip_edits	8	{start=466, end=471, text=""}
-strip_edits	9	{start=486, end=491, text=""}
-strip_edits	10	{start=532, end=537, text=""}
-strip_edits	11	{start=589, end=594, text=""}
-strip_edits	12	{start=597, end=602, text=""}
-strip_edits	13	{start=603, end=611, text=""}
-strip_edits	14	{start=623, end=628, text=""}
-strip_edits	15	{start=656, end=661, text=""}
+strip_edits	4	{start=376, end=381, text=""}
+strip_edits	5	{start=435, end=440, text=""}
+strip_edits	6	{start=443, end=448, text=""}
+strip_edits	7	{start=449, end=457, text=""}
+strip_edits	8	{start=467, end=472, text=""}
+strip_edits	9	{start=487, end=492, text=""}
+strip_edits	10	{start=534, end=539, text=""}
+strip_edits	11	{start=591, end=596, text=""}
+strip_edits	12	{start=599, end=604, text=""}
+strip_edits	13	{start=605, end=613, text=""}
+strip_edits	14	{start=625, end=630, text=""}
+strip_edits	15	{start=659, end=664, text=""}
 checked_edits	29
 checked_edits	0	{start=308, end=313, text=""}
 checked_edits	1	{start=316, end=321, text=""}
 checked_edits	2	{start=322, end=330, text=""}
 checked_edits	3	{start=342, end=347, text=""}
-checked_edits	4	{start=365, end=365, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 6)\");"}
-checked_edits	5	{start=375, end=380, text=""}
-checked_edits	6	{start=389, end=389, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 7)\");"}
-checked_edits	7	{start=392, end=398, text="{ const result ="}
-checked_edits	8	{start=411, end=411, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 5)\"); return result; }"}
-checked_edits	9	{start=434, end=439, text=""}
-checked_edits	10	{start=442, end=447, text=""}
-checked_edits	11	{start=448, end=456, text=""}
-checked_edits	12	{start=466, end=471, text=""}
-checked_edits	13	{start=476, end=476, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (shared-division.kava, line 11)\");"}
-checked_edits	14	{start=486, end=491, text=""}
-checked_edits	15	{start=509, end=509, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 12)\");"}
-checked_edits	16	{start=532, end=537, text=""}
-checked_edits	17	{start=546, end=546, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 14)\");"}
-checked_edits	18	{start=549, end=555, text="{ const result ="}
-checked_edits	19	{start=568, end=568, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 10)\"); return result; }"}
-checked_edits	20	{start=589, end=594, text=""}
-checked_edits	21	{start=597, end=602, text=""}
-checked_edits	22	{start=603, end=611, text=""}
-checked_edits	23	{start=623, end=628, text=""}
-checked_edits	24	{start=646, end=646, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 18)\");"}
-checked_edits	25	{start=656, end=661, text=""}
-checked_edits	26	{start=670, end=670, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 19)\");"}
-checked_edits	27	{start=673, end=679, text="{ const result ="}
-checked_edits	28	{start=692, end=692, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 17)\"); return result; }"}
+checked_edits	4	{start=366, end=366, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 6)\");"}
+checked_edits	5	{start=376, end=381, text=""}
+checked_edits	6	{start=390, end=390, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 7)\");"}
+checked_edits	7	{start=393, end=399, text="{ const result ="}
+checked_edits	8	{start=412, end=412, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 5)\"); return result; }"}
+checked_edits	9	{start=435, end=440, text=""}
+checked_edits	10	{start=443, end=448, text=""}
+checked_edits	11	{start=449, end=457, text=""}
+checked_edits	12	{start=467, end=472, text=""}
+checked_edits	13	{start=477, end=477, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (shared-division.kava, line 11)\");"}
+checked_edits	14	{start=487, end=492, text=""}
+checked_edits	15	{start=511, end=511, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 12)\");"}
+checked_edits	16	{start=534, end=539, text=""}
+checked_edits	17	{start=548, end=548, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 14)\");"}
+checked_edits	18	{start=551, end=557, text="{ const result ="}
+checked_edits	19	{start=570, end=570, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 10)\"); return result; }"}
+checked_edits	20	{start=591, end=596, text=""}
+checked_edits	21	{start=599, end=604, text=""}
+checked_edits	22	{start=605, end=613, text=""}
+checked_edits	23	{start=625, end=630, text=""}
+checked_edits	24	{start=649, end=649, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (shared-division.kava, line 18)\");"}
+checked_edits	25	{start=659, end=664, text=""}
+checked_edits	26	{start=673, end=673, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (shared-division.kava, line 19)\");"}
+checked_edits	27	{start=676, end=682, text="{ const result ="}
+checked_edits	28	{start=695, end=695, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (shared-division.kava, line 17)\"); return result; }"}
 body_wraps	0
 uses	52
 uses	0	{name="split", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=5, column=24, role=Bound, code=Ordinary}
 uses	3	{name="q", index=15, line=6, column=9, role=Bound, code=Ordinary}
-uses	4	{name="divTrunc", index=19, line=6, column=18, role=Read, code=Ordinary}
-uses	5	{name="a", index=21, line=6, column=27, role=Read, code=Ordinary}
-uses	6	{name="b", index=23, line=6, column=30, role=Read, code=Ordinary}
+uses	4	{name="div_trunc", index=19, line=6, column=18, role=Read, code=Ordinary}
+uses	5	{name="a", index=21, line=6, column=28, role=Read, code=Ordinary}
+uses	6	{name="b", index=23, line=6, column=31, role=Read, code=Ordinary}
 uses	7	{name="r", index=27, line=7, column=9, role=Bound, code=Ordinary}
 uses	8	{name="a", index=31, line=7, column=18, role=Read, code=Ordinary}
 uses	9	{name="b", index=33, line=7, column=22, role=Read, code=Ordinary}
@@ -67,9 +67,9 @@ uses	14	{name="b", index=50, line=10, column=28, role=Bound, code=Ordinary}
 uses	15	{name="x", index=58, line=11, column=7, role=Bound, code=Ordinary}
 uses	16	{name="a", index=62, line=11, column=16, role=Read, code=Ordinary}
 uses	17	{name="q", index=65, line=12, column=9, role=Bound, code=Ordinary}
-uses	18	{name="divTrunc", index=69, line=12, column=18, role=Read, code=Ordinary}
-uses	19	{name="x", index=71, line=12, column=27, role=Read, code=Ordinary}
-uses	20	{name="b", index=73, line=12, column=30, role=Read, code=Ordinary}
+uses	18	{name="div_trunc", index=69, line=12, column=18, role=Read, code=Ordinary}
+uses	19	{name="x", index=71, line=12, column=28, role=Read, code=Ordinary}
+uses	20	{name="b", index=73, line=12, column=31, role=Read, code=Ordinary}
 uses	21	{name="x", index=76, line=13, column=3, role=Assigned, code=Ordinary}
 uses	22	{name="x", index=78, line=13, column=7, role=Read, code=Ordinary}
 uses	23	{name="r", index=83, line=14, column=9, role=Bound, code=Ordinary}
@@ -81,9 +81,9 @@ uses	28	{name="crossed", index=100, line=17, column=10, role=Bound, code=Ordinar
 uses	29	{name="a", index=102, line=17, column=18, role=Bound, code=Ordinary}
 uses	30	{name="b", index=106, line=17, column=26, role=Bound, code=Ordinary}
 uses	31	{name="q", index=114, line=18, column=9, role=Bound, code=Ordinary}
-uses	32	{name="divTrunc", index=118, line=18, column=18, role=Read, code=Ordinary}
-uses	33	{name="a", index=120, line=18, column=27, role=Read, code=Ordinary}
-uses	34	{name="b", index=122, line=18, column=30, role=Read, code=Ordinary}
+uses	32	{name="div_trunc", index=118, line=18, column=18, role=Read, code=Ordinary}
+uses	33	{name="a", index=120, line=18, column=28, role=Read, code=Ordinary}
+uses	34	{name="b", index=122, line=18, column=31, role=Read, code=Ordinary}
 uses	35	{name="r", index=126, line=19, column=9, role=Bound, code=Ordinary}
 uses	36	{name="b", index=130, line=19, column=18, role=Read, code=Ordinary}
 uses	37	{name="a", index=132, line=19, column=22, role=Read, code=Ordinary}

@@ -34,8 +34,8 @@ function held(n: i32): i64 {
 function passes(n: i32): number {
   let t: number = 0;
   for (let i: i32 = 0; i < n; ++i) {
-    const p: { x: i32, y: number } = { x: i, y: toNumber(i) / 2 };
-    t = t + toNumber(p.x) + p.y;
+    const p: { x: i32, y: number } = { x: i, y: to_number(i) / 2 };
+    t = t + to_number(p.x) + p.y;
   }
   return t;
 }

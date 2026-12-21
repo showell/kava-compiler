@@ -7,8 +7,8 @@ strip_edits	2	{start=365, end=370, text=""}
 strip_edits	3	{start=370, end=398, text=""}
 strip_edits	4	{start=409, end=414, text=""}
 strip_edits	5	{start=428, end=433, text=""}
-strip_edits	6	{start=491, end=496, text=""}
-strip_edits	7	{start=596, end=703, text=""}
+strip_edits	6	{start=492, end=497, text=""}
+strip_edits	7	{start=598, end=705, text=""}
 checked_edits	14
 checked_edits	0	{start=343, end=353, text=""}
 checked_edits	1	{start=356, end=364, text=""}
@@ -18,12 +18,12 @@ checked_edits	4	{start=398, end=398, text=" */"}
 checked_edits	5	{start=409, end=414, text=""}
 checked_edits	6	{start=419, end=419, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (cost-halving-stands-still.kava, line 3)\");"}
 checked_edits	7	{start=428, end=433, text=""}
-checked_edits	8	{start=457, end=457, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-stands-still.kava, line 4)\");"}
-checked_edits	9	{start=491, end=496, text=""}
-checked_edits	10	{start=520, end=520, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-stands-still.kava, line 6)\");"}
-checked_edits	11	{start=582, end=588, text="{ const result ="}
-checked_edits	12	{start=592, end=592, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-stands-still.kava, line 2)\"); return result; }"}
-checked_edits	13	{start=596, end=613, text="function $kava_size_last_at_most"}
+checked_edits	8	{start=458, end=458, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (cost-halving-stands-still.kava, line 4)\");"}
+checked_edits	9	{start=492, end=497, text=""}
+checked_edits	10	{start=522, end=522, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (cost-halving-stands-still.kava, line 6)\");"}
+checked_edits	11	{start=584, end=590, text="{ const result ="}
+checked_edits	12	{start=594, end=594, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-halving-stands-still.kava, line 2)\"); return result; }"}
+checked_edits	13	{start=598, end=615, text="function $kava_size_last_at_most"}
 body_wraps	0
 uses	35
 uses	0	{name="last_at_most", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -33,15 +33,15 @@ uses	3	{name="xs", index=18, line=2, column=70, role=Read, code=Clausal}
 uses	4	{name="length", index=20, line=2, column=73, role=Field, code=Clausal}
 uses	5	{name="lo", index=24, line=3, column=7, role=Bound, code=Ordinary}
 uses	6	{name="hi", index=31, line=4, column=7, role=Bound, code=Ordinary}
-uses	7	{name="toI32", index=35, line=4, column=17, role=Read, code=Ordinary}
-uses	8	{name="xs", index=37, line=4, column=23, role=Read, code=Ordinary}
-uses	9	{name="length", index=39, line=4, column=26, role=Field, code=Ordinary}
+uses	7	{name="to_i32", index=35, line=4, column=17, role=Read, code=Ordinary}
+uses	8	{name="xs", index=37, line=4, column=24, role=Read, code=Ordinary}
+uses	9	{name="length", index=39, line=4, column=27, role=Field, code=Ordinary}
 uses	10	{name="lo", index=46, line=5, column=10, role=Read, code=Ordinary}
 uses	11	{name="hi", index=48, line=5, column=15, role=Read, code=Ordinary}
 uses	12	{name="mid", index=52, line=6, column=11, role=Bound, code=Ordinary}
-uses	13	{name="divTrunc", index=56, line=6, column=22, role=Read, code=Ordinary}
-uses	14	{name="lo", index=58, line=6, column=31, role=Read, code=Ordinary}
-uses	15	{name="hi", index=60, line=6, column=36, role=Read, code=Ordinary}
+uses	13	{name="div_trunc", index=56, line=6, column=22, role=Read, code=Ordinary}
+uses	14	{name="lo", index=58, line=6, column=32, role=Read, code=Ordinary}
+uses	15	{name="hi", index=60, line=6, column=37, role=Read, code=Ordinary}
 uses	16	{name="xs", index=67, line=7, column=9, role=Read, code=Ordinary}
 uses	17	{name="mid", index=69, line=7, column=12, role=Read, code=Ordinary}
 uses	18	{name="x", index=72, line=7, column=20, role=Read, code=Ordinary}
@@ -78,7 +78,7 @@ loop_bodies	1	{line=15, first=116, past=123}
 sites	1
 sites	0	{index=118, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="last_at_most", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=2, column=53}, body=Framed({open=400, close=593}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="last_at_most", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=2, column=53}, body=Framed({open=400, close=595}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"last_at_most"

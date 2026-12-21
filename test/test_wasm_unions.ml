@@ -114,7 +114,7 @@ let () =
     "kava refused: type: wrong: `k.tag < \"Zebra\"` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `<` (line 3, column 15)";
   same "near miss: a tag compared either way round" (outcome (fit ^ k ^ "print_line(`${\"Prefix\" !== k.tag}`);\n")) "compiled";
   same "one field name, two types across the variants"
-    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? toNumber(t.n) : t.n;\n}\nprint_line(`${f({ tag: \"B\", n: 1.5 })}`);\n")
+    (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? to_number(t.n) : t.n;\n}\nprint_line(`${f({ tag: \"B\", n: 1.5 })}`);\n")
     "a union whose variants give the field `n` two types (one name holds one type across a union's variants: rename one of them)";
   same "near miss: one name, one type"
     (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: i64 };\nfunction f(t: T): i64 {\n  return t.n;\n}\nprint_line(`${f({ tag: \"B\", n: 1 })}`);\n")

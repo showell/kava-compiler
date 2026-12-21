@@ -49,14 +49,14 @@ let guards text =
   | Lowering_refused r -> r.what
 
 let () =
-  same "an i32's divTrunc: i32s alone, zero then overflow" (shape (written (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
-  same "an i32's divFloor: i32s alone, zero then overflow" (shape (written (quotient true) I32)) "i32 div 1, i32 rem 1, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
+  same "an i32's div_trunc: i32s alone, zero then overflow" (shape (written (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
+  same "an i32's div_floor: i32s alone, zero then overflow" (shape (written (quotient true) I32)) "i32 div 1, i32 rem 1, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
   same "an i32's %: i32s alone, no overflow test (-2^31 % -1 is 0)" (shape (written Remainder I32)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 0, i64 if 0; traps zero";
-  same "an i64's divTrunc by a variable: guarded, both paths" (shape (written (quotient false) I64)) "i32 div 1, i32 rem 0, i64 div 1, i64 rem 0, i64 if 1; traps zero";
-  same "an i64's divFloor by a variable: guarded, both paths" (shape (written (quotient true) I64)) "i32 div 1, i32 rem 1, i64 div 1, i64 rem 1, i64 if 1; traps zero";
+  same "an i64's div_trunc by a variable: guarded, both paths" (shape (written (quotient false) I64)) "i32 div 1, i32 rem 0, i64 div 1, i64 rem 0, i64 if 1; traps zero";
+  same "an i64's div_floor by a variable: guarded, both paths" (shape (written (quotient true) I64)) "i32 div 1, i32 rem 1, i64 div 1, i64 rem 1, i64 if 1; traps zero";
   same "an i64's % by a variable: guarded, both paths" (shape (written Remainder I64)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 1, i64 if 1; traps zero";
-  same "near miss: an i64's divTrunc by a literal 7: i64s alone, no guard, no test" (shape (written ~divisor:(only 7) (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, i64 if 0; traps ";
-  same "near miss: an i64's divTrunc by a literal 0: i64s alone, its zero test" (shape (written ~divisor:(only 0) (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, i64 if 0; traps zero";
+  same "near miss: an i64's div_trunc by a literal 7: i64s alone, no guard, no test" (shape (written ~divisor:(only 7) (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, i64 if 0; traps ";
+  same "near miss: an i64's div_trunc by a literal 0: i64s alone, its zero test" (shape (written ~divisor:(only 0) (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, i64 if 0; traps zero";
   same "an i64's divisor in a range of two values or more: guarded" (string_of_bool (Narrow_division.planned I64 Remainder ~divisor:(Some { low = 1; high = 2 }) ~constant_divisor:false).i64_guarded) "true";
   same "an i64's % by a name the wasm carries as a constant (an unrolled item): no guard, its zero test kept"
     (shape (written ~constant_divisor:true Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps zero";
@@ -75,10 +75,10 @@ let () =
   same "the i64 zero test comes before the guard"
     (string_of_bool (let unreachable = first instructions Wasm_instr.Unreachable in unreachable >= 0 && unreachable < first instructions (Wasm_instr.If (Block_type.Value Value_type.I64)))) "true";
   same "an i32's divisions copied twice: one trap each, checked once"
-    (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
+    (census "function q(a: i32, b: i32): i32 { return div_floor(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
   same "an i64's divisions copied twice: one trap each, checked once"
-    (census "function q(a: i64, b: i64): i64 { return divTrunc(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
+    (census "function q(a: i64, b: i64): i64 { return div_trunc(a, b) + a % b; }\nfunction main(): void { print_line(`${q(9, 2)} ${q(-9, 2)}`); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
   same "a divisor of any value: both an i32 quotient's tests" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:None ~constant_divisor:false)) "zero true, overflow true";
   same "a literal 4: no test" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:(Some (only 4)) ~constant_divisor:false)) "zero false, overflow false";
@@ -86,24 +86,24 @@ let () =
   same "a divisor of -1 alone: an i32 quotient's overflow test, no zero test" (plan_text (Narrow_division.planned I32 (quotient true) ~divisor:(Some (only (-1))) ~constant_divisor:false)) "zero false, overflow true";
   same "a divisor of -1 alone: an i32 remainder has no overflow test" (plan_text (Narrow_division.planned I32 Remainder ~divisor:(Some (only (-1))) ~constant_divisor:false)) "zero false, overflow false";
   same "a divisor of -1 alone: an i64 quotient has no overflow test" (plan_text (Narrow_division.planned I64 (quotient false) ~divisor:(Some (only (-1))) ~constant_divisor:false)) "zero false, overflow false";
-  same "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps ";
+  same "an i32's div_trunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps ";
   same "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps ";
-  same "a % by a literal 4, divTrunc by 3, divFloor by 2: elided (the two sums checked)"
-    (census "function q(a: i64): i64 { return a % 4 + divTrunc(a, 3) + divFloor(a, 2); }\nprint_line(`${q(-9)}`);")
+  same "a % by a literal 4, div_trunc by 3, div_floor by 2: elided (the two sums checked)"
+    (census "function q(a: i64): i64 { return a % 4 + div_trunc(a, 3) + div_floor(a, 2); }\nprint_line(`${q(-9)}`);")
     "5 traps, 2 checked, 0 kept, 3 elided";
-  same "near miss: a % by a variable, divTrunc by a literal 0: checked (and the sum)"
-    (census "function q(a: i64, b: i64): i64 { return a % b + divTrunc(a, 0); }\nprint_line(`${q(9, 2)}`);")
+  same "near miss: a % by a variable, div_trunc by a literal 0: checked (and the sum)"
+    (census "function q(a: i64, b: i64): i64 { return a % b + div_trunc(a, 0); }\nprint_line(`${q(9, 2)}`);")
     "3 traps, 3 checked, 0 kept, 0 elided";
-  same "an i32's divTrunc by a literal 1 (-2^31 / 1 is no overflow) and %= by 5: elided (the sum checked)"
-    (census "function q(a: i32): i32 { let x: i32 = a; x %= 5; return divTrunc(a, 1) + x; }\nprint_line(`${q(-2147483647)}`);")
+  same "an i32's div_trunc by a literal 1 (-2^31 / 1 is no overflow) and %= by 5: elided (the sum checked)"
+    (census "function q(a: i32): i32 { let x: i32 = a; x %= 5; return div_trunc(a, 1) + x; }\nprint_line(`${q(-2147483647)}`);")
     "3 traps, 1 checked, 0 kept, 2 elided";
-  same "near miss: an i32's divTrunc by -1 (a negated literal, no fact): checked"
-    (census "function q(a: i32): i32 { return divTrunc(a, -1); }\nprint_line(`${q(5)}`);")
+  same "near miss: an i32's div_trunc by -1 (a negated literal, no fact): checked"
+    (census "function q(a: i32): i32 { return div_trunc(a, -1); }\nprint_line(`${q(5)}`);")
     "1 traps, 1 checked, 0 kept, 0 elided";
   same "a for-of kept as a loop (9 items) dividing by its item: guarded"
-    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); return t; }\nprint_line(`${main()}`);") "1";
+    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]; let t: i64 = 0; for (const d of ds) t = t + div_trunc(100, d); return t; }\nprint_line(`${main()}`);") "1";
   same "the same, 3 items, unrolled: no guard in any copy"
-    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); return t; }\nprint_line(`${main()}`);") "0";
+    (guards "function main(): i64 { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + div_trunc(100, d); return t; }\nprint_line(`${main()}`);") "0";
   same "a divisor in a counted loop: guarded (main itself and its inlined copy in _start)"
     (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; ++d) t = t + 100 % d; return t; }\nprint_line(`${main()}`);") "2";
   same "an inlined constant parameter as the divisor: no guard in the copies (q itself, lowered alone, keeps its 1)"

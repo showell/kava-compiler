@@ -1,22 +1,22 @@
 kava-reader 1
 file	"contract-length-alias.kava"
 strip_edits	6
-strip_edits	0	{start=292, end=297, text=""}
-strip_edits	1	{start=298, end=303, text=""}
-strip_edits	2	{start=303, end=319, text=""}
-strip_edits	3	{start=352, end=359, text=""}
-strip_edits	4	{start=360, end=366, text=""}
-strip_edits	5	{start=379, end=386, text=""}
+strip_edits	0	{start=293, end=298, text=""}
+strip_edits	1	{start=299, end=304, text=""}
+strip_edits	2	{start=304, end=320, text=""}
+strip_edits	3	{start=353, end=360, text=""}
+strip_edits	4	{start=361, end=367, text=""}
+strip_edits	5	{start=380, end=387, text=""}
 checked_edits	9
-checked_edits	0	{start=292, end=297, text=""}
-checked_edits	1	{start=298, end=303, text=""}
-checked_edits	2	{start=303, end=319, text=""}
-checked_edits	3	{start=324, end=330, text="{ const result ="}
-checked_edits	4	{start=333, end=333, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-alias.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=352, end=359, text=""}
-checked_edits	6	{start=360, end=366, text=""}
-checked_edits	7	{start=379, end=386, text=""}
-checked_edits	8	{start=392, end=392, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (contract-length-alias.kava, line 6)\");"}
+checked_edits	0	{start=293, end=298, text=""}
+checked_edits	1	{start=299, end=304, text=""}
+checked_edits	2	{start=304, end=320, text=""}
+checked_edits	3	{start=325, end=331, text="{ const result ="}
+checked_edits	4	{start=334, end=334, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-alias.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=353, end=360, text=""}
+checked_edits	6	{start=361, end=367, text=""}
+checked_edits	7	{start=380, end=387, text=""}
+checked_edits	8	{start=393, end=393, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (contract-length-alias.kava, line 6)\");"}
 body_wraps	0
 uses	18
 uses	0	{name="positive", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -33,9 +33,9 @@ uses	10	{name="ys", index=48, line=8, column=5, role=Read, code=Ordinary}
 uses	11	{name="pop", index=50, line=8, column=8, role=Field, code=Ordinary}
 uses	12	{name="print_line", index=54, line=9, column=5, role=Read, code=Ordinary}
 uses	13	{name="positive", index=57, line=9, column=19, role=Read, code=Ordinary}
-uses	14	{name="toI32", index=59, line=9, column=28, role=Read, code=Ordinary}
-uses	15	{name="xs", index=61, line=9, column=34, role=Read, code=Ordinary}
-uses	16	{name="length", index=63, line=9, column=37, role=Field, code=Ordinary}
+uses	14	{name="to_i32", index=59, line=9, column=28, role=Read, code=Ordinary}
+uses	15	{name="xs", index=61, line=9, column=35, role=Read, code=Ordinary}
+uses	16	{name="length", index=63, line=9, column=38, role=Field, code=Ordinary}
 uses	17	{name="main", index=71, line=12, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	31

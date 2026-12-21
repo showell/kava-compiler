@@ -1,30 +1,30 @@
 kava-reader 1
 file	"div-rem-zero.kava"
 strip_edits	5
-strip_edits	0	{start=187, end=192, text=""}
-strip_edits	1	{start=195, end=200, text=""}
-strip_edits	2	{start=201, end=206, text=""}
-strip_edits	3	{start=218, end=223, text=""}
-strip_edits	4	{start=251, end=256, text=""}
+strip_edits	0	{start=188, end=193, text=""}
+strip_edits	1	{start=196, end=201, text=""}
+strip_edits	2	{start=202, end=207, text=""}
+strip_edits	3	{start=219, end=224, text=""}
+strip_edits	4	{start=253, end=258, text=""}
 checked_edits	9
-checked_edits	0	{start=187, end=192, text=""}
-checked_edits	1	{start=195, end=200, text=""}
-checked_edits	2	{start=201, end=206, text=""}
-checked_edits	3	{start=218, end=223, text=""}
-checked_edits	4	{start=241, end=241, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-zero.kava, line 5)\");"}
-checked_edits	5	{start=251, end=256, text=""}
-checked_edits	6	{start=265, end=265, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-zero.kava, line 6)\");"}
-checked_edits	7	{start=268, end=274, text="{ const result ="}
-checked_edits	8	{start=288, end=288, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-zero.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=188, end=193, text=""}
+checked_edits	1	{start=196, end=201, text=""}
+checked_edits	2	{start=202, end=207, text=""}
+checked_edits	3	{start=219, end=224, text=""}
+checked_edits	4	{start=243, end=243, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (div-rem-zero.kava, line 5)\");"}
+checked_edits	5	{start=253, end=258, text=""}
+checked_edits	6	{start=267, end=267, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (div-rem-zero.kava, line 6)\");"}
+checked_edits	7	{start=270, end=276, text="{ const result ="}
+checked_edits	8	{start=290, end=290, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (div-rem-zero.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	16
 uses	0	{name="split", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=16, role=Bound, code=Ordinary}
 uses	2	{name="b", index=7, line=4, column=24, role=Bound, code=Ordinary}
 uses	3	{name="q", index=15, line=5, column=9, role=Bound, code=Ordinary}
-uses	4	{name="divTrunc", index=19, line=5, column=18, role=Read, code=Ordinary}
-uses	5	{name="a", index=21, line=5, column=27, role=Read, code=Ordinary}
-uses	6	{name="b", index=23, line=5, column=30, role=Read, code=Ordinary}
+uses	4	{name="div_trunc", index=19, line=5, column=18, role=Read, code=Ordinary}
+uses	5	{name="a", index=21, line=5, column=28, role=Read, code=Ordinary}
+uses	6	{name="b", index=23, line=5, column=31, role=Read, code=Ordinary}
 uses	7	{name="r", index=27, line=6, column=9, role=Bound, code=Ordinary}
 uses	8	{name="a", index=31, line=6, column=18, role=Read, code=Ordinary}
 uses	9	{name="b", index=33, line=6, column=22, role=Read, code=Ordinary}

@@ -34,7 +34,7 @@ function at(ps                            , k     )                           {
 }
 
 const ps                             = [];
-for (let i      = 0; i < 11; ++i) ps.push(point(toNumber(i), toNumber(i * i)));
+for (let i      = 0; i < 11; ++i) ps.push(point(to_number(i), to_number(i * i)));
 print_line(`${ps.length} ${at(ps, 0).x} ${at(ps, 10).y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);

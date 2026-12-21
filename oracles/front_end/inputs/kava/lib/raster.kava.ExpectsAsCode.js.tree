@@ -59,20 +59,20 @@ a	26	3	56	8
 n	24	init	Initialized
 n	27	1	Call
 n	28	1	Name
-a	29	1	divTrunc
+a	29	1	div_trunc
 a	29	2	Undeclared
 a	29	3	56	17
 n	28	2	Single
 n	30	1	Name
 a	31	1	a
 a	31	2	Local	0	0
-a	31	3	56	26
+a	31	3	56	27
 n	28	2	Single
 n	32	1	Name
 a	33	1	b
 a	33	2	Local	0	1
-a	33	3	56	29
-a	28	3	56	25
+a	33	3	56	30
+a	28	3	56	26
 a	24	at	56	8
 n	21	statements	If
 n	34	1	Binary
@@ -229,15 +229,15 @@ n	81	3	Empty
 n	60	statements	Return
 n	90	1	Call
 n	91	1	Name
-a	92	1	toI64
+a	92	1	to_i64
 a	92	2	Undeclared
 a	92	3	70	9
 n	91	2	Single
 n	93	1	Name
 a	94	1	s
 a	94	2	Local	0	1
-a	94	3	70	15
-a	91	3	70	14
+a	94	3	70	16
+a	91	3	70	15
 a	60	capture	CapturesNothing
 a	60	form	Ordinary
 a	60	at	66	1
@@ -1168,7 +1168,7 @@ a	449	3	145	10
 n	447	init	Initialized
 n	450	1	Call
 n	451	1	Name
-a	452	1	toI32
+a	452	1	to_i32
 a	452	2	Undeclared
 a	452	3	145	19
 n	451	2	Single
@@ -1176,19 +1176,19 @@ n	453	1	Index
 n	454	1	Name
 a	455	1	edges
 a	455	2	Local	3	0
-a	455	3	145	25
+a	455	3	145	26
 n	454	2	Binary
 a	456	1	Add
 n	456	2	Name
 a	457	1	k
 a	457	2	Local	2	0
-a	457	3	145	31
+a	457	3	145	32
 n	456	3	Number
 a	458	1	4010000000000000
 a	458	2	Integer
-a	456	4	145	33
-a	454	3	145	30
-a	451	3	145	24
+a	456	4	145	34
+a	454	3	145	31
+a	451	3	145	25
 a	447	at	145	10
 n	422	statements	Declare
 a	459	1	Let
@@ -1707,19 +1707,19 @@ a	632	3	203	8
 n	630	init	Initialized
 n	633	1	Call
 n	634	1	Name
-a	635	1	divTrunc
+a	635	1	div_trunc
 a	635	2	Undeclared
 a	635	3	203	19
 n	634	2	Single
 n	636	1	Name
 a	637	1	sr
 a	637	2	Local	0	12
-a	637	3	203	28
+a	637	3	203	29
 n	634	2	Single
 n	638	1	Number
 a	639	1	406fe00000000000
 a	639	2	Integer
-a	634	3	203	27
+a	634	3	203	28
 a	630	at	203	8
 n	579	statements	Declare
 a	640	1	Const
@@ -1732,19 +1732,19 @@ a	643	3	204	8
 n	641	init	Initialized
 n	644	1	Call
 n	645	1	Name
-a	646	1	divTrunc
+a	646	1	div_trunc
 a	646	2	Undeclared
 a	646	3	204	19
 n	645	2	Single
 n	647	1	Name
 a	648	1	sg
 a	648	2	Local	0	13
-a	648	3	204	28
+a	648	3	204	29
 n	645	2	Single
 n	649	1	Number
 a	650	1	406fe00000000000
 a	650	2	Integer
-a	645	3	204	27
+a	645	3	204	28
 a	641	at	204	8
 n	579	statements	Declare
 a	651	1	Const
@@ -1757,19 +1757,19 @@ a	654	3	205	8
 n	652	init	Initialized
 n	655	1	Call
 n	656	1	Name
-a	657	1	divTrunc
+a	657	1	div_trunc
 a	657	2	Undeclared
 a	657	3	205	19
 n	656	2	Single
 n	658	1	Name
 a	659	1	sb
 a	659	2	Local	0	14
-a	659	3	205	28
+a	659	3	205	29
 n	656	2	Single
 n	660	1	Number
 a	661	1	406fe00000000000
 a	661	2	Integer
-a	656	3	205	27
+a	656	3	205	28
 a	652	at	205	8
 n	579	statements	Declare
 a	662	1	Const
@@ -2232,7 +2232,7 @@ a	843	3	221	18
 n	842	2	Single
 n	844	1	Call
 n	845	1	Name
-a	846	1	divTrunc
+a	846	1	div_trunc
 a	846	2	Undeclared
 a	846	3	221	23
 n	845	2	Single
@@ -2241,114 +2241,114 @@ a	848	1	Add
 n	848	2	Name
 a	849	1	sr
 a	849	2	Local	2	12
-a	849	3	221	32
+a	849	3	221	33
 n	848	3	Binary
 a	850	1	Multiply
 n	850	2	Name
 a	851	1	dr
 a	851	2	Local	0	1
-a	851	3	221	37
+a	851	3	221	38
 n	850	3	Name
 a	852	1	keep
 a	852	2	Local	2	11
-a	852	3	221	42
-a	850	4	221	40
-a	848	4	221	35
+a	852	3	221	43
+a	850	4	221	41
+a	848	4	221	36
 n	845	2	Single
 n	853	1	Number
 a	854	1	406fe00000000000
 a	854	2	Integer
-a	845	3	221	31
+a	845	3	221	32
 n	842	2	Single
 n	855	1	Call
 n	856	1	Name
-a	857	1	divTrunc
+a	857	1	div_trunc
 a	857	2	Undeclared
-a	857	3	221	54
+a	857	3	221	55
 n	856	2	Single
 n	858	1	Binary
 a	859	1	Add
 n	859	2	Name
 a	860	1	sg
 a	860	2	Local	2	13
-a	860	3	221	63
+a	860	3	221	65
 n	859	3	Binary
 a	861	1	Multiply
 n	861	2	Name
 a	862	1	dg
 a	862	2	Local	0	2
-a	862	3	221	68
+a	862	3	221	70
 n	861	3	Name
 a	863	1	keep
 a	863	2	Local	2	11
-a	863	3	221	73
-a	861	4	221	71
-a	859	4	221	66
+a	863	3	221	75
+a	861	4	221	73
+a	859	4	221	68
 n	856	2	Single
 n	864	1	Number
 a	865	1	406fe00000000000
 a	865	2	Integer
-a	856	3	221	62
+a	856	3	221	64
 n	842	2	Single
 n	866	1	Call
 n	867	1	Name
-a	868	1	divTrunc
+a	868	1	div_trunc
 a	868	2	Undeclared
-a	868	3	221	85
+a	868	3	221	87
 n	867	2	Single
 n	869	1	Binary
 a	870	1	Add
 n	870	2	Name
 a	871	1	sb
 a	871	2	Local	2	14
-a	871	3	221	94
+a	871	3	221	97
 n	870	3	Binary
 a	872	1	Multiply
 n	872	2	Name
 a	873	1	db
 a	873	2	Local	0	3
-a	873	3	221	99
+a	873	3	221	102
 n	872	3	Name
 a	874	1	keep
 a	874	2	Local	2	11
-a	874	3	221	104
-a	872	4	221	102
-a	870	4	221	97
+a	874	3	221	107
+a	872	4	221	105
+a	870	4	221	100
 n	867	2	Single
 n	875	1	Number
 a	876	1	406fe00000000000
 a	876	2	Integer
-a	867	3	221	93
+a	867	3	221	96
 n	842	2	Single
 n	877	1	Call
 n	878	1	Name
-a	879	1	divTrunc
+a	879	1	div_trunc
 a	879	2	Undeclared
-a	879	3	221	116
+a	879	3	221	119
 n	878	2	Single
 n	880	1	Binary
 a	881	1	Add
 n	881	2	Name
 a	882	1	sa
 a	882	2	Local	2	15
-a	882	3	221	125
+a	882	3	221	129
 n	881	3	Binary
 a	883	1	Multiply
 n	883	2	Name
 a	884	1	da
 a	884	2	Local	0	4
-a	884	3	221	130
+a	884	3	221	134
 n	883	3	Name
 a	885	1	keep
 a	885	2	Local	2	11
-a	885	3	221	135
-a	883	4	221	133
-a	881	4	221	128
+a	885	3	221	139
+a	883	4	221	137
+a	881	4	221	132
 n	878	2	Single
 n	886	1	Number
 a	887	1	406fe00000000000
 a	887	2	Integer
-a	878	3	221	124
+a	878	3	221	128
 a	842	3	221	22
 a	836	4	221	4
 n	834	scoping	Unscoped
@@ -2867,15 +2867,15 @@ a	1079	1	406fe00000000000
 a	1079	2	Integer
 n	1075	3	Call
 n	1080	1	Name
-a	1081	1	toI32
+a	1081	1	to_i32
 a	1081	2	Undeclared
 a	1081	3	255	51
 n	1080	2	Single
 n	1082	1	Name
 a	1083	1	a
 a	1083	2	Local	0	11
-a	1083	3	255	57
-a	1080	3	255	56
+a	1083	3	255	58
+a	1080	3	255	57
 a	1072	3	255	34
 a	1068	at	255	8
 n	895	statements	Declare
@@ -2895,7 +2895,7 @@ a	1090	3	256	18
 n	1089	2	Single
 n	1091	1	Call
 n	1092	1	Name
-a	1093	1	toI32
+a	1093	1	to_i32
 a	1093	2	Undeclared
 a	1093	3	256	31
 n	1092	2	Single
@@ -2903,10 +2903,10 @@ n	1094	1	Member
 n	1095	1	Name
 a	1096	1	p
 a	1096	2	Local	0	0
-a	1096	3	256	37
+a	1096	3	256	38
 a	1095	2	r
-a	1095	3	256	38
-a	1092	3	256	36
+a	1095	3	256	39
+a	1092	3	256	37
 a	1089	3	256	30
 a	1085	at	256	8
 n	895	statements	Declare
@@ -2926,7 +2926,7 @@ a	1103	3	257	18
 n	1102	2	Single
 n	1104	1	Call
 n	1105	1	Name
-a	1106	1	toI32
+a	1106	1	to_i32
 a	1106	2	Undeclared
 a	1106	3	257	31
 n	1105	2	Single
@@ -2934,10 +2934,10 @@ n	1107	1	Member
 n	1108	1	Name
 a	1109	1	p
 a	1109	2	Local	0	0
-a	1109	3	257	37
+a	1109	3	257	38
 a	1108	2	g
-a	1108	3	257	38
-a	1105	3	257	36
+a	1108	3	257	39
+a	1105	3	257	37
 a	1102	3	257	30
 a	1098	at	257	8
 n	895	statements	Declare
@@ -2957,7 +2957,7 @@ a	1116	3	258	18
 n	1115	2	Single
 n	1117	1	Call
 n	1118	1	Name
-a	1119	1	toI32
+a	1119	1	to_i32
 a	1119	2	Undeclared
 a	1119	3	258	31
 n	1118	2	Single
@@ -2965,10 +2965,10 @@ n	1120	1	Member
 n	1121	1	Name
 a	1122	1	p
 a	1122	2	Local	0	0
-a	1122	3	258	37
+a	1122	3	258	38
 a	1121	2	b
-a	1121	3	258	38
-a	1118	3	258	36
+a	1121	3	258	39
+a	1118	3	258	37
 a	1115	3	258	30
 a	1111	at	258	8
 n	895	statements	Declare
@@ -3648,7 +3648,7 @@ a	1387	3	303	8
 n	1385	init	Initialized
 n	1388	1	Call
 n	1389	1	Name
-a	1390	1	toI32
+a	1390	1	to_i32
 a	1390	2	Undeclared
 a	1390	3	303	19
 n	1389	2	Single
@@ -3657,12 +3657,12 @@ a	1392	1	Remainder
 n	1392	2	Name
 a	1393	1	h
 a	1393	2	Local	0	0
-a	1393	3	303	25
+a	1393	3	303	26
 n	1392	3	Number
 a	1394	1	4070000000000000
 a	1394	2	Integer
-a	1392	4	303	27
-a	1389	3	303	24
+a	1392	4	303	28
+a	1389	3	303	25
 a	1385	at	303	8
 n	1382	statements	Declare
 a	1395	1	Const
@@ -3683,35 +3683,35 @@ a	1402	2	Local	0	0
 a	1402	3	304	17
 n	1401	3	Call
 n	1403	1	Name
-a	1404	1	toI64
+a	1404	1	to_i64
 a	1404	2	Undeclared
 a	1404	3	304	21
 n	1403	2	Single
 n	1405	1	Name
 a	1406	1	low
 a	1406	2	Local	0	2
-a	1406	3	304	27
-a	1403	3	304	26
+a	1406	3	304	28
+a	1403	3	304	27
 a	1401	4	304	19
 n	1400	3	Call
 n	1407	1	Name
-a	1408	1	toI64
+a	1408	1	to_i64
 a	1408	2	Undeclared
-a	1408	3	304	34
+a	1408	3	304	35
 n	1407	2	Single
 n	1409	1	Binary
 a	1410	1	BitExclusiveOr
 n	1410	2	Name
 a	1411	1	low
 a	1411	2	Local	0	2
-a	1411	3	304	40
+a	1411	3	304	42
 n	1410	3	Name
 a	1412	1	d
 a	1412	2	Local	0	1
-a	1412	3	304	46
-a	1410	4	304	44
-a	1407	3	304	39
-a	1400	4	304	32
+a	1412	3	304	48
+a	1410	4	304	46
+a	1407	3	304	41
+a	1400	4	304	33
 a	1396	at	304	8
 n	1382	statements	Return
 n	1413	1	Binary
@@ -4161,19 +4161,19 @@ a	1588	3	336	3
 a	1587	2	Set
 n	1587	3	Call
 n	1589	1	Name
-a	1590	1	divTrunc
+a	1590	1	div_trunc
 a	1590	2	Undeclared
 a	1590	3	336	7
 n	1589	2	Single
 n	1591	1	Name
 a	1592	1	v
 a	1592	2	Local	1	2
-a	1592	3	336	16
+a	1592	3	336	17
 n	1589	2	Single
 n	1593	1	Number
 a	1594	1	4030000000000000
 a	1594	2	Integer
-a	1589	3	336	15
+a	1589	3	336	16
 a	1587	4	336	3
 n	1574	scoping	Unscoped
 a	1574	capture	CapturesNothing

@@ -3,7 +3,7 @@
 // `e / k` is: a loop to half a length is linear in it. The near miss, a
 // divisor that is no literal, is refused/cost-divided-unknown.kava.
 function halved(xs       )                             {
-  const half = divTrunc(xs.length, 2);
+  const half = div_trunc(xs.length, 2);
   let s      = 0;
   for (let i      = 0; i < half; ++i) s += xs[i];
   return s;
@@ -14,7 +14,7 @@ function halved(xs       )                             {
  
 
 function thirds(xs       )                             {
-  const third = divFloor(xs.length, 3);
+  const third = div_floor(xs.length, 3);
   let s      = 0;
   for (let i      = 0; i < third; ++i) s += xs[i];
   return s;

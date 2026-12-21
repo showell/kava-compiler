@@ -155,43 +155,43 @@ a	60	3	22	22
 n	57	2	Single
 n	61	1	Call
 n	62	1	Name
-a	63	1	toNumber
+a	63	1	to_number
 a	63	2	Undeclared
 a	63	3	22	25
 n	62	2	Single
 n	64	1	Name
 a	65	1	w
 a	65	2	Local	0	2
-a	65	3	22	34
-a	62	3	22	33
+a	65	3	22	35
+a	62	3	22	34
 n	57	2	Single
 n	66	1	Call
 n	67	1	Name
-a	68	1	toNumber
+a	68	1	to_number
 a	68	2	Undeclared
-a	68	3	22	38
+a	68	3	22	39
 n	67	2	Single
 n	69	1	Name
 a	70	1	h
 a	70	2	Local	0	3
-a	70	3	22	47
-a	67	3	22	46
+a	70	3	22	49
+a	67	3	22	48
 a	57	3	22	21
 n	54	2	Single
 n	71	1	Name
 a	72	1	w
 a	72	2	Local	0	2
-a	72	3	22	52
+a	72	3	22	54
 n	54	2	Single
 n	73	1	Name
 a	74	1	h
 a	74	2	Local	0	3
-a	74	3	22	55
+a	74	3	22	57
 n	54	2	Single
 n	75	1	Name
 a	76	1	px
 a	76	2	Local	0	1
-a	76	3	22	64
+a	76	3	22	66
 a	54	3	22	15
 a	13	capture	CapturesNothing
 a	13	form	Ordinary

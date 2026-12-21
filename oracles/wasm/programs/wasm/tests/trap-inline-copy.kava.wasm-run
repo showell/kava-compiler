@@ -1,3 +1,3 @@
 4
-kava: i64 division by zero: `divTrunc` (trap-inline-copy.kava, line 4, column 45)
+kava: i64 division by zero: `div_trunc` (trap-inline-copy.kava, line 4, column 45)
 [exit 1]

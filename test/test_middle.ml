@@ -783,7 +783,7 @@ let () =
   same "near miss: the new value made by the function and given there"
     (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nprint_line(`${a.length}`);\n")
     "moves [4:10] appends [] takes []";
-  let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return toNumber(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  print_line(`${t}`);\n}\nmain();\n" in
+  let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return to_number(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  print_line(`${t}`);\n}\nmain();\n" in
   same "an owned root handed over inside its walk is refused"
     (ownership_outcome (consumer "  for (const x of xs) {\n    t = t + x.n;\n    if (t > 1) t = t + consume(own xs);\n  }"))
     "found 10:36 `xs` may be spent here: it was handed over at line 10 on a way that reaches here";
@@ -983,7 +983,7 @@ let () =
   check "near miss: an array's `at` is costed but has no signature" (Builtin_table.signature (Of_array "at") = None && Builtin_table.cost_measure Array "at" = Some One);
   check "every other member of `Math` takes one number" (Builtin_table.signature (Of_math "cos") = Some [ Number ]);
   check "near miss: a global of that name is unlisted" (Builtin_table.signature (Of_global "cos") = None);
-  check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "indexOfFrom") = Some [ Text; Text; Index ])
+  check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "index_of_from") = Some [ Text; Text; Index ])
 
 let () =
   let given ?(spread = false) count receiver : Coercions.call_given = { argument_count = count; has_spread = spread; receiver } in
@@ -1029,7 +1029,7 @@ let () =
     "`1` and `x` are compared, but `x` has no proved type: annotate where it comes from with its type";
   same "near miss: two numbers are compared" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand (Shaped (Whole I32)) "x" ])) "<held>";
   same "a number as an index is refused" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped Number) "n" ]))
-    "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `toI64(...)`";
+    "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `to_i64(...)`";
   same "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
 
 let () =
@@ -1100,15 +1100,15 @@ let () =
   same "near miss: `Math.floor`" (found_of_outcome "print_line(`${Math.floor(2.5)}`);\n") "found";
   same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
-  same "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nprint_line(`${f}`);\n")
-    "calls-only 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
-  same "near miss: called" (found_of_outcome "print_line(`${indexOfFrom(\"ab\", \"b\", 0)}`);\n") "found";
-  same "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nprint_line(`${o.indexOfFrom}`);\n") "found";
+  same "`index_of_from` used as a value is refused" (found_of_outcome "const f = index_of_from;\nprint_line(`${f}`);\n")
+    "calls-only 1:11 search: `index_of_from` is kava's own search from a position, written only as a call, `index_of_from(s, t, start)`: call it where the search is made";
+  same "near miss: called" (found_of_outcome "print_line(`${index_of_from(\"ab\", \"b\", 0)}`);\n") "found";
+  same "near miss: an object's own `index_of_from` property" (found_of_outcome "const o = { index_of_from: 1 };\nprint_line(`${o.index_of_from}`);\n") "found";
   same "the search calls, by their callee's place"
-    (match Kava_program.owned ~file:"t.kava" "print_line(`${indexOfFrom(\"ab\", \"b\", 0)} ${indexOfFrom(\"a\", \"a\", 0)}`);\n" with
-     | Ok owned -> String.concat " " (List.filter_map (fun (name, p) -> if name = "indexOfFrom" then Some (place p) else None) (Rules_on_bindings.own_calls owned.bindings))
+    (match Kava_program.owned ~file:"t.kava" "print_line(`${index_of_from(\"ab\", \"b\", 0)} ${index_of_from(\"a\", \"a\", 0)}`);\n" with
+     | Ok owned -> String.concat " " (List.filter_map (fun (name, p) -> if name = "index_of_from" then Some (place p) else None) (Rules_on_bindings.own_calls owned.bindings))
      | Error refusal -> refusal.why)
-    "1:15 1:44";
+    "1:15 1:46";
   let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
   same "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nprint_line(`${xs}`);\n") ("builtins 2:1 " ^ over "an array's" "push");
   same "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nprint_line(`${xs}`);\n") "found";
@@ -1402,7 +1402,7 @@ let () =
   same "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
   same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
   let parameters_count outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
-  same "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parseFloat") 1)) "1";
+  same "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parse_float") 1)) "1";
   same "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "to_lower_case") 0)) "0";
   check "`Math.PI` is a constant with no signature" (Builtin_table.is_constant (Of_math "PI") && Builtin_table.signature (Of_math "PI") = None);
   check "near miss: `Math.sqrt` is called with one number" (not (Builtin_table.is_constant (Of_math "sqrt")) && Builtin_table.signature (Of_math "sqrt") = Some [ Number ]);
@@ -1612,11 +1612,11 @@ let () =
     | Ok typed -> Kava_output.strip typed
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
   in
-  let typed_half = "function h(n: i32): i32 { return divTrunc(n, 2); }\nprint_line(`${h(7)}`);\n" in
-  same "a proved divTrunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
+  let typed_half = "function h(n: i32): i32 { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n" in
+  same "a proved div_trunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(`${h(7)}`);\n";
-  same "a proved divFloor is Math.floor, its first comma at depth 0"
-    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nprint_line(`${h(-7)}`);\n")
+  same "a proved div_floor is Math.floor, its first comma at depth 0"
+    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return div_floor(f(n, n), 2); }\nprint_line(`${h(-7)}`);\n")
     "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(`${h(-7)}`);\n";
   same "a builtin method's kava name is JavaScript's in the strip, a definition of it too"
     (stripped "const s = \"ab\";\nconst o = { to_upper_case: () => \"own\" };\nprint_line(`${s.char_code_at(1)} ${s.to_upper_case()} ${o.to_upper_case()}`);\n")
@@ -1627,37 +1627,37 @@ let () =
     "refused: builtins: kava spells `indexOf` as `index_of`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
   same "near miss: a one-word builtin is spelled as in JavaScript" (stripped "const xs = [1];\nprint_line(`${xs.includes(1)}`);\n")
     "const xs = [1];\nconsole.log(`${xs.includes(1)}`);\n";
-  same "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nprint_line(`${h(70000)}`);\n")
+  same "a proved wrap_i32 is ToInt32" (stripped "function h(n: i32): i32 { return wrap_i32(n * n); }\nprint_line(`${h(70000)}`);\n")
     "function h(n) { return ((n * n) | 0); }\nconsole.log(`${h(70000)}`);\n";
   same "a trailing comma goes from a division, a wrap and a conversion"
-    (stripped "function h(n: i32, m: i64): i32 { return divTrunc(n, 2,) + wrapI32(n,) + toI32(m,); }\nprint_line(`${h(7, 8)}`);\n")
+    (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + wrap_i32(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
     "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
   same "near miss: a search's trailing comma stays, in JavaScript's own call"
-    (stripped "print_line(`${indexOfFrom(\"a,b\", \",\", 0,)}`);\n")
+    (stripped "print_line(`${index_of_from(\"a,b\", \",\", 0,)}`);\n")
     "console.log(`${(\"a,b\").indexOf( \",\", 0,)}`);\n";
-  same "a narrowing toI32 and a kept toNumber lose their names"
-    (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nprint_line(`${h(7)}`);\n")
+  same "a narrowing to_i32 and a kept to_number lose their names"
+    (stripped "function h(n: i64): number { return to_number(to_i32(n)); }\nprint_line(`${h(7)}`);\n")
     "function h(n) { return ((n)); }\nconsole.log(`${h(7)}`);\n";
-  same "near miss: an untyped value's divTrunc is refused, never left a call"
-    (stripped "function h(n) { return divTrunc(n, 2); }\nprint_line(`${h(7)}`);\n")
-    "refused: type: `divTrunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
-  same "near miss: an object's property named divTrunc is no call of kava's"
-    (stripped "const o = { divTrunc: (a, b) => a - b };\nprint_line(`${o.divTrunc(7, 2)}`);\n")
-    "const o = { divTrunc: (a, b) => a - b };\nconsole.log(`${o.divTrunc(7, 2)}`);\n";
-  same "near miss: a local function named divTrunc can't shadow kava's: it is refused"
-    (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nprint_line(`${u()}`);\n")
-    "refused: type: `divTrunc` is kava's own builtin: a program may not declare it: rename it";
+  same "near miss: an untyped value's div_trunc is refused, never left a call"
+    (stripped "function h(n) { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n")
+    "refused: type: `div_trunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
+  same "near miss: an object's property named div_trunc is no call of kava's"
+    (stripped "const o = { div_trunc: (a, b) => a - b };\nprint_line(`${o.div_trunc(7, 2)}`);\n")
+    "const o = { div_trunc: (a, b) => a - b };\nconsole.log(`${o.div_trunc(7, 2)}`);\n";
+  same "near miss: a local function named div_trunc can't shadow kava's: it is refused"
+    (stripped "function u() { const div_trunc = (a, b) => a - b; return div_trunc(7, 2); }\nprint_line(`${u()}`);\n")
+    "refused: type: `div_trunc` is kava's own builtin: a program may not declare it: rename it";
   same "a search is JavaScript's index_of, from its first comma at depth 0"
-    (stripped "print_line(`${indexOfFrom([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
+    (stripped "print_line(`${index_of_from([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
     "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
   same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
   same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
     "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
-  same "near miss: an object's property named indexOfFrom is left alone"
-    (stripped "const o = { indexOfFrom: (a, b) => a };\nprint_line(`${o.indexOfFrom(1, 2)}`);\n")
-    "const o = { indexOfFrom: (a, b) => a };\nconsole.log(`${o.indexOfFrom(1, 2)}`);\n";
+  same "near miss: an object's property named index_of_from is left alone"
+    (stripped "const o = { index_of_from: (a, b) => a };\nprint_line(`${o.index_of_from(1, 2)}`);\n")
+    "const o = { index_of_from: (a, b) => a };\nconsole.log(`${o.index_of_from(1, 2)}`);\n";
   same "a take is kava's method, and the method follows the program on a line of its own"
     (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nprint_line(`${a.length}`);")
     ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(`${a.length}`);\n" ^ Check_texts.take_method);
@@ -1668,7 +1668,7 @@ let () =
   same "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nprint_line(`${xs.length}`);\n")
     "const xs = [[1], [2]];\nconsole.log(`${xs.length}`);\n";
   same "a typed edit inside an expect goes with the expect; one beside it stays"
-    (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nprint_line(`${divTrunc(nine, 2)}`);\n")
+    (stripped "function h(n: i32): i32 { return div_trunc(n, 2); }\nconst nine: i32 = 9;\nexpect div_trunc(nine, 2) === 4;\nprint_line(`${div_trunc(nine, 2)}`);\n")
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(`${Math.trunc((nine) / ( 2))}`);\n"
 
 let () =
@@ -2616,8 +2616,8 @@ let () =
   let text =
     String.concat "\n"
       [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = Math.abs(n);";
-        "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = divTrunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
-        "  const g: i32 = toI32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrapI32(x);";
+        "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
+        "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrap_i32(x);";
         "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
   in
   match Kava_program.read ~file:"t.kava" text with
@@ -2637,9 +2637,9 @@ let () =
          [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 3)";
            "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
            "kava: i32 overflow: `Math.abs` (t.kava, line 6, column 23)"; "kava: i32 remainder by zero: `%` (t.kava, line 7, column 20)";
-           "kava: i32 overflow: `divTrunc` (t.kava, line 8, column 18) / kava: i32 division by zero: `divTrunc` (t.kava, line 8, column 18)";
+           "kava: i32 overflow: `div_trunc` (t.kava, line 8, column 18) / kava: i32 division by zero: `div_trunc` (t.kava, line 8, column 18)";
            "kava: i32 overflow: `**` (t.kava, line 9, column 20) / kava: i32 power with a negative exponent: `**` (t.kava, line 9, column 20)";
-           "kava: i32 overflow: `-` (t.kava, line 10, column 18)"; "kava: toI32 of <value> traps: no i32 holds it (t.kava, line 11, column 18)";
+           "kava: i32 overflow: `-` (t.kava, line 10, column 18)"; "kava: to_i32 of <value> traps: no i32 holds it (t.kava, line 11, column 18)";
            "kava: item read outside the array: `[]` (t.kava, line 12, column 20)";
            "kava: get of a key the Map doesn't hold: `get` (t.kava, line 13, column 20)"; "kava: i32 overflow: `*` (t.kava, line 14, column 20)"; "nothing";
            "kava: i32 overflow: `+` (t.kava, line 16, column 12)" ])

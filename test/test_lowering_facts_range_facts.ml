@@ -74,7 +74,7 @@ let () =
     (proved (pin "const big: number = 1e300;\nfor (let i: i32 = 0; i < big; ++i) { t = t + xs[0]; }")) "none";
   same "an i64 compared as a double: kava refuses it first"
     (proved (pin "for (let i: i64 = 0; i < 2.5; ++i) { t = t + xs[0]; }"))
-    "kava refused: type: `i < 2.5` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`)";
+    "kava refused: type: `i < 2.5` compares i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(i)`)";
   same "a limit the body writes: proved (only its value at the test matters)"
     (proved (pin "let e: i64 = n;\nfor (let i: i64 = 0; i < e; ++i) { e = e - 1; t = t + xs[0]; }")) "step 4:29";
   same "--i under i >= 0: proved"
@@ -132,9 +132,9 @@ let () =
   same "a negated remainder, plus 1: proved"
     (proved (pin "const s: i64 = -(n % 10);\nt = s + 1;")) "sum 4:7";
   same "near miss: an i32 sum of i32 remainders by a large literal"
-    (proved (pin "const a: i32 = k % 2000000000;\nconst b: i32 = a + a;\nt = toI64(b);")) "none";
+    (proved (pin "const a: i32 = k % 2000000000;\nconst b: i32 = a + a;\nt = to_i64(b);")) "none";
   same "an i32 sum of i32 remainders by a small literal: proved"
-    (proved (pin "const a: i32 = k % 1000;\nconst b: i32 = a + a;\nt = toI64(b);")) "sum 4:18";
+    (proved (pin "const a: i32 = k % 1000;\nconst b: i32 = a + a;\nt = to_i64(b);")) "sum 4:18";
   same "near miss: a for-of head writes the index: the front end refuses it first (Local_writes would count it, as Bound)"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { for (i of xs) {} i = i + 1; }"))
     "kava refused: the program without its additions is not in the JavaScript subset: expected `;`, found `of`";
@@ -154,11 +154,11 @@ let () =
   same "identity: a twin sum at one offset stops loudly" (twin_sum (pin "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
   same "near miss: no twin" (twin_sum (pin "t = t + 1;") ~twin:false) "sites found";
   same "an i64's negation: its check elided" (census (pin "t = -n;")) "1 traps, 0 checked, 0 kept, 1 elided";
-  same "near miss: an i32's negation is checked" (census (pin "const j: i32 = -k;\nt = toI64(j);")) "2 traps, 1 checked, 1 kept, 0 elided";
+  same "near miss: an i32's negation is checked" (census (pin "const j: i32 = -k;\nt = to_i64(j);")) "2 traps, 1 checked, 1 kept, 0 elided";
   same "a string's length less a constant: proved within i32 (node's longest string)"
-    (proved (pin "const s: string = \"abcdef\";\nconst j: i32 = s.length - 2;\nt = toI64(j);")) "sum 4:25";
+    (proved (pin "const s: string = \"abcdef\";\nconst j: i32 = s.length - 2;\nt = to_i64(j);")) "sum 4:25";
   same "a code unit less 48: proved within i32"
-    (proved (pin "const s: string = \"a9\";\nconst c: i32 = s.char_code_at(1) - 48;\nt = toI64(c);")) "sum 4:34";
+    (proved (pin "const s: string = \"a9\";\nconst c: i32 = s.char_code_at(1) - 48;\nt = to_i64(c);")) "sum 4:34";
   same "near miss: a code point plus a constant past i32's room is not proved"
-    (proved (pin "const s: string = \"a\";\nconst c: i32 = s.code_point_at(0) + 2147000000;\nt = toI64(c);")) "none";
+    (proved (pin "const s: string = \"a\";\nconst c: i32 = s.code_point_at(0) + 2147000000;\nt = to_i64(c);")) "none";
   finish "LOWERING FACTS RANGE FACTS"

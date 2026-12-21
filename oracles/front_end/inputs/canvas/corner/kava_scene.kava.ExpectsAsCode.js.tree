@@ -205,7 +205,7 @@ a	91	2	Local	0	0
 a	91	3	42	26
 n	90	3	Call
 n	92	1	Name
-a	93	1	toNumber
+a	93	1	to_number
 a	93	2	Undeclared
 a	93	3	42	30
 n	92	2	Single
@@ -215,23 +215,23 @@ n	96	1	Member
 n	97	1	Name
 a	98	1	S
 a	98	2	Local	1	0
-a	98	3	42	39
+a	98	3	42	40
 a	97	2	replay
-a	97	3	42	40
+a	97	3	42	41
 a	96	2	shots
-a	96	3	42	47
+a	96	3	42	48
 a	95	2	length
-a	95	3	42	53
-a	92	3	42	38
+a	95	3	42	54
+a	92	3	42	39
 a	90	4	42	28
 n	82	update	Updated
 n	99	1	Update
 n	100	1	ToName
 a	101	1	n
 a	101	2	Local	0	0
-a	101	3	42	65
+a	101	3	42	66
 a	100	2	Increment
-a	100	3	42	63
+a	100	3	42	64
 n	82	body	BlockStatement
 n	102	1	Block
 n	103	statements	Declare
@@ -419,15 +419,15 @@ a	162	2	Integer
 a	160	3	54	36
 n	159	3	Call
 n	163	1	Name
-a	164	1	toNumber
+a	164	1	to_number
 a	164	2	Undeclared
 a	164	3	54	44
 n	163	2	Single
 n	165	1	Name
 a	166	1	n
 a	166	2	Local	0	2
-a	166	3	54	53
-a	163	3	54	52
+a	166	3	54	54
+a	163	3	54	53
 a	159	4	54	40
 n	152	2	BlockStatement
 n	167	1	Block
@@ -546,15 +546,15 @@ a	215	2	Integer
 a	212	2	Set
 n	212	3	Call
 n	216	1	Name
-a	217	1	toNumber
+a	217	1	to_number
 a	217	2	Undeclared
 a	217	3	58	16
 n	216	2	Single
 n	218	1	Name
 a	219	1	n
 a	219	2	Local	1	2
-a	219	3	58	25
-a	216	3	58	24
+a	219	3	58	26
+a	216	3	58	25
 a	212	4	58	3
 n	168	statements	Expression
 n	220	1	Assign
@@ -627,7 +627,7 @@ a	249	3	63	8
 n	247	init	Initialized
 n	250	1	Call
 n	251	1	Name
-a	252	1	toNumber
+a	252	1	to_number
 a	252	2	Undeclared
 a	252	3	63	24
 n	251	2	Single
@@ -635,10 +635,10 @@ n	253	1	Member
 n	254	1	Name
 a	255	1	scene
 a	255	2	Local	0	5
-a	255	3	63	33
+a	255	3	63	34
 a	254	2	length
-a	254	3	63	38
-a	251	3	63	32
+a	254	3	63	39
+a	251	3	63	33
 a	247	at	63	8
 n	150	statements	Declare
 a	256	1	Const
@@ -999,15 +999,15 @@ a	390	2	Integer
 a	388	3	89	49
 n	387	3	Call
 n	391	1	Name
-a	392	1	toNumber
+a	392	1	to_number
 a	392	2	Undeclared
 a	392	3	89	57
 n	391	2	Single
 n	393	1	Name
 a	394	1	n
 a	394	2	Local	0	4
-a	394	3	89	66
-a	391	3	89	65
+a	394	3	89	67
+a	391	3	89	66
 a	387	4	89	53
 n	376	2	BlockStatement
 n	395	1	Block
@@ -1337,15 +1337,15 @@ a	519	2	Integer
 a	517	3	97	49
 n	516	3	Call
 n	520	1	Name
-a	521	1	toNumber
+a	521	1	to_number
 a	521	2	Undeclared
 a	521	3	97	57
 n	520	2	Single
 n	522	1	Name
 a	523	1	n
 a	523	2	Local	0	4
-a	523	3	97	66
-a	520	3	97	65
+a	523	3	97	67
+a	520	3	97	66
 a	516	4	97	53
 n	505	2	BlockStatement
 n	524	1	Block
@@ -1496,15 +1496,15 @@ a	583	2	Integer
 a	580	2	Set
 n	580	3	Call
 n	584	1	Name
-a	585	1	toNumber
+a	585	1	to_number
 a	585	2	Undeclared
 a	585	3	104	16
 n	584	2	Single
 n	586	1	Name
 a	587	1	n
 a	587	2	Local	0	4
-a	587	3	104	25
-a	584	3	104	24
+a	587	3	104	26
+a	584	3	104	25
 a	580	4	104	3
 n	525	statements	Return
 n	588	1	Call
@@ -1807,15 +1807,15 @@ a	710	2	Integer
 a	707	2	Set
 n	707	3	Call
 n	711	1	Name
-a	712	1	toNumber
+a	712	1	to_number
 a	712	2	Undeclared
 a	712	3	113	15
 n	711	2	Single
 n	713	1	Name
 a	714	1	n
 a	714	2	Local	0	4
-a	714	3	113	24
-a	711	3	113	23
+a	714	3	113	25
+a	711	3	113	24
 a	707	4	113	2
 n	343	statements	Return
 n	715	1	Binary

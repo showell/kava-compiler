@@ -101,7 +101,7 @@ function view_point(cam: Cam, k: i64, x: number, y: number, z: number): void {
 function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
 	let depth: number = 0;
 	for (let k: i64 = 0; k < count; ++k) depth += VIEW_Z[k];
-	const n: number = toNumber(count);
+	const n: number = to_number(count);
 	const clipped: i64 = clip_near(count);
 	if (clipped < 3) return;
 	const pts: number[] = [];

@@ -26,7 +26,7 @@ let typed_root_fix root = "type `" ^ root ^ "` where it is declared: `let " ^ ro
 
 let passed_function_fix = "call the function it stands for by its own name"
 
-let i64_to_number_why = "an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code"
+let i64_to_number_why = "an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code"
 
 let rounded_i64_text what = "is " ^ what ^ ", and " ^ i64_to_number_why
 
@@ -111,14 +111,14 @@ type fitting = { text : string; is_division : bool; place : string; shape : Kava
 let fraction_why = "a number may hold a fraction or NaN, so name the rounding"
 
 let rounding_fix ~text ~is_division ~convert =
-  let divided = if is_division then ", or `divTrunc(a, b)` for a division rounded toward zero" else "" in
+  let divided = if is_division then ", or `div_trunc(a, b)` for a division rounded toward zero" else "" in
   fraction_why ^ ": `" ^ convert ^ "(Math.floor(" ^ text ^ "))`" ^ divided
 
 let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   match (found, fitting.shape) with
-  | Whole I64, Number -> i64_to_number_why ^ ": write `toNumber(" ^ fitting.text ^ ")`"
+  | Whole I64, Number -> i64_to_number_why ^ ": write `to_number(" ^ fitting.text ^ ")`"
   | Number, Whole _ -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
-  | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `toI32(" ^ fitting.text ^ ")`, which traps when it is"
+  | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `to_i32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
 
 let key_fix ~(found : Kava_types.shape) fitting ~convert =
@@ -134,7 +134,7 @@ let is_local_name text : bool =
 
 let fix (known : Known.known) fitting =
   let target = name fitting.shape in
-  let convert = match fitting.shape with Number -> "toNumber" | Whole I32 -> "toI32" | Whole I64 -> "toI64" | _ -> "" in
+  let convert = match fitting.shape with Number -> "to_number" | Whole I32 -> "to_i32" | Whole I64 -> "to_i64" | _ -> "" in
   let is_array_place : bool = match fitting.shape with Array_of _ -> true | _ -> false in
   let is_collection_place : bool = match fitting.shape with Map_of _ | Set_of _ -> true | _ -> false in
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
@@ -161,7 +161,7 @@ let fix (known : Known.known) fitting =
     | Call_untyped callee -> result_fix callee
     | Named_untyped _ | Untyped_callee -> result_fix "f"
     | Index_not_integer _ | Index_unknown _ ->
-      "an index is a whole number, and a read outside the array traps: " ^ "type the index `i32` where it is declared, or convert it: `toI32(...)`"
+      "an index is a whole number, and a read outside the array traps: " ^ "type the index `i32` where it is declared, or convert it: `to_i32(...)`"
     | Made_untyped Made_map -> made_fix "Map"
     | Made_untyped Made_set -> made_fix "Set"
     | Made_untyped Made_array | Array_holes -> filled_fix
@@ -405,7 +405,7 @@ let kept_typed_refusal ~text shape place =
   "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
 
 let array_length_refusal ~text found =
-  "`" ^ text ^ "` is an array's length, a whole number, and it is " ^ found ^ ": give it an integer type, or convert it, `toI32(" ^ text ^ ")`"
+  "`" ^ text ^ "` is an array's length, a whole number, and it is " ^ found ^ ": give it an integer type, or convert it, `to_i32(" ^ text ^ ")`"
 
 let array_holes_refusal item =
   "`new Array<" ^ name item ^ ">(n)` has holes until it is filled: fill it where it is made, `new Array<" ^ name item ^ ">(n).fill(v)`"
@@ -478,7 +478,7 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   else if is_text then
     "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ ": convert one (`String(" ^ narrow ^ ")`)"
   else
-  let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
+  let convert = if one = Kava_types.Number || other = Kava_types.Number then "to_number" else "to_i64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in
   let reason = if is_rounded then ", and " ^ i64_to_number_why else "" in
   "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
@@ -488,17 +488,17 @@ let typeof_answer_refusal ~text ~(operator : Ast.binary_operator) ~missed =
   "`" ^ text ^ "` is always " ^ always ^ ": `typeof` never answers " ^ Printf.sprintf "%S" missed ^ "; its answers are "
   ^ String.concat ", " (List.rev (List.rev_map (Printf.sprintf "%S") Typeof_answers.answers))
 
-let bitwise_refusal ~text shape = "`" ^ text ^ "` takes i32s, and its operands are " ^ name shape ^ ": JavaScript would cut their bits to 32: convert them, `toI32(...)`"
+let bitwise_refusal ~text shape = "`" ^ text ^ "` takes i32s, and its operands are " ^ name shape ^ ": JavaScript would cut their bits to 32: convert them, `to_i32(...)`"
 
 let scalar_operands_refusal ~text ~operator shape = "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name shape ^ "s, which aren't numbers"
 
 let integer_division_refusal ~text ~(left : string) ~(right : string) shape =
-  "`" ^ text ^ "` divides " ^ name shape ^ "s, and its answer is a fraction: write `divTrunc(" ^ left ^ ", " ^ right
-  ^ ")`, or convert both (`toNumber`)"
+  "`" ^ text ^ "` divides " ^ name shape ^ "s, and its answer is a fraction: write `div_trunc(" ^ left ^ ", " ^ right
+  ^ ")`, or convert both (`to_number`)"
 
 let bit_not_refusal ~operand shape =
   let text = Expression_text.spelling operand in
-  "`~" ^ text ^ "` takes an i32, and `" ^ text ^ "` is " ^ name shape ^ ": JavaScript would cut its bits to 32: convert it, `toI32(...)`"
+  "`~" ^ text ^ "` takes an i32, and `" ^ text ^ "` is " ^ name shape ^ ": JavaScript would cut its bits to 32: convert it, `to_i32(...)`"
 
 let typed_function_assigned_refusal local = "`" ^ local ^ "` has a typed parameter: it takes no new value: declare a new name"
 
@@ -563,7 +563,7 @@ let expect_refusal ~text known = "an `expect` states a boolean, and `" ^ text ^ 
 
 let unmet_expect_refusal = "type: an `expect` states a comparison or a call, not a lone literal"
 let wrap_i64_refusal =
-  "`wrapI64` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `wrapI32`, or check the value's range explicitly"
+  "`wrap_i64` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `wrap_i32`, or check the value's range explicitly"
 
 let two_values_refusal conversion = "`" ^ conversion ^ "` takes two values, `" ^ conversion ^ "(a, b)`"
 
@@ -575,7 +575,7 @@ let conversion_value_refusal ~said conversion = said ^ ": `" ^ conversion ^ "` t
 
 let numberless_text text = "`" ^ text ^ "` is no number"
 
-let wrap_value_refusal text = "`" ^ text ^ "` is no number: `wrapI32` takes an i32, an i64 or a number"
+let wrap_value_refusal text = "`" ^ text ^ "` is no number: `wrap_i32` takes an i32, an i64 or a number"
 
 let items_handed_refusal ~text array =
   "`" ^ text ^ "` hands the items of a " ^ name array ^ " to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type"
@@ -613,7 +613,7 @@ let stepped_field_refusal ~written shape = "`" ^ written ^ "` is stepped as a nu
 
 let store_index_refusal ~written ~key =
   "`" ^ written ^ "` stores at `" ^ key
-  ^ "`, which is no integer: an index is a whole number, and a store outside the array traps: type the index `i32` where it is declared, or convert it: `toI32(...)`"
+  ^ "`, which is no integer: an index is a whole number, and a store outside the array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`"
 
 let item_changed_refusal ~written array =
   "`" ^ written ^ "` is changed from its old value, an item of a " ^ name array ^ ", which may be `undefined`: write it a new value: `" ^ written ^ " = <a value>`"

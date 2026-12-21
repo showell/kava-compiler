@@ -1,14 +1,14 @@
 kava-proved 1
 traps	2
-trap	0	6	24	Overflow	i64
+trap	0	6	25	Overflow	i64
 trap	1	6	10	Divided	i64
 declared-fields	0
 bindings	2
 binding	0	5	19	i64
 binding	1	5	27	i64
 expressions	5
-expression	0	6	18	Call	i64
-expression	1	6	24	Binary	i64
+expression	0	6	19	Call	i64
+expression	1	6	25	Binary	i64
 expression	2	8	23	Call	i64
 expression	3	9	23	Call	i64
 expression	4	10	23	Call	i64

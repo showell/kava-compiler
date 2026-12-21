@@ -9,13 +9,13 @@
 // and its call. x86/remarks.shale holds the plans (`conversion-walks.kava.facts`).
 function quartered(places: i64[], program: i64): i64 {
   let total: i64 = 0;
-  for (const place of places) total = total + (divTrunc(program, place) % 4);
+  for (const place of places) total = total + (div_trunc(program, place) % 4);
   return total;
 }
 
 function widened(places: i32[]): i64 {
   let total: i64 = 0;
-  for (const place of places) total = total + toI64(place) * 3;
+  for (const place of places) total = total + to_i64(place) * 3;
   return total;
 }
 
@@ -36,7 +36,7 @@ function called(places: i64[]): i64 {
 
 function chosen(places: i64[], k: i64): i64 {
   let total: i64 = 0;
-  for (const place of places) total = total + divTrunc(place, k > 0 ? k : 1);
+  for (const place of places) total = total + div_trunc(place, k > 0 ? k : 1);
   return total;
 }
 

@@ -23,9 +23,9 @@ expression	8	13	52	Member	i32
 expression	9	18	24	Binary	boolean
 expression	10	18	29	Step	i32
 expression	11	18	54	Call	string
-expression	12	18	63	Call	number
-expression	13	18	67	Binary	number
-expression	14	18	76	Binary	boolean
+expression	12	18	64	Call	number
+expression	13	18	68	Binary	number
+expression	14	18	77	Binary	boolean
 expression	15	20	20	Call	string
 expression	16	20	21	Unary	number
 signatures	1

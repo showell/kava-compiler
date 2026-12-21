@@ -11,8 +11,8 @@ binding	2	5	9	i64
 binding	3	6	7	i64
 binding	4	7	12	i64
 expressions	7
-expression	0	5	24	Call	i64
-expression	1	5	27	Member	i64
+expression	0	5	25	Call	i64
+expression	1	5	28	Member	i64
 expression	2	7	26	Binary	boolean
 expression	3	7	34	Step	i64
 expression	4	7	39	Binary	i64

@@ -153,15 +153,15 @@ let () =
   same "integer literals settle to i32" (outcome (program i32s "Math.imul(a, -3)")) "ok";
   same "a literal past i32's range is refused" (outcome (program i32s "Math.imul(a, 3000000000)")) ("kava: type: " ^ i32_past ^ " (line 3, column 25)");
   same "near miss: a number argument converted"
-    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(toI32(x), b)")) "ok";
-  same "a number argument is refused, naming toI32"
+    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(to_i32(x), b)")) "ok";
+  same "a number argument is refused, naming to_i32"
     (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(x, b)"))
-    "kava: type: `Math.imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 4, column 25)";
+    "kava: type: `Math.imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
   same "near miss: an i64 argument converted"
-    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(toI32(n), b)")) "ok";
-  same "an i64 argument is refused, naming toI32"
+    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(to_i32(n), b)")) "ok";
+  same "an i64 argument is refused, naming to_i32"
     (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(n, b)"))
-    "kava: type: `Math.imul(n, b)` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 4, column 25)";
+    "kava: type: `Math.imul(n, b)` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
   same "one argument is refused" (outcome (program i32s "Math.imul(a)"))
     "kava: arity: `Math.imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
   same "near miss: untyped, Math.imul stays JavaScript's" (outcome "const x = 2.5;\nprint_line(`${Math.imul(x, 3)}`);\n") "ok"
@@ -179,15 +179,15 @@ let () =
     (outcome "function f(): i32 {\n  return b + 1;\n}\nconst b: i32 = 2;\nprint_line(`${f()}`);\n") "ok"
 
 let () =
-  same "`>>>` of a number is refused, naming toI32" (outcome "const a: number = 1.5;\nprint_line(`${a >>> 0}`);\n")
-    "kava: type: `a >>> 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 2, column 15)";
-  same "near miss: the number converted" (outcome "const a: number = 1.5;\nprint_line(`${toI32(a) >>> 0}`);\n") "ok";
-  same "`>>>` of an i64 is refused, naming toI32" (outcome "const n: i64 = 5;\nprint_line(`${n >>> 0}`);\n")
-    "kava: type: `n >>> 0` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 2, column 15)";
+  same "`>>>` of a number is refused, naming to_i32" (outcome "const a: number = 1.5;\nprint_line(`${a >>> 0}`);\n")
+    "kava: type: `a >>> 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 2, column 15)";
+  same "near miss: the number converted" (outcome "const a: number = 1.5;\nprint_line(`${to_i32(a) >>> 0}`);\n") "ok";
+  same "`>>>` of an i64 is refused, naming to_i32" (outcome "const n: i64 = 5;\nprint_line(`${n >>> 0}`);\n")
+    "kava: type: `n >>> 0` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 2, column 15)";
   same "`>>>` of an i32 gives an i64" (outcome "const a: i32 = 3;\nconst u: i64 = a >>> 0;\nprint_line(`${u}`);\n") "ok";
   same "near miss: so it fits no i32 place"
     (outcome "const a: i32 = 3;\nconst u: i32 = a >>> 0;\nprint_line(`${u}`);\n")
-    "kava: type: `a >>> 0` is i64, and `u` is i32: an i64 may be past an i32's range: write `toI32(a >>> 0)`, which traps when it is (line 2, column 16)";
+    "kava: type: `a >>> 0` is i64, and `u` is i32: an i64 may be past an i32's range: write `to_i32(a >>> 0)`, which traps when it is (line 2, column 16)";
   same "near miss: untyped, `>>>` stays JavaScript's" (outcome "const a = 1.5;\nprint_line(`${a >>> 0}`);\n") "ok"
 
 let () =
@@ -220,8 +220,8 @@ let () =
     (outcome "const x: number = 3.5;\nconst s: Set<string> = new Set();\ns.add(x);\nprint_line(`${s.size}`);\n")
     "kava: type: `x` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(x)` (line 3, column 7)";
   same "a fraction in a Set<i64> is refused: name the rounding" (outcome (set_of "i64" "3.5"))
-    "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `toI64(Math.floor(3.5))` (line 2, column 6)";
-  same "near miss: the fix, rounded, is read" (outcome (set_of "i64" "toI64(Math.floor(3.5))")) "ok";
+    "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(Math.floor(3.5))` (line 2, column 6)";
+  same "near miss: the fix, rounded, is read" (outcome (set_of "i64" "to_i64(Math.floor(3.5))")) "ok";
   let set_made source = "const s: Set<string> = new Set([" ^ source ^ "]);\nprint_line(`${s.size}`);\n" in
   same "a number in a Set<string>'s source is refused as the Set's item: convert it" (outcome (set_made "1, 2"))
     "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
@@ -242,8 +242,8 @@ let () =
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
   same "near miss: the source's key converted is read" (outcome (map_made "Map<string, i64>" "[String(1), 2]")) "ok";
   same "a fraction as a Map<i64, string>'s source key is refused: name the rounding" (outcome (map_made "Map<i64, string>" "[1.5, \"a\"]"))
-    "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `toI64(Math.floor(1.5))` (line 1, column 7)";
-  same "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[toI64(Math.floor(1.5)), \"a\"]")) "ok";
+    "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(Math.floor(1.5))` (line 1, column 7)";
+  same "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[to_i64(Math.floor(1.5)), \"a\"]")) "ok";
   same "a string as a Map<string, i64>'s source value is refused: retype the value" (outcome (map_made "Map<string, i64>" "[\"a\", \"b\"]"))
     "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 1, column 7)";
   same "near miss: the value retyped is read" (outcome (map_made "Map<string, string>" "[\"a\", \"b\"]")) "ok";
@@ -354,7 +354,7 @@ let () =
     (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set(xs);\nprint_line(`${s.size}`);\n")
     "kava: type: `xs` is the source of a Set<i64>, and its items are i32, not i64: write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line 2, column 29)";
   same "near miss: the Set made empty, each item converted and added, is read"
-    (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(toI64(x));\n}\nprint_line(`${s.size}`);\n") "ok"
+    (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(to_i64(x));\n}\nprint_line(`${s.size}`);\n") "ok"
 
 let () =
   same "the parser's refusal names JavaScript's reading" (Shared_refusal.refusal_text New_type_arguments)
@@ -390,7 +390,7 @@ let () =
     "kava: type: `p === q` compares { x: i64, y: i64 } and { x: i64 }, two types, and an operator takes two values of one type: give both values one type (line 3, column 15)";
   same "near miss: two numbers are still told their conversion"
     (outcome "const a: i64 = 1;\nconst b: number = 2;\nprint_line(`${a < b}`);\n")
-    "kava: type: `a < b` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(a)`) (line 3, column 15)";
+    "kava: type: `a < b` compares i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(a)`) (line 3, column 15)";
   let coerced value = "function f(b: boolean): i64 {\n  const z = " ^ value ^ ";\n  return 1;\n}\nprint_line(`${f(true)}`);\n" in
   same "a boolean times a number is told the choice that makes it one" (outcome (coerced "b * 2"))
     "kava: type: `b * 2` multiplies boolean and number, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 13)";
@@ -418,12 +418,12 @@ let () =
   same "near miss: in untyped code, the comparison is JavaScript's" (outcome "print_line(`${\"1\" === 1}`);\n") "ok";
   same "a literal local written only by bitwise answers is an i32" (outcome "let flags = 0;\nflags |= 4;\nflags &= ~1;\nprint_line(`${flags}`);\n") "ok";
   same "near miss: a bitwise read alone gives no i32" (outcome "let y = 1;\ny = y * 2;\nprint_line(`${y | 0}`);\n")
-    "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
+    "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 3, column 15)";
   same "a string literal's length is a typed i32, which widens exactly to a number" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n")) "ok";
   same "a conditional's i32 and i64 arms meet at i64 (LANGUAGE.md 2.2: an i32 widens exactly)" (outcome "function f(a: i32, b: i64): i64 {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2)}`);\n") "ok";
   same "a conditional's i32 and number arms meet at number" (outcome "function f(a: i32, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n") "ok";
   same "near miss: an i64 arm and a number arm don't meet" (outcome "function f(a: i64, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n")
-    "kava: type: `(a < 0) ? a : b` has no known type (it is one of two values that differ), and `f`'s result is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number` (line 2, column 10)";
+    "kava: type: `(a < 0) ? a : b` has no known type (it is one of two values that differ), and `f`'s result is number: convert it to its type where it comes from: `to_number(...)` of a number, or annotate its source as `number` (line 2, column 10)";
   same "an assignment inside an expression is refused (Steve 12-20: one effect per statement)" (outcome "let s = \"a\";\nlet t = \"b\";\nt = (s += \"x\");\nprint_line(`${t}`);\n")
     "kava: `s += \"x\"` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 3, column 6)";
   same "near miss: the same as two statements" (outcome "let s = \"a\";\nlet t = \"b\";\ns += \"x\";\nt = s;\nprint_line(`${t}`);\n") "ok";
@@ -436,7 +436,7 @@ let () =
   same "a write in a parameter's default is refused"
     (outcome "let x = 0;\nfunction f(p = (x = 1)) {\n  return p;\n}\nprint_line(`${f()}`);\n")
     "kava: `x = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 2, column 17)";
-  same "near miss: converted, loose code adds it" (outcome "print_line(`${toNumber(\"abc\".length) + 0.5}`);\n") "ok";
+  same "near miss: converted, loose code adds it" (outcome "print_line(`${to_number(\"abc\".length) + 0.5}`);\n") "ok";
   same "a string literal ordered against a number is refused" (outcome (typed "  print_line(`${\"a\" < n}`);\n"))
     "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 21)";
   same "near miss: the fix, the number converted, compiles" (outcome (typed "  print_line(`${\"a\" < String(n)}`);\n")) "ok";

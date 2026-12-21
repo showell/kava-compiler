@@ -1,10 +1,10 @@
 // One trap: `divTrunc`'s one overflow, -2^31 by -1 ends the program, after the near miss
 // beside it. A trap can't be caught (kava/LANGUAGE.md, 2.4; general policy).
 function quotient(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function longQuotient(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 
 const least      = -2147483648;

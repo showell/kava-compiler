@@ -15,15 +15,15 @@ function digitSum(n: i64): i64 {
   let rest: i64 = n;
   while (rest > 0) {
     sum = sum + rest % 10;
-    rest = divTrunc(rest, 10);
+    rest = div_trunc(rest, 10);
   }
   return sum;
 }
 function shout(word, count) {
   let text = "";
-  text = repeated(String(word), toI64(Number(count)));
+  text = repeated(String(word), to_i64(Number(count)));
   text = text + (count > 2 ? "!" : ".");
-  const total = digitSum(toI64(Number(count)) * 1234);
+  const total = digitSum(to_i64(Number(count)) * 1234);
   let name = "anonymous";
   if (typeof word === "string") name = word;
   return `${name}: ${text} ${total} ${typeof count}`;

@@ -1,24 +1,24 @@
 kava-reader 1
 file	"cost-halving-power-range.kava"
 strip_edits	6
-strip_edits	0	{start=229, end=236, text=""}
-strip_edits	1	{start=237, end=242, text=""}
-strip_edits	2	{start=242, end=270, text=""}
-strip_edits	3	{start=281, end=286, text=""}
-strip_edits	4	{start=300, end=305, text=""}
-strip_edits	5	{start=487, end=554, text=""}
+strip_edits	0	{start=231, end=238, text=""}
+strip_edits	1	{start=239, end=244, text=""}
+strip_edits	2	{start=244, end=272, text=""}
+strip_edits	3	{start=283, end=288, text=""}
+strip_edits	4	{start=302, end=307, text=""}
+strip_edits	5	{start=492, end=559, text=""}
 checked_edits	11
-checked_edits	0	{start=229, end=236, text=""}
-checked_edits	1	{start=237, end=242, text=""}
-checked_edits	2	{start=243, end=243, text="/* "}
-checked_edits	3	{start=270, end=270, text=" */"}
-checked_edits	4	{start=281, end=286, text=""}
-checked_edits	5	{start=291, end=291, text=" if (!($kava_is_i64(lo))) $kava_fail(\"kava: type lo: i64 failed (cost-halving-power-range.kava, line 3)\");"}
-checked_edits	6	{start=300, end=305, text=""}
-checked_edits	7	{start=358, end=358, text=" if (!($kava_is_i64(hi))) $kava_fail(\"kava: type hi: i64 failed (cost-halving-power-range.kava, line 4)\");"}
-checked_edits	8	{start=473, end=479, text="{ const result ="}
-checked_edits	9	{start=483, end=483, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-halving-power-range.kava, line 2)\"); return result; }"}
-checked_edits	10	{start=487, end=496, text="function $kava_size_main"}
+checked_edits	0	{start=231, end=238, text=""}
+checked_edits	1	{start=239, end=244, text=""}
+checked_edits	2	{start=245, end=245, text="/* "}
+checked_edits	3	{start=272, end=272, text=" */"}
+checked_edits	4	{start=283, end=288, text=""}
+checked_edits	5	{start=293, end=293, text=" if (!($kava_is_i64(lo))) $kava_fail(\"kava: type lo: i64 failed (cost-halving-power-range.kava, line 3)\");"}
+checked_edits	6	{start=302, end=307, text=""}
+checked_edits	7	{start=362, end=362, text=" if (!($kava_is_i64(hi))) $kava_fail(\"kava: type hi: i64 failed (cost-halving-power-range.kava, line 4)\");"}
+checked_edits	8	{start=478, end=484, text="{ const result ="}
+checked_edits	9	{start=488, end=488, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-halving-power-range.kava, line 2)\"); return result; }"}
+checked_edits	10	{start=492, end=501, text="function $kava_size_main"}
 body_wraps	0
 uses	33
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -27,20 +27,20 @@ uses	2	{name="xs", index=14, line=2, column=48, role=Read, code=Clausal}
 uses	3	{name="length", index=16, line=2, column=51, role=Field, code=Clausal}
 uses	4	{name="lo", index=20, line=3, column=7, role=Bound, code=Ordinary}
 uses	5	{name="hi", index=27, line=4, column=7, role=Bound, code=Ordinary}
-uses	6	{name="toI64", index=31, line=4, column=17, role=Read, code=Ordinary}
-uses	7	{name="Math", index=33, line=4, column=23, role=Read, code=Ordinary}
-uses	8	{name="floor", index=35, line=4, column=28, role=Field, code=Ordinary}
-uses	9	{name="Math", index=37, line=4, column=34, role=Read, code=Ordinary}
-uses	10	{name="sqrt", index=39, line=4, column=39, role=Field, code=Ordinary}
-uses	11	{name="toNumber", index=41, line=4, column=44, role=Read, code=Ordinary}
-uses	12	{name="xs", index=43, line=4, column=53, role=Read, code=Ordinary}
-uses	13	{name="length", index=45, line=4, column=56, role=Field, code=Ordinary}
+uses	6	{name="to_i64", index=31, line=4, column=17, role=Read, code=Ordinary}
+uses	7	{name="Math", index=33, line=4, column=24, role=Read, code=Ordinary}
+uses	8	{name="floor", index=35, line=4, column=29, role=Field, code=Ordinary}
+uses	9	{name="Math", index=37, line=4, column=35, role=Read, code=Ordinary}
+uses	10	{name="sqrt", index=39, line=4, column=40, role=Field, code=Ordinary}
+uses	11	{name="to_number", index=41, line=4, column=45, role=Read, code=Ordinary}
+uses	12	{name="xs", index=43, line=4, column=55, role=Read, code=Ordinary}
+uses	13	{name="length", index=45, line=4, column=58, role=Field, code=Ordinary}
 uses	14	{name="lo", index=53, line=5, column=10, role=Read, code=Ordinary}
 uses	15	{name="hi", index=55, line=5, column=15, role=Read, code=Ordinary}
 uses	16	{name="mid", index=59, line=6, column=11, role=Bound, code=Ordinary}
-uses	17	{name="divTrunc", index=61, line=6, column=17, role=Read, code=Ordinary}
-uses	18	{name="lo", index=63, line=6, column=26, role=Read, code=Ordinary}
-uses	19	{name="hi", index=65, line=6, column=31, role=Read, code=Ordinary}
+uses	17	{name="div_trunc", index=61, line=6, column=17, role=Read, code=Ordinary}
+uses	18	{name="lo", index=63, line=6, column=27, role=Read, code=Ordinary}
+uses	19	{name="hi", index=65, line=6, column=32, role=Read, code=Ordinary}
 uses	20	{name="mid", index=72, line=7, column=9, role=Read, code=Ordinary}
 uses	21	{name="hi", index=76, line=7, column=18, role=Assigned, code=Ordinary}
 uses	22	{name="mid", index=78, line=7, column=23, role=Read, code=Ordinary}
@@ -71,7 +71,7 @@ sites	0	{index=35, kind=Called("floor")}
 sites	1	{index=39, kind=Called("sqrt")}
 sites	2	{index=104, kind=Called("from")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=31}, body=Framed({open=272, close=484}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=31}, body=Framed({open=274, close=489}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"

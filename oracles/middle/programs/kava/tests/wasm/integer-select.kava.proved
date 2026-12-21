@@ -86,9 +86,9 @@ expression	7	33	10	Binary	boolean
 expression	8	34	12	Binary	i64
 expression	9	37	20	Binary	boolean
 expression	10	37	39	Unary	i32
-expression	11	41	18	Call	number
-expression	12	41	21	Binary	boolean
-expression	13	41	34	Binary	number
+expression	11	41	19	Call	number
+expression	12	41	22	Binary	boolean
+expression	13	41	35	Binary	number
 expression	14	44	12	Binary	i64
 expression	15	47	12	Binary	boolean
 expression	16	47	23	Call	i64

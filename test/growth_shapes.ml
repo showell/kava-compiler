@@ -33,7 +33,7 @@ let linked_ring n =
 
 let wide n =
   let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
-  let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + toNumber(r.f%d.length);\n" i)) in
+  let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + to_number(r.f%d.length);\n" i)) in
   Printf.sprintf "type R = { %s };\nfunction h(r: R): number {\n  let t: number = 0;\n%s  return t;\n}\n%sconst o: R = { %s };\nlet u: number = 0;\n%sprint_line(`${u}`);\n"
     fields reads
     (repeat n (fun i -> Printf.sprintf "function g%d(r: R): number { return h(r); }\n" i))
@@ -47,7 +47,7 @@ let many_params n =
     (String.concat "" (each (fun j -> Printf.sprintf "  a%d.push(\"x\" + i);\n" j)))
     (String.concat "" (each (fun j -> Printf.sprintf "    const a%d: string[] = [];\n" j)))
     (String.concat ", " (each (Printf.sprintf "a%d")))
-    (String.concat " + " (each (Printf.sprintf "toI32(a%d.length)")))
+    (String.concat " + " (each (Printf.sprintf "to_i32(a%d.length)")))
 
 let integer_chain n =
   repeat n (fun i -> Printf.sprintf "function f%d(k: i64): i64 { return f%d(k + 1) - 1; }\n" i (i + 1))

@@ -6,7 +6,7 @@
 type V = { x: number, y: number };
 
 function made(i: i64): V {
-  return { x: toNumber(i), y: toNumber(i) * 2 };
+  return { x: to_number(i), y: to_number(i) * 2 };
 }
 
 function main(): void {

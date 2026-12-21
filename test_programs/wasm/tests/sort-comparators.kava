@@ -28,7 +28,7 @@ function sizes(n: i64): string {
   const reversed: i64[] = made(n, 1, 1000);
   reversed.sort((a, b) => b - a);
   const ties: i64[] = [];
-  for (let i: i64 = 0; i < n; ++i) ties.push(divTrunc(n - i, 2));
+  for (let i: i64 = 0; i < n; ++i) ties.push(div_trunc(n - i, 2));
   ties.sort((a, b) => a - b);
   return `${digest(up)} ${digest(down)} ${digest(sorted)} ${digest(reversed)} ${digest(ties)}`;
 }
@@ -36,17 +36,17 @@ const counts: i64[] = [0, 1, 2, 3, 63, 64, 65, 127, 200];
 for (const n of counts) print_line(sizes(n));
 const people: Person[] = [];
 const names: string[] = ["eve", "bo", "ann", "cy", "bo", "ann"];
-for (let i: i64 = 0; i < 90; ++i) people.push({ id: i, name: names[i % names.length], age: toI32((i * 7) % 5) });
+for (let i: i64 = 0; i < 90; ++i) people.push({ id: i, name: names[i % names.length], age: to_i32((i * 7) % 5) });
 function ids(ps: Person[]): string {
   let text: string = "";
   for (const p of ps) text = text + (text === "" ? "" : ",") + p.id;
   return text;
 }
 const byAge: Person[] = [...people];
-byAge.sort((a, b) => toNumber(a.age - b.age));
+byAge.sort((a, b) => to_number(a.age - b.age));
 print_line(ids(byAge));
 const byNameThenAge: Person[] = [...people];
-byNameThenAge.sort((a, b) => (a.name !== b.name ? (a.name < b.name ? -1 : 1) : toNumber(b.age - a.age)));
+byNameThenAge.sort((a, b) => (a.name !== b.name ? (a.name < b.name ? -1 : 1) : to_number(b.age - a.age)));
 print_line(ids(byNameThenAge));
 const few: Person[] = people.slice(0, 20);
 few.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));

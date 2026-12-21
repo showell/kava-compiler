@@ -10,7 +10,7 @@ binding	1	8	15	i64
 binding	2	9	7	i64
 binding	3	10	12	i64
 expressions	6
-expression	0	7	45	Call	i32
+expression	0	7	46	Call	i32
 expression	1	10	26	Binary	boolean
 expression	2	10	31	Step	i64
 expression	3	10	36	Step	i64

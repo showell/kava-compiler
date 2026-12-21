@@ -16,13 +16,13 @@ strip_edits	11	{start=619, end=624, text=""}
 strip_edits	12	{start=625, end=630, text=""}
 strip_edits	13	{start=661, end=666, text=""}
 strip_edits	14	{start=681, end=686, text=""}
-strip_edits	15	{start=980, end=985, text=""}
-strip_edits	16	{start=1043, end=1048, text=""}
-strip_edits	17	{start=1088, end=1093, text=""}
-strip_edits	18	{start=1135, end=1143, text=""}
-strip_edits	19	{start=1284, end=1291, text=""}
-strip_edits	20	{start=1402, end=1407, text=""}
-strip_edits	21	{start=1423, end=1428, text=""}
+strip_edits	15	{start=985, end=990, text=""}
+strip_edits	16	{start=1049, end=1054, text=""}
+strip_edits	17	{start=1094, end=1099, text=""}
+strip_edits	18	{start=1141, end=1149, text=""}
+strip_edits	19	{start=1293, end=1300, text=""}
+strip_edits	20	{start=1411, end=1416, text=""}
+strip_edits	21	{start=1432, end=1437, text=""}
 checked_edits	41
 checked_edits	0	{start=405, end=410, text=""}
 checked_edits	1	{start=413, end=418, text=""}
@@ -51,20 +51,20 @@ checked_edits	23	{start=661, end=666, text=""}
 checked_edits	24	{start=671, end=671, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (integer-zero.kava, line 22)\");"}
 checked_edits	25	{start=681, end=686, text=""}
 checked_edits	26	{start=692, end=692, text=" if (!($kava_is_i64(one))) $kava_fail(\"kava: type one: i64 failed (integer-zero.kava, line 23)\");"}
-checked_edits	27	{start=980, end=985, text=""}
-checked_edits	28	{start=990, end=990, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (integer-zero.kava, line 27)\");"}
-checked_edits	29	{start=1043, end=1048, text=""}
-checked_edits	30	{start=1054, end=1054, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (integer-zero.kava, line 30)\");"}
-checked_edits	31	{start=1088, end=1093, text=""}
-checked_edits	32	{start=1099, end=1099, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (integer-zero.kava, line 33)\");"}
-checked_edits	33	{start=1135, end=1143, text=""}
-checked_edits	34	{start=1149, end=1149, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (integer-zero.kava, line 36)\");"}
-checked_edits	35	{start=1284, end=1291, text=""}
-checked_edits	36	{start=1333, end=1333, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (integer-zero.kava, line 39)\");"}
-checked_edits	37	{start=1402, end=1407, text=""}
-checked_edits	38	{start=1412, end=1412, text=" if (!($kava_is_i32(small))) $kava_fail(\"kava: type small: i32 failed (integer-zero.kava, line 41)\");"}
-checked_edits	39	{start=1423, end=1428, text=""}
-checked_edits	40	{start=1433, end=1433, text=" if (!($kava_is_i64(near))) $kava_fail(\"kava: type near: i64 failed (integer-zero.kava, line 42)\");"}
+checked_edits	27	{start=985, end=990, text=""}
+checked_edits	28	{start=995, end=995, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (integer-zero.kava, line 27)\");"}
+checked_edits	29	{start=1049, end=1054, text=""}
+checked_edits	30	{start=1060, end=1060, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (integer-zero.kava, line 30)\");"}
+checked_edits	31	{start=1094, end=1099, text=""}
+checked_edits	32	{start=1105, end=1105, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (integer-zero.kava, line 33)\");"}
+checked_edits	33	{start=1141, end=1149, text=""}
+checked_edits	34	{start=1155, end=1155, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (integer-zero.kava, line 36)\");"}
+checked_edits	35	{start=1293, end=1300, text=""}
+checked_edits	36	{start=1342, end=1342, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (integer-zero.kava, line 39)\");"}
+checked_edits	37	{start=1411, end=1416, text=""}
+checked_edits	38	{start=1421, end=1421, text=" if (!($kava_is_i32(small))) $kava_fail(\"kava: type small: i32 failed (integer-zero.kava, line 41)\");"}
+checked_edits	39	{start=1432, end=1437, text=""}
+checked_edits	40	{start=1442, end=1442, text=" if (!($kava_is_i64(near))) $kava_fail(\"kava: type near: i64 failed (integer-zero.kava, line 42)\");"}
 body_wraps	0
 uses	96
 uses	0	{name="times", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -100,23 +100,23 @@ uses	29	{name="negated", index=146, line=25, column=15, role=Read, code=Ordinary
 uses	30	{name="negated32", index=151, line=25, column=29, role=Read, code=Ordinary}
 uses	31	{name="rem32", index=156, line=25, column=45, role=Read, code=Ordinary}
 uses	32	{name="print_line", index=167, line=26, column=1, role=Read, code=Ordinary}
-uses	33	{name="divTrunc", index=170, line=26, column=15, role=Read, code=Ordinary}
-uses	34	{name="one", index=172, line=26, column=24, role=Read, code=Ordinary}
-uses	35	{name="divTrunc", index=177, line=26, column=35, role=Read, code=Ordinary}
-uses	36	{name="zero", index=179, line=26, column=44, role=Read, code=Ordinary}
-uses	37	{name="divFloor", index=185, line=26, column=57, role=Read, code=Ordinary}
-uses	38	{name="zero", index=187, line=26, column=66, role=Read, code=Ordinary}
-uses	39	{name="divTrunc", index=193, line=26, column=79, role=Read, code=Ordinary}
-uses	40	{name="one", index=195, line=26, column=88, role=Read, code=Ordinary}
-uses	41	{name="divFloor", index=201, line=26, column=100, role=Read, code=Ordinary}
-uses	42	{name="one", index=203, line=26, column=109, role=Read, code=Ordinary}
+uses	33	{name="div_trunc", index=170, line=26, column=15, role=Read, code=Ordinary}
+uses	34	{name="one", index=172, line=26, column=25, role=Read, code=Ordinary}
+uses	35	{name="div_trunc", index=177, line=26, column=36, role=Read, code=Ordinary}
+uses	36	{name="zero", index=179, line=26, column=46, role=Read, code=Ordinary}
+uses	37	{name="div_floor", index=185, line=26, column=59, role=Read, code=Ordinary}
+uses	38	{name="zero", index=187, line=26, column=69, role=Read, code=Ordinary}
+uses	39	{name="div_trunc", index=193, line=26, column=82, role=Read, code=Ordinary}
+uses	40	{name="one", index=195, line=26, column=92, role=Read, code=Ordinary}
+uses	41	{name="div_floor", index=201, line=26, column=104, role=Read, code=Ordinary}
+uses	42	{name="one", index=203, line=26, column=114, role=Read, code=Ordinary}
 uses	43	{name="x", index=211, line=27, column=5, role=Bound, code=Ordinary}
 uses	44	{name="x", index=217, line=28, column=1, role=Assigned, code=Ordinary}
 uses	45	{name="x", index=220, line=28, column=6, role=Read, code=Ordinary}
 uses	46	{name="print_line", index=222, line=29, column=1, role=Read, code=Ordinary}
 uses	47	{name="x", index=225, line=29, column=15, role=Read, code=Ordinary}
-uses	48	{name="toNumber", index=229, line=29, column=24, role=Read, code=Ordinary}
-uses	49	{name="x", index=231, line=29, column=33, role=Read, code=Ordinary}
+uses	48	{name="to_number", index=229, line=29, column=24, role=Read, code=Ordinary}
+uses	49	{name="x", index=231, line=29, column=34, role=Read, code=Ordinary}
 uses	50	{name="m", index=237, line=30, column=5, role=Bound, code=Ordinary}
 uses	51	{name="m", index=244, line=31, column=1, role=Updated, code=Ordinary}
 uses	52	{name="print_line", index=248, line=32, column=1, role=Read, code=Ordinary}
@@ -127,11 +127,11 @@ uses	56	{name="print_line", index=267, line=35, column=1, role=Read, code=Ordina
 uses	57	{name="r", index=270, line=35, column=15, role=Read, code=Ordinary}
 uses	58	{name="n", index=275, line=36, column=7, role=Bound, code=Ordinary}
 uses	59	{name="print_line", index=282, line=37, column=1, role=Read, code=Ordinary}
-uses	60	{name="toI64", index=285, line=37, column=15, role=Read, code=Ordinary}
-uses	61	{name="n", index=287, line=37, column=21, role=Read, code=Ordinary}
-uses	62	{name="toI32", index=290, line=37, column=27, role=Read, code=Ordinary}
-uses	63	{name="n", index=292, line=37, column=33, role=Read, code=Ordinary}
-uses	64	{name="toI64", index=295, line=37, column=39, role=Read, code=Ordinary}
+uses	60	{name="to_i64", index=285, line=37, column=15, role=Read, code=Ordinary}
+uses	61	{name="n", index=287, line=37, column=22, role=Read, code=Ordinary}
+uses	62	{name="to_i32", index=290, line=37, column=28, role=Read, code=Ordinary}
+uses	63	{name="n", index=292, line=37, column=35, role=Read, code=Ordinary}
+uses	64	{name="to_i64", index=295, line=37, column=41, role=Read, code=Ordinary}
 uses	65	{name="print_line", index=303, line=38, column=1, role=Read, code=Ordinary}
 uses	66	{name="Math", index=306, line=38, column=15, role=Read, code=Ordinary}
 uses	67	{name="min", index=308, line=38, column=20, role=Field, code=Ordinary}

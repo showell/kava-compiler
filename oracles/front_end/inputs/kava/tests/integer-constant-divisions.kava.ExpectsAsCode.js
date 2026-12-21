@@ -4,18 +4,18 @@
 // 100, powers of two and large ones), each over dividends at 0, ±1, either
 // side of the divisor's multiples and i64's edge, ±(2^53 - 1). The
 // remainders that are -0 in doubles are 0 here, as an integer holds no -0.
-function by1(n     )         { return divTrunc(n, 1) + "," + n % 1; }
-function byMinus1(n     )         { return divTrunc(n, -1) + "," + n % -1; }
-function by2(n     )         { return divTrunc(n, 2) + "," + n % 2; }
-function by3(n     )         { return divTrunc(n, 3) + "," + n % 3; }
-function by7(n     )         { return divTrunc(n, 7) + "," + n % 7; }
-function byMinus7(n     )         { return divTrunc(n, -7) + "," + n % -7; }
-function by10(n     )         { return divTrunc(n, 10) + "," + n % 10; }
-function by100(n     )         { return divTrunc(n, 100) + "," + n % 100; }
-function by1024(n     )         { return divTrunc(n, 1024) + "," + n % 1024; }
-function byMinus1024(n     )         { return divTrunc(n, -1024) + "," + n % -1024; }
-function byPrime(n     )         { return divTrunc(n, 2147483647) + "," + n % 2147483647; }
-function byMost(n     )         { return divTrunc(n, 9007199254740991) + "," + n % 9007199254740991; }
+function by1(n     )         { return div_trunc(n, 1) + "," + n % 1; }
+function byMinus1(n     )         { return div_trunc(n, -1) + "," + n % -1; }
+function by2(n     )         { return div_trunc(n, 2) + "," + n % 2; }
+function by3(n     )         { return div_trunc(n, 3) + "," + n % 3; }
+function by7(n     )         { return div_trunc(n, 7) + "," + n % 7; }
+function byMinus7(n     )         { return div_trunc(n, -7) + "," + n % -7; }
+function by10(n     )         { return div_trunc(n, 10) + "," + n % 10; }
+function by100(n     )         { return div_trunc(n, 100) + "," + n % 100; }
+function by1024(n     )         { return div_trunc(n, 1024) + "," + n % 1024; }
+function byMinus1024(n     )         { return div_trunc(n, -1024) + "," + n % -1024; }
+function byPrime(n     )         { return div_trunc(n, 2147483647) + "," + n % 2147483647; }
+function byMost(n     )         { return div_trunc(n, 9007199254740991) + "," + n % 9007199254740991; }
 
 const dividends        = [0, 1, -1, 2, -2, 6, -6, 7, -7, 8, -8, 13, -13, 99, 100, 101, -99, -100, -101,
   1023, 1024, 1025, -1023, -1024, -1025, 2147483646, 2147483647, 2147483648, -2147483647, -2147483648,

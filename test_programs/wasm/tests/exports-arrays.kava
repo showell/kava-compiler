@@ -8,7 +8,7 @@
 // out its bytes twice.
 function made(n: i64): number[] {
 	const a: number[] = [];
-	for (let i: i64 = 0; i < n; ++i) a.push(toNumber(i) + 0.5);
+	for (let i: i64 = 0; i < n; ++i) a.push(to_number(i) + 0.5);
 	return a;
 }
 function grown(a: number[], k: i64): i64 {

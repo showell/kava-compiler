@@ -10,10 +10,10 @@ function total(vs       )                             {
 function work(xs       , ys       )                             {
   let s         = 0;
   for (let i         = 0; i < Infinity; ++i) {
-    if (i >= toNumber(ys.length)) break;
+    if (i >= to_number(ys.length)) break;
     s += i;
   }
-  return toI64(s) + xs.length;
+  return to_i64(s) + xs.length;
 }
 
               

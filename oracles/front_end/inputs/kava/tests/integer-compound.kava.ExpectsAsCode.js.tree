@@ -599,7 +599,7 @@ a	235	3	46	1
 a	234	2	Combine	Add
 n	234	3	Call
 n	236	1	Name
-a	237	1	toI64
+a	237	1	to_i64
 a	237	2	Undeclared
 a	237	3	46	10
 n	236	2	Single
@@ -607,16 +607,16 @@ n	238	1	Call
 n	239	1	Name
 a	240	1	kept32
 a	240	2	Local	0	1
-a	240	3	46	16
+a	240	3	46	17
 n	239	2	Single
 n	241	1	Unary
 a	242	1	Negate
 n	242	2	Number
 a	243	1	401c000000000000
 a	243	2	Integer
-a	242	3	46	23
-a	239	3	46	22
-a	236	3	46	15
+a	242	3	46	24
+a	239	3	46	23
+a	236	3	46	16
 a	234	4	46	1
 n	1	statements	Expression
 n	244	1	Call

@@ -1,16 +1,16 @@
 kava-reader 1
 file	"type-mismatch.kava"
 strip_edits	3
-strip_edits	0	{start=179, end=184, text=""}
-strip_edits	1	{start=185, end=190, text=""}
-strip_edits	2	{start=214, end=222, text=""}
+strip_edits	0	{start=180, end=185, text=""}
+strip_edits	1	{start=186, end=191, text=""}
+strip_edits	2	{start=215, end=223, text=""}
 checked_edits	6
-checked_edits	0	{start=179, end=184, text=""}
-checked_edits	1	{start=185, end=190, text=""}
-checked_edits	2	{start=195, end=201, text="{ const result ="}
-checked_edits	3	{start=204, end=204, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-mismatch.kava, line 2)\"); return result; }"}
-checked_edits	4	{start=214, end=222, text=""}
-checked_edits	5	{start=229, end=229, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-mismatch.kava, line 5)\");"}
+checked_edits	0	{start=180, end=185, text=""}
+checked_edits	1	{start=186, end=191, text=""}
+checked_edits	2	{start=196, end=202, text="{ const result ="}
+checked_edits	3	{start=205, end=205, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-mismatch.kava, line 2)\"); return result; }"}
+checked_edits	4	{start=215, end=223, text=""}
+checked_edits	5	{start=230, end=230, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-mismatch.kava, line 5)\");"}
 body_wraps	0
 uses	7
 uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}

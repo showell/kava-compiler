@@ -1318,7 +1318,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       read_call ctx String_reads.index_of_routine;
       if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean)
       else Some Value_kind.Integer
-  | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
+  | Call { callee = Name ("index_of_from", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
       known ctx ~kind:Value_kind.Text s;
       known ctx ~kind:Value_kind.Text sought;
       known ctx ~kind:Value_kind.Number from;
@@ -1462,11 +1462,11 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
            | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
           Some Value_kind.Number
       | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> failwith "kava bug: a Math method's answer is no number")
-  | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+  | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       kept_recorded ctx at;
       known ctx ~kind:Value_kind.Number a;
       Some Value_kind.Number
-  | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+  | Call { callee = Name (("to_i32" | "to_i64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
       match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
@@ -1477,10 +1477,10 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
           kept_recorded ctx at;
           known ctx ~kind:Value_kind.Integer a;
           Some Value_kind.Integer)
-  | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+  | Call { callee = Name ("wrap_i32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       (match trap_found ctx at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
        | Some trap -> Lower_traps.wrapped ctx.shared.census trap
-       | None -> failwith "kava bug: a wrapI32 with no trap proved");
+       | None -> failwith "kava bug: a wrap_i32 with no trap proved");
       (match Node_kinds.natural facts a with
        | Some Value_kind.Integer -> known ctx ~kind:Value_kind.Integer a
        | _ ->
@@ -1499,12 +1499,12 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       numeric ctx Numeric_op.I32_wrap_i64;
       numeric ctx Numeric_op.I64_extend_i32_s;
       Some Value_kind.Integer
-  | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (
+  | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (
       known ctx ~kind:Value_kind.Integer a;
       known ctx ~kind:Value_kind.Integer b;
       let is_wanted (operation : Trap.operation) : bool =
         match operation, name with
-        | Trap.Integer_trap (Divided, _), "divTrunc" | Trap.Integer_trap (Floored, _), "divFloor" -> true
+        | Trap.Integer_trap (Divided, _), "div_trunc" | Trap.Integer_trap (Floored, _), "div_floor" -> true
         | _ -> false
       in
       match trap_found ctx at ~is_wanted with

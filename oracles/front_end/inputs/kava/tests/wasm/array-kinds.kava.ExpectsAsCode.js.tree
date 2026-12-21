@@ -259,19 +259,19 @@ n	107	1	Binary
 a	108	1	Divide
 n	108	2	Call
 n	109	1	Name
-a	110	1	toNumber
+a	110	1	to_number
 a	110	2	Undeclared
 a	110	3	15	47
 n	109	2	Single
 n	111	1	Name
 a	112	1	i
 a	112	2	Local	0	0
-a	112	3	15	56
-a	109	3	15	55
+a	112	3	15	57
+a	109	3	15	56
 n	108	3	Number
 a	113	1	4000000000000000
 a	113	2	Integer
-a	108	4	15	59
+a	108	4	15	60
 a	104	3	15	46
 a	89	capture	CapturesNothing
 n	1	statements	Expression

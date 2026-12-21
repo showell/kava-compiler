@@ -17,9 +17,9 @@ function digest_demo()       {
 			coords += v;
 			points += 1;
 		}
-		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * toNumber(p.add);
+		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * to_number(p.add);
 		++at;
-		order += at * (toNumber(p.layer) + p.depth);
+		order += at * (to_number(p.layer) + p.depth);
 	}
 	print_line(`${"polygons=" + polys.length + " points=" + points / 2 + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order) + " faults=" + font_faults()}`);
 	print_line(`${"width ROC=" + Math.round(font_width("ROC", 11, 0.055) * 1000) + " 91:23=" + Math.round(font_width("91:23", 11, 0.055) * 1000) + " GOAL=" + Math.round(font_width("GOALLLLLL!", 60, 0.03) * 1000)}`);

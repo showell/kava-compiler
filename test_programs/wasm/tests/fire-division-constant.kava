@@ -7,8 +7,8 @@ function main(): void {
   const ds: i64[] = [3, 5, 7];
   let s: i64 = 0;
   for (let n: i64 = 0; n < 1000; ++n) {
-    s = s + divTrunc(n, 9);
-    for (const d of ds) s = s + divTrunc(n, d);
+    s = s + div_trunc(n, 9);
+    for (const d of ds) s = s + div_trunc(n, d);
   }
   print_line(`${s}`);
 }

@@ -384,7 +384,7 @@ let () =
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "near miss: a frame's own array is kept"
-    (page ~exports:[ "draw" ] "function draw(t: number): number { const xs: number[] = []; xs.push(t); return toNumber(xs.length); }\nprint_line(`${draw(1)}`);") "kept";
+    (page ~exports:[ "draw" ] "function draw(t: number): number { const xs: number[] = []; xs.push(t); return to_number(xs.length); }\nprint_line(`${draw(1)}`);") "kept";
   same "near miss: `_start`'s own push is kept"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nHELD.push(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nprint_line(`${draw(1)}`);") "kept";
   let shared_maker frame_body =
@@ -416,22 +416,22 @@ let () =
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction draw(t: number): number { const mine: H = { v: { x: 1 } }; const h: H = pick(G, mine, t); h.v = { x: t }; return h.v.x; }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "a frame pushing onto its own array, listed beside a global's: kept"
-    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; mine.push([t]); return toNumber(all.length); }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; mine.push([t]); return to_number(all.length); }\nprint_line(`${draw(1)}`);")
     "kept";
   same "near miss: pushing onto each listed item, one of which is the global, is refused"
-    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return toNumber(all.length); }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return to_number(all.length); }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a array literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "a frame's put into a `_start` Map grows its table there: refused"
-    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { M.set(toI32(t), 1); return toNumber(M.size); }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { M.set(to_i32(t), 1); return to_number(M.size); }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "near miss: a frame's put into its own Map is kept"
-    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { const mine: Map<i32, number> = new Map(); mine.set(toI32(t), 1); return toNumber(mine.size + M.size); }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { const mine: Map<i32, number> = new Map(); mine.set(to_i32(t), 1); return to_number(mine.size + M.size); }\nprint_line(`${draw(1)}`);")
     "kept";
   same "a frame's add into a `_start` Set: refused"
-    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nfunction draw(t: number): number { S.add(toI32(t)); return toNumber(S.size); }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nfunction draw(t: number): number { S.add(to_i32(t)); return to_number(S.size); }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "near miss: `_start`'s own add is kept"
-    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nS.add(1);\nfunction draw(t: number): number { return toNumber(S.size) + t; }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nS.add(1);\nfunction draw(t: number): number { return to_number(S.size) + t; }\nprint_line(`${draw(1)}`);")
     "kept";
   same "an object a function always makes new, written by a frame: kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nprint_line(`${draw(1)}`);")
@@ -440,34 +440,34 @@ let () =
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "a recursive helper growing its parameter, which the frames give only a new array: kept"
-    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); return len(mine) + len(G) + t; }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return to_number(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); return len(mine) + len(G) + t; }\nprint_line(`${draw(1)}`);")
     "kept";
   same "near miss: a frame also giving it the global is refused"
-    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); fill(G, 1); return len(mine) + len(G) + t; }\nprint_line(`${draw(1)}`);")
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return to_number(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); fill(G, 1); return len(mine) + len(G) + t; }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `fill`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "near miss: an export's own parameter is the page's, never new"
-    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nprint_line(`${draw([2])}`);")
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return to_number(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nprint_line(`${draw([2])}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; ++i) a.push(1); return a; }\n%s\nprint_line(`${made(1).length}`);" in
-  let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
+  let extend = made_and "function extend(a: number[]): number { a.push(2); return to_number(a.length); }" in
   same "a later frame growing the array the page passed it is refused"
     (page ~keep:[ "made" ] ~exports:[ "made"; "extend" ] extend)
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `extend`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   same "near miss: the same growth in a keep export is kept"
     (page ~keep:[ "made"; "extend" ] ~exports:[ "made"; "extend" ] extend) "kept";
   same "an export growing its parameter, which shares no class with a global: refused"
-    (page ~exports:[ "draw" ] "function draw(xs: number[]): number { xs.push(1); return toNumber(xs.length); }\nprint_line(`${draw([2])}`);")
+    (page ~exports:[ "draw" ] "function draw(xs: number[]): number { xs.push(1); return to_number(xs.length); }\nprint_line(`${draw([2])}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   same "near miss: writing its items in place traps only at the append"
-    (trapped_appends ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nprint_line(`${draw([2])}`);") "line 1";
+    (trapped_appends ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return to_number(xs.length); }\nprint_line(`${draw([2])}`);") "line 1";
   same "near miss: a keep export's own store is the keep frame's block, never trapped"
-    (trapped_appends ~keep:[ "draw" ] ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nprint_line(`${draw([2])}`);") "";
-  let shared_grow frame_body = made_and (Printf.sprintf "function grow(a: number[]): number { a.push(3); return toNumber(a.length); }\nfunction frame(a: number[]): number { %s }" frame_body) in
+    (trapped_appends ~keep:[ "draw" ] ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return to_number(xs.length); }\nprint_line(`${draw([2])}`);") "";
+  let shared_grow frame_body = made_and (Printf.sprintf "function grow(a: number[]): number { a.push(3); return to_number(a.length); }\nfunction frame(a: number[]): number { %s }" frame_body) in
   same "a keep export a later frame hands the page's array is refused"
     (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "return grow(a);"))
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `grow`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   same "near miss: the later frame handing it its own new array is kept"
-    (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "const mine: number[] = []; return grow(mine) + toNumber(a.length);")) "kept";
+    (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "const mine: number[] = []; return grow(mine) + to_number(a.length);")) "kept";
   same "a page contract refusal leads with the contract, not a form not compiled yet"
     (page_lead_in ~exports:[ "made"; "extend" ] extend) "breaks the page contract";
   same "near miss: a boundary refusal is a form not compiled yet"
@@ -477,11 +477,11 @@ let () =
     "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";
   same "near miss: a keep set naming an export compiles"
     (lowered_page ~keep:[ "made" ] ~exports:[ "made" ] (made_and "")) "compiled";
-  let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; ++i) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nprint_line(`${sum(0)}`);" in
+  let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return to_number(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; ++i) xs.push(t); return to_number(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nprint_line(`${sum(0)}`);" in
   same "the review's idx_page compiles, its store at G's length trapping at the append"
     (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";
   same "near miss: an append to the frame's own array keeps its append"
-    (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; ++i) xs[xs.length] = t; return toNumber(xs.length); }\nprint_line(`${appended(2)}`);") "";
+    (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; ++i) xs[xs.length] = t; return to_number(xs.length); }\nprint_line(`${appended(2)}`);") "";
   same "near miss: a store `_start` makes is `_start`'s own, never trapped"
     (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; ++i) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nprint_line(`${draw(1)}`);") "";
   same "every method Lower_refusals compiles has a Receiver_writes answer"
@@ -491,7 +491,7 @@ let () =
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nprint_line(`${draw(1)}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   same "near miss: the lowering compiles a page keeping it"
-    (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [1];\nfunction draw(t: number): number { const xs: number[] = []; xs.push(t); return HELD[0] + toNumber(xs.length); }\nprint_line(`${draw(1)}`);")
+    (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [1];\nfunction draw(t: number): number { const xs: number[] = []; xs.push(t); return HELD[0] + to_number(xs.length); }\nprint_line(`${draw(1)}`);")
     "compiled";
   let corpus_page name = page (read_text ("../test_programs/canvas/" ^ name ^ ".kava")) in
   same "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
@@ -547,28 +547,28 @@ let () =
   pin "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
   pin "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
   same "q/f: the aliased field's reader holds the value"
-    (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return to_number(u.length);\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "o s u";
   pin "q/g: appended after it went through a forwarder into a global"
-    "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return toNumber(s.length); }\nprint_line(`${h(1)}`);\nprint_line(`${G[0]}`);"
+    "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return to_number(s.length); }\nprint_line(`${h(1)}`);\nprint_line(`${G[0]}`);"
     ~owner:"h" Text_appended "into a global";
   same "r/h: a recursive rotation's push reaches the caller's array: z holds s"
-    (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + to_number(q.length); }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "(for-of) a b c q s z";
   pin "r/i: a rotation that pushes into a global"
     "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nprint_line(`${f(3)}`);"
     ~owner:"f" Text_joined "into a global";
   same "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
-    (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + toNumber(x.length);\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Array_literal)
+    (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + to_number(x.length);\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Array_literal)
     "(for-of) o x";
   same "r/k: past a break and a continue, last is live"
-    (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + toNumber(last.length);\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + to_number(last.length);\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
     "last";
   same "r/l: past a switch's fall-through, keep is live"
-    (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + toNumber(k.length); }\n  return t;\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + to_number(k.length); }\n  return t;\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
     "keep";
   same "r/m: an inner loop's site, hold read after it"
-    (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; ++j) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; ++j) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + to_number(h.length); }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "hold";
   pin "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Text_joined "returned";
   same "s/a: `s || \"z\"` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nprint_line(`${f(1)}`);") "`&&` or `||` of values that are not booleans";
@@ -576,7 +576,7 @@ let () =
     "`String` of a value that is not a number or an integer";
   same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nprint_line(`${f(1)}`);") "this compound assignment";
   same "s/e: to_string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.to_string(); return t; }\nprint_line(`${f(1)}`);")
-    "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
+    "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; ++i) {\n    %s\n    print_line(`${cur}`);\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    print_line(`${row[0]}`);" else "const c: string = \"c\" + i;\n    cur = c;")
   in
@@ -612,13 +612,13 @@ let () =
   same "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
   let fn body = "function f(n: i32): number {\n  let t: number = 0;\n" ^ body ^ "  return t;\n}\nprint_line(`${f(3)}`);\n" in
   reset "dropped each pass: an array, a string, an object" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + to_number(s.length) + o.k;\n  }\n")
     "proved";
   reset "near miss: one value of several kept past the pass" ~owner:"f"
-    (fn "  const keep: number[][] = [];\n  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const b: number[] = [3];\n    keep.push(b);\n    t = t + a[0];\n  }\n  t = t + toNumber(keep.length);\n")
+    (fn "  const keep: number[][] = [];\n  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const b: number[] = [3];\n    keep.push(b);\n    t = t + a[0];\n  }\n  t = t + to_number(keep.length);\n")
     "kept";
   reset "near miss: carried to the next pass" ~owner:"f"
-    (fn "  let last: string = \"\";\n  for (let i: i32 = 0; i < n; ++i) {\n    last = \"x\" + i;\n  }\n  t = toNumber(last.length);\n")
+    (fn "  let last: string = \"\";\n  for (let i: i32 = 0; i < n; ++i) {\n    last = \"x\" + i;\n  }\n  t = to_number(last.length);\n")
     "kept";
   reset "nested: both proved, and an inner loop growing the outer pass's array kept" ~owner:"f"
     (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const row: number[] = [];\n    for (let j: i32 = 0; j < n; ++j) row.push(j);\n    for (let j: i32 = 0; j < n; ++j) {\n      const c: number[] = [j];\n      t = t + c[0];\n    }\n    t = t + row[0];\n  }\n")
@@ -639,7 +639,7 @@ let () =
   guarded "an append site inside a proved loop: freeable, so no slot" (fun () ->
       same "an append site inside a proved loop: freeable, so no slot"
         (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
-           (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; ++i) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
+           (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; ++i) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + to_number(w.length);\n  }\n"))))
         "true/true");
   let sf body = "function f(n: i32): i32 {\n" ^ body ^ "}\nprint_line(`${f(3)}`);\n" in
   let written = "function written(o: { x: i32 }, p: { in: { x: i32 }, k: i32 }): void {\n  o.x = 0;\n  p.k = 0;\n}\n" in

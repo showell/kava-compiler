@@ -1,15 +1,15 @@
 kava-reader 1
 file	"index-not-integer.kava"
 strip_edits	3
-strip_edits	0	{start=378, end=388, text=""}
-strip_edits	1	{start=391, end=399, text=""}
-strip_edits	2	{start=400, end=408, text=""}
+strip_edits	0	{start=379, end=389, text=""}
+strip_edits	1	{start=392, end=400, text=""}
+strip_edits	2	{start=401, end=409, text=""}
 checked_edits	5
-checked_edits	0	{start=378, end=388, text=""}
-checked_edits	1	{start=391, end=399, text=""}
-checked_edits	2	{start=400, end=408, text=""}
-checked_edits	3	{start=413, end=419, text="{ const result ="}
-checked_edits	4	{start=426, end=426, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 3)\"); return result; }"}
+checked_edits	0	{start=379, end=389, text=""}
+checked_edits	1	{start=392, end=400, text=""}
+checked_edits	2	{start=401, end=409, text=""}
+checked_edits	3	{start=414, end=420, text="{ const result ="}
+checked_edits	4	{start=427, end=427, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 3)\"); return result; }"}
 body_wraps	0
 uses	7
 uses	0	{name="pick", index=1, line=3, column=10, role=Bound, code=Ordinary}

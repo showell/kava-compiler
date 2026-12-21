@@ -1,7 +1,7 @@
 kava-proved 1
 traps	26
 trap	0	12	21	Kept	number
-trap	1	12	38	Kept	number
+trap	1	12	39	Kept	number
 trap	2	16	35	Stepped(Increment)	i32
 trap	3	17	11	Remainder	i32
 trap	4	17	22	Stepped(Increment)	i32
@@ -53,10 +53,10 @@ binding	21	52	5	number
 binding	22	53	10	i32
 expressions	69
 expression	0	12	20	Call	number
-expression	1	12	29	Call	number
-expression	2	12	36	Binary	number
-expression	3	12	46	Call	number
-expression	4	12	55	Binary	number
+expression	1	12	30	Call	number
+expression	2	12	37	Binary	number
+expression	3	12	48	Call	number
+expression	4	12	57	Binary	number
 expression	5	16	26	Binary	boolean
 expression	6	16	35	Step	i32
 expression	7	17	11	Binary	i32
@@ -113,8 +113,8 @@ expression	57	53	26	Binary	boolean
 expression	58	53	32	Binary	i32
 expression	59	53	46	Binary	number
 expression	60	53	58	Call	number
-expression	61	53	67	Call	number
-expression	62	53	71	Binary	number
+expression	61	53	68	Call	number
+expression	62	53	72	Binary	number
 expression	63	54	30	Call	number
 expression	64	54	34	Binary	number
 expression	65	54	52	Call	number

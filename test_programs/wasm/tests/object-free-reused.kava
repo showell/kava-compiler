@@ -25,7 +25,7 @@ function endsRead(xs: number[]): number {
 }
 
 function once(i: i64): number {
-  const x: number = toNumber(i);
+  const x: number = to_number(i);
   const six: Six = { a: x, b: 1, c: 2, d: 3, e: 4, s: "six" };
   const seven: Seven = { a: x, b: 1, c: 2, d: 3, e: 4, f: 5, s: "seven" };
   const fourItems: number[] = [x, 1, 2, 3];

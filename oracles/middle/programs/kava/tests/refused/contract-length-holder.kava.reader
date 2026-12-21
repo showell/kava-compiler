@@ -1,28 +1,28 @@
 kava-reader 1
 file	"contract-length-holder.kava"
 strip_edits	9
-strip_edits	0	{start=274, end=301, text=""}
-strip_edits	1	{start=321, end=326, text=""}
-strip_edits	2	{start=327, end=332, text=""}
-strip_edits	3	{start=332, end=348, text=""}
-strip_edits	4	{start=380, end=388, text=""}
-strip_edits	5	{start=389, end=395, text=""}
-strip_edits	6	{start=429, end=436, text=""}
-strip_edits	7	{start=437, end=443, text=""}
-strip_edits	8	{start=460, end=468, text=""}
+strip_edits	0	{start=275, end=302, text=""}
+strip_edits	1	{start=322, end=327, text=""}
+strip_edits	2	{start=328, end=333, text=""}
+strip_edits	3	{start=333, end=349, text=""}
+strip_edits	4	{start=381, end=389, text=""}
+strip_edits	5	{start=390, end=396, text=""}
+strip_edits	6	{start=430, end=437, text=""}
+strip_edits	7	{start=438, end=444, text=""}
+strip_edits	8	{start=461, end=469, text=""}
 checked_edits	12
-checked_edits	0	{start=274, end=301, text=""}
-checked_edits	1	{start=321, end=326, text=""}
-checked_edits	2	{start=327, end=332, text=""}
-checked_edits	3	{start=332, end=348, text=""}
-checked_edits	4	{start=353, end=359, text="{ const result ="}
-checked_edits	5	{start=362, end=362, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-holder.kava, line 3)\"); return result; }"}
-checked_edits	6	{start=380, end=388, text=""}
-checked_edits	7	{start=389, end=395, text=""}
-checked_edits	8	{start=429, end=436, text=""}
-checked_edits	9	{start=437, end=443, text=""}
-checked_edits	10	{start=460, end=468, text=""}
-checked_edits	11	{start=481, end=481, text=" if (!(($kava_is_record(holder, [\"a\"]) && (Array.isArray(holder.a) && holder.a.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type holder: Holder failed (contract-length-holder.kava, line 10)\");"}
+checked_edits	0	{start=275, end=302, text=""}
+checked_edits	1	{start=322, end=327, text=""}
+checked_edits	2	{start=328, end=333, text=""}
+checked_edits	3	{start=333, end=349, text=""}
+checked_edits	4	{start=354, end=360, text="{ const result ="}
+checked_edits	5	{start=363, end=363, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-holder.kava, line 3)\"); return result; }"}
+checked_edits	6	{start=381, end=389, text=""}
+checked_edits	7	{start=390, end=396, text=""}
+checked_edits	8	{start=430, end=437, text=""}
+checked_edits	9	{start=438, end=444, text=""}
+checked_edits	10	{start=461, end=469, text=""}
+checked_edits	11	{start=482, end=482, text=" if (!(($kava_is_record(holder, [\"a\"]) && (Array.isArray(holder.a) && holder.a.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type holder: Holder failed (contract-length-holder.kava, line 10)\");"}
 body_wraps	0
 uses	23
 uses	0	{name="positive", index=12, line=3, column=10, role=Bound, code=Ordinary}
@@ -44,9 +44,9 @@ uses	15	{name="drop", index=80, line=12, column=5, role=Read, code=Ordinary}
 uses	16	{name="holder", index=82, line=12, column=10, role=Read, code=Ordinary}
 uses	17	{name="print_line", index=85, line=13, column=5, role=Read, code=Ordinary}
 uses	18	{name="positive", index=88, line=13, column=19, role=Read, code=Ordinary}
-uses	19	{name="toI32", index=90, line=13, column=28, role=Read, code=Ordinary}
-uses	20	{name="xs", index=92, line=13, column=34, role=Read, code=Ordinary}
-uses	21	{name="length", index=94, line=13, column=37, role=Field, code=Ordinary}
+uses	19	{name="to_i32", index=90, line=13, column=28, role=Read, code=Ordinary}
+uses	20	{name="xs", index=92, line=13, column=35, role=Read, code=Ordinary}
+uses	21	{name="length", index=94, line=13, column=38, role=Field, code=Ordinary}
 uses	22	{name="main", index=102, line=16, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	61

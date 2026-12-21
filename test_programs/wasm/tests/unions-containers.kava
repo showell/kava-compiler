@@ -14,7 +14,7 @@ type Named = { name: string, fit: Fit };
 
 function penByte(pen: Pen, byte: i32): Pen {
   const prev = pen.prev;
-  const kerned = prev.tag === "LineStart" ? pen.x : pen.x + toNumber(prev.char) / 100;
+  const kerned = prev.tag === "LineStart" ? pen.x : pen.x + to_number(prev.char) / 100;
   return { x: kerned + 1.5, prev: { tag: "After", char: byte } };
 }
 
@@ -23,7 +23,7 @@ function pieces(text: string): Piece[] {
   let start: i64 = 0;
   for (let i: i64 = 0; i < text.length; ++i) {
     if (text.char_code_at(i) === 10) {
-      out.push({ tag: "Word", start, len: i - start, width: toNumber(i - start) * 1.25, last: false });
+      out.push({ tag: "Word", start, len: i - start, width: to_number(i - start) * 1.25, last: false });
       out.push({ tag: "Break", start: i + 1 });
       start = i + 1;
     }
@@ -49,7 +49,7 @@ function main(): void {
   const text = "AV To Ty";
   const pens: Pen[] = [];
   for (let i: i64 = 0; i < text.length; ++i) {
-    pen = penByte(pen, toI32(text.char_code_at(i)));
+    pen = penByte(pen, to_i32(text.char_code_at(i)));
     pens.push(pen);
   }
   const third = pens[2].prev;

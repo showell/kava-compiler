@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	137	17	type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)`
+refused	typing	137	17	type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)`

@@ -1,5 +1,5 @@
-// trap: kava: i32 overflow: `divTrunc`
+// trap: kava: i32 overflow: `div_trunc`
 // `divTrunc` of two i32s past i32's range traps: -2^31 / -1.
-function d(a: i32, b: i32): i32 { return divTrunc(a, b); }
+function d(a: i32, b: i32): i32 { return div_trunc(a, b); }
 print_line(`${d(-2147483647, -1)}`);
 print_line(`${d(-2147483648, -1)}`);

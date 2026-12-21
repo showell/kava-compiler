@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	10	type: `n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(n / 2))`, or `divTrunc(a, b)` for a division rounded toward zero
+refused	typing	3	10	type: `n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(n / 2))`, or `div_trunc(a, b)` for a division rounded toward zero

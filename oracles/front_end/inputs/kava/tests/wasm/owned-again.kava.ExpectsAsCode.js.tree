@@ -86,7 +86,7 @@ a	35	3	15	53
 a	33	3	15	52
 n	32	3	Call
 n	36	1	Name
-a	37	1	toNumber
+a	37	1	to_number
 a	37	2	Undeclared
 a	37	3	15	58
 n	36	2	Single
@@ -95,12 +95,12 @@ a	39	1	Add
 n	39	2	Name
 a	40	1	i
 a	40	2	Local	0	0
-a	40	3	15	67
+a	40	3	15	68
 n	39	3	Number
 a	41	1	3ff0000000000000
 a	41	2	Integer
-a	39	4	15	69
-a	36	3	15	66
+a	39	4	15	70
+a	36	3	15	67
 a	32	4	15	56
 a	30	4	15	49
 a	28	4	15	43

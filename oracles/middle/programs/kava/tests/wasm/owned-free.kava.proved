@@ -2,7 +2,7 @@ kava-proved 1
 traps	19
 trap	0	18	38	Stepped(Increment)	i64
 trap	1	18	52	Indexed	-
-trap	2	18	69	Overflow	i64
+trap	2	18	70	Overflow	i64
 trap	3	18	58	Kept	number
 trap	4	30	11	Indexed	-
 trap	5	66	3	Stored	-
@@ -111,8 +111,8 @@ expression	3	18	38	Step	i64
 expression	4	18	49	Binary	number
 expression	5	18	52	Index	number
 expression	6	18	56	Binary	number
-expression	7	18	66	Call	number
-expression	8	18	69	Binary	i64
+expression	7	18	67	Call	number
+expression	8	18	70	Binary	i64
 expression	9	25	23	ArrayLit	Items(number)
 expression	10	26	23	ArrayLit	Items(number)
 expression	11	27	29	Binary	boolean
@@ -155,8 +155,8 @@ expression	47	67	13	Call	i64
 expression	48	68	29	ArrayLit	Items(number)
 expression	49	69	17	Call	number
 expression	50	75	12	Call	i64
-expression	51	76	18	Call	number
-expression	52	76	20	Member	i64
+expression	51	76	19	Call	number
+expression	52	76	21	Member	i64
 expression	53	79	11	Index	number
 expression	54	79	15	Binary	number
 expression	55	79	18	Index	number
@@ -201,8 +201,8 @@ expression	93	106	24	Member	number
 expression	94	106	28	Binary	number
 expression	95	106	31	Member	number
 expression	96	106	35	Binary	number
-expression	97	106	45	Call	number
-expression	98	106	47	Member	i64
+expression	97	106	46	Call	number
+expression	98	106	48	Member	i64
 expression	99	113	43	Binary	number
 expression	100	114	17	Call	number
 expression	101	114	21	Binary	number

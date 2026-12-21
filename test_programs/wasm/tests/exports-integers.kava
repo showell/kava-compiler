@@ -7,6 +7,6 @@
 // its type (2^31 for an i32, 2^53 for an i64) each traps with its overflow text.
 function echo(a: i64): i64 { return a; }
 function negated(a: i64): i64 { return -a; }
-function narrow(a: i32, b: i32): i64 { return toI64(a) + toI64(b); }
+function narrow(a: i32, b: i32): i64 { return to_i64(a) + to_i64(b); }
 function counted(a: i64): i64 { return a + 1; }
 print_line(`${echo(1)} ${negated(2)} ${narrow(3, 4)} ${counted(5)}`);

@@ -131,7 +131,7 @@ a	49	4	14	20
 a	46	3	14	15
 n	45	3	Call
 n	52	1	Name
-a	53	1	toI64
+a	53	1	to_i64
 a	53	2	Undeclared
 a	53	3	14	27
 n	52	2	Single
@@ -139,21 +139,21 @@ n	54	1	Call
 n	55	1	Name
 a	56	1	inner
 a	56	2	Local	2	0
-a	56	3	14	33
+a	56	3	14	34
 n	55	2	Single
 n	57	1	Call
 n	58	1	Name
-a	59	1	toI32
+a	59	1	to_i32
 a	59	2	Undeclared
-a	59	3	14	39
+a	59	3	14	40
 n	58	2	Single
 n	60	1	Name
 a	61	1	i
 a	61	2	Local	0	0
-a	61	3	14	45
-a	58	3	14	44
-a	55	3	14	38
-a	52	3	14	32
+a	61	3	14	47
+a	58	3	14	46
+a	55	3	14	39
+a	52	3	14	33
 a	45	4	14	25
 a	43	4	14	5
 n	41	statements	Expression

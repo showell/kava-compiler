@@ -348,7 +348,7 @@ n	117	1	Binary
 a	118	1	Divide
 n	118	2	Call
 n	119	1	Name
-a	120	1	toNumber
+a	120	1	to_number
 a	120	2	Undeclared
 a	120	3	41	10
 n	119	2	Single
@@ -358,23 +358,23 @@ a	123	1	Less
 n	123	2	Name
 a	124	1	a
 a	124	2	Local	0	0
-a	124	3	41	19
+a	124	3	41	20
 n	123	3	Name
 a	125	1	b
 a	125	2	Local	0	1
-a	125	3	41	23
-a	123	4	41	21
+a	125	3	41	24
+a	123	4	41	22
 n	122	2	Number
 a	126	1	4008000000000000
 a	126	2	Integer
 n	122	3	Number
 a	127	1	4010000000000000
 a	127	2	Integer
-a	119	3	41	18
+a	119	3	41	19
 n	118	3	Number
 a	128	1	4000000000000000
 a	128	2	Integer
-a	118	4	41	34
+a	118	4	41	35
 a	115	capture	CapturesNothing
 a	115	form	Ordinary
 a	115	at	40	1

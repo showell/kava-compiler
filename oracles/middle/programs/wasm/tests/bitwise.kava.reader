@@ -45,8 +45,8 @@ uses	37	{name="i", index=180, line=29, column=10, role=Read, code=Ordinary}
 uses	38	{name="n", index=182, line=29, column=14, role=Read, code=Ordinary}
 uses	39	{name="h", index=185, line=30, column=5, role=Assigned, code=Ordinary}
 uses	40	{name="h", index=187, line=30, column=9, role=Read, code=Ordinary}
-uses	41	{name="toI32", index=190, line=30, column=14, role=Read, code=Ordinary}
-uses	42	{name="i", index=192, line=30, column=20, role=Read, code=Ordinary}
+uses	41	{name="to_i32", index=190, line=30, column=14, role=Read, code=Ordinary}
+uses	42	{name="i", index=192, line=30, column=21, role=Read, code=Ordinary}
 uses	43	{name="h", index=198, line=31, column=5, role=Assigned, code=Ordinary}
 uses	44	{name="h", index=201, line=31, column=10, role=Read, code=Ordinary}
 uses	45	{name="i", index=208, line=32, column=5, role=Assigned, code=Ordinary}

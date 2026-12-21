@@ -11,11 +11,11 @@ function main(): void {
   for (let i: i64 = 0; i < 100000; ++i) {
     switch (i % 3) {
       case 0:
-        own const a: R = { n: toNumber(i), parts: [toNumber(i), 1, 2] };
+        own const a: R = { n: to_number(i), parts: [to_number(i), 1, 2] };
         t = t + a.n + a.parts[0];
         break;
       case 1: {
-        own const b: R = { n: 1, parts: [toNumber(i), 3] };
+        own const b: R = { n: 1, parts: [to_number(i), 3] };
         t = t + b.parts[1];
         break;
       }

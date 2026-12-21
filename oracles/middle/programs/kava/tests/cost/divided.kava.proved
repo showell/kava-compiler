@@ -19,14 +19,14 @@ binding	5	17	9	i64
 binding	6	18	7	i64
 binding	7	19	12	i64
 expressions	16
-expression	0	6	24	Call	i64
-expression	1	6	27	Member	i64
+expression	0	6	25	Call	i64
+expression	1	6	28	Member	i64
 expression	2	8	26	Binary	boolean
 expression	3	8	34	Step	i64
 expression	4	8	39	Binary	i64
 expression	5	8	46	Index	i64
-expression	6	17	25	Call	i64
-expression	7	17	28	Member	i64
+expression	6	17	26	Call	i64
+expression	7	17	29	Member	i64
 expression	8	19	26	Binary	boolean
 expression	9	19	35	Step	i64
 expression	10	19	40	Binary	i64

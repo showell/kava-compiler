@@ -109,7 +109,7 @@ a	45	3	13	19
 n	44	2	Single
 n	46	1	Call
 n	47	1	Name
-a	48	1	toI32
+a	48	1	to_i32
 a	48	2	Undeclared
 a	48	3	13	28
 n	47	2	Single
@@ -117,10 +117,10 @@ n	49	1	Member
 n	50	1	Name
 a	51	1	xs
 a	51	2	Local	0	0
-a	51	3	13	34
+a	51	3	13	35
 a	50	2	length
-a	50	3	13	36
-a	47	3	13	33
+a	50	3	13	37
+a	47	3	13	34
 a	44	3	13	27
 a	43	3	13	17
 a	40	3	13	15

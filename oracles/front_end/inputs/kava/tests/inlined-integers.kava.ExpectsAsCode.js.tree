@@ -168,24 +168,24 @@ n	64	1	Binary
 a	65	1	Remainder
 n	65	2	Call
 n	66	1	Name
-a	67	1	divTrunc
+a	67	1	div_trunc
 a	67	2	Undeclared
 a	67	3	19	47
 n	66	2	Single
 n	68	1	Name
 a	69	1	program
 a	69	2	Local	1	1
-a	69	3	19	56
+a	69	3	19	57
 n	66	2	Single
 n	70	1	Name
 a	71	1	place
 a	71	2	Local	0	0
-a	71	3	19	65
-a	66	3	19	55
+a	71	3	19	66
+a	66	3	19	56
 n	65	3	Number
 a	72	1	4010000000000000
 a	72	2	Integer
-a	65	4	19	72
+a	65	4	19	73
 a	60	3	19	41
 a	58	4	19	31
 a	53	capture	CapturesNothing
@@ -681,21 +681,21 @@ a	254	3	60	44
 n	253	2	Single
 n	255	1	Call
 n	256	1	Name
-a	257	1	toNumber
+a	257	1	to_number
 a	257	2	Undeclared
 a	257	3	60	51
 n	256	2	Single
 n	258	1	Name
 a	259	1	i
 a	259	2	Local	0	0
-a	259	3	60	60
-a	256	3	60	59
+a	259	3	60	61
+a	256	3	60	60
 a	253	3	60	50
 n	252	3	Name
 a	260	1	total
 a	260	2	Local	1	1
-a	260	3	60	66
-a	252	4	60	64
+a	260	3	60	67
+a	252	4	60	65
 a	250	4	60	36
 a	235	capture	CapturesNothing
 n	226	statements	Return

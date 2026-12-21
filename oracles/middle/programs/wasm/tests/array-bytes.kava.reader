@@ -117,8 +117,8 @@ uses	109	{name="length", index=426, line=52, column=26, role=Field, code=Ordinar
 uses	110	{name="i", index=429, line=52, column=36, role=Updated, code=Ordinary}
 uses	111	{name="halves", index=431, line=52, column=39, role=Read, code=Ordinary}
 uses	112	{name="push", index=433, line=52, column=46, role=Field, code=Ordinary}
-uses	113	{name="toNumber", index=435, line=52, column=51, role=Read, code=Ordinary}
-uses	114	{name="i", index=437, line=52, column=60, role=Read, code=Ordinary}
+uses	113	{name="to_number", index=435, line=52, column=51, role=Read, code=Ordinary}
+uses	114	{name="i", index=437, line=52, column=61, role=Read, code=Ordinary}
 uses	115	{name="words", index=444, line=53, column=7, role=Bound, code=Ordinary}
 uses	116	{name="i", index=452, line=54, column=10, role=Bound, code=Ordinary}
 uses	117	{name="i", index=456, line=54, column=17, role=Read, code=Ordinary}

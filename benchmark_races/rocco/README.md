@@ -123,7 +123,7 @@ line. The port started from roc-js-interpreter's draft
 2. **The sizes and the frame's arguments.** rocco.js's sizes are constants; the port reads all three from the arguments, as rocco.roc's `size_given` does, and the frame takes the scene, `nodes` and `points`, as Roc's `Fixed`.
 3. **The worlds start as the locals' values,** as rocco.roc's `$worlds = made.locals`; rocco.js pushes the same objects into both arrays. (A frame writes every world before it reads one, so only the length matters.)
 4. **The names and the records.** Roc's: a pose is `{ position, rotation }` (rocco.js's `pos` and `rot`), and each routine is its module's name and its own (RoccoVector.add is `vectorAdd`, RoccoRotation.multiply `rotationMultiply`). `between`'s norm is split as RoccoRotation.roc splits it, `crossedSquared` the first three terms of the one left-to-right sum, so the additions keep their order.
-5. **The checksum is an i64,** Roc's `to_i64_wrap` of the sum times a million (kava's `toI64(Math.trunc(...))`); rocco.js prints a number.
+5. **The checksum is an i64,** Roc's `to_i64_wrap` of the sum times a million (kava's `to_i64(Math.trunc(...))`); rocco.js prints a number.
 
 **Checked the same, nothing to change:** every routine the race calls
 (`add`, `scale`, `dot`, `cross`, `length`, `normalize`; `multiply`,
@@ -131,7 +131,7 @@ line. The port started from roc-js-interpreter's draft
 quaternion normalise, `normalized_turn`, the one routine that isn't
 Rocco's; the seed, the multiplier, the modulus and `unit_of`; the order of
 the scene's draws and of the four lists' appends; the frame's four loops
-and their order; the parent's index, `divTrunc(i - 1, 2)` against Roc's
+and their order; the parent's index, `div_trunc(i - 1, 2)` against Roc's
 `(i - 1) // 2` of a U64; `j % nodes`; each sum, term by term in Roc's order
 (`sum + turn.x + turn.y + turn.z + turn.w`); each frame's sum starting at
 0 and added to the total; the two lines printed at the end.
@@ -144,7 +144,7 @@ and their order; the parent's index, `divTrunc(i - 1, 2)` against Roc's
 4. **In place: `inout`.** Roc's frame takes the locals and worlds in a record and hands them back, each the one reference to its list, so `List.set` writes in place; kava's takes them `inout` and stores in place. The scene is lent.
 5. **Integers.** kava's are i64, every overflow checked; Roc's are U64, its arithmetic checked too. Only the scene multiplies (`seed * 16807`, below 2^46); a frame's integer work is its counters, `(i - 1) // 2` and `j % nodes`.
 6. **The routines the race doesn't call** (`subtract`, `negate`, `lerp`, `conjugate`, `from_yaw`, `from_axis_angle`, `relative`, the constants) and the three files' expects are not ported; Roc's build drops what `main!` doesn't reach.
-7. **The arguments' error paths.** With none, Roc crashes with its usage line; kava runs the full size, as city's and bank's ports do. kava reads each size with `toI64(Number(...))`, so it accepts `1e3`, `0x10` and spaces around the digits, which Roc's `U64.from_str` refuses, and a fraction traps where Roc crashes. A size below 1, a negative one included: Roc crashes (`U64.from_str` refuses a negative); typed kava can't exit, so it prints the usage line and runs no frame. The race always gives three plain whole numbers, so only error paths differ.
+7. **The arguments' error paths.** With none, Roc crashes with its usage line; kava runs the full size, as city's and bank's ports do. kava reads each size with `to_i64(Number(...))`, so it accepts `1e3`, `0x10` and spaces around the digits, which Roc's `U64.from_str` refuses, and a fraction traps where Roc crashes. A size below 1, a negative one included: Roc crashes (`U64.from_str` refuses a negative); typed kava can't exit, so it prints the usage line and runs no frame. The race always gives three plain whole numbers, so only error paths differ.
 8. **Index checks.** Roc's `item_at` crashes on a miss, kava's read traps; both check every read. A loan keeps the read's bounds test.
 9. **Floats.** Both are F64; `Math.sqrt` and `F64.sqrt` are wasm's `f64.sqrt`, `Math.abs` and `F64.abs` its `f64.abs`, and wasm has no fused multiply-add. **Roc's wasm32 build uses simd128; kava-wasm's doesn't.** In roc-wasm's module (wasm-dis, 2026-12-17) the whole race is inlined into one function, which holds 70 `f64x2` arithmetic instructions (35 `mul`, 21 `add`, 14 `sub`), with 45 `v128` loads and stores and 13 shuffles, beside 449 scalar `f64` ones: LLVM's vectoriser pairs lanes of the vector math, as its x86 build did with AVX2. Which loops the pairs sit in was not traced. kava-wasm's module has no `v128` instruction. Each `f64x2` lane rounds as its scalar twin does and none is fused (no relaxed-SIMD), so the checksums agree; it is Roc's compiler's own speed-up, part of the race, and a cost to kava.
 10. **Output.** kava prints each line with `console.log`; Roc answers its bytes at the end. Two lines, so neither costs.

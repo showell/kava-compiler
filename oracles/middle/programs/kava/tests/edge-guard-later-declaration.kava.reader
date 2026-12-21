@@ -13,7 +13,7 @@ checked_edits	3	{start=505, end=505, text=" if (!($kava_is_i32(result))) $kava_f
 checked_edits	4	{start=541, end=546, text=""}
 checked_edits	5	{start=547, end=552, text=""}
 checked_edits	6	{start=555, end=561, text="{ const result ="}
-checked_edits	7	{start=577, end=577, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-later-declaration.kava, line 8)\"); return result; }"}
+checked_edits	7	{start=578, end=578, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-later-declaration.kava, line 8)\"); return result; }"}
 body_wraps	0
 uses	19
 uses	0	{name="untyped", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -23,8 +23,8 @@ uses	3	{name="n", index=16, line=7, column=58, role=Read, code=Ordinary}
 uses	4	{name="half", index=20, line=7, column=70, role=Read, code=Ordinary}
 uses	5	{name="half", index=27, line=8, column=10, role=Bound, code=Ordinary}
 uses	6	{name="n", index=29, line=8, column=15, role=Bound, code=Ordinary}
-uses	7	{name="divTrunc", index=37, line=8, column=37, role=Read, code=Ordinary}
-uses	8	{name="n", index=39, line=8, column=46, role=Read, code=Ordinary}
+uses	7	{name="div_trunc", index=37, line=8, column=37, role=Read, code=Ordinary}
+uses	8	{name="n", index=39, line=8, column=47, role=Read, code=Ordinary}
 uses	9	{name="other", index=46, line=9, column=10, role=Bound, code=Ordinary}
 uses	10	{name="half", index=51, line=9, column=27, role=Read, code=Ordinary}
 uses	11	{name="print_untyped", index=57, line=10, column=1, role=Read, code=Ordinary}

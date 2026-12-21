@@ -44,7 +44,7 @@ let later_edit_calls =
   Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: Middle.Builtin_spellings.renamed_methods)
 
 let conversions_erased text =
-  let names = [ "toI32("; "toI64("; "toNumber(" ] in
+  let names = [ "to_i32("; "to_i64("; "to_number(" ] in
   let out = Buffer.create (String.length text) in
   let rec from i =
     if i >= String.length text then ()

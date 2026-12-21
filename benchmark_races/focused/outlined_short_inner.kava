@@ -9,7 +9,7 @@
 // `outlined_short_inner ROUNDS`, so no compiler knows it before the run.
 
 const ROUNDS: i32 = 50000000;
-const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+const rounds: i64 = process.argv.length > 2 ? to_i32(Number(process.argv[2])) | 0 : ROUNDS;
 
 function main(rounds: i64): void {
   let sum: i64 = 0;

@@ -12,7 +12,7 @@ function has(items: number[], wanted: number): boolean {
   return false;
 }
 function filled(items: number[], count: i32): number[] {
-  for (let i: i32 = 0; i < count; ++i) items.push(toNumber(i));
+  for (let i: i32 = 0; i < count; ++i) items.push(to_number(i));
   return items;
 }
 function scale(items: number[], k: number): i64 {

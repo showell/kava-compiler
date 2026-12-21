@@ -50,15 +50,15 @@ strip_edits	45	{start=4097, end=4103, text=""}
 strip_edits	46	{start=4305, end=4311, text=""}
 strip_edits	47	{start=4335, end=4341, text=""}
 strip_edits	48	{start=4841, end=4846, text=""}
-strip_edits	49	{start=5086, end=5096, text=""}
-strip_edits	50	{start=5119, end=5141, text=""}
-strip_edits	51	{start=5172, end=5177, text=""}
-strip_edits	52	{start=5402, end=5410, text=""}
-strip_edits	53	{start=5481, end=5489, text=""}
-strip_edits	54	{start=5689, end=5695, text=""}
-strip_edits	55	{start=5703, end=5709, text=""}
-strip_edits	56	{start=5830, end=5836, text=""}
-strip_edits	57	{start=5844, end=5850, text=""}
+strip_edits	49	{start=5087, end=5097, text=""}
+strip_edits	50	{start=5120, end=5142, text=""}
+strip_edits	51	{start=5173, end=5178, text=""}
+strip_edits	52	{start=5403, end=5411, text=""}
+strip_edits	53	{start=5482, end=5490, text=""}
+strip_edits	54	{start=5690, end=5696, text=""}
+strip_edits	55	{start=5704, end=5710, text=""}
+strip_edits	56	{start=5831, end=5837, text=""}
+strip_edits	57	{start=5845, end=5851, text=""}
 checked_edits	86
 checked_edits	0	{start=1157, end=1162, text=""}
 checked_edits	1	{start=1175, end=1175, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (bank.kava, line 20)\");"}
@@ -132,20 +132,20 @@ checked_edits	68	{start=4097, end=4103, text=""}
 checked_edits	69	{start=4305, end=4311, text=""}
 checked_edits	70	{start=4335, end=4341, text=""}
 checked_edits	71	{start=4841, end=4846, text=""}
-checked_edits	72	{start=4918, end=4918, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (bank.kava, line 121)\");"}
-checked_edits	73	{start=5086, end=5096, text=""}
-checked_edits	74	{start=5102, end=5102, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
-checked_edits	75	{start=5119, end=5141, text=""}
-checked_edits	76	{start=5154, end=5154, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
-checked_edits	77	{start=5172, end=5177, text=""}
-checked_edits	78	{start=5402, end=5410, text=""}
-checked_edits	79	{start=5466, end=5466, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
-checked_edits	80	{start=5481, end=5489, text=""}
-checked_edits	81	{start=5513, end=5513, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
-checked_edits	82	{start=5689, end=5695, text=""}
-checked_edits	83	{start=5703, end=5709, text=""}
-checked_edits	84	{start=5830, end=5836, text=""}
-checked_edits	85	{start=5844, end=5850, text=""}
+checked_edits	72	{start=4919, end=4919, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (bank.kava, line 121)\");"}
+checked_edits	73	{start=5087, end=5097, text=""}
+checked_edits	74	{start=5103, end=5103, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
+checked_edits	75	{start=5120, end=5142, text=""}
+checked_edits	76	{start=5155, end=5155, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
+checked_edits	77	{start=5173, end=5178, text=""}
+checked_edits	78	{start=5403, end=5411, text=""}
+checked_edits	79	{start=5467, end=5467, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
+checked_edits	80	{start=5482, end=5490, text=""}
+checked_edits	81	{start=5514, end=5514, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
+checked_edits	82	{start=5690, end=5696, text=""}
+checked_edits	83	{start=5704, end=5710, text=""}
+checked_edits	84	{start=5831, end=5837, text=""}
+checked_edits	85	{start=5845, end=5851, text=""}
 body_wraps	0
 uses	233
 uses	0	{name="TRANSFERS", index=1, line=20, column=7, role=Bound, code=Ordinary}
@@ -311,11 +311,11 @@ uses	159	{name="count", index=626, line=121, column=7, role=Bound, code=Ordinary
 uses	160	{name="process", index=630, line=121, column=20, role=Read, code=Ordinary}
 uses	161	{name="argv", index=632, line=121, column=28, role=Field, code=Ordinary}
 uses	162	{name="length", index=634, line=121, column=33, role=Field, code=Ordinary}
-uses	163	{name="toI64", index=638, line=121, column=46, role=Read, code=Ordinary}
-uses	164	{name="Number", index=640, line=121, column=52, role=Read, code=Ordinary}
-uses	165	{name="process", index=642, line=121, column=59, role=Read, code=Ordinary}
-uses	166	{name="argv", index=644, line=121, column=67, role=Field, code=Ordinary}
-uses	167	{name="TRANSFERS", index=651, line=121, column=79, role=Read, code=Ordinary}
+uses	163	{name="to_i64", index=638, line=121, column=46, role=Read, code=Ordinary}
+uses	164	{name="Number", index=640, line=121, column=53, role=Read, code=Ordinary}
+uses	165	{name="process", index=642, line=121, column=60, role=Read, code=Ordinary}
+uses	166	{name="argv", index=644, line=121, column=68, role=Field, code=Ordinary}
+uses	167	{name="TRANSFERS", index=651, line=121, column=80, role=Read, code=Ordinary}
 uses	168	{name="count", index=655, line=122, column=5, role=Read, code=Ordinary}
 uses	169	{name="CHECK_AT", index=657, line=122, column=13, role=Read, code=Ordinary}
 uses	170	{name="print_line", index=659, line=122, column=23, role=Read, code=Ordinary}

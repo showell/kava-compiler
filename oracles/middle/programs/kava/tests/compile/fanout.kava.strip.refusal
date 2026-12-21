@@ -1,1 +1,1 @@
-kava: type: `v_N.length` has no known type (it is a property, whose type isn't known), and `i` is i64: convert it to its type where it comes from: `toI64(...)` of a number, or annotate its source as `i64` (line 29, column 21)
+kava: type: `v_N.length` has no known type (it is a property, whose type isn't known), and `i` is i64: convert it to its type where it comes from: `to_i64(...)` of a number, or annotate its source as `i64` (line 29, column 21)

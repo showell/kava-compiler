@@ -39,7 +39,7 @@ const SLICES         = 3;
 // The scene the stinger at `wall` holds once the navy covers the screen,
 // while it still holds its first (corner.kava's `stinger_hold`), or -1.
 function stinger_next(S      , wall        )         {
-	for (let n         = 0; n < toNumber(S.replay.shots.length); ++n) {
+	for (let n         = 0; n < to_number(S.replay.shots.length); ++n) {
 		const cut         = S.live_length + n * S.replay_length;
 		const u         = (wall - cut) / S.stinger + 0.5;
 		if (u >= 0 && u < STING_COVERED) return cut + 0.5 * S.stinger;
@@ -51,16 +51,16 @@ function stinger_next(S      , wall        )         {
 // starting it black when it held another scene or size. The share in is
 // kept, not a count, so a frame that has nothing to add makes no polygons.
 function fill_next(hold        , share        , n     , w     , h     )       {
-	if (NEXT_AT[0] !== hold || NEXT_AT[1] !== toNumber(n)) {
+	if (NEXT_AT[0] !== hold || NEXT_AT[1] !== to_number(n)) {
 		const black        = pack(0, 0, 0, 255);
 		for (let i      = 0; i < n; ++i) NEXT[i] = black;
 		NEXT_AT[0] = hold;
-		NEXT_AT[1] = toNumber(n);
+		NEXT_AT[1] = to_number(n);
 		NEXT_AT[2] = 0;
 	}
 	if (share <= NEXT_AT[2]) return;
 	const scene            = frame_scene(hold);
-	const total         = toNumber(scene.length);
+	const total         = to_number(scene.length);
 	const from         = Math.ceil(NEXT_AT[2] * total);
 	const upto         = share >= 1 ? total : Math.ceil(share * total);
 	const part            = [];
@@ -86,7 +86,7 @@ function draw(t        ,       px         , w     , h     )      {
 	const n      = w * h;
 	const wall         = timeline(THE_PLAY, t).wall;
 	const hold         = stinger_hold(THE_PLAY, wall);
-	if (hold >= 0 && HELD_AT[0] === hold && HELD_AT[1] === toNumber(n)) {
+	if (hold >= 0 && HELD_AT[0] === hold && HELD_AT[1] === to_number(n)) {
 		for (let i      = 0; i < n; ++i) px[i] = HELD[i];
 		const next         = stinger_next(THE_PLAY, wall);
 		const reached         = Math.floor(SLICES * (stinger_at(THE_PLAY, wall) - SLICE_FROM) / (SLICE_TO - SLICE_FROM));
@@ -94,14 +94,14 @@ function draw(t        ,       px         , w     , h     )      {
 		if (next >= 0 && share > 0) fill_next(next, share, n, w, h);
 		return raster(frame_over(t), w, h,       px);
 	}
-	if (hold >= 0 && NEXT_AT[0] === hold && NEXT_AT[1] === toNumber(n)) {
+	if (hold >= 0 && NEXT_AT[0] === hold && NEXT_AT[1] === to_number(n)) {
 		fill_next(hold, 1, n, w, h);
 		for (let i      = 0; i < n; ++i) {
 			HELD[i] = NEXT[i];
 			px[i] = NEXT[i];
 		}
 		HELD_AT[0] = hold;
-		HELD_AT[1] = toNumber(n);
+		HELD_AT[1] = to_number(n);
 		return raster(frame_over(t), w, h,       px);
 	}
 	const black        = pack(0, 0, 0, 255);
@@ -110,7 +110,7 @@ function draw(t        ,       px         , w     , h     )      {
 	const filled      = raster(frame_scene(hold), w, h,       px);
 	for (let i      = 0; i < n; ++i) HELD[i] = px[i];
 	HELD_AT[0] = hold;
-	HELD_AT[1] = toNumber(n);
+	HELD_AT[1] = to_number(n);
 	return filled + raster(frame_over(t), w, h,       px);
 }
 

@@ -14,7 +14,7 @@ type Tag = { cell: Cell, name: string };
 type S = { a: number, b: number };
 
 function cellOf(i: i64): own Cell {
-  return { v: { x: toNumber(i), y: toNumber(i) * 0.5 }, n: i * 3, on: i % 2 === 0 };
+  return { v: { x: to_number(i), y: to_number(i) * 0.5 }, n: i * 3, on: i % 2 === 0 };
 }
 
 function copied(lent c: Cell): own Cell {
@@ -26,7 +26,7 @@ function nOf(lent c: Cell): i64 {
 }
 
 function weight(lent c: Cell): number {
-  return c.v.x + c.v.y + toNumber(c.n) + (c.on ? 100 : 0);
+  return c.v.x + c.v.y + to_number(c.n) + (c.on ? 100 : 0);
 }
 
 function main(): void {
@@ -39,7 +39,7 @@ function main(): void {
   print_line(`${weight(lent cells[1])} ${weight(lent cells[3])}`);
   let t: number = 0;
   for (const c of cells) {
-    t = t + c.v.x + c.v.y + toNumber(c.n) + (c.on ? 100 : 0);
+    t = t + c.v.x + c.v.y + to_number(c.n) + (c.on ? 100 : 0);
   }
   print_line(`${t}`);
   cells[1] = cellOf(7);
@@ -49,7 +49,7 @@ function main(): void {
   print_line(`${tag.cell.n} ${tag.name} ${nOf(lent cells[2])}`);
   const vs: V[] = [];
   for (let i: i64 = 0; i < 100; ++i) {
-    vs.push({ x: toNumber(i), y: 1 });
+    vs.push({ x: to_number(i), y: 1 });
   }
   let u: number = 0;
   for (let r: i64 = 0; r < 100000; ++r) {

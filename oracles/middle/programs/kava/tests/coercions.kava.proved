@@ -19,10 +19,10 @@ expression	4	4	47	Binary	string
 expression	5	6	19	Binary	boolean
 expression	6	6	28	Binary	boolean
 expression	7	7	19	Binary	number
-expression	8	7	29	Call	number
-expression	9	7	33	Binary	number
-expression	10	7	40	Unary	number
-expression	11	7	46	Unary	number
+expression	8	7	30	Call	number
+expression	9	7	34	Binary	number
+expression	10	7	41	Unary	number
+expression	11	7	47	Unary	number
 expression	12	8	23	Call	string
 expression	13	8	36	Call	number
 expression	14	9	27	Call	number

@@ -121,37 +121,37 @@ n	45	1	Binary
 a	46	1	Add
 n	46	2	Call
 n	47	1	Name
-a	48	1	toNumber
+a	48	1	to_number
 a	48	2	Undeclared
 a	48	3	14	48
 n	47	2	Single
 n	49	1	Name
 a	50	1	i
 a	50	2	Local	0	0
-a	50	3	14	57
-a	47	3	14	56
+a	50	3	14	58
+a	47	3	14	57
 n	46	3	Number
 a	51	1	40e6a06000000000
 a	51	2	Integer
-a	46	4	14	60
+a	46	4	14	61
 n	43	2	Single
 n	52	1	Binary
 a	53	1	Add
 n	53	2	Call
 n	54	1	Name
-a	55	1	toNumber
+a	55	1	to_number
 a	55	2	Undeclared
-a	55	3	14	69
+a	55	3	14	70
 n	54	2	Single
 n	56	1	Name
 a	57	1	i
 a	57	2	Local	0	0
-a	57	3	14	78
-a	54	3	14	77
+a	57	3	14	80
+a	54	3	14	79
 n	53	3	Number
 a	58	1	40e6a06000000000
 a	58	2	Integer
-a	53	4	14	81
+a	53	4	14	83
 a	43	3	14	47
 a	41	4	14	36
 a	26	capture	CapturesNothing

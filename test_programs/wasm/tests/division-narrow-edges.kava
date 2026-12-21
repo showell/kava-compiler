@@ -7,11 +7,11 @@
 // divisors past i32, and kava's i64 edges ±(2^53 - 1). Last, the same divisions in
 // functions the inliner copies, with constant and with variable operands.
 function r32(a: i32, b: i32): i32 { return a % b; }
-function f32(a: i32, b: i32): i32 { return divFloor(a, b); }
-function t32(a: i32, b: i32): i32 { return divTrunc(a, b); }
+function f32(a: i32, b: i32): i32 { return div_floor(a, b); }
+function t32(a: i32, b: i32): i32 { return div_trunc(a, b); }
 function r64(a: i64, b: i64): i64 { return a % b; }
-function f64(a: i64, b: i64): i64 { return divFloor(a, b); }
-function t64(a: i64, b: i64): i64 { return divTrunc(a, b); }
+function f64(a: i64, b: i64): i64 { return div_floor(a, b); }
+function t64(a: i64, b: i64): i64 { return div_trunc(a, b); }
 print_line(`${r32(2147483647, -1)} ${r32(-2147483648, 2147483647)} ${r32(-2147483647, 2147483646)} ${t32(-2147483647, -1)} ${f32(-2147483647, -1)}`);
 print_line(`${r32(7, 3)} ${r32(-7, 3)} ${r32(7, -3)} ${r32(-7, -3)} ${r32(6, -3)} ${r32(-6, 4)}`);
 print_line(`${f32(7, 3)} ${f32(-7, 3)} ${f32(7, -3)} ${f32(-7, -3)} ${f32(6, -3)} ${f32(-6, 3)} ${f32(-2147483648, 2)} ${f32(-2147483648, 3)}`);

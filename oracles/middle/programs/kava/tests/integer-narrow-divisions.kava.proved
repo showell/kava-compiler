@@ -15,7 +15,7 @@ trap	11	42	50	Overflow	i64
 trap	12	46	10	Divided	i32
 trap	13	52	31	Stepped(Increment)	i64
 trap	14	52	53	Divided	i64
-trap	15	52	68	Remainder	i64
+trap	15	52	69	Remainder	i64
 trap	16	52	50	Overflow	i64
 trap	17	57	31	Stepped(Increment)	i64
 trap	18	58	16	Remainder	i64
@@ -59,24 +59,24 @@ binding	28	57	12	i64
 binding	29	62	22	i64
 expressions	108
 expression	0	14	12	Binary	i64
-expression	1	17	18	Call	i64
-expression	2	20	18	Call	i64
+expression	1	17	19	Call	i64
+expression	2	20	19	Call	i64
 expression	3	23	12	Binary	i64
-expression	4	26	18	Call	i64
+expression	4	26	19	Call	i64
 expression	5	29	12	Binary	i64
-expression	6	32	18	Call	i64
+expression	6	32	19	Call	i64
 expression	7	35	12	Binary	i64
-expression	8	38	18	Call	i64
+expression	8	38	19	Call	i64
 expression	9	42	26	Binary	boolean
 expression	10	42	31	Step	i64
 expression	11	42	50	Binary	i64
 expression	12	42	55	Binary	i64
-expression	13	46	18	Call	i32
+expression	13	46	19	Call	i32
 expression	14	52	26	Binary	boolean
 expression	15	52	31	Step	i64
 expression	16	52	50	Binary	i64
-expression	17	52	61	Call	i64
-expression	18	52	68	Binary	i64
+expression	17	52	62	Call	i64
+expression	18	52	69	Binary	i64
 expression	19	57	26	Binary	boolean
 expression	20	57	31	Step	i64
 expression	21	58	11	Binary	string

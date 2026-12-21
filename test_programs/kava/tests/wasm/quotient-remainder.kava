@@ -7,14 +7,14 @@
 // fraction's variable, which stays a double.
 function digits(n: i64, places: i64[]): string {
   let out: string = "";
-  for (const place of places) out = out + " " + (divTrunc(n, place) % 4);
+  for (const place of places) out = out + " " + (div_trunc(n, place) % 4);
   return out;
 }
 function floors(n: i64, d: i64): i64 {
-  return (divFloor(n, d) % 3) + 10 * divTrunc(divTrunc(n, d), 2);
+  return (div_floor(n, d) % 3) + 10 * div_trunc(div_trunc(n, d), 2);
 }
 function halves(n: i64, d: i64): i64 {
-  return divTrunc(n, d);
+  return div_trunc(n, d);
 }
 function main(): void {
   const places: i64[] = [1024, 256, 64, 16, 4, 1];

@@ -124,8 +124,8 @@ expression	56	52	24	Binary	boolean
 expression	57	52	30	Member	i64
 expression	58	52	39	Step	i64
 expression	59	52	55	Call	i64
-expression	60	52	64	Call	number
-expression	61	52	68	Binary	number
+expression	60	52	65	Call	number
+expression	61	52	69	Binary	number
 expression	62	53	25	ArrayLit	Items(string)
 expression	63	54	24	Binary	boolean
 expression	64	54	29	Step	i64

@@ -68,7 +68,7 @@ expression	23	66	12	Binary	boolean
 expression	24	67	5	Binary	i32
 expression	25	67	19	Call	i32
 expression	26	67	22	Binary	i32
-expression	27	68	17	Call	i32
+expression	27	68	18	Call	i32
 expression	28	73	20	Call	i32
 expression	29	73	38	Call	i32
 expression	30	73	39	Unary	i32

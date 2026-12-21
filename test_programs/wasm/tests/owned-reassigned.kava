@@ -4,7 +4,7 @@
 // old ones dropped; held to node, and run under the poisoned free.
 type R = { n: number, parts: number[] };
 function made(i: i64): own R[] {
-  own const rs: R[] = [{ n: toNumber(i), parts: [1, 2] }, { n: 2, parts: [3] }];
+  own const rs: R[] = [{ n: to_number(i), parts: [1, 2] }, { n: 2, parts: [3] }];
   return rs;
 }
 function main(): void {
@@ -16,13 +16,13 @@ function main(): void {
   }
   own const m: Map<i64, number[]> = new Map();
   for (let i: i64 = 0; i < 50000; ++i) {
-    m.set(i % 7, [toNumber(i), 1, 2]);
+    m.set(i % 7, [to_number(i), 1, 2]);
     if (i % 5 === 0) m.delete(i % 3);
   }
   let s: number = 0;
-  for (const [k, v] of m) s = s + toNumber(v.length + k);
+  for (const [k, v] of m) s = s + to_number(v.length + k);
   own const r: R = { n: 0, parts: [] };
-  for (let i: i64 = 0; i < 50000; ++i) r.parts = [toNumber(i), 1];
+  for (let i: i64 = 0; i < 50000; ++i) r.parts = [to_number(i), 1];
   print_line(`${t} ${a.length} ${s} ${m.size} ${r.parts.length}`);
 }
 main();

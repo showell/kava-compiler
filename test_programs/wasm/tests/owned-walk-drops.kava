@@ -16,14 +16,14 @@ function main(): void {
     }
     own const xs: number[][] = [[1, 2], [3], [4, 5]];
     for (const v of xs) {
-      t = t + toNumber(v.length);
+      t = t + to_number(v.length);
       xs[1] = [9, 9, 9];
     }
     own const m: Map<string, number[]> = new Map();
     m.set("a", [1, 2, 3]);
     m.set("b", [4]);
     for (const v of m.values()) {
-      t = t + toNumber(v.length);
+      t = t + to_number(v.length);
       m.set("b", [5, 6]);
     }
     for (const p of s.spare) t = t + p.parts[0];

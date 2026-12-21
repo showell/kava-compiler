@@ -206,9 +206,9 @@ uses	198	{name="length", index=641, line=110, column=17, role=Field, code=Ordina
 uses	199	{name="Math", index=647, line=112, column=10, role=Read, code=Ordinary}
 uses	200	{name="floor", index=649, line=112, column=15, role=Field, code=Ordinary}
 uses	201	{name="s", index=651, line=112, column=21, role=Read, code=Ordinary}
-uses	202	{name="toNumber", index=656, line=112, column=30, role=Read, code=Ordinary}
-uses	203	{name="text", index=658, line=112, column=39, role=Read, code=Ordinary}
-uses	204	{name="length", index=660, line=112, column=44, role=Field, code=Ordinary}
+uses	202	{name="to_number", index=656, line=112, column=30, role=Read, code=Ordinary}
+uses	203	{name="text", index=658, line=112, column=40, role=Read, code=Ordinary}
+uses	204	{name="length", index=660, line=112, column=45, role=Field, code=Ordinary}
 uses	205	{name="callback", index=665, line=117, column=10, role=Bound, code=Ordinary}
 uses	206	{name="xs", index=667, line=117, column=19, role=Bound, code=Ordinary}
 uses	207	{name="s", index=671, line=118, column=7, role=Bound, code=Ordinary}

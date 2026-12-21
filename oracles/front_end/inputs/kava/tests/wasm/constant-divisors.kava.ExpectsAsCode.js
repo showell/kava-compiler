@@ -9,7 +9,7 @@ function rests(x     )         {
   return x % 4 + "," + x % 2 + "," + x % 1 + "," + x % 7 + "," + x % 4096;
 }
 function quotients(x     )         {
-  return divTrunc(x, 4) + "," + divTrunc(x, 1) + "," + divTrunc(x, 10) + "," + divFloor(x, 4) + "," + divFloor(x, 3);
+  return div_trunc(x, 4) + "," + div_trunc(x, 1) + "," + div_trunc(x, 10) + "," + div_floor(x, 4) + "," + div_floor(x, 3);
 }
 function step(run     , op     )      {
   if (run > 3) return run;
@@ -19,9 +19,9 @@ function step(run     , op     )      {
   return run;
 }
 function machine(bits     , places       )      {
-  let run      = divTrunc(bits, 16);
+  let run      = div_trunc(bits, 16);
   const program      = bits % 16;
-  for (const place of places) run = step(run, divTrunc(program, place) % 4);
+  for (const place of places) run = step(run, div_trunc(program, place) % 4);
   return run;
 }
 const near        = [-4097, -4096, -4095, -9, -8, -7, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 7, 8, 9, 4095, 4096, 4097];

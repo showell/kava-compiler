@@ -211,7 +211,7 @@ n	89	value	Binary
 a	90	1	Subtract
 n	90	2	Call
 n	91	1	Name
-a	92	1	toNumber
+a	92	1	to_number
 a	92	2	Undeclared
 a	92	3	19	80
 n	91	2	Single
@@ -219,14 +219,14 @@ n	93	1	Member
 n	94	1	Name
 a	95	1	p
 a	95	2	Local	0	0
-a	95	3	19	89
+a	95	3	19	90
 a	94	2	y
-a	94	3	19	90
-a	91	3	19	88
+a	94	3	19	91
+a	91	3	19	89
 n	90	3	Number
 a	96	1	3fe0000000000000
 a	96	2	Decimal
-a	90	4	19	94
+a	90	4	19	95
 n	81	1	Field
 n	97	1	Property
 a	98	key	on
@@ -237,15 +237,15 @@ a	100	1	Remainder
 n	100	2	Name
 a	101	1	i
 a	101	2	Local	1	0
-a	101	3	19	105
+a	101	3	19	106
 n	100	3	Number
 a	102	1	4000000000000000
 a	102	2	Integer
-a	100	4	19	107
+a	100	4	19	108
 n	99	3	Number
 a	103	1	0000000000000000
 a	103	2	Integer
-a	99	4	19	111
+a	99	4	19	112
 n	81	1	Field
 n	104	1	Property
 a	105	key	name
@@ -277,7 +277,7 @@ a	116	2	Local	2	2
 a	116	3	21	13
 n	115	3	Call
 n	117	1	Name
-a	118	1	toNumber
+a	118	1	to_number
 a	118	2	Undeclared
 a	118	3	21	21
 n	117	2	Single
@@ -285,10 +285,10 @@ n	119	1	Member
 n	120	1	Name
 a	121	1	q
 a	121	2	Local	0	1
-a	121	3	21	30
+a	121	3	21	31
 a	120	2	x
-a	120	3	21	31
-a	117	3	21	29
+a	120	3	21	32
+a	117	3	21	30
 a	115	4	21	19
 a	113	4	21	5
 n	111	scoping	Unscoped
@@ -375,7 +375,7 @@ a	151	2	Local	2	2
 a	151	3	26	11
 n	150	3	Call
 n	152	1	Name
-a	153	1	toNumber
+a	153	1	to_number
 a	153	2	Undeclared
 a	153	3	26	19
 n	152	2	Single
@@ -383,18 +383,18 @@ n	154	1	Call
 n	155	1	Name
 a	156	1	area
 a	156	2	Local	2	0
-a	156	3	26	28
+a	156	3	26	29
 n	155	2	Single
 n	157	1	Name
 a	158	1	i
 a	158	2	Local	1	0
-a	158	3	26	33
+a	158	3	26	34
 n	155	2	Single
 n	159	1	Number
 a	160	1	4008000000000000
 a	160	2	Integer
-a	155	3	26	32
-a	152	3	26	27
+a	155	3	26	33
+a	152	3	26	28
 a	150	4	26	17
 a	148	4	26	3
 n	62	scoping	Scoped

@@ -1,13 +1,13 @@
 kava-reader 1
 file	"type-integer-divide.kava"
 strip_edits	2
-strip_edits	0	{start=242, end=247, text=""}
-strip_edits	1	{start=248, end=253, text=""}
+strip_edits	0	{start=244, end=249, text=""}
+strip_edits	1	{start=250, end=255, text=""}
 checked_edits	4
-checked_edits	0	{start=242, end=247, text=""}
-checked_edits	1	{start=248, end=253, text=""}
-checked_edits	2	{start=258, end=264, text="{ const result ="}
-checked_edits	3	{start=271, end=271, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-integer-divide.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=244, end=249, text=""}
+checked_edits	1	{start=250, end=255, text=""}
+checked_edits	2	{start=260, end=266, text="{ const result ="}
+checked_edits	3	{start=273, end=273, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-integer-divide.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	5
 uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}

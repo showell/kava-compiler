@@ -52,20 +52,20 @@ a	22	2	Local	1	2
 a	22	3	7	13
 n	21	3	Call
 n	23	1	Name
-a	24	1	divTrunc
+a	24	1	div_trunc
 a	24	2	Undeclared
 a	24	3	7	21
 n	23	2	Single
 n	25	1	Name
 a	26	1	program
 a	26	2	Local	1	1
-a	26	3	7	30
+a	26	3	7	31
 n	23	2	Single
 n	27	1	Name
 a	28	1	place
 a	28	2	Local	0	0
-a	28	3	7	39
-a	23	3	7	29
+a	28	3	7	40
+a	23	3	7	30
 a	21	4	7	19
 a	19	4	7	5
 n	17	statements	Expression

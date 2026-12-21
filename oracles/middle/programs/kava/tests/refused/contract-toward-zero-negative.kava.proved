@@ -14,7 +14,7 @@ expression	0	8	12	Binary	boolean
 expression	1	9	5	Binary	i32
 expression	2	9	19	Call	i32
 expression	3	9	22	Binary	i32
-expression	4	10	17	Call	i32
+expression	4	10	18	Call	i32
 expression	5	14	24	Call	i32
 expression	6	14	25	Unary	i32
 signatures	2

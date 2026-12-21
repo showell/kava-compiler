@@ -236,7 +236,7 @@ n	94	1	Binary
 a	95	1	Multiply
 n	95	2	Call
 n	96	1	Name
-a	97	1	toNumber
+a	97	1	to_number
 a	97	2	Undeclared
 a	97	3	27	12
 n	96	2	Single
@@ -244,18 +244,18 @@ n	98	1	Member
 n	99	1	Name
 a	100	1	this
 a	100	2	Local	0	0
-a	100	3	27	21
+a	100	3	27	22
 a	99	2	balance
-a	99	3	27	25
-a	96	3	27	20
+a	99	3	27	26
+a	96	3	27	21
 n	95	3	Member
 n	101	1	Name
 a	102	1	this
 a	102	2	Local	0	0
-a	102	3	27	37
+a	102	3	27	38
 a	101	2	rate
-a	101	3	27	41
-a	95	4	27	35
+a	101	3	27	42
+a	95	4	27	36
 a	92	capture	CapturesNothing
 a	92	form	Method
 a	92	at	26	3

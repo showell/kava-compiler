@@ -61,7 +61,7 @@ let fix site value =
   | Joined, _ -> "but its items aren't numbers, booleans or strings: build the text in a loop"
   | (Signed | Argument Number), Shaped Text -> "but it is a string: write `Number(s)` of it"
   | (Signed | Argument Number), Shaped Boolean -> "but it is a boolean: write `b ? 1 : 0` of it"
-  | Argument Index, Shaped Number -> "but it is a number, which may hold a fraction: convert it, `toI64(...)`"
+  | Argument Index, Shaped Number -> "but it is a number, which may hold a fraction: convert it, `to_i64(...)`"
   | Argument Index, Shaped found -> Printf.sprintf "but it is %s: pass an i32 or an i64" (Kava_types.spelling found)
   | Argument Text, Shaped found -> Printf.sprintf "but it is %s: pass a string" (Kava_types.spelling found)
   | Key, Shaped found -> Printf.sprintf "but it is %s: key by a string or an integer" (Kava_types.spelling found)
@@ -120,7 +120,7 @@ let check_pair site operands =
       | _ ->
         Error
           (said
-         ^ " are arithmetic's operands, but arithmetic takes two numbers or two bigints: convert a side where it comes from (`toNumber(...)`, `Number(s)` of a string), or annotate it with its type"
+         ^ " are arithmetic's operands, but arithmetic takes two numbers or two bigints: convert a side where it comes from (`to_number(...)`, `Number(s)` of a string), or annotate it with its type"
           ))
 
 let check_operands site operands =
@@ -170,7 +170,7 @@ let arity_fix builtin receiver =
   | Of_text "pad_start" -> "pass the width and the fill, `pad_start(n, \" \")`"
   | Of_text "pad_end" -> "pass the width and the fill, `pad_end(n, \" \")`"
   | Of_text "substring" -> Printf.sprintf "pass both ends, `substring(start, %s.length)`" name
-  | Of_text "starts_with" -> Printf.sprintf "test at a position with `indexOfFrom(%s, t, start) === start`" name
+  | Of_text "starts_with" -> Printf.sprintf "test at a position with `index_of_from(%s, t, start) === start`" name
   | Of_text "ends_with" -> Printf.sprintf "test before a position with `%s.slice(0, end).ends_with(t)`" name
   | Of_text "last_index_of" -> Printf.sprintf "search back with `%s.slice(0, from + t.length).last_index_of(t)`" name
   | Of_array "last_index_of" -> "search back from a position with a loop"
@@ -185,7 +185,7 @@ let arity_fix builtin receiver =
   | Of_array "splice" -> "pass the start and the count to remove; insert into a new array"
   | Of_math "max" -> "compare two at a time, `Math.max(a, Math.max(b, c))`"
   | Of_math "min" -> "compare two at a time, `Math.min(a, Math.min(b, c))`"
-  | Of_global "parseInt" -> "pass the text and its radix, `parseInt(s, 10)`"
+  | Of_global "parse_int" -> "pass the text and its radix, `parse_int(s, 10)`"
   | Of_global "stroke" -> "pass the color, and the width if it isn't 1, `stroke(c, w)`"
   | Of_global "text" -> "pass the words and the place, and the size if it isn't 16, `text(s, x, y, size)`"
   | Of_array "slice" -> Printf.sprintf "pass both ends, `slice(start, %s.length)`, or copy with `[...%s]`" name name
@@ -193,17 +193,17 @@ let arity_fix builtin receiver =
   | Of_text "split" -> Printf.sprintf "split on the separator alone, and keep the first parts, `%s.split(sep).slice(0, n)`" name
   | Of_array "join" -> "pass the separator, `join(\",\")`"
   | Of_array "index_of" -> "search from a position with a loop"
-  | Of_text "index_of" -> Printf.sprintf "search from a position with `indexOfFrom(%s, t, start)`" name
+  | Of_text "index_of" -> Printf.sprintf "search from a position with `index_of_from(%s, t, start)`" name
   | Of_array "includes" -> "search from a position with a loop"
-  | Of_text "includes" -> Printf.sprintf "search from a position with `indexOfFrom(%s, t, start) >= 0`" name
+  | Of_text "includes" -> Printf.sprintf "search from a position with `index_of_from(%s, t, start) >= 0`" name
   | _ -> ( match signature builtin with Some [] -> "call it with none" | _ -> "pass exactly those")
 
 let shared_fix method_name receiver =
   let name = spelled_or receiver "v" in
   match method_name with
   | "slice" -> Printf.sprintf "pass both ends, `slice(start, %s.length)`, or copy an array with `[...%s]`" name name
-  | "index_of" -> Printf.sprintf "search a string from a position with `indexOfFrom(%s, t, start)`, an array with a loop" name
-  | "includes" -> Printf.sprintf "search a string from a position with `indexOfFrom(%s, t, start) >= 0`, an array with a loop" name
+  | "index_of" -> Printf.sprintf "search a string from a position with `index_of_from(%s, t, start)`, an array with a loop" name
+  | "includes" -> Printf.sprintf "search a string from a position with `index_of_from(%s, t, start) >= 0`, an array with a loop" name
   | "concat" -> Printf.sprintf "concatenate one array a call, `%s.concat(ys)`, and strings with `+`" name
   | _ ->
     let of_array = arity_fix (Of_array method_name) receiver and of_text = arity_fix (Of_text method_name) receiver in

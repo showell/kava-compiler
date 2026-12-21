@@ -19,7 +19,7 @@ function buffer(w     , h     )              {
 function draw(t        ,       px         , w     , h     )      {
 	const black        = pack(0, 0, 0, 255);
 	for (let i      = 0; i < w * h; ++i) px[i] = black;
-	return raster(frame(t, toNumber(w), toNumber(h)), w, h,       px);
+	return raster(frame(t, to_number(w), to_number(h)), w, h,       px);
 }
 
 // The program's own calls of its exports, at 1 by 1: js-x86's analysis,

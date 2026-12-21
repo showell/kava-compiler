@@ -21,18 +21,18 @@ strip_edits	16	{start=1931, end=1936, text=""}
 strip_edits	17	{start=1992, end=1997, text=""}
 strip_edits	18	{start=2044, end=2054, text=""}
 strip_edits	19	{start=2074, end=2079, text=""}
-strip_edits	20	{start=2148, end=2158, text=""}
-strip_edits	21	{start=2175, end=2180, text=""}
-strip_edits	22	{start=2228, end=2239, text=""}
-strip_edits	23	{start=2256, end=2261, text=""}
-strip_edits	24	{start=2333, end=2341, text=""}
-strip_edits	25	{start=2394, end=2402, text=""}
-strip_edits	26	{start=2774, end=2779, text=""}
-strip_edits	27	{start=2780, end=2788, text=""}
-strip_edits	28	{start=2803, end=2814, text=""}
-strip_edits	29	{start=2834, end=2845, text=""}
-strip_edits	30	{start=2864, end=2869, text=""}
-strip_edits	31	{start=3099, end=3110, text=""}
+strip_edits	20	{start=2149, end=2159, text=""}
+strip_edits	21	{start=2176, end=2181, text=""}
+strip_edits	22	{start=2229, end=2240, text=""}
+strip_edits	23	{start=2257, end=2262, text=""}
+strip_edits	24	{start=2334, end=2342, text=""}
+strip_edits	25	{start=2395, end=2403, text=""}
+strip_edits	26	{start=2775, end=2780, text=""}
+strip_edits	27	{start=2781, end=2789, text=""}
+strip_edits	28	{start=2804, end=2815, text=""}
+strip_edits	29	{start=2835, end=2846, text=""}
+strip_edits	30	{start=2865, end=2870, text=""}
+strip_edits	31	{start=3100, end=3111, text=""}
 checked_edits	55
 checked_edits	0	{start=512, end=517, text=""}
 checked_edits	1	{start=518, end=529, text=""}
@@ -68,27 +68,27 @@ checked_edits	30	{start=1992, end=1997, text=""}
 checked_edits	31	{start=2044, end=2054, text=""}
 checked_edits	32	{start=2063, end=2063, text=" if (!((Array.isArray(halves) && halves.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type halves: number[] failed (array-bytes.kava, line 51)\");"}
 checked_edits	33	{start=2074, end=2079, text=""}
-checked_edits	34	{start=2148, end=2158, text=""}
-checked_edits	35	{start=2164, end=2164, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (array-bytes.kava, line 53)\");"}
-checked_edits	36	{start=2175, end=2180, text=""}
-checked_edits	37	{start=2228, end=2239, text=""}
-checked_edits	38	{start=2245, end=2245, text=" if (!((Array.isArray(cut) && cut.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cut: boolean[] failed (array-bytes.kava, line 55)\");"}
-checked_edits	39	{start=2256, end=2261, text=""}
-checked_edits	40	{start=2333, end=2341, text=""}
-checked_edits	41	{start=2346, end=2346, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (array-bytes.kava, line 60)\");"}
-checked_edits	42	{start=2394, end=2402, text=""}
-checked_edits	43	{start=2408, end=2408, text=" if (!(typeof said === \"string\")) $kava_fail(\"kava: type said: string failed (array-bytes.kava, line 62)\");"}
-checked_edits	44	{start=2774, end=2779, text=""}
-checked_edits	45	{start=2780, end=2788, text=""}
-checked_edits	46	{start=2803, end=2814, text=""}
-checked_edits	47	{start=2820, end=2820, text=" if (!((Array.isArray(left) && left.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type left: boolean[] failed (array-bytes.kava, line 69)\");"}
-checked_edits	48	{start=2834, end=2845, text=""}
-checked_edits	49	{start=2851, end=2851, text=" if (!((Array.isArray(right) && right.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type right: boolean[] failed (array-bytes.kava, line 70)\");"}
-checked_edits	50	{start=2864, end=2869, text=""}
-checked_edits	51	{start=2979, end=2985, text="{ const result ="}
-checked_edits	52	{start=3017, end=3017, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (array-bytes.kava, line 68)\"); return result; }"}
-checked_edits	53	{start=3099, end=3110, text=""}
-checked_edits	54	{start=3115, end=3115, text=" if (!((Array.isArray(same) && same.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type same: boolean[] failed (array-bytes.kava, line 81)\");"}
+checked_edits	34	{start=2149, end=2159, text=""}
+checked_edits	35	{start=2165, end=2165, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (array-bytes.kava, line 53)\");"}
+checked_edits	36	{start=2176, end=2181, text=""}
+checked_edits	37	{start=2229, end=2240, text=""}
+checked_edits	38	{start=2246, end=2246, text=" if (!((Array.isArray(cut) && cut.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cut: boolean[] failed (array-bytes.kava, line 55)\");"}
+checked_edits	39	{start=2257, end=2262, text=""}
+checked_edits	40	{start=2334, end=2342, text=""}
+checked_edits	41	{start=2347, end=2347, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (array-bytes.kava, line 60)\");"}
+checked_edits	42	{start=2395, end=2403, text=""}
+checked_edits	43	{start=2409, end=2409, text=" if (!(typeof said === \"string\")) $kava_fail(\"kava: type said: string failed (array-bytes.kava, line 62)\");"}
+checked_edits	44	{start=2775, end=2780, text=""}
+checked_edits	45	{start=2781, end=2789, text=""}
+checked_edits	46	{start=2804, end=2815, text=""}
+checked_edits	47	{start=2821, end=2821, text=" if (!((Array.isArray(left) && left.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type left: boolean[] failed (array-bytes.kava, line 69)\");"}
+checked_edits	48	{start=2835, end=2846, text=""}
+checked_edits	49	{start=2852, end=2852, text=" if (!((Array.isArray(right) && right.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type right: boolean[] failed (array-bytes.kava, line 70)\");"}
+checked_edits	50	{start=2865, end=2870, text=""}
+checked_edits	51	{start=2980, end=2986, text="{ const result ="}
+checked_edits	52	{start=3018, end=3018, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (array-bytes.kava, line 68)\"); return result; }"}
+checked_edits	53	{start=3100, end=3111, text=""}
+checked_edits	54	{start=3116, end=3116, text=" if (!((Array.isArray(same) && same.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type same: boolean[] failed (array-bytes.kava, line 81)\");"}
 body_wraps	0
 uses	187
 uses	0	{name="grown", index=1, line=9, column=10, role=Bound, code=Ordinary}
@@ -204,8 +204,8 @@ uses	109	{name="length", index=492, line=52, column=31, role=Field, code=Ordinar
 uses	110	{name="i", index=495, line=52, column=41, role=Updated, code=Ordinary}
 uses	111	{name="halves", index=497, line=52, column=44, role=Read, code=Ordinary}
 uses	112	{name="push", index=499, line=52, column=51, role=Field, code=Ordinary}
-uses	113	{name="toNumber", index=501, line=52, column=56, role=Read, code=Ordinary}
-uses	114	{name="i", index=503, line=52, column=65, role=Read, code=Ordinary}
+uses	113	{name="to_number", index=501, line=52, column=56, role=Read, code=Ordinary}
+uses	114	{name="i", index=503, line=52, column=66, role=Read, code=Ordinary}
 uses	115	{name="words", index=510, line=53, column=7, role=Bound, code=Ordinary}
 uses	116	{name="i", index=522, line=54, column=10, role=Bound, code=Ordinary}
 uses	117	{name="i", index=528, line=54, column=22, role=Read, code=Ordinary}

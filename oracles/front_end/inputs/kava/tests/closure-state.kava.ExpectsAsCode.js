@@ -8,7 +8,7 @@
                              
 
 function add(      checksum          , text        )       {
-  for (const ch of text) checksum.sum = (checksum.sum * 31 + toI32(ch.char_code_at(0))) % 1000003;
+  for (const ch of text) checksum.sum = (checksum.sum * 31 + to_i32(ch.char_code_at(0))) % 1000003;
 }
 
 function byAge(a     , b     )      {

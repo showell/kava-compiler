@@ -7,20 +7,20 @@ binding	0	6	7	string
 binding	1	9	5	string
 binding	2	10	10	i64
 expressions	16
-expression	0	7	26	Call	i64
-expression	1	7	52	Call	i64
-expression	2	7	78	Call	i64
-expression	3	7	104	Call	i64
-expression	4	8	26	Call	i64
-expression	5	8	51	Call	i64
-expression	6	8	76	Call	i64
-expression	7	8	102	Call	i64
+expression	0	7	28	Call	i64
+expression	1	7	56	Call	i64
+expression	2	7	84	Call	i64
+expression	3	7	112	Call	i64
+expression	4	8	28	Call	i64
+expression	5	8	55	Call	i64
+expression	6	8	82	Call	i64
+expression	7	8	110	Call	i64
 expression	8	10	19	Unary	i64
 expression	9	10	25	Binary	boolean
 expression	10	10	31	Step	i64
 expression	11	10	48	Binary	string
 expression	12	10	52	Binary	string
 expression	13	10	58	Binary	string
-expression	14	10	71	Call	i64
-expression	15	10	84	Binary	string
+expression	14	10	73	Call	i64
+expression	15	10	86	Binary	string
 signatures	0

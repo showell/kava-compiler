@@ -22,7 +22,7 @@ class B extends A {
   }
 }
 function f(a: A): i64 {
-  return toI64(a.get()) + a.scaled(5);
+  return to_i64(a.get()) + a.scaled(5);
 }
 print_line(`${f(new A())} ${f(new B())}`);
 

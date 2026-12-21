@@ -189,7 +189,7 @@ a	69	3	33	9
 n	67	init	Initialized
 n	70	1	Call
 n	71	1	Name
-a	72	1	divTrunc
+a	72	1	div_trunc
 a	72	2	Undeclared
 a	72	3	33	16
 n	71	2	Single
@@ -197,14 +197,14 @@ n	73	1	Member
 n	74	1	Name
 a	75	1	xs
 a	75	2	Local	0	0
-a	75	3	33	25
+a	75	3	33	26
 a	74	2	length
-a	74	3	33	27
+a	74	3	33	28
 n	71	2	Single
 n	76	1	Number
 a	77	1	4000000000000000
 a	77	2	Integer
-a	71	3	33	24
+a	71	3	33	25
 a	67	at	33	9
 n	64	statements	Declare
 a	78	1	Let
@@ -549,7 +549,7 @@ a	197	at	66	9
 n	194	statements	Return
 n	208	1	Call
 n	209	1	Name
-a	210	1	toI32
+a	210	1	to_i32
 a	210	2	Undeclared
 a	210	3	67	10
 n	209	2	Single
@@ -557,10 +557,10 @@ n	211	1	Member
 n	212	1	Name
 a	213	1	ys
 a	213	2	Local	0	3
-a	213	3	67	16
+a	213	3	67	17
 a	212	2	length
-a	212	3	67	18
-a	209	3	67	15
+a	212	3	67	19
+a	209	3	67	16
 a	194	capture	CapturesNothing
 a	194	form	Ordinary
 a	194	at	65	1
@@ -815,7 +815,7 @@ a	312	3	101	11
 n	310	init	Initialized
 n	313	1	Call
 n	314	1	Name
-a	315	1	divTrunc
+a	315	1	div_trunc
 a	315	2	Undeclared
 a	315	3	101	17
 n	314	2	Single
@@ -826,21 +826,21 @@ a	318	1	Add
 n	318	2	Name
 a	319	1	lo
 a	319	2	Local	1	1
-a	319	3	101	26
+a	319	3	101	27
 n	318	3	Name
 a	320	1	hi
 a	320	2	Local	1	2
-a	320	3	101	31
-a	318	4	101	29
+a	320	3	101	32
+a	318	4	101	30
 n	317	3	Number
 a	321	1	3ff0000000000000
 a	321	2	Integer
-a	317	4	101	34
+a	317	4	101	35
 n	314	2	Single
 n	322	1	Number
 a	323	1	4000000000000000
 a	323	2	Integer
-a	314	3	101	25
+a	314	3	101	26
 a	310	at	101	11
 n	308	statements	If
 n	324	1	Binary

@@ -53,7 +53,7 @@ const RASTER_FAR         = 16777216; // 2^20 pixels, in subpixels
 
 // a div b, rounded down, for b > 0.
 function floor_div(a     , b     )                     {
-	const q      = divTrunc(a, b);
+	const q      = div_trunc(a, b);
 	if (q * b > a) return q - 1;
 	return q;
 }
@@ -67,7 +67,7 @@ function to_sub(v        )      {
 	const s         = Math.round(v * 16);
 	if (s > RASTER_FAR) return 16777216;
 	if (s < -RASTER_FAR) return -16777216;
-	return toI64(s);
+	return to_i64(s);
 }
 
 // The polygon's edges, five numbers each, top end first: x0, y0 (the top),
@@ -142,7 +142,7 @@ function row_crossings(edges       , yc     ,       xs       ,       ws       ) 
 		const dy      = edges[k + 3];
 		if (yc >= y0 && yc - y0 < dy) {
 			const x      = edge_column(edges[k], y0, edges[k + 2], dy, yc);
-			const w      = toI32(edges[k + 4]);
+			const w      = to_i32(edges[k + 4]);
 			let at      = m;
 			while (at > 0 && xs[at - 1] > x) {
 				xs[at] = xs[at - 1];
@@ -200,9 +200,9 @@ function span_fill(      px         , w     , h     , y     , from     , to     
 	const sg       = g * alpha + 127;
 	const sb       = b * alpha + 127;
 	const sa       = 255 * alpha + 127;
-	const ar       = divTrunc(sr, 255);
-	const ag       = divTrunc(sg, 255);
-	const ab       = divTrunc(sb, 255);
+	const ar       = div_trunc(sr, 255);
+	const ag       = div_trunc(sg, 255);
+	const ab       = div_trunc(sb, 255);
 	const row      = y * w;
 	if (add !== 1 && alpha === 255) {
 		const solid        = pack(r, g, b, 255);
@@ -218,7 +218,7 @@ function span_fill(      px         , w     , h     , y     , from     , to     
 		if (add === 1) {
 			px[row + x] = pack(add_clamped(dr, ar), add_clamped(dg, ag), add_clamped(db, ab), add_clamped(da, alpha));
 		} else {
-			px[row + x] = pack(divTrunc(sr + dr * keep, 255), divTrunc(sg + dg * keep, 255), divTrunc(sb + db * keep, 255), divTrunc(sa + da * keep, 255));
+			px[row + x] = pack(div_trunc(sr + dr * keep, 255), div_trunc(sg + dg * keep, 255), div_trunc(sb + db * keep, 255), div_trunc(sa + da * keep, 255));
 		}
 	}
 	return to - from;
@@ -252,10 +252,10 @@ function fill_polygon(p      , w     , h     ,       px         )      {
 	if (y1 > h) y1 = h;
 	const a         = Math.round(p.a * 255);
 	if (a <= 0) return 0;
-	const alpha       = byte_clamped(a > 255 ? 255 : toI32(a));
-	const r       = byte_clamped(toI32(p.r));
-	const g       = byte_clamped(toI32(p.g));
-	const b       = byte_clamped(toI32(p.b));
+	const alpha       = byte_clamped(a > 255 ? 255 : to_i32(a));
+	const r       = byte_clamped(to_i32(p.r));
+	const g       = byte_clamped(to_i32(p.g));
+	const b       = byte_clamped(to_i32(p.b));
 	let filled      = 0;
 	    let xs        = [];
 	    let ws        = [];
@@ -300,8 +300,8 @@ function raster_black(w     , h     )              {
 // then multiply by 16777619 mod 2^32. The xor touches the low byte alone,
 // and the product is split as 2^24 + 403 so no step passes 2^53.
 function fnv_step(h     , d      )                                  {
-	const low      = toI32(h % 256);
-	const x      = h - toI64(low) + toI64(low ^ d);
+	const low      = to_i32(h % 256);
+	const x      = h - to_i64(low) + to_i64(low ^ d);
 	return ((x % 256) * 16777216 + x * 403) % 4294967296;
 }
 
@@ -333,7 +333,7 @@ function hex8(h     )         {
 	let v      = h;
 	for (let k      = 0; k < 8; ++k) {
 		s = hex_digit(v % 16) + s;
-		v = divTrunc(v, 16);
+		v = div_trunc(v, 16);
 	}
 	return s;
 }

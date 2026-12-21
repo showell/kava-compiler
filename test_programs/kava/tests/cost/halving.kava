@@ -3,9 +3,9 @@
 // which grow by a constant step a doubling. The cost runner must pass it.
 function first_at_least(xs: number[], x: number): i32 cost logarithmic(xs.length) {
   let lo: i32 = 0;
-  let hi: i32 = toI32(xs.length);
+  let hi: i32 = to_i32(xs.length);
   while (lo < hi) {
-    const mid: i32 = divTrunc(lo + hi, 2);
+    const mid: i32 = div_trunc(lo + hi, 2);
     if (xs[mid] < x) lo = mid + 1;
     else hi = mid - 1;
   }

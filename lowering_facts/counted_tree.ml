@@ -343,7 +343,7 @@ let of_kind (k : Value_kind.t option) : class_ option =
   | Some (Value_kind.Array items) -> Option.map (fun c -> Array_class c) (Classes.of_shape items)
   | Some _ | None -> None
 
-let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divTrunc"; "divFloor"; "wrapI32" ]
+let global_functions = [ "String"; "Number"; "to_number"; "to_i32"; "to_i64"; "div_trunc"; "div_floor"; "wrap_i32" ]
 
 let builtin_built (e : Ast.expression) =
   match e with
@@ -596,21 +596,21 @@ and integer_node b (e : Ast.expression) : integer =
       | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
-      | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single l; Single r ]; _ } ->
+      | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), at); arguments = [ Single l; Single r ]; _ } ->
           let left = integer b l in
-          let floored = name = "divFloor" in
+          let floored = name = "div_floor" in
           let trapped =
             match trapped_at b (Some at) (is_integer_trap (fun o -> o = if floored then Trap.Floored else Trap.Divided)) with
             | Some t -> t
             | None -> failwith "kava bug: a division with no trap stated"
           in
           node e (Divided { floored; left; right = integer b r; at; trapped })
-      | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      | Call { callee = Name ("wrap_i32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
           match classified b a with
           | Some Integer_class -> node e (Wrapped { value = integer_node b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) })
           | _ -> node e (Number_wrapped { value = number b a; at; trapped = trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Wrapped)) }))
-      | Call { callee = Name ((("toI32" | "toI64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
-          let width : Kava_integers.integer_type = if name = "toI32" then I32 else I64 in
+      | Call { callee = Name ((("to_i32" | "to_i64") as name), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+          let width : Kava_integers.integer_type = if name = "to_i32" then I32 else I64 in
           let source =
             match classified b a with
             | Some Integer_class -> Integer_source (integer_node b a)
@@ -653,7 +653,7 @@ and number_node b (e : Ast.expression) : number =
           let l = number b left in
           node e (Number_arithmetic (operator, l, number b right))
       | Binary _ -> refuse "a number (f64) operation" place
-      | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
+      | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->

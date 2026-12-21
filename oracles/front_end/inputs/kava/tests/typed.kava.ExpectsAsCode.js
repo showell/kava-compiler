@@ -10,11 +10,11 @@ function sumTo(n     )      {
 }
 
 function half(n     )      {
-  return divTrunc(n, 2);
+  return div_trunc(n, 2);
 }
 
 function mean(total        , count     )         {
-  return total / toNumber(count);
+  return total / to_number(count);
 }
 
 function label(word        , times     )         {

@@ -97,7 +97,7 @@ let facts (resolved : Resolve.resolved_program) =
     match (name, slot) with
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
     | "console", Global _ -> reflective position Console_object
-    | ("indexOfFrom" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
+    | ("index_of_from" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
   let object_key key position =

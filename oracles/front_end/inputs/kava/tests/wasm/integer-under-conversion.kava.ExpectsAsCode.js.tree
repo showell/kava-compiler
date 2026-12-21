@@ -133,24 +133,24 @@ n	50	1	Binary
 a	51	1	Remainder
 n	51	2	Call
 n	52	1	Name
-a	53	1	divTrunc
+a	53	1	div_trunc
 a	53	2	Undeclared
 a	53	3	14	47
 n	52	2	Single
 n	54	1	Name
 a	55	1	n
 a	55	2	Local	1	0
-a	55	3	14	56
+a	55	3	14	57
 n	52	2	Single
 n	56	1	Name
 a	57	1	place
 a	57	2	Local	0	0
-a	57	3	14	59
-a	52	3	14	55
+a	57	3	14	60
+a	52	3	14	56
 n	51	3	Number
 a	58	1	4010000000000000
 a	58	2	Integer
-a	51	4	14	66
+a	51	4	14	67
 a	46	3	14	41
 a	44	4	14	31
 a	39	capture	CapturesNothing
@@ -187,63 +187,63 @@ a	68	2	Local	0	0
 a	68	3	18	10
 n	67	3	Call
 n	69	1	Name
-a	70	1	divTrunc
+a	70	1	div_trunc
 a	70	2	Undeclared
 a	70	3	18	14
 n	69	2	Single
 n	71	1	Name
 a	72	1	b
 a	72	2	Local	0	1
-a	72	3	18	23
+a	72	3	18	24
 n	69	2	Single
 n	73	1	Name
 a	74	1	c
 a	74	2	Local	0	2
-a	74	3	18	26
-a	69	3	18	22
+a	74	3	18	27
+a	69	3	18	23
 a	67	4	18	12
 n	66	3	Binary
 a	75	1	Multiply
 n	75	2	Call
 n	76	1	Name
-a	77	1	divFloor
+a	77	1	div_floor
 a	77	2	Undeclared
-a	77	3	18	31
+a	77	3	18	32
 n	76	2	Single
 n	78	1	Name
 a	79	1	b
 a	79	2	Local	0	1
-a	79	3	18	40
+a	79	3	18	42
 n	76	2	Single
 n	80	1	Name
 a	81	1	c
 a	81	2	Local	0	2
-a	81	3	18	43
-a	76	3	18	39
+a	81	3	18	45
+a	76	3	18	41
 n	75	3	Number
 a	82	1	4000000000000000
 a	82	2	Integer
-a	75	4	18	46
-a	66	4	18	29
+a	75	4	18	48
+a	66	4	18	30
 n	65	3	Call
 n	83	1	Name
-a	84	1	toI64
+a	84	1	to_i64
 a	84	2	Undeclared
-a	84	3	18	52
+a	84	3	18	54
 n	83	2	Single
 n	85	1	Call
 n	86	1	Name
-a	87	1	toI32
+a	87	1	to_i32
 a	87	2	Undeclared
-a	87	3	18	58
+a	87	3	18	61
 n	86	2	Single
 n	88	1	Name
 a	89	1	a
 a	89	2	Local	0	0
-a	89	3	18	64
-a	86	3	18	63
-a	83	3	18	57
-a	65	4	18	50
+a	89	3	18	68
+a	86	3	18	67
+a	83	3	18	60
+a	65	4	18	52
 a	62	capture	CapturesNothing
 a	62	form	Ordinary
 a	62	at	17	1
@@ -265,19 +265,19 @@ a	97	2	Local	0	0
 a	97	3	21	11
 n	96	3	Call
 n	98	1	Name
-a	99	1	divTrunc
+a	99	1	div_trunc
 a	99	2	Undeclared
 a	99	3	21	17
 n	98	2	Single
 n	100	1	Name
 a	101	1	big
 a	101	2	Local	0	0
-a	101	3	21	26
+a	101	3	21	27
 n	98	2	Single
 n	102	1	Number
 a	103	1	4000000000000000
 a	103	2	Integer
-a	98	3	21	25
+a	98	3	21	26
 a	96	4	21	15
 n	94	1	Single
 n	104	1	Binary
@@ -287,53 +287,53 @@ a	106	1	Negate
 n	106	2	Name
 a	107	1	big
 a	107	2	Local	0	0
-a	107	3	21	36
-a	106	3	21	35
+a	107	3	21	37
+a	106	3	21	36
 n	105	3	Call
 n	108	1	Name
-a	109	1	divFloor
+a	109	1	div_floor
 a	109	2	Undeclared
-a	109	3	21	42
+a	109	3	21	43
 n	108	2	Single
 n	110	1	Name
 a	111	1	big
 a	111	2	Local	0	0
-a	111	3	21	51
+a	111	3	21	53
 n	108	2	Single
 n	112	1	Number
 a	113	1	4008000000000000
 a	113	2	Integer
-a	108	3	21	50
-a	105	4	21	40
+a	108	3	21	52
+a	105	4	21	41
 n	94	1	Single
 n	114	1	Binary
 a	115	1	Subtract
 n	115	2	Name
 a	116	1	big
 a	116	2	Local	0	0
-a	116	3	21	60
+a	116	3	21	62
 n	115	3	Call
 n	117	1	Name
-a	118	1	divTrunc
+a	118	1	div_trunc
 a	118	2	Undeclared
-a	118	3	21	66
+a	118	3	21	68
 n	117	2	Single
 n	119	1	Unary
 a	120	1	Negate
 n	120	2	Name
 a	121	1	big
 a	121	2	Local	0	0
-a	121	3	21	76
-a	120	3	21	75
+a	121	3	21	79
+a	120	3	21	78
 n	117	2	Single
 n	122	1	Unary
 a	123	1	Negate
 n	123	2	Number
 a	124	1	3ff0000000000000
 a	124	2	Integer
-a	123	3	21	81
-a	117	3	21	74
-a	115	4	21	64
+a	123	3	21	84
+a	117	3	21	77
+a	115	4	21	66
 a	94	2	21	10
 a	91	capture	CapturesNothing
 a	91	form	Ordinary
@@ -356,26 +356,26 @@ a	130	2	Local	0	0
 a	130	3	24	10
 n	129	3	Call
 n	131	1	Name
-a	132	1	toNumber
+a	132	1	to_number
 a	132	2	Undeclared
 a	132	3	24	14
 n	131	2	Single
 n	133	1	Call
 n	134	1	Name
-a	135	1	divTrunc
+a	135	1	div_trunc
 a	135	2	Undeclared
-a	135	3	24	23
+a	135	3	24	24
 n	134	2	Single
 n	136	1	Name
 a	137	1	n
 a	137	2	Local	0	1
-a	137	3	24	32
+a	137	3	24	34
 n	134	2	Single
 n	138	1	Number
 a	139	1	4008000000000000
 a	139	2	Integer
-a	134	3	24	31
-a	131	3	24	22
+a	134	3	24	33
+a	131	3	24	23
 a	129	4	24	12
 a	126	capture	CapturesNothing
 a	126	form	Ordinary
@@ -762,19 +762,19 @@ a	291	1	4008000000000000
 a	291	2	Integer
 n	290	3	Call
 n	292	1	Name
-a	293	1	divTrunc
+a	293	1	div_trunc
 a	293	2	Undeclared
 a	293	3	33	50
 n	292	2	Single
 n	294	1	Name
 a	295	1	seven
 a	295	2	Local	0	7
-a	295	3	33	59
+a	295	3	33	60
 n	292	2	Single
 n	296	1	Number
 a	297	1	4000000000000000
 a	297	2	Integer
-a	292	3	33	58
+a	292	3	33	59
 a	290	4	33	48
 a	282	3	33	13
 a	279	3	33	11

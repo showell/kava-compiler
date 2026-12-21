@@ -3,16 +3,16 @@ file	"array-push.kava"
 strip_edits	4
 strip_edits	0	{start=146, end=156, text=""}
 strip_edits	1	{start=214, end=219, text=""}
-strip_edits	2	{start=344, end=352, text=""}
-strip_edits	3	{start=415, end=422, text=""}
+strip_edits	2	{start=345, end=353, text=""}
+strip_edits	3	{start=416, end=423, text=""}
 checked_edits	7
 checked_edits	0	{start=146, end=156, text=""}
 checked_edits	1	{start=162, end=162, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (array-push.kava, line 3)\");"}
 checked_edits	2	{start=214, end=219, text=""}
-checked_edits	3	{start=344, end=352, text=""}
-checked_edits	4	{start=357, end=357, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-push.kava, line 7)\");"}
-checked_edits	5	{start=415, end=422, text=""}
-checked_edits	6	{start=438, end=438, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type b: i32[] failed (array-push.kava, line 10)\");"}
+checked_edits	3	{start=345, end=353, text=""}
+checked_edits	4	{start=358, end=358, text=" if (!(typeof t === \"number\")) $kava_fail(\"kava: type t: number failed (array-push.kava, line 7)\");"}
+checked_edits	5	{start=416, end=423, text=""}
+checked_edits	6	{start=439, end=439, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type b: i32[] failed (array-push.kava, line 10)\");"}
 body_wraps	0
 uses	38
 uses	0	{name="a", index=1, line=3, column=7, role=Bound, code=Ordinary}
@@ -26,8 +26,8 @@ uses	7	{name="i", index=38, line=5, column=22, role=Read, code=Ordinary}
 uses	8	{name="i", index=43, line=5, column=34, role=Updated, code=Ordinary}
 uses	9	{name="a", index=45, line=5, column=37, role=Read, code=Ordinary}
 uses	10	{name="push", index=47, line=5, column=39, role=Field, code=Ordinary}
-uses	11	{name="toNumber", index=49, line=5, column=44, role=Read, code=Ordinary}
-uses	12	{name="i", index=51, line=5, column=53, role=Read, code=Ordinary}
+uses	11	{name="to_number", index=49, line=5, column=44, role=Read, code=Ordinary}
+uses	12	{name="i", index=51, line=5, column=54, role=Read, code=Ordinary}
 uses	13	{name="print_line", index=57, line=6, column=1, role=Read, code=Ordinary}
 uses	14	{name="a", index=60, line=6, column=15, role=Read, code=Ordinary}
 uses	15	{name="length", index=62, line=6, column=17, role=Field, code=Ordinary}

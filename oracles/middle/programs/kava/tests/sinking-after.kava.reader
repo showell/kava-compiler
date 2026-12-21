@@ -8,11 +8,11 @@ strip_edits	3	{start=428, end=433, text=""}
 strip_edits	4	{start=457, end=462, text=""}
 strip_edits	5	{start=491, end=496, text=""}
 strip_edits	6	{start=560, end=565, text=""}
-strip_edits	7	{start=604, end=609, text=""}
-strip_edits	8	{start=637, end=642, text=""}
-strip_edits	9	{start=668, end=673, text=""}
-strip_edits	10	{start=810, end=815, text=""}
-strip_edits	11	{start=875, end=880, text=""}
+strip_edits	7	{start=605, end=610, text=""}
+strip_edits	8	{start=638, end=643, text=""}
+strip_edits	9	{start=669, end=674, text=""}
+strip_edits	10	{start=811, end=816, text=""}
+strip_edits	11	{start=876, end=881, text=""}
 checked_edits	21
 checked_edits	0	{start=385, end=396, text=""}
 checked_edits	1	{start=403, end=408, text=""}
@@ -23,18 +23,18 @@ checked_edits	5	{start=457, end=462, text=""}
 checked_edits	6	{start=478, end=478, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (sinking-after.kava, line 8)\");"}
 checked_edits	7	{start=491, end=496, text=""}
 checked_edits	8	{start=560, end=565, text=""}
-checked_edits	9	{start=587, end=587, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-after.kava, line 11)\");"}
-checked_edits	10	{start=604, end=609, text=""}
-checked_edits	11	{start=622, end=622, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-after.kava, line 12)\");"}
-checked_edits	12	{start=637, end=642, text=""}
-checked_edits	13	{start=647, end=647, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-after.kava, line 13)\");"}
-checked_edits	14	{start=668, end=673, text=""}
-checked_edits	15	{start=810, end=815, text=""}
-checked_edits	16	{start=846, end=846, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-after.kava, line 17)\");"}
-checked_edits	17	{start=875, end=880, text=""}
-checked_edits	18	{start=902, end=902, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-after.kava, line 18)\");"}
-checked_edits	19	{start=1030, end=1036, text="{ const result ="}
-checked_edits	20	{start=1043, end=1043, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-after.kava, line 6)\"); return result; }"}
+checked_edits	9	{start=588, end=588, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-after.kava, line 11)\");"}
+checked_edits	10	{start=605, end=610, text=""}
+checked_edits	11	{start=623, end=623, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-after.kava, line 12)\");"}
+checked_edits	12	{start=638, end=643, text=""}
+checked_edits	13	{start=648, end=648, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-after.kava, line 13)\");"}
+checked_edits	14	{start=669, end=674, text=""}
+checked_edits	15	{start=811, end=816, text=""}
+checked_edits	16	{start=847, end=847, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-after.kava, line 17)\");"}
+checked_edits	17	{start=876, end=881, text=""}
+checked_edits	18	{start=903, end=903, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-after.kava, line 18)\");"}
+checked_edits	19	{start=1031, end=1037, text="{ const result ="}
+checked_edits	20	{start=1044, end=1044, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-after.kava, line 6)\"); return result; }"}
 body_wraps	0
 uses	56
 uses	0	{name="count_squares", index=1, line=6, column=10, role=Bound, code=Ordinary}
@@ -51,9 +51,9 @@ uses	10	{name="i", index=46, line=9, column=42, role=Updated, code=Ordinary}
 uses	11	{name="cells", index=51, line=10, column=9, role=Read, code=Ordinary}
 uses	12	{name="i", index=53, line=10, column=15, role=Read, code=Ordinary}
 uses	13	{name="row", index=58, line=11, column=13, role=Bound, code=Ordinary}
-uses	14	{name="divTrunc", index=62, line=11, column=24, role=Read, code=Ordinary}
-uses	15	{name="i", index=64, line=11, column=33, role=Read, code=Ordinary}
-uses	16	{name="width", index=66, line=11, column=36, role=Read, code=Ordinary}
+uses	14	{name="div_trunc", index=62, line=11, column=24, role=Read, code=Ordinary}
+uses	15	{name="i", index=64, line=11, column=34, role=Read, code=Ordinary}
+uses	16	{name="width", index=66, line=11, column=37, role=Read, code=Ordinary}
 uses	17	{name="left", index=70, line=12, column=13, role=Bound, code=Ordinary}
 uses	18	{name="i", index=74, line=12, column=25, role=Read, code=Ordinary}
 uses	19	{name="width", index=76, line=12, column=29, role=Read, code=Ordinary}

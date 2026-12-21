@@ -1,10 +1,10 @@
 kava-reader 1
 file	"type-bitwise-number.kava"
 strip_edits	1
-strip_edits	0	{start=160, end=168, text=""}
+strip_edits	0	{start=161, end=169, text=""}
 checked_edits	2
-checked_edits	0	{start=160, end=168, text=""}
-checked_edits	1	{start=175, end=175, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (type-bitwise-number.kava, line 2)\");"}
+checked_edits	0	{start=161, end=169, text=""}
+checked_edits	1	{start=176, end=176, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (type-bitwise-number.kava, line 2)\");"}
 body_wraps	0
 uses	3
 uses	0	{name="a", index=1, line=2, column=7, role=Bound, code=Ordinary}

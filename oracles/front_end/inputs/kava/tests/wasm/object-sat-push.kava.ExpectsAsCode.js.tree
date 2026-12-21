@@ -313,7 +313,7 @@ a	119	3	25	11
 n	117	init	Initialized
 n	120	1	Call
 n	121	1	Name
-a	122	1	toI32
+a	122	1	to_i32
 a	122	2	Undeclared
 a	122	3	25	25
 n	121	2	Single
@@ -321,10 +321,10 @@ n	123	1	Member
 n	124	1	Name
 a	125	1	pool
 a	125	2	Local	1	4
-a	125	3	25	31
+a	125	3	25	32
 a	124	2	length
-a	124	3	25	35
-a	121	3	25	30
+a	124	3	25	36
+a	121	3	25	31
 a	117	at	25	11
 n	100	statements	If
 n	126	1	Binary
@@ -855,7 +855,7 @@ a	327	3	46	41
 a	326	2	Set
 n	326	3	Call
 n	328	1	Name
-a	329	1	divTrunc
+a	329	1	div_trunc
 a	329	2	Undeclared
 a	329	3	46	47
 n	328	2	Single
@@ -864,23 +864,23 @@ a	331	1	Subtract
 n	331	2	Name
 a	332	1	out
 a	332	2	Local	1	2
-a	332	3	46	56
+a	332	3	46	57
 n	331	3	Binary
 a	333	1	Remainder
 n	333	2	Name
 a	334	1	out
 a	334	2	Local	1	2
-a	334	3	46	63
+a	334	3	46	64
 n	333	3	Number
 a	335	1	4000000000000000
 a	335	2	Integer
-a	333	4	46	67
-a	331	4	46	60
+a	333	4	46	68
+a	331	4	46	61
 n	328	2	Single
 n	336	1	Number
 a	337	1	4000000000000000
 a	337	2	Integer
-a	328	3	46	55
+a	328	3	46	56
 a	326	4	46	41
 a	311	capture	CapturesNothing
 n	302	statements	Return
@@ -1450,7 +1450,7 @@ a	568	3	68	26
 a	566	4	68	20
 n	565	3	Call
 n	570	1	Name
-a	571	1	toI64
+a	571	1	to_i64
 a	571	2	Undeclared
 a	571	3	68	36
 n	570	2	Single
@@ -1458,74 +1458,74 @@ n	572	1	Call
 n	573	1	Name
 a	574	1	item
 a	574	2	Local	3	0
-a	574	3	68	42
+a	574	3	68	43
 n	573	2	Single
 n	575	1	Name
 a	576	1	pool
 a	576	2	Local	0	0
-a	576	3	68	47
+a	576	3	68	48
 n	573	2	Single
 n	577	1	Binary
 a	578	1	Subtract
 n	578	2	Call
 n	579	1	Name
-a	580	1	toI32
+a	580	1	to_i32
 a	580	2	Undeclared
-a	580	3	68	53
+a	580	3	68	54
 n	579	2	Single
 n	581	1	Member
 n	582	1	Name
 a	583	1	pool
 a	583	2	Local	0	0
-a	583	3	68	59
+a	583	3	68	61
 a	582	2	length
-a	582	3	68	63
-a	579	3	68	58
+a	582	3	68	65
+a	579	3	68	60
 n	578	3	Number
 a	584	1	3ff0000000000000
 a	584	2	Integer
-a	578	4	68	72
-a	573	3	68	46
-a	570	3	68	41
+a	578	4	68	74
+a	573	3	68	47
+a	570	3	68	42
 a	565	4	68	34
 n	564	3	Call
 n	585	1	Name
-a	586	1	toI64
+a	586	1	to_i64
 a	586	2	Undeclared
-a	586	3	68	80
+a	586	3	68	82
 n	585	2	Single
 n	587	1	Call
 n	588	1	Name
 a	589	1	item
 a	589	2	Local	3	0
-a	589	3	68	86
+a	589	3	68	89
 n	588	2	Single
 n	590	1	Member
 n	591	1	Name
 a	592	1	st
 a	592	2	Local	2	1
-a	592	3	68	91
+a	592	3	68	94
 a	591	2	wlen
-a	591	3	68	93
+a	591	3	68	96
 n	588	2	Single
 n	593	1	Binary
 a	594	1	Remainder
 n	594	2	Name
 a	595	1	seed
 a	595	2	Local	2	2
-a	595	3	68	100
+a	595	3	68	103
 n	594	3	Name
 a	596	1	lits
 a	596	2	Local	2	0
-a	596	3	68	107
-a	594	4	68	105
-a	588	3	68	90
-a	585	3	68	85
-a	564	4	68	78
+a	596	3	68	110
+a	594	4	68	108
+a	588	3	68	93
+a	585	3	68	88
+a	564	4	68	80
 n	563	3	Number
 a	597	1	41cdcd6503800000
 a	597	2	Integer
-a	563	4	68	115
+a	563	4	68	118
 a	561	4	68	5
 n	415	scoping	Scoped
 a	598	1	pool

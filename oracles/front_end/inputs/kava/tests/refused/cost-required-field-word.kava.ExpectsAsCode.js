@@ -8,7 +8,7 @@ function scan(k     )                                     {
              
  
 function rows(xs       , k     , length     )                                                            {
-  return scan(k) + toI32(xs.length);
+  return scan(k) + to_i32(xs.length);
 }
               
                                                         

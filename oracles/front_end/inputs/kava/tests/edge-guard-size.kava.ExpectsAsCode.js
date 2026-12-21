@@ -4,7 +4,7 @@
 // strip mode deletes it, so the call had no binding and lost its guard
 // (kava/lib/raster.kava's `span_fill`). The near miss:
 // edge-guard-size-shadow.kava.
-function half(n     )      { return divTrunc(n, 2); }
+function half(n     )      { return div_trunc(n, 2); }
 function scan(k     )                     {
   let count      = 0;
   for (let j      = 0; j < k; ++j) ++count;

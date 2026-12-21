@@ -4,10 +4,10 @@
 // Valid text js-x86 doesn't read (a fraction, `0x` in `Number`) stops
 // there, held by x86/tests/refused/number-*.kava, so it isn't here.
 function whole(s        )       {
-  print_line(`${"[" + s + "]"} ${Number(s)} ${isNaN(Number(s))} ${parseInt(s, 10)}`);
+  print_line(`${"[" + s + "]"} ${Number(s)} ${is_nan(Number(s))} ${parse_int(s, 10)}`);
 }
 function radix(s        , r     )       {
-  print_line(`${"[" + s + "] in " + r} ${parseInt(s, r)}`);
+  print_line(`${"[" + s + "] in " + r} ${parse_int(s, r)}`);
 }
 whole("0");
 whole("-0");

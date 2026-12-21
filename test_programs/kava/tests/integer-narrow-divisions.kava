@@ -14,28 +14,28 @@ function narrowRem(a: i64, b: i64): i64 {
   return a % b;
 }
 function narrowQuot(a: i64, b: i64): i64 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function narrowFloor(a: i64, b: i64): i64 {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function wideRem(a: i64, b: i64): i64 {
   return a % b;
 }
 function wideQuot(a: i64, b: i64): i64 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function signedRem(a: i64, b: i64): i64 {
   return a % b;
 }
 function signedQuot(a: i64, b: i64): i64 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function signedDivisor(a: i64, b: i64): i64 {
   return a % b;
 }
 function wideDivisor(a: i64, b: i64): i64 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function thirds(n: i64): i64 {
   let total: i64 = 0;
@@ -43,13 +43,13 @@ function thirds(n: i64): i64 {
   return total;
 }
 function smallQuot(a: i32, b: i32): i32 {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 
 // The quotient of two at least 0 is at least 0, so its `% 4` is an `and`.
 function quarters(n: i64): i64 {
   let total: i64 = 0;
-  for (let i: i64 = 0; i < n; ++i) total = total + (divTrunc(i, 3) % 4);
+  for (let i: i64 = 0; i < n; ++i) total = total + (div_trunc(i, 3) % 4);
   return total;
 }
 function masks(n: i64): string {

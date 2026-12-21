@@ -12,7 +12,7 @@ type Pair = { left: number, right: number };
 // The sum of an array's items, each weighted by its place.
 function weighed(a: number[]): number {
   let t: number = 0;
-  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
+  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * to_number(i + 1);
   return t;
 }
 

@@ -24,19 +24,19 @@ a	8	names	n
 n	8	statements	Return
 n	10	1	Call
 n	11	1	Name
-a	12	1	divTrunc
+a	12	1	div_trunc
 a	12	2	Undeclared
 a	12	3	5	37
 n	11	2	Single
 n	13	1	Name
 a	14	1	n
 a	14	2	Local	0	0
-a	14	3	5	46
+a	14	3	5	47
 n	11	2	Single
 n	15	1	Number
 a	16	1	4000000000000000
 a	16	2	Integer
-a	11	3	5	45
+a	11	3	5	46
 a	8	capture	CapturesNothing
 a	8	form	Ordinary
 a	8	at	5	1

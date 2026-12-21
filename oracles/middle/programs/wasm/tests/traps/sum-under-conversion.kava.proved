@@ -8,7 +8,7 @@ binding	0	5	12	i64
 binding	1	5	20	i64
 expressions	4
 expression	0	5	44	Binary	i64
-expression	1	5	54	Call	i64
+expression	1	5	55	Call	i64
 expression	2	6	16	Call	i64
 expression	3	7	16	Call	i64
 signatures	1

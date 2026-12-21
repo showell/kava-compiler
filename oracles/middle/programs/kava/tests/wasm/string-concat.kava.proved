@@ -22,8 +22,8 @@ expression	5	10	3	Binary	string
 expression	6	12	16	Member	i32
 expression	7	15	10	Binary	boolean
 expression	8	16	3	Binary	string
-expression	9	16	16	Call	number
-expression	10	16	20	Binary	number
+expression	9	16	17	Call	number
+expression	10	16	21	Binary	number
 expression	11	17	3	Binary	string
 expression	12	18	3	Step	i32
 expression	13	21	17	Binary	string

@@ -65,7 +65,7 @@ function digit_sum(n     )                      {
   let sum      = 0;
   while (v > 0) {
     sum += digit16(v % 16);
-    v = divTrunc(v, 16);
+    v = div_trunc(v, 16);
   }
   return sum;
 }

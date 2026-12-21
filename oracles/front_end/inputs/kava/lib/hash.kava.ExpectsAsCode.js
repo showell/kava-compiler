@@ -6,26 +6,26 @@
 // halves are multiplied in numbers (each product and sum exact below 2^53)
 // and wrapped by `wrapI32`.
 function imul(a     , b     )      {
-	const au         = toNumber(a >>> 0);
-	const bu         = toNumber(b >>> 0);
+	const au         = to_number(a >>> 0);
+	const bu         = to_number(b >>> 0);
 	const ahi         = Math.floor(au / 65536);
 	const alo         = au - ahi * 65536;
 	const bhi         = Math.floor(bu / 65536);
 	const blo         = bu - bhi * 65536;
-	return wrapI32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+	return wrap_i32((ahi * blo + alo * bhi) * 65536 + alo * blo);
 }
 
 const MIX_FIRST      = 0x7feb352d;
-const MIX_SECOND      = wrapI32(0x846ca68b);
-const SEED_GOLDEN      = wrapI32(0x9e3779b1);
+const MIX_SECOND      = wrap_i32(0x846ca68b);
+const SEED_GOLDEN      = wrap_i32(0x9e3779b1);
 
 // A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
 function mix32(x     )         {
 	let h      = x;
-	h = h ^ toI32(h >>> 16);
+	h = h ^ to_i32(h >>> 16);
 	h = imul(h, MIX_FIRST);
-	h = h ^ toI32(h >>> 15);
+	h = h ^ to_i32(h >>> 15);
 	h = imul(h, MIX_SECOND);
-	h = h ^ toI32(h >>> 16);
-	return toNumber(h >>> 0) / 4294967296;
+	h = h ^ to_i32(h >>> 16);
+	return to_number(h >>> 0) / 4294967296;
 }

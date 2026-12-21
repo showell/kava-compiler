@@ -120,8 +120,8 @@ expression	67	109	17	Binary	string
 expression	68	112	20	Call	number
 expression	69	112	23	Binary	number
 expression	70	112	28	Binary	number
-expression	71	112	38	Call	number
-expression	72	112	43	Member	i32
+expression	71	112	39	Call	number
+expression	72	112	44	Member	i32
 expression	73	122	23	Binary	boolean
 expression	74	122	28	Step	number
 expression	75	125	21	Binary	boolean

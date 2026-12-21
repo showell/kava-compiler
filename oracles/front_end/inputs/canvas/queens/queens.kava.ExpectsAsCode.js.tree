@@ -1533,7 +1533,7 @@ a	655	3	199	9
 n	653	init	Initialized
 n	656	1	Call
 n	657	1	Name
-a	658	1	toI32
+a	658	1	to_i32
 a	658	2	Undeclared
 a	658	3	199	23
 n	657	2	Single
@@ -1541,10 +1541,10 @@ n	659	1	Member
 n	660	1	Name
 a	661	1	board
 a	661	2	Local	1	3
-a	661	3	199	29
+a	661	3	199	30
 a	660	2	length
-a	660	3	199	34
-a	657	3	199	28
+a	660	3	199	35
+a	657	3	199	29
 a	653	at	199	9
 n	651	statements	If
 n	662	1	Binary
@@ -1891,7 +1891,7 @@ a	808	3	220	10
 n	806	init	Initialized
 n	809	1	Call
 n	810	1	Name
-a	811	1	toI32
+a	811	1	to_i32
 a	811	2	Undeclared
 a	811	3	220	21
 n	810	2	Single
@@ -1901,14 +1901,14 @@ n	813	2	Member
 n	814	1	Name
 a	815	1	board
 a	815	2	Local	2	3
-a	815	3	220	27
+a	815	3	220	28
 a	814	2	length
-a	814	3	220	32
+a	814	3	220	33
 n	813	3	Number
 a	816	1	3ff0000000000000
 a	816	2	Integer
-a	813	4	220	40
-a	810	3	220	26
+a	813	4	220	41
+a	810	3	220	27
 a	806	at	220	10
 n	804	statements	If
 n	817	1	Binary
@@ -5525,7 +5525,7 @@ a	2286	3	427	37
 n	2283	2	Single
 n	2287	1	Call
 n	2288	1	Name
-a	2289	1	toI32
+a	2289	1	to_i32
 a	2289	2	Undeclared
 a	2289	3	427	45
 n	2288	2	Single
@@ -5535,14 +5535,14 @@ n	2291	2	Member
 n	2292	1	Name
 a	2293	1	events
 a	2293	2	Local	0	11
-a	2293	3	427	51
+a	2293	3	427	52
 a	2292	2	length
-a	2292	3	427	57
+a	2292	3	427	58
 n	2291	3	Number
 a	2294	1	3ff0000000000000
 a	2294	2	Integer
-a	2291	4	427	65
-a	2288	3	427	50
+a	2291	4	427	66
+a	2288	3	427	51
 a	2283	3	427	36
 a	2279	at	427	8
 n	1707	statements	Declare
@@ -5945,7 +5945,7 @@ a	2460	3	469	6
 n	2458	init	Initialized
 n	2461	1	Call
 n	2462	1	Name
-a	2463	1	toI32
+a	2463	1	to_i32
 a	2463	2	Undeclared
 a	2463	3	469	16
 n	2462	2	Single
@@ -5955,14 +5955,14 @@ n	2465	2	Member
 n	2466	1	Name
 a	2467	1	starts
 a	2467	2	Local	0	0
-a	2467	3	469	22
+a	2467	3	469	23
 a	2466	2	length
-a	2466	3	469	28
+a	2466	3	469	29
 n	2465	3	Number
 a	2468	1	3ff0000000000000
 a	2468	2	Integer
-a	2465	4	469	36
-a	2462	3	469	21
+a	2465	4	469	37
+a	2462	3	469	22
 a	2458	at	469	6
 n	2449	statements	While
 n	2469	1	WhileLoop
@@ -5990,7 +5990,7 @@ a	2479	3	471	9
 n	2477	init	Initialized
 n	2480	1	Call
 n	2481	1	Name
-a	2482	1	divTrunc
+a	2482	1	div_trunc
 a	2482	2	Undeclared
 a	2482	3	471	20
 n	2481	2	Single
@@ -6001,21 +6001,21 @@ a	2485	1	Add
 n	2485	2	Name
 a	2486	1	lo
 a	2486	2	Local	1	2
-a	2486	3	471	29
+a	2486	3	471	30
 n	2485	3	Name
 a	2487	1	hi
 a	2487	2	Local	1	3
-a	2487	3	471	34
-a	2485	4	471	32
+a	2487	3	471	35
+a	2485	4	471	33
 n	2484	3	Number
 a	2488	1	3ff0000000000000
 a	2488	2	Integer
-a	2484	4	471	37
+a	2484	4	471	38
 n	2481	2	Single
 n	2489	1	Number
 a	2490	1	4000000000000000
 a	2490	2	Integer
-a	2481	3	471	28
+a	2481	3	471	29
 a	2477	at	471	9
 n	2475	statements	If
 n	2491	1	Binary
@@ -11564,7 +11564,7 @@ a	4627	3	692	71
 n	4626	2	Single
 n	4629	1	Call
 n	4630	1	Name
-a	4631	1	toI32
+a	4631	1	to_i32
 a	4631	2	Undeclared
 a	4631	3	692	77
 n	4630	2	Single
@@ -11572,13 +11572,13 @@ n	4632	1	Index
 n	4633	1	Name
 a	4634	1	cols_settled
 a	4634	2	Local	1	14
-a	4634	3	692	83
+a	4634	3	692	84
 n	4633	2	Name
 a	4635	1	r
 a	4635	2	Local	0	0
-a	4635	3	692	96
-a	4633	3	692	95
-a	4630	3	692	82
+a	4635	3	692	97
+a	4633	3	692	96
+a	4630	3	692	83
 a	4626	3	692	76
 a	4605	capture	CapturesNothing
 n	4262	statements	If
@@ -11618,7 +11618,7 @@ a	4650	3	694	11
 n	4648	init	Initialized
 n	4651	1	Call
 n	4652	1	Name
-a	4653	1	toI32
+a	4653	1	to_i32
 a	4653	2	Undeclared
 a	4653	3	694	20
 n	4652	2	Single
@@ -11626,10 +11626,10 @@ n	4654	1	Member
 n	4655	1	Name
 a	4656	1	settled_list
 a	4656	2	Local	1	17
-a	4656	3	694	26
+a	4656	3	694	27
 a	4655	2	length
-a	4655	3	694	38
-a	4652	3	694	25
+a	4655	3	694	39
+a	4652	3	694	26
 a	4648	at	694	11
 n	4646	test	Tested
 n	4657	1	Logical
@@ -11639,30 +11639,30 @@ a	4659	1	Less
 n	4659	2	Name
 a	4660	1	r
 a	4660	2	Local	0	0
-a	4660	3	694	48
+a	4660	3	694	49
 n	4659	3	Name
 a	4661	1	n
 a	4661	2	Local	1	6
-a	4661	3	694	52
-a	4659	4	694	50
+a	4661	3	694	53
+a	4659	4	694	51
 n	4658	3	Unary
 a	4662	1	Not
 n	4662	2	Member
 n	4663	1	Name
 a	4664	1	e
 a	4664	2	Local	1	10
-a	4664	3	694	58
+a	4664	3	694	59
 a	4663	2	snap
-a	4663	3	694	59
-a	4662	3	694	57
+a	4663	3	694	60
+a	4662	3	694	58
 n	4646	update	Updated
 n	4665	1	Update
 n	4666	1	ToName
 a	4667	1	r
 a	4667	2	Local	0	0
-a	4667	3	694	68
+a	4667	3	694	69
 a	4666	2	Increment
-a	4666	3	694	66
+a	4666	3	694	67
 n	4646	body	BlockStatement
 n	4668	1	Block
 n	4669	statements	If
@@ -14944,7 +14944,7 @@ a	5931	3	786	115
 n	5928	2	Single
 n	5932	1	Call
 n	5933	1	Name
-a	5934	1	toI32
+a	5934	1	to_i32
 a	5934	2	Undeclared
 a	5934	3	786	124
 n	5933	2	Single
@@ -14953,27 +14953,27 @@ a	5936	1	Remainder
 n	5936	2	Name
 a	5937	1	k
 a	5937	2	Local	1	0
-a	5937	3	786	130
+a	5937	3	786	131
 n	5936	3	Member
 n	5938	1	Name
 a	5939	1	colours
 a	5939	2	Local	2	5
-a	5939	3	786	134
+a	5939	3	786	135
 a	5938	2	length
-a	5938	3	786	141
-a	5936	4	786	132
-a	5933	3	786	129
+a	5938	3	786	142
+a	5936	4	786	133
+a	5933	3	786	130
 a	5928	3	786	114
 n	5885	2	Single
 n	5940	1	Name
 a	5941	1	fade
 a	5941	2	Local	2	6
-a	5941	3	786	152
+a	5941	3	786	153
 n	5885	2	Single
 n	5942	1	Name
 a	5943	1	LAYER_FLASH
 a	5943	2	Local	3	38
-a	5943	3	786	158
+a	5943	3	786	159
 n	5885	2	Single
 n	5944	1	Number
 a	5945	1	0000000000000000
@@ -18208,67 +18208,67 @@ a	7196	3	916	9
 n	7195	2	Single
 n	7197	1	Call
 n	7198	1	Name
-a	7199	1	divTrunc
+a	7199	1	div_trunc
 a	7199	2	Undeclared
 a	7199	3	916	17
 n	7198	2	Single
 n	7200	1	Name
 a	7201	1	col
 a	7201	2	Local	0	0
-a	7201	3	916	26
+a	7201	3	916	27
 n	7198	2	Single
 n	7202	1	Number
 a	7203	1	4010000000000000
 a	7203	2	Integer
-a	7198	3	916	25
+a	7198	3	916	26
 a	7195	3	916	16
 n	7194	3	Call
 n	7204	1	Name
 a	7205	1	spelled
 a	7205	2	Local	1	10
-a	7205	3	916	37
+a	7205	3	916	38
 n	7204	2	Single
 n	7206	1	Binary
 a	7207	1	Remainder
 n	7207	2	Call
 n	7208	1	Name
-a	7209	1	divTrunc
+a	7209	1	div_trunc
 a	7209	2	Undeclared
-a	7209	3	916	45
+a	7209	3	916	46
 n	7208	2	Single
 n	7210	1	Name
 a	7211	1	col
 a	7211	2	Local	0	0
-a	7211	3	916	54
+a	7211	3	916	56
 n	7208	2	Single
 n	7212	1	Number
 a	7213	1	4000000000000000
 a	7213	2	Integer
-a	7208	3	916	53
+a	7208	3	916	55
 n	7207	3	Number
 a	7214	1	4000000000000000
 a	7214	2	Integer
-a	7207	4	916	62
-a	7204	3	916	44
-a	7194	4	916	35
+a	7207	4	916	64
+a	7204	3	916	45
+a	7194	4	916	36
 n	7193	3	Call
 n	7215	1	Name
 a	7216	1	spelled
 a	7216	2	Local	1	10
-a	7216	3	916	69
+a	7216	3	916	71
 n	7215	2	Single
 n	7217	1	Binary
 a	7218	1	Remainder
 n	7218	2	Name
 a	7219	1	col
 a	7219	2	Local	0	0
-a	7219	3	916	77
+a	7219	3	916	79
 n	7218	3	Number
 a	7220	1	4000000000000000
 a	7220	2	Integer
-a	7218	4	916	81
-a	7215	3	916	76
-a	7193	4	916	67
+a	7218	4	916	83
+a	7215	3	916	78
+a	7193	4	916	69
 a	7190	capture	CapturesNothing
 a	7190	form	Ordinary
 a	7190	at	915	1

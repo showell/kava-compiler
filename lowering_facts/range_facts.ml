@@ -252,7 +252,7 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
     (function
       | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position (Of_expression node) right
       | Tree_nodes.A_write (Assign { operator = Combine Remainder; value; position; _ } as node) -> divisor position (Of_write node) value
-      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at (Of_expression node) b
+      | Tree_nodes.An_expression (Call { callee = Name (("div_trunc" | "div_floor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at (Of_expression node) b
       | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ } as node) ->
           site (position.offset, Sum) (Of_expression node) (expression_range t left) (expression_range t right) ~add:(operator = Add)
       | Tree_nodes.A_write (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ } as node) ->

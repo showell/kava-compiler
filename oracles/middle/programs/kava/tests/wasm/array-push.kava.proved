@@ -24,8 +24,8 @@ expression	2	4	34	Call	i64
 expression	3	5	24	Binary	boolean
 expression	4	5	32	Step	i32
 expression	5	5	43	Call	i64
-expression	6	5	52	Call	number
-expression	7	5	56	Binary	number
+expression	6	5	53	Call	number
+expression	7	5	57	Binary	number
 expression	8	6	16	Member	i64
 expression	9	6	28	Index	number
 expression	10	6	36	Index	number

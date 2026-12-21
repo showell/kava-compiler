@@ -14,7 +14,7 @@ strip_edits	9	{start=474, end=479, text=""}
 strip_edits	10	{start=480, end=485, text=""}
 strip_edits	11	{start=485, end=516, text=""}
 strip_edits	12	{start=516, end=539, text=""}
-strip_edits	13	{start=581, end=654, text=""}
+strip_edits	13	{start=582, end=655, text=""}
 checked_edits	21
 checked_edits	0	{start=287, end=292, text=""}
 checked_edits	1	{start=293, end=298, text=""}
@@ -35,8 +35,8 @@ checked_edits	15	{start=485, end=516, text=""}
 checked_edits	16	{start=517, end=517, text="/* "}
 checked_edits	17	{start=539, end=539, text=" */"}
 checked_edits	18	{start=544, end=550, text="{ const result ="}
-checked_edits	19	{start=578, end=578, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-field-word.kava, line 10)\"); return result; }"}
-checked_edits	20	{start=581, end=590, text="function $kava_size_rows"}
+checked_edits	19	{start=579, end=579, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-field-word.kava, line 10)\"); return result; }"}
+checked_edits	20	{start=582, end=591, text="function $kava_size_rows"}
 body_wraps	0
 uses	39
 uses	0	{name="scan", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -63,9 +63,9 @@ uses	20	{name="xs", index=91, line=10, column=95, role=Read, code=Clausal}
 uses	21	{name="length", index=93, line=10, column=98, role=Field, code=Clausal}
 uses	22	{name="scan", index=97, line=11, column=10, role=Read, code=Ordinary}
 uses	23	{name="k", index=99, line=11, column=15, role=Read, code=Ordinary}
-uses	24	{name="toI32", index=102, line=11, column=20, role=Read, code=Ordinary}
-uses	25	{name="xs", index=104, line=11, column=26, role=Read, code=Ordinary}
-uses	26	{name="length", index=106, line=11, column=29, role=Field, code=Ordinary}
+uses	24	{name="to_i32", index=102, line=11, column=20, role=Read, code=Ordinary}
+uses	25	{name="xs", index=104, line=11, column=27, role=Read, code=Ordinary}
+uses	26	{name="length", index=106, line=11, column=30, role=Field, code=Ordinary}
 uses	27	{name="n", index=113, line=13, column=11, role=Bound, code=Ordinary}
 uses	28	{name="Array", index=118, line=14, column=11, role=Read, code=Ordinary}
 uses	29	{name="from", index=120, line=14, column=17, role=Field, code=Ordinary}
@@ -95,7 +95,7 @@ sites	1
 sites	0	{index=120, kind=Called("from")}
 cost_claims	2
 cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=2, column=44}, body=Framed({open=331, close=402}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=88, line=10, column=83}, body=Framed({open=541, close=579}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=10, index=64}, {name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=10, index=70}, {name=Named("length"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=10, index=74}], result_said=true, bound_to=""}
+cost_claims	1	{name="rows", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=88, line=10, column=83}, body=Framed({open=541, close=580}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i32), "i32[]"), hold=Shared, rest=false, line=10, index=64}, {name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=10, index=70}, {name=Named("length"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=10, index=74}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"scan"

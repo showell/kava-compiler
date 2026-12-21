@@ -7,7 +7,7 @@ binding	0	7	36	i32
 binding	1	8	15	i32
 expressions	3
 expression	0	7	74	Call	i32
-expression	1	8	45	Call	i32
+expression	1	8	46	Call	i32
 expression	2	9	31	Call	i32
 signatures	5
 signature	0	7	1	"untyped"	Unknown	[]

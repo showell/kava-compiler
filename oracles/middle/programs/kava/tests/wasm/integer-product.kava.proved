@@ -63,8 +63,8 @@ expression	33	25	98	Unary	i64
 expression	34	28	19	Unary	i32
 expression	35	28	25	Binary	boolean
 expression	36	28	30	Step	i32
-expression	37	28	47	Call	number
-expression	38	28	51	Binary	number
+expression	37	28	48	Call	number
+expression	38	28	52	Binary	number
 expression	39	29	22	Binary	number
 signatures	3
 signature	0	9	1	"blend"	Proved(i32)	[("s", Proved(i32)), ("d", Proved(i32)), ("keep", Proved(i32))]

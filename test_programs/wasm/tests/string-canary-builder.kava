@@ -9,7 +9,7 @@ const scores: i32[] = [];
 for (const field of raw.split(",")) {
   const pair: string[] = field.trim().split(":");
   names.push(pair[0]);
-  scores.push(toI32(Number(pair[1])));
+  scores.push(to_i32(Number(pair[1])));
 }
 let report: string = "";
 for (let round: i32 = 0; round < 40; ++round) {

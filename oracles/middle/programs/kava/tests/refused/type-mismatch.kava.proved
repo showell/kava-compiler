@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	17	type: `x` is number, and `f`'s parameter `n` is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(x))`
+refused	typing	6	17	type: `x` is number, and `f`'s parameter `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(x))`

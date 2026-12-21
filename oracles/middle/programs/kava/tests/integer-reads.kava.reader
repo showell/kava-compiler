@@ -6,15 +6,15 @@ strip_edits	1	{start=462, end=467, text=""}
 strip_edits	2	{start=501, end=506, text=""}
 strip_edits	3	{start=507, end=512, text=""}
 strip_edits	4	{start=538, end=543, text=""}
-strip_edits	5	{start=867, end=874, text=""}
-strip_edits	6	{start=1035, end=1042, text=""}
-strip_edits	7	{start=1215, end=1220, text=""}
-strip_edits	8	{start=1292, end=1297, text=""}
-strip_edits	9	{start=1458, end=1463, text=""}
-strip_edits	10	{start=1477, end=1482, text=""}
-strip_edits	11	{start=1517, end=1523, text=""}
-strip_edits	12	{start=1657, end=1675, text=""}
-strip_edits	13	{start=1917, end=1924, text=""}
+strip_edits	5	{start=868, end=875, text=""}
+strip_edits	6	{start=1037, end=1044, text=""}
+strip_edits	7	{start=1218, end=1223, text=""}
+strip_edits	8	{start=1295, end=1300, text=""}
+strip_edits	9	{start=1462, end=1467, text=""}
+strip_edits	10	{start=1481, end=1486, text=""}
+strip_edits	11	{start=1521, end=1527, text=""}
+strip_edits	12	{start=1661, end=1679, text=""}
+strip_edits	13	{start=1922, end=1929, text=""}
 checked_edits	28
 checked_edits	0	{start=456, end=461, text=""}
 checked_edits	1	{start=462, end=467, text=""}
@@ -26,24 +26,24 @@ checked_edits	6	{start=517, end=523, text="{ const result ="}
 checked_edits	7	{start=526, end=526, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-reads.kava, line 10)\"); return result; }"}
 checked_edits	8	{start=538, end=543, text=""}
 checked_edits	9	{start=563, end=563, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (integer-reads.kava, line 13)\");"}
-checked_edits	10	{start=867, end=874, text=""}
-checked_edits	11	{start=899, end=899, text=" if (!((Array.isArray(wide) && wide.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type wide: i64[] failed (integer-reads.kava, line 20)\");"}
-checked_edits	12	{start=1035, end=1042, text=""}
-checked_edits	13	{start=1078, end=1078, text=" if (!((Array.isArray(narrow) && narrow.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type narrow: i32[] failed (integer-reads.kava, line 22)\");"}
-checked_edits	14	{start=1215, end=1220, text=""}
-checked_edits	15	{start=1225, end=1225, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (integer-reads.kava, line 26)\");"}
-checked_edits	16	{start=1292, end=1297, text=""}
-checked_edits	17	{start=1302, end=1302, text=" if (!($kava_is_i32(small))) $kava_fail(\"kava: type small: i32 failed (integer-reads.kava, line 30)\");"}
-checked_edits	18	{start=1458, end=1463, text=""}
-checked_edits	19	{start=1477, end=1482, text=""}
-checked_edits	20	{start=1499, end=1499, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (integer-reads.kava, line 38)\");"}
-checked_edits	21	{start=1517, end=1523, text=""}
-checked_edits	22	{start=1569, end=1575, text="{ const result ="}
-checked_edits	23	{start=1590, end=1590, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-reads.kava, line 37)\"); return result; }"}
-checked_edits	24	{start=1657, end=1675, text=""}
-checked_edits	25	{start=1688, end=1688, text=" if (!((sizes instanceof Map && Array.from(sizes).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type sizes: Map<string, i64> failed (integer-reads.kava, line 48)\");"}
-checked_edits	26	{start=1917, end=1924, text=""}
-checked_edits	27	{start=1966, end=1966, text=" if (!((Array.isArray(copied) && copied.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type copied: i64[] failed (integer-reads.kava, line 54)\");"}
+checked_edits	10	{start=868, end=875, text=""}
+checked_edits	11	{start=900, end=900, text=" if (!((Array.isArray(wide) && wide.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type wide: i64[] failed (integer-reads.kava, line 20)\");"}
+checked_edits	12	{start=1037, end=1044, text=""}
+checked_edits	13	{start=1080, end=1080, text=" if (!((Array.isArray(narrow) && narrow.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type narrow: i32[] failed (integer-reads.kava, line 22)\");"}
+checked_edits	14	{start=1218, end=1223, text=""}
+checked_edits	15	{start=1228, end=1228, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (integer-reads.kava, line 26)\");"}
+checked_edits	16	{start=1295, end=1300, text=""}
+checked_edits	17	{start=1305, end=1305, text=" if (!($kava_is_i32(small))) $kava_fail(\"kava: type small: i32 failed (integer-reads.kava, line 30)\");"}
+checked_edits	18	{start=1462, end=1467, text=""}
+checked_edits	19	{start=1481, end=1486, text=""}
+checked_edits	20	{start=1503, end=1503, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (integer-reads.kava, line 38)\");"}
+checked_edits	21	{start=1521, end=1527, text=""}
+checked_edits	22	{start=1573, end=1579, text="{ const result ="}
+checked_edits	23	{start=1594, end=1594, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (integer-reads.kava, line 37)\"); return result; }"}
+checked_edits	24	{start=1661, end=1679, text=""}
+checked_edits	25	{start=1692, end=1692, text=" if (!((sizes instanceof Map && Array.from(sizes).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type sizes: Map<string, i64> failed (integer-reads.kava, line 48)\");"}
+checked_edits	26	{start=1922, end=1929, text=""}
+checked_edits	27	{start=1971, end=1971, text=" if (!((Array.isArray(copied) && copied.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type copied: i64[] failed (integer-reads.kava, line 54)\");"}
 body_wraps	0
 uses	108
 uses	0	{name="kept", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -67,9 +67,9 @@ uses	17	{name="kept32", index=74, line=17, column=15, role=Read, code=Ordinary}
 uses	18	{name="kept32", index=79, line=17, column=31, role=Read, code=Ordinary}
 uses	19	{name="kept32", index=84, line=17, column=48, role=Read, code=Ordinary}
 uses	20	{name="kept32", index=90, line=17, column=70, role=Read, code=Ordinary}
-uses	21	{name="divTrunc", index=96, line=17, column=84, role=Read, code=Ordinary}
-uses	22	{name="kept", index=98, line=17, column=93, role=Read, code=Ordinary}
-uses	23	{name="kept", index=104, line=17, column=103, role=Read, code=Ordinary}
+uses	21	{name="div_trunc", index=96, line=17, column=84, role=Read, code=Ordinary}
+uses	22	{name="kept", index=98, line=17, column=94, role=Read, code=Ordinary}
+uses	23	{name="kept", index=104, line=17, column=104, role=Read, code=Ordinary}
 uses	24	{name="wide", index=113, line=20, column=7, role=Bound, code=Ordinary}
 uses	25	{name="top", index=120, line=20, column=22, role=Read, code=Ordinary}
 uses	26	{name="top", index=123, line=20, column=28, role=Read, code=Ordinary}
@@ -82,17 +82,17 @@ uses	32	{name="wide", index=156, line=21, column=57, role=Read, code=Ordinary}
 uses	33	{name="wide", index=161, line=21, column=67, role=Read, code=Ordinary}
 uses	34	{name="wide", index=166, line=21, column=78, role=Read, code=Ordinary}
 uses	35	{name="wide", index=171, line=21, column=88, role=Read, code=Ordinary}
-uses	36	{name="divFloor", index=176, line=21, column=99, role=Read, code=Ordinary}
-uses	37	{name="wide", index=178, line=21, column=108, role=Read, code=Ordinary}
+uses	36	{name="div_floor", index=176, line=21, column=99, role=Read, code=Ordinary}
+uses	37	{name="wide", index=178, line=21, column=109, role=Read, code=Ordinary}
 uses	38	{name="narrow", index=189, line=22, column=7, role=Bound, code=Ordinary}
 uses	39	{name="print_line", index=204, line=23, column=1, role=Read, code=Ordinary}
 uses	40	{name="narrow", index=207, line=23, column=15, role=Read, code=Ordinary}
 uses	41	{name="narrow", index=212, line=23, column=27, role=Read, code=Ordinary}
 uses	42	{name="narrow", index=217, line=23, column=40, role=Read, code=Ordinary}
 uses	43	{name="narrow", index=222, line=23, column=52, role=Read, code=Ordinary}
-uses	44	{name="divTrunc", index=227, line=23, column=65, role=Read, code=Ordinary}
-uses	45	{name="narrow", index=229, line=23, column=74, role=Read, code=Ordinary}
-uses	46	{name="narrow", index=237, line=23, column=91, role=Read, code=Ordinary}
+uses	44	{name="div_trunc", index=227, line=23, column=65, role=Read, code=Ordinary}
+uses	45	{name="narrow", index=229, line=23, column=75, role=Read, code=Ordinary}
+uses	46	{name="narrow", index=237, line=23, column=92, role=Read, code=Ordinary}
 uses	47	{name="total", index=247, line=26, column=5, role=Bound, code=Ordinary}
 uses	48	{name="item", index=256, line=27, column=12, role=Bound, code=Ordinary}
 uses	49	{name="wide", index=258, line=27, column=20, role=Read, code=Ordinary}
@@ -104,8 +104,8 @@ uses	54	{name="item", index=280, line=31, column=12, role=Bound, code=Ordinary}
 uses	55	{name="narrow", index=282, line=31, column=20, role=Read, code=Ordinary}
 uses	56	{name="small", index=285, line=32, column=3, role=Assigned, code=Ordinary}
 uses	57	{name="small", index=287, line=32, column=11, role=Read, code=Ordinary}
-uses	58	{name="divFloor", index=289, line=32, column=19, role=Read, code=Ordinary}
-uses	59	{name="item", index=291, line=32, column=28, role=Read, code=Ordinary}
+uses	58	{name="div_floor", index=289, line=32, column=19, role=Read, code=Ordinary}
+uses	59	{name="item", index=291, line=32, column=29, role=Read, code=Ordinary}
 uses	60	{name="print_line", index=297, line=34, column=1, role=Read, code=Ordinary}
 uses	61	{name="total", index=300, line=34, column=15, role=Read, code=Ordinary}
 uses	62	{name="small", index=302, line=34, column=24, role=Read, code=Ordinary}
@@ -132,9 +132,9 @@ uses	82	{name="sizes", index=400, line=51, column=15, role=Read, code=Ordinary}
 uses	83	{name="get", index=402, line=51, column=21, role=Field, code=Ordinary}
 uses	84	{name="sizes", index=409, line=51, column=39, role=Read, code=Ordinary}
 uses	85	{name="get", index=411, line=51, column=45, role=Field, code=Ordinary}
-uses	86	{name="divFloor", index=418, line=51, column=65, role=Read, code=Ordinary}
-uses	87	{name="sizes", index=420, line=51, column=74, role=Read, code=Ordinary}
-uses	88	{name="get", index=422, line=51, column=80, role=Field, code=Ordinary}
+uses	86	{name="div_floor", index=418, line=51, column=65, role=Read, code=Ordinary}
+uses	87	{name="sizes", index=420, line=51, column=75, role=Read, code=Ordinary}
+uses	88	{name="get", index=422, line=51, column=81, role=Field, code=Ordinary}
 uses	89	{name="copied", index=433, line=54, column=7, role=Bound, code=Ordinary}
 uses	90	{name="wide", index=440, line=54, column=24, role=Read, code=Ordinary}
 uses	91	{name="wide", index=445, line=54, column=33, role=Read, code=Ordinary}

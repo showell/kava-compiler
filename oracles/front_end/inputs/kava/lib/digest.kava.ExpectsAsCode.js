@@ -12,9 +12,9 @@ function print_digest(t        , polys           )       {
 	let at         = 0;
 	for (const p of polys) {
 		for (const v of p.pts) coords += v;
-		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * toNumber(p.add);
+		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * to_number(p.add);
 		++at;
-		order += at * (toNumber(p.layer) + p.depth);
+		order += at * (to_number(p.layer) + p.depth);
 	}
 	print_line(`${"t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order)}`);
 }

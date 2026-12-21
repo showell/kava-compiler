@@ -15,54 +15,54 @@ strip_edits	10	{start=2243, end=2249, text=""}
 strip_edits	11	{start=2255, end=2263, text=""}
 strip_edits	12	{start=2264, end=2272, text=""}
 strip_edits	13	{start=2286, end=2294, text=""}
-strip_edits	14	{start=2355, end=2363, text=""}
-strip_edits	15	{start=2412, end=2420, text=""}
-strip_edits	16	{start=2786, end=2794, text=""}
-strip_edits	17	{start=2801, end=2809, text=""}
-strip_edits	18	{start=2812, end=2817, text=""}
-strip_edits	19	{start=2820, end=2825, text=""}
-strip_edits	20	{start=2828, end=2833, text=""}
-strip_edits	21	{start=2834, end=2840, text=""}
-strip_edits	22	{start=2914, end=2921, text=""}
-strip_edits	23	{start=2956, end=2961, text=""}
-strip_edits	24	{start=3112, end=3123, text=""}
-strip_edits	25	{start=3157, end=3165, text=""}
-strip_edits	26	{start=3203, end=3211, text=""}
-strip_edits	27	{start=3256, end=3264, text=""}
-strip_edits	28	{start=3325, end=3336, text=""}
-strip_edits	29	{start=3349, end=3357, text=""}
-strip_edits	30	{start=3483, end=3489, text=""}
-strip_edits	31	{start=4126, end=4134, text=""}
-strip_edits	32	{start=4136, end=4142, text=""}
-strip_edits	33	{start=4144, end=4153, text=""}
-strip_edits	34	{start=4156, end=4161, text=""}
-strip_edits	35	{start=4164, end=4169, text=""}
-strip_edits	36	{start=4170, end=4175, text=""}
-strip_edits	37	{start=4186, end=4191, text=""}
-strip_edits	38	{start=4212, end=4220, text=""}
-strip_edits	39	{start=4262, end=4270, text=""}
-strip_edits	40	{start=4386, end=4391, text=""}
-strip_edits	41	{start=4438, end=4446, text=""}
-strip_edits	42	{start=4494, end=4502, text=""}
-strip_edits	43	{start=4608, end=4616, text=""}
-strip_edits	44	{start=4761, end=4767, text=""}
-strip_edits	45	{start=4889, end=4894, text=""}
-strip_edits	46	{start=5046, end=5052, text=""}
-strip_edits	47	{start=5072, end=5079, text=""}
-strip_edits	48	{start=5113, end=5118, text=""}
-strip_edits	49	{start=5196, end=5202, text=""}
-strip_edits	50	{start=5220, end=5225, text=""}
-strip_edits	51	{start=5260, end=5266, text=""}
-strip_edits	52	{start=5282, end=5287, text=""}
-strip_edits	53	{start=5414, end=5420, text=""}
-strip_edits	54	{start=5800, end=5804, text=""}
-strip_edits	55	{start=5812, end=5821, text=""}
-strip_edits	56	{start=5850, end=5855, text=""}
-strip_edits	57	{start=5866, end=5872, text=""}
-strip_edits	58	{start=5895, end=5901, text=""}
-strip_edits	59	{start=5926, end=5932, text=""}
-strip_edits	60	{start=5958, end=5964, text=""}
-strip_edits	61	{start=5989, end=5995, text=""}
+strip_edits	14	{start=2356, end=2364, text=""}
+strip_edits	15	{start=2413, end=2421, text=""}
+strip_edits	16	{start=2787, end=2795, text=""}
+strip_edits	17	{start=2802, end=2810, text=""}
+strip_edits	18	{start=2813, end=2818, text=""}
+strip_edits	19	{start=2821, end=2826, text=""}
+strip_edits	20	{start=2829, end=2834, text=""}
+strip_edits	21	{start=2835, end=2841, text=""}
+strip_edits	22	{start=2916, end=2923, text=""}
+strip_edits	23	{start=2958, end=2963, text=""}
+strip_edits	24	{start=3115, end=3126, text=""}
+strip_edits	25	{start=3160, end=3168, text=""}
+strip_edits	26	{start=3207, end=3215, text=""}
+strip_edits	27	{start=3260, end=3268, text=""}
+strip_edits	28	{start=3329, end=3340, text=""}
+strip_edits	29	{start=3353, end=3361, text=""}
+strip_edits	30	{start=3487, end=3493, text=""}
+strip_edits	31	{start=4130, end=4138, text=""}
+strip_edits	32	{start=4140, end=4146, text=""}
+strip_edits	33	{start=4148, end=4157, text=""}
+strip_edits	34	{start=4160, end=4165, text=""}
+strip_edits	35	{start=4168, end=4173, text=""}
+strip_edits	36	{start=4174, end=4179, text=""}
+strip_edits	37	{start=4190, end=4195, text=""}
+strip_edits	38	{start=4216, end=4224, text=""}
+strip_edits	39	{start=4266, end=4274, text=""}
+strip_edits	40	{start=4391, end=4396, text=""}
+strip_edits	41	{start=4443, end=4451, text=""}
+strip_edits	42	{start=4499, end=4507, text=""}
+strip_edits	43	{start=4613, end=4621, text=""}
+strip_edits	44	{start=4766, end=4772, text=""}
+strip_edits	45	{start=4895, end=4900, text=""}
+strip_edits	46	{start=5053, end=5059, text=""}
+strip_edits	47	{start=5079, end=5086, text=""}
+strip_edits	48	{start=5120, end=5125, text=""}
+strip_edits	49	{start=5203, end=5209, text=""}
+strip_edits	50	{start=5227, end=5232, text=""}
+strip_edits	51	{start=5267, end=5273, text=""}
+strip_edits	52	{start=5289, end=5294, text=""}
+strip_edits	53	{start=5422, end=5428, text=""}
+strip_edits	54	{start=5808, end=5812, text=""}
+strip_edits	55	{start=5820, end=5829, text=""}
+strip_edits	56	{start=5858, end=5863, text=""}
+strip_edits	57	{start=5874, end=5880, text=""}
+strip_edits	58	{start=5903, end=5909, text=""}
+strip_edits	59	{start=5934, end=5940, text=""}
+strip_edits	60	{start=5966, end=5972, text=""}
+strip_edits	61	{start=5997, end=6003, text=""}
 checked_edits	102
 checked_edits	0	{start=730, end=735, text=""}
 checked_edits	1	{start=738, end=743, text=""}
@@ -87,85 +87,85 @@ checked_edits	19	{start=2243, end=2249, text=""}
 checked_edits	20	{start=2255, end=2263, text=""}
 checked_edits	21	{start=2264, end=2272, text=""}
 checked_edits	22	{start=2286, end=2294, text=""}
-checked_edits	23	{start=2355, end=2363, text=""}
-checked_edits	24	{start=2402, end=2402, text=" if (!(typeof cut === \"number\")) $kava_fail(\"kava: type cut: number failed (kava_scene.kava, line 43)\");"}
-checked_edits	25	{start=2412, end=2420, text=""}
-checked_edits	26	{start=2454, end=2454, text=" if (!(typeof u === \"number\")) $kava_fail(\"kava: type u: number failed (kava_scene.kava, line 44)\");"}
-checked_edits	27	{start=2490, end=2496, text="{ const result ="}
-checked_edits	28	{start=2519, end=2519, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
-checked_edits	29	{start=2524, end=2530, text="{ const result ="}
-checked_edits	30	{start=2534, end=2534, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
-checked_edits	31	{start=2786, end=2794, text=""}
-checked_edits	32	{start=2801, end=2809, text=""}
-checked_edits	33	{start=2812, end=2817, text=""}
-checked_edits	34	{start=2820, end=2825, text=""}
-checked_edits	35	{start=2828, end=2833, text=""}
-checked_edits	36	{start=2834, end=2840, text=""}
-checked_edits	37	{start=2914, end=2921, text=""}
-checked_edits	38	{start=2943, end=2943, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 55)\");"}
-checked_edits	39	{start=2956, end=2961, text=""}
-checked_edits	40	{start=3112, end=3123, text=""}
-checked_edits	41	{start=3144, end=3144, text=" if (!((Array.isArray(scene) && scene.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type scene: Polygon[] failed (kava_scene.kava, line 62)\");"}
-checked_edits	42	{start=3157, end=3165, text=""}
-checked_edits	43	{start=3191, end=3191, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (kava_scene.kava, line 63)\");"}
-checked_edits	44	{start=3203, end=3211, text=""}
-checked_edits	45	{start=3244, end=3244, text=" if (!(typeof from === \"number\")) $kava_fail(\"kava: type from: number failed (kava_scene.kava, line 64)\");"}
-checked_edits	46	{start=3256, end=3264, text=""}
-checked_edits	47	{start=3313, end=3313, text=" if (!(typeof upto === \"number\")) $kava_fail(\"kava: type upto: number failed (kava_scene.kava, line 65)\");"}
-checked_edits	48	{start=3325, end=3336, text=""}
-checked_edits	49	{start=3342, end=3342, text=" if (!((Array.isArray(part) && part.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type part: Polygon[] failed (kava_scene.kava, line 66)\");"}
-checked_edits	50	{start=3349, end=3357, text=""}
-checked_edits	51	{start=3362, end=3362, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (kava_scene.kava, line 67)\");"}
-checked_edits	52	{start=3483, end=3489, text=""}
-checked_edits	53	{start=4126, end=4134, text=""}
-checked_edits	54	{start=4136, end=4142, text=""}
-checked_edits	55	{start=4144, end=4153, text=""}
-checked_edits	56	{start=4156, end=4161, text=""}
-checked_edits	57	{start=4164, end=4169, text=""}
-checked_edits	58	{start=4170, end=4175, text=""}
-checked_edits	59	{start=4186, end=4191, text=""}
-checked_edits	60	{start=4200, end=4200, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (kava_scene.kava, line 86)\");"}
-checked_edits	61	{start=4212, end=4220, text=""}
-checked_edits	62	{start=4250, end=4250, text=" if (!(typeof wall === \"number\")) $kava_fail(\"kava: type wall: number failed (kava_scene.kava, line 87)\");"}
-checked_edits	63	{start=4262, end=4270, text=""}
-checked_edits	64	{start=4302, end=4302, text=" if (!(typeof hold === \"number\")) $kava_fail(\"kava: type hold: number failed (kava_scene.kava, line 88)\");"}
-checked_edits	65	{start=4386, end=4391, text=""}
-checked_edits	66	{start=4438, end=4446, text=""}
-checked_edits	67	{start=4478, end=4478, text=" if (!(typeof next === \"number\")) $kava_fail(\"kava: type next: number failed (kava_scene.kava, line 91)\");"}
-checked_edits	68	{start=4494, end=4502, text=""}
-checked_edits	69	{start=4594, end=4594, text=" if (!(typeof reached === \"number\")) $kava_fail(\"kava: type reached: number failed (kava_scene.kava, line 92)\");"}
-checked_edits	70	{start=4608, end=4616, text=""}
-checked_edits	71	{start=4660, end=4660, text=" if (!(typeof share === \"number\")) $kava_fail(\"kava: type share: number failed (kava_scene.kava, line 93)\");"}
-checked_edits	72	{start=4761, end=4767, text=""}
-checked_edits	73	{start=4889, end=4894, text=""}
-checked_edits	74	{start=5046, end=5052, text=""}
-checked_edits	75	{start=5072, end=5079, text=""}
-checked_edits	76	{start=5101, end=5101, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 107)\");"}
-checked_edits	77	{start=5113, end=5118, text=""}
-checked_edits	78	{start=5196, end=5202, text=""}
-checked_edits	79	{start=5220, end=5225, text=""}
-checked_edits	80	{start=5260, end=5266, text=""}
-checked_edits	81	{start=5270, end=5270, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (kava_scene.kava, line 110)\");"}
-checked_edits	82	{start=5282, end=5287, text=""}
-checked_edits	83	{start=5414, end=5420, text=""}
-checked_edits	84	{start=4726, end=4732, text="{ const result ="}
-checked_edits	85	{start=4771, end=4771, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	86	{start=5011, end=5017, text="{ const result ="}
-checked_edits	87	{start=5056, end=5056, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	88	{start=5166, end=5172, text="{ const result ="}
-checked_edits	89	{start=5206, end=5206, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	90	{start=5370, end=5376, text="{ const result ="}
-checked_edits	91	{start=5424, end=5424, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
-checked_edits	92	{start=5800, end=5804, text=""}
-checked_edits	93	{start=5812, end=5821, text=""}
-checked_edits	94	{start=5837, end=5837, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 123)\");"}
-checked_edits	95	{start=5850, end=5855, text=""}
-checked_edits	96	{start=5866, end=5872, text=""}
-checked_edits	97	{start=5895, end=5901, text=""}
-checked_edits	98	{start=5926, end=5932, text=""}
-checked_edits	99	{start=5958, end=5964, text=""}
-checked_edits	100	{start=5989, end=5995, text=""}
-checked_edits	101	{start=6007, end=6007, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 124)\");"}
+checked_edits	23	{start=2356, end=2364, text=""}
+checked_edits	24	{start=2403, end=2403, text=" if (!(typeof cut === \"number\")) $kava_fail(\"kava: type cut: number failed (kava_scene.kava, line 43)\");"}
+checked_edits	25	{start=2413, end=2421, text=""}
+checked_edits	26	{start=2455, end=2455, text=" if (!(typeof u === \"number\")) $kava_fail(\"kava: type u: number failed (kava_scene.kava, line 44)\");"}
+checked_edits	27	{start=2491, end=2497, text="{ const result ="}
+checked_edits	28	{start=2520, end=2520, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
+checked_edits	29	{start=2525, end=2531, text="{ const result ="}
+checked_edits	30	{start=2535, end=2535, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (kava_scene.kava, line 41)\"); return result; }"}
+checked_edits	31	{start=2787, end=2795, text=""}
+checked_edits	32	{start=2802, end=2810, text=""}
+checked_edits	33	{start=2813, end=2818, text=""}
+checked_edits	34	{start=2821, end=2826, text=""}
+checked_edits	35	{start=2829, end=2834, text=""}
+checked_edits	36	{start=2835, end=2841, text=""}
+checked_edits	37	{start=2916, end=2923, text=""}
+checked_edits	38	{start=2945, end=2945, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 55)\");"}
+checked_edits	39	{start=2958, end=2963, text=""}
+checked_edits	40	{start=3115, end=3126, text=""}
+checked_edits	41	{start=3147, end=3147, text=" if (!((Array.isArray(scene) && scene.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type scene: Polygon[] failed (kava_scene.kava, line 62)\");"}
+checked_edits	42	{start=3160, end=3168, text=""}
+checked_edits	43	{start=3195, end=3195, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (kava_scene.kava, line 63)\");"}
+checked_edits	44	{start=3207, end=3215, text=""}
+checked_edits	45	{start=3248, end=3248, text=" if (!(typeof from === \"number\")) $kava_fail(\"kava: type from: number failed (kava_scene.kava, line 64)\");"}
+checked_edits	46	{start=3260, end=3268, text=""}
+checked_edits	47	{start=3317, end=3317, text=" if (!(typeof upto === \"number\")) $kava_fail(\"kava: type upto: number failed (kava_scene.kava, line 65)\");"}
+checked_edits	48	{start=3329, end=3340, text=""}
+checked_edits	49	{start=3346, end=3346, text=" if (!((Array.isArray(part) && part.every(($kava_item_1) => $kava_item_1 instanceof Polygon)))) $kava_fail(\"kava: type part: Polygon[] failed (kava_scene.kava, line 66)\");"}
+checked_edits	50	{start=3353, end=3361, text=""}
+checked_edits	51	{start=3366, end=3366, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (kava_scene.kava, line 67)\");"}
+checked_edits	52	{start=3487, end=3493, text=""}
+checked_edits	53	{start=4130, end=4138, text=""}
+checked_edits	54	{start=4140, end=4146, text=""}
+checked_edits	55	{start=4148, end=4157, text=""}
+checked_edits	56	{start=4160, end=4165, text=""}
+checked_edits	57	{start=4168, end=4173, text=""}
+checked_edits	58	{start=4174, end=4179, text=""}
+checked_edits	59	{start=4190, end=4195, text=""}
+checked_edits	60	{start=4204, end=4204, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (kava_scene.kava, line 86)\");"}
+checked_edits	61	{start=4216, end=4224, text=""}
+checked_edits	62	{start=4254, end=4254, text=" if (!(typeof wall === \"number\")) $kava_fail(\"kava: type wall: number failed (kava_scene.kava, line 87)\");"}
+checked_edits	63	{start=4266, end=4274, text=""}
+checked_edits	64	{start=4306, end=4306, text=" if (!(typeof hold === \"number\")) $kava_fail(\"kava: type hold: number failed (kava_scene.kava, line 88)\");"}
+checked_edits	65	{start=4391, end=4396, text=""}
+checked_edits	66	{start=4443, end=4451, text=""}
+checked_edits	67	{start=4483, end=4483, text=" if (!(typeof next === \"number\")) $kava_fail(\"kava: type next: number failed (kava_scene.kava, line 91)\");"}
+checked_edits	68	{start=4499, end=4507, text=""}
+checked_edits	69	{start=4599, end=4599, text=" if (!(typeof reached === \"number\")) $kava_fail(\"kava: type reached: number failed (kava_scene.kava, line 92)\");"}
+checked_edits	70	{start=4613, end=4621, text=""}
+checked_edits	71	{start=4665, end=4665, text=" if (!(typeof share === \"number\")) $kava_fail(\"kava: type share: number failed (kava_scene.kava, line 93)\");"}
+checked_edits	72	{start=4766, end=4772, text=""}
+checked_edits	73	{start=4895, end=4900, text=""}
+checked_edits	74	{start=5053, end=5059, text=""}
+checked_edits	75	{start=5079, end=5086, text=""}
+checked_edits	76	{start=5108, end=5108, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 107)\");"}
+checked_edits	77	{start=5120, end=5125, text=""}
+checked_edits	78	{start=5203, end=5209, text=""}
+checked_edits	79	{start=5227, end=5232, text=""}
+checked_edits	80	{start=5267, end=5273, text=""}
+checked_edits	81	{start=5277, end=5277, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (kava_scene.kava, line 110)\");"}
+checked_edits	82	{start=5289, end=5294, text=""}
+checked_edits	83	{start=5422, end=5428, text=""}
+checked_edits	84	{start=4731, end=4737, text="{ const result ="}
+checked_edits	85	{start=4776, end=4776, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
+checked_edits	86	{start=5018, end=5024, text="{ const result ="}
+checked_edits	87	{start=5063, end=5063, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
+checked_edits	88	{start=5173, end=5179, text="{ const result ="}
+checked_edits	89	{start=5213, end=5213, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
+checked_edits	90	{start=5378, end=5384, text="{ const result ="}
+checked_edits	91	{start=5432, end=5432, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 85)\"); return result; }"}
+checked_edits	92	{start=5808, end=5812, text=""}
+checked_edits	93	{start=5820, end=5829, text=""}
+checked_edits	94	{start=5845, end=5845, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 123)\");"}
+checked_edits	95	{start=5858, end=5863, text=""}
+checked_edits	96	{start=5874, end=5880, text=""}
+checked_edits	97	{start=5903, end=5909, text=""}
+checked_edits	98	{start=5934, end=5940, text=""}
+checked_edits	99	{start=5966, end=5972, text=""}
+checked_edits	100	{start=5997, end=6003, text=""}
+checked_edits	101	{start=6015, end=6015, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 124)\");"}
 body_wraps	0
 uses	263
 uses	0	{name="buffer", index=1, line=12, column=10, role=Bound, code=Ordinary}
@@ -188,12 +188,12 @@ uses	16	{name="S", index=110, line=41, column=23, role=Bound, code=Ordinary}
 uses	17	{name="wall", index=114, line=41, column=32, role=Bound, code=Ordinary}
 uses	18	{name="n", index=124, line=42, column=11, role=Bound, code=Ordinary}
 uses	19	{name="n", index=130, line=42, column=26, role=Read, code=Ordinary}
-uses	20	{name="toNumber", index=132, line=42, column=30, role=Read, code=Ordinary}
-uses	21	{name="S", index=134, line=42, column=39, role=Read, code=Ordinary}
-uses	22	{name="replay", index=136, line=42, column=41, role=Field, code=Ordinary}
-uses	23	{name="shots", index=138, line=42, column=48, role=Field, code=Ordinary}
-uses	24	{name="length", index=140, line=42, column=54, role=Field, code=Ordinary}
-uses	25	{name="n", index=144, line=42, column=65, role=Updated, code=Ordinary}
+uses	20	{name="to_number", index=132, line=42, column=30, role=Read, code=Ordinary}
+uses	21	{name="S", index=134, line=42, column=40, role=Read, code=Ordinary}
+uses	22	{name="replay", index=136, line=42, column=42, role=Field, code=Ordinary}
+uses	23	{name="shots", index=138, line=42, column=49, role=Field, code=Ordinary}
+uses	24	{name="length", index=140, line=42, column=55, role=Field, code=Ordinary}
+uses	25	{name="n", index=144, line=42, column=66, role=Updated, code=Ordinary}
 uses	26	{name="cut", index=148, line=43, column=9, role=Bound, code=Ordinary}
 uses	27	{name="S", index=152, line=43, column=23, role=Read, code=Ordinary}
 uses	28	{name="live_length", index=154, line=43, column=25, role=Field, code=Ordinary}
@@ -220,8 +220,8 @@ uses	48	{name="h", index=223, line=53, column=65, role=Bound, code=Ordinary}
 uses	49	{name="NEXT_AT", index=232, line=54, column=6, role=Read, code=Ordinary}
 uses	50	{name="hold", index=237, line=54, column=21, role=Read, code=Ordinary}
 uses	51	{name="NEXT_AT", index=239, line=54, column=29, role=Read, code=Ordinary}
-uses	52	{name="toNumber", index=244, line=54, column=44, role=Read, code=Ordinary}
-uses	53	{name="n", index=246, line=54, column=53, role=Read, code=Ordinary}
+uses	52	{name="to_number", index=244, line=54, column=44, role=Read, code=Ordinary}
+uses	53	{name="n", index=246, line=54, column=54, role=Read, code=Ordinary}
 uses	54	{name="black", index=251, line=55, column=9, role=Bound, code=Ordinary}
 uses	55	{name="pack", index=255, line=55, column=24, role=Read, code=Ordinary}
 uses	56	{name="i", index=269, line=56, column=12, role=Bound, code=Ordinary}
@@ -234,8 +234,8 @@ uses	62	{name="black", index=287, line=56, column=46, role=Read, code=Ordinary}
 uses	63	{name="NEXT_AT", index=289, line=57, column=3, role=Read, code=Ordinary}
 uses	64	{name="hold", index=294, line=57, column=16, role=Read, code=Ordinary}
 uses	65	{name="NEXT_AT", index=296, line=58, column=3, role=Read, code=Ordinary}
-uses	66	{name="toNumber", index=301, line=58, column=16, role=Read, code=Ordinary}
-uses	67	{name="n", index=303, line=58, column=25, role=Read, code=Ordinary}
+uses	66	{name="to_number", index=301, line=58, column=16, role=Read, code=Ordinary}
+uses	67	{name="n", index=303, line=58, column=26, role=Read, code=Ordinary}
 uses	68	{name="NEXT_AT", index=306, line=59, column=3, role=Read, code=Ordinary}
 uses	69	{name="share", index=316, line=61, column=6, role=Read, code=Ordinary}
 uses	70	{name="NEXT_AT", index=318, line=61, column=15, role=Read, code=Ordinary}
@@ -243,9 +243,9 @@ uses	71	{name="scene", index=326, line=62, column=8, role=Bound, code=Ordinary}
 uses	72	{name="frame_scene", index=332, line=62, column=27, role=Read, code=Ordinary}
 uses	73	{name="hold", index=334, line=62, column=39, role=Read, code=Ordinary}
 uses	74	{name="total", index=338, line=63, column=8, role=Bound, code=Ordinary}
-uses	75	{name="toNumber", index=342, line=63, column=24, role=Read, code=Ordinary}
-uses	76	{name="scene", index=344, line=63, column=33, role=Read, code=Ordinary}
-uses	77	{name="length", index=346, line=63, column=39, role=Field, code=Ordinary}
+uses	75	{name="to_number", index=342, line=63, column=24, role=Read, code=Ordinary}
+uses	76	{name="scene", index=344, line=63, column=34, role=Read, code=Ordinary}
+uses	77	{name="length", index=346, line=63, column=40, role=Field, code=Ordinary}
 uses	78	{name="from", index=350, line=64, column=8, role=Bound, code=Ordinary}
 uses	79	{name="Math", index=354, line=64, column=23, role=Read, code=Ordinary}
 uses	80	{name="ceil", index=356, line=64, column=28, role=Field, code=Ordinary}
@@ -298,8 +298,8 @@ uses	126	{name="hold", index=514, line=89, column=6, role=Read, code=Ordinary}
 uses	127	{name="HELD_AT", index=518, line=89, column=19, role=Read, code=Ordinary}
 uses	128	{name="hold", index=523, line=89, column=34, role=Read, code=Ordinary}
 uses	129	{name="HELD_AT", index=525, line=89, column=42, role=Read, code=Ordinary}
-uses	130	{name="toNumber", index=530, line=89, column=57, role=Read, code=Ordinary}
-uses	131	{name="n", index=532, line=89, column=66, role=Read, code=Ordinary}
+uses	130	{name="to_number", index=530, line=89, column=57, role=Read, code=Ordinary}
+uses	131	{name="n", index=532, line=89, column=67, role=Read, code=Ordinary}
 uses	132	{name="i", index=539, line=90, column=12, role=Bound, code=Ordinary}
 uses	133	{name="i", index=545, line=90, column=24, role=Read, code=Ordinary}
 uses	134	{name="n", index=547, line=90, column=28, role=Read, code=Ordinary}
@@ -345,8 +345,8 @@ uses	173	{name="hold", index=660, line=97, column=6, role=Read, code=Ordinary}
 uses	174	{name="NEXT_AT", index=664, line=97, column=19, role=Read, code=Ordinary}
 uses	175	{name="hold", index=669, line=97, column=34, role=Read, code=Ordinary}
 uses	176	{name="NEXT_AT", index=671, line=97, column=42, role=Read, code=Ordinary}
-uses	177	{name="toNumber", index=676, line=97, column=57, role=Read, code=Ordinary}
-uses	178	{name="n", index=678, line=97, column=66, role=Read, code=Ordinary}
+uses	177	{name="to_number", index=676, line=97, column=57, role=Read, code=Ordinary}
+uses	178	{name="n", index=678, line=97, column=67, role=Read, code=Ordinary}
 uses	179	{name="fill_next", index=682, line=98, column=3, role=Read, code=Ordinary}
 uses	180	{name="hold", index=684, line=98, column=13, role=Read, code=Ordinary}
 uses	181	{name="n", index=688, line=98, column=22, role=Read, code=Ordinary}
@@ -367,8 +367,8 @@ uses	195	{name="i", index=729, line=101, column=17, role=Read, code=Ordinary}
 uses	196	{name="HELD_AT", index=733, line=103, column=3, role=Read, code=Ordinary}
 uses	197	{name="hold", index=738, line=103, column=16, role=Read, code=Ordinary}
 uses	198	{name="HELD_AT", index=740, line=104, column=3, role=Read, code=Ordinary}
-uses	199	{name="toNumber", index=745, line=104, column=16, role=Read, code=Ordinary}
-uses	200	{name="n", index=747, line=104, column=25, role=Read, code=Ordinary}
+uses	199	{name="to_number", index=745, line=104, column=16, role=Read, code=Ordinary}
+uses	200	{name="n", index=747, line=104, column=26, role=Read, code=Ordinary}
 uses	201	{name="raster", index=751, line=105, column=10, role=Read, code=Ordinary}
 uses	202	{name="frame_over", index=753, line=105, column=17, role=Read, code=Ordinary}
 uses	203	{name="t", index=755, line=105, column=28, role=Read, code=Ordinary}
@@ -409,8 +409,8 @@ uses	237	{name="i", index=871, line=111, column=48, role=Read, code=Ordinary}
 uses	238	{name="HELD_AT", index=874, line=112, column=2, role=Read, code=Ordinary}
 uses	239	{name="hold", index=879, line=112, column=15, role=Read, code=Ordinary}
 uses	240	{name="HELD_AT", index=881, line=113, column=2, role=Read, code=Ordinary}
-uses	241	{name="toNumber", index=886, line=113, column=15, role=Read, code=Ordinary}
-uses	242	{name="n", index=888, line=113, column=24, role=Read, code=Ordinary}
+uses	241	{name="to_number", index=886, line=113, column=15, role=Read, code=Ordinary}
+uses	242	{name="n", index=888, line=113, column=25, role=Read, code=Ordinary}
 uses	243	{name="filled", index=892, line=114, column=9, role=Read, code=Ordinary}
 uses	244	{name="raster", index=894, line=114, column=18, role=Read, code=Ordinary}
 uses	245	{name="frame_over", index=896, line=114, column=25, role=Read, code=Ordinary}

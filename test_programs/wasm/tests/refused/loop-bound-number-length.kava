@@ -1,4 +1,4 @@
-// refused: kava: type: `i < o.length` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`) (line 8, column 37)
+// refused: kava: type: `i < o.length` compares i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(i)`) (line 8, column 37)
 // A loop's `i64` counter can't be bounded by a `.length` that is a number:
 // kava refuses the compare, so every `.length` a `<` of an `i64` counter
 // reads is an integer within 2^53, which `bounded_step`

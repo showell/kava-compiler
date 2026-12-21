@@ -8,14 +8,28 @@ let named_tokens tokens (chosen : string -> 'a option) =
   in
   walk Tokens.first []
 
-let js_spelled name = if Builtin_table.is_method_name name && Ast.js_spelling name <> name then Some (Ast.js_spelling name) else None
+let edited_elsewhere = Typing_shapes.reserved_names
+
+let spelled_by_strip =
+  List.filter
+    (fun name -> Builtin_table.js_name name <> name && not (List.mem name edited_elsewhere))
+    (Long_lists.append Builtin_table.method_names Builtin_table.global_names)
 
 let renamed_methods = List.filter (fun name -> Ast.js_spelling name <> name) Builtin_table.method_names
 
-let strip_edits tokens = Long_lists.map (fun (at, _, js) -> Edits.replacement { start = Tokens.start_offset tokens at; stop = Tokens.end_offset tokens at } js) (named_tokens tokens js_spelled)
+let js_spelled name = if List.mem name spelled_by_strip then Some (Builtin_table.js_name name) else None
+
+let strip_edits tokens =
+  Long_lists.map
+    (fun (at, _, js) -> Edits.replacement { start = Tokens.start_offset tokens at; stop = Tokens.end_offset tokens at } js)
+    (named_tokens tokens js_spelled)
+
+let kava_names = List.sort_uniq compare (Long_lists.append Builtin_table.method_names (Long_lists.append Builtin_table.global_names Typing_shapes.reserved_names))
+
+let kava_of_js name = List.find_opt (fun kava -> kava <> name && Builtin_table.js_name kava = name) kava_names
 
 let spellings_held (reader : Reader_facts.t) : (unit, Refusal.t) result =
-  match named_tokens reader.tokens Builtin_table.method_named_in_js with
+  match named_tokens reader.tokens kava_of_js with
   | [] -> Ok ()
   | (_, (token : Lexer.token), kava) :: _ ->
     let name = match token.kind with Name name -> name | _ -> kava in

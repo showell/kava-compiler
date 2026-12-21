@@ -1,7 +1,7 @@
 kava-proved 1
 traps	3
-trap	0	13	44	Kept	number
-trap	1	13	63	Kept	number
+trap	0	13	45	Kept	number
+trap	1	13	65	Kept	number
 trap	2	13	36	Wrapped	i32
 declared-fields	0
 bindings	4
@@ -20,9 +20,9 @@ expression	6	10	46	Binary	string
 expression	7	10	52	Binary	string
 expression	8	13	19	Binary	boolean
 expression	9	13	27	Step	number
-expression	10	13	43	Call	i32
-expression	11	13	52	Call	number
-expression	12	13	56	Binary	number
-expression	13	13	61	Binary	number
-expression	14	13	71	Call	number
+expression	10	13	44	Call	i32
+expression	11	13	54	Call	number
+expression	12	13	58	Binary	number
+expression	13	13	63	Binary	number
+expression	14	13	74	Call	number
 signatures	0

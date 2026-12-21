@@ -18,7 +18,7 @@ function main(): void {
   for (let i: i64 = 0; i < 50000; ++i) {
     for (const p of a.parts) {
       t = t + p;
-      if (p === 2) a = { n: toNumber(i), parts: [1, 2, toNumber(i)] };
+      if (p === 2) a = { n: to_number(i), parts: [1, 2, to_number(i)] };
     }
     if (i % 1000 === 0) kept.push(t);
   }
@@ -33,24 +33,24 @@ function main(): void {
   own let h: H = { n: 0, m: new Map() };
   for (let i: i64 = 0; i < 20000; ++i) {
     for (const [k, v] of h.m) {
-      t = t + toNumber(k) + v[0];
-      h = { n: toNumber(i), m: new Map() };
+      t = t + to_number(k) + v[0];
+      h = { n: to_number(i), m: new Map() };
     }
-    h.m.set(i % 3, [toNumber(i), 1]);
+    h.m.set(i % 3, [to_number(i), 1]);
     if (i % 1000 === 0) kept.push(t);
   }
   for (let i: i64 = 0; i < 20000; ++i) {
     for (const p of a.parts) {
       for (const q of a.parts) {
         t = t + p * q;
-        if (q === 2) a = { n: toNumber(i), parts: [1, 2, toNumber(i)] };
+        if (q === 2) a = { n: to_number(i), parts: [1, 2, to_number(i)] };
       }
     }
     if (i % 1000 === 0) kept.push(t);
   }
   for (let i: i64 = 0; i < 20000; ++i) {
     for (const p of a.parts) {
-      a = { n: toNumber(i), parts: [p, 2, 3] };
+      a = { n: to_number(i), parts: [p, 2, 3] };
       t = t + p;
       if (p === 1) break;
     }

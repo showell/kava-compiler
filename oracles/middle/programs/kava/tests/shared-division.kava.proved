@@ -23,16 +23,16 @@ binding	10	17	26	i64
 binding	11	18	9	i64
 binding	12	19	9	i64
 expressions	27
-expression	0	6	26	Call	i64
+expression	0	6	27	Call	i64
 expression	1	7	20	Binary	i64
 expression	2	8	12	Binary	string
 expression	3	8	18	Binary	string
-expression	4	12	26	Call	i64
+expression	4	12	27	Call	i64
 expression	5	13	9	Binary	i64
 expression	6	14	20	Binary	i64
 expression	7	15	12	Binary	string
 expression	8	15	18	Binary	string
-expression	9	18	26	Call	i64
+expression	9	18	27	Call	i64
 expression	10	19	20	Binary	i64
 expression	11	20	12	Binary	string
 expression	12	20	18	Binary	string

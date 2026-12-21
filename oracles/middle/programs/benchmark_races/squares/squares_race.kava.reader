@@ -19,9 +19,9 @@ strip_edits	14	{start=1206, end=1225, text=""}
 strip_edits	15	{start=1239, end=1244, text=""}
 strip_edits	16	{start=1262, end=1267, text=""}
 strip_edits	17	{start=2273, end=2278, text=""}
-strip_edits	18	{start=2327, end=2332, text=""}
-strip_edits	19	{start=2384, end=2389, text=""}
-strip_edits	20	{start=2438, end=2443, text=""}
+strip_edits	18	{start=2328, end=2333, text=""}
+strip_edits	19	{start=2386, end=2391, text=""}
+strip_edits	20	{start=2441, end=2446, text=""}
 checked_edits	33
 checked_edits	0	{start=600, end=605, text=""}
 checked_edits	1	{start=614, end=619, text=""}
@@ -49,13 +49,13 @@ checked_edits	22	{start=1262, end=1267, text=""}
 checked_edits	23	{start=1359, end=1365, text="{ const result ="}
 checked_edits	24	{start=1462, end=1462, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (squares_race.kava, line 26)\"); return result; }"}
 checked_edits	25	{start=2273, end=2278, text=""}
-checked_edits	26	{start=2316, end=2316, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
-checked_edits	27	{start=2327, end=2332, text=""}
-checked_edits	28	{start=2370, end=2370, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
-checked_edits	29	{start=2384, end=2389, text=""}
-checked_edits	30	{start=2427, end=2427, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
-checked_edits	31	{start=2438, end=2443, text=""}
-checked_edits	32	{start=2481, end=2481, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
+checked_edits	26	{start=2317, end=2317, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
+checked_edits	27	{start=2328, end=2333, text=""}
+checked_edits	28	{start=2372, end=2372, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
+checked_edits	29	{start=2386, end=2391, text=""}
+checked_edits	30	{start=2430, end=2430, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
+checked_edits	31	{start=2441, end=2446, text=""}
+checked_edits	32	{start=2485, end=2485, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
 body_wraps	0
 uses	80
 uses	0	{name="seeded_cells", index=1, line=10, column=10, role=Bound, code=Ordinary}
@@ -108,25 +108,25 @@ uses	46	{name="density", index=190, line=29, column=63, role=Read, code=Ordinary
 uses	47	{name="total", index=194, line=29, column=87, role=Read, code=Ordinary}
 uses	48	{name="race_line", index=200, line=33, column=8, role=Read, code=Ordinary}
 uses	49	{name="maps", index=214, line=44, column=7, role=Bound, code=Ordinary}
-uses	50	{name="toI32", index=218, line=44, column=19, role=Read, code=Ordinary}
-uses	51	{name="Number", index=220, line=44, column=25, role=Read, code=Ordinary}
-uses	52	{name="process", index=222, line=44, column=32, role=Read, code=Ordinary}
-uses	53	{name="argv", index=224, line=44, column=40, role=Field, code=Ordinary}
+uses	50	{name="to_i32", index=218, line=44, column=19, role=Read, code=Ordinary}
+uses	51	{name="Number", index=220, line=44, column=26, role=Read, code=Ordinary}
+uses	52	{name="process", index=222, line=44, column=33, role=Read, code=Ordinary}
+uses	53	{name="argv", index=224, line=44, column=41, role=Field, code=Ordinary}
 uses	54	{name="size", index=234, line=45, column=7, role=Bound, code=Ordinary}
-uses	55	{name="toI32", index=238, line=45, column=19, role=Read, code=Ordinary}
-uses	56	{name="Number", index=240, line=45, column=25, role=Read, code=Ordinary}
-uses	57	{name="process", index=242, line=45, column=32, role=Read, code=Ordinary}
-uses	58	{name="argv", index=244, line=45, column=40, role=Field, code=Ordinary}
+uses	55	{name="to_i32", index=238, line=45, column=19, role=Read, code=Ordinary}
+uses	56	{name="Number", index=240, line=45, column=26, role=Read, code=Ordinary}
+uses	57	{name="process", index=242, line=45, column=33, role=Read, code=Ordinary}
+uses	58	{name="argv", index=244, line=45, column=41, role=Field, code=Ordinary}
 uses	59	{name="density", index=254, line=46, column=7, role=Bound, code=Ordinary}
-uses	60	{name="toI32", index=258, line=46, column=22, role=Read, code=Ordinary}
-uses	61	{name="Number", index=260, line=46, column=28, role=Read, code=Ordinary}
-uses	62	{name="process", index=262, line=46, column=35, role=Read, code=Ordinary}
-uses	63	{name="argv", index=264, line=46, column=43, role=Field, code=Ordinary}
+uses	60	{name="to_i32", index=258, line=46, column=22, role=Read, code=Ordinary}
+uses	61	{name="Number", index=260, line=46, column=29, role=Read, code=Ordinary}
+uses	62	{name="process", index=262, line=46, column=36, role=Read, code=Ordinary}
+uses	63	{name="argv", index=264, line=46, column=44, role=Field, code=Ordinary}
 uses	64	{name="seed", index=274, line=47, column=7, role=Bound, code=Ordinary}
-uses	65	{name="toI32", index=278, line=47, column=19, role=Read, code=Ordinary}
-uses	66	{name="Number", index=280, line=47, column=25, role=Read, code=Ordinary}
-uses	67	{name="process", index=282, line=47, column=32, role=Read, code=Ordinary}
-uses	68	{name="argv", index=284, line=47, column=40, role=Field, code=Ordinary}
+uses	65	{name="to_i32", index=278, line=47, column=19, role=Read, code=Ordinary}
+uses	66	{name="Number", index=280, line=47, column=26, role=Read, code=Ordinary}
+uses	67	{name="process", index=282, line=47, column=33, role=Read, code=Ordinary}
+uses	68	{name="argv", index=284, line=47, column=41, role=Field, code=Ordinary}
 uses	69	{name="maps", index=297, line=48, column=10, role=Read, code=Ordinary}
 uses	70	{name="size", index=301, line=48, column=23, role=Read, code=Ordinary}
 uses	71	{name="density", index=305, line=48, column=36, role=Read, code=Ordinary}

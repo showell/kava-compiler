@@ -81,9 +81,9 @@ expression	37	43	16	Call	i64
 expression	38	44	1	Binary	i64
 expression	39	44	16	Call	i64
 expression	40	46	1	Binary	i64
-expression	41	46	15	Call	i64
-expression	42	46	22	Call	i32
-expression	43	46	23	Unary	i32
+expression	41	46	16	Call	i64
+expression	42	46	23	Call	i32
+expression	43	46	24	Unary	i32
 signatures	2
 signature	0	7	1	"kept"	Proved(i64)	[("x", Proved(i64))]
 signature	1	10	1	"kept32"	Proved(i32)	[("x", Proved(i32))]

@@ -5,24 +5,24 @@ strip_edits	0	{start=389, end=396, text=""}
 strip_edits	1	{start=405, end=410, text=""}
 strip_edits	2	{start=411, end=416, text=""}
 strip_edits	3	{start=428, end=433, text=""}
-strip_edits	4	{start=546, end=552, text=""}
-strip_edits	5	{start=569, end=576, text=""}
-strip_edits	6	{start=617, end=622, text=""}
-strip_edits	7	{start=640, end=645, text=""}
+strip_edits	4	{start=547, end=553, text=""}
+strip_edits	5	{start=570, end=577, text=""}
+strip_edits	6	{start=618, end=623, text=""}
+strip_edits	7	{start=641, end=646, text=""}
 checked_edits	13
 checked_edits	0	{start=389, end=396, text=""}
 checked_edits	1	{start=405, end=410, text=""}
 checked_edits	2	{start=411, end=416, text=""}
 checked_edits	3	{start=428, end=433, text=""}
 checked_edits	4	{start=438, end=438, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (words-ranged.kava, line 7)\");"}
-checked_edits	5	{start=517, end=523, text="{ const result ="}
-checked_edits	6	{start=528, end=528, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-ranged.kava, line 6)\"); return result; }"}
-checked_edits	7	{start=546, end=552, text=""}
-checked_edits	8	{start=569, end=576, text=""}
-checked_edits	9	{start=605, end=605, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (words-ranged.kava, line 12)\");"}
-checked_edits	10	{start=617, end=622, text=""}
-checked_edits	11	{start=627, end=627, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (words-ranged.kava, line 13)\");"}
-checked_edits	12	{start=640, end=645, text=""}
+checked_edits	5	{start=518, end=524, text="{ const result ="}
+checked_edits	6	{start=529, end=529, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-ranged.kava, line 6)\"); return result; }"}
+checked_edits	7	{start=547, end=553, text=""}
+checked_edits	8	{start=570, end=577, text=""}
+checked_edits	9	{start=606, end=606, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (words-ranged.kava, line 12)\");"}
+checked_edits	10	{start=618, end=623, text=""}
+checked_edits	11	{start=628, end=628, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (words-ranged.kava, line 13)\");"}
+checked_edits	12	{start=641, end=646, text=""}
 body_wraps	0
 uses	31
 uses	0	{name="quarters", index=1, line=6, column=10, role=Bound, code=Ordinary}
@@ -33,9 +33,9 @@ uses	4	{name="place", index=26, line=8, column=14, role=Bound, code=Ordinary}
 uses	5	{name="places", index=28, line=8, column=23, role=Read, code=Ordinary}
 uses	6	{name="run", index=30, line=8, column=31, role=Assigned, code=Ordinary}
 uses	7	{name="run", index=32, line=8, column=37, role=Read, code=Ordinary}
-uses	8	{name="divTrunc", index=36, line=8, column=47, role=Read, code=Ordinary}
-uses	9	{name="program", index=38, line=8, column=56, role=Read, code=Ordinary}
-uses	10	{name="place", index=40, line=8, column=65, role=Read, code=Ordinary}
+uses	8	{name="div_trunc", index=36, line=8, column=47, role=Read, code=Ordinary}
+uses	9	{name="program", index=38, line=8, column=57, role=Read, code=Ordinary}
+uses	10	{name="place", index=40, line=8, column=66, role=Read, code=Ordinary}
 uses	11	{name="run", index=46, line=9, column=10, role=Read, code=Ordinary}
 uses	12	{name="main", index=50, line=11, column=10, role=Bound, code=Ordinary}
 uses	13	{name="places", index=57, line=12, column=9, role=Bound, code=Ordinary}

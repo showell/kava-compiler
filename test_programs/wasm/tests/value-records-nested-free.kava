@@ -11,7 +11,7 @@ type W = { p: P, s: string };
 type Q = { v: V, s: string };
 
 function made(i: i64): P {
-  return { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+  return { a: { x: to_number(i), y: 1 }, b: { x: 2, y: to_number(i) } };
 }
 
 function once(i: i64): number {

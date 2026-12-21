@@ -12,7 +12,7 @@ function has(items          , wanted        )          {
   return false;
 }
 function filled(items          , count     )           {
-  for (let i      = 0; i < count; ++i) items.push(toNumber(i));
+  for (let i      = 0; i < count; ++i) items.push(to_number(i));
   return items;
 }
 function scale(items          , k        )      {

@@ -19,10 +19,10 @@ function lin(r     , w     , c     )      {
   return r * w + c;
 }
 function trunc(a     , b     )      {
-  return divTrunc(a, b);
+  return div_trunc(a, b);
 }
 function floor(a     , b     )      {
-  return divFloor(a, b);
+  return div_floor(a, b);
 }
 function rem(a     , b     )      {
   return a % b;
@@ -50,7 +50,7 @@ const top      = 9007199254740991;
 for (let i      = top - 3; i < top; ++i) near = near + 1;
 print_line(`${near}`);
 let walked      = 0;
-for (let i      = -50; i < 50; ++i) walked = walked + divTrunc(i, 7) * 3 + divFloor(i, 7) + i % 7;
+for (let i      = -50; i < 50; ++i) walked = walked + div_trunc(i, 7) * 3 + div_floor(i, 7) + i % 7;
 print_line(`${walked}`);
 function negated(a     )      {
   return -a;
@@ -65,5 +65,5 @@ let m      = -5;
 m *= 0;
 let r      = -6;
 r %= 3;
-print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${toI64(n)} ${toI32(n)} ${toI64(-0)}`);
-print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${divTrunc(walked - walked, -3)}`);
+print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
+print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${div_trunc(walked - walked, -3)}`);

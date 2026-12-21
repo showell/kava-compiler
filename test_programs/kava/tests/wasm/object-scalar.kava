@@ -16,13 +16,13 @@ let total: number = 0;
 let names: string = "";
 for (let i: i32 = 0; i < 100; ++i) {
   const p: { x: i32, y: i32 } = point(i, i + 1);
-  const q: { x: i32, y: number, on: boolean, name: string } = { x: p.x * 2, y: toNumber(p.y) - 0.5, on: i % 2 === 0, name: "q" };
+  const q: { x: i32, y: number, on: boolean, name: string } = { x: p.x * 2, y: to_number(p.y) - 0.5, on: i % 2 === 0, name: "q" };
   if (q.on) {
-    total = total + toNumber(q.x);
+    total = total + to_number(q.x);
   } else {
     total = total + q.y;
   }
   if (i < 3) names = names + q.name + i;
-  total = total + toNumber(area(i, 3));
+  total = total + to_number(area(i, 3));
 }
 print_line(`${total} ${names}`);

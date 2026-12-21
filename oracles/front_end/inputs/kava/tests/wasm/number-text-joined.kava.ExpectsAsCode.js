@@ -35,6 +35,6 @@ print_line(s);
 let t         = 0;
 for (let i         = 0; i < 300; ++i) {
   const k         = `${i}.${i * 0.5}/` + i;
-  t = t + toNumber(k.length);
+  t = t + to_number(k.length);
 }
 print_line(`${t}`);

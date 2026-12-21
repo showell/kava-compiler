@@ -196,7 +196,7 @@ function search(n: i32, limit: i32): Found[] {
 	events.push(noted("place", 0, -1, 0, start, board));
 	let going: boolean = true;
 	while (going) {
-		const height: i32 = toI32(board.length);
+		const height: i32 = to_i32(board.length);
 		// A workaround: `>=` rather than `===` lets kava prove `height <= n`
 		// at the call below. The board never grows past n, but kava can't yet
 		// prove `board.length <= n`; this goes back to `===` once its contracts
@@ -217,7 +217,7 @@ function search(n: i32, limit: i32): Found[] {
 		}
 		let moved: boolean = false;
 		while (!moved && board.length > 0) {
-			const top: i32 = toI32(board.length - 1);
+			const top: i32 = to_i32(board.length - 1);
 			// A workaround that never fires: the board never grows past n, but
 			// kava can't yet prove `board.length <= n`, which `first_safe`
 			// requires. It goes once kava's contracts have loop invariants or an
@@ -424,7 +424,7 @@ function plan_made(): Plan {
 		clock += dur;
 		++i;
 	}
-	const last: Timed = event_numbered(events, toI32(events.length - 1));
+	const last: Timed = event_numbered(events, to_i32(events.length - 1));
 	let family_count: i32 = 0;
 	for (const f of fam) family_count = Math.max(family_count, f.family);
 	events.push(timed_of(beat_event("final", last.after), clock, S.beat.final, last.speed, false, false, [solved, backs, dead]));
@@ -466,9 +466,9 @@ function plan(): Plan {
 // binary search, logarithmic in the events (LANGUAGE.md 2.11).
 function start_at(starts: number[], looped: number): i32 cost logarithmic(starts.length) {
 	let lo: i32 = 0;
-	let hi: i32 = toI32(starts.length - 1);
+	let hi: i32 = to_i32(starts.length - 1);
 	while (lo < hi) {
-		const mid: i32 = divTrunc(lo + hi + 1, 2);
+		const mid: i32 = div_trunc(lo + hi + 1, 2);
 		if (starts[mid] <= looped) lo = mid;
 		else hi = mid - 1;
 	}
@@ -689,9 +689,9 @@ function frame(t: number, width: number, height: number): Poly[] {
 	if (e.kind === "place" || e.kind === "advance" || e.kind === "stuck") focus = e.row;
 	const below_focus: i32[] = focus >= 0 ? prefix(e.before, focus) : [];
 	const settled_list: i32[] = [];
-	for (let r: i32 = 0; r < n && cols_settled[r] >= 0; ++r) settled_list.push(toI32(cols_settled[r]));
+	for (let r: i32 = 0; r < n && cols_settled[r] >= 0; ++r) settled_list.push(to_i32(cols_settled[r]));
 	if (e.snap) focus = -1;
-	for (let r: i32 = toI32(settled_list.length); r < n && !e.snap; ++r) {
+	for (let r: i32 = to_i32(settled_list.length); r < n && !e.snap; ++r) {
 		if (r === focus) continue;
 		const hit: i32[] = attackers(settled_list, r, n);
 		for (let c: i32 = 0; c < n; ++c) {
@@ -783,7 +783,7 @@ function confetti(out: Poly[], u: number, width: number, height: number, C: Colo
 		const ang: number = 9 * fall + k;
 		const ca: number = math_cos(ang) * size;
 		const sa: number = math_sin(ang) * size * 0.5;
-		emit(out, [cx - ca, cy - sa, cx + sa, cy - ca * 0.3, cx + ca, cy + sa, cx - sa, cy + ca * 0.3], colour_numbered(colours, toI32(k % colours.length)), fade, LAYER_FLASH, 0);
+		emit(out, [cx - ca, cy - sa, cx + sa, cy - ca * 0.3, cx + ca, cy + sa, cx - sa, cy + ca * 0.3], colour_numbered(colours, to_i32(k % colours.length)), fade, LAYER_FLASH, 0);
 	}
 }
 
@@ -913,7 +913,7 @@ function strip(t: number): Strip {
 }
 
 function bits3(col: i32): string {
-	return spelled(divTrunc(col, 4)) + spelled(divTrunc(col, 2) % 2) + spelled(col % 2);
+	return spelled(div_trunc(col, 4)) + spelled(div_trunc(col, 2) % 2) + spelled(col % 2);
 }
 
 function ledger(t: number): Ledger {

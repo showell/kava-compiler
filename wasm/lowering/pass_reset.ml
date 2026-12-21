@@ -87,7 +87,7 @@ and plain_expression w (e : expression) =
       met w (Call f.definition.name);
       elements arguments
   | Call { arguments; _ } when Option.is_some (Global_conversions.called e) -> elements arguments
-  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ }
+  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ }
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ } ->
       elements arguments
   | Call { callee; arguments; _ } when Ast.is_print_line callee ->

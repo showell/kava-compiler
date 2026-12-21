@@ -279,14 +279,14 @@ a	118	1
 a	118	1	
 n	118	2	Call
 n	119	1	Name
-a	120	1	indexOfFrom
+a	120	1	index_of_from
 a	120	2	Undeclared
 a	120	3	18	15
 n	119	2	Single
 n	121	1	Name
 a	122	1	s
 a	122	2	Local	0	1
-a	122	3	18	27
+a	122	3	18	29
 n	119	2	Single
 n	123	1	Text
 a	124	1	b
@@ -294,19 +294,19 @@ n	119	2	Single
 n	125	1	Number
 a	126	1	4000000000000000
 a	126	2	Integer
-a	119	3	18	26
+a	119	3	18	28
 n	118	2	Binary
 a	127	1	GreaterOrEqual
 n	127	2	Call
 n	128	1	Name
-a	129	1	indexOfFrom
+a	129	1	index_of_from
 a	129	2	Undeclared
-a	129	3	18	41
+a	129	3	18	43
 n	128	2	Single
 n	130	1	Name
 a	131	1	s
 a	131	2	Local	0	1
-a	131	3	18	53
+a	131	3	18	57
 n	128	2	Single
 n	132	1	Text
 a	133	1	b
@@ -314,39 +314,39 @@ n	128	2	Single
 n	134	1	Number
 a	135	1	4000000000000000
 a	135	2	Integer
-a	128	3	18	52
+a	128	3	18	56
 n	127	3	Number
 a	136	1	0000000000000000
 a	136	2	Integer
-a	127	4	18	64
+a	127	4	18	68
 n	118	2	Call
 n	137	1	Member
 n	138	1	Name
 a	139	1	s
 a	139	2	Local	0	1
-a	139	3	18	72
+a	139	3	18	76
 a	138	2	index_of
-a	138	3	18	73
+a	138	3	18	77
 n	137	2	Single
 n	140	1	Text
 a	141	1	c
-a	137	3	18	82
+a	137	3	18	86
 n	118	2	Call
 n	142	1	Member
 n	143	1	Name
 a	144	1	s
 a	144	2	Local	0	1
-a	144	3	18	91
+a	144	3	18	95
 a	143	2	includes
-a	143	3	18	92
+a	143	3	18	96
 n	142	2	Single
 n	145	1	Text
 a	146	1	ca
-a	142	3	18	101
+a	142	3	18	105
 a	118	3	18	13
-a	118	3	18	39
-a	118	3	18	70
-a	118	3	18	89
+a	118	3	18	41
+a	118	3	18	74
+a	118	3	18	93
 a	115	3	18	11
 n	1	statements	Declare
 a	147	1	Let
@@ -858,7 +858,7 @@ a	352	1	,
 a	348	3	35	65
 n	337	2	Call
 n	353	1	Name
-a	354	1	parseInt
+a	354	1	parse_int
 a	354	2	Undeclared
 a	354	3	35	74
 n	353	2	Single
@@ -868,7 +868,7 @@ n	353	2	Single
 n	357	1	Number
 a	358	1	4024000000000000
 a	358	2	Integer
-a	353	3	35	82
+a	353	3	35	83
 a	337	3	35	13
 a	337	3	35	33
 a	337	3	35	52

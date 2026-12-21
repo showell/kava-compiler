@@ -298,93 +298,93 @@ a	107	1
 a	107	1	
 n	107	2	Call
 n	108	1	Name
-a	109	1	divTrunc
+a	109	1	div_trunc
 a	109	2	Undeclared
 a	109	3	26	15
 n	108	2	Single
 n	110	1	Name
 a	111	1	one
 a	111	2	Local	0	6
-a	111	3	26	24
+a	111	3	26	25
 n	108	2	Single
 n	112	1	Number
 a	113	1	4000000000000000
 a	113	2	Integer
-a	108	3	26	23
+a	108	3	26	24
 n	107	2	Call
 n	114	1	Name
-a	115	1	divTrunc
+a	115	1	div_trunc
 a	115	2	Undeclared
-a	115	3	26	35
+a	115	3	26	36
 n	114	2	Single
 n	116	1	Name
 a	117	1	zero
 a	117	2	Local	0	5
-a	117	3	26	44
+a	117	3	26	46
 n	114	2	Single
 n	118	1	Unary
 a	119	1	Negate
 n	119	2	Number
 a	120	1	4008000000000000
 a	120	2	Integer
-a	119	3	26	50
-a	114	3	26	43
+a	119	3	26	52
+a	114	3	26	45
 n	107	2	Call
 n	121	1	Name
-a	122	1	divFloor
+a	122	1	div_floor
 a	122	2	Undeclared
-a	122	3	26	57
+a	122	3	26	59
 n	121	2	Single
 n	123	1	Name
 a	124	1	zero
 a	124	2	Local	0	5
-a	124	3	26	66
+a	124	3	26	69
 n	121	2	Single
 n	125	1	Unary
 a	126	1	Negate
 n	126	2	Number
 a	127	1	4008000000000000
 a	127	2	Integer
-a	126	3	26	72
-a	121	3	26	65
+a	126	3	26	75
+a	121	3	26	68
 n	107	2	Call
 n	128	1	Name
-a	129	1	divTrunc
+a	129	1	div_trunc
 a	129	2	Undeclared
-a	129	3	26	79
+a	129	3	26	82
 n	128	2	Single
 n	130	1	Name
 a	131	1	one
 a	131	2	Local	0	6
-a	131	3	26	88
+a	131	3	26	92
 n	128	2	Single
 n	132	1	Unary
 a	133	1	Negate
 n	133	2	Number
 a	134	1	4008000000000000
 a	134	2	Integer
-a	133	3	26	93
-a	128	3	26	87
+a	133	3	26	97
+a	128	3	26	91
 n	107	2	Call
 n	135	1	Name
-a	136	1	divFloor
+a	136	1	div_floor
 a	136	2	Undeclared
-a	136	3	26	100
+a	136	3	26	104
 n	135	2	Single
 n	137	1	Name
 a	138	1	one
 a	138	2	Local	0	6
-a	138	3	26	109
+a	138	3	26	114
 n	135	2	Single
 n	139	1	Number
 a	140	1	4008000000000000
 a	140	2	Integer
-a	135	3	26	108
+a	135	3	26	113
 a	107	3	26	13
-a	107	3	26	33
-a	107	3	26	55
-a	107	3	26	77
-a	107	3	26	98
+a	107	3	26	34
+a	107	3	26	57
+a	107	3	26	80
+a	107	3	26	102
 a	104	3	26	11
 n	1	statements	Declare
 a	141	1	Let
@@ -436,15 +436,15 @@ a	159	1	3ff0000000000000
 a	159	2	Integer
 n	158	3	Call
 n	160	1	Name
-a	161	1	toNumber
+a	161	1	to_number
 a	161	2	Undeclared
 a	161	3	29	24
 n	160	2	Single
 n	162	1	Name
 a	163	1	x
 a	163	2	Local	0	7
-a	163	3	29	33
-a	160	3	29	32
+a	163	3	29	34
+a	160	3	29	33
 a	158	4	29	22
 a	156	3	29	13
 a	156	3	29	18
@@ -565,42 +565,42 @@ a	209	1
 a	209	1	
 n	209	2	Call
 n	210	1	Name
-a	211	1	toI64
+a	211	1	to_i64
 a	211	2	Undeclared
 a	211	3	37	15
 n	210	2	Single
 n	212	1	Name
 a	213	1	n
 a	213	2	Local	0	10
-a	213	3	37	21
-a	210	3	37	20
+a	213	3	37	22
+a	210	3	37	21
 n	209	2	Call
 n	214	1	Name
-a	215	1	toI32
+a	215	1	to_i32
 a	215	2	Undeclared
-a	215	3	37	27
+a	215	3	37	28
 n	214	2	Single
 n	216	1	Name
 a	217	1	n
 a	217	2	Local	0	10
-a	217	3	37	33
-a	214	3	37	32
+a	217	3	37	35
+a	214	3	37	34
 n	209	2	Call
 n	218	1	Name
-a	219	1	toI64
+a	219	1	to_i64
 a	219	2	Undeclared
-a	219	3	37	39
+a	219	3	37	41
 n	218	2	Single
 n	220	1	Unary
 a	221	1	Negate
 n	221	2	Number
 a	222	1	0000000000000000
 a	222	2	Integer
-a	221	3	37	45
-a	218	3	37	44
+a	221	3	37	48
+a	218	3	37	47
 a	209	3	37	13
-a	209	3	37	25
-a	209	3	37	37
+a	209	3	37	26
+a	209	3	37	39
 a	206	3	37	11
 n	1	statements	Expression
 n	223	1	Call

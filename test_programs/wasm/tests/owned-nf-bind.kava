@@ -8,7 +8,7 @@ type P = { a: V, b: V };
 type W = { p: P, s: string };
 
 function made(i: i64): own P {
-  own const p: P = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+  own const p: P = { a: { x: to_number(i), y: 1 }, b: { x: 2, y: to_number(i) } };
   return p;
 }
 

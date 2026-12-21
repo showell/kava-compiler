@@ -30,23 +30,23 @@ let () =
   compiled "function f(s: number[]): void { }\nprint_line(`${1}`);";
   compiled "function f(s: string): void { print_line(`${s}`); }\nf(\"a\");";
   compiled "const s: number = 1;\nprint_line(`${s}`);";
-  compiled "const a: i64 = 7;\nconst b: i32 = -7;\nprint_line(`${divTrunc(a, 2)} ${divFloor(a, -2)} ${divTrunc(b, 2)} ${divFloor(b, 2)}`);";
+  compiled "const a: i64 = 7;\nconst b: i32 = -7;\nprint_line(`${div_trunc(a, 2)} ${div_floor(a, -2)} ${div_trunc(b, 2)} ${div_floor(b, 2)}`);";
   compiled "let a: i32 = 1;\na = a + 1;\nprint_line(`${a > 0}`);";
   compiled "let a: i32 = 1;\nprint_line(`${a > 0} ${a === 1}`);";
   compiled "print_line(`${Math.round(1.5)}`);";
   refused "print_line(`${Math.sign(1.5)}`);" "`Math.sign`";
   compiled "const a: i64 = 7;\nprint_line(`${Math.round(a)}`);";
   compiled "const a: i32 = -3;\nprint_line(`${Math.abs(a)} ${Math.min(a, 1.5)} ${Math.imul(a, a)}`);";
-  compiled "const a: i64 = -3;\nprint_line(`${Math.abs(toNumber(a))} ${Math.min(toNumber(a), 1.5)}`);";
-  compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nprint_line(`${b} ${c}`);";
-  compiled "const x: number = 2.5;\nconst b: i64 = toI64(x);\nprint_line(`${b}`);";
-  compiled "const a: i32 = 7;\nprint_line(`${wrapI32(toNumber(a))}`);";
+  compiled "const a: i64 = -3;\nprint_line(`${Math.abs(to_number(a))} ${Math.min(to_number(a), 1.5)}`);";
+  compiled "const a: i32 = -3;\nconst b: i64 = to_i64(a);\nconst c: i32 = to_i32(a);\nprint_line(`${b} ${c}`);";
+  compiled "const x: number = 2.5;\nconst b: i64 = to_i64(x);\nprint_line(`${b}`);";
+  compiled "const a: i32 = 7;\nprint_line(`${wrap_i32(to_number(a))}`);";
   compiled "print_line(`${Math.floor(1.5)}`);";
   compiled "print_line(`${Math.min(1, 2)}`);";
   compiled "print_line(`${\"a\" + \"b\"}`);";
   compiled "const s: string = \"ab\";\nprint_line(`${s.to_upper_case()} ${s.trim()} ${s.repeat(2)} ${s.pad_end(4, \".\")} ${s.replace_all(\"a\", \"b\")} ${s.split(\"\").join(\",\")}`);";
   refused "const s: string = \"ab\";\nprint_line(`${s.pad_start(4, \".\")}`);"
-    "the string method `pad_start` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
+    "the string method `pad_start` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
   compiled "const s: string = \"ab\";\nprint_line(`${s.slice(0, 1)} ${s.char_code_at(0)} ${s.index_of(\"b\")} ${s.includes(\"a\")} ${s.length}`);";
   compiled "print_line(`a b`);";
   compiled "const x: number = 1;\nprint_line(`${x}`);";
@@ -63,11 +63,11 @@ let () =
   compiled "const x: boolean = true;\nprint_line(`${x && false}`);";
   refused "function f(): number { return 1; }\nfunction g(): void {\n  print_line(`${f}`);\n}\ng();" "kava refused: type: `f` is a template's slot, which converts it to text, but it is a function: pass the value you mean (line 3, column 17)";
   refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
-  refused "const t: string = \"abc\";\nconst i: number = 1.5;\nprint_line(t[i]);" "a string's item read at a value that is not an integer (a number's index is written toI32(x))";
-  refused "const a: i32[] = [1, 2];\nconst i: number = 1;\nprint_line(`${a[i]}`);" "an array's item read at a value that is not an integer (a number's index is written toI32(x))";
+  refused "const t: string = \"abc\";\nconst i: number = 1.5;\nprint_line(t[i]);" "a string's item read at a value that is not an integer (a number's index is written to_i32(x))";
+  refused "const a: i32[] = [1, 2];\nconst i: number = 1;\nprint_line(`${a[i]}`);" "an array's item read at a value that is not an integer (a number's index is written to_i32(x))";
   refused "const t: string = \"abc\";\nconst i: i32 = 1;\nprint_line(t[i ** 2]);" "the operator `**`";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
-  compiled "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
+  compiled "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
   let constants text =
     match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
@@ -98,18 +98,18 @@ let () =
                  slots)
         | _ -> "no print_line of a template")
   in
-  let own_line = "print_line(`${\"ab\".length % 0} ${toNumber(\"ab\".index_of(\"x\")) / 2} ${toNumber(\"ab\".length) * 1e300} ${-\"ab\".index_of(\"a\")} ${\"ab\".length | 0}`);" in
+  let own_line = "print_line(`${\"ab\".length % 0} ${to_number(\"ab\".index_of(\"x\")) / 2} ${to_number(\"ab\".length) * 1e300} ${-\"ab\".index_of(\"a\")} ${\"ab\".length | 0}`);" in
   same "loose arithmetic of builtin answers" (natural_kind own_line) "f64,f64,f64,f64,i64";
   same "loose code refuses an i64 mixed with a number (Steve 12-20: \"yes, refuse it\")" (natural_kind "print_line(`${process.argv.length + 0.5}`);")
-    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(process.argv.length)`)";
+    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(process.argv.length)`)";
   same "loose code refuses an i64 division whose answer is a fraction" (natural_kind "print_line(`${process.argv.length / 2}`);")
-    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(process.argv.length, 2)`, or convert both (`toNumber`)";
-  let judged = "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\n" in
+    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `div_trunc(process.argv.length, 2)`, or convert both (`to_number`)";
+  let judged = "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\n" in
   same "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "print_line(`${1 << 31} ${~0}`);")) "i64,i64";
   same "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "print_line(`${2 * 3} ${7}`);")) "none,none";
   same "near miss: a fractional literal nothing settles has no kind (Node_kinds.literal: a number)" (natural_kind (judged ^ "print_line(`${2.5}`);")) "none";
   same "a literal beside an integer is the integer's" (natural_kind (judged ^ "const n: i64 = 4;\nprint_line(`${n + 1} ${1 + n}`);")) "i64,i64";
-  same "typed arithmetic keeps its integer" (natural_kind "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\nconst s: string = \"ab\";\nprint_line(`${s.length % 2}`);") "i64";
+  same "typed arithmetic keeps its integer" (natural_kind "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\nconst s: string = \"ab\";\nprint_line(`${s.length % 2}`);") "i64";
   refused "print_line(`${~true}`);" "`~` of a value that is not an integer";
   compiled "print_line(`${~1}`);";
   compiled "print_line(`${~-1} ${-1 | 0} ${1 << 31}`);";
@@ -127,7 +127,7 @@ let () =
   refused "print_line(`${\"abcd\".slice(\"1\", 4)}`);" "the string method `slice` of a value that is not a number or an integer";
   refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "the string method `char_code_at` of a value that is not a number or an integer";
   refused "print_line(`${\"abc\".index_of(1)}`);" "`index_of` of a value that is not a string";
-  refused "print_line(`${indexOfFrom(\"abc\", \"b\", \"1\")}`);" "`indexOfFrom` from a place that is not a number or an integer";
+  refused "print_line(`${index_of_from(\"abc\", \"b\", \"1\")}`);" "`index_of_from` from a place that is not a number or an integer";
   refused "print_line(`${Math.abs(\"3\")}`);" "`Math.abs` of a value that is not a number or an integer";
   refused "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(3, 4)}`);"
     "kava refused: type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 2, column 15)";
@@ -156,7 +156,7 @@ let () =
   compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${String(n)} ${String(k) === \"3\"}`);";
   refused "print_line(`${String(\"a\")}`);" "`String` of a value that is not a number or an integer";
   refused "print_line(`${String(true)}`);" "`String` of a value that is not a number or an integer";
-  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods";
+  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
   refused "print_line(`${Object}`);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";
@@ -174,13 +174,13 @@ let () =
   refused "const f = (x: number): number => x;\nprint_line(`${1}`);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) print_line(`${c}`);";
   check "function f(): void {\n  print_line(`${process.argv.length + 0.5}`);\n}\nf();"
-    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(process.argv.length)`) (line 2, column 17)";
+    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(process.argv.length)`) (line 2, column 17)";
   check "const xs: string[] = process.argv;\nprint_line(`${xs.length + 0.5}`);"
-    "kava refused: type: `xs.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(xs.length)`) (line 2, column 15)";
+    "kava refused: type: `xs.length + 0.5` adds i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(xs.length)`) (line 2, column 15)";
   check "function f(): void {\n  print_line(`${process.argv.length / 2}`);\n}\nf();"
-    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(process.argv.length, 2)`, or convert both (`toNumber`) (line 2, column 17)";
+    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `div_trunc(process.argv.length, 2)`, or convert both (`to_number`) (line 2, column 17)";
   check "const xs: string[] = process.argv;\nprint_line(`${xs.length / 2}`);"
-    "kava refused: type: `xs.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(xs.length, 2)`, or convert both (`toNumber`) (line 2, column 15)";
+    "kava refused: type: `xs.length / 2` divides i64s, and its answer is a fraction: write `div_trunc(xs.length, 2)`, or convert both (`to_number`) (line 2, column 15)";
   compiled "function f(): void { print_line(`${\"abc\".length + 1}`); }\nf();";
   compiled "const s: string = \"abcd\";\nprint_line(`${s.length + 0.5} ${s.index_of(\"d\") / 2}`);";
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nprint_line(`${a} ${b}`);";
@@ -242,7 +242,7 @@ let () =
   compiled "function g(a: number): number {\n  let t: number = a;\n  t = t + 1;\n  return t;\n}\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => g(a) - g(b));\nprint_line(`${xs.length}`);";
   refused "let total: number = 0;\nfunction g(a: number): number {\n  total = total + 1;\n  return a;\n}\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => g(a) - b);\nprint_line(`${xs.length} ${total}`);"
     "a sort's comparator that writes something but its own locals (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
-  refused "const shift: number[] = [1];\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => a - b + toNumber(shift.length));\nprint_line(`${xs.length}`);"
+  refused "const shift: number[] = [1];\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => a - b + to_number(shift.length));\nprint_line(`${xs.length}`);"
     "a sort's comparator that names the top-level array or record `shift` (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   compiled "const shift: number = 1;\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => a - b + shift);\nprint_line(`${xs.length}`);";
   refused "const rows: number[][] = [[2], [1]];\nfunction h(r: number[]): number {\n  r.sort((p, q) => p - q);\n  return r[0];\n}\nrows.sort((a, b) => h(a) - h(b));\nprint_line(`${rows.length}`);"

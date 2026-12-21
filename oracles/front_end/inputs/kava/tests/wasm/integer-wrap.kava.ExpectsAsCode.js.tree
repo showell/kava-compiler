@@ -153,15 +153,15 @@ a	68	1
 a	66	4	10	33
 n	65	3	Call
 n	69	1	Name
-a	70	1	wrapI32
+a	70	1	wrap_i32
 a	70	2	Undeclared
 a	70	3	10	41
 n	69	2	Single
 n	71	1	Name
 a	72	1	x
 a	72	2	Local	0	0
-a	72	3	10	49
-a	69	3	10	48
+a	72	3	10	50
+a	69	3	10	49
 a	65	4	10	39
 a	63	4	10	21
 a	58	capture	CapturesNothing
@@ -403,20 +403,20 @@ a	179	1
 a	177	4	19	40
 n	176	3	Call
 n	180	1	Name
-a	181	1	divFloor
+a	181	1	div_floor
 a	181	2	Undeclared
 a	181	3	19	48
 n	180	2	Single
 n	182	1	Name
 a	183	1	a
 a	183	2	Local	2	0
-a	183	3	19	57
+a	183	3	19	58
 n	180	2	Single
 n	184	1	Name
 a	185	1	b
 a	185	2	Local	0	0
-a	185	3	19	60
-a	180	3	19	56
+a	185	3	19	61
+a	180	3	19	57
 a	176	4	19	46
 a	174	4	19	18
 n	169	3	Empty
@@ -514,7 +514,7 @@ a	223	3	26	37
 a	222	2	Set
 n	222	3	Call
 n	224	1	Name
-a	225	1	wrapI32
+a	225	1	wrap_i32
 a	225	2	Undeclared
 a	225	3	26	41
 n	224	2	Single
@@ -524,32 +524,32 @@ n	227	2	Binary
 a	228	1	Multiply
 n	228	2	Call
 n	229	1	Name
-a	230	1	toNumber
+a	230	1	to_number
 a	230	2	Undeclared
-a	230	3	26	49
+a	230	3	26	50
 n	229	2	Single
 n	231	1	Name
 a	232	1	h
 a	232	2	Local	1	6
-a	232	3	26	58
-a	229	3	26	57
+a	232	3	26	60
+a	229	3	26	59
 n	228	3	Number
 a	233	1	403f000000000000
 a	233	2	Integer
-a	228	4	26	61
+a	228	4	26	63
 n	227	3	Call
 n	234	1	Name
-a	235	1	toNumber
+a	235	1	to_number
 a	235	2	Undeclared
-a	235	3	26	68
+a	235	3	26	70
 n	234	2	Single
 n	236	1	Name
 a	237	1	i
 a	237	2	Local	0	0
-a	237	3	26	77
-a	234	3	26	76
-a	227	4	26	66
-a	224	3	26	48
+a	237	3	26	80
+a	234	3	26	79
+a	227	4	26	68
+a	224	3	26	49
 a	222	4	26	37
 a	207	capture	CapturesNothing
 n	1	statements	Expression

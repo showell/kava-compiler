@@ -79,9 +79,9 @@ let pin_line_fault ~file ~source line =
             else
               let words = String.split_on_char ' ' head in
               match words with
-              | [ ("toI32" | "toI64") as conversion; "of"; value; "traps:"; "no"; held; "holds"; "it" ] ->
+              | [ ("to_i32" | "to_i64") as conversion; "of"; value; "traps:"; "no"; held; "holds"; "it" ] ->
                   if Float.of_string_opt value = None then fault "a value that is no number"
-                  else if held <> (if conversion = "toI32" then "i32" else "i64") then fault "the wrong type for its conversion"
+                  else if held <> (if conversion = "to_i32" then "i32" else "i64") then fault "the wrong type for its conversion"
                   else if not (at_place conversion) then fault "its conversion isn't at its place"
                   else None
               | ("i32" | "i64") :: _ -> (

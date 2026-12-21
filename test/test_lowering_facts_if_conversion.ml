@@ -84,7 +84,7 @@ let () =
   same "an i64's negation (its check elided, Trap_census.is_written): a select"
     (shape (pin "i64" "return t ? -x : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: an i32's negation (its check): a branch"
-    (shape (pin ~before:"function h(k: i32, t: boolean): i32 { return t ? -k : 0; }\n" "i64" "return toI64(h(2, t));")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin ~before:"function h(k: i32, t: boolean): i32 { return t ? -k : 0; }\n" "i64" "return to_i64(h(2, t));")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: a sum inside a product (the inner check): a branch"
     (shape (pin "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a product of numbers: a select"
@@ -93,7 +93,7 @@ let () =
     (shape (pin ~before:"const BASE: i64 = 10000000;\n" "i64" "let c: i64 = 0; c = t ? 1 : 0; return t ? c * BASE : y;"))
     "select 1, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
   same "near miss: an integer converted beside a number: a branch (the conversion is a call)"
-    (shape (pin "i64" "print_line(`${t ? toNumber(x) : 0.5}`); return 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "print_line(`${t ? to_number(x) : 0.5}`); return 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a comparison and false: a select of booleans"
     (shape (pin "boolean" "return t ? x < y : false;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: strings: a branch"

@@ -18,7 +18,7 @@ function squares(cells: boolean[], width: i64): i64 {
   let count: i64 = 0;
   for (let i: i64 = 0; i < cells.length; ++i) {
     if (cells[i]) {
-      const row: i64 = divTrunc(i, width);
+      const row: i64 = div_trunc(i, width);
       const left: i64 = i % width;
       for (let right: i64 = left + 1; right < width; ++right) {
         const side: i64 = right - left;

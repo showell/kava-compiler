@@ -348,7 +348,7 @@ n	129	1	Binary
 a	130	1	BitOr
 n	130	2	Call
 n	131	1	Name
-a	132	1	toI32
+a	132	1	to_i32
 a	132	2	Undeclared
 a	132	3	44	19
 n	131	2	Single
@@ -356,26 +356,26 @@ n	133	1	Call
 n	134	1	Name
 a	135	1	Number
 a	135	2	Global	5
-a	135	3	44	25
+a	135	3	44	26
 n	134	2	Single
 n	136	1	Index
 n	137	1	Member
 n	138	1	Name
 a	139	1	process
 a	139	2	Undeclared
-a	139	3	44	32
+a	139	3	44	33
 a	138	2	argv
-a	138	3	44	39
+a	138	3	44	40
 n	137	2	Number
 a	140	1	4000000000000000
 a	140	2	Integer
-a	137	3	44	44
-a	134	3	44	31
-a	131	3	44	24
+a	137	3	44	45
+a	134	3	44	32
+a	131	3	44	25
 n	130	3	Number
 a	141	1	0000000000000000
 a	141	2	Integer
-a	130	4	44	50
+a	130	4	44	51
 a	126	at	44	7
 n	1	statements	Declare
 a	142	1	Const
@@ -390,7 +390,7 @@ n	146	1	Binary
 a	147	1	BitOr
 n	147	2	Call
 n	148	1	Name
-a	149	1	toI32
+a	149	1	to_i32
 a	149	2	Undeclared
 a	149	3	45	19
 n	148	2	Single
@@ -398,26 +398,26 @@ n	150	1	Call
 n	151	1	Name
 a	152	1	Number
 a	152	2	Global	5
-a	152	3	45	25
+a	152	3	45	26
 n	151	2	Single
 n	153	1	Index
 n	154	1	Member
 n	155	1	Name
 a	156	1	process
 a	156	2	Undeclared
-a	156	3	45	32
+a	156	3	45	33
 a	155	2	argv
-a	155	3	45	39
+a	155	3	45	40
 n	154	2	Number
 a	157	1	4008000000000000
 a	157	2	Integer
-a	154	3	45	44
-a	151	3	45	31
-a	148	3	45	24
+a	154	3	45	45
+a	151	3	45	32
+a	148	3	45	25
 n	147	3	Number
 a	158	1	0000000000000000
 a	158	2	Integer
-a	147	4	45	50
+a	147	4	45	51
 a	143	at	45	7
 n	1	statements	Declare
 a	159	1	Const
@@ -432,7 +432,7 @@ n	163	1	Binary
 a	164	1	BitOr
 n	164	2	Call
 n	165	1	Name
-a	166	1	toI32
+a	166	1	to_i32
 a	166	2	Undeclared
 a	166	3	46	22
 n	165	2	Single
@@ -440,26 +440,26 @@ n	167	1	Call
 n	168	1	Name
 a	169	1	Number
 a	169	2	Global	5
-a	169	3	46	28
+a	169	3	46	29
 n	168	2	Single
 n	170	1	Index
 n	171	1	Member
 n	172	1	Name
 a	173	1	process
 a	173	2	Undeclared
-a	173	3	46	35
+a	173	3	46	36
 a	172	2	argv
-a	172	3	46	42
+a	172	3	46	43
 n	171	2	Number
 a	174	1	4010000000000000
 a	174	2	Integer
-a	171	3	46	47
-a	168	3	46	34
-a	165	3	46	27
+a	171	3	46	48
+a	168	3	46	35
+a	165	3	46	28
 n	164	3	Number
 a	175	1	0000000000000000
 a	175	2	Integer
-a	164	4	46	53
+a	164	4	46	54
 a	160	at	46	7
 n	1	statements	Declare
 a	176	1	Const
@@ -474,7 +474,7 @@ n	180	1	Binary
 a	181	1	BitOr
 n	181	2	Call
 n	182	1	Name
-a	183	1	toI32
+a	183	1	to_i32
 a	183	2	Undeclared
 a	183	3	47	19
 n	182	2	Single
@@ -482,26 +482,26 @@ n	184	1	Call
 n	185	1	Name
 a	186	1	Number
 a	186	2	Global	5
-a	186	3	47	25
+a	186	3	47	26
 n	185	2	Single
 n	187	1	Index
 n	188	1	Member
 n	189	1	Name
 a	190	1	process
 a	190	2	Undeclared
-a	190	3	47	32
+a	190	3	47	33
 a	189	2	argv
-a	189	3	47	39
+a	189	3	47	40
 n	188	2	Number
 a	191	1	4014000000000000
 a	191	2	Integer
-a	188	3	47	44
-a	185	3	47	31
-a	182	3	47	24
+a	188	3	47	45
+a	185	3	47	32
+a	182	3	47	25
 n	181	3	Number
 a	192	1	0000000000000000
 a	192	2	Integer
-a	181	4	47	50
+a	181	4	47	51
 a	177	at	47	7
 n	1	statements	If
 n	193	1	Logical

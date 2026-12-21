@@ -38,7 +38,7 @@ function small(a     , b     )      {
   return r;
 }
 function halved(a     , b     )         {
-  return toNumber(a < b ? 3 : 4) / 2;
+  return to_number(a < b ? 3 : 4) / 2;
 }
 function twice(x     )      {
   return x * 2;
