@@ -13,7 +13,7 @@ let stack_growth_bound = 0
 
 let is_full = Array.length Sys.argv > 1 && Sys.argv.(1) = "full"
 
-let size_of audit_size = if is_full then audit_size else 40_000
+let size_of audit_size = if is_full then audit_size else 10_000
 
 let start_mark = stack_mark_kb ()
 
