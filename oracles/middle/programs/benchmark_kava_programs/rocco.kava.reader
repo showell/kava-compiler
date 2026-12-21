@@ -165,28 +165,28 @@ strip_edits	160	{start=10677, end=10681, text=""}
 strip_edits	161	{start=10692, end=10700, text=""}
 strip_edits	162	{start=10714, end=10719, text=""}
 strip_edits	163	{start=10738, end=10743, text=""}
-strip_edits	164	{start=11184, end=11189, text=""}
-strip_edits	165	{start=11195, end=11200, text=""}
-strip_edits	166	{start=11201, end=11206, text=""}
-strip_edits	167	{start=11317, end=11323, text=""}
-strip_edits	168	{start=11340, end=11345, text=""}
-strip_edits	169	{start=11383, end=11388, text=""}
-strip_edits	170	{start=11426, end=11431, text=""}
-strip_edits	171	{start=11590, end=11594, text=""}
-strip_edits	172	{start=11604, end=11611, text=""}
-strip_edits	173	{start=11768, end=11772, text=""}
-strip_edits	174	{start=11784, end=11792, text=""}
-strip_edits	175	{start=11801, end=11805, text=""}
-strip_edits	176	{start=11817, end=11825, text=""}
-strip_edits	177	{start=11844, end=11849, text=""}
-strip_edits	178	{start=11896, end=11901, text=""}
-strip_edits	179	{start=11942, end=11947, text=""}
-strip_edits	180	{start=11978, end=11986, text=""}
-strip_edits	181	{start=12004, end=12009, text=""}
-strip_edits	182	{start=12056, end=12062, text=""}
-strip_edits	183	{start=12070, end=12076, text=""}
-strip_edits	184	{start=12084, end=12089, text=""}
-strip_edits	185	{start=12202, end=12207, text=""}
+strip_edits	164	{start=11178, end=11183, text=""}
+strip_edits	165	{start=11189, end=11194, text=""}
+strip_edits	166	{start=11195, end=11200, text=""}
+strip_edits	167	{start=11311, end=11317, text=""}
+strip_edits	168	{start=11334, end=11339, text=""}
+strip_edits	169	{start=11377, end=11382, text=""}
+strip_edits	170	{start=11420, end=11425, text=""}
+strip_edits	171	{start=11584, end=11588, text=""}
+strip_edits	172	{start=11598, end=11605, text=""}
+strip_edits	173	{start=11762, end=11766, text=""}
+strip_edits	174	{start=11778, end=11786, text=""}
+strip_edits	175	{start=11795, end=11799, text=""}
+strip_edits	176	{start=11811, end=11819, text=""}
+strip_edits	177	{start=11838, end=11843, text=""}
+strip_edits	178	{start=11890, end=11895, text=""}
+strip_edits	179	{start=11936, end=11941, text=""}
+strip_edits	180	{start=11972, end=11980, text=""}
+strip_edits	181	{start=11998, end=12003, text=""}
+strip_edits	182	{start=12050, end=12056, text=""}
+strip_edits	183	{start=12064, end=12070, text=""}
+strip_edits	184	{start=12078, end=12083, text=""}
+strip_edits	185	{start=12196, end=12201, text=""}
 checked_edits	333
 checked_edits	0	{start=1870, end=1875, text=""}
 checked_edits	1	{start=1884, end=1884, text=" if (!($kava_is_i64(ROUNDS))) $kava_fail(\"kava: type ROUNDS: i64 failed (rocco.kava, line 30)\");"}
@@ -483,44 +483,44 @@ checked_edits	291	{start=10760, end=10760, text=" if (!(($kava_is_record(moved, 
 checked_edits	292	{start=10166, end=10166, text=" given = $kava_lend(given, \"kava: lent given failed: it was written (rocco.kava, line 228)\");"}
 checked_edits	293	{start=10812, end=10818, text="{ const result ="}
 checked_edits	294	{start=10823, end=10823, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (rocco.kava, line 228)\"); return result; }"}
-checked_edits	295	{start=11184, end=11189, text=""}
-checked_edits	296	{start=11195, end=11200, text=""}
-checked_edits	297	{start=11201, end=11206, text=""}
-checked_edits	298	{start=11211, end=11217, text="{ const result ="}
-checked_edits	299	{start=11298, end=11298, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (rocco.kava, line 253)\"); return result; }"}
-checked_edits	300	{start=11317, end=11323, text=""}
-checked_edits	301	{start=11340, end=11345, text=""}
-checked_edits	302	{start=11369, end=11369, text=" if (!($kava_is_i64(rounds))) $kava_fail(\"kava: type rounds: i64 failed (rocco.kava, line 258)\");"}
-checked_edits	303	{start=11383, end=11388, text=""}
-checked_edits	304	{start=11411, end=11411, text=" if (!($kava_is_i64(nodes))) $kava_fail(\"kava: type nodes: i64 failed (rocco.kava, line 259)\");"}
-checked_edits	305	{start=11426, end=11431, text=""}
-checked_edits	306	{start=11455, end=11455, text=" if (!($kava_is_i64(points))) $kava_fail(\"kava: type points: i64 failed (rocco.kava, line 260)\");"}
-checked_edits	307	{start=11590, end=11594, text=""}
-checked_edits	308	{start=11594, end=11599, text="let"}
-checked_edits	309	{start=11604, end=11611, text=""}
-checked_edits	310	{start=11635, end=11635, text=" if (!(($kava_is_record(made, [\"locals\", \"spins\", \"axes\", \"points\"]) && (Array.isArray(made.locals) && made.locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))) && (Array.isArray(made.spins) && made.spins.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\" && typeof $kava_item_1.w === \"number\"))) && (Array.isArray(made.axes) && made.axes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))) && (Array.isArray(made.points) && made.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\")))))) $kava_fail(\"kava: type made: Scene failed (rocco.kava, line 265)\");"}
-checked_edits	311	{start=11768, end=11772, text=""}
-checked_edits	312	{start=11772, end=11777, text="let"}
-checked_edits	313	{start=11784, end=11792, text=""}
-checked_edits	314	{start=11798, end=11798, text=" if (!((Array.isArray(locals) && locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type locals: Pose[] failed (rocco.kava, line 268)\");"}
-checked_edits	315	{start=11801, end=11805, text=""}
-checked_edits	316	{start=11805, end=11810, text="let"}
-checked_edits	317	{start=11817, end=11825, text=""}
-checked_edits	318	{start=11831, end=11831, text=" if (!((Array.isArray(worlds) && worlds.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type worlds: Pose[] failed (rocco.kava, line 269)\");"}
-checked_edits	319	{start=11844, end=11849, text=""}
-checked_edits	320	{start=11896, end=11901, text="$kava_lend("}
-checked_edits	321	{start=11915, end=11915, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 271)\")"}
-checked_edits	322	{start=11942, end=11947, text="$kava_lend("}
-checked_edits	323	{start=11961, end=11961, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 272)\")"}
-checked_edits	324	{start=11978, end=11986, text=""}
-checked_edits	325	{start=11991, end=11991, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (rocco.kava, line 274)\");"}
-checked_edits	326	{start=12004, end=12009, text=""}
-checked_edits	327	{start=12056, end=12062, text=""}
-checked_edits	328	{start=12070, end=12076, text=""}
-checked_edits	329	{start=12084, end=12089, text="$kava_lend("}
-checked_edits	330	{start=12093, end=12093, text=", \"kava: lent made failed: it was written (rocco.kava, line 276)\")"}
-checked_edits	331	{start=12202, end=12207, text=""}
-checked_edits	332	{start=12243, end=12243, text=" if (!($kava_is_i64(checksum))) $kava_fail(\"kava: type checksum: i64 failed (rocco.kava, line 279)\");"}
+checked_edits	295	{start=11178, end=11183, text=""}
+checked_edits	296	{start=11189, end=11194, text=""}
+checked_edits	297	{start=11195, end=11200, text=""}
+checked_edits	298	{start=11205, end=11211, text="{ const result ="}
+checked_edits	299	{start=11292, end=11292, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (rocco.kava, line 253)\"); return result; }"}
+checked_edits	300	{start=11311, end=11317, text=""}
+checked_edits	301	{start=11334, end=11339, text=""}
+checked_edits	302	{start=11363, end=11363, text=" if (!($kava_is_i64(rounds))) $kava_fail(\"kava: type rounds: i64 failed (rocco.kava, line 258)\");"}
+checked_edits	303	{start=11377, end=11382, text=""}
+checked_edits	304	{start=11405, end=11405, text=" if (!($kava_is_i64(nodes))) $kava_fail(\"kava: type nodes: i64 failed (rocco.kava, line 259)\");"}
+checked_edits	305	{start=11420, end=11425, text=""}
+checked_edits	306	{start=11449, end=11449, text=" if (!($kava_is_i64(points))) $kava_fail(\"kava: type points: i64 failed (rocco.kava, line 260)\");"}
+checked_edits	307	{start=11584, end=11588, text=""}
+checked_edits	308	{start=11588, end=11593, text="let"}
+checked_edits	309	{start=11598, end=11605, text=""}
+checked_edits	310	{start=11629, end=11629, text=" if (!(($kava_is_record(made, [\"locals\", \"spins\", \"axes\", \"points\"]) && (Array.isArray(made.locals) && made.locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))) && (Array.isArray(made.spins) && made.spins.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\" && typeof $kava_item_1.w === \"number\"))) && (Array.isArray(made.axes) && made.axes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))) && (Array.isArray(made.points) && made.points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\")))))) $kava_fail(\"kava: type made: Scene failed (rocco.kava, line 265)\");"}
+checked_edits	311	{start=11762, end=11766, text=""}
+checked_edits	312	{start=11766, end=11771, text="let"}
+checked_edits	313	{start=11778, end=11786, text=""}
+checked_edits	314	{start=11792, end=11792, text=" if (!((Array.isArray(locals) && locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type locals: Pose[] failed (rocco.kava, line 268)\");"}
+checked_edits	315	{start=11795, end=11799, text=""}
+checked_edits	316	{start=11799, end=11804, text="let"}
+checked_edits	317	{start=11811, end=11819, text=""}
+checked_edits	318	{start=11825, end=11825, text=" if (!((Array.isArray(worlds) && worlds.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))))) $kava_fail(\"kava: type worlds: Pose[] failed (rocco.kava, line 269)\");"}
+checked_edits	319	{start=11838, end=11843, text=""}
+checked_edits	320	{start=11890, end=11895, text="$kava_lend("}
+checked_edits	321	{start=11909, end=11909, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 271)\")"}
+checked_edits	322	{start=11936, end=11941, text="$kava_lend("}
+checked_edits	323	{start=11955, end=11955, text=", \"kava: lent made.locals[i] failed: it was written (rocco.kava, line 272)\")"}
+checked_edits	324	{start=11972, end=11980, text=""}
+checked_edits	325	{start=11985, end=11985, text=" if (!(typeof sum === \"number\")) $kava_fail(\"kava: type sum: number failed (rocco.kava, line 274)\");"}
+checked_edits	326	{start=11998, end=12003, text=""}
+checked_edits	327	{start=12050, end=12056, text=""}
+checked_edits	328	{start=12064, end=12070, text=""}
+checked_edits	329	{start=12078, end=12083, text="$kava_lend("}
+checked_edits	330	{start=12087, end=12087, text=", \"kava: lent made failed: it was written (rocco.kava, line 276)\")"}
+checked_edits	331	{start=12196, end=12201, text=""}
+checked_edits	332	{start=12237, end=12237, text=" if (!($kava_is_i64(checksum))) $kava_fail(\"kava: type checksum: i64 failed (rocco.kava, line 279)\");"}
 body_wraps	0
 uses	614
 uses	0	{name="ROUNDS", index=1, line=30, column=7, role=Bound, code=Ordinary}

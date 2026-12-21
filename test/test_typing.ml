@@ -347,7 +347,7 @@ let () =
     "kava: type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares (line 1, column 1)";
   same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nprint_line(`${f(new P())}`);\n") "ok";
   same_text "TypeScript's `any`" (class_outcome "let x: any = 1;\nprint_line(`${x}`);\n")
-    "kava: type: `any` is TypeScript's, and KavaScript has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class (line 1, column 5)";
+    "kava: type: `any` is TypeScript's, and Kava has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class (line 1, column 5)";
   same_text "`void` as a value's type" (class_outcome "let x: void[] = [];\nprint_line(`${x}`);\n")
     "kava: type: `void` is only a function's result, written `): void`; a value has a type: name it (line 1, column 5)";
   same_text "a class inside a record's field and an array"
@@ -417,7 +417,7 @@ let () =
         | Ok _ ->
           let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "" in
           let words =
-            [ "names no class of this program"; "is TypeScript's, and KavaScript has no such type"; "`void` is only a function's result";
+            [ "names no class of this program"; "is TypeScript's, and Kava has no such type"; "`void` is only a function's result";
               "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
           in
           if List.exists (fun word -> contains roc word) words then differing := (path ^ ": passed / Roc: " ^ roc) :: !differing

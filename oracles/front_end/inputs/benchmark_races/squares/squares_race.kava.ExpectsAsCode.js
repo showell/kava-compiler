@@ -1,4 +1,4 @@
-// The squares race in typed KavaScript: the program counts the squares in
+// The squares race in typed Kava: the program counts the squares in
 // MAPS seeded maps, SIZE by SIZE at DENSITY% trees, the k-th from the seed
 // SEED + k (k from 0), and prints one line, their total. Its four numbers
 // are its arguments, as race.roc's are: `race MAPS SIZE DENSITY SEED`.
@@ -37,7 +37,7 @@ function race_line(maps     , size     , density     , seed     )               
 // number past an i32 trap where kava checks (its checked build, wasm), as
 // Roc's read crashes; `| 0` is JavaScript's own ToInt32, which js-x86
 // proves an integer from in the plain JavaScript alone. A negative number
-// is no `U64`, so Roc's read crashes with its usage line; typed KavaScript
+// is no `U64`, so Roc's read crashes with its usage line; typed Kava
 // can't throw or exit, so it prints the same line and counts nothing, and
 // the race's check that the line names the maps fails it. Past the test each
 // number is at least 0, which `race_line`'s `requires` asks of the seed.

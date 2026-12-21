@@ -1,539 +1,539 @@
 kava-reader 1
 file	"raster.kava"
 strip_edits	195
-strip_edits	0	{start=2901, end=2916, text=""}
-strip_edits	1	{start=2917, end=2933, text=""}
-strip_edits	2	{start=2934, end=2951, text=""}
-strip_edits	3	{start=2952, end=3063, text=""}
-strip_edits	4	{start=3081, end=3086, text=""}
-strip_edits	5	{start=3110, end=3115, text=""}
-strip_edits	6	{start=3137, end=3145, text=""}
-strip_edits	7	{start=3245, end=3250, text=""}
-strip_edits	8	{start=3253, end=3258, text=""}
-strip_edits	9	{start=3259, end=3264, text=""}
-strip_edits	10	{start=3264, end=3279, text=""}
-strip_edits	11	{start=3290, end=3295, text=""}
-strip_edits	12	{start=3377, end=3382, text=""}
-strip_edits	13	{start=3385, end=3390, text=""}
-strip_edits	14	{start=3391, end=3396, text=""}
-strip_edits	15	{start=3396, end=3411, text=""}
-strip_edits	16	{start=3491, end=3499, text=""}
-strip_edits	17	{start=3500, end=3505, text=""}
-strip_edits	18	{start=3516, end=3524, text=""}
-strip_edits	19	{start=3914, end=3924, text=""}
-strip_edits	20	{start=3925, end=3932, text=""}
-strip_edits	21	{start=3946, end=3953, text=""}
-strip_edits	22	{start=4005, end=4009, text=""}
-strip_edits	23	{start=4017, end=4024, text=""}
-strip_edits	24	{start=4043, end=4048, text=""}
-strip_edits	25	{start=4066, end=4071, text=""}
-strip_edits	26	{start=4084, end=4089, text=""}
-strip_edits	27	{start=4102, end=4107, text=""}
-strip_edits	28	{start=4120, end=4125, text=""}
-strip_edits	29	{start=4137, end=4142, text=""}
-strip_edits	30	{start=4302, end=4306, text=""}
-strip_edits	31	{start=4400, end=4404, text=""}
-strip_edits	32	{start=4548, end=4552, text=""}
-strip_edits	33	{start=4557, end=4564, text=""}
-strip_edits	34	{start=4568, end=4573, text=""}
-strip_edits	35	{start=4577, end=4582, text=""}
-strip_edits	36	{start=4586, end=4591, text=""}
-strip_edits	37	{start=4595, end=4600, text=""}
-strip_edits	38	{start=4601, end=4612, text=""}
-strip_edits	39	{start=5086, end=5091, text=""}
-strip_edits	40	{start=5095, end=5100, text=""}
-strip_edits	41	{start=5104, end=5109, text=""}
-strip_edits	42	{start=5113, end=5118, text=""}
-strip_edits	43	{start=5122, end=5127, text=""}
-strip_edits	44	{start=5128, end=5133, text=""}
-strip_edits	45	{start=5133, end=5149, text=""}
-strip_edits	46	{start=5702, end=5709, text=""}
-strip_edits	47	{start=5713, end=5718, text=""}
-strip_edits	48	{start=5720, end=5726, text=""}
-strip_edits	49	{start=5728, end=5735, text=""}
-strip_edits	50	{start=5737, end=5743, text=""}
-strip_edits	51	{start=5745, end=5752, text=""}
-strip_edits	52	{start=5753, end=5758, text=""}
-strip_edits	53	{start=5767, end=5772, text=""}
-strip_edits	54	{start=5789, end=5794, text=""}
-strip_edits	55	{start=5838, end=5843, text=""}
-strip_edits	56	{start=5870, end=5875, text=""}
-strip_edits	57	{start=5936, end=5941, text=""}
-strip_edits	58	{start=6003, end=6008, text=""}
-strip_edits	59	{start=6041, end=6046, text=""}
-strip_edits	60	{start=6364, end=6370, text=""}
-strip_edits	61	{start=6373, end=6379, text=""}
-strip_edits	62	{start=6382, end=6388, text=""}
-strip_edits	63	{start=6391, end=6397, text=""}
-strip_edits	64	{start=6398, end=6405, text=""}
-strip_edits	65	{start=6502, end=6508, text=""}
-strip_edits	66	{start=6511, end=6517, text=""}
-strip_edits	67	{start=6518, end=6524, text=""}
-strip_edits	68	{start=6525, end=6575, text=""}
-strip_edits	69	{start=6576, end=6613, text=""}
-strip_edits	70	{start=6624, end=6630, text=""}
-strip_edits	71	{start=6840, end=6845, text=""}
-strip_edits	72	{start=6846, end=6852, text=""}
-strip_edits	73	{start=6852, end=6889, text=""}
-strip_edits	74	{start=7610, end=7616, text=""}
-strip_edits	75	{start=7618, end=7627, text=""}
-strip_edits	76	{start=7630, end=7635, text=""}
-strip_edits	77	{start=7638, end=7643, text=""}
-strip_edits	78	{start=7646, end=7651, text=""}
-strip_edits	79	{start=7657, end=7662, text=""}
-strip_edits	80	{start=7666, end=7671, text=""}
-strip_edits	81	{start=7674, end=7680, text=""}
-strip_edits	82	{start=7683, end=7689, text=""}
-strip_edits	83	{start=7692, end=7698, text=""}
-strip_edits	84	{start=7705, end=7711, text=""}
-strip_edits	85	{start=7716, end=7721, text=""}
-strip_edits	86	{start=7722, end=7727, text=""}
-strip_edits	87	{start=7728, end=7791, text=""}
-strip_edits	88	{start=7792, end=7894, text=""}
-strip_edits	89	{start=7895, end=7915, text=""}
-strip_edits	90	{start=7916, end=7939, text=""}
-strip_edits	91	{start=7953, end=7959, text=""}
-strip_edits	92	{start=7984, end=7990, text=""}
-strip_edits	93	{start=8019, end=8025, text=""}
-strip_edits	94	{start=8054, end=8060, text=""}
-strip_edits	95	{start=8089, end=8095, text=""}
-strip_edits	96	{start=8126, end=8132, text=""}
-strip_edits	97	{start=8163, end=8169, text=""}
-strip_edits	98	{start=8200, end=8206, text=""}
-strip_edits	99	{start=8238, end=8243, text=""}
-strip_edits	100	{start=8301, end=8308, text=""}
-strip_edits	101	{start=8343, end=8348, text=""}
-strip_edits	102	{start=8425, end=8430, text=""}
-strip_edits	103	{start=8463, end=8470, text=""}
-strip_edits	104	{start=8496, end=8502, text=""}
-strip_edits	105	{start=8524, end=8530, text=""}
-strip_edits	106	{start=8559, end=8565, text=""}
-strip_edits	107	{start=8595, end=8601, text=""}
-strip_edits	108	{start=9015, end=9103, text=""}
-strip_edits	109	{start=9201, end=9207, text=""}
-strip_edits	110	{start=9210, end=9215, text=""}
-strip_edits	111	{start=9218, end=9223, text=""}
-strip_edits	112	{start=9225, end=9231, text=""}
-strip_edits	113	{start=9233, end=9242, text=""}
-strip_edits	114	{start=9243, end=9248, text=""}
-strip_edits	115	{start=9263, end=9270, text=""}
-strip_edits	116	{start=9335, end=9340, text=""}
-strip_edits	117	{start=9364, end=9369, text=""}
-strip_edits	118	{start=9398, end=9403, text=""}
-strip_edits	119	{start=9416, end=9421, text=""}
-strip_edits	120	{start=9683, end=9688, text=""}
-strip_edits	121	{start=9739, end=9744, text=""}
-strip_edits	122	{start=9841, end=9849, text=""}
-strip_edits	123	{start=9910, end=9916, text=""}
-strip_edits	124	{start=9967, end=9973, text=""}
-strip_edits	125	{start=10010, end=10016, text=""}
-strip_edits	126	{start=10053, end=10059, text=""}
-strip_edits	127	{start=10099, end=10104, text=""}
-strip_edits	128	{start=10111, end=10115, text=""}
-strip_edits	129	{start=10121, end=10128, text=""}
-strip_edits	130	{start=10136, end=10140, text=""}
-strip_edits	131	{start=10146, end=10153, text=""}
-strip_edits	132	{start=10171, end=10176, text=""}
-strip_edits	133	{start=10207, end=10212, text=""}
-strip_edits	134	{start=10266, end=10272, text=""}
-strip_edits	135	{start=10276, end=10282, text=""}
-strip_edits	136	{start=10300, end=10305, text=""}
-strip_edits	137	{start=10321, end=10326, text=""}
-strip_edits	138	{start=10344, end=10349, text=""}
-strip_edits	139	{start=10379, end=10384, text=""}
-strip_edits	140	{start=10498, end=10503, text=""}
-strip_edits	141	{start=10546, end=10551, text=""}
-strip_edits	142	{start=10618, end=10624, text=""}
-strip_edits	143	{start=10854, end=10862, text=""}
-strip_edits	144	{start=10865, end=10870, text=""}
-strip_edits	145	{start=10873, end=10878, text=""}
-strip_edits	146	{start=10880, end=10886, text=""}
-strip_edits	147	{start=10888, end=10897, text=""}
-strip_edits	148	{start=10898, end=10903, text=""}
-strip_edits	149	{start=10917, end=10922, text=""}
-strip_edits	150	{start=10984, end=10990, text=""}
-strip_edits	151	{start=11079, end=11084, text=""}
-strip_edits	152	{start=11087, end=11092, text=""}
-strip_edits	153	{start=11093, end=11106, text=""}
-strip_edits	154	{start=11110, end=11114, text=""}
-strip_edits	155	{start=11120, end=11129, text=""}
-strip_edits	156	{start=11148, end=11155, text=""}
-strip_edits	157	{start=11189, end=11194, text=""}
-strip_edits	158	{start=11484, end=11489, text=""}
-strip_edits	159	{start=11492, end=11498, text=""}
-strip_edits	160	{start=11499, end=11504, text=""}
-strip_edits	161	{start=11504, end=11532, text=""}
-strip_edits	162	{start=11545, end=11550, text=""}
-strip_edits	163	{start=11577, end=11582, text=""}
-strip_edits	164	{start=11756, end=11765, text=""}
-strip_edits	165	{start=11766, end=11771, text=""}
-strip_edits	166	{start=11780, end=11785, text=""}
-strip_edits	167	{start=12065, end=12070, text=""}
-strip_edits	168	{start=12071, end=12079, text=""}
-strip_edits	169	{start=12276, end=12281, text=""}
-strip_edits	170	{start=12282, end=12290, text=""}
-strip_edits	171	{start=12299, end=12307, text=""}
-strip_edits	172	{start=12320, end=12325, text=""}
-strip_edits	173	{start=12342, end=12347, text=""}
-strip_edits	174	{start=12458, end=12468, text=""}
-strip_edits	175	{start=12471, end=12479, text=""}
-strip_edits	176	{start=12482, end=12490, text=""}
-strip_edits	177	{start=12493, end=12501, text=""}
-strip_edits	178	{start=12504, end=12512, text=""}
-strip_edits	179	{start=12517, end=12522, text=""}
-strip_edits	180	{start=12523, end=12529, text=""}
-strip_edits	181	{start=12631, end=12639, text=""}
-strip_edits	182	{start=12646, end=12654, text=""}
-strip_edits	183	{start=12657, end=12662, text=""}
-strip_edits	184	{start=12665, end=12670, text=""}
-strip_edits	185	{start=12671, end=12679, text=""}
-strip_edits	186	{start=12683, end=12687, text=""}
-strip_edits	187	{start=12693, end=12702, text=""}
-strip_edits	188	{start=12746, end=12752, text=""}
-strip_edits	189	{start=12795, end=12800, text=""}
-strip_edits	190	{start=12905, end=12915, text=""}
-strip_edits	191	{start=12928, end=12938, text=""}
-strip_edits	192	{start=13197, end=13205, text=""}
-strip_edits	193	{start=13223, end=13228, text=""}
-strip_edits	194	{start=13329, end=13337, text=""}
+strip_edits	0	{start=2889, end=2904, text=""}
+strip_edits	1	{start=2905, end=2921, text=""}
+strip_edits	2	{start=2922, end=2939, text=""}
+strip_edits	3	{start=2940, end=3051, text=""}
+strip_edits	4	{start=3069, end=3074, text=""}
+strip_edits	5	{start=3098, end=3103, text=""}
+strip_edits	6	{start=3125, end=3133, text=""}
+strip_edits	7	{start=3233, end=3238, text=""}
+strip_edits	8	{start=3241, end=3246, text=""}
+strip_edits	9	{start=3247, end=3252, text=""}
+strip_edits	10	{start=3252, end=3267, text=""}
+strip_edits	11	{start=3278, end=3283, text=""}
+strip_edits	12	{start=3365, end=3370, text=""}
+strip_edits	13	{start=3373, end=3378, text=""}
+strip_edits	14	{start=3379, end=3384, text=""}
+strip_edits	15	{start=3384, end=3399, text=""}
+strip_edits	16	{start=3479, end=3487, text=""}
+strip_edits	17	{start=3488, end=3493, text=""}
+strip_edits	18	{start=3504, end=3512, text=""}
+strip_edits	19	{start=3902, end=3912, text=""}
+strip_edits	20	{start=3913, end=3920, text=""}
+strip_edits	21	{start=3934, end=3941, text=""}
+strip_edits	22	{start=3993, end=3997, text=""}
+strip_edits	23	{start=4005, end=4012, text=""}
+strip_edits	24	{start=4031, end=4036, text=""}
+strip_edits	25	{start=4054, end=4059, text=""}
+strip_edits	26	{start=4072, end=4077, text=""}
+strip_edits	27	{start=4090, end=4095, text=""}
+strip_edits	28	{start=4108, end=4113, text=""}
+strip_edits	29	{start=4125, end=4130, text=""}
+strip_edits	30	{start=4290, end=4294, text=""}
+strip_edits	31	{start=4388, end=4392, text=""}
+strip_edits	32	{start=4536, end=4540, text=""}
+strip_edits	33	{start=4545, end=4552, text=""}
+strip_edits	34	{start=4556, end=4561, text=""}
+strip_edits	35	{start=4565, end=4570, text=""}
+strip_edits	36	{start=4574, end=4579, text=""}
+strip_edits	37	{start=4583, end=4588, text=""}
+strip_edits	38	{start=4589, end=4600, text=""}
+strip_edits	39	{start=5074, end=5079, text=""}
+strip_edits	40	{start=5083, end=5088, text=""}
+strip_edits	41	{start=5092, end=5097, text=""}
+strip_edits	42	{start=5101, end=5106, text=""}
+strip_edits	43	{start=5110, end=5115, text=""}
+strip_edits	44	{start=5116, end=5121, text=""}
+strip_edits	45	{start=5121, end=5137, text=""}
+strip_edits	46	{start=5690, end=5697, text=""}
+strip_edits	47	{start=5701, end=5706, text=""}
+strip_edits	48	{start=5708, end=5714, text=""}
+strip_edits	49	{start=5716, end=5723, text=""}
+strip_edits	50	{start=5725, end=5731, text=""}
+strip_edits	51	{start=5733, end=5740, text=""}
+strip_edits	52	{start=5741, end=5746, text=""}
+strip_edits	53	{start=5755, end=5760, text=""}
+strip_edits	54	{start=5777, end=5782, text=""}
+strip_edits	55	{start=5826, end=5831, text=""}
+strip_edits	56	{start=5858, end=5863, text=""}
+strip_edits	57	{start=5924, end=5929, text=""}
+strip_edits	58	{start=5991, end=5996, text=""}
+strip_edits	59	{start=6029, end=6034, text=""}
+strip_edits	60	{start=6352, end=6358, text=""}
+strip_edits	61	{start=6361, end=6367, text=""}
+strip_edits	62	{start=6370, end=6376, text=""}
+strip_edits	63	{start=6379, end=6385, text=""}
+strip_edits	64	{start=6386, end=6393, text=""}
+strip_edits	65	{start=6490, end=6496, text=""}
+strip_edits	66	{start=6499, end=6505, text=""}
+strip_edits	67	{start=6506, end=6512, text=""}
+strip_edits	68	{start=6513, end=6563, text=""}
+strip_edits	69	{start=6564, end=6601, text=""}
+strip_edits	70	{start=6612, end=6618, text=""}
+strip_edits	71	{start=6828, end=6833, text=""}
+strip_edits	72	{start=6834, end=6840, text=""}
+strip_edits	73	{start=6840, end=6877, text=""}
+strip_edits	74	{start=7598, end=7604, text=""}
+strip_edits	75	{start=7606, end=7615, text=""}
+strip_edits	76	{start=7618, end=7623, text=""}
+strip_edits	77	{start=7626, end=7631, text=""}
+strip_edits	78	{start=7634, end=7639, text=""}
+strip_edits	79	{start=7645, end=7650, text=""}
+strip_edits	80	{start=7654, end=7659, text=""}
+strip_edits	81	{start=7662, end=7668, text=""}
+strip_edits	82	{start=7671, end=7677, text=""}
+strip_edits	83	{start=7680, end=7686, text=""}
+strip_edits	84	{start=7693, end=7699, text=""}
+strip_edits	85	{start=7704, end=7709, text=""}
+strip_edits	86	{start=7710, end=7715, text=""}
+strip_edits	87	{start=7716, end=7779, text=""}
+strip_edits	88	{start=7780, end=7882, text=""}
+strip_edits	89	{start=7883, end=7903, text=""}
+strip_edits	90	{start=7904, end=7927, text=""}
+strip_edits	91	{start=7941, end=7947, text=""}
+strip_edits	92	{start=7972, end=7978, text=""}
+strip_edits	93	{start=8007, end=8013, text=""}
+strip_edits	94	{start=8042, end=8048, text=""}
+strip_edits	95	{start=8077, end=8083, text=""}
+strip_edits	96	{start=8114, end=8120, text=""}
+strip_edits	97	{start=8151, end=8157, text=""}
+strip_edits	98	{start=8188, end=8194, text=""}
+strip_edits	99	{start=8226, end=8231, text=""}
+strip_edits	100	{start=8289, end=8296, text=""}
+strip_edits	101	{start=8331, end=8336, text=""}
+strip_edits	102	{start=8413, end=8418, text=""}
+strip_edits	103	{start=8451, end=8458, text=""}
+strip_edits	104	{start=8484, end=8490, text=""}
+strip_edits	105	{start=8512, end=8518, text=""}
+strip_edits	106	{start=8547, end=8553, text=""}
+strip_edits	107	{start=8583, end=8589, text=""}
+strip_edits	108	{start=9003, end=9091, text=""}
+strip_edits	109	{start=9189, end=9195, text=""}
+strip_edits	110	{start=9198, end=9203, text=""}
+strip_edits	111	{start=9206, end=9211, text=""}
+strip_edits	112	{start=9213, end=9219, text=""}
+strip_edits	113	{start=9221, end=9230, text=""}
+strip_edits	114	{start=9231, end=9236, text=""}
+strip_edits	115	{start=9251, end=9258, text=""}
+strip_edits	116	{start=9323, end=9328, text=""}
+strip_edits	117	{start=9352, end=9357, text=""}
+strip_edits	118	{start=9386, end=9391, text=""}
+strip_edits	119	{start=9404, end=9409, text=""}
+strip_edits	120	{start=9671, end=9676, text=""}
+strip_edits	121	{start=9727, end=9732, text=""}
+strip_edits	122	{start=9829, end=9837, text=""}
+strip_edits	123	{start=9898, end=9904, text=""}
+strip_edits	124	{start=9955, end=9961, text=""}
+strip_edits	125	{start=9998, end=10004, text=""}
+strip_edits	126	{start=10041, end=10047, text=""}
+strip_edits	127	{start=10087, end=10092, text=""}
+strip_edits	128	{start=10099, end=10103, text=""}
+strip_edits	129	{start=10109, end=10116, text=""}
+strip_edits	130	{start=10124, end=10128, text=""}
+strip_edits	131	{start=10134, end=10141, text=""}
+strip_edits	132	{start=10159, end=10164, text=""}
+strip_edits	133	{start=10195, end=10200, text=""}
+strip_edits	134	{start=10254, end=10260, text=""}
+strip_edits	135	{start=10264, end=10270, text=""}
+strip_edits	136	{start=10288, end=10293, text=""}
+strip_edits	137	{start=10309, end=10314, text=""}
+strip_edits	138	{start=10332, end=10337, text=""}
+strip_edits	139	{start=10367, end=10372, text=""}
+strip_edits	140	{start=10486, end=10491, text=""}
+strip_edits	141	{start=10534, end=10539, text=""}
+strip_edits	142	{start=10606, end=10612, text=""}
+strip_edits	143	{start=10842, end=10850, text=""}
+strip_edits	144	{start=10853, end=10858, text=""}
+strip_edits	145	{start=10861, end=10866, text=""}
+strip_edits	146	{start=10868, end=10874, text=""}
+strip_edits	147	{start=10876, end=10885, text=""}
+strip_edits	148	{start=10886, end=10891, text=""}
+strip_edits	149	{start=10905, end=10910, text=""}
+strip_edits	150	{start=10972, end=10978, text=""}
+strip_edits	151	{start=11067, end=11072, text=""}
+strip_edits	152	{start=11075, end=11080, text=""}
+strip_edits	153	{start=11081, end=11094, text=""}
+strip_edits	154	{start=11098, end=11102, text=""}
+strip_edits	155	{start=11108, end=11117, text=""}
+strip_edits	156	{start=11136, end=11143, text=""}
+strip_edits	157	{start=11177, end=11182, text=""}
+strip_edits	158	{start=11472, end=11477, text=""}
+strip_edits	159	{start=11480, end=11486, text=""}
+strip_edits	160	{start=11487, end=11492, text=""}
+strip_edits	161	{start=11492, end=11520, text=""}
+strip_edits	162	{start=11533, end=11538, text=""}
+strip_edits	163	{start=11565, end=11570, text=""}
+strip_edits	164	{start=11744, end=11753, text=""}
+strip_edits	165	{start=11754, end=11759, text=""}
+strip_edits	166	{start=11768, end=11773, text=""}
+strip_edits	167	{start=12053, end=12058, text=""}
+strip_edits	168	{start=12059, end=12067, text=""}
+strip_edits	169	{start=12264, end=12269, text=""}
+strip_edits	170	{start=12270, end=12278, text=""}
+strip_edits	171	{start=12287, end=12295, text=""}
+strip_edits	172	{start=12308, end=12313, text=""}
+strip_edits	173	{start=12330, end=12335, text=""}
+strip_edits	174	{start=12446, end=12456, text=""}
+strip_edits	175	{start=12459, end=12467, text=""}
+strip_edits	176	{start=12470, end=12478, text=""}
+strip_edits	177	{start=12481, end=12489, text=""}
+strip_edits	178	{start=12492, end=12500, text=""}
+strip_edits	179	{start=12505, end=12510, text=""}
+strip_edits	180	{start=12511, end=12517, text=""}
+strip_edits	181	{start=12619, end=12627, text=""}
+strip_edits	182	{start=12634, end=12642, text=""}
+strip_edits	183	{start=12645, end=12650, text=""}
+strip_edits	184	{start=12653, end=12658, text=""}
+strip_edits	185	{start=12659, end=12667, text=""}
+strip_edits	186	{start=12671, end=12675, text=""}
+strip_edits	187	{start=12681, end=12690, text=""}
+strip_edits	188	{start=12734, end=12740, text=""}
+strip_edits	189	{start=12783, end=12788, text=""}
+strip_edits	190	{start=12893, end=12903, text=""}
+strip_edits	191	{start=12916, end=12926, text=""}
+strip_edits	192	{start=13185, end=13193, text=""}
+strip_edits	193	{start=13211, end=13216, text=""}
+strip_edits	194	{start=13317, end=13325, text=""}
 checked_edits	337
-checked_edits	0	{start=2901, end=2916, text=""}
-checked_edits	1	{start=2917, end=2933, text=""}
-checked_edits	2	{start=2934, end=2951, text=""}
-checked_edits	3	{start=2952, end=3063, text=""}
-checked_edits	4	{start=3081, end=3086, text=""}
-checked_edits	5	{start=3092, end=3092, text=" if (!($kava_is_i64(RASTER_SUB))) $kava_fail(\"kava: type RASTER_SUB: Sub failed (raster.kava, line 50)\");"}
-checked_edits	6	{start=3110, end=3115, text=""}
-checked_edits	7	{start=3120, end=3120, text=" if (!($kava_is_i64(RASTER_HALF))) $kava_fail(\"kava: type RASTER_HALF: Sub failed (raster.kava, line 51)\");"}
-checked_edits	8	{start=3137, end=3145, text=""}
-checked_edits	9	{start=3157, end=3157, text=" if (!(typeof RASTER_FAR === \"number\")) $kava_fail(\"kava: type RASTER_FAR: number failed (raster.kava, line 52)\");"}
-checked_edits	10	{start=3245, end=3250, text=""}
-checked_edits	11	{start=3253, end=3258, text=""}
-checked_edits	12	{start=3259, end=3264, text=""}
-checked_edits	13	{start=3264, end=3279, text=""}
-checked_edits	14	{start=3290, end=3295, text=""}
-checked_edits	15	{start=3313, end=3313, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (raster.kava, line 56)\");"}
-checked_edits	16	{start=3330, end=3336, text="{ const result ="}
-checked_edits	17	{start=3343, end=3343, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 55)\"); return result; }"}
-checked_edits	18	{start=3345, end=3351, text="{ const result ="}
-checked_edits	19	{start=3354, end=3354, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 55)\"); return result; }"}
-checked_edits	20	{start=3377, end=3382, text=""}
-checked_edits	21	{start=3385, end=3390, text=""}
-checked_edits	22	{start=3391, end=3396, text=""}
-checked_edits	23	{start=3396, end=3411, text=""}
-checked_edits	24	{start=3415, end=3421, text="{ const result ="}
-checked_edits	25	{start=3440, end=3440, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 61)\"); return result; }"}
-checked_edits	26	{start=3491, end=3499, text=""}
-checked_edits	27	{start=3500, end=3505, text=""}
-checked_edits	28	{start=3516, end=3524, text=""}
-checked_edits	29	{start=3546, end=3546, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (raster.kava, line 67)\");"}
-checked_edits	30	{start=3568, end=3574, text="{ const result ="}
-checked_edits	31	{start=3584, end=3584, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
-checked_edits	32	{start=3607, end=3613, text="{ const result ="}
-checked_edits	33	{start=3624, end=3624, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
-checked_edits	34	{start=3626, end=3632, text="{ const result ="}
-checked_edits	35	{start=3642, end=3642, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
-checked_edits	36	{start=3914, end=3924, text=""}
-checked_edits	37	{start=3925, end=3932, text=""}
-checked_edits	38	{start=3946, end=3953, text=""}
-checked_edits	39	{start=3959, end=3959, text=" if (!((Array.isArray(subs) && subs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type subs: Sub[] failed (raster.kava, line 78)\");"}
-checked_edits	40	{start=4005, end=4009, text=""}
-checked_edits	41	{start=4017, end=4024, text=""}
-checked_edits	42	{start=4030, end=4030, text=" if (!((Array.isArray(made) && made.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type made: Sub[] failed (raster.kava, line 80)\");"}
-checked_edits	43	{start=4043, end=4048, text=""}
-checked_edits	44	{start=4053, end=4053, text=" if (!($kava_is_i64(first_x))) $kava_fail(\"kava: type first_x: Sub failed (raster.kava, line 81)\");"}
-checked_edits	45	{start=4066, end=4071, text=""}
-checked_edits	46	{start=4076, end=4076, text=" if (!($kava_is_i64(first_y))) $kava_fail(\"kava: type first_y: Sub failed (raster.kava, line 82)\");"}
-checked_edits	47	{start=4084, end=4089, text=""}
-checked_edits	48	{start=4094, end=4094, text=" if (!($kava_is_i64(ax))) $kava_fail(\"kava: type ax: Sub failed (raster.kava, line 83)\");"}
-checked_edits	49	{start=4102, end=4107, text=""}
-checked_edits	50	{start=4112, end=4112, text=" if (!($kava_is_i64(ay))) $kava_fail(\"kava: type ay: Sub failed (raster.kava, line 84)\");"}
-checked_edits	51	{start=4120, end=4125, text=""}
-checked_edits	52	{start=4130, end=4130, text=" if (!($kava_is_i64(bx))) $kava_fail(\"kava: type bx: Sub failed (raster.kava, line 85)\");"}
-checked_edits	53	{start=4137, end=4142, text=""}
-checked_edits	54	{start=4147, end=4147, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (raster.kava, line 86)\");"}
-checked_edits	55	{start=4302, end=4310, text="((v) => (made = $kava_poison(\"kava: made is spent: it was handed over (raster.kava, line 95)\"), v))($kava_live(made))"}
-checked_edits	56	{start=4400, end=4408, text="((v) => (made = $kava_poison(\"kava: made is spent: it was handed over (raster.kava, line 102)\"), v))($kava_live(made))"}
-checked_edits	57	{start=4438, end=4444, text="{ const result ="}
-checked_edits	58	{start=4450, end=4450, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: Sub[] failed (raster.kava, line 77)\"); return result; }"}
-checked_edits	59	{start=4548, end=4552, text=""}
-checked_edits	60	{start=4557, end=4564, text=""}
-checked_edits	61	{start=4568, end=4573, text=""}
-checked_edits	62	{start=4577, end=4582, text=""}
-checked_edits	63	{start=4586, end=4591, text=""}
-checked_edits	64	{start=4595, end=4600, text=""}
-checked_edits	65	{start=4601, end=4612, text=""}
-checked_edits	66	{start=4631, end=4637, text="{ const result ="}
-checked_edits	67	{start=4644, end=4644, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: own Sub[] failed (raster.kava, line 107)\"); return result; }"}
-checked_edits	68	{start=4874, end=4880, text="{ const result ="}
-checked_edits	69	{start=4887, end=4887, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: own Sub[] failed (raster.kava, line 107)\"); return result; }"}
-checked_edits	70	{start=5086, end=5091, text=""}
-checked_edits	71	{start=5095, end=5100, text=""}
-checked_edits	72	{start=5104, end=5109, text=""}
-checked_edits	73	{start=5113, end=5118, text=""}
-checked_edits	74	{start=5122, end=5127, text=""}
-checked_edits	75	{start=5128, end=5133, text=""}
-checked_edits	76	{start=5133, end=5149, text=""}
-checked_edits	77	{start=5153, end=5159, text="{ const result ="}
-checked_edits	78	{start=5228, end=5228, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 128)\"); return result; }"}
-checked_edits	79	{start=5702, end=5709, text=""}
-checked_edits	80	{start=5713, end=5718, text=""}
-checked_edits	81	{start=5720, end=5726, text=""}
-checked_edits	82	{start=5728, end=5735, text=""}
-checked_edits	83	{start=5737, end=5743, text=""}
-checked_edits	84	{start=5745, end=5752, text=""}
-checked_edits	85	{start=5753, end=5758, text=""}
-checked_edits	86	{start=5767, end=5772, text=""}
-checked_edits	87	{start=5777, end=5777, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (raster.kava, line 139)\");"}
-checked_edits	88	{start=5789, end=5794, text=""}
-checked_edits	89	{start=5838, end=5843, text=""}
-checked_edits	90	{start=5859, end=5859, text=" if (!($kava_is_i64(y0))) $kava_fail(\"kava: type y0: Sub failed (raster.kava, line 141)\");"}
-checked_edits	91	{start=5870, end=5875, text=""}
-checked_edits	92	{start=5891, end=5891, text=" if (!($kava_is_i64(dy))) $kava_fail(\"kava: type dy: Sub failed (raster.kava, line 142)\");"}
-checked_edits	93	{start=5936, end=5941, text=""}
-checked_edits	94	{start=5992, end=5992, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: Sub failed (raster.kava, line 144)\");"}
-checked_edits	95	{start=6003, end=6008, text=""}
-checked_edits	96	{start=6031, end=6031, text=" if (!($kava_is_i32(w))) $kava_fail(\"kava: type w: i32 failed (raster.kava, line 145)\");"}
-checked_edits	97	{start=6041, end=6046, text=""}
-checked_edits	98	{start=6051, end=6051, text=" if (!($kava_is_i64(at))) $kava_fail(\"kava: type at: i64 failed (raster.kava, line 146)\");"}
-checked_edits	99	{start=6201, end=6207, text="{ const result ="}
-checked_edits	100	{start=6210, end=6210, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 138)\"); return result; }"}
-checked_edits	101	{start=6364, end=6370, text=""}
-checked_edits	102	{start=6373, end=6379, text=""}
-checked_edits	103	{start=6382, end=6388, text=""}
-checked_edits	104	{start=6391, end=6397, text=""}
-checked_edits	105	{start=6398, end=6405, text=""}
-checked_edits	106	{start=6409, end=6415, text="{ const result ="}
-checked_edits	107	{start=6453, end=6453, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Pixel failed (raster.kava, line 162)\"); return result; }"}
-checked_edits	108	{start=6502, end=6508, text=""}
-checked_edits	109	{start=6511, end=6517, text=""}
-checked_edits	110	{start=6518, end=6524, text=""}
-checked_edits	111	{start=6525, end=6575, text=""}
-checked_edits	112	{start=6576, end=6613, text=""}
-checked_edits	113	{start=6624, end=6630, text=""}
-checked_edits	114	{start=6639, end=6639, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: Byte failed (raster.kava, line 171)\");"}
-checked_edits	115	{start=6641, end=6647, text="{ const result ="}
-checked_edits	116	{start=6666, end=6666, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 167)\"); return result; }"}
-checked_edits	117	{start=6840, end=6845, text=""}
-checked_edits	118	{start=6846, end=6852, text=""}
-checked_edits	119	{start=6852, end=6889, text=""}
-checked_edits	120	{start=6904, end=6910, text="{ const result ="}
-checked_edits	121	{start=6913, end=6913, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
-checked_edits	122	{start=6928, end=6934, text="{ const result ="}
-checked_edits	123	{start=6939, end=6939, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
-checked_edits	124	{start=6941, end=6947, text="{ const result ="}
-checked_edits	125	{start=6950, end=6950, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
-checked_edits	126	{start=7610, end=7616, text=""}
-checked_edits	127	{start=7618, end=7627, text=""}
-checked_edits	128	{start=7630, end=7635, text=""}
-checked_edits	129	{start=7638, end=7643, text=""}
-checked_edits	130	{start=7646, end=7651, text=""}
-checked_edits	131	{start=7657, end=7662, text=""}
-checked_edits	132	{start=7666, end=7671, text=""}
-checked_edits	133	{start=7674, end=7680, text=""}
-checked_edits	134	{start=7683, end=7689, text=""}
-checked_edits	135	{start=7692, end=7698, text=""}
-checked_edits	136	{start=7705, end=7711, text=""}
-checked_edits	137	{start=7716, end=7721, text=""}
-checked_edits	138	{start=7722, end=7727, text=""}
-checked_edits	139	{start=7728, end=7791, text=""}
-checked_edits	140	{start=7792, end=7894, text=""}
-checked_edits	141	{start=7895, end=7915, text=""}
-checked_edits	142	{start=7917, end=7917, text="/* "}
-checked_edits	143	{start=7939, end=7939, text=" */"}
-checked_edits	144	{start=7953, end=7959, text=""}
-checked_edits	145	{start=7974, end=7974, text=" if (!($kava_is_i32(keep))) $kava_fail(\"kava: type keep: Byte failed (raster.kava, line 198)\");"}
-checked_edits	146	{start=7984, end=7990, text=""}
-checked_edits	147	{start=8009, end=8009, text=" if (!($kava_is_i32(sr))) $kava_fail(\"kava: type sr: Byte failed (raster.kava, line 199)\");"}
-checked_edits	148	{start=8019, end=8025, text=""}
-checked_edits	149	{start=8044, end=8044, text=" if (!($kava_is_i32(sg))) $kava_fail(\"kava: type sg: Byte failed (raster.kava, line 200)\");"}
-checked_edits	150	{start=8054, end=8060, text=""}
-checked_edits	151	{start=8079, end=8079, text=" if (!($kava_is_i32(sb))) $kava_fail(\"kava: type sb: Byte failed (raster.kava, line 201)\");"}
-checked_edits	152	{start=8089, end=8095, text=""}
-checked_edits	153	{start=8116, end=8116, text=" if (!($kava_is_i32(sa))) $kava_fail(\"kava: type sa: Byte failed (raster.kava, line 202)\");"}
-checked_edits	154	{start=8126, end=8132, text=""}
-checked_edits	155	{start=8153, end=8153, text=" if (!($kava_is_i32(ar))) $kava_fail(\"kava: type ar: Byte failed (raster.kava, line 203)\");"}
-checked_edits	156	{start=8163, end=8169, text=""}
-checked_edits	157	{start=8190, end=8190, text=" if (!($kava_is_i32(ag))) $kava_fail(\"kava: type ag: Byte failed (raster.kava, line 204)\");"}
-checked_edits	158	{start=8200, end=8206, text=""}
-checked_edits	159	{start=8227, end=8227, text=" if (!($kava_is_i32(ab))) $kava_fail(\"kava: type ab: Byte failed (raster.kava, line 205)\");"}
-checked_edits	160	{start=8238, end=8243, text=""}
-checked_edits	161	{start=8252, end=8252, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (raster.kava, line 206)\");"}
-checked_edits	162	{start=8301, end=8308, text=""}
-checked_edits	163	{start=8330, end=8330, text=" if (!($kava_is_i32(solid))) $kava_fail(\"kava: type solid: Pixel failed (raster.kava, line 208)\");"}
-checked_edits	164	{start=8343, end=8348, text=""}
-checked_edits	165	{start=8425, end=8430, text=""}
-checked_edits	166	{start=8463, end=8470, text=""}
-checked_edits	167	{start=8485, end=8485, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: Pixel failed (raster.kava, line 213)\");"}
-checked_edits	168	{start=8496, end=8502, text=""}
-checked_edits	169	{start=8513, end=8513, text=" if (!($kava_is_i32(dr))) $kava_fail(\"kava: type dr: Byte failed (raster.kava, line 214)\");"}
-checked_edits	170	{start=8524, end=8530, text=""}
-checked_edits	171	{start=8548, end=8548, text=" if (!($kava_is_i32(dg))) $kava_fail(\"kava: type dg: Byte failed (raster.kava, line 215)\");"}
-checked_edits	172	{start=8559, end=8565, text=""}
-checked_edits	173	{start=8584, end=8584, text=" if (!($kava_is_i32(db))) $kava_fail(\"kava: type db: Byte failed (raster.kava, line 216)\");"}
-checked_edits	174	{start=8595, end=8601, text=""}
-checked_edits	175	{start=8620, end=8620, text=" if (!($kava_is_i32(da))) $kava_fail(\"kava: type da: Byte failed (raster.kava, line 217)\");"}
-checked_edits	176	{start=8393, end=8399, text="{ const result ="}
-checked_edits	177	{start=8410, end=8410, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 192)\"); return result; }"}
-checked_edits	178	{start=8916, end=8922, text="{ const result ="}
-checked_edits	179	{start=8933, end=8933, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 192)\"); return result; }"}
-checked_edits	180	{start=9015, end=9029, text="function $kava_size_span_fill"}
-checked_edits	181	{start=9201, end=9207, text=""}
-checked_edits	182	{start=9210, end=9215, text=""}
-checked_edits	183	{start=9218, end=9223, text=""}
-checked_edits	184	{start=9225, end=9231, text=""}
-checked_edits	185	{start=9233, end=9242, text=""}
-checked_edits	186	{start=9243, end=9248, text=""}
-checked_edits	187	{start=9263, end=9270, text=""}
-checked_edits	188	{start=9291, end=9291, text=" if (!((Array.isArray(edges) && edges.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type edges: Sub[] failed (raster.kava, line 234)\");"}
-checked_edits	189	{start=9335, end=9340, text=""}
-checked_edits	190	{start=9352, end=9352, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: Sub failed (raster.kava, line 236)\");"}
-checked_edits	191	{start=9364, end=9369, text=""}
-checked_edits	192	{start=9387, end=9387, text=" if (!($kava_is_i64(bottom))) $kava_fail(\"kava: type bottom: Sub failed (raster.kava, line 237)\");"}
-checked_edits	193	{start=9398, end=9403, text=""}
-checked_edits	194	{start=9408, end=9408, text=" if (!($kava_is_i64(field))) $kava_fail(\"kava: type field: i64 failed (raster.kava, line 238)\");"}
-checked_edits	195	{start=9416, end=9421, text=""}
-checked_edits	196	{start=9426, end=9426, text=" if (!($kava_is_i64(et))) $kava_fail(\"kava: type et: Sub failed (raster.kava, line 239)\");"}
-checked_edits	197	{start=9683, end=9688, text=""}
-checked_edits	198	{start=9731, end=9731, text=" if (!($kava_is_i64(y0))) $kava_fail(\"kava: type y0: i64 failed (raster.kava, line 249)\");"}
-checked_edits	199	{start=9739, end=9744, text=""}
-checked_edits	200	{start=9790, end=9790, text=" if (!($kava_is_i64(y1))) $kava_fail(\"kava: type y1: i64 failed (raster.kava, line 250)\");"}
-checked_edits	201	{start=9841, end=9849, text=""}
-checked_edits	202	{start=9874, end=9874, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (raster.kava, line 253)\");"}
-checked_edits	203	{start=9910, end=9916, text=""}
-checked_edits	204	{start=9958, end=9958, text=" if (!($kava_is_i32(alpha))) $kava_fail(\"kava: type alpha: Byte failed (raster.kava, line 255)\");"}
-checked_edits	205	{start=9967, end=9973, text=""}
-checked_edits	206	{start=10001, end=10001, text=" if (!($kava_is_i32(r))) $kava_fail(\"kava: type r: Byte failed (raster.kava, line 256)\");"}
-checked_edits	207	{start=10010, end=10016, text=""}
-checked_edits	208	{start=10044, end=10044, text=" if (!($kava_is_i32(g))) $kava_fail(\"kava: type g: Byte failed (raster.kava, line 257)\");"}
-checked_edits	209	{start=10053, end=10059, text=""}
-checked_edits	210	{start=10087, end=10087, text=" if (!($kava_is_i32(b))) $kava_fail(\"kava: type b: Byte failed (raster.kava, line 258)\");"}
-checked_edits	211	{start=10099, end=10104, text=""}
-checked_edits	212	{start=10109, end=10109, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (raster.kava, line 259)\");"}
-checked_edits	213	{start=10111, end=10115, text=""}
-checked_edits	214	{start=10121, end=10128, text=""}
-checked_edits	215	{start=10134, end=10134, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: Sub[] failed (raster.kava, line 260)\");"}
-checked_edits	216	{start=10136, end=10140, text=""}
-checked_edits	217	{start=10146, end=10153, text=""}
-checked_edits	218	{start=10159, end=10159, text=" if (!((Array.isArray(ws) && ws.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ws: i32[] failed (raster.kava, line 261)\");"}
-checked_edits	219	{start=10171, end=10176, text=""}
-checked_edits	220	{start=10207, end=10212, text=""}
-checked_edits	221	{start=10266, end=10272, text=""}
-checked_edits	222	{start=10276, end=10282, text=""}
-checked_edits	223	{start=10286, end=10286, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (raster.kava, line 263)\");"}
-checked_edits	224	{start=10300, end=10305, text=""}
-checked_edits	225	{start=10310, end=10310, text=" if (!($kava_is_i32(winding))) $kava_fail(\"kava: type winding: i32 failed (raster.kava, line 264)\");"}
-checked_edits	226	{start=10321, end=10326, text=""}
-checked_edits	227	{start=10331, end=10331, text=" if (!($kava_is_i64(from))) $kava_fail(\"kava: type from: Sub failed (raster.kava, line 265)\");"}
-checked_edits	228	{start=10344, end=10349, text=""}
-checked_edits	229	{start=10379, end=10384, text=""}
-checked_edits	230	{start=10393, end=10393, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: Sub failed (raster.kava, line 267)\");"}
-checked_edits	231	{start=10498, end=10503, text=""}
-checked_edits	232	{start=10511, end=10511, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: Sub failed (raster.kava, line 270)\");"}
-checked_edits	233	{start=10546, end=10551, text=""}
-checked_edits	234	{start=10556, end=10556, text=" if (!($kava_is_i64(x1))) $kava_fail(\"kava: type x1: Sub failed (raster.kava, line 272)\");"}
-checked_edits	235	{start=10618, end=10624, text=""}
-checked_edits	236	{start=9317, end=9323, text="{ const result ="}
-checked_edits	237	{start=9326, end=9326, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
-checked_edits	238	{start=9888, end=9894, text="{ const result ="}
-checked_edits	239	{start=9897, end=9897, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
-checked_edits	240	{start=10716, end=10722, text="{ const result ="}
-checked_edits	241	{start=10730, end=10730, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
-checked_edits	242	{start=10854, end=10862, text=""}
-checked_edits	243	{start=10865, end=10870, text=""}
-checked_edits	244	{start=10873, end=10878, text=""}
-checked_edits	245	{start=10880, end=10886, text=""}
-checked_edits	246	{start=10888, end=10897, text=""}
-checked_edits	247	{start=10898, end=10903, text=""}
-checked_edits	248	{start=10917, end=10922, text=""}
-checked_edits	249	{start=10927, end=10927, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (raster.kava, line 286)\");"}
-checked_edits	250	{start=10984, end=10990, text=""}
-checked_edits	251	{start=10996, end=11002, text="{ const result ="}
-checked_edits	252	{start=11010, end=11010, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 285)\"); return result; }"}
-checked_edits	253	{start=11079, end=11084, text=""}
-checked_edits	254	{start=11087, end=11092, text=""}
-checked_edits	255	{start=11093, end=11106, text=""}
-checked_edits	256	{start=11110, end=11114, text=""}
-checked_edits	257	{start=11120, end=11129, text=""}
-checked_edits	258	{start=11135, end=11135, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: Pixel[] failed (raster.kava, line 293)\");"}
-checked_edits	259	{start=11148, end=11155, text=""}
-checked_edits	260	{start=11177, end=11177, text=" if (!($kava_is_i32(black))) $kava_fail(\"kava: type black: Pixel failed (raster.kava, line 294)\");"}
-checked_edits	261	{start=11189, end=11194, text=""}
-checked_edits	262	{start=11233, end=11239, text="{ const result ="}
-checked_edits	263	{start=11243, end=11243, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: own Pixel[] failed (raster.kava, line 292)\"); return result; }"}
-checked_edits	264	{start=11484, end=11489, text=""}
-checked_edits	265	{start=11492, end=11498, text=""}
-checked_edits	266	{start=11499, end=11504, text=""}
-checked_edits	267	{start=11504, end=11532, text=""}
-checked_edits	268	{start=11545, end=11550, text=""}
-checked_edits	269	{start=11568, end=11568, text=" if (!($kava_is_i32(low))) $kava_fail(\"kava: type low: i32 failed (raster.kava, line 303)\");"}
-checked_edits	270	{start=11577, end=11582, text=""}
-checked_edits	271	{start=11617, end=11617, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (raster.kava, line 304)\");"}
-checked_edits	272	{start=11619, end=11625, text="{ const result ="}
-checked_edits	273	{start=11672, end=11672, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 302)\"); return result; }"}
-checked_edits	274	{start=11756, end=11765, text=""}
-checked_edits	275	{start=11766, end=11771, text=""}
-checked_edits	276	{start=11780, end=11785, text=""}
-checked_edits	277	{start=11799, end=11799, text=" if (!($kava_is_i64(h))) $kava_fail(\"kava: type h: i64 failed (raster.kava, line 310)\");"}
-checked_edits	278	{start=11962, end=11968, text="{ const result ="}
-checked_edits	279	{start=11971, end=11971, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 309)\"); return result; }"}
-checked_edits	280	{start=12065, end=12070, text=""}
-checked_edits	281	{start=12071, end=12079, text=""}
-checked_edits	282	{start=12095, end=12101, text="{ const result ="}
-checked_edits	283	{start=12109, end=12109, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	284	{start=12125, end=12131, text="{ const result ="}
-checked_edits	285	{start=12136, end=12136, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	286	{start=12152, end=12158, text="{ const result ="}
-checked_edits	287	{start=12163, end=12163, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	288	{start=12179, end=12185, text="{ const result ="}
-checked_edits	289	{start=12190, end=12190, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	290	{start=12206, end=12212, text="{ const result ="}
-checked_edits	291	{start=12217, end=12217, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	292	{start=12233, end=12239, text="{ const result ="}
-checked_edits	293	{start=12244, end=12244, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	294	{start=12246, end=12252, text="{ const result ="}
-checked_edits	295	{start=12257, end=12257, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
-checked_edits	296	{start=12276, end=12281, text=""}
-checked_edits	297	{start=12282, end=12290, text=""}
-checked_edits	298	{start=12299, end=12307, text=""}
-checked_edits	299	{start=12313, end=12313, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (raster.kava, line 332)\");"}
-checked_edits	300	{start=12320, end=12325, text=""}
-checked_edits	301	{start=12330, end=12330, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (raster.kava, line 333)\");"}
-checked_edits	302	{start=12342, end=12347, text=""}
-checked_edits	303	{start=12423, end=12429, text="{ const result ="}
-checked_edits	304	{start=12432, end=12432, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 331)\"); return result; }"}
-checked_edits	305	{start=12458, end=12468, text=""}
-checked_edits	306	{start=12471, end=12479, text=""}
-checked_edits	307	{start=12482, end=12490, text=""}
-checked_edits	308	{start=12493, end=12501, text=""}
-checked_edits	309	{start=12504, end=12512, text=""}
-checked_edits	310	{start=12517, end=12522, text=""}
-checked_edits	311	{start=12523, end=12529, text=""}
-checked_edits	312	{start=12533, end=12539, text="{ const result ="}
-checked_edits	313	{start=12607, end=12607, text=" if (!(($kava_is_record(result, [\"pts\", \"r\", \"g\", \"b\", \"a\", \"add\", \"layer\", \"depth\"]) && (Array.isArray(result.pts) && result.pts.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof result.r === \"number\" && typeof result.g === \"number\" && typeof result.b === \"number\" && typeof result.a === \"number\" && $kava_is_i32(result.add) && $kava_is_i32(result.layer) && typeof result.depth === \"number\"))) $kava_fail(\"kava: type result: Poly failed (raster.kava, line 341)\"); return result; }"}
-checked_edits	314	{start=12631, end=12639, text=""}
-checked_edits	315	{start=12646, end=12654, text=""}
-checked_edits	316	{start=12657, end=12662, text=""}
-checked_edits	317	{start=12665, end=12670, text=""}
-checked_edits	318	{start=12671, end=12679, text=""}
-checked_edits	319	{start=12683, end=12687, text=""}
-checked_edits	320	{start=12693, end=12702, text=""}
-checked_edits	321	{start=12724, end=12724, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: Pixel[] failed (raster.kava, line 346)\");"}
-checked_edits	322	{start=12746, end=12752, text=""}
-checked_edits	323	{start=12795, end=12800, text="$kava_lend("}
-checked_edits	324	{start=12802, end=12802, text=", \"kava: lent px failed: it was written (raster.kava, line 348)\")"}
-checked_edits	325	{start=12758, end=12764, text="{ const result ="}
-checked_edits	326	{start=12805, end=12805, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 345)\"); return result; }"}
-checked_edits	327	{start=12905, end=12915, text=""}
-checked_edits	328	{start=12928, end=12938, text=""}
-checked_edits	329	{start=12944, end=12944, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (raster.kava, line 353)\");"}
-checked_edits	330	{start=13197, end=13205, text=""}
-checked_edits	331	{start=13211, end=13211, text=" if (!((Array.isArray(four) && four.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"pts\", \"r\", \"g\", \"b\", \"a\", \"add\", \"layer\", \"depth\"]) && (Array.isArray($kava_item_1.pts) && $kava_item_1.pts.every(($kava_item_2) => typeof $kava_item_2 === \"number\")) && typeof $kava_item_1.r === \"number\" && typeof $kava_item_1.g === \"number\" && typeof $kava_item_1.b === \"number\" && typeof $kava_item_1.a === \"number\" && $kava_is_i32($kava_item_1.add) && $kava_is_i32($kava_item_1.layer) && typeof $kava_item_1.depth === \"number\"))))) $kava_fail(\"kava: type four: Poly[] failed (raster.kava, line 356)\");"}
-checked_edits	332	{start=13223, end=13228, text=""}
-checked_edits	333	{start=13329, end=13337, text=""}
-checked_edits	334	{start=13418, end=13418, text=" if (!(typeof n === \"string\")) $kava_fail(\"kava: type n: string failed (raster.kava, line 359)\");"}
-checked_edits	335	{start=13722, end=13728, text="{ const result ="}
-checked_edits	336	{start=13733, end=13733, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (raster.kava, line 352)\"); return result; }"}
+checked_edits	0	{start=2889, end=2904, text=""}
+checked_edits	1	{start=2905, end=2921, text=""}
+checked_edits	2	{start=2922, end=2939, text=""}
+checked_edits	3	{start=2940, end=3051, text=""}
+checked_edits	4	{start=3069, end=3074, text=""}
+checked_edits	5	{start=3080, end=3080, text=" if (!($kava_is_i64(RASTER_SUB))) $kava_fail(\"kava: type RASTER_SUB: Sub failed (raster.kava, line 50)\");"}
+checked_edits	6	{start=3098, end=3103, text=""}
+checked_edits	7	{start=3108, end=3108, text=" if (!($kava_is_i64(RASTER_HALF))) $kava_fail(\"kava: type RASTER_HALF: Sub failed (raster.kava, line 51)\");"}
+checked_edits	8	{start=3125, end=3133, text=""}
+checked_edits	9	{start=3145, end=3145, text=" if (!(typeof RASTER_FAR === \"number\")) $kava_fail(\"kava: type RASTER_FAR: number failed (raster.kava, line 52)\");"}
+checked_edits	10	{start=3233, end=3238, text=""}
+checked_edits	11	{start=3241, end=3246, text=""}
+checked_edits	12	{start=3247, end=3252, text=""}
+checked_edits	13	{start=3252, end=3267, text=""}
+checked_edits	14	{start=3278, end=3283, text=""}
+checked_edits	15	{start=3301, end=3301, text=" if (!($kava_is_i64(q))) $kava_fail(\"kava: type q: i64 failed (raster.kava, line 56)\");"}
+checked_edits	16	{start=3318, end=3324, text="{ const result ="}
+checked_edits	17	{start=3331, end=3331, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 55)\"); return result; }"}
+checked_edits	18	{start=3333, end=3339, text="{ const result ="}
+checked_edits	19	{start=3342, end=3342, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 55)\"); return result; }"}
+checked_edits	20	{start=3365, end=3370, text=""}
+checked_edits	21	{start=3373, end=3378, text=""}
+checked_edits	22	{start=3379, end=3384, text=""}
+checked_edits	23	{start=3384, end=3399, text=""}
+checked_edits	24	{start=3403, end=3409, text="{ const result ="}
+checked_edits	25	{start=3428, end=3428, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 61)\"); return result; }"}
+checked_edits	26	{start=3479, end=3487, text=""}
+checked_edits	27	{start=3488, end=3493, text=""}
+checked_edits	28	{start=3504, end=3512, text=""}
+checked_edits	29	{start=3534, end=3534, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (raster.kava, line 67)\");"}
+checked_edits	30	{start=3556, end=3562, text="{ const result ="}
+checked_edits	31	{start=3572, end=3572, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
+checked_edits	32	{start=3595, end=3601, text="{ const result ="}
+checked_edits	33	{start=3612, end=3612, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
+checked_edits	34	{start=3614, end=3620, text="{ const result ="}
+checked_edits	35	{start=3630, end=3630, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 66)\"); return result; }"}
+checked_edits	36	{start=3902, end=3912, text=""}
+checked_edits	37	{start=3913, end=3920, text=""}
+checked_edits	38	{start=3934, end=3941, text=""}
+checked_edits	39	{start=3947, end=3947, text=" if (!((Array.isArray(subs) && subs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type subs: Sub[] failed (raster.kava, line 78)\");"}
+checked_edits	40	{start=3993, end=3997, text=""}
+checked_edits	41	{start=4005, end=4012, text=""}
+checked_edits	42	{start=4018, end=4018, text=" if (!((Array.isArray(made) && made.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type made: Sub[] failed (raster.kava, line 80)\");"}
+checked_edits	43	{start=4031, end=4036, text=""}
+checked_edits	44	{start=4041, end=4041, text=" if (!($kava_is_i64(first_x))) $kava_fail(\"kava: type first_x: Sub failed (raster.kava, line 81)\");"}
+checked_edits	45	{start=4054, end=4059, text=""}
+checked_edits	46	{start=4064, end=4064, text=" if (!($kava_is_i64(first_y))) $kava_fail(\"kava: type first_y: Sub failed (raster.kava, line 82)\");"}
+checked_edits	47	{start=4072, end=4077, text=""}
+checked_edits	48	{start=4082, end=4082, text=" if (!($kava_is_i64(ax))) $kava_fail(\"kava: type ax: Sub failed (raster.kava, line 83)\");"}
+checked_edits	49	{start=4090, end=4095, text=""}
+checked_edits	50	{start=4100, end=4100, text=" if (!($kava_is_i64(ay))) $kava_fail(\"kava: type ay: Sub failed (raster.kava, line 84)\");"}
+checked_edits	51	{start=4108, end=4113, text=""}
+checked_edits	52	{start=4118, end=4118, text=" if (!($kava_is_i64(bx))) $kava_fail(\"kava: type bx: Sub failed (raster.kava, line 85)\");"}
+checked_edits	53	{start=4125, end=4130, text=""}
+checked_edits	54	{start=4135, end=4135, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (raster.kava, line 86)\");"}
+checked_edits	55	{start=4290, end=4298, text="((v) => (made = $kava_poison(\"kava: made is spent: it was handed over (raster.kava, line 95)\"), v))($kava_live(made))"}
+checked_edits	56	{start=4388, end=4396, text="((v) => (made = $kava_poison(\"kava: made is spent: it was handed over (raster.kava, line 102)\"), v))($kava_live(made))"}
+checked_edits	57	{start=4426, end=4432, text="{ const result ="}
+checked_edits	58	{start=4438, end=4438, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: Sub[] failed (raster.kava, line 77)\"); return result; }"}
+checked_edits	59	{start=4536, end=4540, text=""}
+checked_edits	60	{start=4545, end=4552, text=""}
+checked_edits	61	{start=4556, end=4561, text=""}
+checked_edits	62	{start=4565, end=4570, text=""}
+checked_edits	63	{start=4574, end=4579, text=""}
+checked_edits	64	{start=4583, end=4588, text=""}
+checked_edits	65	{start=4589, end=4600, text=""}
+checked_edits	66	{start=4619, end=4625, text="{ const result ="}
+checked_edits	67	{start=4632, end=4632, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: own Sub[] failed (raster.kava, line 107)\"); return result; }"}
+checked_edits	68	{start=4862, end=4868, text="{ const result ="}
+checked_edits	69	{start=4875, end=4875, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: own Sub[] failed (raster.kava, line 107)\"); return result; }"}
+checked_edits	70	{start=5074, end=5079, text=""}
+checked_edits	71	{start=5083, end=5088, text=""}
+checked_edits	72	{start=5092, end=5097, text=""}
+checked_edits	73	{start=5101, end=5106, text=""}
+checked_edits	74	{start=5110, end=5115, text=""}
+checked_edits	75	{start=5116, end=5121, text=""}
+checked_edits	76	{start=5121, end=5137, text=""}
+checked_edits	77	{start=5141, end=5147, text="{ const result ="}
+checked_edits	78	{start=5216, end=5216, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: Sub failed (raster.kava, line 128)\"); return result; }"}
+checked_edits	79	{start=5690, end=5697, text=""}
+checked_edits	80	{start=5701, end=5706, text=""}
+checked_edits	81	{start=5708, end=5714, text=""}
+checked_edits	82	{start=5716, end=5723, text=""}
+checked_edits	83	{start=5725, end=5731, text=""}
+checked_edits	84	{start=5733, end=5740, text=""}
+checked_edits	85	{start=5741, end=5746, text=""}
+checked_edits	86	{start=5755, end=5760, text=""}
+checked_edits	87	{start=5765, end=5765, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (raster.kava, line 139)\");"}
+checked_edits	88	{start=5777, end=5782, text=""}
+checked_edits	89	{start=5826, end=5831, text=""}
+checked_edits	90	{start=5847, end=5847, text=" if (!($kava_is_i64(y0))) $kava_fail(\"kava: type y0: Sub failed (raster.kava, line 141)\");"}
+checked_edits	91	{start=5858, end=5863, text=""}
+checked_edits	92	{start=5879, end=5879, text=" if (!($kava_is_i64(dy))) $kava_fail(\"kava: type dy: Sub failed (raster.kava, line 142)\");"}
+checked_edits	93	{start=5924, end=5929, text=""}
+checked_edits	94	{start=5980, end=5980, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: Sub failed (raster.kava, line 144)\");"}
+checked_edits	95	{start=5991, end=5996, text=""}
+checked_edits	96	{start=6019, end=6019, text=" if (!($kava_is_i32(w))) $kava_fail(\"kava: type w: i32 failed (raster.kava, line 145)\");"}
+checked_edits	97	{start=6029, end=6034, text=""}
+checked_edits	98	{start=6039, end=6039, text=" if (!($kava_is_i64(at))) $kava_fail(\"kava: type at: i64 failed (raster.kava, line 146)\");"}
+checked_edits	99	{start=6189, end=6195, text="{ const result ="}
+checked_edits	100	{start=6198, end=6198, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 138)\"); return result; }"}
+checked_edits	101	{start=6352, end=6358, text=""}
+checked_edits	102	{start=6361, end=6367, text=""}
+checked_edits	103	{start=6370, end=6376, text=""}
+checked_edits	104	{start=6379, end=6385, text=""}
+checked_edits	105	{start=6386, end=6393, text=""}
+checked_edits	106	{start=6397, end=6403, text="{ const result ="}
+checked_edits	107	{start=6441, end=6441, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Pixel failed (raster.kava, line 162)\"); return result; }"}
+checked_edits	108	{start=6490, end=6496, text=""}
+checked_edits	109	{start=6499, end=6505, text=""}
+checked_edits	110	{start=6506, end=6512, text=""}
+checked_edits	111	{start=6513, end=6563, text=""}
+checked_edits	112	{start=6564, end=6601, text=""}
+checked_edits	113	{start=6612, end=6618, text=""}
+checked_edits	114	{start=6627, end=6627, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: Byte failed (raster.kava, line 171)\");"}
+checked_edits	115	{start=6629, end=6635, text="{ const result ="}
+checked_edits	116	{start=6654, end=6654, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 167)\"); return result; }"}
+checked_edits	117	{start=6828, end=6833, text=""}
+checked_edits	118	{start=6834, end=6840, text=""}
+checked_edits	119	{start=6840, end=6877, text=""}
+checked_edits	120	{start=6892, end=6898, text="{ const result ="}
+checked_edits	121	{start=6901, end=6901, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
+checked_edits	122	{start=6916, end=6922, text="{ const result ="}
+checked_edits	123	{start=6927, end=6927, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
+checked_edits	124	{start=6929, end=6935, text="{ const result ="}
+checked_edits	125	{start=6938, end=6938, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Byte failed (raster.kava, line 177)\"); return result; }"}
+checked_edits	126	{start=7598, end=7604, text=""}
+checked_edits	127	{start=7606, end=7615, text=""}
+checked_edits	128	{start=7618, end=7623, text=""}
+checked_edits	129	{start=7626, end=7631, text=""}
+checked_edits	130	{start=7634, end=7639, text=""}
+checked_edits	131	{start=7645, end=7650, text=""}
+checked_edits	132	{start=7654, end=7659, text=""}
+checked_edits	133	{start=7662, end=7668, text=""}
+checked_edits	134	{start=7671, end=7677, text=""}
+checked_edits	135	{start=7680, end=7686, text=""}
+checked_edits	136	{start=7693, end=7699, text=""}
+checked_edits	137	{start=7704, end=7709, text=""}
+checked_edits	138	{start=7710, end=7715, text=""}
+checked_edits	139	{start=7716, end=7779, text=""}
+checked_edits	140	{start=7780, end=7882, text=""}
+checked_edits	141	{start=7883, end=7903, text=""}
+checked_edits	142	{start=7905, end=7905, text="/* "}
+checked_edits	143	{start=7927, end=7927, text=" */"}
+checked_edits	144	{start=7941, end=7947, text=""}
+checked_edits	145	{start=7962, end=7962, text=" if (!($kava_is_i32(keep))) $kava_fail(\"kava: type keep: Byte failed (raster.kava, line 198)\");"}
+checked_edits	146	{start=7972, end=7978, text=""}
+checked_edits	147	{start=7997, end=7997, text=" if (!($kava_is_i32(sr))) $kava_fail(\"kava: type sr: Byte failed (raster.kava, line 199)\");"}
+checked_edits	148	{start=8007, end=8013, text=""}
+checked_edits	149	{start=8032, end=8032, text=" if (!($kava_is_i32(sg))) $kava_fail(\"kava: type sg: Byte failed (raster.kava, line 200)\");"}
+checked_edits	150	{start=8042, end=8048, text=""}
+checked_edits	151	{start=8067, end=8067, text=" if (!($kava_is_i32(sb))) $kava_fail(\"kava: type sb: Byte failed (raster.kava, line 201)\");"}
+checked_edits	152	{start=8077, end=8083, text=""}
+checked_edits	153	{start=8104, end=8104, text=" if (!($kava_is_i32(sa))) $kava_fail(\"kava: type sa: Byte failed (raster.kava, line 202)\");"}
+checked_edits	154	{start=8114, end=8120, text=""}
+checked_edits	155	{start=8141, end=8141, text=" if (!($kava_is_i32(ar))) $kava_fail(\"kava: type ar: Byte failed (raster.kava, line 203)\");"}
+checked_edits	156	{start=8151, end=8157, text=""}
+checked_edits	157	{start=8178, end=8178, text=" if (!($kava_is_i32(ag))) $kava_fail(\"kava: type ag: Byte failed (raster.kava, line 204)\");"}
+checked_edits	158	{start=8188, end=8194, text=""}
+checked_edits	159	{start=8215, end=8215, text=" if (!($kava_is_i32(ab))) $kava_fail(\"kava: type ab: Byte failed (raster.kava, line 205)\");"}
+checked_edits	160	{start=8226, end=8231, text=""}
+checked_edits	161	{start=8240, end=8240, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (raster.kava, line 206)\");"}
+checked_edits	162	{start=8289, end=8296, text=""}
+checked_edits	163	{start=8318, end=8318, text=" if (!($kava_is_i32(solid))) $kava_fail(\"kava: type solid: Pixel failed (raster.kava, line 208)\");"}
+checked_edits	164	{start=8331, end=8336, text=""}
+checked_edits	165	{start=8413, end=8418, text=""}
+checked_edits	166	{start=8451, end=8458, text=""}
+checked_edits	167	{start=8473, end=8473, text=" if (!($kava_is_i32(d))) $kava_fail(\"kava: type d: Pixel failed (raster.kava, line 213)\");"}
+checked_edits	168	{start=8484, end=8490, text=""}
+checked_edits	169	{start=8501, end=8501, text=" if (!($kava_is_i32(dr))) $kava_fail(\"kava: type dr: Byte failed (raster.kava, line 214)\");"}
+checked_edits	170	{start=8512, end=8518, text=""}
+checked_edits	171	{start=8536, end=8536, text=" if (!($kava_is_i32(dg))) $kava_fail(\"kava: type dg: Byte failed (raster.kava, line 215)\");"}
+checked_edits	172	{start=8547, end=8553, text=""}
+checked_edits	173	{start=8572, end=8572, text=" if (!($kava_is_i32(db))) $kava_fail(\"kava: type db: Byte failed (raster.kava, line 216)\");"}
+checked_edits	174	{start=8583, end=8589, text=""}
+checked_edits	175	{start=8608, end=8608, text=" if (!($kava_is_i32(da))) $kava_fail(\"kava: type da: Byte failed (raster.kava, line 217)\");"}
+checked_edits	176	{start=8381, end=8387, text="{ const result ="}
+checked_edits	177	{start=8398, end=8398, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 192)\"); return result; }"}
+checked_edits	178	{start=8904, end=8910, text="{ const result ="}
+checked_edits	179	{start=8921, end=8921, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 192)\"); return result; }"}
+checked_edits	180	{start=9003, end=9017, text="function $kava_size_span_fill"}
+checked_edits	181	{start=9189, end=9195, text=""}
+checked_edits	182	{start=9198, end=9203, text=""}
+checked_edits	183	{start=9206, end=9211, text=""}
+checked_edits	184	{start=9213, end=9219, text=""}
+checked_edits	185	{start=9221, end=9230, text=""}
+checked_edits	186	{start=9231, end=9236, text=""}
+checked_edits	187	{start=9251, end=9258, text=""}
+checked_edits	188	{start=9279, end=9279, text=" if (!((Array.isArray(edges) && edges.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type edges: Sub[] failed (raster.kava, line 234)\");"}
+checked_edits	189	{start=9323, end=9328, text=""}
+checked_edits	190	{start=9340, end=9340, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: Sub failed (raster.kava, line 236)\");"}
+checked_edits	191	{start=9352, end=9357, text=""}
+checked_edits	192	{start=9375, end=9375, text=" if (!($kava_is_i64(bottom))) $kava_fail(\"kava: type bottom: Sub failed (raster.kava, line 237)\");"}
+checked_edits	193	{start=9386, end=9391, text=""}
+checked_edits	194	{start=9396, end=9396, text=" if (!($kava_is_i64(field))) $kava_fail(\"kava: type field: i64 failed (raster.kava, line 238)\");"}
+checked_edits	195	{start=9404, end=9409, text=""}
+checked_edits	196	{start=9414, end=9414, text=" if (!($kava_is_i64(et))) $kava_fail(\"kava: type et: Sub failed (raster.kava, line 239)\");"}
+checked_edits	197	{start=9671, end=9676, text=""}
+checked_edits	198	{start=9719, end=9719, text=" if (!($kava_is_i64(y0))) $kava_fail(\"kava: type y0: i64 failed (raster.kava, line 249)\");"}
+checked_edits	199	{start=9727, end=9732, text=""}
+checked_edits	200	{start=9778, end=9778, text=" if (!($kava_is_i64(y1))) $kava_fail(\"kava: type y1: i64 failed (raster.kava, line 250)\");"}
+checked_edits	201	{start=9829, end=9837, text=""}
+checked_edits	202	{start=9862, end=9862, text=" if (!(typeof a === \"number\")) $kava_fail(\"kava: type a: number failed (raster.kava, line 253)\");"}
+checked_edits	203	{start=9898, end=9904, text=""}
+checked_edits	204	{start=9946, end=9946, text=" if (!($kava_is_i32(alpha))) $kava_fail(\"kava: type alpha: Byte failed (raster.kava, line 255)\");"}
+checked_edits	205	{start=9955, end=9961, text=""}
+checked_edits	206	{start=9989, end=9989, text=" if (!($kava_is_i32(r))) $kava_fail(\"kava: type r: Byte failed (raster.kava, line 256)\");"}
+checked_edits	207	{start=9998, end=10004, text=""}
+checked_edits	208	{start=10032, end=10032, text=" if (!($kava_is_i32(g))) $kava_fail(\"kava: type g: Byte failed (raster.kava, line 257)\");"}
+checked_edits	209	{start=10041, end=10047, text=""}
+checked_edits	210	{start=10075, end=10075, text=" if (!($kava_is_i32(b))) $kava_fail(\"kava: type b: Byte failed (raster.kava, line 258)\");"}
+checked_edits	211	{start=10087, end=10092, text=""}
+checked_edits	212	{start=10097, end=10097, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (raster.kava, line 259)\");"}
+checked_edits	213	{start=10099, end=10103, text=""}
+checked_edits	214	{start=10109, end=10116, text=""}
+checked_edits	215	{start=10122, end=10122, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: Sub[] failed (raster.kava, line 260)\");"}
+checked_edits	216	{start=10124, end=10128, text=""}
+checked_edits	217	{start=10134, end=10141, text=""}
+checked_edits	218	{start=10147, end=10147, text=" if (!((Array.isArray(ws) && ws.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ws: i32[] failed (raster.kava, line 261)\");"}
+checked_edits	219	{start=10159, end=10164, text=""}
+checked_edits	220	{start=10195, end=10200, text=""}
+checked_edits	221	{start=10254, end=10260, text=""}
+checked_edits	222	{start=10264, end=10270, text=""}
+checked_edits	223	{start=10274, end=10274, text=" if (!($kava_is_i64(m))) $kava_fail(\"kava: type m: i64 failed (raster.kava, line 263)\");"}
+checked_edits	224	{start=10288, end=10293, text=""}
+checked_edits	225	{start=10298, end=10298, text=" if (!($kava_is_i32(winding))) $kava_fail(\"kava: type winding: i32 failed (raster.kava, line 264)\");"}
+checked_edits	226	{start=10309, end=10314, text=""}
+checked_edits	227	{start=10319, end=10319, text=" if (!($kava_is_i64(from))) $kava_fail(\"kava: type from: Sub failed (raster.kava, line 265)\");"}
+checked_edits	228	{start=10332, end=10337, text=""}
+checked_edits	229	{start=10367, end=10372, text=""}
+checked_edits	230	{start=10381, end=10381, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: Sub failed (raster.kava, line 267)\");"}
+checked_edits	231	{start=10486, end=10491, text=""}
+checked_edits	232	{start=10499, end=10499, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: Sub failed (raster.kava, line 270)\");"}
+checked_edits	233	{start=10534, end=10539, text=""}
+checked_edits	234	{start=10544, end=10544, text=" if (!($kava_is_i64(x1))) $kava_fail(\"kava: type x1: Sub failed (raster.kava, line 272)\");"}
+checked_edits	235	{start=10606, end=10612, text=""}
+checked_edits	236	{start=9305, end=9311, text="{ const result ="}
+checked_edits	237	{start=9314, end=9314, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
+checked_edits	238	{start=9876, end=9882, text="{ const result ="}
+checked_edits	239	{start=9885, end=9885, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
+checked_edits	240	{start=10704, end=10710, text="{ const result ="}
+checked_edits	241	{start=10718, end=10718, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 233)\"); return result; }"}
+checked_edits	242	{start=10842, end=10850, text=""}
+checked_edits	243	{start=10853, end=10858, text=""}
+checked_edits	244	{start=10861, end=10866, text=""}
+checked_edits	245	{start=10868, end=10874, text=""}
+checked_edits	246	{start=10876, end=10885, text=""}
+checked_edits	247	{start=10886, end=10891, text=""}
+checked_edits	248	{start=10905, end=10910, text=""}
+checked_edits	249	{start=10915, end=10915, text=" if (!($kava_is_i64(filled))) $kava_fail(\"kava: type filled: i64 failed (raster.kava, line 286)\");"}
+checked_edits	250	{start=10972, end=10978, text=""}
+checked_edits	251	{start=10984, end=10990, text="{ const result ="}
+checked_edits	252	{start=10998, end=10998, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 285)\"); return result; }"}
+checked_edits	253	{start=11067, end=11072, text=""}
+checked_edits	254	{start=11075, end=11080, text=""}
+checked_edits	255	{start=11081, end=11094, text=""}
+checked_edits	256	{start=11098, end=11102, text=""}
+checked_edits	257	{start=11108, end=11117, text=""}
+checked_edits	258	{start=11123, end=11123, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: Pixel[] failed (raster.kava, line 293)\");"}
+checked_edits	259	{start=11136, end=11143, text=""}
+checked_edits	260	{start=11165, end=11165, text=" if (!($kava_is_i32(black))) $kava_fail(\"kava: type black: Pixel failed (raster.kava, line 294)\");"}
+checked_edits	261	{start=11177, end=11182, text=""}
+checked_edits	262	{start=11221, end=11227, text="{ const result ="}
+checked_edits	263	{start=11231, end=11231, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: own Pixel[] failed (raster.kava, line 292)\"); return result; }"}
+checked_edits	264	{start=11472, end=11477, text=""}
+checked_edits	265	{start=11480, end=11486, text=""}
+checked_edits	266	{start=11487, end=11492, text=""}
+checked_edits	267	{start=11492, end=11520, text=""}
+checked_edits	268	{start=11533, end=11538, text=""}
+checked_edits	269	{start=11556, end=11556, text=" if (!($kava_is_i32(low))) $kava_fail(\"kava: type low: i32 failed (raster.kava, line 303)\");"}
+checked_edits	270	{start=11565, end=11570, text=""}
+checked_edits	271	{start=11605, end=11605, text=" if (!($kava_is_i64(x))) $kava_fail(\"kava: type x: i64 failed (raster.kava, line 304)\");"}
+checked_edits	272	{start=11607, end=11613, text="{ const result ="}
+checked_edits	273	{start=11660, end=11660, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 302)\"); return result; }"}
+checked_edits	274	{start=11744, end=11753, text=""}
+checked_edits	275	{start=11754, end=11759, text=""}
+checked_edits	276	{start=11768, end=11773, text=""}
+checked_edits	277	{start=11787, end=11787, text=" if (!($kava_is_i64(h))) $kava_fail(\"kava: type h: i64 failed (raster.kava, line 310)\");"}
+checked_edits	278	{start=11950, end=11956, text="{ const result ="}
+checked_edits	279	{start=11959, end=11959, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (raster.kava, line 309)\"); return result; }"}
+checked_edits	280	{start=12053, end=12058, text=""}
+checked_edits	281	{start=12059, end=12067, text=""}
+checked_edits	282	{start=12083, end=12089, text="{ const result ="}
+checked_edits	283	{start=12097, end=12097, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	284	{start=12113, end=12119, text="{ const result ="}
+checked_edits	285	{start=12124, end=12124, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	286	{start=12140, end=12146, text="{ const result ="}
+checked_edits	287	{start=12151, end=12151, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	288	{start=12167, end=12173, text="{ const result ="}
+checked_edits	289	{start=12178, end=12178, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	290	{start=12194, end=12200, text="{ const result ="}
+checked_edits	291	{start=12205, end=12205, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	292	{start=12221, end=12227, text="{ const result ="}
+checked_edits	293	{start=12232, end=12232, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	294	{start=12234, end=12240, text="{ const result ="}
+checked_edits	295	{start=12245, end=12245, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 321)\"); return result; }"}
+checked_edits	296	{start=12264, end=12269, text=""}
+checked_edits	297	{start=12270, end=12278, text=""}
+checked_edits	298	{start=12287, end=12295, text=""}
+checked_edits	299	{start=12301, end=12301, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (raster.kava, line 332)\");"}
+checked_edits	300	{start=12308, end=12313, text=""}
+checked_edits	301	{start=12318, end=12318, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (raster.kava, line 333)\");"}
+checked_edits	302	{start=12330, end=12335, text=""}
+checked_edits	303	{start=12411, end=12417, text="{ const result ="}
+checked_edits	304	{start=12420, end=12420, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 331)\"); return result; }"}
+checked_edits	305	{start=12446, end=12456, text=""}
+checked_edits	306	{start=12459, end=12467, text=""}
+checked_edits	307	{start=12470, end=12478, text=""}
+checked_edits	308	{start=12481, end=12489, text=""}
+checked_edits	309	{start=12492, end=12500, text=""}
+checked_edits	310	{start=12505, end=12510, text=""}
+checked_edits	311	{start=12511, end=12517, text=""}
+checked_edits	312	{start=12521, end=12527, text="{ const result ="}
+checked_edits	313	{start=12595, end=12595, text=" if (!(($kava_is_record(result, [\"pts\", \"r\", \"g\", \"b\", \"a\", \"add\", \"layer\", \"depth\"]) && (Array.isArray(result.pts) && result.pts.every(($kava_item_1) => typeof $kava_item_1 === \"number\")) && typeof result.r === \"number\" && typeof result.g === \"number\" && typeof result.b === \"number\" && typeof result.a === \"number\" && $kava_is_i32(result.add) && $kava_is_i32(result.layer) && typeof result.depth === \"number\"))) $kava_fail(\"kava: type result: Poly failed (raster.kava, line 341)\"); return result; }"}
+checked_edits	314	{start=12619, end=12627, text=""}
+checked_edits	315	{start=12634, end=12642, text=""}
+checked_edits	316	{start=12645, end=12650, text=""}
+checked_edits	317	{start=12653, end=12658, text=""}
+checked_edits	318	{start=12659, end=12667, text=""}
+checked_edits	319	{start=12671, end=12675, text=""}
+checked_edits	320	{start=12681, end=12690, text=""}
+checked_edits	321	{start=12712, end=12712, text=" if (!((Array.isArray(px) && px.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type px: Pixel[] failed (raster.kava, line 346)\");"}
+checked_edits	322	{start=12734, end=12740, text=""}
+checked_edits	323	{start=12783, end=12788, text="$kava_lend("}
+checked_edits	324	{start=12790, end=12790, text=", \"kava: lent px failed: it was written (raster.kava, line 348)\")"}
+checked_edits	325	{start=12746, end=12752, text="{ const result ="}
+checked_edits	326	{start=12793, end=12793, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (raster.kava, line 345)\"); return result; }"}
+checked_edits	327	{start=12893, end=12903, text=""}
+checked_edits	328	{start=12916, end=12926, text=""}
+checked_edits	329	{start=12932, end=12932, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (raster.kava, line 353)\");"}
+checked_edits	330	{start=13185, end=13193, text=""}
+checked_edits	331	{start=13199, end=13199, text=" if (!((Array.isArray(four) && four.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"pts\", \"r\", \"g\", \"b\", \"a\", \"add\", \"layer\", \"depth\"]) && (Array.isArray($kava_item_1.pts) && $kava_item_1.pts.every(($kava_item_2) => typeof $kava_item_2 === \"number\")) && typeof $kava_item_1.r === \"number\" && typeof $kava_item_1.g === \"number\" && typeof $kava_item_1.b === \"number\" && typeof $kava_item_1.a === \"number\" && $kava_is_i32($kava_item_1.add) && $kava_is_i32($kava_item_1.layer) && typeof $kava_item_1.depth === \"number\"))))) $kava_fail(\"kava: type four: Poly[] failed (raster.kava, line 356)\");"}
+checked_edits	332	{start=13211, end=13216, text=""}
+checked_edits	333	{start=13317, end=13325, text=""}
+checked_edits	334	{start=13406, end=13406, text=" if (!(typeof n === \"string\")) $kava_fail(\"kava: type n: string failed (raster.kava, line 359)\");"}
+checked_edits	335	{start=13710, end=13716, text="{ const result ="}
+checked_edits	336	{start=13721, end=13721, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (raster.kava, line 352)\"); return result; }"}
 body_wraps	0
 uses	665
 uses	0	{name="RASTER_SUB", index=55, line=50, column=7, role=Bound, code=Ordinary}
@@ -1328,7 +1328,7 @@ sites	21	{index=2707, kind=Called("push")}
 sites	22	{index=2726, kind=Called("push")}
 sites	23	{index=2804, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="span_fill", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=1042, line=196, column=2}, body=Framed({open=7941, close=8934}), kind=Function, parameters=[{name=Named("px"), shape=Typed(Items(i32), "Pixel[]"), hold=InOut, rest=false, line=192, index=938}, {name=Named("w"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=944}, {name=Named("h"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=948}, {name=Named("y"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=952}, {name=Named("from"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, line=192, index=956}, {name=Named("to"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, line=192, index=960}, {name=Named("r"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=964}, {name=Named("g"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=968}, {name=Named("b"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=972}, {name=Named("alpha"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=976}, {name=Named("add"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=192, index=980}], result_said=true, bound_to=""}
+cost_claims	0	{name="span_fill", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=1042, line=196, column=2}, body=Framed({open=7929, close=8922}), kind=Function, parameters=[{name=Named("px"), shape=Typed(Items(i32), "Pixel[]"), hold=InOut, rest=false, line=192, index=938}, {name=Named("w"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=944}, {name=Named("h"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=948}, {name=Named("y"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=192, index=952}, {name=Named("from"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, line=192, index=956}, {name=Named("to"), shape=Typed(i64, "Sub"), hold=Shared, rest=false, line=192, index=960}, {name=Named("r"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=964}, {name=Named("g"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=968}, {name=Named("b"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=972}, {name=Named("alpha"), shape=Typed(i32, "Byte"), hold=Shared, rest=false, line=192, index=976}, {name=Named("add"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=192, index=980}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"span_fill"

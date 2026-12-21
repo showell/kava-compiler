@@ -1,10 +1,10 @@
-// kava/lib/raster.kava: canvas/campfire/raster.js in typed KavaScript, the scanline fill of campfire's polygons
+// kava/lib/raster.kava: canvas/campfire/raster.js in typed Kava, the scanline fill of campfire's polygons
 // into an RGBA pixel buffer, held to raster.js exactly (the same FNV-1a hash
 // of the buffer for the same polygons). raster.js's header states the rules
 // (nonzero winding at pixel centers, top-left, 28.4 fixed point, integer
 // over and additive blends); this port changes none of them.
 //
-// This file is the kernel alone, with no top-level code: KavaScript has no
+// This file is the kernel alone, with no top-level code: Kava has no
 // includes, so each program that uses it is its sources pasted together, as
 // the program's manifest lists them (canvas/campfire/*.program,
 // canvas/corner/page.program). canvas/campfire/raster_kava_check.shale

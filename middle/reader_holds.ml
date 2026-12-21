@@ -23,7 +23,7 @@ let held_opener_fault word (opener : Lexer.token_kind) =
   | Punct "(" ->
     let placed = "`" ^ word ^ "` goes before a variable's bare name, `" ^ word ^ " a`" in
     let call = "JavaScript reads `" ^ word ^ "(...)` as a call of a function `" ^ word ^ "`" in
-    placed ^ ": " ^ call ^ ", which KavaScript doesn't allow: drop the parentheses"
+    placed ^ ": " ^ call ^ ", which Kava doesn't allow: drop the parentheses"
   | _ -> if word = "inout" then "`inout` " ^ does else "`" ^ word ^ "` " ^ does ^ "; " ^ bare
 
 let loan_outside_call_fault st =

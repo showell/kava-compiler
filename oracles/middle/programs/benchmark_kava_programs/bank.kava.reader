@@ -49,16 +49,16 @@ strip_edits	44	{start=4015, end=4021, text=""}
 strip_edits	45	{start=4097, end=4103, text=""}
 strip_edits	46	{start=4305, end=4311, text=""}
 strip_edits	47	{start=4335, end=4341, text=""}
-strip_edits	48	{start=4847, end=4852, text=""}
-strip_edits	49	{start=5092, end=5102, text=""}
-strip_edits	50	{start=5125, end=5147, text=""}
-strip_edits	51	{start=5178, end=5183, text=""}
-strip_edits	52	{start=5408, end=5416, text=""}
-strip_edits	53	{start=5487, end=5495, text=""}
-strip_edits	54	{start=5695, end=5701, text=""}
-strip_edits	55	{start=5709, end=5715, text=""}
-strip_edits	56	{start=5836, end=5842, text=""}
-strip_edits	57	{start=5850, end=5856, text=""}
+strip_edits	48	{start=4841, end=4846, text=""}
+strip_edits	49	{start=5086, end=5096, text=""}
+strip_edits	50	{start=5119, end=5141, text=""}
+strip_edits	51	{start=5172, end=5177, text=""}
+strip_edits	52	{start=5402, end=5410, text=""}
+strip_edits	53	{start=5481, end=5489, text=""}
+strip_edits	54	{start=5689, end=5695, text=""}
+strip_edits	55	{start=5703, end=5709, text=""}
+strip_edits	56	{start=5830, end=5836, text=""}
+strip_edits	57	{start=5844, end=5850, text=""}
 checked_edits	86
 checked_edits	0	{start=1157, end=1162, text=""}
 checked_edits	1	{start=1175, end=1175, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (bank.kava, line 20)\");"}
@@ -131,21 +131,21 @@ checked_edits	67	{start=4015, end=4021, text=""}
 checked_edits	68	{start=4097, end=4103, text=""}
 checked_edits	69	{start=4305, end=4311, text=""}
 checked_edits	70	{start=4335, end=4341, text=""}
-checked_edits	71	{start=4847, end=4852, text=""}
-checked_edits	72	{start=4924, end=4924, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (bank.kava, line 121)\");"}
-checked_edits	73	{start=5092, end=5102, text=""}
-checked_edits	74	{start=5108, end=5108, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
-checked_edits	75	{start=5125, end=5147, text=""}
-checked_edits	76	{start=5160, end=5160, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
-checked_edits	77	{start=5178, end=5183, text=""}
-checked_edits	78	{start=5408, end=5416, text=""}
-checked_edits	79	{start=5472, end=5472, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
-checked_edits	80	{start=5487, end=5495, text=""}
-checked_edits	81	{start=5519, end=5519, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
-checked_edits	82	{start=5695, end=5701, text=""}
-checked_edits	83	{start=5709, end=5715, text=""}
-checked_edits	84	{start=5836, end=5842, text=""}
-checked_edits	85	{start=5850, end=5856, text=""}
+checked_edits	71	{start=4841, end=4846, text=""}
+checked_edits	72	{start=4918, end=4918, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (bank.kava, line 121)\");"}
+checked_edits	73	{start=5086, end=5096, text=""}
+checked_edits	74	{start=5102, end=5102, text=" if (!((Array.isArray(names) && names.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type names: string[] failed (bank.kava, line 125)\");"}
+checked_edits	75	{start=5119, end=5141, text=""}
+checked_edits	76	{start=5154, end=5154, text=" if (!((accounts instanceof Map && Array.from(accounts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"name\", \"balance\", \"deposits\", \"withdrawals\", \"declined\"]) && typeof $kava_value_1.name === \"string\" && $kava_is_i64($kava_value_1.balance) && $kava_is_i64($kava_value_1.deposits) && $kava_is_i64($kava_value_1.withdrawals) && $kava_is_i64($kava_value_1.declined)))))) $kava_fail(\"kava: type accounts: Map<string, Account> failed (bank.kava, line 126)\");"}
+checked_edits	77	{start=5172, end=5177, text=""}
+checked_edits	78	{start=5402, end=5410, text=""}
+checked_edits	79	{start=5466, end=5466, text=" if (!(($kava_is_record(ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(ledger.total) && $kava_is_i64(ledger.audits) && $kava_is_i64(ledger.unbalanced)))) $kava_fail(\"kava: type ledger: Ledger failed (bank.kava, line 132)\");"}
+checked_edits	80	{start=5481, end=5489, text=""}
+checked_edits	81	{start=5513, end=5513, text=" if (!(($kava_is_record(random, [\"seed\"]) && $kava_is_i64(random.seed)))) $kava_fail(\"kava: type random: Random failed (bank.kava, line 133)\");"}
+checked_edits	82	{start=5689, end=5695, text=""}
+checked_edits	83	{start=5703, end=5709, text=""}
+checked_edits	84	{start=5830, end=5836, text=""}
+checked_edits	85	{start=5844, end=5850, text=""}
 body_wraps	0
 uses	233
 uses	0	{name="TRANSFERS", index=1, line=20, column=7, role=Bound, code=Ordinary}

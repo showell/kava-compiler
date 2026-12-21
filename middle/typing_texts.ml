@@ -311,7 +311,7 @@ let class_refusal_text refusal =
   match refusal with
   | Void_named -> "`void` is only a function's result, written `): void`; a value has a type: name it"
   | Typescript_named class_name ->
-    "`" ^ class_name ^ "` is TypeScript's, and KavaScript has no such type: write the value's own type, "
+    "`" ^ class_name ^ "` is TypeScript's, and Kava has no such type: write the value's own type, "
     ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
   | Class_missing class_name -> "`" ^ class_name ^ "` names no class of this program: declare `class " ^ class_name ^ "`, or name a class it declares"
   | Field_valueless { owner; field_name; shape } ->
@@ -538,9 +538,9 @@ let reaches_end_refusal function_name shape =
 
 let valueless_refusal local shape = "`" ^ local ^ "` is " ^ name shape ^ ", and it has no value: write `= <a value>`"
 
-let throw_refusal = "`throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program"
+let throw_refusal = "`throw` is refused in typed Kava, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program"
 
-let try_refusal = "`try` is refused in typed KavaScript, since a trap can't be caught: return a value that says what went wrong, and test it where it is called"
+let try_refusal = "`try` is refused in typed Kava, since a trap can't be caught: return a value that says what went wrong, and test it where it is called"
 
 let comparator_answer_refusal text =
   "a comparator answers a number, which `sort` orders by, and `" ^ text ^ "` isn't one: write `(a, b) => a - b`, or `a < b ? -1 : 1`"

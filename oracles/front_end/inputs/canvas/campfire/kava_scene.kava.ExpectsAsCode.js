@@ -1,7 +1,7 @@
-// The all-KavaScript campfire's module: canvas/campfire/page.program's
+// The all-Kava campfire's module: canvas/campfire/page.program's
 // files (the math and scene libraries, campfire.kava and
 // kava/lib/raster.kava), then this file, one program
-// (KavaScript has no includes yet), compiled by js-to-wasm with
+// (Kava has no includes yet), compiled by js-to-wasm with
 // `exports=buffer,draw`. kava.html loads it; kava_page_check.shale builds and
 // checks it. wasm/README.md, "The browser's calling convention", is the
 // contract: the page makes its buffer once a size with `buffer(w, h)`, and

@@ -1,45 +1,45 @@
 kava-reader 1
 file	"squares_solution.kava"
 strip_edits	14
-strip_edits	0	{start=842, end=853, text=""}
-strip_edits	1	{start=860, end=865, text=""}
-strip_edits	2	{start=866, end=871, text=""}
-strip_edits	3	{start=871, end=908, text=""}
-strip_edits	4	{start=922, end=927, text=""}
-strip_edits	5	{start=951, end=956, text=""}
-strip_edits	6	{start=985, end=990, text=""}
-strip_edits	7	{start=1054, end=1059, text=""}
-strip_edits	8	{start=1098, end=1103, text=""}
-strip_edits	9	{start=1137, end=1142, text=""}
-strip_edits	10	{start=1199, end=1204, text=""}
-strip_edits	11	{start=1410, end=1415, text=""}
-strip_edits	12	{start=1475, end=1480, text=""}
-strip_edits	13	{start=2000, end=2149, text=""}
+strip_edits	0	{start=836, end=847, text=""}
+strip_edits	1	{start=854, end=859, text=""}
+strip_edits	2	{start=860, end=865, text=""}
+strip_edits	3	{start=865, end=902, text=""}
+strip_edits	4	{start=916, end=921, text=""}
+strip_edits	5	{start=945, end=950, text=""}
+strip_edits	6	{start=979, end=984, text=""}
+strip_edits	7	{start=1048, end=1053, text=""}
+strip_edits	8	{start=1092, end=1097, text=""}
+strip_edits	9	{start=1131, end=1136, text=""}
+strip_edits	10	{start=1193, end=1198, text=""}
+strip_edits	11	{start=1404, end=1409, text=""}
+strip_edits	12	{start=1469, end=1474, text=""}
+strip_edits	13	{start=1994, end=2143, text=""}
 checked_edits	24
-checked_edits	0	{start=842, end=853, text=""}
-checked_edits	1	{start=860, end=865, text=""}
-checked_edits	2	{start=866, end=871, text=""}
-checked_edits	3	{start=872, end=872, text="/* "}
-checked_edits	4	{start=908, end=908, text=" */"}
-checked_edits	5	{start=922, end=927, text=""}
-checked_edits	6	{start=932, end=932, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (squares_solution.kava, line 16)\");"}
-checked_edits	7	{start=951, end=956, text=""}
-checked_edits	8	{start=972, end=972, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_solution.kava, line 17)\");"}
-checked_edits	9	{start=985, end=990, text=""}
-checked_edits	10	{start=1054, end=1059, text=""}
-checked_edits	11	{start=1081, end=1081, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (squares_solution.kava, line 20)\");"}
-checked_edits	12	{start=1098, end=1103, text=""}
-checked_edits	13	{start=1116, end=1116, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (squares_solution.kava, line 21)\");"}
-checked_edits	14	{start=1137, end=1142, text=""}
-checked_edits	15	{start=1199, end=1204, text=""}
-checked_edits	16	{start=1220, end=1220, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (squares_solution.kava, line 23)\");"}
-checked_edits	17	{start=1410, end=1415, text=""}
-checked_edits	18	{start=1446, end=1446, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (squares_solution.kava, line 27)\");"}
-checked_edits	19	{start=1475, end=1480, text=""}
-checked_edits	20	{start=1502, end=1502, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (squares_solution.kava, line 28)\");"}
-checked_edits	21	{start=1630, end=1636, text="{ const result ="}
-checked_edits	22	{start=1643, end=1643, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (squares_solution.kava, line 15)\"); return result; }"}
-checked_edits	23	{start=2000, end=2018, text="function $kava_size_count_squares"}
+checked_edits	0	{start=836, end=847, text=""}
+checked_edits	1	{start=854, end=859, text=""}
+checked_edits	2	{start=860, end=865, text=""}
+checked_edits	3	{start=866, end=866, text="/* "}
+checked_edits	4	{start=902, end=902, text=" */"}
+checked_edits	5	{start=916, end=921, text=""}
+checked_edits	6	{start=926, end=926, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (squares_solution.kava, line 16)\");"}
+checked_edits	7	{start=945, end=950, text=""}
+checked_edits	8	{start=966, end=966, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_solution.kava, line 17)\");"}
+checked_edits	9	{start=979, end=984, text=""}
+checked_edits	10	{start=1048, end=1053, text=""}
+checked_edits	11	{start=1075, end=1075, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (squares_solution.kava, line 20)\");"}
+checked_edits	12	{start=1092, end=1097, text=""}
+checked_edits	13	{start=1110, end=1110, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (squares_solution.kava, line 21)\");"}
+checked_edits	14	{start=1131, end=1136, text=""}
+checked_edits	15	{start=1193, end=1198, text=""}
+checked_edits	16	{start=1214, end=1214, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (squares_solution.kava, line 23)\");"}
+checked_edits	17	{start=1404, end=1409, text=""}
+checked_edits	18	{start=1440, end=1440, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (squares_solution.kava, line 27)\");"}
+checked_edits	19	{start=1469, end=1474, text=""}
+checked_edits	20	{start=1496, end=1496, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (squares_solution.kava, line 28)\");"}
+checked_edits	21	{start=1624, end=1630, text="{ const result ="}
+checked_edits	22	{start=1637, end=1637, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (squares_solution.kava, line 15)\"); return result; }"}
+checked_edits	23	{start=1994, end=2012, text="function $kava_size_count_squares"}
 body_wraps	0
 uses	66
 uses	0	{name="count_squares", index=1, line=15, column=10, role=Bound, code=Ordinary}
@@ -133,7 +133,7 @@ loop_bodies	2	{line=45, first=215, past=222}
 sites	1
 sites	0	{index=217, kind=Called("push")}
 cost_claims	1
-cost_claims	0	{name="count_squares", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=15, column=59}, body=Framed({open=910, close=1644}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=15, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=15, index=9}], result_said=true, bound_to=""}
+cost_claims	0	{name="count_squares", claim={over=Over({class=Quadratic, size={text="cells.length + width", terms=[Plain({root="cells", measure=Length}), Plain({root="width", measure=Value})]}}), token=15, line=15, column=59}, body=Framed({open=904, close=1638}), kind=Function, parameters=[{name=Named("cells"), shape=Typed(Items(boolean), "boolean[]"), hold=Shared, rest=false, line=15, index=3}, {name=Named("width"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=15, index=9}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"count_squares"
@@ -168,5 +168,5 @@ typed_parameters	1	{index=9, shape=i64}
 typed_fields	0
 tree_cuts	0
 expects	2
-expects	0	{keyword=230, past=252, span={start=2264, end=2332, first={line=51, column=1}, past={line=51, column=69}}}
-expects	1	{keyword=252, past=280, span={start=2398, end=2484, first={line=54, column=1}, past={line=54, column=87}}}
+expects	0	{keyword=230, past=252, span={start=2258, end=2326, first={line=51, column=1}, past={line=51, column=69}}}
+expects	1	{keyword=252, past=280, span={start=2392, end=2478, first={line=54, column=1}, past={line=54, column=87}}}

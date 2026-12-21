@@ -1,7 +1,7 @@
 // Nested loops with `break` and `continue`, a `while` and a `do ... while`.
 // The original's `continue outer` is a plain `break` here, which leaves the
 // inner loop at the end of the outer loop's body (a labelled `continue` is
-// refused in KavaScript); its `break outer` stays.
+// refused in Kava); its `break outer` stays.
 let total = 0;
 outer: for (let i = 0; i < 10; ++i) {
   for (let j = 0; j < 10; ++j) {

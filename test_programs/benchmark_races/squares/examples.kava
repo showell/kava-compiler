@@ -1,4 +1,4 @@
-// The squares challenge's examples in typed KavaScript: the program prints
+// The squares challenge's examples in typed Kava: the program prints
 // the count of squares in each map given as an argument, one line a map,
 // each map's rows apart by newlines, as squares_examples.roc does. Its expects hold
 // the ten example maps to the counts the puzzle states for them.

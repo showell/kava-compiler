@@ -1,5 +1,5 @@
-// KavaScript's own math: sin, cos, tan, atan2, exp and pow (with the log it
-// needs), in typed KavaScript of numbers alone, so a scene computes the same
+// Kava's own math: sin, cos, tan, atan2, exp and pow (with the log it
+// needs), in typed Kava of numbers alone, so a scene computes the same
 // digits under node (checked and strip modes) and compiled to wasm, which
 // imports no math from its host (Steve, 2026-11-29). They need not match
 // node's Math to the last digit: each is accurate to a few units in the

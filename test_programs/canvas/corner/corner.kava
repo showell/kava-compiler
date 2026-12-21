@@ -1,5 +1,5 @@
 // The corner kick's pure core (canvas/corner/corner.js), as typed
-// KavaScript. digest_main.kava's `main`, put after it by the checks,
+// Kava. digest_main.kava's `main`, put after it by the checks,
 // computes `frame(t)` for the times
 // canvas/corner/digest.mjs takes and prints the same digest of each (the
 // polygon count and checksums of the coordinates, the colours and the

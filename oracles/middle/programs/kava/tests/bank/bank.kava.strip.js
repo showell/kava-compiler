@@ -1,4 +1,4 @@
-// bank.kava: benchmark_races/bank/bank_race.js in typed KavaScript, held by
+// bank.kava: benchmark_races/bank/bank_race.js in typed Kava, held by
 // kava/bank.shale to print what node prints running the original.
 //
 // The idiom (b, kava/bank.shale's header names each): the bank is

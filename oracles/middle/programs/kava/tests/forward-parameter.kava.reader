@@ -1,23 +1,23 @@
 kava-reader 1
 file	"forward-parameter.kava"
 strip_edits	5
-strip_edits	0	{start=374, end=379, text=""}
-strip_edits	1	{start=380, end=385, text=""}
-strip_edits	2	{start=420, end=425, text=""}
-strip_edits	3	{start=448, end=453, text=""}
-strip_edits	4	{start=474, end=479, text=""}
+strip_edits	0	{start=368, end=373, text=""}
+strip_edits	1	{start=374, end=379, text=""}
+strip_edits	2	{start=414, end=419, text=""}
+strip_edits	3	{start=442, end=447, text=""}
+strip_edits	4	{start=468, end=473, text=""}
 checked_edits	11
-checked_edits	0	{start=374, end=379, text=""}
-checked_edits	1	{start=380, end=385, text=""}
-checked_edits	2	{start=390, end=396, text="{ const result ="}
-checked_edits	3	{start=406, end=406, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 6)\"); return result; }"}
-checked_edits	4	{start=420, end=425, text=""}
-checked_edits	5	{start=436, end=436, text=" if (!($kava_is_i32(SHOWN))) $kava_fail(\"kava: type SHOWN: i32 failed (forward-parameter.kava, line 9)\");"}
-checked_edits	6	{start=448, end=453, text=""}
-checked_edits	7	{start=458, end=458, text=" if (!($kava_is_i32(LIMIT))) $kava_fail(\"kava: type LIMIT: i32 failed (forward-parameter.kava, line 10)\");"}
-checked_edits	8	{start=474, end=479, text=""}
-checked_edits	9	{start=484, end=490, text="{ const result ="}
-checked_edits	10	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 11)\"); return result; }"}
+checked_edits	0	{start=368, end=373, text=""}
+checked_edits	1	{start=374, end=379, text=""}
+checked_edits	2	{start=384, end=390, text="{ const result ="}
+checked_edits	3	{start=400, end=400, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 6)\"); return result; }"}
+checked_edits	4	{start=414, end=419, text=""}
+checked_edits	5	{start=430, end=430, text=" if (!($kava_is_i32(SHOWN))) $kava_fail(\"kava: type SHOWN: i32 failed (forward-parameter.kava, line 9)\");"}
+checked_edits	6	{start=442, end=447, text=""}
+checked_edits	7	{start=452, end=452, text=" if (!($kava_is_i32(LIMIT))) $kava_fail(\"kava: type LIMIT: i32 failed (forward-parameter.kava, line 10)\");"}
+checked_edits	8	{start=468, end=473, text=""}
+checked_edits	9	{start=478, end=484, text="{ const result ="}
+checked_edits	10	{start=491, end=491, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 11)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="show", index=1, line=6, column=10, role=Bound, code=Ordinary}

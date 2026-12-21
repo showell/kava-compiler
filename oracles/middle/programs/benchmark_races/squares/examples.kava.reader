@@ -1,36 +1,36 @@
 kava-reader 1
 file	"examples.kava"
 strip_edits	10
-strip_edits	0	{start=312, end=322, text=""}
-strip_edits	1	{start=449, end=457, text=""}
-strip_edits	2	{start=458, end=469, text=""}
-strip_edits	3	{start=485, end=496, text=""}
-strip_edits	4	{start=515, end=520, text=""}
-strip_edits	5	{start=873, end=881, text=""}
-strip_edits	6	{start=882, end=887, text=""}
-strip_edits	7	{start=901, end=906, text=""}
-strip_edits	8	{start=1115, end=1123, text=""}
-strip_edits	9	{start=1124, end=1129, text=""}
+strip_edits	0	{start=306, end=316, text=""}
+strip_edits	1	{start=443, end=451, text=""}
+strip_edits	2	{start=452, end=463, text=""}
+strip_edits	3	{start=479, end=490, text=""}
+strip_edits	4	{start=509, end=514, text=""}
+strip_edits	5	{start=867, end=875, text=""}
+strip_edits	6	{start=876, end=881, text=""}
+strip_edits	7	{start=895, end=900, text=""}
+strip_edits	8	{start=1109, end=1117, text=""}
+strip_edits	9	{start=1118, end=1123, text=""}
 checked_edits	19
-checked_edits	0	{start=312, end=322, text=""}
-checked_edits	1	{start=368, end=368, text=" if (!((Array.isArray(MAPS) && MAPS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MAPS: string[] failed (examples.kava, line 6)\");"}
-checked_edits	2	{start=449, end=457, text=""}
-checked_edits	3	{start=458, end=469, text=""}
-checked_edits	4	{start=485, end=496, text=""}
-checked_edits	5	{start=502, end=502, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (examples.kava, line 10)\");"}
-checked_edits	6	{start=515, end=520, text=""}
-checked_edits	7	{start=666, end=672, text="{ const result ="}
-checked_edits	8	{start=679, end=679, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=873, end=881, text=""}
-checked_edits	10	{start=882, end=887, text=""}
-checked_edits	11	{start=901, end=906, text=""}
-checked_edits	12	{start=928, end=928, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
-checked_edits	13	{start=931, end=937, text="{ const result ="}
-checked_edits	14	{start=966, end=966, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
-checked_edits	15	{start=1115, end=1123, text=""}
-checked_edits	16	{start=1124, end=1129, text=""}
-checked_edits	17	{start=1134, end=1140, text="{ const result ="}
-checked_edits	18	{start=1187, end=1187, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
+checked_edits	0	{start=306, end=316, text=""}
+checked_edits	1	{start=362, end=362, text=" if (!((Array.isArray(MAPS) && MAPS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MAPS: string[] failed (examples.kava, line 6)\");"}
+checked_edits	2	{start=443, end=451, text=""}
+checked_edits	3	{start=452, end=463, text=""}
+checked_edits	4	{start=479, end=490, text=""}
+checked_edits	5	{start=496, end=496, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (examples.kava, line 10)\");"}
+checked_edits	6	{start=509, end=514, text=""}
+checked_edits	7	{start=660, end=666, text="{ const result ="}
+checked_edits	8	{start=673, end=673, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
+checked_edits	9	{start=867, end=875, text=""}
+checked_edits	10	{start=876, end=881, text=""}
+checked_edits	11	{start=895, end=900, text=""}
+checked_edits	12	{start=922, end=922, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
+checked_edits	13	{start=925, end=931, text="{ const result ="}
+checked_edits	14	{start=960, end=960, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
+checked_edits	15	{start=1109, end=1117, text=""}
+checked_edits	16	{start=1118, end=1123, text=""}
+checked_edits	17	{start=1128, end=1134, text="{ const result ="}
+checked_edits	18	{start=1181, end=1181, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
 body_wraps	0
 uses	60
 uses	0	{name="MAPS", index=1, line=6, column=7, role=Bound, code=Ordinary}
@@ -155,15 +155,15 @@ typed_parameters	2	{index=163, shape=string}
 typed_fields	0
 tree_cuts	0
 expects	12
-expects	0	{keyword=105, past=118, span={start=738, end=802, first={line=20, column=1}, past={line=20, column=65}}}
-expects	1	{keyword=152, past=160, span={start=1025, end=1057, first={line=29, column=1}, past={line=29, column=33}}}
-expects	2	{keyword=185, past=193, span={start=1251, end=1312, first={line=37, column=1}, past={line=37, column=62}}}
-expects	3	{keyword=193, past=201, span={start=1365, end=1426, first={line=40, column=1}, past={line=40, column=62}}}
-expects	4	{keyword=201, past=209, span={start=1464, end=1525, first={line=43, column=1}, past={line=43, column=62}}}
-expects	5	{keyword=209, past=217, span={start=1583, end=1644, first={line=46, column=1}, past={line=46, column=62}}}
-expects	6	{keyword=217, past=225, span={start=1707, end=1757, first={line=49, column=1}, past={line=49, column=51}}}
-expects	7	{keyword=225, past=233, span={start=1825, end=1886, first={line=52, column=1}, past={line=52, column=62}}}
-expects	8	{keyword=233, past=241, span={start=1956, end=2045, first={line=55, column=1}, past={line=55, column=90}}}
-expects	9	{keyword=241, past=249, span={start=2084, end=2145, first={line=58, column=1}, past={line=58, column=62}}}
-expects	10	{keyword=249, past=257, span={start=2273, end=2334, first={line=62, column=1}, past={line=62, column=62}}}
-expects	11	{keyword=257, past=265, span={start=2410, end=2472, first={line=65, column=1}, past={line=65, column=63}}}
+expects	0	{keyword=105, past=118, span={start=732, end=796, first={line=20, column=1}, past={line=20, column=65}}}
+expects	1	{keyword=152, past=160, span={start=1019, end=1051, first={line=29, column=1}, past={line=29, column=33}}}
+expects	2	{keyword=185, past=193, span={start=1245, end=1306, first={line=37, column=1}, past={line=37, column=62}}}
+expects	3	{keyword=193, past=201, span={start=1359, end=1420, first={line=40, column=1}, past={line=40, column=62}}}
+expects	4	{keyword=201, past=209, span={start=1458, end=1519, first={line=43, column=1}, past={line=43, column=62}}}
+expects	5	{keyword=209, past=217, span={start=1577, end=1638, first={line=46, column=1}, past={line=46, column=62}}}
+expects	6	{keyword=217, past=225, span={start=1701, end=1751, first={line=49, column=1}, past={line=49, column=51}}}
+expects	7	{keyword=225, past=233, span={start=1819, end=1880, first={line=52, column=1}, past={line=52, column=62}}}
+expects	8	{keyword=233, past=241, span={start=1950, end=2039, first={line=55, column=1}, past={line=55, column=90}}}
+expects	9	{keyword=241, past=249, span={start=2078, end=2139, first={line=58, column=1}, past={line=58, column=62}}}
+expects	10	{keyword=249, past=257, span={start=2267, end=2328, first={line=62, column=1}, past={line=62, column=62}}}
+expects	11	{keyword=257, past=265, span={start=2404, end=2466, first={line=65, column=1}, past={line=65, column=63}}}

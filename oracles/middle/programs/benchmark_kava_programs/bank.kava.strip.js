@@ -116,7 +116,7 @@ function transfers(accounts, names, ledger, random, from, to) {
 
 // N, read whole from the run's argument: `toI64` of a fraction or NaN
 // traps, as Roc's `U64.from_str` crashes. Below CHECK_AT, Roc crashes with
-// its usage line; typed KavaScript can't exit, so it prints the line and
+// its usage line; typed Kava can't exit, so it prints the line and
 // makes no transfers, and the race's check fails it.
 const count = process.argv.length > 2 ? (Number(process.argv[2])) : TRANSFERS;
 if (count < CHECK_AT) console.log("usage: bank N, N at least " + CHECK_AT);

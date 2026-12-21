@@ -1,14 +1,14 @@
 kava-reader 1
 file	"typed-throw.kava"
 strip_edits	2
-strip_edits	0	{start=317, end=324, text=""}
-strip_edits	1	{start=325, end=330, text=""}
+strip_edits	0	{start=311, end=318, text=""}
+strip_edits	1	{start=319, end=324, text=""}
 checked_edits	5
-checked_edits	0	{start=317, end=324, text=""}
-checked_edits	1	{start=325, end=330, text=""}
-checked_edits	2	{start=355, end=361, text="{ const result ="}
-checked_edits	3	{start=364, end=364, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-throw.kava, line 3)\"); return result; }"}
-checked_edits	4	{start=393, end=393, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-throw.kava, line 3)\"); } "}
+checked_edits	0	{start=311, end=318, text=""}
+checked_edits	1	{start=319, end=324, text=""}
+checked_edits	2	{start=349, end=355, text="{ const result ="}
+checked_edits	3	{start=358, end=358, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-throw.kava, line 3)\"); return result; }"}
+checked_edits	4	{start=387, end=387, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-throw.kava, line 3)\"); } "}
 body_wraps	0
 uses	8
 uses	0	{name="first", index=1, line=3, column=10, role=Bound, code=Ordinary}

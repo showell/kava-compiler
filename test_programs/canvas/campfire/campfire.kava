@@ -1,5 +1,5 @@
 // The robot campfire's pure core (campfire.js), ported to typed
-// KavaScript by following kava's refusals. digest_main.kava's `main`, put
+// Kava by following kava's refusals. digest_main.kava's `main`, put
 // after it by the checks, computes `frame(t, 960, 600)` for a few t and prints a digest of each (the polygon
 // count and checksums of the coordinates, the colours and the order), and
 // canvas/campfire/kava_check.shale holds that, in checked and strip modes,

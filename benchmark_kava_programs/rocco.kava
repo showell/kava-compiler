@@ -248,7 +248,7 @@ function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, no
 // A size from the run's arguments, read whole: `toI64` of a fraction or NaN
 // traps, as Roc's `U64.from_str` crashes (Number also takes `1e3`, `0x10`
 // and spaces, which U64.from_str refuses). Below 1, Roc crashes with its
-// usage line; typed KavaScript can't exit, so the run prints the line and
+// usage line; typed Kava can't exit, so the run prints the line and
 // runs no frame (main, below).
 function sizeGiven(place: i64, full: i64): i64 {
   return process.argv.length > 2 + place ? toI64(Number(process.argv[2 + place])) : full;

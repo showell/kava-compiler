@@ -1,12 +1,12 @@
 kava-reader 1
 file	"holes-d01_typed_throws.kava"
 strip_edits	2
-strip_edits	0	{start=197, end=204, text=""}
-strip_edits	1	{start=223, end=229, text=""}
+strip_edits	0	{start=191, end=198, text=""}
+strip_edits	1	{start=217, end=223, text=""}
 checked_edits	3
-checked_edits	0	{start=197, end=204, text=""}
-checked_edits	1	{start=210, end=210, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-d01_typed_throws.kava, line 2)\");"}
-checked_edits	2	{start=223, end=229, text=""}
+checked_edits	0	{start=191, end=198, text=""}
+checked_edits	1	{start=204, end=204, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-d01_typed_throws.kava, line 2)\");"}
+checked_edits	2	{start=217, end=223, text=""}
 body_wraps	0
 uses	12
 uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}

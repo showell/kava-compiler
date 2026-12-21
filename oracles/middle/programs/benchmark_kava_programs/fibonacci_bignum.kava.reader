@@ -1,103 +1,103 @@
 kava-reader 1
 file	"fibonacci_bignum.kava"
 strip_edits	35
-strip_edits	0	{start=2458, end=2463, text=""}
-strip_edits	1	{start=2501, end=2506, text=""}
-strip_edits	2	{start=2887, end=2894, text=""}
-strip_edits	3	{start=2897, end=2904, text=""}
-strip_edits	4	{start=2905, end=2911, text=""}
-strip_edits	5	{start=2929, end=2934, text=""}
-strip_edits	6	{start=2962, end=2967, text=""}
-strip_edits	7	{start=2991, end=2996, text=""}
-strip_edits	8	{start=3009, end=3014, text=""}
-strip_edits	9	{start=3055, end=3060, text=""}
-strip_edits	10	{start=3198, end=3203, text=""}
-strip_edits	11	{start=3401, end=3406, text=""}
-strip_edits	12	{start=3407, end=3415, text=""}
-strip_edits	13	{start=3425, end=3433, text=""}
-strip_edits	14	{start=3662, end=3669, text=""}
-strip_edits	15	{start=3670, end=3678, text=""}
-strip_edits	16	{start=3694, end=3704, text=""}
-strip_edits	17	{start=3746, end=3751, text=""}
-strip_edits	18	{start=3896, end=3903, text=""}
-strip_edits	19	{start=3904, end=3909, text=""}
-strip_edits	20	{start=4228, end=4235, text=""}
-strip_edits	21	{start=4239, end=4246, text=""}
-strip_edits	22	{start=4249, end=4254, text=""}
-strip_edits	23	{start=4255, end=4261, text=""}
-strip_edits	24	{start=4271, end=4276, text=""}
-strip_edits	25	{start=4887, end=4892, text=""}
-strip_edits	26	{start=5279, end=5284, text=""}
-strip_edits	27	{start=5285, end=5291, text=""}
-strip_edits	28	{start=5302, end=5309, text=""}
-strip_edits	29	{start=5333, end=5340, text=""}
-strip_edits	30	{start=5394, end=5401, text=""}
-strip_edits	31	{start=5466, end=5474, text=""}
-strip_edits	32	{start=5561, end=5569, text=""}
-strip_edits	33	{start=5598, end=5603, text=""}
-strip_edits	34	{start=5727, end=5735, text=""}
+strip_edits	0	{start=2452, end=2457, text=""}
+strip_edits	1	{start=2495, end=2500, text=""}
+strip_edits	2	{start=2881, end=2888, text=""}
+strip_edits	3	{start=2891, end=2898, text=""}
+strip_edits	4	{start=2899, end=2905, text=""}
+strip_edits	5	{start=2923, end=2928, text=""}
+strip_edits	6	{start=2956, end=2961, text=""}
+strip_edits	7	{start=2985, end=2990, text=""}
+strip_edits	8	{start=3003, end=3008, text=""}
+strip_edits	9	{start=3049, end=3054, text=""}
+strip_edits	10	{start=3192, end=3197, text=""}
+strip_edits	11	{start=3395, end=3400, text=""}
+strip_edits	12	{start=3401, end=3409, text=""}
+strip_edits	13	{start=3419, end=3427, text=""}
+strip_edits	14	{start=3656, end=3663, text=""}
+strip_edits	15	{start=3664, end=3672, text=""}
+strip_edits	16	{start=3688, end=3698, text=""}
+strip_edits	17	{start=3740, end=3745, text=""}
+strip_edits	18	{start=3890, end=3897, text=""}
+strip_edits	19	{start=3898, end=3903, text=""}
+strip_edits	20	{start=4222, end=4229, text=""}
+strip_edits	21	{start=4233, end=4240, text=""}
+strip_edits	22	{start=4243, end=4248, text=""}
+strip_edits	23	{start=4249, end=4255, text=""}
+strip_edits	24	{start=4265, end=4270, text=""}
+strip_edits	25	{start=4881, end=4886, text=""}
+strip_edits	26	{start=5273, end=5278, text=""}
+strip_edits	27	{start=5279, end=5285, text=""}
+strip_edits	28	{start=5296, end=5303, text=""}
+strip_edits	29	{start=5327, end=5334, text=""}
+strip_edits	30	{start=5388, end=5395, text=""}
+strip_edits	31	{start=5460, end=5468, text=""}
+strip_edits	32	{start=5555, end=5563, text=""}
+strip_edits	33	{start=5592, end=5597, text=""}
+strip_edits	34	{start=5721, end=5729, text=""}
 checked_edits	61
-checked_edits	0	{start=2458, end=2463, text=""}
-checked_edits	1	{start=2473, end=2473, text=" if (!($kava_is_i32(N))) $kava_fail(\"kava: type N: i32 failed (fibonacci_bignum.kava, line 41)\");"}
-checked_edits	2	{start=2501, end=2506, text=""}
-checked_edits	3	{start=2518, end=2518, text=" if (!($kava_is_i64(BASE))) $kava_fail(\"kava: type BASE: i64 failed (fibonacci_bignum.kava, line 42)\");"}
-checked_edits	4	{start=2887, end=2894, text=""}
-checked_edits	5	{start=2897, end=2904, text=""}
-checked_edits	6	{start=2905, end=2911, text=""}
-checked_edits	7	{start=2929, end=2934, text=""}
-checked_edits	8	{start=2946, end=2946, text=" if (!($kava_is_i64(aLength))) $kava_fail(\"kava: type aLength: i64 failed (fibonacci_bignum.kava, line 49)\");"}
-checked_edits	9	{start=2962, end=2967, text=""}
-checked_edits	10	{start=2979, end=2979, text=" if (!($kava_is_i64(bLength))) $kava_fail(\"kava: type bLength: i64 failed (fibonacci_bignum.kava, line 50)\");"}
-checked_edits	11	{start=2991, end=2996, text=""}
-checked_edits	12	{start=3001, end=3001, text=" if (!($kava_is_i64(carry))) $kava_fail(\"kava: type carry: i64 failed (fibonacci_bignum.kava, line 51)\");"}
-checked_edits	13	{start=3009, end=3014, text=""}
-checked_edits	14	{start=3019, end=3019, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (fibonacci_bignum.kava, line 52)\");"}
-checked_edits	15	{start=3055, end=3060, text=""}
-checked_edits	16	{start=3083, end=3083, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (fibonacci_bignum.kava, line 54)\");"}
-checked_edits	17	{start=3198, end=3203, text=""}
-checked_edits	18	{start=3219, end=3219, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (fibonacci_bignum.kava, line 60)\");"}
-checked_edits	19	{start=3401, end=3406, text=""}
-checked_edits	20	{start=3407, end=3415, text=""}
-checked_edits	21	{start=3425, end=3433, text=""}
-checked_edits	22	{start=3446, end=3446, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (fibonacci_bignum.kava, line 70)\");"}
-checked_edits	23	{start=3485, end=3491, text="{ const result ="}
-checked_edits	24	{start=3494, end=3494, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (fibonacci_bignum.kava, line 69)\"); return result; }"}
-checked_edits	25	{start=3662, end=3669, text=""}
-checked_edits	26	{start=3670, end=3678, text=""}
-checked_edits	27	{start=3694, end=3704, text=""}
-checked_edits	28	{start=3738, end=3738, text=" if (!((Array.isArray(parts) && parts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type parts: string[] failed (fibonacci_bignum.kava, line 78)\");"}
-checked_edits	29	{start=3746, end=3751, text=""}
-checked_edits	30	{start=3771, end=3771, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (fibonacci_bignum.kava, line 79)\");"}
-checked_edits	31	{start=3845, end=3851, text="{ const result ="}
-checked_edits	32	{start=3867, end=3867, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (fibonacci_bignum.kava, line 77)\"); return result; }"}
-checked_edits	33	{start=3896, end=3903, text=""}
-checked_edits	34	{start=3904, end=3909, text=""}
-checked_edits	35	{start=3914, end=3920, text="{ const result ="}
-checked_edits	36	{start=3984, end=3984, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fibonacci_bignum.kava, line 87)\"); return result; }"}
-checked_edits	37	{start=4228, end=4235, text=""}
-checked_edits	38	{start=4239, end=4246, text=""}
-checked_edits	39	{start=4249, end=4254, text=""}
-checked_edits	40	{start=4255, end=4261, text=""}
-checked_edits	41	{start=4271, end=4276, text=""}
-checked_edits	42	{start=4281, end=4281, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (fibonacci_bignum.kava, line 95)\");"}
-checked_edits	43	{start=4887, end=4892, text=""}
-checked_edits	44	{start=4960, end=4960, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (fibonacci_bignum.kava, line 111)\");"}
-checked_edits	45	{start=5279, end=5284, text=""}
-checked_edits	46	{start=5285, end=5291, text=""}
-checked_edits	47	{start=5302, end=5309, text=""}
-checked_edits	48	{start=5316, end=5316, text=" if (!((Array.isArray(lo) && lo.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type lo: i64[] failed (fibonacci_bignum.kava, line 118)\");"}
-checked_edits	49	{start=5333, end=5340, text=""}
-checked_edits	50	{start=5347, end=5347, text=" if (!((Array.isArray(hi) && hi.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type hi: i64[] failed (fibonacci_bignum.kava, line 119)\");"}
-checked_edits	51	{start=5394, end=5401, text=""}
-checked_edits	52	{start=5407, end=5407, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type t: i64[] failed (fibonacci_bignum.kava, line 121)\");"}
-checked_edits	53	{start=5466, end=5474, text=""}
-checked_edits	54	{start=5490, end=5490, text=" if (!(typeof f100 === \"string\")) $kava_fail(\"kava: type f100: string failed (fibonacci_bignum.kava, line 124)\");"}
-checked_edits	55	{start=5561, end=5569, text=""}
-checked_edits	56	{start=5585, end=5585, text=" if (!(typeof f1000 === \"string\")) $kava_fail(\"kava: type f1000: string failed (fibonacci_bignum.kava, line 126)\");"}
-checked_edits	57	{start=5598, end=5603, text=""}
-checked_edits	58	{start=5615, end=5615, text=" if (!($kava_is_i64(rest))) $kava_fail(\"kava: type rest: i64 failed (fibonacci_bignum.kava, line 127)\");"}
-checked_edits	59	{start=5727, end=5735, text=""}
-checked_edits	60	{start=5751, end=5751, text=" if (!(typeof digits === \"string\")) $kava_fail(\"kava: type digits: string failed (fibonacci_bignum.kava, line 135)\");"}
+checked_edits	0	{start=2452, end=2457, text=""}
+checked_edits	1	{start=2467, end=2467, text=" if (!($kava_is_i32(N))) $kava_fail(\"kava: type N: i32 failed (fibonacci_bignum.kava, line 41)\");"}
+checked_edits	2	{start=2495, end=2500, text=""}
+checked_edits	3	{start=2512, end=2512, text=" if (!($kava_is_i64(BASE))) $kava_fail(\"kava: type BASE: i64 failed (fibonacci_bignum.kava, line 42)\");"}
+checked_edits	4	{start=2881, end=2888, text=""}
+checked_edits	5	{start=2891, end=2898, text=""}
+checked_edits	6	{start=2899, end=2905, text=""}
+checked_edits	7	{start=2923, end=2928, text=""}
+checked_edits	8	{start=2940, end=2940, text=" if (!($kava_is_i64(aLength))) $kava_fail(\"kava: type aLength: i64 failed (fibonacci_bignum.kava, line 49)\");"}
+checked_edits	9	{start=2956, end=2961, text=""}
+checked_edits	10	{start=2973, end=2973, text=" if (!($kava_is_i64(bLength))) $kava_fail(\"kava: type bLength: i64 failed (fibonacci_bignum.kava, line 50)\");"}
+checked_edits	11	{start=2985, end=2990, text=""}
+checked_edits	12	{start=2995, end=2995, text=" if (!($kava_is_i64(carry))) $kava_fail(\"kava: type carry: i64 failed (fibonacci_bignum.kava, line 51)\");"}
+checked_edits	13	{start=3003, end=3008, text=""}
+checked_edits	14	{start=3013, end=3013, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (fibonacci_bignum.kava, line 52)\");"}
+checked_edits	15	{start=3049, end=3054, text=""}
+checked_edits	16	{start=3077, end=3077, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (fibonacci_bignum.kava, line 54)\");"}
+checked_edits	17	{start=3192, end=3197, text=""}
+checked_edits	18	{start=3213, end=3213, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (fibonacci_bignum.kava, line 60)\");"}
+checked_edits	19	{start=3395, end=3400, text=""}
+checked_edits	20	{start=3401, end=3409, text=""}
+checked_edits	21	{start=3419, end=3427, text=""}
+checked_edits	22	{start=3440, end=3440, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (fibonacci_bignum.kava, line 70)\");"}
+checked_edits	23	{start=3479, end=3485, text="{ const result ="}
+checked_edits	24	{start=3488, end=3488, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (fibonacci_bignum.kava, line 69)\"); return result; }"}
+checked_edits	25	{start=3656, end=3663, text=""}
+checked_edits	26	{start=3664, end=3672, text=""}
+checked_edits	27	{start=3688, end=3698, text=""}
+checked_edits	28	{start=3732, end=3732, text=" if (!((Array.isArray(parts) && parts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type parts: string[] failed (fibonacci_bignum.kava, line 78)\");"}
+checked_edits	29	{start=3740, end=3745, text=""}
+checked_edits	30	{start=3765, end=3765, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (fibonacci_bignum.kava, line 79)\");"}
+checked_edits	31	{start=3839, end=3845, text="{ const result ="}
+checked_edits	32	{start=3861, end=3861, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (fibonacci_bignum.kava, line 77)\"); return result; }"}
+checked_edits	33	{start=3890, end=3897, text=""}
+checked_edits	34	{start=3898, end=3903, text=""}
+checked_edits	35	{start=3908, end=3914, text="{ const result ="}
+checked_edits	36	{start=3978, end=3978, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fibonacci_bignum.kava, line 87)\"); return result; }"}
+checked_edits	37	{start=4222, end=4229, text=""}
+checked_edits	38	{start=4233, end=4240, text=""}
+checked_edits	39	{start=4243, end=4248, text=""}
+checked_edits	40	{start=4249, end=4255, text=""}
+checked_edits	41	{start=4265, end=4270, text=""}
+checked_edits	42	{start=4275, end=4275, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (fibonacci_bignum.kava, line 95)\");"}
+checked_edits	43	{start=4881, end=4886, text=""}
+checked_edits	44	{start=4954, end=4954, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (fibonacci_bignum.kava, line 111)\");"}
+checked_edits	45	{start=5273, end=5278, text=""}
+checked_edits	46	{start=5279, end=5285, text=""}
+checked_edits	47	{start=5296, end=5303, text=""}
+checked_edits	48	{start=5310, end=5310, text=" if (!((Array.isArray(lo) && lo.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type lo: i64[] failed (fibonacci_bignum.kava, line 118)\");"}
+checked_edits	49	{start=5327, end=5334, text=""}
+checked_edits	50	{start=5341, end=5341, text=" if (!((Array.isArray(hi) && hi.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type hi: i64[] failed (fibonacci_bignum.kava, line 119)\");"}
+checked_edits	51	{start=5388, end=5395, text=""}
+checked_edits	52	{start=5401, end=5401, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type t: i64[] failed (fibonacci_bignum.kava, line 121)\");"}
+checked_edits	53	{start=5460, end=5468, text=""}
+checked_edits	54	{start=5484, end=5484, text=" if (!(typeof f100 === \"string\")) $kava_fail(\"kava: type f100: string failed (fibonacci_bignum.kava, line 124)\");"}
+checked_edits	55	{start=5555, end=5563, text=""}
+checked_edits	56	{start=5579, end=5579, text=" if (!(typeof f1000 === \"string\")) $kava_fail(\"kava: type f1000: string failed (fibonacci_bignum.kava, line 126)\");"}
+checked_edits	57	{start=5592, end=5597, text=""}
+checked_edits	58	{start=5609, end=5609, text=" if (!($kava_is_i64(rest))) $kava_fail(\"kava: type rest: i64 failed (fibonacci_bignum.kava, line 127)\");"}
+checked_edits	59	{start=5721, end=5729, text=""}
+checked_edits	60	{start=5745, end=5745, text=" if (!(typeof digits === \"string\")) $kava_fail(\"kava: type digits: string failed (fibonacci_bignum.kava, line 135)\");"}
 body_wraps	0
 uses	185
 uses	0	{name="N", index=1, line=41, column=7, role=Bound, code=Ordinary}

@@ -1,4 +1,4 @@
-// nibble_machine.kava: benchmark_races/nibble/nibble.js in typed KavaScript, the Nibble race's compiled contestant
+// nibble_machine.kava: benchmark_races/nibble/nibble.js in typed Kava, the Nibble race's compiled contestant
 // (js-x86's kava mode). The same machine, loops and output as nibble.js,
 // with types: every number is an i64, as nibble_machine.roc's are U64s. The one
 // change kava asked for, `Math.floor(a / b)` written `divTrunc(a, b)` (Roc's

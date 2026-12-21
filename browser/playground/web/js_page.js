@@ -54,11 +54,11 @@ const BUILTINS = [
   ["function frame(t) { ... }", "if the program declares it, called 30 times a second, t in seconds"],
 ];
 
-// What KavaScript adds to JavaScript, for a reader curious about what is
+// What Kava adds to JavaScript, for a reader curious about what is
 // coming: this build doesn't check or run it yet (KAVA_COMING).
 // docs/LANGUAGE.md has it whole.
-const KAVA_COMING = "Coming: this build doesn't run KavaScript yet. Its checker and strip are being ported to OCaml, and land with the middle's last step (U9); until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
-const KAVASCRIPT = [
+const KAVA_COMING = "Coming: this build doesn't run Kava yet. Its checker and strip are being ported to OCaml, and land with the middle's last step (U9); until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
+const KAVA_FEATURES = [
   ["i32, i64, number, string, boolean", "the scalar types; i32 and i64 are whole numbers that trap on overflow, an exact widening happens by itself, and any other conversion is written by name: toI32, toI64, toNumber"],
   ["string[], { x: i64, y: i64 }, Map<string, i64>, Set<i64>", "arrays, records, Maps and Sets of a type; a Map's keys and a Set's items are strings or integers"],
   ["function f(xs: string[], n: i64): i64, let count: i64 = 0", "a type goes after a parameter, after the parameters for the result (void when there is none), and after a let's or a const's name; each value that reaches a typed place is proved to fit"],
@@ -173,9 +173,9 @@ export function buildPage(runner, env = window) {
         element("div", { className: "col" }, [waiting, canvasLabel, canvas, output]),
       ]),
     ]),
-    element("h2", { textContent: "KavaScript, coming" }),
+    element("h2", { textContent: "Kava, coming" }),
     element("p", { className: "note", textContent: KAVA_COMING }),
-    element("dl", {}, KAVASCRIPT.flatMap(([what, more]) => [element("dt", { textContent: what }), element("dd", { textContent: more })])),
+    element("dl", {}, KAVA_FEATURES.flatMap(([what, more]) => [element("dt", { textContent: what }), element("dd", { textContent: more })])),
     element("h2", { textContent: "The JavaScript it runs" }),
     element("dl", {}, LANGUAGE.flatMap(([what, more]) => [element("dt", { textContent: what }), element("dd", { textContent: more })])),
     element("h2", { textContent: "The canvas builtins" }),
@@ -330,7 +330,7 @@ export function buildPage(runner, env = window) {
       return;
     }
     if (result.ending === "thrown") log(`${result.why}\n`);
-    // kava's refusal of a KavaScript program is its own line, `kava: ...`.
+    // kava's refusal of a Kava program is its own line, `kava: ...`.
     else if (result.ending === "refused" && result.why.startsWith("kava: ")) log(`${result.why}\n`);
     else if (result.ending !== "done") log(`js: ${result.why}\n`);
     say(SAID[result.ending] ?? result.ending, result.ending !== "done");

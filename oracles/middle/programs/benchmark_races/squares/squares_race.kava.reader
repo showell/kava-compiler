@@ -1,61 +1,61 @@
 kava-reader 1
 file	"squares_race.kava"
 strip_edits	21
-strip_edits	0	{start=606, end=611, text=""}
-strip_edits	1	{start=620, end=625, text=""}
-strip_edits	2	{start=631, end=636, text=""}
-strip_edits	3	{start=637, end=648, text=""}
-strip_edits	4	{start=648, end=667, text=""}
-strip_edits	5	{start=683, end=694, text=""}
-strip_edits	6	{start=711, end=716, text=""}
-strip_edits	7	{start=743, end=748, text=""}
-strip_edits	8	{start=776, end=781, text=""}
-strip_edits	9	{start=1162, end=1167, text=""}
-strip_edits	10	{start=1173, end=1178, text=""}
-strip_edits	11	{start=1187, end=1192, text=""}
-strip_edits	12	{start=1198, end=1203, text=""}
-strip_edits	13	{start=1204, end=1212, text=""}
-strip_edits	14	{start=1212, end=1231, text=""}
-strip_edits	15	{start=1245, end=1250, text=""}
-strip_edits	16	{start=1268, end=1273, text=""}
-strip_edits	17	{start=2285, end=2290, text=""}
-strip_edits	18	{start=2339, end=2344, text=""}
-strip_edits	19	{start=2396, end=2401, text=""}
-strip_edits	20	{start=2450, end=2455, text=""}
+strip_edits	0	{start=600, end=605, text=""}
+strip_edits	1	{start=614, end=619, text=""}
+strip_edits	2	{start=625, end=630, text=""}
+strip_edits	3	{start=631, end=642, text=""}
+strip_edits	4	{start=642, end=661, text=""}
+strip_edits	5	{start=677, end=688, text=""}
+strip_edits	6	{start=705, end=710, text=""}
+strip_edits	7	{start=737, end=742, text=""}
+strip_edits	8	{start=770, end=775, text=""}
+strip_edits	9	{start=1156, end=1161, text=""}
+strip_edits	10	{start=1167, end=1172, text=""}
+strip_edits	11	{start=1181, end=1186, text=""}
+strip_edits	12	{start=1192, end=1197, text=""}
+strip_edits	13	{start=1198, end=1206, text=""}
+strip_edits	14	{start=1206, end=1225, text=""}
+strip_edits	15	{start=1239, end=1244, text=""}
+strip_edits	16	{start=1262, end=1267, text=""}
+strip_edits	17	{start=2273, end=2278, text=""}
+strip_edits	18	{start=2327, end=2332, text=""}
+strip_edits	19	{start=2384, end=2389, text=""}
+strip_edits	20	{start=2438, end=2443, text=""}
 checked_edits	33
-checked_edits	0	{start=606, end=611, text=""}
-checked_edits	1	{start=620, end=625, text=""}
-checked_edits	2	{start=631, end=636, text=""}
-checked_edits	3	{start=637, end=648, text=""}
-checked_edits	4	{start=648, end=667, text=""}
-checked_edits	5	{start=683, end=694, text=""}
-checked_edits	6	{start=700, end=700, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (squares_race.kava, line 11)\");"}
-checked_edits	7	{start=711, end=716, text=""}
-checked_edits	8	{start=724, end=724, text=" if (!($kava_is_i64(draw))) $kava_fail(\"kava: type draw: i64 failed (squares_race.kava, line 12)\");"}
-checked_edits	9	{start=743, end=748, text=""}
-checked_edits	10	{start=763, end=763, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_race.kava, line 13)\");"}
-checked_edits	11	{start=776, end=781, text=""}
-checked_edits	12	{start=894, end=900, text="{ const result ="}
-checked_edits	13	{start=907, end=907, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (squares_race.kava, line 10)\"); return result; }"}
-checked_edits	14	{start=1162, end=1167, text=""}
-checked_edits	15	{start=1173, end=1178, text=""}
-checked_edits	16	{start=1187, end=1192, text=""}
-checked_edits	17	{start=1198, end=1203, text=""}
-checked_edits	18	{start=1204, end=1212, text=""}
-checked_edits	19	{start=1212, end=1231, text=""}
-checked_edits	20	{start=1245, end=1250, text=""}
-checked_edits	21	{start=1255, end=1255, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (squares_race.kava, line 27)\");"}
-checked_edits	22	{start=1268, end=1273, text=""}
-checked_edits	23	{start=1365, end=1371, text="{ const result ="}
-checked_edits	24	{start=1468, end=1468, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (squares_race.kava, line 26)\"); return result; }"}
-checked_edits	25	{start=2285, end=2290, text=""}
-checked_edits	26	{start=2328, end=2328, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
-checked_edits	27	{start=2339, end=2344, text=""}
-checked_edits	28	{start=2382, end=2382, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
-checked_edits	29	{start=2396, end=2401, text=""}
-checked_edits	30	{start=2439, end=2439, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
-checked_edits	31	{start=2450, end=2455, text=""}
-checked_edits	32	{start=2493, end=2493, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
+checked_edits	0	{start=600, end=605, text=""}
+checked_edits	1	{start=614, end=619, text=""}
+checked_edits	2	{start=625, end=630, text=""}
+checked_edits	3	{start=631, end=642, text=""}
+checked_edits	4	{start=642, end=661, text=""}
+checked_edits	5	{start=677, end=688, text=""}
+checked_edits	6	{start=694, end=694, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (squares_race.kava, line 11)\");"}
+checked_edits	7	{start=705, end=710, text=""}
+checked_edits	8	{start=718, end=718, text=" if (!($kava_is_i64(draw))) $kava_fail(\"kava: type draw: i64 failed (squares_race.kava, line 12)\");"}
+checked_edits	9	{start=737, end=742, text=""}
+checked_edits	10	{start=757, end=757, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_race.kava, line 13)\");"}
+checked_edits	11	{start=770, end=775, text=""}
+checked_edits	12	{start=888, end=894, text="{ const result ="}
+checked_edits	13	{start=901, end=901, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (squares_race.kava, line 10)\"); return result; }"}
+checked_edits	14	{start=1156, end=1161, text=""}
+checked_edits	15	{start=1167, end=1172, text=""}
+checked_edits	16	{start=1181, end=1186, text=""}
+checked_edits	17	{start=1192, end=1197, text=""}
+checked_edits	18	{start=1198, end=1206, text=""}
+checked_edits	19	{start=1206, end=1225, text=""}
+checked_edits	20	{start=1239, end=1244, text=""}
+checked_edits	21	{start=1249, end=1249, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (squares_race.kava, line 27)\");"}
+checked_edits	22	{start=1262, end=1267, text=""}
+checked_edits	23	{start=1359, end=1365, text="{ const result ="}
+checked_edits	24	{start=1462, end=1462, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (squares_race.kava, line 26)\"); return result; }"}
+checked_edits	25	{start=2273, end=2278, text=""}
+checked_edits	26	{start=2316, end=2316, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
+checked_edits	27	{start=2327, end=2332, text=""}
+checked_edits	28	{start=2370, end=2370, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
+checked_edits	29	{start=2384, end=2389, text=""}
+checked_edits	30	{start=2427, end=2427, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
+checked_edits	31	{start=2438, end=2443, text=""}
+checked_edits	32	{start=2481, end=2481, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
 body_wraps	0
 uses	80
 uses	0	{name="seeded_cells", index=1, line=10, column=10, role=Bound, code=Ordinary}
@@ -204,5 +204,5 @@ typed_parameters	6	{index=125, shape=i64}
 typed_fields	0
 tree_cuts	0
 expects	2
-expects	0	{keyword=93, past=110, span={start=988, end=1044, first={line=22, column=1}, past={line=22, column=57}}}
-expects	1	{keyword=199, past=213, span={start=1518, end=1598, first={line=33, column=1}, past={line=33, column=81}}}
+expects	0	{keyword=93, past=110, span={start=982, end=1038, first={line=22, column=1}, past={line=22, column=57}}}
+expects	1	{keyword=199, past=213, span={start=1512, end=1592, first={line=33, column=1}, past={line=33, column=81}}}

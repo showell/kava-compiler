@@ -1,6 +1,6 @@
-// KavaScript's polygon font: the broadcast graphics' letters as polygons
+// Kava's polygon font: the broadcast graphics' letters as polygons
 // the scene's raster fills (canvas/campfire/raster.js, nonzero winding), so
-// the text in the picture is drawn by KavaScript as everything else is, and
+// the text in the picture is drawn by Kava as everything else is, and
 // comes out the same under node and compiled to wasm.
 //
 // kava has no modules yet: a scene's build puts this text in front of the

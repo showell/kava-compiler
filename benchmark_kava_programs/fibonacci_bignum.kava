@@ -1,4 +1,4 @@
-// fibonacci_bignum.kava: benchmark_races/fib/fib_race.js in typed KavaScript, the fib race's compiled
+// fibonacci_bignum.kava: benchmark_races/fib/fib_race.js in typed Kava, the fib race's compiled
 // contestant (js-x86's kava mode): the same algorithm, limbs, loops and
 // output, with types. A limb, a length, a count and a place are i64s, as
 // fibonacci_bignum.roc's are U64s; a number is an i64[]. N is the full size's;

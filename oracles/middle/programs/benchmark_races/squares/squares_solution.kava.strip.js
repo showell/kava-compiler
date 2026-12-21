@@ -1,4 +1,4 @@
-// The squares challenge's solution in typed KavaScript: how many
+// The squares challenge's solution in typed Kava: how many
 // axis-aligned squares a map of trees holds, every square's four corners a
 // tree, its side at least 1 (README.md has the rule). The map is one flat
 // boolean[], row by row, with its width.

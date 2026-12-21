@@ -1,4 +1,4 @@
-// queens.js in typed KavaScript: Eight Queens by backtracking, its pure
+// queens.js in typed Kava: Eight Queens by backtracking, its pure
 // core (`frame(t, width, height)`'s polygons, `hud(t)`, `strip(t)` and
 // `ledger(t)`), held to queens.js exactly by canvas/queens/kava_check.shale,
 // which compares what each prints, as JSON, at a spread of t. The driver

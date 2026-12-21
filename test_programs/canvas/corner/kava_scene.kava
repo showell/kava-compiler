@@ -1,6 +1,6 @@
-// The all-KavaScript corner kick's module: canvas/corner/page.program's
+// The all-Kava corner kick's module: canvas/corner/page.program's
 // files (the math, font and scene libraries, corner.kava and
-// kava/lib/raster.kava), then this file, one program (KavaScript has no includes yet), compiled by js-to-wasm with
+// kava/lib/raster.kava), then this file, one program (Kava has no includes yet), compiled by js-to-wasm with
 // `exports=buffer,draw`, as canvas/campfire/kava_scene.kava is. kava.html
 // loads it; kava_page_check.shale builds and checks it. wasm/README.md, "The
 // browser's calling convention", is the contract: the page makes its buffer

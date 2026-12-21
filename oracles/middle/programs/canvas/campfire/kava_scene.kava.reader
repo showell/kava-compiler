@@ -1,46 +1,46 @@
 kava-reader 1
 file	"kava_scene.kava"
 strip_edits	16
-strip_edits	0	{start=782, end=787, text=""}
-strip_edits	1	{start=790, end=795, text=""}
-strip_edits	2	{start=796, end=809, text=""}
-strip_edits	3	{start=965, end=973, text=""}
-strip_edits	4	{start=975, end=981, text=""}
-strip_edits	5	{start=983, end=992, text=""}
-strip_edits	6	{start=995, end=1000, text=""}
-strip_edits	7	{start=1003, end=1008, text=""}
-strip_edits	8	{start=1009, end=1014, text=""}
-strip_edits	9	{start=1029, end=1036, text=""}
-strip_edits	10	{start=1070, end=1075, text=""}
-strip_edits	11	{start=1169, end=1175, text=""}
-strip_edits	12	{start=1374, end=1378, text=""}
-strip_edits	13	{start=1386, end=1395, text=""}
-strip_edits	14	{start=1424, end=1429, text=""}
-strip_edits	15	{start=1440, end=1446, text=""}
+strip_edits	0	{start=770, end=775, text=""}
+strip_edits	1	{start=778, end=783, text=""}
+strip_edits	2	{start=784, end=797, text=""}
+strip_edits	3	{start=953, end=961, text=""}
+strip_edits	4	{start=963, end=969, text=""}
+strip_edits	5	{start=971, end=980, text=""}
+strip_edits	6	{start=983, end=988, text=""}
+strip_edits	7	{start=991, end=996, text=""}
+strip_edits	8	{start=997, end=1002, text=""}
+strip_edits	9	{start=1017, end=1024, text=""}
+strip_edits	10	{start=1058, end=1063, text=""}
+strip_edits	11	{start=1157, end=1163, text=""}
+strip_edits	12	{start=1362, end=1366, text=""}
+strip_edits	13	{start=1374, end=1383, text=""}
+strip_edits	14	{start=1412, end=1417, text=""}
+strip_edits	15	{start=1428, end=1434, text=""}
 checked_edits	23
-checked_edits	0	{start=782, end=787, text=""}
-checked_edits	1	{start=790, end=795, text=""}
-checked_edits	2	{start=796, end=809, text=""}
-checked_edits	3	{start=813, end=819, text="{ const result ="}
-checked_edits	4	{start=839, end=839, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type result: own Pixel[] failed (kava_scene.kava, line 13)\"); return result; }"}
-checked_edits	5	{start=965, end=973, text=""}
-checked_edits	6	{start=975, end=981, text=""}
-checked_edits	7	{start=983, end=992, text=""}
-checked_edits	8	{start=995, end=1000, text=""}
-checked_edits	9	{start=1003, end=1008, text=""}
-checked_edits	10	{start=1009, end=1014, text=""}
-checked_edits	11	{start=1029, end=1036, text=""}
-checked_edits	12	{start=1058, end=1058, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 20)\");"}
-checked_edits	13	{start=1070, end=1075, text=""}
-checked_edits	14	{start=1169, end=1175, text=""}
-checked_edits	15	{start=1113, end=1119, text="{ const result ="}
-checked_edits	16	{start=1179, end=1179, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 19)\"); return result; }"}
-checked_edits	17	{start=1374, end=1378, text=""}
-checked_edits	18	{start=1386, end=1395, text=""}
-checked_edits	19	{start=1411, end=1411, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 28)\");"}
-checked_edits	20	{start=1424, end=1429, text=""}
-checked_edits	21	{start=1440, end=1446, text=""}
-checked_edits	22	{start=1458, end=1458, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 29)\");"}
+checked_edits	0	{start=770, end=775, text=""}
+checked_edits	1	{start=778, end=783, text=""}
+checked_edits	2	{start=784, end=797, text=""}
+checked_edits	3	{start=801, end=807, text="{ const result ="}
+checked_edits	4	{start=827, end=827, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type result: own Pixel[] failed (kava_scene.kava, line 13)\"); return result; }"}
+checked_edits	5	{start=953, end=961, text=""}
+checked_edits	6	{start=963, end=969, text=""}
+checked_edits	7	{start=971, end=980, text=""}
+checked_edits	8	{start=983, end=988, text=""}
+checked_edits	9	{start=991, end=996, text=""}
+checked_edits	10	{start=997, end=1002, text=""}
+checked_edits	11	{start=1017, end=1024, text=""}
+checked_edits	12	{start=1046, end=1046, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 20)\");"}
+checked_edits	13	{start=1058, end=1063, text=""}
+checked_edits	14	{start=1157, end=1163, text=""}
+checked_edits	15	{start=1101, end=1107, text="{ const result ="}
+checked_edits	16	{start=1167, end=1167, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 19)\"); return result; }"}
+checked_edits	17	{start=1362, end=1366, text=""}
+checked_edits	18	{start=1374, end=1383, text=""}
+checked_edits	19	{start=1399, end=1399, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 28)\");"}
+checked_edits	20	{start=1412, end=1417, text=""}
+checked_edits	21	{start=1428, end=1434, text=""}
+checked_edits	22	{start=1446, end=1446, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 29)\");"}
 body_wraps	0
 uses	36
 uses	0	{name="buffer", index=1, line=13, column=10, role=Bound, code=Ordinary}

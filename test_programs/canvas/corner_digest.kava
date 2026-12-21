@@ -1,5 +1,5 @@
-// KavaScript's own math: sin, cos, tan, atan2, exp and pow (with the log it
-// needs), in typed KavaScript of numbers alone, so a scene computes the same
+// Kava's own math: sin, cos, tan, atan2, exp and pow (with the log it
+// needs), in typed Kava of numbers alone, so a scene computes the same
 // digits under node (checked and strip modes) and compiled to wasm, which
 // imports no math from its host (Steve, 2026-11-29). They need not match
 // node's Math to the last digit: each is accurate to a few units in the
@@ -204,9 +204,9 @@ function math_atan2(y: number, x: number): number {
 	if (y < 0) return -MATH_PIO2;
 	return 0;
 }
-// KavaScript's polygon font: the broadcast graphics' letters as polygons
+// Kava's polygon font: the broadcast graphics' letters as polygons
 // the scene's raster fills (canvas/campfire/raster.js, nonzero winding), so
-// the text in the picture is drawn by KavaScript as everything else is, and
+// the text in the picture is drawn by Kava as everything else is, and
 // comes out the same under node and compiled to wasm.
 //
 // kava has no modules yet: a scene's build puts this text in front of the
@@ -1114,7 +1114,7 @@ function print_digest(t: number, polys: Polygon[]): void {
 	print_line("t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order));
 }
 // The corner kick's pure core (canvas/corner/corner.js), as typed
-// KavaScript. digest_main.kava's `main`, put after it by the checks,
+// Kava. digest_main.kava's `main`, put after it by the checks,
 // computes `frame(t)` for the times
 // canvas/corner/digest.mjs takes and prints the same digest of each (the
 // polygon count and checksums of the coordinates, the colours and the
