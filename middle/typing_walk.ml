@@ -995,16 +995,22 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
         match known with Declared shape -> `Shaped (shape, true) | Plain shape -> `Shaped (shape, false) | Literal -> `Literally | _ when is_literal_local operand known -> `Literally | _ -> `Shapeless
       in
       let left_shape = shaped left left_known and right_shape = shaped right right_known in
+      let toward_want shape declared =
+        match numeric_want want with
+        | Some wide when (not declared) && (not (Kava_types.equal wide shape)) && Typing_shapes.is_exact_widening shape wide -> (wide, true)
+        | _ -> (shape, declared)
+      in
       let operands =
         match (left_shape, right_shape) with
         | `Shaped (one, one_declared), `Shaped (other, other_declared) -> (
           match Typing_shapes.meeting_type one other with
-          | Some met -> `Settled (met, one_declared || other_declared)
+          | Some met -> `Settled (toward_want met (one_declared || other_declared))
           | None when Kava_types.equal one other -> `Settled (one, one_declared || other_declared)
           | None when one_declared || other_declared || (Typing_shapes.is_numeric one && Typing_shapes.is_numeric other) -> `Mixed (one, other)
           | None -> `Loose)
         | `Shaped (one, declared), `Literally ->
           if Typing_shapes.is_numeric one then begin
+            let one, declared = toward_want one declared in
             operand_settled state ~at right one;
             `Settled (one, declared)
           end
@@ -1012,6 +1018,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           else `Loose
         | `Literally, `Shaped (other, declared) ->
           if Typing_shapes.is_numeric other then begin
+            let other, declared = toward_want other declared in
             operand_settled state ~at left other;
             `Settled (other, declared)
           end

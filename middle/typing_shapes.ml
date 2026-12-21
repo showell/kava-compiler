@@ -31,6 +31,10 @@ let meeting_type one other =
   | Whole I32, Number | Number, Whole I32 -> Some Number
   | _ -> if is_numeric one && Kava_types.equal one other then Some one else None
 
+let numeric_meeting one other : Kava_types.shape option = if is_numeric one && is_numeric other then meeting_type one other else None
+
+let is_exact_widening one wide : bool = match meeting_type one wide with Some met -> Kava_types.equal met wide | None -> false
+
 let is_integer_literal value (spelling : Lexer.spelling) : bool =
   let safe = Kava_integers.safe_integer_range in
   spelling = Integer && value <= safe.high && value >= safe.low

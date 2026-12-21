@@ -421,6 +421,10 @@ let () =
     "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
   same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
+  same "a conditional's i32 and i64 arms meet at i64 (LANGUAGE.md 2.2: an i32 widens exactly)" (outcome "function f(a: i32, b: i64): i64 {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2)}`);\n") "ok";
+  same "a conditional's i32 and number arms meet at number" (outcome "function f(a: i32, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n") "ok";
+  same "near miss: an i64 arm and a number arm don't meet" (outcome "function f(a: i64, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n")
+    "kava: type: `(a < 0) ? a : b` has no known type (it is one of two values that differ), and `f`'s result is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number` (line 2, column 10)";
   same "an assignment inside an expression is refused (Steve 12-20: one effect per statement)" (outcome "let s = \"a\";\nlet t = \"b\";\nt = (s += \"x\");\nprint_line(`${t}`);\n")
     "kava: `s += \"x\"` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 3, column 6)";
   same "near miss: the same as two statements" (outcome "let s = \"a\";\nlet t = \"b\";\ns += \"x\";\nt = s;\nprint_line(`${t}`);\n") "ok";

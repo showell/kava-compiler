@@ -75,6 +75,9 @@ let join (one : known) (other : known) : known =
   | Declared mine, Plain theirs when Typing_shapes.is_same_scalar mine theirs -> one
   | Plain mine, Declared theirs when Typing_shapes.is_same_scalar mine theirs -> other
   | Plain mine, Plain theirs when mine = theirs -> one
+  | (Declared mine | Plain mine), (Declared theirs | Plain theirs) when Option.is_some (Typing_shapes.numeric_meeting mine theirs) -> (
+    let met = Option.get (Typing_shapes.numeric_meeting mine theirs) in
+    match (one, other) with Plain _, Plain _ -> Plain met | _ -> Declared met)
   | _ -> Unknown { subject = Unnamed; why = Given_both (described one, described other) }
 
 let kept_in_local (state : State.t) ~variable ~local ~(known : known) ~at =

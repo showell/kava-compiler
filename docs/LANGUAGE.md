@@ -71,7 +71,7 @@ An `i64` holds exactly the integers a JavaScript number holds exactly, so an `i6
 
 `i32`, `i64` and `number` are three distinct types. The rule between them is strict by default, but not ceremonial: a conversion that is exact happens implicitly, and one that could change a value is written by name.
 
-- An `i32` widens to an `i64` and to a `number` wherever one is expected: a typed `let`, an argument, a `return`, an operator's other side. Every `i32` is both exactly. So `i < xs.length` with `i` an `i32` compares two `i64`s, and `i + 0.5` is a `number` (`kava/tests/widening.kava`).
+- An `i32` widens to an `i64` and to a `number` wherever one is expected: a typed `let`, an argument, a `return`, an operator's other side, a conditional's other arm. Loose arithmetic whose operands are no declared type is done in the type its place expects when theirs widens to it exactly. Every `i32` is both exactly. So `i < xs.length` with `i` an `i32` compares two `i64`s, and `i + 0.5` is a `number` (`kava/tests/widening.kava`).
 - An `i64` reaches a `number` place only through `toNumber(x)`: an i64 is held to ±(2^53 - 1), so the conversion is exact, and it is written out so the switch to floating-point arithmetic shows in the code (Steve, 12-17; `refused/type-i64-number.kava`). A `number` reaches an integer place only through `toI32` or `toI64`, since it may hold a fraction or NaN (`refused/type-mismatch.kava`). An `i64` reaches an `i32` place only through `toI32`, which traps outside the range.
 - Arrays don't widen: an `i32[]` is no `number[]` (section 2.6).
 

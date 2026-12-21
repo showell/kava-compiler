@@ -16,6 +16,8 @@ val innermost : Kava_types.shape -> Kava_types.shape
 val is_same_scalar : Kava_types.shape -> Kava_types.shape -> bool
 
 val meeting_type : Kava_types.shape -> Kava_types.shape -> Kava_types.shape option
+val numeric_meeting : Kava_types.shape -> Kava_types.shape -> Kava_types.shape option
+val is_exact_widening : Kava_types.shape -> Kava_types.shape -> bool
 
 val is_literal_default : Ast.expression -> Kava_types.shape -> bool
 
