@@ -15,6 +15,10 @@ When a decision touches one of these, the call is already made.
   back." "We OWN this codebase. If mistakes were made, we will fix them down
   to the very root." Reading Roc's code is fine for exact external facts
   (encodings, node's print format, float algorithms).
+- **Every layer is ours to fix** (12-21): "We own the entire codebase. If
+  something in ANY layer is broken, we fix it. We don't paper over
+  problems." No layer is frozen, the middle included: a wrong type is
+  changed where it lives.
 - **Oracles change deliberately** (12-15: "make sure that oracles are
   changed intentionally and not accidentally"): by scripts/oracle_regen.shale,
   the reason in the commit ([oracles/README.md](../oracles/README.md)).
@@ -62,7 +66,7 @@ made the design reactive: "I don't want to be a slave to our past mistakes.
 That's not efficient." Design a layer's types for its whole breadth, then
 build the next layer against them; order the families on purpose. "Focus on
 OCaml types above all else. Once the types are sane, the functions will be
-pretty mechanical to write." The middle stays fixed and only gains fields.
+pretty mechanical to write."
 
 **Every step ends in something checkable:** an agreed note, a type that
 compiles, an exact artifact that holds, or a deletion. A layer's temporary
