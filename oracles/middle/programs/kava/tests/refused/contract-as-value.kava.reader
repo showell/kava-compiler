@@ -1,9 +1,9 @@
 kava-reader 1
 file	"contract-as-value.kava"
 strip_edits	1
-strip_edits	0	{start=147, end=163, text=""}
+strip_edits	0	{start=158, end=174, text=""}
 checked_edits	1
-checked_edits	0	{start=147, end=163, text=""}
+checked_edits	0	{start=158, end=174, text=""}
 body_wraps	0
 uses	8
 uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}

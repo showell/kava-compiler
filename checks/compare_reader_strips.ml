@@ -91,7 +91,7 @@ let () =
     let all = programs folder in
     let matched_text = ref 0 and matched_refusal = ref 0 and conversions = ref 0 in
     let at_typing = ref 0 and at_arity = ref 0 and at_earlier_steps = ref 0 in
-    let matched = ref 0 and later_cost = ref 0 and later_contracts = ref 0 and later_edits = ref 0 and differing = ref [] in
+    let matched = ref 0 and later_edits = ref 0 and differing = ref [] in
     let outcomes = ref [] in
     let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
@@ -127,11 +127,9 @@ let () =
               sorted path (match at with Typing -> "refused at typing" | Arity -> "refused at arity" | Earlier_steps -> "refused at an earlier step");
               incr matched;
               incr (match at with Typing -> at_typing | Arity -> at_arity | Earlier_steps -> at_earlier_steps)
-            | Later_cost -> sorted path "a later layer's: cost"; incr later_cost
-            | Later_contracts -> sorted path "a later layer's: contracts"; incr later_contracts
             | Oracles_apart ->
               let said = match proved with Proved_reads -> "reads the program\n" | Proved_refuses { line; _ } -> line in
-              differing := (path, Printf.sprintf "the oracles part: the strip refusal is no cost step's, and .proved doesn't make it:\n    strip:   %s    .proved: %s" oracle said) :: !differing
+              differing := (path, Printf.sprintf "the oracles part: .proved doesn't make the strip refusal:\n    strip:   %s    .proved: %s" oracle said) :: !differing
             | Differs -> (
               let got = Option.value ~default:"(the middle reads the program)\n" middle in
               match Oracle_compare.first_difference oracle got with
@@ -151,9 +149,9 @@ let () =
     List.iter (fun line -> differing := (line, "its outcome moved; this run's outcomes: " ^ written) :: !differing) moved;
     let differing = List.rev !differing in
     Printf.printf
-      "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %d refused at typing, %d at arity, %d at the earlier steps); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared (%d at cost, %d at the contracts); %d differ only on lines calling another later layer's strip edits; %d differ\n"
+      "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %d refused at typing, %d at arity, %d at the earlier steps); %d match once the conversions the type rules prove are erased; %d differ only on lines calling another later layer's strip edits; %d differ\n"
       !matched (List.length all) !matched_text !matched_refusal
-      !at_typing !at_arity !at_earlier_steps !conversions (!later_cost + !later_contracts) !later_cost !later_contracts !later_edits (List.length differing);
+      !at_typing !at_arity !at_earlier_steps !conversions !later_edits (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

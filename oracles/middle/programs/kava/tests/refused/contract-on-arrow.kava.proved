@@ -1,2 +1,9 @@
 kava-proved 1
-refused	contracts	2	28	a contract is proved on a declared function alone: declare it `function name(...) { ... }`, or take the clause off
+traps	0
+declared-fields	0
+bindings	1
+binding	0	2	15	i32
+expressions	1
+expression	0	3	19	Call	i32
+signatures	1
+signature	0	2	14	"half"	Proved(i32)	[("x", Proved(i32))]

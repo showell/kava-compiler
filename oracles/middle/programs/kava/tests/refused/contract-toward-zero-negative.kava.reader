@@ -1,27 +1,27 @@
 kava-reader 1
 file	"contract-toward-zero-negative.kava"
 strip_edits	7
-strip_edits	0	{start=284, end=289, text=""}
-strip_edits	1	{start=290, end=295, text=""}
-strip_edits	2	{start=295, end=321, text=""}
-strip_edits	3	{start=358, end=363, text=""}
-strip_edits	4	{start=364, end=369, text=""}
-strip_edits	5	{start=379, end=384, text=""}
-strip_edits	6	{start=399, end=404, text=""}
+strip_edits	0	{start=295, end=300, text=""}
+strip_edits	1	{start=301, end=306, text=""}
+strip_edits	2	{start=306, end=332, text=""}
+strip_edits	3	{start=369, end=374, text=""}
+strip_edits	4	{start=375, end=380, text=""}
+strip_edits	5	{start=390, end=395, text=""}
+strip_edits	6	{start=410, end=415, text=""}
 checked_edits	13
-checked_edits	0	{start=284, end=289, text=""}
-checked_edits	1	{start=290, end=295, text=""}
-checked_edits	2	{start=295, end=321, text=""}
-checked_edits	3	{start=326, end=332, text="{ const result ="}
-checked_edits	4	{start=335, end=335, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=358, end=363, text=""}
-checked_edits	6	{start=364, end=369, text=""}
-checked_edits	7	{start=379, end=384, text=""}
-checked_edits	8	{start=389, end=389, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (contract-toward-zero-negative.kava, line 6)\");"}
-checked_edits	9	{start=399, end=404, text=""}
-checked_edits	10	{start=409, end=409, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (contract-toward-zero-negative.kava, line 7)\");"}
-checked_edits	11	{start=489, end=495, text="{ const result ="}
-checked_edits	12	{start=500, end=500, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=295, end=300, text=""}
+checked_edits	1	{start=301, end=306, text=""}
+checked_edits	2	{start=306, end=332, text=""}
+checked_edits	3	{start=337, end=343, text="{ const result ="}
+checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=369, end=374, text=""}
+checked_edits	6	{start=375, end=380, text=""}
+checked_edits	7	{start=390, end=395, text=""}
+checked_edits	8	{start=400, end=400, text=" if (!($kava_is_i32(v))) $kava_fail(\"kava: type v: i32 failed (contract-toward-zero-negative.kava, line 6)\");"}
+checked_edits	9	{start=410, end=415, text=""}
+checked_edits	10	{start=420, end=420, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (contract-toward-zero-negative.kava, line 7)\");"}
+checked_edits	11	{start=500, end=506, text="{ const result ="}
+checked_edits	12	{start=511, end=511, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-toward-zero-negative.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	20
 uses	0	{name="digit16", index=1, line=2, column=10, role=Bound, code=Ordinary}

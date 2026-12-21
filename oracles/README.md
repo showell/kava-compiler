@@ -36,9 +36,11 @@ compares use), writes the moved ones, deletes the ones the port no longer
 writes, and runs the oracle gates. What moved is git's diff. Files with no
 printer are edited by hand: the VM's runs, a `.wasm-run` (node's, over
 the program's strip), and a `.wasm-counted` (from the counted compare's
-DIFFER line). A strip or `.proved` refusal at the cost check or the
-contracts (U6, U7), which the compiler doesn't have yet, is held as a later
-layer's and not printed.
+DIFFER line). A refused test whose stated refusal is the cost check's or
+the contracts' (U6, U7, steps the compiler hasn't written; the refusal's
+first word, `cost` or `contracts`) is held by that statement: the
+compiler reads past it, and its files print what it does
+(scripts/middle_oracles_gate.shale).
 
 ## The front end's (`front_end/`)
 

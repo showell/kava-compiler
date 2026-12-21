@@ -1,15 +1,15 @@
 kava-reader 1
 file	"contract-number.kava"
 strip_edits	3
-strip_edits	0	{start=226, end=234, text=""}
-strip_edits	1	{start=235, end=243, text=""}
-strip_edits	2	{start=243, end=258, text=""}
+strip_edits	0	{start=237, end=245, text=""}
+strip_edits	1	{start=246, end=254, text=""}
+strip_edits	2	{start=254, end=269, text=""}
 checked_edits	5
-checked_edits	0	{start=226, end=234, text=""}
-checked_edits	1	{start=235, end=243, text=""}
-checked_edits	2	{start=243, end=258, text=""}
-checked_edits	3	{start=263, end=269, text="{ const result ="}
-checked_edits	4	{start=272, end=272, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contract-number.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=237, end=245, text=""}
+checked_edits	1	{start=246, end=254, text=""}
+checked_edits	2	{start=254, end=269, text=""}
+checked_edits	3	{start=274, end=280, text="{ const result ="}
+checked_edits	4	{start=283, end=283, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (contract-number.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	6
 uses	0	{name="scale", index=1, line=2, column=10, role=Bound, code=Ordinary}

@@ -1,2 +1,22 @@
 kava-proved 1
-refused	contracts	9	19	`digit16`'s `requires 0 <= d && d < 16` isn't proved at this call (it passes `v % 16` for `d`): here `d` is known only as -15..15: add an `if` before the call, a `requires` to `digit_sum`, or an `ensures` to what the value comes from
+traps	3
+trap	0	9	22	Remainder	i32
+trap	1	9	5	Compound("+=")	i32
+trap	2	10	9	Divided	i32
+declared-fields	0
+bindings	4
+binding	0	2	18	i32
+binding	1	5	20	i32
+binding	2	6	7	i32
+binding	3	7	7	i32
+expressions	7
+expression	0	8	12	Binary	boolean
+expression	1	9	5	Binary	i32
+expression	2	9	19	Call	i32
+expression	3	9	22	Binary	i32
+expression	4	10	17	Call	i32
+expression	5	14	24	Call	i32
+expression	6	14	25	Unary	i32
+signatures	2
+signature	0	2	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	1	5	1	"digit_sum"	Proved(i32)	[("n", Proved(i32))]

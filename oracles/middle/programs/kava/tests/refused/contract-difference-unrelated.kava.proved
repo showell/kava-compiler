@@ -1,2 +1,12 @@
 kava-proved 1
-refused	contracts	2	35	`gap`'s `ensures 0 <= result` isn't proved at a `return`: here `result` is known only as -4294967295..4294967295: add a `requires`, or an `if` before the `return`
+traps	1
+trap	0	3	12	Overflow	i32
+declared-fields	0
+bindings	2
+binding	0	2	14	i32
+binding	1	2	22	i32
+expressions	2
+expression	0	3	12	Binary	i32
+expression	1	5	18	Call	i32
+signatures	1
+signature	0	2	1	"gap"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]

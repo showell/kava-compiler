@@ -2,8 +2,6 @@ let read path = In_channel.with_open_bin path In_channel.input_all
 
 let programs folder = Corpus.programs folder ~marker:".proved"
 
-let later_steps = [ "contracts" ]
-
 type outcome = Refused of string | Read of string
 
 let with_expects = ref 0 and functions_held = ref 0 and read_faults = ref []
@@ -49,8 +47,6 @@ let oracle_outcome path oracle =
     Printf.printf "proved rules: %s is no `kava-proved 1` oracle: neither a refusal nor a `traps` line after its header\n" path;
     exit 2
 
-let step_word line = match String.split_on_char '\t' line with "refused" :: step :: _ -> step | _ -> ""
-
 let said (outcome : outcome) ~(other : outcome) =
   match (outcome, other) with
   | Refused line, _ -> line
@@ -66,18 +62,12 @@ let said (outcome : outcome) ~(other : outcome) =
 
 let () =
   match Sys.argv with
-  | [| _; folder; steps |] | [| _; folder; steps; "take" |] ->
-    let take = Array.length Sys.argv = 4 in
+  | [| _; folder |] | [| _; folder; "take" |] ->
+    let take = Array.length Sys.argv = 3 in
     let outcomes = ref [] in
     let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
-    let order = String.split_on_char ',' steps in
-    (match List.filter (fun s -> Oracle_compare.rank order s = None) later_steps with
-     | [] -> ()
-     | missing ->
-       Printf.printf "proved rules: the steps given (%s) don't name %s\n" steps (String.concat ", " missing);
-       exit 2);
     let all = programs folder in
-    let reads = ref 0 and refusals = ref 0 and later_layer = ref 0 and differing = ref [] in
+    let reads = ref 0 and refusals = ref 0 and differing = ref [] in
     let differ path detail = differing := (path, detail) :: !differing in
     List.iter
       (fun path ->
@@ -86,19 +76,13 @@ let () =
         | Error why -> differ path ("the run broke: " ^ why)
         | Ok got -> (
           match oracle with
-          | Refused line when List.mem (step_word line) later_steps -> (
-            match got with
-            | Refused port_line when Oracle_compare.rank order (step_word port_line) < Oracle_compare.rank order (step_word line) ->
-              differ path (Printf.sprintf "the port refuses before the oracle's %s, which kava reached:\n    port:   %s" (step_word line) port_line)
-            | Refused _ | Read _ -> sorted path "a later layer's"; incr later_layer)
           | _ when got = oracle -> ( match oracle with Read _ -> sorted path "reads"; incr reads | Refused _ -> sorted path "refused alike"; incr refusals)
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle ~other:got) (said got ~other:oracle))))
       all;
     let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "proved_outcomes.txt") !outcomes in
     List.iter (fun line -> differ line ("its outcome moved; this run's outcomes: " ^ written)) moved;
     let differing = List.rev !differing in
-    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d differ\n"
-      (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) (List.length differing);
+    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d differ\n" (!reads + !refusals) (List.length all) !reads !refusals (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     let read_faults = List.rev !read_faults in
     Printf.printf "compilers' trees: %d programs with expects, each C3 the reparse's statements by start; %d programs' functions all visited; %d differ\n"
@@ -106,5 +90,5 @@ let () =
     List.iteri (fun i (file, detail) -> if i < 10 then Printf.printf "  %s, %s\n" file detail) read_faults;
     if differing <> [] || read_faults <> [] then exit 1
   | _ ->
-    Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated> [take]\n" Sys.argv.(0);
+    Printf.eprintf "usage: %s <oracles/middle/programs> [take]\n" Sys.argv.(0);
     exit 2

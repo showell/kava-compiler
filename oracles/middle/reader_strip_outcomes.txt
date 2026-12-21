@@ -109,10 +109,10 @@ oracles/middle/programs/kava/tests/collections.kava	strip text but for lines cal
 oracles/middle/programs/kava/tests/comparator-integer.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/calls.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/classes.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/compile/cost_chain.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/compile/cost_chain.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/cost_claims.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/empty_functions.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/compile/fanout.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/compile/fanout.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/functions.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/compile/locals.kava	refused at typing
 oracles/middle/programs/kava/tests/compile/long_body.kava	strip text but for lines calling a later layer's edits
@@ -142,8 +142,8 @@ oracles/middle/programs/kava/tests/cost/by_binding_unique.kava	strip text but fo
 oracles/middle/programs/kava/tests/cost/callback_named.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/calls.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/claim_typed.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/cost/cliff.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/cost/composed.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/cost/cliff.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/cost/composed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/dedupe.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/difference_number.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/divided.kava	strip text but for lines calling a later layer's edits
@@ -151,12 +151,12 @@ oracles/middle/programs/kava/tests/cost/doubling.kava	strip text but for lines c
 oracles/middle/programs/kava/tests/cost/floors.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/fresh.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/halving.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/cost/halving_cliff.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/cost/halving_cliff.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/kept.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/length_read.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/lengths.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/nested.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/cost/owned.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/cost/owned.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/reached.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/required.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/resolved.kava	strip text but for lines calling a later layer's edits
@@ -165,7 +165,7 @@ oracles/middle/programs/kava/tests/cost/sorted.kava	strip text but for lines cal
 oracles/middle/programs/kava/tests/cost/spread_named.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/traced.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/traced_open.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/tests/cost/typed_cliff.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/cost/typed_cliff.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/typed_counted.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/cost/unclaimed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/dedupe.kava	strip text but for lines calling a later layer's edits
@@ -354,9 +354,9 @@ oracles/middle/programs/kava/tests/refused/concat-other-type.kava	refused at typ
 oracles/middle/programs/kava/tests/refused/concat-scalar-argument.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/continue-labelled-for-of.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/continue-labelled-for.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/contract-as-value.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-call-result.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-constant-shadowed.kava	a later layer's: contracts
+oracles/middle/programs/kava/tests/refused/contract-as-value.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-call-result.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-constant-shadowed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/contract-default-array.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/contract-default-arrow.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/contract-default-assignment.kava	refused at an earlier step
@@ -364,55 +364,55 @@ oracles/middle/programs/kava/tests/refused/contract-default-for-of.kava	refused 
 oracles/middle/programs/kava/tests/refused/contract-default-object.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/contract-default-parameter.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/contract-default-writes-parameter.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/contract-difference-unrelated.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-divisor-unknown.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-ensures-shadowed.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-ensures-unproved.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-length-alias.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-length-holder.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-length-record.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-loop-carried.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-mask-negative.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-no-return.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-number.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-ensures.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-requires.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-at-most.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-greater.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-less.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-on-arrow.kava	a later layer's: contracts
+oracles/middle/programs/kava/tests/refused/contract-difference-unrelated.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-divisor-unknown.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-ensures-shadowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-ensures-unproved.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-length-alias.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-length-holder.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-length-record.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-loop-carried.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-mask-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-no-return.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-number.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-ensures.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-requires.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-at-most.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-greater.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-less.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-on-arrow.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/contract-requires-too-few.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/contract-requires-unproved.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-shadowed.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-toward-zero-negative.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-twice.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-typed-unnarrowed.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/contract-written.kava	a later layer's: contracts
-oracles/middle/programs/kava/tests/refused/cost-alias-param.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-bound-refreshed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-call-binding-capture.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-call-binding-pattern.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-call-binding-priced.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-call-binding-twice.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-callback-recursion-named.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-callback-recursion.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-callback.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-callee-size.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-chained-assign.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/contract-requires-unproved.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-shadowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-toward-zero-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-twice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-typed-unnarrowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/contract-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-alias-param.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-bound-refreshed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-call-binding-capture.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-call-binding-pattern.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-call-binding-priced.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-call-binding-twice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-callback-recursion-named.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-callback-recursion.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-callback.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-callee-size.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-chained-assign.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-claim-array-plain.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-claim-array-written.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-claim-array-written.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-claim-arrow.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-boolean.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-constructor.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-difference-array.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-escapes.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-grows.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-item-shadowed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-reversed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-shadowed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-slice-shadowed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-unrequired.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claim-difference-walks-larger.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-escapes.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-grows.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-item-shadowed.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-reversed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-shadowed.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-slice-shadowed.kava	strip text once the proved conversions are erased
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-unrequired.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-claim-difference-walks-larger.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-claim-difference.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/cost-claim-local-root.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-method.kava	refused at an earlier step
@@ -426,177 +426,177 @@ oracles/middle/programs/kava/tests/refused/cost-claim-unmeasured-first.kava	refu
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped-default.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped-result.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-claim-untyped.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-claim-word-written.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-claimed-callee.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-cliff.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-comparator-walk-message.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-concat-argument.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-constant-claim.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-constant-loop.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-constant-receivers.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-claim-word-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-claimed-callee.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-cliff.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-comparator-walk-message.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-concat-argument.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-constant-claim.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-constant-loop.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-constant-receivers.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-constant-sized.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/cost-countdown-stepped-up.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-countdown.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-counter-callback.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-counter-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-counter-plus-length.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-counter-reset.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-counter-stepped-back.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-cubic.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-destructure-assign.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-divided-unknown.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-closure.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-index-store.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-map-set.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-nested-stash.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-escapes-top-level.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-field-walk.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-captured.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-counter-written.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-difference.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-down-counter.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-negative-remainder.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-negative.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-reassigned.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-unbounded.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-floor-unrequired.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-alias-counter.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-alias-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-callback-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-captured.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-held.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-index-overwrite.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-index-sparse.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-map-item-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-nested-sort.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-overwrite-strings.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-passed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-self-concat.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-self-counter.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-fresh-splice.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grown-string.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-countdown-stepped-up.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-countdown.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-counter-callback.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-counter-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-counter-plus-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-counter-reset.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-counter-stepped-back.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-cubic.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-destructure-assign.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-divided-unknown.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-closure.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-index-store.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-map-set.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-nested-stash.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-escapes-top-level.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-field-walk.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-floor-captured.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-counter-written.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-difference.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-down-counter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-negative-remainder.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-negative.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-reassigned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-unbounded.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-floor-unrequired.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-alias-counter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-alias-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-callback-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-captured.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-held.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-index-overwrite.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-index-sparse.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-map-item-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-nested-sort.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-overwrite-strings.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-passed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-self-concat.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-self-counter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-fresh-splice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grown-string.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-grows-aliased-parameters.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/cost-grows-captured.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-grows-captured.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-grows-default-parameter.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-grows-for-of.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-holder-method.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-identity-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-in-callee.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-length-prefix.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-length-times.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-method-named-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-optional-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-optional.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-rest-parameter.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-rest-target.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-three-calls-down.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-through-field.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-grows-walked.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-grows-for-of.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-holder-method.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-identity-helper.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-in-callee.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-length-prefix.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-length-times.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-method-named-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-optional-helper.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-optional.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-rest-parameter.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-rest-target.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-three-calls-down.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-through-field.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-grows-walked.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-guarded-alias.kava	refused at typing
 oracles/middle/programs/kava/tests/refused/cost-guarded-nested-capture.kava	refused at typing
-oracles/middle/programs/kava/tests/refused/cost-guarded-prefix-length.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-halving-power-range.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-halving-stands-still.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-halving-unnamed-range.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-halving-walk-message.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-halving-written-elsewhere.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-infinity-bound.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-join-separator.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-down-untyped.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-record-local.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-record.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-write-alias.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-write-before.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-write-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-write-nested-name.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-length-write-squared.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-guarded-prefix-length.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-halving-power-range.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-halving-stands-still.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-halving-unnamed-range.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-halving-walk-message.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-halving-written-elsewhere.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-infinity-bound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-join-separator.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-down-untyped.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-record-local.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-record.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-write-alias.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-write-before.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-write-helper.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-write-nested-name.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-length-write-squared.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-linear-unsized.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/cost-logical-assign.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-loose-claim.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-callback-row.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-callee-item.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-destructured-item.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-holder-grid.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-holder-map.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-holder-push.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-item-bound.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-loops.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-rest-head.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-row-bound.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-row-callee.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-row-length-local.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-nested-row-walk.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-new-array-in-loop.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-not-equal-bound.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-logical-assign.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-loose-claim.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-callback-row.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-callee-item.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-destructured-item.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-holder-grid.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-holder-map.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-holder-push.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-item-bound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-loops.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-nested-rest-head.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-row-bound.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-row-callee.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-row-length-local.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-nested-row-walk.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-new-array-in-loop.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-not-equal-bound.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-old-spelling-constant.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/cost-old-spelling.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/cost-param-default-claimed.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-param-default-walk.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-param-default.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-param-pattern-callback.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-param-pattern-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-param-pattern.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-paren-arg.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-paren-walk.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-param-pattern-callback.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-param-pattern-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-param-pattern.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-paren-arg.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-paren-walk.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-pattern-default-body.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-pattern-default-claimed.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-pattern-default-head.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-pattern-default-object.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/cost-pattern-default-unnamed.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-reassigned-local.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-recursive-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-recursive.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-field-word.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-missing.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-nested-name.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-other-word.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-reversed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-shadowed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-required-written.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-assigned.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-constant.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-nested-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-object-pattern.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-unnamed-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-rest-unnamed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-max.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-negate.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-sum-callee.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-sum-left.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-sum-two-locals.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-sum.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-self-ternary.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-shadow-declarator.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-shadow-nested.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-shadow-pattern.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-sort-linear.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-spread-unnamed-copy.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-step-unbounded.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-reassigned-local.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-recursive-helper.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-recursive.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-required-field-word.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-required-missing.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-required-nested-name.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-required-other-word.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-required-reversed.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-required-shadowed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-required-written.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-rest-assigned.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-constant.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-nested-helper.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-object-pattern.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-unnamed-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-rest-unnamed.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-max.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-negate.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-sum-callee.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-sum-left.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-sum-two-locals.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-sum.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-self-ternary.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-shadow-declarator.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-shadow-nested.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-shadow-pattern.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-sort-linear.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-spread-unnamed-copy.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-step-unbounded.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-top-level-claim.kava	refused at an earlier step
-oracles/middle/programs/kava/tests/refused/cost-traced-choice.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-compound.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-doubling-power.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-element.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-helper-return.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-literal-product.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-literal-unnamed.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-traced-square-bound.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-traced-choice.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-traced-compound.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-traced-doubling-power.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-traced-element.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-traced-helper-return.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-traced-literal-product.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-traced-literal-unnamed.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-traced-square-bound.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-two-sizes.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/cost-unclaimed-callee.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-deep.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-unnamed.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-unclaimed-callee.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-deep.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-unnamed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-unknown-class.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/cost-unknown-receiver.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unnamed-bound.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unnamed-size.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unpriced-helper.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-unpriced-method.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-value-call-element.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-value-call-lookup.kava	a later layer's: cost
-oracles/middle/programs/kava/tests/refused/cost-while.kava	a later layer's: cost
+oracles/middle/programs/kava/tests/refused/cost-unknown-receiver.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-unnamed-bound.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unnamed-size.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unpriced-helper.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unpriced-method.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-value-call-element.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-value-call-lookup.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/kava/tests/refused/cost-while.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/defaults-catch.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/defaults-constructor.kava	refused at an earlier step
 oracles/middle/programs/kava/tests/refused/defaults-method.kava	refused at an earlier step

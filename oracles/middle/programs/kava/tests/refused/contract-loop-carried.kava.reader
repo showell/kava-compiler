@@ -1,24 +1,24 @@
 kava-reader 1
 file	"contract-loop-carried.kava"
 strip_edits	6
-strip_edits	0	{start=268, end=273, text=""}
-strip_edits	1	{start=274, end=279, text=""}
-strip_edits	2	{start=279, end=295, text=""}
-strip_edits	3	{start=329, end=334, text=""}
-strip_edits	4	{start=335, end=340, text=""}
-strip_edits	5	{start=350, end=355, text=""}
+strip_edits	0	{start=279, end=284, text=""}
+strip_edits	1	{start=285, end=290, text=""}
+strip_edits	2	{start=290, end=306, text=""}
+strip_edits	3	{start=340, end=345, text=""}
+strip_edits	4	{start=346, end=351, text=""}
+strip_edits	5	{start=361, end=366, text=""}
 checked_edits	11
-checked_edits	0	{start=268, end=273, text=""}
-checked_edits	1	{start=274, end=279, text=""}
-checked_edits	2	{start=279, end=295, text=""}
-checked_edits	3	{start=300, end=306, text="{ const result ="}
-checked_edits	4	{start=309, end=309, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-loop-carried.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=329, end=334, text=""}
-checked_edits	6	{start=335, end=340, text=""}
-checked_edits	7	{start=350, end=355, text=""}
-checked_edits	8	{start=360, end=360, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (contract-loop-carried.kava, line 6)\");"}
-checked_edits	9	{start=408, end=414, text="{ const result ="}
-checked_edits	10	{start=417, end=417, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-loop-carried.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=279, end=284, text=""}
+checked_edits	1	{start=285, end=290, text=""}
+checked_edits	2	{start=290, end=306, text=""}
+checked_edits	3	{start=311, end=317, text="{ const result ="}
+checked_edits	4	{start=320, end=320, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-loop-carried.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=340, end=345, text=""}
+checked_edits	6	{start=346, end=351, text=""}
+checked_edits	7	{start=361, end=366, text=""}
+checked_edits	8	{start=371, end=371, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (contract-loop-carried.kava, line 6)\");"}
+checked_edits	9	{start=419, end=425, text="{ const result ="}
+checked_edits	10	{start=428, end=428, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-loop-carried.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	15
 uses	0	{name="digit", index=1, line=2, column=10, role=Bound, code=Ordinary}

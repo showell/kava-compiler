@@ -22,7 +22,7 @@ let () =
     let sorted path outcome = outcomes := (path, outcome) :: !outcomes in
     let all = programs folder in
     let texts = ref 0 and texts_matched = ref 0 and refusals = ref 0 and refusals_matched = ref 0 in
-    let later_cost = ref 0 and later_contracts = ref 0 and differing = ref [] in
+    let differing = ref [] in
     let differs path detail = differing := (path, detail) :: !differing in
     let first_difference path oracle got =
       match Oracle_compare.first_difference oracle got with
@@ -51,16 +51,13 @@ let () =
           let middle = match got with Refusal line -> Some line | Strip _ | Broke _ -> None in
           match Strip_refusals.verdict ~strip:oracle ~proved ~middle with
           | Matched _ -> sorted path "refused alike"; incr refusals_matched
-          | Later_cost -> sorted path "a later layer's: cost"; incr later_cost
-          | Later_contracts -> sorted path "a later layer's: contracts"; incr later_contracts
-          | Oracles_apart -> differs path (Printf.sprintf "the oracles part: the strip refusal is no cost step's, and .proved doesn't make it:\n    strip:   %s" oracle)
+          | Oracles_apart -> differs path (Printf.sprintf "the oracles part: .proved doesn't make the strip refusal:\n    strip:   %s" oracle)
           | Differs -> first_difference path oracle (Option.value ~default:"(the middle reads the program)\n" middle)))
       all;
     let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "strip_outcomes.txt") !outcomes in
     List.iter (fun line -> differs line ("its outcome moved; this run's outcomes: " ^ written)) moved;
     let differing = List.rev !differing in
-    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d refusals a later layer, not compared (%d cost (U6), %d contracts (U7)); %d differ\n" !texts_matched !texts !refusals_matched !refusals
-      (!later_cost + !later_contracts) !later_cost !later_contracts (List.length differing);
+    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d differ\n" !texts_matched !texts !refusals_matched !refusals (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

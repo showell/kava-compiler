@@ -235,10 +235,7 @@ end
 -- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
 -- lines against the oracles (FOUND).
 function proved_rules(misses)
-  local steps = {}
-  for s in FOUND_STEPS do push(steps, s) end
-  for s in READ_STEPS do push(steps, s) end
-  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}), {timeout_ms = 120000, tail = 40})
+  local r = run(taking({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs()}), {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "proved rules: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)

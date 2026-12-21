@@ -1,17 +1,17 @@
 kava-reader 1
 file	"contract-difference-unrelated.kava"
 strip_edits	4
-strip_edits	0	{start=209, end=214, text=""}
-strip_edits	1	{start=217, end=222, text=""}
-strip_edits	2	{start=223, end=228, text=""}
-strip_edits	3	{start=228, end=248, text=""}
+strip_edits	0	{start=220, end=225, text=""}
+strip_edits	1	{start=228, end=233, text=""}
+strip_edits	2	{start=234, end=239, text=""}
+strip_edits	3	{start=239, end=259, text=""}
 checked_edits	6
-checked_edits	0	{start=209, end=214, text=""}
-checked_edits	1	{start=217, end=222, text=""}
-checked_edits	2	{start=223, end=228, text=""}
-checked_edits	3	{start=228, end=248, text=""}
-checked_edits	4	{start=253, end=259, text="{ const result ="}
-checked_edits	5	{start=266, end=266, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-difference-unrelated.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=220, end=225, text=""}
+checked_edits	1	{start=228, end=233, text=""}
+checked_edits	2	{start=234, end=239, text=""}
+checked_edits	3	{start=239, end=259, text=""}
+checked_edits	4	{start=264, end=270, text="{ const result ="}
+checked_edits	5	{start=277, end=277, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-difference-unrelated.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	8
 uses	0	{name="gap", index=1, line=2, column=10, role=Bound, code=Ordinary}

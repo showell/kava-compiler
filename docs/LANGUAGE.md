@@ -11,7 +11,7 @@ Every claim here has a status. A claim that doesn't have the default status of i
 | Status | Meaning | Its tag |
 |---|---|---|
 | Built | kava-compiler enforces it today; the claim names the test that shows it | none in section 2, where a claim is Built unless it is tagged or is about what a program does when it runs (section 2's opening says how); elsewhere `**[Status: Built]**` |
-| Held | the language's rule, held by the oracles (the cited test's refusal or output), but the middle layer that enforces it isn't written yet | `**[Status: Held]**` |
+| Held | the language's rule, held by the cited test's stated refusal (its first line), but the middle layer that enforces it isn't written yet: the compiler reads past it | `**[Status: Held]**` |
 | Decided | decided and not built, and no oracle holds it, or the oracles still hold the old behaviour; the claim says how | `**[Status: Decided]**` |
 | In progress | decided and being built | `**[Status: In progress: branch <name>]**` |
 | Planned | not decided: an open question or a possibility | `**[Status: Planned]**` |
@@ -430,7 +430,7 @@ A Map's values are lent as an array's items are (section 2.10): `m.get(k).balanc
 
 ### 2.15 Contracts: `requires` and `ensures`
 
-**[Status: Held]** The contracts' prover isn't written; every claim of this section but the reserved word is held by its tests' oracles. A declared function's `requires e` and `ensures e`, between its result's type and its body, are proved statically, and a program whose contracts aren't all proved is refused, naming the clause, why and the fix. Neither mode writes a check of a contract: strip mode deletes it as it deletes every annotation, and checked mode adds no guard, since the proof is the enforcement. Motivated by the rasterizer's span fill, whose `0 <= from <= to <= width` lets compiled code drop a bounds check per pixel.
+**[Status: Held]** The contracts' prover isn't written; every claim of this section but the reserved word is held by its tests' stated refusals, each `contracts: ` and its why. A declared function's `requires e` and `ensures e`, between its result's type and its body, are proved statically, and a program whose contracts aren't all proved is refused, naming the clause, why and the fix. Neither mode writes a check of a contract: strip mode deletes it as it deletes every annotation, and checked mode adds no guard, since the proof is the enforcement. Motivated by the rasterizer's span fill, whose `0 <= from <= to <= width` lets compiled code drop a bounds check per pixel.
 
 **[Status: Held]** **What is proved.** Each `requires` at every call of the function, the call's arguments standing for its parameters, from what the caller knows there; each `ensures` at every `return`, `result` standing for the value returned and `old(p)` for the parameter `p` as the function was entered (a parameter of an integer type). A function with an `ensures` ends each way out with a `return`. A caller takes a callee's `ensures` as a fact about the call's value.
 

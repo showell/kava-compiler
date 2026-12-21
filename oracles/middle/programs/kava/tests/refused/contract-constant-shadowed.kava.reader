@@ -1,27 +1,27 @@
 kava-reader 1
 file	"contract-constant-shadowed.kava"
 strip_edits	7
-strip_edits	0	{start=261, end=266, text=""}
-strip_edits	1	{start=292, end=297, text=""}
-strip_edits	2	{start=298, end=303, text=""}
-strip_edits	3	{start=303, end=318, text=""}
-strip_edits	4	{start=355, end=362, text=""}
-strip_edits	5	{start=363, end=368, text=""}
-strip_edits	6	{start=380, end=385, text=""}
+strip_edits	0	{start=272, end=277, text=""}
+strip_edits	1	{start=303, end=308, text=""}
+strip_edits	2	{start=309, end=314, text=""}
+strip_edits	3	{start=314, end=329, text=""}
+strip_edits	4	{start=366, end=373, text=""}
+strip_edits	5	{start=374, end=379, text=""}
+strip_edits	6	{start=391, end=396, text=""}
 checked_edits	13
-checked_edits	0	{start=261, end=266, text=""}
-checked_edits	1	{start=272, end=272, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 2)\");"}
-checked_edits	2	{start=292, end=297, text=""}
-checked_edits	3	{start=298, end=303, text=""}
-checked_edits	4	{start=303, end=318, text=""}
-checked_edits	5	{start=323, end=329, text="{ const result ="}
-checked_edits	6	{start=332, end=332, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 3)\"); return result; }"}
-checked_edits	7	{start=355, end=362, text=""}
-checked_edits	8	{start=363, end=368, text=""}
-checked_edits	9	{start=380, end=385, text=""}
-checked_edits	10	{start=394, end=394, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 7)\");"}
-checked_edits	11	{start=397, end=403, text="{ const result ="}
-checked_edits	12	{start=416, end=416, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 6)\"); return result; }"}
+checked_edits	0	{start=272, end=277, text=""}
+checked_edits	1	{start=283, end=283, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 2)\");"}
+checked_edits	2	{start=303, end=308, text=""}
+checked_edits	3	{start=309, end=314, text=""}
+checked_edits	4	{start=314, end=329, text=""}
+checked_edits	5	{start=334, end=340, text="{ const result ="}
+checked_edits	6	{start=343, end=343, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 3)\"); return result; }"}
+checked_edits	7	{start=366, end=373, text=""}
+checked_edits	8	{start=374, end=379, text=""}
+checked_edits	9	{start=391, end=396, text=""}
+checked_edits	10	{start=405, end=405, text=" if (!($kava_is_i64(K))) $kava_fail(\"kava: type K: i64 failed (contract-constant-shadowed.kava, line 7)\");"}
+checked_edits	11	{start=408, end=414, text="{ const result ="}
+checked_edits	12	{start=427, end=427, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-constant-shadowed.kava, line 6)\"); return result; }"}
 body_wraps	0
 uses	15
 uses	0	{name="K", index=1, line=2, column=7, role=Bound, code=Ordinary}

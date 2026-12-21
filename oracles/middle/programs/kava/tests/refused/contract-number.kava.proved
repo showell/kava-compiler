@@ -1,2 +1,9 @@
 kava-proved 1
-refused	contracts	5	20	`scale`'s `requires x > 0` isn't proved at this call (it passes `0.5` for `x`): `0.5` isn't an integer: add an `if` before the call, or an `ensures` to what the value comes from
+traps	0
+declared-fields	0
+bindings	1
+binding	0	2	16	number
+expressions	1
+expression	0	5	20	Call	number
+signatures	1
+signature	0	2	1	"scale"	Proved(number)	[("x", Proved(number))]

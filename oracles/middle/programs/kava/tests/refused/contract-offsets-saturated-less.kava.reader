@@ -1,21 +1,21 @@
 kava-reader 1
 file	"contract-offsets-saturated-less.kava"
 strip_edits	5
-strip_edits	0	{start=717, end=722, text=""}
-strip_edits	1	{start=723, end=728, text=""}
-strip_edits	2	{start=728, end=795, text=""}
-strip_edits	3	{start=829, end=834, text=""}
-strip_edits	4	{start=835, end=840, text=""}
+strip_edits	0	{start=728, end=733, text=""}
+strip_edits	1	{start=734, end=739, text=""}
+strip_edits	2	{start=739, end=806, text=""}
+strip_edits	3	{start=840, end=845, text=""}
+strip_edits	4	{start=846, end=851, text=""}
 checked_edits	9
-checked_edits	0	{start=717, end=722, text=""}
-checked_edits	1	{start=723, end=728, text=""}
-checked_edits	2	{start=728, end=795, text=""}
-checked_edits	3	{start=800, end=806, text="{ const result ="}
-checked_edits	4	{start=809, end=809, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 6)\"); return result; }"}
-checked_edits	5	{start=829, end=834, text=""}
-checked_edits	6	{start=835, end=840, text=""}
-checked_edits	7	{start=845, end=851, text="{ const result ="}
-checked_edits	8	{start=857, end=857, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 9)\"); return result; }"}
+checked_edits	0	{start=728, end=733, text=""}
+checked_edits	1	{start=734, end=739, text=""}
+checked_edits	2	{start=739, end=806, text=""}
+checked_edits	3	{start=811, end=817, text="{ const result ="}
+checked_edits	4	{start=820, end=820, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 6)\"); return result; }"}
+checked_edits	5	{start=840, end=845, text=""}
+checked_edits	6	{start=846, end=851, text=""}
+checked_edits	7	{start=856, end=862, text="{ const result ="}
+checked_edits	8	{start=868, end=868, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-less.kava, line 9)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="h", index=1, line=6, column=10, role=Bound, code=Ordinary}

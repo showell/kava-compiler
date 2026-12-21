@@ -1,9 +1,9 @@
 kava-reader 1
 file	"contract-length-record.kava"
 strip_edits	1
-strip_edits	0	{start=426, end=442, text=""}
+strip_edits	0	{start=437, end=453, text=""}
 checked_edits	1
-checked_edits	0	{start=426, end=442, text=""}
+checked_edits	0	{start=437, end=453, text=""}
 body_wraps	0
 uses	17
 uses	0	{name="spin", index=1, line=4, column=10, role=Bound, code=Ordinary}

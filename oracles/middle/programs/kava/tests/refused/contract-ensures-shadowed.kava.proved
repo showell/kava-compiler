@@ -1,2 +1,12 @@
 kava-proved 1
-refused	contracts	7	25	`f` declares its parameter `x` again in its body, so its `ensures` could read the other `x` at a `return`: rename the inner one
+traps	0
+declared-fields	0
+bindings	2
+binding	0	3	18	i32
+binding	1	7	12	i32
+expressions	2
+expression	0	14	22	Call	i32
+expression	1	14	24	Call	i32
+signatures	2
+signature	0	3	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	1	7	1	"f"	Proved(i32)	[("x", Proved(i32))]

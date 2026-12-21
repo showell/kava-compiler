@@ -1,4 +1,4 @@
-// refused: `spin`'s `requires 0 <= k` isn't proved at this call (it passes `o.length` for `k`): `o.length` isn't known to be an array's or a string's length: kava bounds an array's or a string's length alone: add an `if` before the call, or an `ensures` to what the value comes from (line 11, column 19)
+// refused: contracts: `spin`'s `requires 0 <= k` isn't proved at this call (it passes `o.length` for `k`): `o.length` isn't known to be an array's or a string's length: kava bounds an array's or a string's length alone: add an `if` before the call, or an `ensures` to what the value comes from (line 11, column 19)
 // A record's `length` proves no `requires 0 <= k`: it is whatever the
 // record holds, here below 0.
 function spin(n, k)                 {

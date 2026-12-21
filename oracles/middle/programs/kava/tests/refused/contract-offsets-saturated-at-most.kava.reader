@@ -1,21 +1,21 @@
 kava-reader 1
 file	"contract-offsets-saturated-at-most.kava"
 strip_edits	5
-strip_edits	0	{start=610, end=615, text=""}
-strip_edits	1	{start=616, end=621, text=""}
-strip_edits	2	{start=621, end=689, text=""}
-strip_edits	3	{start=723, end=728, text=""}
-strip_edits	4	{start=729, end=734, text=""}
+strip_edits	0	{start=621, end=626, text=""}
+strip_edits	1	{start=627, end=632, text=""}
+strip_edits	2	{start=632, end=700, text=""}
+strip_edits	3	{start=734, end=739, text=""}
+strip_edits	4	{start=740, end=745, text=""}
 checked_edits	9
-checked_edits	0	{start=610, end=615, text=""}
-checked_edits	1	{start=616, end=621, text=""}
-checked_edits	2	{start=621, end=689, text=""}
-checked_edits	3	{start=694, end=700, text="{ const result ="}
-checked_edits	4	{start=703, end=703, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-at-most.kava, line 5)\"); return result; }"}
-checked_edits	5	{start=723, end=728, text=""}
-checked_edits	6	{start=729, end=734, text=""}
-checked_edits	7	{start=739, end=745, text="{ const result ="}
-checked_edits	8	{start=751, end=751, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-at-most.kava, line 8)\"); return result; }"}
+checked_edits	0	{start=621, end=626, text=""}
+checked_edits	1	{start=627, end=632, text=""}
+checked_edits	2	{start=632, end=700, text=""}
+checked_edits	3	{start=705, end=711, text="{ const result ="}
+checked_edits	4	{start=714, end=714, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-at-most.kava, line 5)\"); return result; }"}
+checked_edits	5	{start=734, end=739, text=""}
+checked_edits	6	{start=740, end=745, text=""}
+checked_edits	7	{start=750, end=756, text="{ const result ="}
+checked_edits	8	{start=762, end=762, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-saturated-at-most.kava, line 8)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="h", index=1, line=5, column=10, role=Bound, code=Ordinary}

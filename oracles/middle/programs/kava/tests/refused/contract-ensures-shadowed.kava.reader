@@ -1,26 +1,26 @@
 kava-reader 1
 file	"contract-ensures-shadowed.kava"
 strip_edits	7
-strip_edits	0	{start=264, end=269, text=""}
-strip_edits	1	{start=270, end=275, text=""}
-strip_edits	2	{start=275, end=301, text=""}
-strip_edits	3	{start=331, end=336, text=""}
-strip_edits	4	{start=337, end=342, text=""}
-strip_edits	5	{start=342, end=369, text=""}
-strip_edits	6	{start=369, end=404, text=""}
+strip_edits	0	{start=275, end=280, text=""}
+strip_edits	1	{start=281, end=286, text=""}
+strip_edits	2	{start=286, end=312, text=""}
+strip_edits	3	{start=342, end=347, text=""}
+strip_edits	4	{start=348, end=353, text=""}
+strip_edits	5	{start=353, end=380, text=""}
+strip_edits	6	{start=380, end=415, text=""}
 checked_edits	12
-checked_edits	0	{start=264, end=269, text=""}
-checked_edits	1	{start=270, end=275, text=""}
-checked_edits	2	{start=275, end=301, text=""}
-checked_edits	3	{start=306, end=312, text="{ const result ="}
-checked_edits	4	{start=315, end=315, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=331, end=336, text=""}
-checked_edits	6	{start=337, end=342, text=""}
-checked_edits	7	{start=342, end=369, text=""}
-checked_edits	8	{start=369, end=404, text=""}
-checked_edits	9	{start=435, end=441, text="{ const result ="}
-checked_edits	10	{start=446, end=446, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 7)\"); return result; }"}
-checked_edits	11	{start=451, end=451, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 7)\"); } "}
+checked_edits	0	{start=275, end=280, text=""}
+checked_edits	1	{start=281, end=286, text=""}
+checked_edits	2	{start=286, end=312, text=""}
+checked_edits	3	{start=317, end=323, text="{ const result ="}
+checked_edits	4	{start=326, end=326, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=342, end=347, text=""}
+checked_edits	6	{start=348, end=353, text=""}
+checked_edits	7	{start=353, end=380, text=""}
+checked_edits	8	{start=380, end=415, text=""}
+checked_edits	9	{start=446, end=452, text="{ const result ="}
+checked_edits	10	{start=457, end=457, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 7)\"); return result; }"}
+checked_edits	11	{start=462, end=462, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-shadowed.kava, line 7)\"); } "}
 body_wraps	0
 uses	16
 uses	0	{name="digit16", index=1, line=3, column=10, role=Bound, code=Ordinary}

@@ -1,2 +1,15 @@
 kava-proved 1
-refused	contracts	6	15	`small`'s `requires q <= 100` isn't proved at this call (it passes `divTrunc(...)` for `q`): `divTrunc(...)` is outside what kava proves: its divisor isn't known to be at least 1: add an `if` before the call, a `requires` to `share`, or an `ensures` to what the value comes from
+traps	1
+trap	0	6	16	Divided	i64
+declared-fields	0
+bindings	3
+binding	0	2	16	i64
+binding	1	5	16	i64
+binding	2	5	24	i64
+expressions	3
+expression	0	6	15	Call	i64
+expression	1	6	24	Call	i64
+expression	2	8	20	Call	i64
+signatures	2
+signature	0	2	1	"small"	Proved(i64)	[("q", Proved(i64))]
+signature	1	5	1	"share"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]

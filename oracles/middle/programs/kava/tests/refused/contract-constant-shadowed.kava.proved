@@ -1,2 +1,18 @@
 kava-proved 1
-refused	contracts	8	18	`positive`'s `requires 0 < n` isn't proved at this call (it passes `K` for `n`): here `n` is known only as any integer: add an `if` before the call, a `requires` to `shadowed`, or an `ensures` to what the value comes from
+traps	1
+trap	0	7	20	Indexed	-
+declared-fields	0
+bindings	4
+binding	0	2	7	i64
+binding	1	3	19	i64
+binding	2	6	19	Items(i64)
+binding	3	7	9	i64
+expressions	5
+expression	0	7	20	Index	i64
+expression	1	8	18	Call	i64
+expression	2	10	23	Call	i64
+expression	3	10	38	Call	i64
+expression	4	10	39	ArrayLit	Items(i64)
+signatures	2
+signature	0	3	1	"positive"	Proved(i64)	[("n", Proved(i64))]
+signature	1	6	1	"shadowed"	Proved(i64)	[("xs", Proved(Items(i64)))]

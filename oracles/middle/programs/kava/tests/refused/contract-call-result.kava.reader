@@ -1,19 +1,19 @@
 kava-reader 1
 file	"contract-call-result.kava"
 strip_edits	4
-strip_edits	0	{start=262, end=267, text=""}
-strip_edits	1	{start=268, end=273, text=""}
-strip_edits	2	{start=273, end=289, text=""}
-strip_edits	3	{start=323, end=328, text=""}
+strip_edits	0	{start=273, end=278, text=""}
+strip_edits	1	{start=279, end=284, text=""}
+strip_edits	2	{start=284, end=300, text=""}
+strip_edits	3	{start=334, end=339, text=""}
 checked_edits	8
-checked_edits	0	{start=262, end=267, text=""}
-checked_edits	1	{start=268, end=273, text=""}
-checked_edits	2	{start=273, end=289, text=""}
-checked_edits	3	{start=294, end=300, text="{ const result ="}
-checked_edits	4	{start=303, end=303, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=323, end=328, text=""}
-checked_edits	6	{start=333, end=339, text="{ const result ="}
-checked_edits	7	{start=342, end=342, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=273, end=278, text=""}
+checked_edits	1	{start=279, end=284, text=""}
+checked_edits	2	{start=284, end=300, text=""}
+checked_edits	3	{start=305, end=311, text="{ const result ="}
+checked_edits	4	{start=314, end=314, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=334, end=339, text=""}
+checked_edits	6	{start=344, end=350, text="{ const result ="}
+checked_edits	7	{start=353, end=353, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-call-result.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	8
 uses	0	{name="index", index=1, line=2, column=10, role=Bound, code=Ordinary}

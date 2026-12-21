@@ -70,5 +70,5 @@
 (executable
  (name oracle_reprint)
  (modules oracle_reprint)
- (libraries corpus compiler middle wasm_lowering oracle_texts strip_refusals unix)
+ (libraries corpus compiler middle wasm_lowering oracle_texts unix)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

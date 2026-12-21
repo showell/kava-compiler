@@ -1,1 +1,1 @@
-kava: cost: `chain_J` at line 34 has no cost in kava's table: give `chain_K` no cost claim, or call a function the program declares or one the table names (see kava/README.md's cost table) (line 34, column 17)
+kava: type: `hits + chain_J(xs)` has no known type (`chain_J(xs)` has no known type: `chain_J` has no known answer), and `chain_K`'s result is i32: convert it to its type where it comes from: `toI32(...)` of a number, or annotate its source as `i32` (line 34, column 10)

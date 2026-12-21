@@ -1,9 +1,9 @@
 kava-reader 1
 file	"contract-no-return.kava"
 strip_edits	1
-strip_edits	0	{start=171, end=191, text=""}
+strip_edits	0	{start=182, end=202, text=""}
 checked_edits	1
-checked_edits	0	{start=171, end=191, text=""}
+checked_edits	0	{start=182, end=202, text=""}
 body_wraps	0
 uses	6
 uses	0	{name="settle", index=1, line=2, column=10, role=Bound, code=Ordinary}

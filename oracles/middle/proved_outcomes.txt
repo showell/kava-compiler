@@ -354,9 +354,9 @@ oracles/middle/programs/kava/tests/refused/concat-other-type.kava	refused alike
 oracles/middle/programs/kava/tests/refused/concat-scalar-argument.kava	refused alike
 oracles/middle/programs/kava/tests/refused/continue-labelled-for-of.kava	refused alike
 oracles/middle/programs/kava/tests/refused/continue-labelled-for.kava	refused alike
-oracles/middle/programs/kava/tests/refused/contract-as-value.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-call-result.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-constant-shadowed.kava	a later layer's
+oracles/middle/programs/kava/tests/refused/contract-as-value.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-call-result.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-constant-shadowed.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-default-array.kava	refused alike
 oracles/middle/programs/kava/tests/refused/contract-default-arrow.kava	refused alike
 oracles/middle/programs/kava/tests/refused/contract-default-assignment.kava	refused alike
@@ -364,30 +364,30 @@ oracles/middle/programs/kava/tests/refused/contract-default-for-of.kava	refused 
 oracles/middle/programs/kava/tests/refused/contract-default-object.kava	refused alike
 oracles/middle/programs/kava/tests/refused/contract-default-parameter.kava	refused alike
 oracles/middle/programs/kava/tests/refused/contract-default-writes-parameter.kava	refused alike
-oracles/middle/programs/kava/tests/refused/contract-difference-unrelated.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-divisor-unknown.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-ensures-shadowed.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-ensures-unproved.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-length-alias.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-length-holder.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-length-record.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-loop-carried.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-mask-negative.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-no-return.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-number.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-ensures.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-requires.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-at-most.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-greater.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-less.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-on-arrow.kava	a later layer's
+oracles/middle/programs/kava/tests/refused/contract-difference-unrelated.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-divisor-unknown.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-ensures-shadowed.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-ensures-unproved.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-length-alias.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-length-holder.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-length-record.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-loop-carried.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-mask-negative.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-no-return.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-number.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-ensures.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-offsets-overflow-requires.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-at-most.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-greater.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-offsets-saturated-less.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-on-arrow.kava	reads
 oracles/middle/programs/kava/tests/refused/contract-requires-too-few.kava	refused alike
-oracles/middle/programs/kava/tests/refused/contract-requires-unproved.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-shadowed.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-toward-zero-negative.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-twice.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-typed-unnarrowed.kava	a later layer's
-oracles/middle/programs/kava/tests/refused/contract-written.kava	a later layer's
+oracles/middle/programs/kava/tests/refused/contract-requires-unproved.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-shadowed.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-toward-zero-negative.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-twice.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-typed-unnarrowed.kava	reads
+oracles/middle/programs/kava/tests/refused/contract-written.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-alias-param.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-bound-refreshed.kava	reads
 oracles/middle/programs/kava/tests/refused/cost-call-binding-capture.kava	reads

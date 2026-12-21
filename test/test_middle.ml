@@ -1552,12 +1552,6 @@ let () =
   check (Printf.sprintf "a class chain parses linearly: words ratio %.2f at 500 against 2000 classes (bound %.1f)" ratio words_ratio_bound) (ratio <= words_ratio_bound)
 
 let () =
-  let word line = Option.value ~default:"(none)" (Strip_refusals.why_word line) in
-  same "a strip refusal's why opens with its word" (word "kava: type: x (line 1, column 1)\n") "type";
-  same "near miss: a capitalized word is none" (word "kava: Type: x (line 1, column 1)\n") "(none)";
-  same "near miss: two words before the colon are none" (word "kava: a cost: x (line 1, column 1)\n") "(none)";
-  same "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
-  same "near miss: a line without `kava: ` is none" (word "cost: x (line 1, column 1)\n") "(none)";
   let proved text =
     match Strip_refusals.proved_outcome text with
     | Some Proved_reads -> "reads"
@@ -1575,8 +1569,6 @@ let () =
     | Matched Arity -> "matched at arity"
     | Matched Earlier_steps -> "matched at the earlier steps"
     | Differs -> "differs"
-    | Later_cost -> "later, cost"
-    | Later_contracts -> "later, contracts"
     | Oracles_apart -> "oracles apart"
   in
   let at step line : Strip_refusals.proved = Proved_refuses { step; line } in
@@ -1594,15 +1586,10 @@ let () =
   same "near miss: an earlier step's refusal where the middle refuses at typing differs" (verdict found (at "found" found) (Some typed)) "differs";
   let claim = "kava: cost: `xs` is claimed but never measured (line 1, column 1)\n" in
   same "a cost: refusal at the claims step is compared" (verdict claim (at "claims" claim) (Some claim)) "matched at the earlier steps";
-  same "near miss: a cost: refusal `.proved` reads past is the cost step's" (verdict claim Proved_reads None) "later, cost";
-  same "near miss: a cost: refusal `.proved` refuses later, at typing, is the cost step's" (verdict claim (at "typing" typed) (Some typed)) "later, cost";
-  let contract = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
-  same "near miss: `.proved` reads past a cost: refusal, and the middle refuses: differs" (verdict claim Proved_reads (Some typed)) "differs";
-  same "near miss: `.proved` refuses at typing past a cost: refusal, and the middle reads: differs" (verdict claim (at "typing" typed) None) "differs";
-  same "a cost: refusal `.proved` refuses past at the contracts, the middle reading, is the cost step's" (verdict claim (at "contracts" contract) None) "later, cost";
-  same "near miss: the same, the middle refusing: differs" (verdict claim (at "contracts" contract) (Some typed)) "differs";
+  same "near miss: a cost: refusal `.proved` reads past: the oracles part" (verdict claim Proved_reads None) "oracles apart";
   same "near miss: a cost: refusal `.proved` refuses before cost with another line: the oracles part" (verdict claim (at "found" found) (Some found)) "oracles apart";
-  same "a refusal `.proved` makes at the contracts is a later layer's" (verdict contract (at "contracts" contract) None) "later, contracts";
+  let contract = "kava: contracts: the contract on `f` does not hold (line 5, column 1)\n" in
+  same "a contracts refusal the middle makes too matches" (verdict contract (at "contracts" contract) (Some contract)) "matched at the earlier steps";
   same "near miss: the middle refusing what `.proved` refuses at the contracts differs" (verdict contract (at "contracts" contract) (Some typed)) "differs";
   same "near miss: `.proved` at the contracts with another line: the oracles part" (verdict contract (at "contracts" typed) None) "oracles apart";
   same "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";

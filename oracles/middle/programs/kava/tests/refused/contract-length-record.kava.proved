@@ -1,2 +1,10 @@
 kava-proved 1
-refused	contracts	11	19	`spin`'s `requires 0 <= k` isn't proved at this call (it passes `o.length` for `k`): `o.length` isn't known to be an array's or a string's length: kava bounds an array's or a string's length alone: add an `if` before the call, or an `ensures` to what the value comes from
+traps	0
+declared-fields	0
+bindings	1
+binding	0	5	7	number
+expressions	2
+expression	0	6	21	Binary	boolean
+expression	1	6	31	Step	number
+signatures	1
+signature	0	4	1	"spin"	Unknown	[("n", Unknown), ("k", Unknown)]

@@ -1,2 +1,12 @@
 kava-proved 1
-refused	contracts	9	11	`h`'s `requires w + 5000000000 * 5000000000 <= w + 4000000000 * 4000000000` isn't proved at this call (it passes `v` for `w`): here `w + 5000000000 * 5000000000` is known only as any integer and `w + 4000000000 * 4000000000` as any integer, and nothing relates them enough: add an `if` before the call, a `requires` to `caller`, or an `ensures` to what the value comes from
+traps	0
+declared-fields	0
+bindings	2
+binding	0	5	12	i64
+binding	1	8	17	i64
+expressions	2
+expression	0	9	11	Call	i64
+expression	1	11	21	Call	i64
+signatures	2
+signature	0	5	1	"h"	Proved(i64)	[("w", Proved(i64))]
+signature	1	8	1	"caller"	Proved(i64)	[("v", Proved(i64))]

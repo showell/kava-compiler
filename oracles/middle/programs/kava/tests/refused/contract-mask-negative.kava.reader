@@ -1,21 +1,21 @@
 kava-reader 1
 file	"contract-mask-negative.kava"
 strip_edits	5
-strip_edits	0	{start=323, end=328, text=""}
-strip_edits	1	{start=329, end=334, text=""}
-strip_edits	2	{start=334, end=362, text=""}
-strip_edits	3	{start=393, end=398, text=""}
-strip_edits	4	{start=399, end=404, text=""}
+strip_edits	0	{start=334, end=339, text=""}
+strip_edits	1	{start=340, end=345, text=""}
+strip_edits	2	{start=345, end=373, text=""}
+strip_edits	3	{start=404, end=409, text=""}
+strip_edits	4	{start=410, end=415, text=""}
 checked_edits	9
-checked_edits	0	{start=323, end=328, text=""}
-checked_edits	1	{start=329, end=334, text=""}
-checked_edits	2	{start=334, end=362, text=""}
-checked_edits	3	{start=367, end=373, text="{ const result ="}
-checked_edits	4	{start=376, end=376, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-mask-negative.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=393, end=398, text=""}
-checked_edits	6	{start=399, end=404, text=""}
-checked_edits	7	{start=409, end=415, text="{ const result ="}
-checked_edits	8	{start=429, end=429, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-mask-negative.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=334, end=339, text=""}
+checked_edits	1	{start=340, end=345, text=""}
+checked_edits	2	{start=345, end=373, text=""}
+checked_edits	3	{start=378, end=384, text="{ const result ="}
+checked_edits	4	{start=387, end=387, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-mask-negative.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=404, end=409, text=""}
+checked_edits	6	{start=410, end=415, text=""}
+checked_edits	7	{start=420, end=426, text="{ const result ="}
+checked_edits	8	{start=440, end=440, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-mask-negative.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	11
 uses	0	{name="byte", index=1, line=2, column=10, role=Bound, code=Ordinary}

@@ -1,2 +1,9 @@
 kava-proved 1
-refused	contracts	5	25	`h`'s `ensures result + 3000000000 * 3000000000 <= result - 3000000000 * 3000000000` isn't proved at a `return`: here `result + 3000000000 * 3000000000` is known only as any integer and `result - 3000000000 * 3000000000` as any integer, and nothing relates them enough: add a `requires`, or an `if` before the `return`
+traps	0
+declared-fields	0
+bindings	1
+binding	0	5	12	i64
+expressions	1
+expression	0	8	16	Call	i64
+signatures	1
+signature	0	5	1	"h"	Proved(i64)	[("w", Proved(i64))]

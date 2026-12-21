@@ -1,21 +1,21 @@
 kava-reader 1
 file	"contract-requires-unproved.kava"
 strip_edits	5
-strip_edits	0	{start=251, end=256, text=""}
-strip_edits	1	{start=257, end=262, text=""}
-strip_edits	2	{start=262, end=278, text=""}
-strip_edits	3	{start=311, end=316, text=""}
-strip_edits	4	{start=317, end=322, text=""}
+strip_edits	0	{start=262, end=267, text=""}
+strip_edits	1	{start=268, end=273, text=""}
+strip_edits	2	{start=273, end=289, text=""}
+strip_edits	3	{start=322, end=327, text=""}
+strip_edits	4	{start=328, end=333, text=""}
 checked_edits	9
-checked_edits	0	{start=251, end=256, text=""}
-checked_edits	1	{start=257, end=262, text=""}
-checked_edits	2	{start=262, end=278, text=""}
-checked_edits	3	{start=283, end=289, text="{ const result ="}
-checked_edits	4	{start=292, end=292, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 2)\"); return result; }"}
-checked_edits	5	{start=311, end=316, text=""}
-checked_edits	6	{start=317, end=322, text=""}
-checked_edits	7	{start=327, end=333, text="{ const result ="}
-checked_edits	8	{start=352, end=352, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=262, end=267, text=""}
+checked_edits	1	{start=268, end=273, text=""}
+checked_edits	2	{start=273, end=289, text=""}
+checked_edits	3	{start=294, end=300, text="{ const result ="}
+checked_edits	4	{start=303, end=303, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=322, end=327, text=""}
+checked_edits	6	{start=328, end=333, text=""}
+checked_edits	7	{start=338, end=344, text="{ const result ="}
+checked_edits	8	{start=363, end=363, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-requires-unproved.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	12
 uses	0	{name="half", index=1, line=2, column=10, role=Bound, code=Ordinary}

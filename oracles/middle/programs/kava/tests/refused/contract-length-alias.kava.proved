@@ -1,2 +1,18 @@
 kava-proved 1
-refused	contracts	9	27	`positive`'s `requires n >= 1` isn't proved at this call (it passes `toI32(...)` for `n`): here `n` is known only as 0..2147483647: add an `if` before the call, a `requires` to `main`, or an `ensures` to what the value comes from
+traps	1
+trap	0	9	28	Converted(i32)	i32
+declared-fields	0
+bindings	3
+binding	0	2	19	i32
+binding	1	5	15	Items(i32)
+binding	2	6	9	Items(i32)
+expressions	6
+expression	0	7	9	Member	i64
+expression	1	7	17	Binary	boolean
+expression	2	9	27	Call	i32
+expression	3	9	33	Call	i32
+expression	4	9	36	Member	i64
+expression	5	12	6	ArrayLit	Items(i32)
+signatures	2
+signature	0	2	1	"positive"	Proved(i32)	[("n", Proved(i32))]
+signature	1	5	1	"main"	Unknown	[("xs", Proved(Items(i32)))]

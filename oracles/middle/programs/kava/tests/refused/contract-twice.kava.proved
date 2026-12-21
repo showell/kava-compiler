@@ -1,2 +1,11 @@
 kava-proved 1
-refused	contracts	4	28	`byte` is declared twice in one scope, so no one declaration is its binding, so its calls can't be found: give it a name no other function in its scope has
+traps	0
+declared-fields	0
+bindings	2
+binding	0	4	15	i32
+binding	1	8	15	i32
+expressions	1
+expression	0	12	19	Call	i32
+signatures	2
+signature	0	4	1	"byte"	Proved(i32)	[("b", Proved(i32))]
+signature	1	8	1	"byte"	Proved(i32)	[("b", Proved(i32))]

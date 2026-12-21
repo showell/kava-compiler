@@ -1,15 +1,15 @@
 kava-reader 1
 file	"contract-offsets-overflow-ensures.kava"
 strip_edits	3
-strip_edits	0	{start=592, end=597, text=""}
-strip_edits	1	{start=598, end=603, text=""}
-strip_edits	2	{start=603, end=680, text=""}
+strip_edits	0	{start=603, end=608, text=""}
+strip_edits	1	{start=609, end=614, text=""}
+strip_edits	2	{start=614, end=691, text=""}
 checked_edits	5
-checked_edits	0	{start=592, end=597, text=""}
-checked_edits	1	{start=598, end=603, text=""}
-checked_edits	2	{start=603, end=680, text=""}
-checked_edits	3	{start=685, end=691, text="{ const result ="}
-checked_edits	4	{start=694, end=694, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-ensures.kava, line 5)\"); return result; }"}
+checked_edits	0	{start=603, end=608, text=""}
+checked_edits	1	{start=609, end=614, text=""}
+checked_edits	2	{start=614, end=691, text=""}
+checked_edits	3	{start=696, end=702, text="{ const result ="}
+checked_edits	4	{start=705, end=705, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-ensures.kava, line 5)\"); return result; }"}
 body_wraps	0
 uses	7
 uses	0	{name="h", index=1, line=5, column=10, role=Bound, code=Ordinary}

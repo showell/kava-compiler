@@ -1,2 +1,15 @@
 kava-proved 1
-refused	contracts	18	17	`digit16`'s `requires 0 <= d && d < 16` isn't proved at this call (it passes `small(...)` for `d`): here `d` is known only as -2147483648..2147483647: add an `if` before the call, a `requires` to `outer`, or an `ensures` to what the value comes from
+traps	0
+declared-fields	0
+bindings	1
+binding	0	10	18	i32
+expressions	4
+expression	0	18	17	Call	i32
+expression	1	18	23	Call	i32
+expression	2	21	20	Call	i32
+expression	3	21	31	Call	i32
+signatures	4
+signature	0	6	1	"small"	Proved(i32)	[]
+signature	1	10	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	2	14	1	"outer"	Proved(i32)	[]
+signature	3	15	3	"small"	Proved(i32)	[]

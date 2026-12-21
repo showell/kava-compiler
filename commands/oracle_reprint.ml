@@ -1,8 +1,3 @@
-(* oracle_reprint: every oracle file the port prints, printed again in one
-   process. A file whose bytes moved is written, a file the port no longer
-   writes is deleted, and each is named on stdout. What moved is read in
-   git's diff, and the commit says why (oracles/README.md). *)
-
 let fail_with code message =
   prerr_endline ("oracle_reprint: " ^ message);
   exit code
@@ -27,8 +22,6 @@ let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.j
 
 let middle_folder = middle.folder
 
-(* A front-end input that is a middle program's text is printed by the
-   middle, as its program's kind. *)
 let programs layer =
   List.sort_uniq compare
     (List.concat_map (fun marker -> Corpus.programs (Filename.chop_suffix layer.folder "/") ~marker) layer.markers)
@@ -77,18 +70,6 @@ let rec printed layer kind path =
       | Lowering_refused refusal -> fail_with 3 (path ^ ": a canvas module not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)))
   | _ -> fail_with 2 (Printf.sprintf "kava's bug: the %s layer names %s, which no printer here prints" layer.name kind)
 
-let later_layer layer path =
-  let refusal_at = path ^ ".strip.refusal" and proved_at = path ^ ".proved" in
-  if layer.name <> "middle" || not (Sys.file_exists refusal_at) then None
-  else
-    match if Sys.file_exists proved_at then Strip_refusals.proved_outcome (read proved_at) else None with
-    | None -> Some "later unproved"
-    | Some proved -> (
-      match Strip_refusals.later_by_oracles ~strip:(read refusal_at) ~proved with
-      | Some Later_cost -> Some "later cost"
-      | Some Later_contracts -> Some "later contracts"
-      | Some (Matched _ | Differs | Oracles_apart) | None -> None)
-
 let () =
   match Sys.argv with
   | [| _ |] ->
@@ -99,8 +80,7 @@ let () =
         List.iter
           (fun path ->
             incr count;
-            if later_layer layer path = None then
-              List.iter
+            List.iter
                 (fun kind ->
                   if not (List.mem kind front_end_kinds && not (has_front_end_texts path)) then begin
                     let at = target kind path in
@@ -120,7 +100,7 @@ let () =
                         print_endline ("deleted " ^ at)
                       end
                   end)
-                layer.printed)
+              layer.printed)
           (programs layer))
       layers;
     Printf.printf "oracle_reprint: %d programs, %d files printed; %d written, %d deleted (%.1f s)\n" !count !files !written !deleted (Unix.gettimeofday () -. started)
