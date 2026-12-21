@@ -1,0 +1,64 @@
+-- A library for the class checks' runs (scripts/global_loan_class.shale,
+-- string_drop_class.shale, walk_owner_class.shale; use("./class_runs.shale")).
+-- A class's accepted programs are written afresh each run, and their
+-- outputs are held in one file, oracles/wasm/classes/<class>.runs: for each
+-- program a line `== <name>`, then its output, then `[exit <code>]`. Node
+-- wrote them once (q331) and is in no gate (Steve 12-21); kava's wasm build,
+-- plain and poisoned, is held to them, and take=1 writes them from the plain
+-- runs, for a commit that moves them on purpose.
+
+function class_runs_path(class)
+  return oracles_wasm() .. "/classes/" .. class .. ".runs"
+end
+
+-- The held outputs, by program name.
+function class_runs_held(class)
+  local held = {}
+  local at = class_runs_path(class)
+  if not exists(at) then return held end
+  local name = nil
+  local body = {}
+  for l in lines(read(at)) do
+    if starts_with(l, "== ") then
+      if name ~= nil then held[name] = join(body, "\n") .. "\n" end
+      name = sub(l, 4)
+      body = {}
+    else
+      push(body, l)
+    end
+  end
+  local n = #body
+  while n > 0 and body[n] == "" do n = n - 1 end
+  body = take(body, n)
+  if name ~= nil then held[name] = join(body, "\n") .. "\n" end
+  return held
+end
+
+-- Writes each program's held output as its .wasm-run in [runs] (empty
+-- when none is held, so the compare fails on it unless it is taking).
+function class_runs_placed(class, runs, names)
+  local held = class_runs_held(class)
+  for name in names do create(runs .. "/" .. name .. ".wasm-run", get(held, name, "")) end
+end
+
+-- wasm_programs.mjs over [out], taking when [taking]; then, when taking,
+-- the class's file written from the runs it took in [runs].
+function class_runs_compared(class, out, runs, names, want, taking)
+  local argv = {"node", checks_dir() .. "/wasm_programs.mjs", real(out)}
+  if taking then push(argv, "take") end
+  local r = run(argv, {timeout_ms = 120000, tail = 120, want = want})
+  if taking then
+    local parts = {}
+    for name in names do
+      local text = read(runs .. "/" .. name .. ".wasm-run")
+      for l in lines(text) do
+        if starts_with(l, "== ") then fail("class_runs: " .. name .. " prints a line starting `== `, which the runs file can't hold") end
+      end
+      push(parts, "== " .. name .. "\n" .. text)
+    end
+    mkdir(oracles_wasm() .. "/classes")
+    replace(class_runs_path(class), join(parts, ""))
+    print("took " .. class_runs_path(class))
+  end
+  return r
+end

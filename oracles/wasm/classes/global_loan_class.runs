@@ -1,0 +1,162 @@
+== global-loan-lent_name-read_only-declared_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_name-other_loop_item_field-declared_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_name-other_loop_item_inout-declared_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_name-read_only-swap_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_name-other_loop_item_field-swap_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_name-other_loop_item_inout-swap_first.kava
+2
+2
+7
+[exit 0]
+== global-loan-lent_item-read_only-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_item-other_loop_item_field-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_item-other_loop_item_inout-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_item-read_only-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_item-other_loop_item_field-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_item-other_loop_item_inout-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-read_only-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-other_loop_item_field-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-other_loop_item_inout-declared_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-read_only-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-other_loop_item_field-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-lent_field-other_loop_item_inout-swap_first.kava
+2
+15
+[exit 0]
+== global-loan-inout-read_only-declared_first.kava
+2
+4
+[exit 0]
+== global-loan-inout-other_loop_item_field-declared_first.kava
+2
+4
+[exit 0]
+== global-loan-inout-other_loop_item_inout-declared_first.kava
+2
+4
+[exit 0]
+== global-loan-inout-read_only-swap_first.kava
+2
+4
+[exit 0]
+== global-loan-inout-other_loop_item_field-swap_first.kava
+2
+4
+[exit 0]
+== global-loan-inout-other_loop_item_inout-swap_first.kava
+2
+4
+[exit 0]
+== global-loan-for_of_top-read_only-declared_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_top-other_loop_item_field-declared_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_top-other_loop_item_inout-declared_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_top-read_only-swap_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_top-other_loop_item_field-swap_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_top-other_loop_item_inout-swap_first.kava
+2
+2
+4
+[exit 0]
+== global-loan-for_of_function-read_only-declared_first.kava
+2
+2
+6
+[exit 0]
+== global-loan-for_of_function-other_loop_item_field-declared_first.kava
+2
+2
+6
+[exit 0]
+== global-loan-for_of_function-other_loop_item_inout-declared_first.kava
+2
+2
+6
+[exit 0]
+== global-loan-for_of_function-read_only-swap_first.kava
+2
+2
+6
+[exit 0]
+== global-loan-for_of_function-other_loop_item_field-swap_first.kava
+2
+2
+6
+[exit 0]
+== global-loan-for_of_function-other_loop_item_inout-swap_first.kava
+2
+2
+6
+[exit 0]

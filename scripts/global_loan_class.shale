@@ -15,16 +15,20 @@
 -- `r.xs[0] = ...`) and through a callback's item; the orders declare g first or `swap` first. Each pair must be
 -- refused with the global loan's text. Each loan form's near misses, whose
 -- `swap` only reads g or changes another global through a loop's item,
--- in both orders, must be accepted: its expected
--- output is node's over its strip (kava_strip), and
--- checks/compare_wasm_programs.exe compiles it plain and poisoned, and
--- checks/wasm_programs.mjs runs both and holds each to node's. Prints
+-- in both orders, must be accepted: checks/compare_wasm_programs.exe
+-- compiles it plain and poisoned, and checks/wasm_programs.mjs runs both
+-- and holds each to its frozen output (scripts/class_runs.shale; take=1
+-- writes them). Prints
 -- `GLOBAL LOAN CLASS: a of a near misses run and match, plain and
 -- poisoned; r of r pairs refused as global loans`, and fails on any
 -- difference.
 
+use("./held_files.shale")
+use("./class_runs.shale")
+
 const WHO = "scripts/global_loan_class.shale"
-const WANT = "global-loan-class: node runs the generated programs and their strips"
+const CLASS = "global_loan_class"
+const WANT = "global-loan-class: node runs the generated programs' modules"
 const LOAN_TEXT = "(it reads `g` as a global loan), so the loan could read a value already freed"
 
 const DECLARED = "own let g: R[] = [{ s: \"aaaa\", xs: [\"p\", \"pp\"] }, { s: \"bbbbbbbb\", xs: [\"qqqqqqqqqqqq\", \"r\"] }];\nown let h: R[] = [{ s: \"cccc\", xs: [\"t\"] }];\n"
@@ -106,9 +110,6 @@ function main()
         if strip.code ~= 0 then
           push(wrong, name .. " (a near miss) is refused: " .. trim(sub(strip.out, 1, 200)))
         else
-          create(pins .. "/" .. name .. ".js", strip.out)
-          local r = must(run({"node", real(pins .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
-          create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
           push(accepted, name)
         end
       end
@@ -118,13 +119,14 @@ function main()
     for w in wrong do print(w) end
     fail(WHO .. ": " .. #wrong .. " programs not judged as the class says (above)")
   end
+  class_runs_placed(CLASS, corpus.runs, accepted)
   local out = fresh_dir("scratch:", "global-loan-class-out")
   local compiled = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
   if not exists(out .. "/manifest.txt") then
     print(compiled.out)
     fail(WHO .. ": compiling the generated programs failed (above)")
   end
-  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(out)}, {timeout_ms = 120000, tail = 120, want = WANT})
+  local r = class_runs_compared(CLASS, out, corpus.runs, accepted, WANT, is_taking())
   local runs = re_find(r.out, "WASM RUNS: (\\d+) of (\\d+) run and match")
   local poisoned = re_find(r.out, "POISONED: (\\d+) of (\\d+) run and match")
   local n = #accepted
@@ -132,7 +134,7 @@ function main()
     and parse_int(poisoned.groups[1]) == n and parse_int(poisoned.groups[2]) == n
   if not held then
     print(r.out)
-    fail(WHO .. ": a generated program's run differs from node's (above)")
+    fail(WHO .. ": a generated program's run differs from its held one, " .. class_runs_path(CLASS) .. " (above)")
   end
   print("GLOBAL LOAN CLASS: " .. n .. " of " .. n .. " near misses run and match, plain and poisoned; " .. refused .. " of " .. pairs .. " pairs refused as global loans")
   remove_tree(out)

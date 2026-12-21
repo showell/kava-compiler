@@ -1,0 +1,490 @@
+== drop-class-field.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine_deep 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[exit 0]
+== drop-class-global.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine_deep 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[exit 0]
+== drop-class-map.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+[exit 0]
+== drop-class-map_delete.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+[exit 0]
+== drop-class-nested.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine_deep 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[exit 0]
+== drop-class-record_item.kava
+arg1 120 n2!
+arg2 120 !n2
+arg_middle 160 !n2!
+plus 120 n2!
+less 80 ge
+equal 80 ne
+return 120 n2!
+template 120 n2!
+array 120 n2!
+object 120 n2!
+map_set 120 n2!
+for_of 160 n!2!
+if 160 else
+while 80 01
+switch_disc 160 nen2
+case_test 80 ne
+for_test 80 01
+for_update 80 03
+recv 80 n2
+method_arg 240 abq !q
+index_of 120 x-1
+includes 40 n
+pad 200 n2---
+ab !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+n2 !
+printed 40 c
+nested_call 160 n2x!
+index_store 120 n2!
+field_store 120 n2!
+global_set 120 n2!
+global_combine 2580 n2!ab!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!n2!
+local_combine 200 L1n2!
+local_set_own 200 L1n2!
+declare_multi 120 n2!
+push_one 120 n2!
+cond_test 120 n2?
+string_of 160 2n2!
+deep_arg 120 n2!
+deep_plus 120 n2!
+combine_for_update 1800 01ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+combine_deep 900 ab!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[exit 0]
+== drop-class-append.kava
+holding L123Lx1x2x3x
+global G1Gx1x
+[exit 0]

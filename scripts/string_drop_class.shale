@@ -20,14 +20,19 @@
 -- place that can be assigned; read from
 -- a field, a global, a Map value (set over, or deleted and set), a nested
 -- field and a record in an array; and a for-of whose body appends to its
--- own subject (a Holding local, a global). Each program's expected output is node's, running its strip
--- (kava_strip). checks/compare_wasm_programs.exe compiles each plain and
--- poisoned, and checks/wasm_programs.mjs runs both and holds each to node's.
+-- own subject (a Holding local, a global). checks/compare_wasm_programs.exe
+-- compiles each plain and poisoned, and checks/wasm_programs.mjs runs both
+-- and holds each to its frozen output (scripts/class_runs.shale; take=1
+-- writes them).
 -- Prints `STRING DROP CLASS: n of n programs (p positions) run and match,
 -- plain and poisoned`, and fails on any difference.
 
+use("./held_files.shale")
+use("./class_runs.shale")
+
 const WHO = "scripts/string_drop_class.shale"
-const WANT = "string-drop-class: node runs the generated programs and their strips"
+const CLASS = "string_drop_class"
+const WANT = "string-drop-class: node runs the generated programs' modules"
 const PASSES = "40"
 
 -- Each position: its name and its statements, which leave the string s.
@@ -152,20 +157,14 @@ function main()
   end
   create(pins .. "/drop-class-append.kava", "// The string drop class (scripts/string_drop_class.shale), appends to a for-of's subject.\n" .. APPENDS)
   push(names, "drop-class-append.kava")
-  -- Each program's expected output: node over its strip.
-  for name in names do
-    local strip = must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(pins .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000}))
-    create(pins .. "/" .. name .. ".js", strip.out)
-    local r = must(run({"node", real(pins .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
-    create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
-  end
+  class_runs_placed(CLASS, corpus.runs, names)
   local out = fresh_dir("scratch:", "string-drop-class-out")
   local compiled = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
   if not exists(out .. "/manifest.txt") then
     print(compiled.out)
     fail(WHO .. ": compiling the generated programs failed (above)")
   end
-  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(out)}, {timeout_ms = 120000, tail = 120, want = WANT})
+  local r = class_runs_compared(CLASS, out, corpus.runs, names, WANT, is_taking())
   local runs = re_find(r.out, "WASM RUNS: (\\d+) of (\\d+) run and match")
   local poisoned = re_find(r.out, "POISONED: (\\d+) of (\\d+) run and match")
   local n = #names
@@ -173,7 +172,7 @@ function main()
     and parse_int(poisoned.groups[1]) == n and parse_int(poisoned.groups[2]) == n
   if not held then
     print(r.out)
-    fail(WHO .. ": a generated program's run differs from node's (above)")
+    fail(WHO .. ": a generated program's run differs from its held one, " .. class_runs_path(CLASS) .. " (above)")
   end
   local count = 2
   for kind in KINDS do count = count + #positions_of(kind) end
