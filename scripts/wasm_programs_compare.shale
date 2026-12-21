@@ -25,9 +25,10 @@
 -- `POISONED FRAMES: ...`,
 -- `COUNTED: n programs counted as held`
 -- and `COUNTED HAND: ...`, and fails on any difference. The three node
--- checks only read the folder, so the pages and counted checks run as jobs
--- beside the programs check (2 cores), their output printed after it in
--- the same order as before. take=1 writes this run's census.txt,
+-- checks run one after another (Steve 12-21: "Don't parallelize them,
+-- please. That never scales on this box."). The programs and pages checks
+-- keep each module's run under its key (checks/run_cache.mjs), so only a
+-- module whose bytes, inputs or host code moved runs again. take=1 writes this run's census.txt,
 -- lowering_refused.txt, modules.txt and each differing .wasm-counted count
 -- over the held ones (scripts/held_files.shale), for a commit that moves them
 -- on purpose; a .wasm-run, node's own output, is never taken. The scratch
@@ -44,24 +45,20 @@ function main()
   local written = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 60})
   print(trim(written.out))
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
-  local logs = fresh_dir("scratch:", "wasm-programs-logs")
-  local pages_job = job_start({"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}, {log = logs .. "/pages.log", want = NODE_WANT})
-  local counts_job = job_start({"node", checks_dir() .. "/wasm_counted.mjs", real(folder)}, {log = logs .. "/counted.log", want = NODE_WANT})
   local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(r.out))
-  local pages = job_wait(pages_job, {timeout_ms = 120000})
-  print(trim(join(last(lines(read(logs .. "/pages.log")), 80), "\n")))
-  local counts = job_wait(counts_job, {timeout_ms = 300000})
-  print(trim(join(last(lines(read(logs .. "/counted.log")), 120), "\n")))
+  local pages = run({"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  print(trim(pages.out))
+  local counts = run({"node", checks_dir() .. "/wasm_counted.mjs", real(folder)}, {timeout_ms = 300000, whole = 10000000, want = NODE_WANT})
+  print(trim(join(last(lines(counts.out), 120), "\n")))
   if is_taking() then
     taken_over(folder, {{"census.txt", oracles_wasm_census()}, {"lowering_refused.txt", oracles_wasm() .. "/lowering_refused.txt"}, {"modules.txt", oracles_wasm() .. "/modules.txt"}})
-    counts_taken(read(logs .. "/counted.log"))
+    counts_taken(counts.out)
   end
   remove_tree(folder)
-  remove_tree(logs)
   if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
-  if counts.ended ~= "exited" or counts.code ~= 0 then fail(WHO .. ": a counted module differs (above)") end
-  if pages.ended ~= "exited" or pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
+  if counts.ended ~= "exit" or counts.code ~= 0 then fail(WHO .. ": a counted module differs (above)") end
+  if pages.ended ~= "exit" or pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
   return nil
 end
 

@@ -24,6 +24,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ran, ROC_PLAIN_ARGV0 } from "./wasi_host.mjs";
+import { runCache } from "./run_cache.mjs";
+
+const cache = runCache("programs");
+// A module's run, kept (run_cache.mjs): its output, its crash and its
+// memory's pages after the run.
+const kept = (bytes, args) => cache.get([bytes, JSON.stringify(args)], async () => {
+  const { got, crash, instance } = await ran(bytes, args);
+  return { got, crash, pages: instance ? instance.exports.memory.buffer.byteLength / 65536 : null };
+});
 
 const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "manifest.txt"), "utf8").split("\n");
@@ -36,7 +45,7 @@ for (const row of rows) {
   const [file, oracle, argumentsJson, poisonedFile] = row.split("\t");
   const args = [ROC_PLAIN_ARGV0, ...JSON.parse(argumentsJson ?? "[]")];
   const expected = readFileSync(oracle, "utf8");
-  const { got, crash, instance } = await ran(readFileSync(join(folder, file)), args);
+  const { got, crash, pages } = await kept(readFileSync(join(folder, file)), args);
   if (crash === "" && got === expected) matched++;
   else {
     differ++;
@@ -48,14 +57,14 @@ for (const row of rows) {
   if (existsSync(pagesBound)) {
     heldPagesRuns++;
     const bound = Number(readFileSync(pagesBound, "utf8").trim());
-    const ours = instance ? instance.exports.memory.buffer.byteLength / 65536 : NaN;
+    const ours = pages ?? NaN;
     if (ours <= bound) heldPagesMatched++;
     else { differ++; console.log(`DIFFER ${pagesBound}: ${ours} pages after the run, past the held ${bound}`); }
   }
   poisonedRuns++;
   const poisonedPath = join(folder, poisonedFile ?? "");
   if (!poisonedFile || !existsSync(poisonedPath)) { differ++; console.log(`DIFFER ${oracle}: no poisoned build`); continue; }
-  const poisoned = await ran(readFileSync(poisonedPath), args);
+  const poisoned = await kept(readFileSync(poisonedPath), args);
   if (poisoned.crash === "" && poisoned.got === expected) poisonedMatched++;
   else {
     differ++;
@@ -64,5 +73,7 @@ for (const row of rows) {
 }
 console.log(`WASM RUNS: ${matched} of ${total} run and match; ${refused} refused not compiled yet; ${differ} differ`);
 console.log(`POISONED: ${poisonedMatched} of ${poisonedRuns} run and match under the poisoned free`);
+cache.prune();
+console.log(`KEPT RUNS: ${cache.said()}`);
 console.log(`HELD PAGES: ${heldPagesMatched} of ${heldPagesRuns} programs at or below their held pages`);
 process.exit(differ === 0 ? 0 : 1);
