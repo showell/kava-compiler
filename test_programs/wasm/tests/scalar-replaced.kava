@@ -1,6 +1,5 @@
 // Scalar replacement's plant (W8's L5): each object literal here is
-// replaced, its fields wasm locals. Read, set, `+=`, `++` and `--` either
-// way round as values, copies through plain names, a key written twice, a
+// replaced, its fields wasm locals. Read, set, `+=`, `++` and `--`, copies through plain names, a key written twice, a
 // field holding an array, a string field's `+=`, and a literal made each
 // pass of a loop.
 function steps(n: i32): i32 {
@@ -9,9 +8,12 @@ function steps(n: i32): i32 {
   q.x = q.x + 1;
   o.y++;
   o.x += 3;
-  const a: i32 = o.x++;
-  const b: i32 = ++q.y;
-  const c: i32 = o.y--;
+  const a: i32 = o.x;
+  ++o.x;
+  ++q.y;
+  const b: i32 = q.y;
+  const c: i32 = o.y;
+  --o.y;
   return o.x + q.y + a * 100 + b * 10000 + c;
 }
 function texts(n: i32): string {

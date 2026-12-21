@@ -117,8 +117,10 @@ function nested(pad) {
   let t = pad;
   for (let i = 0; i < 20000; i++) {
     s = pad + i;
-    t = (s += "x");
-    s += (s = "y");
+    s += "x";
+    t = s;
+    s = "y";
+    s += s;
   }
   return t + s;
 }

@@ -64,7 +64,6 @@ let () =
   refused "function f(): number { return 1; }\nfunction g(): void {\n  print_line(`${f}`);\n}\ng();" "kava refused: type: `f` is a template's slot, which converts it to text, but it is a function: pass the value you mean (line 3, column 17)";
   refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
-  refused "let x: number = 1;\nprint_line(`${x = 2}`);" "an assignment used as a value";
   compiled "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".indexOf(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
   let constants text =
     match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with

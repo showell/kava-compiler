@@ -2,7 +2,7 @@ kava-proved 1
 traps	6
 trap	0	5	40	Stepped(Increment, Postfix)	i64
 trap	1	6	23	Remainder	i64
-trap	2	7	40	Overflow	i64
+trap	2	7	41	Overflow	i64
 trap	3	8	48	Stepped(Increment, Postfix)	i64
 trap	4	8	57	Stepped(Increment, Postfix)	i64
 trap	5	9	5	Compound("+=")	i64
@@ -20,7 +20,7 @@ expression	0	4	32	Member	i64
 expression	1	5	26	Binary	boolean
 expression	2	5	40	Step	i64
 expression	3	6	23	Binary	i64
-expression	4	7	40	Binary	i64
+expression	4	7	41	Binary	i64
 expression	5	8	39	Binary	boolean
 expression	6	8	48	Step	i64
 expression	7	8	57	Step	i64

@@ -11,8 +11,12 @@ console.log(`${g(n)}`);
 function makeCounter(start) {
   let count = start;
   return {
-    up: () => ++count,
-    down: () => count--,
+    up: () => {
+      ++count;
+    },
+    down: () => {
+      --count;
+    },
     get: () => count,
   };
 }

@@ -1,26 +1,29 @@
 kava-proved 1
 traps	0
 declared-fields	0
-bindings	5
-binding	0	14	10	number
-binding	1	16	5	number
-binding	2	21	12	string
-binding	3	25	7	string
-binding	4	33	7	string
+bindings	8
+binding	0	26	10	number
+binding	1	28	5	number
+binding	2	31	7	string
+binding	3	39	12	string
+binding	4	43	7	string
+binding	5	44	7	string
+binding	6	60	7	string
+binding	7	74	7	string
 expressions	15
-expression	0	7	22	Binary	boolean
-expression	1	7	38	Binary	boolean
-expression	2	7	56	Binary	boolean
-expression	3	7	72	Binary	boolean
-expression	4	11	20	Binary	boolean
-expression	5	11	32	Member	i64
-expression	6	14	19	Binary	boolean
-expression	7	14	25	Step	number
-expression	8	14	39	Binary	number
-expression	9	17	8	Step	number
-expression	10	22	19	Binary	boolean
-expression	11	35	25	Binary	boolean
-expression	12	35	49	Binary	boolean
-expression	13	35	53	Unary	number
-expression	14	35	70	Binary	boolean
+expression	0	19	20	Binary	boolean
+expression	1	19	37	Binary	boolean
+expression	2	19	53	Binary	boolean
+expression	3	19	69	Binary	boolean
+expression	4	23	20	Binary	boolean
+expression	5	23	32	Member	i64
+expression	6	26	19	Binary	boolean
+expression	7	26	25	Step	number
+expression	8	26	39	Binary	number
+expression	9	30	1	Step	number
+expression	10	40	19	Binary	boolean
+expression	11	64	20	Binary	boolean
+expression	12	64	37	Binary	boolean
+expression	13	64	41	Unary	number
+expression	14	64	58	Binary	boolean
 signatures	0

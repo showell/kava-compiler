@@ -1,9 +1,21 @@
-// `o.k++`, `o.k--`, `++o.k` and `--o.k`: the old number or the new, and the
+// `o.k++`, `o.k--`, `++o.k` and `--o.k`, each a statement of its own: the
 // property stepped, on a plain object, a class's field, a value whose kind
 // isn't known, and an object with many keys.
 const o = { n: 1, m: 10 };
-console.log(`${o.n++} ${o.n} ${++o.n} ${o.n} ${o.m--} ${o.m} ${--o.m} ${o.m}`);
-console.log(`${o.n++ + o.n++} ${o}`);
+const oldN = o.n;
+++o.n;
+const onceN = o.n;
+++o.n;
+const oldM = o.m;
+--o.m;
+const onceM = o.m;
+--o.m;
+console.log(`${oldN} ${onceN} ${o.n} ${o.n} ${oldM} ${onceM} ${o.m} ${o.m}`);
+const first = o.n;
+++o.n;
+const second = o.n;
+++o.n;
+console.log(`${first + second} ${o}`);
 
 class Tally {
   constructor() {
@@ -13,7 +25,8 @@ class Tally {
   add(n) {
     this.count++;
     this.total += n;
-    return ++this.count;
+    ++this.count;
+    return this.count;
   }
 }
 const t = new Tally();
@@ -36,10 +49,13 @@ console.log(`${big.k11} ${big.k0} ${Object.keys(big).length}`);
 const either = (i) => (i % 2 === 0 ? { v: i } : t);
 for (let i = 0; i < 4; i++) {
   const x = either(i);
-  x.v === undefined ? x.count++ : x.v++;
+  if (x.v === undefined) ++x.count;
+  else ++x.v;
   console.log(`${x.v === undefined ? x.count : x.v}`);
 }
 
 let f = { x: 0.5 };
 f.x++;
-console.log(`${f.x === 1.5} ${-f.x++ === -1.5} ${f.x === 2.5}`);
+const fx = f.x;
+++f.x;
+console.log(`${fx === 1.5} ${-fx === -1.5} ${f.x === 2.5}`);

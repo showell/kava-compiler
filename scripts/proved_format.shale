@@ -7,7 +7,7 @@
 -- The steps after the ownership rules a refusal names, in KavaProgram.read's
 -- order (KavaProgram.read_steps'). `cost` is never printed, since the
 -- printer leaves the claims to be measured; the step is the union's still.
-const READ_STEPS = {"handovers", "block-functions", "early-calls", "cost", "enforced-only", "typing", "contracts", "arity", "expects-cut"}
+const READ_STEPS = {"handovers", "block-functions", "one-effect", "early-calls", "cost", "enforced-only", "typing", "contracts", "arity", "expects-cut"}
 
 -- A read program's sections in order: heading, item word, an item line's
 -- fields.

@@ -3,29 +3,29 @@ traps	0
 declared-fields	0
 bindings	2
 binding	0	2	5	number
-binding	1	33	10	number
+binding	1	37	10	number
 expressions	7
-expression	0	33	19	Binary	boolean
-expression	1	33	24	Step	number
-expression	2	34	19	Binary	number
-expression	3	44	68	Binary	string
-expression	4	55	22	Binary	boolean
-expression	5	55	43	Binary	boolean
-expression	6	55	58	Binary	boolean
+expression	0	37	19	Binary	boolean
+expression	1	37	24	Step	number
+expression	2	38	19	Binary	number
+expression	3	48	68	Binary	string
+expression	4	59	22	Binary	boolean
+expression	5	59	43	Binary	boolean
+expression	6	59	58	Binary	boolean
 signatures	16
 signature	0	3	1	"f"	Unknown	[]
 signature	1	8	11	"g"	Unknown	[("x", Unknown)]
 signature	2	11	1	"makeCounter"	Unknown	[("start", Unknown)]
 signature	3	14	9	"up"	Unknown	[]
-signature	4	15	11	"down"	Unknown	[]
-signature	5	16	10	"get"	Unknown	[]
-signature	6	25	1	"makeAdder"	Unknown	[("k", Unknown)]
-signature	7	26	10	""	Unknown	[("x", Unknown)]
-signature	8	34	11	""	Unknown	[]
-signature	9	38	1	"apply"	Unknown	[("h", Unknown), ("v", Unknown)]
-signature	10	41	1	"double"	Unknown	[("x", Unknown)]
-signature	11	44	59	""	Unknown	[("s", Unknown)]
-signature	12	46	15	"twice"	Unknown	[("h", Unknown)]
-signature	13	46	22	""	Unknown	[("x", Unknown)]
-signature	14	49	1	"few"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
-signature	15	54	40	""	Unknown	[]
+signature	4	17	11	"down"	Unknown	[]
+signature	5	20	10	"get"	Unknown	[]
+signature	6	29	1	"makeAdder"	Unknown	[("k", Unknown)]
+signature	7	30	10	""	Unknown	[("x", Unknown)]
+signature	8	38	11	""	Unknown	[]
+signature	9	42	1	"apply"	Unknown	[("h", Unknown), ("v", Unknown)]
+signature	10	45	1	"double"	Unknown	[("x", Unknown)]
+signature	11	48	59	""	Unknown	[("s", Unknown)]
+signature	12	50	15	"twice"	Unknown	[("h", Unknown)]
+signature	13	50	22	""	Unknown	[("x", Unknown)]
+signature	14	53	1	"few"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
+signature	15	58	40	""	Unknown	[]

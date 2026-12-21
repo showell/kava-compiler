@@ -66,8 +66,13 @@ function negativeZero(a, b) {
   return a < b ? -0 : 1;
 }
 let counted = 0;
+function bump() {
+  const was = counted;
+  ++counted;
+  return was;
+}
 function stepped(a, b) {
-  return a < b ? counted++ : 0;
+  return a < b ? bump() : 0;
 }
 
 // Fib's step: a += b in base 10^7 limbs, the carry chosen with no jump.

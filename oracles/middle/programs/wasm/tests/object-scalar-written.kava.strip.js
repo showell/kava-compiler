@@ -1,5 +1,5 @@
-// A scalar replaced object's fields written after its literal: `=`, `+=`,
-// `++` and `--` either way round, a boolean set on one branch, across a
+// A scalar replaced object's fields written after its literal: `=`, `+=`
+// and `++`, a boolean set on one branch, across a
 // loop's trips; a fresh object each trip of another loop; and two literals
 // that read each other's fields as they are made.
 function walk(n) {
@@ -7,9 +7,10 @@ function walk(n) {
   for (let i = 0; i < n; i++) {
     s.x = s.x + i;
     s.y += s.x;
-    let was = s.x++;
+    const was = s.x;
+    ++s.x;
     ++s.y;
-    s.y = s.y - was--;
+    s.y = s.y - was;
     if (s.y > 1000) s.done = true;
   }
   console.log(`${s.x} ${s.y} ${s.done}`);

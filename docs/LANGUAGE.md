@@ -633,7 +633,9 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### One effect per statement
 
-**[Status: Decided]** An update or an assignment is a statement of its own. Postfix `n++` and `n--` are refused everywhere: write `++n`. Prefix `++n` and `--n` stand only as a statement or as a `for` loop's update. An assignment, `=` and every compound form, is refused inside an expression, conditions included: `while ((m = xs.pop()) !== undefined)` becomes a `for (;;)` whose body declares `const m = xs.pop()` and breaks on `undefined`. In every program kava reads.
+**[Status: Built]** An update or an assignment is a statement of its own, in every program kava reads (middle/one_effect.ml). A step, `++` or `--`, stands only as a statement or as a `for` loop's update. An assignment, `=` and every compound form, is refused inside an expression, conditions and an arrow's expression body included: `while ((m = xs.pop()) !== undefined)` becomes a `for (;;)` whose body declares `const m = xs.pop()` and breaks on `undefined`.
+
+**[Status: Decided]** Postfix `n++` and `n--` are refused everywhere: write `++n`.
 
 ### Booleans only
 

@@ -3,15 +3,15 @@ traps	0
 declared-fields	0
 bindings	2
 binding	0	3	7	number
-binding	1	11	10	number
+binding	1	16	10	number
 expressions	4
-expression	0	4	22	Step	number
-expression	1	11	19	Binary	boolean
-expression	2	11	24	Step	number
-expression	3	11	45	Binary	number
+expression	0	6	7	Step	number
+expression	1	16	19	Binary	boolean
+expression	2	16	24	Step	number
+expression	3	16	45	Binary	number
 signatures	5
 signature	0	2	1	"counter"	Unknown	[]
-signature	1	4	16	"up"	Unknown	[]
-signature	2	4	36	"get"	Unknown	[]
-signature	3	11	37	""	Unknown	[]
-signature	4	12	19	""	Unknown	[("f", Unknown)]
+signature	1	5	9	"up"	Unknown	[]
+signature	2	8	10	"get"	Unknown	[]
+signature	3	16	37	""	Unknown	[]
+signature	4	17	19	""	Unknown	[("f", Unknown)]

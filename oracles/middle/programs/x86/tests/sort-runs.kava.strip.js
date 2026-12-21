@@ -30,7 +30,11 @@ for (const n of [64, 100]) {
 let x = 7;
 const mixed = [];
 for (let i = 0; i < 80; i++) {
-  mixed.push(i < 40 ? i : (x = (x * 31 + 11) % 101));
+  if (i < 40) mixed.push(i);
+  else {
+    x = (x * 31 + 11) % 101;
+    mixed.push(x);
+  }
 }
 console.log(`${mixed.sort((a, b) => a - b).join(",")}`);
 // Equal keys keep their order: stable, as V8's sort is.

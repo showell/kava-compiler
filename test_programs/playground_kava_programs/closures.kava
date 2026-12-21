@@ -1,7 +1,12 @@
 // Closures
 function counter() {
   let count = 0;
-  return { up: () => ++count, get: () => count };
+  return {
+    up: () => {
+      ++count;
+    },
+    get: () => count,
+  };
 }
 const c = counter();
 c.up(); c.up(); c.up();

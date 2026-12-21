@@ -17,7 +17,10 @@ function byAge(a, b) {
 
 function counter() {
   let count = 0;
-  return () => ++count;
+  return () => {
+    ++count;
+    return count;
+  };
 }
 
 const checksum = { sum: 7 };

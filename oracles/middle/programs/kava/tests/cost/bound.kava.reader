@@ -1,188 +1,188 @@
 kava-reader 1
 file	"bound.kava"
 strip_edits	67
-strip_edits	0	{start=527, end=534, text=""}
-strip_edits	1	{start=535, end=540, text=""}
-strip_edits	2	{start=540, end=563, text=""}
-strip_edits	3	{start=584, end=589, text=""}
-strip_edits	4	{start=604, end=611, text=""}
-strip_edits	5	{start=651, end=656, text=""}
-strip_edits	6	{start=717, end=788, text=""}
-strip_edits	7	{start=813, end=820, text=""}
-strip_edits	8	{start=821, end=826, text=""}
-strip_edits	9	{start=826, end=849, text=""}
-strip_edits	10	{start=859, end=864, text=""}
-strip_edits	11	{start=924, end=998, text=""}
-strip_edits	12	{start=1021, end=1028, text=""}
-strip_edits	13	{start=1029, end=1034, text=""}
-strip_edits	14	{start=1034, end=1057, text=""}
-strip_edits	15	{start=1067, end=1072, text=""}
-strip_edits	16	{start=1090, end=1095, text=""}
-strip_edits	17	{start=1141, end=1146, text=""}
-strip_edits	18	{start=1195, end=1267, text=""}
-strip_edits	19	{start=1288, end=1295, text=""}
-strip_edits	20	{start=1296, end=1301, text=""}
-strip_edits	21	{start=1301, end=1324, text=""}
-strip_edits	22	{start=1335, end=1342, text=""}
-strip_edits	23	{start=1356, end=1363, text=""}
-strip_edits	24	{start=1407, end=1412, text=""}
-strip_edits	25	{start=1492, end=1562, text=""}
-strip_edits	26	{start=1582, end=1589, text=""}
-strip_edits	27	{start=1590, end=1595, text=""}
-strip_edits	28	{start=1595, end=1618, text=""}
-strip_edits	29	{start=1628, end=1633, text=""}
-strip_edits	30	{start=1651, end=1656, text=""}
-strip_edits	31	{start=1688, end=1695, text=""}
-strip_edits	32	{start=1753, end=1822, text=""}
-strip_edits	33	{start=1842, end=1847, text=""}
-strip_edits	34	{start=1853, end=1858, text=""}
-strip_edits	35	{start=1859, end=1864, text=""}
-strip_edits	36	{start=1864, end=1893, text=""}
-strip_edits	37	{start=1893, end=1908, text=""}
-strip_edits	38	{start=1918, end=1923, text=""}
-strip_edits	39	{start=1941, end=1946, text=""}
-strip_edits	40	{start=1990, end=2026, text=""}
-strip_edits	41	{start=2046, end=2051, text=""}
-strip_edits	42	{start=2057, end=2062, text=""}
-strip_edits	43	{start=2063, end=2068, text=""}
-strip_edits	44	{start=2068, end=2100, text=""}
-strip_edits	45	{start=2100, end=2115, text=""}
-strip_edits	46	{start=2125, end=2130, text=""}
-strip_edits	47	{start=2148, end=2153, text=""}
-strip_edits	48	{start=2194, end=2230, text=""}
-strip_edits	49	{start=2247, end=2252, text=""}
-strip_edits	50	{start=2253, end=2258, text=""}
-strip_edits	51	{start=2258, end=2274, text=""}
-strip_edits	52	{start=2274, end=2289, text=""}
-strip_edits	53	{start=2299, end=2304, text=""}
-strip_edits	54	{start=2322, end=2327, text=""}
-strip_edits	55	{start=2365, end=2395, text=""}
-strip_edits	56	{start=2414, end=2419, text=""}
-strip_edits	57	{start=2439, end=2444, text=""}
-strip_edits	58	{start=2447, end=2452, text=""}
-strip_edits	59	{start=2453, end=2458, text=""}
-strip_edits	60	{start=2458, end=2484, text=""}
-strip_edits	61	{start=2548, end=2553, text=""}
-strip_edits	62	{start=2556, end=2561, text=""}
-strip_edits	63	{start=2562, end=2567, text=""}
-strip_edits	64	{start=2567, end=2593, text=""}
-strip_edits	65	{start=2593, end=2608, text=""}
-strip_edits	66	{start=2632, end=2665, text=""}
+strip_edits	0	{start=533, end=540, text=""}
+strip_edits	1	{start=541, end=546, text=""}
+strip_edits	2	{start=546, end=569, text=""}
+strip_edits	3	{start=590, end=595, text=""}
+strip_edits	4	{start=610, end=617, text=""}
+strip_edits	5	{start=657, end=662, text=""}
+strip_edits	6	{start=723, end=794, text=""}
+strip_edits	7	{start=819, end=826, text=""}
+strip_edits	8	{start=827, end=832, text=""}
+strip_edits	9	{start=832, end=855, text=""}
+strip_edits	10	{start=865, end=870, text=""}
+strip_edits	11	{start=930, end=1004, text=""}
+strip_edits	12	{start=1027, end=1034, text=""}
+strip_edits	13	{start=1035, end=1040, text=""}
+strip_edits	14	{start=1040, end=1063, text=""}
+strip_edits	15	{start=1073, end=1078, text=""}
+strip_edits	16	{start=1096, end=1101, text=""}
+strip_edits	17	{start=1147, end=1152, text=""}
+strip_edits	18	{start=1201, end=1273, text=""}
+strip_edits	19	{start=1294, end=1301, text=""}
+strip_edits	20	{start=1302, end=1307, text=""}
+strip_edits	21	{start=1307, end=1330, text=""}
+strip_edits	22	{start=1341, end=1348, text=""}
+strip_edits	23	{start=1362, end=1369, text=""}
+strip_edits	24	{start=1419, end=1424, text=""}
+strip_edits	25	{start=1504, end=1574, text=""}
+strip_edits	26	{start=1594, end=1601, text=""}
+strip_edits	27	{start=1602, end=1607, text=""}
+strip_edits	28	{start=1607, end=1630, text=""}
+strip_edits	29	{start=1640, end=1645, text=""}
+strip_edits	30	{start=1663, end=1668, text=""}
+strip_edits	31	{start=1700, end=1707, text=""}
+strip_edits	32	{start=1765, end=1834, text=""}
+strip_edits	33	{start=1854, end=1859, text=""}
+strip_edits	34	{start=1865, end=1870, text=""}
+strip_edits	35	{start=1871, end=1876, text=""}
+strip_edits	36	{start=1876, end=1905, text=""}
+strip_edits	37	{start=1905, end=1920, text=""}
+strip_edits	38	{start=1930, end=1935, text=""}
+strip_edits	39	{start=1953, end=1958, text=""}
+strip_edits	40	{start=2002, end=2038, text=""}
+strip_edits	41	{start=2058, end=2063, text=""}
+strip_edits	42	{start=2069, end=2074, text=""}
+strip_edits	43	{start=2075, end=2080, text=""}
+strip_edits	44	{start=2080, end=2112, text=""}
+strip_edits	45	{start=2112, end=2127, text=""}
+strip_edits	46	{start=2137, end=2142, text=""}
+strip_edits	47	{start=2160, end=2165, text=""}
+strip_edits	48	{start=2206, end=2242, text=""}
+strip_edits	49	{start=2259, end=2264, text=""}
+strip_edits	50	{start=2265, end=2270, text=""}
+strip_edits	51	{start=2270, end=2286, text=""}
+strip_edits	52	{start=2286, end=2301, text=""}
+strip_edits	53	{start=2311, end=2316, text=""}
+strip_edits	54	{start=2334, end=2339, text=""}
+strip_edits	55	{start=2377, end=2407, text=""}
+strip_edits	56	{start=2426, end=2431, text=""}
+strip_edits	57	{start=2451, end=2456, text=""}
+strip_edits	58	{start=2459, end=2464, text=""}
+strip_edits	59	{start=2465, end=2470, text=""}
+strip_edits	60	{start=2470, end=2496, text=""}
+strip_edits	61	{start=2560, end=2565, text=""}
+strip_edits	62	{start=2568, end=2573, text=""}
+strip_edits	63	{start=2574, end=2579, text=""}
+strip_edits	64	{start=2579, end=2605, text=""}
+strip_edits	65	{start=2605, end=2620, text=""}
+strip_edits	66	{start=2644, end=2677, text=""}
 checked_edits	112
-checked_edits	0	{start=527, end=534, text=""}
-checked_edits	1	{start=535, end=540, text=""}
-checked_edits	2	{start=541, end=541, text="/* "}
-checked_edits	3	{start=563, end=563, text=" */"}
-checked_edits	4	{start=584, end=589, text=""}
-checked_edits	5	{start=604, end=611, text=""}
-checked_edits	6	{start=617, end=617, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (bound.kava, line 10)\");"}
-checked_edits	7	{start=622, end=628, text="{ const result ="}
-checked_edits	8	{start=639, end=639, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=651, end=656, text=""}
-checked_edits	10	{start=661, end=661, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 13)\");"}
-checked_edits	11	{start=694, end=700, text="{ const result ="}
-checked_edits	12	{start=713, end=713, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 8)\"); return result; }"}
-checked_edits	13	{start=717, end=730, text="function $kava_size_shadowed"}
-checked_edits	14	{start=813, end=820, text=""}
-checked_edits	15	{start=821, end=826, text=""}
-checked_edits	16	{start=827, end=827, text="/* "}
-checked_edits	17	{start=849, end=849, text=" */"}
-checked_edits	18	{start=859, end=864, text=""}
-checked_edits	19	{start=878, end=878, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (bound.kava, line 23)\");"}
-checked_edits	20	{start=911, end=917, text="{ const result ="}
-checked_edits	21	{start=920, end=920, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 22)\"); return result; }"}
-checked_edits	22	{start=924, end=940, text="function $kava_size_declarators"}
-checked_edits	23	{start=1021, end=1028, text=""}
-checked_edits	24	{start=1029, end=1034, text=""}
-checked_edits	25	{start=1035, end=1035, text="/* "}
-checked_edits	26	{start=1057, end=1057, text=" */"}
-checked_edits	27	{start=1067, end=1072, text=""}
-checked_edits	28	{start=1077, end=1077, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 33)\");"}
-checked_edits	29	{start=1090, end=1095, text=""}
-checked_edits	30	{start=1141, end=1146, text=""}
-checked_edits	31	{start=1182, end=1188, text="{ const result ="}
-checked_edits	32	{start=1191, end=1191, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 32)\"); return result; }"}
-checked_edits	33	{start=1195, end=1209, text="function $kava_size_countdown"}
-checked_edits	34	{start=1288, end=1295, text=""}
-checked_edits	35	{start=1296, end=1301, text=""}
-checked_edits	36	{start=1302, end=1302, text="/* "}
-checked_edits	37	{start=1324, end=1324, text=" */"}
-checked_edits	38	{start=1335, end=1342, text=""}
-checked_edits	39	{start=1348, end=1348, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type zs: i64[] failed (bound.kava, line 44)\");"}
-checked_edits	40	{start=1356, end=1363, text=""}
-checked_edits	41	{start=1369, end=1369, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (bound.kava, line 45)\");"}
-checked_edits	42	{start=1407, end=1412, text=""}
-checked_edits	43	{start=1417, end=1417, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 48)\");"}
-checked_edits	44	{start=1479, end=1485, text="{ const result ="}
-checked_edits	45	{start=1488, end=1488, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 43)\"); return result; }"}
-checked_edits	46	{start=1492, end=1504, text="function $kava_size_chained"}
-checked_edits	47	{start=1582, end=1589, text=""}
-checked_edits	48	{start=1590, end=1595, text=""}
-checked_edits	49	{start=1596, end=1596, text="/* "}
-checked_edits	50	{start=1618, end=1618, text=" */"}
-checked_edits	51	{start=1628, end=1633, text=""}
-checked_edits	52	{start=1638, end=1638, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (bound.kava, line 59)\");"}
-checked_edits	53	{start=1651, end=1656, text=""}
-checked_edits	54	{start=1688, end=1695, text=""}
-checked_edits	55	{start=1702, end=1702, text=" if (!((Array.isArray(ks) && ks.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ks: i64[] failed (bound.kava, line 61)\");"}
-checked_edits	56	{start=1740, end=1746, text="{ const result ="}
-checked_edits	57	{start=1749, end=1749, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 58)\"); return result; }"}
-checked_edits	58	{start=1753, end=1764, text="function $kava_size_joined"}
-checked_edits	59	{start=1842, end=1847, text=""}
-checked_edits	60	{start=1853, end=1858, text=""}
-checked_edits	61	{start=1859, end=1864, text=""}
-checked_edits	62	{start=1864, end=1893, text=""}
-checked_edits	63	{start=1894, end=1894, text="/* "}
-checked_edits	64	{start=1908, end=1908, text=" */"}
-checked_edits	65	{start=1918, end=1923, text=""}
-checked_edits	66	{start=1928, end=1928, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 72)\");"}
-checked_edits	67	{start=1941, end=1946, text=""}
-checked_edits	68	{start=1977, end=1983, text="{ const result ="}
-checked_edits	69	{start=1986, end=1986, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 71)\"); return result; }"}
-checked_edits	70	{start=1990, end=2002, text="function $kava_size_stepped"}
-checked_edits	71	{start=2046, end=2051, text=""}
-checked_edits	72	{start=2057, end=2062, text=""}
-checked_edits	73	{start=2063, end=2068, text=""}
-checked_edits	74	{start=2068, end=2100, text=""}
-checked_edits	75	{start=2101, end=2101, text="/* "}
-checked_edits	76	{start=2115, end=2115, text=" */"}
-checked_edits	77	{start=2125, end=2130, text=""}
-checked_edits	78	{start=2135, end=2135, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 82)\");"}
-checked_edits	79	{start=2148, end=2153, text=""}
-checked_edits	80	{start=2181, end=2187, text="{ const result ="}
-checked_edits	81	{start=2190, end=2190, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 81)\"); return result; }"}
-checked_edits	82	{start=2194, end=2206, text="function $kava_size_floored"}
-checked_edits	83	{start=2247, end=2252, text=""}
-checked_edits	84	{start=2253, end=2258, text=""}
-checked_edits	85	{start=2258, end=2274, text=""}
-checked_edits	86	{start=2275, end=2275, text="/* "}
-checked_edits	87	{start=2289, end=2289, text=" */"}
-checked_edits	88	{start=2299, end=2304, text=""}
-checked_edits	89	{start=2309, end=2309, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 92)\");"}
-checked_edits	90	{start=2322, end=2327, text=""}
-checked_edits	91	{start=2352, end=2358, text="{ const result ="}
-checked_edits	92	{start=2361, end=2361, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 91)\"); return result; }"}
-checked_edits	93	{start=2365, end=2374, text="function $kava_size_scan"}
-checked_edits	94	{start=2414, end=2419, text=""}
-checked_edits	95	{start=2439, end=2444, text=""}
-checked_edits	96	{start=2447, end=2452, text=""}
-checked_edits	97	{start=2453, end=2458, text=""}
-checked_edits	98	{start=2458, end=2484, text=""}
-checked_edits	99	{start=2491, end=2497, text="{ const result ="}
-checked_edits	100	{start=2504, end=2504, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 102)\"); return result; }"}
-checked_edits	101	{start=2511, end=2517, text="{ const result ="}
-checked_edits	102	{start=2529, end=2529, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 101)\"); return result; }"}
-checked_edits	103	{start=2548, end=2553, text=""}
-checked_edits	104	{start=2556, end=2561, text=""}
-checked_edits	105	{start=2562, end=2567, text=""}
-checked_edits	106	{start=2567, end=2593, text=""}
-checked_edits	107	{start=2594, end=2594, text="/* "}
-checked_edits	108	{start=2608, end=2608, text=" */"}
-checked_edits	109	{start=2613, end=2619, text="{ const result ="}
-checked_edits	110	{start=2628, end=2628, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 108)\"); return result; }"}
-checked_edits	111	{start=2632, end=2641, text="function $kava_size_rows"}
+checked_edits	0	{start=533, end=540, text=""}
+checked_edits	1	{start=541, end=546, text=""}
+checked_edits	2	{start=547, end=547, text="/* "}
+checked_edits	3	{start=569, end=569, text=" */"}
+checked_edits	4	{start=590, end=595, text=""}
+checked_edits	5	{start=610, end=617, text=""}
+checked_edits	6	{start=623, end=623, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (bound.kava, line 10)\");"}
+checked_edits	7	{start=628, end=634, text="{ const result ="}
+checked_edits	8	{start=645, end=645, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 9)\"); return result; }"}
+checked_edits	9	{start=657, end=662, text=""}
+checked_edits	10	{start=667, end=667, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 13)\");"}
+checked_edits	11	{start=700, end=706, text="{ const result ="}
+checked_edits	12	{start=719, end=719, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 8)\"); return result; }"}
+checked_edits	13	{start=723, end=736, text="function $kava_size_shadowed"}
+checked_edits	14	{start=819, end=826, text=""}
+checked_edits	15	{start=827, end=832, text=""}
+checked_edits	16	{start=833, end=833, text="/* "}
+checked_edits	17	{start=855, end=855, text=" */"}
+checked_edits	18	{start=865, end=870, text=""}
+checked_edits	19	{start=884, end=884, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (bound.kava, line 23)\");"}
+checked_edits	20	{start=917, end=923, text="{ const result ="}
+checked_edits	21	{start=926, end=926, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 22)\"); return result; }"}
+checked_edits	22	{start=930, end=946, text="function $kava_size_declarators"}
+checked_edits	23	{start=1027, end=1034, text=""}
+checked_edits	24	{start=1035, end=1040, text=""}
+checked_edits	25	{start=1041, end=1041, text="/* "}
+checked_edits	26	{start=1063, end=1063, text=" */"}
+checked_edits	27	{start=1073, end=1078, text=""}
+checked_edits	28	{start=1083, end=1083, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 33)\");"}
+checked_edits	29	{start=1096, end=1101, text=""}
+checked_edits	30	{start=1147, end=1152, text=""}
+checked_edits	31	{start=1188, end=1194, text="{ const result ="}
+checked_edits	32	{start=1197, end=1197, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 32)\"); return result; }"}
+checked_edits	33	{start=1201, end=1215, text="function $kava_size_countdown"}
+checked_edits	34	{start=1294, end=1301, text=""}
+checked_edits	35	{start=1302, end=1307, text=""}
+checked_edits	36	{start=1308, end=1308, text="/* "}
+checked_edits	37	{start=1330, end=1330, text=" */"}
+checked_edits	38	{start=1341, end=1348, text=""}
+checked_edits	39	{start=1354, end=1354, text=" if (!((Array.isArray(zs) && zs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type zs: i64[] failed (bound.kava, line 44)\");"}
+checked_edits	40	{start=1362, end=1369, text=""}
+checked_edits	41	{start=1375, end=1375, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (bound.kava, line 45)\");"}
+checked_edits	42	{start=1419, end=1424, text=""}
+checked_edits	43	{start=1429, end=1429, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (bound.kava, line 49)\");"}
+checked_edits	44	{start=1491, end=1497, text="{ const result ="}
+checked_edits	45	{start=1500, end=1500, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 43)\"); return result; }"}
+checked_edits	46	{start=1504, end=1516, text="function $kava_size_chained"}
+checked_edits	47	{start=1594, end=1601, text=""}
+checked_edits	48	{start=1602, end=1607, text=""}
+checked_edits	49	{start=1608, end=1608, text="/* "}
+checked_edits	50	{start=1630, end=1630, text=" */"}
+checked_edits	51	{start=1640, end=1645, text=""}
+checked_edits	52	{start=1650, end=1650, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (bound.kava, line 60)\");"}
+checked_edits	53	{start=1663, end=1668, text=""}
+checked_edits	54	{start=1700, end=1707, text=""}
+checked_edits	55	{start=1714, end=1714, text=" if (!((Array.isArray(ks) && ks.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ks: i64[] failed (bound.kava, line 62)\");"}
+checked_edits	56	{start=1752, end=1758, text="{ const result ="}
+checked_edits	57	{start=1761, end=1761, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bound.kava, line 59)\"); return result; }"}
+checked_edits	58	{start=1765, end=1776, text="function $kava_size_joined"}
+checked_edits	59	{start=1854, end=1859, text=""}
+checked_edits	60	{start=1865, end=1870, text=""}
+checked_edits	61	{start=1871, end=1876, text=""}
+checked_edits	62	{start=1876, end=1905, text=""}
+checked_edits	63	{start=1906, end=1906, text="/* "}
+checked_edits	64	{start=1920, end=1920, text=" */"}
+checked_edits	65	{start=1930, end=1935, text=""}
+checked_edits	66	{start=1940, end=1940, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 73)\");"}
+checked_edits	67	{start=1953, end=1958, text=""}
+checked_edits	68	{start=1989, end=1995, text="{ const result ="}
+checked_edits	69	{start=1998, end=1998, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 72)\"); return result; }"}
+checked_edits	70	{start=2002, end=2014, text="function $kava_size_stepped"}
+checked_edits	71	{start=2058, end=2063, text=""}
+checked_edits	72	{start=2069, end=2074, text=""}
+checked_edits	73	{start=2075, end=2080, text=""}
+checked_edits	74	{start=2080, end=2112, text=""}
+checked_edits	75	{start=2113, end=2113, text="/* "}
+checked_edits	76	{start=2127, end=2127, text=" */"}
+checked_edits	77	{start=2137, end=2142, text=""}
+checked_edits	78	{start=2147, end=2147, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 83)\");"}
+checked_edits	79	{start=2160, end=2165, text=""}
+checked_edits	80	{start=2193, end=2199, text="{ const result ="}
+checked_edits	81	{start=2202, end=2202, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 82)\"); return result; }"}
+checked_edits	82	{start=2206, end=2218, text="function $kava_size_floored"}
+checked_edits	83	{start=2259, end=2264, text=""}
+checked_edits	84	{start=2265, end=2270, text=""}
+checked_edits	85	{start=2270, end=2286, text=""}
+checked_edits	86	{start=2287, end=2287, text="/* "}
+checked_edits	87	{start=2301, end=2301, text=" */"}
+checked_edits	88	{start=2311, end=2316, text=""}
+checked_edits	89	{start=2321, end=2321, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (bound.kava, line 93)\");"}
+checked_edits	90	{start=2334, end=2339, text=""}
+checked_edits	91	{start=2364, end=2370, text="{ const result ="}
+checked_edits	92	{start=2373, end=2373, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 92)\"); return result; }"}
+checked_edits	93	{start=2377, end=2386, text="function $kava_size_scan"}
+checked_edits	94	{start=2426, end=2431, text=""}
+checked_edits	95	{start=2451, end=2456, text=""}
+checked_edits	96	{start=2459, end=2464, text=""}
+checked_edits	97	{start=2465, end=2470, text=""}
+checked_edits	98	{start=2470, end=2496, text=""}
+checked_edits	99	{start=2503, end=2509, text="{ const result ="}
+checked_edits	100	{start=2516, end=2516, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 103)\"); return result; }"}
+checked_edits	101	{start=2523, end=2529, text="{ const result ="}
+checked_edits	102	{start=2541, end=2541, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 102)\"); return result; }"}
+checked_edits	103	{start=2560, end=2565, text=""}
+checked_edits	104	{start=2568, end=2573, text=""}
+checked_edits	105	{start=2574, end=2579, text=""}
+checked_edits	106	{start=2579, end=2605, text=""}
+checked_edits	107	{start=2606, end=2606, text="/* "}
+checked_edits	108	{start=2620, end=2620, text=" */"}
+checked_edits	109	{start=2625, end=2631, text="{ const result ="}
+checked_edits	110	{start=2640, end=2640, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (bound.kava, line 109)\"); return result; }"}
+checked_edits	111	{start=2644, end=2653, text="function $kava_size_rows"}
 body_wraps	0
-uses	199
+uses	200
 uses	0	{name="shadowed", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=8, column=19, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=14, line=8, column=47, role=Read, code=Clausal}
@@ -257,138 +257,139 @@ uses	70	{name="xs", index=288, line=43, column=46, role=Read, code=Clausal}
 uses	71	{name="length", index=290, line=43, column=49, role=Field, code=Clausal}
 uses	72	{name="zs", index=294, line=44, column=7, role=Bound, code=Ordinary}
 uses	73	{name="a", index=304, line=45, column=7, role=Bound, code=Ordinary}
-uses	74	{name="a", index=313, line=46, column=3, role=Assigned, code=Ordinary}
-uses	75	{name="zs", index=315, line=46, column=7, role=Assigned, code=Ordinary}
-uses	76	{name="xs", index=318, line=46, column=13, role=Read, code=Ordinary}
-uses	77	{name="zs", index=321, line=47, column=3, role=Updated, code=Ordinary}
-uses	78	{name="xs", index=323, line=47, column=10, role=Read, code=Ordinary}
-uses	79	{name="s", index=326, line=48, column=7, role=Bound, code=Ordinary}
-uses	80	{name="z", index=335, line=49, column=14, role=Bound, code=Ordinary}
-uses	81	{name="a", index=337, line=49, column=19, role=Read, code=Ordinary}
-uses	82	{name="s", index=339, line=49, column=22, role=Updated, code=Ordinary}
-uses	83	{name="z", index=341, line=49, column=27, role=Read, code=Ordinary}
-uses	84	{name="z", index=346, line=50, column=14, role=Bound, code=Ordinary}
-uses	85	{name="zs", index=348, line=50, column=19, role=Read, code=Ordinary}
-uses	86	{name="s", index=350, line=50, column=23, role=Updated, code=Ordinary}
-uses	87	{name="z", index=352, line=50, column=28, role=Read, code=Ordinary}
-uses	88	{name="s", index=355, line=51, column=10, role=Read, code=Ordinary}
-uses	89	{name="n", index=361, line=54, column=14, role=Bound, code=Ordinary}
-uses	90	{name="Array", index=366, line=55, column=11, role=Read, code=Ordinary}
-uses	91	{name="from", index=368, line=55, column=17, role=Field, code=Ordinary}
-uses	92	{name="n", index=373, line=55, column=32, role=Read, code=Ordinary}
-uses	93	{name="_", index=377, line=55, column=38, role=Bound, code=Ordinary}
-uses	94	{name="i", index=379, line=55, column=41, role=Bound, code=Ordinary}
-uses	95	{name="i", index=382, line=55, column=47, role=Read, code=Ordinary}
-uses	96	{name="joined", index=388, line=58, column=10, role=Bound, code=Ordinary}
-uses	97	{name="xs", index=390, line=58, column=17, role=Bound, code=Ordinary}
-uses	98	{name="xs", index=401, line=58, column=45, role=Read, code=Clausal}
-uses	99	{name="length", index=403, line=58, column=48, role=Field, code=Clausal}
-uses	100	{name="t", index=407, line=59, column=7, role=Bound, code=Ordinary}
-uses	101	{name="k", index=416, line=60, column=12, role=Bound, code=Ordinary}
-uses	102	{name="k", index=422, line=60, column=24, role=Read, code=Ordinary}
-uses	103	{name="k", index=426, line=60, column=31, role=Updated, code=Ordinary}
-uses	104	{name="ks", index=431, line=61, column=11, role=Bound, code=Ordinary}
-uses	105	{name="k", index=438, line=61, column=24, role=Read, code=Ordinary}
-uses	106	{name="t", index=441, line=62, column=5, role=Updated, code=Ordinary}
-uses	107	{name="ks", index=443, line=62, column=10, role=Read, code=Ordinary}
-uses	108	{name="concat", index=445, line=62, column=13, role=Field, code=Ordinary}
-uses	109	{name="xs", index=447, line=62, column=20, role=Read, code=Ordinary}
-uses	110	{name="length", index=450, line=62, column=24, role=Field, code=Ordinary}
-uses	111	{name="t", index=454, line=64, column=10, role=Read, code=Ordinary}
-uses	112	{name="n", index=460, line=67, column=13, role=Bound, code=Ordinary}
-uses	113	{name="Array", index=465, line=68, column=11, role=Read, code=Ordinary}
-uses	114	{name="from", index=467, line=68, column=17, role=Field, code=Ordinary}
-uses	115	{name="n", index=472, line=68, column=32, role=Read, code=Ordinary}
-uses	116	{name="_", index=476, line=68, column=38, role=Bound, code=Ordinary}
-uses	117	{name="i", index=478, line=68, column=41, role=Bound, code=Ordinary}
-uses	118	{name="i", index=481, line=68, column=47, role=Read, code=Ordinary}
-uses	119	{name="stepped", index=487, line=71, column=10, role=Bound, code=Ordinary}
-uses	120	{name="n", index=489, line=71, column=18, role=Bound, code=Ordinary}
-uses	121	{name="step", index=493, line=71, column=26, role=Bound, code=Ordinary}
-uses	122	{name="n", index=502, line=71, column=56, role=Read, code=Clausal}
-uses	123	{name="step", index=504, line=71, column=61, role=Read, code=Clausal}
-uses	124	{name="n", index=510, line=71, column=83, role=Read, code=Clausal}
-uses	125	{name="t", index=514, line=72, column=7, role=Bound, code=Ordinary}
-uses	126	{name="i", index=523, line=73, column=12, role=Bound, code=Ordinary}
-uses	127	{name="i", index=529, line=73, column=24, role=Read, code=Ordinary}
-uses	128	{name="n", index=531, line=73, column=28, role=Read, code=Ordinary}
-uses	129	{name="i", index=533, line=73, column=31, role=Updated, code=Ordinary}
-uses	130	{name="step", index=535, line=73, column=36, role=Read, code=Ordinary}
-uses	131	{name="t", index=537, line=73, column=42, role=Updated, code=Ordinary}
-uses	132	{name="t", index=541, line=74, column=10, role=Read, code=Ordinary}
-uses	133	{name="n", index=547, line=77, column=14, role=Bound, code=Ordinary}
-uses	134	{name="n", index=552, line=78, column=11, role=Read, code=Ordinary}
-uses	135	{name="floored", index=559, line=81, column=10, role=Bound, code=Ordinary}
-uses	136	{name="n", index=561, line=81, column=18, role=Bound, code=Ordinary}
-uses	137	{name="from", index=565, line=81, column=26, role=Bound, code=Ordinary}
-uses	138	{name="from", index=574, line=81, column=56, role=Read, code=Clausal}
-uses	139	{name="from", index=576, line=81, column=64, role=Read, code=Clausal}
-uses	140	{name="n", index=578, line=81, column=72, role=Read, code=Clausal}
-uses	141	{name="n", index=582, line=81, column=86, role=Read, code=Clausal}
-uses	142	{name="t", index=586, line=82, column=7, role=Bound, code=Ordinary}
-uses	143	{name="i", index=595, line=83, column=12, role=Bound, code=Ordinary}
-uses	144	{name="from", index=599, line=83, column=21, role=Read, code=Ordinary}
-uses	145	{name="i", index=601, line=83, column=27, role=Read, code=Ordinary}
-uses	146	{name="n", index=603, line=83, column=31, role=Read, code=Ordinary}
-uses	147	{name="i", index=605, line=83, column=34, role=Updated, code=Ordinary}
-uses	148	{name="t", index=608, line=83, column=39, role=Updated, code=Ordinary}
-uses	149	{name="t", index=612, line=84, column=10, role=Read, code=Ordinary}
-uses	150	{name="n", index=618, line=87, column=14, role=Bound, code=Ordinary}
-uses	151	{name="n", index=623, line=88, column=11, role=Read, code=Ordinary}
-uses	152	{name="scan", index=630, line=91, column=10, role=Bound, code=Ordinary}
-uses	153	{name="k", index=632, line=91, column=15, role=Bound, code=Ordinary}
-uses	154	{name="k", index=641, line=91, column=42, role=Read, code=Clausal}
-uses	155	{name="k", index=645, line=91, column=56, role=Read, code=Clausal}
-uses	156	{name="t", index=649, line=92, column=7, role=Bound, code=Ordinary}
-uses	157	{name="i", index=658, line=93, column=12, role=Bound, code=Ordinary}
-uses	158	{name="i", index=664, line=93, column=24, role=Read, code=Ordinary}
-uses	159	{name="k", index=666, line=93, column=28, role=Read, code=Ordinary}
-uses	160	{name="i", index=668, line=93, column=31, role=Updated, code=Ordinary}
-uses	161	{name="t", index=671, line=93, column=36, role=Updated, code=Ordinary}
-uses	162	{name="t", index=675, line=94, column=10, role=Read, code=Ordinary}
-uses	163	{name="n", index=681, line=97, column=11, role=Bound, code=Ordinary}
-uses	164	{name="n", index=686, line=98, column=11, role=Read, code=Ordinary}
-uses	165	{name="helper", index=691, line=101, column=10, role=Bound, code=Ordinary}
-uses	166	{name="rows", index=698, line=102, column=12, role=Bound, code=Ordinary}
-uses	167	{name="k", index=700, line=102, column=17, role=Bound, code=Ordinary}
-uses	168	{name="n", index=704, line=102, column=25, role=Bound, code=Ordinary}
-uses	169	{name="k", index=713, line=102, column=52, role=Read, code=Clausal}
-uses	170	{name="k", index=715, line=102, column=57, role=Read, code=Clausal}
-uses	171	{name="n", index=717, line=102, column=62, role=Read, code=Clausal}
-uses	172	{name="k", index=720, line=103, column=12, role=Read, code=Ordinary}
-uses	173	{name="n", index=722, line=103, column=16, role=Read, code=Ordinary}
-uses	174	{name="rows", index=726, line=105, column=10, role=Read, code=Ordinary}
-uses	175	{name="rows", index=735, line=108, column=10, role=Bound, code=Ordinary}
-uses	176	{name="k", index=737, line=108, column=15, role=Bound, code=Ordinary}
-uses	177	{name="n", index=741, line=108, column=23, role=Bound, code=Ordinary}
-uses	178	{name="k", index=750, line=108, column=50, role=Read, code=Clausal}
-uses	179	{name="k", index=752, line=108, column=55, role=Read, code=Clausal}
-uses	180	{name="n", index=754, line=108, column=60, role=Read, code=Clausal}
-uses	181	{name="n", index=758, line=108, column=74, role=Read, code=Clausal}
-uses	182	{name="scan", index=762, line=109, column=10, role=Read, code=Ordinary}
-uses	183	{name="k", index=764, line=109, column=15, role=Read, code=Ordinary}
-uses	184	{name="n", index=771, line=112, column=11, role=Bound, code=Ordinary}
-uses	185	{name="n", index=776, line=113, column=11, role=Read, code=Ordinary}
-uses	186	{name="n", index=778, line=113, column=14, role=Read, code=Ordinary}
-uses	187	{name="print_line", index=782, line=116, column=1, role=Read, code=Ordinary}
-uses	188	{name="shadowed", index=785, line=116, column=15, role=Read, code=Ordinary}
-uses	189	{name="declarators", index=794, line=116, column=35, role=Read, code=Ordinary}
-uses	190	{name="countdown", index=803, line=116, column=58, role=Read, code=Ordinary}
-uses	191	{name="chained", index=812, line=116, column=79, role=Read, code=Ordinary}
-uses	192	{name="joined", index=819, line=116, column=95, role=Read, code=Ordinary}
-uses	193	{name="print_line", index=830, line=117, column=1, role=Read, code=Ordinary}
-uses	194	{name="stepped", index=833, line=117, column=15, role=Read, code=Ordinary}
-uses	195	{name="floored", index=840, line=117, column=32, role=Read, code=Ordinary}
-uses	196	{name="scan", index=847, line=117, column=49, role=Read, code=Ordinary}
-uses	197	{name="helper", index=852, line=117, column=60, role=Read, code=Ordinary}
-uses	198	{name="rows", index=856, line=117, column=72, role=Read, code=Ordinary}
+uses	74	{name="zs", index=313, line=46, column=3, role=Assigned, code=Ordinary}
+uses	75	{name="xs", index=316, line=46, column=9, role=Read, code=Ordinary}
+uses	76	{name="a", index=319, line=47, column=3, role=Assigned, code=Ordinary}
+uses	77	{name="zs", index=321, line=47, column=7, role=Read, code=Ordinary}
+uses	78	{name="zs", index=323, line=48, column=3, role=Updated, code=Ordinary}
+uses	79	{name="xs", index=325, line=48, column=10, role=Read, code=Ordinary}
+uses	80	{name="s", index=328, line=49, column=7, role=Bound, code=Ordinary}
+uses	81	{name="z", index=337, line=50, column=14, role=Bound, code=Ordinary}
+uses	82	{name="a", index=339, line=50, column=19, role=Read, code=Ordinary}
+uses	83	{name="s", index=341, line=50, column=22, role=Updated, code=Ordinary}
+uses	84	{name="z", index=343, line=50, column=27, role=Read, code=Ordinary}
+uses	85	{name="z", index=348, line=51, column=14, role=Bound, code=Ordinary}
+uses	86	{name="zs", index=350, line=51, column=19, role=Read, code=Ordinary}
+uses	87	{name="s", index=352, line=51, column=23, role=Updated, code=Ordinary}
+uses	88	{name="z", index=354, line=51, column=28, role=Read, code=Ordinary}
+uses	89	{name="s", index=357, line=52, column=10, role=Read, code=Ordinary}
+uses	90	{name="n", index=363, line=55, column=14, role=Bound, code=Ordinary}
+uses	91	{name="Array", index=368, line=56, column=11, role=Read, code=Ordinary}
+uses	92	{name="from", index=370, line=56, column=17, role=Field, code=Ordinary}
+uses	93	{name="n", index=375, line=56, column=32, role=Read, code=Ordinary}
+uses	94	{name="_", index=379, line=56, column=38, role=Bound, code=Ordinary}
+uses	95	{name="i", index=381, line=56, column=41, role=Bound, code=Ordinary}
+uses	96	{name="i", index=384, line=56, column=47, role=Read, code=Ordinary}
+uses	97	{name="joined", index=390, line=59, column=10, role=Bound, code=Ordinary}
+uses	98	{name="xs", index=392, line=59, column=17, role=Bound, code=Ordinary}
+uses	99	{name="xs", index=403, line=59, column=45, role=Read, code=Clausal}
+uses	100	{name="length", index=405, line=59, column=48, role=Field, code=Clausal}
+uses	101	{name="t", index=409, line=60, column=7, role=Bound, code=Ordinary}
+uses	102	{name="k", index=418, line=61, column=12, role=Bound, code=Ordinary}
+uses	103	{name="k", index=424, line=61, column=24, role=Read, code=Ordinary}
+uses	104	{name="k", index=428, line=61, column=31, role=Updated, code=Ordinary}
+uses	105	{name="ks", index=433, line=62, column=11, role=Bound, code=Ordinary}
+uses	106	{name="k", index=440, line=62, column=24, role=Read, code=Ordinary}
+uses	107	{name="t", index=443, line=63, column=5, role=Updated, code=Ordinary}
+uses	108	{name="ks", index=445, line=63, column=10, role=Read, code=Ordinary}
+uses	109	{name="concat", index=447, line=63, column=13, role=Field, code=Ordinary}
+uses	110	{name="xs", index=449, line=63, column=20, role=Read, code=Ordinary}
+uses	111	{name="length", index=452, line=63, column=24, role=Field, code=Ordinary}
+uses	112	{name="t", index=456, line=65, column=10, role=Read, code=Ordinary}
+uses	113	{name="n", index=462, line=68, column=13, role=Bound, code=Ordinary}
+uses	114	{name="Array", index=467, line=69, column=11, role=Read, code=Ordinary}
+uses	115	{name="from", index=469, line=69, column=17, role=Field, code=Ordinary}
+uses	116	{name="n", index=474, line=69, column=32, role=Read, code=Ordinary}
+uses	117	{name="_", index=478, line=69, column=38, role=Bound, code=Ordinary}
+uses	118	{name="i", index=480, line=69, column=41, role=Bound, code=Ordinary}
+uses	119	{name="i", index=483, line=69, column=47, role=Read, code=Ordinary}
+uses	120	{name="stepped", index=489, line=72, column=10, role=Bound, code=Ordinary}
+uses	121	{name="n", index=491, line=72, column=18, role=Bound, code=Ordinary}
+uses	122	{name="step", index=495, line=72, column=26, role=Bound, code=Ordinary}
+uses	123	{name="n", index=504, line=72, column=56, role=Read, code=Clausal}
+uses	124	{name="step", index=506, line=72, column=61, role=Read, code=Clausal}
+uses	125	{name="n", index=512, line=72, column=83, role=Read, code=Clausal}
+uses	126	{name="t", index=516, line=73, column=7, role=Bound, code=Ordinary}
+uses	127	{name="i", index=525, line=74, column=12, role=Bound, code=Ordinary}
+uses	128	{name="i", index=531, line=74, column=24, role=Read, code=Ordinary}
+uses	129	{name="n", index=533, line=74, column=28, role=Read, code=Ordinary}
+uses	130	{name="i", index=535, line=74, column=31, role=Updated, code=Ordinary}
+uses	131	{name="step", index=537, line=74, column=36, role=Read, code=Ordinary}
+uses	132	{name="t", index=539, line=74, column=42, role=Updated, code=Ordinary}
+uses	133	{name="t", index=543, line=75, column=10, role=Read, code=Ordinary}
+uses	134	{name="n", index=549, line=78, column=14, role=Bound, code=Ordinary}
+uses	135	{name="n", index=554, line=79, column=11, role=Read, code=Ordinary}
+uses	136	{name="floored", index=561, line=82, column=10, role=Bound, code=Ordinary}
+uses	137	{name="n", index=563, line=82, column=18, role=Bound, code=Ordinary}
+uses	138	{name="from", index=567, line=82, column=26, role=Bound, code=Ordinary}
+uses	139	{name="from", index=576, line=82, column=56, role=Read, code=Clausal}
+uses	140	{name="from", index=578, line=82, column=64, role=Read, code=Clausal}
+uses	141	{name="n", index=580, line=82, column=72, role=Read, code=Clausal}
+uses	142	{name="n", index=584, line=82, column=86, role=Read, code=Clausal}
+uses	143	{name="t", index=588, line=83, column=7, role=Bound, code=Ordinary}
+uses	144	{name="i", index=597, line=84, column=12, role=Bound, code=Ordinary}
+uses	145	{name="from", index=601, line=84, column=21, role=Read, code=Ordinary}
+uses	146	{name="i", index=603, line=84, column=27, role=Read, code=Ordinary}
+uses	147	{name="n", index=605, line=84, column=31, role=Read, code=Ordinary}
+uses	148	{name="i", index=607, line=84, column=34, role=Updated, code=Ordinary}
+uses	149	{name="t", index=610, line=84, column=39, role=Updated, code=Ordinary}
+uses	150	{name="t", index=614, line=85, column=10, role=Read, code=Ordinary}
+uses	151	{name="n", index=620, line=88, column=14, role=Bound, code=Ordinary}
+uses	152	{name="n", index=625, line=89, column=11, role=Read, code=Ordinary}
+uses	153	{name="scan", index=632, line=92, column=10, role=Bound, code=Ordinary}
+uses	154	{name="k", index=634, line=92, column=15, role=Bound, code=Ordinary}
+uses	155	{name="k", index=643, line=92, column=42, role=Read, code=Clausal}
+uses	156	{name="k", index=647, line=92, column=56, role=Read, code=Clausal}
+uses	157	{name="t", index=651, line=93, column=7, role=Bound, code=Ordinary}
+uses	158	{name="i", index=660, line=94, column=12, role=Bound, code=Ordinary}
+uses	159	{name="i", index=666, line=94, column=24, role=Read, code=Ordinary}
+uses	160	{name="k", index=668, line=94, column=28, role=Read, code=Ordinary}
+uses	161	{name="i", index=670, line=94, column=31, role=Updated, code=Ordinary}
+uses	162	{name="t", index=673, line=94, column=36, role=Updated, code=Ordinary}
+uses	163	{name="t", index=677, line=95, column=10, role=Read, code=Ordinary}
+uses	164	{name="n", index=683, line=98, column=11, role=Bound, code=Ordinary}
+uses	165	{name="n", index=688, line=99, column=11, role=Read, code=Ordinary}
+uses	166	{name="helper", index=693, line=102, column=10, role=Bound, code=Ordinary}
+uses	167	{name="rows", index=700, line=103, column=12, role=Bound, code=Ordinary}
+uses	168	{name="k", index=702, line=103, column=17, role=Bound, code=Ordinary}
+uses	169	{name="n", index=706, line=103, column=25, role=Bound, code=Ordinary}
+uses	170	{name="k", index=715, line=103, column=52, role=Read, code=Clausal}
+uses	171	{name="k", index=717, line=103, column=57, role=Read, code=Clausal}
+uses	172	{name="n", index=719, line=103, column=62, role=Read, code=Clausal}
+uses	173	{name="k", index=722, line=104, column=12, role=Read, code=Ordinary}
+uses	174	{name="n", index=724, line=104, column=16, role=Read, code=Ordinary}
+uses	175	{name="rows", index=728, line=106, column=10, role=Read, code=Ordinary}
+uses	176	{name="rows", index=737, line=109, column=10, role=Bound, code=Ordinary}
+uses	177	{name="k", index=739, line=109, column=15, role=Bound, code=Ordinary}
+uses	178	{name="n", index=743, line=109, column=23, role=Bound, code=Ordinary}
+uses	179	{name="k", index=752, line=109, column=50, role=Read, code=Clausal}
+uses	180	{name="k", index=754, line=109, column=55, role=Read, code=Clausal}
+uses	181	{name="n", index=756, line=109, column=60, role=Read, code=Clausal}
+uses	182	{name="n", index=760, line=109, column=74, role=Read, code=Clausal}
+uses	183	{name="scan", index=764, line=110, column=10, role=Read, code=Ordinary}
+uses	184	{name="k", index=766, line=110, column=15, role=Read, code=Ordinary}
+uses	185	{name="n", index=773, line=113, column=11, role=Bound, code=Ordinary}
+uses	186	{name="n", index=778, line=114, column=11, role=Read, code=Ordinary}
+uses	187	{name="n", index=780, line=114, column=14, role=Read, code=Ordinary}
+uses	188	{name="print_line", index=784, line=117, column=1, role=Read, code=Ordinary}
+uses	189	{name="shadowed", index=787, line=117, column=15, role=Read, code=Ordinary}
+uses	190	{name="declarators", index=796, line=117, column=35, role=Read, code=Ordinary}
+uses	191	{name="countdown", index=805, line=117, column=58, role=Read, code=Ordinary}
+uses	192	{name="chained", index=814, line=117, column=79, role=Read, code=Ordinary}
+uses	193	{name="joined", index=821, line=117, column=95, role=Read, code=Ordinary}
+uses	194	{name="print_line", index=832, line=118, column=1, role=Read, code=Ordinary}
+uses	195	{name="stepped", index=835, line=118, column=15, role=Read, code=Ordinary}
+uses	196	{name="floored", index=842, line=118, column=32, role=Read, code=Ordinary}
+uses	197	{name="scan", index=849, line=118, column=49, role=Read, code=Ordinary}
+uses	198	{name="helper", index=854, line=118, column=60, role=Read, code=Ordinary}
+uses	199	{name="rows", index=858, line=118, column=72, role=Read, code=Ordinary}
 constants	6
 constants	0	27
 constants	1	52
 constants	2	130
-constants	3	335
-constants	4	346
-constants	5	431
+constants	3	337
+constants	4	348
+constants	5	433
 ghost_names	0
 ghost_fields	0
 loops	10
@@ -396,12 +397,12 @@ loops	0	{first=49, past=60}
 loops	1	{first=127, past=138}
 loops	2	{first=197, past=219}
 loops	3	{first=219, past=241}
-loops	4	{first=332, past=343}
-loops	5	{first=343, past=354}
-loops	6	{first=413, past=453}
-loops	7	{first=520, past=540}
-loops	8	{first=592, past=611}
-loops	9	{first=655, past=674}
+loops	4	{first=334, past=345}
+loops	5	{first=345, past=356}
+loops	6	{first=415, past=455}
+loops	7	{first=522, past=542}
+loops	8	{first=594, past=613}
+loops	9	{first=657, past=676}
 bodies	26
 bodies	0	{first=26, past=41}
 bodies	1	{first=19, past=67}
@@ -413,33 +414,33 @@ bodies	6	{first=148, past=170}
 bodies	7	{first=190, past=244}
 bodies	8	{first=269, past=270}
 bodies	9	{first=251, past=273}
-bodies	10	{first=293, past=357}
-bodies	11	{first=382, past=383}
-bodies	12	{first=364, past=386}
-bodies	13	{first=406, past=456}
-bodies	14	{first=481, past=482}
-bodies	15	{first=463, past=485}
-bodies	16	{first=513, past=543}
-bodies	17	{first=550, past=557}
-bodies	18	{first=585, past=614}
-bodies	19	{first=621, past=628}
-bodies	20	{first=648, past=677}
-bodies	21	{first=684, past=689}
-bodies	22	{first=719, past=724}
-bodies	23	{first=697, past=733}
-bodies	24	{first=761, past=767}
-bodies	25	{first=774, past=781}
+bodies	10	{first=293, past=359}
+bodies	11	{first=384, past=385}
+bodies	12	{first=366, past=388}
+bodies	13	{first=408, past=458}
+bodies	14	{first=483, past=484}
+bodies	15	{first=465, past=487}
+bodies	16	{first=515, past=545}
+bodies	17	{first=552, past=559}
+bodies	18	{first=587, past=616}
+bodies	19	{first=623, past=630}
+bodies	20	{first=650, past=679}
+bodies	21	{first=686, past=691}
+bodies	22	{first=721, past=726}
+bodies	23	{first=699, past=735}
+bodies	24	{first=763, past=769}
+bodies	25	{first=776, past=783}
 loop_bodies	10
 loop_bodies	0	{line=14, first=56, past=60}
 loop_bodies	1	{line=24, first=134, past=138}
 loop_bodies	2	{line=34, first=215, past=219}
 loop_bodies	3	{line=35, first=237, past=241}
-loop_bodies	4	{line=49, first=339, past=343}
-loop_bodies	5	{line=50, first=350, past=354}
-loop_bodies	6	{line=60, first=429, past=453}
-loop_bodies	7	{line=73, first=537, past=540}
-loop_bodies	8	{line=83, first=608, past=611}
-loop_bodies	9	{line=93, first=671, past=674}
+loop_bodies	4	{line=50, first=341, past=345}
+loop_bodies	5	{line=51, first=352, past=356}
+loop_bodies	6	{line=61, first=431, past=455}
+loop_bodies	7	{line=74, first=539, past=542}
+loop_bodies	8	{line=84, first=610, past=613}
+loop_bodies	9	{line=94, first=673, past=676}
 sites	14
 sites	0	{index=56, kind=Grown("s")}
 sites	1	{index=78, kind=Called("from")}
@@ -448,23 +449,23 @@ sites	3	{index=152, kind=Called("from")}
 sites	4	{index=215, kind=Grown("s")}
 sites	5	{index=237, kind=Grown("s")}
 sites	6	{index=255, kind=Called("from")}
-sites	7	{index=339, kind=Grown("s")}
-sites	8	{index=350, kind=Grown("s")}
-sites	9	{index=368, kind=Called("from")}
-sites	10	{index=441, kind=Grown("t")}
-sites	11	{index=445, kind=Called("concat")}
-sites	12	{index=467, kind=Called("from")}
-sites	13	{index=533, kind=Grown("i")}
+sites	7	{index=341, kind=Grown("s")}
+sites	8	{index=352, kind=Grown("s")}
+sites	9	{index=370, kind=Called("from")}
+sites	10	{index=443, kind=Grown("t")}
+sites	11	{index=447, kind=Called("concat")}
+sites	12	{index=469, kind=Called("from")}
+sites	13	{index=535, kind=Grown("i")}
 cost_claims	9
-cost_claims	0	{name="shadowed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=8, column=35}, body=Framed({open=565, close=714}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=3}], result_said=true, bound_to=""}
-cost_claims	1	{name="declarators", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=108, line=22, column=38}, body=Framed({open=851, close=921}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=22, index=100}], result_said=true, bound_to=""}
-cost_claims	2	{name="countdown", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=182, line=32, column=36}, body=Framed({open=1059, close=1192}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=32, index=174}], result_said=true, bound_to=""}
-cost_claims	3	{name="chained", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=285, line=43, column=34}, body=Framed({open=1326, close=1489}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=43, index=277}], result_said=true, bound_to=""}
-cost_claims	4	{name="joined", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=398, line=58, column=33}, body=Framed({open=1620, close=1750}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=58, index=390}], result_said=true, bound_to=""}
-cost_claims	5	{name="stepped", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=507, line=71, column=71}, body=Framed({open=1910, close=1987}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=71, index=489}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=71, index=493}], result_said=true, bound_to=""}
-cost_claims	6	{name="floored", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=579, line=81, column=74}, body=Framed({open=2117, close=2191}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=81, index=561}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=81, index=565}], result_said=true, bound_to=""}
-cost_claims	7	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=642, line=91, column=44}, body=Framed({open=2291, close=2362}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=91, index=632}], result_said=true, bound_to=""}
-cost_claims	8	{name="rows", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=755, line=108, column=62}, body=Framed({open=2610, close=2629}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=108, index=737}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=108, index=741}], result_said=true, bound_to=""}
+cost_claims	0	{name="shadowed", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=8, column=35}, body=Framed({open=571, close=720}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=8, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="declarators", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=108, line=22, column=38}, body=Framed({open=857, close=927}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=22, index=100}], result_said=true, bound_to=""}
+cost_claims	2	{name="countdown", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=182, line=32, column=36}, body=Framed({open=1065, close=1198}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=32, index=174}], result_said=true, bound_to=""}
+cost_claims	3	{name="chained", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=285, line=43, column=34}, body=Framed({open=1332, close=1501}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=43, index=277}], result_said=true, bound_to=""}
+cost_claims	4	{name="joined", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=400, line=59, column=33}, body=Framed({open=1632, close=1762}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=59, index=392}], result_said=true, bound_to=""}
+cost_claims	5	{name="stepped", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=509, line=72, column=71}, body=Framed({open=1922, close=1999}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=72, index=491}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=72, index=495}], result_said=true, bound_to=""}
+cost_claims	6	{name="floored", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=581, line=82, column=74}, body=Framed({open=2129, close=2203}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=82, index=563}, {name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=82, index=567}], result_said=true, bound_to=""}
+cost_claims	7	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=644, line=92, column=44}, body=Framed({open=2303, close=2374}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=92, index=634}], result_said=true, bound_to=""}
+cost_claims	8	{name="rows", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=757, line=109, column=62}, body=Framed({open=2622, close=2641}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=109, index=739}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=109, index=743}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	9
 sizes	0	"shadowed"
@@ -481,14 +482,14 @@ functions	0	{name="inner", first=26, past=41}
 functions	1	{name="shadowed", first=19, past=67}
 functions	2	{name="declarators", first=116, past=141}
 functions	3	{name="countdown", first=190, past=244}
-functions	4	{name="chained", first=293, past=357}
-functions	5	{name="joined", first=406, past=456}
-functions	6	{name="stepped", first=513, past=543}
-functions	7	{name="floored", first=585, past=614}
-functions	8	{name="scan", first=648, past=677}
-functions	9	{name="rows", first=719, past=724}
-functions	10	{name="helper", first=697, past=733}
-functions	11	{name="rows", first=761, past=767}
+functions	4	{name="chained", first=293, past=359}
+functions	5	{name="joined", first=408, past=458}
+functions	6	{name="stepped", first=515, past=545}
+functions	7	{name="floored", first=587, past=616}
+functions	8	{name="scan", first=650, past=679}
+functions	9	{name="rows", first=721, past=726}
+functions	10	{name="helper", first=699, past=735}
+functions	11	{name="rows", first=763, past=769}
 bodies_typed	26
 bodies_typed	0	{first=26, past=41, typed=true}
 bodies_typed	1	{first=19, past=67, typed=true}
@@ -500,44 +501,44 @@ bodies_typed	6	{first=148, past=170, typed=false}
 bodies_typed	7	{first=190, past=244, typed=true}
 bodies_typed	8	{first=269, past=270, typed=false}
 bodies_typed	9	{first=251, past=273, typed=false}
-bodies_typed	10	{first=293, past=357, typed=true}
-bodies_typed	11	{first=382, past=383, typed=false}
-bodies_typed	12	{first=364, past=386, typed=false}
-bodies_typed	13	{first=406, past=456, typed=true}
-bodies_typed	14	{first=481, past=482, typed=false}
-bodies_typed	15	{first=463, past=485, typed=false}
-bodies_typed	16	{first=513, past=543, typed=true}
-bodies_typed	17	{first=550, past=557, typed=false}
-bodies_typed	18	{first=585, past=614, typed=true}
-bodies_typed	19	{first=621, past=628, typed=false}
-bodies_typed	20	{first=648, past=677, typed=true}
-bodies_typed	21	{first=684, past=689, typed=false}
-bodies_typed	22	{first=719, past=724, typed=true}
-bodies_typed	23	{first=697, past=733, typed=true}
-bodies_typed	24	{first=761, past=767, typed=true}
-bodies_typed	25	{first=774, past=781, typed=false}
+bodies_typed	10	{first=293, past=359, typed=true}
+bodies_typed	11	{first=384, past=385, typed=false}
+bodies_typed	12	{first=366, past=388, typed=false}
+bodies_typed	13	{first=408, past=458, typed=true}
+bodies_typed	14	{first=483, past=484, typed=false}
+bodies_typed	15	{first=465, past=487, typed=false}
+bodies_typed	16	{first=515, past=545, typed=true}
+bodies_typed	17	{first=552, past=559, typed=false}
+bodies_typed	18	{first=587, past=616, typed=true}
+bodies_typed	19	{first=623, past=630, typed=false}
+bodies_typed	20	{first=650, past=679, typed=true}
+bodies_typed	21	{first=686, past=691, typed=false}
+bodies_typed	22	{first=721, past=726, typed=true}
+bodies_typed	23	{first=699, past=735, typed=true}
+bodies_typed	24	{first=763, past=769, typed=true}
+bodies_typed	25	{first=776, past=783, typed=false}
 edge_guards	10
 edge_guards	0	{name="shadowed", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=8}]}
 edge_guards	1	{name="declarators", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=22}]}
 edge_guards	2	{name="countdown", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=32}]}
 edge_guards	3	{name="chained", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=43}]}
-edge_guards	4	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=58}]}
-edge_guards	5	{name="stepped", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=71}, {position=1, test="$kava_is_i32($kava_a[1])", what="type step: i32", line=71}]}
-edge_guards	6	{name="floored", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=81}, {position=1, test="$kava_is_i32($kava_a[1])", what="type from: i32", line=81}]}
-edge_guards	7	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=91}]}
-edge_guards	8	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=102}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=102}]}
-edge_guards	9	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=108}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=108}]}
+edge_guards	4	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=59}]}
+edge_guards	5	{name="stepped", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=72}, {position=1, test="$kava_is_i32($kava_a[1])", what="type step: i32", line=72}]}
+edge_guards	6	{name="floored", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=82}, {position=1, test="$kava_is_i32($kava_a[1])", what="type from: i32", line=82}]}
+edge_guards	7	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=92}]}
+edge_guards	8	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=103}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=103}]}
+edge_guards	9	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=109}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=109}]}
 owned_declared	0
 parameter_holds	0
 argument_holds	0
 drafted	0
 contracts	Proved
 contracted_functions	5
-contracted_functions	0	{site=486, name="stepped", parameters=[{name="n", shape=Typed(i32, "i32")}, {name="step", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && step >= 1", at=499}]}
-contracted_functions	1	{site=558, name="floored", parameters=[{name="n", shape=Typed(i32, "i32")}, {name="from", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from && from <= n", at=571}]}
-contracted_functions	2	{site=629, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=638}]}
-contracted_functions	3	{site=697, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && k <= n", at=710}]}
-contracted_functions	4	{site=734, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && k <= n", at=747}]}
+contracted_functions	0	{site=488, name="stepped", parameters=[{name="n", shape=Typed(i32, "i32")}, {name="step", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && step >= 1", at=501}]}
+contracted_functions	1	{site=560, name="floored", parameters=[{name="n", shape=Typed(i32, "i32")}, {name="from", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from && from <= n", at=573}]}
+contracted_functions	2	{site=631, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=640}]}
+contracted_functions	3	{site=699, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && k <= n", at=712}]}
+contracted_functions	4	{site=736, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && k <= n", at=749}]}
 typed_names	18
 typed_names	0	{index=27, shape=Items(i64), text="i64[]"}
 typed_names	1	{index=43, shape=i64, text="i64"}
@@ -547,44 +548,44 @@ typed_names	4	{index=200, shape=i64, text="i64"}
 typed_names	5	{index=222, shape=i64, text="i64"}
 typed_names	6	{index=294, shape=Items(i64), text="i64[]"}
 typed_names	7	{index=304, shape=Items(i64), text="i64[]"}
-typed_names	8	{index=326, shape=i64, text="i64"}
-typed_names	9	{index=407, shape=i64, text="i64"}
-typed_names	10	{index=416, shape=i64, text="i64"}
-typed_names	11	{index=431, shape=Items(i64), text="i64[]"}
-typed_names	12	{index=514, shape=i32, text="i32"}
-typed_names	13	{index=523, shape=i32, text="i32"}
-typed_names	14	{index=586, shape=i32, text="i32"}
-typed_names	15	{index=595, shape=i32, text="i32"}
-typed_names	16	{index=649, shape=i32, text="i32"}
-typed_names	17	{index=658, shape=i32, text="i32"}
+typed_names	8	{index=328, shape=i64, text="i64"}
+typed_names	9	{index=409, shape=i64, text="i64"}
+typed_names	10	{index=418, shape=i64, text="i64"}
+typed_names	11	{index=433, shape=Items(i64), text="i64[]"}
+typed_names	12	{index=516, shape=i32, text="i32"}
+typed_names	13	{index=525, shape=i32, text="i32"}
+typed_names	14	{index=588, shape=i32, text="i32"}
+typed_names	15	{index=597, shape=i32, text="i32"}
+typed_names	16	{index=651, shape=i32, text="i32"}
+typed_names	17	{index=660, shape=i32, text="i32"}
 signatures	12
 signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
 signatures	1	{site=19, parameters=[], result=Typed(i64, "i64")}
 signatures	2	{site=97, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
 signatures	3	{site=171, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
 signatures	4	{site=274, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
-signatures	5	{site=387, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
-signatures	6	{site=486, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="step", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	7	{site=558, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="from", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	8	{site=629, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	9	{site=690, parameters=[], result=Typed(i32, "i32")}
-signatures	10	{site=697, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	11	{site=734, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	5	{site=389, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	6	{site=488, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="step", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	7	{site=560, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="from", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	8	{site=631, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	9	{site=692, parameters=[], result=Typed(i32, "i32")}
+signatures	10	{site=699, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	11	{site=736, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 typed_parameters	14
 typed_parameters	0	{index=3, shape=Items(i64)}
 typed_parameters	1	{index=100, shape=Items(i64)}
 typed_parameters	2	{index=174, shape=Items(i64)}
 typed_parameters	3	{index=277, shape=Items(i64)}
-typed_parameters	4	{index=390, shape=Items(i64)}
-typed_parameters	5	{index=489, shape=i32}
-typed_parameters	6	{index=493, shape=i32}
-typed_parameters	7	{index=561, shape=i32}
-typed_parameters	8	{index=565, shape=i32}
-typed_parameters	9	{index=632, shape=i32}
-typed_parameters	10	{index=700, shape=i32}
-typed_parameters	11	{index=704, shape=i32}
-typed_parameters	12	{index=737, shape=i32}
-typed_parameters	13	{index=741, shape=i32}
+typed_parameters	4	{index=392, shape=Items(i64)}
+typed_parameters	5	{index=491, shape=i32}
+typed_parameters	6	{index=495, shape=i32}
+typed_parameters	7	{index=563, shape=i32}
+typed_parameters	8	{index=567, shape=i32}
+typed_parameters	9	{index=634, shape=i32}
+typed_parameters	10	{index=702, shape=i32}
+typed_parameters	11	{index=706, shape=i32}
+typed_parameters	12	{index=739, shape=i32}
+typed_parameters	13	{index=743, shape=i32}
 typed_fields	0
 tree_cuts	0
 expects	0

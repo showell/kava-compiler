@@ -4,17 +4,17 @@ trap	0	38	3	Compound("+=")	i64
 trap	1	39	12	Overflow	i64
 trap	2	46	35	Overflow	i64
 trap	3	51	12	Overflow	i64
-trap	4	70	18	Stepped(Increment, Postfix)	i64
-trap	5	78	21	Indexed	-
-trap	6	78	28	Indexed	-
-trap	7	78	25	Overflow	i64
-trap	8	78	32	Overflow	i64
-trap	9	80	18	Overflow	i64
-trap	10	80	14	Overflow	i64
-trap	11	80	5	Stored	-
-trap	12	81	11	Overflow	i64
+trap	4	71	3	Stepped(Increment, Prefix)	i64
+trap	5	83	21	Indexed	-
+trap	6	83	28	Indexed	-
+trap	7	83	25	Overflow	i64
+trap	8	83	32	Overflow	i64
+trap	9	85	18	Overflow	i64
+trap	10	85	14	Overflow	i64
+trap	11	85	5	Stored	-
+trap	12	86	11	Overflow	i64
 declared-fields	0
-bindings	51
+bindings	52
 binding	0	11	7	i64
 binding	1	12	7	number
 binding	2	14	16	i64
@@ -56,17 +56,18 @@ binding	37	62	23	i64
 binding	38	65	23	i64
 binding	39	65	31	i64
 binding	40	68	5	i64
-binding	41	69	18	i64
-binding	42	69	26	i64
-binding	43	74	18	Items(i64)
-binding	44	74	28	Items(i64)
-binding	45	75	7	i64
-binding	46	76	7	i64
-binding	47	78	11	i64
-binding	48	100	7	Items(i64)
-binding	49	101	7	Items(i64)
-binding	50	104	7	Items(i64)
-expressions	96
+binding	41	70	9	i64
+binding	42	74	18	i64
+binding	43	74	26	i64
+binding	44	79	18	Items(i64)
+binding	45	79	28	Items(i64)
+binding	46	80	7	i64
+binding	47	81	7	i64
+binding	48	83	11	i64
+binding	49	105	7	Items(i64)
+binding	50	106	7	Items(i64)
+binding	51	109	7	Items(i64)
+expressions	97
 expression	0	15	12	Binary	boolean
 expression	1	18	12	Binary	boolean
 expression	2	21	12	Binary	boolean
@@ -90,80 +91,81 @@ expression	19	60	12	Binary	boolean
 expression	20	63	12	Binary	boolean
 expression	21	66	12	Binary	boolean
 expression	22	66	18	Unary	number
-expression	23	70	12	Binary	boolean
-expression	24	70	18	Step	i64
-expression	25	77	12	Binary	boolean
-expression	26	77	15	Member	i64
-expression	27	78	21	Index	i64
-expression	28	78	25	Binary	i64
-expression	29	78	28	Index	i64
-expression	30	78	32	Binary	i64
-expression	31	79	11	Binary	boolean
-expression	32	80	14	Binary	i64
-expression	33	80	18	Binary	i64
-expression	34	81	11	Binary	i64
-expression	35	83	9	Binary	boolean
-expression	36	83	20	Call	i64
-expression	37	86	20	Call	i64
-expression	38	86	38	Call	i64
-expression	39	86	57	Call	i64
-expression	40	86	76	Call	i64
-expression	41	86	77	Unary	i64
-expression	42	87	23	Call	i64
-expression	43	87	44	Call	i64
-expression	44	87	66	Call	i64
-expression	45	88	19	Call	i64
-expression	46	88	33	Call	i64
-expression	47	88	47	Call	i64
-expression	48	88	61	Call	i64
-expression	49	88	62	Unary	i64
-expression	50	89	19	Call	i64
-expression	51	89	33	Call	i64
-expression	52	89	47	Call	i64
-expression	53	90	20	Call	i64
-expression	54	90	43	Call	i64
-expression	55	90	66	Call	i64
-expression	56	91	20	Call	i64
-expression	57	91	27	Unary	i64
-expression	58	91	72	Call	i64
-expression	59	91	79	Unary	i64
-expression	60	92	19	Call	i64
-expression	61	92	39	Call	i64
-expression	62	92	59	Call	i64
-expression	63	92	60	Unary	i64
-expression	64	92	64	Unary	i64
-expression	65	93	20	Call	i64
-expression	66	93	38	Call	i64
-expression	67	93	56	Call	i64
-expression	68	93	63	Unary	i64
-expression	69	94	20	Call	i32
-expression	70	94	35	Call	i32
-expression	71	94	50	Call	i32
-expression	72	94	51	Unary	i32
-expression	73	95	22	Call	i64
-expression	74	95	39	Call	i64
-expression	75	96	21	Call	i64
-expression	76	96	37	Call	i64
-expression	77	96	54	Call	number
-expression	78	96	76	Call	number
-expression	79	97	19	Call	number
-expression	80	97	33	Call	number
-expression	81	97	47	Call	number
-expression	82	97	61	Call	number
-expression	83	98	27	Call	number
-expression	84	98	49	Call	number
-expression	85	98	61	Binary	number
-expression	86	98	75	Call	number
-expression	87	99	22	Call	i64
-expression	88	99	39	Call	i64
-expression	89	99	56	Call	i64
-expression	90	100	18	ArrayLit	Items(i64)
-expression	91	101	18	ArrayLit	Items(i64)
-expression	92	103	18	Call	string
-expression	93	104	18	ArrayLit	Items(i64)
-expression	94	105	12	ArrayLit	Items(i64)
-expression	95	106	18	Call	string
-signatures	17
+expression	23	71	3	Step	i64
+expression	24	75	12	Binary	boolean
+expression	25	75	22	Call	i64
+expression	26	82	12	Binary	boolean
+expression	27	82	15	Member	i64
+expression	28	83	21	Index	i64
+expression	29	83	25	Binary	i64
+expression	30	83	28	Index	i64
+expression	31	83	32	Binary	i64
+expression	32	84	11	Binary	boolean
+expression	33	85	14	Binary	i64
+expression	34	85	18	Binary	i64
+expression	35	86	11	Binary	i64
+expression	36	88	9	Binary	boolean
+expression	37	88	20	Call	i64
+expression	38	91	20	Call	i64
+expression	39	91	38	Call	i64
+expression	40	91	57	Call	i64
+expression	41	91	76	Call	i64
+expression	42	91	77	Unary	i64
+expression	43	92	23	Call	i64
+expression	44	92	44	Call	i64
+expression	45	92	66	Call	i64
+expression	46	93	19	Call	i64
+expression	47	93	33	Call	i64
+expression	48	93	47	Call	i64
+expression	49	93	61	Call	i64
+expression	50	93	62	Unary	i64
+expression	51	94	19	Call	i64
+expression	52	94	33	Call	i64
+expression	53	94	47	Call	i64
+expression	54	95	20	Call	i64
+expression	55	95	43	Call	i64
+expression	56	95	66	Call	i64
+expression	57	96	20	Call	i64
+expression	58	96	27	Unary	i64
+expression	59	96	72	Call	i64
+expression	60	96	79	Unary	i64
+expression	61	97	19	Call	i64
+expression	62	97	39	Call	i64
+expression	63	97	59	Call	i64
+expression	64	97	60	Unary	i64
+expression	65	97	64	Unary	i64
+expression	66	98	20	Call	i64
+expression	67	98	38	Call	i64
+expression	68	98	56	Call	i64
+expression	69	98	63	Unary	i64
+expression	70	99	20	Call	i32
+expression	71	99	35	Call	i32
+expression	72	99	50	Call	i32
+expression	73	99	51	Unary	i32
+expression	74	100	22	Call	i64
+expression	75	100	39	Call	i64
+expression	76	101	21	Call	i64
+expression	77	101	37	Call	i64
+expression	78	101	54	Call	number
+expression	79	101	76	Call	number
+expression	80	102	19	Call	number
+expression	81	102	33	Call	number
+expression	82	102	47	Call	number
+expression	83	102	61	Call	number
+expression	84	103	27	Call	number
+expression	85	103	49	Call	number
+expression	86	103	61	Binary	number
+expression	87	103	75	Call	number
+expression	88	104	22	Call	i64
+expression	89	104	39	Call	i64
+expression	90	104	56	Call	i64
+expression	91	105	18	ArrayLit	Items(i64)
+expression	92	106	18	ArrayLit	Items(i64)
+expression	93	108	18	Call	string
+expression	94	109	18	ArrayLit	Items(i64)
+expression	95	110	12	ArrayLit	Items(i64)
+expression	96	111	18	Call	string
+signatures	18
 signature	0	14	1	"carry"	Proved(i64)	[("s", Proved(i64))]
 signature	1	17	1	"notCarry"	Proved(i64)	[("s", Proved(i64))]
 signature	2	20	1	"pick"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
@@ -179,5 +181,6 @@ signature	11	56	1	"doubled"	Proved(number)	[("a", Proved(i64)), ("b", Proved(i64
 signature	12	59	1	"past"	Proved(number)	[("a", Proved(i64)), ("b", Proved(i64))]
 signature	13	62	1	"held"	Proved(number)	[("a", Proved(i64)), ("b", Proved(i64))]
 signature	14	65	1	"negativeZero"	Proved(number)	[("a", Proved(i64)), ("b", Proved(i64))]
-signature	15	69	1	"stepped"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
-signature	16	74	1	"addInto"	Unknown	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	15	69	1	"bump"	Proved(i64)	[]
+signature	16	74	1	"stepped"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	17	79	1	"addInto"	Unknown	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]

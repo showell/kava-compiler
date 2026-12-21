@@ -5,26 +5,29 @@ trap	1	10	1	Stored	-
 trap	2	12	1	Compound("+=")	i32
 trap	3	13	72	Indexed	-
 trap	4	13	82	Indexed	-
-trap	5	14	15	Stepped(Increment, Postfix)	i32
-trap	6	14	31	Stepped(Increment, Prefix)	i32
-trap	7	14	40	Stepped(Decrement, Postfix)	i32
-trap	8	14	49	Stepped(Decrement, Prefix)	i32
-trap	9	16	30	Stepped(Increment, Postfix)	i32
-trap	10	17	3	Compound("+=")	i32
-trap	11	18	30	Overflow	i32
-trap	12	18	17	Overflow	i32
-trap	13	22	31	Stepped(Increment, Postfix)	i32
-trap	14	23	9	Remainder	i32
-trap	15	23	20	Stepped(Increment, Postfix)	i32
-trap	16	24	8	Compound("+=")	i32
+trap	5	15	1	Stepped(Increment, Prefix)	i32
+trap	6	17	1	Stepped(Increment, Prefix)	i32
+trap	7	19	1	Stepped(Decrement, Prefix)	i32
+trap	8	20	1	Stepped(Decrement, Prefix)	i32
+trap	9	23	30	Stepped(Increment, Postfix)	i32
+trap	10	24	3	Compound("+=")	i32
+trap	11	25	13	Overflow	i32
+trap	12	26	17	Overflow	i32
+trap	13	30	31	Stepped(Increment, Postfix)	i32
+trap	14	31	9	Remainder	i32
+trap	15	31	20	Stepped(Increment, Postfix)	i32
+trap	16	32	8	Compound("+=")	i32
 declared-fields	0
-bindings	5
+bindings	8
 binding	0	3	7	Record([("n", i32), ("ok", boolean), ("s", string), ("a", Items(i32)), ("p", Record([("q", i32)]))])
-binding	1	15	5	i32
-binding	2	16	10	i32
-binding	3	21	7	Record([("hits", i32), ("misses", i32)])
-binding	4	22	10	i32
-expressions	56
+binding	1	14	7	i32
+binding	2	16	7	i32
+binding	3	18	7	i32
+binding	4	22	5	i32
+binding	5	23	10	i32
+binding	6	29	7	Record([("hits", i32), ("misses", i32)])
+binding	7	30	10	i32
+expressions	61
 expression	0	3	102	ArrayLit	Items(i32)
 expression	1	4	8	Member	i32
 expression	2	4	11	Binary	i32
@@ -52,33 +55,38 @@ expression	23	13	80	Member	Items(i32)
 expression	24	13	82	Index	i32
 expression	25	13	90	Member	Record([("q", i32)])
 expression	26	13	92	Member	i32
-expression	27	14	15	Member	i32
-expression	28	14	15	Step	i32
-expression	29	14	25	Member	i32
-expression	30	14	31	Member	i32
-expression	31	14	31	Step	i32
-expression	32	14	40	Member	i32
-expression	33	14	40	Step	i32
-expression	34	14	49	Member	i32
-expression	35	14	49	Step	i32
-expression	36	16	24	Binary	boolean
-expression	37	16	30	Step	i32
-expression	38	17	3	Binary	i32
-expression	39	17	3	Member	i32
-expression	40	18	17	Binary	i32
-expression	41	18	21	Member	Record([("q", i32)])
-expression	42	18	30	Binary	i32
-expression	43	20	16	Member	i32
-expression	44	20	32	Member	Record([("q", i32)])
-expression	45	20	34	Member	i32
-expression	46	22	24	Binary	boolean
-expression	47	22	31	Step	i32
-expression	48	23	9	Binary	i32
-expression	49	23	13	Binary	boolean
-expression	50	23	20	Member	i32
-expression	51	23	20	Step	i32
-expression	52	24	8	Binary	i32
-expression	53	24	8	Member	i32
-expression	54	26	21	Member	i32
-expression	55	26	36	Member	i32
+expression	27	14	22	Member	i32
+expression	28	15	1	Member	i32
+expression	29	15	1	Step	i32
+expression	30	16	20	Member	i32
+expression	31	17	1	Member	i32
+expression	32	17	1	Step	i32
+expression	33	18	21	Member	i32
+expression	34	19	1	Member	i32
+expression	35	19	1	Step	i32
+expression	36	20	1	Member	i32
+expression	37	20	1	Step	i32
+expression	38	21	52	Member	i32
+expression	39	23	24	Binary	boolean
+expression	40	23	30	Step	i32
+expression	41	24	3	Binary	i32
+expression	42	24	3	Member	i32
+expression	43	25	4	Member	Record([("q", i32)])
+expression	44	25	13	Binary	i32
+expression	45	26	17	Binary	i32
+expression	46	26	20	Member	Record([("q", i32)])
+expression	47	26	22	Member	i32
+expression	48	28	16	Member	i32
+expression	49	28	32	Member	Record([("q", i32)])
+expression	50	28	34	Member	i32
+expression	51	30	24	Binary	boolean
+expression	52	30	31	Step	i32
+expression	53	31	9	Binary	i32
+expression	54	31	13	Binary	boolean
+expression	55	31	20	Member	i32
+expression	56	31	20	Step	i32
+expression	57	32	8	Binary	i32
+expression	58	32	8	Member	i32
+expression	59	34	21	Member	i32
+expression	60	34	36	Member	i32
 signatures	0

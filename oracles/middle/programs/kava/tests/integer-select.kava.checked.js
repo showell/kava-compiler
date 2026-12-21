@@ -67,18 +67,18 @@ function negativeZero(a, b) {
 }
 let counted = 0; if (!($kava_is_i64(counted))) $kava_fail("kava: type counted: i64 failed (integer-select.kava, line 68)");
 function stepped(a, b) {
-  { const result = a < b ? (counted = $kava_i64(counted + 1, "`++`", "integer-select.kava, line 70, column 25"), counted - 1) : 0; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (integer-select.kava, line 69)"); return result; }
+  { const result = a < b ? (counted = $kava_i64(counted + 1, "`++`", "integer-select.kava, line 71, column 3"), counted - 1) : 0; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (integer-select.kava, line 74)"); return result; }
 }
 
 // Fib's step: a += b in base 10^7 limbs, the carry chosen with no jump.
 function addInto(a, b) {
-  let c = 0; if (!($kava_is_i64(c))) $kava_fail("kava: type c: i64 failed (integer-select.kava, line 75)");
-  let i = 0; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (integer-select.kava, line 76)");
+  let c = 0; if (!($kava_is_i64(c))) $kava_fail("kava: type c: i64 failed (integer-select.kava, line 80)");
+  let i = 0; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (integer-select.kava, line 81)");
   while (i < a.length) {
-    const s = $kava_i64($kava_i64($kava_item(a, (i), "`[]`", "integer-select.kava, line 78, column 21") + $kava_item(b, (i), "`[]`", "integer-select.kava, line 78, column 28"), "`+`", "integer-select.kava, line 78, column 25") + c, "`+`", "integer-select.kava, line 78, column 32"); if (!($kava_is_i64(s))) $kava_fail("kava: type s: i64 failed (integer-select.kava, line 78)");
+    const s = $kava_i64($kava_i64($kava_item(a, (i), "`[]`", "integer-select.kava, line 83, column 21") + $kava_item(b, (i), "`[]`", "integer-select.kava, line 83, column 28"), "`+`", "integer-select.kava, line 83, column 25") + c, "`+`", "integer-select.kava, line 83, column 32"); if (!($kava_is_i64(s))) $kava_fail("kava: type s: i64 failed (integer-select.kava, line 83)");
     c = s >= BASE ? 1 : 0;
-    $kava_slot(a, (i), "`[]`", "integer-select.kava, line 80, column 6").item = $kava_i64(s - $kava_i64(c * BASE, "`*`", "integer-select.kava, line 80, column 18"), "`-`", "integer-select.kava, line 80, column 14");
-    i = $kava_i64(i + 1, "`+`", "integer-select.kava, line 81, column 11");
+    $kava_slot(a, (i), "`[]`", "integer-select.kava, line 85, column 6").item = $kava_i64(s - $kava_i64(c * BASE, "`*`", "integer-select.kava, line 85, column 18"), "`-`", "integer-select.kava, line 85, column 14");
+    i = $kava_i64(i + 1, "`+`", "integer-select.kava, line 86, column 11");
   }
   if (c > 0) a.push(c);
 }
@@ -97,11 +97,11 @@ console.log(called(1, 2), called(2, 1), doubled(1, 2, 0.5), doubled(2, 1, 0.5));
 console.log(past(1, 2), past(2, 1), held(1, 2), held(2, 1));
 console.log(negativeZero(1, 2), negativeZero(2, 1), 1 / negativeZero(1, 2));
 console.log(stepped(1, 2), stepped(2, 1), stepped(1, 2), counted);
-const x = [9999999, 9999999, 5]; if (!((Array.isArray(x) && x.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type x: i64[] failed (integer-select.kava, line 100)");
-const y = [1, 0, 4]; if (!((Array.isArray(y) && y.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type y: i64[] failed (integer-select.kava, line 101)");
+const x = [9999999, 9999999, 5]; if (!((Array.isArray(x) && x.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type x: i64[] failed (integer-select.kava, line 105)");
+const y = [1, 0, 4]; if (!((Array.isArray(y) && y.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type y: i64[] failed (integer-select.kava, line 106)");
 addInto(x, y);
 console.log(x.join(" "));
-const z = [9999999, 9999999]; if (!((Array.isArray(z) && z.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type z: i64[] failed (integer-select.kava, line 104)");
+const z = [9999999, 9999999]; if (!((Array.isArray(z) && z.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type z: i64[] failed (integer-select.kava, line 109)");
 addInto(z, [9999999, 9999999]);
 console.log(z.join(" "));
 function $kava_fail(message) {

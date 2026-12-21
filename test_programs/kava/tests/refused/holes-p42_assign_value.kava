@@ -1,0 +1,7 @@
+// refused: `xs[2] = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 4, column 19)
+function g(): i64 {
+  const xs: i64[] = [];
+  const k: i64 = (xs[2] = 1);
+  return k + xs.length;
+}
+print_line(`${g()}`);

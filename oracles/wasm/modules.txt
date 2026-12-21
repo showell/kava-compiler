@@ -47,13 +47,14 @@ oracles/wasm/programs/kava/tests/wasm/nested-loops.kava	18977 bytes, md5 51557b4
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	18508 bytes, md5 3eadb6d4fbc7aee7caf049a56bce1d50
 oracles/wasm/programs/kava/tests/wasm/number-text-joined.kava	19120 bytes, md5 1a7f61e2c72d0aa95fb613448682c30a
 oracles/wasm/programs/kava/tests/wasm/number-text.kava	19556 bytes, md5 ec76dd3248e9f18924ba6ec2ec112600
-oracles/wasm/programs/kava/tests/wasm/object-fields.kava	21802 bytes, md5 e93bb3509bef0305bfc818de40ace39a
+oracles/wasm/programs/kava/tests/wasm/object-fields.kava	21848 bytes, md5 440608eca56cbac903bfe152228d35cf
 oracles/wasm/programs/kava/tests/wasm/object-functions.kava	20283 bytes, md5 2d0bb47d96242fcdc679007fb39d5fe4
 oracles/wasm/programs/kava/tests/wasm/object-heap.kava	18198 bytes, md5 f5176b2ff1df3651cb47c9d6a457782e
 oracles/wasm/programs/kava/tests/wasm/object-literal.kava	18799 bytes, md5 8e2c3d1d6aaab2a0ff0faab2e1e33fc9
 oracles/wasm/programs/kava/tests/wasm/object-sat-push.kava	28832 bytes, md5 a2e0a3c43611479ffd14a03f067ed4aa
 oracles/wasm/programs/kava/tests/wasm/object-scalar-branch.kava	18565 bytes, md5 01e05f7d3329704286b4167f48510234
 oracles/wasm/programs/kava/tests/wasm/object-scalar-identity.kava	18503 bytes, md5 8e7b77e55198f0d3d80c9867fe6d7e51
+oracles/wasm/programs/kava/tests/wasm/object-scalar-written.kava	19140 bytes, md5 39272b471edd4fc604106bb137c663d8
 oracles/wasm/programs/kava/tests/wasm/object-scalar.kava	18138 bytes, md5 1960fb7f02df3a70815261ab16423c30
 oracles/wasm/programs/kava/tests/wasm/owned-again.kava	23051 bytes, md5 ccbe0cdda7ef3226291fd2bc87eb080f
 oracles/wasm/programs/kava/tests/wasm/owned-free.kava	27152 bytes, md5 f84a4767c0182ad182bd7163e24bf6f4
@@ -95,7 +96,7 @@ oracles/wasm/programs/wasm/tests/array-fill-length-trap.kava	17658 bytes, md5 b6
 oracles/wasm/programs/wasm/tests/array-fill.kava	21177 bytes, md5 ceb4caa675c7f39e8d99dc01c425f222
 oracles/wasm/programs/wasm/tests/array-loops-nested.kava	19355 bytes, md5 f295e352f48caab76a773ace6e54f598
 oracles/wasm/programs/wasm/tests/array-methods.kava	27411 bytes, md5 8a3fe28ee16e4e23d9bc211614acdfe7
-oracles/wasm/programs/wasm/tests/array-store-order.kava	19313 bytes, md5 f475d624cf104c604dbcedd861bf7426
+oracles/wasm/programs/wasm/tests/array-store-order.kava	19469 bytes, md5 a0f1837e592793c8d07f99038b9c1fe1
 oracles/wasm/programs/wasm/tests/array-strings-nested.kava	22670 bytes, md5 9e3c8d0a338992e2cc256a6e4bfd2618
 oracles/wasm/programs/wasm/tests/bitwise-edges.kava	19661 bytes, md5 a2e11319b64e76ff39bb256af388c875
 oracles/wasm/programs/wasm/tests/bitwise-literals-judged.kava	17413 bytes, md5 c187f51f4f096ba5d9859c9e6888f71f
@@ -170,7 +171,7 @@ oracles/wasm/programs/wasm/tests/number-stop-exponent.kava	18831 bytes, md5 00bc
 oracles/wasm/programs/wasm/tests/number-stop-hex.kava	18831 bytes, md5 e47c3a20d9dc367c807c823da83e43a1
 oracles/wasm/programs/wasm/tests/object-field-order.kava	18327 bytes, md5 1f1a313d1d14979e5ea7eadae4d62870
 oracles/wasm/programs/wasm/tests/object-free-reused.kava	20221 bytes, md5 77f1c2abef235a99e0182448bf6e562e
-oracles/wasm/programs/wasm/tests/object-grown.kava	22757 bytes, md5 677e9ffc081999130f6d803ba757f332
+oracles/wasm/programs/wasm/tests/object-grown.kava	22798 bytes, md5 f8b2b289e86ccb4f32176eeb4c102100
 oracles/wasm/programs/wasm/tests/out-of-memory-string-loop.kava	17330 bytes, md5 ae1e165cfd4128983267427af0f36df2
 oracles/wasm/programs/wasm/tests/outlining-branches.kava	18791 bytes, md5 4725577a7489928a0ebe1f39ace5e10e
 oracles/wasm/programs/wasm/tests/outlining-return.kava	18517 bytes, md5 ca445293e2e108fbe8c137e655e47add
@@ -203,7 +204,7 @@ oracles/wasm/programs/wasm/tests/risk-arg-sibling.kava	19343 bytes, md5 19758cdd
 oracles/wasm/programs/wasm/tests/risk-global-arg.kava	18337 bytes, md5 32ea16c8ac690d9914062ef09e1c4047
 oracles/wasm/programs/wasm/tests/scalar-field-trap.kava	17641 bytes, md5 88015a8d7232b5370488dbc286d7c404
 oracles/wasm/programs/wasm/tests/scalar-near-misses.kava	19450 bytes, md5 5e29648860fcf581822e0c5751068c5a
-oracles/wasm/programs/wasm/tests/scalar-replaced.kava	21280 bytes, md5 2f79df312cc23334cec5613f036b5987
+oracles/wasm/programs/wasm/tests/scalar-replaced.kava	21273 bytes, md5 ea9ff874ee9fe6f266820f28a43b0ee9
 oracles/wasm/programs/wasm/tests/set-has-built-keys.kava	21522 bytes, md5 d65accbfeae53f1607dd3a0e623ecbb5
 oracles/wasm/programs/wasm/tests/set-walk-live-string.kava	21827 bytes, md5 1f4fc29c8e6da4c73baa6db4eec2df2a
 oracles/wasm/programs/wasm/tests/short-circuit.kava	17727 bytes, md5 9079cd5e9242d8d0a1e77c73c842a713
@@ -309,11 +310,9 @@ oracles/wasm/programs/wasm/tests/traps/select-product.kava	17756 bytes, md5 5432
 oracles/wasm/programs/wasm/tests/traps/slice-inside-pair.kava	17361 bytes, md5 505c18617f1dfb1a810e0aafb250efa1
 oracles/wasm/programs/wasm/tests/traps/span-below-zero.kava	18150 bytes, md5 b10a2bdc16e6fc1f90c94b0d4923a094
 oracles/wasm/programs/wasm/tests/traps/span-past-end.kava	18141 bytes, md5 e15098cb7834fe185718b4efe1114a67
-oracles/wasm/programs/wasm/tests/traps/store-chained.kava	17852 bytes, md5 c9fac4166fce6440aff34cae6479dadb
 oracles/wasm/programs/wasm/tests/traps/store-key-read.kava	17816 bytes, md5 de887b92d77e34b2c8bd82e46d554cd5
 oracles/wasm/programs/wasm/tests/traps/store-literal.kava	17635 bytes, md5 3246a36022de59d8ff65f9363054a12c
 oracles/wasm/programs/wasm/tests/traps/store-outside.kava	18049 bytes, md5 7856bc3e0491b361bc1b311013b341b7
-oracles/wasm/programs/wasm/tests/traps/store-ternary.kava	17834 bytes, md5 60ea3c301951858c206bc7e67a232f84
 oracles/wasm/programs/wasm/tests/traps/sum-under-conversion.kava	17706 bytes, md5 2e77fbfb0278175c1ec84377403d609c
 oracles/wasm/programs/wasm/tests/traps/to-i32.kava	17679 bytes, md5 1ceca322b755ed637689eee7a37cc7ac
 oracles/wasm/programs/wasm/tests/traps/words-read-outside.kava	17825 bytes, md5 7935e391c8c96a3a5b99fbe6c7d894fb
@@ -327,7 +326,6 @@ oracles/wasm/programs/wasm/tests/value-records-inline.kava	31038 bytes, md5 5053
 oracles/wasm/programs/wasm/tests/value-records-map-walk.kava	21372 bytes, md5 5ce8d72a04c6d1c48de20c46fcdd6729
 oracles/wasm/programs/wasm/tests/value-records-nested-free.kava	18640 bytes, md5 13749252baaa0d9b0394f51e9410dc9a
 oracles/wasm/programs/wasm/tests/value-records-same-names.kava	18375 bytes, md5 75112ae52991f80ae5deb99d22c53372
-oracles/wasm/programs/wasm/tests/value-records-store-value.kava	19578 bytes, md5 dd283066c9ed705e35b654274111fe7d
 oracles/wasm/programs/wasm/tests/value-records-strides.kava	24487 bytes, md5 34d8a375298edee527fd033943e093f4
 oracles/wasm/programs/wasm/tests/value-records.kava	21968 bytes, md5 f4d5358436af8f4a5a9f7aa3177ee393
 oracles/wasm/programs/wasm/tests/widen-binary-items.kava	19047 bytes, md5 b620e2a12b787c21fdbd0ba8de8b5252

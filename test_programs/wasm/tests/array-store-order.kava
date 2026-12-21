@@ -10,4 +10,5 @@ print_line(`${a.length} ${a[0]} ${a[1]}`);
 a[a.length] = grow();
 print_line(`${a.length} ${a[0]} ${a[1]} ${a[2]}`);
 const same: i32[] = a;
-print_line(`${same === a} ${same !== a} ${a[a.length - 1] = 4} ${a[2]}`);
+a[a.length - 1] = 4;
+print_line(`${same === a} ${same !== a} ${a[a.length - 1]} ${a[2]}`);

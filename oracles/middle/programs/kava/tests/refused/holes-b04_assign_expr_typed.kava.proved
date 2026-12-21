@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	5	4	type: `"s"` is string, and the i64[]'s item is i64: type the i64[]'s item as `string`
+refused	one-effect	5	4	`ys = xs` is an assignment inside an expression: write it as a statement of its own, then use what it sets

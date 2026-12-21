@@ -15,10 +15,16 @@ function counted(a) {
   for (let i = n - 1; i >= 0; i--) a[i] = a[i] * 2;
   let up = 0;
   let pre = 0;
-  while (up < n) pre = ++up;
+  while (up < n) {
+    ++up;
+    pre = up;
+  }
   let down = n;
   let post = 0;
-  while (down > 0) post = down--;
+  while (down > 0) {
+    post = down;
+    --down;
+  }
   let k = 0;
   while (k <= n - 1) k = k + 3;
   return [sum, a, up, pre, down, post, k];

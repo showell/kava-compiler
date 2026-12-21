@@ -751,9 +751,6 @@ let () =
   values "rule 6: a sort (its comparator's items objects)"
     (v1 ^ main_of "  const vs: V[] = [{ x: 2, y: 1 }, { x: 1, y: 2 }];\n  vs.sort((l, r) => l.x - r.x);\n  print_line(`${vs[0].x}`);\n")
     "{x, y} -> value; its arrays hold objects: a use of its array rule 6 doesn't name";
-  values "rule 6: a store whose value is used"
-    (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const v: V = { x: 3, y: 4 };\n  const w: V = (vs[0] = v);\n  print_line(`${w.x}`);\n")
-    "{x, y} -> value; its arrays hold objects: a store used as a value";
   values "rule 6 near miss: a record of 16 slots, its array grown by pushes: inline"
     ("type S = { a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number, p: number };\n"
      ^ main_of "  const ss: S[] = [];\n  for (let q: number = 0; q < 100; q++) {\n    ss.push({ a: q, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: q });\n  }\n  print_line(`${ss[99].p}`);\n")

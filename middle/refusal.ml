@@ -2,7 +2,7 @@ type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
   | Defaults | Math | Calls_only | Builtins | Ownership
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
-  | Typing | Contracts | Arity
+  | Typing | Contracts | Arity | One_effect
 
 type t = { rule : rule; why : string; position : Lexer.source_position }
 
@@ -26,3 +26,4 @@ let step_word = function
   | Typing -> "typing"
   | Contracts -> "contracts"
   | Arity -> "arity"
+  | One_effect -> "one-effect"

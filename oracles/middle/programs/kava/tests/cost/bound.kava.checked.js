@@ -45,9 +45,9 @@ function chained(xs) /* cost linear(xs.length) */ {
   let a = []; if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type a: i64[] failed (bound.kava, line 45)");
   a = zs = (xs);
   zs &&= xs;
-  let s = 0; if (!($kava_is_i64(s))) $kava_fail("kava: type s: i64 failed (bound.kava, line 48)");
-  for (const z of a) s = $kava_i64(s + ( z), "`+=`", "bound.kava, line 49, column 24");
-  for (const z of zs) s = $kava_i64(s + ( z), "`+=`", "bound.kava, line 50, column 25");
+  let s = 0; if (!($kava_is_i64(s))) $kava_fail("kava: type s: i64 failed (bound.kava, line 49)");
+  for (const z of a) s = $kava_i64(s + ( z), "`+=`", "bound.kava, line 50, column 24");
+  for (const z of zs) s = $kava_i64(s + ( z), "`+=`", "bound.kava, line 51, column 25");
   { const result = s; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (bound.kava, line 43)"); return result; }
 }
 
@@ -56,12 +56,12 @@ function $kava_size_chained(n) {
 }
 
 function joined(xs) /* cost linear(xs.length) */ {
-  let t = 0; if (!($kava_is_i64(t))) $kava_fail("kava: type t: i64 failed (bound.kava, line 59)");
-  for (let k = 0; k < 3; (k = $kava_i64(k + 1, "`++`", "bound.kava, line 60, column 32"), k - 1)) {
-    const ks = [k]; if (!((Array.isArray(ks) && ks.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type ks: i64[] failed (bound.kava, line 61)");
-    t = $kava_i64(t + ( ks.concat(xs).length), "`+=`", "bound.kava, line 62, column 7");
+  let t = 0; if (!($kava_is_i64(t))) $kava_fail("kava: type t: i64 failed (bound.kava, line 60)");
+  for (let k = 0; k < 3; (k = $kava_i64(k + 1, "`++`", "bound.kava, line 61, column 32"), k - 1)) {
+    const ks = [k]; if (!((Array.isArray(ks) && ks.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type ks: i64[] failed (bound.kava, line 62)");
+    t = $kava_i64(t + ( ks.concat(xs).length), "`+=`", "bound.kava, line 63, column 7");
   }
-  { const result = t; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (bound.kava, line 58)"); return result; }
+  { const result = t; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (bound.kava, line 59)"); return result; }
 }
 
 function $kava_size_joined(n) {
@@ -69,9 +69,9 @@ function $kava_size_joined(n) {
 }
 
 function stepped(n, step) /* cost linear(n) */ {
-  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 72)");
-  for (let i = 0; i < n; i = $kava_i32(i + ( step), "`+=`", "bound.kava, line 73, column 33")) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 73, column 43"), t - 1);
-  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 71)"); return result; }
+  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 73)");
+  for (let i = 0; i < n; i = $kava_i32(i + ( step), "`+=`", "bound.kava, line 74, column 33")) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 74, column 43"), t - 1);
+  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 72)"); return result; }
 }
 
 function $kava_size_stepped(n) {
@@ -79,9 +79,9 @@ function $kava_size_stepped(n) {
 }
 
 function floored(n, from) /* cost linear(n) */ {
-  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 82)");
-  for (let i = from; i < n; (i = $kava_i32(i + 1, "`++`", "bound.kava, line 83, column 35"), i - 1)) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 83, column 40"), t - 1);
-  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 81)"); return result; }
+  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 83)");
+  for (let i = from; i < n; (i = $kava_i32(i + 1, "`++`", "bound.kava, line 84, column 35"), i - 1)) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 84, column 40"), t - 1);
+  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 82)"); return result; }
 }
 
 function $kava_size_floored(n) {
@@ -89,9 +89,9 @@ function $kava_size_floored(n) {
 }
 
 function scan(k) /* cost linear(k) */ {
-  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 92)");
-  for (let i = 0; i < k; (i = $kava_i32(i + 1, "`++`", "bound.kava, line 93, column 32"), i - 1)) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 93, column 37"), t - 1);
-  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 91)"); return result; }
+  let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (bound.kava, line 93)");
+  for (let i = 0; i < k; (i = $kava_i32(i + 1, "`++`", "bound.kava, line 94, column 32"), i - 1)) (t = $kava_i32(t + 1, "`++`", "bound.kava, line 94, column 37"), t - 1);
+  { const result = t; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 92)"); return result; }
 }
 
 function $kava_size_scan(n) {
@@ -100,13 +100,13 @@ function $kava_size_scan(n) {
 
 function helper() {
   function rows(k, n) {
-    { const result = $kava_i32(k + n, "`+`", "bound.kava, line 103, column 14"); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 102)"); return result; }
+    { const result = $kava_i32(k + n, "`+`", "bound.kava, line 104, column 14"); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 103)"); return result; }
   }
-  { const result = rows(1, 2); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 101)"); return result; }
+  { const result = rows(1, 2); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 102)"); return result; }
 }
 
 function rows(k, n) /* cost linear(n) */ {
-  { const result = scan(k); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 108)"); return result; }
+  { const result = scan(k); if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (bound.kava, line 109)"); return result; }
 }
 
 function $kava_size_rows(n) {

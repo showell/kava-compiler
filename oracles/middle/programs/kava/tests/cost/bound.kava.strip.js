@@ -1,7 +1,7 @@
 // The near misses of the cost lies kava refuses (kava/tests/refused/cost-*):
 // a nested function's or a second declarator's name beside the parameter it
 // would hide, loops counting down or bounded the other way round, a value in
-// parentheses or through a chained or logical assignment, a builtin's walked
+// parentheses or through a second name or a logical assignment, a builtin's walked
 // argument under a literal bound, a step and a start the function's own
 // `requires` bounds, and a `requires` beside a nested function of the same
 // name. Each walks only what its claim names.
@@ -43,7 +43,8 @@ function countdown(xs) {
 function chained(xs) {
   let zs = [];
   let a = [];
-  a = zs = (xs);
+  zs = (xs);
+  a = zs;
   zs &&= xs;
   let s = 0;
   for (const z of a) s += z;

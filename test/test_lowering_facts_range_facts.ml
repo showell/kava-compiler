@@ -56,8 +56,6 @@ let () =
     (proved (pin "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }\nps.push(4);")) "none";
   same "near miss: i stepped again in the body"
     (proved (pin "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; i += 1; }")) "none";
-  same "near miss: i written in the test"
-    (proved (pin "let i: i64 = 0;\nwhile (i < (i = n)) { t = t + xs[0]; i = i + 1; }")) "none";
   same "near miss: a statement after the step in a while"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { i = i + 1; t = t + xs[0]; }")) "none";
   same "near miss: a do-while (its first trip is untested)"

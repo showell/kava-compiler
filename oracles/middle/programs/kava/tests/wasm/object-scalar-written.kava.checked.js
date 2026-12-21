@@ -7,22 +7,22 @@ function walk(n) {
   for (let i = 0; i < n; (i = $kava_i32(i + 1, "`++`", "object-scalar-written.kava, line 7, column 32"), i - 1)) {
     s.x = $kava_i32(s.x + i, "`+`", "object-scalar-written.kava, line 8, column 15");
     s.y = $kava_i32(s.y + ( s.x), "`+=`", "object-scalar-written.kava, line 9, column 9");
-    let was = (s.x = $kava_i32(s.x + 1, "`++`", "object-scalar-written.kava, line 10, column 23"), s.x - 1); if (!($kava_is_i32(was))) $kava_fail("kava: type was: i32 failed (object-scalar-written.kava, line 10)");
-    (s.y = $kava_i32(s.y + 1, "`++`", "object-scalar-written.kava, line 11, column 5"));
-    s.y = $kava_i32(s.y - (was = $kava_i32(was - 1, "`--`", "object-scalar-written.kava, line 12, column 20"), was + 1), "`-`", "object-scalar-written.kava, line 12, column 15");
+    let was = (s.x = $kava_i32(s.x + 1, "`++`", "object-scalar-written.kava, line 11, column 5"), s.x - 1); if (!($kava_is_i32(was))) $kava_fail("kava: type was: i32 failed (object-scalar-written.kava, line 10)");
+    (s.y = $kava_i32(s.y + 1, "`++`", "object-scalar-written.kava, line 12, column 5"));
+    s.y = $kava_i32(s.y - was, "`-`", "object-scalar-written.kava, line 13, column 15");
     if (s.y > 1000) s.done = true;
   }
   console.log(s.x, s.y, s.done);
   { const result = s.x; if (!($kava_is_i32(result))) $kava_fail("kava: type result: i32 failed (object-scalar-written.kava, line 5)"); return result; }
 }
 
-let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (object-scalar-written.kava, line 19)");
-for (let k = 0; k < 5; (k = $kava_i32(k + 1, "`++`", "object-scalar-written.kava, line 20, column 30"), k - 1)) {
-  const c = { n: k, twice: 0 }; if (!(($kava_is_record(c, ["n", "twice"]) && $kava_is_i32(c.n) && $kava_is_i32(c.twice)))) $kava_fail("kava: type c: { n: i32, twice: i32 } failed (object-scalar-written.kava, line 21)");
-  c.twice = $kava_i32(c.n * 2, "`*`", "object-scalar-written.kava, line 22, column 17");
-  const d = { a: c.twice, b: c.n }; if (!(($kava_is_record(d, ["a", "b"]) && $kava_is_i32(d.a) && $kava_is_i32(d.b)))) $kava_fail("kava: type d: { a: i32, b: i32 } failed (object-scalar-written.kava, line 23)");
-  const e = { a: d.b, b: d.a }; if (!(($kava_is_record(e, ["a", "b"]) && $kava_is_i32(e.a) && $kava_is_i32(e.b)))) $kava_fail("kava: type e: { a: i32, b: i32 } failed (object-scalar-written.kava, line 24)");
-  t = $kava_i32($kava_i32($kava_i32($kava_i32(t + c.twice, "`+`", "object-scalar-written.kava, line 25, column 9") + walk($kava_i32(k * 10, "`*`", "object-scalar-written.kava, line 25, column 28")), "`+`", "object-scalar-written.kava, line 25, column 19") + e.a, "`+`", "object-scalar-written.kava, line 25, column 34") - e.b, "`-`", "object-scalar-written.kava, line 25, column 40");
+let t = 0; if (!($kava_is_i32(t))) $kava_fail("kava: type t: i32 failed (object-scalar-written.kava, line 20)");
+for (let k = 0; k < 5; (k = $kava_i32(k + 1, "`++`", "object-scalar-written.kava, line 21, column 30"), k - 1)) {
+  const c = { n: k, twice: 0 }; if (!(($kava_is_record(c, ["n", "twice"]) && $kava_is_i32(c.n) && $kava_is_i32(c.twice)))) $kava_fail("kava: type c: { n: i32, twice: i32 } failed (object-scalar-written.kava, line 22)");
+  c.twice = $kava_i32(c.n * 2, "`*`", "object-scalar-written.kava, line 23, column 17");
+  const d = { a: c.twice, b: c.n }; if (!(($kava_is_record(d, ["a", "b"]) && $kava_is_i32(d.a) && $kava_is_i32(d.b)))) $kava_fail("kava: type d: { a: i32, b: i32 } failed (object-scalar-written.kava, line 24)");
+  const e = { a: d.b, b: d.a }; if (!(($kava_is_record(e, ["a", "b"]) && $kava_is_i32(e.a) && $kava_is_i32(e.b)))) $kava_fail("kava: type e: { a: i32, b: i32 } failed (object-scalar-written.kava, line 25)");
+  t = $kava_i32($kava_i32($kava_i32($kava_i32(t + c.twice, "`+`", "object-scalar-written.kava, line 26, column 9") + walk($kava_i32(k * 10, "`*`", "object-scalar-written.kava, line 26, column 28")), "`+`", "object-scalar-written.kava, line 26, column 19") + e.a, "`+`", "object-scalar-written.kava, line 26, column 34") - e.b, "`-`", "object-scalar-written.kava, line 26, column 40");
 }
 console.log(t);
 function $kava_fail(message) {

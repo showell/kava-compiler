@@ -218,8 +218,13 @@ function mergeSort(items, compare) {
   let j = 0;
   // SUPPORTS while, and &&
   while (i < left.length && j < right.length) {
-    if (compare(left[i], right[j]) <= 0) merged.push(left[i++]);
-    else merged.push(right[j++]);
+    if (compare(left[i], right[j]) <= 0) {
+      merged.push(left[i]);
+      ++i;
+    } else {
+      merged.push(right[j]);
+      ++j;
+    }
   }
   // SUPPORTS spread into an array literal
   return [...merged, ...left.slice(i), ...right.slice(j)];

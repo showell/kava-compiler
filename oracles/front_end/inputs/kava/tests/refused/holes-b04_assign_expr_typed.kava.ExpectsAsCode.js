@@ -1,4 +1,4 @@
-// refused: type: `"s"` is string, and the i64[]'s item is i64: type the i64[]'s item as `string` (line 5, column 4)
+// refused: `ys = xs` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 5, column 4)
 function g()      {
   const xs        = [];
   let ys        = [];

@@ -421,6 +421,9 @@ let () =
     "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
   same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
+  same "an assignment inside an expression is refused (Steve 12-20: one effect per statement)" (outcome "let s = \"a\";\nlet t = \"b\";\nt = (s += \"x\");\nprint_line(`${t}`);\n")
+    "kava: `s += \"x\"` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 3, column 6)";
+  same "near miss: the same as two statements" (outcome "let s = \"a\";\nlet t = \"b\";\ns += \"x\";\nt = s;\nprint_line(`${t}`);\n") "ok";
   same "near miss: converted, loose code adds it" (outcome "print_line(`${toNumber(\"abc\".length) + 0.5}`);\n") "ok";
   same "a string literal ordered against a number is refused" (outcome (typed "  print_line(`${\"a\" < n}`);\n"))
     "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 21)";

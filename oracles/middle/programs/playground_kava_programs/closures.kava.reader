@@ -6,67 +6,67 @@ body_wraps	0
 uses	29
 uses	0	{name="counter", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="count", index=6, line=3, column=7, role=Bound, code=Ordinary}
-uses	2	{name="count", index=18, line=4, column=24, role=Updated, code=Ordinary}
-uses	3	{name="count", index=25, line=4, column=42, role=Read, code=Ordinary}
-uses	4	{name="c", index=30, line=6, column=7, role=Bound, code=Ordinary}
-uses	5	{name="counter", index=32, line=6, column=11, role=Read, code=Ordinary}
-uses	6	{name="c", index=36, line=7, column=1, role=Read, code=Ordinary}
-uses	7	{name="up", index=38, line=7, column=3, role=Field, code=Ordinary}
-uses	8	{name="c", index=42, line=7, column=9, role=Read, code=Ordinary}
-uses	9	{name="up", index=44, line=7, column=11, role=Field, code=Ordinary}
-uses	10	{name="c", index=48, line=7, column=17, role=Read, code=Ordinary}
-uses	11	{name="up", index=50, line=7, column=19, role=Field, code=Ordinary}
-uses	12	{name="print_line", index=54, line=8, column=1, role=Read, code=Ordinary}
-uses	13	{name="c", index=57, line=8, column=22, role=Read, code=Ordinary}
-uses	14	{name="get", index=59, line=8, column=24, role=Field, code=Ordinary}
-uses	15	{name="fs", index=66, line=10, column=7, role=Bound, code=Ordinary}
-uses	16	{name="i", index=74, line=11, column=10, role=Bound, code=Ordinary}
-uses	17	{name="i", index=78, line=11, column=17, role=Read, code=Ordinary}
-uses	18	{name="i", index=82, line=11, column=24, role=Updated, code=Ordinary}
-uses	19	{name="fs", index=85, line=11, column=29, role=Read, code=Ordinary}
-uses	20	{name="push", index=87, line=11, column=32, role=Field, code=Ordinary}
-uses	21	{name="i", index=92, line=11, column=43, role=Read, code=Ordinary}
-uses	22	{name="i", index=94, line=11, column=47, role=Read, code=Ordinary}
-uses	23	{name="print_line", index=97, line=12, column=1, role=Read, code=Ordinary}
-uses	24	{name="fs", index=99, line=12, column=12, role=Read, code=Ordinary}
-uses	25	{name="map", index=101, line=12, column=15, role=Field, code=Ordinary}
-uses	26	{name="f", index=104, line=12, column=20, role=Bound, code=Ordinary}
-uses	27	{name="f", index=107, line=12, column=26, role=Read, code=Ordinary}
-uses	28	{name="join", index=112, line=12, column=31, role=Field, code=Ordinary}
+uses	2	{name="count", index=19, line=6, column=9, role=Updated, code=Ordinary}
+uses	3	{name="count", index=28, line=8, column=16, role=Read, code=Ordinary}
+uses	4	{name="c", index=34, line=11, column=7, role=Bound, code=Ordinary}
+uses	5	{name="counter", index=36, line=11, column=11, role=Read, code=Ordinary}
+uses	6	{name="c", index=40, line=12, column=1, role=Read, code=Ordinary}
+uses	7	{name="up", index=42, line=12, column=3, role=Field, code=Ordinary}
+uses	8	{name="c", index=46, line=12, column=9, role=Read, code=Ordinary}
+uses	9	{name="up", index=48, line=12, column=11, role=Field, code=Ordinary}
+uses	10	{name="c", index=52, line=12, column=17, role=Read, code=Ordinary}
+uses	11	{name="up", index=54, line=12, column=19, role=Field, code=Ordinary}
+uses	12	{name="print_line", index=58, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="c", index=61, line=13, column=22, role=Read, code=Ordinary}
+uses	14	{name="get", index=63, line=13, column=24, role=Field, code=Ordinary}
+uses	15	{name="fs", index=70, line=15, column=7, role=Bound, code=Ordinary}
+uses	16	{name="i", index=78, line=16, column=10, role=Bound, code=Ordinary}
+uses	17	{name="i", index=82, line=16, column=17, role=Read, code=Ordinary}
+uses	18	{name="i", index=86, line=16, column=24, role=Updated, code=Ordinary}
+uses	19	{name="fs", index=89, line=16, column=29, role=Read, code=Ordinary}
+uses	20	{name="push", index=91, line=16, column=32, role=Field, code=Ordinary}
+uses	21	{name="i", index=96, line=16, column=43, role=Read, code=Ordinary}
+uses	22	{name="i", index=98, line=16, column=47, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=101, line=17, column=1, role=Read, code=Ordinary}
+uses	24	{name="fs", index=103, line=17, column=12, role=Read, code=Ordinary}
+uses	25	{name="map", index=105, line=17, column=15, role=Field, code=Ordinary}
+uses	26	{name="f", index=108, line=17, column=20, role=Bound, code=Ordinary}
+uses	27	{name="f", index=111, line=17, column=26, role=Read, code=Ordinary}
+uses	28	{name="join", index=116, line=17, column=31, role=Field, code=Ordinary}
 constants	2
-constants	0	30
-constants	1	66
+constants	0	34
+constants	1	70
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=71, past=97}
+loops	0	{first=75, past=101}
 bodies	5
-bodies	0	{first=17, past=19}
-bodies	1	{first=25, past=26}
-bodies	2	{first=5, past=28}
-bodies	3	{first=92, past=95}
-bodies	4	{first=107, past=110}
+bodies	0	{first=18, past=21}
+bodies	1	{first=28, past=29}
+bodies	2	{first=5, past=32}
+bodies	3	{first=96, past=99}
+bodies	4	{first=111, past=114}
 loop_bodies	1
-loop_bodies	0	{line=11, first=85, past=97}
+loop_bodies	0	{line=16, first=89, past=101}
 sites	7
-sites	0	{index=38, kind=Called("up")}
-sites	1	{index=44, kind=Called("up")}
-sites	2	{index=50, kind=Called("up")}
-sites	3	{index=59, kind=Called("get")}
-sites	4	{index=87, kind=Called("push")}
-sites	5	{index=101, kind=Called("map")}
-sites	6	{index=112, kind=Called("join")}
+sites	0	{index=42, kind=Called("up")}
+sites	1	{index=48, kind=Called("up")}
+sites	2	{index=54, kind=Called("up")}
+sites	3	{index=63, kind=Called("get")}
+sites	4	{index=91, kind=Called("push")}
+sites	5	{index=105, kind=Called("map")}
+sites	6	{index=116, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="counter", first=5, past=28}
+functions	0	{name="counter", first=5, past=32}
 bodies_typed	5
-bodies_typed	0	{first=17, past=19, typed=false}
-bodies_typed	1	{first=25, past=26, typed=false}
-bodies_typed	2	{first=5, past=28, typed=false}
-bodies_typed	3	{first=92, past=95, typed=false}
-bodies_typed	4	{first=107, past=110, typed=false}
+bodies_typed	0	{first=18, past=21, typed=false}
+bodies_typed	1	{first=28, past=29, typed=false}
+bodies_typed	2	{first=5, past=32, typed=false}
+bodies_typed	3	{first=96, past=99, typed=false}
+bodies_typed	4	{first=111, past=114, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

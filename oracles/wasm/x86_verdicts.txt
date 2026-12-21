@@ -99,7 +99,7 @@ wasm/tests/array-fill-length-trap.kava	refused	band	4:32	a call of the method fi
 wasm/tests/array-fill.kava	refused	band	6:32	a call of the method fill
 wasm/tests/array-loops-nested.kava	refused	band	6:37	an item of something other than an array
 wasm/tests/array-methods.kava	refused	band	35:11	an array literal with a spread
-wasm/tests/array-store-order.kava	refused	band	13:20	a comparison of arrays, records, Maps or Sets (their identity)
+wasm/tests/array-store-order.kava	refused	band	14:20	a comparison of arrays, records, Maps or Sets (their identity)
 wasm/tests/array-strings-nested.kava	refused	band	34:20	a comparison of arrays, records, Maps or Sets (their identity)
 wasm/tests/bitwise-edges.kava	refused	x86	5:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/bitwise-literals-judged.kava	compiled
@@ -313,11 +313,9 @@ wasm/tests/traps/select-product.kava	compiled
 wasm/tests/traps/slice-inside-pair.kava	compiled
 wasm/tests/traps/span-below-zero.kava	refused	x86	4:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/traps/span-past-end.kava	refused	x86	5:19	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
-wasm/tests/traps/store-chained.kava	compiled
 wasm/tests/traps/store-key-read.kava	compiled
 wasm/tests/traps/store-literal.kava	compiled
 wasm/tests/traps/store-outside.kava	compiled
-wasm/tests/traps/store-ternary.kava	compiled
 wasm/tests/traps/sum-under-conversion.kava	compiled
 wasm/tests/traps/to-i32.kava	compiled
 wasm/tests/traps/words-read-outside.kava	compiled
@@ -331,7 +329,6 @@ wasm/tests/value-records-inline.kava	refused	band	-	an expression other than an 
 wasm/tests/value-records-map-walk.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/value-records-nested-free.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/value-records-same-names.kava	refused	band	14:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
-wasm/tests/value-records-store-value.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/value-records-strides.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/value-records.kava	refused	band	-	an expression other than an integer's or a boolean's
 wasm/tests/widen-binary-items.kava	refused	band	-	an expression other than an integer's or a boolean's

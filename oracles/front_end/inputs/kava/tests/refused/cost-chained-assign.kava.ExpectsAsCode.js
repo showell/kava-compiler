@@ -10,7 +10,7 @@ function total(vs       )                             {
 function work(xs       , ys       )                             {
   let zs        = [];
   let a        = [];
-  a = zs = ys;
+  zs = ys; a = zs;
   let s      = 0;
   for (const z of a) s += z;
   return s + xs.length + zs.length;

@@ -12,7 +12,8 @@ function used(n) {
   ++p.y;
   p.x--;
   p.x += 3;
-  const old = p.y++;
+  const old = p.y;
+  ++p.y;
   return [p.x, p.y, q.x, old];
 }
 console.log(`${used(1)} ${used(-5)}`);

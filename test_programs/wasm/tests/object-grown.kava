@@ -1,6 +1,6 @@
 // An object of more fields than its first room of 4 entries (grown once
 // for 5 to 8, twice for 9 to 16), each kind of field read back, written,
-// stepped either way round and combined; and an array of such objects
+// stepped and combined; and an array of such objects
 // pushed past its own room.
 const o: { a: i32, b: number, c: boolean, d: string, e: i64, f: i32[], g: { h: i32 }, h: string, i: i32 } = {
   a: 1, b: -0.5, c: true, d: "d", e: 9007199254740991, f: [1, 2], g: { h: 3 }, h: "h", i: -2147483648,
@@ -15,7 +15,14 @@ o.f.push(3);
 o.g.h++;
 o.i++;
 print_line(`${o.a} ${o.b} ${o.c} ${o.d} ${o.e} ${o.f[2]} ${o.g.h} ${o.i}`);
-print_line(`${o.a++} ${o.a} ${++o.a} ${o.a--} ${--o.a} ${o.a}`);
+const before: i32 = o.a;
+++o.a;
+const once: i32 = o.a;
+++o.a;
+const twice: i32 = o.a;
+--o.a;
+--o.a;
+print_line(`${before} ${once} ${twice} ${twice} ${o.a} ${o.a}`);
 const small: { u: i32, v: i32, w: i32, x: i32, y: i32 } = { y: 5, x: 4, w: 3, v: 2, u: 1 };
 print_line(`${small.u} ${small.v} ${small.w} ${small.x} ${small.y}`);
 const many: { n: i32, s: string }[] = [];

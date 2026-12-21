@@ -7,17 +7,17 @@ trap	3	34	39	Stepped(Decrement, Postfix)	i64
 trap	4	34	44	Compound("+=")	i64
 trap	5	35	39	Stepped(Increment, Postfix)	i64
 trap	6	35	44	Compound("+=")	i64
-trap	7	49	22	Compound("+=")	i64
-trap	8	50	23	Compound("+=")	i64
-trap	9	60	31	Stepped(Increment, Postfix)	i64
-trap	10	62	5	Compound("+=")	i64
-trap	11	73	31	Compound("+=")	i32
-trap	12	73	42	Stepped(Increment, Postfix)	i32
-trap	13	83	34	Stepped(Increment, Postfix)	i32
-trap	14	83	39	Stepped(Increment, Postfix)	i32
-trap	15	93	31	Stepped(Increment, Postfix)	i32
-trap	16	93	36	Stepped(Increment, Postfix)	i32
-trap	17	103	14	Overflow	i32
+trap	7	50	22	Compound("+=")	i64
+trap	8	51	23	Compound("+=")	i64
+trap	9	61	31	Stepped(Increment, Postfix)	i64
+trap	10	63	5	Compound("+=")	i64
+trap	11	74	31	Compound("+=")	i32
+trap	12	74	42	Stepped(Increment, Postfix)	i32
+trap	13	84	34	Stepped(Increment, Postfix)	i32
+trap	14	84	39	Stepped(Increment, Postfix)	i32
+trap	15	94	31	Stepped(Increment, Postfix)	i32
+trap	16	94	36	Stepped(Increment, Postfix)	i32
+trap	17	104	14	Overflow	i32
 declared-fields	0
 bindings	37
 binding	0	8	19	Items(i64)
@@ -35,28 +35,28 @@ binding	11	35	12	i64
 binding	12	43	18	Items(i64)
 binding	13	44	7	Items(i64)
 binding	14	45	7	Items(i64)
-binding	15	48	7	i64
-binding	16	49	14	i64
-binding	17	50	14	i64
-binding	18	58	17	Items(i64)
-binding	19	59	7	i64
-binding	20	60	12	i64
-binding	21	61	11	Items(i64)
-binding	22	71	18	i32
-binding	23	71	26	i32
-binding	24	72	7	i32
-binding	25	73	12	i32
-binding	26	81	18	i32
-binding	27	81	26	i32
-binding	28	82	7	i32
-binding	29	83	12	i32
-binding	30	91	15	i32
-binding	31	92	7	i32
-binding	32	93	12	i32
-binding	33	102	17	i32
-binding	34	102	25	i32
-binding	35	108	15	i32
-binding	36	108	23	i32
+binding	15	49	7	i64
+binding	16	50	14	i64
+binding	17	51	14	i64
+binding	18	59	17	Items(i64)
+binding	19	60	7	i64
+binding	20	61	12	i64
+binding	21	62	11	Items(i64)
+binding	22	72	18	i32
+binding	23	72	26	i32
+binding	24	73	7	i32
+binding	25	74	12	i32
+binding	26	82	18	i32
+binding	27	82	26	i32
+binding	28	83	7	i32
+binding	29	84	12	i32
+binding	30	92	15	i32
+binding	31	93	7	i32
+binding	32	94	12	i32
+binding	33	103	17	i32
+binding	34	103	25	i32
+binding	35	109	15	i32
+binding	36	109	23	i32
 expressions	51
 expression	0	10	23	ArrayLit	Items(i64)
 expression	1	11	14	Member	i64
@@ -74,51 +74,51 @@ expression	12	35	39	Step	i64
 expression	13	35	44	Binary	i64
 expression	14	44	19	ArrayLit	Items(i64)
 expression	15	45	18	ArrayLit	Items(i64)
-expression	16	49	22	Binary	i64
-expression	17	50	23	Binary	i64
-expression	18	60	26	Binary	boolean
-expression	19	60	31	Step	i64
-expression	20	61	23	ArrayLit	Items(i64)
-expression	21	62	5	Binary	i64
-expression	22	62	19	Call	Items(i64)
-expression	23	62	23	Member	i64
-expression	24	73	26	Binary	boolean
-expression	25	73	31	Binary	i32
-expression	26	73	42	Step	i32
-expression	27	83	29	Binary	boolean
-expression	28	83	34	Step	i32
-expression	29	83	39	Step	i32
-expression	30	93	26	Binary	boolean
-expression	31	93	31	Step	i32
-expression	32	93	36	Step	i32
-expression	33	103	14	Binary	i32
-expression	34	105	14	Call	i32
-expression	35	109	14	Call	i32
-expression	36	116	23	Call	i64
-expression	37	116	24	ArrayLit	Items(i64)
-expression	38	116	46	Call	i64
-expression	39	116	47	ArrayLit	Items(i64)
-expression	40	116	67	Call	i64
-expression	41	116	68	ArrayLit	Items(i64)
-expression	42	116	86	Call	i64
-expression	43	116	87	ArrayLit	Items(i64)
-expression	44	116	101	Call	i64
-expression	45	116	102	ArrayLit	Items(i64)
-expression	46	117	22	Call	i32
-expression	47	117	39	Call	i32
-expression	48	117	53	Call	i32
-expression	49	117	66	Call	i32
-expression	50	117	76	Call	i32
+expression	16	50	22	Binary	i64
+expression	17	51	23	Binary	i64
+expression	18	61	26	Binary	boolean
+expression	19	61	31	Step	i64
+expression	20	62	23	ArrayLit	Items(i64)
+expression	21	63	5	Binary	i64
+expression	22	63	19	Call	Items(i64)
+expression	23	63	23	Member	i64
+expression	24	74	26	Binary	boolean
+expression	25	74	31	Binary	i32
+expression	26	74	42	Step	i32
+expression	27	84	29	Binary	boolean
+expression	28	84	34	Step	i32
+expression	29	84	39	Step	i32
+expression	30	94	26	Binary	boolean
+expression	31	94	31	Step	i32
+expression	32	94	36	Step	i32
+expression	33	104	14	Binary	i32
+expression	34	106	14	Call	i32
+expression	35	110	14	Call	i32
+expression	36	117	23	Call	i64
+expression	37	117	24	ArrayLit	Items(i64)
+expression	38	117	46	Call	i64
+expression	39	117	47	ArrayLit	Items(i64)
+expression	40	117	67	Call	i64
+expression	41	117	68	ArrayLit	Items(i64)
+expression	42	117	86	Call	i64
+expression	43	117	87	ArrayLit	Items(i64)
+expression	44	117	101	Call	i64
+expression	45	117	102	ArrayLit	Items(i64)
+expression	46	118	22	Call	i32
+expression	47	118	39	Call	i32
+expression	48	118	53	Call	i32
+expression	49	118	66	Call	i32
+expression	50	118	76	Call	i32
 signatures	12
 signature	0	8	1	"shadowed"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	9	3	"inner"	Proved(i64)	[]
 signature	2	22	1	"declarators"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	3	32	1	"countdown"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	4	43	1	"chained"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	5	58	1	"joined"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	6	71	1	"stepped"	Proved(i32)	[("n", Proved(i32)), ("step", Proved(i32))]
-signature	7	81	1	"floored"	Proved(i32)	[("n", Proved(i32)), ("from", Proved(i32))]
-signature	8	91	1	"scan"	Proved(i32)	[("k", Proved(i32))]
-signature	9	101	1	"helper"	Proved(i32)	[]
-signature	10	102	3	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
-signature	11	108	1	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
+signature	5	59	1	"joined"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	6	72	1	"stepped"	Proved(i32)	[("n", Proved(i32)), ("step", Proved(i32))]
+signature	7	82	1	"floored"	Proved(i32)	[("n", Proved(i32)), ("from", Proved(i32))]
+signature	8	92	1	"scan"	Proved(i32)	[("k", Proved(i32))]
+signature	9	102	1	"helper"	Proved(i32)	[]
+signature	10	103	3	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
+signature	11	109	1	"rows"	Proved(i32)	[("k", Proved(i32)), ("n", Proved(i32))]
