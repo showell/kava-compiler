@@ -118,6 +118,15 @@
  (libraries corpus x86_lowering wasm_lowering program_arguments)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The method inventory (scripts/method_inventory.shale): every member
+; call, member read and item read in the programs with a `.wasm-run` oracle,
+; by its receiver's kind, and every Builtin_table row no program calls.
+(executable
+ (name method_inventory)
+ (modules method_inventory)
+ (libraries corpus middle lowering_facts)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The tree dumps' compare (scripts/tree_dumps_compare.shale): each
 ; oracles/tree/<key>.tree held to the counted tree of its program, printed
 ; by tree_dump.ml; scaffolding of the tree transition (q279).

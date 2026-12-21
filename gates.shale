@@ -478,6 +478,7 @@ function x86_checks(misses)
     {script = "scripts/x86_hybrid_listings.shale", lines = {{name = "X86_HYBRID", line = X86_HYBRID}}},
     {script = "scripts/x86_number_text.shale", lines = {{name = "X86_NUMBER_TEXT", label = "X86 NUMBER TEXT: "}}},
     {script = "scripts/tree_dumps_compare.shale", lines = {{name = "TREE_DUMPS", label = "TREE DUMPS: "}}},
+    {script = "scripts/method_inventory.shale", lines = {{name = "METHOD_INVENTORY", label = "METHOD INVENTORY: "}}},
   }
   for check in x86_scripts do
     local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})

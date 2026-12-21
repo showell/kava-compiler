@@ -1,0 +1,36 @@
+-- scripts/method_inventory.shale: what the programs ask of the builtins.
+-- From the repository's root:
+--
+--   shale scripts/method_inventory.shale
+--   shale scripts/method_inventory.shale take=1
+--
+-- checks/method_inventory.exe reads every program with a `.wasm-run`
+-- oracle under oracles/wasm/programs and writes one line for each member
+-- call, member read and item read, by its receiver's kind (Node_kinds,
+-- "no kind" where kava knows none): its sites, its programs, its first
+-- site, and whether Builtin_table has its row; then every row of the
+-- table no program calls ("no site"). The lines are held byte for byte
+-- in oracles/wasm/method_inventory.txt; it prints
+-- `METHOD INVENTORY: n lines held` and fails on a difference. take=1
+-- writes this run's over the held one (scripts/held_files.shale).
+
+use("./held_files.shale")
+
+const WHO = "scripts/method_inventory.shale"
+const HELD = "oracles/wasm/method_inventory.txt"
+
+function main()
+  must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/method_inventory.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "method-inventory")
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/method_inventory.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 40}))
+  local made = read(folder .. "/method_inventory.txt")
+  if is_taking() then taken_over(folder, {{"method_inventory.txt", HELD}}) end
+  if not exists(HELD) or read(HELD) ~= made then
+    fail(WHO .. ": this run's inventory is not " .. HELD .. " (take=1 writes it; git diff shows what moved)")
+  end
+  local n = 0
+  for l in lines(made) do if l ~= "" then n = n + 1 end end
+  print("METHOD INVENTORY: " .. n .. " lines held")
+end
+
+main()

@@ -6,6 +6,12 @@ type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
 type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string | Of_object of string
 
+type row_owner = Method_of of owner | Global | Canvas_host
+
+val owner_name : owner -> string
+
+val called_rows : (row_owner * string) list
+
 val cost_measure : owner -> string -> measure option
 
 

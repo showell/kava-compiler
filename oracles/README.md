@@ -136,6 +136,9 @@ by both backends' compares.
   facts; `x86`: its walk), `line:column` (`-` for none) and why. Both are held byte for byte;
   gates_derived.shale counts the RUNS and CENSUS lines from them. A deliberate change takes the
   compare's new file.
+- `wasm/method_inventory.txt`: what the same programs ask of the builtins,
+  by receiver kind, and each Builtin_table row none calls; its columns and
+  its take are in scripts/method_inventory.shale's header.
 
 ## The band's tree (`tree/`)
 

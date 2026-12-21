@@ -1,0 +1,123 @@
+Map	.size	31 sites in 16 programs	first benchmark_kava_programs/city.kava:287:70	-
+Map	delete()	10 sites in 6 programs	first wasm/tests/delete-map-only.kava:11:10	in the table
+Map	entries()	3 sites in 3 programs	first benchmark_kava_programs/city.kava:284:40	not in the table
+Map	get()	48 sites in 11 programs	first benchmark_kava_programs/bank.kava:75:63	in the table
+Map	has()	19 sites in 4 programs	first benchmark_kava_programs/city.kava:170:17	in the table
+Map	keys()	5 sites in 4 programs	first benchmark_kava_programs/bank.kava:75:30	not in the table
+Map	set()	58 sites in 24 programs	first benchmark_kava_programs/bank.kava:130:13	in the table
+Map	values()	9 sites in 8 programs	first benchmark_kava_programs/city.kava:392:33	not in the table
+Math	.E	3 sites in 1 program	first wasm/tests/math-constants-division.kava:3:30	-
+Math	.PI	46 sites in 4 programs	first canvas/campfire_digest.kava:431:26	-
+Math	abs()	23 sites in 7 programs	first benchmark_kava_programs/rocco.kava:93:30	in the table
+Math	atan2()	no site	-	in the table
+Math	ceil()	2 sites in 2 programs	first kava/tests/wasm/math-edges.kava:15:38	in the table
+Math	floor()	65 sites in 14 programs	first benchmark_kava_programs/city.kava:352:36	in the table
+Math	fround()	13 sites in 1 program	first kava/tests/wasm/math-edges.kava:44:19	in the table
+Math	hypot()	no site	-	in the table
+Math	imul()	5 sites in 1 program	first wasm/tests/math-integers.kava:13:19	in the table
+Math	max()	54 sites in 6 programs	first canvas/campfire_digest.kava:288:50	in the table
+Math	min()	61 sites in 8 programs	first benchmark_kava_programs/city.kava:442:32	in the table
+Math	pow()	no site	-	in the table
+Math	random()	no site	-	in the table
+Math	round()	32 sites in 8 programs	first benchmark_kava_programs/city.kava:398:133	in the table
+Math	sign()	no site	-	in the table
+Math	sqrt()	31 sites in 9 programs	first benchmark_kava_programs/city.kava:393:24	in the table
+Math	trunc()	5 sites in 5 programs	first benchmark_kava_programs/rocco.kava:279:35	in the table
+Object	entries()	no site	-	in the table
+Object	keys()	no site	-	in the table
+Object	values()	no site	-	in the table
+Set	.size	9 sites in 8 programs	first benchmark_kava_programs/city.kava:397:61	-
+Set	add()	16 sites in 10 programs	first benchmark_kava_programs/city.kava:188:9	in the table
+Set	delete()	5 sites in 5 programs	first benchmark_kava_programs/city.kava:360:9	in the table
+Set	has()	8 sites in 3 programs	first benchmark_kava_programs/city.kava:167:13	in the table
+array	.length	349 sites in 103 programs	first benchmark_kava_programs/bank.kava:121:32	-
+array	[]	733 sites in 114 programs	first benchmark_kava_programs/bank.kava:99:28	-
+array	at()	no site	-	in the table
+array	concat()	no site	-	in the table
+array	every()	no site	-	in the table
+array	fill()	no site	-	in the table
+array	filter()	no site	-	in the table
+array	find()	no site	-	in the table
+array	findIndex()	no site	-	in the table
+array	flatMap()	no site	-	in the table
+array	forEach()	no site	-	in the table
+array	includes()	no site	-	in the table
+array	indexOf()	no site	-	in the table
+array	join()	44 sites in 10 programs	first benchmark_kava_programs/city.kava:109:23	in the table
+array	lastIndexOf()	5 sites in 2 programs	first benchmark_kava_programs/city.kava:416:26	in the table
+array	map()	no site	-	in the table
+array	pop()	no site	-	in the table
+array	push()	394 sites in 68 programs	first benchmark_kava_programs/bank.kava:129:10	in the table
+array	reduce()	no site	-	in the table
+array	reverse()	no site	-	in the table
+array	shift()	no site	-	in the table
+array	slice()	20 sites in 6 programs	first benchmark_kava_programs/city.kava:87:47	in the table
+array	some()	no site	-	in the table
+array	sort()	19 sites in 6 programs	first benchmark_kava_programs/city.kava:325:11	in the table
+array	splice()	no site	-	in the table
+array	take()	no site	-	in the table
+array	unshift()	5 sites in 3 programs	first benchmark_kava_programs/city.kava:387:9	in the table
+global	Number()	28 sites in 16 programs	first benchmark_kava_programs/bank.kava:121:52	in the table
+global	String()	40 sites in 8 programs	first benchmark_kava_programs/city.kava:239:47	in the table
+global	back()	no site	-	in the table
+global	background()	no site	-	in the table
+global	circle()	no site	-	in the table
+global	divFloor()	22 sites in 15 programs	first kava/tests/wasm/constant-divisors.kava:12:80	not in the table
+global	divTrunc()	70 sites in 34 programs	first benchmark_kava_programs/city.kava:86:18	not in the table
+global	ellipse()	no site	-	in the table
+global	fill()	no site	-	in the table
+global	forward()	no site	-	in the table
+global	goto()	no site	-	in the table
+global	indexOfFrom()	9 sites in 1 program	first kava/tests/wasm/string-search.kava:6:15	in the table
+global	isFinite()	no site	-	in the table
+global	isNaN()	no site	-	in the table
+global	keyIsDown()	no site	-	in the table
+global	line()	no site	-	in the table
+global	mouseX()	no site	-	in the table
+global	mouseY()	no site	-	in the table
+global	noFill()	no site	-	in the table
+global	noStroke()	no site	-	in the table
+global	parseFloat()	no site	-	in the table
+global	parseInt()	no site	-	in the table
+global	penDown()	no site	-	in the table
+global	penUp()	no site	-	in the table
+global	print_line()	1141 sites in 352 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
+global	rect()	no site	-	in the table
+global	stroke()	no site	-	in the table
+global	text()	no site	-	in the table
+global	toI32()	39 sites in 19 programs	first benchmark_kava_programs/city.kava:21:47	not in the table
+global	toI64()	26 sites in 13 programs	first benchmark_kava_programs/bank.kava:121:46	not in the table
+global	toNumber()	205 sites in 67 programs	first benchmark_kava_programs/rocco.kava:136:10	not in the table
+global	turn()	no site	-	in the table
+global	wrapI32()	17 sites in 4 programs	first canvas/campfire_digest.kava:313:9	not in the table
+no kind	.length	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:21	-
+no kind	[]	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:8:36	-
+no kind	fill()	6 sites in 2 programs	first wasm/tests/array-fill-length-trap.kava:5:27	not in the table
+no kind	join()	1 site in 1 program	first kava/tests/wasm/array-empty-untyped.kava:10:20	not in the table
+no kind	push()	2 sites in 1 program	first kava/tests/wasm/array-empty-untyped.kava:5:34	not in the table
+process	.argv	24 sites in 13 programs	first benchmark_kava_programs/bank.kava:121:27	-
+record	.<field>	3027 sites in 74 programs	first benchmark_kava_programs/bank.kava:40:28	-
+string	.length	210 sites in 61 programs	first benchmark_kava_programs/city.kava:106:37	-
+string	at()	no site	-	in the table
+string	charAt()	no site	-	in the table
+string	charCodeAt()	24 sites in 7 programs	first benchmark_kava_programs/city.kava:42:73	in the table
+string	codePointAt()	no site	-	in the table
+string	concat()	no site	-	in the table
+string	endsWith()	no site	-	in the table
+string	includes()	7 sites in 3 programs	first benchmark_kava_programs/city.kava:110:60	in the table
+string	indexOf()	15 sites in 6 programs	first benchmark_kava_programs/city.kava:450:79	in the table
+string	lastIndexOf()	no site	-	in the table
+string	padEnd()	7 sites in 2 programs	first benchmark_kava_programs/city.kava:450:30	in the table
+string	padStart()	no site	-	in the table
+string	repeat()	16 sites in 6 programs	first benchmark_kava_programs/city.kava:111:31	in the table
+string	replaceAll()	14 sites in 5 programs	first benchmark_kava_programs/city.kava:432:42	in the table
+string	slice()	78 sites in 9 programs	first benchmark_kava_programs/city.kava:450:59	in the table
+string	split()	21 sites in 8 programs	first benchmark_kava_programs/city.kava:245:32	in the table
+string	startsWith()	no site	-	in the table
+string	substring()	no site	-	in the table
+string	toLowerCase()	2 sites in 2 programs	first benchmark_kava_programs/city.kava:431:19	in the table
+string	toString()	no site	-	in the table
+string	toUpperCase()	6 sites in 3 programs	first benchmark_kava_programs/city.kava:426:71	in the table
+string	trim()	14 sites in 2 programs	first benchmark_kava_programs/city.kava:246:13	in the table
+string	trimEnd()	no site	-	in the table
+string	trimStart()	no site	-	in the table
