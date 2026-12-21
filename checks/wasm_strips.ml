@@ -9,6 +9,7 @@ let () =
         match Oracle_texts.strip ~file:(Filename.basename path) (Corpus.read_source path) with
         | Strip_text js ->
           Out_channel.with_open_bin (Filename.concat out (named ^ ".js")) (fun oc -> Out_channel.output_string oc js);
+          Out_channel.with_open_bin (Filename.concat out (named ^ ".js.digest")) (fun oc -> Out_channel.output_string oc (Digest.to_hex (Digest.string js)));
           incr written
         | Strip_refused line ->
           incr refused;
