@@ -1,0 +1,110 @@
+-- builtin_names_lint.shale: a string method's name, written as an OCaml
+-- string, refused outside Builtin_table (q327). From the repository's root:
+--
+--   shale scripts/builtin_names_lint.shale
+--
+-- budget: steps=40000000
+--
+-- Builtin_table.text_method is the one home of the string methods: their
+-- names, parameters, answers, roles, stops and costs. A module that
+-- matches a method by its name (`key = "charCodeAt"`) holds a copy of that
+-- fact, which drifts (q325's review: pass_reset.ml's and escapes.ml's lists
+-- missed the new queries, and a loop's made strings leaked). So every .ml
+-- under front_end/, middle/, lowering_facts/, wasm/, x86/, checks/ and
+-- commands/ is read for a string literal that is exactly a string method's
+-- name, the names taken from oracles/wasm/method_inventory.txt (the table,
+-- printed by scripts/method_inventory.shale). middle/builtin_table.ml is
+-- their home; vm/ is JavaScript's interpreter, whose names are JavaScript's,
+-- and test/ is outside the folders read.
+--
+-- allowed() holds each file's count today, with its reason; most are the
+-- sites q283 (c) and q269 move onto the variant. A file whose count grows
+-- fails, so the class can't grow one site at a time; one whose count falls
+-- fails too until its line here is lowered (or removed at 0), so the list
+-- never claims more than is there. It prints `ok   builtin names lint: ...`,
+-- or each moved file and fails.
+
+const WHO = "scripts/builtin_names_lint.shale"
+const FOLDERS = {"front_end", "middle", "lowering_facts", "wasm", "x86", "checks", "commands"}
+const HOME = "middle/builtin_table.ml"
+
+-- "<file>" -> {count, why}. Exact counts, lowered as sites move.
+function allowed()
+  return {
+    ["checks/reader_lines.ml"] = {count = 1, why = "an oracle printer names a member read as the oracle writes it"},
+    ["checks/tree_dump.ml"] = {count = 1, why = "the tree dump names a member read as the oracle writes it"},
+    ["front_end/ast_lines.ml"] = {count = 4, why = "the front end prints a member as written"},
+    ["lowering_facts/counted_tree.ml"] = {count = 1, why = "the array's slice"},
+    ["lowering_facts/escapes.ml"] = {count = 7, why = "the array's slice and split's own site form"},
+    ["lowering_facts/node_kinds.ml"] = {count = 2, why = "q283 (c): a kind by a method's name"},
+    ["lowering_facts/receiver_writes.ml"] = {count = 4, why = "the array methods' writes; the string ones come from Builtin_table"},
+    ["middle/coercions.ml"] = {count = 21, why = "q269 and q283 (c): argument coercions by name"},
+    ["middle/ownership_freeze.ml"] = {count = 23, why = "q283 (c): string methods matched by name"},
+    ["middle/ownership_fresh.ml"] = {count = 26, why = "q283 (c): string methods matched by name"},
+    ["middle/ownership_handlings.ml"] = {count = 15, why = "q283 (c): string methods matched by name"},
+    ["middle/typing_walk.ml"] = {count = 15, why = "q269 and q283 (c): methods typed by name"},
+    ["wasm/lowering/lower.ml"] = {count = 12, why = "q283 (c): lower.ml's charCodeAt, indexOf and includes cases"},
+    ["wasm/lowering/lower_refusals.ml"] = {count = 9, why = "q283 (c): lower_refusals.ml's purity list"},
+    ["wasm/lowering/pass_reset.ml"] = {count = 1, why = "the array's slice of strings"},
+    ["wasm/lowering/value_records.ml"] = {count = 2, why = "the array's slice"},
+    ["wasm/string_methods.ml"] = {count = 29, why = "q283 (c): the wasm producers' routines keyed by name, not by Builtin_table's variant"},
+  }
+end
+
+function method_names()
+  local names = {}
+  for l in lines(read(oracles_wasm() .. "/method_inventory.txt")) do
+    local f = split(l, "\t")
+    if f[1] == "string" and #f >= 2 then
+      local name = f[2]
+      if ends_with(name, "()") then name = sub(name, 1, #name - 2) end
+      if re_find(name, "^[A-Za-z]+$") ~= nil then push(names, name) end
+    end
+  end
+  return names
+end
+
+function main()
+  local names = method_names()
+  if #names == 0 then fail(WHO .. ": no string method names in " .. oracles_wasm() .. "/method_inventory.txt") end
+  local pattern = "\"(" .. join(names, "|") .. ")\""
+  local held = allowed()
+  local moved = {}
+  local seen = {}
+  local files = 0
+  local total = 0
+  for folder in FOLDERS do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder) end
+    for path in sort(glob(folder .. "/**/*.ml")) do
+      if path ~= HOME then
+        files = files + 1
+        local text = read(path)
+        local count = 0
+        local m = re_find(text, pattern)
+        while m ~= nil do
+          count = count + 1
+          text = sub(text, m.at + #m.text)
+          m = re_find(text, pattern)
+        end
+        total = total + count
+        local entry = get(held, path, nil)
+        if count > 0 or entry ~= nil then
+          seen[path] = true
+          local want = entry ~= nil and entry.count or 0
+          if count ~= want then push(moved, path .. ": " .. count .. " string method names written as strings, " .. want .. " allowed") end
+        end
+      end
+    end
+  end
+  for path in sort(keys(held)) do
+    if not has_key(seen, path) then push(moved, path .. ": allowed, but no such file is read") end
+  end
+  if files == 0 then fail(WHO .. ": read no file") end
+  if #moved > 0 then
+    for l in moved do print(l) end
+    fail(WHO .. ": " .. #moved .. " file(s) moved (above): match a string method by Builtin_table.text_method, or lower the file's allowed count")
+  end
+  print("ok   builtin names lint: " .. files .. " files, " .. total .. " string method names written as strings, each allowed by its file (" .. #keys(held) .. " files, each with its reason)")
+end
+
+main()

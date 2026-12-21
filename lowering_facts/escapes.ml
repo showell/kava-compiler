@@ -513,7 +513,7 @@ and plain_value st u (e : expression) : int option =
     when not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
-  | Call { callee = Member { receiver; key = "charCodeAt" | "indexOf" | "includes" | "lastIndexOf"; _ }; arguments; _ } when not (is_heap_value facts e) ->
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key && not (is_heap_value facts e) ->
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None

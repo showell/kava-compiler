@@ -10,4 +10,6 @@ let of_method (key : string) : write option =
   | key when Option.is_some (Builtin_table.text_method_named key) -> Some { grows = Never; stores_arguments = false }
   | _ -> None
 
+let keeps_nothing (key : string) : bool = of_method key = Some { grows = Never; stores_arguments = false }
+
 let item_store : write = { grows = At_the_length; stores_arguments = true }

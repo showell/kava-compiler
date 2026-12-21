@@ -673,6 +673,10 @@ function main()
   -- over that list (quadratic, and allocating nothing, so no words check
   -- sees it), each short list allowed by name; about 1 s.
   lint("scan-in-walk lint", "scripts/scan_in_walk_lint.shale")
+  -- The builtin names lint (scripts/builtin_names_lint.shale): a string
+  -- method's name written as an OCaml string only in Builtin_table, each
+  -- other file's count held with its reason (q327); about 0.2 s.
+  lint("builtin names lint", "scripts/builtin_names_lint.shale")
   -- The product-purity lint (scripts/product_purity_lint.shale): code
   -- under x86/ and lowering_facts/ links only an allow-list of libraries
   -- and names no Sys, so binutils stays the checks' oracle, never the
