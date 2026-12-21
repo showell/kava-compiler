@@ -527,6 +527,18 @@ A `Math` function the library lacks (`hypot`, `asin`, `clz32`, ...) is refused a
 
 **`process.argv`: only items 2 on are the program's.** **[Status: Built]** `process.argv` is an array of strings, its items from 2 on the program's own arguments, in order, on every target. Items 0 and 1 are the host's and differ by target: node gives the node binary's path and the script's, the VM `node` and the program's name, and wasm the program's file name twice (WASI's argument 0). A program that reads them reads a fact of its host, not of itself. `Math.PI` and `Math.E` are numbers: a call of one is refused, ``arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call`` (`test/test_middle.ml`), by the arity rule in a program the type rules don't judge, and by the type rules, through the same text (`Coercions.parameters`), in one they do.
 
+### 2.20 Strings
+
+A string is UTF-16 code units, as in JavaScript (Steve, 2026-12-21: "yes, code units and ASCII-only case mapping with a stated stop"): `length`, `s[i]`, `charCodeAt` and every index count units. Kava's strings hold whole code points, so a string cut inside a surrogate pair stops (a `slice`, or `s[i]`, `charAt` or `at` of one half: `wasm/tests/string-queries-stop-char-at-pair.kava`); a half read as a number, by `charCodeAt` or `codePointAt`, is a number as in JavaScript.
+
+Reads are strict where JavaScript is soft (Steve, 2026-12-21: "we can have more strict semantics than JS, even for stuff that gets enforced at runtime"): `s[i]`, `charAt`, `at`, `charCodeAt` and `codePointAt` outside the string trap, ``kava: item read outside the string: `charAt` `` (`wasm/tests/string-queries-stop-*.kava`), where JavaScript answers `""`, `undefined` or NaN. `at` counts a negative index from the end.
+
+Their integer answers are `i32`s with a known range (Steve, 2026-12-21: "Let's not be sloppy with integer types"): a code unit 0 to 0xFFFF (`charCodeAt`), a code point 0 to 0x10FFFF (`codePointAt`), a position -1 to 2^29 - 25 (`indexOf`, `lastIndexOf`), and a string's `.length` 0 to 2^29 - 24, node's longest string. An array's `.length` stays an `i64`. The ranges reach the overflow checks, so `s.length - 12` and `c - 48` need none.
+
+Case mapping is ASCII only: `toUpperCase` or `toLowerCase` of a letter past ASCII stops (Unicode's tables maybe later).
+
+Each method's parameters, answer, role (a query, which reads, or a producer, which makes a string), stops and cost are one variant, `Builtin_table.text_method`; this section doesn't copy its list. **[Status: Built]** typing and wasm for every query, and wasm's producers are its `String_methods` names; x86 builds none yet (q283). The VM answers as node does, soft reads included.
+
 ## 3. Decided, not yet built
 
 Each item is decided and not yet built, or built in part, each part tagged. Where today's compiler or its oracles differ from a decision, the item says how, since a port written now should already follow the decision.

@@ -53,6 +53,13 @@ When a decision touches one of these, the call is already made.
   for now. As long as we clearly refuse things now, I don't mind gaps that
   are only theoretical in nature." And 12-18: "Kava must solve every problem
   JS solves, just not in every way JS solves it."
+- **Strings should be easy** (12-21): "If strings start getting convoluted,
+  step back immediately and look at types." The types come first: each
+  method's receiver, arguments, answer, role and stops are one closed
+  variant, Builtin_table.text_method, and a layer matches on it. Stop and
+  look at the types when a method is special-cased by name outside it, a
+  fix adds a flag or an option field, a second fix lands on the same
+  method, or a commit grows past its clump.
 - **Engaged, each real design decision is one short question with a strong
   lean;** away, decide and record where each lives. Language changes and
   anything hard to undo wait for Steve. Thoroughness over speed.
