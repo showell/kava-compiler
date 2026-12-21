@@ -23,7 +23,7 @@ trap	19	77	40	Remainder	i64
 trap	20	78	12	Overflow	i64
 trap	21	78	17	Overflow	i64
 trap	22	78	37	Remainder	i64
-trap	23	89	5	Stepped(Increment, Prefix)	i64
+trap	23	89	5	Stepped(Increment)	i64
 trap	24	97	55	Remainder	i64
 trap	25	98	55	Remainder	i64
 trap	26	99	39	Remainder	i64

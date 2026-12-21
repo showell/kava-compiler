@@ -70,7 +70,7 @@ and write (given : js_write) : write =
   | Update ({ fixity = Postfix; _ } as u) ->
     let prefix : js_write = Update { u with fixity = Prefix } in
     raise (Inside (u.position, Printf.sprintf "`%s` is a postfix step: write `%s`" (Expression_text.js_write_spelling given) (Expression_text.js_write_spelling prefix)))
-  | Update u -> Update { target = target u.target; step = u.step; fixity = u.fixity; position = u.position; operator_position = u.operator_position; span = u.span }
+  | Update u -> Update { target = target u.target; step = u.step; fixity = Prefix; position = u.position; operator_position = u.operator_position; span = u.span }
   | Destructure (assigned, value, site) ->
     let assigned = pattern assigned in
     Destructure (assigned, expression value, site)

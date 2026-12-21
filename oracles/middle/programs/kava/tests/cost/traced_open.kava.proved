@@ -3,19 +3,19 @@ traps	22
 trap	0	13	23	Compound("+=")	i64
 trap	1	24	23	Compound("+=")	i64
 trap	2	33	16	Divided	i64
-trap	3	35	34	Stepped(Increment, Prefix)	i64
+trap	3	35	34	Stepped(Increment)	i64
 trap	4	35	46	Indexed	-
 trap	5	35	39	Compound("+=")	i64
-trap	6	45	39	Stepped(Increment, Prefix)	i64
-trap	7	45	44	Stepped(Increment, Prefix)	i64
-trap	8	47	31	Stepped(Increment, Prefix)	i64
+trap	6	45	39	Stepped(Increment)	i64
+trap	7	45	44	Stepped(Increment)	i64
+trap	8	47	31	Stepped(Increment)	i64
 trap	9	47	43	Indexed	-
 trap	10	47	36	Compound("+=")	i64
-trap	11	57	35	Stepped(Increment, Prefix)	i32
-trap	12	57	40	Stepped(Increment, Prefix)	i32
+trap	11	57	35	Stepped(Increment)	i32
+trap	12	57	40	Stepped(Increment)	i32
 trap	13	67	10	Converted(i32)	i32
 trap	14	77	24	Compound("+=")	i64
-trap	15	88	33	Stepped(Increment, Prefix)	i64
+trap	15	88	33	Stepped(Increment)	i64
 trap	16	88	45	Indexed	-
 trap	17	88	38	Compound("+=")	i64
 trap	18	101	29	Overflow	i64

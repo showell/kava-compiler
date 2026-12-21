@@ -2,11 +2,11 @@ kava-proved 1
 traps	7
 trap	0	7	20	Remainder	i64
 trap	1	8	20	Remainder	i64
-trap	2	10	31	Stepped(Increment, Prefix)	i64
+trap	2	10	31	Stepped(Increment)	i64
 trap	3	11	17	Overflow	i64
 trap	4	11	21	Overflow	i64
 trap	5	11	14	Indexed	-
-trap	6	11	27	Stepped(Increment, Prefix)	i64
+trap	6	11	27	Stepped(Increment)	i64
 declared-fields	0
 bindings	9
 binding	0	6	15	Items(boolean)

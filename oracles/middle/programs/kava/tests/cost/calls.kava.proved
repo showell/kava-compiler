@@ -1,7 +1,7 @@
 kava-proved 1
 traps	7
-trap	0	14	21	Stepped(Increment, Prefix)	i64
-trap	1	27	31	Stepped(Increment, Prefix)	i64
+trap	0	14	21	Stepped(Increment)	i64
+trap	1	27	31	Stepped(Increment)	i64
 trap	2	27	43	Indexed	-
 trap	3	27	36	Compound("+=")	i64
 trap	4	37	23	Compound("+=")	i64

@@ -4,13 +4,13 @@ trap	0	12	28	Remainder	i64
 trap	1	13	14	Overflow	i64
 trap	2	18	47	Divided	i64
 trap	3	18	72	Remainder	i64
-trap	4	24	31	Stepped(Increment, Prefix)	i32
+trap	4	24	31	Stepped(Increment)	i32
 trap	5	24	52	Kept	i64
 trap	6	24	61	Remainder	i64
-trap	7	34	31	Stepped(Increment, Prefix)	i64
+trap	7	34	31	Stepped(Increment)	i64
 trap	8	34	50	Overflow	i64
-trap	9	41	31	Stepped(Increment, Prefix)	i64
-trap	10	57	32	Stepped(Increment, Prefix)	i64
+trap	9	41	31	Stepped(Increment)	i64
+trap	10	57	32	Stepped(Increment)	i64
 trap	11	57	53	Divided	i64
 trap	12	57	51	Overflow	i64
 declared-fields	0

@@ -1,31 +1,31 @@
 kava-proved 1
 traps	26
-trap	0	9	40	Stepped(Increment, Prefix)	i64
+trap	0	9	40	Stepped(Increment)	i64
 trap	1	10	25	Remainder	i64
 trap	2	11	32	Overflow	i64
-trap	3	11	52	Stepped(Increment, Prefix)	i64
-trap	4	11	61	Stepped(Increment, Prefix)	i64
+trap	3	11	52	Stepped(Increment)	i64
+trap	4	11	61	Stepped(Increment)	i64
 trap	5	25	23	Overflow	i64
-trap	6	25	43	Stepped(Increment, Prefix)	i64
-trap	7	25	48	Stepped(Increment, Prefix)	i64
-trap	8	36	31	Stepped(Increment, Prefix)	i64
-trap	9	38	36	Stepped(Increment, Prefix)	i64
-trap	10	38	41	Stepped(Increment, Prefix)	i64
-trap	11	50	40	Stepped(Increment, Prefix)	i64
+trap	6	25	43	Stepped(Increment)	i64
+trap	7	25	48	Stepped(Increment)	i64
+trap	8	36	31	Stepped(Increment)	i64
+trap	9	38	36	Stepped(Increment)	i64
+trap	10	38	41	Stepped(Increment)	i64
+trap	11	50	40	Stepped(Increment)	i64
 trap	12	51	30	Overflow	i64
 trap	13	51	25	Remainder	i64
 trap	14	52	32	Overflow	i64
-trap	15	52	52	Stepped(Increment, Prefix)	i64
-trap	16	52	61	Stepped(Increment, Prefix)	i64
+trap	15	52	52	Stepped(Increment)	i64
+trap	16	52	61	Stepped(Increment)	i64
 trap	17	78	20	Overflow	i64
-trap	18	79	31	Stepped(Increment, Prefix)	i64
-trap	19	79	36	Stepped(Increment, Prefix)	i64
+trap	18	79	31	Stepped(Increment)	i64
+trap	19	79	36	Stepped(Increment)	i64
 trap	20	89	31	Compound("+=")	i64
-trap	21	90	33	Stepped(Increment, Prefix)	i64
-trap	22	90	38	Stepped(Increment, Prefix)	i64
+trap	21	90	33	Stepped(Increment)	i64
+trap	22	90	38	Stepped(Increment)	i64
 trap	23	101	22	Remainder	i64
-trap	24	102	33	Stepped(Decrement, Prefix)	i64
-trap	25	102	38	Stepped(Increment, Prefix)	i64
+trap	24	102	33	Stepped(Decrement)	i64
+trap	25	102	38	Stepped(Increment)	i64
 declared-fields	0
 bindings	43
 binding	0	6	20	Items(boolean)

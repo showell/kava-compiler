@@ -6,7 +6,6 @@ let integer_text : Kava_integers.integer_type -> string = function I32 -> "i32" 
 
 let step_text : Ast.step -> string = function Increment -> "Increment" | Decrement -> "Decrement"
 
-let fixity_text : Ast.fixity -> string = function Prefix -> "Prefix" | Postfix -> "Postfix"
 
 let compound_text : Trap.compound_operator -> string = function
   | Add_assign -> "+="
@@ -24,7 +23,7 @@ let trap_text (trap : Trap.t) =
         | Remainder -> "Remainder"
         | Negated -> "Negated"
         | Compound operator -> Reader_lines.tagged "Compound" [ Reader_lines.quoted (compound_text operator) ]
-        | Stepped (step, fixity) -> Reader_lines.tagged "Stepped" [ step_text step; fixity_text fixity ]
+        | Stepped step -> Reader_lines.tagged "Stepped" [ step_text step ]
         | Divided -> "Divided"
         | Floored -> "Floored"
         | Converted -> Reader_lines.tagged "Converted" [ integer_text integer_type ]

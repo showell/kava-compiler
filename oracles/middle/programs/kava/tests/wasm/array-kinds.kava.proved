@@ -3,7 +3,7 @@ traps	6
 trap	0	6	36	Indexed	-
 trap	1	12	23	Indexed	-
 trap	2	13	36	Indexed	-
-trap	3	15	29	Stepped(Increment, Prefix)	i32
+trap	3	15	29	Stepped(Increment)	i32
 trap	4	15	47	Kept	number
 trap	5	16	40	Indexed	-
 declared-fields	0

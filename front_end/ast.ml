@@ -4,8 +4,6 @@ type logical_operator = And | Or | Nullish
 
 type assignment_operator = Set | Combine of binary_operator | Logically of logical_operator
 
-type fixity = Prefix | Postfix
-
 type form = Ordinary | Makes_instances | Method
 
 type function_number = int
@@ -24,9 +22,11 @@ type span = { start_offset : int; end_offset : int }
 
 type 'w source_expression = Number of float * Lexer.spelling * Lexer.source_position | Text of string | Template of string list * 'w source_expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of 'w source_element list * Lexer.source_position | Object_lit of 'w source_object_part list * Lexer.source_position | Unary of { operator : unary_operator; operand : 'w source_expression; position : Lexer.source_position; span : span } | Binary of { operator : binary_operator; left : 'w source_expression; right : 'w source_expression; position : Lexer.source_position; span : span } | Logical of logical_operator * 'w source_expression * 'w source_expression | Conditional of 'w source_expression * 'w source_expression * 'w source_expression | Written of 'w | Member of { receiver : 'w source_expression; key : string; position : Lexer.source_position; span : span } | Index of { receiver : 'w source_expression; key : 'w source_expression; position : Lexer.source_position; span : span } | Call of { callee : 'w source_expression; arguments : 'w source_element list; position : Lexer.source_position; span : span } | Optional_member of { receiver : 'w source_expression; key : string; position : Lexer.source_position; span : span } | Optional_index of { receiver : 'w source_expression; key : 'w source_expression; position : Lexer.source_position; span : span } | Optional_call of { callee : 'w source_expression; arguments : 'w source_element list; position : Lexer.source_position; span : span } | Chain of 'w source_expression | Function of 'w source_function_definition | New of 'w source_expression * 'w source_element list * Lexer.source_position | Instance of string list * 'w source_expression | Instance_of of 'w source_expression * 'w source_expression * string * Lexer.source_position
 
-and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Update of { target : 'w source_target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Destructure of 'w source_pattern * 'w source_expression * Lexer.source_position
+and 'w source_write = Assign of { target : 'w source_target; operator : assignment_operator; value : 'w source_expression; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Update of { target : 'w source_target; step : step; fixity : 'w fixity; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Destructure of 'w source_pattern * 'w source_expression * Lexer.source_position
 
 and js = Nested of js source_write [@@unboxed]
+
+and _ fixity = Prefix : 'w fixity | Postfix : js fixity
 
 and 'w source_element = Single of 'w source_expression | Spread of 'w source_expression * Lexer.source_position
 

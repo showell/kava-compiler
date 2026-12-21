@@ -4,7 +4,7 @@ trap	0	38	3	Compound("+=")	i64
 trap	1	39	12	Overflow	i64
 trap	2	46	35	Overflow	i64
 trap	3	51	12	Overflow	i64
-trap	4	71	3	Stepped(Increment, Prefix)	i64
+trap	4	71	3	Stepped(Increment)	i64
 trap	5	83	21	Indexed	-
 trap	6	83	28	Indexed	-
 trap	7	83	25	Overflow	i64

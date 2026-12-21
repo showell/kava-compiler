@@ -1,7 +1,7 @@
 kava-proved 1
 traps	16
-trap	0	6	37	Stepped(Increment, Prefix)	i32
-trap	1	7	32	Stepped(Increment, Prefix)	i32
+trap	0	6	37	Stepped(Increment)	i32
+trap	1	7	32	Stepped(Increment)	i32
 trap	2	9	11	Overflow	i32
 trap	3	10	12	Overflow	i32
 trap	4	10	17	Remainder	i32
@@ -9,9 +9,9 @@ trap	5	11	16	Overflow	i32
 trap	6	11	5	Compound("+=")	i32
 trap	7	18	9	Overflow	i32
 trap	8	18	13	Overflow	i32
-trap	9	19	3	Stepped(Increment, Prefix)	i32
+trap	9	19	3	Stepped(Increment)	i32
 trap	10	25	3	Compound("-=")	i32
-trap	11	29	30	Stepped(Increment, Prefix)	i32
+trap	11	29	30	Stepped(Increment)	i32
 trap	12	30	9	Remainder	i32
 trap	13	30	24	Remainder	i32
 trap	14	31	23	Compound("+=")	i32

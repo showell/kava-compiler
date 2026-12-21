@@ -1,8 +1,8 @@
 kava-proved 1
 traps	3
-trap	0	20	7	Stepped(Increment, Prefix)	i64
+trap	0	20	7	Stepped(Increment)	i64
 trap	1	24	44	Compound("-=")	i64
-trap	2	24	59	Stepped(Increment, Prefix)	i64
+trap	2	24	59	Stepped(Increment)	i64
 declared-fields	0
 bindings	9
 binding	0	9	15	Items(string)

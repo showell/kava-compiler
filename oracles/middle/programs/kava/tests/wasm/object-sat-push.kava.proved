@@ -1,19 +1,19 @@
 kava-proved 1
 traps	52
 trap	0	10	33	Overflow	i32
-trap	1	15	31	Stepped(Increment, Prefix)	i32
+trap	1	15	31	Stepped(Increment)	i32
 trap	2	24	27	Overflow	i32
 trap	3	24	41	Overflow	i32
 trap	4	25	25	Converted(i32)	i32
 trap	5	28	34	Overflow	i32
-trap	6	28	39	Stepped(Increment, Prefix)	i32
+trap	6	28	39	Stepped(Increment)	i32
 trap	7	28	72	Overflow	i32
 trap	8	29	44	Overflow	i32
 trap	9	29	34	Overflow	i32
-trap	10	29	50	Stepped(Increment, Prefix)	i32
+trap	10	29	50	Stepped(Increment)	i32
 trap	11	29	83	Overflow	i32
 trap	12	31	34	Overflow	i32
-trap	13	31	44	Stepped(Increment, Prefix)	i32
+trap	13	31	44	Stepped(Increment)	i32
 trap	14	33	5	Stored	-
 trap	15	34	5	Stored	-
 trap	16	36	38	Overflow	i32
@@ -26,16 +26,16 @@ trap	22	39	3	Stored	-
 trap	23	42	16	Overflow	i32
 trap	24	42	21	Overflow	i32
 trap	25	42	27	Remainder	i32
-trap	26	46	36	Stepped(Increment, Prefix)	i32
+trap	26	46	36	Stepped(Increment)	i32
 trap	27	46	67	Remainder	i32
 trap	28	46	60	Overflow	i32
 trap	29	46	47	Divided	i32
-trap	30	54	31	Stepped(Increment, Prefix)	i32
-trap	31	56	36	Stepped(Increment, Prefix)	i32
+trap	30	54	31	Stepped(Increment)	i32
+trap	31	56	36	Stepped(Increment)	i32
 trap	32	57	7	Stored	-
 trap	33	58	7	Stored	-
 trap	34	59	7	Stored	-
-trap	35	61	36	Stepped(Increment, Prefix)	i32
+trap	35	61	36	Stepped(Increment)	i32
 trap	36	63	42	Remainder	i32
 trap	37	64	72	Overflow	i32
 trap	38	64	36	Stored	-

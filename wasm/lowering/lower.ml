@@ -1834,17 +1834,14 @@ and write_value ctx (w : write) : Value_kind.t option =
         known ctx ~kind:field stored;
         add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
         Some field
-    | Update { target = To_member (receiver, key); step; fixity; position; _ } when is_scalar_receiver ctx receiver ->
+    | Update { target = To_member (receiver, key); step; fixity = Prefix; position; _ } when is_scalar_receiver ctx receiver ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
         let operator = match step with Increment -> Add | Decrement -> Subtract in
         let l, field = scalar_field ctx receiver key in
         local_get ctx l;
-        let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
         known ctx ~kind:field (Number (1.0, Lexer.Integer, position));
         binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
-        (match before with
-         | Some b -> local_set ctx l; local_get ctx b
-         | None -> add ctx (Wasm_instr.Local_tee (Local_index.of_int l)));
+        add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
         Some field
     | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } when is_scalar_receiver ctx receiver ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
@@ -1891,16 +1888,16 @@ and write_value ctx (w : write) : Value_kind.t option =
         Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;
         local_get ctx x;
         Some field
-    | Update { target = To_member (receiver, key); step; fixity; position; _ } ->
+    | Update { target = To_member (receiver, key); step; fixity = Prefix; position; _ } ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
         let operator = match step with Increment -> Add | Decrement -> Subtract in
-        let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in
+        let after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in
         let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
-        local_get ctx (match fixity with Postfix -> before | Prefix -> after);
+        local_get ctx after;
         Some field
     | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-        let _, after = field_combined ~site:w ctx ~receiver ~key operator right ~position ~is_wanted in
+        let after = field_combined ~site:w ctx ~receiver ~key operator right ~position ~is_wanted in
         local_get ctx after;
         Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
     | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
@@ -1956,7 +1953,7 @@ and field_combined ?site ctx ~receiver ~key operator right ~position ~is_wanted 
   field_stored ctx field ~offset;
   if is_counted then begin local_get ctx current; text_dropped ctx end;
   if is_held then begin local_get ctx before; text_dropped ctx end;
-  (before, after)
+  after
 
 and item_value ctx kind v =
   known ctx ~kind:(item_kind kind) v;

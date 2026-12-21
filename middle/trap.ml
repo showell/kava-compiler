@@ -7,7 +7,7 @@ type integer_operation =
   | Remainder
   | Negated
   | Compound of compound_operator
-  | Stepped of Ast.step * Ast.fixity
+  | Stepped of Ast.step
   | Divided
   | Floored
   | Converted

@@ -9,15 +9,15 @@ trap	5	29	12	Remainder	i64
 trap	6	32	10	Divided	i64
 trap	7	35	12	Remainder	i64
 trap	8	38	10	Divided	i64
-trap	9	42	31	Stepped(Increment, Prefix)	i64
+trap	9	42	31	Stepped(Increment)	i64
 trap	10	42	55	Remainder	i64
 trap	11	42	50	Overflow	i64
 trap	12	46	10	Divided	i32
-trap	13	52	31	Stepped(Increment, Prefix)	i64
+trap	13	52	31	Stepped(Increment)	i64
 trap	14	52	53	Divided	i64
 trap	15	52	68	Remainder	i64
 trap	16	52	50	Overflow	i64
-trap	17	57	31	Stepped(Increment, Prefix)	i64
+trap	17	57	31	Stepped(Increment)	i64
 trap	18	58	16	Remainder	i64
 trap	19	58	32	Remainder	i64
 trap	20	58	57	Remainder	i64

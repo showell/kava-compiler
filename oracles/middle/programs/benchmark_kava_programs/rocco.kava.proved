@@ -3,30 +3,30 @@ traps	39
 trap	0	131	16	Overflow	i64
 trap	1	131	25	Remainder	i64
 trap	2	136	10	Kept	number
-trap	3	159	35	Stepped(Increment, Prefix)	i64
+trap	3	159	35	Stepped(Increment)	i64
 trap	4	167	22	Indexed	-
 trap	5	167	48	Overflow	i64
 trap	6	167	41	Indexed	-
 trap	7	167	71	Overflow	i64
 trap	8	167	64	Indexed	-
-trap	9	176	35	Stepped(Increment, Prefix)	i64
-trap	10	188	40	Stepped(Increment, Prefix)	i64
-trap	11	230	35	Stepped(Increment, Prefix)	i64
+trap	9	176	35	Stepped(Increment)	i64
+trap	10	188	40	Stepped(Increment)	i64
+trap	11	230	35	Stepped(Increment)	i64
 trap	12	231	35	Indexed	-
 trap	13	231	56	Indexed	-
 trap	14	231	5	Stored	-
 trap	15	233	33	Indexed	-
 trap	16	233	3	Stored	-
-trap	17	234	35	Stepped(Increment, Prefix)	i64
+trap	17	234	35	Stepped(Increment)	i64
 trap	18	235	52	Overflow	i64
 trap	19	235	41	Divided	i64
 trap	20	235	40	Indexed	-
 trap	21	235	73	Indexed	-
 trap	22	235	5	Stored	-
-trap	23	237	35	Stepped(Increment, Prefix)	i64
+trap	23	237	35	Stepped(Increment)	i64
 trap	24	238	53	Indexed	-
 trap	25	238	73	Indexed	-
-trap	26	241	36	Stepped(Increment, Prefix)	i64
+trap	26	241	36	Stepped(Increment)	i64
 trap	27	242	56	Remainder	i64
 trap	28	242	53	Indexed	-
 trap	29	242	83	Indexed	-
@@ -34,10 +34,10 @@ trap	30	254	34	Overflow	i64
 trap	31	254	72	Overflow	i64
 trap	32	254	69	Indexed	-
 trap	33	254	44	Converted(i64)	i64
-trap	34	270	35	Stepped(Increment, Prefix)	i64
+trap	34	270	35	Stepped(Increment)	i64
 trap	35	271	40	Indexed	-
 trap	36	272	40	Indexed	-
-trap	37	275	36	Stepped(Increment, Prefix)	i64
+trap	37	275	36	Stepped(Increment)	i64
 trap	38	279	25	Converted(i64)	i64
 declared-fields	0
 bindings	89

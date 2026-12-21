@@ -8,16 +8,16 @@ trap	4	27	21	Kept	number
 trap	5	27	35	Kept	number
 trap	6	30	21	Kept	number
 trap	7	30	38	Kept	number
-trap	8	33	30	Stepped(Increment, Prefix)	i32
+trap	8	33	30	Stepped(Increment)	i32
 trap	9	33	60	Overflow	i32
 trap	10	33	49	Overflow	i32
-trap	11	36	30	Stepped(Increment, Prefix)	i32
+trap	11	36	30	Stepped(Increment)	i32
 trap	12	36	64	Overflow	i32
-trap	13	39	29	Stepped(Increment, Prefix)	i32
+trap	13	39	29	Stepped(Increment)	i32
 trap	14	39	57	Kept	number
-trap	15	42	30	Stepped(Increment, Prefix)	i32
+trap	15	42	30	Stepped(Increment)	i32
 trap	16	43	44	Kept	number
-trap	17	46	38	Stepped(Increment, Prefix)	i32
+trap	17	46	38	Stepped(Increment)	i32
 declared-fields	0
 bindings	20
 binding	0	12	17	i32

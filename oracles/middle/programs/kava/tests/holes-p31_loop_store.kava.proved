@@ -1,6 +1,6 @@
 kava-proved 1
 traps	3
-trap	0	3	32	Stepped(Decrement, Prefix)	i64
+trap	0	3	32	Stepped(Decrement)	i64
 trap	1	3	37	Stored	-
 trap	2	4	20	Indexed	-
 declared-fields	0

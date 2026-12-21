@@ -1,6 +1,6 @@
 kava-proved 1
 traps	1
-trap	0	10	23	Stepped(Increment, Prefix)	i64
+trap	0	10	23	Stepped(Increment)	i64
 declared-fields	0
 bindings	4
 binding	0	4	12	Record([("length", i64)])

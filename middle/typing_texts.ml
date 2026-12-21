@@ -618,9 +618,7 @@ let store_index_refusal ~written ~key =
 let item_changed_refusal ~written array =
   "`" ^ written ^ "` is changed from its old value, an item of a " ^ name array ^ ", which may be `undefined`: write it a new value: `" ^ written ^ " = <a value>`"
 
-let stepped_text (step : Ast.step) (fixity : Ast.fixity) target =
-  let operator = match step with Increment -> "++" | Decrement -> "--" in
-  match fixity with Prefix -> operator ^ target | Postfix -> target ^ operator
+let stepped_text (step : Ast.step) target = (match step with Increment -> "++" | Decrement -> "--") ^ target
 
 let unknown_collection_method_refusal ~text ~method_name ~owner ~known =
   "`" ^ text ^ "`: `" ^ method_name ^ "` on a " ^ name owner ^ ", with these arguments, isn't among the methods the type rules know: " ^ known

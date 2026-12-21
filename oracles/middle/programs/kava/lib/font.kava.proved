@@ -1,7 +1,7 @@
 kava-proved 1
 traps	108
 trap	0	62	17	Divided	i64
-trap	1	64	30	Stepped(Increment, Prefix)	i64
+trap	1	64	30	Stepped(Increment)	i64
 trap	2	65	20	Overflow	i64
 trap	3	65	38	Overflow	i64
 trap	4	66	16	Overflow	i64
@@ -14,11 +14,11 @@ trap	10	66	43	Indexed	-
 trap	11	66	59	Overflow	i64
 trap	12	66	63	Overflow	i64
 trap	13	66	56	Indexed	-
-trap	14	74	34	Stepped(Increment, Prefix)	i64
+trap	14	74	34	Stepped(Increment)	i64
 trap	15	74	52	Indexed	-
 trap	16	83	17	Divided	i64
 trap	17	84	17	Divided	i64
-trap	18	87	30	Stepped(Increment, Prefix)	i64
+trap	18	87	30	Stepped(Increment)	i64
 trap	19	88	14	Overflow	i64
 trap	20	88	11	Indexed	-
 trap	21	88	28	Overflow	i64
@@ -28,7 +28,7 @@ trap	24	90	25	Indexed	-
 trap	25	91	28	Overflow	i64
 trap	26	91	35	Overflow	i64
 trap	27	91	25	Indexed	-
-trap	28	94	30	Stepped(Increment, Prefix)	i64
+trap	28	94	30	Stepped(Increment)	i64
 trap	29	95	20	Overflow	i64
 trap	30	95	38	Overflow	i64
 trap	31	96	32	Overflow	i64
@@ -41,13 +41,13 @@ trap	37	98	29	Indexed	-
 trap	38	99	32	Overflow	i64
 trap	39	99	36	Overflow	i64
 trap	40	99	29	Indexed	-
-trap	41	111	34	Stepped(Increment, Prefix)	i64
+trap	41	111	34	Stepped(Increment)	i64
 trap	42	111	60	Overflow	i64
 trap	43	111	57	Indexed	-
 trap	44	111	86	Overflow	i64
 trap	45	111	90	Overflow	i64
 trap	46	111	83	Indexed	-
-trap	47	114	31	Stepped(Increment, Prefix)	i64
+trap	47	114	31	Stepped(Increment)	i64
 trap	48	115	31	Overflow	i64
 trap	49	115	39	Remainder	i64
 trap	50	115	35	Overflow	i64
@@ -60,7 +60,7 @@ trap	56	117	19	Overflow	i64
 trap	57	117	23	Overflow	i64
 trap	58	117	16	Indexed	-
 trap	59	121	25	Overflow	i64
-trap	60	121	37	Stepped(Increment, Prefix)	i64
+trap	60	121	37	Stepped(Increment)	i64
 trap	61	121	63	Overflow	i64
 trap	62	121	60	Indexed	-
 trap	63	121	89	Overflow	i64
@@ -72,14 +72,14 @@ trap	68	141	21	Indexed	-
 trap	69	150	20	Overflow	i64
 trap	70	151	35	Indexed	-
 trap	71	151	65	Indexed	-
-trap	72	151	86	Stepped(Increment, Prefix)	i64
+trap	72	151	86	Stepped(Increment)	i64
 trap	73	152	45	Overflow	i64
 trap	74	153	12	Overflow	i64
 trap	75	153	16	Overflow	i64
 trap	76	153	21	Remainder	i64
 trap	77	154	11	Indexed	-
 trap	78	245	33	Overflow	i32
-trap	79	246	46	Stepped(Increment, Prefix)	i64
+trap	79	246	46	Stepped(Increment)	i64
 trap	80	247	17	Indexed	-
 trap	81	264	51	Indexed	-
 trap	82	264	43	Indexed	-
@@ -90,10 +90,10 @@ trap	86	274	41	Overflow	i64
 trap	87	274	37	Indexed	-
 trap	88	274	22	Converted(i64)	i64
 trap	89	275	19	Overflow	i64
-trap	90	276	35	Stepped(Increment, Prefix)	i64
+trap	90	276	35	Stepped(Increment)	i64
 trap	91	277	34	Indexed	-
 trap	92	277	19	Converted(i64)	i64
-trap	93	279	32	Stepped(Increment, Prefix)	i64
+trap	93	279	32	Stepped(Increment)	i64
 trap	94	280	36	Overflow	i64
 trap	95	280	44	Overflow	i64
 trap	96	280	40	Overflow	i64
@@ -106,7 +106,7 @@ trap	102	286	15	Overflow	i64
 trap	103	286	11	Overflow	i64
 trap	104	286	4	Compound("+=")	i64
 trap	105	288	19	Indexed	-
-trap	106	295	40	Stepped(Increment, Prefix)	i64
+trap	106	295	40	Stepped(Increment)	i64
 trap	107	295	54	Converted(i32)	i32
 declared-fields	0
 bindings	90

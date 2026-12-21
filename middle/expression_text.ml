@@ -46,7 +46,8 @@ let operator_spelling : Ast.binary_operator -> string = function
 
 type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
 
-let write_pieces (w : 'w Ast.source_write) : 'w piece list =
+let write_pieces : type w. w Ast.source_write -> w piece list =
+ fun w ->
   match w with
   | Assign { target; operator; value; _ } ->
     [ Target target;

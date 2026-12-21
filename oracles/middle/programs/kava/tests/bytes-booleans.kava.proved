@@ -1,16 +1,16 @@
 kava-proved 1
 traps	18
-trap	0	10	31	Stepped(Increment, Prefix)	i64
+trap	0	10	31	Stepped(Increment)	i64
 trap	1	10	49	Remainder	i64
-trap	2	16	31	Stepped(Increment, Prefix)	i64
+trap	2	16	31	Stepped(Increment)	i64
 trap	3	17	14	Indexed	-
-trap	4	17	19	Stepped(Increment, Prefix)	i64
+trap	4	17	19	Stepped(Increment)	i64
 trap	5	23	26	Overflow	i64
-trap	6	23	46	Stepped(Increment, Prefix)	i64
+trap	6	23	46	Stepped(Increment)	i64
 trap	7	24	14	Indexed	-
 trap	8	24	30	Overflow	i64
 trap	9	24	27	Indexed	-
-trap	10	24	36	Stepped(Increment, Prefix)	i64
+trap	10	24	36	Stepped(Increment)	i64
 trap	11	32	51	Indexed	-
 trap	12	32	61	Indexed	-
 trap	13	32	71	Indexed	-

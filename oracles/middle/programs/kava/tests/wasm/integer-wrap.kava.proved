@@ -2,9 +2,9 @@ kava-proved 1
 traps	8
 trap	0	10	41	Wrapped	i32
 trap	1	19	48	Floored	i32
-trap	2	20	5	Stepped(Increment, Prefix)	i64
-trap	3	22	3	Stepped(Increment, Prefix)	i64
-trap	4	26	32	Stepped(Increment, Prefix)	i32
+trap	2	20	5	Stepped(Increment)	i64
+trap	3	22	3	Stepped(Increment)	i64
+trap	4	26	32	Stepped(Increment)	i32
 trap	5	26	49	Kept	number
 trap	6	26	68	Kept	number
 trap	7	26	41	Wrapped	i32

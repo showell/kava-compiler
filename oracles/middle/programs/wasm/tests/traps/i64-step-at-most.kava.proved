@@ -1,6 +1,6 @@
 kava-proved 1
 traps	1
-trap	0	4	60	Stepped(Increment, Prefix)	i64
+trap	0	4	60	Stepped(Increment)	i64
 declared-fields	0
 bindings	1
 binding	0	4	10	i64

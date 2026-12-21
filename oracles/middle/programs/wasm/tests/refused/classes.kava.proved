@@ -7,7 +7,7 @@ trap	3	34	5	Compound("-=")	i32
 trap	4	35	5	Compound("+=")	i32
 trap	5	52	30	Overflow	i64
 trap	6	52	39	Remainder	i64
-trap	7	74	31	Stepped(Increment, Prefix)	i32
+trap	7	74	31	Stepped(Increment)	i32
 trap	8	74	51	Overflow	i64
 trap	9	74	63	Remainder	i64
 declared-fields	7

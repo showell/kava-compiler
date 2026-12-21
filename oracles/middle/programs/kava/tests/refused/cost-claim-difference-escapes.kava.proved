@@ -1,7 +1,7 @@
 kava-proved 1
 traps	2
-trap	0	6	37	Stepped(Increment, Prefix)	i32
-trap	1	6	42	Stepped(Increment, Prefix)	i32
+trap	0	6	37	Stepped(Increment)	i32
+trap	1	6	42	Stepped(Increment)	i32
 declared-fields	0
 bindings	5
 binding	0	2	5	Items(Items(i32))

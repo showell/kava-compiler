@@ -1,20 +1,20 @@
 kava-proved 1
 traps	15
-trap	0	6	31	Stepped(Increment, Prefix)	i64
+trap	0	6	31	Stepped(Increment)	i64
 trap	1	7	14	Indexed	-
-trap	2	7	19	Stepped(Increment, Prefix)	i64
+trap	2	7	19	Stepped(Increment)	i64
 trap	3	8	28	Overflow	i64
 trap	4	8	14	Indexed	-
-trap	5	8	34	Stepped(Increment, Prefix)	i64
+trap	5	8	34	Stepped(Increment)	i64
 trap	6	10	28	Overflow	i64
 trap	7	10	14	Indexed	-
-trap	8	10	34	Stepped(Increment, Prefix)	i64
+trap	8	10	34	Stepped(Increment)	i64
 trap	9	11	14	Indexed	-
-trap	10	11	29	Stepped(Increment, Prefix)	i64
+trap	10	11	29	Stepped(Increment)	i64
 trap	11	16	23	Overflow	i64
-trap	12	20	32	Stepped(Increment, Prefix)	i64
+trap	12	20	32	Stepped(Increment)	i64
 trap	13	21	14	Indexed	-
-trap	14	21	19	Stepped(Increment, Prefix)	i64
+trap	14	21	19	Stepped(Increment)	i64
 declared-fields	0
 bindings	9
 binding	0	4	16	Items(boolean)

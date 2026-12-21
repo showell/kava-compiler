@@ -6,7 +6,7 @@ trap	2	13	16	Overflow	i32
 trap	3	13	12	Overflow	i32
 trap	4	16	16	Overflow	i64
 trap	5	16	12	Overflow	i64
-trap	6	28	30	Stepped(Increment, Prefix)	i32
+trap	6	28	30	Stepped(Increment)	i32
 trap	7	28	39	Kept	number
 declared-fields	0
 bindings	15

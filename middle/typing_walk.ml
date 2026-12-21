@@ -343,7 +343,7 @@ and written (state : State.t) (w : Ast.write) : known =
   let known =
     match w with
     | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
-    | Update { target; step; fixity; position; operator_position; span } -> update state ~target ~step ~fixity ~at:position ~operator_at:operator_position ~span
+    | Update { target; step; fixity = Prefix; position; operator_position; span } -> update state ~target ~step ~at:position ~operator_at:operator_position ~span
     | Destructure (pattern, value, destructured_at) -> (
       let value_known = free state value in
       List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Effect w ]);
@@ -1120,8 +1120,8 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
          match Trap.compound_assignment combined with
          | Some compound -> State.add_trap state ~at:assigned_at ~span:assigned_span ~operator:operator_at ~operation:(Integer_trap (Compound compound, integer_type))
          | None -> invalid_arg "Typing_walk.settled: a compound operator with no trap")
-       | `Step (step, fixity, stepped_at, operator_at, stepped_span) ->
-         State.add_trap state ~at:stepped_at ~span:stepped_span ~operator:operator_at ~operation:(Integer_trap (Stepped (step, fixity), integer_type))
+       | `Step (step, stepped_at, operator_at, stepped_span) ->
+         State.add_trap state ~at:stepped_at ~span:stepped_span ~operator:operator_at ~operation:(Integer_trap (Stepped step, integer_type))
        | `Untrapped -> ());
       Declared shape
     | _ -> made shape
@@ -1192,15 +1192,15 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
   | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Assigned (operator, value)) ~at ~operator_at ~span
   | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Assigned (operator, value)) ~at
 
-and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_at ~span =
+and update (state : State.t) ~(target : Ast.target) ~step ~at ~operator_at ~span =
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     state.narrowed <- Typing_narrowing.killed state.narrowed variable;
     let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
     let read = name_operand state ~local ~slot ~name_at in
-    let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, fixity, at, operator_at, edits_span span)) in
-    let stepped_text = Typing_texts.stepped_text step fixity (Expression_text.target_spelling target) in
+    let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, at, operator_at, edits_span span)) in
+    let stepped_text = Typing_texts.stepped_text step (Expression_text.target_spelling target) in
     match State.write_rule (State.variable_binding state variable) with
     | `Held shape | `Inferred shape ->
       if Typing_shapes.is_numeric shape then ignore (stepped (Want shape)) else State.refused state at (Typing_texts.step_refusal ~text:stepped_text ~local shape);
@@ -1209,8 +1209,8 @@ and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_
     | `Free -> stepped Free
     | `Unwritable -> unknown (Named local) Typeless)
   | To_name (local, _, _) -> unknown (Named local) Declared_nowhere
-  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Step (step, fixity)) ~at ~operator_at ~span
-  | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Step (step, fixity)) ~at
+  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Step step) ~at ~operator_at ~span
+  | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Step step) ~at
 
 and walked_end (state : State.t) walk =
   let moves = state.here_moves in
@@ -1351,13 +1351,13 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
   | `Assigned (_, value) ->
     place_held ~is_key_place:false state ~code:value ~place ~shape:field;
     Declared field
-  | `Step (step, fixity) ->
+  | `Step step ->
     if Typing_shapes.is_numeric field then begin
       implied_read ();
       let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
       ignore
         (binary state ~operator ~left:field_operand ~right:Step_one ~at ~span ~want:(Want field)
-           ~trap:(`Step (step, fixity, at, operator_at, edits_span span)))
+           ~trap:(`Step (step, at, operator_at, edits_span span)))
     end
     else State.refused state at (Typing_texts.stepped_field_refusal ~written field);
     Declared field

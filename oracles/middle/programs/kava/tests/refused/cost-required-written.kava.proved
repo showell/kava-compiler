@@ -1,9 +1,9 @@
 kava-proved 1
 traps	5
-trap	0	4	31	Stepped(Increment, Prefix)	i32
-trap	1	4	36	Stepped(Increment, Prefix)	i32
+trap	0	4	31	Stepped(Increment)	i32
+trap	1	4	36	Stepped(Increment)	i32
 trap	2	13	9	Overflow	i32
-trap	3	15	31	Stepped(Increment, Prefix)	i32
+trap	3	15	31	Stepped(Increment)	i32
 trap	4	15	36	Compound("+=")	i32
 declared-fields	0
 bindings	7

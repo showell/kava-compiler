@@ -1,9 +1,9 @@
 kava-proved 1
 traps	4
 trap	0	12	26	Overflow	i32
-trap	1	16	31	Stepped(Increment, Prefix)	i32
+trap	1	16	31	Stepped(Increment)	i32
 trap	2	24	32	Overflow	i32
-trap	3	33	29	Stepped(Increment, Prefix)	i32
+trap	3	33	29	Stepped(Increment)	i32
 declared-fields	0
 bindings	14
 binding	0	4	16	string
