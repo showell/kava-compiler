@@ -95,7 +95,7 @@ wasm/tests/argv-one.kava	compiled
 wasm/tests/argv-several.kava	refused	band	8:43	a comparison of arrays, records, Maps or Sets (their identity)
 wasm/tests/array-edges.kava	refused	x86	23:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/array-empty-typed.kava	compiled
-wasm/tests/array-fill-length-trap.kava	refused	band	4:32	a call of the method fill
+wasm/tests/array-fill-length-trap.kava	refused	band	5:32	a call of the method fill
 wasm/tests/array-fill.kava	refused	band	6:32	a call of the method fill
 wasm/tests/array-loops-nested.kava	refused	band	6:37	an item of something other than an array
 wasm/tests/array-methods.kava	refused	band	35:11	an array literal with a spread
@@ -158,7 +158,7 @@ wasm/tests/map-basics.kava	refused	band	9:31	an expression other than an integer
 wasm/tests/map-churn.kava	refused	band	6:28	an expression other than an integer's or a boolean's
 wasm/tests/map-delete-growth.kava	refused	band	5:31	an expression other than an integer's or a boolean's
 wasm/tests/map-get-missing-chained.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/map-get-missing-inlined.kava	refused	band	4:15	a call of the method get
+wasm/tests/map-get-missing-inlined.kava	refused	band	5:15	a call of the method get
 wasm/tests/map-memory-drop.kava	refused	band	6:28	an expression other than an integer's or a boolean's
 wasm/tests/map-number-values.kava	refused	band	8:36	an expression other than an integer's or a boolean's
 wasm/tests/map-set-value-order.kava	refused	band	5:42	a call of the method set
@@ -213,18 +213,18 @@ wasm/tests/set-walk-live-string.kava	refused	band	4:26	an expression other than 
 wasm/tests/short-circuit.kava	compiled
 wasm/tests/sort-comparators.kava	refused	band	23:10	a call of the method sort
 wasm/tests/sort-scratch-poison.kava	refused	band	6:8	a call of the method sort
-wasm/tests/sort-trap-merge.kava	refused	band	8:8	a call of the method sort
-wasm/tests/sort-trap-short.kava	refused	band	7:8	a call of the method sort
+wasm/tests/sort-trap-merge.kava	refused	band	9:8	a call of the method sort
+wasm/tests/sort-trap-short.kava	refused	band	8:8	a call of the method sort
 wasm/tests/split-hole-a.kava	refused	band	10:49	a call of the method split
 wasm/tests/split-hole-c.kava	refused	band	9:47	a call of the method split
 wasm/tests/string-joins.kava	compiled
-wasm/tests/string-methods-stop-case.kava	refused	band	3:29	a call of the method toUpperCase
-wasm/tests/string-methods-stop-repeat-fraction.kava	refused	band	2:23	a call of the method repeat
-wasm/tests/string-methods-stop-repeat.kava	refused	band	3:23	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	4:32	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	3:32	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all.kava	refused	band	4:28	a call of the method replaceAll
-wasm/tests/string-methods-stop-split.kava	refused	band	4:22	a call of the method split
+wasm/tests/string-methods-stop-case.kava	refused	band	4:29	a call of the method toUpperCase
+wasm/tests/string-methods-stop-repeat-fraction.kava	refused	band	3:23	a call of the method repeat
+wasm/tests/string-methods-stop-repeat.kava	refused	band	4:23	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	5:32	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	4:32	a call of the method repeat
+wasm/tests/string-methods-stop-replace-all.kava	refused	band	5:28	a call of the method replaceAll
+wasm/tests/string-methods-stop-split.kava	refused	band	5:22	a call of the method split
 wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
 wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
@@ -272,7 +272,7 @@ wasm/tests/trap-item-read-length.kava	compiled
 wasm/tests/trap-item-read-negative.kava	compiled
 wasm/tests/trap-item-read-strings.kava	compiled
 wasm/tests/trap-item-store-negative.kava	compiled
-wasm/tests/trap-item-store-past.kava	refused	x86	2:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
+wasm/tests/trap-item-store-past.kava	refused	x86	3:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 wasm/tests/trap-item-store-strings.kava	compiled
 wasm/tests/trap-loop-span-past.kava	compiled
 wasm/tests/trap-math-abs-i32.kava	compiled

@@ -36,8 +36,11 @@ compares use), writes the moved ones, deletes the ones the port no longer
 writes, and runs the oracle gates. What moved is git's diff. The VM's runs
 (`.out`, `.counts`, `.every.counts`, `.log`) are the port's VM's
 (checks/vm_runs.ml). Two kinds are not the port's prints: a `.wasm-run`
-is node's, over the program's strip, and a `.wasm-counted` is written by
-the wasm compare (`take=1`) from its DIFFER line. A refused test whose stated refusal is the cost check's or
+is node's run of the program's own strip, or node's lines up to the trap
+or stop its first line states (`// trap: <text>`, `// stop: <text>`),
+then kava's message (scripts/wasm_runs_node.shale, which oracle_regen
+runs with `take=1`); a `.wasm-counted` is written by the wasm compare
+(`take=1`) from its DIFFER line. A refused test whose stated refusal is the cost check's or
 the contracts' (U6, U7, steps the compiler hasn't written; the refusal's
 first word, `cost` or `contracts`) is held by that statement: the
 compiler reads past it, and its files print what it does

@@ -1,3 +1,4 @@
+// stop: kava: `Number` of text past its exact reader is not compiled yet
 // Number of 16 digits stops; of 15 it reads.
 print_line(`${Number("123456789012345")}`);
 print_line(`${Number("1234567890123456")}`);

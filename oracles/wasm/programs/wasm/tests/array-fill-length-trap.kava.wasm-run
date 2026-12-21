@@ -1,3 +1,3 @@
 2
-kava: array made with a length outside 0 to 2^32 - 1: `Array` (array-fill-length-trap.kava, line 4, column 14)
+kava: array made with a length outside 0 to 2^32 - 1: `Array` (array-fill-length-trap.kava, line 5, column 14)
 [exit 1]

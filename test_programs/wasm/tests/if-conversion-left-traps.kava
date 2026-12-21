@@ -1,3 +1,4 @@
+// trap: kava: item read outside the array: `[]`
 // A logical whose left side traps, under a light right side: the item
 // read's trap, at the left side, as the branch form gave it (If_conversion
 // converts the right side, never the left).

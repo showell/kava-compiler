@@ -7,22 +7,22 @@ n	3	pattern	Leaf
 n	4	1	ToName
 a	5	1	args
 a	5	2	Local	0	0
-a	5	3	4	7
+a	5	3	5	7
 n	3	init	Initialized
 n	6	1	Member
 n	7	1	Name
 a	8	1	process
 a	8	2	Undeclared
-a	8	3	4	24
+a	8	3	5	24
 a	7	2	argv
-a	7	3	4	31
-a	3	at	4	7
+a	7	3	5	31
+a	3	at	5	7
 n	1	statements	Expression
 n	9	1	Call
 n	10	1	Name
 a	11	1	print_line
 a	11	2	Global	19
-a	11	3	5	1
+a	11	3	6	1
 n	10	2	Single
 n	12	1	Template
 a	13	1	
@@ -31,11 +31,11 @@ n	13	2	Member
 n	14	1	Name
 a	15	1	args
 a	15	2	Local	0	0
-a	15	3	5	15
+a	15	3	6	15
 a	14	2	length
-a	14	3	5	19
-a	13	3	5	13
-a	10	3	5	11
+a	14	3	6	19
+a	13	3	6	13
+a	10	3	6	11
 n	1	statements	For
 n	16	1	ForLoop
 a	17	names	i
@@ -46,53 +46,53 @@ n	19	pattern	Leaf
 n	20	1	ToName
 a	21	1	i
 a	21	2	Local	0	0
-a	21	3	6	10
+a	21	3	7	10
 n	19	init	Initialized
 n	22	1	Number
 a	23	1	4000000000000000
 a	23	2	Integer
-a	19	at	6	10
+a	19	at	7	10
 n	17	test	Tested
 n	24	1	Binary
 a	25	1	Less
 n	25	2	Name
 a	26	1	i
 a	26	2	Local	0	0
-a	26	3	6	22
+a	26	3	7	22
 n	25	3	Member
 n	27	1	Name
 a	28	1	args
 a	28	2	Local	1	0
-a	28	3	6	26
+a	28	3	7	26
 a	27	2	length
-a	27	3	6	30
-a	25	4	6	24
+a	27	3	7	30
+a	25	4	7	24
 n	17	update	Updated
 n	29	1	Update
 n	30	1	ToName
 a	31	1	i
 a	31	2	Local	0	0
-a	31	3	6	41
+a	31	3	7	41
 a	30	2	Increment
-a	30	3	6	39
+a	30	3	7	39
 n	17	body	Expression
 n	32	1	Call
 n	33	1	Name
 a	34	1	print_line
 a	34	2	Global	19
-a	34	3	6	44
+a	34	3	7	44
 n	33	2	Single
 n	35	1	Index
 n	36	1	Name
 a	37	1	args
 a	37	2	Local	1	0
-a	37	3	6	55
+a	37	3	7	55
 n	36	2	Name
 a	38	1	i
 a	38	2	Local	0	0
-a	38	3	6	60
-a	36	3	6	59
-a	33	3	6	54
+a	38	3	7	60
+a	36	3	7	59
+a	33	3	7	54
 a	17	capture	CapturesNothing
 n	1	statements	Declare
 a	39	1	Let
@@ -101,12 +101,12 @@ n	40	pattern	Leaf
 n	41	1	ToName
 a	42	1	total
 a	42	2	Local	0	1
-a	42	3	7	5
+a	42	3	8	5
 n	40	init	Initialized
 n	43	1	Number
 a	44	1	0000000000000000
 a	44	2	Integer
-a	40	at	7	5
+a	40	at	8	5
 n	1	statements	For
 n	45	1	ForLoop
 a	46	names	i
@@ -117,67 +117,67 @@ n	48	pattern	Leaf
 n	49	1	ToName
 a	50	1	i
 a	50	2	Local	0	0
-a	50	3	8	10
+a	50	3	9	10
 n	48	init	Initialized
 n	51	1	Number
 a	52	1	4008000000000000
 a	52	2	Integer
-a	48	at	8	10
+a	48	at	9	10
 n	46	test	Tested
 n	53	1	Binary
 a	54	1	Less
 n	54	2	Name
 a	55	1	i
 a	55	2	Local	0	0
-a	55	3	8	22
+a	55	3	9	22
 n	54	3	Member
 n	56	1	Name
 a	57	1	args
 a	57	2	Local	1	0
-a	57	3	8	26
+a	57	3	9	26
 a	56	2	length
-a	56	3	8	30
-a	54	4	8	24
+a	56	3	9	30
+a	54	4	9	24
 n	46	update	Updated
 n	58	1	Update
 n	59	1	ToName
 a	60	1	i
 a	60	2	Local	0	0
-a	60	3	8	41
+a	60	3	9	41
 a	59	2	Increment
-a	59	3	8	39
+a	59	3	9	39
 n	46	body	Expression
 n	61	1	Assign
 n	62	1	ToName
 a	63	1	total
 a	63	2	Local	1	1
-a	63	3	8	44
+a	63	3	9	44
 a	62	2	Combine	Add
 n	62	3	Call
 n	64	1	Name
 a	65	1	Number
 a	65	2	Global	5
-a	65	3	8	53
+a	65	3	9	53
 n	64	2	Single
 n	66	1	Index
 n	67	1	Name
 a	68	1	args
 a	68	2	Local	1	0
-a	68	3	8	60
+a	68	3	9	60
 n	67	2	Name
 a	69	1	i
 a	69	2	Local	0	0
-a	69	3	8	65
-a	67	3	8	64
-a	64	3	8	59
-a	62	4	8	44
+a	69	3	9	65
+a	67	3	9	64
+a	64	3	9	59
+a	62	4	9	44
 a	46	capture	CapturesNothing
 n	1	statements	Expression
 n	70	1	Call
 n	71	1	Name
 a	72	1	print_line
 a	72	2	Global	19
-a	72	3	9	1
+a	72	3	10	1
 n	71	2	Single
 n	73	1	Template
 a	74	1	
@@ -185,15 +185,15 @@ a	74	1
 n	74	2	Name
 a	75	1	total
 a	75	2	Local	0	1
-a	75	3	9	15
-a	74	3	9	13
-a	71	3	9	11
+a	75	3	10	15
+a	74	3	10	13
+a	71	3	10	11
 n	1	statements	Expression
 n	76	1	Call
 n	77	1	Name
 a	78	1	print_line
 a	78	2	Global	19
-a	78	3	10	1
+a	78	3	11	1
 n	77	2	Single
 n	79	1	Template
 a	80	1	
@@ -206,33 +206,33 @@ n	82	2	Call
 n	83	1	Name
 a	84	1	Number
 a	84	2	Global	5
-a	84	3	10	15
+a	84	3	11	15
 n	83	2	Single
 n	85	1	Text
 a	86	1	 42 
-a	83	3	10	21
+a	83	3	11	21
 n	82	3	Call
 n	87	1	Name
 a	88	1	Number
 a	88	2	Global	5
-a	88	3	10	32
+a	88	3	11	32
 n	87	2	Single
 n	89	1	Text
 a	90	1	
-a	87	3	10	38
-a	82	4	10	30
+a	87	3	11	38
+a	82	4	11	30
 n	81	3	Call
 n	91	1	Name
 a	92	1	Number
 a	92	2	Global	5
-a	92	3	10	45
+a	92	3	11	45
 n	91	2	Single
 n	93	1	Text
 a	94	1	-0
-a	91	3	10	51
-a	81	4	10	43
-a	80	3	10	13
-a	77	3	10	11
+a	91	3	11	51
+a	81	4	11	43
+a	80	3	11	13
+a	77	3	11	11
 n	1	scoping	Scoped
 a	95	1	args
 a	95	1	total

@@ -1,2 +1,2 @@
-kava: i32 overflow: `++` (if-conversion-step-i32-traps.kava, line 6, column 10)
+kava: i32 overflow: `++` (if-conversion-step-i32-traps.kava, line 7, column 10)
 [exit 1]

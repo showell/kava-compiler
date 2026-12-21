@@ -1,3 +1,4 @@
+// trap: kava: get of a key the Map doesn't hold: `get`
 // get of a missing key traps at the call (the review's finding 9), here at
 // a Map read through a record's field, as city's walks.distance.get(far).
 type Walks = { distance: Map<string, i64>, previous: Map<string, string> };

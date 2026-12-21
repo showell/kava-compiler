@@ -1,3 +1,4 @@
+// arguments: alpha 12 -3 7
 // process.argv: two items before the program's own arguments, each a
 // string, and `Number` of a whole number's text, whitespace and empty text
 // among them.

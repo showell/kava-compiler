@@ -19,6 +19,7 @@ must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}
 local r = must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_reprint.exe"}, {timeout_ms = 600000, tail = 2000}))
 local said = lines(trim(r.out))
 print(said[#said])
+print(trim(must(run({"shale", "scripts/wasm_runs_node.shale", "take=1"}, {timeout_ms = 600000, tail = 40})).out))
 local moved = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000})).out
 local n = 0
 for l in lines(moved) do if l ~= "" then n = n + 1 end end

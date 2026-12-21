@@ -40,20 +40,11 @@ let of_program ~races source : t =
           | _ -> None)
         (List.filteri (fun i _ -> i < 2) (file_lines (Corpus.source path)))
   in
-  let twin =
-    let marker = "/kava/tests/wasm/" in
-    match Roc.Rstr.find source marker 0 with
-    | Some at -> Some (String.sub source 0 at ^ "/wasm/tests/" ^ String.sub source (at + String.length marker) (String.length source - at - String.length marker))
-    | None -> None
-  in
   match arguments_line source with
   | Some found -> found
   | None -> (
-      match Option.bind twin arguments_line with
-      | Some found -> found
-      | None -> (
-          match List.find_opt (fun (path, _) -> Filename.check_suffix source ("/" ^ path)) races with
-          | Some (_, words) -> Words words
-          | None -> Words []))
+      match List.find_opt (fun (path, _) -> Filename.check_suffix source ("/" ^ path)) races with
+      | Some (_, words) -> Words words
+      | None -> Words [])
 
 let json (t : t) = match t with Words words -> "[" ^ String.concat "," (Long_lists.map json_string words) ^ "]" | Json raw -> raw

@@ -1,3 +1,4 @@
+// trap: kava: toI64 of 9007199254740992 traps: no i64 holds it
 // toI64 of 2^53 - 1 passes; of 2^53 it traps, the value in its message.
 function c(x: number): i64 { return toI64(x); }
 print_line(`${c(9007199254740991)}`);

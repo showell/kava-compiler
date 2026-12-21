@@ -1,3 +1,4 @@
+// stop: unsupported: `replaceAll` but of a string by a string without `$`, or `replaceAll` of the empty string
 // replaceAll of the empty string stops, as the VM stops (JavaScript puts
 // the replacement between every UTF-16 unit, a pair's halves too).
 const sought: string = "";

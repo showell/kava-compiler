@@ -1,3 +1,4 @@
+// stop: kava: `Number` of text past its exact reader is not compiled yet
 // Number of a hex text stops (the runtime's deliberate stop), after one it reads.
 print_line(`${Number(" 16 ")}`);
 print_line(`${Number("0x10")}`);

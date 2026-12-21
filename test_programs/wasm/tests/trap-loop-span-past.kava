@@ -1,3 +1,4 @@
+// trap: kava: item read outside the array: `[]`
 // A span past an array: the limit is a's length and b is shorter, so the
 // test before the loop fails, the checked copy runs, and it traps at b[2],
 // as the loop did before Loop_spans.

@@ -1,3 +1,4 @@
+// trap: kava: i32 overflow: `+=`
 // A replaced object's field `+=` in a function's loop: its i32 overflow trap is kept.
 function grow(n: i32): i32 {
   const o: { n: i32 } = { n: 2147483640 };

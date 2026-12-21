@@ -1,3 +1,4 @@
+// trap: kava: toI32 of -2147483649 traps: no i32 holds it
 // toI32 of -2^31 passes; of one below it traps, the value in its message.
 function c(x: number): i32 { return toI32(x); }
 print_line(`${c(-2147483648)}`);

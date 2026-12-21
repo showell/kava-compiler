@@ -1,3 +1,4 @@
+// stop: unsupported: `split` into characters of a string with a character past U+FFFF
 // split by the empty string of text with a character past U+FFFF stops,
 // as the VM stops (JavaScript would split the pair into its halves).
 const none: string = "";

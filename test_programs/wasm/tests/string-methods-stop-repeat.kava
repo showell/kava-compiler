@@ -1,3 +1,4 @@
+// stop: unsupported: `repeat` of anything but a whole number of times
 // repeat of a negative count stops, as the VM stops (JavaScript's RangeError).
 const times: i64 = 2 - 3;
 print_line("ab".repeat(2));

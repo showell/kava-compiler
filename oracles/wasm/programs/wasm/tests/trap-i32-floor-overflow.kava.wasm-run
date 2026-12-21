@@ -1,3 +1,3 @@
 -2147483648
-kava: i32 overflow: `divFloor` (trap-i32-floor-overflow.kava, line 2, column 42)
+kava: i32 overflow: `divFloor` (trap-i32-floor-overflow.kava, line 3, column 42)
 [exit 1]

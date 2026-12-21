@@ -1,3 +1,4 @@
+// trap: kava: i64 overflow: `--`
 // An i64's `--` to -(2^53 - 1) passes; one more traps.
 let i: i64 = -9007199254740990;
 --i;

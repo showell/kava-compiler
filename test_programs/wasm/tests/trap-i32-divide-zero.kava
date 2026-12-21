@@ -1,3 +1,4 @@
+// trap: kava: i32 division by zero: `divTrunc`
 // An i32's divTrunc by 0 traps with its zero message, after its answers by 3 and -1.
 function f(a: i32, b: i32): i32 { return divTrunc(a, b); }
 print_line(`${f(-7, 3)} ${f(-2147483647, -1)}`);

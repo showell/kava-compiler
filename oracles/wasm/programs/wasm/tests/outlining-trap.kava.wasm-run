@@ -1,4 +1,4 @@
 0 3
 1 6
-kava: item read outside the array: `[]` (outlining-trap.kava, line 7, column 60)
+kava: item read outside the array: `[]` (outlining-trap.kava, line 8, column 60)
 [exit 1]

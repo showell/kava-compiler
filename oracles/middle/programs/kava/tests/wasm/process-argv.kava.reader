@@ -1,49 +1,49 @@
 kava-reader 1
 file	"process-argv.kava"
 strip_edits	4
-strip_edits	0	{start=171, end=181, text=""}
-strip_edits	1	{start=238, end=243, text=""}
-strip_edits	2	{start=301, end=309, text=""}
-strip_edits	3	{start=325, end=330, text=""}
+strip_edits	0	{start=199, end=209, text=""}
+strip_edits	1	{start=266, end=271, text=""}
+strip_edits	2	{start=329, end=337, text=""}
+strip_edits	3	{start=353, end=358, text=""}
 checked_edits	6
-checked_edits	0	{start=171, end=181, text=""}
-checked_edits	1	{start=197, end=197, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (process-argv.kava, line 4)\");"}
-checked_edits	2	{start=238, end=243, text=""}
-checked_edits	3	{start=301, end=309, text=""}
-checked_edits	4	{start=314, end=314, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (process-argv.kava, line 7)\");"}
-checked_edits	5	{start=325, end=330, text=""}
+checked_edits	0	{start=199, end=209, text=""}
+checked_edits	1	{start=225, end=225, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (process-argv.kava, line 5)\");"}
+checked_edits	2	{start=266, end=271, text=""}
+checked_edits	3	{start=329, end=337, text=""}
+checked_edits	4	{start=342, end=342, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (process-argv.kava, line 8)\");"}
+checked_edits	5	{start=353, end=358, text=""}
 body_wraps	0
 uses	30
-uses	0	{name="args", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="process", index=7, line=4, column=24, role=Read, code=Ordinary}
-uses	2	{name="argv", index=9, line=4, column=32, role=Field, code=Ordinary}
-uses	3	{name="print_line", index=11, line=5, column=1, role=Read, code=Ordinary}
-uses	4	{name="args", index=14, line=5, column=15, role=Read, code=Ordinary}
-uses	5	{name="length", index=16, line=5, column=20, role=Field, code=Ordinary}
-uses	6	{name="i", index=23, line=6, column=10, role=Bound, code=Ordinary}
-uses	7	{name="i", index=29, line=6, column=22, role=Read, code=Ordinary}
-uses	8	{name="args", index=31, line=6, column=26, role=Read, code=Ordinary}
-uses	9	{name="length", index=33, line=6, column=31, role=Field, code=Ordinary}
-uses	10	{name="i", index=36, line=6, column=41, role=Updated, code=Ordinary}
-uses	11	{name="print_line", index=38, line=6, column=44, role=Read, code=Ordinary}
-uses	12	{name="args", index=40, line=6, column=55, role=Read, code=Ordinary}
-uses	13	{name="i", index=42, line=6, column=60, role=Read, code=Ordinary}
-uses	14	{name="total", index=47, line=7, column=5, role=Bound, code=Ordinary}
-uses	15	{name="i", index=56, line=8, column=10, role=Bound, code=Ordinary}
-uses	16	{name="i", index=62, line=8, column=22, role=Read, code=Ordinary}
-uses	17	{name="args", index=64, line=8, column=26, role=Read, code=Ordinary}
-uses	18	{name="length", index=66, line=8, column=31, role=Field, code=Ordinary}
-uses	19	{name="i", index=69, line=8, column=41, role=Updated, code=Ordinary}
-uses	20	{name="total", index=71, line=8, column=44, role=Updated, code=Ordinary}
-uses	21	{name="Number", index=73, line=8, column=53, role=Read, code=Ordinary}
-uses	22	{name="args", index=75, line=8, column=60, role=Read, code=Ordinary}
-uses	23	{name="i", index=77, line=8, column=65, role=Read, code=Ordinary}
-uses	24	{name="print_line", index=81, line=9, column=1, role=Read, code=Ordinary}
-uses	25	{name="total", index=84, line=9, column=15, role=Read, code=Ordinary}
-uses	26	{name="print_line", index=88, line=10, column=1, role=Read, code=Ordinary}
-uses	27	{name="Number", index=91, line=10, column=15, role=Read, code=Ordinary}
-uses	28	{name="Number", index=96, line=10, column=32, role=Read, code=Ordinary}
-uses	29	{name="Number", index=101, line=10, column=45, role=Read, code=Ordinary}
+uses	0	{name="args", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="process", index=7, line=5, column=24, role=Read, code=Ordinary}
+uses	2	{name="argv", index=9, line=5, column=32, role=Field, code=Ordinary}
+uses	3	{name="print_line", index=11, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="args", index=14, line=6, column=15, role=Read, code=Ordinary}
+uses	5	{name="length", index=16, line=6, column=20, role=Field, code=Ordinary}
+uses	6	{name="i", index=23, line=7, column=10, role=Bound, code=Ordinary}
+uses	7	{name="i", index=29, line=7, column=22, role=Read, code=Ordinary}
+uses	8	{name="args", index=31, line=7, column=26, role=Read, code=Ordinary}
+uses	9	{name="length", index=33, line=7, column=31, role=Field, code=Ordinary}
+uses	10	{name="i", index=36, line=7, column=41, role=Updated, code=Ordinary}
+uses	11	{name="print_line", index=38, line=7, column=44, role=Read, code=Ordinary}
+uses	12	{name="args", index=40, line=7, column=55, role=Read, code=Ordinary}
+uses	13	{name="i", index=42, line=7, column=60, role=Read, code=Ordinary}
+uses	14	{name="total", index=47, line=8, column=5, role=Bound, code=Ordinary}
+uses	15	{name="i", index=56, line=9, column=10, role=Bound, code=Ordinary}
+uses	16	{name="i", index=62, line=9, column=22, role=Read, code=Ordinary}
+uses	17	{name="args", index=64, line=9, column=26, role=Read, code=Ordinary}
+uses	18	{name="length", index=66, line=9, column=31, role=Field, code=Ordinary}
+uses	19	{name="i", index=69, line=9, column=41, role=Updated, code=Ordinary}
+uses	20	{name="total", index=71, line=9, column=44, role=Updated, code=Ordinary}
+uses	21	{name="Number", index=73, line=9, column=53, role=Read, code=Ordinary}
+uses	22	{name="args", index=75, line=9, column=60, role=Read, code=Ordinary}
+uses	23	{name="i", index=77, line=9, column=65, role=Read, code=Ordinary}
+uses	24	{name="print_line", index=81, line=10, column=1, role=Read, code=Ordinary}
+uses	25	{name="total", index=84, line=10, column=15, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=88, line=11, column=1, role=Read, code=Ordinary}
+uses	27	{name="Number", index=91, line=11, column=15, role=Read, code=Ordinary}
+uses	28	{name="Number", index=96, line=11, column=32, role=Read, code=Ordinary}
+uses	29	{name="Number", index=101, line=11, column=45, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -53,8 +53,8 @@ loops	0	{first=20, past=46}
 loops	1	{first=53, past=81}
 bodies	0
 loop_bodies	2
-loop_bodies	0	{line=6, first=38, past=46}
-loop_bodies	1	{line=8, first=71, past=81}
+loop_bodies	0	{line=7, first=38, past=46}
+loop_bodies	1	{line=9, first=71, past=81}
 sites	1
 sites	0	{index=71, kind=Grown("total")}
 cost_claims	0

@@ -17,6 +17,14 @@
  (libraries roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Each wasm program's strip, written to a folder in one process
+; (wasm_strips.ml), for scripts/wasm_runs_node.shale to run under node.
+(executable
+ (name wasm_strips)
+ (modules wasm_strips)
+ (libraries corpus oracle_texts)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The VM's runs of a program (vm_runs.ml): what the port's VM prints for a
 ; console program, plain and with its counts, and for a canvas program, the
 ; one home of those oracles' text for checks/compare_vm.ml and
