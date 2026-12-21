@@ -1,7 +1,9 @@
 -- budget: steps=100000000
 -- scripts/oracle_regen.shale: prints every oracle file the port prints
 -- again (commands/oracle_reprint.exe, one process, seconds), then names
--- each path under oracles/ that moved and runs the oracle gates. From the
+-- each path under oracles/ that moved and runs the oracle gates; the wasm
+-- runs and the census it takes from kava's own wasm build
+-- (scripts/wasm_programs_compare.shale take=1). From the
 -- repository's root:
 --
 --   shale scripts/oracle_regen.shale
@@ -19,7 +21,13 @@ must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}
 local r = must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_reprint.exe"}, {timeout_ms = 600000, tail = 2000}))
 local said = lines(trim(r.out))
 print(said[#said])
-print(trim(must(run({"shale", "scripts/wasm_runs_node.shale", "take=1"}, {timeout_ms = 600000, tail = 40})).out))
+local taken = run({"shale", "scripts/wasm_programs_compare.shale", "take=1"}, {timeout_ms = 600000, tail = 200})
+for l in lines(taken.out) do if starts_with(l, "took ") then print(l) end end
+local again = run({"shale", "scripts/wasm_programs_compare.shale"}, {timeout_ms = 600000, tail = 60})
+if again.code ~= 0 then
+  print(again.out)
+  fail(WHO .. ": the wasm compare differs even after taking: a crash or a refusal, which no take writes (above)")
+end
 local moved = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000})).out
 local n = 0
 for l in lines(moved) do if l ~= "" then n = n + 1 end end

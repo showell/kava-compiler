@@ -31,9 +31,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "node:util";
-import { runCache } from "./run_cache.mjs";
-
-const cache = runCache("pages");
 
 // The canvas pages' calls, by the MANIFEST's canvas-module name: frames of
 // [export, arguments, fill?, trap?], an argument {ref: [frame, call]} an earlier
@@ -170,16 +167,11 @@ for (const row of rows) {
 }
 
 // One module driven as its page drives it, beside a fresh strip: its calls,
-// those matched, its differences and the lines saying them, kept
-// (run_cache.mjs) under the module, the strip, the calls and the types.
+// those matched, its differences and the lines saying them.
 async function drive(spec) {
-  const { name, moduleFile, stripFile, integers, frames, types } = spec;
-  const parts = [name, readFileSync(join(folder, moduleFile)), readFileSync(join(folder, stripFile), "utf8"), JSON.stringify(frames), [...integers].sort().join(","), JSON.stringify(types)];
-  return cache.get(parts, async () => {
-    const out = { calls: 0, matched: 0, differ: 0, lines: [] };
-    await driveInto(spec, out);
-    return out;
-  });
+  const out = { calls: 0, matched: 0, differ: 0, lines: [] };
+  await driveInto(spec, out);
+  return out;
 }
 
 async function driveInto({ name, moduleFile, stripFile, integers, frames, types }, out) {
@@ -283,8 +275,6 @@ async function driveInto({ name, moduleFile, stripFile, integers, frames, types 
   });
 }
 
-cache.prune();
-console.log(`KEPT PAGES: ${cache.said()}`);
 console.log(`EXPORTS: ${exportsEqual} of ${exportsTotal} canvas modules' boundaries equal`);
 console.log(`FRAMES: ${plain.matched} of ${plain.calls} page calls equal to node over the strip`);
 console.log(`POISONED FRAMES: ${poisoned.matched} of ${poisoned.calls} page calls under the poisoned free equal to node over the strip`);

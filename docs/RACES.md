@@ -8,8 +8,8 @@
   (wasm: `--no-liftoff` for both), wasm against wasm or ELF against ELF.
   Fix every difference the languages don't force; disclosure is not a fix.
   Audit before any number goes outside.
-- **Roc is the opponent; node is out of every race** (it stays the gates'
-  oracle). The contestant is always the .kava version.
+- **Roc is the opponent; node is out of every race** (and no gate's
+  oracle, LANGUAGE.md 2.19). The contestant is always the .kava version.
 - **Race against ourselves first** (12-16): "There is almost no excuse for
   us to be slower than Roc." Time each optimization kava against kava;
   Roc's gap only ranks which programs have room.

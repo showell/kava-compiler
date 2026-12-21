@@ -10,7 +10,8 @@
 -- fresh scratch folder (a refusal counted by its
 -- reason, printed), each also built with the poisoned free, then node
 -- runs checks/wasm_programs.mjs on it: each module's output and exit held
--- byte for byte, and its poisoned build's output held the same. Then node runs
+-- byte for byte (kava's own frozen run; node is in no gate, Steve 12-21),
+-- and its poisoned build's output held the same. Then node runs
 -- checks/wasm_pages.mjs on the same folder: each module with exports
 -- driven as its page drives it, every call held to node over the strip,
 -- and its poisoned build the same.
@@ -26,13 +27,13 @@
 -- `COUNTED: n programs counted as held`
 -- and `COUNTED HAND: ...`, and fails on any difference. The three node
 -- checks run one after another (Steve 12-21: "Don't parallelize them,
--- please. That never scales on this box."). The programs and pages checks
--- keep each module's run under its key (checks/run_cache.mjs), so only a
--- module whose bytes, inputs or host code moved runs again. take=1 writes this run's census.txt,
--- lowering_refused.txt, modules.txt and each differing .wasm-counted count
--- over the held ones (scripts/held_files.shale), for a commit that moves them
--- on purpose; a .wasm-run, node's own output, is never taken. The scratch
--- folders go either way.
+-- please. That never scales on this box."). take=1 writes this run's
+-- census.txt, lowering_refused.txt, modules.txt, each differing .wasm-run
+-- (one that ends by proc_exit) and each differing .wasm-counted count over
+-- the held ones (scripts/held_files.shale), for a commit that moves them on
+-- purpose; a new program's .wasm-run is taken so (an empty file first), then
+-- read beside node once (scripts/node_sanity.shale). The scratch folders go
+-- either way.
 
 use("./held_files.shale")
 
@@ -45,7 +46,9 @@ function main()
   local written = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 60})
   print(trim(written.out))
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
-  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  local programs_argv = {"node", checks_dir() .. "/wasm_programs.mjs", real(folder)}
+  if is_taking() then push(programs_argv, "take") end
+  local r = run(programs_argv, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(r.out))
   local pages = run({"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(pages.out))

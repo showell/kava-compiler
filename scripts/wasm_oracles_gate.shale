@@ -4,7 +4,7 @@
 --
 --   shale scripts/wasm_oracles_gate.shale
 --
--- It needs node. The oracles are golden files (oracles/README.md): the
+-- The oracles are golden files (oracles/README.md): the
 -- compares hold the port to them byte for byte; this gate holds the facts
 -- the compares can't see. Each check that fails stops the run; it prints
 -- one `ok   3 wasm ...` line a check:
@@ -16,10 +16,7 @@
 --   `.wasm-pages` beside a run; nothing else is there;
 -- - races and canvas: each MANIFEST `race-input` and `canvas-module` line names an input
 --   with its oracles, and they are all there are; a canvas module is run
---   (a digest) or not (its boundary alone) as its line says;
--- - runs: every `.wasm-run` is node's run of the program's own strip, or
---   node's lines up to its first line's stated trap or stop
---   (scripts/wasm_runs_node.shale).
+--   (a digest) or not (its boundary alone) as its line says.
 
 const WHO = "scripts/wasm_oracles_gate.shale"
 const SOURCES = corpus_sources()
@@ -134,14 +131,5 @@ function check_races_and_canvas()
   return nil
 end
 
--- Every run held to node (scripts/wasm_runs_node.shale).
-function check_runs()
-  local r = run({"shale", "scripts/wasm_runs_node.shale"}, {timeout_ms = 600000, tail = 40})
-  print(trim(r.out))
-  if r.code ~= 0 then fail(WHO .. ": 3 wasm runs failed (above)") end
-  return nil
-end
-
 check_counts()
 check_races_and_canvas()
-check_runs()

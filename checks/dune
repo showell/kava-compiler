@@ -18,7 +18,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Each wasm program's strip, written to a folder in one process
-; (wasm_strips.ml), for scripts/wasm_runs_node.shale to run under node.
+; (wasm_strips.ml), for scripts/node_sanity.shale's one node run of a new program.
 (executable
  (name wasm_strips)
  (modules wasm_strips)

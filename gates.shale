@@ -627,8 +627,7 @@ function gate_three(misses)
   for h in re_lines(vm.out, "^ok ") do push(vm_said, h.text) end
   print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
   -- The wasm backend's oracles (scripts/wasm_oracles_gate.shale,
-  -- oracles/README.md): each input's outputs, refusals, races and canvas modules,
-  -- and the one golden held to node. About 0.2 s.
+  -- oracles/README.md): each input's outputs, refusals, races and canvas modules. About 0.2 s.
   local wasm = run({"shale", "scripts/wasm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if wasm.ended ~= "exit" or wasm.code ~= 0 then
     print(wasm.out)

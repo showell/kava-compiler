@@ -36,11 +36,11 @@
 #   race's size, so the whole compare stays fast.
 
 # The benchmark races' contestants and the squares compositions.
-benchmark_kava_programs/city.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/city.kava.out ["2", "10"]
-benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/fibonacci_bignum.kava.out ["1000"]
-benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/nibble_machine.kava.out ["2"]
+benchmark_kava_programs/city.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/city.kava.wasm-run ["2", "10"]
+benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava.wasm-run ["1000"]
+benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava.wasm-run ["2"]
 # The first program on item loans (docs/ITEM_LOANS.md, B): the pose-tree frame.
-test_programs/wasm/tests/pose_tree.kava fast console accepted oracles/programs-extra/expected/wasm/tests/pose_tree.kava.out
+test_programs/wasm/tests/pose_tree.kava fast console accepted oracles/wasm/programs/wasm/tests/pose_tree.kava.wasm-run
 test_programs/benchmark_races/squares/race.program fast console accepted oracles/programs-extra/expected/benchmark_races/squares/race.program.out ["4", "20", "40", "7"]
 test_programs/benchmark_races/squares/examples.program fast console accepted oracles/programs-extra/expected/benchmark_races/squares/examples.program.out ["##\n##", "#.#\n...\n#.#"]
 
