@@ -134,23 +134,21 @@ let export_lines = Oracle_texts.export_lines
 
 let poisoned_bytes ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
   match Wasm_lowering.Program_module.module_of_read ~file:(Filename.basename source) ~exports ~keep ~free_body:Poisoning compiled.read with
-  | Ok (m, _, _) -> Ok (Encode.module_bytes m)
+  | Ok (m, _) -> Ok (Encode.module_bytes m)
   | Error refusal -> Error ("its poisoned build is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
   | exception (Failure why | Invalid_argument why) -> Error ("its poisoned build stopped: " ^ why)
 
 let page_written ~output ~pages ~name ~calls ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
-  let typed = compiled.read.typed in
       match poisoned_bytes ~exports ~keep source compiled with
       | Error why -> Error why
       | Ok poisoned ->
-      let module_file = "p_" ^ name ^ ".wasm" and strip_file = "p_" ^ name ^ ".js" in
+      let module_file = "p_" ^ name ^ ".wasm" in
       let poisoned_file = "z_" ^ name ^ ".wasm" in
       Out_channel.with_open_bin (Filename.concat output poisoned_file) (fun c -> output_string c poisoned);
       Out_channel.with_open_bin (Filename.concat output module_file) (fun c -> output_string c compiled.bytes);
-      Out_channel.with_open_bin (Filename.concat output strip_file) (fun c -> output_string c (Middle.Kava_output.strip typed));
       Out_channel.with_open_bin (Filename.concat output ("p_" ^ name ^ ".exports")) (fun c -> output_string c (export_lines compiled.wasm));
       Buffer.add_string pages
-        (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\t%s\n" name module_file strip_file calls (String.concat "," compiled.integer_answers) poisoned_file (String.concat "," keep));
+        (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\n" name module_file (source ^ ".wasm-frames") calls poisoned_file (String.concat "," keep));
       Ok ()
 
 let () =
@@ -195,7 +193,7 @@ let () =
                  else
                    match page_written ~output ~pages ~name ~calls ~exports ~keep source compiled with
                    | Ok () -> ()
-                   | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" source why);
+                   | Error why -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" source why);
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
               let poisoned_name = Printf.sprintf "z%03d.wasm" i in
@@ -328,7 +326,7 @@ let () =
               if c.canvas_exports <> [] then
                 match page_written ~output ~pages ~name:c.canvas_name ~calls:"-" ~exports:c.canvas_exports ~keep:c.canvas_keep c.input compiled with
                 | Ok () -> ()
-                | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" c.input why)
+                | Error why -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" c.input why)
         canvases;
       Out_channel.with_open_bin (Filename.concat output "pages.txt") (fun c ->
           Printf.fprintf c "exports %d of %d differ %d\n%s" !exports_equal (List.length canvases) !pages_differ (Buffer.contents pages));

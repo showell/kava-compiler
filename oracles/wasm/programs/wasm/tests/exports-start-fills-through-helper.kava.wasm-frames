@@ -1,0 +1,3 @@
+_start printed "3\n"
+frame 0 draw(5): 8
+frame 1 draw(8): 11

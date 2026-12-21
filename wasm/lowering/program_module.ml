@@ -8,7 +8,7 @@ let zero_of_kind (kind : Value_kind.t) =
   | Integer | Text | Array _ | Object _ | Map _ | Set _ -> Initial_i64 0L
   | Boolean -> Initial_i32 (Wasm_i32.of_int32 0l)
 
-let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts * string list, Lower_refusals.refusal) result =
+let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts, Lower_refusals.refusal) result =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports ~keep read in
   let exported = Program_facts.is_exported facts in
@@ -284,14 +284,13 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                else [ { data_offset = Wasm_i32.of_int32 (Int32.of_int Memory_layout.data_start); bytes = constants } ])
               [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
                   bytes = Runtime.area_bytes ~heap ~table_kept:block.flags.number_text_kept } ];
-        }, counts, boundary.integer_answers)
+        }, counts)
 
 type compiled_module = {
   wasm : Wasm_module.t;
   bytes : string;
   census : Trap_census.counts;
   expect_traps : int;
-  integer_answers : string list;
   read : Kava_program.read;
 }
 
@@ -303,8 +302,8 @@ let compiled ~file ~exports ~keep ~free_body text =
       Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
   | Ok read -> (
       match module_of_read ~file ~exports ~keep ~free_body read with
-      | Ok (m, census, integer_answers) ->
-          Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers; read }
+      | Ok (m, census) ->
+          Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; read }
       | Error refusal -> Lowering_refused refusal)
 
 let analysed ~file ~exports ~keep text =

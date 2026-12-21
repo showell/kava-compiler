@@ -1,0 +1,6 @@
+_start printed "triangle fnv1a 84a1dac5\nshared edge fnv1a c3d34dc5\nadditive once fnv1a beb55d65\nadditive twice fnv1a 73bd52a5\nadditive three times fnv1a b208c145\nadditive four times fnv1a d7d56565\nred over blue fnv1a 416af325\nclipped fnv1a 78e348ce\n"
+frame 0 buffer(32, 24): [768 items, sha256 157f817b8312af22: -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, ...]
+frame 1 input(40): [40 items, sha256 660ef310a4265177: 8, 255, 0, 0, 1, 0, 2, 2, ...]
+frame 1 render(<frame 1 call 0>, <frame 0 call 0>, 32, 24): 633; argument 0 [40 items, sha256 660ef310a4265177: 8, 255, 0, 0, 1, 0, 2, 2, ...]; argument 1 [768 items, sha256 c4c89bdc2c2f5b78: -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, ...]
+frame 2 input(0): [0 items, sha256 e3b0c44298fc1c14: ]
+frame 2 render(<frame 2 call 0>, <frame 0 call 0>, 32, 24): 0; argument 0 [0 items, sha256 e3b0c44298fc1c14: ]; argument 1 [768 items, sha256 157f817b8312af22: -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, -16777216, ...]

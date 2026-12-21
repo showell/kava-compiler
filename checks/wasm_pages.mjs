@@ -1,8 +1,7 @@
 // The wasm programs' compare, its pages half (scripts/wasm_programs_compare.shale
 // runs it after checks/wasm_programs.mjs): each module with exports in the
 // folder's pages.txt, which checks/compare_wasm_programs.ml wrote with the
-// module, its strip (node's side: kava's strip mode) and its export
-// section (`p_<name>.exports`).
+// module, its held frames' path and its export section (`p_<name>.exports`).
 //
 // Each module is driven as its page drives it. The call sequence is ported
 // from roc-js-interpreter's canvas/campfire/wasm_convention.js and
@@ -18,19 +17,21 @@
 // the frames as JSON, a number JSON can't write as its text, "NaN"); an answer that is an array is read in place, its
 // record's length at +0 and its items' address at +16, each item a double.
 //
-// The same calls go to the strip's functions under node with plain
-// Numbers and arrays. Each call's answer, and every array it was passed
-// (the page's buffer, filled in place), must be equal item for item
-// (Object.is); and `_start`'s output must be what the strip's top level
-// printed. Prints each difference, then
+// Each module's frames are held to its frozen `.wasm-frames` beside its
+// oracle (node is in no gate, Steve 12-21): `_start`'s output, then a line a
+// call, its answer and every array it was passed (the page's buffer, filled
+// in place), a number as its shortest text (-0 written), an array as its
+// length, the sha256 of its doubles' bytes and its first items. A call
+// that prints is a difference. Given `take` after the folder, a plain
+// build's frames that differ are written over the held file, named; the
+// poisoned build (pages.txt's sixth field; the wasm design's F7) is held
+// to the same frames. Prints each difference, then
 // `EXPORTS: e of E canvas modules' boundaries equal` (from pages.txt's
-// header), `FRAMES: f of F page calls equal to node over the strip` and
-// `POISONED FRAMES: ...`, the same calls to each module's poisoned build
-// (pages.txt's sixth field; the wasm design's F7), and exits 1 on any
-// difference.
-import { readFileSync } from "node:fs";
+// header), `FRAMES: f of F page calls equal to their held frames` and
+// `POISONED FRAMES: ...`, and exits 1 on any difference.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { format } from "node:util";
 
 // The canvas pages' calls, by the MANIFEST's canvas-module name: frames of
 // [export, arguments, fill?, trap?], an argument {ref: [frame, call]} an earlier
@@ -107,6 +108,8 @@ const KEEP_PINS = [
 class Exit { constructor(code) { this.code = code; } }
 
 const folder = process.argv[2];
+const taking = process.argv[3] === "take";
+let took = 0;
 const [header, ...rows] = readFileSync(join(folder, "pages.txt"), "utf8").split("\n");
 const [, exportsEqual, , exportsTotal, , differHeld] = header.split(" ");
 let differ = Number(differHeld);
@@ -125,19 +128,7 @@ function signatures(text) {
   return out;
 }
 
-const same = (a, b) => {
-  if (Array.isArray(a) !== Array.isArray(b)) return false;
-  if (!Array.isArray(a)) return Object.is(a, b);
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return false;
-  return true;
-};
 const shown = (v) => Array.isArray(v) ? `[${v.length} items${v.length <= 12 ? ": " + v.join(", ") : ""}]` : String(Object.is(v, -0) ? "-0" : v);
-function firstDifference(a, b) {
-  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return "";
-  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return ` (first at item ${i}: ${a[i]} against ${b[i]})`;
-  return "";
-}
 
 const plain = { calls: 0, matched: 0 }, poisoned = { calls: 0, matched: 0 };
 // A driven module's outcome, counted on [tally] and its lines printed.
@@ -150,8 +141,7 @@ function told(out, tally) {
 
 for (const row of rows) {
   if (row === "") continue;
-  const [name, moduleFile, stripFile, callsJson, integerAnswers, poisonedFile, keepHeld] = row.split("\t");
-  const integers = new Set(integerAnswers.split(","));
+  const [name, moduleFile, framesFile, callsJson, poisonedFile, keepHeld] = row.split("\t");
   const frames = callsJson === "-" ? PAGES[name]?.() : JSON.parse(callsJson);
   if (!frames) { differ++; console.log(`DIFFER ${name}: no page calls for it`); continue; }
   const keepCalled = [...new Set(frames.filter((f) => f.keep).flatMap((f) => f.calls.map((c) => c[0])))].sort().join(",");
@@ -160,29 +150,42 @@ for (const row of rows) {
   const handedLater = keepHandedLater(frames, new Set(keepHeld.split(",").filter(Boolean)));
   if (handedLater) { differ++; console.log(`DIFFER ${name}: ${handedLater} hands a keep export an array outside a keep frame; a keep export may grow it, so the page may hand it one only in the frame whose memory it keeps`); }
   const types = signatures(readFileSync(join(folder, moduleFile.replace(/\.wasm$/, ".exports")), "utf8"));
-  told(await drive({ name, moduleFile, stripFile, integers, frames, types }), plain);
+  const held = existsSync(framesFile) ? readFileSync(framesFile, "utf8") : "";
+  const ran = await drive({ name, moduleFile, frames, types });
+  if (taking && ran.ok && ran.text !== held) {
+    writeFileSync(framesFile, ran.text);
+    console.log(`took ${framesFile}`);
+    took++;
+  }
+  told(heldTo(name, ran, taking && ran.ok ? ran.text : held, framesFile), plain);
   // Its poisoned build (the wasm design's F7), driven the same: a module
   // with exports frees nothing, so no call may differ.
-  told(await drive({ name: `${name} poisoned`, moduleFile: poisonedFile, stripFile, integers, frames, types }), poisoned);
+  const poisonedRan = await drive({ name: `${name} poisoned`, moduleFile: poisonedFile, frames, types });
+  told(heldTo(`${name} poisoned`, poisonedRan, taking && ran.ok ? ran.text : held, framesFile), poisoned);
 }
 
-// One module driven as its page drives it, beside a fresh strip: its calls,
-// those matched, its differences and the lines saying them.
-async function drive(spec) {
-  const out = { calls: 0, matched: 0, differ: 0, lines: [] };
-  await driveInto(spec, out);
+// A driven module's frames against the held text: each line equal is a call
+// matched; the first lines that differ are printed.
+function heldTo(name, ran, held, framesFile) {
+  const out = { calls: ran.calls, matched: 0, differ: ran.problems.length, lines: ran.problems.map((p) => `DIFFER ${name}: ${p}`) };
+  if (held === "") { out.differ++; out.lines.push(`DIFFER ${name}: no held frames ${framesFile} (take=1 writes them)`); return out; }
+  const got = ran.text.split("\n"), want = held.split("\n");
+  let shown = 0;
+  for (let i = 0; i < Math.max(got.length, want.length); i++) {
+    if (got[i] === want[i]) { if (i < ran.calls) out.matched++; continue; }
+    out.differ++;
+    if (shown++ < 4) out.lines.push(`DIFFER ${name} (${framesFile}) line ${i + 1}:\n  got  ${got[i] ?? "(none)"}\n  held ${want[i] ?? "(none)"}`);
+  }
   return out;
 }
 
-async function driveInto({ name, moduleFile, stripFile, integers, frames, types }, out) {
-
-  // Node's side: the strip's top level, its console captured, then its functions.
-  let stripSaid = "";
-  const names = [...new Set(frames.flatMap((f) => f.calls.map((c) => c[0])))];
-  const strip = new Function("console", readFileSync(join(folder, stripFile), "utf8") + `\nreturn { ${names.join(", ")} };`)(
-    { log: (...a) => { stripSaid += format(...a) + "\n"; } });
-
-  // The page's side.
+// One module driven as its page drives it: its frames' text, a line for
+// `_start` and a line a call; its calls; and its problems, a load that
+// fails, a call that exits, prints or traps where no trap is expected. [ok]
+// when it has none, so its text may be taken.
+async function drive({ name, moduleFile, frames, types }) {
+  const lines = [], problems = [];
+  let calls = 0;
   let memory, said = "";
   const decoder = new TextDecoder();
   const wasi = {
@@ -199,24 +202,22 @@ async function driveInto({ name, moduleFile, stripFile, integers, frames, types 
     },
     proc_exit(code) { throw new Exit(code); },
   };
+  const done = () => ({ text: lines.join("\n") + "\n", calls, problems, ok: problems.length === 0 });
   let e;
   try {
     ({ instance: { exports: e } } = await WebAssembly.instantiate(readFileSync(join(folder, moduleFile)), { wasi_snapshot_preview1: wasi }));
     memory = e.memory;
   } catch (error) {
-    out.differ++;
-    out.lines.push(`DIFFER ${name}: the module doesn't load with a page's two imports (${error})`);
-    return;
+    problems.push(`the module doesn't load with a page's two imports (${error})`);
+    return done();
   }
-  out.calls++;
+  calls++;
   try {
     e._start();
-    if (said === stripSaid) out.matched++;
-    else { out.differ++; out.lines.push(`DIFFER ${name} _start: printed\n${said}--- node over the strip printed\n${stripSaid}`); }
+    lines.push(`_start printed ${JSON.stringify(said)}`);
   } catch (error) {
-    out.differ++;
-    out.lines.push(`DIFFER ${name} _start: ${error instanceof Exit ? `it exited ${error.code}; a page's _start must return` : error}${said ? "\n" + said : ""}`);
-    return;
+    problems.push(`_start: ${error instanceof Exit ? `it exited ${error.code}; a page's _start must return` : error}${said ? "\n" + said : ""}`);
+    return done();
   }
   const start = e.heap.value;
   let base = start;
@@ -226,56 +227,56 @@ async function driveInto({ name, moduleFile, stripFile, integers, frames, types 
     const length = Number(view.getBigUint64(record, true));
     return new Float64Array(memory.buffer, view.getUint32(record + 16, true), length);
   };
-  const wasmAnswers = [], stripAnswers = [];
+  const answers = [];
   frames.forEach((frame, f) => {
-    wasmAnswers.push([]); stripAnswers.push([]);
+    answers.push([]);
     e.heap.value = frame.keep ? start : base;
     frame.calls.forEach(([fn, args, fill, trap], c) => {
-      out.calls++;
-      const where = `${name} frame ${f} ${fn}(${args.map((a) => a.ref ? `<frame ${a.ref[0]} call ${a.ref[1]}>` : shown(a)).join(", ")})`;
+      calls++;
+      const where = `frame ${f} ${fn}(${args.map((a) => a.ref ? `<frame ${a.ref[0]} call ${a.ref[1]}>` : shown(a)).join(", ")})`;
       const type = types[fn];
-      if (!type) { out.differ++; out.lines.push(`DIFFER ${where}: no such export`); return; }
+      if (!type) { problems.push(`${where}: no such export`); lines.push(`${where}: no such export`); return; }
       // A string argument is a number JSON can't write ("NaN", "Infinity").
       const value = (a) => typeof a === "string" ? Number(a) : a;
-      const wasmArgs = args.map((a, i) => a.ref ? wasmAnswers[a.ref[0]][a.ref[1]] : type.parameters[i] === "i64" ? BigInt(a) : value(a));
-      const stripArgs = args.map((a) => a.ref ? stripAnswers[a.ref[0]][a.ref[1]] : value(a));
-      let got;
+      const wasmArgs = args.map((a, i) => a.ref ? answers[a.ref[0]][a.ref[1]] : type.parameters[i] === "i64" ? BigInt(a) : value(a));
       said = "";
       // A call a pin expects to trap (its fourth item, the trap's text):
-      // the module exits 1 having printed it, and the strip isn't called
-      // (node doesn't check kava's ranges).
+      // the module exits 1 having printed it.
       if (trap) {
         try { e[fn](...wasmArgs); } catch (error) {
-          if (error instanceof Exit && error.code === 1 && said === trap + "\n") { out.matched++; return; }
-          out.differ++; out.lines.push(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code} printing ${JSON.stringify(said)}` : error}, not the trap ${JSON.stringify(trap)}`); return;
+          if (error instanceof Exit && error.code === 1 && said === trap + "\n") { lines.push(`${where}: traps ${JSON.stringify(trap)}`); return; }
+          problems.push(`${where}: ${error instanceof Exit ? `exited ${error.code} printing ${JSON.stringify(said)}` : error}, not the trap ${JSON.stringify(trap)}`); return;
         }
-        out.differ++; out.lines.push(`DIFFER ${where}: returned, not the trap ${JSON.stringify(trap)}`); return;
+        problems.push(`${where}: returned, not the trap ${JSON.stringify(trap)}`); return;
       }
+      let got;
       try { got = e[fn](...wasmArgs); } catch (error) {
-        out.differ++; out.lines.push(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code}: ${said}` : error}`); return;
+        problems.push(`${where}: ${error instanceof Exit ? `exited ${error.code}: ${said}` : error}`); return;
       }
-      const want = strip[fn](...stripArgs);
-      wasmAnswers[f][c] = got;
-      stripAnswers[f][c] = want;
-      if (fill) { items(got).set(fill); fill.forEach((v, i) => { want[i] = v; }); }
-      const read = (v) => type.results[0] === "i64" ? Array.from(items(v)) : v;
-      // An integer answer is kava's integer, which has no -0 (its checked
-      // builds print 0, as wasm's i64 is), though the strip's may be.
-      const checks = [["its answer", read(got), integers.has(fn) && Object.is(want, -0) ? 0 : want]];
-      args.forEach((a, i) => { if (a.ref) checks.push([`its argument ${i}`, Array.from(items(wasmArgs[i])), stripArgs[i]]); });
-      const wrong = checks.filter(([, g, w]) => !same(g, w));
-      if (wrong.length === 0 && said === "") out.matched++;
-      else {
-        out.differ++;
-        for (const [what, g, w] of wrong) out.lines.push(`DIFFER ${where}: ${what} ${shown(g)}, node over the strip ${shown(w)}${firstDifference(g, w)}`);
-        if (said !== "") out.lines.push(`DIFFER ${where}: it printed ${JSON.stringify(said)}`);
-      }
+      answers[f][c] = got;
+      if (fill) items(got).set(fill);
+      const read = (v) => type.results[0] === "i64" ? items(v) : v;
+      const parts = [`${where}: ${held(read(got))}`];
+      args.forEach((a, i) => { if (a.ref) parts.push(`argument ${i} ${held(items(wasmArgs[i]))}`); });
+      lines.push(parts.join("; "));
+      if (said !== "") problems.push(`${where}: it printed ${JSON.stringify(said)}`);
     });
     if (frame.keep) base = e.heap.value;
   });
+  return done();
 }
 
+// A value as the held frames write it: a number its shortest text (-0
+// written), an array its length, the sha256 of its doubles' bytes and its
+// first 8 items.
+function held(v) {
+  if (!(v instanceof Float64Array)) return shown(v);
+  const digest = createHash("sha256").update(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)).digest("hex").slice(0, 16);
+  return `[${v.length} items, sha256 ${digest}: ${Array.from(v.subarray(0, 8), (x) => shown(x)).join(", ")}${v.length > 8 ? ", ..." : ""}]`;
+}
+
+if (taking) console.log(`TOOK: ${took} frames written over their held files`);
 console.log(`EXPORTS: ${exportsEqual} of ${exportsTotal} canvas modules' boundaries equal`);
-console.log(`FRAMES: ${plain.matched} of ${plain.calls} page calls equal to node over the strip`);
-console.log(`POISONED FRAMES: ${poisoned.matched} of ${poisoned.calls} page calls under the poisoned free equal to node over the strip`);
+console.log(`FRAMES: ${plain.matched} of ${plain.calls} page calls equal to their held frames`);
+console.log(`POISONED FRAMES: ${poisoned.matched} of ${poisoned.calls} page calls under the poisoned free equal to their held frames`);
 process.exit(differ === 0 && exportsEqual === exportsTotal ? 0 : 1);

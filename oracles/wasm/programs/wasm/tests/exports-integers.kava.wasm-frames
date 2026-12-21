@@ -1,0 +1,13 @@
+_start printed "1 -2 7 6\n"
+frame 0 echo(0): 0
+frame 0 echo(9007199254740991): 9007199254740991
+frame 0 echo(-9007199254740991): -9007199254740991
+frame 0 negated(-1): 1
+frame 0 negated(0): 0
+frame 0 narrow(2147483647, -2147483648): -1
+frame 0 counted(9007199254740990): 9007199254740991
+frame 0 narrow(2147483648, 0): traps "kava: i32 overflow: `a` (exports-integers.kava, line 10, column 17)"
+frame 0 narrow(0, -2147483649): traps "kava: i32 overflow: `b` (exports-integers.kava, line 10, column 25)"
+frame 0 echo(9007199254740992): traps "kava: i64 overflow: `a` (exports-integers.kava, line 8, column 15)"
+frame 0 echo(1152921504606847000): traps "kava: i64 overflow: `a` (exports-integers.kava, line 8, column 15)"
+frame 0 negated(-9007199254740992): traps "kava: i64 overflow: `a` (exports-integers.kava, line 9, column 18)"

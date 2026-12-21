@@ -12,8 +12,9 @@
 -- - outputs: every `.kava` input under it (a program with a wasm output)
 --   has its `.wasm-run`, but a canvas module, which has its `.wasm-exports`
 --   and a `.wasm-run` when it is run;
---   a `.wasm-counted` is beside a run that exits 0, never another, and a
---   `.wasm-pages` beside a run; nothing else is there;
+--   a `.wasm-counted` is beside a run that exits 0, never another, a
+--   `.wasm-pages` beside a run, and a `.wasm-frames` beside a program
+--   with exports, the page calls' frozen frames; nothing else is there;
 -- - races and canvas: each MANIFEST `race-input` and `canvas-module` line names an input
 --   with its oracles, and they are all there are; a canvas module is run
 --   (a digest) or not (its boundary alone) as its line says.
@@ -70,6 +71,7 @@ function check_counts()
       if is_canvas then
         owned[exports_at] = true
       end
+      if has_key(files, p .. ".wasm-frames") then owned[p .. ".wasm-frames"] = true end
       if has_key(files, run_at) then
         owned[run_at] = true
         if has_key(files, p .. ".wasm-pages") then owned[p .. ".wasm-pages"] = true end

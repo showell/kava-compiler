@@ -26,7 +26,7 @@
 const X86_HYBRID = "X86 HYBRID: hybrid-stats.kava: sumOfSquares 19, countBelow 24; hybrid-words.kava: repeated 32, digitSum 27 instructions; 4 typed functions, none with dynamic code"
 const X86_HOT_LOOP = "X86 HOT LOOP: fib's addInto, its fast copy: 27 instructions a limb, 4 conditional branches, 0 length reads; 3 loops"
 -- W6b's canvas pages: each module's export boundary, and every call a page
--- makes, frame by frame, equal to node running the same program's strip.
+-- makes, frame by frame, equal to its frozen .wasm-frames.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
 -- each Roc-counted program's count against the Roc module's is reported,
 -- not held (Steve 12-16: watch for regressions, but "we don't want our gates

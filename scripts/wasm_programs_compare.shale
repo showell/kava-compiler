@@ -13,8 +13,8 @@
 -- byte for byte (kava's own frozen run; node is in no gate, Steve 12-21),
 -- and its poisoned build's output held the same. Then node runs
 -- checks/wasm_pages.mjs on the same folder: each module with exports
--- driven as its page drives it, every call held to node over the strip,
--- and its poisoned build the same.
+-- driven as its page drives it, every call held to its frozen
+-- `.wasm-frames`, and its poisoned build the same.
 -- Then node runs checks/wasm_counted.mjs on it: each program with a
 -- `.wasm-counted` golden run counted, its count held to the golden exactly,
 -- and the hand count of a loop held exactly.
@@ -22,14 +22,14 @@
 -- `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`,
 -- `POISONED: q of Q run and match under the poisoned free`,
 -- `EXPORTS: e of E canvas modules' boundaries equal`,
--- `FRAMES: f of F page calls equal to node over the strip`,
+-- `FRAMES: f of F page calls equal to their held frames`,
 -- `POISONED FRAMES: ...`,
 -- `COUNTED: n programs counted as held`
 -- and `COUNTED HAND: ...`, and fails on any difference. The three node
 -- checks run one after another (Steve 12-21: "Don't parallelize them,
 -- please. That never scales on this box."). take=1 writes this run's
 -- census.txt, lowering_refused.txt, modules.txt, each differing .wasm-run
--- (one that ends by proc_exit) and each differing .wasm-counted count over
+-- (one that ends by proc_exit), each differing .wasm-frames and each differing .wasm-counted count over
 -- the held ones (scripts/held_files.shale), for a commit that moves them on
 -- purpose; a new program's .wasm-run is taken so (an empty file first), then
 -- read beside node once (scripts/node_sanity.shale). The scratch folders go
@@ -50,7 +50,9 @@ function main()
   if is_taking() then push(programs_argv, "take") end
   local r = run(programs_argv, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(r.out))
-  local pages = run({"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  local pages_argv = {"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}
+  if is_taking() then push(pages_argv, "take") end
+  local pages = run(pages_argv, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(pages.out))
   local counts = run({"node", checks_dir() .. "/wasm_counted.mjs", real(folder)}, {timeout_ms = 300000, whole = 10000000, want = NODE_WANT})
   print(trim(join(last(lines(counts.out), 120), "\n")))
@@ -61,7 +63,7 @@ function main()
   remove_tree(folder)
   if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
   if counts.ended ~= "exit" or counts.code ~= 0 then fail(WHO .. ": a counted module differs (above)") end
-  if pages.ended ~= "exit" or pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
+  if pages.ended ~= "exit" or pages.code ~= 0 then fail(WHO .. ": a page's module differs from its held frames (above)") end
   return nil
 end
 

@@ -1,0 +1,4 @@
+_start printed "4\n"
+frame 0 draw(5): 9
+frame 1 draw(7): 11
+frame 2 grow(9): traps "kava: a page's call stored an item at the length of an array it didn't make, growing it: the page's heap reset would hand the new room out again, so make the array's room in `_start`"

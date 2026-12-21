@@ -1,0 +1,9 @@
+_start printed "2 0 1.5\n"
+frame 0 same(-0): -0
+frame 0 same(NaN): NaN
+frame 0 same(Infinity): Infinity
+frame 0 negate(0): -0
+frame 0 negate(-Infinity): Infinity
+frame 0 negate(1.5e-300): -1.5e-300
+frame 0 halved(9007199254740991): 4503599627370495.5
+frame 0 halved(-1): -0.5

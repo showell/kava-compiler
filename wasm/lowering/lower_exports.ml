@@ -70,7 +70,6 @@ let check (facts : Program_facts.t) : (unit, refusal) result =
 type boundary = {
   named : (string * int) list;
   wrappers : (string * Lower.lowered) list;
-  integer_answers : string list;
 }
 
 let parameter_integer_type (p : Typing_facts.parameter) =
@@ -121,15 +120,7 @@ let boundary shared ~file (facts : Program_facts.t) ~start_index ~(functions : L
             else ((name, index) :: named, wrappers, next))
       ([], [], first_wrapper) facts.exports
   in
-  let integer_answers =
-    List.filter
-      (fun name ->
-        match function_named facts name with
-        | Some (_, f) -> (match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.Integer | None -> false)
-        | None -> false)
-      facts.exports
-  in
-  { named = List.rev named; wrappers = List.rev wrappers; integer_answers }
+  { named = List.rev named; wrappers = List.rev wrappers }
 
 let section ~start_index (boundary : boundary) : Wasm_module.export list =
   let start = Wasm_module.Function (Func_index.of_int start_index) in

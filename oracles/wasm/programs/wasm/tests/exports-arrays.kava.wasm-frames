@@ -1,0 +1,11 @@
+_start printed "8 -4510498.5\n"
+frame 0 made(3): [3 items, sha256 a7f7d102d910dc50: 0.5, 1.5, 2.5]
+frame 0 grown(<frame 0 call 0>, 100): 103; argument 0 [103 items, sha256 bb2502afb1e38fbe: 0.5, 1.5, 2.5, -1, -1, -1, -1, -1, ...]
+frame 1 total(<frame 0 call 0>): -95.5; argument 0 [103 items, sha256 bb2502afb1e38fbe: 0.5, 1.5, 2.5, -1, -1, -1, -1, -1, ...]
+frame 2 churn(5): -2512492.5
+frame 3 churn(9): 13495531.5
+frame 4 churn(40): 680600760
+frame 5 churn(40): 680600760
+frame 6 churn(7): 3489517.5
+frame 7 made(6): [6 items, sha256 181d630343df0eea: 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+frame 8 total(<frame 0 call 0>): -95.5; argument 0 [103 items, sha256 bb2502afb1e38fbe: 0.5, 1.5, 2.5, -1, -1, -1, -1, -1, ...]

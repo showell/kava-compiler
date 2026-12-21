@@ -113,7 +113,7 @@ let prepared spec =
       ( nothing,
         fun () ->
           match Wasm_lowering.Program_module.module_of_read ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
-          | Ok (m, _, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
+          | Ok (m, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
           | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
     | [ (("x86" | "x86-uninlined") as backend); shape ] ->
       let read = read_of (shape_of shape n) in
