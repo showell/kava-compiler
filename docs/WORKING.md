@@ -19,6 +19,13 @@ When a decision touches one of these, the call is already made.
   something in ANY layer is broken, we fix it. We don't paper over
   problems." No layer is frozen, the middle included: a wrong type is
   changed where it lives.
+- **Share until you must diverge** (12-21): "The ideal compiler holds
+  things that are the same in the same structures up until the point we
+  need to diverge." Two divergences are real: the backends, and static
+  versus JS-like dynamic code. That holds for layers (don't split a layer
+  before a fact needs it) and for types (a slot where one part varies,
+  never a parallel type): kava is one language, and its fallback to
+  JavaScript gets a type parameter, not a second tree (q316).
 - **Oracles change deliberately** (12-15: "make sure that oracles are
   changed intentionally and not accidentally"): by scripts/oracle_regen.shale,
   the reason in the commit ([oracles/README.md](../oracles/README.md)).
