@@ -513,8 +513,6 @@ function wasm_programs(misses)
   if all then print("ok   3 " .. m.text .. "; " .. t.text .. " (" .. r.ms .. " ms)") end
 end
 
--- Gate 3, every check in order: a driver that fails stops it, and the held
--- lines that moved are pushed to `misses` (`held`).
 -- Gate 3's slow tier, run under full=1 (every push).
 function slow_tier(misses)
   for path in {"scripts/string_drop_class.shale", "scripts/walk_owner_class.shale", "scripts/global_loan_class.shale"} do held_script(misses, path) end
@@ -590,6 +588,8 @@ function slow_tier(misses)
   return nil
 end
 
+-- Gate 3, every check in order: a driver that fails stops it, and the held
+-- lines that moved are pushed to `misses` (`held`).
 function gate_three(misses)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
