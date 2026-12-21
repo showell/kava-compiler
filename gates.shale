@@ -4,6 +4,7 @@
 --   shale gates.shale                   the gates
 --   shale gates.shale coverage=1        and the coverage report too
 --   shale gates.shale take_outcomes=1   write this run's outcome lists
+--   shale gates.shale full=1            and the slow tier (every push)
 --
 -- Each check's comment beside its call says what it holds.
 
@@ -13,6 +14,11 @@ use("./scripts/proved_format.shale")
 const WHO = "gates.shale"
 const STAMP = "_build/gates-passed"
 const COVERAGE = arg("coverage", false)
+-- full=1: the slow tier too (docs/GATES.md, "The two tiers"), about 2.5
+-- minutes more: the memory classes, the browser targets, the playground,
+-- the linear-time tripwires and the compiler's growth. Only a full run
+-- writes the stamp scripts/push.shale reads, so every push carries one.
+const FULL = arg("full", false)
 -- take_outcomes=1: the strip, reader-strip and proved compares write this
 -- run's outcome of each program as their held list (oracles/middle/
 -- *_outcomes.txt), the deliberate move when a program's outcome changes
@@ -509,68 +515,9 @@ end
 
 -- Gate 3, every check in order: a driver that fails stops it, and the held
 -- lines that moved are pushed to `misses` (`held`).
-function gate_three(misses)
-  oracle_gate()
-  -- The fault-text inventory (scripts/fault_texts.shale): every fault text
-  -- front_end/ declares has an oracle, or an excuse it names; a stop fails.
-  local texts = run({"shale", "scripts/fault_texts.shale"}, {timeout_ms = 60000, tail = 40})
-  local texts_line = re_find(texts.out, "ok   3 fault texts: [^\n]*")
-  if texts.ended ~= "exit" or texts.code ~= 0 or texts_line == nil then
-    print(texts.out)
-    fail(WHO .. ": 3 fault texts failed")
-  end
-  print(texts_line.text .. " (" .. texts.ms .. " ms)")
-  -- The middle layers' oracles (scripts/middle_oracles_gate.shale): the
-  -- stated refusals, each program's outputs, each `.found` refusal held to
-  -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
-  -- items and their near-miss pairs. The reader strips below compare
-  -- the OCaml with the strip outputs, and the found compare
-  -- (FOUND) with the `.found` oracles.
-  local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
-  if middle.ended ~= "exit" or middle.code ~= 0 then
-    print(middle.out)
-    fail(WHO .. ": 3 middle oracles failed")
-  end
-  local said = {}
-  for h in re_lines(middle.out, "^ok ") do push(said, h.text) end
-  print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
-  -- The VM's oracles (scripts/vm_oracles_gate.shale): each
-  -- input's outputs and stated refusals and stops; the compares below read them.
-  local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
-  if vm.ended ~= "exit" or vm.code ~= 0 then
-    print(vm.out)
-    fail(WHO .. ": 3 vm oracles failed")
-  end
-  local vm_said = {}
-  for h in re_lines(vm.out, "^ok ") do push(vm_said, h.text) end
-  print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
-  -- The wasm backend's oracles (scripts/wasm_oracles_gate.shale,
-  -- oracles/README.md): each input's outputs, refusals, races and canvas modules,
-  -- and the one golden held to node. About 0.2 s.
-  local wasm = run({"shale", "scripts/wasm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
-  if wasm.ended ~= "exit" or wasm.code ~= 0 then
-    print(wasm.out)
-    fail(WHO .. ": 3 wasm oracles failed")
-  end
-  local wasm_said = {}
-  for h in re_lines(wasm.out, "^ok ") do push(wasm_said, h.text) end
-  print(join(wasm_said, "\n") .. " (" .. wasm.ms .. " ms in all)")
-  reader(misses)
-  reader_strips(misses)
-  strips(misses)
-  programs(misses)
-  trap_texts(misses)
-  found(misses)
-  proved_rules(misses)
-  places()
-  numbers()
-  vm_end_to_end()
-  wasm_validate()
-  wasm_runtime(misses)
-  wasm_programs(misses)
-  wasm_no_crashes(misses)
-  for path in {"scripts/string_drop_class.shale", "scripts/walk_owner_class.shale", "scripts/global_loan_class.shale", "scripts/fire_checks.shale"} do held_script(misses, path) end
-  x86_checks(misses)
+-- Gate 3's slow tier, run under full=1 (every push).
+function slow_tier(misses)
+  for path in {"scripts/string_drop_class.shale", "scripts/walk_owner_class.shale", "scripts/global_loan_class.shale"} do held_script(misses, path) end
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
   -- (31), failing on any integer constant past either int, a unit test
@@ -640,6 +587,72 @@ function gate_three(misses)
     fail(WHO .. ": 3 compiler growth printed no ok line")
   end
   print(join(growth_said, "\n") .. " (" .. growth.ms .. " ms in all)")
+  return nil
+end
+
+function gate_three(misses)
+  oracle_gate()
+  -- The fault-text inventory (scripts/fault_texts.shale): every fault text
+  -- front_end/ declares has an oracle, or an excuse it names; a stop fails.
+  local texts = run({"shale", "scripts/fault_texts.shale"}, {timeout_ms = 60000, tail = 40})
+  local texts_line = re_find(texts.out, "ok   3 fault texts: [^\n]*")
+  if texts.ended ~= "exit" or texts.code ~= 0 or texts_line == nil then
+    print(texts.out)
+    fail(WHO .. ": 3 fault texts failed")
+  end
+  print(texts_line.text .. " (" .. texts.ms .. " ms)")
+  -- The middle layers' oracles (scripts/middle_oracles_gate.shale): the
+  -- stated refusals, each program's outputs, each `.found` refusal held to
+  -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
+  -- items and their near-miss pairs. The reader strips below compare
+  -- the OCaml with the strip outputs, and the found compare
+  -- (FOUND) with the `.found` oracles.
+  local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
+  if middle.ended ~= "exit" or middle.code ~= 0 then
+    print(middle.out)
+    fail(WHO .. ": 3 middle oracles failed")
+  end
+  local said = {}
+  for h in re_lines(middle.out, "^ok ") do push(said, h.text) end
+  print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
+  -- The VM's oracles (scripts/vm_oracles_gate.shale): each
+  -- input's outputs and stated refusals and stops; the compares below read them.
+  local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
+  if vm.ended ~= "exit" or vm.code ~= 0 then
+    print(vm.out)
+    fail(WHO .. ": 3 vm oracles failed")
+  end
+  local vm_said = {}
+  for h in re_lines(vm.out, "^ok ") do push(vm_said, h.text) end
+  print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
+  -- The wasm backend's oracles (scripts/wasm_oracles_gate.shale,
+  -- oracles/README.md): each input's outputs, refusals, races and canvas modules,
+  -- and the one golden held to node. About 0.2 s.
+  local wasm = run({"shale", "scripts/wasm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
+  if wasm.ended ~= "exit" or wasm.code ~= 0 then
+    print(wasm.out)
+    fail(WHO .. ": 3 wasm oracles failed")
+  end
+  local wasm_said = {}
+  for h in re_lines(wasm.out, "^ok ") do push(wasm_said, h.text) end
+  print(join(wasm_said, "\n") .. " (" .. wasm.ms .. " ms in all)")
+  reader(misses)
+  reader_strips(misses)
+  strips(misses)
+  programs(misses)
+  trap_texts(misses)
+  found(misses)
+  proved_rules(misses)
+  places()
+  numbers()
+  vm_end_to_end()
+  wasm_validate()
+  wasm_runtime(misses)
+  wasm_programs(misses)
+  wasm_no_crashes(misses)
+  held_script(misses, "scripts/fire_checks.shale")
+  x86_checks(misses)
+  if FULL then slow_tier(misses) else print("--   3 slow tier skipped (the memory classes, browser targets, playground, tripwires, compiler growth): shale gates.shale full=1") end
   return nil
 end
 
@@ -738,9 +751,11 @@ function main()
   else
     print("--   coverage report: shale gates.shale coverage=1")
   end
-  -- The stamp scripts/push.shale reads: this tree passed, unchanged during
-  -- the run.
-  if judged ~= nil and judged_tree() == judged then
+  -- The stamp scripts/push.shale reads: this tree passed both tiers,
+  -- unchanged during the run.
+  if not FULL then
+    print("--   no stamp for scripts/push.shale: the per-commit tier; a push needs shale gates.shale full=1")
+  elseif judged ~= nil and judged_tree() == judged then
     replace(STAMP, judged .. "\n")
     print("--   passed on tree " .. judged .. " (" .. STAMP .. ")")
   else

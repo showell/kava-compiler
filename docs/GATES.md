@@ -2,7 +2,8 @@
 
 `gates.shale`, at the repository's root, runs every gate: `shale
 gates.shale`. It is the one entry a merge runs; `scripts/` holds what runs
-on demand. The whole set targets about a minute. Each check's comment
+on demand. It runs in two tiers (below): every commit about 2 minutes,
+every push about 4. Each check's comment
 beside its call in gates.shale, and its script's header, say what it
 holds; an OCaml check says it in its types and names. This page holds the
 rules and the shape.
@@ -40,11 +41,21 @@ rules and the shape.
   message=<file> files=<paths>` (or `all=1`), which runs it on the staged
   change (`staged=1`) and commits only when it passes and the staged set is
   the one named; it also runs on demand and in review.
-- **A push carries a gate run.** `shale scripts/push.shale` pushes only
-  when gates.shale last passed on HEAD's tree (its stamp, written when
-  nothing was unstaged or untracked).
+- **A push carries a full gate run.** `shale scripts/push.shale` pushes
+  only when `shale gates.shale full=1` last passed on HEAD's tree (its
+  stamp, written by a full run when nothing was unstaged or untracked).
 - **Wall time is the budget.** Anything slower than the set runs by its own
   script, on purpose, when what it guards has changed.
+
+## The two tiers
+
+Steve 12-21: "your gate strategy seems like the right balance." Every
+commit runs `shale gates.shale`: gates 1 and 2 and gate 3 without its slow
+tier. A push runs `shale gates.shale full=1`, which adds the slow tier: the
+memory classes (string drops, walk owners, global loans), the browser
+targets (and the wasm numbers compare they carry), the playground, the
+linear-time tripwires and the compiler's growth. Push once per clump of
+commits, so the slow tier runs once a clump.
 
 ## The three gates
 
@@ -63,8 +74,8 @@ rules and the shape.
    fuzz and the fault texts; the middle's reader, strips, Found, proved
    facts and trap texts; the VM's places, numbers and runs; wasm's encoder,
    programs, refusals and class checks; x86's encodings, runs, census, hot
-   loop and number texts; the browser targets and the playground; the
-   linear-time tripwires.
+   loop and number texts; and, in the slow tier, the browser targets, the
+   playground, the linear-time tripwires and the compiler's growth.
 
 A line gate 3 holds (gates_held.shale; gates_derived.shale builds those
 that follow from the oracles) that moves is printed as MOVED, gate 3 runs

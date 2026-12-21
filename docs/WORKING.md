@@ -93,13 +93,15 @@ From a kava-compiler checkout, all through Shale:
 
 - **After each edit:** `shale scripts/build.shale` (dune build and the
   name lint, seconds).
-- **Gates:** `shale gates.shale` (about 3 minutes; `take_outcomes=1`
-  writes deliberate outcome moves). Never run them in the background while
+- **Gates:** `shale gates.shale` every commit (about 2 minutes), `shale
+  gates.shale full=1` before a push (about 4; GATES.md, "The two tiers";
+  `take_outcomes=1` writes deliberate outcome moves). Never run them in the background while
   editing or building the same checkout: the dune builds collide.
 - **Oracles:** after editing a program's source or a printer,
   `shale scripts/oracle_regen.shale` (seconds): it reprints every oracle
   the port prints, names what moved, and runs the oracle gates.
-- **Commit and push:** stage everything, pass the gates, then
+- **Commit and push:** stage everything, pass the gates (full=1 before a
+  push), then
   `shale scripts/commit.shale message=<file> all=1` (commit_check wants
   "Refused for now:" and "Expected:" lines for moved artifacts) and
   `shale scripts/push.shale` (it pushes only a gated tree; q307: the first
