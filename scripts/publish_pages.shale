@@ -86,7 +86,7 @@ function main()
   local check = run(argv, {cwd = SITE, timeout_ms = 300000, tail = 20, want = "script: check_kava_pages.mjs loads each page in headless Chromium"})
   print(trim(check.out))
   if check.code ~= 0 then fail(WHO .. ": a page did not draw cleanly; roc-apps' site/live/kava/ is changed and not committed") end
-  print("frames: " .. real(shots))
+  print("frames: " .. real(keep_dir(shots)))
   print("staged " .. join(dests, ", ") .. "; commit roc-apps, then shale site/deploy.shale there")
   return nil
 end
