@@ -4,14 +4,18 @@
 // the end), charCodeAt and codePointAt (past U+FFFF, the whole code point
 // at the pair's first unit and the second surrogate at its second); then
 // indexOf, lastIndexOf, includes, startsWith and endsWith, with empty text
-// sought and text longer than the string.
+// sought and text longer than the string. A unit of a surrogate pair is
+// read only as a number: as a string it stops, since kava's strings hold
+// whole code points (string-queries-stop-char-at-pair.kava).
 const t: string = "aé€😀z€";
 let walked: string = "";
 let euros: i32 = 0;
 for (let i: i32 = 0; i < t.length; ++i) {
-  const same: boolean = t[i] === t.charAt(i) && t.at(i) === t[i] && t.at(i - t.length) === t[i];
+  const unit: i32 = t.charCodeAt(i);
+  const half: boolean = unit >= 55296 && unit <= 57343;
+  const same: boolean = half || (t[i] === t.charAt(i) && t.at(i) === t[i] && t.at(i - t.length) === t[i]);
   walked = walked + `${i}:${same} ${t.charCodeAt(i)} ${t.codePointAt(i)}|`;
-  if (t[i] === "€") ++euros;
+  if (!half && t[i] === "€") ++euros;
 }
 print_line(walked);
 print_line(`${t.length} ${euros} ${t.charAt(0)}${t[1]}${t.at(2)}${t.at(-1)}${t.at(-2)}${t.charAt(t.length - 2)}`);

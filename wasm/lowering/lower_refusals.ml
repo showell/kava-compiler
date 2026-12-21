@@ -85,7 +85,9 @@ let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what positio
 let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:Number ~what position
 
 let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "lastIndexOf" ]
-let text_methods = Long_lists.append [ "slice"; "charCodeAt"; "indexOf"; "includes" ] String_methods.keys
+let text_methods =
+  Long_lists.append (Long_lists.append [ "slice" ] String_methods.keys)
+    (List.filter_map (fun m -> let f = Builtin_table.text_facts m in if f.role = Builtin_table.Query then Some f.name else None) Builtin_table.text_methods)
 let compiled_methods = Long_lists.append array_methods (Long_lists.append text_methods Map_forms.method_names)
 
 let array_method_text key =
@@ -271,7 +273,7 @@ and plain_expression facts own ~at (e : expression) =
       if not (List.mem key text_methods) then refuse (text_method_text key count) (Some member_at);
       (match key with
        | "slice" when count = 2 -> ()
-       | ("charCodeAt" | "indexOf" | "includes") when count = 1 -> ()
+       | _ when (match Builtin_table.text_method_named key with Some m -> (Builtin_table.text_facts m).role = Builtin_table.Query && List.length (Builtin_table.text_facts m).parameters = count | None -> false) -> ()
        | _ when (match String_methods.arguments_of_key key with Some kinds -> List.length kinds = count | None -> false) -> ()
        | _ -> refuse (text_method_text key count) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments;
@@ -286,8 +288,15 @@ and plain_expression facts own ~at (e : expression) =
                | Single _, Number_argument -> numbers_wanted [ argument ]
                | Spread _, _ -> ())
              arguments kinds
-       | None when key = "indexOf" || key = "includes" ->
-           List.iter (function Single a -> text_wanted a | Spread _ -> ()) arguments
+       | None when (match Builtin_table.text_method_named key with Some m -> (Builtin_table.text_facts m).role = Builtin_table.Query | None -> false) ->
+           let parameters = (Builtin_table.text_facts (Option.get (Builtin_table.text_method_named key))).parameters in
+           List.iteri
+             (fun i argument ->
+               match argument, List.nth_opt parameters i with
+               | Single a, Some Builtin_table.Text -> text_wanted a
+               | Single _, _ -> numbers_wanted [ argument ]
+               | Spread _, _ -> ())
+             arguments
        | None -> numbers_wanted arguments)
   | Call { position; _ } ->
       refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods" (Some position)
@@ -325,6 +334,9 @@ and plain_expression facts own ~at (e : expression) =
               if Node_kinds.natural facts operand <> Node_kinds.natural facts e then
                 refuse "a spread in an array of anything but an array of the literal's own type" (Some p))
         items
+  | Index { receiver; key; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      expression facts own ~at receiver;
+      numeric_arguments facts [ Single key ] ~what:"a string's item read at a value that is not a number or an integer" (Some position)
   | Index { receiver; key; position; _ } ->
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
       expression facts own ~at receiver;

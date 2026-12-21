@@ -1,0 +1,6 @@
+// stop: kava: a string's `slice` inside a surrogate pair: kava's strings hold whole code points, so a cut can't fall between a pair's two halves
+// charAt of one half of a pair stops (JavaScript answers a lone
+// surrogate); the unit before the pair reads.
+const t: string = "a😀";
+print_line(t.charAt(0));
+print_line(t.charAt(1));

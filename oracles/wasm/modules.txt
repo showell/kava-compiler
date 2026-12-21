@@ -227,7 +227,13 @@ oracles/wasm/programs/wasm/tests/string-methods-stop-split.kava	22530 bytes, md5
 oracles/wasm/programs/wasm/tests/string-methods.kava	29410 bytes, md5 edfad8e5ad4516d488ad854d7ee6732c
 oracles/wasm/programs/wasm/tests/string-of-number.kava	18694 bytes, md5 d02065d83539d1f1504e46eaa9016720
 oracles/wasm/programs/wasm/tests/string-order-equal.kava	6840 bytes, md5 955299d18a82064af056b17a60a3b06d
+oracles/wasm/programs/wasm/tests/string-queries-stop-at.kava	18488 bytes, md5 45cb36b822eadf8726f3df3877efa29b
+oracles/wasm/programs/wasm/tests/string-queries-stop-char-at-pair.kava	18466 bytes, md5 a973176a2cbb38a3a9c5656a3f8ac1b4
+oracles/wasm/programs/wasm/tests/string-queries-stop-char-at.kava	18457 bytes, md5 60bd5d0b67e656f6db7f21cd3aa348a3
 oracles/wasm/programs/wasm/tests/string-queries-stop-char-code-at.kava	18503 bytes, md5 590ad15a8db442602f66faca650a97da
+oracles/wasm/programs/wasm/tests/string-queries-stop-code-point-at.kava	18790 bytes, md5 9f2e1fd602d4f8c8e3098f6c3815676a
+oracles/wasm/programs/wasm/tests/string-queries-stop-item.kava	18441 bytes, md5 772e70e8a31a6c5402df79d25d697f7b
+oracles/wasm/programs/wasm/tests/string-queries.kava	26099 bytes, md5 3da0b61fdb1d71397248ba29c94eb846
 oracles/wasm/programs/wasm/tests/string-slices.kava	18789 bytes, md5 e6b63bea41090cf72563af8f2830c5b2
 oracles/wasm/programs/wasm/tests/string-utf16-lengths.kava	19836 bytes, md5 13c815412b8dc8896795a4cd29b18176
 oracles/wasm/programs/wasm/tests/strings-as-values.kava	17647 bytes, md5 b758dd306819429f917490eca37bc455

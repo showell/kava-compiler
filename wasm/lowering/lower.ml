@@ -1170,6 +1170,12 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       let kind = match Node_kinds.natural facts e with Some k -> k | None -> invalid_arg "Lower: an array literal with no kind" in
       array_made ctx kind items;
       Some kind
+  | Index { receiver; key; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      text_query ctx Builtin_table.Char_at ~receiver ~arguments:[ Single key ] ~position
+  | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
+    when Node_kinds.natural facts receiver = Some Value_kind.Text
+         && (match Builtin_table.text_method_named key with Some (Char_at | At | Code_point_at | Last_index_of | Starts_with | Ends_with) -> true | _ -> false) ->
+      text_query ctx (Option.get (Builtin_table.text_method_named key)) ~receiver ~arguments ~position
   | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       invalid_arg "Lower: an inline array's item read as one value"
   | Index { receiver; key; _ } when is_proved_read ctx e ->
@@ -1514,6 +1520,115 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
       Program_facts.result_kind facts binding)
   | _ -> invalid_arg "Lower: an expression Lower_refusals refuses"
+
+and text_query ctx (m : Builtin_table.text_method) ~receiver ~(arguments : element list) ~position : Value_kind.t option =
+  let trap () =
+    match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Text_read) with
+    | Some trap -> trap
+    | None -> failwith "kava bug: a string's read with no trap proved"
+  in
+  known ctx ~kind:Value_kind.Text receiver;
+  let t = new_local ctx Value_kind.Text in
+  local_set ctx t;
+  let number_held a =
+    known ctx ~kind:Value_kind.Number a;
+    let n = new_local ctx Value_kind.Number in
+    local_set ctx n;
+    n
+  in
+  let text_held a =
+    known ctx ~kind:Value_kind.Text a;
+    let s = new_local ctx Value_kind.Text in
+    local_set ctx s;
+    s
+  in
+  let length () = local_get ctx t; runtime_call ctx Runtime.length_routine in
+  let unit_at n = local_get ctx t; local_get ctx n; read_call ctx String_reads.char_code_at_routine in
+  let checked_unit n =
+    unit_at n;
+    let u = new_local ctx Value_kind.Number in
+    local_set ctx u;
+    Lower_traps.unit_checked (emitter ctx) ctx.shared.census (trap ()) ~unit:u
+  in
+  let f64 x = add ctx (Wasm_instr.F64_const x) in
+  let search s from = local_get ctx t; local_get ctx s; from (); read_call ctx String_reads.index_of_routine in
+  match m, arguments with
+  | (Char_at | At), [ Single index ] ->
+      let n = number_held index in
+      if m = At then begin
+        local_get ctx n; f64 0.0; numeric ctx Numeric_op.F64_lt;
+        let label = Code.if_ ctx.code Block_type.Empty in
+        local_get ctx n; length (); numeric ctx Numeric_op.F64_add; local_set ctx n;
+        Code.end_ ctx.code label
+      end;
+      checked_unit n;
+      add ctx Wasm_instr.Drop;
+      local_get ctx t; local_get ctx n; local_get ctx n; f64 1.0; numeric ctx Numeric_op.F64_add;
+      runtime_call ctx Runtime.slice_routine;
+      Some Value_kind.Text
+  | Code_point_at, [ Single index ] ->
+      let n = number_held index in
+      checked_unit n;
+      let u = new_local ctx Value_kind.Number in
+      local_set ctx u;
+      let r = new_local ctx Value_kind.Number in
+      local_get ctx u; local_set ctx r;
+      local_get ctx u; f64 55296.0; numeric ctx Numeric_op.F64_ge;
+      local_get ctx u; f64 56319.0; numeric ctx Numeric_op.F64_le;
+      numeric ctx Numeric_op.I32_and;
+      let lead = Code.if_ ctx.code Block_type.Empty in
+      let next = new_local ctx Value_kind.Number in
+      local_get ctx n; f64 1.0; numeric ctx Numeric_op.F64_add; local_set ctx next;
+      unit_at next;
+      let v = new_local ctx Value_kind.Number in
+      local_set ctx v;
+      local_get ctx v; f64 56320.0; numeric ctx Numeric_op.F64_ge;
+      local_get ctx v; f64 57343.0; numeric ctx Numeric_op.F64_le;
+      numeric ctx Numeric_op.I32_and;
+      let trail = Code.if_ ctx.code Block_type.Empty in
+      local_get ctx u; f64 55296.0; numeric ctx Numeric_op.F64_sub; f64 1024.0; numeric ctx Numeric_op.F64_mul;
+      local_get ctx v; f64 56320.0; numeric ctx Numeric_op.F64_sub; numeric ctx Numeric_op.F64_add;
+      f64 65536.0; numeric ctx Numeric_op.F64_add; local_set ctx r;
+      Code.end_ ctx.code trail;
+      Code.end_ ctx.code lead;
+      local_get ctx r;
+      numeric ctx Numeric_op.I64_trunc_f64_s;
+      Some Value_kind.Integer
+  | Starts_with, [ Single sought ] ->
+      let s = text_held sought in
+      search s (fun () -> f64 0.0);
+      add ctx (Wasm_instr.I64_const 0L);
+      numeric ctx Numeric_op.I64_eq;
+      Some Value_kind.Boolean
+  | Ends_with, [ Single sought ] ->
+      let s = text_held sought in
+      let from = new_local ctx Value_kind.Number in
+      length (); local_get ctx s; runtime_call ctx Runtime.length_routine; numeric ctx Numeric_op.F64_sub; local_set ctx from;
+      search s (fun () -> local_get ctx from);
+      local_get ctx from; numeric ctx Numeric_op.I64_trunc_f64_s;
+      numeric ctx Numeric_op.I64_eq;
+      local_get ctx from; f64 0.0; numeric ctx Numeric_op.F64_ge;
+      numeric ctx Numeric_op.I32_and;
+      Some Value_kind.Boolean
+  | Last_index_of, [ Single sought ] ->
+      let s = text_held sought in
+      let found = new_local ctx Value_kind.Integer and p = new_local ctx Value_kind.Integer and size = new_local ctx Value_kind.Number in
+      add ctx (Wasm_instr.I64_const (-1L)); local_set ctx found;
+      length (); local_set ctx size;
+      search s (fun () -> f64 0.0); local_set ctx p;
+      let exit_label = Code.block ctx.code Block_type.Empty in
+      let top = Code.loop ctx.code Block_type.Empty in
+      local_get ctx p; add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_lt_s; Code.br_if ctx.code exit_label;
+      local_get ctx p; local_set ctx found;
+      local_get ctx p; numeric ctx Numeric_op.F64_convert_i64_s; local_get ctx size; numeric ctx Numeric_op.F64_ge; Code.br_if ctx.code exit_label;
+      search s (fun () -> local_get ctx p; numeric ctx Numeric_op.F64_convert_i64_s; f64 1.0; numeric ctx Numeric_op.F64_add);
+      local_set ctx p;
+      Code.br ctx.code top;
+      Code.end_ ctx.code top;
+      Code.end_ ctx.code exit_label;
+      local_get ctx found;
+      Some Value_kind.Integer
+  | _ -> invalid_arg "Lower: a string's query Lower_refusals refuses"
 
 and arguments_pushed ctx binding arguments =
   let f =

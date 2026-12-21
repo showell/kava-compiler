@@ -1,0 +1,3 @@
+a
+kava: a string's `slice` inside a surrogate pair: kava's strings hold whole code points, so a cut can't fall between a pair's two halves
+[exit 1]

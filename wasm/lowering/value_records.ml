@@ -462,5 +462,8 @@ let escapes_answers values : Escapes.backend_answers =
     record_kind = record_kind values;
     boxed = is_boxed values;
     flat_literal = is_flat_literal values;
-    fresh_string_method = (fun key -> Option.is_some (String_methods.routine_of_key key));
+    fresh_string_method =
+      (fun key ->
+        Option.is_some (String_methods.routine_of_key key) || key = "[]"
+        || match Builtin_table.text_method_named key with Some (Char_at | At) -> true | _ -> false);
   }

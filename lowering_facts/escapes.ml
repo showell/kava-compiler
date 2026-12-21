@@ -398,6 +398,10 @@ and plain_value st u (e : expression) : int option =
   | Member { receiver; key; _ } -> (
       let r = value st u receiver in
       match r with Some r when is_heap_value facts e -> Some (contents_class st r ~key) | _ -> None)
+  | Index { receiver; key; position; _ } when st.answers.fresh_string_method "[]" && Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      ignore (value st u receiver);
+      ignore (value st u key);
+      Some (site st u Remade ~position:(Some position) e ~keys:[])
   | Index { receiver; key; _ } -> (
       let r = value st u receiver in
       ignore (value st u key);
@@ -992,6 +996,7 @@ let site_number t (e : expression) =
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
   | Call { callee = Member { key; _ }; position; _ } when Text_methods.is_remade key -> at Remade position
+  | Index { position; _ } -> at Remade position
   | New (_, _, position) -> at Collection position
   | _ -> None
 

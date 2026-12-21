@@ -262,9 +262,10 @@ let () =
   refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const m: Map<string, i32> = new Map();\n  m.set(\"k\", 1);\n  return a - b;\n});\nprint_line(`${xs.length}`);"
     "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   List.iter
-    (fun key ->
-      same ("Text_methods.is_remade " ^ key)
-        (string_of_bool (Text_methods.is_remade key))
-        (string_of_bool (Wasm_backend.String_methods.routine_of_key key <> None && key <> "split")))
-    [ "trim"; "toUpperCase"; "toLowerCase"; "repeat"; "padEnd"; "replaceAll"; "split"; "slice"; "indexOf"; "charCodeAt"; "padStart"; "at" ];
+    (fun (key, remade) -> same ("Text_methods.is_remade " ^ key) (string_of_bool (Text_methods.is_remade key)) (string_of_bool remade))
+    [ ("trim", true); ("toUpperCase", true); ("toLowerCase", true); ("repeat", true); ("padEnd", true); ("replaceAll", true); ("padStart", true); ("at", true);
+      ("charAt", true); ("split", false); ("slice", false); ("indexOf", false); ("charCodeAt", false); ("codePointAt", false) ];
+  same "every string method wasm makes a fresh string with is remade"
+    (string_of_bool (List.for_all (fun key -> Text_methods.is_remade key) (List.filter (fun key -> key <> "split") Wasm_backend.String_methods.keys)))
+    "true";
   finish "WASM LOWERING"

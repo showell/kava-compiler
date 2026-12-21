@@ -81,7 +81,7 @@ global	parseFloat()	no site	-	in the table
 global	parseInt()	no site	-	in the table
 global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
-global	print_line()	1169 sites in 361 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
+global	print_line()	1171 sites in 362 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
 global	rect()	no site	-	in the table
 global	stroke()	no site	-	in the table
 global	text()	no site	-	in the table
@@ -100,21 +100,21 @@ record	.<field>	3027 sites in 74 programs	first benchmark_kava_programs/bank.kav
 string	.length	233 sites in 68 programs	first benchmark_kava_programs/city.kava:106:37	-
 string	[]	7 sites in 2 programs	first wasm/tests/string-queries-stop-item.kava:5:13	-
 string	at()	7 sites in 2 programs	first wasm/tests/string-queries-stop-at.kava:5:13	in the table
-string	charAt()	5 sites in 2 programs	first wasm/tests/string-queries-stop-char-at.kava:4:13	in the table
-string	charCodeAt()	35 sites in 10 programs	first benchmark_kava_programs/city.kava:42:73	in the table
+string	charAt()	7 sites in 3 programs	first wasm/tests/string-queries-stop-char-at-pair.kava:5:13	in the table
+string	charCodeAt()	36 sites in 10 programs	first benchmark_kava_programs/city.kava:42:73	in the table
 string	codePointAt()	3 sites in 2 programs	first wasm/tests/string-queries-stop-code-point-at.kava:5:16	in the table
 string	concat()	5 sites in 1 program	first wasm/tests/string-producers.kava:12:19	in the table
-string	endsWith()	7 sites in 1 program	first wasm/tests/string-queries.kava:20:16	in the table
+string	endsWith()	7 sites in 1 program	first wasm/tests/string-queries.kava:24:16	in the table
 string	includes()	11 sites in 5 programs	first benchmark_kava_programs/city.kava:110:60	in the table
 string	indexOf()	19 sites in 8 programs	first benchmark_kava_programs/city.kava:450:79	in the table
-string	lastIndexOf()	5 sites in 1 program	first wasm/tests/string-queries.kava:18:36	in the table
+string	lastIndexOf()	5 sites in 1 program	first wasm/tests/string-queries.kava:22:36	in the table
 string	padEnd()	9 sites in 3 programs	first benchmark_kava_programs/city.kava:450:30	in the table
 string	padStart()	7 sites in 1 program	first wasm/tests/string-producers.kava:11:21	in the table
 string	repeat()	18 sites in 7 programs	first benchmark_kava_programs/city.kava:111:31	in the table
 string	replaceAll()	16 sites in 6 programs	first benchmark_kava_programs/city.kava:432:42	in the table
 string	slice()	88 sites in 11 programs	first benchmark_kava_programs/city.kava:450:59	in the table
 string	split()	24 sites in 9 programs	first benchmark_kava_programs/city.kava:245:32	in the table
-string	startsWith()	7 sites in 1 program	first wasm/tests/string-queries.kava:19:61	in the table
+string	startsWith()	7 sites in 1 program	first wasm/tests/string-queries.kava:23:61	in the table
 string	substring()	7 sites in 1 program	first wasm/tests/string-producers.kava:8:16	in the table
 string	toLowerCase()	2 sites in 2 programs	first benchmark_kava_programs/city.kava:431:19	in the table
 string	toString()	3 sites in 1 program	first wasm/tests/string-producers.kava:12:95	in the table
