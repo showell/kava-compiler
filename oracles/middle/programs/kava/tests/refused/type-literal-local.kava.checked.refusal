@@ -1,1 +1,0 @@
-kava: type: `i` starts as an integer literal, so its uses give it its type, and `i += 0.5` gives it a number: no one type holds both a number and an i32: write one to a typed local of its own (line 7, column 1)

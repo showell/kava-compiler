@@ -149,13 +149,13 @@
  (libraries corpus unix)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The trap texts' check (checks/trap_texts_in_checked.ml): Trap_texts'
-; strings held to each program's .checked.js, both ways, and its messages
-; to the wasm oracles' runs that trap.
+; The trap runs' check (checks/trap_runs.ml): each wasm oracle run that
+; traps prints one of its program's Trap_texts messages, in kava's trap
+; form, its operation the source's at its place.
 (executable
- (name trap_texts_in_checked)
- (modules trap_texts_in_checked)
- (libraries corpus compiler middle strip_refusals wasm_backend)
+ (name trap_runs)
+ (modules trap_runs)
+ (libraries corpus compiler middle wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 (executable

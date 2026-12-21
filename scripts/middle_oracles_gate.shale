@@ -14,8 +14,7 @@
 -- - refusals: each kava/tests/refused program's oracle, in every mode, is
 --   exactly `kava: ` and the refusal its own first line states
 --   (`// refused: <why> (line <n>, column <n>)`);
--- - outputs: every program has exactly one output a mode (checked at most
---   one), one `.found`, one `.reader` and one `.proved`, and every output
+-- - outputs: every program has exactly one strip output, one `.found`, one `.reader` and one `.proved`, and every output
 --   its program; each is read by its format's reader
 --   (scripts/found_format.shale, reader_format.shale, proved_format.shale)
 --   for the refusal step the checks below compare;
@@ -48,7 +47,7 @@ function program_stems(folder)
   return sort(out)
 end
 const REFUSED = "kava/tests/refused"
-const MODES = {"strip", "checked"}
+const MODES = {"strip"}
 const MARK = "// refused: "
 -- The steps of a `kava-found 1` refusal that are U3's (the format's steps
 -- are scripts/found_format.shale's FOUND_STEPS).
@@ -177,13 +176,10 @@ function check_counts()
   end
   if #orphans > 0 then fail(WHO .. ": 3 middle counts: files that are no program's output: " .. join(take(orphans, 5), ", ")) end
   local missing = {}
-  -- A checked build is the Roc's (the port writes none yet), so a program
-  -- edited since its seed has none: checked holds at most one output,
-  -- strip exactly one (one copy of each program, 12-18).
   for p in keys(programs) do
     for mode in MODES do
       local outputs_seen = get(seen, p .. " " .. mode, 0)
-      local is_wrong = outputs_seen > 1 or (outputs_seen == 0 and mode ~= "checked")
+      local is_wrong = outputs_seen ~= 1
       if is_wrong then push(missing, p .. " (" .. mode .. ": " .. outputs_seen .. " outputs)") end
     end
     if not has_key(found_seen, p) then push(missing, p .. " (no .found)") end

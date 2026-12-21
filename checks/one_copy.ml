@@ -22,7 +22,7 @@ let files_under dir =
   in
   List.sort compare (walk [] [ dir ])
 
-let derived_suffixes = [ ".strip.js"; ".checked.js"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
+let derived_suffixes = [ ".strip.js"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
 
 let is_program path : bool =
   (Filename.check_suffix path ".kava" || Filename.check_suffix path ".js" || Filename.check_suffix path ".roc" || Filename.check_suffix path ".program")

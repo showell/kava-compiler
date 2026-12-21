@@ -218,20 +218,18 @@ function reader(misses)
   return nil
 end
 
--- Gate 3's trap texts (U8-b): TRAP_TEXTS and TRAP_RUNS, held exactly.
+-- Gate 3's trap runs (U8-b): TRAP_RUNS and PIN_TRAPS, held exactly.
 function trap_texts(misses)
-  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_texts_in_checked.exe", "--", oracles_middle_programs(), oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
-  local t = re_find(r.out, "trap texts: [^\n]*")
+  local r = run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_runs.exe", "--", oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
   local u = re_find(r.out, "trap runs: [^\n]*")
-  if r.ended ~= "exit" or r.code ~= 0 or t == nil or u == nil then
+  if r.ended ~= "exit" or r.code ~= 0 or u == nil then
     print(r.out)
     fail(WHO .. ": 3 trap texts failed (above)")
   end
   local p = re_find(r.out, "pin traps: [^\n]*")
   local pins = all_pass(misses, "PIN_TRAPS", p == nil and "missing" or p.text)
-  local texts = all_pass(misses, "TRAP_TEXTS", t.text)
   local runs = all_pass(misses, "TRAP_RUNS", u.text)
-  if pins and texts and runs then print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
+  if pins and runs then print("ok   3 " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
@@ -529,7 +527,7 @@ function gate_three(misses)
   -- stated refusals, each program's outputs, each `.found` refusal held to
   -- kava's strip refusal, and oracles/found-extra's programs, their Founds'
   -- items and their near-miss pairs. The reader strips below compare
-  -- the OCaml with the strip and checked outputs, and the found compare
+  -- the OCaml with the strip outputs, and the found compare
   -- (FOUND) with the `.found` oracles.
   local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if middle.ended ~= "exit" or middle.code ~= 0 then

@@ -1,1 +1,0 @@
-kava: type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 10, column 12)

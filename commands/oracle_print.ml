@@ -11,9 +11,7 @@ let front_end = { name = "front_end"; folders = [ "oracles/front_end/inputs/" ];
 let middle =
   { name = "middle"; folders = [ "oracles/middle/programs/" ]; program_suffix = "";
     printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ];
-    unprinted =
-      [ (".checked.js", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)");
-        (".checked.refusal", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)") ] }
+    unprinted = [] }
 
 let vm =
   { name = "vm"; folders = [ "oracles/vm/programs/" ]; program_suffix = ""; printed = [ ".places"; ".canvas-places" ];

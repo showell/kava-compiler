@@ -52,11 +52,11 @@ Kava is a strict, typed language whose syntax is JavaScript's: a JavaScript subs
 
 So the loop is: compile, apply the fix the refusal names, compile again.
 
-**Kava's syntax only adds to JavaScript's.** What Kava says beyond JavaScript (a type, an ownership word, a cost claim, a contract, a ghost) is an annotation added to JavaScript's syntax, never a second syntax for something JavaScript says, so every program transpiles with ease. **[Status: Built]** Strip mode takes the annotations out and keeps every other byte and line number (`commands/kava_strip`, held to each program's `.strip.js`); node runs the result (section 2.1, "No -0", says where Kava's meaning differs on purpose). **[Status: Held]** Checked mode writes the run-time checks in; it isn't written, and each program's `.checked.js` oracle holds what it writes.
+**Kava's syntax only adds to JavaScript's.** What Kava says beyond JavaScript (a type, an ownership word, a cost claim, a contract, a ghost) is an annotation added to JavaScript's syntax, never a second syntax for something JavaScript says, so every program transpiles with ease. **[Status: Built]** Strip mode takes the annotations out and keeps every other byte and line number (`commands/kava_strip`, held to each program's `.strip.js`); node runs the result (section 2.1, "No -0", says where Kava's meaning differs on purpose). **[Status: Decided]** Checked mode writes the run-time checks in; it isn't written, and no oracle holds what it writes.
 
 ## 2. The rules
 
-A refusal in this section is Built unless it is tagged: kava-compiler's middle runs through the type rules, and the gates hold it to every program's `.proved` oracle whole. A rule whose home isn't named is the type rules'. What a program does when it runs is held untagged: what strip mode writes is Built; what checked and test mode write is Held by the `.checked.js` oracles; what wasm and x86 print and trap is held by oracles/wasm and the x86 gates. The static cost check and the contracts' prover are not written, so their claims are tagged Held.
+A refusal in this section is Built unless it is tagged: kava-compiler's middle runs through the type rules, and the gates hold it to every program's `.proved` oracle whole. A rule whose home isn't named is the type rules'. What a program does when it runs is held untagged: what strip mode writes is Built; what checked and test mode write is Decided, and no oracle holds it; what wasm and x86 print and trap is held by oracles/wasm and the x86 gates. The static cost check and the contracts' prover are not written, so their claims are tagged Held.
 
 ### 2.1 The scalar types
 
@@ -87,7 +87,7 @@ An `i32` or an `i64` is a whole number, and holds no -0. An operation whose Java
 
 Refusing beats rewriting: a program that wrote `-0` there meant something JavaScript keeps. A `-0` in a `number` or an untyped place is JavaScript's, and stays. An untyped -0 can't reach a typed parameter: the type rules refuse an untyped argument there. A checked build's guard refuses one too, as a second line of defense.
 
-A compiled target keeps its typed integers in machine registers, which hold no -0, so this rule lets it skip the case. Checked mode and the compiled targets give 0; strip mode is plain JavaScript, so under node it prints -0 where they print 0. That is the same kind of difference strip mode has at a trap: strip mode means what kava means only where no trap fires and no -0 arises. Node is the oracle that finds bugs, not the language's definition, so a test whose answer is such a 0 is held to its checked build.
+A compiled target keeps its typed integers in machine registers, which hold no -0, so this rule lets it skip the case. Checked mode and the compiled targets give 0; strip mode is plain JavaScript, so under node it prints -0 where they print 0. That is the same kind of difference strip mode has at a trap: strip mode means what kava means only where no trap fires and no -0 arises. Node is the oracle that finds bugs, not the language's definition, so a test whose answer is such a 0 isn't held to node.
 
 String, template, boolean and bigint literals have their obvious types. In typed code a string or a template literal is a `string`, as a typed string is: a local it starts infers `string` (`let text = ""` is a `string`, and a number written to it is refused), its builtins' answers are typed (`"ab".length` is an `i64`), and a comparison with a number is refused, ``type: `"1" === 1` compares string and number: convert one (`String(1)`)``. So are `String(n)`'s and `typeof`'s answers: ``type: `String(n) === 1` compares string and number: convert one (`String(1)`)``. A `typeof` compared (`===`, `!==`) with a written string that is none of its answers, `"bigint"`, `"boolean"`, `"function"`, `"number"`, `"object"`, `"string"` and `"undefined"` (no kava value is a symbol), is refused as the misspelling it is, ``type: `typeof n === "numbr"` is always false: `typeof` never answers "numbr"; its answers are ...``. In untyped code each stays JavaScript's (test/test_typing_walk.ml). `.length` of a string or an array is `i64`. A loop over a string, `for (const c of s)`, gives each character as a `string`; over a value of no known type, which may be any iterable, its items have none (`kava/tests/string-walk.kava`, `refused/string-walk-untyped.kava`).
 
@@ -137,7 +137,7 @@ Each takes an `i32`, an `i64` or a `number`. An unknown value given to one is re
 
 ### 2.4 Overflow traps
 
-An `i32` result past its range and an `i64` result past ±(2^53 - 1) stop the program. The trap is the operator's defined meaning, so the types are still proved statically. Each `kava/tests/trap-*.kava` shows one kind, after its near miss, and its checked build (`.checked.js`) writes the message:
+An `i32` result past its range and an `i64` result past ±(2^53 - 1) stop the program. The trap is the operator's defined meaning, so the types are still proved statically. Each `kava/tests/trap-*.kava` shows one kind, after its near miss, and a target that traps writes the message:
 
     kava: i32 overflow: `+` (trap-add.kava, line 4, column 12)
     kava: i32 remainder by zero: `%` (trap-remainder.kava, line 4, column 12)
@@ -270,7 +270,7 @@ On a value of no known type, writing a property or calling a method whose name a
 
 ### 2.9 Ownership
 
-**[Status: Built]** The ownership rules of this section and the next are kava-compiler's (middle/ownership*.ml, and the hand-over rule), held to each program's `.found` oracle; a checked build's poisons are Held, with checked mode.
+**[Status: Built]** The ownership rules of this section and the next are kava-compiler's (middle/ownership*.ml, and the hand-over rule), held to each program's `.found` oracle; a checked build's poisons are Decided, with checked mode.
 
 Ownership follows Swift's and Hylo's mutable value semantics, with no lifetimes. It is separate from the types: `own xs: number[]` is both an argument that fits `number[]` and one that is handed over.
 
@@ -286,7 +286,7 @@ Ownership follows Swift's and Hylo's mutable value semantics, with no lifetimes.
 
 An owned value may be lent (read a property, call a method that can't keep it, append to it with `s += e`, print it in a template, `print_line(`${s}`)`) or handed over (`let t = s`, `return s`, `[s]`, `own s`, a closure's capture). Any other use is refused because it would share the value (`refused/owned-shared.kava`, `refused/owned-gives-back.kava`). `own` hands over a variable, so `own` of an expression or of a plain `const` is refused (`refused/own-expression.kava`, `refused/own-const.kava`), and an owned `const` can't be reassigned (`refused/owned-const-assigned.kava`). `own`, `lent` or `inout` before an array or an object literal is refused, since a literal has no owner to hand over or lend from: name it first, or pass it bare (`refused/own-literal.kava`, `refused/own-literal-assigned.kava`, `refused/lent-literal.kava`, `refused/inout-literal.kava`). Each goes before a variable's bare name, so one before `(` is refused too, since JavaScript would read `lent (a)` as a call of a function `lent` (`refused/lent-parenthesized.kava`, `refused/own-parenthesized.kava`).
 
-A spent variable's use is refused on every path that reaches it, through `if`, loops, `switch` and `catch` (`refused/spent-after-move.kava`, `refused/spent-after-if.kava`, `refused/own-in-loop.kava`, `refused/spent-in-catch.kava`). **[Status: Held]** A use the static rules can't see is poisoned in the checked build and throws (`kava/tests/ownership.kava`).
+A spent variable's use is refused on every path that reaches it, through `if`, loops, `switch` and `catch` (`refused/spent-after-move.kava`, `refused/spent-after-if.kava`, `refused/own-in-loop.kava`, `refused/spent-in-catch.kava`). **[Status: Decided]** A use the static rules can't see is poisoned in the checked build and throws (`kava/tests/ownership.kava`).
 
 An `inout` parameter is changed in place and never reassigned, handed over or captured (`refused/inout-assigned.kava`, `refused/inout-handed-over.kava`, `refused/inout-captured.kava`). Loans are exclusive: an `inout a` argument is used nowhere else in its call (`refused/inout-twice.kava`). **[Status: Built]** Counted by its root: an argument lent for change or handed over (`inout grid`, `own grid`) excludes, in the same call, a loop's or a callback's item of it, an item of such an item, and the container it is itself an item of; the fix passes `inout grid` and the index (test/test_middle.ml).
 
@@ -403,9 +403,9 @@ Code that claims a cost says what each value is: **[Status: Built]** a claim's m
 
 ### 2.13 Checked mode's guards
 
-**[Status: Held]** Checked mode guards a typed parameter only where untyped code calls typed code: a call by name of a declared function with a typed parameter, from the body of an untyped function (one with no result type), goes through a wrapper that checks each typed argument, `$kava_edge_f(f)(...)`, and fails with `kava: type n: i32 failed (file, line n)`. A call from typed code has no guard: the type rules prove every such argument, so a guard there would only cost. The function's entry has none either. `kava/tests/drafts/violations.kava` shows each one fire.
+**[Status: Decided]** Checked mode guards a typed parameter only where untyped code calls typed code: a call by name of a declared function with a typed parameter, from the body of an untyped function (one with no result type), goes through a wrapper that checks each typed argument, `$kava_edge_f(f)(...)`, and fails with `kava: type n: i32 failed (file, line n)`. A call from typed code has no guard: the type rules prove every such argument, so a guard there would only cost. The function's entry has none either. `kava/tests/drafts/violations.kava` shows each one fire.
 
-**[Status: Held]** Methods, constructors and arrow functions keep their guards at their entry for now, since a call of one isn't found by its name. A result's and a typed `let`'s guards stay where they are: their values come from typed code.
+**[Status: Decided]** Methods, constructors and arrow functions keep their guards at their entry for now, since a call of one isn't found by its name. A result's and a typed `let`'s guards stay where they are: their values come from typed code.
 
 ### 2.14 Maps and Sets
 
@@ -533,7 +533,7 @@ Each item is decided and not yet built, or built in part, each part tagged. Wher
 
 ### Errors and traps
 
-**[Status: Held]** In checked mode (section 2.4). **[Status: Built]** wasm and x86. **[Status: Decided]** the VM.
+**[Status: Decided]** In checked mode (section 2.4). **[Status: Built]** wasm and x86. **[Status: Decided]** the VM.
 
 **[Status: Decided]** Errors that a program handles go through Result-style tagged unions. Builtins that can fail, such as `JSON.parse`, get versions that return a Result once unions land.
 
@@ -581,7 +581,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Integer operations
 
-**[Status: Built]** `wrapI32` and `divFloor` are typed, and `wrapI64` is refused by decision (section 2.3); **[Status: Built]** what they compute, on wasm and x86; **[Status: Held]** in checked mode. **[Status: Built]** `Math.imul` on `i32`s, a 32-bit wrapping multiply (section 2.3). **[Status: Planned]** An opaque wrapping 64-bit type, only once a real program needs one (section 2.1).
+**[Status: Built]** `wrapI32` and `divFloor` are typed, and `wrapI64` is refused by decision (section 2.3); **[Status: Built]** what they compute, on wasm and x86; **[Status: Decided]** in checked mode. **[Status: Built]** `Math.imul` on `i32`s, a 32-bit wrapping multiply (section 2.3). **[Status: Planned]** An opaque wrapping 64-bit type, only once a real program needs one (section 2.1).
 
 ### What a held value may still share
 

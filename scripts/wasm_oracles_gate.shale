@@ -29,8 +29,7 @@ const SOURCES = corpus_sources()
 const PROGRAMS = oracles_wasm_programs()
 const MANIFEST = oracles_wasm_manifest()
 const MIDDLE = oracles_middle()
--- The port M5 holds to node: one with output, arguments-free, and no
--- `.checked.out`.
+-- The port M5 holds to node: one with output and arguments-free.
 const GOLDEN_PORT = "fib-recursive"
 const WANT_NODE = "node: the original's strip, the oracle a recorded golden is held to"
 const EXIT = "\\[exit (\\d+)\\]\\n$"
@@ -90,7 +89,6 @@ function check_counts()
           fail(WHO .. ": 3 wasm counts: " .. p .. " ran to exit " .. exit_of(run_at) .. ", but has a .wasm-counted")
         end
       end
-      if starts_with(p, PROGRAMS .. "/kava/tests/wasm/") and has_key(files, p .. ".checked.out") then owned[p .. ".checked.out"] = true end
     end
   end
   local orphans = {}
@@ -175,7 +173,6 @@ function check_golden()
   local strip = MIDDLE .. "/programs/wasm/tests/" .. GOLDEN_PORT .. ".kava.strip.js"
   local golden = PROGRAMS .. "/kava/tests/wasm/" .. GOLDEN_PORT .. ".kava.wasm-run"
   if not exists(strip) or not exists(golden) then fail(WHO .. ": 3 wasm golden: no " .. strip .. " or no " .. golden) end
-  if exists(PROGRAMS .. "/kava/tests/wasm/" .. GOLDEN_PORT .. ".kava.checked.out") then fail(WHO .. ": 3 wasm golden: " .. GOLDEN_PORT .. " is held to its .checked.out, not to node; GOLDEN_PORT must be a port held to node") end
   local r = run({"node", real(strip)}, {timeout_ms = 60000, whole = 1000000, want = WANT_NODE})
   if r.ended ~= "exit" then fail(WHO .. ": 3 wasm golden: node " .. strip .. " ended " .. r.ended) end
   if r.out .. "[exit " .. r.code .. "]\n" ~= read(golden) then fail(WHO .. ": 3 wasm golden: " .. golden .. " is not what node prints running " .. strip .. ": " .. json_write(sub(r.out, 1, 400))) end

@@ -1,1 +1,0 @@
-kava: `s` is an owned `const`: it can't be given a new value (line 3, column 1)

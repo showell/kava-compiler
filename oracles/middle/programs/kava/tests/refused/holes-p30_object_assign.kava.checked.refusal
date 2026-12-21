@@ -1,1 +1,0 @@
-kava: builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value` (line 4, column 9)

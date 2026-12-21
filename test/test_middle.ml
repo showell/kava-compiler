@@ -234,10 +234,7 @@ let () =
     "if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (f.kava, line 5)\"); if (!(result != $kava_old_n)) $kava_fail(\"kava: ensures result != old(n) failed (f.kava, line 7)\"); if (!(this.k >= 0)) $kava_fail(\"kava: invariant this.k >= 0 failed (f.kava, line 8)\");";
   same "near miss: no contract, no checks" (let bare = { contract with parameters = [] } in Check_texts.entry_checks "f.kava" bare ^ Check_texts.exit_checks "f.kava" bare) "";
   same "a hand-over's poison" (Check_texts.handed_over ~file:"f.kava" ~name:"a" ~line:2)
-    "((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (f.kava, line 2)\"), v))($kava_live(a))";
-  let checked = read_file "../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js" in
-  let rec holds text piece at = at + String.length piece <= String.length text && (String.sub text at (String.length piece) = piece || holds text piece (at + 1)) in
-  check "a checked build's helpers, byte for byte as kava writes them" (holds checked ("\n" ^ Check_texts.helpers ^ "function $kava_trap(") 0)
+    "((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (f.kava, line 2)\"), v))($kava_live(a))"
 
 let () =
   let roots text = Option.map Claim_sizes.roots (Claim_sizes.parse text) in

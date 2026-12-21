@@ -98,7 +98,6 @@ From a kava-compiler checkout, all through Shale:
   editing or building the same checkout: the dune builds collide.
 - **A program's oracles:** edit its source, then
   `shale scripts/oracle_regen.shale programs=<every stem> files=<n>`.
-  Reference oracles (`.checked.js`, `.checked.refusal`) are edited by hand.
   A bulk regeneration skips programs a later layer refuses and writes only
   files that already exist (q302 makes it a script).
 - **Commit and push:** stage everything, pass the gates, then

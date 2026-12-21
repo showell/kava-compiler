@@ -35,8 +35,7 @@ is edited (its header says what it writes). Underneath, `oracle_print <kind>
 <program>` prints the compiler's bytes of a kind (checks/oracle_texts.ml, the
 printers the compares use), and `oracle_print files <program>` lists the
 kinds: `write`, `none` (no such file for this program), and `unprinted`,
-a kind with no printer, edited by hand: `.checked.js` and
-`.checked.refusal` (no checked mode yet), the VM's runs, a `.wasm-run`
+a kind with no printer, edited by hand: the VM's runs, a `.wasm-run`
 (node's, over the program's strip), and a
 `.wasm-counted` (from the counted compare's DIFFER line). A strip or
 `.proved` refusal at the cost check or the contracts (U6, U7), which the
@@ -63,8 +62,8 @@ Checked by `scripts/middle_oracles_gate.shale`. For each `.kava` program
 (and `test_programs/found-extra/`'s, a refusal at each of the ownership
 rules' steps beside its near miss):
 
-- `<path>.strip.js` and `<path>.checked.js`, or `.strip.refusal` and
-  `.checked.refusal` (`kava: <why> (line <n>, column <n>)`); kava is given
+- `<path>.strip.js`, or `.strip.refusal` (`kava: <why> (line <n>,
+  column <n>)`); kava is given
   the program's base name as its file;
 - `<path>.found` (`kava-found 1`): the ownership rules' Found, or the first
   refusal up to them;
@@ -101,7 +100,7 @@ by both backends' compares.
   what it printed, then `[exit <n>]` (a
   run of `wasm/tests/` is node's lines running its strip, `commands/kava_strip`,
   with its arguments: `// arguments: a b`, or `// arguments-json: [...]`; a
-  trap's message follows them, checks/trap_texts_in_checked.ml holds it);
+  trap's message follows them, checks/trap_runs.ml holds it);
   `.wasm-counted` for a run that exits 0, the instructions our counted
   module ran; `.wasm-exports` for a canvas module, its export section. A
   program with exports names them (`// exports: a,b`) and its page's calls
