@@ -44,6 +44,42 @@ let operator_spelling : Ast.binary_operator -> string = function
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
+let unary_spelling : Ast.unary_operator -> string = function Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"
+
+let callee_text (callee : Ast.expression) : string =
+  match callee with
+  | Name (name, _, _) -> "a call of " ^ name
+  | Member { receiver = Name (owner, (Global _ | Undeclared), _); key; _ } -> "a call of " ^ owner ^ "." ^ key
+  | Member { key; _ } -> "a call of the method " ^ key
+  | _ -> "a call of a function value"
+
+let rec expression_form (e : Ast.expression) : string =
+  match e with
+  | Number _ -> "a number literal"
+  | Text _ -> "a string literal"
+  | Template _ -> "a template"
+  | Boolean _ -> "a boolean literal"
+  | Null -> "`null`"
+  | Undefined -> "`undefined`"
+  | Name (name, _, _) -> "the name " ^ name
+  | Array_lit _ -> "an array literal"
+  | Object_lit _ -> "an object literal"
+  | Unary { operator; _ } -> "a `" ^ String.trim (unary_spelling operator) ^ "`"
+  | Binary { operator; _ } -> "a `" ^ operator_spelling operator ^ "`"
+  | Logical (operator, _, _) -> "a `" ^ (match operator with And -> "&&" | Or -> "||" | Nullish -> "??") ^ "`"
+  | Conditional _ -> "a conditional"
+  | Member { key; _ } -> "a member `." ^ key ^ "`"
+  | Index _ -> "an item read"
+  | Call { callee; _ } -> callee_text callee
+  | Optional_member _ | Optional_index _ | Optional_call _ -> "an optional chain (`?.`)"
+  | Chain inner -> expression_form inner
+  | Function _ -> "a function value"
+  | New (Name (name, _, _), _, _) -> "a `new " ^ name ^ "`"
+  | New _ -> "a `new`"
+  | Instance _ -> "a class instance"
+  | Instance_of _ -> "an `instanceof`"
+  | Written _ -> .
+
 type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
 
 let write_pieces (w : 'w Ast.source_write) : 'w piece list =
@@ -68,7 +104,7 @@ let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expressio
   | Array_lit _ -> [ Spelled "[...]" ]
   | Object_lit _ -> [ Spelled "{ ... }" ]
   | Unary { operator; operand; _ } ->
-    [ Spelled (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"); Inner operand ]
+    [ Spelled (unary_spelling operator); Inner operand ]
   | Binary { operator; left; right; _ } -> [ Inner left; Spelled (" " ^ operator_spelling operator ^ " "); Inner right ]
   | Logical (operator, left, right) -> [ Inner left; Spelled (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
   | Conditional (test, yes, no) -> [ Inner test; Spelled " ? "; Inner yes; Spelled " : "; Inner no ]

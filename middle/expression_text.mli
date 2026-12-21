@@ -4,6 +4,10 @@ val target_spelling : Ast.target -> string
 
 val operator_spelling : Ast.binary_operator -> string
 
+val callee_text : Ast.expression -> string
+
+val expression_form : Ast.expression -> string
+
 val number_text : float -> string
 
 val write_spelling : Ast.write -> string

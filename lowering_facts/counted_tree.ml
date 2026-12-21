@@ -332,15 +332,6 @@ let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "im
 
 let math_method key at = if not (List.mem key math_methods) then refuse ("a call of Math." ^ key) (Some at)
 
-let callee_text (callee : Ast.expression) : string =
-  match callee with
-  | Name (name, _, _) -> "a call of " ^ name
-  | Member { receiver = Name (owner, (Global _ | Undeclared), _); key; _ } -> "a call of " ^ owner ^ "." ^ key
-  | Member { key; _ } -> "a call of the method " ^ key
-  | _ -> "a call of a function value"
-
-let other_expression = "an expression other than an integer's or a boolean's"
-
 type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class | Dynamic_class
 
 let of_kind (k : Value_kind.t option) : class_ option =
@@ -357,9 +348,9 @@ let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divT
 let builtin_built (e : Ast.expression) =
   match e with
   | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ } -> math_method key at
-  | Call { callee = Member { receiver = Name (_, (Global _ | Undeclared), _); position = at; _ } as callee; _ } -> refuse (callee_text callee) (Some at)
+  | Call { callee = Member { receiver = Name (_, (Global _ | Undeclared), _); position = at; _ } as callee; _ } -> refuse (Expression_text.callee_text callee) (Some at)
   | Call { callee = Name (name, (Global _ | Undeclared), at) as callee; _ } when name <> "print_line" && not (List.mem name global_functions) ->
-      refuse (callee_text callee) (Some at)
+      refuse (Expression_text.callee_text callee) (Some at)
   | _ -> ()
 
 let is_dynamic_local b binding : bool =
@@ -428,15 +419,15 @@ let unbuilt_write (w : Ast.write) =
       refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Destructure (_, _, position) -> refuse other_expression (Some position)
+  | Destructure (_, _, position) -> refuse "a destructuring assignment" (Some position)
 
 let unbuilt (e : Ast.expression) =
   match e with
-  | Call { callee; position; _ } -> refuse (callee_text callee) (Some position)
+  | Call { callee; position; _ } -> refuse (Expression_text.callee_text callee) (Some position)
   | Template ([], _, _) -> refuse "a template with no text" (Ast_places.expression_place e)
   | Logical _ -> refuse "a logical of something other than booleans (its answer an operand: X3)" (Ast_places.expression_place e)
   | Conditional _ -> refuse "a conditional of no known kind" (Ast_places.expression_place e)
-  | _ -> refuse other_expression (Ast_places.expression_place e)
+  | _ -> refuse (Expression_text.expression_form e) (Ast_places.expression_place e)
 
 let rec value b (e : Ast.expression) : value =
   match classified b e with
@@ -507,13 +498,13 @@ and boolean b (e : Ast.expression) : boolean =
   | Some Dynamic_class when narrowing_trap b e <> None -> node e (Boolean_narrowed (narrowing b e))
   | _ -> refuse "an operation on something other than booleans" (Ast_places.expression_place e)
 
-and text b ~what (e : Ast.expression) : text =
+and text b ?what (e : Ast.expression) : text =
   match classified b e with
   | Some Text_class -> text_node b e
   | Some Dynamic_class when narrowing_trap b e <> None -> (
       let made = node e (Text_narrowed (narrowing b e)) in
       match counting b (String_counts.action b.counts e) with Some c -> node e (Counted (c, made)) | None -> made)
-  | _ -> refuse what (Ast_places.expression_place e)
+  | _ -> refuse (match what with Some w -> w | None -> Expression_text.expression_form e) (Ast_places.expression_place e)
 
 and narrowing_trap b (e : Ast.expression) : trapped option = trapped_at b (Ast_places.expression_place e) (function Trap.Narrowed _ -> true | _ -> false)
 
@@ -602,7 +593,7 @@ and integer_node b (e : Ast.expression) : integer =
           let l = integer b left in
           let trapped = if is_bitwise operator then None else trapped_at b ~operator place (is_integer_trap (function Trap.Overflow | Trap.Remainder -> true | _ -> false)) in
           node e (Arithmetic { operator; left = l; right = integer b right; trapped })
-      | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b ~what:other_expression receiver))
+      | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
       | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single l; Single r ]; _ } ->
@@ -704,14 +695,14 @@ and boolean_node b (e : Ast.expression) : boolean =
       | Logical (((And | Or) as operator), left, right) ->
           let l = test b left in
           node e (Logical { operator; left = l; right = part b (test b) right })
-      | Logical _ -> refuse other_expression place
+      | Logical _ -> refuse (Expression_text.expression_form e) place
       | _ -> unbuilt e)
 
 and text_node b (e : Ast.expression) : text =
   let facts = b.facts in
   let made =
     (
-        match common b (text b ~what:other_expression) e with
+        match common b (fun e -> text b e) e with
         | Some c -> node e (Text_common c)
         | None -> (
             match e with
@@ -729,7 +720,7 @@ and text_node b (e : Ast.expression) : text =
                 | Text_piece _ -> refuse "`String` of a string (its text is itself)" (Some position))
             | Call { callee = Member { receiver; key = "slice"; position = at; _ }; arguments = [ Single a; Single z ]; _ }
               when Node_kinds.natural facts receiver = Some Value_kind.Text ->
-                let t = text b ~what:other_expression receiver in
+                let t = text b receiver in
                 let from = slice_end b ~at a in
                 node e (Text_slice { text = t; from; upto = slice_end b ~at z })
             | Call { callee = Member { receiver; key = "join"; position = at; _ }; arguments = [ Single separator ]; _ }
@@ -900,7 +891,7 @@ and value_at b (w : Ast.write) (cls : class_ option) (v : Ast.expression) : valu
   | Some Integer_class -> Integer (integer b v)
   | Some Number_class -> Number (number b v)
   | Some Boolean_class -> Boolean (boolean b v)
-  | Some Text_class -> Text (text b ~what:other_expression v)
+  | Some Text_class -> Text (text b v)
   | Some (Array_class _) -> Array (array b v)
   | Some Dynamic_class -> Dynamic (dynamic b v)
   | Some Effect_class | None -> unbuilt_write w
@@ -1036,9 +1027,9 @@ and statement b (s : Ast.statement) : statement list =
             let d = part b (integer b) discriminant in
             (Integer_switch (d, switched_cases Value_kind.Integer (integer b)), None)
         | Some Value_kind.Text ->
-            let d = part b (text b ~what:other_expression) discriminant in
+            let d = part b (fun e -> text b e) discriminant in
             let held = match d.run.form with Counted ({ kept = Until_scope_end h; _ }, _) -> Some h | _ -> None in
-            (Text_switch (d, switched_cases Value_kind.Text (text b ~what:other_expression)), held)
+            (Text_switch (d, switched_cases Value_kind.Text (fun e -> text b e)), held)
         | _ -> refuse "a `switch` on something other than an integer or a string" place
       in
       [ Scope (closed b [ Switch { switched; discriminant_held } ]) ]

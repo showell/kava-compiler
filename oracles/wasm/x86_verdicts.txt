@@ -2,21 +2,21 @@ benchmark_kava_programs/bank.kava	refused	band	40:3	an assignment other than to 
 benchmark_kava_programs/city.kava	refused	band	32:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
 benchmark_kava_programs/fibonacci_bignum.kava	compiled
 benchmark_kava_programs/nibble_machine.kava	compiled
-benchmark_kava_programs/rocco.kava	refused	band	-	an expression other than an integer's or a boolean's
+benchmark_kava_programs/rocco.kava	refused	band	-	an object literal
 benchmark_kava_programs/squares_race.kava	compiled
-canvas/campfire_digest.kava	refused	band	-	an expression other than an integer's or a boolean's
-canvas/corner_digest.kava	refused	band	476:25	an expression other than an integer's or a boolean's
-canvas/queens_digest.kava	refused	band	-	an expression other than an integer's or a boolean's
+canvas/campfire_digest.kava	refused	band	-	an object literal
+canvas/corner_digest.kava	refused	band	476:25	a member `.size`
+canvas/queens_digest.kava	refused	band	-	an object literal
 kava/tests/wasm/array-arguments.kava	compiled
 kava/tests/wasm/array-booleans.kava	compiled
-kava/tests/wasm/array-bytes.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/array-bytes.kava	refused	band	-	an object literal
 kava/tests/wasm/array-empty-untyped.kava	refused	band	9:1	a function's rest parameter
-kava/tests/wasm/array-free.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/array-free.kava	refused	band	-	an object literal
 kava/tests/wasm/array-join.kava	compiled
 kava/tests/wasm/array-kinds.kava	compiled
 kava/tests/wasm/array-literal.kava	refused	band	16:17	a comparison of arrays, records, Maps or Sets (their identity)
-kava/tests/wasm/array-nested.kava	refused	band	38:25	an expression other than an integer's or a boolean's
-kava/tests/wasm/array-objects.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/array-nested.kava	refused	band	38:25	the name t
+kava/tests/wasm/array-objects.kava	refused	band	-	an object literal
 kava/tests/wasm/array-push.kava	refused	x86	10:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/array-span.kava	refused	x86	6:16	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/array-strings.kava	compiled
@@ -35,9 +35,9 @@ kava/tests/wasm/fib-remainder.kava	compiled
 kava/tests/wasm/header-reads.kava	compiled
 kava/tests/wasm/hoisted-product-fits.kava	compiled
 kava/tests/wasm/integer-checked.kava	compiled
-kava/tests/wasm/integer-edges.kava	refused	band	18:18	an expression other than an integer's or a boolean's
+kava/tests/wasm/integer-edges.kava	refused	band	18:18	a `%`
 kava/tests/wasm/integer-floor.kava	compiled
-kava/tests/wasm/integer-ops.kava	refused	band	51:23	an expression other than an integer's or a boolean's
+kava/tests/wasm/integer-ops.kava	refused	band	51:23	a `%`
 kava/tests/wasm/integer-parameters.kava	compiled
 kava/tests/wasm/integer-product.kava	refused	x86	18:7	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/integer-select.kava	compiled
@@ -49,20 +49,20 @@ kava/tests/wasm/nested-loops.kava	compiled
 kava/tests/wasm/number-sweep.kava	compiled
 kava/tests/wasm/number-text-joined.kava	compiled
 kava/tests/wasm/number-text.kava	compiled
-kava/tests/wasm/object-fields.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/object-fields.kava	refused	band	-	an object literal
 kava/tests/wasm/object-functions.kava	refused	band	10:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
-kava/tests/wasm/object-heap.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/object-literal.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/object-heap.kava	refused	band	-	an object literal
+kava/tests/wasm/object-literal.kava	refused	band	-	an object literal
 kava/tests/wasm/object-sat-push.kava	refused	band	10:27	a call of the method slice
-kava/tests/wasm/object-scalar-branch.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/object-scalar-identity.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/object-scalar-written.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/object-scalar.kava	refused	band	-	an expression other than an integer's or a boolean's
-kava/tests/wasm/owned-again.kava	refused	band	20:11	an expression other than an integer's or a boolean's
-kava/tests/wasm/owned-free.kava	refused	band	-	an expression other than an integer's or a boolean's
+kava/tests/wasm/object-scalar-branch.kava	refused	band	-	an object literal
+kava/tests/wasm/object-scalar-identity.kava	refused	band	-	an object literal
+kava/tests/wasm/object-scalar-written.kava	refused	band	-	an object literal
+kava/tests/wasm/object-scalar.kava	refused	band	-	an object literal
+kava/tests/wasm/owned-again.kava	refused	band	20:11	a member `.left`
+kava/tests/wasm/owned-free.kava	refused	band	-	an object literal
 kava/tests/wasm/pass-reset.kava	refused	x86	107:18	a parameter of a kind other than an integer, a boolean, a string, a number or an array of them
 kava/tests/wasm/pattern-item-read.kava	compiled
-kava/tests/wasm/printing.kava	refused	band	10:18	an expression other than an integer's or a boolean's
+kava/tests/wasm/printing.kava	refused	band	10:18	a `%`
 kava/tests/wasm/process-argv.kava	compiled
 kava/tests/wasm/quotient-edges.kava	compiled
 kava/tests/wasm/quotient-remainder.kava	compiled
@@ -113,9 +113,9 @@ wasm/tests/case-number-on-string.kava	compiled
 wasm/tests/case-string-on-number.kava	refused	band	3:9	a `switch` on something other than an integer or a string
 wasm/tests/compare-widened.kava	refused	band	8:9	a `switch` on something other than an integer or a string
 wasm/tests/conditional-mixed.kava	compiled
-wasm/tests/delete-map-only.kava	refused	band	3:34	an expression other than an integer's or a boolean's
-wasm/tests/delete-missing.kava	refused	band	3:34	an expression other than an integer's or a boolean's
-wasm/tests/delete-set-only.kava	refused	band	3:34	an expression other than an integer's or a boolean's
+wasm/tests/delete-map-only.kava	refused	band	3:34	a `new Map`
+wasm/tests/delete-missing.kava	refused	band	3:34	a `new Map`
+wasm/tests/delete-set-only.kava	refused	band	3:34	a `new Map`
 wasm/tests/divide-signs.kava	compiled
 wasm/tests/division-literal-divisors.kava	compiled
 wasm/tests/division-narrow-edges.kava	compiled
@@ -132,11 +132,11 @@ wasm/tests/fire-division-constant.kava	compiled
 wasm/tests/fire-division-variable.kava	compiled
 wasm/tests/fire-inline-sites.kava	compiled
 wasm/tests/for-of-written.kava	refused	band	4:16	an item of something other than an array
-wasm/tests/if-conversion-arms.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/if-conversion-arms.kava	refused	band	-	an object literal
 wasm/tests/if-conversion-guarded-traps.kava	compiled
 wasm/tests/if-conversion-guarded.kava	compiled
 wasm/tests/if-conversion-left-traps.kava	compiled
-wasm/tests/if-conversion-logicals.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/if-conversion-logicals.kava	refused	band	-	an object literal
 wasm/tests/if-conversion-step-call.kava	compiled
 wasm/tests/if-conversion-step-down-traps.kava	compiled
 wasm/tests/if-conversion-step-i32-traps.kava	compiled
@@ -150,51 +150,51 @@ wasm/tests/inline-loop-exits.kava	compiled
 wasm/tests/inline-nested.kava	compiled
 wasm/tests/inline-returns.kava	compiled
 wasm/tests/literal-answer-arithmetic.kava	refused	band	5:32	a call of the method indexOf
-wasm/tests/literal-fold.kava	refused	band	4:42	an expression other than an integer's or a boolean's
+wasm/tests/literal-fold.kava	refused	band	4:42	a `%`
 wasm/tests/loop-spans-alias.kava	compiled
 wasm/tests/loop-spans-exits.kava	compiled
 wasm/tests/loops-labelled.kava	refused	band	-	an item of something other than an array
-wasm/tests/map-basics.kava	refused	band	9:31	an expression other than an integer's or a boolean's
-wasm/tests/map-churn.kava	refused	band	6:28	an expression other than an integer's or a boolean's
-wasm/tests/map-delete-growth.kava	refused	band	5:31	an expression other than an integer's or a boolean's
-wasm/tests/map-get-missing-chained.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/map-basics.kava	refused	band	9:31	a `new Map`
+wasm/tests/map-churn.kava	refused	band	6:28	a `new Map`
+wasm/tests/map-delete-growth.kava	refused	band	5:31	a `new Map`
+wasm/tests/map-get-missing-chained.kava	refused	band	-	an object literal
 wasm/tests/map-get-missing-inlined.kava	refused	band	5:15	a call of the method get
-wasm/tests/map-memory-drop.kava	refused	band	6:28	an expression other than an integer's or a boolean's
-wasm/tests/map-number-values.kava	refused	band	8:36	an expression other than an integer's or a boolean's
+wasm/tests/map-memory-drop.kava	refused	band	6:28	a `new Map`
+wasm/tests/map-number-values.kava	refused	band	8:36	a `new Map`
 wasm/tests/map-set-value-order.kava	refused	band	5:42	a call of the method set
-wasm/tests/map-type-arguments.kava	refused	band	5:11	an expression other than an integer's or a boolean's
-wasm/tests/math-constants-division.kava	refused	band	3:19	an expression other than an integer's or a boolean's
+wasm/tests/map-type-arguments.kava	refused	band	5:11	a member `.size`
+wasm/tests/math-constants-division.kava	refused	band	3:19	a member `.PI`
 wasm/tests/math-integers.kava	compiled
 wasm/tests/math-round-edges.kava	compiled
 wasm/tests/math-round-sweep.kava	compiled
-wasm/tests/new-map.kava	refused	band	2:32	an expression other than an integer's or a boolean's
+wasm/tests/new-map.kava	refused	band	2:32	a `new Map`
 wasm/tests/number-edges.kava	compiled
 wasm/tests/number-stop-digits.kava	compiled
 wasm/tests/number-stop-exponent.kava	compiled
 wasm/tests/number-stop-hex.kava	compiled
-wasm/tests/object-field-order.kava	refused	band	16:11	an expression other than an integer's or a boolean's
-wasm/tests/object-free-reused.kava	refused	band	16:11	an expression other than an integer's or a boolean's
-wasm/tests/object-grown.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/object-field-order.kava	refused	band	16:11	a member `.x`
+wasm/tests/object-free-reused.kava	refused	band	16:11	a member `.a`
+wasm/tests/object-grown.kava	refused	band	-	an object literal
 wasm/tests/out-of-memory-string-loop.kava	compiled
 wasm/tests/outlining-branches.kava	compiled
 wasm/tests/outlining-return.kava	compiled
 wasm/tests/outlining-runs-once.kava	compiled
 wasm/tests/outlining-trap.kava	compiled
 wasm/tests/outlining-written-some-paths.kava	compiled
-wasm/tests/owned-case-unbraced.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-global-read-by-function.kava	refused	band	12:31	an expression other than an integer's or a boolean's
-wasm/tests/owned-handed-over.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-nf-bind.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-part-walked-reassigned.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-reassigned.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-result-bound.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walk-drops.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walk-exits.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walk-inlined-break.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walk-map-set.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walk-set-add.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/owned-walked-reassigned.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/pose_tree.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/owned-case-unbraced.kava	refused	band	-	an object literal
+wasm/tests/owned-global-read-by-function.kava	refused	band	12:31	a member `.x`
+wasm/tests/owned-handed-over.kava	refused	band	-	an object literal
+wasm/tests/owned-nf-bind.kava	refused	band	-	an object literal
+wasm/tests/owned-part-walked-reassigned.kava	refused	band	-	an object literal
+wasm/tests/owned-reassigned.kava	refused	band	-	an object literal
+wasm/tests/owned-result-bound.kava	refused	band	-	an object literal
+wasm/tests/owned-walk-drops.kava	refused	band	-	an object literal
+wasm/tests/owned-walk-exits.kava	refused	band	-	an object literal
+wasm/tests/owned-walk-inlined-break.kava	refused	band	-	an object literal
+wasm/tests/owned-walk-map-set.kava	refused	band	-	an object literal
+wasm/tests/owned-walk-set-add.kava	refused	band	-	an object literal
+wasm/tests/owned-walked-reassigned.kava	refused	band	-	an object literal
+wasm/tests/pose_tree.kava	refused	band	-	an object literal
 wasm/tests/print-i64-edges.kava	compiled
 wasm/tests/print-order.kava	compiled
 wasm/tests/range-step-at-least.kava	compiled
@@ -205,11 +205,11 @@ wasm/tests/reassigned-nested-free.kava	refused	band	16:3	an assignment other tha
 wasm/tests/reassigned-nested-kept.kava	refused	band	13:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
 wasm/tests/risk-arg-sibling.kava	refused	band	3:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
 wasm/tests/risk-global-arg.kava	compiled
-wasm/tests/scalar-field-trap.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/scalar-near-misses.kava	refused	band	5:11	an expression other than an integer's or a boolean's
-wasm/tests/scalar-replaced.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/set-has-built-keys.kava	refused	band	7:26	an expression other than an integer's or a boolean's
-wasm/tests/set-walk-live-string.kava	refused	band	4:26	an expression other than an integer's or a boolean's
+wasm/tests/scalar-field-trap.kava	refused	band	-	an object literal
+wasm/tests/scalar-near-misses.kava	refused	band	5:11	a member `.x`
+wasm/tests/scalar-replaced.kava	refused	band	-	an object literal
+wasm/tests/set-has-built-keys.kava	refused	band	7:26	a `new Set`
+wasm/tests/set-walk-live-string.kava	refused	band	4:26	a `new Set`
 wasm/tests/short-circuit.kava	compiled
 wasm/tests/sort-comparators.kava	refused	band	23:10	a call of the method sort
 wasm/tests/sort-scratch-poison.kava	refused	band	6:8	a call of the method sort
@@ -233,19 +233,19 @@ wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method char
 wasm/tests/strings-as-values.kava	compiled
 wasm/tests/strings-counted-append-global.kava	compiled
 wasm/tests/strings-counted-append-holding.kava	compiled
-wasm/tests/strings-counted-churn.kava	refused	band	11:34	an expression other than an integer's or a boolean's
-wasm/tests/strings-counted-conditional.kava	refused	band	8:15	an expression other than an integer's or a boolean's
+wasm/tests/strings-counted-churn.kava	refused	band	11:34	a `new Map`
+wasm/tests/strings-counted-conditional.kava	refused	band	8:15	a member `.name`
 wasm/tests/strings-counted-risky-use.kava	refused	band	8:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
-wasm/tests/strings-counted-scalar-fields.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/strings-counted-share-then-drop.kava	refused	band	7:11	an expression other than an integer's or a boolean's
+wasm/tests/strings-counted-scalar-fields.kava	refused	band	-	an object literal
+wasm/tests/strings-counted-share-then-drop.kava	refused	band	7:11	a member `.name`
 wasm/tests/strings-counted-split-item.kava	refused	band	9:49	a call of the method split
 wasm/tests/strings-counted-temporaries.kava	compiled
 wasm/tests/sum-i32-fraction.kava	compiled
 wasm/tests/switch-case-scopes.kava	compiled
 wasm/tests/switch-edges.kava	refused	band	41:9	a `switch` on something other than an integer or a string
 wasm/tests/to-number.kava	compiled
-wasm/tests/trap-field-compound.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/trap-field-step.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/trap-field-compound.kava	refused	band	-	an object literal
+wasm/tests/trap-field-step.kava	refused	band	-	an object literal
 wasm/tests/trap-i32-add.kava	compiled
 wasm/tests/trap-i32-compound-remainder.kava	compiled
 wasm/tests/trap-i32-compound.kava	compiled
@@ -320,23 +320,23 @@ wasm/tests/traps/sum-under-conversion.kava	compiled
 wasm/tests/traps/to-i32.kava	compiled
 wasm/tests/traps/words-read-outside.kava	compiled
 wasm/tests/typed-answer-arithmetic.kava	refused	band	4:24	a call of the method indexOf
-wasm/tests/unions-containers.kava	refused	band	16:19	an expression other than an integer's or a boolean's
-wasm/tests/unions-locals.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/unions-containers.kava	refused	band	16:19	a member `.prev`
+wasm/tests/unions-locals.kava	refused	band	-	an object literal
 wasm/tests/unions-memory.kava	refused	band	9:16	a conditional of no known kind
 wasm/tests/unroll-items.kava	refused	x86	13:9	a binding of a kind other than an integer, a boolean, a string, a number or an array of them
-wasm/tests/value-records-boxed-copy.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/value-records-inline.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/value-records-map-walk.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/value-records-nested-free.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/value-records-boxed-copy.kava	refused	band	-	an object literal
+wasm/tests/value-records-inline.kava	refused	band	-	an object literal
+wasm/tests/value-records-map-walk.kava	refused	band	-	an object literal
+wasm/tests/value-records-nested-free.kava	refused	band	-	an object literal
 wasm/tests/value-records-same-names.kava	refused	band	14:3	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
-wasm/tests/value-records-strides.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/value-records.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/widen-binary-items.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/value-records-strides.kava	refused	band	-	an object literal
+wasm/tests/value-records.kava	refused	band	-	an object literal
+wasm/tests/widen-binary-items.kava	refused	band	-	an object literal
 wasm/tests/widen-binary.kava	compiled
 wasm/tests/widen-declared-argument.kava	compiled
-wasm/tests/widen-field-compound.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/widen-field-literal.kava	refused	band	-	an expression other than an integer's or a boolean's
-wasm/tests/widen-field-store.kava	refused	band	-	an expression other than an integer's or a boolean's
+wasm/tests/widen-field-compound.kava	refused	band	-	an object literal
+wasm/tests/widen-field-literal.kava	refused	band	-	an object literal
+wasm/tests/widen-field-store.kava	refused	band	-	an object literal
 wasm/tests/widen-item-literal.kava	compiled
 wasm/tests/widen-items.kava	compiled
 wasm/tests/widen-push.kava	compiled

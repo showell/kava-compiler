@@ -1211,7 +1211,7 @@ and statement ctx (s : Counted_tree.statement) =
               let r = value_register ctx c (part_value ctx p) in
               released ctx releases;
               ended ctx (Return (Some r))
-          | None -> refuse "an expression other than an integer's or a boolean's" ctx.place)
+          | None -> refuse "a `return` with no value from a function with a result" ctx.place)
       | None, Entry -> kava_bug "a return at the top level")
 
 and fast_items ctx (access : Counted_tree.proved_access) : Ir.integer option =

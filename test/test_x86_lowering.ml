@@ -346,7 +346,7 @@ let () =
     (String.concat "|"
        [ refused_with "function f() { const s: string = \"a\"; return s.foo; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf();" "s.foo";
          refused_with "function f(i) { const xs: i64[] = [1]; return xs[i]; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "xs[i]" ])
-    "not compiled yet: an expression other than an integer's or a boolean's (line 1, column 47)|not compiled yet: an integer of a dynamic value (a conversion to an integer comes with the first site that needs one) (line 1, column 50)";
+    "not compiled yet: a member `.foo` (line 1, column 47)|not compiled yet: an integer of a dynamic value (a conversion to an integer comes with the first site that needs one) (line 1, column 50)";
   same "a local that starts as an integer literal, settled an i32 by its uses, keeps the i32 overflow trap"
     (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
