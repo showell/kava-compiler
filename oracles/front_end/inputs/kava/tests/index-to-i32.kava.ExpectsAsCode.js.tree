@@ -1,0 +1,213 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	t
+a	5	2	Local	0	0
+a	5	3	3	7
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	abc
+a	3	at	3	7
+n	1	statements	Declare
+a	8	1	Const
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	n
+a	11	2	Local	0	1
+a	11	3	4	7
+n	9	init	Initialized
+n	12	1	Number
+a	13	1	4000000000000000
+a	13	2	Integer
+a	9	at	4	7
+n	1	statements	Declare
+a	14	1	Const
+n	14	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	xs
+a	17	2	Local	0	2
+a	17	3	5	7
+n	15	init	Initialized
+n	18	1	ArrayLit
+n	19	1	Single
+n	20	1	Number
+a	21	1	3ff0000000000000
+a	21	2	Integer
+n	19	1	Single
+n	22	1	Number
+a	23	1	4000000000000000
+a	23	2	Integer
+n	19	1	Single
+n	24	1	Number
+a	25	1	4008000000000000
+a	25	2	Integer
+a	19	2	5	19
+a	15	at	5	7
+n	1	statements	Expression
+n	26	1	Call
+n	27	1	Name
+a	28	1	print_line
+a	28	2	Global	19
+a	28	3	6	1
+n	27	2	Single
+n	29	1	Template
+a	30	1	
+a	30	1	 
+a	30	1	 
+a	30	1	
+n	30	2	Call
+n	31	1	Member
+n	32	1	Name
+a	33	1	t
+a	33	2	Local	0	0
+a	33	3	6	15
+a	32	2	char_at
+a	32	3	6	16
+n	31	2	Single
+n	34	1	Call
+n	35	1	Name
+a	36	1	to_i32
+a	36	2	Undeclared
+a	36	3	6	25
+n	35	2	Single
+n	37	1	Name
+a	38	1	n
+a	38	2	Local	0	1
+a	38	3	6	32
+a	35	3	6	31
+a	31	3	6	24
+n	30	2	Index
+n	39	1	Name
+a	40	1	t
+a	40	2	Local	0	0
+a	40	3	6	39
+n	39	2	Call
+n	41	1	Name
+a	42	1	to_i32
+a	42	2	Undeclared
+a	42	3	6	41
+n	41	2	Single
+n	43	1	Name
+a	44	1	n
+a	44	2	Local	0	1
+a	44	3	6	48
+a	41	3	6	47
+a	39	3	6	40
+n	30	2	Call
+n	45	1	Member
+n	46	1	Name
+a	47	1	xs
+a	47	2	Local	0	2
+a	47	3	6	55
+a	46	2	slice
+a	46	3	6	57
+n	45	2	Single
+n	48	1	Number
+a	49	1	0000000000000000
+a	49	2	Integer
+n	45	2	Single
+n	50	1	Call
+n	51	1	Name
+a	52	1	to_i32
+a	52	2	Undeclared
+a	52	3	6	67
+n	51	2	Single
+n	53	1	Name
+a	54	1	n
+a	54	2	Local	0	1
+a	54	3	6	74
+a	51	3	6	73
+a	45	3	6	63
+a	30	3	6	13
+a	30	3	6	37
+a	30	3	6	53
+a	27	3	6	11
+n	1	statements	For
+n	55	1	ForLoop
+a	56	names	i
+n	56	init	Declare
+a	57	1	Let
+n	57	2	Declarator
+n	58	pattern	Leaf
+n	59	1	ToName
+a	60	1	i
+a	60	2	Local	0	0
+a	60	3	7	10
+n	58	init	Initialized
+n	61	1	Number
+a	62	1	0000000000000000
+a	62	2	Integer
+a	58	at	7	10
+n	56	test	Tested
+n	63	1	Binary
+a	64	1	Less
+n	64	2	Name
+a	65	1	i
+a	65	2	Local	0	0
+a	65	3	7	17
+n	64	3	Member
+n	66	1	Name
+a	67	1	t
+a	67	2	Local	1	0
+a	67	3	7	21
+a	66	2	length
+a	66	3	7	22
+a	64	4	7	19
+n	56	update	Updated
+n	68	1	Update
+n	69	1	ToName
+a	70	1	i
+a	70	2	Local	0	0
+a	70	3	7	33
+a	69	2	Increment
+a	69	3	7	31
+n	56	body	Expression
+n	71	1	Call
+n	72	1	Name
+a	73	1	print_line
+a	73	2	Global	19
+a	73	3	7	36
+n	72	2	Single
+n	74	1	Template
+a	75	1	
+a	75	1	 
+a	75	1	
+n	75	2	Index
+n	76	1	Name
+a	77	1	t
+a	77	2	Local	1	0
+a	77	3	7	50
+n	76	2	Name
+a	78	1	i
+a	78	2	Local	0	0
+a	78	3	7	52
+a	76	3	7	51
+n	75	2	Call
+n	79	1	Member
+n	80	1	Name
+a	81	1	t
+a	81	2	Local	1	0
+a	81	3	7	58
+a	80	2	char_at
+a	80	3	7	59
+n	79	2	Single
+n	82	1	Name
+a	83	1	i
+a	83	2	Local	0	0
+a	83	3	7	68
+a	79	3	7	67
+a	75	3	7	48
+a	75	3	7	56
+a	72	3	7	46
+a	56	capture	CapturesNothing
+n	1	scoping	Scoped
+a	84	1	t
+a	84	1	n
+a	84	1	xs
+a	1	capture	CapturesNothing

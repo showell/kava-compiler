@@ -16,7 +16,10 @@ let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known :
   | (Declared Text | Plain Text), `Integer ->
     State.add_trap state ~at ~span ~operator:at ~operation:(Item_trap Text_read);
     ( match object_known with Declared _ -> Declared Text | _ -> Plain Text)
-  | (Declared (Array_of _) | Declared Text | Plain Text), `Typed found -> unknown (Written code) (Index_not_integer (key, found))
+  | (Declared (Array_of _) | Declared Text | Plain Text), `Typed found ->
+    if (match key_known with Declared Number -> true | _ -> false) then
+      State.refused state at (Typing_texts.read_index_refusal ~written:(Expression_text.spelling code) ~key:(Expression_text.spelling key) found);
+    unknown (Written code) (Index_not_integer (key, found))
   | Declared (Array_of _), _ -> (
     match key_known with
     | Unknown { subject; why = Untyped_object_literal } -> unknown subject Untyped_object_literal

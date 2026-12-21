@@ -611,6 +611,10 @@ let array_property_refusal ~key array =
 
 let stepped_field_refusal ~written shape = "`" ^ written ^ "` is stepped as a number, and it is " ^ name shape ^ ": type it as a number"
 
+let read_index_refusal ~written ~key found =
+  "`" ^ written ^ "` reads at `" ^ key ^ "`, which is " ^ name found
+  ^ ", no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`"
+
 let store_index_refusal ~written ~key =
   "`" ^ written ^ "` stores at `" ^ key
   ^ "`, which is no integer: an index is a whole number, and a store outside the array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`"

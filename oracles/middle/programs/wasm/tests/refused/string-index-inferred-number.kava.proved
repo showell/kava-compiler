@@ -1,0 +1,12 @@
+kava-proved 1
+traps	2
+trap	0	4	24	Text_read	-
+trap	1	4	46	Text_read	-
+declared-fields	0
+bindings	2
+binding	0	2	7	string
+binding	1	3	7	number
+expressions	2
+expression	0	4	24	Call	string
+expression	1	4	46	Call	i32
+signatures	0

@@ -294,6 +294,9 @@ and plain_expression facts own ~at (e : expression) =
              (fun i argument ->
                match argument, List.nth_opt parameters i with
                | Single a, Some Builtin_table.Text -> text_wanted a
+               | Single a, Some Builtin_table.Index ->
+                   operand_wanted facts a ~wanted:Value_kind.Integer
+                     ~what:(Printf.sprintf "the string method `%s` at a value that is not an integer (a number's index is written to_i32(x))" key) (Some member_at)
                | Single _, _ -> numbers_wanted [ argument ]
                | Spread _, _ -> ())
              arguments

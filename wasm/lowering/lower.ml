@@ -1551,14 +1551,7 @@ and text_query ctx (m : Builtin_table.text_method) ~receiver ~(arguments : eleme
     Lower_traps.unit_checked (emitter ctx) ctx.shared.census (trap ()) ~unit:u
   in
   let f64 x = add ctx (Wasm_instr.F64_const x) in
-  let index_held a =
-    let n = number_held a in
-    if Node_kinds.natural ctx.shared.facts a <> Some Value_kind.Integer then begin
-      local_get ctx n; numeric ctx Numeric_op.F64_trunc; f64 0.0; local_get ctx n; local_get ctx n; numeric ctx Numeric_op.F64_eq;
-      add ctx Wasm_instr.Select; local_set ctx n
-    end;
-    n
-  in
+  let index_held = number_held in
   let search s from = local_get ctx t; local_get ctx s; from (); read_call ctx String_reads.index_of_routine in
   match m, arguments with
   | (Char_at | At), [ Single index ] ->

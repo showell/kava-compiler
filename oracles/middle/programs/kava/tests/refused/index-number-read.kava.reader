@@ -1,0 +1,46 @@
+kava-reader 1
+file	"index-number-read.kava"
+strip_edits	2
+strip_edits	0	{start=241, end=249, text=""}
+strip_edits	1	{start=266, end=274, text=""}
+checked_edits	4
+checked_edits	0	{start=241, end=249, text=""}
+checked_edits	1	{start=258, end=258, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (index-number-read.kava, line 2)\");"}
+checked_edits	2	{start=266, end=274, text=""}
+checked_edits	3	{start=279, end=279, text=" if (!(typeof c === \"number\")) $kava_fail(\"kava: type c: number failed (index-number-read.kava, line 3)\");"}
+body_wraps	0
+uses	5
+uses	0	{name="t", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="c", index=8, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="print_line", index=14, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="t", index=17, line=4, column=15, role=Read, code=Ordinary}
+uses	4	{name="c", index=19, line=4, column=17, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	0
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=1, shape=string, text="string"}
+typed_names	1	{index=8, shape=number, text="number"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

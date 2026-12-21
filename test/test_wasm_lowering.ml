@@ -63,8 +63,8 @@ let () =
   compiled "const x: boolean = true;\nprint_line(`${x && false}`);";
   refused "function f(): number { return 1; }\nfunction g(): void {\n  print_line(`${f}`);\n}\ng();" "kava refused: type: `f` is a template's slot, which converts it to text, but it is a function: pass the value you mean (line 3, column 17)";
   refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
-  refused "const t: string = \"abc\";\nconst i: number = 1.5;\nprint_line(t[i]);" "a string's item read at a value that is not an integer (a number's index is written to_i32(x))";
-  refused "const a: i32[] = [1, 2];\nconst i: number = 1;\nprint_line(`${a[i]}`);" "an array's item read at a value that is not an integer (a number's index is written to_i32(x))";
+  refused "const t: string = \"abc\";\nconst i = 1.5;\nprint_line(t[i]);" "a string's item read at a value that is not an integer (a number's index is written to_i32(x))";
+  refused "const a: i32[] = [1, 2];\nconst i = 1.5;\nprint_line(`${a[i]}`);" "an array's item read at a value that is not an integer (a number's index is written to_i32(x))";
   refused "const t: string = \"abc\";\nconst i: i32 = 1;\nprint_line(t[i ** 2]);" "the operator `**`";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
   compiled "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
@@ -125,7 +125,7 @@ let () =
   refused "print_line(`${true ? \"a\" : 1}`);" "a conditional whose arms are values of different kinds";
   compiled "print_line(`${true ? 2 : 1.5}`);";
   refused "print_line(`${\"abcd\".slice(\"1\", 4)}`);" "the string method `slice` of a value that is not a number or an integer";
-  refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "the string method `char_code_at` of a value that is not a number or an integer";
+  refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "the string method `char_code_at` at a value that is not an integer (a number's index is written to_i32(x))";
   refused "print_line(`${\"abc\".index_of(1)}`);" "`index_of` of a value that is not a string";
   refused "print_line(`${index_of_from(\"abc\", \"b\", \"1\")}`);" "`index_of_from` from a place that is not a number or an integer";
   refused "print_line(`${Math.abs(\"3\")}`);" "`Math.abs` of a value that is not a number or an integer";

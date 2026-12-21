@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	10	type: `xs[k]` has no known type (it is an item read at `k`, which is number, not an integer), and `pick`'s result is number: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`
+refused	typing	4	12	type: `xs[k]` reads at `k`, which is number, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`

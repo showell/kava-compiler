@@ -1,0 +1,30 @@
+kava-proved 1
+traps	8
+trap	0	6	25	Converted(i32)	i32
+trap	1	6	24	Text_read	-
+trap	2	6	41	Converted(i32)	i32
+trap	3	6	40	Text_read	-
+trap	4	6	67	Converted(i32)	i32
+trap	5	7	31	Stepped(Increment)	i32
+trap	6	7	51	Text_read	-
+trap	7	7	67	Text_read	-
+declared-fields	0
+bindings	4
+binding	0	3	7	string
+binding	1	4	7	number
+binding	2	5	7	Items(i64)
+binding	3	7	10	i32
+expressions	12
+expression	0	5	19	ArrayLit	Items(i64)
+expression	1	6	24	Call	string
+expression	2	6	31	Call	i32
+expression	3	6	40	Index	string
+expression	4	6	47	Call	i32
+expression	5	6	63	Call	Items(i64)
+expression	6	6	73	Call	i32
+expression	7	7	19	Binary	boolean
+expression	8	7	22	Member	i32
+expression	9	7	31	Step	i32
+expression	10	7	51	Index	string
+expression	11	7	67	Call	string
+signatures	0

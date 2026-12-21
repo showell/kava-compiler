@@ -1410,6 +1410,13 @@ and builtin_read ?(skip = 0) (state : State.t) ~(builtin : Builtin_table.builtin
          | `Listed parameters ->
            let parameter = match List.nth_opt parameters index with Some parameter -> parameter | None -> Builtin_table.Passed in
            Typing_arguments.operands_coerced state ~site:(Argument parameter) ~operands:[ (value, seen) ] ~at:place
+         | `Unheld -> (
+           match (Coercions.parameters builtin count, seen) with
+           | Ok parameters, Declared Number
+             when List.nth_opt parameters index = Some Builtin_table.Index ->
+             let operand : Coercions.operand = { evidence = Typing_shapes.evidence seen; text = (fun () -> Expression_text.spelling value) } in
+             (match Coercions.check_operands (Argument Builtin_table.Index) [ operand ] with Ok () -> () | Error why -> State.coercion_refused state place why)
+           | _ -> ())
          | _ -> ());
         seen)
       (List.filteri (fun index _ -> index >= skip) arguments)

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	24	type: `c` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `to_i64(...)`
