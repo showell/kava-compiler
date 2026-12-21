@@ -1,0 +1,1627 @@
+<!doctype html>
+<!-- @BUILT@ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Queens, wasm</title>
+<style>
+/* Eight Queens' page, shared by index.html (queens.js) and wasm.html (the
+   search compiled to wasm). The picture is a fixed 960 by 540 canvas the
+   browser scales into #stage, letterboxed in the window; every part over it
+   is placed and sized in the stage's container units (cqw, cqh), so it
+   scales with the picture and nothing is sized against the window. The
+   board's place is queens.js's layout(): its left at 18% of the width, its
+   top at 13% of the height, its side 78% of the height; the strip sits in
+   the band above it, the counters in the column to its left, the list of
+   solutions (placed by driver.js from layout()) to its right, the strap
+   and the title under the list. The strip's look follows the Nibble pages' cells
+   (cook-levin's web/nibble.css). */
+:root { --bg: #12161c; --text: #e6eaee; --muted: #8d96a3; --line: #34343a; --panel: #1c2129; --accent: #7aa2f0; --good: #ffce40; --bad: #d62828; --purple: #612bde; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--text); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); background: var(--bg); overflow: hidden; container-type: size; }
+#scene { display: block; width: 100%; height: 100%; }
+/* The strip: centred over the board (its middle at 18cqw + 39cqh), in the band above it. */
+#strip { position: absolute; left: calc(18cqw + 39cqh); top: 2.2cqh; transform: translateX(-50%); display: flex; gap: 0.9cqh; pointer-events: none; }
+.cell { display: flex; flex-direction: column; align-items: center; width: 6.4cqh; padding: 0.5cqh 0 0.3cqh; border: 1px solid var(--line); border-radius: 0.9cqh; background: var(--panel); transition: background 0.08s; }
+.cell b { font: 700 4.4cqh/1.1 ui-monospace, Menlo, Consolas, monospace; }
+.cell small { font-size: 1.6cqh; color: var(--muted); letter-spacing: 0.03em; }
+.cell.empty b { color: var(--muted); }
+.cell.changing { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cell.changing b { color: var(--accent); }
+.cell.stuck { background: var(--bad); border-color: var(--bad); }
+.cell.stuck b, .cell.stuck small { color: #fff; }
+.cell.solved { background: var(--good); border-color: var(--good); }
+.cell.solved b, .cell.solved small { color: #1d1608; }
+.cell.won { background: #46dc6e; border-color: #46dc6e; }
+.cell.won b, .cell.won small { color: #08200f; }
+/* The counters, in the column left of the board (which starts at 18cqw). */
+#hud { position: absolute; left: 1.4cqw; top: 13cqh; width: 15cqw; display: grid; grid-template-columns: auto; gap: 0.2cqh; pointer-events: none; font: 600 2cqh/1.3 system-ui, sans-serif; letter-spacing: 0.06em; }
+#hud span { color: var(--muted); }
+#hud b { font: 700 3.4cqh/1.2 ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; margin-bottom: 1.2cqh; }
+#ff { position: absolute; right: 1.4cqw; top: 2.2cqh; pointer-events: none; padding: 0.9cqh 1.6cqh; background: #b3121b; color: #fff; font: italic 900 2.6cqh/1 system-ui, sans-serif; letter-spacing: 0.08em; opacity: 0; }
+/* The commentary, in the band under the board. */
+#caption { position: absolute; left: 18cqw; width: 78cqh; bottom: 0.6cqh; text-align: center; pointer-events: none; font-size: 2.3cqh; line-height: 1.2; text-shadow: 0 1px 3px #000; }
+/* The strap: in the right column, under the list (which ends at 13cqh + 78cqh * 0.78, about 74cqh) and over the title, its line under its title so it fits the column and never crosses the board. */
+#strap { position: absolute; left: calc(18cqw + 81cqh); top: 76cqh; max-width: calc(82cqw - 84cqh); display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; font: 700 2.6cqh/1 system-ui, sans-serif; letter-spacing: 0.05em; box-shadow: 0 2px 10px rgba(0,0,0,0.5); opacity: 0; }
+#strap span { padding: 0.4em 0.7em; white-space: nowrap; }
+#strap-title { background: var(--purple); color: #fff; }
+#strap.stuck #strap-title { background: var(--bad); }
+#strap-line { background: rgba(16,22,31,0.92); color: #f2f4f6; font-weight: 600; }
+/* The title (and on wasm.html, what of the page is Kava), under the list. */
+#title { position: absolute; right: 1.4cqw; bottom: 6.6cqh; width: 34cqw; text-align: right; opacity: 0.7; pointer-events: none; font-size: 1.9cqh; }
+#note { position: absolute; right: 1.4cqw; bottom: 1cqh; width: 34cqw; text-align: right; pointer-events: none; font-size: 1.9cqh; line-height: 1.3; }
+#info { position: absolute; left: 1.4cqw; bottom: 1cqh; width: 15cqw; opacity: 0.6; pointer-events: none; font-size: 1.6cqh; }
+/* wasm.html's link to the Kava the module is compiled from (../campfire/source_view.js), in the left column under the counters. */
+#source-link { position: absolute; left: 1.4cqw; bottom: 8cqh; padding: 0.6cqh 1.2cqh; border: 1px solid var(--line); border-radius: 0.9cqh; background: var(--panel); color: var(--accent); font-size: 2cqh; text-decoration: none; }
+#source-link:hover { border-color: var(--accent); }
+#error { position: absolute; left: 1.4cqw; top: 2cqh; width: 60cqw; color: #ff8a80; white-space: pre-wrap; font-size: 2cqh; }
+/* The list of solutions: placed and sized by driver.js from the core's layout(). Each line's 24 bits in eight groups of three, one a queen, shaded in turn so each group reads. */
+#ledger { position: absolute; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; padding: 6px 6px 4px; border: 1px solid var(--line); border-radius: 8px; background: rgba(28,33,41,0.85); }
+#ledger-head { font: 1em/1.3 system-ui, sans-serif; color: var(--muted); }
+#ledger-list { flex: 1; overflow-y: auto; scrollbar-width: thin; font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.line { display: flex; white-space: pre; line-height: 1.45; border-radius: 3px; }
+.line .number { color: var(--muted); margin-right: 0.5em; }
+.line .bits { padding: 0 0.12em; margin-right: 0.12em; border-radius: 2px; }
+.line .bits:nth-child(even) { background: rgba(122,162,240,0.16); }
+.line .bits:nth-child(odd) { background: rgba(255,255,255,0.05); }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="scene"></canvas>
+<div id="strip" aria-label="Each row's queen, bottom row first"></div>
+<div id="hud"><span>SOLUTIONS</span><b id="solutions"></b><span>BACKTRACKS</span><b id="backtracks"></b><span>SPEED</span><b id="speed"></b></div>
+<div id="ff">FAST FORWARD ▶▶</div>
+<div id="strap"><span id="strap-title"></span><span id="strap-line"></span></div>
+<div id="caption"></div>
+<div id="ledger" aria-label="The solutions found, in binary"><div id="ledger-head"></div><div id="ledger-list"></div></div>
+<div id="title">Eight Queens, by backtracking. Space or a click pauses.</div>
+<div id="note"></div>
+<div id="error"></div>
+<div id="info"></div>
+<a id="source-link" href="#">Read the Kava</a>
+</div>
+<script>
+// Kava's own math: sin, cos, tan, atan2, exp and pow (with the log it
+// needs), in typed Kava of numbers alone, so a scene computes the same
+// digits under node (checked and strip modes) and compiled to wasm, which
+// imports no math from its host. They need not match
+// node's Math to the last digit: each is accurate to a few units in the
+// last place over the ranges the demos use (a spike measured pow on [0, 1]
+// to 5.4e-16 relative, and 4.6e-14 over x in [1e-6, 1e6] and y in [-20,
+// 20], where y log x magnifies log's error).
+//
+// kava has no modules yet: a scene's build puts this text in front of the
+// scene's own (canvas/campfire/kava_check.shale), and strip mode writes it
+// as the classic script canvas/campfire/math.js that campfire.js runs
+// beside (kava/README.md, "A stopgap library").
+//
+// Each function reduces its argument to a small range by an identity, then
+// sums a polynomial: exp by powers of two (x - k ln 2), log by powers of
+// two and 2 atanh(s), sin and cos by multiples of pi/2, tan as sin over cos,
+// atan by 1/x and pi/6 steps, atan2 from atan by quadrant.
+
+const MATH_LN2_HI = 0.6931471803691238;
+const MATH_LN2_LO = 1.9082149292705877e-10;
+const MATH_LN2 = 0.6931471805599453;
+const MATH_PIO2_HI = 1.5707963267341256;
+const MATH_PIO2_LO = 6.077100506506192e-11;
+const MATH_PI = 3.141592653589793;
+const MATH_PIO2 = 1.5707963267948966;
+const MATH_PIO6 = 0.5235987755982989;
+const MATH_SQRT3 = 1.7320508075688772;
+
+// 2^k for a whole k, by squaring.
+function math_two_to(k) {
+	let base = 2;
+	let n = k;
+	if (n < 0) {
+		base = 0.5;
+		n = -n;
+	}
+	let out = 1;
+	while (n > 0) {
+		if (n % 2 === 1) out = out * base;
+		base = base * base;
+		n = Math.floor(n / 2);
+	}
+	return out;
+}
+
+// e^x: x = k ln 2 + r with |r| <= ln 2 / 2, e^r by Taylor to r^13 / 13!.
+function math_exp(x) {
+	if (x !== x) return x;
+	if (x > 709.78) return Infinity;
+	if (x < -745.2) return 0;
+	const k = Math.round(x / MATH_LN2);
+	const r = (x - k * MATH_LN2_HI) - k * MATH_LN2_LO;
+	let term = 1;
+	let sum = 1;
+	let i = 1;
+	while (i <= 13) {
+		term = term * r / i;
+		sum = sum + term;
+		i = i + 1;
+	}
+	return sum * math_two_to(k);
+}
+
+// The natural log: x = m 2^e with m in [sqrt(1/2), sqrt(2)), log m as
+// 2 atanh((m - 1) / (m + 1)) to the 25th power.
+function math_log(x) {
+	if (x !== x) return x;
+	if (x < 0) return NaN;
+	if (x === 0) return -Infinity;
+	if (x === Infinity) return Infinity;
+	let m = x;
+	let e = 0;
+	while (m >= 4294967296) {
+		m = m / 4294967296;
+		e = e + 32;
+	}
+	while (m < 2.3283064365386963e-10) {
+		m = m * 4294967296;
+		e = e - 32;
+	}
+	while (m >= 1.4142135623730951) {
+		m = m / 2;
+		e = e + 1;
+	}
+	while (m < 0.7071067811865476) {
+		m = m * 2;
+		e = e - 1;
+	}
+	const s = (m - 1) / (m + 1);
+	const s2 = s * s;
+	let power = s;
+	let sum = s;
+	let n = 3;
+	while (n <= 25) {
+		power = power * s2;
+		sum = sum + power / n;
+		n = n + 2;
+	}
+	return 2 * sum + e * MATH_LN2;
+}
+
+// x^y as e^(y log x); a negative x takes a whole y alone.
+function math_pow(x, y) {
+	if (y === 0) return 1;
+	if (x !== x || y !== y) return NaN;
+	if (x === 0) {
+		if (y > 0) return 0;
+		return Infinity;
+	}
+	if (x < 0) {
+		if (Math.floor(y) !== y) return NaN;
+		const magnitude = math_exp(y * math_log(-x));
+		if (y % 2 === 0) return magnitude;
+		return -magnitude;
+	}
+	return math_exp(y * math_log(x));
+}
+
+// sin r for |r| <= pi/4, Taylor to r^17.
+function math_sin_near(r) {
+	const r2 = r * r;
+	let term = r;
+	let sum = r;
+	let n = 2;
+	while (n <= 16) {
+		term = -term * r2 / (n * (n + 1));
+		sum = sum + term;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// cos r for |r| <= pi/4, Taylor to r^18.
+function math_cos_near(r) {
+	const r2 = r * r;
+	let term = 1;
+	let sum = 1;
+	let n = 1;
+	while (n <= 17) {
+		term = -term * r2 / (n * (n + 1));
+		sum = sum + term;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// sin x or cos x (`shift` 0 or 1 quarter turns): x = k pi/2 + r, the
+// quadrant k + shift picking the kernel and the sign.
+function math_turned(x, shift) {
+	if (x !== x || x === Infinity || x === -Infinity) return NaN;
+	const k = Math.round(x / MATH_PIO2);
+	const r = (x - k * MATH_PIO2_HI) - k * MATH_PIO2_LO;
+	const turns = k + shift;
+	const quadrant = turns - 4 * Math.floor(turns / 4);
+	if (quadrant === 0) return math_sin_near(r);
+	if (quadrant === 1) return math_cos_near(r);
+	if (quadrant === 2) return -math_sin_near(r);
+	return -math_cos_near(r);
+}
+
+function math_sin(x) {
+	return math_turned(x, 0);
+}
+
+function math_cos(x) {
+	return math_turned(x, 1);
+}
+
+function math_tan(x) {
+	return math_sin(x) / math_cos(x);
+}
+
+// atan x: by atan x = pi/2 - atan(1/x) past 1, and atan x = pi/6 +
+// atan((x sqrt 3 - 1) / (x + sqrt 3)) past tan(pi/12), then its series.
+function math_atan(x) {
+	if (x !== x) return x;
+	if (x < 0) return -math_atan(-x);
+	if (x > 1) return MATH_PIO2 - math_atan(1 / x);
+	if (x > 0.2679491924311227) return MATH_PIO6 + math_atan((x * MATH_SQRT3 - 1) / (x + MATH_SQRT3));
+	const x2 = x * x;
+	let power = x;
+	let sum = x;
+	let n = 3;
+	let sign = -1;
+	while (n <= 41) {
+		power = power * x2;
+		sum = sum + sign * power / n;
+		sign = -sign;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// atan2(y, x): atan(y / x), moved by pi into the quadrant of (x, y).
+function math_atan2(y, x) {
+	if (x !== x || y !== y) return NaN;
+	if (x > 0) return math_atan(y / x);
+	if (x < 0) {
+		if (y >= 0) return math_atan(y / x) + MATH_PI;
+		return math_atan(y / x) - MATH_PI;
+	}
+	if (y > 0) return MATH_PIO2;
+	if (y < 0) return -MATH_PIO2;
+	return 0;
+}
+
+</script>
+<script>
+// Eight Queens, solved by backtracking: a pure core, no DOM, no Math.random,
+// no Map. `frame(t, width, height)` gives the polygons to paint at `t`
+// seconds, in screen space and painter's order, each { pts, r, g, b, a, add,
+// layer, depth } as the campfire and the corner kick give them. `hud(t)`
+// gives the counters, the caption and the strap, and `strip(t)` the row of
+// positions across the top, for the page to print.
+//
+// The whole search is worked out once, before the first frame, as a list of
+// events (place, stuck, advance, remove, solution), each given a start and a
+// length; a frame finds its event by t and draws the board part way through
+// it. Rows are numbered from the bottom, 0 to 7, and a row's queen sits in a
+// column 0 to 7, shown as 1 to 8 in the strip and a to h on the board's edge.
+//
+// ═══ THE STORY: edit this part ═══
+//
+// Why a function: the story is read by code further down, and a top-level
+// `const` holding it would have to come after everything it names. A function
+// declaration is hoisted, so `story()` can sit here at the top.
+function story() {
+	return {
+		n: 8, // the board's size and the number of queens
+		// Each event's length in seconds at the opening pace, speed 1.
+		beat: { intro: 3.0, place: 1.1, advance: 1.5, remove: 1.3, stuck: 1.7, solution: 3.6, final: 7.0 },
+		// The shortest each beat may get, however fast the search runs: the
+		// stuck beat stays a visible red flash, and a solution stays long
+		// enough to see the queens glow and the family ghost land.
+		floor: { place: 0.0, advance: 0.0, remove: 0.0, stuck: 0.15, solution: 0.75 },
+		// The pace, in five stretches. Each ramp is an S-curve on the
+		// logarithm of the speed, over seconds of the page's clock.
+		//   1. Speed 1 through the first stuck beat in the top row.
+		//   2. A ramp over `warm_seconds` up to `warm_to`, held until the
+		//      first solution, which must come by `first_by` seconds.
+		//   3. The first solution: a victory lap of `victory` seconds.
+		//   4. Speed 1 again until the search is plainly under way: the top
+		//      queen comes off and the first advance after it lands.
+		//   5. A ramp over `run_seconds` up to `cap`. From `snap_from` on, the
+		//      moves snap (no lifts, slides or fades), the stuck beats are
+		//      dropped, and a solution is a green flash of `flash` seconds.
+		pace: { warm_seconds: 8, warm_to: 25, first_by: 45, victory: 6.5, run_seconds: 24, cap: 60, snap_from: 16, flash: 0.4 },
+		// A solution's beat, before the snap, goes by its number, not the
+		// speed: the second gets `beat.solution`, each after it
+		// `solution_decay` of the one before, down to its floor.
+		solution_decay: 0.88,
+		// In the stuck beat the queen that locked the board trembles: `shake`
+		// of a square, `shakes` times a second at the opening pace.
+		stuck: { shake: 0.05, shakes: 7 },
+		// A queen lifts `lift` of a square off the board to move.
+		lift: 0.32,
+		// The commentary runs while the speed is under `caption_until`, and
+		// fades out over the doubling after it.
+		caption_until: 3,
+		// The colours, 0 to 255: the board's two squares, the queens (the Roc
+		// logo's purple), their outline, the glow at a solution, the stuck
+		// row's red and the attacked squares' shade.
+		colours: {
+			light: [238, 220, 186], dark: [176, 132, 96], frame: [74, 52, 38],
+			queen: [97, 43, 222], rim: [34, 14, 82], shine: [196, 172, 255],
+			glow: [255, 206, 64], stuck: [214, 40, 40], shade: [40, 24, 16], safe: [60, 170, 90],
+			ghost: [255, 226, 120], bg: [18, 22, 28], win: [70, 220, 110],
+		},
+	};
+}
+
+// ═══ The search ═══
+
+// Whether a queen at (row, col) is safe from the queens in rows below it.
+function is_safe(cols, row, col) {
+	for (let below = 0; below < row; below++) {
+		const other = cols[below];
+		if (other === col || Math.abs(other - col) === row - below) return false;
+	}
+	return true;
+}
+
+// The first safe column in `row` at or after `from`, or -1.
+function first_safe(cols, row, from, n) {
+	for (let col = from; col < n; col++) {
+		if (is_safe(cols, row, col)) return col;
+	}
+	return -1;
+}
+
+// The real backtracking search, as the list of what happens on the board.
+// Each event is { kind, row, from, to, before, after }: `before` and `after`
+// the columns of the queens on the board, bottom row first.
+//   place: a new queen takes the first safe square of `row`, column `to`.
+//   stuck: `row` has no safe square left; the board is locked.
+//   advance: the queen of `row` moves from `from` to its next safe square, `to`.
+//   remove: the queen of `row` has no next safe square and comes off, from `from`.
+//   solution: eight queens, none attacking.
+// The search stops at the last solution, `limit` of them.
+function search(n, limit) {
+	const events = [];
+	const board = [];
+	let found = 0;
+	function note(kind, row, from, to, before) {
+		events.push({ kind: kind, row: row, from: from, to: to, before: before, after: board.slice() });
+	}
+	let start = board.slice();
+	board.push(0);
+	note("place", 0, -1, 0, start);
+	let going = true;
+	while (going) {
+		const height = board.length;
+		if (height === n) {
+			found++;
+			note("solution", n - 1, -1, -1, board.slice());
+			if (found === limit) break;
+		} else {
+			const col = first_safe(board, height, 0, n);
+			if (col >= 0) {
+				start = board.slice();
+				board.push(col);
+				note("place", height, -1, col, start);
+				continue;
+			}
+			note("stuck", height, -1, -1, board.slice());
+		}
+		// Back up: the top queen moves to its next safe square, or comes off
+		// and the one below it tries, and so on.
+		let moved = false;
+		while (!moved && board.length > 0) {
+			const top = board.length - 1;
+			const was = board[top];
+			const next = first_safe(board, top, was + 1, n);
+			start = board.slice();
+			if (next >= 0) {
+				board[top] = next;
+				note("advance", top, was, next, start);
+				moved = true;
+			} else {
+				board.pop();
+				note("remove", top, was, -1, start);
+			}
+		}
+		if (!moved) going = false;
+	}
+	return events;
+}
+
+// ═══ Symmetry: the families of solutions ═══
+
+// The eight ways to turn or mirror the board, each mapping (x, y), the
+// column and the row, to another square.
+const TURNS = [
+	{ name: "the same", rot: 0, axis: -1 },
+	{ name: "a quarter turn of", rot: 1, axis: -1 },
+	{ name: "a half turn of", rot: 2, axis: -1 },
+	{ name: "three quarter turns of", rot: 3, axis: -1 },
+	{ name: "the mirror of", rot: 0, axis: 0 }, // left to right
+	{ name: "the upside-down of", rot: 0, axis: 1 }, // top to bottom
+	{ name: "the diagonal mirror of", rot: 0, axis: 2 }, // across a1-h8
+	{ name: "the other diagonal mirror of", rot: 0, axis: 3 }, // across a8-h1
+];
+
+// The square (x, y) under turn `k`, on a board of `n`.
+function turn_square(k, x, y, n) {
+	const m = n - 1;
+	const tr = TURNS[k];
+	if (tr.axis === 0) return [m - x, y];
+	if (tr.axis === 1) return [x, m - y];
+	if (tr.axis === 2) return [y, x];
+	if (tr.axis === 3) return [m - y, m - x];
+	if (tr.rot === 1) return [y, m - x];
+	if (tr.rot === 2) return [m - x, m - y];
+	if (tr.rot === 3) return [m - y, x];
+	return [x, y];
+}
+
+// A solution's columns under turn `k`, row by row.
+function turn_solution(k, cols, n) {
+	const out = [];
+	for (let i = 0; i < n; i++) out.push(-1);
+	for (let row = 0; row < n; row++) {
+		const sq = turn_square(k, cols[row], row, n);
+		out[sq[1]] = sq[0];
+	}
+	return out;
+}
+
+function same_cols(a, b) {
+	for (let i = 0; i < a.length; i++) {
+		if (a[i] !== b[i]) return false;
+	}
+	return true;
+}
+
+// For each solution in order: its family (counted from 1 as families are
+// first met), and, when an earlier solution is in its family, the first such
+// one and the turn that takes it there.
+function families(solutions, n) {
+	const out = [];
+	let count = 0;
+	for (let i = 0; i < solutions.length; i++) {
+		let found = null;
+		for (let j = 0; j < i && found === null; j++) {
+			if (out[j].earlier >= 0) continue;
+			for (let k = 1; k < 8 && found === null; k++) {
+				if (same_cols(turn_solution(k, solutions[j], n), solutions[i])) found = { earlier: j, turn: k };
+			}
+		}
+		if (found === null) {
+			count++;
+			out.push({ family: count, earlier: -1, turn: 0 });
+		} else {
+			out.push({ family: out[found.earlier].family, earlier: found.earlier, turn: found.turn });
+		}
+	}
+	return out;
+}
+
+// ═══ The plan: the events, timed ═══
+
+function smooth(x) {
+	const c = Math.min(1, Math.max(0, x));
+	return c * c * (3 - 2 * c);
+}
+
+let PLAN = null;
+
+// The whole loop, worked out once: the intro, the search's events each with
+// its start, length and speed, the counters after each, and the final beat.
+function plan() {
+	if (PLAN !== null) return PLAN;
+	const S = story();
+	const found = search(S.n, 92);
+	const solutions = [];
+	for (const e of found) {
+		if (e.kind === "solution") solutions.push(e.after);
+	}
+	const fam = families(solutions, S.n);
+	// The stretches' edges: the first stuck beat in the top row, the first
+	// solution, and the first advance after it.
+	let top_stuck = -1;
+	let first_win = -1;
+	let resumed = -1;
+	for (let i = 0; i < found.length; i++) {
+		const k = found[i].kind;
+		if (top_stuck < 0 && k === "stuck" && found[i].row === S.n - 1) top_stuck = i;
+		if (first_win < 0 && k === "solution") first_win = i;
+		if (first_win >= 0 && resumed < 0 && k === "advance") resumed = i;
+	}
+	const pace = S.pace;
+	// When each ramp starts, on the page's clock: set as the loop below
+	// reaches the event after its stretch's edge.
+	let warm_from = 0;
+	let run_from = 0;
+	// The speed of event i, starting at `now`, stretch by stretch.
+	function speed_of(i, now) {
+		if (i <= top_stuck) return 1;
+		if (i < first_win) return math_pow(pace.warm_to, smooth((now - warm_from) / pace.warm_seconds));
+		if (i <= resumed) return 1;
+		return math_pow(pace.cap, smooth((now - run_from) / pace.run_seconds));
+	}
+	const events = [];
+	let clock = 0;
+	events.push({ kind: "intro", row: -1, from: -1, to: -1, before: [], after: [], start: 0, dur: S.beat.intro, speed: 1, snap: false, victory: false, solutions: 0, backtracks: 0, dead_ends: 0 });
+	clock = S.beat.intro;
+	let solved = 0;
+	let backs = 0;
+	let dead = 0;
+	for (let i = 0; i < found.length; i++) {
+		const e = found[i];
+		if (i === top_stuck + 1) warm_from = clock;
+		if (i === resumed + 1) run_from = clock;
+		const speed = speed_of(i, clock);
+		const snap = i > resumed && speed >= pace.snap_from;
+		if (e.kind === "solution") solved++;
+		if (e.kind === "advance" || e.kind === "remove") backs++;
+		if (e.kind === "stuck") dead++;
+		// In the snap the stuck beats are dropped: the board doesn't change
+		// in one, so the next move follows straight on.
+		if (snap && e.kind === "stuck") continue;
+		let dur = Math.max(S.beat[e.kind] / speed, S.floor[e.kind]);
+		if (e.kind === "solution") {
+			if (i === first_win) dur = pace.victory;
+			else if (snap) dur = pace.flash;
+			else dur = Math.max(S.floor.solution, S.beat.solution * math_pow(S.solution_decay, solved - 2));
+		}
+		const timed = { kind: e.kind, row: e.row, from: e.from, to: e.to, before: e.before, after: e.after, start: clock, dur: dur, speed: speed, snap: snap, victory: i === first_win, solutions: solved, backtracks: backs, dead_ends: dead };
+		if (e.kind === "solution") {
+			const f = fam[solved - 1];
+			timed.number = solved;
+			timed.family = f.family;
+			timed.earlier = f.earlier;
+			timed.turn = f.turn;
+			timed.earlier_cols = f.earlier >= 0 ? solutions[f.earlier] : null;
+		}
+		events.push(timed);
+		clock += dur;
+	}
+	const last = events[events.length - 1];
+	let family_count = 0;
+	for (const f of fam) family_count = Math.max(family_count, f.family);
+	events.push({ kind: "final", row: -1, from: -1, to: -1, before: last.after, after: [], start: clock, dur: S.beat.final, speed: last.speed, snap: false, victory: false, solutions: solved, backtracks: backs, dead_ends: dead });
+	clock += S.beat.final;
+	PLAN = { story: S, events: events, cycle: clock, solutions: solutions, families: fam, family_count: family_count };
+	return PLAN;
+}
+
+// The event under t (looped), and how far through it t is, 0 to 1.
+function event_at(t) {
+	const P = plan();
+	const cycle = P.cycle;
+	const looped = t - Math.floor(t / cycle) * cycle;
+	let lo = 0;
+	let hi = P.events.length - 1;
+	while (lo < hi) {
+		const mid = Math.floor((lo + hi + 1) / 2);
+		if (P.events[mid].start <= looped) lo = mid;
+		else hi = mid - 1;
+	}
+	const e = P.events[lo];
+	return { index: lo, event: e, u: Math.min(1, Math.max(0, (looped - e.start) / e.dur)), local: looped - e.start, looped: looped };
+}
+
+// ═══ The board at t: where each queen is ═══
+
+function ease(x) {
+	const c = Math.min(1, Math.max(0, x));
+	return 0.5 - 0.5 * math_cos(Math.PI * c);
+}
+
+// The queens as they stand at t: each { row, x (a column, maybe between two
+// while sliding), lift (squares off the board), alpha, scale, moving }.
+// `columns` is what the strip reads: each row's column, or -1 for none, as
+// the board shows it at t (a sliding queen counts once it lands).
+function board_at(t) {
+	const at = event_at(t);
+	const e = at.event;
+	const u = at.u;
+	const S = plan().story;
+	const queens = [];
+	const columns = [];
+	for (let r = 0; r < S.n; r++) columns.push(-1);
+	if (e.snap) {
+		// In the snap a move is made the instant its event starts: the
+		// board is the event's `after` throughout.
+		for (let r = 0; r < e.after.length; r++) {
+			queens.push({ row: r, x: e.after[r], lift: 0, alpha: 1, scale: 1, moving: false });
+			columns[r] = e.after[r];
+		}
+		return { at: at, queens: queens, columns: columns };
+	}
+	const before = e.before;
+	for (let r = 0; r < before.length; r++) {
+		if ((e.kind === "advance" || e.kind === "remove") && r === e.row) continue;
+		queens.push({ row: r, x: before[r], lift: 0, alpha: 1, scale: 1, moving: false });
+		columns[r] = before[r];
+	}
+	if (e.kind === "place") {
+		// The new queen drops onto its square from above and settles.
+		const fall = ease(u / 0.7);
+		queens.push({ row: e.row, x: e.to, lift: S.lift * 2.2 * (1 - fall), alpha: Math.min(1, u / 0.35), scale: 1, moving: u < 0.7 });
+		if (u >= 0.7) columns[e.row] = e.to;
+	} else if (e.kind === "advance") {
+		// It lifts, slides along its row past the squares under attack, and
+		// sets down on its next safe one.
+		const up = ease(u / 0.22);
+		const down = ease((u - 0.78) / 0.22);
+		const slide = ease((u - 0.22) / 0.56);
+		queens.push({ row: e.row, x: e.from + (e.to - e.from) * slide, lift: S.lift * (up - down), alpha: 1, scale: 1, moving: u < 1 });
+		// The strip's digit changes in place as the queen sets down.
+		columns[e.row] = u >= 0.78 ? e.to : e.from;
+	} else if (e.kind === "remove") {
+		// It lifts, rises and fades away.
+		const up = ease(u);
+		queens.push({ row: e.row, x: e.from, lift: S.lift + 1.1 * up, alpha: 1 - ease((u - 0.25) / 0.75), scale: 1 - 0.25 * up, moving: true });
+		// The strip's cell empties as the queen is half gone.
+		columns[e.row] = u < 0.5 ? e.from : -1;
+	} else if (e.kind === "final") {
+		// The 92nd solution holds, then every queen lifts off together.
+		const off = ease((u - 0.78) / 0.22);
+		for (const q of queens) {
+			q.lift = (S.lift + 1.2) * off;
+			q.alpha = 1 - off;
+			q.moving = off > 0;
+		}
+		if (off > 0) for (let r = 0; r < S.n; r++) columns[r] = -1;
+	}
+	return { at: at, queens: queens, columns: columns };
+}
+
+// ═══ Drawing ═══
+
+const LAYER_BG = 0;
+const LAYER_BOARD = 1;
+const LAYER_MARKS = 2;
+const LAYER_RAYS = 3;
+const LAYER_QUEENS = 4;
+const LAYER_GLOW = 5;
+const LAYER_LIFTED = 6;
+const LAYER_GHOST = 7;
+const LAYER_FLASH = 8;
+
+function clamp255(v) {
+	return Math.round(Math.min(255, Math.max(0, v)));
+}
+
+// One polygon, its colour [r, g, b] and alpha.
+function emit(out, pts, colour, alpha, layer, add) {
+	out.push({ pts: pts, r: clamp255(colour[0]), g: clamp255(colour[1]), b: clamp255(colour[2]), a: Math.min(1, Math.max(0, alpha)), add: add, layer: layer, depth: 0 });
+}
+
+function rect(out, x0, y0, x1, y1, colour, alpha, layer) {
+	emit(out, [x0, y0, x1, y0, x1, y1, x0, y1], colour, alpha, layer, 0);
+}
+
+// A line from (ax, ay) to (bx, by), `width` wide, as a quad.
+function line(out, ax, ay, bx, by, width, colour, alpha, layer) {
+	const dx = bx - ax;
+	const dy = by - ay;
+	const len = Math.sqrt(dx * dx + dy * dy);
+	if (len < 1e-6) return;
+	const nx = -dy / len * width / 2;
+	const ny = dx / len * width / 2;
+	emit(out, [ax + nx, ay + ny, bx + nx, by + ny, bx - nx, by - ny, ax - nx, ay - ny], colour, alpha, layer, 0);
+}
+
+// A regular polygon of `sides` around (cx, cy), radii rx and ry.
+function blob(out, cx, cy, rx, ry, sides, colour, alpha, layer, add) {
+	const pts = [];
+	for (let k = 0; k < sides; k++) {
+		const ang = 2 * Math.PI * k / sides;
+		pts.push(cx + rx * math_cos(ang));
+		pts.push(cy + ry * math_sin(ang));
+	}
+	emit(out, pts, colour, alpha, layer, add);
+}
+
+// A cross over a square, two strokes.
+function cross(out, x, y, size, width, colour, alpha, layer) {
+	const m = size * 0.28;
+	line(out, x + m, y + m, x + size - m, y + size - m, width, colour, alpha, layer);
+	line(out, x + size - m, y + m, x + m, y + size - m, width, colour, alpha, layer);
+}
+
+// The queen's silhouette, in a unit square (y down): a five-pointed crown
+// on a band and a base.
+const CROWN = [0.28, 0.64, 0.13, 0.3, 0.27, 0.47, 0.34, 0.23, 0.43, 0.45, 0.5, 0.16, 0.57, 0.45, 0.66, 0.23, 0.73, 0.47, 0.87, 0.3, 0.72, 0.64];
+const BAND = [0.26, 0.64, 0.74, 0.64, 0.76, 0.72, 0.24, 0.72];
+const BASE = [0.18, 0.74, 0.82, 0.74, 0.84, 0.86, 0.16, 0.86];
+const TIPS = [0.13, 0.3, 0.34, 0.23, 0.5, 0.16, 0.66, 0.23, 0.87, 0.3];
+
+// The shape's points placed in a square at (x, y) of side `size`, scaled
+// `k` about the square's middle.
+function placed(shape, x, y, size, k) {
+	const pts = [];
+	for (let i = 0; i < shape.length; i += 2) {
+		pts.push(x + size * (0.5 + (shape[i] - 0.5) * k));
+		pts.push(y + size * (0.5 + (shape[i + 1] - 0.5) * k));
+	}
+	return pts;
+}
+
+// One queen in the square at (x, y): an outline, the body and a shine.
+function queen(out, x, y, size, k, alpha, layer, C) {
+	for (const shape of [CROWN, BAND, BASE]) emit(out, placed(shape, x, y, size, k * 1.1), C.rim, alpha, layer, 0);
+	for (let i = 0; i < TIPS.length; i += 2) {
+		blob(out, x + size * (0.5 + (TIPS[i] - 0.5) * k * 1.1), y + size * (0.5 + (TIPS[i + 1] - 0.5) * k * 1.1), size * 0.065 * k, size * 0.065 * k, 8, C.rim, alpha, layer, 0);
+	}
+	for (const shape of [CROWN, BAND, BASE]) emit(out, placed(shape, x, y, size, k), C.queen, alpha, layer, 0);
+	for (let i = 0; i < TIPS.length; i += 2) {
+		blob(out, x + size * (0.5 + (TIPS[i] - 0.5) * k), y + size * (0.5 + (TIPS[i + 1] - 0.5) * k), size * 0.05 * k, size * 0.05 * k, 8, C.queen, alpha, layer, 0);
+	}
+	emit(out, placed([0.3, 0.66, 0.7, 0.66, 0.7, 0.69, 0.3, 0.69], x, y, size, k), C.shine, alpha * 0.8, layer, 0);
+}
+
+// Where the board sits in the 16:9 picture (its left, its top, its side
+// and a square's), and the panel that holds the list of solutions. The
+// picture is a fixed 960 by 540, letterboxed by the page: the counters in
+// the left column, the strip in the band above the board, the board on the
+// left, the list of solutions to its right, the title under the list.
+function layout(width, height, n) {
+	const gap = height * 0.03;
+	const side = height * 0.78;
+	const top = height * 0.13;
+	const left = width * 0.18;
+	const px = left + side + gap;
+	return { left: left, top: top, sq: side / n, side: side, panel: { x: px, y: top, w: width - px - gap, h: side * 0.78 } };
+}
+
+// The squares in `row` attacked by queens below it (each the nearest
+// attacker's row, or -1 for a safe square).
+function attackers(cols, row, n) {
+	const out = [];
+	for (let col = 0; col < n; col++) {
+		let by = -1;
+		for (let r = 0; r < Math.min(row, cols.length); r++) {
+			if (cols[r] === col || Math.abs(cols[r] - col) === row - r) by = r;
+		}
+		out.push(by);
+	}
+	return out;
+}
+
+function frame(t, width, height) {
+	const P = plan();
+	const S = P.story;
+	const C = S.colours;
+	const n = S.n;
+	const out = [];
+	const L = layout(width, height, n);
+	const B = board_at(t);
+	const e = B.at.event;
+	const u = B.at.u;
+	const sq = L.sq;
+	// Screen x of a column, screen y of a row (the bottom row is row 0).
+	const sx = (col) => L.left + col * sq;
+	const sy = (row) => L.top + (n - 1 - row) * sq;
+
+	rect(out, 0, 0, width, height, C.bg, 1, LAYER_BG);
+	const rim = sq * 0.18;
+	rect(out, L.left - rim, L.top - rim, L.left + L.side + rim, L.top + L.side + rim, C.frame, 1, LAYER_BOARD);
+	for (let r = 0; r < n; r++) {
+		for (let c = 0; c < n; c++) {
+			rect(out, sx(c), sy(r), sx(c) + sq, sy(r) + sq, (r + c) % 2 === 0 ? C.dark : C.light, 1, LAYER_BOARD);
+		}
+	}
+
+	// The queens settled on the board, for the shading.
+	const settled = [];
+	for (const q of B.queens) {
+		if (!q.moving) settled.push(q);
+	}
+	const cols_settled = [];
+	for (let r = 0; r < n; r++) cols_settled.push(-1);
+	for (const q of settled) cols_settled[q.row] = q.x;
+
+	// The row the search is deciding: the new queen's, the moving one's, or
+	// the dead row. Its attacked squares are crossed; the rows above it are
+	// shaded where they are already attacked.
+	let focus = -1;
+	if (e.kind === "place" || e.kind === "advance" || e.kind === "stuck") focus = e.row;
+	const below_focus = focus >= 0 ? e.before.slice(0, focus) : [];
+	const settled_list = [];
+	for (let r = 0; r < n && cols_settled[r] >= 0; r++) settled_list.push(cols_settled[r]);
+	// In the snap the marks would only flicker, so there are none.
+	if (e.snap) focus = -1;
+	for (let r = settled_list.length; r < n && !e.snap; r++) {
+		if (r === focus) continue;
+		const hit = attackers(settled_list, r, n);
+		for (let c = 0; c < n; c++) {
+			if (hit[c] >= 0) rect(out, sx(c), sy(r), sx(c) + sq, sy(r) + sq, C.shade, 0.28, LAYER_MARKS);
+		}
+	}
+	if (focus >= 0) {
+		const hit = attackers(below_focus, focus, n);
+		const stuck = e.kind === "stuck";
+		// The stuck row flashes red, every square crossed.
+		const pulse = stuck ? 0.55 + 0.45 * math_cos(2 * Math.PI * Math.min(3, 1 + Math.floor(e.dur * 1.6)) * u) : 0;
+		for (let c = 0; c < n; c++) {
+			const x = sx(c);
+			const y = sy(focus);
+			if (stuck) {
+				rect(out, x, y, x + sq, y + sq, C.stuck, 0.35 + 0.35 * pulse, LAYER_MARKS);
+				cross(out, x, y, sq, sq * 0.09, [255, 240, 240], 0.9, LAYER_MARKS);
+			} else if (hit[c] >= 0) {
+				rect(out, x, y, x + sq, y + sq, C.shade, 0.38, LAYER_MARKS);
+				cross(out, x, y, sq, sq * 0.07, C.stuck, 0.85, LAYER_MARKS);
+			} else {
+				blob(out, x + sq / 2, y + sq / 2, sq * 0.09, sq * 0.09, 10, C.safe, 0.8, LAYER_MARKS, 0);
+			}
+		}
+		// In the stuck beat, a ray from each square's attacker shows why.
+		if (stuck) {
+			for (let c = 0; c < n; c++) {
+				if (hit[c] < 0) continue;
+				const from_x = sx(below_focus[hit[c]]) + sq / 2;
+				const from_y = sy(hit[c]) + sq / 2;
+				line(out, from_x, from_y, sx(c) + sq / 2, sy(focus) + sq / 2, sq * 0.035, C.stuck, 0.7 * Math.min(1, u * 6), LAYER_RAYS);
+			}
+		}
+	}
+
+	// A solution, and the final beat: the queens glow, pulsing.
+	const glowing = e.kind === "solution" || (e.kind === "final" && u < 0.8);
+	const glow = glowing ? 0.55 + 0.45 * math_sin(Math.PI * Math.min(1, u * 1.4)) : 0;
+	// In the snap a solution's glow and flash are green.
+	const glow_colour = e.snap ? C.win : C.glow;
+
+	// The queens: settled ones on their squares, a moving one lifted above
+	// the board with its shadow left below it.
+	for (const q of B.queens) {
+		const x = sx(q.x);
+		let y = sy(q.row);
+		if (e.victory) {
+			// The victory lap: the queens hop in a wave, bottom row first,
+			// three times over.
+			const phase = u * 3.4 - q.row * 0.06;
+			y -= sq * 0.28 * Math.max(0, math_sin(2 * Math.PI * (phase - Math.floor(phase)))) * (1 - ease((u - 0.85) / 0.15));
+		}
+		let jitter = 0;
+		if (e.kind === "stuck" && q.row === e.row - 1) {
+			// The queen that locked the board trembles.
+			jitter = S.stuck.shake * sq * math_sin(2 * Math.PI * S.stuck.shakes * B.at.local * Math.max(1, e.speed)) * (1 - ease((u - 0.8) / 0.2));
+		}
+		if (q.lift > 0.001) {
+			blob(out, x + sq / 2, y + sq * 0.8, sq * 0.32 * q.scale, sq * 0.09 * q.scale, 12, [0, 0, 0], 0.3 * q.alpha, LAYER_QUEENS, 0);
+			queen(out, x + jitter, y - q.lift * sq, sq, 0.86 * q.scale, q.alpha, LAYER_LIFTED, C);
+		} else {
+			if (glow > 0) blob(out, x + sq / 2, y + sq / 2, sq * 0.55, sq * 0.55, 16, glow_colour, 0.5 * glow, LAYER_QUEENS, 1);
+			queen(out, x + jitter, y, sq, 0.86 * q.scale, q.alpha, LAYER_QUEENS, C);
+		}
+	}
+
+	// The family ghost: at a solution with an earlier one in its family, the
+	// earlier queens appear and turn or flip onto these.
+	// The snap drops it: there is no time to read it.
+	if (e.kind === "solution" && e.earlier_cols !== null && !e.snap) ghost(out, e, u, L, n, C);
+	// A solution's first instant: a flash of the board, green in the snap.
+	if (e.kind === "solution") rect(out, L.left, L.top, L.left + L.side, L.top + L.side, glow_colour, (e.snap ? 0.45 : 0.25) * (1 - ease(u * (e.snap ? 2 : 5))), LAYER_FLASH);
+	if (e.victory) confetti(out, u, width, height, C);
+	return by_layer(out);
+}
+
+// A number in [0, 1) from an integer, the same every time (no Math.random).
+function hash01(k) {
+	const s = math_sin(k * 12.9898 + 78.233) * 43758.5453;
+	return s - Math.floor(s);
+}
+
+// The victory lap's confetti: `CONFETTI` flakes falling from above the
+// screen, each its own colour, drift and spin.
+const CONFETTI = 90;
+function confetti(out, u, width, height, C) {
+	const colours = [C.glow, C.win, C.stuck, C.shine, [255, 255, 255]];
+	const fade = 1 - ease((u - 0.85) / 0.15);
+	for (let k = 0; k < CONFETTI; k++) {
+		const fall = u * (1.1 + 0.6 * hash01(k * 3 + 1)) - 0.35 * hash01(k * 3 + 2);
+		if (fall < 0) continue;
+		const cx = width * hash01(k * 3) + width * 0.04 * math_sin(6 * fall + k);
+		const cy = -20 + (height + 40) * fall;
+		const size = 5 + 5 * hash01(k * 7);
+		const ang = 9 * fall + k;
+		const ca = math_cos(ang) * size;
+		const sa = math_sin(ang) * size * 0.5;
+		emit(out, [cx - ca, cy - sa, cx + sa, cy - ca * 0.3, cx + ca, cy + sa, cx - sa, cy + ca * 0.3], colours[k % colours.length], fade, LAYER_FLASH, 0);
+	}
+}
+
+// The polygons in painter's order: by layer, and within a layer in the
+// order they were made (a lifted queen's shadow is made beside it but
+// painted under every queen).
+function by_layer(polys) {
+	const sorted = [];
+	for (let layer = LAYER_BG; layer <= LAYER_FLASH; layer++) {
+		for (const p of polys) {
+			if (p.layer === layer) sorted.push(p);
+		}
+	}
+	return sorted;
+}
+
+// The earlier solution's queens, from their own squares to these: a turn
+// spins them about the board's middle; a mirror flips them over its axis,
+// as a card turned over, the far side squeezed through the axis.
+function ghost(out, e, u, L, n, C) {
+	const tr = TURNS[e.turn];
+	const p = ease((u - 0.15) / 0.6);
+	const alpha = Math.min(1, u / 0.15) * (1 - ease((u - 0.8) / 0.2)) * 0.75;
+	const mid = (n - 1) / 2;
+	for (let row = 0; row < n; row++) {
+		// In board units with the middle at 0: x right, y up.
+		const x0 = e.earlier_cols[row] - mid;
+		const y0 = row - mid;
+		let x1 = x0;
+		let y1 = y0;
+		if (tr.axis < 0) {
+			// A quarter turn takes (x, y) to (y, -x): clockwise as shown.
+			const ang = -Math.PI / 2 * tr.rot * p;
+			x1 = x0 * math_cos(ang) - y0 * math_sin(ang);
+			y1 = x0 * math_sin(ang) + y0 * math_cos(ang);
+		} else {
+			// The axis's direction, and the part across it shrinks through 0.
+			let ax = 0;
+			let ay = 1;
+			if (tr.axis === 1) { ax = 1; ay = 0; }
+			if (tr.axis === 2) { ax = Math.sqrt(0.5); ay = Math.sqrt(0.5); }
+			if (tr.axis === 3) { ax = Math.sqrt(0.5); ay = -Math.sqrt(0.5); }
+			const along = x0 * ax + y0 * ay;
+			const across = math_cos(Math.PI * p);
+			x1 = along * ax + (x0 - along * ax) * across;
+			y1 = along * ay + (y0 - along * ay) * across;
+		}
+		const gx = L.left + (x1 + mid) * L.sq;
+		const gy = L.top + (n - 1 - (y1 + mid)) * L.sq;
+		blob(out, gx + L.sq / 2, gy + L.sq / 2, L.sq * 0.34, L.sq * 0.34, 14, C.ghost, alpha * 0.6, LAYER_GHOST, 1);
+		emit(out, placed(CROWN, gx, gy, L.sq, 0.7), C.ghost, alpha, LAYER_GHOST, 0);
+	}
+}
+
+// ═══ The text over the picture ═══
+
+function file_letter(col) {
+	return "abcdefgh".charAt(col);
+}
+
+function square_name(col, row) {
+	return file_letter(col) + String(row + 1);
+}
+
+// The speed shown, as ×1, ×2.5, ×40: one decimal under 10, whole above.
+function speed_text(s) {
+	if (s < 10) return "×" + String(Math.round(s * 10) / 10);
+	return "×" + String(Math.round(s));
+}
+
+// The counters, the commentary line (`caption`, with its alpha) and the
+// strap (a title and a line, with its alpha) at t.
+function hud(t) {
+	const P = plan();
+	const S = P.story;
+	const at = event_at(t);
+	const e = at.event;
+	const u = at.u;
+	const fade = 1 - smooth((e.speed - S.caption_until) / S.caption_until);
+	let caption = "";
+	if (e.kind === "intro") caption = "One queen a row, none attacking another. Squares under attack are skipped.";
+	if (e.kind === "place") caption = "Queen " + String(e.row + 1) + " takes the first safe square in its row, " + square_name(e.to, e.row) + ".";
+	if (e.kind === "stuck") caption = "Row " + String(e.row + 1) + " has no safe square. Stuck: back up.";
+	if (e.kind === "advance") caption = "Queen " + String(e.row + 1) + " moves on to its next safe square, " + square_name(e.to, e.row) + ".";
+	if (e.kind === "remove") caption = "Queen " + String(e.row + 1) + " has no safe square left, so it comes off; the queen below moves on.";
+	if (e.kind === "solution") caption = "Eight queens, none attacking. The search goes on from here.";
+	if (e.kind === "final") caption = "";
+	let strap = { title: "", line: "", alpha: 0 };
+	const in_out = smooth(u / 0.12) * (1 - smooth((u - 0.88) / 0.12));
+	if (e.kind === "intro") strap = { title: "EIGHT QUEENS", line: "every solution, by backtracking", alpha: in_out };
+	if (e.kind === "stuck") strap = { title: "STUCK", line: "row " + String(e.row + 1) + ": nowhere safe", alpha: Math.min(1, u * 8) * (1 - smooth((u - 0.9) / 0.1)) };
+	if (e.kind === "solution") {
+		let line_text = "";
+		if (e.earlier < 0) line_text = "a new family, " + String(e.family) + " of " + String(P.family_count);
+		else line_text = TURNS[e.turn].name + " #" + String(e.earlier + 1);
+		if (e.victory) line_text = "the first one! family 1 of " + String(P.family_count);
+		// In the snap the strap comes with each flash and fades by the next.
+		strap = { title: "SOLUTION " + String(e.number) + " OF 92", line: line_text, alpha: e.snap ? 1 - 0.7 * u : in_out };
+	}
+	if (e.kind === "final") strap = { title: "ALL 92", line: String(P.family_count) + " families, " + String(e.backtracks) + " backtracks", alpha: in_out };
+	const fast = e.speed >= 2 ? Math.min(1, (e.speed - 2) / 2) : 0;
+	return {
+		solutions: e.solutions,
+		of: 92,
+		backtracks: e.backtracks,
+		dead_ends: e.dead_ends,
+		speed: speed_text(e.speed),
+		fast: fast,
+		caption: caption,
+		caption_alpha: e.kind === "intro" ? 1 : fade,
+		strap: strap,
+	};
+}
+
+// The strip across the top: one cell a row, bottom row first, each the
+// column its queen stands in (1 to 8) or "_" for none, as the board shows
+// it at t. `state` marks a cell: "set", "empty", "changing" (the row the
+// search is working on), "stuck" (the dead row) or "solved".
+function strip(t) {
+	const P = plan();
+	const n = P.story.n;
+	const B = board_at(t);
+	const e = B.at.event;
+	const cells = [];
+	for (let r = 0; r < n; r++) {
+		const col = B.columns[r];
+		let state = col >= 0 ? "set" : "empty";
+		if ((e.kind === "place" || e.kind === "advance" || e.kind === "remove") && r === e.row) state = "changing";
+		if (e.kind === "stuck" && r === e.row) state = "stuck";
+		if (e.kind === "solution" || (e.kind === "final" && col >= 0)) state = e.snap ? "won" : "solved";
+		let text = col >= 0 ? String(col + 1) : "_";
+		if (state === "stuck") text = "×";
+		cells.push({ text: text, state: state });
+	}
+	return { cells: cells, text: cells.map((c) => c.text).join(" ") };
+}
+
+// A column 0 to 7 as three bits, the high bit first: 5 is "101".
+function bits3(col) {
+	return String(Math.floor(col / 4)) + String(Math.floor(col / 2) % 2) + String(col % 2);
+}
+
+// The running list of the solutions found by t, one line each in the order
+// found; it holds as many as the counter says. A line is `number` ("#01")
+// and `groups`, three bits a queen, bottom row first: 1 5 8 6 3 7 2 4, the
+// columns 0 4 7 5 2 6 1 3, is 000 100 111 101 010 110 001 011, 24 bits.
+// `text` is the line written out with a space between groups. The newest
+// line flashes while its solution's beat runs: `flash` its strength, 0 to
+// 1, and `colour` "gold" for the victory lap or "green" in the snap.
+function ledger(t) {
+	const P = plan();
+	const at = event_at(t);
+	const e = at.event;
+	const lines = [];
+	for (let k = 0; k < e.solutions; k++) {
+		const groups = P.solutions[k].map((c) => bits3(c));
+		const number = (k < 9 ? "#0" : "#") + String(k + 1);
+		lines.push({ number: number, groups: groups, text: number + " " + groups.join(" ") });
+	}
+	const flashing = e.kind === "solution";
+	return {
+		header: "Each queen's column, 0 to 7, in 3 bits, bottom row first: 24 bits a solution.",
+		lines: lines,
+		flash: flashing ? 1 - ease(at.u) : 0,
+		colour: flashing && e.snap ? "green" : "gold",
+	};
+}
+
+</script>
+<script>
+// The page's side of wasm/README.md's "The browser's calling convention",
+// for queens' module (math.kava, queens.kava, queens_wasm.kava): the
+// search and its timing, answered by the module as numbers and made back
+// into what queens.js's drawing reads, `event_at(t)`, `board_at(t)` and
+// `plan()`. queens_wasm.kava's header has the numbers' layout. A plain
+// script, so wasm.html loads it and the check under node reads it alike.
+//
+//   const state = await queens_wasm(bytes, (text) => ...);
+//   state.event_at(t); state.board_at(t); state.plan();
+//
+// `say(text)` hears what the module writes: its own run's check lines
+// (`t=...`, `plan ...`) and, after a trap, the trap's message. `story()`,
+// the drawing's knobs, is queens.js's, loaded before this.
+
+function QueensExit(code) {
+	this.code = code;
+}
+
+async function queens_wasm(bytes, say) {
+	let memory = null;
+	const wasi = {
+		fd_write(fd, iovs, count, written) {
+			const view = new DataView(memory.buffer);
+			let text = "";
+			let total = 0;
+			for (let i = 0; i < count; i++) {
+				const at = view.getUint32(iovs + 8 * i, true);
+				const length = view.getUint32(iovs + 8 * i + 4, true);
+				text += new TextDecoder().decode(new Uint8Array(memory.buffer, at, length));
+				total += length;
+			}
+			view.setUint32(written, total, true);
+			say(text);
+			return 0;
+		},
+		proc_exit(code) {
+			throw new QueensExit(code);
+		},
+	};
+	const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: wasi });
+	const exports = instance.exports;
+	memory = exports.memory;
+	// The program's top level makes the plan, once; every call after it
+	// starts the heap again past it.
+	exports._start();
+	const base = exports.heap.value;
+
+	// An export's answer, a number[], copied out of the module's memory.
+	function call(name, ...args) {
+		exports.heap.value = base;
+		const boxed = exports[name](...args);
+		const record = Number(boxed & 0xffffffffn);
+		const view = new DataView(memory.buffer);
+		const length = Number(view.getBigUint64(record, true));
+		const at = view.getUint32(record + 16, true);
+		return Array.from(new Float64Array(memory.buffer, at, length));
+	}
+
+	const KINDS = ["intro", "place", "stuck", "advance", "remove", "solution", "final"];
+	const made = call("plan_numbers");
+	const solutions = [];
+	for (let k = 0; k < made[1]; k++) solutions.push(made.slice(2 + 8 * k, 10 + 8 * k));
+	const the_plan = { story: story(), solutions: solutions, family_count: made[0] };
+
+	function board_at(t) {
+		const v = call("state_numbers", t);
+		let k = 20;
+		function counted() {
+			const n = v[k];
+			const items = v.slice(k + 1, k + 1 + n);
+			k += 1 + n;
+			return items;
+		}
+		const before = counted();
+		const after = counted();
+		const earlier_cols = counted();
+		const event = {
+			kind: KINDS[v[4]], row: v[5], from: v[6], to: v[7], before: before, after: after,
+			start: v[8], dur: v[9], speed: v[10], snap: v[11] === 1, victory: v[12] === 1,
+			solutions: v[13], backtracks: v[14], dead_ends: v[15],
+			number: v[16], family: v[17], earlier: v[18], turn: v[19],
+			earlier_cols: earlier_cols.length > 0 ? earlier_cols : null,
+		};
+		const columns = v.slice(k, k + 8);
+		k += 8;
+		const queens = [];
+		const count = v[k];
+		k += 1;
+		for (let q = 0; q < count; q++) {
+			queens.push({ row: v[k], x: v[k + 1], lift: v[k + 2], alpha: v[k + 3], scale: v[k + 4], moving: v[k + 5] === 1 });
+			k += 6;
+		}
+		return { at: { index: v[0], event: event, u: v[1], local: v[2], looped: v[3] }, queens: queens, columns: columns };
+	}
+
+	function event_at(t) {
+		return board_at(t).at;
+	}
+
+	function plan() {
+		return the_plan;
+	}
+
+	return { board_at, event_at, plan };
+}
+
+</script>
+<script>
+// The wasm module kava-compiler compiled from queens_page.kava, and that source.
+var QUEENS_WASM_BASE64 = "@WASM_BASE64@";
+var KAVA_SOURCE = @KAVA_SOURCE@;
+var KAVA_COMMIT = "@COMMIT@";
+</script>
+<script>
+// A read-only view of the Kava a page's wasm module was compiled from,
+// shared by the campfire's kava.html and queens' wasm.html. The page's
+// module file (kava_module.js, queens_wasm_module.js) carries the source
+// beside the module's bytes, as `KAVA_SOURCE`, a list of { name, text } in
+// the order they were compiled, written by the check that compiled it; so
+// the view works from a file with no server, and shows the text the module
+// was made from.
+//
+// `source_view(link)` makes `link` (an element on the page, outside the
+// picture) open the view. The view lists the files, names each function's
+// cost claim in a line above the text (`cost linear(n)` and the like,
+// kava/LANGUAGE.md, which kava's cost check holds), each a jump to its line,
+// and shows the text plain and monospaced. Opening it pauses the page's
+// animation (its driver's `paused`); "Back to the animation" or Escape
+// closes it and puts `paused` back as it was. Each file links to its copy
+// on GitHub at the commit the page was built from (`repo`, `KAVA_COMMIT`).
+
+function source_view(link) {
+	var view = null;
+	var was_paused = false;
+	var FUNCTION = /^function (\w+)\(/;
+	var COST = /\bcost (\w+(?:\([^)]*\))?)/;
+	var CLAUSE = /\b(requires|ensures) (.+?)(?=\s+(?:requires|ensures|cost)\b|\s*\{|$)/g;
+	var REPO = "https://github.com/showell/kava-compiler";
+
+	// The file's path in kava-compiler, which the publish script wrote.
+	function repo_path(file) {
+		return file.repo;
+	}
+
+	function make(tag, cls, text) {
+		var el = document.createElement(tag);
+		if (cls) el.className = cls;
+		if (text !== undefined) el.textContent = text;
+		return el;
+	}
+
+	function style() {
+		var css = make("style");
+		css.textContent = [
+			"#source-view { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #0d1117; color: #d7dde4; font: 14px/1.4 system-ui, sans-serif; }",
+			"#source-view header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid #30363d; }",
+			"#source-view h2 { margin: 0; font-size: 15px; font-weight: 600; flex: 1 1 auto; }",
+			"#source-view button { font: inherit; color: inherit; background: #21262d; border: 1px solid #30363d; border-radius: 6px; padding: 3px 10px; cursor: pointer; }",
+			"#source-view button.on { background: #612bde; border-color: #612bde; color: #fff; }",
+			"#source-view .contracts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 8px; border-bottom: 1px solid #30363d; color: #8d96a3; }",
+			"#source-view .contracts a { color: #7ee2a8; cursor: pointer; text-decoration: underline dotted; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }",
+			"#source-view .files, #source-view .claims { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px 0; }",
+			"#source-view .claims { padding-bottom: 8px; border-bottom: 1px solid #30363d; color: #8d96a3; }",
+			"#source-view a.gh { color: #7aa2f0; font-size: 13px; }",
+			"#source-view .claims a { color: #ffce40; cursor: pointer; text-decoration: underline dotted; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }",
+			"#source-view pre { flex: 1; margin: 0; padding: 8px 0; overflow: auto; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; tab-size: 4; }",
+			"#source-view .ln { display: block; padding: 0 16px 0 0; white-space: pre; }",
+			"#source-view .ln::before { content: attr(data-n); display: inline-block; width: 4.5em; padding-right: 1em; text-align: right; color: #4d5560; user-select: none; }",
+			"#source-view .ln.claim { background: rgba(255,206,64,0.12); }",
+			"#source-view .ln.claim.here { background: rgba(255,206,64,0.35); }",
+			// The number on a claim's line, light against its yellow.
+			"#source-view .ln.claim::before { color: #c9b77a; }",
+			"#source-view .ln.claim.here::before { color: #fff4cc; }",
+		].join("\n");
+		document.head.appendChild(css);
+	}
+
+	function show(i) {
+		var file = KAVA_SOURCE[i];
+		var buttons = view.files.querySelectorAll("button");
+		for (var b = 0; b < buttons.length; b++) buttons[b].className = b === i ? "on" : "";
+		view.pre.textContent = "";
+		view.claims.textContent = "";
+		var path = repo_path(file);
+		view.gh.style.display = path === null ? "none" : "";
+		if (path !== null) {
+			view.gh.href = REPO + "/blob/" + KAVA_COMMIT + "/" + path;
+			view.gh.textContent = path + " on GitHub";
+		}
+		// A function's header runs from its `function` line to the line with
+		// its body's `{`, so a claim or a contract on a line of its own still
+		// belongs to it.
+		var claims = [];
+		var contracts = [];
+		var header = null;
+		file.text.split("\n").forEach(function (text, k) {
+			var line = make("span", "ln", text);
+			line.setAttribute("data-n", String(k + 1));
+			var start = FUNCTION.exec(text);
+			if (start) header = start[1];
+			if (header !== null) {
+				var cost = COST.exec(text);
+				if (cost) {
+					line.className = "ln claim";
+					claims.push({ name: header, text: "cost " + cost[1], line: line });
+				}
+				var clause;
+				CLAUSE.lastIndex = 0;
+				while ((clause = CLAUSE.exec(text)) !== null) {
+					line.className = "ln claim";
+					contracts.push({ name: header, text: clause[1] + " " + clause[2].trim(), line: line });
+				}
+				if (text.indexOf("{") >= 0) header = null;
+			}
+			view.pre.appendChild(line);
+		});
+		function jump(c) {
+			var a = make("a", "", c.name + ": " + c.text);
+			a.addEventListener("click", function () {
+				var here = view.pre.querySelector(".here");
+				if (here) here.classList.remove("here");
+				c.line.classList.add("here");
+				view.pre.scrollTop = c.line.offsetTop - view.pre.offsetTop - 40;
+			});
+			return a;
+		}
+		view.claims.appendChild(make("span", "", claims.length === 0
+			? "No cost claims in " + file.name + "."
+			: "Cost claims in " + file.name + ", held by kava's cost check:"));
+		claims.forEach(function (c) { view.claims.appendChild(jump(c)); });
+		view.contracts.textContent = "";
+		view.contracts.style.display = contracts.length === 0 ? "none" : "";
+		view.contracts.appendChild(make("span", "", "Contracts in " + file.name + ", proved by kava before it compiles:"));
+		contracts.forEach(function (c) { view.contracts.appendChild(jump(c)); });
+		view.pre.scrollTop = 0;
+	}
+
+	function build() {
+		style();
+		var root = make("div");
+		root.id = "source-view";
+		root.setAttribute("role", "dialog");
+		root.setAttribute("aria-label", "The Kava source");
+		var header = make("header");
+		var total = 0;
+		KAVA_SOURCE.forEach(function (f) { total += f.text.split("\n").length; });
+		header.appendChild(make("h2", "", "The Kava compiled into this page's wasm module: " + KAVA_SOURCE.length + " files, " + total.toLocaleString("en") + " lines, read-only"));
+		var repo = make("a", "gh", "The repo on GitHub");
+		repo.href = REPO;
+		repo.target = "_blank";
+		repo.rel = "noopener";
+		var back = make("button", "", "Back to the animation");
+		back.addEventListener("click", close);
+		header.appendChild(back);
+		var files = make("div", "files");
+		KAVA_SOURCE.forEach(function (f, i) {
+			var b = make("button", "", f.name);
+			b.addEventListener("click", function () { show(i); });
+			files.appendChild(b);
+		});
+		var gh = make("a", "gh");
+		gh.target = "_blank";
+		gh.rel = "noopener";
+		files.appendChild(gh);
+		var claims = make("div", "claims");
+		var contracts = make("div", "contracts");
+		var pre = make("pre");
+		root.appendChild(header);
+		root.appendChild(files);
+		root.appendChild(claims);
+		root.appendChild(contracts);
+		root.appendChild(pre);
+		document.body.appendChild(root);
+		view = { root: root, files: files, claims: claims, contracts: contracts, pre: pre, gh: gh };
+		var first = 0;
+		KAVA_SOURCE.forEach(function (f, i) { if (first === 0 && f.main) first = i; });
+		show(first);
+	}
+
+	function open(event) {
+		if (event) event.preventDefault();
+		if (view === null) build();
+		view.root.style.display = "";
+		was_paused = window.paused;
+		window.paused = true;
+	}
+
+	function close() {
+		view.root.style.display = "none";
+		window.paused = was_paused;
+	}
+
+	// While the view is open, Escape closes it, and no key reaches the
+	// driver's (Space would unpause behind it).
+	window.addEventListener("keydown", function (event) {
+		if (view === null || view.root.style.display === "none") return;
+		if (event.key === "Escape") close();
+		event.stopPropagation();
+	}, true);
+
+	if (typeof KAVA_SOURCE === "undefined") {
+		link.style.display = "none";
+		return;
+	}
+	link.addEventListener("click", open);
+}
+
+</script>
+<script type="text/plain" id="driver-source">
+// The thin driver: each animation frame, ask the core for frame(t)'s
+// polygons and fill them on the canvas, then print what hud(t), strip(t)
+// and ledger(t) say in the page's DOM. The picture is a fixed 960 by 540
+// canvas the browser scales into a letterboxed stage (queens.css), the
+// strip, counters and ledger placed on the stage. index.html runs it over
+// queens.js; wasm.html over queens.js with its event_at, board_at and plan
+// the module's (wasm_boot.js). Space or a click pauses; the polygon count
+// and the frame time show in the corner. Adapted from canvas/corner/driver.js.
+
+var canvas = document.getElementById("scene");
+var g = canvas.getContext("2d");
+var info = document.getElementById("info");
+// The page has no hidden options: no address parameters, one way to pause.
+// shots.mjs sets `clock` and `paused` from outside to take a still.
+var paused = false;
+var clock = 0;
+var last = null;
+// The clock moves by the real time between frames, so a slow frame jumps
+// further ahead (frame(t) is pure in t). A hidden tab gets no frames, so
+// becoming visible forgets the last frame's time and the clock resumes
+// where it left off; MOST_STEP bounds a step after any other stall.
+var MOST_STEP = 1;
+document.addEventListener("visibilitychange", function () { last = null; });
+var average_ms = 0;
+
+// The picture is always 960 by 540; the stage's CSS letterboxes it.
+var W = 960;
+var H = 540;
+function fit() {
+	canvas.width = W;
+	canvas.height = H;
+}
+
+function paint(polys) {
+	for (var i = 0; i < polys.length; i++) {
+		var p = polys[i];
+		g.globalCompositeOperation = p.add === 1 ? "lighter" : "source-over";
+		g.globalAlpha = p.a;
+		g.fillStyle = "rgb(" + p.r + "," + p.g + "," + p.b + ")";
+		g.beginPath();
+		g.moveTo(p.pts[0], p.pts[1]);
+		for (var k = 2; k < p.pts.length; k += 2) g.lineTo(p.pts[k], p.pts[k + 1]);
+		g.closePath();
+		g.fill();
+	}
+	g.globalCompositeOperation = "source-over";
+	g.globalAlpha = 1;
+}
+
+// The board's edge: files a to h along the bottom, ranks 1 to 8 up the side.
+function edge_labels() {
+	var L = layout(canvas.width, canvas.height, 8);
+	g.fillStyle = "rgba(238,220,186,0.75)";
+	g.font = Math.round(L.sq * 0.16) + "px system-ui, sans-serif";
+	g.textAlign = "center";
+	g.textBaseline = "middle";
+	for (var i = 0; i < 8; i++) {
+		g.fillText("abcdefgh".charAt(i), L.left + (i + 0.5) * L.sq, L.top + L.side + L.sq * 0.09);
+		g.fillText(String(i + 1), L.left - L.sq * 0.09, L.top + (7 - i + 0.5) * L.sq);
+	}
+}
+
+function set_text(el, text) { if (el.textContent !== text) el.textContent = text; }
+
+// The strip: one cell a row, as strip(t) says.
+var strip_el = document.getElementById("strip");
+var cell_els = [];
+for (var c = 0; c < 8; c++) {
+	var cell = document.createElement("span");
+	cell.className = "cell";
+	var digit = document.createElement("b");
+	var rank = document.createElement("small");
+	rank.textContent = "row " + (c + 1);
+	cell.appendChild(digit);
+	cell.appendChild(rank);
+	strip_el.appendChild(cell);
+	cell_els.push({ cell: cell, digit: digit });
+}
+function lay_strip(t) {
+	var s = strip(t);
+	for (var i = 0; i < 8; i++) {
+		set_text(cell_els[i].digit, s.cells[i].text);
+		var cls = "cell " + s.cells[i].state;
+		if (cell_els[i].cell.className !== cls) cell_els[i].cell.className = cls;
+	}
+}
+
+var parts = {};
+["solutions", "backtracks", "speed", "ff", "caption", "strap", "strap-title", "strap-line"].forEach(function (id) { parts[id] = document.getElementById(id); });
+function lay_hud(t) {
+	var h = hud(t);
+	set_text(parts.solutions, h.solutions + " / " + h.of);
+	set_text(parts.backtracks, String(h.backtracks));
+	set_text(parts.speed, h.speed);
+	parts.ff.style.opacity = h.fast;
+	set_text(parts.caption, h.caption);
+	parts.caption.style.opacity = h.caption_alpha;
+	set_text(parts["strap-title"], h.strap.title);
+	set_text(parts["strap-line"], h.strap.line);
+	parts.strap.style.opacity = h.strap.alpha;
+	parts.strap.style.transform = "translateX(" + (-24 * (1 - h.strap.alpha)) + "px)";
+	parts.strap.classList.toggle("stuck", h.strap.title === "STUCK");
+}
+
+// The list of solutions, as ledger(t) says, in the panel layout() sets
+// beside or under the board. A line is added as its solution is found; the
+// list scrolls to keep the newest in view, and the newest flashes.
+var ledger_el = document.getElementById("ledger");
+var ledger_head = document.getElementById("ledger-head");
+var ledger_list = document.getElementById("ledger-list");
+var ledger_shown = 0;
+function ledger_line(line) {
+	var row = document.createElement("div");
+	row.className = "line";
+	var number = document.createElement("span");
+	number.className = "number";
+	number.textContent = line.number;
+	row.appendChild(number);
+	line.groups.forEach(function (bits) {
+		var group = document.createElement("span");
+		group.className = "bits";
+		group.textContent = bits;
+		row.appendChild(group);
+	});
+	return row;
+}
+function lay_ledger(t) {
+	// The stage's CSS pixels a picture pixel.
+	var scale = W / canvas.clientWidth;
+	var p = layout(canvas.width, canvas.height, 8).panel;
+	var box = ledger_el.style;
+	box.left = (p.x / scale) + "px";
+	box.top = (p.y / scale) + "px";
+	box.width = (p.w / scale) + "px";
+	box.height = (p.h / scale) + "px";
+	// A line is about 21 em wide with its groups' padding; the box's own
+	// padding, border and a scroll bar take about 26 px.
+	box.fontSize = Math.max(8, Math.min(14, (p.w / scale - 26) / 21)) + "px";
+	var l = ledger(t);
+	set_text(ledger_head, l.header);
+	if (l.lines.length < ledger_shown) {
+		ledger_list.textContent = "";
+		ledger_shown = 0;
+	}
+	while (ledger_shown < l.lines.length) {
+		ledger_list.appendChild(ledger_line(l.lines[ledger_shown]));
+		ledger_shown++;
+		ledger_list.scrollTop = ledger_list.scrollHeight;
+	}
+	var newest = ledger_list.lastChild;
+	if (newest) {
+		var rgb = l.colour === "green" ? "70,220,110" : "255,206,64";
+		newest.style.background = l.flash > 0 ? "rgba(" + rgb + "," + (0.75 * l.flash) + ")" : "";
+	}
+}
+
+function tick(now) {
+	if (last !== null && !paused) clock += Math.min(MOST_STEP, (now - last) / 1000);
+	last = now;
+	var started = performance.now();
+	var polys = frame(clock, canvas.width, canvas.height);
+	paint(polys);
+	edge_labels();
+	lay_hud(clock);
+	lay_strip(clock);
+	lay_ledger(clock);
+	average_ms = 0.9 * average_ms + 0.1 * (performance.now() - started);
+	info.textContent = polys.length + " polygons, " + average_ms.toFixed(1) + " ms a frame, t " + clock.toFixed(1) + " s" + (paused ? " (paused)" : "");
+	requestAnimationFrame(tick);
+}
+
+window.addEventListener("keydown", function (event) {
+	if (event.code === "Space") { paused = !paused; event.preventDefault(); }
+});
+canvas.addEventListener("click", function () { paused = !paused; });
+fit();
+requestAnimationFrame(tick);
+
+</script>
+<script>
+// wasm.html's start: the module (queens_wasm_module.js's base64) made into
+// the search's three functions through queens_wasm.js, `event_at`,
+// `board_at` and `plan`, set over queens.js's own, so queens.js's drawing
+// reads the module's state; then driver.js loaded to draw. queens.js's
+// originals stay as `js_state`, for queens_wasm_check.mjs to draw the same
+// frame from queens.js's own search and compare. The link under the
+// counters opens the Kava the module was compiled from
+// (../campfire/source_view.js, the text from queens_wasm_module.js).
+
+(async function () {
+	var error = document.getElementById("error");
+	source_view(document.getElementById("source-link"));
+	// The module's own run prints its check lines (`t=...`, `plan ...`),
+	// which are no error; anything else it writes is (a trap's message).
+	var heard = "";
+	function say(text) {
+		heard += text;
+		var lines = heard.split("\n").filter(function (l) { return l !== "" && l.indexOf("t=") !== 0 && l.indexOf("plan ") !== 0; });
+		error.textContent = lines.join("\n");
+	}
+	var bytes = Uint8Array.from(atob(QUEENS_WASM_BASE64), function (c) { return c.charCodeAt(0); });
+	document.getElementById("note").textContent = "The backtracking search and its timing are Kava compiled to wasm (" + Math.round(bytes.length / 1024) + " KB). The drawing is plain JavaScript.";
+	window.js_state = { event_at: event_at, board_at: board_at, plan: plan };
+	var state = await queens_wasm(bytes, say);
+	window.event_at = state.event_at;
+	window.board_at = state.board_at;
+	window.plan = state.plan;
+	var driver = document.createElement("script");
+	driver.textContent = document.getElementById("driver-source").textContent;
+	document.body.appendChild(driver);
+})();
+
+</script>
+</body>
+</html>

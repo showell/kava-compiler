@@ -1,0 +1,452 @@
+<!doctype html>
+<!-- @BUILT@ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Kick in Kava</title>
+<style>
+	/* The picture is drawn at a fixed 960 by 540 (16:9) and scaled to fit the
+	   window, letterboxed and centred, smoothed as video is. The broadcast's
+	   graphics are drawn in the picture by the module; over it are only
+	   the title, the module's size, the link to its Kava and the frame
+	   rate. */
+	:root { --bg: #000; --text: #e6eaee; }
+	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+	body { display: flex; align-items: center; justify-content: center; }
+	#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; container-type: size; overflow: hidden; }
+	#scene { display: block; width: 100%; height: 100%; image-rendering: auto; }
+	#info { position: absolute; left: 1.3cqw; bottom: 1.1cqw; opacity: 0.8; pointer-events: none; font-size: 1.35cqw; text-shadow: 0 1px 2px #000; }
+	#running { position: absolute; left: 1.3cqw; top: 3.4cqw; opacity: 0.85; pointer-events: none; font-size: 1.35cqw; text-shadow: 0 1px 2px #000; }
+	#source-link { position: absolute; left: 1.3cqw; top: 5.6cqw; padding: 0.2cqw 0.7cqw; border: 1px solid #34343a; border-radius: 0.5cqw; background: rgba(18, 22, 28, 0.85); color: #7aa2f0; text-decoration: none; font-size: 1.35cqw; }
+	#source-link:hover { border-color: #7aa2f0; }
+	#error { position: absolute; left: 1.3cqw; top: 8.4cqw; color: #ff8a80; white-space: pre-wrap; font-size: 1.35cqw; }
+	#title { position: absolute; left: 1.3cqw; top: 1.1cqw; opacity: 0.85; pointer-events: none; font-size: 1.35cqw; text-shadow: 0 1px 2px #000; }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="scene" width="960" height="540"></canvas>
+<div id="title">A corner kick, headed in: the picture in Kava compiled to wasm. Space or a click pauses.</div>
+<div id="running"></div>
+<a id="source-link" href="#">Read the Kava</a>
+<div id="error"></div>
+<div id="info"></div>
+</div>
+<script>
+// The page's side of wasm/README.md's "The browser's calling convention",
+// for the campfire's two modules. A plain script, so a page loads it with a
+// <script> tag and the checks under node read it as raster_kava_oracle.mjs
+// reads campfire.js.
+//
+//   const module = await wasm_module(bytes, (text) => ...);
+//   module.render(polys, w, h, image.data);  // raster_wasm.kava's: polygons in
+//   module.draw(t, w, h, image.data);        // kava_scene.kava's: all in wasm
+//
+// Each answers false once the module has trapped, and draws nothing after.
+// `say(text)` hears what the module writes (a trap's message, before its
+// `proc_exit(1)`).
+
+// The module's own exit, thrown through its frames by `proc_exit`.
+function WasmExit(code) {
+	this.code = code;
+}
+
+async function wasm_module(bytes, say) {
+	let memory = null;
+	let stopped = false;
+	// While `_start` runs, what the module writes is its own run's report
+	// (raster_wasm.kava prints its hand-worked cases), for the console alone.
+	let starting = false;
+	const wasi = {
+		// WASI's fd_write: each of `count` (address, length) pairs at `iovs`,
+		// as text, to `say`; the bytes written go to `written`.
+		fd_write(fd, iovs, count, written) {
+			const view = new DataView(memory.buffer);
+			let text = "";
+			let total = 0;
+			for (let i = 0; i < count; i++) {
+				const at = view.getUint32(iovs + 8 * i, true);
+				const length = view.getUint32(iovs + 8 * i + 4, true);
+				text += new TextDecoder().decode(new Uint8Array(memory.buffer, at, length));
+				total += length;
+			}
+			view.setUint32(written, total, true);
+			if (starting) console.log(text);
+			else say(text);
+			return 0;
+		},
+		proc_exit(code) {
+			throw new WasmExit(code);
+		},
+	};
+	const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: wasi });
+	const exports = instance.exports;
+	memory = exports.memory;
+	// The program's own code runs once, first: it sets the top-level
+	// constants that calls make (campfire.kava's meshes), which live in the
+	// heap below `start`, so no frame's reset reaches them.
+	starting = true;
+	try {
+		exports._start();
+	} catch (e) {
+		if (!(e instanceof WasmExit && e.code === 0)) throw e;
+	} finally {
+		starting = false;
+	}
+	// The heap as the module starts it. The buffer is made past it once a
+	// size, and every block a frame makes is past the buffer (`frame_base`),
+	// where the next frame starts again.
+	const start = exports.heap.value;
+	let frame_base = start;
+	let buffer = null;
+	let buffer_size = "";
+
+	// An array's items, as the module lays them out: the boxed value's low
+	// 32 bits are its record, whose words are the length and, at 16, the
+	// items' address; each item a double.
+	function items(boxed) {
+		const record = Number(boxed & 0xffffffffn);
+		const view = new DataView(memory.buffer);
+		const length = Number(view.getBigUint64(record, true));
+		const at = view.getUint32(record + 16, true);
+		return new Float64Array(memory.buffer, at, length);
+	}
+
+	// The buffer for w by h, made once a size, and the heap set back to just
+	// past it.
+	function frame_start(w, h) {
+		if (buffer_size !== w + "x" + h) {
+			exports.heap.value = start;
+			buffer = exports.buffer(BigInt(w), BigInt(h));
+			buffer_size = w + "x" + h;
+			frame_base = exports.heap.value;
+		}
+		exports.heap.value = frame_base;
+	}
+
+	// The buffer's pixels into `out`, an ImageData's bytes. One item a pixel,
+	// R in its low byte: as an unsigned 32-bit word, little-endian, it is the
+	// pixel's four bytes in ImageData's order.
+	function blitted(out) {
+		const pixels = items(buffer);
+		const words = new Uint32Array(out.buffer, out.byteOffset, pixels.length);
+		for (let i = 0; i < pixels.length; i++) words[i] = pixels[i];
+	}
+
+	// `work()` run, the module's trap or a JS error caught: false, and the
+	// module stopped for good.
+	function guarded(work) {
+		if (stopped) return false;
+		try {
+			work();
+			return true;
+		} catch (e) {
+			stopped = true;
+			if (!(e instanceof WasmExit)) say(String(e));
+			return false;
+		}
+	}
+
+	function draw(t, w, h, out) {
+		return guarded(() => {
+			frame_start(w, h);
+			exports.draw(t, buffer, BigInt(w), BigInt(h));
+			blitted(out);
+		});
+	}
+
+	function render(polys, w, h, out) {
+		let n = 0;
+		for (const p of polys) n += 6 + p.pts.length;
+		return guarded(() => {
+			frame_start(w, h);
+			const stream = exports.input(BigInt(n));
+			const into = items(stream);
+			let k = 0;
+			for (const p of polys) {
+				into[k++] = p.pts.length;
+				into[k++] = p.r;
+				into[k++] = p.g;
+				into[k++] = p.b;
+				into[k++] = p.a;
+				into[k++] = p.add;
+				for (const v of p.pts) into[k++] = v;
+			}
+			exports.render(stream, buffer, BigInt(w), BigInt(h));
+			blitted(out);
+		});
+	}
+
+	return { render, draw };
+}
+
+</script>
+<script>
+// The wasm module kava-compiler compiled from corner_page.kava, and that source.
+var KAVA_WASM_BASE64 = "@WASM_BASE64@";
+var KAVA_SOURCE = @KAVA_SOURCE@;
+var KAVA_COMMIT = "@COMMIT@";
+</script>
+<script>
+// A read-only view of the Kava a page's wasm module was compiled from,
+// shared by the campfire's kava.html and queens' wasm.html. The page's
+// module file (kava_module.js, queens_wasm_module.js) carries the source
+// beside the module's bytes, as `KAVA_SOURCE`, a list of { name, text } in
+// the order they were compiled, written by the check that compiled it; so
+// the view works from a file with no server, and shows the text the module
+// was made from.
+//
+// `source_view(link)` makes `link` (an element on the page, outside the
+// picture) open the view. The view lists the files, names each function's
+// cost claim in a line above the text (`cost linear(n)` and the like,
+// kava/LANGUAGE.md, which kava's cost check holds), each a jump to its line,
+// and shows the text plain and monospaced. Opening it pauses the page's
+// animation (its driver's `paused`); "Back to the animation" or Escape
+// closes it and puts `paused` back as it was. Each file links to its copy
+// on GitHub at the commit the page was built from (`repo`, `KAVA_COMMIT`).
+
+function source_view(link) {
+	var view = null;
+	var was_paused = false;
+	var FUNCTION = /^function (\w+)\(/;
+	var COST = /\bcost (\w+(?:\([^)]*\))?)/;
+	var CLAUSE = /\b(requires|ensures) (.+?)(?=\s+(?:requires|ensures|cost)\b|\s*\{|$)/g;
+	var REPO = "https://github.com/showell/kava-compiler";
+
+	// The file's path in kava-compiler, which the publish script wrote.
+	function repo_path(file) {
+		return file.repo;
+	}
+
+	function make(tag, cls, text) {
+		var el = document.createElement(tag);
+		if (cls) el.className = cls;
+		if (text !== undefined) el.textContent = text;
+		return el;
+	}
+
+	function style() {
+		var css = make("style");
+		css.textContent = [
+			"#source-view { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #0d1117; color: #d7dde4; font: 14px/1.4 system-ui, sans-serif; }",
+			"#source-view header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid #30363d; }",
+			"#source-view h2 { margin: 0; font-size: 15px; font-weight: 600; flex: 1 1 auto; }",
+			"#source-view button { font: inherit; color: inherit; background: #21262d; border: 1px solid #30363d; border-radius: 6px; padding: 3px 10px; cursor: pointer; }",
+			"#source-view button.on { background: #612bde; border-color: #612bde; color: #fff; }",
+			"#source-view .contracts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 16px 8px; border-bottom: 1px solid #30363d; color: #8d96a3; }",
+			"#source-view .contracts a { color: #7ee2a8; cursor: pointer; text-decoration: underline dotted; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }",
+			"#source-view .files, #source-view .claims { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px 0; }",
+			"#source-view .claims { padding-bottom: 8px; border-bottom: 1px solid #30363d; color: #8d96a3; }",
+			"#source-view a.gh { color: #7aa2f0; font-size: 13px; }",
+			"#source-view .claims a { color: #ffce40; cursor: pointer; text-decoration: underline dotted; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }",
+			"#source-view pre { flex: 1; margin: 0; padding: 8px 0; overflow: auto; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; tab-size: 4; }",
+			"#source-view .ln { display: block; padding: 0 16px 0 0; white-space: pre; }",
+			"#source-view .ln::before { content: attr(data-n); display: inline-block; width: 4.5em; padding-right: 1em; text-align: right; color: #4d5560; user-select: none; }",
+			"#source-view .ln.claim { background: rgba(255,206,64,0.12); }",
+			"#source-view .ln.claim.here { background: rgba(255,206,64,0.35); }",
+			// The number on a claim's line, light against its yellow.
+			"#source-view .ln.claim::before { color: #c9b77a; }",
+			"#source-view .ln.claim.here::before { color: #fff4cc; }",
+		].join("\n");
+		document.head.appendChild(css);
+	}
+
+	function show(i) {
+		var file = KAVA_SOURCE[i];
+		var buttons = view.files.querySelectorAll("button");
+		for (var b = 0; b < buttons.length; b++) buttons[b].className = b === i ? "on" : "";
+		view.pre.textContent = "";
+		view.claims.textContent = "";
+		var path = repo_path(file);
+		view.gh.style.display = path === null ? "none" : "";
+		if (path !== null) {
+			view.gh.href = REPO + "/blob/" + KAVA_COMMIT + "/" + path;
+			view.gh.textContent = path + " on GitHub";
+		}
+		// A function's header runs from its `function` line to the line with
+		// its body's `{`, so a claim or a contract on a line of its own still
+		// belongs to it.
+		var claims = [];
+		var contracts = [];
+		var header = null;
+		file.text.split("\n").forEach(function (text, k) {
+			var line = make("span", "ln", text);
+			line.setAttribute("data-n", String(k + 1));
+			var start = FUNCTION.exec(text);
+			if (start) header = start[1];
+			if (header !== null) {
+				var cost = COST.exec(text);
+				if (cost) {
+					line.className = "ln claim";
+					claims.push({ name: header, text: "cost " + cost[1], line: line });
+				}
+				var clause;
+				CLAUSE.lastIndex = 0;
+				while ((clause = CLAUSE.exec(text)) !== null) {
+					line.className = "ln claim";
+					contracts.push({ name: header, text: clause[1] + " " + clause[2].trim(), line: line });
+				}
+				if (text.indexOf("{") >= 0) header = null;
+			}
+			view.pre.appendChild(line);
+		});
+		function jump(c) {
+			var a = make("a", "", c.name + ": " + c.text);
+			a.addEventListener("click", function () {
+				var here = view.pre.querySelector(".here");
+				if (here) here.classList.remove("here");
+				c.line.classList.add("here");
+				view.pre.scrollTop = c.line.offsetTop - view.pre.offsetTop - 40;
+			});
+			return a;
+		}
+		view.claims.appendChild(make("span", "", claims.length === 0
+			? "No cost claims in " + file.name + "."
+			: "Cost claims in " + file.name + ", held by kava's cost check:"));
+		claims.forEach(function (c) { view.claims.appendChild(jump(c)); });
+		view.contracts.textContent = "";
+		view.contracts.style.display = contracts.length === 0 ? "none" : "";
+		view.contracts.appendChild(make("span", "", "Contracts in " + file.name + ", proved by kava before it compiles:"));
+		contracts.forEach(function (c) { view.contracts.appendChild(jump(c)); });
+		view.pre.scrollTop = 0;
+	}
+
+	function build() {
+		style();
+		var root = make("div");
+		root.id = "source-view";
+		root.setAttribute("role", "dialog");
+		root.setAttribute("aria-label", "The Kava source");
+		var header = make("header");
+		var total = 0;
+		KAVA_SOURCE.forEach(function (f) { total += f.text.split("\n").length; });
+		header.appendChild(make("h2", "", "The Kava compiled into this page's wasm module: " + KAVA_SOURCE.length + " files, " + total.toLocaleString("en") + " lines, read-only"));
+		var repo = make("a", "gh", "The repo on GitHub");
+		repo.href = REPO;
+		repo.target = "_blank";
+		repo.rel = "noopener";
+		var back = make("button", "", "Back to the animation");
+		back.addEventListener("click", close);
+		header.appendChild(back);
+		var files = make("div", "files");
+		KAVA_SOURCE.forEach(function (f, i) {
+			var b = make("button", "", f.name);
+			b.addEventListener("click", function () { show(i); });
+			files.appendChild(b);
+		});
+		var gh = make("a", "gh");
+		gh.target = "_blank";
+		gh.rel = "noopener";
+		files.appendChild(gh);
+		var claims = make("div", "claims");
+		var contracts = make("div", "contracts");
+		var pre = make("pre");
+		root.appendChild(header);
+		root.appendChild(files);
+		root.appendChild(claims);
+		root.appendChild(contracts);
+		root.appendChild(pre);
+		document.body.appendChild(root);
+		view = { root: root, files: files, claims: claims, contracts: contracts, pre: pre, gh: gh };
+		var first = 0;
+		KAVA_SOURCE.forEach(function (f, i) { if (first === 0 && f.main) first = i; });
+		show(first);
+	}
+
+	function open(event) {
+		if (event) event.preventDefault();
+		if (view === null) build();
+		view.root.style.display = "";
+		was_paused = window.paused;
+		window.paused = true;
+	}
+
+	function close() {
+		view.root.style.display = "none";
+		window.paused = was_paused;
+	}
+
+	// While the view is open, Escape closes it, and no key reaches the
+	// driver's (Space would unpause behind it).
+	window.addEventListener("keydown", function (event) {
+		if (view === null || view.root.style.display === "none") return;
+		if (event.key === "Escape") close();
+		event.stopPropagation();
+	}, true);
+
+	if (typeof KAVA_SOURCE === "undefined") {
+		link.style.display = "none";
+		return;
+	}
+	link.addEventListener("click", open);
+}
+
+</script>
+<script>
+// The all-Kava page's thin driver (kava.html): each animation frame,
+// the wasm module (kava_scene.kava's: canvas/corner/page.program's files
+// compiled together, corner.kava, its libraries and the raster) works out frame(t)'s polygons and fills
+// the 960 by 540 pixel buffer, and this blits it with putImageData. No
+// JavaScript draws on the canvas, and the broadcast's graphics are in the
+// module's picture. Space or a click pauses. A trap's message goes to the console
+// and the error line, and the drawing stops. kava_page_check.mjs sets
+// `clock` and `paused` from outside to check a still, and waits for `ready`.
+// The link under the running line opens the Kava the module was
+// compiled from (../campfire/source_view.js, the text from kava_module.js).
+
+var canvas = document.getElementById("scene");
+var g = canvas.getContext("2d");
+var info = document.getElementById("info");
+var error_line = document.getElementById("error");
+var paused = false;
+var clock = 0;
+var last = null;
+var MOST_STEP = 1;
+document.addEventListener("visibilitychange", function () { last = null; });
+var average_interval = 0;
+var average_ms = 0;
+var scene = null;
+var image = g.createImageData(canvas.width, canvas.height);
+var ready = false;
+var module_bytes = Uint8Array.from(atob(KAVA_WASM_BASE64), function (c) { return c.charCodeAt(0); });
+
+document.getElementById("running").textContent =
+	"Kava compiled to wasm by kava-compiler: corner_page.kava, " + module_bytes.length.toLocaleString("en") + " bytes";
+
+source_view(document.getElementById("source-link"));
+
+function said(text) {
+	console.error(text);
+	error_line.textContent += text;
+}
+
+function tick(now) {
+	if (last !== null) {
+		var interval = now - last;
+		average_interval = average_interval === 0 ? interval : 0.9 * average_interval + 0.1 * interval;
+		if (!paused) clock += Math.min(MOST_STEP, interval / 1000);
+	}
+	last = now;
+	var started = performance.now();
+	if (!scene.draw(clock, canvas.width, canvas.height, image.data)) return;
+	g.putImageData(image, 0, 0);
+	average_ms = 0.9 * average_ms + 0.1 * (performance.now() - started);
+	var fps = average_interval > 0 ? 1000 / average_interval : 0;
+	info.textContent = average_ms.toFixed(1) + " ms a frame in wasm, " + fps.toFixed(0) + " frames a second, t " + clock.toFixed(1) + " s" + (paused ? " (paused)" : "");
+	ready = true;
+	requestAnimationFrame(tick);
+}
+
+window.addEventListener("keydown", function (event) {
+	if (event.code === "Space") { paused = !paused; event.preventDefault(); }
+});
+canvas.addEventListener("click", function () { paused = !paused; });
+wasm_module(module_bytes, said).then(
+	function (made) { scene = made; requestAnimationFrame(tick); },
+	function (e) { said("the wasm module didn't load: " + e); },
+);
+
+</script>
+</body>
+</html>

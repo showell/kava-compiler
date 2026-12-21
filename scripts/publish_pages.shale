@@ -1,0 +1,92 @@
+-- scripts/publish_pages.shale: the three demo pages, soccer, campfire and
+-- queens, built from this commit and staged in roc-apps for roc.lynrummy.com
+-- at kava/<page>/. From the repository's root, on a clean tree:
+--
+--   shale scripts/publish_pages.shale
+--
+-- Each page is browser/pages/<page>.html with four places filled: its wasm
+-- module, compiled by commands/kava_to_wasm from its program with the exports
+-- and keep set oracles/wasm/MANIFEST gives its canvas module, as base64; the
+-- program's text, which the page's "Read the Kava" view shows; the commit,
+-- which that view links on GitHub, so the link shows exactly the text the
+-- module was compiled from; and a first line saying how it was built. The
+-- tree must be clean, so the commit names what was compiled.
+--
+-- It writes roc-apps' site/live/kava/<page>/index.html and PROVENANCE, then
+-- runs roc-apps' site/check_kava_pages.mjs, which loads each page in headless
+-- Chromium and fails unless it draws cleanly. Committing roc-apps and
+-- deploying (roc-apps' site/deploy.shale) are the next steps, by hand.
+
+const WHO = "scripts/publish_pages.shale"
+const SITE = "repos:roc-apps"
+const PAGES = {
+  {page = "soccer", module = "corner_page"},
+  {page = "campfire", module = "campfire_page"},
+  {page = "queens", module = "queens_page"},
+}
+
+-- The canvas module's line of the MANIFEST: its program, exports and keep.
+function manifest_line(module)
+  for l in lines(read("oracles/wasm/MANIFEST")) do
+    local f = split(l, "\t")
+    if f[1] == "canvas-module" and f[2] == module then
+      return {input = f[3], exports = f[6], keep = f[8]}
+    end
+  end
+  fail(WHO .. ": oracles/wasm/MANIFEST has no canvas-module " .. module)
+end
+
+function filled(text, slot, value)
+  local parts = split(text, "@" .. slot .. "@")
+  if #parts ~= 2 then fail(WHO .. ": a page shell must hold @" .. slot .. "@ exactly once") end
+  return join(parts, value)
+end
+
+function main()
+  local dirty = trim(must(run({"git", "status", "--porcelain"}, {timeout_ms = 20000, whole = 200000})).out)
+  if dirty ~= "" then fail(WHO .. ": the tree has uncommitted changes, so no commit names what would be compiled; commit first") end
+  local commit = trim(must(run({"git", "rev-parse", "HEAD"}, {timeout_ms = 20000, tail = 2})).out)
+  local short = sub(commit, 1, 8)
+  local stamp = trim(must(run({"date", "-u", "+%Y-%m-%dT%H:%M:%SZ"}, {timeout_ms = 5000, tail = 2})).out)
+  must(run({dune_exe(), "build", "--root", ".", "./commands/kava_to_wasm.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "kava-pages")
+  local dests = {}
+  for p in PAGES do
+    local m = manifest_line(p.module)
+    local program = "test_programs/" .. m.input
+    local wasm = folder .. "/" .. p.page .. ".wasm"
+    local argv = {dune_exe(), "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", program, real(wasm)}
+    if m.exports ~= "-" then push(argv, "exports=" .. m.exports) end
+    if m.keep ~= "-" then push(argv, "keep=" .. m.keep) end
+    must(run(argv, {timeout_ms = 120000, tail = 20}))
+    local b64 = trim(must(run({"base64", "-w0", real(wasm)}, {timeout_ms = 20000, whole = 16000000, want = "encode: a page carries its wasm module as base64"})).out)
+    local source = json_write({{name = basename(program), main = true, repo = program, text = read(program)}})
+    source = join(split(source, "</"), "<\\/")
+    local built = "Built by kava-compiler's scripts/publish_pages.shale at " .. short .. ": " .. program .. " compiled by commands/kava_to_wasm"
+    local page = read("browser/pages/" .. p.page .. ".html")
+    page = filled(page, "BUILT", built)
+    page = filled(page, "COMMIT", commit)
+    page = filled(page, "WASM_BASE64", b64)
+    page = filled(page, "KAVA_SOURCE", source)
+    local dest = SITE .. "/site/live/kava/" .. p.page
+    if exists(dest) then remove_tree(dest) end
+    mkdir(dest)
+    create(dest .. "/index.html", page)
+    local sum = trim(must(run({"sha256sum", real(dest .. "/index.html")}, {timeout_ms = 10000, tail = 2})).out)
+    local provenance = "published " .. stamp .. "\nkava-compiler " .. commit .. " " .. program .. " (scripts/publish_pages.shale, one self-contained page)\nsha256 " .. sub(sum, 1, 16) .. "  " .. stat(dest .. "/index.html").size .. " bytes  index.html\n"
+    create(dest .. "/PROVENANCE", provenance)
+    print("== " .. p.page .. "\n" .. trim(provenance))
+    push(dests, dest)
+  end
+  local shots = fresh_dir("scratch:", "kava-pages-shots")
+  local argv = {"node", "site/check_kava_pages.mjs", real(shots)}
+  for d in dests do push(argv, real(d .. "/index.html")) end
+  local check = run(argv, {cwd = SITE, timeout_ms = 300000, tail = 20, want = "script: check_kava_pages.mjs loads each page in headless Chromium"})
+  print(trim(check.out))
+  if check.code ~= 0 then fail(WHO .. ": a page did not draw cleanly; roc-apps' site/live/kava/ is changed and not committed") end
+  print("frames: " .. real(shots))
+  print("staged " .. join(dests, ", ") .. "; commit roc-apps, then shale site/deploy.shale there")
+  return nil
+end
+
+main()
