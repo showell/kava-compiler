@@ -38,7 +38,7 @@
 ; The port's text of each derived oracle file (oracle_texts.ml, with the
 ; printers it names: reader_lines.ml, proved_lines.ml and
 ; bytecode_places.ml), the one home of the printers the compares and
-; commands/oracle_print.ml share. Unwrapped, so the compares name its
+; commands/oracle_reprint.ml share. Unwrapped, so the compares name its
 ; modules as before.
 (library
  (name oracle_texts)

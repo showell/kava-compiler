@@ -29,17 +29,16 @@ layer's gate (`scripts/middle_oracles_gate.shale`, `vm_oracles_gate.shale`,
 `wasm_oracles_gate.shale`) holds the facts an edit could break, and the
 compares hold the compiler to the edited bytes.
 
-A program's printed files are regenerated, not typed: `shale
-scripts/oracle_regen.shale programs=<path>,<path> files=<n>` after its source
-is edited (its header says what it writes). Underneath, `oracle_print <kind>
-<program>` prints the compiler's bytes of a kind (checks/oracle_texts.ml, the
-printers the compares use), and `oracle_print files <program>` lists the
-kinds: `write`, `none` (no such file for this program), and `unprinted`,
-a kind with no printer, edited by hand: the VM's runs, a `.wasm-run`
-(node's, over the program's strip), and a
-`.wasm-counted` (from the counted compare's DIFFER line). A strip or
-`.proved` refusal at the cost check or the contracts (U6, U7), which the
-compiler doesn't have yet, is held as a later layer's.
+A program's printed files are regenerated, never typed: `shale
+scripts/oracle_regen.shale` prints every one again in one process
+(commands/oracle_reprint.ml, over checks/oracle_texts.ml, the printers the
+compares use), writes the moved ones, deletes the ones the port no longer
+writes, and runs the oracle gates. What moved is git's diff. Files with no
+printer are edited by hand: the VM's runs, a `.wasm-run` (node's, over
+the program's strip), and a `.wasm-counted` (from the counted compare's
+DIFFER line). A strip or `.proved` refusal at the cost check or the
+contracts (U6, U7), which the compiler doesn't have yet, is held as a later
+layer's and not printed.
 
 ## The front end's (`front_end/`)
 

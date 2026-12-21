@@ -96,10 +96,9 @@ From a kava-compiler checkout, all through Shale:
 - **Gates:** `shale gates.shale` (about 3 minutes; `take_outcomes=1`
   writes deliberate outcome moves). Never run them in the background while
   editing or building the same checkout: the dune builds collide.
-- **A program's oracles:** edit its source, then
-  `shale scripts/oracle_regen.shale programs=<every stem> files=<n>`.
-  A bulk regeneration skips programs a later layer refuses and writes only
-  files that already exist (q302 makes it a script).
+- **Oracles:** after editing a program's source or a printer,
+  `shale scripts/oracle_regen.shale` (seconds): it reprints every oracle
+  the port prints, names what moved, and runs the oracle gates.
 - **Commit and push:** stage everything, pass the gates, then
   `shale scripts/commit.shale message=<file> all=1` (commit_check wants
   "Refused for now:" and "Expected:" lines for moved artifacts) and

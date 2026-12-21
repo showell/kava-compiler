@@ -1,185 +1,27 @@
--- budget: steps=400000000 reads=20000 read_bytes=268435456 arena_bytes=1073741824
--- scripts/oracle_regen.shale: after a deliberate edit to a program under
--- oracles/ (its source changed by hand first), it writes again that
--- program's oracle files the port prints, and nothing else. From the
--- repository's root, after `dune build`:
+-- budget: steps=100000000
+-- scripts/oracle_regen.shale: prints every oracle file the port prints
+-- again (commands/oracle_reprint.exe, one process, seconds), then names
+-- each path under oracles/ that moved and runs the oracle gates. From the
+-- repository's root:
 --
---   shale scripts/oracle_regen.shale programs=<path>,<path> files=<n>
+--   shale scripts/oracle_regen.shale
 --
--- programs= names each program by its outputs' stem under oracles/ (a
--- middle program and its wasm outputs are two stems), its source (its one
--- copy, test_programs/ or the root: checks/corpus.ml) edited by hand
--- first; files= is how many paths under oracles/ differ from the last
--- commit once it has run, exactly, so the change is confirmed by whoever
--- makes it, having read its list.
---
--- For each program, commands/oracle_print.exe's `files` says its files:
--- each `write` file is written with the port's bytes (a front-end text
--- and its `.tree` are both kinds), each `none` file that exists is
--- deleted (but a `.places` or `.canvas-places`, below), and each
--- `unprinted` one that exists is listed to edit by hand (its count is in
--- files=, like any changed path), as is its line in oracles/wasm/census.txt.
--- It refuses, changing nothing:
---
--- - anything under oracles/ that differs from the last commit but the
---   files to edit by hand;
--- - a program whose committed strip refusal is a later layer's (`later
---   cost`, `later contracts`: its port files are not the oracle's);
--- - a middle program whose strip is a VM input too (its outputs under
---   oracles/vm/programs/<p>.strip.js), which this script doesn't write;
--- - an existing `.places` or `.canvas-places` the port no longer writes
---   (it refuses the program): whether it goes is a hand decision;
--- - a files= count that isn't the number of paths that would differ,
---   checked before anything is written.
---
--- It builds first (dune build), so the printers are the source's.
---
--- Then it prints every changed line (git diff), refuses if any path
--- outside the planned ones moved, and runs the middle, VM and wasm oracle
--- gates.
--- on demand: after a deliberate edit to a program's source.
+-- Run it after any deliberate change to a program's source or to a printer.
+-- It writes a file whose bytes moved and deletes one the port no longer
+-- writes; nothing else under oracles/ is touched. The deliberate part is
+-- reading what moved (git diff) and saying why in the commit (`Expected:`
+-- lines, scripts/commit_check.shale).
+-- on demand: after a deliberate edit to a program's source or a printer.
 
 const WHO = "scripts/oracle_regen.shale"
-const PRINT = {dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
-const MIDDLE = oracles_middle_programs() .. "/"
 
-function oracle_print(kind, path)
-  local argv = {}
-  for a in PRINT do push(argv, a) end
-  push(argv, kind)
-  push(argv, path)
-  return run(argv, {timeout_ms = 120000, whole = 200000000})
-end
-
--- The paths under oracles/ that differ from the last commit, untracked
--- ones included.
-function changed_paths()
-  local r = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000}))
-  local paths = {}
-  for l in lines(r.out) do
-    if l ~= "" then push(paths, sub(l, 4)) end
-  end
-  return paths
-end
-
-function in_list(list, x)
-  for y in list do
-    if y == x then return true end
-  end
-  return false
-end
-
-local programs = split(arg("programs", ""), ",")
-local files = arg("files", -1)
-if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,<path> (each under " .. oracles_root() .. "/)") end
-if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under " .. oracles_root() .. "/ that will differ") end
-
--- The printers are built first, so they are never older than the source.
 must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
-
-local census = read(oracles_wasm_census())
-
-local writes = {}  -- {path, bytes}
-local deletes = {}
-local by_hand = {}
-local refusals = {}
-for p in programs do
-  local r = oracle_print("files", p)
-  if r.code ~= 0 then fail(WHO .. ": " .. p .. ": " .. trim(r.out)) end
-  local listed = lines(trim(r.out))
-  for l in listed do
-    local w = split(l, " ")
-    if w[1] == "later" then
-      push(refusals, p .. ": its committed strip refusal is a " .. l .. " (a step the port lacks), so its port files are not the oracle's")
-    elseif w[1] == "write" then
-      local out = oracle_print(w[2], p)
-      if out.code ~= 0 then fail(WHO .. ": oracle_print " .. w[2] .. " " .. p .. ": " .. trim(out.out)) end
-      push(writes, {path = w[3], bytes = out.out, front = starts_with(w[3], oracles_front_end() .. "/")})
-    elseif w[1] == "none" then
-      if exists(w[3]) and (w[2] == ".places" or w[2] == ".canvas-places") then
-        push(refusals, p .. ": the port no longer compiles it, so it writes no " .. w[3] .. "; whether that file goes is a hand decision")
-      elseif exists(w[3]) then
-        push(deletes, w[3])
-      end
-    elseif w[1] == "unprinted" then
-      if exists(w[3]) then
-        push(by_hand, w[3])
-      end
-    else
-      fail(WHO .. ": oracle_print files " .. p .. " said `" .. l .. "`")
-    end
-  end
-  if starts_with(p, MIDDLE) then
-    local rel = sub(p, #MIDDLE + 1)
-    local vm_input = oracles_vm_programs() .. "/" .. rel .. ".strip.js"
-    if exists(vm_input .. ".out") then push(refusals, p .. ": its strip is a VM input too, " .. vm_input .. ", whose outputs this script doesn't write yet") end
-  end
-  if contains(census, p .. "\t") then push(by_hand, oracles_wasm_census() .. " (" .. p .. "'s line)") end
-end
-
--- What may differ before it starts: the files to edit by hand (each by its
--- path, the first word of its line), and nothing else under oracles/,
--- where no program's source lives.
-local allowed = {}
-for h in by_hand do push(allowed, words(h)[1]) end
-for c in changed_paths() do
-  if not in_list(allowed, c) then fail(WHO .. ": " .. c .. " differs from the last commit, and is no file to edit by hand; nothing changed") end
-end
-
--- Only now, every oracle file on disk the committed one, do the refusals
--- stand (a `later` line judges the committed strip refusal and .proved).
-if #refusals > 0 then
-  for r in refusals do print("refused: " .. r) end
-  fail(WHO .. ": " .. #refusals .. " refusals (above); nothing changed")
-end
-
--- The plan: every path that will differ (a write whose bytes stay is no
--- change), held to files= before anything is written.
-local planned = {}
-for c in changed_paths() do push(planned, c) end
-for w in writes do
-  if read_or(w.path, nil) ~= w.bytes and not in_list(planned, w.path) then push(planned, w.path) end
-end
-for d in deletes do
-  if not in_list(planned, d) then push(planned, d) end
-end
-
-if #planned ~= files then
-  for p in planned do print("would change: " .. p) end
-  fail(WHO .. ": " .. #planned .. " paths would differ (above), not files=" .. files .. "; nothing changed")
-end
-
-for w in writes do
-  if read_or(w.path, nil) ~= w.bytes then replace(w.path, w.bytes) end
-end
-for d in deletes do remove(d) end
-
--- What moved must be the plan; if not, how to undo it: git checkout for
--- the tracked paths, and the new files this run made, by name.
-local moved = changed_paths()
-local made = {}
-for w in writes do
-  if not in_list(moved, w.path) then continue end
-  local tracked = run({"git", "ls-files", "--error-unmatch", "--", w.path}, {timeout_ms = 60000, tail = 2})
-  if tracked.code ~= 0 then push(made, w.path) end
-end
-local undo = "undo with `git checkout -- oracles`" .. (#made > 0 and (" and remove the files it made: " .. join(made, " ")) or "")
-for m in moved do
-  if not in_list(planned, m) then fail(WHO .. ": " .. m .. " moved, and it is no planned path; " .. undo) end
-end
-if #moved ~= #planned then fail(WHO .. ": " .. #moved .. " paths moved where " .. #planned .. " were planned; " .. undo) end
-for h in by_hand do print("edit by hand: " .. h) end
-print(must(run({"git", "diff", "-U0", "--", oracles_root()}, {timeout_ms = 60000, head = 400})).out)
--- A new file is no part of git's diff: its lines, each a `+`.
-local untracked = must(run({"git", "ls-files", "--others", "--exclude-standard", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000})).out
-for n in lines(untracked) do
-  if n ~= "" then
-    print("new file " .. n)
-    for l in lines(read(n)) do print("+" .. l) end
-  end
-end
-for m in moved do print("changed: " .. m) end
-print(WHO .. ": " .. #programs .. " programs, " .. #moved .. " paths changed; the oracle gates")
+local r = must(run({dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_reprint.exe"}, {timeout_ms = 600000, tail = 2000}))
+print(trim(r.out))
+local moved = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000})).out
+local n = 0
+for l in lines(moved) do if l ~= "" then n = n + 1 end end
+print(WHO .. ": " .. n .. " paths under " .. oracles_root() .. "/ differ from the last commit; the oracle gates")
 for gate in {"scripts/middle_oracles_gate.shale", "scripts/vm_oracles_gate.shale", "scripts/wasm_oracles_gate.shale"} do
   local g = run({"shale", gate}, {timeout_ms = 600000, tail = 40})
   print(g.out)
