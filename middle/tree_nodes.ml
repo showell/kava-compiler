@@ -1,4 +1,4 @@
-type node = An_expression of Ast.expression | A_statement of Ast.statement | A_pattern of Ast.pattern
+type node = An_expression of Ast.expression | A_statement of Ast.statement | A_pattern of Ast.pattern | A_write of Ast.write
 
 let iter visit (statements_given : Ast.statement list) =
   let elements items pending =
@@ -30,6 +30,7 @@ let iter visit (statements_given : Ast.statement list) =
     | (An_expression code as node) :: rest -> visit node; walk (expression_parts code rest)
     | (A_statement code as node) :: rest -> visit node; walk (statement_parts code rest)
     | (A_pattern code as node) :: rest -> visit node; walk (pattern_parts code rest)
+    | (A_write code as node) :: rest -> visit node; walk (write_parts code rest)
   and expression_parts (code : Ast.expression) rest =
     match code with
     | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> rest
@@ -42,24 +43,31 @@ let iter visit (statements_given : Ast.statement list) =
     | Unary { operand; _ } -> An_expression operand :: rest
     | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> An_expression left :: An_expression right :: rest
     | Conditional (test, yes, no) -> An_expression test :: An_expression yes :: An_expression no :: rest
-    | Assign { target = aimed; value; _ } -> target aimed (An_expression value :: rest)
-    | Update { target = aimed; _ } -> target aimed rest
     | Member { receiver; _ } | Optional_member { receiver; _ } -> An_expression receiver :: rest
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> An_expression receiver :: An_expression key :: rest
     | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) ->
       An_expression callee :: elements arguments rest
     | Chain inner | Instance (_, inner) -> An_expression inner :: rest
     | Function definition -> function_parts definition rest
+    | Written _ -> .
+  and write_parts (code : Ast.write) rest =
+    match code with
+    | Assign { target = aimed; value; _ } -> target aimed (An_expression value :: rest)
+    | Update { target = aimed; _ } -> target aimed rest
     | Destructure (bound, value, _) -> A_pattern bound :: An_expression value :: rest
   and statement_parts (code : Ast.statement) rest =
     match code with
     | Expression inner | Return inner | Throw (inner, _) -> An_expression inner :: rest
+    | Effect w -> A_write w :: rest
     | Declare (_, declarators) ->
       List.fold_left (fun pending (declarator : Ast.declarator) -> A_pattern declarator.pattern :: optional declarator.init pending) rest declarators
     | Function_declaration { definition; _ } -> function_parts definition rest
     | If (test, yes, no) -> An_expression test :: A_statement yes :: A_statement no :: rest
     | While loop -> An_expression loop.test :: A_statement loop.body :: rest
-    | For loop -> A_statement loop.init :: optional loop.test (optional loop.update (A_statement loop.body :: rest))
+    | For loop ->
+      let after_update = A_statement loop.body :: rest in
+      let after_test = match loop.update with Some (Stepped_by w) -> A_write w :: after_update | Some (Evaluated inner) -> An_expression inner :: after_update | None -> after_update in
+      A_statement loop.init :: optional loop.test after_test
     | For_of loop -> A_pattern loop.pattern :: An_expression loop.iterable :: A_statement loop.body :: rest
     | Block_statement inner -> statements inner.statements rest
     | Try tried ->

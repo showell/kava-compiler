@@ -24,7 +24,7 @@ type walk = {
   mutable order : Binding.t list;
   literals : literal Physical.t;
   mutable literal_order : expression list;
-  field_values : (string * expression) list B.t;
+  field_values : (string * expression option) list B.t;
 }
 
 let is_object (facts : Program_facts.t) binding : bool =
@@ -63,6 +63,16 @@ let children (e : expression) : expression list =
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (a, b, c) -> [ a; b; c ]
+  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
+  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
+  | Chain x | Instance (_, x) -> [ x ]
+  | New (callee, items, _) -> callee :: elements items
+  | Instance_of (a, b, _, _) -> [ a; b ]
+  | Written _ -> .
+
+let write_children (wr : write) : expression list =
+  match wr with
   | Assign { target; value; _ } -> (
       match target with
       | To_name _ -> [ value ]
@@ -70,12 +80,7 @@ let children (e : expression) : expression list =
       | To_index { receiver; key; _ } -> [ receiver; key; value ])
   | Update { target; _ } -> (
       match target with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ])
-  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
-  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | Chain x | Destructure (_, x, _) | Instance (_, x) -> [ x ]
-  | New (callee, items, _) -> callee :: elements items
-  | Instance_of (a, b, _, _) -> [ a; b ]
+  | Destructure (_, x, _) -> [ x ]
 
 let object_local w (e : expression) =
   match e with Name (_, Local { binding; _ }, _) when is_object w.facts binding -> Some binding | _ -> None
@@ -85,10 +90,15 @@ let rec expression w (e : expression) =
   | Name (_, Local { binding; _ }, _) -> if is_object w.facts binding then refuse w binding
   | Object_lit _ -> literal_met w e ~is_bound:false; List.iter (expression w) (children e)
   | Member { receiver; key; _ } -> received w receiver key
+  | Function f -> nested_walk w f.statements
+  | _ -> List.iter (expression w) (children e)
+
+and written w (wr : write) =
+  match wr with
   | Assign { target = To_member (receiver, key); value; operator; _ } ->
       (match receiver with
        | Name (_, Local { binding; _ }, _) ->
-           let given = match operator with Set -> value | Combine _ | Logically _ -> e in
+           let given = match operator with Set -> Some value | Combine _ | Logically _ -> None in
            B.replace w.field_values binding ((key, given) :: Option.value ~default:[] (B.find_opt w.field_values binding))
        | _ -> ());
       received w receiver key;
@@ -97,8 +107,7 @@ let rec expression w (e : expression) =
   | Assign { target = To_name (_, Local { binding; _ }, _); value; _ } ->
       if is_object w.facts binding then add_source w binding From_other;
       expression w value
-  | Function f -> nested_walk w f.statements
-  | _ -> List.iter (expression w) (children e)
+  | _ -> List.iter (expression w) (write_children wr)
 
 and received w receiver key =
   match object_local w receiver with Some b -> key_used w b key | None -> expression w receiver
@@ -112,8 +121,9 @@ and bound w b (v : expression) =
 and statement w (s : statement) =
   let looped walk = w.depth <- w.depth + 1; walk (); w.depth <- w.depth - 1 in
   match s with
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) when is_object w.facts binding ->
+  | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) when is_object w.facts binding ->
       bound w binding value
+  | Effect wr -> written w wr
   | Expression e -> expression w e
   | Declare (_, declarators) ->
       List.iter
@@ -130,7 +140,7 @@ and statement w (s : statement) =
   | While { test; body; _ } -> looped (fun () -> expression w test; statement w body)
   | For { init; test; update; body; _ } ->
       statement w init;
-      looped (fun () -> Option.iter (expression w) test; Option.iter (fun u -> statement w (Expression u)) update; statement w body)
+      looped (fun () -> Option.iter (expression w) test; Option.iter (fun (u : loop_update) -> statement w (match u with Stepped_by wr -> Effect wr | Evaluated e -> Expression e)) update; statement w body)
   | For_of { pattern; iterable; body; _ } ->
       expression w iterable;
       (match pattern with
@@ -170,7 +180,6 @@ let literal_keys (e : expression) =
 let rec names_any group (e : expression) : bool =
   match e with
   | Name (_, Local { binding; _ }, _) -> B.mem group binding
-  | Assign { target = To_name (_, Local { binding; _ }, _); _ } when B.mem group binding -> true
   | _ -> List.exists (names_any group) (children e)
 
 let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
@@ -229,7 +238,7 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
                 | Object_lit (parts, _) -> List.exists (function Field { key; value } -> List.mem key keys && not (Constant_texts.is_constant value) | Object_spread _ -> true) parts
                 | _ -> true)
               sites
-           || List.exists (fun (k, v) -> List.mem k keys && not (Constant_texts.is_constant v)) (Option.value ~default:[] (B.find_opt w.field_values b)))
+           || List.exists (fun (k, v) -> List.mem k keys && not (match v with Some v -> Constant_texts.is_constant v | None -> false)) (Option.value ~default:[] (B.find_opt w.field_values b)))
       in
       let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_counted_text_field b) group_list in
       match sites with

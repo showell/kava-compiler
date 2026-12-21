@@ -44,77 +44,94 @@ let operator_spelling : Ast.binary_operator -> string = function
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
-type piece = Written of string | Whole of Ast.expression | Inner of Ast.expression | Listed of Ast.element list | Target of Ast.target
+type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
 
-let pieces (code : Ast.expression) : piece list =
-  match code with
-  | Number (value, _, _) -> [ Written (number_text value) ]
-  | Text written -> [ Written (Check_texts.string_literal written) ]
-  | Template _ -> [ Written "a template" ]
-  | Boolean true -> [ Written "true" ]
-  | Boolean false -> [ Written "false" ]
-  | Null -> [ Written "null" ]
-  | Undefined -> [ Written "undefined" ]
-  | Name (name, _, _) -> [ Written name ]
-  | Array_lit _ -> [ Written "[...]" ]
-  | Object_lit _ -> [ Written "{ ... }" ]
-  | Unary { operator; operand; _ } ->
-    [ Written (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"); Inner operand ]
-  | Binary { operator; left; right; _ } -> [ Inner left; Written (" " ^ operator_spelling operator ^ " "); Inner right ]
-  | Logical (operator, left, right) -> [ Inner left; Written (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
-  | Conditional (test, yes, no) -> [ Inner test; Written " ? "; Inner yes; Written " : "; Inner no ]
+let write_pieces (w : 'w Ast.source_write) : 'w piece list =
+  match w with
   | Assign { target; operator; value; _ } ->
     [ Target target;
-      Written (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
+      Spelled (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
       Inner value ]
-  | Update { target; step; fixity = Prefix; _ } -> [ Written (match step with Increment -> "++" | Decrement -> "--"); Target target ]
-  | Update { target; step; fixity = Postfix; _ } -> [ Target target; Written (match step with Increment -> "++" | Decrement -> "--") ]
-  | Member { receiver; key; _ } -> (
-    match Class_desugaring.super_method key with Some method_name -> [ Written ("super." ^ method_name) ] | None -> [ Inner receiver; Written ("." ^ key) ])
-  | Index { receiver; key; _ } -> [ Inner receiver; Written "["; Whole key; Written "]" ]
-  | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
-  | New (callee, arguments, _) -> [ Written "new "; Inner callee; Listed arguments ]
-  | Optional_member { receiver; key; _ } -> [ Inner receiver; Written ("?." ^ key) ]
-  | Optional_index { receiver; key; _ } -> [ Inner receiver; Written "?.["; Whole key; Written "]" ]
-  | Optional_call { callee; arguments; _ } -> [ Inner callee; Written "?."; Listed arguments ]
-  | Chain chain -> [ Whole chain ]
-  | Function _ -> [ Written "a function" ]
-  | Destructure _ | Instance _ | Instance_of _ -> [ Written "an expression" ]
+  | Update { target; step; fixity = Prefix; _ } -> [ Spelled (match step with Increment -> "++" | Decrement -> "--"); Target target ]
+  | Update { target; step; fixity = Postfix; _ } -> [ Target target; Spelled (match step with Increment -> "++" | Decrement -> "--") ]
+  | Destructure _ -> [ Spelled "an expression" ]
 
-let listed_pieces (items : Ast.element list) : piece list =
+let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expression) : 'w piece list =
+  match code with
+  | Number (value, _, _) -> [ Spelled (number_text value) ]
+  | Text written -> [ Spelled (Check_texts.string_literal written) ]
+  | Template _ -> [ Spelled "a template" ]
+  | Boolean true -> [ Spelled "true" ]
+  | Boolean false -> [ Spelled "false" ]
+  | Null -> [ Spelled "null" ]
+  | Undefined -> [ Spelled "undefined" ]
+  | Name (name, _, _) -> [ Spelled name ]
+  | Array_lit _ -> [ Spelled "[...]" ]
+  | Object_lit _ -> [ Spelled "{ ... }" ]
+  | Unary { operator; operand; _ } ->
+    [ Spelled (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"); Inner operand ]
+  | Binary { operator; left; right; _ } -> [ Inner left; Spelled (" " ^ operator_spelling operator ^ " "); Inner right ]
+  | Logical (operator, left, right) -> [ Inner left; Spelled (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
+  | Conditional (test, yes, no) -> [ Inner test; Spelled " ? "; Inner yes; Spelled " : "; Inner no ]
+  | Written n -> [ Write (nested n) ]
+  | Member { receiver; key; _ } -> (
+    match Class_desugaring.super_method key with Some method_name -> [ Spelled ("super." ^ method_name) ] | None -> [ Inner receiver; Spelled ("." ^ key) ])
+  | Index { receiver; key; _ } -> [ Inner receiver; Spelled "["; Whole key; Spelled "]" ]
+  | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
+  | New (callee, arguments, _) -> [ Spelled "new "; Inner callee; Listed arguments ]
+  | Optional_member { receiver; key; _ } -> [ Inner receiver; Spelled ("?." ^ key) ]
+  | Optional_index { receiver; key; _ } -> [ Inner receiver; Spelled "?.["; Whole key; Spelled "]" ]
+  | Optional_call { callee; arguments; _ } -> [ Inner callee; Spelled "?."; Listed arguments ]
+  | Chain chain -> [ Whole chain ]
+  | Function _ -> [ Spelled "a function" ]
+  | Instance _ | Instance_of _ -> [ Spelled "an expression" ]
+
+let listed_pieces (items : 'w Ast.source_element list) : 'w piece list =
   let _, pieces_newest_first =
     List.fold_left
-      (fun (number, newest_first) (item : Ast.element) ->
-        let newest_first = if number > 0 then Written ", " :: newest_first else newest_first in
-        let newest_first = match item with Single value -> Whole value :: newest_first | Spread (value, _) -> Whole value :: Written "..." :: newest_first in
+      (fun (number, newest_first) (item : 'w Ast.source_element) ->
+        let newest_first = if number > 0 then Spelled ", " :: newest_first else newest_first in
+        let newest_first = match item with Single value -> Whole value :: newest_first | Spread (value, _) -> Whole value :: Spelled "..." :: newest_first in
         (number + 1, newest_first))
-      (0, [ Written "(" ]) items
+      (0, [ Spelled "(" ]) items
   in
-  List.rev (Written ")" :: pieces_newest_first)
+  List.rev (Spelled ")" :: pieces_newest_first)
 
-let target_pieces (target : Ast.target) : piece list =
+let target_pieces (target : 'w Ast.source_target) : 'w piece list =
   match target with
-  | To_name (name, _, _) -> [ Written name ]
-  | To_member (value, key) -> [ Whole value; Written ("." ^ key) ]
-  | To_index { receiver = value; key; _ } -> [ Whole value; Written "["; Whole key; Written "]" ]
+  | To_name (name, _, _) -> [ Spelled name ]
+  | To_member (value, key) -> [ Whole value; Spelled ("." ^ key) ]
+  | To_index { receiver = value; key; _ } -> [ Whole value; Spelled "["; Whole key; Spelled "]" ]
 
-let spelled first =
+let spelled ~(nested : 'w -> 'w Ast.source_write) (first : 'w piece) =
   let out = Buffer.create 64 in
-  let rec spell (left : piece list) =
+  let is_assign (part : 'w Ast.source_expression) : bool = match part with Written n -> ( match nested n with Assign _ -> true | Update _ | Destructure _ -> false) | _ -> false in
+  let rec spell (left : 'w piece list) =
     match left with
     | [] -> ()
-    | Written text :: rest ->
+    | Spelled text :: rest ->
       Buffer.add_string out text;
       spell rest
-    | Whole code :: rest -> spell (List.rev_append (List.rev (pieces code)) rest)
-    | Inner (Binary _ | Logical _ | Conditional _ | Assign _ as part) :: rest -> spell (Written "(" :: Whole part :: Written ")" :: rest)
+    | Whole code :: rest -> spell (List.rev_append (List.rev (pieces ~nested code)) rest)
+    | Inner part :: rest when (match part with Binary _ | Logical _ | Conditional _ -> true | _ -> is_assign part) -> spell (Spelled "(" :: Whole part :: Spelled ")" :: rest)
     | Inner part :: rest -> spell (Whole part :: rest)
     | Listed items :: rest -> spell (List.rev_append (List.rev (listed_pieces items)) rest)
     | Target target :: rest -> spell (List.rev_append (List.rev (target_pieces target)) rest)
+    | Write w :: rest -> spell (List.rev_append (List.rev (write_pieces w)) rest)
   in
   spell [ first ];
   Buffer.contents out
 
-let spelling code = spelled (Whole code)
+let kava_nested (n : Ast.kava) : Ast.write = match n with _ -> .
 
-let target_spelling target = spelled (Target target)
+let js_nested (Ast.Nested w : Ast.js) : Ast.js_write = w
+
+let spelling (code : Ast.expression) = spelled ~nested:kava_nested (Whole code)
+
+let target_spelling (target : Ast.target) = spelled ~nested:kava_nested (Target target)
+
+let write_spelling (w : Ast.write) = spelled ~nested:kava_nested (Write w)
+
+let js_write_spelling (w : Ast.js_write) = spelled ~nested:js_nested (Write w)
+
+let js_spelling (code : Ast.js_expression) = spelled ~nested:js_nested (Whole code)

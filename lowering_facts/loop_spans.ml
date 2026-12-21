@@ -1,6 +1,16 @@
 open Ast
 
-type t = { index : Binding.t; limit : expression; arrays : Binding.t list; accesses : (expression * Binding.t) list }
+type access = Read of expression | Store of write
+
+let same_access (a : access) (b : access) : bool = match a, b with Read x, Read y -> x == y | Store x, Store y -> x == y | _ -> false
+
+module Access_table = Hashtbl.Make (struct
+  type t = access
+  let equal = same_access
+  let hash (a : access) = match a with Read e -> Hashtbl.hash (Ast_places.expression_place e) | Store w -> Hashtbl.hash (Ast_places.write_place w)
+end)
+
+type t = { index : Binding.t; limit : expression; arrays : Binding.t list; accesses : (access * Binding.t) list }
 
 let same = Stepped_loops.same
 
@@ -25,12 +35,12 @@ let of_loop ~(lays_out : Kava_types.shape -> bool) (facts : Program_facts.t) (s 
         Local_writes.iter
           ~each:(function
             | Tree_nodes.A_statement (While _ | For _ | For_of _) -> raise Kept
-            | Tree_nodes.An_expression (Call _ | Optional_call _ | New _ | Function _ | Destructure _) -> raise Kept
-            | Tree_nodes.An_expression (Assign { target = To_index { receiver; key; _ }; operator = Set; _ } as store) when is_index i key -> (
-                match named receiver with Some a -> accesses := (store, a, true) :: !accesses | None -> raise Kept)
-            | Tree_nodes.An_expression (Assign { target = To_index _; _ } | Update { target = To_index _; _ }) -> raise Kept
+            | Tree_nodes.An_expression (Call _ | Optional_call _ | New _ | Function _) | Tree_nodes.A_write (Destructure _) -> raise Kept
+            | Tree_nodes.A_write (Assign { target = To_index { receiver; key; _ }; operator = Set; _ } as store) when is_index i key -> (
+                match named receiver with Some a -> accesses := (Store store, a, true) :: !accesses | None -> raise Kept)
+            | Tree_nodes.A_write (Assign { target = To_index _; _ } | Update { target = To_index _; _ }) -> raise Kept
             | Tree_nodes.An_expression (Index { receiver; key; _ } as read) when is_index i key -> (
-                match named receiver with Some a -> accesses := (read, a, false) :: !accesses | None -> ())
+                match named receiver with Some a -> accesses := (Read read, a, false) :: !accesses | None -> ())
             | _ -> ())
           (fun b _ -> wrote b)
           walked;

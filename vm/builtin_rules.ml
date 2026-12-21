@@ -36,7 +36,7 @@ let array_of_length (machine : Value_rules.machine) (length : Heap.value) (site 
 | Heap.Number _ -> ((Value_rules.error_got (machine) (Heap.Range_error) ("Invalid array length") (site)))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `new Array(x)` of anything but a length" ^ ((Value_rules.line_note (site))))))))
 
-let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.expression) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.js_expression) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (if (not ((Value_rules.is_running (machine)))) then (begin
 ({ machine = machine; value = Heap.Undefined } : Value_rules.got)
 end)

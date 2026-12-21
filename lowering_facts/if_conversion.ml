@@ -74,7 +74,7 @@ type step_plan = Step_branch | Test_added
 
 let planned_step facts ~constant_kind ~is_target_local (s : statement) =
   match s with
-  | If (_, Expression (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
+  | If (_, Effect (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
     when constant_kind binding = None
          && Program_facts.binding_kind facts binding = Some Integer
          && is_target_local binding ->

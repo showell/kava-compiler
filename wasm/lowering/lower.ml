@@ -32,7 +32,7 @@ type shared = {
   unrolled : Unrolled_loops.t;
   values : Value_records.t;
   wrapped : Wrapped_remainders.t;
-  trapped_appends : unit Program_facts.Node_table.t;
+  trapped_appends : unit Program_facts.Write_table.t;
   mutable frame_flag : int option;
   owned_release : bool;
   plans : (Value_kind.t * plan_family, int) Hashtbl.t;
@@ -81,8 +81,8 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~t
     values;
     wrapped;
     trapped_appends =
-      (let stores = Program_facts.Node_table.create 8 in
-       List.iter (fun store -> Program_facts.Node_table.replace stores store ()) trapped_appends;
+      (let stores = Program_facts.Write_table.create 8 in
+       List.iter (fun store -> Program_facts.Write_table.replace stores store ()) trapped_appends;
        stores);
     frame_flag = None;
     owned_release = (match frees with Some f -> f.owned.owners <> [] || String_counts.needs_plans f.counts | None -> false);
@@ -141,7 +141,7 @@ type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t op
 
 type return_to = Function_end | Copy_end of { exit : Code.Label.t option; kind : Value_kind.t option; slots : (int * Value_kind.t) list option }
 
-type counter = { step : expression; divisor : Binding.t; magnitude : int; remainder : int }
+type counter = { step : write; divisor : Binding.t; magnitude : int; remainder : int }
 
 type scoped = Owner of Binding.t | Counted_text of int
 
@@ -163,7 +163,7 @@ type context = {
   fields : (int * string, int) Hashtbl.t;
   mutable return_to : return_to;
   constants : Constant_bindings.carried;
-  proved_items : int Program_facts.Node_table.t;
+  proved_items : int Loop_spans.Access_table.t;
   mutable unrolled_copies : int;
   flat : (int * Value_kind.t) list B.t;
   flat_result : Value_kind.t list option;
@@ -269,7 +269,7 @@ let read_constant ctx binding = Constant_bindings.constant ctx.shared.facts.cons
 
 let constant_kind ctx binding = Option.map (fun (c : Constant_bindings.constant) -> c.kind) (read_constant ctx binding)
 
-let is_proved_read ctx (e : expression) : bool = Program_facts.Node_table.mem ctx.proved_items e
+let is_proved_read ctx (e : expression) : bool = Loop_spans.Access_table.mem ctx.proved_items (Read e)
 
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
@@ -538,11 +538,14 @@ let site_local table ctx n =
   | Some l -> l
   | None -> let l = new_typed_local ctx Value_type.I64 in Hashtbl.replace table n l; l
 
-let site_kept ctx (e : expression) =
+let rec site_kept ctx (e : expression) = match ctx.shared.frees with None -> () | Some frees -> site_number_kept ctx (Escapes.site_index frees.escapes e)
+
+and write_site_kept ctx (w : write) = match ctx.shared.frees with None -> () | Some frees -> site_number_kept ctx (Escapes.write_site_index frees.escapes w)
+
+and site_number_kept ctx (site : int option) =
   match ctx.shared.frees with
   | None -> ()
   | Some frees -> (
-      let site = Escapes.site_index frees.escapes e in
       copy_answered ctx "Escapes.site_index" (site <> None);
       match site with
       | Some n when List.mem n ctx.moved ->
@@ -553,8 +556,8 @@ let site_kept ctx (e : expression) =
       | Some n -> (
           match Hashtbl.find_opt ctx.slots n with
           | Some slot ->
-              (match Escapes.site_at frees.escapes e with
-               | Some site when String_counts.is_text_form site.form && String_counts.is_slot_dropping frees.counts n ->
+              (match Escapes.site_of_index frees.escapes n with
+               | site when String_counts.is_text_form site.form && String_counts.is_slot_dropping frees.counts n ->
                    add ctx (Wasm_instr.Local_get (Local_index.of_int slot));
                    add ctx (Wasm_instr.Numeric Numeric_op.I32_wrap_i64);
                    ctx.shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
@@ -907,10 +910,10 @@ let counted_written ctx place =
   local_get ctx old;
   text_dropped ctx
 
-let site_holds ctx (e : expression) =
+let write_site_holds ctx (w : write) =
   match ctx.shared.frees with
   | Some f -> (
-      match Escapes.site_index f.escapes e with
+      match Escapes.write_site_index f.escapes w with
       | Some n -> Hashtbl.mem ctx.slots n || Pass_reset.is_in_proved_loop f.passes n
       | None -> false)
   | None -> false
@@ -1071,38 +1074,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       let l, field = scalar_field ctx receiver key in
       local_get ctx l;
       Some field
-  | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } when is_scalar_receiver ctx receiver ->
-      let l, field = scalar_field ctx receiver key in
-      known ctx ~kind:field stored;
-      add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
-      Some field
-  | Update { target = To_member (receiver, key); step; fixity; position; _ } when is_scalar_receiver ctx receiver ->
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
-      let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let l, field = scalar_field ctx receiver key in
-      local_get ctx l;
-      let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
-      known ctx ~kind:field (Number (1.0, Lexer.Integer, position));
-      binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
-      (match before with
-       | Some b -> local_set ctx l; local_get ctx b
-       | None -> add ctx (Wasm_instr.Local_tee (Local_index.of_int l)));
-      Some field
-  | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } when is_scalar_receiver ctx receiver ->
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-      let l, field = scalar_field ctx receiver key in
-      local_get ctx l;
-      (if field = Value_kind.Text then begin
-         let a = piece_made ctx Value_kind.Text in
-         let b = piece ctx right in
-         pieces_joined ctx a b ~after:""
-       end
-       else begin
-         known ctx ~kind:field right;
-         binary_applied ~divisor:(Some right) ctx field operator ~position ~is_wanted
-       end);
-      add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
-      Some field
   | Unary { operator = Not; operand; _ } ->
       let kind = number_or (value ctx operand) in
       truth ctx kind;
@@ -1184,48 +1155,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       Some field
   | Object_lit _ when Value_records.is_flat_literal ctx.shared.values e -> invalid_arg "Lower: a flat literal read as one value"
   | Object_lit _ -> invalid_arg "Lower: an object with no typed place (known makes one)"
-  | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
-      let kind = Option.get (Node_kinds.natural facts receiver) in
-      known ctx ~kind receiver;
-      let o = new_local ctx kind in
-      local_set ctx o;
-      let field = field_kind kind key in
-      known ctx ~kind:field stored;
-      let x = new_local ctx field in
-      local_set ctx x;
-      if is_held_root ctx receiver && owned_plan ctx field <> None then begin
-        entries_address ctx o;
-        field_loaded ctx field ~offset:(field_offset ctx kind key);
-        part_dropped ctx field
-      end;
-      let old =
-        if field = Value_kind.Text && String_counts.counting (counts ctx) then begin
-          let old = new_local ctx field in
-          entries_address ctx o;
-          field_loaded ctx field ~offset:(field_offset ctx kind key);
-          local_set ctx old;
-          Some old
-        end
-        else None
-      in
-      entries_address ctx o;
-      local_get ctx x;
-      field_stored ctx field ~offset:(field_offset ctx kind key);
-      Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;
-      local_get ctx x;
-      Some field
-  | Update { target = To_member (receiver, key); step; fixity; position; _ } ->
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
-      let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in
-      let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
-      local_get ctx (match fixity with Postfix -> before | Prefix -> after);
-      Some field
-  | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } ->
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-      let _, after = field_combined ~site:e ctx ~receiver ~key operator right ~position ~is_wanted in
-      local_get ctx after;
-      Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
   | Member { receiver; key = "length"; _ } -> (
       match Node_kinds.natural facts receiver with
       | Some (Array _ as kind) ->
@@ -1243,16 +1172,13 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       Some kind
   | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       invalid_arg "Lower: an inline array's item read as one value"
-  | Assign { target = To_index { receiver; _ }; operator = Set; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
-      invalid_arg "Lower: a store into an inline array used as a value"
   | Index { receiver; key; _ } when is_proved_read ctx e ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
       known ctx ~kind:Value_kind.Integer key;
       let i = new_local ctx Value_kind.Integer in
       local_set ctx i;
-      item_address ~items:(Program_facts.Node_table.find ctx.proved_items e) ctx ~array:i ~index:(Index_i64 i) layout;
+      item_address ~items:(Loop_spans.Access_table.find ctx.proved_items (Read e)) ctx ~array:i ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
   | Index { receiver; key; position; _ } ->
@@ -1268,9 +1194,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       item_address ctx ~array:a ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
-      item_stored ctx ~store:e ~receiver ~key ~stored ~position;
-      Some (item_kind (array_kind facts receiver))
   | Call { callee = Member { receiver = New (Name ("Array", Global _, name_at), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
       let kind = match Node_kinds.natural facts e with Some k -> k | None -> invalid_arg "Lower: a filled array with no kind" in
       array_filled ctx kind ~name_at ~length ~filler;
@@ -1669,7 +1592,7 @@ and inline_field ctx (e : expression) : int * int * Value_kind.t =
       let array = array_kind ctx.shared.facts receiver in
       let item, shift = match inline_items ctx array with Some x -> x | None -> invalid_arg "Lower: an item of no inline array" in
       let at = new_typed_local ctx Value_type.I32 in
-      (match Program_facts.Node_table.find_opt ctx.proved_items e with
+      (match Loop_spans.Access_table.find_opt ctx.proved_items (Read e) with
        | Some items ->
            known ctx ~kind:Value_kind.Integer key;
            let i = new_local ctx Value_kind.Integer in
@@ -1902,6 +1825,92 @@ and object_made ctx kind parts =
   in
   object_built ctx kind values
 
+and write_value ctx (w : write) : Value_kind.t option =
+  let facts = ctx.shared.facts in
+  let kind =
+    match w with
+    | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } when is_scalar_receiver ctx receiver ->
+        let l, field = scalar_field ctx receiver key in
+        known ctx ~kind:field stored;
+        add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
+        Some field
+    | Update { target = To_member (receiver, key); step; fixity; position; _ } when is_scalar_receiver ctx receiver ->
+        let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
+        let operator = match step with Increment -> Add | Decrement -> Subtract in
+        let l, field = scalar_field ctx receiver key in
+        local_get ctx l;
+        let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
+        known ctx ~kind:field (Number (1.0, Lexer.Integer, position));
+        binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
+        (match before with
+         | Some b -> local_set ctx l; local_get ctx b
+         | None -> add ctx (Wasm_instr.Local_tee (Local_index.of_int l)));
+        Some field
+    | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } when is_scalar_receiver ctx receiver ->
+        let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
+        let l, field = scalar_field ctx receiver key in
+        local_get ctx l;
+        (if field = Value_kind.Text then begin
+           let a = piece_made ctx Value_kind.Text in
+           let b = piece ctx right in
+           pieces_joined ctx a b ~after:""
+         end
+         else begin
+           known ctx ~kind:field right;
+           binary_applied ~divisor:(Some right) ctx field operator ~position ~is_wanted
+         end);
+        add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
+        Some field
+    | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
+        let kind = Option.get (Node_kinds.natural facts receiver) in
+        known ctx ~kind receiver;
+        let o = new_local ctx kind in
+        local_set ctx o;
+        let field = field_kind kind key in
+        known ctx ~kind:field stored;
+        let x = new_local ctx field in
+        local_set ctx x;
+        if is_held_root ctx receiver && owned_plan ctx field <> None then begin
+          entries_address ctx o;
+          field_loaded ctx field ~offset:(field_offset ctx kind key);
+          part_dropped ctx field
+        end;
+        let old =
+          if field = Value_kind.Text && String_counts.counting (counts ctx) then begin
+            let old = new_local ctx field in
+            entries_address ctx o;
+            field_loaded ctx field ~offset:(field_offset ctx kind key);
+            local_set ctx old;
+            Some old
+          end
+          else None
+        in
+        entries_address ctx o;
+        local_get ctx x;
+        field_stored ctx field ~offset:(field_offset ctx kind key);
+        Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;
+        local_get ctx x;
+        Some field
+    | Update { target = To_member (receiver, key); step; fixity; position; _ } ->
+        let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
+        let operator = match step with Increment -> Add | Decrement -> Subtract in
+        let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in
+        let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
+        local_get ctx (match fixity with Postfix -> before | Prefix -> after);
+        Some field
+    | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } ->
+        let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
+        let _, after = field_combined ~site:w ctx ~receiver ~key operator right ~position ~is_wanted in
+        local_get ctx after;
+        Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
+    | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
+        item_stored ctx ~store:w ~receiver ~key ~stored ~position;
+        Some (item_kind (array_kind facts receiver))
+    | Assign _ | Update _ | Destructure _ -> invalid_arg "Lower: a write Lower_refusals refuses"
+  in
+  write_site_kept ctx w;
+  kind
+
 and field_combined ?site ctx ~receiver ~key operator right ~position ~is_wanted =
   let kind = Option.get (Node_kinds.natural ctx.shared.facts receiver) in
   known ctx ~kind receiver;
@@ -1927,7 +1936,7 @@ and field_combined ?site ctx ~receiver ~key operator right ~position ~is_wanted 
   let after = new_local ctx field in
   local_set ctx after;
   let is_counted : bool = field = Value_kind.Text && String_counts.counting (counts ctx) in
-  if is_counted && (match site with Some e -> site_holds ctx e | None -> false) then begin
+  if is_counted && (match site with Some w -> write_site_holds ctx w | None -> false) then begin
     local_get ctx after;
     text_shared ctx;
     add ctx Wasm_instr.Drop
@@ -1966,7 +1975,7 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
   known ctx ~kind:item stored;
   let x = new_local ctx item in
   local_set ctx x;
-  let proved = Program_facts.Node_table.find_opt ctx.proved_items store in
+  let proved = Loop_spans.Access_table.find_opt ctx.proved_items (Store store) in
   if proved = None then item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
   if is_held_root ctx receiver && layout = Item_layout.Values && owned_plan ctx item <> None then begin
     local_get ctx i;
@@ -2003,9 +2012,9 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
       push = (fun () -> array_call ctx (Item_layout.push_routine layout));
       append_guard =
         (match ctx.shared.frame_flag with
-         | None when Program_facts.Node_table.mem ctx.shared.trapped_appends store ->
+         | None when Program_facts.Write_table.mem ctx.shared.trapped_appends store ->
              invalid_arg "Lower: a trapped append lowered with no frame flag (start makes it before any code is lowered)"
-         | Some flag when Program_facts.Node_table.mem ctx.shared.trapped_appends store ->
+         | Some flag when Program_facts.Write_table.mem ctx.shared.trapped_appends store ->
              Some
                (fun () ->
                  add ctx (Wasm_instr.Global_get (Global_index.of_int flag));
@@ -2050,7 +2059,7 @@ and inline_stored ctx ~store ~receiver ~key ~stored ~position =
   local_set ctx i;
   let s = slots ctx ~kind:item stored in
   let at = new_typed_local ctx Value_type.I32 in
-  (match Program_facts.Node_table.find_opt ctx.proved_items store with
+  (match Loop_spans.Access_table.find_opt ctx.proved_items (Store store) with
    | Some items -> item_address_shifted ~items ctx ~array:a ~index:(Index_i64 i) shift
    | None ->
        item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
@@ -2237,9 +2246,9 @@ let combined ?(counted = false) ?(old_held = false) ctx place operator value_exp
     let b = piece ctx value_expression in
     pieces_joined ctx a b ~after:"";
     if is_global then begin local_get_piece ctx a; text_dropped ctx end;
-    Option.iter (site_kept ctx) site;
+    Option.iter (write_site_kept ctx) site;
     if counted then begin
-      if (match site with Some e -> site_holds ctx e | None -> false) then text_shared ctx;
+      if (match site with Some w -> write_site_holds ctx w | None -> false) then text_shared ctx;
       counted_written ctx place
     end
     else place_written ctx place
@@ -2251,25 +2260,27 @@ let combined ?(counted = false) ?(old_held = false) ctx place operator value_exp
   place_written ctx place
   end
 
-let appended_shape facts (e : expression) =
+type appended = Appended_value of expression | Appended_write
+
+let appended_shape facts (w : write) =
   let is_text binding right : bool =
     Program_facts.binding_kind facts binding = Some Value_kind.Text && Node_kinds.natural facts right = Some Value_kind.Text
   in
-  match e with
+  match w with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set;
              value = Binary { operator = Add; left = Name (_, Local { binding = read; _ }, _); right; _ } as site; _ }
-    when Binding.compare read binding = 0 && is_text binding right -> Some (site, right)
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; _ } when is_text binding right -> Some (e, right)
+    when Binding.compare read binding = 0 && is_text binding right -> Some (Appended_value site, right)
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; _ } when is_text binding right -> Some (Appended_write, right)
   | _ -> None
 
-let appended_site ctx (e : expression) =
+let appended_site ctx (w : write) =
   match ctx.shared.frees with
   | None -> None
   | Some frees -> (
-      match appended_shape ctx.shared.facts e with
-      | Some _ when String_counts.append_plan (counts ctx) e <> None -> None
+      match appended_shape ctx.shared.facts w with
+      | Some _ when String_counts.append_plan (counts ctx) w <> None -> None
       | Some (site, right) -> (
-          let n = Escapes.site_index frees.escapes site in
+          let n = match site with Appended_value e -> Escapes.site_index frees.escapes e | Appended_write -> Escapes.write_site_index frees.escapes w in
           copy_answered ctx "Escapes.site_index" (n <> None);
           match n with
           | Some n when List.mem n ctx.freeable_now -> Some (n, right)
@@ -2298,13 +2309,13 @@ let owner_given ctx binding right =
   local_get ctx fresh;
   place_written ctx place
 
-let counted_append ctx (e : expression) =
-  match String_counts.append_plan (counts ctx) e, appended_shape ctx.shared.facts e, e with
+let counted_append ctx (w : write) =
+  match String_counts.append_plan (counts ctx) w, appended_shape ctx.shared.facts w, w with
   | Some { in_place = true; _ }, Some (_, right), Assign { target = To_name (_, slot, _); _ } -> Some (place_of_binding ctx (slot_binding slot), right)
   | _ -> None
 
-let statement_expression ctx (e : expression) =
-  match counted_append ctx e with
+let statement_write ctx (w : write) =
+  match counted_append ctx w with
   | Some (place, right) ->
       place_read ctx place;
       known ctx ~kind:Value_kind.Text right;
@@ -2312,7 +2323,7 @@ let statement_expression ctx (e : expression) =
       frees_call ctx Frees_runtime.append_routine;
       place_written ctx place
   | None ->
-  match appended_site ctx e, e with
+  match appended_site ctx w, w with
   | Some (n, right), Assign { target = To_name (_, slot, _); _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
       let site_slot = site_local ctx.slots ctx n in
@@ -2323,7 +2334,7 @@ let statement_expression ctx (e : expression) =
       add ctx (Wasm_instr.Local_tee (Local_index.of_int site_slot));
       place_written ctx place
   | _ ->
-  match e with
+  match w with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; _ } when Value_records.is_flat_binding ctx.shared.values binding ->
       slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) right) (flat_slots ctx binding)
   | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when scalar_slot ctx slot <> None ->
@@ -2338,18 +2349,22 @@ let statement_expression ctx (e : expression) =
           if is_counted_place ctx (slot_binding slot) place then counted_written ctx place else place_written ctx place
       | Combine op ->
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-          let old_held = String_counts.is_target_read_held (counts ctx) e in
-          combined ~counted:(is_counted_place ctx (slot_binding slot) place) ~old_held ctx place op right ~site:(Some e) ~position ~is_wanted
+          let old_held = String_counts.is_target_read_held (counts ctx) w in
+          combined ~counted:(is_counted_place ctx (slot_binding slot) place) ~old_held ctx place op right ~site:(Some w) ~position ~is_wanted
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer, position))
         ~site:None ~position ~is_wanted:is_stepped_trap
-  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
-      printed ctx arguments
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
     when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
-      inline_stored ctx ~store:e ~receiver ~key ~stored ~position
+      inline_stored ctx ~store:w ~receiver ~key ~stored ~position
+  | _ -> ( match write_value ctx w with Some _ -> add ctx Wasm_instr.Drop | None -> ())
+
+let statement_expression ctx (e : expression) =
+  match e with
+  | Call { callee; arguments; _ } when Ast.is_print_line callee ->
+      printed ctx arguments
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Value_records.is_flat_result ctx.shared.values binding ->
       ignore (flat_lowered ctx ~kind:(Option.get (Program_facts.result_kind ctx.shared.facts binding)) e)
   | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
@@ -2370,21 +2385,20 @@ let with_frees ctx (s : statement) lower =
       copy_answered ctx "Liveness.freeable_after" (freeable <> []);
       let freed =
         List.filter_map
-          (fun (e, is_freeable) ->
+          (fun (n, is_freeable) ->
             if not is_freeable then None
             else
-              match Escapes.site_index frees.escapes e, Escapes.site_at frees.escapes e with
-              | Some n, Some site
-                when not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n || Owned_frees.is_owner_held frees.owned n
-                          || String_counts.is_taken frees.counts n) ->
-                  Some (n, site.form)
-              | _ -> None)
+              let site = Escapes.site_of_index frees.escapes n in
+              if not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n || Owned_frees.is_owner_held frees.owned n
+                      || String_counts.is_taken frees.counts n)
+              then Some (n, site.form)
+              else None)
           freeable
       in
       if freed = [] then lower ()
       else begin
         ctx.freeable_now <- Long_lists.map fst freed;
-        let appended = match s with Expression e -> Option.map fst (appended_site ctx e) | _ -> None in
+        let appended = match s with Effect w -> Option.map fst (appended_site ctx w) | _ -> None in
         let freed = List.filter (fun (n, _) -> Some n <> appended) freed in
         ctx.moved <- Long_lists.map fst freed;
         lower ();
@@ -2480,7 +2494,8 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
 
 and plain_statement ctx (s : statement) =
   match s with
-  | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e; counters_stepped ctx e)
+  | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e)
+  | Effect w -> with_frees ctx s (fun () -> statement_write ctx w; counters_stepped ctx w)
   | Declare (_, declarators) ->
       with_frees ctx s @@ fun () ->
       List.iter
@@ -2501,7 +2516,7 @@ and plain_statement ctx (s : statement) =
           | _ -> invalid_arg "Lower: a declaration Lower_refusals refuses")
         declarators
   | Function_declaration _ -> ()
-  | If (test, Expression (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
+  | If (test, Effect (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
     when If_conversion.planned_step ctx.shared.facts ~constant_kind:(constant_kind ctx)
            ~is_target_local:(fun b -> not (is_global_binding ctx b)) s
          = Test_added ->
@@ -2735,7 +2750,7 @@ and switched ctx discriminant cases =
 
 and loop ctx s ~labels ~test_first ~body ~update ~test_after =
   let pass_proved = match ctx.shared.frees with Some frees -> Pass_reset.is_proved frees.passes s | None -> false in
-  match if Program_facts.Node_table.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ~lays_out:Item_layout.is_laid_out ctx.shared.facts s else None with
+  match if Loop_spans.Access_table.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ~lays_out:Item_layout.is_laid_out ctx.shared.facts s else None with
   | None -> loop_placed ctx s ~labels ~test_first ~body ~update ~test_after
   | Some plan ->
       place_read ctx (place_of_binding ctx plan.index);
@@ -2762,18 +2777,18 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
           plan.arrays
       in
       List.iter
-        (fun ((access : expression), a) ->
+        (fun ((access : Loop_spans.access), a) ->
           let local = snd (List.find (fun (b, _) -> Binding.compare a b = 0) items) in
-          match Program_facts.Node_table.find_opt ctx.proved_items access with
+          match Loop_spans.Access_table.find_opt ctx.proved_items access with
           | Some had when had <> local ->
-              let offset = match access with Index { position; _ } | Assign { position; _ } -> position.offset | _ -> -1 in
+              let offset = match access with Read (Index { position; _ }) -> position.offset | Store w -> (Ast_places.write_place w).offset | Read _ -> -1 in
               failwith (Printf.sprintf "kava bug: the proved access at byte %d is one node with two arrays" offset)
-          | Some _ | None -> Program_facts.Node_table.replace ctx.proved_items access local)
+          | Some _ | None -> Loop_spans.Access_table.replace ctx.proved_items access local)
         plan.accesses;
       Trap_census.copy_entered ctx.shared.census;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
       Trap_census.copy_left ctx.shared.census;
-      Program_facts.Node_table.reset ctx.proved_items;
+      Loop_spans.Access_table.reset ctx.proved_items;
       Code.else_ ctx.code label;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
       Code.end_ ctx.code label
@@ -2789,7 +2804,12 @@ and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code continue_label;
-  Option.iter (fun u -> statement_expression ctx u; temporaries_dropped ctx; counters_stepped ctx u) update;
+  Option.iter
+    (fun (u : loop_update) ->
+      match u with
+      | Stepped_by w -> statement_write ctx w; temporaries_dropped ctx; counters_stepped ctx w
+      | Evaluated e -> statement_expression ctx e; temporaries_dropped ctx)
+    update;
   pass_ended ctx mark;
   (match test_after with
    | Some test -> tested ctx test; temporaries_dropped ctx; Code.br_if ctx.code top
@@ -2833,10 +2853,10 @@ and counters_entered ctx s =
     (Wrapped_remainders.loop_counters ctx.shared.wrapped s);
   before
 
-and counters_stepped ctx e =
+and counters_stepped ctx (w : write) =
   List.iter
     (fun (c : counter) ->
-      if c.step == e then begin
+      if c.step == w then begin
         add ctx (Wasm_instr.I64_const 0L);
         local_get ctx c.remainder;
         add ctx (Wasm_instr.I64_const 1L);
@@ -2879,7 +2899,7 @@ let finished ctx ~parameters =
 let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = Constant_bindings.carried_table (); proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
+    return_to = Function_end; constants = Constant_bindings.carried_table (); proved_items = Loop_spans.Access_table.create 4; unrolled_copies = 0;
     flat = B.create 4; flat_result; counters = []; owner_scopes = [ [] ]; temporaries = []; copy_depth = 0; walk_holds = Walk_holds.create (); inline_context = Inlining.Cold }
 
 let slots_made ctx ~owner =
@@ -2892,7 +2912,7 @@ let slots_made ctx ~owner =
 
 let start shared (program : program) =
   let ctx = context shared ~is_start:true ~result:None ~next_local:0 in
-  if Program_facts.Node_table.length shared.trapped_appends > 0 then begin
+  if Program_facts.Write_table.length shared.trapped_appends > 0 then begin
     shared.frame_flag <- Some (first_program_global + shared.global_count);
     shared.global_kinds <- Value_kind.Boolean :: shared.global_kinds;
     shared.global_count <- shared.global_count + 1

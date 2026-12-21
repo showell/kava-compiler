@@ -466,7 +466,7 @@ end)))))
 and format_cell (context : context) (id : int) (recurse : int) : formatted =
 (match (Heap_store.cell ((context).store) (id)) with
 | Heap.Fun (closure) -> (begin
-let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun_ in
+let ({ name; form; _ } : Ast.js_function_definition) = (closure : Heap.closure).fun_ in
 (if ((form) = (Ast.Makes_instances)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a class"))))
 end)

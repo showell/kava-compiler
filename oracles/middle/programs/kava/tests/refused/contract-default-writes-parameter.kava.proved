@@ -1,2 +1,2 @@
 kava-proved 1
-refused	defaults	5	20	defaults: `m`'s parameter `g` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call
+refused	one-effect	5	25	`n = -1` is an assignment inside an expression: write it as a statement of its own, then use what it sets

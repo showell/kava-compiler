@@ -10,7 +10,7 @@ type t = {
   bound : bound;
   limit : expression;
   direction : direction;
-  step : expression;
+  step : write;
   walked : statement list;
 }
 
@@ -20,9 +20,9 @@ let named (e : expression) = match e with Name (_, Local { binding; _ }, _) -> S
 
 let is_index i e : bool = match named e with Some b -> same b i | None -> false
 
-let step_direction i (e : expression) : direction option =
+let step_direction i (w : write) : direction option =
   let unit_step = function Add -> Some Up | Subtract -> Some Down | _ -> None in
-  match e with
+  match w with
   | Update { target = To_name (_, Local { binding; _ }, _); step; _ } when same binding i -> Some (match step with Increment -> Up | Decrement -> Down)
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine op; value = Number (1.0, _, _); _ } when same binding i -> unit_step op
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { operator = op; left; right = Number (1.0, _, _); _ }; _ }
@@ -48,10 +48,10 @@ let of_loop (s : statement) : t option =
     | _ -> None
   in
   match s with
-  | For { test = Some (Binary { operator; left; right; _ } as test); update = Some update; body; _ } ->
-      made test operator left right update [ Expression test; Expression update; body ]
+  | For { test = Some (Binary { operator; left; right; _ } as test); update = Some (Stepped_by update); body; _ } ->
+      made test operator left right update [ Expression test; Effect update; body ]
   | While { test = Binary { operator; left; right; _ } as test; order = Test_first; body = Block_statement { statements; _ }; _ } -> (
       match List.rev statements with
-      | Expression step :: _ -> made test operator left right step (Expression test :: statements)
+      | Effect step :: _ -> made test operator left right step (Expression test :: statements)
       | [] | _ :: _ -> None)
   | _ -> None

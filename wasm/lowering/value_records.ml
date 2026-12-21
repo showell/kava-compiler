@@ -54,7 +54,7 @@ let set_key t fields =
 let node_position (e : expression) : Lexer.source_position option =
   match e with
   | Name (_, _, p) | Array_lit (_, p) -> Some p
-  | Unary { position; _ } | Binary { position; _ } | Assign { position; _ } | Update { position; _ } | Member { position; _ }
+  | Unary { position; _ } | Binary { position; _ } | Member { position; _ }
   | Index { position; _ } | Call { position; _ } ->
       Some position
   | _ -> None
@@ -90,7 +90,7 @@ let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object fie
 
 let placed w (e : expression) place =
   match e with
-  | Object_lit _ | Name (_, Local _, _) | Member _ | Index _ | Call _ | Conditional _ | Assign _ -> Nodes.replace w.w.places e place
+  | Object_lit _ | Name (_, Local _, _) | Member _ | Index _ | Call _ | Conditional _ -> Nodes.replace w.w.places e place
   | _ -> ()
 
 let parameter_kind facts f i =
@@ -100,7 +100,7 @@ let parameter_kind facts f i =
 
 let record_candidate facts (e : expression) : Value_kind.t option =
   match e with
-  | Name (_, Local _, _) | Index _ | Conditional _ | Assign { target = To_index _ | To_member _; operator = Set; _ } -> Node_kinds.natural facts e
+  | Name (_, Local _, _) | Index _ | Conditional _ -> Node_kinds.natural facts e
   | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object _) -> Node_kinds.natural facts e | _ -> None)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
   | _ -> None
@@ -151,21 +151,8 @@ let item_kind facts receiver =
 
 let expression_parts w (current : Binding.t option) (e : expression) =
   let facts = w.facts_w in
-  let receiver_written receiver =
-    match Node_kinds.natural facts receiver with
-    | Some (Value_kind.Object fields) -> referenced w (set_key w.w fields) "a field written"
-    | _ -> ()
-  in
   ignore current;
   match e with
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> placed w value (Bound binding)
-  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held_item (item_kind facts receiver))
-  | Assign { target = To_member (receiver, key); operator; value; _ } ->
-      receiver_written receiver;
-      if operator = Set then
-        placed w value
-          (Held (match Node_kinds.natural facts receiver with Some (Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape | _ -> None))
-  | Update { target = To_member (receiver, _); _ } -> receiver_written receiver
   | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ Single pushed ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
       placed w pushed (Held_item (item_kind facts receiver))
@@ -183,13 +170,35 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
   | _ -> ()
 
+let write_parts w (wr : write) =
+  let facts = w.facts_w in
+  let receiver_written receiver =
+    match Node_kinds.natural facts receiver with
+    | Some (Value_kind.Object fields) -> referenced w (set_key w.w fields) "a field written"
+    | _ -> ()
+  in
+  match wr with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> placed w value (Bound binding)
+  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held_item (item_kind facts receiver))
+  | Assign { target = To_member (receiver, key); operator; value; _ } ->
+      receiver_written receiver;
+      if operator = Set then
+        placed w value
+          (Held (match Node_kinds.natural facts receiver with Some (Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape | _ -> None))
+  | Update { target = To_member (receiver, _); _ } -> receiver_written receiver
+  | _ -> ()
+
 let array_allowed w (e : expression) = Nodes.replace w.w.arrays_ok e ()
+
+let write_array_uses w (wr : write) =
+  match wr with
+  | Assign { target = To_index { receiver; _ }; value; _ } -> array_allowed w receiver; array_allowed w value
+  | Assign { target = To_name _ | To_member _; value; _ } -> array_allowed w value
+  | _ -> ()
 
 let array_uses w (e : expression) =
   match e with
   | Index { receiver; _ } -> array_allowed w receiver
-  | Assign { target = To_index { receiver; _ }; value; _ } -> array_allowed w receiver; array_allowed w value
-  | Assign { target = To_name _ | To_member _; value; _ } -> array_allowed w value
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } -> array_allowed w receiver; array_allowed w pushed
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single _; Single _ ]; _ } -> array_allowed w receiver
   | Member { receiver; key = "length"; _ } -> array_allowed w receiver
@@ -209,7 +218,7 @@ let array_candidate facts (e : expression) : Value_kind.t option =
       match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> Node_kinds.natural facts e | _ -> None)
   | _ -> None
 
-let whole_statement w (e : expression) = match e with Assign _ | Call _ -> placed w e Whole_statement | _ -> ()
+let whole_statement w (e : expression) = match e with Call _ -> placed w e Whole_statement | _ -> ()
 
 let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
@@ -227,7 +236,7 @@ let statement_parts w (current : Binding.t option) (s : statement) =
           | _ -> ())
         declarators
   | Expression e -> whole_statement w e
-  | For { update = Some e; _ } -> whole_statement w e
+  | For { update = Some (Evaluated e); _ } -> whole_statement w e
   | Return e -> Option.iter (fun f -> placed w e (Returned f)) current
   | For_of { pattern; iterable; _ } ->
       let is_array_name : bool =
@@ -247,6 +256,12 @@ let visit w current (node : Tree_nodes.node) =
   match node with
   | Tree_nodes.A_statement s -> statement_parts w current s
   | Tree_nodes.A_pattern _ -> ()
+  | Tree_nodes.A_write wr ->
+      w.near <- Some (Ast_places.write_place wr);
+      write_array_uses w wr;
+      let kind = Node_kinds.written_kind w.facts_w wr in
+      if is_record kind then kind_noted w kind;
+      write_parts w wr
   | Tree_nodes.An_expression e ->
       (match node_position e with Some p -> w.near <- Some p | None -> ());
       array_uses w e;
@@ -256,10 +271,6 @@ let visit w current (node : Tree_nodes.node) =
            (match e with
             | Array_lit (items, _) when List.exists (function Spread _ -> true | Single _ -> false) items -> array_uninlined w e "a literal with a spread"
             | _ -> ())
-       | _ -> ());
-      (match e with
-       | Assign { target = To_index { receiver; _ }; operator = Set; _ } when Nodes.find_opt w.w.places e <> Some Whole_statement ->
-           array_uninlined w receiver "a store used as a value"
        | _ -> ());
       let kind = kind_of_walk w.w w.facts_w e in
       if is_record kind then begin

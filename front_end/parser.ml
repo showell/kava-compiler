@@ -46,7 +46,7 @@ let assignment_operator (kind : Lexer.token_kind) : Ast.assignment_operator opti
 
 let node_span (first : state) (after : state) : Ast.span = { start_offset = (current_position first).offset; end_offset = consumed_end after }
 
-let binary_level parser (operators : operator_spelling list) operand : Ast.expression * state =
+let binary_level parser (operators : operator_spelling list) operand : Ast.js_expression * state =
   let rec more built state =
     let current = current_token state in
     match List.find_opt (fun spelled -> current.kind = Punct spelled.punct) operators with
@@ -59,7 +59,7 @@ let binary_level parser (operators : operator_spelling list) operand : Ast.expre
   more first after
 
 let check_power_operand ~start ~operand =
-  let is_literal : bool = match (operand : Ast.expression) with Number _ | Unary { operator = Negate; operand = Number _; _ } -> true | _ -> false in
+  let is_literal : bool = match (operand : Ast.js_expression) with Number _ | Unary { operator = Negate; operand = Number _; _ } -> true | _ -> false in
   let rec past_signs state = if is_punct state "(" || is_punct state "-" then past_signs (next_state state) else state in
   let state = past_signs start in
   match (current_token state).kind with
@@ -67,7 +67,7 @@ let check_power_operand ~start ~operand =
     refuse_here state ("`**` takes a whole number spelled as an integer: write `" ^ Number_text.number_text number ^ "`, with no decimal point or exponent")
   | _ -> ()
 
-let assignment_target (tree : Ast.expression) position : Ast.target =
+let assignment_target (tree : Ast.js_expression) position : Ast.js_target =
   let refuse why = raise (Fault (fault_at position why)) in
   match tree with
   | Name (text, slot, name_position) -> To_name (text, slot, name_position)
@@ -77,7 +77,7 @@ let assignment_target (tree : Ast.expression) position : Ast.target =
   | Chain _ -> refuse "SyntaxError: Invalid left-hand side in assignment"
   | _ -> refuse "this can't be assigned to"
 
-let target_here parser ~tree ~position : Ast.target =
+let target_here parser ~tree ~position : Ast.js_target =
   let target = assignment_target tree position in
   let refuse why = raise (Fault (fault_at position why)) in
   match target with
@@ -88,14 +88,14 @@ let target_here parser ~tree ~position : Ast.target =
     else target
   | To_member _ | To_index _ -> target
 
-let with_name_given (tree : Ast.expression) name : Ast.expression =
+let with_name_given (tree : Ast.js_expression) name : Ast.js_expression =
   match tree with
   | Function ({ name = None; _ } as definition) -> Function { definition with name = Some name }
   | _ -> tree
 
-let with_pattern_name (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
+let with_pattern_name (tree : Ast.js_expression) (bound : Ast.js_pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
 
-let is_leaf (bound : Ast.pattern) : bool = match bound with Leaf _ -> true | _ -> false
+let is_leaf (bound : Ast.js_pattern) : bool = match bound with Leaf _ -> true | _ -> false
 
 let desugared_functions = 2
 
@@ -130,7 +130,7 @@ let method_key parser : string =
   | Text _ | Number _ -> refuse Named_by_literal
   | other -> refuse_here parser ("expected a method's name, found " ^ token_text other)
 
-let this_expression parser : Ast.expression * state =
+let this_expression parser : Ast.js_expression * state =
   let this = Ast.Name ("this", Unresolved, current_position parser) in
   let after = next_state parser in
   match parser.receiver with
@@ -139,7 +139,7 @@ let this_expression parser : Ast.expression * state =
   | In_static -> class_refusal_here parser This_in_static
   | Outside_class_members -> class_refusal_here parser This_outside
 
-let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_desugaring.parsed_class) : Ast.expression * state =
+let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_desugaring.parsed_class) : Ast.js_expression * state =
   let site = current_position parser in
   let method_name, after = or_fault (property_name (next_state (next_state parser))) in
   if Class_desugaring.String_set.mem method_name parent.methods then
@@ -148,7 +148,7 @@ let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_d
     (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site ~span, { after with receiver = In_method named })
   else class_refusal_here parser (Super_method_unknown method_name)
 
-let member_read parser ~receiver ~key ~position ~span : Ast.expression =
+let member_read parser ~receiver ~key ~position ~span : Ast.js_expression =
   let static_name =
     match receiver with
     | Ast.Name (class_name, _, _) when is_class_name parser class_name -> (
@@ -159,7 +159,7 @@ let member_read parser ~receiver ~key ~position ~span : Ast.expression =
   in
   match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member { receiver; key; position; span }
 
-let jump parser jumping : Ast.statement * state =
+let jump parser jumping : Ast.js_statement * state =
   let onward = next_state parser in
   let found = current_token onward in
   let label, after =
@@ -181,9 +181,9 @@ let jump parser jumping : Ast.statement * state =
   let jumped = match jumping with Breaking -> Ast.Break numbered | Continuing -> Ast.Continue numbered in
   (jumped, ended)
 
-let rec statement parser : Ast.statement * state = nested parser statement_form
+let rec statement parser : Ast.js_statement * state = nested parser statement_form
 
-and statement_form parser : Ast.statement * state =
+and statement_form parser : Ast.js_statement * state =
   if is_word parser "class" then class_declaration parser
   else begin
     or_fault (refuse_unsupported_word parser);
@@ -227,10 +227,10 @@ and statement_form parser : Ast.statement * state =
     | Name "continue" -> jump parser Continuing
     | _ ->
       let value, after = expression parser in
-      (Ast.Expression value, or_fault (end_of_statement after))
+      (Ast.js_statement_made value, or_fault (end_of_statement after))
   end
 
-and statements_until parser ~closes ~unended : Ast.statement list * state =
+and statements_until parser ~closes ~unended : Ast.js_statement list * state =
   let rec more parser listed =
     if closes parser then (List.rev listed, parser)
     else if is_end parser then refuse_here parser unended
@@ -240,26 +240,26 @@ and statements_until parser ~closes ~unended : Ast.statement list * state =
   in
   more parser []
 
-and block parser : Ast.block * state =
+and block parser : Ast.js_block * state =
   let functions_before = parser.functions in
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
   let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
   ({ statements = statements; scope; captures = capture_since closing functions_before }, { (next_state closing) with classes = parser.classes })
 
-and body_statement parser : Ast.statement * state =
+and body_statement parser : Ast.js_statement * state =
   if is_word parser "let" || is_word parser "const" || is_word parser "class" then
     refuse_here parser "SyntaxError: Lexical declaration cannot appear in a single-statement context"
   else if is_word parser "function" then
     refuse_here parser "unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)"
   else statement parser
 
-and parenthesized parser : Ast.expression * state =
+and parenthesized parser : Ast.js_expression * state =
   let opened = or_fault (expect_punct parser "(") in
   let test, after = expression opened in
   (test, or_fault (expect_punct after ")"))
 
-and class_declaration parser : Ast.statement * state =
+and class_declaration parser : Ast.js_statement * state =
   let site = current_position parser in
   let named = next_state parser in
   let name =
@@ -321,21 +321,21 @@ and class_body parser parent : Class_desugaring.class_body * state =
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
 
-and function_body parser ~name ~parameters ~position ~functions_before : Ast.function_definition * state =
+and function_body parser ~name ~parameters ~position ~functions_before : Ast.js_function_definition * state =
   let body, after = block { parser with enclosing = [] } in
   let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
-  let definition : Ast.function_definition =
+  let definition : Ast.js_function_definition =
     { name = name; parameters = parameters; locals; base = Binding.unminted;
       statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
       position = position; number = after.next_number }
   in
   (definition, { after with functions = after.functions + 1; next_number = after.next_number + 1; enclosing = parser.enclosing })
 
-and parameter_list parser : Ast.parameters * state =
+and parameter_list parser : Ast.js_parameters * state =
   let rec more state ~names ~seen ~items ~rest ~plain =
     if is_punct state ")" then
       let binding = if plain then Ast.Plain else Ast.Patterned { items = List.rev items; rest } in
-      (({ names = List.rev names; binding } : Ast.parameters), next_state state)
+      (({ names = List.rev names; binding } : Ast.js_parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
@@ -351,28 +351,28 @@ and parameter_list parser : Ast.parameters * state =
       else
         let default, after_default = default_after after_pattern bound in
         let plain = plain && match (bound, default) with Leaf _, None -> true | _ -> false in
-        let item : Ast.defaulted_pattern = { pattern = bound; default } in
+        let item : Ast.js_defaulted_pattern = { pattern = bound; default } in
         more (or_fault (after_part after_default ")" "the parameters")) ~names ~seen ~items:(item :: items) ~rest ~plain
     end
   in
   more (or_fault (expect_punct parser "(")) ~names:[] ~seen:Name_set.empty ~items:[] ~rest:None ~plain:true
 
-and default_after parser bound : Ast.expression option * state =
+and default_after parser bound : Ast.js_expression option * state =
   if is_punct parser "=" then
     let value, after = assignment (next_state parser) in
     (Some (with_pattern_name value bound), after)
   else (None, parser)
 
-and assignment parser : Ast.expression * state = nested parser assignment_form
+and assignment parser : Ast.js_expression * state = nested parser assignment_form
 
-and assignment_form parser : Ast.expression * state =
+and assignment_form parser : Ast.js_expression * state =
   if is_arrow_start parser then arrow parser
   else if is_pattern_assignment parser then begin
     let site = current_position parser in
     let bound, after_pattern = pattern parser Assigning in
     let onward = or_fault (expect_punct after_pattern "=") in
     let value, after = assignment onward in
-    (Ast.Destructure (bound, value, site), after)
+    (Ast.Written (Ast.Nested (Ast.Destructure (bound, value, site))), after)
   end
   else
     let site = current_position parser in
@@ -384,16 +384,16 @@ and assignment_form parser : Ast.expression * state =
       let target = target_here after_left ~tree:left ~position:site in
       let value, after = assignment (next_state after_left) in
       let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
-      (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position; span = node_span parser after }, after)
+      (Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position; span = node_span parser after })), after)
 
-and arrow parser : Ast.expression * state =
+and arrow parser : Ast.js_expression * state =
   let site = current_position parser in
   let functions_before = parser.functions in
   let parameters, after_parameters =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ names = [ { name; position = site } ]; binding = Ast.Plain } : Ast.parameters), after)
+      (({ names = [ { name; position = site } ]; binding = Ast.Plain } : Ast.js_parameters), after)
     | _ -> parameter_list parser
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
@@ -402,14 +402,14 @@ and arrow parser : Ast.expression * state =
     (Ast.Function definition, after)
   else
     let value, after = assignment onward in
-    let definition : Ast.function_definition =
+    let definition : Ast.js_function_definition =
       { name = None; parameters = parameters; locals = Ast.parameter_names parameters; base = Binding.unminted;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
         position = site; number = after.next_number }
     in
     (Ast.Function definition, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 
-and conditional parser : Ast.expression * state =
+and conditional parser : Ast.js_expression * state =
   let test, after_test = logical_or parser in
   if is_punct after_test "?" then
     let yes, after_yes = assignment (next_state after_test) in
@@ -418,7 +418,7 @@ and conditional parser : Ast.expression * state =
     (Ast.Conditional (test, yes, no), after)
   else (test, after_test)
 
-and logical_or parser : Ast.expression * state =
+and logical_or parser : Ast.js_expression * state =
   let rec more built state =
     let operator = if is_punct state "||" then Some Ast.Or else if is_punct state "??" then Some Ast.Nullish else None in
     match operator with
@@ -430,7 +430,7 @@ and logical_or parser : Ast.expression * state =
   let first, after = logical_and parser in
   more first after
 
-and logical_and parser : Ast.expression * state =
+and logical_and parser : Ast.js_expression * state =
   let rec more built state =
     if is_punct state "&&" then
       let right, after = bitwise_or (next_state state) in
@@ -446,12 +446,12 @@ and bitwise_exclusive_or parser = binary_level parser [ { punct = "^"; operator 
 
 and bitwise_and parser = binary_level parser [ { punct = "&"; operator = Bit_and } ] equality
 
-and equality parser : Ast.expression * state =
+and equality parser : Ast.js_expression * state =
   let tree, after = binary_level parser [ { punct = "==="; operator = Strict_equal }; { punct = "!=="; operator = Strict_not_equal } ] relational in
   or_fault (refuse_operator after ([ "=="; "!=" ]) "unsupported: loose equality, use `===` or `!==`");
   (tree, after)
 
-and relational parser : Ast.expression * state =
+and relational parser : Ast.js_expression * state =
   let operators =
     [ { punct = "<"; operator = Ast.Less }; { punct = "<="; operator = Less_or_equal }; { punct = ">"; operator = Greater }; { punct = ">="; operator = Greater_or_equal } ]
   in
@@ -475,7 +475,7 @@ and additive parser = binary_level parser [ { punct = "+"; operator = Add }; { p
 and multiplicative parser =
   binary_level parser [ { punct = "*"; operator = Multiply }; { punct = "/"; operator = Divide }; { punct = "%"; operator = Remainder } ] exponent
 
-and exponent parser : Ast.expression * state =
+and exponent parser : Ast.js_expression * state =
   let base, after_base = unary parser in
   if is_punct after_base "**" then begin
     let site = current_position after_base in
@@ -487,7 +487,7 @@ and exponent parser : Ast.expression * state =
   end
   else (base, after_base)
 
-and unary parser : Ast.expression * state =
+and unary parser : Ast.js_expression * state =
   let site = current_position parser in
   let prefix =
     match (current_token parser).kind with
@@ -507,10 +507,10 @@ and unary parser : Ast.expression * state =
   | Some (Prefixed step) ->
     let operand, after = nested (next_state parser) unary in
     let target = target_here after ~tree:operand ~position:site in
-    (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site; span = node_span parser after }, after)
+    (Ast.Written (Ast.Nested (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site; span = node_span parser after })), after)
   | None -> postfix parser
 
-and postfix parser : Ast.expression * state =
+and postfix parser : Ast.js_expression * state =
   let site = current_position parser in
   let tree, after = call_or_member parser in
   let current = current_token after in
@@ -523,10 +523,10 @@ and postfix parser : Ast.expression * state =
   match step with
   | Some step ->
     let target = target_here after ~tree ~position:site in
-    (Ast.Update { target; step; fixity = Postfix; position = site; operator_position = current.position; span = node_span parser (next_state after) }, next_state after)
+    (Ast.Written (Ast.Nested (Ast.Update { target; step; fixity = Postfix; position = site; operator_position = current.position; span = node_span parser (next_state after) })), next_state after)
   | None -> (tree, after)
 
-and call_or_member parser : Ast.expression * state =
+and call_or_member parser : Ast.js_expression * state =
   let rec more built state ~optional =
     let current = current_token state in
     let site = current.position in
@@ -561,7 +561,7 @@ and call_or_member parser : Ast.expression * state =
 
 and arguments parser = expression_list (next_state parser) ~close:")" ~what:"an argument"
 
-and expression_list parser ~close ~what : Ast.element list * state =
+and expression_list parser ~close ~what : Ast.js_element list * state =
   let rec more state items =
     if is_punct state close then (List.rev items, next_state state)
     else begin
@@ -576,11 +576,11 @@ and expression_list parser ~close ~what : Ast.element list * state =
   in
   more parser []
 
-and expression parser : Ast.expression * state =
+and expression parser : Ast.js_expression * state =
   let tree, after = assignment parser in
   if is_punct after "," then refuse_here after "unsupported: the comma operator" else (tree, after)
 
-and primary parser : Ast.expression * state =
+and primary parser : Ast.js_expression * state =
   or_fault (refuse_unsupported_word parser);
   let current = current_token parser in
   let site = current.position in
@@ -618,7 +618,7 @@ and primary parser : Ast.expression * state =
   | Punct "@" -> refuse_here parser "unsupported: decorators"
   | other -> refuse_here parser ("expected an expression, found " ^ token_text other)
 
-and function_declaration parser : Ast.statement * state =
+and function_declaration parser : Ast.js_statement * state =
   let site = current_position parser in
   let onward = next_state parser in
   let name, after_name =
@@ -629,17 +629,17 @@ and function_declaration parser : Ast.statement * state =
   let definition, after = function_rest after_name ~receiver:parser.receiver ~name:(Some name) ~position:site in
   (Ast.Function_declaration { definition = { definition with name }; slot = Unresolved }, after)
 
-and function_expression parser site : Ast.expression * state =
+and function_expression parser site : Ast.js_expression * state =
   let name, after_name = function_name parser in
   let definition, after = function_rest after_name ~receiver:parser.receiver ~name ~position:site in
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
     let desugared_site = { site with origin = Desugared } in
-    let self : Ast.declarator =
+    let self : Ast.js_declarator =
       { pattern = Leaf (To_name (name, Unresolved, desugared_site)); init = Some (Function definition); position = site }
     in
-    let wrapper : Ast.function_definition =
+    let wrapper : Ast.js_function_definition =
       { name = None; parameters = { names = []; binding = Plain }; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; form = Ordinary; position = desugared_site; number = after.next_number }
@@ -655,12 +655,12 @@ and function_name parser : string option * state =
       (Some name, after)
     | _ -> (None, parser)
 
-and function_rest parser ~receiver ~name ~position : Ast.function_definition * state =
+and function_rest parser ~receiver ~name ~position : Ast.js_function_definition * state =
   let parameters, after_parameters = parameter_list { parser with receiver = Outside_class_members } in
   let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:parser.functions in
   (definition, { after with receiver })
 
-and new_callee parser : Ast.expression * state =
+and new_callee parser : Ast.js_expression * state =
   let rec more built state =
     let current = current_token state in
     let site = current.position in
@@ -677,7 +677,7 @@ and new_callee parser : Ast.expression * state =
   let first, after = primary parser in
   more first after
 
-and object_rest parser site : Ast.expression * state =
+and object_rest parser site : Ast.js_expression * state =
   let rec more state parts =
     if is_punct state "}" then (Ast.Object_lit (List.rev parts, site), next_state state)
     else
@@ -693,7 +693,7 @@ and object_rest parser site : Ast.expression * state =
   in
   more parser []
 
-and property parser : Ast.property * state =
+and property parser : Ast.js_property * state =
   let current = current_token parser in
   let site = current.position in
   let next = (next_token parser).kind in
@@ -723,7 +723,7 @@ and property parser : Ast.property * state =
       else ({ key = text; value = Ast.Name (text, Unresolved, site) }, after_key)
     | _ -> or_fault (refusal_here after_key Colon_expected)
 
-and super_expression parser : Ast.expression * state =
+and super_expression parser : Ast.js_expression * state =
   let after = next_state parser in
   let refuse refusal = class_refusal_here parser refusal in
   match parser.receiver with
@@ -738,7 +738,7 @@ and super_expression parser : Ast.expression * state =
   | In_static -> refuse Super_in_static
   | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_class_members -> refuse Super_unexpected
 
-and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression * state =
+and super_call parser (parent : Class_desugaring.parsed_class) : Ast.js_expression * state =
   let site = current_position parser in
   let given, after = arguments (next_state parser) in
   let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
@@ -749,7 +749,7 @@ and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression 
     let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, desugared_site) in
     (Ast.Call { callee = construct; arguments = Ast.Single this :: given; position = site; span = node_span parser after }, { after with receiver = Constructing { made with super_called = true } })
 
-and template_rest parser ~head ~substitution_place : Ast.expression * state =
+and template_rest parser ~head ~substitution_place : Ast.js_expression * state =
   let rec more state ~texts ~parts ~places =
     let part, after = expression state in
     let closing = current_token after in
@@ -762,7 +762,7 @@ and template_rest parser ~head ~substitution_place : Ast.expression * state =
   in
   more parser ~texts:[ head ] ~parts:[] ~places:[ substitution_place ]
 
-and pattern parser mode : Ast.pattern * state =
+and pattern parser mode : Ast.js_pattern * state =
   if is_punct parser "[" then nested (next_state parser) (fun inside -> array_pattern inside mode)
   else if is_punct parser "{" then nested (next_state parser) (fun inside -> object_pattern inside mode)
   else
@@ -775,7 +775,7 @@ and pattern parser mode : Ast.pattern * state =
       let tree, after = call_or_member parser in
       (Ast.Leaf (target_here after ~tree ~position:site), after)
 
-and array_pattern parser mode : Ast.pattern * state =
+and array_pattern parser mode : Ast.js_pattern * state =
   let rec more state items ~rest =
     if is_punct state "]" then (Ast.Array_pattern (List.rev items, rest), next_state state)
     else if is_punct state "," then more (next_state state) (Ast.Hole :: items) ~rest
@@ -791,7 +791,7 @@ and array_pattern parser mode : Ast.pattern * state =
   in
   more parser [] ~rest:None
 
-and object_pattern parser mode : Ast.pattern * state =
+and object_pattern parser mode : Ast.js_pattern * state =
   let rec more state properties ~rest =
     if is_punct state "}" then (Ast.Object_pattern (List.rev properties, rest), next_state state)
     else if is_punct state "..." then begin
@@ -821,17 +821,17 @@ and object_pattern parser mode : Ast.pattern * state =
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in
       let default, after_default = default_after after_pattern bound in
-      let property : Ast.property_pattern = { key = key; value = { pattern = bound; default } } in
+      let property : Ast.js_property_pattern = { key = key; value = { pattern = bound; default } } in
       more (or_fault (after_part after_default "}" "an object pattern")) (property :: properties) ~rest
     end
   in
   more parser [] ~rest:None
 
-and declaration parser binding : Ast.statement * state =
+and declaration parser binding : Ast.js_statement * state =
   let declared, after = declarators (next_state parser) binding in
   (Ast.Declare (binding, declared), or_fault (end_of_statement after))
 
-and declarators parser binding : Ast.declarator list * state =
+and declarators parser binding : Ast.js_declarator list * state =
   let rec more parser declared =
     let site = current_position parser in
     let bound, after_pattern = pattern parser Declaring in
@@ -848,7 +848,7 @@ and declarators parser binding : Ast.declarator list * state =
   in
   more parser []
 
-and if_statement parser : Ast.statement * state =
+and if_statement parser : Ast.js_statement * state =
   let test, closed = parenthesized (next_state parser) in
   let yes, after_yes = body_statement closed in
   if is_word after_yes "else" then
@@ -856,7 +856,7 @@ and if_statement parser : Ast.statement * state =
     (Ast.If (test, yes, no), after)
   else (Ast.If (test, yes, Ast.Empty), after_yes)
 
-and labelled_statement parser name : Ast.statement * state =
+and labelled_statement parser name : Ast.js_statement * state =
   if List.mem (Loop_label name) parser.enclosing || List.mem (Block_label name) parser.enclosing then
     refuse_here parser ("SyntaxError: Label '" ^ name ^ "' has already been declared");
   let after_colon = next_state (next_state parser) in
@@ -872,7 +872,7 @@ and labelled_statement parser name : Ast.statement * state =
   in
   (labelled, state_outside ~inner:after ~outer:parser)
 
-and loop_statement parser : Ast.statement * state =
+and loop_statement parser : Ast.js_statement * state =
   let functions_before = parser.functions in
   let onward = or_fault (expect_punct (next_state parser) "(") in
   let binding = if is_word onward "let" then Some Ast.Let else if is_word onward "const" then Some Ast.Const else None in
@@ -889,7 +889,7 @@ and loop_statement parser : Ast.statement * state =
       | None when is_punct onward ";" -> (Ast.Empty, onward)
       | None ->
         let value, after = expression onward in
-        (Ast.Expression value, after)
+        (Ast.js_statement_made value, after)
     in
     let past_init = or_fault (expect_punct after_init ";") in
     let test, after_test =
@@ -903,19 +903,19 @@ and loop_statement parser : Ast.statement * state =
       if is_punct past_test ")" then (None, past_test)
       else
         let value, after = expression past_test in
-        (Some value, after)
+        (Some (Ast.js_update_made value), after)
     in
     let closed = or_fault (expect_punct after_update ")") in
     let body, after_body = body_statement (state_inside closed Looping) in
     let after = state_outside ~inner:after_body ~outer:closed in
     let names = or_fault (Scope_layout.scope_names [] ([ init ])) in
-    let loop : Ast.for_loop =
+    let loop : Ast.js_for_loop =
       { labels = []; names = names; base = Binding.unminted; init = init; test = test; update = update; body = body;
         captures = capture_since after functions_before }
     in
     (Ast.For loop, after)
 
-and iteration_rest parser binding : Ast.statement * state =
+and iteration_rest parser binding : Ast.js_statement * state =
   let site = current_position parser in
   let bound, after_pattern = pattern parser Declaring in
   let names = Ast.pattern_names bound in
@@ -926,13 +926,13 @@ and iteration_rest parser binding : Ast.statement * state =
   let body, after_body = body_statement (state_inside closed Looping) in
   let after = state_outside ~inner:after_body ~outer:closed in
   let capture = after_pattern.functions > parser.functions || capture_since after functions_before in
-  let loop : Ast.for_of_loop =
+  let loop : Ast.js_for_of_loop =
     { labels = []; binding = binding; pattern = bound; names = names; base = Binding.unminted; iterable = iterable;
       body = body; captures = capture; position = site }
   in
   (Ast.For_of loop, after)
 
-and switch_statement parser : Ast.statement * state =
+and switch_statement parser : Ast.js_statement * state =
   let functions_before = parser.functions in
   let discriminant, closed = parenthesized (next_state parser) in
   let opened = state_inside (or_fault (expect_punct closed "{")) Switching in
@@ -951,19 +951,19 @@ and switch_statement parser : Ast.statement * state =
         else refuse_here state ("expected `case`, `default` or `}` in a `switch`, found " ^ token_text (current_token state).kind)
       in
       let statements, after = statements_until after_test ~closes:case_ends ~unended:"a `switch` that never ends (expected `}`)" in
-      let case : Ast.case = { test = test; statements = statements } in
+      let case : Ast.js_case = { test = test; statements = statements } in
       let is_default : bool = Option.is_none test in
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in
-  let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
+  let statements = List.concat_map (fun (case : Ast.js_case) -> case.statements) cases in
   let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
-  let switched : Ast.switch_statement =
+  let switched : Ast.js_switch_statement =
     { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, { (state_outside ~inner:(next_state closing) ~outer:parser) with classes = parser.classes })
 
-and try_statement parser : Ast.statement * state =
+and try_statement parser : Ast.js_statement * state =
   let tried, after_block = block (next_state parser) in
   let handler, after_handler =
     if is_word after_block "catch" then
@@ -981,7 +981,7 @@ and try_statement parser : Ast.statement * state =
   | None, None -> refuse_here after "SyntaxError: Missing catch or finally after try"
   | _ -> (Ast.Try { block = tried; handler; finalizer }, after)
 
-and catch_clause parser : Ast.catch_clause * state =
+and catch_clause parser : Ast.js_catch_clause * state =
   let site = current_position parser in
   let functions_before = parser.functions in
   let onward = next_state parser in
@@ -995,19 +995,19 @@ and catch_clause parser : Ast.catch_clause * state =
     (match body.scope with
      | Some declared -> names |> List.iter (fun name -> if List.mem name declared.names then redeclared name)
      | None -> ());
-    let clause : Ast.catch_clause =
+    let clause : Ast.js_catch_clause =
       { bound = Some (bound, Ast.parsed_scope names); body = body; captures = capture_since after functions_before; position = site }
     in
     (clause, after)
   end
   else
     let body, after = block onward in
-    let clause : Ast.catch_clause =
+    let clause : Ast.js_catch_clause =
       { bound = None; body = body; captures = body.captures; position = site }
     in
     (clause, after)
 
-type parsed_program = { tree : Ast.program; classes : Class_desugaring.class_table; statement_starts : int list; function_count : int }
+type parsed_program = { tree : Ast.js_program; classes : Class_desugaring.class_table; statement_starts : int list; function_count : int }
 
 let program parser : parsed_program =
   let rec more parser started =
@@ -1028,4 +1028,4 @@ let parsed_program text : (parsed_program, Lexer.fault) result =
   let* class_names = Class_desugaring.declared_class_names tokens in
   match program (start tokens ~class_names) with parsed -> Ok parsed | exception Fault fault -> Error fault
 
-let unresolved_program text : (Ast.program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)
+let unresolved_program text : (Ast.js_program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)

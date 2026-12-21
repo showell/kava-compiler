@@ -64,7 +64,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
           { block = block t.block;
             handler = Option.map (fun (h : catch_clause) -> let body = block h.body in { h with body; captures = h.captures && holds_function body.statements }) t.handler;
             finalizer = Option.map block t.finalizer }
-    | Expression _ | Declare _ | Return _ | Throw _ | Break _ | Continue _ | Empty -> s
+    | Expression _ | Effect _ | Declare _ | Return _ | Throw _ | Break _ | Continue _ | Empty -> s
   and block (b : block) : block =
     let statements = Long_lists.map statement b.statements in
     { b with statements; captures = b.captures && holds_function statements }

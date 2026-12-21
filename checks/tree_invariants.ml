@@ -5,13 +5,13 @@ exception Broken of string
 let broken fmt = Printf.ksprintf (fun why -> raise (Broken why)) fmt
 
 type visitor = {
-  on_expression : Ast.expression -> unit;
+  on_expression : Ast.js_expression -> unit;
   on_function_start : unit -> unit;
   on_function : Ast.function_number -> unit;
   on_position : string option -> Lexer.source_position -> unit;
   on_parameter : Ast.parameter_name -> unit;
-  on_pattern : Ast.pattern -> unit;
-  on_statement : Ast.statement -> unit;
+  on_pattern : Ast.js_pattern -> unit;
+  on_statement : Ast.js_statement -> unit;
 }
 
 type step = Work of (unit -> step list)
@@ -20,7 +20,7 @@ let rec run (steps : step list) = match steps with [] -> () | Work work :: rest 
 
 let optional_step make value = match value with Some inner -> [ make inner ] | None -> []
 
-let rec expression (v : visitor) (e : Ast.expression) =
+let rec expression (v : visitor) (e : Ast.js_expression) =
   Work
     (fun () ->
       v.on_expression e;
@@ -33,28 +33,28 @@ let rec expression (v : visitor) (e : Ast.expression) =
       | Array_lit (elements, position) -> at position; Long_lists.map (element v) elements
       | Object_lit (parts, _) ->
         Long_lists.map
-          (fun (part : Ast.object_part) ->
+          (fun (part : Ast.js_object_part) ->
             match part with Field { value; _ } -> each value | Object_spread (source, position) -> Work (fun () -> at position; [ each source ]))
           parts
       | Unary { operand; position; _ } -> at position; [ each operand ]
       | Binary { left; right; position; _ } | Instance_of (left, right, _, position) -> at position; [ each left; each right ]
       | Logical (_, left, right) -> [ each left; each right ]
       | Conditional (test, yes, no) -> [ each test; each yes; each no ]
-      | Assign { target = written; value; position; operator_position; _ } -> at position; at operator_position; [ target v written; each value ]
-      | Update { target = written; position; operator_position; _ } -> at position; at operator_position; [ target v written ]
+      | Written (Nested (Assign { target = written; value; position; operator_position; _ })) -> at position; at operator_position; [ target v written; each value ]
+      | Written (Nested (Update { target = written; position; operator_position; _ })) -> at position; at operator_position; [ target v written ]
       | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
       | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
       | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
         at position; each callee :: Long_lists.map (element v) arguments
       | Chain inner -> [ each inner ]
       | Function definition -> [ function_shape v definition ]
-      | Destructure (bound, value, position) -> at position; [ pattern v bound; each value ]
+      | Written (Nested (Destructure (bound, value, position))) -> at position; [ pattern v bound; each value ]
       | Instance (_, table) -> [ each table ])
 
-and element v (e : Ast.element) =
+and element v (e : Ast.js_element) =
   match e with Single inner -> expression v inner | Spread (inner, position) -> Work (fun () -> v.on_position None position; [ expression v inner ])
 
-and target v (t : Ast.target) =
+and target v (t : Ast.js_target) =
   Work
     (fun () ->
       match t with
@@ -62,7 +62,7 @@ and target v (t : Ast.target) =
       | To_member (receiver, _) -> [ expression v receiver ]
       | To_index { receiver; key; _ } -> [ expression v receiver; expression v key ])
 
-and pattern v (p : Ast.pattern) =
+and pattern v (p : Ast.js_pattern) =
   Work
     (fun () ->
       v.on_pattern p;
@@ -70,14 +70,14 @@ and pattern v (p : Ast.pattern) =
       | Leaf t -> [ target v t ]
       | Array_pattern (items, rest) ->
         Long_lists.append
-          (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> [ defaulted v inner ]) items)
+          (Long_lists.concat_map (fun (item : Ast.js_array_item) -> match item with Hole -> [] | Item inner -> [ defaulted v inner ]) items)
           (optional_step (pattern v) rest)
       | Object_pattern (properties, rest) ->
-        Long_lists.append (Long_lists.map (fun (property : Ast.property_pattern) -> defaulted v property.value) properties) (optional_step (pattern v) rest))
+        Long_lists.append (Long_lists.map (fun (property : Ast.js_property_pattern) -> defaulted v property.value) properties) (optional_step (pattern v) rest))
 
-and defaulted v (d : Ast.defaulted_pattern) = Work (fun () -> pattern v d.pattern :: optional_step (expression v) d.default)
+and defaulted v (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern v d.pattern :: optional_step (expression v) d.default)
 
-and function_shape : 'name. visitor -> 'name Ast.function_shape -> step =
+and function_shape : 'name. visitor -> 'name Ast.js_function_shape -> step =
  fun v f ->
   Work
     (fun () ->
@@ -91,26 +91,27 @@ and function_shape : 'name. visitor -> 'name Ast.function_shape -> step =
       in
       Long_lists.append parameters (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ]))
 
-and statement v (s : Ast.statement) =
+and statement v (s : Ast.js_statement) =
   Work
     (fun () ->
       v.on_statement s;
       let each = expression v in
       match s with
       | Expression e | Return e -> [ each e ]
+      | Effect w -> [ each (Written (Nested w)) ]
       | Throw (e, position) -> v.on_position None position; [ each e ]
       | Declare (_, declarators) ->
-        Long_lists.map (fun (d : Ast.declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
+        Long_lists.map (fun (d : Ast.js_declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
       | Function_declaration { definition; _ } -> [ function_shape v definition ]
       | If (test, yes, no) -> [ each test; statement v yes; statement v no ]
       | While loop -> [ each loop.test; statement v loop.body ]
-      | For loop -> Long_lists.append (statement v loop.init :: optional_step each loop.test) (Long_lists.append (optional_step each loop.update) [ statement v loop.body ])
+      | For loop -> Long_lists.append (statement v loop.init :: optional_step each loop.test) (Long_lists.append (optional_step each (Option.map Ast.js_update_expression loop.update)) [ statement v loop.body ])
       | For_of loop -> v.on_position None loop.position; [ pattern v loop.pattern; each loop.iterable; statement v loop.body ]
       | Block_statement b -> Long_lists.map (statement v) b.statements
       | Try t ->
         let handler =
           optional_step
-            (fun (handler : Ast.catch_clause) ->
+            (fun (handler : Ast.js_catch_clause) ->
               Work (fun () -> v.on_position None handler.position; Long_lists.append (optional_step (fun (bound, _) -> pattern v bound) handler.bound) (Long_lists.map (statement v) handler.body.statements)))
             t.handler
         in
@@ -118,11 +119,11 @@ and statement v (s : Ast.statement) =
         Long_lists.append (Long_lists.map (statement v) t.block.statements) (Long_lists.append handler finalizer)
       | Switch s ->
         each s.discriminant
-        :: Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (optional_step each c.test) (Long_lists.map (statement v) c.statements)) s.cases
+        :: Long_lists.concat_map (fun (c : Ast.js_case) -> Long_lists.append (optional_step each c.test) (Long_lists.map (statement v) c.statements)) s.cases
       | Labelled (_, inner) -> [ statement v inner ]
       | Break _ | Continue _ | Empty -> [])
 
-let block v (b : Ast.block) = run (Long_lists.map (statement v) b.statements)
+let block v (b : Ast.js_block) = run (Long_lists.map (statement v) b.statements)
 
 let binary_spelling (operator : Ast.binary_operator) =
   match operator with
@@ -136,7 +137,7 @@ let assignment_spelling (operator : Ast.assignment_operator) =
   | Combine binary -> binary_spelling binary ^ "="
   | Logically And -> "&&=" | Logically Or -> "||=" | Logically Nullish -> "??="
 
-let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
+let check_operator_positions (tokens : Lexer.token list) (tree : Ast.js_program) =
   let at = Hashtbl.create 256 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at (token.position.line, token.position.column) token.kind) tokens;
   let checked = ref 0 in
@@ -146,10 +147,10 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
     | Some (Lexer.Punct found) when found = spelling -> ()
     | _ -> broken "F3: %s's operator position %d:%d holds no `%s` token" what place.line place.column spelling
   in
-  let on_expression (e : Ast.expression) =
+  let on_expression (e : Ast.js_expression) =
     match e with
-    | Assign { operator; operator_position; _ } -> expect "an Assign" operator_position (assignment_spelling operator)
-    | Update { step; operator_position; _ } -> expect "an Update" operator_position (match step with Increment -> "++" | Decrement -> "--")
+    | Written (Nested (Assign { operator; operator_position; _ })) -> expect "an Assign" operator_position (assignment_spelling operator)
+    | Written (Nested (Update { step; operator_position; _ })) -> expect "an Update" operator_position (match step with Increment -> "++" | Decrement -> "--")
     | _ -> ()
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
@@ -162,7 +163,7 @@ let operation_name operation =
   | Binary_operation -> "a binary operation" | Unary_operation -> "a unary operation" | Step -> "a step" | Call -> "a call"
   | Member_read -> "a member read" | Index_read -> "an index read" | Array_literal -> "an array literal" | Rest_copy -> "a rest copy"
 
-let check_operation_keys (tree : Ast.program) =
+let check_operation_keys (tree : Ast.js_program) =
   let keys = Hashtbl.create 1024 in
   let desugared = ref [] in
   let key operation (position : Lexer.source_position) =
@@ -173,24 +174,24 @@ let check_operation_keys (tree : Ast.program) =
       else Hashtbl.replace keys (operation, position.offset) ()
     | Desugared -> desugared := (operation, position) :: !desugared
   in
-  let target_read (aimed : Ast.target) position =
+  let target_read (aimed : Ast.js_target) position =
     match aimed with To_member _ -> key Member_read position | To_index _ -> key Index_read position | To_name _ -> ()
   in
-  let on_expression (e : Ast.expression) =
+  let on_expression (e : Ast.js_expression) =
     match e with
     | Binary { position; _ } -> key Binary_operation position
     | Unary { position; _ } -> key Unary_operation position
-    | Assign { operator = Combine _; target = aimed; position; _ } -> key Binary_operation position; target_read aimed position
-    | Assign { operator = Logically _; target = aimed; position; _ } -> target_read aimed position
-    | Assign { operator = Set; _ } -> ()
-    | Update { target = aimed; position; _ } -> key Step position; target_read aimed position
+    | Written (Nested (Assign { operator = Combine _; target = aimed; position; _ })) -> key Binary_operation position; target_read aimed position
+    | Written (Nested (Assign { operator = Logically _; target = aimed; position; _ })) -> target_read aimed position
+    | Written (Nested (Assign { operator = Set; _ })) -> ()
+    | Written (Nested (Update { target = aimed; position; _ })) -> key Step position; target_read aimed position
     | Call { position; _ } | Optional_call { position; _ } | New (_, _, position) -> key Call position
     | Member { position; _ } | Optional_member { position; _ } -> key Member_read position
     | Index { position; _ } | Optional_index { position; _ } -> key Index_read position
     | Array_lit (_, position) -> key Array_literal position
     | _ -> ()
   in
-  let on_pattern (p : Ast.pattern) =
+  let on_pattern (p : Ast.js_pattern) =
     match p with
     | Array_pattern (_, Some (Leaf (To_name (_, _, position)))) | Object_pattern (_, Some (Leaf (To_name (_, _, position)))) -> key Rest_copy position
     | _ -> ()
@@ -203,7 +204,7 @@ let check_operation_keys (tree : Ast.program) =
     !desugared;
   Hashtbl.length keys
 
-let check_function_numbers (tree : Ast.program) =
+let check_function_numbers (tree : Ast.js_program) =
   let numbers = ref [] in
   let open_functions = ref [] in
   let on_function_start () = open_functions := [] :: !open_functions in
@@ -220,7 +221,7 @@ let check_function_numbers (tree : Ast.program) =
   List.iteri (fun expected n -> if n <> expected then broken "F2: the function numbers, sorted, hold %d where %d belongs (%d functions)" n expected (List.length sorted)) sorted;
   List.length sorted
 
-let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
+let check_origins (tokens : Lexer.token list) (tree : Ast.js_program) =
   let at = Hashtbl.create 1024 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at token.position.offset token.kind) tokens;
   let checked = ref 0 in
@@ -251,33 +252,33 @@ type token_run = { first : int; last : int }
 
 type extent = Placed of token_run | Unplaced | Unwritten
 
-type extent_work = Evaluate of Ast.expression | Combine of Ast.expression | Drop | Walk_statement of Ast.statement | Walk_pattern of Ast.pattern
+type extent_work = Evaluate of Ast.js_expression | Combine of Ast.js_expression | Drop | Walk_statement of Ast.js_statement | Walk_pattern of Ast.js_pattern
 
-type scan_item = Scan_expression of Ast.expression | Scan_operator of string
+type scan_item = Scan_expression of Ast.js_expression | Scan_operator of string
 
-let operands (e : Ast.expression) : Ast.expression list =
-  let target_operands (t : Ast.target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ] in
-  let element_values elements = Long_lists.map (fun (element : Ast.element) -> match element with Single inner | Spread (inner, _) -> inner) elements in
+let operands (e : Ast.js_expression) : Ast.js_expression list =
+  let target_operands (t : Ast.js_target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ] in
+  let element_values elements = Long_lists.map (fun (element : Ast.js_element) -> match element with Single inner | Spread (inner, _) -> inner) elements in
   match e with
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
   | Template (_, parts, _) -> parts
   | Array_lit (elements, _) -> element_values elements
-  | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> value | Object_spread (source, _) -> source) parts
+  | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.js_object_part) -> match part with Field { value; _ } -> value | Object_spread (source, _) -> source) parts
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ left; right ]
   | Conditional (test, yes, no) -> [ test; yes; no ]
-  | Assign { target; value; _ } -> Long_lists.append (target_operands target) [ value ]
-  | Update { target; _ } -> target_operands target
+  | Written (Nested (Assign { target; value; _ })) -> Long_lists.append (target_operands target) [ value ]
+  | Written (Nested (Update { target; _ })) -> target_operands target
   | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> callee :: element_values arguments
   | Chain inner | Instance (_, inner) -> [ inner ]
   | Function definition -> (match definition.statements with [ Return body ] -> [ body ] | _ -> [])
-  | Destructure (_, value, _) -> [ value ]
+  | Written (Nested (Destructure (_, value, _))) -> [ value ]
 
 let logical_spelling (operator : Ast.logical_operator) = match operator with And -> "&&" | Or -> "||" | Nullish -> "??"
 
-let check_operand_extents (tokens : Lexer.token array) index_starting (tree : Ast.program) =
+let check_operand_extents (tokens : Lexer.token array) index_starting (tree : Ast.js_program) =
   let count = Array.length tokens in
   let partner = Array.make count (-1) in
   let open_brackets = ref [] in
@@ -313,7 +314,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       wrapped ~own_paren { first = before; last = run.last + 1 }
     else run
   in
-  let is_literal_token (leaf : Ast.expression) i : bool =
+  let is_literal_token (leaf : Ast.js_expression) i : bool =
     i >= 0 && i < count
     &&
     match (leaf, tokens.(i).kind) with
@@ -321,12 +322,12 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Boolean true, Name "true" | Boolean false, Name "false" | Null, Name "null" | Undefined, Name "undefined" -> true
     | _ -> false
   in
-  let unplaced_run what (e : Ast.expression) ~from ~forward : token_run =
+  let unplaced_run what (e : Ast.js_expression) ~from ~forward : token_run =
     let step = if forward then 1 else -1 in
     let opening = Lexer.Punct (if forward then "(" else ")") and closing = Lexer.Punct (if forward then ")" else "(") in
     let brace = Lexer.Punct (if forward then "{" else "}") in
     let cursor = ref from and pending = ref [] in
-    let take_leaf (leaf : Ast.expression) =
+    let take_leaf (leaf : Ast.js_expression) =
       while is_at !cursor opening do
         pending := !cursor :: !pending;
         cursor := !cursor + step
@@ -356,7 +357,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     if !pending <> [] then broken "F6: %s: a parenthesis at byte %d opens around a literal and never closes" what (byte (List.hd !pending));
     if forward then { first = from; last = !cursor - 1 } else { first = !cursor + 1; last = from }
   in
-  let starting_at what (e : Ast.expression) extent ~own_paren first =
+  let starting_at what (e : Ast.js_expression) extent ~own_paren first =
     match extent with
     | Unwritten -> None
     | Unplaced -> Some (unplaced_run what e ~from:first ~forward:true)
@@ -365,7 +366,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       if run.first <> first then broken "F6: %s: an operand starts at byte %d, not at byte %d, where its tree places it" what (byte run.first) (byte first);
       Some run
   in
-  let ending_at what (e : Ast.expression) extent ~own_paren last =
+  let ending_at what (e : Ast.js_expression) extent ~own_paren last =
     match extent with
     | Unwritten -> None
     | Unplaced -> Some (unplaced_run what e ~from:last ~forward:false)
@@ -381,7 +382,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Some run when run.last <> closing - 1 -> broken "F6: %s: its key ends at byte %d, not just before its `]`" what (byte run.last)
     | _ -> ()
   in
-  let target_run what (t : Ast.target) (operands : Ast.expression array) (extents : extent array) ~target_first ~target_last =
+  let target_run what (t : Ast.js_target) (operands : Ast.js_expression array) (extents : extent array) ~target_first ~target_last =
     let receiver_run () =
       match extents.(0) with
       | Placed bare -> Some (wrapped ~own_paren:(-1) bare)
@@ -408,14 +409,14 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
           { first = receiver.first; last = closing })
         (receiver_run ())
   in
-  let last_argument_held what (operands : Ast.expression array) (extents : extent array) ~opening ~closing =
+  let last_argument_held what (operands : Ast.js_expression array) (extents : extent array) ~opening ~closing =
     let n = Array.length operands in
     if n = 1 then (if closing <> opening + 1 then broken "F6: %s: no argument, but its `(` and `)` are bytes %d and %d" what (byte opening) (byte closing))
     else
       let last = if is_at (closing - 1) (Punct ",") then closing - 2 else closing - 1 in
       ignore (ending_at what operands.(n - 1) extents.(n - 1) ~own_paren:opening last)
   in
-  let sequence what (operands : Ast.expression array) (extents : extent array) (operators : string array) =
+  let sequence what (operands : Ast.js_expression array) (extents : extent array) (operators : string array) =
     let k = Array.length operands in
     if Array.exists (fun extent -> extent = Unwritten) extents then Unwritten
     else if Array.for_all (fun extent -> extent = Unplaced) extents then Unplaced
@@ -439,7 +440,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       placed (run 0).first (run (k - 1)).last
     end
   in
-  let function_extent what position (body : (Ast.expression * extent) option) =
+  let function_extent what position (body : (Ast.js_expression * extent) option) =
     let p = token_index what position in
     let parameters_close =
       if is_at p (Name "function") then begin
@@ -468,7 +469,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
           tokens.(run.first).position.offset tokens.(run.last).end_offset
     | Unplaced | Unwritten -> broken "F6: %s at %d:%d is Written, but no extent is found for it from its operands and tokens" what position.line position.column
   in
-  let combined_extent (e : Ast.expression) (operands : Ast.expression array) (extents : extent array) : extent =
+  let combined_extent (e : Ast.js_expression) (operands : Ast.js_expression array) (extents : extent array) : extent =
     let ending i what ~own_paren last = ending_at what operands.(i) extents.(i) ~own_paren last in
     let starting i what ~own_paren first = starting_at what operands.(i) extents.(i) ~own_paren first in
     match e with
@@ -496,7 +497,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Instance _ -> Unwritten
     | Logical (operator, _, _) -> sequence "a logical operator" operands extents [| logical_spelling operator |]
     | Conditional _ -> sequence "a conditional" operands extents [| "?"; ":" |]
-    | Destructure (_, _, position) ->
+    | Written (Nested (Destructure (_, _, position))) ->
       let what = where "a destructuring" position in
       let p = token_index what position in
       let closing = bracket_partner what p in
@@ -523,7 +524,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Member { position; _ } when position.origin = Desugared && (match Hashtbl.find_opt index_starting position.offset with Some p -> is_at p (Name "super") && is_at (p + 1) (Punct ".") | None -> false) ->
       let p = token_index "a `super` member" position in
       placed p (p + 2)
-    | Binary { position; _ } | Unary { position; _ } | Assign { position; _ } | Update { position; _ } | Member { position; _ } | Optional_member { position; _ }
+    | Binary { position; _ } | Unary { position; _ } | Written (Nested (Assign { position; _ })) | Written (Nested (Update { position; _ })) | Member { position; _ } | Optional_member { position; _ }
     | Index { position; _ } | Optional_index { position; _ } | Call { position; _ } | Optional_call { position; _ }
       when position.origin = Desugared ->
       Unwritten
@@ -539,7 +540,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let extent = match starting 0 what ~own_paren:(-1) (p + 1) with Some operand -> placed p operand.last | None -> Unwritten in
       held "a Unary" position span extent;
       extent
-    | Assign { target; position; operator_position; span; _ } ->
+    | Written (Nested (Assign { target; position; operator_position; span; _ })) ->
       let what = where "an Assign" position in
       let o = token_index what operator_position in
       let value = Array.length operands - 1 in
@@ -553,7 +554,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       in
       held "an Assign" position span extent;
       extent
-    | Update { target; fixity; position; operator_position; span; _ } ->
+    | Written (Nested (Update { target; fixity; position; operator_position; span; _ })) ->
       let what = where "an Update" position in
       let o = token_index what operator_position in
       let extent =
@@ -623,24 +624,25 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   let pending = ref [] in
   let schedule items = pending := List.rev_append (List.rev items) !pending in
   let root e = [ Evaluate e; Drop ] in
-  let defaulted_work (d : Ast.defaulted_pattern) = Walk_pattern d.pattern :: (match d.default with Some e -> root e | None -> []) in
+  let defaulted_work (d : Ast.js_defaulted_pattern) = Walk_pattern d.pattern :: (match d.default with Some e -> root e | None -> []) in
   let rest_work rest = match rest with Some inner -> [ Walk_pattern inner ] | None -> [] in
-  let function_walks : 'name. 'name Ast.function_shape -> body_is_operand:bool -> extent_work list =
+  let function_walks : 'name. 'name Ast.js_function_shape -> body_is_operand:bool -> extent_work list =
    fun f ~body_is_operand ->
     let parameters = match f.parameters.binding with Plain -> [] | Patterned { items; rest } -> Long_lists.append (Long_lists.concat_map defaulted_work items) (rest_work rest) in
     if body_is_operand then parameters else Long_lists.append parameters (Long_lists.map (fun s -> Walk_statement s) f.statements)
   in
-  let statement_work (s : Ast.statement) : extent_work list =
+  let statement_work (s : Ast.js_statement) : extent_work list =
     match s with
     | Expression e | Return e | Throw (e, _) -> root e
+    | Effect w -> root (Written (Nested w))
     | Declare (_, declarators) ->
-      Long_lists.concat_map (fun (d : Ast.declarator) -> Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])) declarators
+      Long_lists.concat_map (fun (d : Ast.js_declarator) -> Walk_pattern d.pattern :: (match d.init with Some e -> root e | None -> [])) declarators
     | Function_declaration { definition; _ } -> function_walks definition ~body_is_operand:false
     | If (test, yes, no) -> Long_lists.append (root test) [ Walk_statement yes; Walk_statement no ]
     | While loop -> Long_lists.append (root loop.test) [ Walk_statement loop.body ]
     | For loop ->
       Walk_statement loop.init
-      :: Long_lists.append (match loop.test with Some e -> root e | None -> []) (Long_lists.append (match loop.update with Some e -> root e | None -> []) [ Walk_statement loop.body ])
+      :: Long_lists.append (match loop.test with Some e -> root e | None -> []) (Long_lists.append (match loop.update with Some u -> root (Ast.js_update_expression u) | None -> []) [ Walk_statement loop.body ])
     | For_of loop -> Walk_pattern loop.pattern :: Long_lists.append (root loop.iterable) [ Walk_statement loop.body ]
     | Block_statement b -> Long_lists.map (fun s -> Walk_statement s) b.statements
     | Try t ->
@@ -653,24 +655,24 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       Long_lists.append (Long_lists.map (fun s -> Walk_statement s) t.block.statements) (Long_lists.append handler finalizer)
     | Switch switched ->
       Long_lists.append (root switched.discriminant)
-        (Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (match c.test with Some e -> root e | None -> []) (Long_lists.map (fun s -> Walk_statement s) c.statements)) switched.cases)
+        (Long_lists.concat_map (fun (c : Ast.js_case) -> Long_lists.append (match c.test with Some e -> root e | None -> []) (Long_lists.map (fun s -> Walk_statement s) c.statements)) switched.cases)
     | Labelled (_, inner) -> [ Walk_statement inner ]
     | Break _ | Continue _ | Empty -> []
   in
-  let pattern_work (p : Ast.pattern) : extent_work list =
+  let pattern_work (p : Ast.js_pattern) : extent_work list =
     match p with
     | Leaf (To_name _) -> []
     | Leaf (To_member (receiver, _)) -> root receiver
     | Leaf (To_index { receiver; key; _ }) -> Long_lists.append (root receiver) (root key)
     | Array_pattern (items, rest) ->
-      Long_lists.append (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item d -> defaulted_work d) items) (rest_work rest)
-    | Object_pattern (properties, rest) -> Long_lists.append (Long_lists.concat_map (fun (property : Ast.property_pattern) -> defaulted_work property.value) properties) (rest_work rest)
+      Long_lists.append (Long_lists.concat_map (fun (item : Ast.js_array_item) -> match item with Hole -> [] | Item d -> defaulted_work d) items) (rest_work rest)
+    | Object_pattern (properties, rest) -> Long_lists.append (Long_lists.concat_map (fun (property : Ast.js_property_pattern) -> defaulted_work property.value) properties) (rest_work rest)
   in
-  let evaluate_work (e : Ast.expression) : extent_work list =
+  let evaluate_work (e : Ast.js_expression) : extent_work list =
     let side =
       match e with
       | Function definition -> function_walks definition ~body_is_operand:(match definition.statements with [ Return _ ] -> true | _ -> false)
-      | Destructure (bound, _, _) -> [ Walk_pattern bound ]
+      | Written (Nested (Destructure (bound, _, _))) -> [ Walk_pattern bound ]
       | _ -> []
     in
     Long_lists.append (Long_lists.map (fun operand -> Evaluate operand) (operands e)) (Long_lists.append side [ Combine e ])
@@ -697,7 +699,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
         values := combined_extent e operands extents :: !values)
   done
 
-let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
+let check_spans (tokens : Lexer.token list) (tree : Ast.js_program) =
   let tokens = Array.of_list tokens in
   let index_starting = Hashtbl.create 1024 and index_ending = Hashtbl.create 1024 in
   Array.iteri
@@ -751,13 +753,13 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   let any _ = true in
   let closes text (kind : Lexer.token_kind) = kind = Punct text in
   let named key (kind : Lexer.token_kind) = kind = Name key in
-  let on_expression (e : Ast.expression) =
+  let on_expression (e : Ast.js_expression) =
     match e with
     | Binary { position; span; _ } -> check "a Binary" position span any
     | Unary { position; span; _ } -> check "a Unary" position span any
-    | Assign { position; span; _ } -> check "an Assign" position span any
-    | Update { fixity = Prefix; position; span; _ } -> check "an Update" position span any
-    | Update { fixity = Postfix; position; span; _ } -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
+    | Written (Nested (Assign { position; span; _ })) -> check "an Assign" position span any
+    | Written (Nested (Update { fixity = Prefix; position; span; _ })) -> check "an Update" position span any
+    | Written (Nested (Update { fixity = Postfix; position; span; _ })) -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
     | Call { callee = Function _; arguments = []; position; span } -> check "a named function's wrapper" position span (closes "}")
     | Call { position; span; _ } when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
       check "a class's `new`" position span any
@@ -785,7 +787,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
 
 type opened_scope = { serial : int; names : string array }
 
-let check_bindings (resolved : Resolve.resolved_program) =
+let check_bindings (resolved : Resolve.js_resolved_program) =
   let count = resolved.binding_count in
   let binding_at_place = Hashtbl.create 256 and place_of_binding = Hashtbl.create 256 in
   let next_serial = ref 0 in
@@ -830,7 +832,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
     | Unresolved -> broken "F7: `%s` is left Unresolved" name
     | Global _ | Undeclared -> ()
   in
-  let rec expression stack (e : Ast.expression) =
+  let rec expression stack (e : Ast.js_expression) =
     Work
       (fun () ->
         let each = expression stack in
@@ -839,39 +841,39 @@ let check_bindings (resolved : Resolve.resolved_program) =
         | Name (name, s, _) -> slot stack name s; []
         | Template (_, parts, _) -> Long_lists.map each parts
         | Array_lit (elements, _) -> Long_lists.map (element stack) elements
-        | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
+        | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.js_object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
         | Unary { operand; _ } -> [ each operand ]
         | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ each left; each right ]
         | Conditional (test, yes, no) -> [ each test; each yes; each no ]
-        | Assign { target = written; value; _ } -> [ target stack written; each value ]
-        | Update { target = written; _ } -> [ target stack written ]
+        | Written (Nested (Assign { target = written; value; _ })) -> [ target stack written; each value ]
+        | Written (Nested (Update { target = written; _ })) -> [ target stack written ]
         | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
         | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
         | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> each callee :: Long_lists.map (element stack) arguments
         | Chain inner | Instance (_, inner) -> [ each inner ]
         | Function definition -> [ function_shape stack definition ]
-        | Destructure (bound, value, _) -> [ pattern stack bound; each value ])
-  and element stack (e : Ast.element) = match e with Single inner | Spread (inner, _) -> expression stack inner
-  and target stack (t : Ast.target) =
+        | Written (Nested (Destructure (bound, value, _))) -> [ pattern stack bound; each value ])
+  and element stack (e : Ast.js_element) = match e with Single inner | Spread (inner, _) -> expression stack inner
+  and target stack (t : Ast.js_target) =
     Work
       (fun () ->
         match t with
         | To_name (name, s, _) -> slot stack name s; []
         | To_member (receiver, _) -> [ expression stack receiver ]
         | To_index { receiver; key; _ } -> [ expression stack receiver; expression stack key ])
-  and pattern stack (p : Ast.pattern) =
+  and pattern stack (p : Ast.js_pattern) =
     Work
       (fun () ->
         match p with
         | Leaf t -> [ target stack t ]
         | Array_pattern (items, rest) ->
           Long_lists.append
-            (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> [ defaulted stack inner ]) items)
+            (Long_lists.concat_map (fun (item : Ast.js_array_item) -> match item with Hole -> [] | Item inner -> [ defaulted stack inner ]) items)
             (optional_step (pattern stack) rest)
         | Object_pattern (properties, rest) ->
-          Long_lists.append (Long_lists.map (fun (property : Ast.property_pattern) -> defaulted stack property.value) properties) (optional_step (pattern stack) rest))
-  and defaulted stack (d : Ast.defaulted_pattern) = Work (fun () -> pattern stack d.pattern :: optional_step (expression stack) d.default)
-  and function_shape : 'name. opened_scope list -> 'name Ast.function_shape -> step =
+          Long_lists.append (Long_lists.map (fun (property : Ast.js_property_pattern) -> defaulted stack property.value) properties) (optional_step (pattern stack) rest))
+  and defaulted stack (d : Ast.js_defaulted_pattern) = Work (fun () -> pattern stack d.pattern :: optional_step (expression stack) d.default)
+  and function_shape : 'name. opened_scope list -> 'name Ast.js_function_shape -> step =
    fun stack f ->
     Work
       (fun () ->
@@ -882,20 +884,21 @@ let check_bindings (resolved : Resolve.resolved_program) =
           | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted inner) items) (optional_step (pattern inner) rest)
         in
         Long_lists.append parameters (Long_lists.map (statement inner) f.statements))
-  and statement stack (s : Ast.statement) =
+  and statement stack (s : Ast.js_statement) =
     Work
       (fun () ->
         let each = expression stack in
         match s with
         | Expression e | Return e | Throw (e, _) -> [ each e ]
-        | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
+        | Effect w -> [ each (Written (Nested w)) ]
+        | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.js_declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
         | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
         | If (test, yes, no) -> [ each test; statement stack yes; statement stack no ]
         | While loop -> [ each loop.test; statement stack loop.body ]
         | For loop ->
           let inner = open_scope stack loop.names loop.base "a for loop" in
           Long_lists.append (statement inner loop.init :: optional_step (expression inner) loop.test)
-            (Long_lists.append (optional_step (expression inner) loop.update) [ statement inner loop.body ])
+            (Long_lists.append (optional_step (expression inner) (Option.map Ast.js_update_expression loop.update)) [ statement inner loop.body ])
         | For_of loop ->
           let inner = open_scope stack loop.names loop.base "a for-of loop" in
           [ pattern inner loop.pattern; each loop.iterable; statement inner loop.body ]
@@ -903,7 +906,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
         | Try t ->
           let handler =
             optional_step
-              (fun (handler : Ast.catch_clause) ->
+              (fun (handler : Ast.js_catch_clause) ->
                 Work
                   (fun () ->
                     (match handler.bound with
@@ -921,12 +924,12 @@ let check_bindings (resolved : Resolve.resolved_program) =
             Work
               (fun () ->
                 let inner = open_if stack switched.scope "a switch" in
-                Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (optional_step (expression inner) c.test) (Long_lists.map (statement inner) c.statements)) switched.cases)
+                Long_lists.concat_map (fun (c : Ast.js_case) -> Long_lists.append (optional_step (expression inner) c.test) (Long_lists.map (statement inner) c.statements)) switched.cases)
           in
           [ discriminant; cases ]
         | Labelled (_, inner) -> [ statement stack inner ]
         | Break _ | Continue _ | Empty -> [])
-  and block stack (b : Ast.block) =
+  and block stack (b : Ast.js_block) =
     Work
       (fun () ->
         let inner = open_if stack b.scope "a block" in
@@ -935,12 +938,12 @@ let check_bindings (resolved : Resolve.resolved_program) =
   run [ block [] resolved.tree ];
   Hashtbl.length place_of_binding
 
-let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) =
+let check_classes (tree : Ast.js_program) (classes : Class_desugaring.class_table) =
   let met = Hashtbl.create 16 in
   let key_of_class_name = Hashtbl.create 16 in
   Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> Hashtbl.replace key_of_class_name entry.class_name key) classes;
-  let takes_this (f : Ast.function_definition) : bool = match f.parameters.names with first :: _ -> first.name = "this" | [] -> false in
-  let class_met (maker : Ast.function_definition) (declarators : Ast.declarator list) =
+  let takes_this (f : Ast.js_function_definition) : bool = match f.parameters.names with first :: _ -> first.name = "this" | [] -> false in
+  let class_met (maker : Ast.js_function_definition) (declarators : Ast.js_declarator list) =
     let key = maker.position.offset in
     let where = Printf.sprintf "the class at %d:%d (byte %d)" maker.position.line maker.position.column key in
     if Hashtbl.mem met key then broken "F8: two classes in the tree at byte %d" key;
@@ -952,16 +955,16 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
      | Some name when name = entry.class_name -> ()
      | _ -> broken "F8: %s's entry is named `%s`, not its maker's name" where entry.class_name);
     if maker.number <> entry.maker_number then broken "F8: %s's entry gives maker %d, but its maker is function %d" where entry.maker_number maker.number;
-    let positions = Long_lists.map (fun (declarator : Ast.declarator) -> declarator.position) declarators in
+    let positions = Long_lists.map (fun (declarator : Ast.js_declarator) -> declarator.position) declarators in
     if positions <> entry.declarator_positions then broken "F8: %s's entry holds %d declarator positions, not its %d declarators'" where (List.length entry.declarator_positions) (List.length positions);
     List.iter
       (fun (position : Lexer.source_position) ->
         if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
       entry.declarator_positions;
     let declared_functions = Hashtbl.create 8 and own_in_tree = Hashtbl.create 8 in
-    let own_met (static : bool) name (f : Ast.function_definition) = Hashtbl.replace own_in_tree (static, name, f.number) (ref false) in
+    let own_met (static : bool) name (f : Ast.js_function_definition) = Hashtbl.replace own_in_tree (static, name, f.number) (ref false) in
     List.iter
-      (fun (declarator : Ast.declarator) ->
+      (fun (declarator : Ast.js_declarator) ->
         match (declarator.pattern, declarator.init) with
         | Leaf (To_name (name, _, _)), Some (Function f) ->
           Hashtbl.replace declared_functions f.number f;
@@ -969,7 +972,7 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
         | _, Some (Function f) -> Hashtbl.replace declared_functions f.number f
         | _, Some (Object_lit (parts, _)) ->
           List.iter
-            (fun (part : Ast.object_part) -> match part with Field { key; value = Function f } when f.form = Method && takes_this f -> own_met false key f | _ -> ())
+            (fun (part : Ast.js_object_part) -> match part with Field { key; value = Function f } when f.form = Method && takes_this f -> own_met false key f | _ -> ())
             parts
         | _ -> ())
       declarators;
@@ -1007,11 +1010,11 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
       let keyed_before = match Hashtbl.find_opt key_of_class_name parent with Some parent_key -> parent_key < key | None -> false in
       if not keyed_before then broken "F8: %s's parent `%s` has no entry before it" where parent
   in
-  let on_statement (s : Ast.statement) =
+  let on_statement (s : Ast.js_statement) =
     match s with
     | Declare (_, declarators) -> (
       let makers =
-        List.filter_map (fun (declarator : Ast.declarator) -> match declarator.init with Some (Function f) when f.form = Makes_instances -> Some f | _ -> None) declarators
+        List.filter_map (fun (declarator : Ast.js_declarator) -> match declarator.init with Some (Function f) when f.form = Makes_instances -> Some f | _ -> None) declarators
       in
       match makers with
       | [] -> ()

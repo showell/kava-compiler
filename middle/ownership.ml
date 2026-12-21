@@ -19,7 +19,7 @@ let blanked_text (reader : Reader_facts.t) expects =
 
 let parse_blanked reader expects =
   match Front_end.resolved_program (blanked_text reader expects) Ast.Core with
-  | Ok resolved -> Ok resolved
+  | Ok resolved -> One_effect.kava_tree resolved
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Parse; why = subset_refusal ^ ": " ^ fault.why; position = fault.position }
 
 let declared_shapes_noted (resolved : Resolve.resolved_program) walk =

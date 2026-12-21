@@ -103,14 +103,6 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Some shape -> Value_kind.of_shape shape
         | None -> agreed_items facts items)
   | Index { position; _ } -> site_kind facts Typing_facts.Index_read position ~what:"an item read" ~expected:None
-  | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
-      match natural facts receiver with
-      | Some (Value_kind.Array item) -> Value_kind.of_shape item
-      | _ -> None)
-  | Assign { target = To_member (receiver, key); operator = Set; _ } -> (
-      match natural facts receiver with
-      | Some (Value_kind.Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
-      | _ -> None)
   | Logical ((And | Or), left, right) -> (
       match natural facts left, natural facts right with
       | Some Value_kind.Boolean, Some Value_kind.Boolean -> Some Value_kind.Boolean
@@ -155,6 +147,18 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       in
       site_kind facts Typing_facts.Call position ~what:"a call" ~expected
   | _ -> None
+
+and written_kind facts (w : write) : Value_kind.t option =
+  match w with
+  | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
+      match natural facts receiver with
+      | Some (Value_kind.Array item) -> Value_kind.of_shape item
+      | _ -> None)
+  | Assign { target = To_member (receiver, key); operator = Set; _ } -> (
+      match natural facts receiver with
+      | Some (Value_kind.Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
+      | _ -> None)
+  | Assign _ | Update _ | Destructure _ -> None
 
 and tag_read_union facts (e : expression) : Kava_types.union option =
   match e with

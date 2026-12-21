@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	one-effect	4	19	`xs[2] = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets

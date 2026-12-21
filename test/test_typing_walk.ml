@@ -424,6 +424,15 @@ let () =
   same "an assignment inside an expression is refused (Steve 12-20: one effect per statement)" (outcome "let s = \"a\";\nlet t = \"b\";\nt = (s += \"x\");\nprint_line(`${t}`);\n")
     "kava: `s += \"x\"` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 3, column 6)";
   same "near miss: the same as two statements" (outcome "let s = \"a\";\nlet t = \"b\";\ns += \"x\";\nt = s;\nprint_line(`${t}`);\n") "ok";
+  same "of two nested writes, the first in the source is named"
+    (outcome "let a = 0;\nlet b = 0;\nlet c = 0;\nif ((a = 1) === 1) { b = (c = 2); }\nprint_line(`${a}`);\n")
+    "kava: `a = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 4, column 6)";
+  same "of a store's two nested writes, the key's is named first"
+    (outcome "const o = [0, 0];\nlet i = 0;\nlet j = 0;\no[i++] = (j = 1);\nprint_line(`${j}`);\n")
+    "kava: `i++` is a step inside an expression: write it as a statement of its own, then use what it sets (line 4, column 3)";
+  same "a write in a parameter's default is refused"
+    (outcome "let x = 0;\nfunction f(p = (x = 1)) {\n  return p;\n}\nprint_line(`${f()}`);\n")
+    "kava: `x = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 2, column 17)";
   same "near miss: converted, loose code adds it" (outcome "print_line(`${toNumber(\"abc\".length) + 0.5}`);\n") "ok";
   same "a string literal ordered against a number is refused" (outcome (typed "  print_line(`${\"a\" < n}`);\n"))
     "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 21)";

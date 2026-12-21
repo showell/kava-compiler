@@ -329,8 +329,6 @@ and plain_expression facts own ~at (e : expression) =
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
       expression facts own ~at receiver;
       expression facts own ~at key
-  | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
-      item_stored facts own ~at ~receiver ~key ~value ~bracket_at
   | Null | Undefined -> refuse "null or undefined" at
   | Object_lit (parts, _) ->
       List.iter
@@ -342,17 +340,12 @@ and plain_expression facts own ~at (e : expression) =
       refuse Union_facts.tag_read_refusal (Some position)
   | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object _) -> true | _ -> false) ->
       object_read facts own ~at receiver (Some position)
-  | Assign { target = To_member (receiver, _); operator = Set; value; position; _ } ->
-      object_read facts own ~at receiver (Some position);
-      expression facts own ~at value
-  | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
-  | Assign { position; _ } | Update { position; _ } -> refuse "an assignment used as a value" (Some position)
   | Member { position; _ } | Optional_member { position; _ } -> refuse "a property read" (Some position)
   | Optional_index { position; _ } -> refuse "an optional index read" (Some position)
   | Optional_call { position; _ } -> refuse "an optional call" (Some position)
   | Chain _ -> refuse "an optional chain" at
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
-  | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
+  | Written _ -> .
   | New _ when Map_forms.is_made e -> ()
   | New (_, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
   | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
@@ -381,8 +374,8 @@ and arguments_checked facts own ~at arguments =
       | Spread (_, position) -> refuse "a spread argument" (Some position))
     arguments
 
-let statement_expression facts own ~at (e : expression) =
-  match e with
+let statement_write facts own ~at (w : write) =
+  match w with
   | Assign { target = To_name (_, Local { binding; _ }, _) as target; operator; value; position; _ } -> (
       (match target with
        | To_name (name, slot, p) -> expression facts own ~at (Name (name, slot, p))
@@ -404,6 +397,10 @@ let statement_expression facts own ~at (e : expression) =
   | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
   | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
   | Update { position; _ } -> refuse "a step of an item" (Some position)
+  | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
+
+let statement_expression facts own ~at (e : expression) =
+  match e with
   | Call { callee = Member { receiver; key = "sort"; position = member_at; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
     when Program_facts.is_comparator facts binding -> (
       expression facts own ~at receiver;
@@ -445,6 +442,7 @@ and collection_walk facts own ~result ~at ({ pattern; body; position; _ } : for_
 and plain_statement facts own ~result ~top ~at (s : statement) =
   match s with
   | Expression e -> statement_expression facts own ~at e
+  | Effect w -> statement_write facts own ~at w
   | Declare (Self_name, _) -> refuse "a function's own name" at
   | Declare ((Let | Const), declarators) ->
       List.iter
@@ -484,7 +482,7 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
       ignore labels;
       statement facts own ~result ~top:false ~at init;
       Option.iter (expression facts own ~at) test;
-      Option.iter (statement_expression facts own ~at) update;
+      Option.iter (fun (u : loop_update) -> match u with Stepped_by w -> statement_write facts own ~at w | Evaluated e -> statement_expression facts own ~at e) update;
       statement facts own ~result ~top:false ~at body
   | Block_statement { statements; _ } -> List.iter (statement facts own ~result ~top:false ~at) statements
   | Return Undefined -> if result <> None then refuse "a `return` with no value from a function with a result type" at
@@ -594,27 +592,32 @@ and comparator_checked facts (comparator : declared_function) =
       | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
       | Object_lit (_, position) -> refused "writes an object (it allocates)" (Some position)
+      | New (_, _, position) -> refused "calls `new` (it allocates)" (Some position)
+      | Function definition -> refused "writes a function" (Some definition.position)
+      | Null | Undefined -> refused "reads null or undefined" (Some f.position)
+      | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)
+      | Chain _ -> refused "reads an optional chain" (Some f.position)
+      | Instance _ | Instance_of _ -> refused "reads a class's instance" (Some f.position)
+      | Written _ -> .
+    and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
+    let written (w : write) =
+      match w with
       | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
           if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text then
             refused "joins strings (it allocates)" (Some position);
           expression value
       | Update { target = To_name (_, Local { binding; _ }, _); _ } when is_own binding -> ()
       | Assign { position; _ } | Update { position; _ } -> refused "writes something but its own locals" (Some position)
-      | New (_, _, position) -> refused "calls `new` (it allocates)" (Some position)
-      | Function definition -> refused "writes a function" (Some definition.position)
-      | Null | Undefined -> refused "reads null or undefined" (Some f.position)
-      | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)
-      | Chain _ -> refused "reads an optional chain" (Some f.position)
       | Destructure (_, _, position) -> refused "destructures" (Some position)
-      | Instance _ | Instance_of _ -> refused "reads a class's instance" (Some f.position)
-    and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
+    in
     let rec statement (s : statement) =
       match s with
       | Expression e | Return e -> expression e
+      | Effect w -> written w
       | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter expression d.init) declarators
       | If (test, yes, no) -> expression test; statement yes; statement no
       | While { test; body; _ } -> expression test; statement body
-      | For { init; test; update; body; _ } -> statement init; Option.iter expression test; Option.iter expression update; statement body
+      | For { init; test; update; body; _ } -> statement init; Option.iter expression test; Option.iter (fun (u : loop_update) -> match u with Stepped_by w -> written w | Evaluated e -> expression e) update; statement body
       | For_of { position; _ } -> refused "walks with for-of (a string's walk allocates each character)" (Some position)
       | Block_statement { statements; _ } -> List.iter statement statements
       | Labelled (_, inner) -> statement inner

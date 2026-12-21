@@ -15,7 +15,7 @@ type scope = { level : int; places : Bytecode.program_frame_declared Rlist.t; ki
 type try_region_handler = 
 Waiting | Gone
 
-type try_region = { handler : try_region_handler; finally : Ast.block option; scopes : int }
+type try_region = { handler : try_region_handler; finally : Ast.js_block option; scopes : int }
 
 type state = { codes : Bytecode.code Rlist.t; functions : function_ Rlist.t; scopes : scope Rlist.t; breakables : breakable Rlist.t; tries : try_region Rlist.t }
 
@@ -36,7 +36,7 @@ At_call | At_entry
 
 type layout = { names : Rstr.t Rlist.t; kinds : Bytecode.kind Rlist.t; parameters : int; capture : bool; boxes : layout_boxes }
 
-type assignment = { target : Ast.target; operator : Ast.assignment_operator; value : Ast.expression; 
+type assignment = { target : Ast.js_target; operator : Ast.assignment_operator; value : Ast.js_expression; 
 at : Lexer.source_position }
 
 type program_error = 
@@ -91,14 +91,14 @@ type write_refusal_error =
 Writable
 
 type update_compiled_argument = 
-{ target : Ast.target; update : Bytecode.update }
+{ target : Ast.js_target; update : Bytecode.update }
 
 type call_compiled_argument = 
-{ callee : Ast.expression; arguments : Ast.element list; 
+{ callee : Ast.js_expression; arguments : Ast.js_element list; 
 at : Lexer.source_position }
 
 type chain_call_argument = 
-{ callee : Ast.expression; arguments : Ast.element list; optional : bool; 
+{ callee : Ast.js_expression; arguments : Ast.js_element list; optional : bool; 
 at : Lexer.source_position }
 
 type exit_target_found_not_found = 
@@ -269,14 +269,14 @@ let kind_of_binding (binding : Ast.binding) : Bytecode.kind =
 | Ast.Const -> (Bytecode.Fixed)
 | Ast.Self_name -> (Bytecode.Self_name))
 
-let kinds_of (names : Rstr.t Rlist.t) (statements : Ast.statement list) : Bytecode.kind Rlist.t =
+let kinds_of (names : Rstr.t Rlist.t) (statements : Ast.js_statement list) : Bytecode.kind Rlist.t =
 begin
 let kinds' = ref ((Rdict.empty)) in
 List.iter (fun statement ->
 begin
 (match statement with
 | Ast.Declare (binding, declarators) when ((binding) <> (Ast.Let)) -> (begin
-List.iter (fun (declarator : Ast.declarator) ->
+List.iter (fun (declarator : Ast.js_declarator) ->
 begin
 List.iter (fun name ->
 begin
@@ -302,7 +302,7 @@ let is_plain_local (reached : reached) : bool =
 | Own { place = Bytecode.Slot (_); kind = Bytecode.Mutable; ready = true; _ } -> (true)
 | _ -> (false))
 
-let rec is_pure (expression : Ast.expression) : bool =
+let rec is_pure (expression : Ast.js_expression) : bool =
 (match expression with
 | Ast.Number (_, _, _) -> (true)
 | Ast.Text (_) -> (true)
@@ -314,7 +314,7 @@ let rec is_pure (expression : Ast.expression) : bool =
 | Ast.Array_lit (items, _) -> ((List.for_all is_pure_element items))
 | Ast.Object_lit (parts, _) -> ((List.for_all (fun part ->
 (match part with
-| Ast.Field (p) -> ((is_pure ((p : Ast.property).value)))
+| Ast.Field (p) -> ((is_pure ((p : Ast.js_property).value)))
 | Ast.Object_spread (spread, _) -> ((is_pure (spread))))) parts))
 | Ast.Unary { operand = left; _ } -> ((is_pure (left)))
 | Ast.Binary { left; right; _ } -> ((((is_pure (left))) && ((is_pure (right)))))
@@ -322,11 +322,9 @@ let rec is_pure (expression : Ast.expression) : bool =
 | Ast.Conditional (test, yes, no) -> ((((is_pure (test))) && ((((is_pure (yes))) && ((is_pure (no)))))))
 | Ast.Member { receiver = left; _ } -> ((is_pure (left)))
 | Ast.Index { receiver = left; key = right; _ } -> ((((is_pure (left))) && ((is_pure (right)))))
-| Ast.Assign _ -> (false)
-| Ast.Update _ -> (false)
+| Ast.Written _ -> (false)
 | Ast.Call _ -> (false)
 | Ast.Function (_) -> (false)
-| Ast.Destructure (_, _, _) -> (false)
 | Ast.New (_, _, _) -> (false)
 | Ast.Instance (_, _) -> (false)
 | Ast.Instance_of (_, _, _, _) -> (false)
@@ -335,7 +333,7 @@ let rec is_pure (expression : Ast.expression) : bool =
 | Ast.Optional_call _ -> (false)
 | Ast.Chain (chain) -> ((is_pure (chain))))
 
-and is_pure_element (element : Ast.element) : bool =
+and is_pure_element (element : Ast.js_element) : bool =
 (match element with
 | Ast.Single (expression) -> ((is_pure (expression)))
 | Ast.Spread (expression, _) -> ((is_pure (expression))))
@@ -407,7 +405,7 @@ at) : Bytecode.op option =
 | Captured { kind = Bytecode.Self_name; _ } -> (Some ((self_name_refusal (name) (at))))
 | _ -> (None))
 
-let is_spread (element : Ast.element) : bool =
+let is_spread (element : Ast.js_element) : bool =
 (match element with
 | Ast.Spread (_, _) -> (true)
 | Ast.Single (_) -> (false))
@@ -417,7 +415,7 @@ let is_undeclared (state : state) (slot : Ast.slot) : bool =
 | Undeclared -> (true)
 | _ -> (false))
 
-let is_undeclared_outside_node (state : state) (tree : Ast.expression) : bool =
+let is_undeclared_outside_node (state : state) (tree : Ast.js_expression) : bool =
 (match tree with
 | Ast.Name (name, slot, _) -> (begin
 let undeclared = ((((reached_of (state) (slot))).reached) = (Undeclared)) in
@@ -425,12 +423,12 @@ let undeclared = ((((reached_of (state) (slot))).reached) = (Undeclared)) in
 end)
 | _ -> (false))
 
-let is_optional_link (tree : Ast.expression) : bool =
+let is_optional_link (tree : Ast.js_expression) : bool =
 (match tree with
 | (Ast.Optional_member _ | Ast.Optional_index _ | Ast.Optional_call _) -> (true)
 | _ -> (false))
 
-let short_if_optional (tree : Ast.expression) : Emitted_ops.t =
+let short_if_optional (tree : Ast.js_expression) : Emitted_ops.t =
 (if (is_optional_link (tree)) then (begin
 (Emitted_ops.of_list [ Short ])
 end)
@@ -517,14 +515,14 @@ end
 let resolved (ops : Emitted_ops.t) ~offset:(offset) ~exit:(exit) ~next:(next) ~target:(target) : Emitted_ops.t =
 (Emitted_ops.resolved_breakable ops ~offset ~exit ~next ~target)
 
-let rec block_body (state : state) (statements : Ast.statement list) : compiled =
+let rec block_body (state : state) (statements : Ast.js_statement list) : compiled =
 begin
 let hoisted = (hoisted_functions (state) (statements)) in
 let body = (statement_list ((hoisted : compiled).state) (statements)) in
 (compiled ((body : compiled).state) ((Emitted_ops.concat ((hoisted : compiled).ops) ((body : compiled).ops))))
 end
 
-and hoisted_functions (state : state) (statements : Ast.statement list) : compiled =
+and hoisted_functions (state : state) (statements : Ast.js_statement list) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Emitted_ops.empty) in
@@ -545,7 +543,7 @@ end) statements;
 (compiled (!state') (!ops))
 end
 
-and function_made (state : state) (definition : Ast.function_definition) : function_made_result =
+and function_made (state : state) (definition : Ast.js_function_definition) : function_made_result =
 begin
 let ready = (match definition.parameters.binding with
 | Ast.Plain -> ((List.length (definition.parameters.names)))
@@ -573,13 +571,13 @@ let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
 (c).from))); definition = definition }) } : function_made_result)
 end
 
-and parameters_bound (state : state) ~items:(items : Ast.defaulted_pattern list) ~rest:(rest : Ast.pattern option) ~packed:(packed) ~at:(
+and parameters_bound (state : state) ~items:(items : Ast.js_defaulted_pattern list) ~rest:(rest : Ast.js_pattern option) ~packed:(packed) ~at:(
 at) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Emitted_ops.empty) in
 let i = ref (0) in
-List.iter (fun (item : Ast.defaulted_pattern) ->
+List.iter (fun (item : Ast.js_defaulted_pattern) ->
 begin
 let given = (defaulted (!state') (item.default)) in
 let bound = (pattern_bound ((given : compiled).state) (item.pattern) (({ how = Declaring; origin = Value_rules.Argument; at = at } : pattern_binding))) in
@@ -599,7 +597,7 @@ let bound = (pattern_bound (!state') (inner) (({ how = Declaring; origin = Value
 end))
 end
 
-and defaulted (state : state) (default : Ast.expression option) : compiled =
+and defaulted (state : state) (default : Ast.js_expression option) : compiled =
 (match default with
 | None -> ((compiled (state) (Emitted_ops.empty)))
 | Some (tree) -> (begin
@@ -608,7 +606,7 @@ let done_ = (expression_compiled (state) (tree)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Skip_if_not_undefined ((Emitted_ops.len ((done_ : compiled).ops)))) ])) ((done_ : compiled).ops))))
 end))
 
-and expression_compiled (state : state) (tree : Ast.expression) : compiled =
+and expression_compiled (state : state) (tree : Ast.js_expression) : compiled =
 (match tree with
 | Ast.Number (number, _, _) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_number (number)) ]))))
 | Ast.Text (text) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_text (text)) ]))))
@@ -616,7 +614,7 @@ and expression_compiled (state : state) (tree : Ast.expression) : compiled =
 | Ast.Null -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_null) ]))))
 | Ast.Undefined -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_undefined) ]))))
 | Ast.Template (texts, parts, places) -> (begin
-let rec pieces state ops (parts : Ast.expression list) (texts : Rstr.t list) (places : Lexer.source_position list) : compiled =
+let rec pieces state ops (parts : Ast.js_expression list) (texts : Rstr.t list) (places : Lexer.source_position list) : compiled =
 (match (parts, texts, places) with
 | ([], _, _) -> (compiled state ops)
 | (part :: parts, piece :: texts, at :: places) -> (begin
@@ -649,11 +647,11 @@ begin
 (match part with
 | Ast.Field (written) -> (begin
 
-let done_ = (expression_compiled (!state') ((written : Ast.property).value)) in
+let done_ = (expression_compiled (!state') ((written : Ast.js_property).value)) in
 state' := (done_ : compiled).state;
 ops' := 
 (Emitted_ops.append (
-(Emitted_ops.concat (!ops') ((done_ : compiled).ops))) (Do (Bytecode.Set_field ((written : Ast.property).key))));
+(Emitted_ops.concat (!ops') ((done_ : compiled).ops))) (Do (Bytecode.Set_field ((written : Ast.js_property).key))));
 ()
 end)
 | Ast.Object_spread (spread, site) -> (begin
@@ -691,8 +689,8 @@ let then_ = (expression_compiled ((tested : compiled).state) (yes)) in
 let otherwise = (expression_compiled ((then_ : compiled).state) (no)) in
 (compiled ((otherwise : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.append ((tested : compiled).ops) (Do (Bytecode.Jump_if_false ((U64.plus ((Emitted_ops.len ((then_ : compiled).ops))) (1))))))) ((Emitted_ops.append ((then_ : compiled).ops) (Do (Bytecode.Jump ((Emitted_ops.len ((otherwise : compiled).ops))))))))) ((otherwise : compiled).ops))))
 end)
-| Ast.Assign { target; operator; value; position = site; operator_position = _ } -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site)))
-| Ast.Update { target; step; fixity; position = site; operator_position = _ } -> (begin
+| Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = _ })) -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site)))
+| Ast.Written (Ast.Nested (Ast.Update { target; step; fixity; position = site; operator_position = _ })) -> (begin
 let update = ({ delta = (match step with
 | Ast.Increment -> (1.0)
 | Ast.Decrement -> (-1.0)); fixity = fixity; at = site } : Bytecode.update) in
@@ -739,7 +737,7 @@ let done_ = (link_compiled (state) (chain)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.resolved_chain ((done_ : compiled).ops))))
 end)
 | (Ast.Optional_member _ | Ast.Optional_index _ | Ast.Optional_call _) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
-| Ast.Destructure (pattern, value, site) -> (begin
+| Ast.Written (Ast.Nested (Ast.Destructure (pattern, value, site))) -> (begin
 let made = (expression_compiled (state) (value)) in
 let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigning; origin = Value_rules.Written (value); at = site } : pattern_binding))) in
 (compiled ((bound : compiled).state) ((Emitted_ops.concat ((Emitted_ops.append ((made : compiled).ops) (Do (Bytecode.Duplicate)))) ((bound : compiled).ops))))
@@ -863,7 +861,7 @@ end)) in
 end))
 end
 
-and elements_array (state : state) (elements : Ast.element list) : compiled =
+and elements_array (state : state) (elements : Ast.js_element list) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref ((Emitted_ops.of_list [ Do (Bytecode.New_array) ])) in
@@ -892,7 +890,7 @@ end) elements;
 (compiled (!state') (!ops))
 end
 
-and singles (state : state) (elements : Ast.element list) : compiled =
+and singles (state : state) (elements : Ast.js_element list) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Emitted_ops.empty) in
@@ -912,7 +910,7 @@ end) elements;
 (compiled (!state') (!ops))
 end
 
-and link_compiled (state : state) (tree : Ast.expression) : compiled =
+and link_compiled (state : state) (tree : Ast.js_expression) : compiled =
 (match tree with
 | (Ast.Member { receiver = object_; key; position = site; _ } | Ast.Optional_member { receiver = object_; key; position = site; _ }) -> (begin
 let holder = (link_compiled (state) (object_)) in
@@ -980,7 +978,7 @@ end)) in
 end))
 end
 
-and pattern_bound (state : state) (pattern : Ast.pattern) (binding : pattern_binding) : compiled =
+and pattern_bound (state : state) (pattern : Ast.js_pattern) (binding : pattern_binding) : compiled =
 (match pattern with
 | Ast.Leaf (target) -> ((leaf_bound (state) (target) (binding)))
 | Ast.Array_pattern (items, rest) -> (begin
@@ -1016,7 +1014,7 @@ end)
 let ({ state = placed; slot = held; _ } : with_hidden_slots_result) = (with_hidden_slots (state) (1)) in
 let state' = ref (placed) in
 let ops = ref ((ops_of ((Rlist.of_list [ (Bytecode.Check_destructurable { properties = properties; origin = (binding).origin; at = (binding : pattern_binding).at }); Bytecode.Set_local (held) ])))) in
-List.iter (fun (part : Ast.property_pattern) ->
+List.iter (fun (part : Ast.js_property_pattern) ->
 begin
 let given = (defaulted (!state') (part.value.default)) in
 let bound = (pattern_bound ((given : compiled).state) (part.value.pattern) (({ (binding) with origin = Value_rules.Nested } : pattern_binding))) in
@@ -1031,12 +1029,12 @@ end) properties;
 | None -> ((compiled (!state') (!ops)))
 | Some (inner) -> (begin
 let bound = (pattern_bound (!state') (inner) (({ (binding) with origin = Value_rules.Nested } : pattern_binding))) in
-let left = (Bytecode.Properties_left { keys = (Rlist.of_list (Long_lists.map (fun (part : Ast.property_pattern) -> part.key) properties)); at = (binding : pattern_binding).at }) in
+let left = (Bytecode.Properties_left { keys = (Rlist.of_list (Long_lists.map (fun (part : Ast.js_property_pattern) -> part.key) properties)); at = (binding : pattern_binding).at }) in
 (compiled ((bound : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat (!ops) ((ops_of ((Rlist.of_list [ Bytecode.Load_local (held); left ])))))) ((bound : compiled).ops))))
 end))
 end))
 
-and leaf_bound (state : state) (target : Ast.target) (binding : pattern_binding) : compiled =
+and leaf_bound (state : state) (target : Ast.js_target) (binding : pattern_binding) : compiled =
 (match ((binding).how, target) with
 | (Declaring, Ast.To_name (_, slot, 
 at)) -> (begin
@@ -1095,7 +1093,7 @@ let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 (compiled ((keyed : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((holder : compiled).ops) ((keyed : compiled).ops))) (Do (Bytecode.Update_index (update))))))
 end))
 
-and statement_list (state : state) (statements : Ast.statement list) : compiled =
+and statement_list (state : state) (statements : Ast.js_statement list) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Emitted_ops.empty) in
@@ -1111,11 +1109,16 @@ end) statements;
 (compiled (!state') (!ops))
 end
 
-and statement_compiled (state : state) (statement : Ast.statement) : compiled =
+and statement_compiled (state : state) (statement : Ast.js_statement) : compiled =
 (match statement with
 | Ast.Expression (tree) -> (begin
 
 let done_ = (expression_compiled (state) (tree)) in
+(compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop)))))
+end)
+| Ast.Effect (w) -> (begin
+
+let done_ = (expression_compiled (state) ((Ast.Written (Ast.Nested w)))) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop)))))
 end)
 | Ast.Declare (_, declarators) -> ((declarations (state) (declarators)))
@@ -1161,7 +1164,7 @@ let ops = (resolved ((done_ : compiled).ops) ~offset:(0) ~exit:((Emitted_ops.len
 end)
 | Ast.Empty -> ((compiled (state) (Emitted_ops.empty))))
 
-and block (state : state) (tree_block : Ast.block) : compiled =
+and block (state : state) (tree_block : Ast.js_block) : compiled =
 (match tree_block.scope with
 | None -> ((statement_list (state) (tree_block.statements)))
 | Some { Ast.names = scope_names; _ } -> (begin
@@ -1171,11 +1174,11 @@ let body = (block_body ((entered : compiled).state) (tree_block.statements)) in
 (compiled ((left_scope ((body : compiled).state))) ((Emitted_ops.concat ((entered : compiled).ops) ((body : compiled).ops))))
 end))
 
-and declarations (state : state) (declarators : Ast.declarator list) : compiled =
+and declarations (state : state) (declarators : Ast.js_declarator list) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Emitted_ops.empty) in
-List.iter (fun (declarator : Ast.declarator) ->
+List.iter (fun (declarator : Ast.js_declarator) ->
 begin
 (match (declarator.pattern, declarator.init) with
 | (Ast.Leaf (Ast.To_name (_, slot, 
@@ -1251,7 +1254,7 @@ in
 loop_1 at
 end
 
-and for_loop (state : state) (loop : Ast.for_loop) : compiled =
+and for_loop (state : state) (loop : Ast.js_for_loop) : compiled =
 begin
 let names = Rlist.of_list loop.names in
 let entered = (entered_scope (state) (({ names = names; kinds = (kinds_of (names) ([ loop.init ])); parameters = 0; capture = loop.captures; boxes = At_entry } : layout))) in
@@ -1277,9 +1280,9 @@ let copies = (Rlist.keep_oks ((scope).places) ((fun place ->
 | Bytecode.Boxed (slot) -> (Some (Do (Bytecode.Copy_box (slot))))
 | Bytecode.Slot (_) -> (None))))) in
 let updated = (match loop.update with
-| Some (tree) -> (begin
+| Some (update) -> (begin
 
-let done_ = (expression_compiled ((passed : compiled).state) (tree)) in
+let done_ = (expression_compiled ((passed : compiled).state) ((Ast.js_update_expression update))) in
 ({ state = (done_ : compiled).state; ops = (Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop))) } : compiled)
 end)
 | None -> (({ state = (passed : compiled).state; ops = Emitted_ops.empty } : compiled))) in
@@ -1307,7 +1310,7 @@ let ops = (Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.concat (check_o
 (compiled ((left_scope ((updated : compiled).state))) ((Emitted_ops.concat (head) (ops))))
 end
 
-and for_of_loop (state : state) (loop : Ast.for_of_loop) : compiled =
+and for_of_loop (state : state) (loop : Ast.js_for_of_loop) : compiled =
 begin
 let walked = (expression_compiled (state) (loop.iterable)) in
 let ({ state = placed; slot = hidden; _ } : with_hidden_slots_result) = (with_hidden_slots ((walked : compiled).state) (2)) in
@@ -1326,11 +1329,11 @@ let evaluated_2 = (resolved (pass) ~offset:(1) ~exit:(total) ~next:(Some (0)) ~t
 (compiled ((left_scope ((breakable_left ((passed : compiled).state))))) ((Emitted_ops.concat (head) ((Emitted_ops.append (start) (Do (Bytecode.Loop (total))))))))
 end
 
-and switch_compiled (state : state) (switch : Ast.switch_statement) : compiled =
+and switch_compiled (state : state) (switch : Ast.js_switch_statement) : compiled =
 begin
 let subject = (expression_compiled (state) (switch.discriminant)) in
 let ({ state = placed; slot = held; _ } : with_hidden_slots_result) = (with_hidden_slots ((subject : compiled).state) (1)) in
-let statements = (List.concat_map (fun (each : Ast.case) -> each.statements) switch.cases) in
+let statements = (List.concat_map (fun (each : Ast.js_case) -> each.statements) switch.cases) in
 let entered = (match switch.scope with
 | Some { Ast.names = scope_names; _ } -> (begin
 let names = Rlist.of_list scope_names in
@@ -1341,7 +1344,7 @@ let hoisted = (hoisted_functions ((entered : compiled).state) (statements)) in
 let ({ state = inside; target = target; _ } : breakable_entered_result) = (breakable_entered ((hoisted : compiled).state) ~kind:(Switch) ~labels:(Rlist.empty)) in
 let state' = ref (inside) in
 let tests' = ref (Rlist.empty) in
-List.iter (fun (each : Ast.case) ->
+List.iter (fun (each : Ast.js_case) ->
 begin
 (match each.test with
 | Some (tree) -> (begin
@@ -1359,7 +1362,7 @@ tests' :=
 end))
 end) switch.cases;
 let bodies' = ref (Rlist.empty) in
-List.iter (fun (each : Ast.case) ->
+List.iter (fun (each : Ast.js_case) ->
 begin
 
 let done_ = (statement_list (!state') (each.statements)) in
@@ -1421,7 +1424,7 @@ let head = (Emitted_ops.concat ((Emitted_ops.concat ((subject : compiled).ops) (
 (compiled (left) ((Emitted_ops.concat ((Emitted_ops.concat (head) (test_ops))) (body_ops))))
 end
 
-and try_compiled (state : state) (({ block = tried; handler = handler; finalizer = finalizer } : Ast.try_statement) : Ast.try_statement) : compiled =
+and try_compiled (state : state) (({ block = tried; handler = handler; finalizer = finalizer } : Ast.js_try_statement) : Ast.js_try_statement) : compiled =
 begin
 let outer = (state : state).tries in
 let has_finally = (match finalizer with
@@ -1487,7 +1490,7 @@ let ops = (Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.concat (tried_o
 end))
 end
 
-and catch_compiled (state : state) (clause : Ast.catch_clause) : compiled =
+and catch_compiled (state : state) (clause : Ast.js_catch_clause) : compiled =
 (match clause.bound with
 | None -> (begin
 let body = (block (state) (clause.body)) in
@@ -1502,7 +1505,7 @@ let body = (block ((bound : compiled).state) (clause.body)) in
 (compiled ((left_scope ((body : compiled).state))) ((Emitted_ops.concat ((Emitted_ops.concat ((entered : compiled).ops) ((bound : compiled).ops))) ((body : compiled).ops))))
 end))
 
-and while_loop (state : state) (({ test; body; order; labels } : Ast.while_loop) : Ast.while_loop) : compiled =
+and while_loop (state : state) (({ test; body; order; labels } : Ast.js_while_loop) : Ast.js_while_loop) : compiled =
 begin
 let tested = (expression_compiled (state) (test)) in
 let ({ state = inside; target = target; _ } : breakable_entered_result) = (breakable_entered ((tested : compiled).state) ~kind:(Loop) ~labels:((Rlist.of_list labels))) in
@@ -1523,7 +1526,7 @@ end)) in
 (compiled ((breakable_left ((passed : compiled).state))) (ops))
 end
 
-let program (tree : Ast.program) : (Bytecode.program, program_error) result =
+let program (tree : Ast.js_program) : (Bytecode.program, program_error) result =
 (match (begin
 let names = (match tree.scope with
 | Some { Ast.names = scope_names; _ } -> (Rlist.of_list scope_names)

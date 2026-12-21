@@ -120,7 +120,7 @@ let () =
      | Some (Member { receiver = Call { span = call; _ }; key = "y"; span = member; _ }) -> call = { start_offset = 0; end_offset = 4 } && member = { start_offset = 0; end_offset = 6 }
      | _ -> false);
   check "`x++;`: the postfix Update ends past its `++`"
-    (match expression_of "x++;" with Some (Update { span; _ }) -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
+    (match Parser.unresolved_program "x++;" with Ok { statements = [ Ast.Effect (Update { span; _ }) ]; _ } -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
   check "F7: `x` read before and after a block that shadows it is one binding; the block's `x` is another"
     (match Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core with
      | Ok

@@ -15,7 +15,7 @@ module Node_table = Hashtbl.Make (struct
   let rec place depth (e : Ast.expression) : Lexer.source_position option =
     match e with
     | Number (_, _, position) | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
-    | Index { position; _ } | Call { position; _ } | Assign { position; _ } ->
+    | Index { position; _ } | Call { position; _ } ->
         Some position
     | (Object_lit _ | Conditional _) when depth = 0 -> None
     | Object_lit (parts, _) ->
@@ -30,6 +30,12 @@ module Node_table = Hashtbl.Make (struct
     | _ -> None
 
   let hash (e : Ast.expression) = match place 3 e with Some position -> Hashtbl.hash position | None -> Hashtbl.hash e
+end)
+
+module Write_table = Hashtbl.Make (struct
+  type t = Ast.write
+  let equal = ( == )
+  let hash (w : Ast.write) = Hashtbl.hash (Ast_places.write_place w)
 end)
 
 type top_function = { definition : Ast.declared_function; signature : Typing_facts.signature option }
@@ -71,7 +77,7 @@ let wantless_places (statements : statement list) (comparators : (Binding.t * de
     (function
       | Tree_nodes.An_expression (Binary { operator; left; right; _ }) when is_bitwise operator -> leaves Bitwise_operand left; leaves Bitwise_operand right
       | Tree_nodes.An_expression (Unary { operator = Bit_not; operand; _ }) -> leaves Bitwise_operand operand
-      | Tree_nodes.An_expression (Index { key; _ } | Assign { target = To_index { key; _ }; _ } | Update { target = To_index { key; _ }; _ }) -> leaves Index_key key
+      | Tree_nodes.An_expression (Index { key; _ }) | Tree_nodes.A_write (Assign { target = To_index { key; _ }; _ } | Update { target = To_index { key; _ }; _ }) -> leaves Index_key key
       | Tree_nodes.A_statement (Switch { discriminant; cases; _ }) -> List.iter (fun (c : case) -> Option.iter (leaves (Case_of discriminant)) c.test) cases
       | _ -> ())
     statements;

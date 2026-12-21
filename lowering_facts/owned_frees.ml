@@ -68,8 +68,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
             | Leaf (To_name (_, Local { binding; _ }, _)), Some init when B.mem owner_bindings binding -> new_value init
             | _ -> ())
           declarators
-    | An_expression (Assign { target = To_name (_, Local { binding; _ }, _); value; _ }) when B.mem owner_bindings binding -> new_value value
-    | An_expression (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value; _ })
+    | A_write (Assign { target = To_name (_, Local { binding; _ }, _); value; _ }) when B.mem owner_bindings binding -> new_value value
+    | A_write (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value; _ })
       when is_in_held held_bindings receiver -> new_value value
     | An_expression (Call { callee = Member { receiver; key; _ }; arguments; _ })
       when is_storing_method key && is_in_held held_bindings receiver ->

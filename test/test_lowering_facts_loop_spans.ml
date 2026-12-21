@@ -43,18 +43,18 @@ let twin_reads text =
       (match Loop_spans.of_loop ~lays_out:(fun _ -> true) facts (Ast.For { loop with body }) with
        | None -> "kept"
        | Some plan ->
-           let table = Program_facts.Node_table.create 4 in
-           List.iter (fun (access, a) -> Program_facts.Node_table.replace table access a) plan.accesses;
+           let table = Loop_spans.Access_table.create 4 in
+           List.iter (fun (access, a) -> Loop_spans.Access_table.replace table access a) plan.accesses;
            let binding_of (e : Ast.expression) = match e with Ast.Name (_, Ast.Local { binding; _ }, _) -> Some binding | _ -> None in
            let a_array = match a_read with Ast.Index r -> binding_of r.receiver | _ -> None in
            let named e =
-             match Program_facts.Node_table.find_opt table e with
+             match Loop_spans.Access_table.find_opt table e with
              | Some array when Some array = a_array -> "a"
              | Some array when Some array = binding_of b_name -> "b"
              | Some _ -> "another"
              | None -> "unproved"
            in
-           "read " ^ named a_read ^ ", twin " ^ named twin)
+           "read " ^ named (Read a_read) ^ ", twin " ^ named (Read twin))
 
 let lowered_checks text ~twin =
   match Kava_program.read ~file:"pin.kava" text with

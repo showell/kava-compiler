@@ -113,7 +113,7 @@ let binding_text (binding : Ast.binding) = match binding with Let -> "Let" | Con
 
 let label_parts (label : int option) = match label with None -> [ "Unlabelled" ] | Some number -> [ "Named"; string_of_int number ]
 
-let rec print_block printer ~parent ~field ({ statements = block_statements; scope = block_scope; captures = block_captures } : Ast.block) =
+let rec print_block printer ~parent ~field ({ statements = block_statements; scope = block_scope; captures = block_captures } : Ast.js_block) =
   let id = print_node printer ~parent ~field "Block" in
   print_statements printer ~parent:id ~field:"statements" block_statements;
   print_scope printer ~parent:id ~field:"scoping" (Option.map (fun (declared : Ast.scope) -> declared.names) block_scope);
@@ -122,11 +122,14 @@ let rec print_block printer ~parent ~field ({ statements = block_statements; sco
 and print_statements printer ~parent ~field statements =
   statements |> List.iter (fun statement -> print_statement printer ~parent ~field statement)
 
-and print_statement printer ~parent ~field (statement : Ast.statement) =
+and print_statement printer ~parent ~field (statement : Ast.js_statement) =
   match statement with
   | Expression expression ->
     let id = print_node printer ~parent ~field "Expression" in
     print_expression printer ~parent:id ~field:"1" expression
+  | Effect w ->
+    let id = print_node printer ~parent ~field "Expression" in
+    print_write printer ~parent:id ~field:"1" w
   | Declare (binding, declarators) ->
     let id = print_node printer ~parent ~field "Declare" in
     print_attribute printer ~parent:id ~field:"1" [ binding_text binding ];
@@ -160,9 +163,9 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
        print_expression printer ~parent:id ~field:"1" expression
      | None -> print_leaf printer ~parent:id ~field:"test" "Always");
     (match for_update with
-     | Some expression ->
+     | Some update ->
        let id = print_node printer ~parent:id ~field:"update" "Updated" in
-       print_expression printer ~parent:id ~field:"1" expression
+       (match update with Stepped_by w -> print_write printer ~parent:id ~field:"1" w | Evaluated e -> print_expression printer ~parent:id ~field:"1" e)
      | None -> print_leaf printer ~parent:id ~field:"update" "NoUpdate");
     print_statement printer ~parent:id ~field:"body" for_body;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text for_captures ]
@@ -205,7 +208,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     let id = print_node printer ~parent ~field "Switch" in
     let id = print_node printer ~parent:id ~field:"1" "SwitchStatement" in
     print_expression printer ~parent:id ~field:"discriminant" switch_discriminant;
-    switch_cases |> List.iter (fun ({ test = case_test; statements = case_statements } : Ast.case) ->
+    switch_cases |> List.iter (fun ({ test = case_test; statements = case_statements } : Ast.js_case) ->
         let case_id = print_node printer ~parent:id ~field:"cases" "Case" in
         (match case_test with
          | Some expression ->
@@ -227,7 +230,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_statement printer ~parent:id ~field:"2" inner
   | Empty -> print_leaf printer ~parent ~field "Empty"
 
-and print_catch_clause printer ~parent ~field ({ bound = catch_bound; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
+and print_catch_clause printer ~parent ~field ({ bound = catch_bound; body = catch_body; captures = catch_captures; position = catch_position } : Ast.js_catch_clause) =
   let id = print_node printer ~parent ~field "CatchClause" in
   (match catch_bound with
    | Some (bound, _) ->
@@ -239,14 +242,14 @@ and print_catch_clause printer ~parent ~field ({ bound = catch_bound; body = cat
   print_attribute printer ~parent:id ~field:"capture" [ capture_text catch_captures ];
   print_place printer ~parent:id ~field:"at" catch_position
 
-and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
+and print_pattern printer ~parent ~field (pattern : Ast.js_pattern) =
   match pattern with
   | Leaf target ->
     let id = print_node printer ~parent ~field "Leaf" in
     print_target printer ~parent:id ~field:"1" target
   | Array_pattern (items, rest) ->
     let id = print_node printer ~parent ~field "ArrayPattern" in
-    items |> List.iter (fun (item : Ast.array_item) ->
+    items |> List.iter (fun (item : Ast.js_array_item) ->
         match item with
         | Hole -> print_leaf printer ~parent:id ~field:"1" "Hole"
         | Item { pattern; default } ->
@@ -256,23 +259,23 @@ and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
     print_rest printer ~parent:id ~field:"2" rest
   | Object_pattern (properties, rest) ->
     let id = print_node printer ~parent ~field "ObjectPattern" in
-    properties |> List.iter (fun ({ key = property_pattern_key; value = { pattern; default } } : Ast.property_pattern) ->
+    properties |> List.iter (fun ({ key = property_pattern_key; value = { pattern; default } } : Ast.js_property_pattern) ->
         let property_id = print_node printer ~parent:id ~field:"1" "PropertyPattern" in
         print_text printer ~parent:property_id ~field:"key" property_pattern_key;
         print_pattern printer ~parent:property_id ~field:"pattern" pattern;
         print_default printer ~parent:property_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"2" rest
 
-and print_default printer ~parent ~field (default : Ast.expression option) =
+and print_default printer ~parent ~field (default : Ast.js_expression option) =
   match default with
   | Some expression ->
     let id = print_node printer ~parent ~field "Defaulted" in
     print_expression printer ~parent:id ~field:"1" expression
   | None -> print_leaf printer ~parent ~field "NoDefault"
 
-and print_expression printer ~parent ~field (expression : Ast.expression) = print_spine printer ~parent ~field expression []
+and print_expression printer ~parent ~field (expression : Ast.js_expression) = print_spine printer ~parent ~field expression []
 
-and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (unit -> unit) list) =
+and print_spine printer ~parent ~field (expression : Ast.js_expression) (rests : (unit -> unit) list) =
   match expression with
   | Binary { operator; left; right; position; span = _ } ->
     let id = print_node printer ~parent ~field "Binary" in
@@ -295,12 +298,12 @@ and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (u
   | Chain inner ->
     let id = print_node printer ~parent ~field "Chain" in
     print_spine printer ~parent:id ~field:"1" inner rests
-  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Name _ | Array_lit _ | Object_lit _ | Unary _ | Conditional _ | Assign _
-  | Update _ | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ ->
+  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Name _ | Array_lit _ | Object_lit _ | Unary _ | Conditional _ | Written _
+  | Function _ | New _ | Instance _ | Instance_of _ ->
     print_form printer ~parent ~field expression;
     List.iter (fun rest -> rest ()) rests
 
-and print_form printer ~parent ~field (expression : Ast.expression) =
+and print_form printer ~parent ~field (expression : Ast.js_expression) =
   match expression with
   | Binary _ | Logical _ | Member _ | Index _ | Call _ | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ ->
     print_spine printer ~parent ~field expression []
@@ -339,26 +342,10 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
     print_expression printer ~parent:id ~field:"1" test;
     print_expression printer ~parent:id ~field:"2" consequent;
     print_expression printer ~parent:id ~field:"3" alternate
-  | Assign { target = written; operator; value = assigned; position; operator_position = _ } ->
-    let id = print_node printer ~parent ~field "Assign" in
-    print_target printer ~parent:id ~field:"1" written;
-    print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
-    print_expression printer ~parent:id ~field:"3" assigned;
-    print_place printer ~parent:id ~field:"4" position
-  | Update { target = written; step; fixity; position; operator_position = _ } ->
-    let id = print_node printer ~parent ~field "Update" in
-    print_target printer ~parent:id ~field:"1" written;
-    print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
-    print_attribute printer ~parent:id ~field:"3" [ (match fixity with Prefix -> "Prefix" | Postfix -> "Postfix") ];
-    print_place printer ~parent:id ~field:"4" position
+  | Written (Nested w) -> print_write printer ~parent ~field w
   | Function definition ->
     let id = print_node printer ~parent ~field "Function" in
     print_function printer ~parent:id ~field:"1" ~name_text:(Option.value ~default:"") definition
-  | Destructure (written, assigned, position) ->
-    let id = print_node printer ~parent ~field "Destructure" in
-    print_pattern printer ~parent:id ~field:"1" written;
-    print_expression printer ~parent:id ~field:"2" assigned;
-    print_place printer ~parent:id ~field:"3" position
   | New (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position []
   | Instance (classes, methods) ->
     let id = print_node printer ~parent ~field "Instance" in
@@ -380,7 +367,7 @@ and print_call printer ~parent ~field ~kind ~callee ~arguments ~position rests =
     :: rests)
 
 and print_elements printer ~parent ~field elements =
-  elements |> List.iter (fun (element : Ast.element) ->
+  elements |> List.iter (fun (element : Ast.js_element) ->
       match element with
       | Single expression ->
         let id = print_node printer ~parent ~field "Single" in
@@ -392,13 +379,33 @@ and print_spread printer ~parent ~field ~expression ~position =
   print_expression printer ~parent:id ~field:"1" expression;
   print_place printer ~parent:id ~field:"2" position
 
+and print_write printer ~parent ~field (w : Ast.js_write) =
+  match w with
+  | Assign { target = written; operator; value = assigned; position; operator_position = _ } ->
+    let id = print_node printer ~parent ~field "Assign" in
+    print_target printer ~parent:id ~field:"1" written;
+    print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
+    print_expression printer ~parent:id ~field:"3" assigned;
+    print_place printer ~parent:id ~field:"4" position
+  | Update { target = written; step; fixity; position; operator_position = _ } ->
+    let id = print_node printer ~parent ~field "Update" in
+    print_target printer ~parent:id ~field:"1" written;
+    print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
+    print_attribute printer ~parent:id ~field:"3" [ (match fixity with Prefix -> "Prefix" | Postfix -> "Postfix") ];
+    print_place printer ~parent:id ~field:"4" position
+  | Destructure (written, assigned, position) ->
+    let id = print_node printer ~parent ~field "Destructure" in
+    print_pattern printer ~parent:id ~field:"1" written;
+    print_expression printer ~parent:id ~field:"2" assigned;
+    print_place printer ~parent:id ~field:"3" position
+
 and print_expressions printer ~parent ~field expressions =
   expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
-and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.function_shape -> unit =
+and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.js_function_shape -> unit =
  fun printer ~parent ~field ~name_text
     ({ name = function_name; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
-      _ Ast.function_shape) ->
+      _ Ast.js_function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (name_text function_name);
   print_texts printer ~parent:id ~field:"parameters" (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameter_names);
@@ -410,18 +417,18 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
   print_attribute printer ~parent:id ~field:"form" [ form_text ];
   print_place printer ~parent:id ~field:"at" function_position
 
-and print_parameter_binding printer ~parent ~field (binding : Ast.parameter_binding) =
+and print_parameter_binding printer ~parent ~field (binding : Ast.js_parameter_binding) =
   match binding with
   | Plain -> print_leaf printer ~parent ~field "Plain"
   | Patterned { items; rest } ->
     let id = print_node printer ~parent ~field "Patterned" in
-    items |> List.iter (fun ({ pattern; default } : Ast.defaulted_pattern) ->
+    items |> List.iter (fun ({ pattern; default } : Ast.js_defaulted_pattern) ->
         let item_id = print_node printer ~parent:id ~field:"items" "Parameter" in
         print_pattern printer ~parent:item_id ~field:"pattern" pattern;
         print_default printer ~parent:item_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"rest" rest
 
-and print_rest printer ~parent ~field (rest : Ast.pattern option) =
+and print_rest printer ~parent ~field (rest : Ast.js_pattern option) =
   match rest with
   | Some inner ->
     let id = print_node printer ~parent ~field "RestOf" in
@@ -445,7 +452,7 @@ and print_member printer ~parent ~field ~kind ~receiver ~name ~position rests =
     :: rests)
 
 and print_object_parts printer ~parent ~field parts =
-  parts |> List.iter (fun (part : Ast.object_part) ->
+  parts |> List.iter (fun (part : Ast.js_object_part) ->
       match part with
       | Field { key = property_key; value = property_value } ->
         let id = print_node printer ~parent ~field "Field" in
@@ -454,7 +461,7 @@ and print_object_parts printer ~parent ~field parts =
         print_expression printer ~parent:id ~field:"value" property_value
       | Object_spread (expression, position) -> print_spread printer ~parent ~field ~expression ~position)
 
-and print_target printer ~parent ~field (target : Ast.target) =
+and print_target printer ~parent ~field (target : Ast.js_target) =
   match target with
   | To_name (name, slot, position) -> print_name printer ~parent ~field ~kind:"ToName" ~name ~slot ~position
   | To_member (receiver, name) ->
@@ -466,7 +473,7 @@ and print_target printer ~parent ~field (target : Ast.target) =
     print_expression printer ~parent:id ~field:"1" receiver;
     print_expression printer ~parent:id ~field:"2" index
 
-and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; init = declarator_init; position = declarator_position } : Ast.declarator) =
+and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; init = declarator_init; position = declarator_position } : Ast.js_declarator) =
   let id = print_node printer ~parent ~field "Declarator" in
   print_pattern printer ~parent:id ~field:"pattern" declarator_pattern;
   (match declarator_init with
@@ -476,7 +483,7 @@ and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; ini
    | None -> print_leaf printer ~parent:id ~field:"init" "Uninitialized");
   print_place printer ~parent:id ~field:"at" declarator_position
 
-let program_lines (parsed : (Resolve.resolved_program, Lexer.fault) result) =
+let program_lines (parsed : (Resolve.js_resolved_program, Lexer.fault) result) =
   match parsed with
   | Ok resolved ->
     let printer = { out = Buffer.create 65536; last_node = 0 } in

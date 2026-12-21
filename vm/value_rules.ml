@@ -10,7 +10,7 @@ type conversion_kind = Absent | Callable | Not_callable
 
 type conversion_asked = { subject : Heap.value; key : Rstr.t }
 
-type origin = Written of Ast.expression | Argument | Nested
+type origin = Written of Ast.js_expression | Argument | Nested
 
 type kind = Object_kind | Array_kind of int | Function_kind | Builtin_kind | Error_kind | Map_kind | Set_kind | Iterator_kind
 
@@ -207,7 +207,7 @@ end))
 let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : got =
 ({ machine = (with_error (machine) (name) (message) (site)); value = Heap.Undefined } : got)
 
-let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit =
+let rec add_source_text (buffer : Buffer.t) (expression : Ast.js_expression) : unit =
   let add = Buffer.add_string buffer in
   match expression with
   | Ast.Name (name, _, _) -> add name
@@ -258,7 +258,7 @@ let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit
     add "]"
   | _ -> add "(intermediate value)"
 
-let source_text (expression : Ast.expression) : Rstr.t =
+let source_text (expression : Ast.js_expression) : Rstr.t =
   let buffer = Buffer.create 64 in
   add_source_text buffer expression;
   Buffer.contents buffer
@@ -623,7 +623,7 @@ let refused = Error (Run_status.Unsupported ("unsupported: `...rest` of anything
 | _ -> (refused))
 end
 
-let destructure_message (subject : Heap.value) (properties : Ast.property_pattern list) (origin : origin) : Rstr.t =
+let destructure_message (subject : Heap.value) (properties : Ast.js_property_pattern list) (origin : origin) : Rstr.t =
 begin
 let nothing = (match subject with
 | Heap.Null -> ("null")
@@ -635,8 +635,8 @@ let source = (match origin with
 | _ -> ("undefined")))
 | Nested -> (nothing)) in
 (match (origin, properties) with
-| (Nested, (first : Ast.property_pattern) :: _) -> (("Cannot read properties of " ^ (nothing) ^ " (reading '" ^ (first.key) ^ "')"))
-| (_, (first : Ast.property_pattern) :: _) -> (("Cannot destructure property '" ^ (first.key) ^ "' of '" ^ (source) ^ "' as it is " ^ (nothing) ^ "."))
+| (Nested, (first : Ast.js_property_pattern) :: _) -> (("Cannot read properties of " ^ (nothing) ^ " (reading '" ^ (first.key) ^ "')"))
+| (_, (first : Ast.js_property_pattern) :: _) -> (("Cannot destructure property '" ^ (first.key) ^ "' of '" ^ (source) ^ "' as it is " ^ (nothing) ^ "."))
 | (_, []) -> (("Cannot destructure '" ^ (source) ^ "' as it is " ^ (nothing) ^ ".")))
 end
 

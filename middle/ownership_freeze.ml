@@ -43,7 +43,7 @@ let rec reached (code : Ast.expression) : reach =
   | Conditional (_, yes, no) -> union [ reached yes; reached no ]
   | Logical (_, left, right) -> union [ reached left; reached right ]
   | Array_lit (items, _) -> union (elements items)
-  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ | Update _ -> Paths []
+  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ -> Paths []
   | Call { callee = Member { receiver; key; _ } | Optional_member { receiver; key; _ }; _ }
   | Optional_call { callee = Member { receiver; key; _ } | Optional_member { receiver; key; _ }; _ } ->
     if is_fresh_method key then Paths []
@@ -122,8 +122,8 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
   Tree_nodes.iter
     (fun node ->
       match node with
-      | An_expression (Assign { target; position; span; _ }) -> stored target position span "this assignment"
-      | An_expression (Update { target; position; span; _ }) -> stored target position span "this update"
+      | A_write (Assign { target; position; span; _ }) -> stored target position span "this assignment"
+      | A_write (Update { target; position; span; _ }) -> stored target position span "this update"
       | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) ->
         (match called_method callee with
          | Some (receiver, key, position)
@@ -156,7 +156,7 @@ let root_handed ~(root : Binding.t) ~(argument_hold : Lexer.source_position -> K
     (fun node ->
       match node with
       | A_statement (Declare (_, declarators)) -> List.iter (fun (d : Ast.declarator) -> Option.iter (fun init -> met init (Printf.sprintf "giving `%s` to a new name")) d.init) declarators
-      | An_expression (Assign { target = To_name _; value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
+      | A_write (Assign { target = To_name _; value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
       | An_expression (Array_lit (items, _)) -> List.iter (function Ast.Single x -> met x (Printf.sprintf "putting `%s` in an array") | Spread _ -> ()) items
       | An_expression (Object_lit (parts, _)) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
       | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) ->
@@ -194,8 +194,8 @@ let walked_dropped ~(walked : Binding.t * step list) (statements : Ast.statement
   Tree_nodes.iter
     (fun node ->
       match node with
-      | An_expression (Assign { target = To_member (receiver, key); position; _ }) -> met position "this assignment" receiver (Field key)
-      | An_expression (Assign { target = To_index { receiver; _ }; position; _ }) -> met position "this assignment" receiver Item
+      | A_write (Assign { target = To_member (receiver, key); position; _ }) -> met position "this assignment" receiver (Field key)
+      | A_write (Assign { target = To_index { receiver; _ }; position; _ }) -> met position "this assignment" receiver Item
       | An_expression (Call { callee; _ }) | An_expression (Optional_call { callee; _ }) -> (
         match called_method callee with
         | Some (receiver, (("set" | "delete") as key), at) -> met at ("`" ^ key ^ "`") receiver Item
@@ -208,8 +208,9 @@ let node_bytes (node : Tree_nodes.node) =
   match node with
   | An_expression (Name (name, _, at)) -> Some (at.offset, at.offset + String.length name)
   | An_expression
-      ( Binary { span; _ } | Unary { span; _ } | Assign { span; _ } | Update { span; _ } | Call { span; _ } | Index { span; _ }
-      | Member { span; _ } | Optional_member { span; _ } | Optional_index { span; _ } | Optional_call { span; _ } ) ->
+      ( Binary { span; _ } | Unary { span; _ } | Call { span; _ } | Index { span; _ }
+      | Member { span; _ } | Optional_member { span; _ } | Optional_index { span; _ } | Optional_call { span; _ } )
+  | A_write (Assign { span; _ } | Update { span; _ }) ->
     Some (span.start_offset, span.end_offset)
   | _ -> None
 

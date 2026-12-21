@@ -153,11 +153,15 @@ let written_afar (statements : statement list) =
     statements;
   afar
 
-let step_site (step : expression) =
+type owner = Of_expression of expression | Of_write of write
+
+let same_owner (a : owner) (b : owner) : bool = match a, b with Of_expression x, Of_expression y -> x == y | Of_write x, Of_write y -> x == y | _ -> false
+
+let step_site (step : write) =
   match step with
-  | Update { position; _ } -> Some ((position.offset, Step), step)
-  | Assign { operator = Combine _; position; _ } -> Some ((position.offset, Compound), step)
-  | Assign { operator = Set; value = Binary { position; _ } as sum; _ } -> Some ((position.offset, Sum), sum)
+  | Update { position; _ } -> Some ((position.offset, Step), Of_write step)
+  | Assign { operator = Combine _; position; _ } -> Some ((position.offset, Compound), Of_write step)
+  | Assign { operator = Set; value = Binary { position; _ } as sum; _ } -> Some ((position.offset, Sum), Of_expression sum)
   | _ -> None
 
 let writes_by_local (statements : statement list) =
@@ -229,9 +233,9 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
   let afar = written_afar statements in
   let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64; items = item_ranges arrays statements; afar } in
   let owners = Hashtbl.create 64 in
-  let owned ((offset, _) as key) (node : expression) =
+  let owned ((offset, _) as key) (node : owner) =
     match Hashtbl.find_opt owners key with
-    | Some had when had != node -> failwith (Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset)
+    | Some had when not (same_owner had node) -> failwith (Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset)
     | Some _ -> ()
     | None -> Hashtbl.replace owners key node
   in
@@ -241,15 +245,15 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
   let divisor (position : Lexer.source_position) node e = owned (position.offset, Divisor) node; Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position node right
-      | Tree_nodes.An_expression (Assign { operator = Combine Remainder; value; position; _ } as node) -> divisor position node value
-      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at node b
+      | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position (Of_expression node) right
+      | Tree_nodes.A_write (Assign { operator = Combine Remainder; value; position; _ } as node) -> divisor position (Of_write node) value
+      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at (Of_expression node) b
       | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ } as node) ->
-          site (position.offset, Sum) node (expression_range t left) (expression_range t right) ~add:(operator = Add)
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ } as node) ->
-          site (position.offset, Compound) node (local_range t binding) (expression_range t value) ~add:(operator = Add)
-      | Tree_nodes.An_expression (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ } as node) ->
-          site (position.offset, Step) node (local_range t binding) one ~add:(step = Increment)
+          site (position.offset, Sum) (Of_expression node) (expression_range t left) (expression_range t right) ~add:(operator = Add)
+      | Tree_nodes.A_write (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ } as node) ->
+          site (position.offset, Compound) (Of_write node) (local_range t binding) (expression_range t value) ~add:(operator = Add)
+      | Tree_nodes.A_write (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ } as node) ->
+          site (position.offset, Step) (Of_write node) (local_range t binding) one ~add:(step = Increment)
       | Tree_nodes.A_statement s -> (
           match Stepped_loops.of_loop s with
           | Some loop -> (

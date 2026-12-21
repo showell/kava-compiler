@@ -58,6 +58,7 @@ let counted_size ~(is_flat : expression -> bool) statements =
     (function
       | Tree_nodes.An_expression e when is_flat e -> ()
       | Tree_nodes.An_expression _ | Tree_nodes.A_statement _ -> incr n
+      | Tree_nodes.A_write _ -> incr n
       | Tree_nodes.A_pattern _ -> ())
     statements;
   !n
@@ -76,7 +77,7 @@ let written_bindings statements =
   let written = B.create 8 in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ }) ->
+      | Tree_nodes.A_write (Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ }) ->
           B.replace written binding ()
       | _ -> ())
     statements;
@@ -105,7 +106,7 @@ let body_sites (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
       | Tree_nodes.A_statement (For { test; update; body; _ }) ->
           repeated [ body ];
           Option.iter (fun e -> repeated [ Expression e ]) test;
-          Option.iter (fun e -> repeated [ Expression e ]) update
+          Option.iter (fun (u : loop_update) -> repeated [ (match u with Stepped_by w -> Effect w | Evaluated e -> Expression e) ]) update
       | Tree_nodes.A_statement (While { test; body; _ }) -> repeated [ Expression test; body ]
       | Tree_nodes.A_statement (For_of { body; _ }) -> repeated [ body ]
       | _ -> ())

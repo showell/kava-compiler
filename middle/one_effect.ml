@@ -2,64 +2,168 @@ open Ast
 
 exception Inside of Lexer.source_position * string
 
-type item = Nested of expression | Parts of expression | Statement of statement
+let found (w : js_write) =
+  let what = match w with Update _ -> "a step" | Assign _ | Destructure _ -> "an assignment" in
+  raise (Inside (Ast_places.write_place w, Printf.sprintf "`%s` is %s inside an expression: write it as a statement of its own, then use what it sets" (Expression_text.js_write_spelling w) what))
 
-let found (e : expression) position =
-  let what = match e with Update _ -> "a step" | _ -> "an assignment" in
-  raise (Inside (position, Printf.sprintf "`%s` is %s inside an expression: write it as a statement of its own, then use what it sets" (Expression_text.spelling e) what))
+let rec block (given : js_block) : block = { statements = Long_lists.map statement given.statements; scope = given.scope; captures = given.captures }
 
-let effects_held (program : Ast.program) : (unit, Refusal.t) result =
-  let work = Stack.create () in
-  let later items = List.iter (fun item -> Stack.push item work) (List.rev items) in
-  let nested xs = later (Long_lists.map (fun x -> Nested x) xs) in
-  let element (e : element) = match e with Single x | Spread (x, _) -> x in
-  let target_parts (t : target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ] in
-  let statements ss = later (Long_lists.map (fun s -> Statement s) ss) in
-  let parts (e : expression) =
-    match e with
-    | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> ()
-    | Template (_, xs, _) -> nested xs
-    | Array_lit (items, _) -> nested (Long_lists.map element items)
-    | Object_lit (fields, _) -> nested (Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) fields)
-    | Unary { operand; _ } -> nested [ operand ]
-    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> nested [ left; right ]
-    | Conditional (a, b, c) -> nested [ a; b; c ]
-    | Assign { target; value; _ } -> nested (Long_lists.append (target_parts target) [ value ])
-    | Update { target; _ } -> nested (target_parts target)
-    | Destructure (_, value, _) -> nested [ value ]
-    | Member { receiver; _ } | Optional_member { receiver; _ } -> nested [ receiver ]
-    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> nested [ receiver; key ]
-    | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> nested (callee :: Long_lists.map element arguments)
-    | Chain x | Instance (_, x) -> nested [ x ]
-    | Function definition -> statements definition.statements
+and statement (given : js_statement) : statement =
+  match given with
+  | Expression tree -> Expression (expression tree)
+  | Effect w -> Effect (write w)
+  | Declare (binding, declarators) -> Declare (binding, Long_lists.map declarator declarators)
+  | Function_declaration declared -> Function_declaration { definition = function_shape declared.definition; slot = declared.slot }
+  | If (test, yes, no) ->
+    let test = expression test in
+    let yes = statement yes in
+    If (test, yes, statement no)
+  | While loop ->
+    let test = expression loop.test in
+    While { test; body = statement loop.body; order = loop.order; labels = loop.labels }
+  | For loop ->
+    let init = statement loop.init in
+    let test = Option.map expression loop.test in
+    let update = Option.map loop_update loop.update in
+    let body = statement loop.body in
+    For { labels = loop.labels; names = loop.names; base = loop.base; init; test; update; body; captures = loop.captures }
+  | For_of loop ->
+    let pattern = pattern loop.pattern in
+    let iterable = expression loop.iterable in
+    let body = statement loop.body in
+    For_of { labels = loop.labels; binding = loop.binding; pattern; names = loop.names; base = loop.base; iterable; body; captures = loop.captures; position = loop.position }
+  | Block_statement inner -> Block_statement (block inner)
+  | Return tree -> Return (expression tree)
+  | Throw (tree, site) -> Throw (expression tree, site)
+  | Try { block = tried; handler; finalizer } ->
+    let tried = block tried in
+    let handler =
+      Option.map
+        (fun (clause : js_catch_clause) : catch_clause ->
+          let bound = Option.map (fun (bound, declared) -> (pattern bound, declared)) clause.bound in
+          { bound; body = block clause.body; captures = clause.captures; position = clause.position })
+        handler
+    in
+    Try { block = tried; handler; finalizer = Option.map block finalizer }
+  | Switch { discriminant; cases; scope; captures } ->
+    let discriminant = expression discriminant in
+    let cases =
+      Long_lists.map
+        (fun (c : js_case) : case ->
+          let test = Option.map expression c.test in
+          { test; statements = Long_lists.map statement c.statements })
+        cases
+    in
+    Switch { discriminant; cases; scope; captures }
+  | Labelled (label, body) -> Labelled (label, statement body)
+  | Break label -> Break label
+  | Continue label -> Continue label
+  | Empty -> Empty
+
+and loop_update (given : js_loop_update) : loop_update = match given with Stepped_by w -> Stepped_by (write w) | Evaluated tree -> Evaluated (expression tree)
+
+and write (given : js_write) : write =
+  match given with
+  | Assign a ->
+    let target = target a.target in
+    Assign { target; operator = a.operator; value = expression a.value; position = a.position; operator_position = a.operator_position; span = a.span }
+  | Update u -> Update { target = target u.target; step = u.step; fixity = u.fixity; position = u.position; operator_position = u.operator_position; span = u.span }
+  | Destructure (assigned, value, site) ->
+    let assigned = pattern assigned in
+    Destructure (assigned, expression value, site)
+
+and declarator (given : js_declarator) : declarator =
+  let pattern = pattern given.pattern in
+  { pattern; init = Option.map expression given.init; position = given.position }
+
+and function_shape : 'name. 'name js_function_shape -> 'name function_shape =
+ fun given ->
+  let parameters = parameters given.parameters in
+  { name = given.name; parameters; locals = given.locals; base = given.base; statements = Long_lists.map statement given.statements;
+    captures = given.captures; form = given.form; position = given.position; number = given.number }
+
+and parameters (given : js_parameters) : parameters =
+  let binding : parameter_binding =
+    match given.binding with
+    | Plain -> Plain
+    | Patterned { items; rest } ->
+      let items = Long_lists.map defaulted items in
+      Patterned { items; rest = Option.map pattern rest }
   in
-  let statement (s : statement) =
-    match s with
-    | Expression e -> later [ Parts e ]
-    | Declare (_, declarators) -> nested (List.filter_map (fun (d : declarator) -> d.init) declarators)
-    | Function_declaration { definition; _ } -> statements definition.statements
-    | If (test, yes, no) -> later [ Nested test; Statement yes; Statement no ]
-    | While { test; body; _ } -> later [ Nested test; Statement body ]
-    | For { init; test; update; body; _ } ->
-      later (Long_lists.concat_map Fun.id [ [ Statement init ]; Option.to_list (Option.map (fun t -> Nested t) test); Option.to_list (Option.map (fun u -> Parts u) update); [ Statement body ] ])
-    | For_of { iterable; body; _ } -> later [ Nested iterable; Statement body ]
-    | Block_statement b -> statements b.statements
-    | Return e | Throw (e, _) -> nested [ e ]
-    | Try { block; handler; finalizer } ->
-      statements (Long_lists.concat_map Fun.id [ block.statements; (match handler with Some h -> h.body.statements | None -> []); (match finalizer with Some b -> b.statements | None -> []) ])
-    | Switch { discriminant; cases; _ } ->
-      later (Nested discriminant :: Long_lists.concat_map (fun (c : case) -> Long_lists.concat_map Fun.id [ Option.to_list (Option.map (fun t -> Nested t) c.test); Long_lists.map (fun s -> Statement s) c.statements ]) cases)
-    | Labelled (_, inner) -> later [ Statement inner ]
-    | Break _ | Continue _ | Empty -> ()
+  { names = given.names; binding }
+
+and defaulted (given : js_defaulted_pattern) : defaulted_pattern =
+  let pattern = pattern given.pattern in
+  { pattern; default = Option.map expression given.default }
+
+and pattern (given : js_pattern) : pattern =
+  match given with
+  | Leaf t -> Leaf (target t)
+  | Array_pattern (items, rest) ->
+    let items = Long_lists.map (fun (item : js_array_item) : array_item -> match item with Hole -> Hole | Item d -> Item (defaulted d)) items in
+    Array_pattern (items, Option.map pattern rest)
+  | Object_pattern (properties, rest) ->
+    let properties = Long_lists.map (fun (p : js_property_pattern) : property_pattern -> { key = p.key; value = defaulted p.value }) properties in
+    Object_pattern (properties, Option.map pattern rest)
+
+and target (given : js_target) : target =
+  match given with
+  | To_name (name, slot, site) -> To_name (name, slot, site)
+  | To_member (receiver, key) -> To_member (expression receiver, key)
+  | To_index i ->
+    let receiver = expression i.receiver in
+    To_index { receiver; key = expression i.key; position = i.position; span = i.span }
+
+and element (given : js_element) : element = match given with Single tree -> Single (expression tree) | Spread (tree, site) -> Spread (expression tree, site)
+
+and expression (tree : js_expression) : expression =
+  let rec down (tree : js_expression) (above : (expression -> expression) list) : expression =
+    let up foot = List.fold_left (fun built rebuild -> rebuild built) foot above in
+    match tree with
+    | Binary b -> down b.left ((fun left -> Binary { operator = b.operator; left; right = expression b.right; position = b.position; span = b.span }) :: above)
+    | Logical (operator, left, right) -> down left ((fun left -> Logical (operator, left, expression right)) :: above)
+    | Member m -> down m.receiver ((fun receiver -> Member { receiver; key = m.key; position = m.position; span = m.span }) :: above)
+    | Index i -> down i.receiver ((fun receiver -> Index { receiver; key = expression i.key; position = i.position; span = i.span }) :: above)
+    | Call c -> down c.callee ((fun callee -> Call { callee; arguments = Long_lists.map element c.arguments; position = c.position; span = c.span }) :: above)
+    | Optional_member m -> down m.receiver ((fun receiver -> Optional_member { receiver; key = m.key; position = m.position; span = m.span }) :: above)
+    | Optional_index i -> down i.receiver ((fun receiver -> Optional_index { receiver; key = expression i.key; position = i.position; span = i.span }) :: above)
+    | Optional_call c ->
+      down c.callee ((fun callee -> Optional_call { callee; arguments = Long_lists.map element c.arguments; position = c.position; span = c.span }) :: above)
+    | Chain inner -> down inner ((fun inner -> Chain inner) :: above)
+    | Number (value, spelling, site) -> up (Number (value, spelling, site))
+    | Text text -> up (Text text)
+    | Boolean truth -> up (Boolean truth)
+    | Null -> up Null
+    | Undefined -> up Undefined
+    | Template (texts, parts, places) -> up (Template (texts, Long_lists.map expression parts, places))
+    | Name (name, slot, site) -> up (Name (name, slot, site))
+    | Array_lit (items, position) -> up (Array_lit (Long_lists.map element items, position))
+    | Object_lit (parts, position) ->
+      up
+        (Object_lit
+           ( Long_lists.map
+               (fun (part : js_object_part) : object_part ->
+                 match part with Field p -> Field { key = p.key; value = expression p.value } | Object_spread (spread, site) -> Object_spread (expression spread, site))
+               parts,
+             position ))
+    | Unary u -> up (Unary { operator = u.operator; operand = expression u.operand; position = u.position; span = u.span })
+    | Conditional (test, yes, no) ->
+      let test = expression test in
+      let yes = expression yes in
+      up (Conditional (test, yes, expression no))
+    | Written (Nested w) -> found w
+    | Function definition -> up (Function (function_shape definition))
+    | New (callee, arguments, site) ->
+      let callee = expression callee in
+      up (New (callee, Long_lists.map element arguments, site))
+    | Instance (classes, methods) -> up (Instance (classes, expression methods))
+    | Instance_of (value, class_expression, name, site) ->
+      let value = expression value in
+      up (Instance_of (value, expression class_expression, name, site))
   in
-  statements program.statements;
-  match
-    while not (Stack.is_empty work) do
-      match Stack.pop work with
-      | Nested ((Assign { position; _ } | Update { position; _ } | Destructure (_, _, position)) as e) -> found e position
-      | Nested e | Parts e -> parts e
-      | Statement s -> statement s
-    done
-  with
-  | () -> Ok ()
+  down tree []
+
+let kava_tree (resolved : Resolve.js_resolved_program) : (Resolve.resolved_program, Refusal.t) result =
+  match block resolved.tree with
+  | tree -> Ok (Resolve.with_tree resolved tree)
   | exception Inside (position, why) -> Error { Refusal.rule = One_effect; why; position }

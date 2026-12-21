@@ -1,6 +1,12 @@
 module Places = Map.Make (String)
 
-type resolved_program = { tree : Ast.program; classes : Class_desugaring.class_table; binding_count : int; statement_starts : int list; function_count : int }
+type 'w resolved = { tree : 'w Ast.source_block; classes : Class_desugaring.class_table; binding_count : int; statement_starts : int list; function_count : int }
+
+type resolved_program = Ast.kava resolved
+
+type js_resolved_program = Ast.js resolved
+
+let with_tree (resolved : 'a resolved) (tree : 'b Ast.source_block) : 'b resolved = { resolved with tree }
 
 type frame = { places : int Places.t; base : Binding.t }
 
@@ -37,13 +43,14 @@ let slot (scopes : scopes) (name : string) : Ast.slot =
   in
   find 0 scopes.frames
 
-let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
+let rec block (scopes : scopes) (block : Ast.js_block) : Ast.js_block =
   let inner, scope = entered_scope scopes block.scope in
   { block with scope; statements = Long_lists.map (statement inner) block.statements }
 
-and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
+and statement (scopes : scopes) (source : Ast.js_statement) : Ast.js_statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
+  | Effect w -> Effect (write scopes w)
   | Declare (binding, declarations) -> Declare (binding, Long_lists.map (declarator scopes) declarations)
   | Function_declaration declared ->
     Function_declaration { definition = function_definition scopes declared.definition; slot = slot scopes declared.definition.name }
@@ -57,7 +64,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
         base;
         init = statement inner loop.init;
         test = Option.map (expression inner) loop.test;
-        update = Option.map (expression inner) loop.update;
+        update = Option.map (fun (u : Ast.js_loop_update) : Ast.js_loop_update -> match u with Stepped_by w -> Stepped_by (write inner w) | Evaluated e -> Evaluated (expression inner e)) loop.update;
         body = statement inner loop.body;
       }
   | For_of loop ->
@@ -75,7 +82,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
     let inner, scope = entered_scope scopes switch.scope in
-    let case (each : Ast.case) : Ast.case =
+    let case (each : Ast.js_case) : Ast.js_case =
       {
         test = Option.map (expression inner) each.test;
         statements = Long_lists.map (statement inner) each.statements;
@@ -85,7 +92,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Try { block = tried; handler; finalizer } ->
     let handler =
       match handler with
-      | Some (clause : Ast.catch_clause) ->
+      | Some (clause : Ast.js_catch_clause) ->
         let inner, bound =
           match clause.bound with
           | Some (bound, declared) ->
@@ -101,16 +108,16 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Labelled (label, body) -> Labelled (label, statement scopes body)
   | (Break _ | Continue _ | Empty) as unchanged -> unchanged
 
-and declarator (scopes : scopes) (given : Ast.declarator) : Ast.declarator =
+and declarator (scopes : scopes) (given : Ast.js_declarator) : Ast.js_declarator =
   {
     given with
     init = Option.map (expression scopes) given.init;
     pattern = pattern scopes given.pattern;
   }
 
-and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
+and expression (scopes : scopes) (tree : Ast.js_expression) : Ast.js_expression =
   let each = expression scopes in
-  let rec down (tree : Ast.expression) (above : (Ast.expression -> Ast.expression) list) : Ast.expression =
+  let rec down (tree : Ast.js_expression) (above : (Ast.js_expression -> Ast.js_expression) list) : Ast.js_expression =
     let up foot = List.fold_left (fun built rebuild -> rebuild built) foot above in
     match tree with
     | Binary binary -> down binary.left ((fun left -> Binary { binary with left; right = each binary.right }) :: above)
@@ -130,27 +137,31 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
     | Object_lit (parts, position) ->
       up
         (Object_lit
-           ( parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
+           ( parts |> Long_lists.map (fun (part : Ast.js_object_part) : Ast.js_object_part ->
                 match part with
                 | Field p -> Field { p with value = each p.value }
                 | Object_spread (spread, site) -> Object_spread (each spread, site)),
              position ))
     | Unary unary -> up (Unary { unary with operand = each unary.operand })
     | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
-    | Assign assign -> up (Assign { assign with target = target scopes assign.target; value = each assign.value })
-    | Update update -> up (Update { update with target = target scopes update.target })
+    | Written (Nested w) -> up (Written (Nested (write scopes w)))
     | Function definition -> up (Function (function_definition scopes definition))
     | New (callee, arguments, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, site))
     | Instance (classes, methods) -> up (Instance (classes, each methods))
     | Instance_of (value, class_expression, name, site) -> up (Instance_of (each value, each class_expression, name, site))
-    | Destructure (assigned, value, site) -> up (Destructure (pattern scopes assigned, each value, site))
   in
   down tree []
 
-and element (scopes : scopes) (given : Ast.element) : Ast.element =
+and write (scopes : scopes) (given : Ast.js_write) : Ast.js_write =
+  match given with
+  | Assign assign -> Assign { assign with target = target scopes assign.target; value = expression scopes assign.value }
+  | Update update -> Update { update with target = target scopes update.target }
+  | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, expression scopes value, site)
+
+and element (scopes : scopes) (given : Ast.js_element) : Ast.js_element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
 
-and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast.function_shape =
+and function_definition : 'name. scopes -> 'name Ast.js_function_shape -> 'name Ast.js_function_shape =
  fun scopes definition ->
   let inner, base = enter scopes definition.locals in
   {
@@ -167,30 +178,30 @@ and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast
     statements = Long_lists.map (statement inner) definition.statements;
   }
 
-and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
+and pattern (scopes : scopes) (given : Ast.js_pattern) : Ast.js_pattern =
   match given with
   | Leaf assigned -> Leaf (target scopes assigned)
   | Array_pattern (items, rest) ->
-    let item (each : Ast.array_item) : Ast.array_item =
+    let item (each : Ast.js_array_item) : Ast.js_array_item =
       match each with Hole -> Hole | Item item -> Item (defaulted_pattern scopes item)
     in
     Array_pattern (Long_lists.map item items, Option.map (pattern scopes) rest)
   | Object_pattern (properties, rest) ->
-    let property (each : Ast.property_pattern) : Ast.property_pattern =
+    let property (each : Ast.js_property_pattern) : Ast.js_property_pattern =
       { each with value = defaulted_pattern scopes each.value }
     in
     Object_pattern (Long_lists.map property properties, Option.map (pattern scopes) rest)
 
-and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
+and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.js_defaulted_pattern) : Ast.js_defaulted_pattern =
   { pattern = pattern scopes bound; default = Option.map (expression scopes) default }
 
-and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
+and target (scopes : scopes) (assigned : Ast.js_target) : Ast.js_target =
   match assigned with
   | To_name (name, _, site) -> To_name (name, slot scopes name, site)
   | To_member (receiver, key) -> To_member (expression scopes receiver, key)
   | To_index target -> To_index { target with receiver = expression scopes target.receiver; key = expression scopes target.key }
 
-let program (parsed : Parser.parsed_program) (library : Ast.library) : resolved_program =
+let program (parsed : Parser.parsed_program) (library : Ast.library) : js_resolved_program =
   let next_base = ref Binding.first in
   let tree = block { frames = []; globals = frame (Ast.global_names library); next_base } parsed.tree in
   if List.compare_lengths parsed.statement_starts tree.statements <> 0 then invalid_arg "Resolve.program: a start for each top-level statement";

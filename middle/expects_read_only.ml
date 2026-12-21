@@ -34,7 +34,7 @@ let method_calls (program : Ast.program) =
       match node with
       | An_expression (Call { callee; _ } | Optional_call { callee; _ } | New (callee, _, _)) -> (
         match method_called callee with Some (offset, what) -> if not (Hashtbl.mem found offset) then Hashtbl.add found offset what | None -> ())
-      | An_expression _ | A_statement _ | A_pattern _ -> ())
+      | An_expression _ | A_statement _ | A_pattern _ | A_write _ -> ())
     program.statements;
   found
 

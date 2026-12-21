@@ -26,11 +26,11 @@ type v8_sort = { program : Bytecode.program; machine : Machine.machine; unsorted
 at : Lexer.source_position }
 
 type spread_called_argument = 
-{ callee : Ast.expression; 
+{ callee : Ast.js_expression; 
 at : Lexer.source_position }
 
 type spread_method_called_argument = 
-{ name : Rstr.t; callee : Ast.expression; 
+{ name : Rstr.t; callee : Ast.js_expression; 
 at : Lexer.source_position }
 
 type method_called_argument = 
@@ -1141,7 +1141,7 @@ let closure = (match held with
 | _ -> (None)) in
 (match closure with
 | Some (found) -> (begin
-let event = ({ due = (Events.frame_due (0)); site = ((found : Heap.closure).fun_ : Ast.function_definition).position; happening = Events.Framed (found, 0) } : Events.with_event_argument) in
+let event = ({ due = (Events.frame_due (0)); site = ((found : Heap.closure).fun_ : Ast.js_function_definition).position; happening = Events.Framed (found, 0) } : Events.with_event_argument) in
 (Machine.with_events (machine) ((Events.with_event ((Machine.events machine)) (event))))
 end)
 | None -> (machine))

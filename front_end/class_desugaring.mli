@@ -6,9 +6,9 @@ type parent = Base | Extends of parsed_class
 
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-type constructor_kind = Default | Declared of Ast.function_definition
+type constructor_kind = Default | Declared of Ast.js_function_definition
 
-type class_body = { constructor : constructor_kind; methods : (string * Ast.function_definition) list; statics : (string * Ast.function_definition) list; supers : string list }
+type class_body = { constructor : constructor_kind; methods : (string * Ast.js_function_definition) list; statics : (string * Ast.js_function_definition) list; supers : string list }
 
 type class_refusal =
   | Two_classes_named of string
@@ -58,7 +58,7 @@ val empty_class_table : class_table
 
 val class_added : class_table -> keyword:Lexer.source_position -> class_entry -> class_table
 
-type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.declarator list; next_number : Ast.function_number }
+type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.js_declarator list; next_number : Ast.function_number }
 
 val constructor_name : string -> string
 
@@ -74,8 +74,8 @@ val class_refusal : class_refusal -> string
 
 val declared_class_names : Lexer.token list -> (string list, Lexer.fault) result
 
-val constructor_refusal : definition:Ast.function_definition -> made:class_code -> class_refusal option
+val constructor_refusal : definition:Ast.js_function_definition -> made:class_code -> class_refusal option
 
-val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> span:Ast.span -> Ast.expression
+val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> span:Ast.span -> Ast.js_expression
 
 val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> span:Ast.span -> next_number:Ast.function_number -> class_desugared

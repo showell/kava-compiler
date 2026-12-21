@@ -11,16 +11,16 @@ let rec declare_lexical (layout : layout) position (names : string list) : (layo
     if String_set.mem name layout.held then Error (redeclaration position name)
     else declare_lexical { names = name :: layout.names; held = String_set.add name layout.held; lexical_names = String_set.add name layout.lexical_names } position rest
 
-let rec declare_declarators (layout : layout) (declarators : Ast.declarator list) : (layout, Lexer.fault) result =
+let rec declare_declarators (layout : layout) (declarators : Ast.js_declarator list) : (layout, Lexer.fault) result =
   match declarators with
   | [] -> Ok layout
-  | (declarator : Ast.declarator) :: rest -> (
+  | (declarator : Ast.js_declarator) :: rest -> (
     match declare_lexical layout declarator.position (Ast.pattern_names declarator.pattern) with
     | Ok layout -> declare_declarators layout rest
     | Error _ as fault -> fault)
 
-let scope_names (leading_names : string list) (statements : Ast.statement list) : (string list, Lexer.fault) result =
-  let rec declare (layout : layout) (statements : Ast.statement list) =
+let scope_names (leading_names : string list) (statements : Ast.js_statement list) : (string list, Lexer.fault) result =
+  let rec declare (layout : layout) (statements : Ast.js_statement list) =
     match statements with
     | [] -> Ok (List.rev layout.names)
     | Function_declaration { definition = { name; _ } as definition; _ } :: rest ->
@@ -44,6 +44,6 @@ let repeated_name (names : string list) =
   in
   found
 
-let statements_scope (statements : Ast.statement list) : (string list option, Lexer.fault) result =
-  let declares = statements |> List.exists (fun (listed : Ast.statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
+let statements_scope (statements : Ast.js_statement list) : (string list option, Lexer.fault) result =
+  let declares = statements |> List.exists (fun (listed : Ast.js_statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
   if declares then Result.map Option.some (scope_names [] statements) else Ok None

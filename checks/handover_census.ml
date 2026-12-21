@@ -92,11 +92,26 @@ let tree_facts (program : Ast.program) : tree_facts =
     List.iter (fun (item : Ast.element) -> match item with Single e -> expression ?into e | Spread (e, _) -> expression e) items
   in
   let block (b : Ast.block) = List.iter statement b.statements in
+  let written (w : Ast.write) =
+    match w with
+    | Assign { target; operator; value; _ } ->
+      let into : destination option =
+        match (operator, target) with
+        | Combine _, _ -> None
+        | (Set | Logically _), To_name (_, slot, _) -> Some (Bound (variable slot))
+        | (Set | Logically _), (To_member _ | To_index _) -> Some Stored
+      in
+      pattern (Leaf target);
+      expression ?into value
+    | Destructure (p, given, _) -> pattern p; expression ~into:(pattern_destination p) given
+    | Update { target; _ } -> pattern (Leaf target)
+  in
   statement (Block_statement program);
   while not (Stack.is_empty expressions && Stack.is_empty statements) do
     if not (Stack.is_empty statements) then begin
       match Stack.pop statements with
       | Ast.Expression e -> expression e
+      | Effect w -> written w
       | Declare (_, declarators) ->
         List.iter
           (fun (d : Ast.declarator) ->
@@ -109,7 +124,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       | For loop ->
         statement loop.init;
         Option.iter read loop.test;
-        Option.iter read loop.update;
+        Option.iter (fun (u : Ast.loop_update) -> match u with Stepped_by w -> written w | Evaluated e -> read e) loop.update;
         statement loop.body
       | For_of loop -> pattern loop.pattern; expression loop.iterable; statement loop.body
       | Block_statement b -> block b
@@ -137,16 +152,6 @@ let tree_facts (program : Ast.program) : tree_facts =
         List.iter
           (fun (part : Ast.object_part) -> match part with Field p -> expression ~into:Stored p.value | Object_spread (s, _) -> expression s)
           parts
-      | Assign { target; operator; value; _ } ->
-        let into : destination option =
-          match (operator, target) with
-          | Combine _, _ -> None
-          | (Set | Logically _), To_name (_, slot, _) -> Some (Bound (variable slot))
-          | (Set | Logically _), (To_member _ | To_index _) -> Some Stored
-        in
-        pattern (Leaf target);
-        expression ?into value
-      | Destructure (p, given, _) -> pattern p; expression ~into:(pattern_destination p) given
       | Call { callee; arguments = items; _ } | Optional_call { callee; arguments = items; _ } ->
         let into =
           if Ast.is_print_line callee then Printed
@@ -160,11 +165,11 @@ let tree_facts (program : Ast.program) : tree_facts =
       | Template (_, parts, _) -> List.iter read parts
       | Unary { operand; _ } -> expression operand
       | Binary { left; right; _ } -> expression left; expression right
-      | Update { target; _ } -> pattern (Leaf target)
       | Member { receiver; _ } | Optional_member { receiver; _ } -> expression receiver
       | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> expression receiver; expression key
       | Instance_of (given, class_expression, _, _) -> expression given; expression class_expression
       | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
+      | Written _ -> .
     end
   done;
   facts

@@ -17,7 +17,7 @@ type node = {
   mutable is_under_proved : bool;
 }
 
-type point = Site of expression | Call of string | Off_list
+type point = Site of int | Call of string | Off_list
 
 type walk = {
   facts : Program_facts.t;
@@ -28,13 +28,13 @@ type walk = {
   mutable points : (node option * point) list;
   mutable nodes : node list;
   mutable is_clean : bool;
-  mutable sites : expression list;
+  mutable sites : int list;
   bindings : (string * node option) B.t;
   iterations : (Lexer.source_position, string * node option) Hashtbl.t;
 }
 
 let met w point =
-  (match point with Off_list -> w.is_clean <- false | Site e -> w.sites <- e :: w.sites | Call _ -> ());
+  (match point with Off_list -> w.is_clean <- false | Site n -> w.sites <- n :: w.sites | Call _ -> ());
   w.points <- (w.node, point) :: w.points
 
 let declared w (pattern : pattern) =
@@ -51,7 +51,7 @@ let is_new_text w (e : expression) : bool =
   | _ -> false
 
 let rec expression w (e : expression) =
-  if Escapes.site_index w.escapes e <> None && not (Scalar_sites.is_replaced w.scalars e) then met w (Site e);
+  (match Escapes.site_index w.escapes e with Some n when not (Scalar_sites.is_replaced w.scalars e) -> met w (Site n) | _ -> ());
   match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
   | Some (Method { operation = Get | Has; receiver; key; _ }) -> expression w receiver; expression w key
   | Some (Size receiver) -> expression w receiver
@@ -61,11 +61,8 @@ let rec expression w (e : expression) =
 and plain_expression w (e : expression) =
   let each = List.iter (expression w) in
   let elements items = List.iter (function Single x -> expression w x | Spread _ -> met w Off_list) items in
-  let kept (x : expression) =
-    if Node_kinds.natural w.facts x = Some Value_kind.Text && not (is_new_text w x) then met w Off_list
-  in
+  let kept = kept_text w in
   (match e with
-   | Assign { target = To_member _ | To_index _; value; _ } -> kept value
    | Array_lit (items, _) -> List.iter (function Single x -> kept x | Spread _ -> ()) items
    | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> kept value | Object_spread _ -> ()) parts
    | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> kept x | Spread _ -> ()) arguments
@@ -83,10 +80,6 @@ and plain_expression w (e : expression) =
   | Member { receiver = Name ("Math", Global _, _); _ } -> ()
   | Member { receiver; _ } -> expression w receiver
   | Index { receiver; key; _ } -> each [ receiver; key ]
-  | Assign { target = To_name (_, Local _, _); value; _ } -> expression w value
-  | Assign { target = To_member (receiver, _); value; _ } -> each [ receiver; value ]
-  | Update { target = To_name (_, Local _, _); _ } -> ()
-  | Update { target = To_member (receiver, _); _ } -> expression w receiver
   | Array_lit (items, _) -> elements items
   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> expression w value | Object_spread _ -> met w Off_list) parts
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
@@ -111,9 +104,22 @@ and plain_expression w (e : expression) =
       elements arguments
   | _ -> met w Off_list
 
+and kept_text w (x : expression) = if Node_kinds.natural w.facts x = Some Value_kind.Text && not (is_new_text w x) then met w Off_list
+
+and written w (wr : write) =
+  Option.iter (fun n -> met w (Site n)) (Escapes.write_site_index w.escapes wr);
+  (match wr with Assign { target = To_member _ | To_index _; value; _ } -> kept_text w value | _ -> ());
+  match wr with
+  | Assign { target = To_name (_, Local _, _); value; _ } -> expression w value
+  | Assign { target = To_member (receiver, _); value; _ } -> List.iter (expression w) [ receiver; value ]
+  | Update { target = To_name (_, Local _, _); _ } -> ()
+  | Update { target = To_member (receiver, _); _ } -> expression w receiver
+  | _ -> met w Off_list
+
 and statement w (s : statement) =
   match s with
   | Expression e -> expression w e
+  | Effect wr -> written w wr
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->
@@ -138,7 +144,7 @@ and statement w (s : statement) =
       statement w init;
       inside w s (fun () ->
           Option.iter (expression w) test;
-          Option.iter (expression w) update;
+          Option.iter (fun (u : loop_update) -> match u with Stepped_by wr -> written w wr | Evaluated e -> expression w e) update;
           statement w body)
   | For_of { iterable; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable <> None -> met w Off_list
   | For_of { pattern; iterable; body; position; _ } ->
@@ -248,8 +254,8 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
     | Iterated at -> Hashtbl.find_opt iterations at
   in
   let classes = Hashtbl.create 64 in
-  let class_info e =
-    match Escapes.site_class escapes e with
+  let class_info n =
+    match Some (Escapes.site_class_of_index escapes n) with
     | None -> None
     | Some c -> (
         match Hashtbl.find_opt classes c with
@@ -261,7 +267,7 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
                 let r = match placed h with Some (o, _) -> scc_number o | None -> max_int in
                 highest := max !highest r;
                 Hashtbl.add by_rank r h)
-              (Escapes.holders escapes e);
+              (Escapes.holders_of_index escapes n);
             let info = (!highest, by_rank) in
             Hashtbl.replace classes c info;
             Some (c, info))
@@ -299,9 +305,9 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
           if not w.is_clean then clean_so_far := false;
           if w.sites <> [] then allocates := true;
           List.iter
-            (fun e ->
-              (match Escapes.site_at escapes e with Some s when is_escaping s -> clean_so_far := false | _ -> ());
-              Option.iter add (class_info e))
+            (fun n ->
+              if is_escaping (Escapes.site_of_index escapes n) then clean_so_far := false;
+              Option.iter add (class_info n))
             w.sites;
           List.iter
             (fun callee ->
@@ -333,10 +339,10 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
               let allowed, allocates =
                 match point with
                 | Off_list -> (0, false)
-                | Site e -> (
-                    let is_escaping_site : bool = match Escapes.site_at escapes e with Some s -> is_escaping s | None -> false in
+                | Site n -> (
+                    let is_escaping_site : bool = is_escaping (Escapes.site_of_index escapes n) in
                     if is_escaping_site then (0, true)
-                    else match class_info e with Some info -> (depth_allowed node (constraint_on info name), true) | None -> (max_int, true))
+                    else match class_info n with Some info -> (depth_allowed node (constraint_on info name), true) | None -> (max_int, true))
                 | Call callee ->
                     let d = scc_number callee in
                     if d <> max_int then summarized d;
@@ -365,7 +371,7 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
       List.iter
         (fun (node, point) ->
           match node, point with
-          | Some n, Site e when n.is_under_proved -> Option.iter (fun k -> Hashtbl.replace t.in_proved k ()) (Escapes.site_index escapes e)
+          | Some n, Site k when n.is_under_proved -> Hashtbl.replace t.in_proved k ()
           | _ -> ())
         w.points)
     units;

@@ -70,15 +70,6 @@ let rec expr w ~recording (e : expression) live =
   match e with
   | Name _ -> gen w e live
   | Number _ | Boolean _ | Text _ | Null | Undefined -> live
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } ->
-      let after = killed w binding live in
-      let after = match operator with Set -> after | Combine _ | Logically _ -> gen_binding w binding after in
-      expr w ~recording value after
-  | Assign { target = To_name _; value; _ } -> expr w ~recording value live
-  | Assign { target = To_member (receiver, _); value; _ } -> expr w ~recording receiver (expr w ~recording value live)
-  | Assign { target = To_index { receiver; key; _ }; value; _ } -> before_all [ receiver; key; value ] live
-  | Update { target = To_member (receiver, _); _ } -> expr w ~recording receiver live
-  | Update _ -> live
   | Conditional (test, yes, no) -> expr w ~recording test (Bits.union (expr w ~recording yes live) (expr w ~recording no live))
   | Logical (_, left, right) -> expr w ~recording left (Bits.union live (expr w ~recording right live))
   | Unary { operand; _ } -> expr w ~recording operand live
@@ -95,7 +86,23 @@ let rec expr w ~recording (e : expression) live =
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live
   | Chain inner -> expr w ~recording inner live
   | New _ when Map_forms.is_made e -> live
-  | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
+  | Function _ | New _ | Instance _ | Instance_of _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
+  | Written _ -> .
+
+and write_live w ~recording (wr : write) live =
+  (if recording then match Escapes.write_site_index w.escapes wr with Some n -> w.answers.(n) <- Some (live_holders w live) | None -> ());
+  let before_all items live = List.fold_left (fun live x -> expr w ~recording x live) live (List.rev items) in
+  match wr with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } ->
+      let after = killed w binding live in
+      let after = match operator with Set -> after | Combine _ | Logically _ -> gen_binding w binding after in
+      expr w ~recording value after
+  | Assign { target = To_name _; value; _ } -> expr w ~recording value live
+  | Assign { target = To_member (receiver, _); value; _ } -> expr w ~recording receiver (expr w ~recording value live)
+  | Assign { target = To_index { receiver; key; _ }; value; _ } -> before_all [ receiver; key; value ] live
+  | Update { target = To_member (receiver, _); _ } -> expr w ~recording receiver live
+  | Update _ -> live
+  | Destructure _ -> Facts_refusal.refuse "a function value, a destructuring, `new`, a class instance or `instanceof`"
 
 let jump_target targets ~is_continue (label : label option) =
   let rec go = function
@@ -113,12 +120,13 @@ let within_loop targets = match targets with t :: _ -> t.within_loop | [] -> fal
 
 let rec stmt w ~recording targets (s : statement) live =
   (match s with
-   | (Expression _ | Declare _) when recording ->
+   | (Expression _ | Effect _ | Declare _) when recording ->
        Statements.replace w.after s (live_holders w live);
        if within_loop targets then Statements.replace w.looped s ()
    | _ -> ());
   match s with
   | Expression e -> expr w ~recording e live
+  | Effect wr -> write_live w ~recording wr live
   | Declare (_, declarators) ->
       List.fold_left
         (fun live (d : declarator) ->
@@ -175,7 +183,7 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
       let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = at_test; depth } in
       stmt w ~recording (frame :: targets) body at_test
   | For { labels; test; update; body; _ } ->
-      let at_update = match update with Some u -> expr w ~recording u head | None -> head in
+      let at_update = match update with Some (Stepped_by wr) -> write_live w ~recording wr head | Some (Evaluated u) -> expr w ~recording u head | None -> head in
       let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = at_update; depth } in
       let body_live = stmt w ~recording (frame :: targets) body at_update in
       (match test with Some t -> expr w ~recording t (Bits.union exit body_live) | None -> body_live)
@@ -278,15 +286,13 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
 
 let live_after t e = match Escapes.site_index t.escapes e with Some n -> t.answers.(n) | None -> None
 
+let live_after_index t n = t.answers.(n)
+
 let subexpressions (e : expression) : expression list =
   let elements items = List.rev (List.fold_left (fun acc el -> match el with Single x | Spread (x, _) -> x :: acc) [] items) in
   match e with
-  | Name _ | Number _ | Boolean _ | Text _ | Null | Undefined | Function _ | New _ | Instance _ | Destructure _ -> []
-  | Assign { target = To_name _; value; _ } -> [ value ]
-  | Assign { target = To_member (receiver, _); value; _ } -> [ receiver; value ]
-  | Assign { target = To_index { receiver; key; _ }; value; _ } -> [ receiver; key; value ]
-  | Update { target = To_member (receiver, _); _ } -> [ receiver ]
-  | Update _ -> []
+  | Name _ | Number _ | Boolean _ | Text _ | Null | Undefined | Function _ | New _ | Instance _ -> []
+  | Written _ -> .
   | Conditional (a, b, c) -> [ a; b; c ]
   | Logical (_, a, b) | Binary { left = a; right = b; _ } -> [ a; b ]
   | Unary { operand; _ } -> [ operand ]
@@ -320,38 +326,51 @@ let fresh_parts t (whole : expression) : expression list =
   in
   match made whole with Some parts -> parts | None -> [ whole ]
 
-let freeable_after t (statement : statement) : (expression * bool) list =
+let write_parts (wr : write) : expression list =
+  match wr with
+  | Assign { target = To_name _; value; _ } -> [ value ]
+  | Assign { target = To_member (receiver, _); value; _ } -> [ receiver; value ]
+  | Assign { target = To_index { receiver; key; _ }; value; _ } -> [ receiver; key; value ]
+  | Update { target = To_member (receiver, _); _ } -> [ receiver ]
+  | Update _ | Destructure _ -> []
+
+let freeable_after t (statement : statement) : (int * bool) list =
   match Statements.find_opt t.after statement with
   | None -> []
   | Some live ->
-      let target, whole =
+      let target, whole_value, whole_write =
         match statement with
-        | Declare (_, [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ]) -> (Some binding, Some value)
-        | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> (Some binding, Some value)
-        | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended) -> (Some binding, Some appended)
-        | _ -> (None, None)
+        | Declare (_, [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ]) -> (Some binding, Some value, None)
+        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> (Some binding, Some value, None)
+        | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended) -> (Some binding, None, Some appended)
+        | _ -> (None, None, None)
       in
-      let roots = match statement with Expression e -> [ e ] | Declare (_, ds) -> List.filter_map (fun (d : declarator) -> d.init) ds | _ -> [] in
-      let written = match whole with Some v when Statements.mem t.looped statement -> fresh_parts t v | Some v -> [ v ] | None -> [] in
+      let roots = match statement with Expression e -> [ e ] | Effect wr -> write_parts wr | Declare (_, ds) -> List.filter_map (fun (d : declarator) -> d.init) ds | _ -> [] in
+      let written = match whole_value with Some v when Statements.mem t.looped statement -> fresh_parts t v | Some v -> [ v ] | None -> [] in
       let found = ref [] in
+      let judged n ~is_whole =
+        let site = Escapes.site_of_index t.escapes n in
+        let is_kept_here : bool = match site.outcome with Local | Passed_down -> false | Escapes _ -> true in
+        let is_held : bool =
+          List.exists
+            (fun (h : Escapes.holder) ->
+              List.mem h live && not (is_whole && match h, target with Named b, Some x -> Binding.compare b x = 0 | _ -> false))
+            (Escapes.holders_of_index t.escapes n)
+        in
+        found := (n, site.form <> Grown && (not is_kept_here) && not is_held) :: !found
+      in
+      (match statement with
+       | Effect wr -> (
+           match Escapes.write_site_index t.escapes wr with
+           | Some n -> judged n ~is_whole:(match whole_write with Some appended -> appended == wr | None -> false)
+           | None -> ())
+       | _ -> ());
       let pending = ref roots in
       while !pending <> [] do
         match !pending with
         | [] -> ()
         | e :: rest ->
             pending := List.rev_append (List.rev (subexpressions e)) rest;
-            (match Escapes.site_at t.escapes e with
-             | None -> ()
-             | Some site ->
-                 let is_whole : bool = List.memq e written in
-                 let is_kept_here : bool = match site.outcome with Local | Passed_down -> false | Escapes _ -> true in
-                 let is_held : bool =
-                   List.exists
-                     (fun (h : Escapes.holder) ->
-                       List.mem h live && not (is_whole && match h, target with Named b, Some x -> Binding.compare b x = 0 | _ -> false))
-                     (Escapes.holders t.escapes e)
-                 in
-                 found := (e, site.form <> Grown && (not is_kept_here) && not is_held) :: !found)
+            (match Escapes.site_index t.escapes e with None -> () | Some n -> judged n ~is_whole:(List.memq e written))
       done;
       List.rev !found
-

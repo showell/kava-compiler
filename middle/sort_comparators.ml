@@ -22,6 +22,6 @@ let iter_top_level (met : function_definition -> unit) (statements : statement l
             List.iter statement t.block.statements;
             Option.iter (fun (h : catch_clause) -> List.iter statement h.body.statements) t.handler;
             Option.iter (fun (b : block) -> List.iter statement b.statements) t.finalizer
-        | Function_declaration _ | Expression _ | Declare _ | Return _ | Throw _ | Break _ | Continue _ | Empty -> ())
+        | Function_declaration _ | Expression _ | Effect _ | Declare _ | Return _ | Throw _ | Break _ | Continue _ | Empty -> ())
   in
   List.iter statement statements

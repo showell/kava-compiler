@@ -143,7 +143,7 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
          (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
          [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])
 
-let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.expression list, refusal) result =
+let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.write list, refusal) result =
   if not (Program_facts.is_exported facts) then Ok []
   else begin
     let values = Value_records.of_program read facts in

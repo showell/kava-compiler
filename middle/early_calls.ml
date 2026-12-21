@@ -105,16 +105,20 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     | Unary { operand; _ } | Chain operand -> next [ value region operand ]
     | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ value region left; value region right ]
     | Conditional (test, yes, no) -> next [ value region test; value region yes; value region no ]
-    | Assign { target; value = given; _ } -> next (value region given :: pattern_tasks region ~is_written:true (Leaf target))
-    | Update { target; _ } -> next (pattern_tasks region ~is_written:true (Leaf target))
     | Member { receiver; _ } | Optional_member { receiver; _ } -> next [ value region receiver ]
     | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> next [ value region receiver; value region key ]
     | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
       called region callee position;
       next (elements region arguments)
     | Function definition -> used_values := (made_here region definition, existence region) :: !used_values
-    | Destructure (bound, given, _) -> next (value region given :: pattern_tasks region ~is_written:true bound)
     | Instance (_, table) -> next [ value region table ]
+    | Written _ -> .
+  in
+  let write_tasks region (w : Ast.write) =
+    match w with
+    | Assign { target; value = given; _ } -> value region given :: pattern_tasks region ~is_written:true (Leaf target)
+    | Update { target; _ } -> pattern_tasks region ~is_written:true (Leaf target)
+    | Destructure (bound, given, _) -> value region given :: pattern_tasks region ~is_written:true bound
   in
   let declarator region (kind : Ast.binding) (d : Ast.declarator) =
     match (d.pattern, d.init, kind) with
@@ -131,13 +135,14 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   let statement_walked region (s : Ast.statement) =
     match s with
     | Expression e | Return e | Throw (e, _) -> next [ value region e ]
+    | Effect w -> next (write_tasks region w)
     | Declare (kind, declarators) -> List.iter (declarator region kind) declarators
     | Function_declaration declared -> declared_function ~from:(existence region) declared
     | If (test, yes, no) -> next [ value region test; statement region yes; statement region no ]
     | While loop -> next [ value region loop.test; statement region loop.body ]
     | For loop ->
       let optional = function Some e -> [ value region e ] | None -> [] in
-      next (statement region loop.init :: Long_lists.append (optional loop.test) (Long_lists.append (optional loop.update) [ statement region loop.body ]))
+      next (statement region loop.init :: Long_lists.append (optional loop.test) (Long_lists.append (match loop.update with Some (Stepped_by w) -> write_tasks region w | Some (Evaluated e) -> [ value region e ] | None -> []) [ statement region loop.body ]))
     | For_of loop -> next (value region loop.iterable :: Long_lists.append (pattern_tasks region ~is_written:false loop.pattern) [ statement region loop.body ])
     | Block_statement b -> next (block_tasks region b)
     | Try t ->
@@ -339,8 +344,8 @@ let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusa
             (fun (node : Tree_nodes.node) ->
               match node with
               | An_expression (Name (name, Local { binding; _ }, position)) -> named name binding position ~verb:"read"
-              | An_expression (Assign { target = To_name (name, Local { binding; _ }, position); _ })
-              | An_expression (Update { target = To_name (name, Local { binding; _ }, position); _ }) ->
+              | A_write (Assign { target = To_name (name, Local { binding; _ }, position); _ })
+              | A_write (Update { target = To_name (name, Local { binding; _ }, position); _ }) ->
                 named name binding position ~verb:"written"
               | _ -> ())
             parts)

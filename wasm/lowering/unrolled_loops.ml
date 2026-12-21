@@ -33,6 +33,7 @@ let holds_a_frees_fact frees (s : statement) (body : statement) : bool =
           | Tree_nodes.An_expression e -> (
               if Escapes.site_index escapes e <> None then found := true;
               match e with Name (_, Local { binding; _ }, _) -> binding_answered binding | _ -> ())
+          | Tree_nodes.A_write w -> if Escapes.write_site_index escapes w <> None then found := true
           | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, _))) -> binding_answered binding
           | Tree_nodes.A_statement inner ->
               if Liveness.freeable_after liveness inner <> [] then found := true;
@@ -77,7 +78,7 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
             match planned s with
             | Some p -> n := !n + ((List.length p.items - 1) * size [ body ])
             | None -> ())
-        | Tree_nodes.A_statement _ -> incr n)
+        | Tree_nodes.A_statement _ | Tree_nodes.A_write _ -> incr n)
       statements;
     !n
   and function_size binding (f : Program_facts.top_function) =

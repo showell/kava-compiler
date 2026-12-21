@@ -32,6 +32,7 @@ and statements codes (flow : flow) : out =
 and statement (code : Ast.statement) (flow : flow) : out =
   match code with
   | Expression tree -> falling (expression tree Lent flow)
+  | Effect w -> falling (write_walked w flow)
   | Declare (kind, declarators) ->
     falling
       (List.fold_left
@@ -116,7 +117,7 @@ and stepped_loop_out (loop : Ast.for_loop) (flow : flow) : out =
       match join_falls reached with
       | Some path ->
         let before_step : flow = { head with path } in
-        let stepped = match loop.update with Some tree -> expression tree Lent before_step | None -> before_step in
+        let stepped = match loop.update with Some (Stepped_by w) -> write_walked w before_step | Some (Evaluated tree) -> expression tree Lent before_step | None -> before_step in
         { leaving_paths = leaving; back_paths = [ stepped.path ]; out = kept }
       | None -> { leaving_paths = leaving; back_paths = []; out = kept }
     in
@@ -504,6 +505,17 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     let consequent_flow = expression yes handling tested in
     let alternate_flow = expression no handling tested in
     either consequent_flow alternate_flow
+  | Function definition -> function_made definition flow None
+  | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
+  | Instance (_, methods) -> expression methods (Moved Stored) flow
+  | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
+  | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
+  | Written _ -> .
+  | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->
+    invalid_arg "Ownership_walk.expression_walked: a spine's node is walked by expression's loop"
+
+and write_walked (w : Ast.write) (flow : flow) : flow =
+  match w with
   | Assign { target; operator; value; position; _ } -> assignment target operator value position flow
   | Update { target; position = updated_at; _ } -> (
     match target with
@@ -514,14 +526,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     | To_index { receiver; key; _ } ->
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       operands receiver Lent key Lent flow)
-  | Function definition -> function_made definition flow None
   | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given (Moved (pattern_into pattern)) flow)
-  | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
-  | Instance (_, methods) -> expression methods (Moved Stored) flow
-  | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
-  | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
-  | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->
-    invalid_arg "Ownership_walk.expression_walked: a spine's node is walked by expression's loop"
 
 and elements items handling flow =
   List.fold_left

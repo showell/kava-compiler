@@ -80,7 +80,7 @@ let assigned (statements : Ast.statement list) : Binding.t list =
   Tree_nodes.iter
     (fun node ->
       match node with
-      | An_expression (Assign { target; _ }) | An_expression (Update { target; _ }) -> leaf target
+      | A_write (Assign { target; _ }) | A_write (Update { target; _ }) -> leaf target
       | A_pattern (Leaf target) -> leaf target
       | _ -> ())
     statements;
@@ -113,7 +113,7 @@ let closure_written (program : Ast.statement list) : (Binding.t, unit) Hashtbl.t
         | A_statement (For_of loop) -> declare loop.base (List.length loop.names)
         | A_statement (Switch switched) -> scope switched.scope
         | A_statement (Try { handler = Some { bound = Some (_, bound_scope); _ }; _ }) -> scope (Some bound_scope)
-        | An_expression (Assign { target; _ }) | An_expression (Update { target; _ }) -> leaf target
+        | A_write (Assign { target; _ }) | A_write (Update { target; _ }) -> leaf target
         | A_pattern (Leaf target) -> leaf target
         | _ -> ())
       statements;

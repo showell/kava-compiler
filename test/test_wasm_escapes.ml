@@ -84,21 +84,28 @@ let live_names ?(nth = 0) text ~owner form =
      | _ -> ());
     match x with
     | Binary { left; right; _ } -> walk_expression left; walk_expression right
-    | Assign { value; _ } -> walk_expression value
     | Call { arguments; callee; _ } ->
         walk_expression callee;
         List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
     | Member { receiver; _ } -> walk_expression receiver
     | Array_lit (items, _) -> List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) items
     | _ -> ()
+  and walk_write (w : Ast.write) =
+    (match Escapes.write_site_index e w with
+     | Some n when (Escapes.site_of_index e n).owner = owner && (Escapes.site_of_index e n).form = form ->
+         if !seen = nth then found := Liveness.live_after_index l n;
+         incr seen
+     | _ -> ());
+    match w with Assign { value; _ } -> walk_expression value | Update _ | Destructure _ -> ()
   and walk_statement (s : Ast.statement) =
     match s with
     | Expression x -> walk_expression x
+    | Effect w -> walk_write w
     | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression d.init) ds
     | Return x -> walk_expression x
     | If (t, a, b) -> walk_expression t; walk_statement a; walk_statement b
     | While { body; _ } | For_of { body; _ } -> walk_statement body
-    | For { init; body; update; _ } -> walk_statement init; Option.iter walk_expression update; walk_statement body
+    | For { init; body; update; _ } -> walk_statement init; Option.iter (fun (u : Ast.loop_update) -> match u with Stepped_by w -> walk_write w | Evaluated x -> walk_expression x) update; walk_statement body
     | Block_statement { statements; _ } -> List.iter walk_statement statements
     | Function_declaration { definition; _ } -> List.iter walk_statement definition.statements
     | _ -> ()
@@ -133,20 +140,27 @@ let holder_names ?(nth = 0) text ~owner form =
      | _ -> ());
     match x with
     | Binary { left; right; _ } -> walk_expression left; walk_expression right
-    | Assign { value; _ } -> walk_expression value
     | Call { arguments; callee; _ } -> walk_expression callee; List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
     | Member { receiver; _ } -> walk_expression receiver
     | Array_lit (items, _) -> List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) items
     | Object_lit (parts, _) -> List.iter (function Ast.Field { value; _ } | Object_spread (value, _) -> walk_expression value) parts
     | _ -> ()
+  and walk_write (w : Ast.write) =
+    (match Escapes.write_site_index e w with
+     | Some n when (Escapes.site_of_index e n).owner = owner && (Escapes.site_of_index e n).form = form ->
+         if !seen = nth then found := Some (Escapes.holders_of_index e n);
+         incr seen
+     | _ -> ());
+    match w with Assign { value; _ } -> walk_expression value | Update _ | Destructure _ -> ()
   and walk_statement (s : Ast.statement) =
     match s with
     | Expression x -> walk_expression x
+    | Effect w -> walk_write w
     | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression d.init) ds
     | Return x -> walk_expression x
     | If (c, a, b) -> walk_expression c; walk_statement a; walk_statement b
     | While { body; _ } | For_of { body; _ } -> walk_statement body
-    | For { init; body; update; _ } -> walk_statement init; Option.iter walk_expression update; walk_statement body
+    | For { init; body; update; _ } -> walk_statement init; Option.iter (fun (u : Ast.loop_update) -> match u with Stepped_by w -> walk_write w | Evaluated x -> walk_expression x) update; walk_statement body
     | Block_statement { statements; _ } -> List.iter walk_statement statements
     | Function_declaration { definition; _ } -> List.iter walk_statement definition.statements
     | _ -> ()
@@ -174,7 +188,7 @@ let freeable ?(nth = 0) text ~owner form =
   let answers = ref [] in
   let rec walk (s : Ast.statement) =
     List.iter
-      (fun (x, ok) -> match Escapes.site_at e x with Some site when site.owner = owner && site.form = form -> answers := ok :: !answers | _ -> ())
+      (fun (n, ok) -> let site = Escapes.site_of_index e n in if site.owner = owner && site.form = form then answers := ok :: !answers)
       (Liveness.freeable_after l s);
     match s with
     | If (_, a, b) -> walk a; walk b
@@ -203,7 +217,7 @@ let lowered_page ?(keep = []) text ~exports =
 let trapped_appends ?(keep = []) text ~exports =
   let read, facts, _ = analysed ~exports ~keep text in
   match Lower_exports.page_checked read facts with
-  | Ok stores -> String.concat " " (List.map (fun (e : Ast.expression) -> match e with Assign { position; _ } -> Printf.sprintf "line %d" position.line | _ -> "?") stores)
+  | Ok stores -> String.concat " " (List.map (fun (w : Ast.write) -> Printf.sprintf "line %d" (Ast_places.write_place w).line) stores)
   | Error r -> r.what
 
 let page ?(keep = []) text ~exports =
@@ -243,8 +257,8 @@ let freeable_in_proved text =
   let found = ref [] in
   let rec walk (s : Ast.statement) =
     match s with
-    | Expression (Assign { value = Binary _ as site; _ }) ->
-        List.iter (fun (x, ok) -> if x == site then found := (ok, Option.fold ~none:false ~some:(Pass_reset.is_in_proved_loop p) (Escapes.site_index e x)) :: !found)
+    | Effect (Assign { value = Binary _ as site; _ }) ->
+        List.iter (fun (n, ok) -> if Escapes.site_index e site = Some n then found := (ok, Pass_reset.is_in_proved_loop p n) :: !found)
           (Liveness.freeable_after l s)
     | While { body; _ } | For { body; _ } | For_of { body; _ } -> walk body
     | If (_, a, b) -> walk a; walk b

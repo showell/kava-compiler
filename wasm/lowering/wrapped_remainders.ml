@@ -9,10 +9,10 @@ module Loops = Hashtbl.Make (struct
   let hash = Hashtbl.hash
 end)
 
-type loop_counters = { step : expression; counters : counter list }
+type loop_counters = { step : write; counters : counter list }
 
 type t = {
-  remainders : (expression * Binding.t) Nodes.t;
+  remainders : (write * Binding.t) Nodes.t;
   loops : loop_counters Loops.t;
 }
 

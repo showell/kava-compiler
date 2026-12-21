@@ -146,7 +146,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                  Tree_nodes.iter
                    (fun node ->
                      match node with
-                     | An_expression (Assign { target = To_name (_, slot, _); position; _ }) when names_root (Name (root_name, slot, position)) -> if !reassigned = None then reassigned := Some position
+                     | A_write (Assign { target = To_name (_, slot, _); position; _ }) when names_root (Name (root_name, slot, position)) -> if !reassigned = None then reassigned := Some position
                      | An_expression (Function definition) ->
                        Tree_nodes.iter
                          (fun inner -> match inner with An_expression (Name _ as named) when names_root named && !captured = None -> captured := Some definition.position | _ -> ())

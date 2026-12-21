@@ -34,7 +34,6 @@ let ruled ~file text =
   let { reader; bindings; _ } = owned in
   let* () = Rules_on_both.handovers_held reader bindings in
   let* () = Rules_on_bindings.block_functions_held bindings in
-  let* () = One_effect.effects_held owned.tree.tree in
   let* () = Early_calls.early_calls_held owned.tree in
   let* () = Early_calls.case_declarations_held owned.tree in
   let* () = Rules_on_reader.enforced_only reader Enforced_only in

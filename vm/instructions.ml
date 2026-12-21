@@ -1,6 +1,6 @@
 open Roc
 
-type naming = Written of Ast.expression | Shown
+type naming = Written of Ast.js_expression | Shown
 
 type receiving = Given of Heap.value | Not_given
 
@@ -40,7 +40,7 @@ type frame_filled_argument =
 { code : Bytecode.code; given : int; boxes : int Rlist.t }
 
 type constructed_argument = 
-{ count : int; callee : Ast.expression; 
+{ count : int; callee : Ast.js_expression; 
 at : Lexer.source_position }
 
 type timer_set_argument = 
@@ -489,7 +489,7 @@ let item = (Machine.value_at (machine) (1)) in
 (Machine.dropped (((Machine.with_store machine (Heap_store.with_items_pushed ((Machine.store machine)) (id) ((Rlist.of_list [ item ])))))) (1))
 end
 
-let spread_appended (machine : Machine.machine) (source : Ast.expression) (
+let spread_appended (machine : Machine.machine) (source : Ast.js_expression) (
 at : Lexer.source_position) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
@@ -711,11 +711,11 @@ let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value
 | Heap.Array (items) -> (Heap.Items.value_at items position)
 | _ -> ((Crash.crash "Instructions.item_at: asked only of an array")))
 
-let not_iterable (machine : Machine.machine) (source : Ast.expression) (
+let not_iterable (machine : Machine.machine) (source : Ast.js_expression) (
 at : Lexer.source_position) : Machine.machine =
 (Machine.with_error (machine) (Heap.Type_error) ((((Value_rules.source_text (source))) ^ " is not iterable")) (at))
 
-let iteration_started (machine : Machine.machine) (source : Ast.expression) (
+let iteration_started (machine : Machine.machine) (source : Ast.js_expression) (
 at : Lexer.source_position) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in

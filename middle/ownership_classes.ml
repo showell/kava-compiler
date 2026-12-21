@@ -105,8 +105,8 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
     Tree_nodes.iter
       (fun node ->
         match node with
-        | An_expression (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ })
-        | An_expression (Update { target = To_member (receiver, _) | To_index { receiver; _ }; _ }) ->
+        | A_write (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ })
+        | A_write (Update { target = To_member (receiver, _) | To_index { receiver; _ }; _ }) ->
           if is_this receiver then found := true
         | An_expression (Call { callee = Member { receiver; key; _ }; _ }) -> if is_changing_builtin key && is_this receiver then found := true
         | _ -> ())

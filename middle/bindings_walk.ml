@@ -256,10 +256,6 @@ let facts (resolved : Resolve.resolved_program) =
     | Unary { operand; _ } -> next [ Expression operand ]
     | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ Expression left; Expression right ]
     | Conditional (test, yes, no) -> next [ Expression test; Expression yes; Expression no ]
-    | Assign { target = aimed; operator; value; position; _ } ->
-      let write = match operator with Set | Logically _ -> Given value | Combine operator -> Combined { operator; position } in
-      next [ Expression value; Action (fun () -> target aimed (Writes write) position) ]
-    | Update { target = aimed; step; position; _ } -> target aimed (Writes (Stepped { step; position })) position
     | Member { receiver = Name ("Math", Global _, position); key; _ } -> st.math_uses <- { position; reading = Read key } :: st.math_uses
     | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key receiver key position; next [ Expression receiver ]
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
@@ -269,15 +265,24 @@ let facts (resolved : Resolve.resolved_program) =
     | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> next (Expression callee :: elements arguments)
     | Chain inner -> next [ Expression inner ]
     | Function definition -> function_walk ~name:definition.name definition
+    | Instance (_, table) -> next [ Expression table ]
+    | Written _ -> .
+  in
+  let written (w : Ast.write) =
+    match w with
+    | Assign { target = aimed; operator; value; position; _ } ->
+      let write = match operator with Set | Logically _ -> Given value | Combine operator -> Combined { operator; position } in
+      next [ Expression value; Action (fun () -> target aimed (Writes write) position) ]
+    | Update { target = aimed; step; position; _ } -> target aimed (Writes (Stepped { step; position })) position
     | Destructure (bound, value, position) ->
       st.pattern_position <- position;
       object_destructured bound value;
       next [ Expression value; Action (fun () -> pattern bound (Writes (Destructured position))) ]
-    | Instance (_, table) -> next [ Expression table ]
   in
   let statement (s : Ast.statement) =
     match s with
     | Expression e | Return e | Throw (e, _) -> next [ Expression e ]
+    | Effect w -> written w
     | Declare (_, declarators) ->
       next
         (Long_lists.map
@@ -314,7 +319,7 @@ let facts (resolved : Resolve.resolved_program) =
     | For loop ->
       locals_declared st Block_scope loop.base loop.names;
       let optional made = function Some e -> [ made e ] | None -> [] in
-      next (Statement loop.init :: Long_lists.append (optional (fun e -> Expression e) loop.test) (Long_lists.append (optional (fun e -> Expression e) loop.update) [ Statement loop.body ]))
+      next (Statement loop.init :: Long_lists.append (optional (fun e -> Expression e) loop.test) (Long_lists.append (optional (fun (u : Ast.loop_update) -> match u with Stepped_by w -> Action (fun () -> written w) | Evaluated e -> Expression e) loop.update) [ Statement loop.body ]))
     | For_of loop ->
       locals_declared st Block_scope loop.base loop.names;
       let write =

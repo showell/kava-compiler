@@ -12,7 +12,7 @@ let first_place (code : Ast.expression) : Lexer.source_position option =
     incr place_steps;
     match code with
     | Name (_, _, at) | New (_, _, at) -> Some at
-    | Unary { position; _ } | Assign { position; _ } | Update { position; _ } -> Some position
+    | Unary { position; _ } -> Some position
     | Binary { left; position; _ } -> down left (Some position)
     | Member { receiver; position; _ } | Index { receiver; position; _ } -> down receiver (Some position)
     | Call { callee; position; _ } -> down callee (Some position)
@@ -337,6 +337,27 @@ and discarded (state : State.t) (code : Ast.expression) =
   state.discarded_call <- outer;
   known
 
+and written (state : State.t) (w : Ast.write) : known =
+  let outer = state.discarded_call in
+  state.discarded_call <- None;
+  let known =
+    match w with
+    | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
+    | Update { target; step; fixity; position; operator_position; span } -> update state ~target ~step ~fixity ~at:position ~operator_at:operator_position ~span
+    | Destructure (pattern, value, destructured_at) -> (
+      let value_known = free state value in
+      List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Effect w ]);
+      match value_known with
+      | Declared shape ->
+        take_apart state ~pattern ~shape ~at:destructured_at ~is_loop_head:false;
+        unknown Unnamed Destructuring
+      | _ ->
+        pattern_unknown state pattern Given_by_pattern;
+        unknown Unnamed Destructuring)
+  in
+  state.discarded_call <- outer;
+  known
+
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   let known = expression_walked state code want in
   (match code with Call { position; _ } when state.discarded_call <> Some position.offset -> void_value_refused state code known | _ -> ());
@@ -382,8 +403,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
     (match (known, test_end) with Literal, Some test_end -> State.literal_end_kept state ~bucket:(literal_bucket code) code test_end | _ -> ());
     known
-  | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
-  | Update { target; step; fixity; position; operator_position; span } -> update state ~target ~step ~fixity ~at:position ~operator_at:operator_position ~span
   | Call { callee; arguments; position; span } ->
     let known = call_type state ~code ~callee ~arguments ~at:position ~span:(edits_span span) in
     site_kept state Call position known;
@@ -401,16 +420,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       if State.has_typed_parameter signature && state.in_class = None then State.refused state definition.position Typing_texts.function_taken_refusal;
       State.function_met state definition;
       unknown Unnamed Is_function)
-  | Destructure (pattern, value, destructured_at) -> (
-    let value_known = free state value in
-    List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Expression code ]);
-    match value_known with
-    | Declared shape ->
-      take_apart state ~pattern ~shape ~at:destructured_at ~is_loop_head:false;
-      unknown Unnamed Destructuring
-    | _ ->
-      pattern_unknown state pattern Given_by_pattern;
-      unknown Unnamed Destructuring)
   | New (Name (class_name, _, name_at), arguments, _) when State.is_typed_class state class_name ->
     let signature = State.constructor_types state class_name in
     ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
@@ -436,6 +445,7 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
   | Instance_of (value, _, _, _) ->
     ignore (free state value);
     Plain Boolean
+  | Written _ -> .
 
 and spine (state : State.t) (code : Ast.expression) (want : want) : known =
   let rec descend (code : Ast.expression) want frames =
@@ -1874,16 +1884,18 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
   | Void_result -> unknown Unnamed (Call_void { callee = function_name; is_said = true })
   | Untyped_result -> unknown Unnamed (Call_untyped function_name)
 
-let expect_held (state : State.t) code (known : known) =
+let expect_held_at (state : State.t) (place : Lexer.source_position option) ~(text : unit -> string) (known : known) =
   if Array.length state.expect_spans > 0 && state.frames = [] then
-    match first_place code with
+    match place with
     | None -> ()
     | Some at -> (
       match State.expect_span_at state at.offset with
       | Some span ->
         Hashtbl.replace state.expects_met span.start ();
-        if not (known = Declared Boolean || known = Plain Boolean) then State.refused state at (Typing_texts.expect_refusal ~text:(spelling code) known)
+        if not (known = Declared Boolean || known = Plain Boolean) then State.refused state at (Typing_texts.expect_refusal ~text:(text ()) known)
       | None -> ())
+
+let expect_held (state : State.t) code (known : known) = expect_held_at state (first_place code) ~text:(fun () -> spelling code) known
 
 let typed_name (state : State.t) ~(slot : Ast.slot) ~at ~shape =
   match slot with
@@ -2017,6 +2029,9 @@ and statement (state : State.t) (code : Ast.statement) =
   | Expression value ->
     let known = discarded state value in
     expect_held state value known
+  | Effect w ->
+    let known = written state w in
+    expect_held_at state (Some (Ast_places.write_place w)) ~text:(fun () -> Expression_text.write_spelling w) known
   | Declare (binding, declarators) ->
     List.iter
       (fun (declarator : Ast.declarator) ->
@@ -2051,13 +2066,13 @@ and statement (state : State.t) (code : Ast.statement) =
     state.narrowed <- entry
   | For loop ->
     statement state loop.init;
-    let parts = List.filter_map (Option.map (fun (part : Ast.expression) : Ast.statement -> Expression part)) [ loop.test; loop.update ] in
+    let parts = Long_lists.append (match loop.test with Some test -> [ Ast.Expression test ] | None -> []) (match loop.update with Some (Stepped_by w) -> [ Ast.Effect w ] | Some (Evaluated e) -> [ Ast.Expression e ] | None -> []) in
     let entry = loop_entered state (Typing_narrowing.assigned (loop.body :: parts)) in
     Option.iter (fun test -> ignore (free state test)) loop.test;
     (match loop.test with Some test -> state.narrowed <- Typing_narrowing.refined state.narrowed (Typing_narrowing.proves state test).when_true | None -> ());
     let in_body = state.narrowed in
     state.narrowed <- entry;
-    Option.iter (fun update -> ignore (discarded state update)) loop.update;
+    Option.iter (fun (update : Ast.loop_update) -> match update with Stepped_by w -> ignore (written state w) | Evaluated e -> ignore (discarded state e)) loop.update;
     state.narrowed <- in_body;
     statement state loop.body;
     state.narrowed <- entry

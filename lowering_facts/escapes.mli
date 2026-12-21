@@ -50,11 +50,17 @@ val site_at : t -> Ast.expression -> site option
 
 val sites : t -> site list
 
-val trapped_appends : t -> Ast.expression list
+val trapped_appends : t -> Ast.write list
 
 val site_class : t -> Ast.expression -> int option
 
 val site_index : t -> Ast.expression -> int option
+
+val write_site_index : t -> Ast.write -> int option
+
+val site_of_index : t -> int -> site
+
+val site_class_of_index : t -> int -> int
 
 val kept : t -> string -> int -> bool
 
@@ -65,6 +71,8 @@ val callees : t -> string -> string list
 type holder = Named of Binding.t | Iterated of Lexer.source_position
 
 val holders : t -> Ast.expression -> holder list
+
+val holders_of_index : t -> int -> holder list
 
 
 val is_heap : Value_kind.t option -> bool

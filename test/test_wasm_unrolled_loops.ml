@@ -132,7 +132,7 @@ let writes_of_x offset =
   let x = Binding.nth Binding.first 0 and a = Binding.nth Binding.first 1 in
   let named b o = Ast.To_name ("x", Ast.Local { hops = 0; index = Binding.to_int b; binding = b }, at o) in
   let statements =
-    [ Ast.Expression (Destructure (Array_pattern ([ Item { pattern = Leaf (named x offset); default = None } ], None), Name ("a", Local { hops = 0; index = 1; binding = a }, at 9), at offset));
+    [ Ast.Effect (Destructure (Array_pattern ([ Item { pattern = Leaf (named x offset); default = None } ], None), Name ("a", Local { hops = 0; index = 1; binding = a }, at 9), at offset));
       Ast.Declare (Let, [ { pattern = Leaf (named x 0); init = None; position = at 0 } ]) ]
   in
   let found = ref [] in

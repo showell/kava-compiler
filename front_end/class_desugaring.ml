@@ -6,9 +6,9 @@ type parent = Base | Extends of parsed_class
 
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-type constructor_kind = Default | Declared of Ast.function_definition
+type constructor_kind = Default | Declared of Ast.js_function_definition
 
-type class_body = { constructor : constructor_kind; methods : (string * Ast.function_definition) list; statics : (string * Ast.function_definition) list; supers : string list }
+type class_body = { constructor : constructor_kind; methods : (string * Ast.js_function_definition) list; statics : (string * Ast.js_function_definition) list; supers : string list }
 
 type class_refusal =
   | Two_classes_named of string
@@ -75,7 +75,7 @@ let class_added (table : class_table) ~(keyword : Lexer.source_position) (entry 
   if Offset_map.mem keyword.offset table then invalid_arg "Class_desugaring.class_added: two classes at one keyword offset";
   Offset_map.add keyword.offset entry table
 
-type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.declarator list; next_number : Ast.function_number }
+type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.js_declarator list; next_number : Ast.function_number }
 
 let class_refusal refusal =
   match refusal with
@@ -121,12 +121,12 @@ let declared_class_names (tokens : Lexer.token list) : (string list, Lexer.fault
   in
   more [] String_set.empty ~after_class:false tokens
 
-let is_super_statement (listed : Ast.statement) : bool =
+let is_super_statement (listed : Ast.js_statement) : bool =
   match listed with Expression (Call { callee = Name (called, _, _); _ }) -> is_constructor_name called | _ -> false
 
-let rec returns_a_value (statements : Ast.statement list) = List.exists statement_returns_a_value statements
+let rec returns_a_value (statements : Ast.js_statement list) = List.exists statement_returns_a_value statements
 
-and statement_returns_a_value (listed : Ast.statement) =
+and statement_returns_a_value (listed : Ast.js_statement) =
   match listed with
   | Return Undefined -> false
   | Return _ -> true
@@ -139,11 +139,11 @@ and statement_returns_a_value (listed : Ast.statement) =
     let caught = match tried.handler with Some clause -> returns_a_value clause.body.statements | None -> false in
     let finally = match tried.finalizer with Some final_block -> returns_a_value final_block.statements | None -> false in
     returns_a_value tried.block.statements || caught || finally
-  | Switch switched -> switched.cases |> List.exists (fun (case : Ast.case) -> returns_a_value case.statements)
+  | Switch switched -> switched.cases |> List.exists (fun (case : Ast.js_case) -> returns_a_value case.statements)
   | Labelled (_, inner) -> statement_returns_a_value inner
   | _ -> false
 
-let constructor_refusal ~(definition : Ast.function_definition) ~(made : class_code) : class_refusal option =
+let constructor_refusal ~(definition : Ast.js_function_definition) ~(made : class_code) : class_refusal option =
   if returns_a_value definition.statements then Some Returns_value
   else
     match made.parent with
@@ -159,7 +159,7 @@ let super_method key = match String.split_on_char ' ' key with [ "\195\190super"
 
 let desugared (position : Lexer.source_position) : Lexer.source_position = { position with origin = Desugared }
 
-let super_member ~parent_name ~method_name ~position ~(span : Ast.span) : Ast.expression =
+let super_member ~parent_name ~method_name ~position ~(span : Ast.span) : Ast.js_expression =
   let position = desugared position in
   Ast.Member { receiver = Ast.Name ("this", Unresolved, position); key = super_key parent_name method_name; position; span }
 
@@ -172,18 +172,18 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let parameter_named name : Ast.parameter_name = { name; position } in
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
-  let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
+  let declared text init : Ast.js_declarator = { pattern = bound text; init = Some init; position = position } in
   let this = named "this" in
   let inherited : parsed_class =
     match parent with Extends parent_class -> parent_class | Base -> { name = ""; lineage = []; methods = String_set.empty; statics = [] }
   in
   let supers = distinct body.supers in
   let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
-  let constructor : Ast.function_definition =
+  let constructor : Ast.js_function_definition =
     match body.constructor with
     | Declared declared -> declared
     | Default -> (
-      let plain : Ast.function_definition =
+      let plain : Ast.js_function_definition =
         { name = None; parameters = { names = []; binding = Plain }; locals = []; base = Binding.unminted; statements = [];
           captures = false; form = Ordinary; position = position; number = next_number }
       in
@@ -194,9 +194,9 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
         { plain with parameters = { names = [ parameter_named "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
-  let with_this (definition : Ast.function_definition) : Ast.function_definition =
-    let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = None } in
-    let binding : Ast.parameter_binding =
+  let with_this (definition : Ast.js_function_definition) : Ast.js_function_definition =
+    let instance_parameter : Ast.js_defaulted_pattern = { pattern = bound "this"; default = None } in
+    let binding : Ast.js_parameter_binding =
       match definition.parameters.binding with
       | Plain -> Plain
       | Patterned { items; rest } -> Patterned { items = instance_parameter :: items; rest }
@@ -234,7 +234,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let lineage = name :: inherited.lineage in
   let constructs = Ast.Call { callee = named (constructor_name name); arguments = Ast.Single this :: forwarded; position; span } in
   let own_table = named (methods_name name) in
-  let maker : Ast.function_definition =
+  let maker : Ast.js_function_definition =
     { name = Some name;
       parameters = { names = parameters; binding };
       locals = Long_lists.append (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameters) [ "this" ];
@@ -254,14 +254,14 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let methods = List.fold_left (fun methods (each, _) -> String_set.add each methods) inherited.methods body.methods in
   let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
   let declarators = Long_lists.append extends (Long_lists.append functions (Long_lists.append statics inherited_statics)) in
-  let own_method ~is_static ((method_name, definition) : string * Ast.function_definition) = { method_name; method_number = definition.number; is_static } in
+  let own_method ~is_static ((method_name, definition) : string * Ast.js_function_definition) = { method_name; method_number = definition.number; is_static } in
   let entry =
     { class_name = name;
       parent_name = (match parent with Extends parent_class -> Some parent_class.name | Base -> None);
       own_methods = Long_lists.append (Long_lists.map (own_method ~is_static:false) body.methods) (Long_lists.map (own_method ~is_static:true) body.statics);
       constructor_number = construct.number;
       maker_number;
-      declarator_positions = Long_lists.map (fun (declarator : Ast.declarator) -> declarator.position) declarators }
+      declarator_positions = Long_lists.map (fun (declarator : Ast.js_declarator) -> declarator.position) declarators }
   in
   { parsed_class = { name; lineage; methods; statics = Long_lists.append static_names kept_statics };
     entry;

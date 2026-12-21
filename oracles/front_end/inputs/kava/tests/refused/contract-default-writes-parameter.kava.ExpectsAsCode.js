@@ -1,4 +1,4 @@
-// refused: defaults: `m`'s parameter `g` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 5, column 20)
+// refused: `n = -1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 5, column 25)
 function q(x     )                      {
   return x % 4;
 }

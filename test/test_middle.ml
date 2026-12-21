@@ -255,7 +255,8 @@ let () =
 
 let expression_text source =
   match Parser.unresolved_program source with
-  | Ok { statements = [ Expression code ]; _ } -> Expression_text.spelling code
+  | Ok { statements = [ Expression code ]; _ } -> Expression_text.js_spelling code
+  | Ok { statements = [ Effect w ]; _ } -> Expression_text.js_write_spelling w
   | Ok _ -> "<not one expression statement>"
   | Error fault -> "<fault: " ^ fault.why ^ ">"
 
@@ -1235,13 +1236,13 @@ let () =
    | Ok tree ->
      check "near miss: the tree as parsed holds no Desugared node at a C1 key"
        (match Tree_invariants.check_operation_keys tree with _ -> true | exception Tree_invariants.Broken _ -> false);
-     let pinned_return (s : Ast.statement) : Ast.statement =
+     let pinned_return (s : Ast.js_statement) : Ast.js_statement =
        match s with
        | Return (Name (_, _, position) as callee) ->
          Return (Call { callee; arguments = []; position; span = { start_offset = position.offset; end_offset = position.offset + 8 } })
        | other -> other
      in
-     let pinned (s : Ast.statement) : Ast.statement =
+     let pinned (s : Ast.js_statement) : Ast.js_statement =
        match s with
        | Declare (binding, [ ({ init = Some (Call ({ callee = Function wrapper; _ } as call)); _ } as declarator) ]) ->
          let wrapper = { wrapper with statements = List.map pinned_return wrapper.statements } in
@@ -1252,12 +1253,12 @@ let () =
      check "a Desugared call at the Written wrapper call's key breaks F1"
        (match Tree_invariants.check_operation_keys tree with _ -> false | exception Tree_invariants.Broken why -> String.starts_with ~prefix:"F1: a Desugared node at 1:11 is a call at a C1 key" why))
 
-let spans_outcome ?(pin = fun (tree : Ast.program) -> tree) text =
+let spans_outcome ?(pin = fun (tree : Ast.js_program) -> tree) text =
   match (Parser.unresolved_program text, Lexer.tokens text) with
   | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (pin tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
   | _ -> "no parse"
 
-let binary_end_pinned end_offset (tree : Ast.program) : Ast.program =
+let binary_end_pinned end_offset (tree : Ast.js_program) : Ast.js_program =
   match tree.statements with
   | Expression (Binary b) :: rest -> { tree with statements = Expression (Binary { b with span = { b.span with end_offset } }) :: rest }
   | _ -> invalid_arg "binary_end_pinned: no Binary first"
@@ -1279,7 +1280,7 @@ let () =
   same "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =
-  let bindings_outcome ?(pin = fun (tree : Ast.program) -> tree) text =
+  let bindings_outcome ?(pin = fun (tree : Ast.js_program) -> tree) text =
     match Parser.parsed_program text with
     | Ok parsed ->
       (match Tree_invariants.check_bindings (Resolve.program { parsed with tree = pin parsed.tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
@@ -1287,7 +1288,7 @@ let () =
   in
   let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
   same "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
-  let unscoped (tree : Ast.program) : Ast.program =
+  let unscoped (tree : Ast.js_program) : Ast.js_program =
     match tree.statements with
     | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with bound = Option.map (fun (bound, (declared : Ast.scope)) -> (bound, { declared with names = [] })) clause.bound } } :: rest }
     | _ -> invalid_arg "unscoped: no try first"
@@ -2492,10 +2493,13 @@ let () =
   let visited text =
     match Front_end.resolved_program text Ast.Core with
     | Error _ -> "no parse"
-    | Ok resolved ->
-      let count = ref 0 in
-      Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
-      Printf.sprintf "%d of %d" !count resolved.function_count
+    | Ok js -> (
+      match One_effect.kava_tree js with
+      | Error (r : Refusal.t) -> "refused: " ^ r.why
+      | Ok resolved ->
+        let count = ref 0 in
+        Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
+        Printf.sprintf "%d of %d" !count resolved.function_count)
   in
   same "a function in a template's part" (visited "print_line(`a${(() => 1)()}b`);\n") "1 of 1";
   same "a function in a for loop's update" (visited "for (let i = 0; i < 2; i = (() => i + 1)()) {}\n") "1 of 1";

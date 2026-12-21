@@ -29,16 +29,16 @@ type t = {
   taken : (int, unit) Hashtbl.t;
   slot_borrowed : (int, unit) Hashtbl.t;
   under_risk : unit Nodes.t;
-  appends : append_plan Nodes.t;
+  appends : append_plan Program_facts.Write_table.t;
   counted_names : unit B.t;
-  held_reads : unit Nodes.t;
+  held_reads : unit Program_facts.Write_table.t;
   owned_texts : unit Nodes.t;
 }
 
 let none =
   { counting = false; actions = Nodes.create 1; holding = B.create 1; owned_conditionals = Nodes.create 1; site_kinds = Hashtbl.create 1;
     drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; under_risk = Nodes.create 1;
-    appends = Nodes.create 1; held_reads = Nodes.create 1; counted_names = B.create 1; owned_texts = Nodes.create 1 }
+    appends = Program_facts.Write_table.create 1; held_reads = Program_facts.Write_table.create 1; counted_names = B.create 1; owned_texts = Nodes.create 1 }
 
 let is_slotted ~in_reset_pass ~scalar_replaced ~owned n (site : Escapes.site) : bool =
   match site with
@@ -70,7 +70,7 @@ let is_block_kind (kind : Value_kind.t option) : bool =
 
 type fn = { name : string; is_start : bool; statements : statement list; parameters : Binding.t list }
 
-type source = Value of expression | Fresh_character | Heap_item
+type source = Value of expression | Appended of write | Fresh_character | Heap_item
 
 type walk = {
   facts : Program_facts.t;
@@ -86,7 +86,7 @@ type walk = {
   locals : unit B.t;
   called : (string, string list) Hashtbl.t;
   dropping : (string, unit) Hashtbl.t;
-  appends : (fn * expression * Binding.t * expression) list ref;
+  appends : (fn * write * Binding.t * expression) list ref;
   narrowed_texts : (int, unit) Hashtbl.t;
 }
 
@@ -102,15 +102,15 @@ let kind w (e : expression) =
          && Global_conversions.called e = None -> None
   | _ -> Node_kinds.natural w.facts e
 let is_text w e : bool = kind w e = Some Value_kind.Text
-let stored_kind w (e : expression) =
-  match e with
+let stored_kind w (wr : write) =
+  match wr with
   | Assign { target = To_member (receiver, key); _ } -> (
       match kind w receiver with
       | Some (Value_kind.Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
-      | _ -> kind w e)
+      | _ -> Node_kinds.written_kind w.facts wr)
   | Assign { target = To_index { receiver; _ }; _ } -> (
-      match kind w receiver with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> kind w e)
-  | _ -> kind w e
+      match kind w receiver with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> Node_kinds.written_kind w.facts wr)
+  | _ -> Node_kinds.written_kind w.facts wr
 
 let is_text_store w e : bool = stored_kind w e = Some Value_kind.Text
 
@@ -140,6 +140,18 @@ let children (e : expression) : expression list =
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (a, b, c) -> [ a; b; c ]
+  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
+  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
+  | New (callee, arguments, _) -> callee :: elements arguments
+  | Chain x -> [ x ]
+  | Instance (_, x) -> [ x ]
+  | Instance_of (a, b, _, _) -> [ a; b ]
+  | Function _ -> []
+  | Written _ -> .
+
+let write_children (wr : write) : expression list =
+  match wr with
   | Assign { target; value; _ } -> (
       match target with
       | To_name _ -> [ value ]
@@ -148,15 +160,7 @@ let children (e : expression) : expression list =
   | Update { target = To_member (r, _); _ } -> [ r ]
   | Update { target = To_index { receiver; key; _ }; _ } -> [ receiver; key ]
   | Update _ -> []
-  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
-  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | New (callee, arguments, _) -> callee :: elements arguments
-  | Chain x -> [ x ]
   | Destructure (_, x, _) -> [ x ]
-  | Instance (_, x) -> [ x ]
-  | Instance_of (a, b, _, _) -> [ a; b ]
-  | Function _ -> []
 
 let dropping w (f : fn) = Hashtbl.replace w.dropping f.name ()
 
@@ -165,16 +169,18 @@ let taken w (e : expression) =
   | Some site, Some n when is_text_form site.form -> Hashtbl.replace w.t.taken n ()
   | _ -> ()
 
+let taken_write w (wr : write) =
+  match Escapes.write_site_index w.escapes wr with
+  | Some n when is_text_form (Escapes.site_of_index w.escapes n).form -> Hashtbl.replace w.t.taken n ()
+  | _ -> ()
+
 let is_own_append binding (e : expression) : bool =
   match e with
-  | Assign { target = To_name (_, Local { binding = b; _ }, _); operator = Combine Add; _ } -> Binding.compare b binding = 0
   | Binary { operator = Add; left = Name (_, Local { binding = b; _ }, _); _ } -> Binding.compare b binding = 0
   | _ -> false
 
 let rec scanned w (f : fn) (e : expression) =
   (match e with
-   | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
-   | Assign { target = To_member _; operator = Combine _; _ } -> taken w e
    | Array_lit (items, _) -> List.iter (function Single x -> taken w x | Spread _ -> ()) items
    | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> taken w value | Object_spread _ -> ()) parts
    | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> taken w x | Spread _ -> ()) arguments
@@ -184,10 +190,6 @@ let rec scanned w (f : fn) (e : expression) =
        match function_name w binding with Some g -> Hashtbl.replace w.called f.name (g :: Option.value ~default:[] (Hashtbl.find_opt w.called f.name)) | None -> ())
    | Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ } -> (
        match function_name w binding with Some g -> Hashtbl.replace w.called f.name (g :: Option.value ~default:[] (Hashtbl.find_opt w.called f.name)) | None -> ())
-   | Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ } ->
-       if is_text_store w e then dropping w f;
-       if is_held_root w receiver && is_block_kind (stored_kind w e) then dropping w f
-   | Assign { target = To_name (_, Local { binding; _ }, _); _ } when is_global w f binding && is_text_binding w binding -> dropping w f
    | _ -> ());
   (match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
    | Some (Method { operation = Put | Delete; collection; receiver; _ }) ->
@@ -210,12 +212,26 @@ let rec scanned w (f : fn) (e : expression) =
    | _ -> ());
   List.iter (scanned w f) (children e)
 
+let scanned_write w (f : fn) (wr : write) =
+  (match wr with
+   | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
+   | Assign { target = To_member _; operator = Combine _; _ } -> taken_write w wr
+   | _ -> ());
+  (match wr with
+   | Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ } ->
+       if is_text_store w wr then dropping w f;
+       if is_held_root w receiver && is_block_kind (stored_kind w wr) then dropping w f
+   | Assign { target = To_name (_, Local { binding; _ }, _); _ } when is_global w f binding && is_text_binding w binding -> dropping w f
+   | _ -> ());
+  List.iter (scanned w f) (write_children wr)
+
 let given w (f : fn) binding source =
   B.replace w.locals binding ();
   w.given := (binding, source, f.name) :: !(w.given)
 
 type part =
-  | Effect of expression
+  | Run_part of expression
+  | Write_part of write
   | Declared of declarator
   | Test of expression
   | Subject of expression
@@ -224,13 +240,14 @@ type part =
 
 let parts (s : statement) : part list =
   match s with
-  | Expression e -> [ Effect e ]
+  | Expression e -> [ Run_part e ]
+  | Effect wr -> [ Write_part wr ]
   | Declare (_, declarators) -> Long_lists.map (fun d -> Declared d) declarators
   | If (test, yes, no) -> [ Test test; Inner yes; Inner no ]
   | While { test; body; _ } -> [ Test test; Inner body ]
   | For { init; test; update; body; _ } ->
       Long_lists.append (Inner init :: Option.to_list (Option.map (fun t -> Test t) test))
-        (Long_lists.append (Option.to_list (Option.map (fun u -> Inner (Expression u)) update)) [ Inner body ])
+        (Long_lists.append (Option.to_list (Option.map (fun (u : loop_update) -> Inner (match u with Stepped_by wr -> Effect wr | Evaluated e -> Expression e)) update)) [ Inner body ])
   | For_of { iterable; body; _ } -> [ Subject iterable; Inner body ]
   | Block_statement { statements; _ } -> Long_lists.map (fun s -> Inner s) statements
   | Return e -> [ Returned e ]
@@ -260,19 +277,20 @@ let rec scanned_statement w (f : fn) (s : statement) =
   List.iter
     (fun part ->
       match part with
-      | Effect e ->
-          (match e with
+      | Run_part e -> expr e
+      | Write_part wr ->
+          (match wr with
            | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value; _ } when is_text_binding w binding ->
-               w.appends := (f, e, binding, value) :: !(w.appends)
+               w.appends := (f, wr, binding, value) :: !(w.appends)
            | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { right; _ } as value; _ }
              when is_text_binding w binding && is_own_append binding value ->
-               w.appends := (f, e, binding, right) :: !(w.appends)
+               w.appends := (f, wr, binding, right) :: !(w.appends)
            | _ -> ());
-          (match e with
+          (match wr with
            | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } when is_text_binding w binding && not (is_global w f binding) ->
-               given w f binding (Value (match operator with Set -> value | Combine _ | Logically _ -> e))
+               given w f binding (match operator with Set -> Value value | Combine _ | Logically _ -> Appended wr)
            | _ -> ());
-          expr e
+          scanned_write w f wr
       | Declared d ->
           (match d.pattern, d.init with
            | Leaf (To_name (_, Local { binding; _ }, _)), Some init when Program_facts.binding_kind w.facts binding = Some Value_kind.Text ->
@@ -303,7 +321,6 @@ let rec value_class w (f : fn) (e : expression) : value =
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Owned
   | Name (_, Local { binding; _ }, _) ->
       if is_global w f binding then Heap_read else if B.mem w.t.holding binding then Local_held else Stable
-  | Assign { target = To_member _ | To_index _; _ } -> Heap_read
   | _ -> (
       match fresh_site w e with
       | Some n -> if is_stable_site w n then Stable else Owned
@@ -315,18 +332,27 @@ let is_stable w (f : fn) (source : source) : bool =
   | Heap_item -> not (drops w f.name)
   | Value e -> (
       match value_class w f e with Static | Stable -> true | Heap_read -> not (drops w f.name) | Local_held | Owned -> false)
+  | Appended wr -> (
+      match Escapes.write_site_index w.escapes wr with
+      | Some n when is_text_form (Escapes.site_of_index w.escapes n).form -> is_stable_site w n
+      | _ -> not (drops w f.name))
 
 let rec contains_drop w (f : fn) (e : expression) : bool =
   (match e with
    | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (match function_name w binding with Some g -> drops w g | None -> false)
-   | Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ } ->
-       is_text_store w e || (is_held_root w receiver && is_block_kind (stored_kind w e))
-   | Assign { target = To_name (_, Local { binding; _ }, _); _ } -> is_global w f binding && is_text_binding w binding
    | _ -> false)
   || (match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
       | Some (Method { operation = Put | Delete; collection; receiver; _ }) -> holds_texts collection || is_held_root w receiver
       | _ -> false)
   || List.exists (contains_drop w f) (children e)
+
+let write_contains_drop w (f : fn) (wr : write) : bool =
+  (match wr with
+   | Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ } ->
+       is_text_store w wr || (is_held_root w receiver && is_block_kind (stored_kind w wr))
+   | Assign { target = To_name (_, Local { binding; _ }, _); _ } -> is_global w f binding && is_text_binding w binding
+   | _ -> false)
+  || List.exists (contains_drop w f) (write_children wr)
 
 let recorded w e action = if action <> Nothing then Nodes.replace w.t.actions e action
 
@@ -350,7 +376,7 @@ let rec placed w (f : fn) (place : place) (e : expression) =
   if is_text w e then begin
     let v = value_class w f e in
     if v = Owned then Nodes.replace w.t.owned_texts e ();
-    (match e with Assign _ | Update _ -> () | _ -> recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v));
+    recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v);
     match e with
     | Conditional (test, a, b) ->
         placed w f Use test;
@@ -378,9 +404,6 @@ and inner w (f : fn) (e : expression) =
       match e with
       | Array_lit (items, _) -> List.iter (function Single x -> take x | Spread (x, _) -> use x) items
       | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
-      | Assign { target = To_member (r, _); operator = Set; value; _ } -> use r; take value
-      | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } -> use receiver; use key; take value
-      | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> bound w f binding value
       | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
           let g = Option.get (function_name w binding) in
           List.iter (placed w f (Argument g)) (elements arguments)
@@ -397,16 +420,24 @@ and bound w (f : fn) binding value =
   end
   else placed w f Inert value
 
-let target_read_held w (f : fn) (e : expression) =
-  match e with
+and placed_write w (f : fn) (wr : write) =
+  let use = placed w f Use and take = placed w f Take in
+  match wr with
+  | Assign { target = To_member (r, _); operator = Set; value; _ } -> use r; take value
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } -> use receiver; use key; take value
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> bound w f binding value
+  | _ -> List.iter use (write_children wr)
+
+let target_read_held w (f : fn) (wr : write) =
+  match wr with
   | Assign { target; operator = Combine _; value; _ } ->
       let counted_place =
         match target with
-        | To_member _ -> is_text_store w e
+        | To_member _ -> is_text_store w wr
         | To_name (_, Local { binding; _ }, _) -> is_global w f binding && is_text_binding w binding
         | To_name _ | To_index _ -> false
       in
-      if counted_place && contains_drop w f value then Nodes.replace w.t.held_reads e ()
+      if counted_place && contains_drop w f value then Program_facts.Write_table.replace w.t.held_reads wr ()
   | _ -> ()
 
 let rec risk_marked w (f : fn) (s : statement) =
@@ -419,9 +450,12 @@ let rec risk_marked w (f : fn) (s : statement) =
   List.iter
     (fun part ->
       match part with
-      | Effect e ->
-          target_read_held w f e;
-          marked (match e with Assign { target = To_name _; value; _ } -> value | _ -> e)
+      | Run_part e -> marked e
+      | Write_part wr -> (
+          target_read_held w f wr;
+          match wr with
+          | Assign { target = To_name _; value; _ } -> marked value
+          | _ -> if write_contains_drop w f wr then List.iter (fun part -> let rec mark (e : expression) = Nodes.replace w.t.under_risk e (); List.iter mark (children e) in mark part) (write_children wr))
       | Declared d -> Option.iter marked d.init
       | Test e | Subject e | Returned e -> marked e
       | Inner s -> risk_marked w f s)
@@ -432,9 +466,10 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
   List.iter
     (fun part ->
       match part with
-      | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
-      | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
-      | Effect e -> use e
+      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
+      | Write_part (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
+      | Write_part wr -> placed_write w f wr
+      | Run_part e -> use e
       | Declared d -> (
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> bound w f binding init
@@ -450,7 +485,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
       drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
-      appends = Nodes.create 16; held_reads = Nodes.create 16; counted_names = B.create 16; owned_texts = Nodes.create 64 }
+      appends = Program_facts.Write_table.create 16; held_reads = Program_facts.Write_table.create 16; counted_names = B.create 16; owned_texts = Nodes.create 64 }
   in
   let sites = Array.of_list (Escapes.sites escapes) in
   let slotted_all = Array.mapi (fun n site -> keeps_slots && is_slotted ~in_reset_pass ~scalar_replaced ~owned n site) sites in
@@ -499,12 +534,11 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
   done;
   List.iter (fun (f : fn) -> List.iter (risk_marked w f) f.statements) all;
   List.iter
-    (fun ((f : fn), (e : expression), binding, (right : expression)) ->
+    (fun ((f : fn), (wr : write), binding, (right : expression)) ->
       if is_global w f binding || B.mem t.holding binding then begin
-        let site = match e with Assign { operator = Set; value; _ } -> value | _ -> e in
-        taken w site;
-        let old_held = Nodes.mem t.held_reads e || (is_global w f binding && contains_drop w f right) in
-        Nodes.replace t.appends e { in_place = is_text w right && not old_held; old_held }
+        (match wr with Assign { operator = Set; value; _ } -> taken w value | _ -> taken_write w wr);
+        let old_held = Program_facts.Write_table.mem t.held_reads wr || (is_global w f binding && contains_drop w f right) in
+        Program_facts.Write_table.replace t.appends wr { in_place = is_text w right && not old_held; old_held }
       end)
     !(w.appends);
   let rec borrowed_sites (e : expression) =
@@ -512,7 +546,13 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
     | Conditional (_, a, b) -> borrowed_sites a; borrowed_sites b
     | _ -> Option.iter (fun n -> Hashtbl.replace t.slot_borrowed n ()) (Escapes.site_index escapes e)
   in
-  List.iter (fun (binding, source, _) -> match source with Value e when not (B.mem t.holding binding) -> borrowed_sites e | _ -> ()) !(w.given);
+  List.iter
+    (fun (binding, source, _) ->
+      match source with
+      | Value e when not (B.mem t.holding binding) -> borrowed_sites e
+      | Appended wr when not (B.mem t.holding binding) -> Option.iter (fun n -> Hashtbl.replace t.slot_borrowed n ()) (Escapes.write_site_index escapes wr)
+      | _ -> ())
+    !(w.given);
   List.iter (fun f -> List.iter (placed_statement w f ~result_text:false) f.statements) [ start ];
   List.iter
     (fun ((f : fn), (top : Program_facts.top_function)) ->
@@ -523,9 +563,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in
 
 let is_slotted_site t ~in_reset_pass ~scalar_replaced ~owned n site : bool = is_slotted ~in_reset_pass ~scalar_replaced ~owned n site && not (Hashtbl.mem t.taken n)
 let is_taken t n : bool = Hashtbl.mem t.taken n
-let append_plan t e = if t.counting then Nodes.find_opt t.appends e else None
+let append_plan t (wr : write) = if t.counting then Program_facts.Write_table.find_opt t.appends wr else None
 
-let is_target_read_held t e : bool = t.counting && Nodes.mem t.held_reads e
+let is_target_read_held t (wr : write) : bool = t.counting && Program_facts.Write_table.mem t.held_reads wr
 
 let is_slot_dropping t n : bool = t.counting && not (Hashtbl.mem t.slot_borrowed n)
 

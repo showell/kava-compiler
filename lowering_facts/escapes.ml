@@ -135,7 +135,7 @@ type state = {
   reassigned : unit Program_facts.Binding_table.t;
   mutable returns : (int * expression) list;
   mutable arguments_given : (int * int * expression) list;
-  mutable item_stores : (expression * expression) list;
+  mutable item_stores : (write * expression) list;
   mutable growths : (int * expression) list;
   is_frames : bool;
 }
@@ -285,6 +285,14 @@ let site st u form ~position (e : expression) ~keys =
    | None -> Physical.replace st.objects e number);
   n
 
+let written_site st u form (p : Lexer.source_position) ~keys =
+  let n = fresh st 0 in
+  let number = st.made_count in
+  st.made <- { made_form = form; made_unit = u; made_position = Some p; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
+  st.made_count <- number + 1;
+  Hashtbl.replace st.positioned (form_number form, p.offset) number;
+  n
+
 let boxed_site st u (e : expression) =
   let n = fresh st 0 in
   let number = st.made_count in
@@ -309,7 +317,7 @@ let receiver_written st u (e : expression) ~(receiver : expression) ~(r : int op
       let grown = site st u form ~position e ~keys:[] in
       st.growths <- (grown, receiver) :: st.growths;
       union st r grown
-  | At_the_length, _, _ -> st.item_stores <- (e, receiver) :: st.item_stores
+  | At_the_length, _, _ -> kava_fault "a method that grows an array at its length, which only an item store does"
   | (Always | Never), _, _ -> ()
 
 let array_method_write key : Receiver_writes.write =
@@ -384,46 +392,6 @@ and plain_value st u (e : expression) : int option =
       let a = value st u yes in
       let b = value st u no in
       joined st a b
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
-      reassigned_noted st binding;
-      st.near <- Some position;
-      let v = value st u right in
-      direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
-      joined st (binding_node st u binding) v
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
-    when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
-      reassigned_noted st binding;
-      st.near <- Some position;
-      ignore (value st u right);
-      joined st (binding_node st u binding) (Some (site st u Text_appended ~position:(Some position) e ~keys:[]))
-  | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
-      reassigned_noted st binding;
-      let v = value st u right in
-      let x = binding_node st u binding in
-      if is_heap_value facts right then joined st x v else x
-  | Assign { target = To_member (receiver, field); operator; value = right; position; _ } ->
-      st.near <- Some position;
-      let r = value st u receiver in
-      let v = value st u right in
-      (match operator, r with
-       | Set, Some r -> Option.iter (fun v -> mutated st v r ~key:field ~receiver ~stored_value:(Some right)) v; plain st right Use_stored
-       | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text ->
-           mutated st (site st u Text_appended ~position:(Some position) e ~keys:[]) r ~key:field ~receiver ~stored_value:None
-       | _ -> ());
-      v
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = right; position; _ } ->
-      st.near <- Some position;
-      let r = value st u receiver in
-      ignore (value st u key);
-      let v = value st u right in
-      (match r, v with Some r, Some v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some right) | _ -> ());
-      receiver_written st u e ~receiver ~r ~position:(Some position) ~growth_site:None Receiver_writes.item_store;
-      plain st right Use_stored;
-      v
-  | Assign { position; _ } -> refused_form ~at:position "an assignment"
-  | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver); None
-  | Update { target = To_name _; _ } -> None
-  | Update { position; _ } -> refused_form ~at:position "a step of an item"
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
   | Member { receiver = Name ("Math", Global _, _); _ } -> None
   | Member { receiver; key = "length"; _ } when not (is_heap_value facts e) -> ignore (value st u receiver); None
@@ -555,7 +523,7 @@ and plain_value st u (e : expression) : int option =
       answer
   | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ -> refused_form "an optional form"
   | Function f -> refused_form ~at:f.position "a function value"
-  | Destructure (_, _, p) -> refused_form ~at:p "a destructuring"
+  | Written _ -> .
   | New (_, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
   | New (_, _, p) -> refused_form ~at:p "`new`"
   | Instance _ -> refused_form "a class instance"
@@ -585,9 +553,53 @@ and collection_walk st u ({ pattern; body; position = at; _ } : for_of_loop) (wa
        | _ -> refused_form ~at:at "a walk of a Map or a Set into a pattern");
       statement st u body
 
+and written st u (w : write) : unit =
+  let facts = st.facts in
+  match w with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
+      reassigned_noted st binding;
+      st.near <- Some position;
+      let v = value st u right in
+      direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
+      ignore (joined st (binding_node st u binding) v)
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
+    when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
+      reassigned_noted st binding;
+      st.near <- Some position;
+      ignore (value st u right);
+      ignore (joined st (binding_node st u binding) (Some (written_site st u Text_appended position ~keys:[])))
+  | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
+      reassigned_noted st binding;
+      let v = value st u right in
+      let x = binding_node st u binding in
+      ignore (if is_heap_value facts right then joined st x v else x)
+  | Assign { target = To_member (receiver, field); operator; value = right; position; _ } ->
+      st.near <- Some position;
+      let r = value st u receiver in
+      let v = value st u right in
+      (match operator, r with
+       | Set, Some r -> Option.iter (fun v -> mutated st v r ~key:field ~receiver ~stored_value:(Some right)) v; plain st right Use_stored
+       | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text ->
+           mutated st (written_site st u Text_appended position ~keys:[]) r ~key:field ~receiver ~stored_value:None
+       | _ -> ())
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = right; position; _ } ->
+      st.near <- Some position;
+      let r = value st u receiver in
+      ignore (value st u key);
+      let v = value st u right in
+      (match r, v with Some r, Some v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some right) | _ -> ());
+      (match (Receiver_writes.item_store : Receiver_writes.write).grows with At_the_length -> st.item_stores <- (w, receiver) :: st.item_stores | Always | Never -> ());
+      plain st right Use_stored
+  | Assign { position; _ } -> refused_form ~at:position "an assignment"
+  | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver)
+  | Update { target = To_name _; _ } -> ()
+  | Update { position; _ } -> refused_form ~at:position "a step of an item"
+  | Destructure (_, _, p) -> refused_form ~at:p "a destructuring"
+
 and plain_statement st u (s : statement) =
   match s with
   | Expression e -> ignore (value st u e)
+  | Effect w -> written st u w
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->
@@ -607,7 +619,7 @@ and plain_statement st u (s : statement) =
   | For { init; test; update; body; _ } ->
       statement st u init;
       Option.iter (fun e -> ignore (value st u e)) test;
-      Option.iter (fun e -> ignore (value st u e)) update;
+      Option.iter (fun (up : loop_update) -> match up with Stepped_by w -> written st u w | Evaluated e -> ignore (value st u e)) update;
       statement st u body
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; position = at; _ } ->
       st.near <- Some position;
@@ -659,7 +671,7 @@ type holder = Named of Binding.t | Iterated of Lexer.source_position
 
 type t = {
   all : site array;
-  trapped_appends : expression list;
+  trapped_appends : write list;
   at_place : (int * int, int) Hashtbl.t;
   at_object : int Physical.t;
   at_boxed : int Physical.t;
@@ -970,7 +982,6 @@ let site_number t (e : expression) =
   | Template (_, _ :: _, p :: _) -> at Templated p
   | Template (_, _, _) -> Physical.find_opt t.at_object e
   | Binary { position; _ } -> at Text_joined position
-  | Assign { position; _ } -> at Text_appended position
   | Call { position; _ } when (match Global_conversions.called e with Some (String_of _) -> true | _ -> false) -> at Stringified position
   | Call { callee = Member { key; _ }; position; _ }
     when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) -> (
@@ -984,7 +995,13 @@ let site_number t (e : expression) =
   | New (_, _, position) -> at Collection position
   | _ -> None
 
+let write_site_number t (w : write) =
+  match w with Assign { position; _ } -> Hashtbl.find_opt t.at_place (form_number Text_appended, position.offset) | Update _ | Destructure _ -> None
+
 let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)
+let write_site_index = write_site_number
+let site_of_index t n = t.all.(n)
+let site_class_of_index t n = t.site_roots.(n)
 let site_class t e = Option.map (fun n -> t.site_roots.(n)) (site_number t e)
 let site_index = site_number
 let sites t = Array.to_list t.all
@@ -1000,8 +1017,10 @@ let is_named_by_a_function t binding : bool = Global_uses.is_named t.global_uses
 
 let callees t name = Option.value ~default:[] (Hashtbl.find_opt t.called name)
 
-let holders t e =
-  match site_number t e with
+let rec holders t e = match site_number t e with None -> [] | Some n -> holders_of_index t n
+
+and holders_of_index t n =
+  match Some n with
   | None -> []
   | Some n ->
       let seen = Hashtbl.create 8 in

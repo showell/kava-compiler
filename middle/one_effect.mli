@@ -1,1 +1,1 @@
-val effects_held : Ast.program -> (unit, Refusal.t) result
+val kava_tree : Resolve.js_resolved_program -> (Resolve.resolved_program, Refusal.t) result

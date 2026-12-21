@@ -232,7 +232,7 @@ type builder = {
   census : Trap_census.census;
   mutable next : int;
   mutable spans : int;
-  mutable span_accesses : (Ast.expression * proved_access) list;
+  mutable span_accesses : (Loop_spans.access * proved_access) list;
   mutable temporaries : temporary list;
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
@@ -283,7 +283,7 @@ let declared_local b binding : local =
   match Program_facts.Binding_table.find_opt b.locals binding with Some l -> l | None -> failwith "kava bug: a proved loop's local, never declared"
 
 (* debt q279: loop_span converts Loop_spans' AST limit; Loop_spans returns the typed limit once wasm reads the tree (q282) *)
-let loop_span b (s : Ast.statement) : span option * (Ast.expression * proved_access) list =
+let loop_span b (s : Ast.statement) : span option * (Loop_spans.access * proved_access) list =
   match Loop_spans.of_loop ~lays_out:(fun shape -> Classes.of_shape shape <> None) b.facts s with
   | None -> (None, [])
   | Some plan ->
@@ -303,7 +303,7 @@ let loop_span b (s : Ast.statement) : span option * (Ast.expression * proved_acc
       let span = { span_id; index = declared_local b plan.index; limit; arrays = Long_lists.map (declared_local b) plan.arrays; span_at } in
       (Some span, Long_lists.map (fun (access, a) -> (access, { span_id; proved_array = declared_local b a })) plan.accesses)
 
-let proved_in_span b (e : Ast.expression) : proved_access option = List.find_map (fun (access, p) -> if access == e then Some p else None) b.span_accesses
+let proved_in_span b (a : Loop_spans.access) : proved_access option = List.find_map (fun (access, p) -> if Loop_spans.same_access access a then Some p else None) b.span_accesses
 
 let is_text_binding b binding : bool = Program_facts.binding_kind b.facts binding = Some Value_kind.Text
 
@@ -376,7 +376,6 @@ let rec stated_dynamic (facts : Program_facts.t) ~untyped_code ~local_dynamic ~c
   match e with
   | Undefined | Null -> untyped_code
   | Name (_, Local { binding; _ }, _) -> local_dynamic binding
-  | Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ } -> local_dynamic binding
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.Binding_table.mem facts.functions binding -> call_dynamic binding
   | Binary { operator; _ } when Node_kinds.is_comparison operator -> false
   | Binary { position; _ } -> stated Binary_operation position
@@ -409,21 +408,30 @@ let classified b (e : Ast.expression) : class_ option =
   | None when number_shaped b.facts e -> Some Number_class
   | None -> (
       match e with
-      | Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ } ->
-          of_kind (Program_facts.binding_kind b.facts binding)
       | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.Binding_table.mem b.facts.functions binding -> Some Effect_class
       | _ -> None)
+
+let write_classified b (w : Ast.write) : class_ option =
+  match w with
+  | Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ } ->
+      if is_dynamic_local b binding then Some Dynamic_class
+      else of_kind (Program_facts.binding_kind b.facts binding)
+  | _ -> of_kind (Node_kinds.written_kind b.facts w)
 
 let node (e : Ast.expression) form : 'form node = { form; key = e; position = Ast_places.expression_place e }
 
 let singles what (items : Ast.element list) = Long_lists.map (function Ast.Single x -> x | Spread (_, p) -> refuse what (Some p)) items
 
-let unbuilt (e : Ast.expression) =
-  match e with
+let unbuilt_write (w : Ast.write) =
+  match w with
   | Assign { target = To_name (_, Local _, _); operator = Combine _; position; _ } ->
       refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
+  | Destructure (_, _, position) -> refuse other_expression (Some position)
+
+let unbuilt (e : Ast.expression) =
+  match e with
   | Call { callee; position; _ } -> refuse (callee_text callee) (Some position)
   | Template ([], _, _) -> refuse "a template with no text" (Ast_places.expression_place e)
   | Logical _ -> refuse "a logical of something other than booleans (its answer an operand: X3)" (Ast_places.expression_place e)
@@ -526,7 +534,7 @@ and test b (e : Ast.expression) : boolean =
   | Some Dynamic_class -> node e (Dynamic_truth (dynamic_node b e))
   | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (Ast_places.expression_place e)
 
-and part : 'run. builder -> (Ast.expression -> 'run) -> Ast.expression -> 'run part =
+and part : 'given 'run. builder -> ('given -> 'run) -> 'given -> 'run part =
  fun b build e ->
   let outer = b.temporaries in
   b.temporaries <- [];
@@ -558,7 +566,7 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
       Some
         (Item
            { array; index = integer b key; trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Indexed);
-             proved = proved_in_span b e })
+             proved = proved_in_span b (Loop_spans.Read e) })
   | Conditional (test_e, yes, no) ->
       let test = test b test_e in
       let yes = part b build yes and no = part b build no in
@@ -842,38 +850,36 @@ and nested_block b (s : Ast.statement) : block =
   let inner = match s with Block_statement { statements = ss; _ } -> statements b ss | s -> statement b s in
   closed b inner
 
-and text_write b (e : Ast.expression) name binding : statement =
+and text_write b (w : Ast.write) name binding : statement =
   let place = local b name binding in
   let text_part = part b (text b ~what:"a string write of something other than a string") in
   let counted : bool = String_counts.is_counted_name b.counts binding in
-  let position = match e with Assign { position; _ } -> position | _ -> refuse "a string write that is no assignment" (Ast_places.expression_place e) in
-  match e, String_counts.append_plan b.counts e with
+  let position = Ast_places.write_place w in
+  match w, String_counts.append_plan b.counts w with
   | Assign { operator = Combine Add; value; _ }, Some { in_place = true; _ }
   | Assign { operator = Set; value = Binary { operator = Add; right = value; _ }; _ }, Some { in_place = true; _ } ->
       let r = text_piece_part b value in
       Text_append { place; right = fst r; then_dropped = snd r; append = In_place; position }
   | Assign { operator = Combine Add; value; _ }, plan ->
-      let old_held : bool = String_counts.is_target_read_held b.counts e || (match plan with Some p -> p.old_held | None -> false) in
+      let old_held : bool = String_counts.is_target_read_held b.counts w || (match plan with Some p -> p.old_held | None -> false) in
       let r = text_piece_part b value in
       Text_append { place; right = fst r; then_dropped = snd r; append = Joined { old_held; old = (if counted then Old_dropped else Old_kept) }; position }
   | Assign { operator = Set; value; _ }, _ -> Text_write { place; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
-  | _ -> refuse "a compound assignment to something other than an integer or a string's `+=`" (Ast_places.expression_place e)
+  | _ -> refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
 
-and written b (e : Ast.expression) : statement =
-  let place = Ast_places.expression_place e in
-  let position = match place with Some p -> p | None -> failwith "kava bug: a write with no place" in
-  Write { write = part b (built_write b) e; position }
+and written b (w : Ast.write) : statement = Write { write = part b (built_write b) w; position = Ast_places.write_place w }
 
-and built_write b (e : Ast.expression) : write =
-  let place = Ast_places.expression_place e in
-  match e, classified b e with
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ }, _ -> Assigned { place = local b name binding; value = value_at b e value }
+and built_write b (w : Ast.write) : write =
+  let place = Some (Ast_places.write_place w) in
+  let cls = write_classified b w in
+  match w, cls with
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ }, _ -> Assigned { place = local b name binding; value = value_at b w cls value }
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ }, _ ->
       let array = array b receiver in
       let index = integer b key in
       Stored
-        { array; index; value = value_at b e value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
-          trapped = trapped_at b place (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b e }
+        { array; index; value = value_at b w cls value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
+          trapped = trapped_at b place (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b (Loop_spans.Store w) }
   | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Integer_class ->
       let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Compound _ -> true | _ -> false)) in
       Integer_compound { place = local b name binding; operator; value = integer b value; trapped }
@@ -887,17 +893,17 @@ and built_write b (e : Ast.expression) : write =
       Integer_step { place = local b name binding; step; trapped }
   | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Number_class -> Number_step { place = local b name binding; step }
   | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Dynamic_class -> Dynamic_step { place = local b name binding; step }
-  | _ -> unbuilt e
+  | _ -> unbuilt_write w
 
-and value_at b (e : Ast.expression) (v : Ast.expression) : value =
-  match classified b e with
+and value_at b (w : Ast.write) (cls : class_ option) (v : Ast.expression) : value =
+  match cls with
   | Some Integer_class -> Integer (integer b v)
   | Some Number_class -> Number (number b v)
   | Some Boolean_class -> Boolean (boolean b v)
   | Some Text_class -> Text (text b ~what:other_expression v)
   | Some (Array_class _) -> Array (array b v)
   | Some Dynamic_class -> Dynamic (dynamic b v)
-  | Some Effect_class | None -> unbuilt e
+  | Some Effect_class | None -> unbuilt_write w
 
 and text_piece_part b (e : Ast.expression) =
   let outer = b.temporaries in
@@ -922,8 +928,8 @@ and statement b (s : Ast.statement) : statement list =
       [ Print_dynamic (part b (dynamic b) printed) ]
   | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
   | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
-  | Expression (Assign { target = To_name (name, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e name binding ]
-  | Expression ((Assign _ | Update _) as e) -> [ written b e ]
+  | Effect (Assign { target = To_name (name, Local { binding; _ }, _); _ } as w) when is_text_binding b binding -> [ text_write b w name binding ]
+  | Effect w -> [ written b w ]
   | Expression e -> [ Run (part b (value b) e) ]
   | Declare ((Let | Const), declarators) ->
       Long_lists.concat_map
@@ -965,7 +971,7 @@ and statement b (s : Ast.statement) : statement list =
         spanned b s (fun span ->
             let test_first = Option.map (part b (test b)) condition in
             let body = loop_body b ~labels ~is_loop:true (fun () -> nested_block b body) in
-            let update = match update with Some u -> statement b (Expression u) | None -> [] in
+            let update = match update with Some (Stepped_by w) -> statement b (Effect w) | Some (Evaluated u) -> statement b (Expression u) | None -> [] in
             [ Loop { test_first; body; update; test_after = None; labels; span } ])
       in
       [ Scope (closed b (Long_lists.append init loop)) ]

@@ -39,8 +39,8 @@ let repeated count ~between piece =
 
 let linked ~start ~link ~finish links = start ^ repeated links ~between:"" (fun _ -> link) ^ finish
 
-let spine_length (tree : Ast.expression) =
-  let rec down (tree : Ast.expression) links =
+let spine_length (tree : Ast.js_expression) =
+  let rec down (tree : Ast.js_expression) links =
     match tree with
     | Binary { left; _ } -> down left (links + 1)
     | Member { receiver; _ } | Call { callee = receiver; _ } -> down receiver (links + 1)
@@ -48,7 +48,7 @@ let spine_length (tree : Ast.expression) =
   in
   down tree 0
 
-let declared_value program : Ast.expression option =
+let declared_value program : Ast.js_expression option =
   match program with Ok [ Ast.Declare (_, [ { init; _ } ]) ] -> init | _ -> None
 
 let is_printed program : bool =
@@ -56,7 +56,7 @@ let is_printed program : bool =
   let start = Ast_lines.header ^ "\nn\t0\t" in
   String.length lines > String.length start && String.sub lines 0 (String.length start) = start
 
-let resolved text : (Ast.statement list, string) result =
+let resolved text : (Ast.js_statement list, string) result =
   match Front_end.resolved_program text Ast.Core with
   | Ok resolved -> Ok resolved.tree.statements
   | Error (fault : Lexer.fault) -> Error fault.why
