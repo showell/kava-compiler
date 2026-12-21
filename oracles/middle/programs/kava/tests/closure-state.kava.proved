@@ -1,10 +1,11 @@
 kava-proved 1
-traps	5
+traps	6
 trap	0	11	55	Overflow	i32
-trap	1	11	62	Converted(i32)	i32
-trap	2	11	60	Overflow	i32
-trap	3	11	87	Remainder	i32
-trap	4	15	12	Overflow	i32
+trap	1	11	81	Text_read	-
+trap	2	11	62	Kept	i32
+trap	3	11	60	Overflow	i32
+trap	4	11	87	Remainder	i32
+trap	5	15	12	Overflow	i32
 declared-fields	0
 bindings	7
 binding	0	10	20	Record([("sum", i32)])
@@ -19,7 +20,7 @@ expression	0	11	50	Member	i32
 expression	1	11	55	Binary	i32
 expression	2	11	60	Binary	i32
 expression	3	11	67	Call	i32
-expression	4	11	81	Call	number
+expression	4	11	81	Call	i32
 expression	5	11	87	Binary	i32
 expression	6	15	12	Binary	i32
 expression	7	21	5	Step	number

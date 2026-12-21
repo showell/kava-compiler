@@ -37,7 +37,7 @@ expression	0	8	23	Member	i64
 expression	1	8	34	Binary	boolean
 expression	2	8	39	Step	i64
 expression	3	8	44	Step	i64
-expression	4	18	22	Member	i64
+expression	4	18	22	Member	i32
 expression	5	18	33	Binary	boolean
 expression	6	18	38	Step	i64
 expression	7	18	43	Step	i64

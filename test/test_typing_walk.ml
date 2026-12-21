@@ -419,8 +419,7 @@ let () =
   same "a literal local written only by bitwise answers is an i32" (outcome "let flags = 0;\nflags |= 4;\nflags &= ~1;\nprint_line(`${flags}`);\n") "ok";
   same "near miss: a bitwise read alone gives no i32" (outcome "let y = 1;\ny = y * 2;\nprint_line(`${y | 0}`);\n")
     "kava: type: `y | 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 3, column 15)";
-  same "a string literal's length is a typed i64" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n"))
-    "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
+  same "a string literal's length is a typed i32, which widens exactly to a number" (outcome (typed "  print_line(`${\"abc\".length + 0.5}`);\n")) "ok";
   same "a conditional's i32 and i64 arms meet at i64 (LANGUAGE.md 2.2: an i32 widens exactly)" (outcome "function f(a: i32, b: i64): i64 {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2)}`);\n") "ok";
   same "a conditional's i32 and number arms meet at number" (outcome "function f(a: i32, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n") "ok";
   same "near miss: an i64 arm and a number arm don't meet" (outcome "function f(a: i64, b: number): number {\n  return a < 0 ? a : b;\n}\nprint_line(`${f(1, 2.5)}`);\n")
@@ -465,12 +464,13 @@ let () =
   same "a string literal passed to an i64 parameter is refused"
     (outcome "function h(a: i64): i64 {\n  return a;\n}\nprint_line(`${h(\"a\")}`);\n")
     "kava: type: `\"a\"` is string, and `h`'s parameter `a` is i64: type `h`'s parameter `a` as `string` (line 4, column 16)";
-  same "a string literal's length divided is refused, as a typed string's is" (outcome (typed "  print_line(`${\"ab\".length / 2}`);\n"))
-    "kava: type: `\"ab\".length / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"ab\".length, 2)`, or convert both (`toNumber`) (line 2, column 21)";
-  check "a string literal's length times a big literal is read, and its overflow trap is recorded"
-    (outcome (typed "  print_line(`${\"ab\".length * 3000000000}`);\n") = "ok"
-     && List.exists (fun (trap : Trap.t) -> match trap.operation with Integer_trap (Overflow, I64) -> trap.position.line = 2 | _ -> false)
-          (traps (typed "  print_line(`${\"ab\".length * 3000000000}`);\n")))
+  same "a string literal's length divided is number division, as two i32s' is" (outcome (typed "  print_line(`${\"ab\".length / 2}`);\n")) "ok";
+  check "a string literal's length times a big literal is read, and its i32 overflow trap is recorded"
+    (outcome (typed "  print_line(`${\"ab\".length * 2000000000}`);\n") = "ok"
+     && List.exists (fun (trap : Trap.t) -> match trap.operation with Integer_trap (Overflow, I32) -> trap.position.line = 2 | _ -> false)
+          (traps (typed "  print_line(`${\"ab\".length * 2000000000}`);\n")));
+  same "near miss: a literal past i32's range beside a string's length is refused" (outcome (typed "  print_line(`${\"ab\".length * 3000000000}`);\n"))
+    "kava: type: `3000000000` is out of i32's range, from -2147483648 to 2147483647: type it `i64` (line 2, column 29)"
 
 let () =
   finish "TYPING WALK"

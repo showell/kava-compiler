@@ -13,7 +13,7 @@ expressions	6
 expression	0	6	16	Call	boolean
 expression	1	6	21	Step	i64
 expression	2	8	26	Binary	i64
-expression	3	8	36	Member	i64
+expression	3	8	36	Member	i32
 expression	4	13	26	Call	boolean
 expression	5	16	21	Call	i64
 signatures	2

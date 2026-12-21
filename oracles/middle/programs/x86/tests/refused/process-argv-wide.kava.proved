@@ -6,5 +6,5 @@ bindings	0
 expressions	3
 expression	0	5	22	Member	Items(string)
 expression	1	5	27	Index	string
-expression	2	5	30	Member	i64
+expression	2	5	30	Member	i32
 signatures	0

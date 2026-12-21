@@ -120,7 +120,7 @@ let () =
   check "near miss: a class is unproved" (Typing_shapes.evidence (Known.unknown Unnamed Is_class) = Unproved);
   check "an operand's provenance" (Typing_shapes.operand (Declared Text) = Typed_operand (Text, Declared_type) && Typing_shapes.operand (Plain Text) = Typed_operand (Text, Inferred_type));
   check "split answers a fresh string array" (Typing_shapes.text_method_answer "split" = Some (Array_of Text));
-  check "near miss: `at` has no listed answer" (Typing_shapes.text_method_answer "at" = None);
+  check "near miss: `localeCompare` has no listed answer" (Typing_shapes.text_method_answer "localeCompare" = None);
   let parameter name shape is_rest : Typing_shapes.parameter_types = { name; shape; is_rest } in
   let rest_signature : Typing_shapes.function_types =
     { name = Some "f"; parameters = [ parameter "a" (Some Text) false; parameter "xs" (Some (Array_of (Whole I32))) true ]; result = Void_result }

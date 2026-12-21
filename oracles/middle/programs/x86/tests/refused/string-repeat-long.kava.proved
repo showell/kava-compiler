@@ -4,5 +4,5 @@ declared-fields	0
 bindings	0
 expressions	2
 expression	0	4	28	Call	string
-expression	1	4	39	Member	i64
+expression	1	4	39	Member	i32
 signatures	0

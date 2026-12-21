@@ -67,7 +67,7 @@ kava/tests/wasm/process-argv.kava	compiled
 kava/tests/wasm/quotient-edges.kava	compiled
 kava/tests/wasm/quotient-remainder.kava	compiled
 kava/tests/wasm/string-calls.kava	compiled
-kava/tests/wasm/string-char-codes.kava	refused	band	5:27	a call of the method charCodeAt
+kava/tests/wasm/string-char-codes.kava	refused	band	6:27	a call of the method charCodeAt
 kava/tests/wasm/string-compare.kava	compiled
 kava/tests/wasm/string-concat.kava	compiled
 kava/tests/wasm/string-grow.kava	compiled
@@ -231,7 +231,12 @@ wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
 wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
 wasm/tests/string-producers.kava	refused	band	8:26	a call of the method substring
-wasm/tests/string-queries.kava	refused	band	12:26	an item read
+wasm/tests/string-queries-stop-at.kava	refused	band	5:16	a call of the method at
+wasm/tests/string-queries-stop-char-at.kava	refused	band	4:20	a call of the method charAt
+wasm/tests/string-queries-stop-char-code-at.kava	refused	band	5:27	a call of the method charCodeAt
+wasm/tests/string-queries-stop-code-point-at.kava	refused	band	5:28	a call of the method codePointAt
+wasm/tests/string-queries-stop-item.kava	refused	band	5:12	an item of something other than an array
+wasm/tests/string-queries.kava	refused	band	12:25	an item of something other than an array
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
 wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method charCodeAt
 wasm/tests/strings-as-values.kava	compiled

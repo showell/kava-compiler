@@ -12,41 +12,41 @@ binding	6	29	7	number
 binding	7	30	7	boolean
 binding	8	31	7	string
 expressions	61
-expression	0	7	25	Member	i64
-expression	1	7	50	Member	i64
-expression	2	7	73	Member	i64
-expression	3	8	32	Member	i64
-expression	4	8	70	Member	i64
-expression	5	9	34	Member	i64
-expression	6	9	60	Member	i64
+expression	0	7	25	Member	i32
+expression	1	7	50	Member	i32
+expression	2	7	73	Member	i32
+expression	3	8	32	Member	i32
+expression	4	8	70	Member	i32
+expression	5	9	34	Member	i32
+expression	6	9	60	Member	i32
 expression	7	12	19	Binary	string
 expression	8	12	27	Binary	string
-expression	9	13	29	Member	i64
+expression	9	13	29	Member	i32
 expression	10	13	46	Binary	string
-expression	11	13	53	Member	i64
+expression	11	13	53	Member	i32
 expression	12	13	71	Binary	string
-expression	13	13	79	Member	i64
+expression	13	13	79	Member	i32
 expression	14	14	20	Binary	string
 expression	15	14	35	Binary	string
-expression	16	14	41	Member	i64
+expression	16	14	41	Member	i32
 expression	17	14	53	Unary	number
 expression	18	14	59	Binary	string
-expression	19	14	67	Member	i64
+expression	19	14	67	Member	i32
 expression	20	15	19	Binary	string
-expression	21	15	26	Member	i64
+expression	21	15	26	Member	i32
 expression	22	15	43	Binary	string
-expression	23	15	48	Member	i64
+expression	23	15	48	Member	i32
 expression	24	15	63	Binary	string
-expression	25	15	68	Member	i64
+expression	25	15	68	Member	i32
 expression	26	20	21	Binary	boolean
 expression	27	20	31	Step	number
 expression	28	21	5	Binary	string
 expression	29	22	5	Binary	string
 expression	30	22	16	Binary	string
-expression	31	32	21	Member	i64
-expression	32	33	25	Member	i64
-expression	33	33	45	Member	i64
-expression	34	33	70	Member	i64
+expression	31	32	21	Member	i32
+expression	32	33	25	Member	i32
+expression	33	33	45	Member	i32
+expression	34	33	70	Member	i32
 expression	35	36	21	Binary	boolean
 expression	36	36	29	Binary	string
 expression	37	36	37	Binary	string
@@ -64,15 +64,15 @@ expression	48	50	13	Binary	boolean
 expression	49	51	22	Binary	string
 expression	50	51	26	Binary	string
 expression	51	51	33	Binary	string
-expression	52	57	46	Member	i64
+expression	52	57	46	Member	i32
 expression	53	58	5	Unary	boolean
 expression	54	58	12	Binary	string
-expression	55	58	17	Member	i64
+expression	55	58	17	Member	i32
 expression	56	59	21	Binary	string
 expression	57	59	28	Binary	string
-expression	58	59	35	Member	i64
+expression	58	59	35	Member	i32
 expression	59	59	50	Binary	string
-expression	60	59	58	Member	i64
+expression	60	59	58	Member	i32
 signatures	3
 signature	0	18	1	"grown"	Unknown	[("rounds", Unknown)]
 signature	1	38	1	"kind"	Unknown	[("s", Unknown)]

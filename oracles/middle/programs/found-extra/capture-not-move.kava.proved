@@ -6,8 +6,8 @@ binding	0	3	11	string
 binding	1	5	11	string
 binding	2	6	9	string
 expressions	2
-expression	0	4	20	Member	i64
-expression	1	7	17	Member	i64
+expression	0	4	20	Member	i32
+expression	1	7	17	Member	i32
 signatures	2
 signature	0	2	1	"f"	Unknown	[]
 signature	1	4	13	"g"	Unknown	[]

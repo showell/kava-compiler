@@ -30,22 +30,22 @@ expression	5	12	26	Binary	i32
 expression	6	16	26	Binary	boolean
 expression	7	16	31	Step	i32
 expression	8	16	36	Binary	string
-expression	9	20	11	Member	i64
+expression	9	20	11	Member	i32
 expression	10	20	19	Binary	boolean
-expression	11	20	23	Member	i64
+expression	11	20	23	Member	i32
 expression	12	23	9	Binary	boolean
 expression	13	24	12	Binary	string
 expression	14	24	18	Binary	string
 expression	15	24	29	Call	string
 expression	16	24	32	Binary	i32
 expression	17	26	22	Call	string
-expression	18	27	21	Member	i64
+expression	18	27	21	Member	i32
 expression	19	28	20	Call	string
 expression	20	28	35	Call	string
 expression	21	28	48	Call	string
 expression	22	29	21	Call	string
 expression	23	29	40	Call	string
-expression	24	29	48	Member	i64
+expression	24	29	48	Member	i32
 expression	25	30	17	Call	string
 expression	26	30	23	Call	string
 expression	27	31	21	Call	string
@@ -55,11 +55,11 @@ expression	30	33	24	Binary	boolean
 expression	31	33	29	Step	i32
 expression	32	33	45	Call	string
 expression	33	33	50	Binary	string
-expression	34	34	25	Member	i64
+expression	34	34	25	Member	i32
 expression	35	35	24	Call	string
 expression	36	35	36	Call	string
 expression	37	35	42	Call	string
-expression	38	35	51	Member	i64
+expression	38	35	51	Member	i32
 signatures	6
 signature	0	4	1	"greet"	Proved(string)	[("name", Proved(string))]
 signature	1	7	1	"twice"	Proved(string)	[("s", Proved(string))]

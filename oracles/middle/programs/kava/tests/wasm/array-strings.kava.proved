@@ -46,7 +46,7 @@ expression	14	21	20	Member	i64
 expression	15	21	36	Index	string
 expression	16	21	48	Index	string
 expression	17	21	60	Index	string
-expression	18	21	63	Member	i64
+expression	18	21	63	Member	i32
 expression	19	22	18	Call	string
 expression	20	23	20	Index	string
 expression	21	23	24	Binary	boolean
@@ -56,12 +56,12 @@ expression	24	23	64	Index	string
 expression	25	23	68	Binary	boolean
 expression	26	23	75	Index	string
 expression	27	25	30	Binary	i64
-expression	28	25	33	Member	i64
+expression	28	25	33	Member	i32
 expression	29	27	28	Call	Items(string)
 expression	30	28	19	Member	i64
 expression	31	28	36	Call	string
 expression	32	29	23	ArrayLit	Items(string)
-expression	33	30	42	Member	i64
+expression	33	30	42	Member	i32
 signatures	2
 signature	0	3	1	"joined"	Proved(string)	[("words", Proved(Items(string))), ("gap", Proved(string))]
 signature	1	12	1	"upto"	Proved(Items(string))	[("n", Proved(i32))]

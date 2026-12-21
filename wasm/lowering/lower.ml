@@ -1291,11 +1291,20 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       if String_methods.is_bounded key then text_handed (String_methods.too_long_text ~line:position.line);
       method_call ctx (Option.get (String_methods.routine_of_key key));
       Some (if key = "split" then Value_kind.Array Kava_types.Text else Value_kind.Text)
-  | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->
+  | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; position; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Number index;
       read_call ctx String_reads.char_code_at_routine;
-      Some Value_kind.Number
+      let trap =
+        match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Text_read) with
+        | Some trap -> trap
+        | None -> failwith "kava bug: a string's charCodeAt with no trap proved"
+      in
+      let u = new_local ctx Value_kind.Number in
+      local_set ctx u;
+      Lower_traps.unit_checked (emitter ctx) ctx.shared.census trap ~unit:u;
+      numeric ctx Numeric_op.I64_trunc_f64_s;
+      Some Value_kind.Integer
   | Call { callee = Member { receiver; key = ("indexOf" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Text sought;
@@ -1662,7 +1671,10 @@ and known ctx ~kind e =
   match value ctx e, kind with
   | Some k, _ when Value_kind.equal k kind -> ()
   | Some Value_kind.Integer, Value_kind.Number -> numeric ctx Numeric_op.F64_convert_i64_s
-  | _ -> failwith "kava bug: an operand's kind is not its operation's"
+  | found, _ ->
+      let word (k : Value_kind.t option) = match k with Some Value_kind.Integer -> "an integer" | Some Value_kind.Number -> "a number" | Some Value_kind.Text -> "a string" | Some Value_kind.Boolean -> "a boolean" | Some _ -> "a container" | None -> "no kind" in
+      let place = match Ast_places.expression_place e with Some p -> Printf.sprintf " (%s at line %d, column %d)" (Expression_text.expression_form e) p.line p.column | None -> " (" ^ Expression_text.expression_form e ^ ")" in
+      failwith (Printf.sprintf "kava bug: an operand's kind is not its operation's: %s where %s is wanted%s" (word found) (word (Some kind)) place)
 
 and maps_writer ctx : Lower_maps.writer =
   {

@@ -65,7 +65,7 @@ expression	20	29	10	Unary	i64
 expression	21	32	20	Binary	i64
 expression	22	32	24	Binary	i64
 expression	23	33	9	Binary	boolean
-expression	24	33	12	Member	i64
+expression	24	33	12	Member	i32
 expression	25	34	10	Unary	i64
 expression	26	36	23	ArrayLit	Items(boolean)
 expression	27	37	19	Call	i64

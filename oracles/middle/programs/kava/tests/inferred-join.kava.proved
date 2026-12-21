@@ -10,7 +10,7 @@ binding	4	7	7	string
 binding	5	9	9	string
 binding	6	10	9	string
 expressions	6
-expression	0	10	17	Member	i64
+expression	0	10	17	Member	i32
 expression	1	10	25	Binary	boolean
 expression	2	11	14	Binary	string
 expression	3	11	21	Binary	string

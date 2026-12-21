@@ -166,7 +166,7 @@ expression	98	82	38	Binary	boolean
 expression	99	82	47	Call	Items(boolean)
 expression	100	82	58	Call	string
 expression	101	82	64	Call	Items(boolean)
-expression	102	82	68	Member	i64
+expression	102	82	68	Member	i32
 signatures	3
 signature	0	9	1	"grown"	Proved(Items(boolean))	[("n", Proved(i64))]
 signature	1	14	1	"text"	Proved(string)	[("flags", Proved(Items(boolean)))]

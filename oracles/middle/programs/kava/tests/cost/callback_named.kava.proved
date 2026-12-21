@@ -12,7 +12,7 @@ expressions	6
 expression	0	10	25	Call	string
 expression	1	15	5	Binary	i64
 expression	2	17	12	Binary	i64
-expression	3	17	20	Member	i64
+expression	3	17	20	Member	i32
 expression	4	24	19	Call	i64
 expression	5	24	20	ArrayLit	Items(i64)
 signatures	2

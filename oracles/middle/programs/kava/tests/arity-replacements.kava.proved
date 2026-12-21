@@ -29,7 +29,7 @@ expression	3	11	41	Call	Items(i64)
 expression	4	11	47	Member	i64
 expression	5	11	60	Call	string
 expression	6	11	76	Call	string
-expression	7	11	81	Member	i64
+expression	7	11	81	Member	i32
 expression	8	12	19	ArrayLit	Items(i64)
 expression	9	13	20	ArrayLit	Items(i64)
 expression	10	14	9	Call	i64
@@ -40,7 +40,7 @@ expression	14	17	40	Call	string
 expression	15	18	26	Call	i64
 expression	16	18	52	Call	i64
 expression	17	18	64	Binary	boolean
-expression	18	18	81	Call	i64
+expression	18	18	81	Call	i32
 expression	19	18	100	Call	boolean
 expression	20	19	18	Unary	i64
 expression	21	20	24	Binary	boolean

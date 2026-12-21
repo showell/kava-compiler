@@ -1,5 +1,5 @@
 kava-proved 1
-traps	108
+traps	109
 trap	0	62	17	Divided	i64
 trap	1	64	30	Stepped(Increment)	i64
 trap	2	65	20	Overflow	i64
@@ -107,7 +107,8 @@ trap	103	286	11	Overflow	i64
 trap	104	286	4	Compound("+=")	i64
 trap	105	288	19	Indexed	-
 trap	106	295	40	Stepped(Increment)	i64
-trap	107	295	54	Converted(i32)	i32
+trap	107	295	75	Text_read	-
+trap	108	295	54	Kept	i32
 declared-fields	0
 bindings	90
 binding	0	45	7	number
@@ -490,11 +491,11 @@ expression	285	288	44	Binary	number
 expression	286	288	51	Member	number
 expression	287	294	21	ArrayLit	Items(i32)
 expression	288	295	25	Binary	boolean
-expression	289	295	31	Member	i64
+expression	289	295	31	Member	i32
 expression	290	295	40	Step	i64
 expression	291	295	53	Call	i64
 expression	292	295	59	Call	i32
-expression	293	295	75	Call	number
+expression	293	295	75	Call	i32
 expression	294	300	25	Call	number
 expression	295	300	36	Call	Items(i32)
 expression	296	304	28	Call	Items(i32)

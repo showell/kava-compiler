@@ -1,5 +1,8 @@
 kava-proved 1
-traps	0
+traps	3
+trap	0	36	27	Text_read	-
+trap	1	36	46	Text_read	-
+trap	2	36	66	Text_read	-
 declared-fields	0
 bindings	5
 binding	0	26	5	number
@@ -41,14 +44,14 @@ expression	29	33	19	Binary	boolean
 expression	30	33	36	Step	number
 expression	31	33	54	Binary	number
 expression	32	33	59	Binary	boolean
-expression	33	36	27	Call	number
-expression	34	36	46	Call	number
-expression	35	36	66	Call	number
-expression	36	36	83	Call	i64
-expression	37	36	105	Call	i64
-expression	38	37	24	Call	i64
+expression	33	36	27	Call	i32
+expression	34	36	46	Call	i32
+expression	35	36	66	Call	i32
+expression	36	36	83	Call	i32
+expression	37	36	105	Call	i32
+expression	38	37	24	Call	i32
 expression	39	37	42	Call	boolean
-expression	40	37	67	Call	i64
+expression	40	37	67	Call	i32
 expression	41	38	29	Call	Items(string)
 expression	42	38	39	Call	string
 expression	43	38	59	Call	Items(string)

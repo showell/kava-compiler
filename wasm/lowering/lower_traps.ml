@@ -214,6 +214,18 @@ let item_read_guarded e census (trap : Trap.t) ~guard ~array ~index ~address ~lo
   let stop = Code.length e.code in
   { start; stop; cold_start; cold_stop; address_start; address_stop }
 
+let unit_checked e census (trap : Trap.t) ~unit =
+  recorded census trap Checked;
+  let message = match census.messages trap, trap.operation with
+    | Trap_texts.Outside_message text, Item_trap Text_read -> text
+    | _ -> failwith "lowering bug: a code unit check on a trap of no string read"
+  in
+  local_get e unit;
+  local_get e unit;
+  numeric e Numeric_op.F64_ne;
+  trapped_when e message;
+  local_get e unit
+
 let missing_checked e census (trap : Trap.t) ~found =
   recorded census trap Checked;
   let message = match census.messages trap with
@@ -228,5 +240,5 @@ let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
-  | Item_trap (Indexed | Stored | Missing) | Made_length -> true
+  | Item_trap (Indexed | Stored | Missing | Text_read) | Made_length -> true
   | Integer_trap (Powered, _) | Narrowed _ -> false

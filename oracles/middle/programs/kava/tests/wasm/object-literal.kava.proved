@@ -27,9 +27,9 @@ expression	12	9	63	Binary	boolean
 expression	13	9	72	Member	boolean
 expression	14	11	20	Member	string
 expression	15	11	34	Member	string
-expression	16	11	39	Member	i64
+expression	16	11	39	Member	i32
 expression	17	11	55	Member	string
-expression	18	11	61	Member	i64
+expression	18	11	61	Member	i32
 expression	19	11	77	Member	string
 expression	20	11	83	Binary	string
 expression	21	12	52	ArrayLit	Items(i32)

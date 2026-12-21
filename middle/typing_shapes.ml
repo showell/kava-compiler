@@ -84,13 +84,8 @@ let evidence (known : Known.known) : Coercions.evidence =
   | Unknown { why = Is_function; _ } -> A_function
   | Unassigned | Unknown _ -> Unproved
 
-let text_method_answer = function
-  | "slice" | "charAt" | "toUpperCase" | "toLowerCase" | "trim" | "replaceAll" | "padStart" | "padEnd" | "repeat" | "toString" -> Some Text
-  | "split" -> Some (Array_of Text)
-  | "indexOf" | "lastIndexOf" -> Some (Whole I64)
-  | "charCodeAt" -> Some Number
-  | "startsWith" | "endsWith" | "includes" -> Some Boolean
-  | _ -> None
+let text_method_answer name : Kava_types.shape option =
+  Option.map (fun m -> Builtin_table.text_answer_shape (Builtin_table.text_facts m).answer) (Builtin_table.text_method_named name)
 
 type parameter_types = { name : string; shape : Kava_types.shape option; is_rest : bool }
 

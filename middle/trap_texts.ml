@@ -16,6 +16,7 @@ let quoted tokens (trap : Trap.t) =
   let spelling =
     match trap.operation with
     | Item_trap (Indexed | Stored) -> "[]"
+    | Item_trap Text_read -> ( match token_spelling tokens (index_at tokens place) with "[" -> "[]" | name -> name)
     | Integer_trap (Absolute, _) -> "Math.abs"
     | _ -> token_spelling tokens (index_at tokens place)
   in
@@ -55,6 +56,7 @@ let messages ~file tokens (trap : Trap.t) =
   | Kept _ -> Silent
   | Item_trap Indexed -> Outside_message (said "item read outside the array")
   | Item_trap Stored -> Outside_message (said "item stored outside the array")
+  | Item_trap Text_read -> Outside_message (said "item read outside the string")
   | Item_trap Missing -> Missing_message (said (quoted.spelling ^ " of a key the Map doesn't hold"))
   | Made_length -> Length_message (said "array made with a length outside 0 to 2^32 - 1")
   | Narrowed shape -> Narrowed_message (Printf.sprintf "kava: type: a value that isn't a %s written to %s %s" (Kava_types.spelling shape) (quoted_text quoted) placed)

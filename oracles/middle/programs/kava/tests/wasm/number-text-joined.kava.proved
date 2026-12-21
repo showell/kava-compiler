@@ -45,7 +45,7 @@ expression	27	37	31	Binary	number
 expression	28	37	40	Binary	string
 expression	29	38	9	Binary	number
 expression	30	38	19	Call	number
-expression	31	38	21	Member	i64
+expression	31	38	21	Member	i32
 signatures	2
 signature	0	8	1	"label"	Proved(string)	[("n", Proved(number))]
 signature	1	12	1	"inner"	Proved(string)	[("k", Proved(number))]

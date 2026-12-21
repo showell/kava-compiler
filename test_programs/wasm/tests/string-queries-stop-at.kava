@@ -1,0 +1,6 @@
+// trap: kava: item read outside the string: `at`
+// at counts a negative index from the end: -length reads the first unit,
+// one past it stops (JavaScript answers undefined).
+const t: string = "aé€";
+print_line(t.at(-3));
+print_line(t.at(-4));

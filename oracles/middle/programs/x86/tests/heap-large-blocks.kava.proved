@@ -19,8 +19,8 @@ expression	7	11	24	Call	string
 expression	8	13	19	Binary	boolean
 expression	9	13	26	Step	number
 expression	10	13	57	Binary	string
-expression	11	17	19	Member	i64
+expression	11	17	19	Member	i32
 expression	12	17	40	Call	string
-expression	13	17	52	Member	i64
-expression	14	17	68	Member	i64
+expression	13	17	52	Member	i32
+expression	14	17	68	Member	i32
 signatures	0

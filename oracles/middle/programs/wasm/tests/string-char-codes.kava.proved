@@ -1,18 +1,26 @@
 kava-proved 1
-traps	0
+traps	9
+trap	0	6	27	Text_read	-
+trap	1	6	46	Text_read	-
+trap	2	6	65	Text_read	-
+trap	3	6	84	Text_read	-
+trap	4	6	103	Text_read	-
+trap	5	6	122	Text_read	-
+trap	6	7	27	Text_read	-
+trap	7	7	61	Text_read	-
+trap	8	7	84	Text_read	-
 declared-fields	0
 bindings	1
-binding	0	4	7	string
-expressions	11
-expression	0	5	27	Call	number
-expression	1	5	46	Call	number
-expression	2	5	65	Call	number
-expression	3	5	84	Call	number
-expression	4	5	103	Call	number
-expression	5	5	122	Call	number
-expression	6	6	27	Call	number
-expression	7	6	46	Call	number
-expression	8	6	67	Call	number
-expression	9	6	90	Call	number
-expression	10	6	113	Call	number
+binding	0	5	7	string
+expressions	10
+expression	0	6	27	Call	i32
+expression	1	6	46	Call	i32
+expression	2	6	65	Call	i32
+expression	3	6	84	Call	i32
+expression	4	6	103	Call	i32
+expression	5	6	122	Call	i32
+expression	6	7	27	Call	i32
+expression	7	7	29	Member	i32
+expression	8	7	61	Call	i32
+expression	9	7	84	Call	i32
 signatures	0

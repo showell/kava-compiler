@@ -8,7 +8,7 @@ expressions	6
 expression	0	5	19	Binary	boolean
 expression	1	5	27	Step	number
 expression	2	6	3	Binary	string
-expression	3	8	18	Member	i64
+expression	3	8	18	Member	i32
 expression	4	8	33	Binary	boolean
 expression	5	8	41	Binary	string
 signatures	0

@@ -6,6 +6,6 @@ binding	0	2	9	string
 expressions	3
 expression	0	3	1	Binary	string
 expression	1	5	3	Binary	string
-expression	2	6	11	Member	i64
+expression	2	6	11	Member	i32
 signatures	1
 signature	0	4	13	"add"	Unknown	[]

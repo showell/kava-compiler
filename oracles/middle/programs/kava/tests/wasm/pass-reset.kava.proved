@@ -177,7 +177,7 @@ expression	86	98	34	Step	number
 expression	87	99	30	Binary	string
 expression	88	100	11	Binary	number
 expression	89	100	21	Call	number
-expression	90	100	23	Member	i64
+expression	90	100	23	Member	i32
 expression	91	109	29	Binary	boolean
 expression	92	109	35	Step	i64
 expression	93	110	25	ArrayLit	Items(i32)

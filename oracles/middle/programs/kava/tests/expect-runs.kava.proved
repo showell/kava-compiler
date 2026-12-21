@@ -10,7 +10,7 @@ expression	2	24	18	Binary	boolean
 expression	3	25	18	Binary	boolean
 expression	4	27	20	Binary	boolean
 expression	5	27	41	Binary	boolean
-expression	6	30	12	Member	i64
+expression	6	30	12	Member	i32
 expression	7	30	20	Binary	boolean
 signatures	3
 signature	0	7	1	"count"	Unknown	[("xs", Unknown)]

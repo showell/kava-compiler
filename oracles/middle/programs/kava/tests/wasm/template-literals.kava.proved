@@ -17,9 +17,9 @@ expression	2	9	36	Binary	number
 expression	3	9	45	Binary	number
 expression	4	9	55	Binary	number
 expression	5	10	32	Binary	boolean
-expression	6	11	17	Member	i64
-expression	7	11	41	Member	i64
-expression	8	13	52	Member	i64
+expression	6	11	17	Member	i32
+expression	7	11	41	Member	i32
+expression	8	13	52	Member	i32
 expression	9	18	24	Binary	boolean
 expression	10	18	29	Step	i32
 expression	11	18	54	Call	string

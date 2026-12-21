@@ -9,13 +9,13 @@ binding	1	20	17	boolean
 binding	2	21	7	i64
 binding	3	23	11	string
 expressions	9
-expression	0	17	14	Member	i64
+expression	0	17	14	Member	i32
 expression	1	24	19	Binary	string
 expression	2	25	3	Binary	string
 expression	3	27	19	Binary	i64
 expression	4	27	28	Call	i64
 expression	5	29	19	Binary	i64
-expression	6	29	27	Member	i64
+expression	6	29	27	Member	i32
 expression	7	35	21	Call	i64
 expression	8	35	37	Call	i64
 signatures	2

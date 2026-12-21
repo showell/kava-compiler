@@ -155,4 +155,10 @@ let () =
   same "near miss: no twin" (twin_sum (pin "t = t + 1;") ~twin:false) "sites found";
   same "an i64's negation: its check elided" (census (pin "t = -n;")) "1 traps, 0 checked, 0 kept, 1 elided";
   same "near miss: an i32's negation is checked" (census (pin "const j: i32 = -k;\nt = toI64(j);")) "2 traps, 1 checked, 1 kept, 0 elided";
+  same "a string's length less a constant: proved within i32 (node's longest string)"
+    (proved (pin "const s: string = \"abcdef\";\nconst j: i32 = s.length - 2;\nt = toI64(j);")) "sum 4:25";
+  same "a code unit less 48: proved within i32"
+    (proved (pin "const s: string = \"a9\";\nconst c: i32 = s.charCodeAt(1) - 48;\nt = toI64(c);")) "sum 4:32";
+  same "near miss: a code point plus a constant past i32's room is not proved"
+    (proved (pin "const s: string = \"a\";\nconst c: i32 = s.codePointAt(0) + 2147000000;\nt = toI64(c);")) "none";
   finish "LOWERING FACTS RANGE FACTS"

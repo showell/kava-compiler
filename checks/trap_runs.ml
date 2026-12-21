@@ -100,13 +100,24 @@ let pin_line_fault ~file ~source line =
                   else if is_store_target source_lines l c <> (access = "stored") then
                     fault (if access = "stored" then "its `[` is no store's target" else "its `[` is a store's target, not a read")
                   else None
+              | [ "item"; "read"; "outside"; "the"; "string:"; quoted ] -> (
+                  let op = if String.length quoted >= 3 then String.sub quoted 1 (String.length quoted - 2) else "" in
+                  let is_stopped name : bool =
+                    match Middle.Builtin_table.text_method_named name with
+                    | Some m -> List.mem Middle.Builtin_table.Outside_the_string (Middle.Builtin_table.text_facts m).stops
+                    | None -> false
+                  in
+                  match op with
+                  | "[]" -> if not (at_place "[") then fault "its string's `[` isn't at its place" else None
+                  | name when is_stopped name -> if not (at_place name) then fault "its string's method isn't at its place" else None
+                  | _ -> fault "a string's read quoting no method that reads outside a string")
               | [ ("get" | "take") as method_name; "of"; "a"; "key"; "the"; "Map"; "doesn't"; "hold:"; quoted ] ->
                   if quoted <> "`" ^ method_name ^ "`" then fault "a Map's trap quoting another method"
                   else if not (at_place method_name) then fault "its Map's method isn't at its place"
                   else None
               | [ "array"; "made"; "with"; "a"; "length"; "outside"; "0"; "to"; "2^32"; "-"; "1:"; "`Array`" ] ->
                   if not (at_place "Array") then fault "its `Array` isn't at its place" else None
-              | _ -> fault "neither an integer's trap, a conversion's, an item's, a Map's nor an array's length")
+              | _ -> fault "neither an integer's trap, a conversion's, an item's, a string's read, a Map's nor an array's length")
 
 let pin_traps folder =
   let pins = ref 0 and held = ref 0 in

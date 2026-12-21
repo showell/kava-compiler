@@ -19,12 +19,12 @@ expression	6	6	49	Binary	string
 expression	7	6	61	Binary	string
 expression	8	6	68	Binary	string
 expression	9	6	75	Binary	string
-expression	10	7	39	Member	i64
+expression	10	7	39	Member	i32
 expression	11	11	19	Binary	boolean
 expression	12	11	24	Step	number
 expression	13	12	3	Binary	string
 expression	14	12	10	Binary	string
-expression	15	14	21	Member	i64
+expression	15	14	21	Member	i32
 expression	16	14	34	Binary	boolean
 expression	17	14	56	Binary	boolean
 expression	18	15	21	Binary	boolean

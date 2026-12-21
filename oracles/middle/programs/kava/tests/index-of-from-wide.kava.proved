@@ -13,9 +13,9 @@ expression	2	6	82	Call	i64
 expression	3	6	108	Call	i64
 expression	4	7	26	Call	i64
 expression	5	7	52	Call	i64
-expression	6	7	64	Member	i64
+expression	6	7	64	Member	i32
 expression	7	7	87	Call	i64
-expression	8	7	96	Member	i64
+expression	8	7	96	Member	i32
 expression	9	9	19	Unary	i64
 expression	10	9	25	Binary	boolean
 expression	11	9	31	Step	i64

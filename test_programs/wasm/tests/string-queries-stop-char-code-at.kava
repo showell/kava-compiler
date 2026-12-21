@@ -1,0 +1,6 @@
+// trap: kava: item read outside the string: `charCodeAt`
+// charCodeAt at the length stops (JavaScript answers NaN); at length - 1
+// it reads, an i32 code unit.
+const t: string = "aé€";
+print_line(`${t.charCodeAt(t.length - 1)}`);
+print_line(`${t.charCodeAt(t.length)}`);

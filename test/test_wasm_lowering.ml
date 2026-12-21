@@ -97,10 +97,10 @@ let () =
   in
   let own_line = "print_line(`${\"ab\".length % 0} ${toNumber(\"ab\".indexOf(\"x\")) / 2} ${toNumber(\"ab\".length) * 1e300} ${-\"ab\".indexOf(\"a\")} ${\"ab\".length | 0}`);" in
   same "loose arithmetic of builtin answers" (natural_kind own_line) "f64,f64,f64,f64,i64";
-  same "loose code refuses an i64 mixed with a number (Steve 12-20: \"yes, refuse it\")" (natural_kind "print_line(`${\"abc\".length + 0.5}`);")
-    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`)";
-  same "loose code refuses an i64 division whose answer is a fraction" (natural_kind "print_line(`${\"ab\".indexOf(\"x\") / 2}`);")
-    "kava refused: type: `\"ab\".indexOf(\"x\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"ab\".indexOf(\"x\"), 2)`, or convert both (`toNumber`)";
+  same "loose code refuses an i64 mixed with a number (Steve 12-20: \"yes, refuse it\")" (natural_kind "print_line(`${process.argv.length + 0.5}`);")
+    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(process.argv.length)`)";
+  same "loose code refuses an i64 division whose answer is a fraction" (natural_kind "print_line(`${process.argv.length / 2}`);")
+    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(process.argv.length, 2)`, or convert both (`toNumber`)";
   let judged = "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\n" in
   same "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "print_line(`${1 << 31} ${~0}`);")) "i64,i64";
   same "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "print_line(`${2 * 3} ${7}`);")) "none,none";
@@ -170,15 +170,16 @@ let () =
   compiled "for (let i: number = 0; i < 2; ++i) { inner: for (;;) { break inner; } }";
   refused "const f = (x: number): number => x;\nprint_line(`${1}`);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) print_line(`${c}`);";
-  check "function f(): void {\n  print_line(`${\"abc\".length + 0.5}`);\n}\nf();"
-    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 22)";
-  check "const s: string = \"abc\";\nprint_line(`${s.length + 0.5}`);"
-    "kava refused: type: `s.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(s.length)`) (line 2, column 15)";
-  check "function f(): void {\n  print_line(`${\"abcd\".indexOf(\"d\") / 2}`);\n}\nf();"
-    "kava refused: type: `\"abcd\".indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"abcd\".indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 23)";
-  check "const s: string = \"abcd\";\nprint_line(`${s.indexOf(\"d\") / 2}`);"
-    "kava refused: type: `s.indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(s.indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 15)";
+  check "function f(): void {\n  print_line(`${process.argv.length + 0.5}`);\n}\nf();"
+    "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(process.argv.length)`) (line 2, column 17)";
+  check "const xs: string[] = process.argv;\nprint_line(`${xs.length + 0.5}`);"
+    "kava refused: type: `xs.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(xs.length)`) (line 2, column 15)";
+  check "function f(): void {\n  print_line(`${process.argv.length / 2}`);\n}\nf();"
+    "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(process.argv.length, 2)`, or convert both (`toNumber`) (line 2, column 17)";
+  check "const xs: string[] = process.argv;\nprint_line(`${xs.length / 2}`);"
+    "kava refused: type: `xs.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(xs.length, 2)`, or convert both (`toNumber`) (line 2, column 15)";
   compiled "function f(): void { print_line(`${\"abc\".length + 1}`); }\nf();";
+  compiled "const s: string = \"abcd\";\nprint_line(`${s.length + 0.5} ${s.indexOf(\"d\") / 2}`);";
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nprint_line(`${a} ${b}`);";
   let exporting exports text expected =
     incr checks;

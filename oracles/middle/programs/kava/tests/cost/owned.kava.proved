@@ -14,11 +14,11 @@ expressions	10
 expression	0	7	26	Binary	boolean
 expression	1	7	31	Step	i64
 expression	2	7	42	Binary	string
-expression	3	8	11	Member	i64
+expression	3	8	11	Member	i32
 expression	4	17	26	Binary	boolean
 expression	5	17	31	Step	i64
 expression	6	17	42	Binary	string
-expression	7	18	11	Member	i64
+expression	7	18	11	Member	i32
 expression	8	25	20	Call	i64
 expression	9	25	33	Call	i64
 signatures	2

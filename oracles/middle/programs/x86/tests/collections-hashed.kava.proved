@@ -48,7 +48,7 @@ expression	18	31	19	Binary	boolean
 expression	19	31	25	Step	number
 expression	20	31	75	Binary	number
 expression	21	31	80	Binary	number
-expression	22	44	94	Member	i64
+expression	22	44	94	Member	i32
 expression	23	54	19	Binary	boolean
 expression	24	54	25	Step	number
 expression	25	55	21	Binary	boolean

@@ -1,7 +1,8 @@
 kava-proved 1
-traps	2
+traps	3
 trap	0	8	3	Stepped(Increment)	i64
 trap	1	9	3	Compound("+=")	i64
+trap	2	14	64	Text_read	-
 declared-fields	0
 bindings	7
 binding	0	4	5	i64
@@ -14,12 +15,12 @@ binding	6	16	12	string
 expressions	10
 expression	0	8	3	Step	i64
 expression	1	9	3	Binary	i64
-expression	2	9	14	Member	i64
+expression	2	9	14	Member	i32
 expression	3	10	13	Binary	string
 expression	4	10	19	Binary	string
 expression	5	10	24	Binary	string
 expression	6	14	44	Binary	number
 expression	7	14	49	Binary	number
-expression	8	14	64	Call	number
+expression	8	14	64	Call	i32
 expression	9	14	69	Binary	number
 signatures	0

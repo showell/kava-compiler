@@ -15,7 +15,7 @@ expression	2	5	9	Binary	string
 expression	3	9	19	Binary	boolean
 expression	4	9	26	Step	number
 expression	5	10	3	Binary	string
-expression	6	12	16	Member	i64
+expression	6	12	16	Member	i32
 expression	7	15	10	Binary	boolean
 expression	8	16	3	Binary	string
 expression	9	16	10	Binary	number

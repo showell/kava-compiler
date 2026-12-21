@@ -19,7 +19,7 @@ expression	8	24	18	Binary	string
 expression	9	33	19	Binary	boolean
 expression	10	33	24	Step	number
 expression	11	33	45	Binary	string
-expression	12	34	25	Member	i64
+expression	12	34	25	Member	i32
 signatures	6
 signature	0	4	1	"greet"	Unknown	[("name", Unknown)]
 signature	1	7	1	"twice"	Unknown	[("s", Unknown)]

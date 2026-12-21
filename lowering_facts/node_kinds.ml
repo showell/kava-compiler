@@ -132,12 +132,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.Number
         | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.Integer
-        | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text
-        | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.Number
-        | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.Integer
-        | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean
-        | Member { key = "split"; _ } when is_text -> Some (Value_kind.Array Kava_types.Text)
-        | Member { key; _ } when is_text && Text_methods.is_remade key -> Some Value_kind.Text
+        | Member { key; _ } when is_text -> Option.bind (Typing_shapes.text_method_answer key) Value_kind.of_shape
         | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text
         | Member { key = "slice"; _ } when is_array -> receiver_kind

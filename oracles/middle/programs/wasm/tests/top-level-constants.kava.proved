@@ -11,7 +11,7 @@ expression	0	6	21	Binary	number
 expression	1	31	9	Binary	boolean
 expression	2	36	19	Binary	string
 expression	3	36	29	Binary	string
-expression	4	36	35	Member	i64
+expression	4	36	35	Member	i32
 expression	5	36	43	Binary	string
 signatures	6
 signature	0	11	1	"scaled"	Unknown	[("x", Unknown)]

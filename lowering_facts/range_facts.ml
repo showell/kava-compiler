@@ -71,8 +71,13 @@ and found_range t (e : expression) : range option =
   | None, Name (_, Local { binding; _ }, _) -> local_range t binding
   | None, Member { receiver; key = "length"; _ } -> (
       match Node_kinds.natural t.facts receiver with
-      | Some (Value_kind.Array _ | Value_kind.Text) -> Some { low = 0; high = safe }
+      | Some (Value_kind.Array _) -> Some { low = 0; high = safe }
+      | Some Value_kind.Text -> Some { low = 0; high = Builtin_table.longest_text }
       | _ -> None)
+  | None, Call { callee = Member { receiver; key; _ }; _ } when Node_kinds.natural t.facts receiver = Some Value_kind.Text -> (
+      match Option.bind (Builtin_table.text_method_named key) (fun m -> Builtin_table.text_answer_range (Builtin_table.text_facts m).answer) with
+      | Some (low, high) -> Some { low; high }
+      | None -> integer_range t e)
   | None, Binary { operator = (Add | Subtract) as operator; left; right; _ } -> both left right (sum_range ~add:(operator = Add))
   | None, Binary { operator = Remainder; left; right; _ } -> (
       match expression_range t left, expression_range t right with

@@ -594,8 +594,8 @@ and pattern_unknown (state : State.t) pattern why =
 
 and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
   match (known, key) with
-  | Declared Text, "length" -> Declared (Whole I64)
-  | Plain Text, "length" -> Plain (Whole I64)
+  | Declared Text, "length" -> Declared (Whole I32)
+  | Plain Text, "length" -> Plain (Whole I32)
   | Declared (Array_of _), "length" -> Declared (Whole I64)
   | Plain (Array_of _), "length" -> Plain (Whole I64)
   | Declared (Map_of _), "size" | Declared (Set_of _), "size" -> Declared (Whole I64)
@@ -1479,7 +1479,12 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
   let spelled () = Coercions.receiver_spelled receiver in
   (match known with
    | (Declared Text | Plain Text) when method_name = "localeCompare" -> State.refused state at Coercions.locale_compare_why
-   | Declared Text | Plain Text -> ignore (builtin_read state ~builtin:(Of_text method_name) ~arguments ~at ~receiver:(spelled ()))
+   | Declared Text | Plain Text ->
+     ignore (builtin_read state ~builtin:(Of_text method_name) ~arguments ~at ~receiver:(spelled ()));
+     (match Builtin_table.text_method_named method_name with
+      | Some m when List.mem Builtin_table.Outside_the_string (Builtin_table.text_facts m).stops ->
+        State.add_trap state ~at ~span ~operator:(State.token_before state at) ~operation:(Item_trap Text_read)
+      | _ -> ())
    | Plain (Array_of item) ->
      untyped_reached state ~values:arguments ~place:(Untyped_method method_name);
      let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in

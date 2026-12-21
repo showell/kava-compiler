@@ -1,20 +1,20 @@
 kava-proved 1
 traps	1
-trap	0	9	24	Overflow	i64
+trap	0	9	24	Overflow	i32
 declared-fields	0
 bindings	1
 binding	0	6	5	string
 expressions	12
-expression	0	3	22	Member	i64
-expression	1	3	35	Member	i64
-expression	2	4	22	Member	i64
-expression	3	4	49	Member	i64
-expression	4	5	26	Member	i64
-expression	5	5	43	Member	i64
+expression	0	3	22	Member	i32
+expression	1	3	35	Member	i32
+expression	2	4	22	Member	i32
+expression	3	4	49	Member	i32
+expression	4	5	26	Member	i32
+expression	5	5	43	Member	i32
 expression	6	5	64	Binary	string
-expression	7	5	71	Member	i64
+expression	7	5	71	Member	i32
 expression	8	7	5	Unary	boolean
 expression	9	8	7	Binary	string
-expression	10	9	16	Member	i64
-expression	11	9	24	Binary	i64
+expression	10	9	16	Member	i32
+expression	11	9	24	Binary	i32
 signatures	0

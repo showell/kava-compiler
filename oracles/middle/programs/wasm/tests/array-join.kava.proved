@@ -13,7 +13,7 @@ expression	5	13	37	ArrayLit	Items(string)
 expression	6	13	50	Call	string
 expression	7	13	59	ArrayLit	Items(string)
 expression	8	13	76	Call	string
-expression	9	13	80	Member	i64
+expression	9	13	80	Member	i32
 expression	10	15	19	Binary	string
 expression	11	15	37	Binary	string
 signatures	1

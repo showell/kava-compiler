@@ -1,6 +1,6 @@
 kava-proved 1
 traps	1
-trap	0	100	11	Overflow	i64
+trap	0	100	11	Overflow	i32
 declared-fields	0
 bindings	13
 binding	0	8	12	number
@@ -13,7 +13,7 @@ binding	6	76	12	number
 binding	7	89	7	string
 binding	8	90	12	number
 binding	9	91	11	string
-binding	10	97	7	i64
+binding	10	97	7	i32
 binding	11	98	12	number
 binding	12	99	11	string
 expressions	39
@@ -53,8 +53,8 @@ expression	32	92	15	Binary	string
 expression	33	98	21	Binary	boolean
 expression	34	98	26	Step	number
 expression	35	99	22	Binary	string
-expression	36	100	11	Binary	i64
-expression	37	100	14	Member	i64
+expression	36	100	11	Binary	i32
+expression	37	100	14	Member	i32
 expression	38	109	24	Binary	boolean
 signatures	10
 signature	0	6	1	"safeSum"	Unknown	[("n", Unknown)]

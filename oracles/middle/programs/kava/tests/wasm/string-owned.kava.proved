@@ -84,7 +84,7 @@ expression	2	21	31	Binary	string
 expression	3	22	28	Binary	string
 expression	4	22	32	Binary	string
 expression	5	22	42	Call	number
-expression	6	22	50	Member	i64
+expression	6	22	50	Member	i32
 expression	7	28	26	ArrayLit	Items(number)
 expression	8	29	29	Binary	boolean
 expression	9	29	34	Step	number
@@ -94,10 +94,10 @@ expression	12	32	14	Call	i64
 expression	13	32	19	Binary	string
 expression	14	33	14	Call	i64
 expression	15	33	23	Call	number
-expression	16	33	29	Member	i64
+expression	16	33	29	Member	i32
 expression	17	36	31	Binary	number
 expression	18	45	18	Call	number
-expression	19	45	20	Member	i64
+expression	19	45	20	Member	i32
 expression	20	48	25	ArrayLit	Items(string)
 expression	21	50	29	Binary	boolean
 expression	22	50	34	Step	number
@@ -117,7 +117,7 @@ expression	35	66	31	Binary	string
 expression	36	67	13	Call	i64
 expression	37	67	16	Binary	string
 expression	38	67	26	Call	number
-expression	39	67	32	Member	i64
+expression	39	67	32	Member	i32
 expression	40	69	16	Call	string
 expression	41	69	22	Binary	string
 expression	42	77	29	Binary	boolean
@@ -128,7 +128,7 @@ expression	46	78	16	Binary	boolean
 expression	47	79	31	Binary	string
 expression	48	80	5	Binary	string
 expression	49	80	18	Call	number
-expression	50	80	24	Member	i64
+expression	50	80	24	Member	i32
 expression	51	80	33	Binary	boolean
 expression	52	82	12	Binary	string
 expression	53	89	29	Binary	boolean
@@ -139,7 +139,7 @@ expression	57	90	16	Binary	boolean
 expression	58	91	31	Binary	string
 expression	59	92	5	Binary	string
 expression	60	92	18	Call	number
-expression	61	92	24	Member	i64
+expression	61	92	24	Member	i32
 expression	62	92	33	Binary	boolean
 expression	63	97	25	ArrayLit	Items(string)
 expression	64	99	29	Binary	boolean
@@ -170,7 +170,7 @@ expression	88	124	11	Binary	string
 expression	89	125	31	Binary	string
 expression	90	126	13	Call	i64
 expression	91	127	13	Call	i64
-expression	92	127	15	Member	i64
+expression	92	127	15	Member	i32
 expression	93	127	23	Binary	boolean
 expression	94	129	16	Call	string
 expression	95	134	26	ArrayLit	Items(number)
@@ -180,7 +180,7 @@ expression	98	137	39	Call	string
 expression	99	137	48	Binary	number
 expression	100	138	14	Call	i64
 expression	101	138	23	Call	number
-expression	102	138	25	Member	i64
+expression	102	138	25	Member	i32
 expression	103	142	31	Binary	number
 expression	104	143	15	Binary	string
 expression	105	143	21	Binary	string
@@ -193,7 +193,7 @@ expression	111	151	26	Binary	string
 expression	112	151	30	Binary	number
 expression	113	152	14	Call	i64
 expression	114	152	23	Call	number
-expression	115	152	28	Member	i64
+expression	115	152	28	Member	i32
 expression	116	153	11	Binary	boolean
 expression	117	155	15	Binary	string
 expression	118	155	21	Member	i64
@@ -205,10 +205,10 @@ expression	123	162	25	Call	number
 expression	124	162	40	Binary	number
 expression	125	162	50	Call	number
 expression	126	162	59	Call	string
-expression	127	162	62	Member	i64
+expression	127	162	62	Member	i32
 expression	128	164	27	Member	string
 expression	129	164	43	Call	string
-expression	130	164	49	Member	i64
+expression	130	164	49	Member	i32
 expression	131	165	23	Call	string
 expression	132	165	36	Call	string
 expression	133	166	19	Call	string

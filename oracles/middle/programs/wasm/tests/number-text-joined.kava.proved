@@ -1,6 +1,6 @@
 kava-proved 1
 traps	1
-trap	0	38	9	Overflow	i64
+trap	0	38	9	Overflow	i32
 declared-fields	0
 bindings	8
 binding	0	16	5	number
@@ -8,7 +8,7 @@ binding	1	17	5	number
 binding	2	18	5	number
 binding	3	23	7	string
 binding	4	30	5	string
-binding	5	35	5	i64
+binding	5	35	5	i32
 binding	6	36	10	number
 binding	7	37	9	string
 expressions	23
@@ -33,8 +33,8 @@ expression	17	36	19	Binary	boolean
 expression	18	36	26	Step	number
 expression	19	37	23	Binary	number
 expression	20	37	32	Binary	string
-expression	21	38	9	Binary	i64
-expression	22	38	12	Member	i64
+expression	21	38	9	Binary	i32
+expression	22	38	12	Member	i32
 signatures	2
 signature	0	8	1	"label"	Unknown	[("n", Unknown)]
 signature	1	12	1	"inner"	Unknown	[("k", Unknown)]

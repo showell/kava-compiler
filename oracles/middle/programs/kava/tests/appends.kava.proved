@@ -1,5 +1,7 @@
 kava-proved 1
-traps	0
+traps	2
+trap	0	28	40	Text_read	-
+trap	1	29	39	Text_read	-
 declared-fields	0
 bindings	6
 binding	0	12	12	number
@@ -8,7 +10,7 @@ binding	2	24	12	number
 binding	3	37	9	string
 binding	4	38	11	string
 binding	5	48	12	number
-expressions	27
+expressions	28
 expression	0	12	21	Binary	boolean
 expression	1	12	26	Step	number
 expression	2	12	45	Binary	string
@@ -19,23 +21,24 @@ expression	6	25	36	Binary	number
 expression	7	25	41	Binary	number
 expression	8	26	11	Binary	number
 expression	9	26	16	Binary	boolean
-expression	10	28	19	Member	i64
-expression	11	28	40	Call	number
-expression	12	29	27	Member	i64
-expression	13	29	63	Call	i64
-expression	14	32	3	Binary	string
-expression	15	33	3	Binary	string
-expression	16	34	18	Member	i64
-expression	17	34	32	Member	i64
-expression	18	34	51	Member	i64
-expression	19	34	77	Binary	string
-expression	20	34	82	Member	i64
-expression	21	36	38	Binary	boolean
-expression	22	39	9	Binary	string
-expression	23	43	9	Binary	string
-expression	24	48	21	Binary	boolean
-expression	25	48	33	Step	number
-expression	26	48	72	Binary	number
+expression	10	28	19	Member	i32
+expression	11	28	40	Call	i32
+expression	12	29	27	Member	i32
+expression	13	29	39	Index	string
+expression	14	29	63	Call	i32
+expression	15	32	3	Binary	string
+expression	16	33	3	Binary	string
+expression	17	34	18	Member	i32
+expression	18	34	32	Member	i32
+expression	19	34	51	Member	i32
+expression	20	34	77	Binary	string
+expression	21	34	82	Member	i32
+expression	22	36	38	Binary	boolean
+expression	23	39	9	Binary	string
+expression	24	43	9	Binary	string
+expression	25	48	21	Binary	boolean
+expression	26	48	33	Step	number
+expression	27	48	72	Binary	number
 signatures	5
 signature	0	7	1	"keep"	Unknown	[("text", Unknown)]
 signature	1	11	1	"grown"	Unknown	[("start", Unknown), ("n", Unknown)]
