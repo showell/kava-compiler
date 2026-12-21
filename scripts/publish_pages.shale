@@ -1,3 +1,4 @@
+-- budget: steps=200000000 arena_bytes=1000000000
 -- scripts/publish_pages.shale: the three demo pages, soccer, campfire and
 -- queens, built from this commit and staged in roc-apps for roc.lynrummy.com
 -- at kava/<page>/. From the repository's root, on a clean tree:
