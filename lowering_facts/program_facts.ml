@@ -191,6 +191,12 @@ let binding_unknown facts binding : Known.unknowing option =
 
 let site_unknown facts operation position : Known.unknowing option = Typing_facts.Site_map.find_opt { operation; position } facts.typing.unknown_sites
 
+let index_refusal facts operation (code : Ast.expression) position : string option =
+  match site_unknown facts operation position with
+  | Some (Index_not_integer (key, found)) ->
+      Some (Typing_texts.read_index_refusal ~written:(Expression_text.spelling code) ~key:(Expression_text.spelling key) found)
+  | _ -> None
+
 let parameter_kinds (f : top_function) =
   match f.signature with
   | None -> []

@@ -552,7 +552,8 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
       let site = listed_site b e in
       let arguments_built = passed b site.callee arguments in
       Some (Call { site; arguments = arguments_built; passing = passing b binding arguments })
-  | Index { receiver; key; _ } ->
+  | Index { receiver; key; position; _ } ->
+      Option.iter (fun what -> refuse what (Some position)) (Program_facts.index_refusal b.facts Typing_facts.Index_read e position);
       let array = array b receiver in
       Some
         (Item

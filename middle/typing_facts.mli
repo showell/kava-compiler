@@ -7,6 +7,7 @@ type operation =
   | Call
   | Member_read
   | Index_read
+  | Index_argument
   | Array_literal
   | Rest_copy
 

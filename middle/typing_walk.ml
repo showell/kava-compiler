@@ -1421,8 +1421,22 @@ and builtin_read ?(skip = 0) (state : State.t) ~(builtin : Builtin_table.builtin
         seen)
       (List.filteri (fun index _ -> index >= skip) arguments)
   in
+  (match (held, Coercions.parameters builtin count) with
+   | `Unheld, Ok parameters -> index_argument_kept state ~at ~parameters ~skip arguments given
+   | _ -> ());
   (match held with `Unlisted why -> State.coercion_refused state at why | _ -> ());
   given
+
+and index_argument_kept (state : State.t) ~at ~parameters ~skip (arguments : Ast.element list) (given : known list) =
+  let rec first (parameters : Builtin_table.argument_rule list) (arguments : Ast.element list) (given : known list) =
+    match (parameters, arguments, given) with
+    | Builtin_table.Index :: _, Single value :: _, (Declared found | Plain found) :: _ when not (Typing_shapes.is_integer found) ->
+      State.add_operation_shape state Index_argument at (unknown (Written value) (Index_not_integer (value, found)))
+    | _ :: parameters, _ :: arguments, _ :: given -> first parameters arguments given
+    | _ -> ()
+  in
+  let after_skip list = List.filteri (fun index _ -> index >= skip) list in
+  first (after_skip parameters) (after_skip arguments) given
 
 and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~at ~span =
   State.move_here state at;

@@ -221,7 +221,6 @@ wasm/tests/string-canary-builder.kava	refused	band	9:30	a call of the method spl
 wasm/tests/string-canary-scanner.kava	refused	band	20:30	a call of the method char_code_at
 wasm/tests/string-joins.kava	compiled
 wasm/tests/string-methods-stop-case.kava	refused	band	4:31	a call of the method to_upper_case
-wasm/tests/string-methods-stop-repeat-fraction.kava	refused	band	3:23	a call of the method repeat
 wasm/tests/string-methods-stop-repeat.kava	refused	band	4:23	a call of the method repeat
 wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	5:32	a call of the method repeat
 wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	4:32	a call of the method repeat

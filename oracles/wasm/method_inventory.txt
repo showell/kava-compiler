@@ -81,7 +81,7 @@ global	parse_float()	no site	-	in the table
 global	parse_int()	no site	-	in the table
 global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
-global	print_line()	5649 sites in 364 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
+global	print_line()	5647 sites in 363 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
 global	rect()	no site	-	in the table
 global	stroke()	no site	-	in the table
 global	text()	no site	-	in the table
@@ -110,7 +110,7 @@ string	index_of()	20 sites in 9 programs	first benchmark_kava_programs/city.kava
 string	last_index_of()	6 sites in 2 programs	first wasm/tests/string-queries-temporaries.kava:10:112	in the table
 string	pad_end()	9 sites in 3 programs	first benchmark_kava_programs/city.kava:450:30	in the table
 string	pad_start()	7 sites in 1 program	first wasm/tests/string-producers.kava:11:21	in the table
-string	repeat()	18 sites in 7 programs	first benchmark_kava_programs/city.kava:111:31	in the table
+string	repeat()	16 sites in 6 programs	first benchmark_kava_programs/city.kava:111:31	in the table
 string	replace_all()	16 sites in 6 programs	first benchmark_kava_programs/city.kava:432:42	in the table
 string	slice()	88 sites in 11 programs	first benchmark_kava_programs/city.kava:450:60	in the table
 string	split()	24 sites in 9 programs	first benchmark_kava_programs/city.kava:245:32	in the table

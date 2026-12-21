@@ -1,4 +1,0 @@
-// stop: unsupported: `repeat` of anything but a whole number of times
-// repeat of a fraction stops, as the VM stops (JavaScript truncates it).
-print_line("ab".repeat(2));
-print_line("ab".repeat(1.5));

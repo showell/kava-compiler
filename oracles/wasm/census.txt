@@ -218,7 +218,6 @@ oracles/wasm/programs/wasm/tests/string-canary-builder.kava	15 traps: 10 checked
 oracles/wasm/programs/wasm/tests/string-canary-scanner.kava	25 traps: 21 checked, 0 kept, 4 elided
 oracles/wasm/programs/wasm/tests/string-joins.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/string-methods-stop-case.kava	0 traps: 0 checked, 0 kept, 0 elided
-oracles/wasm/programs/wasm/tests/string-methods-stop-repeat-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/string-methods-stop-repeat.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-long.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-over.kava	0 traps: 0 checked, 0 kept, 0 elided

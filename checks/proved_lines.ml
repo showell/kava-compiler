@@ -50,6 +50,7 @@ let node_word : Typing_facts.operation -> string = function
   | Call -> "Call"
   | Member_read -> "Member"
   | Index_read -> "Index"
+  | Index_argument -> "IndexArgument"
   | Array_literal -> "ArrayLit"
   | Rest_copy -> "Rest"
 

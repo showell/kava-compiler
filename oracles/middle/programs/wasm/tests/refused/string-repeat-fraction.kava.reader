@@ -1,0 +1,37 @@
+kava-reader 1
+file	"string-repeat-fraction.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	4
+uses	0	{name="print_line", index=0, line=3, column=1, role=Read, code=Ordinary}
+uses	1	{name="repeat", index=4, line=3, column=17, role=Field, code=Ordinary}
+uses	2	{name="print_line", index=10, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="repeat", index=14, line=4, column=17, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	2
+sites	0	{index=4, kind=Called("repeat")}
+sites	1	{index=14, kind=Called("repeat")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

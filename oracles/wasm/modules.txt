@@ -218,7 +218,6 @@ oracles/wasm/programs/wasm/tests/string-canary-builder.kava	28486 bytes, md5 6f6
 oracles/wasm/programs/wasm/tests/string-canary-scanner.kava	22514 bytes, md5 7be177a6e038ec76804f034da8359517
 oracles/wasm/programs/wasm/tests/string-joins.kava	18391 bytes, md5 7648c22f581a22481d74ad53e5684f61
 oracles/wasm/programs/wasm/tests/string-methods-stop-case.kava	21546 bytes, md5 e86fadd13d17cd903d1a8f0aac33f5cc
-oracles/wasm/programs/wasm/tests/string-methods-stop-repeat-fraction.kava	21629 bytes, md5 37431722aa58f4fc261ab003708cad62
 oracles/wasm/programs/wasm/tests/string-methods-stop-repeat.kava	21630 bytes, md5 4b99210120cc6b037f747ad5a5fae472
 oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-long.kava	21984 bytes, md5 ef6fd993e3cf2925b357e23586fb60fb
 oracles/wasm/programs/wasm/tests/string-methods-stop-replace-all-over.kava	21984 bytes, md5 e5e1ccee5cf0af257fc1eb6af6780a31

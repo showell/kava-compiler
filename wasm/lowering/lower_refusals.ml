@@ -65,6 +65,9 @@ let lowered_items facts (e : expression) ~what position =
   | Some (Array item as kind) -> if is_lowered_kind kind then item else array_kind_refused position
   | _ -> refuse what position
 
+let index_refused facts operation (e : expression) position =
+  match Program_facts.index_refusal facts operation e position with Some what -> refuse what (Some position) | None -> ()
+
 let is_numeric (kind : Value_kind.t) : bool = match kind with Number | Integer -> true | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> false
 
 let rec is_bare_number (e : expression) : bool =
@@ -277,6 +280,7 @@ and plain_expression facts own ~at (e : expression) =
        | _ when (match String_methods.arguments_of_key key with Some kinds -> List.length kinds = count | None -> false) -> ()
        | _ -> refuse (text_method_text key count) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments;
+      index_refused facts Typing_facts.Index_argument e position;
       let text_wanted a = operand_wanted facts a ~wanted:Value_kind.Text ~what:(Printf.sprintf "`%s` of a value that is not a string" key) (Some member_at) in
       let numbers_wanted given = numeric_arguments facts given ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at) in
       (match String_methods.arguments_of_key key with
@@ -294,9 +298,7 @@ and plain_expression facts own ~at (e : expression) =
              (fun i argument ->
                match argument, List.nth_opt parameters i with
                | Single a, Some Builtin_table.Text -> text_wanted a
-               | Single a, Some Builtin_table.Index ->
-                   operand_wanted facts a ~wanted:Value_kind.Integer
-                     ~what:(Printf.sprintf "the string method `%s` at a value that is not an integer (a number's index is written to_i32(x))" key) (Some member_at)
+               | Single _, Some Builtin_table.Index -> ()
                | Single _, _ -> numbers_wanted [ argument ]
                | Spread _, _ -> ())
              arguments
@@ -340,12 +342,12 @@ and plain_expression facts own ~at (e : expression) =
   | Index { receiver; key; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       expression facts own ~at receiver;
       expression facts own ~at key;
-      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"a string's item read at a value that is not an integer (a number's index is written to_i32(x))" (Some position)
+      index_refused facts Typing_facts.Index_read e position
   | Index { receiver; key; position; _ } ->
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
       expression facts own ~at receiver;
       expression facts own ~at key;
-      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"an array's item read at a value that is not an integer (a number's index is written to_i32(x))" (Some position)
+      index_refused facts Typing_facts.Index_read e position
   | Null | Undefined -> refuse "null or undefined" at
   | Object_lit (parts, _) ->
       List.iter

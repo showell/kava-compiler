@@ -1293,6 +1293,7 @@ oracles/middle/programs/wasm/tests/refused/string-index-inferred-number.kava	str
 oracles/middle/programs/wasm/tests/refused/string-lone-surrogate.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/string-mixed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/string-order-mixed.kava	strip text
+oracles/middle/programs/wasm/tests/refused/string-repeat-fraction.kava	strip text
 oracles/middle/programs/wasm/tests/refused/string-slice-index.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/string-slice-many.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/template-array.kava	strip text
