@@ -12,7 +12,21 @@ let middle =
   { name = "middle"; folder = "oracles/middle/programs/"; markers = [ ".proved" ]; program_suffix = "";
     printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ] }
 
-let vm = { name = "vm"; folder = "oracles/vm/programs/"; markers = [ ".out"; ".log" ]; program_suffix = ""; printed = [ ".places"; ".canvas-places" ] }
+let vm =
+  { name = "vm"; folder = "oracles/vm/programs/"; markers = [ ".out"; ".log" ]; program_suffix = "";
+    printed = [ ".places"; ".canvas-places"; ".out"; ".counts"; ".every.counts"; ".log" ] }
+
+let goldens = lazy (Oracle_compare.parsed_goldens (read "oracles/vm/goldens.txt"))
+
+let console_runs : (string, Vm_runs.console) Hashtbl.t = Hashtbl.create 256
+
+let console_run path =
+  match Hashtbl.find_opt console_runs path with
+  | Some run -> run
+  | None -> (
+    match Vm_runs.console (Oracle_compare.text path) with
+    | Ok run -> Hashtbl.add console_runs path run; run
+    | Error why -> fail_with 3 (path ^ ": " ^ why))
 
 let wasm = { name = "wasm"; folder = "oracles/wasm/programs/"; markers = [ ".wasm-run"; ".wasm-exports" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ] }
 
@@ -60,6 +74,14 @@ let rec printed layer kind path =
       match Oracle_texts.places_outcome (if is_canvas then Ast.Canvas else Ast.Core) text with
       | Ok _ as compiled -> Some (Oracle_texts.places_text compiled)
       | Error _ -> None)
+  | "vm", (".out" | ".counts" | ".every.counts") ->
+    if Sys.file_exists (path ^ ".log") then None
+    else
+      let run = console_run path in
+      Some (match kind with ".out" -> run.out | ".counts" -> run.counts | _ -> run.every_counts)
+  | "vm", ".log" ->
+    if not (Sys.file_exists (path ^ ".log")) then None
+    else (match Vm_runs.canvas (Lazy.force goldens) ~path (Oracle_compare.text path) with Ok log -> Some log | Error why -> fail_with 3 (path ^ ": " ^ why))
   | "wasm", ".wasm-exports" -> (
     match List.find_opt (fun (c : Oracle_texts.canvas) -> c.input = path) (Oracle_texts.canvas_modules "oracles/wasm") with
     | None -> None

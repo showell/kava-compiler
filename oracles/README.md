@@ -33,10 +33,11 @@ A program's printed files are regenerated, never typed: `shale
 scripts/oracle_regen.shale` prints every one again in one process
 (commands/oracle_reprint.ml, over checks/oracle_texts.ml, the printers the
 compares use), writes the moved ones, deletes the ones the port no longer
-writes, and runs the oracle gates. What moved is git's diff. Files with no
-printer are edited by hand: the VM's runs, a `.wasm-run` (node's, over
-the program's strip), and a `.wasm-counted` (from the counted compare's
-DIFFER line). A refused test whose stated refusal is the cost check's or
+writes, and runs the oracle gates. What moved is git's diff. The VM's runs
+(`.out`, `.counts`, `.every.counts`, `.log`) are the port's VM's
+(checks/vm_runs.ml). Two kinds are not the port's prints: a `.wasm-run`
+is node's, over the program's strip, and a `.wasm-counted` is written by
+the wasm compare (`take=1`) from its DIFFER line. A refused test whose stated refusal is the cost check's or
 the contracts' (U6, U7, steps the compiler hasn't written; the refusal's
 first word, `cost` or `contracts`) is held by that statement: the
 compiler reads past it, and its files print what it does

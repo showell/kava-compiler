@@ -1,39 +1,5 @@
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let captured run =
-  let buffer = Buffer.create 4096 in
-  match run (Buffer.add_string buffer) with
-  | code -> Ok (Buffer.contents buffer, code)
-  | exception e -> Error (Printexc.to_string e)
-
-let is_number w : bool = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w
-
-let is_counts_line l : bool =
-  match String.split_on_char ' ' l with
-  | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> is_number a && is_number b && is_number c && is_number d
-  | _ -> false
-
-let is_start_up_line l : bool =
-  match String.split_on_char ' ' l with
-  | [ "js-vm"; "start-up:"; "cells"; a; "live"; b ] -> is_number a && is_number b
-  | _ -> false
-
-let counts_apart ~plain printed code =
-  let all = String.split_on_char '\n' printed in
-  let found = List.filteri (fun _ l -> is_counts_line l || is_start_up_line l) all in
-  match found with
-  | [] -> if printed = plain then Ok "none" else Error "printed other than without --counts, and no counts line"
-  | [ start_up; line ] when is_start_up_line start_up && is_counts_line line ->
-    let count = List.length all - 1 in
-    let at = fst (List.fold_left (fun (found, i) l -> ((if l = line then i else found), i + 1)) (-1, 0) all) in
-    let rest = String.concat "\n" (List.filteri (fun i _ -> i <> at && i <> at - 1) all) in
-    let wanted = if code = 0 then count - 1 else count - 2 in
-    if at <> wanted || at < 1 || List.nth all (at - 1) <> start_up then
-      Error (Printf.sprintf "its counts line is line %d of %d, not where js-vm prints it (exit %d), after its start-up line" (at + 1) count code)
-    else if rest <> plain then Error "printed other than without --counts, its counts lines aside"
-    else Ok (start_up ^ "\n" ^ line)
-  | _ -> Error "not one start-up line then one counts line"
-
 let verdict path oracle_path got =
   let oracle = read oracle_path in
   if got = oracle then None
@@ -53,35 +19,23 @@ let () =
     let out_differ = ref 0 and counts_differ = ref 0 and every_differ = ref 0 in
     List.iter
       (fun path ->
-        let src = Oracle_compare.text path in
-        let run arguments out = Vm_commands.js_vm_main ~out (src :: arguments) in
-        match captured (run []) with
-        | Error raised ->
-          out_differ := !out_differ + note (Some (path ^ ", the run broke: " ^ raised));
+        match Vm_runs.console (Oracle_compare.text path) with
+        | Error why ->
+          out_differ := !out_differ + note (Some (path ^ ", " ^ why));
           incr counts_differ;
           incr every_differ
-        | Ok (plain, plain_code) ->
-          out_differ := !out_differ + note (verdict path (path ^ ".out") (Printf.sprintf "%s[exit %d]\n" plain plain_code));
-          let counted label arguments oracle_suffix =
-            match captured (run arguments) with
-            | Error raised -> note (Some (Printf.sprintf "%s, %s, the run broke: %s" path label raised))
-            | Ok (printed, code) -> (
-              if code <> plain_code then note (Some (Printf.sprintf "%s, %s, exit %d where without it %d" path label code plain_code))
-              else
-                match counts_apart ~plain printed code with
-                | Error why -> note (Some (Printf.sprintf "%s, %s: %s" path label why))
-                | Ok line -> note (verdict path (path ^ oracle_suffix) (line ^ "\n")))
-          in
-          counts_differ := !counts_differ + counted "--counts" [ "--counts" ] ".counts";
-          every_differ := !every_differ + counted "--collect-at-every-allocation --counts" [ "--collect-at-every-allocation"; "--counts" ] ".every.counts")
+        | Ok run ->
+          out_differ := !out_differ + note (verdict path (path ^ ".out") run.out);
+          counts_differ := !counts_differ + note (verdict path (path ^ ".counts") run.counts);
+          every_differ := !every_differ + note (verdict path (path ^ ".every.counts") run.every_counts))
       console;
     let canvas = Corpus.programs folder ~marker:".log" in
     let logs_differ =
       List.fold_left
         (fun differ path ->
-          match captured (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path (Oracle_compare.text path))) with
-          | Ok (printed, code) -> differ + note (verdict path (path ^ ".log") (Printf.sprintf "%s[exit %d]\n" printed code))
-          | Error raised -> differ + note (Some (path ^ ", the run broke: " ^ raised)))
+          match Vm_runs.canvas goldens ~path (Oracle_compare.text path) with
+          | Ok printed -> differ + note (verdict path (path ^ ".log") printed)
+          | Error why -> differ + note (Some (path ^ ", " ^ why)))
         0 canvas
     in
     let total_console = List.length console and total_canvas = List.length canvas in
