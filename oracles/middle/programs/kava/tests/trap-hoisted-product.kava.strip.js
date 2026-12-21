@@ -7,8 +7,8 @@ function kept(cells, x, y, n) {
   const a = x % 1073741824;
   const b = y % 1073741824;
   let count = 0;
-  for (let j = 0; j < n; j++) {
-    if (cells[a * b + j]) count++;
+  for (let j = 0; j < n; ++j) {
+    if (cells[a * b + j]) ++count;
   }
   return count;
 }

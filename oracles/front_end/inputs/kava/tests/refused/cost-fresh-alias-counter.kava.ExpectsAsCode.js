@@ -9,9 +9,9 @@ function f(xs       )                                {
     }
   }
   let k      = 0;
-  for (const v of b) k++;
+  for (const v of b) ++k;
   let t      = 0;
-  for (let i      = 0; i < k; i++) {
+  for (let i      = 0; i < k; ++i) {
     for (const z of xs) t += z;
   }
   return t;

@@ -73,9 +73,9 @@ n	30	1	Update
 n	31	1	ToName
 a	32	1	i
 a	32	2	Local	0	0
-a	32	3	5	40
+a	32	3	5	42
 a	31	2	Increment
-a	31	3	Postfix
+a	31	3	Prefix
 a	31	4	5	40
 n	19	body	BlockStatement
 n	33	1	Block
@@ -174,18 +174,18 @@ n	71	1	Update
 n	72	1	ToName
 a	73	1	right
 a	73	2	Local	0	0
-a	73	3	8	48
+a	73	3	8	50
 a	72	2	Increment
-a	72	3	Postfix
+a	72	3	Prefix
 a	72	4	8	48
 n	60	body	Expression
 n	74	1	Update
 n	75	1	ToName
 a	76	1	count
 a	76	2	Local	3	2
-a	76	3	8	57
+a	76	3	8	59
 a	75	2	Increment
-a	75	3	Postfix
+a	75	3	Prefix
 a	75	4	8	57
 a	60	capture	CapturesNothing
 n	34	statements	Expression

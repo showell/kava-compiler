@@ -13,14 +13,14 @@ const seen = new Array<boolean>(5).fill(false);
 seen[2] = true;
 print_line(`${seen[1]} ${seen[2]} ${seen.length}`);
 const counts = new Array<i32>(4).fill(0);
-for (let i: i32 = 0; i < 10; i++) {
+for (let i: i32 = 0; i < 10; ++i) {
   counts[i % 4] = counts[i % 4] + 1;
 }
 for (const c of counts) {
   print_line(`${c}`);
 }
 let total: i64 = 0;
-for (let round: i32 = 0; round < 50; round++) {
+for (let round: i32 = 0; round < 50; ++round) {
   const row = zeros(100);
   row[round] = 1;
   for (const x of row) {

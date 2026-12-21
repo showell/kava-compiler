@@ -9,16 +9,16 @@ function main(): void {
   const xs: i64[] = [1, 2, 3, 4];
   const n: i64 = xs.length - 1;
   let a: string = "";
-  for (let i: i64 = 0; i < 10; i++) {
+  for (let i: i64 = 0; i < 10; ++i) {
     if (i % 4 === 1) continue;
     a = a + `${i % n} `;
   }
   print_line(a);
   let t: i64 = 0;
   let b: string = "";
-  for (let i: i64 = 0; i < 8; i++) {
+  for (let i: i64 = 0; i < 8; ++i) {
     let skip: boolean = false;
-    for (let j: i64 = 0; j < 3; j++) {
+    for (let j: i64 = 0; j < 3; ++j) {
       if (j === 1 && i % 2 === 0) {
         skip = true;
         break;
@@ -31,8 +31,8 @@ function main(): void {
   }
   print_line(`${t} ${b}`);
   let c: string = "";
-  for (let k: i64 = 0; k < 3; k++) {
-    for (let i: i64 = 0; i < 10; i++) {
+  for (let k: i64 = 0; k < 3; ++k) {
+    for (let i: i64 = 0; i < 10; ++i) {
       if (i === 4 + k) break;
       c = c + `${i % n}`;
     }
@@ -40,7 +40,7 @@ function main(): void {
   }
   print_line(c);
   let d: string = "";
-  for (let i: i64 = 0; i < 9; i++) {
+  for (let i: i64 = 0; i < 9; ++i) {
     switch (i % n) {
       case 0:
         continue;

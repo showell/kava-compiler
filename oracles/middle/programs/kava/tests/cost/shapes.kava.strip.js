@@ -82,7 +82,7 @@ function passed(a, c) {
 
 function passes(xs) {
   let t = 0;
-  for (let i = 0; i < xs.length; i++) t += passed(xs, xs.length);
+  for (let i = 0; i < xs.length; ++i) t += passed(xs, xs.length);
   return t;
 }
 

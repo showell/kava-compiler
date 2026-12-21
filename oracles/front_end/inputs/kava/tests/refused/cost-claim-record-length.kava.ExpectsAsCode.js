@@ -3,7 +3,7 @@
 // string's length, or a number.
 function total(r                 )                            {
   let s      = 0;
-  for (let i      = 0; i < r.length; i++) s += i;
+  for (let i      = 0; i < r.length; ++i) s += i;
   return s;
 }
 

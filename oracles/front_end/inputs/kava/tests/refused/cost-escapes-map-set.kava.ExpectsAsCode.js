@@ -4,7 +4,7 @@ function f(xs       )                             {
   const m                  = new Map();
   m.set(0, xs);
   let s      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     s += 1;
     if (xs.length < n0 * n0) m.get(0).push(0);
   }

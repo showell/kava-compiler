@@ -7,7 +7,7 @@ function f(rs                 , xs       )                             {
   }
   g([1, 2]);
   let c      = 0;
-  for (const x of xs) c++;
+  for (const x of xs) ++c;
   return c;
 }
            

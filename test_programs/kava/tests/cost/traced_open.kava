@@ -32,7 +32,7 @@ size chosen(n) {
 function halved(xs: i64[]): i64 cost linear(xs.length) {
   const half = divTrunc(xs.length, 2);
   let s: i64 = 0;
-  for (let i: i64 = 0; i < half; i++) s += xs[i];
+  for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -42,9 +42,9 @@ size halved(n) {
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) n++;
+  for (let i: i64 = 0; i < xs.length; ++i) ++n;
   let s: i64 = 0;
-  for (let j: i64 = 0; j < n; j++) s += xs[j];
+  for (let j: i64 = 0; j < n; ++j) s += xs[j];
   return s;
 }
 
@@ -54,7 +54,7 @@ size counted(n) {
 
 function span(from: i32, to: i32): i32 requires 0 <= from && from <= to cost linear(to - from) {
   let t: i32 = 0;
-  for (let i: i32 = from; i < to; i++) t++;
+  for (let i: i32 = from; i < to; ++i) ++t;
   return t;
 }
 
@@ -85,7 +85,7 @@ size boxed(n) {
 function listed(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   for (const k of [xs.length]) {
-    for (let i: i64 = 0; i < k; i++) s += xs[i];
+    for (let i: i64 = 0; i < k; ++i) s += xs[i];
   }
   return s;
 }

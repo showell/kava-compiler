@@ -5,7 +5,7 @@
 // Integer in the fast copy, and `.x` of it is refused.
 function f(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     const p = [a[i]];
     s = s + p[0].x;
   }

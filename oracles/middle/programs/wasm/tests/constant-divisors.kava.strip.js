@@ -32,5 +32,5 @@ const edge = 9007199254740991;
 console.log(`${rests(edge)} ${rests(-edge)} ${quotients(edge)} ${quotients(-edge)}`);
 const places = [4, 1];
 let total = 0;
-for (let bits = -64; bits < 64; bits++) total = (total * 3) % 1000003 + machine(bits, places);
+for (let bits = -64; bits < 64; ++bits) total = (total * 3) % 1000003 + machine(bits, places);
 console.log(`${total}`);

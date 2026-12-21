@@ -22,7 +22,7 @@ function withdraw(balance: number, amount: number): number
 function steps(n: number): number {
   let i = 0;
   while (i < n) invariant i < 3 {
-    i++;
+    ++i;
   }
   return i;
 }

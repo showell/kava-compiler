@@ -2,7 +2,7 @@
 // beside it. A trap can't be caught (kava/LANGUAGE.md, 2.4; general policy).
 function count(from, steps) {
   let n = from;
-  for (let i = 0; i < steps; i++) n++;
+  for (let i = 0; i < steps; ++i) ++n;
   return n;
 }
 

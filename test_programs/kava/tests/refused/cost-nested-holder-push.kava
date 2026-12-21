@@ -5,7 +5,7 @@ function main(grid: i64[][]): i64 cost quadratic(grid.length) {
     const h: i64[][] = [];
     h.push(row);
     for (const r of h)
-    for (const c of r) t++;
+    for (const c of r) ++t;
   }
   return t;
 }

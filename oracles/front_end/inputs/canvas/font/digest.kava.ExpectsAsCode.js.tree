@@ -242,9 +242,9 @@ n	94	1	Update
 n	95	1	ToName
 a	96	1	at
 a	96	2	Local	1	5
-a	96	3	21	3
+a	96	3	21	5
 a	95	2	Increment
-a	95	3	Postfix
+a	95	3	Prefix
 a	95	4	21	3
 n	48	statements	Expression
 n	97	1	Assign

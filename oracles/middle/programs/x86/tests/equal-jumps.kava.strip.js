@@ -40,8 +40,8 @@ function step(run, op) {
   return run;
 }
 let total = 0;
-for (let run = 0; run < 6; run++) {
-  for (let op = 0; op < 4; op++) total = total * 3 + step(run, op);
+for (let run = 0; run < 6; ++run) {
+  for (let op = 0; op < 4; ++op) total = total * 3 + step(run, op);
   total = total % 1000003;
 }
 console.log(`${total}`);

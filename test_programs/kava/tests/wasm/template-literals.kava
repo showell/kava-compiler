@@ -15,6 +15,6 @@ function label(x: number, big: boolean): string {
   return `[${x}:${big}]`;
 }
 let row: string = "";
-for (let i: i32 = 0; i < 5; i++) row = `${row}${label(toNumber(i) * 1.5, i > 2)}`;
+for (let i: i32 = 0; i < 5; ++i) row = `${row}${label(toNumber(i) * 1.5, i > 2)}`;
 print_line(row);
 print_line(`${label(-0, false)} ${`${`${n}`}`}`);

@@ -11,7 +11,7 @@ function work(xs       , ys       )                             {
   let m      = 0;
   m += ys.length;
   let s      = 0;
-  for (let i      = 0; i < m; i++) s += i;
+  for (let i      = 0; i < m; ++i) s += i;
   return s + xs.length;
 }
 

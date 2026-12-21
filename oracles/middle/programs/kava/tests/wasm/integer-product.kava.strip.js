@@ -25,5 +25,5 @@ console.log(`${blend(1, 46340, 46340)} ${blend(-1, 46340, -46340)} ${less(-1, 46
 console.log(`${wide(118490766, 94906265, 94906265)} ${wide(0, -94906265, 94906265)} ${wide(-5, 0, -3)}`);
 console.log(`${-5 * 0} ${0 * -5} ${5 * 0}`);
 let z = 0;
-for (let i = -3; i < 0; i++) z = (i) * 0;
+for (let i = -3; i < 0; ++i) z = (i) * 0;
 console.log(`${z} ${z + 0}`);

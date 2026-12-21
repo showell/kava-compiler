@@ -19,7 +19,7 @@ function collatz_steps(start) {
     } else {
       n = 3 * n + 1;
     }
-    steps++;
+    ++steps;
   }
   return steps;
 }
@@ -33,6 +33,6 @@ function Math_floor(x) {
   return whole;
 }
 console.log(`${first_over(1000)} ${twice(21)} ${collatz_steps(27)}`);
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   console.log(`${i} ${i * i} ${i === 1 || i > 1}`);
 }

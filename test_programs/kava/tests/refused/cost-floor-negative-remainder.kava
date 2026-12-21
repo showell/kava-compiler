@@ -2,9 +2,9 @@
 function pairs(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
-  for (let i: i64 = 0; i < cell_count; i++) {
+  for (let i: i64 = 0; i < cell_count; ++i) {
     const left: i64 = (i - 5) % width;
-    for (let right: i64 = left + 1; right < width; right++) count++;
+    for (let right: i64 = left + 1; right < width; ++right) ++count;
   }
   return count;
 }
@@ -12,7 +12,7 @@ function pairs(cells: boolean[], width: i64): i64 cost quadratic(cells.length + 
 size pairs(n) {
   const width = n / 8;
   const cells = [];
-  for (let i = 0; i < 7 * width; i++) cells.push(true);
+  for (let i = 0; i < 7 * width; ++i) cells.push(true);
   return [cells, width];
 }
 

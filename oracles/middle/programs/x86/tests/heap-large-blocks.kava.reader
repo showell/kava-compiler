@@ -7,14 +7,14 @@ uses	57
 uses	0	{name="small", index=1, line=6, column=7, role=Bound, code=Ordinary}
 uses	1	{name="i", index=9, line=7, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=13, line=7, column=17, role=Read, code=Ordinary}
-uses	3	{name="i", index=17, line=7, column=26, role=Updated, code=Ordinary}
+uses	3	{name="i", index=18, line=7, column=28, role=Updated, code=Ordinary}
 uses	4	{name="small", index=20, line=7, column=31, role=Read, code=Ordinary}
 uses	5	{name="push", index=22, line=7, column=37, role=Field, code=Ordinary}
 uses	6	{name="i", index=26, line=7, column=48, role=Read, code=Ordinary}
 uses	7	{name="big", index=30, line=8, column=7, role=Bound, code=Ordinary}
 uses	8	{name="i", index=38, line=9, column=10, role=Bound, code=Ordinary}
 uses	9	{name="i", index=42, line=9, column=17, role=Read, code=Ordinary}
-uses	10	{name="i", index=46, line=9, column=28, role=Updated, code=Ordinary}
+uses	10	{name="i", index=47, line=9, column=30, role=Updated, code=Ordinary}
 uses	11	{name="big", index=49, line=9, column=33, role=Read, code=Ordinary}
 uses	12	{name="push", index=51, line=9, column=37, role=Field, code=Ordinary}
 uses	13	{name="i", index=53, line=9, column=42, role=Read, code=Ordinary}
@@ -25,7 +25,7 @@ uses	17	{name="repeat", index=73, line=11, column=18, role=Field, code=Ordinary}
 uses	18	{name="after", index=79, line=12, column=7, role=Bound, code=Ordinary}
 uses	19	{name="i", index=87, line=13, column=10, role=Bound, code=Ordinary}
 uses	20	{name="i", index=91, line=13, column=17, role=Read, code=Ordinary}
-uses	21	{name="i", index=95, line=13, column=26, role=Updated, code=Ordinary}
+uses	21	{name="i", index=96, line=13, column=28, role=Updated, code=Ordinary}
 uses	22	{name="after", index=98, line=13, column=31, role=Read, code=Ordinary}
 uses	23	{name="push", index=100, line=13, column=37, role=Field, code=Ordinary}
 uses	24	{name="i", index=103, line=13, column=44, role=Shorthand, code=Ordinary}

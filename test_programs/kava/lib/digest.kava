@@ -13,7 +13,7 @@ function print_digest(t: number, polys: Polygon[]): void {
 	for (const p of polys) {
 		for (const v of p.pts) coords += v;
 		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * toNumber(p.add);
-		at++;
+		++at;
 		order += at * (toNumber(p.layer) + p.depth);
 	}
 	print_line(`${"t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order)}`);

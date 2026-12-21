@@ -7,7 +7,7 @@
 function counted(n: i64): i64 {
   let count: i64 = 0;
   const words = ["a", "b", "c"];
-  for (let j: i64 = words.length; j < n; j++) count++;
+  for (let j: i64 = words.length; j < n; ++j) ++count;
   return count;
 }
 

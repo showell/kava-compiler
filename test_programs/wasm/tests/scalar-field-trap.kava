@@ -1,7 +1,7 @@
 // A replaced object's field `+=` in a function's loop: its i32 overflow trap is kept.
 function grow(n: i32): i32 {
   const o: { n: i32 } = { n: 2147483640 };
-  for (let i: i32 = 0; i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) {
     o.n += 2;
     print_line(`${o.n}`);
   }

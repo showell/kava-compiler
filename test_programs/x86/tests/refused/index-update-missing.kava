@@ -2,5 +2,5 @@
 // `a[i]++` of an item past the end: node makes it NaN.
 const a = [1, 2];
 print_line("before");
-a[5 - a.length]++;
+++a[5 - a.length];
 print_line(`${a}`);

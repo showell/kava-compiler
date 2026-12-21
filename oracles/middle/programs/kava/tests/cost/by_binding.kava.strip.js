@@ -12,7 +12,7 @@ function apply(a) {
 
 function measured(xs) {
   let s = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     s += apply(xs) + g(xs);
     const one = 1;
     for (const y of [one]) s += g(xs) + y;

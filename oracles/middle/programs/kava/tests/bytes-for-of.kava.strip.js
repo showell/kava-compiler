@@ -4,14 +4,14 @@
 // what node prints.
 function grown(n) {
   const flags = [true];
-  for (let i = 0; i < n; i++) flags.push(i % 3 === 0);
+  for (let i = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
 function main() {
   const a = grown(10);
   let count = 0;
   for (const f of a) {
-    if (f) count++;
+    if (f) ++count;
   }
   console.log(`${a.length} ${count} ${a[0]} ${a[1]} ${a.join(",")}`);
 }

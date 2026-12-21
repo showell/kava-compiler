@@ -10,8 +10,8 @@ trap	6	20	16	Overflow	i64
 trap	7	20	25	Remainder	i64
 trap	8	21	26	Remainder	i64
 trap	9	21	32	Overflow	i64
-trap	10	24	5	Stepped(Decrement, Postfix)	i64
-trap	11	28	5	Stepped(Increment, Postfix)	i64
+trap	10	24	5	Stepped(Decrement, Prefix)	i64
+trap	11	28	5	Stepped(Increment, Prefix)	i64
 trap	12	30	16	Overflow	i64
 trap	13	30	25	Remainder	i64
 trap	14	31	29	Remainder	i64

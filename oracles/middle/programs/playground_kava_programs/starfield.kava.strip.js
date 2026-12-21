@@ -12,7 +12,7 @@ function random() {
 }
 
 const stars = [];
-for (let i = 0; i < STAR_COUNT; i++) {
+for (let i = 0; i < STAR_COUNT; ++i) {
   stars.push({ x: random() * 2 - 1, y: random() * 2 - 1, z: random() });
 }
 

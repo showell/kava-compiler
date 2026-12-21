@@ -10,7 +10,7 @@ function mid(y: i64): i64 {
 }
 function go(n: i64, top: i64): i64 {
   let last: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) {
+  for (let i: i64 = 0; i < n; ++i) {
     last = mid(top - i) + toI64(inner(toI32(i)));
     print_line(`${last}`);
   }

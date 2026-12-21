@@ -6,5 +6,5 @@
 function g(a: i64): i64 { return a * 7919 + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }
 
 let t: i64 = g(1);
-for (let i: i64 = 0; i < 10; i++) t = t + g(i);
+for (let i: i64 = 0; i < 10; ++i) t = t + g(i);
 print_line(`${t}`);

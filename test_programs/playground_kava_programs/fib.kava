@@ -6,7 +6,7 @@ function fib(n) {
   return n < 2 ? n : fib(n - 1) + fib(n - 2);
 }
 const out = [];
-for (let i = 0; i <= UP_TO; i++) out.push(fib(i));
+for (let i = 0; i <= UP_TO; ++i) out.push(fib(i));
 print_line(`recursive: ${out.join(", ")}`);
 
 // Iterative, two numbers a step: from a = F(n) and b = F(n + 1), the

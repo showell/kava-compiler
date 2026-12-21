@@ -6,7 +6,7 @@ function digits(k) {
   let i = 0;
   while (i < k) {
     digit(i);
-    i++;
+    ++i;
   }
   return i;
 }

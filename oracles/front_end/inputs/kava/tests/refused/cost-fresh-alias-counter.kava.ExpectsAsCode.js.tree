@@ -120,9 +120,9 @@ n	50	1	Update
 n	51	1	ToName
 a	52	1	k
 a	52	2	Local	1	2
-a	52	3	12	22
+a	52	3	12	24
 a	51	2	Increment
-a	51	3	Postfix
+a	51	3	Prefix
 a	51	4	12	22
 a	46	capture	CapturesNothing
 a	46	at	12	14
@@ -172,9 +172,9 @@ n	71	1	Update
 n	72	1	ToName
 a	73	1	i
 a	73	2	Local	0	0
-a	73	3	14	31
+a	73	3	14	33
 a	72	2	Increment
-a	72	3	Postfix
+a	72	3	Prefix
 a	72	4	14	31
 n	60	body	BlockStatement
 n	74	1	Block

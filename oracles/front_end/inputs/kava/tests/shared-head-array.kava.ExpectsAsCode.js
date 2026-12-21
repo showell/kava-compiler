@@ -9,11 +9,11 @@ function f(xs           , ys           , n     )      {
   for (;;) {
     while (j < n) {
       if (cells[j]) count = count + 1;
-      j++;
+      ++j;
     }
     cells = ys;
     j = 0;
-    k++;
+    ++k;
     if (k > 2) break;
   }
   return count;

@@ -2,8 +2,8 @@
 // every length: the loop reads down from the last item, to 0, then to -1.
 function down(cells, from, low) {
   let count = 0;
-  for (let i = from; i >= low; i--) {
-    if (cells[i]) count++;
+  for (let i = from; i >= low; --i) {
+    if (cells[i]) ++count;
   }
   return count;
 }

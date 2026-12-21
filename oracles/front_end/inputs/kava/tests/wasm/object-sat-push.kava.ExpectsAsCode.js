@@ -12,7 +12,7 @@ function item(xs       , k     )      {
 }
 function filled(n     , x     )        {
   const out        = [];
-  for (let i      = 0; i < n; i++) out.push(x);
+  for (let i      = 0; i < n; ++i) out.push(x);
   return out;
 }
 function push_watch(st                                                        , lit     , blocker     , cref     )       {
@@ -25,10 +25,10 @@ function push_watch(st                                                        , 
     const newofs      = toI32(pool.length);
     if (n > 0) {
       const oldofs      = item(wofs, lit);
-      for (let i      = 0; i < 2 * n; i++) pool.push(item(pool, oldofs + i));
-      for (let i      = 0; i < 2 * (newcap - n); i++) pool.push(item(pool, newofs + i));
+      for (let i      = 0; i < 2 * n; ++i) pool.push(item(pool, oldofs + i));
+      for (let i      = 0; i < 2 * (newcap - n); ++i) pool.push(item(pool, newofs + i));
     } else {
-      for (let i      = 0; i < 2 * newcap; i++) pool.push(item(pool, i));
+      for (let i      = 0; i < 2 * newcap; ++i) pool.push(item(pool, i));
     }
     wofs[lit] = newofs;
     st.wcap[lit] = newcap;
@@ -43,7 +43,7 @@ function next_seed(seed     )      {
 }
 function shifted(x     , places     )      {
   let out      = x;
-  for (let i      = 0; i < places; i++) out = divTrunc(out - (out % 2), 2);
+  for (let i      = 0; i < places; ++i) out = divTrunc(out - (out % 2), 2);
   return out;
 }
 function main() {
@@ -51,14 +51,14 @@ function main() {
   const st                                                         = { pool: filled(8, 0), wofs: filled(lits, 0), wlen: filled(lits, 0), wcap: filled(lits, 0) };
   let seed      = 4242;
   let total      = 0;
-  for (let r      = 0; r < 4; r++) {
+  for (let r      = 0; r < 4; ++r) {
     st.pool = filled(8, 0);
-    for (let l      = 0; l < lits; l++) {
+    for (let l      = 0; l < lits; ++l) {
       st.wofs[l] = 0;
       st.wlen[l] = 0;
       st.wcap[l] = 0;
     }
-    for (let k      = 0; k < 1200; k++) {
+    for (let k      = 0; k < 1200; ++k) {
       seed = next_seed(seed);
       const gone      = shifted(seed, 6) % lits;
       if (item(st.wlen, gone) > 0) st.wlen[gone] = item(st.wlen, gone) - 1;

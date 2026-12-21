@@ -56,7 +56,7 @@ function finallyWins() {
 }
 console.log(`${finallyWins()}`);
 function finallySwallows() {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; ++i) {
     try {
       throw new Error(`pass ${i}`);
     } finally {
@@ -118,7 +118,7 @@ console.log(`${new Error(5).message} ${new Error(undefined).message === ""} ${ne
 function forever(n) {
   return forever(n + 1) + 1;
 }
-for (let round = 0; round < 2; round++) {
+for (let round = 0; round < 2; ++round) {
   try {
     forever(0);
   } catch (e) {

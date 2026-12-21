@@ -3,7 +3,7 @@
 // (x86/roc/TypedLowering.roc, `moved_tests_items`).
 function at(cells, i, j) {
   let count = 0;
-  if (cells[i + j]) count++;
+  if (cells[i + j]) ++count;
   return count;
 }
 console.log(`${at([true, true, false], 1, 1)}`);

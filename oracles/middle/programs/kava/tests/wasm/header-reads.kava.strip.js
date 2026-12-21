@@ -6,12 +6,12 @@
 // reassigned.
 function total(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + a[i];
+  for (let i = 0; i < a.length; ++i) s = s + a[i];
   return s;
 }
 function grown(a) {
   let s = 0;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; ++i) {
     a.push(i);
     s = s + a.length + a[a.length - 1];
   }
@@ -19,7 +19,7 @@ function grown(a) {
 }
 function stored(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     a[i] = a[i] * 2;
     s = s + a[i];
   }
@@ -27,7 +27,7 @@ function stored(a) {
 }
 function swapped(a, b) {
   let s = 0;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 2; ++i) {
     s = s + a.length + a[0];
     a = b;
   }
@@ -35,18 +35,18 @@ function swapped(a, b) {
 }
 function passed(a) {
   let s = 0;
-  for (let i = 0; i < 2; i++) s = s + grown(a) + a.length;
+  for (let i = 0; i < 2; ++i) s = s + grown(a) + a.length;
   return s;
 }
 function after(a, b) {
   let s = 0;
-  for (let i = 0; i < 2; i++) s = s + a.length + a[1];
+  for (let i = 0; i < 2; ++i) s = s + a.length + a[1];
   a = b;
   return s + a.length;
 }
 function untaken(a, b) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     s = s + a[i];
     if (s > 1000) a = b;
   }
@@ -55,7 +55,7 @@ function untaken(a, b) {
 function copied(a, b) {
   let c = a;
   let s = 0;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 2; ++i) {
     s = s + c.length + c[0];
     c = b;
   }

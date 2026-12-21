@@ -4,9 +4,9 @@
 // true.
 function counted(xs: boolean[], flags: boolean[], n: i64): i64 {
   let count: i64 = 0;
-  for (let k: i64 = 0; k < n; k++) {
+  for (let k: i64 = 0; k < n; ++k) {
     const on: boolean = flags[k];
-    if (on && xs[k]) count++;
+    if (on && xs[k]) ++count;
   }
   return count;
 }

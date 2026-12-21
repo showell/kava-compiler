@@ -15,18 +15,18 @@
 function count_squares(cells: boolean[], width: i64): i64 cost quadratic(cells.length + width) {
   let count: i64 = 0;
   const cell_count: i64 = cells.length;
-  for (let i: i64 = 0; i < cell_count; i++) {
+  for (let i: i64 = 0; i < cell_count; ++i) {
     if (cells[i]) {
       const row: i64 = divTrunc(i, width);
       const left: i64 = i % width;
-      for (let right: i64 = left + 1; right < width; right++) {
+      for (let right: i64 = left + 1; right < width; ++right) {
         const side: i64 = right - left;
         if (cells[row * width + right]) {
           // The bottom corners, `side` rows down; the map holds that row when
           // its right corner is a cell.
           const bottom_left: i64 = (row + side) * width + left;
           const bottom_right: i64 = bottom_left + side;
-          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) count++;
+          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         }
       }
     }
@@ -42,7 +42,7 @@ function count_squares(cells: boolean[], width: i64): i64 cost quadratic(cells.l
 size count_squares(n) {
   const width = n / 8;
   const cells = [];
-  for (let i = 0; i < 7 * width; i++) cells.push(true);
+  for (let i = 0; i < 7 * width; ++i) cells.push(true);
   return [cells, width];
 }
 
@@ -65,7 +65,7 @@ function seeded_cells(size: i64, density: i64, seed: i64): boolean[] requires 0 
   const cells: boolean[] = [];
   let draw: i64 = seed;
   const cell_count: i64 = size * size;
-  for (let i: i64 = 0; i < cell_count; i++) {
+  for (let i: i64 = 0; i < cell_count; ++i) {
     draw = (draw * 48271) % 2147483647;
     cells.push(draw % 100 < density);
   }
@@ -79,7 +79,7 @@ expect count_squares(seeded_cells(5, 100, 1), 5) === 30;
 // seed `seed + k`.
 function race_line(maps: i64, size: i64, density: i64, seed: i64): string requires 0 <= seed {
   let total: i64 = 0;
-  for (let k: i64 = 0; k < maps; k++) total += count_squares(seeded_cells(size, density, seed + k), size);
+  for (let k: i64 = 0; k < maps; ++k) total += count_squares(seeded_cells(size, density, seed + k), size);
   return maps + " maps of " + size + " by " + size + " at " + density + "% trees: " + total + " squares";
 }
 

@@ -10,12 +10,12 @@ const flags: boolean[] = [true, false, true];
 const none: boolean[] = [];
 print_line(`${hit(false, flags, -1)} ${hit(false, flags, 3)} ${hit(false, none, 0)} ${hit(true, flags, 0)} ${hit(true, flags, 1)} ${hit(true, flags, 2)}`);
 const grown: boolean[] = [];
-for (let k: i64 = 0; k < 40; k++) grown.push(k % 3 === 0);
+for (let k: i64 = 0; k < 40; ++k) grown.push(k % 3 === 0);
 function seen_in(a: boolean[]): i64 {
   let seen: i64 = 0;
-  for (let k: i64 = 0; k < 40; k++) {
+  for (let k: i64 = 0; k < 40; ++k) {
     const on: boolean = k < a.length && a[k];
-    if (on) seen++;
+    if (on) ++seen;
   }
   return seen;
 }
@@ -23,23 +23,23 @@ print_line(`${seen_in(grown)}`);
 function ends(): void {
   const no: boolean = false;
   let x: i64 = 9007199254740991;
-  if (no) x++;
+  if (no) ++x;
   let y: i64 = -9007199254740991;
-  if (no) y--;
+  if (no) --y;
   let w: i32 = 2147483647;
-  if (no) w++;
+  if (no) ++w;
   let z: number = -0;
-  if (no) z++;
+  if (no) ++z;
   print_line(`${x} ${y} ${w} ${1 / z}`);
 }
 ends();
 let count: i64 = 0;
 function bump(): boolean { count = count + 1; return true; }
-if (bump()) count++;
+if (bump()) ++count;
 print_line(`${count}`);
 function stepped(c: boolean, n: i64): i64 {
   let m: i64 = n;
-  if (c) m++;
+  if (c) ++m;
   return m;
 }
 print_line(`${stepped(true, 1)} ${stepped(false, 1)} ${stepped(true, 5)}`);

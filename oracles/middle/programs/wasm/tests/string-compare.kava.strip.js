@@ -7,10 +7,10 @@ console.log(`${"abd" === a ? 1 : 0} ${"ab" === a ? 1 : 0} ${"" === "" ? 1 : 0}`)
 console.log(`${"1" === 1 ? 1 : 0} ${1 !== "1" ? 1 : 0}`);
 let hits = 0;
 let word = "";
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 6; ++i) {
   word += "z";
   if (word === "zzzz") hits = hits + 10;
-  if (word !== "zz") hits++;
+  if (word !== "zz") ++hits;
 }
 console.log(`${hits}`);
 switch (b) {

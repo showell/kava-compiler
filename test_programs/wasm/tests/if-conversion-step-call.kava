@@ -5,9 +5,9 @@ let writes: i64 = 0;
 function bumped(answer: boolean): boolean { writes = writes + 1; return answer; }
 function f(): void {
   let x: i64 = 10;
-  if (bumped(true)) x++;
-  if (bumped(false)) x++;
-  if (bumped(true)) x--;
+  if (bumped(true)) ++x;
+  if (bumped(false)) ++x;
+  if (bumped(true)) --x;
   print_line(`${x} ${writes}`);
 }
 f();

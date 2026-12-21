@@ -12,5 +12,5 @@ texts.push("a");
 texts.push("b" + texts[0]);
 console.log(`${texts.length} ${texts[1]}`);
 const numbers = [];
-for (let i = 0; i < 5; i++) numbers.push(i / 2);
+for (let i = 0; i < 5; ++i) numbers.push(i / 2);
 console.log(`${numbers.length} ${numbers[4]}`);

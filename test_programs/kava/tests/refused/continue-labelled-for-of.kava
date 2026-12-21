@@ -3,9 +3,9 @@ let found = 0;
 items: for (const x of [3, 4, 9]) {
   let k = 0;
   while (k < x) {
-    k++;
+    ++k;
     if (k * k === x) continue items;
   }
-  found++;
+  ++found;
 }
 print_line(`${found}`);

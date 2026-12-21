@@ -37,7 +37,7 @@ uses	6	{name="x", index=34, line=6, column=11, role=Bound, code=Ordinary}
 uses	7	{name="from", index=38, line=6, column=20, role=Read, code=Ordinary}
 uses	8	{name="x", index=40, line=6, column=26, role=Read, code=Ordinary}
 uses	9	{name="to", index=42, line=6, column=30, role=Read, code=Ordinary}
-uses	10	{name="x", index=44, line=6, column=34, role=Updated, code=Ordinary}
+uses	10	{name="x", index=45, line=6, column=36, role=Updated, code=Ordinary}
 uses	11	{name="d", index=49, line=7, column=9, role=Bound, code=Ordinary}
 uses	12	{name="px", index=53, line=7, column=18, role=Read, code=Ordinary}
 uses	13	{name="row", index=55, line=7, column=21, role=Read, code=Ordinary}

@@ -71,7 +71,7 @@ function main() {
   print_line(`${a.deposits} ${a.withdrawals} ${a.declined} ${b.deposits} ${b.declined} ${a.open}`);
   const c: Counter = new Counter(7);
   let total: i64 = 0;
-  for (let i: i32 = 0; i < 5; i++) total = (total + c.next()) % 1000003;
+  for (let i: i32 = 0; i < 5; ++i) total = (total + c.next()) % 1000003;
   print_line(`${c.count} ${total}`);
   print_line(`${a === b} ${a === a}`);
 }

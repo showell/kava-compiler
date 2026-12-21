@@ -2,8 +2,8 @@
 // the read tests the length as it is, not as it was when the loop began.
 function shrink(cells, n) {
   let count = 0;
-  for (let i = 0; i < n; i++) {
-    if (cells[i]) count++;
+  for (let i = 0; i < n; ++i) {
+    if (cells[i]) ++count;
     cells.pop();
   }
   return count;

@@ -28,13 +28,13 @@ function at(ps: { x: number, y: number }[], k: i64): { x: number, y: number } {
   let i: i64 = 0;
   for (const p of ps) {
     if (i === k) return p;
-    i++;
+    ++i;
   }
   return { x: 0, y: 0 };
 }
 
 const ps: { x: number, y: number }[] = [];
-for (let i: i32 = 0; i < 11; i++) ps.push(point(toNumber(i), toNumber(i * i)));
+for (let i: i32 = 0; i < 11; ++i) ps.push(point(toNumber(i), toNumber(i * i)));
 print_line(`${ps.length} ${at(ps, 0).x} ${at(ps, 10).y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);

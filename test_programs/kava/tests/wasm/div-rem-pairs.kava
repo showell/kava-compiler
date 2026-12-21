@@ -41,7 +41,7 @@ function crossed(a: i64, b: i64): i64 {
 }
 function walk(n: i64, w: i64): i64 {
   let sum: i64 = 0;
-  for (let i: i64 = -n; i < n; i++) {
+  for (let i: i64 = -n; i < n; ++i) {
     const row: i64 = divTrunc(i, w);
     const column: i64 = i % w;
     sum = sum + row * 1000 + column;

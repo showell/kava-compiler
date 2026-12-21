@@ -18,7 +18,7 @@
 // A number[] of n zeros, for the page to write the stream into.
 function input(n     )               {
 	    let xs           = [];
-	for (let i      = 0; i < n; i++) xs.push(0);
+	for (let i      = 0; i < n; ++i) xs.push(0);
 	return xs;
 }
 
@@ -29,7 +29,7 @@ function polygons_of(stream          )         {
 	while (at < stream.length) {
 		const k      = toI64(stream[at]);
 		const pts           = [];
-		for (let j      = 0; j < k; j++) pts.push(stream[at + 6 + j]);
+		for (let j      = 0; j < k; ++j) pts.push(stream[at + 6 + j]);
 		polys.push(unit_poly(pts, stream[at + 1], stream[at + 2], stream[at + 3], stream[at + 4], toI32(stream[at + 5])));
 		at = at + 6 + k;
 	}
@@ -45,7 +45,7 @@ function buffer(w     , h     )              {
 // count of pixels blended.
 function render(stream          ,       px         , w     , h     )      {
 	const black        = pack(0, 0, 0, 255);
-	for (let i      = 0; i < w * h; i++) px[i] = black;
+	for (let i      = 0; i < w * h; ++i) px[i] = black;
 	return raster(polygons_of(stream), w, h,       px);
 }
 

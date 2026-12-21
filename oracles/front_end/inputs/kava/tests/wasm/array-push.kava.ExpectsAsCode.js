@@ -2,7 +2,7 @@
 // of 4 and on past many doublings, and its items still in place.
 const a           = [];
 print_line(`${a.push(7)} ${a.push(8)}`);
-for (let i      = 0; i < 1000; i++) a.push(toNumber(i) * 0.5);
+for (let i      = 0; i < 1000; ++i) a.push(toNumber(i) * 0.5);
 print_line(`${a.length} ${a[0]} ${a[1]} ${a[2]} ${a[501]} ${a[1001]}`);
 let t         = 0;
 for (const x of a) t = t + x;

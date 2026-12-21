@@ -1,5 +1,5 @@
 0
 1
 2
-kava: i64 overflow: `++` (i64-step-written.kava, line 4, column 31)
+kava: i64 overflow: `++` (i64-step-written.kava, line 4, column 30)
 [exit 1]

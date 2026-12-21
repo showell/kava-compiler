@@ -1,4 +1,4 @@
 9007199254740990
 9007199254740991
-kava: i64 overflow: `++` (i64-step.kava, line 6, column 4)
+kava: i64 overflow: `++` (i64-step.kava, line 6, column 3)
 [exit 1]

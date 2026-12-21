@@ -3,7 +3,7 @@
 function vowels(s) {
   let count = 0;
   for (const c of s) {
-    if (isVowel(c)) count++;
+    if (isVowel(c)) ++count;
   }
   for (const c of "xyz") count += c.length;
   return count;

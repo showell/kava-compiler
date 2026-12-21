@@ -23,7 +23,7 @@ uses	29
 uses	0	{name="s", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=4, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=16, line=4, column=22, role=Read, code=Ordinary}
-uses	3	{name="i", index=20, line=4, column=30, role=Updated, code=Ordinary}
+uses	3	{name="i", index=21, line=4, column=32, role=Updated, code=Ordinary}
 uses	4	{name="s", index=24, line=5, column=3, role=Assigned, code=Ordinary}
 uses	5	{name="s", index=26, line=5, column=7, role=Read, code=Ordinary}
 uses	6	{name="i", index=28, line=5, column=11, role=Read, code=Ordinary}
@@ -32,7 +32,7 @@ uses	8	{name="s", index=33, line=7, column=12, role=Read, code=Ordinary}
 uses	9	{name="t", index=37, line=8, column=5, role=Bound, code=Ordinary}
 uses	10	{name="i", index=46, line=9, column=10, role=Bound, code=Ordinary}
 uses	11	{name="i", index=52, line=9, column=22, role=Read, code=Ordinary}
-uses	12	{name="i", index=56, line=9, column=31, role=Updated, code=Ordinary}
+uses	12	{name="i", index=57, line=9, column=33, role=Updated, code=Ordinary}
 uses	13	{name="t", index=60, line=10, column=3, role=Updated, code=Ordinary}
 uses	14	{name="print_line", index=65, line=12, column=1, role=Read, code=Ordinary}
 uses	15	{name="t", index=68, line=12, column=15, role=Read, code=Ordinary}
@@ -44,7 +44,7 @@ uses	20	{name="u", index=95, line=16, column=3, role=Updated, code=Ordinary}
 uses	21	{name="toNumber", index=97, line=16, column=8, role=Read, code=Ordinary}
 uses	22	{name="n", index=99, line=16, column=17, role=Read, code=Ordinary}
 uses	23	{name="u", index=104, line=17, column=3, role=Updated, code=Ordinary}
-uses	24	{name="n", index=108, line=18, column=3, role=Updated, code=Ordinary}
+uses	24	{name="n", index=109, line=18, column=5, role=Updated, code=Ordinary}
 uses	25	{name="print_line", index=112, line=20, column=1, role=Read, code=Ordinary}
 uses	26	{name="u", index=114, line=20, column=12, role=Read, code=Ordinary}
 uses	27	{name="print_line", index=117, line=21, column=1, role=Read, code=Ordinary}

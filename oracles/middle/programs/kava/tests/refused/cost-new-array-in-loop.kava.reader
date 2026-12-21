@@ -32,13 +32,13 @@ uses	6	{name="i", index=33, line=4, column=12, role=Bound, code=Ordinary}
 uses	7	{name="i", index=39, line=4, column=24, role=Read, code=Ordinary}
 uses	8	{name="xs", index=41, line=4, column=28, role=Read, code=Ordinary}
 uses	9	{name="length", index=43, line=4, column=31, role=Field, code=Ordinary}
-uses	10	{name="i", index=45, line=4, column=39, role=Updated, code=Ordinary}
+uses	10	{name="i", index=46, line=4, column=41, role=Updated, code=Ordinary}
 uses	11	{name="a", index=50, line=5, column=11, role=Bound, code=Ordinary}
 uses	12	{name="Array", index=53, line=5, column=19, role=Read, code=Ordinary}
 uses	13	{name="k", index=55, line=5, column=25, role=Read, code=Ordinary}
 uses	14	{name="a", index=58, line=6, column=5, role=Read, code=Ordinary}
 uses	15	{name="fill", index=60, line=6, column=7, role=Field, code=Ordinary}
-uses	16	{name="c", index=65, line=7, column=5, role=Updated, code=Ordinary}
+uses	16	{name="c", index=66, line=7, column=7, role=Updated, code=Ordinary}
 uses	17	{name="c", index=70, line=9, column=10, role=Read, code=Ordinary}
 uses	18	{name="n", index=76, line=12, column=11, role=Bound, code=Ordinary}
 uses	19	{name="Array", index=81, line=13, column=11, role=Read, code=Ordinary}

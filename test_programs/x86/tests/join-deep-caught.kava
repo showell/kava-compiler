@@ -2,7 +2,7 @@
 // `try` catches; the walks under way are cleared by the throw, so later
 // joins see no stale cycle.
 let a = [];
-for (let i = 0; i < 10000; i++) a = [a];
+for (let i = 0; i < 10000; ++i) a = [a];
 const b = [1];
 b.push(b);
 try { print_line(`${a.join("-").length}`); } catch (e) { print_line(`${e.name} ${e.message}`); }

@@ -2,9 +2,9 @@
 // at the same point, with the same text and place, after the same output.
 function main(): void {
   const items: i64[] = [1, 2, 3];
-  for (let r: i64 = 0; r < 3; r++) {
+  for (let r: i64 = 0; r < 3; ++r) {
     let sum: i64 = 0;
-    for (let i: i64 = 0; i <= r + 1; i++) sum = sum + items[i];
+    for (let i: i64 = 0; i <= r + 1; ++i) sum = sum + items[i];
     print_line(`${r} ${sum}`);
   }
 }

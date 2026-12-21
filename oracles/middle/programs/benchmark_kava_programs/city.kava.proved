@@ -19,7 +19,7 @@ trap	15	62	40	Overflow	i32
 trap	16	68	37	Overflow	i32
 trap	17	69	15	Overflow	i64
 trap	18	77	19	Indexed	-
-trap	19	77	43	Stepped(Increment, Postfix)	i64
+trap	19	77	43	Stepped(Increment, Prefix)	i64
 trap	20	78	16	Overflow	i64
 trap	21	78	45	Overflow	i32
 trap	22	78	34	Kept	i64
@@ -32,9 +32,9 @@ trap	28	93	41	Indexed	-
 trap	29	93	72	Indexed	-
 trap	30	93	66	Indexed	-
 trap	31	93	102	Indexed	-
-trap	32	93	108	Stepped(Increment, Postfix)	i64
+trap	32	93	108	Stepped(Increment, Prefix)	i64
 trap	33	94	29	Indexed	-
-trap	34	94	35	Stepped(Increment, Postfix)	i64
+trap	34	94	35	Stepped(Increment, Prefix)	i64
 trap	35	106	23	Overflow	i64
 trap	36	106	31	Overflow	i64
 trap	37	106	45	Overflow	i64
@@ -44,7 +44,7 @@ trap	40	110	13	Overflow	i64
 trap	41	110	21	Overflow	i64
 trap	42	118	48	Remainder	i32
 trap	43	118	37	Overflow	i32
-trap	44	118	62	Stepped(Increment, Postfix)	i32
+trap	44	118	62	Stepped(Increment, Prefix)	i32
 trap	45	142	7	Compound("+=")	i32
 trap	46	144	7	Compound("+=")	i32
 trap	47	171	16	Missing	-
@@ -54,7 +54,7 @@ trap	50	191	35	Missing	-
 trap	51	191	45	Overflow	i64
 trap	52	192	61	Missing	-
 trap	53	234	33	Overflow	i32
-trap	54	234	39	Stepped(Increment, Postfix)	i32
+trap	54	234	39	Stepped(Increment, Prefix)	i32
 trap	55	235	26	Indexed	-
 trap	56	235	68	Indexed	-
 trap	57	236	31	Indexed	-
@@ -70,10 +70,10 @@ trap	66	251	136	Indexed	-
 trap	67	257	59	Missing	-
 trap	68	257	73	Overflow	i32
 trap	69	271	75	Missing	-
-trap	70	272	5	Stepped(Increment, Postfix)	i32
+trap	70	272	5	Stepped(Increment, Prefix)	i32
 trap	71	273	5	Compound("+=")	i32
 trap	72	276	24	Indexed	-
-trap	73	277	5	Stepped(Increment, Postfix)	i64
+trap	73	277	5	Stepped(Increment, Prefix)	i64
 trap	74	280	5	Compound("+=")	i32
 trap	75	288	52	Indexed	-
 trap	76	288	86	Indexed	-
@@ -82,16 +82,16 @@ trap	78	288	166	Indexed	-
 trap	79	288	201	Indexed	-
 trap	80	288	237	Indexed	-
 trap	81	288	284	Indexed	-
-trap	82	300	46	Stepped(Increment, Postfix)	i64
+trap	82	300	46	Stepped(Increment, Prefix)	i64
 trap	83	300	73	Indexed	-
-trap	84	306	5	Stepped(Increment, Postfix)	i32
+trap	84	306	5	Stepped(Increment, Prefix)	i32
 trap	85	307	70	Missing	-
 trap	86	307	57	Indexed	-
-trap	87	308	10	Stepped(Increment, Postfix)	i32
+trap	87	308	10	Stepped(Increment, Prefix)	i32
 trap	88	310	39	Indexed	-
 trap	89	310	52	Overflow	i32
-trap	90	318	46	Stepped(Increment, Postfix)	i64
-trap	91	328	44	Stepped(Increment, Postfix)	i64
+trap	90	318	46	Stepped(Increment, Prefix)	i64
+trap	91	328	44	Stepped(Increment, Prefix)	i64
 trap	92	328	65	Indexed	-
 trap	93	328	57	Indexed	-
 trap	94	328	82	Indexed	-
@@ -102,20 +102,20 @@ trap	98	334	20	Indexed	-
 trap	99	335	25	Indexed	-
 trap	100	352	26	Converted(i32)	i32
 trap	101	352	24	Overflow	i32
-trap	102	355	35	Stepped(Increment, Postfix)	i32
-trap	103	356	37	Stepped(Increment, Postfix)	i32
+trap	102	355	35	Stepped(Increment, Prefix)	i32
+trap	103	356	37	Stepped(Increment, Prefix)	i32
 trap	104	357	14	Overflow	i32
 trap	105	357	19	Remainder	i32
-trap	106	362	35	Stepped(Increment, Postfix)	i32
-trap	107	363	37	Stepped(Increment, Postfix)	i32
+trap	106	362	35	Stepped(Increment, Prefix)	i32
+trap	107	363	37	Stepped(Increment, Prefix)	i32
 trap	108	365	13	Overflow	i32
 trap	109	365	77	Overflow	i32
 trap	110	365	88	Overflow	i64
 trap	111	366	13	Overflow	i32
 trap	112	366	80	Overflow	i32
 trap	113	366	88	Overflow	i64
-trap	114	374	43	Stepped(Increment, Postfix)	i32
-trap	115	375	37	Stepped(Increment, Postfix)	i32
+trap	114	374	43	Stepped(Increment, Prefix)	i32
+trap	115	375	37	Stepped(Increment, Prefix)	i32
 trap	116	383	28	Overflow	i32
 trap	117	383	39	Overflow	i32
 trap	118	388	53	Missing	-
@@ -126,20 +126,20 @@ trap	122	393	42	Overflow	i32
 trap	123	393	56	Overflow	i32
 trap	124	398	90	Missing	-
 trap	125	404	22	Overflow	i32
-trap	126	406	36	Stepped(Increment, Postfix)	i32
+trap	126	406	36	Stepped(Increment, Prefix)	i32
 trap	127	407	26	Overflow	i32
-trap	128	407	40	Stepped(Increment, Postfix)	i32
+trap	128	407	40	Stepped(Increment, Prefix)	i32
 trap	129	408	17	Indexed	-
 trap	130	409	32	Overflow	i32
 trap	131	409	56	Compound("+=")	i32
 trap	132	409	71	Stored	-
-trap	133	412	36	Stepped(Increment, Postfix)	i32
+trap	133	412	36	Stepped(Increment, Prefix)	i32
 trap	134	412	52	Indexed	-
-trap	135	412	57	Stepped(Increment, Postfix)	i32
+trap	135	412	57	Stepped(Increment, Prefix)	i32
 trap	136	415	48	Indexed	-
-trap	137	415	66	Stepped(Increment, Postfix)	i32
+trap	137	415	66	Stepped(Increment, Prefix)	i32
 trap	138	424	42	Overflow	i32
-trap	139	424	47	Stepped(Increment, Postfix)	i32
+trap	139	424	47	Stepped(Increment, Prefix)	i32
 trap	140	426	33	Remainder	i64
 trap	141	426	26	Indexed	-
 trap	142	426	60	Indexed	-
@@ -147,22 +147,22 @@ trap	143	426	101	Indexed	-
 trap	144	434	52	Missing	-
 trap	145	434	64	Overflow	i32
 trap	146	439	56	Overflow	i32
-trap	147	442	57	Stepped(Increment, Postfix)	i64
+trap	147	442	57	Stepped(Increment, Prefix)	i64
 trap	148	442	89	Indexed	-
 trap	149	442	112	Indexed	-
-trap	150	448	58	Stepped(Increment, Postfix)	i64
+trap	150	448	58	Stepped(Increment, Prefix)	i64
 trap	151	448	92	Indexed	-
 trap	152	448	114	Indexed	-
 trap	153	450	93	Overflow	i64
-trap	154	455	40	Stepped(Increment, Postfix)	i32
-trap	155	468	42	Stepped(Increment, Postfix)	i32
+trap	154	455	40	Stepped(Increment, Prefix)	i32
+trap	155	468	42	Stepped(Increment, Prefix)	i32
 trap	156	469	35	Overflow	i32
-trap	157	470	47	Stepped(Increment, Postfix)	i64
+trap	157	470	47	Stepped(Increment, Prefix)	i64
 trap	158	471	44	Indexed	-
 trap	159	472	41	Indexed	-
 trap	160	473	5	Stored	-
-trap	161	483	38	Stepped(Increment, Postfix)	i32
-trap	162	487	41	Stepped(Increment, Postfix)	i64
+trap	161	483	38	Stepped(Increment, Prefix)	i32
+trap	162	487	41	Stepped(Increment, Prefix)	i64
 trap	163	487	70	Indexed	-
 trap	164	487	84	Indexed	-
 declared-fields	0

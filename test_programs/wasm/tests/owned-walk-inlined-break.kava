@@ -15,7 +15,7 @@ function upTo(lent parts: number[]): number {
 }
 function main(): void {
   let t: number = 0;
-  for (let round: i64 = 0; round < 20000; round++) {
+  for (let round: i64 = 0; round < 20000; ++round) {
     own let ys: R[] = [{ n: 1, parts: [1, 2, 3] }, { n: 2, parts: [2, 5] }];
     for (const y of ys) {
       if (y.n === 1) ys = [{ n: 3, parts: [1] }];

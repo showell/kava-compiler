@@ -6,12 +6,12 @@ function f(xs       )                                {
   const out           = [];
   for (const x of xs) out.push("s");
   for (const k of xs) {
-    for (let i      = 0; i < out.length; i++) {
+    for (let i      = 0; i < out.length; ++i) {
       if (out[i].length < m) out[i] = out[i] + out[i];
     }
   }
   let t      = 0;
-  for (let i      = 0; i < out.length; i++) {
+  for (let i      = 0; i < out.length; ++i) {
     const s         = out[i];
     if (s.includes("z")) t += 1;
   }

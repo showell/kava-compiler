@@ -26,7 +26,7 @@ uses	1	{name="c", index=3, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="c", index=18, line=8, column=11, role=Read, code=Ordinary}
 uses	3	{name="i", index=27, line=10, column=14, role=Bound, code=Ordinary}
 uses	4	{name="i", index=33, line=10, column=26, role=Read, code=Ordinary}
-uses	5	{name="i", index=37, line=10, column=33, role=Updated, code=Ordinary}
+uses	5	{name="i", index=38, line=10, column=35, role=Updated, code=Ordinary}
 uses	6	{name="i", index=43, line=11, column=11, role=Read, code=Ordinary}
 uses	7	{name="g", index=56, line=17, column=10, role=Bound, code=Ordinary}
 uses	8	{name="c", index=58, line=17, column=12, role=Bound, code=Ordinary}

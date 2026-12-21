@@ -6,20 +6,20 @@ function sum(items          )         {
   return t;
 }
 function has(items          , wanted        )          {
-  for (let i      = 0; i < items.length; i++) {
+  for (let i      = 0; i < items.length; ++i) {
     if (items[i] === wanted) return true;
   }
   return false;
 }
 function filled(items          , count     )           {
-  for (let i      = 0; i < count; i++) items.push(toNumber(i));
+  for (let i      = 0; i < count; ++i) items.push(toNumber(i));
   return items;
 }
 function scale(items          , k        )      {
   let i      = 0;
   for (const x of items) {
     items[i] = x * k;
-    i++;
+    ++i;
   }
   return items.length;
 }

@@ -24,10 +24,10 @@ uses	32
 uses	0	{name="total", index=1, line=7, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=12, line=8, column=17, role=Bound, code=Ordinary}
 uses	2	{name="i", index=18, line=8, column=29, role=Read, code=Ordinary}
-uses	3	{name="i", index=22, line=8, column=36, role=Updated, code=Ordinary}
+uses	3	{name="i", index=23, line=8, column=38, role=Updated, code=Ordinary}
 uses	4	{name="j", index=29, line=9, column=12, role=Bound, code=Ordinary}
 uses	5	{name="j", index=35, line=9, column=24, role=Read, code=Ordinary}
-uses	6	{name="j", index=39, line=9, column=31, role=Updated, code=Ordinary}
+uses	6	{name="j", index=40, line=9, column=33, role=Updated, code=Ordinary}
 uses	7	{name="i", index=46, line=10, column=10, role=Read, code=Ordinary}
 uses	8	{name="j", index=48, line=10, column=14, role=Read, code=Ordinary}
 uses	9	{name="i", index=59, line=11, column=9, role=Read, code=Ordinary}
@@ -40,11 +40,11 @@ uses	15	{name="total", index=79, line=15, column=15, role=Read, code=Ordinary}
 uses	16	{name="kept", index=84, line=16, column=5, role=Bound, code=Ordinary}
 uses	17	{name="i", index=93, line=17, column=10, role=Bound, code=Ordinary}
 uses	18	{name="i", index=99, line=17, column=22, role=Read, code=Ordinary}
-uses	19	{name="i", index=103, line=17, column=29, role=Updated, code=Ordinary}
+uses	19	{name="i", index=104, line=17, column=31, role=Updated, code=Ordinary}
 uses	20	{name="skip", index=108, line=18, column=7, role=Bound, code=Ordinary}
 uses	21	{name="j", index=117, line=19, column=12, role=Bound, code=Ordinary}
 uses	22	{name="j", index=123, line=19, column=24, role=Read, code=Ordinary}
-uses	23	{name="j", index=127, line=19, column=31, role=Updated, code=Ordinary}
+uses	23	{name="j", index=128, line=19, column=33, role=Updated, code=Ordinary}
 uses	24	{name="j", index=133, line=20, column=9, role=Read, code=Ordinary}
 uses	25	{name="i", index=135, line=20, column=13, role=Read, code=Ordinary}
 uses	26	{name="skip", index=138, line=21, column=7, role=Assigned, code=Ordinary}

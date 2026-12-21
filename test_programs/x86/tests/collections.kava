@@ -74,7 +74,7 @@ const nested = new Map([
 print_line(`${nested}`);
 print_line(`${{ inside: new Map([["k", new Set([1])]]) }} ${[new Set([[1, 2]])]}`);
 const big = new Map();
-for (let i = 0; i < 12; i++) big.set(`key${i}`, i * i);
+for (let i = 0; i < 12; ++i) big.set(`key${i}`, i * i);
 print_line(`${big}`);
 print_line(`${String(m)} ${s} ${typeof m} ${typeof s}`);
 m.clear();

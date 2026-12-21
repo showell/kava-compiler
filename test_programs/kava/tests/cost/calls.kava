@@ -11,20 +11,20 @@ function isVowel(c: string): boolean {
 function vowels(s: string): i64 cost linear(s.length) {
   let count: i64 = 0;
   for (const c of s) {
-    if (isVowel(c)) count++;
+    if (isVowel(c)) ++count;
   }
   return count;
 }
 
 size vowels(n) {
   let s = "";
-  for (let i = 0; i < n; i++) s += "kava"[i % 4];
+  for (let i = 0; i < n; ++i) s += "kava"[i % 4];
   return [s];
 }
 
 function firstThree(xs: i64[]): i64 cost constant {
   let t: i64 = 0;
-  for (let i: i64 = 0; i < 3; i++) t += xs[i];
+  for (let i: i64 = 0; i < 3; ++i) t += xs[i];
   return t;
 }
 

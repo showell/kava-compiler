@@ -8,8 +8,8 @@
 // under `a.length > i`.
 function proved(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + a[i];
-  for (let i = 0; a.length > i; i++) a[i] = a[i] * 2;
+  for (let i = 0; i < a.length; ++i) s = s + a[i];
+  for (let i = 0; a.length > i; ++i) a[i] = a[i] * 2;
   let t = 0;
   let i = 0;
   while (i < a.length) {
@@ -24,13 +24,13 @@ function proved(a) {
 function popped() {
   const a = [1, 2, 3, 4, 5, 6];
   const out = [];
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     a.pop();
     out.push(a[i]);
   }
   const b = [7, 8, 9, 10];
   const grown = [];
-  for (let i = 0; i < b.length; i++) {
+  for (let i = 0; i < b.length; ++i) {
     if (b.length < 6) b.push(i);
     grown.push(b[i]);
   }
@@ -40,7 +40,7 @@ function popped() {
 // `<=` reads one past the end.
 function through(a) {
   const out = [];
-  for (let i = 0; i <= a.length; i++) out.push(a[i]);
+  for (let i = 0; i <= a.length; ++i) out.push(a[i]);
   return out;
 }
 
@@ -48,14 +48,14 @@ function through(a) {
 // its end.
 function other(a, b) {
   const out = [];
-  for (let i = 0; i < a.length; i++) out.push(b[i]);
+  for (let i = 0; i < a.length; ++i) out.push(b[i]);
   let s = 0;
-  for (let i = 0; i < b.length; i++) s = s + a[i];
+  for (let i = 0; i < b.length; ++i) s = s + a[i];
   return [out, s];
 }
 
 const big = [];
-for (let i = 0; i < 100; i++) big.push((i * 7) % 100);
+for (let i = 0; i < 100; ++i) big.push((i * 7) % 100);
 print_line(`${proved(big)} ${proved([])} ${proved([0.5, -2.5, 3])}`);
 print_line(`${popped()}`);
 print_line(`${through([3, 4, 5])} ${through([])}`);

@@ -32,7 +32,7 @@ function two(n: i32): i32 {
 }
 function loopTwo(n: i32): i32 {
   let t: i32 = 0;
-  for (let i: i32 = 0; i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) {
     const p: { x: i32 } = { x: i };
     const q: { x: i32 } = p;
     q.x = q.x + 1;

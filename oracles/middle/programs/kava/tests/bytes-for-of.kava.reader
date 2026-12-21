@@ -29,7 +29,7 @@ uses	2	{name="flags", index=13, line=6, column=9, role=Bound, code=Ordinary}
 uses	3	{name="i", index=26, line=7, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=32, line=7, column=24, role=Read, code=Ordinary}
 uses	5	{name="n", index=34, line=7, column=28, role=Read, code=Ordinary}
-uses	6	{name="i", index=36, line=7, column=31, role=Updated, code=Ordinary}
+uses	6	{name="i", index=37, line=7, column=33, role=Updated, code=Ordinary}
 uses	7	{name="flags", index=39, line=7, column=36, role=Read, code=Ordinary}
 uses	8	{name="push", index=41, line=7, column=42, role=Field, code=Ordinary}
 uses	9	{name="i", index=43, line=7, column=47, role=Read, code=Ordinary}
@@ -41,7 +41,7 @@ uses	14	{name="count", index=74, line=12, column=7, role=Bound, code=Ordinary}
 uses	15	{name="f", index=83, line=13, column=14, role=Bound, code=Ordinary}
 uses	16	{name="a", index=85, line=13, column=19, role=Read, code=Ordinary}
 uses	17	{name="f", index=90, line=14, column=9, role=Read, code=Ordinary}
-uses	18	{name="count", index=92, line=14, column=12, role=Updated, code=Ordinary}
+uses	18	{name="count", index=93, line=14, column=14, role=Updated, code=Ordinary}
 uses	19	{name="print_line", index=96, line=16, column=3, role=Read, code=Ordinary}
 uses	20	{name="a", index=99, line=16, column=17, role=Read, code=Ordinary}
 uses	21	{name="length", index=101, line=16, column=19, role=Field, code=Ordinary}

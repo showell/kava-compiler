@@ -1,6 +1,6 @@
 kava-proved 1
 traps	3
-trap	0	20	36	Stepped(Increment, Postfix)	i32
+trap	0	20	36	Stepped(Increment, Prefix)	i32
 trap	1	51	46	Overflow	i32
 trap	2	59	43	Overflow	i64
 declared-fields	0

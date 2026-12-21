@@ -11,8 +11,8 @@
 function counted(a) {
   const n = a.length;
   let sum = 0;
-  for (let i = 0; i < n; i++) sum = sum + a[i];
-  for (let i = n - 1; i >= 0; i--) a[i] = a[i] * 2;
+  for (let i = 0; i < n; ++i) sum = sum + a[i];
+  for (let i = n - 1; i >= 0; --i) a[i] = a[i] * 2;
   let up = 0;
   let pre = 0;
   while (up < n) {
@@ -33,8 +33,8 @@ function counted(a) {
 // A grid walked by two counters, its place `r * width + c`.
 function grid(width, height) {
   const cells = [];
-  for (let r = 0; r < height; r++) {
-    for (let c = 0; c < width; c++) cells.push(r * 10 + c);
+  for (let r = 0; r < height; ++r) {
+    for (let c = 0; c < width; ++c) cells.push(r * 10 + c);
   }
   const w = 4;
   let sum = 0;
@@ -86,7 +86,7 @@ function demoted(flag) {
     times = times + 1;
   }
   const fns = [];
-  for (let i = 0; i < 3; i++) fns.push(() => i);
+  for (let i = 0; i < 3; ++i) fns.push(() => i);
   return [half, steps, met * 2, far === 1152921504606846976, fns.map((f) => f())];
 }
 
@@ -95,7 +95,7 @@ function demoted(flag) {
 function edgesOfArrays(words) {
   const a = [1, 2, 3];
   const read = [];
-  for (let i = -1; i <= 3; i++) read.push(a[i]);
+  for (let i = -1; i <= 3; ++i) read.push(a[i]);
   let last = a.length;
   a[last] = 4;
   let j = 0;

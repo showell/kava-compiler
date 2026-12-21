@@ -267,7 +267,7 @@ const FONT_FAULTS: i32[] = [];
 function font_area2(pts: number[]): number {
 	const n: i64 = divTrunc(pts.length, 2);
 	let sum: number = 0;
-	for (let i: i64 = 0; i < n; i++) {
+	for (let i: i64 = 0; i < n; ++i) {
 		const j: i64 = i + 1 === n ? 0 : i + 1;
 		sum += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1];
 	}
@@ -277,7 +277,7 @@ function font_area2(pts: number[]): number {
 // Items `from` to `to` (not included) of `spec`, as their own list.
 function font_points(spec: number[], from: i64, to: i64): number[] {
 	const out: number[] = [];
-	for (let k: i64 = from; k < to; k++) out.push(spec[k]);
+	for (let k: i64 = from; k < to; ++k) out.push(spec[k]);
 	return out;
 }
 
@@ -290,14 +290,14 @@ function font_bridge(outline: number[], hole: number[]): number[] {
 	const m: i64 = divTrunc(hole.length, 2);
 	const flip: boolean = font_area2(outline) > 0 === font_area2(hole) > 0;
 	let lead: i64 = 0;
-	for (let k: i64 = 1; k < m; k++) {
+	for (let k: i64 = 1; k < m; ++k) {
 		if (hole[2 * k] < hole[2 * lead]) lead = k;
 	}
 	const hx: number = hole[2 * lead];
 	const hy: number = hole[2 * lead + 1];
 	let edge: i64 = -1;
 	let cx: number = -Infinity;
-	for (let i: i64 = 0; i < n; i++) {
+	for (let i: i64 = 0; i < n; ++i) {
 		const j: i64 = i + 1 === n ? 0 : i + 1;
 		const ax: number = outline[2 * i];
 		const ay: number = outline[2 * i + 1];
@@ -314,17 +314,17 @@ function font_bridge(outline: number[], hole: number[]): number[] {
 	}
 	const out: number[] = [];
 	if (edge < 0) return out;
-	for (let i: i64 = 0; i <= edge; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = 0; i <= edge; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	out.push(cx);
 	out.push(hy);
-	for (let s: i64 = 0; s <= m; s++) {
+	for (let s: i64 = 0; s <= m; ++s) {
 		const k: i64 = flip ? (lead + m - s % m) % m : (lead + s) % m;
 		out.push(hole[2 * k]);
 		out.push(hole[2 * k + 1]);
 	}
 	out.push(cx);
 	out.push(hy);
-	for (let i: i64 = edge + 1; i < n; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = edge + 1; i < n; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	return out;
 }
 
@@ -354,7 +354,7 @@ function font_glyph(code: i32, spec: number[]): void {
 	let i: i64 = 1;
 	while (i < spec.length) {
 		let end: i64 = i + 1;
-		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) end++;
+		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) ++end;
 		const pts: number[] = font_points(spec, i + 1, end);
 		if ((end - i - 1) % 2 !== 0 || pts.length < 6) FONT_FAULTS.push(code);
 		if (spec[i] === FONT_OUTLINE) {
@@ -449,7 +449,7 @@ font_outlines();
 function font_slot(code: i32): i64 {
 	let c: i32 = code;
 	if (c >= 97 && c <= 122) c = c - 32;
-	for (let s: i64 = 0; s < FONT_CODES.length; s++) {
+	for (let s: i64 = 0; s < FONT_CODES.length; ++s) {
 		if (FONT_CODES[s] === c) return s;
 	}
 	return 0;
@@ -479,10 +479,10 @@ function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, o
 		const at: i64 = FONT_AT[font_slot(c)];
 		const parts: i64 = toI64(FONT_DATA[at + 1]);
 		let p: i64 = at + 2;
-		for (let q: i64 = 0; q < parts; q++) {
+		for (let q: i64 = 0; q < parts; ++q) {
 			const n: i64 = toI64(FONT_DATA[p]);
 			const pts: number[] = [];
-			for (let v: i64 = 0; v < n; v++) {
+			for (let v: i64 = 0; v < n; ++v) {
 				const gx: number = FONT_DATA[p + 1 + 2 * v];
 				const gy: number = FONT_DATA[p + 2 + 2 * v];
 				pts.push(pen + (gx + style.slant * (FONT_CAP - gy)) * k);
@@ -718,10 +718,10 @@ function mesh_cube(): V3[][] {
 }
 function mesh_sphere(around: number, rings: number): V3[][] {
 	const faces: V3[][] = [];
-	for (let ring: number = 0; ring < rings; ring++) {
+	for (let ring: number = 0; ring < rings; ++ring) {
 		const a0: number = Math.PI * ring / rings - Math.PI / 2;
 		const a1: number = Math.PI * (ring + 1) / rings - Math.PI / 2;
-		for (let s: number = 0; s < around; s++) {
+		for (let s: number = 0; s < around; ++s) {
 			const b0: number = 2 * Math.PI * s / around;
 			const b1: number = 2 * Math.PI * (s + 1) / around;
 			const face: V3[] = [];
@@ -749,7 +749,7 @@ function mesh_cylinder(around: number, top: number): V3[][] {
 	const faces: V3[][] = [];
 	const cap_top: V3[] = [];
 	const cap_bottom: V3[] = [];
-	for (let s: number = 0; s < around; s++) {
+	for (let s: number = 0; s < around; ++s) {
 		const b0: number = 2 * Math.PI * s / around;
 		const b1: number = 2 * Math.PI * (s + 1) / around;
 		const x0: number = 0.5 * math_cos(b0);
@@ -856,7 +856,7 @@ function tone(c: number): number {
 const CLIP_MOST: i64 = 64;
 function scratch(n: i64): number[] {
 	const out: number[] = [];
-	for (let i: i64 = 0; i < n; i++) out.push(0);
+	for (let i: i64 = 0; i < n; ++i) out.push(0);
 	return out;
 }
 const VIEW_X: number[] = scratch(CLIP_MOST);
@@ -871,7 +871,7 @@ const CLIP_Z: number[] = scratch(2 * CLIP_MOST);
 // (i, i + 1 mod count) in order, the last closing on the first.
 function clip_near(count: i64): i64 {
 	let m: i64 = 0;
-	for (let i: i64 = 0; i < count; i++) {
+	for (let i: i64 = 0; i < count; ++i) {
 		const j: i64 = i + 1 < count ? i + 1 : 0;
 		const az: number = VIEW_Z[i];
 		const bz: number = VIEW_Z[j];
@@ -879,14 +879,14 @@ function clip_near(count: i64): i64 {
 			CLIP_X[m] = VIEW_X[i];
 			CLIP_Y[m] = VIEW_Y[i];
 			CLIP_Z[m] = az;
-			m++;
+			++m;
 		}
 		if ((az >= NEAR) !== (bz >= NEAR)) {
 			const s: number = (NEAR - az) / (bz - az);
 			CLIP_X[m] = VIEW_X[i] + (VIEW_X[j] - VIEW_X[i]) * s;
 			CLIP_Y[m] = VIEW_Y[i] + (VIEW_Y[j] - VIEW_Y[i]) * s;
 			CLIP_Z[m] = NEAR;
-			m++;
+			++m;
 		}
 	}
 	return m;
@@ -898,7 +898,7 @@ function emit_polygon(cam: Cam, world: V3[], colour: Rgb, alpha: number, add: i3
 	let count: i64 = 0;
 	for (const w of world) {
 		view_point(cam, count, w.x, w.y, w.z);
-		count++;
+		++count;
 	}
 	emit_view(cam, count, colour, alpha, add, layer, out);
 }
@@ -922,7 +922,7 @@ function view_point(cam: Cam, k: i64, x: number, y: number, z: number): void {
 // scene's hot loop can paint a face with no list of its points.
 function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
 	let depth: number = 0;
-	for (let k: i64 = 0; k < count; k++) depth += VIEW_Z[k];
+	for (let k: i64 = 0; k < count; ++k) depth += VIEW_Z[k];
 	const n: number = toNumber(count);
 	const clipped: i64 = clip_near(count);
 	if (clipped < 3) return;
@@ -931,7 +931,7 @@ function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, l
 	let off_right: boolean = true;
 	let off_top: boolean = true;
 	let off_bottom: boolean = true;
-	for (let c: i64 = 0; c < clipped; c++) {
+	for (let c: i64 = 0; c < clipped; ++c) {
 		const sx: number = cam.width / 2 + CLIP_X[c] * cam.focal / CLIP_Z[c];
 		const sy: number = cam.height / 2 - CLIP_Y[c] * cam.focal / CLIP_Z[c];
 		pts.push(sx);
@@ -991,7 +991,7 @@ function merge_pass(layers: i32[], depths: number[], order: i64[], spare: i64[],
 	let hi: i64 = 2 * width < n ? 2 * width : n;
 	let i: i64 = lo;
 	let j: i64 = mid;
-	for (let k: i64 = 0; k < n; k++) {
+	for (let k: i64 = 0; k < n; ++k) {
 		if (k === hi) {
 			lo = hi;
 			mid = lo + width < n ? lo + width : n;
@@ -1001,10 +1001,10 @@ function merge_pass(layers: i32[], depths: number[], order: i64[], spare: i64[],
 		}
 		if (j >= hi || (i < mid && painted_ahead(layers, depths, order[i], order[j]))) {
 			spare[k] = order[i];
-			i++;
+			++i;
 		} else {
 			spare[k] = order[j];
-			j++;
+			++j;
 		}
 	}
 }
@@ -1016,7 +1016,7 @@ size merge_pass(n) {
 	const depths = [];
 	const order = [];
 	const spare = [];
-	for (let i = 0; i < n; i++) {
+	for (let i = 0; i < n; ++i) {
 		layers.push(2);
 		depths.push((i * 7919) % n);
 		order.push(i);
@@ -1043,24 +1043,24 @@ function painter_sort(polys: Polygon[]): Polygon[] cost linearithmic(polys.lengt
 		depths.push(p.depth);
 		order.push(n);
 		spare.push(n);
-		n++;
+		++n;
 	}
 	// Runs of `width`, merged pairwise from `order` into `spare` and copied
 	// back, the width doubling: log n passes of n steps each.
 	for (let width: i64 = 1; width < n; width = width * 2) {
 		merge_pass(layers, depths, order, spare, width, n);
-		for (let k: i64 = 0; k < n; k++) order[k] = spare[k];
+		for (let k: i64 = 0; k < n; ++k) order[k] = spare[k];
 	}
 	// Each polygon's place: the inverse of `order`.
 	const place: i64[] = [];
-	for (let k: i64 = 0; k < n; k++) place.push(0);
-	for (let k: i64 = 0; k < n; k++) place[order[k]] = k;
+	for (let k: i64 = 0; k < n; ++k) place.push(0);
+	for (let k: i64 = 0; k < n; ++k) place[order[k]] = k;
 	const out: Polygon[] = [];
 	for (const p of polys) out.push(p);
 	let at: i64 = 0;
 	for (const p of polys) {
 		out[place[at]] = p;
-		at++;
+		++at;
 	}
 	return out;
 }
@@ -1069,7 +1069,7 @@ function painter_sort(polys: Polygon[]): Polygon[] cost linearithmic(polys.lengt
 // sort has work to do.
 size painter_sort(n) {
 	const polys = [];
-	for (let i = 0; i < n; i++) polys.push({ pts: [], r: 0, g: 0, b: 0, a: 1, add: 0, layer: i % 2, depth: (i * 7919) % n });
+	for (let i = 0; i < n; ++i) polys.push({ pts: [], r: 0, g: 0, b: 0, a: 1, add: 0, layer: i % 2, depth: (i * 7919) % n });
 	return [polys];
 }
 // kava/lib/sky.kava: the sky behind a scene, in bands from above the
@@ -1086,7 +1086,7 @@ function emit_sky(cam: Cam, out: Polygon[]): void {
 	const horizon: number = cam.height / 2 - far.y * cam.focal / far.z;
 	const top: number = Math.min(-1, horizon - 700);
 	const count: number = 24;
-	for (let i: number = 0; i < count; i++) {
+	for (let i: number = 0; i < count; ++i) {
 		const y0: number = top + (horizon + 8 - top) * i / count;
 		const y1: number = top + (horizon + 8 - top) * (i + 1) / count;
 		const c: Rgb = sky_colour_at((i + 0.5) / count);
@@ -1279,7 +1279,7 @@ function emit_draw(cam: Cam, draw: Draw, light: Light, out: Polygon[]): void {
 		for (const pt of face.pts) {
 			rotate_to(pt.x * s.x, pt.y * s.y, pt.z * s.z, q, at.x, at.y, at.z);
 			view_point(cam, count, TURNED[0], TURNED[1], TURNED[2]);
-			count++;
+			++count;
 		}
 		const n: V3 = vec3_normalize(vec3(nx, ny, nz));
 		emit_view(cam, count, shade(draw.tint, draw.glow, n, vec3(mx, my, mz), light, cam.eye), 1, 0, draw.layer, out);
@@ -1464,7 +1464,7 @@ function play(): Play {
 	let i: i32 = 0;
 	for (const p of s.players) {
 		p.index = i;
-		i++;
+		++i;
 		if (p.does.heads_it) s.scorer = p.name;
 		if (p.does.dives) s.keeper = p.name;
 		if (p.does.kicks) s.taker = p.name;
@@ -1522,7 +1522,7 @@ function lined_up(s: Play): void {
 			p.jog.push(x + dir.x * run);
 			p.jog.push(z + dir.z * run);
 		}
-		i++;
+		++i;
 	}
 }
 
@@ -1548,7 +1548,7 @@ function timeline(S: Play, t: number): Timeline {
 // How far through a stinger the broadcast is at `wall` seconds into its
 // cycle (0 to 1), or -1 when none is playing.
 function stinger_at(S: Play, wall: number): number {
-	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); ++n) {
 		const cut: number = S.live_length + n * S.replay_length;
 		const u: number = (wall - cut) / S.stinger + 0.5;
 		if (u >= 0 && u <= 1) return u;
@@ -1567,7 +1567,7 @@ const STING_COVERED: number = 0.46;
 function sting_x(s: number, k: number, width: number): number { return -k + (width + 2 * k) * smootherstep(s); }
 function emit_stinger(u: number, width: number, height: number, out: Polygon[]): void {
 	const k: number = 0.45 * height;
-	for (let i: i64 = 0; i < 3; i++) {
+	for (let i: i64 = 0; i < 3; ++i) {
 		const front: number = sting_x((u - 0.07 * toNumber(i)) / 0.32, k, width);
 		const back: number = sting_x((u - 0.54 - 0.07 * toNumber(3 - 1 - i)) / 0.32, k, width);
 		if (front - back < 0.5) continue;
@@ -1582,12 +1582,12 @@ function emit_stinger(u: number, width: number, height: number, out: Polygon[]):
 	const spin: number = 9 * u;
 	const disc: number[] = [];
 	const patch: number[] = [];
-	for (let j: number = 0; j < 16; j++) {
+	for (let j: number = 0; j < 16; ++j) {
 		const a: number = spin + 2 * Math.PI * j / 16;
 		disc.push(cx + r * math_cos(a));
 		disc.push(cy + r * math_sin(a));
 	}
-	for (let m: number = 0; m < 5; m++) {
+	for (let m: number = 0; m < 5; ++m) {
 		const b: number = spin + 2 * Math.PI * m / 5;
 		patch.push(cx + 0.42 * r * math_cos(b));
 		patch.push(cy + 0.42 * r * math_sin(b));
@@ -1611,7 +1611,7 @@ function gfx_text(codes: i32[], x: number, y: number, size: number, slant: numbe
 // A round dot, twelve-sided.
 function gfx_dot(cx: number, cy: number, radius: number, r: number, g: number, b: number, a: number, out: Polygon[]): void {
 	const pts: number[] = [];
-	for (let j: number = 0; j < 12; j++) {
+	for (let j: number = 0; j < 12; ++j) {
 		const angle: number = 2 * Math.PI * j / 12;
 		pts.push(cx + radius * math_cos(angle));
 		pts.push(cy + radius * math_sin(angle));
@@ -1780,7 +1780,7 @@ function emit_graphics(S: Play, t: number, out: Polygon[]): void {
 		if (going < 1) {
 			const ls: number = 1 + Math.min(GOAL_LS - 1, Math.floor(since_banner / S.announce.grow * (GOAL_LS - 1)));
 			const goal: i32[] = [71, 79, 65];
-			for (let i: number = 0; i < ls; i++) goal.push(76);
+			for (let i: number = 0; i < ls; ++i) goal.push(76);
 			if (since_banner >= S.announce.grow) goal.push(33);
 			emit_goal(goal, Math.min(1, since_banner / 0.1) * (1 - going), out);
 		}
@@ -1860,7 +1860,7 @@ function emit_pen(S: Play, cam: Cam, t: number, out: Polygon[]): void {
 		const at: V3 = player_pos(S, who, s);
 		if (n % 2 === 0) emit_line(cam, vec3(last.x, 0.03, last.z), vec3(at.x, 0.03, at.z), 4, PEN_YELLOW, 0.9 * ink, LAYER_SHADOW, out);
 		last = at;
-		n++;
+		++n;
 	}
 	const here: V3 = player_pos(S, who, t);
 	const marker: V3 = player_pos(S, player_named(S, P.lost), t);
@@ -1874,7 +1874,7 @@ function emit_pen(S: Play, cam: Cam, t: number, out: Polygon[]): void {
 	}
 }
 function pen_ring(cam: Cam, at: V3, radius: number, colour: Rgb, alpha: number, out: Polygon[]): void {
-	for (let k: number = 0; k < 20; k++) {
+	for (let k: number = 0; k < 20; ++k) {
 		const a: number = 2 * Math.PI * k / 20;
 		const b: number = 2 * Math.PI * (k + 1) / 20;
 		emit_line(cam, vec3(at.x + radius * math_cos(a), 0.03, at.z + radius * math_sin(a)),
@@ -1921,7 +1921,7 @@ function path_at(keys: number[], t: number): V3 {
 	if (t <= keys[0]) return vec3(keys[1], 0, keys[2]);
 	if (t >= keys[3 * (n - 1)]) return vec3(keys[3 * (n - 1) + 1], 0, keys[3 * (n - 1) + 2]);
 	let i: i64 = 0;
-	while (keys[3 * (i + 1)] < t) i++;
+	while (keys[3 * (i + 1)] < t) ++i;
 	const a: i64 = 3 * i;
 	const b: i64 = 3 * (i + 1);
 	const h: number = keys[b] - keys[a];
@@ -1998,7 +1998,7 @@ function gait_table(S: Play, p: Player): number[] {
 	const out: number[] = [0];
 	let last: V3 = player_pos(S, p, S.start);
 	let phase: number = 0;
-	for (let k: number = 1; S.start + k * GAIT_STEP <= S.loop + GAIT_STEP; k++) {
+	for (let k: number = 1; S.start + k * GAIT_STEP <= S.loop + GAIT_STEP; ++k) {
 		const now: V3 = player_pos(S, p, S.start + k * GAIT_STEP);
 		const dist: number = Math.sqrt((now.x - last.x) * (now.x - last.x) + (now.z - last.z) * (now.z - last.z));
 		phase += dist / gait_stride(dist / GAIT_STEP);
@@ -2079,7 +2079,7 @@ const KICK_KEYS: number[] = [0, -0.1, 0.09, -0.15, 0.35, -0.08, 0.45, -0.5, 0.61
 function keyed(keys: number[], u: number): V3 {
 	const count: i64 = divTrunc(keys.length, 4);
 	if (u <= keys[0]) return vec3(keys[1], keys[2], keys[3]);
-	for (let i: i64 = 0; i < count - 1; i++) {
+	for (let i: i64 = 0; i < count - 1; ++i) {
 		const a: i64 = 4 * i;
 		const b: i64 = 4 * (i + 1);
 		if (u <= keys[b]) {
@@ -2366,7 +2366,7 @@ function colour_at(list: Rgb[], k: i64): Rgb {
 	let i: i64 = 0;
 	for (const c of list) {
 		if (i === k) return c;
-		i++;
+		++i;
 	}
 	return BLACK;
 }
@@ -2545,7 +2545,7 @@ function camera_at(S: Play, t: number, width: number, height: number): Cam {
 	let fov: number = 0.46 + (WIDE_FIELD - 0.46) * out;
 	if (t > S.kick_at) {
 		let chase: V3 = vec3(0, 0, 0);
-		for (let k: number = 0; k < 5; k++) chase = vec3_add(chase, vec3_scale(ball_at(S, Math.min(t, S.goal_at + 0.3) - 0.07 * k), 0.2));
+		for (let k: number = 0; k < 5; ++k) chase = vec3_add(chase, vec3_scale(ball_at(S, Math.min(t, S.goal_at + 0.3) - 0.07 * k), 0.2));
 		const flight: number = clamp01((t - S.kick_at) / (S.header_at - S.kick_at));
 		const zoom: number = smootherstep(flight);
 		const mouth: V3 = vec3_lerp(S.contact, S.aim_at, 0.45);
@@ -2626,8 +2626,8 @@ function pitch_ground(cam: Cam, out: Polygon[]): void {
 	zs.push(300);
 	// Behind the goal line past the end stand, where the camera looks down.
 	flat_quad(cam, 28, -300, 300, -7, 0, RUN_OFF, LAYER_GROUND, out);
-	for (let i: i64 = 0; i < xs.length - 1; i++) {
-		for (let j: i64 = 0; j < zs.length - 1; j++) {
+	for (let i: i64 = 0; i < xs.length - 1; ++i) {
+		for (let j: i64 = 0; j < zs.length - 1; ++j) {
 			const inside: boolean = xs[i] >= -34 && xs[i + 1] <= 34 && zs[j] >= 0;
 			const tint: Rgb = inside ? (j % 2 === 0 ? GRASS_A : GRASS_B) : RUN_OFF;
 			flat_quad(cam, xs[i], zs[j], xs[i + 1], zs[j + 1], 0, tint, LAYER_GROUND, out);
@@ -2645,7 +2645,7 @@ function chalk_line(cam: Cam, ax: number, az: number, bx: number, bz: number, ou
 	emit_polygon(cam, world, shade(CHALK, BLACK, UP_AXIS, vec3(ax, 0, az), LIGHT, cam.eye), 1, 0, LAYER_LINES, out);
 }
 function chalk_arc(cam: Cam, cx: number, cz: number, r: number, from: number, to: number, pieces: number, out: Polygon[]): void {
-	for (let i: number = 0; i < pieces; i++) {
+	for (let i: number = 0; i < pieces; ++i) {
 		const a: number = from + (to - from) * i / pieces;
 		const b: number = from + (to - from) * (i + 1) / pieces;
 		chalk_line(cam, cx + r * math_cos(a), cz + r * math_sin(a), cx + r * math_cos(b), cz + r * math_sin(b), out);
@@ -2687,11 +2687,11 @@ function still_draws(): Draw[] {
 	out.push(draw_rod(CYLINDER, vec3(-GOAL_HALF - 0.06, GOAL_HIGH, 0), vec3(GOAL_HALF + 0.06, GOAL_HIGH, 0), 0.12, POST_WHITE));
 	out.push(draw_rod(LIMB, vec3(-GOAL_HALF, 0.02, -2.0), vec3(GOAL_HALF, 0.02, -2.0), 0.04, NET_GREY));
 	out.push(draw_rod(LIMB, vec3(34, 0, 0), vec3(34, 1.5, 0), 0.04, rgb(0.8, 0.7, 0.05)));
-	for (let b: i64 = 0; b < 9; b++) {
+	for (let b: i64 = 0; b < 9; ++b) {
 		const x0: number = -36 + 8 * toNumber(b);
 		out.push(draw_block(vec3(x0 + 4, 0.45, -4.5), vec3(7.9, 0.9, 0.12), colour_at(BOARD_COLOURS, b % BOARD_COLOURS.length)));
 	}
-	for (let c: i64 = 0; c < 6; c++) {
+	for (let c: i64 = 0; c < 6; ++c) {
 		out.push(draw_block(vec3(-37.5, 0.45, 2 + 8 * toNumber(c)), vec3(0.12, 0.9, 7.9), colour_at(BOARD_COLOURS, (c + 2) % BOARD_COLOURS.length)));
 	}
 	return out;
@@ -2748,8 +2748,8 @@ const NET_WHITE: Rgb = rgb(0.8, 0.8, 0.8);
 // would be read as an array of arrays, which is refused), the same points.
 function emit_net(S: Play, cam: Cam, t: number, ball: V3, out: Polygon[]): void {
 	const bulge: number = 0.4 * eased_window(t, { from: S.goal_at + 0.05, to: S.goal_at + 0.7, fade_in: 0.12, fade_out: 0.7 });
-	for (let i2: number = 0; i2 <= NET_ACROSS; i2++) {
-		for (let j2: number = 0; j2 <= NET_DOWN; j2++) {
+	for (let i2: number = 0; i2 <= NET_ACROSS; ++i2) {
+		for (let j2: number = 0; j2 <= NET_DOWN; ++j2) {
 			const here: V3 = net_point(i2 / NET_ACROSS, j2 / NET_DOWN, ball, bulge);
 			if (i2 < NET_ACROSS) emit_line(cam, here, net_point((i2 + 1) / NET_ACROSS, j2 / NET_DOWN, ball, bulge), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
 			if (j2 < NET_DOWN) emit_line(cam, here, net_point(i2 / NET_ACROSS, (j2 + 1) / NET_DOWN, ball, bulge), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
@@ -2758,7 +2758,7 @@ function emit_net(S: Play, cam: Cam, t: number, ball: V3, out: Polygon[]): void 
 	// The side nets: uprights back from the post, rows out to the profile.
 	for (let side: number = -1; side <= 1; side += 2) {
 		const x: number = side * GOAL_HALF;
-		for (let k: number = 1; k <= 3; k++) {
+		for (let k: number = 1; k <= 3; ++k) {
 			const z: number = -0.5 * k;
 			const top: number = z >= -1 ? GOAL_HIGH + (2.25 - GOAL_HIGH) * -z : 2.25 * (z + 2);
 			emit_line(cam, vec3(x, 0, z), vec3(x, top, z), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
@@ -2776,7 +2776,7 @@ function emit_blob(cam: Cam, at: V3, height: number, radius: number, out: Polygo
 	const cz: number = at.z - SUN_DIR.z / SUN_DIR.y * 0.5 * lift;
 	const r: number = radius * (1 + 0.15 * lift);
 	const world: V3[] = [];
-	for (let k: number = 0; k < 10; k++) {
+	for (let k: number = 0; k < 10; ++k) {
 		const a: number = 2 * Math.PI * k / 10;
 		world.push(vec3(cx + r * math_cos(a), 0.015, cz + 0.8 * r * math_sin(a)));
 	}
@@ -2811,7 +2811,7 @@ function emit_stand(S: Play, cam: Cam, t: number, o: V3, along: V3, out_dir: V3,
 	const piece: number = 10;
 	for (let a: number = 0; a < length; a += piece) {
 		const b: number = Math.min(length, a + piece);
-		for (let k: number = 0; k < TIERS; k++) {
+		for (let k: number = 0; k < TIERS; ++k) {
 			const y0: number = k === 0 ? 0 : 1.3 + 0.7 * (k - 1);
 			const y1: number = 1.3 + 0.7 * k;
 			emit_face(cam, stand_point(o, along, out_dir, a, k, y0), stand_point(o, along, out_dir, b, k, y0),
@@ -2837,10 +2837,10 @@ function emit_stand(S: Play, cam: Cam, t: number, o: V3, along: V3, out_dir: V3,
 	const lit: Rgb[] = [];
 	for (const colour of CROWD_COLOURS) lit.push(shade(colour, BLACK, facing, middle, LIGHT, cam.eye));
 	let n: i32 = 0;
-	for (let k2: number = 0; k2 < TIERS; k2++) {
+	for (let k2: number = 0; k2 < TIERS; ++k2) {
 		const y: number = 1.3 + 0.7 * k2;
 		for (let c: number = 0.2; c + 1.7 < length; c += 2) {
-			n++;
+			++n;
 			const h: number = hash01(seed + n);
 			const which: i64 = toI64(Math.floor(h * toNumber(CROWD_COLOURS.length)));
 			const hop: number = ROC_FANS[which] ? cheer * 0.3 * Math.max(0, math_sin(11 * t + 7 * h)) : 0;
@@ -2863,7 +2863,7 @@ const FLAG_WHITE: Rgb = rgb(0.85, 0.85, 0.85);
 function emit_fan_flags(S: Play, cam: Cam, t: number, out: Polygon[]): void {
 	const up: number = smoothstep((t - S.goal_at - 0.6) / 0.8);
 	if (up <= 0) return;
-	for (let i: i64 = 0; 2 * i < FAN_FLAGS.length; i++) {
+	for (let i: i64 = 0; 2 * i < FAN_FLAGS.length; ++i) {
 		const x: number = FAN_FLAGS[2 * i];
 		const tier: number = FAN_FLAGS[2 * i + 1];
 		const z: number = -7 - tier - 0.5;
@@ -2907,7 +2907,7 @@ function frame(t: number): Polygon[] {
 // the navy, before the cut, so kava_scene.kava's `draw` refills its held
 // picture there and the frames after the cut only copy it back.
 function stinger_hold(S: Play, wall: number): number {
-	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); ++n) {
 		const cut: number = S.live_length + n * S.replay_length;
 		const u: number = (wall - cut) / S.stinger + 0.5;
 		if (u >= 0 && u <= 1) return u < STING_COVERED ? cut - 0.5 * S.stinger : cut + 0.5 * S.stinger;
@@ -3061,7 +3061,7 @@ function edge_setup(pts: number[]): Sub[] {
 			ax = bx;
 			ay = s;
 		}
-		k++;
+		++k;
 	}
 	if (k >= 2) made = edge_push(own made, ax, ay, first_x, first_y);
 	return made;
@@ -3111,11 +3111,11 @@ function row_crossings(edges: Sub[], yc: Sub, inout xs: Sub[], inout ws: i32[]):
 			while (at > 0 && xs[at - 1] > x) {
 				xs[at] = xs[at - 1];
 				ws[at] = ws[at - 1];
-				at--;
+				--at;
 			}
 			xs[at] = x;
 			ws[at] = w;
-			m++;
+			++m;
 		}
 	}
 	return m;
@@ -3170,10 +3170,10 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
 	const row: i64 = y * w;
 	if (add !== 1 && alpha === 255) {
 		const solid: Pixel = pack(r, g, b, 255);
-		for (let x: i64 = from; x < to; x++) px[row + x] = solid;
+		for (let x: i64 = from; x < to; ++x) px[row + x] = solid;
 		return to - from;
 	}
-	for (let x: i64 = from; x < to; x++) {
+	for (let x: i64 = from; x < to; ++x) {
 		const d: Pixel = px[row + x];
 		const dr: Byte = d & 255;
 		const dg: Byte = (d >> 8) & 255;
@@ -3223,11 +3223,11 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	let filled: i64 = 0;
 	own let xs: Sub[] = [];
 	own let ws: i32[] = [];
-	for (let y: i64 = y0; y < y1; y++) {
+	for (let y: i64 = y0; y < y1; ++y) {
 		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF, inout xs, inout ws);
 		let winding: i32 = 0;
 		let from: Sub = 0;
-		for (let c: i64 = 0; c < m; c++) {
+		for (let c: i64 = 0; c < m; ++c) {
 			const x: Sub = xs[c];
 			if (c > 0 && winding !== 0) {
 				// The span clipped to the row: `span_fill` requires it.
@@ -3256,7 +3256,7 @@ function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
 function raster_black(w: i64, h: i64): own Pixel[] {
 	own let px: Pixel[] = [];
 	const black: Pixel = pack(0, 0, 0, 255);
-	for (let i: i64 = 0; i < w * h; i++) px.push(black);
+	for (let i: i64 = 0; i < w * h; ++i) px.push(black);
 	return px;
 }
 
@@ -3295,7 +3295,7 @@ function hex_digit(d: i64): string {
 function hex8(h: i64): string {
 	let s: string = "";
 	let v: i64 = h;
-	for (let k: i32 = 0; k < 8; k++) {
+	for (let k: i32 = 0; k < 8; ++k) {
 		s = hex_digit(v % 16) + s;
 		v = divTrunc(v, 16);
 	}
@@ -3318,7 +3318,7 @@ function hand_cases(): string[] {
 	out.push(hashed("triangle", [unit_poly([0, 0, 8, 0, 0, 8], 255, 255, 255, 1, 0)], 16, 16));
 	out.push(hashed("shared edge", [unit_poly([0, 0, 8, 0, 0, 8], 100, 100, 100, 1, 1), unit_poly([8, 0, 8, 8, 0, 8], 100, 100, 100, 1, 1)], 16, 16));
 	const four: Poly[] = [];
-	for (let k: i32 = 0; k < 4; k++) {
+	for (let k: i32 = 0; k < 4; ++k) {
 		four.push(unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 200, 100, 50, 0.5, 1));
 		const n: string = k === 0 ? "once" : k === 1 ? "twice" : k === 2 ? "three times" : "four times";
 		out.push(hashed("additive " + n, four, 4, 4));
@@ -3368,7 +3368,7 @@ const SLICES: number = 3;
 // The scene the stinger at `wall` holds once the navy covers the screen,
 // while it still holds its first (corner.kava's `stinger_hold`), or -1.
 function stinger_next(S: Play, wall: number): number {
-	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); ++n) {
 		const cut: number = S.live_length + n * S.replay_length;
 		const u: number = (wall - cut) / S.stinger + 0.5;
 		if (u >= 0 && u < STING_COVERED) return cut + 0.5 * S.stinger;
@@ -3382,7 +3382,7 @@ function stinger_next(S: Play, wall: number): number {
 function fill_next(hold: number, share: number, n: i64, w: i64, h: i64): void {
 	if (NEXT_AT[0] !== hold || NEXT_AT[1] !== toNumber(n)) {
 		const black: Pixel = pack(0, 0, 0, 255);
-		for (let i: i64 = 0; i < n; i++) NEXT[i] = black;
+		for (let i: i64 = 0; i < n; ++i) NEXT[i] = black;
 		NEXT_AT[0] = hold;
 		NEXT_AT[1] = toNumber(n);
 		NEXT_AT[2] = 0;
@@ -3396,7 +3396,7 @@ function fill_next(hold: number, share: number, n: i64, w: i64, h: i64): void {
 	let k: number = 0;
 	for (const p of scene) {
 		if (k >= from && k < upto) part.push(p);
-		k++;
+		++k;
 	}
 	NEXT_AT[2] = share;
 	raster(part, w, h, inout NEXT);
@@ -3416,7 +3416,7 @@ function draw(t: number, inout px: Pixel[], w: i64, h: i64): i64 {
 	const wall: number = timeline(THE_PLAY, t).wall;
 	const hold: number = stinger_hold(THE_PLAY, wall);
 	if (hold >= 0 && HELD_AT[0] === hold && HELD_AT[1] === toNumber(n)) {
-		for (let i: i64 = 0; i < n; i++) px[i] = HELD[i];
+		for (let i: i64 = 0; i < n; ++i) px[i] = HELD[i];
 		const next: number = stinger_next(THE_PLAY, wall);
 		const reached: number = Math.floor(SLICES * (stinger_at(THE_PLAY, wall) - SLICE_FROM) / (SLICE_TO - SLICE_FROM));
 		const share: number = reached >= SLICES ? 1 : reached / SLICES;
@@ -3425,7 +3425,7 @@ function draw(t: number, inout px: Pixel[], w: i64, h: i64): i64 {
 	}
 	if (hold >= 0 && NEXT_AT[0] === hold && NEXT_AT[1] === toNumber(n)) {
 		fill_next(hold, 1, n, w, h);
-		for (let i: i64 = 0; i < n; i++) {
+		for (let i: i64 = 0; i < n; ++i) {
 			HELD[i] = NEXT[i];
 			px[i] = NEXT[i];
 		}
@@ -3434,10 +3434,10 @@ function draw(t: number, inout px: Pixel[], w: i64, h: i64): i64 {
 		return raster(frame_over(t), w, h, inout px);
 	}
 	const black: Pixel = pack(0, 0, 0, 255);
-	for (let i: i64 = 0; i < n; i++) px[i] = black;
+	for (let i: i64 = 0; i < n; ++i) px[i] = black;
 	if (hold < 0) return raster(frame(t), w, h, inout px);
 	const filled: i64 = raster(frame_scene(hold), w, h, inout px);
-	for (let i: i64 = 0; i < n; i++) HELD[i] = px[i];
+	for (let i: i64 = 0; i < n; ++i) HELD[i] = px[i];
 	HELD_AT[0] = hold;
 	HELD_AT[1] = toNumber(n);
 	return filled + raster(frame_over(t), w, h, inout px);

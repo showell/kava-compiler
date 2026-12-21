@@ -6,8 +6,8 @@ body_wraps	0
 uses	7
 uses	0	{name="o", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=9, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="o", index=14, line=5, column=1, role=Read, code=Ordinary}
-uses	3	{name="missing", index=16, line=5, column=3, role=FieldWritten, code=Ordinary}
+uses	2	{name="o", index=15, line=5, column=3, role=Updated, code=Ordinary}
+uses	3	{name="missing", index=17, line=5, column=5, role=Field, code=Ordinary}
 uses	4	{name="print_line", index=19, line=6, column=1, role=Read, code=Ordinary}
 uses	5	{name="o", index=22, line=6, column=15, role=Read, code=Ordinary}
 uses	6	{name="missing", index=24, line=6, column=17, role=Field, code=Ordinary}

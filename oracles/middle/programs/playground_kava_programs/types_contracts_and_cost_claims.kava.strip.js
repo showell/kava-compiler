@@ -17,11 +17,11 @@ function rows(words, width)
     // the loop makes `rows` quadratic, not the linear it claims.
     if (!seen.has(w)) {
       seen.add(w);
-      distinct++;
+      ++distinct;
     }
   }
   let count = 0;
-  for (let left = distinct; left > 0; left -= width) count++;
+  for (let left = distinct; left > 0; left -= width) ++count;
   return count;
 }
 

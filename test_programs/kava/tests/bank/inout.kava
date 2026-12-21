@@ -84,7 +84,7 @@ function withdrawn(inout accounts: Account[], payer: i64, amount: i64): boolean 
   let k: i64 = 0;
   for (const account of accounts) {
     if (k === payer) return account.withdraw(amount);
-    k++;
+    ++k;
   }
   return false;
 }
@@ -93,7 +93,7 @@ function deposit(inout accounts: Account[], payee: i64, amount: i64): void {
   let k: i64 = 0;
   for (const account of accounts) {
     if (k === payee) account.deposit(amount);
-    k++;
+    ++k;
   }
 }
 

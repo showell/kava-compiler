@@ -11,13 +11,13 @@ function walked(places, program) {
 
 function counted(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + Math.sqrt(a[i]) + Math.min(a[i], 3) + Math.trunc(a[i] / 3);
+  for (let i = 0; i < a.length; ++i) s = s + Math.sqrt(a[i]) + Math.min(a[i], 3) + Math.trunc(a[i] / 3);
   return s;
 }
 
 function shadowedParameter(Math, a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + Math.floor(a[i]);
+  for (let i = 0; i < a.length; ++i) s = s + Math.floor(a[i]);
   return s;
 }
 
@@ -30,7 +30,7 @@ function shadowedLocal(a) {
   };
   const b = a;
   let s = 0;
-  for (let i = 0; i < b.length; i++) s = s + Math.floor(b[i]);
+  for (let i = 0; i < b.length; ++i) s = s + Math.floor(b[i]);
   return s;
 }
 

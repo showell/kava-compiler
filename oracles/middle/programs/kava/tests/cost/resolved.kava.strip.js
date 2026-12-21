@@ -18,7 +18,7 @@ function stashed(xs) {
   note(xs);
   const fs = [1];
   let s = 0;
-  for (let i = 0; i < alias.length; i++) s += weigh(fs[0]) + keep.length + m.size;
+  for (let i = 0; i < alias.length; ++i) s += weigh(fs[0]) + keep.length + m.size;
   return s + firsts[0];
   function note(a) {
     lengths.push(a.length);

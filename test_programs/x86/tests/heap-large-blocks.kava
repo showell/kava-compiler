@@ -4,13 +4,13 @@
 // after them, so the heap walk that x86/programs.shale runs at the exit
 // meets large blocks between pages of small ones.
 const small = [];
-for (let i = 0; i < 100; i++) small.push("s" + i);
+for (let i = 0; i < 100; ++i) small.push("s" + i);
 const big = [];
-for (let i = 0; i < 10000; i++) big.push(i * 2);
+for (let i = 0; i < 10000; ++i) big.push(i * 2);
 const text = "abcdefgh".repeat(5000);
 const huge = "x".repeat(300000);
 const after = [];
-for (let i = 0; i < 100; i++) after.push({ i, name: "a" + i });
+for (let i = 0; i < 100; ++i) after.push({ i, name: "a" + i });
 let sum = 0;
 for (const n of big) sum += n;
 print_line(`${small.length} ${small[99]} ${big.length} ${sum}`);

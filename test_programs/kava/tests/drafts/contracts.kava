@@ -16,7 +16,7 @@ function sumTo(n: i32): i32 requires n >= 0 ensures result === n * (n + 1) / 2 {
   let i = 0;
   while (i <= n) invariant total === i * (i - 1) / 2 {
     total += i;
-    i++;
+    ++i;
   }
   return total;
 }
@@ -50,7 +50,7 @@ function countEvens(xs: number[]): number cost linear(xs.length) {
   let evens = 0;
   ghost let seen = 0;
   for (const x of xs) cost constant {
-    if (x % 2 === 0) evens++;
+    if (x % 2 === 0) ++evens;
     ghost seen++;
   }
   ghost {

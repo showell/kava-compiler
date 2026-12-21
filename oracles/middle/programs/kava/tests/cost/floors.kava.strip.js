@@ -6,9 +6,9 @@
 function remainder(cells, width) {
   let count = 0;
   const cell_count = cells.length;
-  for (let i = 0; i < cell_count; i++) {
+  for (let i = 0; i < cell_count; ++i) {
     const left = i % width;
-    for (let right = left + 1; right < width; right++) count++;
+    for (let right = left + 1; right < width; ++right) ++count;
   }
   return count;
 }
@@ -22,7 +22,7 @@ function remainder(cells, width) {
 
 function required(xs, k) {
   let count = 0;
-  for (let j = k + 1; j < xs.length; j++) count++;
+  for (let j = k + 1; j < xs.length; ++j) ++count;
   return count;
 }
 
@@ -33,9 +33,9 @@ function required(xs, k) {
 function held(xs) {
   let count = 0;
   const n = xs.length;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const left = i;
-    for (let j = left; j < n; j++) count++;
+    for (let j = left; j < n; ++j) ++count;
   }
   return count;
 }
@@ -47,9 +47,9 @@ function held(xs) {
 function divisor(cells, width) {
   let count = 0;
   const cell_count = cells.length;
-  for (let i = 0; i < cell_count; i++) {
+  for (let i = 0; i < cell_count; ++i) {
     const left = i % (0 - width);
-    for (let right = left + 1; right < width; right++) count++;
+    for (let right = left + 1; right < width; ++right) ++count;
   }
   return count;
 }
@@ -64,7 +64,7 @@ function divisor(cells, width) {
 function fraction(n, x, w) {
   let count = 0;
   const start = x % w;
-  for (let j = start; j < n; j++) count++;
+  for (let j = start; j < n; ++j) ++count;
   return count;
 }
 
@@ -76,7 +76,7 @@ function chained(n) {
   let count = 0;
   const b = 1;
   const a = b + 1;
-  for (let j = a; j < n; j++) count++;
+  for (let j = a; j < n; ++j) ++count;
   return count;
 }
 
@@ -87,7 +87,7 @@ function chained(n) {
 function stepped(n) {
   let count = 0;
   for (let i = 0; i < n; i += 2) {
-    for (let j = i; j < n; j++) count++;
+    for (let j = i; j < n; ++j) ++count;
   }
   return count;
 }
@@ -99,7 +99,7 @@ function stepped(n) {
 function down(n) {
   let count = 0;
   const low = n % 3;
-  for (let i = n; i > low; i--) count++;
+  for (let i = n; i > low; --i) ++count;
   return count;
 }
 

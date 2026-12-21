@@ -5,7 +5,7 @@ let n = 0;
 let units = 0;
 let out = "";
 for (const ch of "aé€😀z") {
-  n++;
+  ++n;
   units += ch.length;
   out = out + "[" + ch + "]";
 }

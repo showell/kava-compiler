@@ -32,5 +32,5 @@ const edge: i64 = 9007199254740991;
 print_line(`${rests(edge)} ${rests(-edge)} ${quotients(edge)} ${quotients(-edge)}`);
 const places: i64[] = [4, 1];
 let total: i64 = 0;
-for (let bits: i64 = -64; bits < 64; bits++) total = (total * 3) % 1000003 + machine(bits, places);
+for (let bits: i64 = -64; bits < 64; ++bits) total = (total * 3) % 1000003 + machine(bits, places);
 print_line(`${total}`);

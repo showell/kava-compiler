@@ -6,11 +6,11 @@
 // once, so the free lists and the bump pages both serve it.
 let total = 0;
 const keep = [];
-for (let round = 0; round < 3; round++) {
-  for (let n = 0; n < 13; n++) {
+for (let round = 0; round < 3; ++round) {
+  for (let n = 0; n < 13; ++n) {
     const size = 1 << n;
     const a = [];
-    for (let i = 0; i < size; i++) a.push(i);
+    for (let i = 0; i < size; ++i) a.push(i);
     total += a.length + a[size - 1];
     const text = "y".repeat(size * 8);
     total += text.length;
@@ -19,7 +19,7 @@ for (let round = 0; round < 3; round++) {
       keep.push(text);
     }
   }
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < 400; ++i) {
     const o = { i, j: i + 1 };
     const pair = [i, o];
     const four = [i, i, i, i];

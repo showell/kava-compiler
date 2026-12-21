@@ -3,7 +3,7 @@
 // ReadOffList) and prints what node prints, the pop of an empty array too.
 function grown(n) {
   const flags = [true];
-  for (let i = 0; i < n; i++) flags.push(i % 3 === 0);
+  for (let i = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
 function main() {

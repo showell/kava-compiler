@@ -51,7 +51,7 @@ for (const v of all) {
 
 // A method's name a class has, called on a string that meets an instance.
 const pick = (i) => (i % 2 === 0 ? "pad" : new Loud(i));
-for (let i = 0; i < 4; i++) print_line(`[${pick(i).padEnd(6, "-")}]`);
+for (let i = 0; i < 4; ++i) print_line(`[${pick(i).padEnd(6, "-")}]`);
 
 // The words of a newsletter, as the city race takes them apart.
 const words = "Hello, World. The city; writes in!".split(" ");

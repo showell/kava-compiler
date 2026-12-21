@@ -2,7 +2,7 @@
 // read outside the array traps (LANGUAGE.md, "Index reads"). The campfire
 // port's `pts[3 * i + k]` motivated them (canvas/campfire/FRICTION.md).
 function scale(items: number[], k: number): number[] {
-  for (let i: i32 = 0; i < items.length; i++) items[i] = items[i] * k;
+  for (let i: i32 = 0; i < items.length; ++i) items[i] = items[i] * k;
   return items;
 }
 function both(flags: boolean[]): boolean {

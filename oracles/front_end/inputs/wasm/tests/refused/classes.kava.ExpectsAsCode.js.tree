@@ -870,9 +870,9 @@ n	337	1	Update
 n	338	1	ToName
 a	339	1	i
 a	339	2	Local	0	0
-a	339	3	74	31
+a	339	3	74	33
 a	338	2	Increment
-a	338	3	Postfix
+a	338	3	Prefix
 a	338	4	74	31
 n	326	body	Expression
 n	340	1	Assign

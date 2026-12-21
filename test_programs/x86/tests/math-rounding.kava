@@ -39,7 +39,7 @@ print_line(`${Math.floor(first([-2.5, "x"]))} ${Math.ceil(first([2.5, "x"]))} ${
 
 // The Nibble machine's line read from its program, a quotient floored.
 let lines = 0;
-for (let bits = 0; bits < 4096; bits++) {
+for (let bits = 0; bits < 4096; ++bits) {
   lines = lines + (Math.floor(bits / 1024) % 4) + Math.floor(bits / 4096) + Math.ceil(bits / 64) % 4;
 }
 print_line(`${lines}`);

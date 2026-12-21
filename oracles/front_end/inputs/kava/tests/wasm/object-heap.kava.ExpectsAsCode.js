@@ -9,7 +9,7 @@ function point(i     )                             {
 
 print_line("before");
 let sum      = 0;
-for (let i      = 0; i < 400000; i++) {
+for (let i      = 0; i < 400000; ++i) {
   const p                             = point(i);
   sum = sum + p.x + p.y + p.z;
 }

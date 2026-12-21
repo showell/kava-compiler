@@ -7,7 +7,7 @@
 // hashed first, and keys of every length from 0 to 40 must find themselves,
 // so the word's place past every rounding of the length is held.
 const names = [];
-for (let i = 0; i < 40; i++) names.push("acct-" + i);
+for (let i = 0; i < 40; ++i) names.push("acct-" + i);
 
 function ways(i) {
   const n = "acct-" + i;
@@ -31,7 +31,7 @@ const s = new Set();
 const o = {};
 // Half the keys go in by their literal-like form, half by a slice, so a hash
 // first worked out on either kind is the one the other finds.
-for (let i = 0; i < names.length; i++) {
+for (let i = 0; i < names.length; ++i) {
   const k = i % 2 === 0 ? names[i] : ways(i)[3];
   m.set(k, i);
   s.add(k);
@@ -42,11 +42,11 @@ console.log(`${m.size} ${s.size} ${Object.keys(o).length}`);
 let found = 0;
 let missed = 0;
 let sum = 0;
-for (let round = 0; round < 3; round++) {
-  for (let i = 0; i < names.length; i++) {
+for (let round = 0; round < 3; ++round) {
+  for (let i = 0; i < names.length; ++i) {
     for (const k of ways(i)) {
-      if (m.get(k) === i && s.has(k) && o[k] === i * 10) found++;
-      else missed++;
+      if (m.get(k) === i && s.has(k) && o[k] === i * 10) ++found;
+      else ++missed;
       sum += m.get(k) + o[k];
     }
   }
@@ -55,9 +55,9 @@ console.log(`${found} ${missed} ${sum}`);
 
 // Keys never put in are missing, whatever their hash words hold.
 let absent = 0;
-for (let i = 40; i < 60; i++) {
+for (let i = 40; i < 60; ++i) {
   for (const k of ways(i)) {
-    if (!m.has(k) && !s.has(k) && o[k] === undefined) absent++;
+    if (!m.has(k) && !s.has(k) && o[k] === undefined) ++absent;
   }
 }
 console.log(`${absent}`);
@@ -66,15 +66,15 @@ console.log(`${absent}`);
 const lengths = new Map();
 const byLength = {};
 let text = "";
-for (let n = 0; n <= 40; n++) {
+for (let n = 0; n <= 40; ++n) {
   lengths.set(text, n);
   byLength[text] = n;
   text += String.fromCharCode(97 + (n % 26));
 }
 let right = 0;
-for (let n = 0; n <= 40; n++) {
+for (let n = 0; n <= 40; ++n) {
   const copy = ("<" + text + ">").slice(1, 1 + n);
-  if (lengths.get(copy) === n && byLength[copy] === n) right++;
+  if (lengths.get(copy) === n && byLength[copy] === n) ++right;
 }
 console.log(`${lengths.size} ${right} ${lengths.get("")} ${byLength[""]}`);
 
@@ -85,12 +85,12 @@ console.log(`${letters.get("o")} ${letters.get("ox".slice(0, 1))} ${letters.get(
 
 // Numbers made strings, as keys.
 const counts = {};
-for (let i = 0; i < 500; i++) {
+for (let i = 0; i < 500; ++i) {
   const k = String(i % 37);
   counts[k] = (counts[k] || 0) + 1;
 }
 let total = 0;
-for (let j = 0; j < 37; j++) total += counts["" + j] + counts[String(j)];
+for (let j = 0; j < 37; ++j) total += counts["" + j] + counts[String(j)];
 console.log(`${Object.keys(counts).length} ${total} ${counts["36"]} ${counts[String(3 * 12)]}`);
 
 // Repeats and pads of the same bytes.
@@ -103,10 +103,10 @@ console.log(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pad
 // hashes are worked out before it runs (ObjectTable's `key_hash`): each
 // must find the other, in an object of many keys.
 const fields = {};
-for (let i = 0; i < 20; i++) fields["k" + i] = i;
+for (let i = 0; i < 20; ++i) fields["k" + i] = i;
 fields.k20 = 20;
 fields["k" + "21"] = 21;
 console.log(`${fields.k0} ${fields.k3} ${fields.k17} ${fields.k19} ${fields.k21}`);
 let back = 0;
-for (let i = 0; i <= 21; i++) back += fields[("<k" + i).slice(1, ("<k" + i).length)];
+for (let i = 0; i <= 21; ++i) back += fields[("<k" + i).slice(1, ("<k" + i).length)];
 console.log(`${back} ${fields["k2" + "0"]} ${fields.k22}`);

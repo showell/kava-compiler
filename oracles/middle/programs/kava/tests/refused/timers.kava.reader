@@ -22,7 +22,7 @@ uses	3	{name="main", index=17, line=8, column=10, role=Bound, code=Ordinary}
 uses	4	{name="hour", index=24, line=9, column=7, role=Bound, code=Ordinary}
 uses	5	{name="clock", index=31, line=10, column=9, role=Bound, code=Ordinary}
 uses	6	{name="setInterval", index=33, line=10, column=17, role=Read, code=Ordinary}
-uses	7	{name="hour", index=39, line=11, column=5, role=Updated, code=Ordinary}
+uses	7	{name="hour", index=40, line=11, column=7, role=Updated, code=Ordinary}
 uses	8	{name="print_line", index=42, line=12, column=5, role=Read, code=Ordinary}
 uses	9	{name="hour", index=45, line=12, column=19, role=Read, code=Ordinary}
 uses	10	{name="lit", index=47, line=12, column=31, role=Read, code=Ordinary}

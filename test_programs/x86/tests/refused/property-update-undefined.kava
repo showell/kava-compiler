@@ -2,5 +2,5 @@
 // `o.k++` of a property the object lacks: node makes it NaN.
 const o = { n: 1 };
 print_line("before");
-o.missing++;
+++o.missing;
 print_line(`${o.missing}`);

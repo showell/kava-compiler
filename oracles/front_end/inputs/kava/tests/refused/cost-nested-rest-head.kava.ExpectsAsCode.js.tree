@@ -40,9 +40,9 @@ n	18	1	Update
 n	19	1	ToName
 a	20	1	t
 a	20	2	Local	1	1
-a	20	3	4	33
+a	20	3	4	35
 a	19	2	Increment
-a	19	3	Postfix
+a	19	3	Prefix
 a	19	4	4	33
 a	12	capture	CapturesNothing
 a	12	at	4	14

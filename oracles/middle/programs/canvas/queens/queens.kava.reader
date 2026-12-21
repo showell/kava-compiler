@@ -1394,7 +1394,7 @@ uses	55	{name="row", index=1172, line=110, column=90, role=Read, code=Clausal}
 uses	56	{name="below", index=1178, line=111, column=11, role=Bound, code=Ordinary}
 uses	57	{name="below", index=1184, line=111, column=27, role=Read, code=Ordinary}
 uses	58	{name="row", index=1186, line=111, column=35, role=Read, code=Ordinary}
-uses	59	{name="below", index=1188, line=111, column=40, role=Updated, code=Ordinary}
+uses	59	{name="below", index=1189, line=111, column=42, role=Updated, code=Ordinary}
 uses	60	{name="other", index=1193, line=112, column=9, role=Bound, code=Ordinary}
 uses	61	{name="cols", index=1197, line=112, column=22, role=Read, code=Ordinary}
 uses	62	{name="below", index=1199, line=112, column=27, role=Read, code=Ordinary}
@@ -1419,7 +1419,7 @@ uses	80	{name="col", index=1271, line=121, column=11, role=Bound, code=Ordinary}
 uses	81	{name="from", index=1275, line=121, column=22, role=Read, code=Ordinary}
 uses	82	{name="col", index=1277, line=121, column=28, role=Read, code=Ordinary}
 uses	83	{name="n", index=1279, line=121, column=34, role=Read, code=Ordinary}
-uses	84	{name="col", index=1281, line=121, column=37, role=Updated, code=Ordinary}
+uses	84	{name="col", index=1282, line=121, column=39, role=Updated, code=Ordinary}
 uses	85	{name="is_safe", index=1287, line=122, column=7, role=Read, code=Ordinary}
 uses	86	{name="cols", index=1289, line=122, column=15, role=Read, code=Ordinary}
 uses	87	{name="row", index=1291, line=122, column=21, role=Read, code=Ordinary}
@@ -1430,7 +1430,7 @@ uses	91	{name="cols", index=1312, line=131, column=8, role=Bound, code=Ordinary}
 uses	92	{name="i", index=1320, line=132, column=11, role=Bound, code=Ordinary}
 uses	93	{name="i", index=1324, line=132, column=18, role=Read, code=Ordinary}
 uses	94	{name="n", index=1326, line=132, column=22, role=Read, code=Ordinary}
-uses	95	{name="i", index=1328, line=132, column=25, role=Updated, code=Ordinary}
+uses	95	{name="i", index=1329, line=132, column=27, role=Updated, code=Ordinary}
 uses	96	{name="cols", index=1331, line=132, column=30, role=Read, code=Ordinary}
 uses	97	{name="push", index=1333, line=132, column=35, role=Field, code=Ordinary}
 uses	98	{name="n", index=1338, line=132, column=45, role=Read, code=Ordinary}
@@ -1442,7 +1442,7 @@ uses	103	{name="cols", index=1358, line=140, column=8, role=Bound, code=Ordinary
 uses	104	{name="i", index=1366, line=141, column=11, role=Bound, code=Ordinary}
 uses	105	{name="i", index=1370, line=141, column=18, role=Read, code=Ordinary}
 uses	106	{name="n", index=1372, line=141, column=22, role=Read, code=Ordinary}
-uses	107	{name="i", index=1374, line=141, column=25, role=Updated, code=Ordinary}
+uses	107	{name="i", index=1375, line=141, column=27, role=Updated, code=Ordinary}
 uses	108	{name="cols", index=1377, line=141, column=30, role=Read, code=Ordinary}
 uses	109	{name="push", index=1379, line=141, column=35, role=Field, code=Ordinary}
 uses	110	{name="i", index=1381, line=141, column=40, role=Read, code=Ordinary}
@@ -1465,7 +1465,7 @@ uses	126	{name="out", index=1457, line=155, column=8, role=Bound, code=Ordinary}
 uses	127	{name="i", index=1469, line=156, column=11, role=Bound, code=Ordinary}
 uses	128	{name="i", index=1475, line=156, column=23, role=Read, code=Ordinary}
 uses	129	{name="count", index=1477, line=156, column=27, role=Read, code=Ordinary}
-uses	130	{name="i", index=1479, line=156, column=34, role=Updated, code=Ordinary}
+uses	130	{name="i", index=1480, line=156, column=36, role=Updated, code=Ordinary}
 uses	131	{name="out", index=1482, line=156, column=39, role=Read, code=Ordinary}
 uses	132	{name="push", index=1484, line=156, column=43, role=Field, code=Ordinary}
 uses	133	{name="xs", index=1486, line=156, column=48, role=Read, code=Ordinary}
@@ -1543,7 +1543,7 @@ uses	204	{name="board", index=1800, line=199, column=29, role=Read, code=Ordinar
 uses	205	{name="length", index=1802, line=199, column=35, role=Field, code=Ordinary}
 uses	206	{name="height", index=1807, line=204, column=7, role=Read, code=Ordinary}
 uses	207	{name="n", index=1809, line=204, column=17, role=Read, code=Ordinary}
-uses	208	{name="found", index=1812, line=205, column=4, role=Updated, code=Ordinary}
+uses	208	{name="found", index=1813, line=205, column=6, role=Updated, code=Ordinary}
 uses	209	{name="events", index=1815, line=206, column=4, role=Read, code=Ordinary}
 uses	210	{name="push", index=1817, line=206, column=11, role=Field, code=Ordinary}
 uses	211	{name="noted", index=1819, line=206, column=16, role=Read, code=Ordinary}
@@ -1685,13 +1685,13 @@ uses	346	{name="out", index=2436, line=279, column=8, role=Bound, code=Ordinary}
 uses	347	{name="i", index=2448, line=280, column=11, role=Bound, code=Ordinary}
 uses	348	{name="i", index=2454, line=280, column=23, role=Read, code=Ordinary}
 uses	349	{name="n", index=2456, line=280, column=27, role=Read, code=Ordinary}
-uses	350	{name="i", index=2458, line=280, column=30, role=Updated, code=Ordinary}
+uses	350	{name="i", index=2459, line=280, column=32, role=Updated, code=Ordinary}
 uses	351	{name="out", index=2461, line=280, column=35, role=Read, code=Ordinary}
 uses	352	{name="push", index=2463, line=280, column=39, role=Field, code=Ordinary}
 uses	353	{name="row", index=2472, line=281, column=11, role=Bound, code=Ordinary}
 uses	354	{name="row", index=2478, line=281, column=25, role=Read, code=Ordinary}
 uses	355	{name="n", index=2480, line=281, column=31, role=Read, code=Ordinary}
-uses	356	{name="row", index=2482, line=281, column=34, role=Updated, code=Ordinary}
+uses	356	{name="row", index=2483, line=281, column=36, role=Updated, code=Ordinary}
 uses	357	{name="sq", index=2487, line=282, column=9, role=Bound, code=Ordinary}
 uses	358	{name="turn_square", index=2493, line=282, column=21, role=Read, code=Ordinary}
 uses	359	{name="k", index=2495, line=282, column=33, role=Read, code=Ordinary}
@@ -1710,7 +1710,7 @@ uses	371	{name="i", index=2546, line=289, column=11, role=Bound, code=Ordinary}
 uses	372	{name="i", index=2552, line=289, column=23, role=Read, code=Ordinary}
 uses	373	{name="a", index=2554, line=289, column=27, role=Read, code=Ordinary}
 uses	374	{name="length", index=2556, line=289, column=29, role=Field, code=Ordinary}
-uses	375	{name="i", index=2558, line=289, column=37, role=Updated, code=Ordinary}
+uses	375	{name="i", index=2559, line=289, column=39, role=Updated, code=Ordinary}
 uses	376	{name="a", index=2564, line=290, column=7, role=Read, code=Ordinary}
 uses	377	{name="i", index=2566, line=290, column=9, role=Read, code=Ordinary}
 uses	378	{name="b", index=2569, line=290, column=16, role=Read, code=Ordinary}
@@ -1724,7 +1724,7 @@ uses	385	{name="solutions", index=2614, line=298, column=21, role=Read, code=Ord
 uses	386	{name="i", index=2619, line=299, column=7, role=Read, code=Ordinary}
 uses	387	{name="k", index=2621, line=299, column=13, role=Read, code=Ordinary}
 uses	388	{name="cols", index=2624, line=299, column=23, role=Read, code=Ordinary}
-uses	389	{name="i", index=2626, line=300, column=3, role=Updated, code=Ordinary}
+uses	389	{name="i", index=2627, line=300, column=5, role=Updated, code=Ordinary}
 uses	390	{name="families", index=2636, line=305, column=10, role=Bound, code=Ordinary}
 uses	391	{name="solutions", index=2638, line=305, column=19, role=Bound, code=Ordinary}
 uses	392	{name="n", index=2646, line=305, column=39, role=Bound, code=Ordinary}
@@ -1734,7 +1734,7 @@ uses	395	{name="i", index=2675, line=308, column=11, role=Bound, code=Ordinary}
 uses	396	{name="i", index=2681, line=308, column=23, role=Read, code=Ordinary}
 uses	397	{name="solutions", index=2683, line=308, column=27, role=Read, code=Ordinary}
 uses	398	{name="length", index=2685, line=308, column=37, role=Field, code=Ordinary}
-uses	399	{name="i", index=2687, line=308, column=45, role=Updated, code=Ordinary}
+uses	399	{name="i", index=2688, line=308, column=47, role=Updated, code=Ordinary}
 uses	400	{name="found_earlier", index=2692, line=309, column=7, role=Bound, code=Ordinary}
 uses	401	{name="found_turn", index=2700, line=310, column=7, role=Bound, code=Ordinary}
 uses	402	{name="mine", index=2707, line=311, column=9, role=Bound, code=Ordinary}
@@ -1745,7 +1745,7 @@ uses	406	{name="j", index=2723, line=312, column=12, role=Bound, code=Ordinary}
 uses	407	{name="j", index=2729, line=312, column=24, role=Read, code=Ordinary}
 uses	408	{name="i", index=2731, line=312, column=28, role=Read, code=Ordinary}
 uses	409	{name="found_earlier", index=2733, line=312, column=33, role=Read, code=Ordinary}
-uses	410	{name="j", index=2737, line=312, column=52, role=Updated, code=Ordinary}
+uses	410	{name="j", index=2738, line=312, column=54, role=Updated, code=Ordinary}
 uses	411	{name="out", index=2743, line=313, column=8, role=Read, code=Ordinary}
 uses	412	{name="j", index=2745, line=313, column=12, role=Read, code=Ordinary}
 uses	413	{name="earlier", index=2748, line=313, column=15, role=Field, code=Ordinary}
@@ -1756,7 +1756,7 @@ uses	417	{name="j", index=2765, line=314, column=55, role=Read, code=Ordinary}
 uses	418	{name="k", index=2771, line=315, column=13, role=Bound, code=Ordinary}
 uses	419	{name="k", index=2777, line=315, column=25, role=Read, code=Ordinary}
 uses	420	{name="found_earlier", index=2781, line=315, column=34, role=Read, code=Ordinary}
-uses	421	{name="k", index=2785, line=315, column=53, role=Updated, code=Ordinary}
+uses	421	{name="k", index=2786, line=315, column=55, role=Updated, code=Ordinary}
 uses	422	{name="same_cols", index=2791, line=316, column=9, role=Read, code=Ordinary}
 uses	423	{name="turn_solution", index=2793, line=316, column=19, role=Read, code=Ordinary}
 uses	424	{name="k", index=2795, line=316, column=33, role=Read, code=Ordinary}
@@ -1768,7 +1768,7 @@ uses	429	{name="j", index=2808, line=317, column=22, role=Read, code=Ordinary}
 uses	430	{name="found_turn", index=2810, line=318, column=6, role=Assigned, code=Ordinary}
 uses	431	{name="k", index=2812, line=318, column=19, role=Read, code=Ordinary}
 uses	432	{name="found_earlier", index=2819, line=322, column=7, role=Read, code=Ordinary}
-uses	433	{name="count", index=2824, line=323, column=4, role=Updated, code=Ordinary}
+uses	433	{name="count", index=2825, line=323, column=6, role=Updated, code=Ordinary}
 uses	434	{name="out", index=2827, line=324, column=4, role=Read, code=Ordinary}
 uses	435	{name="push", index=2829, line=324, column=8, role=Field, code=Ordinary}
 uses	436	{name="count", index=2834, line=324, column=23, role=Read, code=Ordinary}
@@ -1900,7 +1900,7 @@ uses	561	{name="resumed", index=3406, line=378, column=25, role=Read, code=Ordin
 uses	562	{name="k", index=3410, line=378, column=40, role=Read, code=Ordinary}
 uses	563	{name="resumed", index=3414, line=378, column=57, role=Assigned, code=Ordinary}
 uses	564	{name="at", index=3416, line=378, column=67, role=Read, code=Ordinary}
-uses	565	{name="at", index=3418, line=379, column=3, role=Updated, code=Ordinary}
+uses	565	{name="at", index=3419, line=379, column=5, role=Updated, code=Ordinary}
 uses	566	{name="pace", index=3423, line=381, column=8, role=Bound, code=Ordinary}
 uses	567	{name="S", index=3427, line=381, column=21, role=Read, code=Ordinary}
 uses	568	{name="pace", index=3429, line=381, column=23, role=Field, code=Ordinary}
@@ -1954,19 +1954,19 @@ uses	615	{name="pace", index=3634, line=399, column=49, role=Read, code=Ordinary
 uses	616	{name="snap_from", index=3636, line=399, column=54, role=Field, code=Ordinary}
 uses	617	{name="e", index=3640, line=400, column=7, role=Read, code=Ordinary}
 uses	618	{name="kind", index=3642, line=400, column=9, role=Field, code=Ordinary}
-uses	619	{name="solved", index=3646, line=400, column=30, role=Updated, code=Ordinary}
+uses	619	{name="solved", index=3647, line=400, column=32, role=Updated, code=Ordinary}
 uses	620	{name="e", index=3651, line=401, column=7, role=Read, code=Ordinary}
 uses	621	{name="kind", index=3653, line=401, column=9, role=Field, code=Ordinary}
 uses	622	{name="e", index=3657, line=401, column=31, role=Read, code=Ordinary}
 uses	623	{name="kind", index=3659, line=401, column=33, role=Field, code=Ordinary}
-uses	624	{name="backs", index=3663, line=401, column=52, role=Updated, code=Ordinary}
+uses	624	{name="backs", index=3664, line=401, column=54, role=Updated, code=Ordinary}
 uses	625	{name="e", index=3668, line=402, column=7, role=Read, code=Ordinary}
 uses	626	{name="kind", index=3670, line=402, column=9, role=Field, code=Ordinary}
-uses	627	{name="dead", index=3674, line=402, column=27, role=Updated, code=Ordinary}
+uses	627	{name="dead", index=3675, line=402, column=29, role=Updated, code=Ordinary}
 uses	628	{name="snap", index=3679, line=403, column=7, role=Read, code=Ordinary}
 uses	629	{name="e", index=3681, line=403, column=15, role=Read, code=Ordinary}
 uses	630	{name="kind", index=3683, line=403, column=17, role=Field, code=Ordinary}
-uses	631	{name="i", index=3688, line=404, column=4, role=Updated, code=Ordinary}
+uses	631	{name="i", index=3689, line=404, column=6, role=Updated, code=Ordinary}
 uses	632	{name="dur", index=3695, line=407, column=7, role=Bound, code=Ordinary}
 uses	633	{name="Math", index=3699, line=407, column=21, role=Read, code=Ordinary}
 uses	634	{name="max", index=3701, line=407, column=26, role=Field, code=Ordinary}
@@ -2053,7 +2053,7 @@ uses	714	{name="push", index=3904, line=423, column=10, role=Field, code=Ordinar
 uses	715	{name="clock", index=3906, line=423, column=15, role=Read, code=Ordinary}
 uses	716	{name="clock", index=3909, line=424, column=3, role=Updated, code=Ordinary}
 uses	717	{name="dur", index=3911, line=424, column=12, role=Read, code=Ordinary}
-uses	718	{name="i", index=3913, line=425, column=3, role=Updated, code=Ordinary}
+uses	718	{name="i", index=3914, line=425, column=5, role=Updated, code=Ordinary}
 uses	719	{name="last", index=3918, line=427, column=8, role=Bound, code=Ordinary}
 uses	720	{name="event_numbered", index=3922, line=427, column=22, role=Read, code=Ordinary}
 uses	721	{name="events", index=3924, line=427, column=37, role=Read, code=Ordinary}
@@ -2109,7 +2109,7 @@ uses	770	{name="events", index=4086, line=440, column=18, role=Read, code=Ordina
 uses	771	{name="i", index=4091, line=441, column=7, role=Read, code=Ordinary}
 uses	772	{name="k", index=4093, line=441, column=13, role=Read, code=Ordinary}
 uses	773	{name="e", index=4096, line=441, column=23, role=Read, code=Ordinary}
-uses	774	{name="i", index=4098, line=442, column=3, role=Updated, code=Ordinary}
+uses	774	{name="i", index=4099, line=442, column=5, role=Updated, code=Ordinary}
 uses	775	{name="timed_of", index=4103, line=444, column=9, role=Read, code=Ordinary}
 uses	776	{name="beat_event", index=4105, line=444, column=18, role=Read, code=Ordinary}
 uses	777	{name="n", index=4136, line=448, column=21, role=Bound, code=Ordinary}
@@ -2117,7 +2117,7 @@ uses	778	{name="events", index=4140, line=449, column=8, role=Bound, code=Ordina
 uses	779	{name="i", index=4148, line=450, column=11, role=Bound, code=Ordinary}
 uses	780	{name="i", index=4152, line=450, column=18, role=Read, code=Ordinary}
 uses	781	{name="n", index=4154, line=450, column=22, role=Read, code=Ordinary}
-uses	782	{name="i", index=4156, line=450, column=25, role=Updated, code=Ordinary}
+uses	782	{name="i", index=4157, line=450, column=27, role=Updated, code=Ordinary}
 uses	783	{name="events", index=4160, line=451, column=3, role=Read, code=Ordinary}
 uses	784	{name="push", index=4162, line=451, column=10, role=Field, code=Ordinary}
 uses	785	{name="i", index=4195, line=453, column=11, role=Read, code=Ordinary}
@@ -2154,7 +2154,7 @@ uses	815	{name="starts", index=4371, line=480, column=8, role=Bound, code=Ordina
 uses	816	{name="i", index=4379, line=481, column=11, role=Bound, code=Ordinary}
 uses	817	{name="i", index=4383, line=481, column=18, role=Read, code=Ordinary}
 uses	818	{name="n", index=4385, line=481, column=22, role=Read, code=Ordinary}
-uses	819	{name="i", index=4387, line=481, column=25, role=Updated, code=Ordinary}
+uses	819	{name="i", index=4388, line=481, column=27, role=Updated, code=Ordinary}
 uses	820	{name="starts", index=4390, line=481, column=30, role=Read, code=Ordinary}
 uses	821	{name="push", index=4392, line=481, column=37, role=Field, code=Ordinary}
 uses	822	{name="i", index=4394, line=481, column=42, role=Read, code=Ordinary}
@@ -2231,7 +2231,7 @@ uses	892	{name="r", index=4651, line=508, column=11, role=Bound, code=Ordinary}
 uses	893	{name="r", index=4657, line=508, column=23, role=Read, code=Ordinary}
 uses	894	{name="S", index=4659, line=508, column=27, role=Read, code=Ordinary}
 uses	895	{name="n", index=4661, line=508, column=29, role=Field, code=Ordinary}
-uses	896	{name="r", index=4663, line=508, column=32, role=Updated, code=Ordinary}
+uses	896	{name="r", index=4664, line=508, column=34, role=Updated, code=Ordinary}
 uses	897	{name="columns", index=4666, line=508, column=37, role=Read, code=Ordinary}
 uses	898	{name="push", index=4668, line=508, column=45, role=Field, code=Ordinary}
 uses	899	{name="e", index=4676, line=509, column=6, role=Read, code=Ordinary}
@@ -2241,7 +2241,7 @@ uses	902	{name="r", index=4690, line=510, column=24, role=Read, code=Ordinary}
 uses	903	{name="e", index=4692, line=510, column=28, role=Read, code=Ordinary}
 uses	904	{name="after", index=4694, line=510, column=30, role=Field, code=Ordinary}
 uses	905	{name="length", index=4696, line=510, column=36, role=Field, code=Ordinary}
-uses	906	{name="r", index=4698, line=510, column=44, role=Updated, code=Ordinary}
+uses	906	{name="r", index=4699, line=510, column=46, role=Updated, code=Ordinary}
 uses	907	{name="queens", index=4702, line=511, column=4, role=Read, code=Ordinary}
 uses	908	{name="push", index=4704, line=511, column=11, role=Field, code=Ordinary}
 uses	909	{name="r", index=4709, line=511, column=23, role=Read, code=Ordinary}
@@ -2263,7 +2263,7 @@ uses	924	{name="r", index=4781, line=517, column=11, role=Bound, code=Ordinary}
 uses	925	{name="r", index=4787, line=517, column=23, role=Read, code=Ordinary}
 uses	926	{name="before", index=4789, line=517, column=27, role=Read, code=Ordinary}
 uses	927	{name="length", index=4791, line=517, column=34, role=Field, code=Ordinary}
-uses	928	{name="r", index=4793, line=517, column=42, role=Updated, code=Ordinary}
+uses	928	{name="r", index=4794, line=517, column=44, role=Updated, code=Ordinary}
 uses	929	{name="e", index=4800, line=518, column=8, role=Read, code=Ordinary}
 uses	930	{name="kind", index=4802, line=518, column=10, role=Field, code=Ordinary}
 uses	931	{name="e", index=4806, line=518, column=32, role=Read, code=Ordinary}
@@ -2385,7 +2385,7 @@ uses	1046	{name="r", index=5261, line=543, column=25, role=Bound, code=Ordinary}
 uses	1047	{name="r", index=5267, line=543, column=37, role=Read, code=Ordinary}
 uses	1048	{name="S", index=5269, line=543, column=41, role=Read, code=Ordinary}
 uses	1049	{name="n", index=5271, line=543, column=43, role=Field, code=Ordinary}
-uses	1050	{name="r", index=5273, line=543, column=46, role=Updated, code=Ordinary}
+uses	1050	{name="r", index=5274, line=543, column=48, role=Updated, code=Ordinary}
 uses	1051	{name="columns", index=5276, line=543, column=51, role=Read, code=Ordinary}
 uses	1052	{name="r", index=5278, line=543, column=59, role=Read, code=Ordinary}
 uses	1053	{name="at", index=5289, line=545, column=15, role=Read, code=Ordinary}
@@ -2522,7 +2522,7 @@ uses	1183	{name="pts", index=5787, line=583, column=8, role=Bound, code=Ordinary
 uses	1184	{name="k", index=5799, line=584, column=11, role=Bound, code=Ordinary}
 uses	1185	{name="k", index=5805, line=584, column=23, role=Read, code=Ordinary}
 uses	1186	{name="sides", index=5807, line=584, column=27, role=Read, code=Ordinary}
-uses	1187	{name="k", index=5809, line=584, column=34, role=Updated, code=Ordinary}
+uses	1187	{name="k", index=5810, line=584, column=36, role=Updated, code=Ordinary}
 uses	1188	{name="ang", index=5814, line=585, column=9, role=Bound, code=Ordinary}
 uses	1189	{name="Math", index=5820, line=585, column=27, role=Read, code=Ordinary}
 uses	1190	{name="PI", index=5822, line=585, column=32, role=Field, code=Ordinary}
@@ -2755,7 +2755,7 @@ uses	1416	{name="out", index=6711, line=641, column=8, role=Bound, code=Ordinary
 uses	1417	{name="col", index=6723, line=642, column=11, role=Bound, code=Ordinary}
 uses	1418	{name="col", index=6729, line=642, column=25, role=Read, code=Ordinary}
 uses	1419	{name="n", index=6731, line=642, column=31, role=Read, code=Ordinary}
-uses	1420	{name="col", index=6733, line=642, column=34, role=Updated, code=Ordinary}
+uses	1420	{name="col", index=6734, line=642, column=36, role=Updated, code=Ordinary}
 uses	1421	{name="by", index=6738, line=643, column=7, role=Bound, code=Ordinary}
 uses	1422	{name="r", index=6748, line=644, column=12, role=Bound, code=Ordinary}
 uses	1423	{name="r", index=6754, line=644, column=24, role=Read, code=Ordinary}
@@ -2764,7 +2764,7 @@ uses	1425	{name="min", index=6758, line=644, column=33, role=Field, code=Ordinar
 uses	1426	{name="row", index=6760, line=644, column=37, role=Read, code=Ordinary}
 uses	1427	{name="cols", index=6762, line=644, column=42, role=Read, code=Ordinary}
 uses	1428	{name="length", index=6764, line=644, column=47, role=Field, code=Ordinary}
-uses	1429	{name="r", index=6767, line=644, column=56, role=Updated, code=Ordinary}
+uses	1429	{name="r", index=6768, line=644, column=58, role=Updated, code=Ordinary}
 uses	1430	{name="cols", index=6773, line=645, column=8, role=Read, code=Ordinary}
 uses	1431	{name="r", index=6775, line=645, column=13, role=Read, code=Ordinary}
 uses	1432	{name="col", index=6778, line=645, column=20, role=Read, code=Ordinary}
@@ -2866,11 +2866,11 @@ uses	1527	{name="LAYER_BOARD", index=7066, line=675, column=96, role=Read, code=
 uses	1528	{name="r", index=7072, line=676, column=11, role=Bound, code=Ordinary}
 uses	1529	{name="r", index=7078, line=676, column=23, role=Read, code=Ordinary}
 uses	1530	{name="n", index=7080, line=676, column=27, role=Read, code=Ordinary}
-uses	1531	{name="r", index=7082, line=676, column=30, role=Updated, code=Ordinary}
+uses	1531	{name="r", index=7083, line=676, column=32, role=Updated, code=Ordinary}
 uses	1532	{name="c", index=7089, line=677, column=12, role=Bound, code=Ordinary}
 uses	1533	{name="c", index=7095, line=677, column=24, role=Read, code=Ordinary}
 uses	1534	{name="n", index=7097, line=677, column=28, role=Read, code=Ordinary}
-uses	1535	{name="c", index=7099, line=677, column=31, role=Updated, code=Ordinary}
+uses	1535	{name="c", index=7100, line=677, column=33, role=Updated, code=Ordinary}
 uses	1536	{name="rect", index=7103, line=678, column=4, role=Read, code=Ordinary}
 uses	1537	{name="out", index=7105, line=678, column=9, role=Read, code=Ordinary}
 uses	1538	{name="sx", index=7107, line=678, column=14, role=Read, code=Ordinary}
@@ -2900,7 +2900,7 @@ uses	1561	{name="cols_settled", index=7169, line=682, column=8, role=Bound, code
 uses	1562	{name="r", index=7181, line=683, column=11, role=Bound, code=Ordinary}
 uses	1563	{name="r", index=7187, line=683, column=23, role=Read, code=Ordinary}
 uses	1564	{name="n", index=7189, line=683, column=27, role=Read, code=Ordinary}
-uses	1565	{name="r", index=7191, line=683, column=30, role=Updated, code=Ordinary}
+uses	1565	{name="r", index=7192, line=683, column=32, role=Updated, code=Ordinary}
 uses	1566	{name="cols_settled", index=7194, line=683, column=35, role=Read, code=Ordinary}
 uses	1567	{name="push", index=7196, line=683, column=48, role=Field, code=Ordinary}
 uses	1568	{name="q", index=7205, line=684, column=13, role=Bound, code=Ordinary}
@@ -2935,7 +2935,7 @@ uses	1596	{name="r", index=7307, line=692, column=23, role=Read, code=Ordinary}
 uses	1597	{name="n", index=7309, line=692, column=27, role=Read, code=Ordinary}
 uses	1598	{name="cols_settled", index=7311, line=692, column=32, role=Read, code=Ordinary}
 uses	1599	{name="r", index=7313, line=692, column=45, role=Read, code=Ordinary}
-uses	1600	{name="r", index=7318, line=692, column=54, role=Updated, code=Ordinary}
+uses	1600	{name="r", index=7319, line=692, column=56, role=Updated, code=Ordinary}
 uses	1601	{name="settled_list", index=7321, line=692, column=59, role=Read, code=Ordinary}
 uses	1602	{name="push", index=7323, line=692, column=72, role=Field, code=Ordinary}
 uses	1603	{name="toI32", index=7325, line=692, column=77, role=Read, code=Ordinary}
@@ -2952,7 +2952,7 @@ uses	1613	{name="r", index=7359, line=694, column=48, role=Read, code=Ordinary}
 uses	1614	{name="n", index=7361, line=694, column=52, role=Read, code=Ordinary}
 uses	1615	{name="e", index=7364, line=694, column=58, role=Read, code=Ordinary}
 uses	1616	{name="snap", index=7366, line=694, column=60, role=Field, code=Ordinary}
-uses	1617	{name="r", index=7368, line=694, column=66, role=Updated, code=Ordinary}
+uses	1617	{name="r", index=7369, line=694, column=68, role=Updated, code=Ordinary}
 uses	1618	{name="r", index=7374, line=695, column=7, role=Read, code=Ordinary}
 uses	1619	{name="focus", index=7376, line=695, column=13, role=Read, code=Ordinary}
 uses	1620	{name="hit", index=7381, line=696, column=9, role=Bound, code=Ordinary}
@@ -2963,7 +2963,7 @@ uses	1624	{name="n", index=7393, line=696, column=49, role=Read, code=Ordinary}
 uses	1625	{name="c", index=7399, line=697, column=12, role=Bound, code=Ordinary}
 uses	1626	{name="c", index=7405, line=697, column=24, role=Read, code=Ordinary}
 uses	1627	{name="n", index=7407, line=697, column=28, role=Read, code=Ordinary}
-uses	1628	{name="c", index=7409, line=697, column=31, role=Updated, code=Ordinary}
+uses	1628	{name="c", index=7410, line=697, column=33, role=Updated, code=Ordinary}
 uses	1629	{name="hit", index=7415, line=698, column=8, role=Read, code=Ordinary}
 uses	1630	{name="c", index=7417, line=698, column=12, role=Read, code=Ordinary}
 uses	1631	{name="rect", index=7422, line=698, column=21, role=Read, code=Ordinary}
@@ -3011,7 +3011,7 @@ uses	1672	{name="u", index=7546, line=704, column=113, role=Read, code=Ordinary}
 uses	1673	{name="c", index=7554, line=705, column=12, role=Bound, code=Ordinary}
 uses	1674	{name="c", index=7560, line=705, column=24, role=Read, code=Ordinary}
 uses	1675	{name="n", index=7562, line=705, column=28, role=Read, code=Ordinary}
-uses	1676	{name="c", index=7564, line=705, column=31, role=Updated, code=Ordinary}
+uses	1676	{name="c", index=7565, line=705, column=33, role=Updated, code=Ordinary}
 uses	1677	{name="x", index=7569, line=706, column=10, role=Bound, code=Ordinary}
 uses	1678	{name="sx", index=7573, line=706, column=22, role=Read, code=Ordinary}
 uses	1679	{name="L", index=7575, line=706, column=25, role=Read, code=Ordinary}
@@ -3078,7 +3078,7 @@ uses	1739	{name="stuck", index=7759, line=718, column=7, role=Read, code=Ordinar
 uses	1740	{name="c", index=7765, line=719, column=13, role=Bound, code=Ordinary}
 uses	1741	{name="c", index=7771, line=719, column=25, role=Read, code=Ordinary}
 uses	1742	{name="n", index=7773, line=719, column=29, role=Read, code=Ordinary}
-uses	1743	{name="c", index=7775, line=719, column=32, role=Updated, code=Ordinary}
+uses	1743	{name="c", index=7776, line=719, column=34, role=Updated, code=Ordinary}
 uses	1744	{name="hit", index=7781, line=720, column=9, role=Read, code=Ordinary}
 uses	1745	{name="c", index=7783, line=720, column=13, role=Read, code=Ordinary}
 uses	1746	{name="from_x", index=7791, line=721, column=11, role=Bound, code=Ordinary}
@@ -3318,7 +3318,7 @@ uses	1979	{name="colours", index=8525, line=766, column=18, role=Read, code=Ordi
 uses	1980	{name="i", index=8530, line=767, column=7, role=Read, code=Ordinary}
 uses	1981	{name="k", index=8532, line=767, column=13, role=Read, code=Ordinary}
 uses	1982	{name="c", index=8535, line=767, column=23, role=Read, code=Ordinary}
-uses	1983	{name="i", index=8537, line=768, column=3, role=Updated, code=Ordinary}
+uses	1983	{name="i", index=8538, line=768, column=5, role=Updated, code=Ordinary}
 uses	1984	{name="CONFETTI", index=8552, line=773, column=7, role=Bound, code=Ordinary}
 uses	1985	{name="confetti", index=8559, line=774, column=10, role=Bound, code=Ordinary}
 uses	1986	{name="out", index=8561, line=774, column=19, role=Bound, code=Ordinary}
@@ -3341,7 +3341,7 @@ uses	2002	{name="u", index=8629, line=776, column=33, role=Read, code=Ordinary}
 uses	2003	{name="k", index=8640, line=777, column=11, role=Bound, code=Ordinary}
 uses	2004	{name="k", index=8646, line=777, column=23, role=Read, code=Ordinary}
 uses	2005	{name="CONFETTI", index=8648, line=777, column=27, role=Read, code=Ordinary}
-uses	2006	{name="k", index=8650, line=777, column=37, role=Updated, code=Ordinary}
+uses	2006	{name="k", index=8651, line=777, column=39, role=Updated, code=Ordinary}
 uses	2007	{name="fall", index=8655, line=778, column=9, role=Bound, code=Ordinary}
 uses	2008	{name="u", index=8659, line=778, column=24, role=Read, code=Ordinary}
 uses	2009	{name="hash01", index=8666, line=778, column=41, role=Read, code=Ordinary}
@@ -3407,7 +3407,7 @@ uses	2068	{name="layer", index=8883, line=792, column=11, role=Bound, code=Ordin
 uses	2069	{name="LAYER_BG", index=8887, line=792, column=24, role=Read, code=Ordinary}
 uses	2070	{name="layer", index=8889, line=792, column=34, role=Read, code=Ordinary}
 uses	2071	{name="LAYER_FLASH", index=8891, line=792, column=43, role=Read, code=Ordinary}
-uses	2072	{name="layer", index=8893, line=792, column=56, role=Updated, code=Ordinary}
+uses	2072	{name="layer", index=8894, line=792, column=58, role=Updated, code=Ordinary}
 uses	2073	{name="p", index=8900, line=793, column=14, role=Bound, code=Ordinary}
 uses	2074	{name="polys", index=8902, line=793, column=19, role=Read, code=Ordinary}
 uses	2075	{name="p", index=8907, line=794, column=8, role=Read, code=Ordinary}
@@ -3448,7 +3448,7 @@ uses	2109	{name="n", index=9043, line=806, column=23, role=Read, code=Ordinary}
 uses	2110	{name="row", index=9053, line=807, column=11, role=Bound, code=Ordinary}
 uses	2111	{name="row", index=9059, line=807, column=25, role=Read, code=Ordinary}
 uses	2112	{name="n", index=9061, line=807, column=31, role=Read, code=Ordinary}
-uses	2113	{name="row", index=9063, line=807, column=34, role=Updated, code=Ordinary}
+uses	2113	{name="row", index=9064, line=807, column=36, role=Updated, code=Ordinary}
 uses	2114	{name="x0", index=9068, line=808, column=9, role=Bound, code=Ordinary}
 uses	2115	{name="e", index=9072, line=808, column=22, role=Read, code=Ordinary}
 uses	2116	{name="earlier_cols", index=9074, line=808, column=24, role=Field, code=Ordinary}
@@ -3766,7 +3766,7 @@ uses	2427	{name="text", index=10227, line=900, column=6, role=Bound, code=Ordina
 uses	2428	{name="r", index=10236, line=901, column=11, role=Bound, code=Ordinary}
 uses	2429	{name="r", index=10242, line=901, column=23, role=Read, code=Ordinary}
 uses	2430	{name="n", index=10244, line=901, column=27, role=Read, code=Ordinary}
-uses	2431	{name="r", index=10246, line=901, column=30, role=Updated, code=Ordinary}
+uses	2431	{name="r", index=10247, line=901, column=32, role=Updated, code=Ordinary}
 uses	2432	{name="col", index=10251, line=902, column=9, role=Bound, code=Ordinary}
 uses	2433	{name="B", index=10255, line=902, column=20, role=Read, code=Ordinary}
 uses	2434	{name="columns", index=10257, line=902, column=22, role=Field, code=Ordinary}
@@ -3839,7 +3839,7 @@ uses	2500	{name="k", index=10517, line=924, column=11, role=Bound, code=Ordinary
 uses	2501	{name="k", index=10523, line=924, column=23, role=Read, code=Ordinary}
 uses	2502	{name="e", index=10525, line=924, column=27, role=Read, code=Ordinary}
 uses	2503	{name="solutions", index=10527, line=924, column=29, role=Field, code=Ordinary}
-uses	2504	{name="k", index=10529, line=924, column=40, role=Updated, code=Ordinary}
+uses	2504	{name="k", index=10530, line=924, column=42, role=Updated, code=Ordinary}
 uses	2505	{name="groups", index=10534, line=925, column=9, role=Bound, code=Ordinary}
 uses	2506	{name="c", index=10546, line=926, column=14, role=Bound, code=Ordinary}
 uses	2507	{name="solution_numbered", index=10548, line=926, column=19, role=Read, code=Ordinary}

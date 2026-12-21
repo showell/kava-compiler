@@ -44,7 +44,7 @@ print_line(`${rows}`);
 const one = 1;
 function against(xs) {
   let hits = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     if (xs[i] === one) hits = hits + 1;
     if (0 === xs[i]) hits = hits + 10;
     if (xs[i] !== nan) hits = hits + 100;

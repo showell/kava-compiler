@@ -16,13 +16,13 @@ trap	12	41	44	Compound("+=")	i64
 trap	13	42	23	Indexed	-
 trap	14	43	26	Overflow	i64
 trap	15	43	23	Indexed	-
-trap	16	48	59	Stepped(Increment, Postfix)	i64
+trap	16	48	59	Stepped(Increment, Prefix)	i64
 trap	17	48	81	Overflow	i64
 trap	18	48	76	Overflow	i64
 trap	19	50	23	Overflow	i64
-trap	20	50	37	Stepped(Increment, Postfix)	i64
+trap	20	50	37	Stepped(Increment, Prefix)	i64
 trap	21	50	54	Overflow	i64
-trap	22	53	32	Stepped(Increment, Postfix)	i64
+trap	22	53	32	Stepped(Increment, Prefix)	i64
 trap	23	53	55	Divided	i64
 trap	24	53	70	Overflow	i64
 trap	25	53	53	Overflow	i64

@@ -19,7 +19,7 @@ function drawFace() {
   stroke(INK_COLOR, 3);
   fill(FACE_COLOR);
   circle(200, 200, 170);
-  for (let i: number = 0; i < 60; i++) {
+  for (let i: number = 0; i < 60; ++i) {
     const a = (i / 60) * 2 * Math.PI;
     const inner = i % 5 === 0 ? 148 : 158;
     stroke(INK_COLOR, i % 5 === 0 ? 3 : 1);
@@ -44,7 +44,7 @@ let seconds: number = 0;
 
 function tick() {
   drawHands(seconds);
-  seconds++;
+  ++seconds;
   setTimeout(tick, TICK_MS);
 }
 

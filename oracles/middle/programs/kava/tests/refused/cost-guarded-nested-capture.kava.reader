@@ -53,7 +53,7 @@ uses	9	{name="i", index=42, line=5, column=12, role=Bound, code=Ordinary}
 uses	10	{name="i", index=48, line=5, column=24, role=Read, code=Ordinary}
 uses	11	{name="a", index=50, line=5, column=28, role=Read, code=Ordinary}
 uses	12	{name="length", index=52, line=5, column=30, role=Field, code=Ordinary}
-uses	13	{name="i", index=54, line=5, column=38, role=Updated, code=Ordinary}
+uses	13	{name="i", index=55, line=5, column=40, role=Updated, code=Ordinary}
 uses	14	{name="s", index=58, line=6, column=5, role=Updated, code=Ordinary}
 uses	15	{name="b", index=64, line=7, column=9, role=Read, code=Ordinary}
 uses	16	{name="length", index=66, line=7, column=11, role=Field, code=Ordinary}

@@ -8,17 +8,17 @@ function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a +
 
 function m(n: i64, d: i64): i64 {
   let s: i64 = g(n);
-  for (let i: i64 = 0; i < 5; i++) s = s + i % d;
+  for (let i: i64 = 0; i < 5; ++i) s = s + i % d;
   return s + divTrunc(n, 1 + d);
 }
 
 function main(): void {
   print_line(`${m(2, 3)}`);
   let t: i64 = 0;
-  for (let k: i64 = 1; k <= 3; k++) t = t + m(k, k + 1);
+  for (let k: i64 = 1; k <= 3; ++k) t = t + m(k, k + 1);
   print_line(`${t}`);
   const ds: i64[] = [2, 0];
-  for (let j: i64 = 0; j < ds.length; j++) print_line(`${m(j + 1, ds[j])}`);
+  for (let j: i64 = 0; j < ds.length; ++j) print_line(`${m(j + 1, ds[j])}`);
 }
 
 main();

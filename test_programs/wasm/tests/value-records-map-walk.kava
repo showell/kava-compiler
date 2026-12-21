@@ -22,7 +22,7 @@ function z(i: number): Z {
 
 function main(): void {
   const m: Map<string, V> = new Map();
-  for (let i: number = 0; i < 4; i++) {
+  for (let i: number = 0; i < 4; ++i) {
     m.set("k" + i, made(i));
   }
   let t: number = 0;

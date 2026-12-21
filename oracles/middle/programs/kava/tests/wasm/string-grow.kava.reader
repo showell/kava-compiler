@@ -12,7 +12,7 @@ uses	10
 uses	0	{name="big", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=5, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=16, line=5, column=22, role=Read, code=Ordinary}
-uses	3	{name="i", index=20, line=5, column=32, role=Updated, code=Ordinary}
+uses	3	{name="i", index=21, line=5, column=34, role=Updated, code=Ordinary}
 uses	4	{name="big", index=24, line=6, column=3, role=Updated, code=Ordinary}
 uses	5	{name="print_line", index=29, line=8, column=1, role=Read, code=Ordinary}
 uses	6	{name="big", index=32, line=8, column=15, role=Read, code=Ordinary}

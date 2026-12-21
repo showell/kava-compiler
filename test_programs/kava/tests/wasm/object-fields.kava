@@ -20,15 +20,15 @@ const twice: i32 = o.n;
 --o.n;
 print_line(`${before} ${once} ${twice} ${twice} ${o.n}`);
 let total: i32 = 0;
-for (let i: i32 = 0; i < 10; i++) {
+for (let i: i32 = 0; i < 10; ++i) {
   o.n += i;
   o.p.q = i * 2;
   total = total + o.p.q;
 }
 print_line(`${o.n} ${total} ${o.p.q}`);
 const counts: { hits: i32, misses: i32 } = { hits: 0, misses: 0 };
-for (let i: i32 = 0; i < 100; i++) {
-  if (i % 3 === 0) counts.hits++;
+for (let i: i32 = 0; i < 100; ++i) {
+  if (i % 3 === 0) ++counts.hits;
   else counts.misses += 1;
 }
 print_line(`${counts.hits} ${counts.misses}`);

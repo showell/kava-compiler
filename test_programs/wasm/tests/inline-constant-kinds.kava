@@ -3,7 +3,7 @@
 // callee given a local's string.
 function k1(s: string, n: i32, f: number, b: boolean): i64 {
   let c: i64 = 0;
-  for (const ch of s) { if (ch === "l") c++; }
+  for (const ch of s) { if (ch === "l") ++c; }
   if (s === "hello") c += 100;
   switch (s) { case "hello": c += 1000; break; default: c += 5; }
   c += toI64(s.charCodeAt(1));

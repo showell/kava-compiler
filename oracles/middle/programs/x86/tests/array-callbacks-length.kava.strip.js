@@ -19,7 +19,7 @@ console.log(`${[1, 2, 3, 4].filter((x) => x % 2 === 0)}`);
 // forEach
 const eg = [1, 2, 3];
 let calls = 0;
-eg.forEach((x) => { calls++; if (eg.length < 10) eg.push(x); });
+eg.forEach((x) => { ++calls; if (eg.length < 10) eg.push(x); });
 console.log(`${calls} ${eg.length}`);
 const es = [1, 2, 3, 4, 5];
 const seen = [];

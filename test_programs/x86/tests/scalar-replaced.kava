@@ -8,9 +8,9 @@ function used(n) {
   const p = { x: n, y: 2 };
   const q = p;
   q.x = q.x + 1;
-  p.y++;
   ++p.y;
-  p.x--;
+  ++p.y;
+  --p.x;
   p.x += 3;
   const old = p.y;
   ++p.y;
@@ -55,7 +55,7 @@ print_line(`${negative_zero(0)} ${negative_zero(2)}`);
 // A counter field stepped from 0, then given -0.
 function counted(n) {
   const p = { k: 0 };
-  for (let i = 0; i < n; i++) p.k++;
+  for (let i = 0; i < n; ++i) ++p.k;
   const before = p.k;
   p.k = -0;
   return [before, 1 / p.k];
@@ -76,7 +76,7 @@ print_line(`${held(4)}`);
 function kept_live(n) {
   const p = { arr: [n, 2 * n], s: "k" + n };
   let junk = 0;
-  for (let i = 0; i < 50; i++) junk += [i, i + 1, i + 2].length + ("j" + i).length;
+  for (let i = 0; i < 50; ++i) junk += [i, i + 1, i + 2].length + ("j" + i).length;
   return p.arr[0] + p.arr[1] + p.s.length + junk;
 }
 print_line(`${kept_live(3)} ${kept_live(40)}`);
@@ -84,7 +84,7 @@ print_line(`${kept_live(3)} ${kept_live(40)}`);
 // Made again in a loop, its last object dead by then.
 function looped(n) {
   let s = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const p = { x: i, y: i * i };
     s += p.x + p.y;
   }
@@ -110,7 +110,7 @@ function vadd(a, b) {
 }
 function summed(points) {
   let s = 0;
-  for (let j = 0; j < points.length; j++) {
+  for (let j = 0; j < points.length; ++j) {
     const p = vadd(points[j], points[(j + 1) % points.length]);
     s = s + p.x + p.y;
   }
@@ -141,7 +141,7 @@ function scoped(n) {
     f = () => n + 1;
   }
   let s = 0;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 2; ++i) {
     const p = { x: i + n };
     s += p.x;
   }

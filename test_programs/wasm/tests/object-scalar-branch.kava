@@ -16,7 +16,7 @@ function chosen(i) {
 }
 
 let t = 0;
-for (let i = 0; i < 10; i++) t = t + maybe(i) + chosen(i).v;
+for (let i = 0; i < 10; ++i) t = t + maybe(i) + chosen(i).v;
 let w = 0;
 for (const o of kept) w = w + o.w;
 print_line(`${t} ${kept.length} ${w}`);

@@ -4,7 +4,7 @@ trap	0	7	46	Overflow	i32
 trap	1	8	9	Remainder	i32
 trap	2	9	14	Overflow	i32
 trap	3	15	15	Negated	i32
-trap	4	19	30	Stepped(Increment, Postfix)	i32
+trap	4	19	30	Stepped(Increment, Prefix)	i32
 trap	5	19	41	Overflow	i32
 trap	6	19	52	Overflow	i32
 trap	7	21	29	Overflow	i32

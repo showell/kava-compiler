@@ -42,7 +42,7 @@ let () =
   same "near miss: under the cap, the doubled string's length" (ran ~heap_cap:65536L "let s: string = \"ab\";\nwhile (s.length < 1000) s = s + s;\nprint_line(`${s.length}`);") "1024\n[exit 0]"
 
 let () =
-  same "arrays: addInto, for-of, booleans, growth, join" (ran "function addInto(a: i64[], b: i64[]): void {\n  let carry: i64 = 0;\n  for (let i: i64 = 0; i < b.length; i++) {\n    const s: i64 = a[i] + b[i] + carry;\n    carry = s >= 10 ? 1 : 0;\n    a[i] = s - carry * 10;\n  }\n  if (carry > 0) a.push(carry);\n}\nfunction digits(a: i64[]): string {\n  const out: string[] = [];\n  for (const d of a) out.push(\"\" + d);\n  return out.join(\"\");\n}\nfunction main(): void {\n  let lo: i64[] = [9, 9];\n  let hi: i64[] = [1, 0];\n  addInto(lo, hi);\n  print_line(`${digits(lo)} ${lo.length}`);\n  const flags: boolean[] = [true, false];\n  flags.push(true);\n  flags[3] = false;\n  let n: i64 = 0;\n  for (const f of flags) if (f) n++;\n  print_line(`${n} ${flags.length} ${flags[2]} ${flags[3]}`);\n  const grow: i64[] = [];\n  for (let k: i64 = 0; k < 20; k++) grow.push(k * k);\n  let sum: i64 = 0;\n  for (const g of grow) sum += g;\n  print_line(`${sum} ${grow[19]} ${grow.length}`);\n  const words: string[] = [\"a\", \"é\", \"😀\"];\n  words[1] = \"b\";\n  print_line(`${words.join(\"-\")} ${words.join(\"\")} ${words.length}`);\n}\nmain();\n") "001 3\n2 4 true false\n2470 361 20\na-b-😀 ab😀 3\n[exit 0]";
+  same "arrays: addInto, for-of, booleans, growth, join" (ran "function addInto(a: i64[], b: i64[]): void {\n  let carry: i64 = 0;\n  for (let i: i64 = 0; i < b.length; ++i) {\n    const s: i64 = a[i] + b[i] + carry;\n    carry = s >= 10 ? 1 : 0;\n    a[i] = s - carry * 10;\n  }\n  if (carry > 0) a.push(carry);\n}\nfunction digits(a: i64[]): string {\n  const out: string[] = [];\n  for (const d of a) out.push(\"\" + d);\n  return out.join(\"\");\n}\nfunction main(): void {\n  let lo: i64[] = [9, 9];\n  let hi: i64[] = [1, 0];\n  addInto(lo, hi);\n  print_line(`${digits(lo)} ${lo.length}`);\n  const flags: boolean[] = [true, false];\n  flags.push(true);\n  flags[3] = false;\n  let n: i64 = 0;\n  for (const f of flags) if (f) ++n;\n  print_line(`${n} ${flags.length} ${flags[2]} ${flags[3]}`);\n  const grow: i64[] = [];\n  for (let k: i64 = 0; k < 20; ++k) grow.push(k * k);\n  let sum: i64 = 0;\n  for (const g of grow) sum += g;\n  print_line(`${sum} ${grow[19]} ${grow.length}`);\n  const words: string[] = [\"a\", \"é\", \"😀\"];\n  words[1] = \"b\";\n  print_line(`${words.join(\"-\")} ${words.join(\"\")} ${words.length}`);\n}\nmain();\n") "001 3\n2 4 true false\n2470 361 20\na-b-😀 ab😀 3\n[exit 0]";
   same "an item read past the length traps"
     (ran "const xs: i64[] = [1, 2];\nprint_line(`${xs[1]}`);\nprint_line(`${xs[2]}`);")
     "2\nkava: item read outside the array: `[]` (pin.kava, line 3, column 17)\n[exit 1]";
@@ -65,13 +65,13 @@ let () =
     ("hello world world | hello world\naé 😀 é😀b b b\n179261915075 35422484817926191507\n" ^ Stop_texts.slice_inside_pair ^ "\n[exit 1]")
 ;
   let shown = ran ~arguments:[ "\xf0"; "a\xf0\x9f\x98"; "\xed\xa0\x80"; "\xc0\xaf"; "\xe2\x82x"; "\xf0\x9f\x98\x80\xc3\xa9" ]
-    "const a: string[] = process.argv;\nfor (let k: i64 = 2; k < a.length; k++) {\n  const s: string = a[k];\n  print_line(`${s.length} ${s} ${s.slice(0, 2) + \"|\"}`);\n}\n" in
+    "const a: string[] = process.argv;\nfor (let k: i64 = 2; k < a.length; ++k) {\n  const s: string = a[k];\n  print_line(`${s.length} ${s} ${s.slice(0, 2) + \"|\"}`);\n}\n" in
   let r = "\xef\xbf\xbd" in
   same "argv that is not UTF-8: one U+FFFD per maximal subpart" shown
     (String.concat "" [ "1 "; r; " "; r; "|\n"; "2 a"; r; " a"; r; "|\n"; "3 "; r; r; r; " "; r; r; "|\n"; "2 "; r; r; " "; r; r; "|\n"; "2 "; r; "x "; r; "x|\n"; "3 😀é 😀|\n"; "[exit 0]" ])
 
 let () =
-  let span last = ran ("function f(a: i64[], b: i64[], n: i64, start: i64): i64 {\n  let s: i64 = 0;\n  for (let i: i64 = start; i < n; i++) {\n    s = s + a[i];\n    b[i] = s;\n  }\n  return s;\n}\nconst a: i64[] = [1, 2, 3, 4];\nconst b: i64[] = [0, 0, 0];\nprint_line(`${f(a, b, 3, 0)} ${b[0]} ${b[1]} ${b[2]} ${b.length}`);\nprint_line(`${f(a, b, 4, 0)} ${b.length} ${b[3]}`);\n" ^ last) in
+  let span last = ran ("function f(a: i64[], b: i64[], n: i64, start: i64): i64 {\n  let s: i64 = 0;\n  for (let i: i64 = start; i < n; ++i) {\n    s = s + a[i];\n    b[i] = s;\n  }\n  return s;\n}\nconst a: i64[] = [1, 2, 3, 4];\nconst b: i64[] = [0, 0, 0];\nprint_line(`${f(a, b, 3, 0)} ${b[0]} ${b[1]} ${b[2]} ${b.length}`);\nprint_line(`${f(a, b, 4, 0)} ${b.length} ${b[3]}`);\n" ^ last) in
   same "a proved loop: the fast copy, then a span past b's length appending"
     (span "")
     "6 1 3 6 3\n10 4 10\n[exit 0]";
@@ -87,7 +87,7 @@ let () =
     (ran "function f(x: number, y: number): number { return x * y + 0.5; }\nlet a: number = 0.1;\nlet b: number = 0.2;\nconst s: number = a + b;\nprint_line(`${s === 0.30000000000000004} ${s > 0.3} ${s < 0.3} ${s !== s}`);\nconst n: number = NaN;\nprint_line(`${n === n} ${n !== n} ${n < 1} ${n >= 1} ${n > 1} ${n <= 1}`);\nconst z: number = -0;\nprint_line(`${z === 0} ${1 / z < 0} ${z / 0 !== z / 0} ${-z === 0} ${1 / -z > 0}`);\nprint_line(`${f(3, 4) === 12.5} ${f(1e308, 10) === Infinity}`);\nlet k: i32 = 3;\nconst w: number = k + 0.25;\nprint_line(`${w === 3.25} ${w > k}`);\nconst t: i64 = 7;\nprint_line(`${toNumber(t) / 2 === 3.5}`);\nif (n) print_line(\"nan true\"); else print_line(\"nan false\");\nif (z) print_line(\"z true\"); else print_line(\"z false\");\nif (w) print_line(\"w true\");\nconst xs: number[] = [1.5, 2.5];\nxs.push(3.5);\nlet sum: number = 0;\nfor (const v of xs) sum = sum + v;\nprint_line(`${sum === 7.5} ${xs.length} ${xs[2] === 3.5}`);\nconst c: number = sum > 1 ? sum : -1;\nprint_line(`${c === 7.5}`);\n")
     "true true false false\nfalse true false false false false\ntrue true true true true\ntrue true\ntrue true\ntrue\nnan false\nz false\nw true\ntrue 3 true\ntrue\n[exit 0]";
   same "numbers: spills, calls, stack arguments, a global, recursion"
-    (ran "let g: number = 0.5;\nfunction bump(x: number): number { g = g + x; return g; }\nfunction many(a: number, b: number, c: number, d: number, e: number, f: number, h: number, i: number): number {\n  return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f + 7 * h + 8 * i;\n}\nfunction fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }\nlet v0: number = 1.5; let v1: number = 2.5; let v2: number = 3.5; let v3: number = 4.5;\nlet v4: number = 5.5; let v5: number = 6.5; let v6: number = 7.5; let v7: number = 8.5;\nlet v8: number = 9.5; let v9: number = 10.5; let v10: number = 11.5; let v11: number = 12.5;\nlet v12: number = 13.5; let v13: number = 14.5; let v14: number = 15.5; let v15: number = 16.5;\nlet v16: number = 17.5;\nconst before: number = bump(1);\nconst total: number = v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16;\nprint_line(`${total === 161.5} ${before === 1.5} ${g === 1.5}`);\nlet acc: number = 0;\nfor (let i: i32 = 0; i < 10; i++) {\n  acc = acc + bump(0.25) * v16 - v0;\n}\nprint_line(`${acc > 0} ${g === 4} ${acc === 10 * 0 + 0 || acc > 0}`);\nprint_line(`${many(1, 2, 3, 4, 5, 6, 7, 8) === 204} ${many(v0, v1, v2, v3, v4, v5, v6, v7) === 1 * 1.5 + 2 * 2.5 + 3 * 3.5 + 4 * 4.5 + 5 * 5.5 + 6 * 6.5 + 7 * 7.5 + 8 * 8.5}`);\nprint_line(`${fact(20) === 2432902008176640000} ${fact(171) === Infinity}`);\n")
+    (ran "let g: number = 0.5;\nfunction bump(x: number): number { g = g + x; return g; }\nfunction many(a: number, b: number, c: number, d: number, e: number, f: number, h: number, i: number): number {\n  return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f + 7 * h + 8 * i;\n}\nfunction fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }\nlet v0: number = 1.5; let v1: number = 2.5; let v2: number = 3.5; let v3: number = 4.5;\nlet v4: number = 5.5; let v5: number = 6.5; let v6: number = 7.5; let v7: number = 8.5;\nlet v8: number = 9.5; let v9: number = 10.5; let v10: number = 11.5; let v11: number = 12.5;\nlet v12: number = 13.5; let v13: number = 14.5; let v14: number = 15.5; let v15: number = 16.5;\nlet v16: number = 17.5;\nconst before: number = bump(1);\nconst total: number = v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16;\nprint_line(`${total === 161.5} ${before === 1.5} ${g === 1.5}`);\nlet acc: number = 0;\nfor (let i: i32 = 0; i < 10; ++i) {\n  acc = acc + bump(0.25) * v16 - v0;\n}\nprint_line(`${acc > 0} ${g === 4} ${acc === 10 * 0 + 0 || acc > 0}`);\nprint_line(`${many(1, 2, 3, 4, 5, 6, 7, 8) === 204} ${many(v0, v1, v2, v3, v4, v5, v6, v7) === 1 * 1.5 + 2 * 2.5 + 3 * 3.5 + 4 * 4.5 + 5 * 5.5 + 6 * 6.5 + 7 * 7.5 + 8 * 8.5}`);\nprint_line(`${fact(20) === 2432902008176640000} ${fact(171) === Infinity}`);\n")
     "true true true\ntrue true true\ntrue true\ntrue true\n[exit 0]"
 
 let () =
@@ -134,7 +134,7 @@ let () =
 let () =
   same "a growth's old items block freed and handed out again"
     (ran ~heap_cap:10_000_000L
-       "function grown(n: i64): i64 {\n  const xs: i64[] = [];\n  for (let i: i64 = 0; i < n; i++) xs.push(i);\n  return xs.length + xs[n - 1];\n}\nlet total: i64 = 0;\nfor (let k: i64 = 0; k < 100; k++) total = total + grown(4096);\nconst lit: i64[] = [1, 2, 3];\nfor (let i: i64 = 0; i < 100; i++) lit.push(i);\nprint_line(`${total} ${lit.length} ${lit[2]} ${lit[102]}`);\n")
+       "function grown(n: i64): i64 {\n  const xs: i64[] = [];\n  for (let i: i64 = 0; i < n; ++i) xs.push(i);\n  return xs.length + xs[n - 1];\n}\nlet total: i64 = 0;\nfor (let k: i64 = 0; k < 100; ++k) total = total + grown(4096);\nconst lit: i64[] = [1, 2, 3];\nfor (let i: i64 = 0; i < 100; ++i) lit.push(i);\nprint_line(`${total} ${lit.length} ${lit[2]} ${lit[102]}`);\n")
     "819100 103 3 99\n[exit 0]"
 
 let counted_strings =
@@ -154,7 +154,7 @@ let counted_strings =
         }\n\
         const names: string[] = [\"a\", \"b\", \"c\", \"d\"];\n\
         let total: i64 = 0;\n\
-        for (let i: i64 = 0; i < 100000; i++) {\n\
+        for (let i: i64 = 0; i < 100000; ++i) {\n\
           let s: string = label(i);\n\
           total += (s + \"!\").length + (\"n\" + i).length + `${i}-${i}`.length;\n\
           names[i % 4] = label(i);\n\
@@ -171,7 +171,7 @@ let counted_strings =
           }\n\
           if (i % 7 === 0) continue;\n\
           let u: string = label(i);\n\
-          for (let k: i64 = 0; k < 2; k++) {\n\
+          for (let k: i64 = 0; k < 2; ++k) {\n\
             let v: string = u + k;\n\
             if (k === 1) break;\n\
             total += v.length;\n\
@@ -193,7 +193,7 @@ let () =
     "a\nab\na\nab\n[exit 0]";
   same "a for's init in its own scope: a brace-less for in a loop, 100,000 trips in a 1 MB heap"
     (ran ~heap_cap:1_000_000L
-       "function g(): i64 {\n  let n: i64 = 0;\n  for (let k: i64 = 0; k < 100000; k++) for (let s: string = \"a\" + String(k); s.length < 8; s += \"b\") n += 1;\n  return n;\n}\nprint_line(`${g()}`);")
+       "function g(): i64 {\n  let n: i64 = 0;\n  for (let k: i64 = 0; k < 100000; ++k) for (let s: string = \"a\" + String(k); s.length < 8; s += \"b\") n += 1;\n  return n;\n}\nprint_line(`${g()}`);")
     "211110\n[exit 0]"
 
 let () =
@@ -242,16 +242,16 @@ let () =
     (ran
        "let a1: i64 = 1; let a2: i64 = 2; let a3: i64 = 3; let a4: i64 = 4; let a5: i64 = 5; let a6: i64 = 6; let a7: i64 = 7;\n\
         let a8: i64 = 8; let a9: i64 = 9; let a10: i64 = 10; let a11: i64 = 11; let a12: i64 = 12; let a13: i64 = 13; let a14: i64 = 14;\n\
-        for (let i: i64 = 0; i < 3; i++) { a1 += i; a2 += a1; a3 += a2; a4 += a3; a5 += a4; a6 += a5; a7 += a6; a8 += a7; a9 += a8; a10 += a9; a11 += a10; a12 += a11; a13 += a12; a14 += a13; }\n\
+        for (let i: i64 = 0; i < 3; ++i) { a1 += i; a2 += a1; a3 += a2; a4 += a3; a5 += a4; a6 += a5; a7 += a6; a8 += a7; a9 += a8; a10 += a9; a11 += a10; a12 += a11; a13 += a12; a14 += a13; }\n\
         print_line(`${a1} ${a2} ${a3} ${a4} ${a5} ${a6} ${a7} ${a8} ${a9} ${a10} ${a11} ${a12} ${a13} ${a14}`);")
     "4 9 20 41 77 134 219 340 506 727 1014 1379 1835 2396\n[exit 0]";
   same "a switch: the first case that holds, fall-through, the default written in the middle"
     (ran
-       "for (let i: i64 = 0; i < 4; i++) {\n  switch (i) {\n    case 1: print_line(\"one\");\n    default: print_line(\"other\");\n    case 2: print_line(\"two\"); break;\n    case 3: print_line(\"three\");\n  }\n}")
+       "for (let i: i64 = 0; i < 4; ++i) {\n  switch (i) {\n    case 1: print_line(\"one\");\n    default: print_line(\"other\");\n    case 2: print_line(\"two\"); break;\n    case 3: print_line(\"three\");\n  }\n}")
     "other\ntwo\none\nother\ntwo\ntwo\nthree\n[exit 0]";
   same "while, do, break and continue, nested, a labelled break"
     (ran
-       "let n: i64 = 0;\nouter: for (let i: i64 = 0; i < 5; i++) {\n  let j: i64 = 0;\n  while (true) {\n    j++;\n    if (j > i) break;\n    if (j === 3) break outer;\n    if (j % 2 === 0) continue;\n    n += j;\n  }\n}\nlet d: i64 = 0;\ndo { d++; } while (d < 4);\nprint_line(`${n} ${d}`);")
+       "let n: i64 = 0;\nouter: for (let i: i64 = 0; i < 5; ++i) {\n  let j: i64 = 0;\n  while (true) {\n    ++j;\n    if (j > i) break;\n    if (j === 3) break outer;\n    if (j % 2 === 0) continue;\n    n += j;\n  }\n}\nlet d: i64 = 0;\ndo { ++d; } while (d < 4);\nprint_line(`${n} ${d}`);")
     "3 4\n[exit 0]";
   same "an i64 product past 2^53 traps (the machine's overflow or the range)"
     (ran "let a: i64 = 4294967296;\nlet b: i64 = 4294967296;\nprint_line(`${a * 2}`);\nprint_line(`${a * b}`);")
@@ -284,14 +284,14 @@ let () =
   same "five values live across calls in a loop, at the top level: three callee-saved, two split at each call"
     (ran
        "function id(x: i64): i64 { return x; }\nlet a: i64 = 1; let b: i64 = 2; let c: i64 = 3; let d: i64 = 4; let e: i64 = 5;\n\
-        for (let i: i64 = 0; i < 3; i++) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
+        for (let i: i64 = 0; i < 3; ++i) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
         print_line(`${a} ${b} ${c} ${d} ${e}`);")
     "20 28 30 20 8\n[exit 0]";
   same "the same in a function: its prologue saves the callee-saved registers it uses, the caller's survive"
     (ran
        "function id(x: i64): i64 { return x; }\n\
         function mixed(k: i64): i64 {\n  let a: i64 = 1; let b: i64 = 2; let c: i64 = 3; let d: i64 = 4; let e: i64 = 5;\n\
-        \  for (let i: i64 = 0; i < k; i++) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
+        \  for (let i: i64 = 0; i < k; ++i) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
         \  return a * 10000 + b * 1000 + c * 100 + d * 10 + e;\n}\n\
         let p: i64 = 7; let q: i64 = 8; let r: i64 = 9; let s: i64 = 10;\nlet m: i64 = mixed(3);\nprint_line(`${m} ${p} ${q} ${r} ${s} ${p + q + r + s}`);")
     "231208 7 8 9 10 34\n[exit 0]";
@@ -348,7 +348,7 @@ let () =
          refused_with "function f(i) { const xs: i64[] = [1]; return xs[i]; }\nconst z: i64 = 1;\nprint_line(`${z}`);\nf(z);" "xs[i]" ])
     "not compiled yet: an expression other than an integer's or a boolean's (line 1, column 47)|not compiled yet: an integer of a dynamic value (a conversion to an integer comes with the first site that needs one) (line 1, column 50)";
   same "a local that starts as an integer literal, settled an i32 by its uses, keeps the i32 overflow trap"
-    (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; i++) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
+    (ran "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(65536)}`);") "kava: i32 overflow: `+=` (pin.kava, line 3, column 43)\n[exit 1]";
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
   same "near miss: divTrunc" (ran "let a: i64 = 7;\nprint_line(`${divTrunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
@@ -384,9 +384,9 @@ let () =
   same "inlined copies (x86's own decisions): a copy in another copy's arguments binds its parameters only after every argument"
     (ran "function f(a: i64, b: i64): i64 { return a * 1000 + b; }\nprint_line(`${f(f(f(1, 2), f(3, 4)), f(f(5, 6), f(7, 8)))}`);") "1010017008\n[exit 0]";
   same "a trap in an inlined copy: its function's message and place"
-    (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 40; i++) { v = step(v); }\nprint_line(`${v}`);")
+    (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 40; ++i) { v = step(v); }\nprint_line(`${v}`);")
     "kava: i64 overflow: `*` (pin.kava, line 2, column 12)\n[exit 1]";
-  same "near miss: the loop short of the range" (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 30; i++) { v = step(v); }\nprint_line(`${v}`);") "205891132094649\n[exit 0]";
+  same "near miss: the loop short of the range" (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 30; ++i) { v = step(v); }\nprint_line(`${v}`);") "205891132094649\n[exit 0]";
   same "a boolean top-level constant, read as its literal (and so a Constant argument of a copy)"
     (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nprint_line(`${on} ${pick(on, 5)} ${pick(false, 5)}`);") "true 5 0\n[exit 0]";
   (let got = ran "function down(n: i64): i64 {\n  if (n === 0) return 0;\n  return down(n - 1) + 1;\n}\nprint_line(\"start\");\nprint_line(`${down(100000)}`);\nprint_line(`${down(100000000)}`);\nprint_line(\"never\");" in
@@ -416,9 +416,9 @@ let () =
         String.concat " " (List.sort compare !names)
   in
   same "the top-level bindings a function reads, assigns or steps"
-    (named_by_a_function "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { print_line(`${r}`); w = 5; s++; }\nf();\nown = r + w + s;\nprint_line(`${own}`);")
+    (named_by_a_function "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { print_line(`${r}`); w = 5; ++s; }\nf();\nown = r + w + s;\nprint_line(`${own}`);")
     "r s w";
-  same "near miss: no function names one" (named_by_a_function "let own: i64 = 4;\nfunction f(): void { print_line(`${1}`); }\nf();\nown++;\nprint_line(`${own}`);") "";
+  same "near miss: no function names one" (named_by_a_function "let own: i64 = 4;\nfunction f(): void { print_line(`${1}`); }\nf();\n++own;\nprint_line(`${own}`);") "";
   let results text =
     match Middle.Kava_program.read ~file:"pin.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why

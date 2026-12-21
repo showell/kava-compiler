@@ -10,7 +10,7 @@ uses	2	{name="r", index=7, line=2, column=7, role=Bound, code=Ordinary}
 uses	3	{name="i", index=14, line=3, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=18, line=3, column=19, role=Read, code=Ordinary}
 uses	5	{name="n", index=20, line=3, column=24, role=Read, code=Ordinary}
-uses	6	{name="i", index=22, line=3, column=27, role=Updated, code=Ordinary}
+uses	6	{name="i", index=23, line=3, column=29, role=Updated, code=Ordinary}
 uses	7	{name="r", index=26, line=4, column=5, role=Assigned, code=Ordinary}
 uses	8	{name="r", index=28, line=4, column=9, role=Read, code=Ordinary}
 uses	9	{name="i", index=30, line=4, column=13, role=Read, code=Ordinary}
@@ -63,9 +63,9 @@ uses	55	{name="NaN", index=248, line=33, column=43, role=Read, code=Ordinary}
 uses	56	{name="NaN", index=250, line=33, column=50, role=Read, code=Ordinary}
 uses	57	{name="NaN", index=252, line=33, column=58, role=Read, code=Ordinary}
 uses	58	{name="x", index=265, line=34, column=5, role=Bound, code=Ordinary}
-uses	59	{name="x", index=269, line=35, column=1, role=Updated, code=Ordinary}
+uses	59	{name="x", index=270, line=35, column=3, role=Updated, code=Ordinary}
 uses	60	{name="x", index=273, line=36, column=3, role=Updated, code=Ordinary}
-uses	61	{name="x", index=275, line=37, column=1, role=Updated, code=Ordinary}
+uses	61	{name="x", index=276, line=37, column=3, role=Updated, code=Ordinary}
 uses	62	{name="before", index=279, line=38, column=7, role=Bound, code=Ordinary}
 uses	63	{name="x", index=281, line=38, column=16, role=Read, code=Ordinary}
 uses	64	{name="x", index=284, line=39, column=3, role=Updated, code=Ordinary}

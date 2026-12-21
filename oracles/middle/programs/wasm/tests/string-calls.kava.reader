@@ -27,7 +27,7 @@ uses	19	{name="s", index=65, line=15, column=13, role=Read, code=Ordinary}
 uses	20	{name="i", index=70, line=16, column=12, role=Bound, code=Ordinary}
 uses	21	{name="i", index=74, line=16, column=19, role=Read, code=Ordinary}
 uses	22	{name="n", index=76, line=16, column=23, role=Read, code=Ordinary}
-uses	23	{name="i", index=78, line=16, column=26, role=Updated, code=Ordinary}
+uses	23	{name="i", index=79, line=16, column=28, role=Updated, code=Ordinary}
 uses	24	{name="out", index=81, line=16, column=31, role=Updated, code=Ordinary}
 uses	25	{name="out", index=86, line=17, column=10, role=Read, code=Ordinary}
 uses	26	{name="longer", index=90, line=19, column=10, role=Bound, code=Ordinary}
@@ -69,7 +69,7 @@ uses	61	{name="longer", index=231, line=31, column=64, role=Read, code=Ordinary}
 uses	62	{name="acc", index=241, line=32, column=5, role=Bound, code=Ordinary}
 uses	63	{name="i", index=248, line=33, column=10, role=Bound, code=Ordinary}
 uses	64	{name="i", index=252, line=33, column=17, role=Read, code=Ordinary}
-uses	65	{name="i", index=256, line=33, column=24, role=Updated, code=Ordinary}
+uses	65	{name="i", index=257, line=33, column=26, role=Updated, code=Ordinary}
 uses	66	{name="acc", index=259, line=33, column=29, role=Assigned, code=Ordinary}
 uses	67	{name="twice", index=261, line=33, column=35, role=Read, code=Ordinary}
 uses	68	{name="acc", index=263, line=33, column=41, role=Read, code=Ordinary}

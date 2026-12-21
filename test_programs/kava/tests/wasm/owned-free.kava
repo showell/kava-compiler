@@ -15,7 +15,7 @@ const kept: number[][] = [];
 // The sum of an array's items, each weighted by its place.
 function weighed(a: number[]): number {
   let t: number = 0;
-  for (let i: i64 = 0; i < a.length; i++) t = t + a[i] * toNumber(i + 1);
+  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
   return t;
 }
 
@@ -24,7 +24,7 @@ function weighed(a: number[]): number {
 function churn(n: number): number {
   const a: number[] = [n, n, n];
   const b: number[] = [];
-  for (let i: number = 0; i < 40; i++) b.push(n + i);
+  for (let i: number = 0; i < 40; ++i) b.push(n + i);
   const p: Pair = { left: n, right: n };
   const w: Wide = { k0: n, k1: n, k2: n, k3: n, k4: n, k5: n, k6: n, k7: n, k8: n, k9: n };
   return a[0] + weighed(b) + sumPair(p) + w.k9;
@@ -89,7 +89,7 @@ function handed(n: number): number {
 function early(n: number): number {
   const a: number[] = [n, n * 2];
   let t: number = 0;
-  for (let i: number = 0; i < 100; i++) {
+  for (let i: number = 0; i < 100; ++i) {
     const b: number[] = [i];
     t = t + b[0];
     if (i === n) return a[1] + t;
@@ -101,7 +101,7 @@ function early(n: number): number {
 // Grown items and grown entries: each freed with its record.
 function grown(n: number): number {
   const a: number[] = [];
-  for (let i: number = 0; i < 100; i++) a.push(i + n);
+  for (let i: number = 0; i < 100; ++i) a.push(i + n);
   const w: Wide = { k0: n, k1: n + 1, k2: n + 2, k3: n + 3, k4: n + 4, k5: n + 5, k6: n + 6, k7: n + 7, k8: n + 8, k9: n + 9 };
   return weighed(a) + w.k0 + w.k9 + toNumber(a.length);
 }
@@ -135,7 +135,7 @@ function depth(n: number): number {
 
 let total: number = 0;
 const outs: number[][] = [];
-for (let i: number = 0; i < 200; i++) {
+for (let i: number = 0; i < 200; ++i) {
   outs.push(made(i));
   total = total + churn(i);
 }
@@ -144,7 +144,7 @@ for (const o of outs) check = check + weighed(o);
 print_line(`${check} ${total}`);
 
 const flagged: number[][] = [];
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   flagged.push(maybe(i, i % 2 === 0));
   total = total + churn(i);
 }
@@ -153,7 +153,7 @@ for (const o of flagged) check = check + weighed(o);
 print_line(`${check}`);
 
 const boxes: Box[] = [];
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   const box: Box = { items: [], count: 0 };
   check = check + fill(box, i);
   boxes.push(box);
@@ -164,7 +164,7 @@ print_line(`${check}`);
 
 const shelf: number[][] = [[0]];
 check = 0;
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + shelve(shelf, i);
   total = total + churn(i);
 }
@@ -172,7 +172,7 @@ for (const s of shelf) check = check + weighed(s);
 print_line(`${check}`);
 
 check = 0;
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + handed(i);
   total = total + churn(i);
 }
@@ -180,21 +180,21 @@ for (const k of kept) check = check + weighed(k);
 print_line(`${check}`);
 
 check = 0;
-for (let i: number = 0; i < 120; i++) {
+for (let i: number = 0; i < 120; ++i) {
   check = check + early(i % 70);
   total = total + churn(i);
 }
 print_line(`${check}`);
 
 check = 0;
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + grown(i);
   total = total + churn(i);
 }
 print_line(`${check}`);
 
 check = 0;
-for (let i: number = 0; i < 30; i++) {
+for (let i: number = 0; i < 30; ++i) {
   check = check + depth(i);
   total = total + churn(i);
 }
@@ -203,7 +203,7 @@ print_line(`${check} ${total}`);
 const base: Pair = { left: 1, right: 2 };
 const pairs: Pair[] = [];
 check = 0;
-for (let i: number = 0; i < 100; i++) {
+for (let i: number = 0; i < 100; ++i) {
   check = check + chosen(i, i % 2 === 0, base);
   pairs.push(chosenOut(i, i % 3 === 0, base));
   check = check + chosenStored(i, i % 2 === 1, base, pairs);

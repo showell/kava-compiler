@@ -20,8 +20,8 @@ print_line(`${1 / toNumber(zero)} ${-1 / toNumber(zero)} ${toNumber(zero) / toNu
 let i: i64 = 2147483640;
 let steps: i32 = 0;
 while (i < 2147483660) {
-  i++;
-  steps++;
+  ++i;
+  ++steps;
 }
 print_line(`${i} ${steps}`);
 let j: i64 = -2147483640;
@@ -34,21 +34,21 @@ let k: number = 9007199254740980;
 let n: i32 = 0;
 while (n < 15) {
   k = k + 1;
-  n++;
+  ++n;
 }
 print_line(`${k} ${n}`);
 let p: number = 1;
-for (let q: i32 = 0; q < 40; q++) {
+for (let q: i32 = 0; q < 40; ++q) {
   p = p * 3;
 }
 print_line(`${p}`);
 let m: i32 = 0;
-for (let r: i32 = 0; r < 10; r++) {
+for (let r: i32 = 0; r < 10; ++r) {
   m = (m * 31 + r) % 1000003;
 }
 print_line(`${m}`);
 let down: i32 = 0;
-for (let s: i32 = 0; s < 5; s++) {
+for (let s: i32 = 0; s < 5; ++s) {
   down = down - s;
 }
 print_line(`${down} ${down % 4} ${down * 0}`);

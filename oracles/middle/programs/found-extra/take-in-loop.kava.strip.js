@@ -1,7 +1,7 @@
 // A take in a `for` loop's body: walked more than once, listed once.
 function drain(m, n) {
   let got = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     got += m[$kava_take()](i).length;
   }
   return got;

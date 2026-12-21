@@ -67,6 +67,9 @@ and write (given : js_write) : write =
   | Assign a ->
     let target = target a.target in
     Assign { target; operator = a.operator; value = expression a.value; position = a.position; operator_position = a.operator_position; span = a.span }
+  | Update ({ fixity = Postfix; _ } as u) ->
+    let prefix : js_write = Update { u with fixity = Prefix } in
+    raise (Inside (u.position, Printf.sprintf "`%s` is a postfix step: write `%s`" (Expression_text.js_write_spelling given) (Expression_text.js_write_spelling prefix)))
   | Update u -> Update { target = target u.target; step = u.step; fixity = u.fixity; position = u.position; operator_position = u.operator_position; span = u.span }
   | Destructure (assigned, value, site) ->
     let assigned = pattern assigned in

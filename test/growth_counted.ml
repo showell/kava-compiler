@@ -40,7 +40,7 @@ let read_of text =
 let functions n =
   String.concat ""
     (List.init n (fun i ->
-         Printf.sprintf "function f%d(a) {\n  let x = a + %d;\n  if (x > 2) { return [x, \"s\" + x]; }\n  for (let k = 0; k < 2; k++) { x = x * k; }\n  return { k: x, f: () => x };\n}\nprint_line(`${f%d(1).k}`);\n" i i i))
+         Printf.sprintf "function f%d(a) {\n  let x = a + %d;\n  if (x > 2) { return [x, \"s\" + x]; }\n  for (let k = 0; k < 2; ++k) { x = x * k; }\n  return { k: x, f: () => x };\n}\nprint_line(`${f%d(1).k}`);\n" i i i))
 
 let js_run text () =
   match Vm_commands.js_vm_main ~out:ignore [ text ] with

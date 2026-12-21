@@ -31,14 +31,14 @@ function span(path) {
   for (const p of path) {
     if (seen === 0) first = p;
     last = p;
-    seen++;
+    ++seen;
   }
   return { from: first, to: last };
 }
 
 function counted(path) {
   let n = 0;
-  for (const p of path) n++;
+  for (const p of path) ++n;
   return n;
 }
 

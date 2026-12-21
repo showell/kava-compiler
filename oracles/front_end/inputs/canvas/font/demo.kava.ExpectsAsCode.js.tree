@@ -1693,9 +1693,9 @@ n	694	1	Update
 n	695	1	ToName
 a	696	1	i
 a	696	2	Local	0	0
-a	696	3	89	30
+a	696	3	89	32
 a	695	2	Increment
-a	695	3	Postfix
+a	695	3	Prefix
 a	695	4	89	30
 n	683	body	BlockStatement
 n	697	1	Block
@@ -2651,9 +2651,9 @@ n	1058	1	Update
 n	1059	1	ToName
 a	1060	1	i
 a	1060	2	Local	0	0
-a	1060	3	119	30
+a	1060	3	119	32
 a	1059	2	Increment
-a	1059	3	Postfix
+a	1059	3	Prefix
 a	1059	4	119	30
 n	1047	body	Expression
 n	1061	1	Call

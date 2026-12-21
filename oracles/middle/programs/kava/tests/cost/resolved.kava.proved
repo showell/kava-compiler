@@ -3,7 +3,7 @@ traps	10
 trap	0	6	12	Overflow	i64
 trap	1	17	17	Indexed	-
 trap	2	17	3	Stored	-
-trap	3	21	42	Stepped(Increment, Postfix)	i64
+trap	3	21	42	Stepped(Increment, Prefix)	i64
 trap	4	21	60	Indexed	-
 trap	5	21	65	Overflow	i64
 trap	6	21	79	Overflow	i64

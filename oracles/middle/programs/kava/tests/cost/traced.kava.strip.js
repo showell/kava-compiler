@@ -37,9 +37,9 @@ function reassigned(xs) {
 
 function counted(xs) {
   let n = 0;
-  for (const x of xs) n++;
+  for (const x of xs) ++n;
   let s = 0;
-  for (let i = 0; i < n; i++) s += xs[i];
+  for (let i = 0; i < n; ++i) s += xs[i];
   return s;
 }
 
@@ -49,7 +49,7 @@ function counted(xs) {
 
 function scan(k) {
   let t = 0;
-  for (let i = 0; i < k; i++) t++;
+  for (let i = 0; i < k; ++i) ++t;
   return t;
 }
 
@@ -62,7 +62,7 @@ function rows(k, n) {
     return j + j;
   }
   let t = 0;
-  for (let j = 0; j < n; j++) t += scan(k);
+  for (let j = 0; j < n; ++j) t += scan(k);
   return twice(t);
 }
 

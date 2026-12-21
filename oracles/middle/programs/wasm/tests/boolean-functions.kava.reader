@@ -28,12 +28,12 @@ uses	20	{name="DEBUG", index=73, line=18, column=10, role=Read, code=Ordinary}
 uses	21	{name="evens", index=77, line=20, column=5, role=Bound, code=Ordinary}
 uses	22	{name="i", index=84, line=21, column=10, role=Bound, code=Ordinary}
 uses	23	{name="i", index=88, line=21, column=17, role=Read, code=Ordinary}
-uses	24	{name="i", index=92, line=21, column=25, role=Updated, code=Ordinary}
+uses	24	{name="i", index=93, line=21, column=27, role=Updated, code=Ordinary}
 uses	25	{name="even", index=97, line=22, column=9, role=Bound, code=Ordinary}
 uses	26	{name="is_even", index=99, line=22, column=16, role=Read, code=Ordinary}
 uses	27	{name="i", index=101, line=22, column=24, role=Read, code=Ordinary}
 uses	28	{name="even", index=106, line=23, column=7, role=Read, code=Ordinary}
-uses	29	{name="evens", index=108, line=23, column=13, role=Updated, code=Ordinary}
+uses	29	{name="evens", index=109, line=23, column=15, role=Updated, code=Ordinary}
 uses	30	{name="print_line", index=112, line=25, column=1, role=Read, code=Ordinary}
 uses	31	{name="evens", index=115, line=25, column=15, role=Read, code=Ordinary}
 uses	32	{name="is_even", index=117, line=25, column=24, role=Read, code=Ordinary}

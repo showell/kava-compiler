@@ -16,7 +16,7 @@ uses	1	{name="i", index=23, line=8, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=29, line=8, column=37, role=Read, code=Ordinary}
 uses	3	{name="o", index=31, line=8, column=41, role=Read, code=Ordinary}
 uses	4	{name="length", index=33, line=8, column=43, role=Field, code=Ordinary}
-uses	5	{name="i", index=35, line=8, column=51, role=Updated, code=Ordinary}
+uses	5	{name="i", index=36, line=8, column=53, role=Updated, code=Ordinary}
 uses	6	{name="print_line", index=38, line=8, column=56, role=Read, code=Ordinary}
 uses	7	{name="i", index=41, line=8, column=70, role=Read, code=Ordinary}
 constants	1

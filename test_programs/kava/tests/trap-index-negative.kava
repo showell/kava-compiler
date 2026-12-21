@@ -2,8 +2,8 @@
 // every length: the loop reads down from the last item, to 0, then to -1.
 function down(cells: boolean[], from: i64, low: i64): i64 {
   let count: i64 = 0;
-  for (let i: i64 = from; i >= low; i--) {
-    if (cells[i]) count++;
+  for (let i: i64 = from; i >= low; --i) {
+    if (cells[i]) ++count;
   }
   return count;
 }

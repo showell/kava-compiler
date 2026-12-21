@@ -43,7 +43,7 @@ function falls(start) {
   return seen.join(",");
 }
 print_line(`${falls("a")} ${falls("b")} ${falls("d")} ${falls("z")}`);
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 5; ++i) {
   switch (i % 3) {
     case 0:
       continue;
@@ -71,6 +71,6 @@ outer: for (const row of [[1, 2], [3, 4]]) {
 }
 let k = 0;
 do {
-  k++;
+  ++k;
 } while (k < 3);
 print_line(`${k}`);

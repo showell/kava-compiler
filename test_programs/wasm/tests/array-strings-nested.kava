@@ -4,7 +4,7 @@
 // (none, one and many items, an empty separator), and an i64[][] and a
 // string[][] grown row by row, each row pushed to through a walk.
 const s: string[] = [];
-for (let i: i32 = 0; i < 70; i++) s.push("w" + i);
+for (let i: i32 = 0; i < 70; ++i) s.push("w" + i);
 print_line(`${s.length} ${s[0]} ${s[3]} ${s[4]} ${s[5]} ${s[69]} ${s[s.length - 1]}`);
 s[0] = "first";
 s[s.length] = "past";
@@ -15,12 +15,12 @@ print_line(`${"[" + none.join(",") + "]"} ${one.join(",")} ${s.join("").length}`
 const parts: string[] = ["a", "é", "😀"];
 print_line(`${parts.join("")} ${parts.join(" | ")} ${parts.join("").length}`);
 const grid: i64[][] = [];
-for (let r: i64 = 0; r < 9; r++) {
+for (let r: i64 = 0; r < 9; ++r) {
   const row: i64[] = [r];
   grid.push(row);
 }
 for (const row of grid) {
-  for (let k: i32 = 0; k < 6; k++) row.push(row.length * 10);
+  for (let k: i32 = 0; k < 6; ++k) row.push(row.length * 10);
 }
 let total: i64 = 0;
 for (const row of grid) for (const x of row) total = total + x;

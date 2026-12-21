@@ -1,6 +1,6 @@
 function fact(n) {
   let r = 1;
-  for (let i = 2; i <= n; i++) {
+  for (let i = 2; i <= n; ++i) {
     r = r * i;
   }
   return r;
@@ -32,9 +32,9 @@ print_line(`${big} ${-big} ${quiet(1)} ${undefined}`);
 print_line("");
 print_line(`${2 >= 2} ${2 <= 1} ${NaN === NaN} ${NaN !== NaN} ${1 === 1} ${true === false}`);
 let x = 10;
-x++;
 ++x;
-x--;
+++x;
+--x;
 const before = x;
 ++x;
 ++x;

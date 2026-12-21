@@ -12,7 +12,7 @@ uses	4	{name="inside", index=22, line=12, column=7, role=Bound, code=Ordinary}
 uses	5	{name="apart", index=27, line=13, column=7, role=Bound, code=Ordinary}
 uses	6	{name="i", index=34, line=14, column=12, role=Bound, code=Ordinary}
 uses	7	{name="i", index=38, line=14, column=19, role=Read, code=Ordinary}
-uses	8	{name="i", index=42, line=14, column=26, role=Updated, code=Ordinary}
+uses	8	{name="i", index=43, line=14, column=28, role=Updated, code=Ordinary}
 uses	9	{name="i", index=48, line=15, column=9, role=Read, code=Ordinary}
 uses	10	{name="low", index=52, line=15, column=18, role=Assigned, code=Ordinary}
 uses	11	{name="low", index=54, line=15, column=24, role=Read, code=Ordinary}
@@ -44,7 +44,7 @@ uses	36	{name="apart", index=159, line=25, column=18, role=Read, code=Ordinary}
 uses	37	{name="negative", index=165, line=27, column=9, role=Bound, code=Ordinary}
 uses	38	{name="j", index=173, line=28, column=12, role=Bound, code=Ordinary}
 uses	39	{name="j", index=178, line=28, column=20, role=Read, code=Ordinary}
-uses	40	{name="j", index=182, line=28, column=27, role=Updated, code=Ordinary}
+uses	40	{name="j", index=183, line=28, column=29, role=Updated, code=Ordinary}
 uses	41	{name="j", index=188, line=29, column=9, role=Read, code=Ordinary}
 uses	42	{name="negative", index=195, line=30, column=5, role=Read, code=Ordinary}
 uses	43	{name="push", index=197, line=30, column=14, role=Field, code=Ordinary}

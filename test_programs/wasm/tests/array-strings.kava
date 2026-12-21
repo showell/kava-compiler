@@ -2,7 +2,7 @@
 // place, walked, joined by `+`, passed and returned, and non-ASCII text.
 function joined(words, gap) {
   let s = "";
-  for (let i = 0; i < words.length; i++) {
+  for (let i = 0; i < words.length; ++i) {
     if (i > 0) s = s + gap;
     s = s + words[i];
   }
@@ -11,7 +11,7 @@ function joined(words, gap) {
 
 function upto(n) {
   const out = [];
-  for (let i = 0; i < n; i++) out.push("w" + i);
+  for (let i = 0; i < n; ++i) out.push("w" + i);
   return out;
 }
 

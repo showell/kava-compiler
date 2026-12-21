@@ -21,11 +21,11 @@ while (count < 4000) {
   let steps = (seed % 63) - 32;
   while (steps > 0) {
     x = x * 1e10;
-    steps--;
+    --steps;
   }
   while (steps < 0) {
     x = x / 1e10;
-    steps++;
+    ++steps;
   }
   seed = (seed * 16807) % m;
   const sign = seed % 2 === 0 ? 1 : -1;

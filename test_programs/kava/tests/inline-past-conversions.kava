@@ -21,7 +21,7 @@ function quarters(places: i64[], program: i64): i64 {
 
 function widened(n: i32): i64 {
   let run: i64 = 0;
-  for (let i: i32 = 0; i < n; i++) run = step(run, toI64(i) % 4);
+  for (let i: i32 = 0; i < n; ++i) run = step(run, toI64(i) % 4);
   return run;
 }
 
@@ -31,14 +31,14 @@ function three(): i64 {
 
 function threes(n: i64): i64 {
   let total: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) total = total + three();
+  for (let i: i64 = 0; i < n; ++i) total = total + three();
   return total;
 }
 
 // Near misses.
 function chosen(n: i64): i64 {
   let run: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) run = step(run, i > 2 ? 1 : 2);
+  for (let i: i64 = 0; i < n; ++i) run = step(run, i > 2 ? 1 : 2);
   return run;
 }
 
@@ -48,13 +48,13 @@ function added(a, b) {
 
 function passed(f, n) {
   let run = 0;
-  for (let i = 0; i < n; i++) run = f(run, i);
+  for (let i = 0; i < n; ++i) run = f(run, i);
   return run;
 }
 
 function divided(n: i64): i64 {
   let total: i64 = 0;
-  for (let i: i64 = 1; i <= n; i++) total = total + divTrunc(n, i);
+  for (let i: i64 = 1; i <= n; ++i) total = total + divTrunc(n, i);
   return total;
 }
 

@@ -12,5 +12,5 @@ function same(n: i32): i32 {
 }
 
 let t: i32 = 0;
-for (let i: i32 = 0; i < 4; i++) t = t + same(i);
+for (let i: i32 = 0; i < 4; ++i) t = t + same(i);
 print_line(`${t}`);

@@ -82,15 +82,15 @@ uses	11	{name="n", index=44, line=15, column=7, role=Bound, code=Ordinary}
 uses	12	{name="i", index=53, line=16, column=12, role=Bound, code=Ordinary}
 uses	13	{name="i", index=59, line=16, column=24, role=Read, code=Ordinary}
 uses	14	{name="limit", index=61, line=16, column=28, role=Read, code=Ordinary}
-uses	15	{name="i", index=63, line=16, column=35, role=Updated, code=Ordinary}
+uses	15	{name="i", index=64, line=16, column=37, role=Updated, code=Ordinary}
 uses	16	{name="i", index=69, line=17, column=9, role=Read, code=Ordinary}
-uses	17	{name="n", index=75, line=17, column=22, role=Updated, code=Ordinary}
+uses	17	{name="n", index=76, line=17, column=24, role=Updated, code=Ordinary}
 uses	18	{name="n", index=80, line=19, column=10, role=Read, code=Ordinary}
 uses	19	{name="places", index=84, line=21, column=7, role=Bound, code=Ordinary}
 uses	20	{name="sum", index=105, line=22, column=5, role=Bound, code=Ordinary}
 uses	21	{name="bits", index=114, line=23, column=10, role=Bound, code=Ordinary}
 uses	22	{name="bits", index=120, line=23, column=25, role=Read, code=Ordinary}
-uses	23	{name="bits", index=124, line=23, column=38, role=Updated, code=Ordinary}
+uses	23	{name="bits", index=125, line=23, column=40, role=Updated, code=Ordinary}
 uses	24	{name="place", index=131, line=24, column=14, role=Bound, code=Ordinary}
 uses	25	{name="places", index=133, line=24, column=23, role=Read, code=Ordinary}
 uses	26	{name="sum", index=135, line=24, column=31, role=Assigned, code=Ordinary}
@@ -112,7 +112,7 @@ uses	41	{name="a", index=187, line=28, column=5, role=Bound, code=Ordinary}
 uses	42	{name="b", index=194, line=29, column=5, role=Bound, code=Ordinary}
 uses	43	{name="i", index=203, line=30, column=10, role=Bound, code=Ordinary}
 uses	44	{name="i", index=209, line=30, column=22, role=Read, code=Ordinary}
-uses	45	{name="i", index=213, line=30, column=30, role=Updated, code=Ordinary}
+uses	45	{name="i", index=214, line=30, column=32, role=Updated, code=Ordinary}
 uses	46	{name="a", index=217, line=31, column=3, role=Assigned, code=Ordinary}
 uses	47	{name="a", index=219, line=31, column=7, role=Read, code=Ordinary}
 uses	48	{name="i", index=221, line=31, column=11, role=Read, code=Ordinary}
@@ -138,8 +138,8 @@ uses	67	{name="b", index=272, line=35, column=61, role=Read, code=Ordinary}
 uses	68	{name="wide", index=277, line=36, column=5, role=Bound, code=Ordinary}
 uses	69	{name="i", index=286, line=37, column=10, role=Bound, code=Ordinary}
 uses	70	{name="i", index=292, line=37, column=22, role=Read, code=Ordinary}
-uses	71	{name="i", index=296, line=37, column=31, role=Updated, code=Ordinary}
-uses	72	{name="wide", index=299, line=37, column=36, role=Updated, code=Ordinary}
+uses	71	{name="i", index=297, line=37, column=33, role=Updated, code=Ordinary}
+uses	72	{name="wide", index=300, line=37, column=38, role=Updated, code=Ordinary}
 uses	73	{name="print_line", index=302, line=38, column=1, role=Read, code=Ordinary}
 uses	74	{name="wide", index=305, line=38, column=15, role=Read, code=Ordinary}
 uses	75	{name="wide", index=307, line=38, column=23, role=Read, code=Ordinary}
@@ -148,7 +148,7 @@ uses	77	{name="near", index=318, line=39, column=5, role=Bound, code=Ordinary}
 uses	78	{name="steps", index=325, line=40, column=5, role=Bound, code=Ordinary}
 uses	79	{name="i", index=334, line=41, column=10, role=Bound, code=Ordinary}
 uses	80	{name="i", index=340, line=41, column=22, role=Read, code=Ordinary}
-uses	81	{name="i", index=344, line=41, column=29, role=Updated, code=Ordinary}
+uses	81	{name="i", index=345, line=41, column=31, role=Updated, code=Ordinary}
 uses	82	{name="near", index=348, line=42, column=3, role=Assigned, code=Ordinary}
 uses	83	{name="near", index=350, line=42, column=10, role=Read, code=Ordinary}
 uses	84	{name="steps", index=354, line=43, column=3, role=Updated, code=Ordinary}
@@ -158,7 +158,7 @@ uses	87	{name="steps", index=364, line=45, column=23, role=Read, code=Ordinary}
 uses	88	{name="z", index=369, line=46, column=5, role=Bound, code=Ordinary}
 uses	89	{name="i", index=378, line=47, column=10, role=Bound, code=Ordinary}
 uses	90	{name="i", index=384, line=47, column=22, role=Read, code=Ordinary}
-uses	91	{name="i", index=388, line=47, column=29, role=Updated, code=Ordinary}
+uses	91	{name="i", index=389, line=47, column=31, role=Updated, code=Ordinary}
 uses	92	{name="z", index=391, line=47, column=34, role=Assigned, code=Ordinary}
 uses	93	{name="z", index=393, line=47, column=38, role=Read, code=Ordinary}
 uses	94	{name="print_line", index=398, line=48, column=1, role=Read, code=Ordinary}

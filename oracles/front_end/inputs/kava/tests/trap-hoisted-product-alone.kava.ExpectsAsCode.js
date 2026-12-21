@@ -4,7 +4,7 @@ function alone(x     , y     , n     )      {
   const a      = x % 1073741824;
   const b      = y % 1073741824;
   let total      = 0;
-  for (let j      = 0; j < n; j++) {
+  for (let j      = 0; j < n; ++j) {
     total = total + a * b;
   }
   return total;

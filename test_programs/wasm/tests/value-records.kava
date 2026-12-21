@@ -66,7 +66,7 @@ function main(): void {
   vs[1] = scaled(vs[0], 10);
   print_line(`${total(vs)}`);
   const ws: V[] = [];
-  for (let i: i64 = 2; i >= 0; i--) {
+  for (let i: i64 = 2; i >= 0; --i) {
     ws.push(vs[i]);
   }
   ws.sort((l, r) => l.x - r.x);

@@ -13,15 +13,15 @@ function seenBefore(xs: i64[], i: i64): boolean {
 
 function uniqueCount(xs: i64[]): i64 cost linear(xs.length) {
   let count: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) {
-    if (!seenBefore(xs, i)) count++;
+  for (let i: i64 = 0; i < xs.length; ++i) {
+    if (!seenBefore(xs, i)) ++count;
   }
   return count;
 }
 
 size uniqueCount(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(i % 100);
+  for (let i = 0; i < n; ++i) xs.push(i % 100);
   return [xs];
 }
 

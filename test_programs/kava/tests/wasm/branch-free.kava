@@ -7,21 +7,21 @@
 // doesn't read it.
 function bounded(xs: boolean[], flag: boolean, n: i64): i64 {
   let count: i64 = 0;
-  for (let k: i64 = 0; k < n; k++) {
-    if (k < xs.length && xs[k] && flag) count++;
+  for (let k: i64 = 0; k < n; ++k) {
+    if (k < xs.length && xs[k] && flag) ++count;
   }
   return count;
 }
 function between(lo: i64, hi: i64): i64 {
   let left: i64 = 100;
-  for (let k: i64 = 0; k < 10; k++) {
-    if (lo <= k && k < hi && k !== 5) left--;
+  for (let k: i64 = 0; k < 10; ++k) {
+    if (lo <= k && k < hi && k !== 5) --left;
   }
   return left;
 }
 function trees(xs: boolean[]): i32 {
   let n: i32 = 0;
-  for (let k: i64 = 0; k < xs.length; k++) if (xs[k]) n++;
+  for (let k: i64 = 0; k < xs.length; ++k) if (xs[k]) ++n;
   return n;
 }
 function odd(k: i64): boolean {
@@ -31,9 +31,9 @@ function kept(xs: boolean[]): i64 {
   let called: i64 = 0;
   let next: i64 = 0;
   let twice: i64 = 0;
-  for (let k: i64 = 0; k < xs.length; k++) {
-    if (xs[k] && odd(k)) called++;
-    if (k + 1 < xs.length && xs[k + 1]) next++;
+  for (let k: i64 = 0; k < xs.length; ++k) {
+    if (xs[k] && odd(k)) ++called;
+    if (k + 1 < xs.length && xs[k + 1]) ++next;
     if (xs[k]) twice += 2;
   }
   return called * 10000 + next * 100 + twice;
@@ -47,15 +47,15 @@ print_line(`${kept(xs)}`);
 // is false: the branch-free read loads nothing of the array.
 function guarded(xs: boolean[], flag: boolean, from: i64, n: i64): i64 {
   let count: i64 = 0;
-  for (let k: i64 = from; k < from + n; k++) {
-    if (flag && xs[k]) count++;
+  for (let k: i64 = from; k < from + n; ++k) {
+    if (flag && xs[k]) ++count;
   }
   return count;
 }
 function positive(ys: number[], flag: boolean, n: i64): i64 {
   let count: i64 = 0;
-  for (let k: i64 = 0; k < n; k++) {
-    if (flag && ys[k] > 0) count++;
+  for (let k: i64 = 0; k < n; ++k) {
+    if (flag && ys[k] > 0) ++count;
   }
   return count;
 }

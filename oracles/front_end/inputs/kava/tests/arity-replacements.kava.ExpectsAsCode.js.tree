@@ -412,9 +412,9 @@ n	171	1	Update
 n	172	1	ToName
 a	173	1	i
 a	173	2	Local	0	0
-a	173	3	20	50
+a	173	3	20	52
 a	172	2	Increment
-a	172	3	Postfix
+a	172	3	Prefix
 a	172	4	20	50
 n	155	body	If
 n	174	1	Binary

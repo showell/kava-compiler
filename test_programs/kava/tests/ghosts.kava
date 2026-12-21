@@ -27,7 +27,7 @@ class Ledger {
 function fill(n) {
   const ledger = new Ledger();
   ghost let checked = 0;
-  for (let i = 1; i <= n; i++) {
+  for (let i = 1; i <= n; ++i) {
     ledger.post(i);
     ghost checked += i;
   }

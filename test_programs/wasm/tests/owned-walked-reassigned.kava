@@ -10,7 +10,7 @@ function row(n: number): own R {
 function main(): void {
   own let xs: R[] = [row(1), row(2), row(3)];
   let t: number = 0;
-  for (let round: i64 = 0; round < 3000; round++) {
+  for (let round: i64 = 0; round < 3000; ++round) {
     outer: for (const a of xs) {
       for (const b of xs) {
         t = t + a.n * b.parts[1];

@@ -20,15 +20,15 @@ const twice = o.n;
 --o.n;
 console.log(`${before} ${once} ${twice} ${twice} ${o.n}`);
 let total = 0;
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 10; ++i) {
   o.n += i;
   o.p.q = i * 2;
   total = total + o.p.q;
 }
 console.log(`${o.n} ${total} ${o.p.q}`);
 const counts = { hits: 0, misses: 0 };
-for (let i = 0; i < 100; i++) {
-  if (i % 3 === 0) counts.hits++;
+for (let i = 0; i < 100; ++i) {
+  if (i % 3 === 0) ++counts.hits;
   else counts.misses += 1;
 }
 console.log(`${counts.hits} ${counts.misses}`);

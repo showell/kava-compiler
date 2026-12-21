@@ -6,8 +6,8 @@
 // Each must give what node gives.
 function main() {
   const kept = [];
-  for (let i = -3; i < 4; i++) {
-    for (let j = -2; j < 3; j++) {
+  for (let i = -3; i < 4; ++i) {
+    for (let j = -2; j < 3; ++j) {
       const less = i < j;
       const atMost = i <= j;
       kept.push(less);
@@ -19,13 +19,13 @@ function main() {
     }
   }
   let trues = 0;
-  for (const answer of kept) if (answer) trues++;
+  for (const answer of kept) if (answer) ++trues;
   const literals = [];
-  for (let k = -2; k < 3; k++) {
+  for (let k = -2; k < 3; ++k) {
     for (const v of [k < 0, 0 < k, k <= 1, 2 >= k, k === 1, -1 !== k]) literals.push(v);
   }
   const met = [];
-  for (let m = 0; m < 5; m++) {
+  for (let m = 0; m < 5; ++m) {
     const either = m < 1 || m > 3;
     const chosen = m >= 2 ? m === 2 : m !== 0;
     let joined = 0;

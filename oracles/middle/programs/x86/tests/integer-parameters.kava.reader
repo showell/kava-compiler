@@ -10,7 +10,7 @@ uses	2	{name="total", index=7, line=7, column=7, role=Bound, code=Ordinary}
 uses	3	{name="j", index=14, line=8, column=12, role=Bound, code=Ordinary}
 uses	4	{name="j", index=18, line=8, column=19, role=Read, code=Ordinary}
 uses	5	{name="k", index=20, line=8, column=23, role=Read, code=Ordinary}
-uses	6	{name="j", index=22, line=8, column=26, role=Updated, code=Ordinary}
+uses	6	{name="j", index=23, line=8, column=28, role=Updated, code=Ordinary}
 uses	7	{name="total", index=25, line=8, column=31, role=Assigned, code=Ordinary}
 uses	8	{name="total", index=27, line=8, column=39, role=Read, code=Ordinary}
 uses	9	{name="j", index=30, line=8, column=48, role=Read, code=Ordinary}
@@ -35,7 +35,7 @@ uses	27	{name="demoted", index=109, line=31, column=10, role=Bound, code=Ordinar
 uses	28	{name="n", index=111, line=31, column=18, role=Bound, code=Ordinary}
 uses	29	{name="i", index=117, line=32, column=12, role=Bound, code=Ordinary}
 uses	30	{name="i", index=121, line=32, column=19, role=Read, code=Ordinary}
-uses	31	{name="i", index=125, line=32, column=26, role=Updated, code=Ordinary}
+uses	31	{name="i", index=126, line=32, column=28, role=Updated, code=Ordinary}
 uses	32	{name="i", index=131, line=33, column=9, role=Read, code=Ordinary}
 uses	33	{name="n", index=135, line=33, column=18, role=Assigned, code=Ordinary}
 uses	34	{name="n", index=137, line=33, column=22, role=Read, code=Ordinary}
@@ -64,7 +64,7 @@ uses	56	{name="main", index=208, line=55, column=10, role=Bound, code=Ordinary}
 uses	57	{name="all", index=213, line=56, column=7, role=Bound, code=Ordinary}
 uses	58	{name="r", index=220, line=57, column=12, role=Bound, code=Ordinary}
 uses	59	{name="r", index=224, line=57, column=19, role=Read, code=Ordinary}
-uses	60	{name="r", index=228, line=57, column=26, role=Updated, code=Ordinary}
+uses	60	{name="r", index=229, line=57, column=28, role=Updated, code=Ordinary}
 uses	61	{name="all", index=231, line=57, column=31, role=Assigned, code=Ordinary}
 uses	62	{name="all", index=233, line=57, column=37, role=Read, code=Ordinary}
 uses	63	{name="steps", index=235, line=57, column=43, role=Read, code=Ordinary}
@@ -90,7 +90,7 @@ uses	82	{name="i", index=341, line=65, column=12, role=Bound, code=Ordinary}
 uses	83	{name="i", index=345, line=65, column=19, role=Read, code=Ordinary}
 uses	84	{name="a", index=347, line=65, column=23, role=Read, code=Ordinary}
 uses	85	{name="length", index=349, line=65, column=25, role=Field, code=Ordinary}
-uses	86	{name="i", index=351, line=65, column=33, role=Updated, code=Ordinary}
+uses	86	{name="i", index=352, line=65, column=35, role=Updated, code=Ordinary}
 uses	87	{name="picked", index=354, line=65, column=38, role=Assigned, code=Ordinary}
 uses	88	{name="picked", index=356, line=65, column=47, role=Read, code=Ordinary}
 uses	89	{name="pick", index=358, line=65, column=56, role=Read, code=Ordinary}

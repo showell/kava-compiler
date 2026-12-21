@@ -37,7 +37,7 @@ uses	8	{name="total", index=37, line=6, column=7, role=Bound, code=Ordinary}
 uses	9	{name="j", index=46, line=7, column=12, role=Bound, code=Ordinary}
 uses	10	{name="j", index=52, line=7, column=24, role=Read, code=Ordinary}
 uses	11	{name="n", index=54, line=7, column=28, role=Read, code=Ordinary}
-uses	12	{name="j", index=56, line=7, column=31, role=Updated, code=Ordinary}
+uses	12	{name="j", index=57, line=7, column=33, role=Updated, code=Ordinary}
 uses	13	{name="total", index=60, line=8, column=5, role=Assigned, code=Ordinary}
 uses	14	{name="total", index=62, line=8, column=13, role=Read, code=Ordinary}
 uses	15	{name="a", index=64, line=8, column=21, role=Read, code=Ordinary}

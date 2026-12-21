@@ -33,4 +33,4 @@ function inside() {
 }
 print_line(`${inside()}`);
 
-for (let i = 0; i < 3; i++) print_line(`${pair(i, low)} ${pair(low, i)}`);
+for (let i = 0; i < 3; ++i) print_line(`${pair(i, low)} ${pair(low, i)}`);

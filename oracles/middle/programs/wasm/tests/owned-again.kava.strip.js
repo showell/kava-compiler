@@ -10,7 +10,7 @@
 // The sum of an array's items, each weighted by its place.
 function weighed(a) {
   let t = 0;
-  for (let i = 0; i < a.length; i++) t = t + a[i] * (i + 1);
+  for (let i = 0; i < a.length; ++i) t = t + a[i] * (i + 1);
   return t;
 }
 
@@ -24,7 +24,7 @@ function chained(n) {
   const sums = [];
   let prev = [0, 0];
   let cur = [0, 0];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     prev = cur;
     cur = [i, i * 2];
     const scratch = [i, i, i];
@@ -38,7 +38,7 @@ function chained(n) {
 function gathered(n) {
   const all = [];
   const sums = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const row = [i, i + 1];
     all.push(row);
     const p = { left: i, right: i + 2 };
@@ -53,7 +53,7 @@ function gathered(n) {
 function broken(n) {
   const sums = [];
   let last = [0];
-  for (let i = 0; i < 1000; i++) {
+  for (let i = 0; i < 1000; ++i) {
     last = [i, i * 3, i * 5];
     sums.push(weighed(last));
     if (i >= n) break;
@@ -65,7 +65,7 @@ function broken(n) {
 function skipping(n) {
   const sums = [];
   let held = [7];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const a = [i, i + 4];
     if (i % 3 === 0) {
       held = a;
@@ -79,9 +79,9 @@ function skipping(n) {
 // Nested loops: the inner site's last value is read by the outer loop.
 function nested(n) {
   const sums = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     let inner = [0];
-    for (let j = 0; j < 5; j++) {
+    for (let j = 0; j < 5; ++j) {
       inner = [i, j, i + j];
       sums.push(j);
     }
@@ -98,7 +98,7 @@ function churn(n) {
 }
 
 let total = 0;
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 40; ++i) {
   total = total + chained(i) + gathered(i) + broken(i % 9) + skipping(i) + nested(i % 6) + churn(i);
 }
 console.log(`${chained(50)} ${gathered(50)} ${broken(20)} ${skipping(50)} ${nested(7)}`);

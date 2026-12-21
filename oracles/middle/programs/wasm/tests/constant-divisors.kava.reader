@@ -86,7 +86,7 @@ uses	78	{name="places", index=374, line=33, column=7, role=Bound, code=Ordinary}
 uses	79	{name="total", index=383, line=34, column=5, role=Bound, code=Ordinary}
 uses	80	{name="bits", index=390, line=35, column=10, role=Bound, code=Ordinary}
 uses	81	{name="bits", index=395, line=35, column=22, role=Read, code=Ordinary}
-uses	82	{name="bits", index=399, line=35, column=33, role=Updated, code=Ordinary}
+uses	82	{name="bits", index=400, line=35, column=35, role=Updated, code=Ordinary}
 uses	83	{name="total", index=402, line=35, column=41, role=Assigned, code=Ordinary}
 uses	84	{name="total", index=405, line=35, column=50, role=Read, code=Ordinary}
 uses	85	{name="machine", index=412, line=35, column=73, role=Read, code=Ordinary}

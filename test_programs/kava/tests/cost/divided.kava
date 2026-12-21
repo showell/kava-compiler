@@ -5,7 +5,7 @@
 function halved(xs: i64[]): i64 cost linear(xs.length) {
   const half = divTrunc(xs.length, 2);
   let s: i64 = 0;
-  for (let i: i64 = 0; i < half; i++) s += xs[i];
+  for (let i: i64 = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -16,7 +16,7 @@ size halved(n) {
 function thirds(xs: i64[]): i64 cost linear(xs.length) {
   const third = divFloor(xs.length, 3);
   let s: i64 = 0;
-  for (let i: i64 = 0; i < third; i++) s += xs[i];
+  for (let i: i64 = 0; i < third; ++i) s += xs[i];
   return s;
 }
 

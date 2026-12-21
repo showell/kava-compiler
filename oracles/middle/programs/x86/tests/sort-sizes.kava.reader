@@ -13,7 +13,7 @@ uses	5	{name="seed", index=17, line=9, column=11, role=Read, code=Ordinary}
 uses	6	{name="i", index=22, line=10, column=12, role=Bound, code=Ordinary}
 uses	7	{name="i", index=26, line=10, column=19, role=Read, code=Ordinary}
 uses	8	{name="n", index=28, line=10, column=23, role=Read, code=Ordinary}
-uses	9	{name="i", index=30, line=10, column=26, role=Updated, code=Ordinary}
+uses	9	{name="i", index=31, line=10, column=28, role=Updated, code=Ordinary}
 uses	10	{name="x", index=34, line=11, column=5, role=Assigned, code=Ordinary}
 uses	11	{name="x", index=37, line=11, column=10, role=Read, code=Ordinary}
 uses	12	{name="out", index=46, line=12, column=5, role=Read, code=Ordinary}
@@ -41,7 +41,7 @@ uses	33	{name="j", index=134, line=21, column=14, role=Bound, code=Ordinary}
 uses	34	{name="j", index=138, line=21, column=21, role=Read, code=Ordinary}
 uses	35	{name="sorted", index=140, line=21, column=25, role=Read, code=Ordinary}
 uses	36	{name="length", index=142, line=21, column=32, role=Field, code=Ordinary}
-uses	37	{name="j", index=144, line=21, column=40, role=Updated, code=Ordinary}
+uses	37	{name="j", index=145, line=21, column=42, role=Updated, code=Ordinary}
 uses	38	{name="sorted", index=150, line=22, column=11, role=Read, code=Ordinary}
 uses	39	{name="j", index=152, line=22, column=18, role=Read, code=Ordinary}
 uses	40	{name="k", index=157, line=22, column=25, role=Field, code=Ordinary}

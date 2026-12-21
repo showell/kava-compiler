@@ -6,7 +6,7 @@
 // now refuses: adversarial pass 13).
 function f(xs       )                             {
   let s      = 0;
-  for (let i      = 0; i < xs.length; i++) s += a();
+  for (let i      = 0; i < xs.length; ++i) s += a();
   return s;
   function a()      {
     return b();
@@ -30,7 +30,7 @@ function peek(p       )      {
 function g(a       , b       )                            {
   const c = b;
   let s      = 0;
-  for (let i      = 0; i < a.length; i++) s += c.length + peek(b);
+  for (let i      = 0; i < a.length; ++i) s += c.length + peek(b);
   return s;
 }
 
@@ -47,7 +47,7 @@ function h(xs       )                             {
   const holder        = [1];
   let first = 0;
   let s      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     [first] = [xs[i]];
     s += holder[0] + note(0, [1]) + copy.length;
   }

@@ -156,7 +156,7 @@ function normalizedTurn(turn) {
 function draws(seed, count) {
   let next = seed;
   const numbers = [];
-  for (let k = 0; k < count; k++) {
+  for (let k = 0; k < count; ++k) {
     next = nextSeed(next);
     numbers.push(unitOf(next));
   }
@@ -173,7 +173,7 @@ function scene(nodes, pointCount) {
   const spins = [];
   const axes = [];
   const points = [];
-  for (let i = 0; i < nodes; i++) {
+  for (let i = 0; i < nodes; ++i) {
     const drawn = draws(seed, 15);
     seed = drawn.seed;
     const position = vectorAt(drawn.numbers, 0);
@@ -185,7 +185,7 @@ function scene(nodes, pointCount) {
     spins.push(rotationBetween(to, nudged));
     axes.push(vectorNormalize(vectorAt(drawn.numbers, 12)));
   }
-  for (let j = 0; j < pointCount; j++) {
+  for (let j = 0; j < pointCount; ++j) {
     const drawn = draws(seed, 3);
     seed = drawn.seed;
     points.push(vectorAt(drawn.numbers, 0));
@@ -227,18 +227,18 @@ function movedPoint(world, point) {
 // lists, each the one reference to its list; the scene is only read.
 function frame(locals, worlds, given, nodes, points) {
   let sum = 0;
-  for (let i = 0; i < nodes; i++) {
+  for (let i = 0; i < nodes; ++i) {
     locals[i] = turned(locals[i], given.spins[i]);
   }
   worlds[0] = copied(locals[0]);
-  for (let i = 1; i < nodes; i++) {
+  for (let i = 1; i < nodes; ++i) {
     worlds[i] = poseCompose(worlds[Math.trunc((i - 1) / ( 2))], locals[i]);
   }
-  for (let i = 0; i < nodes; i++) {
+  for (let i = 0; i < nodes; ++i) {
     const turn = worldTurn(worlds[i], given.axes[i]);
     sum = sum + turn.x + turn.y + turn.z + turn.w;
   }
-  for (let j = 0; j < points; j++) {
+  for (let j = 0; j < points; ++j) {
     const moved = movedPoint(worlds[j % nodes], given.points[j]);
     sum = sum + moved.x + moved.y + moved.z;
   }
@@ -267,12 +267,12 @@ function main() {
   // locals' list, which its first frame's `set` copies.
   const locals = [];
   const worlds = [];
-  for (let i = 0; i < nodes; i++) {
+  for (let i = 0; i < nodes; ++i) {
     locals.push(copied(made.locals[i]));
     worlds.push(copied(made.locals[i]));
   }
   let sum = 0;
-  for (let r = 0; r < rounds; r++) {
+  for (let r = 0; r < rounds; ++r) {
     sum = sum + frame(locals, worlds, made, nodes, points);
   }
   // Truncated toward zero, as Roc's to_i64_wrap: far below 2^53 here.

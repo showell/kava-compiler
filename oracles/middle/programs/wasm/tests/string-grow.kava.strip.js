@@ -2,7 +2,7 @@
 // pass many of the memory's 64 KiB pages, so memory.grow runs again and
 // again: about 16 MB made in all.
 let big = "";
-for (let i = 0; i < 2000; i++) {
+for (let i = 0; i < 2000; ++i) {
   big += "abcdefgh";
 }
 console.log(`${big.length} ${big === big + "" ? "same" : "differs"}`);

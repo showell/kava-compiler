@@ -101,7 +101,7 @@ uses	93	{name="lin", index=548, line=46, column=102, role=Read, code=Ordinary}
 uses	94	{name="near", index=561, line=47, column=5, role=Bound, code=Ordinary}
 uses	95	{name="i", index=568, line=48, column=10, role=Bound, code=Ordinary}
 uses	96	{name="i", index=572, line=48, column=32, role=Read, code=Ordinary}
-uses	97	{name="i", index=576, line=48, column=54, role=Updated, code=Ordinary}
+uses	97	{name="i", index=577, line=48, column=56, role=Updated, code=Ordinary}
 uses	98	{name="near", index=579, line=48, column=59, role=Assigned, code=Ordinary}
 uses	99	{name="near", index=581, line=48, column=66, role=Read, code=Ordinary}
 uses	100	{name="i", index=584, line=48, column=74, role=Read, code=Ordinary}
@@ -110,7 +110,7 @@ uses	102	{name="i", index=597, line=50, column=10, role=Bound, code=Ordinary}
 uses	103	{name="top", index=599, line=50, column=14, role=Read, code=Ordinary}
 uses	104	{name="i", index=603, line=50, column=23, role=Read, code=Ordinary}
 uses	105	{name="top", index=605, line=50, column=27, role=Read, code=Ordinary}
-uses	106	{name="i", index=607, line=50, column=32, role=Updated, code=Ordinary}
+uses	106	{name="i", index=608, line=50, column=34, role=Updated, code=Ordinary}
 uses	107	{name="near", index=610, line=50, column=37, role=Assigned, code=Ordinary}
 uses	108	{name="near", index=612, line=50, column=44, role=Read, code=Ordinary}
 uses	109	{name="print_line", index=616, line=51, column=1, role=Read, code=Ordinary}
@@ -118,7 +118,7 @@ uses	110	{name="near", index=619, line=51, column=15, role=Read, code=Ordinary}
 uses	111	{name="walked", index=624, line=52, column=5, role=Bound, code=Ordinary}
 uses	112	{name="i", index=631, line=53, column=10, role=Bound, code=Ordinary}
 uses	113	{name="i", index=636, line=53, column=19, role=Read, code=Ordinary}
-uses	114	{name="i", index=640, line=53, column=27, role=Updated, code=Ordinary}
+uses	114	{name="i", index=641, line=53, column=29, role=Updated, code=Ordinary}
 uses	115	{name="walked", index=643, line=53, column=32, role=Assigned, code=Ordinary}
 uses	116	{name="walked", index=645, line=53, column=41, role=Read, code=Ordinary}
 uses	117	{name="Math", index=647, line=53, column=50, role=Read, code=Ordinary}

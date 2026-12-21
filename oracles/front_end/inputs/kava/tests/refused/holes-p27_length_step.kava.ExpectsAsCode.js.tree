@@ -28,10 +28,10 @@ n	14	1	ToMember
 n	15	1	Name
 a	16	1	xs
 a	16	2	Local	0	0
-a	16	3	4	3
+a	16	3	4	5
 a	15	2	length
 a	14	2	Increment
-a	14	3	Postfix
+a	14	3	Prefix
 a	14	4	4	3
 n	3	statements	Declare
 a	17	1	Const

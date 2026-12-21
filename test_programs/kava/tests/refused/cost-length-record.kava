@@ -3,7 +3,7 @@
 // up from it may start below 0: a length is an array's or a string's.
 function spin(n: i64, o: { length: i64 }): i64 cost linear(n) {
   let count: i64 = 0;
-  for (let j: i64 = o.length; j < n; j++) count++;
+  for (let j: i64 = o.length; j < n; ++j) ++count;
   return count;
 }
 

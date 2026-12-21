@@ -27,7 +27,7 @@ uses	5	{name="print_line", index=42, line=10, column=1, role=Read, code=Ordinary
 uses	6	{name="sum", index=48, line=11, column=5, role=Bound, code=Ordinary}
 uses	7	{name="i", index=57, line=12, column=10, role=Bound, code=Ordinary}
 uses	8	{name="i", index=63, line=12, column=22, role=Read, code=Ordinary}
-uses	9	{name="i", index=67, line=12, column=34, role=Updated, code=Ordinary}
+uses	9	{name="i", index=68, line=12, column=36, role=Updated, code=Ordinary}
 uses	10	{name="p", index=72, line=13, column=9, role=Bound, code=Ordinary}
 uses	11	{name="point", index=88, line=13, column=41, role=Read, code=Ordinary}
 uses	12	{name="i", index=90, line=13, column=47, role=Read, code=Ordinary}

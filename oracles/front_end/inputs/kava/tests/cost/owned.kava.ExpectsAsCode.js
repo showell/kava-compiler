@@ -4,7 +4,7 @@
 // runner finds the O(n^2) cliff and names it.
 function owned(n     )                     {
       let s = "";
-  for (let i      = 0; i < n; i++) s = s + "ab";
+  for (let i      = 0; i < n; ++i) s = s + "ab";
   return s.length;
 }
 
@@ -14,7 +14,7 @@ function owned(n     )                     {
 
 function copied(n     )                     {
   let s = "";
-  for (let i      = 0; i < n; i++) s = s + "ab";
+  for (let i      = 0; i < n; ++i) s = s + "ab";
   return s.length;
 }
 

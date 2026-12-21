@@ -7,7 +7,7 @@ trap	3	26	21	Overflow	i64
 trap	4	32	38	Overflow	i64
 trap	5	33	17	Overflow	i64
 trap	6	40	33	Overflow	i64
-trap	7	42	33	Stepped(Increment, Postfix)	i64
+trap	7	42	33	Stepped(Increment, Prefix)	i64
 declared-fields	0
 bindings	24
 binding	0	6	16	i64

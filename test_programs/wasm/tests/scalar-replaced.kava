@@ -6,7 +6,7 @@ function steps(n: i32): i32 {
   const o: { x: i32, y: i32 } = { x: n, y: 2 };
   const q: { x: i32, y: i32 } = o;
   q.x = q.x + 1;
-  o.y++;
+  ++o.y;
   o.x += 3;
   const a: i32 = o.x;
   ++o.x;
@@ -18,7 +18,7 @@ function steps(n: i32): i32 {
 }
 function texts(n: i32): string {
   const t: { s: string, k: number, on: boolean } = { s: "a", k: 0.5, on: false };
-  for (let i: i32 = 0; i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) {
     t.s += "b" + i;
     t.k = t.k * 2;
     t.on = !t.on;
@@ -33,7 +33,7 @@ function held(n: i32): i64 {
 }
 function passes(n: i32): number {
   let t: number = 0;
-  for (let i: i32 = 0; i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) {
     const p: { x: i32, y: number } = { x: i, y: toNumber(i) / 2 };
     t = t + toNumber(p.x) + p.y;
   }

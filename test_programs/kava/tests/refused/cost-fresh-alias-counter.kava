@@ -9,9 +9,9 @@ function f(xs: i64[]): i64 cost quadratic(xs.length) {
     }
   }
   let k: i64 = 0;
-  for (const v of b) k++;
+  for (const v of b) ++k;
   let t: i64 = 0;
-  for (let i: i64 = 0; i < k; i++) {
+  for (let i: i64 = 0; i < k; ++i) {
     for (const z of xs) t += z;
   }
   return t;

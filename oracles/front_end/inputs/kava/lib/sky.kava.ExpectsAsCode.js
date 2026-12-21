@@ -12,7 +12,7 @@ function emit_sky(cam     , out           )       {
 	const horizon         = cam.height / 2 - far.y * cam.focal / far.z;
 	const top         = Math.min(-1, horizon - 700);
 	const count         = 24;
-	for (let i         = 0; i < count; i++) {
+	for (let i         = 0; i < count; ++i) {
 		const y0         = top + (horizon + 8 - top) * i / count;
 		const y1         = top + (horizon + 8 - top) * (i + 1) / count;
 		const c      = sky_colour_at((i + 0.5) / count);

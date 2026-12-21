@@ -41,7 +41,7 @@ const a = new Account("a", 10);
 const s = new Savings("s", 100, 3);
 const c = new Checking("c", 1000);
 let total = 0;
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   total += a.deposit(1) + s.deposit(1) + c.deposit(1);
 }
 print_line(`${total} ${a.balance} ${s.balance} ${c.balance}`);

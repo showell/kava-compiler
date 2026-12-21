@@ -4,7 +4,7 @@
 // `requires 0 <= k` at a call.
 function from(n     , k     )                      {
   let count      = 0;
-  for (let j      = k; j < n; j++) count++;
+  for (let j      = k; j < n; ++j) ++count;
   return count;
 }
 

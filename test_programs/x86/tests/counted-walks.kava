@@ -61,7 +61,7 @@ function skipped(xs) {
 // indexed loop over it.
 function nested(xs) {
   let pairs = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     for (const y of xs) {
       if (xs[i] < y) pairs = pairs + 1;
     }

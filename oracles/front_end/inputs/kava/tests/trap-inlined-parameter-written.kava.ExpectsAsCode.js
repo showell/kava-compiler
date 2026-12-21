@@ -13,12 +13,12 @@ function twice64(x     )      {
 }
 function wide(n     )      {
   let last      = 0;
-  for (let i      = 0; i < n; i++) last = twice64(1073741822 + i);
+  for (let i      = 0; i < n; ++i) last = twice64(1073741822 + i);
   return last;
 }
 function go(n     )      {
   let last      = 0;
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     last = twice(1073741822 + i);
     print_line(`${last}`);
   }

@@ -47,14 +47,14 @@ print_line(`${pushed}`);
 // Arrays held in an object, so each store's item and array are values
 // whose kinds are found as the program runs.
 const held = { counts: [0, 0, 0], scores: [0, 0], names: [1] };
-for (let i = 0; i < 3; i++) held.counts[i] = held.counts[i] + i * 2;
+for (let i = 0; i < 3; ++i) held.counts[i] = held.counts[i] + i * 2;
 held.scores[0] = 0.25;
 held.scores[1] = held.scores[0] * 8;
 held.names[0] = "first";
 print_line(`${held.counts} ${held.scores[0] * 4} ${held.scores[1]} ${held.names}`);
 const pick = [0, 1, 2];
 const items = [7, -0, "x"];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   const slot = held.counts;
   slot[pick[i]] = items[i];
 }
@@ -63,12 +63,12 @@ print_line(`${held.counts}`);
 // Whole numbers stored as whole numbers keep an array Int32; a halving
 // makes it Numbers.
 const table = [];
-for (let i = 0; i < 8; i++) table.push(0);
-for (let i = 0; i < 8; i++) table[i] = i * i - 10;
+for (let i = 0; i < 8; ++i) table.push(0);
+for (let i = 0; i < 8; ++i) table[i] = i * i - 10;
 print_line(`${table}`);
-for (let i = 0; i < 8; i++) table[i] = table[i] / 2;
+for (let i = 0; i < 8; ++i) table[i] = table[i] / 2;
 let total = 0;
-for (let i = 0; i < 8; i++) total = total + table[i] * 4;
+for (let i = 0; i < 8; ++i) total = total + table[i] * 4;
 print_line(`${total}`);
 
 // An append by an index one past the end.

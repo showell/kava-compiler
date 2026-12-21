@@ -18,7 +18,7 @@ function buffer(w     , h     )              {
 // the count of pixels blended.
 function draw(t        ,       px         , w     , h     )      {
 	const black        = pack(0, 0, 0, 255);
-	for (let i      = 0; i < w * h; i++) px[i] = black;
+	for (let i      = 0; i < w * h; ++i) px[i] = black;
 	return raster(frame(t, toNumber(w), toNumber(h)), w, h,       px);
 }
 

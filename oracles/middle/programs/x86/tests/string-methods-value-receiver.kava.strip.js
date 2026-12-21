@@ -11,7 +11,7 @@ const noted = (label, value) => {
 };
 const pick = (i) => ["abc", { charCodeAt: (a, b, c) => `own ${a} ${b} ${c}` }, undefined, null][i];
 
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 4; ++i) {
   const v = pick(i);
   if (typeof v === "string") {
     console.log(`${v.charCodeAt()} ${v.charCodeAt(noted("one", 1))} ${v.charCodeAt(noted("a", 2), noted("b", 0))}`);
@@ -52,6 +52,6 @@ const lines = ["line one", "two", 7];
 let sum = 0;
 for (const line of lines) {
   if (typeof line !== "string") continue;
-  for (let i = 0; i < line.length; i++) sum += line.charCodeAt(i);
+  for (let i = 0; i < line.length; ++i) sum += line.charCodeAt(i);
 }
 console.log(`${sum}`);

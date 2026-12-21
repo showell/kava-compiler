@@ -18,7 +18,7 @@ function stashed(xs: i64[]): i64 cost linear(xs.length) {
   note(xs);
   const fs: i64[] = [1];
   let s: i64 = 0;
-  for (let i: i64 = 0; i < alias.length; i++) s += weigh(fs[0]) + keep.length + m.size;
+  for (let i: i64 = 0; i < alias.length; ++i) s += weigh(fs[0]) + keep.length + m.size;
   return s + firsts[0];
   function note(a: i64[]): void {
     lengths.push(a.length);

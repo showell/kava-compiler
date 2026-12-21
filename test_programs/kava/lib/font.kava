@@ -61,7 +61,7 @@ const FONT_FAULTS: i32[] = [];
 function font_area2(pts: number[]): number {
 	const n: i64 = divTrunc(pts.length, 2);
 	let sum: number = 0;
-	for (let i: i64 = 0; i < n; i++) {
+	for (let i: i64 = 0; i < n; ++i) {
 		const j: i64 = i + 1 === n ? 0 : i + 1;
 		sum += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1];
 	}
@@ -71,7 +71,7 @@ function font_area2(pts: number[]): number {
 // Items `from` to `to` (not included) of `spec`, as their own list.
 function font_points(spec: number[], from: i64, to: i64): number[] {
 	const out: number[] = [];
-	for (let k: i64 = from; k < to; k++) out.push(spec[k]);
+	for (let k: i64 = from; k < to; ++k) out.push(spec[k]);
 	return out;
 }
 
@@ -84,14 +84,14 @@ function font_bridge(outline: number[], hole: number[]): number[] {
 	const m: i64 = divTrunc(hole.length, 2);
 	const flip: boolean = font_area2(outline) > 0 === font_area2(hole) > 0;
 	let lead: i64 = 0;
-	for (let k: i64 = 1; k < m; k++) {
+	for (let k: i64 = 1; k < m; ++k) {
 		if (hole[2 * k] < hole[2 * lead]) lead = k;
 	}
 	const hx: number = hole[2 * lead];
 	const hy: number = hole[2 * lead + 1];
 	let edge: i64 = -1;
 	let cx: number = -Infinity;
-	for (let i: i64 = 0; i < n; i++) {
+	for (let i: i64 = 0; i < n; ++i) {
 		const j: i64 = i + 1 === n ? 0 : i + 1;
 		const ax: number = outline[2 * i];
 		const ay: number = outline[2 * i + 1];
@@ -108,17 +108,17 @@ function font_bridge(outline: number[], hole: number[]): number[] {
 	}
 	const out: number[] = [];
 	if (edge < 0) return out;
-	for (let i: i64 = 0; i <= edge; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = 0; i <= edge; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	out.push(cx);
 	out.push(hy);
-	for (let s: i64 = 0; s <= m; s++) {
+	for (let s: i64 = 0; s <= m; ++s) {
 		const k: i64 = flip ? (lead + m - s % m) % m : (lead + s) % m;
 		out.push(hole[2 * k]);
 		out.push(hole[2 * k + 1]);
 	}
 	out.push(cx);
 	out.push(hy);
-	for (let i: i64 = edge + 1; i < n; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	for (let i: i64 = edge + 1; i < n; ++i) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
 	return out;
 }
 
@@ -148,7 +148,7 @@ function font_glyph(code: i32, spec: number[]): void {
 	let i: i64 = 1;
 	while (i < spec.length) {
 		let end: i64 = i + 1;
-		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) end++;
+		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) ++end;
 		const pts: number[] = font_points(spec, i + 1, end);
 		if ((end - i - 1) % 2 !== 0 || pts.length < 6) FONT_FAULTS.push(code);
 		if (spec[i] === FONT_OUTLINE) {
@@ -243,7 +243,7 @@ font_outlines();
 function font_slot(code: i32): i64 {
 	let c: i32 = code;
 	if (c >= 97 && c <= 122) c = c - 32;
-	for (let s: i64 = 0; s < FONT_CODES.length; s++) {
+	for (let s: i64 = 0; s < FONT_CODES.length; ++s) {
 		if (FONT_CODES[s] === c) return s;
 	}
 	return 0;
@@ -273,10 +273,10 @@ function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, o
 		const at: i64 = FONT_AT[font_slot(c)];
 		const parts: i64 = toI64(FONT_DATA[at + 1]);
 		let p: i64 = at + 2;
-		for (let q: i64 = 0; q < parts; q++) {
+		for (let q: i64 = 0; q < parts; ++q) {
 			const n: i64 = toI64(FONT_DATA[p]);
 			const pts: number[] = [];
-			for (let v: i64 = 0; v < n; v++) {
+			for (let v: i64 = 0; v < n; ++v) {
 				const gx: number = FONT_DATA[p + 1 + 2 * v];
 				const gy: number = FONT_DATA[p + 2 + 2 * v];
 				pts.push(pen + (gx + style.slant * (FONT_CAP - gy)) * k);
@@ -292,7 +292,7 @@ function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, o
 // A string's UTF-16 code units, for the two above.
 function font_codes(text: string): i32[] {
 	const out: i32[] = [];
-	for (let i: i64 = 0; i < text.length; i++) out.push(toI32(text.charCodeAt(i)));
+	for (let i: i64 = 0; i < text.length; ++i) out.push(toI32(text.charCodeAt(i)));
 	return out;
 }
 

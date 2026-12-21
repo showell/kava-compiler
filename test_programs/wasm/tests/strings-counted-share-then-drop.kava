@@ -16,7 +16,7 @@ function main(): void {
   const m: Map<string, string> = new Map();
   m.set("k", "g" + "h");
   let total: i64 = 0;
-  for (let i: i64 = 0; i < 20000; i++) {
+  for (let i: i64 = 0; i < 20000; ++i) {
     r.name = r.name;
     xs[1] = xs[1];
     m.set("k", m.get("k"));

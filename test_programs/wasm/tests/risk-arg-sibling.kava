@@ -10,7 +10,7 @@ function main(): void {
   const r: R = { name: "a" + "b" };
   let total: i64 = 0;
   let last: string = "";
-  for (let i: i64 = 0; i < 2000; i++) {
+  for (let i: i64 = 0; i < 2000; ++i) {
     const pad = "PPPPPPPPPPPPPPPP" + i;
     const s = h(r.name, rename(r)); total = total + s.length; last = s;
     total = total + pad.length - pad.length;

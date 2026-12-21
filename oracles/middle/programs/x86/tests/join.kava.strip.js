@@ -13,7 +13,7 @@ const strings = ["alpha", "beta", "", "gamma"];
 console.log(`${strings.join(",")} ${strings.join("")} ${strings.join("...")} ${strings.join(",").length}`);
 // A long join, its length and a few slices.
 const parts = [];
-for (let i = 0; i < 20000; i++) {
+for (let i = 0; i < 20000; ++i) {
   parts.push(String(1000000 + i));
 }
 const long = parts.join(",");
@@ -22,7 +22,7 @@ const glued = parts.join("");
 console.log(`${glued.length} ${glued.slice(0, 14)} ${glued.slice(-14, glued.length)} ${glued === parts.join("")}`);
 // Ten times as many: a join of 200,000 items.
 const many = [];
-for (let i = 0; i < 200000; i++) {
+for (let i = 0; i < 200000; ++i) {
   many.push(i % 10);
 }
 const joined = many.join(",");

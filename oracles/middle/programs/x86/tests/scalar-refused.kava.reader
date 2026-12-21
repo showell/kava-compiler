@@ -31,7 +31,7 @@ uses	23	{name="indexed", index=81, line=22, column=10, role=Bound, code=Ordinary
 uses	24	{name="n", index=83, line=22, column=18, role=Bound, code=Ordinary}
 uses	25	{name="p", index=87, line=23, column=9, role=Bound, code=Ordinary}
 uses	26	{name="n", index=92, line=23, column=18, role=Read, code=Ordinary}
-uses	27	{name="p", index=95, line=24, column=3, role=Read, code=Ordinary}
+uses	27	{name="p", index=96, line=24, column=5, role=Updated, code=Ordinary}
 uses	28	{name="p", index=102, line=25, column=10, role=Read, code=Ordinary}
 uses	29	{name="print_line", index=108, line=27, column=1, role=Read, code=Ordinary}
 uses	30	{name="indexed", index=111, line=27, column=15, role=Read, code=Ordinary}
@@ -132,7 +132,7 @@ uses	124	{name="q", index=467, line=92, column=7, role=Bound, code=Ordinary}
 uses	125	{name="i", index=479, line=93, column=12, role=Bound, code=Ordinary}
 uses	126	{name="i", index=483, line=93, column=19, role=Read, code=Ordinary}
 uses	127	{name="n", index=485, line=93, column=23, role=Read, code=Ordinary}
-uses	128	{name="i", index=487, line=93, column=26, role=Updated, code=Ordinary}
+uses	128	{name="i", index=488, line=93, column=28, role=Updated, code=Ordinary}
 uses	129	{name="p", index=492, line=94, column=11, role=Bound, code=Ordinary}
 uses	130	{name="i", index=497, line=94, column=20, role=Read, code=Ordinary}
 uses	131	{name="i", index=502, line=95, column=9, role=Read, code=Ordinary}

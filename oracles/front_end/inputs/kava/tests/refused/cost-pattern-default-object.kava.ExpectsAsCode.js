@@ -3,7 +3,7 @@
 // on every trip whose item lacks the key.
 function keyed(objs              )                               {
   let t      = 0;
-  for (const { k = objs.length + objs.indexOf({ j: 0 }) } of objs) t++;
+  for (const { k = objs.length + objs.indexOf({ j: 0 }) } of objs) ++t;
   return t;
 }
 

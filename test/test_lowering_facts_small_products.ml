@@ -13,13 +13,13 @@ let pin ?(before = "") body =
 
 let () =
   same "a carry of a select of 0 and 1 times 10^7: elided"
-    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c = xs[i] > 5 ? 1 : 0; t = t + c * 10000000; }\nreturn t;"))
+    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; ++i) { c = xs[i] > 5 ? 1 : 0; t = t + c * 10000000; }\nreturn t;"))
     "2 elided";
   same "near miss: the carry written from an item: checked"
-    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c = xs[i]; t = t + c * 10000000; }\nreturn t;"))
+    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; ++i) { c = xs[i]; t = t + c * 10000000; }\nreturn t;"))
     "1 elided";
   same "near miss: the carry stepped by +=: checked"
-    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c += 1; t = t + c * 10000000; }\nreturn t;"))
+    (elided (pin "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; ++i) { c += 1; t = t + c * 10000000; }\nreturn t;"))
     "1 elided";
   same "a top-level constant before any code: elided"
     (elided (pin ~before:"const BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))

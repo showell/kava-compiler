@@ -86,7 +86,7 @@ function at(accounts: Account[], k: i64): Account {
   let i: i64 = 0;
   for (const account of accounts) {
     if (i === k) return account;
-    i++;
+    ++i;
   }
   return new Account("none", 0);
 }

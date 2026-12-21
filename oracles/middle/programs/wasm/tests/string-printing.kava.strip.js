@@ -8,7 +8,7 @@ console.log(`x `);
 console.log(`héllo wörld 日本 😀`);
 console.log(`tab\there   spaced  `);
 let total = 0;
-for (let i = 1; i <= 3; i++) {
+for (let i = 1; i <= 3; ++i) {
   total += i;
   console.log(`${"step " + i + ":"} ${total}`);
 }

@@ -7,7 +7,7 @@ function f(rs: { length: i64 }, xs: i64[]): i64 cost linear(xs.length) {
   }
   g([1, 2]);
   let c: i64 = 0;
-  for (const x of xs) c++;
+  for (const x of xs) ++c;
   return c;
 }
 size f(n) {

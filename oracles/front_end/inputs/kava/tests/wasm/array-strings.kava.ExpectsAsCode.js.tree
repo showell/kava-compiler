@@ -57,9 +57,9 @@ n	24	1	Update
 n	25	1	ToName
 a	26	1	i
 a	26	2	Local	0	0
-a	26	3	5	42
+a	26	3	5	44
 a	25	2	Increment
-a	25	3	Postfix
+a	25	3	Prefix
 a	25	4	5	42
 n	12	body	BlockStatement
 n	27	1	Block
@@ -183,9 +183,9 @@ n	72	1	Update
 n	73	1	ToName
 a	74	1	i
 a	74	2	Local	0	0
-a	74	3	14	31
+a	74	3	14	33
 a	73	2	Increment
-a	73	3	Postfix
+a	73	3	Prefix
 a	73	4	14	31
 n	61	body	Expression
 n	75	1	Call

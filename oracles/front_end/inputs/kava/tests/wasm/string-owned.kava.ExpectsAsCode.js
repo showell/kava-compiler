@@ -26,7 +26,7 @@ function returned(k        )         {
 // Stored into an older object and an older array, and pushed.
 function stored(box     , into          , n        )         {
   const sums           = [];
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     const freed         = "f" + i;
     box.label = "b" + i;
     into.push("p" + i);
@@ -47,7 +47,7 @@ function width(s        )         {
 function passed(n        )         {
   const all           = [];
   let w         = 0;
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     const read         = "w" + i;
     w = w + width(read);
     const kept         = same("k" + i);
@@ -60,7 +60,7 @@ function passed(n        )         {
 function aliased(n        )         {
   const all           = [];
   let s         = "a";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     const t         = s;
     s += "x";
     const churn         = "c" + i;
@@ -74,7 +74,7 @@ function aliased(n        )         {
 // once the next is made. A copy of `s` is returned, never `s`.
 function carried(n        )         {
   let s         = "c";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     s += i % 5 === 0 ? "y" : "x";
     const churn         = "q" + i;
     s += toNumber(churn.length) > 2 ? "" : "-";
@@ -86,7 +86,7 @@ function carried(n        )         {
 // and handed to a callee that keeps it (`same`) every other pass.
 function carriedOut(n        )         {
   let s         = "r";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     s += i % 4 === 0 ? "y" : "x";
     const churn         = "q" + i;
     s += toNumber(churn.length) > 2 ? "" : "-";
@@ -96,7 +96,7 @@ function carriedOut(n        )         {
 function carriedPushed(n        )         {
   const all           = [];
   let s         = "p";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     s += "x";
     if (i % 3 === 0) all.push(s);
     const churn         = "q" + i;
@@ -107,7 +107,7 @@ function carriedPushed(n        )         {
 function carriedHanded(n        )         {
   const all           = [];
   let s         = "h";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     s += "x";
     if (i % 2 === 0) all.push(same(s));
     const churn         = "q" + i;
@@ -119,7 +119,7 @@ function carriedHanded(n        )         {
 // Constants assigned then concatenated: the constant is never freed.
 function constants(n        )         {
   const all           = [];
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     let s         = "const";
     s = s + i;
     const t         = "const" + "";
@@ -133,7 +133,7 @@ function constants(n        )         {
 function templates(n        )         {
   const sums           = [];
   let last         = "";
-  for (let i         = 0; i < n; i++) {
+  for (let i         = 0; i < n; ++i) {
     const t         = `${i}:${returned(i)}:${i * 0.25}`;
     sums.push(toNumber(t.length));
     last = t;
@@ -147,7 +147,7 @@ function templates(n        )         {
 function broken(n        )         {
   const sums           = [];
   let last         = "none";
-  for (let i         = 0; i < 1000; i++) {
+  for (let i         = 0; i < 1000; ++i) {
     last = "b" + i + "-" + i * 3;
     sums.push(toNumber(last.length));
     if (i >= n) break;
@@ -158,7 +158,7 @@ function broken(n        )         {
 const box      = { label: "", n: 0 };
 const into           = [];
 let total         = 0;
-for (let i         = 0; i < 30; i++) {
+for (let i         = 0; i < 30; ++i) {
   total = total + stored(box, into, i) + toNumber(returned(i).length);
 }
 print_line(`${total} ${box.label} ${joined(into).length}`);

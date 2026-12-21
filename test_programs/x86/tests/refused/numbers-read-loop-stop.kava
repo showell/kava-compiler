@@ -4,11 +4,11 @@
 // reads no frame, and the loop still sums before its last trip stops.
 function main() {
   const a = [];
-  for (let i = 0; i < 10; i++) a.push(i * 3);
+  for (let i = 0; i < 10; ++i) a.push(i * 3);
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + a[i];
+  for (let i = 0; i < a.length; ++i) s = s + a[i];
   print_line(`${s}`);
-  for (let i = 0; i <= a.length; i++) s = s + a[i];
+  for (let i = 0; i <= a.length; ++i) s = s + a[i];
   print_line(`${s}`);
 }
 main();

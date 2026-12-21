@@ -23,7 +23,7 @@ class Tally {
     this.total = 0;
   }
   add(n) {
-    this.count++;
+    ++this.count;
     this.total += n;
     ++this.count;
     return this.count;
@@ -36,18 +36,18 @@ const entries = new Map();
 for (const district of ["north", "south", "north", "east", "north", "south"]) {
   const entry = entries.get(district);
   if (entry === undefined) entries.set(district, { people: 1 });
-  else entry.people++;
+  else ++entry.people;
 }
 print_line(`${entries}`);
 
 const big = {};
-for (let i = 0; i < 12; i++) big[`k${i}`] = i;
-for (let i = 0; i < 3; i++) big.k11++;
-big.k0--;
+for (let i = 0; i < 12; ++i) big[`k${i}`] = i;
+for (let i = 0; i < 3; ++i) ++big.k11;
+--big.k0;
 print_line(`${big.k11} ${big.k0} ${Object.keys(big).length}`);
 
 const either = (i) => (i % 2 === 0 ? { v: i } : t);
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 4; ++i) {
   const x = either(i);
   if (x.v === undefined) ++x.count;
   else ++x.v;
@@ -55,7 +55,7 @@ for (let i = 0; i < 4; i++) {
 }
 
 let f = { x: 0.5 };
-f.x++;
+++f.x;
 const fx = f.x;
 ++f.x;
 print_line(`${fx === 1.5} ${-fx === -1.5} ${f.x === 2.5}`);

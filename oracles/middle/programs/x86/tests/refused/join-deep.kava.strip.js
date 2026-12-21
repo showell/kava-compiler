@@ -3,5 +3,5 @@
 // after the lines before it, rather than dying of a signal.
 console.log("before");
 let a = [];
-for (let i = 0; i < 10000; i++) a = [a];
+for (let i = 0; i < 10000; ++i) a = [a];
 console.log(`${a.join("-").length}`);

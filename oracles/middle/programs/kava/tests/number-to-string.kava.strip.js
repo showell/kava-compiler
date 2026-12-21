@@ -15,7 +15,7 @@ const nan = Number("x");
 const inf = 1 / 0;
 console.log(`${nan.toString(16)} ${inf.toString(2)} ${(-inf).toString(3)} ${nan.toString()}`);
 let line = "";
-for (let radix = 2; radix <= 36; radix++) line = line + n.toString(radix) + " ";
+for (let radix = 2; radix <= 36; ++radix) line = line + n.toString(radix) + " ";
 console.log(line);
 function hex(x) {
   return x.toString(16);

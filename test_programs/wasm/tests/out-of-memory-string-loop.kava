@@ -3,5 +3,5 @@
 // to node's 200000 since W8's frees and in-place append (`s` is `_start`'s
 // own, and each pass appends into its block, doubling it when full).
 let s: string = "";
-for (let i: i32 = 0; i < 100000; i++) s = s + "ab";
+for (let i: i32 = 0; i < 100000; ++i) s = s + "ab";
 print_line(`${s.length}`);

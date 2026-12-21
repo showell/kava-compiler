@@ -17,7 +17,7 @@ uses	9	{name="out", index=34, line=8, column=7, role=Bound, code=Ordinary}
 uses	10	{name="i", index=42, line=9, column=10, role=Bound, code=Ordinary}
 uses	11	{name="i", index=46, line=9, column=17, role=Read, code=Ordinary}
 uses	12	{name="UP_TO", index=48, line=9, column=22, role=Read, code=Ordinary}
-uses	13	{name="i", index=50, line=9, column=29, role=Updated, code=Ordinary}
+uses	13	{name="i", index=51, line=9, column=31, role=Updated, code=Ordinary}
 uses	14	{name="out", index=53, line=9, column=34, role=Read, code=Ordinary}
 uses	15	{name="push", index=55, line=9, column=38, role=Field, code=Ordinary}
 uses	16	{name="fib", index=57, line=9, column=43, role=Read, code=Ordinary}

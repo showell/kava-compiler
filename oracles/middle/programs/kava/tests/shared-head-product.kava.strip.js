@@ -11,7 +11,7 @@ function f(xs, n) {
   for (;;) {
     while (j < n) {
       if (cells[a * b + j]) count = count + 1 + a * 10;
-      j++;
+      ++j;
     }
     a = a + 1;
     cells = xs;

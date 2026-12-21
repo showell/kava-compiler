@@ -7,7 +7,7 @@ function f(c) {
     inner: {
       if (c) break inner;
     }
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 3; ++i) {
       if (i > 1) break;
     }
     return 1;

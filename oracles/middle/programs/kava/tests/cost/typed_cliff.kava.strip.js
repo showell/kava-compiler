@@ -4,7 +4,7 @@
 function window_sums(xs, runs) {
   let total = 0;
   for (const x of xs) {
-    for (let j = 0; j < runs.length; j++) total += runs[j] * x;
+    for (let j = 0; j < runs.length; ++j) total += runs[j] * x;
   }
   return total;
 }

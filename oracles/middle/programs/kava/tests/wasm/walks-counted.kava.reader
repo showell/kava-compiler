@@ -133,7 +133,7 @@ uses	69	{name="half", index=336, line=41, column=7, role=Bound, code=Ordinary}
 uses	70	{name="i", index=345, line=42, column=12, role=Bound, code=Ordinary}
 uses	71	{name="i", index=351, line=42, column=24, role=Read, code=Ordinary}
 uses	72	{name="sum", index=353, line=42, column=28, role=Read, code=Ordinary}
-uses	73	{name="i", index=355, line=42, column=33, role=Updated, code=Ordinary}
+uses	73	{name="i", index=356, line=42, column=35, role=Updated, code=Ordinary}
 uses	74	{name="half", index=358, line=42, column=38, role=Assigned, code=Ordinary}
 uses	75	{name="half", index=360, line=42, column=45, role=Read, code=Ordinary}
 uses	76	{name="half", index=365, line=43, column=10, role=Read, code=Ordinary}

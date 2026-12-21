@@ -6,20 +6,20 @@ function sum(items: number[]): number {
   return t;
 }
 function has(items: number[], wanted: number): boolean {
-  for (let i: i64 = 0; i < items.length; i++) {
+  for (let i: i64 = 0; i < items.length; ++i) {
     if (items[i] === wanted) return true;
   }
   return false;
 }
 function filled(items: number[], count: i32): number[] {
-  for (let i: i32 = 0; i < count; i++) items.push(toNumber(i));
+  for (let i: i32 = 0; i < count; ++i) items.push(toNumber(i));
   return items;
 }
 function scale(items: number[], k: number): i64 {
   let i: i64 = 0;
   for (const x of items) {
     items[i] = x * k;
-    i++;
+    ++i;
   }
   return items.length;
 }

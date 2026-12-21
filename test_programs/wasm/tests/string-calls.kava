@@ -13,7 +13,7 @@ function repeat(s, n) {
 }
 function shout(s, n) {
   let out = s;
-  for (let i = 0; i < n; i++) out += "!";
+  for (let i = 0; i < n; ++i) out += "!";
   return out;
 }
 function longer(a, b) {
@@ -30,6 +30,6 @@ print_line(`${repeat("xy", 5)} ${repeat("z", 0).length}`);
 print_line(`${shout(greet("node"), 3)}`);
 print_line(`${longer("short", "longest")} ${longer("", "a")} ${longer("ü", "ab")}`);
 let acc = "";
-for (let i = 0; i < 4; i++) acc = twice(acc + i);
+for (let i = 0; i < 4; ++i) acc = twice(acc + i);
 print_line(`${acc} ${acc.length}`);
 print_line(`${countdown(5)} ${greet(twice("😀")).length}`);

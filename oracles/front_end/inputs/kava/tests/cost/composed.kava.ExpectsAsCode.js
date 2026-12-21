@@ -13,8 +13,8 @@ function seenBefore(xs       , i     )          {
 
 function uniqueCount(xs       )                             {
   let count      = 0;
-  for (let i      = 0; i < xs.length; i++) {
-    if (!seenBefore(xs, i)) count++;
+  for (let i      = 0; i < xs.length; ++i) {
+    if (!seenBefore(xs, i)) ++count;
   }
   return count;
 }

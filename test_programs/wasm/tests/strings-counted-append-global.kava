@@ -12,6 +12,6 @@ function reset(): string {
   g = "r" + g.length;
   return "!";
 }
-for (let i: i64 = 0; i < 200000; i++) grow();
-for (let i: i64 = 0; i < 3; i++) g += reset();
+for (let i: i64 = 0; i < 200000; ++i) grow();
+for (let i: i64 = 0; i < 3; ++i) g += reset();
 print_line(`${s.length} ${g}`);

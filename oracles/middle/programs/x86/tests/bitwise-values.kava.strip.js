@@ -32,7 +32,7 @@ console.log(`${rows}`);
 // rest to the runtime.
 const doubles = [0.5, 3.75, -7.25, 1e10, -1e10, 1e20, 3e9];
 let folded = 0;
-for (let i = 0; i < doubles.length; i++) {
+for (let i = 0; i < doubles.length; ++i) {
   const d = doubles[i];
   folded = folded ^ (d | 0) ^ (d >>> 1) ^ (d << 3) ^ (d >> 2) ^ ~d ^ (d & d);
   console.log(`${d | 0} ${d >>> 0} ${~d} ${d >> 31}`);

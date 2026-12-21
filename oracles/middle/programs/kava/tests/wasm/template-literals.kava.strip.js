@@ -15,6 +15,6 @@ function label(x, big) {
   return `[${x}:${big}]`;
 }
 let row = "";
-for (let i = 0; i < 5; i++) row = `${row}${label((i) * 1.5, i > 2)}`;
+for (let i = 0; i < 5; ++i) row = `${row}${label((i) * 1.5, i > 2)}`;
 console.log(row);
 console.log(`${label(-0, false)} ${`${`${n}`}`}`);

@@ -57,7 +57,7 @@ uses	49	{name="falls", index=311, line=45, column=43, role=Read, code=Ordinary}
 uses	50	{name="falls", index=316, line=45, column=57, role=Read, code=Ordinary}
 uses	51	{name="i", index=326, line=46, column=10, role=Bound, code=Ordinary}
 uses	52	{name="i", index=330, line=46, column=17, role=Read, code=Ordinary}
-uses	53	{name="i", index=334, line=46, column=24, role=Updated, code=Ordinary}
+uses	53	{name="i", index=335, line=46, column=26, role=Updated, code=Ordinary}
 uses	54	{name="i", index=340, line=47, column=11, role=Read, code=Ordinary}
 uses	55	{name="word", index=355, line=51, column=13, role=Bound, code=Ordinary}
 uses	56	{name="print_line", index=359, line=52, column=7, role=Read, code=Ordinary}
@@ -76,7 +76,7 @@ uses	68	{name="cell", index=437, line=68, column=9, role=Read, code=Ordinary}
 uses	69	{name="print_line", index=444, line=69, column=5, role=Read, code=Ordinary}
 uses	70	{name="cell", index=447, line=69, column=24, role=Read, code=Ordinary}
 uses	71	{name="k", index=454, line=72, column=5, role=Bound, code=Ordinary}
-uses	72	{name="k", index=460, line=74, column=3, role=Updated, code=Ordinary}
+uses	72	{name="k", index=461, line=74, column=5, role=Updated, code=Ordinary}
 uses	73	{name="k", index=466, line=75, column=10, role=Read, code=Ordinary}
 uses	74	{name="print_line", index=471, line=76, column=1, role=Read, code=Ordinary}
 uses	75	{name="k", index=474, line=76, column=15, role=Read, code=Ordinary}

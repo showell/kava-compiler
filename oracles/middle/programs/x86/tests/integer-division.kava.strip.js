@@ -16,13 +16,13 @@ function hot() {
   let threes = 0;
   let sum = 0;
   let same = 0;
-  for (let i = 0; i < limit; i++) {
+  for (let i = 0; i < limit; ++i) {
     const op = Math.floor(i / 16) % 4;
     const lane = i % width;
     const band = Math.floor(i / width);
-    if (op === 3) threes++;
+    if (op === 3) ++threes;
     if (lane !== 0) sum = sum + (band % 8);
-    if (Math.floor(lane) === op) same++;
+    if (Math.floor(lane) === op) ++same;
   }
   return [threes, sum, same];
 }
@@ -35,7 +35,7 @@ function signs() {
   const width = sizes.length + 1;
   const floors = [];
   const rests = [];
-  for (let k = -7; k <= 7; k++) {
+  for (let k = -7; k <= 7; ++k) {
     floors.push(Math.floor(k / 4));
     floors.push(Math.floor(k / 3));
     floors.push(Math.floor(k / width));
@@ -73,7 +73,7 @@ function divisors() {
 // against each other, and one that is stored rather than jumped on.
 function equalities() {
   const seen = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 6; ++i) {
     const half = Math.floor(i / 2);
     if (half === 1) seen.push("one");
     if (i % 3 !== 0) seen.push(i);

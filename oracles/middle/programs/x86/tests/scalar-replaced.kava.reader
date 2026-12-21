@@ -14,12 +14,12 @@ uses	6	{name="q", index=24, line=10, column=3, role=Read, code=Ordinary}
 uses	7	{name="x", index=26, line=10, column=5, role=FieldWritten, code=Ordinary}
 uses	8	{name="q", index=28, line=10, column=9, role=Read, code=Ordinary}
 uses	9	{name="x", index=30, line=10, column=11, role=Field, code=Ordinary}
-uses	10	{name="p", index=34, line=11, column=3, role=Read, code=Ordinary}
-uses	11	{name="y", index=36, line=11, column=5, role=FieldWritten, code=Ordinary}
+uses	10	{name="p", index=35, line=11, column=5, role=Updated, code=Ordinary}
+uses	11	{name="y", index=37, line=11, column=7, role=Field, code=Ordinary}
 uses	12	{name="p", index=40, line=12, column=5, role=Updated, code=Ordinary}
 uses	13	{name="y", index=42, line=12, column=7, role=Field, code=Ordinary}
-uses	14	{name="p", index=44, line=13, column=3, role=Read, code=Ordinary}
-uses	15	{name="x", index=46, line=13, column=5, role=FieldWritten, code=Ordinary}
+uses	14	{name="p", index=45, line=13, column=5, role=Updated, code=Ordinary}
+uses	15	{name="x", index=47, line=13, column=7, role=Field, code=Ordinary}
 uses	16	{name="p", index=49, line=14, column=3, role=Read, code=Ordinary}
 uses	17	{name="x", index=51, line=14, column=5, role=FieldWritten, code=Ordinary}
 uses	18	{name="old", index=56, line=15, column=9, role=Bound, code=Ordinary}
@@ -115,9 +115,9 @@ uses	107	{name="p", index=375, line=57, column=9, role=Bound, code=Ordinary}
 uses	108	{name="i", index=386, line=58, column=12, role=Bound, code=Ordinary}
 uses	109	{name="i", index=390, line=58, column=19, role=Read, code=Ordinary}
 uses	110	{name="n", index=392, line=58, column=23, role=Read, code=Ordinary}
-uses	111	{name="i", index=394, line=58, column=26, role=Updated, code=Ordinary}
-uses	112	{name="p", index=397, line=58, column=31, role=Read, code=Ordinary}
-uses	113	{name="k", index=399, line=58, column=33, role=FieldWritten, code=Ordinary}
+uses	111	{name="i", index=395, line=58, column=28, role=Updated, code=Ordinary}
+uses	112	{name="p", index=398, line=58, column=33, role=Updated, code=Ordinary}
+uses	113	{name="k", index=400, line=58, column=35, role=Field, code=Ordinary}
 uses	114	{name="before", index=403, line=59, column=9, role=Bound, code=Ordinary}
 uses	115	{name="p", index=405, line=59, column=18, role=Read, code=Ordinary}
 uses	116	{name="k", index=407, line=59, column=20, role=Field, code=Ordinary}
@@ -154,7 +154,7 @@ uses	146	{name="n", index=521, line=77, column=41, role=Read, code=Ordinary}
 uses	147	{name="junk", index=525, line=78, column=7, role=Bound, code=Ordinary}
 uses	148	{name="i", index=532, line=79, column=12, role=Bound, code=Ordinary}
 uses	149	{name="i", index=536, line=79, column=19, role=Read, code=Ordinary}
-uses	150	{name="i", index=540, line=79, column=27, role=Updated, code=Ordinary}
+uses	150	{name="i", index=541, line=79, column=29, role=Updated, code=Ordinary}
 uses	151	{name="junk", index=543, line=79, column=32, role=Updated, code=Ordinary}
 uses	152	{name="i", index=546, line=79, column=41, role=Read, code=Ordinary}
 uses	153	{name="i", index=548, line=79, column=44, role=Read, code=Ordinary}
@@ -179,7 +179,7 @@ uses	171	{name="s", index=613, line=86, column=7, role=Bound, code=Ordinary}
 uses	172	{name="i", index=620, line=87, column=12, role=Bound, code=Ordinary}
 uses	173	{name="i", index=624, line=87, column=19, role=Read, code=Ordinary}
 uses	174	{name="n", index=626, line=87, column=23, role=Read, code=Ordinary}
-uses	175	{name="i", index=628, line=87, column=26, role=Updated, code=Ordinary}
+uses	175	{name="i", index=629, line=87, column=28, role=Updated, code=Ordinary}
 uses	176	{name="p", index=633, line=88, column=11, role=Bound, code=Ordinary}
 uses	177	{name="i", index=638, line=88, column=20, role=Read, code=Ordinary}
 uses	178	{name="i", index=642, line=88, column=26, role=Read, code=Ordinary}
@@ -226,7 +226,7 @@ uses	218	{name="j", index=773, line=113, column=12, role=Bound, code=Ordinary}
 uses	219	{name="j", index=777, line=113, column=19, role=Read, code=Ordinary}
 uses	220	{name="points", index=779, line=113, column=23, role=Read, code=Ordinary}
 uses	221	{name="length", index=781, line=113, column=30, role=Field, code=Ordinary}
-uses	222	{name="j", index=783, line=113, column=38, role=Updated, code=Ordinary}
+uses	222	{name="j", index=784, line=113, column=40, role=Updated, code=Ordinary}
 uses	223	{name="p", index=788, line=114, column=11, role=Bound, code=Ordinary}
 uses	224	{name="vadd", index=790, line=114, column=15, role=Read, code=Ordinary}
 uses	225	{name="points", index=792, line=114, column=20, role=Read, code=Ordinary}
@@ -278,7 +278,7 @@ uses	270	{name="n", index=996, line=141, column=15, role=Read, code=Ordinary}
 uses	271	{name="s", index=1002, line=143, column=7, role=Bound, code=Ordinary}
 uses	272	{name="i", index=1009, line=144, column=12, role=Bound, code=Ordinary}
 uses	273	{name="i", index=1013, line=144, column=19, role=Read, code=Ordinary}
-uses	274	{name="i", index=1017, line=144, column=26, role=Updated, code=Ordinary}
+uses	274	{name="i", index=1018, line=144, column=28, role=Updated, code=Ordinary}
 uses	275	{name="p", index=1022, line=145, column=11, role=Bound, code=Ordinary}
 uses	276	{name="i", index=1027, line=145, column=20, role=Read, code=Ordinary}
 uses	277	{name="n", index=1029, line=145, column=24, role=Read, code=Ordinary}

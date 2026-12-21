@@ -49,12 +49,12 @@ let appends name text ~caller =
 let () =
   makers ();
   appends "a Holding local"
-    "function label(n: i64): string {\n  return \"L\" + n;\n}\nfunction main(): void {\n  let s: string = label(3);\n  for (let i: i64 = 0; i < 10; i++) s += \"x\";\n  print_line(`${s}`);\n}\nmain();\n"
+    "function label(n: i64): string {\n  return \"L\" + n;\n}\nfunction main(): void {\n  let s: string = label(3);\n  for (let i: i64 = 0; i < 10; ++i) s += \"x\";\n  print_line(`${s}`);\n}\nmain();\n"
     ~caller:"main";
   appends "a Holding local, s = s + x"
-    "function label(n: i64): string {\n  return \"L\" + n;\n}\nfunction main(): void {\n  let s: string = label(3);\n  for (let i: i64 = 0; i < 10; i++) s = s + \"x\";\n  print_line(`${s}`);\n}\nmain();\n"
+    "function label(n: i64): string {\n  return \"L\" + n;\n}\nfunction main(): void {\n  let s: string = label(3);\n  for (let i: i64 = 0; i < 10; ++i) s = s + \"x\";\n  print_line(`${s}`);\n}\nmain();\n"
     ~caller:"main";
   appends "a global"
-    "let s: string = \"\";\nfunction grow(): void {\n  s += \"x\";\n}\nfor (let i: i64 = 0; i < 10; i++) grow();\nprint_line(`${s}`);\n"
+    "let s: string = \"\";\nfunction grow(): void {\n  s += \"x\";\n}\nfor (let i: i64 = 0; i < 10; ++i) grow();\nprint_line(`${s}`);\n"
     ~caller:"grow";
   finish "WASM STRING COUNTS"

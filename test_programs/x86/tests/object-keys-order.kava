@@ -36,7 +36,7 @@ show("late", late);
 // Past the count from which an object's keys are hashed, so the table is
 // rebuilt after each index key goes in among the entries.
 const big = {};
-for (let i = 0; i < 12; i++) big["k" + i] = i;
+for (let i = 0; i < 12; ++i) big["k" + i] = i;
 big[5] = "five";
 big[2] = "two";
 big.last = true;

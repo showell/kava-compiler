@@ -22,7 +22,7 @@ uses	14	{name="sqrt", index=137, line=9, column=41, role=Field, code=Ordinary}
 uses	15	{name="halves", index=157, line=10, column=7, role=Bound, code=Ordinary}
 uses	16	{name="i", index=165, line=11, column=10, role=Bound, code=Ordinary}
 uses	17	{name="i", index=170, line=11, column=18, role=Read, code=Ordinary}
-uses	18	{name="i", index=174, line=11, column=25, role=Updated, code=Ordinary}
+uses	18	{name="i", index=175, line=11, column=27, role=Updated, code=Ordinary}
 uses	19	{name="halves", index=178, line=12, column=3, role=Read, code=Ordinary}
 uses	20	{name="push", index=180, line=12, column=10, role=Field, code=Ordinary}
 uses	21	{name="i", index=182, line=12, column=15, role=Read, code=Ordinary}
@@ -35,7 +35,7 @@ uses	27	{name="print_line", index=242, line=17, column=1, role=Read, code=Ordina
 uses	28	{name="sum", index=256, line=18, column=5, role=Bound, code=Ordinary}
 uses	29	{name="i", index=263, line=19, column=10, role=Bound, code=Ordinary}
 uses	30	{name="i", index=267, line=19, column=17, role=Read, code=Ordinary}
-uses	31	{name="i", index=271, line=19, column=25, role=Updated, code=Ordinary}
+uses	31	{name="i", index=272, line=19, column=27, role=Updated, code=Ordinary}
 uses	32	{name="sum", index=275, line=20, column=3, role=Assigned, code=Ordinary}
 uses	33	{name="sum", index=277, line=20, column=9, role=Read, code=Ordinary}
 uses	34	{name="print_line", index=282, line=22, column=1, role=Read, code=Ordinary}

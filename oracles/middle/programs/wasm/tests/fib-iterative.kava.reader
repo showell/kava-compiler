@@ -11,7 +11,7 @@ uses	3	{name="b", index=12, line=4, column=7, role=Bound, code=Ordinary}
 uses	4	{name="i", index=19, line=5, column=12, role=Bound, code=Ordinary}
 uses	5	{name="i", index=23, line=5, column=19, role=Read, code=Ordinary}
 uses	6	{name="n", index=25, line=5, column=23, role=Read, code=Ordinary}
-uses	7	{name="i", index=27, line=5, column=26, role=Updated, code=Ordinary}
+uses	7	{name="i", index=28, line=5, column=28, role=Updated, code=Ordinary}
 uses	8	{name="next", index=32, line=6, column=11, role=Bound, code=Ordinary}
 uses	9	{name="a", index=34, line=6, column=18, role=Read, code=Ordinary}
 uses	10	{name="b", index=36, line=6, column=22, role=Read, code=Ordinary}

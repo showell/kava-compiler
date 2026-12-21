@@ -13,38 +13,38 @@ function digit(bits     , place     )         {
 }
 function count_below(limit     )      {
   let n      = 0;
-  for (let i      = 0; i < limit; i++) {
-    if (i % 3 === 0) n++;
+  for (let i      = 0; i < limit; ++i) {
+    if (i % 3 === 0) ++n;
   }
   return n;
 }
 const places        = [1024, 256, 64, 16, 4, 1];
 let sum         = 0;
-for (let bits      = 0; bits < 4096; bits++) {
+for (let bits      = 0; bits < 4096; ++bits) {
   for (const place of places) sum = sum + digit(bits, place);
 }
 print_line(`${sum} ${places.length} ${places.length * 2 - 1}`);
 print_line(`${count_below(100)} ${count_below(0)} ${count_below(3)}`);
 let a      = 0;
 let b      = 0;
-for (let i      = 0; i < 50; i++) {
+for (let i      = 0; i < 50; ++i) {
   a = a + i * i;
   b = b - i;
   if (a % 7 === 3 || b < -1200) a = a - 1;
 }
 print_line(`${a} ${b} ${a > b} ${a <= b} ${a === b} ${a !== b}`);
 let wide      = 2147483600;
-for (let i      = 0; i < 100; i++) wide++;
+for (let i      = 0; i < 100; ++i) ++wide;
 print_line(`${wide} ${wide - 2147483648} ${wide * 3}`);
 let near         = 9007199254740990;
 let steps      = 0;
-for (let i      = 0; i < 4; i++) {
+for (let i      = 0; i < 4; ++i) {
   near = near + 1;
   steps += 2;
 }
 print_line(`${near} ${steps}`);
 let z         = 0;
-for (let i      = 0; i < 3; i++) z = z * -1;
+for (let i      = 0; i < 3; ++i) z = z * -1;
 print_line(`${z} ${0 * -1} ${z * -1}`);
 let r      = 0;
 for (let i      = -9; i < 10; i += 3) r = r + (i % 4);

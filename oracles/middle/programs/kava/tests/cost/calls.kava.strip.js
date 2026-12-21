@@ -11,7 +11,7 @@ function isVowel(c) {
 function vowels(s) {
   let count = 0;
   for (const c of s) {
-    if (isVowel(c)) count++;
+    if (isVowel(c)) ++count;
   }
   return count;
 }
@@ -24,7 +24,7 @@ function vowels(s) {
 
 function firstThree(xs) {
   let t = 0;
-  for (let i = 0; i < 3; i++) t += xs[i];
+  for (let i = 0; i < 3; ++i) t += xs[i];
   return t;
 }
 

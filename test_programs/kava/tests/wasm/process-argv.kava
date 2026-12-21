@@ -3,8 +3,8 @@
 // among them.
 const args: string[] = process.argv;
 print_line(`${args.length}`);
-for (let i: i64 = 2; i < args.length; i++) print_line(args[i]);
+for (let i: i64 = 2; i < args.length; ++i) print_line(args[i]);
 let total: number = 0;
-for (let i: i64 = 3; i < args.length; i++) total += Number(args[i]);
+for (let i: i64 = 3; i < args.length; ++i) total += Number(args[i]);
 print_line(`${total}`);
 print_line(`${Number(" 42 ") + Number("") + Number("-0")}`);

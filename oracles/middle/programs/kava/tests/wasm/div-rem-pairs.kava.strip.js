@@ -41,7 +41,7 @@ function crossed(a, b) {
 }
 function walk(n, w) {
   let sum = 0;
-  for (let i = -n; i < n; i++) {
+  for (let i = -n; i < n; ++i) {
     const row = Math.trunc((i) / ( w));
     const column = i % w;
     sum = sum + row * 1000 + column;

@@ -27,7 +27,7 @@ uses	2	{name="picked", index=11, line=7, column=7, role=Bound, code=Ordinary}
 uses	3	{name="i", index=20, line=8, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=26, line=8, column=24, role=Read, code=Ordinary}
 uses	5	{name="n", index=28, line=8, column=28, role=Read, code=Ordinary}
-uses	6	{name="i", index=30, line=8, column=31, role=Updated, code=Ordinary}
+uses	6	{name="i", index=31, line=8, column=33, role=Updated, code=Ordinary}
 uses	7	{name="picked", index=33, line=8, column=36, role=Assigned, code=Ordinary}
 uses	8	{name="picked", index=35, line=8, column=45, role=Read, code=Ordinary}
 uses	9	{name="i", index=38, line=8, column=55, role=Read, code=Ordinary}

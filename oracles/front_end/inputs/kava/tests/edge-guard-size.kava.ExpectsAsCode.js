@@ -7,7 +7,7 @@
 function half(n     )      { return divTrunc(n, 2); }
 function scan(k     )                     {
   let count      = 0;
-  for (let j      = 0; j < k; j++) count++;
+  for (let j      = 0; j < k; ++j) ++count;
   return count;
 }
               

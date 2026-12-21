@@ -2,7 +2,7 @@
 function main(grid) {
   let t = 0;
   grid.forEach((row) => {
-    for (const c of row) t++;
+    for (const c of row) ++t;
   });
   return t;
 }

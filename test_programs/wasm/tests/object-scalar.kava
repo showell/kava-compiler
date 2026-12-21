@@ -14,7 +14,7 @@ function point(x, y) {
 
 let total = 0;
 let names = "";
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 100; ++i) {
   const p = point(i, i + 1);
   const q = { x: p.x * 2, y: p.y - 0.5, on: i % 2 === 0, name: "q" };
   if (q.on) {

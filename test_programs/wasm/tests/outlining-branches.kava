@@ -6,8 +6,8 @@
 // tried alone).
 function inner(): i64 {
   let n: i64 = 0;
-  for (let r: i64 = 0; r < 4; r++) {
-    for (let i: i64 = 0; i < 10; i++) {
+  for (let r: i64 = 0; r < 4; ++r) {
+    for (let i: i64 = 0; i < 10; ++i) {
       if (i === 3) continue;
       if (i === 6) break;
       n = n + i;
@@ -17,8 +17,8 @@ function inner(): i64 {
 }
 function outerContinue(): i64 {
   let n: i64 = 0;
-  for (let r: i64 = 0; r < 4; r++) {
-    for (let i: i64 = 0; i < r; i++) n = n + 1;
+  for (let r: i64 = 0; r < 4; ++r) {
+    for (let i: i64 = 0; i < r; ++i) n = n + 1;
     if (r === 1) continue;
     n = n + 100;
   }
@@ -26,8 +26,8 @@ function outerContinue(): i64 {
 }
 function outerBreak(): i64 {
   let n: i64 = 0;
-  outer: for (let r: i64 = 0; r < 4; r++) {
-    for (let i: i64 = 0; i < 10; i++) {
+  outer: for (let r: i64 = 0; r < 4; ++r) {
+    for (let i: i64 = 0; i < 10; ++i) {
       if (r === 2) break outer;
       n = n + i;
     }

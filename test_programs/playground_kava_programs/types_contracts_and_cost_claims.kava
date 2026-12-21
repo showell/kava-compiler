@@ -17,11 +17,11 @@ function rows(words: string[], width: i64): i64
     // the loop makes `rows` quadratic, not the linear it claims.
     if (!seen.has(w)) {
       seen.add(w);
-      distinct++;
+      ++distinct;
     }
   }
   let count: i64 = 0;
-  for (let left: i64 = distinct; left > 0; left -= width) count++;
+  for (let left: i64 = distinct; left > 0; left -= width) ++count;
   return count;
 }
 
@@ -38,7 +38,7 @@ function report(words: string[], width: i64): void {
 // The words `rows` is measured on, n of them, for the cost check.
 size rows(n) {
   const words = [];
-  for (let i = 0; i < n; i++) words.push("w" + i);
+  for (let i = 0; i < n; ++i) words.push("w" + i);
   return [words, 3];
 }
 

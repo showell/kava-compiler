@@ -2,7 +2,7 @@
 function walk(g) {
   let t = 0;
   for (const row of g) {
-    for (const c of row) t++;
+    for (const c of row) ++t;
   }
   return t;
 }

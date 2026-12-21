@@ -98,7 +98,7 @@ function program(form, k)
     .. "  own let g: G = { n: 0, s: new Set() };\n"
     .. "  own let w: T = { n: 0, name: \"a\" + \"bc\" };\n"
     .. "  let t: number = 0;\n"
-    .. "  for (let i: i64 = 0; i < 300; i++) {\n"
+    .. "  for (let i: i64 = 0; i < 300; ++i) {\n"
     .. "    h.m.set(i % 3, [toNumber(i), 1]);\n"
     .. "    for (const p of " .. form[2] .. ") {\n"
     .. "      " .. form[3][k] .. "\n"

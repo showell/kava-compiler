@@ -3,7 +3,7 @@
 // `ys.length`.
 function difference(ys: i64[]): i64 cost linear(ys.length) {
   let count: i64 = 0;
-  for (let j: i64 = 0; j < ys.length - 0; j++) count++;
+  for (let j: i64 = 0; j < ys.length - 0; ++j) ++count;
   return count;
 }
 
@@ -14,7 +14,7 @@ size difference(n) {
 function sum(ys: i64[]): i64 cost linear(ys.length) {
   let count: i64 = 0;
   const k = 1 + ys.length;
-  for (let j: i64 = 0; j < k; j++) count++;
+  for (let j: i64 = 0; j < k; ++j) ++count;
   return count;
 }
 
@@ -24,7 +24,7 @@ size sum(n) {
 
 function bound(ys: i64[]): i64 cost linear(ys.length) {
   let count: i64 = 0;
-  for (let j: i64 = 0; j < ys.length; j++) count++;
+  for (let j: i64 = 0; j < ys.length; ++j) ++count;
   return count;
 }
 
@@ -34,7 +34,7 @@ size bound(n) {
 
 function scan(k: i64): i64 cost linear(k) {
   let count: i64 = 0;
-  for (let j: i64 = 0; j < k; j++) count++;
+  for (let j: i64 = 0; j < k; ++j) ++count;
   return count;
 }
 

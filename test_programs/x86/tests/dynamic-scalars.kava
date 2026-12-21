@@ -24,7 +24,7 @@ function either(a, b) {
 function counted(a) {
   let n = a;
   n += 2;
-  n++;
+  ++n;
   return n * Math.floor(a);
 }
 function same(a) {

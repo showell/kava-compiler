@@ -3,7 +3,7 @@
 // index -1 traps, as checked mode's does, before any pixel prints.
 function span_sum(px, row, from, to) {
 	let sum = 0;
-	for (let x = from; x < to; x++) {
+	for (let x = from; x < to; ++x) {
 		const d = px[row + x];
 		console.log(`${d}`);
 		sum = sum + d;

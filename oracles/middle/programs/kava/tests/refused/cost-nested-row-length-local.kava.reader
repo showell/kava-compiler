@@ -37,8 +37,8 @@ uses	10	{name="t", index=42, line=5, column=7, role=Bound, code=Ordinary}
 uses	11	{name="i", index=51, line=6, column=12, role=Bound, code=Ordinary}
 uses	12	{name="i", index=57, line=6, column=24, role=Read, code=Ordinary}
 uses	13	{name="w", index=59, line=6, column=28, role=Read, code=Ordinary}
-uses	14	{name="i", index=61, line=6, column=31, role=Updated, code=Ordinary}
-uses	15	{name="t", index=64, line=6, column=36, role=Updated, code=Ordinary}
+uses	14	{name="i", index=62, line=6, column=33, role=Updated, code=Ordinary}
+uses	15	{name="t", index=65, line=6, column=38, role=Updated, code=Ordinary}
 uses	16	{name="t", index=68, line=7, column=10, role=Read, code=Ordinary}
 uses	17	{name="n", index=74, line=9, column=13, role=Bound, code=Ordinary}
 uses	18	{name="Array", index=79, line=10, column=11, role=Read, code=Ordinary}

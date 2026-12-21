@@ -79,18 +79,18 @@ n	33	1	Update
 n	34	1	ToName
 a	35	1	j
 a	35	2	Local	0	0
-a	35	3	7	31
+a	35	3	7	33
 a	34	2	Increment
-a	34	3	Postfix
+a	34	3	Prefix
 a	34	4	7	31
 n	22	body	Expression
 n	36	1	Update
 n	37	1	ToName
 a	38	1	count
 a	38	2	Local	1	1
-a	38	3	7	36
+a	38	3	7	38
 a	37	2	Increment
-a	37	3	Postfix
+a	37	3	Prefix
 a	37	4	7	36
 a	22	capture	CapturesNothing
 n	13	statements	Return

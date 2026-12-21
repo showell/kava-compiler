@@ -123,18 +123,18 @@ n	51	1	Update
 n	52	1	ToName
 a	53	1	i
 a	53	2	Local	0	0
-a	53	3	6	41
+a	53	3	6	43
 a	52	2	Increment
-a	52	3	Postfix
+a	52	3	Prefix
 a	52	4	6	41
 n	39	body	Expression
 n	54	1	Update
 n	55	1	ToName
 a	56	1	c
 a	56	2	Local	2	3
-a	56	3	6	46
+a	56	3	6	48
 a	55	2	Increment
-a	55	3	Postfix
+a	55	3	Prefix
 a	55	4	6	46
 a	39	capture	CapturesNothing
 n	37	scoping	Unscoped

@@ -47,7 +47,7 @@ uses	9	{name="length", index=39, line=4, column=33, role=Field, code=Ordinary}
 uses	10	{name="i", index=44, line=5, column=12, role=Bound, code=Ordinary}
 uses	11	{name="i", index=50, line=5, column=24, role=Read, code=Ordinary}
 uses	12	{name="cell_count", index=52, line=5, column=28, role=Read, code=Ordinary}
-uses	13	{name="i", index=54, line=5, column=40, role=Updated, code=Ordinary}
+uses	13	{name="i", index=55, line=5, column=42, role=Updated, code=Ordinary}
 uses	14	{name="left", index=59, line=6, column=9, role=Bound, code=Ordinary}
 uses	15	{name="i", index=63, line=6, column=21, role=Read, code=Ordinary}
 uses	16	{name="width", index=65, line=6, column=25, role=Read, code=Ordinary}
@@ -59,8 +59,8 @@ uses	21	{name="right", index=90, line=8, column=14, role=Bound, code=Ordinary}
 uses	22	{name="left", index=94, line=8, column=27, role=Read, code=Ordinary}
 uses	23	{name="right", index=96, line=8, column=33, role=Read, code=Ordinary}
 uses	24	{name="width", index=98, line=8, column=41, role=Read, code=Ordinary}
-uses	25	{name="right", index=100, line=8, column=48, role=Updated, code=Ordinary}
-uses	26	{name="count", index=103, line=8, column=57, role=Updated, code=Ordinary}
+uses	25	{name="right", index=101, line=8, column=50, role=Updated, code=Ordinary}
+uses	26	{name="count", index=104, line=8, column=59, role=Updated, code=Ordinary}
 uses	27	{name="count", index=106, line=9, column=5, role=Updated, code=Ordinary}
 uses	28	{name="lower", index=108, line=9, column=14, role=Read, code=Ordinary}
 uses	29	{name="count", index=114, line=11, column=10, role=Read, code=Ordinary}
@@ -71,7 +71,7 @@ uses	33	{name="cells", index=131, line=16, column=9, role=Bound, code=Ordinary}
 uses	34	{name="i", index=139, line=17, column=12, role=Bound, code=Ordinary}
 uses	35	{name="i", index=143, line=17, column=19, role=Read, code=Ordinary}
 uses	36	{name="width", index=147, line=17, column=27, role=Read, code=Ordinary}
-uses	37	{name="i", index=149, line=17, column=34, role=Updated, code=Ordinary}
+uses	37	{name="i", index=150, line=17, column=36, role=Updated, code=Ordinary}
 uses	38	{name="cells", index=152, line=17, column=39, role=Read, code=Ordinary}
 uses	39	{name="push", index=154, line=17, column=45, role=Field, code=Ordinary}
 uses	40	{name="cells", index=161, line=18, column=11, role=Read, code=Ordinary}

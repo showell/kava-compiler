@@ -25,13 +25,13 @@ function dedupeSlowly(xs: string[]): string[] cost quadratic(xs.length) {
 
 size dedupe(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push("w" + i);
+  for (let i = 0; i < n; ++i) xs.push("w" + i);
   return [xs];
 }
 
 size dedupeSlowly(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push("w" + i);
+  for (let i = 0; i < n; ++i) xs.push("w" + i);
   return [xs];
 }
 

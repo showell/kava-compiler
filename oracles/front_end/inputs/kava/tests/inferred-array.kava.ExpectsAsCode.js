@@ -7,7 +7,7 @@
 function counted(n     )      {
   let count      = 0;
   const words = ["a", "b", "c"];
-  for (let j      = words.length; j < n; j++) count++;
+  for (let j      = words.length; j < n; ++j) ++count;
   return count;
 }
 

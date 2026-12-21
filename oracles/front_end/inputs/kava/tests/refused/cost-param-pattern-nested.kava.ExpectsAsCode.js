@@ -6,7 +6,7 @@ function main(words          )                                {
     return r.length;
   }
   let t      = 0;
-  for (const w of words) { len(w); t++; }
+  for (const w of words) { len(w); ++t; }
   return t;
 }
 

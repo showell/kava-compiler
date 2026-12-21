@@ -32,7 +32,7 @@ uses	7	{name="i", index=37, line=7, column=10, role=Read, code=Ordinary}
 uses	8	{name="k", index=39, line=7, column=14, role=Read, code=Ordinary}
 uses	9	{name="digit", index=42, line=8, column=5, role=Read, code=Ordinary}
 uses	10	{name="i", index=44, line=8, column=11, role=Read, code=Ordinary}
-uses	11	{name="i", index=47, line=9, column=5, role=Updated, code=Ordinary}
+uses	11	{name="i", index=48, line=9, column=7, role=Updated, code=Ordinary}
 uses	12	{name="i", index=52, line=11, column=10, role=Read, code=Ordinary}
 uses	13	{name="print_line", index=55, line=13, column=1, role=Read, code=Ordinary}
 uses	14	{name="digits", index=58, line=13, column=15, role=Read, code=Ordinary}

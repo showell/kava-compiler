@@ -9,7 +9,7 @@ function pairs(xs       )                             {
   const ys        = [];
   for (const a of xs) ys.push(a + 1);
   let t      = 0;
-  for (let i      = 0; i < 3; i++) {
+  for (let i      = 0; i < 3; ++i) {
     for (const y of ys) t += i + y;
   }
   return t;
@@ -38,9 +38,9 @@ function rows(xs       )                                {
 // cost-fresh-self-counter, `n = n + 1` in nested loops).
 function counted(xs       )                             {
   let n      = 0;
-  for (const a of xs) n++;
+  for (const a of xs) ++n;
   let t      = 0;
-  for (let i      = 0; i < n; i++) t += i;
+  for (let i      = 0; i < n; ++i) t += i;
   return t;
 }
                  
@@ -85,8 +85,8 @@ function reset(xs       )                                {
 function overwritten(xs       )                             {
   const out        = [];
   for (const x of xs) out.push(0);
-  for (let r      = 0; r < 2; r++) {
-    for (let i      = 0; i < out.length; i++) out[i] = out[i] + r;
+  for (let r      = 0; r < 2; ++r) {
+    for (let i      = 0; i < out.length; ++i) out[i] = out[i] + r;
   }
   let t      = 0;
   for (const v of out) t += v;

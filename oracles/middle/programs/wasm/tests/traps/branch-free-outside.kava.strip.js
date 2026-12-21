@@ -4,9 +4,9 @@
 // true.
 function counted(xs, flags, n) {
   let count = 0;
-  for (let k = 0; k < n; k++) {
+  for (let k = 0; k < n; ++k) {
     const on = flags[k];
-    if (on && xs[k]) count++;
+    if (on && xs[k]) ++count;
   }
   return count;
 }

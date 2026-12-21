@@ -3,7 +3,7 @@ function main(xs, k, rs) {
   const zs = rs;
   zs.length = k;
   let c = 0;
-  for (const x of xs) c++;
+  for (const x of xs) ++c;
   return c;
 }
 

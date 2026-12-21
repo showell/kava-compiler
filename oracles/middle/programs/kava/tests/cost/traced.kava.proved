@@ -5,14 +5,14 @@ trap	1	18	25	Compound("+=")	i64
 trap	2	19	12	Overflow	i64
 trap	3	19	30	Overflow	i64
 trap	4	30	23	Compound("+=")	i64
-trap	5	40	23	Stepped(Increment, Postfix)	i64
-trap	6	42	31	Stepped(Increment, Postfix)	i64
+trap	5	40	23	Stepped(Increment, Prefix)	i64
+trap	6	42	31	Stepped(Increment, Prefix)	i64
 trap	7	42	43	Indexed	-
 trap	8	42	36	Compound("+=")	i64
-trap	9	52	31	Stepped(Increment, Postfix)	i32
-trap	10	52	36	Stepped(Increment, Postfix)	i32
+trap	9	52	31	Stepped(Increment, Prefix)	i32
+trap	10	52	36	Stepped(Increment, Prefix)	i32
 trap	11	62	14	Overflow	i32
-trap	12	65	31	Stepped(Increment, Postfix)	i32
+trap	12	65	31	Stepped(Increment, Prefix)	i32
 trap	13	65	36	Compound("+=")	i32
 declared-fields	0
 bindings	23

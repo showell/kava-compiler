@@ -38,7 +38,7 @@ function compacted(o) {
 }
 
 const pool = [];
-for (let k = 0; k < 24; k++) pool.push(k % 5);
+for (let k = 0; k < 24; ++k) pool.push(k % 5);
 const keep = [1, 0, 1, 1, 0, 1, 0, 1, 1, 1];
 console.log(`${compacted({ rows: 4, width: 6, pool, keep })}`);
 console.log(`${pool.join(",")}`);

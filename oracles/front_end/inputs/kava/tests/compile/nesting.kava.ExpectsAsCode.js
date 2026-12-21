@@ -17,7 +17,7 @@
 function search(limit     )      {
   let found      = 0;
 //@ open
-  for (let i_K      = 0; i_K < limit; i_K++) {
+  for (let i_K      = 0; i_K < limit; ++i_K) {
     if (i_K % 3 === 1) {
       found = found + i_K;
 //@ end

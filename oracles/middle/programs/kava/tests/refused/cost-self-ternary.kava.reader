@@ -41,7 +41,7 @@ uses	14	{name="s", index=50, line=5, column=7, role=Bound, code=Ordinary}
 uses	15	{name="i", index=59, line=6, column=12, role=Bound, code=Ordinary}
 uses	16	{name="i", index=65, line=6, column=24, role=Read, code=Ordinary}
 uses	17	{name="n", index=67, line=6, column=28, role=Read, code=Ordinary}
-uses	18	{name="i", index=69, line=6, column=31, role=Updated, code=Ordinary}
+uses	18	{name="i", index=70, line=6, column=33, role=Updated, code=Ordinary}
 uses	19	{name="s", index=72, line=6, column=36, role=Updated, code=Ordinary}
 uses	20	{name="s", index=77, line=7, column=10, role=Read, code=Ordinary}
 uses	21	{name="n", index=83, line=9, column=8, role=Bound, code=Ordinary}

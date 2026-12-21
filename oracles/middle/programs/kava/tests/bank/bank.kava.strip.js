@@ -102,7 +102,7 @@ function withdrawn(bank, payer, amount) {
   let k = 0;
   for (const account of bank.accounts) {
     if (k === payer) return account.withdraw(amount);
-    k++;
+    ++k;
   }
   return false;
 }
@@ -114,7 +114,7 @@ function deposited(bank, payee, amount) {
       account.deposit(amount);
       return true;
     }
-    k++;
+    ++k;
   }
   return false;
 }

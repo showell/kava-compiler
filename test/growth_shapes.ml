@@ -6,7 +6,7 @@ let call_chain n =
 
 let loop_chain n =
   repeat n (fun i ->
-      Printf.sprintf "function f%d(k: i32): number {\n  let t: number = 0;\n  for (let i: i32 = 0; i < k; i++) {\n    const a: number[] = [1];\n    t = t + a[0] + f%d(k - 1);\n  }\n  return t;\n}\n" i (i + 1))
+      Printf.sprintf "function f%d(k: i32): number {\n  let t: number = 0;\n  for (let i: i32 = 0; i < k; ++i) {\n    const a: number[] = [1];\n    t = t + a[0] + f%d(k - 1);\n  }\n  return t;\n}\n" i (i + 1))
   ^ Printf.sprintf "function f%d(k: i32): number { return 1; }\nprint_line(`${f0(2)}`);\n" n
 
 let ring n =
@@ -15,7 +15,7 @@ let ring n =
 
 let nested n =
   "function f(): number {\n  let t: number = 0;\n"
-  ^ repeat n (fun i -> Printf.sprintf "for (let i%d: number = 0; i%d < 2; i%d++) {\nconst a%d: number[] = [i%d];\nt = t + a%d[0];\n" i i i i i i)
+  ^ repeat n (fun i -> Printf.sprintf "for (let i%d: number = 0; i%d < 2; ++i%d) {\nconst a%d: number[] = [i%d];\nt = t + a%d[0];\n" i i i i i i)
   ^ repeat n (fun _ -> "}\n") ^ "  return t;\n}\nprint_line(`${f()}`);\n"
 
 let nested_contents n =
@@ -42,7 +42,7 @@ let wide n =
 
 let many_params n =
   let each f = List.init n f in
-  Printf.sprintf "function h(i: i32, %s): void {\n%s}\nfunction f(n: i32): i32 {\n  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n%s    h(i, %s);\n    t = t + %s;\n  }\n  return t;\n}\nprint_line(`${f(5)}`);\n"
+  Printf.sprintf "function h(i: i32, %s): void {\n%s}\nfunction f(n: i32): i32 {\n  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; ++i) {\n%s    h(i, %s);\n    t = t + %s;\n  }\n  return t;\n}\nprint_line(`${f(5)}`);\n"
     (String.concat ", " (each (Printf.sprintf "a%d: string[]")))
     (String.concat "" (each (fun j -> Printf.sprintf "  a%d.push(\"x\" + i);\n" j)))
     (String.concat "" (each (fun j -> Printf.sprintf "    const a%d: string[] = [];\n" j)))
@@ -60,7 +60,7 @@ let integer_body n =
 
 let wide_calls n =
   repeat n (fun i -> Printf.sprintf "function r%d(k: i64): i64 { if (k <= 0) { return 0; } return r%d(k - 1) + 1; }\n" i i)
-  ^ "function f(k: i64): i64 {\n  let t: i64 = 0;\n  for (let i: i64 = 0; i < k; i++) {\n"
+  ^ "function f(k: i64): i64 {\n  let t: i64 = 0;\n  for (let i: i64 = 0; i < k; ++i) {\n"
   ^ repeat n (fun i -> Printf.sprintf "    t = t + r%d(i);\n" i)
   ^ "  }\n  return t;\n}\nprint_line(`${f(3)}`);\n"
 

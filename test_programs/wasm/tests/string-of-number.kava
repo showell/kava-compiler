@@ -9,6 +9,6 @@ for (const k of wholes) print_line(String(k));
 const least: i32 = -2147483648;
 print_line(`${String(least)} ${String(least) === "-2147483648" ? 1 : 0}`);
 let joined: string = "";
-for (let i: i32 = 0; i < 5; i++) joined = joined + String(toNumber(i) * 0.25) + ",";
+for (let i: i32 = 0; i < 5; ++i) joined = joined + String(toNumber(i) * 0.25) + ",";
 print_line(joined);
 print_line(`${"1" === String(1) ? 1 : 0} ${String(1) !== "1" ? 1 : 0}`);

@@ -24,13 +24,13 @@ console.log(`${people.map((p) => p.name).join(",")}`);
 console.log(`${[true, false, true].sort(byText)} ${[5, 1, 4].sort((a, b) => (a < b ? 1 : -1))} ${[[2, 1], [1, 2]].sort(byText)}`);
 const big = [];
 let seed = 7;
-for (let i = 0; i < 200; i++) {
+for (let i = 0; i < 200; ++i) {
   seed = (seed * 31 + 11) % 1000;
   big.push(seed);
 }
 const sorted = [...big].sort((a, b) => a - b);
 let ordered = true;
-for (let i = 1; i < sorted.length; i++) if (sorted[i - 1] > sorted[i]) ordered = false;
+for (let i = 1; i < sorted.length; ++i) if (sorted[i - 1] > sorted[i]) ordered = false;
 console.log(`${ordered} ${sorted[0]} ${sorted[199]} ${sorted.length}`);
 const s = "Hello, World";
 console.log(`${s.charCodeAt(0)} ${s.charCodeAt(99)} ${s.charCodeAt(-1)} ${s.indexOf("World")} ${s.indexOf("x")}`);

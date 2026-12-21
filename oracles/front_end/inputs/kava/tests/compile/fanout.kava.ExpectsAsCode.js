@@ -26,7 +26,7 @@ function spin(n     )                     {
   let v_K = v_J;
   v_K = v_J;
 //@ end
-  for (let i      = v_N.length; i < n; i++) count++;
+  for (let i      = v_N.length; i < n; ++i) ++count;
   return count;
 }
 

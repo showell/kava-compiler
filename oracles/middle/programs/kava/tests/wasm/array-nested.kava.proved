@@ -1,13 +1,13 @@
 kava-proved 1
 traps	22
-trap	0	9	34	Stepped(Increment, Postfix)	i32
-trap	1	11	36	Stepped(Increment, Postfix)	i32
+trap	0	9	34	Stepped(Increment, Prefix)	i32
+trap	1	11	36	Stepped(Increment, Prefix)	i32
 trap	2	11	52	Overflow	i32
 trap	3	11	59	Overflow	i32
-trap	4	21	5	Stepped(Increment, Postfix)	i64
-trap	5	30	5	Stepped(Increment, Postfix)	i64
-trap	6	39	5	Stepped(Increment, Postfix)	i64
-trap	7	48	5	Stepped(Increment, Postfix)	i64
+trap	4	21	5	Stepped(Increment, Prefix)	i64
+trap	5	30	5	Stepped(Increment, Prefix)	i64
+trap	6	39	5	Stepped(Increment, Prefix)	i64
+trap	7	48	5	Stepped(Increment, Prefix)	i64
 trap	8	54	1	Stored	-
 trap	9	57	28	Overflow	i32
 trap	10	59	56	Indexed	-
@@ -16,8 +16,8 @@ trap	12	63	42	Indexed	-
 trap	13	63	61	Indexed	-
 trap	14	66	27	Indexed	-
 trap	15	66	48	Indexed	-
-trap	16	68	29	Stepped(Increment, Postfix)	i32
-trap	17	70	32	Stepped(Increment, Postfix)	i32
+trap	16	68	29	Stepped(Increment, Prefix)	i32
+trap	17	70	32	Stepped(Increment, Prefix)	i32
 trap	18	70	55	Overflow	i32
 trap	19	70	60	Overflow	i32
 trap	20	75	37	Overflow	i32

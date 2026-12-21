@@ -23,7 +23,7 @@ uses	4	{name="a", index=20, line=4, column=28, role=Read, code=Ordinary}
 uses	5	{name="push", index=22, line=4, column=30, role=Field, code=Ordinary}
 uses	6	{name="i", index=32, line=5, column=10, role=Bound, code=Ordinary}
 uses	7	{name="i", index=38, line=5, column=22, role=Read, code=Ordinary}
-uses	8	{name="i", index=42, line=5, column=32, role=Updated, code=Ordinary}
+uses	8	{name="i", index=43, line=5, column=34, role=Updated, code=Ordinary}
 uses	9	{name="a", index=45, line=5, column=37, role=Read, code=Ordinary}
 uses	10	{name="push", index=47, line=5, column=39, role=Field, code=Ordinary}
 uses	11	{name="toNumber", index=49, line=5, column=44, role=Read, code=Ordinary}

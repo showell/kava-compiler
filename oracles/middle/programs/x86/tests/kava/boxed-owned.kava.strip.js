@@ -1,7 +1,7 @@
 // refused: the function `main`, instruction 10: an owned append to `s`, a variable a closure's scope boxes, isn't compiled in place yet
 function main() {
   let s = "";
-  for (let i = 0; i < 3; i++) s = s + "a";
+  for (let i = 0; i < 3; ++i) s = s + "a";
   const f = () => 1;
   console.log(`${s} ${f()}`);
 }

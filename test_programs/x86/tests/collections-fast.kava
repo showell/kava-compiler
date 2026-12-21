@@ -13,7 +13,7 @@ keys.push(arrayKey);
 keys.push(functionKey);
 
 function fill(m, n) {
-  for (let i = 0; i < n; i++) m.set(keys[i % keys.length], i);
+  for (let i = 0; i < n; ++i) m.set(keys[i % keys.length], i);
   return m;
 }
 
@@ -49,14 +49,14 @@ const s = new Set();
 const added = s.add(1).add(-0).add(NaN).add("1").add(objectKey);
 print_line(`${added === s} ${s.size} ${s.has(0)} ${s.has(NaN)} ${s.has(1)} ${s.has("1")} ${s.has(objectKey)} ${s.has({ id: 1 })}`);
 print_line(`${s.add(0) === s} ${s.size} ${s.delete(0)} ${s.delete(0)} ${s.has(-0)} ${s.size} ${s}`);
-for (let i = 0; i < 40; i++) s.add(i % 13);
+for (let i = 0; i < 40; ++i) s.add(i % 13);
 print_line(`${s.size} ${s.has(12)} ${s.has(13)} ${s.delete(12)} ${s.has(12)} ${s.size}`);
 
 // Many lookups in a loop, past the index's threshold, with deletes between.
 const big = new Map();
-for (let i = 0; i < 200; i++) big.set(i, i * 2);
+for (let i = 0; i < 200; ++i) big.set(i, i * 2);
 let sum = 0;
-for (let i = 0; i < 1000; i++) {
+for (let i = 0; i < 1000; ++i) {
   const k = i % 250;
   const v = big.get(k);
   if (v !== undefined) sum = sum + v;
@@ -119,13 +119,13 @@ function useAll(r, i) {
 let i = 0;
 for (const r of receivers) {
   print_line(`${i} ${useAll(r, i)}`);
-  i++;
+  ++i;
 }
 print_line(`${store.items}`);
 
 // A site whose receiver changes kind as the loop runs.
 const mixed = [new Map([[1, "one"]]), { get: (k) => k * 10 }, new Map(), store];
-for (let round = 0; round < 3; round++) {
+for (let round = 0; round < 3; ++round) {
   const line = [];
   for (const r of mixed) line.push(r.get(1));
   print_line(`${line.join(",")}`);
@@ -151,7 +151,7 @@ const sized = [new Map([[1, 2]]), new Set([1, 2, 3]), { size: "own" }, new Sized
 print_line(`${sized.map((x) => x.size).join(",")}`);
 const growing = new Set();
 const sizes = [];
-for (let n = 0; n < 12; n++) {
+for (let n = 0; n < 12; ++n) {
   growing.add(n % 9);
   sizes.push(growing.size);
 }

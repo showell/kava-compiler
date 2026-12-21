@@ -11,7 +11,7 @@ function passes(xs: number[]): number cost linearithmic(xs.length) {
 
 size passes(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(1);
+  for (let i = 0; i < n; ++i) xs.push(1);
   return [xs];
 }
 

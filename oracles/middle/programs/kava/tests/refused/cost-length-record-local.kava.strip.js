@@ -4,7 +4,7 @@
 function spin(n, o) {
   let count = 0;
   const start = o.length + 0;
-  for (let j = start; j < n; j++) count++;
+  for (let j = start; j < n; ++j) ++count;
   return count;
 }
 

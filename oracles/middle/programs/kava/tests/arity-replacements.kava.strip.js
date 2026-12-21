@@ -17,7 +17,7 @@ for (const y of ys) out.push(y);
 console.log(`${out.join(",")} ${out.join("-")}`);
 console.log(`${(s).indexOf( "b", 2)} ${(s).indexOf( "b", 2) >= 0} ${s.indexOf("c")} ${s.includes("ca")}`);
 let found = -1;
-for (let i = 1; i < xs.length && found < 0; i++) if (xs[i] === 1) found = i;
+for (let i = 1; i < xs.length && found < 0; ++i) if (xs[i] === 1) found = i;
 console.log(`${found} ${xs.indexOf(3)} ${xs.includes(2)}`);
 const sorted = [...xs];
 sorted.sort((a, b) => a - b);

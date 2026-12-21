@@ -8,7 +8,7 @@ function lit(hour     )      {
 function main()       {
   let hour      = 18;
   const clock = setInterval(() => {
-    hour++;
+    ++hour;
     print_line(`${hour}:00, ${lit(hour)} homes`);
     if (hour === 22) clearInterval(clock);
   }, 0);

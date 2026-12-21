@@ -4,7 +4,7 @@
 // static cost check and so no rule of a default.
 function total(xs = [])                        {
   let s = 0;
-  for (let i = 0; i < xs; i++) s += 1;
+  for (let i = 0; i < xs; ++i) s += 1;
   return s;
 }
 

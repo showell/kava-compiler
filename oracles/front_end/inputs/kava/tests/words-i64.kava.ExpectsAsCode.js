@@ -7,13 +7,13 @@
 // stays in functions' locals, so the program lays them out.
 function grown(n     )        {
   const items        = [];
-  for (let i      = 0; i < n; i++) items.push(i * i - 3);
+  for (let i      = 0; i < n; ++i) items.push(i * i - 3);
   return items;
 }
 function total(items       )      {
   let sum      = 0;
   const n      = items.length;
-  for (let i      = 0; i < n; i++) sum = sum + items[i];
+  for (let i      = 0; i < n; ++i) sum = sum + items[i];
   return sum;
 }
 function main()       {

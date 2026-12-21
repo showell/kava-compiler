@@ -39,7 +39,7 @@ function wideDivisor(a     , b     )      {
 }
 function thirds(n     )      {
   let total      = 0;
-  for (let i      = 0; i < n; i++) total = total + (i % 3);
+  for (let i      = 0; i < n; ++i) total = total + (i % 3);
   return total;
 }
 function smallQuot(a     , b     )      {
@@ -49,12 +49,12 @@ function smallQuot(a     , b     )      {
 // The quotient of two at least 0 is at least 0, so its `% 4` is an `and`.
 function quarters(n     )      {
   let total      = 0;
-  for (let i      = 0; i < n; i++) total = total + (divTrunc(i, 3) % 4);
+  for (let i      = 0; i < n; ++i) total = total + (divTrunc(i, 3) % 4);
   return total;
 }
 function masks(n     )         {
   let s = "";
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     s = s + (i % 4) + "," + (i % 2147483648) + "," + (i % -8) + "," + (i % 4294967296) + " ";
   }
   return s;

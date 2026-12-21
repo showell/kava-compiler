@@ -32,7 +32,7 @@ function chosen(xs, ys) {
 function halved(xs) {
   const half = Math.trunc((xs.length) / ( 2));
   let s = 0;
-  for (let i = 0; i < half; i++) s += xs[i];
+  for (let i = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -42,9 +42,9 @@ function halved(xs) {
 
 function counted(xs) {
   let n = 0;
-  for (let i = 0; i < xs.length; i++) n++;
+  for (let i = 0; i < xs.length; ++i) ++n;
   let s = 0;
-  for (let j = 0; j < n; j++) s += xs[j];
+  for (let j = 0; j < n; ++j) s += xs[j];
   return s;
 }
 
@@ -54,7 +54,7 @@ function counted(xs) {
 
 function span(from, to) {
   let t = 0;
-  for (let i = from; i < to; i++) t++;
+  for (let i = from; i < to; ++i) ++t;
   return t;
 }
 
@@ -85,7 +85,7 @@ function boxed(xs) {
 function listed(xs) {
   let s = 0;
   for (const k of [xs.length]) {
-    for (let i = 0; i < k; i++) s += xs[i];
+    for (let i = 0; i < k; ++i) s += xs[i];
   }
   return s;
 }

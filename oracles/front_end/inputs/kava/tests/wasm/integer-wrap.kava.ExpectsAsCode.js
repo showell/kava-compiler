@@ -17,11 +17,11 @@ for (const a of tops) {
   let j      = 0;
   for (const b of bottoms) {
     if (j === k) quotients = quotients + " " + divFloor(a, b);
-    j++;
+    ++j;
   }
-  k++;
+  ++k;
 }
 print_line(quotients);
 let h      = 0;
-for (let i      = 0; i < 1000; i++) h = wrapI32(toNumber(h) * 31 + toNumber(i));
+for (let i      = 0; i < 1000; ++i) h = wrapI32(toNumber(h) * 31 + toNumber(i));
 print_line(`${h}`);

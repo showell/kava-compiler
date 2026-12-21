@@ -2,7 +2,7 @@
 function tail(xs       , k     , width     )                             {
   let count      = 0;
   const left      = k % width;
-  for (let j      = left + 1; j < xs.length; j++) count++;
+  for (let j      = left + 1; j < xs.length; ++j) ++count;
   return count;
 }
 

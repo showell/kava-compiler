@@ -58,7 +58,7 @@ uses	50	{name="Math", index=184, line=25, column=36, role=Read, code=Ordinary}
 uses	51	{name="abs", index=186, line=25, column=41, role=Field, code=Ordinary}
 uses	52	{name="py", index=188, line=25, column=45, role=Read, code=Ordinary}
 uses	53	{name="coinY", index=190, line=25, column=50, role=Read, code=Ordinary}
-uses	54	{name="score", index=196, line=26, column=5, role=Updated, code=Ordinary}
+uses	54	{name="score", index=197, line=26, column=7, role=Updated, code=Ordinary}
 uses	55	{name="print_line", index=199, line=27, column=5, role=Read, code=Ordinary}
 uses	56	{name="score", index=202, line=27, column=24, role=Read, code=Ordinary}
 uses	57	{name="coinX", index=204, line=27, column=36, role=Read, code=Ordinary}

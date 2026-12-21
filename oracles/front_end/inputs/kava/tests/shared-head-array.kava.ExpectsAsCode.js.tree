@@ -124,9 +124,9 @@ n	54	1	Update
 n	55	1	ToName
 a	56	1	j
 a	56	2	Local	1	5
-a	56	3	12	7
+a	56	3	12	9
 a	55	2	Increment
-a	55	3	Postfix
+a	55	3	Prefix
 a	55	4	12	7
 n	42	scoping	Unscoped
 a	42	capture	CapturesNothing
@@ -159,9 +159,9 @@ n	66	1	Update
 n	67	1	ToName
 a	68	1	k
 a	68	2	Local	1	6
-a	68	3	16	5
+a	68	3	16	7
 a	67	2	Increment
-a	67	3	Postfix
+a	67	3	Prefix
 a	67	4	16	5
 n	35	statements	If
 n	69	1	Binary

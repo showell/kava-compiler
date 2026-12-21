@@ -11,7 +11,7 @@ uses	3	{name="wrapped", index=32, line=12, column=5, role=Bound, code=Ordinary}
 uses	4	{name="product", index=37, line=13, column=5, role=Bound, code=Ordinary}
 uses	5	{name="i", index=44, line=14, column=10, role=Bound, code=Ordinary}
 uses	6	{name="i", index=48, line=14, column=17, role=Read, code=Ordinary}
-uses	7	{name="i", index=52, line=14, column=27, role=Updated, code=Ordinary}
+uses	7	{name="i", index=53, line=14, column=29, role=Updated, code=Ordinary}
 uses	8	{name="low", index=57, line=15, column=9, role=Bound, code=Ordinary}
 uses	9	{name="i", index=59, line=15, column=15, role=Read, code=Ordinary}
 uses	10	{name="sum", index=63, line=16, column=3, role=Assigned, code=Ordinary}
@@ -42,7 +42,7 @@ uses	34	{name="i", index=160, line=27, column=12, role=Bound, code=Ordinary}
 uses	35	{name="i", index=164, line=27, column=19, role=Read, code=Ordinary}
 uses	36	{name="text", index=166, line=27, column=23, role=Read, code=Ordinary}
 uses	37	{name="length", index=168, line=27, column=28, role=Field, code=Ordinary}
-uses	38	{name="i", index=170, line=27, column=36, role=Updated, code=Ordinary}
+uses	38	{name="i", index=171, line=27, column=38, role=Updated, code=Ordinary}
 uses	39	{name="h", index=174, line=28, column=5, role=Assigned, code=Ordinary}
 uses	40	{name="h", index=177, line=28, column=10, role=Read, code=Ordinary}
 uses	41	{name="h", index=182, line=28, column=20, role=Read, code=Ordinary}
@@ -59,7 +59,7 @@ uses	51	{name="hash", index=215, line=33, column=87, role=Read, code=Ordinary}
 uses	52	{name="words", index=225, line=36, column=5, role=Bound, code=Ordinary}
 uses	53	{name="i", index=232, line=37, column=10, role=Bound, code=Ordinary}
 uses	54	{name="i", index=236, line=37, column=17, role=Read, code=Ordinary}
-uses	55	{name="i", index=240, line=37, column=24, role=Updated, code=Ordinary}
+uses	55	{name="i", index=241, line=37, column=26, role=Updated, code=Ordinary}
 uses	56	{name="a", index=245, line=38, column=9, role=Bound, code=Ordinary}
 uses	57	{name="i", index=248, line=38, column=14, role=Read, code=Ordinary}
 uses	58	{name="b", index=256, line=39, column=9, role=Bound, code=Ordinary}
@@ -97,7 +97,7 @@ uses	89	{name="shifted", index=386, line=50, column=15, role=Read, code=Ordinary
 uses	90	{name="flips", index=391, line=53, column=5, role=Bound, code=Ordinary}
 uses	91	{name="i", index=398, line=54, column=10, role=Bound, code=Ordinary}
 uses	92	{name="i", index=403, line=54, column=18, role=Read, code=Ordinary}
-uses	93	{name="i", index=407, line=54, column=25, role=Updated, code=Ordinary}
+uses	93	{name="i", index=408, line=54, column=27, role=Updated, code=Ordinary}
 uses	94	{name="flips", index=411, line=55, column=3, role=Assigned, code=Ordinary}
 uses	95	{name="flips", index=413, line=55, column=11, role=Read, code=Ordinary}
 uses	96	{name="i", index=416, line=55, column=20, role=Read, code=Ordinary}
@@ -122,11 +122,11 @@ uses	114	{name="v", index=529, line=65, column=27, role=Read, code=Ordinary}
 uses	115	{name="count", index=537, line=67, column=5, role=Bound, code=Ordinary}
 uses	116	{name="v", index=544, line=68, column=10, role=Bound, code=Ordinary}
 uses	117	{name="v", index=548, line=68, column=17, role=Read, code=Ordinary}
-uses	118	{name="v", index=552, line=68, column=26, role=Updated, code=Ordinary}
+uses	118	{name="v", index=553, line=68, column=28, role=Updated, code=Ordinary}
 uses	119	{name="set", index=559, line=69, column=8, role=Read, code=Ordinary}
 uses	120	{name="v", index=561, line=69, column=12, role=Read, code=Ordinary}
 uses	121	{name="v", index=567, line=69, column=25, role=Read, code=Ordinary}
-uses	122	{name="count", index=575, line=69, column=39, role=Updated, code=Ordinary}
+uses	122	{name="count", index=576, line=69, column=41, role=Updated, code=Ordinary}
 uses	123	{name="print_line", index=579, line=71, column=1, role=Read, code=Ordinary}
 uses	124	{name="set", index=582, line=71, column=15, role=Read, code=Ordinary}
 uses	125	{name="count", index=584, line=71, column=22, role=Read, code=Ordinary}

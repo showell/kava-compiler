@@ -28,10 +28,10 @@ uses	5	{name="i", index=30, line=5, column=12, role=Bound, code=Ordinary}
 uses	6	{name="from", index=34, line=5, column=21, role=Read, code=Ordinary}
 uses	7	{name="i", index=36, line=5, column=27, role=Read, code=Ordinary}
 uses	8	{name="low", index=38, line=5, column=32, role=Read, code=Ordinary}
-uses	9	{name="i", index=40, line=5, column=37, role=Updated, code=Ordinary}
+uses	9	{name="i", index=41, line=5, column=39, role=Updated, code=Ordinary}
 uses	10	{name="cells", index=46, line=6, column=9, role=Read, code=Ordinary}
 uses	11	{name="i", index=48, line=6, column=15, role=Read, code=Ordinary}
-uses	12	{name="count", index=51, line=6, column=19, role=Updated, code=Ordinary}
+uses	12	{name="count", index=52, line=6, column=21, role=Updated, code=Ordinary}
 uses	13	{name="count", index=56, line=8, column=10, role=Read, code=Ordinary}
 uses	14	{name="print_line", index=59, line=10, column=1, role=Read, code=Ordinary}
 uses	15	{name="down", index=62, line=10, column=15, role=Read, code=Ordinary}

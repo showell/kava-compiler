@@ -1,10 +1,10 @@
 kava-proved 1
 traps	7
 trap	0	7	12	Overflow	i32
-trap	1	14	31	Stepped(Increment, Postfix)	i32
+trap	1	14	31	Stepped(Increment, Prefix)	i32
 trap	2	14	48	Kept	number
 trap	3	14	69	Kept	number
-trap	4	19	31	Stepped(Increment, Postfix)	i32
+trap	4	19	31	Stepped(Increment, Prefix)	i32
 trap	5	20	18	Overflow	i32
 trap	6	20	29	Overflow	i32
 declared-fields	0

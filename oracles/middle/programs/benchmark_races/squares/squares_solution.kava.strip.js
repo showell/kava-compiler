@@ -15,18 +15,18 @@
 function count_squares(cells, width) {
   let count = 0;
   const cell_count = cells.length;
-  for (let i = 0; i < cell_count; i++) {
+  for (let i = 0; i < cell_count; ++i) {
     if (cells[i]) {
       const row = Math.trunc((i) / ( width));
       const left = i % width;
-      for (let right = left + 1; right < width; right++) {
+      for (let right = left + 1; right < width; ++right) {
         const side = right - left;
         if (cells[row * width + right]) {
           // The bottom corners, `side` rows down; the map holds that row when
           // its right corner is a cell.
           const bottom_left = (row + side) * width + left;
           const bottom_right = bottom_left + side;
-          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) count++;
+          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         }
       }
     }

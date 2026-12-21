@@ -8,7 +8,7 @@ type R = { n: number, parts: number[] };
 type S = { players: R[], spare: R[] };
 function main(): void {
   let t: number = 0;
-  for (let round: i64 = 0; round < 20000; round++) {
+  for (let round: i64 = 0; round < 20000; ++round) {
     own const s: S = { players: [{ n: 1, parts: [1] }, { n: 2, parts: [2] }, { n: 3, parts: [3] }], spare: [{ n: 4, parts: [4] }] };
     for (const p of s.players) {
       t = t + p.n;

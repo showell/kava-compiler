@@ -71,8 +71,8 @@ uses	20	{name="t", index=86, line=11, column=7, role=Bound, code=Ordinary}
 uses	21	{name="i", index=95, line=12, column=12, role=Bound, code=Ordinary}
 uses	22	{name="i", index=101, line=12, column=24, role=Read, code=Ordinary}
 uses	23	{name="k", index=103, line=12, column=28, role=Read, code=Ordinary}
-uses	24	{name="i", index=105, line=12, column=31, role=Updated, code=Ordinary}
-uses	25	{name="t", index=108, line=12, column=36, role=Updated, code=Ordinary}
+uses	24	{name="i", index=106, line=12, column=33, role=Updated, code=Ordinary}
+uses	25	{name="t", index=109, line=12, column=38, role=Updated, code=Ordinary}
 uses	26	{name="t", index=112, line=13, column=10, role=Read, code=Ordinary}
 uses	27	{name="n", index=118, line=15, column=11, role=Bound, code=Ordinary}
 uses	28	{name="n", index=123, line=16, column=11, role=Read, code=Ordinary}

@@ -7,7 +7,7 @@
 // The sum of an array, read through its length each trip.
 function summed(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + a[i];
+  for (let i = 0; i < a.length; ++i) s = s + a[i];
   return s;
 }
 
@@ -15,7 +15,7 @@ function summed(a) {
 function grown() {
   const a = [0, 1, 2, 5];
   let seen = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     if (a[i] < 3) a.push(a[i] + 10);
     seen = seen + 1;
   }
@@ -28,10 +28,10 @@ function shrunk() {
   const a = [1, 2, 3, 4, 5, 6, 7];
   let last = -1;
   let trips = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     a.pop();
     last = i;
-    trips++;
+    ++trips;
   }
   return [trips, last, a];
 }
@@ -50,7 +50,7 @@ function spliced() {
   let j = 0;
   while (j < b.length) {
     out.push(b.shift() * 100 + j);
-    j++;
+    ++j;
   }
   return [out, a, b];
 }
@@ -59,19 +59,19 @@ function spliced() {
 function past() {
   const a = [3, 4, 5];
   const out = [];
-  for (let i = 0; i <= a.length; i++) out.push(a[i]);
+  for (let i = 0; i <= a.length; ++i) out.push(a[i]);
   return out;
 }
 
 // A string's length bounds a counter, and steps of 3 pass it.
 function letters(s) {
   let codes = 0;
-  for (let i = 0; i < s.length; i++) codes = codes + s.charCodeAt(i);
+  for (let i = 0; i < s.length; ++i) codes = codes + s.charCodeAt(i);
   let k = 0;
   let steps = 0;
   while (k < s.length) {
     k = k + 3;
-    steps++;
+    ++steps;
   }
   return [codes, k, steps];
 }
@@ -79,9 +79,9 @@ function letters(s) {
 // Two counters, the inner bounded by the length of the outer's item.
 function rows(grid) {
   let s = 0;
-  for (let r = 0; r < grid.length; r++) {
+  for (let r = 0; r < grid.length; ++r) {
     const row = grid[r];
-    for (let c = 0; c < row.length; c++) s = s + row[c] * (r + 1);
+    for (let c = 0; c < row.length; ++c) s = s + row[c] * (r + 1);
   }
   return s;
 }
@@ -98,7 +98,7 @@ function chase() {
 }
 
 const big = [];
-for (let i = 0; i < 1000; i++) big.push((i * 7) % 1000);
+for (let i = 0; i < 1000; ++i) big.push((i * 7) % 1000);
 console.log(`${summed(big)} ${summed([])} ${summed([0.5, 2.5, -3])}`);
 console.log(`${grown()}`);
 console.log(`${shrunk()}`);

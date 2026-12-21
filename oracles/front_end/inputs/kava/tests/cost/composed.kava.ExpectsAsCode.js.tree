@@ -96,9 +96,9 @@ n	37	1	Update
 n	38	1	ToName
 a	39	1	i
 a	39	2	Local	0	0
-a	39	3	16	39
+a	39	3	16	41
 a	38	2	Increment
-a	38	3	Postfix
+a	38	3	Prefix
 a	38	4	16	39
 n	25	body	BlockStatement
 n	40	1	Block
@@ -127,9 +127,9 @@ n	50	1	Update
 n	51	1	ToName
 a	52	1	count
 a	52	2	Local	1	1
-a	52	3	17	29
+a	52	3	17	31
 a	51	2	Increment
-a	51	3	Postfix
+a	51	3	Prefix
 a	51	4	17	29
 n	42	3	Empty
 n	41	scoping	Unscoped

@@ -24,7 +24,7 @@ function count_K(xs: i32[]): i32 cost linear(xs.length) {
 
 size count_K(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(i % 7);
+  for (let i = 0; i < n; ++i) xs.push(i % 7);
   return [xs];
 }
 

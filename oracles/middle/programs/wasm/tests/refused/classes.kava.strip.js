@@ -71,7 +71,7 @@ function main() {
   console.log(`${a.deposits} ${a.withdrawals} ${a.declined} ${b.deposits} ${b.declined} ${a.open}`);
   const c = new Counter(7);
   let total = 0;
-  for (let i = 0; i < 5; i++) total = (total + c.next()) % 1000003;
+  for (let i = 0; i < 5; ++i) total = (total + c.next()) % 1000003;
   console.log(`${c.count} ${total}`);
   console.log(`${a === b} ${a === a}`);
 }

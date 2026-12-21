@@ -32,8 +32,8 @@ uses	6	{name="n", index=37, line=6, column=21, role=Read, code=Ordinary}
 uses	7	{name="i", index=39, line=6, column=24, role=Read, code=Ordinary}
 uses	8	{name="o", index=41, line=6, column=28, role=Read, code=Ordinary}
 uses	9	{name="length", index=43, line=6, column=30, role=Field, code=Ordinary}
-uses	10	{name="i", index=45, line=6, column=38, role=Updated, code=Ordinary}
-uses	11	{name="count", index=48, line=6, column=43, role=Updated, code=Ordinary}
+uses	10	{name="i", index=46, line=6, column=40, role=Updated, code=Ordinary}
+uses	11	{name="count", index=49, line=6, column=45, role=Updated, code=Ordinary}
 uses	12	{name="count", index=52, line=7, column=10, role=Read, code=Ordinary}
 uses	13	{name="n", index=58, line=10, column=11, role=Bound, code=Ordinary}
 uses	14	{name="n", index=63, line=11, column=11, role=Read, code=Ordinary}

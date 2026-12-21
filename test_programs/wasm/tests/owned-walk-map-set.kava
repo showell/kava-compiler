@@ -10,7 +10,7 @@ type H = { n: number, m: Map<i64, number[]> };
 function renewed(): number {
   own let h: H = { n: 0, m: new Map() };
   let t: number = 0;
-  for (let i: i64 = 0; i < 300; i++) {
+  for (let i: i64 = 0; i < 300; ++i) {
     for (const [k, v] of h.m.set(1, [toNumber(i), 2])) {
       h = { n: 1, m: new Map() };
       const z: number[] = [7, 7];
@@ -22,7 +22,7 @@ function renewed(): number {
 function kept(): number {
   own let h: H = { n: 0, m: new Map() };
   let t: number = 0;
-  for (let i: i64 = 0; i < 300; i++) {
+  for (let i: i64 = 0; i < 300; ++i) {
     for (const [k, v] of h.m.set(1, [toNumber(i), 2])) {
       const z: number[] = [7, 7];
       t = t + v[0] + v[1] + z[0] + toNumber(k);

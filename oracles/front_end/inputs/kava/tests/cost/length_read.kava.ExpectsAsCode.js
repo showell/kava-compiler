@@ -8,7 +8,7 @@ function main(xs       , k     )                             {
   const zs = xs;
   const m = measure(xs, k);
   let c      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     c += 1;
   }
   for (const x of zs) {

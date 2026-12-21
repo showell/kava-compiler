@@ -17,25 +17,25 @@ trap	13	25	38	Remainder	i32
 trap	14	25	60	Overflow	i32
 trap	15	31	19	Overflow	i64
 trap	16	34	17	Overflow	i64
-trap	17	43	3	Stepped(Increment, Postfix)	i64
+trap	17	43	3	Stepped(Increment, Prefix)	i64
 trap	18	44	9	Overflow	i64
 trap	19	46	12	Overflow	i64
 trap	20	55	17	Overflow	i64
 trap	21	55	24	Overflow	i64
-trap	22	65	43	Stepped(Increment, Postfix)	i64
+trap	22	65	43	Stepped(Increment, Prefix)	i64
 trap	23	66	23	Indexed	-
 trap	24	66	27	Overflow	i64
 trap	25	66	15	Overflow	i64
-trap	26	67	5	Stepped(Increment, Postfix)	i64
+trap	26	67	5	Stepped(Increment, Prefix)	i64
 trap	27	69	14	Overflow	i64
 trap	28	77	12	Overflow	i64
 trap	29	82	11	Overflow	i64
-trap	30	83	5	Stepped(Increment, Postfix)	i64
+trap	30	83	5	Stepped(Increment, Prefix)	i64
 trap	31	85	16	Overflow	i64
 trap	32	85	22	Overflow	i64
 trap	33	87	26	Overflow	i64
 trap	34	97	20	Overflow	i64
-trap	35	98	5	Stepped(Increment, Postfix)	i64
+trap	35	98	5	Stepped(Increment, Prefix)	i64
 trap	36	94	22	Overflow	i64
 declared-fields	0
 bindings	28

@@ -32,7 +32,7 @@ uses	56
 uses	0	{name="done", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="n", index=8, line=4, column=5, role=Bound, code=Ordinary}
 uses	2	{name="done", index=17, line=5, column=9, role=Read, code=Ordinary}
-uses	3	{name="n", index=20, line=6, column=3, role=Updated, code=Ordinary}
+uses	3	{name="n", index=21, line=6, column=5, role=Updated, code=Ordinary}
 uses	4	{name="n", index=25, line=7, column=7, role=Read, code=Ordinary}
 uses	5	{name="n", index=27, line=7, column=11, role=Read, code=Ordinary}
 uses	6	{name="done", index=31, line=7, column=19, role=Assigned, code=Ordinary}
@@ -42,7 +42,7 @@ uses	9	{name="n", index=41, line=9, column=23, role=Read, code=Ordinary}
 uses	10	{name="seen", index=46, line=10, column=5, role=Bound, code=Ordinary}
 uses	11	{name="i", index=55, line=11, column=10, role=Bound, code=Ordinary}
 uses	12	{name="i", index=61, line=11, column=22, role=Read, code=Ordinary}
-uses	13	{name="i", index=65, line=11, column=30, role=Updated, code=Ordinary}
+uses	13	{name="i", index=66, line=11, column=32, role=Updated, code=Ordinary}
 uses	14	{name="i", index=71, line=12, column=7, role=Read, code=Ordinary}
 uses	15	{name="seen", index=75, line=12, column=16, role=Assigned, code=Ordinary}
 uses	16	{name="print_line", index=80, line=14, column=1, role=Read, code=Ordinary}
@@ -70,7 +70,7 @@ uses	37	{name="no", index=148, line=18, column=59, role=Read, code=Ordinary}
 uses	38	{name="flip", index=155, line=19, column=5, role=Bound, code=Ordinary}
 uses	39	{name="i", index=164, line=20, column=10, role=Bound, code=Ordinary}
 uses	40	{name="i", index=170, line=20, column=22, role=Read, code=Ordinary}
-uses	41	{name="i", index=174, line=20, column=29, role=Updated, code=Ordinary}
+uses	41	{name="i", index=175, line=20, column=31, role=Updated, code=Ordinary}
 uses	42	{name="flip", index=178, line=21, column=3, role=Assigned, code=Ordinary}
 uses	43	{name="flip", index=181, line=21, column=11, role=Read, code=Ordinary}
 uses	44	{name="print_line", index=184, line=23, column=1, role=Read, code=Ordinary}

@@ -6,7 +6,7 @@ const HUE_STEP = 4; // how far round the color wheel each line moves
 const LINE_WIDTH = 2; // the lines' width, in pixels
 
 background("white");
-for (let i = 0; i < STEPS; i++) {
+for (let i = 0; i < STEPS; ++i) {
   stroke(`hsl(${i * HUE_STEP}, 70%, 45%)`, LINE_WIDTH);
   forward(i * GROWTH);
   turn(TURN);

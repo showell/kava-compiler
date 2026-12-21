@@ -7,7 +7,7 @@ uses	21
 uses	0	{name="acc", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=5, column=12, role=Bound, code=Ordinary}
 uses	2	{name="i", index=14, line=5, column=19, role=Read, code=Ordinary}
-uses	3	{name="i", index=18, line=5, column=28, role=Updated, code=Ordinary}
+uses	3	{name="i", index=19, line=5, column=30, role=Updated, code=Ordinary}
 uses	4	{name="acc", index=22, line=6, column=5, role=Assigned, code=Ordinary}
 uses	5	{name="acc", index=25, line=6, column=12, role=Read, code=Ordinary}
 uses	6	{name="i", index=31, line=6, column=25, role=Read, code=Ordinary}

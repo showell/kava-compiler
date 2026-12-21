@@ -13,7 +13,7 @@ background("#faf8f4");
 noStroke();
 let heard = 0;
 onCollect(({ cells, live }) => {
-  heard++;
+  ++heard;
   print_line(`collected: ${cells} cells, ${live} live`);
   const height = (live / cells) * 360;
   fill("seagreen");
@@ -28,8 +28,8 @@ function piece(round, i) {
 
 const kept = [];
 let sum = 0;
-for (let round = 1; round <= ROUNDS; round++) {
-  for (let i = 0; i < GARBAGE; i++) {
+for (let round = 1; round <= ROUNDS; ++round) {
+  for (let i = 0; i < GARBAGE; ++i) {
     const weight = piece(round, i);
     sum = (sum + weight()) % 1000003;
     kept.push(weight);

@@ -3,7 +3,7 @@
 // grid, once a trip.
 function total(g         )                            {
   let t      = 0;
-  for (let i      = 0; i < g.length; i++) t += 1;
+  for (let i      = 0; i < g.length; ++i) t += 1;
   return t;
 }
 
@@ -13,7 +13,7 @@ function total(g         )                            {
 
 function heads(grid         )                               {
   let t      = 0;
-  for (const [a = total(grid)] of grid) t++;
+  for (const [a = total(grid)] of grid) ++t;
   return t;
 }
 

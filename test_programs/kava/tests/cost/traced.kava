@@ -37,9 +37,9 @@ size reassigned(n) {
 
 function counted(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
-  for (const x of xs) n++;
+  for (const x of xs) ++n;
   let s: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) s += xs[i];
+  for (let i: i64 = 0; i < n; ++i) s += xs[i];
   return s;
 }
 
@@ -49,7 +49,7 @@ size counted(n) {
 
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
-  for (let i: i32 = 0; i < k; i++) t++;
+  for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
 
@@ -62,7 +62,7 @@ function rows(k: i32, n: i32): i32 requires 0 <= k && k <= n cost quadratic(n) {
     return j + j;
   }
   let t: i32 = 0;
-  for (let j: i32 = 0; j < n; j++) t += scan(k);
+  for (let j: i32 = 0; j < n; ++j) t += scan(k);
   return twice(t);
 }
 

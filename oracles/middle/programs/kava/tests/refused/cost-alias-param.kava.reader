@@ -32,7 +32,7 @@ uses	8	{name="xs", index=35, line=4, column=20, role=Read, code=Ordinary}
 uses	9	{name="length", index=37, line=4, column=23, role=Field, code=Ordinary}
 uses	10	{name="z", index=42, line=5, column=14, role=Bound, code=Ordinary}
 uses	11	{name="zs", index=44, line=5, column=19, role=Read, code=Ordinary}
-uses	12	{name="count", index=46, line=5, column=23, role=Updated, code=Ordinary}
+uses	12	{name="count", index=47, line=5, column=25, role=Updated, code=Ordinary}
 uses	13	{name="count", index=50, line=6, column=10, role=Read, code=Ordinary}
 uses	14	{name="n", index=56, line=9, column=11, role=Bound, code=Ordinary}
 uses	15	{name="Array", index=61, line=10, column=11, role=Read, code=Ordinary}

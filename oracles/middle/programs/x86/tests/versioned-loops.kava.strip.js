@@ -18,7 +18,7 @@ function sum_from(o) {
 }
 
 const data = [];
-for (let k = 0; k < 40; k++) data.push((k * 7) % 11);
+for (let k = 0; k < 40; ++k) data.push((k * 7) % 11);
 
 // The guards hold: both are whole numbers of 32 bits.
 console.log(`${sum_from({ base: 3, count: 10, data })}`);
@@ -64,7 +64,7 @@ console.log(`${counters({ start: 0, limit: 1e10, step: 1 })}`);
 function first_at_least(o) {
   const wanted = o.wanted;
   const items = o.items;
-  for (let k = 0; k < items.length; k++) {
+  for (let k = 0; k < items.length; ++k) {
     if (items[k] >= wanted) return k;
   }
   return -1;

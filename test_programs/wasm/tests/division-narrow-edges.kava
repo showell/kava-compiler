@@ -28,8 +28,8 @@ print_line(`${r32(-2147483648, -1)} ${r32(-2147483648, 1)} ${r32(-6, 3)} ${t64(-
 function main(): void {
   let total: i64 = 0;
   let narrow: i32 = 0;
-  for (let i: i64 = -1073741830; i < -1073741818; i++) total = total + f64(i, -3) + r64(i, 7) + t64(i, 5);
-  for (let i: i32 = -2147483648; i < -2147483638; i++) narrow = narrow + r32(i, -1) + f32(i, 1000000) + t32(i, -1000000);
+  for (let i: i64 = -1073741830; i < -1073741818; ++i) total = total + f64(i, -3) + r64(i, 7) + t64(i, 5);
+  for (let i: i32 = -2147483648; i < -2147483638; ++i) narrow = narrow + r32(i, -1) + f32(i, 1000000) + t32(i, -1000000);
   print_line(`${total} ${narrow} ${f64(-9, 4)} ${r64(-9, 4)} ${t32(-9, 4)}`);
 }
 main();

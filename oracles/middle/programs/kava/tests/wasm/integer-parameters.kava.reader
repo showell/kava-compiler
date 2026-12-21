@@ -117,7 +117,7 @@ uses	38	{name="place", index=149, line=30, column=47, role=Read, code=Ordinary}
 uses	39	{name="total", index=157, line=32, column=5, role=Bound, code=Ordinary}
 uses	40	{name="i", index=166, line=33, column=10, role=Bound, code=Ordinary}
 uses	41	{name="i", index=172, line=33, column=22, role=Read, code=Ordinary}
-uses	42	{name="i", index=176, line=33, column=30, role=Updated, code=Ordinary}
+uses	42	{name="i", index=177, line=33, column=32, role=Updated, code=Ordinary}
 uses	43	{name="total", index=179, line=33, column=35, role=Assigned, code=Ordinary}
 uses	44	{name="total", index=181, line=33, column=43, role=Read, code=Ordinary}
 uses	45	{name="scaled", index=183, line=33, column=51, role=Read, code=Ordinary}
@@ -129,7 +129,7 @@ uses	50	{name="scaled", index=205, line=34, column=41, role=Read, code=Ordinary}
 uses	51	{name="buckets", index=215, line=35, column=5, role=Bound, code=Ordinary}
 uses	52	{name="i", index=224, line=36, column=10, role=Bound, code=Ordinary}
 uses	53	{name="i", index=230, line=36, column=22, role=Read, code=Ordinary}
-uses	54	{name="i", index=234, line=36, column=30, role=Updated, code=Ordinary}
+uses	54	{name="i", index=235, line=36, column=32, role=Updated, code=Ordinary}
 uses	55	{name="buckets", index=237, line=36, column=35, role=Assigned, code=Ordinary}
 uses	56	{name="buckets", index=239, line=36, column=45, role=Read, code=Ordinary}
 uses	57	{name="bucket", index=241, line=36, column=55, role=Read, code=Ordinary}
@@ -141,7 +141,7 @@ uses	62	{name="buckets", index=262, line=37, column=15, role=Read, code=Ordinary
 uses	63	{name="mixed", index=267, line=38, column=5, role=Bound, code=Ordinary}
 uses	64	{name="i", index=276, line=39, column=10, role=Bound, code=Ordinary}
 uses	65	{name="i", index=282, line=39, column=22, role=Read, code=Ordinary}
-uses	66	{name="i", index=286, line=39, column=29, role=Updated, code=Ordinary}
+uses	66	{name="i", index=287, line=39, column=31, role=Updated, code=Ordinary}
 uses	67	{name="mixed", index=289, line=39, column=34, role=Assigned, code=Ordinary}
 uses	68	{name="mixed", index=291, line=39, column=42, role=Read, code=Ordinary}
 uses	69	{name="halves", index=293, line=39, column=50, role=Read, code=Ordinary}
@@ -152,7 +152,7 @@ uses	73	{name="mixed", index=306, line=40, column=15, role=Read, code=Ordinary}
 uses	74	{name="last", index=311, line=41, column=5, role=Bound, code=Ordinary}
 uses	75	{name="i", index=320, line=42, column=10, role=Bound, code=Ordinary}
 uses	76	{name="i", index=326, line=42, column=22, role=Read, code=Ordinary}
-uses	77	{name="i", index=330, line=42, column=30, role=Updated, code=Ordinary}
+uses	77	{name="i", index=331, line=42, column=32, role=Updated, code=Ordinary}
 uses	78	{name="last", index=333, line=42, column=35, role=Assigned, code=Ordinary}
 uses	79	{name="i", index=335, line=42, column=42, role=Read, code=Ordinary}
 uses	80	{name="print_line", index=337, line=43, column=1, role=Read, code=Ordinary}
@@ -169,7 +169,7 @@ uses	90	{name="down", index=375, line=44, column=38, role=Read, code=Ordinary}
 uses	91	{name="digits", index=384, line=45, column=5, role=Bound, code=Ordinary}
 uses	92	{name="bits", index=393, line=46, column=10, role=Bound, code=Ordinary}
 uses	93	{name="bits", index=399, line=46, column=25, role=Read, code=Ordinary}
-uses	94	{name="bits", index=403, line=46, column=38, role=Updated, code=Ordinary}
+uses	94	{name="bits", index=404, line=46, column=40, role=Updated, code=Ordinary}
 uses	95	{name="digits", index=406, line=46, column=46, role=Assigned, code=Ordinary}
 uses	96	{name="digits", index=408, line=46, column=55, role=Read, code=Ordinary}
 uses	97	{name="digit", index=410, line=46, column=64, role=Read, code=Ordinary}

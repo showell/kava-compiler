@@ -48,7 +48,7 @@ function leaf(x) {
 }
 function leaves(n) {
   let total = 0;
-  for (let i = 0; i < n; i++) total = total + leaf(atLeastZero(i - 5));
+  for (let i = 0; i < n; ++i) total = total + leaf(atLeastZero(i - 5));
   return total;
 }
 

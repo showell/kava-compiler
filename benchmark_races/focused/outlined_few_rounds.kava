@@ -14,9 +14,9 @@ const size: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 :
 
 function main(size: i64): void {
   let sum: i64 = 0;
-  for (let round: i64 = 0; round < 3; round++) {
-    for (let m: i64 = 0; m < size; m++) {
-      for (let i: i64 = 0; i < 4; i++) sum = (sum + m * 7 + i * round) % 1000000007;
+  for (let round: i64 = 0; round < 3; ++round) {
+    for (let m: i64 = 0; m < size; ++m) {
+      for (let i: i64 = 0; i < 4; ++i) sum = (sum + m * 7 + i * round) % 1000000007;
     }
   }
   print_line("outlined_few_rounds checksum: " + sum + " after 3 rounds of " + size);

@@ -29,9 +29,9 @@ n	12	1	Update
 n	13	1	ToName
 a	14	1	x
 a	14	2	Local	0	0
-a	14	3	4	14
+a	14	3	4	16
 a	13	2	Increment
-a	13	3	Postfix
+a	13	3	Prefix
 a	13	4	4	14
 n	1	statements	Expression
 n	15	1	Call

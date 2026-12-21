@@ -30,7 +30,7 @@ trap	26	39	20	Remainder	i64
 trap	27	40	12	Overflow	i64
 trap	28	40	19	Overflow	i64
 trap	29	44	21	Negated	i64
-trap	30	44	32	Stepped(Increment, Postfix)	i64
+trap	30	44	32	Stepped(Increment, Prefix)	i64
 trap	31	45	22	Divided	i64
 trap	32	46	27	Remainder	i64
 trap	33	47	21	Overflow	i64

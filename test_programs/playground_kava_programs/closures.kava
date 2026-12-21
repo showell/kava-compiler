@@ -13,5 +13,5 @@ c.up(); c.up(); c.up();
 print_line(`count: ${c.get()}`);
 
 const fs = [];
-for (let i = 0; i < 4; i++) fs.push(() => i * i);
+for (let i = 0; i < 4; ++i) fs.push(() => i * i);
 print_line(fs.map((f) => f()).join(", "));

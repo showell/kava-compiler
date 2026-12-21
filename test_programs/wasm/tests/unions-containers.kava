@@ -21,7 +21,7 @@ function penByte(pen: Pen, byte: i32): Pen {
 function pieces(text: string): Piece[] {
   const out: Piece[] = [];
   let start: i64 = 0;
-  for (let i: i64 = 0; i < text.length; i++) {
+  for (let i: i64 = 0; i < text.length; ++i) {
     if (text.charCodeAt(i) === 10) {
       out.push({ tag: "Word", start, len: i - start, width: toNumber(i - start) * 1.25, last: false });
       out.push({ tag: "Break", start: i + 1 });
@@ -48,7 +48,7 @@ function main(): void {
   let pen: Pen = { x: 0, prev: { tag: "LineStart" } };
   const text = "AV To Ty";
   const pens: Pen[] = [];
-  for (let i: i64 = 0; i < text.length; i++) {
+  for (let i: i64 = 0; i < text.length; ++i) {
     pen = penByte(pen, toI32(text.charCodeAt(i)));
     pens.push(pen);
   }

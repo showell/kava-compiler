@@ -2,7 +2,7 @@
 // where it always did, with its message and place, the first time a trip
 // reaches it, after two trips that `continue` before it.
 function walk(n: i64): void {
-  for (let i: i64 = 0; i < 5; i++) {
+  for (let i: i64 = 0; i < 5; ++i) {
     print_line(`trip ${i}`);
     if (i < 2) continue;
     print_line(`${i % n}`);

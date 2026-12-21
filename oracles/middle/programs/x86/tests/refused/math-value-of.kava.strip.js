@@ -5,7 +5,7 @@
 // inside it and the kept facts hold (LoopInvariants' `is_pure_math`).
 function f(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + Math.floor(a[i]);
+  for (let i = 0; i < a.length; ++i) s = s + Math.floor(a[i]);
   return s;
 }
 

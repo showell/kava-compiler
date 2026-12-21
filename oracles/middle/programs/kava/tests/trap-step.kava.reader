@@ -28,8 +28,8 @@ uses	4	{name="from", index=19, line=4, column=16, role=Read, code=Ordinary}
 uses	5	{name="i", index=24, line=5, column=12, role=Bound, code=Ordinary}
 uses	6	{name="i", index=30, line=5, column=24, role=Read, code=Ordinary}
 uses	7	{name="steps", index=32, line=5, column=28, role=Read, code=Ordinary}
-uses	8	{name="i", index=34, line=5, column=35, role=Updated, code=Ordinary}
-uses	9	{name="n", index=37, line=5, column=40, role=Updated, code=Ordinary}
+uses	8	{name="i", index=35, line=5, column=37, role=Updated, code=Ordinary}
+uses	9	{name="n", index=38, line=5, column=42, role=Updated, code=Ordinary}
 uses	10	{name="n", index=41, line=6, column=10, role=Read, code=Ordinary}
 uses	11	{name="most", index=45, line=9, column=7, role=Bound, code=Ordinary}
 uses	12	{name="print_line", index=51, line=10, column=1, role=Read, code=Ordinary}

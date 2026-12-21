@@ -50,11 +50,11 @@ uses	21	{name="seed", index=86, line=21, column=21, role=Read, code=Ordinary}
 uses	22	{name="steps", index=95, line=22, column=10, role=Read, code=Ordinary}
 uses	23	{name="x", index=100, line=23, column=5, role=Assigned, code=Ordinary}
 uses	24	{name="x", index=102, line=23, column=9, role=Read, code=Ordinary}
-uses	25	{name="steps", index=106, line=24, column=5, role=Updated, code=Ordinary}
+uses	25	{name="steps", index=107, line=24, column=7, role=Updated, code=Ordinary}
 uses	26	{name="steps", index=112, line=26, column=10, role=Read, code=Ordinary}
 uses	27	{name="x", index=117, line=27, column=5, role=Assigned, code=Ordinary}
 uses	28	{name="x", index=119, line=27, column=9, role=Read, code=Ordinary}
-uses	29	{name="steps", index=123, line=28, column=5, role=Updated, code=Ordinary}
+uses	29	{name="steps", index=124, line=28, column=7, role=Updated, code=Ordinary}
 uses	30	{name="seed", index=127, line=30, column=3, role=Assigned, code=Ordinary}
 uses	31	{name="seed", index=130, line=30, column=11, role=Read, code=Ordinary}
 uses	32	{name="m", index=135, line=30, column=27, role=Read, code=Ordinary}

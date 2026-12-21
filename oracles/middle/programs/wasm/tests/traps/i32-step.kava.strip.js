@@ -1,7 +1,7 @@
 // trap: kava: i32 overflow: `++`
 // An i32's `++` past 2^31 - 1 traps.
 let i = 2147483646;
-i++;
+++i;
 console.log(`${i}`);
-i++;
+++i;
 console.log(`${i}`);

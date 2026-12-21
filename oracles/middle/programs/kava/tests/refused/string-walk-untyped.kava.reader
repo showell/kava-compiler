@@ -28,7 +28,7 @@ uses	7	{name="c", index=37, line=9, column=14, role=Bound, code=Ordinary}
 uses	8	{name="s", index=39, line=9, column=19, role=Read, code=Ordinary}
 uses	9	{name="isVowel", index=44, line=10, column=9, role=Read, code=Ordinary}
 uses	10	{name="c", index=46, line=10, column=17, role=Read, code=Ordinary}
-uses	11	{name="count", index=49, line=10, column=21, role=Updated, code=Ordinary}
+uses	11	{name="count", index=50, line=10, column=23, role=Updated, code=Ordinary}
 uses	12	{name="count", index=54, line=12, column=10, role=Read, code=Ordinary}
 uses	13	{name="print_line", index=57, line=14, column=1, role=Read, code=Ordinary}
 uses	14	{name="vowels", index=60, line=14, column=15, role=Read, code=Ordinary}

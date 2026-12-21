@@ -75,7 +75,7 @@ function addInto(a       , b       )       {
 }
 function limbs(a       )         {
   let out         = "";
-  for (let i      = 0; i < a.length; i++) out = out + " " + a[i];
+  for (let i      = 0; i < a.length; ++i) out = out + " " + a[i];
   return out;
 }
 function sums()       {
@@ -90,7 +90,7 @@ function sums()       {
 function scaled(k     , n     )      {
   let c      = 0;
   let total      = 0;
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     c = i >= 2 ? 1 : 0;
     total = total + c * BASE;
   }

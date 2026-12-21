@@ -7,21 +7,21 @@
 // stays in functions' locals, so the program lays them out.
 function grown(n: i64): boolean[] {
   const flags: boolean[] = [];
-  for (let i: i64 = 0; i < n; i++) flags.push(i % 3 === 0);
+  for (let i: i64 = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
 function ones(flags: boolean[]): i64 {
   let count: i64 = 0;
   const n: i64 = flags.length;
-  for (let i: i64 = 0; i < n; i++) {
-    if (flags[i]) count++;
+  for (let i: i64 = 0; i < n; ++i) {
+    if (flags[i]) ++count;
   }
   return count;
 }
 function pairs(flags: boolean[]): i64 {
   let count: i64 = 0;
-  for (let i: i64 = 0; i + 1 < flags.length; i++) {
-    if (flags[i] && !flags[i + 1]) count++;
+  for (let i: i64 = 0; i + 1 < flags.length; ++i) {
+    if (flags[i] && !flags[i + 1]) ++count;
   }
   return count;
 }

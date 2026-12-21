@@ -11,7 +11,7 @@ let sum = 0;
 let folded = 0;
 let wrapped = 0;
 let product = 0;
-for (let i = 0; i < 1000; i++) {
+for (let i = 0; i < 1000; ++i) {
   const low = i & 7;
   sum = sum + table[low] + (i >> 2) % 5 + (i >>> 3);
   folded = folded ^ (i << (i & 15));
@@ -24,7 +24,7 @@ print_line(`${sum} ${folded} ${wrapped} ${product}`);
 // a code, made 32 bits again by `| 0`.
 function hash(text) {
   let h = 0;
-  for (let i = 0; i < text.length; i++) {
+  for (let i = 0; i < text.length; ++i) {
     h = (h << 5) - h + text.charCodeAt(i);
     h = h | 0;
   }
@@ -34,7 +34,7 @@ print_line(`${hash("hello")} ${hash("the quick brown fox jumps over the lazy dog
 
 // Unsigned words whose product passes 2^53: a double, rounded as node rounds.
 let words = 0;
-for (let i = 1; i < 6; i++) {
+for (let i = 1; i < 6; ++i) {
   const a = (i * 0x9E3779B9) >>> 0;
   const b = (a ^ (a >>> 16)) >>> 0;
   words = words + (a & 0xFF) * (b & 0xFF);
@@ -51,7 +51,7 @@ print_line(`${shifted}`);
 
 // `~` of an integer, and `~~` as the truncation it is.
 let flips = 0;
-for (let i = -5; i < 5; i++) {
+for (let i = -5; i < 5; ++i) {
   flips = flips + ~i + ~~(i / 2);
 }
 print_line(`${flips} ${~~2147483648} ${~~-2147483649} ${~~4294967297}`);
@@ -65,7 +65,7 @@ for (let v = 0; v < 128; v += 5) {
   set[v >>> 5] &= ~(1 << (v & 31));
 }
 let count = 0;
-for (let v = 0; v < 128; v++) {
-  if ((set[v >> 5] >>> (v & 31)) & 1) count++;
+for (let v = 0; v < 128; ++v) {
+  if ((set[v >> 5] >>> (v & 31)) & 1) ++count;
 }
 print_line(`${set} ${count}`);

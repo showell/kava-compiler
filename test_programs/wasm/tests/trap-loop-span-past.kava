@@ -2,7 +2,7 @@
 // test before the loop fails, the checked copy runs, and it traps at b[2],
 // as the loop did before Loop_spans.
 function added(a: i64[], b: i64[]): void {
-  for (let i: i64 = 0; i < a.length; i++) {
+  for (let i: i64 = 0; i < a.length; ++i) {
     a[i] = a[i] + b[i];
   }
 }

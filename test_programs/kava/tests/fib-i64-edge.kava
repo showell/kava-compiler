@@ -8,7 +8,7 @@ function fib(n: i32): i64 {
   }
   let a: i64 = 0;
   let b: i64 = 1;
-  for (let i: i32 = 1; i < n; i++) {
+  for (let i: i32 = 1; i < n; ++i) {
     const next: i64 = a + b;
     a = b;
     b = next;

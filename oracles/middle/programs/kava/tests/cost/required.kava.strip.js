@@ -5,7 +5,7 @@
 // linear in n.
 function scan(k) {
   let t = 0;
-  for (let i = 0; i < k; i++) t++;
+  for (let i = 0; i < k; ++i) ++t;
   return t;
 }
 
@@ -15,7 +15,7 @@ function scan(k) {
 
 function rows(k, n) {
   let t = 0;
-  for (let j = 0; j < n; j++) t += scan(k);
+  for (let j = 0; j < n; ++j) t += scan(k);
   return t;
 }
 

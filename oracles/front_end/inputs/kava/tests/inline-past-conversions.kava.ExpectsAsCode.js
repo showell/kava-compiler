@@ -21,7 +21,7 @@ function quarters(places       , program     )      {
 
 function widened(n     )      {
   let run      = 0;
-  for (let i      = 0; i < n; i++) run = step(run, toI64(i) % 4);
+  for (let i      = 0; i < n; ++i) run = step(run, toI64(i) % 4);
   return run;
 }
 
@@ -31,14 +31,14 @@ function three()      {
 
 function threes(n     )      {
   let total      = 0;
-  for (let i      = 0; i < n; i++) total = total + three();
+  for (let i      = 0; i < n; ++i) total = total + three();
   return total;
 }
 
 // Near misses.
 function chosen(n     )      {
   let run      = 0;
-  for (let i      = 0; i < n; i++) run = step(run, i > 2 ? 1 : 2);
+  for (let i      = 0; i < n; ++i) run = step(run, i > 2 ? 1 : 2);
   return run;
 }
 
@@ -48,13 +48,13 @@ function added(a, b) {
 
 function passed(f, n) {
   let run = 0;
-  for (let i = 0; i < n; i++) run = f(run, i);
+  for (let i = 0; i < n; ++i) run = f(run, i);
   return run;
 }
 
 function divided(n     )      {
   let total      = 0;
-  for (let i      = 1; i <= n; i++) total = total + divTrunc(n, i);
+  for (let i      = 1; i <= n; ++i) total = total + divTrunc(n, i);
   return total;
 }
 

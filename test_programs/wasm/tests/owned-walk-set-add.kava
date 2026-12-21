@@ -9,7 +9,7 @@ type S = { n: number, s: Set<i64> };
 function renewed(): number {
   own let h: S = { n: 0, s: new Set() };
   let t: number = 0;
-  for (let i: i64 = 0; i < 300; i++) {
+  for (let i: i64 = 0; i < 300; ++i) {
     for (const x of h.s.add(i % 5)) {
       h = { n: 1, s: new Set() };
       const z: number[] = [7, 7];
@@ -21,7 +21,7 @@ function renewed(): number {
 function kept(): number {
   own let h: S = { n: 0, s: new Set() };
   let t: number = 0;
-  for (let i: i64 = 0; i < 300; i++) {
+  for (let i: i64 = 0; i < 300; ++i) {
     for (const x of h.s.add(i % 5)) {
       const z: number[] = [7, 7];
       t = t + toNumber(x) + z[0];

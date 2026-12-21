@@ -52,9 +52,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	i
 a	25	2	Local	0	0
-a	25	3	21	30
+a	25	3	21	32
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	21	30
 n	12	body	Expression
 n	26	1	Call
@@ -203,9 +203,9 @@ n	86	1	Update
 n	87	1	ToName
 a	88	1	j
 a	88	2	Local	0	0
-a	88	3	32	31
+a	88	3	32	33
 a	87	2	Increment
-a	87	3	Postfix
+a	87	3	Prefix
 a	87	4	32	31
 n	75	body	Expression
 n	89	1	Call
@@ -509,9 +509,9 @@ n	196	1	Update
 n	197	1	ToName
 a	198	1	i
 a	198	2	Local	0	0
-a	198	3	48	34
+a	198	3	48	36
 a	197	2	Increment
-a	197	3	Postfix
+a	197	3	Prefix
 a	197	4	48	34
 n	183	body	Expression
 n	199	1	Assign

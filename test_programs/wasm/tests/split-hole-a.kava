@@ -4,7 +4,7 @@
 function main(): void {
   let a: string = "";
   let bad: i64 = 0;
-  for (let i: i64 = 0; i < 3000; i++) {
+  for (let i: i64 = 0; i < 3000; ++i) {
     const q = "QQQQQQQQQQ" + i;
     if (i > 0 && a !== "x" + (i - 1)) bad = bad + 1;
     const p: string[] = ("x" + i + ",y,z").split(",");

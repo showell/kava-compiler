@@ -4,7 +4,7 @@
 // `index_sum_trap`), after the reads inside.
 const xs: i32[] = [1, 2, 3];
 let total: i32 = 0;
-for (let i: i64 = 3; i > -2; i--) {
+for (let i: i64 = 3; i > -2; --i) {
   total = total + xs[i - 1];
   print_line(`${total}`);
 }

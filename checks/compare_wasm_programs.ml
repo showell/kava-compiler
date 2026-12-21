@@ -108,7 +108,7 @@ let program_keep canvases source ~calls =
   | Some c -> c.canvas_keep
   | None -> if calls = "" then [] else keep_of_calls calls
 
-let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } print_line(`${i}`);"
+let hand_loop = "let i: i32 = 0; while (i < TRIPS) { ++i; } print_line(`${i}`);"
 let hand_once = 14
 let hand_per_trip = 19
 let hand_print_main = 7

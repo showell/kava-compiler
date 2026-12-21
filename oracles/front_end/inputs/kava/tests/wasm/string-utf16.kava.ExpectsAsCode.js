@@ -17,7 +17,7 @@ print_line(`${("" + four).length} ${(four + "").length} ${("" + "").length}`);
 // `+=` in a loop: each round adds a pair, a 3-byte and a 2-byte character.
 function grown(rounds     )         {
   let s         = "";
-  for (let i      = 0; i < rounds; i++) {
+  for (let i      = 0; i < rounds; ++i) {
     s += four;
     s += three + two;
   }

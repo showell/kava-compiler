@@ -6,12 +6,12 @@
 // reassigned.
 function total(a: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < a.length; i++) s = s + a[i];
+  for (let i: i64 = 0; i < a.length; ++i) s = s + a[i];
   return s;
 }
 function grown(a: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < 3; i++) {
+  for (let i: i64 = 0; i < 3; ++i) {
     a.push(i);
     s = s + a.length + a[a.length - 1];
   }
@@ -19,7 +19,7 @@ function grown(a: i64[]): i64 {
 }
 function stored(a: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < a.length; i++) {
+  for (let i: i64 = 0; i < a.length; ++i) {
     a[i] = a[i] * 2;
     s = s + a[i];
   }
@@ -27,7 +27,7 @@ function stored(a: i64[]): i64 {
 }
 function swapped(a: i64[], b: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < 2; i++) {
+  for (let i: i64 = 0; i < 2; ++i) {
     s = s + a.length + a[0];
     a = b;
   }
@@ -35,18 +35,18 @@ function swapped(a: i64[], b: i64[]): i64 {
 }
 function passed(a: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < 2; i++) s = s + grown(a) + a.length;
+  for (let i: i64 = 0; i < 2; ++i) s = s + grown(a) + a.length;
   return s;
 }
 function after(a: i64[], b: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < 2; i++) s = s + a.length + a[1];
+  for (let i: i64 = 0; i < 2; ++i) s = s + a.length + a[1];
   a = b;
   return s + a.length;
 }
 function untaken(a: i64[], b: i64[]): i64 {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < a.length; i++) {
+  for (let i: i64 = 0; i < a.length; ++i) {
     s = s + a[i];
     if (s > 1000) a = b;
   }
@@ -55,7 +55,7 @@ function untaken(a: i64[], b: i64[]): i64 {
 function copied(a: i64[], b: i64[]): i64 {
   let c: i64[] = a;
   let s: i64 = 0;
-  for (let i: i64 = 0; i < 2; i++) {
+  for (let i: i64 = 0; i < 2; ++i) {
     s = s + c.length + c[0];
     c = b;
   }

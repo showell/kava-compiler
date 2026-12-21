@@ -6,7 +6,7 @@
 
 function squares(a) {
   let t = 0;
-  for (let i = 0; i < a.length; i++) t = t + a[i] * a[i];
+  for (let i = 0; i < a.length; ++i) t = t + a[i] * a[i];
   return t;
 }
 

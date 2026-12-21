@@ -11,15 +11,15 @@ function made(i: i64): V {
 
 function main(): void {
   const xs: V[] = [];
-  for (let i: i64 = 0; i < 100; i++) {
+  for (let i: i64 = 0; i < 100; ++i) {
     xs.push(made(i));
   }
   const ys: V[] = [];
-  for (let i: i64 = 0; i < 100; i++) {
+  for (let i: i64 = 0; i < 100; ++i) {
     ys.push(xs[i]);
   }
   let t: number = 0;
-  for (let round: i64 = 0; round < 200000; round++) {
+  for (let round: i64 = 0; round < 200000; ++round) {
     const k: i64 = round % 100;
     ys[k] = xs[(round + 1) % 100];
     t = t + ys[k].x;

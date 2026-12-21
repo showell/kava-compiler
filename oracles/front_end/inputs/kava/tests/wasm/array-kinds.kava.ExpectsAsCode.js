@@ -12,5 +12,5 @@ texts.push("a");
 texts.push("b" + texts[0]);
 print_line(`${texts.length} ${texts[1]}`);
 const numbers           = [];
-for (let i      = 0; i < 5; i++) numbers.push(toNumber(i) / 2);
+for (let i      = 0; i < 5; ++i) numbers.push(toNumber(i) / 2);
 print_line(`${numbers.length} ${numbers[4]}`);

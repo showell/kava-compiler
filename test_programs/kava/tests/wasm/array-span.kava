@@ -4,7 +4,7 @@
 // `break` leaves the loop and a `continue` skips a pixel; an empty span
 // writes nothing.
 function blend(px: i32[], row: i64, from: i64, to: i64, add: i32): i32 {
-  for (let x: i64 = from; x < to; x++) {
+  for (let x: i64 = from; x < to; ++x) {
     const d: i32 = px[row + x];
     if (add === 1) {
       px[row + x] = d + 1;
@@ -15,12 +15,12 @@ function blend(px: i32[], row: i64, from: i64, to: i64, add: i32): i32 {
   return px[row + from];
 }
 function fill(px: i32[], row: i64, from: i64, to: i64, v: i32): i64 {
-  for (let x: i64 = from; x < to; x++) px[row + x] = v;
+  for (let x: i64 = from; x < to; ++x) px[row + x] = v;
   return px.length;
 }
 function first_over(px: i32[], from: i64, to: i64, limit: i32): i64 {
   let found: i64 = -1;
-  for (let x: i64 = from; x < to; x++) {
+  for (let x: i64 = from; x < to; ++x) {
     if (px[x] === 0) continue;
     if (px[x] > limit) {
       found = x;

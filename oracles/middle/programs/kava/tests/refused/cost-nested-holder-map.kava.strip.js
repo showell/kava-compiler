@@ -5,7 +5,7 @@ function main(grid) {
     const m = new Map();
     m.set(0, row);
     const r = m.get(0);
-    for (const c of r) t++;
+    for (const c of r) ++t;
   }
   return t;
 }

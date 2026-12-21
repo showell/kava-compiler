@@ -3,6 +3,6 @@
 // reaches `runtime_word_of`, which stops the program; its
 // numbers before it are made 32-bit integers in line.
 const items = [1.5, -7, 4294967297, undefined];
-for (let i = 0; i < items.length; i++) {
+for (let i = 0; i < items.length; ++i) {
   print_line(`${~items[i]} ${items[i] << 2}`);
 }

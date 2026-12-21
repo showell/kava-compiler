@@ -53,9 +53,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	i
 a	25	2	Local	0	0
-a	25	3	8	34
+a	25	3	8	36
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	8	34
 n	12	body	BlockStatement
 n	26	1	Block
@@ -208,9 +208,9 @@ n	84	1	Update
 n	85	1	ToName
 a	86	1	i
 a	86	2	Local	0	0
-a	86	3	19	34
+a	86	3	19	36
 a	85	2	Increment
-a	85	3	Postfix
+a	85	3	Prefix
 a	85	4	19	34
 n	73	body	BlockStatement
 n	87	1	Block
@@ -451,9 +451,9 @@ n	179	1	Update
 n	180	1	ToName
 a	181	1	i
 a	181	2	Local	0	0
-a	181	3	32	34
+a	181	3	32	36
 a	180	2	Increment
-a	180	3	Postfix
+a	180	3	Prefix
 a	180	4	32	34
 n	168	body	BlockStatement
 n	182	1	Block
@@ -679,9 +679,9 @@ n	270	1	Update
 n	271	1	ToName
 a	272	1	i
 a	272	2	Local	0	0
-a	272	3	45	34
+a	272	3	45	36
 a	271	2	Increment
-a	271	3	Postfix
+a	271	3	Prefix
 a	271	4	45	34
 n	259	body	BlockStatement
 n	273	1	Block
@@ -854,9 +854,9 @@ n	345	1	Update
 n	346	1	ToName
 a	347	1	i
 a	347	2	Local	0	0
-a	347	3	57	34
+a	347	3	57	36
 a	346	2	Increment
-a	346	3	Postfix
+a	346	3	Prefix
 a	346	4	57	34
 n	334	body	BlockStatement
 n	348	1	Block
@@ -921,9 +921,9 @@ n	374	1	Update
 n	375	1	ToName
 a	376	1	j
 a	376	2	Local	0	0
-a	376	3	59	36
+a	376	3	59	38
 a	375	2	Increment
-a	375	3	Postfix
+a	375	3	Prefix
 a	375	4	59	36
 n	363	body	BlockStatement
 n	377	1	Block
@@ -1148,9 +1148,9 @@ n	463	1	Update
 n	464	1	ToName
 a	465	1	i
 a	465	2	Local	0	0
-a	465	3	76	34
+a	465	3	76	36
 a	464	2	Increment
-a	464	3	Postfix
+a	464	3	Prefix
 a	464	4	76	34
 n	452	body	BlockStatement
 n	466	1	Block
@@ -1366,9 +1366,9 @@ n	548	1	Update
 n	549	1	ToName
 a	550	1	i
 a	550	2	Local	0	0
-a	550	3	90	34
+a	550	3	90	36
 a	549	2	Increment
-a	549	3	Postfix
+a	549	3	Prefix
 a	549	4	90	34
 n	537	body	BlockStatement
 n	551	1	Block
@@ -1481,9 +1481,9 @@ n	593	1	Update
 n	594	1	ToName
 a	595	1	i
 a	595	2	Local	0	0
-a	595	3	98	34
+a	595	3	98	36
 a	594	2	Increment
-a	594	3	Postfix
+a	594	3	Prefix
 a	594	4	98	34
 n	582	body	BlockStatement
 n	596	1	Block
@@ -1606,9 +1606,9 @@ n	640	1	Update
 n	641	1	ToName
 a	642	1	x
 a	642	2	Local	0	0
-a	642	3	109	35
+a	642	3	109	37
 a	641	2	Increment
-a	641	3	Postfix
+a	641	3	Prefix
 a	641	4	109	35
 n	629	body	BlockStatement
 n	643	1	Block

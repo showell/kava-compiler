@@ -300,7 +300,7 @@ uses	83	{name="payer", index=449, line=86, column=15, role=Read, code=Ordinary}
 uses	84	{name="account", index=452, line=86, column=29, role=Read, code=Ordinary}
 uses	85	{name="withdraw", index=454, line=86, column=37, role=Field, code=Ordinary}
 uses	86	{name="amount", index=456, line=86, column=46, role=Read, code=Ordinary}
-uses	87	{name="k", index=459, line=87, column=5, role=Updated, code=Ordinary}
+uses	87	{name="k", index=460, line=87, column=7, role=Updated, code=Ordinary}
 uses	88	{name="deposit", index=468, line=92, column=10, role=Bound, code=Ordinary}
 uses	89	{name="accounts", index=471, line=92, column=24, role=Bound, code=Ordinary}
 uses	90	{name="payee", index=477, line=92, column=45, role=Bound, code=Ordinary}
@@ -313,7 +313,7 @@ uses	96	{name="payee", index=507, line=95, column=15, role=Read, code=Ordinary}
 uses	97	{name="account", index=509, line=95, column=22, role=Read, code=Ordinary}
 uses	98	{name="deposit", index=511, line=95, column=30, role=Field, code=Ordinary}
 uses	99	{name="amount", index=513, line=95, column=38, role=Read, code=Ordinary}
-uses	100	{name="k", index=516, line=96, column=5, role=Updated, code=Ordinary}
+uses	100	{name="k", index=517, line=96, column=7, role=Updated, code=Ordinary}
 uses	101	{name="transfers", index=522, line=100, column=10, role=Bound, code=Ordinary}
 uses	102	{name="accounts", index=525, line=100, column=26, role=Bound, code=Ordinary}
 uses	103	{name="ledger", index=532, line=100, column=53, role=Bound, code=Ordinary}

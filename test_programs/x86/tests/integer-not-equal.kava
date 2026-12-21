@@ -11,7 +11,7 @@ function main() {
   let high = 0;
   let inside = 0;
   let apart = 0;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 6; ++i) {
     if (i === 0) low = low + 100;
     else {
       low = low + (i - 1) % 2;
@@ -25,7 +25,7 @@ function main() {
     else apart = apart + 1000;
   }
   const negative = [];
-  for (let j = -2; j < 3; j++) {
+  for (let j = -2; j < 3; ++j) {
     if (j === -2) continue;
     negative.push((j + 1) % 2);
   }

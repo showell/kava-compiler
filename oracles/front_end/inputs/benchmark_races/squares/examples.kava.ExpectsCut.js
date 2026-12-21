@@ -8,7 +8,7 @@ const MAPS           = process.argv.slice(2, process.argv.length);
 // A map's cells, row by row, each whether it is a tree.
 function cells_of(text        )            {
   const cells            = [];
-  for (let i      = 0; i < text.length; i++) {
+  for (let i      = 0; i < text.length; ++i) {
     const c = text.charAt(i);
     if (c === "#") cells.push(true);
     else if (c === ".") cells.push(false);

@@ -47,7 +47,7 @@ uses	6	{name="length", index=30, line=8, column=33, role=Field, code=Ordinary}
 uses	7	{name="i", index=35, line=9, column=12, role=Bound, code=Ordinary}
 uses	8	{name="i", index=41, line=9, column=24, role=Read, code=Ordinary}
 uses	9	{name="cell_count", index=43, line=9, column=28, role=Read, code=Ordinary}
-uses	10	{name="i", index=45, line=9, column=40, role=Updated, code=Ordinary}
+uses	10	{name="i", index=46, line=9, column=42, role=Updated, code=Ordinary}
 uses	11	{name="cells", index=51, line=10, column=9, role=Read, code=Ordinary}
 uses	12	{name="i", index=53, line=10, column=15, role=Read, code=Ordinary}
 uses	13	{name="row", index=58, line=11, column=13, role=Bound, code=Ordinary}
@@ -61,7 +61,7 @@ uses	20	{name="right", index=81, line=13, column=16, role=Bound, code=Ordinary}
 uses	21	{name="left", index=85, line=13, column=29, role=Read, code=Ordinary}
 uses	22	{name="right", index=89, line=13, column=39, role=Read, code=Ordinary}
 uses	23	{name="width", index=91, line=13, column=47, role=Read, code=Ordinary}
-uses	24	{name="right", index=93, line=13, column=54, role=Updated, code=Ordinary}
+uses	24	{name="right", index=94, line=13, column=56, role=Updated, code=Ordinary}
 uses	25	{name="side", index=98, line=14, column=15, role=Bound, code=Ordinary}
 uses	26	{name="right", index=102, line=14, column=27, role=Read, code=Ordinary}
 uses	27	{name="left", index=104, line=14, column=35, role=Read, code=Ordinary}
@@ -84,7 +84,7 @@ uses	43	{name="cells", index=150, line=18, column=46, role=Read, code=Ordinary}
 uses	44	{name="bottom_left", index=152, line=18, column=52, role=Read, code=Ordinary}
 uses	45	{name="cells", index=155, line=18, column=68, role=Read, code=Ordinary}
 uses	46	{name="bottom_right", index=157, line=18, column=74, role=Read, code=Ordinary}
-uses	47	{name="count", index=160, line=18, column=89, role=Updated, code=Ordinary}
+uses	47	{name="count", index=161, line=18, column=91, role=Updated, code=Ordinary}
 uses	48	{name="count", index=168, line=23, column=10, role=Read, code=Ordinary}
 uses	49	{name="print_line", index=171, line=26, column=1, role=Read, code=Ordinary}
 uses	50	{name="count_squares", index=174, line=26, column=15, role=Read, code=Ordinary}

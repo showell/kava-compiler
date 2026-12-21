@@ -3,12 +3,12 @@
 let done: boolean = false;
 let n: i32 = 0;
 while (!done) {
-  n++;
+  ++n;
   if (n * n > 50) done = true;
 }
 print_line(`${done} ${n}`);
 let seen: boolean = false;
-for (let i: i32 = 0; i < 10; i++) {
+for (let i: i32 = 0; i < 10; ++i) {
   if (i === 7) seen = true;
 }
 print_line(`${seen} ${!seen} ${!!seen}`);
@@ -17,7 +17,7 @@ const no: boolean = 2 < 1;
 print_line(`${yes && no} ${yes || no} ${no || no} ${yes && yes}`);
 print_line(`${yes === no} ${yes !== no} ${yes === true} ${no === false}`);
 let flip: boolean = true;
-for (let i: i32 = 0; i < 5; i++) {
+for (let i: i32 = 0; i < 5; ++i) {
   flip = !flip;
 }
 print_line(`${flip}`);

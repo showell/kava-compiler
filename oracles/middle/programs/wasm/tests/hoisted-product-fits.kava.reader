@@ -12,7 +12,7 @@ uses	4	{name="sum", index=11, line=7, column=7, role=Bound, code=Ordinary}
 uses	5	{name="i", index=18, line=8, column=12, role=Bound, code=Ordinary}
 uses	6	{name="i", index=22, line=8, column=19, role=Read, code=Ordinary}
 uses	7	{name="n", index=24, line=8, column=23, role=Read, code=Ordinary}
-uses	8	{name="i", index=26, line=8, column=26, role=Updated, code=Ordinary}
+uses	8	{name="i", index=27, line=8, column=28, role=Updated, code=Ordinary}
 uses	9	{name="sum", index=29, line=8, column=31, role=Assigned, code=Ordinary}
 uses	10	{name="sum", index=31, line=8, column=37, role=Read, code=Ordinary}
 uses	11	{name="a", index=33, line=8, column=43, role=Read, code=Ordinary}

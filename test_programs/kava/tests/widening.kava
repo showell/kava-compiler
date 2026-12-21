@@ -13,7 +13,7 @@ function next(n: i64): i64 {
 
 const words: string[] = ["a", "b", "c"];
 let seen: i32 = 0;
-for (let i: i32 = 0; i < words.length; i++) {
+for (let i: i32 = 0; i < words.length; ++i) {
   seen += 1;
 }
 print_line(`${seen}`);

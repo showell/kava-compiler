@@ -5,10 +5,10 @@
 // whose operand is added after the read's array, `j + a * b`.
 function sums(cells, n) {
   let count = 0;
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (cells[i + j]) count++;
-      if (cells[cells.length - 1 - j]) count++;
+  for (let i = 0; i < n; ++i) {
+    for (let j = 0; j < n; ++j) {
+      if (cells[i + j]) ++count;
+      if (cells[cells.length - 1 - j]) ++count;
     }
   }
   return count;
@@ -17,8 +17,8 @@ function swapped(cells, x, y, n) {
   const a = x % 1073741824;
   const b = y % 1073741824;
   let count = 0;
-  for (let j = 0; j < n; j++) {
-    if (cells[j + a * b]) count++;
+  for (let j = 0; j < n; ++j) {
+    if (cells[j + a * b]) ++count;
   }
   return count;
 }

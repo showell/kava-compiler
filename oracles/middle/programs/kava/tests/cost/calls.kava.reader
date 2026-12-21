@@ -81,14 +81,14 @@ uses	9	{name="c", index=46, line=13, column=14, role=Bound, code=Ordinary}
 uses	10	{name="s", index=48, line=13, column=19, role=Read, code=Ordinary}
 uses	11	{name="isVowel", index=53, line=14, column=9, role=Read, code=Ordinary}
 uses	12	{name="c", index=55, line=14, column=17, role=Read, code=Ordinary}
-uses	13	{name="count", index=58, line=14, column=21, role=Updated, code=Ordinary}
+uses	13	{name="count", index=59, line=14, column=23, role=Updated, code=Ordinary}
 uses	14	{name="count", index=63, line=16, column=10, role=Read, code=Ordinary}
 uses	15	{name="n", index=69, line=19, column=13, role=Bound, code=Ordinary}
 uses	16	{name="s", index=73, line=20, column=7, role=Bound, code=Ordinary}
 uses	17	{name="i", index=80, line=21, column=12, role=Bound, code=Ordinary}
 uses	18	{name="i", index=84, line=21, column=19, role=Read, code=Ordinary}
 uses	19	{name="n", index=86, line=21, column=23, role=Read, code=Ordinary}
-uses	20	{name="i", index=88, line=21, column=26, role=Updated, code=Ordinary}
+uses	20	{name="i", index=89, line=21, column=28, role=Updated, code=Ordinary}
 uses	21	{name="s", index=91, line=21, column=31, role=Updated, code=Ordinary}
 uses	22	{name="i", index=95, line=21, column=43, role=Read, code=Ordinary}
 uses	23	{name="s", index=102, line=22, column=11, role=Read, code=Ordinary}
@@ -97,7 +97,7 @@ uses	25	{name="xs", index=109, line=25, column=21, role=Bound, code=Ordinary}
 uses	26	{name="t", index=121, line=26, column=7, role=Bound, code=Ordinary}
 uses	27	{name="i", index=130, line=27, column=12, role=Bound, code=Ordinary}
 uses	28	{name="i", index=136, line=27, column=24, role=Read, code=Ordinary}
-uses	29	{name="i", index=140, line=27, column=31, role=Updated, code=Ordinary}
+uses	29	{name="i", index=141, line=27, column=33, role=Updated, code=Ordinary}
 uses	30	{name="t", index=143, line=27, column=36, role=Updated, code=Ordinary}
 uses	31	{name="xs", index=145, line=27, column=41, role=Read, code=Ordinary}
 uses	32	{name="i", index=147, line=27, column=44, role=Read, code=Ordinary}

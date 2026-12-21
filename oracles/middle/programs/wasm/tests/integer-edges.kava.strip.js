@@ -15,8 +15,8 @@ console.log(`${1 / zero} ${-1 / zero} ${zero / zero} ${7 / 2}`);
 let i = 2147483640;
 let steps = 0;
 while (i < 2147483660) {
-  i++;
-  steps++;
+  ++i;
+  ++steps;
 }
 console.log(`${i} ${steps}`);
 let j = -2147483640;
@@ -29,21 +29,21 @@ let k = 9007199254740980;
 let n = 0;
 while (n < 15) {
   k = k + 1;
-  n++;
+  ++n;
 }
 console.log(`${k} ${n}`);
 let p = 1;
-for (let q = 0; q < 40; q++) {
+for (let q = 0; q < 40; ++q) {
   p = p * 3;
 }
 console.log(`${p}`);
 let m = 0;
-for (let r = 0; r < 10; r++) {
+for (let r = 0; r < 10; ++r) {
   m = (m * 31 + r) % 1000003;
 }
 console.log(`${m}`);
 let down = 0;
-for (let s = 0; s < 5; s++) {
+for (let s = 0; s < 5; ++s) {
   down = down - s;
 }
 console.log(`${down} ${down % 4} ${down * 0}`);

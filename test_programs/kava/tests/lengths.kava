@@ -4,7 +4,7 @@
 // `requires 0 <= k` at a call.
 function from(n: i64, k: i64): i64 requires 0 <= k {
   let count: i64 = 0;
-  for (let j: i64 = k; j < n; j++) count++;
+  for (let j: i64 = k; j < n; ++j) ++count;
   return count;
 }
 

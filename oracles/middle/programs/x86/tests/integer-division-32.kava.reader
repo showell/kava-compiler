@@ -8,7 +8,7 @@ uses	0	{name="near_top", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="divisors", index=3, line=11, column=19, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=12, column=12, role=Bound, code=Ordinary}
 uses	3	{name="n", index=13, line=12, column=28, role=Read, code=Ordinary}
-uses	4	{name="n", index=17, line=12, column=44, role=Updated, code=Ordinary}
+uses	4	{name="n", index=18, line=12, column=46, role=Updated, code=Ordinary}
 uses	5	{name="d", index=24, line=13, column=16, role=Bound, code=Ordinary}
 uses	6	{name="divisors", index=26, line=13, column=21, role=Read, code=Ordinary}
 uses	7	{name="print_line", index=28, line=13, column=31, role=Read, code=Ordinary}
@@ -24,7 +24,7 @@ uses	16	{name="past_top", index=53, line=19, column=10, role=Bound, code=Ordinar
 uses	17	{name="divisors", index=55, line=19, column=19, role=Bound, code=Ordinary}
 uses	18	{name="n", index=61, line=20, column=12, role=Bound, code=Ordinary}
 uses	19	{name="n", index=65, line=20, column=28, role=Read, code=Ordinary}
-uses	20	{name="n", index=69, line=20, column=44, role=Updated, code=Ordinary}
+uses	20	{name="n", index=70, line=20, column=46, role=Updated, code=Ordinary}
 uses	21	{name="d", index=76, line=21, column=16, role=Bound, code=Ordinary}
 uses	22	{name="divisors", index=78, line=21, column=21, role=Read, code=Ordinary}
 uses	23	{name="print_line", index=80, line=21, column=31, role=Read, code=Ordinary}
@@ -40,7 +40,7 @@ uses	32	{name="wide_divisor", index=105, line=26, column=10, role=Bound, code=Or
 uses	33	{name="divisors", index=107, line=26, column=23, role=Bound, code=Ordinary}
 uses	34	{name="n", index=113, line=27, column=12, role=Bound, code=Ordinary}
 uses	35	{name="n", index=117, line=27, column=28, role=Read, code=Ordinary}
-uses	36	{name="n", index=121, line=27, column=44, role=Updated, code=Ordinary}
+uses	36	{name="n", index=122, line=27, column=46, role=Updated, code=Ordinary}
 uses	37	{name="d", index=128, line=28, column=16, role=Bound, code=Ordinary}
 uses	38	{name="divisors", index=130, line=28, column=21, role=Read, code=Ordinary}
 uses	39	{name="print_line", index=132, line=28, column=31, role=Read, code=Ordinary}
@@ -56,7 +56,7 @@ uses	48	{name="zero_divisor", index=157, line=34, column=10, role=Bound, code=Or
 uses	49	{name="divisors", index=159, line=34, column=23, role=Bound, code=Ordinary}
 uses	50	{name="n", index=165, line=35, column=12, role=Bound, code=Ordinary}
 uses	51	{name="n", index=169, line=35, column=19, role=Read, code=Ordinary}
-uses	52	{name="n", index=173, line=35, column=26, role=Updated, code=Ordinary}
+uses	52	{name="n", index=174, line=35, column=28, role=Updated, code=Ordinary}
 uses	53	{name="d", index=180, line=36, column=16, role=Bound, code=Ordinary}
 uses	54	{name="divisors", index=182, line=36, column=21, role=Read, code=Ordinary}
 uses	55	{name="print_line", index=184, line=36, column=31, role=Read, code=Ordinary}
@@ -72,7 +72,7 @@ uses	64	{name="negative_dividend", index=209, line=42, column=10, role=Bound, co
 uses	65	{name="divisors", index=211, line=42, column=28, role=Bound, code=Ordinary}
 uses	66	{name="n", index=217, line=43, column=12, role=Bound, code=Ordinary}
 uses	67	{name="n", index=222, line=43, column=20, role=Read, code=Ordinary}
-uses	68	{name="n", index=226, line=43, column=28, role=Updated, code=Ordinary}
+uses	68	{name="n", index=227, line=43, column=30, role=Updated, code=Ordinary}
 uses	69	{name="d", index=233, line=44, column=16, role=Bound, code=Ordinary}
 uses	70	{name="divisors", index=235, line=44, column=21, role=Read, code=Ordinary}
 uses	71	{name="print_line", index=237, line=44, column=31, role=Read, code=Ordinary}
@@ -89,7 +89,7 @@ uses	81	{name="steps", index=264, line=49, column=17, role=Bound, code=Ordinary}
 uses	82	{name="sum", index=268, line=50, column=7, role=Bound, code=Ordinary}
 uses	83	{name="program", index=275, line=51, column=12, role=Bound, code=Ordinary}
 uses	84	{name="program", index=279, line=51, column=25, role=Read, code=Ordinary}
-uses	85	{name="program", index=283, line=51, column=41, role=Updated, code=Ordinary}
+uses	85	{name="program", index=284, line=51, column=43, role=Updated, code=Ordinary}
 uses	86	{name="place", index=290, line=52, column=16, role=Bound, code=Ordinary}
 uses	87	{name="steps", index=292, line=52, column=25, role=Read, code=Ordinary}
 uses	88	{name="sum", index=295, line=53, column=7, role=Assigned, code=Ordinary}

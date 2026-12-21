@@ -8,7 +8,7 @@ type R = { n: number, parts: number[] };
 function main(): void {
   let t: number = 0;
   const kept: number[] = [];
-  for (let i: i64 = 0; i < 100000; i++) {
+  for (let i: i64 = 0; i < 100000; ++i) {
     switch (i % 3) {
       case 0:
         own const a: R = { n: toNumber(i), parts: [toNumber(i), 1, 2] };

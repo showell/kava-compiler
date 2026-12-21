@@ -10,7 +10,7 @@ function pick(r: R, b: boolean): string {
 function main(): void {
   const r: R = { name: "x" + "y", n: 1 };
   let total: i64 = 0;
-  for (let i: i64 = 0; i < 20000; i++) {
+  for (let i: i64 = 0; i < 20000; ++i) {
     const s = pick(r, i % 2 === 0);
     total = total + s.length;
     pick(r, i % 3 === 0);

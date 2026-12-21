@@ -39,7 +39,7 @@ function after() {
   let sum = 0;
   for (const x of xs) sum = sum + x;
   let half = 0.5;
-  for (let i = 0; i < sum; i++) half = half + 0.25;
+  for (let i = 0; i < sum; ++i) half = half + 0.25;
   return half;
 }
 function main() {

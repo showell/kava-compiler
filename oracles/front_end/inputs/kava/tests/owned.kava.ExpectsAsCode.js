@@ -18,7 +18,7 @@ function keep(    list) {
 
 function built(n) {
       let s = "";
-  for (let i = 0; i < n; i++) s = s + "ab";
+  for (let i = 0; i < n; ++i) s = s + "ab";
   s += "!";
   print_line(`${s.length} ${s[0]} ${s.indexOf("!")} ${"s is " + s}`);
   const t = s;

@@ -30,18 +30,18 @@ function digit(bits     , place     )         {
   return Math.floor(toNumber(bits) / toNumber(place)) % 4;
 }
 let total      = 0;
-for (let i      = 0; i < 13; i++) total = total + scaled(i - 6, 3);
+for (let i      = 0; i < 13; ++i) total = total + scaled(i - 6, 3);
 print_line(`${total} ${scaled(-5, 2)} ${scaled(0, 0)}`);
 let buckets         = 0;
-for (let i      = 0; i < 21; i++) buckets = buckets + bucket(i - 10, 4) * 100 + bucket(i, 3);
+for (let i      = 0; i < 21; ++i) buckets = buckets + bucket(i - 10, 4) * 100 + bucket(i, 3);
 print_line(`${buckets}`);
 let mixed         = 0;
-for (let i      = 0; i < 5; i++) mixed = mixed + halves(toNumber(i), 0.25);
+for (let i      = 0; i < 5; ++i) mixed = mixed + halves(toNumber(i), 0.25);
 print_line(`${mixed}`);
 let last      = 0;
-for (let i      = 0; i < 10; i++) last = i;
+for (let i      = 0; i < 10; ++i) last = i;
 print_line(`${scaled(last, 7)} ${rewritten(toNumber(last))} ${rewritten(3)}`);
 print_line(`${down(10)} ${down(0)} ${down(-3)}`);
 let digits         = 0;
-for (let bits      = 0; bits < 1000; bits++) digits = digits + digit(bits, 16) + digit(bits, 1);
+for (let bits      = 0; bits < 1000; ++bits) digits = digits + digit(bits, 16) + digit(bits, 1);
 print_line(`${digits}`);

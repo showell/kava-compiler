@@ -52,9 +52,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	count
 a	25	2	Local	1	1
-a	25	3	6	21
+a	25	3	6	23
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	6	21
 n	18	3	Empty
 n	17	scoping	Unscoped

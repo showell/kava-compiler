@@ -281,9 +281,9 @@ n	104	1	Update
 n	105	1	ToName
 a	106	1	n
 a	106	2	Local	1	1
-a	106	3	40	23
+a	106	3	40	25
 a	105	2	Increment
-a	105	3	Postfix
+a	105	3	Prefix
 a	105	4	40	23
 a	100	capture	CapturesNothing
 a	100	at	40	14
@@ -333,9 +333,9 @@ n	125	1	Update
 n	126	1	ToName
 a	127	1	i
 a	127	2	Local	0	0
-a	127	3	42	31
+a	127	3	42	33
 a	126	2	Increment
-a	126	3	Postfix
+a	126	3	Prefix
 a	126	4	42	31
 n	114	body	Expression
 n	128	1	Assign
@@ -418,18 +418,18 @@ n	157	1	Update
 n	158	1	ToName
 a	159	1	i
 a	159	2	Local	0	0
-a	159	3	52	31
+a	159	3	52	33
 a	158	2	Increment
-a	158	3	Postfix
+a	158	3	Prefix
 a	158	4	52	31
 n	146	body	Expression
 n	160	1	Update
 n	161	1	ToName
 a	162	1	t
 a	162	2	Local	1	1
-a	162	3	52	36
+a	162	3	52	38
 a	161	2	Increment
-a	161	3	Postfix
+a	161	3	Prefix
 a	161	4	52	36
 a	146	capture	CapturesNothing
 n	137	statements	Return
@@ -519,9 +519,9 @@ n	193	1	Update
 n	194	1	ToName
 a	195	1	j
 a	195	2	Local	0	0
-a	195	3	65	31
+a	195	3	65	33
 a	194	2	Increment
-a	194	3	Postfix
+a	194	3	Prefix
 a	194	4	65	31
 n	182	body	Expression
 n	196	1	Assign

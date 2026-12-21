@@ -25,7 +25,7 @@ uses	4	{name="count", index=21, line=4, column=7, role=Bound, code=Ordinary}
 uses	5	{name="cells", index=29, line=5, column=7, role=Read, code=Ordinary}
 uses	6	{name="i", index=31, line=5, column=13, role=Read, code=Ordinary}
 uses	7	{name="j", index=33, line=5, column=17, role=Read, code=Ordinary}
-uses	8	{name="count", index=36, line=5, column=21, role=Updated, code=Ordinary}
+uses	8	{name="count", index=37, line=5, column=23, role=Updated, code=Ordinary}
 uses	9	{name="count", index=40, line=6, column=10, role=Read, code=Ordinary}
 uses	10	{name="print_line", index=43, line=8, column=1, role=Read, code=Ordinary}
 uses	11	{name="at", index=46, line=8, column=15, role=Read, code=Ordinary}

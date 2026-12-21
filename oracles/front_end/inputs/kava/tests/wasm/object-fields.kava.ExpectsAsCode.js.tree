@@ -488,9 +488,9 @@ n	187	1	Update
 n	188	1	ToName
 a	189	1	i
 a	189	2	Local	0	0
-a	189	3	23	30
+a	189	3	23	32
 a	188	2	Increment
-a	188	3	Postfix
+a	188	3	Prefix
 a	188	4	23	30
 n	176	body	BlockStatement
 n	190	1	Block
@@ -651,9 +651,9 @@ n	249	1	Update
 n	250	1	ToName
 a	251	1	i
 a	251	2	Local	0	0
-a	251	3	30	31
+a	251	3	30	33
 a	250	2	Increment
-a	250	3	Postfix
+a	250	3	Prefix
 a	250	4	30	31
 n	238	body	BlockStatement
 n	252	1	Block
@@ -680,10 +680,10 @@ n	261	1	ToMember
 n	262	1	Name
 a	263	1	counts
 a	263	2	Local	1	5
-a	263	3	31	20
+a	263	3	31	22
 a	262	2	hits
 a	261	2	Increment
-a	261	3	Postfix
+a	261	3	Prefix
 a	261	4	31	20
 n	254	3	Expression
 n	264	1	Assign

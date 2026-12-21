@@ -425,9 +425,9 @@ n	187	1	Update
 n	188	1	ToName
 a	189	1	j
 a	189	2	Local	1	0
-a	189	3	20	5
+a	189	3	20	7
 a	188	2	Increment
-a	188	3	Postfix
+a	188	3	Prefix
 a	188	4	20	5
 n	168	scoping	Unscoped
 a	168	capture	CapturesNothing
@@ -438,9 +438,9 @@ n	191	1	Update
 n	192	1	ToName
 a	193	1	k
 a	193	2	Local	2	5
-a	193	3	22	3
+a	193	3	22	5
 a	192	2	Increment
-a	192	3	Postfix
+a	192	3	Prefix
 a	192	4	22	3
 n	155	scoping	Scoped
 a	194	1	j
@@ -504,9 +504,9 @@ n	218	1	Update
 n	219	1	ToName
 a	220	1	i
 a	220	2	Local	0	0
-a	220	3	26	32
+a	220	3	26	34
 a	219	2	Increment
-a	219	3	Postfix
+a	219	3	Prefix
 a	219	4	26	32
 n	207	body	Expression
 n	221	1	Assign

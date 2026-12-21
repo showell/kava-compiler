@@ -19,7 +19,7 @@ uses	11	{name="stars", index=52, line=14, column=7, role=Bound, code=Ordinary}
 uses	12	{name="i", index=60, line=15, column=10, role=Bound, code=Ordinary}
 uses	13	{name="i", index=64, line=15, column=17, role=Read, code=Ordinary}
 uses	14	{name="STAR_COUNT", index=66, line=15, column=21, role=Read, code=Ordinary}
-uses	15	{name="i", index=68, line=15, column=33, role=Updated, code=Ordinary}
+uses	15	{name="i", index=69, line=15, column=35, role=Updated, code=Ordinary}
 uses	16	{name="stars", index=72, line=16, column=3, role=Read, code=Ordinary}
 uses	17	{name="push", index=74, line=16, column=9, role=Field, code=Ordinary}
 uses	18	{name="random", index=79, line=16, column=19, role=Read, code=Ordinary}

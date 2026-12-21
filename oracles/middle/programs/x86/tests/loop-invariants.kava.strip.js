@@ -7,7 +7,7 @@
 // Kept: no instruction of the loop can change the array.
 function sum(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s = s + a[i];
+  for (let i = 0; i < a.length; ++i) s = s + a[i];
   return s;
 }
 console.log(`${sum([3, 1, 4, 1, 5, 9, 2, 6])} ${sum([])} ${sum([0.5, 0.25]) * 4} ${sum([-0])}`);
@@ -15,9 +15,9 @@ console.log(`${sum([3, 1, 4, 1, 5, 9, 2, 6])} ${sum([])} ${sum([0.5, 0.25]) * 4}
 // Kept by the outer loop for both inner loops: two arrays, read together.
 function dot(x, y) {
   let d = 0;
-  for (let r = 0; r < 3; r++) {
-    for (let i = 0; i < x.length; i++) d = d + x[i] * y[i];
-    for (let i = 0; i < y.length; i++) d = d - y[i];
+  for (let r = 0; r < 3; ++r) {
+    for (let i = 0; i < x.length; ++i) d = d + x[i] * y[i];
+    for (let i = 0; i < y.length; ++i) d = d - y[i];
   }
   return d;
 }
@@ -26,7 +26,7 @@ console.log(`${dot([1, 2, 3], [4, 5, 6])} ${dot([], [])}`);
 // Kept, and read past its end: the item read's slow way gives `undefined`.
 function past(a) {
   let s = "";
-  for (let i = 0; i <= a.length; i++) s = s + a[i] + ",";
+  for (let i = 0; i <= a.length; ++i) s = s + a[i] + ",";
   return s;
 }
 console.log(`${past(["x", "y"])} ${past([])}`);
@@ -35,9 +35,9 @@ console.log(`${past(["x", "y"])} ${past([])}`);
 // row the outer one set before it, loaded again at each way in.
 function total(m) {
   let s = 0;
-  for (let r = 0; r < m.length; r++) {
+  for (let r = 0; r < m.length; ++r) {
     const row = m[r];
-    for (let c = 0; c < row.length; c++) s = s + row[c] * (r + 1);
+    for (let c = 0; c < row.length; ++c) s = s + row[c] * (r + 1);
   }
   return s;
 }
@@ -61,7 +61,7 @@ console.log(`${evens([1, 2, 3, 4, 5, 6, 8])}`);
 // the push left.
 function grow(a) {
   let n = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     if (a[i] > 0) a.push(a[i] - 1);
     n = n + 1;
   }
@@ -71,7 +71,7 @@ console.log(`${grow([3, 1])}`);
 
 // Resized by a write one past the end, and shrunk by `pop` in a call.
 function append(a) {
-  for (let i = 0; i < 4; i++) a[a.length] = a.length * 10;
+  for (let i = 0; i < 4; ++i) a[a.length] = a.length * 10;
   return a;
 }
 function popped(a) {
@@ -79,7 +79,7 @@ function popped(a) {
 }
 function shrink(a) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) {
+  for (let i = 0; i < a.length; ++i) {
     s = s + a[i];
     popped(a);
   }
@@ -91,7 +91,7 @@ console.log(`${append([7])} ${shrink([1, 2, 3, 4, 5, 6])}`);
 function swapping(a, b) {
   let s = 0;
   let x = a;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 4; ++i) {
     s = s + x.length * 10 + x[0];
     x = x === a ? b : a;
   }
@@ -119,13 +119,13 @@ console.log(`${guarded([5, 6, 7], true)} ${guarded([5, 6, 7], false)}`);
 function held(st) {
   const a = st.a;
   let s = 0;
-  for (let i = 0; i < st.n; i++) s = s + a[i];
+  for (let i = 0; i < st.n; ++i) s = s + a[i];
   return s;
 }
 console.log(`${held({ a: [1, 2, 3, 4], n: 4 })} ${held({ a: [1, 2.5, 3.5], n: 3 })} ${held({ a: [1, 2], n: 4 })}`);
 function scaled(st) {
   const a = st.a;
-  for (let i = 0; i < st.n; i++) a[i] = a[i] * st.k;
+  for (let i = 0; i < st.n; ++i) a[i] = a[i] * st.k;
   return a;
 }
 console.log(`${scaled({ a: [1, 2, 3], n: 3, k: 2 })} ${scaled({ a: [2, 4, 6], n: 3, k: 2.5 })}`);

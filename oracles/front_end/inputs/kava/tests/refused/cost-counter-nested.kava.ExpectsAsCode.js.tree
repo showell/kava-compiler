@@ -56,9 +56,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	n
 a	25	2	Local	2	2
-a	25	3	5	25
+a	25	3	5	27
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	5	25
 a	19	capture	CapturesNothing
 a	19	at	5	16
@@ -127,9 +127,9 @@ n	52	1	Update
 n	53	1	ToName
 a	54	1	i
 a	54	2	Local	0	0
-a	54	3	9	33
+a	54	3	9	35
 a	53	2	Increment
-a	53	3	Postfix
+a	53	3	Prefix
 a	53	4	9	33
 n	41	body	Expression
 n	55	1	Assign

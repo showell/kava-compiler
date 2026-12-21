@@ -7,7 +7,7 @@
 // held fast: repeated, digitSum
 function repeated(word: string, times: i64): string {
   let out: string = "";
-  for (let i: i64 = 0; i < times; i++) out = out + word;
+  for (let i: i64 = 0; i < times; ++i) out = out + word;
   return out;
 }
 function digitSum(n: i64): i64 {

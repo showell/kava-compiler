@@ -31,7 +31,7 @@ uses	23	{name="left", index=88, line=23, column=11, role=Read, code=Ordinary}
 uses	24	{name="COUNT_COLOR", index=91, line=23, column=22, role=Read, code=Ordinary}
 uses	25	{name="tick", index=97, line=24, column=9, role=Bound, code=Ordinary}
 uses	26	{name="setInterval", index=99, line=24, column=16, role=Read, code=Ordinary}
-uses	27	{name="left", index=105, line=25, column=5, role=Updated, code=Ordinary}
+uses	27	{name="left", index=106, line=25, column=7, role=Updated, code=Ordinary}
 uses	28	{name="print_line", index=108, line=26, column=5, role=Read, code=Ordinary}
 uses	29	{name="left", index=111, line=26, column=24, role=Read, code=Ordinary}
 uses	30	{name="left", index=117, line=27, column=9, role=Read, code=Ordinary}

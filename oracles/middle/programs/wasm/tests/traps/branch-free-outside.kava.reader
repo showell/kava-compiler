@@ -30,14 +30,14 @@ uses	4	{name="count", index=23, line=6, column=7, role=Bound, code=Ordinary}
 uses	5	{name="k", index=32, line=7, column=12, role=Bound, code=Ordinary}
 uses	6	{name="k", index=38, line=7, column=24, role=Read, code=Ordinary}
 uses	7	{name="n", index=40, line=7, column=28, role=Read, code=Ordinary}
-uses	8	{name="k", index=42, line=7, column=31, role=Updated, code=Ordinary}
+uses	8	{name="k", index=43, line=7, column=33, role=Updated, code=Ordinary}
 uses	9	{name="on", index=47, line=8, column=11, role=Bound, code=Ordinary}
 uses	10	{name="flags", index=51, line=8, column=25, role=Read, code=Ordinary}
 uses	11	{name="k", index=53, line=8, column=31, role=Read, code=Ordinary}
 uses	12	{name="on", index=58, line=9, column=9, role=Read, code=Ordinary}
 uses	13	{name="xs", index=60, line=9, column=15, role=Read, code=Ordinary}
 uses	14	{name="k", index=62, line=9, column=18, role=Read, code=Ordinary}
-uses	15	{name="count", index=65, line=9, column=22, role=Updated, code=Ordinary}
+uses	15	{name="count", index=66, line=9, column=24, role=Updated, code=Ordinary}
 uses	16	{name="count", index=70, line=11, column=10, role=Read, code=Ordinary}
 uses	17	{name="print_line", index=73, line=13, column=1, role=Read, code=Ordinary}
 uses	18	{name="counted", index=76, line=13, column=15, role=Read, code=Ordinary}

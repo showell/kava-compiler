@@ -56,7 +56,7 @@ uses	2	{name="out", index=13, line=10, column=9, role=Bound, code=Ordinary}
 uses	3	{name="i", index=25, line=11, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=31, line=11, column=24, role=Read, code=Ordinary}
 uses	5	{name="n", index=33, line=11, column=28, role=Read, code=Ordinary}
-uses	6	{name="i", index=35, line=11, column=31, role=Updated, code=Ordinary}
+uses	6	{name="i", index=36, line=11, column=33, role=Updated, code=Ordinary}
 uses	7	{name="out", index=38, line=11, column=36, role=Read, code=Ordinary}
 uses	8	{name="push", index=40, line=11, column=40, role=Field, code=Ordinary}
 uses	9	{name="i", index=42, line=11, column=45, role=Read, code=Ordinary}
@@ -117,7 +117,7 @@ uses	63	{name="i", index=282, line=35, column=12, role=Bound, code=Ordinary}
 uses	64	{name="i", index=288, line=35, column=24, role=Read, code=Ordinary}
 uses	65	{name="grown", index=290, line=35, column=28, role=Read, code=Ordinary}
 uses	66	{name="length", index=292, line=35, column=34, role=Field, code=Ordinary}
-uses	67	{name="i", index=294, line=35, column=42, role=Updated, code=Ordinary}
+uses	67	{name="i", index=295, line=35, column=44, role=Updated, code=Ordinary}
 uses	68	{name="counted", index=297, line=35, column=47, role=Assigned, code=Ordinary}
 uses	69	{name="counted", index=299, line=35, column=57, role=Read, code=Ordinary}
 uses	70	{name="grown", index=301, line=35, column=67, role=Read, code=Ordinary}

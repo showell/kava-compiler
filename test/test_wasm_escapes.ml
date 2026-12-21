@@ -372,13 +372,13 @@ let () =
     (outcome "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nprint_line(`${f()}`);\n") "compiled";
   same "near miss: a plain top-level array read by a top-level function compiles, with no handover"
     (outcome "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nprint_line(`${f()}`);\n") "compiled";
-  let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; i++) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nprint_line(`${f(3)}`);" in
+  let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; ++i) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nprint_line(`${f(3)}`);" in
   same "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";
-  let scratch = "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const a: number[] = [i];\n    t = t + a[0];\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
+  let scratch = "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const a: number[] = [i];\n    t = t + a[0];\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
   same "near miss: a scratch array's own name, written by it, is not live after it" (live_names scratch ~owner:"f" Array_literal) "";
-  let outer = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    t = t + held.length;\n    held = \"g\";\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
+  let outer = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; ++i) {\n    t = t + held.length;\n    held = \"g\";\n    for (let j: number = 0; j < 2; ++j) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
   same "an inner loop's site sees what the outer loop's next pass reads first" (live_names outer ~owner:"f" Text_joined) "held";
-  let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
+  let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; ++i) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; ++j) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" in
   same "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
   same "a frame's push onto a `_start` array is refused"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nprint_line(`${draw(1)}`);")
@@ -448,7 +448,7 @@ let () =
   same "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nprint_line(`${draw([2])}`);")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
-  let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; i++) a.push(1); return a; }\n%s\nprint_line(`${made(1).length}`);" in
+  let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; ++i) a.push(1); return a; }\n%s\nprint_line(`${made(1).length}`);" in
   let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
   same "a later frame growing the array the page passed it is refused"
     (page ~keep:[ "made" ] ~exports:[ "made"; "extend" ] extend)
@@ -477,13 +477,13 @@ let () =
     "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";
   same "near miss: a keep set naming an export compiles"
     (lowered_page ~keep:[ "made" ] ~exports:[ "made" ] (made_and "")) "compiled";
-  let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; i++) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nprint_line(`${sum(0)}`);" in
+  let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; ++i) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nprint_line(`${sum(0)}`);" in
   same "the review's idx_page compiles, its store at G's length trapping at the append"
     (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";
   same "near miss: an append to the frame's own array keeps its append"
-    (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; i++) xs[xs.length] = t; return toNumber(xs.length); }\nprint_line(`${appended(2)}`);") "";
+    (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; ++i) xs[xs.length] = t; return toNumber(xs.length); }\nprint_line(`${appended(2)}`);") "";
   same "near miss: a store `_start` makes is `_start`'s own, never trapped"
-    (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; i++) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nprint_line(`${draw(1)}`);") "";
+    (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; ++i) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nprint_line(`${draw(1)}`);") "";
   same "every method Lower_refusals compiles has a Receiver_writes answer"
     (String.concat " " (List.filter (fun key -> Receiver_writes.of_method key = None) Lower_refusals.compiled_methods)) "";
   check "near miss: a name the lowering doesn't compile has none" (Receiver_writes.of_method "copyWithin" = None);
@@ -547,28 +547,28 @@ let () =
   pin "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
   pin "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
   same "q/f: the aliased field's reader holds the value"
-    (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "o s u";
   pin "q/g: appended after it went through a forwarder into a global"
     "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return toNumber(s.length); }\nprint_line(`${h(1)}`);\nprint_line(`${G[0]}`);"
     ~owner:"h" Text_appended "into a global";
   same "r/h: a recursive rotation's push reaches the caller's array: z holds s"
-    (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "(for-of) a b c q s z";
   pin "r/i: a rotation that pushes into a global"
-    "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nprint_line(`${f(3)}`);"
+    "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nprint_line(`${f(3)}`);"
     ~owner:"f" Text_joined "into a global";
   same "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
-    (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + toNumber(x.length);\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Array_literal)
+    (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + toNumber(x.length);\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Array_literal)
     "(for-of) o x";
   same "r/k: past a break and a continue, last is live"
-    (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + toNumber(last.length);\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + toNumber(last.length);\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
     "last";
   same "r/l: past a switch's fall-through, keep is live"
-    (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + toNumber(k.length); }\n  return t;\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + toNumber(k.length); }\n  return t;\n}\nprint_line(`${f(9)}`);" ~owner:"f" Text_joined)
     "keep";
   same "r/m: an inner loop's site, hold read after it"
-    (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; j++) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
+    (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; ++j) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Text_joined)
     "hold";
   pin "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Text_joined "returned";
   same "s/a: `s || \"z\"` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nprint_line(`${f(1)}`);") "`&&` or `||` of values that are not booleans";
@@ -577,74 +577,74 @@ let () =
   same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nprint_line(`${f(1)}`);") "this compound assignment";
   same "s/e: toString is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nprint_line(`${f(1)}`);")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
-  let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    print_line(`${cur}`);\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
+  let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; ++i) {\n    %s\n    print_line(`${cur}`);\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    print_line(`${row[0]}`);" else "const c: string = \"c\" + i;\n    cur = c;")
   in
   same "c4: the previous value sits in the array the statement builds (row lives on): kept" (freeable (c4 true) ~owner:"f" Text_joined) "kept";
   same "c4 near miss: a plain declaration of the site: freeable after it" (freeable (c4 false) ~owner:"f" Text_joined) "freeable";
-  let c1 operand = Printf.sprintf "function pick(a: string, b: string): string { print_line(`${a}`); return b; }\nfunction f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    cur = %s;\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
+  let c1 operand = Printf.sprintf "function pick(a: string, b: string): string { print_line(`${a}`); return b; }\nfunction f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; ++i) {\n    cur = %s;\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
       (if operand then "pick(cur, \"c\" + i)" else "\"c\" + i")
   in
   same "c1: the previous value is an earlier operand, and cur, not the site's whole target, reads it again: kept" (freeable (c1 true) ~owner:"f" Text_joined) "kept";
   same "c1 near miss: `cur = \"c\" + i`, the site its whole value: freeable" (freeable (c1 false) ~owner:"f" Text_joined) "freeable";
-  let b8 to_global = Printf.sprintf "let G: string = \"\";\nfunction show(): void { print_line(`${G}`); }\nlet s: string = \"\";\nfor (let i: number = 0; i < 3; i++) {\n  s = \"a\" + i;\n  %s\n}\nshow();\nprint_line(`${s}`);"
+  let b8 to_global = Printf.sprintf "let G: string = \"\";\nfunction show(): void { print_line(`${G}`); }\nlet s: string = \"\";\nfor (let i: number = 0; i < 3; ++i) {\n  s = \"a\" + i;\n  %s\n}\nshow();\nprint_line(`${s}`);"
       (if to_global then "if (i === 0) { G = s; }" else "print_line(`${s}`);")
   in
   same "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
   same "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
-  same "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Grown) "kept";
-  let reassigned b = Printf.sprintf "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction written(v: V): void { v.x = 0; }\nfunction f(n: number): number {\n  let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    g = { a: { x: i, y: 1 }, b: %s };\n    t = t + g.a.x + g.b.y;\n  }\n  return t + g.b.x;\n}\nprint_line(`${f(3)}`);" b in
+  same "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; ++i) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nprint_line(`${f(3)}`);" ~owner:"f" Grown) "kept";
+  let reassigned b = Printf.sprintf "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction written(v: V): void { v.x = 0; }\nfunction f(n: number): number {\n  let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    g = { a: { x: i, y: 1 }, b: %s };\n    t = t + g.a.x + g.b.y;\n  }\n  return t + g.b.x;\n}\nprint_line(`${f(3)}`);" b in
   same "a nested literal of a value made whole by its statement, in a loop: freeable" (freeable ~nth:4 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "freeable";
   same "near miss: a field reads the binding's older block (`b: g.b`): kept" (freeable ~nth:4 (reassigned "g.b") ~owner:"f" Object_literal) "kept";
   same "near miss: the same nested literal in a declaration outside a loop: kept" (freeable ~nth:1 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "kept";
-  let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nprint_line(`${f(3)}`);" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
+  let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; ++i) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nprint_line(`${f(3)}`);" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
   same "(e) `keep.push(s)` in a loop: keep holds s's site" (holder_names (kept_in_loop true) ~owner:"f" Text_joined) "keep s";
   same "(e) near miss: `keep.push(s.length)`: s alone" (holder_names (kept_in_loop false) ~owner:"f" Text_joined) "s";
-  let last_v wrapped = Printf.sprintf "type P = { v: number[] };\nfunction f(n: number): number {\n  let last: P = { v: [0] };\n  for (let i: number = 0; i < n; i++) {\n    const cur: number[] = [i];\n    last = { v: %s };\n  }\n  return last.v[0];\n}\nprint_line(`${f(3)}`);" (if wrapped then "cur" else "[cur[0]]") in
+  let last_v wrapped = Printf.sprintf "type P = { v: number[] };\nfunction f(n: number): number {\n  let last: P = { v: [0] };\n  for (let i: number = 0; i < n; ++i) {\n    const cur: number[] = [i];\n    last = { v: %s };\n  }\n  return last.v[0];\n}\nprint_line(`${f(3)}`);" (if wrapped then "cur" else "[cur[0]]") in
   same "(f) `last = { v: cur }`: last holds cur's site" (holder_names ~nth:1 (last_v true) ~owner:"f" Array_literal) "cur last";
   same "(f) near miss: `last = { v: [cur[0]] }`: cur alone" (holder_names ~nth:1 (last_v false) ~owner:"f" Array_literal) "cur";
-  let append_after pushed = Printf.sprintf "function f(n: number): i64 {\n  const arr: string[] = [];\n  let s: string = \"a\" + n;\n  for (let i: number = 0; i < n; i++) {\n    arr.push(%s);\n    s += \"c\";\n  }\n  return arr[0].length;\n}\nprint_line(`${f(3)}`);" (if pushed then "s" else "s + \"\"") in
+  let append_after pushed = Printf.sprintf "function f(n: number): i64 {\n  const arr: string[] = [];\n  let s: string = \"a\" + n;\n  for (let i: number = 0; i < n; ++i) {\n    arr.push(%s);\n    s += \"c\";\n  }\n  return arr[0].length;\n}\nprint_line(`${f(3)}`);" (if pushed then "s" else "s + \"\"") in
   same "(g) `arr.push(s); s += \"c\"`: arr holds the appended string" (holder_names (append_after true) ~owner:"f" Text_appended) "arr s";
   same "(g) near miss: `arr.push(s + \"\")`: s alone" (holder_names (append_after false) ~owner:"f" Text_appended) "s";
-  let for_of reassigned = Printf.sprintf "function f(n: number): number {\n  let xs: number[] = [0, 0];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    %s {\n      xs = [x + 1, x + 2];\n      t = t + x;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" (if reassigned then "for (const x of xs)" else "for (let x: number = 0; x < 2; x++)") in
+  let for_of reassigned = Printf.sprintf "function f(n: number): number {\n  let xs: number[] = [0, 0];\n  let t: number = 0;\n  for (let i: number = 0; i < n; ++i) {\n    %s {\n      xs = [x + 1, x + 2];\n      t = t + x;\n    }\n  }\n  return t;\n}\nprint_line(`${f(3)}`);" (if reassigned then "for (const x of xs)" else "for (let x: number = 0; x < 2; ++x)") in
   same "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
   same "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
   same "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
   let fn body = "function f(n: i32): number {\n  let t: number = 0;\n" ^ body ^ "  return t;\n}\nprint_line(`${f(3)}`);\n" in
   reset "dropped each pass: an array, a string, an object" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
     "proved";
   reset "near miss: one value of several kept past the pass" ~owner:"f"
-    (fn "  const keep: number[][] = [];\n  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const b: number[] = [3];\n    keep.push(b);\n    t = t + a[0];\n  }\n  t = t + toNumber(keep.length);\n")
+    (fn "  const keep: number[][] = [];\n  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1, 2];\n    const b: number[] = [3];\n    keep.push(b);\n    t = t + a[0];\n  }\n  t = t + toNumber(keep.length);\n")
     "kept";
   reset "near miss: carried to the next pass" ~owner:"f"
-    (fn "  let last: string = \"\";\n  for (let i: i32 = 0; i < n; i++) {\n    last = \"x\" + i;\n  }\n  t = toNumber(last.length);\n")
+    (fn "  let last: string = \"\";\n  for (let i: i32 = 0; i < n; ++i) {\n    last = \"x\" + i;\n  }\n  t = toNumber(last.length);\n")
     "kept";
   reset "nested: both proved, and an inner loop growing the outer pass's array kept" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const row: number[] = [];\n    for (let j: i32 = 0; j < n; j++) row.push(j);\n    for (let j: i32 = 0; j < n; j++) {\n      const c: number[] = [j];\n      t = t + c[0];\n    }\n    t = t + row[0];\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const row: number[] = [];\n    for (let j: i32 = 0; j < n; ++j) row.push(j);\n    for (let j: i32 = 0; j < n; ++j) {\n      const c: number[] = [j];\n      t = t + c[0];\n    }\n    t = t + row[0];\n  }\n")
     "proved kept proved";
   reset "break, continue and a return inside a proved loop" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [i];\n    if (i === 1) continue;\n    if (i === 5) break;\n    if (i === 7) return a[0];\n    t = t + a[0];\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [i];\n    if (i === 1) continue;\n    if (i === 5) break;\n    if (i === 7) return a[0];\n    t = t + a[0];\n  }\n")
     "proved";
   reset "a callee's returned value dropped in the pass" ~owner:"_start"
-    "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nfunction w(o: { x: i32 }): void {\n  o.x = 0;\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; i++) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nprint_line(`${t}`);\n"
+    "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nfunction w(o: { x: i32 }): void {\n  o.x = 0;\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; ++i) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nprint_line(`${t}`);\n"
     "proved";
   reset "near miss: a callee keeping its argument in a global" ~owner:"_start"
-    "const kept: number[][] = [];\nfunction k(a: number[]): void {\n  kept.push(a);\n}\nfor (let i: i32 = 0; i < 9; i++) {\n  k([1]);\n}\nprint_line(`${kept.length}`);\n"
+    "const kept: number[][] = [];\nfunction k(a: number[]): void {\n  kept.push(a);\n}\nfor (let i: i32 = 0; i < 9; ++i) {\n  k([1]);\n}\nprint_line(`${kept.length}`);\n"
     "kept";
   reset "near miss: an item store, which may grow" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1];\n    a[1] = 2;\n    t = t + a[0];\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const a: number[] = [1];\n    a[1] = 2;\n    t = t + a[0];\n  }\n")
     "kept";
-  reset "near miss: a pass that allocates nothing" ~owner:"f" (fn "  for (let i: i32 = 0; i < n; i++) t = t + 1;\n") "kept";
+  reset "near miss: a pass that allocates nothing" ~owner:"f" (fn "  for (let i: i32 = 0; i < n; ++i) t = t + 1;\n") "kept";
   guarded "an append site inside a proved loop: freeable, so no slot" (fun () ->
       same "an append site inside a proved loop: freeable, so no slot"
         (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
-           (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; i++) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
+           (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; ++i) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
         "true/true");
   let sf body = "function f(n: i32): i32 {\n" ^ body ^ "}\nprint_line(`${f(3)}`);\n" in
   let written = "function written(o: { x: i32 }, p: { in: { x: i32 }, k: i32 }): void {\n  o.x = 0;\n  p.k = 0;\n}\n" in
   scalar "read, set, stepped, `+=` and copied through a plain name: replaced"
-    (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  o.y++;\n  o.x += 3;\n  return o.x + q.y;\n")
+    (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  ++o.y;\n  o.x += 3;\n  return o.x + q.y;\n")
     "f {x, y} replaced";
   scalar "near miss: returned (Escapes: not Local)"
     ("function f(n: i32): { x: i32 } {\n  const o: { x: i32 } = { x: n };\n  return o;\n}\nprint_line(`${f(3).x}`);\n" ^ written) "";
@@ -665,13 +665,13 @@ let () =
   scalar "a field holding an array: the object replaced, the array kept"
     (sf "  const a: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: a, k: n };\n  return p.arr[0] + p.k;\n") "f {arr, k} replaced";
   scalar "a string field's `+=` in a loop, and a held array pushed: both replaced"
-    ("function texts(n: i32): string {\n  const t: { s: string, on: boolean } = { s: \"a\", on: false };\n  for (let i: i32 = 0; i < n; i++) {\n    t.s += \"b\" + i;\n    t.on = !t.on;\n  }\n  return t.s;\n}\n"
+    ("function texts(n: i32): string {\n  const t: { s: string, on: boolean } = { s: \"a\", on: false };\n  for (let i: i32 = 0; i < n; ++i) {\n    t.s += \"b\" + i;\n    t.on = !t.on;\n  }\n  return t.s;\n}\n"
      ^ "function held(n: i32): i64 {\n  const xs: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: xs, k: n };\n  p.arr.push(7);\n  return p.arr.length;\n}\nprint_line(`${texts(3)} ${held(5)}`);\n")
     "texts {s, on} replaced\nheld {arr, k} replaced";
   scalar "in a loop, its group one binding: replaced"
-    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n" ^ written) "f {x} replaced";
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; ++i) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n" ^ written) "f {x} replaced";
   scalar "near miss: in a loop, its group two bindings (made again while a copy may hold the last)"
-    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n" ^ written) "";
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; ++i) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n" ^ written) "";
   scalar "near miss: the same two bindings outside a loop: replaced"
     (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n" ^ written) "f {x} replaced";
   guarded "an arrow reading `o.x` keeps o allocated; a literal inside an arrow is never replaced" (fun () ->
@@ -699,7 +699,7 @@ let () =
   scalar "a field's integer `+=`, its trap kept: replaced"
     "const o: { n: i32 } = { n: 2147483000 };\no.n += 1000;\nprint_line(`${o.n}`);\n" "_start {n} replaced";
   reset "a pass whose only allocation is a replaced literal: nothing to hand back" ~owner:"f"
-    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const o: { k: number } = { k: 1 };\n    t = t + o.k;\n  }\n")
+    (fn "  for (let i: i32 = 0; i < n; ++i) {\n    const o: { k: number } = { k: 1 };\n    t = t + o.k;\n  }\n")
     "kept";
   let v1 = "type V = { x: number, y: number };\n" in
   let adder = "function add(a: V, b: V): V {\n  return { x: a.x + b.x, y: a.y + b.y };\n}\n" in
@@ -726,7 +726,7 @@ let () =
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  a.x += 3;\n  print_line(`${add(a, a).x}`);\n")
     "{x, y} -> reference: a field written";
   values "near miss: a field stepped (`++`)"
-    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  a.y++;\n  print_line(`${add(a, a).x}`);\n")
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  ++a.y;\n  print_line(`${add(a, a).x}`);\n")
     "{x, y} -> reference: a field written";
   values "near miss: a field written only in a function never called"
     (v1 ^ adder ^ "function never(v: V): void {\n  v.x = 0;\n}\n" ^ main_of "  const a: V = { x: 1, y: 2 };\n  print_line(`${add(a, a).x}`);\n")
@@ -767,7 +767,7 @@ let () =
     "{x, y} -> value; its arrays hold objects: a use of its array rule 6 doesn't name";
   values "rule 6 near miss: a record of 16 slots, its array grown by pushes: inline"
     ("type S = { a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number, p: number };\n"
-     ^ main_of "  const ss: S[] = [];\n  for (let q: number = 0; q < 100; q++) {\n    ss.push({ a: q, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: q });\n  }\n  print_line(`${ss[99].p}`);\n")
+     ^ main_of "  const ss: S[] = [];\n  for (let q: number = 0; q < 100; ++q) {\n    ss.push({ a: q, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: q });\n  }\n  print_line(`${ss[99].p}`);\n")
     "{a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p} -> value";
   values "rule 6: a spread of one"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [...vs];\n  print_line(`${ws[0].x}`);\n")
@@ -781,10 +781,10 @@ let () =
   let owned_pin what text expected = guarded what (fun () -> same what (owned text) expected) in
   let rows = "type R = { n: i32, s: string };\n" in
   owned_pin "an owned array of records: its literal and its records held, its string not"
-    (rows ^ "function main(): void {\n  own const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  print_line(`${rs.length}`);\n}\nmain();\n")
+    (rows ^ "function main(): void {\n  own const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; ++i) rs.push({ n: i, s: `r${i}` });\n  print_line(`${rs.length}`);\n}\nmain();\n")
     "owner main own const rs\nowner-held main array literal\nowner-held main object literal\n";
   owned_pin "near miss: a Plain array: no owner, nothing held"
-    (rows ^ "function main(): void {\n  const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  print_line(`${rs.length}`);\n}\nmain();\n")
+    (rows ^ "function main(): void {\n  const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; ++i) rs.push({ n: i, s: `r${i}` });\n  print_line(`${rs.length}`);\n}\nmain();\n")
     "";
   owned_pin "an own parameter and an own result: handed over, held"
     (rows ^ "function made(i: i32): own R[] {\n  own const rs: R[] = [{ n: i, s: \"a\" }];\n  return rs;\n}\nfunction used(own rs: R[]): i64 {\n  return rs.length;\n}\nfunction main(): void {\n  own const got = made(1);\n  print_line(`${used(own got)}`);\n}\nmain();\n")

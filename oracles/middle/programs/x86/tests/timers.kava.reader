@@ -37,7 +37,7 @@ uses	29	{name="setTimeout", index=154, line=17, column=69, role=Read, code=Ordin
 uses	30	{name="ticks", index=159, line=19, column=5, role=Bound, code=Ordinary}
 uses	31	{name="id", index=164, line=20, column=7, role=Bound, code=Ordinary}
 uses	32	{name="setInterval", index=166, line=20, column=12, role=Read, code=Ordinary}
-uses	33	{name="ticks", index=172, line=21, column=3, role=Updated, code=Ordinary}
+uses	33	{name="ticks", index=173, line=21, column=5, role=Updated, code=Ordinary}
 uses	34	{name="print_line", index=175, line=22, column=3, role=Read, code=Ordinary}
 uses	35	{name="ticks", index=178, line=22, column=22, role=Read, code=Ordinary}
 uses	36	{name="ticks", index=184, line=23, column=7, role=Read, code=Ordinary}

@@ -3,5 +3,5 @@
 // after the lines before it, rather than dying of a signal.
 print_line("before");
 let a = [];
-for (let i = 0; i < 10000; i++) a = [a];
+for (let i = 0; i < 10000; ++i) a = [a];
 print_line(`${a.join("-").length}`);

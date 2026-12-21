@@ -8,7 +8,7 @@ body_wraps	0
 uses	5
 uses	0	{name="i", index=3, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="i", index=9, line=4, column=37, role=Read, code=Ordinary}
-uses	2	{name="i", index=13, line=4, column=60, role=Updated, code=Ordinary}
+uses	2	{name="i", index=14, line=4, column=62, role=Updated, code=Ordinary}
 uses	3	{name="print_line", index=16, line=4, column=65, role=Read, code=Ordinary}
 uses	4	{name="i", index=19, line=4, column=79, role=Read, code=Ordinary}
 constants	0

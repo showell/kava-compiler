@@ -15,7 +15,7 @@ function longCell(x     , size     )      {
 }
 
 let h      = 7;
-for (let i      = 0; i < 20; i++) h = mix(h, i);
+for (let i      = 0; i < 20; ++i) h = mix(h, i);
 print_line(`${h} ${wrapI32(4294967296 + 5)} ${wrapI32(2147483648)} ${wrapI32(-1.5)}`);
 const minusSeven      = -7;
 print_line(`${cell(-7, 2)} ${cell(7, 2)} ${divTrunc(minusSeven, 2)} ${longCell(-9007199254740991, 2)}`);

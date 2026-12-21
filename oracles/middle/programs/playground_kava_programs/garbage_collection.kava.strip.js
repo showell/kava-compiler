@@ -39,10 +39,10 @@ let made = 0;
 let sum = 0;
 let mostKept = 0;
 // SUPPORTS the C-form for, and ++
-for (let round = 1; round <= ROUNDS; round++) {
-  for (let i = 0; i < GARBAGE; i++) {
+for (let round = 1; round <= ROUNDS; ++round) {
+  for (let i = 0; i < GARBAGE; ++i) {
     const p = piece(round, i);
-    made++;
+    ++made;
     // SUPPORTS compound assignment, and calling a closure
     sum = (sum + p.weight()) % 1000003;
     // Every fifth piece joins the live set; the rest are garbage at once.

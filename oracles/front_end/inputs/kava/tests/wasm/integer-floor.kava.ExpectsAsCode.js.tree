@@ -58,9 +58,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	i
 a	25	2	Local	0	0
-a	25	3	15	35
+a	25	3	15	37
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	15	35
 n	12	body	Expression
 n	26	1	Assign
@@ -173,9 +173,9 @@ n	66	1	Update
 n	67	1	ToName
 a	68	1	i
 a	68	2	Local	0	0
-a	68	3	19	30
+a	68	3	19	32
 a	67	2	Increment
-a	67	3	Postfix
+a	67	3	Prefix
 a	67	4	19	30
 n	55	body	Expression
 n	69	1	Assign
@@ -463,9 +463,9 @@ n	179	1	Update
 n	180	1	ToName
 a	181	1	i
 a	181	2	Local	0	0
-a	181	3	25	29
+a	181	3	25	31
 a	180	2	Increment
-a	180	3	Postfix
+a	180	3	Prefix
 a	180	4	25	29
 n	168	body	Expression
 n	182	1	Assign
@@ -619,9 +619,9 @@ n	238	1	Update
 n	239	1	ToName
 a	240	1	i
 a	240	2	Local	0	0
-a	240	3	28	29
+a	240	3	28	31
 a	239	2	Increment
-a	239	3	Postfix
+a	239	3	Prefix
 a	239	4	28	29
 n	227	body	Expression
 n	241	1	Assign
@@ -733,9 +733,9 @@ n	282	1	Update
 n	283	1	ToName
 a	284	1	i
 a	284	2	Local	0	0
-a	284	3	31	29
+a	284	3	31	31
 a	283	2	Increment
-a	283	3	Postfix
+a	283	3	Prefix
 a	283	4	31	29
 n	271	body	Expression
 n	285	1	Assign
@@ -847,9 +847,9 @@ n	326	1	Update
 n	327	1	ToName
 a	328	1	i
 a	328	2	Local	0	0
-a	328	3	34	29
+a	328	3	34	31
 a	327	2	Increment
-a	327	3	Postfix
+a	327	3	Prefix
 a	327	4	34	29
 n	315	body	Expression
 n	329	1	Assign
@@ -948,9 +948,9 @@ n	364	1	Update
 n	365	1	ToName
 a	366	1	d
 a	366	2	Local	0	0
-a	366	3	36	29
+a	366	3	36	31
 a	365	2	Increment
-a	365	3	Postfix
+a	365	3	Prefix
 a	365	4	36	29
 n	353	body	BlockStatement
 n	367	1	Block
@@ -1315,9 +1315,9 @@ n	498	1	Update
 n	499	1	ToName
 a	500	1	i
 a	500	2	Local	0	0
-a	500	3	44	30
+a	500	3	44	32
 a	499	2	Increment
-a	499	3	Postfix
+a	499	3	Prefix
 a	499	4	44	30
 n	487	body	Expression
 n	501	1	Assign

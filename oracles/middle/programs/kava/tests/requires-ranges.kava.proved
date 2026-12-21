@@ -10,7 +10,7 @@ trap	6	33	9	Overflow	i64
 trap	7	34	12	Remainder	i64
 trap	8	43	23	Overflow	i64
 trap	9	47	12	Remainder	i64
-trap	10	51	31	Stepped(Increment, Postfix)	i64
+trap	10	51	31	Stepped(Increment, Prefix)	i64
 trap	11	51	71	Overflow	i64
 trap	12	51	50	Overflow	i64
 declared-fields	0

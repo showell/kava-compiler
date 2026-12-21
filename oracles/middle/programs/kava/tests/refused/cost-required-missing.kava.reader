@@ -50,8 +50,8 @@ uses	4	{name="t", index=20, line=3, column=7, role=Bound, code=Ordinary}
 uses	5	{name="i", index=29, line=4, column=12, role=Bound, code=Ordinary}
 uses	6	{name="i", index=35, line=4, column=24, role=Read, code=Ordinary}
 uses	7	{name="k", index=37, line=4, column=28, role=Read, code=Ordinary}
-uses	8	{name="i", index=39, line=4, column=31, role=Updated, code=Ordinary}
-uses	9	{name="t", index=42, line=4, column=36, role=Updated, code=Ordinary}
+uses	8	{name="i", index=40, line=4, column=33, role=Updated, code=Ordinary}
+uses	9	{name="t", index=43, line=4, column=38, role=Updated, code=Ordinary}
 uses	10	{name="t", index=46, line=5, column=10, role=Read, code=Ordinary}
 uses	11	{name="n", index=52, line=8, column=11, role=Bound, code=Ordinary}
 uses	12	{name="n", index=57, line=9, column=11, role=Read, code=Ordinary}
@@ -64,7 +64,7 @@ uses	18	{name="t", index=85, line=13, column=7, role=Bound, code=Ordinary}
 uses	19	{name="j", index=94, line=14, column=12, role=Bound, code=Ordinary}
 uses	20	{name="j", index=100, line=14, column=24, role=Read, code=Ordinary}
 uses	21	{name="n", index=102, line=14, column=28, role=Read, code=Ordinary}
-uses	22	{name="j", index=104, line=14, column=31, role=Updated, code=Ordinary}
+uses	22	{name="j", index=105, line=14, column=33, role=Updated, code=Ordinary}
 uses	23	{name="t", index=107, line=14, column=36, role=Updated, code=Ordinary}
 uses	24	{name="scan", index=109, line=14, column=41, role=Read, code=Ordinary}
 uses	25	{name="k", index=111, line=14, column=46, role=Read, code=Ordinary}

@@ -4,7 +4,7 @@
 // string counts), and a joined string joined again.
 function digits(n     )           {
   const parts           = [];
-  for (let i      = 0; i < n; i++) parts.push("" + i);
+  for (let i      = 0; i < n; ++i) parts.push("" + i);
   return parts;
 }
 

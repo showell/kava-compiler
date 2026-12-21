@@ -32,9 +32,9 @@ n	15	1	Update
 n	16	1	ToName
 a	17	1	i
 a	17	2	Local	0	0
-a	17	3	4	3
+a	17	3	4	5
 a	16	2	Increment
-a	16	3	Postfix
+a	16	3	Prefix
 a	16	4	4	3
 n	14	scoping	Unscoped
 a	14	capture	CapturesNothing

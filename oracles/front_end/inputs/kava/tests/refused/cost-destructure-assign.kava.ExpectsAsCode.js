@@ -11,7 +11,7 @@ function work(xs       , ys          )                             {
   let m;
   [m] = ys;
   let s      = 0;
-  for (const c of m) s++;
+  for (const c of m) ++s;
   return s + xs.length;
 }
 

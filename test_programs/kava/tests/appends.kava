@@ -9,7 +9,7 @@ function keep(own text) {
 }
 
 function grown(own start, n) {
-  for (let i = 0; i < n; i++) start = start + "xy";
+  for (let i = 0; i < n; ++i) start = start + "xy";
   return start;
 }
 
@@ -21,7 +21,7 @@ function main() {
   own let s = "";
   const seen = {};
   const counts = new Map();
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 300; ++i) {
     s = s + String.fromCharCode(97 + (i % 26));
     if (i % 50 === 0) {
       seen[s] = i;
@@ -45,7 +45,7 @@ function main() {
   const g = grown("ab", 3000);
   print_line(`${g.length} ${g.slice(0, 6)} ${g.slice(-4, g.length)}`);
   let sum = 0;
-  for (let i = 0; i < g.length; i++) sum = (sum + g.charCodeAt(i) * (i % 7)) % 1000003;
+  for (let i = 0; i < g.length; ++i) sum = (sum + g.charCodeAt(i) * (i % 7)) % 1000003;
   print_line(`${sum}`);
 }
 

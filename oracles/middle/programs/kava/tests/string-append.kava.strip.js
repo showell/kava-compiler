@@ -4,7 +4,7 @@
 // initializer's, so no appended value can unsettle it.
 function digits(n) {
   let s = "";
-  for (let i = 0; i < n; i++) s += i;
+  for (let i = 0; i < n; ++i) s += i;
   s += 1;
   return s;
 }

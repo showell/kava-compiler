@@ -13,7 +13,7 @@ uses	3	{name="got", index=10, line=3, column=7, role=Bound, code=Ordinary}
 uses	4	{name="i", index=17, line=4, column=12, role=Bound, code=Ordinary}
 uses	5	{name="i", index=21, line=4, column=19, role=Read, code=Ordinary}
 uses	6	{name="n", index=23, line=4, column=23, role=Read, code=Ordinary}
-uses	7	{name="i", index=25, line=4, column=26, role=Updated, code=Ordinary}
+uses	7	{name="i", index=26, line=4, column=28, role=Updated, code=Ordinary}
 uses	8	{name="got", index=29, line=5, column=5, role=Updated, code=Ordinary}
 uses	9	{name="m", index=31, line=5, column=12, role=Read, code=Ordinary}
 uses	10	{name="take", index=33, line=5, column=14, role=Field, code=Ordinary}

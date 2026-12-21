@@ -6,13 +6,13 @@
 // x86 check heap: 16 MB
 function makePad() {
   let s = "x";
-  for (let k = 0; k < 10; k++) s = s + s;
+  for (let k = 0; k < 10; ++k) s = s + s;
   return s;
 }
 
 function typedPad(i: i64): string {
   let s = "x";
-  for (let k: i64 = 0; k < 10; k++) s = s + s;
+  for (let k: i64 = 0; k < 10; ++k) s = s + s;
   return s + `${i}`;
 }
 
@@ -40,20 +40,20 @@ function dropDeep(x, depth) {
 
 function passed(pad) {
   let last = pad;
-  for (let i = 0; i < 20000; i++) last = second(pad + i, pad);
-  for (let i = 0; i < 20000; i++) last = dropDeep(pad + i, 2);
+  for (let i = 0; i < 20000; ++i) last = second(pad + i, pad);
+  for (let i = 0; i < 20000; ++i) last = dropDeep(pad + i, 2);
   return last;
 }
 
 function reassigned(pad) {
   let s = pad;
-  for (let i = 0; i < 20000; i++) s = pad + i;
+  for (let i = 0; i < 20000; ++i) s = pad + i;
   return s;
 }
 
 function compounded(pad) {
   let last = pad;
-  for (let i = 0; i < 20000; i++) {
+  for (let i = 0; i < 20000; ++i) {
     let t = pad;
     t += "y";
     last = t;
@@ -63,7 +63,7 @@ function compounded(pad) {
 
 function templated(pad) {
   let n = 0;
-  for (let i = 0; i < 20000; i++) {
+  for (let i = 0; i < 20000; ++i) {
     const t = `${pad}${i}`;
     n = t.length;
   }
@@ -72,13 +72,13 @@ function templated(pad) {
 
 function narrowed(pad) {
   let s = "";
-  for (let i = 0; i < 20000; i++) s = made(pad, i);
+  for (let i = 0; i < 20000; ++i) s = made(pad, i);
   return s;
 }
 
 function chosen(pad) {
   let last = pad;
-  for (let i = 0; i < 20000; i++) {
+  for (let i = 0; i < 20000; ++i) {
     const a = pad + i;
     const b = pad + "b";
     last = (i % 2 === 0 ? null : a) ?? b;
@@ -87,7 +87,7 @@ function chosen(pad) {
 }
 
 function found(pad, k) {
-  for (let j = 0; j < 1000; j++) {
+  for (let j = 0; j < 1000; ++j) {
     const t = pad + j;
     if (j === k) return t;
   }
@@ -96,7 +96,7 @@ function found(pad, k) {
 
 function early(pad) {
   let last = pad;
-  for (let i = 0; i < 20000; i++) last = found(pad, i % 3);
+  for (let i = 0; i < 20000; ++i) last = found(pad, i % 3);
   return last;
 }
 
@@ -107,15 +107,15 @@ function setShared(pad, i) {
 }
 
 function globals(pad) {
-  for (let i = 0; i < 20000; i++) setShared(pad, i);
-  for (let i = 0; i < 20000; i++) shared = typedPad(i) + "x";
+  for (let i = 0; i < 20000; ++i) setShared(pad, i);
+  for (let i = 0; i < 20000; ++i) shared = typedPad(i) + "x";
   return shared;
 }
 
 function nested(pad) {
   let s = pad;
   let t = pad;
-  for (let i = 0; i < 20000; i++) {
+  for (let i = 0; i < 20000; ++i) {
     s = pad + i;
     s += "x";
     t = s;
@@ -127,7 +127,7 @@ function nested(pad) {
 
 function skipped(pad) {
   let n = 0;
-  for (let i = 0; i < 20000; i++) {
+  for (let i = 0; i < 20000; ++i) {
     const t = pad + i;
     if (i % 3 === 0) continue;
     if (i === 19999) break;
@@ -138,7 +138,7 @@ function skipped(pad) {
 
 function deep(pad) {
   let last = pad;
-  for (let i = 0; i < 20000; i++) last = madeDeep(pad, i, 2);
+  for (let i = 0; i < 20000; ++i) last = madeDeep(pad, i, 2);
   return last;
 }
 

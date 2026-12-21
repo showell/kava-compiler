@@ -73,7 +73,7 @@ uses	33	{name="count", index=106, line=14, column=8, role=Bound, code=Ordinary}
 uses	34	{name="i", index=115, line=15, column=11, role=Bound, code=Ordinary}
 uses	35	{name="i", index=121, line=15, column=26, role=Read, code=Ordinary}
 uses	36	{name="count", index=123, line=15, column=30, role=Read, code=Ordinary}
-uses	37	{name="i", index=125, line=15, column=37, role=Updated, code=Ordinary}
+uses	37	{name="i", index=126, line=15, column=39, role=Updated, code=Ordinary}
 uses	38	{name="y0", index=130, line=16, column=9, role=Bound, code=Ordinary}
 uses	39	{name="top", index=134, line=16, column=22, role=Read, code=Ordinary}
 uses	40	{name="horizon", index=137, line=16, column=29, role=Read, code=Ordinary}

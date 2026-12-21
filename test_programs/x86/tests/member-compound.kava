@@ -50,7 +50,7 @@ for (const [colour, n] of [["red", 2], ["blue", 3], ["red", 5]]) totals[colour] 
 print_line(`${totals}`);
 
 const counter = { hits: 0 };
-for (let k = 0; k < 5; k++) counter.hits += k;
+for (let k = 0; k < 5; ++k) counter.hits += k;
 const hits = counter.hits;
 counter.hits += counter.hits;
 print_line(`${hits} ${counter.hits}`);

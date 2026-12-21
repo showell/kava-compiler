@@ -4,7 +4,7 @@
 // freed), the items still in place after, held to node.
 function filled(n: i32): number[] {
   const out: number[] = [];
-  for (let i: i32 = 0; i < n; i++) out.push(toNumber(i) + 0.25);
+  for (let i: i32 = 0; i < n; ++i) out.push(toNumber(i) + 0.25);
   return out;
 }
 const d: number[] = [1.5, -0, 2];
@@ -15,19 +15,19 @@ print_line(`${d.length} ${d[2]} ${d[3]}`);
 const g: number[] = filled(300);
 print_line(`${g.length} ${g[0]} ${g[3]} ${g[4]} ${g[5]} ${g[31]} ${g[32]} ${g[33]} ${g[299]}`);
 const w: i64[] = [];
-for (let i: i64 = 0; i < 260; i++) w.push(i * 1000000007);
+for (let i: i64 = 0; i < 260; ++i) w.push(i * 1000000007);
 print_line(`${w.length} ${w[0]} ${w[1]} ${w[3]} ${w[4]} ${w[5]} ${w[255]} ${w[256]} ${w[259]}`);
 w[259] = -9007199254740991;
 w[260] = 9007199254740991;
 print_line(`${w.length} ${w[259]} ${w[260]}`);
 const n: i32[] = [2147483647, -2147483648];
-for (let i: i32 = 0; i < 100; i++) n.push(i - 50);
+for (let i: i32 = 0; i < 100; ++i) n.push(i - 50);
 n[n.length - 1] = -1;
 print_line(`${n.length} ${n[0]} ${n[1]} ${n[2]} ${n[51]} ${n[101]}`);
 const b: boolean[] = [];
-for (let i: i32 = 0; i < 70; i++) b.push(i % 3 === 0);
+for (let i: i32 = 0; i < 70; ++i) b.push(i % 3 === 0);
 b[b.length] = true;
 print_line(`${b.length} ${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[69]} ${b[70]}`);
 let t: i32 = 0;
-for (const x of b) if (x) t++;
+for (const x of b) if (x) ++t;
 print_line(`${t}`);

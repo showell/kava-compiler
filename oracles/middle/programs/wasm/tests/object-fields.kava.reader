@@ -75,7 +75,7 @@ uses	67	{name="n", index=213, line=21, column=53, role=Field, code=Ordinary}
 uses	68	{name="total", index=218, line=22, column=5, role=Bound, code=Ordinary}
 uses	69	{name="i", index=225, line=23, column=10, role=Bound, code=Ordinary}
 uses	70	{name="i", index=229, line=23, column=17, role=Read, code=Ordinary}
-uses	71	{name="i", index=233, line=23, column=25, role=Updated, code=Ordinary}
+uses	71	{name="i", index=234, line=23, column=27, role=Updated, code=Ordinary}
 uses	72	{name="o", index=237, line=24, column=3, role=Read, code=Ordinary}
 uses	73	{name="n", index=239, line=24, column=5, role=FieldWritten, code=Ordinary}
 uses	74	{name="i", index=241, line=24, column=10, role=Read, code=Ordinary}
@@ -98,10 +98,10 @@ uses	90	{name="q", index=277, line=28, column=35, role=Field, code=Ordinary}
 uses	91	{name="counts", index=282, line=29, column=7, role=Bound, code=Ordinary}
 uses	92	{name="i", index=297, line=30, column=10, role=Bound, code=Ordinary}
 uses	93	{name="i", index=301, line=30, column=17, role=Read, code=Ordinary}
-uses	94	{name="i", index=305, line=30, column=26, role=Updated, code=Ordinary}
+uses	94	{name="i", index=306, line=30, column=28, role=Updated, code=Ordinary}
 uses	95	{name="i", index=311, line=31, column=7, role=Read, code=Ordinary}
-uses	96	{name="counts", index=317, line=31, column=20, role=Read, code=Ordinary}
-uses	97	{name="hits", index=319, line=31, column=27, role=FieldWritten, code=Ordinary}
+uses	96	{name="counts", index=318, line=31, column=22, role=Updated, code=Ordinary}
+uses	97	{name="hits", index=320, line=31, column=29, role=Field, code=Ordinary}
 uses	98	{name="counts", index=323, line=32, column=8, role=Read, code=Ordinary}
 uses	99	{name="misses", index=325, line=32, column=15, role=FieldWritten, code=Ordinary}
 uses	100	{name="print_line", index=330, line=34, column=1, role=Read, code=Ordinary}

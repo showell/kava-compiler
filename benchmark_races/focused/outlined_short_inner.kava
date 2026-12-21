@@ -13,8 +13,8 @@ const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0
 
 function main(rounds: i64): void {
   let sum: i64 = 0;
-  for (let r: i64 = 0; r < rounds; r++) {
-    for (let i: i64 = 0; i < 2; i++) sum = (sum + r * 3 + i) % 1000000007;
+  for (let r: i64 = 0; r < rounds; ++r) {
+    for (let i: i64 = 0; i < 2; ++i) sum = (sum + r * 3 + i) % 1000000007;
   }
   print_line("outlined_short_inner checksum: " + sum + " after " + rounds + " rounds");
 }

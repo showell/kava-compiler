@@ -3,7 +3,7 @@
 // `ys.length`.
 function difference(ys       )                             {
   let count      = 0;
-  for (let j      = 0; j < ys.length - 0; j++) count++;
+  for (let j      = 0; j < ys.length - 0; ++j) ++count;
   return count;
 }
 
@@ -14,7 +14,7 @@ function difference(ys       )                             {
 function sum(ys       )                             {
   let count      = 0;
   const k = 1 + ys.length;
-  for (let j      = 0; j < k; j++) count++;
+  for (let j      = 0; j < k; ++j) ++count;
   return count;
 }
 
@@ -24,7 +24,7 @@ function sum(ys       )                             {
 
 function bound(ys       )                             {
   let count      = 0;
-  for (let j      = 0; j < ys.length; j++) count++;
+  for (let j      = 0; j < ys.length; ++j) ++count;
   return count;
 }
 
@@ -34,7 +34,7 @@ function bound(ys       )                             {
 
 function scan(k     )                     {
   let count      = 0;
-  for (let j      = 0; j < k; j++) count++;
+  for (let j      = 0; j < k; ++j) ++count;
   return count;
 }
 

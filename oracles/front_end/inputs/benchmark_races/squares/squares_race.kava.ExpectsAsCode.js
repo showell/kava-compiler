@@ -11,7 +11,7 @@ function seeded_cells(size     , density     , seed     )                       
   const cells            = [];
   let draw      = seed;
   const cell_count      = size * size;
-  for (let i      = 0; i < cell_count; i++) {
+  for (let i      = 0; i < cell_count; ++i) {
     draw = (draw * 48271) % 2147483647;
     cells.push(draw % 100 < density);
   }
@@ -25,7 +25,7 @@ function seeded_cells(size     , density     , seed     )                       
 // seed `seed + k`.
 function race_line(maps     , size     , density     , seed     )                            {
   let total      = 0;
-  for (let k      = 0; k < maps; k++) total += count_squares(seeded_cells(size, density, seed + k), size);
+  for (let k      = 0; k < maps; ++k) total += count_squares(seeded_cells(size, density, seed + k), size);
   return maps + " maps of " + size + " by " + size + " at " + density + "% trees: " + total + " squares";
 }
 

@@ -2,7 +2,7 @@
 // through a is seen by the next trip's read through c, as before.
 function running(a: i64[]): void {
   const c: i64[] = a;
-  for (let i: i64 = 1; i < a.length; i++) {
+  for (let i: i64 = 1; i < a.length; ++i) {
     a[i] = c[i - 1] + c[i];
   }
 }

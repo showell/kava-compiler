@@ -27,7 +27,7 @@ function named(k: i32): string {
   }
   return out + "|";
 }
-for (let k: i32 = 0; k < 7; k++) print_line(`${k} ${named(k)}`);
+for (let k: i32 = 0; k < 7; ++k) print_line(`${k} ${named(k)}`);
 const word: string = "b";
 switch (word) {
   case "a":
@@ -53,10 +53,10 @@ switch (2) {
     print_line("matched 3");
 }
 let total: i32 = 0;
-for (let i: i32 = 0; i < 6; i++) {
+for (let i: i32 = 0; i < 6; ++i) {
   switch (i % 3) {
     case 0:
-      for (let j: i32 = 0; j < 10; j++) {
+      for (let j: i32 = 0; j < 10; ++j) {
         if (j === 2) continue;
         if (j > 4) break;
         total += j;

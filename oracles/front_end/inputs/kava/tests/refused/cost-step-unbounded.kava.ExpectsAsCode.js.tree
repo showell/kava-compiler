@@ -67,9 +67,9 @@ n	27	1	Update
 n	28	1	ToName
 a	29	1	t
 a	29	2	Local	1	2
-a	29	3	4	42
+a	29	3	4	44
 a	28	2	Increment
-a	28	3	Postfix
+a	28	3	Prefix
 a	28	4	4	42
 a	12	capture	CapturesNothing
 n	3	statements	Return

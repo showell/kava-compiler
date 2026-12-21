@@ -7,21 +7,21 @@
 // doesn't read it.
 function bounded(xs, flag, n) {
   let count = 0;
-  for (let k = 0; k < n; k++) {
-    if (k < xs.length && xs[k] && flag) count++;
+  for (let k = 0; k < n; ++k) {
+    if (k < xs.length && xs[k] && flag) ++count;
   }
   return count;
 }
 function between(lo, hi) {
   let left = 100;
-  for (let k = 0; k < 10; k++) {
-    if (lo <= k && k < hi && k !== 5) left--;
+  for (let k = 0; k < 10; ++k) {
+    if (lo <= k && k < hi && k !== 5) --left;
   }
   return left;
 }
 function trees(xs) {
   let n = 0;
-  for (let k = 0; k < xs.length; k++) if (xs[k]) n++;
+  for (let k = 0; k < xs.length; ++k) if (xs[k]) ++n;
   return n;
 }
 function odd(k) {
@@ -31,9 +31,9 @@ function kept(xs) {
   let called = 0;
   let next = 0;
   let twice = 0;
-  for (let k = 0; k < xs.length; k++) {
-    if (xs[k] && odd(k)) called++;
-    if (k + 1 < xs.length && xs[k + 1]) next++;
+  for (let k = 0; k < xs.length; ++k) {
+    if (xs[k] && odd(k)) ++called;
+    if (k + 1 < xs.length && xs[k + 1]) ++next;
     if (xs[k]) twice += 2;
   }
   return called * 10000 + next * 100 + twice;
@@ -47,15 +47,15 @@ console.log(`${kept(xs)}`);
 // is false: the branch-free read loads nothing of the array.
 function guarded(xs, flag, from, n) {
   let count = 0;
-  for (let k = from; k < from + n; k++) {
-    if (flag && xs[k]) count++;
+  for (let k = from; k < from + n; ++k) {
+    if (flag && xs[k]) ++count;
   }
   return count;
 }
 function positive(ys, flag, n) {
   let count = 0;
-  for (let k = 0; k < n; k++) {
-    if (flag && ys[k] > 0) count++;
+  for (let k = 0; k < n; ++k) {
+    if (flag && ys[k] > 0) ++count;
   }
   return count;
 }

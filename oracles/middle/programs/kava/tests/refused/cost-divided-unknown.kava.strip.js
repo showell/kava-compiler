@@ -4,7 +4,7 @@
 function halved(xs, k) {
   const half = Math.trunc((xs.length) / ( k));
   let s = 0;
-  for (let i = 0; i < half; i++) s += i;
+  for (let i = 0; i < half; ++i) s += i;
   return s;
 }
 

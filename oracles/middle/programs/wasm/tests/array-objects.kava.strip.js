@@ -17,12 +17,12 @@ function total(ps) {
 
 function shifted(ps, d) {
   const out = [];
-  for (let i = 0; i < ps.length; i++) out.push(moved(ps[i], d));
+  for (let i = 0; i < ps.length; ++i) out.push(moved(ps[i], d));
   return out;
 }
 
 const ps = [];
-for (let i = 0; i < 11; i++) ps.push(point(i, i * i));
+for (let i = 0; i < 11; ++i) ps.push(point(i, i * i));
 console.log(`${ps.length} ${ps[0].x} ${ps[10].y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);
@@ -36,7 +36,7 @@ const scene = { name: "s", points: pair, count: 2 };
 scene.points.push(point(5, 6));
 console.log(`${scene.points.length} ${scene.points[2].y} ${pair.length}`);
 let last = 0;
-for (let i = 0; i < scene.points.length; i++) {
+for (let i = 0; i < scene.points.length; ++i) {
   const p = scene.points[i];
   last = p.x;
 }

@@ -2,7 +2,7 @@
 // there, so the first that traps is node's. toI32's message names the pair
 // compared, a * 100000000 + b; it traps once a is 22 or more.
 const xs: i64[] = [];
-for (let i: i64 = 0; i < 40; i++) xs.push((i * 17) % 41);
+for (let i: i64 = 0; i < 40; ++i) xs.push((i * 17) % 41);
 print_line(`${xs.length}`);
 xs.sort((a, b) => (toI32(a * 100000000 + b) > -1 ? a - b : b - a));
 print_line("never printed");

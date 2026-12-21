@@ -65,7 +65,7 @@ output is node's, byte for byte, at 30 and 15,000 rounds.
 1. `add`'s rest parameter became an array parameter, `add(inout c, values: string[])`, called with `[...]`: Roc's `add = |checksum, texts|` takes a list (kava's LANGUAGE.md, "Exactly N parameters").
 2. `(WIDTH - 1) ** 2 * 2` became `(WIDTH - 1) * (WIDTH - 1) * 2`, as CityRace.roc computes the crow's distance.
 3. `anyDoctor ||= ...` and `allAdults &&= ...` became `x = x || ...` and `x = x && ...`, as Roc's `$any_doctor = $any_doctor or ...`.
-4. `merged.push(left[i++])` became `merged.push(left[i]); i++`, as Roc's merge.
+4. `merged.push(left[i++])` became `merged.push(left[i]); ++i`, as Roc's merge.
 5. `const eldest = []` is typed `string[]`; `String(agrees)` is a template, `${agrees}` (Roc's `"${agrees}"`).
 6. The eldest are printed through `laidOut`, as Roc's `shown_text(Items(...))`, not by `console.log` of an array.
 

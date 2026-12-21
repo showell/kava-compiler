@@ -16,7 +16,7 @@ function sumTo(n     )                                                         {
   let i = 0;
   while (i <= n)                                     {
     total += i;
-    i++;
+    ++i;
   }
   return total;
 }
@@ -50,7 +50,7 @@ function countEvens(xs          )                                {
   let evens = 0;
                      
   for (const x of xs)               {
-    if (x % 2 === 0) evens++;
+    if (x % 2 === 0) ++evens;
                  
   }
          

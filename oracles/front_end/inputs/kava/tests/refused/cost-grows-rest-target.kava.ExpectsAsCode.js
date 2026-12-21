@@ -3,7 +3,7 @@ function f(xs       )                             {
   const n0 = xs.length;
   const big        = [];
   let s      = 0; let zs = [];
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     s += 1;
     big.push(0);
     big.push(0);

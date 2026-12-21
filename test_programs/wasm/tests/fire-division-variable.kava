@@ -4,8 +4,8 @@
 // i64 one.
 function total(): i64 {
   let s: i64 = 0;
-  for (let w: i64 = 1; w < 100; w++) {
-    for (let n: i64 = 0; n < 100; n++) s = s + divTrunc(n * 37, w);
+  for (let w: i64 = 1; w < 100; ++w) {
+    for (let n: i64 = 0; n < 100; ++n) s = s + divTrunc(n * 37, w);
   }
   return s;
 }

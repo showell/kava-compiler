@@ -4,8 +4,8 @@
 // changes.
 function grid(rows     , width     )      {
   let sum      = 0;
-  for (let r      = 0; r < rows; r++) {
-    for (let c      = 0; c < width; c++) sum = sum + r * width + c;
+  for (let r      = 0; r < rows; ++r) {
+    for (let c      = 0; c < width; ++c) sum = sum + r * width + c;
   }
   return sum;
 }
@@ -14,18 +14,18 @@ function sevens(k     , n     )      {
   let j      = 0;
   while (j < n) {
     sum = sum + k * 7 + j;
-    j++;
+    ++j;
   }
   return sum;
 }
 function never(a     , b     , n     )      {
   let sum      = 0;
-  for (let i      = 0; i < n; i++) sum = sum + a * b + i;
+  for (let i      = 0; i < n; ++i) sum = sum + a * b + i;
   return sum;
 }
 function changing(a     , n     )      {
   let sum      = 0;
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     sum = sum + a * 3 + i;
     a = a + 1;
   }

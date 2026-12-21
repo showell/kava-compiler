@@ -10,7 +10,7 @@ function f(xs           , n     )      {
   for (;;) {
     while (j < n) {
       if (cells[a * b - j]) count = count + 1;
-      j++;
+      ++j;
     }
     a = 1125899906842624;
     cells = xs;
@@ -21,5 +21,5 @@ function f(xs           , n     )      {
   return count;
 }
 const cells            = [];
-for (let i      = 0; i < 1001; i++) cells.push(true);
+for (let i      = 0; i < 1001; ++i) cells.push(true);
 print_line(`${f(cells, 1)}`);

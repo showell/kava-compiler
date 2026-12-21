@@ -9,11 +9,11 @@ function f(xs: boolean[], ys: boolean[], n: i64): i64 {
   for (;;) {
     while (j < n) {
       if (cells[j]) count = count + 1;
-      j++;
+      ++j;
     }
     cells = ys;
     j = 0;
-    k++;
+    ++k;
     if (k > 2) break;
   }
   return count;

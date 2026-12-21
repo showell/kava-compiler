@@ -5,7 +5,7 @@
 function main(): void {
   let prev: string = "start";
   let bad: i64 = 0;
-  for (let i: i64 = 0; i < 3000; i++) {
+  for (let i: i64 = 0; i < 3000; ++i) {
     const p: string[] = ("x" + i + ",y").split(",");
     const q = "QQ" + prev;
     if (i > 0 && q !== "QQx" + (i - 1)) bad = bad + 1;

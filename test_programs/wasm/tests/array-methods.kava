@@ -37,7 +37,7 @@ function merged(left: number[], right: number[]): number[] {
 print_line(`${shown(merged([1, 2], [3, 4, 5]))} ${merged([], []).length}`);
 const walk: string[] = [];
 let answers: string = "";
-for (let i: i64 = 0; i < 20; i++) answers = answers + walk.unshift(`w${i}`) + " ";
+for (let i: i64 = 0; i < 20; ++i) answers = answers + walk.unshift(`w${i}`) + " ";
 print_line(`${answers} ${walk.join("")}`);
 const bits: boolean[] = [];
 bits.unshift(true);

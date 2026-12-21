@@ -4,9 +4,9 @@ const SIZE = 20000;
 
 function main() {
   own let s = "";
-  for (let i = 0; i < SIZE; i++) s = s + "ab";
+  for (let i = 0; i < SIZE; ++i) s = s + "ab";
   let sum = 0;
-  for (let i = 0; i < s.length; i++) sum = (sum * 31 + s.charCodeAt(i)) % 1000003;
+  for (let i = 0; i < s.length; ++i) sum = (sum * 31 + s.charCodeAt(i)) % 1000003;
   print_line(`${s.length} ${sum}`);
 }
 

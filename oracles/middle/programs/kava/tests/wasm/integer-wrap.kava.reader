@@ -59,14 +59,14 @@ uses	25	{name="quotients", index=192, line=19, column=30, role=Read, code=Ordina
 uses	26	{name="divFloor", index=196, line=19, column=48, role=Read, code=Ordinary}
 uses	27	{name="a", index=198, line=19, column=57, role=Read, code=Ordinary}
 uses	28	{name="b", index=200, line=19, column=60, role=Read, code=Ordinary}
-uses	29	{name="j", index=203, line=20, column=5, role=Updated, code=Ordinary}
-uses	30	{name="k", index=207, line=22, column=3, role=Updated, code=Ordinary}
+uses	29	{name="j", index=204, line=20, column=7, role=Updated, code=Ordinary}
+uses	30	{name="k", index=208, line=22, column=5, role=Updated, code=Ordinary}
 uses	31	{name="print_line", index=211, line=24, column=1, role=Read, code=Ordinary}
 uses	32	{name="quotients", index=213, line=24, column=12, role=Read, code=Ordinary}
 uses	33	{name="h", index=217, line=25, column=5, role=Bound, code=Ordinary}
 uses	34	{name="i", index=226, line=26, column=10, role=Bound, code=Ordinary}
 uses	35	{name="i", index=232, line=26, column=22, role=Read, code=Ordinary}
-uses	36	{name="i", index=236, line=26, column=32, role=Updated, code=Ordinary}
+uses	36	{name="i", index=237, line=26, column=34, role=Updated, code=Ordinary}
 uses	37	{name="h", index=239, line=26, column=37, role=Assigned, code=Ordinary}
 uses	38	{name="wrapI32", index=241, line=26, column=41, role=Read, code=Ordinary}
 uses	39	{name="toNumber", index=243, line=26, column=49, role=Read, code=Ordinary}

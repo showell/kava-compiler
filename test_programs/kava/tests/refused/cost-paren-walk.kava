@@ -9,7 +9,7 @@ size total(n) {
 }
 function scan(k: i64): i64 cost linear(k) {
   let t: i64 = 0;
-  for (let i: i64 = 0; i < k; i++) t++;
+  for (let i: i64 = 0; i < k; ++i) ++t;
   return t;
 }
 size scan(n) {

@@ -28,7 +28,7 @@ function kept(i: i64): Q {
 function main(): void {
   const qs: Q[] = [];
   let t: number = 0;
-  for (let i: i64 = 0; i < 1000; i++) {
+  for (let i: i64 = 0; i < 1000; ++i) {
     t = t + once(i);
     qs.push(kept(i));
   }

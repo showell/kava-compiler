@@ -127,9 +127,9 @@ n	52	1	Update
 n	53	1	ToName
 a	54	1	s
 a	54	2	Local	2	2
-a	54	3	14	25
+a	54	3	14	27
 a	53	2	Increment
-a	53	3	Postfix
+a	53	3	Prefix
 a	53	4	14	25
 a	48	capture	CapturesNothing
 a	48	at	14	16

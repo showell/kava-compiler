@@ -4,9 +4,9 @@ trap	0	12	19	Overflow	i64
 trap	1	12	23	Overflow	i64
 trap	2	12	16	Indexed	-
 trap	3	12	43	Overflow	i64
-trap	4	13	7	Stepped(Increment, Postfix)	i64
+trap	4	13	7	Stepped(Increment, Prefix)	i64
 trap	5	18	19	Overflow	i64
-trap	6	24	32	Stepped(Increment, Postfix)	i64
+trap	6	24	32	Stepped(Increment, Prefix)	i64
 declared-fields	0
 bindings	9
 binding	0	4	12	Items(boolean)

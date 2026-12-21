@@ -4,7 +4,7 @@
 // (map-churn.kava.wasm-pages).
 function main(): void {
   const m: Map<i64, i64> = new Map();
-  for (let i: i64 = 0; i < 100000; i++) {
+  for (let i: i64 = 0; i < 100000; ++i) {
     m.set(i, i);
     if (i >= 10) m.delete(i - 10);
   }

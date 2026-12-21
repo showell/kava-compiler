@@ -64,7 +64,7 @@ function main() {
   let v = { x: 1, y: 2, z: 3 };
   const seen = [];
   let sum = 0;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 4; ++i) {
     v = turn(v, u);
     const w = add(v, u);
     seen.push(w);

@@ -1,11 +1,11 @@
 kava-proved 1
 traps	8
-trap	0	9	42	Stepped(Increment, Postfix)	i64
+trap	0	9	42	Stepped(Increment, Prefix)	i64
 trap	1	10	14	Indexed	-
-trap	2	15	35	Stepped(Increment, Postfix)	i32
+trap	2	15	35	Stepped(Increment, Prefix)	i32
 trap	3	15	51	Kept	number
 trap	4	21	5	Stored	-
-trap	5	22	5	Stepped(Increment, Postfix)	i64
+trap	5	22	5	Stepped(Increment, Prefix)	i64
 trap	6	31	45	Indexed	-
 trap	7	31	58	Indexed	-
 declared-fields	0

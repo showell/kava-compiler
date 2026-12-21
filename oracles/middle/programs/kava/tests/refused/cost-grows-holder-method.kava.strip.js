@@ -5,7 +5,7 @@ function f(xs) {
   const n0 = xs.length;
   const h = [xs];
   let s = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     s += 1;
     if (xs.length < n0 * n0) h.slice(0, 1).push([0]);
   }

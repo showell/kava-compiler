@@ -86,7 +86,7 @@ function at(accounts, k) {
   let i = 0;
   for (const account of accounts) {
     if (i === k) return account;
-    i++;
+    ++i;
   }
   return new Account("none", 0);
 }

@@ -13,12 +13,12 @@ a.push(-2147483648);
 console.log(`${a} ${a.length} ${a[0] + a[3]} ${a[4] - 1}`);
 console.log(`${a.pop()} ${a.pop()} ${a.length} ${a[a.length - 1]}`);
 let total = 0;
-for (let i = 0; i < a.length; i++) total = total + a[i];
+for (let i = 0; i < a.length; ++i) total = total + a[i];
 console.log(`total ${total}`);
 
 // The edges of 32 bits, each read back and stepped past them.
 const e = [...edges];
-for (let i = 0; i < e.length; i++) e[i] = e[i];
+for (let i = 0; i < e.length; ++i) e[i] = e[i];
 console.log(`${e} ${e[0] - 1} ${e[6] + 1}`);
 let steps = [];
 for (const x of edges) steps.push(x + 1);
@@ -75,7 +75,7 @@ grown.push(0.5);
 grown.push(3);
 console.log(`${grown[2] * 2} ${grown[0] + grown[3]} ${grown.length}`);
 const pushed = [];
-for (let i = 0; i < 20; i++) pushed.push(i % 3 === 0 ? -i : i);
+for (let i = 0; i < 20; ++i) pushed.push(i % 3 === 0 ? -i : i);
 pushed.push("end");
 console.log(`${pushed.length} ${pushed[19]} ${pushed[20]} ${pushed.join(",")}`);
 

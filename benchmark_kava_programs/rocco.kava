@@ -156,7 +156,7 @@ type Draws = { numbers: number[], seed: i64 };
 function draws(seed: i64, count: i64): own Draws {
   let next: i64 = seed;
   own const numbers: number[] = [];
-  for (let k: i64 = 0; k < count; k++) {
+  for (let k: i64 = 0; k < count; ++k) {
     next = nextSeed(next);
     numbers.push(unitOf(next));
   }
@@ -173,7 +173,7 @@ function scene(nodes: i64, pointCount: i64): own Scene {
   own const spins: Rotation[] = [];
   own const axes: Vector[] = [];
   own const points: Vector[] = [];
-  for (let i: i64 = 0; i < nodes; i++) {
+  for (let i: i64 = 0; i < nodes; ++i) {
     own const drawn: Draws = draws(seed, 15);
     seed = drawn.seed;
     own const position: Vector = vectorAt(lent drawn.numbers, 0);
@@ -185,7 +185,7 @@ function scene(nodes: i64, pointCount: i64): own Scene {
     spins.push(rotationBetween(to, nudged));
     axes.push(vectorNormalize(vectorAt(lent drawn.numbers, 12)));
   }
-  for (let j: i64 = 0; j < pointCount; j++) {
+  for (let j: i64 = 0; j < pointCount; ++j) {
     own const drawn: Draws = draws(seed, 3);
     seed = drawn.seed;
     points.push(vectorAt(lent drawn.numbers, 0));
@@ -227,18 +227,18 @@ function movedPoint(lent world: Pose, lent point: Vector): own Vector {
 // lists, each the one reference to its list; the scene is only read.
 function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, nodes: i64, points: i64): number {
   let sum: number = 0;
-  for (let i: i64 = 0; i < nodes; i++) {
+  for (let i: i64 = 0; i < nodes; ++i) {
     locals[i] = turned(lent locals[i], lent given.spins[i]);
   }
   worlds[0] = copied(lent locals[0]);
-  for (let i: i64 = 1; i < nodes; i++) {
+  for (let i: i64 = 1; i < nodes; ++i) {
     worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
   }
-  for (let i: i64 = 0; i < nodes; i++) {
+  for (let i: i64 = 0; i < nodes; ++i) {
     own const turn: Rotation = worldTurn(lent worlds[i], lent given.axes[i]);
     sum = sum + turn.x + turn.y + turn.z + turn.w;
   }
-  for (let j: i64 = 0; j < points; j++) {
+  for (let j: i64 = 0; j < points; ++j) {
     own const moved: Vector = movedPoint(lent worlds[j % nodes], lent given.points[j]);
     sum = sum + moved.x + moved.y + moved.z;
   }
@@ -267,12 +267,12 @@ function main(): void {
   // locals' list, which its first frame's `set` copies.
   own const locals: Pose[] = [];
   own const worlds: Pose[] = [];
-  for (let i: i64 = 0; i < nodes; i++) {
+  for (let i: i64 = 0; i < nodes; ++i) {
     locals.push(copied(lent made.locals[i]));
     worlds.push(copied(lent made.locals[i]));
   }
   let sum: number = 0;
-  for (let r: i64 = 0; r < rounds; r++) {
+  for (let r: i64 = 0; r < rounds; ++r) {
     sum = sum + frame(inout locals, inout worlds, lent made, nodes, points);
   }
   // Truncated toward zero, as Roc's to_i64_wrap: far below 2^53 here.

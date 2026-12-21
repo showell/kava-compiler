@@ -6,17 +6,17 @@ function sum(items) {
   return t;
 }
 function has(items, wanted) {
-  for (let i = 0; i < items.length; i++) {
+  for (let i = 0; i < items.length; ++i) {
     if (items[i] === wanted) return true;
   }
   return false;
 }
 function filled(items, count) {
-  for (let i = 0; i < count; i++) items.push(i);
+  for (let i = 0; i < count; ++i) items.push(i);
   return items;
 }
 function scale(items, k) {
-  for (let i = 0; i < items.length; i++) items[i] = items[i] * k;
+  for (let i = 0; i < items.length; ++i) items[i] = items[i] * k;
   return items.length;
 }
 function main() {

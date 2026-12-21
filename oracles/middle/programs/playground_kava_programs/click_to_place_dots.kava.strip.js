@@ -10,11 +10,11 @@ let dots = [];
 function draw() {
   background(BACKGROUND);
   stroke(LINE_COLOR, 2);
-  for (let i = 1; i < dots.length; i++) {
+  for (let i = 1; i < dots.length; ++i) {
     line(dots[i - 1][0], dots[i - 1][1], dots[i][0], dots[i][1]);
   }
   noStroke();
-  for (let i = 0; i < dots.length; i++) {
+  for (let i = 0; i < dots.length; ++i) {
     fill(DOT_COLORS[i % DOT_COLORS.length]);
     circle(dots[i][0], dots[i][1], DOT_RADIUS);
   }

@@ -10,7 +10,7 @@ function pushed(a, x) {
 // Within the capacity and at its edge: the lengths answered as they grow.
 const grown = [];
 const lengths = [];
-for (let i = 0; i < 40; i++) lengths.push(pushed(grown, i * 3));
+for (let i = 0; i < 40; ++i) lengths.push(pushed(grown, i * 3));
 print_line(`${lengths.join(",")}`);
 print_line(`${grown.length} ${grown[0]} ${grown[17]} ${grown[39]}`);
 
@@ -25,7 +25,7 @@ print_line(`${pushed(mixed, { six: 6 })}`);
 print_line(`${pushed(mixed, 7)}`);
 print_line(`${mixed.length} ${mixed[4] * 2} ${1 / mixed[5] < 0} ${mixed[6]} ${mixed[7].six} ${mixed[8]}`);
 let total = 0;
-for (let i = 0; i < 4; i++) total += mixed[i];
+for (let i = 0; i < 4; ++i) total += mixed[i];
 print_line(`${total}`);
 
 // Doubles past 32 bits, NaN and the infinities into an integer array.
@@ -39,10 +39,10 @@ print_line(`${wide.length} ${wide[1] / 2} ${wide[2] !== wide[2]} ${wide[3] < -1e
 
 // Strings and arrays into an empty array, its items kept through growth.
 const words = [];
-for (let i = 0; i < 20; i++) pushed(words, "w" + i);
+for (let i = 0; i < 20; ++i) pushed(words, "w" + i);
 print_line(`${words.length} ${words[0]} ${words[19]} ${words.join("").length}`);
 const nested = [];
-for (let i = 0; i < 10; i++) pushed(nested, [i, i + 1]);
+for (let i = 0; i < 10; ++i) pushed(nested, [i, i + 1]);
 print_line(`${nested.length} ${nested[9][1]} ${nested[3].length}`);
 
 // A receiver that is no array, with its own `push`.
@@ -64,14 +64,14 @@ print_line(`${s.items.join(",")}`);
 // same fast path with the receiver's tag known.
 const whole = [];
 let answered = 0;
-for (let i = 0; i < 50; i++) answered += whole.push(i * 2);
+for (let i = 0; i < 50; ++i) answered += whole.push(i * 2);
 print_line(`${whole.length} ${answered} ${whole[49]}`);
 const halves = [1];
-for (let i = 0; i < 20; i++) halves.push(i / 2);
+for (let i = 0; i < 20; ++i) halves.push(i / 2);
 print_line(`${halves.length} ${halves[20] * 2} ${halves[3] * 2}`);
 
 // The answer used in an expression, and a push in a loop through a value.
 const values = [grown, words, mixed];
 let sum = 0;
-for (let i = 0; i < 30; i++) sum += pushed(values[i % 3], i);
+for (let i = 0; i < 30; ++i) sum += pushed(values[i % 3], i);
 print_line(`${sum} ${grown.length} ${words.length} ${mixed.length}`);

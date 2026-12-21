@@ -34,7 +34,7 @@ function meets(flag, x) {
 function carried(n) {
   let s = 0;
   let last = -1;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     s = s + i * i;
     last = i;
   }

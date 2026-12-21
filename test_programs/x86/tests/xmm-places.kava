@@ -26,7 +26,7 @@ function many(n) {
   let s = 2.75;
   let t = 1.75;
   let u = 0.625;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     a = a + b * 0.5;
     b = b + c - d * 0.25;
     c = c * 0.5 + e;
@@ -50,7 +50,7 @@ function many(n) {
 // folded into the operations.
 function dot(x, y) {
   let total = 0;
-  for (let i = 0; i < x.length; i++) total = total + x[i] * y[i];
+  for (let i = 0; i < x.length; ++i) total = total + x[i] * y[i];
   return total * 8;
 }
 
@@ -59,7 +59,7 @@ function mixed(x, y) {
   let s = 0;
   let t = 1000;
   let w = 0;
-  for (let i = 0; i < x.length; i++) {
+  for (let i = 0; i < x.length; ++i) {
     s = s + x[i];
     t = t - y[i];
     w = w + x[i] / 2;
@@ -72,14 +72,14 @@ function mixed(x, y) {
 // were.
 function leaf(v) {
   let acc = v;
-  for (let k = 0; k < 3; k++) acc = acc * 0.5 + 1.5;
+  for (let k = 0; k < 3; ++k) acc = acc * 0.5 + 1.5;
   return acc;
 }
 
 function across(n) {
   let s = 0.25;
   let t = 100.5;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const got = leaf(i * 0.5);
     s = s + got;
     t = t - got * 0.25;
@@ -100,10 +100,10 @@ function down(n, x) {
 function runtime(n) {
   const out = [];
   const m = new Map();
-  for (let k = 0; k < 10; k++) m.set(k, k * 1.5);
+  for (let k = 0; k < 10; ++k) m.set(k, k * 1.5);
   let s = 0.5;
   let text = "";
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     out.push(i * 2.5);
     s = s + m.get(i % 10);
     text = text + "x";
@@ -119,10 +119,10 @@ function callback(xs) {
   let t = 2.25;
   const ys = xs.map((v) => {
     let w = v * 0.5;
-    for (let k = 0; k < 2; k++) w = w + 0.25;
+    for (let k = 0; k < 2; ++k) w = w + 0.25;
     return w;
   });
-  for (let i = 0; i < ys.length; i++) {
+  for (let i = 0; i < ys.length; ++i) {
     s = s + ys[i];
     t = t * 0.5 + ys[i];
   }
@@ -135,7 +135,7 @@ function special(n) {
   let nan = 0 / 0;
   let negative = -0;
   let product = -1;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     nan = nan + 1;
     negative = negative * 1;
     product = product * 0;
@@ -151,7 +151,7 @@ function both(n) {
   let whole = 0;
   let half = 0.5;
   let sum = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     whole = (whole + i * 7) % 1000;
     half = half + (i % 3) * 0.5;
     sum = sum + whole + half;
@@ -162,7 +162,7 @@ function both(n) {
 print_line(`${many(0)} ${many(1)} ${many(40)}`);
 const xs = [];
 const ys = [];
-for (let i = 0; i < 50; i++) {
+for (let i = 0; i < 50; ++i) {
   xs.push((i % 7) * 0.5);
   ys.push((i % 5) * 0.25);
 }

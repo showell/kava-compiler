@@ -29,7 +29,7 @@ uses	7	{name="y", index=37, line=5, column=16, role=Bound, code=Ordinary}
 uses	8	{name="xs", index=39, line=5, column=21, role=Read, code=Ordinary}
 uses	9	{name="x", index=44, line=6, column=11, role=Read, code=Ordinary}
 uses	10	{name="y", index=46, line=6, column=15, role=Read, code=Ordinary}
-uses	11	{name="count", index=48, line=6, column=18, role=Updated, code=Ordinary}
+uses	11	{name="count", index=49, line=6, column=20, role=Updated, code=Ordinary}
 uses	12	{name="count", index=54, line=9, column=10, role=Read, code=Ordinary}
 uses	13	{name="n", index=60, line=12, column=12, role=Bound, code=Ordinary}
 uses	14	{name="Array", index=65, line=13, column=11, role=Read, code=Ordinary}

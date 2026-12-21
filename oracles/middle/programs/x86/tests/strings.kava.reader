@@ -20,7 +20,7 @@ uses	12	{name="print_line", index=72, line=8, column=1, role=Read, code=Ordinary
 uses	13	{name="s", index=84, line=10, column=5, role=Bound, code=Ordinary}
 uses	14	{name="i", index=91, line=11, column=10, role=Bound, code=Ordinary}
 uses	15	{name="i", index=95, line=11, column=17, role=Read, code=Ordinary}
-uses	16	{name="i", index=99, line=11, column=24, role=Updated, code=Ordinary}
+uses	16	{name="i", index=100, line=11, column=26, role=Updated, code=Ordinary}
 uses	17	{name="s", index=103, line=12, column=3, role=Updated, code=Ordinary}
 uses	18	{name="i", index=105, line=12, column=8, role=Read, code=Ordinary}
 uses	19	{name="print_line", index=110, line=14, column=1, role=Read, code=Ordinary}
@@ -60,7 +60,7 @@ uses	52	{name="pick", index=306, line=30, column=54, role=Read, code=Ordinary}
 uses	53	{name="mixed", index=316, line=31, column=5, role=Bound, code=Ordinary}
 uses	54	{name="i", index=323, line=32, column=10, role=Bound, code=Ordinary}
 uses	55	{name="i", index=327, line=32, column=17, role=Read, code=Ordinary}
-uses	56	{name="i", index=331, line=32, column=24, role=Updated, code=Ordinary}
+uses	56	{name="i", index=332, line=32, column=26, role=Updated, code=Ordinary}
 uses	57	{name="mixed", index=335, line=33, column=3, role=Assigned, code=Ordinary}
 uses	58	{name="mixed", index=337, line=33, column=11, role=Read, code=Ordinary}
 uses	59	{name="print_line", index=342, line=35, column=1, role=Read, code=Ordinary}

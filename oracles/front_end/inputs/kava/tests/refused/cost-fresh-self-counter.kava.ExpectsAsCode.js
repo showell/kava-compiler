@@ -7,7 +7,7 @@ function f(xs       )                                {
   }
   let t      = 0;
   for (const a of xs) {
-    for (let i      = 0; i < n; i++) t += i;
+    for (let i      = 0; i < n; ++i) t += i;
   }
   return t;
 }

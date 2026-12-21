@@ -36,7 +36,7 @@ uses	10	{name="j", index=47, line=7, column=14, role=Bound, code=Ordinary}
 uses	11	{name="j", index=53, line=7, column=26, role=Read, code=Ordinary}
 uses	12	{name="runs", index=55, line=7, column=30, role=Read, code=Ordinary}
 uses	13	{name="length", index=57, line=7, column=35, role=Field, code=Ordinary}
-uses	14	{name="j", index=59, line=7, column=43, role=Updated, code=Ordinary}
+uses	14	{name="j", index=60, line=7, column=45, role=Updated, code=Ordinary}
 uses	15	{name="total", index=62, line=7, column=48, role=Updated, code=Ordinary}
 uses	16	{name="runs", index=64, line=7, column=57, role=Read, code=Ordinary}
 uses	17	{name="j", index=66, line=7, column=62, role=Read, code=Ordinary}
@@ -47,7 +47,7 @@ uses	21	{name="xs", index=83, line=13, column=9, role=Bound, code=Ordinary}
 uses	22	{name="i", index=91, line=14, column=12, role=Bound, code=Ordinary}
 uses	23	{name="i", index=95, line=14, column=19, role=Read, code=Ordinary}
 uses	24	{name="n", index=97, line=14, column=23, role=Read, code=Ordinary}
-uses	25	{name="i", index=99, line=14, column=26, role=Updated, code=Ordinary}
+uses	25	{name="i", index=100, line=14, column=28, role=Updated, code=Ordinary}
 uses	26	{name="xs", index=102, line=14, column=31, role=Read, code=Ordinary}
 uses	27	{name="push", index=104, line=14, column=34, role=Field, code=Ordinary}
 uses	28	{name="xs", index=111, line=15, column=11, role=Read, code=Ordinary}

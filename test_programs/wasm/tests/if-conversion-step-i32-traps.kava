@@ -3,7 +3,7 @@
 function f(): void {
   const c: boolean = true;
   let x: i32 = 2147483647;
-  if (c) x++;
+  if (c) ++x;
   print_line(`${x}`);
 }
 f();

@@ -18,9 +18,9 @@ function debugging() {
   return DEBUG;
 }
 let evens = 0;
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 10; ++i) {
   const even = is_even(i);
-  if (even) evens++;
+  if (even) ++evens;
 }
 console.log(`${evens} ${is_even(4)} ${is_even(7)}`);
 console.log(`${choose(true, 1, 2)} ${choose(false, 1, 2)} ${choose(is_even(3), 5, 6)}`);

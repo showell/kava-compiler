@@ -14,7 +14,7 @@ uses	6	{name="i", index=19, line=7, column=10, role=Bound, code=Ordinary}
 uses	7	{name="i", index=23, line=7, column=17, role=Read, code=Ordinary}
 uses	8	{name="args", index=25, line=7, column=21, role=Read, code=Ordinary}
 uses	9	{name="length", index=27, line=7, column=26, role=Field, code=Ordinary}
-uses	10	{name="i", index=29, line=7, column=34, role=Updated, code=Ordinary}
+uses	10	{name="i", index=30, line=7, column=36, role=Updated, code=Ordinary}
 uses	11	{name="print_line", index=32, line=7, column=39, role=Read, code=Ordinary}
 uses	12	{name="args", index=35, line=7, column=53, role=Read, code=Ordinary}
 uses	13	{name="i", index=37, line=7, column=58, role=Read, code=Ordinary}
@@ -23,7 +23,7 @@ uses	15	{name="i", index=50, line=9, column=10, role=Bound, code=Ordinary}
 uses	16	{name="i", index=54, line=9, column=17, role=Read, code=Ordinary}
 uses	17	{name="args", index=56, line=9, column=21, role=Read, code=Ordinary}
 uses	18	{name="length", index=58, line=9, column=26, role=Field, code=Ordinary}
-uses	19	{name="i", index=60, line=9, column=34, role=Updated, code=Ordinary}
+uses	19	{name="i", index=61, line=9, column=36, role=Updated, code=Ordinary}
 uses	20	{name="total", index=63, line=9, column=39, role=Updated, code=Ordinary}
 uses	21	{name="Number", index=65, line=9, column=48, role=Read, code=Ordinary}
 uses	22	{name="args", index=67, line=9, column=55, role=Read, code=Ordinary}

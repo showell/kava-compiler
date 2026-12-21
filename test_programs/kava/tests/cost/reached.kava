@@ -6,7 +6,7 @@
 // now refuses: adversarial pass 13).
 function f(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) s += a();
+  for (let i: i64 = 0; i < xs.length; ++i) s += a();
   return s;
   function a(): i64 {
     return b();
@@ -30,7 +30,7 @@ function peek(p: i64[]): i64 {
 function g(a: i64[], b: i64[]): i64 cost linear(a.length) {
   const c = b;
   let s: i64 = 0;
-  for (let i: i64 = 0; i < a.length; i++) s += c.length + peek(b);
+  for (let i: i64 = 0; i < a.length; ++i) s += c.length + peek(b);
   return s;
 }
 
@@ -47,7 +47,7 @@ function h(xs: i64[]): i64 cost linear(xs.length) {
   const holder: i64[] = [1];
   let first = 0;
   let s: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) {
+  for (let i: i64 = 0; i < xs.length; ++i) {
     [first] = [xs[i]];
     s += holder[0] + note(0, [1]) + copy.length;
   }

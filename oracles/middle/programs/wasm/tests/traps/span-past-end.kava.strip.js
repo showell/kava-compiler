@@ -4,7 +4,7 @@
 // lowering that tests the span once before its loop must still come here.
 function span_sum(px, row, from, to) {
 	let sum = 0;
-	for (let x = from; x < to; x++) {
+	for (let x = from; x < to; ++x) {
 		const d = px[row + x];
 		console.log(`${d}`);
 		sum = sum + d;

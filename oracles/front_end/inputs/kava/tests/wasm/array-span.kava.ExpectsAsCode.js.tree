@@ -48,9 +48,9 @@ n	17	1	Update
 n	18	1	ToName
 a	19	1	x
 a	19	2	Local	0	0
-a	19	3	7	35
+a	19	3	7	37
 a	18	2	Increment
-a	18	3	Postfix
+a	18	3	Prefix
 a	18	4	7	35
 n	6	body	BlockStatement
 n	20	1	Block
@@ -234,9 +234,9 @@ n	84	1	Update
 n	85	1	ToName
 a	86	1	x
 a	86	2	Local	0	0
-a	86	3	18	35
+a	86	3	18	37
 a	85	2	Increment
-a	85	3	Postfix
+a	85	3	Prefix
 a	85	4	18	35
 n	73	body	Expression
 n	87	1	Assign
@@ -338,9 +338,9 @@ n	120	1	Update
 n	121	1	ToName
 a	122	1	x
 a	122	2	Local	0	0
-a	122	3	23	35
+a	122	3	23	37
 a	121	2	Increment
-a	121	3	Postfix
+a	121	3	Prefix
 a	121	4	23	35
 n	109	body	BlockStatement
 n	123	1	Block

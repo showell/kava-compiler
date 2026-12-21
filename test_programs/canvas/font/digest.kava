@@ -18,7 +18,7 @@ function digest_demo(): void {
 			points += 1;
 		}
 		colours += p.r + 3 * p.g + 7 * p.b + 11 * p.a + 13 * toNumber(p.add);
-		at++;
+		++at;
 		order += at * (toNumber(p.layer) + p.depth);
 	}
 	print_line(`${"polygons=" + polys.length + " points=" + points / 2 + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order) + " faults=" + font_faults()}`);

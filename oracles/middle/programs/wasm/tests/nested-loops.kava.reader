@@ -7,10 +7,10 @@ uses	45
 uses	0	{name="total", index=1, line=5, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=10, line=6, column=17, role=Bound, code=Ordinary}
 uses	2	{name="i", index=14, line=6, column=24, role=Read, code=Ordinary}
-uses	3	{name="i", index=18, line=6, column=32, role=Updated, code=Ordinary}
+uses	3	{name="i", index=19, line=6, column=34, role=Updated, code=Ordinary}
 uses	4	{name="j", index=25, line=7, column=12, role=Bound, code=Ordinary}
 uses	5	{name="j", index=29, line=7, column=19, role=Read, code=Ordinary}
-uses	6	{name="j", index=33, line=7, column=27, role=Updated, code=Ordinary}
+uses	6	{name="j", index=34, line=7, column=29, role=Updated, code=Ordinary}
 uses	7	{name="j", index=39, line=8, column=9, role=Read, code=Ordinary}
 uses	8	{name="i", index=41, line=8, column=15, role=Read, code=Ordinary}
 uses	9	{name="i", index=47, line=9, column=9, role=Read, code=Ordinary}
@@ -27,7 +27,7 @@ uses	19	{name="steps", index=91, line=16, column=5, role=Bound, code=Ordinary}
 uses	20	{name="k", index=97, line=17, column=8, role=Read, code=Ordinary}
 uses	21	{name="k", index=102, line=18, column=3, role=Assigned, code=Ordinary}
 uses	22	{name="k", index=104, line=18, column=7, role=Read, code=Ordinary}
-uses	23	{name="steps", index=110, line=19, column=3, role=Updated, code=Ordinary}
+uses	23	{name="steps", index=111, line=19, column=5, role=Updated, code=Ordinary}
 uses	24	{name="steps", index=115, line=20, column=7, role=Read, code=Ordinary}
 uses	25	{name="print_line", index=122, line=22, column=1, role=Read, code=Ordinary}
 uses	26	{name="k", index=125, line=22, column=15, role=Read, code=Ordinary}
@@ -40,7 +40,7 @@ uses	32	{name="d", index=153, line=27, column=15, role=Read, code=Ordinary}
 uses	33	{name="count", index=158, line=28, column=5, role=Bound, code=Ordinary}
 uses	34	{name="i", index=165, line=29, column=10, role=Bound, code=Ordinary}
 uses	35	{name="i", index=169, line=29, column=17, role=Read, code=Ordinary}
-uses	36	{name="i", index=173, line=29, column=25, role=Updated, code=Ordinary}
+uses	36	{name="i", index=174, line=29, column=27, role=Updated, code=Ordinary}
 uses	37	{name="i", index=179, line=30, column=7, role=Read, code=Ordinary}
 uses	38	{name="i", index=185, line=30, column=22, role=Read, code=Ordinary}
 uses	39	{name="i", index=195, line=31, column=7, role=Read, code=Ordinary}

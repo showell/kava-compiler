@@ -3,7 +3,7 @@
 function fib_remainder(n     , m        )         {
   let a         = 0;
   let b         = 1;
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     const sum         = (a + b) % m;
     a = b;
     b = sum;

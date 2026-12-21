@@ -97,7 +97,7 @@ function edge_setup(pts          )        {
 			ax = bx;
 			ay = s;
 		}
-		k++;
+		++k;
 	}
 	if (k >= 2) made = edge_push(    made, ax, ay, first_x, first_y);
 	return made;
@@ -147,11 +147,11 @@ function row_crossings(edges       , yc     ,       xs       ,       ws       ) 
 			while (at > 0 && xs[at - 1] > x) {
 				xs[at] = xs[at - 1];
 				ws[at] = ws[at - 1];
-				at--;
+				--at;
 			}
 			xs[at] = x;
 			ws[at] = w;
-			m++;
+			++m;
 		}
 	}
 	return m;
@@ -206,10 +206,10 @@ function span_fill(      px         , w     , h     , y     , from     , to     
 	const row      = y * w;
 	if (add !== 1 && alpha === 255) {
 		const solid        = pack(r, g, b, 255);
-		for (let x      = from; x < to; x++) px[row + x] = solid;
+		for (let x      = from; x < to; ++x) px[row + x] = solid;
 		return to - from;
 	}
-	for (let x      = from; x < to; x++) {
+	for (let x      = from; x < to; ++x) {
 		const d        = px[row + x];
 		const dr       = d & 255;
 		const dg       = (d >> 8) & 255;
@@ -259,11 +259,11 @@ function fill_polygon(p      , w     , h     ,       px         )      {
 	let filled      = 0;
 	    let xs        = [];
 	    let ws        = [];
-	for (let y      = y0; y < y1; y++) {
+	for (let y      = y0; y < y1; ++y) {
 		const m      = row_crossings(edges, y * RASTER_SUB + RASTER_HALF,       xs,       ws);
 		let winding      = 0;
 		let from      = 0;
-		for (let c      = 0; c < m; c++) {
+		for (let c      = 0; c < m; ++c) {
 			const x      = xs[c];
 			if (c > 0 && winding !== 0) {
 				// The span clipped to the row: `span_fill` requires it.
@@ -292,7 +292,7 @@ function raster(polys        , w     , h     ,       px         )      {
 function raster_black(w     , h     )              {
 	    let px          = [];
 	const black        = pack(0, 0, 0, 255);
-	for (let i      = 0; i < w * h; i++) px.push(black);
+	for (let i      = 0; i < w * h; ++i) px.push(black);
 	return px;
 }
 
@@ -331,7 +331,7 @@ function hex_digit(d     )         {
 function hex8(h     )         {
 	let s         = "";
 	let v      = h;
-	for (let k      = 0; k < 8; k++) {
+	for (let k      = 0; k < 8; ++k) {
 		s = hex_digit(v % 16) + s;
 		v = divTrunc(v, 16);
 	}
@@ -354,7 +354,7 @@ function hand_cases()           {
 	out.push(hashed("triangle", [unit_poly([0, 0, 8, 0, 0, 8], 255, 255, 255, 1, 0)], 16, 16));
 	out.push(hashed("shared edge", [unit_poly([0, 0, 8, 0, 0, 8], 100, 100, 100, 1, 1), unit_poly([8, 0, 8, 8, 0, 8], 100, 100, 100, 1, 1)], 16, 16));
 	const four         = [];
-	for (let k      = 0; k < 4; k++) {
+	for (let k      = 0; k < 4; ++k) {
 		four.push(unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 200, 100, 50, 0.5, 1));
 		const n         = k === 0 ? "once" : k === 1 ? "twice" : k === 2 ? "three times" : "four times";
 		out.push(hashed("additive " + n, four, 4, 4));

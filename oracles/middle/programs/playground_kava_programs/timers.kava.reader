@@ -13,7 +13,7 @@ uses	5	{name="print_line", index=28, line=7, column=18, role=Read, code=Ordinary
 uses	6	{name="n", index=37, line=8, column=5, role=Bound, code=Ordinary}
 uses	7	{name="every", index=42, line=9, column=7, role=Bound, code=Ordinary}
 uses	8	{name="setInterval", index=44, line=9, column=15, role=Read, code=Ordinary}
-uses	9	{name="n", index=50, line=10, column=3, role=Updated, code=Ordinary}
+uses	9	{name="n", index=51, line=10, column=5, role=Updated, code=Ordinary}
 uses	10	{name="print_line", index=53, line=11, column=3, role=Read, code=Ordinary}
 uses	11	{name="n", index=56, line=11, column=22, role=Read, code=Ordinary}
 uses	12	{name="n", index=62, line=12, column=7, role=Read, code=Ordinary}

@@ -4,7 +4,7 @@ function f(xs) {
   const keep = [[]];
   keep[0] = xs;
   let s = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     s += 1;
     if (xs.length < n0 * n0) for (const k of keep) k.push(0);
   }

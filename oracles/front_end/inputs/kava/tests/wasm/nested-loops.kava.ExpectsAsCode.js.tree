@@ -46,9 +46,9 @@ n	20	1	Update
 n	21	1	ToName
 a	22	1	i
 a	22	2	Local	0	0
-a	22	3	6	37
+a	22	3	6	39
 a	21	2	Increment
-a	21	3	Postfix
+a	21	3	Prefix
 a	21	4	6	37
 n	9	body	BlockStatement
 n	23	1	Block
@@ -84,9 +84,9 @@ n	37	1	Update
 n	38	1	ToName
 a	39	1	j
 a	39	2	Local	0	0
-a	39	3	7	32
+a	39	3	7	34
 a	38	2	Increment
-a	38	3	Postfix
+a	38	3	Prefix
 a	38	4	7	32
 n	26	body	BlockStatement
 n	40	1	Block
@@ -263,9 +263,9 @@ n	107	1	Update
 n	108	1	ToName
 a	109	1	steps
 a	109	2	Local	0	2
-a	109	3	19	3
+a	109	3	19	5
 a	108	2	Increment
-a	108	3	Postfix
+a	108	3	Prefix
 a	108	4	19	3
 n	98	statements	If
 n	110	1	Binary
@@ -408,9 +408,9 @@ n	166	1	Update
 n	167	1	ToName
 a	168	1	i
 a	168	2	Local	0	0
-a	168	3	29	30
+a	168	3	29	32
 a	167	2	Increment
-a	167	3	Postfix
+a	167	3	Prefix
 a	167	4	29	30
 n	155	body	BlockStatement
 n	169	1	Block

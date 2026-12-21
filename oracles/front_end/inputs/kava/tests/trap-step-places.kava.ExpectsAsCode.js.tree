@@ -23,10 +23,10 @@ n	12	1	ToMember
 n	13	1	Name
 a	14	1	c
 a	14	2	Local	0	0
-a	14	3	6	1
+a	14	3	6	3
 a	13	2	n
 a	12	2	Increment
-a	12	3	Postfix
+a	12	3	Prefix
 a	12	4	6	1
 n	1	statements	Expression
 n	15	1	Update
@@ -92,9 +92,9 @@ n	41	1	Update
 n	42	1	ToName
 a	43	1	count
 a	43	2	Local	1	1
-a	43	3	11	3
+a	43	3	11	5
 a	42	2	Decrement
-a	42	3	Postfix
+a	42	3	Prefix
 a	42	4	11	3
 a	39	capture	CapturesNothing
 a	39	form	Ordinary
@@ -129,10 +129,10 @@ n	54	1	ToMember
 n	55	1	Name
 a	56	1	c
 a	56	2	Local	0	0
-a	56	3	15	1
+a	56	3	15	3
 a	55	2	n
 a	54	2	Decrement
-a	54	3	Postfix
+a	54	3	Prefix
 a	54	4	15	1
 n	1	statements	Expression
 n	57	1	Call

@@ -6,8 +6,8 @@
 // facts.
 function trees(cells: boolean[], width: i64): i64 {
   let count: i64 = 0;
-  for (let i: i64 = 0; i < width; i++) {
-    if (cells[i]) count++;
+  for (let i: i64 = 0; i < width; ++i) {
+    if (cells[i]) ++count;
   }
   return count;
 }

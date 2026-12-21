@@ -45,7 +45,7 @@ uses	14	{name="j", index=74, line=13, column=25, role=Read, code=Ordinary}
 uses	15	{name="count", index=77, line=13, column=29, role=Assigned, code=Ordinary}
 uses	16	{name="count", index=79, line=13, column=37, role=Read, code=Ordinary}
 uses	17	{name="a", index=83, line=13, column=49, role=Read, code=Ordinary}
-uses	18	{name="j", index=87, line=14, column=7, role=Updated, code=Ordinary}
+uses	18	{name="j", index=88, line=14, column=9, role=Updated, code=Ordinary}
 uses	19	{name="a", index=91, line=16, column=5, role=Assigned, code=Ordinary}
 uses	20	{name="a", index=93, line=16, column=9, role=Read, code=Ordinary}
 uses	21	{name="cells", index=97, line=17, column=5, role=Assigned, code=Ordinary}

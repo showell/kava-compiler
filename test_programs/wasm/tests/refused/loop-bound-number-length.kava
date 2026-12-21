@@ -5,4 +5,4 @@
 // (wasm/roc/LowerLoops.roc) relies on to drop its step's range trap.
 type Sized = { length: number };
 const o: Sized = { length: 1e300 };
-for (let i: i64 = 9007199254740989; i < o.length; i++) print_line(`${i}`);
+for (let i: i64 = 9007199254740989; i < o.length; ++i) print_line(`${i}`);

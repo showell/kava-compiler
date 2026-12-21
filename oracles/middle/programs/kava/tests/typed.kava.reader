@@ -55,7 +55,7 @@ uses	2	{name="total", index=11, line=7, column=7, role=Bound, code=Ordinary}
 uses	3	{name="i", index=20, line=8, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=26, line=8, column=24, role=Read, code=Ordinary}
 uses	5	{name="n", index=28, line=8, column=29, role=Read, code=Ordinary}
-uses	6	{name="i", index=30, line=8, column=32, role=Updated, code=Ordinary}
+uses	6	{name="i", index=31, line=8, column=34, role=Updated, code=Ordinary}
 uses	7	{name="total", index=33, line=8, column=37, role=Updated, code=Ordinary}
 uses	8	{name="i", index=35, line=8, column=46, role=Read, code=Ordinary}
 uses	9	{name="total", index=38, line=9, column=10, role=Read, code=Ordinary}

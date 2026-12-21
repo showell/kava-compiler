@@ -7,7 +7,7 @@ setTimeout(() => console.log("half a second"), 500);
 setTimeout(() => console.log("a tenth of a second"), 100);
 let n = 0;
 const every = setInterval(() => {
-  n++;
+  ++n;
   console.log(`tick ${n}`);
   if (n === TICKS) clearInterval(every);
 }, TICK_MS);

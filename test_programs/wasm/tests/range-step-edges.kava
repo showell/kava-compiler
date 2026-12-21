@@ -11,6 +11,6 @@ function lowered(): void {
   print_line(`${j}`);
   print_line(`${n}`);
 }
-for (let i: i64 = 9007199254740989; i < 9007199254740991; i++) print_line(`${i}`);
-for (let i: i64 = -9007199254740989; i > -9007199254740991; i--) print_line(`${i}`);
+for (let i: i64 = 9007199254740989; i < 9007199254740991; ++i) print_line(`${i}`);
+for (let i: i64 = -9007199254740989; i > -9007199254740991; --i) print_line(`${i}`);
 lowered();

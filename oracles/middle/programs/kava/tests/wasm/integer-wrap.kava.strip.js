@@ -17,11 +17,11 @@ for (const a of tops) {
   let j = 0;
   for (const b of bottoms) {
     if (j === k) quotients = quotients + " " + Math.floor((a) / ( b));
-    j++;
+    ++j;
   }
-  k++;
+  ++k;
 }
 console.log(quotients);
 let h = 0;
-for (let i = 0; i < 1000; i++) h = (((h) * 31 + (i)) | 0);
+for (let i = 0; i < 1000; ++i) h = (((h) * 31 + (i)) | 0);
 console.log(`${h}`);

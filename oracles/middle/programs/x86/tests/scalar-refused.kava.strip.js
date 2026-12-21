@@ -21,7 +21,7 @@ console.log(`${added(2)}`);
 // Read by an index.
 function indexed(n) {
   const p = { x: n };
-  p["x"]++;
+  ++p["x"];
   return p["x"];
 }
 console.log(`${indexed(3)}`);
@@ -90,7 +90,7 @@ console.log(`${pushed(8)}`);
 function made_again(n) {
   let s = 0;
   let q = { x: -1 };
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const p = { x: i };
     if (i > 0) s += q.x;
     q = p;

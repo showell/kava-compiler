@@ -3,7 +3,7 @@
 // string's length, or a number.
 function total(r: { length: i64 }): i64 cost linear(r.length) {
   let s: i64 = 0;
-  for (let i: i64 = 0; i < r.length; i++) s += i;
+  for (let i: i64 = 0; i < r.length; ++i) s += i;
   return s;
 }
 

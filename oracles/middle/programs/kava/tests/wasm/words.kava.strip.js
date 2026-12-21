@@ -8,7 +8,7 @@
 // functions, which LaidOut keeps boxed.
 function filled(n) {
   const out = [];
-  for (let i = 0; i < n; i++) out.push(i * i - 7);
+  for (let i = 0; i < n; ++i) out.push(i * i - 7);
   return out;
 }
 function total(xs) {
@@ -32,7 +32,7 @@ function main() {
   grown[40] = 5;
   console.log(`${grown.length} ${grown[40]}`);
   let counted = 0;
-  for (let i = 0; i < grown.length; i++) counted = counted + grown[i] % 7;
+  for (let i = 0; i < grown.length; ++i) counted = counted + grown[i] % 7;
   console.log(`${counted}`);
   const small = [3, -4];
   small[1] = small[0] * 10;

@@ -877,9 +877,9 @@ n	339	1	Update
 n	340	1	ToName
 a	341	1	k
 a	341	2	Local	1	3
-a	341	3	87	5
+a	341	3	87	7
 a	340	2	Increment
-a	340	3	Postfix
+a	340	3	Prefix
 a	340	4	87	5
 n	327	scoping	Unscoped
 a	327	capture	CapturesNothing
@@ -964,9 +964,9 @@ n	372	1	Update
 n	373	1	ToName
 a	374	1	k
 a	374	2	Local	1	3
-a	374	3	96	5
+a	374	3	96	7
 a	373	2	Increment
-a	373	3	Postfix
+a	373	3	Prefix
 a	373	4	96	5
 n	360	scoping	Unscoped
 a	360	capture	CapturesNothing

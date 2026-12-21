@@ -4,7 +4,7 @@
 // is its last statement; each answer printed after its loop.
 function skips(a: i64[]): i64 {
   let t: i64 = 0;
-  for (let i: i64 = 0; i < a.length; i++) {
+  for (let i: i64 = 0; i < a.length; ++i) {
     if (a[i] === 2) continue;
     if (a[i] > 4) break;
     t = t + a[i];
@@ -13,8 +13,8 @@ function skips(a: i64[]): i64 {
 }
 function rows(a: i64[]): i64 {
   let t: i64 = 0;
-  outer: for (let j: i64 = 0; j < 3; j++) {
-    for (let i: i64 = 0; i < a.length; i++) {
+  outer: for (let j: i64 = 0; j < 3; ++j) {
+    for (let i: i64 = 0; i < a.length; ++i) {
       if (a[i] === j + 3) break outer;
       t = t + a[i] + j;
     }

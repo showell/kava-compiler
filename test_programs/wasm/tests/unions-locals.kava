@@ -37,13 +37,13 @@ function isOrigin(): boolean {
 
 function main(): void {
   let sum: i64 = 0;
-  for (let i: i64 = 0; i < 6; i++) {
+  for (let i: i64 = 0; i < 6; ++i) {
     const k = fitted(i);
     sum = sum + lengthOf(k);
     if (k.tag !== "Prefix") print_line(`none at ${i}`);
   }
   let kept: Fit = { tag: "NoRoom" };
-  for (let i: i64 = 0; i < 5; i++) {
+  for (let i: i64 = 0; i < 5; ++i) {
     if (i > 2) kept = { tag: "Prefix", len: i * 10 };
   }
   print_line(`${sum} ${lengthOf(kept)} ${kept.tag === "Prefix" ? kept.len : 0}`);
@@ -52,7 +52,7 @@ function main(): void {
   let e: End = { tag: "Empty" };
   let spaces: i64 = 0;
   const text = "ab  CD e";
-  for (let i: i64 = 0; i < text.length; i++) {
+  for (let i: i64 = 0; i < text.length; ++i) {
     const byte = toI32(text.charCodeAt(i));
     if (e.tag === "Space" && byte === 32) spaces = spaces + 1;
     e = after(e, byte);

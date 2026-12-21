@@ -19,7 +19,7 @@ console.log(`${shrinking({ n: 9 })}`);
 function closures(o) {
   const n = o.n;
   const made = [];
-  for (let i = 0; i < n; i++) made.push(() => i * 2);
+  for (let i = 0; i < n; ++i) made.push(() => i * 2);
   let total = 0;
   for (const f of made) total = total + f();
   return total;
@@ -39,7 +39,7 @@ console.log(`${walked({ scale: 3, items: [1, 2, 3] })}`);
 // a number.
 function counted(n) {
   let total = 0;
-  for (let i = 0; i < n; i++) total = total + i;
+  for (let i = 0; i < n; ++i) total = total + i;
   return total;
 }
 console.log(`${counted(10)}`);
@@ -48,7 +48,7 @@ console.log(`${counted(10)}`);
 function named(o) {
   const label = o.label;
   const out = [];
-  for (let i = 0; i < 3; i++) out.push(label);
+  for (let i = 0; i < 3; ++i) out.push(label);
   return out.join(",");
 }
 console.log(`${named({ label: "x" })}`);

@@ -28,13 +28,13 @@ function at(ps, k) {
   let i = 0;
   for (const p of ps) {
     if (i === k) return p;
-    i++;
+    ++i;
   }
   return { x: 0, y: 0 };
 }
 
 const ps = [];
-for (let i = 0; i < 11; i++) ps.push(point((i), (i * i)));
+for (let i = 0; i < 11; ++i) ps.push(point((i), (i * i)));
 console.log(`${ps.length} ${at(ps, 0).x} ${at(ps, 10).y} ${total(ps)}`);
 ps[3] = point(-1, -2);
 ps[ps.length] = point(100, 200);

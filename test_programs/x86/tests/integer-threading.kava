@@ -63,7 +63,7 @@ function near(ops) {
 function landed(xs, flags) {
   let first = 0;
   let second = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     const x = xs[i];
     if (flags[i] ? x === 7 : x === 1) first = first + 1;
     else if (x === 1) second = second + 1;
@@ -74,9 +74,9 @@ function landed(xs, flags) {
 function main() {
   let accepted = 0;
   let total = 0;
-  for (let program = 0; program < 256; program++) {
+  for (let program = 0; program < 256; ++program) {
     const ops = [(program >> 6) & 3, (program >> 4) & 3, (program >> 2) & 3, program & 3];
-    for (let input = 0; input < 4; input++) {
+    for (let input = 0; input < 4; ++input) {
       const run = machine(ops, input);
       if (run === 4) accepted = accepted + 1;
       total = total + run;

@@ -127,7 +127,7 @@ uses	42	{name="i", index=167, line=19, column=12, role=Bound, code=Ordinary}
 uses	43	{name="i", index=173, line=19, column=24, role=Read, code=Ordinary}
 uses	44	{name="cells", index=175, line=19, column=28, role=Read, code=Ordinary}
 uses	45	{name="length", index=177, line=19, column=34, role=Field, code=Ordinary}
-uses	46	{name="i", index=179, line=19, column=42, role=Updated, code=Ordinary}
+uses	46	{name="i", index=180, line=19, column=44, role=Updated, code=Ordinary}
 uses	47	{name="cells", index=185, line=20, column=9, role=Read, code=Ordinary}
 uses	48	{name="i", index=187, line=20, column=15, role=Read, code=Ordinary}
 uses	49	{name="row", index=192, line=21, column=13, role=Bound, code=Ordinary}
@@ -141,7 +141,7 @@ uses	56	{name="right", index=215, line=23, column=16, role=Bound, code=Ordinary}
 uses	57	{name="left", index=219, line=23, column=29, role=Read, code=Ordinary}
 uses	58	{name="right", index=223, line=23, column=39, role=Read, code=Ordinary}
 uses	59	{name="width", index=225, line=23, column=47, role=Read, code=Ordinary}
-uses	60	{name="right", index=227, line=23, column=54, role=Updated, code=Ordinary}
+uses	60	{name="right", index=228, line=23, column=56, role=Updated, code=Ordinary}
 uses	61	{name="side", index=232, line=24, column=15, role=Bound, code=Ordinary}
 uses	62	{name="right", index=236, line=24, column=27, role=Read, code=Ordinary}
 uses	63	{name="left", index=238, line=24, column=35, role=Read, code=Ordinary}
@@ -164,7 +164,7 @@ uses	79	{name="cells", index=284, line=28, column=46, role=Read, code=Ordinary}
 uses	80	{name="bottom_left", index=286, line=28, column=52, role=Read, code=Ordinary}
 uses	81	{name="cells", index=289, line=28, column=68, role=Read, code=Ordinary}
 uses	82	{name="bottom_right", index=291, line=28, column=74, role=Read, code=Ordinary}
-uses	83	{name="count", index=294, line=28, column=89, role=Updated, code=Ordinary}
+uses	83	{name="count", index=295, line=28, column=91, role=Updated, code=Ordinary}
 uses	84	{name="count", index=302, line=33, column=10, role=Read, code=Ordinary}
 uses	85	{name="map", index=306, line=35, column=7, role=Bound, code=Ordinary}
 uses	86	{name="print_line", index=332, line=36, column=1, role=Read, code=Ordinary}

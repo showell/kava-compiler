@@ -1,5 +1,5 @@
 // A field's `--` below i32's range traps; at the edge it fits.
 const c: { n: i32 } = { n: -2147483647 };
-c.n--;
+--c.n;
 print_line(`${c.n}`);
-c.n--;
+--c.n;

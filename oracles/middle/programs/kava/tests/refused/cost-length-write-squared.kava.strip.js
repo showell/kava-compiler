@@ -2,7 +2,7 @@
 function main(xs, k, rs) {
   let c = 0;
   rs.length = xs.length * xs.length;
-  for (const x of xs) c++;
+  for (const x of xs) ++c;
   return c;
 }
 

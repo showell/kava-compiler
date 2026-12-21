@@ -6,7 +6,7 @@ function heads(words          )                                {
   let t      = 0;
   for (const w of words) {
     const [[b] = [words.length]] = [w];
-    t++;
+    ++t;
   }
   return t;
 }

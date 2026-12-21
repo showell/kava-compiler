@@ -1,7 +1,7 @@
 kava-proved 1
 traps	6
 trap	0	11	12	Overflow	i64
-trap	1	16	40	Stepped(Increment, Postfix)	i32
+trap	1	16	40	Stepped(Increment, Prefix)	i32
 trap	2	17	3	Compound("+=")	i32
 trap	3	23	25	Powered	i32
 trap	4	27	23	Overflow	i64

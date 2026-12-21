@@ -13,7 +13,7 @@ function next(n     )      {
 
 const words           = ["a", "b", "c"];
 let seen      = 0;
-for (let i      = 0; i < words.length; i++) {
+for (let i      = 0; i < words.length; ++i) {
   seen += 1;
 }
 print_line(`${seen}`);

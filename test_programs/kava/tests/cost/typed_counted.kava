@@ -5,14 +5,14 @@
 function window_sums(xs: number[], runs: number[]): number cost linear(xs.length) {
   let total: number = 0;
   for (const x of xs) {
-    for (let j: i64 = 0; j < 8; j++) total += runs[j] * x;
+    for (let j: i64 = 0; j < 8; ++j) total += runs[j] * x;
   }
   return total;
 }
 
 size window_sums(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(1);
+  for (let i = 0; i < n; ++i) xs.push(1);
   return [xs, [1, 2, 3, 4, 5, 6, 7, 8]];
 }
 

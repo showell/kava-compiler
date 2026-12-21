@@ -5,7 +5,7 @@ function main(grid) {
     const h = [];
     h.push(row);
     for (const r of h)
-    for (const c of r) t++;
+    for (const c of r) ++t;
   }
   return t;
 }

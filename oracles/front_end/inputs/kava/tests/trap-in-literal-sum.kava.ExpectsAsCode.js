@@ -5,7 +5,7 @@
 // `*` in the same place, wrote its check twice but ran.
 function evens(n     )      {
   let picked      = 0;
-  for (let i      = 0; i < n; i++) picked = picked + (i % 2 === 0 ? 1 : 0);
+  for (let i      = 0; i < n; ++i) picked = picked + (i % 2 === 0 ? 1 : 0);
   return picked;
 }
 function doubled(i     )      {

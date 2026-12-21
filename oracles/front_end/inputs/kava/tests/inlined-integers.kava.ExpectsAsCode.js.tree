@@ -283,9 +283,9 @@ n	105	1	Update
 n	106	1	ToName
 a	107	1	i
 a	107	2	Local	0	0
-a	107	3	29	31
+a	107	3	29	33
 a	106	2	Increment
-a	106	3	Postfix
+a	106	3	Prefix
 a	106	4	29	31
 n	94	body	Expression
 n	108	1	Assign
@@ -414,9 +414,9 @@ n	154	1	Update
 n	155	1	ToName
 a	156	1	i
 a	156	2	Local	0	0
-a	156	3	39	31
+a	156	3	39	33
 a	155	2	Increment
-a	155	3	Postfix
+a	155	3	Prefix
 a	155	4	39	31
 n	143	body	Expression
 n	157	1	Assign
@@ -551,9 +551,9 @@ n	204	1	Update
 n	205	1	ToName
 a	206	1	i
 a	206	2	Local	0	0
-a	206	3	50	31
+a	206	3	50	33
 a	205	2	Increment
-a	205	3	Postfix
+a	205	3	Prefix
 a	205	4	50	31
 n	193	body	Expression
 n	207	1	Assign
@@ -664,9 +664,9 @@ n	246	1	Update
 n	247	1	ToName
 a	248	1	i
 a	248	2	Local	0	0
-a	248	3	60	31
+a	248	3	60	33
 a	247	2	Increment
-a	247	3	Postfix
+a	247	3	Prefix
 a	247	4	60	31
 n	235	body	Expression
 n	249	1	Assign

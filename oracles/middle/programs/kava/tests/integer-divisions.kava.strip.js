@@ -71,7 +71,7 @@ row32(least, most);
 
 // A literal divisor, the dividend of either sign.
 let walked = 0;
-for (let i = -9; i < 10; i++) {
+for (let i = -9; i < 10; ++i) {
   walked = walked * 3 + i % 4 + Math.trunc((i) / ( 4)) * 5 + Math.floor((i) / ( -4)) * 7;
 }
 console.log(`${walked}`);

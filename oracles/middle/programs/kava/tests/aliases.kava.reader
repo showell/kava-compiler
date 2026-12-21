@@ -110,7 +110,7 @@ uses	37	{name="first", index=211, line=32, column=21, role=Assigned, code=Ordina
 uses	38	{name="p", index=213, line=32, column=29, role=Read, code=Ordinary}
 uses	39	{name="last", index=215, line=33, column=5, role=Assigned, code=Ordinary}
 uses	40	{name="p", index=217, line=33, column=12, role=Read, code=Ordinary}
-uses	41	{name="seen", index=219, line=34, column=5, role=Updated, code=Ordinary}
+uses	41	{name="seen", index=220, line=34, column=7, role=Updated, code=Ordinary}
 uses	42	{name="first", index=227, line=36, column=18, role=Read, code=Ordinary}
 uses	43	{name="last", index=231, line=36, column=29, role=Read, code=Ordinary}
 uses	44	{name="counted", index=236, line=39, column=10, role=Bound, code=Ordinary}
@@ -118,7 +118,7 @@ uses	45	{name="path", index=238, line=39, column=18, role=Bound, code=Ordinary}
 uses	46	{name="n", index=246, line=40, column=7, role=Bound, code=Ordinary}
 uses	47	{name="p", index=255, line=41, column=14, role=Bound, code=Ordinary}
 uses	48	{name="path", index=257, line=41, column=19, role=Read, code=Ordinary}
-uses	49	{name="n", index=259, line=41, column=25, role=Updated, code=Ordinary}
+uses	49	{name="n", index=260, line=41, column=27, role=Updated, code=Ordinary}
 uses	50	{name="n", index=263, line=42, column=10, role=Read, code=Ordinary}
 uses	51	{name="steps", index=267, line=45, column=7, role=Bound, code=Ordinary}
 uses	52	{name="path", index=307, line=46, column=7, role=Bound, code=Ordinary}

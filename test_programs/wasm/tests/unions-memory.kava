@@ -18,7 +18,7 @@ function stepped(pen: Pen, n: i64): Pen {
 function main(): void {
   let pen: Pen = { x: 0, last: { tag: "NoRoom" } };
   let held: i64 = 0;
-  for (let round: i64 = 0; round < 1000000; round++) {
+  for (let round: i64 = 0; round < 1000000; ++round) {
     pen = stepped(pen, round);
     const fits: Fit[] = [fitted(round), fitted(round + 1)];
     for (const f of fits) {

@@ -105,15 +105,15 @@ let () =
   same "the same, 3 items, unrolled: no guard in any copy"
     (guards "function main(): i64 { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); return t; }\nprint_line(`${main()}`);") "0";
   same "a divisor in a counted loop: guarded (main itself and its inlined copy in _start)"
-    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + 100 % d; return t; }\nprint_line(`${main()}`);") "2";
+    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; ++d) t = t + 100 % d; return t; }\nprint_line(`${main()}`);") "2";
   same "an inlined constant parameter as the divisor: no guard in the copies (q itself, lowered alone, keeps its 1)"
-    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(x, 7); return t; }\nprint_line(`${main()}`);") "1";
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; ++x) t = t + q(x, 7); return t; }\nprint_line(`${main()}`);") "1";
   same "near miss: the same called with a variable: guarded in q itself, main's copy and _start's"
-    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(9, x); return t; }\nprint_line(`${main()}`);") "3";
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): i64 { let t: i64 = 0; for (let x: i64 = 1; x < 9; ++x) t = t + q(9, x); return t; }\nprint_line(`${main()}`);") "3";
   same "a top-level constant as the divisor (Constant_bindings): no guard"
-    (guards "const M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; return t; }\nprint_line(`${main()}`);") "0";
+    (guards "const M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; ++d) t = t + d % M; return t; }\nprint_line(`${main()}`);") "0";
   same "near miss: a top-level let as the divisor: guarded (main and its copy in _start)"
-    (guards "let M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; return t; }\nprint_line(`${main()}`);") "2";
+    (guards "let M: i64 = 7;\nfunction main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; ++d) t = t + d % M; return t; }\nprint_line(`${main()}`);") "2";
   same "a literal divisor: no guard"
-    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % 7; return t; }\nprint_line(`${main()}`);") "0";
+    (guards "function main(): i64 { let t: i64 = 0; for (let d: i64 = 1; d < 9; ++d) t = t + d % 7; return t; }\nprint_line(`${main()}`);") "0";
   finish "WASM NARROW DIVISION"

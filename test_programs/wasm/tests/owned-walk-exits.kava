@@ -39,15 +39,15 @@ function whole(limit: number): own R[] {
 }
 function main(): void {
   let t: number = 0;
-  for (let i: i64 = 0; i < 20000; i++) {
+  for (let i: i64 = 0; i < 20000; ++i) {
     t = t + first(toNumber(i % 4));
     t = t + nested(toNumber(i % 4));
     own const got: R[] = whole(toNumber(i % 3));
     for (const g of got) t = t + g.parts[1];
   }
   let c: number = 0;
-  for (let round: i64 = 0; round < 20000; round++) {
-    outer: for (let i: i64 = 0; i < 3; i++) {
+  for (let round: i64 = 0; round < 20000; ++round) {
+    outer: for (let i: i64 = 0; i < 3; ++i) {
       own let ys: R[] = [row(toNumber(i)), row(2), row(3)];
       for (const y of ys) {
         if (y.n === 2) ys = [row(5)];

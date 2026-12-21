@@ -3,7 +3,7 @@
 // literals, and a string and the empty string, which `runtime_concat`
 // answers with the string itself.
 let s = "";
-for (let i = 0; i < 200; i++) s = s + "abcdefghij"[i % 10];
+for (let i = 0; i < 200; ++i) s = s + "abcdefghij"[i % 10];
 print_line(`${s.length} ${s.slice(0, 25)} ${s[199]}`);
 
 let t = "";
@@ -11,12 +11,12 @@ for (const ch of s) t = ch + t;
 print_line(`${t.slice(0, 12)} ${t.length}`);
 
 const pairs = [];
-for (let i = 0; i < 26; i++) pairs.push(String.fromCharCode(97 + i) + String.fromCharCode(65 + i));
+for (let i = 0; i < 26; ++i) pairs.push(String.fromCharCode(97 + i) + String.fromCharCode(65 + i));
 print_line(`${pairs.join(" ")}`);
 
 print_line(`${"" + "x" === "x"} ${"x" + "" === "x"} ${"" + "" === ""} ${("" + "").length}`);
 let e = "";
-for (let i = 0; i < 5; i++) e += "";
+for (let i = 0; i < 5; ++i) e += "";
 print_line(`${e === ""} ${e.length} ${e}${"z"}${e}`);
 
 let word = "";
@@ -28,5 +28,5 @@ for (const piece of "a-b-c-d".split("-")) joined += piece + piece;
 print_line(`${joined}`);
 
 let numbers = "";
-for (let i = 0; i < 12; i++) numbers += i;
+for (let i = 0; i < 12; ++i) numbers += i;
 print_line(`${numbers} ${numbers.length}`);

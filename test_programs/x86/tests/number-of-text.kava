@@ -12,6 +12,6 @@ let bad: i64 = 0;
 for (const s of texts) {
   const n: number = Number(s);
   print_line(`${n} ${1 / n}`);
-  if (n !== n) bad++;
+  if (n !== n) ++bad;
 }
 print_line(`${bad} of ${texts.length} are no number`);

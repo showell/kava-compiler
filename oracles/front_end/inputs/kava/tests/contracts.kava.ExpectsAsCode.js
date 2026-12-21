@@ -15,7 +15,7 @@ function fill(from     , to     , width     )
                      
 {
   let count      = 0;
-  for (let x      = from; x < to; x++) count++;
+  for (let x      = from; x < to; ++x) ++count;
   return count;
 }
 
@@ -51,7 +51,7 @@ function next(n     )                                                     {
 // A loop's counter keeps its lower bound, and its test its upper one.
 function total(n     )                                  {
   let sum      = 0;
-  for (let i      = 0; i < n; i++) sum += next(i);
+  for (let i      = 0; i < n; ++i) sum += next(i);
   return sum;
 }
 

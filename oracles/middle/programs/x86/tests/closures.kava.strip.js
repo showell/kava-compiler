@@ -34,7 +34,7 @@ const add5 = makeAdder(5);
 console.log(`${add2(1)} ${add5(1)} ${add2(add5(0))}`);
 
 const fs = [];
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 4; ++i) {
   fs.push(() => i * i);
 }
 console.log(`${fs[0]()} ${fs[1]()} ${fs[3]()} ${fs.length}`);

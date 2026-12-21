@@ -11,12 +11,12 @@ function wide(x, y) {
 }
 function widened(n) {
   let last = 0;
-  for (let i = 0; i < n; i++) last = wide((i) + 46339, (i) + 46339);
+  for (let i = 0; i < n; ++i) last = wide((i) + 46339, (i) + 46339);
   return last;
 }
 function go(n) {
   let last = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     last = mul(i + 46339, i + 46339);
     console.log(`${last}`);
   }

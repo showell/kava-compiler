@@ -9,7 +9,7 @@ function total(vs       )                             {
  
 function scan(k     )                     {
   let t      = 0;
-  for (let i      = 0; i < k; i++) t++;
+  for (let i      = 0; i < k; ++i) ++t;
   return t;
 }
               

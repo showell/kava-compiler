@@ -82,7 +82,7 @@ function passed(a: i64[], c: i64): i64 {
 
 function passes(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) t += passed(xs, xs.length);
+  for (let i: i64 = 0; i < xs.length; ++i) t += passed(xs, xs.length);
   return t;
 }
 

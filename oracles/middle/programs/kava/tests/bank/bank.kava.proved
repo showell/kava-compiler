@@ -23,8 +23,8 @@ trap	19	94	40	Remainder	i64
 trap	20	95	12	Overflow	i64
 trap	21	95	17	Overflow	i64
 trap	22	95	37	Remainder	i64
-trap	23	105	5	Stepped(Increment, Postfix)	i64
-trap	24	117	5	Stepped(Increment, Postfix)	i64
+trap	23	105	5	Stepped(Increment, Prefix)	i64
+trap	24	117	5	Stepped(Increment, Prefix)	i64
 trap	25	127	43	Remainder	i64
 trap	26	128	43	Remainder	i64
 trap	27	129	44	Remainder	i64

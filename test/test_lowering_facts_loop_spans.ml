@@ -97,13 +97,13 @@ let lowered_checks text ~twin =
       string_of_int calls
 
 let () =
-  (let plain = "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; }\nreturn t + b[0];" in
+  (let plain = "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; ++i) { t = t + a[i]; }\nreturn t + b[0];" in
    match int_of_string_opt (lowered_checks (pin plain) ~twin:false), int_of_string_opt (lowered_checks (pin plain) ~twin:true) with
    | Some without, Some with_twin ->
        same "identity through Lower: a twin b[0] at a[i]'s offset is checked in both copies (two more checks)" (string_of_int (with_twin - without)) "2"
    | _ -> same "identity through Lower: lowered" (lowered_checks (pin plain) ~twin:true) "a count");
   same "identity: a twin read at one offset over another array is kept apart"
-    (twin_reads (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
+    (twin_reads (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; ++i) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
   same "fib's shape: a while, its step last, reads of a and b, a store into a"
     (verdicts (pin "const n: i64 = a.length; let i: i64 = 0;\nwhile (i < n) { const s: i64 = a[i] + b[i]; a[i] = s; i = i + 1; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
@@ -111,39 +111,39 @@ let () =
     (verdicts (pin "const n: i64 = a.length; let i: i64 = 0; let t: i64 = 0;\nwhile (i < n) { t = t + a[i]; i = i + 1; t = t + 1; }\nreturn t;"))
     "kept";
   same "a for loop with i++, its limit an array's length"
-    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < a.length; ++i) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
   same "near miss: a call in the body (it could push)"
-    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + 1; print_line(`${i}`); }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < a.length; ++i) { a[i] = a[i] + 1; print_line(`${i}`); }\nreturn a[0];"))
     "kept";
   same "near miss: a push in the body"
-    (verdicts (pin "for (let i: i64 = 0; i < 2; i++) { b.push(a[i]); }\nreturn b[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < 2; ++i) { b.push(a[i]); }\nreturn b[0];"))
     "kept";
   same "near miss: a store at another index (it could append)"
-    (verdicts (pin "for (let i: i64 = 0; i < 2; i++) { a[i + 1] = a[i]; }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < 2; ++i) { a[i + 1] = a[i]; }\nreturn a[0];"))
     "kept";
   same "a read at another index stays checked; a[i] is proved"
-    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < 2; i++) { t = t + a[i] + a[i + 1]; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < 2; ++i) { t = t + a[i] + a[i + 1]; }\nreturn t;"))
     "versioned: 1 arrays, 1 accesses";
   same "near miss: the index stepped again in the body"
-    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; i += 1; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; ++i) { t = t + a[i]; i += 1; }\nreturn t;"))
     "kept";
   same "near miss: the limit written in the loop"
-    (verdicts (pin "let n: i64 = a.length; let t: i64 = 0;\nfor (let i: i64 = 0; i < n; i++) { t = t + a[i]; n = n - 1; }\nreturn t;"))
+    (verdicts (pin "let n: i64 = a.length; let t: i64 = 0;\nfor (let i: i64 = 0; i < n; ++i) { t = t + a[i]; n = n - 1; }\nreturn t;"))
     "kept";
   same "near miss: the array a store names written in the loop"
-    (verdicts (pin "let c: i64[] = a;\nfor (let i: i64 = 0; i < 2; i++) { c[i] = 9; c = b; }\nreturn a[0];"))
+    (verdicts (pin "let c: i64[] = a;\nfor (let i: i64 = 0; i < 2; ++i) { c[i] = 9; c = b; }\nreturn a[0];"))
     "kept";
   same "nested loops: the inner is versioned, the outer (it holds a loop) is kept"
-    (verdicts (pin "let t: i64 = 0;\nfor (let j: i64 = 0; j < 2; j++) { for (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; } }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let j: i64 = 0; j < 2; ++j) { for (let i: i64 = 0; i < a.length; ++i) { t = t + a[i]; } }\nreturn t;"))
     "kept; versioned: 1 arrays, 1 accesses";
   same "two bindings naming one array: both proved, each tested"
-    (verdicts (pin "const c: i64[] = a;\nfor (let i: i64 = 0; i < a.length; i++) { a[i] = c[i] + 1; }\nreturn a[0];"))
+    (verdicts (pin "const c: i64[] = a;\nfor (let i: i64 = 0; i < a.length; ++i) { a[i] = c[i] + 1; }\nreturn a[0];"))
     "versioned: 2 arrays, 2 accesses";
   same "a break and a continue inside: still versioned"
-    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; ++i) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
     "versioned: 1 arrays, 3 accesses";
   same "a versioned loop's traps: each written once, by the checked copy (the step i++ elided, Range_facts: i < a.length bounds it)"
-    (census (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
+    (census (pin "for (let i: i64 = 0; i < a.length; ++i) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "6 traps, 5 checked, 0 kept, 1 elided";
   finish "LOWERING FACTS LOOP SPANS"

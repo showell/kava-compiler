@@ -45,9 +45,9 @@ function main(rounds: i64): void {
   let total: i64 = 0;
   let wrong: i64 = 0;
   let first: i64 = 0;
-  for (let r: i64 = 0; r < rounds; r++) {
+  for (let r: i64 = 0; r < rounds; ++r) {
     let count: i64 = 0;
-    for (let bits: i64 = 0; bits < POINTS; bits++) {
+    for (let bits: i64 = 0; bits < POINTS; ++bits) {
       if (f(bits, places)) count = count + 1;
     }
     if (r === 0) first = count;

@@ -3,7 +3,7 @@ function g(a       , b       )                            {
   const n0 = a.length;
   const c = b;
   let s      = 0;
-  for (let i      = 0; i < a.length; i++) {
+  for (let i      = 0; i < a.length; ++i) {
     s += 1;
     if (c.length < n0 * n0) c.push(0);
   }

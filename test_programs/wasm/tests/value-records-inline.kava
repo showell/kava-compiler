@@ -48,11 +48,11 @@ function main(): void {
   cells[2] = cellOf(20);
   print_line(`${tag.cell.n} ${tag.name} ${nOf(lent cells[2])}`);
   const vs: V[] = [];
-  for (let i: i64 = 0; i < 100; i++) {
+  for (let i: i64 = 0; i < 100; ++i) {
     vs.push({ x: toNumber(i), y: 1 });
   }
   let u: number = 0;
-  for (let r: i64 = 0; r < 100000; r++) {
+  for (let r: i64 = 0; r < 100000; ++r) {
     const k: i64 = r % 100;
     vs[k] = { x: vs[(r + 7) % 100].y, y: vs[k].x + 1 };
     u = u + vs[k].y;

@@ -34,7 +34,7 @@ uses	18	{name="s", index=80, line=8, column=103, role=Read, code=Ordinary}
 uses	19	{name="line", index=90, line=9, column=5, role=Bound, code=Ordinary}
 uses	20	{name="i", index=99, line=10, column=10, role=Bound, code=Ordinary}
 uses	21	{name="i", index=106, line=10, column=23, role=Read, code=Ordinary}
-uses	22	{name="i", index=110, line=10, column=31, role=Updated, code=Ordinary}
+uses	22	{name="i", index=111, line=10, column=33, role=Updated, code=Ordinary}
 uses	23	{name="line", index=113, line=10, column=36, role=Assigned, code=Ordinary}
 uses	24	{name="line", index=115, line=10, column=43, role=Read, code=Ordinary}
 uses	25	{name="i", index=117, line=10, column=50, role=Read, code=Ordinary}

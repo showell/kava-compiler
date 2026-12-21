@@ -8,7 +8,7 @@ print_line(`${greeting} has ${greeting.length} letters, ${1 + 1} ${null} ${undef
 print_line(`nested ${`inner ${3 * 4}`} done multi
 line`);
 let s = "";
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 5; ++i) {
   s += i + ",";
 }
 print_line(`${s} ${s.length} ${s === "0,1,2,3,4,"} ${s !== "0,1,2,3,4,"}`);
@@ -29,7 +29,7 @@ function pick(n) {
 }
 print_line(`${pick(5)} ${pick(0)} ${pick(1) === 1} ${pick(2) === "big"}`);
 let mixed = 1;
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   mixed = mixed + "+";
 }
 print_line(`${mixed} ${mixed.length}`);

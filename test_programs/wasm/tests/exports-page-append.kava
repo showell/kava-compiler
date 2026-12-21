@@ -12,7 +12,7 @@ function grow(t: number): number { G[G.length] = t; return toNumber(G.length); }
 function fill_in(t: number): number { G[0] = t; return G[0]; }
 function appended(t: number): number {
 	const xs: number[] = [];
-	for (let i: number = 0; i < t; i++) xs[xs.length] = t;
+	for (let i: number = 0; i < t; ++i) xs[xs.length] = t;
 	return toNumber(xs.length);
 }
 function sum(t: number): number {

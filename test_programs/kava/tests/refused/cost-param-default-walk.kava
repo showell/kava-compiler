@@ -11,7 +11,7 @@ size h(n) {
 
 function main(xs: string[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
-  for (const s of xs) { h(s); t++; }
+  for (const s of xs) { h(s); ++t; }
   return t;
 }
 

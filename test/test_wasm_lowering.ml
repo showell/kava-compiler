@@ -132,10 +132,10 @@ let () =
   refused "function f() { return 1; }\nprint_line(`${f()}`);" "a value returned from a function with no result type";
   compiled "function f() { return; }\nf();";
   compiled "let x: number = 1;\nx = 2;\nprint_line(`${x}`);";
-  compiled "outer: for (let i: number = 0; i < 2; i++) { print_line(`${i}`); }";
+  compiled "outer: for (let i: number = 0; i < 2; ++i) { print_line(`${i}`); }";
   refused "const x: i32 = 1;\nblock: { if (x > 0) break block; print_line(`${x}`); }" "a label on a statement that is not a loop";
-  compiled "for (let i: number = 0; i < 2; i++) { print_line(`${i}`); }";
-  compiled "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }";
+  compiled "for (let i: number = 0; i < 2; ++i) { print_line(`${i}`); }";
+  compiled "let i: number = 0;\nwhile (i < 3) { ++i; switch (i) { case 1: break; } }";
   compiled "const o: { a: number } = { a: 1 };\nprint_line(`${o.a}`);";
   refused "const o: { a: number } = { a: 1 };\nfunction g(): void {\n  print_line(`${o}`);\n}\ng();" "kava refused: type: `o` is a template's slot, which converts it to text, but it is { a: number }, not a number, a boolean or a string: write the field or the text you mean (line 3, column 17)";
   compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nprint_line(`${o.a} ${o.b}`);";
@@ -167,7 +167,7 @@ let () =
   refused "try { print_line(`${1}`); } catch (e) { }" "try";
   refused "let x;\nx = 1;\nprint_line(`${x}`);" "a declaration with no value";
   compiled "const x: i32 = 1;\nprint_line(`${~x}`);";
-  compiled "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }";
+  compiled "for (let i: number = 0; i < 2; ++i) { inner: for (;;) { break inner; } }";
   refused "const f = (x: number): number => x;\nprint_line(`${1}`);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) print_line(`${c}`);";
   check "function f(): void {\n  print_line(`${\"abc\".length + 0.5}`);\n}\nf();"
@@ -219,7 +219,7 @@ let () =
     | Compiled { wasm; _ } -> string_of_int (List.length wasm.globals)
     | _ -> "not compiled"
   in
-  let two = "let s: string = \"\";\nlet n: i32 = 0;\nfunction v(x: number): number { return x + n; }\nfor (let i: i32 = 0; i < 3; i++) s = s + \"ab\";\nprint_line(`${s.length} ${v(1)}`);" in
+  let two = "let s: string = \"\";\nlet n: i32 = 0;\nfunction v(x: number): number { return x + n; }\nfor (let i: i32 = 0; i < 3; ++i) s = s + \"ab\";\nprint_line(`${s.length} ${v(1)}`);" in
   same "top-level bindings a function names, as globals" (globals [] two) "3";
   same "top-level bindings in a module with exports, as globals" (globals [ "v" ] two) "4";
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => a - b);\nprint_line(`${xs.length}`);";

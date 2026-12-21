@@ -40,7 +40,7 @@ console.log(`${captured()}`);
 // box of the frame, stepped and written as an integer.
 function boxed() {
   let n = kept(2);
-  n++;
+  ++n;
   n = n * 3;
   const f = () => 1;
   return n + f();
@@ -62,9 +62,9 @@ console.log(`${total}`);
 function scaled(values, by) {
   let sum = 0;
   let steps = 0;
-  for (let i = 0; i < values.length; i++) {
+  for (let i = 0; i < values.length; ++i) {
     sum = sum + values[i] * by;
-    steps++;
+    ++steps;
   }
   return sum + steps;
 }
@@ -80,7 +80,7 @@ function countdown(n, by) {
   let steps = 0;
   while (n > 0) {
     n = n - by;
-    steps++;
+    ++steps;
   }
   return steps * 100 + n;
 }
@@ -95,7 +95,7 @@ class Scale {
   }
   times(x) {
     let y = x * kept(3);
-    y++;
+    ++y;
     return y;
   }
 }

@@ -2,7 +2,7 @@ kava-proved 1
 traps	9
 trap	0	12	35	Overflow	i64
 trap	1	12	39	Overflow	i64
-trap	2	13	26	Stepped(Increment, Postfix)	i64
+trap	2	13	26	Stepped(Increment, Prefix)	i64
 trap	3	17	31	Overflow	i64
 trap	4	17	55	Overflow	i64
 trap	5	17	60	Remainder	i64

@@ -8,7 +8,7 @@
 // bytes, or a read of 8, shows.
 function grown(n) {
   const flags = [];
-  for (let i = 0; i < n; i++) flags.push(i % 3 === 0);
+  for (let i = 0; i < n; ++i) flags.push(i % 3 === 0);
   return flags;
 }
 function text(flags) {
@@ -24,12 +24,12 @@ a[36] = false;
 a[a.length] = true;
 print_line(`${a.length} ${text(a)}`);
 let ones = 0;
-for (let i = 0; i < a.length; i++) {
-  if (a[i]) ones++;
+for (let i = 0; i < a.length; ++i) {
+  if (a[i]) ++ones;
 }
 let twos = 0;
-for (let i = 0; i + 1 < a.length; i++) {
-  if (a[i] && !a[i + 1]) twos++;
+for (let i = 0; i + 1 < a.length; ++i) {
+  if (a[i] && !a[i + 1]) ++twos;
 }
 print_line(`${ones} ${twos}`);
 const rows = [grown(5), [true, true], [false]];
@@ -46,14 +46,14 @@ print_line(`${holder.name} ${text(holder.flags)} ${holder.flags.length}`);
 // that starts past 0, of no passes, of numbers and of strings; and a loop
 // that breaks, which isn't presized and grows as before.
 const more = [true];
-for (let i = 3; i < 3 + 9; i++) more.push(i % 2 === 0);
-for (let i = 5; i < 2; i++) more.push(true);
+for (let i = 3; i < 3 + 9; ++i) more.push(i % 2 === 0);
+for (let i = 5; i < 2; ++i) more.push(true);
 const halves = [0.5];
-for (let i = 0; i < more.length; i++) halves.push(toNumber(i) / 2);
+for (let i = 0; i < more.length; ++i) halves.push(toNumber(i) / 2);
 const words = [];
-for (let i = 0; i < 6; i++) words.push("w" + i);
+for (let i = 0; i < 6; ++i) words.push("w" + i);
 const cut = [];
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 100; ++i) {
   if (i === 70) break;
   cut.push(true);
 }
@@ -68,7 +68,7 @@ print_line(`${text(more)} ${more.length} ${halves.length} ${sum} ${said} ${cut.l
 function turns(n) {
   const left = [];
   const right = [];
-  for (let i = 0; i < 1000; i++) {
+  for (let i = 0; i < 1000; ++i) {
     if (i === n) break;
     left.push(i % 2 === 0);
     right.push(i % 5 === 0);

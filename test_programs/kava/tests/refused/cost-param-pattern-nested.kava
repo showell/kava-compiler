@@ -6,7 +6,7 @@ function main(words: string[]): i64 cost linear(words.length) {
     return r.length;
   }
   let t: i64 = 0;
-  for (const w of words) { len(w); t++; }
+  for (const w of words) { len(w); ++t; }
   return t;
 }
 

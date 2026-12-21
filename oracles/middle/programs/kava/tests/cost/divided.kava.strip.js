@@ -5,7 +5,7 @@
 function halved(xs) {
   const half = Math.trunc((xs.length) / ( 2));
   let s = 0;
-  for (let i = 0; i < half; i++) s += xs[i];
+  for (let i = 0; i < half; ++i) s += xs[i];
   return s;
 }
 
@@ -16,7 +16,7 @@ function halved(xs) {
 function thirds(xs) {
   const third = Math.floor((xs.length) / ( 3));
   let s = 0;
-  for (let i = 0; i < third; i++) s += xs[i];
+  for (let i = 0; i < third; ++i) s += xs[i];
   return s;
 }
 

@@ -97,7 +97,7 @@ function edge_setup(pts: number[]): Sub[] {
 			ax = bx;
 			ay = s;
 		}
-		k++;
+		++k;
 	}
 	if (k >= 2) made = edge_push(own made, ax, ay, first_x, first_y);
 	return made;
@@ -147,11 +147,11 @@ function row_crossings(edges: Sub[], yc: Sub, inout xs: Sub[], inout ws: i32[]):
 			while (at > 0 && xs[at - 1] > x) {
 				xs[at] = xs[at - 1];
 				ws[at] = ws[at - 1];
-				at--;
+				--at;
 			}
 			xs[at] = x;
 			ws[at] = w;
-			m++;
+			++m;
 		}
 	}
 	return m;
@@ -206,10 +206,10 @@ function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub
 	const row: i64 = y * w;
 	if (add !== 1 && alpha === 255) {
 		const solid: Pixel = pack(r, g, b, 255);
-		for (let x: i64 = from; x < to; x++) px[row + x] = solid;
+		for (let x: i64 = from; x < to; ++x) px[row + x] = solid;
 		return to - from;
 	}
-	for (let x: i64 = from; x < to; x++) {
+	for (let x: i64 = from; x < to; ++x) {
 		const d: Pixel = px[row + x];
 		const dr: Byte = d & 255;
 		const dg: Byte = (d >> 8) & 255;
@@ -259,11 +259,11 @@ function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
 	let filled: i64 = 0;
 	own let xs: Sub[] = [];
 	own let ws: i32[] = [];
-	for (let y: i64 = y0; y < y1; y++) {
+	for (let y: i64 = y0; y < y1; ++y) {
 		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF, inout xs, inout ws);
 		let winding: i32 = 0;
 		let from: Sub = 0;
-		for (let c: i64 = 0; c < m; c++) {
+		for (let c: i64 = 0; c < m; ++c) {
 			const x: Sub = xs[c];
 			if (c > 0 && winding !== 0) {
 				// The span clipped to the row: `span_fill` requires it.
@@ -292,7 +292,7 @@ function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
 function raster_black(w: i64, h: i64): own Pixel[] {
 	own let px: Pixel[] = [];
 	const black: Pixel = pack(0, 0, 0, 255);
-	for (let i: i64 = 0; i < w * h; i++) px.push(black);
+	for (let i: i64 = 0; i < w * h; ++i) px.push(black);
 	return px;
 }
 
@@ -331,7 +331,7 @@ function hex_digit(d: i64): string {
 function hex8(h: i64): string {
 	let s: string = "";
 	let v: i64 = h;
-	for (let k: i32 = 0; k < 8; k++) {
+	for (let k: i32 = 0; k < 8; ++k) {
 		s = hex_digit(v % 16) + s;
 		v = divTrunc(v, 16);
 	}
@@ -354,7 +354,7 @@ function hand_cases(): string[] {
 	out.push(hashed("triangle", [unit_poly([0, 0, 8, 0, 0, 8], 255, 255, 255, 1, 0)], 16, 16));
 	out.push(hashed("shared edge", [unit_poly([0, 0, 8, 0, 0, 8], 100, 100, 100, 1, 1), unit_poly([8, 0, 8, 8, 0, 8], 100, 100, 100, 1, 1)], 16, 16));
 	const four: Poly[] = [];
-	for (let k: i32 = 0; k < 4; k++) {
+	for (let k: i32 = 0; k < 4; ++k) {
 		four.push(unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 200, 100, 50, 0.5, 1));
 		const n: string = k === 0 ? "once" : k === 1 ? "twice" : k === 2 ? "three times" : "four times";
 		out.push(hashed("additive " + n, four, 4, 4));
@@ -383,7 +383,7 @@ function hand_cases(): string[] {
 // A number[] of n zeros, for the page to write the stream into.
 function input(n: i64): own number[] {
 	own let xs: number[] = [];
-	for (let i: i64 = 0; i < n; i++) xs.push(0);
+	for (let i: i64 = 0; i < n; ++i) xs.push(0);
 	return xs;
 }
 
@@ -394,7 +394,7 @@ function polygons_of(stream: number[]): Poly[] {
 	while (at < stream.length) {
 		const k: i64 = toI64(stream[at]);
 		const pts: number[] = [];
-		for (let j: i64 = 0; j < k; j++) pts.push(stream[at + 6 + j]);
+		for (let j: i64 = 0; j < k; ++j) pts.push(stream[at + 6 + j]);
 		polys.push(unit_poly(pts, stream[at + 1], stream[at + 2], stream[at + 3], stream[at + 4], toI32(stream[at + 5])));
 		at = at + 6 + k;
 	}
@@ -410,7 +410,7 @@ function buffer(w: i64, h: i64): own Pixel[] {
 // count of pixels blended.
 function render(stream: number[], inout px: Pixel[], w: i64, h: i64): i64 {
 	const black: Pixel = pack(0, 0, 0, 255);
-	for (let i: i64 = 0; i < w * h; i++) px[i] = black;
+	for (let i: i64 = 0; i < w * h; ++i) px[i] = black;
 	return raster(polygons_of(stream), w, h, inout px);
 }
 

@@ -2,7 +2,7 @@
 // difference's message, not the read's.
 function at(cells, i, j) {
   let count = 0;
-  if (cells[i - j]) count++;
+  if (cells[i - j]) ++count;
   return count;
 }
 console.log(`${at([true, true, false], 2, 1)}`);

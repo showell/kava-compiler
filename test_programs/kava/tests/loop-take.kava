@@ -9,7 +9,7 @@ function keep(own text) {
 function drain(own m, n) {
   own let s = "x";
   let got = keep(own s);
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const v = m.take(i);
     got += v.length;
     s = "y";
@@ -20,8 +20,8 @@ function drain(own m, n) {
 function nested(own m, n) {
   own let s = "x";
   let got = keep(own s);
-  for (let j = 0; j < 1; j++) {
-    for (let i = 0; i < n; i++) {
+  for (let j = 0; j < 1; ++j) {
+    for (let i = 0; i < n; ++i) {
       const v = m.take(i);
       got += v.length;
       own let u = "z";
@@ -36,7 +36,7 @@ function nested(own m, n) {
 function settled(own m, n) {
   own let s = "x";
   let got = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const v = m.take(i);
     got += v.length;
     s = "y";

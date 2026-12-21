@@ -12,7 +12,7 @@ function ranked(xs: i64[]): i64 cost linearithmic(xs.length) {
 // n numbers, a stride through 0..n-1, so the sort has work to do.
 size ranked(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push((i * 7919) % n);
+  for (let i = 0; i < n; ++i) xs.push((i * 7919) % n);
   return [xs];
 }
 

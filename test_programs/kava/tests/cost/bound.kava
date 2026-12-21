@@ -31,8 +31,8 @@ size declarators(n) {
 
 function countdown(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
-  for (let i: i64 = xs.length; i > 0; i--) s += i;
-  for (let j: i64 = 0; xs.length > j; j++) s += j;
+  for (let i: i64 = xs.length; i > 0; --i) s += i;
+  for (let j: i64 = 0; xs.length > j; ++j) s += j;
   return s;
 }
 
@@ -58,7 +58,7 @@ size chained(n) {
 
 function joined(xs: i64[]): i64 cost linear(xs.length) {
   let t: i64 = 0;
-  for (let k: i64 = 0; k < 3; k++) {
+  for (let k: i64 = 0; k < 3; ++k) {
     const ks: i64[] = [k];
     t += ks.concat(xs).length;
   }
@@ -71,7 +71,7 @@ size joined(n) {
 
 function stepped(n: i32, step: i32): i32 requires 0 <= n && step >= 1 cost linear(n) {
   let t: i32 = 0;
-  for (let i: i32 = 0; i < n; i += step) t++;
+  for (let i: i32 = 0; i < n; i += step) ++t;
   return t;
 }
 
@@ -81,7 +81,7 @@ size stepped(n) {
 
 function floored(n: i32, from: i32): i32 requires 0 <= from && from <= n cost linear(n) {
   let t: i32 = 0;
-  for (let i: i32 = from; i < n; i++) t++;
+  for (let i: i32 = from; i < n; ++i) ++t;
   return t;
 }
 
@@ -91,7 +91,7 @@ size floored(n) {
 
 function scan(k: i32): i32 requires 0 <= k cost linear(k) {
   let t: i32 = 0;
-  for (let i: i32 = 0; i < k; i++) t++;
+  for (let i: i32 = 0; i < k; ++i) ++t;
   return t;
 }
 

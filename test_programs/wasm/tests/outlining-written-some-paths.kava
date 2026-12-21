@@ -6,13 +6,13 @@
 function main(): void {
   let last: i64 = -1;
   let every: i64 = -1;
-  for (let r: i64 = 0; r < 5; r++) {
-    for (let i: i64 = 0; i < r % 2; i++) {
+  for (let r: i64 = 0; r < 5; ++r) {
+    for (let i: i64 = 0; i < r % 2; ++i) {
       last = r;
     }
     every = r;
     if (r === 0) {
-      for (let j: i64 = 0; j < 2; j++) every = every + 10;
+      for (let j: i64 = 0; j < 2; ++j) every = every + 10;
     }
   }
   print_line(`${last} ${every}`);

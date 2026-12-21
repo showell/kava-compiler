@@ -7,7 +7,7 @@ function isVowel(c        )          {
 function vowels(s)      {
   let count      = 0;
   for (const c of s) {
-    if (isVowel(c)) count++;
+    if (isVowel(c)) ++count;
   }
   return count;
 }

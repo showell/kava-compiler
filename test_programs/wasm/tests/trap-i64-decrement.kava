@@ -1,6 +1,6 @@
 // An i64's `--` to -(2^53 - 1) passes; one more traps.
 let i: i64 = -9007199254740990;
-i--;
+--i;
 print_line(`${i}`);
-i--;
+--i;
 print_line(`${i}`);

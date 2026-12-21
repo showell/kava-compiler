@@ -11,7 +11,7 @@ function work(xs: i64[], ys: string[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   if (s === 0) {
     const [xs] = ys;
-    for (const x of xs) s++;
+    for (const x of xs) ++s;
   }
   return s + xs.length;
 }

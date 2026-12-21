@@ -6,9 +6,9 @@
 // until range proofs come, so `row` and `tree` find the item by a walk.
 function grid(rows, cols) {
   const g = [];
-  for (let r = 0; r < rows; r++) {
+  for (let r = 0; r < rows; ++r) {
     const row = [];
-    for (let c = 0; c < cols; c++) row.push(r * cols + c);
+    for (let c = 0; c < cols; ++c) row.push(r * cols + c);
     g.push(row);
   }
   return g;
@@ -18,7 +18,7 @@ function row(g, k) {
   let i = 0;
   for (const r of g) {
     if (i === k) return r;
-    i++;
+    ++i;
   }
   return [];
 }
@@ -27,7 +27,7 @@ function words(g, k) {
   let i = 0;
   for (const r of g) {
     if (i === k) return r;
-    i++;
+    ++i;
   }
   return [];
 }
@@ -36,7 +36,7 @@ function tree(ts, k) {
   let i = 0;
   for (const t of ts) {
     if (i === k) return t;
-    i++;
+    ++i;
   }
   return { id: 0, kids: [] };
 }
@@ -45,7 +45,7 @@ function kid(ks, k) {
   let i = 0;
   for (const t of ks) {
     if (i === k) return t;
-    i++;
+    ++i;
   }
   return { id: 0 };
 }
@@ -65,9 +65,9 @@ const names = [["a", "b"], ["c"]];
 words(names, 1).push("d");
 console.log(words(names, 1)[1] + words(names, 0)[0]);
 const trees = [];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   const kids = [];
-  for (let k = 0; k <= i; k++) kids.push({ id: i * 10 + k });
+  for (let k = 0; k <= i; ++k) kids.push({ id: i * 10 + k });
   trees.push({ id: i, kids: kids });
 }
 let ids = 0;

@@ -5,7 +5,7 @@
 // only feeds node, leaves to node's own answer (each kind: trap-*.kava).
 function sumTo(n: i32): i32 {
   let total: i32 = 0;
-  for (let i: i32 = 1; i <= n; i++) total += i;
+  for (let i: i32 = 1; i <= n; ++i) total += i;
   return total;
 }
 

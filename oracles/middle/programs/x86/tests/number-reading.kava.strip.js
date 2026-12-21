@@ -31,7 +31,7 @@ console.log(`${parseInt("12", 0)} ${parseInt("7", 8)} ${parseInt("8", 8)} ${pars
 console.log(`${parseInt("12", NaN)} ${parseInt("12", 2.9)} ${parseInt("0x10", 0)} ${parseInt("-ZZ", 36)}`);
 console.log(`${parseInt("12", -1)} ${parseInt("12", Infinity)} ${parseInt("1z", 35)} ${parseInt("12", 4294967306)}`);
 let radix = 10;
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   console.log(`${parseInt("101", radix)} ${Number("" + i)} ${isNaN(parseInt("q", radix))}`);
   radix = radix - 4;
 }

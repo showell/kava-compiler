@@ -25,7 +25,7 @@ function never(text) {
 }
 
 let total = 0;
-for (let start = 0; start < 4; start++) {
+for (let start = 0; start < 4; ++start) {
   total = total * 7 + walk(start, [2, 1, 0, 3]) + walk(start, [0, 2, 2, 1]);
 }
 console.log(`${total} ${shout("settled")} ${typeof never}`);

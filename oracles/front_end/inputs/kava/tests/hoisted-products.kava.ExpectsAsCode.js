@@ -8,9 +8,9 @@ function kept(cells           , x     , y     , n     )      {
   const a      = x % 1073741824;
   const b      = y % 1073741824;
   let count      = 0;
-  for (let j      = 0; j < n; j++) {
+  for (let j      = 0; j < n; ++j) {
     const pair        = [j, j + 1];
-    if (cells[a * b + j] && pair[1] > pair[0]) count++;
+    if (cells[a * b + j] && pair[1] > pair[0]) ++count;
   }
   return count;
 }
@@ -18,8 +18,8 @@ function skipped(cells           , x     , y     , n     )      {
   const a      = x % 1073741824;
   const b      = y % 1073741824;
   let count      = 0;
-  for (let j      = 0; j < n; j++) {
-    if (j < 0 && cells[a * b + j]) count++;
+  for (let j      = 0; j < n; ++j) {
+    if (j < 0 && cells[a * b + j]) ++count;
   }
   return count;
 }
@@ -28,7 +28,7 @@ function alone(x     , y     , n     )      {
   const a      = x % 1073741824;
   const b      = y % 1073741824;
   let total      = 0;
-  for (let j      = 0; j < n; j++) {
+  for (let j      = 0; j < n; ++j) {
     total = total + a * b;
   }
   return total;
@@ -38,8 +38,8 @@ function written(cells           , x     , y     , n     )      {
   let a      = x % 1073741824;
   const b      = y % 1073741824;
   let count      = 0;
-  for (let j      = 0; j < n; j++) {
-    if (cells[a * b + j]) count++;
+  for (let j      = 0; j < n; ++j) {
+    if (cells[a * b + j]) ++count;
     a = a % 2;
   }
   return count;

@@ -16,16 +16,16 @@ function below(xs, n, w, a, b) {
 }
 function squares(cells, width) {
   let count = 0;
-  for (let i = 0; i < cells.length; i++) {
+  for (let i = 0; i < cells.length; ++i) {
     if (cells[i]) {
       const row = Math.trunc((i) / ( width));
       const left = i % width;
-      for (let right = left + 1; right < width; right++) {
+      for (let right = left + 1; right < width; ++right) {
         const side = right - left;
         if (cells[row * width + right]) {
           const bottom_left = (row + side) * width + left;
           const bottom_right = bottom_left + side;
-          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) count++;
+          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         }
       }
     }

@@ -12,5 +12,5 @@ const f: number = 0.5;
 print_line(`${Math.min(a, f)} ${Math.max(b, f)} ${Math.sqrt(toNumber(b))} ${Math.min(-0, 0)}`);
 print_line(`${Math.imul(b, b)} ${Math.imul(a, 2)} ${Math.imul(65536, 65536)} ${Math.imul(-1, -1)} ${Math.imul(46341, 46341)}`);
 let m: i32 = 0;
-for (let i: i32 = -5; i <= 5; i++) m = Math.max(m, Math.abs(i) * 3 - i);
+for (let i: i32 = -5; i <= 5; ++i) m = Math.max(m, Math.abs(i) * 3 - i);
 print_line(`${m}`);

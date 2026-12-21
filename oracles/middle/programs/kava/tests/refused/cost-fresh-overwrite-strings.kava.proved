@@ -1,12 +1,12 @@
 kava-proved 1
 traps	9
 trap	0	3	23	Overflow	i64
-trap	1	9	42	Stepped(Increment, Postfix)	i32
+trap	1	9	42	Stepped(Increment, Prefix)	i32
 trap	2	10	14	Indexed	-
 trap	3	10	42	Indexed	-
 trap	4	10	51	Indexed	-
 trap	5	10	30	Stored	-
-trap	6	14	40	Stepped(Increment, Postfix)	i32
+trap	6	14	40	Stepped(Increment, Prefix)	i32
 trap	7	15	26	Indexed	-
 trap	8	16	26	Compound("+=")	i64
 declared-fields	0

@@ -18,7 +18,7 @@ console.log(`the program's end comes first; ${typeof never} ${typeof setTimeout}
 
 let ticks = 0;
 const id = setInterval(() => {
-  ticks++;
+  ++ticks;
   console.log(`tick ${ticks}`);
   if (ticks === 4) {
     clearInterval(id);

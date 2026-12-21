@@ -9,7 +9,7 @@ function total(vs) {
 
 function work(xs, ys) {
   let s = 0;
-  for (let i = ys.length; i > 0; i--) s += i;
+  for (let i = ys.length; i > 0; --i) s += i;
   return s + xs.length;
 }
 

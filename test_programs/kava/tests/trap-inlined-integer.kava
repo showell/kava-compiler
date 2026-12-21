@@ -7,7 +7,7 @@ function down(run: i64): i64 {
 
 function stepped(start: i64, n: i64): i64 {
   let run: i64 = start;
-  for (let i: i64 = 0; i < n; i++) {
+  for (let i: i64 = 0; i < n; ++i) {
     run = down(run);
     print_line(`${run}`);
   }

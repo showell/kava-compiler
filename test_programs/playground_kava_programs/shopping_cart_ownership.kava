@@ -17,7 +17,7 @@ function count(lent cart: string[], item: string): i64 {
   let n: i64 = 0;
   // CHANGE: `n++` to `cart.push(item)`, and kava refuses: `cart` is lent
   // to read here, and a push would change it.
-  for (const c of cart) if (c === item) n++;
+  for (const c of cart) if (c === item) ++n;
   return n;
 }
 

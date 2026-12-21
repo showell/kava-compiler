@@ -5,7 +5,7 @@
 // Every call passes a counter: `k` is an Integer, so `j < k` narrows `j`.
 function steps(k) {
   let total = 0;
-  for (let j = 0; j < k; j++) total = total + (j % 3);
+  for (let j = 0; j < k; ++j) total = total + (j % 3);
   return total;
 }
 
@@ -29,7 +29,7 @@ function captured(n) {
 // A parameter given a fraction on one way: demoted, made a double at the
 // entry.
 function demoted(n) {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; ++i) {
     if (i === 1) n = n / 4;
   }
   return n;
@@ -54,7 +54,7 @@ function times(z, n) {
 
 function main() {
   let all = 0;
-  for (let r = 0; r < 5; r++) all = all + steps(r * 4);
+  for (let r = 0; r < 5; ++r) all = all + steps(r * 4);
   print_line(`${all} ${steps(10)}`);
   print_line(`${half(7)} ${half(8)} ${half(2.5) * 2}`);
   print_line(`${down(10)} ${down(200)}`);
@@ -62,7 +62,7 @@ function main() {
   print_line(`${demoted(8)} ${demoted(16)}`);
   const a = [5, 6, 7, 8, 9, 10];
   let picked = 0;
-  for (let i = 0; i < a.length; i++) picked = picked + pick(a, i, 2);
+  for (let i = 0; i < a.length; ++i) picked = picked + pick(a, i, 2);
   print_line(`${picked}`);
   print_line(`${product(4194304, 2147483647)} ${product(-3, 7)}`);
   print_line(`${times(0, -5)} ${times(0, 5)} ${times(3, -2)}`);

@@ -6,7 +6,7 @@
 // `pop` compiled, this store would run past the end (the array-span port is
 // the proved store's near miss, held to node).
 function shrink(a, n) {
-  for (let x = 0; x < n; x++) {
+  for (let x = 0; x < n; ++x) {
     a[x] = 0;
     a.pop();
   }

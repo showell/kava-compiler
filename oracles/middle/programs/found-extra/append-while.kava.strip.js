@@ -4,7 +4,7 @@ function grow(n) {
   let i = 0;
   while (i < n) {
     s += "ab";
-    i++;
+    ++i;
   }
   return s;
 }

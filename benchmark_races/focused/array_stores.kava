@@ -17,7 +17,7 @@ const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0
 
 function addInto(a: i64[], b: i64[]): void {
   const length: i64 = a.length;
-  for (let i: i64 = 0; i < length; i++) {
+  for (let i: i64 = 0; i < length; ++i) {
     a[i] = a[i] + b[i];
   }
 }
@@ -25,13 +25,13 @@ function addInto(a: i64[], b: i64[]): void {
 function main(rounds: i64): void {
   const a: i64[] = [];
   const b: i64[] = [];
-  for (let i: i64 = 0; i < LENGTH; i++) {
+  for (let i: i64 = 0; i < LENGTH; ++i) {
     a.push(i % 7);
     b.push(1 + (i * 7919) % 1000);
   }
-  for (let r: i64 = 0; r < rounds; r++) addInto(a, b);
+  for (let r: i64 = 0; r < rounds; ++r) addInto(a, b);
   let checksum: i64 = 0;
-  for (let i: i64 = 0; i < LENGTH; i++) checksum = (checksum + a[i] * (i + 1)) % 1000000007;
+  for (let i: i64 = 0; i < LENGTH; ++i) checksum = (checksum + a[i] * (i + 1)) % 1000000007;
   print_line("array_stores checksum: " + checksum + " after " + rounds + " rounds of " + LENGTH);
 }
 

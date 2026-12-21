@@ -29,7 +29,7 @@ uses	2	{name="flags", index=13, line=5, column=9, role=Bound, code=Ordinary}
 uses	3	{name="i", index=26, line=6, column=12, role=Bound, code=Ordinary}
 uses	4	{name="i", index=32, line=6, column=24, role=Read, code=Ordinary}
 uses	5	{name="n", index=34, line=6, column=28, role=Read, code=Ordinary}
-uses	6	{name="i", index=36, line=6, column=31, role=Updated, code=Ordinary}
+uses	6	{name="i", index=37, line=6, column=33, role=Updated, code=Ordinary}
 uses	7	{name="flags", index=39, line=6, column=36, role=Read, code=Ordinary}
 uses	8	{name="push", index=41, line=6, column=42, role=Field, code=Ordinary}
 uses	9	{name="i", index=43, line=6, column=47, role=Read, code=Ordinary}

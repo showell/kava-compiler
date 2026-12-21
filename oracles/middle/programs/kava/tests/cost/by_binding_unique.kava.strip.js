@@ -13,7 +13,7 @@ function g(n) {
 
 function main(xs) {
   let s = 0;
-  for (let i = 0; i < xs.length; i++) {
+  for (let i = 0; i < xs.length; ++i) {
     s += g(xs.length) + helper(1);
   }
   return s;

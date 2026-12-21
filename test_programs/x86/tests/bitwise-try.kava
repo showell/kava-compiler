@@ -2,7 +2,7 @@
 // answers are doubles, made so from the integer they compute.
 let acc = 0;
 try {
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 100; ++i) {
     acc = (acc << 1) ^ (i >>> 1) ^ ~(i & 3);
     if (acc > 1000000) acc = acc >> 7;
   }

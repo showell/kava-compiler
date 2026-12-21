@@ -7,9 +7,9 @@
 function counted(xs       )                             {
   let s      = 0;
   let r      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     s += 1;
-    if (r < 1) r++;
+    if (r < 1) ++r;
   }
   return s;
 }
@@ -25,7 +25,7 @@ function first(vs       )      {
 function copied(xs       )                             {
   const out        = [];
   let t      = 0;
-  for (let i      = 0; i < xs.length; i++) out.push(xs[i]);
+  for (let i      = 0; i < xs.length; ++i) out.push(xs[i]);
   for (const x of xs) t += first(xs);
   return out.length + t;
 }
@@ -38,7 +38,7 @@ function tallied(xs       )                             {
   let n      = 0;
   for (const x of xs) n = n + 1;
   let s      = 0;
-  for (let i      = 0; i < n; i++) s += 1;
+  for (let i      = 0; i < n; ++i) s += 1;
   return s;
 }
 

@@ -7,7 +7,7 @@ function down(run     )      {
 
 function stepped(start     , n     )      {
   let run      = start;
-  for (let i      = 0; i < n; i++) {
+  for (let i      = 0; i < n; ++i) {
     run = down(run);
     print_line(`${run}`);
   }

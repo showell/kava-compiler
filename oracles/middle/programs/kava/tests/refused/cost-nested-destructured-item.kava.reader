@@ -28,7 +28,7 @@ uses	6	{name="b", index=32, line=4, column=18, role=Bound, code=Ordinary}
 uses	7	{name="ps", index=35, line=4, column=24, role=Read, code=Ordinary}
 uses	8	{name="c", index=41, line=5, column=16, role=Bound, code=Ordinary}
 uses	9	{name="a", index=43, line=5, column=21, role=Read, code=Ordinary}
-uses	10	{name="t", index=45, line=5, column=24, role=Updated, code=Ordinary}
+uses	10	{name="t", index=46, line=5, column=26, role=Updated, code=Ordinary}
 uses	11	{name="t", index=50, line=7, column=10, role=Read, code=Ordinary}
 uses	12	{name="n", index=56, line=9, column=12, role=Bound, code=Ordinary}
 uses	13	{name="Array", index=61, line=10, column=11, role=Read, code=Ordinary}

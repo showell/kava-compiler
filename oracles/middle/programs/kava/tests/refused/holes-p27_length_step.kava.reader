@@ -16,8 +16,8 @@ body_wraps	0
 uses	9
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=8, line=3, column=9, role=Bound, code=Ordinary}
-uses	2	{name="xs", index=18, line=4, column=3, role=Read, code=Ordinary}
-uses	3	{name="length", index=20, line=4, column=6, role=FieldWritten, code=Ordinary}
+uses	2	{name="xs", index=19, line=4, column=5, role=Updated, code=Ordinary}
+uses	3	{name="length", index=21, line=4, column=8, role=Field, code=Ordinary}
 uses	4	{name="v", index=24, line=5, column=9, role=Bound, code=Ordinary}
 uses	5	{name="xs", index=28, line=5, column=18, role=Read, code=Ordinary}
 uses	6	{name="v", index=34, line=6, column=10, role=Read, code=Ordinary}

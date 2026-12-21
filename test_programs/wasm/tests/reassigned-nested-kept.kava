@@ -19,7 +19,7 @@ function pick(p: P): V {
 
 let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
 let keep: V = g.a;
-for (let i: i64 = 1; i <= 1000; i++) {
+for (let i: i64 = 1; i <= 1000; ++i) {
   keep = g.a;
   g = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
 }
@@ -27,7 +27,7 @@ print_line(`keep ${keep.x} ${keep.y} ${g.a.x}`);
 
 let h: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
 const held: V[] = [];
-for (let i: i64 = 1; i <= 1000; i++) {
+for (let i: i64 = 1; i <= 1000; ++i) {
   held.push(h.a);
   h = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
 }
@@ -39,7 +39,7 @@ print_line(`array ${heldSum} ${held.length}`);
 
 let k: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
 const byStep: Map<i64, V> = new Map();
-for (let i: i64 = 1; i <= 1000; i++) {
+for (let i: i64 = 1; i <= 1000; ++i) {
   byStep.set(i, k.a);
   k = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
 }
@@ -50,13 +50,13 @@ for (const v of byStep.values()) {
 print_line(`map ${mapSum} ${byStep.size}`);
 
 let c: P = { a: { x: 0, y: 0 }, b: { x: 7, y: 8 } };
-for (let i: i64 = 1; i <= 1000; i++) {
+for (let i: i64 = 1; i <= 1000; ++i) {
   c = { a: { x: toNumber(i), y: 1 }, b: pick(c) };
 }
 print_line(`call ${c.a.x} ${c.b.x} ${c.b.y}`);
 
 let d: P = { a: { x: 0, y: 0 }, b: { x: 5, y: 6 } };
-for (let i: i64 = 1; i <= 1000; i++) {
+for (let i: i64 = 1; i <= 1000; ++i) {
   const t: V = d.b;
   d = { a: { x: toNumber(i), y: 1 }, b: t };
 }

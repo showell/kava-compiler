@@ -2,8 +2,8 @@
 // read's trap, at c, before x is read or stepped.
 function f(flags: boolean[]): void {
   let x: i64 = 0;
-  for (let i: i64 = 0; i < 3; i++) {
-    if (flags[i]) x++;
+  for (let i: i64 = 0; i < 3; ++i) {
+    if (flags[i]) ++x;
     print_line(`${x}`);
   }
 }

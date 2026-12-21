@@ -134,9 +134,9 @@ n	55	1	Update
 n	56	1	ToName
 a	57	1	i
 a	57	2	Local	0	0
-a	57	3	10	33
+a	57	3	10	35
 a	56	2	Increment
-a	56	3	Postfix
+a	56	3	Prefix
 a	56	4	10	33
 n	44	body	Expression
 n	58	1	Assign

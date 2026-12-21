@@ -23,9 +23,9 @@ const ops = [
   (a, b) => a >>> b,
   (a, b) => ~a,
 ];
-for (let k = 0; k < ops.length; k++) {
+for (let k = 0; k < ops.length; ++k) {
   const op = ops[k];
-  for (let i = 0; i < values.length; i++) {
+  for (let i = 0; i < values.length; ++i) {
     const a = values[i];
     const row = [];
     for (const b of counts) row.push(op(a, b));
@@ -34,7 +34,7 @@ for (let k = 0; k < ops.length; k++) {
 }
 
 // The same edges as the right side, against a few left sides.
-for (let k = 0; k < ops.length; k++) {
+for (let k = 0; k < ops.length; ++k) {
   const op = ops[k];
   const row = [];
   for (const a of [-1, 1, 0x55555555, -0x80000000]) {
@@ -46,7 +46,7 @@ for (let k = 0; k < ops.length; k++) {
 // An array whose items have no kind, read in a loop.
 const mixed = [3, "pad", 7.5, -2147483649, 4294967297, NaN, -0, 1e19];
 let folded = 0;
-for (let i = 0; i < mixed.length; i++) {
+for (let i = 0; i < mixed.length; ++i) {
   if (i === 1) continue;
   const v = mixed[i];
   folded = (folded * 33) ^ (v >> 1) ^ (v & 255) ^ (v >>> 3) ^ (v << 5) ^ (v | 1) ^ ~v;
@@ -59,7 +59,7 @@ function pick(n) {
   if (n > 100) return "big";
   return values[n];
 }
-for (let n = 0; n < values.length; n++) {
+for (let n = 0; n < values.length; ++n) {
   let x = pick(n);
   let y = pick(n);
   let z = pick(n);

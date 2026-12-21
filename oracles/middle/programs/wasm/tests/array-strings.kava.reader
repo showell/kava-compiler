@@ -12,7 +12,7 @@ uses	4	{name="i", index=16, line=5, column=12, role=Bound, code=Ordinary}
 uses	5	{name="i", index=20, line=5, column=19, role=Read, code=Ordinary}
 uses	6	{name="words", index=22, line=5, column=23, role=Read, code=Ordinary}
 uses	7	{name="length", index=24, line=5, column=29, role=Field, code=Ordinary}
-uses	8	{name="i", index=26, line=5, column=37, role=Updated, code=Ordinary}
+uses	8	{name="i", index=27, line=5, column=39, role=Updated, code=Ordinary}
 uses	9	{name="i", index=32, line=6, column=9, role=Read, code=Ordinary}
 uses	10	{name="s", index=36, line=6, column=16, role=Assigned, code=Ordinary}
 uses	11	{name="s", index=38, line=6, column=20, role=Read, code=Ordinary}
@@ -28,7 +28,7 @@ uses	20	{name="out", index=63, line=13, column=9, role=Bound, code=Ordinary}
 uses	21	{name="i", index=71, line=14, column=12, role=Bound, code=Ordinary}
 uses	22	{name="i", index=75, line=14, column=19, role=Read, code=Ordinary}
 uses	23	{name="n", index=77, line=14, column=23, role=Read, code=Ordinary}
-uses	24	{name="i", index=79, line=14, column=26, role=Updated, code=Ordinary}
+uses	24	{name="i", index=80, line=14, column=28, role=Updated, code=Ordinary}
 uses	25	{name="out", index=82, line=14, column=31, role=Read, code=Ordinary}
 uses	26	{name="push", index=84, line=14, column=35, role=Field, code=Ordinary}
 uses	27	{name="i", index=88, line=14, column=46, role=Read, code=Ordinary}

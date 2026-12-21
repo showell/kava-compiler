@@ -15,7 +15,7 @@ function kept(own r: R): number {
   return s.n + toNumber(s.parts.length);
 }
 function early(limit: i64): number {
-  for (let i: i64 = 0; i < 1000; i++) {
+  for (let i: i64 = 0; i < 1000; ++i) {
     own const r: R = made(i);
     if (i === limit) return toNumber(r.parts.length + i);
     if (i % 2 === 0) continue;
@@ -25,13 +25,13 @@ function early(limit: i64): number {
 }
 function main(): void {
   let t: number = 0;
-  for (let i: i64 = 0; i < 50000; i++) {
+  for (let i: i64 = 0; i < 50000; ++i) {
     own const r: R = made(i);
     own const q: R = r;
     t = t + kept(own q);
   }
   let e: number = 0;
-  for (let i: i64 = 0; i < 700; i++) e = e + early(i);
+  for (let i: i64 = 0; i < 700; ++i) e = e + early(i);
   print_line(`${t} ${e}`);
 }
 main();

@@ -49,7 +49,7 @@ uses	13	{name="b", index=72, line=12, column=21, role=Read, code=Ordinary}
 uses	14	{name="j", index=74, line=12, column=25, role=Read, code=Ordinary}
 uses	15	{name="count", index=77, line=12, column=29, role=Assigned, code=Ordinary}
 uses	16	{name="count", index=79, line=12, column=37, role=Read, code=Ordinary}
-uses	17	{name="j", index=83, line=13, column=7, role=Updated, code=Ordinary}
+uses	17	{name="j", index=84, line=13, column=9, role=Updated, code=Ordinary}
 uses	18	{name="a", index=87, line=15, column=5, role=Assigned, code=Ordinary}
 uses	19	{name="cells", index=91, line=16, column=5, role=Assigned, code=Ordinary}
 uses	20	{name="xs", index=93, line=16, column=13, role=Read, code=Ordinary}
@@ -61,7 +61,7 @@ uses	25	{name="count", index=115, line=21, column=10, role=Read, code=Ordinary}
 uses	26	{name="cells", index=119, line=23, column=7, role=Bound, code=Ordinary}
 uses	27	{name="i", index=131, line=24, column=10, role=Bound, code=Ordinary}
 uses	28	{name="i", index=137, line=24, column=22, role=Read, code=Ordinary}
-uses	29	{name="i", index=141, line=24, column=32, role=Updated, code=Ordinary}
+uses	29	{name="i", index=142, line=24, column=34, role=Updated, code=Ordinary}
 uses	30	{name="cells", index=144, line=24, column=37, role=Read, code=Ordinary}
 uses	31	{name="push", index=146, line=24, column=43, role=Field, code=Ordinary}
 uses	32	{name="print_line", index=151, line=25, column=1, role=Read, code=Ordinary}

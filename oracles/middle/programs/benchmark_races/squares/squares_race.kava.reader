@@ -72,7 +72,7 @@ uses	10	{name="size", index=48, line=13, column=34, role=Read, code=Ordinary}
 uses	11	{name="i", index=53, line=14, column=12, role=Bound, code=Ordinary}
 uses	12	{name="i", index=59, line=14, column=24, role=Read, code=Ordinary}
 uses	13	{name="cell_count", index=61, line=14, column=28, role=Read, code=Ordinary}
-uses	14	{name="i", index=63, line=14, column=40, role=Updated, code=Ordinary}
+uses	14	{name="i", index=64, line=14, column=42, role=Updated, code=Ordinary}
 uses	15	{name="draw", index=67, line=15, column=5, role=Assigned, code=Ordinary}
 uses	16	{name="draw", index=70, line=15, column=13, role=Read, code=Ordinary}
 uses	17	{name="cells", index=77, line=16, column=5, role=Read, code=Ordinary}
@@ -92,7 +92,7 @@ uses	30	{name="total", index=137, line=27, column=7, role=Bound, code=Ordinary}
 uses	31	{name="k", index=146, line=28, column=12, role=Bound, code=Ordinary}
 uses	32	{name="k", index=152, line=28, column=24, role=Read, code=Ordinary}
 uses	33	{name="maps", index=154, line=28, column=28, role=Read, code=Ordinary}
-uses	34	{name="k", index=156, line=28, column=34, role=Updated, code=Ordinary}
+uses	34	{name="k", index=157, line=28, column=36, role=Updated, code=Ordinary}
 uses	35	{name="total", index=159, line=28, column=39, role=Updated, code=Ordinary}
 uses	36	{name="count_squares", index=161, line=28, column=48, role=Read, code=Ordinary}
 uses	37	{name="seeded_cells", index=163, line=28, column=62, role=Read, code=Ordinary}

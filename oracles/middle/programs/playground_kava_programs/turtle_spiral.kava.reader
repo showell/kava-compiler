@@ -13,7 +13,7 @@ uses	5	{name="background", index=25, line=8, column=1, role=Read, code=Ordinary}
 uses	6	{name="i", index=33, line=9, column=10, role=Bound, code=Ordinary}
 uses	7	{name="i", index=37, line=9, column=17, role=Read, code=Ordinary}
 uses	8	{name="STEPS", index=39, line=9, column=21, role=Read, code=Ordinary}
-uses	9	{name="i", index=41, line=9, column=28, role=Updated, code=Ordinary}
+uses	9	{name="i", index=42, line=9, column=30, role=Updated, code=Ordinary}
 uses	10	{name="stroke", index=45, line=10, column=3, role=Read, code=Ordinary}
 uses	11	{name="i", index=48, line=10, column=17, role=Read, code=Ordinary}
 uses	12	{name="HUE_STEP", index=50, line=10, column=21, role=Read, code=Ordinary}

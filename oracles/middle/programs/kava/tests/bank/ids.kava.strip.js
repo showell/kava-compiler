@@ -68,7 +68,7 @@ function transfers(accounts, ledger, random, from, to) {
       for (const a of accounts) {
         if (k === payer) payerAccount = { balance: a.balance, deposits: a.deposits, withdrawals: a.withdrawals, declined: a.declined };
         if (k === payee) payeeAccount = { balance: a.balance, deposits: a.deposits, withdrawals: a.withdrawals, declined: a.declined };
-        k++;
+        ++k;
       }
       if (amount > payerAccount.balance) {
         accounts[payer] = { balance: payerAccount.balance, deposits: payerAccount.deposits, withdrawals: payerAccount.withdrawals, declined: payerAccount.declined + 1 };

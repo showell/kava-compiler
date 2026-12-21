@@ -31,7 +31,7 @@ uses	23	{name="n", index=89, line=18, column=7, role=Assigned, code=Ordinary}
 uses	24	{name="half", index=91, line=18, column=11, role=Read, code=Ordinary}
 uses	25	{name="n", index=96, line=20, column=7, role=Assigned, code=Ordinary}
 uses	26	{name="n", index=100, line=20, column=15, role=Read, code=Ordinary}
-uses	27	{name="steps", index=105, line=22, column=5, role=Updated, code=Ordinary}
+uses	27	{name="steps", index=106, line=22, column=7, role=Updated, code=Ordinary}
 uses	28	{name="steps", index=110, line=24, column=10, role=Read, code=Ordinary}
 uses	29	{name="Math_floor", index=114, line=26, column=10, role=Bound, code=Ordinary}
 uses	30	{name="x", index=116, line=26, column=21, role=Bound, code=Ordinary}
@@ -47,7 +47,7 @@ uses	39	{name="twice", index=158, line=35, column=35, role=Read, code=Ordinary}
 uses	40	{name="collatz_steps", index=163, line=35, column=48, role=Read, code=Ordinary}
 uses	41	{name="i", index=173, line=36, column=10, role=Bound, code=Ordinary}
 uses	42	{name="i", index=177, line=36, column=17, role=Read, code=Ordinary}
-uses	43	{name="i", index=181, line=36, column=24, role=Updated, code=Ordinary}
+uses	43	{name="i", index=182, line=36, column=26, role=Updated, code=Ordinary}
 uses	44	{name="print_line", index=185, line=37, column=3, role=Read, code=Ordinary}
 uses	45	{name="i", index=188, line=37, column=17, role=Read, code=Ordinary}
 uses	46	{name="i", index=190, line=37, column=22, role=Read, code=Ordinary}

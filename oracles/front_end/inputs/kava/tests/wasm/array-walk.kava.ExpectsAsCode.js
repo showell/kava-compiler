@@ -2,7 +2,7 @@
 // goes (`for ... of` sees the items pushed), `break` and `continue`, and
 // nested walks.
 const a        = [5, 6, 7];
-for (let i      = 0; i < a.length; i++) print_line(`${i} ${a[i]}`);
+for (let i      = 0; i < a.length; ++i) print_line(`${i} ${a[i]}`);
 for (const x of a) print_line(`${x}`);
 let n      = 0;
 for (const x of a) {

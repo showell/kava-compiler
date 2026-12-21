@@ -14,7 +14,7 @@ function point(x: i32, y: i32): { x: i32, y: i32 } {
 
 let total: number = 0;
 let names: string = "";
-for (let i: i32 = 0; i < 100; i++) {
+for (let i: i32 = 0; i < 100; ++i) {
   const p: { x: i32, y: i32 } = point(i, i + 1);
   const q: { x: i32, y: number, on: boolean, name: string } = { x: p.x * 2, y: toNumber(p.y) - 0.5, on: i % 2 === 0, name: "q" };
   if (q.on) {

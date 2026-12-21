@@ -32,7 +32,7 @@ print_line(`${small} ${least} ${squared}`);
 const steps        = [kept(3), -5, 0, kept(top - 10), -top + 10];
 let total      = 0;
 let seen      = 0;
-for (let i      = 0; i < steps.length; i++) {
+for (let i      = 0; i < steps.length; ++i) {
   total += steps[i];
   seen = seen * 2 + total % 7;
 }

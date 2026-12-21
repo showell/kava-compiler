@@ -16,16 +16,16 @@ function below(xs: boolean[], n: i64, w: i64, a: i64, b: i64): i64 {
 }
 function squares(cells: boolean[], width: i64): i64 {
   let count: i64 = 0;
-  for (let i: i64 = 0; i < cells.length; i++) {
+  for (let i: i64 = 0; i < cells.length; ++i) {
     if (cells[i]) {
       const row: i64 = divTrunc(i, width);
       const left: i64 = i % width;
-      for (let right: i64 = left + 1; right < width; right++) {
+      for (let right: i64 = left + 1; right < width; ++right) {
         const side: i64 = right - left;
         if (cells[row * width + right]) {
           const bottom_left: i64 = (row + side) * width + left;
           const bottom_right: i64 = bottom_left + side;
-          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) count++;
+          if (bottom_right < cells.length && cells[bottom_left] && cells[bottom_right]) ++count;
         }
       }
     }

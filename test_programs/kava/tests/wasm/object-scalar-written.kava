@@ -4,7 +4,7 @@
 // that read each other's fields as they are made.
 function walk(n: i32): i32 {
   const s: { x: i32, y: i32, done: boolean } = { x: 0, y: 1, done: false };
-  for (let i: i32 = 0; i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) {
     s.x = s.x + i;
     s.y += s.x;
     const was: i32 = s.x;
@@ -18,7 +18,7 @@ function walk(n: i32): i32 {
 }
 
 let t: i32 = 0;
-for (let k: i32 = 0; k < 5; k++) {
+for (let k: i32 = 0; k < 5; ++k) {
   const c: { n: i32, twice: i32 } = { n: k, twice: 0 };
   c.twice = c.n * 2;
   const d: { a: i32, b: i32 } = { a: c.twice, b: c.n };

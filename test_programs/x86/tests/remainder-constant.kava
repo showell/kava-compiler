@@ -62,7 +62,7 @@ print_line(`${byEither(10, true)} ${byEither(10, false)} ${byEither(-10, false)}
 
 // A loop's counter, as the bank race's audit uses one.
 let audits = 0;
-for (let step = 1; step <= 100000; step++) {
+for (let step = 1; step <= 100000; ++step) {
   if (step % 10000 === 0) audits = audits + 1;
 }
 print_line(`${audits}`);
@@ -70,7 +70,7 @@ print_line(`${audits}`);
 // The bank race's generator, a product below 2^47 kept below MODULUS.
 let seed = 20261126;
 let sum = 0;
-for (let i = 0; i < 1000; i++) {
+for (let i = 0; i < 1000; ++i) {
   seed = (seed * 48271) % MODULUS;
   sum = (sum + (seed % 500)) % 1000000007;
 }

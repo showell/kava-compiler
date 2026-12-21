@@ -865,9 +865,9 @@ n	335	1	Update
 n	336	1	ToName
 a	337	1	i
 a	337	2	Local	1	2
-a	337	3	89	5
+a	337	3	89	7
 a	336	2	Increment
-a	336	3	Postfix
+a	336	3	Prefix
 a	336	4	89	5
 n	327	scoping	Unscoped
 a	327	capture	CapturesNothing

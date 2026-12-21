@@ -7,7 +7,7 @@
 function made(n, seed) {
   const out = [];
   let x = seed;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     x = (x * 31 + 11) % 101;
     out.push({ k: x % 7, i });
   }
@@ -18,7 +18,7 @@ for (const n of [63, 64, 65, 130]) {
     const items = made(n, seed);
     const sorted = items.sort((a, b) => a.k - b.k);
     let stable = true;
-    for (let j = 1; j < sorted.length; j++) {
+    for (let j = 1; j < sorted.length; ++j) {
       if (sorted[j - 1].k === sorted[j].k && sorted[j - 1].i > sorted[j].i) stable = false;
     }
     console.log(`${n} ${seed} ${stable} ${sorted.map((p) => p.k + "." + p.i).join(" ")}`);

@@ -20,7 +20,7 @@ function main(rounds: i64): void {
   let wide: i64 = 0;
   let narrow: i32 = 0;
   let x: i32 = 12345;
-  for (let i: i64 = 1; i <= rounds; i++) {
+  for (let i: i64 = 1; i <= rounds; ++i) {
     // i64s inside the guard: both signs, divisors from 1 to 23.
     const inside: i64 = i % 1000003 - 500001;
     const near: i64 = 1 + i % 23;

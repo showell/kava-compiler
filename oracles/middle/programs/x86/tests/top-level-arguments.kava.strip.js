@@ -33,4 +33,4 @@ function inside() {
 }
 console.log(`${inside()}`);
 
-for (let i = 0; i < 3; i++) console.log(`${pair(i, low)} ${pair(low, i)}`);
+for (let i = 0; i < 3; ++i) console.log(`${pair(i, low)} ${pair(low, i)}`);

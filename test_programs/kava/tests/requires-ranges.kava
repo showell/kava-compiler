@@ -48,7 +48,7 @@ function leaf(x: i64): i64 requires 0 <= x {
 }
 function leaves(n: i64): i64 {
   let total: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) total = total + leaf(atLeastZero(i - 5));
+  for (let i: i64 = 0; i < n; ++i) total = total + leaf(atLeastZero(i - 5));
   return total;
 }
 

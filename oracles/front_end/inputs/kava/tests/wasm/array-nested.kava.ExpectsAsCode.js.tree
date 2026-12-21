@@ -54,9 +54,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	r
 a	25	2	Local	0	0
-a	25	3	9	34
+a	25	3	9	36
 a	24	2	Increment
-a	24	3	Postfix
+a	24	3	Prefix
 a	24	4	9	34
 n	12	body	BlockStatement
 n	26	1	Block
@@ -105,9 +105,9 @@ n	46	1	Update
 n	47	1	ToName
 a	48	1	c
 a	48	2	Local	0	0
-a	48	3	11	36
+a	48	3	11	38
 a	47	2	Increment
-a	47	3	Postfix
+a	47	3	Prefix
 a	47	4	11	36
 n	35	body	Expression
 n	49	1	Call
@@ -227,9 +227,9 @@ n	91	1	Update
 n	92	1	ToName
 a	93	1	i
 a	93	2	Local	1	2
-a	93	3	21	5
+a	93	3	21	7
 a	92	2	Increment
-a	92	3	Postfix
+a	92	3	Prefix
 a	92	4	21	5
 n	83	scoping	Unscoped
 a	83	capture	CapturesNothing
@@ -302,9 +302,9 @@ n	120	1	Update
 n	121	1	ToName
 a	122	1	i
 a	122	2	Local	1	2
-a	122	3	30	5
+a	122	3	30	7
 a	121	2	Increment
-a	121	3	Postfix
+a	121	3	Prefix
 a	121	4	30	5
 n	112	scoping	Unscoped
 a	112	capture	CapturesNothing
@@ -377,9 +377,9 @@ n	149	1	Update
 n	150	1	ToName
 a	151	1	i
 a	151	2	Local	1	2
-a	151	3	39	5
+a	151	3	39	7
 a	150	2	Increment
-a	150	3	Postfix
+a	150	3	Prefix
 a	150	4	39	5
 n	141	scoping	Unscoped
 a	141	capture	CapturesNothing
@@ -462,9 +462,9 @@ n	184	1	Update
 n	185	1	ToName
 a	186	1	i
 a	186	2	Local	1	2
-a	186	3	48	5
+a	186	3	48	7
 a	185	2	Increment
-a	185	3	Postfix
+a	185	3	Prefix
 a	185	4	48	5
 n	176	scoping	Unscoped
 a	176	capture	CapturesNothing
@@ -982,9 +982,9 @@ n	402	1	Update
 n	403	1	ToName
 a	404	1	i
 a	404	2	Local	0	0
-a	404	3	68	29
+a	404	3	68	31
 a	403	2	Increment
-a	403	3	Postfix
+a	403	3	Prefix
 a	403	4	68	29
 n	391	body	BlockStatement
 n	405	1	Block
@@ -1033,9 +1033,9 @@ n	425	1	Update
 n	426	1	ToName
 a	427	1	k
 a	427	2	Local	0	0
-a	427	3	70	32
+a	427	3	70	34
 a	426	2	Increment
-a	426	3	Postfix
+a	426	3	Prefix
 a	426	4	70	32
 n	414	body	Expression
 n	428	1	Call

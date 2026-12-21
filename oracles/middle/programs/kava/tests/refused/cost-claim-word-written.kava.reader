@@ -34,8 +34,8 @@ uses	8	{name="n", index=34, line=4, column=11, role=Read, code=Ordinary}
 uses	9	{name="i", index=39, line=5, column=12, role=Bound, code=Ordinary}
 uses	10	{name="i", index=45, line=5, column=24, role=Read, code=Ordinary}
 uses	11	{name="n", index=47, line=5, column=28, role=Read, code=Ordinary}
-uses	12	{name="i", index=49, line=5, column=31, role=Updated, code=Ordinary}
-uses	13	{name="t", index=52, line=5, column=36, role=Updated, code=Ordinary}
+uses	12	{name="i", index=50, line=5, column=33, role=Updated, code=Ordinary}
+uses	13	{name="t", index=53, line=5, column=38, role=Updated, code=Ordinary}
 uses	14	{name="t", index=56, line=6, column=10, role=Read, code=Ordinary}
 uses	15	{name="n", index=62, line=8, column=8, role=Bound, code=Ordinary}
 uses	16	{name="n", index=67, line=9, column=11, role=Read, code=Ordinary}

@@ -3,7 +3,7 @@
 // record holds, here below 0.
 function spin(n, k) {
   let count = 0;
-  for (let j = k; j < n; j++) count++;
+  for (let j = k; j < n; ++j) ++count;
   return count;
 }
 

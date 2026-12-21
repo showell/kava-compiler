@@ -11,7 +11,7 @@ function h(a, k = a.indexOf("x"))               {
 
 function main(xs          )                             {
   let t      = 0;
-  for (const s of xs) { h(s); t++; }
+  for (const s of xs) { h(s); ++t; }
   return t;
 }
 

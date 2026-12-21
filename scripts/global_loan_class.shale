@@ -33,7 +33,7 @@ const DECLARED = "own let g: R[] = [{ s: \"aaaa\", xs: [\"p\", \"pp\"] }, { s: \
 const CHANGES = {
   {"item_store", "g[1] = { s: \"z\", xs: [] };"},
   {"field_store", "g[1].xs = [\"w\"];"},
-  {"push", "for (let i: i64 = 0; i < 40; i++) {\n    g.push({ s: \"n\", xs: [] });\n  }"},
+  {"push", "for (let i: i64 = 0; i < 40; ++i) {\n    g.push({ s: \"n\", xs: [] });\n  }"},
   {"pop", "if (g.length > 5) {\n    g.pop();\n  }"},
   {"loop_item_inout", "for (const r of g) {\n    clear(inout r);\n  }"},
   {"loop_item_field", "for (const r of g) {\n    r.xs = [\"z\"];\n  }"},

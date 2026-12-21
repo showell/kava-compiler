@@ -10,7 +10,7 @@ function f(xs: boolean[], n: i64): i64 {
   for (;;) {
     while (j < n) {
       if (cells[a * b - j]) count = count + 1;
-      j++;
+      ++j;
     }
     a = 1125899906842624;
     cells = xs;
@@ -21,5 +21,5 @@ function f(xs: boolean[], n: i64): i64 {
   return count;
 }
 const cells: boolean[] = [];
-for (let i: i64 = 0; i < 1001; i++) cells.push(true);
+for (let i: i64 = 0; i < 1001; ++i) cells.push(true);
 print_line(`${f(cells, 1)}`);

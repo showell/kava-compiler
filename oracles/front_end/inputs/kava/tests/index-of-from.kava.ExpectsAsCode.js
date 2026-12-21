@@ -7,5 +7,5 @@ const s         = "abcabc";
 print_line(`${indexOfFrom(s, "b", 0)} ${indexOfFrom(s, "b", 2)} ${indexOfFrom(s, "c", 5)} ${indexOfFrom(s, "c", 6)}`);
 print_line(`${indexOfFrom(s, "", 6)} ${indexOfFrom(s, "", 9)} ${indexOfFrom(s, "a", 9)} ${indexOfFrom(s, "abc", 1)}`);
 let line         = "";
-for (let i      = -2; i <= 8; i++) line = line + i + ":" + indexOfFrom(s, "bc", i) + " ";
+for (let i      = -2; i <= 8; ++i) line = line + i + ":" + indexOfFrom(s, "bc", i) + " ";
 print_line(line);

@@ -10,13 +10,13 @@ function helper(n     )      {
 
 function g(n     )      {
   let t      = 0;
-  for (let j      = 0; j < n; j++) t += 1;
+  for (let j      = 0; j < n; ++j) t += 1;
   return t;
 }
 
 function main(xs       )                             {
   let s      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     s += g(xs.length) + helper(1);
   }
   return s;

@@ -4,19 +4,19 @@
 // hundreds of pages.
 function sum(n: i64): i64 {
   const m: Map<i64, i64> = new Map();
-  for (let i: i64 = 0; i < n; i++) m.set(i * 7, i);
+  for (let i: i64 = 0; i < n; ++i) m.set(i * 7, i);
   let t: i64 = 0;
   for (const v of m.values()) t += v;
   return t;
 }
 function main(): void {
   let total: i64 = 0;
-  for (let k: i32 = 0; k < 2000; k++) total += sum(1000);
+  for (let k: i32 = 0; k < 2000; ++k) total += sum(1000);
   print_line(`${total}`);
   let sizes: i64 = 0;
-  for (let k: i32 = 0; k < 2000; k++) {
+  for (let k: i32 = 0; k < 2000; ++k) {
     const s: Set<i64> = new Set();
-    for (let i: i64 = 0; i < 1000; i++) s.add(i);
+    for (let i: i64 = 0; i < 1000; ++i) s.add(i);
     sizes += s.size;
   }
   print_line(`${sizes}`);

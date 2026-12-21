@@ -6,18 +6,18 @@
 // string built of the same byte, for every ASCII byte, as a value, an
 // equality, a Map's and a Set's key and an object's key.
 let all = "";
-for (let c = 0; c < 128; c++) all += String.fromCharCode(c);
+for (let c = 0; c < 128; ++c) all += String.fromCharCode(c);
 print_line(`${all.length}`);
 
 let same = 0;
 let codes = 0;
-for (let i = 0; i < all.length; i++) {
+for (let i = 0; i < all.length; ++i) {
   const a = all[i];
   const b = all.charAt(i);
   const c = all.slice(i, i + 1);
   const d = all.substring(i, i + 1);
   const e = String.fromCharCode(i);
-  if (a === b && b === c && c === d && d === e && a.length === 1) same++;
+  if (a === b && b === c && c === d && d === e && a.length === 1) ++same;
   codes += a.charCodeAt(0) + b.charCodeAt(0);
 }
 print_line(`${same} ${codes}`);
@@ -61,10 +61,10 @@ print_line(`${o} ${o.b} ${o["n"]} ${Object.keys(o).join("|")}`);
 
 // Digits.
 let digits = "";
-for (let i = 0; i < 10; i++) digits += String(i);
+for (let i = 0; i < 10; ++i) digits += String(i);
 print_line(`${digits} ${String(7) === "7"} ${`${3}` === "3"} ${String(-4)} ${String(10)}`);
 const counts = new Map();
-for (let i = 0; i < 300; i++) {
+for (let i = 0; i < 300; ++i) {
   const key = String(i % 10);
   counts.set(key, (counts.get(key) ?? 0) + 1);
 }

@@ -8,9 +8,9 @@
 function _start_outlined_1(x: i64): i64 { return x + 1; }
 function deep(): i64 {
   let n: i64 = 0;
-  for (let a: i64 = 0; a < 2; a++) {
-    for (let b: i64 = 0; b < 3; b++) {
-      for (let c: i64 = 0; c < 4; c++) n = n + a * 100 + b * 10 + c;
+  for (let a: i64 = 0; a < 2; ++a) {
+    for (let b: i64 = 0; b < 3; ++b) {
+      for (let c: i64 = 0; c < 4; ++c) n = n + a * 100 + b * 10 + c;
     }
   }
   return n;
@@ -18,8 +18,8 @@ function deep(): i64 {
 function twice(k: i64): i64 {
   // The array is a site twice owns, so W9 leaves twice a function, called twice.
   const sums: i64[] = [0];
-  for (let r: i64 = 0; r < k; r++) {
-    for (let i: i64 = 0; i < r; i++) sums[0] = sums[0] + i;
+  for (let r: i64 = 0; r < k; ++r) {
+    for (let i: i64 = 0; i < r; ++i) sums[0] = sums[0] + i;
   }
   return sums[0];
 }
@@ -28,7 +28,7 @@ function main(): void {
 }
 main();
 let total: i64 = 0;
-for (let r: i64 = 0; r < 3; r++) {
-  for (let i: i64 = 0; i < 4; i++) total = total + r * i;
+for (let r: i64 = 0; r < 3; ++r) {
+  for (let i: i64 = 0; i < 4; ++i) total = total + r * i;
 }
 print_line(`${total}`);

@@ -17,13 +17,13 @@ const old1 = a[1];
 const once1 = a[1];
 --a[1];
 console.log(`${old1 === 2.5} ${once1 === 3.5} ${a[1] === 2.5} ${a[1] === 2.5}`);
-a[1]++;
-a[1]++;
+++a[1];
+++a[1];
 --a[1];
 console.log(`${a[1] === 3.5} ${a.length}`);
 
 const counts = [0, 0, 0];
-for (let i = 0; i < 10; i++) counts[i % 3]++;
+for (let i = 0; i < 10; ++i) ++counts[i % 3];
 console.log(`${counts}`);
 let i = 0;
 --counts[i];
@@ -38,7 +38,7 @@ console.log(`${i} ${shown} ${first + second} ${counts}`);
 const tally = {};
 for (const word of ["red", "blue", "red", "green", "red"]) {
   if (tally[word] === undefined) tally[word] = 0;
-  tally[word]++;
+  ++tally[word];
 }
 const key = "blue";
 const shownTally = `${tally}`;
@@ -51,14 +51,14 @@ const green = tally["green"];
 console.log(`${shownTally} ${oldBlue} ${blue} ${green} ${tally[key]}`);
 
 const byNumber = { 1: 5 };
-byNumber[1]++;
+++byNumber[1];
 const six = byNumber[1];
 ++byNumber[1];
 console.log(`${six} ${byNumber[1]} ${byNumber}`);
 
 const halves = { h: 0.5 };
 const h = "h";
-halves[h]++;
+++halves[h];
 const half = halves[h];
 ++halves[h];
 console.log(`${half === 1.5} ${-half === -1.5} ${halves.h === 2.5}`);
@@ -67,10 +67,10 @@ const rows = new Map();
 rows.set("x", [0, 0]);
 rows.set("y", { n: 7 });
 const row = rows.get("x");
-row[1]++;
-row[1]++;
+++row[1];
+++row[1];
 const other = rows.get("y");
-other["n"]--;
+--other["n"];
 const shownRow = `${row}`;
 const oldX = rows.get("x")[0];
 ++rows.get("x")[0];
@@ -78,7 +78,7 @@ console.log(`${shownRow} ${other} ${oldX} ${rows.get("x")}`);
 
 let missing;
 try {
-  missing[0]++;
+  ++missing[0];
 } catch (e) {
   console.log(`${e.message}`);
 }

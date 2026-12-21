@@ -10,12 +10,12 @@ function digest(xs: i64[]): string {
   let h: i64 = 7;
   for (const x of xs) h = (h * 31 + x + 1000) % 1000003;
   let first: string = "";
-  for (let k: i64 = 0; k < xs.length && k < 6; k++) first = first + (k === 0 ? "" : ",") + xs[k];
+  for (let k: i64 = 0; k < xs.length && k < 6; ++k) first = first + (k === 0 ? "" : ",") + xs[k];
   return `${xs.length}:${h}:${first}`;
 }
 function made(n: i64, step: i64, modulus: i64): i64[] {
   const xs: i64[] = [];
-  for (let i: i64 = 0; i < n; i++) xs.push((i * step) % modulus);
+  for (let i: i64 = 0; i < n; ++i) xs.push((i * step) % modulus);
   return xs;
 }
 function sizes(n: i64): string {
@@ -28,7 +28,7 @@ function sizes(n: i64): string {
   const reversed: i64[] = made(n, 1, 1000);
   reversed.sort((a, b) => b - a);
   const ties: i64[] = [];
-  for (let i: i64 = 0; i < n; i++) ties.push(divTrunc(n - i, 2));
+  for (let i: i64 = 0; i < n; ++i) ties.push(divTrunc(n - i, 2));
   ties.sort((a, b) => a - b);
   return `${digest(up)} ${digest(down)} ${digest(sorted)} ${digest(reversed)} ${digest(ties)}`;
 }
@@ -36,7 +36,7 @@ const counts: i64[] = [0, 1, 2, 3, 63, 64, 65, 127, 200];
 for (const n of counts) print_line(sizes(n));
 const people: Person[] = [];
 const names: string[] = ["eve", "bo", "ann", "cy", "bo", "ann"];
-for (let i: i64 = 0; i < 90; i++) people.push({ id: i, name: names[i % names.length], age: toI32((i * 7) % 5) });
+for (let i: i64 = 0; i < 90; ++i) people.push({ id: i, name: names[i % names.length], age: toI32((i * 7) % 5) });
 function ids(ps: Person[]): string {
   let text: string = "";
   for (const p of ps) text = text + (text === "" ? "" : ",") + p.id;

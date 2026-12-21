@@ -31,8 +31,8 @@ function declarators(xs       )                             {
 
 function countdown(xs       )                             {
   let s      = 0;
-  for (let i      = xs.length; i > 0; i--) s += i;
-  for (let j      = 0; xs.length > j; j++) s += j;
+  for (let i      = xs.length; i > 0; --i) s += i;
+  for (let j      = 0; xs.length > j; ++j) s += j;
   return s;
 }
 
@@ -58,7 +58,7 @@ function chained(xs       )                             {
 
 function joined(xs       )                             {
   let t      = 0;
-  for (let k      = 0; k < 3; k++) {
+  for (let k      = 0; k < 3; ++k) {
     const ks        = [k];
     t += ks.concat(xs).length;
   }
@@ -71,7 +71,7 @@ function joined(xs       )                             {
 
 function stepped(n     , step     )                                                  {
   let t      = 0;
-  for (let i      = 0; i < n; i += step) t++;
+  for (let i      = 0; i < n; i += step) ++t;
   return t;
 }
 
@@ -81,7 +81,7 @@ function stepped(n     , step     )                                             
 
 function floored(n     , from     )                                                     {
   let t      = 0;
-  for (let i      = from; i < n; i++) t++;
+  for (let i      = from; i < n; ++i) ++t;
   return t;
 }
 
@@ -91,7 +91,7 @@ function floored(n     , from     )                                             
 
 function scan(k     )                                     {
   let t      = 0;
-  for (let i      = 0; i < k; i++) t++;
+  for (let i      = 0; i < k; ++i) ++t;
   return t;
 }
 

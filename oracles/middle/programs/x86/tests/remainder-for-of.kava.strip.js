@@ -3,7 +3,7 @@
 // to them.
 console.log(`${7 % 3} ${-7 % 3} ${7 % -3} ${-6 % 3} ${0 % 5} ${5 % 0} ${-0 % 4}`);
 let sum = 0;
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 100; ++i) {
   if (i % 7 === 0) sum = sum + i;
 }
 console.log(`${sum}`);

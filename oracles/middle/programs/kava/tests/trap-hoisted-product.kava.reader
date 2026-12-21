@@ -43,12 +43,12 @@ uses	9	{name="count", index=43, line=9, column=7, role=Bound, code=Ordinary}
 uses	10	{name="j", index=52, line=10, column=12, role=Bound, code=Ordinary}
 uses	11	{name="j", index=58, line=10, column=24, role=Read, code=Ordinary}
 uses	12	{name="n", index=60, line=10, column=28, role=Read, code=Ordinary}
-uses	13	{name="j", index=62, line=10, column=31, role=Updated, code=Ordinary}
+uses	13	{name="j", index=63, line=10, column=33, role=Updated, code=Ordinary}
 uses	14	{name="cells", index=68, line=11, column=9, role=Read, code=Ordinary}
 uses	15	{name="a", index=70, line=11, column=15, role=Read, code=Ordinary}
 uses	16	{name="b", index=72, line=11, column=19, role=Read, code=Ordinary}
 uses	17	{name="j", index=74, line=11, column=23, role=Read, code=Ordinary}
-uses	18	{name="count", index=77, line=11, column=27, role=Updated, code=Ordinary}
+uses	18	{name="count", index=78, line=11, column=29, role=Updated, code=Ordinary}
 uses	19	{name="count", index=82, line=13, column=10, role=Read, code=Ordinary}
 uses	20	{name="cells", index=86, line=15, column=7, role=Bound, code=Ordinary}
 uses	21	{name="print_line", index=108, line=16, column=1, role=Read, code=Ordinary}

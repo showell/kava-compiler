@@ -15,16 +15,16 @@ trap	11	19	19	Kept	number
 trap	12	19	42	Kept	number
 trap	13	19	60	Kept	number
 trap	14	19	77	Kept	number
-trap	15	23	3	Stepped(Increment, Postfix)	i64
-trap	16	24	3	Stepped(Increment, Postfix)	i32
+trap	15	23	3	Stepped(Increment, Prefix)	i64
+trap	16	24	3	Stepped(Increment, Prefix)	i32
 trap	17	29	3	Compound("-=")	i64
-trap	18	37	3	Stepped(Increment, Postfix)	i32
-trap	19	41	30	Stepped(Increment, Postfix)	i32
-trap	20	46	30	Stepped(Increment, Postfix)	i32
+trap	18	37	3	Stepped(Increment, Prefix)	i32
+trap	19	41	30	Stepped(Increment, Prefix)	i32
+trap	20	46	30	Stepped(Increment, Prefix)	i32
 trap	21	47	10	Overflow	i32
 trap	22	47	15	Overflow	i32
 trap	23	47	20	Remainder	i32
-trap	24	51	29	Stepped(Increment, Postfix)	i32
+trap	24	51	29	Stepped(Increment, Prefix)	i32
 trap	25	52	15	Overflow	i32
 trap	26	54	28	Remainder	i32
 trap	27	54	40	Overflow	i32

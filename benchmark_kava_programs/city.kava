@@ -74,7 +74,7 @@ function byDistrictThenAge(lent a: Resident, lent b: Resident): i64 {
 // the id. Ids are unique, so no two residents share a key.
 function orderKey(lent r: Resident): i64 {
   let place: i64 = 0;
-  while (DISTRICTS[place] !== r.district) place++;
+  while (DISTRICTS[place] !== r.district) ++place;
   return place * 1099511627776 + toI64(1000 - r.age) * 16777216 + r.id;
 }
 
@@ -90,8 +90,8 @@ function mergeSort(lent residents: Resident[], items: i64[]): i64[] {
   let i: i64 = 0;
   let j: i64 = 0;
   while (i < left.length && j < right.length) {
-    if (byDistrictThenAge(lent residents[left[i]], lent residents[right[j]]) <= 0) { merged.push(left[i]); i++; }
-    else { merged.push(right[j]); j++; }
+    if (byDistrictThenAge(lent residents[left[i]], lent residents[right[j]]) <= 0) { merged.push(left[i]); ++i; }
+    else { merged.push(right[j]); ++j; }
   }
   return [...merged, ...left.slice(i, left.length), ...right.slice(j, right.length)];
 }
@@ -115,7 +115,7 @@ function laidOut(parts: string[], open: string, close: string, depth: i64): stri
 // Each home turns its lights on at an hour of its own, from 18:00 to 23:00.
 function litIn(lent residents: Resident[], hour: i32): i32 {
   let lit: i32 = 0;
-  for (const r of residents) if (18 + (r.house % 6) <= hour) lit++;
+  for (const r of residents) if (18 + (r.house % 6) <= hour) ++lit;
   return lit;
 }
 
@@ -231,7 +231,7 @@ function day(seed: i32, talk: boolean): own Day {
   // ── Stage 1: the census, written as text and read back ──
 
   let censusText = "";
-  for (let i: i32 = 0; i < size * 20; i++) {
+  for (let i: i32 = 0; i < size * 20; ++i) {
     const name = `${FIRST[draw(inout random, FIRST.length)]} ${LAST[draw(inout random, LAST.length)]}`;
     const district = DISTRICTS[draw(inout random, DISTRICTS.length)];
     const job = JOBS[draw(inout random, JOBS.length)];
@@ -269,12 +269,12 @@ function day(seed: i32, talk: boolean): own Day {
     const district = person.district;
     const age = person.age;
     const entry: DistrictCount = byDistrict.has(district) ? byDistrict.get(district) : { people: 0, totalAge: 0 };
-    entry.people++;
+    ++entry.people;
     entry.totalAge += age;
     byDistrict.set(district, entry);
 
     if (age > residents[oldest].age) oldest = place;
-    place++;
+    ++place;
     anyDoctor = anyDoctor || person.job === "doctor";
     allAdults = allAdults && age >= 18;
     perks += perksOf(sectorOf(person.job));
@@ -297,15 +297,15 @@ function day(seed: i32, talk: boolean): own Day {
 
   // Each resident's place in `residents`, by id.
   const registry: Map<i64, i64> = new Map();
-  for (let k: i64 = 0; k < residents.length; k++) registry.set(residents[k].id, k);
+  for (let k: i64 = 0; k < residents.length; ++k) registry.set(residents[k].id, k);
 
   let lookups: i32 = 0;
   let missing: i32 = 0;
   const ids: i64[] = [3, -1, residents.length, 7];
   for (const id of ids) {
-    lookups++;
+    ++lookups;
     if (registry.has(id)) add(inout checksum, [residents[registry.get(id)].name]);
-    else missing++;
+    else ++missing;
   }
   const refused = ageRefusal(residents[oldest].age + 100);
   add(inout checksum, [String(lookups), String(missing), refused]);
@@ -315,7 +315,7 @@ function day(seed: i32, talk: boolean): own Day {
   // ── Stage 3: the residents in order, by merge sort, checked by sort ──
 
   const places: i64[] = [];
-  for (let k: i64 = 0; k < residents.length; k++) places.push(k);
+  for (let k: i64 = 0; k < residents.length; ++k) places.push(k);
   const ordered = mergeSort(lent residents, places);
   // The check sorts each resident's order key (orderKey), so its callback
   // reaches into no record.
@@ -325,7 +325,7 @@ function day(seed: i32, talk: boolean): own Day {
   expected.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   // The keys are unique, so the same keys in the same places are the same order.
   let agrees: boolean = true;
-  for (let k: i64 = 0; k < ordered.length; k++) if (keys[ordered[k]] !== expected[k]) agrees = false;
+  for (let k: i64 = 0; k < ordered.length; ++k) if (keys[ordered[k]] !== expected[k]) agrees = false;
   for (let k: i64 = 0; k < ordered.length; k += 25) add(inout checksum, [String(residents[ordered[k]].id)]);
   const eldest: string[] = [];
   for (const d of DISTRICTS) {
@@ -352,15 +352,15 @@ function day(seed: i32, talk: boolean): own Day {
   const WIDTH: i32 = 4 + toI32(Math.floor(size / 2));
   own const streets: Map<string, Street[]> = new Map();
   own const closed: Set<string> = new Set();
-  for (let y: i32 = 0; y < WIDTH; y++) {
-    for (let x: i32 = 0; x < WIDTH; x++) {
+  for (let y: i32 = 0; y < WIDTH; ++y) {
+    for (let x: i32 = 0; x < WIDTH; ++x) {
       if ((x + y) % 2 === 1 && draw(inout random, 9) === 0) closed.add(corner(x, y));
     }
   }
   closed.delete(corner(0, 0));
 
-  for (let y: i32 = 0; y < WIDTH; y++) {
-    for (let x: i32 = 0; x < WIDTH; x++) {
+  for (let y: i32 = 0; y < WIDTH; ++y) {
+    for (let x: i32 = 0; x < WIDTH; ++x) {
       const here = corner(x, y);
       if (x + 1 < WIDTH) connect(inout streets, lent closed, here, corner(x + 1, y), 1 + draw(inout random, 5));
       if (y + 1 < WIDTH) connect(inout streets, lent closed, here, corner(x, y + 1), 1 + draw(inout random, 5));
@@ -371,8 +371,8 @@ function day(seed: i32, talk: boolean): own Day {
 
   // The first closed corner, in reading order.
   let firstClosed = "none";
-  search: for (let y: i32 = 0; y < WIDTH; y++) {
-    for (let x: i32 = 0; x < WIDTH; x++) {
+  search: for (let y: i32 = 0; y < WIDTH; ++y) {
+    for (let x: i32 = 0; x < WIDTH; ++x) {
       if (closed.has(corner(x, y))) {
         firstClosed = corner(x, y);
         break search;
@@ -403,16 +403,16 @@ function day(seed: i32, talk: boolean): own Day {
 
   const LIMIT = size * 300;
   const isPrime: boolean[] = [];
-  for (let n: i32 = 0; n <= LIMIT; n++) isPrime.push(n >= 2);
-  for (let p: i32 = 2; p * p <= LIMIT; p++) {
+  for (let n: i32 = 0; n <= LIMIT; ++n) isPrime.push(n >= 2);
+  for (let p: i32 = 2; p * p <= LIMIT; ++p) {
     if (!isPrime[p]) continue;
     for (let multiple: i32 = p * p; multiple <= LIMIT; multiple += p) isPrime[multiple] = false;
   }
   let primeCount: i32 = 0;
-  for (let n: i32 = 0; n <= LIMIT; n++) if (isPrime[n]) primeCount++;
+  for (let n: i32 = 0; n <= LIMIT; ++n) if (isPrime[n]) ++primeCount;
   // The residents who live at a prime, counted.
   let lucky: i32 = 0;
-  for (const resident of residents) if (isPrime[resident.house]) lucky++;
+  for (const resident of residents) if (isPrime[resident.house]) ++lucky;
   const largest = isPrime.lastIndexOf(true);
   add(inout checksum, [String(primeCount), String(lucky), String(largest)]);
   sums.push(checksum.sum);
@@ -421,7 +421,7 @@ function day(seed: i32, talk: boolean): own Day {
   // ── Stage 6: the newsletter, and its words counted ──
 
   let newsletter: string = "";
-  for (let issue: i32 = 1; issue <= size * 4; issue++) {
+  for (let issue: i32 = 1; issue <= size * 4; ++issue) {
     const pick = draw(inout random, residents.length);
     newsletter += `${NEWS[issue % NEWS.length]} ${residents[pick].name.toUpperCase()} of ${residents[pick].district} writes in. `;
   }
@@ -439,20 +439,20 @@ function day(seed: i32, talk: boolean): own Day {
   ranked.sort((a, b) => (a.count !== b.count ? b.count - a.count : a.word < b.word ? -1 : 1));
   let longest = "";
   for (const word of counts.keys()) if (word.length > longest.length) longest = word;
-  for (let k: i64 = 0; k < Math.min(10, ranked.length); k++) add(inout checksum, [ranked[k].word, String(ranked[k].count)]);
+  for (let k: i64 = 0; k < Math.min(10, ranked.length); ++k) add(inout checksum, [ranked[k].word, String(ranked[k].count)]);
   add(inout checksum, [longest]);
   sums.push(checksum.sum);
   if (talk) {
     print_line(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.sum}`);
     const most: string[] = [];
-    for (let k: i64 = 0; k < Math.min(4, ranked.length); k++) most.push(laidOut([`'${ranked[k].word}'`, `${ranked[k].count}`], "[", "]", 2));
+    for (let k: i64 = 0; k < Math.min(4, ranked.length); ++k) most.push(laidOut([`'${ranked[k].word}'`, `${ranked[k].count}`], "[", "]", 2));
     print_line(`most used: ${laidOut(most, "[", "]", 0)}`);
     print_line(`${"headline:".padEnd(12, " ")}${newsletter.slice(0, newsletter.indexOf(".") + 1)}`);
   }
 
   // ── The evening's count: the lights on at each hour, 19:00 to 22:00 ──
 
-  for (let hour: i32 = 19; hour <= 22; hour++) add(inout checksum, [String(hour), String(litIn(lent residents, hour))]);
+  for (let hour: i32 = 19; hour <= 22; ++hour) add(inout checksum, [String(hour), String(litIn(lent residents, hour))]);
   sums.push(checksum.sum);
 
   return { sums, residents };
@@ -465,9 +465,9 @@ for (const stage of STAGES) ledgers.push({ sum: 7 });
 // The last day kept whole, its residents read at evening (Steve 12-17: a
 // field's loan waits, so the Day is held, not its residents alone).
 own let lastCity: Day = { sums: [], residents: [] };
-for (let round: i32 = 0; round < rounds; round++) {
+for (let round: i32 = 0; round < rounds; ++round) {
   own const today: Day = day(2026 + round, round === 0);
-  for (let k: i64 = 0; k < today.sums.length; k++) {
+  for (let k: i64 = 0; k < today.sums.length; ++k) {
     const ledger: Checksum = { sum: ledgers[k].sum };
     add(inout ledger, [String(today.sums[k])]);
     ledgers[k] = ledger;
@@ -480,11 +480,11 @@ for (let round: i32 = 0; round < rounds; round++) {
 // a loop: the lines come in the order node's timers printed them.)
 
 print_line(`${rounds} days in the city; the last waits for evening`);
-for (let hour: i32 = 19; hour <= 22; hour++) print_line(`${hour}:00, lights on in ${litIn(lent lastCity.residents, hour)} homes`);
+for (let hour: i32 = 19; hour <= 22; ++hour) print_line(`${hour}:00, lights on in ${litIn(lent lastCity.residents, hour)} homes`);
 const combined: Checksum = { sum: 7 };
 for (const ledger of ledgers) add(inout combined, [String(ledger.sum)]);
 const stageSums: string[] = [];
-for (let k: i64 = 0; k < STAGES.length; k++) stageSums.push(`${STAGES[k]} ${ledgers[k].sum}`);
+for (let k: i64 = 0; k < STAGES.length; ++k) stageSums.push(`${STAGES[k]} ${ledgers[k].sum}`);
 print_line(`ledgers: ${stageSums.join(", ")}`);
 const report: string[] = [`rounds: ${rounds}`, `size: ${size}`, "done: true", `combined: ${combined.sum}`];
 print_line(`midnight: ${laidOut(report, "{", "}", 0)}`);

@@ -53,14 +53,14 @@ uses	13	{name="w", index=57, line=18, column=19, role=Read, code=Ordinary}
 uses	14	{name="seen", index=61, line=19, column=7, role=Read, code=Ordinary}
 uses	15	{name="add", index=63, line=19, column=12, role=Field, code=Ordinary}
 uses	16	{name="w", index=65, line=19, column=16, role=Read, code=Ordinary}
-uses	17	{name="distinct", index=68, line=20, column=7, role=Updated, code=Ordinary}
+uses	17	{name="distinct", index=69, line=20, column=9, role=Updated, code=Ordinary}
 uses	18	{name="count", index=74, line=23, column=7, role=Bound, code=Ordinary}
 uses	19	{name="left", index=83, line=24, column=12, role=Bound, code=Ordinary}
 uses	20	{name="distinct", index=87, line=24, column=24, role=Read, code=Ordinary}
 uses	21	{name="left", index=89, line=24, column=34, role=Read, code=Ordinary}
 uses	22	{name="left", index=93, line=24, column=44, role=Updated, code=Ordinary}
 uses	23	{name="width", index=95, line=24, column=52, role=Read, code=Ordinary}
-uses	24	{name="count", index=97, line=24, column=59, role=Updated, code=Ordinary}
+uses	24	{name="count", index=98, line=24, column=61, role=Updated, code=Ordinary}
 uses	25	{name="count", index=101, line=25, column=10, role=Read, code=Ordinary}
 uses	26	{name="report", index=105, line=28, column=10, role=Bound, code=Ordinary}
 uses	27	{name="words", index=107, line=28, column=17, role=Bound, code=Ordinary}
@@ -78,7 +78,7 @@ uses	38	{name="words", index=160, line=40, column=9, role=Bound, code=Ordinary}
 uses	39	{name="i", index=168, line=41, column=12, role=Bound, code=Ordinary}
 uses	40	{name="i", index=172, line=41, column=19, role=Read, code=Ordinary}
 uses	41	{name="n", index=174, line=41, column=23, role=Read, code=Ordinary}
-uses	42	{name="i", index=176, line=41, column=26, role=Updated, code=Ordinary}
+uses	42	{name="i", index=177, line=41, column=28, role=Updated, code=Ordinary}
 uses	43	{name="words", index=179, line=41, column=31, role=Read, code=Ordinary}
 uses	44	{name="push", index=181, line=41, column=37, role=Field, code=Ordinary}
 uses	45	{name="i", index=185, line=41, column=48, role=Read, code=Ordinary}

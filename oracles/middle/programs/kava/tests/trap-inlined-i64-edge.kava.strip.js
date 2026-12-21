@@ -10,7 +10,7 @@ function mid(y) {
 }
 function go(n, top) {
   let last = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     last = mid(top - i) + (inner((i)));
     console.log(`${last}`);
   }

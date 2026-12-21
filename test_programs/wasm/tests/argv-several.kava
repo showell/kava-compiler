@@ -4,5 +4,5 @@
 // read as a number.
 const args: string[] = process.argv;
 print_line(`${args.length}`);
-for (let i: i64 = 2; i < args.length; i++) print_line(`${i} ${"[" + args[i] + "]"} ${args[i].length}`);
+for (let i: i64 = 2; i < args.length; ++i) print_line(`${i} ${"[" + args[i] + "]"} ${args[i].length}`);
 print_line(`${Number(args[6]) + 1} ${args === process.argv}`);

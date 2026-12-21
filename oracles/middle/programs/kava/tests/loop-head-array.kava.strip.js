@@ -6,7 +6,7 @@
 function total(xs) {
   let t = 0;
   for (const k of [xs.length, 2]) {
-    for (let i = 0; i < k; i++) t += i;
+    for (let i = 0; i < k; ++i) t += i;
   }
   for (const w of ["ab", "c"]) t += w.length;
   return t;

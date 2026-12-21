@@ -53,7 +53,7 @@ const JOBS = ["baker", "nurse", "doctor", "teacher", "smith", "clerk", "none"];
 
 let censusText = "";
 // SUPPORTS the C-form for, and ++
-for (let i = 0; i < SIZE * 20; i++) {
+for (let i = 0; i < SIZE * 20; ++i) {
   // SUPPORTS template strings
   const name = `${FIRST[random(FIRST.length)]} ${LAST[random(LAST.length)]}`;
   const district = DISTRICTS[random(DISTRICTS.length)];
@@ -132,7 +132,7 @@ for (const person of residents) {
   // SUPPORTS rest in an object pattern
   const { district, age, ...rest } = person;
   const entry = byDistrict.get(district) ?? { people: 0, totalAge: 0 };
-  entry.people++;
+  ++entry.people;
   entry.totalAge += age;
   byDistrict.set(district, entry);
 
@@ -182,10 +182,10 @@ for (const id of [3, -1, residents.length, 7]) {
   } catch (e) {
     // SUPPORTS throwing again what was caught
     if (e.name !== "TypeError") throw e;
-    missing++;
+    ++missing;
     lastMessage = e.message;
   } finally {
-    lookups++;
+    ++lookups;
   }
 }
 let refused = "";
@@ -247,8 +247,8 @@ const corner = (x, y) => `${x},${y}`;
 const streets = new Map();
 // SUPPORTS Set
 const closed = new Set();
-for (let y = 0; y < WIDTH; y++) {
-  for (let x = 0; x < WIDTH; x++) {
+for (let y = 0; y < WIDTH; ++y) {
+  for (let x = 0; x < WIDTH; ++x) {
     if ((x + y) % 2 === 1 && random(9) === 0) closed.add(corner(x, y));
   }
 }
@@ -262,8 +262,8 @@ function connect(a, b, length) {
   }
 }
 
-for (let y = 0; y < WIDTH; y++) {
-  for (let x = 0; x < WIDTH; x++) {
+for (let y = 0; y < WIDTH; ++y) {
+  for (let x = 0; x < WIDTH; ++x) {
     if (x + 1 < WIDTH) connect(corner(x, y), corner(x + 1, y), 1 + random(5));
     if (y + 1 < WIDTH) connect(corner(x, y), corner(x, y + 1), 1 + random(5));
   }
@@ -298,8 +298,8 @@ const { distance, previous } = shortestWalks(corner(0, 0));
 // The first closed corner, in reading order.
 let firstClosed = "none";
 // SUPPORTS labelled break
-search: for (let y = 0; y < WIDTH; y++) {
-  for (let x = 0; x < WIDTH; x++) {
+search: for (let y = 0; y < WIDTH; ++y) {
+  for (let x = 0; x < WIDTH; ++x) {
     if (closed.has(corner(x, y))) {
       firstClosed = corner(x, y);
       break search;
@@ -332,13 +332,13 @@ print_line(`  checksum ${checksum.value()}`);
 const LIMIT = SIZE * 300;
 // SUPPORTS Array.from, of an object with a length, with a mapper
 const isPrime = Array.from({ length: LIMIT + 1 }, (_, n) => n >= 2);
-for (let p = 2; p * p <= LIMIT; p++) {
+for (let p = 2; p * p <= LIMIT; ++p) {
   // SUPPORTS !
   if (!isPrime[p]) continue;
   for (let multiple = p * p; multiple <= LIMIT; multiple += p) isPrime[multiple] = false;
 }
 let primeCount = 0;
-for (let n = 0; n <= LIMIT; n++) if (isPrime[n]) primeCount++;
+for (let n = 0; n <= LIMIT; ++n) if (isPrime[n]) ++primeCount;
 // SUPPORTS destructuring in parameters
 const lucky = residents.filter(({ house }) => isPrime[house]);
 const largest = isPrime.lastIndexOf(true);
@@ -353,7 +353,7 @@ const NEWS = [
   "Teachers say the smith fixed the bell, and the bell rings again!",
 ];
 let newsletter = "";
-for (let issue = 1; issue <= SIZE * 4; issue++) {
+for (let issue = 1; issue <= SIZE * 4; ++issue) {
   const { name, district } = residents[random(residents.length)];
   newsletter += `${NEWS[issue % NEWS.length]} ${name.toUpperCase()} of ${district} writes in. `;
 }
@@ -386,7 +386,7 @@ clearTimeout(forgotten);
 let hour = 18;
 // SUPPORTS setInterval and clearInterval
 const clock = setInterval(() => {
-  hour++;
+  ++hour;
   checksum.add(hour, lit(hour));
   print_line(`${hour}:00, lights on in ${lit(hour)} homes`);
   if (hour === 22) clearInterval(clock);

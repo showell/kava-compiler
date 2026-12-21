@@ -7,7 +7,7 @@ type Count = { n: i32, total: i64 };
 type Holder = { m: Map<string, i64>, s: Set<i64> };
 function made(n: i32): Map<string, i64> {
   const m: Map<string, i64> = new Map();
-  for (let i: i32 = 0; i < n; i++) m.set("key" + String(i), toI64(i) * 3);
+  for (let i: i32 = 0; i < n; ++i) m.set("key" + String(i), toI64(i) * 3);
   return m;
 }
 function total(m: Map<string, i64>): i64 {
@@ -26,7 +26,7 @@ function main(): void {
   m.set("key0", 7);
   let order = "";
   let i: i32 = 0;
-  for (const [k, v] of m) { if (i < 3 || i > 57) order += k + "=" + String(v) + " "; i++; }
+  for (const [k, v] of m) { if (i < 3 || i > 57) order += k + "=" + String(v) + " "; ++i; }
   print_line(order);
   const long = "a very long key, longer than thirty-two bytes, to take the rounds";
   const u: Map<string, string> = new Map();
@@ -34,7 +34,7 @@ function main(): void {
   u.set(long + "!", "M");
   print_line(`${u.get(long)} ${u.get("é ü 🙂")} ${u.get("")} ${u.get(long + "!")} ${u.size}`);
   const ids: Map<i64, Count> = new Map();
-  for (let j: i64 = -5; j < 40; j++) ids.set(j * 1000003, { n: 0, total: j });
+  for (let j: i64 = -5; j < 40; ++j) ids.set(j * 1000003, { n: 0, total: j });
   ids.get(5 * 1000003).n += 2;
   print_line(`${ids.size} ${ids.get(5 * 1000003).n} ${ids.get(-5 * 1000003).total} ${ids.has(-1)} ${ids.has(-5000015)}`);
   const lists: Map<string, string[]> = new Map();
@@ -44,7 +44,7 @@ function main(): void {
   }
   for (const [k, l] of lists.entries()) print_line(`${k} ${l.join(",")}`);
   const s: Set<i64> = new Set();
-  for (let j: i64 = 0; j < 30; j++) s.add(j % 7);
+  for (let j: i64 = 0; j < 30; ++j) s.add(j % 7);
   s.delete(3);
   s.add(3);
   let ss = "";
@@ -53,7 +53,7 @@ function main(): void {
   const h: Holder = { m: made(3), s };
   print_line(`${h.m.size} ${h.s.size} ${total(h.m)}`);
   const churn: Map<string, i64> = new Map();
-  for (let j: i32 = 0; j < 200; j++) { churn.set("x" + String(j), 1); if (j > 2) churn.delete("x" + String(j - 2)); }
+  for (let j: i32 = 0; j < 200; ++j) { churn.set("x" + String(j), 1); if (j > 2) churn.delete("x" + String(j - 2)); }
   let cs = "";
   for (const k of churn.keys()) cs += k + " ";
   print_line(`${churn.size} ${cs}`);

@@ -3,7 +3,7 @@
 // up from it may start below 0: a length is an array's or a string's.
 function spin(n     , o                 )                     {
   let count      = 0;
-  for (let j      = o.length; j < n; j++) count++;
+  for (let j      = o.length; j < n; ++j) ++count;
   return count;
 }
 

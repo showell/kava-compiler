@@ -4,7 +4,7 @@
 // after the loops that ran no pass or stayed within 2^53.
 function at(a, b, n) {
   let sum = 0;
-  for (let i = 0; i < n; i++) sum = sum + a * b + i;
+  for (let i = 0; i < n; ++i) sum = sum + a * b + i;
   return sum;
 }
 console.log(`${at(9007199254740991, 9007199254740991, 0)}`);

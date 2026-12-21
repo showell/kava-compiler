@@ -10,7 +10,7 @@ function length_of(vs       )      {
 function reads(xs       )                                {
   const out        = [];
   let t      = 0;
-  for (let i      = 0; i < xs.length; i++) {
+  for (let i      = 0; i < xs.length; ++i) {
     t += xs[i] + length_of(xs) + measured();
     if (xs.includes(i)) out.push(i);
     const seen           = new Set(xs.slice(0, xs.length));

@@ -41,7 +41,7 @@ let pin ?(before = "") body =
 
 let () =
   same "i < n, i++: proved"
-    (proved (pin "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "step 3:29";
+    (proved (pin "for (let i: i64 = 0; i < n; ++i) { t = t + xs[0]; }")) "step 3:29";
   same "i < n, i = i + 1 last in a while: proved"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { t = t + xs[0]; i = i + 1; }")) "sum 4:38";
   same "i < xs.length, i += 1: proved"
@@ -55,40 +55,40 @@ let () =
   same "near miss: the array pushed later: no fact"
     (proved (pin "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }\nps.push(4);")) "none";
   same "near miss: i stepped again in the body"
-    (proved (pin "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; i += 1; }")) "none";
+    (proved (pin "for (let i: i64 = 0; i < n; ++i) { t = t + xs[0]; i += 1; }")) "none";
   same "near miss: a statement after the step in a while"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { i = i + 1; t = t + xs[0]; }")) "none";
   same "near miss: a do-while (its first trip is untested)"
     (proved (pin "let i: i64 = 0;\ndo { t = t + xs[0]; i = i + 1; } while (i < n);")) "none";
   same "near miss: a step up under i > m"
-    (proved (pin "for (let i: i64 = 0; i > m; i++) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i64 = 0; i > m; ++i) { t = t + xs[0]; }")) "none";
   same "i <= 100: proved"
-    (proved (pin "for (let i: i64 = 0; i <= 100; i++) { t = t + xs[0]; }")) "step 3:32";
+    (proved (pin "for (let i: i64 = 0; i <= 100; ++i) { t = t + xs[0]; }")) "step 3:32";
   same "near miss: i <= n, n unbounded (n may be 2^53 - 1)"
-    (proved (pin "for (let i: i64 = 0; i <= n; i++) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i64 = 0; i <= n; ++i) { t = t + xs[0]; }")) "none";
   same "near miss: i <= 2^53 - 1 exactly"
-    (proved (pin "for (let i: i64 = 0; i <= 9007199254740991; i++) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i64 = 0; i <= 9007199254740991; ++i) { t = t + xs[0]; }")) "none";
   same "i <= 2^53 - 2: proved"
-    (proved (pin "for (let i: i64 = 0; i <= 9007199254740990; i++) { t = t + xs[0]; }")) "step 3:45";
+    (proved (pin "for (let i: i64 = 0; i <= 9007199254740990; ++i) { t = t + xs[0]; }")) "step 3:45";
   same "near miss: an i32 compared as a double"
-    (proved (pin "const big: number = 1e300;\nfor (let i: i32 = 0; i < big; i++) { t = t + xs[0]; }")) "none";
+    (proved (pin "const big: number = 1e300;\nfor (let i: i32 = 0; i < big; ++i) { t = t + xs[0]; }")) "none";
   same "an i64 compared as a double: kava refuses it first"
-    (proved (pin "for (let i: i64 = 0; i < 2.5; i++) { t = t + xs[0]; }"))
+    (proved (pin "for (let i: i64 = 0; i < 2.5; ++i) { t = t + xs[0]; }"))
     "kava refused: type: `i < 2.5` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`)";
   same "a limit the body writes: proved (only its value at the test matters)"
-    (proved (pin "let e: i64 = n;\nfor (let i: i64 = 0; i < e; i++) { e = e - 1; t = t + xs[0]; }")) "step 4:29";
+    (proved (pin "let e: i64 = n;\nfor (let i: i64 = 0; i < e; ++i) { e = e - 1; t = t + xs[0]; }")) "step 4:29";
   same "i-- under i >= 0: proved"
-    (proved (pin "for (let i: i64 = n; i >= 0; i--) { t = t + xs[0]; }")) "step 3:30";
+    (proved (pin "for (let i: i64 = n; i >= 0; --i) { t = t + xs[0]; }")) "step 3:30";
   same "near miss: i-- under i >= m, m unbounded"
-    (proved (pin "for (let i: i64 = n; i >= m; i--) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i64 = n; i >= m; --i) { t = t + xs[0]; }")) "none";
   same "i = i - 1 under i > m: proved"
     (proved (pin "let i: i64 = n;\nwhile (i > m) { t = t + xs[0]; i = i - 1; }")) "sum 4:38";
   same "near miss: i >= -(2^53 - 1) exactly"
-    (proved (pin "for (let i: i64 = n; i >= -9007199254740991; i--) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i64 = n; i >= -9007199254740991; --i) { t = t + xs[0]; }")) "none";
   same "an i32 index under an i32 bound: proved"
-    (proved (pin "for (let i: i32 = 0; i < k; i++) { t = t + xs[0]; }")) "step 3:29";
+    (proved (pin "for (let i: i32 = 0; i < k; ++i) { t = t + xs[0]; }")) "step 3:29";
   same "near miss: an i32 index under an i64 bound"
-    (proved (pin "for (let i: i32 = 0; i < n; i++) { t = t + xs[0]; }")) "none";
+    (proved (pin "for (let i: i32 = 0; i < n; ++i) { t = t + xs[0]; }")) "none";
   same "near miss: a top-level index (a called function could write it)"
     (proved (pin ~before:"let g: i64 = 0;\n" "g = 0;\nwhile (g < n) { t = t + xs[0]; g = g + 1; }")) "none";
   same "near miss: a function inside writes the index"
@@ -112,17 +112,17 @@ let () =
   same "near miss: a remainder of a count, plus 2 (the step alone proved)"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { const left: i64 = i % n; t = left + 2; i = i + 1; }")) "sum 4:62";
   same "squares' scan: left + 1, right++, right - left and i's step proved"
-    (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = i % n;\nfor (let right: i64 = left + 1; right < n; right++) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 6:65, sum 7:7";
+    (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = i % n;\nfor (let right: i64 = left + 1; right < n; ++right) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 6:65, sum 7:7";
   same "near miss: left of either sign (right - left could pass 2^53)"
-    (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = m % n;\nfor (let right: i64 = left + 1; right < n; right++) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 7:7";
+    (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = m % n;\nfor (let right: i64 = left + 1; right < n; ++right) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 7:7";
   same "a length less 1: proved"
     (proved (pin "t = xs.length - 1;")) "sum 3:15";
   same "near miss: a length plus 1"
     (proved (pin "t = xs.length + 1;")) "none";
   same "a local from 0 only stepped up, less 1: proved"
-    (proved (pin "let c: i64 = 0;\nc++;\nt = c - 1;")) "sum 5:7";
+    (proved (pin "let c: i64 = 0;\n++c;\nt = c - 1;")) "sum 5:7";
   same "near miss: the local also written from a parameter"
-    (proved (pin "let c: i64 = 0;\nc = n;\nc++;\nt = c - 1;")) "none";
+    (proved (pin "let c: i64 = 0;\nc = n;\n++c;\nt = c - 1;")) "none";
   same "near miss: the local also written by a compound of a value"
     (proved (pin "let c: i64 = 0;\nc += n;\nt = c - 1;")) "none";
   same "near miss: two locals written from each other (a cycle has the type's range)"
@@ -150,7 +150,7 @@ let () =
   same "a closure that writes another local: the sum proved"
     (proved (pin "let c: i64 = 0;\nconst f = (): void => { t = n; };\nf();\nt = c + 1;")) "sum 6:7";
   same "a compiled pin: the step elided, the sum checked"
-    (census (pin "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
+    (census (pin "for (let i: i64 = 0; i < n; ++i) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
   same "identity: a twin sum at one offset stops loudly" (twin_sum (pin "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
   same "near miss: no twin" (twin_sum (pin "t = t + 1;") ~twin:false) "sites found";
   same "an i64's negation: its check elided" (census (pin "t = -n;")) "1 traps, 0 checked, 0 kept, 1 elided";

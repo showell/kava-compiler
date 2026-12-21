@@ -5,7 +5,7 @@
 // Each pass's array dies with it: reset, over many passes.
 function safeSum(n) {
   let t = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const a = [i, i + 1, i + 2];
     t = t + a[0] + a[2];
   }
@@ -16,7 +16,7 @@ function safeSum(n) {
 // no reset, and both print as made.
 function keptOut(n) {
   let last = [0, 0];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     last = [i, i * 2];
     const junk = [i + 100, i + 200, i + 300];
     if (junk[0] < 0) return junk;
@@ -29,7 +29,7 @@ function keptOut(n) {
 // Each pass's array pushed onto an older array: no reset.
 function outer(n) {
   const keep = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const a = [i, i + 1];
     keep.push(a);
     const pad = [99, 98, 97];
@@ -42,7 +42,7 @@ function outer(n) {
 
 // A `return` from inside the loop, with its pass's array.
 function found(n) {
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const a = [i, i * i];
     if (i === 3) return a;
     const pad = [1, 2, 3, 4];
@@ -54,9 +54,9 @@ function found(n) {
 // Nested loops: the inner pass's blocks go, the outer pass's row stays.
 function nested(n) {
   let t = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const row = [i, i + 1];
-    for (let j = 0; j < n; j++) {
+    for (let j = 0; j < n; ++j) {
       const cell = [j, row[1]];
       t = t + cell[0] * cell[1];
     }
@@ -73,7 +73,7 @@ function keepIt(a) {
 }
 function keeper(n) {
   let t = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     t = t + keepIt([i, i + 10]);
     const pad = [5, 5, 5];
     t = t + pad[0];
@@ -87,7 +87,7 @@ function keeper(n) {
 // each pass (reset).
 function joined(n) {
   let s = "";
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const w = "w" + i;
     s = s + w + ",";
   }
@@ -95,7 +95,7 @@ function joined(n) {
 }
 function lengths(n) {
   let t = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     const w = "item" + i;
     t = t + (w.length);
   }
@@ -106,7 +106,7 @@ function lengths(n) {
 // copies hand their pass's array back.
 function spanSum(px, from, to) {
   let t = 0;
-  for (let x = from; x < to; x++) {
+  for (let x = from; x < to; ++x) {
     const pair = [px[x], 1];
     t = t + pair[0] + pair[1];
   }

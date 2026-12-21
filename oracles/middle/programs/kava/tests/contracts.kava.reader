@@ -177,8 +177,8 @@ uses	28	{name="x", index=96, line=18, column=12, role=Bound, code=Ordinary}
 uses	29	{name="from", index=100, line=18, column=21, role=Read, code=Ordinary}
 uses	30	{name="x", index=102, line=18, column=27, role=Read, code=Ordinary}
 uses	31	{name="to", index=104, line=18, column=31, role=Read, code=Ordinary}
-uses	32	{name="x", index=106, line=18, column=35, role=Updated, code=Ordinary}
-uses	33	{name="count", index=109, line=18, column=40, role=Updated, code=Ordinary}
+uses	32	{name="x", index=107, line=18, column=37, role=Updated, code=Ordinary}
+uses	33	{name="count", index=110, line=18, column=42, role=Updated, code=Ordinary}
 uses	34	{name="count", index=113, line=19, column=10, role=Read, code=Ordinary}
 uses	35	{name="span", index=117, line=23, column=10, role=Bound, code=Ordinary}
 uses	36	{name="a", index=119, line=23, column=15, role=Bound, code=Ordinary}
@@ -259,7 +259,7 @@ uses	110	{name="sum", index=388, line=53, column=7, role=Bound, code=Ordinary}
 uses	111	{name="i", index=397, line=54, column=12, role=Bound, code=Ordinary}
 uses	112	{name="i", index=403, line=54, column=24, role=Read, code=Ordinary}
 uses	113	{name="n", index=405, line=54, column=28, role=Read, code=Ordinary}
-uses	114	{name="i", index=407, line=54, column=31, role=Updated, code=Ordinary}
+uses	114	{name="i", index=408, line=54, column=33, role=Updated, code=Ordinary}
 uses	115	{name="sum", index=410, line=54, column=36, role=Updated, code=Ordinary}
 uses	116	{name="next", index=412, line=54, column=43, role=Read, code=Ordinary}
 uses	117	{name="i", index=414, line=54, column=48, role=Read, code=Ordinary}

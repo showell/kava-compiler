@@ -36,7 +36,7 @@ function once(i: i64): number {
 function main(): void {
   const sums: number[] = [];
   let t: number = 0;
-  for (let i: i64 = 0; i < 100000; i++) {
+  for (let i: i64 = 0; i < 100000; ++i) {
     t = t + once(i);
     if (i % 1000 === 0) {
       sums.push(t);

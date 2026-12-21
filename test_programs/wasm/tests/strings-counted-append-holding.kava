@@ -9,7 +9,7 @@ function label(i: i64): string {
 function build(n: i64): string {
   let s: string = label(n);
   const kept: string[] = [];
-  for (let i: i64 = 0; i < n; i++) {
+  for (let i: i64 = 0; i < n; ++i) {
     s += "x";
     s = s + "y";
     if (i === 3) kept.push(s);

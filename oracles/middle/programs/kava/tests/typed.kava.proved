@@ -1,6 +1,6 @@
 kava-proved 1
 traps	4
-trap	0	8	32	Stepped(Increment, Postfix)	i32
+trap	0	8	32	Stepped(Increment, Prefix)	i32
 trap	1	8	37	Compound("+=")	i32
 trap	2	13	10	Divided	i64
 trap	3	17	18	Kept	number

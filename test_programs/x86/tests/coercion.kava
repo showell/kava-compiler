@@ -84,7 +84,7 @@ const thrown = [
   },
   () => {
     const c = 1;
-    c++;
+    ++c;
   },
   () => {
     const c = 1;

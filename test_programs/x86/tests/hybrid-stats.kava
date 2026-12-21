@@ -12,7 +12,7 @@ function sumOfSquares(xs: number[]): number {
 function countBelow(xs: number[], limit: number): i64 {
   let count: i64 = 0;
   for (const x of xs) {
-    if (x < limit) count++;
+    if (x < limit) ++count;
   }
   return count;
 }
@@ -24,7 +24,7 @@ function described(label, value) {
   return label + " is " + typeof value;
 }
 const samples: number[] = [];
-for (let i: i64 = 0; i < 1000; i++) samples.push(toNumber(i) * 0.25);
+for (let i: i64 = 0; i < 1000; ++i) samples.push(toNumber(i) * 0.25);
 function report(base, factor) {
   const limit = scaled(base, factor);
   print_line(`${described("squares", sumOfSquares(samples))}`);

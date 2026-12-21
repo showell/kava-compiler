@@ -2,7 +2,7 @@
 function main(xs, k, rs) {
   rs.length = k;
   let c = 0;
-  for (let i = 0; i < xs.length; i++) c++;
+  for (let i = 0; i < xs.length; ++i) ++c;
   return c;
 }
 

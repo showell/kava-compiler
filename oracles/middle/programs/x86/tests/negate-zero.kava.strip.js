@@ -5,7 +5,7 @@ function neg(x) {
   return -x;
 }
 let a = 0;
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   console.log(`${-i} ${1 / -i} ${neg(i)} ${1 / neg(i)} ${-(i + 1)}`);
 }
 console.log(`${-a} ${1 / -a} ${[-1, 2, -3]} ${[2, -0]}`);

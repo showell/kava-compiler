@@ -108,7 +108,7 @@ function distance(a     , b     )      {
 
 // Cost: one look at each queen below the row, so linear in the row.
 function is_safe(cols       , row     , col     )                                             {
-	for (let below      = 0; below < row; below++) {
+	for (let below      = 0; below < row; ++below) {
 		const other      = cols[below];
 		if (other === col || distance(other, col) === row - below) return false;
 	}
@@ -118,7 +118,7 @@ function is_safe(cols       , row     , col     )                               
 // The search's step. Cost: each column of the row against each queen
 // below it, so quadratic in the board's size (the row is below n).
 function first_safe(cols       , row     , from     , n     )                                                                   {
-	for (let col      = from; col < n; col++) {
+	for (let col      = from; col < n; ++col) {
 		if (is_safe(cols, row, col)) return col;
 	}
 	return -1;
@@ -153,7 +153,7 @@ function copied(xs       )        {
 
 function prefix(xs       , count     )        {
 	const out        = [];
-	for (let i      = 0; i < count; i++) out.push(xs[i]);
+	for (let i      = 0; i < count; ++i) out.push(xs[i]);
 	return out;
 }
 
@@ -202,7 +202,7 @@ function search(n     , limit     )          {
 		// prove `board.length <= n`; this goes back to `===` once its contracts
 		// have loop invariants or an ensures that carries it.
 		if (height >= n) {
-			found++;
+			++found;
 			events.push(noted("solution", n - 1, -1, -1, copied(board), board));
 			if (found === limit) break;
 		} else {
@@ -277,8 +277,8 @@ function turn_square(k     , x     , y     , n     )        {
 
 function turn_solution(k     , cols       , n     )        {
 	const out        = [];
-	for (let i      = 0; i < n; i++) out.push(-1);
-	for (let row      = 0; row < n; row++) {
+	for (let i      = 0; i < n; ++i) out.push(-1);
+	for (let row      = 0; row < n; ++row) {
 		const sq        = turn_square(k, cols[row], row, n);
 		out[sq[1]] = sq[0];
 	}
@@ -286,7 +286,7 @@ function turn_solution(k     , cols       , n     )        {
 }
 
 function same_cols(a       , b       )          {
-	for (let i      = 0; i < a.length; i++) {
+	for (let i      = 0; i < a.length; ++i) {
 		if (a[i] !== b[i]) return false;
 	}
 	return true;
@@ -297,7 +297,7 @@ function solution_numbered(solutions         , k     )        {
 	let i      = 0;
 	for (const cols of solutions) {
 		if (i === k) return cols;
-		i++;
+		++i;
 	}
 	return [];
 }
@@ -305,14 +305,14 @@ function solution_numbered(solutions         , k     )        {
 function families(solutions         , n     )           {
 	const out           = [];
 	let count      = 0;
-	for (let i      = 0; i < solutions.length; i++) {
+	for (let i      = 0; i < solutions.length; ++i) {
 		let found_earlier      = -1;
 		let found_turn      = 0;
 		const mine        = solution_numbered(solutions, i);
-		for (let j      = 0; j < i && found_earlier < 0; j++) {
+		for (let j      = 0; j < i && found_earlier < 0; ++j) {
 			if (out[j].earlier >= 0) continue;
 			const theirs        = solution_numbered(solutions, j);
-			for (let k      = 1; k < 8 && found_earlier < 0; k++) {
+			for (let k      = 1; k < 8 && found_earlier < 0; ++k) {
 				if (same_cols(turn_solution(k, theirs, n), mine)) {
 					found_earlier = j;
 					found_turn = k;
@@ -320,7 +320,7 @@ function families(solutions         , n     )           {
 			}
 		}
 		if (found_earlier < 0) {
-			count++;
+			++count;
 			out.push({ family: count, earlier: -1, turn: 0 });
 		} else {
 			out.push({ family: out[found_earlier].family, earlier: found_earlier, turn: found_turn });
@@ -376,7 +376,7 @@ function plan_made()       {
 		if (top_stuck < 0 && k === "stuck" && e.row === S.n - 1) top_stuck = at;
 		if (first_win < 0 && k === "solution") first_win = at;
 		if (first_win >= 0 && resumed < 0 && k === "advance") resumed = at;
-		at++;
+		++at;
 	}
 	const pace       = S.pace;
 	const edges        = [top_stuck, first_win, resumed];
@@ -397,11 +397,11 @@ function plan_made()       {
 		if (i === resumed + 1) ramps[1] = clock;
 		const speed         = speed_of(pace, edges, ramps, i, clock);
 		const snap          = i > resumed && speed >= pace.snap_from;
-		if (e.kind === "solution") solved++;
-		if (e.kind === "advance" || e.kind === "remove") backs++;
-		if (e.kind === "stuck") dead++;
+		if (e.kind === "solution") ++solved;
+		if (e.kind === "advance" || e.kind === "remove") ++backs;
+		if (e.kind === "stuck") ++dead;
 		if (snap && e.kind === "stuck") {
-			i++;
+			++i;
 			continue;
 		}
 		let dur         = Math.max(beat_of(S.beat, e.kind) / speed, floor_of(S.floor, e.kind));
@@ -422,7 +422,7 @@ function plan_made()       {
 		events.push(timed);
 		starts.push(clock);
 		clock += dur;
-		i++;
+		++i;
 	}
 	const last        = event_numbered(events, toI32(events.length - 1));
 	let family_count      = 0;
@@ -439,7 +439,7 @@ function event_numbered(events         , k     )                                
 	let i      = 0;
 	for (const e of events) {
 		if (i === k) return e;
-		i++;
+		++i;
 	}
 	return timed_of(beat_event("none", []), 0, 1, 1, false, false, [0, 0, 0]);
 }
@@ -505,16 +505,16 @@ function board_at(t        )        {
 	const S        = plan().story;
 	const queens          = [];
 	const columns        = [];
-	for (let r      = 0; r < S.n; r++) columns.push(-1);
+	for (let r      = 0; r < S.n; ++r) columns.push(-1);
 	if (e.snap) {
-		for (let r      = 0; r < e.after.length; r++) {
+		for (let r      = 0; r < e.after.length; ++r) {
 			queens.push({ row: r, x: e.after[r], lift: 0, alpha: 1, scale: 1, moving: false });
 			columns[r] = e.after[r];
 		}
 		return { at: at, queens: queens, columns: columns };
 	}
 	const before        = e.before;
-	for (let r      = 0; r < before.length; r++) {
+	for (let r      = 0; r < before.length; ++r) {
 		if ((e.kind === "advance" || e.kind === "remove") && r === e.row) continue;
 		queens.push({ row: r, x: before[r], lift: 0, alpha: 1, scale: 1, moving: false });
 		columns[r] = before[r];
@@ -540,7 +540,7 @@ function board_at(t        )        {
 			q.alpha = 1 - off;
 			q.moving = off > 0;
 		}
-		if (off > 0) for (let r      = 0; r < S.n; r++) columns[r] = -1;
+		if (off > 0) for (let r      = 0; r < S.n; ++r) columns[r] = -1;
 	}
 	return { at: at, queens: queens, columns: columns };
 }
@@ -581,7 +581,7 @@ function line(out        , ax        , ay        , bx        , by        , width
 
 function blob(out        , cx        , cy        , rx        , ry        , sides     , colour        , alpha        , layer     , add     )       {
 	const pts           = [];
-	for (let k      = 0; k < sides; k++) {
+	for (let k      = 0; k < sides; ++k) {
 		const ang         = 2 * Math.PI * k / sides;
 		pts.push(cx + rx * math_cos(ang));
 		pts.push(cy + ry * math_sin(ang));
@@ -639,9 +639,9 @@ function layout(width        , height        , n     )         {
 
 function attackers(cols       , row     , n     )        {
 	const out        = [];
-	for (let col      = 0; col < n; col++) {
+	for (let col      = 0; col < n; ++col) {
 		let by      = -1;
-		for (let r      = 0; r < Math.min(row, cols.length); r++) {
+		for (let r      = 0; r < Math.min(row, cols.length); ++r) {
 			if (cols[r] === col || distance(cols[r], col) === row - r) by = r;
 		}
 		out.push(by);
@@ -673,14 +673,14 @@ function frame(t        , width        , height        )         {
 	rect(out, 0, 0, width, height, C.bg, 1, LAYER_BG);
 	const rim         = sq * 0.18;
 	rect(out, L.left - rim, L.top - rim, L.left + L.side + rim, L.top + L.side + rim, C.frame, 1, LAYER_BOARD);
-	for (let r      = 0; r < n; r++) {
-		for (let c      = 0; c < n; c++) {
+	for (let r      = 0; r < n; ++r) {
+		for (let c      = 0; c < n; ++c) {
 			rect(out, sx(L, c), sy(L, n, r), sx(L, c) + sq, sy(L, n, r) + sq, (r + c) % 2 === 0 ? C.dark : C.light, 1, LAYER_BOARD);
 		}
 	}
 
 	const cols_settled           = [];
-	for (let r      = 0; r < n; r++) cols_settled.push(-1);
+	for (let r      = 0; r < n; ++r) cols_settled.push(-1);
 	for (const q of B.queens) {
 		if (!q.moving) cols_settled[q.row] = q.x;
 	}
@@ -689,12 +689,12 @@ function frame(t        , width        , height        )         {
 	if (e.kind === "place" || e.kind === "advance" || e.kind === "stuck") focus = e.row;
 	const below_focus        = focus >= 0 ? prefix(e.before, focus) : [];
 	const settled_list        = [];
-	for (let r      = 0; r < n && cols_settled[r] >= 0; r++) settled_list.push(toI32(cols_settled[r]));
+	for (let r      = 0; r < n && cols_settled[r] >= 0; ++r) settled_list.push(toI32(cols_settled[r]));
 	if (e.snap) focus = -1;
-	for (let r      = toI32(settled_list.length); r < n && !e.snap; r++) {
+	for (let r      = toI32(settled_list.length); r < n && !e.snap; ++r) {
 		if (r === focus) continue;
 		const hit        = attackers(settled_list, r, n);
-		for (let c      = 0; c < n; c++) {
+		for (let c      = 0; c < n; ++c) {
 			if (hit[c] >= 0) rect(out, sx(L, c), sy(L, n, r), sx(L, c) + sq, sy(L, n, r) + sq, C.shade, 0.28, LAYER_MARKS);
 		}
 	}
@@ -702,7 +702,7 @@ function frame(t        , width        , height        )         {
 		const hit        = attackers(below_focus, focus, n);
 		const stuck          = e.kind === "stuck";
 		const pulse         = stuck ? 0.55 + 0.45 * math_cos(2 * Math.PI * Math.min(3, 1 + Math.floor(e.dur * 1.6)) * u) : 0.0;
-		for (let c      = 0; c < n; c++) {
+		for (let c      = 0; c < n; ++c) {
 			const x         = sx(L, c);
 			const y         = sy(L, n, focus);
 			if (stuck) {
@@ -716,7 +716,7 @@ function frame(t        , width        , height        )         {
 			}
 		}
 		if (stuck) {
-			for (let c      = 0; c < n; c++) {
+			for (let c      = 0; c < n; ++c) {
 				if (hit[c] < 0) continue;
 				const from_x         = sx(L, below_focus[hit[c]]) + sq / 2;
 				const from_y         = sy(L, n, hit[c]) + sq / 2;
@@ -765,7 +765,7 @@ function colour_numbered(colours          , k     )         {
 	let i      = 0;
 	for (const c of colours) {
 		if (i === k) return c;
-		i++;
+		++i;
 	}
 	return [0, 0, 0];
 }
@@ -774,7 +774,7 @@ const CONFETTI      = 90;
 function confetti(out        , u        , width        , height        , C         )       {
 	const colours           = [C.glow, C.win, C.stuck, C.shine, [255, 255, 255]];
 	const fade         = 1 - ease((u - 0.85) / 0.15);
-	for (let k      = 0; k < CONFETTI; k++) {
+	for (let k      = 0; k < CONFETTI; ++k) {
 		const fall         = u * (1.1 + 0.6 * hash01(k * 3 + 1)) - 0.35 * hash01(k * 3 + 2);
 		if (fall < 0) continue;
 		const cx         = width * hash01(k * 3) + width * 0.04 * math_sin(6 * fall + k);
@@ -789,7 +789,7 @@ function confetti(out        , u        , width        , height        , C      
 
 function by_layer(polys        )         {
 	const sorted         = [];
-	for (let layer      = LAYER_BG; layer <= LAYER_FLASH; layer++) {
+	for (let layer      = LAYER_BG; layer <= LAYER_FLASH; ++layer) {
 		for (const p of polys) {
 			if (p.layer === layer) sorted.push(p);
 		}
@@ -804,7 +804,7 @@ function ghost(out        , e       , u        , L        , n     , C         ) 
 	const p         = ease((u - 0.15) / 0.6);
 	const alpha         = Math.min(1, u / 0.15) * (1 - ease((u - 0.8) / 0.2)) * 0.75;
 	const mid         = (n - 1) / 2;
-	for (let row      = 0; row < n; row++) {
+	for (let row      = 0; row < n; ++row) {
 		const x0         = e.earlier_cols[row] - mid;
 		const y0         = row - mid;
 		let x1         = x0;
@@ -898,7 +898,7 @@ function strip(t        )        {
 	const e        = B.at.event;
 	const cells         = [];
 	let text         = "";
-	for (let r      = 0; r < n; r++) {
+	for (let r      = 0; r < n; ++r) {
 		const col      = B.columns[r];
 		let state         = col >= 0 ? "set" : "empty";
 		if ((e.kind === "place" || e.kind === "advance" || e.kind === "remove") && r === e.row) state = "changing";
@@ -921,7 +921,7 @@ function ledger(t        )         {
 	const at     = event_at(t);
 	const e        = at.event;
 	const lines         = [];
-	for (let k      = 0; k < e.solutions; k++) {
+	for (let k      = 0; k < e.solutions; ++k) {
 		const groups           = [];
 		for (const c of solution_numbered(P.solutions, k)) groups.push(bits3(c));
 		const number         = (k < 9 ? "#0" : "#") + spelled(k + 1);
@@ -938,4 +938,3 @@ function ledger(t        )         {
 
 // The plan, made once, after every function and table it reads.
 const PLAN       = plan_made();
-

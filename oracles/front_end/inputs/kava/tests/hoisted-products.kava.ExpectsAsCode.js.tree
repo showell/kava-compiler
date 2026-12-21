@@ -101,9 +101,9 @@ n	39	1	Update
 n	40	1	ToName
 a	41	1	j
 a	41	2	Local	0	0
-a	41	3	11	31
+a	41	3	11	33
 a	40	2	Increment
-a	40	3	Postfix
+a	40	3	Prefix
 a	40	4	11	31
 n	28	body	BlockStatement
 n	42	1	Block
@@ -188,9 +188,9 @@ n	72	1	Update
 n	73	1	ToName
 a	74	1	count
 a	74	2	Local	2	6
-a	74	3	13	48
+a	74	3	13	50
 a	73	2	Increment
-a	73	3	Postfix
+a	73	3	Prefix
 a	73	4	13	48
 n	56	3	Empty
 n	43	scoping	Scoped
@@ -307,9 +307,9 @@ n	116	1	Update
 n	117	1	ToName
 a	118	1	j
 a	118	2	Local	0	0
-a	118	3	21	31
+a	118	3	21	33
 a	117	2	Increment
-a	117	3	Postfix
+a	117	3	Prefix
 a	117	4	21	31
 n	105	body	BlockStatement
 n	119	1	Block
@@ -355,9 +355,9 @@ n	133	1	Update
 n	134	1	ToName
 a	135	1	count
 a	135	2	Local	1	6
-a	135	3	22	36
+a	135	3	22	38
 a	134	2	Increment
-a	134	3	Postfix
+a	134	3	Prefix
 a	134	4	22	36
 n	121	3	Empty
 n	120	scoping	Unscoped
@@ -471,9 +471,9 @@ n	177	1	Update
 n	178	1	ToName
 a	179	1	j
 a	179	2	Local	0	0
-a	179	3	31	31
+a	179	3	31	33
 a	178	2	Increment
-a	178	3	Postfix
+a	178	3	Prefix
 a	178	4	31	31
 n	166	body	BlockStatement
 n	180	1	Block
@@ -616,9 +616,9 @@ n	230	1	Update
 n	231	1	ToName
 a	232	1	j
 a	232	2	Local	0	0
-a	232	3	41	31
+a	232	3	41	33
 a	231	2	Increment
-a	231	3	Postfix
+a	231	3	Prefix
 a	231	4	41	31
 n	219	body	BlockStatement
 n	233	1	Block
@@ -652,9 +652,9 @@ n	243	1	Update
 n	244	1	ToName
 a	245	1	count
 a	245	2	Local	1	6
-a	245	3	42	27
+a	245	3	42	29
 a	244	2	Increment
-a	244	3	Postfix
+a	244	3	Prefix
 a	244	4	42	27
 n	235	3	Empty
 n	234	statements	Expression

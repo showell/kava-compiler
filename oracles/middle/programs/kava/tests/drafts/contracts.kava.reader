@@ -138,7 +138,7 @@ uses	31	{name="i", index=122, line=17, column=38, role=Read, code=Clausal}
 uses	32	{name="i", index=125, line=17, column=43, role=Read, code=Clausal}
 uses	33	{name="total", index=132, line=18, column=5, role=Updated, code=Ordinary}
 uses	34	{name="i", index=134, line=18, column=14, role=Read, code=Ordinary}
-uses	35	{name="i", index=136, line=19, column=5, role=Updated, code=Ordinary}
+uses	35	{name="i", index=137, line=19, column=7, role=Updated, code=Ordinary}
 uses	36	{name="total", index=141, line=21, column=10, role=Read, code=Ordinary}
 uses	37	{name="Counter", index=145, line=24, column=7, role=Bound, code=Ordinary}
 uses	38	{name="count", index=150, line=25, column=18, role=Field, code=Clausal}
@@ -173,7 +173,7 @@ uses	66	{name="seen", index=294, line=51, column=13, role=Bound, code=Ghostly}
 uses	67	{name="x", index=301, line=52, column=14, role=Bound, code=Ordinary}
 uses	68	{name="xs", index=303, line=52, column=19, role=Read, code=Ordinary}
 uses	69	{name="x", index=310, line=53, column=9, role=Read, code=Ordinary}
-uses	70	{name="evens", index=316, line=53, column=22, role=Updated, code=Ordinary}
+uses	70	{name="evens", index=317, line=53, column=24, role=Updated, code=Ordinary}
 uses	71	{name="seen", index=320, line=54, column=11, role=Updated, code=Ghostly}
 uses	72	{name="seen", index=328, line=57, column=9, role=Read, code=Ghostly}
 uses	73	{name="xs", index=330, line=57, column=18, role=Read, code=Ghostly}

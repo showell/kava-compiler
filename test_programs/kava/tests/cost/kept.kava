@@ -7,9 +7,9 @@
 function counted(xs: i64[]): i64 cost linear(xs.length) {
   let s: i64 = 0;
   let r: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) {
+  for (let i: i64 = 0; i < xs.length; ++i) {
     s += 1;
-    if (r < 1) r++;
+    if (r < 1) ++r;
   }
   return s;
 }
@@ -25,7 +25,7 @@ function first(vs: i64[]): i64 {
 function copied(xs: i64[]): i64 cost linear(xs.length) {
   const out: i64[] = [];
   let t: i64 = 0;
-  for (let i: i64 = 0; i < xs.length; i++) out.push(xs[i]);
+  for (let i: i64 = 0; i < xs.length; ++i) out.push(xs[i]);
   for (const x of xs) t += first(xs);
   return out.length + t;
 }
@@ -38,7 +38,7 @@ function tallied(xs: i64[]): i64 cost linear(xs.length) {
   let n: i64 = 0;
   for (const x of xs) n = n + 1;
   let s: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) s += 1;
+  for (let i: i64 = 0; i < n; ++i) s += 1;
   return s;
 }
 

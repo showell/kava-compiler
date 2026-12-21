@@ -558,9 +558,9 @@ n	224	1	Update
 n	225	1	ToName
 a	226	1	k
 a	226	2	Local	1	8
-a	226	3	100	3
+a	226	3	100	5
 a	225	2	Increment
-a	225	3	Postfix
+a	225	3	Prefix
 a	225	4	100	3
 n	166	scoping	Unscoped
 a	166	capture	CapturesNothing
@@ -1307,9 +1307,9 @@ n	500	1	Update
 n	501	1	ToName
 a	502	1	at
 a	502	2	Local	0	2
-a	502	3	150	5
+a	502	3	150	7
 a	501	2	Decrement
-a	501	3	Postfix
+a	501	3	Prefix
 a	501	4	150	5
 n	479	scoping	Unscoped
 a	479	capture	CapturesNothing
@@ -1353,9 +1353,9 @@ n	516	1	Update
 n	517	1	ToName
 a	518	1	m
 a	518	2	Local	3	4
-a	518	3	154	4
+a	518	3	154	6
 a	517	2	Increment
-a	517	3	Postfix
+a	517	3	Prefix
 a	517	4	154	4
 n	422	scoping	Scoped
 a	519	1	x
@@ -1889,9 +1889,9 @@ n	707	1	Update
 n	708	1	ToName
 a	709	1	x
 a	709	2	Local	0	0
-a	709	3	209	35
+a	709	3	209	37
 a	708	2	Increment
-a	708	3	Postfix
+a	708	3	Prefix
 a	708	4	209	35
 n	696	body	Expression
 n	710	1	Assign
@@ -1968,9 +1968,9 @@ n	736	1	Update
 n	737	1	ToName
 a	738	1	x
 a	738	2	Local	0	0
-a	738	3	212	34
+a	738	3	212	36
 a	737	2	Increment
-a	737	3	Postfix
+a	737	3	Prefix
 a	737	4	212	34
 n	725	body	BlockStatement
 n	739	1	Block
@@ -3047,9 +3047,9 @@ n	1153	1	Update
 n	1154	1	ToName
 a	1155	1	y
 a	1155	2	Local	0	0
-a	1155	3	262	32
+a	1155	3	262	34
 a	1154	2	Increment
-a	1154	3	Postfix
+a	1154	3	Prefix
 a	1154	4	262	32
 n	1142	body	BlockStatement
 n	1156	1	Block
@@ -3162,9 +3162,9 @@ n	1201	1	Update
 n	1202	1	ToName
 a	1203	1	c
 a	1203	2	Local	0	0
-a	1203	3	266	31
+a	1203	3	266	33
 a	1202	2	Increment
-a	1202	3	Postfix
+a	1202	3	Prefix
 a	1202	4	266	31
 n	1190	body	BlockStatement
 n	1204	1	Block
@@ -3606,9 +3606,9 @@ n	1370	1	Update
 n	1371	1	ToName
 a	1372	1	i
 a	1372	2	Local	0	0
-a	1372	3	295	34
+a	1372	3	295	36
 a	1371	2	Increment
-a	1371	3	Postfix
+a	1371	3	Prefix
 a	1371	4	295	34
 n	1357	body	Expression
 n	1373	1	Call
@@ -4123,9 +4123,9 @@ n	1570	1	Update
 n	1571	1	ToName
 a	1572	1	k
 a	1572	2	Local	0	0
-a	1572	3	334	30
+a	1572	3	334	32
 a	1571	2	Increment
-a	1571	3	Postfix
+a	1571	3	Prefix
 a	1571	4	334	30
 n	1559	body	BlockStatement
 n	1573	1	Block
@@ -4659,9 +4659,9 @@ n	1802	1	Update
 n	1803	1	ToName
 a	1804	1	k
 a	1804	2	Local	0	0
-a	1804	3	357	30
+a	1804	3	357	32
 a	1803	2	Increment
-a	1803	3	Postfix
+a	1803	3	Prefix
 a	1803	4	357	30
 n	1791	body	BlockStatement
 n	1805	1	Block

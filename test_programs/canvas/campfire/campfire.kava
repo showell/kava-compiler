@@ -531,13 +531,13 @@ function campfire_art_hearth(heat: number, shifted: number): Draw[] {
 	out.push(dirt);
 	out.push(ash);
 	out.push(room_lamp_glow(SPHERE, campfire_art_at(0, 0.03, 0), vec3(0.7, 0.08, 0.7), quat_identity(), room_scale(rgb(1.6, 0.4, 0.05), heat)));
-	for (let s: number = 0; s < 9; s++) {
+	for (let s: number = 0; s < 9; ++s) {
 		const turn: number = 6.2831853 * s / 9;
 		const size: number = 0.8 + 0.4 * campfire_art_hash(s + 3);
 		out.push(draw_piece(SPHERE, campfire_art_at(0.58 * math_cos(turn), 0.04, 0.58 * math_sin(turn)),
 			vec3(0.24 * size, 0.15 * size, 0.2 * size), quat_from_yaw(turn + campfire_art_hash(s)), soot));
 	}
-	for (let l: number = 0; l < 5; l++) {
+	for (let l: number = 0; l < 5; ++l) {
 		const log_turn: number = 6.2831853 * l / 5 + 0.3;
 		const lurch: number = shifted * (0.6 + 0.8 * campfire_art_hash(l + 7));
 		out.push(draw_rod(CYLINDER,
@@ -550,7 +550,7 @@ function campfire_art_hearth(heat: number, shifted: number): Draw[] {
 		const up: number = wood.up;
 		out.push(draw_rod(CYLINDER, campfire_art_at(-0.6 + across, 0.06 + up, 1.45), campfire_art_at(0.1 + across, 0.06 + up, 1.75), 0.11, bark));
 	}
-	for (let f: number = 0; f < 5; f++) {
+	for (let f: number = 0; f < 5; ++f) {
 		const foot_turn: number = 6.2831853 * f / 5 + 0.3;
 		out.push(room_lamp_glow(CUBE, campfire_art_at(0.3 * math_cos(foot_turn), 0.08, 0.3 * math_sin(foot_turn)),
 			vec3(0.08, 0.06, 0.08), quat_from_yaw(foot_turn), room_scale(rgb(2.4, 0.55, 0.06), heat)));
@@ -667,7 +667,7 @@ function particle_at(kind: i32, j: number, born: number, age: number): Particle 
 		p = vec3(p.x + reach * math_cos(angle), p.y, p.z + reach * math_sin(angle));
 	}
 	const step: number = age / PARTICLE_STEPS;
-	for (let i: number = 0; i < PARTICLE_STEPS; i++) {
+	for (let i: number = 0; i < PARTICLE_STEPS; ++i) {
 		v = vec3_add(v, vec3_scale(e.acceleration, step));
 		v = vec3_scale(v, 1 / (1 + e.drag * step));
 		p = vec3_add(p, vec3_scale(v, step));
@@ -688,12 +688,12 @@ function particle_at(kind: i32, j: number, born: number, age: number): Particle 
 
 function particles_at(t: number): Particle[] {
 	const out: Particle[] = [];
-	for (let kind: i32 = 0; kind < EMITTER_COUNT; kind++) {
+	for (let kind: i32 = 0; kind < EMITTER_COUNT; ++kind) {
 		const e: Emitter = campfire_emitter(kind, campfire_state(t));
 		const longest: number = kind === EMITTER_FLAMES ? 1.1 : e.lifetime;
 		const first: number = Math.floor((t - longest) * e.rate_most) + 1;
 		const last: number = Math.floor(t * e.rate_most);
-		for (let j: number = first; j <= last; j++) {
+		for (let j: number = first; j <= last; ++j) {
 			const born: number = j / e.rate_most;
 			const p: Particle = particle_at(kind, j, born, t - born);
 			if (p.live) out.push(p);
@@ -710,7 +710,7 @@ const ROCK_GREY: Rgb = rgb(0.3, 0.29, 0.27);
 
 function backdrop_pine(at: V3, tall: number): Draw[] {
 	const out: Draw[] = [draw_piece(CYLINDER, vec3_add(at, vec3(0, 0.3 * tall, 0)), vec3(0.16 * tall, 0.6 * tall, 0.16 * tall), quat_identity(), PINE_BARK)];
-	for (let tier: number = 0; tier < 3; tier++) {
+	for (let tier: number = 0; tier < 3; ++tier) {
 		const wide: number = (0.75 - 0.18 * tier) * tall;
 		out.push(draw_piece(CONE, vec3_add(at, vec3(0, (0.55 + 0.32 * tier) * tall, 0)), vec3(wide, 0.55 * tall, wide), quat_from_yaw(tier), PINE_NEEDLES));
 	}
@@ -719,7 +719,7 @@ function backdrop_pine(at: V3, tall: number): Draw[] {
 
 function backdrop_trees(): Draw[] {
 	let out: Draw[] = [];
-	for (let i: number = 0; i < 40 && out.length < 18 * 4; i++) {
+	for (let i: number = 0; i < 40 && out.length < 18 * 4; ++i) {
 		const turn: number = 6.2831853 * campfire_art_hash(i + 11.5);
 		const far: number = 10 + 24 * campfire_art_hash(i + 31.5);
 		const at: V3 = vec3(CAMP_HEARTH.x + far * math_sin(turn), 0, CAMP_HEARTH.z + far * math_cos(turn));
@@ -732,7 +732,7 @@ function backdrop_trees(): Draw[] {
 
 function backdrop_rocks(): Draw[] {
 	const out: Draw[] = [];
-	for (let i: number = 0; i < 9; i++) {
+	for (let i: number = 0; i < 9; ++i) {
 		const turn: number = 6.2831853 * campfire_art_hash(i + 71.5);
 		const far: number = 4 + 6 * campfire_art_hash(i + 81.5);
 		const size: number = 0.3 + 0.6 * campfire_art_hash(i + 91.5);
@@ -759,7 +759,7 @@ function backdrop_truck(): Draw[] {
 		draw_rod(CYLINDER, vec3(-0.8, 2.0, -2.4), vec3(-0.8, 2.0, 1.2), 0.06, BARE_STEEL),
 	];
 	const wheels: Draw[] = [];
-	for (let i: number = 0; i < 4; i++) wheels.push(backdrop_truck_wheel(i));
+	for (let i: number = 0; i < 4; ++i) wheels.push(backdrop_truck_wheel(i));
 	const door: Draw[] = draws_placed(vec3(0.97, 1.3, 1.45), quat_from_yaw(1.5707964), camp_emblem_draws(0.6));
 	const other_door: Draw[] = draws_placed(vec3(-0.97, 1.3, 1.45), quat_from_yaw(-1.5707964), camp_emblem_draws(0.6));
 	return room_figure(CAMP_TRUCK_AT, CAMP_TRUCK_FACING, join([parts, wheels, door, other_door]));
@@ -856,7 +856,7 @@ function emit_particle(cam: Cam, p: Particle, out: Polygon[]): void {
 	const radius: number = Math.max(0.8, 0.5 * p.size * cam.focal / v.z);
 	if (cx < -radius || cx > cam.width + radius || cy < -radius || cy > cam.height + radius) return;
 	const pts: number[] = [];
-	for (let k: number = 0; k < 8; k++) {
+	for (let k: number = 0; k < 8; ++k) {
 		const a: number = Math.PI * k / 4;
 		pts.push(cx + radius * math_cos(a));
 		pts.push(cy + radius * math_sin(a));
@@ -874,7 +874,7 @@ function sky_key(k: number): Rgb {
 	let i: number = 0;
 	for (const key of SKY_KEYS) {
 		if (i === k) return rgb(key.r, key.g, key.b);
-		i++;
+		++i;
 	}
 	return BLACK;
 }
@@ -889,7 +889,7 @@ function sky_colour_at(down: number): Rgb {
 }
 
 function emit_stars(cam: Cam, out: Polygon[]): void {
-	for (let i: number = 0; i < 70; i++) {
+	for (let i: number = 0; i < 70; ++i) {
 		const turn: number = 6.2831853 * campfire_art_hash(i + 101.5);
 		const height: number = 0.12 + 1.3 * campfire_art_hash(i + 201.5);
 		const dir: V3 = vec3(math_cos(height) * math_sin(turn), math_sin(height), math_cos(height) * math_cos(turn));
@@ -915,7 +915,7 @@ function emit_ground(cam: Cam, light: Light, out: Polygon[]): void {
 	let r0: number = 0;
 	for (const r1 of GROUND_RINGS) {
 		if (ring >= 0) {
-			for (let s: number = 0; s < GROUND_SECTORS; s++) {
+			for (let s: number = 0; s < GROUND_SECTORS; ++s) {
 				const b0: number = 6.2831853 * s / GROUND_SECTORS;
 				const b1: number = 6.2831853 * (s + 1) / GROUND_SECTORS;
 				const world: V3[] = [
@@ -931,7 +931,7 @@ function emit_ground(cam: Cam, light: Light, out: Polygon[]): void {
 				emit_polygon(cam, world, shade(room_scale(GRASS, vary), BLACK, UP_AXIS, c, light, cam.eye), 1, 0, LAYER_GROUND, out);
 			}
 		}
-		ring++;
+		++ring;
 		r0 = r1;
 	}
 }
@@ -939,7 +939,7 @@ function emit_ground(cam: Cam, light: Light, out: Polygon[]): void {
 const ROAD_DUST: Rgb = rgb(0.17, 0.15, 0.12);
 
 function emit_road(cam: Cam, light: Light, out: Polygon[]): void {
-	for (let k: number = -20; k < 20; k++) {
+	for (let k: number = -20; k < 20; ++k) {
 		const z0: number = CAMP_HEARTH.z + 6 * k;
 		const z1: number = z0 + 6;
 		const world: V3[] = [vec3(-3, 0, z0), vec3(3, 0, z0), vec3(3, 0, z1), vec3(-3, 0, z1)];

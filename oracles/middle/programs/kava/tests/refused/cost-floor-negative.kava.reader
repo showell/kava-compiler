@@ -27,8 +27,8 @@ uses	3	{name="count", index=16, line=3, column=7, role=Bound, code=Ordinary}
 uses	4	{name="j", index=25, line=4, column=12, role=Bound, code=Ordinary}
 uses	5	{name="j", index=32, line=4, column=25, role=Read, code=Ordinary}
 uses	6	{name="n", index=34, line=4, column=29, role=Read, code=Ordinary}
-uses	7	{name="j", index=36, line=4, column=32, role=Updated, code=Ordinary}
-uses	8	{name="count", index=39, line=4, column=37, role=Updated, code=Ordinary}
+uses	7	{name="j", index=37, line=4, column=34, role=Updated, code=Ordinary}
+uses	8	{name="count", index=40, line=4, column=39, role=Updated, code=Ordinary}
 uses	9	{name="count", index=43, line=5, column=10, role=Read, code=Ordinary}
 uses	10	{name="n", index=49, line=8, column=11, role=Bound, code=Ordinary}
 uses	11	{name="n", index=54, line=9, column=11, role=Read, code=Ordinary}

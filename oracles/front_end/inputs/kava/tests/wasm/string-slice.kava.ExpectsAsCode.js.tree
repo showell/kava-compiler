@@ -585,9 +585,9 @@ n	222	1	Update
 n	223	1	ToName
 a	224	1	i
 a	224	2	Local	0	0
-a	224	3	12	31
+a	224	3	12	33
 a	223	2	Increment
-a	223	3	Postfix
+a	223	3	Prefix
 a	223	4	12	31
 n	210	body	Expression
 n	225	1	Assign

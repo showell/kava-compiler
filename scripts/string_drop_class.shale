@@ -48,7 +48,7 @@ const POSITIONS = {
   {"while", "let s: string = \"\";\n    let k: i64 = 0;\n    while (k < 2 && (READ + DROP).length > 0) {\n      s = s + k;\n      k = k + 1;\n    }"},
   {"switch_disc", "let s: string = \"\";\n    switch (READ) {\n      case DROP: s = \"eq\"; break;\n      default: s = \"ne\" + READ;\n    }"},
   {"case_test", "let s: string = \"\";\n    switch (\"ab!\") {\n      case READ + DROP: s = \"eq\"; break;\n      default: s = \"ne\";\n    }"},
-  {"for_test", "let s: string = \"\";\n    for (let k: i64 = 0; k < 2 && (READ + DROP).length > 0; k++) s = s + k;"},
+  {"for_test", "let s: string = \"\";\n    for (let k: i64 = 0; k < 2 && (READ + DROP).length > 0; ++k) s = s + k;"},
   {"for_update", "let s: string = \"\";\n    for (let k: i64 = 0; k < 4; k = k + (READ + DROP).length) s = s + k;"},
   {"recv", "const s: string = READ.replaceAll(\"q\", DROP);"},
   {"method_arg", "const s: string = \"abq n2q\".replaceAll(READ, DROP);"},
@@ -115,7 +115,7 @@ end
 
 function position(kind, p)
   local body = replaced(replaced(replaced(replaced(p[2], "READ", kind.read), "DROP2", "drop2(" .. kind.args .. ")"), "DROP", kind.dropping), "RET", kind.ret)
-  return "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  print_line(`" .. p[1] .. " ${total} ${last}`);\n}\n"
+  return "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; ++i) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  print_line(`" .. p[1] .. " ${total} ${last}`);\n}\n"
 end
 
 -- A kind's positions: every one, and the assigning ones where the place

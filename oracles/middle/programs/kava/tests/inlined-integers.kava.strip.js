@@ -26,7 +26,7 @@ function narrow(x, y) {
 
 function narrowed(n) {
   let total = 0;
-  for (let i = 0; i < n; i++) total = narrow(total, 1) + narrow(i, 2);
+  for (let i = 0; i < n; ++i) total = narrow(total, 1) + narrow(i, 2);
   return total;
 }
 
@@ -36,7 +36,7 @@ function edge(x) {
 
 function edges(n, top) {
   let last = 0;
-  for (let i = 0; i < n; i++) last = edge(top - i) + edge(-top + 1);
+  for (let i = 0; i < n; ++i) last = edge(top - i) + edge(-top + 1);
   return last;
 }
 
@@ -47,7 +47,7 @@ function half(x) {
 
 function halves(n) {
   let total = 0.5;
-  for (let i = 0; i < n; i++) total = half(total) + 0.25;
+  for (let i = 0; i < n; ++i) total = half(total) + 0.25;
   return total;
 }
 
@@ -57,7 +57,7 @@ function scaled(x) {
 
 function wholes(n) {
   let total = 0;
-  for (let i = 0; i < n; i++) total = scaled((i)) + total;
+  for (let i = 0; i < n; ++i) total = scaled((i)) + total;
   return total;
 }
 

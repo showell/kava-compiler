@@ -517,10 +517,10 @@ let () =
   let drafted text = List.map (fun (draft : Reader_facts.draft) -> (Reader_facts.drafted_text draft.addition, (draft.index :> int))) (facts_of text).drafted in
   check "a function's cubic claim: one draft, at `cubic`" (drafted "function f(xs) cost cubic(xs.length) { return 1; }" = [ ("a `cost cubic(...)` claim", 6) ]);
   check "near miss: a quadratic claim is no draft" (drafted "function f(xs) cost quadratic(xs.length) { return 1; }" = []);
-  check "a loop's cubic claim: the loop's draft alone, at `cost`" (drafted "let n = 1;\nwhile (n > 0) cost cubic(n) { n--; }" = [ ("a loop's `cost`", 11) ]);
+  check "a loop's cubic claim: the loop's draft alone, at `cost`" (drafted "let n = 1;\nwhile (n > 0) cost cubic(n) { --n; }" = [ ("a loop's `cost`", 11) ]);
   check "a loop's invariant and a typed pattern are drafts"
-    (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { n--; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ]);
-  let facts = facts_of "let n = 1;\nwhile (n > 0) cost cubic(n) { n--; }" in
+    (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { --n; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ]);
+  let facts = facts_of "let n = 1;\nwhile (n > 0) cost cubic(n) { --n; }" in
   check "a loop's claim by its `cost` word" (List.map (fun (word : Tokens.index) -> (word :> int)) facts.loop_claim_words = [ 11 ])
 
 let () =
@@ -677,7 +677,7 @@ let () =
        "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nprint_line(`${b.length}`);\n")
     "held [a#1 Owned_const top, b#2 Owned_const top, a#3 Lent function, b#4 In_out function] handovers []";
   same "a loop's body, walked until its head settles, gives its handover once"
-    (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
+    (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
   same "a method's `own` parameter handed over twice is refused"
     (handovers_outcome
@@ -721,7 +721,7 @@ let () =
     (handovers_outcome "own let s = \"a\";\nprint_line(s);\n") "held [s#0 Owned top] handovers []";
   same "near miss: two places in the body are two handovers"
     (handovers_outcome
-       "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nprint_line(`${t} ${u}`);\n")
+       "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nprint_line(`${t} ${u}`);\n")
     "held [s#0 Owned top] handovers [s 5:7 Bound #1, s 7:7 Bound #2]"
 
 let () =
@@ -823,10 +823,10 @@ let () =
   same "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
     (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nprint_line(`${s}`);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";
   same "a hand-over in a loop's body, used on the next pass, is refused"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n}\nprint_line(`${t}`);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n}\nprint_line(`${t}`);\n")
     "found 4:7 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
   same "near miss: given a new value in the body, it is live again"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; ++i) {\n  t = s;\n  s = \"b\";\n}\nprint_line(`${t}`);\n")
     "moves [4:7] appends [] takes []";
   same "an `expect` holding a take is refused"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nprint_line(`${m.size}`);\n")
@@ -895,10 +895,10 @@ let () =
   same "near miss: a `break` ends the case"
     (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n    break;\n  case 2:\n    print_line(`${s}`);\n    break;\n}\n") "moves [6:9] appends [] takes []";
   same "a labelled `break` carries its path out of the outer loop"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break outer;\n  }\n}\nprint_line(`${s}`);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; ++i) {\n  for (let j = 0; j < 2; ++j) {\n    t = s;\n    break outer;\n  }\n}\nprint_line(`${s}`);\n")
     "found 9:15 `s` may be spent here: it was handed over at line 5 on a way that reaches here";
   same "near miss: a plain `break` carries it to the outer loop's next pass"
-    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break;\n  }\n}\nprint_line(`${s}`);\n")
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; ++i) {\n  for (let j = 0; j < 2; ++j) {\n    t = s;\n    break;\n  }\n}\nprint_line(`${s}`);\n")
     "found 5:9 `s` may be spent here: it was handed over at line 5 on a way that reaches here"
 
 let linked ~start ~link ~finish links =
@@ -1378,7 +1378,7 @@ let () =
     [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
       ("`String.fromCharCode` written by a compound assignment", "String.fromCharCode += 1;\n", "builtins 1:1 " ^ over "over `String.fromCharCode`");
-      ("`Number.x` stepped", "Number.x++;\n", "builtins 1:1 " ^ over "over `Number.x`");
+      ("`Number.x` stepped", "++Number.x;\n", "builtins 1:1 " ^ over "over `Number.x`");
       ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ over "into `Object`");
@@ -1762,7 +1762,7 @@ let () =
   in
   pair "A2: a loop's item lent beside its array lent for change"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nfor (const r of grid) f(lent r, inout grid);\nprint_line(`${grid.length}`);\n"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; ++i) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
     "found 9:39 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: an item of an item, counted by the outer array"
     "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.forEach((row) => row.forEach((c) => f(lent c, inout grid)));\nprint_line(`${grid.length}`);\n"
@@ -1770,7 +1770,7 @@ let () =
     "found 6:58 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: a callback's item lent beside its array lent for change"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nprint_line(`${grid.length}`);\n"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; ++i) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
     "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   ()
 
@@ -1857,8 +1857,8 @@ let () =
     "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nown const later: P[] = [];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n  bump(inout later);\n}\n"
     "found 7:14 wrong: `inout xs` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a change in an inner loop that uses the item comes round again"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (let i: i64 = 0; i < 2; i++) {\n    print_line(`${p.x}`);\n    xs.push({ x: 0, tags: [] });\n  }\n}\n"
-    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n  for (let i: i64 = 0; i < 2; i++) xs.push({ x: 0, tags: [] });\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (let i: i64 = 0; i < 2; ++i) {\n    print_line(`${p.x}`);\n    xs.push({ x: 0, tags: [] });\n  }\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  print_line(`${p.x}`);\n  for (let i: i64 = 0; i < 2; ++i) xs.push({ x: 0, tags: [] });\n}\n"
     "found 9:7 wrong: `push` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   pair "A4: a scalar item is a copy, so its array may change"
     "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs.pop();\n  print_line(`${p.x}`);\n}\n"
@@ -1911,7 +1911,7 @@ let () =
     "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  own const p = made(1);\n  print_line(`${p.tags.length}`);\n}\nmain();\n"
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
-    (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  print_line(`${p.tags.length}`);\n}\n")
+    (made ^ "for (let i: i64 = 0; i < 2; ++i) {\n  const p = made(i);\n  print_line(`${p.tags.length}`);\n}\n")
     (made ^ "const p = made(1);\nprint_line(`${p.tags.length}`);\n")
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
@@ -2011,7 +2011,7 @@ let () =
         (of_f (fun f b -> Global_uses.function_gives_new_value owned.uses ~function_binding:f b))
   in
   same "global uses: a read, an assignment and a step, in Tree_nodes' order; a compound assignment's target is a new value, not a read; the entry's own write is no function's"
-    (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  print_line(`${r}`);\n  w = 5;\n  s++;\n  s += r;\n}\nf();\ne = r + w + s;\nprint_line(`${e}`);\n")
+    (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  print_line(`${r}`);\n  w = 5;\n  ++s;\n  s += r;\n}\nf();\ne = r + w + s;\nprint_line(`${e}`);\n")
     "named: s r w; new values: s w; f reads: r; f writes: s w";
   same "global uses: a function written inside a top-level function's body is walked with it"
     (uses "let t: i64 = 0;\nfunction f(): void {\n  const g = (): void => {\n    t = 5;\n  };\n  g();\n}\nf();\nprint_line(`${t}`);\n")
@@ -2606,7 +2606,7 @@ let () =
 let () =
   let text =
     String.concat "\n"
-      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  n++;"; "  xs[i] = Math.abs(n);";
+      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = Math.abs(n);";
         "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = divTrunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
         "  const g: i32 = toI32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrapI32(x);";
         "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
@@ -2625,7 +2625,7 @@ let () =
     in
     same "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
       (String.concat "\n"
-         [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 4)";
+         [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 3)";
            "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
            "kava: i32 overflow: `Math.abs` (t.kava, line 6, column 23)"; "kava: i32 remainder by zero: `%` (t.kava, line 7, column 20)";
            "kava: i32 overflow: `divTrunc` (t.kava, line 8, column 18) / kava: i32 division by zero: `divTrunc` (t.kava, line 8, column 18)";
@@ -2706,15 +2706,15 @@ let () =
   let outcome text = match Kava_program.typed ~file:"t.kava" text with Ok _ -> "accepted" | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
   same "a local that starts as an integer literal takes its uses' type (Steve 12-20): an i32 total, an i64 after an i32, an index"
     (String.concat "|"
-       [ outcome "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; i++) total += i;\n  return total;\n}\nprint_line(`${sumTo(3)}`);\n";
+       [ outcome "function sumTo(n: i32): i32 {\n  let total = 0;\n  for (let i: i32 = 1; i <= n; ++i) total += i;\n  return total;\n}\nprint_line(`${sumTo(3)}`);\n";
          outcome "function run(i: i32, j: i64): i64 {\n  let t = 0;\n  t += i;\n  t += j;\n  return t;\n}\nprint_line(`${run(1, 2)}`);\n";
-         outcome "function scale(items: number[], k: number): number[] {\n  for (let i = 0; i < items.length; i++) items[i] = items[i] * k;\n  return items;\n}\nprint_line(`${scale([1, 2], 3).join(\",\")}`);\n";
-         outcome "let i = 0;\ni++;\nconst n: i32 = i;\nprint_line(`${n}`);\n" ])
+         outcome "function scale(items: number[], k: number): number[] {\n  for (let i = 0; i < items.length; ++i) items[i] = items[i] * k;\n  return items;\n}\nprint_line(`${scale([1, 2], 3).join(\",\")}`);\n";
+         outcome "let i = 0;\n++i;\nconst n: i32 = i;\nprint_line(`${n}`);\n" ])
     "accepted|accepted|accepted|accepted";
   same "reads narrow and writes widen: two typed reads, an i32 and an i64, settle an i32; an i64 and a number too"
     (String.concat "|"
-       [ outcome "let i = 0;\ni++;\nconst a: i32 = i;\nconst b: i64 = i;\nprint_line(`${a} ${b}`);\n";
-         outcome "let i = 0;\ni++;\nconst a: i64 = i;\nconst b: number = i;\nprint_line(`${a} ${b}`);\n" ])
+       [ outcome "let i = 0;\n++i;\nconst a: i32 = i;\nconst b: i64 = i;\nprint_line(`${a} ${b}`);\n";
+         outcome "let i = 0;\n++i;\nconst a: i64 = i;\nconst b: number = i;\nprint_line(`${a} ${b}`);\n" ])
     "accepted|accepted";
   same "a write and a read that disagree name both"
     (outcome "function f(j: i64): number {\n  let t = 0;\n  t += j;\n  const x: number = t;\n  return x;\n}\nprint_line(`${f(2)}`);\n")

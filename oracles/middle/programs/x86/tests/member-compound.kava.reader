@@ -125,7 +125,7 @@ uses	117	{name="totals", index=413, line=50, column=15, role=Read, code=Ordinary
 uses	118	{name="counter", index=418, line=52, column=7, role=Bound, code=Ordinary}
 uses	119	{name="k", index=429, line=53, column=10, role=Bound, code=Ordinary}
 uses	120	{name="k", index=433, line=53, column=17, role=Read, code=Ordinary}
-uses	121	{name="k", index=437, line=53, column=24, role=Updated, code=Ordinary}
+uses	121	{name="k", index=438, line=53, column=26, role=Updated, code=Ordinary}
 uses	122	{name="counter", index=440, line=53, column=29, role=Read, code=Ordinary}
 uses	123	{name="hits", index=442, line=53, column=37, role=FieldWritten, code=Ordinary}
 uses	124	{name="k", index=444, line=53, column=45, role=Read, code=Ordinary}

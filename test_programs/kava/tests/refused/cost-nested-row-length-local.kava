@@ -3,7 +3,7 @@ function widest(grid: i64[][]): i64 cost linear(grid.length) {
   let w: i64 = 0;
   for (const row of grid) w = row.length;
   let t: i64 = 0;
-  for (let i: i64 = 0; i < w; i++) t++;
+  for (let i: i64 = 0; i < w; ++i) ++t;
   return t;
 }
 size widest(n) {

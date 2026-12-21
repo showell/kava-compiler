@@ -36,7 +36,7 @@ function main(): void {
   const fives: Five[] = [];
   const eights: Eight[] = [];
   const sixteens: Sixteen[] = [];
-  for (let i: number = 0; i < 1000; i++) {
+  for (let i: number = 0; i < 1000; ++i) {
     ones.push(one(i));
     fours.push(four(i));
     fives.push(five(i));

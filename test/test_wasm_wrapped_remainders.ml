@@ -39,37 +39,37 @@ let pin ?(before = "") body =
   ^ "\nreturn t;\n}\nfunction main(): void { print_line(`${f([1, 9, 4], 3, -2, 5)}`); }\nmain();"
 
 let () =
-  same "i from 0 up by one, % n: kept" (kept (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % n; }")) "3:47";
-  same "near miss: a literal divisor (V8 multiplies)" (kept (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % 7; }")) "none";
-  same "near miss: a step down" (kept (pin "for (let i: i64 = 10; i > 0; i--) { t = t + i % n; }")) "none";
-  same "i from 5: kept" (kept (pin "for (let i: i64 = 5; i < 10; i++) { t = t + i % n; }")) "3:47";
-  same "near miss: i from -3 (its range below 0)" (kept (pin "for (let i: i64 = -3; i < 10; i++) { t = t + i % n; }")) "none";
-  same "i from an array's length, unknown but at least 0: kept" (kept (pin "for (let i: i64 = xs.length; i < 10; i++) { t = t + i % n; }")) "3:55";
+  same "i from 0 up by one, % n: kept" (kept (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % n; }")) "3:47";
+  same "near miss: a literal divisor (V8 multiplies)" (kept (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % 7; }")) "none";
+  same "near miss: a step down" (kept (pin "for (let i: i64 = 10; i > 0; --i) { t = t + i % n; }")) "none";
+  same "i from 5: kept" (kept (pin "for (let i: i64 = 5; i < 10; ++i) { t = t + i % n; }")) "3:47";
+  same "near miss: i from -3 (its range below 0)" (kept (pin "for (let i: i64 = -3; i < 10; ++i) { t = t + i % n; }")) "none";
+  same "i from an array's length, unknown but at least 0: kept" (kept (pin "for (let i: i64 = xs.length; i < 10; ++i) { t = t + i % n; }")) "3:55";
   same "near miss: i from a parameter (any i64)" (kept (pin "let i: i64 = m;\nwhile (i < 10) { t = t + i % n; i = i + 1; }")) "none";
   same "a while whose last statement steps i: kept" (kept (pin "let i: i64 = 0;\nwhile (i < 10) { t = t + i % n; i = i + 1; }")) "4:28";
   same "near miss: a while that steps i first" (kept (pin "let i: i64 = 0;\nwhile (i < 10) { i = i + 1; t = t + i % n; }")) "none";
-  same "near miss: an i32 index and divisor" (kept (pin "let s: i32 = 0;\nfor (let j: i32 = 0; j < k; j++) { s = s + j % k; }")) "none";
-  same "near miss: a number's index (no range)" (kept (pin "let y: number = 3;\nfor (let x: number = 0; x < 10; x++) { if (x % y === 1) t = t + 1; }")) "none";
-  same "near miss: the loop writes n" (kept (pin "let d: i64 = n;\nfor (let i: i64 = 0; i < 10; i++) { t = t + i % d; d = d + 1; }")) "none";
-  same "n written before the loop: kept" (kept (pin "let d: i64 = n;\nd = d + 1;\nfor (let i: i64 = 0; i < 10; i++) { t = t + i % d; }")) "5:47";
+  same "near miss: an i32 index and divisor" (kept (pin "let s: i32 = 0;\nfor (let j: i32 = 0; j < k; ++j) { s = s + j % k; }")) "none";
+  same "near miss: a number's index (no range)" (kept (pin "let y: number = 3;\nfor (let x: number = 0; x < 10; ++x) { if (x % y === 1) t = t + 1; }")) "none";
+  same "near miss: the loop writes n" (kept (pin "let d: i64 = n;\nfor (let i: i64 = 0; i < 10; ++i) { t = t + i % d; d = d + 1; }")) "none";
+  same "n written before the loop: kept" (kept (pin "let d: i64 = n;\nd = d + 1;\nfor (let i: i64 = 0; i < 10; ++i) { t = t + i % d; }")) "5:47";
   same "near miss: a closure writes i from outside the loop"
-    (kept (pin "let i: i64 = 0;\nconst g = (): void => { i = 2; };\ng();\nfor (i = 0; i < 10; i++) { t = t + i % n; }")) "none";
+    (kept (pin "let i: i64 = 0;\nconst g = (): void => { i = 2; };\ng();\nfor (i = 0; i < 10; ++i) { t = t + i % n; }")) "none";
   same "a closure that writes another local: kept"
-    (kept (pin "let i: i64 = 0;\nlet c: i64 = 0;\nconst g = (): void => { c = 2; };\ng();\nfor (i = 0; i < 10; i++) { t = t + i % n; }")) "7:38";
-  same "near miss: a closure writes n" (kept (pin "let d: i64 = n;\nconst g = (): void => { d = 2; };\ng();\nfor (let i: i64 = 0; i < 10; i++) { t = t + i % d; }")) "none";
+    (kept (pin "let i: i64 = 0;\nlet c: i64 = 0;\nconst g = (): void => { c = 2; };\ng();\nfor (i = 0; i < 10; ++i) { t = t + i % n; }")) "7:38";
+  same "near miss: a closure writes n" (kept (pin "let d: i64 = n;\nconst g = (): void => { d = 2; };\ng();\nfor (let i: i64 = 0; i < 10; ++i) { t = t + i % d; }")) "none";
   same "near miss: the % inside a function the loop declares"
-    (kept (pin "for (let i: i64 = 0; i < 10; i++) { const g = (): i64 => i % n; t = t + g(); }")) "none";
-  same "near miss: a top-level divisor" (kept (pin ~before:"let top: i64 = 3;\n" "for (let i: i64 = 0; i < 10; i++) { t = t + i % top; }")) "none";
-  same "near miss: i % i" (kept (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % i; }")) "none";
+    (kept (pin "for (let i: i64 = 0; i < 10; ++i) { const g = (): i64 => i % n; t = t + g(); }")) "none";
+  same "near miss: a top-level divisor" (kept (pin ~before:"let top: i64 = 3;\n" "for (let i: i64 = 0; i < 10; ++i) { t = t + i % top; }")) "none";
+  same "near miss: i % i" (kept (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % i; }")) "none";
   same "two remainders by one n in one loop: both kept, one counter"
-    (kept (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % n + i % n; }")) "3:47, 3:55";
+    (kept (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % n + i % n; }")) "3:47, 3:55";
   same "a compiled kept %: no i32 path; the i64 remainders the runtime's one and the entry's"
-    (remainders (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % n; }")) "i64 rem 2, i32 rem 0";
+    (remainders (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % n; }")) "i64 rem 2, i32 rem 0";
   same "near miss compiled: a step down keeps the guarded remainder"
-    (remainders (pin "for (let i: i64 = 10; i > 0; i--) { t = t + i % n; }")) "i64 rem 2, i32 rem 1";
+    (remainders (pin "for (let i: i64 = 10; i > 0; --i) { t = t + i % n; }")) "i64 rem 2, i32 rem 1";
   same "a kept %'s census: its zero test checked, as the division's"
-    (census (pin "for (let i: i64 = 0; i < 10; i++) { t = t + i % n; }"))
-    (census (pin "for (let i: i64 = 10; i > 0; i--) { t = t + i % n; }"));
+    (census (pin "for (let i: i64 = 0; i < 10; ++i) { t = t + i % n; }"))
+    (census (pin "for (let i: i64 = 10; i > 0; --i) { t = t + i % n; }"));
   same "test_programs/wasm/tests/wrapped-remainders.kava keeps all nine (the walk's order)"
     (kept (In_channel.with_open_bin "../test_programs/wasm/tests/wrapped-remainders.kava" In_channel.input_all)) "59:66, 51:53, 42:24, 37:11, 30:59, 20:51, 20:59, 14:54, 12:54";
   same "test_programs/wasm/tests/wrapped-remainders-exits.kava keeps every one by n, none by a literal (the walk's order)"

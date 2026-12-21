@@ -26,7 +26,7 @@ function narrow(x: i32, y: i32): i32 {
 
 function narrowed(n: i32): i32 {
   let total: i32 = 0;
-  for (let i: i32 = 0; i < n; i++) total = narrow(total, 1) + narrow(i, 2);
+  for (let i: i32 = 0; i < n; ++i) total = narrow(total, 1) + narrow(i, 2);
   return total;
 }
 
@@ -36,7 +36,7 @@ function edge(x: i64): i64 {
 
 function edges(n: i64, top: i64): i64 {
   let last: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) last = edge(top - i) + edge(-top + 1);
+  for (let i: i64 = 0; i < n; ++i) last = edge(top - i) + edge(-top + 1);
   return last;
 }
 
@@ -47,7 +47,7 @@ function half(x: number): number {
 
 function halves(n: i64): number {
   let total: number = 0.5;
-  for (let i: i64 = 0; i < n; i++) total = half(total) + 0.25;
+  for (let i: i64 = 0; i < n; ++i) total = half(total) + 0.25;
   return total;
 }
 
@@ -57,7 +57,7 @@ function scaled(x: number): number {
 
 function wholes(n: i64): number {
   let total: number = 0;
-  for (let i: i64 = 0; i < n; i++) total = scaled(toNumber(i)) + total;
+  for (let i: i64 = 0; i < n; ++i) total = scaled(toNumber(i)) + total;
   return total;
 }
 

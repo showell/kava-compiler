@@ -114,9 +114,9 @@ n	44	1	Update
 n	45	1	ToName
 a	46	1	i
 a	46	2	Local	0	0
-a	46	3	16	39
+a	46	3	16	41
 a	45	2	Increment
-a	45	3	Postfix
+a	45	3	Prefix
 a	45	4	16	39
 n	32	body	BlockStatement
 n	47	1	Block

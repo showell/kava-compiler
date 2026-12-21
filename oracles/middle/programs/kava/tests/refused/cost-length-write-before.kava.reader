@@ -38,8 +38,8 @@ uses	10	{name="i", index=47, line=5, column=12, role=Bound, code=Ordinary}
 uses	11	{name="i", index=53, line=5, column=24, role=Read, code=Ordinary}
 uses	12	{name="xs", index=55, line=5, column=28, role=Read, code=Ordinary}
 uses	13	{name="length", index=57, line=5, column=31, role=Field, code=Ordinary}
-uses	14	{name="i", index=59, line=5, column=39, role=Updated, code=Ordinary}
-uses	15	{name="c", index=62, line=5, column=44, role=Updated, code=Ordinary}
+uses	14	{name="i", index=60, line=5, column=41, role=Updated, code=Ordinary}
+uses	15	{name="c", index=63, line=5, column=46, role=Updated, code=Ordinary}
 uses	16	{name="c", index=66, line=6, column=10, role=Read, code=Ordinary}
 uses	17	{name="n", index=72, line=9, column=11, role=Bound, code=Ordinary}
 uses	18	{name="Array", index=77, line=10, column=11, role=Read, code=Ordinary}

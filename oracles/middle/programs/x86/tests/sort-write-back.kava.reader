@@ -14,7 +14,7 @@ uses	6	{name="count", index=31, line=9, column=7, role=Read, code=Ordinary}
 uses	7	{name="pushed", index=36, line=10, column=5, role=Read, code=Ordinary}
 uses	8	{name="push", index=38, line=10, column=12, role=Field, code=Ordinary}
 uses	9	{name="count", index=42, line=10, column=23, role=Read, code=Ordinary}
-uses	10	{name="count", index=45, line=11, column=5, role=Updated, code=Ordinary}
+uses	10	{name="count", index=46, line=11, column=7, role=Updated, code=Ordinary}
 uses	11	{name="x", index=50, line=13, column=10, role=Read, code=Ordinary}
 uses	12	{name="y", index=52, line=13, column=14, role=Read, code=Ordinary}
 uses	13	{name="print_line", index=57, line=15, column=1, role=Read, code=Ordinary}
@@ -83,7 +83,7 @@ uses	75	{name="join", index=297, line=41, column=37, role=Field, code=Ordinary}
 uses	76	{name="big", index=305, line=43, column=7, role=Bound, code=Ordinary}
 uses	77	{name="i", index=313, line=44, column=10, role=Bound, code=Ordinary}
 uses	78	{name="i", index=317, line=44, column=17, role=Read, code=Ordinary}
-uses	79	{name="i", index=321, line=44, column=25, role=Updated, code=Ordinary}
+uses	79	{name="i", index=322, line=44, column=27, role=Updated, code=Ordinary}
 uses	80	{name="big", index=324, line=44, column=30, role=Read, code=Ordinary}
 uses	81	{name="push", index=326, line=44, column=34, role=Field, code=Ordinary}
 uses	82	{name="i", index=330, line=44, column=44, role=Read, code=Ordinary}
@@ -96,7 +96,7 @@ uses	88	{name="more", index=351, line=47, column=7, role=Read, code=Ordinary}
 uses	89	{name="big", index=356, line=48, column=5, role=Read, code=Ordinary}
 uses	90	{name="push", index=358, line=48, column=9, role=Field, code=Ordinary}
 uses	91	{name="more", index=361, line=48, column=15, role=Read, code=Ordinary}
-uses	92	{name="more", index=364, line=49, column=5, role=Updated, code=Ordinary}
+uses	92	{name="more", index=365, line=49, column=7, role=Updated, code=Ordinary}
 uses	93	{name="big", index=368, line=51, column=3, role=Read, code=Ordinary}
 uses	94	{name="pop", index=370, line=51, column=7, role=Field, code=Ordinary}
 uses	95	{name="x", index=375, line=52, column=10, role=Read, code=Ordinary}

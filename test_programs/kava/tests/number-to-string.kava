@@ -15,7 +15,7 @@ const nan: number = Number("x");
 const inf: number = 1 / 0;
 print_line(`${nan.toString(16)} ${inf.toString(2)} ${(-inf).toString(3)} ${nan.toString()}`);
 let line: string = "";
-for (let radix: i64 = 2; radix <= 36; radix++) line = line + n.toString(radix) + " ";
+for (let radix: i64 = 2; radix <= 36; ++radix) line = line + n.toString(radix) + " ";
 print_line(line);
 function hex(x: i64): string {
   return x.toString(16);

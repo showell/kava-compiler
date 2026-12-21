@@ -45,12 +45,12 @@ for (let i = 0; i + 1 < pairs.length; i += 2) {
 }
 print_line(`${lin(-5, 0, 0)} ${lin(0, -5, 0)} ${lin(199, 200, 199)} ${lin(-94906265, 94906265, 5)} ${lin(2147483648, 4194303, -1)}`);
 let near = 0;
-for (let i = 9007199254740985; i < 9007199254740991; i++) near = near + (i - 9007199254740985);
+for (let i = 9007199254740985; i < 9007199254740991; ++i) near = near + (i - 9007199254740985);
 const top = 9007199254740991;
-for (let i = top - 3; i < top; i++) near = near + 1;
+for (let i = top - 3; i < top; ++i) near = near + 1;
 print_line(`${near}`);
 let walked = 0;
-for (let i = -50; i < 50; i++) walked = walked + Math.trunc((i) / ( 7)) * 3 + Math.floor((i) / ( 7)) + i % 7;
+for (let i = -50; i < 50; ++i) walked = walked + Math.trunc((i) / ( 7)) * 3 + Math.floor((i) / ( 7)) + i % 7;
 print_line(`${walked}`);
 function negated(a) {
   return -a;

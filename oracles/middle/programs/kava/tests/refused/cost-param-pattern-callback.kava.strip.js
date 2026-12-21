@@ -4,7 +4,7 @@
 function main(words) {
   let t = 0;
   words.forEach(([...r]) => {
-    t++;
+    ++t;
   });
   return t;
 }

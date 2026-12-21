@@ -69,25 +69,25 @@ function placed(lent w: Pose, lent point: Vec3): number {
 
 function frame(inout locals: Pose[], lent spins: Quat[], lent axes: Vec3[], lent points: Vec3[], inout worlds: Pose[]): number {
   let sum: number = 0;
-  for (let i: i64 = 0; i < locals.length; i++) locals[i] = turned(lent locals[i], lent spins[i]);
+  for (let i: i64 = 0; i < locals.length; ++i) locals[i] = turned(lent locals[i], lent spins[i]);
   worlds[0] = copied(lent locals[0]);
-  for (let i: i64 = 1; i < worlds.length; i++) worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
-  for (let i: i64 = 0; i < worlds.length; i++) sum = sum + bend(lent worlds[i], lent axes[i]);
-  for (let j: i64 = 0; j < points.length; j++) sum = sum + placed(lent worlds[j % worlds.length], lent points[j]);
+  for (let i: i64 = 1; i < worlds.length; ++i) worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
+  for (let i: i64 = 0; i < worlds.length; ++i) sum = sum + bend(lent worlds[i], lent axes[i]);
+  for (let j: i64 = 0; j < points.length; ++j) sum = sum + placed(lent worlds[j % worlds.length], lent points[j]);
   return sum;
 }
 
 // The scene: NODES poses down a binary tree, each turned a little by its
 // own spin each frame, an axis per node, and POINTS points.
 function scene(inout locals: Pose[], inout spins: Quat[], inout axes: Vec3[], inout points: Vec3[], inout worlds: Pose[], nodes: i64, count: i64): void {
-  for (let i: i64 = 0; i < nodes; i++) {
+  for (let i: i64 = 0; i < nodes; ++i) {
     const k: number = toNumber(i);
     locals.push({ pos: { x: 0.5 + k * 0.01, y: 1, z: 0.25 * k }, rot: { x: 0, y: 0, z: 0, w: 1 } });
     spins.push(quatNormalize({ x: 0.01 * k, y: 0.02, z: 0.005 * (k + 1), w: 1 }));
     axes.push({ x: 1, y: 0.1 * k, z: 0 });
     worlds.push({ pos: { x: 0, y: 0, z: 0 }, rot: { x: 0, y: 0, z: 0, w: 1 } });
   }
-  for (let j: i64 = 0; j < count; j++) {
+  for (let j: i64 = 0; j < count; ++j) {
     const k: number = toNumber(j);
     points.push({ x: 0.1 * k, y: 0.2, z: 1 - 0.05 * k });
   }
@@ -101,7 +101,7 @@ function main(): void {
   own const worlds: Pose[] = [];
   scene(inout locals, inout spins, inout axes, inout points, inout worlds, 15, 40);
   let total: number = 0;
-  for (let f: i64 = 1; f <= 60; f++) {
+  for (let f: i64 = 1; f <= 60; ++f) {
     total = total + frame(inout locals, lent spins, lent axes, lent points, inout worlds);
     if (f % 10 === 0) print_line(`frame ${f} checksum ${Math.round(total * 1000)}`);
   }

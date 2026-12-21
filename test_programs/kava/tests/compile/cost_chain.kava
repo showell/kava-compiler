@@ -21,7 +21,7 @@ function chain_0(xs: i32[]): i32 cost linear(xs.length) {
 
 size chain_0(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(i % 7);
+  for (let i = 0; i < n; ++i) xs.push(i % 7);
   return [xs];
 }
 
@@ -36,7 +36,7 @@ function chain_K(xs: i32[]): i32 cost linear(xs.length) {
 
 size chain_K(n) {
   const xs = [];
-  for (let i = 0; i < n; i++) xs.push(i % 7);
+  for (let i = 0; i < n; ++i) xs.push(i % 7);
   return [xs];
 }
 

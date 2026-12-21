@@ -4,7 +4,7 @@
 // (refused/cost-unclaimed-helper-unnamed.kava).
 function walk(g) {
   let t = 0;
-  for (const x of g) t++;
+  for (const x of g) ++t;
   return t;
 }
 

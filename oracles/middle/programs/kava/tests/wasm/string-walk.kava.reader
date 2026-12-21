@@ -20,7 +20,7 @@ uses	0	{name="n", index=1, line=4, column=5, role=Bound, code=Ordinary}
 uses	1	{name="units", index=8, line=5, column=5, role=Bound, code=Ordinary}
 uses	2	{name="out", index=15, line=6, column=5, role=Bound, code=Ordinary}
 uses	3	{name="ch", index=24, line=7, column=12, role=Bound, code=Ordinary}
-uses	4	{name="n", index=29, line=8, column=3, role=Updated, code=Ordinary}
+uses	4	{name="n", index=30, line=8, column=5, role=Updated, code=Ordinary}
 uses	5	{name="units", index=32, line=9, column=3, role=Updated, code=Ordinary}
 uses	6	{name="ch", index=34, line=9, column=12, role=Read, code=Ordinary}
 uses	7	{name="length", index=36, line=9, column=15, role=Field, code=Ordinary}

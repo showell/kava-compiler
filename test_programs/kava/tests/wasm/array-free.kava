@@ -7,7 +7,7 @@
 // The sum of an array's items, each weighted by its place.
 function weighed(a: number[]): number {
   let t: number = 0;
-  for (let i: i64 = 0; i < a.length; i++) t = t + a[i] * toNumber(i + 1);
+  for (let i: i64 = 0; i < a.length; ++i) t = t + a[i] * toNumber(i + 1);
   return t;
 }
 
@@ -16,12 +16,12 @@ function weighed(a: number[]): number {
 function interleaved(n: number): number {
   const a: number[] = [];
   const b: number[] = [];
-  for (let i: number = 0; i < n; i++) {
+  for (let i: number = 0; i < n; ++i) {
     a.push(i);
     b.push(n - i);
   }
   const c: number[] = [];
-  for (let i: number = 0; i < n; i++) c.push(i * 3);
+  for (let i: number = 0; i < n; ++i) c.push(i * 3);
   return weighed(a) + weighed(b) * 7 + weighed(c) * 11;
 }
 
@@ -29,10 +29,10 @@ function interleaved(n: number): number {
 function aliased(n: number): number {
   const a: number[] = [];
   const b: number[] = a;
-  for (let i: number = 0; i < n; i++) a.push(i);
-  for (let i: number = 0; i < n; i++) b.push(i * 2);
+  for (let i: number = 0; i < n; ++i) a.push(i);
+  for (let i: number = 0; i < n; ++i) b.push(i * 2);
   const pad: number[] = [];
-  for (let i: number = 0; i < n; i++) pad.push(-1);
+  for (let i: number = 0; i < n; ++i) pad.push(-1);
   return weighed(a) + weighed(b) + toNumber(a.length) + toNumber(b.length) + toNumber(pad.length);
 }
 
@@ -42,12 +42,12 @@ function held(n: number): number {
   const xs: number[] = [];
   const box: { items: number[], count: number } = { items: xs, count: 0 };
   const shelf: number[][] = [xs];
-  for (let i: number = 0; i < n; i++) {
+  for (let i: number = 0; i < n; ++i) {
     box.items.push(i);
     box.count = box.count + 1;
   }
   const pad: number[] = [];
-  for (let i: number = 0; i < n; i++) pad.push(i + 1000);
+  for (let i: number = 0; i < n; ++i) pad.push(i + 1000);
   let t: number = weighed(box.items) + box.count + weighed(pad);
   for (const s of shelf) t = t + weighed(s);
   return t;
@@ -55,7 +55,7 @@ function held(n: number): number {
 
 // An array a function grows for its caller, as its argument.
 function grow(a: number[], n: number): number {
-  for (let i: number = 0; i < n; i++) a.push(i * i);
+  for (let i: number = 0; i < n; ++i) a.push(i * i);
   return toNumber(a.length);
 }
 function passed(n: number): number {
@@ -69,9 +69,9 @@ function passed(n: number): number {
 // Booleans, a byte an item, and strings grown past many doublings.
 function flags(n: number): number {
   const on: boolean[] = [];
-  for (let i: number = 0; i < n; i++) on.push(i % 3 === 0);
+  for (let i: number = 0; i < n; ++i) on.push(i % 3 === 0);
   const words: string[] = [];
-  for (let i: number = 0; i < n; i++) words.push("w" + i);
+  for (let i: number = 0; i < n; ++i) words.push("w" + i);
   let t: number = 0;
   for (const f of on) if (f) t = t + 1;
   for (const w of words) t = t + toNumber(w.length);
@@ -82,7 +82,7 @@ function flags(n: number): number {
 // which is never freed; later arrays must not land on it.
 function small(n: number): number {
   const all: number[][] = [];
-  for (let i: number = 0; i < n; i++) {
+  for (let i: number = 0; i < n; ++i) {
     const a: number[] = [i, i, i, i];
     a.push(i + 1);
     all.push(a);
@@ -100,7 +100,7 @@ function wide(i: number): Wide {
 }
 function objects(n: number): number {
   const all: Wide[] = [];
-  for (let i: number = 0; i < n; i++) all.push(wide(i));
+  for (let i: number = 0; i < n; ++i) all.push(wide(i));
   let t: number = 0;
   for (const o of all) t = t + o.k0 + o.k3 * 2 + o.k8 * 3 + o.k9 * 4;
   return t;
@@ -111,17 +111,17 @@ function objects(n: number): number {
 // each jump back, and blocks freed before the loop stay below its mark.
 function passes(n: number): number {
   const before: number[] = [];
-  for (let i: number = 0; i < 300; i++) before.push(i);
+  for (let i: number = 0; i < 300; ++i) before.push(i);
   let t: number = 0;
-  for (let i: number = 0; i < n; i++) {
+  for (let i: number = 0; i < n; ++i) {
     const a: number[] = [];
-    for (let j: number = 0; j < 40 + (i % 7); j++) a.push(j + i);
+    for (let j: number = 0; j < 40 + (i % 7); ++j) a.push(j + i);
     const b: number[] = [];
-    for (let j: number = 0; j < 20; j++) b.push(j);
+    for (let j: number = 0; j < 20; ++j) b.push(j);
     t = t + weighed(a) + b[19];
   }
   const after: number[] = [];
-  for (let i: number = 0; i < 300; i++) after.push(i * 2);
+  for (let i: number = 0; i < 300; ++i) after.push(i * 2);
   return t + weighed(before) + weighed(after);
 }
 

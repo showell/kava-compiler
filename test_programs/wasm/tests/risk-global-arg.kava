@@ -9,7 +9,7 @@ function h(a: string, b: string): string {
 function main(): void {
   let total: i64 = 0;
   let last: string = "";
-  for (let i: i64 = 0; i < 2000; i++) {
+  for (let i: i64 = 0; i < 2000; ++i) {
     const pad = "PPPPPPPPPPPPPPPP" + i;
     const s = h(g, regive());
     total = total + s.length + pad.length - pad.length;

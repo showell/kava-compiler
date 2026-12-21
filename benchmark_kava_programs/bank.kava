@@ -124,7 +124,7 @@ else {
   // The bank at the start: every account opened, the generator seeded.
   const names: string[] = [];
   const accounts: Map<string, Account> = new Map();
-  for (let number: i64 = 0; number < ACCOUNT_COUNT; number++) {
+  for (let number: i64 = 0; number < ACCOUNT_COUNT; ++number) {
     const name = "acct-" + number;
     names.push(name);
     accounts.set(name, { name: name, balance: opening(number), deposits: 0, withdrawals: 0, declined: 0 });

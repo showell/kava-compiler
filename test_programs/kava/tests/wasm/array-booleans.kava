@@ -2,8 +2,8 @@
 // to, read in tests and walked, printed one by one.
 function sieve(n: i32): boolean[] {
   const prime: boolean[] = [];
-  for (let i: i32 = 0; i < n; i++) prime.push(i > 1);
-  for (let i: i32 = 2; i * i < n; i++) {
+  for (let i: i32 = 0; i < n; ++i) prime.push(i > 1);
+  for (let i: i32 = 2; i * i < n; ++i) {
     if (prime[i]) {
       for (let j: i32 = i * i; j < n; j = j + i) prime[j] = false;
     }
@@ -14,9 +14,9 @@ function sieve(n: i32): boolean[] {
 const prime: boolean[] = sieve(60);
 let count: i32 = 0;
 let list: string = "";
-for (let i: i64 = 0; i < prime.length; i++) {
+for (let i: i64 = 0; i < prime.length; ++i) {
   if (prime[i]) {
-    count++;
+    ++count;
     list = list + i + " ";
   }
 }

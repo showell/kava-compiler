@@ -75,7 +75,7 @@ function addInto(a: i64[], b: i64[]): void {
 }
 function limbs(a: i64[]): string {
   let out: string = "";
-  for (let i: i64 = 0; i < a.length; i++) out = out + " " + a[i];
+  for (let i: i64 = 0; i < a.length; ++i) out = out + " " + a[i];
   return out;
 }
 function sums(): void {
@@ -90,7 +90,7 @@ function sums(): void {
 function scaled(k: i64, n: i64): i64 {
   let c: i64 = 0;
   let total: i64 = 0;
-  for (let i: i64 = 0; i < n; i++) {
+  for (let i: i64 = 0; i < n; ++i) {
     c = i >= 2 ? 1 : 0;
     total = total + c * BASE;
   }
