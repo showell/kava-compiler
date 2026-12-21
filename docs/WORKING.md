@@ -94,7 +94,11 @@ race drive changes at the correct layer of the compiler."
 brief (Steve 12-20), written before the code, revised after; the brief names
 the known unknowns. A session whose context was just cleared is the fresh
 pair of eyes and reviews itself (Steve 12-21: "There's no need for you to
-delegate review. Your context is already cleared.").
+delegate review. Your context is already cleared."). Each finding is written
+as three things before any code moves: the symptom, the fact that was wrong,
+and where that fact lives. A fix that would add a copy of the fact goes to
+Steve as a question, not into a commit (Steve 12-21, after q325's review
+patched four symptoms where they showed: q327 to q330).
 
 ## Day to day
 
