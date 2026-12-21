@@ -58,8 +58,7 @@ a	26	1	i
 a	26	2	Local	0	0
 a	26	3	6	41
 a	25	2	Increment
-a	25	3	Prefix
-a	25	4	6	39
+a	25	3	6	39
 n	12	body	Expression
 n	27	1	Call
 n	28	1	Member
@@ -109,8 +108,7 @@ a	47	1	r
 a	47	2	Local	0	0
 a	47	3	7	33
 a	46	2	Increment
-a	46	3	Prefix
-a	46	4	7	31
+a	46	3	7	31
 n	34	body	BlockStatement
 n	48	1	Block
 n	49	statements	For
@@ -151,8 +149,7 @@ a	65	1	i
 a	65	2	Local	0	0
 a	65	3	8	43
 a	64	2	Increment
-a	64	3	Prefix
-a	64	4	8	41
+a	64	3	8	41
 n	51	body	Expression
 n	66	1	Assign
 n	67	1	ToIndex

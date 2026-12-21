@@ -9,7 +9,7 @@ console.log(g(), typeof inner);
 console.log([1, 2, 3, 4, 5].map(function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }));
 let total = 0;
 const counters = [];
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 3; ++i) {
   counters.push(function count(k) { total += i; return k > 0 ? count(k - 1) : i; });
 }
 console.log(counters.map((c) => c(2)), total, counters[0] === counters[1]);

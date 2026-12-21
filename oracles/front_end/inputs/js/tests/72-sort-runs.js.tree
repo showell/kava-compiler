@@ -329,10 +329,9 @@ n	140	1	Update
 n	141	1	ToName
 a	142	1	i
 a	142	2	Local	0	0
-a	142	3	20	26
+a	142	3	20	28
 a	141	2	Increment
-a	141	3	Postfix
-a	141	4	20	26
+a	141	3	20	26
 n	129	body	BlockStatement
 n	143	1	Block
 n	144	statements	Expression
@@ -498,10 +497,9 @@ n	212	1	Update
 n	213	1	ToName
 a	214	1	i
 a	214	2	Local	0	0
-a	214	3	32	25
+a	214	3	32	27
 a	213	2	Increment
-a	213	3	Postfix
-a	213	4	32	25
+a	213	3	32	25
 n	201	body	BlockStatement
 n	215	1	Block
 n	216	statements	Expression
@@ -658,10 +656,9 @@ n	275	1	Update
 n	276	1	ToName
 a	277	1	i
 a	277	2	Local	0	0
-a	277	3	38	25
+a	277	3	38	27
 a	276	2	Increment
-a	276	3	Postfix
-a	276	4	38	25
+a	276	3	38	25
 n	264	body	Expression
 n	278	1	Call
 n	279	1	Member

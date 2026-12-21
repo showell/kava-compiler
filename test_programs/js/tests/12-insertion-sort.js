@@ -1,11 +1,11 @@
 function sort(xs) {
   const a = xs.slice();
-  for (let i = 1; i < a.length; i++) {
+  for (let i = 1; i < a.length; ++i) {
     const v = a[i];
     let j = i - 1;
     while (j >= 0 && a[j] > v) {
       a[j + 1] = a[j];
-      j--;
+      --j;
     }
     a[j + 1] = v;
   }

@@ -90,8 +90,7 @@ a	38	1	i
 a	38	2	Local	0	0
 a	38	3	13	41
 a	37	2	Increment
-a	37	3	Prefix
-a	37	4	13	39
+a	37	3	13	39
 n	24	body	BlockStatement
 n	39	1	Block
 n	40	statements	Expression

@@ -110,7 +110,7 @@ let () =
   same "near miss: a statement after the step (it could read past the span)"
     (verdicts (pin "const n: i64 = a.length; let i: i64 = 0; let t: i64 = 0;\nwhile (i < n) { t = t + a[i]; i = i + 1; t = t + 1; }\nreturn t;"))
     "kept";
-  same "a for loop with i++, its limit an array's length"
+  same "a for loop with ++i, its limit an array's length"
     (verdicts (pin "for (let i: i64 = 0; i < a.length; ++i) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
   same "near miss: a call in the body (it could push)"
@@ -143,7 +143,7 @@ let () =
   same "a break and a continue inside: still versioned"
     (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; ++i) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
     "versioned: 1 arrays, 3 accesses";
-  same "a versioned loop's traps: each written once, by the checked copy (the step i++ elided, Range_facts: i < a.length bounds it)"
+  same "a versioned loop's traps: each written once, by the checked copy (the step ++i elided, Range_facts: i < a.length bounds it)"
     (census (pin "for (let i: i64 = 0; i < a.length; ++i) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "6 traps, 5 checked, 0 kept, 1 elided";
   finish "LOWERING FACTS LOOP SPANS"

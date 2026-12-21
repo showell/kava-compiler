@@ -59,7 +59,7 @@ console.log(o.bits, list);
 
 // In a loop, with the count and the value both changing.
 let mixed = 0;
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 40; ++i) {
   mixed = (mixed << 3) ^ (mixed >>> 29) ^ i;
   mixed = mixed | 0;
 }

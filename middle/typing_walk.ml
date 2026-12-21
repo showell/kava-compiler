@@ -343,7 +343,7 @@ and written (state : State.t) (w : Ast.write) : known =
   let known =
     match w with
     | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
-    | Update { target; step; fixity = Prefix; position; operator_position; span } -> update state ~target ~step ~at:position ~operator_at:operator_position ~span
+    | Update { target; step; position; operator_position; span } -> update state ~target ~step ~at:position ~operator_at:operator_position ~span
     | Destructure (pattern, value, destructured_at) -> (
       let value_known = free state value in
       List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Effect w ]);

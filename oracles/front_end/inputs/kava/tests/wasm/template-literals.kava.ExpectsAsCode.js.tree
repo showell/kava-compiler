@@ -340,8 +340,7 @@ a	114	1	i
 a	114	2	Local	0	0
 a	114	3	18	31
 a	113	2	Increment
-a	113	3	Prefix
-a	113	4	18	29
+a	113	3	18	29
 n	101	body	Expression
 n	115	1	Assign
 n	116	1	ToName

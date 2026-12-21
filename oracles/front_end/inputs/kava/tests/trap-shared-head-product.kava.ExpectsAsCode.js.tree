@@ -152,8 +152,7 @@ a	66	1	j
 a	66	2	Local	1	6
 a	66	3	13	9
 a	65	2	Increment
-a	65	3	Prefix
-a	65	4	13	7
+a	65	3	13	7
 n	48	scoping	Unscoped
 a	48	capture	CapturesNothing
 a	43	order	TestFirst
@@ -281,8 +280,7 @@ a	115	1	i
 a	115	2	Local	0	0
 a	115	3	24	34
 a	114	2	Increment
-a	114	3	Prefix
-a	114	4	24	32
+a	114	3	24	32
 n	102	body	Expression
 n	116	1	Call
 n	117	1	Member

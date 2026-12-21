@@ -6,7 +6,7 @@
 // a slot the unwind leaves stale shows as a wrong sum here.
 
 const many = [];
-for (let i = 0; i < 300; i++) many.push(i);
+for (let i = 0; i < 300; ++i) many.push(i);
 function sum(...xs) { let s = 0; for (const x of xs) s += x; return s; }
 console.log("spread 300", sum(...many));
 

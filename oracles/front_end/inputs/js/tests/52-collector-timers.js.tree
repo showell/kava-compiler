@@ -50,10 +50,9 @@ n	23	1	Update
 n	24	1	ToName
 a	25	1	i
 a	25	2	Local	0	0
-a	25	3	5	29
+a	25	3	5	31
 a	24	2	Increment
-a	24	3	Postfix
-a	24	4	5	29
+a	24	3	5	29
 n	12	body	BlockStatement
 n	26	1	Block
 n	27	statements	Declare
@@ -285,10 +284,9 @@ n	124	1	Update
 n	125	1	ToName
 a	126	1	runs
 a	126	2	Local	1	2
-a	126	3	23	3
+a	126	3	23	5
 a	125	2	Increment
-a	125	3	Postfix
-a	125	4	23	3
+a	125	3	23	3
 n	111	statements	Expression
 n	127	1	Call
 n	128	1	Member

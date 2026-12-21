@@ -8,7 +8,7 @@ let count = 0;
 pushed.sort((x, y) => {
   if (count < 2) {
     pushed.push(100 + count);
-    count++;
+    ++count;
   }
   return x - y;
 });
@@ -41,12 +41,12 @@ mixed.sort((x, y) => {
 console.log(mixed.length, mixed.join(","));
 // 64 items and more sort another way here; the write-back is the same.
 const big = [];
-for (let i = 0; i < 70; i++) big.push(70 - i);
+for (let i = 0; i < 70; ++i) big.push(70 - i);
 let more = 0;
 big.sort((x, y) => {
   if (more < 3) {
     big.push(-more);
-    more++;
+    ++more;
   }
   big.pop();
   return x - y;

@@ -116,8 +116,7 @@ a	46	1	i
 a	46	2	Local	0	0
 a	46	3	21	36
 a	45	2	Increment
-a	45	3	Prefix
-a	45	4	21	34
+a	45	3	21	34
 n	31	body	Expression
 n	47	1	Assign
 n	48	1	ToIndex

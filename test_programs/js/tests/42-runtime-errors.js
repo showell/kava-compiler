@@ -55,7 +55,7 @@ const cases = [
   },
   () => {
     const i = 3;
-    for (let i = i + 1; i < 5; i++) {
+    for (let i = i + 1; i < 5; ++i) {
     }
   },
   () => {

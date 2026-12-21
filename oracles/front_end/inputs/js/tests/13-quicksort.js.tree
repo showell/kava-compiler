@@ -295,10 +295,9 @@ n	118	1	Update
 n	119	1	ToName
 a	120	1	i
 a	120	2	Local	0	0
-a	120	3	15	25
+a	120	3	15	27
 a	119	2	Increment
-a	119	3	Postfix
-a	119	4	15	25
+a	119	3	15	25
 n	107	body	Expression
 n	121	1	Call
 n	122	1	Member

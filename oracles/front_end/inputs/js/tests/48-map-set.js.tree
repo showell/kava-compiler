@@ -1781,10 +1781,9 @@ n	829	1	Update
 n	830	1	ToName
 a	831	1	i
 a	831	2	Local	0	0
-a	831	3	82	25
+a	831	3	82	27
 a	830	2	Increment
-a	830	3	Postfix
-a	830	4	82	25
+a	830	3	82	25
 n	818	body	Expression
 n	832	1	Call
 n	833	1	Member
@@ -1880,10 +1879,9 @@ n	868	1	Update
 n	869	1	ToName
 a	870	1	i
 a	870	2	Local	0	0
-a	870	3	85	25
+a	870	3	85	27
 a	869	2	Increment
-a	869	3	Postfix
-a	869	4	85	25
+a	869	3	85	25
 n	857	body	Expression
 n	871	1	Call
 n	872	1	Member

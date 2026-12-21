@@ -270,7 +270,7 @@ let () =
       ("o.k += (a = 1);", "o.k += (a = 1)");
       ("x ||= y;", "x ??= y");
       ("++n;", "++n");
-      ("n--;", "n--");
+      ("--n;", "--n");
       ("new Map([[\"a\", [1]]]);", "new Map([...])");
       ("o?.k?.[0]?.(z);", "o?.k?.[0]?.(z)");
       ("f(\"q\\\"\\n\", `t`, {}, () => 1, null, undefined, true);", "f(\"q\\\"\\n\", a template, { ... }, a function, null, undefined, true)");
@@ -1273,7 +1273,7 @@ let () =
     "holds";
   List.iter
     (fun text -> same ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
-    [ "({}).x = 1;\n"; "({})[k] = 1;\n"; "`a`.x = 1;\n"; "(true ? {} : {}).x = 1;\n"; "({}).x++;\n"; "++({}).x;\n"; "(({}).x) = 1;\n" ];
+    [ "({}).x = 1;\n"; "({})[k] = 1;\n"; "`a`.x = 1;\n"; "(true ? {} : {}).x = 1;\n"; "++({}).x;\n"; "(({}).x) = 1;\n" ];
   same "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =

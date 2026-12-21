@@ -158,8 +158,7 @@ a	73	1	i
 a	73	2	Local	0	0
 a	73	3	64	32
 a	72	2	Increment
-a	72	3	Prefix
-a	72	4	64	30
+a	72	3	64	30
 n	60	body	BlockStatement
 n	74	1	Block
 n	75	statements	Declare
@@ -368,8 +367,7 @@ a	147	1	k
 a	147	2	Local	0	0
 a	147	3	74	36
 a	146	2	Increment
-a	146	3	Prefix
-a	146	4	74	34
+a	146	3	74	34
 n	134	body	Expression
 n	148	1	Call
 n	149	1	Member
@@ -569,8 +567,7 @@ a	223	1	k
 a	223	2	Local	0	0
 a	223	3	87	32
 a	222	2	Increment
-a	222	3	Prefix
-a	222	4	87	30
+a	222	3	87	30
 n	210	body	BlockStatement
 n	224	1	Block
 n	225	statements	If
@@ -751,8 +748,7 @@ a	294	1	i
 a	294	2	Local	0	0
 a	294	3	94	32
 a	293	2	Increment
-a	293	3	Prefix
-a	293	4	94	30
+a	293	3	94	30
 n	281	body	BlockStatement
 n	295	1	Block
 n	296	statements	Declare
@@ -1166,8 +1162,7 @@ a	448	1	i
 a	448	2	Local	0	0
 a	448	3	111	36
 a	447	2	Increment
-a	447	3	Prefix
-a	447	4	111	34
+a	447	3	111	34
 n	435	body	BlockStatement
 n	449	1	Block
 n	450	statements	Expression
@@ -1298,8 +1293,7 @@ a	500	1	s
 a	500	2	Local	0	0
 a	500	3	114	33
 a	499	2	Increment
-a	499	3	Prefix
-a	499	4	114	31
+a	499	3	114	31
 n	487	body	BlockStatement
 n	501	1	Block
 n	502	statements	Declare
@@ -1503,8 +1497,7 @@ a	575	1	i
 a	575	2	Local	0	0
 a	575	3	121	39
 a	574	2	Increment
-a	574	3	Prefix
-a	574	4	121	37
+a	574	3	121	37
 n	560	body	BlockStatement
 n	576	1	Block
 n	577	statements	Expression
@@ -1950,8 +1943,7 @@ a	748	1	end
 a	748	2	Local	0	0
 a	748	3	151	88
 a	747	2	Increment
-a	747	3	Prefix
-a	747	4	151	86
+a	747	3	151	86
 a	729	order	TestFirst
 n	719	statements	Declare
 a	749	1	Const
@@ -7896,8 +7888,7 @@ a	3642	1	s
 a	3642	2	Local	0	0
 a	3642	3	246	48
 a	3641	2	Increment
-a	3641	3	Prefix
-a	3641	4	246	46
+a	3641	3	246	46
 n	3628	body	BlockStatement
 n	3643	1	Block
 n	3644	statements	If
@@ -8291,8 +8282,7 @@ a	3787	1	q
 a	3787	2	Local	0	0
 a	3787	3	276	37
 a	3786	2	Increment
-a	3786	3	Prefix
-a	3786	4	276	35
+a	3786	3	276	35
 n	3774	body	BlockStatement
 n	3788	1	Block
 n	3789	statements	Declare
@@ -8369,8 +8359,7 @@ a	3821	1	v
 a	3821	2	Local	0	0
 a	3821	3	279	34
 a	3820	2	Increment
-a	3820	3	Prefix
-a	3820	4	279	32
+a	3820	3	279	32
 n	3808	body	BlockStatement
 n	3822	1	Block
 n	3823	statements	Declare
@@ -8769,8 +8758,7 @@ a	3965	1	i
 a	3965	2	Local	0	0
 a	3965	3	295	42
 a	3964	2	Increment
-a	3964	3	Prefix
-a	3964	4	295	40
+a	3964	3	295	40
 n	3951	body	Expression
 n	3966	1	Call
 n	3967	1	Member

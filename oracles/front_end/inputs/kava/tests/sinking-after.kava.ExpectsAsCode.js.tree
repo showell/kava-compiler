@@ -75,8 +75,7 @@ a	32	1	i
 a	32	2	Local	0	0
 a	32	3	9	42
 a	31	2	Increment
-a	31	3	Prefix
-a	31	4	9	40
+a	31	3	9	40
 n	19	body	BlockStatement
 n	33	1	Block
 n	34	statements	If
@@ -194,8 +193,7 @@ a	82	1	right
 a	82	2	Local	0	0
 a	82	3	14	56
 a	81	2	Increment
-a	81	3	Prefix
-a	81	4	14	54
+a	81	3	14	54
 n	67	body	BlockStatement
 n	83	1	Block
 n	84	statements	Expression
@@ -346,8 +344,7 @@ a	136	1	count
 a	136	2	Local	4	2
 a	136	3	19	91
 a	135	2	Increment
-a	135	3	Prefix
-a	135	4	19	89
+a	135	3	19	89
 n	121	3	Empty
 n	100	scoping	Scoped
 a	138	1	bottom_left

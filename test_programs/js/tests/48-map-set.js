@@ -79,10 +79,10 @@ const nested = new Map([
 console.log(nested);
 console.log({ inside: new Map([["k", new Set([1])]]) }, [new Set([[1, 2]])]);
 const big = new Map();
-for (let i = 0; i < 12; i++) big.set(`key${i}`, i * i);
+for (let i = 0; i < 12; ++i) big.set(`key${i}`, i * i);
 console.log(big);
 const many = new Set();
-for (let i = 0; i < 30; i++) many.add(i);
+for (let i = 0; i < 30; ++i) many.add(i);
 console.log(many);
 console.log(String(m), `${s}`, typeof m, typeof s);
 m.clear();

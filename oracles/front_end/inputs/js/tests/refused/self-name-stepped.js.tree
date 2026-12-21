@@ -33,10 +33,9 @@ n	19	1	Update
 n	20	1	ToName
 a	21	1	self
 a	21	2	Local	1	0
-a	21	3	2	29
+a	21	3	2	31
 a	20	2	Increment
-a	20	3	Postfix
-a	20	4	2	29
+a	20	3	2	29
 n	17	statements	Return
 n	22	1	Unary
 a	23	1	TypeOf

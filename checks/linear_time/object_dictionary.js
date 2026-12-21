@@ -5,9 +5,9 @@
 // quadratic. The keys are made first, so the loop's linear work doesn't
 // hide a cliff.
 const keys = [];
-for (let i = 0; i < __N__; i++) { keys.push("k" + i); }
+for (let i = 0; i < __N__; ++i) { keys.push("k" + i); }
 const counts = {};
 for (const k of keys) { counts[k] = (counts[k] || 0) + 1; }
 let n = 0;
-for (let pass = 0; pass < 2; pass++) { for (const k of keys) { n += counts[k]; } }
+for (let pass = 0; pass < 2; ++pass) { for (const k of keys) { n += counts[k]; } }
 console.log(n);

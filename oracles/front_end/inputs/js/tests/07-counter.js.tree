@@ -34,8 +34,7 @@ a	20	1	count
 a	20	2	Local	1	0
 a	20	3	4	17
 a	19	2	Increment
-a	19	3	Prefix
-a	19	4	4	15
+a	19	3	4	15
 a	16	capture	CapturesNothing
 a	16	form	Ordinary
 a	16	at	4	9
@@ -53,8 +52,7 @@ a	28	1	count
 a	28	2	Local	1	0
 a	28	3	5	19
 a	27	2	Decrement
-a	27	3	Prefix
-a	27	4	5	17
+a	27	3	5	17
 a	24	capture	CapturesNothing
 a	24	form	Ordinary
 a	24	at	5	11

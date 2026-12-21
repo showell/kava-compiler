@@ -69,7 +69,7 @@ function finallyWins() {
 console.log(finallyWins());
 
 function finallySwallows() {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; ++i) {
     try {
       throw new Error(`pass ${i}`);
     } finally {

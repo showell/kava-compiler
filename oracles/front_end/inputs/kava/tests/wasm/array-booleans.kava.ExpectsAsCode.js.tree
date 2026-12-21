@@ -54,8 +54,7 @@ a	25	1	i
 a	25	2	Local	0	0
 a	25	3	5	33
 a	24	2	Increment
-a	24	3	Prefix
-a	24	4	5	31
+a	24	3	5	31
 n	12	body	Expression
 n	26	1	Call
 n	27	1	Member
@@ -120,8 +119,7 @@ a	50	1	i
 a	50	2	Local	0	0
 a	50	3	6	37
 a	49	2	Increment
-a	49	3	Prefix
-a	49	4	6	35
+a	49	3	6	35
 n	35	body	BlockStatement
 n	51	1	Block
 n	52	statements	If
@@ -306,8 +304,7 @@ a	126	1	i
 a	126	2	Local	0	0
 a	126	3	17	42
 a	125	2	Increment
-a	125	3	Prefix
-a	125	4	17	40
+a	125	3	17	40
 n	112	body	BlockStatement
 n	127	1	Block
 n	128	statements	If
@@ -330,8 +327,7 @@ a	137	1	count
 a	137	2	Local	1	2
 a	137	3	19	7
 a	136	2	Increment
-a	136	3	Prefix
-a	136	4	19	5
+a	136	3	19	5
 n	134	statements	Expression
 n	138	1	Assign
 n	139	1	ToName

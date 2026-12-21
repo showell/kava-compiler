@@ -292,8 +292,7 @@ a	110	1	i
 a	110	2	Local	1	2
 a	110	3	31	7
 a	109	2	Increment
-a	109	3	Prefix
-a	109	4	31	5
+a	109	3	31	5
 n	100	scoping	Unscoped
 a	100	capture	CapturesNothing
 a	95	capture	CapturesNothing
@@ -362,8 +361,7 @@ a	140	1	i
 a	140	2	Local	0	0
 a	140	3	37	32
 a	139	2	Increment
-a	139	3	Prefix
-a	139	4	37	30
+a	139	3	37	30
 n	127	body	Expression
 n	141	1	Call
 n	142	1	Member

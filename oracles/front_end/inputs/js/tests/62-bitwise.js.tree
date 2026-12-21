@@ -1496,10 +1496,9 @@ n	598	1	Update
 n	599	1	ToName
 a	600	1	i
 a	600	2	Local	0	0
-a	600	3	62	25
+a	600	3	62	27
 a	599	2	Increment
-a	599	3	Postfix
-a	599	4	62	25
+a	599	3	62	25
 n	587	body	BlockStatement
 n	601	1	Block
 n	602	statements	Expression

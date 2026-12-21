@@ -8,7 +8,7 @@ console.log("2–1".length, "é".length, "naïve café".length, "日本語".leng
 console.log("😀".length, "a😀b".length, "𝄞𝄞".length, "é".length, "é–".length);
 let built = "";
 const lengths = [];
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 5; ++i) {
   built += i % 2 === 0 ? "–" : "😀";
   lengths.push(built.length);
 }
@@ -19,5 +19,5 @@ console.log(joined.length, slot.length, String("ü").length + 1);
 console.log("a–b c😀 日本語".split(" ").map(w => w.length).join(" "));
 let steps = 0;
 const text = "π≈3.14 😀";
-for (let i = 0; i < text.length; i++) steps++;
+for (let i = 0; i < text.length; ++i) ++steps;
 console.log(steps, text.length === 9);

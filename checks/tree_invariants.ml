@@ -554,20 +554,16 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       in
       held "an Assign" position span extent;
       extent
-    | Written (Nested (Update { target; fixity; position; operator_position; span; _ })) ->
+    | Written (Nested (Update { target; position; operator_position; span; _ })) ->
       let what = where "an Update" position in
       let o = token_index what operator_position in
       let extent =
-        let target_first, target_last = match fixity with Prefix -> (o + 1, None) | Postfix -> (token_index what position, Some (o - 1)) in
-        match target_run what target operands extents ~target_first ~target_last with
+        match target_run what target operands extents ~target_first:(o + 1) ~target_last:None with
         | None -> Unwritten
-        | Some bare -> (
+        | Some bare ->
           let run = wrapped ~own_paren:(-1) bare in
-          match fixity with
-          | Prefix -> if run.first <> o + 1 then broken "F6: %s: its target starts at byte %d, not just after its operator" what (byte run.first); placed o run.last
-          | Postfix ->
-            if run.last <> o - 1 || run.first <> token_index what position then broken "F6: %s: its target is bytes %d to %d, not its position to its operator" what (byte run.first) (byte run.last);
-            placed run.first o)
+          if run.first <> o + 1 then broken "F6: %s: its target starts at byte %d, not just after its operator" what (byte run.first);
+          placed o run.last
       in
       held "an Update" position span extent;
       extent
@@ -758,8 +754,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.js_program) =
     | Binary { position; span; _ } -> check "a Binary" position span any
     | Unary { position; span; _ } -> check "a Unary" position span any
     | Written (Nested (Assign { position; span; _ })) -> check "an Assign" position span any
-    | Written (Nested (Update { fixity = Prefix; position; span; _ })) -> check "an Update" position span any
-    | Written (Nested (Update { fixity = Postfix; position; span; _ })) -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
+    | Written (Nested (Update { position; span; _ })) -> check "an Update" position span any
     | Call { callee = Function _; arguments = []; position; span } -> check "a named function's wrapper" position span (closes "}")
     | Call { position; span; _ } when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
       check "a class's `new`" position span any

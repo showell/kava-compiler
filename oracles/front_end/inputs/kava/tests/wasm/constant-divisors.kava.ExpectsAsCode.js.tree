@@ -816,8 +816,7 @@ a	324	1	bits
 a	324	2	Local	0	0
 a	324	3	35	40
 a	323	2	Increment
-a	323	3	Prefix
-a	323	4	35	38
+a	323	3	35	38
 n	310	body	Expression
 n	325	1	Assign
 n	326	1	ToName

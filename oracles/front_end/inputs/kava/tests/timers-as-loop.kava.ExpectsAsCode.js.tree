@@ -55,8 +55,7 @@ a	23	1	hour
 a	23	2	Local	0	0
 a	23	3	7	40
 a	22	2	Increment
-a	22	3	Prefix
-a	22	4	7	38
+a	22	3	7	38
 n	10	body	Expression
 n	24	1	Call
 n	25	1	Name

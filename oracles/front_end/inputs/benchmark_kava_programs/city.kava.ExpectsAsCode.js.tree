@@ -758,8 +758,7 @@ a	326	1	place
 a	326	2	Local	0	1
 a	326	3	77	45
 a	325	2	Increment
-a	325	3	Prefix
-a	325	4	77	43
+a	325	3	77	43
 a	317	order	TestFirst
 n	308	statements	Return
 n	327	1	Binary
@@ -1110,8 +1109,7 @@ a	462	1	i
 a	462	2	Local	0	6
 a	462	3	93	110
 a	461	2	Increment
-a	461	3	Prefix
-a	461	4	93	108
+a	461	3	93	108
 n	451	scoping	Unscoped
 a	451	capture	CapturesNothing
 n	433	3	BlockStatement
@@ -1144,8 +1142,7 @@ a	476	1	j
 a	476	2	Local	0	7
 a	476	3	94	37
 a	475	2	Increment
-a	475	3	Prefix
-a	475	4	94	35
+a	475	3	94	35
 n	465	scoping	Unscoped
 a	465	capture	CapturesNothing
 n	432	scoping	Unscoped
@@ -1578,8 +1575,7 @@ a	625	1	lit
 a	625	2	Local	1	2
 a	625	3	118	64
 a	624	2	Increment
-a	624	3	Prefix
-a	624	4	118	62
+a	624	3	118	62
 n	614	3	Empty
 a	610	capture	CapturesNothing
 a	610	at	118	14
@@ -2577,8 +2573,7 @@ a	1031	1	i
 a	1031	2	Local	0	0
 a	1031	3	234	41
 a	1030	2	Increment
-a	1030	3	Prefix
-a	1030	4	234	39
+a	1030	3	234	39
 n	1016	body	BlockStatement
 n	1032	1	Block
 n	1033	statements	Declare
@@ -3404,8 +3399,7 @@ a	1375	2	Local	0	2
 a	1375	3	272	7
 a	1374	2	people
 a	1373	2	Increment
-a	1373	3	Prefix
-a	1373	4	272	5
+a	1373	3	272	5
 n	1334	statements	Expression
 n	1376	1	Assign
 n	1377	1	ToMember
@@ -3481,8 +3475,7 @@ a	1403	1	place
 a	1403	2	Local	2	10
 a	1403	3	277	7
 a	1402	2	Increment
-a	1402	3	Prefix
-a	1402	4	277	5
+a	1402	3	277	5
 n	1334	statements	Expression
 n	1404	1	Assign
 n	1405	1	ToName
@@ -4209,8 +4202,7 @@ a	1693	1	k
 a	1693	2	Local	0	0
 a	1693	3	300	48
 a	1692	2	Increment
-a	1692	3	Prefix
-a	1692	4	300	46
+a	1692	3	300	46
 n	1679	body	Expression
 n	1694	1	Call
 n	1695	1	Member
@@ -4324,8 +4316,7 @@ a	1742	1	lookups
 a	1742	2	Local	1	15
 a	1742	3	306	7
 a	1741	2	Increment
-a	1741	3	Prefix
-a	1741	4	306	5
+a	1741	3	306	5
 n	1739	statements	If
 n	1743	1	Call
 n	1744	1	Member
@@ -4387,8 +4378,7 @@ a	1767	1	missing
 a	1767	2	Local	1	16
 a	1767	3	308	12
 a	1766	2	Increment
-a	1766	3	Prefix
-a	1766	4	308	10
+a	1766	3	308	10
 n	1739	scoping	Unscoped
 a	1739	capture	CapturesNothing
 a	1734	capture	CapturesNothing
@@ -4584,8 +4574,7 @@ a	1843	1	k
 a	1843	2	Local	0	0
 a	1843	3	318	48
 a	1842	2	Increment
-a	1842	3	Prefix
-a	1842	4	318	46
+a	1842	3	318	46
 n	1829	body	Expression
 n	1844	1	Call
 n	1845	1	Member
@@ -4804,8 +4793,7 @@ a	1931	1	k
 a	1931	2	Local	0	0
 a	1931	3	328	46
 a	1930	2	Increment
-a	1930	3	Prefix
-a	1930	4	328	44
+a	1930	3	328	44
 n	1917	body	If
 n	1932	1	Binary
 a	1933	1	StrictNotEqual
@@ -5336,8 +5324,7 @@ a	2145	1	y
 a	2145	2	Local	0	0
 a	2145	3	355	37
 a	2144	2	Increment
-a	2144	3	Prefix
-a	2144	4	355	35
+a	2144	3	355	35
 n	2132	body	BlockStatement
 n	2146	1	Block
 n	2147	statements	For
@@ -5375,8 +5362,7 @@ a	2162	1	x
 a	2162	2	Local	0	0
 a	2162	3	356	39
 a	2161	2	Increment
-a	2161	3	Prefix
-a	2161	4	356	37
+a	2161	3	356	37
 n	2149	body	BlockStatement
 n	2163	1	Block
 n	2164	statements	If
@@ -5520,8 +5506,7 @@ a	2221	1	y
 a	2221	2	Local	0	0
 a	2221	3	362	37
 a	2220	2	Increment
-a	2220	3	Prefix
-a	2220	4	362	35
+a	2220	3	362	35
 n	2208	body	BlockStatement
 n	2222	1	Block
 n	2223	statements	For
@@ -5559,8 +5544,7 @@ a	2238	1	x
 a	2238	2	Local	0	0
 a	2238	3	363	39
 a	2237	2	Increment
-a	2237	3	Prefix
-a	2237	4	363	37
+a	2237	3	363	37
 n	2225	body	BlockStatement
 n	2239	1	Block
 n	2240	statements	Declare
@@ -5852,8 +5836,7 @@ a	2358	1	y
 a	2358	2	Local	0	0
 a	2358	3	374	45
 a	2357	2	Increment
-a	2357	3	Prefix
-a	2357	4	374	43
+a	2357	3	374	43
 n	2345	body	BlockStatement
 n	2359	1	Block
 n	2360	statements	For
@@ -5891,8 +5874,7 @@ a	2375	1	x
 a	2375	2	Local	0	0
 a	2375	3	375	39
 a	2374	2	Increment
-a	2374	3	Prefix
-a	2374	4	375	37
+a	2374	3	375	37
 n	2362	body	BlockStatement
 n	2376	1	Block
 n	2377	statements	If
@@ -6531,8 +6513,7 @@ a	2626	1	n
 a	2626	2	Local	0	0
 a	2626	3	406	38
 a	2625	2	Increment
-a	2625	3	Prefix
-a	2625	4	406	36
+a	2625	3	406	36
 n	2613	body	Expression
 n	2627	1	Call
 n	2628	1	Member
@@ -6597,8 +6578,7 @@ a	2651	1	p
 a	2651	2	Local	0	0
 a	2651	3	407	42
 a	2650	2	Increment
-a	2650	3	Prefix
-a	2650	4	407	40
+a	2650	3	407	40
 n	2636	body	BlockStatement
 n	2652	1	Block
 n	2653	statements	If
@@ -6733,8 +6713,7 @@ a	2706	1	n
 a	2706	2	Local	0	0
 a	2706	3	412	38
 a	2705	2	Increment
-a	2705	3	Prefix
-a	2705	4	412	36
+a	2705	3	412	36
 n	2693	body	If
 n	2707	1	Index
 n	2708	1	Name
@@ -6753,8 +6732,7 @@ a	2713	1	primeCount
 a	2713	2	Local	1	37
 a	2713	3	412	59
 a	2712	2	Increment
-a	2712	3	Prefix
-a	2712	4	412	57
+a	2712	3	412	57
 n	2707	3	Empty
 a	2693	capture	CapturesNothing
 n	983	statements	Declare
@@ -6804,8 +6782,7 @@ a	2733	1	lucky
 a	2733	2	Local	1	38
 a	2733	3	415	68
 a	2732	2	Increment
-a	2732	3	Prefix
-a	2732	4	415	66
+a	2732	3	415	66
 n	2726	3	Empty
 a	2722	capture	CapturesNothing
 a	2722	at	415	14
@@ -7002,8 +6979,7 @@ a	2810	1	issue
 a	2810	2	Local	0	0
 a	2810	3	424	49
 a	2809	2	Increment
-a	2809	3	Prefix
-a	2809	4	424	47
+a	2809	3	424	47
 n	2795	body	BlockStatement
 n	2811	1	Block
 n	2812	statements	Declare
@@ -7541,8 +7517,7 @@ a	3020	1	k
 a	3020	2	Local	0	0
 a	3020	3	442	59
 a	3019	2	Increment
-a	3019	3	Prefix
-a	3019	4	442	57
+a	3019	3	442	57
 n	3000	body	Expression
 n	3021	1	Call
 n	3022	1	Name
@@ -7737,8 +7712,7 @@ a	3098	1	k
 a	3098	2	Local	0	0
 a	3098	3	448	60
 a	3097	2	Increment
-a	3097	3	Prefix
-a	3097	4	448	58
+a	3097	3	448	58
 n	3078	body	Expression
 n	3099	1	Call
 n	3100	1	Member
@@ -7937,8 +7911,7 @@ a	3182	1	hour
 a	3182	2	Local	0	0
 a	3182	3	455	42
 a	3181	2	Increment
-a	3181	3	Prefix
-a	3181	4	455	40
+a	3181	3	455	40
 n	3169	body	Expression
 n	3183	1	Call
 n	3184	1	Name
@@ -8130,8 +8103,7 @@ a	3266	1	round
 a	3266	2	Local	0	0
 a	3266	3	468	44
 a	3265	2	Increment
-a	3265	3	Prefix
-a	3265	4	468	42
+a	3265	3	468	42
 n	3253	body	BlockStatement
 n	3267	1	Block
 n	3268	statements	Declare
@@ -8213,8 +8185,7 @@ a	3300	1	k
 a	3300	2	Local	0	0
 a	3300	3	470	49
 a	3299	2	Increment
-a	3299	3	Prefix
-a	3299	4	470	47
+a	3299	3	470	47
 n	3285	body	BlockStatement
 n	3301	1	Block
 n	3302	statements	Declare
@@ -8367,8 +8338,7 @@ a	3362	1	hour
 a	3362	2	Local	0	0
 a	3362	3	483	40
 a	3361	2	Increment
-a	3361	3	Prefix
-a	3361	4	483	38
+a	3361	3	483	38
 n	3349	body	Expression
 n	3363	1	Call
 n	3364	1	Name
@@ -8519,8 +8489,7 @@ a	3424	1	k
 a	3424	2	Local	0	0
 a	3424	3	487	43
 a	3423	2	Increment
-a	3423	3	Prefix
-a	3423	4	487	41
+a	3423	3	487	41
 n	3410	body	Expression
 n	3425	1	Call
 n	3426	1	Member

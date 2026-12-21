@@ -32,10 +32,9 @@ n	15	1	Update
 n	16	1	ToName
 a	17	1	n
 a	17	2	Local	0	0
-a	17	3	4	3
+a	17	3	4	5
 a	16	2	Increment
-a	16	3	Postfix
-a	16	4	4	3
+a	16	3	4	3
 n	14	scoping	Unscoped
 a	14	capture	CapturesNothing
 a	9	order	TestAfter
@@ -76,10 +75,9 @@ n	34	1	Update
 n	35	1	ToName
 a	36	1	once
 a	36	2	Local	0	1
-a	36	3	9	4
+a	36	3	9	6
 a	35	2	Increment
-a	35	3	Postfix
-a	35	4	9	4
+a	35	3	9	4
 a	32	order	TestAfter
 n	1	statements	Expression
 n	37	1	Call
@@ -128,10 +126,9 @@ n	56	1	Update
 n	57	1	ToName
 a	58	1	k
 a	58	2	Local	0	2
-a	58	3	15	3
+a	58	3	15	5
 a	57	2	Decrement
-a	57	3	Postfix
-a	57	4	15	3
+a	57	3	15	3
 n	55	statements	If
 n	59	1	Binary
 a	60	1	StrictEqual
@@ -378,10 +375,9 @@ n	169	1	Update
 n	170	1	ToName
 a	171	1	i
 a	171	2	Local	0	0
-a	171	3	38	30
+a	171	3	38	32
 a	170	2	Increment
-a	170	3	Postfix
-a	170	4	38	30
+a	170	3	38	30
 n	158	body	BlockStatement
 n	172	1	Block
 n	173	statements	For
@@ -416,10 +412,9 @@ n	186	1	Update
 n	187	1	ToName
 a	188	1	j
 a	188	2	Local	0	0
-a	188	3	39	26
+a	188	3	39	28
 a	187	2	Increment
-a	187	3	Postfix
-a	187	4	39	26
+a	187	3	39	26
 n	175	body	BlockStatement
 n	189	1	Block
 n	190	statements	If
@@ -506,10 +501,9 @@ n	224	1	Update
 n	225	1	ToName
 a	226	1	count
 a	226	2	Local	0	6
-a	226	3	48	3
+a	226	3	48	5
 a	225	2	Increment
-a	225	3	Postfix
-a	225	4	48	3
+a	225	3	48	3
 n	223	statements	While
 n	227	1	WhileLoop
 n	228	test	Boolean
@@ -648,10 +642,9 @@ n	287	1	Update
 n	288	1	ToName
 a	289	1	i
 a	289	2	Local	0	0
-a	289	3	63	30
+a	289	3	63	32
 a	288	2	Increment
-a	288	3	Postfix
-a	288	4	63	30
+a	288	3	63	30
 n	276	body	BlockStatement
 n	290	1	Block
 n	291	statements	If

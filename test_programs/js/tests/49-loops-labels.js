@@ -1,18 +1,18 @@
 // do ... while, and labelled break and continue.
 let n = 0;
 do {
-  n++;
+  ++n;
 } while (n < 5);
 console.log(n);
 
 let once = 0;
-do once++;
+do ++once;
 while (false);
 console.log(once);
 
 let k = 10;
 do {
-  k--;
+  --k;
   if (k === 7) continue;
   if (k === 4) break;
   console.log("k", k);
@@ -35,8 +35,8 @@ outer: for (const row of grid) {
 console.log(found);
 
 const skipped = [];
-rows: for (let i = 0; i < 3; i++) {
-  for (let j = 0; j < 3; j++) {
+rows: for (let i = 0; i < 3; ++i) {
+  for (let j = 0; j < 3; ++j) {
     if (j === 1) continue rows;
     skipped.push(`${i}${j}`);
   }
@@ -45,7 +45,7 @@ console.log(skipped);
 
 let count = 0;
 loop: while (true) {
-  count++;
+  ++count;
   inner: do {
     if (count < 3) continue loop;
     break loop;
@@ -60,7 +60,7 @@ block: {
 }
 console.log("after the block");
 
-a: b: for (let i = 0; i < 3; i++) {
+a: b: for (let i = 0; i < 3; ++i) {
   if (i === 1) continue a;
   if (i === 2) break b;
   console.log("i", i);

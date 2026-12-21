@@ -459,10 +459,9 @@ n	223	1	Update
 n	224	1	ToName
 a	225	1	i
 a	225	2	Local	0	0
-a	225	3	54	24
+a	225	3	54	26
 a	224	2	Increment
-a	224	3	Postfix
-a	224	4	54	24
+a	224	3	54	24
 n	212	body	BlockStatement
 n	226	1	Block
 n	227	statements	Switch

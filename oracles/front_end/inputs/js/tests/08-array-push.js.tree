@@ -44,10 +44,9 @@ n	20	1	Update
 n	21	1	ToName
 a	22	1	i
 a	22	2	Local	0	0
-a	22	3	2	25
+a	22	3	2	27
 a	21	2	Increment
-a	21	3	Postfix
-a	21	4	2	25
+a	21	3	2	25
 n	9	body	Expression
 n	23	1	Call
 n	24	1	Member

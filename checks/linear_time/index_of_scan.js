@@ -3,5 +3,5 @@
 const s = "a,".repeat(__N__ / 2);
 let k = 0;
 let n = 0;
-while ((k = s.indexOf(",", k)) >= 0) { k++; n++; }
+while ((k = s.indexOf(",", k)) >= 0) { ++k; ++n; }
 console.log(n);

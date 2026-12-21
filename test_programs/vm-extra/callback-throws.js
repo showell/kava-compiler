@@ -9,7 +9,7 @@
 const a = [5, 3, 9, 1, 7];
 let calls = 0;
 try {
-  a.sort((x, y) => { calls++; if (calls === 3) throw new Error("cmp"); return x - y; });
+  a.sort((x, y) => { ++calls; if (calls === 3) throw new Error("cmp"); return x - y; });
 } catch (e) {
   console.log("caught sort", e.message, calls);
 }

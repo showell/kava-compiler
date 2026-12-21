@@ -17,7 +17,7 @@ console.log(s, a, b);
 // Every version pushed, then the text appended to again.
 let grown = "";
 const versions = [];
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 6; ++i) {
   grown += String.fromCharCode(97 + i);
   versions.push(grown);
 }
@@ -64,7 +64,7 @@ console.log(log, early);
 // A template built onto a live accumulator, the accumulator kept.
 let out = "";
 const snapshots = [];
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 4; ++i) {
   out = `${out}${i};`;
   snapshots.push(`${out}end`);
 }

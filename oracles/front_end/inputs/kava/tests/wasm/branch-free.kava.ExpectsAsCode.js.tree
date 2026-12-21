@@ -59,8 +59,7 @@ a	25	1	k
 a	25	2	Local	0	0
 a	25	3	10	33
 a	24	2	Increment
-a	24	3	Prefix
-a	24	4	10	31
+a	24	3	10	31
 n	12	body	BlockStatement
 n	26	1	Block
 n	27	statements	If
@@ -103,8 +102,7 @@ a	41	1	count
 a	41	2	Local	1	3
 a	41	3	11	43
 a	40	2	Increment
-a	40	3	Prefix
-a	40	4	11	41
+a	40	3	11	41
 n	28	3	Empty
 n	27	scoping	Unscoped
 a	27	capture	CapturesNothing
@@ -174,8 +172,7 @@ a	69	1	k
 a	69	2	Local	0	0
 a	69	3	17	34
 a	68	2	Increment
-a	68	3	Prefix
-a	68	4	17	32
+a	68	3	17	32
 n	56	body	BlockStatement
 n	70	1	Block
 n	71	statements	If
@@ -222,8 +219,7 @@ a	86	1	left
 a	86	2	Local	1	2
 a	86	3	18	41
 a	85	2	Decrement
-a	85	3	Prefix
-a	85	4	18	39
+a	85	3	18	39
 n	72	3	Empty
 n	71	scoping	Unscoped
 a	71	capture	CapturesNothing
@@ -295,8 +291,7 @@ a	115	1	k
 a	115	2	Local	0	0
 a	115	3	24	41
 a	114	2	Increment
-a	114	3	Prefix
-a	114	4	24	39
+a	114	3	24	39
 n	101	body	If
 n	116	1	Index
 n	117	1	Name
@@ -315,8 +310,7 @@ a	122	1	n
 a	122	2	Local	1	1
 a	122	3	24	57
 a	121	2	Increment
-a	121	3	Prefix
-a	121	4	24	55
+a	121	3	24	55
 n	116	3	Empty
 a	101	capture	CapturesNothing
 n	92	statements	Return
@@ -441,8 +435,7 @@ a	171	1	k
 a	171	2	Local	0	0
 a	171	3	34	41
 a	170	2	Increment
-a	170	3	Prefix
-a	170	4	34	39
+a	170	3	34	39
 n	157	body	BlockStatement
 n	172	1	Block
 n	173	statements	If
@@ -476,8 +469,7 @@ a	185	1	called
 a	185	2	Local	1	1
 a	185	3	35	28
 a	184	2	Increment
-a	184	3	Prefix
-a	184	4	35	26
+a	184	3	35	26
 n	174	3	Empty
 n	173	statements	If
 n	187	1	Logical
@@ -525,8 +517,7 @@ a	202	1	next
 a	202	2	Local	1	2
 a	202	3	36	43
 a	201	2	Increment
-a	201	3	Prefix
-a	201	4	36	41
+a	201	3	36	41
 n	187	3	Empty
 n	173	statements	If
 n	204	1	Index
@@ -873,8 +864,7 @@ a	341	1	k
 a	341	2	Local	0	0
 a	341	3	50	43
 a	340	2	Increment
-a	340	3	Prefix
-a	340	4	50	41
+a	340	3	50	41
 n	326	body	BlockStatement
 n	342	1	Block
 n	343	statements	If
@@ -901,8 +891,7 @@ a	352	1	count
 a	352	2	Local	1	4
 a	352	3	51	26
 a	351	2	Increment
-a	351	3	Prefix
-a	351	4	51	24
+a	351	3	51	24
 n	344	3	Empty
 n	343	scoping	Unscoped
 a	343	capture	CapturesNothing
@@ -975,8 +964,7 @@ a	380	1	k
 a	380	2	Local	0	0
 a	380	3	57	33
 a	379	2	Increment
-a	379	3	Prefix
-a	379	4	57	31
+a	379	3	57	31
 n	367	body	BlockStatement
 n	381	1	Block
 n	382	statements	If
@@ -1009,8 +997,7 @@ a	393	1	count
 a	393	2	Local	1	3
 a	393	3	58	30
 a	392	2	Increment
-a	392	3	Prefix
-a	392	4	58	28
+a	392	3	58	28
 n	383	3	Empty
 n	382	scoping	Unscoped
 a	382	capture	CapturesNothing

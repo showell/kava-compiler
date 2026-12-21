@@ -75,8 +75,7 @@ a	32	1	i
 a	32	2	Local	0	0
 a	32	3	5	42
 a	31	2	Increment
-a	31	3	Prefix
-a	31	4	5	40
+a	31	3	5	40
 n	19	body	BlockStatement
 n	33	1	Block
 n	34	statements	Declare
@@ -154,8 +153,7 @@ a	63	1	right
 a	63	2	Local	0	0
 a	63	3	8	50
 a	62	2	Increment
-a	62	3	Prefix
-a	62	4	8	48
+a	62	3	8	48
 n	50	body	Expression
 n	64	1	Update
 n	65	1	ToName
@@ -163,8 +161,7 @@ a	66	1	count
 a	66	2	Local	3	2
 a	66	3	8	59
 a	65	2	Increment
-a	65	3	Prefix
-a	65	4	8	57
+a	65	3	8	57
 a	50	capture	CapturesNothing
 n	34	scoping	Scoped
 a	67	1	left

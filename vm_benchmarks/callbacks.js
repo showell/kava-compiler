@@ -3,11 +3,11 @@
 // 38 s at 20). The checksum holds the reduce's total, forEach's count and
 // every place of the sorted array (a position-weighted sum, mod a prime).
 const items = [];
-for (let i = 0; i < 10000; i++) items.push((i * 7919) % 10007);
+for (let i = 0; i < 10000; ++i) items.push((i * 7919) % 10007);
 const offset = 3;
 const prime = 1000000007;
 let checksum = 0;
-for (let round = 0; round < 3; round++) {
+for (let round = 0; round < 3; ++round) {
   const mapped = items.map((x) => x + offset + round);
   let big = 0;
   mapped.forEach((x) => {
@@ -16,7 +16,7 @@ for (let round = 0; round < 3; round++) {
   const total = mapped.reduce((acc, x) => acc + x, 0);
   const sorted = mapped.slice().sort((a, b) => a - b);
   let weighted = 0;
-  for (let i = 0; i < sorted.length; i++) weighted = (weighted + sorted[i] * (i + 1)) % prime;
+  for (let i = 0; i < sorted.length; ++i) weighted = (weighted + sorted[i] * (i + 1)) % prime;
   checksum = (checksum + big + total + weighted) % prime;
 }
 console.log(checksum);

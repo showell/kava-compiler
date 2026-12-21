@@ -57,8 +57,7 @@ a	27	1	i
 a	27	2	Local	0	0
 a	27	3	6	33
 a	26	2	Increment
-a	26	3	Prefix
-a	26	4	6	31
+a	26	3	6	31
 n	14	body	Expression
 n	28	1	Call
 n	29	1	Member

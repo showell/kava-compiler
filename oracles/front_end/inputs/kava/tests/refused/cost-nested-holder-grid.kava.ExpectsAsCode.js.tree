@@ -98,8 +98,7 @@ a	42	1	t
 a	42	2	Local	2	1
 a	42	3	7	26
 a	41	2	Increment
-a	41	3	Prefix
-a	41	4	7	24
+a	41	3	7	24
 a	36	capture	CapturesNothing
 a	36	at	7	16
 n	34	scoping	Unscoped

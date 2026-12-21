@@ -723,8 +723,7 @@ a	340	1	calls
 a	340	2	Local	1	8
 a	340	3	24	25
 a	339	2	Increment
-a	339	3	Prefix
-a	339	4	24	23
+a	339	3	24	23
 a	336	capture	CapturesNothing
 a	336	form	Ordinary
 a	336	at	24	17

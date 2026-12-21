@@ -53,8 +53,7 @@ a	28	1	t
 a	28	2	Local	1	1
 a	28	3	7	7
 a	27	2	Increment
-a	27	3	Prefix
-a	27	4	7	5
+a	27	3	7	5
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
 a	17	at	6	17

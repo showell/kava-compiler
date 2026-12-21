@@ -12,5 +12,5 @@ function next() {
   return seed;
 }
 const xs = [];
-for (let i = 0; i < 40; i++) xs.push(next());
+for (let i = 0; i < 40; ++i) xs.push(next());
 console.log(quicksort(xs));

@@ -507,24 +507,16 @@ and unary parser : Ast.js_expression * state =
   | Some (Prefixed step) ->
     let operand, after = nested (next_state parser) unary in
     let target = target_here after ~tree:operand ~position:site in
-    (Ast.Written (Ast.Nested (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site; span = node_span parser after })), after)
+    (Ast.Written (Ast.Nested (Ast.Update { target; step; position = site; operator_position = site; span = node_span parser after })), after)
   | None -> postfix parser
 
 and postfix parser : Ast.js_expression * state =
-  let site = current_position parser in
   let tree, after = call_or_member parser in
   let current = current_token after in
-  let step : Ast.step option =
-    if current.before = New_line then None
-    else if current.kind = Punct "++" then Some Increment
-    else if current.kind = Punct "--" then Some Decrement
-    else None
-  in
-  match step with
-  | Some step ->
-    let target = target_here after ~tree ~position:site in
-    (Ast.Written (Ast.Nested (Ast.Update { target; step; fixity = Postfix; position = site; operator_position = current.position; span = node_span parser (next_state after) })), next_state after)
-  | None -> (tree, after)
+  if current.before <> New_line && (current.kind = Punct "++" || current.kind = Punct "--") then
+    let op = if current.kind = Punct "++" then "++" else "--" in
+    refuse_here after (Printf.sprintf "a postfix `%s`: write it before what it steps, `%sx`, not `x%s`" op op op)
+  else (tree, after)
 
 and call_or_member parser : Ast.js_expression * state =
   let rec more built state ~optional =

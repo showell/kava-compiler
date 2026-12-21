@@ -58,8 +58,7 @@ a	26	1	i
 a	26	2	Local	0	0
 a	26	3	15	40
 a	25	2	Increment
-a	25	3	Prefix
-a	25	4	15	38
+a	25	3	15	38
 n	12	body	Expression
 n	27	1	Assign
 n	28	1	ToName
@@ -245,8 +244,7 @@ a	98	1	i
 a	98	2	Local	0	0
 a	98	3	29	36
 a	97	2	Increment
-a	97	3	Prefix
-a	97	4	29	34
+a	97	3	29	34
 n	85	body	BlockStatement
 n	99	1	Block
 n	100	statements	Expression
@@ -466,8 +464,7 @@ a	186	1	i
 a	186	2	Local	0	0
 a	186	3	43	36
 a	185	2	Increment
-a	185	3	Prefix
-a	185	4	43	34
+a	185	3	43	34
 n	173	body	BlockStatement
 n	187	1	Block
 n	188	statements	Declare
@@ -712,8 +709,7 @@ a	287	1	i
 a	287	2	Local	0	0
 a	287	3	58	39
 a	286	2	Increment
-a	286	3	Prefix
-a	286	4	58	37
+a	286	3	58	37
 n	274	body	BlockStatement
 n	288	1	Block
 n	289	statements	Expression
@@ -894,8 +890,7 @@ a	361	1	i
 a	361	2	Local	0	0
 a	361	3	70	36
 a	360	2	Increment
-a	360	3	Prefix
-a	360	4	70	34
+a	360	3	70	34
 n	348	body	BlockStatement
 n	362	1	Block
 n	363	statements	Declare
@@ -1086,8 +1081,7 @@ a	439	1	i
 a	439	2	Local	0	0
 a	439	3	84	36
 a	438	2	Increment
-a	438	3	Prefix
-a	438	4	84	34
+a	438	3	84	34
 n	426	body	BlockStatement
 n	440	1	Block
 n	441	statements	Declare
@@ -1140,8 +1134,7 @@ a	464	1	j
 a	464	2	Local	0	0
 a	464	3	86	38
 a	463	2	Increment
-a	463	3	Prefix
-a	463	4	86	36
+a	463	3	86	36
 n	451	body	BlockStatement
 n	465	1	Block
 n	466	statements	Expression
@@ -1371,8 +1364,7 @@ a	557	1	i
 a	557	2	Local	0	0
 a	557	3	103	35
 a	556	2	Increment
-a	556	3	Prefix
-a	556	4	103	33
+a	556	3	103	33
 n	544	body	BlockStatement
 n	558	1	Block
 n	559	statements	Expression

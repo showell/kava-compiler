@@ -8,7 +8,7 @@ function gcd(a, b) {
 }
 console.log(gcd(1071, 462), gcd(17, 5));
 const primes = [];
-for (let n = 2; primes.length < 25; n++) {
+for (let n = 2; primes.length < 25; ++n) {
   let isPrime = true;
   for (const p of primes) {
     if (p * p > n) break;

@@ -12,7 +12,7 @@ const e = c + "😀";
 console.log(e.charCodeAt(7), e.charCodeAt(6), c.at(-1), e.indexOf("😀", 2));
 let s = "";
 const seen = [];
-for (let i = 0; i < 9; i++) {
+for (let i = 0; i < 9; ++i) {
   s += i % 3 === 0 ? "😀" : i % 3 === 1 ? "é" : "z";
   seen.push(s.charCodeAt(s.length - 1), s.indexOf("é", s.length - 2));
 }

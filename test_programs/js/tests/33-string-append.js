@@ -6,7 +6,7 @@ s += `-${s.length}-`;
 console.log(s);
 let calls = 0;
 function bump() {
-  calls++;
+  ++calls;
   s = "reset";
   return "!";
 }
@@ -18,7 +18,7 @@ n += "x";
 console.log(n);
 const parts = [];
 let line = "";
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 30; ++i) {
   line += i % 10;
   if (line.length === 10) {
     parts.push(line);

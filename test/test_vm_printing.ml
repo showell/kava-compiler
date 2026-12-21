@@ -1,7 +1,7 @@
 open Harness
 open Printed
 
-let nested_array_text depth = Printf.sprintf {|let a = [1]; for (let i = 1; i < %d; i++) { a = [a]; } console.log("" + a);|} depth
+let nested_array_text depth = Printf.sprintf {|let a = [1]; for (let i = 1; i < %d; ++i) { a = [a]; } console.log("" + a);|} depth
 
 let () =
   check_refused "an array nested 1001 deep is refused as text" (nested_array_text 1001) "unsupported: turning an array nested deeper than 1000 levels into text";

@@ -77,8 +77,7 @@ a	34	1	count
 a	34	2	Local	1	1
 a	34	3	14	23
 a	33	2	Increment
-a	33	3	Prefix
-a	33	4	14	21
+a	33	3	14	21
 n	27	3	Empty
 n	26	scoping	Unscoped
 a	26	capture	CapturesNothing
@@ -147,8 +146,7 @@ a	62	1	i
 a	62	2	Local	0	0
 a	62	3	27	33
 a	61	2	Increment
-a	61	3	Prefix
-a	61	4	27	31
+a	61	3	27	31
 n	49	body	Expression
 n	63	1	Assign
 n	64	1	ToName

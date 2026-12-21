@@ -11,7 +11,7 @@ console.log(Math.imul(2.5, 3), Math.imul(-2.5, 3), Math.imul(-0, 5), Math.imul(N
 console.log(Math.imul(Infinity, 5), Math.imul(4294967299, 5), Math.imul(-2147483649, 1), Math.imul(1e20, 3));
 const text = "kava";
 let h = -2128831035;
-for (let i = 0; i < text.length; i++) {
+for (let i = 0; i < text.length; ++i) {
   h = (h ^ text.charCodeAt(i)) | 0;
   h = Math.imul(h, 16777619);
 }

@@ -45,10 +45,9 @@ n	21	1	Update
 n	22	1	ToName
 a	23	1	i
 a	23	2	Local	0	0
-a	23	3	4	3
+a	23	3	4	5
 a	22	2	Increment
-a	22	3	Postfix
-a	22	4	4	3
+a	22	3	4	3
 n	20	statements	If
 n	24	1	Binary
 a	25	1	StrictEqual
@@ -73,10 +72,9 @@ n	32	1	Update
 n	33	1	ToName
 a	34	1	evens
 a	34	2	Local	0	1
-a	34	3	6	5
+a	34	3	6	7
 a	33	2	Increment
-a	33	3	Postfix
-a	33	4	6	5
+a	33	3	6	5
 n	31	scoping	Unscoped
 a	31	capture	CapturesNothing
 n	24	3	If

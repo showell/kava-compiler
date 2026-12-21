@@ -29,10 +29,10 @@ console.log(1 / Math.fround(-1e-46), Math.fround(1.1754942e-38) === 1.1754942106
 
 // An integer argument.
 let whole = 0;
-for (let i = 0; i < 20; i++) whole = whole + Math.fround(i * 16777215);
+for (let i = 0; i < 20; ++i) whole = whole + Math.fround(i * 16777215);
 console.log(whole);
 
 // A sum carried in singles: each step rounded, as F32 arithmetic is.
 let s = 0;
-for (let i = 0; i < 1000; i++) s = Math.fround(s + Math.fround(i * 0.1));
+for (let i = 0; i < 1000; ++i) s = Math.fround(s + Math.fround(i * 0.1));
 console.log(s * 256, Math.fround(Math.sqrt(2)) === 1.4142135381698608);

@@ -6,7 +6,7 @@
 function made(n) {
   const out = [];
   let x = 7;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; ++i) {
     x = (x * 31 + 11) % 101;
     out.push(x);
   }

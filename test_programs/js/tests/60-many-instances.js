@@ -30,16 +30,16 @@ class Particle extends Vec {
 }
 
 let total = new Vec(0, 0);
-for (let i = 0; i < 3000; i++) {
+for (let i = 0; i < 3000; ++i) {
   total = total.add(new Vec(i % 7, i % 3));
 }
 console.log(total.x, total.y, total.dot(new Vec(1, 1)));
 
 const swarm = [];
-for (let i = 0; i < 60; i++) {
+for (let i = 0; i < 60; ++i) {
   swarm.push(new Particle(i, -i, i));
 }
-for (let round = 0; round < 20; round++) {
+for (let round = 0; round < 20; ++round) {
   const wind = new Vec(round % 5, 1);
   for (const p of swarm) p.step(wind);
   if (round % 5 === 0) swarm.splice(0, 5);

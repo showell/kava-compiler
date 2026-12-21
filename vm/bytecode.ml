@@ -2,8 +2,7 @@ open Roc
 
 type kind = Mutable | Fixed | Self_name
 
-type update = { delta : float; fixity : Ast.js Ast.fixity; 
-at : Lexer.source_position }
+type update = { delta : float; at : Lexer.source_position }
 
 type op_update_boxed = 
 { slot : int; name : Rstr.t; kind : kind; step : update }

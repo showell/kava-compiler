@@ -37,10 +37,9 @@ n	19	1	Update
 n	20	1	ToName
 a	21	1	ticks
 a	21	2	Local	1	0
-a	21	3	5	3
+a	21	3	5	5
 a	20	2	Increment
-a	20	3	Postfix
-a	20	4	5	3
+a	20	3	5	3
 n	17	statements	Expression
 n	22	1	Call
 n	23	1	Member

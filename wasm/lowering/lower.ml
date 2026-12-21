@@ -1834,7 +1834,7 @@ and write_value ctx (w : write) : Value_kind.t option =
         known ctx ~kind:field stored;
         add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
         Some field
-    | Update { target = To_member (receiver, key); step; fixity = Prefix; position; _ } when is_scalar_receiver ctx receiver ->
+    | Update { target = To_member (receiver, key); step; position; _ } when is_scalar_receiver ctx receiver ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
         let operator = match step with Increment -> Add | Decrement -> Subtract in
         let l, field = scalar_field ctx receiver key in
@@ -1888,7 +1888,7 @@ and write_value ctx (w : write) : Value_kind.t option =
         Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;
         local_get ctx x;
         Some field
-    | Update { target = To_member (receiver, key); step; fixity = Prefix; position; _ } ->
+    | Update { target = To_member (receiver, key); step; position; _ } ->
         let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
         let operator = match step with Increment -> Add | Decrement -> Subtract in
         let after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in

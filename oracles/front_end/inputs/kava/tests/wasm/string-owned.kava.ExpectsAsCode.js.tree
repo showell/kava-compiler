@@ -198,8 +198,7 @@ a	76	1	i
 a	76	2	Local	0	0
 a	76	3	29	36
 a	75	2	Increment
-a	75	3	Prefix
-a	75	4	29	34
+a	75	3	29	34
 n	63	body	BlockStatement
 n	77	1	Block
 n	78	statements	Declare
@@ -453,8 +452,7 @@ a	175	1	i
 a	175	2	Local	0	0
 a	175	3	50	36
 a	174	2	Increment
-a	174	3	Prefix
-a	174	4	50	34
+a	174	3	50	34
 n	162	body	BlockStatement
 n	176	1	Block
 n	177	statements	Declare
@@ -638,8 +636,7 @@ a	249	1	i
 a	249	2	Local	0	0
 a	249	3	63	36
 a	248	2	Increment
-a	248	3	Prefix
-a	248	4	63	34
+a	248	3	63	34
 n	236	body	BlockStatement
 n	250	1	Block
 n	251	statements	Declare
@@ -799,8 +796,7 @@ a	313	1	i
 a	313	2	Local	0	0
 a	313	3	77	36
 a	312	2	Increment
-a	312	3	Prefix
-a	312	4	77	34
+a	312	3	77	34
 n	300	body	BlockStatement
 n	314	1	Block
 n	315	statements	Expression
@@ -956,8 +952,7 @@ a	376	1	i
 a	376	2	Local	0	0
 a	376	3	89	36
 a	375	2	Increment
-a	375	3	Prefix
-a	375	4	89	34
+a	375	3	89	34
 n	363	body	BlockStatement
 n	377	1	Block
 n	378	statements	Expression
@@ -1121,8 +1116,7 @@ a	443	1	i
 a	443	2	Local	0	0
 a	443	3	99	36
 a	442	2	Increment
-a	442	3	Prefix
-a	442	4	99	34
+a	442	3	99	34
 n	430	body	BlockStatement
 n	444	1	Block
 n	445	statements	Expression
@@ -1296,8 +1290,7 @@ a	514	1	i
 a	514	2	Local	0	0
 a	514	3	110	36
 a	513	2	Increment
-a	513	3	Prefix
-a	513	4	110	34
+a	513	3	110	34
 n	501	body	BlockStatement
 n	515	1	Block
 n	516	statements	Expression
@@ -1458,8 +1451,7 @@ a	580	1	i
 a	580	2	Local	0	0
 a	580	3	122	36
 a	579	2	Increment
-a	579	3	Prefix
-a	579	4	122	34
+a	579	3	122	34
 n	567	body	BlockStatement
 n	581	1	Block
 n	582	statements	Declare
@@ -1643,8 +1635,7 @@ a	656	1	i
 a	656	2	Local	0	0
 a	656	3	136	36
 a	655	2	Increment
-a	655	3	Prefix
-a	655	4	136	34
+a	655	3	136	34
 n	643	body	BlockStatement
 n	657	1	Block
 n	658	statements	Declare
@@ -1865,8 +1856,7 @@ a	740	1	i
 a	740	2	Local	0	0
 a	740	3	150	39
 a	739	2	Increment
-a	739	3	Prefix
-a	739	4	150	37
+a	739	3	150	37
 n	727	body	BlockStatement
 n	741	1	Block
 n	742	statements	Expression
@@ -2047,8 +2037,7 @@ a	815	1	i
 a	815	2	Local	0	0
 a	815	3	161	35
 a	814	2	Increment
-a	814	3	Prefix
-a	814	4	161	33
+a	814	3	161	33
 n	802	body	BlockStatement
 n	816	1	Block
 n	817	statements	Expression

@@ -242,8 +242,7 @@ a	96	1	steps
 a	96	2	Local	0	2
 a	96	3	24	7
 a	95	2	Decrement
-a	95	3	Prefix
-a	95	4	24	5
+a	95	3	24	5
 n	87	scoping	Unscoped
 a	87	capture	CapturesNothing
 a	82	order	TestFirst
@@ -286,8 +285,7 @@ a	113	1	steps
 a	113	2	Local	0	2
 a	113	3	28	7
 a	112	2	Increment
-a	112	3	Prefix
-a	112	4	28	5
+a	112	3	28	5
 n	104	scoping	Unscoped
 a	104	capture	CapturesNothing
 a	99	order	TestFirst

@@ -70,8 +70,7 @@ a	34	1	i
 a	34	2	Local	0	0
 a	34	3	7	33
 a	33	2	Increment
-a	33	3	Prefix
-a	33	4	7	31
+a	33	3	7	31
 n	21	body	BlockStatement
 n	35	1	Block
 n	36	statements	Expression
@@ -141,8 +140,7 @@ a	61	2	Local	2	1
 a	61	3	11	7
 a	60	2	x
 a	59	2	Increment
-a	59	3	Prefix
-a	59	4	11	5
+a	59	3	11	5
 n	36	statements	Expression
 n	62	1	Update
 n	63	1	ToMember
@@ -152,8 +150,7 @@ a	65	2	Local	2	1
 a	65	3	12	7
 a	64	2	y
 a	63	2	Increment
-a	63	3	Prefix
-a	63	4	12	5
+a	63	3	12	5
 n	36	statements	Expression
 n	66	1	Assign
 n	67	1	ToMember
@@ -305,8 +302,7 @@ a	120	1	k
 a	120	2	Local	0	0
 a	120	3	21	31
 a	119	2	Increment
-a	119	3	Prefix
-a	119	4	21	29
+a	119	3	21	29
 n	107	body	BlockStatement
 n	121	1	Block
 n	122	statements	Declare

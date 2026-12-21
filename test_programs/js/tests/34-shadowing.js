@@ -13,7 +13,7 @@ function show() {
     console.log(y);
   }
 }
-for (let x = 0; x < 2; x++) {
+for (let x = 0; x < 2; ++x) {
   const shown = () => `${x} ${typeof show}`;
   console.log(shown());
 }

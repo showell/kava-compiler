@@ -72,8 +72,7 @@ a	33	1	t
 a	33	2	Local	1	1
 a	33	3	6	70
 a	32	2	Increment
-a	32	3	Prefix
-a	32	4	6	68
+a	32	3	6	68
 a	12	capture	CapturesNothing
 a	12	at	6	14
 n	3	statements	Return

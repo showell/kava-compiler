@@ -46,15 +46,13 @@ let operator_spelling : Ast.binary_operator -> string = function
 
 type 'w piece = Spelled of string | Whole of 'w Ast.source_expression | Inner of 'w Ast.source_expression | Listed of 'w Ast.source_element list | Target of 'w Ast.source_target | Write of 'w Ast.source_write
 
-let write_pieces : type w. w Ast.source_write -> w piece list =
- fun w ->
+let write_pieces (w : 'w Ast.source_write) : 'w piece list =
   match w with
   | Assign { target; operator; value; _ } ->
     [ Target target;
       Spelled (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
       Inner value ]
-  | Update { target; step; fixity = Prefix; _ } -> [ Spelled (match step with Increment -> "++" | Decrement -> "--"); Target target ]
-  | Update { target; step; fixity = Postfix; _ } -> [ Target target; Spelled (match step with Increment -> "++" | Decrement -> "--") ]
+  | Update { target; step; _ } -> [ Spelled (match step with Increment -> "++" | Decrement -> "--"); Target target ]
   | Destructure _ -> [ Spelled "an expression" ]
 
 let pieces ~(nested : 'w -> 'w Ast.source_write) (code : 'w Ast.source_expression) : 'w piece list =

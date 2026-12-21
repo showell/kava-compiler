@@ -525,10 +525,9 @@ n	237	1	Update
 n	238	1	ToName
 a	239	1	i
 a	239	2	Local	0	0
-a	239	3	58	32
+a	239	3	58	34
 a	238	2	Increment
-a	238	3	Postfix
-a	238	4	58	32
+a	238	3	58	32
 n	224	body	BlockStatement
 n	240	1	Block
 n	241	scoping	Unscoped

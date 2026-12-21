@@ -428,8 +428,8 @@ let () =
     (outcome "let a = 0;\nlet b = 0;\nlet c = 0;\nif ((a = 1) === 1) { b = (c = 2); }\nprint_line(`${a}`);\n")
     "kava: `a = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 4, column 6)";
   same "of a store's two nested writes, the key's is named first"
-    (outcome "const o = [0, 0];\nlet i = 0;\nlet j = 0;\no[i++] = (j = 1);\nprint_line(`${j}`);\n")
-    "kava: `i++` is a step inside an expression: write it as a statement of its own, then use what it sets (line 4, column 3)";
+    (outcome "const o = [0, 0];\nlet i = 0;\nlet j = 0;\no[++i] = (j = 1);\nprint_line(`${j}`);\n")
+    "kava: `++i` is a step inside an expression: write it as a statement of its own, then use what it sets (line 4, column 3)";
   same "a write in a parameter's default is refused"
     (outcome "let x = 0;\nfunction f(p = (x = 1)) {\n  return p;\n}\nprint_line(`${f()}`);\n")
     "kava: `x = 1` is an assignment inside an expression: write it as a statement of its own, then use what it sets (line 2, column 17)";

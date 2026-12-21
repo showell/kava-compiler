@@ -252,8 +252,7 @@ a	101	1	i
 a	101	2	Local	0	0
 a	101	3	10	31
 a	100	2	Increment
-a	100	3	Prefix
-a	100	4	10	29
+a	100	3	10	29
 n	88	body	BlockStatement
 n	102	1	Block
 n	103	statements	Expression
@@ -312,8 +311,7 @@ a	125	1	hits
 a	125	2	Local	1	2
 a	125	3	13	24
 a	124	2	Increment
-a	124	3	Prefix
-a	124	4	13	22
+a	124	3	13	22
 n	119	3	Empty
 n	103	scoping	Unscoped
 a	103	capture	CapturesNothing

@@ -2,7 +2,7 @@
 // timeouts set between its ticks.
 let ticks = 0;
 const id = setInterval(() => {
-  ticks++;
+  ++ticks;
   console.log("tick", ticks);
   if (ticks === 4) {
     clearInterval(id);

@@ -4,7 +4,7 @@
 // once, at the first read, not a scan a read).
 const s = "aé😀–".repeat(__N__ / 5);
 let t = 0;
-for (let i = 0; i < s.length; i++) {
+for (let i = 0; i < s.length; ++i) {
   t += s.charCodeAt(i);
   if (i % 5 === 1) t += s[i].length + s.indexOf("–", i);
 }

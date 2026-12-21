@@ -166,10 +166,9 @@ n	71	1	Update
 n	72	1	ToName
 a	73	1	i
 a	73	2	Local	0	0
-a	73	3	8	24
+a	73	3	8	26
 a	72	2	Increment
-a	72	3	Postfix
-a	72	4	8	24
+a	72	3	8	24
 n	60	body	BlockStatement
 n	74	1	Block
 n	75	statements	Expression
@@ -273,10 +272,9 @@ n	118	1	Update
 n	119	1	ToName
 a	120	1	shared
 a	120	2	Local	1	4
-a	120	3	13	21
+a	120	3	13	23
 a	119	2	Increment
-a	119	3	Postfix
-a	119	4	13	21
+a	119	3	13	21
 n	116	statements	Return
 n	121	1	Name
 a	122	1	shared

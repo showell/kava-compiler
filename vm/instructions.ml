@@ -309,10 +309,8 @@ at : Lexer.source_position) : Machine.machine =
     let added = binary (Machine.pushed (Machine.replaced machine 1 old) piece) Ast.Add at in
     if Machine.is_running added then Machine.with_slot added slot (Machine.value_at added 1) else added
 
-let update_answer (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.update) : Bytecode.update) (old : float) : Heap.value =
-(match fixity with
-| Ast.Prefix -> (Heap.Number ((F64.plus (old) (delta))))
-| Ast.Postfix -> (Heap.Number (old)))
+let update_answer (({ delta = delta; at = _; _ } : Bytecode.update) : Bytecode.update) (old : float) : Heap.value =
+Heap.Number (F64.plus old delta)
 
 let not_a_number_update (machine : Machine.machine) (current : Heap.value) (
 at : Lexer.source_position) : Machine.machine =

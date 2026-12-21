@@ -57,8 +57,7 @@ a	25	1	r
 a	25	2	Local	0	0
 a	25	3	7	36
 a	24	2	Increment
-a	24	3	Prefix
-a	24	4	7	34
+a	24	3	7	34
 n	12	body	BlockStatement
 n	26	1	Block
 n	27	statements	For
@@ -96,8 +95,7 @@ a	42	1	c
 a	42	2	Local	0	0
 a	42	3	8	39
 a	41	2	Increment
-a	41	3	Prefix
-a	41	4	8	37
+a	41	3	8	37
 n	29	body	Expression
 n	43	1	Assign
 n	44	1	ToName
@@ -234,8 +232,7 @@ a	90	1	j
 a	90	2	Local	0	3
 a	90	3	17	7
 a	89	2	Increment
-a	89	3	Prefix
-a	89	4	17	5
+a	89	3	17	5
 n	77	scoping	Unscoped
 a	77	capture	CapturesNothing
 a	72	order	TestFirst
@@ -307,8 +304,7 @@ a	117	1	i
 a	117	2	Local	0	0
 a	117	3	23	33
 a	116	2	Increment
-a	116	3	Prefix
-a	116	4	23	31
+a	116	3	23	31
 n	104	body	Expression
 n	118	1	Assign
 n	119	1	ToName
@@ -409,8 +405,7 @@ a	153	1	i
 a	153	2	Local	0	0
 a	153	3	28	33
 a	152	2	Increment
-a	152	3	Prefix
-a	152	4	28	31
+a	152	3	28	31
 n	140	body	BlockStatement
 n	154	1	Block
 n	155	statements	Expression

@@ -8,7 +8,7 @@
 // loop bounded by its length.
 const s = "a–é😀b日";
 const codes = [];
-for (let i = 0; i < s.length; i++) codes.push(s.charCodeAt(i));
+for (let i = 0; i < s.length; ++i) codes.push(s.charCodeAt(i));
 console.log(s.length, codes.join(","));
 console.log(s.charCodeAt(-1), s.charCodeAt(7), s.charCodeAt(1.9), s.charCodeAt());
 console.log(s[0], s[1], s[2], s[5], s[6], s[7], s.charAt(1), s.charAt(9) === "", s.at(-1), s.at(-2), s.at(9));
@@ -21,7 +21,7 @@ console.log("[" + padded.trim() + "]", "[" + padded.trimStart() + "]", ("[" + pa
 console.log("é–ü".split("").join("|"), "日本".split("").length);
 function font_codes(text) {
   const out = [];
-  for (let i = 0; i < text.length; i++) out.push(text.charCodeAt(i));
+  for (let i = 0; i < text.length; ++i) out.push(text.charCodeAt(i));
   return out;
 }
 console.log(font_codes("2–1 π😀").join(" "));

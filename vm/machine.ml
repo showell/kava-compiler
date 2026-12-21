@@ -276,9 +276,7 @@ let local_number_stepped (machine : machine) (slot : int) (step : Bytecode.updat
     Array.unsafe_set machine.stack index unboxed_number_mark;
     let at = room_pushed machine in
     Array.unsafe_set machine.stack at unboxed_number_mark;
-    (match step.fixity with
-     | Ast.Prefix -> Array.unsafe_set machine.numbers at stepped
-     | Ast.Postfix -> Array.unsafe_set machine.numbers at old);
+    Array.unsafe_set machine.numbers at stepped;
     true
   end
 

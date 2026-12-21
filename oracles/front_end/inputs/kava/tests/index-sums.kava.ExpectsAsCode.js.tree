@@ -57,8 +57,7 @@ a	25	1	i
 a	25	2	Local	0	0
 a	25	3	8	33
 a	24	2	Increment
-a	24	3	Prefix
-a	24	4	8	31
+a	24	3	8	31
 n	12	body	BlockStatement
 n	26	1	Block
 n	27	statements	For
@@ -96,8 +95,7 @@ a	42	1	j
 a	42	2	Local	0	0
 a	42	3	9	35
 a	41	2	Increment
-a	41	3	Prefix
-a	41	4	9	33
+a	41	3	9	33
 n	29	body	BlockStatement
 n	43	1	Block
 n	44	statements	If
@@ -125,8 +123,7 @@ a	53	1	count
 a	53	2	Local	2	2
 a	53	3	10	27
 a	52	2	Increment
-a	52	3	Prefix
-a	52	4	10	25
+a	52	3	10	25
 n	45	3	Empty
 n	44	statements	If
 n	55	1	Index
@@ -162,8 +159,7 @@ a	66	1	count
 a	66	2	Local	2	2
 a	66	3	11	42
 a	65	2	Increment
-a	65	3	Prefix
-a	65	4	11	40
+a	65	3	11	40
 n	55	3	Empty
 n	44	scoping	Unscoped
 a	44	capture	CapturesNothing
@@ -283,8 +279,7 @@ a	111	1	j
 a	111	2	Local	0	0
 a	111	3	20	33
 a	110	2	Increment
-a	110	3	Prefix
-a	110	4	20	31
+a	110	3	20	31
 n	98	body	BlockStatement
 n	112	1	Block
 n	113	statements	If
@@ -319,8 +314,7 @@ a	124	1	count
 a	124	2	Local	1	6
 a	124	3	21	29
 a	123	2	Increment
-a	123	3	Prefix
-a	123	4	21	27
+a	123	3	21	27
 n	114	3	Empty
 n	113	scoping	Unscoped
 a	113	capture	CapturesNothing

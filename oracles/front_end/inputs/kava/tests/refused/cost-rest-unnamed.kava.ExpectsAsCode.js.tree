@@ -60,8 +60,7 @@ a	26	1	i
 a	26	2	Local	0	0
 a	26	3	4	41
 a	25	2	Increment
-a	25	3	Prefix
-a	25	4	4	39
+a	25	3	4	39
 n	12	body	BlockStatement
 n	27	1	Block
 n	28	statements	Declare

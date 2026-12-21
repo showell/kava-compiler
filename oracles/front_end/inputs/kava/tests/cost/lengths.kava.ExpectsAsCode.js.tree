@@ -61,8 +61,7 @@ a	26	1	j
 a	26	2	Local	0	0
 a	26	3	8	41
 a	25	2	Increment
-a	25	3	Prefix
-a	25	4	8	39
+a	25	3	8	39
 n	12	body	Expression
 n	27	1	Update
 n	28	1	ToName
@@ -70,8 +69,7 @@ a	29	1	count
 a	29	2	Local	1	2
 a	29	3	8	46
 a	28	2	Increment
-a	28	3	Prefix
-a	28	4	8	44
+a	28	3	8	44
 a	12	capture	CapturesNothing
 n	3	statements	Return
 n	30	1	Name
@@ -143,8 +141,7 @@ a	56	1	j
 a	56	2	Local	0	0
 a	56	3	18	40
 a	55	2	Increment
-a	55	3	Prefix
-a	55	4	18	38
+a	55	3	18	38
 n	42	body	Expression
 n	57	1	Update
 n	58	1	ToName
@@ -152,8 +149,7 @@ a	59	1	count
 a	59	2	Local	1	2
 a	59	3	18	45
 a	58	2	Increment
-a	58	3	Prefix
-a	58	4	18	43
+a	58	3	18	43
 a	42	capture	CapturesNothing
 n	33	statements	Return
 n	60	1	Name
@@ -245,8 +241,7 @@ a	98	1	j
 a	98	2	Local	0	0
 a	98	3	29	41
 a	97	2	Increment
-a	97	3	Prefix
-a	97	4	29	39
+a	97	3	29	39
 n	84	body	Expression
 n	99	1	Update
 n	100	1	ToName
@@ -254,8 +249,7 @@ a	101	1	count
 a	101	2	Local	1	1
 a	101	3	29	46
 a	100	2	Increment
-a	100	3	Prefix
-a	100	4	29	44
+a	100	3	29	44
 a	84	capture	CapturesNothing
 n	63	statements	Return
 n	102	1	Name
@@ -327,8 +321,7 @@ a	128	1	i
 a	128	2	Local	0	0
 a	128	3	39	41
 a	127	2	Decrement
-a	127	3	Prefix
-a	127	4	39	39
+a	127	3	39	39
 n	114	body	Expression
 n	129	1	Update
 n	130	1	ToName
@@ -336,8 +329,7 @@ a	131	1	count
 a	131	2	Local	1	2
 a	131	3	39	46
 a	130	2	Increment
-a	130	3	Prefix
-a	130	4	39	44
+a	130	3	39	44
 a	114	capture	CapturesNothing
 n	105	statements	Return
 n	132	1	Name
@@ -412,8 +404,7 @@ a	159	1	i
 a	159	2	Local	0	0
 a	159	3	49	37
 a	158	2	Decrement
-a	158	3	Prefix
-a	158	4	49	35
+a	158	3	49	35
 n	144	body	Expression
 n	160	1	Update
 n	161	1	ToName
@@ -421,8 +412,7 @@ a	162	1	count
 a	162	2	Local	1	2
 a	162	3	49	42
 a	161	2	Increment
-a	161	3	Prefix
-a	161	4	49	40
+a	161	3	49	40
 a	144	capture	CapturesNothing
 n	135	statements	Return
 n	163	1	Name

@@ -387,12 +387,11 @@ and print_write printer ~parent ~field (w : Ast.js_write) =
     print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
     print_expression printer ~parent:id ~field:"3" assigned;
     print_place printer ~parent:id ~field:"4" position
-  | Update { target = written; step; fixity; position; operator_position = _ } ->
+  | Update { target = written; step; position; operator_position = _ } ->
     let id = print_node printer ~parent ~field "Update" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
-    print_attribute printer ~parent:id ~field:"3" [ (match fixity with Prefix -> "Prefix" | Postfix -> "Postfix") ];
-    print_place printer ~parent:id ~field:"4" position
+    print_place printer ~parent:id ~field:"3" position
   | Destructure (written, assigned, position) ->
     let id = print_node printer ~parent ~field "Destructure" in
     print_pattern printer ~parent:id ~field:"1" written;

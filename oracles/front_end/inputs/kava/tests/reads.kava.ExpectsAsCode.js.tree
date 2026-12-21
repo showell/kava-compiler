@@ -46,8 +46,7 @@ a	20	1	i
 a	20	2	Local	0	0
 a	20	3	5	44
 a	19	2	Increment
-a	19	3	Prefix
-a	19	4	5	42
+a	19	3	5	42
 n	6	body	Expression
 n	21	1	Assign
 n	22	1	ToIndex

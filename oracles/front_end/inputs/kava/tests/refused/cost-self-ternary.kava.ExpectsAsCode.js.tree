@@ -124,8 +124,7 @@ a	49	1	i
 a	49	2	Local	0	0
 a	49	3	6	33
 a	48	2	Increment
-a	48	3	Prefix
-a	48	4	6	31
+a	48	3	6	31
 n	36	body	Expression
 n	50	1	Assign
 n	51	1	ToName

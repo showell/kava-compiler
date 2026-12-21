@@ -129,8 +129,7 @@ a	54	1	i
 a	54	2	Local	0	0
 a	54	3	9	44
 a	53	2	Increment
-a	53	3	Prefix
-a	53	4	9	42
+a	53	3	9	42
 n	40	body	BlockStatement
 n	55	1	Block
 n	56	statements	If
@@ -249,8 +248,7 @@ a	100	1	i
 a	100	2	Local	0	0
 a	100	3	14	42
 a	99	2	Increment
-a	99	3	Prefix
-a	99	4	14	40
+a	99	3	14	40
 n	86	body	BlockStatement
 n	101	1	Block
 n	102	statements	Declare

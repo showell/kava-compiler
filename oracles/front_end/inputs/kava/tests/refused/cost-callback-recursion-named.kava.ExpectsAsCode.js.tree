@@ -92,8 +92,7 @@ a	40	1	i
 a	40	2	Local	0	0
 a	40	3	5	41
 a	39	2	Increment
-a	39	3	Prefix
-a	39	4	5	39
+a	39	3	5	39
 n	26	body	Expression
 n	41	1	Update
 n	42	1	ToName
@@ -101,8 +100,7 @@ a	43	1	c
 a	43	2	Local	1	2
 a	43	3	5	46
 a	42	2	Increment
-a	42	3	Prefix
-a	42	4	5	44
+a	42	3	5	44
 a	26	capture	CapturesNothing
 n	17	statements	Declare
 a	44	1	Const

@@ -567,8 +567,7 @@ a	213	1	n
 a	213	2	Local	0	0
 a	213	3	43	5
 a	212	2	Increment
-a	212	3	Prefix
-a	212	4	43	3
+a	212	3	43	3
 n	200	statements	Expression
 n	214	1	Assign
 n	215	1	ToName
@@ -837,8 +836,7 @@ a	321	1	i
 a	321	2	Local	0	0
 a	321	3	65	45
 a	320	2	Increment
-a	320	3	Prefix
-a	320	4	65	43
+a	320	3	65	43
 n	307	body	BlockStatement
 n	322	1	Block
 n	323	statements	Expression
@@ -880,8 +878,7 @@ a	336	1	steps
 a	336	2	Local	1	3
 a	336	3	67	7
 a	335	2	Increment
-a	335	3	Prefix
-a	335	4	67	5
+a	335	3	67	5
 n	323	scoping	Unscoped
 a	323	capture	CapturesNothing
 a	307	capture	CapturesNothing
@@ -1135,8 +1132,7 @@ a	442	1	steps
 a	442	2	Local	0	2
 a	442	3	83	7
 a	441	2	Increment
-a	441	3	Prefix
-a	441	4	83	5
+a	441	3	83	5
 n	433	scoping	Unscoped
 a	433	capture	CapturesNothing
 a	428	order	TestFirst
@@ -1288,8 +1284,7 @@ a	500	1	y
 a	500	2	Local	0	2
 a	500	3	98	7
 a	499	2	Increment
-a	499	3	Prefix
-a	499	4	98	5
+a	499	3	98	5
 n	485	statements	Return
 n	501	1	Name
 a	502	1	y

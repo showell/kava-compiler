@@ -51,7 +51,7 @@ switch (3) {
 }
 console.log(tested);
 
-for (let i = 0; i < 5; i++) {
+for (let i = 0; i < 5; ++i) {
   switch (i % 3) {
     case 0:
       continue;

@@ -331,8 +331,7 @@ a	131	2	Local	0	0
 a	131	3	15	3
 a	130	2	n
 a	129	2	Increment
-a	129	3	Prefix
-a	129	4	15	1
+a	129	3	15	1
 n	1	statements	Declare
 a	132	1	Const
 n	132	2	Declarator
@@ -359,8 +358,7 @@ a	142	2	Local	0	0
 a	142	3	17	3
 a	141	2	n
 a	140	2	Increment
-a	140	3	Prefix
-a	140	4	17	1
+a	140	3	17	1
 n	1	statements	Declare
 a	143	1	Const
 n	143	2	Declarator
@@ -387,8 +385,7 @@ a	153	2	Local	0	0
 a	153	3	19	3
 a	152	2	n
 a	151	2	Decrement
-a	151	3	Prefix
-a	151	4	19	1
+a	151	3	19	1
 n	1	statements	Expression
 n	154	1	Update
 n	155	1	ToMember
@@ -398,8 +395,7 @@ a	157	2	Local	0	0
 a	157	3	20	3
 a	156	2	n
 a	155	2	Decrement
-a	155	3	Prefix
-a	155	4	20	1
+a	155	3	20	1
 n	1	statements	Expression
 n	158	1	Call
 n	159	1	Name
@@ -490,8 +486,7 @@ a	189	1	i
 a	189	2	Local	0	0
 a	189	3	23	32
 a	188	2	Increment
-a	188	3	Prefix
-a	188	4	23	30
+a	188	3	23	30
 n	176	body	BlockStatement
 n	190	1	Block
 n	191	statements	Expression
@@ -653,8 +648,7 @@ a	251	1	i
 a	251	2	Local	0	0
 a	251	3	30	33
 a	250	2	Increment
-a	250	3	Prefix
-a	250	4	30	31
+a	250	3	30	31
 n	238	body	BlockStatement
 n	252	1	Block
 n	253	statements	If
@@ -683,8 +677,7 @@ a	263	2	Local	1	5
 a	263	3	31	22
 a	262	2	hits
 a	261	2	Increment
-a	261	3	Prefix
-a	261	4	31	20
+a	261	3	31	20
 n	254	3	Expression
 n	264	1	Assign
 n	265	1	ToMember

@@ -740,8 +740,7 @@ a	298	1	i
 a	298	2	Local	0	0
 a	298	3	42	35
 a	297	2	Increment
-a	297	3	Prefix
-a	297	4	42	33
+a	297	3	42	33
 n	285	body	Expression
 n	299	1	Assign
 n	300	1	ToName

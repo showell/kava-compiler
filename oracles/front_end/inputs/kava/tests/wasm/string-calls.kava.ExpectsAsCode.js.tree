@@ -157,8 +157,7 @@ a	60	1	i
 a	60	2	Local	0	0
 a	60	3	16	33
 a	59	2	Increment
-a	59	3	Prefix
-a	59	4	16	31
+a	59	3	16	31
 n	47	body	Expression
 n	61	1	Assign
 n	62	1	ToName
@@ -529,8 +528,7 @@ a	208	1	i
 a	208	2	Local	0	0
 a	208	3	33	31
 a	207	2	Increment
-a	207	3	Prefix
-a	207	4	33	29
+a	207	3	33	29
 n	195	body	Expression
 n	209	1	Assign
 n	210	1	ToName

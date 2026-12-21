@@ -45,10 +45,9 @@ n	20	1	Update
 n	21	1	ToName
 a	22	1	i
 a	22	2	Local	0	0
-a	22	3	2	27
+a	22	3	2	29
 a	21	2	Increment
-a	21	3	Postfix
-a	21	4	2	27
+a	21	3	2	27
 n	9	body	Expression
 n	23	1	Assign
 n	24	1	ToName
@@ -186,10 +185,9 @@ n	79	1	Update
 n	80	1	ToName
 a	81	1	k
 a	81	2	Local	1	1
-a	81	3	8	17
+a	81	3	8	19
 a	80	2	Increment
-a	80	3	Postfix
-a	80	4	8	17
+a	80	3	8	17
 a	72	capture	CapturesNothing
 n	1	statements	Expression
 n	82	1	Call
@@ -228,10 +226,9 @@ n	97	1	Update
 n	98	1	ToName
 a	99	1	i
 a	99	2	Local	0	0
-a	99	3	10	19
+a	99	3	10	21
 a	98	2	Increment
-a	98	3	Postfix
-a	98	4	10	19
+a	98	3	10	19
 n	89	body	BlockStatement
 n	100	1	Block
 n	101	statements	If

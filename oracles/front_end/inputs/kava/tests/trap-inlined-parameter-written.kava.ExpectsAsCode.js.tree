@@ -123,8 +123,7 @@ a	47	1	i
 a	47	2	Local	0	0
 a	47	3	16	33
 a	46	2	Increment
-a	46	3	Prefix
-a	46	4	16	31
+a	46	3	16	31
 n	34	body	Expression
 n	48	1	Assign
 n	49	1	ToName
@@ -215,8 +214,7 @@ a	82	1	i
 a	82	2	Local	0	0
 a	82	3	21	33
 a	81	2	Increment
-a	81	3	Prefix
-a	81	4	21	31
+a	81	3	21	31
 n	69	body	BlockStatement
 n	83	1	Block
 n	84	statements	Expression

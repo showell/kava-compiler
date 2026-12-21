@@ -139,13 +139,12 @@ let () =
        name := "local_number_stepped";
        let slot = Random.int n in
        let delta = if Random.bool () then 1.0 else -1.0 in
-       let fixity = if Random.bool () then Ast.Prefix else Ast.Postfix in
-       let applied = Machine.local_number_stepped machine slot { delta; fixity; at = position } in
+       let applied = Machine.local_number_stepped machine slot { delta; at = position } in
        (match get slot with
         | Heap.Number old ->
           check (Printf.sprintf "step %d local_number_stepped applies" step) applied;
           set slot (Heap.Number (old +. delta));
-          push (Heap.Number (match fixity with Ast.Prefix -> old +. delta | Ast.Postfix -> old))
+          push (Heap.Number (old +. delta))
         | _ -> check (Printf.sprintf "step %d local_number_stepped declines" step) (not applied))
      | 14 when n >= 1 ->
        name := "index_at";

@@ -62,10 +62,9 @@ n	26	1	Update
 n	27	1	ToName
 a	28	1	i
 a	28	2	Local	0	0
-a	28	3	3	33
+a	28	3	3	35
 a	27	2	Increment
-a	27	3	Postfix
-a	27	4	3	33
+a	27	3	3	33
 n	14	body	BlockStatement
 n	29	1	Block
 n	30	statements	Declare
@@ -175,10 +174,9 @@ n	70	1	Update
 n	71	1	ToName
 a	72	1	j
 a	72	2	Local	0	1
-a	72	3	8	7
+a	72	3	8	9
 a	71	2	Decrement
-a	71	3	Postfix
-a	71	4	8	7
+a	71	3	8	7
 n	59	scoping	Unscoped
 a	59	capture	CapturesNothing
 a	48	order	TestFirst

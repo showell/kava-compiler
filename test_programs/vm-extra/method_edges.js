@@ -12,7 +12,7 @@ for (const s of texts) {
   console.log(s.padStart(5, "*"), s.padEnd(4), s.repeat(2), s.concat(1, "z", null), s.toUpperCase(), s.replace("b", "B"), s.replaceAll(",", ";"));
 }
 let built = "";
-for (let i = 0; i < 5; i++) { built += " " + i; }
+for (let i = 0; i < 5; ++i) { built += " " + i; }
 console.log(built.trim(), built.indexOf("3"), built.slice(1, 4), built.split(" ").join("-"), [...built].length, built.at(-1), built < "  ", built === " 0 1 2 3 4");
 const w = "héllo";
 console.log(w.includes("é"), w.startsWith("hé"), w.endsWith("lo"), w.split("l").join("|"), [...w].join("."), w.toUpperCase(), w + w);

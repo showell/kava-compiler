@@ -79,8 +79,7 @@ a	35	1	count
 a	35	2	Local	2	1
 a	35	3	6	33
 a	34	2	Increment
-a	34	3	Prefix
-a	34	4	6	31
+a	34	3	6	31
 n	25	3	Empty
 n	24	scoping	Unscoped
 a	24	capture	CapturesNothing

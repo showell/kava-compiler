@@ -135,10 +135,9 @@ n	60	1	Update
 n	61	1	ToName
 a	62	1	x
 a	62	2	Local	0	0
-a	62	3	16	24
+a	62	3	16	26
 a	61	2	Increment
-a	61	3	Postfix
-a	61	4	16	24
+a	61	3	16	24
 n	49	body	BlockStatement
 n	63	1	Block
 n	64	statements	Declare

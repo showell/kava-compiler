@@ -292,10 +292,9 @@ n	103	1	Update
 n	104	1	ToName
 a	105	1	v
 a	105	2	Local	0	0
-a	105	3	26	24
+a	105	3	26	26
 a	104	2	Increment
-a	104	3	Postfix
-a	104	4	26	24
+a	104	3	26	24
 n	92	body	BlockStatement
 n	106	1	Block
 n	107	statements	Expression
@@ -665,10 +664,9 @@ n	253	1	Update
 n	254	1	ToName
 a	255	1	i
 a	255	2	Local	0	0
-a	255	3	39	32
+a	255	3	39	34
 a	254	2	Increment
-a	254	3	Postfix
-a	254	4	39	32
+a	254	3	39	32
 n	241	body	BlockStatement
 n	256	1	Block
 n	257	statements	Expression
@@ -1034,10 +1032,9 @@ n	400	1	Update
 n	401	1	ToName
 a	402	1	v
 a	402	2	Local	0	0
-a	402	3	60	25
+a	402	3	60	27
 a	401	2	Increment
-a	401	3	Postfix
-a	401	4	60	25
+a	401	3	60	25
 n	389	body	BlockStatement
 n	403	1	Block
 n	404	statements	If
@@ -1455,10 +1452,9 @@ n	567	1	Update
 n	568	1	ToName
 a	569	1	n
 a	569	2	Local	0	1
-a	569	3	88	5
+a	569	3	88	7
 a	568	2	Increment
-a	568	3	Postfix
-a	568	4	88	5
+a	568	3	88	5
 n	560	scoping	Unscoped
 a	560	capture	CapturesNothing
 a	555	order	TestFirst

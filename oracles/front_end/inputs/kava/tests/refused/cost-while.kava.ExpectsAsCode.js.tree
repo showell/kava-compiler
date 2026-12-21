@@ -73,8 +73,7 @@ a	31	1	i
 a	31	2	Local	0	3
 a	31	3	5	37
 a	30	2	Increment
-a	30	3	Prefix
-a	30	4	5	35
+a	30	3	5	35
 n	24	scoping	Unscoped
 a	24	capture	CapturesNothing
 a	18	order	TestFirst

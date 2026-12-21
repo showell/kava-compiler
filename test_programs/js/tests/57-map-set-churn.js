@@ -1,14 +1,14 @@
 // Keys pass through a Map and a Set many times over, and walks under way
 // meet the rest in order while deletes drop the gone entries.
 const m = new Map();
-for (let i = 0; i < 5000; i++) {
+for (let i = 0; i < 5000; ++i) {
   m.set(i, i * 2);
   if (i >= 3) m.delete(i - 3);
 }
 console.log(m.size, [...m]);
 
 const s = new Set();
-for (let i = 0; i < 5000; i++) {
+for (let i = 0; i < 5000; ++i) {
   s.add(`k${i}`);
   s.delete(`k${i - 2}`);
 }
@@ -16,12 +16,12 @@ console.log(s.size, [...s]);
 
 // A loop that deletes most of what it walks, and adds as it goes.
 const walked = new Map();
-for (let i = 0; i < 20; i++) walked.set(i, `v${i}`);
+for (let i = 0; i < 20; ++i) walked.set(i, `v${i}`);
 const met = [];
 for (const [k, v] of walked) {
   met.push(k);
   if (k < 15) walked.delete(k + 1);
-  if (k === 0) for (let j = 2; j < 14; j++) walked.delete(j);
+  if (k === 0) for (let j = 2; j < 14; ++j) walked.delete(j);
   if (k === 19) walked.set(20, "late");
 }
 console.log(met.join(" "), walked.size, [...walked.keys()]);
@@ -50,7 +50,7 @@ const order = [];
 let turns = 0;
 ring.forEach((x) => {
   order.push(x);
-  turns++;
+  ++turns;
   if (turns < 12) {
     ring.delete(x);
     ring.add(x);
@@ -73,7 +73,7 @@ console.log(seen, cleared);
 
 // Deleting every key while walking, then walking what is set after.
 const all = new Map();
-for (let i = 0; i < 50; i++) all.set(`n${i}`, i);
+for (let i = 0; i < 50; ++i) all.set(`n${i}`, i);
 let total = 0;
 for (const [k, v] of all) {
   total += v;

@@ -15,5 +15,5 @@ class Counter {
 }
 const counter = new Counter();
 let last = 0;
-for (let i = 0; i < 100000; i++) last = counter.step(i % 13);
+for (let i = 0; i < 100000; ++i) last = counter.step(i % 13);
 console.log(last, counter.x, counter.y, counter.z);

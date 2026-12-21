@@ -932,8 +932,7 @@ a	371	1	k
 a	371	2	Local	1	2
 a	371	3	71	11
 a	370	2	Increment
-a	370	3	Prefix
-a	370	4	71	9
+a	370	3	71	9
 n	318	scoping	Unscoped
 a	318	capture	CapturesNothing
 a	313	capture	CapturesNothing

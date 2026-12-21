@@ -27,7 +27,7 @@ console.log(length(list), list.n, list.next.next.n);
 function forever(n) {
   return forever(n + 1) + 1;
 }
-for (let round = 0; round < 2; round++) {
+for (let round = 0; round < 2; ++round) {
   try {
     forever(0);
   } catch (e) {

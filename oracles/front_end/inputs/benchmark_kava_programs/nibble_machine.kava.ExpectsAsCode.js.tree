@@ -529,8 +529,7 @@ a	214	1	r
 a	214	2	Local	0	0
 a	214	3	48	38
 a	213	2	Increment
-a	213	3	Prefix
-a	213	4	48	36
+a	213	3	48	36
 n	201	body	BlockStatement
 n	215	1	Block
 n	216	statements	Declare
@@ -581,8 +580,7 @@ a	237	1	bits
 a	237	2	Local	0	0
 a	237	3	50	46
 a	236	2	Increment
-a	236	3	Prefix
-a	236	4	50	44
+a	236	3	50	44
 n	224	body	BlockStatement
 n	238	1	Block
 n	239	statements	If

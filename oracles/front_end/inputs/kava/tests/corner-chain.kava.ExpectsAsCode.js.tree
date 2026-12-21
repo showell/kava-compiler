@@ -281,8 +281,7 @@ a	99	1	i
 a	99	2	Local	0	0
 a	99	3	19	44
 a	98	2	Increment
-a	98	3	Prefix
-a	98	4	19	42
+a	98	3	19	42
 n	85	body	BlockStatement
 n	100	1	Block
 n	101	statements	If
@@ -387,8 +386,7 @@ a	143	1	right
 a	143	2	Local	0	0
 a	143	3	23	56
 a	142	2	Increment
-a	142	3	Prefix
-a	142	4	23	54
+a	142	3	23	54
 n	128	body	BlockStatement
 n	144	1	Block
 n	145	statements	Declare
@@ -541,8 +539,7 @@ a	199	1	count
 a	199	2	Local	5	2
 a	199	3	28	91
 a	198	2	Increment
-a	198	3	Prefix
-a	198	4	28	89
+a	198	3	28	89
 n	184	3	Empty
 n	163	scoping	Scoped
 a	201	1	bottom_left

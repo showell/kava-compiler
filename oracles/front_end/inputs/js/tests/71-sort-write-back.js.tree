@@ -98,10 +98,9 @@ n	44	1	Update
 n	45	1	ToName
 a	46	1	count
 a	46	2	Local	1	1
-a	46	3	11	5
+a	46	3	11	7
 a	45	2	Increment
-a	45	3	Postfix
-a	45	4	11	5
+a	45	3	11	5
 n	35	scoping	Unscoped
 a	35	capture	CapturesNothing
 n	30	3	Empty
@@ -639,10 +638,9 @@ n	271	1	Update
 n	272	1	ToName
 a	273	1	i
 a	273	2	Local	0	0
-a	273	3	44	25
+a	273	3	44	27
 a	272	2	Increment
-a	272	3	Postfix
-a	272	4	44	25
+a	272	3	44	25
 n	260	body	Expression
 n	274	1	Call
 n	275	1	Member
@@ -732,10 +730,9 @@ n	309	1	Update
 n	310	1	ToName
 a	311	1	more
 a	311	2	Local	1	7
-a	311	3	49	5
+a	311	3	49	7
 a	310	2	Increment
-a	310	3	Postfix
-a	310	4	49	5
+a	310	3	49	5
 n	301	scoping	Unscoped
 a	301	capture	CapturesNothing
 n	296	3	Empty

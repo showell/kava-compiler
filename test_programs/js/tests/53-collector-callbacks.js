@@ -3,7 +3,7 @@
 // `Array.from` maps and the array `map` builds.
 function churn() {
   let n = 0;
-  for (let i = 0; i < 3000; i++) {
+  for (let i = 0; i < 3000; ++i) {
     const g = [i];
     n = n + g[0];
   }

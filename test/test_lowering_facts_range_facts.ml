@@ -40,7 +40,7 @@ let pin ?(before = "") body =
   ^ "\nreturn t;\n}\nfunction main(): void { print_line(`${f([1, 9, 4], 3, -2, 5)}`); }\nmain();"
 
 let () =
-  same "i < n, i++: proved"
+  same "i < n, ++i: proved"
     (proved (pin "for (let i: i64 = 0; i < n; ++i) { t = t + xs[0]; }")) "step 3:29";
   same "i < n, i = i + 1 last in a while: proved"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { t = t + xs[0]; i = i + 1; }")) "sum 4:38";
@@ -77,9 +77,9 @@ let () =
     "kava refused: type: `i < 2.5` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`)";
   same "a limit the body writes: proved (only its value at the test matters)"
     (proved (pin "let e: i64 = n;\nfor (let i: i64 = 0; i < e; ++i) { e = e - 1; t = t + xs[0]; }")) "step 4:29";
-  same "i-- under i >= 0: proved"
+  same "--i under i >= 0: proved"
     (proved (pin "for (let i: i64 = n; i >= 0; --i) { t = t + xs[0]; }")) "step 3:30";
-  same "near miss: i-- under i >= m, m unbounded"
+  same "near miss: --i under i >= m, m unbounded"
     (proved (pin "for (let i: i64 = n; i >= m; --i) { t = t + xs[0]; }")) "none";
   same "i = i - 1 under i > m: proved"
     (proved (pin "let i: i64 = n;\nwhile (i > m) { t = t + xs[0]; i = i - 1; }")) "sum 4:38";
@@ -111,7 +111,7 @@ let () =
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { const left: i64 = i % n; t = left + 1; i = i + 1; }")) "sum 4:51, sum 4:62";
   same "near miss: a remainder of a count, plus 2 (the step alone proved)"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) { const left: i64 = i % n; t = left + 2; i = i + 1; }")) "sum 4:62";
-  same "squares' scan: left + 1, right++, right - left and i's step proved"
+  same "squares' scan: left + 1, ++right, right - left and i's step proved"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = i % n;\nfor (let right: i64 = left + 1; right < n; ++right) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 6:65, sum 7:7";
   same "near miss: left of either sign (right - left could pass 2^53)"
     (proved (pin "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = m % n;\nfor (let right: i64 = left + 1; right < n; ++right) { t = right - left; }\ni = i + 1; }")) "sum 6:28, step 6:44, sum 7:7";

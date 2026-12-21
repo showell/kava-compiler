@@ -633,7 +633,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### One effect per statement
 
-**[Status: Built]** An update or an assignment is a statement of its own, in every program kava reads (middle/one_effect.ml). A step, `++` or `--`, stands only as a statement or as a `for` loop's update. An assignment, `=` and every compound form, is refused inside an expression, conditions and an arrow's expression body included: `while ((m = xs.pop()) !== undefined)` becomes a `for (;;)` whose body declares `const m = xs.pop()` and breaks on `undefined`. Postfix `n++` and `n--` are refused everywhere: write `++n` (the same conversion refuses them).
+**[Status: Built]** An update or an assignment is a statement of its own, in every program kava reads (middle/one_effect.ml). A step, `++` or `--`, stands only as a statement or as a `for` loop's update. An assignment, `=` and every compound form, is refused inside an expression, conditions and an arrow's expression body included: `while ((m = xs.pop()) !== undefined)` becomes a `for (;;)` whose body declares `const m = xs.pop()` and breaks on `undefined`. Postfix `n++` and `n--` are no form of the language: the parser refuses them in every input, the plain JavaScript the VM runs included, so no tree holds one: write `++n` (`test_programs/front-end-extra/postfix-step.js`).
 
 ### Booleans only
 

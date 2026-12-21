@@ -23,7 +23,7 @@ function show(word) {
 
 // Literals and their negations.
 const lits = [];
-for (let v = 0; v < 6; v++) {
+for (let v = 0; v < 6; ++v) {
   lits.push(literal(v, v % 2 === 1));
 }
 console.log(lits, lits.map((l) => l ^ 1), lits.map((l) => l >> 1), lits.map((l) => l & 1));
@@ -36,7 +36,7 @@ for (const h of db) {
 db[1] |= MARK;
 db[2] &= ~MARK;
 db[3] ^= DELETED | LEARNT;
-for (let i = 0; i < db.length; i++) {
+for (let i = 0; i < db.length; ++i) {
   console.log(i, show(db[i]));
 }
 
@@ -57,7 +57,7 @@ for (const v of [0, 5, 31, 32, 63, 64, 95]) {
 unassign(5);
 console.log(words, words.map((w) => w >>> 0));
 const seen = [];
-for (let v = 0; v < 96; v++) {
+for (let v = 0; v < 96; ++v) {
   if (assigned(v)) seen.push(v);
 }
 console.log(seen);
@@ -85,7 +85,7 @@ function popcount(x) {
   let w = x >>> 0;
   while (w !== 0) {
     w &= w - 1;
-    n++;
+    ++n;
   }
   return n;
 }

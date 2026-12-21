@@ -279,8 +279,7 @@ a	112	1	seen
 a	112	2	Local	1	3
 a	112	3	34	7
 a	111	2	Increment
-a	111	3	Prefix
-a	111	4	34	5
+a	111	3	34	5
 n	96	scoping	Unscoped
 a	96	capture	CapturesNothing
 a	91	capture	CapturesNothing
@@ -345,8 +344,7 @@ a	138	1	n
 a	138	2	Local	1	1
 a	138	3	41	27
 a	137	2	Increment
-a	137	3	Prefix
-a	137	4	41	25
+a	137	3	41	25
 a	132	capture	CapturesNothing
 a	132	at	41	14
 n	123	statements	Return

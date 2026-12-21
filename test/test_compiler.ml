@@ -119,8 +119,10 @@ let () =
     (match expression_of "f(x).y;" with
      | Some (Member { receiver = Call { span = call; _ }; key = "y"; span = member; _ }) -> call = { start_offset = 0; end_offset = 4 } && member = { start_offset = 0; end_offset = 6 }
      | _ -> false);
-  check "`x++;`: the postfix Update ends past its `++`"
-    (match Parser.unresolved_program "x++;" with Ok { statements = [ Ast.Effect (Update { span; _ }) ]; _ } -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
+  check "`x++;` is refused at its `++`: postfix is no form of the language"
+    (match Parser.unresolved_program "x++;" with Error (fault : Lexer.fault) -> fault.why = "a postfix `++`: write it before what it steps, `++x`, not `x++`" | Ok _ -> false);
+  check "near miss: `++x;` ends past its `x`"
+    (match Parser.unresolved_program "++x;" with Ok { statements = [ Ast.Effect (Update { span; _ }) ]; _ } -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
   check "F7: `x` read before and after a block that shadows it is one binding; the block's `x` is another"
     (match Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core with
      | Ok
@@ -231,8 +233,6 @@ let () =
   check_divides "after a number, before a call" "1/Number(x);";
   check_divides "after a call" "f()/2;";
   check_divides "after an index" "a[0]/2;";
-  check_divides "after a postfix ++" "x++/2;";
-  check_divides "after a postfix --" "x--/2;";
   check_divides "after a string's member" "\"s\".length/2;";
   check_divides "after a string" "x = \"s\"/2;";
   check_divides "after a template" "x = `t`/2;";

@@ -20,8 +20,8 @@ console.log(typeof Number, Number.isInteger(Number("7")), Number.isInteger(Numbe
 const parts = "10 20.5 -3 x 4e1".split(" ");
 let total = 0;
 let bad = 0;
-for (let i = 0; i < parts.length; i++) {
+for (let i = 0; i < parts.length; ++i) {
   const n = Number(parts[i]);
-  if (n !== n) bad++; else total += n;
+  if (n !== n) ++bad; else total += n;
 }
 console.log(total, bad);

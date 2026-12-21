@@ -690,10 +690,10 @@ let otherwise = (expression_compiled ((then_ : compiled).state) (no)) in
 (compiled ((otherwise : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.append ((tested : compiled).ops) (Do (Bytecode.Jump_if_false ((U64.plus ((Emitted_ops.len ((then_ : compiled).ops))) (1))))))) ((Emitted_ops.append ((then_ : compiled).ops) (Do (Bytecode.Jump ((Emitted_ops.len ((otherwise : compiled).ops))))))))) ((otherwise : compiled).ops))))
 end)
 | Ast.Written (Ast.Nested (Ast.Assign { target; operator; value; position = site; operator_position = _ })) -> ((assignment (state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site)))
-| Ast.Written (Ast.Nested (Ast.Update { target; step; fixity; position = site; operator_position = _ })) -> (begin
+| Ast.Written (Ast.Nested (Ast.Update { target; step; position = site; operator_position = _ })) -> (begin
 let update = ({ delta = (match step with
 | Ast.Increment -> (1.0)
-| Ast.Decrement -> (-1.0)); fixity = fixity; at = site } : Bytecode.update) in
+| Ast.Decrement -> (-1.0)); at = site } : Bytecode.update) in
 (update_compiled (state) ~target:(target) ~update:(update))
 end)
 | Ast.Member { receiver = object_; key; position = site; _ } -> (begin

@@ -70,8 +70,7 @@ a	32	1	i
 a	32	2	Local	0	0
 a	32	3	5	35
 a	31	2	Increment
-a	31	3	Prefix
-a	31	4	5	33
+a	31	3	5	33
 n	19	body	Expression
 n	33	1	Update
 n	34	1	ToName
@@ -79,8 +78,7 @@ a	35	1	t
 a	35	2	Local	2	1
 a	35	3	5	40
 a	34	2	Increment
-a	34	3	Prefix
-a	34	4	5	38
+a	34	3	5	38
 a	19	capture	CapturesNothing
 n	17	scoping	Unscoped
 a	17	capture	CapturesNothing

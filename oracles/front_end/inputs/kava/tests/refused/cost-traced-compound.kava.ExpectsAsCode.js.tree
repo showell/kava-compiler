@@ -90,8 +90,7 @@ a	37	1	i
 a	37	2	Local	0	0
 a	37	3	6	33
 a	36	2	Increment
-a	36	3	Prefix
-a	36	4	6	31
+a	36	3	6	31
 n	24	body	Expression
 n	38	1	Update
 n	39	1	ToName
@@ -99,8 +98,7 @@ a	40	1	c
 a	40	2	Local	1	3
 a	40	3	6	38
 a	39	2	Increment
-a	39	3	Prefix
-a	39	4	6	36
+a	39	3	6	36
 a	24	capture	CapturesNothing
 n	3	statements	Return
 n	41	1	Name

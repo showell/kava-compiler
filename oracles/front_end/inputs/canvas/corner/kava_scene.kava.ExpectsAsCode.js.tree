@@ -231,8 +231,7 @@ a	101	1	n
 a	101	2	Local	0	0
 a	101	3	42	65
 a	100	2	Increment
-a	100	3	Prefix
-a	100	4	42	63
+a	100	3	42	63
 n	82	body	BlockStatement
 n	102	1	Block
 n	103	statements	Declare
@@ -499,8 +498,7 @@ a	198	1	i
 a	198	2	Local	0	0
 a	198	3	56	33
 a	197	2	Increment
-a	197	3	Prefix
-a	197	4	56	31
+a	197	3	56	31
 n	185	body	Expression
 n	199	1	Assign
 n	200	1	ToIndex
@@ -812,8 +810,7 @@ a	323	1	k
 a	323	2	Local	1	10
 a	323	3	70	5
 a	322	2	Increment
-a	322	3	Prefix
-a	322	4	70	3
+a	322	3	70	3
 n	305	scoping	Unscoped
 a	305	capture	CapturesNothing
 a	300	capture	CapturesNothing
@@ -1049,8 +1046,7 @@ a	411	1	i
 a	411	2	Local	0	0
 a	411	3	90	33
 a	410	2	Increment
-a	410	3	Prefix
-a	410	4	90	31
+a	410	3	90	31
 n	398	body	Expression
 n	412	1	Assign
 n	413	1	ToIndex
@@ -1419,8 +1415,7 @@ a	553	1	i
 a	553	2	Local	0	0
 a	553	3	99	33
 a	552	2	Increment
-a	552	3	Prefix
-a	552	4	99	31
+a	552	3	99	31
 n	540	body	BlockStatement
 n	554	1	Block
 n	555	statements	Expression
@@ -1615,8 +1610,7 @@ a	633	1	i
 a	633	2	Local	0	0
 a	633	3	108	32
 a	632	2	Increment
-a	632	3	Prefix
-a	632	4	108	30
+a	632	3	108	30
 n	620	body	Expression
 n	634	1	Assign
 n	635	1	ToIndex
@@ -1759,8 +1753,7 @@ a	691	1	i
 a	691	2	Local	0	0
 a	691	3	111	32
 a	690	2	Increment
-a	690	3	Prefix
-a	690	4	111	30
+a	690	3	111	30
 n	678	body	Expression
 n	692	1	Assign
 n	693	1	ToIndex

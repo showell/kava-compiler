@@ -109,8 +109,7 @@ a	44	1	i
 a	44	2	Local	0	0
 a	44	3	16	37
 a	43	2	Increment
-a	43	3	Prefix
-a	43	4	16	35
+a	43	3	16	35
 n	31	body	BlockStatement
 n	45	1	Block
 n	46	statements	If
@@ -137,8 +136,7 @@ a	55	1	n
 a	55	2	Local	1	1
 a	55	3	17	24
 a	54	2	Increment
-a	54	3	Prefix
-a	54	4	17	22
+a	54	3	17	22
 n	47	3	Empty
 n	46	scoping	Unscoped
 a	46	capture	CapturesNothing
@@ -235,8 +233,7 @@ a	98	1	bits
 a	98	2	Local	0	0
 a	98	3	23	40
 a	97	2	Increment
-a	97	3	Prefix
-a	97	4	23	38
+a	97	3	23	38
 n	85	body	BlockStatement
 n	99	1	Block
 n	100	statements	ForOf
@@ -440,8 +437,7 @@ a	175	1	i
 a	175	2	Local	0	0
 a	175	3	30	32
 a	174	2	Increment
-a	174	3	Prefix
-a	174	4	30	30
+a	174	3	30	30
 n	162	body	BlockStatement
 n	176	1	Block
 n	177	statements	Expression
@@ -664,8 +660,7 @@ a	250	1	i
 a	250	2	Local	0	0
 a	250	3	37	33
 a	249	2	Increment
-a	249	3	Prefix
-a	249	4	37	31
+a	249	3	37	31
 n	237	body	Expression
 n	251	1	Update
 n	252	1	ToName
@@ -673,8 +668,7 @@ a	253	1	wide
 a	253	2	Local	1	6
 a	253	3	37	38
 a	252	2	Increment
-a	252	3	Prefix
-a	252	4	37	36
+a	252	3	37	36
 a	237	capture	CapturesNothing
 n	1	statements	Expression
 n	254	1	Call
@@ -776,8 +770,7 @@ a	292	1	i
 a	292	2	Local	0	0
 a	292	3	41	31
 a	291	2	Increment
-a	291	3	Prefix
-a	291	4	41	29
+a	291	3	41	29
 n	279	body	BlockStatement
 n	293	1	Block
 n	294	statements	Expression
@@ -881,8 +874,7 @@ a	333	1	i
 a	333	2	Local	0	0
 a	333	3	47	31
 a	332	2	Increment
-a	332	3	Prefix
-a	332	4	47	29
+a	332	3	47	29
 n	320	body	Expression
 n	334	1	Assign
 n	335	1	ToName

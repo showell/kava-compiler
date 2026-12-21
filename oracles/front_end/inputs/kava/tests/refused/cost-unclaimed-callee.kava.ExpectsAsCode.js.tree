@@ -98,8 +98,7 @@ a	39	1	i
 a	39	2	Local	0	0
 a	39	3	8	41
 a	38	2	Increment
-a	38	3	Prefix
-a	38	4	8	39
+a	38	3	8	39
 n	25	body	BlockStatement
 n	40	1	Block
 n	41	statements	If
@@ -129,8 +128,7 @@ a	52	1	count
 a	52	2	Local	1	1
 a	52	3	9	31
 a	51	2	Increment
-a	51	3	Prefix
-a	51	4	9	29
+a	51	3	9	29
 n	42	3	Empty
 n	41	scoping	Unscoped
 a	41	capture	CapturesNothing

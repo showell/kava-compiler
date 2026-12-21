@@ -46,8 +46,7 @@ a	21	1	n
 a	21	2	Local	1	2
 a	21	3	4	25
 a	20	2	Increment
-a	20	3	Prefix
-a	20	4	4	23
+a	20	3	4	23
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
 a	17	at	4	14
@@ -100,8 +99,7 @@ a	42	1	i
 a	42	2	Local	0	0
 a	42	3	6	33
 a	41	2	Increment
-a	41	3	Prefix
-a	41	4	6	31
+a	41	3	6	31
 n	29	body	Expression
 n	43	1	Assign
 n	44	1	ToName

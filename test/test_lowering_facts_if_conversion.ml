@@ -139,19 +139,19 @@ let () =
     (shape (pin "boolean" "return t && bs[x + 1];")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: && of an integer item: a branch"
     (shape (pin "boolean" "return t && xs[x] > 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
-  same "if (c) y++, y a parameter: y + c, the step's check"
+  same "if (c) ++y, y a parameter: y + c, the step's check"
     (shape (pin "i64" "if (t) ++y; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
-  same "near miss: if (c) y++ with an else: a branch"
+  same "near miss: if (c) ++y with an else: a branch"
     (shape (pin "i64" "if (t) ++y; else ++x; return y;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
-  same "near miss: if (c) { y++ } in a block: a branch"
+  same "near miss: if (c) { ++y } in a block: a branch"
     (shape (pin "i64" "if (t) { ++y; } return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
-  same "if (c) y++, c a call: c first, then y + c"
+  same "if (c) ++y, c a call: c first, then y + c"
     (shape (pin "i64" "if (g() > 1) ++y; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
-  same "if (c) y++, c reading an item (its check): y + c"
+  same "if (c) ++y, c reading an item (its check): y + c"
     (shape (pin "i64" "if (bs[x]) ++y; return y;")) "select 0, if 2, extend 1, convert 0, eqz 0, and 0, or 0";
-  same "near miss: if (c) z++, z a number: a branch"
+  same "near miss: if (c) ++z, z a number: a branch"
     (shape (pin "i64" "let z: number = -0; if (t) ++z; print_line(`${z}`); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
-  same "near miss: if (c) total++, total a top-level binding: a branch"
+  same "near miss: if (c) ++total, total a top-level binding: a branch"
     (shape (pin ~before:"let total: i64 = 0;\n" "i64" "if (t) ++total; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a budget with every truth light (x86's kind of budget): b && !n Combined"
     (planned_with ~light_truths:(fun _ -> true) logical_pin) "Combined";

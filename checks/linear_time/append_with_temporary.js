@@ -6,5 +6,5 @@
 const piece = "0123456789abcdef".repeat(4);
 let s = "";
 let n = 0;
-for (let i = 0; i < __N__; i++) { s += piece; const t = s + "!"; n += t.length; }
+for (let i = 0; i < __N__; ++i) { s += piece; const t = s + "!"; n += t.length; }
 console.log(n);

@@ -26,8 +26,7 @@ a	14	2	Local	0	0
 a	14	3	6	3
 a	13	2	n
 a	12	2	Increment
-a	12	3	Prefix
-a	12	4	6	1
+a	12	3	6	1
 n	1	statements	Expression
 n	15	1	Update
 n	16	1	ToMember
@@ -37,8 +36,7 @@ a	18	2	Local	0	0
 a	18	3	7	3
 a	17	2	n
 a	16	2	Increment
-a	16	3	Prefix
-a	16	4	7	1
+a	16	3	7	1
 n	1	statements	Expression
 n	19	1	Call
 n	20	1	Name
@@ -94,8 +92,7 @@ a	43	1	count
 a	43	2	Local	1	1
 a	43	3	11	5
 a	42	2	Decrement
-a	42	3	Prefix
-a	42	4	11	3
+a	42	3	11	3
 a	39	capture	CapturesNothing
 a	39	form	Ordinary
 a	39	at	10	14
@@ -132,8 +129,7 @@ a	56	2	Local	0	0
 a	56	3	15	3
 a	55	2	n
 a	54	2	Decrement
-a	54	3	Prefix
-a	54	4	15	1
+a	54	3	15	1
 n	1	statements	Expression
 n	57	1	Call
 n	58	1	Name

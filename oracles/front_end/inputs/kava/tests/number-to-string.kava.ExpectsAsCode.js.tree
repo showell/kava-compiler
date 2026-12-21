@@ -491,8 +491,7 @@ a	188	1	radix
 a	188	2	Local	0	0
 a	188	3	18	41
 a	187	2	Increment
-a	187	3	Prefix
-a	187	4	18	39
+a	187	3	18	39
 n	175	body	Expression
 n	189	1	Assign
 n	190	1	ToName

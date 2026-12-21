@@ -2,5 +2,5 @@
 // T3: the length and the ASCII flag are fields, not a scan).
 const s = "ab".repeat(__N__ / 2);
 let n = 0;
-for (let i = 0; i < s.length; i++) { n++; }
+for (let i = 0; i < s.length; ++i) { ++n; }
 console.log(n);

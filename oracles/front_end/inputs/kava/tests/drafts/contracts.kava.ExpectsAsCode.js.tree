@@ -109,8 +109,7 @@ a	45	1	i
 a	45	2	Local	0	2
 a	45	3	19	7
 a	44	2	Increment
-a	44	3	Prefix
-a	44	4	19	5
+a	44	3	19	5
 n	38	scoping	Unscoped
 a	38	capture	CapturesNothing
 a	33	order	TestFirst
@@ -428,8 +427,7 @@ a	168	1	evens
 a	168	2	Local	1	1
 a	168	3	53	24
 a	167	2	Increment
-a	167	3	Prefix
-a	167	4	53	22
+a	167	3	53	22
 n	160	3	Empty
 n	159	scoping	Unscoped
 a	159	capture	CapturesNothing

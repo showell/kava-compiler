@@ -133,8 +133,7 @@ a	51	1	count
 a	51	2	Local	1	0
 a	51	3	21	7
 a	50	2	Increment
-a	50	3	Prefix
-a	50	4	21	5
+a	50	3	21	5
 n	47	statements	Return
 n	52	1	Name
 a	53	1	count

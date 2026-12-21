@@ -519,8 +519,7 @@ a	192	1	i
 a	192	2	Local	0	0
 a	192	3	36	36
 a	191	2	Increment
-a	191	3	Prefix
-a	191	4	36	34
+a	191	3	36	34
 n	179	body	BlockStatement
 n	193	1	Block
 n	194	statements	Declare

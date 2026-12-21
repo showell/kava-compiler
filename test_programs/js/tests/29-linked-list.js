@@ -2,7 +2,7 @@ function cons(head, tail) {
   return { head, tail };
 }
 let list = null;
-for (let i = 5; i > 0; i--) list = cons(i, list);
+for (let i = 5; i > 0; --i) list = cons(i, list);
 function toArray(l) {
   const out = [];
   while (l !== null) {

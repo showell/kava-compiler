@@ -54,8 +54,7 @@ a	25	1	i
 a	25	2	Local	0	0
 a	25	3	11	33
 a	24	2	Increment
-a	24	3	Prefix
-a	24	4	11	31
+a	24	3	11	31
 n	12	body	Expression
 n	26	1	Call
 n	27	1	Member
@@ -355,8 +354,7 @@ a	140	1	i
 a	140	2	Local	0	0
 a	140	3	27	38
 a	139	2	Increment
-a	139	3	Prefix
-a	139	4	27	36
+a	139	3	27	36
 n	126	body	BlockStatement
 n	141	1	Block
 n	142	statements	If
@@ -377,8 +375,7 @@ a	149	1	ones
 a	149	2	Local	1	3
 a	149	3	28	15
 a	148	2	Increment
-a	148	3	Prefix
-a	148	4	28	13
+a	148	3	28	13
 n	143	3	Empty
 n	142	scoping	Unscoped
 a	142	capture	CapturesNothing
@@ -440,8 +437,7 @@ a	175	1	i
 a	175	2	Local	0	0
 a	175	3	31	42
 a	174	2	Increment
-a	174	3	Prefix
-a	174	4	31	40
+a	174	3	31	40
 n	159	body	BlockStatement
 n	176	1	Block
 n	177	statements	If
@@ -483,8 +479,7 @@ a	191	1	twos
 a	191	2	Local	1	4
 a	191	3	32	28
 a	190	2	Increment
-a	190	3	Prefix
-a	190	4	32	26
+a	190	3	32	26
 n	178	3	Empty
 n	177	scoping	Unscoped
 a	177	capture	CapturesNothing
@@ -825,8 +820,7 @@ a	334	1	i
 a	334	2	Local	0	0
 a	334	3	49	35
 a	333	2	Increment
-a	333	3	Prefix
-a	333	4	49	33
+a	333	3	49	33
 n	319	body	Expression
 n	335	1	Call
 n	336	1	Member
@@ -889,8 +883,7 @@ a	359	1	i
 a	359	2	Local	0	0
 a	359	3	50	31
 a	358	2	Increment
-a	358	3	Prefix
-a	358	4	50	29
+a	358	3	50	29
 n	346	body	Expression
 n	360	1	Call
 n	361	1	Member
@@ -959,8 +952,7 @@ a	389	1	i
 a	389	2	Local	0	0
 a	389	3	52	41
 a	388	2	Increment
-a	388	3	Prefix
-a	388	4	52	39
+a	388	3	52	39
 n	375	body	Expression
 n	390	1	Call
 n	391	1	Member
@@ -1036,8 +1028,7 @@ a	421	1	i
 a	421	2	Local	0	0
 a	421	3	54	31
 a	420	2	Increment
-a	420	3	Prefix
-a	420	4	54	29
+a	420	3	54	29
 n	408	body	Expression
 n	422	1	Call
 n	423	1	Member
@@ -1105,8 +1096,7 @@ a	450	1	i
 a	450	2	Local	0	0
 a	450	3	56	33
 a	449	2	Increment
-a	449	3	Prefix
-a	449	4	56	31
+a	449	3	56	31
 n	437	body	BlockStatement
 n	451	1	Block
 n	452	statements	If
@@ -1360,8 +1350,7 @@ a	546	1	i
 a	546	2	Local	0	0
 a	546	3	71	36
 a	545	2	Increment
-a	545	3	Prefix
-a	545	4	71	34
+a	545	3	71	34
 n	533	body	BlockStatement
 n	547	1	Block
 n	548	statements	If
