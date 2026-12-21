@@ -90,9 +90,11 @@ oracles are scaffolding, listed in the queue with what removes them.
 bolt on solutions to the codebase one race at a time. We have to let each
 race drive changes at the correct layer of the compiler."
 
-**Reviews:** a review agent reads a careful brief for non-trivial design and
-code (Steve 12-20), written before the code, revised after; the brief names
-the known unknowns.
+**Reviews:** non-trivial design and code gets a review against a careful
+brief (Steve 12-20), written before the code, revised after; the brief names
+the known unknowns. A session whose context was just cleared is the fresh
+pair of eyes and reviews itself (Steve 12-21: "There's no need for you to
+delegate review. Your context is already cleared.").
 
 ## Day to day
 

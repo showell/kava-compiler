@@ -95,7 +95,12 @@ and plain_expression w (e : expression) =
   | New _ when Map_forms.is_made e -> met w Off_list
   | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
       each [ length; filler ]
-  | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "indexOf" | "includes"; _ }; arguments; _ } ->
+      expression w receiver;
+      elements arguments
+  | Call { callee = Member { receiver; key; _ }; arguments; _ }
+    when Node_kinds.natural w.facts receiver = Some Value_kind.Text
+         && (match Builtin_table.text_method_named key with Some m -> (Builtin_table.text_facts m).role = Builtin_table.Query | None -> false) ->
       expression w receiver;
       elements arguments
   | Call { callee = Member { key = "split"; _ }; _ } -> met w Off_list

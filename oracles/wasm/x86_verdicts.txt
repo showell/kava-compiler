@@ -237,7 +237,8 @@ wasm/tests/string-queries-stop-char-at.kava	refused	band	4:20	a call of the meth
 wasm/tests/string-queries-stop-char-code-at.kava	refused	band	5:27	a call of the method charCodeAt
 wasm/tests/string-queries-stop-code-point-at.kava	refused	band	5:28	a call of the method codePointAt
 wasm/tests/string-queries-stop-item.kava	refused	band	5:12	an item of something other than an array
-wasm/tests/string-queries.kava	refused	band	14:33	a call of the method charCodeAt
+wasm/tests/string-queries-temporaries.kava	refused	band	8:19	a call of the method at
+wasm/tests/string-queries.kava	refused	band	15:33	a call of the method charCodeAt
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
 wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method charCodeAt
 wasm/tests/strings-as-values.kava	compiled

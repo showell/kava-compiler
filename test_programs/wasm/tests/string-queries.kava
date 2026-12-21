@@ -4,7 +4,8 @@
 // the end), charCodeAt and codePointAt (past U+FFFF, the whole code point
 // at the pair's first unit and the second surrogate at its second); then
 // indexOf, lastIndexOf, includes, startsWith and endsWith, with empty text
-// sought and text longer than the string. A unit of a surrogate pair is
+// sought and text longer than the string; then an index that is a fraction
+// or NaN, cut toward zero (NaN reads at 0) as JavaScript does. A unit of a surrogate pair is
 // read only as a number: as a string it stops, since kava's strings hold
 // whole code points (string-queries-stop-char-at-pair.kava).
 const t: string = "aé€😀z€";
@@ -27,3 +28,7 @@ for (const sought of ["a", "€", "😀", "z€", "", "zz"]) {
   found = found + `[${t.indexOf(sought)} ${t.lastIndexOf(sought)} ${t.includes(sought)} ${t.startsWith(sought)} ${t.endsWith(sought)}]`;
 }
 print_line(found);
+const cut: number = 1.5;
+const behind: number = -0.5;
+const nan: number = Math.sqrt(-1);
+print_line(`${t.charAt(cut)} ${t.at(-cut)} ${t.at(behind)} ${t.charAt(nan)} ${t.at(nan)} ${t.codePointAt(cut)} ${"😀".codePointAt(behind)} ${t.codePointAt(nan)}`);

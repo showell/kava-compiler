@@ -1551,10 +1551,18 @@ and text_query ctx (m : Builtin_table.text_method) ~receiver ~(arguments : eleme
     Lower_traps.unit_checked (emitter ctx) ctx.shared.census (trap ()) ~unit:u
   in
   let f64 x = add ctx (Wasm_instr.F64_const x) in
+  let index_held a =
+    let n = number_held a in
+    if Node_kinds.natural ctx.shared.facts a <> Some Value_kind.Integer then begin
+      local_get ctx n; numeric ctx Numeric_op.F64_trunc; f64 0.0; local_get ctx n; local_get ctx n; numeric ctx Numeric_op.F64_eq;
+      add ctx Wasm_instr.Select; local_set ctx n
+    end;
+    n
+  in
   let search s from = local_get ctx t; local_get ctx s; from (); read_call ctx String_reads.index_of_routine in
   match m, arguments with
   | (Char_at | At), [ Single index ] ->
-      let n = number_held index in
+      let n = index_held index in
       if m = At then begin
         local_get ctx n; f64 0.0; numeric ctx Numeric_op.F64_lt;
         let label = Code.if_ ctx.code Block_type.Empty in
@@ -1567,7 +1575,7 @@ and text_query ctx (m : Builtin_table.text_method) ~receiver ~(arguments : eleme
       runtime_call ctx Runtime.slice_routine;
       Some Value_kind.Text
   | Code_point_at, [ Single index ] ->
-      let n = number_held index in
+      let n = index_held index in
       checked_unit n;
       let u = new_local ctx Value_kind.Number in
       local_set ctx u;

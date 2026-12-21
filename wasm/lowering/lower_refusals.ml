@@ -336,11 +336,13 @@ and plain_expression facts own ~at (e : expression) =
         items
   | Index { receiver; key; position; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       expression facts own ~at receiver;
-      numeric_arguments facts [ Single key ] ~what:"a string's item read at a value that is not a number or an integer" (Some position)
+      expression facts own ~at key;
+      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"a string's item read at a value that is not an integer (a number's index is written toI32(x))" (Some position)
   | Index { receiver; key; position; _ } ->
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
       expression facts own ~at receiver;
-      expression facts own ~at key
+      expression facts own ~at key;
+      operand_wanted facts key ~wanted:Value_kind.Integer ~what:"an array's item read at a value that is not an integer (a number's index is written toI32(x))" (Some position)
   | Null | Undefined -> refuse "null or undefined" at
   | Object_lit (parts, _) ->
       List.iter

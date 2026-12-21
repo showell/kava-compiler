@@ -1,0 +1,12 @@
+// Every string query of a string made for it, many times over: each made
+// string is freed (the loop's pass reset takes every query, from
+// Builtin_table's variant), so the pages stay where they are (held).
+let s: string = "";
+for (let i: i32 = 0; i < 200; ++i) s = s + "abcde";
+let n: i32 = 0;
+for (let i: i32 = 0; i < 20000; ++i) {
+  if ((s + "y").at(-1) === "y" && (s + "y").charAt(1000) === "y" && (s + "q")[3] === "d" && (s + "v").codePointAt(0) === 97) ++n;
+  if ((s + "v").charCodeAt(1) === 98 && (s + "x").startsWith("ab") && (s + "z").endsWith("ez") && (s + "w").lastIndexOf("e") === 999) ++n;
+  if ((s + "w").indexOf("w") === 1000 && (s + "w").includes("ea")) ++n;
+}
+print_line(`${n}`);
