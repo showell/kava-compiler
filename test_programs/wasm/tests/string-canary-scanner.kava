@@ -1,0 +1,45 @@
+// Canary for the string queries (q283, clump 1): a scanner that walks text
+// unit by unit with charCodeAt, as a tokenizer does, sorting each run into
+// words, numbers, white space and punctuation, summing the numbers' values
+// and keeping the longest word's place. The text is a sample appended to
+// itself with += (no producer), so the walk is long and only queries read it. Wasm runs it today; x86
+// takes it once clump 1 builds the queries.
+const sample: string = "let x1 = 42 + y_2; // sum of 7 items\n  if (x1 >= 100) { print(\"big\"); }\n";
+let text: string = "";
+for (let k: i32 = 0; k < 300; ++k) text += sample;
+let words: i32 = 0;
+let numbers: i32 = 0;
+let spaces: i32 = 0;
+let marks: i32 = 0;
+let lines: i32 = 0;
+let total = 0;
+let longest_at: i32 = 0;
+let longest: i32 = 0;
+let i: i32 = 0;
+while (i < text.length) {
+  const c = text.charCodeAt(i);
+  if ((c >= 97 && c <= 122) || (c >= 65 && c <= 90) || c === 95) {
+    const start: i32 = i;
+    while (i < text.length && ((text.charCodeAt(i) >= 97 && text.charCodeAt(i) <= 122) || (text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) || text.charCodeAt(i) === 95)) ++i;
+    ++words;
+    if (i - start > longest) {
+      longest = i - start;
+      longest_at = start;
+    }
+  } else if (c >= 48 && c <= 57) {
+    let value = 0;
+    while (i < text.length && text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) {
+      value = value * 10 + (text.charCodeAt(i) - 48);
+      ++i;
+    }
+    ++numbers;
+    total = total + value;
+  } else {
+    if (c === 10) ++lines;
+    if (c === 32 || c === 10) ++spaces;
+    else ++marks;
+    ++i;
+  }
+}
+print_line(`${text.length} units: ${words} words, ${numbers} numbers summing to ${total}, ${spaces} spaces, ${marks} marks, ${lines} lines`);
+print_line(`longest word: ${longest} units at ${longest_at}, its first unit ${text.charCodeAt(longest_at)}; "items" at ${sample.indexOf("items")}, in the sample ${sample.includes("items")}`);

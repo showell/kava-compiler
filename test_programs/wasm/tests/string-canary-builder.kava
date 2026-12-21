@@ -1,0 +1,27 @@
+// Canary for the string producers (q283, clump 2): a report built a row at
+// a time with +=, its columns padded, its bars repeated, its names cased
+// and cleaned, its rows split back apart and joined, as a program that
+// prints a table does. Wasm runs it today; x86 takes it once clump 2
+// builds the producers and += appends in place.
+const raw: string = " ann:12, bo:7 ,carmen:30,  dee:0, ed:19 ,flo:25";
+const names: string[] = [];
+const scores: i32[] = [];
+for (const field of raw.split(",")) {
+  const pair: string[] = field.trim().split(":");
+  names.push(pair[0]);
+  scores.push(toI32(Number(pair[1])));
+}
+let report: string = "";
+for (let round: i32 = 0; round < 40; ++round) {
+  for (let k: i32 = 0; k < names.length; ++k) {
+    const score: i32 = scores[k] + round % 5;
+    const name: string = names[k].slice(0, 1).toUpperCase() + names[k].slice(1, names[k].length);
+    report += name.padEnd(8, ".") + String(score).padEnd(4, " ") + "#".repeat(score % 12) + "\n";
+  }
+  report += "-".repeat(24) + "\n";
+}
+const rows: string[] = report.split("\n");
+print_line(`${report.length} units, ${rows.length} rows`);
+print_line(rows.slice(0, 7).join("|"));
+print_line(rows[rows.length - 3].replaceAll(".", " ").trim());
+print_line(report.slice(report.length - 30, report.length).replaceAll("\n", "/"));

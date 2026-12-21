@@ -217,6 +217,8 @@ wasm/tests/sort-trap-merge.kava	refused	band	9:8	a call of the method sort
 wasm/tests/sort-trap-short.kava	refused	band	8:8	a call of the method sort
 wasm/tests/split-hole-a.kava	refused	band	10:49	a call of the method split
 wasm/tests/split-hole-c.kava	refused	band	9:47	a call of the method split
+wasm/tests/string-canary-builder.kava	refused	band	9:30	a call of the method split
+wasm/tests/string-canary-scanner.kava	refused	band	20:28	a call of the method charCodeAt
 wasm/tests/string-joins.kava	compiled
 wasm/tests/string-methods-stop-case.kava	refused	band	4:29	a call of the method toUpperCase
 wasm/tests/string-methods-stop-repeat-fraction.kava	refused	band	3:23	a call of the method repeat
