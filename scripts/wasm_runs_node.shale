@@ -122,7 +122,8 @@ for run_at in sort(glob(PROGRAMS .. "/**/*.wasm-run")) do
     local hl = lines(held)
     local count = #hl
     if count > 0 and hl[count] == "" then count = count - 1 end
-    local message = hl[count - 1] or ""
+    local message = ""
+    if count >= 2 then message = hl[count - 1] end
     local before = count - 2
     local node_count = #lines(r.out)
     if before < 0 or hl[count] ~= "[exit 1]" or not contains(message, stated) then

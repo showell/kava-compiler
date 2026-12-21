@@ -1,0 +1,25 @@
+// A string's queries against node, over ASCII and 2-, 3- and 4-byte
+// characters, each answer a count of UTF-16 units or one unit: one walk
+// reads every unit by s[i], charAt, at (from the start and, negative, from
+// the end), charCodeAt and codePointAt (past U+FFFF, the whole code point
+// at the pair's first unit and the second surrogate at its second); then
+// indexOf, lastIndexOf, includes, startsWith and endsWith, with empty text
+// sought and text longer than the string.
+const t: string = "aé€😀z€";
+let walked: string = "";
+let euros: i32 = 0;
+for (let i: i32 = 0; i < t.length; ++i) {
+  const same: boolean = t[i] === t.charAt(i) && t.at(i) === t[i] && t.at(i - t.length) === t[i];
+  walked = walked + `${i}:${same} ${t.charCodeAt(i)} ${t.codePointAt(i)}|`;
+  if (t[i] === "€") ++euros;
+}
+print_line(walked);
+print_line(`${t.length} ${euros} ${t.charAt(0)}${t[1]}${t.at(2)}${t.at(-1)}${t.at(-2)}${t.charAt(t.length - 2)}`);
+print_line(`${t.indexOf("€")} ${t.lastIndexOf("€")} ${t.lastIndexOf("a")} ${t.lastIndexOf("q")} ${t.lastIndexOf("")} ${t.indexOf("😀z")}`);
+print_line(`${t.includes("é€")} ${t.includes("€a")} ${t.startsWith("aé")} ${t.startsWith("é")} ${t.startsWith("")} ${t.startsWith(t)} ${t.startsWith(t + "x")}`);
+print_line(`${t.endsWith("z€")} ${t.endsWith("😀")} ${t.endsWith("")} ${t.endsWith(t)} ${t.endsWith("x" + t)} ${"".endsWith("")} ${"".startsWith("a")}`);
+let found: string = "";
+for (const sought of ["a", "€", "😀", "z€", "", "zz"]) {
+  found = found + `[${t.indexOf(sought)} ${t.lastIndexOf(sought)} ${t.includes(sought)} ${t.startsWith(sought)} ${t.endsWith(sought)}]`;
+}
+print_line(found);

@@ -228,6 +228,8 @@ wasm/tests/string-methods-stop-split.kava	refused	band	5:22	a call of the method
 wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
 wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
+wasm/tests/string-producers.kava	refused	band	8:26	a call of the method substring
+wasm/tests/string-queries.kava	refused	band	12:26	an item read
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
 wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method charCodeAt
 wasm/tests/strings-as-values.kava	compiled

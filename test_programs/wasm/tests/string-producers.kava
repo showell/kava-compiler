@@ -1,0 +1,18 @@
+// A string's producers against node, beside string-methods.kava's: slice
+// (a negative index counts from the end, an end past the length clamps),
+// substring (its ends swapped when the first is larger, each clamped to
+// the string), trimStart, trimEnd, padStart, concat and toString, mixed in
+// one pass over texts with white space and characters past U+FFFF.
+const t: string = "aé€😀z€";
+print_line(`${t.slice(1, 3)} ${t.slice(3, 5)} ${t.slice(0, -1)} ${t.slice(-2, t.length)} ${t.slice(2, 99)} [${t.slice(4, 2)}]`);
+print_line(`${t.substring(1, 3)} ${t.substring(3, 1)} ${t.substring(0, 99)} ${t.substring(-2, 2)} [${t.substring(2, 2)}] ${t.substring(5, t.length)}`);
+const spaced: string = " \t a b \n ";
+print_line(`[${spaced.trimStart()}] [${spaced.trimEnd()}] [${"".trimStart()}] [${"  ".trimEnd()}] ${spaced.trimStart().length} ${spaced.trimEnd().length}`);
+print_line(`[${"abc".padStart(6, "12")}] [${"abc".padStart(2, "x")}] [${"abc".padStart(8, "xyz")}] [${"abc".padStart(6, "")}] [${"".padStart(3, "-")}] [${"é".padStart(3, "😀")}]`);
+print_line(`${"ab".concat("cd")} [${"".concat("")}] ${t.concat(t).length} ${"x".concat("😀").toString()} ${t.toString() === t}`);
+let table: string = "";
+for (const name of ["  ann", "bo  ", " 😀 ", "", "carmen"]) {
+  const cell = name.trimStart().trimEnd().padStart(4, ".").concat("|");
+  table = table + cell.toString() + cell.slice(0, 1) + cell.substring(2, 0);
+}
+print_line(table);

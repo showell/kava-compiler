@@ -1,0 +1,7 @@
+0:true 97 97|1:true 233 233|2:true 8364 8364|3:true 55357 128512|4:true 56832 56832|5:true 122 122|6:true 8364 8364|
+7 2 aé€€zz
+2 6 0 -1 7 3
+true false true false true true false
+true false true true false true false
+[0 0 true true false][2 6 true false true][3 3 true false false][5 5 true false true][0 7 true true true][-1 -1 false false false]
+[exit 0]
