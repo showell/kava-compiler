@@ -130,7 +130,7 @@ let difference ~what expected got =
 
 let middle_ms = ref 0
 
-let outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node (p : listed) =
+let outcome ~inputs ~goldens ~out_folder ~index (p : listed) =
   middle_ms := 0;
   let name = Filename.basename p.source in
   let text = if Filename.check_suffix p.source ".program" then composed_text ~inputs p.source else read p.source in
@@ -149,28 +149,19 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node (p : listed) 
   | Ok typed, None ->
     let strip = Middle.Kava_output.strip typed in
     let vm_text = match p.arguments with None -> strip | Some arguments -> with_arguments ~name arguments strip in
-    (match p.kind with
-     | `Console ->
-       let js = Filename.concat out_folder (Printf.sprintf "%02d.js" index) in
-       write js strip;
-       node js
-     | `Canvas -> ());
     let canvas_arguments () =
       let path = canvas_oracle_path p.source ~expected:p.expected in
       if p.expected <> path ^ ".log" then failwith ("a canvas program's expected file is " ^ path ^ ".log, not " ^ p.expected);
       Oracle_compare.canvas_arguments goldens ~path vm_text
     in
     let canvas_log () = printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments ())) in
-    (if p.kind = `Canvas && Filename.check_suffix p.source ".program" then
-       match canvas_arguments () with
-       | frames :: _ :: rest ->
-         let js = Filename.concat out_folder (Printf.sprintf "%02d.canvas.js" index) in
-         write js vm_text;
-         canvas_node js frames (rest <> [])
-       | _ -> failwith "Oracle_compare.canvas_arguments gives the frames and the text first");
+    let console_out () = printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ]) in
     if not (Sys.file_exists p.expected) then (
       match p.kind with
-      | `Console -> "fail no expected file " ^ p.expected
+      | `Console ->
+        let kept = Filename.concat out_folder (Printf.sprintf "%02d.out" index) in
+        write kept (console_out ());
+        Printf.sprintf "fail no expected file %s; the VM's output is %s" p.expected kept
       | `Canvas ->
         let kept = Filename.concat out_folder (Printf.sprintf "%02d.canvas" index) in
         write (kept ^ ".js") vm_text;
@@ -180,7 +171,7 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node (p : listed) 
     else
       let got =
         match p.kind with
-        | `Console -> printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ])
+        | `Console -> console_out ()
         | `Canvas -> canvas_log ()
       in
       let expected = read p.expected in
@@ -198,11 +189,7 @@ let () =
     List.iteri
       (fun index (p : listed) ->
         let started = Sys.time () in
-        let node js = Printf.printf "node\t%s\t%s\t%s\t%s\n" p.source js p.expected (Option.value p.arguments ~default:"") in
-        let canvas_node js frames has_keys =
-          Printf.printf "canvas-node\t%s\t%s\t%s\t%s\t%s\n" p.source js p.expected frames (if has_keys then "keys" else "")
-        in
-        let said = try outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node p with e -> "fail raised " ^ one_line (Printexc.to_string e) in
+        let said = try outcome ~inputs ~goldens ~out_folder ~index p with e -> "fail raised " ^ one_line (Printexc.to_string e) in
         let kind = match p.kind with `Console -> "console" | `Canvas -> "canvas" in
         let verdict = match p.refused_at with None -> "accepted" | Some step -> "refused:" ^ step in
         Printf.printf "program\t%s\t%s\t%s\t%s\t%d\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)) !middle_ms)

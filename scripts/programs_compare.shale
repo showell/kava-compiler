@@ -5,7 +5,7 @@
 --   shale scripts/programs_compare.shale
 --
 -- It compares oracles/programs-extra/PROGRAMS' `fast` programs through the
--- middle, the VM and node (scripts/programs_tiers.shale says how) and
+-- middle and the VM (scripts/programs_tiers.shale says how) and
 -- prints one line, `programs: N of M match (...); R refused as expected
 -- (...); F fail`, which gates.shale holds exactly, then each failing
 -- program and the time. The `slow` programs are

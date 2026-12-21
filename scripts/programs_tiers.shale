@@ -7,86 +7,17 @@
 -- it on oracles/programs-extra/PROGRAMS' programs of [tier] (its header
 -- says the fields): each program through the middle, accepted or refused
 -- exactly as listed, and an accepted one's strip text on the VM, its output
--- held to the expected file. Then node runs each console program's strip
--- text, with the program's arguments as its own, and its output, then
--- `[exit <code>]`, is held to the same expected file: so node and the VM
--- agree on every console program, and the expected outputs can't drift
--- from node's. Each canvas `.program` composition's strip text runs
--- under node too, in checks/canvas_node_host.mjs, a recording canvas host,
--- and the lines it drew are held to the expected log's, the log's
--- `frame <n> <t>` lines excepted (the VM's clock, which the host doesn't
--- keep): so a composition's log can't drift from node's drawing either.
+-- held to the expected file, kava's own frozen output (node is in no gate,
+-- Steve 12-21).
 --
 -- It prints one line,
 --   <head>: N of M match (A console, B canvas); R refused as expected (by step); F fail
 -- then each failing program and why, then the times: each program's in
--- the check (the middle and the VM, CPU) and node's (wall), when
--- [each_time], else the slowest. It fails nothing itself; it stops only
--- when the check can't run. A program with no expected file fails, and
--- node's output is left in the scratch folder it names, to be read by hand
--- and copied into oracles/programs-extra/expected/.
-
-const NODE_WANT = "programs-compare: node runs each program's strip text, the reference the expected outputs are held to"
--- The most bytes node may print for one program; past it the run stops.
-const NODE_BYTES = 10000000
-
--- Node's run of [js] with [arguments] (a JSON array's text, or ""):
--- `{why, ms}`, [why] "" when it printed [expected]; node's output is left
--- in [kept] (a scratch path) when there is no expected file.
-function node_run(js, kept, expected, arguments)
-  local argv = {"node", js}
-  if arguments ~= "" then
-    for a in json_read(arguments) do push(argv, a) end
-  end
-  local r = run(argv, {timeout_ms = 60000, whole = NODE_BYTES, want = NODE_WANT})
-  local ending = r.ended
-  if r.ended == "exit" then ending = tostring(r.code) end
-  local printed = r.out .. "[exit " .. ending .. "]\n"
-  if not exists(expected) then
-    replace(kept, printed)
-    return {why = "node: no expected file; node's output is " .. real(kept), ms = r.ms}
-  end
-  local want = read(expected)
-  if printed == want then return {why = "", ms = r.ms} end
-  local a = lines(want)
-  local b = lines(printed)
-  local n = #a
-  if #b > n then n = #b end
-  for i = 1, n do
-    if get(a, i, "(none)") ~= get(b, i, "(none)") then
-      return {why = "node: line " .. i .. ": expected `" .. get(a, i, "(none)") .. "`, got `" .. get(b, i, "(none)") .. "`", ms = r.ms}
-    end
-  end
-  return {why = "node: the bytes differ, no line does", ms = r.ms}
-end
-
--- A log's drawn lines: every line but js-canvas's `frame <n> <t>` ones.
-function drawn_lines(log)
-  local kept = {}
-  for l in lines(log) do
-    if not starts_with(l, "frame ") then push(kept, l) end
-  end
-  return kept
-end
-
--- The node canvas host's run of [js] at [frames]: `{why, ms}`, [why] ""
--- when the lines it drew are [expected]'s drawn lines.
-function canvas_node_run(js, expected, frames, keys)
-  if keys ~= "" then return {why = "node canvas host: goldens.txt gives keys or clicks, which it can't press", ms = 0} end
-  if not exists(expected) then return {why = "", ms = 0} end
-  local r = run({"node", checks_dir() .. "/canvas_node_host.mjs", js, frames}, {timeout_ms = 60000, whole = NODE_BYTES, want = NODE_WANT})
-  if r.ended ~= "exit" or r.code ~= 0 then return {why = "node canvas host: " .. trim(r.out), ms = r.ms} end
-  local a = drawn_lines(read(expected))
-  local b = drawn_lines(r.out)
-  local n = #a
-  if #b > n then n = #b end
-  for i = 1, n do
-    if get(a, i, "(none)") ~= get(b, i, "(none)") then
-      return {why = "node canvas host: drawn line " .. i .. ": expected `" .. get(a, i, "(none)") .. "`, got `" .. get(b, i, "(none)") .. "`", ms = r.ms}
-    end
-  end
-  return {why = "", ms = r.ms}
-end
+-- the check (the middle and the VM, CPU), when [each_time], else the
+-- slowest. It fails nothing itself; it stops only when the check can't
+-- run. A program with no expected file fails, and the VM's output is left
+-- in the scratch folder it names, kept when a program fails, to be read and
+-- copied into oracles/programs-extra/expected/.
 
 function compare_tier(who, tier, head, each_time)
   must(run({dune_exe(), "build", "--root", ".", "./" .. checks_dir() .. "/compare_programs.exe"}, {timeout_ms = 300000, tail = 30}))
@@ -95,24 +26,6 @@ function compare_tier(who, tier, head, each_time)
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(who .. ": " .. checks_dir() .. "/compare_programs.exe stopped (above)")
-  end
-  -- Node on each console program the middle accepts.
-  local node_said = {}
-  local node_ms = {}
-  local node_all = 0
-  for l in lines(r.out) do
-    local f = split(l, "\t")
-    if f[1] == "node" then
-      local n = node_run(f[3], scratch .. "/" .. basename(f[3]) .. ".node.out", f[4], get(f, 5, ""))
-      if n.why ~= "" then node_said[f[2]] = n.why end
-      node_ms[f[2]] = n.ms
-      node_all = node_all + n.ms
-    elseif f[1] == "canvas-node" then
-      local n = canvas_node_run(f[3], f[4], f[5], get(f, 6, ""))
-      if n.why ~= "" then node_said[f[2]] = n.why end
-      node_ms[f[2]] = n.ms
-      node_all = node_all + n.ms
-    end
   end
   -- The outcomes, counted.
   local accepted = 0
@@ -134,11 +47,8 @@ function compare_tier(who, tier, head, each_time)
       local said = f[5]
       local ms = parse_int(f[6])
       if ms > slowest.ms then slowest = {source = source, ms = ms} end
-      push(times, "--   " .. source .. ": the check " .. ms .. " ms (the middle " .. f[7] .. " ms), node " .. get(node_ms, source, "-") .. " ms")
+      push(times, "--   " .. source .. ": the check " .. ms .. " ms (the middle " .. f[7] .. " ms)")
       if f[4] == "accepted" then accepted = accepted + 1 end
-      if has_key(node_said, source) then
-        if said == "match" then said = "fail " .. node_said[source] elseif starts_with(said, "fail ") then said = said .. "; and " .. node_said[source] end
-      end
       if said == "match" then
         if kind == "canvas" then canvas = canvas + 1 else console = console + 1 end
       elseif starts_with(said, "refused ") then
@@ -164,7 +74,7 @@ function compare_tier(who, tier, head, each_time)
   if each_time then
     for t in times do print(t) end
   end
-  print("--   " .. programs .. " programs; the slowest in the check " .. slowest.source .. " (" .. slowest.ms .. " ms CPU); the check " .. r.ms .. " ms, node " .. node_all .. " ms")
-  remove_tree(scratch)
+  print("--   " .. programs .. " programs; the slowest in the check " .. slowest.source .. " (" .. slowest.ms .. " ms CPU); the check " .. r.ms .. " ms")
+  if #fails == 0 then remove_tree(scratch) else print("--   the VM's outputs of the failing programs: " .. real(scratch)) end
   return nil
 end
