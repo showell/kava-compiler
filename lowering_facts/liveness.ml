@@ -288,23 +288,6 @@ let live_after t e = match Escapes.site_index t.escapes e with Some n -> t.answe
 
 let live_after_index t n = t.answers.(n)
 
-let subexpressions (e : expression) : expression list =
-  let elements items = List.rev (List.fold_left (fun acc el -> match el with Single x | Spread (x, _) -> x :: acc) [] items) in
-  match e with
-  | Name _ | Number _ | Boolean _ | Text _ | Null | Undefined | Function _ | New _ | Instance _ -> []
-  | Written _ -> .
-  | Conditional (a, b, c) -> [ a; b; c ]
-  | Logical (_, a, b) | Binary { left = a; right = b; _ } -> [ a; b ]
-  | Unary { operand; _ } -> [ operand ]
-  | Template (_, items, _) -> items
-  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
-  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | Array_lit (items, _) -> elements items
-  | Object_lit (parts, _) -> List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)
-  | Chain inner -> [ inner ]
-  | Instance_of (a, b, _, _) -> [ a; b ]
-
 let fresh_parts t (whole : expression) : expression list =
   let rec made (e : expression) : expression list option =
     match Escapes.site_at t.escapes e, e with
@@ -322,7 +305,7 @@ let fresh_parts t (whole : expression) : expression list =
   and all_made e =
     List.fold_left
       (fun found part -> match found, made part with Some f, Some p -> Some (List.rev_append p f) | _ -> None)
-      (Some [ e ]) (subexpressions e)
+      (Some [ e ]) (Ast.children e)
   in
   match made whole with Some parts -> parts | None -> [ whole ]
 
@@ -370,7 +353,7 @@ let freeable_after t (statement : statement) : (int * bool) list =
         match !pending with
         | [] -> ()
         | e :: rest ->
-            pending := List.rev_append (List.rev (subexpressions e)) rest;
+            pending := List.rev_append (List.rev (Ast.children e)) rest;
             (match Escapes.site_index t.escapes e with None -> () | Some n -> judged n ~is_whole:(List.memq e written))
       done;
       List.rev !found

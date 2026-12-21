@@ -183,6 +183,24 @@ let global_names (library : library) : string list =
 
 let is_print_line (callee : 'w source_expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false
 
+let children (e : expression) : expression list =
+  let elements items = Long_lists.map (function Single x | Spread (x, _) -> x) items in
+  match e with
+  | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ | Function _ -> []
+  | Template (_, xs, _) -> xs
+  | Array_lit (items, _) -> elements items
+  | Object_lit (parts, _) -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
+  | Unary { operand; _ } -> [ operand ]
+  | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
+  | Conditional (a, b, c) -> [ a; b; c ]
+  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
+  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
+  | New (callee, arguments, _) -> callee :: elements arguments
+  | Chain x | Instance (_, x) -> [ x ]
+  | Instance_of (a, b, _, _) -> [ a; b ]
+  | Written _ -> .
+
 let js_spelling (name : string) : string =
   match String.split_on_char '_' name with
   | [] -> name

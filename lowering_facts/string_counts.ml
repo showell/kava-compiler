@@ -131,25 +131,6 @@ let block_kind w (e : expression) =
 
 let elements items = Long_lists.map (function Single x -> x | Spread (x, _) -> x) items
 
-let children (e : expression) : expression list =
-  match e with
-  | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
-  | Template (_, xs, _) -> xs
-  | Array_lit (items, _) -> elements items
-  | Object_lit (parts, _) -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
-  | Unary { operand; _ } -> [ operand ]
-  | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
-  | Conditional (a, b, c) -> [ a; b; c ]
-  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
-  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | New (callee, arguments, _) -> callee :: elements arguments
-  | Chain x -> [ x ]
-  | Instance (_, x) -> [ x ]
-  | Instance_of (a, b, _, _) -> [ a; b ]
-  | Function _ -> []
-  | Written _ -> .
-
 let write_children (wr : write) : expression list =
   match wr with
   | Assign { target; value; _ } -> (

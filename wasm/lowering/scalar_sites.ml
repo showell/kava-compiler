@@ -53,24 +53,6 @@ let literal_met w (e : expression) ~(is_bound : bool) =
   in
   if is_bound && w.nested = 0 then l.bound <- l.bound + 1 else l.is_elsewhere <- true
 
-let children (e : expression) : expression list =
-  let elements items = Long_lists.map (function Single x | Spread (x, _) -> x) items in
-  match e with
-  | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ | Function _ -> []
-  | Template (_, xs, _) -> xs
-  | Array_lit (items, _) -> elements items
-  | Object_lit (parts, _) -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
-  | Unary { operand; _ } -> [ operand ]
-  | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
-  | Conditional (a, b, c) -> [ a; b; c ]
-  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
-  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
-  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
-  | Chain x | Instance (_, x) -> [ x ]
-  | New (callee, items, _) -> callee :: elements items
-  | Instance_of (a, b, _, _) -> [ a; b ]
-  | Written _ -> .
-
 let write_children (wr : write) : expression list =
   match wr with
   | Assign { target; value; _ } -> (
