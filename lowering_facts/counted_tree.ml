@@ -72,10 +72,8 @@ and value = Integer of integer | Number of number | Boolean of boolean | Text of
 
 and 'form common =
   | Read of local
-  | Write of { place : local; value : 'form node }
   | Call of { site : call_site; arguments : value list; passing : passing list }
   | Item of { array : array; index : integer; trapped : trapped option; proved : proved_access option }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option; proved : proved_access option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -86,8 +84,6 @@ and integer_form =
   | Negated of { value : integer; trapped : trapped option }
   | Bit_not of integer
   | Arithmetic of { operator : binary_operator; left : integer; right : integer; trapped : trapped option }
-  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
-  | Integer_step of { place : local; step : step; fixity : fixity; trapped : trapped option }
   | Text_length of text
   | Array_length of array
   | Pushed of { array : array; value : value }
@@ -105,8 +101,6 @@ and number_form =
   | Widened of integer
   | Number_negated of number
   | Number_arithmetic of binary_operator * number * number
-  | Number_compound of { place : local; operator : binary_operator; value : number }
-  | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
   | Number_of_dynamic of dynamic
@@ -167,8 +161,16 @@ and dynamic_form =
   | Dynamic_unary of unary_operator * dynamic
   | Dynamic_binary of binary_operator * dynamic * dynamic
   | Dynamic_logical of { operator : logical_operator; left : dynamic; right : dynamic part }
+
+type write =
+  | Assigned of { place : local; value : value }
+  | Stored of { array : array; index : integer; value : value; old : old_text; trapped : trapped option; proved : proved_access option }
+  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
+  | Number_compound of { place : local; operator : binary_operator; value : number }
   | Dynamic_compound of { place : local; operator : binary_operator; value : dynamic }
-  | Dynamic_step of { place : local; step : step; fixity : fixity }
+  | Integer_step of { place : local; step : step; trapped : trapped option }
+  | Number_step of { place : local; step : step }
+  | Dynamic_step of { place : local; step : step }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -176,6 +178,7 @@ type statement =
   | Run of value part
   | Print of text part
   | Print_dynamic of dynamic part
+  | Write of { write : write part; position : Lexer.source_position }
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }
@@ -233,7 +236,6 @@ type builder = {
   mutable temporaries : temporary list;
   mutable blocks : hold list ref list;
   mutable breakables : breakable list;
-  mutable root : Ast.expression option;
   mutable returns : held option;
   mutable untyped_code : bool;
 }
@@ -547,7 +549,6 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
  fun b build e ->
   match e with
   | Name (name, Local { binding; _ }, _) -> Some (Read (local b name binding))
-  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ } -> Some (Write { place = local b name binding; value = build value })
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem b.facts.functions binding ->
       let site = listed_site b e in
       let arguments_built = passed b site.callee arguments in
@@ -558,13 +559,6 @@ and common : 'form. builder -> (Ast.expression -> 'form node) -> Ast.expression 
         (Item
            { array; index = integer b key; trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Indexed);
              proved = proved_in_span b e })
-  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } ->
-      let array = array b receiver in
-      let index = integer b key in
-      Some
-        (Store_item
-           { array; index; value = build value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
-             trapped = trapped_at b (Ast_places.expression_place e) (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b e })
   | Conditional (test_e, yes, no) ->
       let test = test b test_e in
       let yes = part b build yes and no = part b build no in
@@ -600,13 +594,6 @@ and integer_node b (e : Ast.expression) : integer =
           let l = integer b left in
           let trapped = if is_bitwise operator then None else trapped_at b ~operator place (is_integer_trap (function Trap.Overflow | Trap.Remainder -> true | _ -> false)) in
           node e (Arithmetic { operator; left = l; right = integer b right; trapped })
-      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
-          let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Compound _ -> true | _ -> false)) in
-          node e (Integer_compound { place = local b name binding; operator; value = integer b value; trapped })
-      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } ->
-          let operator : binary_operator = match step with Increment -> Add | Decrement -> Subtract in
-          let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Stepped _ -> true | _ -> false)) in
-          node e (Integer_step { place = local b name binding; step; fixity; trapped })
       | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text -> node e (Text_length (text b ~what:other_expression receiver))
       | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
           node e (Array_length (array b receiver))
@@ -667,9 +654,6 @@ and number_node b (e : Ast.expression) : number =
           let l = number b left in
           node e (Number_arithmetic (operator, l, number b right))
       | Binary _ -> refuse "a number (f64) operation" place
-      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ } ->
-          node e (Number_compound { place = local b name binding; operator; value = number b value })
-      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Number_step { place = local b name binding; step; fixity })
       | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
@@ -718,11 +702,7 @@ and boolean_node b (e : Ast.expression) : boolean =
 and text_node b (e : Ast.expression) : text =
   let facts = b.facts in
   let made =
-    match e with
-    | Assign { target = To_name (_, Local _, _); position; _ } -> refuse "a string assignment used as a value" (Some position)
-    | Assign { target = To_index _; position; _ } when not (match b.root with Some root -> root == e | None -> false) ->
-        refuse "a string assignment used as a value" (Some position)
-    | _ -> (
+    (
         match common b (text b ~what:other_expression) e with
         | Some c -> node e (Text_common c)
         | None -> (
@@ -815,9 +795,6 @@ and dynamic_node b (e : Ast.expression) : dynamic =
       | Logical (operator, left, right) ->
           let l = dynamic b left in
           node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
-      | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ } ->
-          node e (Dynamic_compound { place = local b name binding; operator; value = dynamic b value })
-      | Update { target = To_name (name, Local { binding; _ }, _); step; fixity; _ } -> node e (Dynamic_step { place = local b name binding; step; fixity })
       | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
           math_method key at;
           let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
@@ -882,6 +859,46 @@ and text_write b (e : Ast.expression) name binding : statement =
   | Assign { operator = Set; value; _ }, _ -> Text_write { place; value = text_part value; old = (if counted then Old_dropped else Old_kept); position }
   | _ -> refuse "a compound assignment to something other than an integer or a string's `+=`" (Ast_places.expression_place e)
 
+and written b (e : Ast.expression) : statement =
+  let place = Ast_places.expression_place e in
+  let position = match place with Some p -> p | None -> failwith "kava bug: a write with no place" in
+  Write { write = part b (built_write b) e; position }
+
+and built_write b (e : Ast.expression) : write =
+  let place = Ast_places.expression_place e in
+  match e, classified b e with
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; _ }, _ -> Assigned { place = local b name binding; value = value_at b e value }
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ }, _ ->
+      let array = array b receiver in
+      let index = integer b key in
+      Stored
+        { array; index; value = value_at b e value; old = (if is_text_array b receiver then Old_dropped else Old_kept);
+          trapped = trapped_at b place (fun op -> op = Trap.Item_trap Trap.Stored); proved = proved_in_span b e }
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Integer_class ->
+      let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Compound _ -> true | _ -> false)) in
+      Integer_compound { place = local b name binding; operator; value = integer b value; trapped }
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; _ }, Some Number_class ->
+      Number_compound { place = local b name binding; operator; value = number b value }
+  | Assign { target = To_name (name, Local { binding; _ }, _); operator = Combine operator; value; _ }, Some Dynamic_class ->
+      Dynamic_compound { place = local b name binding; operator; value = dynamic b value }
+  | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Integer_class ->
+      let operator : binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+      let trapped = trapped_at b ~operator place (is_integer_trap (function Trap.Stepped _ -> true | _ -> false)) in
+      Integer_step { place = local b name binding; step; trapped }
+  | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Number_class -> Number_step { place = local b name binding; step }
+  | Update { target = To_name (name, Local { binding; _ }, _); step; _ }, Some Dynamic_class -> Dynamic_step { place = local b name binding; step }
+  | _ -> unbuilt e
+
+and value_at b (e : Ast.expression) (v : Ast.expression) : value =
+  match classified b e with
+  | Some Integer_class -> Integer (integer b v)
+  | Some Number_class -> Number (number b v)
+  | Some Boolean_class -> Boolean (boolean b v)
+  | Some Text_class -> Text (text b ~what:other_expression v)
+  | Some (Array_class _) -> Array (array b v)
+  | Some Dynamic_class -> Dynamic (dynamic b v)
+  | Some Effect_class | None -> unbuilt e
+
 and text_piece_part b (e : Ast.expression) =
   let outer = b.temporaries in
   b.temporaries <- [];
@@ -906,9 +923,8 @@ and statement b (s : Ast.statement) : statement list =
   | Expression (Call { callee; arguments = [ Single printed ]; _ }) when is_print_line callee -> [ Print (part b (text b ~what:"print_line of a value other than a string") printed) ]
   | Expression (Call { callee; position; _ }) when is_print_line callee -> refuse "print_line of other than one string" (Some position)
   | Expression (Assign { target = To_name (name, Local { binding; _ }, _); _ } as e) when is_text_binding b binding -> [ text_write b e name binding ]
-  | Expression e ->
-      b.root <- Some e;
-      [ Run (part b (value b) e) ]
+  | Expression ((Assign _ | Update _) as e) -> [ written b e ]
+  | Expression e -> [ Run (part b (value b) e) ]
   | Declare ((Let | Const), declarators) ->
       Long_lists.concat_map
         (fun (d : Ast.declarator) ->
@@ -1094,8 +1110,8 @@ let counted_nodes (p : program) : (counted * key * key) list =
     match e.form with
     | Boxed v -> value v
     | Dynamic_common c -> common dynamic c
-    | Undefined_value | Null_value | Dynamic_step _ -> ()
-    | Dynamic_unary (_, x) | Dynamic_compound { value = x; _ } -> dynamic x
+    | Undefined_value | Null_value -> ()
+    | Dynamic_unary (_, x) -> dynamic x
     | Dynamic_binary (_, l, r) ->
         dynamic l;
         dynamic r
@@ -1106,15 +1122,10 @@ let counted_nodes (p : program) : (counted * key * key) list =
    fun visit c ->
     match c with
     | Read _ -> ()
-    | Write { value; _ } -> visit value
     | Call { arguments; _ } -> List.iter value arguments
     | Item { array = a; index } ->
         array a;
         integer index
-    | Store_item { array = a; index; value; _ } ->
-        array a;
-        integer index;
-        visit value
     | Conditional { test; arms = Selectable (y, n) } ->
         boolean test;
         visit y;
@@ -1125,9 +1136,9 @@ let counted_nodes (p : program) : (counted * key * key) list =
         visit n.run
   and integer (e : integer) =
     match e.form with
-    | Integer_constant _ | Integer_step _ -> ()
+    | Integer_constant _ -> ()
     | Integer_common c -> common integer c
-    | Negated { value = x; _ } | Bit_not x | Integer_compound { value = x; _ } | Wrapped { value = x; _ } -> integer x
+    | Negated { value = x; _ } | Bit_not x | Wrapped { value = x; _ } -> integer x
     | Arithmetic { left = l; right = r; _ } | Divided { left = l; right = r; _ } ->
         integer l;
         integer r
@@ -1141,10 +1152,10 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Integer_math { arguments; _ } -> List.iter integer arguments
   and number (e : number) =
     match e.form with
-    | Number_constant _ | Number_step _ -> ()
+    | Number_constant _ -> ()
     | Number_common c -> common number c
     | Widened x -> integer x
-    | Number_negated x | Number_compound { value = x; _ } | To_number { value = x; _ } -> number x
+    | Number_negated x | To_number { value = x; _ } -> number x
     | Number_arithmetic (_, l, r) ->
         number l;
         number r
@@ -1216,6 +1227,7 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Run p | Declare { value = p; _ } -> value p.run
     | Print p | Text_write { value = p; _ } -> text p.run
     | Print_dynamic p -> dynamic p.run
+    | Write { write = p; _ } -> write p.run
     | Text_append { right; _ } -> piece right
     | If { test; yes; no; _ } ->
         boolean test.run;
@@ -1246,6 +1258,17 @@ let counted_nodes (p : program) : (counted * key * key) list =
     | Scope b -> block b
     | Leave _ -> ()
     | Return { value = v; _ } -> Option.iter (fun (p : value part) -> value p.run) v
+  and write (w : write) =
+    match w with
+    | Assigned { value = v; _ } -> value v
+    | Stored { array = a; index; value = v; _ } ->
+        array a;
+        integer index;
+        value v
+    | Integer_compound { value = x; _ } -> integer x
+    | Number_compound { value = x; _ } -> number x
+    | Dynamic_compound { value = x; _ } -> dynamic x
+    | Integer_step _ | Number_step _ | Dynamic_step _ -> ()
   and block (b : block) = List.iter statement b.statements in
   List.iter (fun (f : function_body) -> block f.body) p.functions;
   block p.entry;
@@ -1259,7 +1282,7 @@ module Key_table = Program_facts.Node_table
 
 let rec source_writes (e : Ast.expression) : bool =
   match e with
-  | Assign _ | Update _ | Call _ -> true
+  | Call _ -> true
   | Unary { operand; _ } -> source_writes operand
   | Binary { left; right; _ } -> source_writes left || source_writes right
   | Logical (_, a, c) -> source_writes a || source_writes c
@@ -1333,7 +1356,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (counts : St
     let graph = Call_graph.of_program facts read.compilers_tree in
     let funcs = Program_facts.Binding_table.create 16 in
     List.iteri (fun i ((binding, _) as top) -> Program_facts.Binding_table.replace funcs binding (func_record graph i top)) (top_functions facts);
-    let b = { facts; funcs; graph; sites = Program_facts.Node_table.create 64; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; root = None; returns = None; untyped_code = false } in
+    let b = { facts; funcs; graph; sites = Program_facts.Node_table.create 64; locals = Program_facts.Binding_table.create 64; counts; census; next = 0; spans = 0; span_accesses = []; temporaries = []; blocks = []; breakables = []; returns = None; untyped_code = false } in
     let functions = Long_lists.map (function_body b) (top_functions facts) in
     let entry_calls = call_sites b read.compilers_tree.statements in
     opened b;

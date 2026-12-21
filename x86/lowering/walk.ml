@@ -407,41 +407,40 @@ and boxed ctx (v : Counted_tree.value) : Ir.integer =
   | Array _ -> refuse "an array as a dynamic value (column 3)" ctx.place
   | Effect _ -> refuse "a value of a function with no result" ctx.place
 
+and dynamic_int32 ctx w =
+  match Ir.call ctx.ir Wrap_i32.name [ Double_register (dynamic_number ctx w) ] ~result:(Some Integer_class) with
+  | Some (Integer_register r) -> r
+  | _ -> kava_bug "rt.wrap_i32 with no integer"
+
+and dynamic_as_number ctx (i : Ir.integer) = Ir.double_bits ctx.ir (Ir.double_of_integer ctx.ir i)
+
+and dynamic_operated ctx at (operator : binary_operator) a b =
+  match bitwise_operation operator with
+  | Some op ->
+      let x = dynamic_int32 ctx a in
+      dynamic_as_number ctx (Ir.bitwise ctx.ir op x (Register (dynamic_int32 ctx b)))
+  | None -> (
+      let name =
+        match operator with
+        | Add -> Dynamic_runtime.add_name
+        | Subtract -> Dynamic_runtime.arithmetic_name Double_subtract
+        | Multiply -> Dynamic_runtime.arithmetic_name Double_multiply
+        | Divide -> Dynamic_runtime.arithmetic_name Double_divide
+        | Remainder -> Dynamic_runtime.remainder_name
+        | _ -> refuse "a dynamic operator other than + - * / % and the bitwise ones (a power of numbers is math_pow)" (Some at)
+      in
+      match dynamic_called ctx name [ Integer_register a; Integer_register b ] Integer_class with Integer_register w -> w | _ -> kava_bug (name ^ "'s class"))
+
 and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
   placed ctx d;
   let ir = ctx.ir in
-  let int32 w =
-    match Ir.call ir Wrap_i32.name [ Double_register (dynamic_number ctx w) ] ~result:(Some Integer_class) with
-    | Some (Integer_register r) -> r
-    | _ -> kava_bug "rt.wrap_i32 with no integer"
-  in
-  let as_number (i : Ir.integer) = Ir.double_bits ir (Ir.double_of_integer ir i) in
-  let operated (operator : binary_operator) a b =
-    match bitwise_operation operator with
-    | Some op ->
-        let x = int32 a in
-        as_number (Ir.bitwise ir op x (Register (int32 b)))
-    | None ->
-    let name =
-      match operator with
-      | Add -> Dynamic_runtime.add_name
-      | Subtract -> Dynamic_runtime.arithmetic_name Double_subtract
-      | Multiply -> Dynamic_runtime.arithmetic_name Double_multiply
-      | Divide -> Dynamic_runtime.arithmetic_name Double_divide
-      | Remainder -> Dynamic_runtime.remainder_name
-      | _ -> refuse "a dynamic operator other than + - * / % and the bitwise ones (a power of numbers is math_pow)" (Some (node_place d))
-    in
-    match dynamic_called ctx name [ Integer_register a; Integer_register b ] Integer_class with Integer_register w -> w | _ -> kava_bug (name ^ "'s class")
-  in
+  let int32 w = dynamic_int32 ctx w in
+  let as_number i = dynamic_as_number ctx i in
+  let operated operator a b = dynamic_operated ctx (node_place d) operator a b in
   match d.form with
   | Boxed v -> boxed ctx v
   | Dynamic_common (Read { local = local_id; _ }) ->
       let w = as_integer ctx (read ctx Integers local_id (node_place d)) in
-      word_shared ctx w;
-      w
-  | Dynamic_common (Write { place = { local = local_id; _ }; value }) ->
-      let w = dynamic ctx value in
-      replaced ctx local_id w (node_place d);
       word_shared ctx w;
       w
   | Dynamic_common c -> as_integer ctx (common ctx d Integers (fun ctx x -> Int (dynamic ctx x)) c)
@@ -479,22 +478,6 @@ and dynamic ctx (d : Counted_tree.dynamic) : Ir.integer =
       Ir.move ir result (parted ctx dynamic right);
       place ctx after;
       result
-  | Dynamic_compound { place = { local = local_id; _ }; operator; value } ->
-      let current = as_integer ctx (kept ctx Integers (read ctx Integers local_id (node_place d)) ~later:(Counted_tree.writes value)) in
-      word_shared ctx current;
-      let v = dynamic ctx value in
-      let w = operated operator current v in
-      word_dropped ctx current;
-      word_dropped ctx v;
-      replaced ctx local_id w (node_place d);
-      word_shared ctx w;
-      w
-  | Dynamic_step { place = { local = local_id; _ }; step; fixity } -> (
-      let n = dynamic_number ctx (as_integer ctx (read ctx Integers local_id (node_place d))) in
-      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
-      let stepped = Dynamic_runtime.box_number ir (Ir.double_arithmetic ir op n (Ir.double_constant ir 1.0)) in
-      replaced ctx local_id stepped (node_place d);
-      match fixity with Postfix -> Dynamic_runtime.box_number ir n | Prefix -> stepped)
 
 and discarded ctx (v : Counted_tree.value) =
   match v with Effect e -> effect_call ctx e | Dynamic e -> word_dropped ctx (dynamic ctx e) | v -> ignore (value ctx v)
@@ -519,10 +502,6 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
  fun ctx e l lower c ->
   match c with
   | Read { local = local_id; _ } -> read ctx l local_id (node_place e)
-  | Write { place = { local = local_id; _ }; value } ->
-      let v = lower ctx value in
-      stored ctx l local_id v (node_place e);
-      v
   | Call { site; arguments; passing } -> (
       match call ctx e site arguments passing with Some r -> of_value l (of_register r) | None -> kava_bug "a call with no result read as a value")
   | Item { array = a; index; proved = Some access; _ } when fast_items ctx access <> None ->
@@ -535,28 +514,6 @@ and common : 'form 'r. context -> 'form Counted_tree.node -> 'r lowering -> (con
       let i = as_integer ctx (integer ctx index) in
       item_checked ctx trapped ~stored:false r i;
       of_value l (of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir r) i layout))
-  | Store_item { array = a; index; value; old; proved = Some access; _ } when fast_items ctx access <> None ->
-      let layout, c = array_layout a in
-      let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.writes value)) in
-      let r = value_register ctx c (Value (l, lower ctx value)) in
-      item_stored ctx ~is_text:(old = Old_dropped) (Option.get (fast_items ctx access)) i r layout;
-      of_value l (of_register r)
-  | Store_item { array = a; index; value; old; trapped } ->
-      let layout, c = array_layout a in
-      let items = kept ctx References (array ctx a) ~later:(Counted_tree.writes index || Counted_tree.writes value) in
-      let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.writes value)) in
-      let r = value_register ctx c (Value (l, lower ctx value)) in
-      item_checked ctx trapped ~stored:true items i;
-      let at_length = Ir.compare ctx.ir Equal i (Register (Ir.array_length ctx.ir items)) in
-      let push_label = Ir.new_label ctx.ir and store_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
-      Ir.terminate ctx.ir (Branch (at_length, push_label, store_label));
-      Ir.place ctx.ir push_label ~depth:ctx.depth;
-      Ir.array_push ctx.ir items r layout;
-      Ir.terminate ctx.ir (Jump done_label);
-      Ir.place ctx.ir store_label ~depth:ctx.depth;
-      item_stored ctx ~is_text:(old = Old_dropped) (Ir.items_address ctx.ir items) i r layout;
-      place ctx done_label;
-      of_value l (of_register r)
   | Conditional { test; arms } -> conditional ctx l lower test arms
 
 and call : 'form. context -> 'form Counted_tree.node -> Counted_tree.call_site -> Counted_tree.value list -> Counted_tree.passing list -> Ir.register option =
@@ -609,19 +566,6 @@ and integer ctx (e : Counted_tree.integer) : whole =
       let a = kept ctx Integers (integer ctx left) ~later:(Counted_tree.writes right) in
       let b = integer ctx right in
       integer_operation ctx operator a b (node_place e) trapped
-  | Integer_compound { place = { local = local_id; _ }; operator; value; trapped } ->
-      let current = kept ctx Integers (read ctx Integers local_id (node_place e)) ~later:(Counted_tree.writes value) in
-      let v = integer ctx value in
-      let result = integer_operation ?into:(integer_variable ctx local_id) ctx operator current v (node_place e) trapped in
-      stored ctx Integers local_id result (node_place e);
-      result
-  | Integer_step { place = { local = local_id; _ }; step; fixity; trapped } ->
-      let current = read ctx Integers local_id (node_place e) in
-      let before = match fixity with Postfix -> Some (copied ctx Integers current) | Prefix -> None in
-      let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let after = integer_operation ?into:(integer_variable ctx local_id) ctx operator current (Known 1L) (node_place e) trapped in
-      stored ctx Integers local_id after (node_place e);
-      (match before with Some b -> b | None -> after)
   | Text_length t -> Int (Ir.text_length ctx.ir (text ctx t))
   | Array_length a ->
       ignore (array_layout a);
@@ -685,19 +629,6 @@ and number ctx (e : Counted_tree.number) : Ir.double =
       let a = kept ctx Doubles (number ctx left) ~later:(Counted_tree.writes right) in
       let b = number ctx right in
       Ir.double_arithmetic ctx.ir (double_operation operator) a b
-  | Number_compound { place = { local = local_id; _ }; operator; value } ->
-      let current = kept ctx Doubles (read ctx Doubles local_id (node_place e)) ~later:(Counted_tree.writes value) in
-      let v = number ctx value in
-      let result = match operator with Remainder -> Ir.double_remainder ctx.ir current v | _ -> Ir.double_arithmetic ctx.ir (double_operation operator) current v in
-      stored ctx Doubles local_id result (node_place e);
-      result
-  | Number_step { place = { local = local_id; _ }; step; fixity } ->
-      let current = read ctx Doubles local_id (node_place e) in
-      let before = match fixity with Postfix -> Some (copied ctx Doubles current) | Prefix -> None in
-      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
-      let after = Ir.double_arithmetic ctx.ir op current (Ir.double_constant ctx.ir 1.0) in
-      stored ctx Doubles local_id after (node_place e);
-      (match before with Some b -> b | None -> after)
   | To_number { value = a; trapped; _ } ->
       (match trapped with
        | Some { trap; _ } -> Trap_census.kept ctx.census trap
@@ -1105,14 +1036,63 @@ and declared ctx (declared_local : Counted_tree.local) (initial : Counted_tree.v
       | None -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them" (Some position)
 
 and effect ctx (p : Counted_tree.value Counted_tree.part) =
-  let run : Counted_tree.value =
-    match p.run with
-    | Integer ({ form = Integer_step s; _ } as e) -> Integer { e with form = Integer_step { s with fixity = Prefix } }
-    | Number ({ form = Number_step s; _ } as e) -> Number { e with form = Number_step { s with fixity = Prefix } }
-    | v -> v
-  in
-  discarded ctx run;
+  discarded ctx p.run;
   temporaries_dropped ctx p.then_dropped
+
+and written ctx (w : Counted_tree.write) position =
+  ctx.place <- Some position;
+  match w with
+  | Assigned { place = { local = local_id; _ }; value = Dynamic d } -> replaced ctx local_id (dynamic ctx d) position
+  | Assigned { place = { local = local_id; _ }; value = v } -> ( match value ctx v with Value (l, x) -> stored ctx l local_id x position)
+  | Stored { array = a; index; value = v; old; proved = Some access; _ } when fast_items ctx access <> None ->
+      let layout, c = array_layout a in
+      let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.value_writes v)) in
+      let r = value_register ctx c (value ctx v) in
+      item_stored ctx ~is_text:(old = Old_dropped) (Option.get (fast_items ctx access)) i r layout
+  | Stored { array = a; index; value = v; old; trapped; _ } ->
+      let layout, c = array_layout a in
+      let items = kept ctx References (array ctx a) ~later:(Counted_tree.writes index || Counted_tree.value_writes v) in
+      let i = as_integer ctx (kept ctx Integers (integer ctx index) ~later:(Counted_tree.value_writes v)) in
+      let r = value_register ctx c (value ctx v) in
+      item_checked ctx trapped ~stored:true items i;
+      let at_length = Ir.compare ctx.ir Equal i (Register (Ir.array_length ctx.ir items)) in
+      let push_label = Ir.new_label ctx.ir and store_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
+      Ir.terminate ctx.ir (Branch (at_length, push_label, store_label));
+      Ir.place ctx.ir push_label ~depth:ctx.depth;
+      Ir.array_push ctx.ir items r layout;
+      Ir.terminate ctx.ir (Jump done_label);
+      Ir.place ctx.ir store_label ~depth:ctx.depth;
+      item_stored ctx ~is_text:(old = Old_dropped) (Ir.items_address ctx.ir items) i r layout;
+      place ctx done_label
+  | Integer_compound { place = { local = local_id; _ }; operator; value = x; trapped } ->
+      let current = kept ctx Integers (read ctx Integers local_id position) ~later:(Counted_tree.writes x) in
+      let v = integer ctx x in
+      stored ctx Integers local_id (integer_operation ?into:(integer_variable ctx local_id) ctx operator current v position trapped) position
+  | Integer_step { place = { local = local_id; _ }; step; trapped } ->
+      let current = read ctx Integers local_id position in
+      let operator = match step with Increment -> Add | Decrement -> Subtract in
+      stored ctx Integers local_id (integer_operation ?into:(integer_variable ctx local_id) ctx operator current (Known 1L) position trapped) position
+  | Number_compound { place = { local = local_id; _ }; operator; value = x } ->
+      let current = kept ctx Doubles (read ctx Doubles local_id position) ~later:(Counted_tree.writes x) in
+      let v = number ctx x in
+      let result = match operator with Remainder -> Ir.double_remainder ctx.ir current v | _ -> Ir.double_arithmetic ctx.ir (double_operation operator) current v in
+      stored ctx Doubles local_id result position
+  | Number_step { place = { local = local_id; _ }; step } ->
+      let current = read ctx Doubles local_id position in
+      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
+      stored ctx Doubles local_id (Ir.double_arithmetic ctx.ir op current (Ir.double_constant ctx.ir 1.0)) position
+  | Dynamic_compound { place = { local = local_id; _ }; operator; value = x } ->
+      let current = as_integer ctx (kept ctx Integers (read ctx Integers local_id position) ~later:(Counted_tree.writes x)) in
+      word_shared ctx current;
+      let v = dynamic ctx x in
+      let w = dynamic_operated ctx position operator current v in
+      word_dropped ctx current;
+      word_dropped ctx v;
+      replaced ctx local_id w position
+  | Dynamic_step { place = { local = local_id; _ }; step } ->
+      let n = dynamic_number ctx (as_integer ctx (read ctx Integers local_id position)) in
+      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
+      replaced ctx local_id (Dynamic_runtime.box_number ctx.ir (Ir.double_arithmetic ctx.ir op n (Ir.double_constant ctx.ir 1.0))) position
 
 and loop_at ctx index : loop =
   match List.filteri (fun i _ -> i = index) ctx.loops with l :: _ -> l | [] -> kava_bug "an exit past every loop"
@@ -1138,6 +1118,9 @@ and statement ctx (s : Counted_tree.statement) =
       word_dropped ctx w;
       temporaries_dropped ctx p.then_dropped
   | Run p -> effect ctx p
+  | Write { write = p; position } ->
+      written ctx p.run position;
+      temporaries_dropped ctx p.then_dropped
   | Declare { local; value; held; position } -> declared ctx local value held position
   | Text_write { place = { local = local_id; _ }; value; old; position } -> stored ~old_dropped:(old = Old_dropped) ctx References local_id (parted ctx text value) position
   | Text_append { place = { local = local_id; _ }; right; then_dropped; append = In_place; position } ->
@@ -1156,7 +1139,7 @@ and statement ctx (s : Counted_tree.statement) =
       temporaries_dropped ctx then_dropped
   | If { test; yes; no; _ } -> (
       match yes, no.statements with
-      | { statements = [ Run { run = Integer { form = Integer_step { place = { local = local_id; _ }; step; trapped; _ }; position = Some position; _ }; then_dropped = [] } ]; holds = [] }, []
+      | { statements = [ Write { write = { run = Integer_step { place = { local = local_id; _ }; step; trapped }; then_dropped = [] }; position } ]; holds = [] }, []
         when Hashtbl.mem ctx.locals (local_id) ->
           let c = Ir.integer_of_boolean ctx.ir (parted ctx boolean test) in
           let current = read ctx Integers local_id position in

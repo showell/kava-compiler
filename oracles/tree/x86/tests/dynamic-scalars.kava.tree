@@ -52,8 +52,8 @@
 (function counted(dynamic): dynamic size 14 parameters (a#8:dynamic) held [a#8:dynamic h11]
   (body holds [h12 h11]
     (declare n:dynamic held h12 (read:dyn a#8:dynamic))
-    (run (compound:dyn += n:dynamic (boxed 2)))
-    (run (step:dyn x++ n:dynamic))
+    (write@26:3 (compound:dyn += n:dynamic (boxed 2)))
+    (write@27:3 (step:dyn ++ n:dynamic))
     (return releases [h12 h11]
       (*:dyn (read:dyn n:dynamic) (boxed (math:num floor (to-number:dyn (read:dyn a#8:dynamic))))))
     (return releases [h12 h11] undefined)))
@@ -122,9 +122,9 @@
 (function compounded(dynamic, dynamic): dynamic size 13 parameters (a#18:dynamic b#19:dynamic) held [a#18:dynamic h23, b#19:dynamic h24]
   (body holds [h25 h24 h23]
     (declare c#20:dynamic held h25 (read:dyn a#18:dynamic))
-    (run (compound:dyn |= c#20:dynamic (read:dyn b#19:dynamic)))
-    (run (compound:dyn <<= c#20:dynamic (boxed 1)))
-    (run (compound:dyn >>>= c#20:dynamic (boxed 0)))
+    (write@54:3 (compound:dyn |= c#20:dynamic (read:dyn b#19:dynamic)))
+    (write@55:3 (compound:dyn <<= c#20:dynamic (boxed 1)))
+    (write@56:3 (compound:dyn >>>= c#20:dynamic (boxed 0)))
     (return releases [h25 h24 h23] (read:dyn c#20:dynamic))
     (return releases [h25 h24 h23] undefined)))
 (function main(dynamic): void size 168 parameters (z:dynamic) held [z:dynamic h26]

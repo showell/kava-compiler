@@ -18,22 +18,31 @@
               (item:bool checked span1 (read:array boolean a:boolean[]) (read:int k#5:i64))))
           (if
             (read:bool on:boolean)
-            (then holds [] (run (step x++ seen:i64 checked)))
+            (then holds [] (write@18:13 (step ++ seen:i64 checked)))
             (else holds [])))
-        (update (run (step x++ k#5:i64 safe)))
+        (update (write@16:32 (step ++ k#5:i64 safe)))
         no-test-after))
     (return releases [] (read:int seen:i64))))
 (function ends(): void size 42 parameters () held []
   (body holds []
     (declare no:boolean false)
     (declare x:i64 9007199254740991)
-    (if (read:bool no:boolean) (then holds [] (run (step x++ x:i64 checked))) (else holds []))
+    (if
+      (read:bool no:boolean)
+      (then holds [] (write@26:11 (step ++ x:i64 checked)))
+      (else holds []))
     (declare y:i64 (negated 9007199254740991))
-    (if (read:bool no:boolean) (then holds [] (run (step x-- y:i64 checked))) (else holds []))
+    (if
+      (read:bool no:boolean)
+      (then holds [] (write@28:11 (step -- y:i64 checked)))
+      (else holds []))
     (declare w:i32 2147483647)
-    (if (read:bool no:boolean) (then holds [] (run (step x++ w:i32 checked))) (else holds []))
+    (if
+      (read:bool no:boolean)
+      (then holds [] (write@30:11 (step ++ w:i32 checked)))
+      (else holds []))
     (declare z:number (negated:num 0))
-    (if (read:bool no:boolean) (then holds [] (run (step:num x++ z:number))) (else holds []))
+    (if (read:bool no:boolean) (then holds [] (write@32:11 (step:num ++ z:number))) (else holds []))
     (print
       (then-drop [t1]
         (counted no-share until-statement-end t1
@@ -48,12 +57,12 @@
             ""))))))
 (function bump(): boolean size 7 parameters () held []
   (body holds []
-    (run (write:int count:i64 (+ checked (read:int count:i64) 1)))
+    (write@37:28 (assign count:i64 (+ checked (read:int count:i64) 1)))
     (return releases [] true)))
 (function stepped(boolean, i64): i64 size 9 parameters (c:boolean n:i64) held []
   (body holds []
     (declare m:i64 (read:int n:i64))
-    (if (read:bool c:boolean) (then holds [] (run (step x++ m:i64 checked))) (else holds []))
+    (if (read:bool c:boolean) (then holds [] (write@42:10 (step ++ m:i64 checked))) (else holds []))
     (return releases [] (read:int m:i64))))
 (entry size 194 holds []
   (declare flags#16:boolean[] (literal:array boolean true false true))
@@ -106,7 +115,7 @@
       (body holds []
         (run
           (pushed (read:array boolean grown:boolean[]) (===:int (% safe (read:int k#19:i64) 3) 0))))
-      (update (run (step x++ k#19:i64 safe)))
+      (update (write@13:30 (step ++ k#19:i64 safe)))
       no-test-after))
   (print
     (then-drop [t3]
@@ -116,7 +125,7 @@
           ""))))
   (run (call:effect ends))
   (declare count:i64 0)
-  (if (call:bool bump) (then holds [] (run (step x++ count:i64 checked))) (else holds []))
+  (if (call:bool bump) (then holds [] (write@38:13 (step ++ count:i64 checked))) (else holds []))
   (print
     (then-drop [t4]
       (counted no-share until-statement-end t4 (template "" (of-int (read:int count:i64)) ""))))

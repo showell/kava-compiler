@@ -10,7 +10,7 @@
             (pushed
               (read:array i64 out:i64[])
               (- checked (* checked (read:int i#2:i64) (read:int i#2:i64)) 7))))
-        (update (run (step x++ i#2:i64 safe)))
+        (update (write@11:31 (step ++ i#2:i64 safe)))
         no-test-after))
     (return releases [] (read:array i64 out:i64[]))))
 (function total(i64[]): i64 size 11 parameters (xs#3:i64[]) held []
@@ -18,19 +18,19 @@
     (declare sum:i64 0)
     (items x:i64 labels []
       (read:array i64 xs#3:i64[])
-      (body holds [] (run (write:int sum:i64 (+ checked (read:int sum:i64) (read:int x:i64))))))
+      (body holds [] (write@16:23 (assign sum:i64 (+ checked (read:int sum:i64) (read:int x:i64))))))
     (return releases [] (read:int sum:i64))))
 (function swapEnds(i64[]): void size 21 parameters (xs#6:i64[]) held []
   (body holds []
     (declare last:i64 (- safe (array-length (read:array i64 xs#6:i64[])) 1))
     (declare first:i64 (item:int checked (read:array i64 xs#6:i64[]) 0))
-    (run
-      (store-item:int old-kept checked
+    (write@22:3
+      (store-item old-kept checked
         (read:array i64 xs#6:i64[])
         0
         (item:int checked (read:array i64 xs#6:i64[]) (read:int last:i64))))
-    (run
-      (store-item:int old-kept checked
+    (write@23:3
+      (store-item old-kept checked
         (read:array i64 xs#6:i64[])
         (read:int last:i64)
         (read:int first:i64)))))
@@ -74,7 +74,7 @@
             " "
             (of-int (item:int checked (read:array i64 grown:i64[]) 39))
             ""))))
-    (run (store-item:int old-kept checked (read:array i64 grown:i64[]) 40 5))
+    (write@32:3 (store-item old-kept checked (read:array i64 grown:i64[]) 40 5))
     (print
       (then-drop [t4]
         (counted no-share until-statement-end t4
@@ -89,19 +89,19 @@
       (loop labels [] span1 i#12:i64 < grown:i64[].length [grown:i64[]]
         (test-first (<:int (read:int i#12:i64) (array-length (read:array i64 grown:i64[]))))
         (body holds []
-          (run
-            (write:int counted:i64
+          (write@35:47
+            (assign counted:i64
               (+ checked
                 (read:int counted:i64)
                 (% safe (item:int checked span1 (read:array i64 grown:i64[]) (read:int i#12:i64)) 7)))))
-        (update (run (step x++ i#12:i64 safe)))
+        (update (write@35:42 (step ++ i#12:i64 safe)))
         no-test-after))
     (print
       (then-drop [t5]
         (counted no-share until-statement-end t5 (template "" (of-int (read:int counted:i64)) ""))))
     (declare small:i64[] (literal:array i64 3 (negated 4)))
-    (run
-      (store-item:int old-kept checked
+    (write@38:3
+      (store-item old-kept checked
         (read:array i64 small:i64[])
         1
         (* checked (item:int checked (read:array i64 small:i64[]) 0) 10)))

@@ -7,7 +7,7 @@
           (equal-to 0)
           (body holds []
             (declare x:i64 10)
-            (run (write:int x:i64 (+ checked (read:int x:i64) 1)))
+            (write@10:7 (assign x:i64 (+ checked (read:int x:i64) 1)))
             (return releases [] (read:int x:i64))))
         (case
           (equal-to 1)

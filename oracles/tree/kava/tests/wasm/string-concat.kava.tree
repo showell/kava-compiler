@@ -7,7 +7,7 @@
       (body holds []
         (text-write s:string old-dropped@5:3
           (joined (read:text s:string) (of-int (read:int i#1:i32)))))
-      (update (run (step x++ i#1:i32 safe)))
+      (update (write@4:30 (step ++ i#1:i32 safe)))
       no-test-after))
   (print (read:text s:string))
   (declare t:string held h2 "x")
@@ -16,7 +16,7 @@
     (loop labels []
       (test-first (<:int (read:int i#3:i32) 200))
       (body holds [] (text-append t:string in-place then-drop []@10:3 "ab"))
-      (update (run (step x++ i#3:i32 safe)))
+      (update (write@9:31 (step ++ i#3:i32 safe)))
       no-test-after))
   (print
     (then-drop [t3]
@@ -30,7 +30,7 @@
       (text-append u:string joined old-unheld old-dropped then-drop []@16:3
         (of-num (*:num (to-number@16:8 kept (widened (read:int n:i32))) 1.5)))
       (text-append u:string in-place then-drop []@17:3 ",")
-      (run (step x++ n:i32 checked)))
+      (write@18:3 (step ++ n:i32 checked)))
     (update)
     no-test-after)
   (print (read:text u:string))

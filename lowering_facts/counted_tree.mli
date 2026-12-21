@@ -72,10 +72,8 @@ and value = Integer of integer | Number of number | Boolean of boolean | Text of
 
 and 'form common =
   | Read of local
-  | Write of { place : local; value : 'form node }
   | Call of { site : call_site; arguments : value list; passing : passing list }
   | Item of { array : array; index : integer; trapped : trapped option; proved : proved_access option }
-  | Store_item of { array : array; index : integer; value : 'form node; old : old_text; trapped : trapped option; proved : proved_access option }
   | Conditional of { test : boolean; arms : 'form arms }
 
 and 'form arms = Selectable of 'form node * 'form node | Branched of 'form node part * 'form node part
@@ -86,8 +84,6 @@ and integer_form =
   | Negated of { value : integer; trapped : trapped option }
   | Bit_not of integer
   | Arithmetic of { operator : binary_operator; left : integer; right : integer; trapped : trapped option }
-  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
-  | Integer_step of { place : local; step : step; fixity : fixity; trapped : trapped option }
   | Text_length of text
   | Array_length of array
   | Pushed of { array : array; value : value }
@@ -105,8 +101,6 @@ and number_form =
   | Widened of integer
   | Number_negated of number
   | Number_arithmetic of binary_operator * number * number
-  | Number_compound of { place : local; operator : binary_operator; value : number }
-  | Number_step of { place : local; step : step; fixity : fixity }
   | To_number of { value : number; at : Lexer.source_position; trapped : trapped option }
   | Text_read of text
   | Number_of_dynamic of dynamic
@@ -167,8 +161,16 @@ and dynamic_form =
   | Dynamic_unary of unary_operator * dynamic
   | Dynamic_binary of binary_operator * dynamic * dynamic
   | Dynamic_logical of { operator : logical_operator; left : dynamic; right : dynamic part }
+
+type write =
+  | Assigned of { place : local; value : value }
+  | Stored of { array : array; index : integer; value : value; old : old_text; trapped : trapped option; proved : proved_access option }
+  | Integer_compound of { place : local; operator : binary_operator; value : integer; trapped : trapped option }
+  | Number_compound of { place : local; operator : binary_operator; value : number }
   | Dynamic_compound of { place : local; operator : binary_operator; value : dynamic }
-  | Dynamic_step of { place : local; step : step; fixity : fixity }
+  | Integer_step of { place : local; step : step; trapped : trapped option }
+  | Number_step of { place : local; step : step }
+  | Dynamic_step of { place : local; step : step }
 
 type 'form case_test = Equal_to of 'form node part | Never_equal_to of value part
 
@@ -176,6 +178,7 @@ type statement =
   | Run of value part
   | Print of text part
   | Print_dynamic of dynamic part
+  | Write of { write : write part; position : Lexer.source_position }
   | Declare of { local : local; value : value part; held : hold option; position : Lexer.source_position }
   | Text_write of { place : local; value : text part; old : old_text; position : Lexer.source_position }
   | Text_append of { place : local; right : piece; then_dropped : temporary list; append : append; position : Lexer.source_position }

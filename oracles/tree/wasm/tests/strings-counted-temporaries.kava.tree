@@ -22,7 +22,7 @@
                   (counted no-share until-statement-end t2
                     (call:text word loops 1 passing [aliasable] (read:int i#3:i64))))
                 2))
-            (then holds [] (run (write:int total:i64 (+ checked (read:int total:i64) 1))))
+            (then holds [] (write@13:29 (assign total:i64 (+ checked (read:int total:i64) 1))))
             (else holds []))
           (declare j:i64 0)
           (loop labels []
@@ -33,7 +33,7 @@
                     (counted no-share until-statement-end t3
                       (call:text word loops 2 passing [aliasable] (read:int j:i64))))
                   3)))
-            (body holds [] (run (write:int j:i64 (+ checked (read:int j:i64) 1))))
+            (body holds [] (write@15:32 (assign j:i64 (+ checked (read:int j:i64) 1))))
             (update)
             no-test-after)
           (scope holds [h4]
@@ -43,25 +43,25 @@
               (case
                 (equal-to "w0")
                 (body holds []
-                  (run (write:int total:i64 (+ checked (read:int total:i64) 1)))
+                  (write@18:9 (assign total:i64 (+ checked (read:int total:i64) 1)))
                   (break 0 releases [])))
               (case
                 (equal-to "w1")
                 (body holds []
-                  (run (write:int total:i64 (+ checked (read:int total:i64) 2)))
+                  (write@21:9 (assign total:i64 (+ checked (read:int total:i64) 2)))
                   (break 0 releases [])))
               (case
                 default
-                (body holds [] (run (write:int total:i64 (+ checked (read:int total:i64) 3)))))))
-          (run
-            (write:int total:i64
+                (body holds [] (write@24:9 (assign total:i64 (+ checked (read:int total:i64) 3)))))))
+          (write@26:5
+            (assign total:i64
               (+ checked
                 (+ checked (read:int total:i64) (read:int j:i64))
                 (call:int size loops 1 passing [aliasable] (read:int i#3:i64))))))
         (update
-          (run
+          (write@12:35
             (then-drop [t5]
-              (write:int i#3:i64
+              (assign i#3:i64
                 (- checked
                   (+ checked
                     (read:int i#3:i64)

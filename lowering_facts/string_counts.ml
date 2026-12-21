@@ -350,7 +350,7 @@ let rec placed w (f : fn) (place : place) (e : expression) =
   if is_text w e then begin
     let v = value_class w f e in
     if v = Owned then Nodes.replace w.t.owned_texts e ();
-    recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v);
+    (match e with Assign _ | Update _ -> () | _ -> recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v));
     match e with
     | Conditional (test, a, b) ->
         placed w f Use test;

@@ -56,12 +56,7 @@ let held_text (h : held) : string = match h with Static c -> Classes.spelling c 
 
 let logical (o : Ast.logical_operator) : string = match o with And -> "&&" | Or -> "||" | Nullish -> "??"
 
-let step (s : Ast.step) (f : Ast.fixity) : string =
-  match s, f with
-  | Increment, Prefix -> "++x"
-  | Increment, Postfix -> "x++"
-  | Decrement, Prefix -> "--x"
-  | Decrement, Postfix -> "x--"
+let step (s : Ast.step) : string = match s with Increment -> "++" | Decrement -> "--"
 
 let width_text (w : Kava_integers.integer_type) : string = match w with I32 -> "i32" | I64 -> "i64"
 
@@ -119,8 +114,6 @@ and dynamic facts (d : dynamic) : doc =
   | Dynamic_unary (o, x) -> Node (unary o ^ ":dyn", [ dynamic facts x ])
   | Dynamic_binary (o, a, b) -> Node (operator o ^ ":dyn", [ dynamic facts a; dynamic facts b ])
   | Dynamic_logical { operator = o; left; right } -> Node (logical o ^ ":dyn", [ dynamic facts left; part dynamic facts right ])
-  | Dynamic_compound { place = l; operator = o; value = v } -> Node ("compound:dyn " ^ operator o ^ "= " ^ local facts l, [ dynamic facts v ])
-  | Dynamic_step { place = l; step = s; fixity } -> Leaf ("(step:dyn " ^ step s fixity ^ " " ^ local facts l ^ ")")
 
 and part : 'r. (Program_facts.t -> 'r -> doc) -> Program_facts.t -> 'r part -> doc =
  fun print facts p ->
@@ -132,11 +125,8 @@ and common : 'f. string -> (Program_facts.t -> 'f node -> doc) -> Program_facts.
  fun kind print facts c ->
   match c with
   | Read l -> Leaf ("(read:" ^ kind ^ " " ^ local facts l ^ ")")
-  | Write { place = l; value = v } -> Node ("write:" ^ kind ^ " " ^ local facts l, [ print facts v ])
   | Call { site; arguments; passing } -> Node ("call:" ^ kind ^ " " ^ site.callee.name ^ site_text site passing, Long_lists.map (value facts) arguments)
   | Item { array = a; index; trapped = t; proved = p } -> Node ("item:" ^ kind ^ trapped t ^ proved p, [ array facts a; integer facts index ])
-  | Store_item { array = a; index; value = v; old; trapped = t; proved = p } ->
-      Node ("store-item:" ^ kind ^ " " ^ old_text old ^ trapped t ^ proved p, [ array facts a; integer facts index; print facts v ])
   | Conditional { test; arms } -> (
       match arms with
       | Selectable (yes, no) -> Node ("conditional-selectable:" ^ kind, [ boolean facts test; print facts yes; print facts no ])
@@ -172,8 +162,6 @@ and integer facts (i : integer) : doc =
   | Negated { value = x; trapped = t } -> Node ("negated" ^ trapped t, [ integer facts x ])
   | Bit_not x -> Node ("bit-not", [ integer facts x ])
   | Arithmetic { operator = o; left = a; right = b; trapped = t } -> Node (operator o ^ trapped t, [ integer facts a; integer facts b ])
-  | Integer_compound { place = l; operator = o; value = v; trapped = t } -> Node ("compound " ^ operator o ^ "= " ^ local facts l ^ trapped t, [ integer facts v ])
-  | Integer_step { place = l; step = s; fixity; trapped = t } -> Leaf ("(step " ^ step s fixity ^ " " ^ local facts l ^ trapped t ^ ")")
   | Text_length t -> Node ("text-length", [ text facts t ])
   | Array_length a -> Node ("array-length", [ array facts a ])
   | Pushed { array = a; value = v } -> Node ("pushed", [ array facts a; value facts v ])
@@ -194,8 +182,6 @@ and number_node facts (n : number) : doc =
   | Widened i -> Node ("widened", [ integer facts i ])
   | Number_negated x -> Node ("negated:num", [ number_node facts x ])
   | Number_arithmetic (o, a, b) -> Node (operator o ^ ":num", [ number_node facts a; number_node facts b ])
-  | Number_compound { place = l; operator = o; value = v } -> Node ("compound:num " ^ operator o ^ "= " ^ local facts l, [ number_node facts v ])
-  | Number_step { place = l; step = s; fixity } -> Leaf ("(step:num " ^ step s fixity ^ " " ^ local facts l ^ ")")
   | To_number { value = v; at; trapped = t } -> Node ("to-number@" ^ place at ^ trapped t, [ number_node facts v ])
   | Number_math { name; arguments } -> Node ("math:num " ^ name, Long_lists.map (number_node facts) arguments)
   | Number_of_dynamic d -> Node ("to-number:dyn", [ dynamic facts d ])
@@ -260,6 +246,18 @@ and array facts (a : array) : doc =
 and effect facts (e : effect) : doc =
   match e.form with Effect_call { site; arguments; passing } -> Node ("call:effect " ^ site.callee.name ^ site_text site passing, Long_lists.map (value facts) arguments)
 
+let write facts (w : write) : doc =
+  match w with
+  | Assigned { place = l; value = v } -> Node ("assign " ^ local facts l, [ value facts v ])
+  | Stored { array = a; index; value = v; old; trapped = t; proved = p } ->
+      Node ("store-item " ^ old_text old ^ trapped t ^ proved p, [ array facts a; integer facts index; value facts v ])
+  | Integer_compound { place = l; operator = o; value = v; trapped = t } -> Node ("compound " ^ operator o ^ "= " ^ local facts l ^ trapped t, [ integer facts v ])
+  | Number_compound { place = l; operator = o; value = v } -> Node ("compound:num " ^ operator o ^ "= " ^ local facts l, [ number_node facts v ])
+  | Dynamic_compound { place = l; operator = o; value = v } -> Node ("compound:dyn " ^ operator o ^ "= " ^ local facts l, [ dynamic facts v ])
+  | Integer_step { place = l; step = s; trapped = t } -> Leaf ("(step " ^ step s ^ " " ^ local facts l ^ trapped t ^ ")")
+  | Number_step { place = l; step = s } -> Leaf ("(step:num " ^ step s ^ " " ^ local facts l ^ ")")
+  | Dynamic_step { place = l; step = s } -> Leaf ("(step:dyn " ^ step s ^ " " ^ local facts l ^ ")")
+
 let case_test : 'f. (Program_facts.t -> 'f node -> doc) -> Program_facts.t -> 'f case_test -> doc =
  fun print facts t ->
   match t with Equal_to p -> Node ("equal-to", [ part print facts p ]) | Never_equal_to p -> Node ("never-equal-to", [ part value facts p ])
@@ -269,6 +267,7 @@ let rec statement facts (s : statement) : doc =
   | Run p -> Node ("run", [ part value facts p ])
   | Print p -> Node ("print", [ part text facts p ])
   | Print_dynamic p -> Node ("print:dyn", [ part dynamic facts p ])
+  | Write { write = p; position } -> Node ("write@" ^ place position, [ part write facts p ])
   | Declare { local = l; value = v; held; _ } ->
       Node ("declare " ^ local facts l ^ (match held with Some h -> " held " ^ hold h | None -> ""), [ part value facts v ])
   | Text_write { place = l; value = v; old; position } -> Node ("text-write " ^ local facts l ^ " " ^ old_text old ^ "@" ^ place position, [ part text facts v ])

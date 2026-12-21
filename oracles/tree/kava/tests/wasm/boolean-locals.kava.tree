@@ -4,10 +4,10 @@
   (loop labels []
     (test-first (not (read:bool done:boolean)))
     (body holds []
-      (run (step x++ n:i32 checked))
+      (write@6:3 (step ++ n:i32 checked))
       (if
         (>:int (* checked (read:int n:i32) (read:int n:i32)) 50)
-        (then holds [] (run (write:bool done:boolean true)))
+        (then holds [] (write@7:19 (assign done:boolean true)))
         (else holds [])))
     (update)
     no-test-after)
@@ -23,9 +23,9 @@
       (body holds []
         (if
           (===:int (read:int i#3:i32) 7)
-          (then holds [] (run (write:bool seen:boolean true)))
+          (then holds [] (write@12:16 (assign seen:boolean true)))
           (else holds [])))
-      (update (run (step x++ i#3:i32 safe)))
+      (update (write@11:30 (step ++ i#3:i32 safe)))
       no-test-after))
   (print
     (then-drop [t2]
@@ -68,14 +68,14 @@
     (declare i#7:i32 0)
     (loop labels []
       (test-first (<:int (read:int i#7:i32) 5))
-      (body holds [] (run (write:bool flip:boolean (not (read:bool flip:boolean)))))
-      (update (run (step x++ i#7:i32 safe)))
+      (body holds [] (write@21:3 (assign flip:boolean (not (read:bool flip:boolean)))))
+      (update (write@20:29 (step ++ i#7:i32 safe)))
       no-test-after))
   (print
     (then-drop [t5]
       (counted no-share until-statement-end t5 (template "" (of-bool (read:bool flip:boolean)) ""))))
   (declare both:boolean (read:bool yes:boolean))
-  (run (write:bool both:boolean (&& (read:bool both:boolean) (not (read:bool no:boolean)))))
+  (write@25:1 (assign both:boolean (&& (read:bool both:boolean) (not (read:bool no:boolean)))))
   (print
     (then-drop [t6]
       (counted no-share until-statement-end t6 (template "" (of-bool (read:bool both:boolean)) ""))))

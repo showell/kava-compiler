@@ -10,12 +10,12 @@
     (text-write text:string old-dropped@12:3
       (narrowed:text checked (call:dyn twice passing [literal] (boxed "ab"))))
     (declare total:number 0.5)
-    (run
-      (write:num total:number
+    (write@14:3
+      (assign total:number
         (narrowed:num checked (call:dyn twice passing [local] (read:dyn n:dynamic)))))
     (declare seen:boolean false)
-    (run
-      (write:bool seen:boolean
+    (write@16:3
+      (assign seen:boolean
         (narrowed:bool checked (call:dyn same (boxed (>:dyn (read:dyn n:dynamic) (boxed 1)))))))
     (text-write text:string old-dropped@17:3
       (then-drop [t5]
@@ -34,7 +34,7 @@
                   (boxed
                     (counted no-share until-statement-end t6
                       (joined (read:text text:string) (of-num (read:num i:number))))))))))
-        (update (run (step:num x++ i:number)))
+        (update (write@18:26 (step:num ++ i:number)))
         no-test-after))
     (print
       (then-drop [t7]
