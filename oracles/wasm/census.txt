@@ -352,3 +352,4 @@ oracles/wasm/programs/wasm/tests/wrap-i32-edges.kava	7 traps: 0 checked, 7 kept,
 oracles/wasm/programs/wasm/tests/wrapped-remainders-exits.kava	18 traps: 9 checked, 0 kept, 9 elided
 oracles/wasm/programs/wasm/tests/wrapped-remainders.kava	38 traps: 29 checked, 0 kept, 9 elided
 oracles/wasm/programs/x86/tests/number-of-text.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/programs/x86/tests/number-text-literals.kava	0 traps: 0 checked, 0 kept, 0 elided

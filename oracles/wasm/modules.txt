@@ -352,3 +352,4 @@ oracles/wasm/programs/wasm/tests/wrap-i32-edges.kava	18324 bytes, md5 bd1709690b
 oracles/wasm/programs/wasm/tests/wrapped-remainders-exits.kava	20153 bytes, md5 a97874d8a4b6c5885c9f9107bdc93603
 oracles/wasm/programs/wasm/tests/wrapped-remainders.kava	27326 bytes, md5 e0aa7d65c7e8e7005327ddee9673d845
 oracles/wasm/programs/x86/tests/number-of-text.kava	22320 bytes, md5 ad335a224fe09495dc1605d7c3984f2d
+oracles/wasm/programs/x86/tests/number-text-literals.kava	348988 bytes, md5 2ef48b095c52e7d5ea0723c2cbad8904

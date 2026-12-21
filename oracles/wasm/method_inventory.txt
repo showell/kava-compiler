@@ -81,7 +81,7 @@ global	parseFloat()	no site	-	in the table
 global	parseInt()	no site	-	in the table
 global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
-global	print_line()	1173 sites in 363 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
+global	print_line()	5650 sites in 364 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
 global	rect()	no site	-	in the table
 global	stroke()	no site	-	in the table
 global	text()	no site	-	in the table
