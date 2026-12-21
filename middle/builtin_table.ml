@@ -12,6 +12,93 @@ type usage = Called of argument_rule list | Constant | Unlisted
 
 type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
 
+type text_method =
+  | Char_at
+  | At
+  | Char_code_at
+  | Code_point_at
+  | Index_of
+  | Last_index_of
+  | Includes
+  | Starts_with
+  | Ends_with
+  | Slice
+  | Substring
+  | Concat
+  | Repeat
+  | Pad_start
+  | Pad_end
+  | Trim
+  | Trim_start
+  | Trim_end
+  | To_upper_case
+  | To_lower_case
+  | Replace_all
+  | Split
+  | To_string
+
+type text_role = Query | Producer
+
+type text_answer = Code_unit | Code_point | Position | Truth | Text_answer | Texts_answer
+
+type text_stop =
+  | Outside_the_string
+  | Case_past_ascii
+  | Times_a_fraction_or_below_zero
+  | Pad_past_ascii
+  | Empty_or_dollar_pattern
+  | Pair_split
+  | Past_longest_string
+
+type text_facts = { name : string; parameters : argument_rule list; answer : text_answer; role : text_role; stops : text_stop list; measure : measure option }
+
+let text_methods =
+  [ Char_at; At; Char_code_at; Code_point_at; Index_of; Last_index_of; Includes; Starts_with; Ends_with; Slice; Substring; Concat; Repeat; Pad_start; Pad_end; Trim; Trim_start;
+    Trim_end; To_upper_case; To_lower_case; Replace_all; Split; To_string ]
+
+let text_facts (m : text_method) : text_facts =
+  let query ?(stops = []) name parameters answer measure = { name; parameters; answer; role = Query; stops; measure } in
+  let producer ?(stops = []) name parameters answer measure = { name; parameters; answer; role = Producer; stops; measure } in
+  let one = Some One and receiver = Some Receiver_length and longest = Past_longest_string in
+  match m with
+  | Char_at -> query ~stops:[ Outside_the_string ] "charAt" [ Index ] Text_answer one
+  | At -> query ~stops:[ Outside_the_string ] "at" [ Index ] Text_answer one
+  | Char_code_at -> query ~stops:[ Outside_the_string ] "charCodeAt" [ Index ] Code_unit one
+  | Code_point_at -> query ~stops:[ Outside_the_string ] "codePointAt" [ Index ] Code_point None
+  | Index_of -> query "indexOf" [ Text ] Position receiver
+  | Last_index_of -> query "lastIndexOf" [ Text ] Position receiver
+  | Includes -> query "includes" [ Text ] Truth receiver
+  | Starts_with -> query "startsWith" [ Text ] Truth receiver
+  | Ends_with -> query "endsWith" [ Text ] Truth receiver
+  | Slice -> producer "slice" [ Index; Index ] Text_answer (Some Result_length)
+  | Substring -> producer "substring" [ Index; Index ] Text_answer None
+  | Concat -> producer ~stops:[ longest ] "concat" [ Text ] Text_answer (Some Receiver_and_argument_lengths)
+  | Repeat -> producer ~stops:[ Times_a_fraction_or_below_zero; longest ] "repeat" [ Index ] Text_answer None
+  | Pad_start -> producer ~stops:[ Pad_past_ascii; longest ] "padStart" [ Index; Text ] Text_answer None
+  | Pad_end -> producer ~stops:[ Pad_past_ascii; longest ] "padEnd" [ Index; Text ] Text_answer None
+  | Trim -> producer "trim" [] Text_answer receiver
+  | Trim_start -> producer "trimStart" [] Text_answer None
+  | Trim_end -> producer "trimEnd" [] Text_answer None
+  | To_upper_case -> producer ~stops:[ Case_past_ascii ] "toUpperCase" [] Text_answer receiver
+  | To_lower_case -> producer ~stops:[ Case_past_ascii ] "toLowerCase" [] Text_answer receiver
+  | Replace_all -> producer ~stops:[ Empty_or_dollar_pattern; longest ] "replaceAll" [ Text; Text ] Text_answer None
+  | Split -> producer ~stops:[ Pair_split ] "split" [ Text ] Texts_answer receiver
+  | To_string -> producer "toString" [] Text_answer None
+
+let longest_text = (1 lsl 29) - 24
+
+let text_answer_shape (a : text_answer) : Kava_types.shape =
+  match a with Code_unit | Code_point | Position -> Whole I32 | Truth -> Boolean | Text_answer -> Text | Texts_answer -> Array_of Text
+
+let text_answer_range (a : text_answer) : (int * int) option =
+  match a with Code_unit -> Some (0, 0xFFFF) | Code_point -> Some (0, 0x10FFFF) | Position -> Some (-1, longest_text - 1) | Truth | Text_answer | Texts_answer -> None
+
+let text_method_named name : text_method option = List.find_opt (fun m -> (text_facts m).name = name) text_methods
+
+let text_row (m : text_method) : row =
+  let f = text_facts m in
+  { row_owner = Method_of String; name = f.name; measure = f.measure; usage = Called f.parameters; optional = 0; answer = None }
+
 let row ?answer row_owner name measure parameters =
   { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer }
 
@@ -20,18 +107,18 @@ let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; 
 let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant; optional = 0; answer = None }
 
 let rows =
-  let a = Method_of Array and s = Method_of String and m = Method_of Math in
+  let a = Method_of Array and m = Method_of Math in
   let one = Some One and receiver = Some Receiver_length in
-  [ row a "includes" receiver (Some [ Passed ]); row s "includes" receiver (Some [ Text ]);
+  [ row a "includes" receiver (Some [ Passed ]);
     row a "sort" (Some Receiver_sorted) (Some [ Passed ]);
-    row a "indexOf" receiver (Some [ Passed ]); row s "indexOf" receiver (Some [ Text ]);
-    row a "lastIndexOf" receiver (Some [ Passed ]); row s "lastIndexOf" receiver (Some [ Text ]);
+    row a "indexOf" receiver (Some [ Passed ]);
+    row a "lastIndexOf" receiver (Some [ Passed ]);
     row a "shift" receiver (Some []);
     row a "join" receiver (Some [ Text ]);
     row a "unshift" (Some Receiver_and_argument_count) (Some [ Passed ]);
     row a "splice" (Some Receiver_and_argument_count) (Some [ Index; Index ]);
-    row a "concat" (Some Receiver_and_argument_lengths) (Some [ Passed ]); row s "concat" (Some Receiver_and_argument_lengths) (Some [ Text ]);
-    row a "slice" (Some Result_length) (Some [ Index; Index ]); row s "slice" (Some Result_length) (Some [ Index; Index ]);
+    row a "concat" (Some Receiver_and_argument_lengths) (Some [ Passed ]);
+    row a "slice" (Some Result_length) (Some [ Index; Index ]);
     row a "map" receiver (Some [ Passed ]);
     row a "filter" receiver (Some [ Passed ]);
     row a "forEach" receiver (Some [ Passed ]);
@@ -47,17 +134,9 @@ let rows =
     row a "findIndex" receiver (Some [ Passed ]);
     row a "fill" receiver (Some [ Passed ]);
     row a "reverse" receiver (Some []);
-    row s "toUpperCase" receiver (Some []);
-    row s "toLowerCase" receiver (Some []);
-    row s "trim" receiver (Some []);
-    row s "split" receiver (Some [ Text ]);
-    row s "startsWith" receiver (Some [ Text ]);
-    row s "endsWith" receiver (Some [ Text ]);
     row a "push" one (Some [ Passed ]);
     row a "pop" one (Some []);
-    row a "at" one None; row s "at" one (Some [ Index ]);
-    row s "charAt" one (Some [ Index ]);
-    row s "charCodeAt" one (Some [ Index ]);
+    row a "at" one None;
     row m "floor" one (Some [ Number ]);
     row m "ceil" one (Some [ Number ]);
     row m "round" one (Some [ Number ]);
@@ -74,15 +153,6 @@ let rows =
     constant "E";
     row a "flatMap" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
-    row s "substring" None (Some [ Index; Index ]);
-    row s "codePointAt" None (Some [ Index ]);
-    row s "repeat" None (Some [ Index ]);
-    row s "padStart" None (Some [ Index; Text ]);
-    row s "padEnd" None (Some [ Index; Text ]);
-    row s "replaceAll" None (Some [ Text; Text ]);
-    row s "trimStart" None (Some []);
-    row s "trimEnd" None (Some []);
-    row s "toString" None (Some []);
     row Global "String" None (Some [ Convertible ]);
     row Global "Number" None (Some [ Convertible ]);
     row ~answer:Number Global "parseInt" None (Some [ Text; Index ]);
@@ -116,6 +186,7 @@ let rows =
     canvas ~answer:Number "mouseX" [];
     canvas ~answer:Number "mouseY" [];
     canvas ~answer:Boolean "keyIsDown" [ Text ] ]
+  |> fun listed -> Long_lists.append listed (Long_lists.map text_row text_methods)
 
 let by_key =
   let table = Hashtbl.create 128 in
