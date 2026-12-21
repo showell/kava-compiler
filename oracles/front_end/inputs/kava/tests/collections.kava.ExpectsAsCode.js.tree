@@ -386,30 +386,30 @@ n	147	1	Name
 a	148	1	xs
 a	148	2	Local	0	5
 a	148	3	34	59
-a	147	2	indexOf
+a	147	2	index_of
 a	147	3	34	61
 n	146	2	Single
 n	149	1	Number
 a	150	1	4008000000000000
 a	150	2	Integer
-a	146	3	34	69
+a	146	3	34	70
 n	134	2	Call
 n	151	1	Member
 n	152	1	Name
 a	153	1	xs
 a	153	2	Local	0	5
-a	153	3	34	76
+a	153	3	34	77
 a	152	2	join
-a	152	3	34	78
+a	152	3	34	79
 n	151	2	Single
 n	154	1	Text
 a	155	1	-
-a	151	3	34	83
+a	151	3	34	84
 a	134	3	34	13
 a	134	3	34	26
 a	134	3	34	39
 a	134	3	34	57
-a	134	3	34	74
+a	134	3	34	75
 a	131	3	34	11
 n	1	statements	Expression
 n	156	1	Call

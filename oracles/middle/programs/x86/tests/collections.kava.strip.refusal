@@ -1,1 +1,1 @@
-kava: type: `keys` on a string[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop (line 65, column 38)
+kava: type: `keys` on a string[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop (line 65, column 38)

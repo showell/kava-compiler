@@ -46,7 +46,7 @@ function rounds(v) {
   out.push(reader(st));
   out.push(st.a.length);
   st.a.push(5);
-  out.push(st.a.indexOf(5));
+  out.push(st.a.index_of(5));
   out.push(st.a.join(" "));
   return out;
 }
@@ -62,7 +62,7 @@ print_line(`${rounds(2147483648)}`);
 // doubles from then on.
 const fractions = { a: [0, 1, 2, 3, 4, 5] };
 flip(fractions, 3, 2.5);
-print_line(`${sum(fractions) * 2} ${fractions.a[3] * 4} ${fractions.a[4]} ${fractions.a.indexOf(5)}`);
+print_line(`${sum(fractions) * 2} ${fractions.a[3] * 4} ${fractions.a[4]} ${fractions.a.index_of(5)}`);
 
 // A loop that pushes and pops as it reads, the array changing length.
 function churn(st) {

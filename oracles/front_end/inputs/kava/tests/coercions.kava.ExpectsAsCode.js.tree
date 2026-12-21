@@ -265,12 +265,12 @@ n	92	1	Name
 a	93	1	s
 a	93	2	Local	0	2
 a	93	3	10	36
-a	92	2	indexOf
+a	92	2	index_of
 a	92	3	10	37
 n	91	2	Single
 n	94	1	Text
 a	95	1	c
-a	91	3	10	45
+a	91	3	10	46
 a	85	3	10	15
 a	85	3	10	34
 a	82	3	10	13

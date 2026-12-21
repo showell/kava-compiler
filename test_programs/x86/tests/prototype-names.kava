@@ -7,11 +7,11 @@ const o = { constructor: "made", valueOf: 2, hasOwnProperty: null };
 print_line(`${o.constructor} ${o.valueOf} ${o.hasOwnProperty}`);
 print_line(`${o["constructor"]} ${typeof o.valueOf}`);
 class Shape {
-  toString() {
+  to_string() {
     return "shape";
   }
 }
 const s = new Shape();
-print_line(`${typeof s.toString} ${s.toString()}`);
+print_line(`${typeof s.to_string} ${s.to_string()}`);
 // A key no object has is still `undefined`.
 print_line(`${o.missing} ${s.missing} ${typeof o.other}`);

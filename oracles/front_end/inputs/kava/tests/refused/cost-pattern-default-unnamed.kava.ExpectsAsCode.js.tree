@@ -34,27 +34,27 @@ n	19	1	Name
 a	20	1	grid
 a	20	2	Local	1	0
 a	20	3	7	20
-a	19	2	indexOf
+a	19	2	index_of
 a	19	3	7	24
 n	18	2	Single
 n	21	1	Null
-a	18	3	7	32
+a	18	3	7	33
 n	13	2	NoRest
 n	12	iterable	Name
 a	24	1	grid
 a	24	2	Local	0	0
-a	24	3	7	43
+a	24	3	7	44
 n	12	body	Expression
 n	25	1	Assign
 n	26	1	ToName
 a	27	1	t
 a	27	2	Local	1	1
-a	27	3	7	49
+a	27	3	7	50
 a	26	2	Combine	Add
 n	26	3	Number
 a	28	1	3ff0000000000000
 a	28	2	Integer
-a	26	4	7	49
+a	26	4	7	50
 a	12	capture	CapturesNothing
 a	12	at	7	14
 n	3	statements	Return

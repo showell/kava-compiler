@@ -4,10 +4,10 @@ strip_edits	7
 strip_edits	0	{start=189, end=196, text=""}
 strip_edits	1	{start=356, end=363, text=""}
 strip_edits	2	{start=364, end=369, text=""}
-strip_edits	3	{start=1293, end=1300, text=""}
-strip_edits	4	{start=1301, end=1306, text=""}
-strip_edits	5	{start=1477, end=1484, text=""}
-strip_edits	6	{start=1509, end=1514, text=""}
+strip_edits	3	{start=1296, end=1303, text=""}
+strip_edits	4	{start=1304, end=1309, text=""}
+strip_edits	5	{start=1480, end=1487, text=""}
+strip_edits	6	{start=1512, end=1517, text=""}
 checked_edits	15
 checked_edits	0	{start=189, end=196, text=""}
 checked_edits	1	{start=209, end=209, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (flows.kava, line 4)\");"}
@@ -15,15 +15,15 @@ checked_edits	2	{start=356, end=363, text=""}
 checked_edits	3	{start=364, end=369, text=""}
 checked_edits	4	{start=374, end=380, text="{ const result ="}
 checked_edits	5	{start=387, end=387, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 8)\"); return result; }"}
-checked_edits	6	{start=1293, end=1300, text=""}
-checked_edits	7	{start=1301, end=1306, text=""}
-checked_edits	8	{start=1326, end=1332, text="{ const result ="}
-checked_edits	9	{start=1344, end=1344, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 54)\"); return result; }"}
-checked_edits	10	{start=1477, end=1484, text=""}
-checked_edits	11	{start=1491, end=1491, text=" if (!((Array.isArray(YS) && YS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type YS: i64[] failed (flows.kava, line 61)\");"}
-checked_edits	12	{start=1509, end=1514, text=""}
-checked_edits	13	{start=1569, end=1575, text="{ const result ="}
-checked_edits	14	{start=1585, end=1585, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 62)\"); return result; }"}
+checked_edits	6	{start=1296, end=1303, text=""}
+checked_edits	7	{start=1304, end=1309, text=""}
+checked_edits	8	{start=1329, end=1335, text="{ const result ="}
+checked_edits	9	{start=1347, end=1347, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 54)\"); return result; }"}
+checked_edits	10	{start=1480, end=1487, text=""}
+checked_edits	11	{start=1494, end=1494, text=" if (!((Array.isArray(YS) && YS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type YS: i64[] failed (flows.kava, line 61)\");"}
+checked_edits	12	{start=1512, end=1517, text=""}
+checked_edits	13	{start=1572, end=1578, text="{ const result ="}
+checked_edits	14	{start=1588, end=1588, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (flows.kava, line 62)\"); return result; }"}
 body_wraps	0
 uses	82
 uses	0	{name="XS", index=1, line=4, column=7, role=Bound, code=Ordinary}
@@ -41,22 +41,22 @@ uses	11	{name="b", index=74, line=19, column=14, role=Read, code=Ordinary}
 uses	12	{name="walked", index=78, line=24, column=10, role=Bound, code=Ordinary}
 uses	13	{name="total", index=83, line=25, column=7, role=Bound, code=Ordinary}
 uses	14	{name="XS", index=87, line=26, column=3, role=Read, code=Ordinary}
-uses	15	{name="forEach", index=89, line=26, column=6, role=Field, code=Ordinary}
-uses	16	{name="v", index=92, line=26, column=15, role=Bound, code=Ordinary}
-uses	17	{name="i", index=94, line=26, column=18, role=Bound, code=Ordinary}
+uses	15	{name="for_each", index=89, line=26, column=6, role=Field, code=Ordinary}
+uses	16	{name="v", index=92, line=26, column=16, role=Bound, code=Ordinary}
+uses	17	{name="i", index=94, line=26, column=19, role=Bound, code=Ordinary}
 uses	18	{name="total", index=98, line=27, column=5, role=Assigned, code=Ordinary}
 uses	19	{name="total", index=100, line=27, column=13, role=Read, code=Ordinary}
 uses	20	{name="v", index=102, line=27, column=21, role=Read, code=Ordinary}
 uses	21	{name="i", index=104, line=27, column=25, role=Read, code=Ordinary}
 uses	22	{name="XS", index=109, line=29, column=3, role=Read, code=Ordinary}
-uses	23	{name="forEach", index=111, line=29, column=6, role=Field, code=Ordinary}
-uses	24	{name="v", index=115, line=29, column=24, role=Bound, code=Ordinary}
+uses	23	{name="for_each", index=111, line=29, column=6, role=Field, code=Ordinary}
+uses	24	{name="v", index=115, line=29, column=25, role=Bound, code=Ordinary}
 uses	25	{name="total", index=118, line=30, column=5, role=Assigned, code=Ordinary}
 uses	26	{name="total", index=120, line=30, column=13, role=Read, code=Ordinary}
 uses	27	{name="v", index=122, line=30, column=21, role=Read, code=Ordinary}
 uses	28	{name="XS", index=127, line=32, column=3, role=Read, code=Ordinary}
-uses	29	{name="forEach", index=129, line=32, column=6, role=Field, code=Ordinary}
-uses	30	{name="v", index=133, line=32, column=16, role=Bound, code=Ordinary}
+uses	29	{name="for_each", index=129, line=32, column=6, role=Field, code=Ordinary}
+uses	30	{name="v", index=133, line=32, column=17, role=Bound, code=Ordinary}
 uses	31	{name="total", index=137, line=33, column=5, role=Assigned, code=Ordinary}
 uses	32	{name="total", index=139, line=33, column=13, role=Read, code=Ordinary}
 uses	33	{name="v", index=141, line=33, column=21, role=Read, code=Ordinary}
@@ -132,11 +132,11 @@ bodies	11	{first=249, past=271}
 bodies	12	{first=326, past=336}
 loop_bodies	0
 sites	9
-sites	0	{index=89, kind=Called("forEach")}
+sites	0	{index=89, kind=Called("for_each")}
 sites	1	{index=100, kind=GrownBy("total")}
-sites	2	{index=111, kind=Called("forEach")}
+sites	2	{index=111, kind=Called("for_each")}
 sites	3	{index=120, kind=GrownBy("total")}
-sites	4	{index=129, kind=Called("forEach")}
+sites	4	{index=129, kind=Called("for_each")}
 sites	5	{index=139, kind=GrownBy("total")}
 sites	6	{index=159, kind=Called("reduce")}
 sites	7	{index=220, kind=Called("push")}

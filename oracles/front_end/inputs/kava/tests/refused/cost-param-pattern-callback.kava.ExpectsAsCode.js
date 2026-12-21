@@ -3,7 +3,7 @@
 // each item, here each word's characters.
 function main(words          )                                {
   let t      = 0;
-  words.forEach(([...r]) => {
+  words.for_each(([...r]) => {
     ++t;
   });
   return t;

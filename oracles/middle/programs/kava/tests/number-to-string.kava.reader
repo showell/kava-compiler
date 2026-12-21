@@ -4,16 +4,16 @@ strip_edits	13
 strip_edits	0	{start=284, end=289, text=""}
 strip_edits	1	{start=304, end=312, text=""}
 strip_edits	2	{start=327, end=335, text=""}
-strip_edits	3	{start=570, end=578, text=""}
-strip_edits	4	{start=613, end=618, text=""}
-strip_edits	5	{start=637, end=642, text=""}
-strip_edits	6	{start=774, end=782, text=""}
-strip_edits	7	{start=807, end=815, text=""}
-strip_edits	8	{start=927, end=935, text=""}
-strip_edits	9	{start=956, end=961, text=""}
-strip_edits	10	{start=1060, end=1065, text=""}
-strip_edits	11	{start=1066, end=1074, text=""}
-strip_edits	12	{start=1167, end=1175, text=""}
+strip_edits	3	{start=581, end=589, text=""}
+strip_edits	4	{start=624, end=629, text=""}
+strip_edits	5	{start=648, end=653, text=""}
+strip_edits	6	{start=790, end=798, text=""}
+strip_edits	7	{start=823, end=831, text=""}
+strip_edits	8	{start=947, end=955, text=""}
+strip_edits	9	{start=976, end=981, text=""}
+strip_edits	10	{start=1081, end=1086, text=""}
+strip_edits	11	{start=1087, end=1095, text=""}
+strip_edits	12	{start=1189, end=1197, text=""}
 checked_edits	25
 checked_edits	0	{start=284, end=289, text=""}
 checked_edits	1	{start=296, end=296, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (number-to-string.kava, line 5)\");"}
@@ -21,25 +21,25 @@ checked_edits	2	{start=304, end=312, text=""}
 checked_edits	3	{start=319, end=319, text=" if (!(typeof f === \"number\")) $kava_fail(\"kava: type f: number failed (number-to-string.kava, line 6)\");"}
 checked_edits	4	{start=327, end=335, text=""}
 checked_edits	5	{start=341, end=341, text=" if (!(typeof z === \"number\")) $kava_fail(\"kava: type z: number failed (number-to-string.kava, line 7)\");"}
-checked_edits	6	{start=570, end=578, text=""}
-checked_edits	7	{start=598, end=598, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-to-string.kava, line 10)\");"}
-checked_edits	8	{start=613, end=618, text=""}
-checked_edits	9	{start=626, end=626, text=" if (!($kava_is_i64(negative))) $kava_fail(\"kava: type negative: i64 failed (number-to-string.kava, line 11)\");"}
-checked_edits	10	{start=637, end=642, text=""}
-checked_edits	11	{start=647, end=647, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (number-to-string.kava, line 12)\");"}
-checked_edits	12	{start=774, end=782, text=""}
-checked_edits	13	{start=797, end=797, text=" if (!(typeof nan === \"number\")) $kava_fail(\"kava: type nan: number failed (number-to-string.kava, line 14)\");"}
-checked_edits	14	{start=807, end=815, text=""}
-checked_edits	15	{start=824, end=824, text=" if (!(typeof inf === \"number\")) $kava_fail(\"kava: type inf: number failed (number-to-string.kava, line 15)\");"}
-checked_edits	16	{start=927, end=935, text=""}
-checked_edits	17	{start=941, end=941, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (number-to-string.kava, line 17)\");"}
-checked_edits	18	{start=956, end=961, text=""}
-checked_edits	19	{start=1060, end=1065, text=""}
-checked_edits	20	{start=1066, end=1074, text=""}
-checked_edits	21	{start=1079, end=1085, text="{ const result ="}
-checked_edits	22	{start=1101, end=1101, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (number-to-string.kava, line 20)\"); return result; }"}
-checked_edits	23	{start=1167, end=1175, text=""}
-checked_edits	24	{start=1183, end=1183, text=" if (!(typeof half === \"number\")) $kava_fail(\"kava: type half: number failed (number-to-string.kava, line 24)\");"}
+checked_edits	6	{start=581, end=589, text=""}
+checked_edits	7	{start=609, end=609, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-to-string.kava, line 10)\");"}
+checked_edits	8	{start=624, end=629, text=""}
+checked_edits	9	{start=637, end=637, text=" if (!($kava_is_i64(negative))) $kava_fail(\"kava: type negative: i64 failed (number-to-string.kava, line 11)\");"}
+checked_edits	10	{start=648, end=653, text=""}
+checked_edits	11	{start=658, end=658, text=" if (!($kava_is_i64(zero))) $kava_fail(\"kava: type zero: i64 failed (number-to-string.kava, line 12)\");"}
+checked_edits	12	{start=790, end=798, text=""}
+checked_edits	13	{start=813, end=813, text=" if (!(typeof nan === \"number\")) $kava_fail(\"kava: type nan: number failed (number-to-string.kava, line 14)\");"}
+checked_edits	14	{start=823, end=831, text=""}
+checked_edits	15	{start=840, end=840, text=" if (!(typeof inf === \"number\")) $kava_fail(\"kava: type inf: number failed (number-to-string.kava, line 15)\");"}
+checked_edits	16	{start=947, end=955, text=""}
+checked_edits	17	{start=961, end=961, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (number-to-string.kava, line 17)\");"}
+checked_edits	18	{start=976, end=981, text=""}
+checked_edits	19	{start=1081, end=1086, text=""}
+checked_edits	20	{start=1087, end=1095, text=""}
+checked_edits	21	{start=1100, end=1106, text="{ const result ="}
+checked_edits	22	{start=1123, end=1123, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (number-to-string.kava, line 20)\"); return result; }"}
+checked_edits	23	{start=1189, end=1197, text=""}
+checked_edits	24	{start=1205, end=1205, text=" if (!(typeof half === \"number\")) $kava_fail(\"kava: type half: number failed (number-to-string.kava, line 24)\");"}
 body_wraps	0
 uses	78
 uses	0	{name="n", index=1, line=5, column=7, role=Bound, code=Ordinary}
@@ -47,54 +47,54 @@ uses	1	{name="f", index=8, line=6, column=7, role=Bound, code=Ordinary}
 uses	2	{name="z", index=15, line=7, column=7, role=Bound, code=Ordinary}
 uses	3	{name="print_line", index=22, line=8, column=1, role=Read, code=Ordinary}
 uses	4	{name="n", index=25, line=8, column=15, role=Read, code=Ordinary}
-uses	5	{name="toString", index=27, line=8, column=17, role=Field, code=Ordinary}
-uses	6	{name="n", index=31, line=8, column=31, role=Read, code=Ordinary}
-uses	7	{name="toString", index=33, line=8, column=33, role=Field, code=Ordinary}
-uses	8	{name="n", index=38, line=8, column=49, role=Read, code=Ordinary}
-uses	9	{name="toString", index=40, line=8, column=51, role=Field, code=Ordinary}
-uses	10	{name="n", index=45, line=8, column=67, role=Read, code=Ordinary}
-uses	11	{name="toString", index=47, line=8, column=69, role=Field, code=Ordinary}
-uses	12	{name="n", index=52, line=8, column=84, role=Read, code=Ordinary}
-uses	13	{name="toString", index=54, line=8, column=86, role=Field, code=Ordinary}
-uses	14	{name="n", index=59, line=8, column=102, role=Read, code=Ordinary}
-uses	15	{name="toString", index=61, line=8, column=104, role=Field, code=Ordinary}
+uses	5	{name="to_string", index=27, line=8, column=17, role=Field, code=Ordinary}
+uses	6	{name="n", index=31, line=8, column=32, role=Read, code=Ordinary}
+uses	7	{name="to_string", index=33, line=8, column=34, role=Field, code=Ordinary}
+uses	8	{name="n", index=38, line=8, column=51, role=Read, code=Ordinary}
+uses	9	{name="to_string", index=40, line=8, column=53, role=Field, code=Ordinary}
+uses	10	{name="n", index=45, line=8, column=70, role=Read, code=Ordinary}
+uses	11	{name="to_string", index=47, line=8, column=72, role=Field, code=Ordinary}
+uses	12	{name="n", index=52, line=8, column=88, role=Read, code=Ordinary}
+uses	13	{name="to_string", index=54, line=8, column=90, role=Field, code=Ordinary}
+uses	14	{name="n", index=59, line=8, column=107, role=Read, code=Ordinary}
+uses	15	{name="to_string", index=61, line=8, column=109, role=Field, code=Ordinary}
 uses	16	{name="print_line", index=68, line=9, column=1, role=Read, code=Ordinary}
 uses	17	{name="f", index=71, line=9, column=15, role=Read, code=Ordinary}
-uses	18	{name="toString", index=73, line=9, column=17, role=Field, code=Ordinary}
-uses	19	{name="f", index=77, line=9, column=31, role=Read, code=Ordinary}
-uses	20	{name="toString", index=79, line=9, column=33, role=Field, code=Ordinary}
-uses	21	{name="z", index=84, line=9, column=49, role=Read, code=Ordinary}
-uses	22	{name="toString", index=86, line=9, column=51, role=Field, code=Ordinary}
-uses	23	{name="z", index=90, line=9, column=65, role=Read, code=Ordinary}
-uses	24	{name="toString", index=92, line=9, column=67, role=Field, code=Ordinary}
-uses	25	{name="z", index=97, line=9, column=82, role=Read, code=Ordinary}
-uses	26	{name="toString", index=99, line=9, column=84, role=Field, code=Ordinary}
+uses	18	{name="to_string", index=73, line=9, column=17, role=Field, code=Ordinary}
+uses	19	{name="f", index=77, line=9, column=32, role=Read, code=Ordinary}
+uses	20	{name="to_string", index=79, line=9, column=34, role=Field, code=Ordinary}
+uses	21	{name="z", index=84, line=9, column=51, role=Read, code=Ordinary}
+uses	22	{name="to_string", index=86, line=9, column=53, role=Field, code=Ordinary}
+uses	23	{name="z", index=90, line=9, column=68, role=Read, code=Ordinary}
+uses	24	{name="to_string", index=92, line=9, column=70, role=Field, code=Ordinary}
+uses	25	{name="z", index=97, line=9, column=86, role=Read, code=Ordinary}
+uses	26	{name="to_string", index=99, line=9, column=88, role=Field, code=Ordinary}
 uses	27	{name="big", index=107, line=10, column=7, role=Bound, code=Ordinary}
 uses	28	{name="negative", index=114, line=11, column=7, role=Bound, code=Ordinary}
 uses	29	{name="zero", index=122, line=12, column=7, role=Bound, code=Ordinary}
 uses	30	{name="print_line", index=128, line=13, column=1, role=Read, code=Ordinary}
 uses	31	{name="big", index=131, line=13, column=15, role=Read, code=Ordinary}
-uses	32	{name="toString", index=133, line=13, column=19, role=Field, code=Ordinary}
-uses	33	{name="big", index=138, line=13, column=34, role=Read, code=Ordinary}
-uses	34	{name="toString", index=140, line=13, column=38, role=Field, code=Ordinary}
-uses	35	{name="negative", index=145, line=13, column=54, role=Read, code=Ordinary}
-uses	36	{name="toString", index=147, line=13, column=63, role=Field, code=Ordinary}
-uses	37	{name="zero", index=152, line=13, column=79, role=Read, code=Ordinary}
-uses	38	{name="toString", index=154, line=13, column=84, role=Field, code=Ordinary}
-uses	39	{name="big", index=159, line=13, column=99, role=Read, code=Ordinary}
-uses	40	{name="toString", index=161, line=13, column=103, role=Field, code=Ordinary}
+uses	32	{name="to_string", index=133, line=13, column=19, role=Field, code=Ordinary}
+uses	33	{name="big", index=138, line=13, column=35, role=Read, code=Ordinary}
+uses	34	{name="to_string", index=140, line=13, column=39, role=Field, code=Ordinary}
+uses	35	{name="negative", index=145, line=13, column=56, role=Read, code=Ordinary}
+uses	36	{name="to_string", index=147, line=13, column=65, role=Field, code=Ordinary}
+uses	37	{name="zero", index=152, line=13, column=82, role=Read, code=Ordinary}
+uses	38	{name="to_string", index=154, line=13, column=87, role=Field, code=Ordinary}
+uses	39	{name="big", index=159, line=13, column=103, role=Read, code=Ordinary}
+uses	40	{name="to_string", index=161, line=13, column=107, role=Field, code=Ordinary}
 uses	41	{name="nan", index=168, line=14, column=7, role=Bound, code=Ordinary}
 uses	42	{name="Number", index=172, line=14, column=21, role=Read, code=Ordinary}
 uses	43	{name="inf", index=178, line=15, column=7, role=Bound, code=Ordinary}
 uses	44	{name="print_line", index=186, line=16, column=1, role=Read, code=Ordinary}
 uses	45	{name="nan", index=189, line=16, column=15, role=Read, code=Ordinary}
-uses	46	{name="toString", index=191, line=16, column=19, role=Field, code=Ordinary}
-uses	47	{name="inf", index=196, line=16, column=35, role=Read, code=Ordinary}
-uses	48	{name="toString", index=198, line=16, column=39, role=Field, code=Ordinary}
-uses	49	{name="inf", index=205, line=16, column=56, role=Read, code=Ordinary}
-uses	50	{name="toString", index=208, line=16, column=61, role=Field, code=Ordinary}
-uses	51	{name="nan", index=213, line=16, column=76, role=Read, code=Ordinary}
-uses	52	{name="toString", index=215, line=16, column=80, role=Field, code=Ordinary}
+uses	46	{name="to_string", index=191, line=16, column=19, role=Field, code=Ordinary}
+uses	47	{name="inf", index=196, line=16, column=36, role=Read, code=Ordinary}
+uses	48	{name="to_string", index=198, line=16, column=40, role=Field, code=Ordinary}
+uses	49	{name="inf", index=205, line=16, column=58, role=Read, code=Ordinary}
+uses	50	{name="to_string", index=208, line=16, column=63, role=Field, code=Ordinary}
+uses	51	{name="nan", index=213, line=16, column=79, role=Read, code=Ordinary}
+uses	52	{name="to_string", index=215, line=16, column=83, role=Field, code=Ordinary}
 uses	53	{name="line", index=222, line=17, column=5, role=Bound, code=Ordinary}
 uses	54	{name="radix", index=231, line=18, column=10, role=Bound, code=Ordinary}
 uses	55	{name="radix", index=237, line=18, column=26, role=Read, code=Ordinary}
@@ -102,14 +102,14 @@ uses	56	{name="radix", index=242, line=18, column=41, role=Updated, code=Ordinar
 uses	57	{name="line", index=244, line=18, column=48, role=Assigned, code=Ordinary}
 uses	58	{name="line", index=246, line=18, column=55, role=Read, code=Ordinary}
 uses	59	{name="n", index=248, line=18, column=62, role=Read, code=Ordinary}
-uses	60	{name="toString", index=250, line=18, column=64, role=Field, code=Ordinary}
-uses	61	{name="radix", index=252, line=18, column=73, role=Read, code=Ordinary}
+uses	60	{name="to_string", index=250, line=18, column=64, role=Field, code=Ordinary}
+uses	61	{name="radix", index=252, line=18, column=74, role=Read, code=Ordinary}
 uses	62	{name="print_line", index=257, line=19, column=1, role=Read, code=Ordinary}
 uses	63	{name="line", index=259, line=19, column=12, role=Read, code=Ordinary}
 uses	64	{name="hex", index=263, line=20, column=10, role=Bound, code=Ordinary}
 uses	65	{name="x", index=265, line=20, column=14, role=Bound, code=Ordinary}
 uses	66	{name="x", index=273, line=21, column=10, role=Read, code=Ordinary}
-uses	67	{name="toString", index=275, line=21, column=12, role=Field, code=Ordinary}
+uses	67	{name="to_string", index=275, line=21, column=12, role=Field, code=Ordinary}
 uses	68	{name="print_line", index=281, line=23, column=1, role=Read, code=Ordinary}
 uses	69	{name="hex", index=284, line=23, column=15, role=Read, code=Ordinary}
 uses	70	{name="hex", index=289, line=23, column=29, role=Read, code=Ordinary}
@@ -117,9 +117,9 @@ uses	71	{name="hex", index=295, line=23, column=40, role=Read, code=Ordinary}
 uses	72	{name="half", index=303, line=24, column=7, role=Bound, code=Ordinary}
 uses	73	{name="print_line", index=310, line=25, column=1, role=Read, code=Ordinary}
 uses	74	{name="half", index=313, line=25, column=15, role=Read, code=Ordinary}
-uses	75	{name="toString", index=315, line=25, column=20, role=Field, code=Ordinary}
-uses	76	{name="half", index=319, line=25, column=34, role=Read, code=Ordinary}
-uses	77	{name="toString", index=321, line=25, column=39, role=Field, code=Ordinary}
+uses	75	{name="to_string", index=315, line=25, column=20, role=Field, code=Ordinary}
+uses	76	{name="half", index=319, line=25, column=35, role=Read, code=Ordinary}
+uses	77	{name="to_string", index=321, line=25, column=40, role=Field, code=Ordinary}
 constants	9
 constants	0	1
 constants	1	8
@@ -139,31 +139,31 @@ bodies	0	{first=272, past=280}
 loop_bodies	1
 loop_bodies	0	{line=18, first=244, past=257}
 sites	25
-sites	0	{index=27, kind=Called("toString")}
-sites	1	{index=33, kind=Called("toString")}
-sites	2	{index=40, kind=Called("toString")}
-sites	3	{index=47, kind=Called("toString")}
-sites	4	{index=54, kind=Called("toString")}
-sites	5	{index=61, kind=Called("toString")}
-sites	6	{index=73, kind=Called("toString")}
-sites	7	{index=79, kind=Called("toString")}
-sites	8	{index=86, kind=Called("toString")}
-sites	9	{index=92, kind=Called("toString")}
-sites	10	{index=99, kind=Called("toString")}
-sites	11	{index=133, kind=Called("toString")}
-sites	12	{index=140, kind=Called("toString")}
-sites	13	{index=147, kind=Called("toString")}
-sites	14	{index=154, kind=Called("toString")}
-sites	15	{index=161, kind=Called("toString")}
-sites	16	{index=191, kind=Called("toString")}
-sites	17	{index=198, kind=Called("toString")}
-sites	18	{index=208, kind=Called("toString")}
-sites	19	{index=215, kind=Called("toString")}
+sites	0	{index=27, kind=Called("to_string")}
+sites	1	{index=33, kind=Called("to_string")}
+sites	2	{index=40, kind=Called("to_string")}
+sites	3	{index=47, kind=Called("to_string")}
+sites	4	{index=54, kind=Called("to_string")}
+sites	5	{index=61, kind=Called("to_string")}
+sites	6	{index=73, kind=Called("to_string")}
+sites	7	{index=79, kind=Called("to_string")}
+sites	8	{index=86, kind=Called("to_string")}
+sites	9	{index=92, kind=Called("to_string")}
+sites	10	{index=99, kind=Called("to_string")}
+sites	11	{index=133, kind=Called("to_string")}
+sites	12	{index=140, kind=Called("to_string")}
+sites	13	{index=147, kind=Called("to_string")}
+sites	14	{index=154, kind=Called("to_string")}
+sites	15	{index=161, kind=Called("to_string")}
+sites	16	{index=191, kind=Called("to_string")}
+sites	17	{index=198, kind=Called("to_string")}
+sites	18	{index=208, kind=Called("to_string")}
+sites	19	{index=215, kind=Called("to_string")}
 sites	20	{index=246, kind=GrownBy("line")}
-sites	21	{index=250, kind=Called("toString")}
-sites	22	{index=275, kind=Called("toString")}
-sites	23	{index=315, kind=Called("toString")}
-sites	24	{index=321, kind=Called("toString")}
+sites	21	{index=250, kind=Called("to_string")}
+sites	22	{index=275, kind=Called("to_string")}
+sites	23	{index=315, kind=Called("to_string")}
+sites	24	{index=321, kind=Called("to_string")}
 cost_claims	0
 loop_claims	0
 sizes	0

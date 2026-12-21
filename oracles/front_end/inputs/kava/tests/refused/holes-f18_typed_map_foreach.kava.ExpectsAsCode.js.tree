@@ -44,7 +44,7 @@ n	22	1	Name
 a	23	1	m
 a	23	2	Local	0	0
 a	23	3	5	3
-a	22	2	forEach
+a	22	2	for_each
 a	22	3	5	4
 n	21	2	Single
 n	24	1	Function
@@ -70,8 +70,8 @@ a	32	2	Integer
 a	29	4	6	5
 a	26	capture	CapturesNothing
 a	26	form	Ordinary
-a	26	at	5	13
-a	21	3	5	12
+a	26	at	5	14
+a	21	3	5	13
 n	3	statements	Return
 n	33	1	Number
 a	34	1	0000000000000000

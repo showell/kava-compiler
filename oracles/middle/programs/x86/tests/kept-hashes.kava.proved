@@ -44,10 +44,10 @@ expression	16	20	5	ArrayLit	Items(string)
 expression	17	20	20	Call	string
 expression	18	20	29	Call	string
 expression	19	21	14	Binary	string
-expression	20	21	30	Call	string
+expression	20	21	32	Call	string
 expression	21	22	14	Binary	string
-expression	22	22	30	Call	string
-expression	23	22	44	Call	string
+expression	22	22	32	Call	string
+expression	23	22	48	Call	string
 expression	24	23	14	Binary	string
 expression	25	24	14	Binary	string
 expression	26	24	18	Binary	string
@@ -98,11 +98,11 @@ expression	70	93	49	Binary	string
 expression	71	93	69	Call	string
 expression	72	94	83	Call	string
 expression	73	98	21	Call	string
-expression	74	99	22	Call	string
+expression	74	99	23	Call	string
 expression	75	100	57	Binary	string
 expression	76	100	66	Binary	string
 expression	77	100	120	Call	string
-expression	78	100	132	Call	string
+expression	78	100	133	Call	string
 expression	79	106	19	Binary	boolean
 expression	80	106	25	Step	number
 expression	81	106	41	Binary	string

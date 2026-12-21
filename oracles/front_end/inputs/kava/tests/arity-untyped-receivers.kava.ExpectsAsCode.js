@@ -11,4 +11,4 @@ o.slice = function (a) {
 };
 print_line(`${o.slice(1)}`);
 const n = 255;
-print_line(`${n.toString(16)}`);
+print_line(`${n.to_string(16)}`);

@@ -19,14 +19,14 @@ print_line(`${[1, 2, 3, 4].filter((x) => x % 2 === 0)}`);
 // forEach
 const eg = [1, 2, 3];
 let calls = 0;
-eg.forEach((x) => { ++calls; if (eg.length < 10) eg.push(x); });
+eg.for_each((x) => { ++calls; if (eg.length < 10) eg.push(x); });
 print_line(`${calls} ${eg.length}`);
 const es = [1, 2, 3, 4, 5];
 const seen = [];
-es.forEach((x) => { seen.push(x); es.pop(); });
+es.for_each((x) => { seen.push(x); es.pop(); });
 print_line(`${seen} ${es}`);
 const ez = [5, 6];
-ez.forEach((x) => { ez.splice(0, 2); seen.push(x); });
+ez.for_each((x) => { ez.splice(0, 2); seen.push(x); });
 print_line(`${seen} ${ez}`);
 
 // reduce
@@ -54,4 +54,4 @@ const ff = [1, 2, 3, 4];
 const findSeen = [];
 print_line(`${ff.find((x) => { findSeen.push(x); ff.pop(); return false; })} ${findSeen}`);
 const fig = [1, 2];
-print_line(`${fig.findIndex((x) => { fig.push(7); return x === 7; })} ${fig.length}`);
+print_line(`${fig.find_index((x) => { fig.push(7); return x === 7; })} ${fig.length}`);

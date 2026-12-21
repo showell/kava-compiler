@@ -69,18 +69,18 @@ n	32	1	Name
 a	33	1	ch
 a	33	2	Local	0	0
 a	33	3	8	48
-a	32	2	charCodeAt
+a	32	2	char_code_at
 a	32	3	8	50
 n	31	2	Single
 n	34	1	Number
 a	35	1	0000000000000000
 a	35	2	Integer
-a	31	3	8	61
+a	31	3	8	63
 a	27	4	8	46
 n	26	3	Number
 a	36	1	412e848600000000
 a	36	2	Integer
-a	26	4	8	66
+a	26	4	8	68
 a	24	4	8	30
 a	19	capture	CapturesNothing
 a	19	at	8	18

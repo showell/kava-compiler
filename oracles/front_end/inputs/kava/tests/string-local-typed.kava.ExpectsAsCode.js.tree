@@ -100,16 +100,16 @@ n	45	1	Name
 a	46	1	text
 a	46	2	Local	0	1
 a	46	3	6	26
-a	45	2	indexOf
+a	45	2	index_of
 a	45	3	6	30
 n	44	2	Single
 n	47	1	Text
 a	48	1	.
-a	44	3	6	38
+a	44	3	6	39
 n	43	3	Number
 a	49	1	3ff0000000000000
 a	49	2	Integer
-a	43	4	6	44
+a	43	4	6	45
 a	37	3	6	22
 a	34	3	6	11
 n	1	scoping	Scoped

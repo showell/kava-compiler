@@ -1,5 +1,5 @@
-// trap: kava: item read outside the string: `charAt`
+// trap: kava: item read outside the string: `char_at`
 // charAt below the start stops (JavaScript answers ""); at 0 it reads.
 const t: string = "aé€";
-print_line(t.charAt(0));
-print_line(t.charAt(-1));
+print_line(t.char_at(0));
+print_line(t.char_at(-1));

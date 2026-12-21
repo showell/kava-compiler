@@ -1,6 +1,6 @@
 // The near miss: the same arithmetic on a typed string's answers.
 const s: string = "hello";
 const t: string = "ab";
-print_line(`${s.indexOf("l") + 1} ${1 + s.length} ${t.length * 3} ${t.length - 5}`);
+print_line(`${s.index_of("l") + 1} ${1 + s.length} ${t.length * 3} ${t.length - 5}`);
 const k: i64 = "ab".length * 3;
 print_line(`${k}`);

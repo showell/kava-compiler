@@ -307,7 +307,7 @@ let () =
   pin "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nprint_line(`${f(1)}`);" ~owner:"f" Stringified "local";
   pin "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nprint_line(`${f(1)}`);" ~owner:"f" Stringified "returned";
   pin "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nprint_line(`${f(\" a \")}`);" ~owner:"f" Remade "local";
-  pin "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.toUpperCase(); return t; }\nprint_line(`${f(\"a\")}`);" ~owner:"f" Remade "returned";
+  pin "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.to_upper_case(); return t; }\nprint_line(`${f(\"a\")}`);" ~owner:"f" Remade "returned";
   pin "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nprint_line(`${f(\"a,b\")}`);" ~owner:"f" Split "local";
   pin "an array's slice used only here is local" "function f(xs: number[]): i64 { const t: number[] = xs.slice(0, 1); return t.length; }\nprint_line(`${f([1, 2])}`);" ~owner:"f" Array_sliced "local";
   pin "near miss: an array's slice returned" "function f(xs: number[]): number[] { const t: number[] = xs.slice(0, 1); return t; }\nprint_line(`${f([1, 2]).length}`);" ~owner:"f" Array_sliced "returned";
@@ -575,8 +575,8 @@ let () =
   same "s/b: String(s) of a string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nprint_line(`${f(1)}`);")
     "`String` of a value that is not a number or an integer";
   same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nprint_line(`${f(1)}`);") "this compound assignment";
-  same "s/e: toString is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nprint_line(`${f(1)}`);")
-    "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
+  same "s/e: to_string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.to_string(); return t; }\nprint_line(`${f(1)}`);")
+    "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; ++i) {\n    %s\n    print_line(`${cur}`);\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    print_line(`${row[0]}`);" else "const c: string = \"c\" + i;\n    cur = c;")
   in

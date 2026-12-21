@@ -5,7 +5,7 @@ function makeChecksum() {
   let sum = 7;
   return {
     add(text) {
-      for (const ch of text) sum = (sum * 31 + ch.charCodeAt(0)) % 1000003;
+      for (const ch of text) sum = (sum * 31 + ch.char_code_at(0)) % 1000003;
     },
     value: () => sum,
   };

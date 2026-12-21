@@ -92,7 +92,7 @@ uses	84	{name="out", index=277, line=49, column=3, role=Read, code=Ordinary}
 uses	85	{name="push", index=279, line=49, column=7, role=Field, code=Ordinary}
 uses	86	{name="st", index=281, line=49, column=12, role=Read, code=Ordinary}
 uses	87	{name="a", index=283, line=49, column=15, role=Field, code=Ordinary}
-uses	88	{name="indexOf", index=285, line=49, column=17, role=Field, code=Ordinary}
+uses	88	{name="index_of", index=285, line=49, column=17, role=Field, code=Ordinary}
 uses	89	{name="out", index=291, line=50, column=3, role=Read, code=Ordinary}
 uses	90	{name="push", index=293, line=50, column=7, role=Field, code=Ordinary}
 uses	91	{name="st", index=295, line=50, column=12, role=Read, code=Ordinary}
@@ -126,7 +126,7 @@ uses	118	{name="fractions", index=430, line=65, column=59, role=Read, code=Ordin
 uses	119	{name="a", index=432, line=65, column=69, role=Field, code=Ordinary}
 uses	120	{name="fractions", index=437, line=65, column=77, role=Read, code=Ordinary}
 uses	121	{name="a", index=439, line=65, column=87, role=Field, code=Ordinary}
-uses	122	{name="indexOf", index=441, line=65, column=89, role=Field, code=Ordinary}
+uses	122	{name="index_of", index=441, line=65, column=89, role=Field, code=Ordinary}
 uses	123	{name="churn", index=449, line=68, column=10, role=Bound, code=Ordinary}
 uses	124	{name="st", index=451, line=68, column=16, role=Bound, code=Ordinary}
 uses	125	{name="a", index=455, line=69, column=9, role=Bound, code=Ordinary}
@@ -202,10 +202,10 @@ sites	7	{index=249, kind=Called("push")}
 sites	8	{index=259, kind=Called("push")}
 sites	9	{index=272, kind=Called("push")}
 sites	10	{index=279, kind=Called("push")}
-sites	11	{index=285, kind=Called("indexOf")}
+sites	11	{index=285, kind=Called("index_of")}
 sites	12	{index=293, kind=Called("push")}
 sites	13	{index=299, kind=Called("join")}
-sites	14	{index=441, kind=Called("indexOf")}
+sites	14	{index=441, kind=Called("index_of")}
 sites	15	{index=486, kind=GrownBy("seen")}
 sites	16	{index=506, kind=Called("push")}
 sites	17	{index=527, kind=Called("pop")}

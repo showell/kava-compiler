@@ -4,17 +4,17 @@ strip_edits	6
 strip_edits	0	{start=447, end=451, text=""}
 strip_edits	1	{start=499, end=503, text=""}
 strip_edits	2	{start=695, end=699, text=""}
-strip_edits	3	{start=1262, end=1266, text=""}
-strip_edits	4	{start=1271, end=1279, text=""}
-strip_edits	5	{start=1356, end=1360, text=""}
+strip_edits	3	{start=1265, end=1269, text=""}
+strip_edits	4	{start=1274, end=1282, text=""}
+strip_edits	5	{start=1359, end=1363, text=""}
 checked_edits	7
 checked_edits	0	{start=447, end=451, text=""}
 checked_edits	1	{start=499, end=503, text=""}
 checked_edits	2	{start=695, end=699, text=""}
-checked_edits	3	{start=1262, end=1266, text=""}
-checked_edits	4	{start=1271, end=1279, text=""}
-checked_edits	5	{start=1290, end=1290, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (appends.kava, line 38)\");"}
-checked_edits	6	{start=1356, end=1361, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (appends.kava, line 41)\"), v))($kava_live(s))"}
+checked_edits	3	{start=1265, end=1269, text=""}
+checked_edits	4	{start=1274, end=1282, text=""}
+checked_edits	5	{start=1293, end=1293, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (appends.kava, line 38)\");"}
+checked_edits	6	{start=1359, end=1364, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (appends.kava, line 41)\"), v))($kava_live(s))"}
 body_wraps	0
 uses	125
 uses	0	{name="keep", index=1, line=7, column=10, role=Bound, code=Ordinary}
@@ -63,8 +63,8 @@ uses	42	{name="set", index=152, line=28, column=14, role=Field, code=Ordinary}
 uses	43	{name="s", index=154, line=28, column=18, role=Read, code=Ordinary}
 uses	44	{name="length", index=156, line=28, column=20, role=Field, code=Ordinary}
 uses	45	{name="s", index=158, line=28, column=28, role=Read, code=Ordinary}
-uses	46	{name="charCodeAt", index=160, line=28, column=30, role=Field, code=Ordinary}
-uses	47	{name="i", index=162, line=28, column=41, role=Read, code=Ordinary}
+uses	46	{name="char_code_at", index=160, line=28, column=30, role=Field, code=Ordinary}
+uses	47	{name="i", index=162, line=28, column=43, role=Read, code=Ordinary}
 uses	48	{name="print_line", index=166, line=29, column=7, role=Read, code=Ordinary}
 uses	49	{name="i", index=169, line=29, column=21, role=Read, code=Ordinary}
 uses	50	{name="s", index=171, line=29, column=26, role=Read, code=Ordinary}
@@ -73,7 +73,7 @@ uses	52	{name="s", index=175, line=29, column=38, role=Read, code=Ordinary}
 uses	53	{name="s", index=180, line=29, column=46, role=Read, code=Ordinary}
 uses	54	{name="i", index=182, line=29, column=48, role=Read, code=Ordinary}
 uses	55	{name="s", index=185, line=29, column=54, role=Read, code=Ordinary}
-uses	56	{name="indexOf", index=187, line=29, column=56, role=Field, code=Ordinary}
+uses	56	{name="index_of", index=187, line=29, column=56, role=Field, code=Ordinary}
 uses	57	{name="s", index=196, line=32, column=3, role=Updated, code=Ordinary}
 uses	58	{name="s", index=200, line=33, column=3, role=Updated, code=Ordinary}
 uses	59	{name="print_line", index=204, line=34, column=3, role=Read, code=Ordinary}
@@ -136,9 +136,9 @@ uses	115	{name="i", index=390, line=48, column=35, role=Updated, code=Ordinary}
 uses	116	{name="sum", index=392, line=48, column=38, role=Assigned, code=Ordinary}
 uses	117	{name="sum", index=395, line=48, column=45, role=Read, code=Ordinary}
 uses	118	{name="g", index=397, line=48, column=51, role=Read, code=Ordinary}
-uses	119	{name="charCodeAt", index=399, line=48, column=53, role=Field, code=Ordinary}
-uses	120	{name="i", index=401, line=48, column=64, role=Read, code=Ordinary}
-uses	121	{name="i", index=405, line=48, column=70, role=Read, code=Ordinary}
+uses	119	{name="char_code_at", index=399, line=48, column=53, role=Field, code=Ordinary}
+uses	120	{name="i", index=401, line=48, column=66, role=Read, code=Ordinary}
+uses	121	{name="i", index=405, line=48, column=72, role=Read, code=Ordinary}
 uses	122	{name="print_line", index=413, line=49, column=3, role=Read, code=Ordinary}
 uses	123	{name="sum", index=416, line=49, column=17, role=Read, code=Ordinary}
 uses	124	{name="main", index=421, line=52, column=1, role=Read, code=Ordinary}
@@ -172,15 +172,15 @@ sites	3	{index=71, kind=Called("join")}
 sites	4	{index=119, kind=GrownBy("s")}
 sites	5	{index=123, kind=Called("fromCharCode")}
 sites	6	{index=152, kind=Called("set")}
-sites	7	{index=160, kind=Called("charCodeAt")}
-sites	8	{index=187, kind=Called("indexOf")}
+sites	7	{index=160, kind=Called("char_code_at")}
+sites	8	{index=187, kind=Called("index_of")}
 sites	9	{index=196, kind=Grown("s")}
 sites	10	{index=200, kind=Grown("s")}
 sites	11	{index=288, kind=GrownBy("t")}
 sites	12	{index=316, kind=GrownBy("s")}
 sites	13	{index=350, kind=Called("slice")}
 sites	14	{index=359, kind=Called("slice")}
-sites	15	{index=399, kind=Called("charCodeAt")}
+sites	15	{index=399, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

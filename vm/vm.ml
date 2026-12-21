@@ -459,6 +459,7 @@ let method_ = (match receiver with
 | _ -> (Held)))
 | Heap.Text (text) -> (Text_method (text))
 | _ -> (Held)) in
+let name = (match method_ with Held -> name | _ -> Ast.js_spelling name) in
 (match method_ with
 | Array_method (id) -> ((array_method_effect (host) (program) (machine) (({ id = id; name = name; count = count; result_at = result_at; at = (site : Bytecode.call_site).at } : array_call))))
 | Text_method (text) -> (begin

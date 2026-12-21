@@ -15,7 +15,7 @@ class Counter {
   }
 
   addAll(list) {
-    list.forEach((n) => this.add(n));
+    list.for_each((n) => this.add(n));
     return this.count;
   }
 

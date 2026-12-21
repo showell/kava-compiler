@@ -42,8 +42,8 @@ uses	34	{name="d", index=201, line=19, column=73, role=Read, code=Ordinary}
 uses	35	{name="splice", index=203, line=19, column=75, role=Field, code=Ordinary}
 uses	36	{name="d", index=210, line=19, column=97, role=Read, code=Ordinary}
 uses	37	{name="slice", index=220, line=19, column=112, role=Field, code=Ordinary}
-uses	38	{name="charAt", index=229, line=19, column=135, role=Field, code=Ordinary}
-uses	39	{name="charCodeAt", index=236, line=19, column=156, role=Field, code=Ordinary}
+uses	38	{name="char_at", index=229, line=19, column=135, role=Field, code=Ordinary}
+uses	39	{name="char_code_at", index=236, line=19, column=157, role=Field, code=Ordinary}
 constants	5
 constants	0	3
 constants	1	25
@@ -70,8 +70,8 @@ sites	8	{index=185, kind=Called("substring")}
 sites	9	{index=194, kind=Called("substring")}
 sites	10	{index=203, kind=Called("splice")}
 sites	11	{index=220, kind=Called("slice")}
-sites	12	{index=229, kind=Called("charAt")}
-sites	13	{index=236, kind=Called("charCodeAt")}
+sites	12	{index=229, kind=Called("char_at")}
+sites	13	{index=236, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

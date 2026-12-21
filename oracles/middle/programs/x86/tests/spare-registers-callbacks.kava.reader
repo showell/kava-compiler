@@ -35,8 +35,8 @@ uses	27	{name="spin", index=110, line=26, column=46, role=Read, code=Ordinary}
 uses	28	{name="x", index=112, line=26, column=51, role=Read, code=Ordinary}
 uses	29	{name="seen", index=117, line=27, column=9, role=Bound, code=Ordinary}
 uses	30	{name="items", index=121, line=28, column=5, role=Read, code=Ordinary}
-uses	31	{name="forEach", index=123, line=28, column=11, role=Field, code=Ordinary}
-uses	32	{name="x", index=126, line=28, column=20, role=Bound, code=Ordinary}
+uses	31	{name="for_each", index=123, line=28, column=11, role=Field, code=Ordinary}
+uses	32	{name="x", index=126, line=28, column=21, role=Bound, code=Ordinary}
 uses	33	{name="seen", index=130, line=29, column=7, role=Assigned, code=Ordinary}
 uses	34	{name="seen", index=132, line=29, column=14, role=Read, code=Ordinary}
 uses	35	{name="spin", index=134, line=29, column=21, role=Read, code=Ordinary}
@@ -102,7 +102,7 @@ sites	11
 sites	0	{index=25, kind=GrownBy("s")}
 sites	1	{index=33, kind=GrownBy("k")}
 sites	2	{index=100, kind=Called("map")}
-sites	3	{index=123, kind=Called("forEach")}
+sites	3	{index=123, kind=Called("for_each")}
 sites	4	{index=132, kind=GrownBy("seen")}
 sites	5	{index=148, kind=Spread}
 sites	6	{index=152, kind=Called("sort")}

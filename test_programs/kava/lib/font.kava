@@ -292,7 +292,7 @@ function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, o
 // A string's UTF-16 code units, for the two above.
 function font_codes(text: string): i32[] {
 	const out: i32[] = [];
-	for (let i: i64 = 0; i < text.length; ++i) out.push(toI32(text.charCodeAt(i)));
+	for (let i: i64 = 0; i < text.length; ++i) out.push(toI32(text.char_code_at(i)));
 	return out;
 }
 

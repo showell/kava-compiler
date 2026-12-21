@@ -39,7 +39,7 @@ function draw(      random        , n     )      {
 
 function add(      checksum          , values          )       {
   for (const value of values) {
-    for (const ch of value) checksum.sum = (checksum.sum * 31 + toI32(ch.charCodeAt(0))) % 1000003;
+    for (const ch of value) checksum.sum = (checksum.sum * 31 + toI32(ch.char_code_at(0))) % 1000003;
   }
 }
 
@@ -59,7 +59,7 @@ const MARKS           = [",", ".", ";", "!"];
 // The subset has no parseInt, so digits are read one at a time.
 function parseNumber(text        )      {
   let n      = 0;
-  for (const digit of text) n = n * 10 + (toI32(digit.charCodeAt(0)) - 48);
+  for (const digit of text) n = n * 10 + (toI32(digit.char_code_at(0)) - 48);
   return n;
 }
 
@@ -413,7 +413,7 @@ function day(seed     , talk         )          {
   // The residents who live at a prime, counted.
   let lucky      = 0;
   for (const resident of residents) if (isPrime[resident.house]) ++lucky;
-  const largest = isPrime.lastIndexOf(true);
+  const largest = isPrime.last_index_of(true);
   add(      checksum, [String(primeCount), String(lucky), String(largest)]);
   sums.push(checksum.sum);
   if (talk) print_line(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky} residents live at a prime, checksum ${checksum.sum}`);
@@ -423,13 +423,13 @@ function day(seed     , talk         )          {
   let newsletter         = "";
   for (let issue      = 1; issue <= size * 4; ++issue) {
     const pick = draw(      random, residents.length);
-    newsletter += `${NEWS[issue % NEWS.length]} ${residents[pick].name.toUpperCase()} of ${residents[pick].district} writes in. `;
+    newsletter += `${NEWS[issue % NEWS.length]} ${residents[pick].name.to_upper_case()} of ${residents[pick].district} writes in. `;
   }
 
   const counts                   = new Map();
   for (const raw of newsletter.split(" ")) {
-    let word = raw.toLowerCase();
-    for (const mark of MARKS) word = word.replaceAll(mark, "");
+    let word = raw.to_lower_case();
+    for (const mark of MARKS) word = word.replace_all(mark, "");
     if (word === "") continue;
     counts.set(word, (counts.has(word) ? counts.get(word) : 0) + 1);
   }
@@ -447,7 +447,7 @@ function day(seed     , talk         )          {
     const most           = [];
     for (let k      = 0; k < Math.min(4, ranked.length); ++k) most.push(laidOut([`'${ranked[k].word}'`, `${ranked[k].count}`], "[", "]", 2));
     print_line(`most used: ${laidOut(most, "[", "]", 0)}`);
-    print_line(`${"headline:".padEnd(12, " ")}${newsletter.slice(0, newsletter.indexOf(".") + 1)}`);
+    print_line(`${"headline:".pad_end(12, " ")}${newsletter.slice(0, newsletter.index_of(".") + 1)}`);
   }
 
   // ── The evening's count: the lights on at each hour, 19:00 to 22:00 ──

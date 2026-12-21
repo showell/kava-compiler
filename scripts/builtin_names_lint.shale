@@ -31,6 +31,7 @@ const HOME = "middle/builtin_table.ml"
 -- "<file>" -> {count, why}. Exact counts, lowered as sites move.
 function allowed()
   return {
+    ["checks/compare_numbers.ml"] = {count = 1, why = "a vm-numbers oracle line's kind, index_of, not the string method"},
     ["checks/reader_lines.ml"] = {count = 1, why = "an oracle printer names a member read as the oracle writes it"},
     ["checks/tree_dump.ml"] = {count = 1, why = "the tree dump names a member read as the oracle writes it"},
     ["front_end/ast_lines.ml"] = {count = 4, why = "the front end prints a member as written"},
@@ -58,7 +59,7 @@ function method_names()
     if f[1] == "string" and #f >= 2 then
       local name = f[2]
       if ends_with(name, "()") then name = sub(name, 1, #name - 2) end
-      if re_find(name, "^[A-Za-z]+$") ~= nil then push(names, name) end
+      if re_find(name, "^[A-Za-z_]+$") ~= nil then push(names, name) end
     end
   end
   return names

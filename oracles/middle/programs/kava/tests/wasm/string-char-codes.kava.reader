@@ -10,24 +10,24 @@ uses	21
 uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=6, column=1, role=Read, code=Ordinary}
 uses	2	{name="t", index=10, line=6, column=15, role=Read, code=Ordinary}
-uses	3	{name="charCodeAt", index=12, line=6, column=17, role=Field, code=Ordinary}
-uses	4	{name="t", index=17, line=6, column=34, role=Read, code=Ordinary}
-uses	5	{name="charCodeAt", index=19, line=6, column=36, role=Field, code=Ordinary}
-uses	6	{name="t", index=24, line=6, column=53, role=Read, code=Ordinary}
-uses	7	{name="charCodeAt", index=26, line=6, column=55, role=Field, code=Ordinary}
-uses	8	{name="t", index=31, line=6, column=72, role=Read, code=Ordinary}
-uses	9	{name="charCodeAt", index=33, line=6, column=74, role=Field, code=Ordinary}
-uses	10	{name="t", index=38, line=6, column=91, role=Read, code=Ordinary}
-uses	11	{name="charCodeAt", index=40, line=6, column=93, role=Field, code=Ordinary}
-uses	12	{name="t", index=45, line=6, column=110, role=Read, code=Ordinary}
-uses	13	{name="charCodeAt", index=47, line=6, column=112, role=Field, code=Ordinary}
+uses	3	{name="char_code_at", index=12, line=6, column=17, role=Field, code=Ordinary}
+uses	4	{name="t", index=17, line=6, column=36, role=Read, code=Ordinary}
+uses	5	{name="char_code_at", index=19, line=6, column=38, role=Field, code=Ordinary}
+uses	6	{name="t", index=24, line=6, column=57, role=Read, code=Ordinary}
+uses	7	{name="char_code_at", index=26, line=6, column=59, role=Field, code=Ordinary}
+uses	8	{name="t", index=31, line=6, column=78, role=Read, code=Ordinary}
+uses	9	{name="char_code_at", index=33, line=6, column=80, role=Field, code=Ordinary}
+uses	10	{name="t", index=38, line=6, column=99, role=Read, code=Ordinary}
+uses	11	{name="char_code_at", index=40, line=6, column=101, role=Field, code=Ordinary}
+uses	12	{name="t", index=45, line=6, column=120, role=Read, code=Ordinary}
+uses	13	{name="char_code_at", index=47, line=6, column=122, role=Field, code=Ordinary}
 uses	14	{name="print_line", index=54, line=7, column=1, role=Read, code=Ordinary}
 uses	15	{name="t", index=57, line=7, column=15, role=Read, code=Ordinary}
-uses	16	{name="charCodeAt", index=59, line=7, column=17, role=Field, code=Ordinary}
-uses	17	{name="t", index=61, line=7, column=28, role=Read, code=Ordinary}
-uses	18	{name="length", index=63, line=7, column=30, role=Field, code=Ordinary}
-uses	19	{name="charCodeAt", index=70, line=7, column=51, role=Field, code=Ordinary}
-uses	20	{name="charCodeAt", index=77, line=7, column=74, role=Field, code=Ordinary}
+uses	16	{name="char_code_at", index=59, line=7, column=17, role=Field, code=Ordinary}
+uses	17	{name="t", index=61, line=7, column=30, role=Read, code=Ordinary}
+uses	18	{name="length", index=63, line=7, column=32, role=Field, code=Ordinary}
+uses	19	{name="char_code_at", index=70, line=7, column=53, role=Field, code=Ordinary}
+uses	20	{name="char_code_at", index=77, line=7, column=78, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -36,15 +36,15 @@ loops	0
 bodies	0
 loop_bodies	0
 sites	9
-sites	0	{index=12, kind=Called("charCodeAt")}
-sites	1	{index=19, kind=Called("charCodeAt")}
-sites	2	{index=26, kind=Called("charCodeAt")}
-sites	3	{index=33, kind=Called("charCodeAt")}
-sites	4	{index=40, kind=Called("charCodeAt")}
-sites	5	{index=47, kind=Called("charCodeAt")}
-sites	6	{index=59, kind=Called("charCodeAt")}
-sites	7	{index=70, kind=Called("charCodeAt")}
-sites	8	{index=77, kind=Called("charCodeAt")}
+sites	0	{index=12, kind=Called("char_code_at")}
+sites	1	{index=19, kind=Called("char_code_at")}
+sites	2	{index=26, kind=Called("char_code_at")}
+sites	3	{index=33, kind=Called("char_code_at")}
+sites	4	{index=40, kind=Called("char_code_at")}
+sites	5	{index=47, kind=Called("char_code_at")}
+sites	6	{index=59, kind=Called("char_code_at")}
+sites	7	{index=70, kind=Called("char_code_at")}
+sites	8	{index=77, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

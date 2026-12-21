@@ -240,8 +240,8 @@ uses	232	{name="words", index=901, line=91, column=3, role=Read, code=Ordinary}
 uses	233	{name="push", index=903, line=91, column=9, role=Field, code=Ordinary}
 uses	234	{name="ch", index=905, line=91, column=14, role=Read, code=Ordinary}
 uses	235	{name="ch", index=907, line=91, column=19, role=Read, code=Ordinary}
-uses	236	{name="toUpperCase", index=909, line=91, column=22, role=Field, code=Ordinary}
-uses	237	{name="i", index=915, line=91, column=44, role=Read, code=Ordinary}
+uses	236	{name="to_upper_case", index=909, line=91, column=22, role=Field, code=Ordinary}
+uses	237	{name="i", index=915, line=91, column=46, role=Read, code=Ordinary}
 uses	238	{name="joined", index=920, line=93, column=5, role=Bound, code=Ordinary}
 uses	239	{name="w", index=927, line=94, column=12, role=Bound, code=Ordinary}
 uses	240	{name="words", index=929, line=94, column=17, role=Read, code=Ordinary}
@@ -334,7 +334,7 @@ sites	19	{index=853, kind=Spread}
 sites	20	{index=856, kind=Called("keys")}
 sites	21	{index=861, kind=Called("slice")}
 sites	22	{index=903, kind=Called("push")}
-sites	23	{index=909, kind=Called("toUpperCase")}
+sites	23	{index=909, kind=Called("to_upper_case")}
 sites	24	{index=940, kind=Grown("joined")}
 cost_claims	0
 loop_claims	0

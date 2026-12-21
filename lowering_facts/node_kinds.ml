@@ -136,7 +136,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text
         | Member { key = "slice"; _ } when is_array -> receiver_kind
-        | Member { key = ("unshift" | "lastIndexOf"); _ } when is_array -> Some Value_kind.Integer
+        | Member { key = ("unshift" | "last_index_of"); _ } when is_array -> Some Value_kind.Integer
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in

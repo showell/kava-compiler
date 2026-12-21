@@ -11,4 +11,4 @@ expression	1	15	19	Call	i64
 expression	2	15	20	ArrayLit	Items(string)
 signatures	2
 signature	0	4	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]
-signature	1	6	17	""	Unknown	[("r", Unknown)]
+signature	1	6	18	""	Unknown	[("r", Unknown)]

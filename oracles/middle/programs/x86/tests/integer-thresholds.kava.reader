@@ -74,8 +74,8 @@ uses	66	{name="length", index=219, line=48, column=28, role=Field, code=Ordinary
 uses	67	{name="i", index=222, line=48, column=38, role=Updated, code=Ordinary}
 uses	68	{name="c", index=226, line=49, column=11, role=Bound, code=Ordinary}
 uses	69	{name="text", index=228, line=49, column=15, role=Read, code=Ordinary}
-uses	70	{name="charCodeAt", index=230, line=49, column=20, role=Field, code=Ordinary}
-uses	71	{name="i", index=232, line=49, column=31, role=Read, code=Ordinary}
+uses	70	{name="char_code_at", index=230, line=49, column=20, role=Field, code=Ordinary}
+uses	71	{name="i", index=232, line=49, column=33, role=Read, code=Ordinary}
 uses	72	{name="h16", index=235, line=50, column=5, role=Assigned, code=Ordinary}
 uses	73	{name="h16", index=238, line=50, column=12, role=Read, code=Ordinary}
 uses	74	{name="c", index=242, line=50, column=23, role=Read, code=Ordinary}
@@ -315,7 +315,7 @@ loop_bodies	13	{line=132, first=782, past=792}
 loop_bodies	14	{line=134, first=811, past=817}
 loop_bodies	15	{line=136, first=836, past=846}
 sites	6
-sites	0	{index=230, kind=Called("charCodeAt")}
+sites	0	{index=230, kind=Called("char_code_at")}
 sites	1	{index=427, kind=Called("floor")}
 sites	2	{index=436, kind=Called("floor")}
 sites	3	{index=555, kind=Called("push")}

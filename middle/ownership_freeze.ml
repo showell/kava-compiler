@@ -9,10 +9,10 @@ let is_items_method key : bool =
 
 let is_fresh_method key : bool =
   match key with
-  | "indexOf" | "lastIndexOf" | "findIndex" | "includes" | "some" | "every" | "has" | "delete" | "push" | "unshift" | "charCodeAt"
-  | "codePointAt" | "startsWith" | "endsWith" | "localeCompare" | "join" | "toString" | "toFixed" | "charAt" | "trim" | "trimStart"
-  | "trimEnd" | "toUpperCase" | "toLowerCase" | "repeat" | "padStart" | "padEnd" | "replace" | "replaceAll" | "substring" | "split"
-  | "clear" | "forEach" ->
+  | "index_of" | "last_index_of" | "find_index" | "includes" | "some" | "every" | "has" | "delete" | "push" | "unshift" | "char_code_at"
+  | "code_point_at" | "starts_with" | "ends_with" | "localeCompare" | "join" | "to_string" | "toFixed" | "char_at" | "trim" | "trim_start"
+  | "trim_end" | "to_upper_case" | "to_lower_case" | "repeat" | "pad_start" | "pad_end" | "replace" | "replace_all" | "substring" | "split"
+  | "clear" | "for_each" ->
     true
   | _ -> false
 

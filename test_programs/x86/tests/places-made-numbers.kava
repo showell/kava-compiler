@@ -16,4 +16,4 @@ print_line(`${e.splice("x", e.length)} ${e} ${[1, 2, 3].splice(1, true)} ${[1, 2
 // (the stale register x86 once kept for it in a search from a position is
 // guarded by kava/tests/searches-from-a-position.kava).
 const d = [1, 2, 3, 4];
-print_line(`${"abcd".substring("x", "y")} ${"abcd".substring(1, "q")} ${d.splice("abc", "2")} ${d} ${[1, 2, 3].slice("q", 3)} ${"abc".charAt("z")} ${"abc".charCodeAt("z")}`);
+print_line(`${"abcd".substring("x", "y")} ${"abcd".substring(1, "q")} ${d.splice("abc", "2")} ${d} ${[1, 2, 3].slice("q", 3)} ${"abc".char_at("z")} ${"abc".char_code_at("z")}`);

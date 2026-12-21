@@ -33,7 +33,7 @@ function makeChecksum(seed) {
       // SUPPORTS for ... of, over an array
       for (const value of values) {
         // SUPPORTS String(x), and for ... of over a string
-        for (const ch of String(value)) sum = (sum * 31 + ch.charCodeAt(0)) % 1000003;
+        for (const ch of String(value)) sum = (sum * 31 + ch.char_code_at(0)) % 1000003;
       }
     },
     value: () => sum,
@@ -69,7 +69,7 @@ for (let i = 0; i < SIZE * 20; ++i) {
 // The subset has no parseInt, so digits are read one at a time.
 function parseNumber(text) {
   let n = 0;
-  for (const digit of text) n = n * 10 + (digit.charCodeAt(0) - 48);
+  for (const digit of text) n = n * 10 + (digit.char_code_at(0) - 48);
   return n;
 }
 
@@ -341,7 +341,7 @@ let primeCount = 0;
 for (let n = 0; n <= LIMIT; ++n) if (isPrime[n]) ++primeCount;
 // SUPPORTS destructuring in parameters
 const lucky = residents.filter(({ house }) => isPrime[house]);
-const largest = isPrime.lastIndexOf(true);
+const largest = isPrime.last_index_of(true);
 checksum.add(primeCount, lucky.length, largest);
 print_line(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky.length} residents live at a prime, checksum ${checksum.value()}`);
 
@@ -355,14 +355,14 @@ const NEWS = [
 let newsletter = "";
 for (let issue = 1; issue <= SIZE * 4; ++issue) {
   const { name, district } = residents[random(residents.length)];
-  newsletter += `${NEWS[issue % NEWS.length]} ${name.toUpperCase()} of ${district} writes in. `;
+  newsletter += `${NEWS[issue % NEWS.length]} ${name.to_upper_case()} of ${district} writes in. `;
 }
 
 const counts = new Map();
 for (const raw of newsletter.split(" ")) {
-  let word = raw.toLowerCase();
+  let word = raw.to_lower_case();
   // SUPPORTS the string methods (replaceAll here)
-  for (const mark of [",", ".", ";", "!"]) word = word.replaceAll(mark, "");
+  for (const mark of [",", ".", ";", "!"]) word = word.replace_all(mark, "");
   if (word === "") continue;
   counts.set(word, (counts.get(word) ?? 0) + 1);
 }
@@ -373,7 +373,7 @@ const longest = [...new Set(counts.keys())].reduce((best, w) => (w.length > best
 for (const [word, n] of ranked.slice(0, 10)) checksum.add(word, n);
 print_line(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.value()}`);
 print_line(`most used: ${ranked.slice(0, 4).map(([w, n]) => `${w} ${n}`).join(", ")}`);
-print_line(`${"headline:".padEnd(12)}${newsletter.slice(0, newsletter.indexOf(".") + 1)}`);
+print_line(`${"headline:".pad_end(12)}${newsletter.slice(0, newsletter.index_of(".") + 1)}`);
 
 // ── The finale: evening falls, on the timers ──
 

@@ -23,13 +23,13 @@ function unpacked() {
 // item and its index, never the array.
 function walked() {
   let total = 0;
-  XS.forEach((v, i) => {
+  XS.for_each((v, i) => {
     total = total + v + i;
   });
-  XS.forEach(function (v) {
+  XS.for_each(function (v) {
     total = total + v;
   });
-  XS.forEach(((v) => {
+  XS.for_each(((v) => {
     total = total + v;
   }));
   return total;

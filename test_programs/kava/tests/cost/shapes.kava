@@ -17,7 +17,7 @@ size rest_of(n) {
 
 function rows_by_name(xs: i64[]): i64 cost linear(xs.length) {
   let t = 0;
-  xs.forEach((r) => {
+  xs.for_each((r) => {
     t = r;
   });
   return xs.length;

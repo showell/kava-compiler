@@ -5,21 +5,21 @@
 const n      = 255;
 const f         = 0.1;
 const z         = -0;
-print_line(`${n.toString()} ${n.toString(10)} ${n.toString(16)} ${n.toString(2)} ${n.toString(36)} ${n.toString(8)}`);
-print_line(`${f.toString()} ${f.toString(10)} ${z.toString()} ${z.toString(2)} ${z.toString(10)}`);
+print_line(`${n.to_string()} ${n.to_string(10)} ${n.to_string(16)} ${n.to_string(2)} ${n.to_string(36)} ${n.to_string(8)}`);
+print_line(`${f.to_string()} ${f.to_string(10)} ${z.to_string()} ${z.to_string(2)} ${z.to_string(10)}`);
 const big         = 9007199254740992;
 const negative      = -255;
 const zero      = 0;
-print_line(`${big.toString(2)} ${big.toString(36)} ${negative.toString(16)} ${zero.toString(7)} ${big.toString()}`);
+print_line(`${big.to_string(2)} ${big.to_string(36)} ${negative.to_string(16)} ${zero.to_string(7)} ${big.to_string()}`);
 const nan         = Number("x");
 const inf         = 1 / 0;
-print_line(`${nan.toString(16)} ${inf.toString(2)} ${(-inf).toString(3)} ${nan.toString()}`);
+print_line(`${nan.to_string(16)} ${inf.to_string(2)} ${(-inf).to_string(3)} ${nan.to_string()}`);
 let line         = "";
-for (let radix      = 2; radix <= 36; ++radix) line = line + n.toString(radix) + " ";
+for (let radix      = 2; radix <= 36; ++radix) line = line + n.to_string(radix) + " ";
 print_line(line);
 function hex(x     )         {
-  return x.toString(16);
+  return x.to_string(16);
 }
 print_line(`${hex(48879)} ${hex(-1)} ${hex(4096)}`);
 const half         = -1.5;
-print_line(`${half.toString()} ${half.toString(10)}`);
+print_line(`${half.to_string()} ${half.to_string(10)}`);

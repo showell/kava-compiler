@@ -6,8 +6,8 @@ let s: string = "";
 for (let i: i32 = 0; i < 200; ++i) s = s + "abcde";
 let n: i32 = 0;
 for (let i: i32 = 0; i < 200; ++i) {
-  if ((s + "y").at(-1) === "y" && (s + "y").charAt(1000) === "y" && (s + "q")[3] === "d" && (s + "v").codePointAt(0) === 97) ++n;
-  if ((s + "v").charCodeAt(1) === 98 && (s + "x").startsWith("ab") && (s + "z").endsWith("ez") && (s + "w").lastIndexOf("e") === 999) ++n;
-  if ((s + "w").indexOf("w") === 1000 && (s + "w").includes("ea")) ++n;
+  if ((s + "y").at(-1) === "y" && (s + "y").char_at(1000) === "y" && (s + "q")[3] === "d" && (s + "v").code_point_at(0) === 97) ++n;
+  if ((s + "v").char_code_at(1) === 98 && (s + "x").starts_with("ab") && (s + "z").ends_with("ez") && (s + "w").last_index_of("e") === 999) ++n;
+  if ((s + "w").index_of("w") === 1000 && (s + "w").includes("ea")) ++n;
 }
 print_line(`${n}`);

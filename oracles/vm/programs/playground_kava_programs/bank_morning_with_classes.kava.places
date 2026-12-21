@@ -91,8 +91,8 @@ code 11: form Ordinary
 8  Binary 83:79
 10  Call 83:50
 code 12: form Ordinary
-1  MethodLookup 84:34
-2  CallMethod 84:34
+1  MethodLookup 84:35
+2  CallMethod 84:35
 code 13: form Ordinary
 1  GetProperty 85:32
 code 14 (main): form Ordinary
@@ -184,9 +184,9 @@ declaration 12 83:7
 139  MakeClosure 83:40
 140  CallMethod 83:24
 142  LoadBoxed 84:1
-143  MethodLookup 84:13
-144  MakeClosure 84:14
-145  CallMethod 84:13
+143  MethodLookup 84:14
+144  MakeClosure 84:15
+145  CallMethod 84:14
 149  LoadBoxed 85:15
 150  MethodLookup 85:23
 151  MakeClosure 85:24

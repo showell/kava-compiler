@@ -27,7 +27,7 @@ n	13	1	Name
 a	14	1	grid
 a	14	2	Local	0	0
 a	14	3	4	3
-a	13	2	forEach
+a	13	2	for_each
 a	13	3	4	7
 n	12	2	Single
 n	15	1	Function
@@ -61,8 +61,8 @@ a	20	capture	CapturesNothing
 a	20	at	5	16
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
-a	17	at	4	16
-a	12	3	4	15
+a	17	at	4	17
+a	12	3	4	16
 n	3	statements	Return
 n	27	1	Name
 a	28	1	t

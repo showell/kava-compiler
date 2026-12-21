@@ -45,7 +45,7 @@ n	24	1	Name
 a	25	1	rows
 a	25	2	Local	0	0
 a	25	3	4	1
-a	24	2	forEach
+a	24	2	for_each
 a	24	3	4	5
 n	23	2	Single
 n	26	1	Function
@@ -60,19 +60,19 @@ n	31	1	Member
 n	32	1	Name
 a	33	1	out
 a	33	2	Local	1	1
-a	33	3	4	23
+a	33	3	4	24
 a	32	2	push
-a	32	3	4	26
+a	32	3	4	27
 n	31	2	Single
 n	34	1	Name
 a	35	1	row
 a	35	2	Local	0	0
-a	35	3	4	32
-a	31	3	4	31
+a	35	3	4	33
+a	31	3	4	32
 a	28	capture	CapturesNothing
 a	28	form	Ordinary
-a	28	at	4	14
-a	23	3	4	13
+a	28	at	4	15
+a	23	3	4	14
 n	1	statements	Expression
 n	36	1	Call
 n	37	1	Name

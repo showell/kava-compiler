@@ -29,7 +29,7 @@ n	16	1	Name
 a	17	1	xs
 a	17	2	Local	0	0
 a	17	3	4	3
-a	16	2	forEach
+a	16	2	for_each
 a	16	3	4	5
 n	15	2	Single
 n	18	1	Function
@@ -57,8 +57,8 @@ a	26	2	Integer
 a	23	4	5	5
 a	20	capture	CapturesNothing
 a	20	form	Ordinary
-a	20	at	4	15
-a	15	3	4	14
+a	20	at	4	16
+a	15	3	4	15
 n	3	statements	Return
 n	27	1	Member
 n	28	1	Name

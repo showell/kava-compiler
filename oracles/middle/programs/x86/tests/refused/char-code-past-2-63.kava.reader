@@ -18,12 +18,12 @@ uses	10	{name="i", index=37, line=5, column=35, role=Updated, code=Ordinary}
 uses	11	{name="print_line", index=39, line=5, column=38, role=Read, code=Ordinary}
 uses	12	{name="i", index=42, line=5, column=52, role=Read, code=Ordinary}
 uses	13	{name="odd", index=44, line=5, column=57, role=Read, code=Ordinary}
-uses	14	{name="charCodeAt", index=46, line=5, column=61, role=Field, code=Ordinary}
-uses	15	{name="i", index=48, line=5, column=72, role=Read, code=Ordinary}
+uses	14	{name="char_code_at", index=46, line=5, column=61, role=Field, code=Ordinary}
+uses	15	{name="i", index=48, line=5, column=74, role=Read, code=Ordinary}
 uses	16	{name="print_line", index=53, line=6, column=1, role=Read, code=Ordinary}
 uses	17	{name="String", index=56, line=6, column=15, role=Read, code=Ordinary}
 uses	18	{name="fromCharCode", index=58, line=6, column=22, role=Field, code=Ordinary}
-uses	19	{name="charCodeAt", index=63, line=6, column=56, role=Field, code=Ordinary}
+uses	19	{name="char_code_at", index=63, line=6, column=56, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -35,9 +35,9 @@ loop_bodies	1
 loop_bodies	0	{line=5, first=39, past=53}
 sites	4
 sites	0	{index=5, kind=Called("fromCharCode")}
-sites	1	{index=46, kind=Called("charCodeAt")}
+sites	1	{index=46, kind=Called("char_code_at")}
 sites	2	{index=58, kind=Called("fromCharCode")}
-sites	3	{index=63, kind=Called("charCodeAt")}
+sites	3	{index=63, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -1,4 +1,4 @@
-// refused: not compiled yet: the method `pop` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value) (line 11, column 6)
+// refused: not compiled yet: the method `pop` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s last_index_of of one value) (line 11, column 6)
 // A proved loop's store, `a[x]` with `x < n`, has no test of its own in
 // js-to-wasm (`loop_hoisting`, `store_guarded`: wasm/roc/LowerHoisting.roc, LowerTraps.roc), which
 // holds because no array shrinks there: every array method but `push` is

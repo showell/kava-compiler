@@ -26,12 +26,12 @@ n	14	1	Name
 a	15	1	a
 a	15	2	Local	0	0
 a	15	3	4	19
-a	14	2	indexOf
+a	14	2	index_of
 a	14	3	4	20
 n	13	2	Single
 n	16	1	Text
 a	17	1	x
-a	13	3	4	28
+a	13	3	4	29
 n	4	rest	NoRest
 a	3	names	a
 a	3	names	k

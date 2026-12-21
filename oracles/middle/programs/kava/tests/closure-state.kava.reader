@@ -6,25 +6,25 @@ strip_edits	1	{start=505, end=511, text=""}
 strip_edits	2	{start=519, end=529, text=""}
 strip_edits	3	{start=535, end=543, text=""}
 strip_edits	4	{start=544, end=550, text=""}
-strip_edits	5	{start=669, end=674, text=""}
-strip_edits	6	{start=677, end=682, text=""}
-strip_edits	7	{start=683, end=688, text=""}
-strip_edits	8	{start=818, end=828, text=""}
-strip_edits	9	{start=847, end=853, text=""}
+strip_edits	5	{start=671, end=676, text=""}
+strip_edits	6	{start=679, end=684, text=""}
+strip_edits	7	{start=685, end=690, text=""}
+strip_edits	8	{start=820, end=830, text=""}
+strip_edits	9	{start=849, end=855, text=""}
 checked_edits	13
 checked_edits	0	{start=461, end=490, text=""}
 checked_edits	1	{start=505, end=511, text=""}
 checked_edits	2	{start=519, end=529, text=""}
 checked_edits	3	{start=535, end=543, text=""}
 checked_edits	4	{start=544, end=550, text=""}
-checked_edits	5	{start=669, end=674, text=""}
-checked_edits	6	{start=677, end=682, text=""}
-checked_edits	7	{start=683, end=688, text=""}
-checked_edits	8	{start=693, end=699, text="{ const result ="}
-checked_edits	9	{start=706, end=706, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (closure-state.kava, line 14)\"); return result; }"}
-checked_edits	10	{start=818, end=828, text=""}
-checked_edits	11	{start=842, end=842, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (closure-state.kava, line 26)\");"}
-checked_edits	12	{start=847, end=853, text=""}
+checked_edits	5	{start=671, end=676, text=""}
+checked_edits	6	{start=679, end=684, text=""}
+checked_edits	7	{start=685, end=690, text=""}
+checked_edits	8	{start=695, end=701, text="{ const result ="}
+checked_edits	9	{start=708, end=708, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (closure-state.kava, line 14)\"); return result; }"}
+checked_edits	10	{start=820, end=830, text=""}
+checked_edits	11	{start=844, end=844, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (closure-state.kava, line 26)\");"}
+checked_edits	12	{start=849, end=855, text=""}
 body_wraps	0
 uses	37
 uses	0	{name="add", index=10, line=10, column=10, role=Bound, code=Ordinary}
@@ -38,7 +38,7 @@ uses	7	{name="checksum", index=36, line=11, column=42, role=Read, code=Ordinary}
 uses	8	{name="sum", index=38, line=11, column=51, role=Field, code=Ordinary}
 uses	9	{name="toI32", index=42, line=11, column=62, role=Read, code=Ordinary}
 uses	10	{name="ch", index=44, line=11, column=68, role=Read, code=Ordinary}
-uses	11	{name="charCodeAt", index=46, line=11, column=71, role=Field, code=Ordinary}
+uses	11	{name="char_code_at", index=46, line=11, column=71, role=Field, code=Ordinary}
 uses	12	{name="byAge", index=57, line=14, column=10, role=Bound, code=Ordinary}
 uses	13	{name="a", index=59, line=14, column=16, role=Bound, code=Ordinary}
 uses	14	{name="b", index=63, line=14, column=24, role=Bound, code=Ordinary}
@@ -81,7 +81,7 @@ bodies	4	{first=155, past=165}
 loop_bodies	1
 loop_bodies	0	{line=11, first=31, past=55}
 sites	2
-sites	0	{index=46, kind=Called("charCodeAt")}
+sites	0	{index=46, kind=Called("char_code_at")}
 sites	1	{index=159, kind=Called("join")}
 cost_claims	0
 loop_claims	0

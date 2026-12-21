@@ -1,21 +1,21 @@
 kava-reader 1
 file	"cost-constant-receivers.kava"
 strip_edits	5
-strip_edits	0	{start=298, end=308, text=""}
-strip_edits	1	{start=309, end=314, text=""}
-strip_edits	2	{start=314, end=337, text=""}
-strip_edits	3	{start=352, end=362, text=""}
-strip_edits	4	{start=544, end=623, text=""}
+strip_edits	0	{start=300, end=310, text=""}
+strip_edits	1	{start=311, end=316, text=""}
+strip_edits	2	{start=316, end=339, text=""}
+strip_edits	3	{start=354, end=364, text=""}
+strip_edits	4	{start=548, end=627, text=""}
 checked_edits	9
-checked_edits	0	{start=298, end=308, text=""}
-checked_edits	1	{start=309, end=314, text=""}
-checked_edits	2	{start=315, end=315, text="/* "}
-checked_edits	3	{start=337, end=337, text=" */"}
-checked_edits	4	{start=352, end=362, text=""}
-checked_edits	5	{start=368, end=368, text=" if (!((Array.isArray(seen) && seen.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type seen: string[] failed (cost-constant-receivers.kava, line 3)\");"}
-checked_edits	6	{start=521, end=527, text="{ const result ="}
-checked_edits	7	{start=540, end=540, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=544, end=559, text="function $kava_size_consonants"}
+checked_edits	0	{start=300, end=310, text=""}
+checked_edits	1	{start=311, end=316, text=""}
+checked_edits	2	{start=317, end=317, text="/* "}
+checked_edits	3	{start=339, end=339, text=" */"}
+checked_edits	4	{start=354, end=364, text=""}
+checked_edits	5	{start=370, end=370, text=" if (!((Array.isArray(seen) && seen.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type seen: string[] failed (cost-constant-receivers.kava, line 3)\");"}
+checked_edits	6	{start=525, end=531, text="{ const result ="}
+checked_edits	7	{start=544, end=544, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-constant-receivers.kava, line 2)\"); return result; }"}
+checked_edits	8	{start=548, end=563, text="function $kava_size_consonants"}
 body_wraps	0
 uses	28
 uses	0	{name="consonants", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -26,17 +26,17 @@ uses	4	{name="seen", index=20, line=3, column=9, role=Bound, code=Ordinary}
 uses	5	{name="x", index=32, line=4, column=14, role=Bound, code=Ordinary}
 uses	6	{name="xs", index=34, line=4, column=19, role=Read, code=Ordinary}
 uses	7	{name="vowel", index=38, line=5, column=11, role=Bound, code=Ordinary}
-uses	8	{name="indexOf", index=42, line=5, column=27, role=Field, code=Ordinary}
-uses	9	{name="x", index=44, line=5, column=35, role=Read, code=Ordinary}
-uses	10	{name="includes", index=55, line=5, column=57, role=Field, code=Ordinary}
-uses	11	{name="x", index=57, line=5, column=66, role=Read, code=Ordinary}
+uses	8	{name="index_of", index=42, line=5, column=27, role=Field, code=Ordinary}
+uses	9	{name="x", index=44, line=5, column=36, role=Read, code=Ordinary}
+uses	10	{name="includes", index=55, line=5, column=58, role=Field, code=Ordinary}
+uses	11	{name="x", index=57, line=5, column=67, role=Read, code=Ordinary}
 uses	12	{name="vowel", index=63, line=6, column=10, role=Read, code=Ordinary}
 uses	13	{name="seen", index=65, line=6, column=19, role=Read, code=Ordinary}
-uses	14	{name="indexOf", index=67, line=6, column=24, role=Field, code=Ordinary}
-uses	15	{name="x", index=69, line=6, column=32, role=Read, code=Ordinary}
-uses	16	{name="seen", index=74, line=6, column=40, role=Read, code=Ordinary}
-uses	17	{name="push", index=76, line=6, column=45, role=Field, code=Ordinary}
-uses	18	{name="x", index=78, line=6, column=50, role=Read, code=Ordinary}
+uses	14	{name="index_of", index=67, line=6, column=24, role=Field, code=Ordinary}
+uses	15	{name="x", index=69, line=6, column=33, role=Read, code=Ordinary}
+uses	16	{name="seen", index=74, line=6, column=41, role=Read, code=Ordinary}
+uses	17	{name="push", index=76, line=6, column=46, role=Field, code=Ordinary}
+uses	18	{name="x", index=78, line=6, column=51, role=Read, code=Ordinary}
 uses	19	{name="seen", index=83, line=8, column=10, role=Read, code=Ordinary}
 uses	20	{name="length", index=85, line=8, column=15, role=Field, code=Ordinary}
 uses	21	{name="n", index=91, line=11, column=17, role=Bound, code=Ordinary}
@@ -61,13 +61,13 @@ bodies	2	{first=94, past=118}
 loop_bodies	1
 loop_bodies	0	{line=4, first=36, past=82}
 sites	5
-sites	0	{index=42, kind=Called("indexOf")}
+sites	0	{index=42, kind=Called("index_of")}
 sites	1	{index=55, kind=Called("includes")}
-sites	2	{index=67, kind=Called("indexOf")}
+sites	2	{index=67, kind=Called("index_of")}
 sites	3	{index=76, kind=Called("push")}
 sites	4	{index=98, kind=Called("from")}
 cost_claims	1
-cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=40}, body=Framed({open=339, close=541}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="consonants", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=2, column=40}, body=Framed({open=341, close=545}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"consonants"

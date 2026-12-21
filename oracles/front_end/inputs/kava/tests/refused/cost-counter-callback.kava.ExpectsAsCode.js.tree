@@ -30,7 +30,7 @@ n	13	1	Name
 a	14	1	xs
 a	14	2	Local	0	0
 a	14	3	4	3
-a	13	2	forEach
+a	13	2	for_each
 a	13	3	4	5
 n	12	2	Single
 n	15	1	Function
@@ -44,13 +44,13 @@ n	19	1	Update
 n	20	1	ToName
 a	21	1	n
 a	21	2	Local	1	2
-a	21	3	4	25
+a	21	3	4	26
 a	20	2	Increment
-a	20	3	4	23
+a	20	3	4	24
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
-a	17	at	4	14
-a	12	3	4	13
+a	17	at	4	15
+a	12	3	4	14
 n	3	statements	Declare
 a	22	1	Let
 n	22	2	Declarator

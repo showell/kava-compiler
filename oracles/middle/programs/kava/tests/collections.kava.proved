@@ -43,8 +43,8 @@ expression	17	32	8	Call	i64
 expression	18	34	20	Call	number
 expression	19	34	30	Member	i64
 expression	20	34	52	Call	boolean
-expression	21	34	69	Call	i64
-expression	22	34	83	Call	string
+expression	21	34	70	Call	i64
+expression	22	34	84	Call	string
 expression	23	35	17	Call	Items(i32)
 expression	24	35	25	Call	string
 expression	25	37	23	Call	Record([("owner", string), ("balance", i64)])

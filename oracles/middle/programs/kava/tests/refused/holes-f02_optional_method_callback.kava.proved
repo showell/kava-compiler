@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	14	type: `arr` would be the i64[] itself, which untyped code could change: name the array
+refused	typing	4	15	type: `arr` would be the i64[] itself, which untyped code could change: name the array

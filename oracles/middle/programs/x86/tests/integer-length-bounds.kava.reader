@@ -107,8 +107,8 @@ uses	99	{name="i", index=407, line=69, column=35, role=Updated, code=Ordinary}
 uses	100	{name="codes", index=409, line=69, column=38, role=Assigned, code=Ordinary}
 uses	101	{name="codes", index=411, line=69, column=46, role=Read, code=Ordinary}
 uses	102	{name="s", index=413, line=69, column=54, role=Read, code=Ordinary}
-uses	103	{name="charCodeAt", index=415, line=69, column=56, role=Field, code=Ordinary}
-uses	104	{name="i", index=417, line=69, column=67, role=Read, code=Ordinary}
+uses	103	{name="char_code_at", index=415, line=69, column=56, role=Field, code=Ordinary}
+uses	104	{name="i", index=417, line=69, column=69, role=Read, code=Ordinary}
 uses	105	{name="k", index=421, line=70, column=7, role=Bound, code=Ordinary}
 uses	106	{name="steps", index=426, line=71, column=7, role=Bound, code=Ordinary}
 uses	107	{name="k", index=432, line=72, column=10, role=Read, code=Ordinary}
@@ -245,7 +245,7 @@ sites	7	{index=303, kind=Called("push")}
 sites	8	{index=307, kind=Called("shift")}
 sites	9	{index=370, kind=Called("push")}
 sites	10	{index=411, kind=GrownBy("codes")}
-sites	11	{index=415, kind=Called("charCodeAt")}
+sites	11	{index=415, kind=Called("char_code_at")}
 sites	12	{index=441, kind=GrownBy("k")}
 sites	13	{index=513, kind=GrownBy("s")}
 sites	14	{index=566, kind=Called("push")}

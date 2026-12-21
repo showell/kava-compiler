@@ -61,29 +61,29 @@ let text_facts (m : text_method) : text_facts =
   let producer ?(stops = []) name parameters answer measure = { name; parameters; answer; role = Producer; stops; measure } in
   let one = Some One and receiver = Some Receiver_length and longest = Past_longest_string in
   match m with
-  | Char_at -> query ~stops:[ Outside_the_string ] "charAt" [ Index ] Text_answer one
+  | Char_at -> query ~stops:[ Outside_the_string ] "char_at" [ Index ] Text_answer one
   | At -> query ~stops:[ Outside_the_string ] "at" [ Index ] Text_answer one
-  | Char_code_at -> query ~stops:[ Outside_the_string ] "charCodeAt" [ Index ] Code_unit one
-  | Code_point_at -> query ~stops:[ Outside_the_string ] "codePointAt" [ Index ] Code_point None
-  | Index_of -> query "indexOf" [ Text ] Position receiver
-  | Last_index_of -> query "lastIndexOf" [ Text ] Position receiver
+  | Char_code_at -> query ~stops:[ Outside_the_string ] "char_code_at" [ Index ] Code_unit one
+  | Code_point_at -> query ~stops:[ Outside_the_string ] "code_point_at" [ Index ] Code_point None
+  | Index_of -> query "index_of" [ Text ] Position receiver
+  | Last_index_of -> query "last_index_of" [ Text ] Position receiver
   | Includes -> query "includes" [ Text ] Truth receiver
-  | Starts_with -> query "startsWith" [ Text ] Truth receiver
-  | Ends_with -> query "endsWith" [ Text ] Truth receiver
+  | Starts_with -> query "starts_with" [ Text ] Truth receiver
+  | Ends_with -> query "ends_with" [ Text ] Truth receiver
   | Slice -> producer "slice" [ Index; Index ] Text_answer (Some Result_length)
   | Substring -> producer "substring" [ Index; Index ] Text_answer None
   | Concat -> producer ~stops:[ longest ] "concat" [ Text ] Text_answer (Some Receiver_and_argument_lengths)
   | Repeat -> producer ~stops:[ Times_a_fraction_or_below_zero; longest ] "repeat" [ Index ] Text_answer None
-  | Pad_start -> producer ~stops:[ Pad_past_ascii; longest ] "padStart" [ Index; Text ] Text_answer None
-  | Pad_end -> producer ~stops:[ Pad_past_ascii; longest ] "padEnd" [ Index; Text ] Text_answer None
+  | Pad_start -> producer ~stops:[ Pad_past_ascii; longest ] "pad_start" [ Index; Text ] Text_answer None
+  | Pad_end -> producer ~stops:[ Pad_past_ascii; longest ] "pad_end" [ Index; Text ] Text_answer None
   | Trim -> producer "trim" [] Text_answer receiver
-  | Trim_start -> producer "trimStart" [] Text_answer None
-  | Trim_end -> producer "trimEnd" [] Text_answer None
-  | To_upper_case -> producer ~stops:[ Case_past_ascii ] "toUpperCase" [] Text_answer receiver
-  | To_lower_case -> producer ~stops:[ Case_past_ascii ] "toLowerCase" [] Text_answer receiver
-  | Replace_all -> producer ~stops:[ Empty_or_dollar_pattern; longest ] "replaceAll" [ Text; Text ] Text_answer None
+  | Trim_start -> producer "trim_start" [] Text_answer None
+  | Trim_end -> producer "trim_end" [] Text_answer None
+  | To_upper_case -> producer ~stops:[ Case_past_ascii ] "to_upper_case" [] Text_answer receiver
+  | To_lower_case -> producer ~stops:[ Case_past_ascii ] "to_lower_case" [] Text_answer receiver
+  | Replace_all -> producer ~stops:[ Empty_or_dollar_pattern; longest ] "replace_all" [ Text; Text ] Text_answer None
   | Split -> producer ~stops:[ Pair_split ] "split" [ Text ] Texts_answer receiver
-  | To_string -> producer "toString" [] Text_answer None
+  | To_string -> producer "to_string" [] Text_answer None
 
 let longest_text = (1 lsl 29) - 24
 
@@ -111,8 +111,8 @@ let rows =
   let one = Some One and receiver = Some Receiver_length in
   [ row a "includes" receiver (Some [ Passed ]);
     row a "sort" (Some Receiver_sorted) (Some [ Passed ]);
-    row a "indexOf" receiver (Some [ Passed ]);
-    row a "lastIndexOf" receiver (Some [ Passed ]);
+    row a "index_of" receiver (Some [ Passed ]);
+    row a "last_index_of" receiver (Some [ Passed ]);
     row a "shift" receiver (Some []);
     row a "join" receiver (Some [ Text ]);
     row a "unshift" (Some Receiver_and_argument_count) (Some [ Passed ]);
@@ -121,7 +121,7 @@ let rows =
     row a "slice" (Some Result_length) (Some [ Index; Index ]);
     row a "map" receiver (Some [ Passed ]);
     row a "filter" receiver (Some [ Passed ]);
-    row a "forEach" receiver (Some [ Passed ]);
+    row a "for_each" receiver (Some [ Passed ]);
     row a "reduce" receiver (Some [ Passed; Passed ]);
     row (Method_of Map) "get" one None;
     row (Method_of Map) "set" one None;
@@ -131,7 +131,7 @@ let rows =
     row a "some" receiver (Some [ Passed ]);
     row a "every" receiver (Some [ Passed ]);
     row a "find" receiver (Some [ Passed ]);
-    row a "findIndex" receiver (Some [ Passed ]);
+    row a "find_index" receiver (Some [ Passed ]);
     row a "fill" receiver (Some [ Passed ]);
     row a "reverse" receiver (Some []);
     row a "push" one (Some [ Passed ]);
@@ -151,7 +151,7 @@ let rows =
     row m "imul" one (Some [ Number; Number ]);
     constant "PI";
     constant "E";
-    row a "flatMap" None (Some [ Passed ]);
+    row a "flat_map" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
     row Global "String" None (Some [ Convertible ]);
     row Global "Number" None (Some [ Convertible ]);
@@ -234,6 +234,13 @@ let signature builtin =
 let optional_count builtin = match row_found builtin with Some r -> r.optional | None -> 0
 
 let answer builtin = match row_found builtin with Some r -> r.answer | None -> None
+
+let method_names =
+  List.sort_uniq compare (List.filter_map (fun r -> match r.row_owner with Method_of (Array | String | Map | Set) -> Some r.name | _ -> None) rows)
+
+let is_method_name name : bool = List.mem name method_names
+
+let method_named_in_js name = List.find_opt (fun m -> Ast.js_spelling m = name && m <> name) method_names
 
 let is_canvas_host builtin : bool = match row_found builtin with Some { row_owner = Canvas_host; _ } -> true | Some _ | None -> false
 

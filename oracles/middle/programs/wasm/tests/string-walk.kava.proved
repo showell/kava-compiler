@@ -2,9 +2,9 @@ kava-proved 1
 traps	5
 trap	0	9	3	Compound("+=")	i32
 trap	1	14	44	Overflow	i32
-trap	2	14	64	Text_read	-
+trap	2	14	66	Text_read	-
 trap	3	14	49	Overflow	i32
-trap	4	14	69	Remainder	i32
+trap	4	14	71	Remainder	i32
 declared-fields	0
 bindings	7
 binding	0	4	5	number
@@ -23,6 +23,6 @@ expression	4	10	19	Binary	string
 expression	5	10	24	Binary	string
 expression	6	14	44	Binary	i32
 expression	7	14	49	Binary	i32
-expression	8	14	64	Call	i32
-expression	9	14	69	Binary	i32
+expression	8	14	66	Call	i32
+expression	9	14	71	Binary	i32
 signatures	0

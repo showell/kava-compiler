@@ -2,6 +2,6 @@
 // code: an i64 with its row and its trap, as a typed string's is (the near
 // miss below).
 function main(): void {
-  print_line(`${"hello".indexOf("l") + 1} ${1 + "abc".length} ${"ab".length * 3} ${"ab".length - 5} ${`x${"ab"}`.length + 1}`);
+  print_line(`${"hello".index_of("l") + 1} ${1 + "abc".length} ${"ab".length * 3} ${"ab".length - 5} ${`x${"ab"}`.length + 1}`);
 }
 main();

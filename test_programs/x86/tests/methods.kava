@@ -2,10 +2,10 @@
 // sort and reverse, and a string's charCodeAt, indexOf, includes and split.
 const xs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 print_line(`${xs.some((x) => x > 9)} ${xs.some((x) => x > 10)} ${xs.every((x) => x > 0)} ${xs.every((x) => x < 5)}`);
-print_line(`${xs.find((x) => x > 4)} ${xs.find((x) => x > 40)} ${xs.findIndex((x) => x > 4)} ${xs.findIndex(() => false)}`);
+print_line(`${xs.find((x) => x > 4)} ${xs.find((x) => x > 40)} ${xs.find_index((x) => x > 4)} ${xs.find_index(() => false)}`);
 print_line(`${[].some(() => true)} ${[].every(() => false)} ${xs.find((x, i, a) => a.length === 10 && i === 3)}`);
-print_line(`${xs.indexOf(4)} ${xs.indexOf(42)}`);
-print_line(`${xs.includes(10)} ${[NaN].includes(NaN)} ${[NaN].indexOf(NaN)} ${["a", "b"].indexOf("b")} ${[0].includes(-0)} ${["x"].includes(1)}`);
+print_line(`${xs.index_of(4)} ${xs.index_of(42)}`);
+print_line(`${xs.includes(10)} ${[NaN].includes(NaN)} ${[NaN].index_of(NaN)} ${["a", "b"].index_of("b")} ${[0].includes(-0)} ${["x"].includes(1)}`);
 const nested = [1, [2, 3]];
 print_line(`${[1, 2].concat([3, 4]).concat([5]).concat([[6]])} ${[].concat([])} ${nested.concat(nested).length} ${xs.concat([]).length}`);
 const nums = [10, 9, 1, 100, 25, 3];
@@ -33,7 +33,7 @@ let ordered = true;
 for (let i = 1; i < sorted.length; ++i) if (sorted[i - 1] > sorted[i]) ordered = false;
 print_line(`${ordered} ${sorted[0]} ${sorted[199]} ${sorted.length}`);
 const s = "Hello, World";
-print_line(`${s.charCodeAt(0)} ${s.charCodeAt(99)} ${s.charCodeAt(-1)} ${s.indexOf("World")} ${s.indexOf("x")}`);
-print_line(`${s.indexOf("")} ${s.includes("lo, ")} ${"aaa".indexOf("aa")}`);
+print_line(`${s.char_code_at(0)} ${s.char_code_at(99)} ${s.char_code_at(-1)} ${s.index_of("World")} ${s.index_of("x")}`);
+print_line(`${s.index_of("")} ${s.includes("lo, ")} ${"aaa".index_of("aa")}`);
 print_line(`${"a,b,,c".split(",").join("|")} ${"abc".split("").join("|")} ${"".split(",").length} ${"".split("").length} ${"a, b, c".split(", ").join("|")} ${"abc".split("abc").length}`);
 print_line(`${"the quick brown fox".split(" ").map((w) => w.length)}`);

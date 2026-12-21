@@ -32,7 +32,7 @@ n	18	1	Name
 a	19	1	grid
 a	19	2	Local	0	0
 a	19	3	4	3
-a	18	2	forEach
+a	18	2	for_each
 a	18	3	4	7
 n	17	2	Single
 n	20	1	Function
@@ -56,8 +56,8 @@ a	28	2	Integer
 a	25	4	5	5
 a	22	capture	CapturesNothing
 a	22	form	Ordinary
-a	22	at	4	17
-a	17	3	4	16
+a	22	at	4	18
+a	17	3	4	17
 n	3	statements	Return
 n	29	1	Member
 n	30	1	Name

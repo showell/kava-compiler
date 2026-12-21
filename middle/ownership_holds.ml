@@ -26,7 +26,7 @@ let is_part_method method_name : bool =
 
 let visited_parameters method_name count =
   match method_name with
-  | "forEach" | "map" | "filter" | "some" | "every" | "find" | "findIndex" | "findLast" | "findLastIndex" | "flatMap" -> Some [ 0 ]
+  | "for_each" | "map" | "filter" | "some" | "every" | "find" | "find_index" | "findLast" | "findLastIndex" | "flat_map" -> Some [ 0 ]
   | "sort" | "toSorted" -> Some [ 0; 1 ]
   | "reduce" | "reduceRight" -> if count > 1 then Some [ 1 ] else Some [ 0; 1 ]
   | _ -> None

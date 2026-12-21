@@ -21,9 +21,9 @@ uses	13	{name="s", index=62, line=14, column=7, role=Bound, code=Ordinary}
 uses	14	{name="Shape", index=65, line=14, column=15, role=Read, code=Ordinary}
 uses	15	{name="print_line", index=69, line=15, column=1, role=Read, code=Ordinary}
 uses	16	{name="s", index=73, line=15, column=22, role=Read, code=Ordinary}
-uses	17	{name="toString", index=75, line=15, column=24, role=Field, code=Ordinary}
-uses	18	{name="s", index=77, line=15, column=36, role=Read, code=Ordinary}
-uses	19	{name="toString", index=79, line=15, column=38, role=Field, code=Ordinary}
+uses	17	{name="to_string", index=75, line=15, column=24, role=Field, code=Ordinary}
+uses	18	{name="s", index=77, line=15, column=37, role=Read, code=Ordinary}
+uses	19	{name="to_string", index=79, line=15, column=39, role=Field, code=Ordinary}
 uses	20	{name="print_line", index=85, line=17, column=1, role=Read, code=Ordinary}
 uses	21	{name="o", index=88, line=17, column=15, role=Read, code=Ordinary}
 uses	22	{name="missing", index=90, line=17, column=17, role=Field, code=Ordinary}
@@ -41,7 +41,7 @@ bodies	1
 bodies	0	{first=56, past=59}
 loop_bodies	0
 sites	1
-sites	0	{index=79, kind=Called("toString")}
+sites	0	{index=79, kind=Called("to_string")}
 cost_claims	0
 loop_claims	0
 sizes	0

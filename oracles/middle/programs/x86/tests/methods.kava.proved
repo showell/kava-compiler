@@ -1,8 +1,8 @@
 kava-proved 1
 traps	3
-trap	0	36	27	Text_read	-
-trap	1	36	46	Text_read	-
-trap	2	36	66	Text_read	-
+trap	0	36	29	Text_read	-
+trap	1	36	50	Text_read	-
+trap	2	36	72	Text_read	-
 declared-fields	0
 bindings	5
 binding	0	26	5	number
@@ -17,17 +17,17 @@ expression	2	4	84	Binary	boolean
 expression	3	4	110	Binary	boolean
 expression	4	5	32	Binary	boolean
 expression	5	5	57	Binary	boolean
-expression	6	5	88	Binary	boolean
+expression	6	5	89	Binary	boolean
 expression	7	6	93	Binary	boolean
 expression	8	6	105	Binary	boolean
 expression	9	8	34	ArrayLit	Items(number)
 expression	10	8	48	Call	boolean
 expression	11	8	57	ArrayLit	Items(number)
-expression	12	8	70	Call	i64
-expression	13	8	79	ArrayLit	Items(string)
-expression	14	8	97	Call	i64
-expression	15	8	126	ArrayLit	Items(string)
-expression	16	8	140	Call	boolean
+expression	12	8	71	Call	i64
+expression	13	8	80	ArrayLit	Items(string)
+expression	14	8	99	Call	i64
+expression	15	8	128	ArrayLit	Items(string)
+expression	16	8	142	Call	boolean
 expression	17	12	33	Call	string
 expression	18	12	37	Binary	boolean
 expression	19	12	45	Call	string
@@ -44,14 +44,14 @@ expression	29	33	19	Binary	boolean
 expression	30	33	36	Step	number
 expression	31	33	54	Binary	number
 expression	32	33	59	Binary	boolean
-expression	33	36	27	Call	i32
-expression	34	36	46	Call	i32
-expression	35	36	66	Call	i32
-expression	36	36	83	Call	i32
-expression	37	36	105	Call	i32
-expression	38	37	24	Call	i32
-expression	39	37	42	Call	boolean
-expression	40	37	67	Call	i32
+expression	33	36	29	Call	i32
+expression	34	36	50	Call	i32
+expression	35	36	72	Call	i32
+expression	36	36	90	Call	i32
+expression	37	36	113	Call	i32
+expression	38	37	25	Call	i32
+expression	39	37	43	Call	boolean
+expression	40	37	69	Call	i32
 expression	41	38	29	Call	Items(string)
 expression	42	38	39	Call	string
 expression	43	38	59	Call	Items(string)
@@ -72,8 +72,8 @@ signature	2	4	75	""	Unknown	[("x", Unknown)]
 signature	3	4	101	""	Unknown	[("x", Unknown)]
 signature	4	5	23	""	Unknown	[("x", Unknown)]
 signature	5	5	48	""	Unknown	[("x", Unknown)]
-signature	6	5	79	""	Unknown	[("x", Unknown)]
-signature	7	5	109	""	Unknown	[]
+signature	6	5	80	""	Unknown	[("x", Unknown)]
+signature	7	5	111	""	Unknown	[]
 signature	8	6	23	""	Unknown	[]
 signature	9	6	47	""	Unknown	[]
 signature	10	6	71	""	Unknown	[("x", Unknown), ("i", Unknown), ("a", Unknown)]

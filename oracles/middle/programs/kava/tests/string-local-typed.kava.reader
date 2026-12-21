@@ -23,7 +23,7 @@ uses	7	{name="print_line", index=34, line=6, column=1, role=Read, code=Ordinary}
 uses	8	{name="text", index=36, line=6, column=12, role=Read, code=Ordinary}
 uses	9	{name="slice", index=38, line=6, column=17, role=Field, code=Ordinary}
 uses	10	{name="text", index=42, line=6, column=26, role=Read, code=Ordinary}
-uses	11	{name="indexOf", index=44, line=6, column=31, role=Field, code=Ordinary}
+uses	11	{name="index_of", index=44, line=6, column=31, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -36,7 +36,7 @@ loop_bodies	0	{line=5, first=30, past=34}
 sites	3
 sites	0	{index=30, kind=Grown("text")}
 sites	1	{index=38, kind=Called("slice")}
-sites	2	{index=44, kind=Called("indexOf")}
+sites	2	{index=44, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0

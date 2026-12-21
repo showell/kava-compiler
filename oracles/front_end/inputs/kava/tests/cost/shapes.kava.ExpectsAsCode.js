@@ -17,7 +17,7 @@ function rest_of(xs       )                             {
 
 function rows_by_name(xs       )                             {
   let t = 0;
-  xs.forEach((r) => {
+  xs.for_each((r) => {
     t = r;
   });
   return xs.length;

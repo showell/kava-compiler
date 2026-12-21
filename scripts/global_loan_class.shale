@@ -42,7 +42,7 @@ const CHANGES = {
   {"loop_item_inout", "for (const r of g) {\n    clear(inout r);\n  }"},
   {"loop_item_field", "for (const r of g) {\n    r.xs = [\"z\"];\n  }"},
   {"loop_item_index", "for (const r of g) {\n    r.xs[0] = \"z\";\n  }"},
-  {"callback_item_field", "g.forEach((r: R): void => {\n    r.xs = [\"z\"];\n  });"},
+  {"callback_item_field", "g.for_each((r: R): void => {\n    r.xs = [\"z\"];\n  });"},
 }
 -- The near misses' `swap`: it reads g, or changes another global, h,
 -- through a loop's item, so no loan of g is crossed.

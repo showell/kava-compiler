@@ -18,7 +18,7 @@ strip_edits	13	{start=844, end=879, text=""}
 strip_edits	14	{start=880, end=890, text=""}
 strip_edits	15	{start=904, end=914, text=""}
 strip_edits	16	{start=1012, end=1022, text=""}
-strip_edits	17	{start=1200, end=1233, text=""}
+strip_edits	17	{start=1201, end=1234, text=""}
 checked_edits	31
 checked_edits	0	{start=311, end=321, text=""}
 checked_edits	1	{start=322, end=330, text=""}
@@ -49,8 +49,8 @@ checked_edits	25	{start=989, end=995, text="{ const result ="}
 checked_edits	26	{start=1000, end=1000, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (collections.kava, line 25)\"); return result; }"}
 checked_edits	27	{start=1012, end=1022, text=""}
 checked_edits	28	{start=1037, end=1037, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (collections.kava, line 31)\");"}
-checked_edits	29	{start=1200, end=1233, text=""}
-checked_edits	30	{start=1267, end=1267, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (collections.kava, line 36)\");"}
+checked_edits	29	{start=1201, end=1234, text=""}
+checked_edits	30	{start=1268, end=1268, text=" if (!(($kava_is_record(account, [\"owner\", \"balance\"]) && typeof account.owner === \"string\" && $kava_is_i64(account.balance)))) $kava_fail(\"kava: type account: { owner: string, balance: i64 } failed (collections.kava, line 36)\");"}
 body_wraps	0
 uses	84
 uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -110,9 +110,9 @@ uses	53	{name="length", index=258, line=34, column=31, role=Field, code=Ordinary
 uses	54	{name="xs", index=260, line=34, column=41, role=Read, code=Ordinary}
 uses	55	{name="includes", index=262, line=34, column=44, role=Field, code=Ordinary}
 uses	56	{name="xs", index=267, line=34, column=59, role=Read, code=Ordinary}
-uses	57	{name="indexOf", index=269, line=34, column=62, role=Field, code=Ordinary}
-uses	58	{name="xs", index=274, line=34, column=76, role=Read, code=Ordinary}
-uses	59	{name="join", index=276, line=34, column=79, role=Field, code=Ordinary}
+uses	57	{name="index_of", index=269, line=34, column=62, role=Field, code=Ordinary}
+uses	58	{name="xs", index=274, line=34, column=77, role=Read, code=Ordinary}
+uses	59	{name="join", index=276, line=34, column=80, role=Field, code=Ordinary}
 uses	60	{name="print_line", index=283, line=35, column=1, role=Read, code=Ordinary}
 uses	61	{name="evens", index=285, line=35, column=12, role=Read, code=Ordinary}
 uses	62	{name="join", index=290, line=35, column=21, role=Field, code=Ordinary}
@@ -167,7 +167,7 @@ sites	2	{index=75, kind=Called("push")}
 sites	3	{index=202, kind=Called("push")}
 sites	4	{index=236, kind=Called("push")}
 sites	5	{index=262, kind=Called("includes")}
-sites	6	{index=269, kind=Called("indexOf")}
+sites	6	{index=269, kind=Called("index_of")}
 sites	7	{index=276, kind=Called("join")}
 sites	8	{index=290, kind=Called("join")}
 sites	9	{index=385, kind=Called("join")}

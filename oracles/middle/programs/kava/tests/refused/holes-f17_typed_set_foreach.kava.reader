@@ -1,14 +1,14 @@
 kava-reader 1
 file	"holes-f17_typed_set_foreach.kava"
 strip_edits	2
-strip_edits	0	{start=224, end=229, text=""}
-strip_edits	1	{start=241, end=251, text=""}
+strip_edits	0	{start=226, end=231, text=""}
+strip_edits	1	{start=243, end=253, text=""}
 checked_edits	5
-checked_edits	0	{start=224, end=229, text=""}
-checked_edits	1	{start=241, end=251, text=""}
-checked_edits	2	{start=264, end=264, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (holes-f17_typed_set_foreach.kava, line 3)\");"}
-checked_edits	3	{start=332, end=338, text="{ const result ="}
-checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f17_typed_set_foreach.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=226, end=231, text=""}
+checked_edits	1	{start=243, end=253, text=""}
+checked_edits	2	{start=266, end=266, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (holes-f17_typed_set_foreach.kava, line 3)\");"}
+checked_edits	3	{start=335, end=341, text="{ const result ="}
+checked_edits	4	{start=349, end=349, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f17_typed_set_foreach.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	16
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -17,10 +17,10 @@ uses	2	{name="Set", index=16, line=3, column=27, role=Read, code=Ordinary}
 uses	3	{name="s", index=20, line=4, column=3, role=Read, code=Ordinary}
 uses	4	{name="add", index=22, line=4, column=5, role=Field, code=Ordinary}
 uses	5	{name="s", index=27, line=5, column=3, role=Read, code=Ordinary}
-uses	6	{name="forEach", index=29, line=5, column=5, role=Field, code=Ordinary}
-uses	7	{name="v", index=32, line=5, column=14, role=Bound, code=Ordinary}
-uses	8	{name="w", index=34, line=5, column=17, role=Bound, code=Ordinary}
-uses	9	{name="set", index=36, line=5, column=20, role=Bound, code=Ordinary}
+uses	6	{name="for_each", index=29, line=5, column=5, role=Field, code=Ordinary}
+uses	7	{name="v", index=32, line=5, column=15, role=Bound, code=Ordinary}
+uses	8	{name="w", index=34, line=5, column=18, role=Bound, code=Ordinary}
+uses	9	{name="set", index=36, line=5, column=21, role=Bound, code=Ordinary}
 uses	10	{name="set", index=40, line=6, column=5, role=Read, code=Ordinary}
 uses	11	{name="add", index=42, line=6, column=9, role=Field, code=Ordinary}
 uses	12	{name="s", index=51, line=8, column=10, role=Read, code=Ordinary}
@@ -38,7 +38,7 @@ bodies	1	{first=7, past=55}
 loop_bodies	0
 sites	3
 sites	0	{index=22, kind=Called("add")}
-sites	1	{index=29, kind=Called("forEach")}
+sites	1	{index=29, kind=Called("for_each")}
 sites	2	{index=42, kind=Called("add")}
 cost_claims	0
 loop_claims	0

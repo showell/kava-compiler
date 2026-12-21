@@ -46,7 +46,7 @@ expression	8	12	16	Binary	i32
 expression	9	12	20	Binary	i32
 expression	10	12	25	Binary	i32
 expression	11	15	15	Index	string
-expression	12	15	31	Call	string
+expression	12	15	33	Call	string
 expression	13	17	20	ArrayLit	Items(i64)
 expression	14	18	23	Index	i64
 expression	15	18	27	Binary	i64

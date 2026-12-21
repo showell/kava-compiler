@@ -102,7 +102,7 @@ expression	57	156	10	ArrayLit	Items(i64)
 signatures	18
 signature	0	9	1	"rest_of"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	1	18	1	"rows_by_name"	Proved(i64)	[("xs", Proved(Items(i64)))]
-signature	2	20	14	""	Unknown	[("r", Unknown)]
+signature	2	20	15	""	Unknown	[("r", Unknown)]
 signature	3	30	1	"copied"	Proved(i64)	[("g", Proved(Items(i64)))]
 signature	4	35	1	"copies"	Proved(i64)	[("xs", Proved(Items(i64)))]
 signature	5	43	1	"nested_first"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

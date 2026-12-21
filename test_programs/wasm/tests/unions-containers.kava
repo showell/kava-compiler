@@ -22,7 +22,7 @@ function pieces(text: string): Piece[] {
   const out: Piece[] = [];
   let start: i64 = 0;
   for (let i: i64 = 0; i < text.length; ++i) {
-    if (text.charCodeAt(i) === 10) {
+    if (text.char_code_at(i) === 10) {
       out.push({ tag: "Word", start, len: i - start, width: toNumber(i - start) * 1.25, last: false });
       out.push({ tag: "Break", start: i + 1 });
       start = i + 1;
@@ -49,7 +49,7 @@ function main(): void {
   const text = "AV To Ty";
   const pens: Pen[] = [];
   for (let i: i64 = 0; i < text.length; ++i) {
-    pen = penByte(pen, toI32(text.charCodeAt(i)));
+    pen = penByte(pen, toI32(text.char_code_at(i)));
     pens.push(pen);
   }
   const third = pens[2].prev;

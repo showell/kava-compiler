@@ -6,11 +6,11 @@ strip_edits	1	{start=443, end=451, text=""}
 strip_edits	2	{start=452, end=463, text=""}
 strip_edits	3	{start=479, end=490, text=""}
 strip_edits	4	{start=509, end=514, text=""}
-strip_edits	5	{start=867, end=875, text=""}
-strip_edits	6	{start=876, end=881, text=""}
-strip_edits	7	{start=895, end=900, text=""}
-strip_edits	8	{start=1109, end=1117, text=""}
-strip_edits	9	{start=1118, end=1123, text=""}
+strip_edits	5	{start=868, end=876, text=""}
+strip_edits	6	{start=877, end=882, text=""}
+strip_edits	7	{start=896, end=901, text=""}
+strip_edits	8	{start=1111, end=1119, text=""}
+strip_edits	9	{start=1120, end=1125, text=""}
 checked_edits	19
 checked_edits	0	{start=306, end=316, text=""}
 checked_edits	1	{start=362, end=362, text=" if (!((Array.isArray(MAPS) && MAPS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MAPS: string[] failed (examples.kava, line 6)\");"}
@@ -19,18 +19,18 @@ checked_edits	3	{start=452, end=463, text=""}
 checked_edits	4	{start=479, end=490, text=""}
 checked_edits	5	{start=496, end=496, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (examples.kava, line 10)\");"}
 checked_edits	6	{start=509, end=514, text=""}
-checked_edits	7	{start=660, end=666, text="{ const result ="}
-checked_edits	8	{start=673, end=673, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
-checked_edits	9	{start=867, end=875, text=""}
-checked_edits	10	{start=876, end=881, text=""}
-checked_edits	11	{start=895, end=900, text=""}
-checked_edits	12	{start=922, end=922, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
-checked_edits	13	{start=925, end=931, text="{ const result ="}
-checked_edits	14	{start=960, end=960, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
-checked_edits	15	{start=1109, end=1117, text=""}
-checked_edits	16	{start=1118, end=1123, text=""}
-checked_edits	17	{start=1128, end=1134, text="{ const result ="}
-checked_edits	18	{start=1181, end=1181, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
+checked_edits	7	{start=661, end=667, text="{ const result ="}
+checked_edits	8	{start=674, end=674, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
+checked_edits	9	{start=868, end=876, text=""}
+checked_edits	10	{start=877, end=882, text=""}
+checked_edits	11	{start=896, end=901, text=""}
+checked_edits	12	{start=924, end=924, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
+checked_edits	13	{start=927, end=933, text="{ const result ="}
+checked_edits	14	{start=962, end=962, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
+checked_edits	15	{start=1111, end=1119, text=""}
+checked_edits	16	{start=1120, end=1125, text=""}
+checked_edits	17	{start=1130, end=1136, text="{ const result ="}
+checked_edits	18	{start=1183, end=1183, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
 body_wraps	0
 uses	60
 uses	0	{name="MAPS", index=1, line=6, column=7, role=Bound, code=Ordinary}
@@ -50,8 +50,8 @@ uses	13	{name="length", index=57, line=11, column=33, role=Field, code=Ordinary}
 uses	14	{name="i", index=60, line=11, column=43, role=Updated, code=Ordinary}
 uses	15	{name="c", index=64, line=12, column=11, role=Bound, code=Ordinary}
 uses	16	{name="text", index=66, line=12, column=15, role=Read, code=Ordinary}
-uses	17	{name="charAt", index=68, line=12, column=20, role=Field, code=Ordinary}
-uses	18	{name="i", index=70, line=12, column=27, role=Read, code=Ordinary}
+uses	17	{name="char_at", index=68, line=12, column=20, role=Field, code=Ordinary}
+uses	18	{name="i", index=70, line=12, column=28, role=Read, code=Ordinary}
 uses	19	{name="c", index=75, line=13, column=9, role=Read, code=Ordinary}
 uses	20	{name="cells", index=79, line=13, column=20, role=Read, code=Ordinary}
 uses	21	{name="push", index=81, line=13, column=26, role=Field, code=Ordinary}
@@ -65,7 +65,7 @@ uses	28	{name="width_of", index=119, line=23, column=10, role=Bound, code=Ordina
 uses	29	{name="text", index=121, line=23, column=19, role=Bound, code=Ordinary}
 uses	30	{name="end", index=129, line=24, column=9, role=Bound, code=Ordinary}
 uses	31	{name="text", index=133, line=24, column=20, role=Read, code=Ordinary}
-uses	32	{name="indexOf", index=135, line=24, column=25, role=Field, code=Ordinary}
+uses	32	{name="index_of", index=135, line=24, column=25, role=Field, code=Ordinary}
 uses	33	{name="end", index=141, line=25, column=10, role=Read, code=Ordinary}
 uses	34	{name="text", index=145, line=25, column=20, role=Read, code=Ordinary}
 uses	35	{name="length", index=147, line=25, column=25, role=Field, code=Ordinary}
@@ -113,11 +113,11 @@ loop_bodies	0	{line=11, first=62, past=101}
 loop_bodies	1	{line=67, first=272, past=282}
 sites	6
 sites	0	{index=11, kind=Called("slice")}
-sites	1	{index=68, kind=Called("charAt")}
+sites	1	{index=68, kind=Called("char_at")}
 sites	2	{index=81, kind=Called("push")}
 sites	3	{index=95, kind=Called("push")}
 sites	4	{index=111, kind=Called("join")}
-sites	5	{index=135, kind=Called("indexOf")}
+sites	5	{index=135, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -155,15 +155,15 @@ typed_parameters	2	{index=163, shape=string}
 typed_fields	0
 tree_cuts	0
 expects	12
-expects	0	{keyword=105, past=118, span={start=732, end=796, first={line=20, column=1}, past={line=20, column=65}}}
-expects	1	{keyword=152, past=160, span={start=1019, end=1051, first={line=29, column=1}, past={line=29, column=33}}}
-expects	2	{keyword=185, past=193, span={start=1245, end=1306, first={line=37, column=1}, past={line=37, column=62}}}
-expects	3	{keyword=193, past=201, span={start=1359, end=1420, first={line=40, column=1}, past={line=40, column=62}}}
-expects	4	{keyword=201, past=209, span={start=1458, end=1519, first={line=43, column=1}, past={line=43, column=62}}}
-expects	5	{keyword=209, past=217, span={start=1577, end=1638, first={line=46, column=1}, past={line=46, column=62}}}
-expects	6	{keyword=217, past=225, span={start=1701, end=1751, first={line=49, column=1}, past={line=49, column=51}}}
-expects	7	{keyword=225, past=233, span={start=1819, end=1880, first={line=52, column=1}, past={line=52, column=62}}}
-expects	8	{keyword=233, past=241, span={start=1950, end=2039, first={line=55, column=1}, past={line=55, column=90}}}
-expects	9	{keyword=241, past=249, span={start=2078, end=2139, first={line=58, column=1}, past={line=58, column=62}}}
-expects	10	{keyword=249, past=257, span={start=2267, end=2328, first={line=62, column=1}, past={line=62, column=62}}}
-expects	11	{keyword=257, past=265, span={start=2404, end=2466, first={line=65, column=1}, past={line=65, column=63}}}
+expects	0	{keyword=105, past=118, span={start=733, end=797, first={line=20, column=1}, past={line=20, column=65}}}
+expects	1	{keyword=152, past=160, span={start=1021, end=1053, first={line=29, column=1}, past={line=29, column=33}}}
+expects	2	{keyword=185, past=193, span={start=1247, end=1308, first={line=37, column=1}, past={line=37, column=62}}}
+expects	3	{keyword=193, past=201, span={start=1361, end=1422, first={line=40, column=1}, past={line=40, column=62}}}
+expects	4	{keyword=201, past=209, span={start=1460, end=1521, first={line=43, column=1}, past={line=43, column=62}}}
+expects	5	{keyword=209, past=217, span={start=1579, end=1640, first={line=46, column=1}, past={line=46, column=62}}}
+expects	6	{keyword=217, past=225, span={start=1703, end=1753, first={line=49, column=1}, past={line=49, column=51}}}
+expects	7	{keyword=225, past=233, span={start=1821, end=1882, first={line=52, column=1}, past={line=52, column=62}}}
+expects	8	{keyword=233, past=241, span={start=1952, end=2041, first={line=55, column=1}, past={line=55, column=90}}}
+expects	9	{keyword=241, past=249, span={start=2080, end=2141, first={line=58, column=1}, past={line=58, column=62}}}
+expects	10	{keyword=249, past=257, span={start=2269, end=2330, first={line=62, column=1}, past={line=62, column=62}}}
+expects	11	{keyword=257, past=265, span={start=2406, end=2468, first={line=65, column=1}, past={line=65, column=63}}}

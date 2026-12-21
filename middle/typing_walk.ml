@@ -53,7 +53,7 @@ let literal_array_answer method_name : Kava_types.shape option =
   match method_name with
   | "join" -> Some Text
   | "includes" -> Some Boolean
-  | "indexOf" | "lastIndexOf" -> Some (Whole I64)
+  | "index_of" | "last_index_of" -> Some (Whole I64)
   | _ -> None
 
 let is_literal_array_answer (code : Ast.expression) : bool =
@@ -1528,8 +1528,8 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
         | Array_lit (_, bracket_at), (Some _ as answer) ->
           site_kept state Array_literal bracket_at (Plain (Array_of item));
           answer
-        | _ -> if method_name = "toString" then Some Kava_types.Text else None)
-      | (Declared _ | Plain _) when method_name = "toString" -> Some Kava_types.Text
+        | _ -> if method_name = "to_string" then Some Kava_types.Text else None)
+      | (Declared _ | Plain _) when method_name = "to_string" -> Some Kava_types.Text
       | _ -> None
     in
     match (answer, known) with
@@ -1725,8 +1725,8 @@ and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.el
     Declared array
   | _ -> (
     let given = builtin_read state ~builtin:(Of_array method_name) ~arguments ~at ~receiver in
-    let handing = [ "pop"; "shift"; "concat"; "splice"; "map"; "forEach"; "reduce"; "find"; "flatMap"; "filter"; "some"; "every"; "findIndex" ] in
-    let known_methods = "push" :: "unshift" :: "fill" :: "includes" :: "indexOf" :: "lastIndexOf" :: "join" :: "slice" :: "reverse" :: "sort" :: handing in
+    let handing = [ "pop"; "shift"; "concat"; "splice"; "map"; "for_each"; "reduce"; "find"; "flat_map"; "filter"; "some"; "every"; "find_index" ] in
+    let known_methods = "push" :: "unshift" :: "fill" :: "includes" :: "index_of" :: "last_index_of" :: "join" :: "slice" :: "reverse" :: "sort" :: handing in
     if not (List.mem method_name known_methods) then begin
       State.refused state at (Typing_texts.unknown_array_method_refusal method_name array);
       unknown (Written code) Refused
@@ -1738,7 +1738,7 @@ and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.el
       callbacks_held state ~method_name ~arguments ~given ~array ~at;
       match method_name with
       | "includes" | "some" | "every" -> Declared Boolean
-      | "indexOf" | "lastIndexOf" | "findIndex" -> Declared (Whole I64)
+      | "index_of" | "last_index_of" | "find_index" -> Declared (Whole I64)
       | "join" ->
         if State.is_held_code state then (
           match Coercions.check_operands Joined [ { evidence = Shaped item; text } ] with Ok () -> () | Error why -> State.coercion_refused state at why);
@@ -1757,7 +1757,7 @@ and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.el
         else if (not hands_over) && List.for_all (fun known -> known = Declared array) given then Declared array
         else unknown (Written code) New_untyped_array
       | "splice" -> unknown (Written code) New_untyped_array
-      | "forEach" -> unknown (Written code) Is_undefined
+      | "for_each" -> unknown (Written code) Is_undefined
       | _ -> unknown (Written code) Callback_answer
     end)
 
@@ -1776,7 +1776,7 @@ and comparator_placed (state : State.t) ~method_name ~(arguments : Ast.element l
   | _ -> ()
 
 and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list) ~(given : known list) ~array ~at =
-  let walking = [ "forEach"; "map"; "filter"; "some"; "every"; "find"; "findIndex"; "flatMap" ] in
+  let walking = [ "for_each"; "map"; "filter"; "some"; "every"; "find"; "find_index"; "flat_map" ] in
   let array_slot = if List.mem method_name walking then Some 2 else if method_name = "reduce" then Some 3 else None in
   let takes_callback : bool = List.mem method_name walking || method_name = "reduce" || method_name = "sort" in
   (match arguments with

@@ -66,7 +66,7 @@ function past() {
 // A string's length bounds a counter, and steps of 3 pass it.
 function letters(s) {
   let codes = 0;
-  for (let i = 0; i < s.length; ++i) codes = codes + s.charCodeAt(i);
+  for (let i = 0; i < s.length; ++i) codes = codes + s.char_code_at(i);
   let k = 0;
   let steps = 0;
   while (k < s.length) {

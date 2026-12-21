@@ -27,8 +27,8 @@ uses	19	{name="all", index=67, line=15, column=13, role=Read, code=Ordinary}
 uses	20	{name="i", index=69, line=15, column=17, role=Read, code=Ordinary}
 uses	21	{name="b", index=73, line=16, column=9, role=Bound, code=Ordinary}
 uses	22	{name="all", index=75, line=16, column=13, role=Read, code=Ordinary}
-uses	23	{name="charAt", index=77, line=16, column=17, role=Field, code=Ordinary}
-uses	24	{name="i", index=79, line=16, column=24, role=Read, code=Ordinary}
+uses	23	{name="char_at", index=77, line=16, column=17, role=Field, code=Ordinary}
+uses	24	{name="i", index=79, line=16, column=25, role=Read, code=Ordinary}
 uses	25	{name="c", index=83, line=17, column=9, role=Bound, code=Ordinary}
 uses	26	{name="all", index=85, line=17, column=13, role=Read, code=Ordinary}
 uses	27	{name="slice", index=87, line=17, column=17, role=Field, code=Ordinary}
@@ -56,9 +56,9 @@ uses	48	{name="length", index=140, line=20, column=53, role=Field, code=Ordinary
 uses	49	{name="same", index=145, line=20, column=69, role=Updated, code=Ordinary}
 uses	50	{name="codes", index=147, line=21, column=3, role=Updated, code=Ordinary}
 uses	51	{name="a", index=149, line=21, column=12, role=Read, code=Ordinary}
-uses	52	{name="charCodeAt", index=151, line=21, column=14, role=Field, code=Ordinary}
-uses	53	{name="b", index=156, line=21, column=30, role=Read, code=Ordinary}
-uses	54	{name="charCodeAt", index=158, line=21, column=32, role=Field, code=Ordinary}
+uses	52	{name="char_code_at", index=151, line=21, column=14, role=Field, code=Ordinary}
+uses	53	{name="b", index=156, line=21, column=32, role=Read, code=Ordinary}
+uses	54	{name="char_code_at", index=158, line=21, column=34, role=Field, code=Ordinary}
 uses	55	{name="print_line", index=164, line=23, column=1, role=Read, code=Ordinary}
 uses	56	{name="same", index=167, line=23, column=15, role=Read, code=Ordinary}
 uses	57	{name="codes", index=169, line=23, column=23, role=Read, code=Ordinary}
@@ -68,7 +68,7 @@ uses	60	{name="ch", index=186, line=27, column=12, role=Bound, code=Ordinary}
 uses	61	{name="all", index=188, line=27, column=18, role=Read, code=Ordinary}
 uses	62	{name="walked", index=191, line=28, column=3, role=Updated, code=Ordinary}
 uses	63	{name="ch", index=193, line=28, column=13, role=Read, code=Ordinary}
-uses	64	{name="charCodeAt", index=195, line=28, column=16, role=Field, code=Ordinary}
+uses	64	{name="char_code_at", index=195, line=28, column=16, role=Field, code=Ordinary}
 uses	65	{name="count", index=200, line=29, column=3, role=Updated, code=Ordinary}
 uses	66	{name="ch", index=202, line=29, column=12, role=Read, code=Ordinary}
 uses	67	{name="length", index=204, line=29, column=15, role=Field, code=Ordinary}
@@ -241,7 +241,7 @@ uses	233	{name="all", index=876, line=74, column=78, role=Read, code=Ordinary}
 uses	234	{name="print_line", index=884, line=75, column=1, role=Read, code=Ordinary}
 uses	235	{name="all", index=887, line=75, column=15, role=Read, code=Ordinary}
 uses	236	{name="all", index=892, line=75, column=27, role=Read, code=Ordinary}
-uses	237	{name="charAt", index=894, line=75, column=31, role=Field, code=Ordinary}
+uses	237	{name="char_at", index=894, line=75, column=31, role=Field, code=Ordinary}
 constants	18
 constants	0	65
 constants	1	73
@@ -285,15 +285,15 @@ loop_bodies	7	{line=67, first=779, past=811}
 sites	53
 sites	0	{index=19, kind=Grown("all")}
 sites	1	{index=23, kind=Called("fromCharCode")}
-sites	2	{index=77, kind=Called("charAt")}
+sites	2	{index=77, kind=Called("char_at")}
 sites	3	{index=87, kind=Called("slice")}
 sites	4	{index=101, kind=Called("substring")}
 sites	5	{index=115, kind=Called("fromCharCode")}
 sites	6	{index=147, kind=Grown("codes")}
-sites	7	{index=151, kind=Called("charCodeAt")}
-sites	8	{index=158, kind=Called("charCodeAt")}
+sites	7	{index=151, kind=Called("char_code_at")}
+sites	8	{index=158, kind=Called("char_code_at")}
 sites	9	{index=191, kind=Grown("walked")}
-sites	10	{index=195, kind=Called("charCodeAt")}
+sites	10	{index=195, kind=Called("char_code_at")}
 sites	11	{index=200, kind=Grown("count")}
 sites	12	{index=220, kind=Spread}
 sites	13	{index=260, kind=Called("split")}
@@ -335,7 +335,7 @@ sites	48	{index=792, kind=Called("set")}
 sites	49	{index=799, kind=Called("get")}
 sites	50	{index=816, kind=Called("get")}
 sites	51	{index=823, kind=Called("get")}
-sites	52	{index=894, kind=Called("charAt")}
+sites	52	{index=894, kind=Called("char_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

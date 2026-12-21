@@ -1,17 +1,17 @@
 open Ownership_paths
 
 let builtin_methods =
-  [ "add"; "at"; "charAt"; "charCodeAt"; "clear"; "codePointAt"; "concat"; "copyWithin"; "delete"; "difference"; "endsWith"; "entries";
-    "every"; "fill"; "filter"; "find"; "findIndex"; "findLast"; "findLastIndex"; "flat"; "flatMap"; "forEach"; "get"; "has";
-    "hasOwnProperty"; "includes"; "indexOf"; "intersection"; "isDisjointFrom"; "isPrototypeOf"; "isSubsetOf"; "isSupersetOf";
-    "isWellFormed"; "join"; "keys"; "lastIndexOf"; "localeCompare"; "map"; "match"; "matchAll"; "normalize"; "padEnd"; "padStart"; "pop";
-    "propertyIsEnumerable"; "push"; "reduce"; "reduceRight"; "repeat"; "replace"; "replaceAll"; "reverse"; "search"; "set"; "shift";
-    "slice"; "some"; "sort"; "splice"; "split"; "startsWith"; "substring"; "symmetricDifference"; "take"; "toLocaleLowerCase";
-    "toLocaleString"; "toLocaleUpperCase"; "toLowerCase"; "toReversed"; "toSorted"; "toSpliced"; "toString"; "toUpperCase";
-    "toWellFormed"; "trim"; "trimEnd"; "trimStart"; "union"; "unshift"; "valueOf"; "values"; "with" ]
+  [ "add"; "at"; "char_at"; "char_code_at"; "clear"; "code_point_at"; "concat"; "copyWithin"; "delete"; "difference"; "ends_with"; "entries";
+    "every"; "fill"; "filter"; "find"; "find_index"; "findLast"; "findLastIndex"; "flat"; "flat_map"; "for_each"; "get"; "has";
+    "hasOwnProperty"; "includes"; "index_of"; "intersection"; "isDisjointFrom"; "isPrototypeOf"; "isSubsetOf"; "isSupersetOf";
+    "isWellFormed"; "join"; "keys"; "last_index_of"; "localeCompare"; "map"; "match"; "matchAll"; "normalize"; "pad_end"; "pad_start"; "pop";
+    "propertyIsEnumerable"; "push"; "reduce"; "reduceRight"; "repeat"; "replace"; "replace_all"; "reverse"; "search"; "set"; "shift";
+    "slice"; "some"; "sort"; "splice"; "split"; "starts_with"; "substring"; "symmetricDifference"; "take"; "toLocaleLowerCase";
+    "toLocaleString"; "toLocaleUpperCase"; "to_lower_case"; "toReversed"; "toSorted"; "toSpliced"; "to_string"; "to_upper_case";
+    "toWellFormed"; "trim"; "trim_end"; "trim_start"; "union"; "unshift"; "valueOf"; "values"; "with" ]
 
 let is_copying_method name : bool =
-  match name with "slice" | "filter" | "concat" | "map" | "flatMap" | "toSorted" | "toReversed" -> true | _ -> false
+  match name with "slice" | "filter" | "concat" | "map" | "flat_map" | "toSorted" | "toReversed" -> true | _ -> false
 
 let is_keeping_method name : bool = match name with "filter" | "slice" | "toSorted" | "toReversed" -> true | _ -> false
 

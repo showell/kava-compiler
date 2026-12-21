@@ -10,7 +10,7 @@ checked_edits	1	{start=24, end=29, text=""}
 checked_edits	2	{start=56, end=61, text=""}
 checked_edits	3	{start=75, end=75, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (holes-q03_chain_methods.kava, line 3)\");"}
 checked_edits	4	{start=78, end=84, text="{ const result ="}
-checked_edits	5	{start=104, end=104, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-q03_chain_methods.kava, line 1)\"); return result; }"}
+checked_edits	5	{start=105, end=105, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-q03_chain_methods.kava, line 1)\"); return result; }"}
 body_wraps	0
 uses	12
 uses	0	{name="grow", index=1, line=1, column=10, role=Bound, code=Ordinary}
@@ -22,7 +22,7 @@ uses	5	{name="xs", index=24, line=3, column=18, role=Read, code=Ordinary}
 uses	6	{name="length", index=26, line=3, column=22, role=Field, code=Ordinary}
 uses	7	{name="n", index=29, line=4, column=10, role=Read, code=Ordinary}
 uses	8	{name="xs", index=31, line=4, column=14, role=Read, code=Ordinary}
-uses	9	{name="indexOf", index=33, line=4, column=18, role=Field, code=Ordinary}
+uses	9	{name="index_of", index=33, line=4, column=18, role=Field, code=Ordinary}
 uses	10	{name="print_line", index=39, line=6, column=1, role=Read, code=Ordinary}
 uses	11	{name="grow", index=42, line=6, column=15, role=Read, code=Ordinary}
 constants	1
@@ -35,7 +35,7 @@ bodies	0	{first=12, past=38}
 loop_bodies	0
 sites	2
 sites	0	{index=14, kind=Called("push")}
-sites	1	{index=33, kind=Called("indexOf")}
+sites	1	{index=33, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0

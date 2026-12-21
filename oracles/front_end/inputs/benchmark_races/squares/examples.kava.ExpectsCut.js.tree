@@ -112,14 +112,14 @@ n	50	1	Name
 a	51	1	text
 a	51	2	Local	2	0
 a	51	3	12	15
-a	50	2	charAt
+a	50	2	char_at
 a	50	3	12	19
 n	49	2	Single
 n	52	1	Name
 a	53	1	i
 a	53	2	Local	1	0
-a	53	3	12	27
-a	49	3	12	26
+a	53	3	12	28
+a	49	3	12	27
 a	45	at	12	11
 n	43	statements	If
 n	54	1	Binary
@@ -203,12 +203,12 @@ n	87	1	Name
 a	88	1	text
 a	88	2	Local	0	0
 a	88	3	24	20
-a	87	2	indexOf
+a	87	2	index_of
 a	87	3	24	24
 n	86	2	Single
 n	89	1	Text
 a	90	1	\n
-a	86	3	24	32
+a	86	3	24	33
 a	82	at	24	9
 n	79	statements	Return
 n	91	1	Conditional

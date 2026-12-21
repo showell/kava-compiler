@@ -25,7 +25,7 @@ function walk(n) {
   while (i < n) {
     const doubled = items.map((x) => x * 2 + spin(x));
     let seen = 0;
-    items.forEach((x) => {
+    items.for_each((x) => {
       seen = seen + spin(x) - x;
     });
     const sorted = [...items].sort((p, q) => q - p + spin(2) - 3);

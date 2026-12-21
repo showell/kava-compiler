@@ -5,22 +5,22 @@ strip_edits	0	{start=278, end=284, text=""}
 strip_edits	1	{start=322, end=327, text=""}
 strip_edits	2	{start=405, end=409, text=""}
 strip_edits	3	{start=464, end=468, text=""}
-strip_edits	4	{start=690, end=694, text=""}
-strip_edits	5	{start=722, end=728, text=""}
-strip_edits	6	{start=756, end=761, text=""}
-strip_edits	7	{start=807, end=811, text=""}
+strip_edits	4	{start=691, end=695, text=""}
+strip_edits	5	{start=723, end=729, text=""}
+strip_edits	6	{start=757, end=762, text=""}
+strip_edits	7	{start=808, end=812, text=""}
 checked_edits	11
 checked_edits	0	{start=278, end=284, text=""}
 checked_edits	1	{start=322, end=327, text=""}
 checked_edits	2	{start=332, end=332, text=" xs = $kava_lend(xs, \"kava: lent xs failed: it was written (owned.kava, line 9)\");"}
 checked_edits	3	{start=405, end=409, text=""}
 checked_edits	4	{start=464, end=468, text=""}
-checked_edits	5	{start=690, end=694, text=""}
-checked_edits	6	{start=694, end=699, text="let"}
-checked_edits	7	{start=722, end=728, text=""}
-checked_edits	8	{start=756, end=761, text="$kava_lend("}
-checked_edits	9	{start=766, end=766, text=", \"kava: lent items failed: it was written (owned.kava, line 32)\")"}
-checked_edits	10	{start=807, end=816, text="((v) => (items = $kava_poison(\"kava: items is spent: it was handed over (owned.kava, line 33)\"), v))($kava_live(items))"}
+checked_edits	5	{start=691, end=695, text=""}
+checked_edits	6	{start=695, end=700, text="let"}
+checked_edits	7	{start=723, end=729, text=""}
+checked_edits	8	{start=757, end=762, text="$kava_lend("}
+checked_edits	9	{start=767, end=767, text=", \"kava: lent items failed: it was written (owned.kava, line 32)\")"}
+checked_edits	10	{start=808, end=817, text="((v) => (items = $kava_poison(\"kava: items is spent: it was handed over (owned.kava, line 33)\"), v))($kava_live(items))"}
 body_wraps	0
 uses	55
 uses	0	{name="push3", index=1, line=5, column=10, role=Bound, code=Ordinary}
@@ -54,8 +54,8 @@ uses	27	{name="s", index=94, line=23, column=17, role=Read, code=Ordinary}
 uses	28	{name="length", index=96, line=23, column=19, role=Field, code=Ordinary}
 uses	29	{name="s", index=98, line=23, column=29, role=Read, code=Ordinary}
 uses	30	{name="s", index=103, line=23, column=37, role=Read, code=Ordinary}
-uses	31	{name="indexOf", index=105, line=23, column=39, role=Field, code=Ordinary}
-uses	32	{name="s", index=112, line=23, column=65, role=Read, code=Ordinary}
+uses	31	{name="index_of", index=105, line=23, column=39, role=Field, code=Ordinary}
+uses	32	{name="s", index=112, line=23, column=66, role=Read, code=Ordinary}
 uses	33	{name="t", index=117, line=24, column=9, role=Bound, code=Ordinary}
 uses	34	{name="s", index=119, line=24, column=13, role=Read, code=Ordinary}
 uses	35	{name="s", index=121, line=25, column=3, role=Assigned, code=Ordinary}
@@ -99,7 +99,7 @@ sites	0	{index=9, kind=Called("push")}
 sites	1	{index=34, kind=Grown("t")}
 sites	2	{index=83, kind=GrownBy("s")}
 sites	3	{index=87, kind=Grown("s")}
-sites	4	{index=105, kind=Called("indexOf")}
+sites	4	{index=105, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0

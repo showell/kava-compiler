@@ -1,33 +1,33 @@
 kava-reader 1
 file	"cost-param-default-walk.kava"
 strip_edits	7
-strip_edits	0	{start=345, end=359, text=""}
-strip_edits	1	{start=377, end=416, text=""}
-strip_edits	2	{start=434, end=444, text=""}
-strip_edits	3	{start=445, end=450, text=""}
-strip_edits	4	{start=450, end=473, text=""}
-strip_edits	5	{start=483, end=488, text=""}
-strip_edits	6	{start=546, end=611, text=""}
+strip_edits	0	{start=346, end=360, text=""}
+strip_edits	1	{start=378, end=417, text=""}
+strip_edits	2	{start=435, end=445, text=""}
+strip_edits	3	{start=446, end=451, text=""}
+strip_edits	4	{start=451, end=474, text=""}
+strip_edits	5	{start=484, end=489, text=""}
+strip_edits	6	{start=547, end=612, text=""}
 checked_edits	12
-checked_edits	0	{start=346, end=346, text="/* "}
-checked_edits	1	{start=359, end=359, text=" */"}
-checked_edits	2	{start=377, end=383, text="function $kava_size_h"}
-checked_edits	3	{start=434, end=444, text=""}
-checked_edits	4	{start=445, end=450, text=""}
-checked_edits	5	{start=451, end=451, text="/* "}
-checked_edits	6	{start=473, end=473, text=" */"}
-checked_edits	7	{start=483, end=488, text=""}
-checked_edits	8	{start=493, end=493, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-param-default-walk.kava, line 13)\");"}
-checked_edits	9	{start=533, end=539, text="{ const result ="}
-checked_edits	10	{start=542, end=542, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-default-walk.kava, line 12)\"); return result; }"}
-checked_edits	11	{start=546, end=555, text="function $kava_size_main"}
+checked_edits	0	{start=347, end=347, text="/* "}
+checked_edits	1	{start=360, end=360, text=" */"}
+checked_edits	2	{start=378, end=384, text="function $kava_size_h"}
+checked_edits	3	{start=435, end=445, text=""}
+checked_edits	4	{start=446, end=451, text=""}
+checked_edits	5	{start=452, end=452, text="/* "}
+checked_edits	6	{start=474, end=474, text=" */"}
+checked_edits	7	{start=484, end=489, text=""}
+checked_edits	8	{start=494, end=494, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-param-default-walk.kava, line 13)\");"}
+checked_edits	9	{start=534, end=540, text="{ const result ="}
+checked_edits	10	{start=543, end=543, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-param-default-walk.kava, line 12)\"); return result; }"}
+checked_edits	11	{start=547, end=556, text="function $kava_size_main"}
 body_wraps	0
 uses	26
 uses	0	{name="h", index=1, line=4, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=4, column=12, role=Bound, code=Ordinary}
 uses	2	{name="k", index=5, line=4, column=15, role=Bound, code=Ordinary}
 uses	3	{name="a", index=7, line=4, column=19, role=Read, code=Ordinary}
-uses	4	{name="indexOf", index=9, line=4, column=21, role=Field, code=Ordinary}
+uses	4	{name="index_of", index=9, line=4, column=21, role=Field, code=Ordinary}
 uses	5	{name="k", index=18, line=5, column=10, role=Read, code=Ordinary}
 uses	6	{name="n", index=24, line=8, column=8, role=Bound, code=Ordinary}
 uses	7	{name="repeat", index=31, line=9, column=15, role=Field, code=Ordinary}
@@ -64,12 +64,12 @@ bodies	4	{first=91, past=110}
 loop_bodies	1
 loop_bodies	0	{line=14, first=71, past=81}
 sites	3
-sites	0	{index=9, kind=Called("indexOf")}
+sites	0	{index=9, kind=Called("index_of")}
 sites	1	{index=31, kind=Called("repeat")}
 sites	2	{index=95, kind=Called("from")}
 cost_claims	2
-cost_claims	0	{name="h", claim={over=Constant, token=14, line=4, column=35}, body=Framed({open=361, close=374}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=false, bound_to=""}
-cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=12, column=34}, body=Framed({open=475, close=543}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=12, index=41}], result_said=true, bound_to=""}
+cost_claims	0	{name="h", claim={over=Constant, token=14, line=4, column=36}, body=Framed({open=362, close=375}), kind=Function, parameters=[{name=Named("a"), shape=Untyped, hold=Shared, rest=false, line=4, index=3}, {name=Named("k"), shape=Untyped, hold=Shared, rest=false, line=4, index=5}], result_said=false, bound_to=""}
+cost_claims	1	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=49, line=12, column=34}, body=Framed({open=476, close=544}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=12, index=41}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	2
 sizes	0	"h"

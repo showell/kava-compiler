@@ -183,9 +183,9 @@ a	65	1	at
 a	65	2	Local	0	1
 a	65	3	15	16
 a	63	3	15	15
-a	62	2	toUpperCase
+a	62	2	to_upper_case
 a	62	3	15	19
-a	61	3	15	31
+a	61	3	15	33
 a	58	capture	CapturesNothing
 a	58	form	Ordinary
 a	58	at	14	1

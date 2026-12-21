@@ -1,7 +1,7 @@
 const XS        = [];
 const hold = [0];
 function u() {
-  hold.forEach((v, i, arr) => {
+  hold.for_each((v, i, arr) => {
     XS[9] = 1;
   });
 }

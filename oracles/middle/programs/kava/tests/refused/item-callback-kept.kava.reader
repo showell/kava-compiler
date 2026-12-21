@@ -10,11 +10,11 @@ uses	10
 uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
 uses	1	{name="out", index=15, line=3, column=7, role=Bound, code=Ordinary}
 uses	2	{name="rows", index=20, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="forEach", index=22, line=4, column=6, role=Field, code=Ordinary}
-uses	4	{name="row", index=25, line=4, column=15, role=Bound, code=Ordinary}
-uses	5	{name="out", index=28, line=4, column=23, role=Read, code=Ordinary}
-uses	6	{name="push", index=30, line=4, column=27, role=Field, code=Ordinary}
-uses	7	{name="row", index=32, line=4, column=32, role=Read, code=Ordinary}
+uses	3	{name="for_each", index=22, line=4, column=6, role=Field, code=Ordinary}
+uses	4	{name="row", index=25, line=4, column=16, role=Bound, code=Ordinary}
+uses	5	{name="out", index=28, line=4, column=24, role=Read, code=Ordinary}
+uses	6	{name="push", index=30, line=4, column=28, role=Field, code=Ordinary}
+uses	7	{name="row", index=32, line=4, column=33, role=Read, code=Ordinary}
 uses	8	{name="print_line", index=36, line=5, column=1, role=Read, code=Ordinary}
 uses	9	{name="out", index=39, line=5, column=15, role=Read, code=Ordinary}
 constants	1
@@ -26,7 +26,7 @@ bodies	1
 bodies	0	{first=28, past=34}
 loop_bodies	0
 sites	2
-sites	0	{index=22, kind=Called("forEach")}
+sites	0	{index=22, kind=Called("for_each")}
 sites	1	{index=30, kind=Called("push")}
 cost_claims	0
 loop_claims	0

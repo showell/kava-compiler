@@ -92,16 +92,16 @@ strip_edits	87	{start=14724, end=14732, text=""}
 strip_edits	88	{start=14733, end=14740, text=""}
 strip_edits	89	{start=14753, end=14760, text=""}
 strip_edits	90	{start=14778, end=14783, text=""}
-strip_edits	91	{start=14888, end=14896, text=""}
-strip_edits	92	{start=14902, end=14910, text=""}
-strip_edits	93	{start=14919, end=14927, text=""}
-strip_edits	94	{start=14928, end=14936, text=""}
-strip_edits	95	{start=15024, end=15032, text=""}
-strip_edits	96	{start=15035, end=15043, text=""}
-strip_edits	97	{start=15046, end=15054, text=""}
-strip_edits	98	{start=15061, end=15072, text=""}
-strip_edits	99	{start=15077, end=15092, text=""}
-strip_edits	100	{start=15093, end=15099, text=""}
+strip_edits	91	{start=14890, end=14898, text=""}
+strip_edits	92	{start=14904, end=14912, text=""}
+strip_edits	93	{start=14921, end=14929, text=""}
+strip_edits	94	{start=14930, end=14938, text=""}
+strip_edits	95	{start=15026, end=15034, text=""}
+strip_edits	96	{start=15037, end=15045, text=""}
+strip_edits	97	{start=15048, end=15056, text=""}
+strip_edits	98	{start=15063, end=15074, text=""}
+strip_edits	99	{start=15079, end=15094, text=""}
+strip_edits	100	{start=15095, end=15101, text=""}
 checked_edits	171
 checked_edits	0	{start=2479, end=2626, text=""}
 checked_edits	1	{start=2627, end=2745, text=""}
@@ -260,20 +260,20 @@ checked_edits	153	{start=14733, end=14740, text=""}
 checked_edits	154	{start=14753, end=14760, text=""}
 checked_edits	155	{start=14766, end=14766, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type out: i32[] failed (font.kava, line 294)\");"}
 checked_edits	156	{start=14778, end=14783, text=""}
-checked_edits	157	{start=14849, end=14855, text="{ const result ="}
-checked_edits	158	{start=14860, end=14860, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (font.kava, line 293)\"); return result; }"}
-checked_edits	159	{start=14888, end=14896, text=""}
-checked_edits	160	{start=14902, end=14910, text=""}
-checked_edits	161	{start=14919, end=14927, text=""}
-checked_edits	162	{start=14928, end=14936, text=""}
-checked_edits	163	{start=14940, end=14946, text="{ const result ="}
-checked_edits	164	{start=14997, end=14997, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (font.kava, line 299)\"); return result; }"}
-checked_edits	165	{start=15024, end=15032, text=""}
-checked_edits	166	{start=15035, end=15043, text=""}
-checked_edits	167	{start=15046, end=15054, text=""}
-checked_edits	168	{start=15061, end=15072, text=""}
-checked_edits	169	{start=15077, end=15092, text=""}
-checked_edits	170	{start=15093, end=15099, text=""}
+checked_edits	157	{start=14851, end=14857, text="{ const result ="}
+checked_edits	158	{start=14862, end=14862, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (font.kava, line 293)\"); return result; }"}
+checked_edits	159	{start=14890, end=14898, text=""}
+checked_edits	160	{start=14904, end=14912, text=""}
+checked_edits	161	{start=14921, end=14929, text=""}
+checked_edits	162	{start=14930, end=14938, text=""}
+checked_edits	163	{start=14942, end=14948, text="{ const result ="}
+checked_edits	164	{start=14999, end=14999, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (font.kava, line 299)\"); return result; }"}
+checked_edits	165	{start=15026, end=15034, text=""}
+checked_edits	166	{start=15037, end=15045, text=""}
+checked_edits	167	{start=15048, end=15056, text=""}
+checked_edits	168	{start=15063, end=15074, text=""}
+checked_edits	169	{start=15079, end=15094, text=""}
+checked_edits	170	{start=15095, end=15101, text=""}
 body_wraps	0
 uses	563
 uses	0	{name="FONT_CAP", index=85, line=45, column=7, role=Bound, code=Ordinary}
@@ -814,8 +814,8 @@ uses	534	{name="out", index=4414, line=295, column=45, role=Read, code=Ordinary}
 uses	535	{name="push", index=4416, line=295, column=49, role=Field, code=Ordinary}
 uses	536	{name="toI32", index=4418, line=295, column=54, role=Read, code=Ordinary}
 uses	537	{name="text", index=4420, line=295, column=60, role=Read, code=Ordinary}
-uses	538	{name="charCodeAt", index=4422, line=295, column=65, role=Field, code=Ordinary}
-uses	539	{name="i", index=4424, line=295, column=76, role=Read, code=Ordinary}
+uses	538	{name="char_code_at", index=4422, line=295, column=65, role=Field, code=Ordinary}
+uses	539	{name="i", index=4424, line=295, column=78, role=Read, code=Ordinary}
 uses	540	{name="out", index=4430, line=296, column=9, role=Read, code=Ordinary}
 uses	541	{name="font_width", index=4434, line=299, column=10, role=Bound, code=Ordinary}
 uses	542	{name="text", index=4436, line=299, column=21, role=Bound, code=Ordinary}
@@ -961,7 +961,7 @@ sites	24	{index=4295, kind=Called("push")}
 sites	25	{index=4346, kind=Grown("p")}
 sites	26	{index=4355, kind=Grown("pen")}
 sites	27	{index=4416, kind=Called("push")}
-sites	28	{index=4422, kind=Called("charCodeAt")}
+sites	28	{index=4422, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

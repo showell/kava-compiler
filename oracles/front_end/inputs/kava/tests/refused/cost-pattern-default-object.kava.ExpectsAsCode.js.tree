@@ -47,7 +47,7 @@ n	22	1	Name
 a	23	1	objs
 a	23	2	Local	1	0
 a	23	3	6	34
-a	22	2	indexOf
+a	22	2	index_of
 a	22	3	6	38
 n	21	2	Single
 n	24	1	ObjectLit
@@ -57,22 +57,22 @@ a	27	key	j
 n	27	value	Number
 a	28	1	0000000000000000
 a	28	2	Integer
-a	21	3	6	46
+a	21	3	6	47
 a	18	4	6	32
 n	13	2	NoRest
 a	12	names	k
 n	12	iterable	Name
 a	30	1	objs
 a	30	2	Local	0	0
-a	30	3	6	62
+a	30	3	6	63
 n	12	body	Expression
 n	31	1	Update
 n	32	1	ToName
 a	33	1	t
 a	33	2	Local	1	1
-a	33	3	6	70
+a	33	3	6	71
 a	32	2	Increment
-a	32	3	6	68
+a	32	3	6	69
 a	12	capture	CapturesNothing
 a	12	at	6	14
 n	3	statements	Return

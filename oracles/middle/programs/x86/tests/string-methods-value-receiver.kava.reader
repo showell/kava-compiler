@@ -14,14 +14,14 @@ uses	6	{name="label", index=20, line=9, column=13, role=Read, code=Ordinary}
 uses	7	{name="value", index=24, line=10, column=10, role=Read, code=Ordinary}
 uses	8	{name="pick", index=29, line=12, column=7, role=Bound, code=Ordinary}
 uses	9	{name="i", index=32, line=12, column=15, role=Bound, code=Ordinary}
-uses	10	{name="a", index=42, line=12, column=44, role=Bound, code=Ordinary}
-uses	11	{name="b", index=44, line=12, column=47, role=Bound, code=Ordinary}
-uses	12	{name="c", index=46, line=12, column=50, role=Bound, code=Ordinary}
-uses	13	{name="a", index=50, line=12, column=63, role=Read, code=Ordinary}
-uses	14	{name="b", index=52, line=12, column=68, role=Read, code=Ordinary}
-uses	15	{name="c", index=54, line=12, column=73, role=Read, code=Ordinary}
-uses	16	{name="undefined", index=58, line=12, column=80, role=Read, code=Ordinary}
-uses	17	{name="i", index=63, line=12, column=97, role=Read, code=Ordinary}
+uses	10	{name="a", index=42, line=12, column=46, role=Bound, code=Ordinary}
+uses	11	{name="b", index=44, line=12, column=49, role=Bound, code=Ordinary}
+uses	12	{name="c", index=46, line=12, column=52, role=Bound, code=Ordinary}
+uses	13	{name="a", index=50, line=12, column=65, role=Read, code=Ordinary}
+uses	14	{name="b", index=52, line=12, column=70, role=Read, code=Ordinary}
+uses	15	{name="c", index=54, line=12, column=75, role=Read, code=Ordinary}
+uses	16	{name="undefined", index=58, line=12, column=82, role=Read, code=Ordinary}
+uses	17	{name="i", index=63, line=12, column=99, role=Read, code=Ordinary}
 uses	18	{name="i", index=69, line=14, column=10, role=Bound, code=Ordinary}
 uses	19	{name="i", index=73, line=14, column=17, role=Read, code=Ordinary}
 uses	20	{name="i", index=78, line=14, column=26, role=Updated, code=Ordinary}
@@ -31,62 +31,62 @@ uses	23	{name="i", index=86, line=15, column=18, role=Read, code=Ordinary}
 uses	24	{name="v", index=92, line=16, column=14, role=Read, code=Ordinary}
 uses	25	{name="print_line", index=97, line=17, column=5, role=Read, code=Ordinary}
 uses	26	{name="v", index=100, line=17, column=19, role=Read, code=Ordinary}
-uses	27	{name="charCodeAt", index=102, line=17, column=21, role=Field, code=Ordinary}
-uses	28	{name="v", index=106, line=17, column=37, role=Read, code=Ordinary}
-uses	29	{name="charCodeAt", index=108, line=17, column=39, role=Field, code=Ordinary}
-uses	30	{name="noted", index=110, line=17, column=50, role=Read, code=Ordinary}
-uses	31	{name="v", index=118, line=17, column=70, role=Read, code=Ordinary}
-uses	32	{name="charCodeAt", index=120, line=17, column=72, role=Field, code=Ordinary}
-uses	33	{name="noted", index=122, line=17, column=83, role=Read, code=Ordinary}
-uses	34	{name="noted", index=129, line=17, column=98, role=Read, code=Ordinary}
+uses	27	{name="char_code_at", index=102, line=17, column=21, role=Field, code=Ordinary}
+uses	28	{name="v", index=106, line=17, column=39, role=Read, code=Ordinary}
+uses	29	{name="char_code_at", index=108, line=17, column=41, role=Field, code=Ordinary}
+uses	30	{name="noted", index=110, line=17, column=54, role=Read, code=Ordinary}
+uses	31	{name="v", index=118, line=17, column=74, role=Read, code=Ordinary}
+uses	32	{name="char_code_at", index=120, line=17, column=76, role=Field, code=Ordinary}
+uses	33	{name="noted", index=122, line=17, column=89, role=Read, code=Ordinary}
+uses	34	{name="noted", index=129, line=17, column=104, role=Read, code=Ordinary}
 uses	35	{name="print_line", index=139, line=18, column=5, role=Read, code=Ordinary}
 uses	36	{name="v", index=142, line=18, column=19, role=Read, code=Ordinary}
-uses	37	{name="charCodeAt", index=144, line=18, column=21, role=Field, code=Ordinary}
-uses	38	{name="noted", index=146, line=18, column=32, role=Read, code=Ordinary}
-uses	39	{name="noted", index=153, line=18, column=47, role=Read, code=Ordinary}
-uses	40	{name="noted", index=160, line=18, column=62, role=Read, code=Ordinary}
-uses	41	{name="v", index=168, line=18, column=80, role=Read, code=Ordinary}
-uses	42	{name="charCodeAt", index=170, line=18, column=82, role=Field, code=Ordinary}
-uses	43	{name="v", index=172, line=18, column=93, role=Read, code=Ordinary}
-uses	44	{name="charCodeAt", index=174, line=18, column=95, role=Field, code=Ordinary}
+uses	37	{name="char_code_at", index=144, line=18, column=21, role=Field, code=Ordinary}
+uses	38	{name="noted", index=146, line=18, column=34, role=Read, code=Ordinary}
+uses	39	{name="noted", index=153, line=18, column=49, role=Read, code=Ordinary}
+uses	40	{name="noted", index=160, line=18, column=64, role=Read, code=Ordinary}
+uses	41	{name="v", index=168, line=18, column=82, role=Read, code=Ordinary}
+uses	42	{name="char_code_at", index=170, line=18, column=84, role=Field, code=Ordinary}
+uses	43	{name="v", index=172, line=18, column=97, role=Read, code=Ordinary}
+uses	44	{name="char_code_at", index=174, line=18, column=99, role=Field, code=Ordinary}
 uses	45	{name="print_line", index=184, line=19, column=5, role=Read, code=Ordinary}
 uses	46	{name="v", index=187, line=19, column=19, role=Read, code=Ordinary}
-uses	47	{name="padStart", index=189, line=19, column=21, role=Field, code=Ordinary}
-uses	48	{name="noted", index=191, line=19, column=30, role=Read, code=Ordinary}
-uses	49	{name="noted", index=198, line=19, column=45, role=Read, code=Ordinary}
-uses	50	{name="v", index=206, line=19, column=65, role=Read, code=Ordinary}
-uses	51	{name="substring", index=208, line=19, column=67, role=Field, code=Ordinary}
-uses	52	{name="noted", index=210, line=19, column=77, role=Read, code=Ordinary}
-uses	53	{name="v", index=217, line=19, column=92, role=Read, code=Ordinary}
-uses	54	{name="length", index=219, line=19, column=94, role=Field, code=Ordinary}
-uses	55	{name="v", index=222, line=19, column=105, role=Read, code=Ordinary}
-uses	56	{name="replace", index=224, line=19, column=107, role=Field, code=Ordinary}
-uses	57	{name="noted", index=230, line=19, column=125, role=Read, code=Ordinary}
+uses	47	{name="pad_start", index=189, line=19, column=21, role=Field, code=Ordinary}
+uses	48	{name="noted", index=191, line=19, column=31, role=Read, code=Ordinary}
+uses	49	{name="noted", index=198, line=19, column=46, role=Read, code=Ordinary}
+uses	50	{name="v", index=206, line=19, column=66, role=Read, code=Ordinary}
+uses	51	{name="substring", index=208, line=19, column=68, role=Field, code=Ordinary}
+uses	52	{name="noted", index=210, line=19, column=78, role=Read, code=Ordinary}
+uses	53	{name="v", index=217, line=19, column=93, role=Read, code=Ordinary}
+uses	54	{name="length", index=219, line=19, column=95, role=Field, code=Ordinary}
+uses	55	{name="v", index=222, line=19, column=106, role=Read, code=Ordinary}
+uses	56	{name="replace", index=224, line=19, column=108, role=Field, code=Ordinary}
+uses	57	{name="noted", index=230, line=19, column=126, role=Read, code=Ordinary}
 uses	58	{name="i", index=244, line=20, column=14, role=Read, code=Ordinary}
 uses	59	{name="print_line", index=249, line=21, column=5, role=Read, code=Ordinary}
 uses	60	{name="v", index=252, line=21, column=19, role=Read, code=Ordinary}
-uses	61	{name="charCodeAt", index=254, line=21, column=21, role=Field, code=Ordinary}
-uses	62	{name="v", index=258, line=21, column=37, role=Read, code=Ordinary}
-uses	63	{name="charCodeAt", index=260, line=21, column=39, role=Field, code=Ordinary}
-uses	64	{name="noted", index=262, line=21, column=50, role=Read, code=Ordinary}
-uses	65	{name="v", index=270, line=21, column=70, role=Read, code=Ordinary}
-uses	66	{name="charCodeAt", index=272, line=21, column=72, role=Field, code=Ordinary}
-uses	67	{name="noted", index=274, line=21, column=83, role=Read, code=Ordinary}
-uses	68	{name="noted", index=281, line=21, column=98, role=Read, code=Ordinary}
+uses	61	{name="char_code_at", index=254, line=21, column=21, role=Field, code=Ordinary}
+uses	62	{name="v", index=258, line=21, column=39, role=Read, code=Ordinary}
+uses	63	{name="char_code_at", index=260, line=21, column=41, role=Field, code=Ordinary}
+uses	64	{name="noted", index=262, line=21, column=54, role=Read, code=Ordinary}
+uses	65	{name="v", index=270, line=21, column=74, role=Read, code=Ordinary}
+uses	66	{name="char_code_at", index=272, line=21, column=76, role=Field, code=Ordinary}
+uses	67	{name="noted", index=274, line=21, column=89, role=Read, code=Ordinary}
+uses	68	{name="noted", index=281, line=21, column=104, role=Read, code=Ordinary}
 uses	69	{name="print_line", index=291, line=22, column=5, role=Read, code=Ordinary}
 uses	70	{name="v", index=294, line=22, column=19, role=Read, code=Ordinary}
-uses	71	{name="charCodeAt", index=296, line=22, column=21, role=Field, code=Ordinary}
-uses	72	{name="noted", index=298, line=22, column=32, role=Read, code=Ordinary}
-uses	73	{name="noted", index=305, line=22, column=47, role=Read, code=Ordinary}
-uses	74	{name="noted", index=312, line=22, column=62, role=Read, code=Ordinary}
-uses	75	{name="v", index=320, line=22, column=80, role=Read, code=Ordinary}
-uses	76	{name="charCodeAt", index=322, line=22, column=82, role=Field, code=Ordinary}
-uses	77	{name="v", index=324, line=22, column=93, role=Read, code=Ordinary}
-uses	78	{name="charCodeAt", index=326, line=22, column=95, role=Field, code=Ordinary}
+uses	71	{name="char_code_at", index=296, line=22, column=21, role=Field, code=Ordinary}
+uses	72	{name="noted", index=298, line=22, column=34, role=Read, code=Ordinary}
+uses	73	{name="noted", index=305, line=22, column=49, role=Read, code=Ordinary}
+uses	74	{name="noted", index=312, line=22, column=64, role=Read, code=Ordinary}
+uses	75	{name="v", index=320, line=22, column=82, role=Read, code=Ordinary}
+uses	76	{name="char_code_at", index=322, line=22, column=84, role=Field, code=Ordinary}
+uses	77	{name="v", index=324, line=22, column=97, role=Read, code=Ordinary}
+uses	78	{name="char_code_at", index=326, line=22, column=99, role=Field, code=Ordinary}
 uses	79	{name="print_line", index=339, line=25, column=7, role=Read, code=Ordinary}
 uses	80	{name="v", index=342, line=25, column=21, role=Read, code=Ordinary}
-uses	81	{name="charCodeAt", index=344, line=25, column=23, role=Field, code=Ordinary}
-uses	82	{name="noted", index=346, line=25, column=34, role=Read, code=Ordinary}
+uses	81	{name="char_code_at", index=344, line=25, column=23, role=Field, code=Ordinary}
+uses	82	{name="noted", index=346, line=25, column=36, role=Read, code=Ordinary}
 uses	83	{name="e", index=359, line=26, column=14, role=Bound, code=Ordinary}
 uses	84	{name="print_line", index=362, line=27, column=7, role=Read, code=Ordinary}
 uses	85	{name="e", index=365, line=27, column=21, role=Read, code=Ordinary}
@@ -107,7 +107,7 @@ uses	99	{name="text", index=418, line=38, column=20, role=Field, code=Ordinary}
 uses	100	{name="sought", index=420, line=38, column=29, role=Read, code=Ordinary}
 uses	101	{name="by", index=422, line=38, column=42, role=Read, code=Ordinary}
 uses	102	{name="more", index=424, line=38, column=48, role=Read, code=Ordinary}
-uses	103	{name="prefix", index=430, line=40, column=14, role=Bound, code=Ordinary}
+uses	103	{name="prefix", index=430, line=40, column=15, role=Bound, code=Ordinary}
 uses	104	{name="text", index=437, line=41, column=20, role=Field, code=Ordinary}
 uses	105	{name="prefix", index=439, line=41, column=33, role=Read, code=Ordinary}
 uses	106	{name="text", index=451, line=44, column=28, role=Field, code=Ordinary}
@@ -117,14 +117,14 @@ uses	109	{name="w", index=472, line=48, column=12, role=Bound, code=Ordinary}
 uses	110	{name="both", index=474, line=48, column=17, role=Read, code=Ordinary}
 uses	111	{name="print_line", index=476, line=48, column=23, role=Read, code=Ordinary}
 uses	112	{name="w", index=479, line=48, column=37, role=Read, code=Ordinary}
-uses	113	{name="startsWith", index=481, line=48, column=39, role=Field, code=Ordinary}
-uses	114	{name="noted", index=483, line=48, column=50, role=Read, code=Ordinary}
-uses	115	{name="w", index=491, line=48, column=73, role=Read, code=Ordinary}
-uses	116	{name="replace", index=493, line=48, column=75, role=Field, code=Ordinary}
-uses	117	{name="w", index=500, line=48, column=96, role=Read, code=Ordinary}
-uses	118	{name="replace", index=502, line=48, column=98, role=Field, code=Ordinary}
-uses	119	{name="w", index=511, line=48, column=122, role=Read, code=Ordinary}
-uses	120	{name="trim", index=513, line=48, column=124, role=Field, code=Ordinary}
+uses	113	{name="starts_with", index=481, line=48, column=39, role=Field, code=Ordinary}
+uses	114	{name="noted", index=483, line=48, column=51, role=Read, code=Ordinary}
+uses	115	{name="w", index=491, line=48, column=74, role=Read, code=Ordinary}
+uses	116	{name="replace", index=493, line=48, column=76, role=Field, code=Ordinary}
+uses	117	{name="w", index=500, line=48, column=97, role=Read, code=Ordinary}
+uses	118	{name="replace", index=502, line=48, column=99, role=Field, code=Ordinary}
+uses	119	{name="w", index=511, line=48, column=123, role=Read, code=Ordinary}
+uses	120	{name="trim", index=513, line=48, column=125, role=Field, code=Ordinary}
 uses	121	{name="lines", index=520, line=51, column=7, role=Bound, code=Ordinary}
 uses	122	{name="sum", index=531, line=52, column=5, role=Bound, code=Ordinary}
 uses	123	{name="line", index=538, line=53, column=12, role=Bound, code=Ordinary}
@@ -137,8 +137,8 @@ uses	129	{name="length", index=563, line=55, column=28, role=Field, code=Ordinar
 uses	130	{name="i", index=566, line=55, column=38, role=Updated, code=Ordinary}
 uses	131	{name="sum", index=568, line=55, column=41, role=Updated, code=Ordinary}
 uses	132	{name="line", index=570, line=55, column=48, role=Read, code=Ordinary}
-uses	133	{name="charCodeAt", index=572, line=55, column=53, role=Field, code=Ordinary}
-uses	134	{name="i", index=574, line=55, column=64, role=Read, code=Ordinary}
+uses	133	{name="char_code_at", index=572, line=55, column=53, role=Field, code=Ordinary}
+uses	134	{name="i", index=574, line=55, column=66, role=Read, code=Ordinary}
 uses	135	{name="print_line", index=578, line=57, column=1, role=Read, code=Ordinary}
 uses	136	{name="sum", index=581, line=57, column=15, role=Read, code=Ordinary}
 constants	8
@@ -172,29 +172,29 @@ loop_bodies	2	{line=55, first=568, past=577}
 loop_bodies	3	{line=53, first=542, past=578}
 sites	24
 sites	0	{index=18, kind=Called("push")}
-sites	1	{index=102, kind=Called("charCodeAt")}
-sites	2	{index=108, kind=Called("charCodeAt")}
-sites	3	{index=120, kind=Called("charCodeAt")}
-sites	4	{index=144, kind=Called("charCodeAt")}
-sites	5	{index=170, kind=Called("charCodeAt")}
-sites	6	{index=174, kind=Called("charCodeAt")}
-sites	7	{index=189, kind=Called("padStart")}
+sites	1	{index=102, kind=Called("char_code_at")}
+sites	2	{index=108, kind=Called("char_code_at")}
+sites	3	{index=120, kind=Called("char_code_at")}
+sites	4	{index=144, kind=Called("char_code_at")}
+sites	5	{index=170, kind=Called("char_code_at")}
+sites	6	{index=174, kind=Called("char_code_at")}
+sites	7	{index=189, kind=Called("pad_start")}
 sites	8	{index=208, kind=Called("substring")}
 sites	9	{index=224, kind=Called("replace")}
-sites	10	{index=254, kind=Called("charCodeAt")}
-sites	11	{index=260, kind=Called("charCodeAt")}
-sites	12	{index=272, kind=Called("charCodeAt")}
-sites	13	{index=296, kind=Called("charCodeAt")}
-sites	14	{index=322, kind=Called("charCodeAt")}
-sites	15	{index=326, kind=Called("charCodeAt")}
-sites	16	{index=344, kind=Called("charCodeAt")}
+sites	10	{index=254, kind=Called("char_code_at")}
+sites	11	{index=260, kind=Called("char_code_at")}
+sites	12	{index=272, kind=Called("char_code_at")}
+sites	13	{index=296, kind=Called("char_code_at")}
+sites	14	{index=322, kind=Called("char_code_at")}
+sites	15	{index=326, kind=Called("char_code_at")}
+sites	16	{index=344, kind=Called("char_code_at")}
 sites	17	{index=383, kind=Called("join")}
-sites	18	{index=481, kind=Called("startsWith")}
+sites	18	{index=481, kind=Called("starts_with")}
 sites	19	{index=493, kind=Called("replace")}
 sites	20	{index=502, kind=Called("replace")}
 sites	21	{index=513, kind=Called("trim")}
 sites	22	{index=568, kind=Grown("sum")}
-sites	23	{index=572, kind=Called("charCodeAt")}
+sites	23	{index=572, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

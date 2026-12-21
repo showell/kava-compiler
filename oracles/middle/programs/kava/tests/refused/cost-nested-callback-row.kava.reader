@@ -5,7 +5,7 @@ strip_edits	0	{start=307, end=317, text=""}
 strip_edits	1	{start=318, end=323, text=""}
 strip_edits	2	{start=323, end=351, text=""}
 strip_edits	3	{start=361, end=366, text=""}
-strip_edits	4	{start=448, end=514, text=""}
+strip_edits	4	{start=449, end=515, text=""}
 checked_edits	9
 checked_edits	0	{start=307, end=317, text=""}
 checked_edits	1	{start=318, end=323, text=""}
@@ -13,9 +13,9 @@ checked_edits	2	{start=324, end=324, text="/* "}
 checked_edits	3	{start=351, end=351, text=" */"}
 checked_edits	4	{start=361, end=366, text=""}
 checked_edits	5	{start=371, end=371, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-callback-row.kava, line 3)\");"}
-checked_edits	6	{start=436, end=442, text="{ const result ="}
-checked_edits	7	{start=445, end=445, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callback-row.kava, line 2)\"); return result; }"}
-checked_edits	8	{start=448, end=457, text="function $kava_size_main"}
+checked_edits	6	{start=437, end=443, text="{ const result ="}
+checked_edits	7	{start=446, end=446, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-callback-row.kava, line 2)\"); return result; }"}
+checked_edits	8	{start=449, end=458, text="function $kava_size_main"}
 body_wraps	0
 uses	18
 uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -24,8 +24,8 @@ uses	2	{name="grid", index=14, line=2, column=51, role=Read, code=Clausal}
 uses	3	{name="length", index=16, line=2, column=56, role=Field, code=Clausal}
 uses	4	{name="t", index=20, line=3, column=7, role=Bound, code=Ordinary}
 uses	5	{name="grid", index=26, line=4, column=3, role=Read, code=Ordinary}
-uses	6	{name="forEach", index=28, line=4, column=8, role=Field, code=Ordinary}
-uses	7	{name="row", index=31, line=4, column=17, role=Bound, code=Ordinary}
+uses	6	{name="for_each", index=28, line=4, column=8, role=Field, code=Ordinary}
+uses	7	{name="row", index=31, line=4, column=18, role=Bound, code=Ordinary}
 uses	8	{name="c", index=38, line=5, column=16, role=Bound, code=Ordinary}
 uses	9	{name="row", index=40, line=5, column=21, role=Read, code=Ordinary}
 uses	10	{name="t", index=43, line=5, column=28, role=Updated, code=Ordinary}
@@ -50,10 +50,10 @@ bodies	3	{first=58, past=77}
 loop_bodies	1
 loop_bodies	0	{line=5, first=42, past=45}
 sites	2
-sites	0	{index=28, kind=Called("forEach")}
+sites	0	{index=28, kind=Called("for_each")}
 sites	1	{index=62, kind=Called("from")}
 cost_claims	1
-cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=11, line=2, column=36}, body=Framed({open=353, close=446}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=11, line=2, column=36}, body=Framed({open=353, close=447}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	1
 sizes	0	"main"

@@ -57,7 +57,7 @@ n	23	1	Name
 a	24	1	xs
 a	24	2	Local	0	0
 a	24	3	7	3
-a	23	2	forEach
+a	23	2	for_each
 a	23	3	7	5
 n	22	2	Single
 n	25	1	Call
@@ -65,17 +65,17 @@ n	26	1	Member
 n	27	1	Name
 a	28	1	u
 a	28	2	Local	1	0
-a	28	3	7	14
+a	28	3	7	15
 a	27	2	bind
-a	27	3	7	15
+a	27	3	7	16
 n	26	2	Single
 n	29	1	Null
 n	26	2	Single
 n	31	1	Number
 a	32	1	0000000000000000
 a	32	2	Integer
-a	26	3	7	20
-a	22	3	7	13
+a	26	3	7	21
+a	22	3	7	14
 n	11	statements	Return
 n	33	1	Member
 n	34	1	Name

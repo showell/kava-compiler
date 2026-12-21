@@ -6,18 +6,18 @@ strip_edits	1	{start=247, end=252, text=""}
 strip_edits	2	{start=255, end=263, text=""}
 strip_edits	3	{start=266, end=276, text=""}
 strip_edits	4	{start=277, end=283, text=""}
-strip_edits	5	{start=639, end=649, text=""}
-strip_edits	6	{start=677, end=687, text=""}
+strip_edits	5	{start=642, end=652, text=""}
+strip_edits	6	{start=680, end=690, text=""}
 checked_edits	9
 checked_edits	0	{start=234, end=244, text=""}
 checked_edits	1	{start=247, end=252, text=""}
 checked_edits	2	{start=255, end=263, text=""}
 checked_edits	3	{start=266, end=276, text=""}
 checked_edits	4	{start=277, end=283, text=""}
-checked_edits	5	{start=639, end=649, text=""}
-checked_edits	6	{start=663, end=663, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type g: number[] failed (builtins.kava, line 10)\");"}
-checked_edits	7	{start=677, end=687, text=""}
-checked_edits	8	{start=701, end=701, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (builtins.kava, line 11)\");"}
+checked_edits	5	{start=642, end=652, text=""}
+checked_edits	6	{start=666, end=666, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type g: number[] failed (builtins.kava, line 10)\");"}
+checked_edits	7	{start=680, end=690, text=""}
+checked_edits	8	{start=704, end=704, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (builtins.kava, line 11)\");"}
 body_wraps	0
 uses	71
 uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -31,21 +31,21 @@ uses	7	{name="slice", index=31, line=5, column=20, role=Field, code=Ordinary}
 uses	8	{name="n", index=35, line=5, column=29, role=Read, code=Ordinary}
 uses	9	{name="join", index=38, line=5, column=32, role=Field, code=Ordinary}
 uses	10	{name="xs", index=43, line=5, column=45, role=Read, code=Ordinary}
-uses	11	{name="indexOf", index=45, line=5, column=48, role=Field, code=Ordinary}
-uses	12	{name="xs", index=50, line=5, column=62, role=Read, code=Ordinary}
-uses	13	{name="slice", index=52, line=5, column=65, role=Field, code=Ordinary}
-uses	14	{name="n", index=54, line=5, column=71, role=Read, code=Ordinary}
-uses	15	{name="xs", index=56, line=5, column=74, role=Read, code=Ordinary}
-uses	16	{name="length", index=58, line=5, column=77, role=Field, code=Ordinary}
-uses	17	{name="includes", index=61, line=5, column=85, role=Field, code=Ordinary}
+uses	11	{name="index_of", index=45, line=5, column=48, role=Field, code=Ordinary}
+uses	12	{name="xs", index=50, line=5, column=63, role=Read, code=Ordinary}
+uses	13	{name="slice", index=52, line=5, column=66, role=Field, code=Ordinary}
+uses	14	{name="n", index=54, line=5, column=72, role=Read, code=Ordinary}
+uses	15	{name="xs", index=56, line=5, column=75, role=Read, code=Ordinary}
+uses	16	{name="length", index=58, line=5, column=78, role=Field, code=Ordinary}
+uses	17	{name="includes", index=61, line=5, column=86, role=Field, code=Ordinary}
 uses	18	{name="print_line", index=68, line=6, column=3, role=Read, code=Ordinary}
 uses	19	{name="s", index=71, line=6, column=17, role=Read, code=Ordinary}
 uses	20	{name="slice", index=73, line=6, column=19, role=Field, code=Ordinary}
 uses	21	{name="n", index=77, line=6, column=28, role=Read, code=Ordinary}
 uses	22	{name="s", index=80, line=6, column=34, role=Read, code=Ordinary}
-uses	23	{name="padStart", index=82, line=6, column=36, role=Field, code=Ordinary}
-uses	24	{name="parseInt", index=89, line=6, column=56, role=Read, code=Ordinary}
-uses	25	{name="isNaN", index=96, line=6, column=78, role=Read, code=Ordinary}
+uses	23	{name="pad_start", index=82, line=6, column=36, role=Field, code=Ordinary}
+uses	24	{name="parseInt", index=89, line=6, column=57, role=Read, code=Ordinary}
+uses	25	{name="isNaN", index=96, line=6, column=79, role=Read, code=Ordinary}
 uses	26	{name="print_line", index=103, line=7, column=3, role=Read, code=Ordinary}
 uses	27	{name="r", index=106, line=7, column=17, role=Read, code=Ordinary}
 uses	28	{name="xs", index=112, line=7, column=27, role=Read, code=Ordinary}
@@ -60,10 +60,10 @@ uses	36	{name="b", index=133, line=7, column=69, role=Read, code=Ordinary}
 uses	37	{name="join", index=136, line=7, column=72, role=Field, code=Ordinary}
 uses	38	{name="r", index=143, line=8, column=3, role=Read, code=Ordinary}
 uses	39	{name="xs", index=150, line=9, column=3, role=Read, code=Ordinary}
-uses	40	{name="forEach", index=152, line=9, column=6, role=Field, code=Ordinary}
-uses	41	{name="print_line", index=157, line=9, column=20, role=Read, code=Ordinary}
-uses	42	{name="xs", index=161, line=9, column=40, role=Read, code=Ordinary}
-uses	43	{name="join", index=163, line=9, column=43, role=Field, code=Ordinary}
+uses	40	{name="for_each", index=152, line=9, column=6, role=Field, code=Ordinary}
+uses	41	{name="print_line", index=157, line=9, column=21, role=Read, code=Ordinary}
+uses	42	{name="xs", index=161, line=9, column=41, role=Read, code=Ordinary}
+uses	43	{name="join", index=163, line=9, column=44, role=Field, code=Ordinary}
 uses	44	{name="g", index=171, line=10, column=9, role=Bound, code=Ordinary}
 uses	45	{name="words", index=186, line=11, column=9, role=Bound, code=Ordinary}
 uses	46	{name="print_line", index=198, line=12, column=3, role=Read, code=Ordinary}
@@ -107,15 +107,15 @@ loop_bodies	0
 sites	18
 sites	0	{index=31, kind=Called("slice")}
 sites	1	{index=38, kind=Called("join")}
-sites	2	{index=45, kind=Called("indexOf")}
+sites	2	{index=45, kind=Called("index_of")}
 sites	3	{index=52, kind=Called("slice")}
 sites	4	{index=61, kind=Called("includes")}
 sites	5	{index=73, kind=Called("slice")}
-sites	6	{index=82, kind=Called("padStart")}
+sites	6	{index=82, kind=Called("pad_start")}
 sites	7	{index=114, kind=Called("slice")}
 sites	8	{index=123, kind=Called("sort")}
 sites	9	{index=136, kind=Called("join")}
-sites	10	{index=152, kind=Called("forEach")}
+sites	10	{index=152, kind=Called("for_each")}
 sites	11	{index=163, kind=Called("join")}
 sites	12	{index=203, kind=Called("slice")}
 sites	13	{index=212, kind=Called("sort")}

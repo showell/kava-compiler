@@ -64,21 +64,21 @@ uses	56	{name="tried", index=260, line=37, column=1, role=Read, code=Ordinary}
 uses	57	{name="receivers", index=267, line=38, column=14, role=Read, code=Ordinary}
 uses	58	{name="v", index=275, line=39, column=9, role=Bound, code=Ordinary}
 uses	59	{name="v", index=278, line=39, column=15, role=Read, code=Ordinary}
-uses	60	{name="charCodeAt", index=280, line=39, column=17, role=Field, code=Ordinary}
-uses	61	{name="noted", index=282, line=39, column=28, role=Read, code=Ordinary}
+uses	60	{name="char_code_at", index=280, line=39, column=17, role=Field, code=Ordinary}
+uses	61	{name="noted", index=282, line=39, column=30, role=Read, code=Ordinary}
 uses	62	{name="tried", index=293, line=41, column=1, role=Read, code=Ordinary}
 uses	63	{name="receivers", index=300, line=42, column=14, role=Read, code=Ordinary}
 uses	64	{name="v", index=308, line=43, column=9, role=Bound, code=Ordinary}
 uses	65	{name="v", index=311, line=43, column=15, role=Read, code=Ordinary}
-uses	66	{name="padStart", index=313, line=43, column=17, role=Field, code=Ordinary}
-uses	67	{name="noted", index=315, line=43, column=26, role=Read, code=Ordinary}
-uses	68	{name="noted", index=322, line=43, column=45, role=Read, code=Ordinary}
+uses	66	{name="pad_start", index=313, line=43, column=17, role=Field, code=Ordinary}
+uses	67	{name="noted", index=315, line=43, column=27, role=Read, code=Ordinary}
+uses	68	{name="noted", index=322, line=43, column=46, role=Read, code=Ordinary}
 uses	69	{name="tried", index=333, line=45, column=1, role=Read, code=Ordinary}
 uses	70	{name="receivers", index=340, line=46, column=14, role=Read, code=Ordinary}
 uses	71	{name="v", index=348, line=47, column=9, role=Bound, code=Ordinary}
 uses	72	{name="v", index=351, line=47, column=15, role=Read, code=Ordinary}
-uses	73	{name="indexOf", index=353, line=47, column=17, role=Field, code=Ordinary}
-uses	74	{name="noted", index=355, line=47, column=25, role=Read, code=Ordinary}
+uses	73	{name="index_of", index=353, line=47, column=17, role=Field, code=Ordinary}
+uses	74	{name="noted", index=355, line=47, column=26, role=Read, code=Ordinary}
 uses	75	{name="print_line", index=366, line=49, column=1, role=Read, code=Ordinary}
 uses	76	{name="seen", index=369, line=49, column=15, role=Read, code=Ordinary}
 uses	77	{name="join", index=371, line=49, column=20, role=Field, code=Ordinary}
@@ -112,9 +112,9 @@ sites	2	{index=128, kind=Called("push")}
 sites	3	{index=165, kind=Called("includes")}
 sites	4	{index=208, kind=Called("get")}
 sites	5	{index=247, kind=Called("has")}
-sites	6	{index=280, kind=Called("charCodeAt")}
-sites	7	{index=313, kind=Called("padStart")}
-sites	8	{index=353, kind=Called("indexOf")}
+sites	6	{index=280, kind=Called("char_code_at")}
+sites	7	{index=313, kind=Called("pad_start")}
+sites	8	{index=353, kind=Called("index_of")}
 sites	9	{index=371, kind=Called("join")}
 cost_claims	0
 loop_claims	0

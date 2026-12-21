@@ -2,5 +2,5 @@
 // A code past 2^63 is taken modulo 2^16 (node's 2048 here), past ASCII, so
 // it stops; x86 once read every code past 2^63 as 0 and printed it.
 const odd = String.fromCharCode(Infinity, NaN, -Infinity, 1e300, 65.9, 65601, 9007199254740992);
-for (let i = 0; i < odd.length; ++i) print_line(`${i} ${odd.charCodeAt(i)}`);
-print_line(`${String.fromCharCode(9223372036854777856).charCodeAt(0)}`);
+for (let i = 0; i < odd.length; ++i) print_line(`${i} ${odd.char_code_at(i)}`);
+print_line(`${String.fromCharCode(9223372036854777856).char_code_at(0)}`);

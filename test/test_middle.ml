@@ -976,7 +976,7 @@ let () =
   check "near miss: `pow` has a signature but is no member of `Math`'s allow-list"
     (Builtin_table.signature (Of_math "pow") = Some [ Number; Number ] && not (List.mem "pow" Builtin_table.math_members));
   check "the cost table names `includes`" (Builtin_table.cost_measure Array "includes" <> None);
-  check "near miss: `flatMap` has a signature and no cost" (Builtin_table.cost_measure Array "flatMap" = None && Builtin_table.signature (Of_array "flatMap") = Some [ Passed ]);
+  check "near miss: `flat_map` has a signature and no cost" (Builtin_table.cost_measure Array "flat_map" = None && Builtin_table.signature (Of_array "flat_map") = Some [ Passed ]);
   check "a Map's `get` costs one" (Builtin_table.cost_measure Map "get" = Some One);
   check "near miss: an array's `get` is no builtin" (Builtin_table.cost_measure Array "get" = None && Builtin_table.signature (Of_array "get") = None);
   check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);
@@ -1001,11 +1001,11 @@ let () =
   same "a name an array and a string share, held by the shared arity"
     (fault_text (Coercions.method_arity_fault "slice" (given 1 (Spelled "v"))))
     "arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, v.length)`, or copy an array with `[...v]`";
-  same "a name only a string has, held by the string's" (fault_text (Coercions.method_arity_fault "padStart" (given 1 Unspelled)))
-    "arity: `a string's padStart` takes exactly 2 arguments, and is given 1: pass the width and the fill, `padStart(n, \" \")`";
+  same "a name only a string has, held by the string's" (fault_text (Coercions.method_arity_fault "pad_start" (given 1 Unspelled)))
+    "arity: `a string's pad_start` takes exactly 2 arguments, and is given 1: pass the width and the fill, `pad_start(n, \" \")`";
   same "a shared name with no fix of its own gives both fixes when they differ"
-    (fault_text (Coercions.method_arity_fault "lastIndexOf" (given 2 (Spelled "w"))))
-    "arity: `an array's or a string's lastIndexOf` takes exactly 1 argument, and is given 2: for an array, search back from a position with a loop; for a string, search back with `w.slice(0, from + t.length).lastIndexOf(t)`";
+    (fault_text (Coercions.method_arity_fault "last_index_of" (given 2 (Spelled "w"))))
+    "arity: `an array's or a string's last_index_of` takes exactly 1 argument, and is given 2: for an array, search back from a position with a loop; for a string, search back with `w.slice(0, from + t.length).last_index_of(t)`";
   same "near miss: a name neither has is never held" (fault_text (Coercions.method_arity_fault "flat" (given 9 Unspelled))) "<held>"
 
 let () =
@@ -1016,7 +1016,7 @@ let () =
     "`localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`";
   same "an unlisted builtin is refused" (parameters_text (Coercions.parameters (Of_array "flat") 0))
     "kava doesn't know `an array's flat`'s types yet: write what it does with the built-ins it knows, or out of typed code";
-  same "near miss: a listed one gives its first parameters" (parameters_text (Coercions.parameters (Of_text "padEnd") 1)) "1";
+  same "near miss: a listed one gives its first parameters" (parameters_text (Coercions.parameters (Of_text "pad_end") 1)) "1";
   let spelled (s : Coercions.spelling) = match s with Spelled text -> text | Unspelled -> "<unspelled>" in
   same "a short plain string literal is spelled" (spelled (Coercions.receiver_spelled (Text "abcdefghijkl"))) "\"abcdefghijkl\"";
   same "near miss: thirteen bytes are not" (spelled (Coercions.receiver_spelled (Text "abcdefghijklm"))) "<unspelled>";
@@ -1403,7 +1403,7 @@ let () =
   same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
   let parameters_count outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
   same "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parseFloat") 1)) "1";
-  same "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "toLowerCase") 0)) "0";
+  same "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "to_lower_case") 0)) "0";
   check "`Math.PI` is a constant with no signature" (Builtin_table.is_constant (Of_math "PI") && Builtin_table.signature (Of_math "PI") = None);
   check "near miss: `Math.sqrt` is called with one number" (not (Builtin_table.is_constant (Of_math "sqrt")) && Builtin_table.signature (Of_math "sqrt") = Some [ Number ]);
   same "a constant called is refused" (fault_text (Coercions.arity_fault (Of_math "E") (given 0))) "arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call";
@@ -1618,6 +1618,15 @@ let () =
   same "a proved divFloor is Math.floor, its first comma at depth 0"
     (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nprint_line(`${h(-7)}`);\n")
     "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(`${h(-7)}`);\n";
+  same "a builtin method's kava name is JavaScript's in the strip, a definition of it too"
+    (stripped "const s = \"ab\";\nconst o = { to_upper_case: () => \"own\" };\nprint_line(`${s.char_code_at(1)} ${s.to_upper_case()} ${o.to_upper_case()}`);\n")
+    "const s = \"ab\";\nconst o = { toUpperCase: () => \"own\" };\nconsole.log(`${s.charCodeAt(1)} ${s.toUpperCase()} ${o.toUpperCase()}`);\n";
+  same "a builtin method's JavaScript spelling is refused, naming kava's" (stripped "const s = \"ab\";\nprint_line(`${s.charCodeAt(1)}`);\n")
+    "refused: builtins: kava spells `charCodeAt` as `char_code_at`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
+  same "it is refused as a name of the program's own too" (stripped "const o = { indexOf: 1 };\nprint_line(`${o.indexOf}`);\n")
+    "refused: builtins: kava spells `indexOf` as `index_of`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)";
+  same "near miss: a one-word builtin is spelled as in JavaScript" (stripped "const xs = [1];\nprint_line(`${xs.includes(1)}`);\n")
+    "const xs = [1];\nconsole.log(`${xs.includes(1)}`);\n";
   same "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nprint_line(`${h(70000)}`);\n")
     "function h(n) { return ((n * n) | 0); }\nconsole.log(`${h(70000)}`);\n";
   same "a trailing comma goes from a division, a wrap and a conversion"
@@ -1638,7 +1647,7 @@ let () =
   same "near miss: a local function named divTrunc can't shadow kava's: it is refused"
     (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nprint_line(`${u()}`);\n")
     "refused: type: `divTrunc` is kava's own builtin: a program may not declare it: rename it";
-  same "a search is JavaScript's indexOf, from its first comma at depth 0"
+  same "a search is JavaScript's index_of, from its first comma at depth 0"
     (stripped "print_line(`${indexOfFrom([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
     "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
   same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
@@ -1765,13 +1774,13 @@ let () =
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; ++i) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
     "found 9:39 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: an item of an item, counted by the outer array"
-    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.forEach((row) => row.forEach((c) => f(lent c, inout grid)));\nprint_line(`${grid.length}`);\n"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.for_each((row) => row.for_each((c) => f(lent c, inout grid)));\nprint_line(`${grid.length}`);\n"
     "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nown const other: C[][] = [];\nfor (const row of grid) for (const c of row) f(lent c, inout other);\nprint_line(`${grid.length} ${other.length}`);\n"
-    "found 6:58 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "found 6:60 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: a callback's item lent beside its array lent for change"
-    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nprint_line(`${grid.length}`);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.for_each((r) => f(lent r, inout grid));\nprint_line(`${grid.length}`);\n"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; ++i) h(inout grid, i);\nprint_line(`${grid.length}`);\n"
-    "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "found 9:38 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   ()
 
 let () =
@@ -2190,13 +2199,13 @@ let () =
     "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nprint_line(`${keep(own ys)}`);\n"
     "found 5:24 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
   pair "A2: an item of a container handed over with own"
-    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => print_line(`${f(lent r, own grid)}`));\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.for_each((r) => print_line(`${f(lent r, own grid)}`));\n"
     "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const a: R = { xs: [1] };\nown const other: R[] = [];\nprint_line(`${f(lent a, own other)}`);\n"
-    "found 6:49 wrong: `r` is an item of `grid`, and this call hands over (`own grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "found 6:50 wrong: `r` is an item of `grid`, and this call hands over (`own grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2 the other way: an item lent for change beside its container"
-    "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(inout r, lent grid));\n"
+    "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.for_each((r) => f(inout r, lent grid));\n"
     "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\nown const other: R[] = [];\nfor (const r of grid) f(inout r, lent other);\n"
-    "found 6:29 wrong: `r` is an item of `grid`, and this call lends for change (`inout r`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "found 6:30 wrong: `r` is an item of `grid`, and this call lends for change (`inout r`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "D2 on an item: f(lent ns[k])"
     "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nk(lent ns[0]);\n"
     "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nk(ns[0]);\n"
@@ -2301,9 +2310,9 @@ let () =
     "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction inMap(lent m: Map<string, V>, key: string): number {\n  return 0;\n}\nown const m: Map<string, V> = new Map();\nprint_line(`${inMap(lent m, \"a\")}`);\n"
     "found 9:24 not built yet: `lent m.get(\"a\")` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key";
   pair "R10: a callback's item as root"
-    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.forEach((w) => print_line(`${one(lent w.vs[0])}`));\n"
+    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.for_each((w) => print_line(`${one(lent w.vs[0])}`));\n"
     "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nfor (const w of ws) print_line(`${one(lent w.vs[0])}`);\n"
-    "found 10:42 not built yet: `w` is a callback's item of `ws`, which kava can't lend from yet: loop by index, `f(lent ws[i]...)`";
+    "found 10:43 not built yet: `w` is a callback's item of `ws`, which kava can't lend from yet: loop by index, `f(lent ws[i]...)`";
   pair "a field loan's root is held (open question 2), and an index then a field is lent"
     "type H = { v: V };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst h: H = { v: { x: 1, tags: [] } };\nprint_line(`${one(lent h.v)}`);\n"
     "type H = { v: V };\ntype HS = { hs: H[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const s: HS = { hs: [{ v: { x: 1, tags: [] } }] };\nprint_line(`${one(lent s.hs[0].v)}`);\n"
@@ -2393,9 +2402,9 @@ let () =
     "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [{ x: 1, tags: [] }];\nfor (const r of ys) print_line(`${h(lent xs[0], r.tags.push(1))}`);\n"
     "found 9:55 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
   pair "B: a loan inside a callback reaches a root that isn't the callback's"
-    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => print_line(`${h(lent xs[0], r.push(1))}`));\n"
-    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => print_line(`${r.length}`));\nprint_line(`${h(lent xs[0], 1)}`);\n"
-    "found 5:40 fact left out: `lent xs[0]` reaches into `xs`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter";
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.for_each((r) => print_line(`${h(lent xs[0], r.push(1))}`));\n"
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.for_each((r) => print_line(`${r.length}`));\nprint_line(`${h(lent xs[0], 1)}`);\n"
+    "found 5:41 fact left out: `lent xs[0]` reaches into `xs`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter";
   pair "B: a loan where the callee takes no parameter"
     "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1], [2]];\nprint_line(`${one(lent xs[0], lent xs[1])}`);\n"
     "function two(lent a, lent b) {\n  return a.length + b.length;\n}\nown const xs = [[1], [2]];\nprint_line(`${two(lent xs[0], lent xs[1])}`);\n"
@@ -2669,7 +2678,7 @@ let () =
   refused "a comparison's operand" "print_line(`${a() === undefined}`);\n" "5:15" said;
   refused "typeof's operand" "print_line(`${typeof a()}`);\n" "5:22" said;
   typed "near miss: a loop's update discards it" "for (let i: i64 = 0; i < 3; a()) { i += 1; }\n";
-  typed "near miss: a callback that passes it on" "const xs: i64[] = [1, 2];\nxs.forEach((x) => a());\n"
+  typed "near miss: a callback that passes it on" "const xs: i64[] = [1, 2];\nxs.for_each((x) => a());\n"
 
 let () =
   let program body = "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nfunction g(...xs: i64[]): i64 { return 0; }\nfunction h() { return 2; }\n" ^ body in

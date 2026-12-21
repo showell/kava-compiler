@@ -14,34 +14,34 @@ let count = Array.length names
 
 let routine_of_key = function
   | "trim" -> Some trim_routine
-  | "toUpperCase" | "toLowerCase" -> Some cased_routine
+  | "to_upper_case" | "to_lower_case" -> Some cased_routine
   | "repeat" -> Some repeat_routine
-  | "padEnd" -> Some pad_end_routine
-  | "replaceAll" -> Some replace_all_routine
+  | "pad_end" -> Some pad_end_routine
+  | "replace_all" -> Some replace_all_routine
   | "split" -> Some split_routine
   | _ -> None
 
 type argument = Text_argument | Number_argument
 
-let keys = [ "trim"; "toUpperCase"; "toLowerCase"; "repeat"; "padEnd"; "replaceAll"; "split" ]
+let keys = [ "trim"; "to_upper_case"; "to_lower_case"; "repeat"; "pad_end"; "replace_all"; "split" ]
 
 let arguments_of_key = function
-  | "trim" | "toUpperCase" | "toLowerCase" -> Some []
+  | "trim" | "to_upper_case" | "to_lower_case" -> Some []
   | "repeat" -> Some [ Number_argument ]
-  | "padEnd" -> Some [ Number_argument; Text_argument ]
-  | "replaceAll" -> Some [ Text_argument; Text_argument ]
+  | "pad_end" -> Some [ Number_argument; Text_argument ]
+  | "replace_all" -> Some [ Text_argument; Text_argument ]
   | "split" -> Some [ Text_argument ]
   | _ -> None
 
-let is_bounded key : bool = key = "repeat" || key = "replaceAll"
+let is_bounded key : bool = key = "repeat" || key = "replace_all"
 
 let stop_text key ~line =
   let noted text = Some (Printf.sprintf "%s (line %d)" text line) in
   match key with
-  | "toUpperCase" | "toLowerCase" -> noted (Printf.sprintf "unsupported: `%s` on a string with non-ASCII text" key)
+  | "to_upper_case" | "to_lower_case" -> noted (Printf.sprintf "unsupported: `%s` on a string with non-ASCII text" key)
   | "repeat" -> noted "unsupported: `repeat` of anything but a whole number of times"
-  | "padEnd" -> noted "unsupported: `padStart` or `padEnd` other than to a whole length with ASCII text"
-  | "replaceAll" -> noted "unsupported: `replaceAll` but of a string by a string without `$`, or `replaceAll` of the empty string"
+  | "pad_end" -> noted "unsupported: `pad_start` or `pad_end` other than to a whole length with ASCII text"
+  | "replace_all" -> noted "unsupported: `replace_all` but of a string by a string without `$`, or `replace_all` of the empty string"
   | "split" -> noted "unsupported: `split` into characters of a string with a character past U+FFFF"
   | _ -> None
 

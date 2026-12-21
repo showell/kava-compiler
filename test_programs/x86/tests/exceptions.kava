@@ -100,7 +100,7 @@ const total = [1, 2, 3].reduce((sum, n) => {
 }, 0);
 print_line(`${total}`);
 try {
-  [1, 2, 3].forEach((n) => {
+  [1, 2, 3].for_each((n) => {
     if (n === 2) throw new Error(`stopped at ${n}`);
     print_line(`visited ${n}`);
   });

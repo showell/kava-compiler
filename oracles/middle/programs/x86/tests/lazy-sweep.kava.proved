@@ -128,8 +128,8 @@ expression	85	84	43	Binary	string
 expression	86	89	19	Binary	boolean
 expression	87	89	26	Step	number
 expression	88	90	29	Binary	number
-expression	89	91	36	Binary	string
-expression	90	91	42	Binary	string
+expression	89	91	38	Binary	string
+expression	90	91	44	Binary	string
 expression	91	94	33	Binary	boolean
 expression	92	94	42	Binary	string
 expression	93	95	67	Binary	boolean

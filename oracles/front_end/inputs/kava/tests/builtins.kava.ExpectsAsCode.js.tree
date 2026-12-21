@@ -58,13 +58,13 @@ n	22	1	Name
 a	23	1	xs
 a	23	2	Local	0	0
 a	23	3	5	45
-a	22	2	indexOf
+a	22	2	index_of
 a	22	3	5	47
 n	21	2	Single
 n	24	1	Number
 a	25	1	4000000000000000
 a	25	2	Integer
-a	21	3	5	55
+a	21	3	5	56
 n	9	2	Call
 n	26	1	Member
 n	27	1	Call
@@ -72,33 +72,33 @@ n	28	1	Member
 n	29	1	Name
 a	30	1	xs
 a	30	2	Local	0	0
-a	30	3	5	62
+a	30	3	5	63
 a	29	2	slice
-a	29	3	5	64
+a	29	3	5	65
 n	28	2	Single
 n	31	1	Name
 a	32	1	n
 a	32	2	Local	0	1
-a	32	3	5	71
+a	32	3	5	72
 n	28	2	Single
 n	33	1	Member
 n	34	1	Name
 a	35	1	xs
 a	35	2	Local	0	0
-a	35	3	5	74
+a	35	3	5	75
 a	34	2	length
-a	34	3	5	76
-a	28	3	5	70
+a	34	3	5	77
+a	28	3	5	71
 a	27	2	includes
-a	27	3	5	84
+a	27	3	5	85
 n	26	2	Single
 n	36	1	Number
 a	37	1	4008000000000000
 a	37	2	Integer
-a	26	3	5	93
+a	26	3	5	94
 a	9	3	5	15
 a	9	3	5	43
-a	9	3	5	60
+a	9	3	5	61
 a	6	3	5	13
 n	3	statements	Expression
 n	38	1	Call
@@ -137,7 +137,7 @@ n	51	1	Name
 a	52	1	s
 a	52	2	Local	0	2
 a	52	3	6	34
-a	51	2	padStart
+a	51	2	pad_start
 a	51	3	6	35
 n	50	2	Single
 n	53	1	Number
@@ -146,12 +146,12 @@ a	54	2	Integer
 n	50	2	Single
 n	55	1	Text
 a	56	1	*
-a	50	3	6	44
+a	50	3	6	45
 n	42	2	Call
 n	57	1	Name
 a	58	1	parseInt
 a	58	2	Undeclared
-a	58	3	6	56
+a	58	3	6	57
 n	57	2	Single
 n	59	1	Text
 a	60	1	12
@@ -159,21 +159,21 @@ n	57	2	Single
 n	61	1	Number
 a	62	1	4024000000000000
 a	62	2	Integer
-a	57	3	6	64
+a	57	3	6	65
 n	42	2	Call
 n	63	1	Name
 a	64	1	isNaN
 a	64	2	Undeclared
-a	64	3	6	78
+a	64	3	6	79
 n	63	2	Single
 n	65	1	Number
 a	66	1	3ff8000000000000
 a	66	2	Decimal
-a	63	3	6	83
+a	63	3	6	84
 a	42	3	6	15
 a	42	3	6	32
-a	42	3	6	54
-a	42	3	6	76
+a	42	3	6	55
+a	42	3	6	77
 a	39	3	6	13
 n	3	statements	Expression
 n	67	1	Call
@@ -279,7 +279,7 @@ n	106	1	Name
 a	107	1	xs
 a	107	2	Local	0	0
 a	107	3	9	3
-a	106	2	forEach
+a	106	2	for_each
 a	106	3	9	5
 n	105	2	Single
 n	108	1	Function
@@ -291,7 +291,7 @@ n	112	1	Call
 n	113	1	Name
 a	114	1	print_line
 a	114	2	Global	19
-a	114	3	9	20
+a	114	3	9	21
 n	113	2	Single
 n	115	1	Binary
 a	116	1	Add
@@ -302,19 +302,19 @@ n	118	1	Member
 n	119	1	Name
 a	120	1	xs
 a	120	2	Local	1	0
-a	120	3	9	40
+a	120	3	9	41
 a	119	2	join
-a	119	3	9	42
+a	119	3	9	43
 n	118	2	Single
 n	121	1	Text
 a	122	1	,
-a	118	3	9	47
-a	116	4	9	38
-a	113	3	9	30
+a	118	3	9	48
+a	116	4	9	39
+a	113	3	9	31
 a	110	capture	CapturesNothing
 a	110	form	Ordinary
-a	110	at	9	14
-a	105	3	9	13
+a	110	at	9	15
+a	105	3	9	14
 n	3	statements	Declare
 a	123	1	Const
 n	123	2	Declarator

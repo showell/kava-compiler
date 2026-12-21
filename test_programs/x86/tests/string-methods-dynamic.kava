@@ -4,18 +4,18 @@
 const fields = "  ada ;lovelace; 1815 ;;".split(";").map((field) => field.trim());
 print_line(`${fields}`);
 
-const shout = (x) => x.toUpperCase();
-const mine = { toUpperCase: () => "an object's own", trim: () => "trimmed mine" };
+const shout = (x) => x.to_upper_case();
+const mine = { to_upper_case: () => "an object's own", trim: () => "trimmed mine" };
 print_line(`${shout("quiet")} ${shout(mine)} ${shout("Mixed Case 9")}`);
 
 class Loud {
   constructor(n) {
     this.n = n;
   }
-  toUpperCase() {
+  to_upper_case() {
     return `class ${this.n}`;
   }
-  padEnd(width, fill) {
+  pad_end(width, fill) {
     return `${this.n} to ${width} with ${fill}`;
   }
 }
@@ -23,7 +23,7 @@ print_line(`${shout(new Loud(3))} ${shout("z")}`);
 
 const items = ["  a b  ", mine, "\tx\n", new Loud(4)];
 for (const item of items) {
-  const trimmed = typeof item === "string" ? item.trim() : item.n === undefined ? item.trim() : item.padEnd(9, ".");
+  const trimmed = typeof item === "string" ? item.trim() : item.n === undefined ? item.trim() : item.pad_end(9, ".");
   print_line(`[${trimmed}]`);
 }
 
@@ -31,34 +31,34 @@ const all = [" x ", "AbC", "hello world", "aaa", "7", "Hello"];
 for (const v of all) {
   print_line([
     `[${v.trim()}]`,
-    `[${v.trimStart()}]`,
-    `[${v.trimEnd()}]`,
-    v.toUpperCase(),
-    v.toLowerCase(),
+    `[${v.trim_start()}]`,
+    `[${v.trim_end()}]`,
+    v.to_upper_case(),
+    v.to_lower_case(),
     v.substring(1, 3),
     v.repeat(2),
-    `[${v.padStart(5, "*")}]`,
-    `[${v.padEnd(5)}]`,
-    v.startsWith("a"),
-    v.endsWith("o"),
+    `[${v.pad_start(5, "*")}]`,
+    `[${v.pad_end(5)}]`,
+    v.starts_with("a"),
+    v.ends_with("o"),
     v.replace("a", "#"),
-    v.replaceAll("a", "#"),
+    v.replace_all("a", "#"),
     v.split("l"),
-    v.charAt(1),
-    v.charCodeAt(0),
+    v.char_at(1),
+    v.char_code_at(0),
   ].join(" "));
 }
 
 // A method's name a class has, called on a string that meets an instance.
 const pick = (i) => (i % 2 === 0 ? "pad" : new Loud(i));
-for (let i = 0; i < 4; ++i) print_line(`[${pick(i).padEnd(6, "-")}]`);
+for (let i = 0; i < 4; ++i) print_line(`[${pick(i).pad_end(6, "-")}]`);
 
 // The words of a newsletter, as the city race takes them apart.
 const words = "Hello, World. The city; writes in!".split(" ");
 const counts = new Map();
 for (const raw of words) {
-  let word = raw.toLowerCase();
-  for (const mark of [",", ".", ";", "!"]) word = word.replaceAll(mark, "");
+  let word = raw.to_lower_case();
+  for (const mark of [",", ".", ";", "!"]) word = word.replace_all(mark, "");
   counts.set(word, (counts.get(word) || 0) + 1);
 }
 print_line(`${counts}`);

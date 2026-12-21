@@ -3,7 +3,7 @@
 // trip, so `grid.indexOf(...)` there walks grid once an empty row.
 function heads(grid         )                               {
   let t      = 0;
-  for (const [a = grid.indexOf([])] of grid) ++t;
+  for (const [a = grid.index_of([])] of grid) ++t;
   return t;
 }
 

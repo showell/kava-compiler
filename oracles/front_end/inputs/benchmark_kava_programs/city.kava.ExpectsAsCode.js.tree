@@ -276,19 +276,19 @@ n	107	1	Name
 a	108	1	ch
 a	108	2	Local	0	0
 a	108	3	42	71
-a	107	2	charCodeAt
+a	107	2	char_code_at
 a	107	3	42	73
 n	106	2	Single
 n	109	1	Number
 a	110	1	0000000000000000
 a	110	2	Integer
-a	106	3	42	84
+a	106	3	42	86
 a	103	3	42	70
 a	98	4	42	63
 n	97	3	Number
 a	111	1	412e848600000000
 a	111	2	Integer
-a	97	4	42	90
+a	97	4	42	92
 a	94	4	42	29
 a	89	capture	CapturesNothing
 a	89	at	42	16
@@ -570,18 +570,18 @@ n	261	1	Name
 a	262	1	digit
 a	262	2	Local	0	0
 a	262	3	62	49
-a	261	2	charCodeAt
+a	261	2	char_code_at
 a	261	3	62	54
 n	260	2	Single
 n	263	1	Number
 a	264	1	0000000000000000
 a	264	2	Integer
-a	260	3	62	65
+a	260	3	62	67
 a	257	3	62	48
 n	256	3	Number
 a	265	1	4048000000000000
 a	265	2	Integer
-a	256	4	62	70
+a	256	4	62	72
 a	252	4	62	40
 a	250	4	62	29
 a	245	capture	CapturesNothing
@@ -6801,12 +6801,12 @@ n	2741	1	Name
 a	2742	1	isPrime
 a	2742	2	Local	0	36
 a	2742	3	416	19
-a	2741	2	lastIndexOf
+a	2741	2	last_index_of
 a	2741	3	416	26
 n	2740	2	Single
 n	2743	1	Boolean
 a	2744	1	True
-a	2740	3	416	38
+a	2740	3	416	40
 a	2736	at	416	9
 n	983	statements	Expression
 n	2745	1	Call
@@ -7058,25 +7058,25 @@ a	2840	3	426	61
 a	2838	3	426	60
 a	2837	2	name
 a	2837	3	426	66
-a	2836	2	toUpperCase
+a	2836	2	to_upper_case
 a	2836	3	426	71
-a	2835	3	426	83
+a	2835	3	426	85
 n	2828	2	Member
 n	2841	1	Index
 n	2842	1	Name
 a	2843	1	residents
 a	2843	2	Local	2	6
-a	2843	3	426	92
+a	2843	3	426	94
 n	2842	2	Name
 a	2844	1	pick
 a	2844	2	Local	0	0
-a	2844	3	426	102
-a	2842	3	426	101
+a	2844	3	426	104
+a	2842	3	426	103
 a	2841	2	district
-a	2841	3	426	107
+a	2841	3	426	109
 a	2828	3	426	20
 a	2828	3	426	49
-a	2828	3	426	90
+a	2828	3	426	92
 a	2826	4	426	5
 n	2812	scoping	Scoped
 a	2845	1	pick
@@ -7136,9 +7136,9 @@ n	2870	1	Name
 a	2871	1	raw
 a	2871	2	Local	1	0
 a	2871	3	431	16
-a	2870	2	toLowerCase
+a	2870	2	to_lower_case
 a	2870	3	431	19
-a	2869	3	431	31
+a	2869	3	431	33
 a	2865	at	431	9
 n	2863	statements	ForOf
 n	2872	1	ForOfLoop
@@ -7166,17 +7166,17 @@ n	2881	1	Name
 a	2882	1	word
 a	2882	2	Local	1	0
 a	2882	3	432	38
-a	2881	2	replaceAll
+a	2881	2	replace_all
 a	2881	3	432	42
 n	2880	2	Single
 n	2883	1	Name
 a	2884	1	mark
 a	2884	2	Local	0	0
-a	2884	3	432	54
+a	2884	3	432	55
 n	2880	2	Single
 n	2885	1	Text
 a	2886	1	
-a	2880	3	432	53
+a	2880	3	432	54
 a	2878	4	432	31
 a	2873	capture	CapturesNothing
 a	2873	at	432	16
@@ -7828,7 +7828,7 @@ n	3145	2	Call
 n	3146	1	Member
 n	3147	1	Text
 a	3148	1	headline:
-a	3147	2	padEnd
+a	3147	2	pad_end
 a	3147	3	450	30
 n	3146	2	Single
 n	3149	1	Number
@@ -7837,15 +7837,15 @@ a	3150	2	Integer
 n	3146	2	Single
 n	3151	1	Text
 a	3152	1	 
-a	3146	3	450	37
+a	3146	3	450	38
 n	3145	2	Call
 n	3153	1	Member
 n	3154	1	Name
 a	3155	1	newsletter
 a	3155	2	Local	1	40
-a	3155	3	450	49
+a	3155	3	450	50
 a	3154	2	slice
-a	3154	3	450	59
+a	3154	3	450	60
 n	3153	2	Single
 n	3156	1	Number
 a	3157	1	0000000000000000
@@ -7858,20 +7858,20 @@ n	3160	1	Member
 n	3161	1	Name
 a	3162	1	newsletter
 a	3162	2	Local	1	40
-a	3162	3	450	69
-a	3161	2	indexOf
-a	3161	3	450	79
+a	3162	3	450	70
+a	3161	2	index_of
+a	3161	3	450	80
 n	3160	2	Single
 n	3163	1	Text
 a	3164	1	.
-a	3160	3	450	87
+a	3160	3	450	89
 n	3159	3	Number
 a	3165	1	3ff0000000000000
 a	3165	2	Integer
-a	3159	4	450	93
-a	3153	3	450	65
+a	3159	4	450	95
+a	3153	3	450	66
 a	3145	3	450	17
-a	3145	3	450	47
+a	3145	3	450	48
 a	3142	3	450	15
 n	3060	scoping	Scoped
 a	3166	1	most

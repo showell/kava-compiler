@@ -117,10 +117,10 @@ uses	109	{name="Savings", index=423, line=83, column=54, role=Read, code=Ordinar
 uses	110	{name="i", index=426, line=83, column=70, role=Read, code=Ordinary}
 uses	111	{name="i", index=432, line=83, column=82, role=Read, code=Ordinary}
 uses	112	{name="town", index=441, line=84, column=1, role=Read, code=Ordinary}
-uses	113	{name="forEach", index=443, line=84, column=6, role=Field, code=Ordinary}
-uses	114	{name="s", index=446, line=84, column=15, role=Bound, code=Ordinary}
-uses	115	{name="s", index=449, line=84, column=21, role=Read, code=Ordinary}
-uses	116	{name="addInterest", index=451, line=84, column=23, role=Field, code=Ordinary}
+uses	113	{name="for_each", index=443, line=84, column=6, role=Field, code=Ordinary}
+uses	114	{name="s", index=446, line=84, column=16, role=Bound, code=Ordinary}
+uses	115	{name="s", index=449, line=84, column=22, role=Read, code=Ordinary}
+uses	116	{name="addInterest", index=451, line=84, column=24, role=Field, code=Ordinary}
 uses	117	{name="print_line", index=456, line=85, column=1, role=Read, code=Ordinary}
 uses	118	{name="town", index=459, line=85, column=15, role=Read, code=Ordinary}
 uses	119	{name="map", index=461, line=85, column=20, role=Field, code=Ordinary}
@@ -174,7 +174,7 @@ sites	13	{index=313, kind=Called("withdraw")}
 sites	14	{index=343, kind=Called("statement")}
 sites	15	{index=354, kind=Called("statement")}
 sites	16	{index=408, kind=Called("from")}
-sites	17	{index=443, kind=Called("forEach")}
+sites	17	{index=443, kind=Called("for_each")}
 sites	18	{index=451, kind=Called("addInterest")}
 sites	19	{index=461, kind=Called("map")}
 sites	20	{index=472, kind=Called("join")}

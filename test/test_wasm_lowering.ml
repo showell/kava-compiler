@@ -44,10 +44,10 @@ let () =
   compiled "print_line(`${Math.floor(1.5)}`);";
   compiled "print_line(`${Math.min(1, 2)}`);";
   compiled "print_line(`${\"a\" + \"b\"}`);";
-  compiled "const s: string = \"ab\";\nprint_line(`${s.toUpperCase()} ${s.trim()} ${s.repeat(2)} ${s.padEnd(4, \".\")} ${s.replaceAll(\"a\", \"b\")} ${s.split(\"\").join(\",\")}`);";
-  refused "const s: string = \"ab\";\nprint_line(`${s.padStart(4, \".\")}`);"
-    "the string method `padStart` of 2 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
-  compiled "const s: string = \"ab\";\nprint_line(`${s.slice(0, 1)} ${s.charCodeAt(0)} ${s.indexOf(\"b\")} ${s.includes(\"a\")} ${s.length}`);";
+  compiled "const s: string = \"ab\";\nprint_line(`${s.to_upper_case()} ${s.trim()} ${s.repeat(2)} ${s.pad_end(4, \".\")} ${s.replace_all(\"a\", \"b\")} ${s.split(\"\").join(\",\")}`);";
+  refused "const s: string = \"ab\";\nprint_line(`${s.pad_start(4, \".\")}`);"
+    "the string method `pad_start` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
+  compiled "const s: string = \"ab\";\nprint_line(`${s.slice(0, 1)} ${s.char_code_at(0)} ${s.index_of(\"b\")} ${s.includes(\"a\")} ${s.length}`);";
   compiled "print_line(`a b`);";
   compiled "const x: number = 1;\nprint_line(`${x}`);";
   refused "const a: i32 = 2;\nprint_line(`${a ** 2}`);" "the operator `**`";
@@ -67,7 +67,7 @@ let () =
   refused "const a: i32[] = [1, 2];\nconst i: number = 1;\nprint_line(`${a[i]}`);" "an array's item read at a value that is not an integer (a number's index is written toI32(x))";
   refused "const t: string = \"abc\";\nconst i: i32 = 1;\nprint_line(t[i ** 2]);" "the operator `**`";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
-  compiled "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".indexOf(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
+  compiled "print_line(`${indexOfFrom(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
   let constants text =
     match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
@@ -98,7 +98,7 @@ let () =
                  slots)
         | _ -> "no print_line of a template")
   in
-  let own_line = "print_line(`${\"ab\".length % 0} ${toNumber(\"ab\".indexOf(\"x\")) / 2} ${toNumber(\"ab\".length) * 1e300} ${-\"ab\".indexOf(\"a\")} ${\"ab\".length | 0}`);" in
+  let own_line = "print_line(`${\"ab\".length % 0} ${toNumber(\"ab\".index_of(\"x\")) / 2} ${toNumber(\"ab\".length) * 1e300} ${-\"ab\".index_of(\"a\")} ${\"ab\".length | 0}`);" in
   same "loose arithmetic of builtin answers" (natural_kind own_line) "f64,f64,f64,f64,i64";
   same "loose code refuses an i64 mixed with a number (Steve 12-20: \"yes, refuse it\")" (natural_kind "print_line(`${process.argv.length + 0.5}`);")
     "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(process.argv.length)`)";
@@ -125,8 +125,8 @@ let () =
   refused "print_line(`${true ? \"a\" : 1}`);" "a conditional whose arms are values of different kinds";
   compiled "print_line(`${true ? 2 : 1.5}`);";
   refused "print_line(`${\"abcd\".slice(\"1\", 4)}`);" "the string method `slice` of a value that is not a number or an integer";
-  refused "print_line(`${\"abc\".charCodeAt(\"1\")}`);" "the string method `charCodeAt` of a value that is not a number or an integer";
-  refused "print_line(`${\"abc\".indexOf(1)}`);" "`indexOf` of a value that is not a string";
+  refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "the string method `char_code_at` of a value that is not a number or an integer";
+  refused "print_line(`${\"abc\".index_of(1)}`);" "`index_of` of a value that is not a string";
   refused "print_line(`${indexOfFrom(\"abc\", \"b\", \"1\")}`);" "`indexOfFrom` from a place that is not a number or an integer";
   refused "print_line(`${Math.abs(\"3\")}`);" "`Math.abs` of a value that is not a number or an integer";
   refused "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(3, 4)}`);"
@@ -146,7 +146,7 @@ let () =
   refused "const xs: number[] = [1];\nprint_line(`${xs}`);" "an array, an object, a Map or a Set in a template's slot";
   compiled "const xs: number[] = [1];\nprint_line(`${xs.length}`);";
   refused "function f(xs: number[]): void {\n  print_line(`${xs.pop()}`);\n}\nf([1]);" "kava refused: type: `xs.pop()` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 2, column 17)";
-  refused "const xs: number[] = [1];\nprint_line(`${xs.lastIndexOf(1)}`);" "the method `lastIndexOf` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)";
+  refused "const xs: number[] = [1];\nprint_line(`${xs.last_index_of(1)}`);" "the method `last_index_of` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s last_index_of of one value)";
   compiled "const xs: number[] = [1];\nprint_line(`${xs.push(2)}`);";
   compiled "const xs: boolean[] = [true];\nprint_line(`${xs[0]}`);";
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nprint_line(`${xs === ys} ${xs !== ys}`);";
@@ -182,7 +182,7 @@ let () =
   check "const xs: string[] = process.argv;\nprint_line(`${xs.length / 2}`);"
     "kava refused: type: `xs.length / 2` divides i64s, and its answer is a fraction: write `divTrunc(xs.length, 2)`, or convert both (`toNumber`) (line 2, column 15)";
   compiled "function f(): void { print_line(`${\"abc\".length + 1}`); }\nf();";
-  compiled "const s: string = \"abcd\";\nprint_line(`${s.length + 0.5} ${s.indexOf(\"d\") / 2}`);";
+  compiled "const s: string = \"abcd\";\nprint_line(`${s.length + 0.5} ${s.index_of(\"d\") / 2}`);";
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nprint_line(`${a} ${b}`);";
   let exporting exports text expected =
     incr checks;
@@ -266,8 +266,8 @@ let () =
     "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   List.iter
     (fun (key, remade) -> same ("Text_methods.is_remade " ^ key) (string_of_bool (Text_methods.is_remade key)) (string_of_bool remade))
-    [ ("trim", true); ("toUpperCase", true); ("toLowerCase", true); ("repeat", true); ("padEnd", true); ("replaceAll", true); ("padStart", true); ("at", true);
-      ("charAt", true); ("split", false); ("slice", false); ("indexOf", false); ("charCodeAt", false); ("codePointAt", false) ];
+    [ ("trim", true); ("to_upper_case", true); ("to_lower_case", true); ("repeat", true); ("pad_end", true); ("replace_all", true); ("pad_start", true); ("at", true);
+      ("char_at", true); ("split", false); ("slice", false); ("index_of", false); ("char_code_at", false); ("code_point_at", false) ];
   same "every string method wasm makes a fresh string with is remade"
     (string_of_bool (List.for_all (fun key -> Text_methods.is_remade key) (List.filter (fun key -> key <> "split") Wasm_backend.String_methods.keys)))
     "true";

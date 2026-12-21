@@ -9,7 +9,7 @@ const MAPS           = process.argv.slice(2, process.argv.length);
 function cells_of(text        )            {
   const cells            = [];
   for (let i      = 0; i < text.length; ++i) {
-    const c = text.charAt(i);
+    const c = text.char_at(i);
     if (c === "#") cells.push(true);
     else if (c === ".") cells.push(false);
   }
@@ -21,7 +21,7 @@ function cells_of(text        )            {
 
 // A map's width: the length of its first row.
 function width_of(text        )      {
-  const end      = text.indexOf("\n");
+  const end      = text.index_of("\n");
   return end < 0 ? text.length : end;
 }
 

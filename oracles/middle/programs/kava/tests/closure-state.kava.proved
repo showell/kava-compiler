@@ -1,10 +1,10 @@
 kava-proved 1
 traps	6
 trap	0	11	55	Overflow	i32
-trap	1	11	81	Text_read	-
+trap	1	11	83	Text_read	-
 trap	2	11	62	Kept	i32
 trap	3	11	60	Overflow	i32
-trap	4	11	87	Remainder	i32
+trap	4	11	89	Remainder	i32
 trap	5	15	12	Overflow	i32
 declared-fields	0
 bindings	7
@@ -20,8 +20,8 @@ expression	0	11	50	Member	i32
 expression	1	11	55	Binary	i32
 expression	2	11	60	Binary	i32
 expression	3	11	67	Call	i32
-expression	4	11	81	Call	i32
-expression	5	11	87	Binary	i32
+expression	4	11	83	Call	i32
+expression	5	11	89	Binary	i32
 expression	6	15	12	Binary	i32
 expression	7	21	5	Step	number
 expression	8	30	23	Member	i32

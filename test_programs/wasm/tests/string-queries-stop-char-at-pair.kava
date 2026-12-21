@@ -2,5 +2,5 @@
 // charAt of one half of a pair stops (JavaScript answers a lone
 // surrogate); the unit before the pair reads.
 const t: string = "a😀";
-print_line(t.charAt(0));
-print_line(t.charAt(1));
+print_line(t.char_at(0));
+print_line(t.char_at(1));

@@ -1,14 +1,14 @@
 kava-reader 1
 file	"holes-f18_typed_map_foreach.kava"
 strip_edits	2
-strip_edits	0	{start=273, end=278, text=""}
-strip_edits	1	{start=290, end=310, text=""}
+strip_edits	0	{start=275, end=280, text=""}
+strip_edits	1	{start=292, end=312, text=""}
 checked_edits	5
-checked_edits	0	{start=273, end=278, text=""}
-checked_edits	1	{start=290, end=310, text=""}
-checked_edits	2	{start=323, end=323, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type m: Map<string, i64[]> failed (holes-f18_typed_map_foreach.kava, line 3)\");"}
-checked_edits	3	{start=392, end=398, text="{ const result ="}
-checked_edits	4	{start=401, end=401, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f18_typed_map_foreach.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=275, end=280, text=""}
+checked_edits	1	{start=292, end=312, text=""}
+checked_edits	2	{start=325, end=325, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type m: Map<string, i64[]> failed (holes-f18_typed_map_foreach.kava, line 3)\");"}
+checked_edits	3	{start=395, end=401, text="{ const result ="}
+checked_edits	4	{start=404, end=404, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f18_typed_map_foreach.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	13
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
@@ -17,9 +17,9 @@ uses	2	{name="Map", index=20, line=3, column=37, role=Read, code=Ordinary}
 uses	3	{name="m", index=24, line=4, column=3, role=Read, code=Ordinary}
 uses	4	{name="set", index=26, line=4, column=5, role=Field, code=Ordinary}
 uses	5	{name="m", index=34, line=5, column=3, role=Read, code=Ordinary}
-uses	6	{name="forEach", index=36, line=5, column=5, role=Field, code=Ordinary}
-uses	7	{name="v", index=39, line=5, column=14, role=Bound, code=Ordinary}
-uses	8	{name="k", index=41, line=5, column=17, role=Bound, code=Ordinary}
+uses	6	{name="for_each", index=36, line=5, column=5, role=Field, code=Ordinary}
+uses	7	{name="v", index=39, line=5, column=15, role=Bound, code=Ordinary}
+uses	8	{name="k", index=41, line=5, column=18, role=Bound, code=Ordinary}
 uses	9	{name="v", index=45, line=6, column=5, role=Read, code=Ordinary}
 uses	10	{name="length", index=47, line=6, column=7, role=FieldWritten, code=Ordinary}
 uses	11	{name="print_line", index=58, line=10, column=1, role=Read, code=Ordinary}
@@ -35,7 +35,7 @@ bodies	1	{first=7, past=57}
 loop_bodies	0
 sites	2
 sites	0	{index=26, kind=Called("set")}
-sites	1	{index=36, kind=Called("forEach")}
+sites	1	{index=36, kind=Called("for_each")}
 cost_claims	0
 loop_claims	0
 sizes	0

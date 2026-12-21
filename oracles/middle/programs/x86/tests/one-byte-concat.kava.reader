@@ -61,7 +61,7 @@ uses	53	{name="ch", index=225, line=23, column=12, role=Bound, code=Ordinary}
 uses	54	{name="word", index=229, line=23, column=29, role=Assigned, code=Ordinary}
 uses	55	{name="word", index=231, line=23, column=36, role=Read, code=Ordinary}
 uses	56	{name="ch", index=233, line=23, column=43, role=Read, code=Ordinary}
-uses	57	{name="toUpperCase", index=235, line=23, column=46, role=Field, code=Ordinary}
+uses	57	{name="to_upper_case", index=235, line=23, column=46, role=Field, code=Ordinary}
 uses	58	{name="print_line", index=239, line=24, column=1, role=Read, code=Ordinary}
 uses	59	{name="word", index=242, line=24, column=15, role=Read, code=Ordinary}
 uses	60	{name="word", index=244, line=24, column=23, role=Read, code=Ordinary}
@@ -118,7 +118,7 @@ sites	5	{index=124, kind=Called("fromCharCode")}
 sites	6	{index=137, kind=Called("join")}
 sites	7	{index=194, kind=Grown("e")}
 sites	8	{index=231, kind=GrownBy("word")}
-sites	9	{index=235, kind=Called("toUpperCase")}
+sites	9	{index=235, kind=Called("to_upper_case")}
 sites	10	{index=262, kind=Called("split")}
 sites	11	{index=267, kind=Grown("joined")}
 sites	12	{index=299, kind=Grown("numbers")}

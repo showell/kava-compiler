@@ -16,7 +16,7 @@ function total(vs       )                             {
 function wrapped(xs       )                             {
   let s      = 0;
   for (const x of (xs)) s += x;
-  return s + (xs).indexOf(3) + total((xs));
+  return s + (xs).index_of(3) + total((xs));
 }
 
                  

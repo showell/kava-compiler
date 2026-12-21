@@ -53,7 +53,7 @@ function main(): void {
   let spaces: i64 = 0;
   const text = "ab  CD e";
   for (let i: i64 = 0; i < text.length; ++i) {
-    const byte = toI32(text.charCodeAt(i));
+    const byte = toI32(text.char_code_at(i));
     if (e.tag === "Space" && byte === 32) spaces = spaces + 1;
     e = after(e, byte);
   }

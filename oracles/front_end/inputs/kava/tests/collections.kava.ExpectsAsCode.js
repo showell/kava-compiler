@@ -31,7 +31,7 @@ function names(people                                   )           {
 const xs           = [1.5, 2, 3];
 xs.push(4);
 xs[0] = 0.5;
-print_line(`${total(xs)} ${xs.length} ${xs.includes(2)} ${xs.indexOf(3)} ${xs.join("-")}`);
+print_line(`${total(xs)} ${xs.length} ${xs.includes(2)} ${xs.index_of(3)} ${xs.join("-")}`);
 print_line(evens(9).join(","));
 const account                                  = { owner: "ada", balance: 100 };
 print_line(`${withdraw(account, 30).owner} ${withdraw(account, 30).balance}`);

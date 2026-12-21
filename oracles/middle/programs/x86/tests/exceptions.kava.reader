@@ -102,8 +102,8 @@ uses	94	{name="sum", index=533, line=98, column=12, role=Read, code=Ordinary}
 uses	95	{name="two", index=535, line=98, column=18, role=Read, code=Ordinary}
 uses	96	{name="print_line", index=545, line=101, column=1, role=Read, code=Ordinary}
 uses	97	{name="total", index=548, line=101, column=15, role=Read, code=Ordinary}
-uses	98	{name="forEach", index=562, line=103, column=13, role=Field, code=Ordinary}
-uses	99	{name="n", index=565, line=103, column=22, role=Bound, code=Ordinary}
+uses	98	{name="for_each", index=562, line=103, column=13, role=Field, code=Ordinary}
+uses	99	{name="n", index=565, line=103, column=23, role=Bound, code=Ordinary}
 uses	100	{name="n", index=571, line=104, column=9, role=Read, code=Ordinary}
 uses	101	{name="Error", index=577, line=104, column=28, role=Read, code=Ordinary}
 uses	102	{name="n", index=580, line=104, column=48, role=Read, code=Ordinary}
@@ -185,7 +185,7 @@ sites	1	{index=225, kind=Called("push")}
 sites	2	{index=242, kind=Called("push")}
 sites	3	{index=276, kind=Called("join")}
 sites	4	{index=501, kind=Called("reduce")}
-sites	5	{index=562, kind=Called("forEach")}
+sites	5	{index=562, kind=Called("for_each")}
 cost_claims	0
 loop_claims	0
 sizes	0

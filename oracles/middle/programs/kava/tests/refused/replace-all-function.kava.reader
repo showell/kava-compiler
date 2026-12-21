@@ -13,7 +13,7 @@ uses	0	{name="s", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="main", index=8, line=5, column=10, role=Bound, code=Ordinary}
 uses	2	{name="print_line", index=14, line=6, column=3, role=Read, code=Ordinary}
 uses	3	{name="s", index=17, line=6, column=17, role=Read, code=Ordinary}
-uses	4	{name="replaceAll", index=19, line=6, column=19, role=Field, code=Ordinary}
+uses	4	{name="replace_all", index=19, line=6, column=19, role=Field, code=Ordinary}
 uses	5	{name="main", index=32, line=8, column=1, role=Read, code=Ordinary}
 constants	1
 constants	0	1
@@ -25,7 +25,7 @@ bodies	0	{first=26, past=27}
 bodies	1	{first=14, past=31}
 loop_bodies	0
 sites	1
-sites	0	{index=19, kind=Called("replaceAll")}
+sites	0	{index=19, kind=Called("replace_all")}
 cost_claims	0
 loop_claims	0
 sizes	0

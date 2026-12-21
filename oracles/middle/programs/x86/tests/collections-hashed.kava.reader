@@ -414,9 +414,9 @@ uses	406	{name="live", index=1538, line=115, column=63, role=Read, code=Ordinary
 uses	407	{name="has", index=1540, line=115, column=68, role=Field, code=Ordinary}
 uses	408	{name="each", index=1548, line=116, column=7, role=Bound, code=Ordinary}
 uses	409	{name="live", index=1553, line=117, column=1, role=Read, code=Ordinary}
-uses	410	{name="forEach", index=1555, line=117, column=6, role=Field, code=Ordinary}
-uses	411	{name="v", index=1558, line=117, column=15, role=Bound, code=Ordinary}
-uses	412	{name="k", index=1560, line=117, column=18, role=Bound, code=Ordinary}
+uses	410	{name="for_each", index=1555, line=117, column=6, role=Field, code=Ordinary}
+uses	411	{name="v", index=1558, line=117, column=16, role=Bound, code=Ordinary}
+uses	412	{name="k", index=1560, line=117, column=19, role=Bound, code=Ordinary}
 uses	413	{name="k", index=1566, line=118, column=7, role=Read, code=Ordinary}
 uses	414	{name="live", index=1570, line=118, column=16, role=Read, code=Ordinary}
 uses	415	{name="each", index=1577, line=119, column=3, role=Read, code=Ordinary}
@@ -681,7 +681,7 @@ sites	119	{index=1511, kind=Called("delete")}
 sites	120	{index=1522, kind=Called("join")}
 sites	121	{index=1533, kind=Called("get")}
 sites	122	{index=1540, kind=Called("has")}
-sites	123	{index=1555, kind=Called("forEach")}
+sites	123	{index=1555, kind=Called("for_each")}
 sites	124	{index=1572, kind=Called("delete")}
 sites	125	{index=1579, kind=Called("push")}
 sites	126	{index=1592, kind=Called("join")}

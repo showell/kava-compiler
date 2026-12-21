@@ -16,14 +16,14 @@ expression	4	53	28	Binary	boolean
 expression	5	54	19	Binary	boolean
 expression	6	54	24	Step	number
 expression	7	57	57	Call	Items(string)
-expression	8	60	29	Call	string
-expression	9	61	66	Call	string
+expression	8	60	31	Call	string
+expression	9	61	67	Call	string
 signatures	8
 signature	0	4	58	""	Unknown	[("field", Unknown)]
 signature	1	7	15	"shout"	Unknown	[("x", Unknown)]
-signature	2	8	29	"toUpperCase"	Unknown	[]
-signature	3	8	60	"trim"	Unknown	[]
+signature	2	8	31	"to_upper_case"	Unknown	[]
+signature	3	8	62	"trim"	Unknown	[]
 signature	4	12	3	""	Unknown	[("this", Unknown), ("n", Unknown)]
-signature	5	15	3	"toUpperCase"	Unknown	[("this", Unknown)]
-signature	6	18	3	"padEnd"	Unknown	[("this", Unknown), ("width", Unknown), ("fill", Unknown)]
+signature	5	15	3	"to_upper_case"	Unknown	[("this", Unknown)]
+signature	6	18	3	"pad_end"	Unknown	[("this", Unknown), ("width", Unknown), ("fill", Unknown)]
 signature	7	53	14	"pick"	Unknown	[("i", Unknown)]

@@ -1,7 +1,7 @@
 kava-proved 1
 traps	2
-trap	0	19	141	Text_read	-
-trap	1	19	166	Text_read	-
+trap	0	19	142	Text_read	-
+trap	1	19	169	Text_read	-
 declared-fields	0
 bindings	0
 expressions	11
@@ -14,6 +14,6 @@ expression	5	12	32	Call	boolean
 expression	6	12	56	Call	string
 expression	7	19	31	Call	string
 expression	8	19	61	Call	string
-expression	9	19	141	Call	string
-expression	10	19	166	Call	i32
+expression	9	19	142	Call	string
+expression	10	19	169	Call	i32
 signatures	0

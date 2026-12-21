@@ -13,8 +13,8 @@ expression	2	21	37	Binary	string
 expression	3	22	3	Binary	string
 expression	4	23	18	Member	i32
 expression	5	23	30	Index	string
-expression	6	23	46	Call	i32
-expression	7	23	63	Binary	string
+expression	6	23	47	Call	i32
+expression	7	23	64	Binary	string
 expression	8	26	18	Member	i32
 signatures	4
 signature	0	5	1	"push3"	Unknown	[("xs", Unknown)]

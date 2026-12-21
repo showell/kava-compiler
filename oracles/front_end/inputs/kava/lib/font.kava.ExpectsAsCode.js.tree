@@ -8781,14 +8781,14 @@ n	3975	1	Name
 a	3976	1	text
 a	3976	2	Local	1	0
 a	3976	3	295	60
-a	3975	2	charCodeAt
+a	3975	2	char_code_at
 a	3975	3	295	64
 n	3974	2	Single
 n	3977	1	Name
 a	3978	1	i
 a	3978	2	Local	0	0
-a	3978	3	295	76
-a	3974	3	295	75
+a	3978	3	295	78
+a	3974	3	295	77
 a	3971	3	295	59
 a	3967	3	295	53
 a	3951	capture	CapturesNothing

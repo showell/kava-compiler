@@ -15,10 +15,10 @@ uses	7	{name="n", index=28, line=13, column=31, role=Read, code=Ordinary}
 uses	8	{name="count", index=33, line=14, column=17, role=Field, code=Ordinary}
 uses	9	{name="list", index=38, line=17, column=10, role=Bound, code=Ordinary}
 uses	10	{name="list", index=41, line=18, column=5, role=Read, code=Ordinary}
-uses	11	{name="forEach", index=43, line=18, column=10, role=Field, code=Ordinary}
-uses	12	{name="n", index=46, line=18, column=19, role=Bound, code=Ordinary}
-uses	13	{name="add", index=51, line=18, column=30, role=Field, code=Ordinary}
-uses	14	{name="n", index=53, line=18, column=34, role=Read, code=Ordinary}
+uses	11	{name="for_each", index=43, line=18, column=10, role=Field, code=Ordinary}
+uses	12	{name="n", index=46, line=18, column=20, role=Bound, code=Ordinary}
+uses	13	{name="add", index=51, line=18, column=31, role=Field, code=Ordinary}
+uses	14	{name="n", index=53, line=18, column=35, role=Read, code=Ordinary}
 uses	15	{name="count", index=60, line=19, column=17, role=Field, code=Ordinary}
 uses	16	{name="Tally", index=73, line=27, column=7, role=Bound, code=Ordinary}
 uses	17	{name="Counter", index=75, line=27, column=21, role=Read, code=Ordinary}
@@ -147,7 +147,7 @@ bodies	8	{first=209, past=212}
 loop_bodies	1
 loop_bodies	0	{line=54, first=284, past=307}
 sites	16
-sites	0	{index=43, kind=Called("forEach")}
+sites	0	{index=43, kind=Called("for_each")}
 sites	1	{index=51, kind=Called("add")}
 sites	2	{index=152, kind=Called("add")}
 sites	3	{index=159, kind=Called("add")}

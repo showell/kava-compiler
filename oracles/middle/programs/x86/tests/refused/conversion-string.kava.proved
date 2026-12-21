@@ -6,4 +6,4 @@ expressions	1
 expression	0	5	18	Call	string
 signatures	2
 signature	0	3	11	""	Unknown	[("this", Unknown), ("x", Unknown)]
-signature	1	3	42	"toString"	Unknown	[("this", Unknown)]
+signature	1	3	42	"to_string"	Unknown	[("this", Unknown)]

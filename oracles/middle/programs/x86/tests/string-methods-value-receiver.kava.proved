@@ -17,8 +17,8 @@ expression	8	55	36	Step	number
 signatures	7
 signature	0	8	15	"noted"	Unknown	[("label", Unknown), ("value", Unknown)]
 signature	1	12	14	"pick"	Unknown	[("i", Unknown)]
-signature	2	12	43	"charCodeAt"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
+signature	2	12	45	"char_code_at"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
 signature	3	34	3	""	Unknown	[("this", Unknown), ("text", Unknown)]
 signature	4	37	3	"replace"	Unknown	[("this", Unknown), ("sought", Unknown), ("by", Unknown), ("more", Unknown)]
-signature	5	40	3	"startsWith"	Unknown	[("this", Unknown), ("prefix", Unknown)]
+signature	5	40	3	"starts_with"	Unknown	[("this", Unknown), ("prefix", Unknown)]
 signature	6	43	3	"trim"	Unknown	[("this", Unknown)]

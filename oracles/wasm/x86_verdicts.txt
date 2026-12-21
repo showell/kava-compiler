@@ -67,7 +67,7 @@ kava/tests/wasm/process-argv.kava	compiled
 kava/tests/wasm/quotient-edges.kava	compiled
 kava/tests/wasm/quotient-remainder.kava	compiled
 kava/tests/wasm/string-calls.kava	compiled
-kava/tests/wasm/string-char-codes.kava	refused	band	6:27	a call of the method charCodeAt
+kava/tests/wasm/string-char-codes.kava	refused	band	6:29	a call of the method char_code_at
 kava/tests/wasm/string-compare.kava	compiled
 kava/tests/wasm/string-concat.kava	compiled
 kava/tests/wasm/string-grow.kava	compiled
@@ -75,7 +75,7 @@ kava/tests/wasm/string-length.kava	compiled
 kava/tests/wasm/string-order.kava	compiled
 kava/tests/wasm/string-owned.kava	refused	band	31:5	an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)
 kava/tests/wasm/string-printing.kava	compiled
-kava/tests/wasm/string-search.kava	refused	band	5:24	a call of the method indexOf
+kava/tests/wasm/string-search.kava	refused	band	5:25	a call of the method index_of
 kava/tests/wasm/string-slice-beside-pair.kava	compiled
 kava/tests/wasm/string-slice.kava	compiled
 kava/tests/wasm/string-utf16.kava	compiled
@@ -149,7 +149,7 @@ wasm/tests/inline-labelled-loops.kava	compiled
 wasm/tests/inline-loop-exits.kava	compiled
 wasm/tests/inline-nested.kava	compiled
 wasm/tests/inline-returns.kava	compiled
-wasm/tests/literal-answer-arithmetic.kava	refused	band	5:32	a call of the method indexOf
+wasm/tests/literal-answer-arithmetic.kava	refused	band	5:33	a call of the method index_of
 wasm/tests/literal-fold.kava	refused	band	4:42	a `%`
 wasm/tests/loop-spans-alias.kava	compiled
 wasm/tests/loop-spans-exits.kava	compiled
@@ -218,29 +218,29 @@ wasm/tests/sort-trap-short.kava	refused	band	8:8	a call of the method sort
 wasm/tests/split-hole-a.kava	refused	band	10:49	a call of the method split
 wasm/tests/split-hole-c.kava	refused	band	9:47	a call of the method split
 wasm/tests/string-canary-builder.kava	refused	band	9:30	a call of the method split
-wasm/tests/string-canary-scanner.kava	refused	band	20:28	a call of the method charCodeAt
+wasm/tests/string-canary-scanner.kava	refused	band	20:30	a call of the method char_code_at
 wasm/tests/string-joins.kava	compiled
-wasm/tests/string-methods-stop-case.kava	refused	band	4:29	a call of the method toUpperCase
+wasm/tests/string-methods-stop-case.kava	refused	band	4:31	a call of the method to_upper_case
 wasm/tests/string-methods-stop-repeat-fraction.kava	refused	band	3:23	a call of the method repeat
 wasm/tests/string-methods-stop-repeat.kava	refused	band	4:23	a call of the method repeat
 wasm/tests/string-methods-stop-replace-all-long.kava	refused	band	5:32	a call of the method repeat
 wasm/tests/string-methods-stop-replace-all-over.kava	refused	band	4:32	a call of the method repeat
-wasm/tests/string-methods-stop-replace-all.kava	refused	band	5:28	a call of the method replaceAll
+wasm/tests/string-methods-stop-replace-all.kava	refused	band	5:29	a call of the method replace_all
 wasm/tests/string-methods-stop-split.kava	refused	band	5:22	a call of the method split
 wasm/tests/string-methods.kava	refused	band	6:27	a call of the method trim
 wasm/tests/string-of-number.kava	compiled
 wasm/tests/string-order-equal.kava	compiled
 wasm/tests/string-producers.kava	refused	band	8:26	a call of the method substring
 wasm/tests/string-queries-stop-at.kava	refused	band	5:16	a call of the method at
-wasm/tests/string-queries-stop-char-at-pair.kava	refused	band	5:20	a call of the method charAt
-wasm/tests/string-queries-stop-char-at.kava	refused	band	4:20	a call of the method charAt
-wasm/tests/string-queries-stop-char-code-at.kava	refused	band	5:27	a call of the method charCodeAt
-wasm/tests/string-queries-stop-code-point-at.kava	refused	band	5:28	a call of the method codePointAt
+wasm/tests/string-queries-stop-char-at-pair.kava	refused	band	5:21	a call of the method char_at
+wasm/tests/string-queries-stop-char-at.kava	refused	band	4:21	a call of the method char_at
+wasm/tests/string-queries-stop-char-code-at.kava	refused	band	5:29	a call of the method char_code_at
+wasm/tests/string-queries-stop-code-point-at.kava	refused	band	5:30	a call of the method code_point_at
 wasm/tests/string-queries-stop-item.kava	refused	band	5:12	an item of something other than an array
 wasm/tests/string-queries-temporaries.kava	refused	band	9:19	a call of the method at
-wasm/tests/string-queries.kava	refused	band	15:33	a call of the method charCodeAt
+wasm/tests/string-queries.kava	refused	band	15:35	a call of the method char_code_at
 wasm/tests/string-slices.kava	refused	band	5:18	an item of something other than an array
-wasm/tests/string-utf16-lengths.kava	refused	band	4:27	a call of the method charCodeAt
+wasm/tests/string-utf16-lengths.kava	refused	band	4:29	a call of the method char_code_at
 wasm/tests/strings-as-values.kava	compiled
 wasm/tests/strings-counted-append-global.kava	compiled
 wasm/tests/strings-counted-append-holding.kava	compiled
@@ -330,7 +330,7 @@ wasm/tests/traps/store-outside.kava	compiled
 wasm/tests/traps/sum-under-conversion.kava	compiled
 wasm/tests/traps/to-i32.kava	compiled
 wasm/tests/traps/words-read-outside.kava	compiled
-wasm/tests/typed-answer-arithmetic.kava	refused	band	4:24	a call of the method indexOf
+wasm/tests/typed-answer-arithmetic.kava	refused	band	4:25	a call of the method index_of
 wasm/tests/unions-containers.kava	refused	band	16:19	a member `.prev`
 wasm/tests/unions-locals.kava	refused	band	-	an object literal
 wasm/tests/unions-memory.kava	refused	band	9:16	a conditional of no known kind

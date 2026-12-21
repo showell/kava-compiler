@@ -588,7 +588,7 @@ let concat_scalar_refusal ~text ~argument =
   "`" ^ text ^ "`: `concat` joins two arrays, and `" ^ argument ^ "` is no array: push one value with `push(v)`, or pass an array, `xs.concat([v])`"
 
 let unknown_array_method_refusal method_name array =
-  "`" ^ method_name ^ "` on a " ^ name array ^ " isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop"
+  "`" ^ method_name ^ "` on a " ^ name array ^ " isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop"
 
 let comparator_parameters_refusal = "a comparator takes exactly two plain parameters, the two items it compares: write `(a, b) => ...`, and read the items' parts inside it"
 

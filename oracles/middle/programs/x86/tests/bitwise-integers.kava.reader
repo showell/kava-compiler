@@ -47,8 +47,8 @@ uses	39	{name="h", index=174, line=28, column=5, role=Assigned, code=Ordinary}
 uses	40	{name="h", index=177, line=28, column=10, role=Read, code=Ordinary}
 uses	41	{name="h", index=182, line=28, column=20, role=Read, code=Ordinary}
 uses	42	{name="text", index=184, line=28, column=24, role=Read, code=Ordinary}
-uses	43	{name="charCodeAt", index=186, line=28, column=29, role=Field, code=Ordinary}
-uses	44	{name="i", index=188, line=28, column=40, role=Read, code=Ordinary}
+uses	43	{name="char_code_at", index=186, line=28, column=29, role=Field, code=Ordinary}
+uses	44	{name="i", index=188, line=28, column=42, role=Read, code=Ordinary}
 uses	45	{name="h", index=191, line=29, column=5, role=Assigned, code=Ordinary}
 uses	46	{name="h", index=193, line=29, column=9, role=Read, code=Ordinary}
 uses	47	{name="h", index=199, line=31, column=10, role=Read, code=Ordinary}
@@ -162,7 +162,7 @@ loop_bodies	7	{line=68, first=555, past=579}
 sites	9
 sites	0	{index=65, kind=GrownBy("sum")}
 sites	1	{index=116, kind=GrownBy("product")}
-sites	2	{index=186, kind=Called("charCodeAt")}
+sites	2	{index=186, kind=Called("char_code_at")}
 sites	3	{index=272, kind=GrownBy("words")}
 sites	4	{index=350, kind=Grown("k")}
 sites	5	{index=357, kind=Called("push")}

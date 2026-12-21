@@ -1,6 +1,6 @@
 kava-proved 1
 traps	1
-trap	0	6	34	Overflow	i64
+trap	0	6	35	Overflow	i64
 declared-fields	0
 bindings	2
 binding	0	4	17	Items(i64)
@@ -8,9 +8,9 @@ binding	1	5	9	Items(i64)
 expressions	8
 expression	0	5	20	ArrayLit	Items(i64)
 expression	1	6	9	Call	Items(i64)
-expression	2	6	30	Call	i64
-expression	3	6	34	Binary	i64
-expression	4	6	46	Call	i64
+expression	2	6	31	Call	i64
+expression	3	6	35	Binary	i64
+expression	4	6	48	Call	i64
 expression	5	7	11	Member	i64
 expression	6	13	21	Call	i64
 expression	7	13	22	ArrayLit	Items(i64)

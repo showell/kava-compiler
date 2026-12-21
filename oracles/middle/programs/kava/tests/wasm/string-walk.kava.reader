@@ -36,7 +36,7 @@ uses	16	{name="ch", index=70, line=14, column=12, role=Bound, code=Ordinary}
 uses	17	{name="sum", index=74, line=14, column=33, role=Assigned, code=Ordinary}
 uses	18	{name="sum", index=77, line=14, column=40, role=Read, code=Ordinary}
 uses	19	{name="ch", index=81, line=14, column=51, role=Read, code=Ordinary}
-uses	20	{name="charCodeAt", index=83, line=14, column=54, role=Field, code=Ordinary}
+uses	20	{name="char_code_at", index=83, line=14, column=54, role=Field, code=Ordinary}
 uses	21	{name="print_line", index=91, line=15, column=1, role=Read, code=Ordinary}
 uses	22	{name="sum", index=94, line=15, column=15, role=Read, code=Ordinary}
 uses	23	{name="ch", index=101, line=16, column=12, role=Bound, code=Ordinary}
@@ -60,7 +60,7 @@ loop_bodies	2	{line=16, first=105, past=112}
 sites	3
 sites	0	{index=32, kind=Grown("units")}
 sites	1	{index=40, kind=GrownBy("out")}
-sites	2	{index=83, kind=Called("charCodeAt")}
+sites	2	{index=83, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

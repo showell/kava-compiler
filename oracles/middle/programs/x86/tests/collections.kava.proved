@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	65	38	type: `keys` on a string[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop
+refused	typing	65	38	type: `keys` on a string[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `index_of`, `join`, `slice` or `filter`, or a loop

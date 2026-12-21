@@ -39,13 +39,13 @@ n	20	1	Name
 a	21	1	arr
 a	21	2	Local	0	0
 a	21	3	4	16
-a	20	2	indexOf
+a	20	2	index_of
 a	20	3	4	19
 n	19	2	Single
 n	22	1	Number
 a	23	1	4000000000000000
 a	23	2	Integer
-a	19	3	4	27
+a	19	3	4	28
 a	15	at	4	7
 n	1	statements	Expression
 n	24	1	Call

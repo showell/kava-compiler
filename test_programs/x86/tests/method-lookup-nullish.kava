@@ -36,14 +36,14 @@ tried("collection", {
 });
 tried("string", {
   receivers: receivers("abc"),
-  run: (v) => v.charCodeAt(noted("charCodeAt", 1)),
+  run: (v) => v.char_code_at(noted("charCodeAt", 1)),
 });
 tried("string", {
   receivers: receivers(" ab "),
-  run: (v) => v.padStart(noted("pad a", 6), noted("pad b", "*")),
+  run: (v) => v.pad_start(noted("pad a", 6), noted("pad b", "*")),
 });
 tried("shared", {
   receivers: receivers("abcabc"),
-  run: (v) => v.indexOf(noted("indexOf", "c")),
+  run: (v) => v.index_of(noted("indexOf", "c")),
 });
 print_line(`${seen.join(" | ")}`);

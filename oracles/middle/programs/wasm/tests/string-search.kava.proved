@@ -4,28 +4,28 @@ declared-fields	0
 bindings	1
 binding	0	5	7	string
 expressions	24
-expression	0	6	24	Call	i32
-expression	1	6	42	Call	i32
-expression	2	6	61	Call	i32
-expression	3	6	81	Call	i32
-expression	4	6	102	Call	i32
-expression	5	6	120	Call	i32
+expression	0	6	25	Call	i32
+expression	1	6	44	Call	i32
+expression	2	6	64	Call	i32
+expression	3	6	85	Call	i32
+expression	4	6	107	Call	i32
+expression	5	6	126	Call	i32
 expression	6	7	26	Call	i64
 expression	7	7	54	Call	i64
 expression	8	7	82	Call	i64
-expression	9	7	106	Call	i32
-expression	10	7	125	Call	i64
-expression	11	7	150	Call	i64
+expression	9	7	107	Call	i32
+expression	10	7	126	Call	i64
+expression	11	7	151	Call	i64
 expression	12	8	25	Call	boolean
 expression	13	8	48	Call	boolean
 expression	14	8	69	Call	boolean
-expression	15	8	87	Call	i32
-expression	16	8	107	Call	i64
-expression	17	8	137	Call	i64
+expression	15	8	88	Call	i32
+expression	16	8	108	Call	i64
+expression	17	8	138	Call	i64
 expression	18	9	32	Call	boolean
-expression	19	9	65	Call	i32
-expression	20	9	89	Call	i64
-expression	21	9	103	Binary	boolean
-expression	22	9	122	Call	i64
-expression	23	9	136	Binary	boolean
+expression	19	9	66	Call	i32
+expression	20	9	90	Call	i64
+expression	21	9	104	Binary	boolean
+expression	22	9	123	Call	i64
+expression	23	9	137	Binary	boolean
 signatures	0

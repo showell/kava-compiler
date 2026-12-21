@@ -14,11 +14,11 @@ strip_edits	9	{start=489, end=494, text=""}
 strip_edits	10	{start=547, end=557, text=""}
 strip_edits	11	{start=561, end=566, text=""}
 strip_edits	12	{start=567, end=575, text=""}
-strip_edits	13	{start=623, end=630, text=""}
-strip_edits	14	{start=667, end=672, text=""}
-strip_edits	15	{start=972, end=1011, text=""}
-strip_edits	16	{start=1023, end=1031, text=""}
-strip_edits	17	{start=1098, end=1103, text=""}
+strip_edits	13	{start=625, end=632, text=""}
+strip_edits	14	{start=669, end=674, text=""}
+strip_edits	15	{start=974, end=1013, text=""}
+strip_edits	16	{start=1025, end=1033, text=""}
+strip_edits	17	{start=1100, end=1105, text=""}
 checked_edits	30
 checked_edits	0	{start=246, end=256, text=""}
 checked_edits	1	{start=259, end=267, text=""}
@@ -40,16 +40,16 @@ checked_edits	16	{start=547, end=557, text=""}
 checked_edits	17	{start=561, end=566, text=""}
 checked_edits	18	{start=567, end=575, text=""}
 checked_edits	19	{start=580, end=586, text="{ const result ="}
-checked_edits	20	{start=611, end=611, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (reads.kava, line 14)\"); return result; }"}
-checked_edits	21	{start=623, end=630, text=""}
-checked_edits	22	{start=655, end=655, text=" if (!((Array.isArray(big) && big.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type big: i64[] failed (reads.kava, line 17)\");"}
-checked_edits	23	{start=667, end=672, text=""}
-checked_edits	24	{start=700, end=700, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (reads.kava, line 18)\");"}
-checked_edits	25	{start=972, end=1011, text=""}
-checked_edits	26	{start=1023, end=1031, text=""}
-checked_edits	27	{start=1090, end=1090, text=" if (!((Array.isArray(TURNS) && TURNS.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"rot\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.rot)))))) $kava_fail(\"kava: type TURNS: Turn[] failed (reads.kava, line 25)\");"}
-checked_edits	28	{start=1098, end=1103, text=""}
-checked_edits	29	{start=1108, end=1108, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (reads.kava, line 26)\");"}
+checked_edits	20	{start=613, end=613, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (reads.kava, line 14)\"); return result; }"}
+checked_edits	21	{start=625, end=632, text=""}
+checked_edits	22	{start=657, end=657, text=" if (!((Array.isArray(big) && big.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type big: i64[] failed (reads.kava, line 17)\");"}
+checked_edits	23	{start=669, end=674, text=""}
+checked_edits	24	{start=702, end=702, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (reads.kava, line 18)\");"}
+checked_edits	25	{start=974, end=1013, text=""}
+checked_edits	26	{start=1025, end=1033, text=""}
+checked_edits	27	{start=1092, end=1092, text=" if (!((Array.isArray(TURNS) && TURNS.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"rot\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.rot)))))) $kava_fail(\"kava: type TURNS: Turn[] failed (reads.kava, line 25)\");"}
+checked_edits	28	{start=1100, end=1105, text=""}
+checked_edits	29	{start=1110, end=1110, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (reads.kava, line 26)\");"}
 body_wraps	0
 uses	56
 uses	0	{name="scale", index=1, line=4, column=10, role=Bound, code=Ordinary}
@@ -82,7 +82,7 @@ uses	26	{name="words", index=112, line=14, column=15, role=Bound, code=Ordinary}
 uses	27	{name="at", index=118, line=14, column=32, role=Bound, code=Ordinary}
 uses	28	{name="words", index=126, line=15, column=10, role=Read, code=Ordinary}
 uses	29	{name="at", index=128, line=15, column=16, role=Read, code=Ordinary}
-uses	30	{name="toUpperCase", index=131, line=15, column=20, role=Field, code=Ordinary}
+uses	30	{name="to_upper_case", index=131, line=15, column=20, role=Field, code=Ordinary}
 uses	31	{name="big", index=137, line=17, column=7, role=Bound, code=Ordinary}
 uses	32	{name="total", index=150, line=18, column=7, role=Bound, code=Ordinary}
 uses	33	{name="big", index=154, line=18, column=20, role=Read, code=Ordinary}
@@ -125,7 +125,7 @@ bodies	3	{first=125, past=135}
 loop_bodies	1
 loop_bodies	0	{line=5, first=36, past=48}
 sites	2
-sites	0	{index=131, kind=Called("toUpperCase")}
+sites	0	{index=131, kind=Called("to_upper_case")}
 sites	1	{index=182, kind=Called("join")}
 cost_claims	0
 loop_claims	0

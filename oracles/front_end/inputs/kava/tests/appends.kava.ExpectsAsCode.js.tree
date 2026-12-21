@@ -334,14 +334,14 @@ n	132	1	Name
 a	133	1	s
 a	133	2	Local	1	0
 a	133	3	28	28
-a	132	2	charCodeAt
+a	132	2	char_code_at
 a	132	3	28	29
 n	131	2	Single
 n	134	1	Name
 a	135	1	i
 a	135	2	Local	0	0
-a	135	3	28	41
-a	131	3	28	40
+a	135	3	28	43
+a	131	3	28	42
 a	124	3	28	17
 n	116	statements	Expression
 n	136	1	Call
@@ -393,12 +393,12 @@ n	151	1	Name
 a	152	1	s
 a	152	2	Local	1	0
 a	152	3	29	54
-a	151	2	indexOf
+a	151	2	index_of
 a	151	3	29	55
 n	150	2	Single
 n	153	1	Text
 a	154	1	z
-a	150	3	29	63
+a	150	3	29	64
 a	140	3	29	19
 a	140	3	29	24
 a	140	3	29	36
@@ -890,30 +890,30 @@ n	333	1	Name
 a	334	1	g
 a	334	2	Local	1	6
 a	334	3	48	51
-a	333	2	charCodeAt
+a	333	2	char_code_at
 a	333	3	48	52
 n	332	2	Single
 n	335	1	Name
 a	336	1	i
 a	336	2	Local	0	0
-a	336	3	48	64
-a	332	3	48	63
+a	336	3	48	66
+a	332	3	48	65
 n	331	3	Binary
 a	337	1	Remainder
 n	337	2	Name
 a	338	1	i
 a	338	2	Local	0	0
-a	338	3	48	70
+a	338	3	48	72
 n	337	3	Number
 a	339	1	401c000000000000
 a	339	2	Integer
-a	337	4	48	72
-a	331	4	48	67
+a	337	4	48	74
+a	331	4	48	69
 a	329	4	48	49
 n	328	3	Number
 a	340	1	412e848600000000
 a	340	2	Integer
-a	328	4	48	78
+a	328	4	48	80
 a	326	4	48	38
 a	310	capture	CapturesNothing
 n	57	statements	Expression

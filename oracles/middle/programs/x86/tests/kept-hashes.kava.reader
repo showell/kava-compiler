@@ -31,10 +31,10 @@ uses	23	{name="String", index=98, line=20, column=14, role=Read, code=Ordinary}
 uses	24	{name="i", index=100, line=20, column=21, role=Read, code=Ordinary}
 uses	25	{name="join", index=104, line=20, column=25, role=Field, code=Ordinary}
 uses	26	{name="i", index=112, line=21, column=16, role=Read, code=Ordinary}
-uses	27	{name="toLowerCase", index=115, line=21, column=19, role=Field, code=Ordinary}
+uses	27	{name="to_lower_case", index=115, line=21, column=19, role=Field, code=Ordinary}
 uses	28	{name="i", index=122, line=22, column=16, role=Read, code=Ordinary}
-uses	29	{name="toUpperCase", index=125, line=22, column=19, role=Field, code=Ordinary}
-uses	30	{name="toLowerCase", index=129, line=22, column=33, role=Field, code=Ordinary}
+uses	29	{name="to_upper_case", index=125, line=22, column=19, role=Field, code=Ordinary}
+uses	30	{name="to_lower_case", index=129, line=22, column=35, role=Field, code=Ordinary}
 uses	31	{name="i", index=136, line=23, column=16, role=Read, code=Ordinary}
 uses	32	{name="replace", index=139, line=23, column=19, role=Field, code=Ordinary}
 uses	33	{name="i", index=149, line=24, column=16, role=Read, code=Ordinary}
@@ -229,7 +229,7 @@ uses	221	{name="add", index=819, line=98, column=6, role=Field, code=Ordinary}
 uses	222	{name="repeat", index=823, line=98, column=15, role=Field, code=Ordinary}
 uses	223	{name="pads", index=829, line=99, column=1, role=Read, code=Ordinary}
 uses	224	{name="add", index=831, line=99, column=6, role=Field, code=Ordinary}
-uses	225	{name="padStart", index=835, line=99, column=14, role=Field, code=Ordinary}
+uses	225	{name="pad_start", index=835, line=99, column=14, role=Field, code=Ordinary}
 uses	226	{name="print_line", index=843, line=100, column=1, role=Read, code=Ordinary}
 uses	227	{name="pads", index=846, line=100, column=15, role=Read, code=Ordinary}
 uses	228	{name="has", index=848, line=100, column=20, role=Field, code=Ordinary}
@@ -240,9 +240,9 @@ uses	232	{name="has", index=866, line=100, column=82, role=Field, code=Ordinary}
 uses	233	{name="pads", index=871, line=100, column=105, role=Read, code=Ordinary}
 uses	234	{name="has", index=873, line=100, column=110, role=Field, code=Ordinary}
 uses	235	{name="String", index=875, line=100, column=114, role=Read, code=Ordinary}
-uses	236	{name="padStart", index=880, line=100, column=124, role=Field, code=Ordinary}
-uses	237	{name="pads", index=888, line=100, column=146, role=Read, code=Ordinary}
-uses	238	{name="size", index=890, line=100, column=151, role=Field, code=Ordinary}
+uses	236	{name="pad_start", index=880, line=100, column=124, role=Field, code=Ordinary}
+uses	237	{name="pads", index=888, line=100, column=147, role=Read, code=Ordinary}
+uses	238	{name="size", index=890, line=100, column=152, role=Field, code=Ordinary}
 uses	239	{name="fields", index=895, line=105, column=7, role=Bound, code=Ordinary}
 uses	240	{name="i", index=903, line=106, column=10, role=Bound, code=Ordinary}
 uses	241	{name="i", index=907, line=106, column=17, role=Read, code=Ordinary}
@@ -336,9 +336,9 @@ sites	0	{index=22, kind=Called("push")}
 sites	1	{index=67, kind=Called("slice")}
 sites	2	{index=86, kind=Called("substring")}
 sites	3	{index=104, kind=Called("join")}
-sites	4	{index=115, kind=Called("toLowerCase")}
-sites	5	{index=125, kind=Called("toUpperCase")}
-sites	6	{index=129, kind=Called("toLowerCase")}
+sites	4	{index=115, kind=Called("to_lower_case")}
+sites	5	{index=125, kind=Called("to_upper_case")}
+sites	6	{index=129, kind=Called("to_lower_case")}
 sites	7	{index=139, kind=Called("replace")}
 sites	8	{index=154, kind=Called("split")}
 sites	9	{index=232, kind=Called("set")}
@@ -368,12 +368,12 @@ sites	32	{index=783, kind=Called("keys")}
 sites	33	{index=819, kind=Called("add")}
 sites	34	{index=823, kind=Called("repeat")}
 sites	35	{index=831, kind=Called("add")}
-sites	36	{index=835, kind=Called("padStart")}
+sites	36	{index=835, kind=Called("pad_start")}
 sites	37	{index=848, kind=Called("has")}
 sites	38	{index=855, kind=Called("has")}
 sites	39	{index=866, kind=Called("has")}
 sites	40	{index=873, kind=Called("has")}
-sites	41	{index=880, kind=Called("padStart")}
+sites	41	{index=880, kind=Called("pad_start")}
 sites	42	{index=982, kind=Grown("back")}
 sites	43	{index=992, kind=Called("slice")}
 cost_claims	0

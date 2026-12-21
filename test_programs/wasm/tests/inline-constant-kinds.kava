@@ -6,14 +6,14 @@ function k1(s: string, n: i32, f: number, b: boolean): i64 {
   for (const ch of s) { if (ch === "l") ++c; }
   if (s === "hello") c += 100;
   switch (s) { case "hello": c += 1000; break; default: c += 5; }
-  c += toI64(s.charCodeAt(1));
+  c += toI64(s.char_code_at(1));
   c += `${s}!`.length;
   const m: number = Math.sqrt(f) + Math.floor(f);
   c += toI64(m);
   if (b) c += 7;
   const q: i32 = n + 3;
   c += toI64(q);
-  return c + s.indexOf("l");
+  return c + s.index_of("l");
 }
 function main(): void {
   print_line(`${k1("hello", 5, 16, true)} ${k1("world", 2, 9, false)}`);

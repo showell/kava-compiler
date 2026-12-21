@@ -217,12 +217,12 @@ n	82	1	Name
 a	83	1	s
 a	83	2	Local	0	1
 a	83	3	23	37
-a	82	2	indexOf
+a	82	2	index_of
 a	82	3	23	38
 n	81	2	Single
 n	84	1	Text
 a	85	1	!
-a	81	3	23	46
+a	81	3	23	47
 n	75	2	Binary
 a	86	1	Add
 n	86	2	Text
@@ -230,12 +230,12 @@ a	87	1	s is
 n	86	3	Name
 a	88	1	s
 a	88	2	Local	0	1
-a	88	3	23	65
-a	86	4	23	63
+a	88	3	23	66
+a	86	4	23	64
 a	75	3	23	15
 a	75	3	23	27
 a	75	3	23	35
-a	75	3	23	53
+a	75	3	23	54
 a	72	3	23	13
 n	38	statements	Declare
 a	89	1	Const

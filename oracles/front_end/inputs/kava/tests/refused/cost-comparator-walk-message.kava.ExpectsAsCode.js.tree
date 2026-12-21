@@ -52,29 +52,29 @@ n	24	1	Name
 a	25	1	xs
 a	25	2	Local	1	0
 a	25	3	6	20
-a	24	2	indexOf
+a	24	2	index_of
 a	24	3	6	22
 n	23	2	Single
 n	26	1	Name
 a	27	1	a
 a	27	2	Local	0	0
-a	27	3	6	31
-a	23	3	6	30
+a	27	3	6	32
+a	23	3	6	31
 n	22	3	Call
 n	28	1	Member
 n	29	1	Name
 a	30	1	xs
 a	30	2	Local	1	0
-a	30	3	6	36
-a	29	2	indexOf
-a	29	3	6	38
+a	30	3	6	37
+a	29	2	index_of
+a	29	3	6	39
 n	28	2	Single
 n	31	1	Name
 a	32	1	b
 a	32	2	Local	0	1
-a	32	3	6	47
-a	28	3	6	46
-a	22	4	6	34
+a	32	3	6	49
+a	28	3	6	48
+a	22	4	6	35
 a	19	capture	CapturesNothing
 a	19	form	Ordinary
 a	19	at	6	10

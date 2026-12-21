@@ -5,4 +5,4 @@
 const text: string = "a".repeat(70000);
 const wide: string = "b".repeat(70000);
 print_line(`${text.length}`);
-print_line(`${text.replaceAll("a", wide).length}`);
+print_line(`${text.replace_all("a", wide).length}`);

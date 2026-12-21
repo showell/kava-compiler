@@ -25,7 +25,7 @@ uses	17	{name="slice", index=69, line=12, column=17, role=Field, code=Ordinary}
 uses	18	{name="n", index=77, line=13, column=7, role=Bound, code=Ordinary}
 uses	19	{name="print_line", index=81, line=14, column=1, role=Read, code=Ordinary}
 uses	20	{name="n", index=84, line=14, column=15, role=Read, code=Ordinary}
-uses	21	{name="toString", index=86, line=14, column=17, role=Field, code=Ordinary}
+uses	21	{name="to_string", index=86, line=14, column=17, role=Field, code=Ordinary}
 constants	2
 constants	0	36
 constants	1	77
@@ -41,7 +41,7 @@ loop_bodies	0
 sites	3
 sites	0	{index=9, kind=Called("slice")}
 sites	1	{index=69, kind=Called("slice")}
-sites	2	{index=86, kind=Called("toString")}
+sites	2	{index=86, kind=Called("to_string")}
 cost_claims	0
 loop_claims	0
 sizes	0

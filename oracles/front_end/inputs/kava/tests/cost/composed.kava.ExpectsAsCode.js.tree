@@ -17,25 +17,25 @@ n	8	1	Name
 a	9	1	xs
 a	9	2	Local	0	0
 a	9	3	11	10
-a	8	2	indexOf
+a	8	2	index_of
 a	8	3	11	12
 n	7	2	Single
 n	10	1	Index
 n	11	1	Name
 a	12	1	xs
 a	12	2	Local	0	0
-a	12	3	11	21
+a	12	3	11	22
 n	11	2	Name
 a	13	1	i
 a	13	2	Local	0	1
-a	13	3	11	24
-a	11	3	11	23
-a	7	3	11	20
+a	13	3	11	25
+a	11	3	11	24
+a	7	3	11	21
 n	6	3	Name
 a	14	1	i
 a	14	2	Local	0	1
-a	14	3	11	30
-a	6	4	11	28
+a	14	3	11	31
+a	6	4	11	29
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	10	1

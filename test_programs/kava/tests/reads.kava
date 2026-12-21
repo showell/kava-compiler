@@ -12,7 +12,7 @@ function corner(pts: i32[], i: i32, k: i32): i32 {
   return pts[3 * i + k] + 1;
 }
 function word(words: string[], at: i64): string {
-  return words[at].toUpperCase();
+  return words[at].to_upper_case();
 }
 const big: i64[] = [9007199254740990, 2];
 const total: i64 = big[0] - big[1] + big[1];

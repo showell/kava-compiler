@@ -6,7 +6,7 @@ body_wraps	0
 uses	3
 uses	0	{name="print_line", index=0, line=3, column=1, role=Read, code=Ordinary}
 uses	1	{name="print_line", index=5, line=4, column=1, role=Read, code=Ordinary}
-uses	2	{name="replaceAll", index=9, line=4, column=18, role=Field, code=Ordinary}
+uses	2	{name="replace_all", index=9, line=4, column=18, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
@@ -14,7 +14,7 @@ loops	0
 bodies	0
 loop_bodies	0
 sites	1
-sites	0	{index=9, kind=Called("replaceAll")}
+sites	0	{index=9, kind=Called("replace_all")}
 cost_claims	0
 loop_claims	0
 sizes	0

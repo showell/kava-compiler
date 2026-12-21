@@ -29,5 +29,5 @@ signatures	5
 signature	0	8	1	"spin"	Unknown	[("n", Unknown)]
 signature	1	18	1	"walk"	Unknown	[("n", Unknown)]
 signature	2	26	31	""	Unknown	[("x", Unknown)]
-signature	3	28	19	""	Unknown	[("x", Unknown)]
+signature	3	28	20	""	Unknown	[("x", Unknown)]
 signature	4	31	36	""	Unknown	[("p", Unknown), ("q", Unknown)]

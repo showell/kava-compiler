@@ -8,7 +8,7 @@
 // alone, so `total` claims quadratic. `joined` grows a string in a loop,
 // quadratic, and claims as much.
 function seenBefore(xs: i64[], i: i64): boolean {
-  return xs.indexOf(xs[i]) < i;
+  return xs.index_of(xs[i]) < i;
 }
 
 function uniqueCount(xs: i64[]): i64 cost linear(xs.length) {

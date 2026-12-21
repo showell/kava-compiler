@@ -6,11 +6,11 @@ const spaced: string = " \t\n a b \r\n";
 print_line(`[${spaced.trim()}] ${spaced.trim().length} [${blank.trim()}] [${"   ".trim()}]`);
 const wide: string = "  x y　﻿ ";
 print_line(`[${wide.trim()}] ${wide.trim().length} [${"é  ".trim()}] ${`[${"᠎".trim()}]`.length}`);
-print_line(`${"Hello, World 123 [az]".toUpperCase()} ${"Hello, World 123 @AZ".toLowerCase()} [${blank.toUpperCase()}]`);
+print_line(`${"Hello, World 123 [az]".to_upper_case()} ${"Hello, World 123 @AZ".to_lower_case()} [${blank.to_upper_case()}]`);
 print_line(`[${"ab".repeat(0)}] ${"ab".repeat(3)} [${blank.repeat(5)}] ${"é😀".repeat(2)} ${"é😀".repeat(2).length}`);
-print_line(`[${"abc".padEnd(6, "12")}] [${"abc".padEnd(2, "x")}] [${"abc".padEnd(8, "xyz")}] [${"abc".padEnd(6, "")}] [${blank.padEnd(3, "-")}] [${"abc".padEnd(-1, "x")}]`);
-print_line(`${"a.b.c.".replaceAll(".", "")} ${"aaaaa".replaceAll("aa", "b")} ${"abc".replaceAll("x", "y")} ${"héllo héllo".replaceAll("é", "e")}`);
-print_line(`${"xx".replaceAll("x", "yyy")} [${blank.replaceAll("a", "b")}] ${"a😀b😀".replaceAll("😀", "é")} ${"a😀b😀".replaceAll("😀", "é").length}`);
+print_line(`[${"abc".pad_end(6, "12")}] [${"abc".pad_end(2, "x")}] [${"abc".pad_end(8, "xyz")}] [${"abc".pad_end(6, "")}] [${blank.pad_end(3, "-")}] [${"abc".pad_end(-1, "x")}]`);
+print_line(`${"a.b.c.".replace_all(".", "")} ${"aaaaa".replace_all("aa", "b")} ${"abc".replace_all("x", "y")} ${"héllo héllo".replace_all("é", "e")}`);
+print_line(`${"xx".replace_all("x", "yyy")} [${blank.replace_all("a", "b")}] ${"a😀b😀".replace_all("😀", "é")} ${"a😀b😀".replace_all("😀", "é").length}`);
 const pieces: string[] = "a,b,,c,".split(",");
 print_line(`${pieces.join("|")} ${pieces.length} ${",".split(",").length} ${blank.split(",").length} ${blank.split("").length}`);
 print_line(`${"héllo".split("").join("|")} ${"a😀b".split("😀").join("|")} ${"one  two".split(" ").join("|")} ${"abc".split("abc").length} ${"ab".split("abc").join("|")}`);
@@ -18,10 +18,10 @@ const spaces: string[] = [" ", " ", " ", " ", " "];
 let trimmed: string = "";
 for (const space of spaces) trimmed = trimmed + `[${(space + "x" + space + "y" + space).trim()}]` + (space + space).trim().length;
 print_line(trimmed);
-print_line(`${"a".repeat(2000).replaceAll("a", "b".repeat(2000)).length}`);
+print_line(`${"a".repeat(2000).replace_all("a", "b".repeat(2000)).length}`);
 let words: string = "";
 for (const line of "x; y ;z\n\n w ;v\n".split("\n")) {
   if (line.trim() === "") continue;
-  for (const field of line.split(";")) words = words + "<" + field.trim().toUpperCase() + ">";
+  for (const field of line.split(";")) words = words + "<" + field.trim().to_upper_case() + ">";
 }
 print_line(words);

@@ -5,6 +5,6 @@ bindings	2
 binding	0	5	7	number
 binding	1	6	7	number
 expressions	2
-expression	0	7	26	Call	string
-expression	1	8	25	Call	string
+expression	0	7	27	Call	string
+expression	1	8	26	Call	string
 signatures	0

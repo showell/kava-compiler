@@ -35,10 +35,10 @@ for (const [word, n] of counts) {
   print_line(`${word} ${n}`);
 }
 const seen = [];
-counts.forEach((n, word, map) => seen.push(`${word}=${n}:${map === counts}`));
+counts.for_each((n, word, map) => seen.push(`${word}=${n}:${map === counts}`));
 print_line(`${seen.join(" ")}`);
 const setSeen = [];
-new Set(["x", "y"]).forEach((v, k, set) => setSeen.push(v + k + set.size));
+new Set(["x", "y"]).for_each((v, k, set) => setSeen.push(v + k + set.size));
 print_line(`${setSeen}`);
 
 const live = new Map([

@@ -32,11 +32,11 @@ uses	24	{name="find", index=100, line=5, column=43, role=Field, code=Ordinary}
 uses	25	{name="x", index=103, line=5, column=49, role=Bound, code=Ordinary}
 uses	26	{name="x", index=106, line=5, column=55, role=Read, code=Ordinary}
 uses	27	{name="xs", index=111, line=5, column=66, role=Read, code=Ordinary}
-uses	28	{name="findIndex", index=113, line=5, column=69, role=Field, code=Ordinary}
-uses	29	{name="x", index=116, line=5, column=80, role=Bound, code=Ordinary}
-uses	30	{name="x", index=119, line=5, column=86, role=Read, code=Ordinary}
-uses	31	{name="xs", index=124, line=5, column=96, role=Read, code=Ordinary}
-uses	32	{name="findIndex", index=126, line=5, column=99, role=Field, code=Ordinary}
+uses	28	{name="find_index", index=113, line=5, column=69, role=Field, code=Ordinary}
+uses	29	{name="x", index=116, line=5, column=81, role=Bound, code=Ordinary}
+uses	30	{name="x", index=119, line=5, column=87, role=Read, code=Ordinary}
+uses	31	{name="xs", index=124, line=5, column=97, role=Read, code=Ordinary}
+uses	32	{name="find_index", index=126, line=5, column=100, role=Field, code=Ordinary}
 uses	33	{name="print_line", index=136, line=6, column=1, role=Read, code=Ordinary}
 uses	34	{name="some", index=142, line=6, column=18, role=Field, code=Ordinary}
 uses	35	{name="every", index=153, line=6, column=41, role=Field, code=Ordinary}
@@ -50,9 +50,9 @@ uses	42	{name="length", index=175, line=6, column=86, role=Field, code=Ordinary}
 uses	43	{name="i", index=179, line=6, column=103, role=Read, code=Ordinary}
 uses	44	{name="print_line", index=186, line=7, column=1, role=Read, code=Ordinary}
 uses	45	{name="xs", index=189, line=7, column=15, role=Read, code=Ordinary}
-uses	46	{name="indexOf", index=191, line=7, column=18, role=Field, code=Ordinary}
-uses	47	{name="xs", index=196, line=7, column=32, role=Read, code=Ordinary}
-uses	48	{name="indexOf", index=198, line=7, column=35, role=Field, code=Ordinary}
+uses	46	{name="index_of", index=191, line=7, column=18, role=Field, code=Ordinary}
+uses	47	{name="xs", index=196, line=7, column=33, role=Read, code=Ordinary}
+uses	48	{name="index_of", index=198, line=7, column=36, role=Field, code=Ordinary}
 uses	49	{name="print_line", index=205, line=8, column=1, role=Read, code=Ordinary}
 uses	50	{name="xs", index=208, line=8, column=15, role=Read, code=Ordinary}
 uses	51	{name="includes", index=210, line=8, column=18, role=Field, code=Ordinary}
@@ -60,11 +60,11 @@ uses	52	{name="NaN", index=216, line=8, column=35, role=Read, code=Ordinary}
 uses	53	{name="includes", index=219, line=8, column=40, role=Field, code=Ordinary}
 uses	54	{name="NaN", index=221, line=8, column=49, role=Read, code=Ordinary}
 uses	55	{name="NaN", index=225, line=8, column=58, role=Read, code=Ordinary}
-uses	56	{name="indexOf", index=228, line=8, column=63, role=Field, code=Ordinary}
-uses	57	{name="NaN", index=230, line=8, column=71, role=Read, code=Ordinary}
-uses	58	{name="indexOf", index=239, line=8, column=90, role=Field, code=Ordinary}
-uses	59	{name="includes", index=248, line=8, column=110, role=Field, code=Ordinary}
-uses	60	{name="includes", index=258, line=8, column=132, role=Field, code=Ordinary}
+uses	56	{name="index_of", index=228, line=8, column=63, role=Field, code=Ordinary}
+uses	57	{name="NaN", index=230, line=8, column=72, role=Read, code=Ordinary}
+uses	58	{name="index_of", index=239, line=8, column=91, role=Field, code=Ordinary}
+uses	59	{name="includes", index=248, line=8, column=112, role=Field, code=Ordinary}
+uses	60	{name="includes", index=258, line=8, column=134, role=Field, code=Ordinary}
 uses	61	{name="nested", index=266, line=9, column=7, role=Bound, code=Ordinary}
 uses	62	{name="print_line", index=278, line=10, column=1, role=Read, code=Ordinary}
 uses	63	{name="concat", index=287, line=10, column=22, role=Field, code=Ordinary}
@@ -181,21 +181,21 @@ uses	173	{name="length", index=797, line=34, column=61, role=Field, code=Ordinar
 uses	174	{name="s", index=802, line=35, column=7, role=Bound, code=Ordinary}
 uses	175	{name="print_line", index=806, line=36, column=1, role=Read, code=Ordinary}
 uses	176	{name="s", index=809, line=36, column=15, role=Read, code=Ordinary}
-uses	177	{name="charCodeAt", index=811, line=36, column=17, role=Field, code=Ordinary}
-uses	178	{name="s", index=816, line=36, column=34, role=Read, code=Ordinary}
-uses	179	{name="charCodeAt", index=818, line=36, column=36, role=Field, code=Ordinary}
-uses	180	{name="s", index=823, line=36, column=54, role=Read, code=Ordinary}
-uses	181	{name="charCodeAt", index=825, line=36, column=56, role=Field, code=Ordinary}
-uses	182	{name="s", index=831, line=36, column=74, role=Read, code=Ordinary}
-uses	183	{name="indexOf", index=833, line=36, column=76, role=Field, code=Ordinary}
-uses	184	{name="s", index=838, line=36, column=96, role=Read, code=Ordinary}
-uses	185	{name="indexOf", index=840, line=36, column=98, role=Field, code=Ordinary}
+uses	177	{name="char_code_at", index=811, line=36, column=17, role=Field, code=Ordinary}
+uses	178	{name="s", index=816, line=36, column=36, role=Read, code=Ordinary}
+uses	179	{name="char_code_at", index=818, line=36, column=38, role=Field, code=Ordinary}
+uses	180	{name="s", index=823, line=36, column=58, role=Read, code=Ordinary}
+uses	181	{name="char_code_at", index=825, line=36, column=60, role=Field, code=Ordinary}
+uses	182	{name="s", index=831, line=36, column=80, role=Read, code=Ordinary}
+uses	183	{name="index_of", index=833, line=36, column=82, role=Field, code=Ordinary}
+uses	184	{name="s", index=838, line=36, column=103, role=Read, code=Ordinary}
+uses	185	{name="index_of", index=840, line=36, column=105, role=Field, code=Ordinary}
 uses	186	{name="print_line", index=847, line=37, column=1, role=Read, code=Ordinary}
 uses	187	{name="s", index=850, line=37, column=15, role=Read, code=Ordinary}
-uses	188	{name="indexOf", index=852, line=37, column=17, role=Field, code=Ordinary}
-uses	189	{name="s", index=857, line=37, column=32, role=Read, code=Ordinary}
-uses	190	{name="includes", index=859, line=37, column=34, role=Field, code=Ordinary}
-uses	191	{name="indexOf", index=866, line=37, column=60, role=Field, code=Ordinary}
+uses	188	{name="index_of", index=852, line=37, column=17, role=Field, code=Ordinary}
+uses	189	{name="s", index=857, line=37, column=33, role=Read, code=Ordinary}
+uses	190	{name="includes", index=859, line=37, column=35, role=Field, code=Ordinary}
+uses	191	{name="index_of", index=866, line=37, column=61, role=Field, code=Ordinary}
 uses	192	{name="print_line", index=873, line=38, column=1, role=Read, code=Ordinary}
 uses	193	{name="split", index=878, line=38, column=24, role=Field, code=Ordinary}
 uses	194	{name="join", index=883, line=38, column=35, role=Field, code=Ordinary}
@@ -259,17 +259,17 @@ sites	2	{index=56, kind=Called("every")}
 sites	3	{index=69, kind=Called("every")}
 sites	4	{index=87, kind=Called("find")}
 sites	5	{index=100, kind=Called("find")}
-sites	6	{index=113, kind=Called("findIndex")}
-sites	7	{index=126, kind=Called("findIndex")}
+sites	6	{index=113, kind=Called("find_index")}
+sites	7	{index=126, kind=Called("find_index")}
 sites	8	{index=142, kind=Called("some")}
 sites	9	{index=153, kind=Called("every")}
 sites	10	{index=163, kind=Called("find")}
-sites	11	{index=191, kind=Called("indexOf")}
-sites	12	{index=198, kind=Called("indexOf")}
+sites	11	{index=191, kind=Called("index_of")}
+sites	12	{index=198, kind=Called("index_of")}
 sites	13	{index=210, kind=Called("includes")}
 sites	14	{index=219, kind=Called("includes")}
-sites	15	{index=228, kind=Called("indexOf")}
-sites	16	{index=239, kind=Called("indexOf")}
+sites	15	{index=228, kind=Called("index_of")}
+sites	16	{index=239, kind=Called("index_of")}
 sites	17	{index=248, kind=Called("includes")}
 sites	18	{index=258, kind=Called("includes")}
 sites	19	{index=287, kind=Called("concat")}
@@ -298,14 +298,14 @@ sites	41	{index=667, kind=Called("sort")}
 sites	42	{index=714, kind=Called("push")}
 sites	43	{index=724, kind=Spread}
 sites	44	{index=728, kind=Called("sort")}
-sites	45	{index=811, kind=Called("charCodeAt")}
-sites	46	{index=818, kind=Called("charCodeAt")}
-sites	47	{index=825, kind=Called("charCodeAt")}
-sites	48	{index=833, kind=Called("indexOf")}
-sites	49	{index=840, kind=Called("indexOf")}
-sites	50	{index=852, kind=Called("indexOf")}
+sites	45	{index=811, kind=Called("char_code_at")}
+sites	46	{index=818, kind=Called("char_code_at")}
+sites	47	{index=825, kind=Called("char_code_at")}
+sites	48	{index=833, kind=Called("index_of")}
+sites	49	{index=840, kind=Called("index_of")}
+sites	50	{index=852, kind=Called("index_of")}
 sites	51	{index=859, kind=Called("includes")}
-sites	52	{index=866, kind=Called("indexOf")}
+sites	52	{index=866, kind=Called("index_of")}
 sites	53	{index=878, kind=Called("split")}
 sites	54	{index=883, kind=Called("join")}
 sites	55	{index=890, kind=Called("split")}

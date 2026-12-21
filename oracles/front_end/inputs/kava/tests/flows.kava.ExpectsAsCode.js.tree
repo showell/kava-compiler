@@ -150,7 +150,7 @@ n	68	1	Name
 a	69	1	XS
 a	69	2	Local	1	0
 a	69	3	26	3
-a	68	2	forEach
+a	68	2	for_each
 a	68	3	26	5
 n	67	2	Single
 n	70	1	Function
@@ -189,8 +189,8 @@ a	77	4	27	23
 a	75	4	27	5
 a	72	capture	CapturesNothing
 a	72	form	Ordinary
-a	72	at	26	14
-a	67	3	26	13
+a	72	at	26	15
+a	67	3	26	14
 n	58	statements	Expression
 n	82	1	Call
 n	83	1	Member
@@ -198,7 +198,7 @@ n	84	1	Name
 a	85	1	XS
 a	85	2	Local	1	0
 a	85	3	29	3
-a	84	2	forEach
+a	84	2	for_each
 a	84	3	29	5
 n	83	2	Single
 n	86	1	Function
@@ -228,8 +228,8 @@ a	93	4	30	19
 a	91	4	30	5
 a	88	capture	CapturesNothing
 a	88	form	Ordinary
-a	88	at	29	14
-a	83	3	29	13
+a	88	at	29	15
+a	83	3	29	14
 n	58	statements	Expression
 n	96	1	Call
 n	97	1	Member
@@ -237,7 +237,7 @@ n	98	1	Name
 a	99	1	XS
 a	99	2	Local	1	0
 a	99	3	32	3
-a	98	2	forEach
+a	98	2	for_each
 a	98	3	32	5
 n	97	2	Single
 n	100	1	Function
@@ -267,8 +267,8 @@ a	107	4	33	19
 a	105	4	33	5
 a	102	capture	CapturesNothing
 a	102	form	Ordinary
-a	102	at	32	15
-a	97	3	32	13
+a	102	at	32	16
+a	97	3	32	14
 n	58	statements	Return
 n	110	1	Name
 a	111	1	total

@@ -14,22 +14,22 @@ binding	5	11	9	Items(string)
 expressions	34
 expression	0	5	25	Call	Items(number)
 expression	1	5	36	Call	string
-expression	2	5	55	Call	i64
-expression	3	5	70	Call	Items(number)
-expression	4	5	76	Member	i64
-expression	5	5	93	Call	boolean
+expression	2	5	56	Call	i64
+expression	3	5	71	Call	Items(number)
+expression	4	5	77	Member	i64
+expression	5	5	94	Call	boolean
 expression	6	6	24	Call	string
-expression	7	6	44	Call	string
-expression	8	6	64	Call	number
-expression	9	6	83	Call	boolean
+expression	7	6	45	Call	string
+expression	8	6	65	Call	number
+expression	9	6	84	Call	boolean
 expression	10	7	18	Index	number
 expression	11	7	35	Call	Items(number)
 expression	12	7	41	Member	i64
 expression	13	7	54	Call	Items(number)
 expression	14	7	67	Binary	number
 expression	15	7	76	Call	string
-expression	16	9	38	Binary	string
-expression	17	9	47	Call	string
+expression	16	9	39	Binary	string
+expression	17	9	48	Call	string
 expression	18	10	23	ArrayLit	Items(number)
 expression	19	11	27	ArrayLit	Items(string)
 expression	20	12	24	Call	Items(number)
@@ -49,6 +49,6 @@ expression	33	14	24	ArrayLit	Items(number)
 signatures	5
 signature	0	4	1	"f"	Unknown	[("xs", Proved(Items(number))), ("n", Proved(i64)), ("s", Proved(string)), ("r", Proved(Items(number)))]
 signature	1	7	55	""	Proved(number)	[("a", Proved(number)), ("b", Proved(number))]
-signature	2	9	14	""	Unknown	[]
+signature	2	9	15	""	Unknown	[]
 signature	3	12	43	""	Proved(number)	[("a", Proved(number)), ("b", Proved(number))]
 signature	4	12	107	""	Proved(number)	[("p", Proved(string)), ("q", Proved(string))]

@@ -4,77 +4,77 @@ strip_edits	23
 strip_edits	0	{start=658, end=665, text=""}
 strip_edits	1	{start=668, end=673, text=""}
 strip_edits	2	{start=674, end=683, text=""}
-strip_edits	3	{start=744, end=751, text=""}
-strip_edits	4	{start=752, end=757, text=""}
-strip_edits	5	{start=757, end=780, text=""}
-strip_edits	6	{start=794, end=799, text=""}
-strip_edits	7	{start=817, end=822, text=""}
-strip_edits	8	{start=910, end=1013, text=""}
-strip_edits	9	{start=1030, end=1037, text=""}
-strip_edits	10	{start=1038, end=1043, text=""}
-strip_edits	11	{start=1043, end=1066, text=""}
-strip_edits	12	{start=1076, end=1081, text=""}
-strip_edits	13	{start=1132, end=1198, text=""}
-strip_edits	14	{start=1219, end=1228, text=""}
-strip_edits	15	{start=1229, end=1234, text=""}
-strip_edits	16	{start=1234, end=1262, text=""}
-strip_edits	17	{start=1272, end=1277, text=""}
-strip_edits	18	{start=1339, end=1411, text=""}
-strip_edits	19	{start=1434, end=1444, text=""}
-strip_edits	20	{start=1445, end=1453, text=""}
-strip_edits	21	{start=1453, end=1482, text=""}
-strip_edits	22	{start=1547, end=1615, text=""}
+strip_edits	3	{start=745, end=752, text=""}
+strip_edits	4	{start=753, end=758, text=""}
+strip_edits	5	{start=758, end=781, text=""}
+strip_edits	6	{start=795, end=800, text=""}
+strip_edits	7	{start=818, end=823, text=""}
+strip_edits	8	{start=911, end=1014, text=""}
+strip_edits	9	{start=1031, end=1038, text=""}
+strip_edits	10	{start=1039, end=1044, text=""}
+strip_edits	11	{start=1044, end=1067, text=""}
+strip_edits	12	{start=1077, end=1082, text=""}
+strip_edits	13	{start=1133, end=1199, text=""}
+strip_edits	14	{start=1220, end=1229, text=""}
+strip_edits	15	{start=1230, end=1235, text=""}
+strip_edits	16	{start=1235, end=1263, text=""}
+strip_edits	17	{start=1273, end=1278, text=""}
+strip_edits	18	{start=1340, end=1412, text=""}
+strip_edits	19	{start=1435, end=1445, text=""}
+strip_edits	20	{start=1446, end=1454, text=""}
+strip_edits	21	{start=1454, end=1483, text=""}
+strip_edits	22	{start=1548, end=1616, text=""}
 checked_edits	40
 checked_edits	0	{start=658, end=665, text=""}
 checked_edits	1	{start=668, end=673, text=""}
 checked_edits	2	{start=674, end=683, text=""}
 checked_edits	3	{start=688, end=694, text="{ const result ="}
-checked_edits	4	{start=717, end=717, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (composed.kava, line 10)\"); return result; }"}
-checked_edits	5	{start=744, end=751, text=""}
-checked_edits	6	{start=752, end=757, text=""}
-checked_edits	7	{start=758, end=758, text="/* "}
-checked_edits	8	{start=780, end=780, text=" */"}
-checked_edits	9	{start=794, end=799, text=""}
-checked_edits	10	{start=804, end=804, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (composed.kava, line 15)\");"}
-checked_edits	11	{start=817, end=822, text=""}
-checked_edits	12	{start=893, end=899, text="{ const result ="}
-checked_edits	13	{start=906, end=906, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 14)\"); return result; }"}
-checked_edits	14	{start=910, end=926, text="function $kava_size_uniqueCount"}
-checked_edits	15	{start=1030, end=1037, text=""}
-checked_edits	16	{start=1038, end=1043, text=""}
-checked_edits	17	{start=1044, end=1044, text="/* "}
-checked_edits	18	{start=1066, end=1066, text=" */"}
-checked_edits	19	{start=1076, end=1081, text=""}
-checked_edits	20	{start=1086, end=1086, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (composed.kava, line 29)\");"}
-checked_edits	21	{start=1119, end=1125, text="{ const result ="}
-checked_edits	22	{start=1128, end=1128, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 28)\"); return result; }"}
-checked_edits	23	{start=1132, end=1140, text="function $kava_size_sum"}
-checked_edits	24	{start=1219, end=1228, text=""}
-checked_edits	25	{start=1229, end=1234, text=""}
-checked_edits	26	{start=1235, end=1235, text="/* "}
-checked_edits	27	{start=1262, end=1262, text=" */"}
-checked_edits	28	{start=1272, end=1277, text=""}
-checked_edits	29	{start=1282, end=1282, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (composed.kava, line 39)\");"}
-checked_edits	30	{start=1326, end=1332, text="{ const result ="}
-checked_edits	31	{start=1335, end=1335, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 38)\"); return result; }"}
-checked_edits	32	{start=1339, end=1349, text="function $kava_size_total"}
-checked_edits	33	{start=1434, end=1444, text=""}
-checked_edits	34	{start=1445, end=1453, text=""}
-checked_edits	35	{start=1454, end=1454, text="/* "}
-checked_edits	36	{start=1482, end=1482, text=" */"}
-checked_edits	37	{start=1534, end=1540, text="{ const result ="}
-checked_edits	38	{start=1543, end=1543, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (composed.kava, line 48)\"); return result; }"}
-checked_edits	39	{start=1547, end=1558, text="function $kava_size_joined"}
+checked_edits	4	{start=718, end=718, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (composed.kava, line 10)\"); return result; }"}
+checked_edits	5	{start=745, end=752, text=""}
+checked_edits	6	{start=753, end=758, text=""}
+checked_edits	7	{start=759, end=759, text="/* "}
+checked_edits	8	{start=781, end=781, text=" */"}
+checked_edits	9	{start=795, end=800, text=""}
+checked_edits	10	{start=805, end=805, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (composed.kava, line 15)\");"}
+checked_edits	11	{start=818, end=823, text=""}
+checked_edits	12	{start=894, end=900, text="{ const result ="}
+checked_edits	13	{start=907, end=907, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 14)\"); return result; }"}
+checked_edits	14	{start=911, end=927, text="function $kava_size_uniqueCount"}
+checked_edits	15	{start=1031, end=1038, text=""}
+checked_edits	16	{start=1039, end=1044, text=""}
+checked_edits	17	{start=1045, end=1045, text="/* "}
+checked_edits	18	{start=1067, end=1067, text=" */"}
+checked_edits	19	{start=1077, end=1082, text=""}
+checked_edits	20	{start=1087, end=1087, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (composed.kava, line 29)\");"}
+checked_edits	21	{start=1120, end=1126, text="{ const result ="}
+checked_edits	22	{start=1129, end=1129, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 28)\"); return result; }"}
+checked_edits	23	{start=1133, end=1141, text="function $kava_size_sum"}
+checked_edits	24	{start=1220, end=1229, text=""}
+checked_edits	25	{start=1230, end=1235, text=""}
+checked_edits	26	{start=1236, end=1236, text="/* "}
+checked_edits	27	{start=1263, end=1263, text=" */"}
+checked_edits	28	{start=1273, end=1278, text=""}
+checked_edits	29	{start=1283, end=1283, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (composed.kava, line 39)\");"}
+checked_edits	30	{start=1327, end=1333, text="{ const result ="}
+checked_edits	31	{start=1336, end=1336, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (composed.kava, line 38)\"); return result; }"}
+checked_edits	32	{start=1340, end=1350, text="function $kava_size_total"}
+checked_edits	33	{start=1435, end=1445, text=""}
+checked_edits	34	{start=1446, end=1454, text=""}
+checked_edits	35	{start=1455, end=1455, text="/* "}
+checked_edits	36	{start=1483, end=1483, text=" */"}
+checked_edits	37	{start=1535, end=1541, text="{ const result ="}
+checked_edits	38	{start=1544, end=1544, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (composed.kava, line 48)\"); return result; }"}
+checked_edits	39	{start=1548, end=1559, text="function $kava_size_joined"}
 body_wraps	0
 uses	83
 uses	0	{name="seenBefore", index=1, line=10, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=10, column=21, role=Bound, code=Ordinary}
 uses	2	{name="i", index=9, line=10, column=32, role=Bound, code=Ordinary}
 uses	3	{name="xs", index=17, line=11, column=10, role=Read, code=Ordinary}
-uses	4	{name="indexOf", index=19, line=11, column=13, role=Field, code=Ordinary}
-uses	5	{name="xs", index=21, line=11, column=21, role=Read, code=Ordinary}
-uses	6	{name="i", index=23, line=11, column=24, role=Read, code=Ordinary}
-uses	7	{name="i", index=27, line=11, column=30, role=Read, code=Ordinary}
+uses	4	{name="index_of", index=19, line=11, column=13, role=Field, code=Ordinary}
+uses	5	{name="xs", index=21, line=11, column=22, role=Read, code=Ordinary}
+uses	6	{name="i", index=23, line=11, column=25, role=Read, code=Ordinary}
+uses	7	{name="i", index=27, line=11, column=31, role=Read, code=Ordinary}
 uses	8	{name="uniqueCount", index=31, line=14, column=10, role=Bound, code=Ordinary}
 uses	9	{name="xs", index=33, line=14, column=22, role=Bound, code=Ordinary}
 uses	10	{name="xs", index=44, line=14, column=50, role=Read, code=Clausal}
@@ -183,7 +183,7 @@ loop_bodies	2	{line=30, first=167, past=171}
 loop_bodies	3	{line=40, first=239, past=246}
 loop_bodies	4	{line=50, first=313, past=317}
 sites	8
-sites	0	{index=19, kind=Called("indexOf")}
+sites	0	{index=19, kind=Called("index_of")}
 sites	1	{index=121, kind=Called("push")}
 sites	2	{index=167, kind=Grown("s")}
 sites	3	{index=185, kind=Called("from")}
@@ -192,10 +192,10 @@ sites	5	{index=260, kind=Called("from")}
 sites	6	{index=313, kind=Grown("s")}
 sites	7	{index=331, kind=Called("from")}
 cost_claims	4
-cost_claims	0	{name="uniqueCount", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=41, line=14, column=38}, body=Framed({open=782, close=907}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=14, index=33}], result_said=true, bound_to=""}
-cost_claims	1	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=145, line=28, column=30}, body=Framed({open=1068, close=1129}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=28, index=137}], result_said=true, bound_to=""}
-cost_claims	2	{name="total", claim={over=Over({class=Quadratic, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=217, line=38, column=36}, body=Framed({open=1264, close=1336}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=38, index=207}], result_said=true, bound_to=""}
-cost_claims	3	{name="joined", claim={over=Over({class=Quadratic, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=293, line=48, column=42}, body=Framed({open=1484, close=1544}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=48, index=285}], result_said=true, bound_to=""}
+cost_claims	0	{name="uniqueCount", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=41, line=14, column=38}, body=Framed({open=783, close=908}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=14, index=33}], result_said=true, bound_to=""}
+cost_claims	1	{name="sum", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=145, line=28, column=30}, body=Framed({open=1069, close=1130}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=28, index=137}], result_said=true, bound_to=""}
+cost_claims	2	{name="total", claim={over=Over({class=Quadratic, size={text="rows.length", terms=[Plain({root="rows", measure=Length})]}}), token=217, line=38, column=36}, body=Framed({open=1265, close=1337}), kind=Function, parameters=[{name=Named("rows"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=38, index=207}], result_said=true, bound_to=""}
+cost_claims	3	{name="joined", claim={over=Over({class=Quadratic, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=293, line=48, column=42}, body=Framed({open=1485, close=1545}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=48, index=285}], result_said=true, bound_to=""}
 loop_claims	0
 sizes	4
 sizes	0	"uniqueCount"

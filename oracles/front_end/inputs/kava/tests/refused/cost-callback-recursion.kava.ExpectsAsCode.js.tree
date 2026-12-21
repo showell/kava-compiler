@@ -139,14 +139,14 @@ n	59	1	Name
 a	60	1	one
 a	60	2	Local	0	3
 a	60	3	7	22
-a	59	2	forEach
+a	59	2	for_each
 a	59	3	7	25
 n	58	2	Single
 n	61	1	Name
 a	62	1	helper
 a	62	2	Local	1	0
-a	62	3	7	34
-a	58	3	7	33
+a	62	3	7	35
+a	58	3	7	34
 n	52	3	Empty
 n	17	statements	Return
 n	64	1	Name

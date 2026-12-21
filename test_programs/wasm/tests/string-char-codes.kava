@@ -3,5 +3,5 @@
 // each an i32 code unit; an index at the end or before the start stops
 // (wasm/tests/string-queries-stop-char-code-at.kava).
 const t = "aé€😀z";
-print_line(`${t.charCodeAt(0)} ${t.charCodeAt(1)} ${t.charCodeAt(2)} ${t.charCodeAt(3)} ${t.charCodeAt(4)} ${t.charCodeAt(5)}`);
-print_line(`${t.charCodeAt(t.length - 1)} ${"abc".charCodeAt(2)} ${"abc".charCodeAt(0) + 1}`);
+print_line(`${t.char_code_at(0)} ${t.char_code_at(1)} ${t.char_code_at(2)} ${t.char_code_at(3)} ${t.char_code_at(4)} ${t.char_code_at(5)}`);
+print_line(`${t.char_code_at(t.length - 1)} ${"abc".char_code_at(2)} ${"abc".char_code_at(0) + 1}`);

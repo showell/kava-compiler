@@ -105,11 +105,11 @@ uses	97	{name="String", index=406, line=38, column=30, role=Read, code=Ordinary}
 uses	98	{name="t", index=408, line=38, column=37, role=Read, code=Ordinary}
 uses	99	{name="t", index=411, line=38, column=43, role=Read, code=Ordinary}
 uses	100	{name="t", index=413, line=38, column=48, role=Read, code=Ordinary}
-uses	101	{name="indexOf", index=415, line=38, column=50, role=Field, code=Ordinary}
-uses	102	{name="t", index=420, line=38, column=64, role=Read, code=Ordinary}
-uses	103	{name="includes", index=422, line=38, column=66, role=Field, code=Ordinary}
-uses	104	{name="t", index=427, line=38, column=81, role=Read, code=Ordinary}
-uses	105	{name="lastIndexOf", index=429, line=38, column=83, role=Field, code=Ordinary}
+uses	101	{name="index_of", index=415, line=38, column=50, role=Field, code=Ordinary}
+uses	102	{name="t", index=420, line=38, column=65, role=Read, code=Ordinary}
+uses	103	{name="includes", index=422, line=38, column=67, role=Field, code=Ordinary}
+uses	104	{name="t", index=427, line=38, column=82, role=Read, code=Ordinary}
+uses	105	{name="last_index_of", index=429, line=38, column=84, role=Field, code=Ordinary}
 uses	106	{name="copied", index=437, line=39, column=7, role=Bound, code=Ordinary}
 uses	107	{name="t", index=441, line=39, column=20, role=Read, code=Ordinary}
 uses	108	{name="most", index=445, line=40, column=5, role=Bound, code=Ordinary}
@@ -186,17 +186,17 @@ uses	178	{name="find", index=713, line=57, column=17, role=Field, code=Ordinary}
 uses	179	{name="x", index=716, line=57, column=23, role=Bound, code=Ordinary}
 uses	180	{name="x", index=719, line=57, column=29, role=Read, code=Ordinary}
 uses	181	{name="t", index=724, line=57, column=39, role=Read, code=Ordinary}
-uses	182	{name="findIndex", index=726, line=57, column=41, role=Field, code=Ordinary}
-uses	183	{name="x", index=729, line=57, column=52, role=Bound, code=Ordinary}
-uses	184	{name="x", index=732, line=57, column=58, role=Read, code=Ordinary}
-uses	185	{name="t", index=737, line=57, column=68, role=Read, code=Ordinary}
-uses	186	{name="some", index=739, line=57, column=70, role=Field, code=Ordinary}
-uses	187	{name="x", index=742, line=57, column=76, role=Bound, code=Ordinary}
-uses	188	{name="x", index=745, line=57, column=82, role=Read, code=Ordinary}
-uses	189	{name="t", index=750, line=57, column=92, role=Read, code=Ordinary}
-uses	190	{name="every", index=752, line=57, column=94, role=Field, code=Ordinary}
-uses	191	{name="x", index=755, line=57, column=101, role=Bound, code=Ordinary}
-uses	192	{name="x", index=758, line=57, column=107, role=Read, code=Ordinary}
+uses	182	{name="find_index", index=726, line=57, column=41, role=Field, code=Ordinary}
+uses	183	{name="x", index=729, line=57, column=53, role=Bound, code=Ordinary}
+uses	184	{name="x", index=732, line=57, column=59, role=Read, code=Ordinary}
+uses	185	{name="t", index=737, line=57, column=69, role=Read, code=Ordinary}
+uses	186	{name="some", index=739, line=57, column=71, role=Field, code=Ordinary}
+uses	187	{name="x", index=742, line=57, column=77, role=Bound, code=Ordinary}
+uses	188	{name="x", index=745, line=57, column=83, role=Read, code=Ordinary}
+uses	189	{name="t", index=750, line=57, column=93, role=Read, code=Ordinary}
+uses	190	{name="every", index=752, line=57, column=95, role=Field, code=Ordinary}
+uses	191	{name="x", index=755, line=57, column=102, role=Bound, code=Ordinary}
+uses	192	{name="x", index=758, line=57, column=108, role=Read, code=Ordinary}
 uses	193	{name="print_line", index=765, line=58, column=1, role=Read, code=Ordinary}
 uses	194	{name="Array", index=768, line=58, column=15, role=Read, code=Ordinary}
 uses	195	{name="from", index=770, line=58, column=21, role=Field, code=Ordinary}
@@ -230,7 +230,7 @@ uses	222	{name="halves", index=897, line=69, column=35, role=Read, code=Ordinary
 uses	223	{name="halves", index=902, line=69, column=48, role=Read, code=Ordinary}
 uses	224	{name="halves", index=909, line=69, column=65, role=Read, code=Ordinary}
 uses	225	{name="halves", index=917, line=69, column=81, role=Read, code=Ordinary}
-uses	226	{name="indexOf", index=922, line=69, column=91, role=Field, code=Ordinary}
+uses	226	{name="index_of", index=922, line=69, column=91, role=Field, code=Ordinary}
 uses	227	{name="print_line", index=929, line=70, column=1, role=Read, code=Ordinary}
 uses	228	{name="widen", index=932, line=70, column=15, role=Read, code=Ordinary}
 uses	229	{name="widen", index=938, line=70, column=28, role=Read, code=Ordinary}
@@ -363,9 +363,9 @@ sites	14	{index=333, kind=Called("reverse")}
 sites	15	{index=339, kind=Called("sort")}
 sites	16	{index=360, kind=Called("sort")}
 sites	17	{index=401, kind=Called("join")}
-sites	18	{index=415, kind=Called("indexOf")}
+sites	18	{index=415, kind=Called("index_of")}
 sites	19	{index=422, kind=Called("includes")}
-sites	20	{index=429, kind=Called("lastIndexOf")}
+sites	20	{index=429, kind=Called("last_index_of")}
 sites	21	{index=440, kind=Spread}
 sites	22	{index=472, kind=Called("max")}
 sites	23	{index=483, kind=Called("min")}
@@ -381,7 +381,7 @@ sites	32	{index=665, kind=Called("map")}
 sites	33	{index=678, kind=Called("filter")}
 sites	34	{index=691, kind=Called("reduce")}
 sites	35	{index=713, kind=Called("find")}
-sites	36	{index=726, kind=Called("findIndex")}
+sites	36	{index=726, kind=Called("find_index")}
 sites	37	{index=739, kind=Called("some")}
 sites	38	{index=752, kind=Called("every")}
 sites	39	{index=770, kind=Called("from")}
@@ -392,7 +392,7 @@ sites	43	{index=805, kind=Called("keys")}
 sites	44	{index=811, kind=Spread}
 sites	45	{index=814, kind=Called("entries")}
 sites	46	{index=852, kind=Called("push")}
-sites	47	{index=922, kind=Called("indexOf")}
+sites	47	{index=922, kind=Called("index_of")}
 sites	48	{index=1027, kind=Called("push")}
 sites	49	{index=1034, kind=Called("push")}
 sites	50	{index=1087, kind=Called("push")}

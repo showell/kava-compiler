@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	6	29	type: `a function` is a built-in's text, a string, but it is a function: pass a string
+refused	typing	6	30	type: `a function` is a built-in's text, a string, but it is a function: pass a string

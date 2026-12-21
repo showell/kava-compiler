@@ -7,13 +7,13 @@ checked_edits	4
 checked_edits	0	{start=104, end=111, text=""}
 checked_edits	1	{start=124, end=124, text=" if (!((Array.isArray(arr) && arr.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type arr: i32[] failed (method-typed-receiver.kava, line 3)\");"}
 checked_edits	2	{start=132, end=137, text=""}
-checked_edits	3	{start=155, end=155, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (method-typed-receiver.kava, line 4)\");"}
+checked_edits	3	{start=156, end=156, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (method-typed-receiver.kava, line 4)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="arr", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="n", index=16, line=4, column=7, role=Bound, code=Ordinary}
 uses	2	{name="arr", index=20, line=4, column=16, role=Read, code=Ordinary}
-uses	3	{name="indexOf", index=22, line=4, column=20, role=Field, code=Ordinary}
+uses	3	{name="index_of", index=22, line=4, column=20, role=Field, code=Ordinary}
 uses	4	{name="print_line", index=27, line=5, column=1, role=Read, code=Ordinary}
 uses	5	{name="n", index=30, line=5, column=15, role=Read, code=Ordinary}
 constants	2
@@ -25,7 +25,7 @@ loops	0
 bodies	0
 loop_bodies	0
 sites	1
-sites	0	{index=22, kind=Called("indexOf")}
+sites	0	{index=22, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -1264,7 +1264,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       local_get ctx length;
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = "lastIndexOf"; _ }; arguments = [ Single sought ]; _ }
+  | Call { callee = Member { receiver; key = "last_index_of"; _ }; arguments = [ Single sought ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       known ctx ~kind:(array_kind facts receiver) receiver;
       known ctx ~kind:Value_kind.Boolean sought;
@@ -1292,26 +1292,26 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
           | Single a -> known ctx ~kind:(match kind with Text_argument -> Value_kind.Text | Number_argument -> Value_kind.Number) a
           | Spread _ -> invalid_arg "Lower: a spread argument Lower_refusals refuses")
         arguments kinds;
-      if key = "toUpperCase" || key = "toLowerCase" then i32_const ctx (if key = "toUpperCase" then 1 else 0);
+      if key = "to_upper_case" || key = "to_lower_case" then i32_const ctx (if key = "to_upper_case" then 1 else 0);
       Option.iter text_handed (String_methods.stop_text key ~line:position.line);
       if String_methods.is_bounded key then text_handed (String_methods.too_long_text ~line:position.line);
       method_call ctx (Option.get (String_methods.routine_of_key key));
       Some (if key = "split" then Value_kind.Array Kava_types.Text else Value_kind.Text)
-  | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; position; _ } ->
+  | Call { callee = Member { receiver; key = "char_code_at"; _ }; arguments = [ Single index ]; position; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Number index;
       read_call ctx String_reads.char_code_at_routine;
       let trap =
         match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Text_read) with
         | Some trap -> trap
-        | None -> failwith "kava bug: a string's charCodeAt with no trap proved"
+        | None -> failwith "kava bug: a string's char_code_at with no trap proved"
       in
       let u = new_local ctx Value_kind.Number in
       local_set ctx u;
       Lower_traps.unit_checked (emitter ctx) ctx.shared.census trap ~unit:u;
       numeric ctx Numeric_op.I64_trunc_f64_s;
       Some Value_kind.Integer
-  | Call { callee = Member { receiver; key = ("indexOf" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
+  | Call { callee = Member { receiver; key = ("index_of" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
       known ctx ~kind:Value_kind.Text receiver;
       known ctx ~kind:Value_kind.Text sought;
       add ctx (Wasm_instr.F64_const 0.0);

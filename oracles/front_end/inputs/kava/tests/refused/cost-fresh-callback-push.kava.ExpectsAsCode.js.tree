@@ -27,7 +27,7 @@ n	13	1	Name
 a	14	1	xs
 a	14	2	Local	0	0
 a	14	3	5	3
-a	13	2	forEach
+a	13	2	for_each
 a	13	3	5	5
 n	12	2	Single
 n	15	1	Function
@@ -42,18 +42,18 @@ n	20	1	Member
 n	21	1	Name
 a	22	1	ys
 a	22	2	Local	1	1
-a	22	3	5	21
+a	22	3	5	22
 a	21	2	push
-a	21	3	5	23
+a	21	3	5	24
 n	20	2	Single
 n	23	1	Number
 a	24	1	3ff0000000000000
 a	24	2	Integer
-a	20	3	5	28
+a	20	3	5	29
 a	17	capture	CapturesNothing
 a	17	form	Ordinary
-a	17	at	5	14
-a	12	3	5	13
+a	17	at	5	15
+a	12	3	5	14
 n	3	statements	Declare
 a	25	1	Let
 n	25	2	Declarator

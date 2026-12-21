@@ -20,7 +20,7 @@ for (let i = 0; i < 5; ++i) e += "";
 print_line(`${e === ""} ${e.length} ${e}${"z"}${e}`);
 
 let word = "";
-for (const ch of "reverse") word = word + ch.toUpperCase();
+for (const ch of "reverse") word = word + ch.to_upper_case();
 print_line(`${word} ${word.length}`);
 
 let joined = "";

@@ -3,7 +3,7 @@ function f(xs       )                                {
   // A callback hands `b` to `grow`, which grows it once a call, n calls:
   // fresh.kava's `looked_up` reads it in a callback as a receiver alone.
   const b        = [];
-  xs.forEach((x) => grow(b));
+  xs.for_each((x) => grow(b));
   for (const x of xs) {
     b.push(x);
   }

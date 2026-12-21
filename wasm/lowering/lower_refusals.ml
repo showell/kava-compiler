@@ -84,7 +84,7 @@ let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what positio
 
 let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:Number ~what position
 
-let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "lastIndexOf" ]
+let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "last_index_of" ]
 let text_methods =
   Long_lists.append (Long_lists.append [ "slice" ] String_methods.keys)
     (List.filter_map (fun m -> let f = Builtin_table.text_facts m in if f.role = Builtin_table.Query then Some f.name else None) Builtin_table.text_methods)
@@ -92,12 +92,12 @@ let compiled_methods = Long_lists.append array_methods (Long_lists.append text_m
 
 let array_method_text key =
   Printf.sprintf
-    "the method `%s` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)"
+    "the method `%s` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s last_index_of of one value)"
     key
 
 let text_method_text key count =
   Printf.sprintf
-    "the string method `%s` of %d arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)"
+    "the string method `%s` of %d arguments (W5 lowers length, slice, char_code_at, index_of, includes and indexOfFrom; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)"
     key count
 
 let rec expression facts own ~at (e : expression) =
@@ -262,8 +262,8 @@ and plain_expression facts own ~at (e : expression) =
            numeric_arguments facts arguments ~what:"the array method `slice` of a value that is not a number or an integer" (Some member_at)
        | "sort", _ ->
            refuse "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)" (Some member_at)
-       | "lastIndexOf", [ Single sought ] when item = Kava_types.Boolean ->
-           operand_wanted facts sought ~wanted:Value_kind.Boolean ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
+       | "last_index_of", [ Single sought ] when item = Kava_types.Boolean ->
+           operand_wanted facts sought ~wanted:Value_kind.Boolean ~what:"a boolean[]'s `last_index_of` of a value that is not a boolean" (Some member_at)
        | _ -> refuse (array_method_text key) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
@@ -597,11 +597,11 @@ and comparator_checked facts (comparator : declared_function) =
       | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
       | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ } ->
           arguments_read arguments
-      | Call { callee = Member { receiver; key = "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } when is_text receiver ->
+      | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->
           expression receiver;
           arguments_read arguments
       | Call { position; _ } ->
-          refused "calls something but the program's functions, Math's methods, the conversions and a string's charCodeAt, indexOf and includes" (Some position)
+          refused "calls something but the program's functions, Math's methods, the conversions and a string's char_code_at, index_of and includes" (Some position)
       | Template (_, _, position :: _) -> refused "writes a template (it allocates)" (Some position)
       | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)

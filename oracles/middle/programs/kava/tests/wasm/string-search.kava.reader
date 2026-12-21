@@ -10,17 +10,17 @@ uses	43
 uses	0	{name="t", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="print_line", index=7, line=5, column=1, role=Read, code=Ordinary}
 uses	2	{name="t", index=10, line=5, column=15, role=Read, code=Ordinary}
-uses	3	{name="indexOf", index=12, line=5, column=17, role=Field, code=Ordinary}
-uses	4	{name="t", index=17, line=5, column=33, role=Read, code=Ordinary}
-uses	5	{name="indexOf", index=19, line=5, column=35, role=Field, code=Ordinary}
-uses	6	{name="t", index=24, line=5, column=52, role=Read, code=Ordinary}
-uses	7	{name="indexOf", index=26, line=5, column=54, role=Field, code=Ordinary}
-uses	8	{name="t", index=31, line=5, column=72, role=Read, code=Ordinary}
-uses	9	{name="indexOf", index=33, line=5, column=74, role=Field, code=Ordinary}
-uses	10	{name="t", index=38, line=5, column=93, role=Read, code=Ordinary}
-uses	11	{name="indexOf", index=40, line=5, column=95, role=Field, code=Ordinary}
-uses	12	{name="t", index=45, line=5, column=111, role=Read, code=Ordinary}
-uses	13	{name="indexOf", index=47, line=5, column=113, role=Field, code=Ordinary}
+uses	3	{name="index_of", index=12, line=5, column=17, role=Field, code=Ordinary}
+uses	4	{name="t", index=17, line=5, column=34, role=Read, code=Ordinary}
+uses	5	{name="index_of", index=19, line=5, column=36, role=Field, code=Ordinary}
+uses	6	{name="t", index=24, line=5, column=54, role=Read, code=Ordinary}
+uses	7	{name="index_of", index=26, line=5, column=56, role=Field, code=Ordinary}
+uses	8	{name="t", index=31, line=5, column=75, role=Read, code=Ordinary}
+uses	9	{name="index_of", index=33, line=5, column=77, role=Field, code=Ordinary}
+uses	10	{name="t", index=38, line=5, column=97, role=Read, code=Ordinary}
+uses	11	{name="index_of", index=40, line=5, column=99, role=Field, code=Ordinary}
+uses	12	{name="t", index=45, line=5, column=116, role=Read, code=Ordinary}
+uses	13	{name="index_of", index=47, line=5, column=118, role=Field, code=Ordinary}
 uses	14	{name="print_line", index=54, line=6, column=1, role=Read, code=Ordinary}
 uses	15	{name="indexOfFrom", index=57, line=6, column=15, role=Read, code=Ordinary}
 uses	16	{name="t", index=59, line=6, column=27, role=Read, code=Ordinary}
@@ -29,27 +29,27 @@ uses	18	{name="t", index=68, line=6, column=55, role=Read, code=Ordinary}
 uses	19	{name="indexOfFrom", index=75, line=6, column=71, role=Read, code=Ordinary}
 uses	20	{name="t", index=77, line=6, column=83, role=Read, code=Ordinary}
 uses	21	{name="t", index=84, line=6, column=97, role=Read, code=Ordinary}
-uses	22	{name="indexOf", index=86, line=6, column=99, role=Field, code=Ordinary}
-uses	23	{name="indexOfFrom", index=91, line=6, column=114, role=Read, code=Ordinary}
-uses	24	{name="t", index=93, line=6, column=126, role=Read, code=Ordinary}
-uses	25	{name="indexOfFrom", index=100, line=6, column=139, role=Read, code=Ordinary}
-uses	26	{name="t", index=102, line=6, column=151, role=Read, code=Ordinary}
+uses	22	{name="index_of", index=86, line=6, column=99, role=Field, code=Ordinary}
+uses	23	{name="indexOfFrom", index=91, line=6, column=115, role=Read, code=Ordinary}
+uses	24	{name="t", index=93, line=6, column=127, role=Read, code=Ordinary}
+uses	25	{name="indexOfFrom", index=100, line=6, column=140, role=Read, code=Ordinary}
+uses	26	{name="t", index=102, line=6, column=152, role=Read, code=Ordinary}
 uses	27	{name="print_line", index=111, line=7, column=1, role=Read, code=Ordinary}
 uses	28	{name="t", index=114, line=7, column=15, role=Read, code=Ordinary}
 uses	29	{name="includes", index=116, line=7, column=17, role=Field, code=Ordinary}
 uses	30	{name="t", index=121, line=7, column=38, role=Read, code=Ordinary}
 uses	31	{name="includes", index=123, line=7, column=40, role=Field, code=Ordinary}
 uses	32	{name="includes", index=130, line=7, column=61, role=Field, code=Ordinary}
-uses	33	{name="indexOf", index=137, line=7, column=80, role=Field, code=Ordinary}
-uses	34	{name="indexOfFrom", index=142, line=7, column=96, role=Read, code=Ordinary}
-uses	35	{name="indexOfFrom", index=151, line=7, column=126, role=Read, code=Ordinary}
+uses	33	{name="index_of", index=137, line=7, column=80, role=Field, code=Ordinary}
+uses	34	{name="indexOfFrom", index=142, line=7, column=97, role=Read, code=Ordinary}
+uses	35	{name="indexOfFrom", index=151, line=7, column=127, role=Read, code=Ordinary}
 uses	36	{name="print_line", index=162, line=8, column=1, role=Read, code=Ordinary}
 uses	37	{name="includes", index=167, line=8, column=24, role=Field, code=Ordinary}
-uses	38	{name="indexOf", index=174, line=8, column=58, role=Field, code=Ordinary}
-uses	39	{name="indexOfFrom", index=181, line=8, column=78, role=Read, code=Ordinary}
-uses	40	{name="t", index=183, line=8, column=90, role=Read, code=Ordinary}
-uses	41	{name="indexOfFrom", index=192, line=8, column=111, role=Read, code=Ordinary}
-uses	42	{name="t", index=194, line=8, column=123, role=Read, code=Ordinary}
+uses	38	{name="index_of", index=174, line=8, column=58, role=Field, code=Ordinary}
+uses	39	{name="indexOfFrom", index=181, line=8, column=79, role=Read, code=Ordinary}
+uses	40	{name="t", index=183, line=8, column=91, role=Read, code=Ordinary}
+uses	41	{name="indexOfFrom", index=192, line=8, column=112, role=Read, code=Ordinary}
+uses	42	{name="t", index=194, line=8, column=124, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -58,19 +58,19 @@ loops	0
 bodies	0
 loop_bodies	0
 sites	13
-sites	0	{index=12, kind=Called("indexOf")}
-sites	1	{index=19, kind=Called("indexOf")}
-sites	2	{index=26, kind=Called("indexOf")}
-sites	3	{index=33, kind=Called("indexOf")}
-sites	4	{index=40, kind=Called("indexOf")}
-sites	5	{index=47, kind=Called("indexOf")}
-sites	6	{index=86, kind=Called("indexOf")}
+sites	0	{index=12, kind=Called("index_of")}
+sites	1	{index=19, kind=Called("index_of")}
+sites	2	{index=26, kind=Called("index_of")}
+sites	3	{index=33, kind=Called("index_of")}
+sites	4	{index=40, kind=Called("index_of")}
+sites	5	{index=47, kind=Called("index_of")}
+sites	6	{index=86, kind=Called("index_of")}
 sites	7	{index=116, kind=Called("includes")}
 sites	8	{index=123, kind=Called("includes")}
 sites	9	{index=130, kind=Called("includes")}
-sites	10	{index=137, kind=Called("indexOf")}
+sites	10	{index=137, kind=Called("index_of")}
 sites	11	{index=167, kind=Called("includes")}
-sites	12	{index=174, kind=Called("indexOf")}
+sites	12	{index=174, kind=Called("index_of")}
 cost_claims	0
 loop_claims	0
 sizes	0

@@ -25,8 +25,8 @@ function main() {
     s = s + String.fromCharCode(97 + (i % 26));
     if (i % 50 === 0) {
       seen[s] = i;
-      counts.set(s.length, s.charCodeAt(i));
-      print_line(`${i} ${s.length} ${s[0]} ${s[i]} ${s.indexOf("z")}`);
+      counts.set(s.length, s.char_code_at(i));
+      print_line(`${i} ${s.length} ${s[0]} ${s[i]} ${s.index_of("z")}`);
     }
   }
   s += 7;
@@ -45,7 +45,7 @@ function main() {
   const g = grown("ab", 3000);
   print_line(`${g.length} ${g.slice(0, 6)} ${g.slice(-4, g.length)}`);
   let sum = 0;
-  for (let i = 0; i < g.length; ++i) sum = (sum + g.charCodeAt(i) * (i % 7)) % 1000003;
+  for (let i = 0; i < g.length; ++i) sum = (sum + g.char_code_at(i) * (i % 7)) % 1000003;
   print_line(`${sum}`);
 }
 

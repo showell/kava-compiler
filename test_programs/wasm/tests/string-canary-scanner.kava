@@ -17,10 +17,10 @@ let longest_at: i32 = 0;
 let longest: i32 = 0;
 let i: i32 = 0;
 while (i < text.length) {
-  const c = text.charCodeAt(i);
+  const c = text.char_code_at(i);
   if ((c >= 97 && c <= 122) || (c >= 65 && c <= 90) || c === 95) {
     const start: i32 = i;
-    while (i < text.length && ((text.charCodeAt(i) >= 97 && text.charCodeAt(i) <= 122) || (text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) || text.charCodeAt(i) === 95)) ++i;
+    while (i < text.length && ((text.char_code_at(i) >= 97 && text.char_code_at(i) <= 122) || (text.char_code_at(i) >= 48 && text.char_code_at(i) <= 57) || text.char_code_at(i) === 95)) ++i;
     ++words;
     if (i - start > longest) {
       longest = i - start;
@@ -28,8 +28,8 @@ while (i < text.length) {
     }
   } else if (c >= 48 && c <= 57) {
     let value = 0;
-    while (i < text.length && text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) {
-      value = value * 10 + (text.charCodeAt(i) - 48);
+    while (i < text.length && text.char_code_at(i) >= 48 && text.char_code_at(i) <= 57) {
+      value = value * 10 + (text.char_code_at(i) - 48);
       ++i;
     }
     ++numbers;
@@ -42,4 +42,4 @@ while (i < text.length) {
   }
 }
 print_line(`${text.length} units: ${words} words, ${numbers} numbers summing to ${total}, ${spaces} spaces, ${marks} marks, ${lines} lines`);
-print_line(`longest word: ${longest} units at ${longest_at}, its first unit ${text.charCodeAt(longest_at)}; "items" at ${sample.indexOf("items")}, in the sample ${sample.includes("items")}`);
+print_line(`longest word: ${longest} units at ${longest_at}, its first unit ${text.char_code_at(longest_at)}; "items" at ${sample.index_of("items")}, in the sample ${sample.includes("items")}`);

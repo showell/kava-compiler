@@ -4,7 +4,7 @@
 // Its near miss, a literal default there, is shapes.kava's unnamed_default.
 function heads(grid         )                               {
   let t      = 0;
-  for (const [[] = grid.indexOf(null)] of grid) t += 1;
+  for (const [[] = grid.index_of(null)] of grid) t += 1;
   return t;
 }
 

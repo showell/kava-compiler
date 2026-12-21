@@ -1,21 +1,21 @@
 kava-reader 1
 file	"map-unknown-method.kava"
 strip_edits	1
-strip_edits	0	{start=346, end=364, text=""}
+strip_edits	0	{start=348, end=366, text=""}
 checked_edits	2
-checked_edits	0	{start=346, end=364, text=""}
-checked_edits	1	{start=377, end=377, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i32> failed (map-unknown-method.kava, line 3)\");"}
+checked_edits	0	{start=348, end=366, text=""}
+checked_edits	1	{start=379, end=379, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type m: Map<string, i32> failed (map-unknown-method.kava, line 3)\");"}
 body_wraps	0
 uses	9
 uses	0	{name="m", index=1, line=3, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Map", index=11, line=3, column=33, role=Read, code=Ordinary}
 uses	2	{name="m", index=15, line=4, column=1, role=Read, code=Ordinary}
-uses	3	{name="forEach", index=17, line=4, column=3, role=Field, code=Ordinary}
-uses	4	{name="v", index=20, line=4, column=12, role=Bound, code=Ordinary}
-uses	5	{name="k", index=22, line=4, column=15, role=Bound, code=Ordinary}
-uses	6	{name="print_line", index=25, line=4, column=21, role=Read, code=Ordinary}
-uses	7	{name="k", index=28, line=4, column=35, role=Read, code=Ordinary}
-uses	8	{name="v", index=30, line=4, column=40, role=Read, code=Ordinary}
+uses	3	{name="for_each", index=17, line=4, column=3, role=Field, code=Ordinary}
+uses	4	{name="v", index=20, line=4, column=13, role=Bound, code=Ordinary}
+uses	5	{name="k", index=22, line=4, column=16, role=Bound, code=Ordinary}
+uses	6	{name="print_line", index=25, line=4, column=22, role=Read, code=Ordinary}
+uses	7	{name="k", index=28, line=4, column=36, role=Read, code=Ordinary}
+uses	8	{name="v", index=30, line=4, column=41, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
@@ -25,7 +25,7 @@ bodies	1
 bodies	0	{first=25, past=33}
 loop_bodies	0
 sites	1
-sites	0	{index=17, kind=Called("forEach")}
+sites	0	{index=17, kind=Called("for_each")}
 cost_claims	0
 loop_claims	0
 sizes	0

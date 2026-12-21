@@ -28,7 +28,7 @@ n	15	1	Name
 a	16	1	xs
 a	16	2	Local	0	0
 a	16	3	4	3
-a	15	2	forEach
+a	15	2	for_each
 a	15	3	4	5
 n	14	2	Single
 n	17	1	Function
@@ -41,7 +41,7 @@ n	21	1	Leaf
 n	22	1	ToName
 a	23	1	args
 a	23	2	Local	0	0
-a	23	3	4	18
+a	23	3	4	19
 a	19	names	args
 n	19	statements	Expression
 n	24	1	Assign
@@ -63,8 +63,8 @@ a	30	2	Integer
 a	25	4	5	5
 a	19	capture	CapturesNothing
 a	19	form	Ordinary
-a	19	at	4	14
-a	14	3	4	13
+a	19	at	4	15
+a	14	3	4	14
 n	3	statements	Return
 n	31	1	Member
 n	32	1	Name

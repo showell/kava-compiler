@@ -18,8 +18,8 @@ function ways(i) {
     ("xxacct-" + i + "yy").slice(2, 2 + n.length),
     ("acct-" + i + "zz").substring(0, n.length),
     ["acct", String(i)].join("-"),
-    ("ACCT-" + i).toLowerCase(),
-    ("acct-" + i).toUpperCase().toLowerCase(),
+    ("ACCT-" + i).to_lower_case(),
+    ("acct-" + i).to_upper_case().to_lower_case(),
     ("bcct-" + i).replace("b", "a"),
     ("acct-" + i + ",rest").split(",")[0],
     `acct-${i}`,
@@ -96,8 +96,8 @@ print_line(`${Object.keys(counts).length} ${total} ${counts["36"]} ${counts[Stri
 // Repeats and pads of the same bytes.
 const pads = new Set();
 pads.add("ab".repeat(5));
-pads.add("7".padStart(12, "0"));
-print_line(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pads.has("000000000007")} ${pads.has(String(7).padStart(12, "0"))} ${pads.size}`);
+pads.add("7".pad_start(12, "0"));
+print_line(`${pads.has("ababababab")} ${pads.has("abab" + "abab" + "ab")} ${pads.has("000000000007")} ${pads.has(String(7).pad_start(12, "0"))} ${pads.size}`);
 
 // Keys built as the program runs against keys the program writes, whose
 // hashes are worked out before it runs (ObjectTable's `key_hash`): each

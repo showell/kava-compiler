@@ -1,7 +1,7 @@
 let is_self_giving_method method_name : bool =
   match method_name with
-  | "slice" | "substring" | "trim" | "trimStart" | "trimEnd" | "concat" | "padStart" | "padEnd" | "replace" | "replaceAll" | "repeat"
-  | "toString" | "valueOf" | "toUpperCase" | "toLowerCase" | "split" | "at" ->
+  | "slice" | "substring" | "trim" | "trim_start" | "trim_end" | "concat" | "pad_start" | "pad_end" | "replace" | "replace_all" | "repeat"
+  | "to_string" | "valueOf" | "to_upper_case" | "to_lower_case" | "split" | "at" ->
     true
   | _ -> false
 

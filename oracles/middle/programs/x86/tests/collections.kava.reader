@@ -116,31 +116,31 @@ uses	108	{name="word", index=469, line=35, column=17, role=Read, code=Ordinary}
 uses	109	{name="n", index=471, line=35, column=25, role=Read, code=Ordinary}
 uses	110	{name="seen", index=477, line=37, column=7, role=Bound, code=Ordinary}
 uses	111	{name="counts", index=482, line=38, column=1, role=Read, code=Ordinary}
-uses	112	{name="forEach", index=484, line=38, column=8, role=Field, code=Ordinary}
-uses	113	{name="n", index=487, line=38, column=17, role=Bound, code=Ordinary}
-uses	114	{name="word", index=489, line=38, column=20, role=Bound, code=Ordinary}
-uses	115	{name="map", index=491, line=38, column=26, role=Bound, code=Ordinary}
-uses	116	{name="seen", index=494, line=38, column=34, role=Read, code=Ordinary}
-uses	117	{name="push", index=496, line=38, column=39, role=Field, code=Ordinary}
-uses	118	{name="word", index=499, line=38, column=47, role=Read, code=Ordinary}
-uses	119	{name="n", index=501, line=38, column=55, role=Read, code=Ordinary}
-uses	120	{name="map", index=503, line=38, column=60, role=Read, code=Ordinary}
-uses	121	{name="counts", index=505, line=38, column=68, role=Read, code=Ordinary}
+uses	112	{name="for_each", index=484, line=38, column=8, role=Field, code=Ordinary}
+uses	113	{name="n", index=487, line=38, column=18, role=Bound, code=Ordinary}
+uses	114	{name="word", index=489, line=38, column=21, role=Bound, code=Ordinary}
+uses	115	{name="map", index=491, line=38, column=27, role=Bound, code=Ordinary}
+uses	116	{name="seen", index=494, line=38, column=35, role=Read, code=Ordinary}
+uses	117	{name="push", index=496, line=38, column=40, role=Field, code=Ordinary}
+uses	118	{name="word", index=499, line=38, column=48, role=Read, code=Ordinary}
+uses	119	{name="n", index=501, line=38, column=56, role=Read, code=Ordinary}
+uses	120	{name="map", index=503, line=38, column=61, role=Read, code=Ordinary}
+uses	121	{name="counts", index=505, line=38, column=69, role=Read, code=Ordinary}
 uses	122	{name="print_line", index=510, line=39, column=1, role=Read, code=Ordinary}
 uses	123	{name="seen", index=513, line=39, column=15, role=Read, code=Ordinary}
 uses	124	{name="join", index=515, line=39, column=20, role=Field, code=Ordinary}
 uses	125	{name="setSeen", index=523, line=40, column=7, role=Bound, code=Ordinary}
 uses	126	{name="Set", index=529, line=41, column=5, role=Read, code=Ordinary}
-uses	127	{name="forEach", index=538, line=41, column=21, role=Field, code=Ordinary}
-uses	128	{name="v", index=541, line=41, column=30, role=Bound, code=Ordinary}
-uses	129	{name="k", index=543, line=41, column=33, role=Bound, code=Ordinary}
-uses	130	{name="set", index=545, line=41, column=36, role=Bound, code=Ordinary}
-uses	131	{name="setSeen", index=548, line=41, column=44, role=Read, code=Ordinary}
-uses	132	{name="push", index=550, line=41, column=52, role=Field, code=Ordinary}
-uses	133	{name="v", index=552, line=41, column=57, role=Read, code=Ordinary}
-uses	134	{name="k", index=554, line=41, column=61, role=Read, code=Ordinary}
-uses	135	{name="set", index=556, line=41, column=65, role=Read, code=Ordinary}
-uses	136	{name="size", index=558, line=41, column=69, role=Field, code=Ordinary}
+uses	127	{name="for_each", index=538, line=41, column=21, role=Field, code=Ordinary}
+uses	128	{name="v", index=541, line=41, column=31, role=Bound, code=Ordinary}
+uses	129	{name="k", index=543, line=41, column=34, role=Bound, code=Ordinary}
+uses	130	{name="set", index=545, line=41, column=37, role=Bound, code=Ordinary}
+uses	131	{name="setSeen", index=548, line=41, column=45, role=Read, code=Ordinary}
+uses	132	{name="push", index=550, line=41, column=53, role=Field, code=Ordinary}
+uses	133	{name="v", index=552, line=41, column=58, role=Read, code=Ordinary}
+uses	134	{name="k", index=554, line=41, column=62, role=Read, code=Ordinary}
+uses	135	{name="set", index=556, line=41, column=66, role=Read, code=Ordinary}
+uses	136	{name="size", index=558, line=41, column=70, role=Field, code=Ordinary}
 uses	137	{name="print_line", index=562, line=42, column=1, role=Read, code=Ordinary}
 uses	138	{name="setSeen", index=565, line=42, column=15, role=Read, code=Ordinary}
 uses	139	{name="live", index=570, line=44, column=7, role=Bound, code=Ordinary}
@@ -389,10 +389,10 @@ sites	32	{index=384, kind=Spread}
 sites	33	{index=427, kind=Called("split")}
 sites	34	{index=435, kind=Called("set")}
 sites	35	{index=442, kind=Called("get")}
-sites	36	{index=484, kind=Called("forEach")}
+sites	36	{index=484, kind=Called("for_each")}
 sites	37	{index=496, kind=Called("push")}
 sites	38	{index=515, kind=Called("join")}
-sites	39	{index=538, kind=Called("forEach")}
+sites	39	{index=538, kind=Called("for_each")}
 sites	40	{index=550, kind=Called("push")}
 sites	41	{index=616, kind=Called("delete")}
 sites	42	{index=623, kind=Called("set")}

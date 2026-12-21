@@ -6,7 +6,7 @@ let of_method (key : string) : write option =
   match key with
   | "push" | "unshift" | "splice" | "set" | "add" -> Some { grows = Always; stores_arguments = true }
   | "fill" -> Some { grows = Never; stores_arguments = true }
-  | "join" | "slice" | "sort" | "lastIndexOf" | "indexOf" | "includes" | "get" | "has" | "delete" -> Some { grows = Never; stores_arguments = false }
+  | "join" | "slice" | "sort" | "last_index_of" | "index_of" | "includes" | "get" | "has" | "delete" -> Some { grows = Never; stores_arguments = false }
   | key when Option.is_some (Builtin_table.text_method_named key) -> Some { grows = Never; stores_arguments = false }
   | _ -> None
 

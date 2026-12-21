@@ -13,19 +13,19 @@ let same = 0;
 let codes = 0;
 for (let i = 0; i < all.length; ++i) {
   const a = all[i];
-  const b = all.charAt(i);
+  const b = all.char_at(i);
   const c = all.slice(i, i + 1);
   const d = all.substring(i, i + 1);
   const e = String.fromCharCode(i);
   if (a === b && b === c && c === d && d === e && a.length === 1) ++same;
-  codes += a.charCodeAt(0) + b.charCodeAt(0);
+  codes += a.char_code_at(0) + b.char_code_at(0);
 }
 print_line(`${same} ${codes}`);
 
 let walked = 0;
 let count = 0;
 for (const ch of all) {
-  walked += ch.charCodeAt(0);
+  walked += ch.char_code_at(0);
   count += ch.length;
 }
 print_line(`${walked} ${count}`);
@@ -72,4 +72,4 @@ print_line(`${counts.get("3")} ${counts.get(all[57])} ${counts.size}`);
 
 // Printed as node prints them, quoted and escaped inside an array.
 print_line(`${[all[0], all[9], all[10], all[39], all[34], all[92], all[127], all[65]]}`);
-print_line(`${all[200]} ${all.charAt(200) === ""}`);
+print_line(`${all[200]} ${all.char_at(200) === ""}`);

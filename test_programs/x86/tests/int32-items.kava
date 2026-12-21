@@ -35,7 +35,7 @@ print_line(`${s.reverse()} ${s.sort((x, y) => x - y)} ${[3, 1, 2].sort((x, y) =>
 
 // Escapes to generic code: printing, join, searches, spreads, Maps, Sets.
 const t = [3, 1, 4, 1, 5, 9, 2, 6];
-print_line(`${t.join("-")} ${String(t)} ${t} ${t.indexOf(5)} ${t.includes(9)} ${t.lastIndexOf(1)}`);
+print_line(`${t.join("-")} ${String(t)} ${t} ${t.index_of(5)} ${t.includes(9)} ${t.last_index_of(1)}`);
 const copied = [...t];
 let most = copied[0];
 let least = copied[0];
@@ -54,7 +54,7 @@ const fourth = spread["3"];
 const [p, q, ...rest] = t;
 print_line(`${first} ${fourth} ${p} ${q} ${rest}`);
 print_line(`${t.map((x) => x * 2)} ${t.filter((x) => x > 2)} ${t.reduce((x, y) => x + y, 0)}`);
-print_line(`${t.find((x) => x > 4)} ${t.findIndex((x) => x > 4)} ${t.some((x) => x > 8)} ${t.every((x) => x > 0)}`);
+print_line(`${t.find((x) => x > 4)} ${t.find_index((x) => x > 4)} ${t.some((x) => x > 8)} ${t.every((x) => x > 0)}`);
 print_line(`${Array.from(t, (x) => x + 1)} ${Array.of(1, 2)} ${t.slice(2, 4)} ${[...t.keys()]} ${[...t.entries()][1]}`);
 
 // Widened in place: to a fraction, to -0, past 32 bits, to NaN, to a string,
@@ -66,7 +66,7 @@ const widen = (v) => {
   return [w, w[0] + w[2], w[1]];
 };
 const halves = widen(2.5);
-print_line(`${halves[0].length} ${halves[1]} ${halves[2] * 4} ${halves[0][3]} ${halves[0].indexOf(2.5)}`);
+print_line(`${halves[0].length} ${halves[1]} ${halves[2] * 4} ${halves[0][3]} ${halves[0].index_of(2.5)}`);
 print_line(`${widen(-0)} ${widen(2147483648)} ${widen(-2147483649)} ${widen(NaN)}`);
 print_line(`${widen("s")} ${widen(undefined)} ${widen({ k: 1 })} ${widen(null)} ${widen(true)}`);
 print_line(`${1 / widen(-0)[2]} ${1 / widen(0)[2]}`);

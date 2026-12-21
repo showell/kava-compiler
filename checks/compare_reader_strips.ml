@@ -40,7 +40,8 @@ let middle_refusal ~file text =
     | Ok _ -> Ok None
   with e -> Error (Printexc.to_string e)
 
-let later_edit_calls = Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) [ ".take(" ]
+let later_edit_calls =
+  Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: Middle.Builtin_spellings.renamed_methods)
 
 let conversions_erased text =
   let names = [ "toI32("; "toI64("; "toNumber(" ] in

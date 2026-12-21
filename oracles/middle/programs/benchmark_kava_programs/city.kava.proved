@@ -9,14 +9,14 @@ trap	5	32	37	Overflow	i32
 trap	6	32	43	Remainder	i32
 trap	7	33	23	Remainder	i64
 trap	8	42	58	Overflow	i32
-trap	9	42	84	Text_read	-
+trap	9	42	86	Text_read	-
 trap	10	42	65	Kept	i32
 trap	11	42	63	Overflow	i32
-trap	12	42	90	Remainder	i32
+trap	12	42	92	Remainder	i32
 trap	13	62	35	Overflow	i32
-trap	14	62	65	Text_read	-
+trap	14	62	67	Text_read	-
 trap	15	62	43	Kept	i32
-trap	16	62	70	Overflow	i32
+trap	16	62	72	Overflow	i32
 trap	17	62	40	Overflow	i32
 trap	18	68	37	Overflow	i32
 trap	19	69	15	Overflow	i64
@@ -145,7 +145,7 @@ trap	141	424	47	Stepped(Increment)	i32
 trap	142	426	33	Remainder	i64
 trap	143	426	26	Indexed	-
 trap	144	426	60	Indexed	-
-trap	145	426	101	Indexed	-
+trap	145	426	103	Indexed	-
 trap	146	434	52	Missing	-
 trap	147	434	64	Overflow	i32
 trap	148	439	56	Overflow	i32
@@ -155,7 +155,7 @@ trap	151	442	112	Indexed	-
 trap	152	448	58	Stepped(Increment)	i64
 trap	153	448	92	Indexed	-
 trap	154	448	114	Indexed	-
-trap	155	450	93	Overflow	i32
+trap	155	450	95	Overflow	i32
 trap	156	455	40	Stepped(Increment)	i32
 trap	157	468	42	Stepped(Increment)	i32
 trap	158	469	35	Overflow	i32
@@ -381,8 +381,8 @@ expression	20	42	53	Member	i32
 expression	21	42	58	Binary	i32
 expression	22	42	63	Binary	i32
 expression	23	42	70	Call	i32
-expression	24	42	84	Call	i32
-expression	25	42	90	Binary	i32
+expression	24	42	86	Call	i32
+expression	25	42	92	Binary	i32
 expression	26	46	25	ArrayLit	Items(string)
 expression	27	47	24	ArrayLit	Items(string)
 expression	28	48	29	ArrayLit	Items(string)
@@ -393,8 +393,8 @@ expression	32	57	25	ArrayLit	Items(string)
 expression	33	62	35	Binary	i32
 expression	34	62	40	Binary	i32
 expression	35	62	48	Call	i32
-expression	36	62	65	Call	i32
-expression	37	62	70	Binary	i32
+expression	36	62	67	Call	i32
+expression	37	62	72	Binary	i32
 expression	38	67	8	Member	string
 expression	39	67	18	Binary	boolean
 expression	40	67	23	Member	string
@@ -800,7 +800,7 @@ expression	439	412	57	Step	i32
 expression	440	415	48	Index	boolean
 expression	441	415	57	Member	i32
 expression	442	415	66	Step	i32
-expression	443	416	38	Call	i64
+expression	443	416	40	Call	i64
 expression	444	417	23	ArrayLit	Items(string)
 expression	445	417	30	Call	string
 expression	446	417	50	Call	string
@@ -819,12 +819,12 @@ expression	458	426	33	Binary	i64
 expression	459	426	39	Member	i64
 expression	460	426	60	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
 expression	461	426	66	Member	string
-expression	462	426	83	Call	string
-expression	463	426	101	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	464	426	107	Member	string
+expression	462	426	85	Call	string
+expression	463	426	103	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	464	426	109	Member	string
 expression	465	430	37	Call	Items(string)
-expression	466	431	31	Call	string
-expression	467	432	53	Call	string
+expression	466	431	33	Call	string
+expression	467	432	54	Call	string
 expression	468	433	14	Binary	boolean
 expression	469	434	15	Call	Keyed(string, i32)
 expression	470	434	33	Call	boolean
@@ -874,10 +874,10 @@ expression	513	448	95	Member	string
 expression	514	448	114	Index	Record([("word", string), ("count", i32)])
 expression	515	448	117	Member	i32
 expression	516	449	37	Call	string
-expression	517	450	37	Call	string
-expression	518	450	65	Call	string
-expression	519	450	87	Call	i32
-expression	520	450	93	Binary	i32
+expression	517	450	38	Call	string
+expression	518	450	66	Call	string
+expression	519	450	89	Call	i32
+expression	520	450	95	Binary	i32
 expression	521	455	33	Binary	boolean
 expression	522	455	40	Step	i32
 expression	523	455	68	ArrayLit	Items(string)

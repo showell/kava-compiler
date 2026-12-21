@@ -56,9 +56,9 @@ uses	48	{name="i", index=160, line=7, column=50, role=Read, code=Ordinary}
 uses	49	{name="total", index=168, line=8, column=5, role=Bound, code=Ordinary}
 uses	50	{name="seen", index=173, line=9, column=7, role=Bound, code=Ordinary}
 uses	51	{name="xs", index=178, line=10, column=1, role=Read, code=Ordinary}
-uses	52	{name="forEach", index=180, line=10, column=4, role=Field, code=Ordinary}
-uses	53	{name="x", index=183, line=10, column=13, role=Bound, code=Ordinary}
-uses	54	{name="i", index=185, line=10, column=16, role=Bound, code=Ordinary}
+uses	52	{name="for_each", index=180, line=10, column=4, role=Field, code=Ordinary}
+uses	53	{name="x", index=183, line=10, column=14, role=Bound, code=Ordinary}
+uses	54	{name="i", index=185, line=10, column=17, role=Bound, code=Ordinary}
 uses	55	{name="total", index=189, line=11, column=3, role=Updated, code=Ordinary}
 uses	56	{name="x", index=191, line=11, column=12, role=Read, code=Ordinary}
 uses	57	{name="seen", index=193, line=12, column=3, role=Read, code=Ordinary}
@@ -68,7 +68,7 @@ uses	60	{name="print_line", index=203, line=14, column=1, role=Read, code=Ordina
 uses	61	{name="total", index=206, line=14, column=15, role=Read, code=Ordinary}
 uses	62	{name="seen", index=208, line=14, column=24, role=Read, code=Ordinary}
 uses	63	{name="xs", index=210, line=14, column=32, role=Read, code=Ordinary}
-uses	64	{name="forEach", index=212, line=14, column=35, role=Field, code=Ordinary}
+uses	64	{name="for_each", index=212, line=14, column=35, role=Field, code=Ordinary}
 uses	65	{name="print_line", index=222, line=15, column=1, role=Read, code=Ordinary}
 uses	66	{name="xs", index=225, line=15, column=15, role=Read, code=Ordinary}
 uses	67	{name="join", index=227, line=15, column=18, role=Field, code=Ordinary}
@@ -99,10 +99,10 @@ uses	91	{name="words", index=339, line=18, column=15, role=Read, code=Ordinary}
 uses	92	{name="map", index=341, line=18, column=21, role=Field, code=Ordinary}
 uses	93	{name="w", index=344, line=18, column=26, role=Bound, code=Ordinary}
 uses	94	{name="w", index=347, line=18, column=32, role=Read, code=Ordinary}
-uses	95	{name="charAt", index=349, line=18, column=34, role=Field, code=Ordinary}
-uses	96	{name="join", index=355, line=18, column=45, role=Field, code=Ordinary}
-uses	97	{name="charAt", index=362, line=18, column=63, role=Field, code=Ordinary}
-uses	98	{name="charAt", index=369, line=18, column=82, role=Field, code=Ordinary}
+uses	95	{name="char_at", index=349, line=18, column=34, role=Field, code=Ordinary}
+uses	96	{name="join", index=355, line=18, column=46, role=Field, code=Ordinary}
+uses	97	{name="char_at", index=362, line=18, column=64, role=Field, code=Ordinary}
+uses	98	{name="char_at", index=369, line=18, column=84, role=Field, code=Ordinary}
 uses	99	{name="square", index=379, line=19, column=10, role=Bound, code=Ordinary}
 uses	100	{name="n", index=381, line=19, column=17, role=Bound, code=Ordinary}
 uses	101	{name="n", index=385, line=20, column=10, role=Read, code=Ordinary}
@@ -161,10 +161,10 @@ sites	4	{index=92, kind=Called("filter")}
 sites	5	{index=107, kind=Called("reduce")}
 sites	6	{index=124, kind=Called("reduce")}
 sites	7	{index=146, kind=Called("reduce")}
-sites	8	{index=180, kind=Called("forEach")}
+sites	8	{index=180, kind=Called("for_each")}
 sites	9	{index=189, kind=Grown("total")}
 sites	10	{index=195, kind=Called("push")}
-sites	11	{index=212, kind=Called("forEach")}
+sites	11	{index=212, kind=Called("for_each")}
 sites	12	{index=227, kind=Called("join")}
 sites	13	{index=234, kind=Called("join")}
 sites	14	{index=242, kind=Called("join")}
@@ -176,10 +176,10 @@ sites	19	{index=294, kind=Called("slice")}
 sites	20	{index=306, kind=Called("slice")}
 sites	21	{index=316, kind=Called("slice")}
 sites	22	{index=341, kind=Called("map")}
-sites	23	{index=349, kind=Called("charAt")}
+sites	23	{index=349, kind=Called("char_at")}
 sites	24	{index=355, kind=Called("join")}
-sites	25	{index=362, kind=Called("charAt")}
-sites	26	{index=369, kind=Called("charAt")}
+sites	25	{index=362, kind=Called("char_at")}
+sites	26	{index=369, kind=Called("char_at")}
 sites	27	{index=395, kind=Called("map")}
 sites	28	{index=412, kind=Called("map")}
 sites	29	{index=430, kind=Called("map")}

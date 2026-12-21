@@ -12,23 +12,23 @@ const t: string = "aé€😀z€";
 let walked: string = "";
 let euros: i32 = 0;
 for (let i: i32 = 0; i < t.length; ++i) {
-  const unit: i32 = t.charCodeAt(i);
+  const unit: i32 = t.char_code_at(i);
   const half: boolean = unit >= 55296 && unit <= 57343;
-  const same: boolean = half || (t[i] === t.charAt(i) && t.at(i) === t[i] && t.at(i - t.length) === t[i]);
-  walked = walked + `${i}:${same} ${t.charCodeAt(i)} ${t.codePointAt(i)}|`;
+  const same: boolean = half || (t[i] === t.char_at(i) && t.at(i) === t[i] && t.at(i - t.length) === t[i]);
+  walked = walked + `${i}:${same} ${t.char_code_at(i)} ${t.code_point_at(i)}|`;
   if (!half && t[i] === "€") ++euros;
 }
 print_line(walked);
-print_line(`${t.length} ${euros} ${t.charAt(0)}${t[1]}${t.at(2)}${t.at(-1)}${t.at(-2)}${t.charAt(t.length - 2)}`);
-print_line(`${t.indexOf("€")} ${t.lastIndexOf("€")} ${t.lastIndexOf("a")} ${t.lastIndexOf("q")} ${t.lastIndexOf("")} ${t.indexOf("😀z")}`);
-print_line(`${t.includes("é€")} ${t.includes("€a")} ${t.startsWith("aé")} ${t.startsWith("é")} ${t.startsWith("")} ${t.startsWith(t)} ${t.startsWith(t + "x")}`);
-print_line(`${t.endsWith("z€")} ${t.endsWith("😀")} ${t.endsWith("")} ${t.endsWith(t)} ${t.endsWith("x" + t)} ${"".endsWith("")} ${"".startsWith("a")}`);
+print_line(`${t.length} ${euros} ${t.char_at(0)}${t[1]}${t.at(2)}${t.at(-1)}${t.at(-2)}${t.char_at(t.length - 2)}`);
+print_line(`${t.index_of("€")} ${t.last_index_of("€")} ${t.last_index_of("a")} ${t.last_index_of("q")} ${t.last_index_of("")} ${t.index_of("😀z")}`);
+print_line(`${t.includes("é€")} ${t.includes("€a")} ${t.starts_with("aé")} ${t.starts_with("é")} ${t.starts_with("")} ${t.starts_with(t)} ${t.starts_with(t + "x")}`);
+print_line(`${t.ends_with("z€")} ${t.ends_with("😀")} ${t.ends_with("")} ${t.ends_with(t)} ${t.ends_with("x" + t)} ${"".ends_with("")} ${"".starts_with("a")}`);
 let found: string = "";
 for (const sought of ["a", "€", "😀", "z€", "", "zz"]) {
-  found = found + `[${t.indexOf(sought)} ${t.lastIndexOf(sought)} ${t.includes(sought)} ${t.startsWith(sought)} ${t.endsWith(sought)}]`;
+  found = found + `[${t.index_of(sought)} ${t.last_index_of(sought)} ${t.includes(sought)} ${t.starts_with(sought)} ${t.ends_with(sought)}]`;
 }
 print_line(found);
 const cut: number = 1.5;
 const behind: number = -0.5;
 const nan: number = Math.sqrt(-1);
-print_line(`${t.charAt(cut)} ${t.at(-cut)} ${t.at(behind)} ${t.charAt(nan)} ${t.at(nan)} ${t.codePointAt(cut)} ${"😀".codePointAt(behind)} ${t.codePointAt(nan)}`);
+print_line(`${t.char_at(cut)} ${t.at(-cut)} ${t.at(behind)} ${t.char_at(nan)} ${t.at(nan)} ${t.code_point_at(cut)} ${"😀".code_point_at(behind)} ${t.code_point_at(nan)}`);

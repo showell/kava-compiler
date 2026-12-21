@@ -433,7 +433,7 @@ oracles/middle/programs/kava/tests/refused/cost-comparator-walk-message.kava	str
 oracles/middle/programs/kava/tests/refused/cost-concat-argument.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-constant-claim.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-constant-loop.kava	strip text
-oracles/middle/programs/kava/tests/refused/cost-constant-receivers.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-constant-receivers.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-constant-sized.kava	the reader's refusal
 oracles/middle/programs/kava/tests/refused/cost-countdown-stepped-up.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-countdown.kava	strip text but for lines calling a later layer's edits
@@ -585,7 +585,7 @@ oracles/middle/programs/kava/tests/refused/cost-traced-literal-product.kava	stri
 oracles/middle/programs/kava/tests/refused/cost-traced-literal-unnamed.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-traced-square-bound.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-two-sizes.kava	the reader's refusal
-oracles/middle/programs/kava/tests/refused/cost-unclaimed-callee.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unclaimed-callee.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-deep.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-unclaimed-helper-unnamed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-unknown-class.kava	the reader's refusal
@@ -593,7 +593,7 @@ oracles/middle/programs/kava/tests/refused/cost-unknown-receiver.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-unnamed-bound.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-unnamed-size.kava	strip text
 oracles/middle/programs/kava/tests/refused/cost-unpriced-helper.kava	strip text
-oracles/middle/programs/kava/tests/refused/cost-unpriced-method.kava	strip text
+oracles/middle/programs/kava/tests/refused/cost-unpriced-method.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-value-call-element.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-value-call-lookup.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/refused/cost-while.kava	strip text but for lines calling a later layer's edits

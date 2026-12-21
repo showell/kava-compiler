@@ -53,7 +53,7 @@ uses	31	{name="print_line", index=126, line=10, column=3, role=Read, code=Ordina
 uses	32	{name="s", index=129, line=10, column=17, role=Read, code=Ordinary}
 uses	33	{name="includes", index=131, line=10, column=19, role=Field, code=Ordinary}
 uses	34	{name="s", index=136, line=10, column=36, role=Read, code=Ordinary}
-uses	35	{name="indexOf", index=138, line=10, column=38, role=Field, code=Ordinary}
+uses	35	{name="index_of", index=138, line=10, column=38, role=Field, code=Ordinary}
 uses	36	{name="print_untyped", index=145, line=11, column=3, role=Read, code=Ordinary}
 uses	37	{name="xs", index=147, line=11, column=17, role=Read, code=Ordinary}
 uses	38	{name="b", index=149, line=11, column=20, role=Read, code=Ordinary}
@@ -103,7 +103,7 @@ loop_bodies	0
 sites	11
 sites	0	{index=117, kind=Called("floor")}
 sites	1	{index=131, kind=Called("includes")}
-sites	2	{index=138, kind=Called("indexOf")}
+sites	2	{index=138, kind=Called("index_of")}
 sites	3	{index=163, kind=Called("join")}
 sites	4	{index=170, kind=Called("slice")}
 sites	5	{index=179, kind=Called("sort")}

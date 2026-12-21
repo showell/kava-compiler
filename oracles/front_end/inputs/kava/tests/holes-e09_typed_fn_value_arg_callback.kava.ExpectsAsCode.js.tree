@@ -39,7 +39,7 @@ n	21	1	Name
 a	22	1	hold
 a	22	2	Local	1	1
 a	22	3	4	3
-a	21	2	forEach
+a	21	2	for_each
 a	21	3	4	7
 n	20	2	Single
 n	23	1	Function
@@ -69,8 +69,8 @@ a	32	2	Integer
 a	28	4	5	5
 a	25	capture	CapturesNothing
 a	25	form	Ordinary
-a	25	at	4	16
-a	20	3	4	15
+a	25	at	4	17
+a	20	3	4	16
 a	17	capture	Captures
 a	17	form	Ordinary
 a	17	at	3	1

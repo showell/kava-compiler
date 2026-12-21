@@ -1,4 +1,4 @@
-// stops: x86: `replace` or `replaceAll` other than of a string by a string without `$`, or `replaceAll` of the empty string, is not compiled yet
+// stops: x86: `replace` or `replace_all` other than of a string by a string without `$`, or `replace_all` of the empty string, is not compiled yet
 // A `$&` in the replacement, which node reads as the match.
 print_line("before");
 print_line(`${"abc".replace("b", "$&$&")}`);

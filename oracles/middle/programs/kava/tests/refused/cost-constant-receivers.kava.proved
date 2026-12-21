@@ -8,14 +8,14 @@ binding	2	4	14	string
 binding	3	5	11	boolean
 expressions	10
 expression	0	3	26	ArrayLit	Items(string)
-expression	1	5	34	Call	i32
-expression	2	5	38	Binary	boolean
-expression	3	5	46	ArrayLit	Items(string)
-expression	4	5	65	Call	boolean
+expression	1	5	35	Call	i32
+expression	2	5	39	Binary	boolean
+expression	3	5	47	ArrayLit	Items(string)
+expression	4	5	66	Call	boolean
 expression	5	6	9	Unary	boolean
-expression	6	6	31	Call	i64
-expression	7	6	35	Binary	boolean
-expression	8	6	49	Call	i64
+expression	6	6	32	Call	i64
+expression	7	6	36	Binary	boolean
+expression	8	6	50	Call	i64
 expression	9	8	14	Member	i64
 signatures	1
 signature	0	2	1	"consonants"	Proved(i64)	[("xs", Proved(Items(string)))]

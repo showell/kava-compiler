@@ -182,3 +182,8 @@ let global_names (library : library) : string list =
   match library with Core -> core | Canvas -> Long_lists.append core canvas
 
 let is_print_line (callee : 'w source_expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false
+
+let js_spelling (name : string) : string =
+  match String.split_on_char '_' name with
+  | [] -> name
+  | first :: rest -> String.concat "" (first :: Long_lists.map String.capitalize_ascii rest)
