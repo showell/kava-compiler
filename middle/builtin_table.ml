@@ -191,7 +191,7 @@ let by_key =
     rows;
   table
 
-let called_rows = List.filter_map (fun r -> if r.usage = Constant then None else Some (r.row_owner, r.name)) rows
+let called_rows = List.filter_map (fun r -> match r.usage with Constant -> None | Called _ | Only_called _ | Unlisted -> Some (r.row_owner, r.name)) rows
 
 let cost_measure owner method_name : measure option = match Hashtbl.find_opt by_key (Method_of owner, method_name) with Some r -> r.measure | None -> None
 

@@ -66,9 +66,9 @@ let strip_edits tokens traps = Long_lists.concat_map (trap_edits tokens) traps
 
 let javascript_around name =
   match name with
-  | "print_line" -> [ "console.log("; ")" ]
-  | "range" -> [ "Array.from({ length: "; " }, (_, i) => i)" ]
-  | "index_of_starting_at" -> [ "("; ").indexOf("; ","; ")" ]
+  | "print_line" -> ("console.log(", [ ")" ])
+  | "range" -> ("Array.from({ length: ", [ " }, (_, i) => i)" ])
+  | "index_of_starting_at" -> ("(", [ ").indexOf("; ","; ")" ])
   | _ -> invalid_arg ("Typed_edits: the strip writes no JavaScript for the only-called " ^ name)
 
 let own_call_edits tokens calls =
@@ -82,7 +82,6 @@ let own_call_edits tokens calls =
         | comma :: commas, piece :: pieces -> Edits.replacement (token_span tokens comma) piece :: between commas pieces
         | _ -> invalid_arg ("Typed_edits: a call of " ^ callee ^ " whose arguments are not its parameters")
       in
-      match javascript_around callee with
-      | opening :: rest -> Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) opening :: between call.commas rest
-      | [] -> invalid_arg ("Typed_edits: " ^ callee ^ " has no JavaScript around it"))
+      let opening, rest = javascript_around callee in
+      Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) opening :: between call.commas rest)
     calls
