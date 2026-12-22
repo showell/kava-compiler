@@ -17,7 +17,7 @@ let defaults_held (facts : Bindings_facts.t) =
 let own_calls (facts : Bindings_facts.t) =
   List.filter_map
     (fun (site : builtin_call) -> match site.callee with
-      | Global_named name -> (match Builtin_table.written (Of_global name) with Only_called _ -> Some (name, site.callee_position) | As_value -> None)
+      | Global_named name when Builtin_table.is_only_called name -> Some (name, site.callee_position)
       | _ -> None)
     facts.builtin_calls
 
@@ -27,7 +27,7 @@ let calls_held (facts : Bindings_facts.t) calls =
   match List.find_opt (fun (_, (position : Lexer.source_position)) -> not (Hashtbl.mem called position.offset)) facts.called_only with
   | None -> Ok ()
   | Some (name, position) ->
-    refused Calls_only position (Printf.sprintf "calls: `%s` is kava's own builtin, written only as a call, `%s(...)`: call it where its answer is used" name name)
+    refused Calls_only position (Printf.sprintf "calls: `%s` is kava's own builtin, written only as a call, `%s(...)`: write the call where it is used, never the bare name" name name)
 
 let builtins_kept (facts : Bindings_facts.t) kinds =
   let replaced (member_write : member_write) =

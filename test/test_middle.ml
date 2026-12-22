@@ -1087,7 +1087,7 @@ let () =
   same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("builtins 1:11 " ^ math);
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
   same "`index_of_starting_at` used as a value is refused" (found_of_outcome "const f = index_of_starting_at;\nprint_line(`${f}`);\n")
-    "calls-only 1:11 calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: call it where its answer is used";
+    "calls-only 1:11 calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: write the call where it is used, never the bare name";
   same "near miss: called" (found_of_outcome "print_line(`${index_of_starting_at(\"ab\", \"b\", 0)}`);\n") "found";
   same "near miss: an object's own `index_of_starting_at` property" (found_of_outcome "const o = { index_of_starting_at: 1 };\nprint_line(`${o.index_of_starting_at}`);\n") "found";
   same "the search calls, by their callee's place"
@@ -1644,7 +1644,7 @@ let () =
   same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
-    "refused: calls: `print_line` is kava's own builtin, written only as a call, `print_line(...)`: call it where its answer is used";
+    "refused: calls: `print_line` is kava's own builtin, written only as a call, `print_line(...)`: write the call where it is used, never the bare name";
   same "near miss: an object's property named index_of_starting_at is left alone"
     (stripped "const o = { index_of_starting_at: (a, b) => a };\nprint_line(`${o.index_of_starting_at(1, 2)}`);\n")
     "const o = { index_of_starting_at: (a, b) => a };\nconsole.log(`${o.index_of_starting_at(1, 2)}`);\n";

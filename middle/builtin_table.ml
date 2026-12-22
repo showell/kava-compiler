@@ -248,6 +248,8 @@ let answer builtin = match row_found builtin with Some r -> r.answer | None -> N
 
 let written builtin = match row_found builtin with Some r -> r.written | None -> As_value
 
+let is_only_called name : bool = match written (Of_global name) with Only_called _ -> true | As_value -> false
+
 let method_names =
   List.sort_uniq compare (List.filter_map (fun r -> match r.row_owner with Method_of (Array | String | Map | Set) -> Some r.name | _ -> None) rows)
 

@@ -89,6 +89,8 @@ type written = As_value | Only_called of { strip_pieces : string list }
 
 val written : builtin -> written
 
+val is_only_called : string -> bool
+
 val method_names : string list
 val is_method_name : string -> bool
 val global_names : string list

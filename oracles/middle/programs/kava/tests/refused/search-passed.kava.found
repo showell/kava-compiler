@@ -1,2 +1,2 @@
 kava-found 1
-refused	calls-only	5	24	calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: call it where its answer is used
+refused	calls-only	5	24	calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: write the call where it is used, never the bare name

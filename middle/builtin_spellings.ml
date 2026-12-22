@@ -12,7 +12,7 @@ let edited_elsewhere = Typing_shapes.reserved_names
 
 let spelled_by_strip =
   List.filter
-    (fun name -> Ast.js_spelling name <> name && not (List.mem name edited_elsewhere))
+    (fun name -> Ast.js_spelling name <> name && not (List.mem name edited_elsewhere) && not (Builtin_table.is_only_called name))
     (Long_lists.append Builtin_table.method_names Builtin_table.global_names)
 
 let js_spellings =
