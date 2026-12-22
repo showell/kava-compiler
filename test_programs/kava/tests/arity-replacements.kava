@@ -15,7 +15,7 @@ out.push(1);
 out.push(2);
 for (const y of ys) out.push(y);
 print_line(`${out.join(",")} ${out.join("-")}`);
-print_line(`${index_of_from(s, "b", 2)} ${index_of_from(s, "b", 2) >= 0} ${s.index_of("c")} ${s.includes("ca")}`);
+print_line(`${index_of_starting_at(s, "b", 2)} ${index_of_starting_at(s, "b", 2) >= 0} ${s.index_of("c")} ${s.includes("ca")}`);
 let found: i64 = -1;
 for (let i: i64 = 1; i < xs.length && found < 0; ++i) if (xs[i] === 1) found = i;
 print_line(`${found} ${xs.index_of(3)} ${xs.includes(2)}`);

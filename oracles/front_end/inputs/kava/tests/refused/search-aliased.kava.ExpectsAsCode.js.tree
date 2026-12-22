@@ -10,7 +10,7 @@ a	5	2	Local	0	0
 a	5	3	4	7
 n	3	init	Initialized
 n	6	1	Name
-a	7	1	index_of_from
+a	7	1	index_of_starting_at
 a	7	2	Undeclared
 a	7	3	4	11
 a	3	at	4	7

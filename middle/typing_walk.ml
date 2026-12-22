@@ -1674,7 +1674,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
       if is_number then State.add_trap state ~at ~span ~operator:at ~operation:(Integer_trap (Wrapped, I32)) else State.refused state at (Typing_texts.wrap_value_refusal (spelling value));
       Declared (Whole I32)
     | _ -> refuse_arguments (Typing_texts.one_value_refusal "to_i32_wrapped") (Declared (Whole I32)))
-  | "index_of_from" ->
+  | "index_of_starting_at" ->
     ignore (builtin_read state ~builtin:(Of_global conversion) ~arguments ~at ~receiver:Unspelled);
     Declared (Whole I64)
   | "print_line" ->

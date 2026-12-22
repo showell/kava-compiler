@@ -1312,7 +1312,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       read_call ctx String_reads.index_of_routine;
       if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean)
       else Some Value_kind.Integer
-  | Call { callee = Name ("index_of_from", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
+  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
       known ctx ~kind:Value_kind.Text s;
       known ctx ~kind:Value_kind.Text sought;
       known ctx ~kind:Value_kind.Number from;

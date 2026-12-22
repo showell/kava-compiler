@@ -168,7 +168,7 @@ let arity_fix builtin receiver =
   | Of_text "pad_start" -> "pass the width and the fill, `pad_start(n, \" \")`"
   | Of_text "pad_end" -> "pass the width and the fill, `pad_end(n, \" \")`"
   | Of_text "substring" -> Printf.sprintf "pass both ends, `substring(start, %s.length)`" name
-  | Of_text "starts_with" -> Printf.sprintf "test at a position with `index_of_from(%s, t, start) === start`" name
+  | Of_text "starts_with" -> Printf.sprintf "test at a position with `index_of_starting_at(%s, t, start) === start`" name
   | Of_text "ends_with" -> Printf.sprintf "test before a position with `%s.slice(0, end).ends_with(t)`" name
   | Of_text "last_index_of" -> Printf.sprintf "search back with `%s.slice(0, from + t.length).last_index_of(t)`" name
   | Of_array "last_index_of" -> "search back from a position with a loop"
@@ -191,17 +191,17 @@ let arity_fix builtin receiver =
   | Of_text "split" -> Printf.sprintf "split on the separator alone, and keep the first parts, `%s.split(sep).slice(0, n)`" name
   | Of_array "join" -> "pass the separator, `join(\",\")`"
   | Of_array "index_of" -> "search from a position with a loop"
-  | Of_text "index_of" -> Printf.sprintf "search from a position with `index_of_from(%s, t, start)`" name
+  | Of_text "index_of" -> Printf.sprintf "search from a position with `index_of_starting_at(%s, t, start)`" name
   | Of_array "includes" -> "search from a position with a loop"
-  | Of_text "includes" -> Printf.sprintf "search from a position with `index_of_from(%s, t, start) >= 0`" name
+  | Of_text "includes" -> Printf.sprintf "search from a position with `index_of_starting_at(%s, t, start) >= 0`" name
   | _ -> ( match signature builtin with Some [] -> "call it with none" | _ -> "pass exactly those")
 
 let shared_fix method_name receiver =
   let name = spelled_or receiver "v" in
   match method_name with
   | "slice" -> Printf.sprintf "pass both ends, `slice(start, %s.length)`, or copy an array with `[...%s]`" name name
-  | "index_of" -> Printf.sprintf "search a string from a position with `index_of_from(%s, t, start)`, an array with a loop" name
-  | "includes" -> Printf.sprintf "search a string from a position with `index_of_from(%s, t, start) >= 0`, an array with a loop" name
+  | "index_of" -> Printf.sprintf "search a string from a position with `index_of_starting_at(%s, t, start)`, an array with a loop" name
+  | "includes" -> Printf.sprintf "search a string from a position with `index_of_starting_at(%s, t, start) >= 0`, an array with a loop" name
   | "concat" -> Printf.sprintf "concatenate one array a call, `%s.concat(ys)`, and strings with `+`" name
   | _ ->
     let of_array = arity_fix (Of_array method_name) receiver and of_text = arity_fix (Of_text method_name) receiver in

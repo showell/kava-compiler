@@ -828,14 +828,14 @@ let read = (Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.append ((holde
 let site = ({ count = (List.length (arguments)); callee = callee; at = at } : Bytecode.call_site) in
 (compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat (read) ((given : compiled).ops))) (Do (Bytecode.Call_indexed (site))))))
 end)
-| Ast.Name ("index_of_from", slot, name_at) when (((not (spreads))) && ((is_undeclared (state) (slot)))) -> ((match arguments with
+| Ast.Name ("index_of_starting_at", slot, name_at) when (((not (spreads))) && ((is_undeclared (state) (slot)))) -> ((match arguments with
 | [Ast.Single (receiver); target; 
 from] -> (begin
-let searched = ({ callee = Ast.Member { receiver; key = "indexOf"; position = name_at; span = { start_offset = name_at.offset; end_offset = name_at.offset + String.length "index_of_from" } }; arguments = [ target; from ]; at = at } : call_compiled_argument) in
+let searched = ({ callee = Ast.Member { receiver; key = "indexOf"; position = name_at; span = { start_offset = name_at.offset; end_offset = name_at.offset + String.length "index_of_starting_at" } }; arguments = [ target; from ]; at = at } : call_compiled_argument) in
 (call_compiled (state) (searched))
 end)
 | _ -> (begin
-let taken = "`index_of_from` takes exactly three arguments" in
+let taken = "`index_of_starting_at` takes exactly three arguments" in
 (raise (Fault (Unsupported (("unsupported: " ^ (taken) ^ ((Value_rules.line_note (at))))))))
 end)))
 | Ast.Index _ -> (begin

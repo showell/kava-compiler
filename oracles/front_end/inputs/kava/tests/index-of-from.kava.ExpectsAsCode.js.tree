@@ -27,14 +27,14 @@ a	12	1
 a	12	1	
 n	12	2	Call
 n	13	1	Name
-a	14	1	index_of_from
+a	14	1	index_of_starting_at
 a	14	2	Undeclared
 a	14	3	7	15
 n	13	2	Single
 n	15	1	Name
 a	16	1	s
 a	16	2	Local	0	0
-a	16	3	7	29
+a	16	3	7	36
 n	13	2	Single
 n	17	1	Text
 a	18	1	b
@@ -42,17 +42,17 @@ n	13	2	Single
 n	19	1	Number
 a	20	1	0000000000000000
 a	20	2	Integer
-a	13	3	7	28
+a	13	3	7	35
 n	12	2	Call
 n	21	1	Name
-a	22	1	index_of_from
+a	22	1	index_of_starting_at
 a	22	2	Undeclared
-a	22	3	7	43
+a	22	3	7	50
 n	21	2	Single
 n	23	1	Name
 a	24	1	s
 a	24	2	Local	0	0
-a	24	3	7	57
+a	24	3	7	71
 n	21	2	Single
 n	25	1	Text
 a	26	1	b
@@ -60,17 +60,17 @@ n	21	2	Single
 n	27	1	Number
 a	28	1	4000000000000000
 a	28	2	Integer
-a	21	3	7	56
+a	21	3	7	70
 n	12	2	Call
 n	29	1	Name
-a	30	1	index_of_from
+a	30	1	index_of_starting_at
 a	30	2	Undeclared
-a	30	3	7	71
+a	30	3	7	85
 n	29	2	Single
 n	31	1	Name
 a	32	1	s
 a	32	2	Local	0	0
-a	32	3	7	85
+a	32	3	7	106
 n	29	2	Single
 n	33	1	Text
 a	34	1	c
@@ -78,17 +78,17 @@ n	29	2	Single
 n	35	1	Number
 a	36	1	4014000000000000
 a	36	2	Integer
-a	29	3	7	84
+a	29	3	7	105
 n	12	2	Call
 n	37	1	Name
-a	38	1	index_of_from
+a	38	1	index_of_starting_at
 a	38	2	Undeclared
-a	38	3	7	99
+a	38	3	7	120
 n	37	2	Single
 n	39	1	Name
 a	40	1	s
 a	40	2	Local	0	0
-a	40	3	7	113
+a	40	3	7	141
 n	37	2	Single
 n	41	1	Text
 a	42	1	c
@@ -96,11 +96,11 @@ n	37	2	Single
 n	43	1	Number
 a	44	1	4018000000000000
 a	44	2	Integer
-a	37	3	7	112
+a	37	3	7	140
 a	12	3	7	13
-a	12	3	7	41
-a	12	3	7	69
-a	12	3	7	97
+a	12	3	7	48
+a	12	3	7	83
+a	12	3	7	118
 a	9	3	7	11
 n	1	statements	Expression
 n	45	1	Call
@@ -117,14 +117,14 @@ a	49	1
 a	49	1	
 n	49	2	Call
 n	50	1	Name
-a	51	1	index_of_from
+a	51	1	index_of_starting_at
 a	51	2	Undeclared
 a	51	3	8	15
 n	50	2	Single
 n	52	1	Name
 a	53	1	s
 a	53	2	Local	0	0
-a	53	3	8	29
+a	53	3	8	36
 n	50	2	Single
 n	54	1	Text
 a	55	1	
@@ -132,17 +132,17 @@ n	50	2	Single
 n	56	1	Number
 a	57	1	4018000000000000
 a	57	2	Integer
-a	50	3	8	28
+a	50	3	8	35
 n	49	2	Call
 n	58	1	Name
-a	59	1	index_of_from
+a	59	1	index_of_starting_at
 a	59	2	Undeclared
-a	59	3	8	42
+a	59	3	8	49
 n	58	2	Single
 n	60	1	Name
 a	61	1	s
 a	61	2	Local	0	0
-a	61	3	8	56
+a	61	3	8	70
 n	58	2	Single
 n	62	1	Text
 a	63	1	
@@ -150,17 +150,17 @@ n	58	2	Single
 n	64	1	Number
 a	65	1	4022000000000000
 a	65	2	Integer
-a	58	3	8	55
+a	58	3	8	69
 n	49	2	Call
 n	66	1	Name
-a	67	1	index_of_from
+a	67	1	index_of_starting_at
 a	67	2	Undeclared
-a	67	3	8	69
+a	67	3	8	83
 n	66	2	Single
 n	68	1	Name
 a	69	1	s
 a	69	2	Local	0	0
-a	69	3	8	83
+a	69	3	8	104
 n	66	2	Single
 n	70	1	Text
 a	71	1	a
@@ -168,17 +168,17 @@ n	66	2	Single
 n	72	1	Number
 a	73	1	4022000000000000
 a	73	2	Integer
-a	66	3	8	82
+a	66	3	8	103
 n	49	2	Call
 n	74	1	Name
-a	75	1	index_of_from
+a	75	1	index_of_starting_at
 a	75	2	Undeclared
-a	75	3	8	97
+a	75	3	8	118
 n	74	2	Single
 n	76	1	Name
 a	77	1	s
 a	77	2	Local	0	0
-a	77	3	8	111
+a	77	3	8	139
 n	74	2	Single
 n	78	1	Text
 a	79	1	abc
@@ -186,11 +186,11 @@ n	74	2	Single
 n	80	1	Number
 a	81	1	3ff0000000000000
 a	81	2	Integer
-a	74	3	8	110
+a	74	3	8	138
 a	49	3	8	13
-a	49	3	8	40
-a	49	3	8	67
-a	49	3	8	95
+a	49	3	8	47
+a	49	3	8	81
+a	49	3	8	116
 a	46	3	8	11
 n	1	statements	Declare
 a	82	1	Let
@@ -271,14 +271,14 @@ a	113	1	:
 a	109	4	10	52
 n	108	3	Call
 n	114	1	Name
-a	115	1	index_of_from
+a	115	1	index_of_starting_at
 a	115	2	Undeclared
 a	115	3	10	60
 n	114	2	Single
 n	116	1	Name
 a	117	1	s
 a	117	2	Local	1	0
-a	117	3	10	74
+a	117	3	10	81
 n	114	2	Single
 n	118	1	Text
 a	119	1	bc
@@ -286,12 +286,12 @@ n	114	2	Single
 n	120	1	Name
 a	121	1	i
 a	121	2	Local	0	0
-a	121	3	10	83
-a	114	3	10	73
+a	121	3	10	90
+a	114	3	10	80
 a	108	4	10	58
 n	107	3	Text
 a	122	1	 
-a	107	4	10	86
+a	107	4	10	93
 a	105	4	10	36
 a	89	capture	CapturesNothing
 n	1	statements	Expression

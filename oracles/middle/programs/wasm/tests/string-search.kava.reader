@@ -19,18 +19,18 @@ uses	11	{name="index_of", index=38, line=6, column=99, role=Field, code=Ordinary
 uses	12	{name="t", index=43, line=6, column=116, role=Read, code=Ordinary}
 uses	13	{name="index_of", index=45, line=6, column=118, role=Field, code=Ordinary}
 uses	14	{name="print_line", index=52, line=7, column=1, role=Read, code=Ordinary}
-uses	15	{name="index_of_from", index=55, line=7, column=15, role=Read, code=Ordinary}
-uses	16	{name="t", index=57, line=7, column=29, role=Read, code=Ordinary}
-uses	17	{name="index_of_from", index=64, line=7, column=45, role=Read, code=Ordinary}
-uses	18	{name="t", index=66, line=7, column=59, role=Read, code=Ordinary}
-uses	19	{name="index_of_from", index=73, line=7, column=75, role=Read, code=Ordinary}
-uses	20	{name="t", index=75, line=7, column=89, role=Read, code=Ordinary}
-uses	21	{name="t", index=82, line=7, column=103, role=Read, code=Ordinary}
-uses	22	{name="index_of", index=84, line=7, column=105, role=Field, code=Ordinary}
-uses	23	{name="index_of_from", index=89, line=7, column=121, role=Read, code=Ordinary}
-uses	24	{name="t", index=91, line=7, column=135, role=Read, code=Ordinary}
-uses	25	{name="index_of_from", index=98, line=7, column=148, role=Read, code=Ordinary}
-uses	26	{name="t", index=100, line=7, column=162, role=Read, code=Ordinary}
+uses	15	{name="index_of_starting_at", index=55, line=7, column=15, role=Read, code=Ordinary}
+uses	16	{name="t", index=57, line=7, column=36, role=Read, code=Ordinary}
+uses	17	{name="index_of_starting_at", index=64, line=7, column=52, role=Read, code=Ordinary}
+uses	18	{name="t", index=66, line=7, column=73, role=Read, code=Ordinary}
+uses	19	{name="index_of_starting_at", index=73, line=7, column=89, role=Read, code=Ordinary}
+uses	20	{name="t", index=75, line=7, column=110, role=Read, code=Ordinary}
+uses	21	{name="t", index=82, line=7, column=124, role=Read, code=Ordinary}
+uses	22	{name="index_of", index=84, line=7, column=126, role=Field, code=Ordinary}
+uses	23	{name="index_of_starting_at", index=89, line=7, column=142, role=Read, code=Ordinary}
+uses	24	{name="t", index=91, line=7, column=163, role=Read, code=Ordinary}
+uses	25	{name="index_of_starting_at", index=98, line=7, column=176, role=Read, code=Ordinary}
+uses	26	{name="t", index=100, line=7, column=197, role=Read, code=Ordinary}
 uses	27	{name="print_line", index=109, line=8, column=1, role=Read, code=Ordinary}
 uses	28	{name="t", index=112, line=8, column=15, role=Read, code=Ordinary}
 uses	29	{name="includes", index=114, line=8, column=17, role=Field, code=Ordinary}
@@ -38,15 +38,15 @@ uses	30	{name="t", index=119, line=8, column=38, role=Read, code=Ordinary}
 uses	31	{name="includes", index=121, line=8, column=40, role=Field, code=Ordinary}
 uses	32	{name="includes", index=128, line=8, column=61, role=Field, code=Ordinary}
 uses	33	{name="index_of", index=135, line=8, column=80, role=Field, code=Ordinary}
-uses	34	{name="index_of_from", index=140, line=8, column=97, role=Read, code=Ordinary}
-uses	35	{name="index_of_from", index=149, line=8, column=129, role=Read, code=Ordinary}
+uses	34	{name="index_of_starting_at", index=140, line=8, column=97, role=Read, code=Ordinary}
+uses	35	{name="index_of_starting_at", index=149, line=8, column=136, role=Read, code=Ordinary}
 uses	36	{name="print_line", index=160, line=9, column=1, role=Read, code=Ordinary}
 uses	37	{name="includes", index=165, line=9, column=24, role=Field, code=Ordinary}
 uses	38	{name="index_of", index=172, line=9, column=58, role=Field, code=Ordinary}
-uses	39	{name="index_of_from", index=179, line=9, column=79, role=Read, code=Ordinary}
-uses	40	{name="t", index=181, line=9, column=93, role=Read, code=Ordinary}
-uses	41	{name="index_of_from", index=190, line=9, column=114, role=Read, code=Ordinary}
-uses	42	{name="t", index=192, line=9, column=128, role=Read, code=Ordinary}
+uses	39	{name="index_of_starting_at", index=179, line=9, column=79, role=Read, code=Ordinary}
+uses	40	{name="t", index=181, line=9, column=100, role=Read, code=Ordinary}
+uses	41	{name="index_of_starting_at", index=190, line=9, column=121, role=Read, code=Ordinary}
+uses	42	{name="t", index=192, line=9, column=142, role=Read, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0

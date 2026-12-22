@@ -981,7 +981,7 @@ let () =
   check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);
   check "near miss: an array's `at` is costed but has no signature" (Builtin_table.signature (Of_array "at") = None && Builtin_table.cost_measure Array "at" = Some One);
   check "near miss: a global of that name is unlisted" (Builtin_table.signature (Of_global "cos") = None);
-  check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "index_of_from") = Some [ Text; Text; Index ])
+  check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "index_of_starting_at") = Some [ Text; Text; Index ])
 
 let () =
   let given ?(spread = false) count receiver : Coercions.call_given = { argument_count = count; has_spread = spread; receiver } in
@@ -1086,15 +1086,15 @@ let () =
   same "near miss: `math_floor`" (found_of_outcome "print_line(`${math_floor(2.5)}`);\n") "found";
   same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("builtins 1:11 " ^ math);
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
-  same "`index_of_from` used as a value is refused" (found_of_outcome "const f = index_of_from;\nprint_line(`${f}`);\n")
-    "calls-only 1:11 search: `index_of_from` is kava's own search from a position, written only as a call, `index_of_from(s, t, start)`: call it where the search is made";
-  same "near miss: called" (found_of_outcome "print_line(`${index_of_from(\"ab\", \"b\", 0)}`);\n") "found";
-  same "near miss: an object's own `index_of_from` property" (found_of_outcome "const o = { index_of_from: 1 };\nprint_line(`${o.index_of_from}`);\n") "found";
+  same "`index_of_starting_at` used as a value is refused" (found_of_outcome "const f = index_of_starting_at;\nprint_line(`${f}`);\n")
+    "calls-only 1:11 search: `index_of_starting_at` is kava's own search from a position, written only as a call, `index_of_starting_at(s, t, start)`: call it where the search is made";
+  same "near miss: called" (found_of_outcome "print_line(`${index_of_starting_at(\"ab\", \"b\", 0)}`);\n") "found";
+  same "near miss: an object's own `index_of_starting_at` property" (found_of_outcome "const o = { index_of_starting_at: 1 };\nprint_line(`${o.index_of_starting_at}`);\n") "found";
   same "the search calls, by their callee's place"
-    (match Kava_program.owned ~file:"t.kava" "print_line(`${index_of_from(\"ab\", \"b\", 0)} ${index_of_from(\"a\", \"a\", 0)}`);\n" with
-     | Ok owned -> String.concat " " (List.filter_map (fun (name, p) -> if name = "index_of_from" then Some (place p) else None) (Rules_on_bindings.own_calls owned.bindings))
+    (match Kava_program.owned ~file:"t.kava" "print_line(`${index_of_starting_at(\"ab\", \"b\", 0)} ${index_of_starting_at(\"a\", \"a\", 0)}`);\n" with
+     | Ok owned -> String.concat " " (List.filter_map (fun (name, p) -> if name = "index_of_starting_at" then Some (place p) else None) (Rules_on_bindings.own_calls owned.bindings))
      | Error refusal -> refusal.why)
-    "1:15 1:46";
+    "1:15 1:53";
   let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
   same "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nprint_line(`${xs}`);\n") ("builtins 2:1 " ^ over "an array's" "push");
   same "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nprint_line(`${xs}`);\n") "found";
@@ -1623,7 +1623,7 @@ let () =
     (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + to_i32_wrapped(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
     "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
   same "near miss: a search's trailing comma stays, in JavaScript's own call"
-    (stripped "print_line(`${index_of_from(\"a,b\", \",\", 0,)}`);\n")
+    (stripped "print_line(`${index_of_starting_at(\"a,b\", \",\", 0,)}`);\n")
     "console.log(`${(\"a,b\").indexOf( \",\", 0,)}`);\n";
   same "a narrowing to_i32 and a kept to_number lose their names"
     (stripped "function h(n: i64): number { return to_number(to_i32(n)); }\nprint_line(`${h(7)}`);\n")
@@ -1638,16 +1638,16 @@ let () =
     (stripped "function u() { const div_trunc = (a, b) => a - b; return div_trunc(7, 2); }\nprint_line(`${u()}`);\n")
     "refused: type: `div_trunc` is kava's own builtin: a program may not declare it: rename it";
   same "a search is JavaScript's index_of, from its first comma at depth 0"
-    (stripped "print_line(`${index_of_from([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
+    (stripped "print_line(`${index_of_starting_at([\"a,b\"].join(\",\"), \",\", 0)}`);\n")
     "console.log(`${([\"a,b\"].join(\",\")).indexOf( \",\", 0)}`);\n";
   same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
   same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
     "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
-  same "near miss: an object's property named index_of_from is left alone"
-    (stripped "const o = { index_of_from: (a, b) => a };\nprint_line(`${o.index_of_from(1, 2)}`);\n")
-    "const o = { index_of_from: (a, b) => a };\nconsole.log(`${o.index_of_from(1, 2)}`);\n";
+  same "near miss: an object's property named index_of_starting_at is left alone"
+    (stripped "const o = { index_of_starting_at: (a, b) => a };\nprint_line(`${o.index_of_starting_at(1, 2)}`);\n")
+    "const o = { index_of_starting_at: (a, b) => a };\nconsole.log(`${o.index_of_starting_at(1, 2)}`);\n";
   same "a take is kava's method, and the method follows the program on a line of its own"
     (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nprint_line(`${a.length}`);")
     ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(`${a.length}`);\n" ^ Check_texts.take_method);

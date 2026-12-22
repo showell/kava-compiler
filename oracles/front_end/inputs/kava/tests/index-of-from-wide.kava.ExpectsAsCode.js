@@ -3,8 +3,8 @@
 // them: a start of 0, inside the string, at its length and past it, and
 // negative, which reads as 0. index-of-from.kava holds the same over ASCII.
 const t         = "aé日😀b日";
-print_line(`${index_of_from(t, "日", 0)} ${index_of_from(t, "日", 3)} ${index_of_from(t, "b", 3)} ${index_of_from(t, "😀", 3)}`);
-print_line(`${index_of_from(t, "z", 0)} ${index_of_from(t, "日", t.length)} ${index_of_from(t, "", t.length)}`);
+print_line(`${index_of_starting_at(t, "日", 0)} ${index_of_starting_at(t, "日", 3)} ${index_of_starting_at(t, "b", 3)} ${index_of_starting_at(t, "😀", 3)}`);
+print_line(`${index_of_starting_at(t, "z", 0)} ${index_of_starting_at(t, "日", t.length)} ${index_of_starting_at(t, "", t.length)}`);
 let line         = "";
-for (let i      = -2; i <= 8; ++i) line = line + i + ":" + index_of_from(t, "日", i) + " ";
+for (let i      = -2; i <= 8; ++i) line = line + i + ":" + index_of_starting_at(t, "日", i) + " ";
 print_line(line);

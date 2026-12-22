@@ -3,6 +3,6 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	1
-expression	0	8	28	Call	i64
+expression	0	8	35	Call	i64
 signatures	1
-signature	0	4	28	"index_of_from"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]
+signature	0	4	35	"index_of_starting_at"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]

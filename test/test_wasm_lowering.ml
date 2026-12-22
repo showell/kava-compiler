@@ -46,7 +46,7 @@ let () =
   compiled "print_line(`${\"a\" + \"b\"}`);";
   compiled "const s: string = \"ab\";\nprint_line(`${s.to_upper_case()} ${s.trim()} ${s.repeat(2)} ${s.pad_end(4, \".\")} ${s.replace_all(\"a\", \"b\")} ${s.split(\"\").join(\",\")}`);";
   refused "const s: string = \"ab\";\nprint_line(`${s.pad_start(4, \".\")}`);"
-    "the string method `pad_start` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
+    "the string method `pad_start` of 2 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_starting_at; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
   compiled "const s: string = \"ab\";\nprint_line(`${s.slice(0, 1)} ${s.char_code_at(0)} ${s.index_of(\"b\")} ${s.includes(\"a\")} ${s.length}`);";
   compiled "print_line(`a b`);";
   compiled "const x: number = 1;\nprint_line(`${x}`);";
@@ -67,7 +67,7 @@ let () =
   refused "const a: i32[] = [1, 2];\nconst i = 1.5;\nprint_line(`${a[i]}`);" "`a[i]` reads at `i`, which is number, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   refused "const t: string = \"abc\";\nconst i: i32 = 1;\nprint_line(t[i ** 2]);" "the operator `**`";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
-  compiled "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
+  compiled "print_line(`${index_of_starting_at(\"a\", \"b\", 0)}`);\nprint_line(`${\"hello\".index_of(\".\") + 1} ${\"ab\".length | 0} ${-\"ab\".length}`);";
   let constants text =
     match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
@@ -104,12 +104,12 @@ let () =
     "kava refused: type: `process.argv.length + 0.5` adds i64 and number, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: convert one (`to_number(process.argv.length)`)";
   same "loose code refuses an i64 division whose answer is a fraction" (natural_kind "print_line(`${process.argv.length / 2}`);")
     "kava refused: type: `process.argv.length / 2` divides i64s, and its answer is a fraction: write `div_trunc(process.argv.length, 2)`, or convert both (`to_number`)";
-  let judged = "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\n" in
+  let judged = "print_line(`${index_of_starting_at(\"a\", \"b\", 0)}`);\n" in
   same "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "print_line(`${1 << 31} ${~0}`);")) "i64,i64";
   same "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "print_line(`${2 * 3} ${7}`);")) "none,none";
   same "near miss: a fractional literal nothing settles has no kind (Node_kinds.literal: a number)" (natural_kind (judged ^ "print_line(`${2.5}`);")) "none";
   same "a literal beside an integer is the integer's" (natural_kind (judged ^ "const n: i64 = 4;\nprint_line(`${n + 1} ${1 + n}`);")) "i64,i64";
-  same "typed arithmetic keeps its integer" (natural_kind "print_line(`${index_of_from(\"a\", \"b\", 0)}`);\nconst s: string = \"ab\";\nprint_line(`${s.length % 2}`);") "i64";
+  same "typed arithmetic keeps its integer" (natural_kind "print_line(`${index_of_starting_at(\"a\", \"b\", 0)}`);\nconst s: string = \"ab\";\nprint_line(`${s.length % 2}`);") "i64";
   refused "print_line(`${~true}`);" "`~` of a value that is not an integer";
   compiled "print_line(`${~1}`);";
   compiled "print_line(`${~-1} ${-1 | 0} ${1 << 31}`);";
@@ -127,7 +127,7 @@ let () =
   refused "print_line(`${\"abcd\".slice(\"1\", 4)}`);" "`\"abcd\".slice(\"1\", 4)` reads at `\"1\"`, which is string, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "`\"abc\".char_code_at(\"1\")` reads at `\"1\"`, which is string, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   refused "print_line(`${\"abc\".index_of(1)}`);" "`index_of` of a value that is not a string";
-  refused "print_line(`${index_of_from(\"abc\", \"b\", \"1\")}`);" "`index_of_from` from a place that is not a number or an integer";
+  refused "print_line(`${index_of_starting_at(\"abc\", \"b\", \"1\")}`);" "`index_of_starting_at` from a place that is not a number or an integer";
   refused "print_line(`${math_abs(\"3\")}`);" "`math_abs` of a value that is not a number or an integer";
   refused "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(3, 4)}`);"
     "kava refused: type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 2, column 15)";
@@ -154,7 +154,7 @@ let () =
   compiled "const args: string[] = process.argv;\nprint_line(`${args.length} ${Number(args[0])}`);";
   compiled "print_line(`${1}`);";
   compiled "const n: number = 0.5;\nconst k: i64 = 3;\nprint_line(`${n} ${`${k}` === \"3\"}`);";
-  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
+  refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_starting_at, Number or String of one value, or a string's methods";
   refused "print_line(`${Array}`);" "the global `Array`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";

@@ -154,7 +154,7 @@ let rows =
     row ~answer:Number g "parse_int" None (Some [ Text; Index ]);
     row ~answer:Number g "parse_float" None (Some [ Text ]);
     row ~answer:Boolean g "is_nan" None (Some [ Number ]);
-    row g "index_of_from" None (Some [ Text; Text; Index ]);
+    row g "index_of_starting_at" None (Some [ Text; Text; Index ]);
     row ~answer:Text g "string_from_char_code" None (Some [ Index ]);
     row g "print_line" None (Some [ Text ]);
     canvas "background" [ Text ];

@@ -129,7 +129,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Name (math_name, Global _, _) when Builtin_table.is_math_function math_name -> None
         | Name ("to_number", (Global _ | Undeclared), _) -> Some Value_kind.Number
         | Name (("to_i32" | "to_i64" | "div_trunc" | "div_floor" | "to_i32_wrapped"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
-        | Name ("index_of_from", (Global _ | Undeclared), _) -> Some Value_kind.Integer
+        | Name ("index_of_starting_at", (Global _ | Undeclared), _) -> Some Value_kind.Integer
         | Member { key; _ } when is_text -> Option.bind (Typing_shapes.text_method_answer key) Value_kind.of_shape
         | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text

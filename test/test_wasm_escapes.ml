@@ -574,7 +574,7 @@ let () =
   same "s/a: `s || \"z\"` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nprint_line(`${f(1)}`);") "`&&` or `||` of values that are not booleans";
   same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nprint_line(`${f(1)}`);") "this compound assignment";
   same "s/e: to_string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.to_string(); return t; }\nprint_line(`${f(1)}`);")
-    "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
+    "the string method `to_string` of 0 arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_starting_at; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)";
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; ++i) {\n    %s\n    print_line(`${cur}`);\n  }\n  return 0;\n}\nprint_line(`${f(3)}`);"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    print_line(`${row[0]}`);" else "const c: string = \"c\" + i;\n    cur = c;")
   in

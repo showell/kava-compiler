@@ -100,7 +100,7 @@ let array_method_text key =
 
 let text_method_text key count =
   Printf.sprintf
-    "the string method `%s` of %d arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_from; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)"
+    "the string method `%s` of %d arguments (W5 lowers length, slice, char_code_at, index_of, includes and index_of_starting_at; String_methods trim, to_upper_case, to_lower_case, repeat, pad_end, replace_all and split)"
     key count
 
 let rec expression facts own ~at (e : expression) =
@@ -233,10 +233,10 @@ and plain_expression facts own ~at (e : expression) =
   | Call { callee = Name ((("div_trunc" | "div_floor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
       List.iter (fun side -> operand_wanted facts side ~wanted:Integer ~what:(Printf.sprintf "`%s` of a value that is not an integer" name) (Some position)) [ a; b ]
-  | Call { callee = Name ("index_of_from", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
+  | Call { callee = Name ("index_of_starting_at", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
-      List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`index_of_from` of a value that is not a string" (Some position)) [ s; sought ];
-      numeric_operand facts from ~what:"`index_of_from` from a place that is not a number or an integer" (Some position)
+      List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`index_of_starting_at` of a value that is not a string" (Some position)) [ s; sought ];
+      numeric_operand facts from ~what:"`index_of_starting_at` from a place that is not a number or an integer" (Some position)
   | Call { position; _ } when Option.is_some (Global_conversions.number_argument e) ->
       let s = Option.get (Global_conversions.number_argument e) in
       expression facts own ~at:(Some position) s;
@@ -299,7 +299,7 @@ and plain_expression facts own ~at (e : expression) =
              arguments
        | None -> numbers_wanted arguments)
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, to_i32_wrapped, div_trunc, div_floor, index_of_starting_at, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, positions) ->
       let rec slots expressions positions =
@@ -594,7 +594,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
       | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> arguments_read arguments
-      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } ->
+      | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "to_i32_wrapped" | "div_trunc" | "div_floor" | "index_of_starting_at"), (Global _ | Undeclared), _); arguments; _ } ->
           arguments_read arguments
       | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->
           expression receiver;

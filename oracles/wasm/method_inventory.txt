@@ -47,7 +47,7 @@ global	ellipse()	no site	-	in the table
 global	fill()	no site	-	in the table
 global	forward()	no site	-	in the table
 global	goto()	no site	-	in the table
-global	index_of_from()	9 sites in 1 program	first kava/tests/wasm/string-search.kava:6:15	in the table
+global	index_of_starting_at()	9 sites in 1 program	first kava/tests/wasm/string-search.kava:6:15	in the table
 global	is_nan()	no site	-	in the table
 global	keyIsDown()	no site	-	in the table
 global	line()	no site	-	in the table
