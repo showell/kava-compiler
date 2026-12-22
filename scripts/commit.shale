@@ -5,7 +5,9 @@
 --   shale scripts/commit.shale message=<file> files=<path>,<path>
 --   shale scripts/commit.shale message=<file> all=1
 --
--- message= is a path as Shale reads it (a scratch file is scratch:...).
+-- message= is a path as Shale reads it (a scratch file is scratch:...); a
+-- scratch: message file is removed once the commit lands, so a commit
+-- leaves nothing behind (q321).
 --
 -- files= names exactly what is staged (a path a rename moved to names it),
 -- or all=1 takes whatever is staged; anything else staged refuses, so
@@ -44,6 +46,7 @@ function main()
   print(trim(checked.out))
   if checked.code ~= 0 then fail(WHO .. ": commit_check refused the staged change (above); nothing committed") end
   must(run({"git", "commit", "-q", "-F", real(message)}, {timeout_ms = 30000, tail = 20}))
+  if starts_with(message, "scratch:") then remove(message) end
   print(trim(must(run({"git", "log", "--oneline", "-1"}, {timeout_ms = 30000, tail = 3})).out))
 end
 
