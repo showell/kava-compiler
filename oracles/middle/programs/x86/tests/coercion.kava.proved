@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	28	15	builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+refused	early-calls	100	9	`label` is written here, but it is declared in another case of this switch, `case "x":` (line 97): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `label` above the switch

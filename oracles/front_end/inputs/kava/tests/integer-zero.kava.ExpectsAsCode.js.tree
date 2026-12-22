@@ -616,7 +616,7 @@ a	227	1
 n	227	2	Call
 n	228	1	Name
 a	229	1	math_min
-a	229	2	Global	27
+a	229	2	Global	28
 a	229	3	38	15
 n	228	2	Single
 n	230	1	Number
@@ -644,7 +644,7 @@ a	228	3	38	23
 n	227	2	Call
 n	240	1	Name
 a	241	1	math_max
-a	241	2	Global	28
+a	241	2	Global	29
 a	241	3	38	44
 n	240	2	Single
 n	242	1	Call

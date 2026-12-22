@@ -18,7 +18,7 @@ function main() {
   const seen = {};
   const counts = new Map();
   for (let i = 0; i < 300; ++i) {
-    s = s + String.fromCharCode(97 + (i % 26));
+    s = s + string_from_char_code(97 + (i % 26));
     if (i % 50 === 0) {
       seen[s] = i;
       counts.set(s.length, s.char_code_at(i));

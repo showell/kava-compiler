@@ -6,7 +6,7 @@
 // string built of the same byte, for every ASCII byte, as a value, an
 // equality, a Map's and a Set's key and an object's key.
 let all = "";
-for (let c = 0; c < 128; ++c) all += String.fromCharCode(c);
+for (let c = 0; c < 128; ++c) all += string_from_char_code(c);
 print_line(`${all.length}`);
 
 let same = 0;
@@ -16,7 +16,7 @@ for (let i = 0; i < all.length; ++i) {
   const b = all.char_at(i);
   const c = all.slice(i, i + 1);
   const d = all.substring(i, i + 1);
-  const e = String.fromCharCode(i);
+  const e = string_from_char_code(i);
   if (a === b && b === c && c === d && d === e && a.length === 1) ++same;
   codes += a.char_code_at(0) + b.char_code_at(0);
 }

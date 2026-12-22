@@ -1,2 +1,5 @@
 kava-found 1
-refused	builtins	14	41	builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+moves	0
+appends	0
+takes	0
+take-calls	0

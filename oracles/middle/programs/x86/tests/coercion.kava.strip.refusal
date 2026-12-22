@@ -1,1 +1,1 @@
-kava: builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 28, column 15)
+kava: `label` is written here, but it is declared in another case of this switch, `case "x":` (line 97): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `label` above the switch (line 100, column 9)

@@ -3,7 +3,7 @@ file	"one-byte-concat.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	80
+uses	78
 uses	0	{name="s", index=1, line=5, column=5, role=Bound, code=Ordinary}
 uses	1	{name="i", index=8, line=6, column=10, role=Bound, code=Ordinary}
 uses	2	{name="i", index=12, line=6, column=17, role=Read, code=Ordinary}
@@ -34,94 +34,90 @@ uses	26	{name="i", index=102, line=14, column=17, role=Read, code=Ordinary}
 uses	27	{name="i", index=107, line=14, column=27, role=Updated, code=Ordinary}
 uses	28	{name="pairs", index=109, line=14, column=30, role=Read, code=Ordinary}
 uses	29	{name="push", index=111, line=14, column=36, role=Field, code=Ordinary}
-uses	30	{name="String", index=113, line=14, column=41, role=Read, code=Ordinary}
-uses	31	{name="fromCharCode", index=115, line=14, column=48, role=Field, code=Ordinary}
-uses	32	{name="i", index=119, line=14, column=66, role=Read, code=Ordinary}
-uses	33	{name="String", index=122, line=14, column=71, role=Read, code=Ordinary}
-uses	34	{name="fromCharCode", index=124, line=14, column=78, role=Field, code=Ordinary}
-uses	35	{name="i", index=128, line=14, column=96, role=Read, code=Ordinary}
-uses	36	{name="print_line", index=132, line=15, column=1, role=Read, code=Ordinary}
-uses	37	{name="pairs", index=135, line=15, column=15, role=Read, code=Ordinary}
-uses	38	{name="join", index=137, line=15, column=21, role=Field, code=Ordinary}
-uses	39	{name="print_line", index=144, line=17, column=1, role=Read, code=Ordinary}
-uses	40	{name="length", index=171, line=17, column=83, role=Field, code=Ordinary}
-uses	41	{name="e", index=176, line=18, column=5, role=Bound, code=Ordinary}
-uses	42	{name="i", index=183, line=19, column=10, role=Bound, code=Ordinary}
-uses	43	{name="i", index=187, line=19, column=17, role=Read, code=Ordinary}
-uses	44	{name="i", index=192, line=19, column=26, role=Updated, code=Ordinary}
-uses	45	{name="e", index=194, line=19, column=29, role=Updated, code=Ordinary}
-uses	46	{name="print_line", index=198, line=20, column=1, role=Read, code=Ordinary}
-uses	47	{name="e", index=201, line=20, column=15, role=Read, code=Ordinary}
-uses	48	{name="e", index=205, line=20, column=27, role=Read, code=Ordinary}
-uses	49	{name="length", index=207, line=20, column=29, role=Field, code=Ordinary}
-uses	50	{name="e", index=209, line=20, column=39, role=Read, code=Ordinary}
-uses	51	{name="e", index=213, line=20, column=49, role=Read, code=Ordinary}
-uses	52	{name="word", index=218, line=22, column=5, role=Bound, code=Ordinary}
-uses	53	{name="ch", index=225, line=23, column=12, role=Bound, code=Ordinary}
-uses	54	{name="word", index=229, line=23, column=29, role=Assigned, code=Ordinary}
-uses	55	{name="word", index=231, line=23, column=36, role=Read, code=Ordinary}
-uses	56	{name="ch", index=233, line=23, column=43, role=Read, code=Ordinary}
-uses	57	{name="to_upper_case", index=235, line=23, column=46, role=Field, code=Ordinary}
-uses	58	{name="print_line", index=239, line=24, column=1, role=Read, code=Ordinary}
-uses	59	{name="word", index=242, line=24, column=15, role=Read, code=Ordinary}
-uses	60	{name="word", index=244, line=24, column=23, role=Read, code=Ordinary}
-uses	61	{name="length", index=246, line=24, column=28, role=Field, code=Ordinary}
-uses	62	{name="joined", index=251, line=26, column=5, role=Bound, code=Ordinary}
-uses	63	{name="piece", index=258, line=27, column=12, role=Bound, code=Ordinary}
-uses	64	{name="split", index=262, line=27, column=31, role=Field, code=Ordinary}
-uses	65	{name="joined", index=267, line=27, column=43, role=Updated, code=Ordinary}
-uses	66	{name="piece", index=269, line=27, column=53, role=Read, code=Ordinary}
-uses	67	{name="piece", index=271, line=27, column=61, role=Read, code=Ordinary}
-uses	68	{name="print_line", index=273, line=28, column=1, role=Read, code=Ordinary}
-uses	69	{name="joined", index=276, line=28, column=15, role=Read, code=Ordinary}
-uses	70	{name="numbers", index=281, line=30, column=5, role=Bound, code=Ordinary}
-uses	71	{name="i", index=288, line=31, column=10, role=Bound, code=Ordinary}
-uses	72	{name="i", index=292, line=31, column=17, role=Read, code=Ordinary}
-uses	73	{name="i", index=297, line=31, column=27, role=Updated, code=Ordinary}
-uses	74	{name="numbers", index=299, line=31, column=30, role=Updated, code=Ordinary}
-uses	75	{name="i", index=301, line=31, column=41, role=Read, code=Ordinary}
-uses	76	{name="print_line", index=303, line=32, column=1, role=Read, code=Ordinary}
-uses	77	{name="numbers", index=306, line=32, column=15, role=Read, code=Ordinary}
-uses	78	{name="numbers", index=308, line=32, column=26, role=Read, code=Ordinary}
-uses	79	{name="length", index=310, line=32, column=34, role=Field, code=Ordinary}
+uses	30	{name="string_from_char_code", index=113, line=14, column=41, role=Read, code=Ordinary}
+uses	31	{name="i", index=117, line=14, column=68, role=Read, code=Ordinary}
+uses	32	{name="string_from_char_code", index=120, line=14, column=73, role=Read, code=Ordinary}
+uses	33	{name="i", index=124, line=14, column=100, role=Read, code=Ordinary}
+uses	34	{name="print_line", index=128, line=15, column=1, role=Read, code=Ordinary}
+uses	35	{name="pairs", index=131, line=15, column=15, role=Read, code=Ordinary}
+uses	36	{name="join", index=133, line=15, column=21, role=Field, code=Ordinary}
+uses	37	{name="print_line", index=140, line=17, column=1, role=Read, code=Ordinary}
+uses	38	{name="length", index=167, line=17, column=83, role=Field, code=Ordinary}
+uses	39	{name="e", index=172, line=18, column=5, role=Bound, code=Ordinary}
+uses	40	{name="i", index=179, line=19, column=10, role=Bound, code=Ordinary}
+uses	41	{name="i", index=183, line=19, column=17, role=Read, code=Ordinary}
+uses	42	{name="i", index=188, line=19, column=26, role=Updated, code=Ordinary}
+uses	43	{name="e", index=190, line=19, column=29, role=Updated, code=Ordinary}
+uses	44	{name="print_line", index=194, line=20, column=1, role=Read, code=Ordinary}
+uses	45	{name="e", index=197, line=20, column=15, role=Read, code=Ordinary}
+uses	46	{name="e", index=201, line=20, column=27, role=Read, code=Ordinary}
+uses	47	{name="length", index=203, line=20, column=29, role=Field, code=Ordinary}
+uses	48	{name="e", index=205, line=20, column=39, role=Read, code=Ordinary}
+uses	49	{name="e", index=209, line=20, column=49, role=Read, code=Ordinary}
+uses	50	{name="word", index=214, line=22, column=5, role=Bound, code=Ordinary}
+uses	51	{name="ch", index=221, line=23, column=12, role=Bound, code=Ordinary}
+uses	52	{name="word", index=225, line=23, column=29, role=Assigned, code=Ordinary}
+uses	53	{name="word", index=227, line=23, column=36, role=Read, code=Ordinary}
+uses	54	{name="ch", index=229, line=23, column=43, role=Read, code=Ordinary}
+uses	55	{name="to_upper_case", index=231, line=23, column=46, role=Field, code=Ordinary}
+uses	56	{name="print_line", index=235, line=24, column=1, role=Read, code=Ordinary}
+uses	57	{name="word", index=238, line=24, column=15, role=Read, code=Ordinary}
+uses	58	{name="word", index=240, line=24, column=23, role=Read, code=Ordinary}
+uses	59	{name="length", index=242, line=24, column=28, role=Field, code=Ordinary}
+uses	60	{name="joined", index=247, line=26, column=5, role=Bound, code=Ordinary}
+uses	61	{name="piece", index=254, line=27, column=12, role=Bound, code=Ordinary}
+uses	62	{name="split", index=258, line=27, column=31, role=Field, code=Ordinary}
+uses	63	{name="joined", index=263, line=27, column=43, role=Updated, code=Ordinary}
+uses	64	{name="piece", index=265, line=27, column=53, role=Read, code=Ordinary}
+uses	65	{name="piece", index=267, line=27, column=61, role=Read, code=Ordinary}
+uses	66	{name="print_line", index=269, line=28, column=1, role=Read, code=Ordinary}
+uses	67	{name="joined", index=272, line=28, column=15, role=Read, code=Ordinary}
+uses	68	{name="numbers", index=277, line=30, column=5, role=Bound, code=Ordinary}
+uses	69	{name="i", index=284, line=31, column=10, role=Bound, code=Ordinary}
+uses	70	{name="i", index=288, line=31, column=17, role=Read, code=Ordinary}
+uses	71	{name="i", index=293, line=31, column=27, role=Updated, code=Ordinary}
+uses	72	{name="numbers", index=295, line=31, column=30, role=Updated, code=Ordinary}
+uses	73	{name="i", index=297, line=31, column=41, role=Read, code=Ordinary}
+uses	74	{name="print_line", index=299, line=32, column=1, role=Read, code=Ordinary}
+uses	75	{name="numbers", index=302, line=32, column=15, role=Read, code=Ordinary}
+uses	76	{name="numbers", index=304, line=32, column=26, role=Read, code=Ordinary}
+uses	77	{name="length", index=306, line=32, column=34, role=Field, code=Ordinary}
 constants	4
 constants	0	61
 constants	1	90
-constants	2	225
-constants	3	258
+constants	2	221
+constants	3	254
 ghost_names	0
 ghost_fields	0
 loops	7
 loops	0	{first=5, past=30}
 loops	1	{first=58, past=71}
-loops	2	{first=95, past=132}
-loops	3	{first=180, past=198}
-loops	4	{first=222, past=239}
-loops	5	{first=255, past=273}
-loops	6	{first=285, past=303}
+loops	2	{first=95, past=128}
+loops	3	{first=176, past=194}
+loops	4	{first=218, past=235}
+loops	5	{first=251, past=269}
+loops	6	{first=281, past=299}
 bodies	0
 loop_bodies	7
 loop_bodies	0	{line=6, first=19, past=30}
 loop_bodies	1	{line=10, first=65, past=71}
-loop_bodies	2	{line=14, first=109, past=132}
-loop_bodies	3	{line=19, first=194, past=198}
-loop_bodies	4	{line=23, first=229, past=239}
-loop_bodies	5	{line=27, first=267, past=273}
-loop_bodies	6	{line=31, first=299, past=303}
-sites	13
+loop_bodies	2	{line=14, first=109, past=128}
+loop_bodies	3	{line=19, first=190, past=194}
+loop_bodies	4	{line=23, first=225, past=235}
+loop_bodies	5	{line=27, first=263, past=269}
+loop_bodies	6	{line=31, first=295, past=299}
+sites	11
 sites	0	{index=21, kind=GrownBy("s")}
 sites	1	{index=39, kind=Called("slice")}
 sites	2	{index=76, kind=Called("slice")}
 sites	3	{index=111, kind=Called("push")}
-sites	4	{index=115, kind=Called("fromCharCode")}
-sites	5	{index=124, kind=Called("fromCharCode")}
-sites	6	{index=137, kind=Called("join")}
-sites	7	{index=194, kind=Grown("e")}
-sites	8	{index=231, kind=GrownBy("word")}
-sites	9	{index=235, kind=Called("to_upper_case")}
-sites	10	{index=262, kind=Called("split")}
-sites	11	{index=267, kind=Grown("joined")}
-sites	12	{index=299, kind=Grown("numbers")}
+sites	4	{index=133, kind=Called("join")}
+sites	5	{index=190, kind=Grown("e")}
+sites	6	{index=227, kind=GrownBy("word")}
+sites	7	{index=231, kind=Called("to_upper_case")}
+sites	8	{index=258, kind=Called("split")}
+sites	9	{index=263, kind=Grown("joined")}
+sites	10	{index=295, kind=Grown("numbers")}
 cost_claims	0
 loop_claims	0
 sizes	0

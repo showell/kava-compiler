@@ -3,41 +3,43 @@ file	"char-code-past-2-63.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	20
+uses	24
 uses	0	{name="odd", index=1, line=4, column=7, role=Bound, code=Ordinary}
-uses	1	{name="String", index=3, line=4, column=13, role=Read, code=Ordinary}
-uses	2	{name="fromCharCode", index=5, line=4, column=20, role=Field, code=Ordinary}
-uses	3	{name="Infinity", index=7, line=4, column=33, role=Read, code=Ordinary}
-uses	4	{name="NaN", index=9, line=4, column=43, role=Read, code=Ordinary}
-uses	5	{name="Infinity", index=12, line=4, column=49, role=Read, code=Ordinary}
-uses	6	{name="i", index=26, line=5, column=10, role=Bound, code=Ordinary}
-uses	7	{name="i", index=30, line=5, column=17, role=Read, code=Ordinary}
-uses	8	{name="odd", index=32, line=5, column=21, role=Read, code=Ordinary}
-uses	9	{name="length", index=34, line=5, column=25, role=Field, code=Ordinary}
-uses	10	{name="i", index=37, line=5, column=35, role=Updated, code=Ordinary}
-uses	11	{name="print_line", index=39, line=5, column=38, role=Read, code=Ordinary}
-uses	12	{name="i", index=42, line=5, column=52, role=Read, code=Ordinary}
-uses	13	{name="odd", index=44, line=5, column=57, role=Read, code=Ordinary}
-uses	14	{name="char_code_at", index=46, line=5, column=61, role=Field, code=Ordinary}
-uses	15	{name="i", index=48, line=5, column=74, role=Read, code=Ordinary}
-uses	16	{name="print_line", index=53, line=6, column=1, role=Read, code=Ordinary}
-uses	17	{name="String", index=56, line=6, column=15, role=Read, code=Ordinary}
-uses	18	{name="fromCharCode", index=58, line=6, column=22, role=Field, code=Ordinary}
-uses	19	{name="char_code_at", index=63, line=6, column=56, role=Field, code=Ordinary}
+uses	1	{name="string_from_char_code", index=3, line=4, column=13, role=Read, code=Ordinary}
+uses	2	{name="Infinity", index=5, line=4, column=35, role=Read, code=Ordinary}
+uses	3	{name="string_from_char_code", index=8, line=4, column=47, role=Read, code=Ordinary}
+uses	4	{name="NaN", index=10, line=4, column=69, role=Read, code=Ordinary}
+uses	5	{name="string_from_char_code", index=13, line=4, column=76, role=Read, code=Ordinary}
+uses	6	{name="Infinity", index=16, line=4, column=99, role=Read, code=Ordinary}
+uses	7	{name="string_from_char_code", index=19, line=4, column=111, role=Read, code=Ordinary}
+uses	8	{name="string_from_char_code", index=24, line=4, column=142, role=Read, code=Ordinary}
+uses	9	{name="string_from_char_code", index=29, line=4, column=172, role=Read, code=Ordinary}
+uses	10	{name="string_from_char_code", index=34, line=4, column=203, role=Read, code=Ordinary}
+uses	11	{name="i", index=42, line=5, column=10, role=Bound, code=Ordinary}
+uses	12	{name="i", index=46, line=5, column=17, role=Read, code=Ordinary}
+uses	13	{name="odd", index=48, line=5, column=21, role=Read, code=Ordinary}
+uses	14	{name="length", index=50, line=5, column=25, role=Field, code=Ordinary}
+uses	15	{name="i", index=53, line=5, column=35, role=Updated, code=Ordinary}
+uses	16	{name="print_line", index=55, line=5, column=38, role=Read, code=Ordinary}
+uses	17	{name="i", index=58, line=5, column=52, role=Read, code=Ordinary}
+uses	18	{name="odd", index=60, line=5, column=57, role=Read, code=Ordinary}
+uses	19	{name="char_code_at", index=62, line=5, column=61, role=Field, code=Ordinary}
+uses	20	{name="i", index=64, line=5, column=74, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=69, line=6, column=1, role=Read, code=Ordinary}
+uses	22	{name="string_from_char_code", index=72, line=6, column=15, role=Read, code=Ordinary}
+uses	23	{name="char_code_at", index=77, line=6, column=58, role=Field, code=Ordinary}
 constants	1
 constants	0	1
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=23, past=53}
+loops	0	{first=39, past=69}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=5, first=39, past=53}
-sites	4
-sites	0	{index=5, kind=Called("fromCharCode")}
-sites	1	{index=46, kind=Called("char_code_at")}
-sites	2	{index=58, kind=Called("fromCharCode")}
-sites	3	{index=63, kind=Called("char_code_at")}
+loop_bodies	0	{line=5, first=55, past=69}
+sites	2
+sites	0	{index=62, kind=Called("char_code_at")}
+sites	1	{index=77, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

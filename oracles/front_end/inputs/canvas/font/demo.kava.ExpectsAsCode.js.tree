@@ -666,7 +666,7 @@ n	287	init	Initialized
 n	290	1	Call
 n	291	1	Name
 a	292	1	math_max
-a	292	2	Global	28
+a	292	2	Global	29
 a	292	3	47	20
 n	291	2	Single
 n	293	1	Name

@@ -1,1 +1,1 @@
-kava: builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19 (line 72, column 11)
+kava: type: `97 + (n % 26)` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `to_i64(...)` (line 72, column 36)

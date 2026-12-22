@@ -14,7 +14,7 @@ a	6	1	Remainder
 n	6	2	Call
 n	7	1	Name
 a	8	1	math_floor
-a	8	2	Global	20
+a	8	2	Global	21
 a	8	3	12	10
 n	7	2	Single
 n	9	1	Binary
@@ -1147,7 +1147,7 @@ a	430	3	53	44
 n	429	3	Call
 n	431	1	Name
 a	432	1	math_floor
-a	432	2	Global	20
+a	432	2	Global	21
 a	432	3	53	48
 n	431	2	Single
 n	433	1	Binary
@@ -1191,7 +1191,7 @@ a	445	3	54	15
 n	444	2	Call
 n	446	1	Name
 a	447	1	math_floor
-a	447	2	Global	20
+a	447	2	Global	21
 a	447	3	54	20
 n	446	2	Single
 n	448	1	Binary
@@ -1210,7 +1210,7 @@ a	446	3	54	30
 n	444	2	Call
 n	453	1	Name
 a	454	1	math_floor
-a	454	2	Global	20
+a	454	2	Global	21
 a	454	3	54	42
 n	453	2	Single
 n	455	1	Binary
@@ -1229,7 +1229,7 @@ a	453	3	54	52
 n	444	2	Call
 n	460	1	Name
 a	461	1	math_floor
-a	461	2	Global	20
+a	461	2	Global	21
 a	461	3	54	64
 n	460	2	Single
 n	462	1	Binary

@@ -5213,7 +5213,7 @@ n	2091	2	Single
 n	2093	1	Call
 n	2094	1	Name
 a	2095	1	math_floor
-a	2095	2	Global	20
+a	2095	2	Global	21
 a	2095	3	352	33
 n	2094	2	Single
 n	2096	1	Binary
@@ -6134,7 +6134,7 @@ n	2473	init	Initialized
 n	2476	1	Call
 n	2477	1	Name
 a	2478	1	math_sqrt
-a	2478	2	Global	26
+a	2478	2	Global	27
 a	2478	3	393	20
 n	2477	2	Single
 n	2479	1	Binary
@@ -6354,7 +6354,7 @@ a	2553	1	unreachable
 n	2538	2	Call
 n	2554	1	Name
 a	2555	1	math_round
-a	2555	2	Global	22
+a	2555	2	Global	23
 a	2555	3	398	126
 n	2554	2	Single
 n	2556	1	Binary
@@ -7437,7 +7437,7 @@ a	2976	3	442	24
 n	2975	3	Call
 n	2977	1	Name
 a	2978	1	math_min
-a	2978	2	Global	27
+a	2978	2	Global	28
 a	2978	3	442	28
 n	2977	2	Single
 n	2979	1	Number
@@ -7626,7 +7626,7 @@ a	3051	3	448	26
 n	3050	3	Call
 n	3052	1	Name
 a	3053	1	math_min
-a	3053	2	Global	27
+a	3053	2	Global	28
 a	3053	3	448	30
 n	3052	2	Single
 n	3054	1	Number

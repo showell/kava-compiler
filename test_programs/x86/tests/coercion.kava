@@ -25,7 +25,7 @@ print_line(`${s.slice(7, s.length)} ${s.slice(-5, -1)} ${s.slice(3, 1)} ${s.slic
 print_line(`${s.last_index_of("o")} ${s.last_index_of("World")} ${s.last_index_of("x")} ${"aaa".last_index_of("a")} ${"".last_index_of("")}`);
 const a = [5, 1, 4, 1, 5, 9];
 print_line(`${a.last_index_of(5)} ${a.last_index_of(1)} ${a.last_index_of(8)} ${[NaN].last_index_of(NaN)}`);
-print_line(`${String.fromCharCode(72, 105)} ${String.fromCharCode()} ${String.fromCharCode(65.9, 97 + 65536)}`);
+print_line(`${string_from_char_code(72) + string_from_char_code(105)} ${string_from_char_code(65.9) + string_from_char_code(97 + 65536)}`);
 
 const q = ["a", "b", "c", "d", "e"];
 print_line(`${q.splice(1, 2)} ${q}`);

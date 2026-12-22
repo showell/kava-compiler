@@ -464,7 +464,7 @@ n	157	statements	Return
 n	159	1	Call
 n	160	1	Name
 a	161	1	math_sqrt
-a	161	2	Global	26
+a	161	2	Global	27
 a	161	3	20	46
 n	160	2	Single
 n	162	1	Call
@@ -1417,7 +1417,7 @@ a	504	1	Less
 n	504	2	Call
 n	505	1	Name
 a	506	1	math_abs
-a	506	2	Global	24
+a	506	2	Global	25
 a	506	3	52	20
 n	505	2	Single
 n	507	1	Member
@@ -1583,7 +1583,7 @@ n	572	init	Initialized
 n	575	1	Call
 n	576	1	Name
 a	577	1	math_sqrt
-a	577	2	Global	26
+a	577	2	Global	27
 a	577	3	57	20
 n	576	2	Single
 n	578	1	Binary

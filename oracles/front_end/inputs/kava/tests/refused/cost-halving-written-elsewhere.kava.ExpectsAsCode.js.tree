@@ -198,7 +198,7 @@ a	78	2	Set
 n	78	3	Call
 n	80	1	Name
 a	81	1	math_min
-a	81	2	Global	27
+a	81	2	Global	28
 a	81	3	12	10
 n	80	2	Single
 n	82	1	Binary

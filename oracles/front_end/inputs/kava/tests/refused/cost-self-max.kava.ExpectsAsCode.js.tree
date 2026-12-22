@@ -48,7 +48,7 @@ a	18	2	Set
 n	18	3	Call
 n	20	1	Name
 a	21	1	math_max
-a	21	2	Global	28
+a	21	2	Global	29
 a	21	3	4	27
 n	20	2	Single
 n	22	1	Name

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	9	38	builtins: `String` isn't in kava: its builtins are listed in LANGUAGE.md, section 2.19
+refused	typing	9	60	type: `c` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `to_i64(...)`

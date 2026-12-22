@@ -288,7 +288,7 @@ a	121	2	Set
 n	121	3	Call
 n	123	1	Name
 a	124	1	math_floor
-a	124	2	Global	20
+a	124	2	Global	21
 a	124	3	42	7
 n	123	2	Single
 n	125	1	Binary
@@ -392,7 +392,7 @@ n	158	init	Initialized
 n	161	1	Call
 n	162	1	Name
 a	163	1	math_round
-a	163	2	Global	22
+a	163	2	Global	23
 a	163	3	52	20
 n	162	2	Single
 n	164	1	Binary
@@ -1232,7 +1232,7 @@ a	478	1	StrictNotEqual
 n	478	2	Call
 n	479	1	Name
 a	480	1	math_floor
-a	480	2	Global	20
+a	480	2	Global	21
 a	480	3	112	7
 n	479	2	Single
 n	481	1	Name
@@ -1777,7 +1777,7 @@ n	674	init	Initialized
 n	677	1	Call
 n	678	1	Name
 a	679	1	math_round
-a	679	2	Global	22
+a	679	2	Global	23
 a	679	3	152	20
 n	678	2	Single
 n	680	1	Binary
@@ -1879,7 +1879,7 @@ a	714	2	Integer
 n	713	3	Call
 n	715	1	Name
 a	716	1	math_floor
-a	716	2	Global	20
+a	716	2	Global	21
 a	716	3	155	39
 n	715	2	Single
 n	717	1	Binary

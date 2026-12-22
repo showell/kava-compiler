@@ -177,7 +177,7 @@ let math_name key = "math_" ^ String.lowercase_ascii key
 let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
-      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line" ]
+      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line"; "string_from_char_code" ]
   in
   let canvas =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
@@ -210,6 +210,7 @@ let js_exceptions =
   let table = Hashtbl.create 16 in
   List.iter (fun key -> Hashtbl.replace table (math_name key) ("Math." ^ key)) math_keys;
   Hashtbl.replace table "is_nan" "isNaN";
+  Hashtbl.replace table "string_from_char_code" "String.fromCharCode";
   table
 
 let js_spelling (name : string) : string =

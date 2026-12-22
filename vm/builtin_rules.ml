@@ -365,7 +365,8 @@ let object_ = (Value_rules.alloc (!s) (Heap.Namespace ("Object", Heap.Properties
 s := (object_ : Value_rules.got).machine;
 let from_char_code = (Value_rules.alloc (!s) (Heap.Builtin (Heap.From_char_code, Heap.Properties.created ()))) in
 s := (from_char_code : Value_rules.got).machine;
-let string = (Value_rules.alloc (!s) (Heap.Builtin (Heap.String_of, Heap.Properties.of_list (Rlist.of_list [ ({ key = "fromCharCode"; value = (from_char_code : Value_rules.got).value } : Heap.property) ])))) in
+let char_code_builtin = (from_char_code : Value_rules.got).value in
+let string = (Value_rules.alloc (!s) (Heap.Builtin (Heap.String_of, Heap.Properties.of_list (Rlist.of_list [ ({ key = "fromCharCode"; value = char_code_builtin } : Heap.property) ])))) in
 s := (string : Value_rules.got).machine;
 let array_properties = ref (Rlist.empty) in
 Rlist.iter ((Rlist.of_list [ Heap.Is_array; Heap.Array_from; Heap.Array_of ])) (fun native ->
@@ -384,7 +385,7 @@ let number = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Number_of, Heap.Propert
 s := (number : Value_rules.got).machine;
 let made' = ref ((let evaluated_7 = ({ name = "NaN"; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : globals_name_value) in
 let evaluated_8 = ({ name = "Infinity"; value = Heap.Number ((F64.div_by (1.0) (0.0))) } : globals_name_value) in
-(Rlist.of_list [ ({ name = "console"; value = (console : Value_rules.got).value } : globals_name_value); ({ name = "print_line"; value = log_value } : globals_name_value); ({ name = "Math"; value = (math_object : Value_rules.got).value } : globals_name_value); ({ name = "Object"; value = (object_ : Value_rules.got).value } : globals_name_value); ({ name = "String"; value = (string : Value_rules.got).value } : globals_name_value); ({ name = "Array"; value = (array : Value_rules.got).value } : globals_name_value); ({ name = "Number"; value = (number : Value_rules.got).value } : globals_name_value); evaluated_7; evaluated_8 ]))) in
+(Rlist.of_list [ ({ name = "console"; value = (console : Value_rules.got).value } : globals_name_value); ({ name = "print_line"; value = log_value } : globals_name_value); ({ name = "string_from_char_code"; value = char_code_builtin } : globals_name_value); ({ name = "Math"; value = (math_object : Value_rules.got).value } : globals_name_value); ({ name = "Object"; value = (object_ : Value_rules.got).value } : globals_name_value); ({ name = "String"; value = (string : Value_rules.got).value } : globals_name_value); ({ name = "Array"; value = (array : Value_rules.got).value } : globals_name_value); ({ name = "Number"; value = (number : Value_rules.got).value } : globals_name_value); evaluated_7; evaluated_8 ]))) in
 made' := (Rlist.concat (!made') (math_globals));
 Rlist.iter ((Rlist.of_list [ Heap.Timing (Heap.Set_timeout); Heap.Timing (Heap.Set_interval); Heap.Timing (Heap.Clear_timeout); Heap.Timing (Heap.Clear_interval) ])) (fun native ->
 begin

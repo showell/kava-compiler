@@ -66,7 +66,7 @@ n	22	init	Initialized
 n	25	1	Call
 n	26	1	Name
 a	27	1	math_trunc
-a	27	2	Global	23
+a	27	2	Global	24
 a	27	3	12	25
 n	26	2	Single
 n	28	1	Name
@@ -95,7 +95,7 @@ a	37	1	Multiply
 n	37	2	Call
 n	38	1	Name
 a	39	1	math_floor
-a	39	2	Global	20
+a	39	2	Global	21
 a	39	3	13	29
 n	38	2	Single
 n	40	1	Binary

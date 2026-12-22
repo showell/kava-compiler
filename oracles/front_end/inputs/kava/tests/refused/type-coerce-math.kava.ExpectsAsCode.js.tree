@@ -19,7 +19,7 @@ n	6	init	Initialized
 n	9	1	Call
 n	10	1	Name
 a	11	1	math_floor
-a	11	2	Global	20
+a	11	2	Global	21
 a	11	3	3	13
 n	10	2	Single
 n	12	1	Name

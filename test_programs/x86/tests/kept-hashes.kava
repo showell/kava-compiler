@@ -69,7 +69,7 @@ let text = "";
 for (let n = 0; n <= 40; ++n) {
   lengths.set(text, n);
   byLength[text] = n;
-  text += String.fromCharCode(97 + (n % 26));
+  text += string_from_char_code(97 + (n % 26));
 }
 let right = 0;
 for (let n = 0; n <= 40; ++n) {
@@ -81,7 +81,7 @@ print_line(`${lengths.size} ${right} ${lengths.get("")} ${byLength[""]}`);
 // One-byte keys, the table's strings, against literals and built ones.
 const letters = new Map();
 for (const ch of "the quick brown fox") letters.set(ch, (letters.get(ch) ?? 0) + 1);
-print_line(`${letters.get("o")} ${letters.get("ox".slice(0, 1))} ${letters.get(String.fromCharCode(32))} ${letters.size}`);
+print_line(`${letters.get("o")} ${letters.get("ox".slice(0, 1))} ${letters.get(string_from_char_code(32))} ${letters.size}`);
 
 // Numbers made strings, as keys.
 const counts = {};

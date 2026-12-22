@@ -72,6 +72,7 @@ global	penDown()	no site	-	in the table
 global	penUp()	no site	-	in the table
 global	print_line()	5647 sites in 363 programs	first benchmark_kava_programs/bank.kava:122:23	in the table
 global	rect()	no site	-	in the table
+global	string_from_char_code()	no site	-	in the table
 global	stroke()	no site	-	in the table
 global	text()	no site	-	in the table
 global	to_i32()	40 sites in 20 programs	first benchmark_kava_programs/city.kava:21:47	not in the table

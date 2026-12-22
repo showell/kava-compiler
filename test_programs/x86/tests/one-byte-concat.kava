@@ -11,7 +11,7 @@ for (const ch of s) t = ch + t;
 print_line(`${t.slice(0, 12)} ${t.length}`);
 
 const pairs = [];
-for (let i = 0; i < 26; ++i) pairs.push(String.fromCharCode(97 + i) + String.fromCharCode(65 + i));
+for (let i = 0; i < 26; ++i) pairs.push(string_from_char_code(97 + i) + string_from_char_code(65 + i));
 print_line(`${pairs.join(" ")}`);
 
 print_line(`${"" + "x" === "x"} ${"x" + "" === "x"} ${"" + "" === ""} ${("" + "").length}`);

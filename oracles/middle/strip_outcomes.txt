@@ -1485,8 +1485,7 @@ oracles/middle/programs/x86/tests/refused/bitwise-value-boolean.kava	strip text
 oracles/middle/programs/x86/tests/refused/bitwise-value-string.kava	strip text
 oracles/middle/programs/x86/tests/refused/bitwise-value-undefined.kava	strip text
 oracles/middle/programs/x86/tests/refused/call-not-function.kava	strip text
-oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	refused alike
-oracles/middle/programs/x86/tests/refused/char-codes-past-2-63.kava	refused alike
+oracles/middle/programs/x86/tests/refused/char-code-past-2-63.kava	strip text
 oracles/middle/programs/x86/tests/refused/class-instance-listed.kava	strip text
 oracles/middle/programs/x86/tests/refused/conversion-join.kava	strip text
 oracles/middle/programs/x86/tests/refused/conversion-not-function.kava	strip text
