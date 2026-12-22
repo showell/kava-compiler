@@ -4,9 +4,9 @@ oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	25272 bytes,
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	23682 bytes, md5 bbf65751e934693a9823533fde5a4f80
 oracles/wasm/programs/benchmark_kava_programs/rocco.kava	35155 bytes, md5 2d7fd185f7c721ff6291e52c159808b2
 oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	24384 bytes, md5 09a8d710bb7eeac24ba3afd05699a949
-oracles/wasm/programs/canvas/campfire_digest.kava	172232 bytes, md5 1a398cc2f5c7d6b48e79afefceee2db5
-oracles/wasm/programs/canvas/corner_digest.kava	303571 bytes, md5 37d45fcefe15ce5ae01340f1ab8f1fb9
-oracles/wasm/programs/canvas/queens_digest.kava	79792 bytes, md5 14cd3cc450cb56664c2eb864fa10ff92
+oracles/wasm/programs/canvas/campfire_digest.kava	173937 bytes, md5 176b524a222b02f7883c9d123b094ad8
+oracles/wasm/programs/canvas/corner_digest.kava	303451 bytes, md5 ceea64a432a0ddb1a9d5ffc06b44b482
+oracles/wasm/programs/canvas/queens_digest.kava	80196 bytes, md5 55a8f91be97ec084b04d551c61c45101
 oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	20300 bytes, md5 3f96590c7fc9962d567c4b9d933a9749
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	20149 bytes, md5 73b53a6cfc40e868398427924d976bb9
 oracles/wasm/programs/kava/tests/wasm/array-bytes.kava	23130 bytes, md5 d10c95b5d86234a8023dcaf74f0e7913
@@ -161,7 +161,7 @@ oracles/wasm/programs/wasm/tests/map-number-values.kava	24888 bytes, md5 b86df00
 oracles/wasm/programs/wasm/tests/map-set-value-order.kava	22012 bytes, md5 a10606b4cebd225f067932d457b595fd
 oracles/wasm/programs/wasm/tests/map-type-arguments.kava	23892 bytes, md5 75e78aa07d7cb6b746f4d124d1bcb05c
 oracles/wasm/programs/wasm/tests/math-constants-division.kava	18171 bytes, md5 4da32ad1dbec2e5498dbf1db2d22ac31
-oracles/wasm/programs/wasm/tests/math-integers.kava	19383 bytes, md5 66e1d362ed0147160b89840466099c5e
+oracles/wasm/programs/wasm/tests/math-integers.kava	19383 bytes, md5 6fc52d304a28549a7d504bf0b23cda5c
 oracles/wasm/programs/wasm/tests/math-round-edges.kava	19030 bytes, md5 1c6949c95f987bb9933123d962bd5696
 oracles/wasm/programs/wasm/tests/math-round-sweep.kava	38210 bytes, md5 0c4cbe6ebd2518ecb2187e04edfbe480
 oracles/wasm/programs/wasm/tests/new-map.kava	20357 bytes, md5 fdf620e686b0d8e4786585eebb972960
@@ -281,7 +281,7 @@ oracles/wasm/programs/wasm/tests/trap-item-store-negative.kava	18183 bytes, md5 
 oracles/wasm/programs/wasm/tests/trap-item-store-past.kava	18166 bytes, md5 35b8ee1d311a11929d2b1387da208a62
 oracles/wasm/programs/wasm/tests/trap-item-store-strings.kava	19308 bytes, md5 d5a57358c79495ca0f0d77a15700e281
 oracles/wasm/programs/wasm/tests/trap-loop-span-past.kava	19255 bytes, md5 6be91fa76d7ba7d122d192816fed3716
-oracles/wasm/programs/wasm/tests/trap-math-abs-i32.kava	17711 bytes, md5 a90ada4b02ece56aa090478aae70720d
+oracles/wasm/programs/wasm/tests/trap-math-abs-i32.kava	17711 bytes, md5 7fad2ee65468ed4f19bd9fda3872bed5
 oracles/wasm/programs/wasm/tests/trap-to-i32-low.kava	17702 bytes, md5 b883be47e58aa0c986c1c567a62d8bf9
 oracles/wasm/programs/wasm/tests/trap-to-i32.kava	17685 bytes, md5 0af1942f18710fb98b662fd1f88ea3c6
 oracles/wasm/programs/wasm/tests/trap-to-i64-low.kava	17702 bytes, md5 4ee97f42d8b8bb4a7a861c11e2222ec6

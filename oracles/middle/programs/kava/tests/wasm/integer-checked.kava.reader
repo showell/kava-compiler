@@ -103,7 +103,7 @@ checked_edits	60	{start=3254, end=3254, text=" if (!($kava_is_i64(m))) $kava_fai
 checked_edits	61	{start=3268, end=3273, text=""}
 checked_edits	62	{start=3279, end=3279, text=" if (!($kava_is_i64(r))) $kava_fail(\"kava: type r: i64 failed (integer-checked.kava, line 66)\");"}
 body_wraps	0
-uses	157
+uses	155
 uses	0	{name="wide", index=1, line=15, column=10, role=Bound, code=Ordinary}
 uses	1	{name="s", index=3, line=15, column=15, role=Bound, code=Ordinary}
 uses	2	{name="d", index=7, line=15, column=23, role=Bound, code=Ordinary}
@@ -252,15 +252,13 @@ uses	144	{name="to_i32", index=822, line=68, column=73, role=Read, code=Ordinary
 uses	145	{name="n", index=824, line=68, column=80, role=Read, code=Ordinary}
 uses	146	{name="to_i64", index=827, line=68, column=86, role=Read, code=Ordinary}
 uses	147	{name="print_line", index=835, line=69, column=1, role=Read, code=Ordinary}
-uses	148	{name="Math", index=838, line=69, column=15, role=Read, code=Ordinary}
-uses	149	{name="min", index=840, line=69, column=20, role=Field, code=Ordinary}
-uses	150	{name="rem", index=844, line=69, column=27, role=Read, code=Ordinary}
-uses	151	{name="Math", index=853, line=69, column=42, role=Read, code=Ordinary}
-uses	152	{name="max", index=855, line=69, column=47, role=Field, code=Ordinary}
-uses	153	{name="rem", index=857, line=69, column=51, role=Read, code=Ordinary}
-uses	154	{name="div_trunc", index=868, line=69, column=69, role=Read, code=Ordinary}
-uses	155	{name="walked", index=870, line=69, column=79, role=Read, code=Ordinary}
-uses	156	{name="walked", index=872, line=69, column=88, role=Read, code=Ordinary}
+uses	148	{name="math_min", index=838, line=69, column=15, role=Read, code=Ordinary}
+uses	149	{name="rem", index=842, line=69, column=27, role=Read, code=Ordinary}
+uses	150	{name="math_max", index=851, line=69, column=42, role=Read, code=Ordinary}
+uses	151	{name="rem", index=853, line=69, column=51, role=Read, code=Ordinary}
+uses	152	{name="div_trunc", index=864, line=69, column=69, role=Read, code=Ordinary}
+uses	153	{name="walked", index=866, line=69, column=79, role=Read, code=Ordinary}
+uses	154	{name="walked", index=868, line=69, column=88, role=Read, code=Ordinary}
 constants	8
 constants	0	119
 constants	1	169
@@ -294,13 +292,11 @@ loop_bodies	2	{line=41, first=490, past=544}
 loop_bodies	3	{line=48, first=621, past=631}
 loop_bodies	4	{line=50, first=656, past=662}
 loop_bodies	5	{line=53, first=693, past=717}
-sites	6
+sites	4
 sites	0	{index=486, kind=Grown("i")}
 sites	1	{index=623, kind=GrownBy("near")}
 sites	2	{index=658, kind=GrownBy("near")}
 sites	3	{index=695, kind=GrownBy("walked")}
-sites	4	{index=840, kind=Called("min")}
-sites	5	{index=855, kind=Called("max")}
 cost_claims	0
 loop_claims	0
 sizes	0

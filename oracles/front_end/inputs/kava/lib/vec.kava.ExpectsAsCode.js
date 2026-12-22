@@ -17,7 +17,7 @@ function vec3_dot(a    , b    )         { return a.x * b.x + a.y * b.y + a.z * b
 function vec3_cross(a    , b    )     {
 	return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
 }
-function vec3_length(a    )         { return Math.sqrt(vec3_dot(a, a)); }
+function vec3_length(a    )         { return math_sqrt(vec3_dot(a, a)); }
 function vec3_normalize(a    )     {
 	const n         = vec3_length(a);
 	if (n === 0) return { x: 0, y: 0, z: 0 };
@@ -49,12 +49,12 @@ function quat_conjugate(q      )       { return { x: -q.x, y: -q.y, z: -q.z, w: 
 function quat_between(a    , b    )       {
 	const w         = 1 + vec3_dot(a, b);
 	if (w < 0.000001) {
-		const side     = Math.abs(a.x) < 0.9 ? vec3(1, 0, 0) : vec3(0, 0, 1);
+		const side     = math_abs(a.x) < 0.9 ? vec3(1, 0, 0) : vec3(0, 0, 1);
 		const axis     = vec3_normalize(vec3_cross(a, side));
 		return { x: axis.x, y: axis.y, z: axis.z, w: 0 };
 	}
 	const c     = vec3_cross(a, b);
-	const n         = Math.sqrt(c.x * c.x + c.y * c.y + c.z * c.z + w * w);
+	const n         = math_sqrt(c.x * c.x + c.y * c.y + c.z * c.z + w * w);
 	return { x: c.x / n, y: c.y / n, z: c.z / n, w: w / n };
 }
 function quat_rotate(v    , q      )     {

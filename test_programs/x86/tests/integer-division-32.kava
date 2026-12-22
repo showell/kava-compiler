@@ -1,4 +1,4 @@
-// Integer `Math.floor(a / b)` and `a % b` at the edges of the 32-bit
+// Integer `math_floor(a / b)` and `a % b` at the edges of the 32-bit
 // divide (x86/README.md, "An integer kind"): a dividend in [0, 2^32) and a
 // divisor in [1, 2^32) take `div r32`, and the near misses keep the 64-bit
 // `idiv` or the guarded way. Each is held to node. The divisors are an
@@ -10,7 +10,7 @@
 // Dividends up to 2^32 - 1, divisors up to 2^32 - 1: the 32-bit way.
 function near_top(divisors) {
   for (let n = 4294967292; n < 4294967296; ++n) {
-    for (const d of divisors) print_line(`${n} ${d} ${Math.floor(n / d)} ${n % d}`);
+    for (const d of divisors) print_line(`${n} ${d} ${math_floor(n / d)} ${n % d}`);
   }
 }
 
@@ -18,14 +18,14 @@ function near_top(divisors) {
 // stay a 64-bit divide, and 2^32 itself must divide right.
 function past_top(divisors) {
   for (let n = 4294967294; n < 4294967298; ++n) {
-    for (const d of divisors) print_line(`${n} ${d} ${Math.floor(n / d)} ${n % d}`);
+    for (const d of divisors) print_line(`${n} ${d} ${math_floor(n / d)} ${n % d}`);
   }
 }
 
 // A divisor past 2^32 - 1, with a dividend that fits: 64-bit too.
 function wide_divisor(divisors) {
   for (let n = 4294967290; n < 4294967296; ++n) {
-    for (const d of divisors) print_line(`${n} ${d} ${Math.floor(n / d)} ${n % d}`);
+    for (const d of divisors) print_line(`${n} ${d} ${math_floor(n / d)} ${n % d}`);
   }
 }
 
@@ -33,7 +33,7 @@ function wide_divisor(divisors) {
 // infinity, so neither is an `Integer`, and both take the guarded way.
 function zero_divisor(divisors) {
   for (let n = 0; n < 6; ++n) {
-    for (const d of divisors) print_line(`${n} ${d} ${n % d} ${Math.floor(n / d)}`);
+    for (const d of divisors) print_line(`${n} ${d} ${n % d} ${math_floor(n / d)}`);
   }
 }
 
@@ -41,7 +41,7 @@ function zero_divisor(divisors) {
 // down, and remainders keep the dividend's sign (and may be -0).
 function negative_dividend(divisors) {
   for (let n = -7; n <= 7; ++n) {
-    for (const d of divisors) print_line(`${n} ${d} ${Math.floor(n / d)} ${n % d}`);
+    for (const d of divisors) print_line(`${n} ${d} ${math_floor(n / d)} ${n % d}`);
   }
 }
 
@@ -50,7 +50,7 @@ function places(steps) {
   let sum = 0;
   for (let program = 0; program < 4096; ++program) {
     for (const place of steps) {
-      sum = sum + (Math.floor(program / place) % 4) + (program % place);
+      sum = sum + (math_floor(program / place) % 4) + (program % place);
     }
   }
   return sum;

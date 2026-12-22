@@ -3,54 +3,50 @@ file	"quotient-edges.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	27
+uses	25
 uses	0	{name="truncated", index=1, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=7, column=20, role=Bound, code=Ordinary}
 uses	2	{name="b", index=5, line=7, column=23, role=Bound, code=Ordinary}
-uses	3	{name="Math", index=9, line=8, column=10, role=Read, code=Ordinary}
-uses	4	{name="trunc", index=11, line=8, column=15, role=Field, code=Ordinary}
-uses	5	{name="a", index=13, line=8, column=21, role=Read, code=Ordinary}
-uses	6	{name="b", index=15, line=8, column=25, role=Read, code=Ordinary}
-uses	7	{name="floored", index=20, line=10, column=10, role=Bound, code=Ordinary}
-uses	8	{name="a", index=22, line=10, column=18, role=Bound, code=Ordinary}
-uses	9	{name="b", index=24, line=10, column=21, role=Bound, code=Ordinary}
-uses	10	{name="Math", index=28, line=11, column=10, role=Read, code=Ordinary}
-uses	11	{name="floor", index=30, line=11, column=15, role=Field, code=Ordinary}
-uses	12	{name="a", index=32, line=11, column=21, role=Read, code=Ordinary}
-uses	13	{name="b", index=34, line=11, column=25, role=Read, code=Ordinary}
-uses	14	{name="print_line", index=38, line=13, column=1, role=Read, code=Ordinary}
-uses	15	{name="truncated", index=41, line=13, column=15, role=Read, code=Ordinary}
-uses	16	{name="truncated", index=49, line=13, column=50, role=Read, code=Ordinary}
-uses	17	{name="truncated", index=58, line=13, column=86, role=Read, code=Ordinary}
-uses	18	{name="print_line", index=68, line=14, column=1, role=Read, code=Ordinary}
-uses	19	{name="floored", index=71, line=14, column=15, role=Read, code=Ordinary}
-uses	20	{name="floored", index=79, line=14, column=48, role=Read, code=Ordinary}
-uses	21	{name="floored", index=87, line=14, column=81, role=Read, code=Ordinary}
-uses	22	{name="print_line", index=98, line=15, column=1, role=Read, code=Ordinary}
-uses	23	{name="floored", index=101, line=15, column=15, role=Read, code=Ordinary}
-uses	24	{name="floored", index=109, line=15, column=33, role=Read, code=Ordinary}
-uses	25	{name="floored", index=117, line=15, column=51, role=Read, code=Ordinary}
-uses	26	{name="truncated", index=124, line=15, column=98, role=Read, code=Ordinary}
+uses	3	{name="math_trunc", index=9, line=8, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=11, line=8, column=21, role=Read, code=Ordinary}
+uses	5	{name="b", index=13, line=8, column=25, role=Read, code=Ordinary}
+uses	6	{name="floored", index=18, line=10, column=10, role=Bound, code=Ordinary}
+uses	7	{name="a", index=20, line=10, column=18, role=Bound, code=Ordinary}
+uses	8	{name="b", index=22, line=10, column=21, role=Bound, code=Ordinary}
+uses	9	{name="math_floor", index=26, line=11, column=10, role=Read, code=Ordinary}
+uses	10	{name="a", index=28, line=11, column=21, role=Read, code=Ordinary}
+uses	11	{name="b", index=30, line=11, column=25, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=34, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="truncated", index=37, line=13, column=15, role=Read, code=Ordinary}
+uses	14	{name="truncated", index=45, line=13, column=50, role=Read, code=Ordinary}
+uses	15	{name="truncated", index=54, line=13, column=86, role=Read, code=Ordinary}
+uses	16	{name="print_line", index=64, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="floored", index=67, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="floored", index=75, line=14, column=48, role=Read, code=Ordinary}
+uses	19	{name="floored", index=83, line=14, column=81, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=94, line=15, column=1, role=Read, code=Ordinary}
+uses	21	{name="floored", index=97, line=15, column=15, role=Read, code=Ordinary}
+uses	22	{name="floored", index=105, line=15, column=33, role=Read, code=Ordinary}
+uses	23	{name="floored", index=113, line=15, column=51, role=Read, code=Ordinary}
+uses	24	{name="truncated", index=120, line=15, column=98, role=Read, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	2
-bodies	0	{first=8, past=18}
-bodies	1	{first=27, past=37}
+bodies	0	{first=8, past=16}
+bodies	1	{first=25, past=33}
 loop_bodies	0
-sites	2
-sites	0	{index=11, kind=Called("trunc")}
-sites	1	{index=30, kind=Called("floor")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
-functions	0	{name="truncated", first=8, past=18}
-functions	1	{name="floored", first=27, past=37}
+functions	0	{name="truncated", first=8, past=16}
+functions	1	{name="floored", first=25, past=33}
 bodies_typed	2
-bodies_typed	0	{first=8, past=18, typed=false}
-bodies_typed	1	{first=27, past=37, typed=false}
+bodies_typed	0	{first=8, past=16, typed=false}
+bodies_typed	1	{first=25, past=33, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

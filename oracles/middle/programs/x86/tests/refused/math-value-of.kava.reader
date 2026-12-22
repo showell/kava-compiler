@@ -3,7 +3,7 @@ file	"math-value-of.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	25
+uses	24
 uses	0	{name="f", index=1, line=6, column=10, role=Bound, code=Ordinary}
 uses	1	{name="a", index=3, line=6, column=12, role=Bound, code=Ordinary}
 uses	2	{name="s", index=7, line=7, column=7, role=Bound, code=Ordinary}
@@ -14,45 +14,43 @@ uses	6	{name="length", index=22, line=8, column=25, role=Field, code=Ordinary}
 uses	7	{name="i", index=25, line=8, column=35, role=Updated, code=Ordinary}
 uses	8	{name="s", index=27, line=8, column=38, role=Assigned, code=Ordinary}
 uses	9	{name="s", index=29, line=8, column=42, role=Read, code=Ordinary}
-uses	10	{name="Math", index=31, line=8, column=46, role=Read, code=Ordinary}
-uses	11	{name="floor", index=33, line=8, column=51, role=Field, code=Ordinary}
-uses	12	{name="a", index=35, line=8, column=57, role=Read, code=Ordinary}
-uses	13	{name="i", index=37, line=8, column=59, role=Read, code=Ordinary}
-uses	14	{name="s", index=42, line=9, column=10, role=Read, code=Ordinary}
-uses	15	{name="items", index=46, line=12, column=7, role=Bound, code=Ordinary}
-uses	16	{name="items", index=54, line=13, column=1, role=Read, code=Ordinary}
-uses	17	{name="push", index=56, line=13, column=7, role=Field, code=Ordinary}
-uses	18	{name="items", index=63, line=15, column=5, role=Read, code=Ordinary}
-uses	19	{name="push", index=65, line=15, column=11, role=Field, code=Ordinary}
-uses	20	{name="print_line", index=78, line=19, column=1, role=Read, code=Ordinary}
-uses	21	{name="f", index=81, line=19, column=15, role=Read, code=Ordinary}
-uses	22	{name="items", index=83, line=19, column=17, role=Read, code=Ordinary}
-uses	23	{name="items", index=86, line=19, column=27, role=Read, code=Ordinary}
-uses	24	{name="length", index=88, line=19, column=33, role=Field, code=Ordinary}
+uses	10	{name="math_floor", index=31, line=8, column=46, role=Read, code=Ordinary}
+uses	11	{name="a", index=33, line=8, column=57, role=Read, code=Ordinary}
+uses	12	{name="i", index=35, line=8, column=59, role=Read, code=Ordinary}
+uses	13	{name="s", index=40, line=9, column=10, role=Read, code=Ordinary}
+uses	14	{name="items", index=44, line=12, column=7, role=Bound, code=Ordinary}
+uses	15	{name="items", index=52, line=13, column=1, role=Read, code=Ordinary}
+uses	16	{name="push", index=54, line=13, column=7, role=Field, code=Ordinary}
+uses	17	{name="items", index=61, line=15, column=5, role=Read, code=Ordinary}
+uses	18	{name="push", index=63, line=15, column=11, role=Field, code=Ordinary}
+uses	19	{name="print_line", index=76, line=19, column=1, role=Read, code=Ordinary}
+uses	20	{name="f", index=79, line=19, column=15, role=Read, code=Ordinary}
+uses	21	{name="items", index=81, line=19, column=17, role=Read, code=Ordinary}
+uses	22	{name="items", index=84, line=19, column=27, role=Read, code=Ordinary}
+uses	23	{name="length", index=86, line=19, column=33, role=Field, code=Ordinary}
 constants	1
-constants	0	46
+constants	0	44
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=11, past=41}
+loops	0	{first=11, past=39}
 bodies	2
-bodies	0	{first=6, past=44}
-bodies	1	{first=63, past=73}
+bodies	0	{first=6, past=42}
+bodies	1	{first=61, past=71}
 loop_bodies	1
-loop_bodies	0	{line=8, first=27, past=41}
-sites	4
+loop_bodies	0	{line=8, first=27, past=39}
+sites	3
 sites	0	{index=29, kind=GrownBy("s")}
-sites	1	{index=33, kind=Called("floor")}
-sites	2	{index=56, kind=Called("push")}
-sites	3	{index=65, kind=Called("push")}
+sites	1	{index=54, kind=Called("push")}
+sites	2	{index=63, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="f", first=6, past=44}
+functions	0	{name="f", first=6, past=42}
 bodies_typed	2
-bodies_typed	0	{first=6, past=44, typed=false}
-bodies_typed	1	{first=63, past=73, typed=false}
+bodies_typed	0	{first=6, past=42, typed=false}
+bodies_typed	1	{first=61, past=71, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

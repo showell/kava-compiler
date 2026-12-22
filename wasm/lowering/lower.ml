@@ -1039,6 +1039,9 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean
   | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.Number
   | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.Number
+  | Name (("math_pi" | "math_e") as key, Global _, _) ->
+      add ctx (Wasm_instr.F64_const (if key = "math_pi" then 0x1.921fb54442d18p+1 else 0x1.5bf0a8b145769p+1));
+      Some Value_kind.Number
   | Name (_, Local { binding; _ }, _) when Option.is_some (read_constant ctx binding) -> (
       let c = Option.get (read_constant ctx binding) in
       match Constant_bindings.number c with
@@ -1095,9 +1098,6 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer)
       | _ -> known ctx ~kind:Value_kind.Number operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.Number)
   | Unary { operator = Plus; operand; _ } -> value ctx operand
-  | Member { receiver = Name ("Math", Global _, _); key = ("PI" | "E") as key; _ } ->
-      add ctx (Wasm_instr.F64_const (if key = "PI" then 0x1.921fb54442d18p+1 else 0x1.5bf0a8b145769p+1));
-      Some Value_kind.Number
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } ->
       ctx.shared.arguments_called <- true;
       arguments_call ctx Arguments_runtime.array_routine;
@@ -1409,7 +1409,8 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
                add ctx Wasm_instr.Select
            | Too_costly -> branched ~yes:(fun () -> Array.iter (add ctx) yes_span) ~no:(fun () -> Array.iter (add ctx) no_span)));
       Some kind
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> (
+  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name -> (
+      let key = Option.get (Builtin_table.math_key math_name) in
       let singles = Long_lists.map (function Single a -> a | Spread _ -> invalid_arg "Lower: a spread") arguments in
       match number_or (Node_kinds.natural facts e) with
       | Value_kind.Integer ->

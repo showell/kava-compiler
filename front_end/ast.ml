@@ -179,7 +179,11 @@ let global_names (library : library) : string list =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
       "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ]
   in
-  match library with Core -> core | Canvas -> Long_lists.append core canvas
+  let math =
+    [ "math_floor"; "math_ceil"; "math_round"; "math_trunc"; "math_abs"; "math_sign"; "math_sqrt"; "math_min"; "math_max"; "math_fround"; "math_imul";
+      "math_pi"; "math_e" ]
+  in
+  match library with Core -> Long_lists.append core math | Canvas -> Long_lists.append core (Long_lists.append canvas math)
 
 let is_print_line (callee : 'w source_expression) : bool = match callee with Name ("print_line", Global _, _) -> true | _ -> false
 

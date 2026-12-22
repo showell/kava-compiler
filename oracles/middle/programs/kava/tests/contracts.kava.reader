@@ -144,7 +144,7 @@ checked_edits	85	{start=2274, end=2274, text=" if (!($kava_is_i32(sum))) $kava_f
 checked_edits	86	{start=2353, end=2359, text="{ const result ="}
 checked_edits	87	{start=2364, end=2364, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts.kava, line 63)\"); return result; }"}
 body_wraps	0
-uses	155
+uses	151
 uses	0	{name="clamp", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="lo", index=7, line=5, column=24, role=Bound, code=Ordinary}
@@ -224,112 +224,104 @@ uses	75	{name="width", index=263, line=40, column=34, role=Bound, code=Ordinary}
 uses	76	{name="width", index=272, line=40, column=65, role=Read, code=Clausal}
 uses	77	{name="result", index=276, line=40, column=84, role=Read, code=Clausal}
 uses	78	{name="from", index=279, line=41, column=9, role=Bound, code=Ordinary}
-uses	79	{name="Math", index=283, line=41, column=21, role=Read, code=Ordinary}
-uses	80	{name="max", index=285, line=41, column=26, role=Field, code=Ordinary}
-uses	81	{name="Math", index=289, line=41, column=33, role=Read, code=Ordinary}
-uses	82	{name="min", index=291, line=41, column=38, role=Field, code=Ordinary}
-uses	83	{name="a", index=293, line=41, column=42, role=Read, code=Ordinary}
-uses	84	{name="b", index=295, line=41, column=45, role=Read, code=Ordinary}
-uses	85	{name="to", index=300, line=42, column=9, role=Bound, code=Ordinary}
-uses	86	{name="Math", index=304, line=42, column=19, role=Read, code=Ordinary}
-uses	87	{name="min", index=306, line=42, column=24, role=Field, code=Ordinary}
-uses	88	{name="width", index=308, line=42, column=28, role=Read, code=Ordinary}
-uses	89	{name="Math", index=310, line=42, column=35, role=Read, code=Ordinary}
-uses	90	{name="max", index=312, line=42, column=40, role=Field, code=Ordinary}
-uses	91	{name="a", index=314, line=42, column=44, role=Read, code=Ordinary}
-uses	92	{name="b", index=316, line=42, column=47, role=Read, code=Ordinary}
-uses	93	{name="from", index=322, line=43, column=7, role=Read, code=Ordinary}
-uses	94	{name="to", index=324, line=43, column=15, role=Read, code=Ordinary}
-uses	95	{name="fill", index=327, line=43, column=26, role=Read, code=Ordinary}
-uses	96	{name="from", index=329, line=43, column=31, role=Read, code=Ordinary}
-uses	97	{name="to", index=331, line=43, column=37, role=Read, code=Ordinary}
-uses	98	{name="width", index=333, line=43, column=41, role=Read, code=Ordinary}
-uses	99	{name="next", index=341, line=47, column=10, role=Bound, code=Ordinary}
-uses	100	{name="n", index=343, line=47, column=15, role=Bound, code=Ordinary}
-uses	101	{name="n", index=350, line=47, column=37, role=Read, code=Clausal}
-uses	102	{name="result", index=354, line=47, column=53, role=Read, code=Clausal}
-uses	103	{name="old", index=356, line=47, column=64, role=Read, code=Clausal}
-uses	104	{name="n", index=358, line=47, column=68, role=Read, code=Clausal}
-uses	105	{name="n", index=364, line=48, column=10, role=Read, code=Ordinary}
-uses	106	{name="total", index=370, line=52, column=10, role=Bound, code=Ordinary}
-uses	107	{name="n", index=372, line=52, column=16, role=Bound, code=Ordinary}
-uses	108	{name="n", index=381, line=52, column=43, role=Read, code=Clausal}
-uses	109	{name="n", index=383, line=52, column=48, role=Read, code=Clausal}
-uses	110	{name="sum", index=388, line=53, column=7, role=Bound, code=Ordinary}
-uses	111	{name="i", index=397, line=54, column=12, role=Bound, code=Ordinary}
-uses	112	{name="i", index=403, line=54, column=24, role=Read, code=Ordinary}
-uses	113	{name="n", index=405, line=54, column=28, role=Read, code=Ordinary}
-uses	114	{name="i", index=408, line=54, column=33, role=Updated, code=Ordinary}
-uses	115	{name="sum", index=410, line=54, column=36, role=Updated, code=Ordinary}
-uses	116	{name="next", index=412, line=54, column=43, role=Read, code=Ordinary}
-uses	117	{name="i", index=414, line=54, column=48, role=Read, code=Ordinary}
-uses	118	{name="sum", index=418, line=55, column=10, role=Read, code=Ordinary}
-uses	119	{name="digit16", index=422, line=60, column=10, role=Bound, code=Ordinary}
-uses	120	{name="d", index=424, line=60, column=18, role=Bound, code=Ordinary}
-uses	121	{name="d", index=433, line=60, column=45, role=Read, code=Clausal}
-uses	122	{name="d", index=435, line=60, column=50, role=Read, code=Clausal}
-uses	123	{name="d", index=440, line=61, column=10, role=Read, code=Ordinary}
-uses	124	{name="digit_sum", index=444, line=63, column=10, role=Bound, code=Ordinary}
-uses	125	{name="n", index=446, line=63, column=20, role=Bound, code=Ordinary}
-uses	126	{name="n", index=455, line=63, column=47, role=Read, code=Clausal}
-uses	127	{name="v", index=458, line=64, column=7, role=Bound, code=Ordinary}
-uses	128	{name="n", index=462, line=64, column=16, role=Read, code=Ordinary}
-uses	129	{name="sum", index=465, line=65, column=7, role=Bound, code=Ordinary}
-uses	130	{name="v", index=473, line=66, column=10, role=Read, code=Ordinary}
-uses	131	{name="sum", index=478, line=67, column=5, role=Updated, code=Ordinary}
-uses	132	{name="digit16", index=480, line=67, column=12, role=Read, code=Ordinary}
-uses	133	{name="v", index=482, line=67, column=20, role=Read, code=Ordinary}
-uses	134	{name="v", index=487, line=68, column=5, role=Assigned, code=Ordinary}
-uses	135	{name="div_trunc", index=489, line=68, column=9, role=Read, code=Ordinary}
-uses	136	{name="v", index=491, line=68, column=19, role=Read, code=Ordinary}
-uses	137	{name="sum", index=498, line=70, column=10, role=Read, code=Ordinary}
-uses	138	{name="print_line", index=501, line=73, column=1, role=Read, code=Ordinary}
-uses	139	{name="clamp", index=504, line=73, column=15, role=Read, code=Ordinary}
-uses	140	{name="clamp", index=513, line=73, column=33, role=Read, code=Ordinary}
-uses	141	{name="span", index=523, line=73, column=52, role=Read, code=Ordinary}
-uses	142	{name="span", index=532, line=73, column=70, role=Read, code=Ordinary}
-uses	143	{name="print_line", index=543, line=74, column=1, role=Read, code=Ordinary}
-uses	144	{name="before", index=546, line=74, column=15, role=Read, code=Ordinary}
-uses	145	{name="next", index=553, line=74, column=32, role=Read, code=Ordinary}
-uses	146	{name="total", index=558, line=74, column=44, role=Read, code=Ordinary}
-uses	147	{name="fill", index=563, line=74, column=57, role=Read, code=Ordinary}
-uses	148	{name="print_line", index=574, line=75, column=1, role=Read, code=Ordinary}
-uses	149	{name="clipped", index=577, line=75, column=15, role=Read, code=Ordinary}
-uses	150	{name="clipped", index=586, line=75, column=36, role=Read, code=Ordinary}
-uses	151	{name="clipped", index=596, line=75, column=59, role=Read, code=Ordinary}
-uses	152	{name="print_line", index=607, line=76, column=1, role=Read, code=Ordinary}
-uses	153	{name="digit_sum", index=610, line=76, column=15, role=Read, code=Ordinary}
-uses	154	{name="digit_sum", index=615, line=76, column=33, role=Read, code=Ordinary}
+uses	79	{name="math_max", index=283, line=41, column=21, role=Read, code=Ordinary}
+uses	80	{name="math_min", index=287, line=41, column=33, role=Read, code=Ordinary}
+uses	81	{name="a", index=289, line=41, column=42, role=Read, code=Ordinary}
+uses	82	{name="b", index=291, line=41, column=45, role=Read, code=Ordinary}
+uses	83	{name="to", index=296, line=42, column=9, role=Bound, code=Ordinary}
+uses	84	{name="math_min", index=300, line=42, column=19, role=Read, code=Ordinary}
+uses	85	{name="width", index=302, line=42, column=28, role=Read, code=Ordinary}
+uses	86	{name="math_max", index=304, line=42, column=35, role=Read, code=Ordinary}
+uses	87	{name="a", index=306, line=42, column=44, role=Read, code=Ordinary}
+uses	88	{name="b", index=308, line=42, column=47, role=Read, code=Ordinary}
+uses	89	{name="from", index=314, line=43, column=7, role=Read, code=Ordinary}
+uses	90	{name="to", index=316, line=43, column=15, role=Read, code=Ordinary}
+uses	91	{name="fill", index=319, line=43, column=26, role=Read, code=Ordinary}
+uses	92	{name="from", index=321, line=43, column=31, role=Read, code=Ordinary}
+uses	93	{name="to", index=323, line=43, column=37, role=Read, code=Ordinary}
+uses	94	{name="width", index=325, line=43, column=41, role=Read, code=Ordinary}
+uses	95	{name="next", index=333, line=47, column=10, role=Bound, code=Ordinary}
+uses	96	{name="n", index=335, line=47, column=15, role=Bound, code=Ordinary}
+uses	97	{name="n", index=342, line=47, column=37, role=Read, code=Clausal}
+uses	98	{name="result", index=346, line=47, column=53, role=Read, code=Clausal}
+uses	99	{name="old", index=348, line=47, column=64, role=Read, code=Clausal}
+uses	100	{name="n", index=350, line=47, column=68, role=Read, code=Clausal}
+uses	101	{name="n", index=356, line=48, column=10, role=Read, code=Ordinary}
+uses	102	{name="total", index=362, line=52, column=10, role=Bound, code=Ordinary}
+uses	103	{name="n", index=364, line=52, column=16, role=Bound, code=Ordinary}
+uses	104	{name="n", index=373, line=52, column=43, role=Read, code=Clausal}
+uses	105	{name="n", index=375, line=52, column=48, role=Read, code=Clausal}
+uses	106	{name="sum", index=380, line=53, column=7, role=Bound, code=Ordinary}
+uses	107	{name="i", index=389, line=54, column=12, role=Bound, code=Ordinary}
+uses	108	{name="i", index=395, line=54, column=24, role=Read, code=Ordinary}
+uses	109	{name="n", index=397, line=54, column=28, role=Read, code=Ordinary}
+uses	110	{name="i", index=400, line=54, column=33, role=Updated, code=Ordinary}
+uses	111	{name="sum", index=402, line=54, column=36, role=Updated, code=Ordinary}
+uses	112	{name="next", index=404, line=54, column=43, role=Read, code=Ordinary}
+uses	113	{name="i", index=406, line=54, column=48, role=Read, code=Ordinary}
+uses	114	{name="sum", index=410, line=55, column=10, role=Read, code=Ordinary}
+uses	115	{name="digit16", index=414, line=60, column=10, role=Bound, code=Ordinary}
+uses	116	{name="d", index=416, line=60, column=18, role=Bound, code=Ordinary}
+uses	117	{name="d", index=425, line=60, column=45, role=Read, code=Clausal}
+uses	118	{name="d", index=427, line=60, column=50, role=Read, code=Clausal}
+uses	119	{name="d", index=432, line=61, column=10, role=Read, code=Ordinary}
+uses	120	{name="digit_sum", index=436, line=63, column=10, role=Bound, code=Ordinary}
+uses	121	{name="n", index=438, line=63, column=20, role=Bound, code=Ordinary}
+uses	122	{name="n", index=447, line=63, column=47, role=Read, code=Clausal}
+uses	123	{name="v", index=450, line=64, column=7, role=Bound, code=Ordinary}
+uses	124	{name="n", index=454, line=64, column=16, role=Read, code=Ordinary}
+uses	125	{name="sum", index=457, line=65, column=7, role=Bound, code=Ordinary}
+uses	126	{name="v", index=465, line=66, column=10, role=Read, code=Ordinary}
+uses	127	{name="sum", index=470, line=67, column=5, role=Updated, code=Ordinary}
+uses	128	{name="digit16", index=472, line=67, column=12, role=Read, code=Ordinary}
+uses	129	{name="v", index=474, line=67, column=20, role=Read, code=Ordinary}
+uses	130	{name="v", index=479, line=68, column=5, role=Assigned, code=Ordinary}
+uses	131	{name="div_trunc", index=481, line=68, column=9, role=Read, code=Ordinary}
+uses	132	{name="v", index=483, line=68, column=19, role=Read, code=Ordinary}
+uses	133	{name="sum", index=490, line=70, column=10, role=Read, code=Ordinary}
+uses	134	{name="print_line", index=493, line=73, column=1, role=Read, code=Ordinary}
+uses	135	{name="clamp", index=496, line=73, column=15, role=Read, code=Ordinary}
+uses	136	{name="clamp", index=505, line=73, column=33, role=Read, code=Ordinary}
+uses	137	{name="span", index=515, line=73, column=52, role=Read, code=Ordinary}
+uses	138	{name="span", index=524, line=73, column=70, role=Read, code=Ordinary}
+uses	139	{name="print_line", index=535, line=74, column=1, role=Read, code=Ordinary}
+uses	140	{name="before", index=538, line=74, column=15, role=Read, code=Ordinary}
+uses	141	{name="next", index=545, line=74, column=32, role=Read, code=Ordinary}
+uses	142	{name="total", index=550, line=74, column=44, role=Read, code=Ordinary}
+uses	143	{name="fill", index=555, line=74, column=57, role=Read, code=Ordinary}
+uses	144	{name="print_line", index=566, line=75, column=1, role=Read, code=Ordinary}
+uses	145	{name="clipped", index=569, line=75, column=15, role=Read, code=Ordinary}
+uses	146	{name="clipped", index=578, line=75, column=36, role=Read, code=Ordinary}
+uses	147	{name="clipped", index=588, line=75, column=59, role=Read, code=Ordinary}
+uses	148	{name="print_line", index=599, line=76, column=1, role=Read, code=Ordinary}
+uses	149	{name="digit_sum", index=602, line=76, column=15, role=Read, code=Ordinary}
+uses	150	{name="digit_sum", index=607, line=76, column=33, role=Read, code=Ordinary}
 constants	2
 constants	0	279
-constants	1	300
+constants	1	296
 ghost_names	0
 ghost_fields	0
 loops	3
 loops	0	{first=93, past=112}
-loops	1	{first=394, past=417}
-loops	2	{first=471, past=497}
+loops	1	{first=386, past=409}
+loops	2	{first=463, past=489}
 bodies	9
 bodies	0	{first=30, past=51}
 bodies	1	{first=86, past=115}
 bodies	2	{first=142, past=195}
 bodies	3	{first=222, past=251}
-bodies	4	{first=278, past=339}
-bodies	5	{first=363, past=368}
-bodies	6	{first=387, past=420}
-bodies	7	{first=439, past=442}
-bodies	8	{first=457, past=500}
+bodies	4	{first=278, past=331}
+bodies	5	{first=355, past=360}
+bodies	6	{first=379, past=412}
+bodies	7	{first=431, past=434}
+bodies	8	{first=449, past=492}
 loop_bodies	3
 loop_bodies	0	{line=18, first=109, past=112}
-loop_bodies	1	{line=54, first=410, past=417}
-loop_bodies	2	{line=66, first=477, past=497}
-sites	6
-sites	0	{index=285, kind=Called("max")}
-sites	1	{index=291, kind=Called("min")}
-sites	2	{index=306, kind=Called("min")}
-sites	3	{index=312, kind=Called("max")}
-sites	4	{index=410, kind=Grown("sum")}
-sites	5	{index=478, kind=Grown("sum")}
+loop_bodies	1	{line=54, first=402, past=409}
+loop_bodies	2	{line=66, first=469, past=489}
+sites	2
+sites	0	{index=402, kind=Grown("sum")}
+sites	1	{index=470, kind=Grown("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -338,21 +330,21 @@ functions	0	{name="clamp", first=30, past=51}
 functions	1	{name="fill", first=86, past=115}
 functions	2	{name="span", first=142, past=195}
 functions	3	{name="before", first=222, past=251}
-functions	4	{name="clipped", first=278, past=339}
-functions	5	{name="next", first=363, past=368}
-functions	6	{name="total", first=387, past=420}
-functions	7	{name="digit16", first=439, past=442}
-functions	8	{name="digit_sum", first=457, past=500}
+functions	4	{name="clipped", first=278, past=331}
+functions	5	{name="next", first=355, past=360}
+functions	6	{name="total", first=379, past=412}
+functions	7	{name="digit16", first=431, past=434}
+functions	8	{name="digit_sum", first=449, past=492}
 bodies_typed	9
 bodies_typed	0	{first=30, past=51, typed=true}
 bodies_typed	1	{first=86, past=115, typed=true}
 bodies_typed	2	{first=142, past=195, typed=true}
 bodies_typed	3	{first=222, past=251, typed=true}
-bodies_typed	4	{first=278, past=339, typed=true}
-bodies_typed	5	{first=363, past=368, typed=true}
-bodies_typed	6	{first=387, past=420, typed=true}
-bodies_typed	7	{first=439, past=442, typed=true}
-bodies_typed	8	{first=457, past=500, typed=true}
+bodies_typed	4	{first=278, past=331, typed=true}
+bodies_typed	5	{first=355, past=360, typed=true}
+bodies_typed	6	{first=379, past=412, typed=true}
+bodies_typed	7	{first=431, past=434, typed=true}
+bodies_typed	8	{first=449, past=492, typed=true}
 edge_guards	9
 edge_guards	0	{name="clamp", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type lo: i32", line=5}, {position=2, test="$kava_is_i32($kava_a[2])", what="type hi: i32", line=5}]}
 edge_guards	1	{name="fill", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=13}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=13}, {position=2, test="$kava_is_i32($kava_a[2])", what="type width: i32", line=13}]}
@@ -374,10 +366,10 @@ contracted_functions	1	{site=52, name="fill", parameters=[{name="from", shape=Ty
 contracted_functions	2	{site=116, name="span", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 < width", at=133}, {word=Ensures, text="0 <= result", at=137}]}
 contracted_functions	3	{site=196, name="before", parameters=[{name="to", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= to && to <= width", at=209}, {word=Ensures, text="0 <= result", at=217}]}
 contracted_functions	4	{site=252, name="clipped", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}, {name="width", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= width", at=269}, {word=Ensures, text="0 <= result", at=273}]}
-contracted_functions	5	{site=340, name="next", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n < 100", at=349}, {word=Ensures, text="result === old(n) + 1", at=353}]}
-contracted_functions	6	{site=369, name="total", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 100", at=378}]}
-contracted_functions	7	{site=421, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=430}]}
-contracted_functions	8	{site=443, name="digit_sum", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n", at=452}]}
+contracted_functions	5	{site=332, name="next", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n < 100", at=341}, {word=Ensures, text="result === old(n) + 1", at=345}]}
+contracted_functions	6	{site=361, name="total", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && n <= 100", at=370}]}
+contracted_functions	7	{site=413, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=422}]}
+contracted_functions	8	{site=435, name="digit_sum", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n", at=444}]}
 typed_names	11
 typed_names	0	{index=87, shape=i32, text="i32"}
 typed_names	1	{index=96, shape=i32, text="i32"}
@@ -385,21 +377,21 @@ typed_names	2	{index=143, shape=i32, text="i32"}
 typed_names	3	{index=160, shape=i32, text="i32"}
 typed_names	4	{index=223, shape=i32, text="i32"}
 typed_names	5	{index=279, shape=i32, text="i32"}
-typed_names	6	{index=300, shape=i32, text="i32"}
-typed_names	7	{index=388, shape=i32, text="i32"}
-typed_names	8	{index=397, shape=i32, text="i32"}
-typed_names	9	{index=458, shape=i32, text="i32"}
-typed_names	10	{index=465, shape=i32, text="i32"}
+typed_names	6	{index=296, shape=i32, text="i32"}
+typed_names	7	{index=380, shape=i32, text="i32"}
+typed_names	8	{index=389, shape=i32, text="i32"}
+typed_names	9	{index=450, shape=i32, text="i32"}
+typed_names	10	{index=457, shape=i32, text="i32"}
 signatures	9
 signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="lo", shape=Typed(i32, "i32"), rest=false}, {name="hi", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 signatures	1	{site=52, parameters=[{name="from", shape=Typed(i32, "i32"), rest=false}, {name="to", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 signatures	2	{site=116, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 signatures	3	{site=196, parameters=[{name="to", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 signatures	4	{site=252, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}, {name="width", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	5	{site=340, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	6	{site=369, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	7	{site=421, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	8	{site=443, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	5	{site=332, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	6	{site=361, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	7	{site=413, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	8	{site=435, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 typed_parameters	18
 typed_parameters	0	{index=3, shape=i32}
 typed_parameters	1	{index=7, shape=i32}
@@ -415,10 +407,10 @@ typed_parameters	10	{index=203, shape=i32}
 typed_parameters	11	{index=255, shape=i32}
 typed_parameters	12	{index=259, shape=i32}
 typed_parameters	13	{index=263, shape=i32}
-typed_parameters	14	{index=343, shape=i32}
-typed_parameters	15	{index=372, shape=i32}
-typed_parameters	16	{index=424, shape=i32}
-typed_parameters	17	{index=446, shape=i32}
+typed_parameters	14	{index=335, shape=i32}
+typed_parameters	15	{index=364, shape=i32}
+typed_parameters	16	{index=416, shape=i32}
+typed_parameters	17	{index=438, shape=i32}
 typed_fields	0
 tree_cuts	0
 expects	0

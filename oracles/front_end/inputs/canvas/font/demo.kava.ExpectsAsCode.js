@@ -44,7 +44,7 @@ function demo_box(x        , y        , w        , h        , c            , a  
 // least `least`. Gives the cell's width.
 function demo_cell(text        , right        , y        , least        , back            , ink            , out               )         {
 	const tw         = font_width(text, CELL_CAP, CELL_SPACING);
-	const w         = Math.max(least, tw + 2 * CELL_PAD);
+	const w         = math_max(least, tw + 2 * CELL_PAD);
 	const x         = right - w;
 	demo_box(x, y, w, CELL_HEIGHT, back, 1, out);
 	font_draw(text, x + (w - tw) / 2, y + (CELL_HEIGHT - CELL_CAP) / 2, demo_style(CELL_CAP, 0, CELL_SPACING, ink, 2), out);

@@ -17,7 +17,7 @@ let quoted tokens (trap : Trap.t) =
     match trap.operation with
     | Item_trap (Indexed | Stored) -> "[]"
     | Item_trap Text_read -> ( match token_spelling tokens (index_at tokens place) with "[" -> "[]" | name -> name)
-    | Integer_trap (Absolute, _) -> "Math.abs"
+    | Integer_trap (Absolute, _) -> "math_abs"
     | _ -> token_spelling tokens (index_at tokens place)
   in
   { spelling; place }

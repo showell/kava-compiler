@@ -35,7 +35,7 @@ r %= 3;
 print_line(`${r}`);
 const n: number = -0;
 print_line(`${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
-print_line(`${Math.min(0, times(0, -1))} ${Math.max(rem(-4, 2), 0)}`);
+print_line(`${math_min(0, times(0, -1))} ${math_max(rem(-4, 2), 0)}`);
 const items: i64[] = [times(0, -7), rem(-8, 4), negated(0)];
 print_line(`${items.join(",")} ${items[0] + items[1]}`);
 const small: i32 = 0;

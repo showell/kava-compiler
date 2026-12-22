@@ -20,9 +20,9 @@ function frame(t) {
   if (keyIsDown("ArrowRight")) px += SPEED;
   if (keyIsDown("ArrowUp")) py -= SPEED;
   if (keyIsDown("ArrowDown")) py += SPEED;
-  px = Math.max(10, Math.min(390, px));
-  py = Math.max(10, Math.min(390, py));
-  if (Math.abs(px - coinX) < 18 && Math.abs(py - coinY) < 18) {
+  px = math_max(10, math_min(390, px));
+  py = math_max(10, math_min(390, py));
+  if (math_abs(px - coinX) < 18 && math_abs(py - coinY) < 18) {
     ++score;
     print_line(`coin ${score} at ${coinX} ${coinY}`);
     coinX = 40 + random(320);

@@ -3,7 +3,7 @@ file	"integer-division-32.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	106
+uses	100
 uses	0	{name="near_top", index=1, line=11, column=10, role=Bound, code=Ordinary}
 uses	1	{name="divisors", index=3, line=11, column=19, role=Bound, code=Ordinary}
 uses	2	{name="n", index=9, line=12, column=12, role=Bound, code=Ordinary}
@@ -14,172 +14,160 @@ uses	6	{name="divisors", index=26, line=13, column=21, role=Read, code=Ordinary}
 uses	7	{name="print_line", index=28, line=13, column=31, role=Read, code=Ordinary}
 uses	8	{name="n", index=31, line=13, column=45, role=Read, code=Ordinary}
 uses	9	{name="d", index=33, line=13, column=50, role=Read, code=Ordinary}
-uses	10	{name="Math", index=35, line=13, column=55, role=Read, code=Ordinary}
-uses	11	{name="floor", index=37, line=13, column=60, role=Field, code=Ordinary}
-uses	12	{name="n", index=39, line=13, column=66, role=Read, code=Ordinary}
-uses	13	{name="d", index=41, line=13, column=70, role=Read, code=Ordinary}
-uses	14	{name="n", index=44, line=13, column=76, role=Read, code=Ordinary}
-uses	15	{name="d", index=46, line=13, column=80, role=Read, code=Ordinary}
-uses	16	{name="past_top", index=53, line=19, column=10, role=Bound, code=Ordinary}
-uses	17	{name="divisors", index=55, line=19, column=19, role=Bound, code=Ordinary}
-uses	18	{name="n", index=61, line=20, column=12, role=Bound, code=Ordinary}
-uses	19	{name="n", index=65, line=20, column=28, role=Read, code=Ordinary}
-uses	20	{name="n", index=70, line=20, column=46, role=Updated, code=Ordinary}
-uses	21	{name="d", index=76, line=21, column=16, role=Bound, code=Ordinary}
-uses	22	{name="divisors", index=78, line=21, column=21, role=Read, code=Ordinary}
-uses	23	{name="print_line", index=80, line=21, column=31, role=Read, code=Ordinary}
-uses	24	{name="n", index=83, line=21, column=45, role=Read, code=Ordinary}
-uses	25	{name="d", index=85, line=21, column=50, role=Read, code=Ordinary}
-uses	26	{name="Math", index=87, line=21, column=55, role=Read, code=Ordinary}
-uses	27	{name="floor", index=89, line=21, column=60, role=Field, code=Ordinary}
-uses	28	{name="n", index=91, line=21, column=66, role=Read, code=Ordinary}
-uses	29	{name="d", index=93, line=21, column=70, role=Read, code=Ordinary}
-uses	30	{name="n", index=96, line=21, column=76, role=Read, code=Ordinary}
-uses	31	{name="d", index=98, line=21, column=80, role=Read, code=Ordinary}
-uses	32	{name="wide_divisor", index=105, line=26, column=10, role=Bound, code=Ordinary}
-uses	33	{name="divisors", index=107, line=26, column=23, role=Bound, code=Ordinary}
-uses	34	{name="n", index=113, line=27, column=12, role=Bound, code=Ordinary}
-uses	35	{name="n", index=117, line=27, column=28, role=Read, code=Ordinary}
-uses	36	{name="n", index=122, line=27, column=46, role=Updated, code=Ordinary}
-uses	37	{name="d", index=128, line=28, column=16, role=Bound, code=Ordinary}
-uses	38	{name="divisors", index=130, line=28, column=21, role=Read, code=Ordinary}
-uses	39	{name="print_line", index=132, line=28, column=31, role=Read, code=Ordinary}
-uses	40	{name="n", index=135, line=28, column=45, role=Read, code=Ordinary}
-uses	41	{name="d", index=137, line=28, column=50, role=Read, code=Ordinary}
-uses	42	{name="Math", index=139, line=28, column=55, role=Read, code=Ordinary}
-uses	43	{name="floor", index=141, line=28, column=60, role=Field, code=Ordinary}
-uses	44	{name="n", index=143, line=28, column=66, role=Read, code=Ordinary}
-uses	45	{name="d", index=145, line=28, column=70, role=Read, code=Ordinary}
-uses	46	{name="n", index=148, line=28, column=76, role=Read, code=Ordinary}
-uses	47	{name="d", index=150, line=28, column=80, role=Read, code=Ordinary}
-uses	48	{name="zero_divisor", index=157, line=34, column=10, role=Bound, code=Ordinary}
-uses	49	{name="divisors", index=159, line=34, column=23, role=Bound, code=Ordinary}
-uses	50	{name="n", index=165, line=35, column=12, role=Bound, code=Ordinary}
-uses	51	{name="n", index=169, line=35, column=19, role=Read, code=Ordinary}
-uses	52	{name="n", index=174, line=35, column=28, role=Updated, code=Ordinary}
-uses	53	{name="d", index=180, line=36, column=16, role=Bound, code=Ordinary}
-uses	54	{name="divisors", index=182, line=36, column=21, role=Read, code=Ordinary}
-uses	55	{name="print_line", index=184, line=36, column=31, role=Read, code=Ordinary}
-uses	56	{name="n", index=187, line=36, column=45, role=Read, code=Ordinary}
-uses	57	{name="d", index=189, line=36, column=50, role=Read, code=Ordinary}
-uses	58	{name="n", index=191, line=36, column=55, role=Read, code=Ordinary}
-uses	59	{name="d", index=193, line=36, column=59, role=Read, code=Ordinary}
-uses	60	{name="Math", index=195, line=36, column=64, role=Read, code=Ordinary}
-uses	61	{name="floor", index=197, line=36, column=69, role=Field, code=Ordinary}
-uses	62	{name="n", index=199, line=36, column=75, role=Read, code=Ordinary}
-uses	63	{name="d", index=201, line=36, column=79, role=Read, code=Ordinary}
-uses	64	{name="negative_dividend", index=209, line=42, column=10, role=Bound, code=Ordinary}
-uses	65	{name="divisors", index=211, line=42, column=28, role=Bound, code=Ordinary}
-uses	66	{name="n", index=217, line=43, column=12, role=Bound, code=Ordinary}
-uses	67	{name="n", index=222, line=43, column=20, role=Read, code=Ordinary}
-uses	68	{name="n", index=227, line=43, column=30, role=Updated, code=Ordinary}
-uses	69	{name="d", index=233, line=44, column=16, role=Bound, code=Ordinary}
-uses	70	{name="divisors", index=235, line=44, column=21, role=Read, code=Ordinary}
-uses	71	{name="print_line", index=237, line=44, column=31, role=Read, code=Ordinary}
-uses	72	{name="n", index=240, line=44, column=45, role=Read, code=Ordinary}
-uses	73	{name="d", index=242, line=44, column=50, role=Read, code=Ordinary}
-uses	74	{name="Math", index=244, line=44, column=55, role=Read, code=Ordinary}
-uses	75	{name="floor", index=246, line=44, column=60, role=Field, code=Ordinary}
-uses	76	{name="n", index=248, line=44, column=66, role=Read, code=Ordinary}
-uses	77	{name="d", index=250, line=44, column=70, role=Read, code=Ordinary}
-uses	78	{name="n", index=253, line=44, column=76, role=Read, code=Ordinary}
-uses	79	{name="d", index=255, line=44, column=80, role=Read, code=Ordinary}
-uses	80	{name="places", index=262, line=49, column=10, role=Bound, code=Ordinary}
-uses	81	{name="steps", index=264, line=49, column=17, role=Bound, code=Ordinary}
-uses	82	{name="sum", index=268, line=50, column=7, role=Bound, code=Ordinary}
-uses	83	{name="program", index=275, line=51, column=12, role=Bound, code=Ordinary}
-uses	84	{name="program", index=279, line=51, column=25, role=Read, code=Ordinary}
-uses	85	{name="program", index=284, line=51, column=43, role=Updated, code=Ordinary}
-uses	86	{name="place", index=290, line=52, column=16, role=Bound, code=Ordinary}
-uses	87	{name="steps", index=292, line=52, column=25, role=Read, code=Ordinary}
-uses	88	{name="sum", index=295, line=53, column=7, role=Assigned, code=Ordinary}
-uses	89	{name="sum", index=297, line=53, column=13, role=Read, code=Ordinary}
-uses	90	{name="Math", index=300, line=53, column=20, role=Read, code=Ordinary}
-uses	91	{name="floor", index=302, line=53, column=25, role=Field, code=Ordinary}
-uses	92	{name="program", index=304, line=53, column=31, role=Read, code=Ordinary}
-uses	93	{name="place", index=306, line=53, column=41, role=Read, code=Ordinary}
-uses	94	{name="program", index=313, line=53, column=56, role=Read, code=Ordinary}
-uses	95	{name="place", index=315, line=53, column=66, role=Read, code=Ordinary}
-uses	96	{name="sum", index=321, line=56, column=10, role=Read, code=Ordinary}
-uses	97	{name="main", index=325, line=59, column=10, role=Bound, code=Ordinary}
-uses	98	{name="near_top", index=329, line=60, column=3, role=Read, code=Ordinary}
-uses	99	{name="past_top", index=348, line=61, column=3, role=Read, code=Ordinary}
-uses	100	{name="wide_divisor", index=359, line=62, column=3, role=Read, code=Ordinary}
-uses	101	{name="zero_divisor", index=368, line=63, column=3, role=Read, code=Ordinary}
-uses	102	{name="negative_dividend", index=379, line=64, column=3, role=Read, code=Ordinary}
-uses	103	{name="print_line", index=388, line=65, column=3, role=Read, code=Ordinary}
-uses	104	{name="places", index=391, line=65, column=17, role=Read, code=Ordinary}
-uses	105	{name="main", index=411, line=68, column=1, role=Read, code=Ordinary}
+uses	10	{name="math_floor", index=35, line=13, column=55, role=Read, code=Ordinary}
+uses	11	{name="n", index=37, line=13, column=66, role=Read, code=Ordinary}
+uses	12	{name="d", index=39, line=13, column=70, role=Read, code=Ordinary}
+uses	13	{name="n", index=42, line=13, column=76, role=Read, code=Ordinary}
+uses	14	{name="d", index=44, line=13, column=80, role=Read, code=Ordinary}
+uses	15	{name="past_top", index=51, line=19, column=10, role=Bound, code=Ordinary}
+uses	16	{name="divisors", index=53, line=19, column=19, role=Bound, code=Ordinary}
+uses	17	{name="n", index=59, line=20, column=12, role=Bound, code=Ordinary}
+uses	18	{name="n", index=63, line=20, column=28, role=Read, code=Ordinary}
+uses	19	{name="n", index=68, line=20, column=46, role=Updated, code=Ordinary}
+uses	20	{name="d", index=74, line=21, column=16, role=Bound, code=Ordinary}
+uses	21	{name="divisors", index=76, line=21, column=21, role=Read, code=Ordinary}
+uses	22	{name="print_line", index=78, line=21, column=31, role=Read, code=Ordinary}
+uses	23	{name="n", index=81, line=21, column=45, role=Read, code=Ordinary}
+uses	24	{name="d", index=83, line=21, column=50, role=Read, code=Ordinary}
+uses	25	{name="math_floor", index=85, line=21, column=55, role=Read, code=Ordinary}
+uses	26	{name="n", index=87, line=21, column=66, role=Read, code=Ordinary}
+uses	27	{name="d", index=89, line=21, column=70, role=Read, code=Ordinary}
+uses	28	{name="n", index=92, line=21, column=76, role=Read, code=Ordinary}
+uses	29	{name="d", index=94, line=21, column=80, role=Read, code=Ordinary}
+uses	30	{name="wide_divisor", index=101, line=26, column=10, role=Bound, code=Ordinary}
+uses	31	{name="divisors", index=103, line=26, column=23, role=Bound, code=Ordinary}
+uses	32	{name="n", index=109, line=27, column=12, role=Bound, code=Ordinary}
+uses	33	{name="n", index=113, line=27, column=28, role=Read, code=Ordinary}
+uses	34	{name="n", index=118, line=27, column=46, role=Updated, code=Ordinary}
+uses	35	{name="d", index=124, line=28, column=16, role=Bound, code=Ordinary}
+uses	36	{name="divisors", index=126, line=28, column=21, role=Read, code=Ordinary}
+uses	37	{name="print_line", index=128, line=28, column=31, role=Read, code=Ordinary}
+uses	38	{name="n", index=131, line=28, column=45, role=Read, code=Ordinary}
+uses	39	{name="d", index=133, line=28, column=50, role=Read, code=Ordinary}
+uses	40	{name="math_floor", index=135, line=28, column=55, role=Read, code=Ordinary}
+uses	41	{name="n", index=137, line=28, column=66, role=Read, code=Ordinary}
+uses	42	{name="d", index=139, line=28, column=70, role=Read, code=Ordinary}
+uses	43	{name="n", index=142, line=28, column=76, role=Read, code=Ordinary}
+uses	44	{name="d", index=144, line=28, column=80, role=Read, code=Ordinary}
+uses	45	{name="zero_divisor", index=151, line=34, column=10, role=Bound, code=Ordinary}
+uses	46	{name="divisors", index=153, line=34, column=23, role=Bound, code=Ordinary}
+uses	47	{name="n", index=159, line=35, column=12, role=Bound, code=Ordinary}
+uses	48	{name="n", index=163, line=35, column=19, role=Read, code=Ordinary}
+uses	49	{name="n", index=168, line=35, column=28, role=Updated, code=Ordinary}
+uses	50	{name="d", index=174, line=36, column=16, role=Bound, code=Ordinary}
+uses	51	{name="divisors", index=176, line=36, column=21, role=Read, code=Ordinary}
+uses	52	{name="print_line", index=178, line=36, column=31, role=Read, code=Ordinary}
+uses	53	{name="n", index=181, line=36, column=45, role=Read, code=Ordinary}
+uses	54	{name="d", index=183, line=36, column=50, role=Read, code=Ordinary}
+uses	55	{name="n", index=185, line=36, column=55, role=Read, code=Ordinary}
+uses	56	{name="d", index=187, line=36, column=59, role=Read, code=Ordinary}
+uses	57	{name="math_floor", index=189, line=36, column=64, role=Read, code=Ordinary}
+uses	58	{name="n", index=191, line=36, column=75, role=Read, code=Ordinary}
+uses	59	{name="d", index=193, line=36, column=79, role=Read, code=Ordinary}
+uses	60	{name="negative_dividend", index=201, line=42, column=10, role=Bound, code=Ordinary}
+uses	61	{name="divisors", index=203, line=42, column=28, role=Bound, code=Ordinary}
+uses	62	{name="n", index=209, line=43, column=12, role=Bound, code=Ordinary}
+uses	63	{name="n", index=214, line=43, column=20, role=Read, code=Ordinary}
+uses	64	{name="n", index=219, line=43, column=30, role=Updated, code=Ordinary}
+uses	65	{name="d", index=225, line=44, column=16, role=Bound, code=Ordinary}
+uses	66	{name="divisors", index=227, line=44, column=21, role=Read, code=Ordinary}
+uses	67	{name="print_line", index=229, line=44, column=31, role=Read, code=Ordinary}
+uses	68	{name="n", index=232, line=44, column=45, role=Read, code=Ordinary}
+uses	69	{name="d", index=234, line=44, column=50, role=Read, code=Ordinary}
+uses	70	{name="math_floor", index=236, line=44, column=55, role=Read, code=Ordinary}
+uses	71	{name="n", index=238, line=44, column=66, role=Read, code=Ordinary}
+uses	72	{name="d", index=240, line=44, column=70, role=Read, code=Ordinary}
+uses	73	{name="n", index=243, line=44, column=76, role=Read, code=Ordinary}
+uses	74	{name="d", index=245, line=44, column=80, role=Read, code=Ordinary}
+uses	75	{name="places", index=252, line=49, column=10, role=Bound, code=Ordinary}
+uses	76	{name="steps", index=254, line=49, column=17, role=Bound, code=Ordinary}
+uses	77	{name="sum", index=258, line=50, column=7, role=Bound, code=Ordinary}
+uses	78	{name="program", index=265, line=51, column=12, role=Bound, code=Ordinary}
+uses	79	{name="program", index=269, line=51, column=25, role=Read, code=Ordinary}
+uses	80	{name="program", index=274, line=51, column=43, role=Updated, code=Ordinary}
+uses	81	{name="place", index=280, line=52, column=16, role=Bound, code=Ordinary}
+uses	82	{name="steps", index=282, line=52, column=25, role=Read, code=Ordinary}
+uses	83	{name="sum", index=285, line=53, column=7, role=Assigned, code=Ordinary}
+uses	84	{name="sum", index=287, line=53, column=13, role=Read, code=Ordinary}
+uses	85	{name="math_floor", index=290, line=53, column=20, role=Read, code=Ordinary}
+uses	86	{name="program", index=292, line=53, column=31, role=Read, code=Ordinary}
+uses	87	{name="place", index=294, line=53, column=41, role=Read, code=Ordinary}
+uses	88	{name="program", index=301, line=53, column=56, role=Read, code=Ordinary}
+uses	89	{name="place", index=303, line=53, column=66, role=Read, code=Ordinary}
+uses	90	{name="sum", index=309, line=56, column=10, role=Read, code=Ordinary}
+uses	91	{name="main", index=313, line=59, column=10, role=Bound, code=Ordinary}
+uses	92	{name="near_top", index=317, line=60, column=3, role=Read, code=Ordinary}
+uses	93	{name="past_top", index=336, line=61, column=3, role=Read, code=Ordinary}
+uses	94	{name="wide_divisor", index=347, line=62, column=3, role=Read, code=Ordinary}
+uses	95	{name="zero_divisor", index=356, line=63, column=3, role=Read, code=Ordinary}
+uses	96	{name="negative_dividend", index=367, line=64, column=3, role=Read, code=Ordinary}
+uses	97	{name="print_line", index=376, line=65, column=3, role=Read, code=Ordinary}
+uses	98	{name="places", index=379, line=65, column=17, role=Read, code=Ordinary}
+uses	99	{name="main", index=399, line=68, column=1, role=Read, code=Ordinary}
 constants	6
 constants	0	24
-constants	1	76
-constants	2	128
-constants	3	180
-constants	4	233
-constants	5	290
+constants	1	74
+constants	2	124
+constants	3	174
+constants	4	225
+constants	5	280
 ghost_names	0
 ghost_fields	0
 loops	12
-loops	0	{first=21, past=50}
-loops	1	{first=6, past=51}
-loops	2	{first=73, past=102}
-loops	3	{first=58, past=103}
-loops	4	{first=125, past=154}
-loops	5	{first=110, past=155}
-loops	6	{first=177, past=206}
-loops	7	{first=162, past=207}
-loops	8	{first=230, past=259}
-loops	9	{first=214, past=260}
-loops	10	{first=287, past=319}
-loops	11	{first=272, past=320}
+loops	0	{first=21, past=48}
+loops	1	{first=6, past=49}
+loops	2	{first=71, past=98}
+loops	3	{first=56, past=99}
+loops	4	{first=121, past=148}
+loops	5	{first=106, past=149}
+loops	6	{first=171, past=198}
+loops	7	{first=156, past=199}
+loops	8	{first=222, past=249}
+loops	9	{first=206, past=250}
+loops	10	{first=277, past=307}
+loops	11	{first=262, past=308}
 bodies	7
-bodies	0	{first=6, past=51}
-bodies	1	{first=58, past=103}
-bodies	2	{first=110, past=155}
-bodies	3	{first=162, past=207}
-bodies	4	{first=214, past=260}
-bodies	5	{first=267, past=323}
-bodies	6	{first=329, past=410}
+bodies	0	{first=6, past=49}
+bodies	1	{first=56, past=99}
+bodies	2	{first=106, past=149}
+bodies	3	{first=156, past=199}
+bodies	4	{first=206, past=250}
+bodies	5	{first=257, past=311}
+bodies	6	{first=317, past=398}
 loop_bodies	12
-loop_bodies	0	{line=13, first=28, past=50}
-loop_bodies	1	{line=12, first=20, past=51}
-loop_bodies	2	{line=21, first=80, past=102}
-loop_bodies	3	{line=20, first=72, past=103}
-loop_bodies	4	{line=28, first=132, past=154}
-loop_bodies	5	{line=27, first=124, past=155}
-loop_bodies	6	{line=36, first=184, past=206}
-loop_bodies	7	{line=35, first=176, past=207}
-loop_bodies	8	{line=44, first=237, past=259}
-loop_bodies	9	{line=43, first=229, past=260}
-loop_bodies	10	{line=52, first=294, past=319}
-loop_bodies	11	{line=51, first=286, past=320}
-sites	7
-sites	0	{index=37, kind=Called("floor")}
-sites	1	{index=89, kind=Called("floor")}
-sites	2	{index=141, kind=Called("floor")}
-sites	3	{index=197, kind=Called("floor")}
-sites	4	{index=246, kind=Called("floor")}
-sites	5	{index=297, kind=GrownBy("sum")}
-sites	6	{index=302, kind=Called("floor")}
+loop_bodies	0	{line=13, first=28, past=48}
+loop_bodies	1	{line=12, first=20, past=49}
+loop_bodies	2	{line=21, first=78, past=98}
+loop_bodies	3	{line=20, first=70, past=99}
+loop_bodies	4	{line=28, first=128, past=148}
+loop_bodies	5	{line=27, first=120, past=149}
+loop_bodies	6	{line=36, first=178, past=198}
+loop_bodies	7	{line=35, first=170, past=199}
+loop_bodies	8	{line=44, first=229, past=249}
+loop_bodies	9	{line=43, first=221, past=250}
+loop_bodies	10	{line=52, first=284, past=307}
+loop_bodies	11	{line=51, first=276, past=308}
+sites	1
+sites	0	{index=287, kind=GrownBy("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	7
-functions	0	{name="near_top", first=6, past=51}
-functions	1	{name="past_top", first=58, past=103}
-functions	2	{name="wide_divisor", first=110, past=155}
-functions	3	{name="zero_divisor", first=162, past=207}
-functions	4	{name="negative_dividend", first=214, past=260}
-functions	5	{name="places", first=267, past=323}
-functions	6	{name="main", first=329, past=410}
+functions	0	{name="near_top", first=6, past=49}
+functions	1	{name="past_top", first=56, past=99}
+functions	2	{name="wide_divisor", first=106, past=149}
+functions	3	{name="zero_divisor", first=156, past=199}
+functions	4	{name="negative_dividend", first=206, past=250}
+functions	5	{name="places", first=257, past=311}
+functions	6	{name="main", first=317, past=398}
 bodies_typed	7
-bodies_typed	0	{first=6, past=51, typed=false}
-bodies_typed	1	{first=58, past=103, typed=false}
-bodies_typed	2	{first=110, past=155, typed=false}
-bodies_typed	3	{first=162, past=207, typed=false}
-bodies_typed	4	{first=214, past=260, typed=false}
-bodies_typed	5	{first=267, past=323, typed=false}
-bodies_typed	6	{first=329, past=410, typed=false}
+bodies_typed	0	{first=6, past=49, typed=false}
+bodies_typed	1	{first=56, past=99, typed=false}
+bodies_typed	2	{first=106, past=149, typed=false}
+bodies_typed	3	{first=156, past=199, typed=false}
+bodies_typed	4	{first=206, past=250, typed=false}
+bodies_typed	5	{first=257, past=311, typed=false}
+bodies_typed	6	{first=317, past=398, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

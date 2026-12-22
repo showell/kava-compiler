@@ -348,239 +348,221 @@ n	123	3	Text
 a	134	1	 coords=
 a	123	4	24	69
 n	122	3	Call
-n	135	1	Member
-n	136	1	Name
-a	137	1	Math
-a	137	2	Global	1
-a	137	3	24	84
-a	136	2	round
-a	136	3	24	88
+n	135	1	Name
+a	136	1	math_round
+a	136	2	Global	22
+a	136	3	24	84
 n	135	2	Single
-n	138	1	Binary
-a	139	1	Multiply
-n	139	2	Name
-a	140	1	coords
-a	140	2	Local	0	1
-a	140	3	24	95
-n	139	3	Number
-a	141	1	408f400000000000
-a	141	2	Integer
-a	139	4	24	102
+n	137	1	Binary
+a	138	1	Multiply
+n	138	2	Name
+a	139	1	coords
+a	139	2	Local	0	1
+a	139	3	24	95
+n	138	3	Number
+a	140	1	408f400000000000
+a	140	2	Integer
+a	138	4	24	102
 a	135	3	24	94
 a	122	4	24	82
 n	121	3	Text
-a	142	1	 colours=
+a	141	1	 colours=
 a	121	4	24	110
 n	120	3	Call
-n	143	1	Member
-n	144	1	Name
-a	145	1	Math
-a	145	2	Global	1
-a	145	3	24	126
-a	144	2	round
-a	144	3	24	130
-n	143	2	Single
-n	146	1	Binary
-a	147	1	Multiply
-n	147	2	Name
-a	148	1	colours
-a	148	2	Local	0	3
-a	148	3	24	137
-n	147	3	Number
-a	149	1	408f400000000000
-a	149	2	Integer
-a	147	4	24	145
-a	143	3	24	136
+n	142	1	Name
+a	143	1	math_round
+a	143	2	Global	22
+a	143	3	24	126
+n	142	2	Single
+n	144	1	Binary
+a	145	1	Multiply
+n	145	2	Name
+a	146	1	colours
+a	146	2	Local	0	3
+a	146	3	24	137
+n	145	3	Number
+a	147	1	408f400000000000
+a	147	2	Integer
+a	145	4	24	145
+a	142	3	24	136
 a	120	4	24	124
 n	119	3	Text
-a	150	1	 order=
+a	148	1	 order=
 a	119	4	24	153
 n	118	3	Call
-n	151	1	Member
-n	152	1	Name
-a	153	1	Math
-a	153	2	Global	1
-a	153	3	24	167
-a	152	2	round
-a	152	3	24	171
-n	151	2	Single
-n	154	1	Name
-a	155	1	order
-a	155	2	Local	0	4
-a	155	3	24	178
-a	151	3	24	177
+n	149	1	Name
+a	150	1	math_round
+a	150	2	Global	22
+a	150	3	24	167
+n	149	2	Single
+n	151	1	Name
+a	152	1	order
+a	152	2	Local	0	4
+a	152	3	24	178
+a	149	3	24	177
 a	118	4	24	165
 n	117	3	Text
-a	156	1	 faults=
+a	153	1	 faults=
 a	117	4	24	185
 n	116	3	Call
-n	157	1	Name
-a	158	1	font_faults
-a	158	2	Undeclared
-a	158	3	24	200
-a	157	3	24	211
+n	154	1	Name
+a	155	1	font_faults
+a	155	2	Undeclared
+a	155	3	24	200
+a	154	3	24	211
 a	116	4	24	198
 a	115	3	24	14
 a	112	3	24	12
 n	3	statements	Expression
-n	159	1	Call
-n	160	1	Name
-a	161	1	print_line
-a	161	2	Global	19
-a	161	3	25	2
-n	160	2	Single
-n	162	1	Template
-a	163	1	
-a	163	1	
+n	156	1	Call
+n	157	1	Name
+a	158	1	print_line
+a	158	2	Global	19
+a	158	3	25	2
+n	157	2	Single
+n	159	1	Template
+a	160	1	
+a	160	1	
+n	160	2	Binary
+a	161	1	Add
+n	161	2	Binary
+a	162	1	Add
+n	162	2	Binary
+a	163	1	Add
 n	163	2	Binary
 a	164	1	Add
 n	164	2	Binary
 a	165	1	Add
-n	165	2	Binary
-a	166	1	Add
-n	166	2	Binary
-a	167	1	Add
-n	167	2	Binary
-a	168	1	Add
-n	168	2	Text
-a	169	1	width ROC=
-n	168	3	Call
-n	170	1	Member
+n	165	2	Text
+a	166	1	width ROC=
+n	165	3	Call
+n	167	1	Name
+a	168	1	math_round
+a	168	2	Global	22
+a	168	3	25	31
+n	167	2	Single
+n	169	1	Binary
+a	170	1	Multiply
+n	170	2	Call
 n	171	1	Name
-a	172	1	Math
-a	172	2	Global	1
-a	172	3	25	31
-a	171	2	round
-a	171	3	25	35
-n	170	2	Single
-n	173	1	Binary
-a	174	1	Multiply
-n	174	2	Call
-n	175	1	Name
-a	176	1	font_width
-a	176	2	Undeclared
-a	176	3	25	42
-n	175	2	Single
-n	177	1	Text
-a	178	1	ROC
-n	175	2	Single
-n	179	1	Number
-a	180	1	4026000000000000
-a	180	2	Integer
-n	175	2	Single
-n	181	1	Number
-a	182	1	3fac28f5c28f5c29
-a	182	2	Decimal
-a	175	3	25	52
-n	174	3	Number
-a	183	1	408f400000000000
-a	183	2	Integer
-a	174	4	25	71
-a	170	3	25	41
-a	168	4	25	29
-n	167	3	Text
-a	184	1	 91:23=
-a	167	4	25	79
-n	166	3	Call
-n	185	1	Member
-n	186	1	Name
-a	187	1	Math
-a	187	2	Global	1
-a	187	3	25	93
-a	186	2	round
-a	186	3	25	97
+a	172	1	font_width
+a	172	2	Undeclared
+a	172	3	25	42
+n	171	2	Single
+n	173	1	Text
+a	174	1	ROC
+n	171	2	Single
+n	175	1	Number
+a	176	1	4026000000000000
+a	176	2	Integer
+n	171	2	Single
+n	177	1	Number
+a	178	1	3fac28f5c28f5c29
+a	178	2	Decimal
+a	171	3	25	52
+n	170	3	Number
+a	179	1	408f400000000000
+a	179	2	Integer
+a	170	4	25	71
+a	167	3	25	41
+a	165	4	25	29
+n	164	3	Text
+a	180	1	 91:23=
+a	164	4	25	79
+n	163	3	Call
+n	181	1	Name
+a	182	1	math_round
+a	182	2	Global	22
+a	182	3	25	93
+n	181	2	Single
+n	183	1	Binary
+a	184	1	Multiply
+n	184	2	Call
+n	185	1	Name
+a	186	1	font_width
+a	186	2	Undeclared
+a	186	3	25	104
 n	185	2	Single
-n	188	1	Binary
-a	189	1	Multiply
-n	189	2	Call
-n	190	1	Name
-a	191	1	font_width
-a	191	2	Undeclared
-a	191	3	25	104
-n	190	2	Single
-n	192	1	Text
-a	193	1	91:23
-n	190	2	Single
-n	194	1	Number
-a	195	1	4026000000000000
-a	195	2	Integer
-n	190	2	Single
-n	196	1	Number
-a	197	1	3fac28f5c28f5c29
-a	197	2	Decimal
-a	190	3	25	114
-n	189	3	Number
-a	198	1	408f400000000000
-a	198	2	Integer
-a	189	4	25	135
-a	185	3	25	103
-a	166	4	25	91
-n	165	3	Text
-a	199	1	 GOAL=
-a	165	4	25	143
-n	164	3	Call
-n	200	1	Member
-n	201	1	Name
-a	202	1	Math
-a	202	2	Global	1
-a	202	3	25	156
-a	201	2	round
-a	201	3	25	160
-n	200	2	Single
-n	203	1	Binary
-a	204	1	Multiply
-n	204	2	Call
-n	205	1	Name
-a	206	1	font_width
-a	206	2	Undeclared
-a	206	3	25	167
-n	205	2	Single
-n	207	1	Text
-a	208	1	GOALLLLLL!
-n	205	2	Single
-n	209	1	Number
-a	210	1	404e000000000000
-a	210	2	Integer
-n	205	2	Single
-n	211	1	Number
-a	212	1	3f9eb851eb851eb8
-a	212	2	Decimal
-a	205	3	25	177
-n	204	3	Number
-a	213	1	408f400000000000
-a	213	2	Integer
-a	204	4	25	202
-a	200	3	25	166
-a	164	4	25	154
-a	163	3	25	14
-a	160	3	25	12
+n	187	1	Text
+a	188	1	91:23
+n	185	2	Single
+n	189	1	Number
+a	190	1	4026000000000000
+a	190	2	Integer
+n	185	2	Single
+n	191	1	Number
+a	192	1	3fac28f5c28f5c29
+a	192	2	Decimal
+a	185	3	25	114
+n	184	3	Number
+a	193	1	408f400000000000
+a	193	2	Integer
+a	184	4	25	135
+a	181	3	25	103
+a	163	4	25	91
+n	162	3	Text
+a	194	1	 GOAL=
+a	162	4	25	143
+n	161	3	Call
+n	195	1	Name
+a	196	1	math_round
+a	196	2	Global	22
+a	196	3	25	156
+n	195	2	Single
+n	197	1	Binary
+a	198	1	Multiply
+n	198	2	Call
+n	199	1	Name
+a	200	1	font_width
+a	200	2	Undeclared
+a	200	3	25	167
+n	199	2	Single
+n	201	1	Text
+a	202	1	GOALLLLLL!
+n	199	2	Single
+n	203	1	Number
+a	204	1	404e000000000000
+a	204	2	Integer
+n	199	2	Single
+n	205	1	Number
+a	206	1	3f9eb851eb851eb8
+a	206	2	Decimal
+a	199	3	25	177
+n	198	3	Number
+a	207	1	408f400000000000
+a	207	2	Integer
+a	198	4	25	202
+a	195	3	25	166
+a	161	4	25	154
+a	160	3	25	14
+a	157	3	25	12
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	8	1
 a	2	2	Local	0	0
 n	1	statements	FunctionDeclaration
-n	214	1	FunctionDefinition
-a	215	name	main
-n	215	binding	Plain
-n	215	statements	Expression
-n	217	1	Call
-n	218	1	Name
-a	219	1	digest_demo
-a	219	2	Local	1	0
-a	219	3	29	2
-a	218	3	29	13
-a	215	capture	CapturesNothing
-a	215	form	Ordinary
-a	215	at	28	1
-a	214	2	Local	0	1
+n	208	1	FunctionDefinition
+a	209	name	main
+n	209	binding	Plain
+n	209	statements	Expression
+n	211	1	Call
+n	212	1	Name
+a	213	1	digest_demo
+a	213	2	Local	1	0
+a	213	3	29	2
+a	212	3	29	13
+a	209	capture	CapturesNothing
+a	209	form	Ordinary
+a	209	at	28	1
+a	208	2	Local	0	1
 n	1	statements	Expression
-n	220	1	Call
-n	221	1	Name
-a	222	1	main
-a	222	2	Local	0	1
-a	222	3	32	1
-a	221	3	32	5
+n	214	1	Call
+n	215	1	Name
+a	216	1	main
+a	216	2	Local	0	1
+a	216	3	32	1
+a	215	3	32	5
 n	1	scoping	Scoped
-a	223	1	digest_demo
-a	223	1	main
+a	217	1	digest_demo
+a	217	1	main
 a	1	capture	Captures

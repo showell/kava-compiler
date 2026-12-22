@@ -2,7 +2,7 @@
 // i64s (wasm/roc/LowerSignatures.roc, `integer_signatures`): a counter passed down, a
 // literal argument (an i64 constant at the call), a negative argument (a
 // difference: a literal `-5` is a negation, a double, and makes its
-// parameter a number), a parameter rounded down by `Math.floor(n / w)`, two
+// parameter a number), a parameter rounded down by `math_floor(n / w)`, two
 // parameters of which one is an integer and one a fraction, a parameter
 // written with a fraction inside its function (an f64 still), and a
 // recursion, held to node.
@@ -24,10 +24,10 @@ function down(n: i32): i32 {
   return n + down(n - 1);
 }
 function bucket(n: i32, w: i32): number {
-  return Math.floor(to_number(n) / to_number(w));
+  return math_floor(to_number(n) / to_number(w));
 }
 function digit(bits: i32, place: i32): number {
-  return Math.floor(to_number(bits) / to_number(place)) % 4;
+  return math_floor(to_number(bits) / to_number(place)) % 4;
 }
 let total: i32 = 0;
 for (let i: i32 = 0; i < 13; ++i) total = total + scaled(i - 6, 3);

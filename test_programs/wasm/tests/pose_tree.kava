@@ -25,7 +25,7 @@ function quatMul(lent a: Quat, lent b: Quat): own Quat {
 }
 
 function quatNormalize(lent q: Quat): own Quat {
-  const n: number = Math.sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+  const n: number = math_sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
   return { x: q.x / n, y: q.y / n, z: q.z / n, w: q.w / n };
 }
 
@@ -103,7 +103,7 @@ function main(): void {
   let total: number = 0;
   for (let f: i64 = 1; f <= 60; ++f) {
     total = total + frame(inout locals, lent spins, lent axes, lent points, inout worlds);
-    if (f % 10 === 0) print_line(`frame ${f} checksum ${Math.round(total * 1000)}`);
+    if (f % 10 === 0) print_line(`frame ${f} checksum ${math_round(total * 1000)}`);
   }
 }
 

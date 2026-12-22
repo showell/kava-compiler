@@ -40,8 +40,8 @@ const copied = [...t];
 let most = copied[0];
 let least = copied[0];
 for (const v of copied) {
-  most = Math.max(most, v);
-  least = Math.min(least, v);
+  most = math_max(most, v);
+  least = math_min(least, v);
 }
 print_line(`${[...t, 7]} ${[0, ...t]} ${most} ${least} ${t.concat([8]).concat([10])}`);
 const m = new Map();

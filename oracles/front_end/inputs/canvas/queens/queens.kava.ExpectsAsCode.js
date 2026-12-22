@@ -98,8 +98,8 @@ function floor_of(floor       , kind        )         {
 
 // ═══ The search ═══
 
-// How far apart two columns are, `Math.abs(a - b)` in queens.js: an i32's
-// `Math.abs` traps at -2^31, a trap on a call, which neither js-x86 nor
+// How far apart two columns are, `math_abs(a - b)` in queens.js: an i32's
+// `math_abs` traps at -2^31, a trap on a call, which neither js-x86 nor
 // wasm compiles yet, so it is written out.
 function distance(a     , b     )      {
 	const d      = a - b;
@@ -332,7 +332,7 @@ function families(solutions         , n     )           {
 // ═══ The plan: the events, timed ═══
 
 function smooth(x        )         {
-	const c         = Math.min(1, Math.max(0, x));
+	const c         = math_min(1, math_max(0, x));
 	return c * c * (3 - 2 * c);
 }
 
@@ -404,11 +404,11 @@ function plan_made()       {
 			++i;
 			continue;
 		}
-		let dur         = Math.max(beat_of(S.beat, e.kind) / speed, floor_of(S.floor, e.kind));
+		let dur         = math_max(beat_of(S.beat, e.kind) / speed, floor_of(S.floor, e.kind));
 		if (e.kind === "solution") {
 			if (i === first_win) dur = pace.victory;
 			else if (snap) dur = pace.flash;
-			else dur = Math.max(S.floor.solution, S.beat.solution * math_pow(S.solution_decay, solved - 2));
+			else dur = math_max(S.floor.solution, S.beat.solution * math_pow(S.solution_decay, solved - 2));
 		}
 		const timed        = timed_of(e, clock, dur, speed, snap, i === first_win, [solved, backs, dead]);
 		if (e.kind === "solution") {
@@ -426,7 +426,7 @@ function plan_made()       {
 	}
 	const last        = event_numbered(events, to_i32(events.length - 1));
 	let family_count      = 0;
-	for (const f of fam) family_count = Math.max(family_count, f.family);
+	for (const f of fam) family_count = math_max(family_count, f.family);
 	events.push(timed_of(beat_event("final", last.after), clock, S.beat.final, last.speed, false, false, [solved, backs, dead]));
 	starts.push(clock);
 	clock += S.beat.final;
@@ -485,17 +485,17 @@ function start_at(starts          , looped        )                             
 function event_at(t        )     {
 	const P       = plan();
 	const cycle         = P.cycle;
-	const looped         = t - Math.floor(t / cycle) * cycle;
+	const looped         = t - math_floor(t / cycle) * cycle;
 	const lo      = start_at(P.starts, looped);
 	const e        = event_numbered(P.events, lo);
-	return { index: lo, event: e, u: Math.min(1, Math.max(0, (looped - e.start) / e.dur)), local: looped - e.start, looped: looped };
+	return { index: lo, event: e, u: math_min(1, math_max(0, (looped - e.start) / e.dur)), local: looped - e.start, looped: looped };
 }
 
 // ═══ The board at t: where each queen is ═══
 
 function ease(x        )         {
-	const c         = Math.min(1, Math.max(0, x));
-	return 0.5 - 0.5 * math_cos(Math.PI * c);
+	const c         = math_min(1, math_max(0, x));
+	return 0.5 - 0.5 * math_cos(math_pi * c);
 }
 
 function board_at(t        )        {
@@ -521,7 +521,7 @@ function board_at(t        )        {
 	}
 	if (e.kind === "place") {
 		const fall         = ease(u / 0.7);
-		queens.push({ row: e.row, x: e.to, lift: S.lift * 2.2 * (1 - fall), alpha: Math.min(1, u / 0.35), scale: 1, moving: u < 0.7 });
+		queens.push({ row: e.row, x: e.to, lift: S.lift * 2.2 * (1 - fall), alpha: math_min(1, u / 0.35), scale: 1, moving: u < 0.7 });
 		if (u >= 0.7) columns[e.row] = e.to;
 	} else if (e.kind === "advance") {
 		const up         = ease(u / 0.22);
@@ -558,11 +558,11 @@ const LAYER_GHOST      = 7;
 const LAYER_FLASH      = 8;
 
 function clamp255(v        )         {
-	return Math.round(Math.min(255, Math.max(0, v)));
+	return math_round(math_min(255, math_max(0, v)));
 }
 
 function emit(out        , pts          , colour        , alpha        , layer     , add     )       {
-	out.push({ pts: pts, r: clamp255(colour[0]), g: clamp255(colour[1]), b: clamp255(colour[2]), a: Math.min(1, Math.max(0, alpha)), add: add, layer: layer, depth: 0 });
+	out.push({ pts: pts, r: clamp255(colour[0]), g: clamp255(colour[1]), b: clamp255(colour[2]), a: math_min(1, math_max(0, alpha)), add: add, layer: layer, depth: 0 });
 }
 
 function rect(out        , x0        , y0        , x1        , y1        , colour        , alpha        , layer     )       {
@@ -572,7 +572,7 @@ function rect(out        , x0        , y0        , x1        , y1        , colou
 function line(out        , ax        , ay        , bx        , by        , width        , colour        , alpha        , layer     )       {
 	const dx         = bx - ax;
 	const dy         = by - ay;
-	const len         = Math.sqrt(dx * dx + dy * dy);
+	const len         = math_sqrt(dx * dx + dy * dy);
 	if (len < 1e-6) return;
 	const nx         = -dy / len * width / 2;
 	const ny         = dx / len * width / 2;
@@ -582,7 +582,7 @@ function line(out        , ax        , ay        , bx        , by        , width
 function blob(out        , cx        , cy        , rx        , ry        , sides     , colour        , alpha        , layer     , add     )       {
 	const pts           = [];
 	for (let k      = 0; k < sides; ++k) {
-		const ang         = 2 * Math.PI * k / sides;
+		const ang         = 2 * math_pi * k / sides;
 		pts.push(cx + rx * math_cos(ang));
 		pts.push(cy + ry * math_sin(ang));
 	}
@@ -641,7 +641,7 @@ function attackers(cols       , row     , n     )        {
 	const out        = [];
 	for (let col      = 0; col < n; ++col) {
 		let by      = -1;
-		for (let r      = 0; r < Math.min(row, cols.length); ++r) {
+		for (let r      = 0; r < math_min(row, cols.length); ++r) {
 			if (cols[r] === col || distance(cols[r], col) === row - r) by = r;
 		}
 		out.push(by);
@@ -701,7 +701,7 @@ function frame(t        , width        , height        )         {
 	if (focus >= 0) {
 		const hit        = attackers(below_focus, focus, n);
 		const stuck          = e.kind === "stuck";
-		const pulse         = stuck ? 0.55 + 0.45 * math_cos(2 * Math.PI * Math.min(3, 1 + Math.floor(e.dur * 1.6)) * u) : 0.0;
+		const pulse         = stuck ? 0.55 + 0.45 * math_cos(2 * math_pi * math_min(3, 1 + math_floor(e.dur * 1.6)) * u) : 0.0;
 		for (let c      = 0; c < n; ++c) {
 			const x         = sx(L, c);
 			const y         = sy(L, n, focus);
@@ -720,13 +720,13 @@ function frame(t        , width        , height        )         {
 				if (hit[c] < 0) continue;
 				const from_x         = sx(L, below_focus[hit[c]]) + sq / 2;
 				const from_y         = sy(L, n, hit[c]) + sq / 2;
-				line(out, from_x, from_y, sx(L, c) + sq / 2, sy(L, n, focus) + sq / 2, sq * 0.035, C.stuck, 0.7 * Math.min(1, u * 6), LAYER_RAYS);
+				line(out, from_x, from_y, sx(L, c) + sq / 2, sy(L, n, focus) + sq / 2, sq * 0.035, C.stuck, 0.7 * math_min(1, u * 6), LAYER_RAYS);
 			}
 		}
 	}
 
 	const glowing          = e.kind === "solution" || (e.kind === "final" && u < 0.8);
-	const glow         = glowing ? 0.55 + 0.45 * math_sin(Math.PI * Math.min(1, u * 1.4)) : 0.0;
+	const glow         = glowing ? 0.55 + 0.45 * math_sin(math_pi * math_min(1, u * 1.4)) : 0.0;
 	const glow_colour         = e.snap ? C.win : C.glow;
 
 	for (const q of B.queens) {
@@ -734,11 +734,11 @@ function frame(t        , width        , height        )         {
 		let y         = sy(L, n, q.row);
 		if (e.victory) {
 			const phase         = u * 3.4 - q.row * 0.06;
-			y -= sq * 0.28 * Math.max(0, math_sin(2 * Math.PI * (phase - Math.floor(phase)))) * (1 - ease((u - 0.85) / 0.15));
+			y -= sq * 0.28 * math_max(0, math_sin(2 * math_pi * (phase - math_floor(phase)))) * (1 - ease((u - 0.85) / 0.15));
 		}
 		let jitter         = 0.0;
 		if (e.kind === "stuck" && q.row === e.row - 1) {
-			jitter = S.stuck.shake * sq * math_sin(2 * Math.PI * S.stuck.shakes * B.at.local * Math.max(1, e.speed)) * (1 - ease((u - 0.8) / 0.2));
+			jitter = S.stuck.shake * sq * math_sin(2 * math_pi * S.stuck.shakes * B.at.local * math_max(1, e.speed)) * (1 - ease((u - 0.8) / 0.2));
 		}
 		if (q.lift > 0.001) {
 			blob(out, x + sq / 2, y + sq * 0.8, sq * 0.32 * q.scale, sq * 0.09 * q.scale, 12, [0, 0, 0], 0.3 * q.alpha, LAYER_QUEENS, 0);
@@ -757,7 +757,7 @@ function frame(t        , width        , height        )         {
 
 function hash01(k     )         {
 	const s         = math_sin(k * 12.9898 + 78.233) * 43758.5453;
-	return s - Math.floor(s);
+	return s - math_floor(s);
 }
 
 // Colour `k` of a list, found by a walk.
@@ -802,7 +802,7 @@ function ghost(out        , e       , u        , L        , n     , C         ) 
 	const axis      = tr.axis;
 	const rot      = tr.rot;
 	const p         = ease((u - 0.15) / 0.6);
-	const alpha         = Math.min(1, u / 0.15) * (1 - ease((u - 0.8) / 0.2)) * 0.75;
+	const alpha         = math_min(1, u / 0.15) * (1 - ease((u - 0.8) / 0.2)) * 0.75;
 	const mid         = (n - 1) / 2;
 	for (let row      = 0; row < n; ++row) {
 		const x0         = e.earlier_cols[row] - mid;
@@ -810,17 +810,17 @@ function ghost(out        , e       , u        , L        , n     , C         ) 
 		let x1         = x0;
 		let y1         = y0;
 		if (axis < 0) {
-			const ang         = -Math.PI / 2 * rot * p;
+			const ang         = -math_pi / 2 * rot * p;
 			x1 = x0 * math_cos(ang) - y0 * math_sin(ang);
 			y1 = x0 * math_sin(ang) + y0 * math_cos(ang);
 		} else {
 			let ax         = 0.0;
 			let ay         = 1.0;
 			if (axis === 1) { ax = 1.0; ay = 0.0; }
-			if (axis === 2) { ax = Math.sqrt(0.5); ay = Math.sqrt(0.5); }
-			if (axis === 3) { ax = Math.sqrt(0.5); ay = -Math.sqrt(0.5); }
+			if (axis === 2) { ax = math_sqrt(0.5); ay = math_sqrt(0.5); }
+			if (axis === 3) { ax = math_sqrt(0.5); ay = -math_sqrt(0.5); }
 			const along         = x0 * ax + y0 * ay;
-			const across         = math_cos(Math.PI * p);
+			const across         = math_cos(math_pi * p);
 			x1 = along * ax + (x0 - along * ax) * across;
 			y1 = along * ay + (y0 - along * ay) * across;
 		}
@@ -846,8 +846,8 @@ function square_name(col     , row     )         {
 }
 
 function speed_text(s        )         {
-	if (s < 10) return "×" + spelled(Math.round(s * 10) / 10);
-	return "×" + spelled(Math.round(s));
+	if (s < 10) return "×" + spelled(math_round(s * 10) / 10);
+	return "×" + spelled(math_round(s));
 }
 
 function hud(t        )      {
@@ -868,7 +868,7 @@ function hud(t        )      {
 	let strap        = { title: "", line: "", alpha: 0 };
 	const in_out         = smooth(u / 0.12) * (1 - smooth((u - 0.88) / 0.12));
 	if (e.kind === "intro") strap = { title: "EIGHT QUEENS", line: "every solution, by backtracking", alpha: in_out };
-	if (e.kind === "stuck") strap = { title: "STUCK", line: "row " + spelled(e.row + 1) + ": nowhere safe", alpha: Math.min(1, u * 8) * (1 - smooth((u - 0.9) / 0.1)) };
+	if (e.kind === "stuck") strap = { title: "STUCK", line: "row " + spelled(e.row + 1) + ": nowhere safe", alpha: math_min(1, u * 8) * (1 - smooth((u - 0.9) / 0.1)) };
 	if (e.kind === "solution") {
 		let line_text         = "";
 		if (e.earlier < 0) line_text = "a new family, " + spelled(e.family) + " of " + spelled(P.family_count);
@@ -877,7 +877,7 @@ function hud(t        )      {
 		strap = { title: "SOLUTION " + spelled(e.number) + " OF 92", line: line_text, alpha: e.snap ? 1 - 0.7 * u : in_out };
 	}
 	if (e.kind === "final") strap = { title: "ALL 92", line: spelled(P.family_count) + " families, " + spelled(e.backtracks) + " backtracks", alpha: in_out };
-	const fast         = e.speed >= 2 ? Math.min(1, (e.speed - 2) / 2) : 0.0;
+	const fast         = e.speed >= 2 ? math_min(1, (e.speed - 2) / 2) : 0.0;
 	return {
 		solutions: e.solutions,
 		of: 92,

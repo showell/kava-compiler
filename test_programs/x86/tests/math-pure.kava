@@ -5,19 +5,19 @@
 // finds the array as it now is, as in node.
 function walked(places, program) {
   let s = 0;
-  for (const place of places) s = s * 4 + (Math.floor(program / place) % 4) + Math.max(place, 2) - Math.abs(-1);
+  for (const place of places) s = s * 4 + (math_floor(program / place) % 4) + math_max(place, 2) - math_abs(-1);
   return s;
 }
 
 function counted(a) {
   let s = 0;
-  for (let i = 0; i < a.length; ++i) s = s + Math.sqrt(a[i]) + Math.min(a[i], 3) + Math.trunc(a[i] / 3);
+  for (let i = 0; i < a.length; ++i) s = s + math_sqrt(a[i]) + math_min(a[i], 3) + math_trunc(a[i] / 3);
   return s;
 }
 
 function shadowedParameter(Math, a) {
   let s = 0;
-  for (let i = 0; i < a.length; ++i) s = s + Math.floor(a[i]);
+  for (let i = 0; i < a.length; ++i) s = s + math_floor(a[i]);
   return s;
 }
 
@@ -30,7 +30,7 @@ function shadowedLocal(a) {
   };
   const b = a;
   let s = 0;
-  for (let i = 0; i < b.length; ++i) s = s + Math.floor(b[i]);
+  for (let i = 0; i < b.length; ++i) s = s + math_floor(b[i]);
   return s;
 }
 

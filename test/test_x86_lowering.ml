@@ -108,7 +108,7 @@ let () =
 
 let () =
   same "Math of numbers: the roundings, abs, min, max and sqrt at their edges"
-    (ran "const xs: number[] = [0.5, -0.5, 1.5, -1.5, 2.5, -2.5, 0.49999999999999994, -0.49999999999999994, -0, 0, 0.3, -0.3, 4503599627370495.5, -4503599627370495.5, 4503599627370497, 1e300, -1e300, Infinity, -Infinity, NaN, 2.7, -2.7];\nfor (const x of xs) print_line(`${x} ${Math.floor(x)} ${Math.ceil(x)} ${Math.round(x)} ${Math.trunc(x)} ${Math.abs(x)}`);\nconst ys: number[] = [0, -0, 1, -1, NaN, Infinity, -Infinity];\nfor (const a of ys) { let line: string = \"\"; for (const b of ys) line = line + \" \" + Math.min(a, b) + \"/\" + Math.max(a, b) + \"/\" + (1 / Math.min(a, b)) + \"/\" + (1 / Math.max(a, b)); print_line(`${line}`); }\nprint_line(`${Math.sqrt(2)} ${Math.sqrt(-1)} ${Math.sqrt(-0)} ${Math.min(3, Math.min(1.5, 2))} ${Math.max(-1, Math.max(-0.5, -3))}`);\n")
+    (ran "const xs: number[] = [0.5, -0.5, 1.5, -1.5, 2.5, -2.5, 0.49999999999999994, -0.49999999999999994, -0, 0, 0.3, -0.3, 4503599627370495.5, -4503599627370495.5, 4503599627370497, 1e300, -1e300, Infinity, -Infinity, NaN, 2.7, -2.7];\nfor (const x of xs) print_line(`${x} ${math_floor(x)} ${math_ceil(x)} ${math_round(x)} ${math_trunc(x)} ${math_abs(x)}`);\nconst ys: number[] = [0, -0, 1, -1, NaN, Infinity, -Infinity];\nfor (const a of ys) { let line: string = \"\"; for (const b of ys) line = line + \" \" + math_min(a, b) + \"/\" + math_max(a, b) + \"/\" + (1 / math_min(a, b)) + \"/\" + (1 / math_max(a, b)); print_line(`${line}`); }\nprint_line(`${math_sqrt(2)} ${math_sqrt(-1)} ${math_sqrt(-0)} ${math_min(3, math_min(1.5, 2))} ${math_max(-1, math_max(-0.5, -3))}`);\n")
     "0.5 0 1 1 0 0.5\n-0.5 -1 0 0 0 0.5\n1.5 1 2 2 1 1.5\n-1.5 -2 -1 -1 -1 1.5\n2.5 2 3 3 2 2.5\n-2.5 -3 -2 -2 -2 2.5\n0.49999999999999994 0 1 0 0 0.49999999999999994\n-0.49999999999999994 -1 0 0 0 0.49999999999999994\n0 0 0 0 0 0\n0 0 0 0 0 0\n0.3 0 1 0 0 0.3\n-0.3 -1 0 0 0 0.3\n4503599627370495.5 4503599627370495 4503599627370496 4503599627370496 4503599627370495 4503599627370495.5\n-4503599627370495.5 -4503599627370496 -4503599627370495 -4503599627370495 -4503599627370495 4503599627370495.5\n4503599627370497 4503599627370497 4503599627370497 4503599627370497 4503599627370497 4503599627370497\n1e+300 1e+300 1e+300 1e+300 1e+300 1e+300\n-1e+300 -1e+300 -1e+300 -1e+300 -1e+300 1e+300\nInfinity Infinity Infinity Infinity Infinity Infinity\n-Infinity -Infinity -Infinity -Infinity -Infinity Infinity\nNaN NaN NaN NaN NaN NaN\n2.7 2 3 3 2 2.7\n-2.7 -3 -2 -3 -2 2.7\n 0/0/Infinity/Infinity 0/0/-Infinity/Infinity 0/1/Infinity/1 -1/0/-1/Infinity NaN/NaN/NaN/NaN 0/Infinity/Infinity/0 -Infinity/0/0/Infinity\n 0/0/-Infinity/Infinity 0/0/-Infinity/-Infinity 0/1/-Infinity/1 -1/0/-1/-Infinity NaN/NaN/NaN/NaN 0/Infinity/-Infinity/0 -Infinity/0/0/-Infinity\n 0/1/Infinity/1 0/1/-Infinity/1 1/1/1/1 -1/1/-1/1 NaN/NaN/NaN/NaN 1/Infinity/1/0 -Infinity/1/0/1\n -1/0/-1/Infinity -1/0/-1/-Infinity -1/1/-1/1 -1/-1/-1/-1 NaN/NaN/NaN/NaN -1/Infinity/-1/0 -Infinity/-1/0/-1\n NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN NaN/NaN/NaN/NaN\n 0/Infinity/Infinity/0 0/Infinity/-Infinity/0 1/Infinity/1/0 -1/Infinity/-1/0 NaN/NaN/NaN/NaN Infinity/Infinity/0/0 -Infinity/Infinity/0/0\n -Infinity/0/0/Infinity -Infinity/0/0/-Infinity -Infinity/1/0/1 -Infinity/-1/0/-1 NaN/NaN/NaN/NaN -Infinity/Infinity/0/0 -Infinity/-Infinity/0/0\n1.4142135623730951 NaN 0 1.5 -0.5\n[exit 0]"
 
 let () =
@@ -325,10 +325,10 @@ let () =
     (ran "let a: i64 = 7;\nlet b: i64 = 0;\nprint_line(`${div_trunc(a, b)}`);")
     "kava: i64 division by zero: `div_trunc` (pin.kava, line 3, column 15)\n[exit 1]";
   same "Math's integer methods: min, max, abs, the roundings, imul"
-    (ran "let a: i64 = -5;\nlet b: i32 = 65537;\nprint_line(`${Math.min(3, a)} ${Math.max(Math.max(3, a), 9)} ${Math.abs(a)} ${Math.abs(-a)} ${Math.floor(a)} ${Math.imul(b, b)} ${Math.imul(b, 3)}`);")
+    (ran "let a: i64 = -5;\nlet b: i32 = 65537;\nprint_line(`${math_min(3, a)} ${math_max(math_max(3, a), 9)} ${math_abs(a)} ${math_abs(-a)} ${math_floor(a)} ${math_imul(b, b)} ${math_imul(b, 3)}`);")
     "-5 9 5 5 -5 131073 196611\n[exit 0]";
-  same "Math.abs of an i32's -2^31 traps (it leaves i32)"
-    (ran "let a: i32 = -2147483648;\nprint_line(`${Math.abs(a)}`);") "kava: i32 overflow: `Math.abs` (pin.kava, line 2, column 15)\n[exit 1]";
+  same "math_abs of an i32's -2^31 traps (it leaves i32)"
+    (ran "let a: i32 = -2147483648;\nprint_line(`${math_abs(a)}`);") "kava: i32 overflow: `math_abs` (pin.kava, line 2, column 15)\n[exit 1]";
   same "wrap_i32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nprint_line(`${wrap_i32(a)} ${wrap_i32(b)}`);") "1 -2147483648\n[exit 0]";
   same "wrap_i32 of a number: truncated, then its low word (past 2^63 too)"
@@ -352,7 +352,7 @@ let () =
   same "near miss: String of an integer, a number and a boolean" (ran "let a: i64 = 7;\nconst z: number = -0;\nprint_line(`${String(a) + String(z) + String(a > 1)}`);") "70true\n[exit 0]";
   same "near miss: div_trunc" (ran "let a: i64 = 7;\nprint_line(`${div_trunc(a, 2)}`);") "3\n[exit 0]";
   same "a Math method x86 doesn't compile is refused by name, before any kind is asked"
-    (refused_with "let a: i64 = 7;\nMath.sign(to_number(a));" "a call of Math.sign") "not compiled yet: a call of Math.sign";
+    (refused_with "let a: i64 = 7;\nmath_sign(to_number(a));" "a call of math_sign") "not compiled yet: a call of math_sign";
   same "to_i32 of an i64 narrows it, checked; past i32 its value printed"
     (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nprint_line(`${to_i32(a)}`);\nprint_line(`${to_i32(b)}`);")
     "7\nkava: to_i32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 15)\n[exit 1]";

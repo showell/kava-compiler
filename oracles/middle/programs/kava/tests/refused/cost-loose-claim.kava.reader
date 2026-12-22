@@ -20,7 +20,7 @@ checked_edits	8	{start=577, end=583, text="{ const result ="}
 checked_edits	9	{start=588, end=588, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (cost-loose-claim.kava, line 5)\"); return result; }"}
 checked_edits	10	{start=652, end=663, text="function $kava_size_dedupe"}
 body_wraps	0
-uses	34
+uses	33
 uses	0	{name="dedupe", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=17, role=Bound, code=Ordinary}
 uses	2	{name="xs", index=16, line=5, column=56, role=Read, code=Clausal}
@@ -48,13 +48,12 @@ uses	23	{name="n", index=104, line=17, column=23, role=Read, code=Ordinary}
 uses	24	{name="i", index=107, line=17, column=28, role=Updated, code=Ordinary}
 uses	25	{name="xs", index=109, line=17, column=31, role=Read, code=Ordinary}
 uses	26	{name="push", index=111, line=17, column=34, role=Field, code=Ordinary}
-uses	27	{name="Math", index=115, line=17, column=45, role=Read, code=Ordinary}
-uses	28	{name="floor", index=117, line=17, column=50, role=Field, code=Ordinary}
-uses	29	{name="i", index=119, line=17, column=56, role=Read, code=Ordinary}
-uses	30	{name="xs", index=127, line=18, column=11, role=Read, code=Ordinary}
-uses	31	{name="print_line", index=131, line=21, column=1, role=Read, code=Ordinary}
-uses	32	{name="dedupe", index=133, line=21, column=12, role=Read, code=Ordinary}
-uses	33	{name="join", index=146, line=21, column=52, role=Field, code=Ordinary}
+uses	27	{name="math_floor", index=115, line=17, column=45, role=Read, code=Ordinary}
+uses	28	{name="i", index=117, line=17, column=56, role=Read, code=Ordinary}
+uses	29	{name="xs", index=125, line=18, column=11, role=Read, code=Ordinary}
+uses	30	{name="print_line", index=129, line=21, column=1, role=Read, code=Ordinary}
+uses	31	{name="dedupe", index=131, line=21, column=12, role=Read, code=Ordinary}
+uses	32	{name="join", index=144, line=21, column=52, role=Field, code=Ordinary}
 constants	4
 constants	0	22
 constants	1	35
@@ -64,20 +63,19 @@ ghost_names	0
 ghost_fields	0
 loops	2
 loops	0	{first=44, past=79}
-loops	1	{first=95, past=125}
+loops	1	{first=95, past=123}
 bodies	2
 bodies	0	{first=21, past=82}
-bodies	1	{first=89, past=130}
+bodies	1	{first=89, past=128}
 loop_bodies	2
 loop_bodies	0	{line=8, first=51, past=79}
-loop_bodies	1	{line=17, first=109, past=125}
-sites	6
+loop_bodies	1	{line=17, first=109, past=123}
+sites	5
 sites	0	{index=57, kind=Called("has")}
 sites	1	{index=65, kind=Called("add")}
 sites	2	{index=72, kind=Called("push")}
 sites	3	{index=111, kind=Called("push")}
-sites	4	{index=117, kind=Called("floor")}
-sites	5	{index=146, kind=Called("join")}
+sites	4	{index=144, kind=Called("join")}
 cost_claims	1
 cost_claims	0	{name="dedupe", claim={over=Over({class=Quadratic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=13, line=5, column=41}, body=Framed({open=427, close=589}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
 loop_claims	0
@@ -87,7 +85,7 @@ functions	1
 functions	0	{name="dedupe", first=21, past=82}
 bodies_typed	2
 bodies_typed	0	{first=21, past=82, typed=true}
-bodies_typed	1	{first=89, past=130, typed=false}
+bodies_typed	1	{first=89, past=128, typed=false}
 edge_guards	1
 edge_guards	0	{name="dedupe", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=5}]}
 owned_declared	0

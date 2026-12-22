@@ -62,12 +62,11 @@ code 6: form Ordinary
 8  CallMethod 40:15
 code 7: form Method
 1  MethodLookup 51:24
-3  MethodLookup 51:35
-5  GetProperty 51:40
-7  GetProperty 51:55
-8  Binary 51:49
-9  CallMethod 51:35
-10  CallMethod 51:24
+4  GetProperty 51:40
+6  GetProperty 51:55
+7  Binary 51:49
+8  Call 51:35
+9  CallMethod 51:24
 code 8: form Method
 2  MethodLookup 54:30
 3  CallMethod 54:30

@@ -72,7 +72,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Unary { operator = Negate; operand = Number _ as literal; _ } -> natural facts literal
   | Boolean _ -> Some Value_kind.Boolean
   | Text _ | Template _ -> Some Value_kind.Text
-  | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.Number
+  | Name (("NaN" | "Infinity" | "math_pi" | "math_e"), Global _, _) -> Some Value_kind.Number
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator; operand; position } -> (
       let numeric own_of =
@@ -90,7 +90,6 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Binary { operator; left; right; position; _ } ->
       binary_kind facts operator position ~left ~right (lazy (natural facts left)) (lazy (natural facts right))
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array Kava_types.Text)
-  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.Number
   | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some tag_kind
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
@@ -128,7 +127,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Some (Number_of _), _ -> Some Value_kind.Number
         | None, callee ->
         match callee with
-        | Member { receiver = Name ("Math", Global _, _); _ } -> None
+        | Name (math_name, Global _, _) when Builtin_table.is_math_function math_name -> None
         | Name ("to_number", (Global _ | Undeclared), _) -> Some Value_kind.Number
         | Name (("to_i32" | "to_i64" | "div_trunc" | "div_floor" | "wrap_i32"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
         | Name ("index_of_from", (Global _ | Undeclared), _) -> Some Value_kind.Integer

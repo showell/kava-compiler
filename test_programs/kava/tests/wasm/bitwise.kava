@@ -9,8 +9,8 @@
 // range), so `wrap` is ToInt32 written out.
 function wrap(x: number): i32 {
   if (x !== x || x === Infinity || x === -Infinity) return 0;
-  const whole: number = Math.trunc(x);
-  const u: number = whole - Math.floor(whole / 4294967296) * 4294967296;
+  const whole: number = math_trunc(x);
+  const u: number = whole - math_floor(whole / 4294967296) * 4294967296;
   return to_i32(u >= 2147483648 ? u - 4294967296 : u);
 }
 

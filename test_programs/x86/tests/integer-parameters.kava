@@ -11,7 +11,7 @@ function steps(k) {
 
 // One call passes an Integer, another a fraction: a double.
 function half(x) {
-  return Math.floor(x / 2) + x * 3;
+  return math_floor(x / 2) + x * 3;
 }
 
 // A recursion that steps its parameter: its range widens and settles.

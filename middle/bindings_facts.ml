@@ -13,7 +13,7 @@ type assigned =
 
 type receiver = Array_written | Text_written | Of_variable of Binding.t | Unread
 
-type callee = Method_named of { method_name : string; receiver : receiver; spelled : Coercions.spelling } | Math_named of string | Global_named of string
+type callee = Method_named of { method_name : string; receiver : receiver; spelled : Coercions.spelling } | Global_named of string
 
 type builtin_call = { position : position; callee_position : position; callee : callee; argument_count : int; has_spread : bool }
 

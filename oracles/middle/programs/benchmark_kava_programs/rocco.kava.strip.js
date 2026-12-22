@@ -10,7 +10,7 @@
 // `between` from each node's position's direction to its turned axis, and
 // moves every point to the world. The checksum is the sum of every
 // between's four components and every world point's three, times a
-// million, truncated. Every operation is + - * /, Math.sqrt or Math.abs, so
+// million, truncated. Every operation is + - * /, math_sqrt or math_abs, so
 // it is the Roc program's checksum bit for bit.
 // The sizes are the run's arguments, ROUNDS, NODES and POINTS, in
 // rocco.roc's order, so no compiler knows them before the run; with none,

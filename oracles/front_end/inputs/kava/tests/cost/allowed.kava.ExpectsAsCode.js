@@ -41,7 +41,7 @@ function collected(xs       )                             {
   let n      = 0;
   for (const x of xs) {
     items.push(x);
-    n = Math.max(n, 1);
+    n = math_max(n, 1);
   }
   return items.length + n;
 }

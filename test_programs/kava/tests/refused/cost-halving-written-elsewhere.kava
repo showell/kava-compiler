@@ -9,7 +9,7 @@ function main(xs: i64[]): i64 cost logarithmic(xs.length) {
   }
   function squeeze(): boolean {
     const m: i64 = div_trunc(lo + hi, 2);
-    hi = Math.min(m + 3, end);
+    hi = math_min(m + 3, end);
     return false;
   }
   return lo;

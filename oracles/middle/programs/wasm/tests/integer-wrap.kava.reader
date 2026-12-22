@@ -3,7 +3,7 @@ file	"integer-wrap.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	36
+uses	35
 uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NaN", index=40, line=4, column=147, role=Read, code=Ordinary}
 uses	2	{name="Infinity", index=42, line=4, column=152, role=Read, code=Ordinary}
@@ -22,24 +22,23 @@ uses	14	{name="p", index=159, line=10, column=12, role=Bound, code=Ordinary}
 uses	15	{name="pairs", index=161, line=10, column=17, role=Read, code=Ordinary}
 uses	16	{name="quotients", index=163, line=10, column=24, role=Assigned, code=Ordinary}
 uses	17	{name="quotients", index=165, line=10, column=36, role=Read, code=Ordinary}
-uses	18	{name="Math", index=169, line=10, column=54, role=Read, code=Ordinary}
-uses	19	{name="floor", index=171, line=10, column=59, role=Field, code=Ordinary}
-uses	20	{name="p", index=173, line=10, column=65, role=Read, code=Ordinary}
-uses	21	{name="p", index=178, line=10, column=72, role=Read, code=Ordinary}
-uses	22	{name="print_line", index=184, line=11, column=1, role=Read, code=Ordinary}
-uses	23	{name="quotients", index=187, line=11, column=15, role=Read, code=Ordinary}
-uses	24	{name="h", index=192, line=12, column=5, role=Bound, code=Ordinary}
-uses	25	{name="i", index=199, line=13, column=10, role=Bound, code=Ordinary}
-uses	26	{name="i", index=203, line=13, column=17, role=Read, code=Ordinary}
-uses	27	{name="i", index=208, line=13, column=29, role=Updated, code=Ordinary}
-uses	28	{name="h", index=210, line=13, column=32, role=Assigned, code=Ordinary}
-uses	29	{name="wrap_i32", index=212, line=13, column=36, role=Read, code=Ordinary}
-uses	30	{name="to_number", index=214, line=13, column=45, role=Read, code=Ordinary}
-uses	31	{name="h", index=216, line=13, column=55, role=Read, code=Ordinary}
-uses	32	{name="to_number", index=221, line=13, column=65, role=Read, code=Ordinary}
-uses	33	{name="i", index=223, line=13, column=75, role=Read, code=Ordinary}
-uses	34	{name="print_line", index=227, line=14, column=1, role=Read, code=Ordinary}
-uses	35	{name="h", index=230, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="math_floor", index=169, line=10, column=54, role=Read, code=Ordinary}
+uses	19	{name="p", index=171, line=10, column=65, role=Read, code=Ordinary}
+uses	20	{name="p", index=176, line=10, column=72, role=Read, code=Ordinary}
+uses	21	{name="print_line", index=182, line=11, column=1, role=Read, code=Ordinary}
+uses	22	{name="quotients", index=185, line=11, column=15, role=Read, code=Ordinary}
+uses	23	{name="h", index=190, line=12, column=5, role=Bound, code=Ordinary}
+uses	24	{name="i", index=197, line=13, column=10, role=Bound, code=Ordinary}
+uses	25	{name="i", index=201, line=13, column=17, role=Read, code=Ordinary}
+uses	26	{name="i", index=206, line=13, column=29, role=Updated, code=Ordinary}
+uses	27	{name="h", index=208, line=13, column=32, role=Assigned, code=Ordinary}
+uses	28	{name="wrap_i32", index=210, line=13, column=36, role=Read, code=Ordinary}
+uses	29	{name="to_number", index=212, line=13, column=45, role=Read, code=Ordinary}
+uses	30	{name="h", index=214, line=13, column=55, role=Read, code=Ordinary}
+uses	31	{name="to_number", index=219, line=13, column=65, role=Read, code=Ordinary}
+uses	32	{name="i", index=221, line=13, column=75, role=Read, code=Ordinary}
+uses	33	{name="print_line", index=225, line=14, column=1, role=Read, code=Ordinary}
+uses	34	{name="h", index=228, line=14, column=15, role=Read, code=Ordinary}
 constants	4
 constants	0	1
 constants	1	56
@@ -49,17 +48,16 @@ ghost_names	0
 ghost_fields	0
 loops	3
 loops	0	{first=53, past=72}
-loops	1	{first=156, past=184}
-loops	2	{first=196, past=227}
+loops	1	{first=156, past=182}
+loops	2	{first=194, past=225}
 bodies	0
 loop_bodies	3
 loop_bodies	0	{line=6, first=60, past=72}
-loop_bodies	1	{line=10, first=163, past=184}
-loop_bodies	2	{line=13, first=210, past=227}
-sites	3
+loop_bodies	1	{line=10, first=163, past=182}
+loop_bodies	2	{line=13, first=208, past=225}
+sites	2
 sites	0	{index=62, kind=GrownBy("line")}
 sites	1	{index=165, kind=GrownBy("quotients")}
-sites	2	{index=171, kind=Called("floor")}
 cost_claims	0
 loop_claims	0
 sizes	0

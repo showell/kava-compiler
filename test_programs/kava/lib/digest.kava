@@ -16,5 +16,5 @@ function print_digest(t: number, polys: Polygon[]): void {
 		++at;
 		order += at * (to_number(p.layer) + p.depth);
 	}
-	print_line(`${"t=" + t + " polygons=" + polys.length + " coords=" + Math.round(coords * 1000) + " colours=" + Math.round(colours * 1000) + " order=" + Math.round(order)}`);
+	print_line(`${"t=" + t + " polygons=" + polys.length + " coords=" + math_round(coords * 1000) + " colours=" + math_round(colours * 1000) + " order=" + math_round(order)}`);
 }

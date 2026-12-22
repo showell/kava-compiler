@@ -7,7 +7,7 @@
 // remainder.
 function ops(program, places) {
   let s = 0;
-  for (const place of places) s = s * 4 + Math.floor(program / place) % 4;
+  for (const place of places) s = s * 4 + math_floor(program / place) % 4;
   return s;
 }
 
@@ -20,7 +20,7 @@ function squares(a) {
 
 // A divisor whose range holds 0: the quotient is a double, and Infinity.
 function divided(a, n) {
-  return Math.floor(n / a[1]);
+  return math_floor(n / a[1]);
 }
 
 // A product of an item that may be 0 and a factor that may be negative.

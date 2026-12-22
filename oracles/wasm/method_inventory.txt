@@ -6,23 +6,6 @@ Map	has()	19 sites in 4 programs	first benchmark_kava_programs/city.kava:170:17	
 Map	keys()	5 sites in 4 programs	first benchmark_kava_programs/bank.kava:75:30	not in the table
 Map	set()	58 sites in 24 programs	first benchmark_kava_programs/bank.kava:130:13	in the table
 Map	values()	9 sites in 8 programs	first benchmark_kava_programs/city.kava:392:33	not in the table
-Math	.E	3 sites in 1 program	first wasm/tests/math-constants-division.kava:3:30	-
-Math	.PI	46 sites in 4 programs	first canvas/campfire_digest.kava:431:26	-
-Math	abs()	23 sites in 7 programs	first benchmark_kava_programs/rocco.kava:93:30	in the table
-Math	atan2()	no site	-	in the table
-Math	ceil()	2 sites in 2 programs	first kava/tests/wasm/math-edges.kava:15:38	in the table
-Math	floor()	65 sites in 14 programs	first benchmark_kava_programs/city.kava:352:37	in the table
-Math	fround()	13 sites in 1 program	first kava/tests/wasm/math-edges.kava:44:19	in the table
-Math	hypot()	no site	-	in the table
-Math	imul()	5 sites in 1 program	first wasm/tests/math-integers.kava:13:19	in the table
-Math	max()	54 sites in 6 programs	first canvas/campfire_digest.kava:288:50	in the table
-Math	min()	61 sites in 8 programs	first benchmark_kava_programs/city.kava:442:32	in the table
-Math	pow()	no site	-	in the table
-Math	random()	no site	-	in the table
-Math	round()	32 sites in 8 programs	first benchmark_kava_programs/city.kava:398:133	in the table
-Math	sign()	no site	-	in the table
-Math	sqrt()	31 sites in 9 programs	first benchmark_kava_programs/city.kava:393:24	in the table
-Math	trunc()	5 sites in 5 programs	first benchmark_kava_programs/rocco.kava:279:36	in the table
 Object	entries()	no site	-	in the table
 Object	keys()	no site	-	in the table
 Object	values()	no site	-	in the table
@@ -73,6 +56,17 @@ global	is_finite()	no site	-	in the table
 global	is_nan()	no site	-	in the table
 global	keyIsDown()	no site	-	in the table
 global	line()	no site	-	in the table
+global	math_abs()	23 sites in 7 programs	first benchmark_kava_programs/rocco.kava:93:26	in the table
+global	math_ceil()	2 sites in 2 programs	first kava/tests/wasm/math-edges.kava:15:34	in the table
+global	math_floor()	65 sites in 14 programs	first benchmark_kava_programs/city.kava:352:33	in the table
+global	math_fround()	13 sites in 1 program	first kava/tests/wasm/math-edges.kava:44:15	in the table
+global	math_imul()	5 sites in 1 program	first wasm/tests/math-integers.kava:13:15	in the table
+global	math_max()	54 sites in 6 programs	first canvas/campfire_digest.kava:288:46	in the table
+global	math_min()	61 sites in 8 programs	first benchmark_kava_programs/city.kava:442:28	in the table
+global	math_round()	32 sites in 8 programs	first benchmark_kava_programs/city.kava:398:129	in the table
+global	math_sign()	no site	-	in the table
+global	math_sqrt()	31 sites in 9 programs	first benchmark_kava_programs/city.kava:393:20	in the table
+global	math_trunc()	5 sites in 5 programs	first benchmark_kava_programs/rocco.kava:279:32	in the table
 global	mouseX()	no site	-	in the table
 global	mouseY()	no site	-	in the table
 global	noFill()	no site	-	in the table

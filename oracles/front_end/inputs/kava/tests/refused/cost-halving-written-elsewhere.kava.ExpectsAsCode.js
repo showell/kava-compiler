@@ -9,7 +9,7 @@ function main(xs       )                                  {
   }
   function squeeze()          {
     const m      = div_trunc(lo + hi, 2);
-    hi = Math.min(m + 3, end);
+    hi = math_min(m + 3, end);
     return false;
   }
   return lo;

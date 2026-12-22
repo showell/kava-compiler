@@ -664,822 +664,821 @@ a	289	2	Local	0	8
 a	289	3	47	8
 n	287	init	Initialized
 n	290	1	Call
-n	291	1	Member
-n	292	1	Name
-a	293	1	Math
-a	293	2	Global	1
-a	293	3	47	20
-a	292	2	max
-a	292	3	47	24
+n	291	1	Name
+a	292	1	math_max
+a	292	2	Global	28
+a	292	3	47	20
 n	291	2	Single
-n	294	1	Name
-a	295	1	least
-a	295	2	Local	0	3
-a	295	3	47	29
+n	293	1	Name
+a	294	1	least
+a	294	2	Local	0	3
+a	294	3	47	29
 n	291	2	Single
-n	296	1	Binary
-a	297	1	Add
-n	297	2	Name
-a	298	1	tw
-a	298	2	Local	0	7
-a	298	3	47	36
-n	297	3	Binary
-a	299	1	Multiply
-n	299	2	Number
-a	300	1	4000000000000000
-a	300	2	Integer
-n	299	3	Name
-a	301	1	CELL_PAD
-a	301	2	Local	1	10
-a	301	3	47	45
-a	299	4	47	43
-a	297	4	47	39
+n	295	1	Binary
+a	296	1	Add
+n	296	2	Name
+a	297	1	tw
+a	297	2	Local	0	7
+a	297	3	47	36
+n	296	3	Binary
+a	298	1	Multiply
+n	298	2	Number
+a	299	1	4000000000000000
+a	299	2	Integer
+n	298	3	Name
+a	300	1	CELL_PAD
+a	300	2	Local	1	10
+a	300	3	47	45
+a	298	4	47	43
+a	296	4	47	39
 a	291	3	47	28
 a	287	at	47	8
 n	271	statements	Declare
-a	302	1	Const
-n	302	2	Declarator
-n	303	pattern	Leaf
-n	304	1	ToName
-a	305	1	x
-a	305	2	Local	0	9
-a	305	3	48	8
-n	303	init	Initialized
-n	306	1	Binary
-a	307	1	Subtract
-n	307	2	Name
-a	308	1	right
-a	308	2	Local	0	1
-a	308	3	48	20
-n	307	3	Name
-a	309	1	w
-a	309	2	Local	0	8
-a	309	3	48	28
-a	307	4	48	26
-a	303	at	48	8
+a	301	1	Const
+n	301	2	Declarator
+n	302	pattern	Leaf
+n	303	1	ToName
+a	304	1	x
+a	304	2	Local	0	9
+a	304	3	48	8
+n	302	init	Initialized
+n	305	1	Binary
+a	306	1	Subtract
+n	306	2	Name
+a	307	1	right
+a	307	2	Local	0	1
+a	307	3	48	20
+n	306	3	Name
+a	308	1	w
+a	308	2	Local	0	8
+a	308	3	48	28
+a	306	4	48	26
+a	302	at	48	8
 n	271	statements	Expression
-n	310	1	Call
-n	311	1	Name
-a	312	1	demo_box
-a	312	2	Local	1	14
-a	312	3	49	2
-n	311	2	Single
-n	313	1	Name
-a	314	1	x
-a	314	2	Local	0	9
-a	314	3	49	11
-n	311	2	Single
-n	315	1	Name
-a	316	1	y
-a	316	2	Local	0	2
-a	316	3	49	14
-n	311	2	Single
-n	317	1	Name
-a	318	1	w
-a	318	2	Local	0	8
-a	318	3	49	17
-n	311	2	Single
-n	319	1	Name
-a	320	1	CELL_HEIGHT
-a	320	2	Local	1	9
-a	320	3	49	20
-n	311	2	Single
-n	321	1	Name
-a	322	1	back
-a	322	2	Local	0	4
-a	322	3	49	33
-n	311	2	Single
-n	323	1	Number
-a	324	1	3ff0000000000000
-a	324	2	Integer
-n	311	2	Single
-n	325	1	Name
-a	326	1	out
-a	326	2	Local	0	6
-a	326	3	49	42
-a	311	3	49	10
+n	309	1	Call
+n	310	1	Name
+a	311	1	demo_box
+a	311	2	Local	1	14
+a	311	3	49	2
+n	310	2	Single
+n	312	1	Name
+a	313	1	x
+a	313	2	Local	0	9
+a	313	3	49	11
+n	310	2	Single
+n	314	1	Name
+a	315	1	y
+a	315	2	Local	0	2
+a	315	3	49	14
+n	310	2	Single
+n	316	1	Name
+a	317	1	w
+a	317	2	Local	0	8
+a	317	3	49	17
+n	310	2	Single
+n	318	1	Name
+a	319	1	CELL_HEIGHT
+a	319	2	Local	1	9
+a	319	3	49	20
+n	310	2	Single
+n	320	1	Name
+a	321	1	back
+a	321	2	Local	0	4
+a	321	3	49	33
+n	310	2	Single
+n	322	1	Number
+a	323	1	3ff0000000000000
+a	323	2	Integer
+n	310	2	Single
+n	324	1	Name
+a	325	1	out
+a	325	2	Local	0	6
+a	325	3	49	42
+a	310	3	49	10
 n	271	statements	Expression
-n	327	1	Call
-n	328	1	Name
-a	329	1	font_draw
-a	329	2	Undeclared
-a	329	3	50	2
-n	328	2	Single
-n	330	1	Name
-a	331	1	text
-a	331	2	Local	0	0
-a	331	3	50	12
-n	328	2	Single
-n	332	1	Binary
-a	333	1	Add
-n	333	2	Name
-a	334	1	x
-a	334	2	Local	0	9
-a	334	3	50	18
-n	333	3	Binary
-a	335	1	Divide
-n	335	2	Binary
-a	336	1	Subtract
-n	336	2	Name
-a	337	1	w
-a	337	2	Local	0	8
-a	337	3	50	23
-n	336	3	Name
-a	338	1	tw
-a	338	2	Local	0	7
-a	338	3	50	27
-a	336	4	50	25
-n	335	3	Number
-a	339	1	4000000000000000
-a	339	2	Integer
-a	335	4	50	31
-a	333	4	50	20
-n	328	2	Single
-n	340	1	Binary
-a	341	1	Add
-n	341	2	Name
-a	342	1	y
-a	342	2	Local	0	2
-a	342	3	50	36
-n	341	3	Binary
-a	343	1	Divide
-n	343	2	Binary
-a	344	1	Subtract
-n	344	2	Name
-a	345	1	CELL_HEIGHT
-a	345	2	Local	1	9
-a	345	3	50	41
-n	344	3	Name
-a	346	1	CELL_CAP
-a	346	2	Local	1	7
-a	346	3	50	55
-a	344	4	50	53
-n	343	3	Number
-a	347	1	4000000000000000
-a	347	2	Integer
-a	343	4	50	65
-a	341	4	50	38
-n	328	2	Single
-n	348	1	Call
-n	349	1	Name
-a	350	1	demo_style
-a	350	2	Local	1	13
-a	350	3	50	70
-n	349	2	Single
-n	351	1	Name
-a	352	1	CELL_CAP
-a	352	2	Local	1	7
-a	352	3	50	81
-n	349	2	Single
-n	353	1	Number
-a	354	1	0000000000000000
-a	354	2	Integer
-n	349	2	Single
-n	355	1	Name
-a	356	1	CELL_SPACING
-a	356	2	Local	1	8
-a	356	3	50	94
-n	349	2	Single
-n	357	1	Name
-a	358	1	ink
-a	358	2	Local	0	5
-a	358	3	50	108
-n	349	2	Single
-n	359	1	Number
-a	360	1	4000000000000000
-a	360	2	Integer
-a	349	3	50	80
-n	328	2	Single
-n	361	1	Name
-a	362	1	out
-a	362	2	Local	0	6
-a	362	3	50	117
-a	328	3	50	11
+n	326	1	Call
+n	327	1	Name
+a	328	1	font_draw
+a	328	2	Undeclared
+a	328	3	50	2
+n	327	2	Single
+n	329	1	Name
+a	330	1	text
+a	330	2	Local	0	0
+a	330	3	50	12
+n	327	2	Single
+n	331	1	Binary
+a	332	1	Add
+n	332	2	Name
+a	333	1	x
+a	333	2	Local	0	9
+a	333	3	50	18
+n	332	3	Binary
+a	334	1	Divide
+n	334	2	Binary
+a	335	1	Subtract
+n	335	2	Name
+a	336	1	w
+a	336	2	Local	0	8
+a	336	3	50	23
+n	335	3	Name
+a	337	1	tw
+a	337	2	Local	0	7
+a	337	3	50	27
+a	335	4	50	25
+n	334	3	Number
+a	338	1	4000000000000000
+a	338	2	Integer
+a	334	4	50	31
+a	332	4	50	20
+n	327	2	Single
+n	339	1	Binary
+a	340	1	Add
+n	340	2	Name
+a	341	1	y
+a	341	2	Local	0	2
+a	341	3	50	36
+n	340	3	Binary
+a	342	1	Divide
+n	342	2	Binary
+a	343	1	Subtract
+n	343	2	Name
+a	344	1	CELL_HEIGHT
+a	344	2	Local	1	9
+a	344	3	50	41
+n	343	3	Name
+a	345	1	CELL_CAP
+a	345	2	Local	1	7
+a	345	3	50	55
+a	343	4	50	53
+n	342	3	Number
+a	346	1	4000000000000000
+a	346	2	Integer
+a	342	4	50	65
+a	340	4	50	38
+n	327	2	Single
+n	347	1	Call
+n	348	1	Name
+a	349	1	demo_style
+a	349	2	Local	1	13
+a	349	3	50	70
+n	348	2	Single
+n	350	1	Name
+a	351	1	CELL_CAP
+a	351	2	Local	1	7
+a	351	3	50	81
+n	348	2	Single
+n	352	1	Number
+a	353	1	0000000000000000
+a	353	2	Integer
+n	348	2	Single
+n	354	1	Name
+a	355	1	CELL_SPACING
+a	355	2	Local	1	8
+a	355	3	50	94
+n	348	2	Single
+n	356	1	Name
+a	357	1	ink
+a	357	2	Local	0	5
+a	357	3	50	108
+n	348	2	Single
+n	358	1	Number
+a	359	1	4000000000000000
+a	359	2	Integer
+a	348	3	50	80
+n	327	2	Single
+n	360	1	Name
+a	361	1	out
+a	361	2	Local	0	6
+a	361	3	50	117
+a	327	3	50	11
 n	271	statements	Return
-n	363	1	Name
-a	364	1	w
-a	364	2	Local	0	8
-a	364	3	51	9
+n	362	1	Name
+a	363	1	w
+a	363	2	Local	0	8
+a	363	3	51	9
 a	271	capture	CapturesNothing
 a	271	form	Ordinary
 a	271	at	45	1
 a	270	2	Local	0	15
 n	1	statements	FunctionDeclaration
-n	365	1	FunctionDefinition
-a	366	name	cell_text_width
-a	366	parameters	text
-n	366	binding	Plain
-a	366	names	text
-n	366	statements	Return
-n	368	1	Call
-n	369	1	Name
-a	370	1	font_width
-a	370	2	Undeclared
-a	370	3	55	9
-n	369	2	Single
-n	371	1	Name
-a	372	1	text
-a	372	2	Local	0	0
-a	372	3	55	20
-n	369	2	Single
-n	373	1	Name
-a	374	1	CELL_CAP
-a	374	2	Local	1	7
-a	374	3	55	26
-n	369	2	Single
-n	375	1	Name
-a	376	1	CELL_SPACING
-a	376	2	Local	1	8
-a	376	3	55	36
-a	369	3	55	19
-a	366	capture	CapturesNothing
-a	366	form	Ordinary
-a	366	at	54	1
-a	365	2	Local	0	16
+n	364	1	FunctionDefinition
+a	365	name	cell_text_width
+a	365	parameters	text
+n	365	binding	Plain
+a	365	names	text
+n	365	statements	Return
+n	367	1	Call
+n	368	1	Name
+a	369	1	font_width
+a	369	2	Undeclared
+a	369	3	55	9
+n	368	2	Single
+n	370	1	Name
+a	371	1	text
+a	371	2	Local	0	0
+a	371	3	55	20
+n	368	2	Single
+n	372	1	Name
+a	373	1	CELL_CAP
+a	373	2	Local	1	7
+a	373	3	55	26
+n	368	2	Single
+n	374	1	Name
+a	375	1	CELL_SPACING
+a	375	2	Local	1	8
+a	375	3	55	36
+a	368	3	55	19
+a	365	capture	CapturesNothing
+a	365	form	Ordinary
+a	365	at	54	1
+a	364	2	Local	0	16
 n	1	statements	FunctionDeclaration
-n	377	1	FunctionDefinition
-a	378	name	demo_bug
-a	378	parameters	out
-n	378	binding	Plain
-a	378	names	out
-a	378	names	top
-a	378	names	right
-a	378	names	parts
-n	378	statements	Declare
-a	380	1	Const
-n	380	2	Declarator
-n	381	pattern	Leaf
-n	382	1	ToName
-a	383	1	top
-a	383	2	Local	0	1
-a	383	3	61	8
-n	381	init	Initialized
-n	384	1	Number
-a	385	1	403b000000000000
-a	385	2	Integer
-a	381	at	61	8
-n	378	statements	Declare
-a	386	1	Let
-n	386	2	Declarator
-n	387	pattern	Leaf
-n	388	1	ToName
-a	389	1	right
-a	389	2	Local	0	2
-a	389	3	62	6
-n	387	init	Initialized
-n	390	1	Number
-a	391	1	408cf33333333333
-a	391	2	Decimal
-a	387	at	62	6
-n	378	statements	Declare
-a	392	1	Const
-n	392	2	Declarator
-n	393	pattern	Leaf
-n	394	1	ToName
-a	395	1	parts
-a	395	2	Local	0	3
-a	395	3	64	8
-n	393	init	Initialized
-n	396	1	Binary
+n	376	1	FunctionDefinition
+a	377	name	demo_bug
+a	377	parameters	out
+n	377	binding	Plain
+a	377	names	out
+a	377	names	top
+a	377	names	right
+a	377	names	parts
+n	377	statements	Declare
+a	379	1	Const
+n	379	2	Declarator
+n	380	pattern	Leaf
+n	381	1	ToName
+a	382	1	top
+a	382	2	Local	0	1
+a	382	3	61	8
+n	380	init	Initialized
+n	383	1	Number
+a	384	1	403b000000000000
+a	384	2	Integer
+a	380	at	61	8
+n	377	statements	Declare
+a	385	1	Let
+n	385	2	Declarator
+n	386	pattern	Leaf
+n	387	1	ToName
+a	388	1	right
+a	388	2	Local	0	2
+a	388	3	62	6
+n	386	init	Initialized
+n	389	1	Number
+a	390	1	408cf33333333333
+a	390	2	Decimal
+a	386	at	62	6
+n	377	statements	Declare
+a	391	1	Const
+n	391	2	Declarator
+n	392	pattern	Leaf
+n	393	1	ToName
+a	394	1	parts
+a	394	2	Local	0	3
+a	394	3	64	8
+n	392	init	Initialized
+n	395	1	Binary
+a	396	1	Add
+n	396	2	Binary
 a	397	1	Add
 n	397	2	Binary
 a	398	1	Add
 n	398	2	Binary
 a	399	1	Add
-n	399	2	Binary
-a	400	1	Add
-n	400	2	Call
-n	401	1	Name
-a	402	1	cell_text_width
-a	402	2	Local	1	16
-a	402	3	64	24
-n	401	2	Single
-n	403	1	Text
-a	404	1	91:23
-a	401	3	64	39
-n	400	3	Call
-n	405	1	Name
-a	406	1	cell_text_width
-a	406	2	Local	1	16
-a	406	3	64	51
-n	405	2	Single
-n	407	1	Text
-a	408	1	+7
-a	405	3	64	66
-a	400	4	64	49
+n	399	2	Call
+n	400	1	Name
+a	401	1	cell_text_width
+a	401	2	Local	1	16
+a	401	3	64	24
+n	400	2	Single
+n	402	1	Text
+a	403	1	91:23
+a	400	3	64	39
 n	399	3	Call
-n	409	1	Name
-a	410	1	cell_text_width
-a	410	2	Local	1	16
-a	410	3	64	75
-n	409	2	Single
-n	411	1	Text
-a	412	1	ROC
-a	409	3	64	90
-a	399	4	64	73
+n	404	1	Name
+a	405	1	cell_text_width
+a	405	2	Local	1	16
+a	405	3	64	51
+n	404	2	Single
+n	406	1	Text
+a	407	1	+7
+a	404	3	64	66
+a	399	4	64	49
 n	398	3	Call
-n	413	1	Name
-a	414	1	cell_text_width
-a	414	2	Local	1	16
-a	414	3	64	100
-n	413	2	Single
-n	415	1	Text
-a	416	1	2–1
-a	413	3	64	115
-a	398	4	64	98
+n	408	1	Name
+a	409	1	cell_text_width
+a	409	2	Local	1	16
+a	409	3	64	75
+n	408	2	Single
+n	410	1	Text
+a	411	1	ROC
+a	408	3	64	90
+a	398	4	64	73
 n	397	3	Call
-n	417	1	Name
-a	418	1	cell_text_width
-a	418	2	Local	1	16
-a	418	3	64	127
-n	417	2	Single
-n	419	1	Text
-a	420	1	CPP
-a	417	3	64	142
-a	397	4	64	125
-a	393	at	64	8
-n	378	statements	Expression
-n	421	1	Call
-n	422	1	Name
-a	423	1	demo_box
-a	423	2	Local	1	14
-a	423	3	65	2
-n	422	2	Single
-n	424	1	Binary
+n	412	1	Name
+a	413	1	cell_text_width
+a	413	2	Local	1	16
+a	413	3	64	100
+n	412	2	Single
+n	414	1	Text
+a	415	1	2–1
+a	412	3	64	115
+a	397	4	64	98
+n	396	3	Call
+n	416	1	Name
+a	417	1	cell_text_width
+a	417	2	Local	1	16
+a	417	3	64	127
+n	416	2	Single
+n	418	1	Text
+a	419	1	CPP
+a	416	3	64	142
+a	396	4	64	125
+a	392	at	64	8
+n	377	statements	Expression
+n	420	1	Call
+n	421	1	Name
+a	422	1	demo_box
+a	422	2	Local	1	14
+a	422	3	65	2
+n	421	2	Single
+n	423	1	Binary
+a	424	1	Subtract
+n	424	2	Binary
 a	425	1	Subtract
 n	425	2	Binary
 a	426	1	Subtract
-n	426	2	Binary
-a	427	1	Subtract
-n	427	2	Name
-a	428	1	right
-a	428	2	Local	0	2
-a	428	3	65	11
-n	427	3	Name
-a	429	1	parts
-a	429	2	Local	0	3
-a	429	3	65	19
-a	427	4	65	17
-n	426	3	Binary
-a	430	1	Multiply
-n	430	2	Number
-a	431	1	4024000000000000
-a	431	2	Integer
-n	430	3	Name
-a	432	1	CELL_PAD
-a	432	2	Local	1	10
-a	432	3	65	32
-a	430	4	65	30
-a	426	4	65	25
-n	425	3	Number
-a	433	1	4020000000000000
-a	433	2	Integer
-a	425	4	65	41
-n	422	2	Single
-n	434	1	Binary
-a	435	1	Add
-n	435	2	Name
-a	436	1	top
-a	436	2	Local	0	1
-a	436	3	65	46
-n	435	3	Number
-a	437	1	4000000000000000
-a	437	2	Integer
-a	435	4	65	50
-n	422	2	Single
-n	438	1	Binary
+n	426	2	Name
+a	427	1	right
+a	427	2	Local	0	2
+a	427	3	65	11
+n	426	3	Name
+a	428	1	parts
+a	428	2	Local	0	3
+a	428	3	65	19
+a	426	4	65	17
+n	425	3	Binary
+a	429	1	Multiply
+n	429	2	Number
+a	430	1	4024000000000000
+a	430	2	Integer
+n	429	3	Name
+a	431	1	CELL_PAD
+a	431	2	Local	1	10
+a	431	3	65	32
+a	429	4	65	30
+a	425	4	65	25
+n	424	3	Number
+a	432	1	4020000000000000
+a	432	2	Integer
+a	424	4	65	41
+n	421	2	Single
+n	433	1	Binary
+a	434	1	Add
+n	434	2	Name
+a	435	1	top
+a	435	2	Local	0	1
+a	435	3	65	46
+n	434	3	Number
+a	436	1	4000000000000000
+a	436	2	Integer
+a	434	4	65	50
+n	421	2	Single
+n	437	1	Binary
+a	438	1	Add
+n	438	2	Binary
 a	439	1	Add
-n	439	2	Binary
-a	440	1	Add
-n	440	2	Name
-a	441	1	parts
-a	441	2	Local	0	3
-a	441	3	65	55
-n	440	3	Binary
-a	442	1	Multiply
-n	442	2	Number
-a	443	1	4024000000000000
-a	443	2	Integer
-n	442	3	Name
-a	444	1	CELL_PAD
-a	444	2	Local	1	10
-a	444	3	65	68
-a	442	4	65	66
-a	440	4	65	61
-n	439	3	Number
-a	445	1	4020000000000000
-a	445	2	Integer
-a	439	4	65	77
-n	422	2	Single
-n	446	1	Name
-a	447	1	CELL_HEIGHT
-a	447	2	Local	1	9
-a	447	3	65	82
-n	422	2	Single
-n	448	1	ObjectLit
-n	449	1	Field
-n	450	1	Property
-a	451	key	r
-n	451	value	Number
-a	452	1	0000000000000000
-a	452	2	Integer
-n	449	1	Field
-n	453	1	Property
-a	454	key	g
-n	454	value	Number
-a	455	1	0000000000000000
-a	455	2	Integer
-n	449	1	Field
-n	456	1	Property
-a	457	key	b
-n	457	value	Number
-a	458	1	0000000000000000
-a	458	2	Integer
-n	422	2	Single
-n	459	1	Number
-a	460	1	3fd3333333333333
-a	460	2	Decimal
-n	422	2	Single
-n	461	1	Name
-a	462	1	out
-a	462	2	Local	0	0
-a	462	3	65	122
-a	422	3	65	10
-n	378	statements	Expression
-n	463	1	Assign
-n	464	1	ToName
-a	465	1	right
-a	465	2	Local	0	2
-a	465	3	66	2
-a	464	2	Combine	Subtract
-n	464	3	Call
-n	466	1	Name
-a	467	1	demo_cell
-a	467	2	Local	1	15
-a	467	3	66	11
-n	466	2	Single
-n	468	1	Text
-a	469	1	CPP
-n	466	2	Single
-n	470	1	Name
-a	471	1	right
-a	471	2	Local	0	2
-a	471	3	66	28
-n	466	2	Single
-n	472	1	Name
-a	473	1	top
-a	473	2	Local	0	1
-a	473	3	66	35
-n	466	2	Single
-n	474	1	Number
-a	475	1	4044000000000000
-a	475	2	Integer
-n	466	2	Single
-n	476	1	Name
-a	477	1	DEMO_RED
-a	477	2	Local	1	4
-a	477	3	66	44
-n	466	2	Single
-n	478	1	Name
-a	479	1	DEMO_WHITE
-a	479	2	Local	1	1
-a	479	3	66	54
-n	466	2	Single
-n	480	1	Name
-a	481	1	out
-a	481	2	Local	0	0
-a	481	3	66	66
-a	466	3	66	20
-a	464	4	66	2
-n	378	statements	Expression
-n	482	1	Assign
-n	483	1	ToName
-a	484	1	right
-a	484	2	Local	0	2
-a	484	3	67	2
-a	483	2	Combine	Subtract
-n	483	3	Call
-n	485	1	Name
-a	486	1	demo_cell
-a	486	2	Local	1	15
-a	486	3	67	11
-n	485	2	Single
-n	487	1	Text
-a	488	1	2–1
-n	485	2	Single
-n	489	1	Name
-a	490	1	right
-a	490	2	Local	0	2
-a	490	3	67	30
-n	485	2	Single
-n	491	1	Name
-a	492	1	top
-a	492	2	Local	0	1
-a	492	3	67	37
-n	485	2	Single
-n	493	1	Number
-a	494	1	4044000000000000
-a	494	2	Integer
-n	485	2	Single
-n	495	1	Name
-a	496	1	DEMO_LIGHT
-a	496	2	Local	1	2
-a	496	3	67	46
-n	485	2	Single
-n	497	1	Name
-a	498	1	DEMO_DARK
-a	498	2	Local	1	3
-a	498	3	67	58
-n	485	2	Single
-n	499	1	Name
-a	500	1	out
-a	500	2	Local	0	0
-a	500	3	67	69
-a	485	3	67	20
-a	483	4	67	2
-n	378	statements	Expression
-n	501	1	Assign
-n	502	1	ToName
-a	503	1	right
-a	503	2	Local	0	2
-a	503	3	68	2
-a	502	2	Combine	Subtract
-n	502	3	Call
-n	504	1	Name
-a	505	1	demo_cell
-a	505	2	Local	1	15
-a	505	3	68	11
-n	504	2	Single
-n	506	1	Text
-a	507	1	ROC
-n	504	2	Single
-n	508	1	Name
-a	509	1	right
-a	509	2	Local	0	2
-a	509	3	68	28
-n	504	2	Single
-n	510	1	Name
-a	511	1	top
-a	511	2	Local	0	1
-a	511	3	68	35
-n	504	2	Single
-n	512	1	Number
-a	513	1	4044000000000000
-a	513	2	Integer
-n	504	2	Single
-n	514	1	Name
-a	515	1	DEMO_PURPLE
-a	515	2	Local	1	5
-a	515	3	68	44
-n	504	2	Single
-n	516	1	Name
-a	517	1	DEMO_WHITE
-a	517	2	Local	1	1
-a	517	3	68	57
-n	504	2	Single
-n	518	1	Name
-a	519	1	out
-a	519	2	Local	0	0
-a	519	3	68	69
-a	504	3	68	20
-a	502	4	68	2
-n	378	statements	Expression
-n	520	1	Assign
-n	521	1	ToName
-a	522	1	right
-a	522	2	Local	0	2
-a	522	3	69	2
-a	521	2	Combine	Subtract
-n	521	3	Call
-n	523	1	Name
-a	524	1	demo_cell
-a	524	2	Local	1	15
-a	524	3	69	11
-n	523	2	Single
-n	525	1	Text
-a	526	1	+7
-n	523	2	Single
-n	527	1	Name
-a	528	1	right
-a	528	2	Local	0	2
-a	528	3	69	27
-n	523	2	Single
-n	529	1	Name
-a	530	1	top
-a	530	2	Local	0	1
-a	530	3	69	34
-n	523	2	Single
-n	531	1	Number
-a	532	1	0000000000000000
-a	532	2	Integer
-n	523	2	Single
-n	533	1	Name
-a	534	1	DEMO_GOLD
-a	534	2	Local	1	6
-a	534	3	69	42
-n	523	2	Single
-n	535	1	Name
-a	536	1	DEMO_DARK
-a	536	2	Local	1	3
-a	536	3	69	53
-n	523	2	Single
-n	537	1	Name
-a	538	1	out
-a	538	2	Local	0	0
-a	538	3	69	64
-a	523	3	69	20
-a	521	4	69	2
-n	378	statements	Expression
-n	539	1	Call
-n	540	1	Name
-a	541	1	demo_cell
-a	541	2	Local	1	15
-a	541	3	70	2
-n	540	2	Single
-n	542	1	Text
-a	543	1	91:23
-n	540	2	Single
-n	544	1	Name
-a	545	1	right
-a	545	2	Local	0	2
-a	545	3	70	21
-n	540	2	Single
-n	546	1	Name
-a	547	1	top
-a	547	2	Local	0	1
-a	547	3	70	28
-n	540	2	Single
-n	548	1	Number
-a	549	1	404ba66666666666
-a	549	2	Decimal
-n	540	2	Single
-n	550	1	Name
-a	551	1	DEMO_DARK
-a	551	2	Local	1	3
-a	551	3	70	39
-n	540	2	Single
-n	552	1	Name
-a	553	1	DEMO_LIGHT
-a	553	2	Local	1	2
-a	553	3	70	50
-n	540	2	Single
-n	554	1	Name
-a	555	1	out
-a	555	2	Local	0	0
-a	555	3	70	62
-a	540	3	70	11
-a	378	capture	CapturesNothing
-a	378	form	Ordinary
-a	378	at	60	1
-a	377	2	Local	0	17
+n	439	2	Name
+a	440	1	parts
+a	440	2	Local	0	3
+a	440	3	65	55
+n	439	3	Binary
+a	441	1	Multiply
+n	441	2	Number
+a	442	1	4024000000000000
+a	442	2	Integer
+n	441	3	Name
+a	443	1	CELL_PAD
+a	443	2	Local	1	10
+a	443	3	65	68
+a	441	4	65	66
+a	439	4	65	61
+n	438	3	Number
+a	444	1	4020000000000000
+a	444	2	Integer
+a	438	4	65	77
+n	421	2	Single
+n	445	1	Name
+a	446	1	CELL_HEIGHT
+a	446	2	Local	1	9
+a	446	3	65	82
+n	421	2	Single
+n	447	1	ObjectLit
+n	448	1	Field
+n	449	1	Property
+a	450	key	r
+n	450	value	Number
+a	451	1	0000000000000000
+a	451	2	Integer
+n	448	1	Field
+n	452	1	Property
+a	453	key	g
+n	453	value	Number
+a	454	1	0000000000000000
+a	454	2	Integer
+n	448	1	Field
+n	455	1	Property
+a	456	key	b
+n	456	value	Number
+a	457	1	0000000000000000
+a	457	2	Integer
+n	421	2	Single
+n	458	1	Number
+a	459	1	3fd3333333333333
+a	459	2	Decimal
+n	421	2	Single
+n	460	1	Name
+a	461	1	out
+a	461	2	Local	0	0
+a	461	3	65	122
+a	421	3	65	10
+n	377	statements	Expression
+n	462	1	Assign
+n	463	1	ToName
+a	464	1	right
+a	464	2	Local	0	2
+a	464	3	66	2
+a	463	2	Combine	Subtract
+n	463	3	Call
+n	465	1	Name
+a	466	1	demo_cell
+a	466	2	Local	1	15
+a	466	3	66	11
+n	465	2	Single
+n	467	1	Text
+a	468	1	CPP
+n	465	2	Single
+n	469	1	Name
+a	470	1	right
+a	470	2	Local	0	2
+a	470	3	66	28
+n	465	2	Single
+n	471	1	Name
+a	472	1	top
+a	472	2	Local	0	1
+a	472	3	66	35
+n	465	2	Single
+n	473	1	Number
+a	474	1	4044000000000000
+a	474	2	Integer
+n	465	2	Single
+n	475	1	Name
+a	476	1	DEMO_RED
+a	476	2	Local	1	4
+a	476	3	66	44
+n	465	2	Single
+n	477	1	Name
+a	478	1	DEMO_WHITE
+a	478	2	Local	1	1
+a	478	3	66	54
+n	465	2	Single
+n	479	1	Name
+a	480	1	out
+a	480	2	Local	0	0
+a	480	3	66	66
+a	465	3	66	20
+a	463	4	66	2
+n	377	statements	Expression
+n	481	1	Assign
+n	482	1	ToName
+a	483	1	right
+a	483	2	Local	0	2
+a	483	3	67	2
+a	482	2	Combine	Subtract
+n	482	3	Call
+n	484	1	Name
+a	485	1	demo_cell
+a	485	2	Local	1	15
+a	485	3	67	11
+n	484	2	Single
+n	486	1	Text
+a	487	1	2–1
+n	484	2	Single
+n	488	1	Name
+a	489	1	right
+a	489	2	Local	0	2
+a	489	3	67	30
+n	484	2	Single
+n	490	1	Name
+a	491	1	top
+a	491	2	Local	0	1
+a	491	3	67	37
+n	484	2	Single
+n	492	1	Number
+a	493	1	4044000000000000
+a	493	2	Integer
+n	484	2	Single
+n	494	1	Name
+a	495	1	DEMO_LIGHT
+a	495	2	Local	1	2
+a	495	3	67	46
+n	484	2	Single
+n	496	1	Name
+a	497	1	DEMO_DARK
+a	497	2	Local	1	3
+a	497	3	67	58
+n	484	2	Single
+n	498	1	Name
+a	499	1	out
+a	499	2	Local	0	0
+a	499	3	67	69
+a	484	3	67	20
+a	482	4	67	2
+n	377	statements	Expression
+n	500	1	Assign
+n	501	1	ToName
+a	502	1	right
+a	502	2	Local	0	2
+a	502	3	68	2
+a	501	2	Combine	Subtract
+n	501	3	Call
+n	503	1	Name
+a	504	1	demo_cell
+a	504	2	Local	1	15
+a	504	3	68	11
+n	503	2	Single
+n	505	1	Text
+a	506	1	ROC
+n	503	2	Single
+n	507	1	Name
+a	508	1	right
+a	508	2	Local	0	2
+a	508	3	68	28
+n	503	2	Single
+n	509	1	Name
+a	510	1	top
+a	510	2	Local	0	1
+a	510	3	68	35
+n	503	2	Single
+n	511	1	Number
+a	512	1	4044000000000000
+a	512	2	Integer
+n	503	2	Single
+n	513	1	Name
+a	514	1	DEMO_PURPLE
+a	514	2	Local	1	5
+a	514	3	68	44
+n	503	2	Single
+n	515	1	Name
+a	516	1	DEMO_WHITE
+a	516	2	Local	1	1
+a	516	3	68	57
+n	503	2	Single
+n	517	1	Name
+a	518	1	out
+a	518	2	Local	0	0
+a	518	3	68	69
+a	503	3	68	20
+a	501	4	68	2
+n	377	statements	Expression
+n	519	1	Assign
+n	520	1	ToName
+a	521	1	right
+a	521	2	Local	0	2
+a	521	3	69	2
+a	520	2	Combine	Subtract
+n	520	3	Call
+n	522	1	Name
+a	523	1	demo_cell
+a	523	2	Local	1	15
+a	523	3	69	11
+n	522	2	Single
+n	524	1	Text
+a	525	1	+7
+n	522	2	Single
+n	526	1	Name
+a	527	1	right
+a	527	2	Local	0	2
+a	527	3	69	27
+n	522	2	Single
+n	528	1	Name
+a	529	1	top
+a	529	2	Local	0	1
+a	529	3	69	34
+n	522	2	Single
+n	530	1	Number
+a	531	1	0000000000000000
+a	531	2	Integer
+n	522	2	Single
+n	532	1	Name
+a	533	1	DEMO_GOLD
+a	533	2	Local	1	6
+a	533	3	69	42
+n	522	2	Single
+n	534	1	Name
+a	535	1	DEMO_DARK
+a	535	2	Local	1	3
+a	535	3	69	53
+n	522	2	Single
+n	536	1	Name
+a	537	1	out
+a	537	2	Local	0	0
+a	537	3	69	64
+a	522	3	69	20
+a	520	4	69	2
+n	377	statements	Expression
+n	538	1	Call
+n	539	1	Name
+a	540	1	demo_cell
+a	540	2	Local	1	15
+a	540	3	70	2
+n	539	2	Single
+n	541	1	Text
+a	542	1	91:23
+n	539	2	Single
+n	543	1	Name
+a	544	1	right
+a	544	2	Local	0	2
+a	544	3	70	21
+n	539	2	Single
+n	545	1	Name
+a	546	1	top
+a	546	2	Local	0	1
+a	546	3	70	28
+n	539	2	Single
+n	547	1	Number
+a	548	1	404ba66666666666
+a	548	2	Decimal
+n	539	2	Single
+n	549	1	Name
+a	550	1	DEMO_DARK
+a	550	2	Local	1	3
+a	550	3	70	39
+n	539	2	Single
+n	551	1	Name
+a	552	1	DEMO_LIGHT
+a	552	2	Local	1	2
+a	552	3	70	50
+n	539	2	Single
+n	553	1	Name
+a	554	1	out
+a	554	2	Local	0	0
+a	554	3	70	62
+a	539	3	70	11
+a	377	capture	CapturesNothing
+a	377	form	Ordinary
+a	377	at	60	1
+a	376	2	Local	0	17
 n	1	statements	FunctionDeclaration
-n	556	1	FunctionDefinition
-a	557	name	demo_badge
-a	557	parameters	right
-a	557	parameters	top
-a	557	parameters	out
-n	557	binding	Plain
-a	557	names	right
-a	557	names	top
-a	557	names	out
-a	557	names	small
-a	557	names	pad
-a	557	names	h
-a	557	names	gap
-a	557	names	dot
-a	557	names	word
-a	557	names	name
-a	557	names	w
-a	557	names	x
-a	557	names	cx
-a	557	names	cy
-a	557	names	disc
-a	557	names	faint
-n	557	statements	Declare
-a	559	1	Const
-n	559	2	Declarator
-n	560	pattern	Leaf
-n	561	1	ToName
-a	562	1	small
-a	562	2	Local	0	3
-a	562	3	76	8
-n	560	init	Initialized
-n	563	1	Number
-a	564	1	4020800000000000
-a	564	2	Decimal
-a	560	at	76	8
-n	557	statements	Declare
-a	565	1	Const
-n	565	2	Declarator
-n	566	pattern	Leaf
-n	567	1	ToName
-a	568	1	pad
-a	568	2	Local	0	4
-a	568	3	77	8
-n	566	init	Initialized
-n	569	1	Name
-a	570	1	CELL_PAD
-a	570	2	Local	1	10
-a	570	3	77	22
-a	566	at	77	8
-n	557	statements	Declare
-a	571	1	Const
-n	571	2	Declarator
-n	572	pattern	Leaf
-n	573	1	ToName
-a	574	1	h
-a	574	2	Local	0	5
-a	574	3	78	8
-n	572	init	Initialized
-n	575	1	Name
-a	576	1	CELL_HEIGHT
-a	576	2	Local	1	9
-a	576	3	78	20
-a	572	at	78	8
-n	557	statements	Declare
-a	577	1	Const
-n	577	2	Declarator
-n	578	pattern	Leaf
-n	579	1	ToName
-a	580	1	gap
-a	580	2	Local	0	6
-a	580	3	79	8
-n	578	init	Initialized
-n	581	1	Number
-a	582	1	401b99999999999a
-a	582	2	Decimal
-a	578	at	79	8
-n	557	statements	Declare
-a	583	1	Const
-n	583	2	Declarator
-n	584	pattern	Leaf
-n	585	1	ToName
-a	586	1	dot
-a	586	2	Local	0	7
-a	586	3	80	8
-n	584	init	Initialized
-n	587	1	Number
-a	588	1	4022666666666666
-a	588	2	Decimal
-a	584	at	80	8
-n	557	statements	Declare
-a	589	1	Const
-n	589	2	Declarator
-n	590	pattern	Leaf
-n	591	1	ToName
-a	592	1	word
-a	592	2	Local	0	8
-a	592	3	81	8
-n	590	init	Initialized
-n	593	1	Call
-n	594	1	Name
-a	595	1	cell_text_width
-a	595	2	Local	1	16
-a	595	3	81	23
-n	594	2	Single
-n	596	1	Text
-a	597	1	REPLAY
-a	594	3	81	38
-a	590	at	81	8
-n	557	statements	Declare
-a	598	1	Const
-n	598	2	Declarator
-n	599	pattern	Leaf
-n	600	1	ToName
-a	601	1	name
-a	601	2	Local	0	9
-a	601	3	82	8
-n	599	init	Initialized
-n	602	1	Call
-n	603	1	Name
-a	604	1	font_width
-a	604	2	Undeclared
-a	604	3	82	23
-n	603	2	Single
-n	605	1	Text
-a	606	1	FAR SIDE
-n	603	2	Single
-n	607	1	Name
-a	608	1	small
-a	608	2	Local	0	3
-a	608	3	82	46
-n	603	2	Single
-n	609	1	Name
-a	610	1	CELL_SPACING
-a	610	2	Local	1	8
-a	610	3	82	53
-a	603	3	82	33
-a	599	at	82	8
-n	557	statements	Declare
-a	611	1	Const
-n	611	2	Declarator
-n	612	pattern	Leaf
-n	613	1	ToName
-a	614	1	w
-a	614	2	Local	0	10
-a	614	3	83	8
-n	612	init	Initialized
-n	615	1	Binary
+n	555	1	FunctionDefinition
+a	556	name	demo_badge
+a	556	parameters	right
+a	556	parameters	top
+a	556	parameters	out
+n	556	binding	Plain
+a	556	names	right
+a	556	names	top
+a	556	names	out
+a	556	names	small
+a	556	names	pad
+a	556	names	h
+a	556	names	gap
+a	556	names	dot
+a	556	names	word
+a	556	names	name
+a	556	names	w
+a	556	names	x
+a	556	names	cx
+a	556	names	cy
+a	556	names	disc
+a	556	names	faint
+n	556	statements	Declare
+a	558	1	Const
+n	558	2	Declarator
+n	559	pattern	Leaf
+n	560	1	ToName
+a	561	1	small
+a	561	2	Local	0	3
+a	561	3	76	8
+n	559	init	Initialized
+n	562	1	Number
+a	563	1	4020800000000000
+a	563	2	Decimal
+a	559	at	76	8
+n	556	statements	Declare
+a	564	1	Const
+n	564	2	Declarator
+n	565	pattern	Leaf
+n	566	1	ToName
+a	567	1	pad
+a	567	2	Local	0	4
+a	567	3	77	8
+n	565	init	Initialized
+n	568	1	Name
+a	569	1	CELL_PAD
+a	569	2	Local	1	10
+a	569	3	77	22
+a	565	at	77	8
+n	556	statements	Declare
+a	570	1	Const
+n	570	2	Declarator
+n	571	pattern	Leaf
+n	572	1	ToName
+a	573	1	h
+a	573	2	Local	0	5
+a	573	3	78	8
+n	571	init	Initialized
+n	574	1	Name
+a	575	1	CELL_HEIGHT
+a	575	2	Local	1	9
+a	575	3	78	20
+a	571	at	78	8
+n	556	statements	Declare
+a	576	1	Const
+n	576	2	Declarator
+n	577	pattern	Leaf
+n	578	1	ToName
+a	579	1	gap
+a	579	2	Local	0	6
+a	579	3	79	8
+n	577	init	Initialized
+n	580	1	Number
+a	581	1	401b99999999999a
+a	581	2	Decimal
+a	577	at	79	8
+n	556	statements	Declare
+a	582	1	Const
+n	582	2	Declarator
+n	583	pattern	Leaf
+n	584	1	ToName
+a	585	1	dot
+a	585	2	Local	0	7
+a	585	3	80	8
+n	583	init	Initialized
+n	586	1	Number
+a	587	1	4022666666666666
+a	587	2	Decimal
+a	583	at	80	8
+n	556	statements	Declare
+a	588	1	Const
+n	588	2	Declarator
+n	589	pattern	Leaf
+n	590	1	ToName
+a	591	1	word
+a	591	2	Local	0	8
+a	591	3	81	8
+n	589	init	Initialized
+n	592	1	Call
+n	593	1	Name
+a	594	1	cell_text_width
+a	594	2	Local	1	16
+a	594	3	81	23
+n	593	2	Single
+n	595	1	Text
+a	596	1	REPLAY
+a	593	3	81	38
+a	589	at	81	8
+n	556	statements	Declare
+a	597	1	Const
+n	597	2	Declarator
+n	598	pattern	Leaf
+n	599	1	ToName
+a	600	1	name
+a	600	2	Local	0	9
+a	600	3	82	8
+n	598	init	Initialized
+n	601	1	Call
+n	602	1	Name
+a	603	1	font_width
+a	603	2	Undeclared
+a	603	3	82	23
+n	602	2	Single
+n	604	1	Text
+a	605	1	FAR SIDE
+n	602	2	Single
+n	606	1	Name
+a	607	1	small
+a	607	2	Local	0	3
+a	607	3	82	46
+n	602	2	Single
+n	608	1	Name
+a	609	1	CELL_SPACING
+a	609	2	Local	1	8
+a	609	3	82	53
+a	602	3	82	33
+a	598	at	82	8
+n	556	statements	Declare
+a	610	1	Const
+n	610	2	Declarator
+n	611	pattern	Leaf
+n	612	1	ToName
+a	613	1	w
+a	613	2	Local	0	10
+a	613	3	83	8
+n	611	init	Initialized
+n	614	1	Binary
+a	615	1	Add
+n	615	2	Binary
 a	616	1	Add
 n	616	2	Binary
 a	617	1	Add
@@ -1489,520 +1488,520 @@ n	618	2	Binary
 a	619	1	Add
 n	619	2	Binary
 a	620	1	Add
-n	620	2	Binary
-a	621	1	Add
-n	621	2	Name
-a	622	1	pad
-a	622	2	Local	0	4
-a	622	3	83	20
-n	621	3	Name
-a	623	1	dot
-a	623	2	Local	0	7
-a	623	3	83	26
-a	621	4	83	24
+n	620	2	Name
+a	621	1	pad
+a	621	2	Local	0	4
+a	621	3	83	20
 n	620	3	Name
-a	624	1	gap
-a	624	2	Local	0	6
-a	624	3	83	32
-a	620	4	83	30
+a	622	1	dot
+a	622	2	Local	0	7
+a	622	3	83	26
+a	620	4	83	24
 n	619	3	Name
-a	625	1	word
-a	625	2	Local	0	8
-a	625	3	83	38
-a	619	4	83	36
+a	623	1	gap
+a	623	2	Local	0	6
+a	623	3	83	32
+a	619	4	83	30
 n	618	3	Name
-a	626	1	gap
-a	626	2	Local	0	6
-a	626	3	83	45
-a	618	4	83	43
+a	624	1	word
+a	624	2	Local	0	8
+a	624	3	83	38
+a	618	4	83	36
 n	617	3	Name
-a	627	1	name
-a	627	2	Local	0	9
-a	627	3	83	51
-a	617	4	83	49
+a	625	1	gap
+a	625	2	Local	0	6
+a	625	3	83	45
+a	617	4	83	43
 n	616	3	Name
-a	628	1	pad
-a	628	2	Local	0	4
-a	628	3	83	58
-a	616	4	83	56
-a	612	at	83	8
-n	557	statements	Declare
-a	629	1	Const
-n	629	2	Declarator
-n	630	pattern	Leaf
-n	631	1	ToName
-a	632	1	x
-a	632	2	Local	0	11
-a	632	3	84	8
-n	630	init	Initialized
-n	633	1	Binary
-a	634	1	Subtract
-n	634	2	Name
-a	635	1	right
-a	635	2	Local	0	0
-a	635	3	84	20
-n	634	3	Name
-a	636	1	w
-a	636	2	Local	0	10
-a	636	3	84	28
-a	634	4	84	26
-a	630	at	84	8
-n	557	statements	Expression
-n	637	1	Call
-n	638	1	Name
-a	639	1	demo_box
-a	639	2	Local	1	14
-a	639	3	85	2
-n	638	2	Single
-n	640	1	Name
-a	641	1	x
-a	641	2	Local	0	11
-a	641	3	85	11
-n	638	2	Single
-n	642	1	Name
-a	643	1	top
-a	643	2	Local	0	1
-a	643	3	85	14
-n	638	2	Single
-n	644	1	Name
-a	645	1	w
-a	645	2	Local	0	10
-a	645	3	85	19
-n	638	2	Single
-n	646	1	Name
-a	647	1	h
-a	647	2	Local	0	5
-a	647	3	85	22
-n	638	2	Single
-n	648	1	Name
-a	649	1	DEMO_RED
-a	649	2	Local	1	4
-a	649	3	85	25
-n	638	2	Single
-n	650	1	Number
-a	651	1	3ff0000000000000
-a	651	2	Integer
-n	638	2	Single
-n	652	1	Name
-a	653	1	out
-a	653	2	Local	0	2
-a	653	3	85	38
-a	638	3	85	10
-n	557	statements	Declare
-a	654	1	Const
-n	654	2	Declarator
-n	655	pattern	Leaf
-n	656	1	ToName
-a	657	1	cx
-a	657	2	Local	0	12
-a	657	3	86	8
-n	655	init	Initialized
-n	658	1	Binary
+a	626	1	name
+a	626	2	Local	0	9
+a	626	3	83	51
+a	616	4	83	49
+n	615	3	Name
+a	627	1	pad
+a	627	2	Local	0	4
+a	627	3	83	58
+a	615	4	83	56
+a	611	at	83	8
+n	556	statements	Declare
+a	628	1	Const
+n	628	2	Declarator
+n	629	pattern	Leaf
+n	630	1	ToName
+a	631	1	x
+a	631	2	Local	0	11
+a	631	3	84	8
+n	629	init	Initialized
+n	632	1	Binary
+a	633	1	Subtract
+n	633	2	Name
+a	634	1	right
+a	634	2	Local	0	0
+a	634	3	84	20
+n	633	3	Name
+a	635	1	w
+a	635	2	Local	0	10
+a	635	3	84	28
+a	633	4	84	26
+a	629	at	84	8
+n	556	statements	Expression
+n	636	1	Call
+n	637	1	Name
+a	638	1	demo_box
+a	638	2	Local	1	14
+a	638	3	85	2
+n	637	2	Single
+n	639	1	Name
+a	640	1	x
+a	640	2	Local	0	11
+a	640	3	85	11
+n	637	2	Single
+n	641	1	Name
+a	642	1	top
+a	642	2	Local	0	1
+a	642	3	85	14
+n	637	2	Single
+n	643	1	Name
+a	644	1	w
+a	644	2	Local	0	10
+a	644	3	85	19
+n	637	2	Single
+n	645	1	Name
+a	646	1	h
+a	646	2	Local	0	5
+a	646	3	85	22
+n	637	2	Single
+n	647	1	Name
+a	648	1	DEMO_RED
+a	648	2	Local	1	4
+a	648	3	85	25
+n	637	2	Single
+n	649	1	Number
+a	650	1	3ff0000000000000
+a	650	2	Integer
+n	637	2	Single
+n	651	1	Name
+a	652	1	out
+a	652	2	Local	0	2
+a	652	3	85	38
+a	637	3	85	10
+n	556	statements	Declare
+a	653	1	Const
+n	653	2	Declarator
+n	654	pattern	Leaf
+n	655	1	ToName
+a	656	1	cx
+a	656	2	Local	0	12
+a	656	3	86	8
+n	654	init	Initialized
+n	657	1	Binary
+a	658	1	Add
+n	658	2	Binary
 a	659	1	Add
-n	659	2	Binary
-a	660	1	Add
-n	660	2	Name
-a	661	1	x
-a	661	2	Local	0	11
-a	661	3	86	21
-n	660	3	Name
-a	662	1	pad
-a	662	2	Local	0	4
-a	662	3	86	25
-a	660	4	86	23
-n	659	3	Binary
-a	663	1	Divide
-n	663	2	Name
-a	664	1	dot
-a	664	2	Local	0	7
-a	664	3	86	31
-n	663	3	Number
-a	665	1	4000000000000000
-a	665	2	Integer
-a	663	4	86	35
-a	659	4	86	29
-a	655	at	86	8
-n	557	statements	Declare
-a	666	1	Const
-n	666	2	Declarator
-n	667	pattern	Leaf
-n	668	1	ToName
-a	669	1	cy
-a	669	2	Local	0	13
-a	669	3	87	8
-n	667	init	Initialized
-n	670	1	Binary
-a	671	1	Add
-n	671	2	Name
-a	672	1	top
-a	672	2	Local	0	1
-a	672	3	87	21
-n	671	3	Binary
-a	673	1	Divide
-n	673	2	Name
-a	674	1	h
-a	674	2	Local	0	5
-a	674	3	87	27
-n	673	3	Number
-a	675	1	4000000000000000
-a	675	2	Integer
-a	673	4	87	29
-a	671	4	87	25
-a	667	at	87	8
-n	557	statements	Declare
-a	676	1	Const
-n	676	2	Declarator
-n	677	pattern	Leaf
-n	678	1	ToName
-a	679	1	disc
-a	679	2	Local	0	14
-a	679	3	88	8
-n	677	init	Initialized
-n	680	1	ArrayLit
-a	681	2	88	25
-a	677	at	88	8
-n	557	statements	For
-n	682	1	ForLoop
-a	683	names	i
-n	683	init	Declare
-a	684	1	Let
-n	684	2	Declarator
-n	685	pattern	Leaf
-n	686	1	ToName
-a	687	1	i
-a	687	2	Local	0	0
-a	687	3	89	11
-n	685	init	Initialized
-n	688	1	Number
-a	689	1	0000000000000000
-a	689	2	Integer
-a	685	at	89	11
-n	683	test	Tested
-n	690	1	Binary
-a	691	1	Less
-n	691	2	Name
-a	692	1	i
-a	692	2	Local	0	0
-a	692	3	89	23
-n	691	3	Number
-a	693	1	4020000000000000
-a	693	2	Integer
-a	691	4	89	25
-n	683	update	Updated
-n	694	1	Update
-n	695	1	ToName
-a	696	1	i
-a	696	2	Local	0	0
-a	696	3	89	32
-a	695	2	Increment
-a	695	3	89	30
-n	683	body	BlockStatement
-n	697	1	Block
-n	698	statements	Expression
-n	699	1	Call
-n	700	1	Member
-n	701	1	Name
-a	702	1	disc
-a	702	2	Local	1	14
-a	702	3	89	37
-a	701	2	push
-a	701	3	89	41
-n	700	2	Single
-n	703	1	Binary
-a	704	1	Add
-n	704	2	Name
-a	705	1	cx
-a	705	2	Local	1	12
-a	705	3	89	47
-n	704	3	Binary
-a	706	1	Multiply
-n	706	2	Binary
-a	707	1	Divide
-n	707	2	Name
-a	708	1	dot
-a	708	2	Local	1	7
-a	708	3	89	52
-n	707	3	Number
-a	709	1	4000000000000000
-a	709	2	Integer
-a	707	4	89	56
-n	706	3	Index
-n	710	1	Name
-a	711	1	DEMO_RING_X
-a	711	2	Local	2	11
-a	711	3	89	62
-n	710	2	Name
-a	712	1	i
-a	712	2	Local	0	0
-a	712	3	89	74
-a	710	3	89	73
-a	706	4	89	60
-a	704	4	89	50
-a	700	3	89	46
-n	698	statements	Expression
-n	713	1	Call
-n	714	1	Member
-n	715	1	Name
-a	716	1	disc
-a	716	2	Local	1	14
-a	716	3	89	79
-a	715	2	push
-a	715	3	89	83
-n	714	2	Single
-n	717	1	Binary
-a	718	1	Add
-n	718	2	Name
-a	719	1	cy
-a	719	2	Local	1	13
-a	719	3	89	89
-n	718	3	Binary
-a	720	1	Multiply
-n	720	2	Binary
-a	721	1	Divide
-n	721	2	Name
-a	722	1	dot
-a	722	2	Local	1	7
-a	722	3	89	94
-n	721	3	Number
-a	723	1	4000000000000000
-a	723	2	Integer
-a	721	4	89	98
-n	720	3	Index
-n	724	1	Name
-a	725	1	DEMO_RING_Y
-a	725	2	Local	2	12
-a	725	3	89	104
-n	724	2	Name
-a	726	1	i
-a	726	2	Local	0	0
-a	726	3	89	116
-a	724	3	89	115
-a	720	4	89	102
-a	718	4	89	92
-a	714	3	89	88
-n	698	scoping	Unscoped
-a	698	capture	CapturesNothing
-a	683	capture	CapturesNothing
-n	557	statements	Expression
-n	728	1	Call
-n	729	1	Member
-n	730	1	Name
-a	731	1	out
-a	731	2	Local	0	2
-a	731	3	90	2
-a	730	2	push
-a	730	3	90	5
-n	729	2	Single
-n	732	1	ObjectLit
-n	733	1	Field
-n	734	1	Property
-a	735	key	pts
-n	735	value	Name
-a	736	1	disc
-a	736	2	Local	0	14
-a	736	3	90	18
-n	733	1	Field
-n	737	1	Property
-a	738	key	r
-n	738	value	Number
-a	739	1	406fe00000000000
-a	739	2	Integer
-n	733	1	Field
-n	740	1	Property
-a	741	key	g
-n	741	value	Number
-a	742	1	406fe00000000000
-a	742	2	Integer
-n	733	1	Field
-n	743	1	Property
-a	744	key	b
-n	744	value	Number
-a	745	1	406fe00000000000
-a	745	2	Integer
-n	733	1	Field
-n	746	1	Property
-a	747	key	a
-n	747	value	Number
-a	748	1	3ff0000000000000
-a	748	2	Integer
-n	733	1	Field
-n	749	1	Property
-a	750	key	add
-n	750	value	Number
-a	751	1	0000000000000000
-a	751	2	Integer
-n	733	1	Field
-n	752	1	Property
-a	753	key	layer
-n	753	value	Number
-a	754	1	4000000000000000
-a	754	2	Integer
-n	733	1	Field
-n	755	1	Property
-a	756	key	depth
-n	756	value	Number
-a	757	1	0000000000000000
-a	757	2	Integer
-a	729	3	90	10
-n	557	statements	Expression
-n	758	1	Call
-n	759	1	Name
-a	760	1	font_draw
-a	760	2	Undeclared
-a	760	3	91	2
-n	759	2	Single
-n	761	1	Text
-a	762	1	REPLAY
-n	759	2	Single
-n	763	1	Binary
+n	659	2	Name
+a	660	1	x
+a	660	2	Local	0	11
+a	660	3	86	21
+n	659	3	Name
+a	661	1	pad
+a	661	2	Local	0	4
+a	661	3	86	25
+a	659	4	86	23
+n	658	3	Binary
+a	662	1	Divide
+n	662	2	Name
+a	663	1	dot
+a	663	2	Local	0	7
+a	663	3	86	31
+n	662	3	Number
+a	664	1	4000000000000000
+a	664	2	Integer
+a	662	4	86	35
+a	658	4	86	29
+a	654	at	86	8
+n	556	statements	Declare
+a	665	1	Const
+n	665	2	Declarator
+n	666	pattern	Leaf
+n	667	1	ToName
+a	668	1	cy
+a	668	2	Local	0	13
+a	668	3	87	8
+n	666	init	Initialized
+n	669	1	Binary
+a	670	1	Add
+n	670	2	Name
+a	671	1	top
+a	671	2	Local	0	1
+a	671	3	87	21
+n	670	3	Binary
+a	672	1	Divide
+n	672	2	Name
+a	673	1	h
+a	673	2	Local	0	5
+a	673	3	87	27
+n	672	3	Number
+a	674	1	4000000000000000
+a	674	2	Integer
+a	672	4	87	29
+a	670	4	87	25
+a	666	at	87	8
+n	556	statements	Declare
+a	675	1	Const
+n	675	2	Declarator
+n	676	pattern	Leaf
+n	677	1	ToName
+a	678	1	disc
+a	678	2	Local	0	14
+a	678	3	88	8
+n	676	init	Initialized
+n	679	1	ArrayLit
+a	680	2	88	25
+a	676	at	88	8
+n	556	statements	For
+n	681	1	ForLoop
+a	682	names	i
+n	682	init	Declare
+a	683	1	Let
+n	683	2	Declarator
+n	684	pattern	Leaf
+n	685	1	ToName
+a	686	1	i
+a	686	2	Local	0	0
+a	686	3	89	11
+n	684	init	Initialized
+n	687	1	Number
+a	688	1	0000000000000000
+a	688	2	Integer
+a	684	at	89	11
+n	682	test	Tested
+n	689	1	Binary
+a	690	1	Less
+n	690	2	Name
+a	691	1	i
+a	691	2	Local	0	0
+a	691	3	89	23
+n	690	3	Number
+a	692	1	4020000000000000
+a	692	2	Integer
+a	690	4	89	25
+n	682	update	Updated
+n	693	1	Update
+n	694	1	ToName
+a	695	1	i
+a	695	2	Local	0	0
+a	695	3	89	32
+a	694	2	Increment
+a	694	3	89	30
+n	682	body	BlockStatement
+n	696	1	Block
+n	697	statements	Expression
+n	698	1	Call
+n	699	1	Member
+n	700	1	Name
+a	701	1	disc
+a	701	2	Local	1	14
+a	701	3	89	37
+a	700	2	push
+a	700	3	89	41
+n	699	2	Single
+n	702	1	Binary
+a	703	1	Add
+n	703	2	Name
+a	704	1	cx
+a	704	2	Local	1	12
+a	704	3	89	47
+n	703	3	Binary
+a	705	1	Multiply
+n	705	2	Binary
+a	706	1	Divide
+n	706	2	Name
+a	707	1	dot
+a	707	2	Local	1	7
+a	707	3	89	52
+n	706	3	Number
+a	708	1	4000000000000000
+a	708	2	Integer
+a	706	4	89	56
+n	705	3	Index
+n	709	1	Name
+a	710	1	DEMO_RING_X
+a	710	2	Local	2	11
+a	710	3	89	62
+n	709	2	Name
+a	711	1	i
+a	711	2	Local	0	0
+a	711	3	89	74
+a	709	3	89	73
+a	705	4	89	60
+a	703	4	89	50
+a	699	3	89	46
+n	697	statements	Expression
+n	712	1	Call
+n	713	1	Member
+n	714	1	Name
+a	715	1	disc
+a	715	2	Local	1	14
+a	715	3	89	79
+a	714	2	push
+a	714	3	89	83
+n	713	2	Single
+n	716	1	Binary
+a	717	1	Add
+n	717	2	Name
+a	718	1	cy
+a	718	2	Local	1	13
+a	718	3	89	89
+n	717	3	Binary
+a	719	1	Multiply
+n	719	2	Binary
+a	720	1	Divide
+n	720	2	Name
+a	721	1	dot
+a	721	2	Local	1	7
+a	721	3	89	94
+n	720	3	Number
+a	722	1	4000000000000000
+a	722	2	Integer
+a	720	4	89	98
+n	719	3	Index
+n	723	1	Name
+a	724	1	DEMO_RING_Y
+a	724	2	Local	2	12
+a	724	3	89	104
+n	723	2	Name
+a	725	1	i
+a	725	2	Local	0	0
+a	725	3	89	116
+a	723	3	89	115
+a	719	4	89	102
+a	717	4	89	92
+a	713	3	89	88
+n	697	scoping	Unscoped
+a	697	capture	CapturesNothing
+a	682	capture	CapturesNothing
+n	556	statements	Expression
+n	727	1	Call
+n	728	1	Member
+n	729	1	Name
+a	730	1	out
+a	730	2	Local	0	2
+a	730	3	90	2
+a	729	2	push
+a	729	3	90	5
+n	728	2	Single
+n	731	1	ObjectLit
+n	732	1	Field
+n	733	1	Property
+a	734	key	pts
+n	734	value	Name
+a	735	1	disc
+a	735	2	Local	0	14
+a	735	3	90	18
+n	732	1	Field
+n	736	1	Property
+a	737	key	r
+n	737	value	Number
+a	738	1	406fe00000000000
+a	738	2	Integer
+n	732	1	Field
+n	739	1	Property
+a	740	key	g
+n	740	value	Number
+a	741	1	406fe00000000000
+a	741	2	Integer
+n	732	1	Field
+n	742	1	Property
+a	743	key	b
+n	743	value	Number
+a	744	1	406fe00000000000
+a	744	2	Integer
+n	732	1	Field
+n	745	1	Property
+a	746	key	a
+n	746	value	Number
+a	747	1	3ff0000000000000
+a	747	2	Integer
+n	732	1	Field
+n	748	1	Property
+a	749	key	add
+n	749	value	Number
+a	750	1	0000000000000000
+a	750	2	Integer
+n	732	1	Field
+n	751	1	Property
+a	752	key	layer
+n	752	value	Number
+a	753	1	4000000000000000
+a	753	2	Integer
+n	732	1	Field
+n	754	1	Property
+a	755	key	depth
+n	755	value	Number
+a	756	1	0000000000000000
+a	756	2	Integer
+a	728	3	90	10
+n	556	statements	Expression
+n	757	1	Call
+n	758	1	Name
+a	759	1	font_draw
+a	759	2	Undeclared
+a	759	3	91	2
+n	758	2	Single
+n	760	1	Text
+a	761	1	REPLAY
+n	758	2	Single
+n	762	1	Binary
+a	763	1	Add
+n	763	2	Binary
 a	764	1	Add
 n	764	2	Binary
 a	765	1	Add
-n	765	2	Binary
-a	766	1	Add
-n	766	2	Name
-a	767	1	x
-a	767	2	Local	0	11
-a	767	3	91	22
-n	766	3	Name
-a	768	1	pad
-a	768	2	Local	0	4
-a	768	3	91	26
-a	766	4	91	24
+n	765	2	Name
+a	766	1	x
+a	766	2	Local	0	11
+a	766	3	91	22
 n	765	3	Name
-a	769	1	dot
-a	769	2	Local	0	7
-a	769	3	91	32
-a	765	4	91	30
+a	767	1	pad
+a	767	2	Local	0	4
+a	767	3	91	26
+a	765	4	91	24
 n	764	3	Name
-a	770	1	gap
-a	770	2	Local	0	6
-a	770	3	91	38
-a	764	4	91	36
-n	759	2	Single
-n	771	1	Binary
-a	772	1	Add
-n	772	2	Name
-a	773	1	top
-a	773	2	Local	0	1
-a	773	3	91	43
-n	772	3	Binary
-a	774	1	Divide
-n	774	2	Binary
-a	775	1	Subtract
-n	775	2	Name
-a	776	1	h
-a	776	2	Local	0	5
-a	776	3	91	50
-n	775	3	Name
-a	777	1	CELL_CAP
-a	777	2	Local	1	7
-a	777	3	91	54
-a	775	4	91	52
-n	774	3	Number
-a	778	1	4000000000000000
-a	778	2	Integer
-a	774	4	91	64
-a	772	4	91	47
-n	759	2	Single
-n	779	1	Call
-n	780	1	Name
-a	781	1	demo_style
-a	781	2	Local	1	13
-a	781	3	91	69
-n	780	2	Single
-n	782	1	Name
-a	783	1	CELL_CAP
-a	783	2	Local	1	7
-a	783	3	91	80
-n	780	2	Single
-n	784	1	Number
-a	785	1	0000000000000000
-a	785	2	Integer
-n	780	2	Single
-n	786	1	Name
-a	787	1	CELL_SPACING
-a	787	2	Local	1	8
-a	787	3	91	93
-n	780	2	Single
-n	788	1	Name
-a	789	1	DEMO_WHITE
-a	789	2	Local	1	1
-a	789	3	91	107
-n	780	2	Single
-n	790	1	Number
-a	791	1	4000000000000000
-a	791	2	Integer
-a	780	3	91	79
-n	759	2	Single
-n	792	1	Name
-a	793	1	out
-a	793	2	Local	0	2
-a	793	3	91	123
-a	759	3	91	11
-n	557	statements	Declare
-a	794	1	Const
-n	794	2	Declarator
-n	795	pattern	Leaf
-n	796	1	ToName
-a	797	1	faint
-a	797	2	Local	0	15
-a	797	3	92	8
-n	795	init	Initialized
-n	798	1	Call
-n	799	1	Name
-a	800	1	demo_style
-a	800	2	Local	1	13
-a	800	3	92	27
-n	799	2	Single
-n	801	1	Name
-a	802	1	small
-a	802	2	Local	0	3
-a	802	3	92	38
-n	799	2	Single
-n	803	1	Number
-a	804	1	0000000000000000
-a	804	2	Integer
-n	799	2	Single
-n	805	1	Name
-a	806	1	CELL_SPACING
-a	806	2	Local	1	8
-a	806	3	92	48
-n	799	2	Single
-n	807	1	Name
-a	808	1	DEMO_WHITE
-a	808	2	Local	1	1
-a	808	3	92	62
-n	799	2	Single
-n	809	1	Number
-a	810	1	4000000000000000
-a	810	2	Integer
-a	799	3	92	37
-a	795	at	92	8
-n	557	statements	Expression
-n	811	1	Assign
-n	812	1	ToMember
-n	813	1	Name
-a	814	1	faint
-a	814	2	Local	0	15
-a	814	3	93	2
-a	813	2	a
-a	812	2	Set
-n	812	3	Number
-a	815	1	3feb333333333333
-a	815	2	Decimal
-a	812	4	93	2
-n	557	statements	Expression
-n	816	1	Call
-n	817	1	Name
-a	818	1	font_draw
-a	818	2	Undeclared
-a	818	3	94	2
-n	817	2	Single
-n	819	1	Text
-a	820	1	FAR SIDE
-n	817	2	Single
-n	821	1	Binary
+a	768	1	dot
+a	768	2	Local	0	7
+a	768	3	91	32
+a	764	4	91	30
+n	763	3	Name
+a	769	1	gap
+a	769	2	Local	0	6
+a	769	3	91	38
+a	763	4	91	36
+n	758	2	Single
+n	770	1	Binary
+a	771	1	Add
+n	771	2	Name
+a	772	1	top
+a	772	2	Local	0	1
+a	772	3	91	43
+n	771	3	Binary
+a	773	1	Divide
+n	773	2	Binary
+a	774	1	Subtract
+n	774	2	Name
+a	775	1	h
+a	775	2	Local	0	5
+a	775	3	91	50
+n	774	3	Name
+a	776	1	CELL_CAP
+a	776	2	Local	1	7
+a	776	3	91	54
+a	774	4	91	52
+n	773	3	Number
+a	777	1	4000000000000000
+a	777	2	Integer
+a	773	4	91	64
+a	771	4	91	47
+n	758	2	Single
+n	778	1	Call
+n	779	1	Name
+a	780	1	demo_style
+a	780	2	Local	1	13
+a	780	3	91	69
+n	779	2	Single
+n	781	1	Name
+a	782	1	CELL_CAP
+a	782	2	Local	1	7
+a	782	3	91	80
+n	779	2	Single
+n	783	1	Number
+a	784	1	0000000000000000
+a	784	2	Integer
+n	779	2	Single
+n	785	1	Name
+a	786	1	CELL_SPACING
+a	786	2	Local	1	8
+a	786	3	91	93
+n	779	2	Single
+n	787	1	Name
+a	788	1	DEMO_WHITE
+a	788	2	Local	1	1
+a	788	3	91	107
+n	779	2	Single
+n	789	1	Number
+a	790	1	4000000000000000
+a	790	2	Integer
+a	779	3	91	79
+n	758	2	Single
+n	791	1	Name
+a	792	1	out
+a	792	2	Local	0	2
+a	792	3	91	123
+a	758	3	91	11
+n	556	statements	Declare
+a	793	1	Const
+n	793	2	Declarator
+n	794	pattern	Leaf
+n	795	1	ToName
+a	796	1	faint
+a	796	2	Local	0	15
+a	796	3	92	8
+n	794	init	Initialized
+n	797	1	Call
+n	798	1	Name
+a	799	1	demo_style
+a	799	2	Local	1	13
+a	799	3	92	27
+n	798	2	Single
+n	800	1	Name
+a	801	1	small
+a	801	2	Local	0	3
+a	801	3	92	38
+n	798	2	Single
+n	802	1	Number
+a	803	1	0000000000000000
+a	803	2	Integer
+n	798	2	Single
+n	804	1	Name
+a	805	1	CELL_SPACING
+a	805	2	Local	1	8
+a	805	3	92	48
+n	798	2	Single
+n	806	1	Name
+a	807	1	DEMO_WHITE
+a	807	2	Local	1	1
+a	807	3	92	62
+n	798	2	Single
+n	808	1	Number
+a	809	1	4000000000000000
+a	809	2	Integer
+a	798	3	92	37
+a	794	at	92	8
+n	556	statements	Expression
+n	810	1	Assign
+n	811	1	ToMember
+n	812	1	Name
+a	813	1	faint
+a	813	2	Local	0	15
+a	813	3	93	2
+a	812	2	a
+a	811	2	Set
+n	811	3	Number
+a	814	1	3feb333333333333
+a	814	2	Decimal
+a	811	4	93	2
+n	556	statements	Expression
+n	815	1	Call
+n	816	1	Name
+a	817	1	font_draw
+a	817	2	Undeclared
+a	817	3	94	2
+n	816	2	Single
+n	818	1	Text
+a	819	1	FAR SIDE
+n	816	2	Single
+n	820	1	Binary
+a	821	1	Add
+n	821	2	Binary
 a	822	1	Add
 n	822	2	Binary
 a	823	1	Add
@@ -2010,1604 +2009,1602 @@ n	823	2	Binary
 a	824	1	Add
 n	824	2	Binary
 a	825	1	Add
-n	825	2	Binary
-a	826	1	Add
-n	826	2	Name
-a	827	1	x
-a	827	2	Local	0	11
-a	827	3	94	24
-n	826	3	Name
-a	828	1	pad
-a	828	2	Local	0	4
-a	828	3	94	28
-a	826	4	94	26
+n	825	2	Name
+a	826	1	x
+a	826	2	Local	0	11
+a	826	3	94	24
 n	825	3	Name
-a	829	1	dot
-a	829	2	Local	0	7
-a	829	3	94	34
-a	825	4	94	32
+a	827	1	pad
+a	827	2	Local	0	4
+a	827	3	94	28
+a	825	4	94	26
 n	824	3	Name
-a	830	1	gap
-a	830	2	Local	0	6
-a	830	3	94	40
-a	824	4	94	38
+a	828	1	dot
+a	828	2	Local	0	7
+a	828	3	94	34
+a	824	4	94	32
 n	823	3	Name
-a	831	1	word
-a	831	2	Local	0	8
-a	831	3	94	46
-a	823	4	94	44
+a	829	1	gap
+a	829	2	Local	0	6
+a	829	3	94	40
+a	823	4	94	38
 n	822	3	Name
-a	832	1	gap
-a	832	2	Local	0	6
-a	832	3	94	53
-a	822	4	94	51
-n	817	2	Single
-n	833	1	Binary
-a	834	1	Add
-n	834	2	Name
-a	835	1	top
-a	835	2	Local	0	1
-a	835	3	94	58
-n	834	3	Binary
-a	836	1	Divide
-n	836	2	Binary
-a	837	1	Subtract
-n	837	2	Name
-a	838	1	h
-a	838	2	Local	0	5
-a	838	3	94	65
-n	837	3	Name
-a	839	1	small
-a	839	2	Local	0	3
-a	839	3	94	69
-a	837	4	94	67
-n	836	3	Number
-a	840	1	4000000000000000
-a	840	2	Integer
-a	836	4	94	76
-a	834	4	94	62
-n	817	2	Single
-n	841	1	Name
-a	842	1	faint
-a	842	2	Local	0	15
-a	842	3	94	81
-n	817	2	Single
-n	843	1	Name
-a	844	1	out
-a	844	2	Local	0	2
-a	844	3	94	88
-a	817	3	94	11
-a	557	capture	CapturesNothing
-a	557	form	Ordinary
-a	557	at	75	1
-a	556	2	Local	0	18
+a	830	1	word
+a	830	2	Local	0	8
+a	830	3	94	46
+a	822	4	94	44
+n	821	3	Name
+a	831	1	gap
+a	831	2	Local	0	6
+a	831	3	94	53
+a	821	4	94	51
+n	816	2	Single
+n	832	1	Binary
+a	833	1	Add
+n	833	2	Name
+a	834	1	top
+a	834	2	Local	0	1
+a	834	3	94	58
+n	833	3	Binary
+a	835	1	Divide
+n	835	2	Binary
+a	836	1	Subtract
+n	836	2	Name
+a	837	1	h
+a	837	2	Local	0	5
+a	837	3	94	65
+n	836	3	Name
+a	838	1	small
+a	838	2	Local	0	3
+a	838	3	94	69
+a	836	4	94	67
+n	835	3	Number
+a	839	1	4000000000000000
+a	839	2	Integer
+a	835	4	94	76
+a	833	4	94	62
+n	816	2	Single
+n	840	1	Name
+a	841	1	faint
+a	841	2	Local	0	15
+a	841	3	94	81
+n	816	2	Single
+n	842	1	Name
+a	843	1	out
+a	843	2	Local	0	2
+a	843	3	94	88
+a	816	3	94	11
+a	556	capture	CapturesNothing
+a	556	form	Ordinary
+a	556	at	75	1
+a	555	2	Local	0	18
 n	1	statements	FunctionDeclaration
-n	845	1	FunctionDefinition
-a	846	name	demo_strap
-a	846	parameters	title
-a	846	parameters	line
-a	846	parameters	out
-n	846	binding	Plain
-a	846	names	title
-a	846	names	line
-a	846	names	out
-a	846	names	size
-a	846	names	spacing
-a	846	names	h
-a	846	names	pad
-a	846	names	top
-a	846	names	left
-a	846	names	tw
-a	846	names	lw
-n	846	statements	Declare
-a	848	1	Const
-n	848	2	Declarator
-n	849	pattern	Leaf
-n	850	1	ToName
-a	851	1	size
-a	851	2	Local	0	3
-a	851	3	100	8
-n	849	init	Initialized
-n	852	1	Number
-a	853	1	402f666666666666
-a	853	2	Decimal
-a	849	at	100	8
-n	846	statements	Declare
-a	854	1	Const
-n	854	2	Declarator
-n	855	pattern	Leaf
-n	856	1	ToName
-a	857	1	spacing
-a	857	2	Local	0	4
-a	857	3	101	8
-n	855	init	Initialized
-n	858	1	Number
-a	859	1	3fb1eb851eb851ec
-a	859	2	Decimal
-a	855	at	101	8
-n	846	statements	Declare
-a	860	1	Const
-n	860	2	Declarator
-n	861	pattern	Leaf
-n	862	1	ToName
-a	863	1	h
-a	863	2	Local	0	5
-a	863	3	102	8
-n	861	init	Initialized
-n	864	1	Number
-a	865	1	4044e66666666666
-a	865	2	Decimal
-a	861	at	102	8
-n	846	statements	Declare
-a	866	1	Const
-n	866	2	Declarator
-n	867	pattern	Leaf
-n	868	1	ToName
-a	869	1	pad
-a	869	2	Local	0	6
-a	869	3	103	8
-n	867	init	Initialized
-n	870	1	Number
-a	871	1	402f000000000000
-a	871	2	Decimal
-a	867	at	103	8
-n	846	statements	Declare
-a	872	1	Const
-n	872	2	Declarator
-n	873	pattern	Leaf
-n	874	1	ToName
-a	875	1	top
-a	875	2	Local	0	7
-a	875	3	104	8
-n	873	init	Initialized
-n	876	1	Binary
-a	877	1	Subtract
-n	877	2	Number
-a	878	1	407e09999999999a
-a	878	2	Decimal
-n	877	3	Name
-a	879	1	h
-a	879	2	Local	0	5
-a	879	3	104	30
-a	877	4	104	28
-a	873	at	104	8
-n	846	statements	Declare
-a	880	1	Const
-n	880	2	Declarator
-n	881	pattern	Leaf
-n	882	1	ToName
-a	883	1	left
-a	883	2	Local	0	8
-a	883	3	105	8
-n	881	init	Initialized
-n	884	1	Number
-a	885	1	4048000000000000
-a	885	2	Integer
-a	881	at	105	8
-n	846	statements	Declare
-a	886	1	Const
-n	886	2	Declarator
-n	887	pattern	Leaf
-n	888	1	ToName
-a	889	1	tw
-a	889	2	Local	0	9
-a	889	3	106	8
-n	887	init	Initialized
-n	890	1	Call
-n	891	1	Name
-a	892	1	font_width
-a	892	2	Undeclared
-a	892	3	106	21
-n	891	2	Single
-n	893	1	Name
-a	894	1	title
-a	894	2	Local	0	0
-a	894	3	106	32
-n	891	2	Single
-n	895	1	Name
-a	896	1	size
-a	896	2	Local	0	3
-a	896	3	106	39
-n	891	2	Single
-n	897	1	Name
-a	898	1	spacing
-a	898	2	Local	0	4
-a	898	3	106	45
-a	891	3	106	31
-a	887	at	106	8
-n	846	statements	Declare
-a	899	1	Const
-n	899	2	Declarator
-n	900	pattern	Leaf
-n	901	1	ToName
-a	902	1	lw
-a	902	2	Local	0	10
-a	902	3	107	8
-n	900	init	Initialized
-n	903	1	Call
-n	904	1	Name
-a	905	1	font_width
-a	905	2	Undeclared
-a	905	3	107	21
-n	904	2	Single
-n	906	1	Name
-a	907	1	line
-a	907	2	Local	0	1
-a	907	3	107	32
-n	904	2	Single
-n	908	1	Name
-a	909	1	size
-a	909	2	Local	0	3
-a	909	3	107	38
-n	904	2	Single
-n	910	1	Name
-a	911	1	spacing
-a	911	2	Local	0	4
-a	911	3	107	44
-a	904	3	107	31
-a	900	at	107	8
-n	846	statements	Expression
-n	912	1	Call
-n	913	1	Name
-a	914	1	demo_box
-a	914	2	Local	1	14
-a	914	3	108	2
-n	913	2	Single
-n	915	1	Name
-a	916	1	left
-a	916	2	Local	0	8
-a	916	3	108	11
-n	913	2	Single
-n	917	1	Name
-a	918	1	top
-a	918	2	Local	0	7
-a	918	3	108	17
-n	913	2	Single
-n	919	1	Binary
-a	920	1	Add
-n	920	2	Name
-a	921	1	tw
-a	921	2	Local	0	9
-a	921	3	108	22
-n	920	3	Binary
-a	922	1	Multiply
-n	922	2	Number
-a	923	1	4000000000000000
-a	923	2	Integer
-n	922	3	Name
-a	924	1	pad
-a	924	2	Local	0	6
-a	924	3	108	31
-a	922	4	108	29
-a	920	4	108	25
-n	913	2	Single
-n	925	1	Name
-a	926	1	h
-a	926	2	Local	0	5
-a	926	3	108	36
-n	913	2	Single
-n	927	1	Name
-a	928	1	DEMO_PURPLE
-a	928	2	Local	1	5
-a	928	3	108	39
-n	913	2	Single
-n	929	1	Number
-a	930	1	3ff0000000000000
-a	930	2	Integer
-n	913	2	Single
-n	931	1	Name
-a	932	1	out
-a	932	2	Local	0	2
-a	932	3	108	55
-a	913	3	108	10
-n	846	statements	Expression
-n	933	1	Call
-n	934	1	Name
-a	935	1	font_draw
-a	935	2	Undeclared
-a	935	3	109	2
-n	934	2	Single
-n	936	1	Name
-a	937	1	title
-a	937	2	Local	0	0
-a	937	3	109	12
-n	934	2	Single
-n	938	1	Binary
-a	939	1	Add
-n	939	2	Name
-a	940	1	left
-a	940	2	Local	0	8
-a	940	3	109	19
-n	939	3	Name
-a	941	1	pad
-a	941	2	Local	0	6
-a	941	3	109	26
-a	939	4	109	24
-n	934	2	Single
-n	942	1	Binary
-a	943	1	Add
-n	943	2	Name
-a	944	1	top
-a	944	2	Local	0	7
-a	944	3	109	31
-n	943	3	Binary
-a	945	1	Divide
-n	945	2	Binary
-a	946	1	Subtract
-n	946	2	Name
-a	947	1	h
-a	947	2	Local	0	5
-a	947	3	109	38
-n	946	3	Name
-a	948	1	size
-a	948	2	Local	0	3
-a	948	3	109	42
-a	946	4	109	40
-n	945	3	Number
-a	949	1	4000000000000000
-a	949	2	Integer
-a	945	4	109	48
-a	943	4	109	35
-n	934	2	Single
-n	950	1	Call
-n	951	1	Name
-a	952	1	demo_style
-a	952	2	Local	1	13
-a	952	3	109	53
-n	951	2	Single
-n	953	1	Name
-a	954	1	size
-a	954	2	Local	0	3
-a	954	3	109	64
-n	951	2	Single
-n	955	1	Number
-a	956	1	0000000000000000
-a	956	2	Integer
-n	951	2	Single
-n	957	1	Name
-a	958	1	spacing
-a	958	2	Local	0	4
-a	958	3	109	73
-n	951	2	Single
-n	959	1	Name
-a	960	1	DEMO_WHITE
-a	960	2	Local	1	1
-a	960	3	109	82
-n	951	2	Single
-n	961	1	Number
-a	962	1	4000000000000000
-a	962	2	Integer
-a	951	3	109	63
-n	934	2	Single
-n	963	1	Name
-a	964	1	out
-a	964	2	Local	0	2
-a	964	3	109	98
-a	934	3	109	11
-n	846	statements	Expression
-n	965	1	Call
-n	966	1	Name
-a	967	1	demo_box
-a	967	2	Local	1	14
-a	967	3	110	2
-n	966	2	Single
-n	968	1	Binary
+n	844	1	FunctionDefinition
+a	845	name	demo_strap
+a	845	parameters	title
+a	845	parameters	line
+a	845	parameters	out
+n	845	binding	Plain
+a	845	names	title
+a	845	names	line
+a	845	names	out
+a	845	names	size
+a	845	names	spacing
+a	845	names	h
+a	845	names	pad
+a	845	names	top
+a	845	names	left
+a	845	names	tw
+a	845	names	lw
+n	845	statements	Declare
+a	847	1	Const
+n	847	2	Declarator
+n	848	pattern	Leaf
+n	849	1	ToName
+a	850	1	size
+a	850	2	Local	0	3
+a	850	3	100	8
+n	848	init	Initialized
+n	851	1	Number
+a	852	1	402f666666666666
+a	852	2	Decimal
+a	848	at	100	8
+n	845	statements	Declare
+a	853	1	Const
+n	853	2	Declarator
+n	854	pattern	Leaf
+n	855	1	ToName
+a	856	1	spacing
+a	856	2	Local	0	4
+a	856	3	101	8
+n	854	init	Initialized
+n	857	1	Number
+a	858	1	3fb1eb851eb851ec
+a	858	2	Decimal
+a	854	at	101	8
+n	845	statements	Declare
+a	859	1	Const
+n	859	2	Declarator
+n	860	pattern	Leaf
+n	861	1	ToName
+a	862	1	h
+a	862	2	Local	0	5
+a	862	3	102	8
+n	860	init	Initialized
+n	863	1	Number
+a	864	1	4044e66666666666
+a	864	2	Decimal
+a	860	at	102	8
+n	845	statements	Declare
+a	865	1	Const
+n	865	2	Declarator
+n	866	pattern	Leaf
+n	867	1	ToName
+a	868	1	pad
+a	868	2	Local	0	6
+a	868	3	103	8
+n	866	init	Initialized
+n	869	1	Number
+a	870	1	402f000000000000
+a	870	2	Decimal
+a	866	at	103	8
+n	845	statements	Declare
+a	871	1	Const
+n	871	2	Declarator
+n	872	pattern	Leaf
+n	873	1	ToName
+a	874	1	top
+a	874	2	Local	0	7
+a	874	3	104	8
+n	872	init	Initialized
+n	875	1	Binary
+a	876	1	Subtract
+n	876	2	Number
+a	877	1	407e09999999999a
+a	877	2	Decimal
+n	876	3	Name
+a	878	1	h
+a	878	2	Local	0	5
+a	878	3	104	30
+a	876	4	104	28
+a	872	at	104	8
+n	845	statements	Declare
+a	879	1	Const
+n	879	2	Declarator
+n	880	pattern	Leaf
+n	881	1	ToName
+a	882	1	left
+a	882	2	Local	0	8
+a	882	3	105	8
+n	880	init	Initialized
+n	883	1	Number
+a	884	1	4048000000000000
+a	884	2	Integer
+a	880	at	105	8
+n	845	statements	Declare
+a	885	1	Const
+n	885	2	Declarator
+n	886	pattern	Leaf
+n	887	1	ToName
+a	888	1	tw
+a	888	2	Local	0	9
+a	888	3	106	8
+n	886	init	Initialized
+n	889	1	Call
+n	890	1	Name
+a	891	1	font_width
+a	891	2	Undeclared
+a	891	3	106	21
+n	890	2	Single
+n	892	1	Name
+a	893	1	title
+a	893	2	Local	0	0
+a	893	3	106	32
+n	890	2	Single
+n	894	1	Name
+a	895	1	size
+a	895	2	Local	0	3
+a	895	3	106	39
+n	890	2	Single
+n	896	1	Name
+a	897	1	spacing
+a	897	2	Local	0	4
+a	897	3	106	45
+a	890	3	106	31
+a	886	at	106	8
+n	845	statements	Declare
+a	898	1	Const
+n	898	2	Declarator
+n	899	pattern	Leaf
+n	900	1	ToName
+a	901	1	lw
+a	901	2	Local	0	10
+a	901	3	107	8
+n	899	init	Initialized
+n	902	1	Call
+n	903	1	Name
+a	904	1	font_width
+a	904	2	Undeclared
+a	904	3	107	21
+n	903	2	Single
+n	905	1	Name
+a	906	1	line
+a	906	2	Local	0	1
+a	906	3	107	32
+n	903	2	Single
+n	907	1	Name
+a	908	1	size
+a	908	2	Local	0	3
+a	908	3	107	38
+n	903	2	Single
+n	909	1	Name
+a	910	1	spacing
+a	910	2	Local	0	4
+a	910	3	107	44
+a	903	3	107	31
+a	899	at	107	8
+n	845	statements	Expression
+n	911	1	Call
+n	912	1	Name
+a	913	1	demo_box
+a	913	2	Local	1	14
+a	913	3	108	2
+n	912	2	Single
+n	914	1	Name
+a	915	1	left
+a	915	2	Local	0	8
+a	915	3	108	11
+n	912	2	Single
+n	916	1	Name
+a	917	1	top
+a	917	2	Local	0	7
+a	917	3	108	17
+n	912	2	Single
+n	918	1	Binary
+a	919	1	Add
+n	919	2	Name
+a	920	1	tw
+a	920	2	Local	0	9
+a	920	3	108	22
+n	919	3	Binary
+a	921	1	Multiply
+n	921	2	Number
+a	922	1	4000000000000000
+a	922	2	Integer
+n	921	3	Name
+a	923	1	pad
+a	923	2	Local	0	6
+a	923	3	108	31
+a	921	4	108	29
+a	919	4	108	25
+n	912	2	Single
+n	924	1	Name
+a	925	1	h
+a	925	2	Local	0	5
+a	925	3	108	36
+n	912	2	Single
+n	926	1	Name
+a	927	1	DEMO_PURPLE
+a	927	2	Local	1	5
+a	927	3	108	39
+n	912	2	Single
+n	928	1	Number
+a	929	1	3ff0000000000000
+a	929	2	Integer
+n	912	2	Single
+n	930	1	Name
+a	931	1	out
+a	931	2	Local	0	2
+a	931	3	108	55
+a	912	3	108	10
+n	845	statements	Expression
+n	932	1	Call
+n	933	1	Name
+a	934	1	font_draw
+a	934	2	Undeclared
+a	934	3	109	2
+n	933	2	Single
+n	935	1	Name
+a	936	1	title
+a	936	2	Local	0	0
+a	936	3	109	12
+n	933	2	Single
+n	937	1	Binary
+a	938	1	Add
+n	938	2	Name
+a	939	1	left
+a	939	2	Local	0	8
+a	939	3	109	19
+n	938	3	Name
+a	940	1	pad
+a	940	2	Local	0	6
+a	940	3	109	26
+a	938	4	109	24
+n	933	2	Single
+n	941	1	Binary
+a	942	1	Add
+n	942	2	Name
+a	943	1	top
+a	943	2	Local	0	7
+a	943	3	109	31
+n	942	3	Binary
+a	944	1	Divide
+n	944	2	Binary
+a	945	1	Subtract
+n	945	2	Name
+a	946	1	h
+a	946	2	Local	0	5
+a	946	3	109	38
+n	945	3	Name
+a	947	1	size
+a	947	2	Local	0	3
+a	947	3	109	42
+a	945	4	109	40
+n	944	3	Number
+a	948	1	4000000000000000
+a	948	2	Integer
+a	944	4	109	48
+a	942	4	109	35
+n	933	2	Single
+n	949	1	Call
+n	950	1	Name
+a	951	1	demo_style
+a	951	2	Local	1	13
+a	951	3	109	53
+n	950	2	Single
+n	952	1	Name
+a	953	1	size
+a	953	2	Local	0	3
+a	953	3	109	64
+n	950	2	Single
+n	954	1	Number
+a	955	1	0000000000000000
+a	955	2	Integer
+n	950	2	Single
+n	956	1	Name
+a	957	1	spacing
+a	957	2	Local	0	4
+a	957	3	109	73
+n	950	2	Single
+n	958	1	Name
+a	959	1	DEMO_WHITE
+a	959	2	Local	1	1
+a	959	3	109	82
+n	950	2	Single
+n	960	1	Number
+a	961	1	4000000000000000
+a	961	2	Integer
+a	950	3	109	63
+n	933	2	Single
+n	962	1	Name
+a	963	1	out
+a	963	2	Local	0	2
+a	963	3	109	98
+a	933	3	109	11
+n	845	statements	Expression
+n	964	1	Call
+n	965	1	Name
+a	966	1	demo_box
+a	966	2	Local	1	14
+a	966	3	110	2
+n	965	2	Single
+n	967	1	Binary
+a	968	1	Add
+n	968	2	Binary
 a	969	1	Add
-n	969	2	Binary
-a	970	1	Add
-n	970	2	Name
-a	971	1	left
-a	971	2	Local	0	8
-a	971	3	110	11
-n	970	3	Name
-a	972	1	tw
-a	972	2	Local	0	9
-a	972	3	110	18
-a	970	4	110	16
-n	969	3	Binary
-a	973	1	Multiply
-n	973	2	Number
-a	974	1	4000000000000000
-a	974	2	Integer
-n	973	3	Name
-a	975	1	pad
-a	975	2	Local	0	6
-a	975	3	110	27
-a	973	4	110	25
-a	969	4	110	21
-n	966	2	Single
-n	976	1	Name
-a	977	1	top
-a	977	2	Local	0	7
-a	977	3	110	32
-n	966	2	Single
-n	978	1	Binary
-a	979	1	Add
-n	979	2	Name
-a	980	1	lw
-a	980	2	Local	0	10
-a	980	3	110	37
-n	979	3	Binary
-a	981	1	Multiply
-n	981	2	Number
-a	982	1	4000000000000000
-a	982	2	Integer
-n	981	3	Name
-a	983	1	pad
-a	983	2	Local	0	6
-a	983	3	110	46
-a	981	4	110	44
-a	979	4	110	40
-n	966	2	Single
-n	984	1	Name
-a	985	1	h
-a	985	2	Local	0	5
-a	985	3	110	51
-n	966	2	Single
-n	986	1	Name
-a	987	1	DEMO_DARK
-a	987	2	Local	1	3
-a	987	3	110	54
-n	966	2	Single
-n	988	1	Number
-a	989	1	3fed70a3d70a3d71
-a	989	2	Decimal
-n	966	2	Single
-n	990	1	Name
-a	991	1	out
-a	991	2	Local	0	2
-a	991	3	110	71
-a	966	3	110	10
-n	846	statements	Expression
-n	992	1	Call
-n	993	1	Name
-a	994	1	font_draw
-a	994	2	Undeclared
-a	994	3	111	2
-n	993	2	Single
-n	995	1	Name
-a	996	1	line
-a	996	2	Local	0	1
-a	996	3	111	12
-n	993	2	Single
-n	997	1	Binary
+n	969	2	Name
+a	970	1	left
+a	970	2	Local	0	8
+a	970	3	110	11
+n	969	3	Name
+a	971	1	tw
+a	971	2	Local	0	9
+a	971	3	110	18
+a	969	4	110	16
+n	968	3	Binary
+a	972	1	Multiply
+n	972	2	Number
+a	973	1	4000000000000000
+a	973	2	Integer
+n	972	3	Name
+a	974	1	pad
+a	974	2	Local	0	6
+a	974	3	110	27
+a	972	4	110	25
+a	968	4	110	21
+n	965	2	Single
+n	975	1	Name
+a	976	1	top
+a	976	2	Local	0	7
+a	976	3	110	32
+n	965	2	Single
+n	977	1	Binary
+a	978	1	Add
+n	978	2	Name
+a	979	1	lw
+a	979	2	Local	0	10
+a	979	3	110	37
+n	978	3	Binary
+a	980	1	Multiply
+n	980	2	Number
+a	981	1	4000000000000000
+a	981	2	Integer
+n	980	3	Name
+a	982	1	pad
+a	982	2	Local	0	6
+a	982	3	110	46
+a	980	4	110	44
+a	978	4	110	40
+n	965	2	Single
+n	983	1	Name
+a	984	1	h
+a	984	2	Local	0	5
+a	984	3	110	51
+n	965	2	Single
+n	985	1	Name
+a	986	1	DEMO_DARK
+a	986	2	Local	1	3
+a	986	3	110	54
+n	965	2	Single
+n	987	1	Number
+a	988	1	3fed70a3d70a3d71
+a	988	2	Decimal
+n	965	2	Single
+n	989	1	Name
+a	990	1	out
+a	990	2	Local	0	2
+a	990	3	110	71
+a	965	3	110	10
+n	845	statements	Expression
+n	991	1	Call
+n	992	1	Name
+a	993	1	font_draw
+a	993	2	Undeclared
+a	993	3	111	2
+n	992	2	Single
+n	994	1	Name
+a	995	1	line
+a	995	2	Local	0	1
+a	995	3	111	12
+n	992	2	Single
+n	996	1	Binary
+a	997	1	Add
+n	997	2	Binary
 a	998	1	Add
-n	998	2	Binary
-a	999	1	Add
-n	999	2	Name
-a	1000	1	left
-a	1000	2	Local	0	8
-a	1000	3	111	18
-n	999	3	Name
-a	1001	1	tw
-a	1001	2	Local	0	9
-a	1001	3	111	25
-a	999	4	111	23
-n	998	3	Binary
-a	1002	1	Multiply
-n	1002	2	Number
-a	1003	1	4008000000000000
-a	1003	2	Integer
-n	1002	3	Name
-a	1004	1	pad
-a	1004	2	Local	0	6
-a	1004	3	111	34
-a	1002	4	111	32
-a	998	4	111	28
-n	993	2	Single
-n	1005	1	Binary
-a	1006	1	Add
-n	1006	2	Name
-a	1007	1	top
-a	1007	2	Local	0	7
-a	1007	3	111	39
-n	1006	3	Binary
-a	1008	1	Divide
-n	1008	2	Binary
-a	1009	1	Subtract
-n	1009	2	Name
-a	1010	1	h
-a	1010	2	Local	0	5
-a	1010	3	111	46
-n	1009	3	Name
-a	1011	1	size
-a	1011	2	Local	0	3
-a	1011	3	111	50
-a	1009	4	111	48
-n	1008	3	Number
-a	1012	1	4000000000000000
-a	1012	2	Integer
-a	1008	4	111	56
-a	1006	4	111	43
-n	993	2	Single
-n	1013	1	Call
-n	1014	1	Name
-a	1015	1	demo_style
-a	1015	2	Local	1	13
-a	1015	3	111	61
-n	1014	2	Single
-n	1016	1	Name
-a	1017	1	size
-a	1017	2	Local	0	3
-a	1017	3	111	72
-n	1014	2	Single
-n	1018	1	Number
-a	1019	1	0000000000000000
-a	1019	2	Integer
-n	1014	2	Single
-n	1020	1	Name
-a	1021	1	spacing
-a	1021	2	Local	0	4
-a	1021	3	111	81
-n	1014	2	Single
-n	1022	1	Name
-a	1023	1	DEMO_LIGHT
-a	1023	2	Local	1	2
-a	1023	3	111	90
-n	1014	2	Single
-n	1024	1	Number
-a	1025	1	4000000000000000
-a	1025	2	Integer
-a	1014	3	111	71
-n	993	2	Single
-n	1026	1	Name
-a	1027	1	out
-a	1027	2	Local	0	2
-a	1027	3	111	106
-a	993	3	111	11
-a	846	capture	CapturesNothing
-a	846	form	Ordinary
-a	846	at	99	1
-a	845	2	Local	0	19
+n	998	2	Name
+a	999	1	left
+a	999	2	Local	0	8
+a	999	3	111	18
+n	998	3	Name
+a	1000	1	tw
+a	1000	2	Local	0	9
+a	1000	3	111	25
+a	998	4	111	23
+n	997	3	Binary
+a	1001	1	Multiply
+n	1001	2	Number
+a	1002	1	4008000000000000
+a	1002	2	Integer
+n	1001	3	Name
+a	1003	1	pad
+a	1003	2	Local	0	6
+a	1003	3	111	34
+a	1001	4	111	32
+a	997	4	111	28
+n	992	2	Single
+n	1004	1	Binary
+a	1005	1	Add
+n	1005	2	Name
+a	1006	1	top
+a	1006	2	Local	0	7
+a	1006	3	111	39
+n	1005	3	Binary
+a	1007	1	Divide
+n	1007	2	Binary
+a	1008	1	Subtract
+n	1008	2	Name
+a	1009	1	h
+a	1009	2	Local	0	5
+a	1009	3	111	46
+n	1008	3	Name
+a	1010	1	size
+a	1010	2	Local	0	3
+a	1010	3	111	50
+a	1008	4	111	48
+n	1007	3	Number
+a	1011	1	4000000000000000
+a	1011	2	Integer
+a	1007	4	111	56
+a	1005	4	111	43
+n	992	2	Single
+n	1012	1	Call
+n	1013	1	Name
+a	1014	1	demo_style
+a	1014	2	Local	1	13
+a	1014	3	111	61
+n	1013	2	Single
+n	1015	1	Name
+a	1016	1	size
+a	1016	2	Local	0	3
+a	1016	3	111	72
+n	1013	2	Single
+n	1017	1	Number
+a	1018	1	0000000000000000
+a	1018	2	Integer
+n	1013	2	Single
+n	1019	1	Name
+a	1020	1	spacing
+a	1020	2	Local	0	4
+a	1020	3	111	81
+n	1013	2	Single
+n	1021	1	Name
+a	1022	1	DEMO_LIGHT
+a	1022	2	Local	1	2
+a	1022	3	111	90
+n	1013	2	Single
+n	1023	1	Number
+a	1024	1	4000000000000000
+a	1024	2	Integer
+a	1013	3	111	71
+n	992	2	Single
+n	1025	1	Name
+a	1026	1	out
+a	1026	2	Local	0	2
+a	1026	3	111	106
+a	992	3	111	11
+a	845	capture	CapturesNothing
+a	845	form	Ordinary
+a	845	at	99	1
+a	844	2	Local	0	19
 n	1	statements	FunctionDeclaration
-n	1028	1	FunctionDefinition
-a	1029	name	demo_heavy
-a	1029	parameters	text
-a	1029	parameters	x
-a	1029	parameters	y
-a	1029	parameters	fill
-a	1029	parameters	edge
-a	1029	parameters	stroke
-a	1029	parameters	drop
-a	1029	parameters	out
-n	1029	binding	Plain
-a	1029	names	text
-a	1029	names	x
-a	1029	names	y
-a	1029	names	fill
-a	1029	names	edge
-a	1029	names	stroke
-a	1029	names	drop
-a	1029	names	out
-n	1029	statements	Expression
-n	1031	1	Call
-n	1032	1	Name
-a	1033	1	font_draw
-a	1033	2	Undeclared
-a	1033	3	118	2
-n	1032	2	Single
-n	1034	1	Name
-a	1035	1	text
-a	1035	2	Local	0	0
-a	1035	3	118	12
-n	1032	2	Single
-n	1036	1	Name
-a	1037	1	x
-a	1037	2	Local	0	1
-a	1037	3	118	18
-n	1032	2	Single
-n	1038	1	Binary
-a	1039	1	Add
-n	1039	2	Name
-a	1040	1	y
-a	1040	2	Local	0	2
-a	1040	3	118	21
-n	1039	3	Name
-a	1041	1	drop
-a	1041	2	Local	0	6
-a	1041	3	118	25
-a	1039	4	118	23
-n	1032	2	Single
-n	1042	1	Name
-a	1043	1	edge
-a	1043	2	Local	0	4
-a	1043	3	118	31
-n	1032	2	Single
-n	1044	1	Name
-a	1045	1	out
-a	1045	2	Local	0	7
-a	1045	3	118	37
-a	1032	3	118	11
-n	1029	statements	For
-n	1046	1	ForLoop
-a	1047	names	i
-n	1047	init	Declare
-a	1048	1	Let
-n	1048	2	Declarator
-n	1049	pattern	Leaf
-n	1050	1	ToName
-a	1051	1	i
-a	1051	2	Local	0	0
-a	1051	3	119	11
-n	1049	init	Initialized
-n	1052	1	Number
-a	1053	1	0000000000000000
-a	1053	2	Integer
-a	1049	at	119	11
-n	1047	test	Tested
-n	1054	1	Binary
-a	1055	1	Less
-n	1055	2	Name
-a	1056	1	i
-a	1056	2	Local	0	0
-a	1056	3	119	23
-n	1055	3	Number
-a	1057	1	4020000000000000
-a	1057	2	Integer
-a	1055	4	119	25
-n	1047	update	Updated
-n	1058	1	Update
-n	1059	1	ToName
-a	1060	1	i
-a	1060	2	Local	0	0
-a	1060	3	119	32
-a	1059	2	Increment
-a	1059	3	119	30
-n	1047	body	Expression
-n	1061	1	Call
-n	1062	1	Name
-a	1063	1	font_draw
-a	1063	2	Undeclared
-a	1063	3	119	35
-n	1062	2	Single
-n	1064	1	Name
-a	1065	1	text
-a	1065	2	Local	1	0
-a	1065	3	119	45
-n	1062	2	Single
-n	1066	1	Binary
-a	1067	1	Add
-n	1067	2	Name
-a	1068	1	x
-a	1068	2	Local	1	1
-a	1068	3	119	51
-n	1067	3	Binary
-a	1069	1	Multiply
-n	1069	2	Name
-a	1070	1	stroke
-a	1070	2	Local	1	5
-a	1070	3	119	55
-n	1069	3	Index
-n	1071	1	Name
-a	1072	1	DEMO_RING_X
-a	1072	2	Local	2	11
-a	1072	3	119	64
-n	1071	2	Name
-a	1073	1	i
-a	1073	2	Local	0	0
-a	1073	3	119	76
-a	1071	3	119	75
-a	1069	4	119	62
-a	1067	4	119	53
-n	1062	2	Single
-n	1074	1	Binary
-a	1075	1	Add
-n	1075	2	Name
-a	1076	1	y
-a	1076	2	Local	1	2
-a	1076	3	119	80
-n	1075	3	Binary
-a	1077	1	Multiply
-n	1077	2	Name
-a	1078	1	stroke
-a	1078	2	Local	1	5
-a	1078	3	119	84
-n	1077	3	Index
-n	1079	1	Name
-a	1080	1	DEMO_RING_Y
-a	1080	2	Local	2	12
-a	1080	3	119	93
-n	1079	2	Name
-a	1081	1	i
-a	1081	2	Local	0	0
-a	1081	3	119	105
-a	1079	3	119	104
-a	1077	4	119	91
-a	1075	4	119	82
-n	1062	2	Single
-n	1082	1	Name
-a	1083	1	edge
-a	1083	2	Local	1	4
-a	1083	3	119	109
-n	1062	2	Single
-n	1084	1	Name
-a	1085	1	out
-a	1085	2	Local	1	7
-a	1085	3	119	115
-a	1062	3	119	44
-a	1047	capture	CapturesNothing
-n	1029	statements	Expression
-n	1086	1	Call
-n	1087	1	Name
-a	1088	1	font_draw
-a	1088	2	Undeclared
-a	1088	3	120	2
-n	1087	2	Single
-n	1089	1	Name
-a	1090	1	text
-a	1090	2	Local	0	0
-a	1090	3	120	12
-n	1087	2	Single
-n	1091	1	Name
-a	1092	1	x
-a	1092	2	Local	0	1
-a	1092	3	120	18
-n	1087	2	Single
-n	1093	1	Name
-a	1094	1	y
-a	1094	2	Local	0	2
-a	1094	3	120	21
-n	1087	2	Single
-n	1095	1	Name
-a	1096	1	fill
-a	1096	2	Local	0	3
-a	1096	3	120	24
-n	1087	2	Single
-n	1097	1	Name
-a	1098	1	out
-a	1098	2	Local	0	7
-a	1098	3	120	30
-a	1087	3	120	11
-a	1029	capture	CapturesNothing
-a	1029	form	Ordinary
-a	1029	at	117	1
-a	1028	2	Local	0	20
+n	1027	1	FunctionDefinition
+a	1028	name	demo_heavy
+a	1028	parameters	text
+a	1028	parameters	x
+a	1028	parameters	y
+a	1028	parameters	fill
+a	1028	parameters	edge
+a	1028	parameters	stroke
+a	1028	parameters	drop
+a	1028	parameters	out
+n	1028	binding	Plain
+a	1028	names	text
+a	1028	names	x
+a	1028	names	y
+a	1028	names	fill
+a	1028	names	edge
+a	1028	names	stroke
+a	1028	names	drop
+a	1028	names	out
+n	1028	statements	Expression
+n	1030	1	Call
+n	1031	1	Name
+a	1032	1	font_draw
+a	1032	2	Undeclared
+a	1032	3	118	2
+n	1031	2	Single
+n	1033	1	Name
+a	1034	1	text
+a	1034	2	Local	0	0
+a	1034	3	118	12
+n	1031	2	Single
+n	1035	1	Name
+a	1036	1	x
+a	1036	2	Local	0	1
+a	1036	3	118	18
+n	1031	2	Single
+n	1037	1	Binary
+a	1038	1	Add
+n	1038	2	Name
+a	1039	1	y
+a	1039	2	Local	0	2
+a	1039	3	118	21
+n	1038	3	Name
+a	1040	1	drop
+a	1040	2	Local	0	6
+a	1040	3	118	25
+a	1038	4	118	23
+n	1031	2	Single
+n	1041	1	Name
+a	1042	1	edge
+a	1042	2	Local	0	4
+a	1042	3	118	31
+n	1031	2	Single
+n	1043	1	Name
+a	1044	1	out
+a	1044	2	Local	0	7
+a	1044	3	118	37
+a	1031	3	118	11
+n	1028	statements	For
+n	1045	1	ForLoop
+a	1046	names	i
+n	1046	init	Declare
+a	1047	1	Let
+n	1047	2	Declarator
+n	1048	pattern	Leaf
+n	1049	1	ToName
+a	1050	1	i
+a	1050	2	Local	0	0
+a	1050	3	119	11
+n	1048	init	Initialized
+n	1051	1	Number
+a	1052	1	0000000000000000
+a	1052	2	Integer
+a	1048	at	119	11
+n	1046	test	Tested
+n	1053	1	Binary
+a	1054	1	Less
+n	1054	2	Name
+a	1055	1	i
+a	1055	2	Local	0	0
+a	1055	3	119	23
+n	1054	3	Number
+a	1056	1	4020000000000000
+a	1056	2	Integer
+a	1054	4	119	25
+n	1046	update	Updated
+n	1057	1	Update
+n	1058	1	ToName
+a	1059	1	i
+a	1059	2	Local	0	0
+a	1059	3	119	32
+a	1058	2	Increment
+a	1058	3	119	30
+n	1046	body	Expression
+n	1060	1	Call
+n	1061	1	Name
+a	1062	1	font_draw
+a	1062	2	Undeclared
+a	1062	3	119	35
+n	1061	2	Single
+n	1063	1	Name
+a	1064	1	text
+a	1064	2	Local	1	0
+a	1064	3	119	45
+n	1061	2	Single
+n	1065	1	Binary
+a	1066	1	Add
+n	1066	2	Name
+a	1067	1	x
+a	1067	2	Local	1	1
+a	1067	3	119	51
+n	1066	3	Binary
+a	1068	1	Multiply
+n	1068	2	Name
+a	1069	1	stroke
+a	1069	2	Local	1	5
+a	1069	3	119	55
+n	1068	3	Index
+n	1070	1	Name
+a	1071	1	DEMO_RING_X
+a	1071	2	Local	2	11
+a	1071	3	119	64
+n	1070	2	Name
+a	1072	1	i
+a	1072	2	Local	0	0
+a	1072	3	119	76
+a	1070	3	119	75
+a	1068	4	119	62
+a	1066	4	119	53
+n	1061	2	Single
+n	1073	1	Binary
+a	1074	1	Add
+n	1074	2	Name
+a	1075	1	y
+a	1075	2	Local	1	2
+a	1075	3	119	80
+n	1074	3	Binary
+a	1076	1	Multiply
+n	1076	2	Name
+a	1077	1	stroke
+a	1077	2	Local	1	5
+a	1077	3	119	84
+n	1076	3	Index
+n	1078	1	Name
+a	1079	1	DEMO_RING_Y
+a	1079	2	Local	2	12
+a	1079	3	119	93
+n	1078	2	Name
+a	1080	1	i
+a	1080	2	Local	0	0
+a	1080	3	119	105
+a	1078	3	119	104
+a	1076	4	119	91
+a	1074	4	119	82
+n	1061	2	Single
+n	1081	1	Name
+a	1082	1	edge
+a	1082	2	Local	1	4
+a	1082	3	119	109
+n	1061	2	Single
+n	1083	1	Name
+a	1084	1	out
+a	1084	2	Local	1	7
+a	1084	3	119	115
+a	1061	3	119	44
+a	1046	capture	CapturesNothing
+n	1028	statements	Expression
+n	1085	1	Call
+n	1086	1	Name
+a	1087	1	font_draw
+a	1087	2	Undeclared
+a	1087	3	120	2
+n	1086	2	Single
+n	1088	1	Name
+a	1089	1	text
+a	1089	2	Local	0	0
+a	1089	3	120	12
+n	1086	2	Single
+n	1090	1	Name
+a	1091	1	x
+a	1091	2	Local	0	1
+a	1091	3	120	18
+n	1086	2	Single
+n	1092	1	Name
+a	1093	1	y
+a	1093	2	Local	0	2
+a	1093	3	120	21
+n	1086	2	Single
+n	1094	1	Name
+a	1095	1	fill
+a	1095	2	Local	0	3
+a	1095	3	120	24
+n	1086	2	Single
+n	1096	1	Name
+a	1097	1	out
+a	1097	2	Local	0	7
+a	1097	3	120	30
+a	1086	3	120	11
+a	1028	capture	CapturesNothing
+a	1028	form	Ordinary
+a	1028	at	117	1
+a	1027	2	Local	0	20
 n	1	statements	FunctionDeclaration
-n	1099	1	FunctionDefinition
-a	1100	name	font_demo
-n	1100	binding	Plain
-a	1100	names	out
-a	1100	names	note
-a	1100	names	gold
-a	1100	names	purple
-a	1100	names	white
-a	1100	names	red
-a	1100	names	big
-n	1100	statements	Declare
-a	1102	1	Const
-n	1102	2	Declarator
-n	1103	pattern	Leaf
-n	1104	1	ToName
-a	1105	1	out
-a	1105	2	Local	0	0
-a	1105	3	124	8
-n	1103	init	Initialized
-n	1106	1	ArrayLit
-a	1107	2	124	29
-a	1103	at	124	8
-n	1100	statements	Expression
-n	1108	1	Call
-n	1109	1	Name
-a	1110	1	demo_box
-a	1110	2	Local	1	14
-a	1110	3	125	2
-n	1109	2	Single
-n	1111	1	Number
-a	1112	1	0000000000000000
-a	1112	2	Integer
-n	1109	2	Single
-n	1113	1	Number
-a	1114	1	0000000000000000
-a	1114	2	Integer
-n	1109	2	Single
-n	1115	1	Number
-a	1116	1	408e000000000000
-a	1116	2	Integer
-n	1109	2	Single
-n	1117	1	Number
-a	1118	1	4080e00000000000
-a	1118	2	Integer
-n	1109	2	Single
-n	1119	1	ObjectLit
-n	1120	1	Field
-n	1121	1	Property
-a	1122	key	r
-n	1122	value	Number
-a	1123	1	4032000000000000
-a	1123	2	Integer
-n	1120	1	Field
-n	1124	1	Property
-a	1125	key	g
-n	1125	value	Number
-a	1126	1	4044000000000000
-a	1126	2	Integer
-n	1120	1	Field
-n	1127	1	Property
-a	1128	key	b
-n	1128	value	Number
-a	1129	1	403a000000000000
-a	1129	2	Integer
-n	1109	2	Single
-n	1130	1	Number
-a	1131	1	3ff0000000000000
-a	1131	2	Integer
-n	1109	2	Single
-n	1132	1	Name
-a	1133	1	out
-a	1133	2	Local	0	0
-a	1133	3	125	55
-a	1109	3	125	10
-n	1100	statements	Expression
-n	1134	1	Call
-n	1135	1	Name
-a	1136	1	demo_box
-a	1136	2	Local	1	14
-a	1136	3	126	2
-n	1135	2	Single
-n	1137	1	Number
-a	1138	1	0000000000000000
-a	1138	2	Integer
-n	1135	2	Single
-n	1139	1	Number
-a	1140	1	406f400000000000
-a	1140	2	Integer
-n	1135	2	Single
-n	1141	1	Number
-a	1142	1	408e000000000000
-a	1142	2	Integer
-n	1135	2	Single
-n	1143	1	Number
-a	1144	1	4072200000000000
-a	1144	2	Integer
-n	1135	2	Single
-n	1145	1	ObjectLit
-n	1146	1	Field
-n	1147	1	Property
-a	1148	key	r
-n	1148	value	Number
-a	1149	1	4038000000000000
-a	1149	2	Integer
-n	1146	1	Field
-n	1150	1	Property
-a	1151	key	g
-n	1151	value	Number
-a	1152	1	404a000000000000
-a	1152	2	Integer
-n	1146	1	Field
-n	1153	1	Property
-a	1154	key	b
-n	1154	value	Number
-a	1155	1	4040000000000000
-a	1155	2	Integer
-n	1135	2	Single
-n	1156	1	Number
-a	1157	1	3ff0000000000000
-a	1157	2	Integer
-n	1135	2	Single
-n	1158	1	Name
-a	1159	1	out
-a	1159	2	Local	0	0
-a	1159	3	126	57
-a	1135	3	126	10
-n	1100	statements	Declare
-a	1160	1	Const
-n	1160	2	Declarator
-n	1161	pattern	Leaf
-n	1162	1	ToName
-a	1163	1	note
-a	1163	2	Local	0	1
-a	1163	3	127	8
-n	1161	init	Initialized
-n	1164	1	Call
-n	1165	1	Name
-a	1166	1	demo_style
-a	1166	2	Local	1	13
-a	1166	3	127	26
-n	1165	2	Single
-n	1167	1	Number
-a	1168	1	4028000000000000
-a	1168	2	Integer
-n	1165	2	Single
-n	1169	1	Number
-a	1170	1	0000000000000000
-a	1170	2	Integer
-n	1165	2	Single
-n	1171	1	Number
-a	1172	1	3faeb851eb851eb8
-a	1172	2	Decimal
-n	1165	2	Single
-n	1173	1	ObjectLit
-n	1174	1	Field
-n	1175	1	Property
-a	1176	key	r
-n	1176	value	Number
-a	1177	1	406cc00000000000
-a	1177	2	Integer
-n	1174	1	Field
-n	1178	1	Property
-a	1179	key	g
-n	1179	value	Number
-a	1180	1	406d400000000000
-a	1180	2	Integer
-n	1174	1	Field
-n	1181	1	Property
-a	1182	key	b
-n	1182	value	Number
-a	1183	1	406dc00000000000
-a	1183	2	Integer
-n	1165	2	Single
-n	1184	1	Number
-a	1185	1	4000000000000000
-a	1185	2	Integer
-a	1165	3	127	36
-a	1161	at	127	8
-n	1100	statements	Expression
-n	1186	1	Call
-n	1187	1	Name
-a	1188	1	font_draw
-a	1188	2	Undeclared
-a	1188	3	128	2
-n	1187	2	Single
-n	1189	1	Text
-a	1190	1	KAVA/LIB/FONT.KAVA: A POLYGON FONT
-n	1187	2	Single
-n	1191	1	Number
-a	1192	1	4038000000000000
-a	1192	2	Integer
-n	1187	2	Single
-n	1193	1	Number
-a	1194	1	4042000000000000
-a	1194	2	Integer
-n	1187	2	Single
-n	1195	1	Name
-a	1196	1	note
-a	1196	2	Local	0	1
-a	1196	3	128	58
-n	1187	2	Single
-n	1197	1	Name
-a	1198	1	out
-a	1198	2	Local	0	0
-a	1198	3	128	64
-a	1187	3	128	11
-n	1100	statements	Expression
-n	1199	1	Call
-n	1200	1	Name
-a	1201	1	font_draw
-a	1201	2	Undeclared
-a	1201	3	129	2
-n	1200	2	Single
-n	1202	1	Name
-a	1203	1	DEMO_GLYPHS
-a	1203	2	Local	1	0
-a	1203	3	129	12
-n	1200	2	Single
-n	1204	1	Number
-a	1205	1	4038000000000000
-a	1205	2	Integer
-n	1200	2	Single
-n	1206	1	Number
-a	1207	1	4052000000000000
-a	1207	2	Integer
-n	1200	2	Single
-n	1208	1	Call
-n	1209	1	Name
-a	1210	1	demo_style
-a	1210	2	Local	1	13
-a	1210	3	129	33
-n	1209	2	Single
-n	1211	1	Number
-a	1212	1	4028000000000000
-a	1212	2	Integer
-n	1209	2	Single
-n	1213	1	Number
-a	1214	1	0000000000000000
-a	1214	2	Integer
-n	1209	2	Single
-n	1215	1	Number
-a	1216	1	3faeb851eb851eb8
-a	1216	2	Decimal
-n	1209	2	Single
-n	1217	1	Name
-a	1218	1	DEMO_LIGHT
-a	1218	2	Local	1	2
-a	1218	3	129	57
-n	1209	2	Single
-n	1219	1	Number
-a	1220	1	4000000000000000
-a	1220	2	Integer
-a	1209	3	129	43
-n	1200	2	Single
-n	1221	1	Name
-a	1222	1	out
-a	1222	2	Local	0	0
-a	1222	3	129	73
-a	1200	3	129	11
-n	1100	statements	Expression
-n	1223	1	Call
-n	1224	1	Name
-a	1225	1	font_draw
-a	1225	2	Undeclared
-a	1225	3	130	2
-n	1224	2	Single
-n	1226	1	Name
-a	1227	1	DEMO_GLYPHS
-a	1227	2	Local	1	0
-a	1227	3	130	12
-n	1224	2	Single
-n	1228	1	Number
-a	1229	1	4038000000000000
-a	1229	2	Integer
-n	1224	2	Single
-n	1230	1	Number
-a	1231	1	4058000000000000
-a	1231	2	Integer
-n	1224	2	Single
-n	1232	1	Call
-n	1233	1	Name
-a	1234	1	demo_style
-a	1234	2	Local	1	13
-a	1234	3	130	33
-n	1233	2	Single
-n	1235	1	Number
-a	1236	1	4034000000000000
-a	1236	2	Integer
-n	1233	2	Single
-n	1237	1	Number
-a	1238	1	0000000000000000
-a	1238	2	Integer
-n	1233	2	Single
-n	1239	1	Number
-a	1240	1	3fa47ae147ae147b
-a	1240	2	Decimal
-n	1233	2	Single
-n	1241	1	Name
-a	1242	1	DEMO_LIGHT
-a	1242	2	Local	1	2
-a	1242	3	130	57
-n	1233	2	Single
-n	1243	1	Number
-a	1244	1	4000000000000000
-a	1244	2	Integer
-a	1233	3	130	43
-n	1224	2	Single
-n	1245	1	Name
-a	1246	1	out
-a	1246	2	Local	0	0
-a	1246	3	130	73
-a	1224	3	130	11
-n	1100	statements	Expression
-n	1247	1	Call
-n	1248	1	Name
-a	1249	1	font_draw
-a	1249	2	Undeclared
-a	1249	3	131	2
-n	1248	2	Single
-n	1250	1	Text
-a	1251	1	ABCDEFGHIJKLMNOPQRSTUVWXYZ
-n	1248	2	Single
-n	1252	1	Number
-a	1253	1	4038000000000000
-a	1253	2	Integer
-n	1248	2	Single
-n	1254	1	Number
-a	1255	1	4060800000000000
-a	1255	2	Integer
-n	1248	2	Single
-n	1256	1	Call
-n	1257	1	Name
-a	1258	1	demo_style
-a	1258	2	Local	1	13
-a	1258	3	131	51
-n	1257	2	Single
-n	1259	1	Number
-a	1260	1	4042000000000000
-a	1260	2	Integer
-n	1257	2	Single
-n	1261	1	Number
-a	1262	1	0000000000000000
-a	1262	2	Integer
-n	1257	2	Single
-n	1263	1	Number
-a	1264	1	3f9eb851eb851eb8
-a	1264	2	Decimal
-n	1257	2	Single
-n	1265	1	Name
-a	1266	1	DEMO_LIGHT
-a	1266	2	Local	1	2
-a	1266	3	131	75
-n	1257	2	Single
-n	1267	1	Number
-a	1268	1	4000000000000000
-a	1268	2	Integer
-a	1257	3	131	61
-n	1248	2	Single
-n	1269	1	Name
-a	1270	1	out
-a	1270	2	Local	0	0
-a	1270	3	131	91
-a	1248	3	131	11
-n	1100	statements	Expression
-n	1271	1	Call
-n	1272	1	Name
-a	1273	1	font_draw
-a	1273	2	Undeclared
-a	1273	3	132	2
-n	1272	2	Single
-n	1274	1	Text
-a	1275	1	0123456789 :'+-–./!·
-n	1272	2	Single
-n	1276	1	Number
-a	1277	1	4038000000000000
-a	1277	2	Integer
-n	1272	2	Single
-n	1278	1	Number
-a	1279	1	4066c00000000000
-a	1279	2	Integer
-n	1272	2	Single
-n	1280	1	Call
-n	1281	1	Name
-a	1282	1	demo_style
-a	1282	2	Local	1	13
-a	1282	3	132	48
-n	1281	2	Single
-n	1283	1	Number
-a	1284	1	4042000000000000
-a	1284	2	Integer
-n	1281	2	Single
-n	1285	1	Number
-a	1286	1	0000000000000000
-a	1286	2	Integer
-n	1281	2	Single
-n	1287	1	Number
-a	1288	1	3f9eb851eb851eb8
-a	1288	2	Decimal
-n	1281	2	Single
-n	1289	1	Name
-a	1290	1	DEMO_LIGHT
-a	1290	2	Local	1	2
-a	1290	3	132	72
-n	1281	2	Single
-n	1291	1	Number
-a	1292	1	4000000000000000
-a	1292	2	Integer
-a	1281	3	132	58
-n	1272	2	Single
-n	1293	1	Name
-a	1294	1	out
-a	1294	2	Local	0	0
-a	1294	3	132	88
-a	1272	3	132	11
-n	1100	statements	Expression
-n	1295	1	Call
-n	1296	1	Name
-a	1297	1	demo_bug
-a	1297	2	Local	1	17
-a	1297	3	133	2
-n	1296	2	Single
-n	1298	1	Name
-a	1299	1	out
-a	1299	2	Local	0	0
-a	1299	3	133	11
-a	1296	3	133	10
-n	1100	statements	Declare
-a	1300	1	Const
-n	1300	2	Declarator
-n	1301	pattern	Leaf
-n	1302	1	ToName
-a	1303	1	gold
-a	1303	2	Local	0	2
-a	1303	3	135	8
-n	1301	init	Initialized
-n	1304	1	Call
-n	1305	1	Name
-a	1306	1	demo_style
-a	1306	2	Local	1	13
-a	1306	3	135	26
-n	1305	2	Single
-n	1307	1	Number
-a	1308	1	404e000000000000
-a	1308	2	Integer
-n	1305	2	Single
-n	1309	1	Number
-a	1310	1	3fcae147ae147ae1
-a	1310	2	Decimal
-n	1305	2	Single
-n	1311	1	Number
-a	1312	1	3f9eb851eb851eb8
-a	1312	2	Decimal
-n	1305	2	Single
-n	1313	1	Name
-a	1314	1	DEMO_GOLD
-a	1314	2	Local	1	6
-a	1314	3	135	53
-n	1305	2	Single
-n	1315	1	Number
-a	1316	1	4008000000000000
-a	1316	2	Integer
-a	1305	3	135	36
-a	1301	at	135	8
-n	1100	statements	Declare
-a	1317	1	Const
-n	1317	2	Declarator
-n	1318	pattern	Leaf
-n	1319	1	ToName
-a	1320	1	purple
-a	1320	2	Local	0	3
-a	1320	3	136	8
-n	1318	init	Initialized
-n	1321	1	Call
-n	1322	1	Name
-a	1323	1	demo_style
-a	1323	2	Local	1	13
-a	1323	3	136	28
-n	1322	2	Single
-n	1324	1	Number
-a	1325	1	404e000000000000
-a	1325	2	Integer
-n	1322	2	Single
-n	1326	1	Number
-a	1327	1	3fcae147ae147ae1
-a	1327	2	Decimal
-n	1322	2	Single
-n	1328	1	Number
-a	1329	1	3f9eb851eb851eb8
-a	1329	2	Decimal
-n	1322	2	Single
-n	1330	1	ObjectLit
-n	1331	1	Field
-n	1332	1	Property
-a	1333	key	r
-n	1333	value	Number
-a	1334	1	4047000000000000
-a	1334	2	Integer
-n	1331	1	Field
-n	1335	1	Property
-a	1336	key	g
-n	1336	value	Number
-a	1337	1	4032000000000000
-a	1337	2	Integer
-n	1331	1	Field
-n	1338	1	Property
-a	1339	key	b
-n	1339	value	Number
-a	1340	1	405c000000000000
-a	1340	2	Integer
-n	1322	2	Single
-n	1341	1	Number
-a	1342	1	4008000000000000
-a	1342	2	Integer
-a	1322	3	136	38
-a	1318	at	136	8
-n	1100	statements	Expression
-n	1343	1	Call
-n	1344	1	Name
-a	1345	1	demo_heavy
-a	1345	2	Local	1	20
-a	1345	3	137	2
-n	1344	2	Single
-n	1346	1	Text
-a	1347	1	GOALLLLLL!
-n	1344	2	Single
-n	1348	1	Number
-a	1349	1	403ccccccccccccd
-a	1349	2	Decimal
-n	1344	2	Single
-n	1350	1	Number
-a	1351	1	4070000000000000
-a	1351	2	Integer
-n	1344	2	Single
-n	1352	1	Name
-a	1353	1	gold
-a	1353	2	Local	0	2
-a	1353	3	137	38
-n	1344	2	Single
-n	1354	1	Name
-a	1355	1	purple
-a	1355	2	Local	0	3
-a	1355	3	137	44
-n	1344	2	Single
-n	1356	1	Number
-a	1357	1	3ffe666666666666
-a	1357	2	Decimal
-n	1344	2	Single
-n	1358	1	Number
-a	1359	1	400e666666666666
-a	1359	2	Decimal
-n	1344	2	Single
-n	1360	1	Name
-a	1361	1	out
-a	1361	2	Local	0	0
-a	1361	3	137	62
-a	1344	3	137	12
-n	1100	statements	Declare
-a	1362	1	Const
-n	1362	2	Declarator
-n	1363	pattern	Leaf
-n	1364	1	ToName
-a	1365	1	white
-a	1365	2	Local	0	4
-a	1365	3	139	8
-n	1363	init	Initialized
-n	1366	1	Call
-n	1367	1	Name
-a	1368	1	demo_style
-a	1368	2	Local	1	13
-a	1368	3	139	27
-n	1367	2	Single
-n	1369	1	Number
-a	1370	1	4046000000000000
-a	1370	2	Integer
-n	1367	2	Single
-n	1371	1	Number
-a	1372	1	3fcae147ae147ae1
-a	1372	2	Decimal
-n	1367	2	Single
-n	1373	1	Number
-a	1374	1	3fb47ae147ae147b
-a	1374	2	Decimal
-n	1367	2	Single
-n	1375	1	Name
-a	1376	1	DEMO_WHITE
-a	1376	2	Local	1	1
-a	1376	3	139	54
-n	1367	2	Single
-n	1377	1	Number
-a	1378	1	4008000000000000
-a	1378	2	Integer
-a	1367	3	139	37
-a	1363	at	139	8
-n	1100	statements	Declare
-a	1379	1	Const
-n	1379	2	Declarator
-n	1380	pattern	Leaf
-n	1381	1	ToName
-a	1382	1	red
-a	1382	2	Local	0	5
-a	1382	3	140	8
-n	1380	init	Initialized
-n	1383	1	Call
-n	1384	1	Name
-a	1385	1	demo_style
-a	1385	2	Local	1	13
-a	1385	3	140	25
-n	1384	2	Single
-n	1386	1	Number
-a	1387	1	4046000000000000
-a	1387	2	Integer
-n	1384	2	Single
-n	1388	1	Number
-a	1389	1	3fcae147ae147ae1
-a	1389	2	Decimal
-n	1384	2	Single
-n	1390	1	Number
-a	1391	1	3fb47ae147ae147b
-a	1391	2	Decimal
-n	1384	2	Single
-n	1392	1	Name
-a	1393	1	DEMO_RED
-a	1393	2	Local	1	4
-a	1393	3	140	52
-n	1384	2	Single
-n	1394	1	Number
-a	1395	1	4008000000000000
-a	1395	2	Integer
-a	1384	3	140	35
-a	1380	at	140	8
-n	1100	statements	Expression
-n	1396	1	Call
-n	1397	1	Name
-a	1398	1	font_draw
-a	1398	2	Undeclared
-a	1398	3	141	2
-n	1397	2	Single
-n	1399	1	Text
-a	1400	1	REPLAY
-n	1397	2	Single
-n	1401	1	Number
-a	1402	1	403e000000000000
-a	1402	2	Integer
-n	1397	2	Single
-n	1403	1	Binary
-a	1404	1	Add
-n	1404	2	Number
-a	1405	1	4075a00000000000
-a	1405	2	Integer
-n	1404	3	Number
-a	1406	1	4007333333333333
-a	1406	2	Decimal
-a	1404	4	141	30
-n	1397	2	Single
-n	1407	1	Name
-a	1408	1	red
-a	1408	2	Local	0	5
-a	1408	3	141	37
-n	1397	2	Single
-n	1409	1	Name
-a	1410	1	out
-a	1410	2	Local	0	0
-a	1410	3	141	42
-a	1397	3	141	11
-n	1100	statements	Expression
-n	1411	1	Call
-n	1412	1	Name
-a	1413	1	font_draw
-a	1413	2	Undeclared
-a	1413	3	142	2
-n	1412	2	Single
-n	1414	1	Text
-a	1415	1	REPLAY
-n	1412	2	Single
-n	1416	1	Number
-a	1417	1	403e000000000000
-a	1417	2	Integer
-n	1412	2	Single
-n	1418	1	Number
-a	1419	1	4075a00000000000
-a	1419	2	Integer
-n	1412	2	Single
-n	1420	1	Name
-a	1421	1	white
-a	1421	2	Local	0	4
-a	1421	3	142	31
-n	1412	2	Single
-n	1422	1	Name
-a	1423	1	out
-a	1423	2	Local	0	0
-a	1423	3	142	38
-a	1412	3	142	11
-n	1100	statements	Expression
-n	1424	1	Call
-n	1425	1	Name
-a	1426	1	demo_badge
-a	1426	2	Local	1	18
-a	1426	3	143	2
-n	1425	2	Single
-n	1427	1	Number
-a	1428	1	408cf33333333333
-a	1428	2	Decimal
-n	1425	2	Single
-n	1429	1	Number
-a	1430	1	4076000000000000
-a	1430	2	Integer
-n	1425	2	Single
-n	1431	1	Name
-a	1432	1	out
-a	1432	2	Local	0	0
-a	1432	3	143	25
-a	1425	3	143	12
-n	1100	statements	Declare
-a	1433	1	Const
-n	1433	2	Declarator
-n	1434	pattern	Leaf
-n	1435	1	ToName
-a	1436	1	big
-a	1436	2	Local	0	6
-a	1436	3	145	8
-n	1434	init	Initialized
-n	1437	1	Call
-n	1438	1	Name
-a	1439	1	demo_style
-a	1439	2	Local	1	13
-a	1439	3	145	25
-n	1438	2	Single
-n	1440	1	Number
-a	1441	1	4056800000000000
-a	1441	2	Integer
-n	1438	2	Single
-n	1442	1	Number
-a	1443	1	0000000000000000
-a	1443	2	Integer
-n	1438	2	Single
-n	1444	1	Number
-a	1445	1	0000000000000000
-a	1445	2	Integer
-n	1438	2	Single
-n	1446	1	Name
-a	1447	1	DEMO_LIGHT
-a	1447	2	Local	1	2
-a	1447	3	145	46
-n	1438	2	Single
-n	1448	1	Number
-a	1449	1	4000000000000000
-a	1449	2	Integer
-a	1438	3	145	35
-a	1434	at	145	8
-n	1100	statements	Expression
-n	1450	1	Call
-n	1451	1	Name
-a	1452	1	font_draw
-a	1452	2	Undeclared
-a	1452	3	146	2
-n	1451	2	Single
-n	1453	1	Text
-a	1454	1	2–1
-n	1451	2	Single
-n	1455	1	Binary
-a	1456	1	Subtract
-n	1456	2	Number
-a	1457	1	408cf33333333333
-a	1457	2	Decimal
-n	1456	3	Call
-n	1458	1	Name
-a	1459	1	font_width
-a	1459	2	Undeclared
-a	1459	3	146	29
-n	1458	2	Single
-n	1460	1	Text
-a	1461	1	2–1
-n	1458	2	Single
-n	1462	1	Number
-a	1463	1	4056800000000000
-a	1463	2	Integer
-n	1458	2	Single
-n	1464	1	Number
-a	1465	1	0000000000000000
-a	1465	2	Integer
-a	1458	3	146	39
-a	1456	4	146	27
-n	1451	2	Single
-n	1466	1	Number
-a	1467	1	406d800000000000
-a	1467	2	Integer
-n	1451	2	Single
-n	1468	1	Name
-a	1469	1	big
-a	1469	2	Local	0	6
-a	1469	3	146	62
-n	1451	2	Single
-n	1470	1	Name
-a	1471	1	out
-a	1471	2	Local	0	0
-a	1471	3	146	67
-a	1451	3	146	11
-n	1100	statements	Expression
-n	1472	1	Call
-n	1473	1	Name
-a	1474	1	demo_strap
-a	1474	2	Local	1	19
-a	1474	3	147	2
-n	1473	2	Single
-n	1475	1	Text
-a	1476	1	GOAL
-n	1473	2	Single
-n	1477	1	Text
-a	1478	1	ROC · NO. 9 · HEADER · 90+2'
-n	1473	2	Single
-n	1479	1	Name
-a	1480	1	out
-a	1480	2	Local	0	0
-a	1480	3	147	56
-a	1473	3	147	12
-n	1100	statements	Return
-n	1481	1	Name
-a	1482	1	out
-a	1482	2	Local	0	0
-a	1482	3	148	9
-a	1100	capture	CapturesNothing
-a	1100	form	Ordinary
-a	1100	at	123	1
-a	1099	2	Local	0	21
+n	1098	1	FunctionDefinition
+a	1099	name	font_demo
+n	1099	binding	Plain
+a	1099	names	out
+a	1099	names	note
+a	1099	names	gold
+a	1099	names	purple
+a	1099	names	white
+a	1099	names	red
+a	1099	names	big
+n	1099	statements	Declare
+a	1101	1	Const
+n	1101	2	Declarator
+n	1102	pattern	Leaf
+n	1103	1	ToName
+a	1104	1	out
+a	1104	2	Local	0	0
+a	1104	3	124	8
+n	1102	init	Initialized
+n	1105	1	ArrayLit
+a	1106	2	124	29
+a	1102	at	124	8
+n	1099	statements	Expression
+n	1107	1	Call
+n	1108	1	Name
+a	1109	1	demo_box
+a	1109	2	Local	1	14
+a	1109	3	125	2
+n	1108	2	Single
+n	1110	1	Number
+a	1111	1	0000000000000000
+a	1111	2	Integer
+n	1108	2	Single
+n	1112	1	Number
+a	1113	1	0000000000000000
+a	1113	2	Integer
+n	1108	2	Single
+n	1114	1	Number
+a	1115	1	408e000000000000
+a	1115	2	Integer
+n	1108	2	Single
+n	1116	1	Number
+a	1117	1	4080e00000000000
+a	1117	2	Integer
+n	1108	2	Single
+n	1118	1	ObjectLit
+n	1119	1	Field
+n	1120	1	Property
+a	1121	key	r
+n	1121	value	Number
+a	1122	1	4032000000000000
+a	1122	2	Integer
+n	1119	1	Field
+n	1123	1	Property
+a	1124	key	g
+n	1124	value	Number
+a	1125	1	4044000000000000
+a	1125	2	Integer
+n	1119	1	Field
+n	1126	1	Property
+a	1127	key	b
+n	1127	value	Number
+a	1128	1	403a000000000000
+a	1128	2	Integer
+n	1108	2	Single
+n	1129	1	Number
+a	1130	1	3ff0000000000000
+a	1130	2	Integer
+n	1108	2	Single
+n	1131	1	Name
+a	1132	1	out
+a	1132	2	Local	0	0
+a	1132	3	125	55
+a	1108	3	125	10
+n	1099	statements	Expression
+n	1133	1	Call
+n	1134	1	Name
+a	1135	1	demo_box
+a	1135	2	Local	1	14
+a	1135	3	126	2
+n	1134	2	Single
+n	1136	1	Number
+a	1137	1	0000000000000000
+a	1137	2	Integer
+n	1134	2	Single
+n	1138	1	Number
+a	1139	1	406f400000000000
+a	1139	2	Integer
+n	1134	2	Single
+n	1140	1	Number
+a	1141	1	408e000000000000
+a	1141	2	Integer
+n	1134	2	Single
+n	1142	1	Number
+a	1143	1	4072200000000000
+a	1143	2	Integer
+n	1134	2	Single
+n	1144	1	ObjectLit
+n	1145	1	Field
+n	1146	1	Property
+a	1147	key	r
+n	1147	value	Number
+a	1148	1	4038000000000000
+a	1148	2	Integer
+n	1145	1	Field
+n	1149	1	Property
+a	1150	key	g
+n	1150	value	Number
+a	1151	1	404a000000000000
+a	1151	2	Integer
+n	1145	1	Field
+n	1152	1	Property
+a	1153	key	b
+n	1153	value	Number
+a	1154	1	4040000000000000
+a	1154	2	Integer
+n	1134	2	Single
+n	1155	1	Number
+a	1156	1	3ff0000000000000
+a	1156	2	Integer
+n	1134	2	Single
+n	1157	1	Name
+a	1158	1	out
+a	1158	2	Local	0	0
+a	1158	3	126	57
+a	1134	3	126	10
+n	1099	statements	Declare
+a	1159	1	Const
+n	1159	2	Declarator
+n	1160	pattern	Leaf
+n	1161	1	ToName
+a	1162	1	note
+a	1162	2	Local	0	1
+a	1162	3	127	8
+n	1160	init	Initialized
+n	1163	1	Call
+n	1164	1	Name
+a	1165	1	demo_style
+a	1165	2	Local	1	13
+a	1165	3	127	26
+n	1164	2	Single
+n	1166	1	Number
+a	1167	1	4028000000000000
+a	1167	2	Integer
+n	1164	2	Single
+n	1168	1	Number
+a	1169	1	0000000000000000
+a	1169	2	Integer
+n	1164	2	Single
+n	1170	1	Number
+a	1171	1	3faeb851eb851eb8
+a	1171	2	Decimal
+n	1164	2	Single
+n	1172	1	ObjectLit
+n	1173	1	Field
+n	1174	1	Property
+a	1175	key	r
+n	1175	value	Number
+a	1176	1	406cc00000000000
+a	1176	2	Integer
+n	1173	1	Field
+n	1177	1	Property
+a	1178	key	g
+n	1178	value	Number
+a	1179	1	406d400000000000
+a	1179	2	Integer
+n	1173	1	Field
+n	1180	1	Property
+a	1181	key	b
+n	1181	value	Number
+a	1182	1	406dc00000000000
+a	1182	2	Integer
+n	1164	2	Single
+n	1183	1	Number
+a	1184	1	4000000000000000
+a	1184	2	Integer
+a	1164	3	127	36
+a	1160	at	127	8
+n	1099	statements	Expression
+n	1185	1	Call
+n	1186	1	Name
+a	1187	1	font_draw
+a	1187	2	Undeclared
+a	1187	3	128	2
+n	1186	2	Single
+n	1188	1	Text
+a	1189	1	KAVA/LIB/FONT.KAVA: A POLYGON FONT
+n	1186	2	Single
+n	1190	1	Number
+a	1191	1	4038000000000000
+a	1191	2	Integer
+n	1186	2	Single
+n	1192	1	Number
+a	1193	1	4042000000000000
+a	1193	2	Integer
+n	1186	2	Single
+n	1194	1	Name
+a	1195	1	note
+a	1195	2	Local	0	1
+a	1195	3	128	58
+n	1186	2	Single
+n	1196	1	Name
+a	1197	1	out
+a	1197	2	Local	0	0
+a	1197	3	128	64
+a	1186	3	128	11
+n	1099	statements	Expression
+n	1198	1	Call
+n	1199	1	Name
+a	1200	1	font_draw
+a	1200	2	Undeclared
+a	1200	3	129	2
+n	1199	2	Single
+n	1201	1	Name
+a	1202	1	DEMO_GLYPHS
+a	1202	2	Local	1	0
+a	1202	3	129	12
+n	1199	2	Single
+n	1203	1	Number
+a	1204	1	4038000000000000
+a	1204	2	Integer
+n	1199	2	Single
+n	1205	1	Number
+a	1206	1	4052000000000000
+a	1206	2	Integer
+n	1199	2	Single
+n	1207	1	Call
+n	1208	1	Name
+a	1209	1	demo_style
+a	1209	2	Local	1	13
+a	1209	3	129	33
+n	1208	2	Single
+n	1210	1	Number
+a	1211	1	4028000000000000
+a	1211	2	Integer
+n	1208	2	Single
+n	1212	1	Number
+a	1213	1	0000000000000000
+a	1213	2	Integer
+n	1208	2	Single
+n	1214	1	Number
+a	1215	1	3faeb851eb851eb8
+a	1215	2	Decimal
+n	1208	2	Single
+n	1216	1	Name
+a	1217	1	DEMO_LIGHT
+a	1217	2	Local	1	2
+a	1217	3	129	57
+n	1208	2	Single
+n	1218	1	Number
+a	1219	1	4000000000000000
+a	1219	2	Integer
+a	1208	3	129	43
+n	1199	2	Single
+n	1220	1	Name
+a	1221	1	out
+a	1221	2	Local	0	0
+a	1221	3	129	73
+a	1199	3	129	11
+n	1099	statements	Expression
+n	1222	1	Call
+n	1223	1	Name
+a	1224	1	font_draw
+a	1224	2	Undeclared
+a	1224	3	130	2
+n	1223	2	Single
+n	1225	1	Name
+a	1226	1	DEMO_GLYPHS
+a	1226	2	Local	1	0
+a	1226	3	130	12
+n	1223	2	Single
+n	1227	1	Number
+a	1228	1	4038000000000000
+a	1228	2	Integer
+n	1223	2	Single
+n	1229	1	Number
+a	1230	1	4058000000000000
+a	1230	2	Integer
+n	1223	2	Single
+n	1231	1	Call
+n	1232	1	Name
+a	1233	1	demo_style
+a	1233	2	Local	1	13
+a	1233	3	130	33
+n	1232	2	Single
+n	1234	1	Number
+a	1235	1	4034000000000000
+a	1235	2	Integer
+n	1232	2	Single
+n	1236	1	Number
+a	1237	1	0000000000000000
+a	1237	2	Integer
+n	1232	2	Single
+n	1238	1	Number
+a	1239	1	3fa47ae147ae147b
+a	1239	2	Decimal
+n	1232	2	Single
+n	1240	1	Name
+a	1241	1	DEMO_LIGHT
+a	1241	2	Local	1	2
+a	1241	3	130	57
+n	1232	2	Single
+n	1242	1	Number
+a	1243	1	4000000000000000
+a	1243	2	Integer
+a	1232	3	130	43
+n	1223	2	Single
+n	1244	1	Name
+a	1245	1	out
+a	1245	2	Local	0	0
+a	1245	3	130	73
+a	1223	3	130	11
+n	1099	statements	Expression
+n	1246	1	Call
+n	1247	1	Name
+a	1248	1	font_draw
+a	1248	2	Undeclared
+a	1248	3	131	2
+n	1247	2	Single
+n	1249	1	Text
+a	1250	1	ABCDEFGHIJKLMNOPQRSTUVWXYZ
+n	1247	2	Single
+n	1251	1	Number
+a	1252	1	4038000000000000
+a	1252	2	Integer
+n	1247	2	Single
+n	1253	1	Number
+a	1254	1	4060800000000000
+a	1254	2	Integer
+n	1247	2	Single
+n	1255	1	Call
+n	1256	1	Name
+a	1257	1	demo_style
+a	1257	2	Local	1	13
+a	1257	3	131	51
+n	1256	2	Single
+n	1258	1	Number
+a	1259	1	4042000000000000
+a	1259	2	Integer
+n	1256	2	Single
+n	1260	1	Number
+a	1261	1	0000000000000000
+a	1261	2	Integer
+n	1256	2	Single
+n	1262	1	Number
+a	1263	1	3f9eb851eb851eb8
+a	1263	2	Decimal
+n	1256	2	Single
+n	1264	1	Name
+a	1265	1	DEMO_LIGHT
+a	1265	2	Local	1	2
+a	1265	3	131	75
+n	1256	2	Single
+n	1266	1	Number
+a	1267	1	4000000000000000
+a	1267	2	Integer
+a	1256	3	131	61
+n	1247	2	Single
+n	1268	1	Name
+a	1269	1	out
+a	1269	2	Local	0	0
+a	1269	3	131	91
+a	1247	3	131	11
+n	1099	statements	Expression
+n	1270	1	Call
+n	1271	1	Name
+a	1272	1	font_draw
+a	1272	2	Undeclared
+a	1272	3	132	2
+n	1271	2	Single
+n	1273	1	Text
+a	1274	1	0123456789 :'+-–./!·
+n	1271	2	Single
+n	1275	1	Number
+a	1276	1	4038000000000000
+a	1276	2	Integer
+n	1271	2	Single
+n	1277	1	Number
+a	1278	1	4066c00000000000
+a	1278	2	Integer
+n	1271	2	Single
+n	1279	1	Call
+n	1280	1	Name
+a	1281	1	demo_style
+a	1281	2	Local	1	13
+a	1281	3	132	48
+n	1280	2	Single
+n	1282	1	Number
+a	1283	1	4042000000000000
+a	1283	2	Integer
+n	1280	2	Single
+n	1284	1	Number
+a	1285	1	0000000000000000
+a	1285	2	Integer
+n	1280	2	Single
+n	1286	1	Number
+a	1287	1	3f9eb851eb851eb8
+a	1287	2	Decimal
+n	1280	2	Single
+n	1288	1	Name
+a	1289	1	DEMO_LIGHT
+a	1289	2	Local	1	2
+a	1289	3	132	72
+n	1280	2	Single
+n	1290	1	Number
+a	1291	1	4000000000000000
+a	1291	2	Integer
+a	1280	3	132	58
+n	1271	2	Single
+n	1292	1	Name
+a	1293	1	out
+a	1293	2	Local	0	0
+a	1293	3	132	88
+a	1271	3	132	11
+n	1099	statements	Expression
+n	1294	1	Call
+n	1295	1	Name
+a	1296	1	demo_bug
+a	1296	2	Local	1	17
+a	1296	3	133	2
+n	1295	2	Single
+n	1297	1	Name
+a	1298	1	out
+a	1298	2	Local	0	0
+a	1298	3	133	11
+a	1295	3	133	10
+n	1099	statements	Declare
+a	1299	1	Const
+n	1299	2	Declarator
+n	1300	pattern	Leaf
+n	1301	1	ToName
+a	1302	1	gold
+a	1302	2	Local	0	2
+a	1302	3	135	8
+n	1300	init	Initialized
+n	1303	1	Call
+n	1304	1	Name
+a	1305	1	demo_style
+a	1305	2	Local	1	13
+a	1305	3	135	26
+n	1304	2	Single
+n	1306	1	Number
+a	1307	1	404e000000000000
+a	1307	2	Integer
+n	1304	2	Single
+n	1308	1	Number
+a	1309	1	3fcae147ae147ae1
+a	1309	2	Decimal
+n	1304	2	Single
+n	1310	1	Number
+a	1311	1	3f9eb851eb851eb8
+a	1311	2	Decimal
+n	1304	2	Single
+n	1312	1	Name
+a	1313	1	DEMO_GOLD
+a	1313	2	Local	1	6
+a	1313	3	135	53
+n	1304	2	Single
+n	1314	1	Number
+a	1315	1	4008000000000000
+a	1315	2	Integer
+a	1304	3	135	36
+a	1300	at	135	8
+n	1099	statements	Declare
+a	1316	1	Const
+n	1316	2	Declarator
+n	1317	pattern	Leaf
+n	1318	1	ToName
+a	1319	1	purple
+a	1319	2	Local	0	3
+a	1319	3	136	8
+n	1317	init	Initialized
+n	1320	1	Call
+n	1321	1	Name
+a	1322	1	demo_style
+a	1322	2	Local	1	13
+a	1322	3	136	28
+n	1321	2	Single
+n	1323	1	Number
+a	1324	1	404e000000000000
+a	1324	2	Integer
+n	1321	2	Single
+n	1325	1	Number
+a	1326	1	3fcae147ae147ae1
+a	1326	2	Decimal
+n	1321	2	Single
+n	1327	1	Number
+a	1328	1	3f9eb851eb851eb8
+a	1328	2	Decimal
+n	1321	2	Single
+n	1329	1	ObjectLit
+n	1330	1	Field
+n	1331	1	Property
+a	1332	key	r
+n	1332	value	Number
+a	1333	1	4047000000000000
+a	1333	2	Integer
+n	1330	1	Field
+n	1334	1	Property
+a	1335	key	g
+n	1335	value	Number
+a	1336	1	4032000000000000
+a	1336	2	Integer
+n	1330	1	Field
+n	1337	1	Property
+a	1338	key	b
+n	1338	value	Number
+a	1339	1	405c000000000000
+a	1339	2	Integer
+n	1321	2	Single
+n	1340	1	Number
+a	1341	1	4008000000000000
+a	1341	2	Integer
+a	1321	3	136	38
+a	1317	at	136	8
+n	1099	statements	Expression
+n	1342	1	Call
+n	1343	1	Name
+a	1344	1	demo_heavy
+a	1344	2	Local	1	20
+a	1344	3	137	2
+n	1343	2	Single
+n	1345	1	Text
+a	1346	1	GOALLLLLL!
+n	1343	2	Single
+n	1347	1	Number
+a	1348	1	403ccccccccccccd
+a	1348	2	Decimal
+n	1343	2	Single
+n	1349	1	Number
+a	1350	1	4070000000000000
+a	1350	2	Integer
+n	1343	2	Single
+n	1351	1	Name
+a	1352	1	gold
+a	1352	2	Local	0	2
+a	1352	3	137	38
+n	1343	2	Single
+n	1353	1	Name
+a	1354	1	purple
+a	1354	2	Local	0	3
+a	1354	3	137	44
+n	1343	2	Single
+n	1355	1	Number
+a	1356	1	3ffe666666666666
+a	1356	2	Decimal
+n	1343	2	Single
+n	1357	1	Number
+a	1358	1	400e666666666666
+a	1358	2	Decimal
+n	1343	2	Single
+n	1359	1	Name
+a	1360	1	out
+a	1360	2	Local	0	0
+a	1360	3	137	62
+a	1343	3	137	12
+n	1099	statements	Declare
+a	1361	1	Const
+n	1361	2	Declarator
+n	1362	pattern	Leaf
+n	1363	1	ToName
+a	1364	1	white
+a	1364	2	Local	0	4
+a	1364	3	139	8
+n	1362	init	Initialized
+n	1365	1	Call
+n	1366	1	Name
+a	1367	1	demo_style
+a	1367	2	Local	1	13
+a	1367	3	139	27
+n	1366	2	Single
+n	1368	1	Number
+a	1369	1	4046000000000000
+a	1369	2	Integer
+n	1366	2	Single
+n	1370	1	Number
+a	1371	1	3fcae147ae147ae1
+a	1371	2	Decimal
+n	1366	2	Single
+n	1372	1	Number
+a	1373	1	3fb47ae147ae147b
+a	1373	2	Decimal
+n	1366	2	Single
+n	1374	1	Name
+a	1375	1	DEMO_WHITE
+a	1375	2	Local	1	1
+a	1375	3	139	54
+n	1366	2	Single
+n	1376	1	Number
+a	1377	1	4008000000000000
+a	1377	2	Integer
+a	1366	3	139	37
+a	1362	at	139	8
+n	1099	statements	Declare
+a	1378	1	Const
+n	1378	2	Declarator
+n	1379	pattern	Leaf
+n	1380	1	ToName
+a	1381	1	red
+a	1381	2	Local	0	5
+a	1381	3	140	8
+n	1379	init	Initialized
+n	1382	1	Call
+n	1383	1	Name
+a	1384	1	demo_style
+a	1384	2	Local	1	13
+a	1384	3	140	25
+n	1383	2	Single
+n	1385	1	Number
+a	1386	1	4046000000000000
+a	1386	2	Integer
+n	1383	2	Single
+n	1387	1	Number
+a	1388	1	3fcae147ae147ae1
+a	1388	2	Decimal
+n	1383	2	Single
+n	1389	1	Number
+a	1390	1	3fb47ae147ae147b
+a	1390	2	Decimal
+n	1383	2	Single
+n	1391	1	Name
+a	1392	1	DEMO_RED
+a	1392	2	Local	1	4
+a	1392	3	140	52
+n	1383	2	Single
+n	1393	1	Number
+a	1394	1	4008000000000000
+a	1394	2	Integer
+a	1383	3	140	35
+a	1379	at	140	8
+n	1099	statements	Expression
+n	1395	1	Call
+n	1396	1	Name
+a	1397	1	font_draw
+a	1397	2	Undeclared
+a	1397	3	141	2
+n	1396	2	Single
+n	1398	1	Text
+a	1399	1	REPLAY
+n	1396	2	Single
+n	1400	1	Number
+a	1401	1	403e000000000000
+a	1401	2	Integer
+n	1396	2	Single
+n	1402	1	Binary
+a	1403	1	Add
+n	1403	2	Number
+a	1404	1	4075a00000000000
+a	1404	2	Integer
+n	1403	3	Number
+a	1405	1	4007333333333333
+a	1405	2	Decimal
+a	1403	4	141	30
+n	1396	2	Single
+n	1406	1	Name
+a	1407	1	red
+a	1407	2	Local	0	5
+a	1407	3	141	37
+n	1396	2	Single
+n	1408	1	Name
+a	1409	1	out
+a	1409	2	Local	0	0
+a	1409	3	141	42
+a	1396	3	141	11
+n	1099	statements	Expression
+n	1410	1	Call
+n	1411	1	Name
+a	1412	1	font_draw
+a	1412	2	Undeclared
+a	1412	3	142	2
+n	1411	2	Single
+n	1413	1	Text
+a	1414	1	REPLAY
+n	1411	2	Single
+n	1415	1	Number
+a	1416	1	403e000000000000
+a	1416	2	Integer
+n	1411	2	Single
+n	1417	1	Number
+a	1418	1	4075a00000000000
+a	1418	2	Integer
+n	1411	2	Single
+n	1419	1	Name
+a	1420	1	white
+a	1420	2	Local	0	4
+a	1420	3	142	31
+n	1411	2	Single
+n	1421	1	Name
+a	1422	1	out
+a	1422	2	Local	0	0
+a	1422	3	142	38
+a	1411	3	142	11
+n	1099	statements	Expression
+n	1423	1	Call
+n	1424	1	Name
+a	1425	1	demo_badge
+a	1425	2	Local	1	18
+a	1425	3	143	2
+n	1424	2	Single
+n	1426	1	Number
+a	1427	1	408cf33333333333
+a	1427	2	Decimal
+n	1424	2	Single
+n	1428	1	Number
+a	1429	1	4076000000000000
+a	1429	2	Integer
+n	1424	2	Single
+n	1430	1	Name
+a	1431	1	out
+a	1431	2	Local	0	0
+a	1431	3	143	25
+a	1424	3	143	12
+n	1099	statements	Declare
+a	1432	1	Const
+n	1432	2	Declarator
+n	1433	pattern	Leaf
+n	1434	1	ToName
+a	1435	1	big
+a	1435	2	Local	0	6
+a	1435	3	145	8
+n	1433	init	Initialized
+n	1436	1	Call
+n	1437	1	Name
+a	1438	1	demo_style
+a	1438	2	Local	1	13
+a	1438	3	145	25
+n	1437	2	Single
+n	1439	1	Number
+a	1440	1	4056800000000000
+a	1440	2	Integer
+n	1437	2	Single
+n	1441	1	Number
+a	1442	1	0000000000000000
+a	1442	2	Integer
+n	1437	2	Single
+n	1443	1	Number
+a	1444	1	0000000000000000
+a	1444	2	Integer
+n	1437	2	Single
+n	1445	1	Name
+a	1446	1	DEMO_LIGHT
+a	1446	2	Local	1	2
+a	1446	3	145	46
+n	1437	2	Single
+n	1447	1	Number
+a	1448	1	4000000000000000
+a	1448	2	Integer
+a	1437	3	145	35
+a	1433	at	145	8
+n	1099	statements	Expression
+n	1449	1	Call
+n	1450	1	Name
+a	1451	1	font_draw
+a	1451	2	Undeclared
+a	1451	3	146	2
+n	1450	2	Single
+n	1452	1	Text
+a	1453	1	2–1
+n	1450	2	Single
+n	1454	1	Binary
+a	1455	1	Subtract
+n	1455	2	Number
+a	1456	1	408cf33333333333
+a	1456	2	Decimal
+n	1455	3	Call
+n	1457	1	Name
+a	1458	1	font_width
+a	1458	2	Undeclared
+a	1458	3	146	29
+n	1457	2	Single
+n	1459	1	Text
+a	1460	1	2–1
+n	1457	2	Single
+n	1461	1	Number
+a	1462	1	4056800000000000
+a	1462	2	Integer
+n	1457	2	Single
+n	1463	1	Number
+a	1464	1	0000000000000000
+a	1464	2	Integer
+a	1457	3	146	39
+a	1455	4	146	27
+n	1450	2	Single
+n	1465	1	Number
+a	1466	1	406d800000000000
+a	1466	2	Integer
+n	1450	2	Single
+n	1467	1	Name
+a	1468	1	big
+a	1468	2	Local	0	6
+a	1468	3	146	62
+n	1450	2	Single
+n	1469	1	Name
+a	1470	1	out
+a	1470	2	Local	0	0
+a	1470	3	146	67
+a	1450	3	146	11
+n	1099	statements	Expression
+n	1471	1	Call
+n	1472	1	Name
+a	1473	1	demo_strap
+a	1473	2	Local	1	19
+a	1473	3	147	2
+n	1472	2	Single
+n	1474	1	Text
+a	1475	1	GOAL
+n	1472	2	Single
+n	1476	1	Text
+a	1477	1	ROC · NO. 9 · HEADER · 90+2'
+n	1472	2	Single
+n	1478	1	Name
+a	1479	1	out
+a	1479	2	Local	0	0
+a	1479	3	147	56
+a	1472	3	147	12
+n	1099	statements	Return
+n	1480	1	Name
+a	1481	1	out
+a	1481	2	Local	0	0
+a	1481	3	148	9
+a	1099	capture	CapturesNothing
+a	1099	form	Ordinary
+a	1099	at	123	1
+a	1098	2	Local	0	21
 n	1	scoping	Scoped
-a	1483	1	DEMO_GLYPHS
-a	1483	1	DEMO_WHITE
-a	1483	1	DEMO_LIGHT
-a	1483	1	DEMO_DARK
-a	1483	1	DEMO_RED
-a	1483	1	DEMO_PURPLE
-a	1483	1	DEMO_GOLD
-a	1483	1	CELL_CAP
-a	1483	1	CELL_SPACING
-a	1483	1	CELL_HEIGHT
-a	1483	1	CELL_PAD
-a	1483	1	DEMO_RING_X
-a	1483	1	DEMO_RING_Y
-a	1483	1	demo_style
-a	1483	1	demo_box
-a	1483	1	demo_cell
-a	1483	1	cell_text_width
-a	1483	1	demo_bug
-a	1483	1	demo_badge
-a	1483	1	demo_strap
-a	1483	1	demo_heavy
-a	1483	1	font_demo
+a	1482	1	DEMO_GLYPHS
+a	1482	1	DEMO_WHITE
+a	1482	1	DEMO_LIGHT
+a	1482	1	DEMO_DARK
+a	1482	1	DEMO_RED
+a	1482	1	DEMO_PURPLE
+a	1482	1	DEMO_GOLD
+a	1482	1	CELL_CAP
+a	1482	1	CELL_SPACING
+a	1482	1	CELL_HEIGHT
+a	1482	1	CELL_PAD
+a	1482	1	DEMO_RING_X
+a	1482	1	DEMO_RING_Y
+a	1482	1	demo_style
+a	1482	1	demo_box
+a	1482	1	demo_cell
+a	1482	1	cell_text_width
+a	1482	1	demo_bug
+a	1482	1	demo_badge
+a	1482	1	demo_strap
+a	1482	1	demo_heavy
+a	1482	1	font_demo
 a	1	capture	Captures

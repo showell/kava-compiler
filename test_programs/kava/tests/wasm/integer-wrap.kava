@@ -2,7 +2,7 @@
 // fractions either way round, -0, NaN, the infinities, 2^31, 2^32 and past
 // them, and quotients of every sign pair, whole and not.
 //
-// Typed, `x | 0` is kava's `wrapI32(x)`, and `Math.floor(a / b)` of two
+// Typed, `x | 0` is kava's `wrapI32(x)`, and `math_floor(a / b)` of two
 // i32s is `divFloor(a, b)`. An item read of an array of arrays is refused,
 // so the pairs are two arrays walked side by side by one counter.
 const xs: number[] = [0, -0, 0.5, -0.5, 1.9, -1.9, 2147483647, 2147483648, -2147483648, -2147483649, 4294967296, 4294967297, 1e10, -1e10, 9007199254740991, NaN, Infinity, -Infinity];

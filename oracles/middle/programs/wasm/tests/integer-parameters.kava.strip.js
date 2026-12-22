@@ -2,7 +2,7 @@
 // i64s (wasm/roc/LowerSignatures.roc, `integer_signatures`): a counter passed down, a
 // literal argument (an i64 constant at the call), a negative argument (a
 // difference: a literal `-5` is a negation, a double, and makes its
-// parameter a number), a parameter rounded down by `Math.floor(n / w)`, two
+// parameter a number), a parameter rounded down by `math_floor(n / w)`, two
 // parameters of which one is an integer and one a fraction, a parameter
 // written with a fraction inside its function (an f64 still), and a
 // recursion, held to node.

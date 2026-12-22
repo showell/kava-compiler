@@ -153,9 +153,9 @@ let () =
   held_text (Printf.sprintf "near miss: the `const` above the call, through the %d-function chain" links)
     (ruled_outcome (chain ^ "const K = 1;\nprint_line(`${f1()}`);\n")) "read";
   let calls = size_of 100_000 in
-  held_text (Printf.sprintf "%d top-level calls of `Math.floor`, the last with no argument, are held to their arity" calls)
-    (ruled_outcome (repeated calls ~between:"" (fun _ -> "print_line(`${Math.floor(1)}`);\n") ^ "print_line(`${Math.floor()}`);\n"))
-    (Printf.sprintf "typing %d:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
+  held_text (Printf.sprintf "%d top-level calls of `math_floor`, the last with no argument, are held to their arity" calls)
+    (ruled_outcome (repeated calls ~between:"" (fun _ -> "print_line(`${math_floor(1)}`);\n") ^ "print_line(`${math_floor()}`);\n"))
+    (Printf.sprintf "typing %d:25 arity: `math_floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
 
 let typed_outcome text =
   match Kava_program.typed ~file:"t.kava" text with

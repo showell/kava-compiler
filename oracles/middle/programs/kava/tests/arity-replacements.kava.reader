@@ -47,7 +47,7 @@ checked_edits	26	{start=1439, end=1439, text=" if (!((Array.isArray(front) && fr
 checked_edits	27	{start=1488, end=1495, text=""}
 checked_edits	28	{start=1505, end=1505, text=" if (!((Array.isArray(filled) && filled.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type filled: i64[] failed (arity-replacements.kava, line 33)\");"}
 body_wraps	0
-uses	109
+uses	105
 uses	0	{name="xs", index=1, line=8, column=7, role=Bound, code=Ordinary}
 uses	1	{name="s", index=18, line=9, column=7, role=Bound, code=Ordinary}
 uses	2	{name="copy", index=25, line=10, column=7, role=Bound, code=Ordinary}
@@ -120,43 +120,39 @@ uses	68	{name="c", index=290, line=26, column=7, role=Bound, code=Ordinary}
 uses	69	{name="print_line", index=296, line=27, column=1, role=Read, code=Ordinary}
 uses	70	{name="sorted", index=299, line=27, column=15, role=Read, code=Ordinary}
 uses	71	{name="join", index=301, line=27, column=22, role=Field, code=Ordinary}
-uses	72	{name="Math", index=306, line=27, column=35, role=Read, code=Ordinary}
-uses	73	{name="max", index=308, line=27, column=40, role=Field, code=Ordinary}
-uses	74	{name="a", index=310, line=27, column=44, role=Read, code=Ordinary}
-uses	75	{name="Math", index=312, line=27, column=47, role=Read, code=Ordinary}
-uses	76	{name="max", index=314, line=27, column=52, role=Field, code=Ordinary}
-uses	77	{name="b", index=316, line=27, column=56, role=Read, code=Ordinary}
-uses	78	{name="c", index=318, line=27, column=59, role=Read, code=Ordinary}
-uses	79	{name="Math", index=322, line=27, column=66, role=Read, code=Ordinary}
-uses	80	{name="min", index=324, line=27, column=71, role=Field, code=Ordinary}
-uses	81	{name="a", index=326, line=27, column=75, role=Read, code=Ordinary}
-uses	82	{name="Math", index=328, line=27, column=78, role=Read, code=Ordinary}
-uses	83	{name="min", index=330, line=27, column=83, role=Field, code=Ordinary}
-uses	84	{name="b", index=332, line=27, column=87, role=Read, code=Ordinary}
-uses	85	{name="c", index=334, line=27, column=90, role=Read, code=Ordinary}
-uses	86	{name="zs", index=341, line=28, column=7, role=Bound, code=Ordinary}
-uses	87	{name="joined", index=352, line=29, column=7, role=Bound, code=Ordinary}
-uses	88	{name="xs", index=358, line=29, column=23, role=Read, code=Ordinary}
-uses	89	{name="concat", index=360, line=29, column=26, role=Field, code=Ordinary}
-uses	90	{name="ys", index=362, line=29, column=33, role=Read, code=Ordinary}
-uses	91	{name="concat", index=365, line=29, column=37, role=Field, code=Ordinary}
-uses	92	{name="zs", index=367, line=29, column=44, role=Read, code=Ordinary}
-uses	93	{name="front", index=371, line=30, column=7, role=Bound, code=Ordinary}
-uses	94	{name="front", index=381, line=31, column=1, role=Read, code=Ordinary}
-uses	95	{name="unshift", index=383, line=31, column=7, role=Field, code=Ordinary}
-uses	96	{name="front", index=388, line=32, column=1, role=Read, code=Ordinary}
-uses	97	{name="unshift", index=390, line=32, column=7, role=Field, code=Ordinary}
-uses	98	{name="filled", index=396, line=33, column=7, role=Bound, code=Ordinary}
-uses	99	{name="filled", index=408, line=34, column=1, role=Read, code=Ordinary}
-uses	100	{name="fill", index=410, line=34, column=8, role=Field, code=Ordinary}
-uses	101	{name="print_line", index=415, line=35, column=1, role=Read, code=Ordinary}
-uses	102	{name="joined", index=418, line=35, column=15, role=Read, code=Ordinary}
-uses	103	{name="join", index=420, line=35, column=22, role=Field, code=Ordinary}
-uses	104	{name="front", index=425, line=35, column=35, role=Read, code=Ordinary}
-uses	105	{name="join", index=427, line=35, column=41, role=Field, code=Ordinary}
-uses	106	{name="filled", index=432, line=35, column=54, role=Read, code=Ordinary}
-uses	107	{name="join", index=434, line=35, column=61, role=Field, code=Ordinary}
-uses	108	{name="parse_int", index=439, line=35, column=74, role=Read, code=Ordinary}
+uses	72	{name="math_max", index=306, line=27, column=35, role=Read, code=Ordinary}
+uses	73	{name="a", index=308, line=27, column=44, role=Read, code=Ordinary}
+uses	74	{name="math_max", index=310, line=27, column=47, role=Read, code=Ordinary}
+uses	75	{name="b", index=312, line=27, column=56, role=Read, code=Ordinary}
+uses	76	{name="c", index=314, line=27, column=59, role=Read, code=Ordinary}
+uses	77	{name="math_min", index=318, line=27, column=66, role=Read, code=Ordinary}
+uses	78	{name="a", index=320, line=27, column=75, role=Read, code=Ordinary}
+uses	79	{name="math_min", index=322, line=27, column=78, role=Read, code=Ordinary}
+uses	80	{name="b", index=324, line=27, column=87, role=Read, code=Ordinary}
+uses	81	{name="c", index=326, line=27, column=90, role=Read, code=Ordinary}
+uses	82	{name="zs", index=333, line=28, column=7, role=Bound, code=Ordinary}
+uses	83	{name="joined", index=344, line=29, column=7, role=Bound, code=Ordinary}
+uses	84	{name="xs", index=350, line=29, column=23, role=Read, code=Ordinary}
+uses	85	{name="concat", index=352, line=29, column=26, role=Field, code=Ordinary}
+uses	86	{name="ys", index=354, line=29, column=33, role=Read, code=Ordinary}
+uses	87	{name="concat", index=357, line=29, column=37, role=Field, code=Ordinary}
+uses	88	{name="zs", index=359, line=29, column=44, role=Read, code=Ordinary}
+uses	89	{name="front", index=363, line=30, column=7, role=Bound, code=Ordinary}
+uses	90	{name="front", index=373, line=31, column=1, role=Read, code=Ordinary}
+uses	91	{name="unshift", index=375, line=31, column=7, role=Field, code=Ordinary}
+uses	92	{name="front", index=380, line=32, column=1, role=Read, code=Ordinary}
+uses	93	{name="unshift", index=382, line=32, column=7, role=Field, code=Ordinary}
+uses	94	{name="filled", index=388, line=33, column=7, role=Bound, code=Ordinary}
+uses	95	{name="filled", index=400, line=34, column=1, role=Read, code=Ordinary}
+uses	96	{name="fill", index=402, line=34, column=8, role=Field, code=Ordinary}
+uses	97	{name="print_line", index=407, line=35, column=1, role=Read, code=Ordinary}
+uses	98	{name="joined", index=410, line=35, column=15, role=Read, code=Ordinary}
+uses	99	{name="join", index=412, line=35, column=22, role=Field, code=Ordinary}
+uses	100	{name="front", index=417, line=35, column=35, role=Read, code=Ordinary}
+uses	101	{name="join", index=419, line=35, column=41, role=Field, code=Ordinary}
+uses	102	{name="filled", index=424, line=35, column=54, role=Read, code=Ordinary}
+uses	103	{name="join", index=426, line=35, column=61, role=Field, code=Ordinary}
+uses	104	{name="parse_int", index=431, line=35, column=74, role=Read, code=Ordinary}
 constants	14
 constants	0	1
 constants	1	18
@@ -168,10 +164,10 @@ constants	6	249
 constants	7	276
 constants	8	283
 constants	9	290
-constants	10	341
-constants	11	352
-constants	12	371
-constants	13	396
+constants	10	333
+constants	11	344
+constants	12	363
+constants	13	388
 ghost_names	0
 ghost_fields	0
 loops	2
@@ -182,7 +178,7 @@ bodies	0	{first=270, past=273}
 loop_bodies	2
 loop_bodies	0	{line=16, first=119, past=126}
 loop_bodies	1	{line=20, first=214, past=227}
-sites	29
+sites	25
 sites	0	{index=32, kind=Spread}
 sites	1	{index=41, kind=Called("join")}
 sites	2	{index=48, kind=Called("slice")}
@@ -200,18 +196,14 @@ sites	13	{index=241, kind=Called("includes")}
 sites	14	{index=256, kind=Spread}
 sites	15	{index=262, kind=Called("sort")}
 sites	16	{index=301, kind=Called("join")}
-sites	17	{index=308, kind=Called("max")}
-sites	18	{index=314, kind=Called("max")}
-sites	19	{index=324, kind=Called("min")}
-sites	20	{index=330, kind=Called("min")}
-sites	21	{index=360, kind=Called("concat")}
-sites	22	{index=365, kind=Called("concat")}
-sites	23	{index=383, kind=Called("unshift")}
-sites	24	{index=390, kind=Called("unshift")}
-sites	25	{index=410, kind=Called("fill")}
-sites	26	{index=420, kind=Called("join")}
-sites	27	{index=427, kind=Called("join")}
-sites	28	{index=434, kind=Called("join")}
+sites	17	{index=352, kind=Called("concat")}
+sites	18	{index=357, kind=Called("concat")}
+sites	19	{index=375, kind=Called("unshift")}
+sites	20	{index=382, kind=Called("unshift")}
+sites	21	{index=402, kind=Called("fill")}
+sites	22	{index=412, kind=Called("join")}
+sites	23	{index=419, kind=Called("join")}
+sites	24	{index=426, kind=Called("join")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -237,10 +229,10 @@ typed_names	7	{index=249, shape=Items(i64), text="i64[]"}
 typed_names	8	{index=276, shape=i64, text="i64"}
 typed_names	9	{index=283, shape=i64, text="i64"}
 typed_names	10	{index=290, shape=i64, text="i64"}
-typed_names	11	{index=341, shape=Items(i64), text="i64[]"}
-typed_names	12	{index=352, shape=Items(i64), text="i64[]"}
-typed_names	13	{index=371, shape=Items(i64), text="i64[]"}
-typed_names	14	{index=396, shape=Items(i64), text="i64[]"}
+typed_names	11	{index=333, shape=Items(i64), text="i64[]"}
+typed_names	12	{index=344, shape=Items(i64), text="i64[]"}
+typed_names	13	{index=363, shape=Items(i64), text="i64[]"}
+typed_names	14	{index=388, shape=Items(i64), text="i64[]"}
 signatures	0
 typed_parameters	0
 typed_fields	0

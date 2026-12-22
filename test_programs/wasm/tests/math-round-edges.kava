@@ -1,7 +1,7 @@
-// Math.round as JavaScript rounds: halves toward +Infinity, -0 for
+// math_round as JavaScript rounds: halves toward +Infinity, -0 for
 // [-0.5, -0], the largest double below 0.5, 2^52 + 0.5 (which reads as
 // 2^52) and 2^52 - 0.5, NaN and the infinities kept.
-function r(x: number): number { return Math.round(x); }
+function r(x: number): number { return math_round(x); }
 print_line(`${r(0.5)} ${r(-0.5)} ${r(1.5)} ${r(-1.5)} ${r(2.5)} ${r(-2.5)}`);
 print_line(`${r(0.49999999999999994)} ${r(-0.49999999999999994)} ${r(-0.5000000000000001)} ${r(0.5000000000000001)}`);
 print_line(`${r(4503599627370496.5)} ${r(4503599627370495.5)} ${r(-4503599627370495.5)} ${r(9007199254740991)}`);

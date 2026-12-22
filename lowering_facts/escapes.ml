@@ -393,7 +393,6 @@ and plain_value st u (e : expression) : int option =
       let b = value st u no in
       joined st a b
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
-  | Member { receiver = Name ("Math", Global _, _); _ } -> None
   | Member { receiver; key = "length"; _ } when not (is_heap_value facts e) -> ignore (value st u receiver); None
   | Member { receiver; key; _ } -> (
       let r = value st u receiver in
@@ -508,9 +507,8 @@ and plain_value st u (e : expression) : int option =
           direct st a Use_argument ~is_known:false ~is_top_target:false;
           None
       | None -> invalid_arg "Escapes: a conversion recognised, then not")
-  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ }
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
-    when not (is_heap_value facts e) ->
+  | Call { callee = Name (name, (Global _ | Undeclared), _); arguments; _ }
+    when (match name with "to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from" -> true | _ -> Builtin_table.is_math_function name) && not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
   | Call { callee = Member { receiver; key; _ }; arguments; _ } when Receiver_writes.keeps_nothing key && not (is_heap_value facts e) ->

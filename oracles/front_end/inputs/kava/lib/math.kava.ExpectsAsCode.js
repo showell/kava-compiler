@@ -39,7 +39,7 @@ function math_two_to(k        )         {
 	while (n > 0) {
 		if (n % 2 === 1) out = out * base;
 		base = base * base;
-		n = Math.floor(n / 2);
+		n = math_floor(n / 2);
 	}
 	return out;
 }
@@ -49,7 +49,7 @@ function math_exp(x        )         {
 	if (x !== x) return x;
 	if (x > 709.78) return Infinity;
 	if (x < -745.2) return 0;
-	const k         = Math.round(x / MATH_LN2);
+	const k         = math_round(x / MATH_LN2);
 	const r         = (x - k * MATH_LN2_HI) - k * MATH_LN2_LO;
 	let term         = 1;
 	let sum         = 1;
@@ -109,7 +109,7 @@ function math_pow(x        , y        )         {
 		return Infinity;
 	}
 	if (x < 0) {
-		if (Math.floor(y) !== y) return NaN;
+		if (math_floor(y) !== y) return NaN;
 		const magnitude         = math_exp(y * math_log(-x));
 		if (y % 2 === 0) return magnitude;
 		return -magnitude;
@@ -149,10 +149,10 @@ function math_cos_near(r        )         {
 // quadrant k + shift picking the kernel and the sign.
 function math_turned(x        , shift        )         {
 	if (x !== x || x === Infinity || x === -Infinity) return NaN;
-	const k         = Math.round(x / MATH_PIO2);
+	const k         = math_round(x / MATH_PIO2);
 	const r         = (x - k * MATH_PIO2_HI) - k * MATH_PIO2_LO;
 	const turns         = k + shift;
-	const quadrant         = turns - 4 * Math.floor(turns / 4);
+	const quadrant         = turns - 4 * math_floor(turns / 4);
 	if (quadrant === 0) return math_sin_near(r);
 	if (quadrant === 1) return math_cos_near(r);
 	if (quadrant === 2) return -math_sin_near(r);

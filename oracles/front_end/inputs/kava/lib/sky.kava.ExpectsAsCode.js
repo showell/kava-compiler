@@ -10,7 +10,7 @@ function emit_sky(cam     , out           )       {
 	const ahead     = vec3_normalize(vec3(cam.forward.x, 0, cam.forward.z));
 	const far     = camera_view(cam, vec3_add(cam.eye, vec3_scale(ahead, 1000)));
 	const horizon         = cam.height / 2 - far.y * cam.focal / far.z;
-	const top         = Math.min(-1, horizon - 700);
+	const top         = math_min(-1, horizon - 700);
 	const count         = 24;
 	for (let i         = 0; i < count; ++i) {
 		const y0         = top + (horizon + 8 - top) * i / count;

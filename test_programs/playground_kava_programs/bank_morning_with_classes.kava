@@ -48,7 +48,7 @@ class Savings extends Account {
     this.rate = rate;
   }
   addInterest() {
-    return this.deposit(Math.round(this.balance * this.rate));
+    return this.deposit(math_round(this.balance * this.rate));
   }
   statement() {
     return `${super.statement()} (savings at ${this.rate * 100}%)`;

@@ -30,8 +30,8 @@ function piece(round, i) {
 function keptAfter(round) {
   const middle = (ROUNDS + 1) / 2;
   // SUPPORTS Math, and ?:
-  const distance = Math.abs(round - middle);
-  return distance >= middle ? 0 : Math.round((MOST_KEPT * (middle - distance)) / middle);
+  const distance = math_abs(round - middle);
+  return distance >= middle ? 0 : math_round((MOST_KEPT * (middle - distance)) / middle);
 }
 
 const kept = [];
@@ -53,7 +53,7 @@ for (let round = 1; round <= ROUNDS; ++round) {
   // SUPPORTS splice
   const target = keptAfter(round);
   if (kept.length > target) kept.splice(0, kept.length - target);
-  mostKept = Math.max(mostKept, kept.length);
+  mostKept = math_max(mostKept, kept.length);
 }
 
 // SUPPORTS reduce, over what is still alive

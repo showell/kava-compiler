@@ -136,7 +136,7 @@ and collection_form facts own ~at (e : expression) (form : Map_forms.form) =
 and plain_expression facts own ~at (e : expression) =
   match e with
   | Number _ | Boolean _ -> ()
-  | Name (("NaN" | "Infinity"), Global _, _) -> ()
+  | Name (("NaN" | "Infinity" | "math_pi" | "math_e"), Global _, _) -> ()
   | Name (name, Global _, position) -> refuse (Printf.sprintf "the global `%s`" name) (Some position)
   | Name (_, Local { binding; _ }, position) ->
       if Program_facts.Binding_table.mem facts.Program_facts.functions binding then
@@ -220,10 +220,11 @@ and plain_expression facts own ~at (e : expression) =
               operand_wanted facts a ~wanted ~what:"an argument that is not of its parameter's kind" (Some position)
           | _ -> ())
         arguments
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } ->
-      if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
+  | Call { callee = Name (math_name, Global _, _); arguments; position; _ } when Builtin_table.is_math_function math_name ->
+      let key = Option.get (Builtin_table.math_key math_name) in
+      if not (List.mem key math_methods) then refuse (Printf.sprintf "`%s`" math_name) (Some position);
       arguments_checked facts own ~at:(Some position) arguments;
-      numeric_arguments facts arguments ~what:(Printf.sprintf "`Math.%s` of a value that is not a number or an integer" key) (Some position)
+      numeric_arguments facts arguments ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" math_name) (Some position)
   | Call { callee; position; _ } when Ast.is_print_line callee ->
       refuse "print_line used as a value" (Some position)
   | Call { callee = Name ((("to_number" | "to_i32" | "to_i64" | "wrap_i32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
@@ -247,7 +248,6 @@ and plain_expression facts own ~at (e : expression) =
       | None -> invalid_arg "Lower_refusals: a conversion recognised, then not")
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
-  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
@@ -581,10 +581,9 @@ and comparator_checked facts (comparator : declared_function) =
             | _ -> ())
           else if Program_facts.Binding_table.mem facts.functions binding then refused "uses a function as a value" (Some position)
           else refused "names a variable outside it (a local of the function, block or loop around its sort)" (Some position)
-      | Name (("NaN" | "Infinity"), Global _, _) -> ()
+      | Name (("NaN" | "Infinity" | "math_pi" | "math_e"), Global _, _) -> ()
       | Name (name, (Global _ | Unresolved | Undeclared), position) -> refused (Printf.sprintf "names the global `%s`" name) (Some position)
       | Number _ | Boolean _ | Text _ -> ()
-      | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
       | Binary { operator = Add; left; right; position; _ } when is_text left || is_text right -> refused "joins strings (it allocates)" (Some position)
       | Unary { operand; _ } -> expression operand
       | Binary { left; right; _ } | Logical (_, left, right) -> expression left; expression right
@@ -599,7 +598,7 @@ and comparator_checked facts (comparator : declared_function) =
           end
       | Call { callee; position; _ } when Ast.is_print_line callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
-      | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
+      | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> arguments_read arguments
       | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } ->
           arguments_read arguments
       | Call { callee = Member { receiver; key = "char_code_at" | "index_of" | "includes"; _ }; arguments; _ } when is_text receiver ->

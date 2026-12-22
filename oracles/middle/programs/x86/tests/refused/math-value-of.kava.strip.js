@@ -1,5 +1,5 @@
 // stops: x86: arithmetic on a value that is not a number is not compiled yet
-// A call of `Math.floor` in a loop that keeps its facts, of an object whose
+// A call of `math_floor` in a loop that keeps its facts, of an object whose
 // `valueOf` grows the array the loop reads. node runs `valueOf`; the
 // compiled program stops before the call, so no code of the program runs
 // inside it and the kept facts hold (LoopInvariants' `is_pure_math`).

@@ -3,129 +3,79 @@ file	"fround.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	83
+uses	58
 uses	0	{name="print_line", index=0, line=9, column=1, role=Read, code=Ordinary}
-uses	1	{name="Math", index=3, line=9, column=15, role=Read, code=Ordinary}
-uses	2	{name="fround", index=5, line=9, column=20, role=Field, code=Ordinary}
-uses	3	{name="Math", index=12, line=9, column=59, role=Read, code=Ordinary}
-uses	4	{name="fround", index=14, line=9, column=64, role=Field, code=Ordinary}
-uses	5	{name="print_line", index=23, line=10, column=1, role=Read, code=Ordinary}
-uses	6	{name="Math", index=26, line=10, column=15, role=Read, code=Ordinary}
-uses	7	{name="fround", index=28, line=10, column=20, role=Field, code=Ordinary}
-uses	8	{name="Math", index=33, line=10, column=40, role=Read, code=Ordinary}
-uses	9	{name="fround", index=35, line=10, column=45, role=Field, code=Ordinary}
-uses	10	{name="Math", index=40, line=10, column=65, role=Read, code=Ordinary}
-uses	11	{name="fround", index=42, line=10, column=70, role=Field, code=Ordinary}
-uses	12	{name="print_line", index=49, line=11, column=1, role=Read, code=Ordinary}
-uses	13	{name="Math", index=52, line=11, column=15, role=Read, code=Ordinary}
-uses	14	{name="fround", index=54, line=11, column=20, role=Field, code=Ordinary}
-uses	15	{name="Math", index=60, line=11, column=41, role=Read, code=Ordinary}
-uses	16	{name="fround", index=62, line=11, column=46, role=Field, code=Ordinary}
-uses	17	{name="nan", index=72, line=14, column=7, role=Bound, code=Ordinary}
-uses	18	{name="Math", index=74, line=14, column=13, role=Read, code=Ordinary}
-uses	19	{name="fround", index=76, line=14, column=18, role=Field, code=Ordinary}
-uses	20	{name="print_line", index=83, line=15, column=1, role=Read, code=Ordinary}
-uses	21	{name="nan", index=86, line=15, column=15, role=Read, code=Ordinary}
-uses	22	{name="nan", index=88, line=15, column=23, role=Read, code=Ordinary}
-uses	23	{name="Math", index=90, line=15, column=30, role=Read, code=Ordinary}
-uses	24	{name="fround", index=92, line=15, column=35, role=Field, code=Ordinary}
-uses	25	{name="Math", index=99, line=15, column=52, role=Read, code=Ordinary}
-uses	26	{name="fround", index=101, line=15, column=57, role=Field, code=Ordinary}
-uses	27	{name="print_line", index=111, line=16, column=1, role=Read, code=Ordinary}
-uses	28	{name="Math", index=116, line=16, column=19, role=Read, code=Ordinary}
-uses	29	{name="fround", index=118, line=16, column=24, role=Field, code=Ordinary}
-uses	30	{name="Math", index=126, line=16, column=42, role=Read, code=Ordinary}
-uses	31	{name="fround", index=128, line=16, column=47, role=Field, code=Ordinary}
-uses	32	{name="print_line", index=135, line=20, column=1, role=Read, code=Ordinary}
-uses	33	{name="Math", index=138, line=20, column=15, role=Read, code=Ordinary}
-uses	34	{name="fround", index=140, line=20, column=20, role=Field, code=Ordinary}
-uses	35	{name="Math", index=145, line=20, column=36, role=Read, code=Ordinary}
-uses	36	{name="fround", index=147, line=20, column=41, role=Field, code=Ordinary}
-uses	37	{name="print_line", index=155, line=21, column=1, role=Read, code=Ordinary}
-uses	38	{name="Math", index=158, line=21, column=15, role=Read, code=Ordinary}
-uses	39	{name="fround", index=160, line=21, column=20, role=Field, code=Ordinary}
-uses	40	{name="least", index=170, line=25, column=7, role=Bound, code=Ordinary}
-uses	41	{name="print_line", index=174, line=26, column=1, role=Read, code=Ordinary}
-uses	42	{name="Math", index=177, line=26, column=15, role=Read, code=Ordinary}
-uses	43	{name="fround", index=179, line=26, column=20, role=Field, code=Ordinary}
-uses	44	{name="least", index=184, line=26, column=38, role=Read, code=Ordinary}
-uses	45	{name="Math", index=186, line=26, column=47, role=Read, code=Ordinary}
-uses	46	{name="fround", index=188, line=26, column=52, role=Field, code=Ordinary}
-uses	47	{name="Math", index=193, line=26, column=69, role=Read, code=Ordinary}
-uses	48	{name="fround", index=195, line=26, column=74, role=Field, code=Ordinary}
-uses	49	{name="least", index=200, line=26, column=92, role=Read, code=Ordinary}
-uses	50	{name="print_line", index=204, line=27, column=1, role=Read, code=Ordinary}
-uses	51	{name="Math", index=209, line=27, column=19, role=Read, code=Ordinary}
-uses	52	{name="fround", index=211, line=27, column=24, role=Field, code=Ordinary}
-uses	53	{name="Math", index=217, line=27, column=42, role=Read, code=Ordinary}
-uses	54	{name="fround", index=219, line=27, column=47, role=Field, code=Ordinary}
-uses	55	{name="whole", index=229, line=30, column=5, role=Bound, code=Ordinary}
-uses	56	{name="i", index=236, line=31, column=10, role=Bound, code=Ordinary}
-uses	57	{name="i", index=240, line=31, column=17, role=Read, code=Ordinary}
-uses	58	{name="i", index=245, line=31, column=27, role=Updated, code=Ordinary}
-uses	59	{name="whole", index=247, line=31, column=30, role=Assigned, code=Ordinary}
-uses	60	{name="whole", index=249, line=31, column=38, role=Read, code=Ordinary}
-uses	61	{name="Math", index=251, line=31, column=46, role=Read, code=Ordinary}
-uses	62	{name="fround", index=253, line=31, column=51, role=Field, code=Ordinary}
-uses	63	{name="i", index=255, line=31, column=58, role=Read, code=Ordinary}
-uses	64	{name="print_line", index=260, line=32, column=1, role=Read, code=Ordinary}
-uses	65	{name="whole", index=263, line=32, column=15, role=Read, code=Ordinary}
-uses	66	{name="s", index=268, line=35, column=5, role=Bound, code=Ordinary}
-uses	67	{name="i", index=275, line=36, column=10, role=Bound, code=Ordinary}
-uses	68	{name="i", index=279, line=36, column=17, role=Read, code=Ordinary}
-uses	69	{name="i", index=284, line=36, column=29, role=Updated, code=Ordinary}
-uses	70	{name="s", index=286, line=36, column=32, role=Assigned, code=Ordinary}
-uses	71	{name="Math", index=288, line=36, column=36, role=Read, code=Ordinary}
-uses	72	{name="fround", index=290, line=36, column=41, role=Field, code=Ordinary}
-uses	73	{name="s", index=292, line=36, column=48, role=Read, code=Ordinary}
-uses	74	{name="Math", index=294, line=36, column=52, role=Read, code=Ordinary}
-uses	75	{name="fround", index=296, line=36, column=57, role=Field, code=Ordinary}
-uses	76	{name="i", index=298, line=36, column=64, role=Read, code=Ordinary}
-uses	77	{name="print_line", index=304, line=37, column=1, role=Read, code=Ordinary}
-uses	78	{name="s", index=307, line=37, column=15, role=Read, code=Ordinary}
-uses	79	{name="Math", index=311, line=37, column=26, role=Read, code=Ordinary}
-uses	80	{name="fround", index=313, line=37, column=31, role=Field, code=Ordinary}
-uses	81	{name="Math", index=315, line=37, column=38, role=Read, code=Ordinary}
-uses	82	{name="sqrt", index=317, line=37, column=43, role=Field, code=Ordinary}
+uses	1	{name="math_fround", index=3, line=9, column=15, role=Read, code=Ordinary}
+uses	2	{name="math_fround", index=10, line=9, column=59, role=Read, code=Ordinary}
+uses	3	{name="print_line", index=19, line=10, column=1, role=Read, code=Ordinary}
+uses	4	{name="math_fround", index=22, line=10, column=15, role=Read, code=Ordinary}
+uses	5	{name="math_fround", index=27, line=10, column=40, role=Read, code=Ordinary}
+uses	6	{name="math_fround", index=32, line=10, column=65, role=Read, code=Ordinary}
+uses	7	{name="print_line", index=39, line=11, column=1, role=Read, code=Ordinary}
+uses	8	{name="math_fround", index=42, line=11, column=15, role=Read, code=Ordinary}
+uses	9	{name="math_fround", index=48, line=11, column=41, role=Read, code=Ordinary}
+uses	10	{name="nan", index=58, line=14, column=7, role=Bound, code=Ordinary}
+uses	11	{name="math_fround", index=60, line=14, column=13, role=Read, code=Ordinary}
+uses	12	{name="print_line", index=67, line=15, column=1, role=Read, code=Ordinary}
+uses	13	{name="nan", index=70, line=15, column=15, role=Read, code=Ordinary}
+uses	14	{name="nan", index=72, line=15, column=23, role=Read, code=Ordinary}
+uses	15	{name="math_fround", index=74, line=15, column=30, role=Read, code=Ordinary}
+uses	16	{name="math_fround", index=81, line=15, column=52, role=Read, code=Ordinary}
+uses	17	{name="print_line", index=91, line=16, column=1, role=Read, code=Ordinary}
+uses	18	{name="math_fround", index=96, line=16, column=19, role=Read, code=Ordinary}
+uses	19	{name="math_fround", index=104, line=16, column=42, role=Read, code=Ordinary}
+uses	20	{name="print_line", index=111, line=20, column=1, role=Read, code=Ordinary}
+uses	21	{name="math_fround", index=114, line=20, column=15, role=Read, code=Ordinary}
+uses	22	{name="math_fround", index=119, line=20, column=36, role=Read, code=Ordinary}
+uses	23	{name="print_line", index=127, line=21, column=1, role=Read, code=Ordinary}
+uses	24	{name="math_fround", index=130, line=21, column=15, role=Read, code=Ordinary}
+uses	25	{name="least", index=140, line=25, column=7, role=Bound, code=Ordinary}
+uses	26	{name="print_line", index=144, line=26, column=1, role=Read, code=Ordinary}
+uses	27	{name="math_fround", index=147, line=26, column=15, role=Read, code=Ordinary}
+uses	28	{name="least", index=152, line=26, column=38, role=Read, code=Ordinary}
+uses	29	{name="math_fround", index=154, line=26, column=47, role=Read, code=Ordinary}
+uses	30	{name="math_fround", index=159, line=26, column=69, role=Read, code=Ordinary}
+uses	31	{name="least", index=164, line=26, column=92, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=168, line=27, column=1, role=Read, code=Ordinary}
+uses	33	{name="math_fround", index=173, line=27, column=19, role=Read, code=Ordinary}
+uses	34	{name="math_fround", index=179, line=27, column=42, role=Read, code=Ordinary}
+uses	35	{name="whole", index=189, line=30, column=5, role=Bound, code=Ordinary}
+uses	36	{name="i", index=196, line=31, column=10, role=Bound, code=Ordinary}
+uses	37	{name="i", index=200, line=31, column=17, role=Read, code=Ordinary}
+uses	38	{name="i", index=205, line=31, column=27, role=Updated, code=Ordinary}
+uses	39	{name="whole", index=207, line=31, column=30, role=Assigned, code=Ordinary}
+uses	40	{name="whole", index=209, line=31, column=38, role=Read, code=Ordinary}
+uses	41	{name="math_fround", index=211, line=31, column=46, role=Read, code=Ordinary}
+uses	42	{name="i", index=213, line=31, column=58, role=Read, code=Ordinary}
+uses	43	{name="print_line", index=218, line=32, column=1, role=Read, code=Ordinary}
+uses	44	{name="whole", index=221, line=32, column=15, role=Read, code=Ordinary}
+uses	45	{name="s", index=226, line=35, column=5, role=Bound, code=Ordinary}
+uses	46	{name="i", index=233, line=36, column=10, role=Bound, code=Ordinary}
+uses	47	{name="i", index=237, line=36, column=17, role=Read, code=Ordinary}
+uses	48	{name="i", index=242, line=36, column=29, role=Updated, code=Ordinary}
+uses	49	{name="s", index=244, line=36, column=32, role=Assigned, code=Ordinary}
+uses	50	{name="math_fround", index=246, line=36, column=36, role=Read, code=Ordinary}
+uses	51	{name="s", index=248, line=36, column=48, role=Read, code=Ordinary}
+uses	52	{name="math_fround", index=250, line=36, column=52, role=Read, code=Ordinary}
+uses	53	{name="i", index=252, line=36, column=64, role=Read, code=Ordinary}
+uses	54	{name="print_line", index=258, line=37, column=1, role=Read, code=Ordinary}
+uses	55	{name="s", index=261, line=37, column=15, role=Read, code=Ordinary}
+uses	56	{name="math_fround", index=265, line=37, column=26, role=Read, code=Ordinary}
+uses	57	{name="math_sqrt", index=267, line=37, column=38, role=Read, code=Ordinary}
 constants	2
-constants	0	72
-constants	1	170
+constants	0	58
+constants	1	140
 ghost_names	0
 ghost_fields	0
 loops	2
-loops	0	{first=233, past=260}
-loops	1	{first=272, past=304}
+loops	0	{first=193, past=218}
+loops	1	{first=230, past=258}
 bodies	0
 loop_bodies	2
-loop_bodies	0	{line=31, first=247, past=260}
-loop_bodies	1	{line=36, first=286, past=304}
-sites	26
-sites	0	{index=5, kind=Called("fround")}
-sites	1	{index=14, kind=Called("fround")}
-sites	2	{index=28, kind=Called("fround")}
-sites	3	{index=35, kind=Called("fround")}
-sites	4	{index=42, kind=Called("fround")}
-sites	5	{index=54, kind=Called("fround")}
-sites	6	{index=62, kind=Called("fround")}
-sites	7	{index=76, kind=Called("fround")}
-sites	8	{index=92, kind=Called("fround")}
-sites	9	{index=101, kind=Called("fround")}
-sites	10	{index=118, kind=Called("fround")}
-sites	11	{index=128, kind=Called("fround")}
-sites	12	{index=140, kind=Called("fround")}
-sites	13	{index=147, kind=Called("fround")}
-sites	14	{index=160, kind=Called("fround")}
-sites	15	{index=179, kind=Called("fround")}
-sites	16	{index=188, kind=Called("fround")}
-sites	17	{index=195, kind=Called("fround")}
-sites	18	{index=211, kind=Called("fround")}
-sites	19	{index=219, kind=Called("fround")}
-sites	20	{index=249, kind=GrownBy("whole")}
-sites	21	{index=253, kind=Called("fround")}
-sites	22	{index=290, kind=Called("fround")}
-sites	23	{index=296, kind=Called("fround")}
-sites	24	{index=313, kind=Called("fround")}
-sites	25	{index=317, kind=Called("sqrt")}
+loop_bodies	0	{line=31, first=207, past=218}
+loop_bodies	1	{line=36, first=244, past=258}
+sites	1
+sites	0	{index=209, kind=GrownBy("whole")}
 cost_claims	0
 loop_claims	0
 sizes	0

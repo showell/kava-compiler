@@ -1,4 +1,4 @@
-// Math.floor, Math.ceil and Math.trunc (LanguageRoutines' routines): whole
+// math_floor, math_ceil and math_trunc (LanguageRoutines' routines): whole
 // numbers, fractions either side of 0, -0 and the -0 a rounding of a small
 // negative number gives, numbers near and past 2^52 and 2^63, a NaN and the
 // infinities. Each rounding printed is a whole number of at most 2^53,

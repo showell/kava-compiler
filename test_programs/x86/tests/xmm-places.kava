@@ -43,7 +43,7 @@ function many(n) {
     u = u * 0.5 + 0.125;
   }
   const all = a + b + c + d + e + f + g + h + p + q + r + s + t + u;
-  return Math.floor(all * 1024);
+  return math_floor(all * 1024);
 }
 
 // A dot product: two item reads a trip, a product and a sum, the loads
@@ -84,7 +84,7 @@ function across(n) {
     s = s + got;
     t = t - got * 0.25;
   }
-  return Math.floor((s + t) * 64);
+  return math_floor((s + t) * 64);
 }
 
 // A recursive call between uses of a double.
@@ -109,7 +109,7 @@ function runtime(n) {
     text = text + "x";
     s = s + out.length * 0.25;
   }
-  return Math.floor(s * 4) + to_number(text.length);
+  return math_floor(s * 4) + to_number(text.length);
 }
 
 // Doubles live while the runtime calls back into the program, whose
@@ -126,7 +126,7 @@ function callback(xs) {
     s = s + ys[i];
     t = t * 0.5 + ys[i];
   }
-  return Math.floor((s + t) * 16);
+  return math_floor((s + t) * 16);
 }
 
 // NaN and -0 kept in xmm registers round a loop: a NaN stays NaN, -0 stays
@@ -169,7 +169,7 @@ for (let i = 0; i < 50; ++i) {
 print_line(`${dot(xs, ys)} ${dot([], [])} ${dot([1.5], [2])}`);
 print_line(`${mixed(xs, ys)}`);
 print_line(`${across(0)} ${across(1)} ${across(25)}`);
-print_line(`${down(0, 1.5) * 4} ${Math.floor(down(10, 0.5) * 1024)}`);
+print_line(`${down(0, 1.5) * 4} ${math_floor(down(10, 0.5) * 1024)}`);
 print_line(`${runtime(0)} ${runtime(37)}`);
 print_line(`${callback([1, 2, 3, 4.5])} ${callback([])}`);
 print_line(`${special(0)} ${special(5)}`);

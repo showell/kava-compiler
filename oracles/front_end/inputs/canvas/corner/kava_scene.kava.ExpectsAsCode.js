@@ -61,8 +61,8 @@ function fill_next(hold        , share        , n     , w     , h     )       {
 	if (share <= NEXT_AT[2]) return;
 	const scene            = frame_scene(hold);
 	const total         = to_number(scene.length);
-	const from         = Math.ceil(NEXT_AT[2] * total);
-	const upto         = share >= 1 ? total : Math.ceil(share * total);
+	const from         = math_ceil(NEXT_AT[2] * total);
+	const upto         = share >= 1 ? total : math_ceil(share * total);
 	const part            = [];
 	let k         = 0;
 	for (const p of scene) {
@@ -89,7 +89,7 @@ function draw(t        ,       px         , w     , h     )      {
 	if (hold >= 0 && HELD_AT[0] === hold && HELD_AT[1] === to_number(n)) {
 		for (let i      = 0; i < n; ++i) px[i] = HELD[i];
 		const next         = stinger_next(THE_PLAY, wall);
-		const reached         = Math.floor(SLICES * (stinger_at(THE_PLAY, wall) - SLICE_FROM) / (SLICE_TO - SLICE_FROM));
+		const reached         = math_floor(SLICES * (stinger_at(THE_PLAY, wall) - SLICE_FROM) / (SLICE_TO - SLICE_FROM));
 		const share         = reached >= SLICES ? 1 : reached / SLICES;
 		if (next >= 0 && share > 0) fill_next(next, share, n, w, h);
 		return raster(frame_over(t), w, h,       px);

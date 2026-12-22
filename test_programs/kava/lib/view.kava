@@ -19,8 +19,8 @@ function camera_view(cam: Cam, p: V3): V3 {
 
 // A linear channel to a 0..255 screen value: exposure, a soft shoulder, gamma.
 function tone(c: number): number {
-	const v: number = math_pow(1 - math_exp(-Math.max(0, c) * EXPOSURE), 1 / 2.2);
-	return Math.round(255 * v);
+	const v: number = math_pow(1 - math_exp(-math_max(0, c) * EXPOSURE), 1 / 2.2);
+	return math_round(255 * v);
 }
 
 // ── Painting: a face to a screen polygon ──

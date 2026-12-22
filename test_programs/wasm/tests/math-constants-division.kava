@@ -1,8 +1,8 @@
-// Math.PI and Math.E, the doubles JavaScript's are, and `/` of integers,
+// math_pi and math_e, the doubles JavaScript's are, and `/` of integers,
 // which answers a number; held to node.
-print_line(`${Math.PI} ${Math.E} ${Math.PI * 2} ${Math.E * Math.E} ${-Math.PI} ${Math.PI === 3.141592653589793}`);
+print_line(`${math_pi} ${math_e} ${math_pi * 2} ${math_e * math_e} ${-math_pi} ${math_pi === 3.141592653589793}`);
 const n: i32 = 7;
 const m: i64 = -9007199254740991;
 print_line(`${(n - 1) / 2} ${n / 2} ${n / 0} ${-n / 0} ${0 / n} ${to_number(m) / 3}`);
 const ratio: number = n / 4;
-print_line(`${ratio} ${Math.floor(ratio * Math.PI)}`);
+print_line(`${ratio} ${math_floor(ratio * math_pi)}`);

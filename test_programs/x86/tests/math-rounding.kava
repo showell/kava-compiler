@@ -1,4 +1,4 @@
-// Math.floor, Math.ceil and Math.trunc (LanguageRoutines' routines): whole
+// math_floor, math_ceil and math_trunc (LanguageRoutines' routines): whole
 // numbers, fractions either side of 0, -0 and the -0 a rounding of a small
 // negative number gives, numbers near and past 2^52 and 2^63, a NaN and the
 // infinities. Each rounding printed is a whole number of at most 2^53,
@@ -6,7 +6,7 @@
 const numbers = [0, 1, -1, 0.5, -0.5, 0.25, -0.75, 1.5, -1.5, 2.999, -2.999, 7, -7, 4095.9, 16383, -16383.5, 4503599627370495.5, -4503599627370495.5, 4503599627370496, 9007199254740991, -9007199254740991, 5e-324, -5e-324];
 
 function rounded(n) {
-  return [Math.floor(n), Math.ceil(n), Math.trunc(n)];
+  return [math_floor(n), math_ceil(n), math_trunc(n)];
 }
 
 for (const n of numbers) {
@@ -17,29 +17,29 @@ for (const n of numbers) {
 // 2^63 in line, at 2^63 and past it by the routine.
 const whole = [9007199254740994, -9007199254740994, 9223372036854774784, -9223372036854774784, 9223372036854775808, -9223372036854775808, 1e300, -1e300];
 for (const n of whole) {
-  print_line(`${Math.floor(n) === n} ${Math.ceil(n) === n} ${Math.trunc(n) === n}`);
+  print_line(`${math_floor(n) === n} ${math_ceil(n) === n} ${math_trunc(n) === n}`);
 }
 
 // A zero's sign, which join would hide.
-print_line(`${Math.floor(-0)} ${Math.ceil(-0)} ${Math.trunc(-0)}`);
-print_line(`${Math.ceil(-0.5)} ${Math.trunc(-0.5)} ${Math.floor(-0.5)}`);
-print_line(`${Math.ceil(-5e-324)} ${Math.trunc(-0.999)} ${Math.floor(0.999)}`);
-print_line(`${1 / Math.ceil(-0.25) < 0} ${1 / Math.floor(0.25) > 0} ${1 / Math.trunc(-0.25) < 0}`);
+print_line(`${math_floor(-0)} ${math_ceil(-0)} ${math_trunc(-0)}`);
+print_line(`${math_ceil(-0.5)} ${math_trunc(-0.5)} ${math_floor(-0.5)}`);
+print_line(`${math_ceil(-5e-324)} ${math_trunc(-0.999)} ${math_floor(0.999)}`);
+print_line(`${1 / math_ceil(-0.25) < 0} ${1 / math_floor(0.25) > 0} ${1 / math_trunc(-0.25) < 0}`);
 
 // A NaN and the infinities take the routine, and are their own rounding.
 const nan = 0 / 0;
 const inf = 1 / 0;
-print_line(`${Math.floor(nan) !== Math.floor(nan)} ${Math.ceil(inf) === inf} ${Math.trunc(-inf) === -inf} ${Math.floor(-inf) === -inf}`);
+print_line(`${math_floor(nan) !== math_floor(nan)} ${math_ceil(inf) === inf} ${math_trunc(-inf) === -inf} ${math_floor(-inf) === -inf}`);
 
 // A number whose kind is known only as the program runs.
 function first(xs) {
   return xs[0];
 }
-print_line(`${Math.floor(first([-2.5, "x"]))} ${Math.ceil(first([2.5, "x"]))} ${Math.trunc(first([-2.5, "x"]))}`);
+print_line(`${math_floor(first([-2.5, "x"]))} ${math_ceil(first([2.5, "x"]))} ${math_trunc(first([-2.5, "x"]))}`);
 
 // The Nibble machine's line read from its program, a quotient floored.
 let lines = 0;
 for (let bits = 0; bits < 4096; ++bits) {
-  lines = lines + (Math.floor(bits / 1024) % 4) + Math.floor(bits / 4096) + Math.ceil(bits / 64) % 4;
+  lines = lines + (math_floor(bits / 1024) % 4) + math_floor(bits / 4096) + math_ceil(bits / 64) % 4;
 }
 print_line(`${lines}`);

@@ -1,4 +1,4 @@
-// refused: math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava (line 6, column 23)
+// refused: math: `Math` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava (line 6, column 23)
 // `Math` itself passed on.
 function powered(m) {
   return m.pow(2, 0.5);

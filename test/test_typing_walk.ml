@@ -149,22 +149,22 @@ let () =
 let () =
   let program declared call = declared ^ "const p: i32 = " ^ call ^ ";\nprint_line(`${p}`);\n" in
   let i32s = "const a: i32 = 65536;\nconst b: i32 = 32768;\n" in
-  same "two i32s give an i32" (outcome (program i32s "Math.imul(a, b)")) "ok";
-  same "integer literals settle to i32" (outcome (program i32s "Math.imul(a, -3)")) "ok";
-  same "a literal past i32's range is refused" (outcome (program i32s "Math.imul(a, 3000000000)")) ("kava: type: " ^ i32_past ^ " (line 3, column 25)");
+  same "two i32s give an i32" (outcome (program i32s "math_imul(a, b)")) "ok";
+  same "integer literals settle to i32" (outcome (program i32s "math_imul(a, -3)")) "ok";
+  same "a literal past i32's range is refused" (outcome (program i32s "math_imul(a, 3000000000)")) ("kava: type: " ^ i32_past ^ " (line 3, column 25)");
   same "near miss: a number argument converted"
-    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(to_i32(x), b)")) "ok";
+    (outcome (program (i32s ^ "const x: number = 2;\n") "math_imul(to_i32(x), b)")) "ok";
   same "a number argument is refused, naming to_i32"
-    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(x, b)"))
-    "kava: type: `Math.imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
+    (outcome (program (i32s ^ "const x: number = 2;\n") "math_imul(x, b)"))
+    "kava: type: `math_imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
   same "near miss: an i64 argument converted"
-    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(to_i32(n), b)")) "ok";
+    (outcome (program (i32s ^ "const n: i64 = 5;\n") "math_imul(to_i32(n), b)")) "ok";
   same "an i64 argument is refused, naming to_i32"
-    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(n, b)"))
-    "kava: type: `Math.imul(n, b)` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
-  same "one argument is refused" (outcome (program i32s "Math.imul(a)"))
-    "kava: arity: `Math.imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
-  same "near miss: untyped, Math.imul stays JavaScript's" (outcome "const x = 2.5;\nprint_line(`${Math.imul(x, 3)}`);\n") "ok"
+    (outcome (program (i32s ^ "const n: i64 = 5;\n") "math_imul(n, b)"))
+    "kava: type: `math_imul(n, b)` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `to_i32(...)` (line 4, column 25)";
+  same "one argument is refused" (outcome (program i32s "math_imul(a)"))
+    "kava: arity: `math_imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
+  same "near miss: untyped, math_imul stays JavaScript's" (outcome "const x = 2.5;\nprint_line(`${math_imul(x, 3)}`);\n") "ok"
 
 let () =
   let body first second = "function f(): i32 {\n  " ^ first ^ "\n  " ^ second ^ "\n  return a;\n}\nprint_line(`${f()}`);\n" in
@@ -220,8 +220,8 @@ let () =
     (outcome "const x: number = 3.5;\nconst s: Set<string> = new Set();\ns.add(x);\nprint_line(`${s.size}`);\n")
     "kava: type: `x` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(x)` (line 3, column 7)";
   same "a fraction in a Set<i64> is refused: name the rounding" (outcome (set_of "i64" "3.5"))
-    "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(Math.floor(3.5))` (line 2, column 6)";
-  same "near miss: the fix, rounded, is read" (outcome (set_of "i64" "to_i64(Math.floor(3.5))")) "ok";
+    "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(math_floor(3.5))` (line 2, column 6)";
+  same "near miss: the fix, rounded, is read" (outcome (set_of "i64" "to_i64(math_floor(3.5))")) "ok";
   let set_made source = "const s: Set<string> = new Set([" ^ source ^ "]);\nprint_line(`${s.size}`);\n" in
   same "a number in a Set<string>'s source is refused as the Set's item: convert it" (outcome (set_made "1, 2"))
     "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
@@ -242,8 +242,8 @@ let () =
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
   same "near miss: the source's key converted is read" (outcome (map_made "Map<string, i64>" "[String(1), 2]")) "ok";
   same "a fraction as a Map<i64, string>'s source key is refused: name the rounding" (outcome (map_made "Map<i64, string>" "[1.5, \"a\"]"))
-    "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(Math.floor(1.5))` (line 1, column 7)";
-  same "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[to_i64(Math.floor(1.5)), \"a\"]")) "ok";
+    "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `to_i64(math_floor(1.5))` (line 1, column 7)";
+  same "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[to_i64(math_floor(1.5)), \"a\"]")) "ok";
   same "a string as a Map<string, i64>'s source value is refused: retype the value" (outcome (map_made "Map<string, i64>" "[\"a\", \"b\"]"))
     "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 1, column 7)";
   same "near miss: the value retyped is read" (outcome (map_made "Map<string, string>" "[\"a\", \"b\"]")) "ok";

@@ -1,4 +1,4 @@
-// Integer `Math.floor(a / b)` and `a % b` at the edges of the 32-bit
+// Integer `math_floor(a / b)` and `a % b` at the edges of the 32-bit
 // divide (x86/README.md, "An integer kind"): a dividend in [0, 2^32) and a
 // divisor in [1, 2^32) take `div r32`, and the near misses keep the 64-bit
 // `idiv` or the guarded way. Each is held to node. The divisors are an

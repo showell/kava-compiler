@@ -50,7 +50,6 @@ let builtin_text builtin =
   | Of_array name -> "an array's " ^ name
   | Of_text name -> "a string's " ^ name
   | Of_global name -> name
-  | Of_math name -> "Math." ^ name
   | Of_object name -> "Object." ^ name
 
 let other_text found = Printf.sprintf "but it is %s, not a number, a boolean or a string: write the field or the text you mean" (Kava_types.spelling found)
@@ -183,8 +182,8 @@ let arity_fix builtin receiver =
   | Of_array "concat" -> Printf.sprintf "concatenate one array a call, `%s.concat(ys)`" name
   | Of_array "fill" -> "fill the whole array with one value, `fill(v)`, or a part with a loop"
   | Of_array "splice" -> "pass the start and the count to remove; insert into a new array"
-  | Of_math "max" -> "compare two at a time, `Math.max(a, Math.max(b, c))`"
-  | Of_math "min" -> "compare two at a time, `Math.min(a, Math.min(b, c))`"
+  | Of_global "math_max" -> "compare two at a time, `math_max(a, math_max(b, c))`"
+  | Of_global "math_min" -> "compare two at a time, `math_min(a, math_min(b, c))`"
   | Of_global "parse_int" -> "pass the text and its radix, `parse_int(s, 10)`"
   | Of_global "stroke" -> "pass the color, and the width if it isn't 1, `stroke(c, w)`"
   | Of_global "text" -> "pass the words and the place, and the size if it isn't 16, `text(s, x, y, size)`"

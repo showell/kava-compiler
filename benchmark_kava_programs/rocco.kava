@@ -10,7 +10,7 @@
 // `between` from each node's position's direction to its turned axis, and
 // moves every point to the world. The checksum is the sum of every
 // between's four components and every world point's three, times a
-// million, truncated. Every operation is + - * /, Math.sqrt or Math.abs, so
+// million, truncated. Every operation is + - * /, math_sqrt or math_abs, so
 // it is the Roc program's checksum bit for bit.
 // The sizes are the run's arguments, ROUNDS, NODES and POINTS, in
 // rocco.roc's order, so no compiler knows them before the run; with none,
@@ -58,7 +58,7 @@ function vectorCross(lent left: Vector, lent right: Vector): own Vector {
 }
 
 function vectorLength(lent vector: Vector): number {
-  return Math.sqrt(vectorDot(vector, vector));
+  return math_sqrt(vectorDot(vector, vector));
 }
 
 // Length 1 in the same direction; zero stays zero.
@@ -90,14 +90,14 @@ function rotationMultiply(lent outer: Rotation, lent inner: Rotation): own Rotat
 function rotationBetween(lent from: Vector, lent to: Vector): own Rotation {
   const scalar: number = 1 + vectorDot(from, to);
   if (scalar < 0.000001) {
-    const side: Vector = Math.abs(from.x) < 0.9 ? { x: 1, y: 0, z: 0 } : { x: 0, y: 0, z: 1 };
+    const side: Vector = math_abs(from.x) < 0.9 ? { x: 1, y: 0, z: 0 } : { x: 0, y: 0, z: 1 };
     own const axis: Vector = vectorNormalize(vectorCross(from, side));
     return { x: axis.x, y: axis.y, z: axis.z, w: 0 };
   } else {
     own const crossed: Vector = vectorCross(from, to);
     // Rocco's one sum, left to right, its first three terms named.
     const crossedSquared: number = crossed.x * crossed.x + crossed.y * crossed.y + crossed.z * crossed.z;
-    const norm: number = Math.sqrt(crossedSquared + scalar * scalar);
+    const norm: number = math_sqrt(crossedSquared + scalar * scalar);
     return { x: crossed.x / norm, y: crossed.y / norm, z: crossed.z / norm, w: scalar / norm };
   }
 }
@@ -138,7 +138,7 @@ function unitOf(seed: i64): number {
 
 // Not Rocco's: vectorNormalize's shape over a rotation's four components.
 function normalizedTurn(lent turn: Rotation): own Rotation {
-  const length: number = Math.sqrt(turn.x * turn.x + turn.y * turn.y + turn.z * turn.z + turn.w * turn.w);
+  const length: number = math_sqrt(turn.x * turn.x + turn.y * turn.y + turn.z * turn.z + turn.w * turn.w);
   if (length === 0) {
     return { x: 0, y: 0, z: 0, w: 1 };
   } else {
@@ -276,7 +276,7 @@ function main(): void {
     sum = sum + frame(inout locals, inout worlds, lent made, nodes, points);
   }
   // Truncated toward zero, as Roc's to_i64_wrap: far below 2^53 here.
-  const checksum: i64 = to_i64(Math.trunc(sum * 1000000));
+  const checksum: i64 = to_i64(math_trunc(sum * 1000000));
   print_line(`${rounds} rounds of ${nodes} nodes and ${points} points`);
   print_line(`checksum ${checksum}`);
 }

@@ -1,4 +1,4 @@
-// `Math.min`, `Math.max`, `Math.abs` and the roundings of integers keep
+// `math_min`, `math_max`, `math_abs` and the roundings of integers keep
 // their type, and of an i32 and a number give a number (kava/LANGUAGE.md,
 // 2.3). The campfire port (canvas/campfire/campfire.kava) clamped and
 // rounded its i32s through `Math` (canvas/campfire/FRICTION.md).

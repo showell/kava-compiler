@@ -608,285 +608,273 @@ n	247	1	Text
 a	248	1	,
 a	244	3	27	26
 n	243	2	Call
-n	249	1	Member
-n	250	1	Name
-a	251	1	Math
-a	251	2	Global	1
-a	251	3	27	35
-a	250	2	max
-a	250	3	27	39
+n	249	1	Name
+a	250	1	math_max
+a	250	2	Global	28
+a	250	3	27	35
 n	249	2	Single
-n	252	1	Name
-a	253	1	a
-a	253	2	Local	0	7
-a	253	3	27	44
+n	251	1	Name
+a	252	1	a
+a	252	2	Local	0	7
+a	252	3	27	44
 n	249	2	Single
-n	254	1	Call
-n	255	1	Member
+n	253	1	Call
+n	254	1	Name
+a	255	1	math_max
+a	255	2	Global	28
+a	255	3	27	47
+n	254	2	Single
 n	256	1	Name
-a	257	1	Math
-a	257	2	Global	1
-a	257	3	27	47
-a	256	2	max
-a	256	3	27	51
-n	255	2	Single
+a	257	1	b
+a	257	2	Local	0	8
+a	257	3	27	56
+n	254	2	Single
 n	258	1	Name
-a	259	1	b
-a	259	2	Local	0	8
-a	259	3	27	56
-n	255	2	Single
-n	260	1	Name
-a	261	1	c
-a	261	2	Local	0	9
-a	261	3	27	59
-a	255	3	27	55
+a	259	1	c
+a	259	2	Local	0	9
+a	259	3	27	59
+a	254	3	27	55
 a	249	3	27	43
 n	243	2	Call
-n	262	1	Member
-n	263	1	Name
-a	264	1	Math
-a	264	2	Global	1
-a	264	3	27	66
-a	263	2	min
-a	263	3	27	70
-n	262	2	Single
+n	260	1	Name
+a	261	1	math_min
+a	261	2	Global	27
+a	261	3	27	66
+n	260	2	Single
+n	262	1	Name
+a	263	1	a
+a	263	2	Local	0	7
+a	263	3	27	75
+n	260	2	Single
+n	264	1	Call
 n	265	1	Name
-a	266	1	a
-a	266	2	Local	0	7
-a	266	3	27	75
-n	262	2	Single
-n	267	1	Call
-n	268	1	Member
+a	266	1	math_min
+a	266	2	Global	27
+a	266	3	27	78
+n	265	2	Single
+n	267	1	Name
+a	268	1	b
+a	268	2	Local	0	8
+a	268	3	27	87
+n	265	2	Single
 n	269	1	Name
-a	270	1	Math
-a	270	2	Global	1
-a	270	3	27	78
-a	269	2	min
-a	269	3	27	82
-n	268	2	Single
-n	271	1	Name
-a	272	1	b
-a	272	2	Local	0	8
-a	272	3	27	87
-n	268	2	Single
-n	273	1	Name
-a	274	1	c
-a	274	2	Local	0	9
-a	274	3	27	90
-a	268	3	27	86
-a	262	3	27	74
+a	270	1	c
+a	270	2	Local	0	9
+a	270	3	27	90
+a	265	3	27	86
+a	260	3	27	74
 a	243	3	27	13
 a	243	3	27	33
 a	243	3	27	64
 a	240	3	27	11
 n	1	statements	Declare
-a	275	1	Const
-n	275	2	Declarator
-n	276	pattern	Leaf
-n	277	1	ToName
-a	278	1	zs
-a	278	2	Local	0	10
-a	278	3	28	7
-n	276	init	Initialized
-n	279	1	ArrayLit
-n	280	1	Single
-n	281	1	Number
-a	282	1	4022000000000000
-a	282	2	Integer
-a	280	2	28	19
-a	276	at	28	7
+a	271	1	Const
+n	271	2	Declarator
+n	272	pattern	Leaf
+n	273	1	ToName
+a	274	1	zs
+a	274	2	Local	0	10
+a	274	3	28	7
+n	272	init	Initialized
+n	275	1	ArrayLit
+n	276	1	Single
+n	277	1	Number
+a	278	1	4022000000000000
+a	278	2	Integer
+a	276	2	28	19
+a	272	at	28	7
 n	1	statements	Declare
-a	283	1	Const
-n	283	2	Declarator
-n	284	pattern	Leaf
-n	285	1	ToName
-a	286	1	joined
-a	286	2	Local	0	11
-a	286	3	29	7
-n	284	init	Initialized
-n	287	1	Call
-n	288	1	Member
-n	289	1	Call
-n	290	1	Member
+a	279	1	Const
+n	279	2	Declarator
+n	280	pattern	Leaf
+n	281	1	ToName
+a	282	1	joined
+a	282	2	Local	0	11
+a	282	3	29	7
+n	280	init	Initialized
+n	283	1	Call
+n	284	1	Member
+n	285	1	Call
+n	286	1	Member
+n	287	1	Name
+a	288	1	xs
+a	288	2	Local	0	0
+a	288	3	29	23
+a	287	2	concat
+a	287	3	29	25
+n	286	2	Single
+n	289	1	Name
+a	290	1	ys
+a	290	2	Local	0	3
+a	290	3	29	33
+a	286	3	29	32
+a	285	2	concat
+a	285	3	29	36
+n	284	2	Single
 n	291	1	Name
-a	292	1	xs
-a	292	2	Local	0	0
-a	292	3	29	23
-a	291	2	concat
-a	291	3	29	25
-n	290	2	Single
-n	293	1	Name
-a	294	1	ys
-a	294	2	Local	0	3
-a	294	3	29	33
-a	290	3	29	32
-a	289	2	concat
-a	289	3	29	36
-n	288	2	Single
-n	295	1	Name
-a	296	1	zs
-a	296	2	Local	0	10
-a	296	3	29	44
-a	288	3	29	43
-a	284	at	29	7
+a	292	1	zs
+a	292	2	Local	0	10
+a	292	3	29	44
+a	284	3	29	43
+a	280	at	29	7
 n	1	statements	Declare
-a	297	1	Const
-n	297	2	Declarator
-n	298	pattern	Leaf
-n	299	1	ToName
-a	300	1	front
-a	300	2	Local	0	12
-a	300	3	30	7
-n	298	init	Initialized
-n	301	1	ArrayLit
-n	302	1	Single
-n	303	1	Number
-a	304	1	4008000000000000
-a	304	2	Integer
-a	302	2	30	22
-a	298	at	30	7
+a	293	1	Const
+n	293	2	Declarator
+n	294	pattern	Leaf
+n	295	1	ToName
+a	296	1	front
+a	296	2	Local	0	12
+a	296	3	30	7
+n	294	init	Initialized
+n	297	1	ArrayLit
+n	298	1	Single
+n	299	1	Number
+a	300	1	4008000000000000
+a	300	2	Integer
+a	298	2	30	22
+a	294	at	30	7
 n	1	statements	Expression
-n	305	1	Call
-n	306	1	Member
-n	307	1	Name
-a	308	1	front
-a	308	2	Local	0	12
-a	308	3	31	1
-a	307	2	unshift
-a	307	3	31	6
-n	306	2	Single
-n	309	1	Number
-a	310	1	4000000000000000
-a	310	2	Integer
-a	306	3	31	14
+n	301	1	Call
+n	302	1	Member
+n	303	1	Name
+a	304	1	front
+a	304	2	Local	0	12
+a	304	3	31	1
+a	303	2	unshift
+a	303	3	31	6
+n	302	2	Single
+n	305	1	Number
+a	306	1	4000000000000000
+a	306	2	Integer
+a	302	3	31	14
 n	1	statements	Expression
-n	311	1	Call
-n	312	1	Member
-n	313	1	Name
-a	314	1	front
-a	314	2	Local	0	12
-a	314	3	32	1
-a	313	2	unshift
-a	313	3	32	6
-n	312	2	Single
-n	315	1	Number
-a	316	1	3ff0000000000000
-a	316	2	Integer
-a	312	3	32	14
+n	307	1	Call
+n	308	1	Member
+n	309	1	Name
+a	310	1	front
+a	310	2	Local	0	12
+a	310	3	32	1
+a	309	2	unshift
+a	309	3	32	6
+n	308	2	Single
+n	311	1	Number
+a	312	1	3ff0000000000000
+a	312	2	Integer
+a	308	3	32	14
 n	1	statements	Declare
-a	317	1	Const
-n	317	2	Declarator
-n	318	pattern	Leaf
-n	319	1	ToName
-a	320	1	filled
-a	320	2	Local	0	13
-a	320	3	33	7
-n	318	init	Initialized
-n	321	1	ArrayLit
-n	322	1	Single
-n	323	1	Number
-a	324	1	0000000000000000
-a	324	2	Integer
-n	322	1	Single
-n	325	1	Number
-a	326	1	0000000000000000
-a	326	2	Integer
-a	322	2	33	23
-a	318	at	33	7
+a	313	1	Const
+n	313	2	Declarator
+n	314	pattern	Leaf
+n	315	1	ToName
+a	316	1	filled
+a	316	2	Local	0	13
+a	316	3	33	7
+n	314	init	Initialized
+n	317	1	ArrayLit
+n	318	1	Single
+n	319	1	Number
+a	320	1	0000000000000000
+a	320	2	Integer
+n	318	1	Single
+n	321	1	Number
+a	322	1	0000000000000000
+a	322	2	Integer
+a	318	2	33	23
+a	314	at	33	7
 n	1	statements	Expression
-n	327	1	Call
-n	328	1	Member
-n	329	1	Name
-a	330	1	filled
-a	330	2	Local	0	13
-a	330	3	34	1
-a	329	2	fill
-a	329	3	34	7
-n	328	2	Single
-n	331	1	Number
-a	332	1	401c000000000000
-a	332	2	Integer
-a	328	3	34	12
+n	323	1	Call
+n	324	1	Member
+n	325	1	Name
+a	326	1	filled
+a	326	2	Local	0	13
+a	326	3	34	1
+a	325	2	fill
+a	325	3	34	7
+n	324	2	Single
+n	327	1	Number
+a	328	1	401c000000000000
+a	328	2	Integer
+a	324	3	34	12
 n	1	statements	Expression
-n	333	1	Call
-n	334	1	Name
-a	335	1	print_line
-a	335	2	Global	19
-a	335	3	35	1
+n	329	1	Call
+n	330	1	Name
+a	331	1	print_line
+a	331	2	Global	19
+a	331	3	35	1
+n	330	2	Single
+n	332	1	Template
+a	333	1	
+a	333	1	 
+a	333	1	 
+a	333	1	 
+a	333	1	
+n	333	2	Call
+n	334	1	Member
+n	335	1	Name
+a	336	1	joined
+a	336	2	Local	0	11
+a	336	3	35	15
+a	335	2	join
+a	335	3	35	21
 n	334	2	Single
-n	336	1	Template
-a	337	1	
-a	337	1	 
-a	337	1	 
-a	337	1	 
-a	337	1	
-n	337	2	Call
-n	338	1	Member
-n	339	1	Name
-a	340	1	joined
-a	340	2	Local	0	11
-a	340	3	35	15
-a	339	2	join
-a	339	3	35	21
-n	338	2	Single
-n	341	1	Text
-a	342	1	,
-a	338	3	35	26
-n	337	2	Call
-n	343	1	Member
-n	344	1	Name
-a	345	1	front
-a	345	2	Local	0	12
-a	345	3	35	35
-a	344	2	join
-a	344	3	35	40
-n	343	2	Single
-n	346	1	Text
-a	347	1	,
-a	343	3	35	45
-n	337	2	Call
-n	348	1	Member
+n	337	1	Text
+a	338	1	,
+a	334	3	35	26
+n	333	2	Call
+n	339	1	Member
+n	340	1	Name
+a	341	1	front
+a	341	2	Local	0	12
+a	341	3	35	35
+a	340	2	join
+a	340	3	35	40
+n	339	2	Single
+n	342	1	Text
+a	343	1	,
+a	339	3	35	45
+n	333	2	Call
+n	344	1	Member
+n	345	1	Name
+a	346	1	filled
+a	346	2	Local	0	13
+a	346	3	35	54
+a	345	2	join
+a	345	3	35	60
+n	344	2	Single
+n	347	1	Text
+a	348	1	,
+a	344	3	35	65
+n	333	2	Call
 n	349	1	Name
-a	350	1	filled
-a	350	2	Local	0	13
-a	350	3	35	54
-a	349	2	join
-a	349	3	35	60
-n	348	2	Single
+a	350	1	parse_int
+a	350	2	Undeclared
+a	350	3	35	74
+n	349	2	Single
 n	351	1	Text
-a	352	1	,
-a	348	3	35	65
-n	337	2	Call
-n	353	1	Name
-a	354	1	parse_int
-a	354	2	Undeclared
-a	354	3	35	74
-n	353	2	Single
-n	355	1	Text
-a	356	1	42
-n	353	2	Single
-n	357	1	Number
-a	358	1	4024000000000000
-a	358	2	Integer
-a	353	3	35	83
-a	337	3	35	13
-a	337	3	35	33
-a	337	3	35	52
-a	337	3	35	72
-a	334	3	35	11
+a	352	1	42
+n	349	2	Single
+n	353	1	Number
+a	354	1	4024000000000000
+a	354	2	Integer
+a	349	3	35	83
+a	333	3	35	13
+a	333	3	35	33
+a	333	3	35	52
+a	333	3	35	72
+a	330	3	35	11
 n	1	scoping	Scoped
-a	359	1	xs
-a	359	1	s
-a	359	1	copy
-a	359	1	ys
-a	359	1	out
-a	359	1	found
-a	359	1	sorted
-a	359	1	a
-a	359	1	b
-a	359	1	c
-a	359	1	zs
-a	359	1	joined
-a	359	1	front
-a	359	1	filled
+a	355	1	xs
+a	355	1	s
+a	355	1	copy
+a	355	1	ys
+a	355	1	out
+a	355	1	found
+a	355	1	sorted
+a	355	1	a
+a	355	1	b
+a	355	1	c
+a	355	1	zs
+a	355	1	joined
+a	355	1	front
+a	355	1	filled
 a	1	capture	Captures

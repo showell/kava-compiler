@@ -3,7 +3,7 @@ file	"date-now.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	40
+uses	39
 uses	0	{name="start", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Date", index=3, line=4, column=15, role=Read, code=Ordinary}
 uses	2	{name="now", index=5, line=4, column=20, role=Field, code=Ordinary}
@@ -11,58 +11,56 @@ uses	3	{name="print_line", index=9, line=5, column=1, role=Read, code=Ordinary}
 uses	4	{name="start", index=13, line=5, column=22, role=Read, code=Ordinary}
 uses	5	{name="Date", index=16, line=5, column=38, role=Read, code=Ordinary}
 uses	6	{name="now", index=18, line=5, column=43, role=Field, code=Ordinary}
-uses	7	{name="Math", index=20, line=5, column=50, role=Read, code=Ordinary}
-uses	8	{name="floor", index=22, line=5, column=55, role=Field, code=Ordinary}
-uses	9	{name="start", index=24, line=5, column=61, role=Read, code=Ordinary}
-uses	10	{name="start", index=27, line=5, column=72, role=Read, code=Ordinary}
-uses	11	{name="print_line", index=31, line=6, column=1, role=Read, code=Ordinary}
-uses	12	{name="start", index=34, line=6, column=27, role=Read, code=Ordinary}
-uses	13	{name="last", index=41, line=7, column=5, role=Bound, code=Ordinary}
-uses	14	{name="start", index=43, line=7, column=12, role=Read, code=Ordinary}
-uses	15	{name="backwards", index=46, line=8, column=5, role=Bound, code=Ordinary}
-uses	16	{name="i", index=51, line=9, column=5, role=Bound, code=Ordinary}
-uses	17	{name="i", index=57, line=10, column=8, role=Read, code=Ordinary}
-uses	18	{name="t", index=63, line=11, column=9, role=Bound, code=Ordinary}
-uses	19	{name="Date", index=65, line=11, column=13, role=Read, code=Ordinary}
-uses	20	{name="now", index=67, line=11, column=18, role=Field, code=Ordinary}
-uses	21	{name="t", index=73, line=12, column=7, role=Read, code=Ordinary}
-uses	22	{name="last", index=75, line=12, column=11, role=Read, code=Ordinary}
-uses	23	{name="backwards", index=77, line=12, column=17, role=Assigned, code=Ordinary}
-uses	24	{name="backwards", index=79, line=12, column=29, role=Read, code=Ordinary}
-uses	25	{name="last", index=83, line=13, column=3, role=Assigned, code=Ordinary}
-uses	26	{name="t", index=85, line=13, column=10, role=Read, code=Ordinary}
-uses	27	{name="i", index=87, line=14, column=3, role=Assigned, code=Ordinary}
-uses	28	{name="i", index=89, line=14, column=7, role=Read, code=Ordinary}
-uses	29	{name="elapsed", index=95, line=16, column=7, role=Bound, code=Ordinary}
-uses	30	{name="Date", index=97, line=16, column=17, role=Read, code=Ordinary}
-uses	31	{name="now", index=99, line=16, column=22, role=Field, code=Ordinary}
-uses	32	{name="start", index=103, line=16, column=30, role=Read, code=Ordinary}
-uses	33	{name="print_line", index=105, line=17, column=1, role=Read, code=Ordinary}
-uses	34	{name="elapsed", index=108, line=17, column=29, role=Read, code=Ordinary}
-uses	35	{name="backwards", index=112, line=17, column=56, role=Read, code=Ordinary}
-uses	36	{name="print_line", index=116, line=18, column=1, role=Read, code=Ordinary}
-uses	37	{name="Date", index=119, line=18, column=38, role=Read, code=Ordinary}
-uses	38	{name="now", index=121, line=18, column=43, role=Field, code=Ordinary}
-uses	39	{name="start", index=126, line=18, column=53, role=Read, code=Ordinary}
+uses	7	{name="math_floor", index=20, line=5, column=50, role=Read, code=Ordinary}
+uses	8	{name="start", index=22, line=5, column=61, role=Read, code=Ordinary}
+uses	9	{name="start", index=25, line=5, column=72, role=Read, code=Ordinary}
+uses	10	{name="print_line", index=29, line=6, column=1, role=Read, code=Ordinary}
+uses	11	{name="start", index=32, line=6, column=27, role=Read, code=Ordinary}
+uses	12	{name="last", index=39, line=7, column=5, role=Bound, code=Ordinary}
+uses	13	{name="start", index=41, line=7, column=12, role=Read, code=Ordinary}
+uses	14	{name="backwards", index=44, line=8, column=5, role=Bound, code=Ordinary}
+uses	15	{name="i", index=49, line=9, column=5, role=Bound, code=Ordinary}
+uses	16	{name="i", index=55, line=10, column=8, role=Read, code=Ordinary}
+uses	17	{name="t", index=61, line=11, column=9, role=Bound, code=Ordinary}
+uses	18	{name="Date", index=63, line=11, column=13, role=Read, code=Ordinary}
+uses	19	{name="now", index=65, line=11, column=18, role=Field, code=Ordinary}
+uses	20	{name="t", index=71, line=12, column=7, role=Read, code=Ordinary}
+uses	21	{name="last", index=73, line=12, column=11, role=Read, code=Ordinary}
+uses	22	{name="backwards", index=75, line=12, column=17, role=Assigned, code=Ordinary}
+uses	23	{name="backwards", index=77, line=12, column=29, role=Read, code=Ordinary}
+uses	24	{name="last", index=81, line=13, column=3, role=Assigned, code=Ordinary}
+uses	25	{name="t", index=83, line=13, column=10, role=Read, code=Ordinary}
+uses	26	{name="i", index=85, line=14, column=3, role=Assigned, code=Ordinary}
+uses	27	{name="i", index=87, line=14, column=7, role=Read, code=Ordinary}
+uses	28	{name="elapsed", index=93, line=16, column=7, role=Bound, code=Ordinary}
+uses	29	{name="Date", index=95, line=16, column=17, role=Read, code=Ordinary}
+uses	30	{name="now", index=97, line=16, column=22, role=Field, code=Ordinary}
+uses	31	{name="start", index=101, line=16, column=30, role=Read, code=Ordinary}
+uses	32	{name="print_line", index=103, line=17, column=1, role=Read, code=Ordinary}
+uses	33	{name="elapsed", index=106, line=17, column=29, role=Read, code=Ordinary}
+uses	34	{name="backwards", index=110, line=17, column=56, role=Read, code=Ordinary}
+uses	35	{name="print_line", index=114, line=18, column=1, role=Read, code=Ordinary}
+uses	36	{name="Date", index=117, line=18, column=38, role=Read, code=Ordinary}
+uses	37	{name="now", index=119, line=18, column=43, role=Field, code=Ordinary}
+uses	38	{name="start", index=124, line=18, column=53, role=Read, code=Ordinary}
 constants	3
 constants	0	1
-constants	1	63
-constants	2	95
+constants	1	61
+constants	2	93
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=55, past=94}
+loops	0	{first=53, past=92}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=10, first=61, past=94}
-sites	7
+loop_bodies	0	{line=10, first=59, past=92}
+sites	6
 sites	0	{index=5, kind=Called("now")}
-sites	1	{index=22, kind=Called("floor")}
-sites	2	{index=67, kind=Called("now")}
-sites	3	{index=79, kind=GrownBy("backwards")}
-sites	4	{index=89, kind=GrownBy("i")}
-sites	5	{index=99, kind=Called("now")}
-sites	6	{index=121, kind=Called("now")}
+sites	1	{index=65, kind=Called("now")}
+sites	2	{index=77, kind=GrownBy("backwards")}
+sites	3	{index=87, kind=GrownBy("i")}
+sites	4	{index=97, kind=Called("now")}
+sites	5	{index=119, kind=Called("now")}
 cost_claims	0
 loop_claims	0
 sizes	0

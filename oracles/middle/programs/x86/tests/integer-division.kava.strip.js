@@ -1,4 +1,4 @@
-// `%`, `Math.floor` of `/` and `===` of integers (x86/README.md, "An
+// `%`, `math_floor` of `/` and `===` of integers (x86/README.md, "An
 // integer kind"): a hot loop of locals whose remainders, floored quotients
 // and equalities stay integers, by a constant divisor (a power of two and
 // not) and by one known only to be at least 1. Each is held to node, with
@@ -6,8 +6,8 @@
 // may be -0), a divisor that may be 0 or is negative, and floors of
 // negative quotients, which round down, not toward 0.
 
-// The hot loop: `Math.floor(i / 16) % 4` as the Nibble machine race's op, `%`
-// and `Math.floor` by a divisor that isn't a literal, and the equalities
+// The hot loop: `math_floor(i / 16) % 4` as the Nibble machine race's op, `%`
+// and `math_floor` by a divisor that isn't a literal, and the equalities
 // that test them.
 function hot() {
   const sizes = [3, 5, 7];

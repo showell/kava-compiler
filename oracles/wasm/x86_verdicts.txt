@@ -163,7 +163,7 @@ wasm/tests/map-memory-drop.kava	refused	band	6:28	a `new Map`
 wasm/tests/map-number-values.kava	refused	band	8:36	a `new Map`
 wasm/tests/map-set-value-order.kava	refused	band	5:42	a call of the method set
 wasm/tests/map-type-arguments.kava	refused	band	5:11	a member `.size`
-wasm/tests/math-constants-division.kava	refused	band	3:19	a member `.PI`
+wasm/tests/math-constants-division.kava	refused	band	3:15	the name math_pi
 wasm/tests/math-integers.kava	compiled
 wasm/tests/math-round-edges.kava	compiled
 wasm/tests/math-round-sweep.kava	compiled

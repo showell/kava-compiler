@@ -81,8 +81,8 @@ function near_limit(n) {
     a,
     b,
     p,
-    Math.floor(f / 1000000),
-    Math.floor(g / 1000000),
+    math_floor(f / 1000000),
+    math_floor(g / 1000000),
     g === 37889062373143900,
     g - f === 14472334024676220,
     q === 16677181699666568,
@@ -134,7 +134,7 @@ function crossings() {
   for (let i = 0; i < 54; ++i) z = z * 2;
   let s = 0;
   for (let i = 0; i < 70; ++i) s = (s + 1000) % 65536;
-  return [x, y, y | 0, y >>> 0, w, z === 18014398509481984, z + 1 === z, Math.floor(z / 1024), s];
+  return [x, y, y | 0, y >>> 0, w, z === 18014398509481984, z + 1 === z, math_floor(z / 1024), s];
 }
 
 print_line(`${fibonacci(100000, 1000000007)} ${fibonacci(1000, 65536)} ${fibonacci(50, 1)}`);

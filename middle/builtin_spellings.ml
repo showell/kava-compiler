@@ -15,18 +15,41 @@ let spelled_by_strip =
     (fun name -> Builtin_table.js_name name <> name && not (List.mem name edited_elsewhere))
     (Long_lists.append Builtin_table.method_names Builtin_table.global_names)
 
-let renamed_methods = List.filter (fun name -> Ast.js_spelling name <> name) Builtin_table.method_names
+let js_spellings =
+  let table = Hashtbl.create 64 in
+  List.iter (fun name -> Hashtbl.replace table name (Builtin_table.js_name name)) spelled_by_strip;
+  table
 
-let js_spelled name = if List.mem name spelled_by_strip then Some (Builtin_table.js_name name) else None
+let js_spelled name = Hashtbl.find_opt js_spellings name
 
-let strip_edits tokens =
-  Long_lists.map
-    (fun (at, _, js) -> Edits.replacement { start = Tokens.start_offset tokens at; stop = Tokens.end_offset tokens at } js)
-    (named_tokens tokens js_spelled)
+let strip_edits ~(cuts : Edits.span list) tokens =
+  let rec kept (cuts : Edits.span list) named edits =
+    match named with
+    | [] -> List.rev edits
+    | (at, _, js) :: rest -> (
+      let span : Edits.span = { start = Tokens.start_offset tokens at; stop = Tokens.end_offset tokens at } in
+      match cuts with
+      | (cut : Edits.span) :: later when cut.stop < span.stop -> kept later named edits
+      | (cut : Edits.span) :: _ when cut.start <= span.start -> kept cuts rest edits
+      | _ -> kept cuts rest (Edits.replacement span js :: edits))
+  in
+  kept (List.sort (fun (a : Edits.span) (b : Edits.span) -> compare a.stop b.stop) cuts) (named_tokens tokens js_spelled) []
 
 let kava_names = List.sort_uniq compare (Long_lists.append Builtin_table.method_names (Long_lists.append Builtin_table.global_names Typing_shapes.reserved_names))
 
-let kava_of_js name = List.find_opt (fun kava -> kava <> name && Builtin_table.js_name kava = name) kava_names
+let kava_by_js =
+  let table = Hashtbl.create 256 in
+  List.iter
+    (fun kava ->
+      let js = Builtin_table.js_name kava in
+      if js <> kava && not (Hashtbl.mem table js) then Hashtbl.replace table js kava)
+    kava_names;
+  table
+
+let kava_of_js name = Hashtbl.find_opt kava_by_js name
+
+let respelled_text written kava =
+  Printf.sprintf "builtins: kava spells `%s` as `%s`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)" written kava
 
 let spellings_held (reader : Reader_facts.t) : (unit, Refusal.t) result =
   match named_tokens reader.tokens kava_of_js with
@@ -36,6 +59,6 @@ let spellings_held (reader : Reader_facts.t) : (unit, Refusal.t) result =
     Error
       {
         Refusal.rule = Builtins;
-        why = Printf.sprintf "builtins: kava spells `%s` as `%s`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)" name kava;
+        why = respelled_text name kava;
         position = token.position;
       }

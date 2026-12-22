@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	math	2	15	math: `Math.random` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava

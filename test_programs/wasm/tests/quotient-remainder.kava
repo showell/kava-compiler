@@ -7,14 +7,14 @@
 // fraction's variable, which stays a double.
 function digits(n, places) {
   let out = "";
-  for (const place of places) out = out + " " + (Math.trunc(n / place) % 4);
+  for (const place of places) out = out + " " + (math_trunc(n / place) % 4);
   return out;
 }
 function floors(n, d) {
-  return (Math.floor(n / d) % 3) + 10 * Math.trunc(Math.trunc(n / d) / 2);
+  return (math_floor(n / d) % 3) + 10 * math_trunc(math_trunc(n / d) / 2);
 }
 function halves(n, d) {
-  return Math.trunc(n / d);
+  return math_trunc(n / d);
 }
 function main() {
   const places = [1024, 256, 64, 16, 4, 1];
@@ -22,6 +22,6 @@ function main() {
   print_line(`${floors(17, 4)} ${floors(-17, 4)} ${floors(17, -4)} ${floors(-17, -4)} ${floors(0, 5)}`);
   print_line(`${halves(7, 2)} ${halves(-7, 2)} ${halves(9007199254740991, 3)}`);
   const d = 2.5;
-  print_line(`${Math.trunc(10 / d) % 3}`);
+  print_line(`${math_trunc(10 / d) % 3}`);
 }
 main();

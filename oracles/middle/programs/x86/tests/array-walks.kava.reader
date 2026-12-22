@@ -3,7 +3,7 @@ file	"array-walks.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	82
+uses	81
 uses	0	{name="sum", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=3, line=5, column=14, role=Bound, code=Ordinary}
 uses	2	{name="total", index=7, line=6, column=7, role=Bound, code=Ordinary}
@@ -74,18 +74,17 @@ uses	66	{name="place", index=294, line=46, column=14, role=Bound, code=Ordinary}
 uses	67	{name="at", index=296, line=46, column=23, role=Read, code=Ordinary}
 uses	68	{name="out", index=298, line=46, column=27, role=Assigned, code=Ordinary}
 uses	69	{name="out", index=300, line=46, column=33, role=Read, code=Ordinary}
-uses	70	{name="Math", index=305, line=46, column=44, role=Read, code=Ordinary}
-uses	71	{name="floor", index=307, line=46, column=49, role=Field, code=Ordinary}
-uses	72	{name="program", index=309, line=46, column=55, role=Read, code=Ordinary}
-uses	73	{name="place", index=311, line=46, column=65, role=Read, code=Ordinary}
-uses	74	{name="out", index=318, line=47, column=10, role=Read, code=Ordinary}
-uses	75	{name="print_line", index=321, line=49, column=1, role=Read, code=Ordinary}
-uses	76	{name="lines", index=324, line=49, column=15, role=Read, code=Ordinary}
-uses	77	{name="places", index=328, line=49, column=27, role=Read, code=Ordinary}
-uses	78	{name="lines", index=331, line=49, column=38, role=Read, code=Ordinary}
-uses	79	{name="places", index=335, line=49, column=50, role=Read, code=Ordinary}
-uses	80	{name="lines", index=338, line=49, column=61, role=Read, code=Ordinary}
-uses	81	{name="places", index=342, line=49, column=70, role=Read, code=Ordinary}
+uses	70	{name="math_floor", index=305, line=46, column=44, role=Read, code=Ordinary}
+uses	71	{name="program", index=307, line=46, column=55, role=Read, code=Ordinary}
+uses	72	{name="place", index=309, line=46, column=65, role=Read, code=Ordinary}
+uses	73	{name="out", index=316, line=47, column=10, role=Read, code=Ordinary}
+uses	74	{name="print_line", index=319, line=49, column=1, role=Read, code=Ordinary}
+uses	75	{name="lines", index=322, line=49, column=15, role=Read, code=Ordinary}
+uses	76	{name="places", index=326, line=49, column=27, role=Read, code=Ordinary}
+uses	77	{name="lines", index=329, line=49, column=38, role=Read, code=Ordinary}
+uses	78	{name="places", index=333, line=49, column=50, role=Read, code=Ordinary}
+uses	79	{name="lines", index=336, line=49, column=61, role=Read, code=Ordinary}
+uses	80	{name="places", index=340, line=49, column=70, role=Read, code=Ordinary}
 constants	11
 constants	0	14
 constants	1	29
@@ -108,10 +107,10 @@ loops	3	{first=150, past=171}
 loops	4	{first=142, past=172}
 loops	5	{first=184, past=207}
 loops	6	{first=230, past=260}
-loops	7	{first=291, past=317}
+loops	7	{first=291, past=315}
 bodies	2
 bodies	0	{first=6, past=27}
-bodies	1	{first=286, past=320}
+bodies	1	{first=286, past=318}
 loop_bodies	8
 loop_bodies	0	{line=7, first=18, past=24}
 loop_bodies	1	{line=14, first=112, past=122}
@@ -120,24 +119,23 @@ loop_bodies	3	{line=20, first=157, past=171}
 loop_bodies	4	{line=19, first=149, past=172}
 loop_bodies	5	{line=28, first=191, past=207}
 loop_bodies	6	{line=37, first=237, past=260}
-loop_bodies	7	{line=46, first=298, past=317}
-sites	7
+loop_bodies	7	{line=46, first=298, past=315}
+sites	6
 sites	0	{index=20, kind=GrownBy("total")}
 sites	1	{index=166, kind=GrownBy("pairs")}
 sites	2	{index=202, kind=GrownBy("seen")}
 sites	3	{index=240, kind=GrownBy("steps")}
 sites	4	{index=252, kind=Called("push")}
 sites	5	{index=271, kind=Called("join")}
-sites	6	{index=307, kind=Called("floor")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
 functions	0	{name="sum", first=6, past=27}
-functions	1	{name="lines", first=286, past=320}
+functions	1	{name="lines", first=286, past=318}
 bodies_typed	2
 bodies_typed	0	{first=6, past=27, typed=false}
-bodies_typed	1	{first=286, past=320, typed=false}
+bodies_typed	1	{first=286, past=318, typed=false}
 edge_guards	0
 owned_declared	0
 parameter_holds	0

@@ -1,4 +1,4 @@
-(entry size 44 holds []
+(entry size 41 holds []
   (print
     (then-drop [t1]
       (counted no-share until-statement-end t1

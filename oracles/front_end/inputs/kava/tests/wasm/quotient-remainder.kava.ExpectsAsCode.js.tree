@@ -482,28 +482,25 @@ a	187	1
 n	187	2	Binary
 a	188	1	Remainder
 n	188	2	Call
-n	189	1	Member
-n	190	1	Name
-a	191	1	Math
-a	191	2	Global	1
-a	191	3	25	17
-a	190	2	trunc
-a	190	3	25	21
+n	189	1	Name
+a	190	1	math_trunc
+a	190	2	Global	23
+a	190	3	25	17
 n	189	2	Single
-n	192	1	Binary
-a	193	1	Divide
-n	193	2	Number
-a	194	1	4024000000000000
-a	194	2	Integer
-n	193	3	Name
-a	195	1	d
-a	195	2	Local	0	1
-a	195	3	25	33
-a	193	4	25	31
+n	191	1	Binary
+a	192	1	Divide
+n	192	2	Number
+a	193	1	4024000000000000
+a	193	2	Integer
+n	192	3	Name
+a	194	1	d
+a	194	2	Local	0	1
+a	194	3	25	33
+a	192	4	25	31
 a	189	3	25	27
 n	188	3	Number
-a	196	1	4008000000000000
-a	196	2	Integer
+a	195	1	4008000000000000
+a	195	2	Integer
 a	188	4	25	36
 a	187	3	25	15
 a	184	3	25	13
@@ -512,15 +509,15 @@ a	70	form	Ordinary
 a	70	at	19	1
 a	69	2	Local	0	3
 n	1	statements	Expression
-n	197	1	Call
-n	198	1	Name
-a	199	1	main
-a	199	2	Local	0	3
-a	199	3	27	1
-a	198	3	27	5
+n	196	1	Call
+n	197	1	Name
+a	198	1	main
+a	198	2	Local	0	3
+a	198	3	27	1
+a	197	3	27	5
 n	1	scoping	Scoped
-a	200	1	digits
-a	200	1	floors
-a	200	1	halves
-a	200	1	main
+a	199	1	digits
+a	199	1	floors
+a	199	1	halves
+a	199	1	main
 a	1	capture	Captures

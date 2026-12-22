@@ -462,1563 +462,1554 @@ n	157	binding	Plain
 a	157	names	a
 n	157	statements	Return
 n	159	1	Call
-n	160	1	Member
-n	161	1	Name
-a	162	1	Math
-a	162	2	Global	1
-a	162	3	20	46
-a	161	2	sqrt
-a	161	3	20	50
+n	160	1	Name
+a	161	1	math_sqrt
+a	161	2	Global	26
+a	161	3	20	46
 n	160	2	Single
-n	163	1	Call
-n	164	1	Name
-a	165	1	vec3_dot
-a	165	2	Local	1	4
-a	165	3	20	56
-n	164	2	Single
-n	166	1	Name
-a	167	1	a
-a	167	2	Local	0	0
-a	167	3	20	65
-n	164	2	Single
-n	168	1	Name
-a	169	1	a
-a	169	2	Local	0	0
-a	169	3	20	68
-a	164	3	20	64
+n	162	1	Call
+n	163	1	Name
+a	164	1	vec3_dot
+a	164	2	Local	1	4
+a	164	3	20	56
+n	163	2	Single
+n	165	1	Name
+a	166	1	a
+a	166	2	Local	0	0
+a	166	3	20	65
+n	163	2	Single
+n	167	1	Name
+a	168	1	a
+a	168	2	Local	0	0
+a	168	3	20	68
+a	163	3	20	64
 a	160	3	20	55
 a	157	capture	CapturesNothing
 a	157	form	Ordinary
 a	157	at	20	1
 a	156	2	Local	0	6
 n	1	statements	FunctionDeclaration
-n	170	1	FunctionDefinition
-a	171	name	vec3_normalize
-a	171	parameters	a
-n	171	binding	Plain
-a	171	names	a
-a	171	names	n
-n	171	statements	Declare
-a	173	1	Const
-n	173	2	Declarator
-n	174	pattern	Leaf
-n	175	1	ToName
-a	176	1	n
-a	176	2	Local	0	1
-a	176	3	22	8
-n	174	init	Initialized
-n	177	1	Call
-n	178	1	Name
-a	179	1	vec3_length
-a	179	2	Local	1	6
-a	179	3	22	20
-n	178	2	Single
-n	180	1	Name
-a	181	1	a
-a	181	2	Local	0	0
-a	181	3	22	32
-a	178	3	22	31
-a	174	at	22	8
-n	171	statements	If
-n	182	1	Binary
-a	183	1	StrictEqual
-n	183	2	Name
-a	184	1	n
-a	184	2	Local	0	1
-a	184	3	23	6
-n	183	3	Number
-a	185	1	0000000000000000
-a	185	2	Integer
-a	183	4	23	8
-n	182	2	Return
-n	186	1	ObjectLit
-n	187	1	Field
-n	188	1	Property
-a	189	key	x
-n	189	value	Number
-a	190	1	0000000000000000
-a	190	2	Integer
-n	187	1	Field
-n	191	1	Property
-a	192	key	y
-n	192	value	Number
-a	193	1	0000000000000000
-a	193	2	Integer
-n	187	1	Field
-n	194	1	Property
-a	195	key	z
-n	195	value	Number
-a	196	1	0000000000000000
-a	196	2	Integer
-n	182	3	Empty
-n	171	statements	Return
-n	198	1	ObjectLit
-n	199	1	Field
-n	200	1	Property
-a	201	key	x
-n	201	value	Binary
-a	202	1	Divide
-n	202	2	Member
-n	203	1	Name
-a	204	1	a
-a	204	2	Local	0	0
-a	204	3	24	14
-a	203	2	x
-a	203	3	24	15
-n	202	3	Name
-a	205	1	n
-a	205	2	Local	0	1
-a	205	3	24	20
-a	202	4	24	18
-n	199	1	Field
-n	206	1	Property
-a	207	key	y
-n	207	value	Binary
-a	208	1	Divide
-n	208	2	Member
-n	209	1	Name
-a	210	1	a
-a	210	2	Local	0	0
-a	210	3	24	26
-a	209	2	y
-a	209	3	24	27
-n	208	3	Name
-a	211	1	n
-a	211	2	Local	0	1
-a	211	3	24	32
-a	208	4	24	30
-n	199	1	Field
-n	212	1	Property
-a	213	key	z
-n	213	value	Binary
-a	214	1	Divide
-n	214	2	Member
-n	215	1	Name
-a	216	1	a
-a	216	2	Local	0	0
-a	216	3	24	38
-a	215	2	z
-a	215	3	24	39
-n	214	3	Name
-a	217	1	n
-a	217	2	Local	0	1
-a	217	3	24	44
-a	214	4	24	42
-a	171	capture	CapturesNothing
-a	171	form	Ordinary
-a	171	at	21	1
-a	170	2	Local	0	7
+n	169	1	FunctionDefinition
+a	170	name	vec3_normalize
+a	170	parameters	a
+n	170	binding	Plain
+a	170	names	a
+a	170	names	n
+n	170	statements	Declare
+a	172	1	Const
+n	172	2	Declarator
+n	173	pattern	Leaf
+n	174	1	ToName
+a	175	1	n
+a	175	2	Local	0	1
+a	175	3	22	8
+n	173	init	Initialized
+n	176	1	Call
+n	177	1	Name
+a	178	1	vec3_length
+a	178	2	Local	1	6
+a	178	3	22	20
+n	177	2	Single
+n	179	1	Name
+a	180	1	a
+a	180	2	Local	0	0
+a	180	3	22	32
+a	177	3	22	31
+a	173	at	22	8
+n	170	statements	If
+n	181	1	Binary
+a	182	1	StrictEqual
+n	182	2	Name
+a	183	1	n
+a	183	2	Local	0	1
+a	183	3	23	6
+n	182	3	Number
+a	184	1	0000000000000000
+a	184	2	Integer
+a	182	4	23	8
+n	181	2	Return
+n	185	1	ObjectLit
+n	186	1	Field
+n	187	1	Property
+a	188	key	x
+n	188	value	Number
+a	189	1	0000000000000000
+a	189	2	Integer
+n	186	1	Field
+n	190	1	Property
+a	191	key	y
+n	191	value	Number
+a	192	1	0000000000000000
+a	192	2	Integer
+n	186	1	Field
+n	193	1	Property
+a	194	key	z
+n	194	value	Number
+a	195	1	0000000000000000
+a	195	2	Integer
+n	181	3	Empty
+n	170	statements	Return
+n	197	1	ObjectLit
+n	198	1	Field
+n	199	1	Property
+a	200	key	x
+n	200	value	Binary
+a	201	1	Divide
+n	201	2	Member
+n	202	1	Name
+a	203	1	a
+a	203	2	Local	0	0
+a	203	3	24	14
+a	202	2	x
+a	202	3	24	15
+n	201	3	Name
+a	204	1	n
+a	204	2	Local	0	1
+a	204	3	24	20
+a	201	4	24	18
+n	198	1	Field
+n	205	1	Property
+a	206	key	y
+n	206	value	Binary
+a	207	1	Divide
+n	207	2	Member
+n	208	1	Name
+a	209	1	a
+a	209	2	Local	0	0
+a	209	3	24	26
+a	208	2	y
+a	208	3	24	27
+n	207	3	Name
+a	210	1	n
+a	210	2	Local	0	1
+a	210	3	24	32
+a	207	4	24	30
+n	198	1	Field
+n	211	1	Property
+a	212	key	z
+n	212	value	Binary
+a	213	1	Divide
+n	213	2	Member
+n	214	1	Name
+a	215	1	a
+a	215	2	Local	0	0
+a	215	3	24	38
+a	214	2	z
+a	214	3	24	39
+n	213	3	Name
+a	216	1	n
+a	216	2	Local	0	1
+a	216	3	24	44
+a	213	4	24	42
+a	170	capture	CapturesNothing
+a	170	form	Ordinary
+a	170	at	21	1
+a	169	2	Local	0	7
 n	1	statements	FunctionDeclaration
-n	218	1	FunctionDefinition
-a	219	name	vec3_lerp
-a	219	parameters	a
-a	219	parameters	b
-a	219	parameters	s
-n	219	binding	Plain
-a	219	names	a
-a	219	names	b
-a	219	names	s
-n	219	statements	Return
-n	221	1	ObjectLit
-n	222	1	Field
-n	223	1	Property
-a	224	key	x
-n	224	value	Binary
-a	225	1	Add
-n	225	2	Member
-n	226	1	Name
-a	227	1	a
-a	227	2	Local	0	0
-a	227	3	27	14
-a	226	2	x
-a	226	3	27	15
-n	225	3	Binary
-a	228	1	Multiply
-n	228	2	Binary
-a	229	1	Subtract
-n	229	2	Member
-n	230	1	Name
-a	231	1	b
-a	231	2	Local	0	1
-a	231	3	27	21
-a	230	2	x
-a	230	3	27	22
-n	229	3	Member
-n	232	1	Name
-a	233	1	a
-a	233	2	Local	0	0
-a	233	3	27	27
-a	232	2	x
-a	232	3	27	28
-a	229	4	27	25
-n	228	3	Name
-a	234	1	s
-a	234	2	Local	0	2
-a	234	3	27	34
-a	228	4	27	32
-a	225	4	27	18
-n	222	1	Field
-n	235	1	Property
-a	236	key	y
-n	236	value	Binary
-a	237	1	Add
-n	237	2	Member
-n	238	1	Name
-a	239	1	a
-a	239	2	Local	0	0
-a	239	3	27	40
-a	238	2	y
-a	238	3	27	41
-n	237	3	Binary
-a	240	1	Multiply
-n	240	2	Binary
-a	241	1	Subtract
-n	241	2	Member
-n	242	1	Name
-a	243	1	b
-a	243	2	Local	0	1
-a	243	3	27	47
-a	242	2	y
-a	242	3	27	48
-n	241	3	Member
-n	244	1	Name
-a	245	1	a
-a	245	2	Local	0	0
-a	245	3	27	53
-a	244	2	y
-a	244	3	27	54
-a	241	4	27	51
-n	240	3	Name
-a	246	1	s
-a	246	2	Local	0	2
-a	246	3	27	60
-a	240	4	27	58
-a	237	4	27	44
-n	222	1	Field
-n	247	1	Property
-a	248	key	z
-n	248	value	Binary
-a	249	1	Add
-n	249	2	Member
-n	250	1	Name
-a	251	1	a
-a	251	2	Local	0	0
-a	251	3	27	66
-a	250	2	z
-a	250	3	27	67
-n	249	3	Binary
-a	252	1	Multiply
-n	252	2	Binary
-a	253	1	Subtract
-n	253	2	Member
-n	254	1	Name
-a	255	1	b
-a	255	2	Local	0	1
-a	255	3	27	73
-a	254	2	z
-a	254	3	27	74
-n	253	3	Member
-n	256	1	Name
-a	257	1	a
-a	257	2	Local	0	0
-a	257	3	27	79
-a	256	2	z
-a	256	3	27	80
-a	253	4	27	77
-n	252	3	Name
-a	258	1	s
-a	258	2	Local	0	2
-a	258	3	27	86
-a	252	4	27	84
-a	249	4	27	70
-a	219	capture	CapturesNothing
-a	219	form	Ordinary
-a	219	at	26	1
-a	218	2	Local	0	8
+n	217	1	FunctionDefinition
+a	218	name	vec3_lerp
+a	218	parameters	a
+a	218	parameters	b
+a	218	parameters	s
+n	218	binding	Plain
+a	218	names	a
+a	218	names	b
+a	218	names	s
+n	218	statements	Return
+n	220	1	ObjectLit
+n	221	1	Field
+n	222	1	Property
+a	223	key	x
+n	223	value	Binary
+a	224	1	Add
+n	224	2	Member
+n	225	1	Name
+a	226	1	a
+a	226	2	Local	0	0
+a	226	3	27	14
+a	225	2	x
+a	225	3	27	15
+n	224	3	Binary
+a	227	1	Multiply
+n	227	2	Binary
+a	228	1	Subtract
+n	228	2	Member
+n	229	1	Name
+a	230	1	b
+a	230	2	Local	0	1
+a	230	3	27	21
+a	229	2	x
+a	229	3	27	22
+n	228	3	Member
+n	231	1	Name
+a	232	1	a
+a	232	2	Local	0	0
+a	232	3	27	27
+a	231	2	x
+a	231	3	27	28
+a	228	4	27	25
+n	227	3	Name
+a	233	1	s
+a	233	2	Local	0	2
+a	233	3	27	34
+a	227	4	27	32
+a	224	4	27	18
+n	221	1	Field
+n	234	1	Property
+a	235	key	y
+n	235	value	Binary
+a	236	1	Add
+n	236	2	Member
+n	237	1	Name
+a	238	1	a
+a	238	2	Local	0	0
+a	238	3	27	40
+a	237	2	y
+a	237	3	27	41
+n	236	3	Binary
+a	239	1	Multiply
+n	239	2	Binary
+a	240	1	Subtract
+n	240	2	Member
+n	241	1	Name
+a	242	1	b
+a	242	2	Local	0	1
+a	242	3	27	47
+a	241	2	y
+a	241	3	27	48
+n	240	3	Member
+n	243	1	Name
+a	244	1	a
+a	244	2	Local	0	0
+a	244	3	27	53
+a	243	2	y
+a	243	3	27	54
+a	240	4	27	51
+n	239	3	Name
+a	245	1	s
+a	245	2	Local	0	2
+a	245	3	27	60
+a	239	4	27	58
+a	236	4	27	44
+n	221	1	Field
+n	246	1	Property
+a	247	key	z
+n	247	value	Binary
+a	248	1	Add
+n	248	2	Member
+n	249	1	Name
+a	250	1	a
+a	250	2	Local	0	0
+a	250	3	27	66
+a	249	2	z
+a	249	3	27	67
+n	248	3	Binary
+a	251	1	Multiply
+n	251	2	Binary
+a	252	1	Subtract
+n	252	2	Member
+n	253	1	Name
+a	254	1	b
+a	254	2	Local	0	1
+a	254	3	27	73
+a	253	2	z
+a	253	3	27	74
+n	252	3	Member
+n	255	1	Name
+a	256	1	a
+a	256	2	Local	0	0
+a	256	3	27	79
+a	255	2	z
+a	255	3	27	80
+a	252	4	27	77
+n	251	3	Name
+a	257	1	s
+a	257	2	Local	0	2
+a	257	3	27	86
+a	251	4	27	84
+a	248	4	27	70
+a	218	capture	CapturesNothing
+a	218	form	Ordinary
+a	218	at	26	1
+a	217	2	Local	0	8
 n	1	statements	FunctionDeclaration
-n	259	1	FunctionDefinition
-a	260	name	quat_identity
-n	260	binding	Plain
-n	260	statements	Return
-n	262	1	ObjectLit
-n	263	1	Field
-n	264	1	Property
-a	265	key	x
-n	265	value	Number
-a	266	1	0000000000000000
-a	266	2	Integer
-n	263	1	Field
-n	267	1	Property
-a	268	key	y
-n	268	value	Number
-a	269	1	0000000000000000
-a	269	2	Integer
-n	263	1	Field
-n	270	1	Property
-a	271	key	z
-n	271	value	Number
-a	272	1	0000000000000000
-a	272	2	Integer
-n	263	1	Field
-n	273	1	Property
-a	274	key	w
-n	274	value	Number
-a	275	1	3ff0000000000000
-a	275	2	Integer
-a	260	capture	CapturesNothing
-a	260	form	Ordinary
-a	260	at	32	1
-a	259	2	Local	0	9
+n	258	1	FunctionDefinition
+a	259	name	quat_identity
+n	259	binding	Plain
+n	259	statements	Return
+n	261	1	ObjectLit
+n	262	1	Field
+n	263	1	Property
+a	264	key	x
+n	264	value	Number
+a	265	1	0000000000000000
+a	265	2	Integer
+n	262	1	Field
+n	266	1	Property
+a	267	key	y
+n	267	value	Number
+a	268	1	0000000000000000
+a	268	2	Integer
+n	262	1	Field
+n	269	1	Property
+a	270	key	z
+n	270	value	Number
+a	271	1	0000000000000000
+a	271	2	Integer
+n	262	1	Field
+n	272	1	Property
+a	273	key	w
+n	273	value	Number
+a	274	1	3ff0000000000000
+a	274	2	Integer
+a	259	capture	CapturesNothing
+a	259	form	Ordinary
+a	259	at	32	1
+a	258	2	Local	0	9
 n	1	statements	FunctionDeclaration
-n	276	1	FunctionDefinition
-a	277	name	quat_from_axis_angle
-a	277	parameters	axis
-a	277	parameters	angle
-n	277	binding	Plain
-a	277	names	axis
-a	277	names	angle
-a	277	names	half
-a	277	names	s
-a	277	names	n
-n	277	statements	Declare
-a	279	1	Const
-n	279	2	Declarator
-n	280	pattern	Leaf
-n	281	1	ToName
-a	282	1	half
-a	282	2	Local	0	2
-a	282	3	34	8
-n	280	init	Initialized
-n	283	1	Binary
-a	284	1	Divide
-n	284	2	Name
-a	285	1	angle
-a	285	2	Local	0	1
-a	285	3	34	23
-n	284	3	Number
-a	286	1	4000000000000000
-a	286	2	Integer
-a	284	4	34	29
-a	280	at	34	8
-n	277	statements	Declare
-a	287	1	Const
-n	287	2	Declarator
-n	288	pattern	Leaf
-n	289	1	ToName
-a	290	1	s
-a	290	2	Local	0	3
-a	290	3	35	8
-n	288	init	Initialized
-n	291	1	Call
-n	292	1	Name
-a	293	1	math_sin
-a	293	2	Undeclared
-a	293	3	35	20
-n	292	2	Single
-n	294	1	Name
-a	295	1	half
-a	295	2	Local	0	2
-a	295	3	35	29
-a	292	3	35	28
-a	288	at	35	8
-n	277	statements	Declare
-a	296	1	Const
-n	296	2	Declarator
-n	297	pattern	Leaf
-n	298	1	ToName
-a	299	1	n
-a	299	2	Local	0	4
-a	299	3	36	8
-n	297	init	Initialized
-n	300	1	Call
-n	301	1	Name
-a	302	1	vec3_normalize
-a	302	2	Local	1	7
-a	302	3	36	16
-n	301	2	Single
-n	303	1	Name
-a	304	1	axis
-a	304	2	Local	0	0
-a	304	3	36	31
-a	301	3	36	30
-a	297	at	36	8
-n	277	statements	Return
-n	305	1	ObjectLit
-n	306	1	Field
-n	307	1	Property
-a	308	key	x
-n	308	value	Binary
-a	309	1	Multiply
-n	309	2	Member
-n	310	1	Name
-a	311	1	n
-a	311	2	Local	0	4
-a	311	3	37	14
-a	310	2	x
-a	310	3	37	15
-n	309	3	Name
-a	312	1	s
-a	312	2	Local	0	3
-a	312	3	37	20
-a	309	4	37	18
-n	306	1	Field
-n	313	1	Property
-a	314	key	y
-n	314	value	Binary
-a	315	1	Multiply
-n	315	2	Member
-n	316	1	Name
-a	317	1	n
-a	317	2	Local	0	4
-a	317	3	37	26
-a	316	2	y
-a	316	3	37	27
-n	315	3	Name
-a	318	1	s
-a	318	2	Local	0	3
-a	318	3	37	32
-a	315	4	37	30
-n	306	1	Field
-n	319	1	Property
-a	320	key	z
-n	320	value	Binary
-a	321	1	Multiply
-n	321	2	Member
-n	322	1	Name
-a	323	1	n
-a	323	2	Local	0	4
-a	323	3	37	38
-a	322	2	z
-a	322	3	37	39
-n	321	3	Name
-a	324	1	s
-a	324	2	Local	0	3
-a	324	3	37	44
-a	321	4	37	42
-n	306	1	Field
-n	325	1	Property
-a	326	key	w
-n	326	value	Call
-n	327	1	Name
-a	328	1	math_cos
-a	328	2	Undeclared
-a	328	3	37	50
-n	327	2	Single
-n	329	1	Name
-a	330	1	half
-a	330	2	Local	0	2
-a	330	3	37	59
-a	327	3	37	58
-a	277	capture	CapturesNothing
-a	277	form	Ordinary
-a	277	at	33	1
-a	276	2	Local	0	10
+n	275	1	FunctionDefinition
+a	276	name	quat_from_axis_angle
+a	276	parameters	axis
+a	276	parameters	angle
+n	276	binding	Plain
+a	276	names	axis
+a	276	names	angle
+a	276	names	half
+a	276	names	s
+a	276	names	n
+n	276	statements	Declare
+a	278	1	Const
+n	278	2	Declarator
+n	279	pattern	Leaf
+n	280	1	ToName
+a	281	1	half
+a	281	2	Local	0	2
+a	281	3	34	8
+n	279	init	Initialized
+n	282	1	Binary
+a	283	1	Divide
+n	283	2	Name
+a	284	1	angle
+a	284	2	Local	0	1
+a	284	3	34	23
+n	283	3	Number
+a	285	1	4000000000000000
+a	285	2	Integer
+a	283	4	34	29
+a	279	at	34	8
+n	276	statements	Declare
+a	286	1	Const
+n	286	2	Declarator
+n	287	pattern	Leaf
+n	288	1	ToName
+a	289	1	s
+a	289	2	Local	0	3
+a	289	3	35	8
+n	287	init	Initialized
+n	290	1	Call
+n	291	1	Name
+a	292	1	math_sin
+a	292	2	Undeclared
+a	292	3	35	20
+n	291	2	Single
+n	293	1	Name
+a	294	1	half
+a	294	2	Local	0	2
+a	294	3	35	29
+a	291	3	35	28
+a	287	at	35	8
+n	276	statements	Declare
+a	295	1	Const
+n	295	2	Declarator
+n	296	pattern	Leaf
+n	297	1	ToName
+a	298	1	n
+a	298	2	Local	0	4
+a	298	3	36	8
+n	296	init	Initialized
+n	299	1	Call
+n	300	1	Name
+a	301	1	vec3_normalize
+a	301	2	Local	1	7
+a	301	3	36	16
+n	300	2	Single
+n	302	1	Name
+a	303	1	axis
+a	303	2	Local	0	0
+a	303	3	36	31
+a	300	3	36	30
+a	296	at	36	8
+n	276	statements	Return
+n	304	1	ObjectLit
+n	305	1	Field
+n	306	1	Property
+a	307	key	x
+n	307	value	Binary
+a	308	1	Multiply
+n	308	2	Member
+n	309	1	Name
+a	310	1	n
+a	310	2	Local	0	4
+a	310	3	37	14
+a	309	2	x
+a	309	3	37	15
+n	308	3	Name
+a	311	1	s
+a	311	2	Local	0	3
+a	311	3	37	20
+a	308	4	37	18
+n	305	1	Field
+n	312	1	Property
+a	313	key	y
+n	313	value	Binary
+a	314	1	Multiply
+n	314	2	Member
+n	315	1	Name
+a	316	1	n
+a	316	2	Local	0	4
+a	316	3	37	26
+a	315	2	y
+a	315	3	37	27
+n	314	3	Name
+a	317	1	s
+a	317	2	Local	0	3
+a	317	3	37	32
+a	314	4	37	30
+n	305	1	Field
+n	318	1	Property
+a	319	key	z
+n	319	value	Binary
+a	320	1	Multiply
+n	320	2	Member
+n	321	1	Name
+a	322	1	n
+a	322	2	Local	0	4
+a	322	3	37	38
+a	321	2	z
+a	321	3	37	39
+n	320	3	Name
+a	323	1	s
+a	323	2	Local	0	3
+a	323	3	37	44
+a	320	4	37	42
+n	305	1	Field
+n	324	1	Property
+a	325	key	w
+n	325	value	Call
+n	326	1	Name
+a	327	1	math_cos
+a	327	2	Undeclared
+a	327	3	37	50
+n	326	2	Single
+n	328	1	Name
+a	329	1	half
+a	329	2	Local	0	2
+a	329	3	37	59
+a	326	3	37	58
+a	276	capture	CapturesNothing
+a	276	form	Ordinary
+a	276	at	33	1
+a	275	2	Local	0	10
 n	1	statements	FunctionDeclaration
-n	331	1	FunctionDefinition
-a	332	name	quat_from_yaw
-a	332	parameters	yaw
-n	332	binding	Plain
-a	332	names	yaw
-n	332	statements	Return
-n	334	1	Call
-n	335	1	Name
-a	336	1	quat_from_axis_angle
-a	336	2	Local	1	10
-a	336	3	39	52
-n	335	2	Single
-n	337	1	Call
-n	338	1	Name
-a	339	1	vec3
-a	339	2	Local	1	0
-a	339	3	39	73
-n	338	2	Single
-n	340	1	Number
-a	341	1	0000000000000000
-a	341	2	Integer
-n	338	2	Single
-n	342	1	Number
-a	343	1	3ff0000000000000
-a	343	2	Integer
-n	338	2	Single
-n	344	1	Number
-a	345	1	0000000000000000
-a	345	2	Integer
-a	338	3	39	77
-n	335	2	Single
-n	346	1	Name
-a	347	1	yaw
-a	347	2	Local	0	0
-a	347	3	39	88
-a	335	3	39	72
-a	332	capture	CapturesNothing
-a	332	form	Ordinary
-a	332	at	39	1
-a	331	2	Local	0	11
+n	330	1	FunctionDefinition
+a	331	name	quat_from_yaw
+a	331	parameters	yaw
+n	331	binding	Plain
+a	331	names	yaw
+n	331	statements	Return
+n	333	1	Call
+n	334	1	Name
+a	335	1	quat_from_axis_angle
+a	335	2	Local	1	10
+a	335	3	39	52
+n	334	2	Single
+n	336	1	Call
+n	337	1	Name
+a	338	1	vec3
+a	338	2	Local	1	0
+a	338	3	39	73
+n	337	2	Single
+n	339	1	Number
+a	340	1	0000000000000000
+a	340	2	Integer
+n	337	2	Single
+n	341	1	Number
+a	342	1	3ff0000000000000
+a	342	2	Integer
+n	337	2	Single
+n	343	1	Number
+a	344	1	0000000000000000
+a	344	2	Integer
+a	337	3	39	77
+n	334	2	Single
+n	345	1	Name
+a	346	1	yaw
+a	346	2	Local	0	0
+a	346	3	39	88
+a	334	3	39	72
+a	331	capture	CapturesNothing
+a	331	form	Ordinary
+a	331	at	39	1
+a	330	2	Local	0	11
 n	1	statements	FunctionDeclaration
-n	348	1	FunctionDefinition
-a	349	name	quat_mul
-a	349	parameters	a
-a	349	parameters	b
-n	349	binding	Plain
-a	349	names	a
-a	349	names	b
-n	349	statements	Return
-n	351	1	ObjectLit
-n	352	1	Field
-n	353	1	Property
-a	354	key	x
-n	354	value	Binary
-a	355	1	Subtract
+n	347	1	FunctionDefinition
+a	348	name	quat_mul
+a	348	parameters	a
+a	348	parameters	b
+n	348	binding	Plain
+a	348	names	a
+a	348	names	b
+n	348	statements	Return
+n	350	1	ObjectLit
+n	351	1	Field
+n	352	1	Property
+a	353	key	x
+n	353	value	Binary
+a	354	1	Subtract
+n	354	2	Binary
+a	355	1	Add
 n	355	2	Binary
 a	356	1	Add
 n	356	2	Binary
-a	357	1	Add
-n	357	2	Binary
-a	358	1	Multiply
-n	358	2	Member
-n	359	1	Name
-a	360	1	a
-a	360	2	Local	0	0
-a	360	3	42	6
-a	359	2	w
-a	359	3	42	7
-n	358	3	Member
-n	361	1	Name
-a	362	1	b
-a	362	2	Local	0	1
-a	362	3	42	12
-a	361	2	x
-a	361	3	42	13
-a	358	4	42	10
-n	357	3	Binary
-a	363	1	Multiply
-n	363	2	Member
-n	364	1	Name
-a	365	1	a
-a	365	2	Local	0	0
-a	365	3	42	18
-a	364	2	x
-a	364	3	42	19
-n	363	3	Member
-n	366	1	Name
-a	367	1	b
-a	367	2	Local	0	1
-a	367	3	42	24
-a	366	2	w
-a	366	3	42	25
-a	363	4	42	22
-a	357	4	42	16
+a	357	1	Multiply
+n	357	2	Member
+n	358	1	Name
+a	359	1	a
+a	359	2	Local	0	0
+a	359	3	42	6
+a	358	2	w
+a	358	3	42	7
+n	357	3	Member
+n	360	1	Name
+a	361	1	b
+a	361	2	Local	0	1
+a	361	3	42	12
+a	360	2	x
+a	360	3	42	13
+a	357	4	42	10
 n	356	3	Binary
-a	368	1	Multiply
-n	368	2	Member
-n	369	1	Name
-a	370	1	a
-a	370	2	Local	0	0
-a	370	3	42	30
-a	369	2	y
-a	369	3	42	31
-n	368	3	Member
-n	371	1	Name
-a	372	1	b
-a	372	2	Local	0	1
-a	372	3	42	36
-a	371	2	z
-a	371	3	42	37
-a	368	4	42	34
-a	356	4	42	28
+a	362	1	Multiply
+n	362	2	Member
+n	363	1	Name
+a	364	1	a
+a	364	2	Local	0	0
+a	364	3	42	18
+a	363	2	x
+a	363	3	42	19
+n	362	3	Member
+n	365	1	Name
+a	366	1	b
+a	366	2	Local	0	1
+a	366	3	42	24
+a	365	2	w
+a	365	3	42	25
+a	362	4	42	22
+a	356	4	42	16
 n	355	3	Binary
-a	373	1	Multiply
-n	373	2	Member
-n	374	1	Name
-a	375	1	a
-a	375	2	Local	0	0
-a	375	3	42	42
-a	374	2	z
-a	374	3	42	43
-n	373	3	Member
-n	376	1	Name
-a	377	1	b
-a	377	2	Local	0	1
-a	377	3	42	48
-a	376	2	y
-a	376	3	42	49
-a	373	4	42	46
-a	355	4	42	40
-n	352	1	Field
-n	378	1	Property
-a	379	key	y
-n	379	value	Binary
+a	367	1	Multiply
+n	367	2	Member
+n	368	1	Name
+a	369	1	a
+a	369	2	Local	0	0
+a	369	3	42	30
+a	368	2	y
+a	368	3	42	31
+n	367	3	Member
+n	370	1	Name
+a	371	1	b
+a	371	2	Local	0	1
+a	371	3	42	36
+a	370	2	z
+a	370	3	42	37
+a	367	4	42	34
+a	355	4	42	28
+n	354	3	Binary
+a	372	1	Multiply
+n	372	2	Member
+n	373	1	Name
+a	374	1	a
+a	374	2	Local	0	0
+a	374	3	42	42
+a	373	2	z
+a	373	3	42	43
+n	372	3	Member
+n	375	1	Name
+a	376	1	b
+a	376	2	Local	0	1
+a	376	3	42	48
+a	375	2	y
+a	375	3	42	49
+a	372	4	42	46
+a	354	4	42	40
+n	351	1	Field
+n	377	1	Property
+a	378	key	y
+n	378	value	Binary
+a	379	1	Add
+n	379	2	Binary
 a	380	1	Add
 n	380	2	Binary
-a	381	1	Add
+a	381	1	Subtract
 n	381	2	Binary
-a	382	1	Subtract
-n	382	2	Binary
-a	383	1	Multiply
-n	383	2	Member
-n	384	1	Name
-a	385	1	a
-a	385	2	Local	0	0
-a	385	3	43	6
-a	384	2	w
-a	384	3	43	7
-n	383	3	Member
-n	386	1	Name
-a	387	1	b
-a	387	2	Local	0	1
-a	387	3	43	12
-a	386	2	y
-a	386	3	43	13
-a	383	4	43	10
-n	382	3	Binary
-a	388	1	Multiply
-n	388	2	Member
-n	389	1	Name
-a	390	1	a
-a	390	2	Local	0	0
-a	390	3	43	18
-a	389	2	x
-a	389	3	43	19
-n	388	3	Member
-n	391	1	Name
-a	392	1	b
-a	392	2	Local	0	1
-a	392	3	43	24
-a	391	2	z
-a	391	3	43	25
-a	388	4	43	22
-a	382	4	43	16
+a	382	1	Multiply
+n	382	2	Member
+n	383	1	Name
+a	384	1	a
+a	384	2	Local	0	0
+a	384	3	43	6
+a	383	2	w
+a	383	3	43	7
+n	382	3	Member
+n	385	1	Name
+a	386	1	b
+a	386	2	Local	0	1
+a	386	3	43	12
+a	385	2	y
+a	385	3	43	13
+a	382	4	43	10
 n	381	3	Binary
-a	393	1	Multiply
-n	393	2	Member
-n	394	1	Name
-a	395	1	a
-a	395	2	Local	0	0
-a	395	3	43	30
-a	394	2	y
-a	394	3	43	31
-n	393	3	Member
-n	396	1	Name
-a	397	1	b
-a	397	2	Local	0	1
-a	397	3	43	36
-a	396	2	w
-a	396	3	43	37
-a	393	4	43	34
-a	381	4	43	28
+a	387	1	Multiply
+n	387	2	Member
+n	388	1	Name
+a	389	1	a
+a	389	2	Local	0	0
+a	389	3	43	18
+a	388	2	x
+a	388	3	43	19
+n	387	3	Member
+n	390	1	Name
+a	391	1	b
+a	391	2	Local	0	1
+a	391	3	43	24
+a	390	2	z
+a	390	3	43	25
+a	387	4	43	22
+a	381	4	43	16
 n	380	3	Binary
-a	398	1	Multiply
-n	398	2	Member
-n	399	1	Name
-a	400	1	a
-a	400	2	Local	0	0
-a	400	3	43	42
-a	399	2	z
-a	399	3	43	43
-n	398	3	Member
-n	401	1	Name
-a	402	1	b
-a	402	2	Local	0	1
-a	402	3	43	48
-a	401	2	x
-a	401	3	43	49
-a	398	4	43	46
-a	380	4	43	40
-n	352	1	Field
-n	403	1	Property
-a	404	key	z
-n	404	value	Binary
-a	405	1	Add
+a	392	1	Multiply
+n	392	2	Member
+n	393	1	Name
+a	394	1	a
+a	394	2	Local	0	0
+a	394	3	43	30
+a	393	2	y
+a	393	3	43	31
+n	392	3	Member
+n	395	1	Name
+a	396	1	b
+a	396	2	Local	0	1
+a	396	3	43	36
+a	395	2	w
+a	395	3	43	37
+a	392	4	43	34
+a	380	4	43	28
+n	379	3	Binary
+a	397	1	Multiply
+n	397	2	Member
+n	398	1	Name
+a	399	1	a
+a	399	2	Local	0	0
+a	399	3	43	42
+a	398	2	z
+a	398	3	43	43
+n	397	3	Member
+n	400	1	Name
+a	401	1	b
+a	401	2	Local	0	1
+a	401	3	43	48
+a	400	2	x
+a	400	3	43	49
+a	397	4	43	46
+a	379	4	43	40
+n	351	1	Field
+n	402	1	Property
+a	403	key	z
+n	403	value	Binary
+a	404	1	Add
+n	404	2	Binary
+a	405	1	Subtract
 n	405	2	Binary
-a	406	1	Subtract
+a	406	1	Add
 n	406	2	Binary
-a	407	1	Add
-n	407	2	Binary
-a	408	1	Multiply
-n	408	2	Member
-n	409	1	Name
-a	410	1	a
-a	410	2	Local	0	0
-a	410	3	44	6
-a	409	2	w
-a	409	3	44	7
-n	408	3	Member
-n	411	1	Name
-a	412	1	b
-a	412	2	Local	0	1
-a	412	3	44	12
-a	411	2	z
-a	411	3	44	13
-a	408	4	44	10
-n	407	3	Binary
-a	413	1	Multiply
-n	413	2	Member
-n	414	1	Name
-a	415	1	a
-a	415	2	Local	0	0
-a	415	3	44	18
-a	414	2	x
-a	414	3	44	19
-n	413	3	Member
-n	416	1	Name
-a	417	1	b
-a	417	2	Local	0	1
-a	417	3	44	24
-a	416	2	y
-a	416	3	44	25
-a	413	4	44	22
-a	407	4	44	16
+a	407	1	Multiply
+n	407	2	Member
+n	408	1	Name
+a	409	1	a
+a	409	2	Local	0	0
+a	409	3	44	6
+a	408	2	w
+a	408	3	44	7
+n	407	3	Member
+n	410	1	Name
+a	411	1	b
+a	411	2	Local	0	1
+a	411	3	44	12
+a	410	2	z
+a	410	3	44	13
+a	407	4	44	10
 n	406	3	Binary
-a	418	1	Multiply
-n	418	2	Member
-n	419	1	Name
-a	420	1	a
-a	420	2	Local	0	0
-a	420	3	44	30
-a	419	2	y
-a	419	3	44	31
-n	418	3	Member
-n	421	1	Name
-a	422	1	b
-a	422	2	Local	0	1
-a	422	3	44	36
-a	421	2	x
-a	421	3	44	37
-a	418	4	44	34
-a	406	4	44	28
+a	412	1	Multiply
+n	412	2	Member
+n	413	1	Name
+a	414	1	a
+a	414	2	Local	0	0
+a	414	3	44	18
+a	413	2	x
+a	413	3	44	19
+n	412	3	Member
+n	415	1	Name
+a	416	1	b
+a	416	2	Local	0	1
+a	416	3	44	24
+a	415	2	y
+a	415	3	44	25
+a	412	4	44	22
+a	406	4	44	16
 n	405	3	Binary
-a	423	1	Multiply
-n	423	2	Member
-n	424	1	Name
-a	425	1	a
-a	425	2	Local	0	0
-a	425	3	44	42
-a	424	2	z
-a	424	3	44	43
-n	423	3	Member
-n	426	1	Name
-a	427	1	b
-a	427	2	Local	0	1
-a	427	3	44	48
-a	426	2	w
-a	426	3	44	49
-a	423	4	44	46
-a	405	4	44	40
-n	352	1	Field
-n	428	1	Property
-a	429	key	w
-n	429	value	Binary
+a	417	1	Multiply
+n	417	2	Member
+n	418	1	Name
+a	419	1	a
+a	419	2	Local	0	0
+a	419	3	44	30
+a	418	2	y
+a	418	3	44	31
+n	417	3	Member
+n	420	1	Name
+a	421	1	b
+a	421	2	Local	0	1
+a	421	3	44	36
+a	420	2	x
+a	420	3	44	37
+a	417	4	44	34
+a	405	4	44	28
+n	404	3	Binary
+a	422	1	Multiply
+n	422	2	Member
+n	423	1	Name
+a	424	1	a
+a	424	2	Local	0	0
+a	424	3	44	42
+a	423	2	z
+a	423	3	44	43
+n	422	3	Member
+n	425	1	Name
+a	426	1	b
+a	426	2	Local	0	1
+a	426	3	44	48
+a	425	2	w
+a	425	3	44	49
+a	422	4	44	46
+a	404	4	44	40
+n	351	1	Field
+n	427	1	Property
+a	428	key	w
+n	428	value	Binary
+a	429	1	Subtract
+n	429	2	Binary
 a	430	1	Subtract
 n	430	2	Binary
 a	431	1	Subtract
 n	431	2	Binary
-a	432	1	Subtract
-n	432	2	Binary
-a	433	1	Multiply
-n	433	2	Member
-n	434	1	Name
-a	435	1	a
-a	435	2	Local	0	0
-a	435	3	45	6
-a	434	2	w
-a	434	3	45	7
-n	433	3	Member
-n	436	1	Name
-a	437	1	b
-a	437	2	Local	0	1
-a	437	3	45	12
-a	436	2	w
-a	436	3	45	13
-a	433	4	45	10
-n	432	3	Binary
-a	438	1	Multiply
-n	438	2	Member
-n	439	1	Name
-a	440	1	a
-a	440	2	Local	0	0
-a	440	3	45	18
-a	439	2	x
-a	439	3	45	19
-n	438	3	Member
-n	441	1	Name
-a	442	1	b
-a	442	2	Local	0	1
-a	442	3	45	24
-a	441	2	x
-a	441	3	45	25
-a	438	4	45	22
-a	432	4	45	16
+a	432	1	Multiply
+n	432	2	Member
+n	433	1	Name
+a	434	1	a
+a	434	2	Local	0	0
+a	434	3	45	6
+a	433	2	w
+a	433	3	45	7
+n	432	3	Member
+n	435	1	Name
+a	436	1	b
+a	436	2	Local	0	1
+a	436	3	45	12
+a	435	2	w
+a	435	3	45	13
+a	432	4	45	10
 n	431	3	Binary
-a	443	1	Multiply
-n	443	2	Member
-n	444	1	Name
-a	445	1	a
-a	445	2	Local	0	0
-a	445	3	45	30
-a	444	2	y
-a	444	3	45	31
-n	443	3	Member
-n	446	1	Name
-a	447	1	b
-a	447	2	Local	0	1
-a	447	3	45	36
-a	446	2	y
-a	446	3	45	37
-a	443	4	45	34
-a	431	4	45	28
+a	437	1	Multiply
+n	437	2	Member
+n	438	1	Name
+a	439	1	a
+a	439	2	Local	0	0
+a	439	3	45	18
+a	438	2	x
+a	438	3	45	19
+n	437	3	Member
+n	440	1	Name
+a	441	1	b
+a	441	2	Local	0	1
+a	441	3	45	24
+a	440	2	x
+a	440	3	45	25
+a	437	4	45	22
+a	431	4	45	16
 n	430	3	Binary
-a	448	1	Multiply
-n	448	2	Member
-n	449	1	Name
-a	450	1	a
-a	450	2	Local	0	0
-a	450	3	45	42
-a	449	2	z
-a	449	3	45	43
-n	448	3	Member
-n	451	1	Name
-a	452	1	b
-a	452	2	Local	0	1
-a	452	3	45	48
-a	451	2	z
-a	451	3	45	49
-a	448	4	45	46
-a	430	4	45	40
-a	349	capture	CapturesNothing
-a	349	form	Ordinary
-a	349	at	40	1
-a	348	2	Local	0	12
+a	442	1	Multiply
+n	442	2	Member
+n	443	1	Name
+a	444	1	a
+a	444	2	Local	0	0
+a	444	3	45	30
+a	443	2	y
+a	443	3	45	31
+n	442	3	Member
+n	445	1	Name
+a	446	1	b
+a	446	2	Local	0	1
+a	446	3	45	36
+a	445	2	y
+a	445	3	45	37
+a	442	4	45	34
+a	430	4	45	28
+n	429	3	Binary
+a	447	1	Multiply
+n	447	2	Member
+n	448	1	Name
+a	449	1	a
+a	449	2	Local	0	0
+a	449	3	45	42
+a	448	2	z
+a	448	3	45	43
+n	447	3	Member
+n	450	1	Name
+a	451	1	b
+a	451	2	Local	0	1
+a	451	3	45	48
+a	450	2	z
+a	450	3	45	49
+a	447	4	45	46
+a	429	4	45	40
+a	348	capture	CapturesNothing
+a	348	form	Ordinary
+a	348	at	40	1
+a	347	2	Local	0	12
 n	1	statements	FunctionDeclaration
-n	453	1	FunctionDefinition
-a	454	name	quat_conjugate
-a	454	parameters	q
-n	454	binding	Plain
-a	454	names	q
-n	454	statements	Return
-n	456	1	ObjectLit
-n	457	1	Field
-n	458	1	Property
-a	459	key	x
-n	459	value	Unary
-a	460	1	Negate
-n	460	2	Member
-n	461	1	Name
-a	462	1	q
-a	462	2	Local	0	0
-a	462	3	48	55
-a	461	2	x
-a	461	3	48	56
-a	460	3	48	54
-n	457	1	Field
-n	463	1	Property
-a	464	key	y
-n	464	value	Unary
-a	465	1	Negate
-n	465	2	Member
-n	466	1	Name
-a	467	1	q
-a	467	2	Local	0	0
-a	467	3	48	64
-a	466	2	y
-a	466	3	48	65
-a	465	3	48	63
-n	457	1	Field
-n	468	1	Property
-a	469	key	z
-n	469	value	Unary
-a	470	1	Negate
-n	470	2	Member
-n	471	1	Name
-a	472	1	q
-a	472	2	Local	0	0
-a	472	3	48	73
-a	471	2	z
-a	471	3	48	74
-a	470	3	48	72
-n	457	1	Field
-n	473	1	Property
-a	474	key	w
-n	474	value	Member
-n	475	1	Name
-a	476	1	q
-a	476	2	Local	0	0
-a	476	3	48	81
-a	475	2	w
-a	475	3	48	82
-a	454	capture	CapturesNothing
-a	454	form	Ordinary
-a	454	at	48	1
-a	453	2	Local	0	13
+n	452	1	FunctionDefinition
+a	453	name	quat_conjugate
+a	453	parameters	q
+n	453	binding	Plain
+a	453	names	q
+n	453	statements	Return
+n	455	1	ObjectLit
+n	456	1	Field
+n	457	1	Property
+a	458	key	x
+n	458	value	Unary
+a	459	1	Negate
+n	459	2	Member
+n	460	1	Name
+a	461	1	q
+a	461	2	Local	0	0
+a	461	3	48	55
+a	460	2	x
+a	460	3	48	56
+a	459	3	48	54
+n	456	1	Field
+n	462	1	Property
+a	463	key	y
+n	463	value	Unary
+a	464	1	Negate
+n	464	2	Member
+n	465	1	Name
+a	466	1	q
+a	466	2	Local	0	0
+a	466	3	48	64
+a	465	2	y
+a	465	3	48	65
+a	464	3	48	63
+n	456	1	Field
+n	467	1	Property
+a	468	key	z
+n	468	value	Unary
+a	469	1	Negate
+n	469	2	Member
+n	470	1	Name
+a	471	1	q
+a	471	2	Local	0	0
+a	471	3	48	73
+a	470	2	z
+a	470	3	48	74
+a	469	3	48	72
+n	456	1	Field
+n	472	1	Property
+a	473	key	w
+n	473	value	Member
+n	474	1	Name
+a	475	1	q
+a	475	2	Local	0	0
+a	475	3	48	81
+a	474	2	w
+a	474	3	48	82
+a	453	capture	CapturesNothing
+a	453	form	Ordinary
+a	453	at	48	1
+a	452	2	Local	0	13
 n	1	statements	FunctionDeclaration
-n	477	1	FunctionDefinition
-a	478	name	quat_between
-a	478	parameters	a
-a	478	parameters	b
-n	478	binding	Plain
-a	478	names	a
-a	478	names	b
-a	478	names	w
-a	478	names	c
-a	478	names	n
-n	478	statements	Declare
-a	480	1	Const
-n	480	2	Declarator
-n	481	pattern	Leaf
-n	482	1	ToName
-a	483	1	w
-a	483	2	Local	0	2
-a	483	3	50	8
-n	481	init	Initialized
-n	484	1	Binary
-a	485	1	Add
-n	485	2	Number
-a	486	1	3ff0000000000000
-a	486	2	Integer
-n	485	3	Call
-n	487	1	Name
-a	488	1	vec3_dot
-a	488	2	Local	1	4
-a	488	3	50	24
-n	487	2	Single
-n	489	1	Name
-a	490	1	a
-a	490	2	Local	0	0
-a	490	3	50	33
-n	487	2	Single
-n	491	1	Name
-a	492	1	b
-a	492	2	Local	0	1
-a	492	3	50	36
-a	487	3	50	32
-a	485	4	50	22
-a	481	at	50	8
-n	478	statements	If
-n	493	1	Binary
-a	494	1	Less
-n	494	2	Name
-a	495	1	w
-a	495	2	Local	0	2
-a	495	3	51	6
-n	494	3	Number
-a	496	1	3eb0c6f7a0b5ed8d
-a	496	2	Decimal
-a	494	4	51	8
-n	493	2	BlockStatement
-n	497	1	Block
-n	498	statements	Declare
-a	499	1	Const
-n	499	2	Declarator
-n	500	pattern	Leaf
-n	501	1	ToName
-a	502	1	side
-a	502	2	Local	0	0
-a	502	3	52	9
-n	500	init	Initialized
-n	503	1	Conditional
-n	504	1	Binary
-a	505	1	Less
-n	505	2	Call
-n	506	1	Member
-n	507	1	Name
-a	508	1	Math
-a	508	2	Global	1
-a	508	3	52	20
-a	507	2	abs
-a	507	3	52	24
-n	506	2	Single
-n	509	1	Member
-n	510	1	Name
-a	511	1	a
-a	511	2	Local	1	0
-a	511	3	52	29
-a	510	2	x
-a	510	3	52	30
-a	506	3	52	28
-n	505	3	Number
-a	512	1	3feccccccccccccd
-a	512	2	Decimal
-a	505	4	52	34
+n	476	1	FunctionDefinition
+a	477	name	quat_between
+a	477	parameters	a
+a	477	parameters	b
+n	477	binding	Plain
+a	477	names	a
+a	477	names	b
+a	477	names	w
+a	477	names	c
+a	477	names	n
+n	477	statements	Declare
+a	479	1	Const
+n	479	2	Declarator
+n	480	pattern	Leaf
+n	481	1	ToName
+a	482	1	w
+a	482	2	Local	0	2
+a	482	3	50	8
+n	480	init	Initialized
+n	483	1	Binary
+a	484	1	Add
+n	484	2	Number
+a	485	1	3ff0000000000000
+a	485	2	Integer
+n	484	3	Call
+n	486	1	Name
+a	487	1	vec3_dot
+a	487	2	Local	1	4
+a	487	3	50	24
+n	486	2	Single
+n	488	1	Name
+a	489	1	a
+a	489	2	Local	0	0
+a	489	3	50	33
+n	486	2	Single
+n	490	1	Name
+a	491	1	b
+a	491	2	Local	0	1
+a	491	3	50	36
+a	486	3	50	32
+a	484	4	50	22
+a	480	at	50	8
+n	477	statements	If
+n	492	1	Binary
+a	493	1	Less
+n	493	2	Name
+a	494	1	w
+a	494	2	Local	0	2
+a	494	3	51	6
+n	493	3	Number
+a	495	1	3eb0c6f7a0b5ed8d
+a	495	2	Decimal
+a	493	4	51	8
+n	492	2	BlockStatement
+n	496	1	Block
+n	497	statements	Declare
+a	498	1	Const
+n	498	2	Declarator
+n	499	pattern	Leaf
+n	500	1	ToName
+a	501	1	side
+a	501	2	Local	0	0
+a	501	3	52	9
+n	499	init	Initialized
+n	502	1	Conditional
+n	503	1	Binary
+a	504	1	Less
 n	504	2	Call
-n	513	1	Name
-a	514	1	vec3
-a	514	2	Local	2	0
-a	514	3	52	42
-n	513	2	Single
+n	505	1	Name
+a	506	1	math_abs
+a	506	2	Global	24
+a	506	3	52	20
+n	505	2	Single
+n	507	1	Member
+n	508	1	Name
+a	509	1	a
+a	509	2	Local	1	0
+a	509	3	52	29
+a	508	2	x
+a	508	3	52	30
+a	505	3	52	28
+n	504	3	Number
+a	510	1	3feccccccccccccd
+a	510	2	Decimal
+a	504	4	52	34
+n	503	2	Call
+n	511	1	Name
+a	512	1	vec3
+a	512	2	Local	2	0
+a	512	3	52	42
+n	511	2	Single
+n	513	1	Number
+a	514	1	3ff0000000000000
+a	514	2	Integer
+n	511	2	Single
 n	515	1	Number
-a	516	1	3ff0000000000000
+a	516	1	0000000000000000
 a	516	2	Integer
-n	513	2	Single
+n	511	2	Single
 n	517	1	Number
 a	518	1	0000000000000000
 a	518	2	Integer
-n	513	2	Single
-n	519	1	Number
-a	520	1	0000000000000000
-a	520	2	Integer
-a	513	3	52	46
-n	504	3	Call
-n	521	1	Name
-a	522	1	vec3
-a	522	2	Local	2	0
-a	522	3	52	58
-n	521	2	Single
+a	511	3	52	46
+n	503	3	Call
+n	519	1	Name
+a	520	1	vec3
+a	520	2	Local	2	0
+a	520	3	52	58
+n	519	2	Single
+n	521	1	Number
+a	522	1	0000000000000000
+a	522	2	Integer
+n	519	2	Single
 n	523	1	Number
 a	524	1	0000000000000000
 a	524	2	Integer
-n	521	2	Single
+n	519	2	Single
 n	525	1	Number
-a	526	1	0000000000000000
+a	526	1	3ff0000000000000
 a	526	2	Integer
-n	521	2	Single
-n	527	1	Number
-a	528	1	3ff0000000000000
-a	528	2	Integer
-a	521	3	52	62
-a	500	at	52	9
-n	498	statements	Declare
-a	529	1	Const
-n	529	2	Declarator
-n	530	pattern	Leaf
-n	531	1	ToName
-a	532	1	axis
-a	532	2	Local	0	1
-a	532	3	53	9
-n	530	init	Initialized
-n	533	1	Call
-n	534	1	Name
-a	535	1	vec3_normalize
-a	535	2	Local	2	7
-a	535	3	53	20
-n	534	2	Single
-n	536	1	Call
+a	519	3	52	62
+a	499	at	52	9
+n	497	statements	Declare
+a	527	1	Const
+n	527	2	Declarator
+n	528	pattern	Leaf
+n	529	1	ToName
+a	530	1	axis
+a	530	2	Local	0	1
+a	530	3	53	9
+n	528	init	Initialized
+n	531	1	Call
+n	532	1	Name
+a	533	1	vec3_normalize
+a	533	2	Local	2	7
+a	533	3	53	20
+n	532	2	Single
+n	534	1	Call
+n	535	1	Name
+a	536	1	vec3_cross
+a	536	2	Local	2	5
+a	536	3	53	35
+n	535	2	Single
 n	537	1	Name
-a	538	1	vec3_cross
-a	538	2	Local	2	5
-a	538	3	53	35
-n	537	2	Single
+a	538	1	a
+a	538	2	Local	1	0
+a	538	3	53	46
+n	535	2	Single
 n	539	1	Name
-a	540	1	a
-a	540	2	Local	1	0
-a	540	3	53	46
-n	537	2	Single
-n	541	1	Name
-a	542	1	side
-a	542	2	Local	0	0
-a	542	3	53	49
-a	537	3	53	45
-a	534	3	53	34
-a	530	at	53	9
-n	498	statements	Return
-n	543	1	ObjectLit
-n	544	1	Field
-n	545	1	Property
-a	546	key	x
-n	546	value	Member
-n	547	1	Name
-a	548	1	axis
-a	548	2	Local	0	1
-a	548	3	54	15
-a	547	2	x
-a	547	3	54	19
-n	544	1	Field
-n	549	1	Property
-a	550	key	y
-n	550	value	Member
-n	551	1	Name
-a	552	1	axis
-a	552	2	Local	0	1
-a	552	3	54	26
-a	551	2	y
-a	551	3	54	30
-n	544	1	Field
-n	553	1	Property
-a	554	key	z
-n	554	value	Member
-n	555	1	Name
-a	556	1	axis
-a	556	2	Local	0	1
-a	556	3	54	37
-a	555	2	z
-a	555	3	54	41
-n	544	1	Field
-n	557	1	Property
-a	558	key	w
-n	558	value	Number
-a	559	1	0000000000000000
-a	559	2	Integer
-n	498	scoping	Scoped
-a	560	1	side
-a	560	1	axis
-a	498	capture	CapturesNothing
-n	493	3	Empty
-n	478	statements	Declare
-a	562	1	Const
-n	562	2	Declarator
-n	563	pattern	Leaf
-n	564	1	ToName
-a	565	1	c
-a	565	2	Local	0	3
-a	565	3	56	8
-n	563	init	Initialized
-n	566	1	Call
+a	540	1	side
+a	540	2	Local	0	0
+a	540	3	53	49
+a	535	3	53	45
+a	532	3	53	34
+a	528	at	53	9
+n	497	statements	Return
+n	541	1	ObjectLit
+n	542	1	Field
+n	543	1	Property
+a	544	key	x
+n	544	value	Member
+n	545	1	Name
+a	546	1	axis
+a	546	2	Local	0	1
+a	546	3	54	15
+a	545	2	x
+a	545	3	54	19
+n	542	1	Field
+n	547	1	Property
+a	548	key	y
+n	548	value	Member
+n	549	1	Name
+a	550	1	axis
+a	550	2	Local	0	1
+a	550	3	54	26
+a	549	2	y
+a	549	3	54	30
+n	542	1	Field
+n	551	1	Property
+a	552	key	z
+n	552	value	Member
+n	553	1	Name
+a	554	1	axis
+a	554	2	Local	0	1
+a	554	3	54	37
+a	553	2	z
+a	553	3	54	41
+n	542	1	Field
+n	555	1	Property
+a	556	key	w
+n	556	value	Number
+a	557	1	0000000000000000
+a	557	2	Integer
+n	497	scoping	Scoped
+a	558	1	side
+a	558	1	axis
+a	497	capture	CapturesNothing
+n	492	3	Empty
+n	477	statements	Declare
+a	560	1	Const
+n	560	2	Declarator
+n	561	pattern	Leaf
+n	562	1	ToName
+a	563	1	c
+a	563	2	Local	0	3
+a	563	3	56	8
+n	561	init	Initialized
+n	564	1	Call
+n	565	1	Name
+a	566	1	vec3_cross
+a	566	2	Local	1	5
+a	566	3	56	16
+n	565	2	Single
 n	567	1	Name
-a	568	1	vec3_cross
-a	568	2	Local	1	5
-a	568	3	56	16
-n	567	2	Single
+a	568	1	a
+a	568	2	Local	0	0
+a	568	3	56	27
+n	565	2	Single
 n	569	1	Name
-a	570	1	a
-a	570	2	Local	0	0
-a	570	3	56	27
-n	567	2	Single
-n	571	1	Name
-a	572	1	b
-a	572	2	Local	0	1
-a	572	3	56	30
-a	567	3	56	26
-a	563	at	56	8
-n	478	statements	Declare
-a	573	1	Const
-n	573	2	Declarator
-n	574	pattern	Leaf
-n	575	1	ToName
-a	576	1	n
-a	576	2	Local	0	4
-a	576	3	57	8
-n	574	init	Initialized
-n	577	1	Call
-n	578	1	Member
-n	579	1	Name
-a	580	1	Math
-a	580	2	Global	1
-a	580	3	57	20
-a	579	2	sqrt
-a	579	3	57	24
-n	578	2	Single
-n	581	1	Binary
-a	582	1	Add
-n	582	2	Binary
-a	583	1	Add
-n	583	2	Binary
-a	584	1	Add
-n	584	2	Binary
-a	585	1	Multiply
-n	585	2	Member
-n	586	1	Name
-a	587	1	c
-a	587	2	Local	0	3
-a	587	3	57	30
-a	586	2	x
-a	586	3	57	31
-n	585	3	Member
+a	570	1	b
+a	570	2	Local	0	1
+a	570	3	56	30
+a	565	3	56	26
+a	561	at	56	8
+n	477	statements	Declare
+a	571	1	Const
+n	571	2	Declarator
+n	572	pattern	Leaf
+n	573	1	ToName
+a	574	1	n
+a	574	2	Local	0	4
+a	574	3	57	8
+n	572	init	Initialized
+n	575	1	Call
+n	576	1	Name
+a	577	1	math_sqrt
+a	577	2	Global	26
+a	577	3	57	20
+n	576	2	Single
+n	578	1	Binary
+a	579	1	Add
+n	579	2	Binary
+a	580	1	Add
+n	580	2	Binary
+a	581	1	Add
+n	581	2	Binary
+a	582	1	Multiply
+n	582	2	Member
+n	583	1	Name
+a	584	1	c
+a	584	2	Local	0	3
+a	584	3	57	30
+a	583	2	x
+a	583	3	57	31
+n	582	3	Member
+n	585	1	Name
+a	586	1	c
+a	586	2	Local	0	3
+a	586	3	57	36
+a	585	2	x
+a	585	3	57	37
+a	582	4	57	34
+n	581	3	Binary
+a	587	1	Multiply
+n	587	2	Member
 n	588	1	Name
 a	589	1	c
 a	589	2	Local	0	3
-a	589	3	57	36
-a	588	2	x
-a	588	3	57	37
-a	585	4	57	34
-n	584	3	Binary
-a	590	1	Multiply
-n	590	2	Member
-n	591	1	Name
-a	592	1	c
-a	592	2	Local	0	3
-a	592	3	57	42
-a	591	2	y
-a	591	3	57	43
-n	590	3	Member
+a	589	3	57	42
+a	588	2	y
+a	588	3	57	43
+n	587	3	Member
+n	590	1	Name
+a	591	1	c
+a	591	2	Local	0	3
+a	591	3	57	48
+a	590	2	y
+a	590	3	57	49
+a	587	4	57	46
+a	581	4	57	40
+n	580	3	Binary
+a	592	1	Multiply
+n	592	2	Member
 n	593	1	Name
 a	594	1	c
 a	594	2	Local	0	3
-a	594	3	57	48
-a	593	2	y
-a	593	3	57	49
-a	590	4	57	46
-a	584	4	57	40
-n	583	3	Binary
-a	595	1	Multiply
-n	595	2	Member
-n	596	1	Name
-a	597	1	c
-a	597	2	Local	0	3
-a	597	3	57	54
-a	596	2	z
-a	596	3	57	55
-n	595	3	Member
-n	598	1	Name
-a	599	1	c
-a	599	2	Local	0	3
-a	599	3	57	60
-a	598	2	z
-a	598	3	57	61
-a	595	4	57	58
-a	583	4	57	52
-n	582	3	Binary
-a	600	1	Multiply
-n	600	2	Name
-a	601	1	w
-a	601	2	Local	0	2
-a	601	3	57	66
-n	600	3	Name
-a	602	1	w
-a	602	2	Local	0	2
-a	602	3	57	70
-a	600	4	57	68
-a	582	4	57	64
-a	578	3	57	29
-a	574	at	57	8
-n	478	statements	Return
-n	603	1	ObjectLit
-n	604	1	Field
-n	605	1	Property
-a	606	key	x
-n	606	value	Binary
-a	607	1	Divide
-n	607	2	Member
-n	608	1	Name
-a	609	1	c
-a	609	2	Local	0	3
-a	609	3	58	14
-a	608	2	x
-a	608	3	58	15
-n	607	3	Name
-a	610	1	n
-a	610	2	Local	0	4
-a	610	3	58	20
-a	607	4	58	18
-n	604	1	Field
-n	611	1	Property
-a	612	key	y
-n	612	value	Binary
-a	613	1	Divide
-n	613	2	Member
-n	614	1	Name
-a	615	1	c
-a	615	2	Local	0	3
-a	615	3	58	26
-a	614	2	y
-a	614	3	58	27
-n	613	3	Name
-a	616	1	n
-a	616	2	Local	0	4
-a	616	3	58	32
-a	613	4	58	30
-n	604	1	Field
-n	617	1	Property
-a	618	key	z
-n	618	value	Binary
-a	619	1	Divide
-n	619	2	Member
-n	620	1	Name
-a	621	1	c
-a	621	2	Local	0	3
-a	621	3	58	38
-a	620	2	z
-a	620	3	58	39
-n	619	3	Name
-a	622	1	n
-a	622	2	Local	0	4
-a	622	3	58	44
-a	619	4	58	42
-n	604	1	Field
-n	623	1	Property
-a	624	key	w
-n	624	value	Binary
-a	625	1	Divide
-n	625	2	Name
-a	626	1	w
-a	626	2	Local	0	2
-a	626	3	58	50
-n	625	3	Name
-a	627	1	n
-a	627	2	Local	0	4
-a	627	3	58	54
-a	625	4	58	52
-a	478	capture	CapturesNothing
-a	478	form	Ordinary
-a	478	at	49	1
-a	477	2	Local	0	14
+a	594	3	57	54
+a	593	2	z
+a	593	3	57	55
+n	592	3	Member
+n	595	1	Name
+a	596	1	c
+a	596	2	Local	0	3
+a	596	3	57	60
+a	595	2	z
+a	595	3	57	61
+a	592	4	57	58
+a	580	4	57	52
+n	579	3	Binary
+a	597	1	Multiply
+n	597	2	Name
+a	598	1	w
+a	598	2	Local	0	2
+a	598	3	57	66
+n	597	3	Name
+a	599	1	w
+a	599	2	Local	0	2
+a	599	3	57	70
+a	597	4	57	68
+a	579	4	57	64
+a	576	3	57	29
+a	572	at	57	8
+n	477	statements	Return
+n	600	1	ObjectLit
+n	601	1	Field
+n	602	1	Property
+a	603	key	x
+n	603	value	Binary
+a	604	1	Divide
+n	604	2	Member
+n	605	1	Name
+a	606	1	c
+a	606	2	Local	0	3
+a	606	3	58	14
+a	605	2	x
+a	605	3	58	15
+n	604	3	Name
+a	607	1	n
+a	607	2	Local	0	4
+a	607	3	58	20
+a	604	4	58	18
+n	601	1	Field
+n	608	1	Property
+a	609	key	y
+n	609	value	Binary
+a	610	1	Divide
+n	610	2	Member
+n	611	1	Name
+a	612	1	c
+a	612	2	Local	0	3
+a	612	3	58	26
+a	611	2	y
+a	611	3	58	27
+n	610	3	Name
+a	613	1	n
+a	613	2	Local	0	4
+a	613	3	58	32
+a	610	4	58	30
+n	601	1	Field
+n	614	1	Property
+a	615	key	z
+n	615	value	Binary
+a	616	1	Divide
+n	616	2	Member
+n	617	1	Name
+a	618	1	c
+a	618	2	Local	0	3
+a	618	3	58	38
+a	617	2	z
+a	617	3	58	39
+n	616	3	Name
+a	619	1	n
+a	619	2	Local	0	4
+a	619	3	58	44
+a	616	4	58	42
+n	601	1	Field
+n	620	1	Property
+a	621	key	w
+n	621	value	Binary
+a	622	1	Divide
+n	622	2	Name
+a	623	1	w
+a	623	2	Local	0	2
+a	623	3	58	50
+n	622	3	Name
+a	624	1	n
+a	624	2	Local	0	4
+a	624	3	58	54
+a	622	4	58	52
+a	477	capture	CapturesNothing
+a	477	form	Ordinary
+a	477	at	49	1
+a	476	2	Local	0	14
 n	1	statements	FunctionDeclaration
-n	628	1	FunctionDefinition
-a	629	name	quat_rotate
-a	629	parameters	v
-a	629	parameters	q
-n	629	binding	Plain
-a	629	names	v
-a	629	names	q
-a	629	names	u
-a	629	names	t
-n	629	statements	Declare
-a	631	1	Const
-n	631	2	Declarator
-n	632	pattern	Leaf
-n	633	1	ToName
-a	634	1	u
-a	634	2	Local	0	2
-a	634	3	61	8
-n	632	init	Initialized
-n	635	1	ObjectLit
-n	636	1	Field
-n	637	1	Property
-a	638	key	x
-n	638	value	Member
-n	639	1	Name
-a	640	1	q
-a	640	2	Local	0	1
-a	640	3	61	21
-a	639	2	x
-a	639	3	61	22
-n	636	1	Field
-n	641	1	Property
-a	642	key	y
-n	642	value	Member
-n	643	1	Name
-a	644	1	q
-a	644	2	Local	0	1
-a	644	3	61	29
-a	643	2	y
-a	643	3	61	30
-n	636	1	Field
-n	645	1	Property
-a	646	key	z
-n	646	value	Member
-n	647	1	Name
-a	648	1	q
-a	648	2	Local	0	1
-a	648	3	61	37
-a	647	2	z
-a	647	3	61	38
-a	632	at	61	8
-n	629	statements	Declare
-a	649	1	Const
-n	649	2	Declarator
-n	650	pattern	Leaf
-n	651	1	ToName
-a	652	1	t
-a	652	2	Local	0	3
-a	652	3	62	8
-n	650	init	Initialized
+n	625	1	FunctionDefinition
+a	626	name	quat_rotate
+a	626	parameters	v
+a	626	parameters	q
+n	626	binding	Plain
+a	626	names	v
+a	626	names	q
+a	626	names	u
+a	626	names	t
+n	626	statements	Declare
+a	628	1	Const
+n	628	2	Declarator
+n	629	pattern	Leaf
+n	630	1	ToName
+a	631	1	u
+a	631	2	Local	0	2
+a	631	3	61	8
+n	629	init	Initialized
+n	632	1	ObjectLit
+n	633	1	Field
+n	634	1	Property
+a	635	key	x
+n	635	value	Member
+n	636	1	Name
+a	637	1	q
+a	637	2	Local	0	1
+a	637	3	61	21
+a	636	2	x
+a	636	3	61	22
+n	633	1	Field
+n	638	1	Property
+a	639	key	y
+n	639	value	Member
+n	640	1	Name
+a	641	1	q
+a	641	2	Local	0	1
+a	641	3	61	29
+a	640	2	y
+a	640	3	61	30
+n	633	1	Field
+n	642	1	Property
+a	643	key	z
+n	643	value	Member
+n	644	1	Name
+a	645	1	q
+a	645	2	Local	0	1
+a	645	3	61	37
+a	644	2	z
+a	644	3	61	38
+a	629	at	61	8
+n	626	statements	Declare
+a	646	1	Const
+n	646	2	Declarator
+n	647	pattern	Leaf
+n	648	1	ToName
+a	649	1	t
+a	649	2	Local	0	3
+a	649	3	62	8
+n	647	init	Initialized
+n	650	1	Call
+n	651	1	Name
+a	652	1	vec3_scale
+a	652	2	Local	1	3
+a	652	3	62	16
+n	651	2	Single
 n	653	1	Call
 n	654	1	Name
-a	655	1	vec3_scale
-a	655	2	Local	1	3
-a	655	3	62	16
+a	655	1	vec3_cross
+a	655	2	Local	1	5
+a	655	3	62	27
 n	654	2	Single
-n	656	1	Call
-n	657	1	Name
-a	658	1	vec3_cross
-a	658	2	Local	1	5
-a	658	3	62	27
-n	657	2	Single
-n	659	1	Name
-a	660	1	u
-a	660	2	Local	0	2
-a	660	3	62	38
-n	657	2	Single
-n	661	1	Name
-a	662	1	v
-a	662	2	Local	0	0
-a	662	3	62	41
-a	657	3	62	37
+n	656	1	Name
+a	657	1	u
+a	657	2	Local	0	2
+a	657	3	62	38
 n	654	2	Single
-n	663	1	Number
-a	664	1	4000000000000000
-a	664	2	Integer
-a	654	3	62	26
-a	650	at	62	8
-n	629	statements	Return
-n	665	1	Call
-n	666	1	Name
-a	667	1	vec3_add
-a	667	2	Local	1	1
-a	667	3	63	9
-n	666	2	Single
+n	658	1	Name
+a	659	1	v
+a	659	2	Local	0	0
+a	659	3	62	41
+a	654	3	62	37
+n	651	2	Single
+n	660	1	Number
+a	661	1	4000000000000000
+a	661	2	Integer
+a	651	3	62	26
+a	647	at	62	8
+n	626	statements	Return
+n	662	1	Call
+n	663	1	Name
+a	664	1	vec3_add
+a	664	2	Local	1	1
+a	664	3	63	9
+n	663	2	Single
+n	665	1	Name
+a	666	1	v
+a	666	2	Local	0	0
+a	666	3	63	18
+n	663	2	Single
+n	667	1	Call
 n	668	1	Name
-a	669	1	v
-a	669	2	Local	0	0
-a	669	3	63	18
-n	666	2	Single
+a	669	1	vec3_add
+a	669	2	Local	1	1
+a	669	3	63	21
+n	668	2	Single
 n	670	1	Call
 n	671	1	Name
-a	672	1	vec3_add
-a	672	2	Local	1	1
-a	672	3	63	21
+a	672	1	vec3_scale
+a	672	2	Local	1	3
+a	672	3	63	30
 n	671	2	Single
-n	673	1	Call
-n	674	1	Name
-a	675	1	vec3_scale
-a	675	2	Local	1	3
-a	675	3	63	30
-n	674	2	Single
+n	673	1	Name
+a	674	1	t
+a	674	2	Local	0	3
+a	674	3	63	41
+n	671	2	Single
+n	675	1	Member
 n	676	1	Name
-a	677	1	t
-a	677	2	Local	0	3
-a	677	3	63	41
-n	674	2	Single
-n	678	1	Member
+a	677	1	q
+a	677	2	Local	0	1
+a	677	3	63	44
+a	676	2	w
+a	676	3	63	45
+a	671	3	63	40
+n	668	2	Single
+n	678	1	Call
 n	679	1	Name
-a	680	1	q
-a	680	2	Local	0	1
-a	680	3	63	44
-a	679	2	w
-a	679	3	63	45
-a	674	3	63	40
-n	671	2	Single
-n	681	1	Call
-n	682	1	Name
-a	683	1	vec3_cross
-a	683	2	Local	1	5
-a	683	3	63	50
-n	682	2	Single
-n	684	1	Name
-a	685	1	u
-a	685	2	Local	0	2
-a	685	3	63	61
-n	682	2	Single
-n	686	1	Name
-a	687	1	t
-a	687	2	Local	0	3
-a	687	3	63	64
-a	682	3	63	60
-a	671	3	63	29
-a	666	3	63	17
-a	629	capture	CapturesNothing
-a	629	form	Ordinary
-a	629	at	60	1
-a	628	2	Local	0	15
+a	680	1	vec3_cross
+a	680	2	Local	1	5
+a	680	3	63	50
+n	679	2	Single
+n	681	1	Name
+a	682	1	u
+a	682	2	Local	0	2
+a	682	3	63	61
+n	679	2	Single
+n	683	1	Name
+a	684	1	t
+a	684	2	Local	0	3
+a	684	3	63	64
+a	679	3	63	60
+a	668	3	63	29
+a	663	3	63	17
+a	626	capture	CapturesNothing
+a	626	form	Ordinary
+a	626	at	60	1
+a	625	2	Local	0	15
 n	1	statements	Declare
-a	688	1	Const
-n	688	2	Declarator
-n	689	pattern	Leaf
-n	690	1	ToName
-a	691	1	X_AXIS
-a	691	2	Local	0	16
-a	691	3	68	7
-n	689	init	Initialized
-n	692	1	Call
-n	693	1	Name
-a	694	1	vec3
-a	694	2	Local	0	0
-a	694	3	68	20
-n	693	2	Single
-n	695	1	Number
-a	696	1	3ff0000000000000
-a	696	2	Integer
-n	693	2	Single
-n	697	1	Number
-a	698	1	0000000000000000
-a	698	2	Integer
-n	693	2	Single
-n	699	1	Number
-a	700	1	0000000000000000
-a	700	2	Integer
-a	693	3	68	24
-a	689	at	68	7
+a	685	1	Const
+n	685	2	Declarator
+n	686	pattern	Leaf
+n	687	1	ToName
+a	688	1	X_AXIS
+a	688	2	Local	0	16
+a	688	3	68	7
+n	686	init	Initialized
+n	689	1	Call
+n	690	1	Name
+a	691	1	vec3
+a	691	2	Local	0	0
+a	691	3	68	20
+n	690	2	Single
+n	692	1	Number
+a	693	1	3ff0000000000000
+a	693	2	Integer
+n	690	2	Single
+n	694	1	Number
+a	695	1	0000000000000000
+a	695	2	Integer
+n	690	2	Single
+n	696	1	Number
+a	697	1	0000000000000000
+a	697	2	Integer
+a	690	3	68	24
+a	686	at	68	7
 n	1	statements	Declare
-a	701	1	Const
-n	701	2	Declarator
-n	702	pattern	Leaf
-n	703	1	ToName
-a	704	1	Z_AXIS
-a	704	2	Local	0	17
-a	704	3	69	7
-n	702	init	Initialized
-n	705	1	Call
-n	706	1	Name
-a	707	1	vec3
-a	707	2	Local	0	0
-a	707	3	69	20
-n	706	2	Single
-n	708	1	Number
-a	709	1	0000000000000000
-a	709	2	Integer
-n	706	2	Single
-n	710	1	Number
-a	711	1	0000000000000000
-a	711	2	Integer
-n	706	2	Single
-n	712	1	Number
-a	713	1	3ff0000000000000
-a	713	2	Integer
-a	706	3	69	24
-a	702	at	69	7
+a	698	1	Const
+n	698	2	Declarator
+n	699	pattern	Leaf
+n	700	1	ToName
+a	701	1	Z_AXIS
+a	701	2	Local	0	17
+a	701	3	69	7
+n	699	init	Initialized
+n	702	1	Call
+n	703	1	Name
+a	704	1	vec3
+a	704	2	Local	0	0
+a	704	3	69	20
+n	703	2	Single
+n	705	1	Number
+a	706	1	0000000000000000
+a	706	2	Integer
+n	703	2	Single
+n	707	1	Number
+a	708	1	0000000000000000
+a	708	2	Integer
+n	703	2	Single
+n	709	1	Number
+a	710	1	3ff0000000000000
+a	710	2	Integer
+a	703	3	69	24
+a	699	at	69	7
 n	1	statements	Declare
-a	714	1	Const
-n	714	2	Declarator
-n	715	pattern	Leaf
-n	716	1	ToName
-a	717	1	UP_AXIS
-a	717	2	Local	0	18
-a	717	3	70	7
-n	715	init	Initialized
-n	718	1	Call
-n	719	1	Name
-a	720	1	vec3
-a	720	2	Local	0	0
-a	720	3	70	21
-n	719	2	Single
-n	721	1	Number
-a	722	1	0000000000000000
-a	722	2	Integer
-n	719	2	Single
-n	723	1	Number
-a	724	1	3ff0000000000000
-a	724	2	Integer
-n	719	2	Single
-n	725	1	Number
-a	726	1	0000000000000000
-a	726	2	Integer
-a	719	3	70	25
-a	715	at	70	7
+a	711	1	Const
+n	711	2	Declarator
+n	712	pattern	Leaf
+n	713	1	ToName
+a	714	1	UP_AXIS
+a	714	2	Local	0	18
+a	714	3	70	7
+n	712	init	Initialized
+n	715	1	Call
+n	716	1	Name
+a	717	1	vec3
+a	717	2	Local	0	0
+a	717	3	70	21
+n	716	2	Single
+n	718	1	Number
+a	719	1	0000000000000000
+a	719	2	Integer
+n	716	2	Single
+n	720	1	Number
+a	721	1	3ff0000000000000
+a	721	2	Integer
+n	716	2	Single
+n	722	1	Number
+a	723	1	0000000000000000
+a	723	2	Integer
+a	716	3	70	25
+a	712	at	70	7
 n	1	statements	Declare
-a	727	1	Const
-n	727	2	Declarator
-n	728	pattern	Leaf
-n	729	1	ToName
-a	730	1	NO_NUDGE
-a	730	2	Local	0	19
-a	730	3	75	7
-n	728	init	Initialized
-n	731	1	ObjectLit
-n	732	1	Field
+a	724	1	Const
+n	724	2	Declarator
+n	725	pattern	Leaf
+n	726	1	ToName
+a	727	1	NO_NUDGE
+a	727	2	Local	0	19
+a	727	3	75	7
+n	725	init	Initialized
+n	728	1	ObjectLit
+n	729	1	Field
+n	730	1	Property
+a	731	key	x
+n	731	value	Number
+a	732	1	0000000000000000
+a	732	2	Integer
+n	729	1	Field
 n	733	1	Property
-a	734	key	x
+a	734	key	y
 n	734	value	Number
 a	735	1	0000000000000000
 a	735	2	Integer
-n	732	1	Field
+n	729	1	Field
 n	736	1	Property
-a	737	key	y
+a	737	key	z
 n	737	value	Number
 a	738	1	0000000000000000
 a	738	2	Integer
-n	732	1	Field
-n	739	1	Property
-a	740	key	z
-n	740	value	Number
-a	741	1	0000000000000000
-a	741	2	Integer
-a	728	at	75	7
+a	725	at	75	7
 n	1	scoping	Scoped
-a	742	1	vec3
-a	742	1	vec3_add
-a	742	1	vec3_sub
-a	742	1	vec3_scale
-a	742	1	vec3_dot
-a	742	1	vec3_cross
-a	742	1	vec3_length
-a	742	1	vec3_normalize
-a	742	1	vec3_lerp
-a	742	1	quat_identity
-a	742	1	quat_from_axis_angle
-a	742	1	quat_from_yaw
-a	742	1	quat_mul
-a	742	1	quat_conjugate
-a	742	1	quat_between
-a	742	1	quat_rotate
-a	742	1	X_AXIS
-a	742	1	Z_AXIS
-a	742	1	UP_AXIS
-a	742	1	NO_NUDGE
+a	739	1	vec3
+a	739	1	vec3_add
+a	739	1	vec3_sub
+a	739	1	vec3_scale
+a	739	1	vec3_dot
+a	739	1	vec3_cross
+a	739	1	vec3_length
+a	739	1	vec3_normalize
+a	739	1	vec3_lerp
+a	739	1	quat_identity
+a	739	1	quat_from_axis_angle
+a	739	1	quat_from_yaw
+a	739	1	quat_mul
+a	739	1	quat_conjugate
+a	739	1	quat_between
+a	739	1	quat_rotate
+a	739	1	X_AXIS
+a	739	1	Z_AXIS
+a	739	1	UP_AXIS
+a	739	1	NO_NUDGE
 a	1	capture	Captures

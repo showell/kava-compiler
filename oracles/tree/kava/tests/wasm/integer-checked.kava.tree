@@ -18,7 +18,7 @@
   (body holds [] (return releases [] (negated safe (read:int a#12:i64)))))
 (function negated32(i32): i32 size 3 parameters (a#13:i32) held []
   (body holds [] (return releases [] (negated checked (read:int a#13:i32)))))
-(entry size 458 holds []
+(entry size 456 holds []
   (declare edges:i64[]
     (literal:array i64
       0

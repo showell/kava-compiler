@@ -33,16 +33,16 @@ let () =
   compiled "const a: i64 = 7;\nconst b: i32 = -7;\nprint_line(`${div_trunc(a, 2)} ${div_floor(a, -2)} ${div_trunc(b, 2)} ${div_floor(b, 2)}`);";
   compiled "let a: i32 = 1;\na = a + 1;\nprint_line(`${a > 0}`);";
   compiled "let a: i32 = 1;\nprint_line(`${a > 0} ${a === 1}`);";
-  compiled "print_line(`${Math.round(1.5)}`);";
-  refused "print_line(`${Math.sign(1.5)}`);" "`Math.sign`";
-  compiled "const a: i64 = 7;\nprint_line(`${Math.round(a)}`);";
-  compiled "const a: i32 = -3;\nprint_line(`${Math.abs(a)} ${Math.min(a, 1.5)} ${Math.imul(a, a)}`);";
-  compiled "const a: i64 = -3;\nprint_line(`${Math.abs(to_number(a))} ${Math.min(to_number(a), 1.5)}`);";
+  compiled "print_line(`${math_round(1.5)}`);";
+  refused "print_line(`${math_sign(1.5)}`);" "`math_sign`";
+  compiled "const a: i64 = 7;\nprint_line(`${math_round(a)}`);";
+  compiled "const a: i32 = -3;\nprint_line(`${math_abs(a)} ${math_min(a, 1.5)} ${math_imul(a, a)}`);";
+  compiled "const a: i64 = -3;\nprint_line(`${math_abs(to_number(a))} ${math_min(to_number(a), 1.5)}`);";
   compiled "const a: i32 = -3;\nconst b: i64 = to_i64(a);\nconst c: i32 = to_i32(a);\nprint_line(`${b} ${c}`);";
   compiled "const x: number = 2.5;\nconst b: i64 = to_i64(x);\nprint_line(`${b}`);";
   compiled "const a: i32 = 7;\nprint_line(`${wrap_i32(to_number(a))}`);";
-  compiled "print_line(`${Math.floor(1.5)}`);";
-  compiled "print_line(`${Math.min(1, 2)}`);";
+  compiled "print_line(`${math_floor(1.5)}`);";
+  compiled "print_line(`${math_min(1, 2)}`);";
   compiled "print_line(`${\"a\" + \"b\"}`);";
   compiled "const s: string = \"ab\";\nprint_line(`${s.to_upper_case()} ${s.trim()} ${s.repeat(2)} ${s.pad_end(4, \".\")} ${s.replace_all(\"a\", \"b\")} ${s.split(\"\").join(\",\")}`);";
   refused "const s: string = \"ab\";\nprint_line(`${s.pad_start(4, \".\")}`);"
@@ -114,7 +114,7 @@ let () =
   compiled "print_line(`${~1}`);";
   compiled "print_line(`${~-1} ${-1 | 0} ${1 << 31}`);";
   refused "print_line(`${\"7\" | 0}`);" "a bitwise operator of a value that is not an integer";
-  refused "print_line(`${Math.floor(1.5) | 0}`);" "a bitwise operator of a value that is not an integer";
+  refused "print_line(`${math_floor(1.5) | 0}`);" "a bitwise operator of a value that is not an integer";
   compiled "print_line(`${7 | 0}`);";
   refused "print_line(`${-true}`);" "`-` of a value that is not a number or an integer";
   refused "print_line(`${+\"3\"}`);" "`+` of a value that is not a number or an integer";
@@ -128,7 +128,7 @@ let () =
   refused "print_line(`${\"abc\".char_code_at(\"1\")}`);" "`\"abc\".char_code_at(\"1\")` reads at `\"1\"`, which is string, no integer: an index is a whole number, and a read outside the string or array traps: type the index `i32` where it is declared, or convert it: `to_i32(...)`";
   refused "print_line(`${\"abc\".index_of(1)}`);" "`index_of` of a value that is not a string";
   refused "print_line(`${index_of_from(\"abc\", \"b\", \"1\")}`);" "`index_of_from` from a place that is not a number or an integer";
-  refused "print_line(`${Math.abs(\"3\")}`);" "`Math.abs` of a value that is not a number or an integer";
+  refused "print_line(`${math_abs(\"3\")}`);" "`math_abs` of a value that is not a number or an integer";
   refused "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(3, 4)}`);"
     "kava refused: type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 2, column 15)";
   compiled "function sq(n: i32): i32 { return n * n; }\nprint_line(`${sq(3)}`);";
@@ -160,7 +160,7 @@ let () =
   refused "print_line(`${Object}`);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";
-  compiled "print_line(`${Math.PI} ${Math.E}`);";
+  compiled "print_line(`${math_pi} ${math_e}`);";
   compiled "const xs: number[] = [1];\nprint_line(`${xs[0]}`);";
   refused "function f(z: number): void {\n  const e = [];\n  e.push(z);\n  print_line(`${e.length}`);\n}\nf(1);"
     "kava refused: type: `e.length` is a template's slot, which converts it to text, but it has no proved type: annotate where it comes from with its type (line 4, column 17)";

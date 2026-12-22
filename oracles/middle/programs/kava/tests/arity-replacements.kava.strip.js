@@ -2,7 +2,7 @@
 // beside the one it takes: a slice with both ends or a copy by `[...xs]`,
 // one push a call or a loop of them, a join with its separator, and a
 // search from a position by `indexOfFrom` or a loop, a sort with its
-// comparator, `Math.max` and `Math.min` of two (nested for three), one array
+// comparator, `math_max` and `math_min` of two (nested for three), one array
 // a `concat`, one value an `unshift`, and `fill` of the whole array. kava
 // holds a spread literal only in a typed place, so the copy is named.
 const xs = [1, 2, 3, 1];

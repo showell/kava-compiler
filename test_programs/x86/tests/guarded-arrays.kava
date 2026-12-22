@@ -67,7 +67,7 @@ function aliased(st) {
   let i = 0;
   while (i < a.length) {
     if (i === 1) b[2] = 2.5;
-    t = t + Math.floor(a[i] * 2);
+    t = t + math_floor(a[i] * 2);
     i = i + 1;
   }
   return t;

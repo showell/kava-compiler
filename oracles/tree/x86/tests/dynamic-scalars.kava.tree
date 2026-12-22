@@ -49,7 +49,7 @@
       (else holds []))
     (return releases [h10 h9] (&&:dyn (read:dyn b#7:dynamic) (read:dyn a#6:dynamic)))
     (return releases [h10 h9] undefined)))
-(function counted(dynamic): dynamic size 14 parameters (a#8:dynamic) held [a#8:dynamic h11]
+(function counted(dynamic): dynamic size 13 parameters (a#8:dynamic) held [a#8:dynamic h11]
   (body holds [h12 h11]
     (declare n:dynamic held h12 (read:dyn a#8:dynamic))
     (write@26:3 (compound:dyn += n:dynamic (boxed 2)))
@@ -219,4 +219,4 @@
             " | "
             (of-dyn (call:dyn kinds passing [literal] (boxed 0)))
             ""))))))
-(entry size 331 holds [] (run (call:effect main passing [literal] (boxed 1))))
+(entry size 330 holds [] (run (call:effect main passing [literal] (boxed 1))))

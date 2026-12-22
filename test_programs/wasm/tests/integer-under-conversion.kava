@@ -11,17 +11,17 @@ function step(run, op) {
 }
 function walked(n, places) {
   let run = n;
-  for (const place of places) run = step(run, Math.trunc(n / place) % 4);
+  for (const place of places) run = step(run, math_trunc(n / place) % 4);
   return run;
 }
 function summed(a, b, c) {
-  return a + Math.trunc(b / c) - Math.floor(b / c) * 2 + (a | 0);
+  return a + math_trunc(b / c) - math_floor(b / c) * 2 + (a | 0);
 }
 function edges(big) {
-  return [big - Math.trunc(big / 2), -big + Math.floor(big / 3), big - Math.trunc(-big / -1)];
+  return [big - math_trunc(big / 2), -big + math_floor(big / 3), big - math_trunc(-big / -1)];
 }
 function fractions(d, n) {
-  return d + Math.trunc(n / 3);
+  return d + math_trunc(n / 3);
 }
 print_line(`${walked(2023, [1024, 256, 64, 16, 4, 1])} ${walked(5, [4, 1])} ${walked(0, [1])}`);
 print_line(`${summed(10, 17, 4)} ${summed(-10, -17, 4)} ${summed(7, 9007199254740991, 9007199254740991)}`);
@@ -30,4 +30,4 @@ const o = edges(1);
 print_line(`${e[0]} ${e[1]} ${e[2]} ${o[0]} ${o[1]} ${o[2]}`);
 print_line(`${fractions(0.25, 10)} ${fractions(-1.5, -10)}`);
 const seven = 7;
-print_line(`${process.argv.length > 99 ? 1 : 3 + Math.trunc(seven / 2)}`);
+print_line(`${process.argv.length > 99 ? 1 : 3 + math_trunc(seven / 2)}`);

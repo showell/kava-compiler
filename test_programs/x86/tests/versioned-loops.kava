@@ -50,7 +50,7 @@ function counters(o) {
   let i = o.start;
   let hits = 0;
   while (i < limit) {
-    if (Math.floor(i) % step === 0) hits = hits + 1;
+    if (math_floor(i) % step === 0) hits = hits + 1;
     if (hits > 5) break;
     i = i + 1;
   }

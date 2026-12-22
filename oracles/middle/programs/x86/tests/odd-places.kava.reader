@@ -3,7 +3,7 @@ file	"odd-places.kava"
 strip_edits	0
 checked_edits	0
 body_wraps	0
-uses	71
+uses	70
 uses	0	{name="places", index=1, line=7, column=7, role=Bound, code=Ordinary}
 uses	1	{name="Infinity", index=4, line=7, column=17, role=Read, code=Ordinary}
 uses	2	{name="Infinity", index=7, line=7, column=28, role=Read, code=Ordinary}
@@ -62,19 +62,18 @@ uses	54	{name="x", index=241, line=21, column=12, role=Bound, code=Ordinary}
 uses	55	{name="roots", index=243, line=21, column=17, role=Read, code=Ordinary}
 uses	56	{name="print_line", index=245, line=21, column=24, role=Read, code=Ordinary}
 uses	57	{name="x", index=248, line=21, column=38, role=Read, code=Ordinary}
-uses	58	{name="Math", index=250, line=21, column=43, role=Read, code=Ordinary}
-uses	59	{name="sqrt", index=252, line=21, column=48, role=Field, code=Ordinary}
-uses	60	{name="x", index=254, line=21, column=53, role=Read, code=Ordinary}
-uses	61	{name="print_line", index=259, line=22, column=1, role=Read, code=Ordinary}
-uses	62	{name="char_at", index=264, line=22, column=21, role=Field, code=Ordinary}
-uses	63	{name="char_code_at", index=271, line=22, column=43, role=Field, code=Ordinary}
-uses	64	{name="slice", index=278, line=22, column=71, role=Field, code=Ordinary}
-uses	65	{name="slice", index=287, line=22, column=97, role=Field, code=Ordinary}
-uses	66	{name="slice", index=302, line=22, column=128, role=Field, code=Ordinary}
-uses	67	{name="print_line", index=311, line=23, column=1, role=Read, code=Ordinary}
-uses	68	{name="slice", index=322, line=23, column=25, role=Field, code=Ordinary}
-uses	69	{name="char_at", index=331, line=23, column=49, role=Field, code=Ordinary}
-uses	70	{name="char_code_at", index=338, line=23, column=72, role=Field, code=Ordinary}
+uses	58	{name="math_sqrt", index=250, line=21, column=43, role=Read, code=Ordinary}
+uses	59	{name="x", index=252, line=21, column=53, role=Read, code=Ordinary}
+uses	60	{name="print_line", index=257, line=22, column=1, role=Read, code=Ordinary}
+uses	61	{name="char_at", index=262, line=22, column=21, role=Field, code=Ordinary}
+uses	62	{name="char_code_at", index=269, line=22, column=43, role=Field, code=Ordinary}
+uses	63	{name="slice", index=276, line=22, column=71, role=Field, code=Ordinary}
+uses	64	{name="slice", index=285, line=22, column=97, role=Field, code=Ordinary}
+uses	65	{name="slice", index=300, line=22, column=128, role=Field, code=Ordinary}
+uses	66	{name="print_line", index=309, line=23, column=1, role=Read, code=Ordinary}
+uses	67	{name="slice", index=320, line=23, column=25, role=Field, code=Ordinary}
+uses	68	{name="char_at", index=329, line=23, column=49, role=Field, code=Ordinary}
+uses	69	{name="char_code_at", index=336, line=23, column=72, role=Field, code=Ordinary}
 constants	9
 constants	0	1
 constants	1	32
@@ -89,12 +88,12 @@ ghost_names	0
 ghost_fields	0
 loops	2
 loops	0	{first=29, past=198}
-loops	1	{first=238, past=259}
+loops	1	{first=238, past=257}
 bodies	0
 loop_bodies	2
 loop_bodies	0	{line=8, first=36, past=198}
-loop_bodies	1	{line=21, first=245, past=259}
-sites	20
+loop_bodies	1	{line=21, first=245, past=257}
+sites	19
 sites	0	{index=57, kind=Called("slice")}
 sites	1	{index=68, kind=Called("slice")}
 sites	2	{index=77, kind=Called("slice")}
@@ -106,15 +105,14 @@ sites	7	{index=145, kind=Called("splice")}
 sites	8	{index=181, kind=Called("splice")}
 sites	9	{index=203, kind=Called("char_at")}
 sites	10	{index=210, kind=Called("char_at")}
-sites	11	{index=252, kind=Called("sqrt")}
-sites	12	{index=264, kind=Called("char_at")}
-sites	13	{index=271, kind=Called("char_code_at")}
-sites	14	{index=278, kind=Called("slice")}
-sites	15	{index=287, kind=Called("slice")}
-sites	16	{index=302, kind=Called("slice")}
-sites	17	{index=322, kind=Called("slice")}
-sites	18	{index=331, kind=Called("char_at")}
-sites	19	{index=338, kind=Called("char_code_at")}
+sites	11	{index=262, kind=Called("char_at")}
+sites	12	{index=269, kind=Called("char_code_at")}
+sites	13	{index=276, kind=Called("slice")}
+sites	14	{index=285, kind=Called("slice")}
+sites	15	{index=300, kind=Called("slice")}
+sites	16	{index=320, kind=Called("slice")}
+sites	17	{index=329, kind=Called("char_at")}
+sites	18	{index=336, kind=Called("char_code_at")}
 cost_claims	0
 loop_claims	0
 sizes	0

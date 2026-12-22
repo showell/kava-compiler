@@ -21,7 +21,7 @@ checked_edits	8	{start=511, end=511, text=" if (!(typeof order === \"number\")) 
 checked_edits	9	{start=519, end=527, text=""}
 checked_edits	10	{start=532, end=532, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 12)\");"}
 body_wraps	0
-uses	47
+uses	44
 uses	0	{name="print_digest", index=1, line=8, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=3, line=8, column=23, role=Bound, code=Ordinary}
 uses	2	{name="polys", index=7, line=8, column=34, role=Bound, code=Ordinary}
@@ -60,15 +60,12 @@ uses	34	{name="print_line", index=119, line=19, column=2, role=Read, code=Ordina
 uses	35	{name="t", index=124, line=19, column=23, role=Read, code=Ordinary}
 uses	36	{name="polys", index=128, line=19, column=42, role=Read, code=Ordinary}
 uses	37	{name="length", index=130, line=19, column=48, role=Field, code=Ordinary}
-uses	38	{name="Math", index=134, line=19, column=70, role=Read, code=Ordinary}
-uses	39	{name="round", index=136, line=19, column=75, role=Field, code=Ordinary}
-uses	40	{name="coords", index=138, line=19, column=81, role=Read, code=Ordinary}
-uses	41	{name="Math", index=145, line=19, column=112, role=Read, code=Ordinary}
-uses	42	{name="round", index=147, line=19, column=117, role=Field, code=Ordinary}
-uses	43	{name="colours", index=149, line=19, column=123, role=Read, code=Ordinary}
-uses	44	{name="Math", index=156, line=19, column=153, role=Read, code=Ordinary}
-uses	45	{name="round", index=158, line=19, column=158, role=Field, code=Ordinary}
-uses	46	{name="order", index=160, line=19, column=164, role=Read, code=Ordinary}
+uses	38	{name="math_round", index=134, line=19, column=70, role=Read, code=Ordinary}
+uses	39	{name="coords", index=136, line=19, column=81, role=Read, code=Ordinary}
+uses	40	{name="math_round", index=143, line=19, column=112, role=Read, code=Ordinary}
+uses	41	{name="colours", index=145, line=19, column=123, role=Read, code=Ordinary}
+uses	42	{name="math_round", index=152, line=19, column=153, role=Read, code=Ordinary}
+uses	43	{name="order", index=154, line=19, column=164, role=Read, code=Ordinary}
 constants	2
 constants	0	47
 constants	1	55
@@ -78,24 +75,21 @@ loops	2
 loops	0	{first=52, past=65}
 loops	1	{first=44, past=119}
 bodies	1
-bodies	0	{first=16, past=165}
+bodies	0	{first=16, past=159}
 loop_bodies	2
 loop_bodies	0	{line=14, first=61, past=65}
 loop_bodies	1	{line=13, first=51, past=119}
-sites	6
+sites	3
 sites	0	{index=61, kind=Grown("coords")}
 sites	1	{index=65, kind=Grown("colours")}
 sites	2	{index=101, kind=Grown("order")}
-sites	3	{index=136, kind=Called("round")}
-sites	4	{index=147, kind=Called("round")}
-sites	5	{index=158, kind=Called("round")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="print_digest", first=16, past=165}
+functions	0	{name="print_digest", first=16, past=159}
 bodies_typed	1
-bodies_typed	0	{first=16, past=165, typed=true}
+bodies_typed	0	{first=16, past=159, typed=true}
 edge_guards	1
 edge_guards	0	{name="print_digest", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=8}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Polygon))", what="type polys: Polygon[]", line=8}]}
 owned_declared	0

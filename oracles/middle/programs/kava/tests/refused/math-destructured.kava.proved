@@ -1,2 +1,2 @@
 kava-proved 1
-refused	math	3	17	math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava
+refused	math	3	17	math: `Math` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava

@@ -522,7 +522,7 @@ checked_edits	330	{start=12090, end=12090, text=", \"kava: lent made failed: it 
 checked_edits	331	{start=12199, end=12204, text=""}
 checked_edits	332	{start=12241, end=12241, text=" if (!($kava_is_i64(checksum))) $kava_fail(\"kava: type checksum: i64 failed (rocco.kava, line 279)\");"}
 body_wraps	0
-uses	614
+uses	609
 uses	0	{name="ROUNDS", index=1, line=30, column=7, role=Bound, code=Ordinary}
 uses	1	{name="NODES", index=8, line=31, column=7, role=Bound, code=Ordinary}
 uses	2	{name="POINTS", index=15, line=32, column=7, role=Bound, code=Ordinary}
@@ -597,624 +597,614 @@ uses	70	{name="right", index=244, line=56, column=36, role=Read, code=Ordinary}
 uses	71	{name="x", index=246, line=56, column=42, role=Field, code=Ordinary}
 uses	72	{name="vectorLength", index=252, line=60, column=10, role=Bound, code=Ordinary}
 uses	73	{name="vector", index=255, line=60, column=28, role=Bound, code=Ordinary}
-uses	74	{name="Math", index=263, line=61, column=10, role=Read, code=Ordinary}
-uses	75	{name="sqrt", index=265, line=61, column=15, role=Field, code=Ordinary}
-uses	76	{name="vectorDot", index=267, line=61, column=20, role=Read, code=Ordinary}
-uses	77	{name="vector", index=269, line=61, column=30, role=Read, code=Ordinary}
-uses	78	{name="vector", index=271, line=61, column=38, role=Read, code=Ordinary}
-uses	79	{name="vectorNormalize", index=277, line=65, column=10, role=Bound, code=Ordinary}
-uses	80	{name="vector", index=280, line=65, column=31, role=Bound, code=Ordinary}
-uses	81	{name="size", index=289, line=66, column=9, role=Bound, code=Ordinary}
-uses	82	{name="vectorLength", index=293, line=66, column=24, role=Read, code=Ordinary}
-uses	83	{name="vector", index=295, line=66, column=37, role=Read, code=Ordinary}
-uses	84	{name="size", index=300, line=67, column=7, role=Read, code=Ordinary}
-uses	85	{name="vectorScale", index=324, line=70, column=12, role=Read, code=Ordinary}
-uses	86	{name="vector", index=326, line=70, column=24, role=Read, code=Ordinary}
-uses	87	{name="size", index=330, line=70, column=36, role=Read, code=Ordinary}
-uses	88	{name="rotationMultiply", index=357, line=80, column=10, role=Bound, code=Ordinary}
-uses	89	{name="outer", index=360, line=80, column=32, role=Bound, code=Ordinary}
-uses	90	{name="inner", index=365, line=80, column=54, role=Bound, code=Ordinary}
-uses	91	{name="outer", index=377, line=82, column=8, role=Read, code=Ordinary}
-uses	92	{name="w", index=379, line=82, column=14, role=Field, code=Ordinary}
-uses	93	{name="inner", index=381, line=82, column=18, role=Read, code=Ordinary}
-uses	94	{name="x", index=383, line=82, column=24, role=Field, code=Ordinary}
-uses	95	{name="outer", index=385, line=82, column=28, role=Read, code=Ordinary}
-uses	96	{name="x", index=387, line=82, column=34, role=Field, code=Ordinary}
-uses	97	{name="inner", index=389, line=82, column=38, role=Read, code=Ordinary}
-uses	98	{name="w", index=391, line=82, column=44, role=Field, code=Ordinary}
-uses	99	{name="outer", index=393, line=82, column=48, role=Read, code=Ordinary}
-uses	100	{name="y", index=395, line=82, column=54, role=Field, code=Ordinary}
-uses	101	{name="inner", index=397, line=82, column=58, role=Read, code=Ordinary}
-uses	102	{name="z", index=399, line=82, column=64, role=Field, code=Ordinary}
-uses	103	{name="outer", index=401, line=82, column=68, role=Read, code=Ordinary}
-uses	104	{name="z", index=403, line=82, column=74, role=Field, code=Ordinary}
-uses	105	{name="inner", index=405, line=82, column=78, role=Read, code=Ordinary}
-uses	106	{name="y", index=407, line=82, column=84, role=Field, code=Ordinary}
-uses	107	{name="outer", index=411, line=83, column=8, role=Read, code=Ordinary}
-uses	108	{name="w", index=413, line=83, column=14, role=Field, code=Ordinary}
-uses	109	{name="inner", index=415, line=83, column=18, role=Read, code=Ordinary}
-uses	110	{name="y", index=417, line=83, column=24, role=Field, code=Ordinary}
-uses	111	{name="outer", index=419, line=83, column=28, role=Read, code=Ordinary}
-uses	112	{name="x", index=421, line=83, column=34, role=Field, code=Ordinary}
-uses	113	{name="inner", index=423, line=83, column=38, role=Read, code=Ordinary}
-uses	114	{name="z", index=425, line=83, column=44, role=Field, code=Ordinary}
-uses	115	{name="outer", index=427, line=83, column=48, role=Read, code=Ordinary}
-uses	116	{name="y", index=429, line=83, column=54, role=Field, code=Ordinary}
-uses	117	{name="inner", index=431, line=83, column=58, role=Read, code=Ordinary}
-uses	118	{name="w", index=433, line=83, column=64, role=Field, code=Ordinary}
-uses	119	{name="outer", index=435, line=83, column=68, role=Read, code=Ordinary}
-uses	120	{name="z", index=437, line=83, column=74, role=Field, code=Ordinary}
-uses	121	{name="inner", index=439, line=83, column=78, role=Read, code=Ordinary}
-uses	122	{name="x", index=441, line=83, column=84, role=Field, code=Ordinary}
-uses	123	{name="outer", index=445, line=84, column=8, role=Read, code=Ordinary}
-uses	124	{name="w", index=447, line=84, column=14, role=Field, code=Ordinary}
-uses	125	{name="inner", index=449, line=84, column=18, role=Read, code=Ordinary}
-uses	126	{name="z", index=451, line=84, column=24, role=Field, code=Ordinary}
-uses	127	{name="outer", index=453, line=84, column=28, role=Read, code=Ordinary}
-uses	128	{name="x", index=455, line=84, column=34, role=Field, code=Ordinary}
-uses	129	{name="inner", index=457, line=84, column=38, role=Read, code=Ordinary}
-uses	130	{name="y", index=459, line=84, column=44, role=Field, code=Ordinary}
-uses	131	{name="outer", index=461, line=84, column=48, role=Read, code=Ordinary}
-uses	132	{name="y", index=463, line=84, column=54, role=Field, code=Ordinary}
-uses	133	{name="inner", index=465, line=84, column=58, role=Read, code=Ordinary}
-uses	134	{name="x", index=467, line=84, column=64, role=Field, code=Ordinary}
-uses	135	{name="outer", index=469, line=84, column=68, role=Read, code=Ordinary}
-uses	136	{name="z", index=471, line=84, column=74, role=Field, code=Ordinary}
-uses	137	{name="inner", index=473, line=84, column=78, role=Read, code=Ordinary}
-uses	138	{name="w", index=475, line=84, column=84, role=Field, code=Ordinary}
-uses	139	{name="outer", index=479, line=85, column=8, role=Read, code=Ordinary}
-uses	140	{name="w", index=481, line=85, column=14, role=Field, code=Ordinary}
-uses	141	{name="inner", index=483, line=85, column=18, role=Read, code=Ordinary}
-uses	142	{name="w", index=485, line=85, column=24, role=Field, code=Ordinary}
-uses	143	{name="outer", index=487, line=85, column=28, role=Read, code=Ordinary}
-uses	144	{name="x", index=489, line=85, column=34, role=Field, code=Ordinary}
-uses	145	{name="inner", index=491, line=85, column=38, role=Read, code=Ordinary}
-uses	146	{name="x", index=493, line=85, column=44, role=Field, code=Ordinary}
-uses	147	{name="outer", index=495, line=85, column=48, role=Read, code=Ordinary}
-uses	148	{name="y", index=497, line=85, column=54, role=Field, code=Ordinary}
-uses	149	{name="inner", index=499, line=85, column=58, role=Read, code=Ordinary}
-uses	150	{name="y", index=501, line=85, column=64, role=Field, code=Ordinary}
-uses	151	{name="outer", index=503, line=85, column=68, role=Read, code=Ordinary}
-uses	152	{name="z", index=505, line=85, column=74, role=Field, code=Ordinary}
-uses	153	{name="inner", index=507, line=85, column=78, role=Read, code=Ordinary}
-uses	154	{name="z", index=509, line=85, column=84, role=Field, code=Ordinary}
-uses	155	{name="rotationBetween", index=515, line=90, column=10, role=Bound, code=Ordinary}
-uses	156	{name="from", index=518, line=90, column=31, role=Bound, code=Ordinary}
-uses	157	{name="to", index=523, line=90, column=50, role=Bound, code=Ordinary}
-uses	158	{name="scalar", index=532, line=91, column=9, role=Bound, code=Ordinary}
-uses	159	{name="vectorDot", index=538, line=91, column=30, role=Read, code=Ordinary}
-uses	160	{name="from", index=540, line=91, column=40, role=Read, code=Ordinary}
-uses	161	{name="to", index=542, line=91, column=46, role=Read, code=Ordinary}
-uses	162	{name="scalar", index=547, line=92, column=7, role=Read, code=Ordinary}
-uses	163	{name="side", index=553, line=93, column=11, role=Bound, code=Ordinary}
-uses	164	{name="Math", index=557, line=93, column=26, role=Read, code=Ordinary}
-uses	165	{name="abs", index=559, line=93, column=31, role=Field, code=Ordinary}
-uses	166	{name="from", index=561, line=93, column=35, role=Read, code=Ordinary}
-uses	167	{name="x", index=563, line=93, column=40, role=Field, code=Ordinary}
-uses	168	{name="axis", index=598, line=94, column=15, role=Bound, code=Ordinary}
-uses	169	{name="vectorNormalize", index=602, line=94, column=30, role=Read, code=Ordinary}
-uses	170	{name="vectorCross", index=604, line=94, column=46, role=Read, code=Ordinary}
-uses	171	{name="from", index=606, line=94, column=58, role=Read, code=Ordinary}
-uses	172	{name="side", index=608, line=94, column=64, role=Read, code=Ordinary}
-uses	173	{name="axis", index=616, line=95, column=17, role=Read, code=Ordinary}
-uses	174	{name="x", index=618, line=95, column=22, role=Field, code=Ordinary}
-uses	175	{name="axis", index=622, line=95, column=28, role=Read, code=Ordinary}
-uses	176	{name="y", index=624, line=95, column=33, role=Field, code=Ordinary}
-uses	177	{name="axis", index=628, line=95, column=39, role=Read, code=Ordinary}
-uses	178	{name="z", index=630, line=95, column=44, role=Field, code=Ordinary}
-uses	179	{name="crossed", index=642, line=97, column=15, role=Bound, code=Ordinary}
-uses	180	{name="vectorCross", index=646, line=97, column=33, role=Read, code=Ordinary}
-uses	181	{name="from", index=648, line=97, column=45, role=Read, code=Ordinary}
-uses	182	{name="to", index=650, line=97, column=51, role=Read, code=Ordinary}
-uses	183	{name="crossedSquared", index=654, line=99, column=11, role=Bound, code=Ordinary}
-uses	184	{name="crossed", index=658, line=99, column=36, role=Read, code=Ordinary}
-uses	185	{name="x", index=660, line=99, column=44, role=Field, code=Ordinary}
-uses	186	{name="crossed", index=662, line=99, column=48, role=Read, code=Ordinary}
-uses	187	{name="x", index=664, line=99, column=56, role=Field, code=Ordinary}
-uses	188	{name="crossed", index=666, line=99, column=60, role=Read, code=Ordinary}
-uses	189	{name="y", index=668, line=99, column=68, role=Field, code=Ordinary}
-uses	190	{name="crossed", index=670, line=99, column=72, role=Read, code=Ordinary}
-uses	191	{name="y", index=672, line=99, column=80, role=Field, code=Ordinary}
-uses	192	{name="crossed", index=674, line=99, column=84, role=Read, code=Ordinary}
-uses	193	{name="z", index=676, line=99, column=92, role=Field, code=Ordinary}
-uses	194	{name="crossed", index=678, line=99, column=96, role=Read, code=Ordinary}
-uses	195	{name="z", index=680, line=99, column=104, role=Field, code=Ordinary}
-uses	196	{name="norm", index=683, line=100, column=11, role=Bound, code=Ordinary}
-uses	197	{name="Math", index=687, line=100, column=26, role=Read, code=Ordinary}
-uses	198	{name="sqrt", index=689, line=100, column=31, role=Field, code=Ordinary}
-uses	199	{name="crossedSquared", index=691, line=100, column=36, role=Read, code=Ordinary}
-uses	200	{name="scalar", index=693, line=100, column=53, role=Read, code=Ordinary}
-uses	201	{name="scalar", index=695, line=100, column=62, role=Read, code=Ordinary}
-uses	202	{name="crossed", index=702, line=101, column=17, role=Read, code=Ordinary}
-uses	203	{name="x", index=704, line=101, column=25, role=Field, code=Ordinary}
-uses	204	{name="norm", index=706, line=101, column=29, role=Read, code=Ordinary}
-uses	205	{name="crossed", index=710, line=101, column=38, role=Read, code=Ordinary}
-uses	206	{name="y", index=712, line=101, column=46, role=Field, code=Ordinary}
-uses	207	{name="norm", index=714, line=101, column=50, role=Read, code=Ordinary}
-uses	208	{name="crossed", index=718, line=101, column=59, role=Read, code=Ordinary}
-uses	209	{name="z", index=720, line=101, column=67, role=Field, code=Ordinary}
-uses	210	{name="norm", index=722, line=101, column=71, role=Read, code=Ordinary}
-uses	211	{name="scalar", index=726, line=101, column=80, role=Read, code=Ordinary}
-uses	212	{name="norm", index=728, line=101, column=89, role=Read, code=Ordinary}
-uses	213	{name="rotationRotate", index=734, line=106, column=10, role=Bound, code=Ordinary}
-uses	214	{name="vector", index=737, line=106, column=30, role=Bound, code=Ordinary}
-uses	215	{name="turn", index=742, line=106, column=51, role=Bound, code=Ordinary}
-uses	216	{name="axisPart", index=751, line=107, column=9, role=Bound, code=Ordinary}
-uses	217	{name="turn", index=758, line=107, column=33, role=Read, code=Ordinary}
-uses	218	{name="x", index=760, line=107, column=38, role=Field, code=Ordinary}
-uses	219	{name="turn", index=764, line=107, column=44, role=Read, code=Ordinary}
-uses	220	{name="y", index=766, line=107, column=49, role=Field, code=Ordinary}
-uses	221	{name="turn", index=770, line=107, column=55, role=Read, code=Ordinary}
-uses	222	{name="z", index=772, line=107, column=60, role=Field, code=Ordinary}
-uses	223	{name="twiceCross", index=777, line=108, column=13, role=Bound, code=Ordinary}
-uses	224	{name="vectorScale", index=781, line=108, column=34, role=Read, code=Ordinary}
-uses	225	{name="vectorCross", index=783, line=108, column=46, role=Read, code=Ordinary}
-uses	226	{name="axisPart", index=785, line=108, column=58, role=Read, code=Ordinary}
-uses	227	{name="vector", index=787, line=108, column=68, role=Read, code=Ordinary}
-uses	228	{name="vectorAdd", index=794, line=109, column=10, role=Read, code=Ordinary}
-uses	229	{name="vector", index=796, line=109, column=20, role=Read, code=Ordinary}
-uses	230	{name="vectorAdd", index=798, line=109, column=28, role=Read, code=Ordinary}
-uses	231	{name="vectorScale", index=800, line=109, column=38, role=Read, code=Ordinary}
-uses	232	{name="twiceCross", index=802, line=109, column=50, role=Read, code=Ordinary}
-uses	233	{name="turn", index=804, line=109, column=62, role=Read, code=Ordinary}
-uses	234	{name="w", index=806, line=109, column=67, role=Field, code=Ordinary}
-uses	235	{name="vectorCross", index=809, line=109, column=71, role=Read, code=Ordinary}
-uses	236	{name="axisPart", index=811, line=109, column=83, role=Read, code=Ordinary}
-uses	237	{name="twiceCross", index=813, line=109, column=93, role=Read, code=Ordinary}
-uses	238	{name="poseCompose", index=833, line=118, column=10, role=Bound, code=Ordinary}
-uses	239	{name="parent", index=836, line=118, column=27, role=Bound, code=Ordinary}
-uses	240	{name="local", index=841, line=118, column=46, role=Bound, code=Ordinary}
-uses	241	{name="vectorAdd", index=853, line=120, column=15, role=Read, code=Ordinary}
-uses	242	{name="parent", index=855, line=120, column=25, role=Read, code=Ordinary}
-uses	243	{name="position", index=857, line=120, column=32, role=Field, code=Ordinary}
-uses	244	{name="rotationRotate", index=859, line=120, column=42, role=Read, code=Ordinary}
-uses	245	{name="local", index=861, line=120, column=57, role=Read, code=Ordinary}
-uses	246	{name="position", index=863, line=120, column=63, role=Field, code=Ordinary}
-uses	247	{name="parent", index=865, line=120, column=73, role=Read, code=Ordinary}
-uses	248	{name="rotation", index=867, line=120, column=80, role=Field, code=Ordinary}
-uses	249	{name="rotationMultiply", index=873, line=121, column=15, role=Read, code=Ordinary}
-uses	250	{name="parent", index=875, line=121, column=32, role=Read, code=Ordinary}
-uses	251	{name="rotation", index=877, line=121, column=39, role=Field, code=Ordinary}
-uses	252	{name="local", index=879, line=121, column=49, role=Read, code=Ordinary}
-uses	253	{name="rotation", index=881, line=121, column=55, role=Field, code=Ordinary}
-uses	254	{name="MODULUS", index=888, line=128, column=7, role=Bound, code=Ordinary}
-uses	255	{name="nextSeed", index=895, line=130, column=10, role=Bound, code=Ordinary}
-uses	256	{name="seed", index=897, line=130, column=19, role=Bound, code=Ordinary}
-uses	257	{name="seed", index=906, line=131, column=11, role=Read, code=Ordinary}
-uses	258	{name="MODULUS", index=911, line=131, column=27, role=Read, code=Ordinary}
-uses	259	{name="unitOf", index=915, line=135, column=10, role=Bound, code=Ordinary}
-uses	260	{name="seed", index=917, line=135, column=17, role=Bound, code=Ordinary}
-uses	261	{name="to_number", index=925, line=136, column=10, role=Read, code=Ordinary}
-uses	262	{name="seed", index=927, line=136, column=20, role=Read, code=Ordinary}
-uses	263	{name="normalizedTurn", index=936, line=140, column=10, role=Bound, code=Ordinary}
-uses	264	{name="turn", index=939, line=140, column=30, role=Bound, code=Ordinary}
-uses	265	{name="length", index=948, line=141, column=9, role=Bound, code=Ordinary}
-uses	266	{name="Math", index=952, line=141, column=26, role=Read, code=Ordinary}
-uses	267	{name="sqrt", index=954, line=141, column=31, role=Field, code=Ordinary}
-uses	268	{name="turn", index=956, line=141, column=36, role=Read, code=Ordinary}
-uses	269	{name="x", index=958, line=141, column=41, role=Field, code=Ordinary}
-uses	270	{name="turn", index=960, line=141, column=45, role=Read, code=Ordinary}
-uses	271	{name="x", index=962, line=141, column=50, role=Field, code=Ordinary}
-uses	272	{name="turn", index=964, line=141, column=54, role=Read, code=Ordinary}
-uses	273	{name="y", index=966, line=141, column=59, role=Field, code=Ordinary}
-uses	274	{name="turn", index=968, line=141, column=63, role=Read, code=Ordinary}
-uses	275	{name="y", index=970, line=141, column=68, role=Field, code=Ordinary}
-uses	276	{name="turn", index=972, line=141, column=72, role=Read, code=Ordinary}
-uses	277	{name="z", index=974, line=141, column=77, role=Field, code=Ordinary}
-uses	278	{name="turn", index=976, line=141, column=81, role=Read, code=Ordinary}
-uses	279	{name="z", index=978, line=141, column=86, role=Field, code=Ordinary}
-uses	280	{name="turn", index=980, line=141, column=90, role=Read, code=Ordinary}
-uses	281	{name="w", index=982, line=141, column=95, role=Field, code=Ordinary}
-uses	282	{name="turn", index=984, line=141, column=99, role=Read, code=Ordinary}
-uses	283	{name="w", index=986, line=141, column=104, role=Field, code=Ordinary}
-uses	284	{name="length", index=991, line=142, column=7, role=Read, code=Ordinary}
-uses	285	{name="turn", index=1022, line=145, column=17, role=Read, code=Ordinary}
-uses	286	{name="x", index=1024, line=145, column=22, role=Field, code=Ordinary}
-uses	287	{name="length", index=1026, line=145, column=26, role=Read, code=Ordinary}
-uses	288	{name="turn", index=1030, line=145, column=37, role=Read, code=Ordinary}
-uses	289	{name="y", index=1032, line=145, column=42, role=Field, code=Ordinary}
-uses	290	{name="length", index=1034, line=145, column=46, role=Read, code=Ordinary}
-uses	291	{name="turn", index=1038, line=145, column=57, role=Read, code=Ordinary}
-uses	292	{name="z", index=1040, line=145, column=62, role=Field, code=Ordinary}
-uses	293	{name="length", index=1042, line=145, column=66, role=Read, code=Ordinary}
-uses	294	{name="turn", index=1046, line=145, column=77, role=Read, code=Ordinary}
-uses	295	{name="w", index=1048, line=145, column=82, role=Field, code=Ordinary}
-uses	296	{name="length", index=1050, line=145, column=86, role=Read, code=Ordinary}
-uses	297	{name="draws", index=1100, line=156, column=10, role=Bound, code=Ordinary}
-uses	298	{name="seed", index=1102, line=156, column=16, role=Bound, code=Ordinary}
-uses	299	{name="count", index=1106, line=156, column=27, role=Bound, code=Ordinary}
-uses	300	{name="next", index=1115, line=157, column=7, role=Bound, code=Ordinary}
-uses	301	{name="seed", index=1119, line=157, column=19, role=Read, code=Ordinary}
-uses	302	{name="numbers", index=1123, line=158, column=13, role=Bound, code=Ordinary}
-uses	303	{name="k", index=1135, line=159, column=12, role=Bound, code=Ordinary}
-uses	304	{name="k", index=1141, line=159, column=24, role=Read, code=Ordinary}
-uses	305	{name="count", index=1143, line=159, column=28, role=Read, code=Ordinary}
-uses	306	{name="k", index=1146, line=159, column=37, role=Updated, code=Ordinary}
-uses	307	{name="next", index=1149, line=160, column=5, role=Assigned, code=Ordinary}
-uses	308	{name="nextSeed", index=1151, line=160, column=12, role=Read, code=Ordinary}
-uses	309	{name="next", index=1153, line=160, column=21, role=Read, code=Ordinary}
-uses	310	{name="numbers", index=1156, line=161, column=5, role=Read, code=Ordinary}
-uses	311	{name="push", index=1158, line=161, column=13, role=Field, code=Ordinary}
-uses	312	{name="unitOf", index=1160, line=161, column=18, role=Read, code=Ordinary}
-uses	313	{name="next", index=1162, line=161, column=25, role=Read, code=Ordinary}
-uses	314	{name="numbers", index=1171, line=163, column=21, role=Read, code=Ordinary}
-uses	315	{name="next", index=1175, line=163, column=36, role=Read, code=Ordinary}
-uses	316	{name="vectorAt", index=1180, line=166, column=10, role=Bound, code=Ordinary}
-uses	317	{name="numbers", index=1183, line=166, column=24, role=Bound, code=Ordinary}
-uses	318	{name="place", index=1189, line=166, column=43, role=Bound, code=Ordinary}
-uses	319	{name="numbers", index=1201, line=167, column=15, role=Read, code=Ordinary}
-uses	320	{name="place", index=1203, line=167, column=23, role=Read, code=Ordinary}
-uses	321	{name="numbers", index=1208, line=167, column=34, role=Read, code=Ordinary}
-uses	322	{name="place", index=1210, line=167, column=42, role=Read, code=Ordinary}
-uses	323	{name="numbers", index=1217, line=167, column=57, role=Read, code=Ordinary}
-uses	324	{name="place", index=1219, line=167, column=65, role=Read, code=Ordinary}
-uses	325	{name="scene", index=1227, line=170, column=10, role=Bound, code=Ordinary}
-uses	326	{name="nodes", index=1229, line=170, column=16, role=Bound, code=Ordinary}
-uses	327	{name="pointCount", index=1233, line=170, column=28, role=Bound, code=Ordinary}
-uses	328	{name="seed", index=1242, line=171, column=7, role=Bound, code=Ordinary}
-uses	329	{name="locals", index=1250, line=172, column=13, role=Bound, code=Ordinary}
-uses	330	{name="spins", index=1261, line=173, column=13, role=Bound, code=Ordinary}
-uses	331	{name="axes", index=1272, line=174, column=13, role=Bound, code=Ordinary}
-uses	332	{name="points", index=1283, line=175, column=13, role=Bound, code=Ordinary}
-uses	333	{name="i", index=1295, line=176, column=12, role=Bound, code=Ordinary}
-uses	334	{name="i", index=1301, line=176, column=24, role=Read, code=Ordinary}
-uses	335	{name="nodes", index=1303, line=176, column=28, role=Read, code=Ordinary}
-uses	336	{name="i", index=1306, line=176, column=37, role=Updated, code=Ordinary}
-uses	337	{name="drawn", index=1311, line=177, column=15, role=Bound, code=Ordinary}
-uses	338	{name="draws", index=1315, line=177, column=30, role=Read, code=Ordinary}
-uses	339	{name="seed", index=1317, line=177, column=36, role=Read, code=Ordinary}
-uses	340	{name="seed", index=1322, line=178, column=5, role=Assigned, code=Ordinary}
-uses	341	{name="drawn", index=1324, line=178, column=12, role=Read, code=Ordinary}
-uses	342	{name="seed", index=1326, line=178, column=18, role=Field, code=Ordinary}
-uses	343	{name="position", index=1330, line=179, column=15, role=Bound, code=Ordinary}
-uses	344	{name="vectorAt", index=1334, line=179, column=34, role=Read, code=Ordinary}
-uses	345	{name="drawn", index=1337, line=179, column=48, role=Read, code=Ordinary}
-uses	346	{name="numbers", index=1339, line=179, column=54, role=Field, code=Ordinary}
-uses	347	{name="from", index=1346, line=180, column=15, role=Bound, code=Ordinary}
-uses	348	{name="vectorNormalize", index=1350, line=180, column=30, role=Read, code=Ordinary}
-uses	349	{name="vectorAt", index=1352, line=180, column=46, role=Read, code=Ordinary}
-uses	350	{name="drawn", index=1355, line=180, column=60, role=Read, code=Ordinary}
-uses	351	{name="numbers", index=1357, line=180, column=66, role=Field, code=Ordinary}
-uses	352	{name="to", index=1365, line=181, column=15, role=Bound, code=Ordinary}
-uses	353	{name="vectorNormalize", index=1369, line=181, column=28, role=Read, code=Ordinary}
-uses	354	{name="vectorAt", index=1371, line=181, column=44, role=Read, code=Ordinary}
-uses	355	{name="drawn", index=1374, line=181, column=58, role=Read, code=Ordinary}
-uses	356	{name="numbers", index=1376, line=181, column=64, role=Field, code=Ordinary}
-uses	357	{name="locals", index=1382, line=182, column=5, role=Read, code=Ordinary}
-uses	358	{name="push", index=1384, line=182, column=12, role=Field, code=Ordinary}
-uses	359	{name="position", index=1389, line=182, column=29, role=Read, code=Ordinary}
-uses	360	{name="rotationBetween", index=1393, line=182, column=49, role=Read, code=Ordinary}
-uses	361	{name="from", index=1395, line=182, column=65, role=Read, code=Ordinary}
-uses	362	{name="to", index=1397, line=182, column=71, role=Read, code=Ordinary}
-uses	363	{name="nudge", index=1404, line=183, column=15, role=Bound, code=Ordinary}
-uses	364	{name="vectorScale", index=1408, line=183, column=31, role=Read, code=Ordinary}
-uses	365	{name="vectorAt", index=1410, line=183, column=43, role=Read, code=Ordinary}
-uses	366	{name="drawn", index=1413, line=183, column=57, role=Read, code=Ordinary}
-uses	367	{name="numbers", index=1415, line=183, column=63, role=Field, code=Ordinary}
-uses	368	{name="nudged", index=1425, line=184, column=15, role=Bound, code=Ordinary}
-uses	369	{name="vectorNormalize", index=1429, line=184, column=32, role=Read, code=Ordinary}
-uses	370	{name="vectorAdd", index=1431, line=184, column=48, role=Read, code=Ordinary}
-uses	371	{name="to", index=1433, line=184, column=58, role=Read, code=Ordinary}
-uses	372	{name="nudge", index=1435, line=184, column=62, role=Read, code=Ordinary}
-uses	373	{name="spins", index=1439, line=185, column=5, role=Read, code=Ordinary}
-uses	374	{name="push", index=1441, line=185, column=11, role=Field, code=Ordinary}
-uses	375	{name="rotationBetween", index=1443, line=185, column=16, role=Read, code=Ordinary}
-uses	376	{name="to", index=1445, line=185, column=32, role=Read, code=Ordinary}
-uses	377	{name="nudged", index=1447, line=185, column=36, role=Read, code=Ordinary}
-uses	378	{name="axes", index=1451, line=186, column=5, role=Read, code=Ordinary}
-uses	379	{name="push", index=1453, line=186, column=10, role=Field, code=Ordinary}
-uses	380	{name="vectorNormalize", index=1455, line=186, column=15, role=Read, code=Ordinary}
-uses	381	{name="vectorAt", index=1457, line=186, column=31, role=Read, code=Ordinary}
-uses	382	{name="drawn", index=1460, line=186, column=45, role=Read, code=Ordinary}
-uses	383	{name="numbers", index=1462, line=186, column=51, role=Field, code=Ordinary}
-uses	384	{name="j", index=1473, line=188, column=12, role=Bound, code=Ordinary}
-uses	385	{name="j", index=1479, line=188, column=24, role=Read, code=Ordinary}
-uses	386	{name="pointCount", index=1481, line=188, column=28, role=Read, code=Ordinary}
-uses	387	{name="j", index=1484, line=188, column=42, role=Updated, code=Ordinary}
-uses	388	{name="drawn", index=1489, line=189, column=15, role=Bound, code=Ordinary}
-uses	389	{name="draws", index=1493, line=189, column=30, role=Read, code=Ordinary}
-uses	390	{name="seed", index=1495, line=189, column=36, role=Read, code=Ordinary}
-uses	391	{name="seed", index=1500, line=190, column=5, role=Assigned, code=Ordinary}
-uses	392	{name="drawn", index=1502, line=190, column=12, role=Read, code=Ordinary}
-uses	393	{name="seed", index=1504, line=190, column=18, role=Field, code=Ordinary}
-uses	394	{name="points", index=1506, line=191, column=5, role=Read, code=Ordinary}
-uses	395	{name="push", index=1508, line=191, column=12, role=Field, code=Ordinary}
-uses	396	{name="vectorAt", index=1510, line=191, column=17, role=Read, code=Ordinary}
-uses	397	{name="drawn", index=1513, line=191, column=31, role=Read, code=Ordinary}
-uses	398	{name="numbers", index=1515, line=191, column=37, role=Field, code=Ordinary}
-uses	399	{name="locals", index=1526, line=193, column=20, role=Read, code=Ordinary}
-uses	400	{name="spins", index=1530, line=193, column=35, role=Read, code=Ordinary}
-uses	401	{name="axes", index=1534, line=193, column=48, role=Read, code=Ordinary}
-uses	402	{name="points", index=1538, line=193, column=62, role=Read, code=Ordinary}
-uses	403	{name="copied", index=1543, line=197, column=10, role=Bound, code=Ordinary}
-uses	404	{name="pose", index=1546, line=197, column=22, role=Bound, code=Ordinary}
-uses	405	{name="pose", index=1561, line=199, column=20, role=Read, code=Ordinary}
-uses	406	{name="position", index=1563, line=199, column=25, role=Field, code=Ordinary}
-uses	407	{name="x", index=1565, line=199, column=34, role=Field, code=Ordinary}
-uses	408	{name="pose", index=1569, line=199, column=40, role=Read, code=Ordinary}
-uses	409	{name="position", index=1571, line=199, column=45, role=Field, code=Ordinary}
-uses	410	{name="y", index=1573, line=199, column=54, role=Field, code=Ordinary}
-uses	411	{name="pose", index=1577, line=199, column=60, role=Read, code=Ordinary}
-uses	412	{name="position", index=1579, line=199, column=65, role=Field, code=Ordinary}
-uses	413	{name="z", index=1581, line=199, column=74, role=Field, code=Ordinary}
-uses	414	{name="pose", index=1589, line=200, column=20, role=Read, code=Ordinary}
-uses	415	{name="rotation", index=1591, line=200, column=25, role=Field, code=Ordinary}
-uses	416	{name="x", index=1593, line=200, column=34, role=Field, code=Ordinary}
-uses	417	{name="pose", index=1597, line=200, column=40, role=Read, code=Ordinary}
-uses	418	{name="rotation", index=1599, line=200, column=45, role=Field, code=Ordinary}
-uses	419	{name="y", index=1601, line=200, column=54, role=Field, code=Ordinary}
-uses	420	{name="pose", index=1605, line=200, column=60, role=Read, code=Ordinary}
-uses	421	{name="rotation", index=1607, line=200, column=65, role=Field, code=Ordinary}
-uses	422	{name="z", index=1609, line=200, column=74, role=Field, code=Ordinary}
-uses	423	{name="pose", index=1613, line=200, column=80, role=Read, code=Ordinary}
-uses	424	{name="rotation", index=1615, line=200, column=85, role=Field, code=Ordinary}
-uses	425	{name="w", index=1617, line=200, column=94, role=Field, code=Ordinary}
-uses	426	{name="turned", index=1624, line=206, column=10, role=Bound, code=Ordinary}
-uses	427	{name="local", index=1627, line=206, column=22, role=Bound, code=Ordinary}
-uses	428	{name="spin", index=1632, line=206, column=40, role=Bound, code=Ordinary}
-uses	429	{name="local", index=1647, line=208, column=20, role=Read, code=Ordinary}
-uses	430	{name="position", index=1649, line=208, column=26, role=Field, code=Ordinary}
-uses	431	{name="x", index=1651, line=208, column=35, role=Field, code=Ordinary}
-uses	432	{name="local", index=1655, line=208, column=41, role=Read, code=Ordinary}
-uses	433	{name="position", index=1657, line=208, column=47, role=Field, code=Ordinary}
-uses	434	{name="y", index=1659, line=208, column=56, role=Field, code=Ordinary}
-uses	435	{name="local", index=1663, line=208, column=62, role=Read, code=Ordinary}
-uses	436	{name="position", index=1665, line=208, column=68, role=Field, code=Ordinary}
-uses	437	{name="z", index=1667, line=208, column=77, role=Field, code=Ordinary}
-uses	438	{name="normalizedTurn", index=1672, line=209, column=15, role=Read, code=Ordinary}
-uses	439	{name="rotationMultiply", index=1674, line=209, column=30, role=Read, code=Ordinary}
-uses	440	{name="local", index=1676, line=209, column=47, role=Read, code=Ordinary}
-uses	441	{name="rotation", index=1678, line=209, column=53, role=Field, code=Ordinary}
-uses	442	{name="spin", index=1680, line=209, column=63, role=Read, code=Ordinary}
-uses	443	{name="worldTurn", index=1688, line=215, column=10, role=Bound, code=Ordinary}
-uses	444	{name="world", index=1691, line=215, column=25, role=Bound, code=Ordinary}
-uses	445	{name="axis", index=1696, line=215, column=43, role=Bound, code=Ordinary}
-uses	446	{name="rotationBetween", index=1705, line=216, column=10, role=Read, code=Ordinary}
-uses	447	{name="vectorNormalize", index=1707, line=216, column=26, role=Read, code=Ordinary}
-uses	448	{name="world", index=1709, line=216, column=42, role=Read, code=Ordinary}
-uses	449	{name="position", index=1711, line=216, column=48, role=Field, code=Ordinary}
-uses	450	{name="rotationRotate", index=1714, line=216, column=59, role=Read, code=Ordinary}
-uses	451	{name="axis", index=1716, line=216, column=74, role=Read, code=Ordinary}
-uses	452	{name="world", index=1718, line=216, column=80, role=Read, code=Ordinary}
-uses	453	{name="rotation", index=1720, line=216, column=86, role=Field, code=Ordinary}
-uses	454	{name="movedPoint", index=1726, line=220, column=10, role=Bound, code=Ordinary}
-uses	455	{name="world", index=1729, line=220, column=26, role=Bound, code=Ordinary}
-uses	456	{name="point", index=1734, line=220, column=44, role=Bound, code=Ordinary}
-uses	457	{name="vectorAdd", index=1743, line=221, column=10, role=Read, code=Ordinary}
-uses	458	{name="world", index=1745, line=221, column=20, role=Read, code=Ordinary}
-uses	459	{name="position", index=1747, line=221, column=26, role=Field, code=Ordinary}
-uses	460	{name="rotationRotate", index=1749, line=221, column=36, role=Read, code=Ordinary}
-uses	461	{name="point", index=1751, line=221, column=51, role=Read, code=Ordinary}
-uses	462	{name="world", index=1753, line=221, column=58, role=Read, code=Ordinary}
-uses	463	{name="rotation", index=1755, line=221, column=64, role=Field, code=Ordinary}
-uses	464	{name="frame", index=1761, line=228, column=10, role=Bound, code=Ordinary}
-uses	465	{name="locals", index=1764, line=228, column=22, role=Bound, code=Ordinary}
-uses	466	{name="worlds", index=1771, line=228, column=44, role=Bound, code=Ordinary}
-uses	467	{name="given", index=1778, line=228, column=65, role=Bound, code=Ordinary}
-uses	468	{name="nodes", index=1782, line=228, column=79, role=Bound, code=Ordinary}
-uses	469	{name="points", index=1786, line=228, column=91, role=Bound, code=Ordinary}
-uses	470	{name="sum", index=1794, line=229, column=7, role=Bound, code=Ordinary}
-uses	471	{name="i", index=1803, line=230, column=12, role=Bound, code=Ordinary}
-uses	472	{name="i", index=1809, line=230, column=24, role=Read, code=Ordinary}
-uses	473	{name="nodes", index=1811, line=230, column=28, role=Read, code=Ordinary}
-uses	474	{name="i", index=1814, line=230, column=37, role=Updated, code=Ordinary}
-uses	475	{name="locals", index=1817, line=231, column=5, role=Read, code=Ordinary}
-uses	476	{name="i", index=1819, line=231, column=12, role=Read, code=Ordinary}
-uses	477	{name="turned", index=1822, line=231, column=17, role=Read, code=Ordinary}
-uses	478	{name="locals", index=1825, line=231, column=29, role=Read, code=Ordinary}
-uses	479	{name="i", index=1827, line=231, column=36, role=Read, code=Ordinary}
-uses	480	{name="given", index=1831, line=231, column=45, role=Read, code=Ordinary}
-uses	481	{name="spins", index=1833, line=231, column=51, role=Field, code=Ordinary}
-uses	482	{name="i", index=1835, line=231, column=57, role=Read, code=Ordinary}
-uses	483	{name="worlds", index=1840, line=233, column=3, role=Read, code=Ordinary}
-uses	484	{name="copied", index=1845, line=233, column=15, role=Read, code=Ordinary}
-uses	485	{name="locals", index=1848, line=233, column=27, role=Read, code=Ordinary}
-uses	486	{name="i", index=1857, line=234, column=12, role=Bound, code=Ordinary}
-uses	487	{name="i", index=1863, line=234, column=24, role=Read, code=Ordinary}
-uses	488	{name="nodes", index=1865, line=234, column=28, role=Read, code=Ordinary}
-uses	489	{name="i", index=1868, line=234, column=37, role=Updated, code=Ordinary}
-uses	490	{name="worlds", index=1871, line=235, column=5, role=Read, code=Ordinary}
-uses	491	{name="i", index=1873, line=235, column=12, role=Read, code=Ordinary}
-uses	492	{name="poseCompose", index=1876, line=235, column=17, role=Read, code=Ordinary}
-uses	493	{name="worlds", index=1879, line=235, column=34, role=Read, code=Ordinary}
-uses	494	{name="div_trunc", index=1881, line=235, column=41, role=Read, code=Ordinary}
-uses	495	{name="i", index=1883, line=235, column=51, role=Read, code=Ordinary}
-uses	496	{name="locals", index=1892, line=235, column=68, role=Read, code=Ordinary}
-uses	497	{name="i", index=1894, line=235, column=75, role=Read, code=Ordinary}
-uses	498	{name="i", index=1902, line=237, column=12, role=Bound, code=Ordinary}
-uses	499	{name="i", index=1908, line=237, column=24, role=Read, code=Ordinary}
-uses	500	{name="nodes", index=1910, line=237, column=28, role=Read, code=Ordinary}
-uses	501	{name="i", index=1913, line=237, column=37, role=Updated, code=Ordinary}
-uses	502	{name="turn", index=1918, line=238, column=15, role=Bound, code=Ordinary}
-uses	503	{name="worldTurn", index=1922, line=238, column=32, role=Read, code=Ordinary}
-uses	504	{name="worlds", index=1925, line=238, column=47, role=Read, code=Ordinary}
-uses	505	{name="i", index=1927, line=238, column=54, role=Read, code=Ordinary}
-uses	506	{name="given", index=1931, line=238, column=63, role=Read, code=Ordinary}
-uses	507	{name="axes", index=1933, line=238, column=69, role=Field, code=Ordinary}
-uses	508	{name="i", index=1935, line=238, column=74, role=Read, code=Ordinary}
-uses	509	{name="sum", index=1939, line=239, column=5, role=Assigned, code=Ordinary}
-uses	510	{name="sum", index=1941, line=239, column=11, role=Read, code=Ordinary}
-uses	511	{name="turn", index=1943, line=239, column=17, role=Read, code=Ordinary}
-uses	512	{name="x", index=1945, line=239, column=22, role=Field, code=Ordinary}
-uses	513	{name="turn", index=1947, line=239, column=26, role=Read, code=Ordinary}
-uses	514	{name="y", index=1949, line=239, column=31, role=Field, code=Ordinary}
-uses	515	{name="turn", index=1951, line=239, column=35, role=Read, code=Ordinary}
-uses	516	{name="z", index=1953, line=239, column=40, role=Field, code=Ordinary}
-uses	517	{name="turn", index=1955, line=239, column=44, role=Read, code=Ordinary}
-uses	518	{name="w", index=1957, line=239, column=49, role=Field, code=Ordinary}
-uses	519	{name="j", index=1963, line=241, column=12, role=Bound, code=Ordinary}
-uses	520	{name="j", index=1969, line=241, column=24, role=Read, code=Ordinary}
-uses	521	{name="points", index=1971, line=241, column=28, role=Read, code=Ordinary}
-uses	522	{name="j", index=1974, line=241, column=38, role=Updated, code=Ordinary}
-uses	523	{name="moved", index=1979, line=242, column=15, role=Bound, code=Ordinary}
-uses	524	{name="movedPoint", index=1983, line=242, column=31, role=Read, code=Ordinary}
-uses	525	{name="worlds", index=1986, line=242, column=47, role=Read, code=Ordinary}
-uses	526	{name="j", index=1988, line=242, column=54, role=Read, code=Ordinary}
-uses	527	{name="nodes", index=1990, line=242, column=58, role=Read, code=Ordinary}
-uses	528	{name="given", index=1994, line=242, column=71, role=Read, code=Ordinary}
-uses	529	{name="points", index=1996, line=242, column=77, role=Field, code=Ordinary}
-uses	530	{name="j", index=1998, line=242, column=84, role=Read, code=Ordinary}
-uses	531	{name="sum", index=2002, line=243, column=5, role=Assigned, code=Ordinary}
-uses	532	{name="sum", index=2004, line=243, column=11, role=Read, code=Ordinary}
-uses	533	{name="moved", index=2006, line=243, column=17, role=Read, code=Ordinary}
-uses	534	{name="x", index=2008, line=243, column=23, role=Field, code=Ordinary}
-uses	535	{name="moved", index=2010, line=243, column=27, role=Read, code=Ordinary}
-uses	536	{name="y", index=2012, line=243, column=33, role=Field, code=Ordinary}
-uses	537	{name="moved", index=2014, line=243, column=37, role=Read, code=Ordinary}
-uses	538	{name="z", index=2016, line=243, column=43, role=Field, code=Ordinary}
-uses	539	{name="sum", index=2020, line=245, column=10, role=Read, code=Ordinary}
-uses	540	{name="sizeGiven", index=2024, line=253, column=10, role=Bound, code=Ordinary}
-uses	541	{name="place", index=2026, line=253, column=20, role=Bound, code=Ordinary}
-uses	542	{name="full", index=2030, line=253, column=32, role=Bound, code=Ordinary}
-uses	543	{name="process", index=2038, line=254, column=10, role=Read, code=Ordinary}
-uses	544	{name="argv", index=2040, line=254, column=18, role=Field, code=Ordinary}
-uses	545	{name="length", index=2042, line=254, column=23, role=Field, code=Ordinary}
-uses	546	{name="place", index=2046, line=254, column=36, role=Read, code=Ordinary}
-uses	547	{name="to_i64", index=2048, line=254, column=44, role=Read, code=Ordinary}
-uses	548	{name="Number", index=2050, line=254, column=51, role=Read, code=Ordinary}
-uses	549	{name="process", index=2052, line=254, column=58, role=Read, code=Ordinary}
-uses	550	{name="argv", index=2054, line=254, column=66, role=Field, code=Ordinary}
-uses	551	{name="place", index=2058, line=254, column=75, role=Read, code=Ordinary}
-uses	552	{name="full", index=2063, line=254, column=86, role=Read, code=Ordinary}
-uses	553	{name="main", index=2067, line=257, column=10, role=Bound, code=Ordinary}
-uses	554	{name="rounds", index=2074, line=258, column=9, role=Bound, code=Ordinary}
-uses	555	{name="sizeGiven", index=2078, line=258, column=23, role=Read, code=Ordinary}
-uses	556	{name="ROUNDS", index=2082, line=258, column=36, role=Read, code=Ordinary}
-uses	557	{name="nodes", index=2086, line=259, column=9, role=Bound, code=Ordinary}
-uses	558	{name="sizeGiven", index=2090, line=259, column=22, role=Read, code=Ordinary}
-uses	559	{name="NODES", index=2094, line=259, column=35, role=Read, code=Ordinary}
-uses	560	{name="points", index=2098, line=260, column=9, role=Bound, code=Ordinary}
-uses	561	{name="sizeGiven", index=2102, line=260, column=23, role=Read, code=Ordinary}
-uses	562	{name="POINTS", index=2106, line=260, column=36, role=Read, code=Ordinary}
-uses	563	{name="rounds", index=2111, line=261, column=7, role=Read, code=Ordinary}
-uses	564	{name="nodes", index=2115, line=261, column=21, role=Read, code=Ordinary}
-uses	565	{name="points", index=2119, line=261, column=34, role=Read, code=Ordinary}
-uses	566	{name="print_line", index=2124, line=262, column=5, role=Read, code=Ordinary}
-uses	567	{name="made", index=2134, line=265, column=13, role=Bound, code=Ordinary}
-uses	568	{name="scene", index=2138, line=265, column=27, role=Read, code=Ordinary}
-uses	569	{name="nodes", index=2140, line=265, column=33, role=Read, code=Ordinary}
-uses	570	{name="points", index=2142, line=265, column=40, role=Read, code=Ordinary}
-uses	571	{name="locals", index=2147, line=268, column=13, role=Bound, code=Ordinary}
-uses	572	{name="worlds", index=2158, line=269, column=13, role=Bound, code=Ordinary}
-uses	573	{name="i", index=2170, line=270, column=12, role=Bound, code=Ordinary}
-uses	574	{name="i", index=2176, line=270, column=24, role=Read, code=Ordinary}
-uses	575	{name="nodes", index=2178, line=270, column=28, role=Read, code=Ordinary}
-uses	576	{name="i", index=2181, line=270, column=37, role=Updated, code=Ordinary}
-uses	577	{name="locals", index=2184, line=271, column=5, role=Read, code=Ordinary}
-uses	578	{name="push", index=2186, line=271, column=12, role=Field, code=Ordinary}
-uses	579	{name="copied", index=2188, line=271, column=17, role=Read, code=Ordinary}
-uses	580	{name="made", index=2191, line=271, column=29, role=Read, code=Ordinary}
-uses	581	{name="locals", index=2193, line=271, column=34, role=Field, code=Ordinary}
-uses	582	{name="i", index=2195, line=271, column=41, role=Read, code=Ordinary}
-uses	583	{name="worlds", index=2200, line=272, column=5, role=Read, code=Ordinary}
-uses	584	{name="push", index=2202, line=272, column=12, role=Field, code=Ordinary}
-uses	585	{name="copied", index=2204, line=272, column=17, role=Read, code=Ordinary}
-uses	586	{name="made", index=2207, line=272, column=29, role=Read, code=Ordinary}
-uses	587	{name="locals", index=2209, line=272, column=34, role=Field, code=Ordinary}
-uses	588	{name="i", index=2211, line=272, column=41, role=Read, code=Ordinary}
-uses	589	{name="sum", index=2218, line=274, column=7, role=Bound, code=Ordinary}
-uses	590	{name="r", index=2227, line=275, column=12, role=Bound, code=Ordinary}
-uses	591	{name="r", index=2233, line=275, column=24, role=Read, code=Ordinary}
-uses	592	{name="rounds", index=2235, line=275, column=28, role=Read, code=Ordinary}
-uses	593	{name="r", index=2238, line=275, column=38, role=Updated, code=Ordinary}
-uses	594	{name="sum", index=2241, line=276, column=5, role=Assigned, code=Ordinary}
-uses	595	{name="sum", index=2243, line=276, column=11, role=Read, code=Ordinary}
-uses	596	{name="frame", index=2245, line=276, column=17, role=Read, code=Ordinary}
-uses	597	{name="locals", index=2248, line=276, column=29, role=Read, code=Ordinary}
-uses	598	{name="worlds", index=2251, line=276, column=43, role=Read, code=Ordinary}
-uses	599	{name="made", index=2254, line=276, column=56, role=Read, code=Ordinary}
-uses	600	{name="nodes", index=2256, line=276, column=62, role=Read, code=Ordinary}
-uses	601	{name="points", index=2258, line=276, column=69, role=Read, code=Ordinary}
-uses	602	{name="checksum", index=2263, line=279, column=9, role=Bound, code=Ordinary}
-uses	603	{name="to_i64", index=2267, line=279, column=25, role=Read, code=Ordinary}
-uses	604	{name="Math", index=2269, line=279, column=32, role=Read, code=Ordinary}
-uses	605	{name="trunc", index=2271, line=279, column=37, role=Field, code=Ordinary}
-uses	606	{name="sum", index=2273, line=279, column=43, role=Read, code=Ordinary}
-uses	607	{name="print_line", index=2279, line=280, column=3, role=Read, code=Ordinary}
-uses	608	{name="rounds", index=2282, line=280, column=17, role=Read, code=Ordinary}
-uses	609	{name="nodes", index=2284, line=280, column=37, role=Read, code=Ordinary}
-uses	610	{name="points", index=2286, line=280, column=56, role=Read, code=Ordinary}
-uses	611	{name="print_line", index=2290, line=281, column=3, role=Read, code=Ordinary}
-uses	612	{name="checksum", index=2293, line=281, column=26, role=Read, code=Ordinary}
-uses	613	{name="main", index=2298, line=284, column=1, role=Read, code=Ordinary}
+uses	74	{name="math_sqrt", index=263, line=61, column=10, role=Read, code=Ordinary}
+uses	75	{name="vectorDot", index=265, line=61, column=20, role=Read, code=Ordinary}
+uses	76	{name="vector", index=267, line=61, column=30, role=Read, code=Ordinary}
+uses	77	{name="vector", index=269, line=61, column=38, role=Read, code=Ordinary}
+uses	78	{name="vectorNormalize", index=275, line=65, column=10, role=Bound, code=Ordinary}
+uses	79	{name="vector", index=278, line=65, column=31, role=Bound, code=Ordinary}
+uses	80	{name="size", index=287, line=66, column=9, role=Bound, code=Ordinary}
+uses	81	{name="vectorLength", index=291, line=66, column=24, role=Read, code=Ordinary}
+uses	82	{name="vector", index=293, line=66, column=37, role=Read, code=Ordinary}
+uses	83	{name="size", index=298, line=67, column=7, role=Read, code=Ordinary}
+uses	84	{name="vectorScale", index=322, line=70, column=12, role=Read, code=Ordinary}
+uses	85	{name="vector", index=324, line=70, column=24, role=Read, code=Ordinary}
+uses	86	{name="size", index=328, line=70, column=36, role=Read, code=Ordinary}
+uses	87	{name="rotationMultiply", index=355, line=80, column=10, role=Bound, code=Ordinary}
+uses	88	{name="outer", index=358, line=80, column=32, role=Bound, code=Ordinary}
+uses	89	{name="inner", index=363, line=80, column=54, role=Bound, code=Ordinary}
+uses	90	{name="outer", index=375, line=82, column=8, role=Read, code=Ordinary}
+uses	91	{name="w", index=377, line=82, column=14, role=Field, code=Ordinary}
+uses	92	{name="inner", index=379, line=82, column=18, role=Read, code=Ordinary}
+uses	93	{name="x", index=381, line=82, column=24, role=Field, code=Ordinary}
+uses	94	{name="outer", index=383, line=82, column=28, role=Read, code=Ordinary}
+uses	95	{name="x", index=385, line=82, column=34, role=Field, code=Ordinary}
+uses	96	{name="inner", index=387, line=82, column=38, role=Read, code=Ordinary}
+uses	97	{name="w", index=389, line=82, column=44, role=Field, code=Ordinary}
+uses	98	{name="outer", index=391, line=82, column=48, role=Read, code=Ordinary}
+uses	99	{name="y", index=393, line=82, column=54, role=Field, code=Ordinary}
+uses	100	{name="inner", index=395, line=82, column=58, role=Read, code=Ordinary}
+uses	101	{name="z", index=397, line=82, column=64, role=Field, code=Ordinary}
+uses	102	{name="outer", index=399, line=82, column=68, role=Read, code=Ordinary}
+uses	103	{name="z", index=401, line=82, column=74, role=Field, code=Ordinary}
+uses	104	{name="inner", index=403, line=82, column=78, role=Read, code=Ordinary}
+uses	105	{name="y", index=405, line=82, column=84, role=Field, code=Ordinary}
+uses	106	{name="outer", index=409, line=83, column=8, role=Read, code=Ordinary}
+uses	107	{name="w", index=411, line=83, column=14, role=Field, code=Ordinary}
+uses	108	{name="inner", index=413, line=83, column=18, role=Read, code=Ordinary}
+uses	109	{name="y", index=415, line=83, column=24, role=Field, code=Ordinary}
+uses	110	{name="outer", index=417, line=83, column=28, role=Read, code=Ordinary}
+uses	111	{name="x", index=419, line=83, column=34, role=Field, code=Ordinary}
+uses	112	{name="inner", index=421, line=83, column=38, role=Read, code=Ordinary}
+uses	113	{name="z", index=423, line=83, column=44, role=Field, code=Ordinary}
+uses	114	{name="outer", index=425, line=83, column=48, role=Read, code=Ordinary}
+uses	115	{name="y", index=427, line=83, column=54, role=Field, code=Ordinary}
+uses	116	{name="inner", index=429, line=83, column=58, role=Read, code=Ordinary}
+uses	117	{name="w", index=431, line=83, column=64, role=Field, code=Ordinary}
+uses	118	{name="outer", index=433, line=83, column=68, role=Read, code=Ordinary}
+uses	119	{name="z", index=435, line=83, column=74, role=Field, code=Ordinary}
+uses	120	{name="inner", index=437, line=83, column=78, role=Read, code=Ordinary}
+uses	121	{name="x", index=439, line=83, column=84, role=Field, code=Ordinary}
+uses	122	{name="outer", index=443, line=84, column=8, role=Read, code=Ordinary}
+uses	123	{name="w", index=445, line=84, column=14, role=Field, code=Ordinary}
+uses	124	{name="inner", index=447, line=84, column=18, role=Read, code=Ordinary}
+uses	125	{name="z", index=449, line=84, column=24, role=Field, code=Ordinary}
+uses	126	{name="outer", index=451, line=84, column=28, role=Read, code=Ordinary}
+uses	127	{name="x", index=453, line=84, column=34, role=Field, code=Ordinary}
+uses	128	{name="inner", index=455, line=84, column=38, role=Read, code=Ordinary}
+uses	129	{name="y", index=457, line=84, column=44, role=Field, code=Ordinary}
+uses	130	{name="outer", index=459, line=84, column=48, role=Read, code=Ordinary}
+uses	131	{name="y", index=461, line=84, column=54, role=Field, code=Ordinary}
+uses	132	{name="inner", index=463, line=84, column=58, role=Read, code=Ordinary}
+uses	133	{name="x", index=465, line=84, column=64, role=Field, code=Ordinary}
+uses	134	{name="outer", index=467, line=84, column=68, role=Read, code=Ordinary}
+uses	135	{name="z", index=469, line=84, column=74, role=Field, code=Ordinary}
+uses	136	{name="inner", index=471, line=84, column=78, role=Read, code=Ordinary}
+uses	137	{name="w", index=473, line=84, column=84, role=Field, code=Ordinary}
+uses	138	{name="outer", index=477, line=85, column=8, role=Read, code=Ordinary}
+uses	139	{name="w", index=479, line=85, column=14, role=Field, code=Ordinary}
+uses	140	{name="inner", index=481, line=85, column=18, role=Read, code=Ordinary}
+uses	141	{name="w", index=483, line=85, column=24, role=Field, code=Ordinary}
+uses	142	{name="outer", index=485, line=85, column=28, role=Read, code=Ordinary}
+uses	143	{name="x", index=487, line=85, column=34, role=Field, code=Ordinary}
+uses	144	{name="inner", index=489, line=85, column=38, role=Read, code=Ordinary}
+uses	145	{name="x", index=491, line=85, column=44, role=Field, code=Ordinary}
+uses	146	{name="outer", index=493, line=85, column=48, role=Read, code=Ordinary}
+uses	147	{name="y", index=495, line=85, column=54, role=Field, code=Ordinary}
+uses	148	{name="inner", index=497, line=85, column=58, role=Read, code=Ordinary}
+uses	149	{name="y", index=499, line=85, column=64, role=Field, code=Ordinary}
+uses	150	{name="outer", index=501, line=85, column=68, role=Read, code=Ordinary}
+uses	151	{name="z", index=503, line=85, column=74, role=Field, code=Ordinary}
+uses	152	{name="inner", index=505, line=85, column=78, role=Read, code=Ordinary}
+uses	153	{name="z", index=507, line=85, column=84, role=Field, code=Ordinary}
+uses	154	{name="rotationBetween", index=513, line=90, column=10, role=Bound, code=Ordinary}
+uses	155	{name="from", index=516, line=90, column=31, role=Bound, code=Ordinary}
+uses	156	{name="to", index=521, line=90, column=50, role=Bound, code=Ordinary}
+uses	157	{name="scalar", index=530, line=91, column=9, role=Bound, code=Ordinary}
+uses	158	{name="vectorDot", index=536, line=91, column=30, role=Read, code=Ordinary}
+uses	159	{name="from", index=538, line=91, column=40, role=Read, code=Ordinary}
+uses	160	{name="to", index=540, line=91, column=46, role=Read, code=Ordinary}
+uses	161	{name="scalar", index=545, line=92, column=7, role=Read, code=Ordinary}
+uses	162	{name="side", index=551, line=93, column=11, role=Bound, code=Ordinary}
+uses	163	{name="math_abs", index=555, line=93, column=26, role=Read, code=Ordinary}
+uses	164	{name="from", index=557, line=93, column=35, role=Read, code=Ordinary}
+uses	165	{name="x", index=559, line=93, column=40, role=Field, code=Ordinary}
+uses	166	{name="axis", index=594, line=94, column=15, role=Bound, code=Ordinary}
+uses	167	{name="vectorNormalize", index=598, line=94, column=30, role=Read, code=Ordinary}
+uses	168	{name="vectorCross", index=600, line=94, column=46, role=Read, code=Ordinary}
+uses	169	{name="from", index=602, line=94, column=58, role=Read, code=Ordinary}
+uses	170	{name="side", index=604, line=94, column=64, role=Read, code=Ordinary}
+uses	171	{name="axis", index=612, line=95, column=17, role=Read, code=Ordinary}
+uses	172	{name="x", index=614, line=95, column=22, role=Field, code=Ordinary}
+uses	173	{name="axis", index=618, line=95, column=28, role=Read, code=Ordinary}
+uses	174	{name="y", index=620, line=95, column=33, role=Field, code=Ordinary}
+uses	175	{name="axis", index=624, line=95, column=39, role=Read, code=Ordinary}
+uses	176	{name="z", index=626, line=95, column=44, role=Field, code=Ordinary}
+uses	177	{name="crossed", index=638, line=97, column=15, role=Bound, code=Ordinary}
+uses	178	{name="vectorCross", index=642, line=97, column=33, role=Read, code=Ordinary}
+uses	179	{name="from", index=644, line=97, column=45, role=Read, code=Ordinary}
+uses	180	{name="to", index=646, line=97, column=51, role=Read, code=Ordinary}
+uses	181	{name="crossedSquared", index=650, line=99, column=11, role=Bound, code=Ordinary}
+uses	182	{name="crossed", index=654, line=99, column=36, role=Read, code=Ordinary}
+uses	183	{name="x", index=656, line=99, column=44, role=Field, code=Ordinary}
+uses	184	{name="crossed", index=658, line=99, column=48, role=Read, code=Ordinary}
+uses	185	{name="x", index=660, line=99, column=56, role=Field, code=Ordinary}
+uses	186	{name="crossed", index=662, line=99, column=60, role=Read, code=Ordinary}
+uses	187	{name="y", index=664, line=99, column=68, role=Field, code=Ordinary}
+uses	188	{name="crossed", index=666, line=99, column=72, role=Read, code=Ordinary}
+uses	189	{name="y", index=668, line=99, column=80, role=Field, code=Ordinary}
+uses	190	{name="crossed", index=670, line=99, column=84, role=Read, code=Ordinary}
+uses	191	{name="z", index=672, line=99, column=92, role=Field, code=Ordinary}
+uses	192	{name="crossed", index=674, line=99, column=96, role=Read, code=Ordinary}
+uses	193	{name="z", index=676, line=99, column=104, role=Field, code=Ordinary}
+uses	194	{name="norm", index=679, line=100, column=11, role=Bound, code=Ordinary}
+uses	195	{name="math_sqrt", index=683, line=100, column=26, role=Read, code=Ordinary}
+uses	196	{name="crossedSquared", index=685, line=100, column=36, role=Read, code=Ordinary}
+uses	197	{name="scalar", index=687, line=100, column=53, role=Read, code=Ordinary}
+uses	198	{name="scalar", index=689, line=100, column=62, role=Read, code=Ordinary}
+uses	199	{name="crossed", index=696, line=101, column=17, role=Read, code=Ordinary}
+uses	200	{name="x", index=698, line=101, column=25, role=Field, code=Ordinary}
+uses	201	{name="norm", index=700, line=101, column=29, role=Read, code=Ordinary}
+uses	202	{name="crossed", index=704, line=101, column=38, role=Read, code=Ordinary}
+uses	203	{name="y", index=706, line=101, column=46, role=Field, code=Ordinary}
+uses	204	{name="norm", index=708, line=101, column=50, role=Read, code=Ordinary}
+uses	205	{name="crossed", index=712, line=101, column=59, role=Read, code=Ordinary}
+uses	206	{name="z", index=714, line=101, column=67, role=Field, code=Ordinary}
+uses	207	{name="norm", index=716, line=101, column=71, role=Read, code=Ordinary}
+uses	208	{name="scalar", index=720, line=101, column=80, role=Read, code=Ordinary}
+uses	209	{name="norm", index=722, line=101, column=89, role=Read, code=Ordinary}
+uses	210	{name="rotationRotate", index=728, line=106, column=10, role=Bound, code=Ordinary}
+uses	211	{name="vector", index=731, line=106, column=30, role=Bound, code=Ordinary}
+uses	212	{name="turn", index=736, line=106, column=51, role=Bound, code=Ordinary}
+uses	213	{name="axisPart", index=745, line=107, column=9, role=Bound, code=Ordinary}
+uses	214	{name="turn", index=752, line=107, column=33, role=Read, code=Ordinary}
+uses	215	{name="x", index=754, line=107, column=38, role=Field, code=Ordinary}
+uses	216	{name="turn", index=758, line=107, column=44, role=Read, code=Ordinary}
+uses	217	{name="y", index=760, line=107, column=49, role=Field, code=Ordinary}
+uses	218	{name="turn", index=764, line=107, column=55, role=Read, code=Ordinary}
+uses	219	{name="z", index=766, line=107, column=60, role=Field, code=Ordinary}
+uses	220	{name="twiceCross", index=771, line=108, column=13, role=Bound, code=Ordinary}
+uses	221	{name="vectorScale", index=775, line=108, column=34, role=Read, code=Ordinary}
+uses	222	{name="vectorCross", index=777, line=108, column=46, role=Read, code=Ordinary}
+uses	223	{name="axisPart", index=779, line=108, column=58, role=Read, code=Ordinary}
+uses	224	{name="vector", index=781, line=108, column=68, role=Read, code=Ordinary}
+uses	225	{name="vectorAdd", index=788, line=109, column=10, role=Read, code=Ordinary}
+uses	226	{name="vector", index=790, line=109, column=20, role=Read, code=Ordinary}
+uses	227	{name="vectorAdd", index=792, line=109, column=28, role=Read, code=Ordinary}
+uses	228	{name="vectorScale", index=794, line=109, column=38, role=Read, code=Ordinary}
+uses	229	{name="twiceCross", index=796, line=109, column=50, role=Read, code=Ordinary}
+uses	230	{name="turn", index=798, line=109, column=62, role=Read, code=Ordinary}
+uses	231	{name="w", index=800, line=109, column=67, role=Field, code=Ordinary}
+uses	232	{name="vectorCross", index=803, line=109, column=71, role=Read, code=Ordinary}
+uses	233	{name="axisPart", index=805, line=109, column=83, role=Read, code=Ordinary}
+uses	234	{name="twiceCross", index=807, line=109, column=93, role=Read, code=Ordinary}
+uses	235	{name="poseCompose", index=827, line=118, column=10, role=Bound, code=Ordinary}
+uses	236	{name="parent", index=830, line=118, column=27, role=Bound, code=Ordinary}
+uses	237	{name="local", index=835, line=118, column=46, role=Bound, code=Ordinary}
+uses	238	{name="vectorAdd", index=847, line=120, column=15, role=Read, code=Ordinary}
+uses	239	{name="parent", index=849, line=120, column=25, role=Read, code=Ordinary}
+uses	240	{name="position", index=851, line=120, column=32, role=Field, code=Ordinary}
+uses	241	{name="rotationRotate", index=853, line=120, column=42, role=Read, code=Ordinary}
+uses	242	{name="local", index=855, line=120, column=57, role=Read, code=Ordinary}
+uses	243	{name="position", index=857, line=120, column=63, role=Field, code=Ordinary}
+uses	244	{name="parent", index=859, line=120, column=73, role=Read, code=Ordinary}
+uses	245	{name="rotation", index=861, line=120, column=80, role=Field, code=Ordinary}
+uses	246	{name="rotationMultiply", index=867, line=121, column=15, role=Read, code=Ordinary}
+uses	247	{name="parent", index=869, line=121, column=32, role=Read, code=Ordinary}
+uses	248	{name="rotation", index=871, line=121, column=39, role=Field, code=Ordinary}
+uses	249	{name="local", index=873, line=121, column=49, role=Read, code=Ordinary}
+uses	250	{name="rotation", index=875, line=121, column=55, role=Field, code=Ordinary}
+uses	251	{name="MODULUS", index=882, line=128, column=7, role=Bound, code=Ordinary}
+uses	252	{name="nextSeed", index=889, line=130, column=10, role=Bound, code=Ordinary}
+uses	253	{name="seed", index=891, line=130, column=19, role=Bound, code=Ordinary}
+uses	254	{name="seed", index=900, line=131, column=11, role=Read, code=Ordinary}
+uses	255	{name="MODULUS", index=905, line=131, column=27, role=Read, code=Ordinary}
+uses	256	{name="unitOf", index=909, line=135, column=10, role=Bound, code=Ordinary}
+uses	257	{name="seed", index=911, line=135, column=17, role=Bound, code=Ordinary}
+uses	258	{name="to_number", index=919, line=136, column=10, role=Read, code=Ordinary}
+uses	259	{name="seed", index=921, line=136, column=20, role=Read, code=Ordinary}
+uses	260	{name="normalizedTurn", index=930, line=140, column=10, role=Bound, code=Ordinary}
+uses	261	{name="turn", index=933, line=140, column=30, role=Bound, code=Ordinary}
+uses	262	{name="length", index=942, line=141, column=9, role=Bound, code=Ordinary}
+uses	263	{name="math_sqrt", index=946, line=141, column=26, role=Read, code=Ordinary}
+uses	264	{name="turn", index=948, line=141, column=36, role=Read, code=Ordinary}
+uses	265	{name="x", index=950, line=141, column=41, role=Field, code=Ordinary}
+uses	266	{name="turn", index=952, line=141, column=45, role=Read, code=Ordinary}
+uses	267	{name="x", index=954, line=141, column=50, role=Field, code=Ordinary}
+uses	268	{name="turn", index=956, line=141, column=54, role=Read, code=Ordinary}
+uses	269	{name="y", index=958, line=141, column=59, role=Field, code=Ordinary}
+uses	270	{name="turn", index=960, line=141, column=63, role=Read, code=Ordinary}
+uses	271	{name="y", index=962, line=141, column=68, role=Field, code=Ordinary}
+uses	272	{name="turn", index=964, line=141, column=72, role=Read, code=Ordinary}
+uses	273	{name="z", index=966, line=141, column=77, role=Field, code=Ordinary}
+uses	274	{name="turn", index=968, line=141, column=81, role=Read, code=Ordinary}
+uses	275	{name="z", index=970, line=141, column=86, role=Field, code=Ordinary}
+uses	276	{name="turn", index=972, line=141, column=90, role=Read, code=Ordinary}
+uses	277	{name="w", index=974, line=141, column=95, role=Field, code=Ordinary}
+uses	278	{name="turn", index=976, line=141, column=99, role=Read, code=Ordinary}
+uses	279	{name="w", index=978, line=141, column=104, role=Field, code=Ordinary}
+uses	280	{name="length", index=983, line=142, column=7, role=Read, code=Ordinary}
+uses	281	{name="turn", index=1014, line=145, column=17, role=Read, code=Ordinary}
+uses	282	{name="x", index=1016, line=145, column=22, role=Field, code=Ordinary}
+uses	283	{name="length", index=1018, line=145, column=26, role=Read, code=Ordinary}
+uses	284	{name="turn", index=1022, line=145, column=37, role=Read, code=Ordinary}
+uses	285	{name="y", index=1024, line=145, column=42, role=Field, code=Ordinary}
+uses	286	{name="length", index=1026, line=145, column=46, role=Read, code=Ordinary}
+uses	287	{name="turn", index=1030, line=145, column=57, role=Read, code=Ordinary}
+uses	288	{name="z", index=1032, line=145, column=62, role=Field, code=Ordinary}
+uses	289	{name="length", index=1034, line=145, column=66, role=Read, code=Ordinary}
+uses	290	{name="turn", index=1038, line=145, column=77, role=Read, code=Ordinary}
+uses	291	{name="w", index=1040, line=145, column=82, role=Field, code=Ordinary}
+uses	292	{name="length", index=1042, line=145, column=86, role=Read, code=Ordinary}
+uses	293	{name="draws", index=1092, line=156, column=10, role=Bound, code=Ordinary}
+uses	294	{name="seed", index=1094, line=156, column=16, role=Bound, code=Ordinary}
+uses	295	{name="count", index=1098, line=156, column=27, role=Bound, code=Ordinary}
+uses	296	{name="next", index=1107, line=157, column=7, role=Bound, code=Ordinary}
+uses	297	{name="seed", index=1111, line=157, column=19, role=Read, code=Ordinary}
+uses	298	{name="numbers", index=1115, line=158, column=13, role=Bound, code=Ordinary}
+uses	299	{name="k", index=1127, line=159, column=12, role=Bound, code=Ordinary}
+uses	300	{name="k", index=1133, line=159, column=24, role=Read, code=Ordinary}
+uses	301	{name="count", index=1135, line=159, column=28, role=Read, code=Ordinary}
+uses	302	{name="k", index=1138, line=159, column=37, role=Updated, code=Ordinary}
+uses	303	{name="next", index=1141, line=160, column=5, role=Assigned, code=Ordinary}
+uses	304	{name="nextSeed", index=1143, line=160, column=12, role=Read, code=Ordinary}
+uses	305	{name="next", index=1145, line=160, column=21, role=Read, code=Ordinary}
+uses	306	{name="numbers", index=1148, line=161, column=5, role=Read, code=Ordinary}
+uses	307	{name="push", index=1150, line=161, column=13, role=Field, code=Ordinary}
+uses	308	{name="unitOf", index=1152, line=161, column=18, role=Read, code=Ordinary}
+uses	309	{name="next", index=1154, line=161, column=25, role=Read, code=Ordinary}
+uses	310	{name="numbers", index=1163, line=163, column=21, role=Read, code=Ordinary}
+uses	311	{name="next", index=1167, line=163, column=36, role=Read, code=Ordinary}
+uses	312	{name="vectorAt", index=1172, line=166, column=10, role=Bound, code=Ordinary}
+uses	313	{name="numbers", index=1175, line=166, column=24, role=Bound, code=Ordinary}
+uses	314	{name="place", index=1181, line=166, column=43, role=Bound, code=Ordinary}
+uses	315	{name="numbers", index=1193, line=167, column=15, role=Read, code=Ordinary}
+uses	316	{name="place", index=1195, line=167, column=23, role=Read, code=Ordinary}
+uses	317	{name="numbers", index=1200, line=167, column=34, role=Read, code=Ordinary}
+uses	318	{name="place", index=1202, line=167, column=42, role=Read, code=Ordinary}
+uses	319	{name="numbers", index=1209, line=167, column=57, role=Read, code=Ordinary}
+uses	320	{name="place", index=1211, line=167, column=65, role=Read, code=Ordinary}
+uses	321	{name="scene", index=1219, line=170, column=10, role=Bound, code=Ordinary}
+uses	322	{name="nodes", index=1221, line=170, column=16, role=Bound, code=Ordinary}
+uses	323	{name="pointCount", index=1225, line=170, column=28, role=Bound, code=Ordinary}
+uses	324	{name="seed", index=1234, line=171, column=7, role=Bound, code=Ordinary}
+uses	325	{name="locals", index=1242, line=172, column=13, role=Bound, code=Ordinary}
+uses	326	{name="spins", index=1253, line=173, column=13, role=Bound, code=Ordinary}
+uses	327	{name="axes", index=1264, line=174, column=13, role=Bound, code=Ordinary}
+uses	328	{name="points", index=1275, line=175, column=13, role=Bound, code=Ordinary}
+uses	329	{name="i", index=1287, line=176, column=12, role=Bound, code=Ordinary}
+uses	330	{name="i", index=1293, line=176, column=24, role=Read, code=Ordinary}
+uses	331	{name="nodes", index=1295, line=176, column=28, role=Read, code=Ordinary}
+uses	332	{name="i", index=1298, line=176, column=37, role=Updated, code=Ordinary}
+uses	333	{name="drawn", index=1303, line=177, column=15, role=Bound, code=Ordinary}
+uses	334	{name="draws", index=1307, line=177, column=30, role=Read, code=Ordinary}
+uses	335	{name="seed", index=1309, line=177, column=36, role=Read, code=Ordinary}
+uses	336	{name="seed", index=1314, line=178, column=5, role=Assigned, code=Ordinary}
+uses	337	{name="drawn", index=1316, line=178, column=12, role=Read, code=Ordinary}
+uses	338	{name="seed", index=1318, line=178, column=18, role=Field, code=Ordinary}
+uses	339	{name="position", index=1322, line=179, column=15, role=Bound, code=Ordinary}
+uses	340	{name="vectorAt", index=1326, line=179, column=34, role=Read, code=Ordinary}
+uses	341	{name="drawn", index=1329, line=179, column=48, role=Read, code=Ordinary}
+uses	342	{name="numbers", index=1331, line=179, column=54, role=Field, code=Ordinary}
+uses	343	{name="from", index=1338, line=180, column=15, role=Bound, code=Ordinary}
+uses	344	{name="vectorNormalize", index=1342, line=180, column=30, role=Read, code=Ordinary}
+uses	345	{name="vectorAt", index=1344, line=180, column=46, role=Read, code=Ordinary}
+uses	346	{name="drawn", index=1347, line=180, column=60, role=Read, code=Ordinary}
+uses	347	{name="numbers", index=1349, line=180, column=66, role=Field, code=Ordinary}
+uses	348	{name="to", index=1357, line=181, column=15, role=Bound, code=Ordinary}
+uses	349	{name="vectorNormalize", index=1361, line=181, column=28, role=Read, code=Ordinary}
+uses	350	{name="vectorAt", index=1363, line=181, column=44, role=Read, code=Ordinary}
+uses	351	{name="drawn", index=1366, line=181, column=58, role=Read, code=Ordinary}
+uses	352	{name="numbers", index=1368, line=181, column=64, role=Field, code=Ordinary}
+uses	353	{name="locals", index=1374, line=182, column=5, role=Read, code=Ordinary}
+uses	354	{name="push", index=1376, line=182, column=12, role=Field, code=Ordinary}
+uses	355	{name="position", index=1381, line=182, column=29, role=Read, code=Ordinary}
+uses	356	{name="rotationBetween", index=1385, line=182, column=49, role=Read, code=Ordinary}
+uses	357	{name="from", index=1387, line=182, column=65, role=Read, code=Ordinary}
+uses	358	{name="to", index=1389, line=182, column=71, role=Read, code=Ordinary}
+uses	359	{name="nudge", index=1396, line=183, column=15, role=Bound, code=Ordinary}
+uses	360	{name="vectorScale", index=1400, line=183, column=31, role=Read, code=Ordinary}
+uses	361	{name="vectorAt", index=1402, line=183, column=43, role=Read, code=Ordinary}
+uses	362	{name="drawn", index=1405, line=183, column=57, role=Read, code=Ordinary}
+uses	363	{name="numbers", index=1407, line=183, column=63, role=Field, code=Ordinary}
+uses	364	{name="nudged", index=1417, line=184, column=15, role=Bound, code=Ordinary}
+uses	365	{name="vectorNormalize", index=1421, line=184, column=32, role=Read, code=Ordinary}
+uses	366	{name="vectorAdd", index=1423, line=184, column=48, role=Read, code=Ordinary}
+uses	367	{name="to", index=1425, line=184, column=58, role=Read, code=Ordinary}
+uses	368	{name="nudge", index=1427, line=184, column=62, role=Read, code=Ordinary}
+uses	369	{name="spins", index=1431, line=185, column=5, role=Read, code=Ordinary}
+uses	370	{name="push", index=1433, line=185, column=11, role=Field, code=Ordinary}
+uses	371	{name="rotationBetween", index=1435, line=185, column=16, role=Read, code=Ordinary}
+uses	372	{name="to", index=1437, line=185, column=32, role=Read, code=Ordinary}
+uses	373	{name="nudged", index=1439, line=185, column=36, role=Read, code=Ordinary}
+uses	374	{name="axes", index=1443, line=186, column=5, role=Read, code=Ordinary}
+uses	375	{name="push", index=1445, line=186, column=10, role=Field, code=Ordinary}
+uses	376	{name="vectorNormalize", index=1447, line=186, column=15, role=Read, code=Ordinary}
+uses	377	{name="vectorAt", index=1449, line=186, column=31, role=Read, code=Ordinary}
+uses	378	{name="drawn", index=1452, line=186, column=45, role=Read, code=Ordinary}
+uses	379	{name="numbers", index=1454, line=186, column=51, role=Field, code=Ordinary}
+uses	380	{name="j", index=1465, line=188, column=12, role=Bound, code=Ordinary}
+uses	381	{name="j", index=1471, line=188, column=24, role=Read, code=Ordinary}
+uses	382	{name="pointCount", index=1473, line=188, column=28, role=Read, code=Ordinary}
+uses	383	{name="j", index=1476, line=188, column=42, role=Updated, code=Ordinary}
+uses	384	{name="drawn", index=1481, line=189, column=15, role=Bound, code=Ordinary}
+uses	385	{name="draws", index=1485, line=189, column=30, role=Read, code=Ordinary}
+uses	386	{name="seed", index=1487, line=189, column=36, role=Read, code=Ordinary}
+uses	387	{name="seed", index=1492, line=190, column=5, role=Assigned, code=Ordinary}
+uses	388	{name="drawn", index=1494, line=190, column=12, role=Read, code=Ordinary}
+uses	389	{name="seed", index=1496, line=190, column=18, role=Field, code=Ordinary}
+uses	390	{name="points", index=1498, line=191, column=5, role=Read, code=Ordinary}
+uses	391	{name="push", index=1500, line=191, column=12, role=Field, code=Ordinary}
+uses	392	{name="vectorAt", index=1502, line=191, column=17, role=Read, code=Ordinary}
+uses	393	{name="drawn", index=1505, line=191, column=31, role=Read, code=Ordinary}
+uses	394	{name="numbers", index=1507, line=191, column=37, role=Field, code=Ordinary}
+uses	395	{name="locals", index=1518, line=193, column=20, role=Read, code=Ordinary}
+uses	396	{name="spins", index=1522, line=193, column=35, role=Read, code=Ordinary}
+uses	397	{name="axes", index=1526, line=193, column=48, role=Read, code=Ordinary}
+uses	398	{name="points", index=1530, line=193, column=62, role=Read, code=Ordinary}
+uses	399	{name="copied", index=1535, line=197, column=10, role=Bound, code=Ordinary}
+uses	400	{name="pose", index=1538, line=197, column=22, role=Bound, code=Ordinary}
+uses	401	{name="pose", index=1553, line=199, column=20, role=Read, code=Ordinary}
+uses	402	{name="position", index=1555, line=199, column=25, role=Field, code=Ordinary}
+uses	403	{name="x", index=1557, line=199, column=34, role=Field, code=Ordinary}
+uses	404	{name="pose", index=1561, line=199, column=40, role=Read, code=Ordinary}
+uses	405	{name="position", index=1563, line=199, column=45, role=Field, code=Ordinary}
+uses	406	{name="y", index=1565, line=199, column=54, role=Field, code=Ordinary}
+uses	407	{name="pose", index=1569, line=199, column=60, role=Read, code=Ordinary}
+uses	408	{name="position", index=1571, line=199, column=65, role=Field, code=Ordinary}
+uses	409	{name="z", index=1573, line=199, column=74, role=Field, code=Ordinary}
+uses	410	{name="pose", index=1581, line=200, column=20, role=Read, code=Ordinary}
+uses	411	{name="rotation", index=1583, line=200, column=25, role=Field, code=Ordinary}
+uses	412	{name="x", index=1585, line=200, column=34, role=Field, code=Ordinary}
+uses	413	{name="pose", index=1589, line=200, column=40, role=Read, code=Ordinary}
+uses	414	{name="rotation", index=1591, line=200, column=45, role=Field, code=Ordinary}
+uses	415	{name="y", index=1593, line=200, column=54, role=Field, code=Ordinary}
+uses	416	{name="pose", index=1597, line=200, column=60, role=Read, code=Ordinary}
+uses	417	{name="rotation", index=1599, line=200, column=65, role=Field, code=Ordinary}
+uses	418	{name="z", index=1601, line=200, column=74, role=Field, code=Ordinary}
+uses	419	{name="pose", index=1605, line=200, column=80, role=Read, code=Ordinary}
+uses	420	{name="rotation", index=1607, line=200, column=85, role=Field, code=Ordinary}
+uses	421	{name="w", index=1609, line=200, column=94, role=Field, code=Ordinary}
+uses	422	{name="turned", index=1616, line=206, column=10, role=Bound, code=Ordinary}
+uses	423	{name="local", index=1619, line=206, column=22, role=Bound, code=Ordinary}
+uses	424	{name="spin", index=1624, line=206, column=40, role=Bound, code=Ordinary}
+uses	425	{name="local", index=1639, line=208, column=20, role=Read, code=Ordinary}
+uses	426	{name="position", index=1641, line=208, column=26, role=Field, code=Ordinary}
+uses	427	{name="x", index=1643, line=208, column=35, role=Field, code=Ordinary}
+uses	428	{name="local", index=1647, line=208, column=41, role=Read, code=Ordinary}
+uses	429	{name="position", index=1649, line=208, column=47, role=Field, code=Ordinary}
+uses	430	{name="y", index=1651, line=208, column=56, role=Field, code=Ordinary}
+uses	431	{name="local", index=1655, line=208, column=62, role=Read, code=Ordinary}
+uses	432	{name="position", index=1657, line=208, column=68, role=Field, code=Ordinary}
+uses	433	{name="z", index=1659, line=208, column=77, role=Field, code=Ordinary}
+uses	434	{name="normalizedTurn", index=1664, line=209, column=15, role=Read, code=Ordinary}
+uses	435	{name="rotationMultiply", index=1666, line=209, column=30, role=Read, code=Ordinary}
+uses	436	{name="local", index=1668, line=209, column=47, role=Read, code=Ordinary}
+uses	437	{name="rotation", index=1670, line=209, column=53, role=Field, code=Ordinary}
+uses	438	{name="spin", index=1672, line=209, column=63, role=Read, code=Ordinary}
+uses	439	{name="worldTurn", index=1680, line=215, column=10, role=Bound, code=Ordinary}
+uses	440	{name="world", index=1683, line=215, column=25, role=Bound, code=Ordinary}
+uses	441	{name="axis", index=1688, line=215, column=43, role=Bound, code=Ordinary}
+uses	442	{name="rotationBetween", index=1697, line=216, column=10, role=Read, code=Ordinary}
+uses	443	{name="vectorNormalize", index=1699, line=216, column=26, role=Read, code=Ordinary}
+uses	444	{name="world", index=1701, line=216, column=42, role=Read, code=Ordinary}
+uses	445	{name="position", index=1703, line=216, column=48, role=Field, code=Ordinary}
+uses	446	{name="rotationRotate", index=1706, line=216, column=59, role=Read, code=Ordinary}
+uses	447	{name="axis", index=1708, line=216, column=74, role=Read, code=Ordinary}
+uses	448	{name="world", index=1710, line=216, column=80, role=Read, code=Ordinary}
+uses	449	{name="rotation", index=1712, line=216, column=86, role=Field, code=Ordinary}
+uses	450	{name="movedPoint", index=1718, line=220, column=10, role=Bound, code=Ordinary}
+uses	451	{name="world", index=1721, line=220, column=26, role=Bound, code=Ordinary}
+uses	452	{name="point", index=1726, line=220, column=44, role=Bound, code=Ordinary}
+uses	453	{name="vectorAdd", index=1735, line=221, column=10, role=Read, code=Ordinary}
+uses	454	{name="world", index=1737, line=221, column=20, role=Read, code=Ordinary}
+uses	455	{name="position", index=1739, line=221, column=26, role=Field, code=Ordinary}
+uses	456	{name="rotationRotate", index=1741, line=221, column=36, role=Read, code=Ordinary}
+uses	457	{name="point", index=1743, line=221, column=51, role=Read, code=Ordinary}
+uses	458	{name="world", index=1745, line=221, column=58, role=Read, code=Ordinary}
+uses	459	{name="rotation", index=1747, line=221, column=64, role=Field, code=Ordinary}
+uses	460	{name="frame", index=1753, line=228, column=10, role=Bound, code=Ordinary}
+uses	461	{name="locals", index=1756, line=228, column=22, role=Bound, code=Ordinary}
+uses	462	{name="worlds", index=1763, line=228, column=44, role=Bound, code=Ordinary}
+uses	463	{name="given", index=1770, line=228, column=65, role=Bound, code=Ordinary}
+uses	464	{name="nodes", index=1774, line=228, column=79, role=Bound, code=Ordinary}
+uses	465	{name="points", index=1778, line=228, column=91, role=Bound, code=Ordinary}
+uses	466	{name="sum", index=1786, line=229, column=7, role=Bound, code=Ordinary}
+uses	467	{name="i", index=1795, line=230, column=12, role=Bound, code=Ordinary}
+uses	468	{name="i", index=1801, line=230, column=24, role=Read, code=Ordinary}
+uses	469	{name="nodes", index=1803, line=230, column=28, role=Read, code=Ordinary}
+uses	470	{name="i", index=1806, line=230, column=37, role=Updated, code=Ordinary}
+uses	471	{name="locals", index=1809, line=231, column=5, role=Read, code=Ordinary}
+uses	472	{name="i", index=1811, line=231, column=12, role=Read, code=Ordinary}
+uses	473	{name="turned", index=1814, line=231, column=17, role=Read, code=Ordinary}
+uses	474	{name="locals", index=1817, line=231, column=29, role=Read, code=Ordinary}
+uses	475	{name="i", index=1819, line=231, column=36, role=Read, code=Ordinary}
+uses	476	{name="given", index=1823, line=231, column=45, role=Read, code=Ordinary}
+uses	477	{name="spins", index=1825, line=231, column=51, role=Field, code=Ordinary}
+uses	478	{name="i", index=1827, line=231, column=57, role=Read, code=Ordinary}
+uses	479	{name="worlds", index=1832, line=233, column=3, role=Read, code=Ordinary}
+uses	480	{name="copied", index=1837, line=233, column=15, role=Read, code=Ordinary}
+uses	481	{name="locals", index=1840, line=233, column=27, role=Read, code=Ordinary}
+uses	482	{name="i", index=1849, line=234, column=12, role=Bound, code=Ordinary}
+uses	483	{name="i", index=1855, line=234, column=24, role=Read, code=Ordinary}
+uses	484	{name="nodes", index=1857, line=234, column=28, role=Read, code=Ordinary}
+uses	485	{name="i", index=1860, line=234, column=37, role=Updated, code=Ordinary}
+uses	486	{name="worlds", index=1863, line=235, column=5, role=Read, code=Ordinary}
+uses	487	{name="i", index=1865, line=235, column=12, role=Read, code=Ordinary}
+uses	488	{name="poseCompose", index=1868, line=235, column=17, role=Read, code=Ordinary}
+uses	489	{name="worlds", index=1871, line=235, column=34, role=Read, code=Ordinary}
+uses	490	{name="div_trunc", index=1873, line=235, column=41, role=Read, code=Ordinary}
+uses	491	{name="i", index=1875, line=235, column=51, role=Read, code=Ordinary}
+uses	492	{name="locals", index=1884, line=235, column=68, role=Read, code=Ordinary}
+uses	493	{name="i", index=1886, line=235, column=75, role=Read, code=Ordinary}
+uses	494	{name="i", index=1894, line=237, column=12, role=Bound, code=Ordinary}
+uses	495	{name="i", index=1900, line=237, column=24, role=Read, code=Ordinary}
+uses	496	{name="nodes", index=1902, line=237, column=28, role=Read, code=Ordinary}
+uses	497	{name="i", index=1905, line=237, column=37, role=Updated, code=Ordinary}
+uses	498	{name="turn", index=1910, line=238, column=15, role=Bound, code=Ordinary}
+uses	499	{name="worldTurn", index=1914, line=238, column=32, role=Read, code=Ordinary}
+uses	500	{name="worlds", index=1917, line=238, column=47, role=Read, code=Ordinary}
+uses	501	{name="i", index=1919, line=238, column=54, role=Read, code=Ordinary}
+uses	502	{name="given", index=1923, line=238, column=63, role=Read, code=Ordinary}
+uses	503	{name="axes", index=1925, line=238, column=69, role=Field, code=Ordinary}
+uses	504	{name="i", index=1927, line=238, column=74, role=Read, code=Ordinary}
+uses	505	{name="sum", index=1931, line=239, column=5, role=Assigned, code=Ordinary}
+uses	506	{name="sum", index=1933, line=239, column=11, role=Read, code=Ordinary}
+uses	507	{name="turn", index=1935, line=239, column=17, role=Read, code=Ordinary}
+uses	508	{name="x", index=1937, line=239, column=22, role=Field, code=Ordinary}
+uses	509	{name="turn", index=1939, line=239, column=26, role=Read, code=Ordinary}
+uses	510	{name="y", index=1941, line=239, column=31, role=Field, code=Ordinary}
+uses	511	{name="turn", index=1943, line=239, column=35, role=Read, code=Ordinary}
+uses	512	{name="z", index=1945, line=239, column=40, role=Field, code=Ordinary}
+uses	513	{name="turn", index=1947, line=239, column=44, role=Read, code=Ordinary}
+uses	514	{name="w", index=1949, line=239, column=49, role=Field, code=Ordinary}
+uses	515	{name="j", index=1955, line=241, column=12, role=Bound, code=Ordinary}
+uses	516	{name="j", index=1961, line=241, column=24, role=Read, code=Ordinary}
+uses	517	{name="points", index=1963, line=241, column=28, role=Read, code=Ordinary}
+uses	518	{name="j", index=1966, line=241, column=38, role=Updated, code=Ordinary}
+uses	519	{name="moved", index=1971, line=242, column=15, role=Bound, code=Ordinary}
+uses	520	{name="movedPoint", index=1975, line=242, column=31, role=Read, code=Ordinary}
+uses	521	{name="worlds", index=1978, line=242, column=47, role=Read, code=Ordinary}
+uses	522	{name="j", index=1980, line=242, column=54, role=Read, code=Ordinary}
+uses	523	{name="nodes", index=1982, line=242, column=58, role=Read, code=Ordinary}
+uses	524	{name="given", index=1986, line=242, column=71, role=Read, code=Ordinary}
+uses	525	{name="points", index=1988, line=242, column=77, role=Field, code=Ordinary}
+uses	526	{name="j", index=1990, line=242, column=84, role=Read, code=Ordinary}
+uses	527	{name="sum", index=1994, line=243, column=5, role=Assigned, code=Ordinary}
+uses	528	{name="sum", index=1996, line=243, column=11, role=Read, code=Ordinary}
+uses	529	{name="moved", index=1998, line=243, column=17, role=Read, code=Ordinary}
+uses	530	{name="x", index=2000, line=243, column=23, role=Field, code=Ordinary}
+uses	531	{name="moved", index=2002, line=243, column=27, role=Read, code=Ordinary}
+uses	532	{name="y", index=2004, line=243, column=33, role=Field, code=Ordinary}
+uses	533	{name="moved", index=2006, line=243, column=37, role=Read, code=Ordinary}
+uses	534	{name="z", index=2008, line=243, column=43, role=Field, code=Ordinary}
+uses	535	{name="sum", index=2012, line=245, column=10, role=Read, code=Ordinary}
+uses	536	{name="sizeGiven", index=2016, line=253, column=10, role=Bound, code=Ordinary}
+uses	537	{name="place", index=2018, line=253, column=20, role=Bound, code=Ordinary}
+uses	538	{name="full", index=2022, line=253, column=32, role=Bound, code=Ordinary}
+uses	539	{name="process", index=2030, line=254, column=10, role=Read, code=Ordinary}
+uses	540	{name="argv", index=2032, line=254, column=18, role=Field, code=Ordinary}
+uses	541	{name="length", index=2034, line=254, column=23, role=Field, code=Ordinary}
+uses	542	{name="place", index=2038, line=254, column=36, role=Read, code=Ordinary}
+uses	543	{name="to_i64", index=2040, line=254, column=44, role=Read, code=Ordinary}
+uses	544	{name="Number", index=2042, line=254, column=51, role=Read, code=Ordinary}
+uses	545	{name="process", index=2044, line=254, column=58, role=Read, code=Ordinary}
+uses	546	{name="argv", index=2046, line=254, column=66, role=Field, code=Ordinary}
+uses	547	{name="place", index=2050, line=254, column=75, role=Read, code=Ordinary}
+uses	548	{name="full", index=2055, line=254, column=86, role=Read, code=Ordinary}
+uses	549	{name="main", index=2059, line=257, column=10, role=Bound, code=Ordinary}
+uses	550	{name="rounds", index=2066, line=258, column=9, role=Bound, code=Ordinary}
+uses	551	{name="sizeGiven", index=2070, line=258, column=23, role=Read, code=Ordinary}
+uses	552	{name="ROUNDS", index=2074, line=258, column=36, role=Read, code=Ordinary}
+uses	553	{name="nodes", index=2078, line=259, column=9, role=Bound, code=Ordinary}
+uses	554	{name="sizeGiven", index=2082, line=259, column=22, role=Read, code=Ordinary}
+uses	555	{name="NODES", index=2086, line=259, column=35, role=Read, code=Ordinary}
+uses	556	{name="points", index=2090, line=260, column=9, role=Bound, code=Ordinary}
+uses	557	{name="sizeGiven", index=2094, line=260, column=23, role=Read, code=Ordinary}
+uses	558	{name="POINTS", index=2098, line=260, column=36, role=Read, code=Ordinary}
+uses	559	{name="rounds", index=2103, line=261, column=7, role=Read, code=Ordinary}
+uses	560	{name="nodes", index=2107, line=261, column=21, role=Read, code=Ordinary}
+uses	561	{name="points", index=2111, line=261, column=34, role=Read, code=Ordinary}
+uses	562	{name="print_line", index=2116, line=262, column=5, role=Read, code=Ordinary}
+uses	563	{name="made", index=2126, line=265, column=13, role=Bound, code=Ordinary}
+uses	564	{name="scene", index=2130, line=265, column=27, role=Read, code=Ordinary}
+uses	565	{name="nodes", index=2132, line=265, column=33, role=Read, code=Ordinary}
+uses	566	{name="points", index=2134, line=265, column=40, role=Read, code=Ordinary}
+uses	567	{name="locals", index=2139, line=268, column=13, role=Bound, code=Ordinary}
+uses	568	{name="worlds", index=2150, line=269, column=13, role=Bound, code=Ordinary}
+uses	569	{name="i", index=2162, line=270, column=12, role=Bound, code=Ordinary}
+uses	570	{name="i", index=2168, line=270, column=24, role=Read, code=Ordinary}
+uses	571	{name="nodes", index=2170, line=270, column=28, role=Read, code=Ordinary}
+uses	572	{name="i", index=2173, line=270, column=37, role=Updated, code=Ordinary}
+uses	573	{name="locals", index=2176, line=271, column=5, role=Read, code=Ordinary}
+uses	574	{name="push", index=2178, line=271, column=12, role=Field, code=Ordinary}
+uses	575	{name="copied", index=2180, line=271, column=17, role=Read, code=Ordinary}
+uses	576	{name="made", index=2183, line=271, column=29, role=Read, code=Ordinary}
+uses	577	{name="locals", index=2185, line=271, column=34, role=Field, code=Ordinary}
+uses	578	{name="i", index=2187, line=271, column=41, role=Read, code=Ordinary}
+uses	579	{name="worlds", index=2192, line=272, column=5, role=Read, code=Ordinary}
+uses	580	{name="push", index=2194, line=272, column=12, role=Field, code=Ordinary}
+uses	581	{name="copied", index=2196, line=272, column=17, role=Read, code=Ordinary}
+uses	582	{name="made", index=2199, line=272, column=29, role=Read, code=Ordinary}
+uses	583	{name="locals", index=2201, line=272, column=34, role=Field, code=Ordinary}
+uses	584	{name="i", index=2203, line=272, column=41, role=Read, code=Ordinary}
+uses	585	{name="sum", index=2210, line=274, column=7, role=Bound, code=Ordinary}
+uses	586	{name="r", index=2219, line=275, column=12, role=Bound, code=Ordinary}
+uses	587	{name="r", index=2225, line=275, column=24, role=Read, code=Ordinary}
+uses	588	{name="rounds", index=2227, line=275, column=28, role=Read, code=Ordinary}
+uses	589	{name="r", index=2230, line=275, column=38, role=Updated, code=Ordinary}
+uses	590	{name="sum", index=2233, line=276, column=5, role=Assigned, code=Ordinary}
+uses	591	{name="sum", index=2235, line=276, column=11, role=Read, code=Ordinary}
+uses	592	{name="frame", index=2237, line=276, column=17, role=Read, code=Ordinary}
+uses	593	{name="locals", index=2240, line=276, column=29, role=Read, code=Ordinary}
+uses	594	{name="worlds", index=2243, line=276, column=43, role=Read, code=Ordinary}
+uses	595	{name="made", index=2246, line=276, column=56, role=Read, code=Ordinary}
+uses	596	{name="nodes", index=2248, line=276, column=62, role=Read, code=Ordinary}
+uses	597	{name="points", index=2250, line=276, column=69, role=Read, code=Ordinary}
+uses	598	{name="checksum", index=2255, line=279, column=9, role=Bound, code=Ordinary}
+uses	599	{name="to_i64", index=2259, line=279, column=25, role=Read, code=Ordinary}
+uses	600	{name="math_trunc", index=2261, line=279, column=32, role=Read, code=Ordinary}
+uses	601	{name="sum", index=2263, line=279, column=43, role=Read, code=Ordinary}
+uses	602	{name="print_line", index=2269, line=280, column=3, role=Read, code=Ordinary}
+uses	603	{name="rounds", index=2272, line=280, column=17, role=Read, code=Ordinary}
+uses	604	{name="nodes", index=2274, line=280, column=37, role=Read, code=Ordinary}
+uses	605	{name="points", index=2276, line=280, column=56, role=Read, code=Ordinary}
+uses	606	{name="print_line", index=2280, line=281, column=3, role=Read, code=Ordinary}
+uses	607	{name="checksum", index=2283, line=281, column=26, role=Read, code=Ordinary}
+uses	608	{name="main", index=2288, line=284, column=1, role=Read, code=Ordinary}
 constants	15
 constants	0	1
 constants	1	8
 constants	2	15
-constants	3	289
-constants	4	532
-constants	5	553
-constants	6	654
-constants	7	683
-constants	8	751
-constants	9	888
-constants	10	948
-constants	11	2074
-constants	12	2086
-constants	13	2098
-constants	14	2263
+constants	3	287
+constants	4	530
+constants	5	551
+constants	6	650
+constants	7	679
+constants	8	745
+constants	9	882
+constants	10	942
+constants	11	2066
+constants	12	2078
+constants	13	2090
+constants	14	2255
 ghost_names	0
 ghost_fields	0
 loops	9
-loops	0	{first=1132, past=1167}
-loops	1	{first=1292, past=1470}
-loops	2	{first=1470, past=1522}
-loops	3	{first=1800, past=1840}
-loops	4	{first=1854, past=1899}
-loops	5	{first=1899, past=1960}
-loops	6	{first=1960, past=2019}
-loops	7	{first=2167, past=2217}
-loops	8	{first=2224, past=2262}
+loops	0	{first=1124, past=1159}
+loops	1	{first=1284, past=1462}
+loops	2	{first=1462, past=1514}
+loops	3	{first=1792, past=1832}
+loops	4	{first=1846, past=1891}
+loops	5	{first=1891, past=1952}
+loops	6	{first=1952, past=2011}
+loops	7	{first=2159, past=2209}
+loops	8	{first=2216, past=2254}
 bodies	23
 bodies	0	{first=55, past=88}
 bodies	1	{first=105, past=132}
 bodies	2	{first=149, past=174}
 bodies	3	{first=192, past=250}
-bodies	4	{first=262, past=275}
-bodies	5	{first=288, past=334}
-bodies	6	{first=373, past=513}
-bodies	7	{first=531, past=732}
-bodies	8	{first=750, past=818}
-bodies	9	{first=849, past=886}
-bodies	10	{first=904, past=913}
-bodies	11	{first=924, past=934}
-bodies	12	{first=947, past=1054}
-bodies	13	{first=1114, past=1178}
-bodies	14	{first=1197, past=1225}
-bodies	15	{first=1241, past=1541}
-bodies	16	{first=1554, past=1622}
-bodies	17	{first=1640, past=1686}
-bodies	18	{first=1704, past=1724}
-bodies	19	{first=1742, past=1759}
-bodies	20	{first=1793, past=2022}
-bodies	21	{first=2037, past=2065}
-bodies	22	{first=2073, past=2297}
+bodies	4	{first=262, past=273}
+bodies	5	{first=286, past=332}
+bodies	6	{first=371, past=511}
+bodies	7	{first=529, past=726}
+bodies	8	{first=744, past=812}
+bodies	9	{first=843, past=880}
+bodies	10	{first=898, past=907}
+bodies	11	{first=918, past=928}
+bodies	12	{first=941, past=1046}
+bodies	13	{first=1106, past=1170}
+bodies	14	{first=1189, past=1217}
+bodies	15	{first=1233, past=1533}
+bodies	16	{first=1546, past=1614}
+bodies	17	{first=1632, past=1678}
+bodies	18	{first=1696, past=1716}
+bodies	19	{first=1734, past=1751}
+bodies	20	{first=1785, past=2014}
+bodies	21	{first=2029, past=2057}
+bodies	22	{first=2065, past=2287}
 loop_bodies	9
-loop_bodies	0	{line=159, first=1148, past=1167}
-loop_bodies	1	{line=176, first=1308, past=1470}
-loop_bodies	2	{line=188, first=1486, past=1522}
-loop_bodies	3	{line=230, first=1816, past=1840}
-loop_bodies	4	{line=234, first=1870, past=1899}
-loop_bodies	5	{line=237, first=1915, past=1960}
-loop_bodies	6	{line=241, first=1976, past=2019}
-loop_bodies	7	{line=270, first=2183, past=2217}
-loop_bodies	8	{line=275, first=2240, past=2262}
-sites	15
-sites	0	{index=265, kind=Called("sqrt")}
-sites	1	{index=559, kind=Called("abs")}
-sites	2	{index=689, kind=Called("sqrt")}
-sites	3	{index=954, kind=Called("sqrt")}
-sites	4	{index=1158, kind=Called("push")}
-sites	5	{index=1384, kind=Called("push")}
-sites	6	{index=1441, kind=Called("push")}
-sites	7	{index=1453, kind=Called("push")}
-sites	8	{index=1508, kind=Called("push")}
-sites	9	{index=1941, kind=GrownBy("sum")}
-sites	10	{index=2004, kind=GrownBy("sum")}
-sites	11	{index=2186, kind=Called("push")}
-sites	12	{index=2202, kind=Called("push")}
-sites	13	{index=2243, kind=GrownBy("sum")}
-sites	14	{index=2271, kind=Called("trunc")}
+loop_bodies	0	{line=159, first=1140, past=1159}
+loop_bodies	1	{line=176, first=1300, past=1462}
+loop_bodies	2	{line=188, first=1478, past=1514}
+loop_bodies	3	{line=230, first=1808, past=1832}
+loop_bodies	4	{line=234, first=1862, past=1891}
+loop_bodies	5	{line=237, first=1907, past=1952}
+loop_bodies	6	{line=241, first=1968, past=2011}
+loop_bodies	7	{line=270, first=2175, past=2209}
+loop_bodies	8	{line=275, first=2232, past=2254}
+sites	10
+sites	0	{index=1150, kind=Called("push")}
+sites	1	{index=1376, kind=Called("push")}
+sites	2	{index=1433, kind=Called("push")}
+sites	3	{index=1445, kind=Called("push")}
+sites	4	{index=1500, kind=Called("push")}
+sites	5	{index=1933, kind=GrownBy("sum")}
+sites	6	{index=1996, kind=GrownBy("sum")}
+sites	7	{index=2178, kind=Called("push")}
+sites	8	{index=2194, kind=Called("push")}
+sites	9	{index=2235, kind=GrownBy("sum")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -1223,49 +1213,49 @@ functions	0	{name="vectorAdd", first=55, past=88}
 functions	1	{name="vectorScale", first=105, past=132}
 functions	2	{name="vectorDot", first=149, past=174}
 functions	3	{name="vectorCross", first=192, past=250}
-functions	4	{name="vectorLength", first=262, past=275}
-functions	5	{name="vectorNormalize", first=288, past=334}
-functions	6	{name="rotationMultiply", first=373, past=513}
-functions	7	{name="rotationBetween", first=531, past=732}
-functions	8	{name="rotationRotate", first=750, past=818}
-functions	9	{name="poseCompose", first=849, past=886}
-functions	10	{name="nextSeed", first=904, past=913}
-functions	11	{name="unitOf", first=924, past=934}
-functions	12	{name="normalizedTurn", first=947, past=1054}
-functions	13	{name="draws", first=1114, past=1178}
-functions	14	{name="vectorAt", first=1197, past=1225}
-functions	15	{name="scene", first=1241, past=1541}
-functions	16	{name="copied", first=1554, past=1622}
-functions	17	{name="turned", first=1640, past=1686}
-functions	18	{name="worldTurn", first=1704, past=1724}
-functions	19	{name="movedPoint", first=1742, past=1759}
-functions	20	{name="frame", first=1793, past=2022}
-functions	21	{name="sizeGiven", first=2037, past=2065}
-functions	22	{name="main", first=2073, past=2297}
+functions	4	{name="vectorLength", first=262, past=273}
+functions	5	{name="vectorNormalize", first=286, past=332}
+functions	6	{name="rotationMultiply", first=371, past=511}
+functions	7	{name="rotationBetween", first=529, past=726}
+functions	8	{name="rotationRotate", first=744, past=812}
+functions	9	{name="poseCompose", first=843, past=880}
+functions	10	{name="nextSeed", first=898, past=907}
+functions	11	{name="unitOf", first=918, past=928}
+functions	12	{name="normalizedTurn", first=941, past=1046}
+functions	13	{name="draws", first=1106, past=1170}
+functions	14	{name="vectorAt", first=1189, past=1217}
+functions	15	{name="scene", first=1233, past=1533}
+functions	16	{name="copied", first=1546, past=1614}
+functions	17	{name="turned", first=1632, past=1678}
+functions	18	{name="worldTurn", first=1696, past=1716}
+functions	19	{name="movedPoint", first=1734, past=1751}
+functions	20	{name="frame", first=1785, past=2014}
+functions	21	{name="sizeGiven", first=2029, past=2057}
+functions	22	{name="main", first=2065, past=2287}
 bodies_typed	23
 bodies_typed	0	{first=55, past=88, typed=true}
 bodies_typed	1	{first=105, past=132, typed=true}
 bodies_typed	2	{first=149, past=174, typed=true}
 bodies_typed	3	{first=192, past=250, typed=true}
-bodies_typed	4	{first=262, past=275, typed=true}
-bodies_typed	5	{first=288, past=334, typed=true}
-bodies_typed	6	{first=373, past=513, typed=true}
-bodies_typed	7	{first=531, past=732, typed=true}
-bodies_typed	8	{first=750, past=818, typed=true}
-bodies_typed	9	{first=849, past=886, typed=true}
-bodies_typed	10	{first=904, past=913, typed=true}
-bodies_typed	11	{first=924, past=934, typed=true}
-bodies_typed	12	{first=947, past=1054, typed=true}
-bodies_typed	13	{first=1114, past=1178, typed=true}
-bodies_typed	14	{first=1197, past=1225, typed=true}
-bodies_typed	15	{first=1241, past=1541, typed=true}
-bodies_typed	16	{first=1554, past=1622, typed=true}
-bodies_typed	17	{first=1640, past=1686, typed=true}
-bodies_typed	18	{first=1704, past=1724, typed=true}
-bodies_typed	19	{first=1742, past=1759, typed=true}
-bodies_typed	20	{first=1793, past=2022, typed=true}
-bodies_typed	21	{first=2037, past=2065, typed=true}
-bodies_typed	22	{first=2073, past=2297, typed=true}
+bodies_typed	4	{first=262, past=273, typed=true}
+bodies_typed	5	{first=286, past=332, typed=true}
+bodies_typed	6	{first=371, past=511, typed=true}
+bodies_typed	7	{first=529, past=726, typed=true}
+bodies_typed	8	{first=744, past=812, typed=true}
+bodies_typed	9	{first=843, past=880, typed=true}
+bodies_typed	10	{first=898, past=907, typed=true}
+bodies_typed	11	{first=918, past=928, typed=true}
+bodies_typed	12	{first=941, past=1046, typed=true}
+bodies_typed	13	{first=1106, past=1170, typed=true}
+bodies_typed	14	{first=1189, past=1217, typed=true}
+bodies_typed	15	{first=1233, past=1533, typed=true}
+bodies_typed	16	{first=1546, past=1614, typed=true}
+bodies_typed	17	{first=1632, past=1678, typed=true}
+bodies_typed	18	{first=1696, past=1716, typed=true}
+bodies_typed	19	{first=1734, past=1751, typed=true}
+bodies_typed	20	{first=1785, past=2014, typed=true}
+bodies_typed	21	{first=2029, past=2057, typed=true}
+bodies_typed	22	{first=2065, past=2287, typed=true}
 edge_guards	22
 edge_guards	0	{name="vectorAdd", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type left: Vector", line=39}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type right: Vector", line=39}]}
 edge_guards	1	{name="vectorScale", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type vector: Vector", line=43}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type factor: number", line=43}]}
@@ -1290,65 +1280,65 @@ edge_guards	19	{name="movedPoint", guards=[{position=0, test="($kava_is_record($
 edge_guards	20	{name="frame", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\"))))", what="type locals: Pose[]", line=228}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\"))))", what="type worlds: Pose[]", line=228}, {position=2, test="($kava_is_record($kava_a[2], [\"locals\", \"spins\", \"axes\", \"points\"]) && (Array.isArray($kava_a[2].locals) && $kava_a[2].locals.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"position\", \"rotation\"]) && ($kava_is_record($kava_item_1.position, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.position.x === \"number\" && typeof $kava_item_1.position.y === \"number\" && typeof $kava_item_1.position.z === \"number\") && ($kava_is_record($kava_item_1.rotation, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.rotation.x === \"number\" && typeof $kava_item_1.rotation.y === \"number\" && typeof $kava_item_1.rotation.z === \"number\" && typeof $kava_item_1.rotation.w === \"number\")))) && (Array.isArray($kava_a[2].spins) && $kava_a[2].spins.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\" && typeof $kava_item_1.w === \"number\"))) && (Array.isArray($kava_a[2].axes) && $kava_a[2].axes.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))) && (Array.isArray($kava_a[2].points) && $kava_a[2].points.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\", \"z\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\" && typeof $kava_item_1.z === \"number\"))))", what="type given: Scene", line=228}, {position=3, test="$kava_is_i64($kava_a[3])", what="type nodes: i64", line=228}, {position=4, test="$kava_is_i64($kava_a[4])", what="type points: i64", line=228}]}
 edge_guards	21	{name="sizeGiven", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type place: i64", line=253}, {position=1, test="$kava_is_i64($kava_a[1])", what="type full: i64", line=253}]}
 owned_declared	20
-owned_declared	0	{index=598, fixed=true}
-owned_declared	1	{index=642, fixed=true}
-owned_declared	2	{index=777, fixed=true}
-owned_declared	3	{index=1123, fixed=true}
-owned_declared	4	{index=1250, fixed=true}
-owned_declared	5	{index=1261, fixed=true}
-owned_declared	6	{index=1272, fixed=true}
-owned_declared	7	{index=1283, fixed=true}
-owned_declared	8	{index=1311, fixed=true}
-owned_declared	9	{index=1330, fixed=true}
-owned_declared	10	{index=1346, fixed=true}
-owned_declared	11	{index=1365, fixed=true}
-owned_declared	12	{index=1404, fixed=true}
-owned_declared	13	{index=1425, fixed=true}
-owned_declared	14	{index=1489, fixed=true}
-owned_declared	15	{index=1918, fixed=true}
-owned_declared	16	{index=1979, fixed=true}
-owned_declared	17	{index=2134, fixed=true}
-owned_declared	18	{index=2147, fixed=true}
-owned_declared	19	{index=2158, fixed=true}
+owned_declared	0	{index=594, fixed=true}
+owned_declared	1	{index=638, fixed=true}
+owned_declared	2	{index=771, fixed=true}
+owned_declared	3	{index=1115, fixed=true}
+owned_declared	4	{index=1242, fixed=true}
+owned_declared	5	{index=1253, fixed=true}
+owned_declared	6	{index=1264, fixed=true}
+owned_declared	7	{index=1275, fixed=true}
+owned_declared	8	{index=1303, fixed=true}
+owned_declared	9	{index=1322, fixed=true}
+owned_declared	10	{index=1338, fixed=true}
+owned_declared	11	{index=1357, fixed=true}
+owned_declared	12	{index=1396, fixed=true}
+owned_declared	13	{index=1417, fixed=true}
+owned_declared	14	{index=1481, fixed=true}
+owned_declared	15	{index=1910, fixed=true}
+owned_declared	16	{index=1971, fixed=true}
+owned_declared	17	{index=2126, fixed=true}
+owned_declared	18	{index=2139, fixed=true}
+owned_declared	19	{index=2150, fixed=true}
 parameter_holds	17
 parameter_holds	0	{site=38, holds=[{name="left", hold=Lent}, {name="right", hold=Lent}]}
 parameter_holds	1	{site=89, holds=[{name="vector", hold=Lent}, {name="factor", hold=Shared}]}
 parameter_holds	2	{site=133, holds=[{name="left", hold=Lent}, {name="right", hold=Lent}]}
 parameter_holds	3	{site=175, holds=[{name="left", hold=Lent}, {name="right", hold=Lent}]}
 parameter_holds	4	{site=251, holds=[{name="vector", hold=Lent}]}
-parameter_holds	5	{site=276, holds=[{name="vector", hold=Lent}]}
-parameter_holds	6	{site=356, holds=[{name="outer", hold=Lent}, {name="inner", hold=Lent}]}
-parameter_holds	7	{site=514, holds=[{name="from", hold=Lent}, {name="to", hold=Lent}]}
-parameter_holds	8	{site=733, holds=[{name="vector", hold=Lent}, {name="turn", hold=Lent}]}
-parameter_holds	9	{site=832, holds=[{name="parent", hold=Lent}, {name="local", hold=Lent}]}
-parameter_holds	10	{site=935, holds=[{name="turn", hold=Lent}]}
-parameter_holds	11	{site=1179, holds=[{name="numbers", hold=Lent}, {name="place", hold=Shared}]}
-parameter_holds	12	{site=1542, holds=[{name="pose", hold=Lent}]}
-parameter_holds	13	{site=1623, holds=[{name="local", hold=Lent}, {name="spin", hold=Lent}]}
-parameter_holds	14	{site=1687, holds=[{name="world", hold=Lent}, {name="axis", hold=Lent}]}
-parameter_holds	15	{site=1725, holds=[{name="world", hold=Lent}, {name="point", hold=Lent}]}
-parameter_holds	16	{site=1760, holds=[{name="locals", hold=InOut}, {name="worlds", hold=InOut}, {name="given", hold=Lent}, {name="nodes", hold=Shared}, {name="points", hold=Shared}]}
+parameter_holds	5	{site=274, holds=[{name="vector", hold=Lent}]}
+parameter_holds	6	{site=354, holds=[{name="outer", hold=Lent}, {name="inner", hold=Lent}]}
+parameter_holds	7	{site=512, holds=[{name="from", hold=Lent}, {name="to", hold=Lent}]}
+parameter_holds	8	{site=727, holds=[{name="vector", hold=Lent}, {name="turn", hold=Lent}]}
+parameter_holds	9	{site=826, holds=[{name="parent", hold=Lent}, {name="local", hold=Lent}]}
+parameter_holds	10	{site=929, holds=[{name="turn", hold=Lent}]}
+parameter_holds	11	{site=1171, holds=[{name="numbers", hold=Lent}, {name="place", hold=Shared}]}
+parameter_holds	12	{site=1534, holds=[{name="pose", hold=Lent}]}
+parameter_holds	13	{site=1615, holds=[{name="local", hold=Lent}, {name="spin", hold=Lent}]}
+parameter_holds	14	{site=1679, holds=[{name="world", hold=Lent}, {name="axis", hold=Lent}]}
+parameter_holds	15	{site=1717, holds=[{name="world", hold=Lent}, {name="point", hold=Lent}]}
+parameter_holds	16	{site=1752, holds=[{name="locals", hold=InOut}, {name="worlds", hold=InOut}, {name="given", hold=Lent}, {name="nodes", hold=Shared}, {name="points", hold=Shared}]}
 argument_holds	20
-argument_holds	0	{index=1337, hold=Lent}
-argument_holds	1	{index=1355, hold=Lent}
-argument_holds	2	{index=1374, hold=Lent}
-argument_holds	3	{index=1413, hold=Lent}
-argument_holds	4	{index=1460, hold=Lent}
-argument_holds	5	{index=1513, hold=Lent}
-argument_holds	6	{index=1825, hold=Lent}
-argument_holds	7	{index=1831, hold=Lent}
-argument_holds	8	{index=1848, hold=Lent}
-argument_holds	9	{index=1879, hold=Lent}
-argument_holds	10	{index=1892, hold=Lent}
-argument_holds	11	{index=1925, hold=Lent}
-argument_holds	12	{index=1931, hold=Lent}
-argument_holds	13	{index=1986, hold=Lent}
-argument_holds	14	{index=1994, hold=Lent}
-argument_holds	15	{index=2191, hold=Lent}
-argument_holds	16	{index=2207, hold=Lent}
-argument_holds	17	{index=2248, hold=InOut}
-argument_holds	18	{index=2251, hold=InOut}
-argument_holds	19	{index=2254, hold=Lent}
+argument_holds	0	{index=1329, hold=Lent}
+argument_holds	1	{index=1347, hold=Lent}
+argument_holds	2	{index=1366, hold=Lent}
+argument_holds	3	{index=1405, hold=Lent}
+argument_holds	4	{index=1452, hold=Lent}
+argument_holds	5	{index=1505, hold=Lent}
+argument_holds	6	{index=1817, hold=Lent}
+argument_holds	7	{index=1823, hold=Lent}
+argument_holds	8	{index=1840, hold=Lent}
+argument_holds	9	{index=1871, hold=Lent}
+argument_holds	10	{index=1884, hold=Lent}
+argument_holds	11	{index=1917, hold=Lent}
+argument_holds	12	{index=1923, hold=Lent}
+argument_holds	13	{index=1978, hold=Lent}
+argument_holds	14	{index=1986, hold=Lent}
+argument_holds	15	{index=2183, hold=Lent}
+argument_holds	16	{index=2199, hold=Lent}
+argument_holds	17	{index=2240, hold=InOut}
+argument_holds	18	{index=2243, hold=InOut}
+argument_holds	19	{index=2246, hold=Lent}
 drafted	0
 contracts	Proved
 contracted_functions	0
@@ -1356,75 +1346,75 @@ typed_names	48
 typed_names	0	{index=1, shape=i64, text="i64"}
 typed_names	1	{index=8, shape=i64, text="i64"}
 typed_names	2	{index=15, shape=i64, text="i64"}
-typed_names	3	{index=289, shape=number, text="number"}
-typed_names	4	{index=532, shape=number, text="number"}
-typed_names	5	{index=553, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	6	{index=598, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	7	{index=642, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	8	{index=654, shape=number, text="number"}
-typed_names	9	{index=683, shape=number, text="number"}
-typed_names	10	{index=751, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	11	{index=777, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	12	{index=888, shape=i64, text="i64"}
-typed_names	13	{index=948, shape=number, text="number"}
-typed_names	14	{index=1115, shape=i64, text="i64"}
-typed_names	15	{index=1123, shape=Items(number), text="number[]"}
-typed_names	16	{index=1135, shape=i64, text="i64"}
-typed_names	17	{index=1242, shape=i64, text="i64"}
-typed_names	18	{index=1250, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
-typed_names	19	{index=1261, shape=Items(Record([("x", number), ("y", number), ("z", number), ("w", number)])), text="Rotation[]"}
-typed_names	20	{index=1272, shape=Items(Record([("x", number), ("y", number), ("z", number)])), text="Vector[]"}
-typed_names	21	{index=1283, shape=Items(Record([("x", number), ("y", number), ("z", number)])), text="Vector[]"}
-typed_names	22	{index=1295, shape=i64, text="i64"}
-typed_names	23	{index=1311, shape=Record([("numbers", Items(number)), ("seed", i64)]), text="Draws"}
-typed_names	24	{index=1330, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	25	{index=1346, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	26	{index=1365, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	27	{index=1404, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	28	{index=1425, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	29	{index=1473, shape=i64, text="i64"}
-typed_names	30	{index=1489, shape=Record([("numbers", Items(number)), ("seed", i64)]), text="Draws"}
-typed_names	31	{index=1794, shape=number, text="number"}
-typed_names	32	{index=1803, shape=i64, text="i64"}
-typed_names	33	{index=1857, shape=i64, text="i64"}
-typed_names	34	{index=1902, shape=i64, text="i64"}
-typed_names	35	{index=1918, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)]), text="Rotation"}
-typed_names	36	{index=1963, shape=i64, text="i64"}
-typed_names	37	{index=1979, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
-typed_names	38	{index=2074, shape=i64, text="i64"}
-typed_names	39	{index=2086, shape=i64, text="i64"}
-typed_names	40	{index=2098, shape=i64, text="i64"}
-typed_names	41	{index=2134, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), text="Scene"}
-typed_names	42	{index=2147, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
-typed_names	43	{index=2158, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
-typed_names	44	{index=2170, shape=i64, text="i64"}
-typed_names	45	{index=2218, shape=number, text="number"}
-typed_names	46	{index=2227, shape=i64, text="i64"}
-typed_names	47	{index=2263, shape=i64, text="i64"}
+typed_names	3	{index=287, shape=number, text="number"}
+typed_names	4	{index=530, shape=number, text="number"}
+typed_names	5	{index=551, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	6	{index=594, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	7	{index=638, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	8	{index=650, shape=number, text="number"}
+typed_names	9	{index=679, shape=number, text="number"}
+typed_names	10	{index=745, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	11	{index=771, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	12	{index=882, shape=i64, text="i64"}
+typed_names	13	{index=942, shape=number, text="number"}
+typed_names	14	{index=1107, shape=i64, text="i64"}
+typed_names	15	{index=1115, shape=Items(number), text="number[]"}
+typed_names	16	{index=1127, shape=i64, text="i64"}
+typed_names	17	{index=1234, shape=i64, text="i64"}
+typed_names	18	{index=1242, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
+typed_names	19	{index=1253, shape=Items(Record([("x", number), ("y", number), ("z", number), ("w", number)])), text="Rotation[]"}
+typed_names	20	{index=1264, shape=Items(Record([("x", number), ("y", number), ("z", number)])), text="Vector[]"}
+typed_names	21	{index=1275, shape=Items(Record([("x", number), ("y", number), ("z", number)])), text="Vector[]"}
+typed_names	22	{index=1287, shape=i64, text="i64"}
+typed_names	23	{index=1303, shape=Record([("numbers", Items(number)), ("seed", i64)]), text="Draws"}
+typed_names	24	{index=1322, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	25	{index=1338, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	26	{index=1357, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	27	{index=1396, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	28	{index=1417, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	29	{index=1465, shape=i64, text="i64"}
+typed_names	30	{index=1481, shape=Record([("numbers", Items(number)), ("seed", i64)]), text="Draws"}
+typed_names	31	{index=1786, shape=number, text="number"}
+typed_names	32	{index=1795, shape=i64, text="i64"}
+typed_names	33	{index=1849, shape=i64, text="i64"}
+typed_names	34	{index=1894, shape=i64, text="i64"}
+typed_names	35	{index=1910, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)]), text="Rotation"}
+typed_names	36	{index=1955, shape=i64, text="i64"}
+typed_names	37	{index=1971, shape=Record([("x", number), ("y", number), ("z", number)]), text="Vector"}
+typed_names	38	{index=2066, shape=i64, text="i64"}
+typed_names	39	{index=2078, shape=i64, text="i64"}
+typed_names	40	{index=2090, shape=i64, text="i64"}
+typed_names	41	{index=2126, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), text="Scene"}
+typed_names	42	{index=2139, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
+typed_names	43	{index=2150, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), text="Pose[]"}
+typed_names	44	{index=2162, shape=i64, text="i64"}
+typed_names	45	{index=2210, shape=number, text="number"}
+typed_names	46	{index=2219, shape=i64, text="i64"}
+typed_names	47	{index=2255, shape=i64, text="i64"}
 signatures	23
 signatures	0	{site=38, parameters=[{name="left", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="right", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
 signatures	1	{site=89, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="factor", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
 signatures	2	{site=133, parameters=[{name="left", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="right", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(number, "number")}
 signatures	3	{site=175, parameters=[{name="left", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="right", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
 signatures	4	{site=251, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(number, "number")}
-signatures	5	{site=276, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
-signatures	6	{site=356, parameters=[{name="outer", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}, {name="inner", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
-signatures	7	{site=514, parameters=[{name="from", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="to", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
-signatures	8	{site=733, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="turn", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
-signatures	9	{site=832, parameters=[{name="parent", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="local", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
-signatures	10	{site=894, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	11	{site=914, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	12	{site=935, parameters=[{name="turn", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
-signatures	13	{site=1099, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}, {name="count", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("numbers", Items(number)), ("seed", i64)]), "own Draws")}
-signatures	14	{site=1179, parameters=[{name="numbers", shape=Typed(Items(number), "number[]"), rest=false}, {name="place", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
-signatures	15	{site=1226, parameters=[{name="nodes", shape=Typed(i64, "i64"), rest=false}, {name="pointCount", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), "own Scene")}
-signatures	16	{site=1542, parameters=[{name="pose", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
-signatures	17	{site=1623, parameters=[{name="local", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="spin", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
-signatures	18	{site=1687, parameters=[{name="world", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="axis", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
-signatures	19	{site=1725, parameters=[{name="world", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="point", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
-signatures	20	{site=1760, parameters=[{name="locals", shape=Typed(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), "Pose[]"), rest=false}, {name="worlds", shape=Typed(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), "Pose[]"), rest=false}, {name="given", shape=Typed(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), "Scene"), rest=false}, {name="nodes", shape=Typed(i64, "i64"), rest=false}, {name="points", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
-signatures	21	{site=2023, parameters=[{name="place", shape=Typed(i64, "i64"), rest=false}, {name="full", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
-signatures	22	{site=2066, parameters=[], result=Void}
+signatures	5	{site=274, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
+signatures	6	{site=354, parameters=[{name="outer", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}, {name="inner", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
+signatures	7	{site=512, parameters=[{name="from", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="to", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
+signatures	8	{site=727, parameters=[{name="vector", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}, {name="turn", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
+signatures	9	{site=826, parameters=[{name="parent", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="local", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
+signatures	10	{site=888, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	11	{site=908, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
+signatures	12	{site=929, parameters=[{name="turn", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
+signatures	13	{site=1091, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}, {name="count", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("numbers", Items(number)), ("seed", i64)]), "own Draws")}
+signatures	14	{site=1171, parameters=[{name="numbers", shape=Typed(Items(number), "number[]"), rest=false}, {name="place", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
+signatures	15	{site=1218, parameters=[{name="nodes", shape=Typed(i64, "i64"), rest=false}, {name="pointCount", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), "own Scene")}
+signatures	16	{site=1534, parameters=[{name="pose", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
+signatures	17	{site=1615, parameters=[{name="local", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="spin", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Rotation"), rest=false}], result=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "own Pose")}
+signatures	18	{site=1679, parameters=[{name="world", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="axis", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "own Rotation")}
+signatures	19	{site=1717, parameters=[{name="world", shape=Typed(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]), "Pose"), rest=false}, {name="point", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "Vector"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "own Vector")}
+signatures	20	{site=1752, parameters=[{name="locals", shape=Typed(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), "Pose[]"), rest=false}, {name="worlds", shape=Typed(Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])), "Pose[]"), rest=false}, {name="given", shape=Typed(Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))]), "Scene"), rest=false}, {name="nodes", shape=Typed(i64, "i64"), rest=false}, {name="points", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
+signatures	21	{site=2015, parameters=[{name="place", shape=Typed(i64, "i64"), rest=false}, {name="full", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	22	{site=2058, parameters=[], result=Void}
 typed_parameters	41
 typed_parameters	0	{index=42, shape=Record([("x", number), ("y", number), ("z", number)])}
 typed_parameters	1	{index=47, shape=Record([("x", number), ("y", number), ("z", number)])}
@@ -1435,38 +1425,38 @@ typed_parameters	5	{index=142, shape=Record([("x", number), ("y", number), ("z",
 typed_parameters	6	{index=179, shape=Record([("x", number), ("y", number), ("z", number)])}
 typed_parameters	7	{index=184, shape=Record([("x", number), ("y", number), ("z", number)])}
 typed_parameters	8	{index=255, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	9	{index=280, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	10	{index=360, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	11	{index=365, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	12	{index=518, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	13	{index=523, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	14	{index=737, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	15	{index=742, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	16	{index=836, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	17	{index=841, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	18	{index=897, shape=i64}
-typed_parameters	19	{index=917, shape=i64}
-typed_parameters	20	{index=939, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	21	{index=1102, shape=i64}
-typed_parameters	22	{index=1106, shape=i64}
-typed_parameters	23	{index=1183, shape=Items(number)}
-typed_parameters	24	{index=1189, shape=i64}
-typed_parameters	25	{index=1229, shape=i64}
-typed_parameters	26	{index=1233, shape=i64}
-typed_parameters	27	{index=1546, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	28	{index=1627, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	29	{index=1632, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
-typed_parameters	30	{index=1691, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	31	{index=1696, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	32	{index=1729, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
-typed_parameters	33	{index=1734, shape=Record([("x", number), ("y", number), ("z", number)])}
-typed_parameters	34	{index=1764, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))}
-typed_parameters	35	{index=1771, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))}
-typed_parameters	36	{index=1778, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))])}
-typed_parameters	37	{index=1782, shape=i64}
-typed_parameters	38	{index=1786, shape=i64}
-typed_parameters	39	{index=2026, shape=i64}
-typed_parameters	40	{index=2030, shape=i64}
+typed_parameters	9	{index=278, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	10	{index=358, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	11	{index=363, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	12	{index=516, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	13	{index=521, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	14	{index=731, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	15	{index=736, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	16	{index=830, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	17	{index=835, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	18	{index=891, shape=i64}
+typed_parameters	19	{index=911, shape=i64}
+typed_parameters	20	{index=933, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	21	{index=1094, shape=i64}
+typed_parameters	22	{index=1098, shape=i64}
+typed_parameters	23	{index=1175, shape=Items(number)}
+typed_parameters	24	{index=1181, shape=i64}
+typed_parameters	25	{index=1221, shape=i64}
+typed_parameters	26	{index=1225, shape=i64}
+typed_parameters	27	{index=1538, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	28	{index=1619, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	29	{index=1624, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	30	{index=1683, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	31	{index=1688, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	32	{index=1721, shape=Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))])}
+typed_parameters	33	{index=1726, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	34	{index=1756, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))}
+typed_parameters	35	{index=1763, shape=Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))}
+typed_parameters	36	{index=1770, shape=Record([("locals", Items(Record([("position", Record([("x", number), ("y", number), ("z", number)])), ("rotation", Record([("x", number), ("y", number), ("z", number), ("w", number)]))]))), ("spins", Items(Record([("x", number), ("y", number), ("z", number), ("w", number)]))), ("axes", Items(Record([("x", number), ("y", number), ("z", number)]))), ("points", Items(Record([("x", number), ("y", number), ("z", number)])))])}
+typed_parameters	37	{index=1774, shape=i64}
+typed_parameters	38	{index=1778, shape=i64}
+typed_parameters	39	{index=2018, shape=i64}
+typed_parameters	40	{index=2022, shape=i64}
 typed_fields	0
 tree_cuts	0
 expects	0

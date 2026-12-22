@@ -16,7 +16,7 @@ function main() {
   print_line(`${wide} ${wide[1] % 7}`);
   const grown = [1, 2];
   grown[0] = grown[1] + 5;
-  print_line(`${grown} ${Math.floor(grown[0] / grown[1])}`);
+  print_line(`${grown} ${math_floor(grown[0] / grown[1])}`);
   const halves = [2, 4];
   halves.push(0.5);
   print_line(`${halves.length} ${halves[2] * 4} ${halves[0] + halves[1]}`);

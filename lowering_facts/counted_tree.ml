@@ -330,7 +330,7 @@ let counting b (action : String_counts.action) : counted option =
 
 let math_methods = [ "min"; "max"; "floor"; "ceil"; "round"; "trunc"; "abs"; "imul"; "sqrt"; "fround" ]
 
-let math_method key at = if not (List.mem key math_methods) then refuse ("a call of Math." ^ key) (Some at)
+let math_method key at = if not (List.mem key math_methods) then refuse ("a call of " ^ Builtin_table.math_spelling key) (Some at)
 
 type class_ = Integer_class | Number_class | Boolean_class | Text_class | Array_class of Classes.t | Effect_class | Dynamic_class
 
@@ -347,7 +347,7 @@ let global_functions = [ "String"; "Number"; "to_number"; "to_i32"; "to_i64"; "d
 
 let builtin_built (e : Ast.expression) =
   match e with
-  | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ } -> math_method key at
+  | Call { callee = Name (math_name, (Global _ | Undeclared), at); _ } when Builtin_table.is_math_function math_name -> math_method (Option.get (Builtin_table.math_key math_name)) at
   | Call { callee = Member { receiver = Name (_, (Global _ | Undeclared), _); position = at; _ } as callee; _ } -> refuse (Expression_text.callee_text callee) (Some at)
   | Call { callee = Name (name, (Global _ | Undeclared), at) as callee; _ } when name <> "print_line" && not (List.mem name global_functions) ->
       refuse (Expression_text.callee_text callee) (Some at)
@@ -622,7 +622,8 @@ and integer_node b (e : Ast.expression) : integer =
             match trapped_at b (Some at) (is_integer_trap (fun o -> o = Trap.Converted)) with Some t -> Some t | None -> trapped_at b (Some at) is_kept_trap
           in
           node e (Converted { width; source; at; trapped })
-      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let key = Option.get (Builtin_table.math_key math_name) in
           math_method key at;
           let trapped = if key = "abs" then trapped_at b place (is_integer_trap (fun o -> o = Trap.Absolute)) else None in
           node e (Integer_math { name = key; arguments = Long_lists.map (integer b) (singles "a spread argument of Math's" arguments); trapped })
@@ -657,7 +658,8 @@ and number_node b (e : Ast.expression) : number =
       | Call { callee = Name ("to_number", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> node e (To_number { value = number b a; at; trapped = trapped_at b (Some at) is_kept_trap })
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when Node_kinds.natural facts s = Some Value_kind.Text -> node e (Text_read (text_node b s))
       | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } when classified b s = Some Dynamic_class -> node e (Number_of_dynamic (dynamic_node b s))
-      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let key = Option.get (Builtin_table.math_key math_name) in
           math_method key at;
           node e (Number_math { name = key; arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) })
       | _ -> unbuilt e)
@@ -795,7 +797,8 @@ and dynamic_node b (e : Ast.expression) : dynamic =
       | Logical (operator, left, right) ->
           let l = dynamic b left in
           node e (Dynamic_logical { operator; left = l; right = part b (dynamic b) right })
-      | Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; arguments; _ } ->
+      | Call { callee = Name (math_name, (Global _ | Undeclared), at); arguments; _ } when Builtin_table.is_math_function math_name ->
+          let key = Option.get (Builtin_table.math_key math_name) in
           math_method key at;
           let arguments = Long_lists.map (number b) (singles "a spread argument of Math's" arguments) in
           node e (Boxed (Number (node e (Number_math { name = key; arguments }))))

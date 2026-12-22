@@ -28,7 +28,7 @@ function frame(t) {
     }
     const sx = 200 + (s.x / s.z) * 100;
     const sy = 200 + (s.y / s.z) * 100;
-    const shade = Math.round(255 * (1 - s.z));
+    const shade = math_round(255 * (1 - s.z));
     fill(`rgb(${shade}, ${shade}, ${shade})`);
     circle(sx, sy, (1 - s.z) * STAR_SIZE);
   }

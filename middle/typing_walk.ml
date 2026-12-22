@@ -261,7 +261,6 @@ type field_read = { place : Lexer.source_position; walk_end : Lexer.source_posit
 
 let is_method_callee (receiver : Ast.expression) key : bool =
   match receiver with
-  | Name ("Math", Global _, _) -> false
   | Name ("Array", Global _, _) when key = "isArray" -> false
   | Name (("JSON" | "String" | "Number"), Global _, _) -> false
   | _ -> true
@@ -612,7 +611,6 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
       unknown (Written code) Refused)
   | _ -> (
     match receiver with
-    | Name ("Math", Global _, _) -> Plain Number
     | Name ("process", Undeclared, _) when key = "argv" -> Declared (Array_of Text)
     | _ -> (
       match known with
@@ -1469,6 +1467,8 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       ignore (free state callee);
       untyped_reached state ~values:arguments ~place;
       unknown (Written code) why)
+  | Name (name, Global _, name_at) when Builtin_table.is_math_function name ->
+    math_call state ~code ~method_name:(Option.get (Builtin_table.math_key name)) ~arguments ~at ~name_at ~span
   | Name (name, slot, name_at) ->
     if List.mem name Typing_shapes.reserved_names then conversion_type state ~code ~conversion:name ~arguments ~at:name_at ~span
     else begin
@@ -1482,7 +1482,6 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
       | None, _ -> unknown (Written code) (Unanswered name)
     end
-  | Member { receiver = Name ("Math", Global _, _); key = method_name; position = dot_at; _ } -> math_call state ~code ~method_name ~arguments ~at ~dot_at ~span
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
@@ -1562,9 +1561,9 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
     | None, Unknown _ when Typing_shapes.text_method_answer method_name <> None -> unknown (Written code) (Unknown_receiver receiver)
     | _ -> unknown (Written code) (Unlisted_method method_name))
 
-and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~dot_at ~span =
+and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~name_at ~span =
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
-  (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
+  (match Coercions.arity_fault (Of_global (Builtin_table.math_spelling method_name)) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
    | Ok () -> ()
    | Error why -> State.said_refused state at why);
   let met = ref None and declared_seen = ref false and literals = ref [] and why = ref None in
@@ -1611,7 +1610,7 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
     else unknown (Written code) Own_bitwise
   | None, Some (Whole integer_type as shape) when keeps ->
     List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
-    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:(State.token_before state dot_at) ~operation:(Integer_trap (Absolute, I32));
+    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:name_at ~operation:(Integer_trap (Absolute, I32));
     made shape
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
   | None, _ ->

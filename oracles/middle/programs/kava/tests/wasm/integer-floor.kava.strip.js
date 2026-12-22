@@ -1,4 +1,4 @@
-// `Math.floor(a / b)` of Integers, which wasm lowers to `i64.div_s` where
+// `math_floor(a / b)` of Integers, which wasm lowers to `i64.div_s` where
 // js-x86's facts fuse the `/` and the call (a divisor at least 1), rounded
 // down for a dividend below 0; and the pairs the facts leave to doubles, a
 // divisor that may be 0 or negative, whose floor is Infinity, NaN or -0 as

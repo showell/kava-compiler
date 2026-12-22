@@ -167,7 +167,7 @@ checked_edits	99	{start=5966, end=5972, text=""}
 checked_edits	100	{start=5997, end=6003, text=""}
 checked_edits	101	{start=6015, end=6015, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 124)\");"}
 body_wraps	0
-uses	263
+uses	260
 uses	0	{name="buffer", index=1, line=12, column=10, role=Bound, code=Ordinary}
 uses	1	{name="w", index=3, line=12, column=17, role=Bound, code=Ordinary}
 uses	2	{name="h", index=7, line=12, column=25, role=Bound, code=Ordinary}
@@ -247,190 +247,187 @@ uses	75	{name="to_number", index=342, line=63, column=24, role=Read, code=Ordina
 uses	76	{name="scene", index=344, line=63, column=34, role=Read, code=Ordinary}
 uses	77	{name="length", index=346, line=63, column=40, role=Field, code=Ordinary}
 uses	78	{name="from", index=350, line=64, column=8, role=Bound, code=Ordinary}
-uses	79	{name="Math", index=354, line=64, column=23, role=Read, code=Ordinary}
-uses	80	{name="ceil", index=356, line=64, column=28, role=Field, code=Ordinary}
-uses	81	{name="NEXT_AT", index=358, line=64, column=33, role=Read, code=Ordinary}
-uses	82	{name="total", index=363, line=64, column=46, role=Read, code=Ordinary}
-uses	83	{name="upto", index=367, line=65, column=8, role=Bound, code=Ordinary}
-uses	84	{name="share", index=371, line=65, column=23, role=Read, code=Ordinary}
-uses	85	{name="total", index=375, line=65, column=36, role=Read, code=Ordinary}
-uses	86	{name="Math", index=377, line=65, column=44, role=Read, code=Ordinary}
-uses	87	{name="ceil", index=379, line=65, column=49, role=Field, code=Ordinary}
-uses	88	{name="share", index=381, line=65, column=54, role=Read, code=Ordinary}
-uses	89	{name="total", index=383, line=65, column=62, role=Read, code=Ordinary}
-uses	90	{name="part", index=387, line=66, column=8, role=Bound, code=Ordinary}
-uses	91	{name="k", index=397, line=67, column=6, role=Bound, code=Ordinary}
-uses	92	{name="p", index=406, line=68, column=13, role=Bound, code=Ordinary}
-uses	93	{name="scene", index=408, line=68, column=18, role=Read, code=Ordinary}
-uses	94	{name="k", index=413, line=69, column=7, role=Read, code=Ordinary}
-uses	95	{name="from", index=415, line=69, column=12, role=Read, code=Ordinary}
-uses	96	{name="k", index=417, line=69, column=20, role=Read, code=Ordinary}
-uses	97	{name="upto", index=419, line=69, column=24, role=Read, code=Ordinary}
-uses	98	{name="part", index=421, line=69, column=30, role=Read, code=Ordinary}
-uses	99	{name="push", index=423, line=69, column=35, role=Field, code=Ordinary}
-uses	100	{name="p", index=425, line=69, column=40, role=Read, code=Ordinary}
-uses	101	{name="k", index=429, line=70, column=5, role=Updated, code=Ordinary}
-uses	102	{name="NEXT_AT", index=432, line=72, column=2, role=Read, code=Ordinary}
-uses	103	{name="share", index=437, line=72, column=15, role=Read, code=Ordinary}
-uses	104	{name="raster", index=439, line=73, column=2, role=Read, code=Ordinary}
-uses	105	{name="part", index=441, line=73, column=9, role=Read, code=Ordinary}
-uses	106	{name="w", index=443, line=73, column=15, role=Read, code=Ordinary}
-uses	107	{name="h", index=445, line=73, column=18, role=Read, code=Ordinary}
-uses	108	{name="NEXT", index=448, line=73, column=27, role=Read, code=Ordinary}
-uses	109	{name="draw", index=453, line=85, column=10, role=Bound, code=Ordinary}
-uses	110	{name="t", index=455, line=85, column=15, role=Bound, code=Ordinary}
-uses	111	{name="px", index=460, line=85, column=32, role=Bound, code=Ordinary}
-uses	112	{name="w", index=466, line=85, column=45, role=Bound, code=Ordinary}
-uses	113	{name="h", index=470, line=85, column=53, role=Bound, code=Ordinary}
-uses	114	{name="n", index=478, line=86, column=8, role=Bound, code=Ordinary}
-uses	115	{name="w", index=482, line=86, column=17, role=Read, code=Ordinary}
-uses	116	{name="h", index=484, line=86, column=21, role=Read, code=Ordinary}
-uses	117	{name="wall", index=487, line=87, column=8, role=Bound, code=Ordinary}
-uses	118	{name="timeline", index=491, line=87, column=23, role=Read, code=Ordinary}
-uses	119	{name="THE_PLAY", index=493, line=87, column=32, role=Read, code=Ordinary}
-uses	120	{name="t", index=495, line=87, column=42, role=Read, code=Ordinary}
-uses	121	{name="wall", index=498, line=87, column=45, role=Field, code=Ordinary}
-uses	122	{name="hold", index=501, line=88, column=8, role=Bound, code=Ordinary}
-uses	123	{name="stinger_hold", index=505, line=88, column=23, role=Read, code=Ordinary}
-uses	124	{name="THE_PLAY", index=507, line=88, column=36, role=Read, code=Ordinary}
-uses	125	{name="wall", index=509, line=88, column=46, role=Read, code=Ordinary}
-uses	126	{name="hold", index=514, line=89, column=6, role=Read, code=Ordinary}
-uses	127	{name="HELD_AT", index=518, line=89, column=19, role=Read, code=Ordinary}
-uses	128	{name="hold", index=523, line=89, column=34, role=Read, code=Ordinary}
-uses	129	{name="HELD_AT", index=525, line=89, column=42, role=Read, code=Ordinary}
-uses	130	{name="to_number", index=530, line=89, column=57, role=Read, code=Ordinary}
-uses	131	{name="n", index=532, line=89, column=67, role=Read, code=Ordinary}
-uses	132	{name="i", index=539, line=90, column=12, role=Bound, code=Ordinary}
-uses	133	{name="i", index=545, line=90, column=24, role=Read, code=Ordinary}
-uses	134	{name="n", index=547, line=90, column=28, role=Read, code=Ordinary}
-uses	135	{name="i", index=550, line=90, column=33, role=Updated, code=Ordinary}
-uses	136	{name="px", index=552, line=90, column=36, role=Read, code=Ordinary}
-uses	137	{name="i", index=554, line=90, column=39, role=Read, code=Ordinary}
-uses	138	{name="HELD", index=557, line=90, column=44, role=Read, code=Ordinary}
-uses	139	{name="i", index=559, line=90, column=49, role=Read, code=Ordinary}
-uses	140	{name="next", index=563, line=91, column=9, role=Bound, code=Ordinary}
-uses	141	{name="stinger_next", index=567, line=91, column=24, role=Read, code=Ordinary}
-uses	142	{name="THE_PLAY", index=569, line=91, column=37, role=Read, code=Ordinary}
-uses	143	{name="wall", index=571, line=91, column=47, role=Read, code=Ordinary}
-uses	144	{name="reached", index=575, line=92, column=9, role=Bound, code=Ordinary}
-uses	145	{name="Math", index=579, line=92, column=27, role=Read, code=Ordinary}
-uses	146	{name="floor", index=581, line=92, column=32, role=Field, code=Ordinary}
-uses	147	{name="SLICES", index=583, line=92, column=38, role=Read, code=Ordinary}
-uses	148	{name="stinger_at", index=586, line=92, column=48, role=Read, code=Ordinary}
-uses	149	{name="THE_PLAY", index=588, line=92, column=59, role=Read, code=Ordinary}
-uses	150	{name="wall", index=590, line=92, column=69, role=Read, code=Ordinary}
-uses	151	{name="SLICE_FROM", index=593, line=92, column=77, role=Read, code=Ordinary}
-uses	152	{name="SLICE_TO", index=597, line=92, column=92, role=Read, code=Ordinary}
-uses	153	{name="SLICE_FROM", index=599, line=92, column=103, role=Read, code=Ordinary}
-uses	154	{name="share", index=604, line=93, column=9, role=Bound, code=Ordinary}
-uses	155	{name="reached", index=608, line=93, column=25, role=Read, code=Ordinary}
-uses	156	{name="SLICES", index=610, line=93, column=36, role=Read, code=Ordinary}
-uses	157	{name="reached", index=614, line=93, column=49, role=Read, code=Ordinary}
-uses	158	{name="SLICES", index=616, line=93, column=59, role=Read, code=Ordinary}
-uses	159	{name="next", index=620, line=94, column=7, role=Read, code=Ordinary}
-uses	160	{name="share", index=624, line=94, column=20, role=Read, code=Ordinary}
-uses	161	{name="fill_next", index=628, line=94, column=31, role=Read, code=Ordinary}
-uses	162	{name="next", index=630, line=94, column=41, role=Read, code=Ordinary}
-uses	163	{name="share", index=632, line=94, column=47, role=Read, code=Ordinary}
-uses	164	{name="n", index=634, line=94, column=54, role=Read, code=Ordinary}
-uses	165	{name="w", index=636, line=94, column=57, role=Read, code=Ordinary}
-uses	166	{name="h", index=638, line=94, column=60, role=Read, code=Ordinary}
-uses	167	{name="raster", index=642, line=95, column=10, role=Read, code=Ordinary}
-uses	168	{name="frame_over", index=644, line=95, column=17, role=Read, code=Ordinary}
-uses	169	{name="t", index=646, line=95, column=28, role=Read, code=Ordinary}
-uses	170	{name="w", index=649, line=95, column=32, role=Read, code=Ordinary}
-uses	171	{name="h", index=651, line=95, column=35, role=Read, code=Ordinary}
-uses	172	{name="px", index=654, line=95, column=44, role=Read, code=Ordinary}
-uses	173	{name="hold", index=660, line=97, column=6, role=Read, code=Ordinary}
-uses	174	{name="NEXT_AT", index=664, line=97, column=19, role=Read, code=Ordinary}
-uses	175	{name="hold", index=669, line=97, column=34, role=Read, code=Ordinary}
-uses	176	{name="NEXT_AT", index=671, line=97, column=42, role=Read, code=Ordinary}
-uses	177	{name="to_number", index=676, line=97, column=57, role=Read, code=Ordinary}
-uses	178	{name="n", index=678, line=97, column=67, role=Read, code=Ordinary}
-uses	179	{name="fill_next", index=682, line=98, column=3, role=Read, code=Ordinary}
-uses	180	{name="hold", index=684, line=98, column=13, role=Read, code=Ordinary}
-uses	181	{name="n", index=688, line=98, column=22, role=Read, code=Ordinary}
-uses	182	{name="w", index=690, line=98, column=25, role=Read, code=Ordinary}
-uses	183	{name="h", index=692, line=98, column=28, role=Read, code=Ordinary}
-uses	184	{name="i", index=698, line=99, column=12, role=Bound, code=Ordinary}
-uses	185	{name="i", index=704, line=99, column=24, role=Read, code=Ordinary}
-uses	186	{name="n", index=706, line=99, column=28, role=Read, code=Ordinary}
-uses	187	{name="i", index=709, line=99, column=33, role=Updated, code=Ordinary}
-uses	188	{name="HELD", index=712, line=100, column=4, role=Read, code=Ordinary}
-uses	189	{name="i", index=714, line=100, column=9, role=Read, code=Ordinary}
-uses	190	{name="NEXT", index=717, line=100, column=14, role=Read, code=Ordinary}
-uses	191	{name="i", index=719, line=100, column=19, role=Read, code=Ordinary}
-uses	192	{name="px", index=722, line=101, column=4, role=Read, code=Ordinary}
-uses	193	{name="i", index=724, line=101, column=7, role=Read, code=Ordinary}
-uses	194	{name="NEXT", index=727, line=101, column=12, role=Read, code=Ordinary}
-uses	195	{name="i", index=729, line=101, column=17, role=Read, code=Ordinary}
-uses	196	{name="HELD_AT", index=733, line=103, column=3, role=Read, code=Ordinary}
-uses	197	{name="hold", index=738, line=103, column=16, role=Read, code=Ordinary}
-uses	198	{name="HELD_AT", index=740, line=104, column=3, role=Read, code=Ordinary}
-uses	199	{name="to_number", index=745, line=104, column=16, role=Read, code=Ordinary}
-uses	200	{name="n", index=747, line=104, column=26, role=Read, code=Ordinary}
-uses	201	{name="raster", index=751, line=105, column=10, role=Read, code=Ordinary}
-uses	202	{name="frame_over", index=753, line=105, column=17, role=Read, code=Ordinary}
-uses	203	{name="t", index=755, line=105, column=28, role=Read, code=Ordinary}
-uses	204	{name="w", index=758, line=105, column=32, role=Read, code=Ordinary}
-uses	205	{name="h", index=760, line=105, column=35, role=Read, code=Ordinary}
-uses	206	{name="px", index=763, line=105, column=44, role=Read, code=Ordinary}
-uses	207	{name="black", index=768, line=107, column=8, role=Bound, code=Ordinary}
-uses	208	{name="pack", index=772, line=107, column=23, role=Read, code=Ordinary}
-uses	209	{name="i", index=786, line=108, column=11, role=Bound, code=Ordinary}
-uses	210	{name="i", index=792, line=108, column=23, role=Read, code=Ordinary}
-uses	211	{name="n", index=794, line=108, column=27, role=Read, code=Ordinary}
-uses	212	{name="i", index=797, line=108, column=32, role=Updated, code=Ordinary}
-uses	213	{name="px", index=799, line=108, column=35, role=Read, code=Ordinary}
-uses	214	{name="i", index=801, line=108, column=38, role=Read, code=Ordinary}
-uses	215	{name="black", index=804, line=108, column=43, role=Read, code=Ordinary}
-uses	216	{name="hold", index=808, line=109, column=6, role=Read, code=Ordinary}
-uses	217	{name="raster", index=813, line=109, column=23, role=Read, code=Ordinary}
-uses	218	{name="frame", index=815, line=109, column=30, role=Read, code=Ordinary}
-uses	219	{name="t", index=817, line=109, column=36, role=Read, code=Ordinary}
-uses	220	{name="w", index=820, line=109, column=40, role=Read, code=Ordinary}
-uses	221	{name="h", index=822, line=109, column=43, role=Read, code=Ordinary}
-uses	222	{name="px", index=825, line=109, column=52, role=Read, code=Ordinary}
-uses	223	{name="filled", index=829, line=110, column=8, role=Bound, code=Ordinary}
-uses	224	{name="raster", index=833, line=110, column=22, role=Read, code=Ordinary}
-uses	225	{name="frame_scene", index=835, line=110, column=29, role=Read, code=Ordinary}
-uses	226	{name="hold", index=837, line=110, column=41, role=Read, code=Ordinary}
-uses	227	{name="w", index=840, line=110, column=48, role=Read, code=Ordinary}
-uses	228	{name="h", index=842, line=110, column=51, role=Read, code=Ordinary}
-uses	229	{name="px", index=845, line=110, column=60, role=Read, code=Ordinary}
-uses	230	{name="i", index=851, line=111, column=11, role=Bound, code=Ordinary}
-uses	231	{name="i", index=857, line=111, column=23, role=Read, code=Ordinary}
-uses	232	{name="n", index=859, line=111, column=27, role=Read, code=Ordinary}
-uses	233	{name="i", index=862, line=111, column=32, role=Updated, code=Ordinary}
-uses	234	{name="HELD", index=864, line=111, column=35, role=Read, code=Ordinary}
-uses	235	{name="i", index=866, line=111, column=40, role=Read, code=Ordinary}
-uses	236	{name="px", index=869, line=111, column=45, role=Read, code=Ordinary}
-uses	237	{name="i", index=871, line=111, column=48, role=Read, code=Ordinary}
-uses	238	{name="HELD_AT", index=874, line=112, column=2, role=Read, code=Ordinary}
-uses	239	{name="hold", index=879, line=112, column=15, role=Read, code=Ordinary}
-uses	240	{name="HELD_AT", index=881, line=113, column=2, role=Read, code=Ordinary}
-uses	241	{name="to_number", index=886, line=113, column=15, role=Read, code=Ordinary}
-uses	242	{name="n", index=888, line=113, column=25, role=Read, code=Ordinary}
-uses	243	{name="filled", index=892, line=114, column=9, role=Read, code=Ordinary}
-uses	244	{name="raster", index=894, line=114, column=18, role=Read, code=Ordinary}
-uses	245	{name="frame_over", index=896, line=114, column=25, role=Read, code=Ordinary}
-uses	246	{name="t", index=898, line=114, column=36, role=Read, code=Ordinary}
-uses	247	{name="w", index=901, line=114, column=40, role=Read, code=Ordinary}
-uses	248	{name="h", index=903, line=114, column=43, role=Read, code=Ordinary}
-uses	249	{name="px", index=906, line=114, column=52, role=Read, code=Ordinary}
-uses	250	{name="warm", index=912, line=123, column=9, role=Bound, code=Ordinary}
-uses	251	{name="buffer", index=918, line=123, column=25, role=Read, code=Ordinary}
-uses	252	{name="warmed", index=926, line=124, column=7, role=Bound, code=Ordinary}
-uses	253	{name="draw", index=930, line=124, column=21, role=Read, code=Ordinary}
-uses	254	{name="warm", index=935, line=124, column=35, role=Read, code=Ordinary}
-uses	255	{name="draw", index=942, line=124, column=49, role=Read, code=Ordinary}
-uses	256	{name="warm", index=947, line=124, column=64, role=Read, code=Ordinary}
-uses	257	{name="draw", index=954, line=124, column=78, role=Read, code=Ordinary}
-uses	258	{name="warm", index=959, line=124, column=95, role=Read, code=Ordinary}
-uses	259	{name="draw", index=966, line=124, column=109, role=Read, code=Ordinary}
-uses	260	{name="warm", index=971, line=124, column=127, role=Read, code=Ordinary}
-uses	261	{name="draw", index=978, line=124, column=141, role=Read, code=Ordinary}
-uses	262	{name="warm", index=983, line=124, column=158, role=Read, code=Ordinary}
+uses	79	{name="math_ceil", index=354, line=64, column=23, role=Read, code=Ordinary}
+uses	80	{name="NEXT_AT", index=356, line=64, column=33, role=Read, code=Ordinary}
+uses	81	{name="total", index=361, line=64, column=46, role=Read, code=Ordinary}
+uses	82	{name="upto", index=365, line=65, column=8, role=Bound, code=Ordinary}
+uses	83	{name="share", index=369, line=65, column=23, role=Read, code=Ordinary}
+uses	84	{name="total", index=373, line=65, column=36, role=Read, code=Ordinary}
+uses	85	{name="math_ceil", index=375, line=65, column=44, role=Read, code=Ordinary}
+uses	86	{name="share", index=377, line=65, column=54, role=Read, code=Ordinary}
+uses	87	{name="total", index=379, line=65, column=62, role=Read, code=Ordinary}
+uses	88	{name="part", index=383, line=66, column=8, role=Bound, code=Ordinary}
+uses	89	{name="k", index=393, line=67, column=6, role=Bound, code=Ordinary}
+uses	90	{name="p", index=402, line=68, column=13, role=Bound, code=Ordinary}
+uses	91	{name="scene", index=404, line=68, column=18, role=Read, code=Ordinary}
+uses	92	{name="k", index=409, line=69, column=7, role=Read, code=Ordinary}
+uses	93	{name="from", index=411, line=69, column=12, role=Read, code=Ordinary}
+uses	94	{name="k", index=413, line=69, column=20, role=Read, code=Ordinary}
+uses	95	{name="upto", index=415, line=69, column=24, role=Read, code=Ordinary}
+uses	96	{name="part", index=417, line=69, column=30, role=Read, code=Ordinary}
+uses	97	{name="push", index=419, line=69, column=35, role=Field, code=Ordinary}
+uses	98	{name="p", index=421, line=69, column=40, role=Read, code=Ordinary}
+uses	99	{name="k", index=425, line=70, column=5, role=Updated, code=Ordinary}
+uses	100	{name="NEXT_AT", index=428, line=72, column=2, role=Read, code=Ordinary}
+uses	101	{name="share", index=433, line=72, column=15, role=Read, code=Ordinary}
+uses	102	{name="raster", index=435, line=73, column=2, role=Read, code=Ordinary}
+uses	103	{name="part", index=437, line=73, column=9, role=Read, code=Ordinary}
+uses	104	{name="w", index=439, line=73, column=15, role=Read, code=Ordinary}
+uses	105	{name="h", index=441, line=73, column=18, role=Read, code=Ordinary}
+uses	106	{name="NEXT", index=444, line=73, column=27, role=Read, code=Ordinary}
+uses	107	{name="draw", index=449, line=85, column=10, role=Bound, code=Ordinary}
+uses	108	{name="t", index=451, line=85, column=15, role=Bound, code=Ordinary}
+uses	109	{name="px", index=456, line=85, column=32, role=Bound, code=Ordinary}
+uses	110	{name="w", index=462, line=85, column=45, role=Bound, code=Ordinary}
+uses	111	{name="h", index=466, line=85, column=53, role=Bound, code=Ordinary}
+uses	112	{name="n", index=474, line=86, column=8, role=Bound, code=Ordinary}
+uses	113	{name="w", index=478, line=86, column=17, role=Read, code=Ordinary}
+uses	114	{name="h", index=480, line=86, column=21, role=Read, code=Ordinary}
+uses	115	{name="wall", index=483, line=87, column=8, role=Bound, code=Ordinary}
+uses	116	{name="timeline", index=487, line=87, column=23, role=Read, code=Ordinary}
+uses	117	{name="THE_PLAY", index=489, line=87, column=32, role=Read, code=Ordinary}
+uses	118	{name="t", index=491, line=87, column=42, role=Read, code=Ordinary}
+uses	119	{name="wall", index=494, line=87, column=45, role=Field, code=Ordinary}
+uses	120	{name="hold", index=497, line=88, column=8, role=Bound, code=Ordinary}
+uses	121	{name="stinger_hold", index=501, line=88, column=23, role=Read, code=Ordinary}
+uses	122	{name="THE_PLAY", index=503, line=88, column=36, role=Read, code=Ordinary}
+uses	123	{name="wall", index=505, line=88, column=46, role=Read, code=Ordinary}
+uses	124	{name="hold", index=510, line=89, column=6, role=Read, code=Ordinary}
+uses	125	{name="HELD_AT", index=514, line=89, column=19, role=Read, code=Ordinary}
+uses	126	{name="hold", index=519, line=89, column=34, role=Read, code=Ordinary}
+uses	127	{name="HELD_AT", index=521, line=89, column=42, role=Read, code=Ordinary}
+uses	128	{name="to_number", index=526, line=89, column=57, role=Read, code=Ordinary}
+uses	129	{name="n", index=528, line=89, column=67, role=Read, code=Ordinary}
+uses	130	{name="i", index=535, line=90, column=12, role=Bound, code=Ordinary}
+uses	131	{name="i", index=541, line=90, column=24, role=Read, code=Ordinary}
+uses	132	{name="n", index=543, line=90, column=28, role=Read, code=Ordinary}
+uses	133	{name="i", index=546, line=90, column=33, role=Updated, code=Ordinary}
+uses	134	{name="px", index=548, line=90, column=36, role=Read, code=Ordinary}
+uses	135	{name="i", index=550, line=90, column=39, role=Read, code=Ordinary}
+uses	136	{name="HELD", index=553, line=90, column=44, role=Read, code=Ordinary}
+uses	137	{name="i", index=555, line=90, column=49, role=Read, code=Ordinary}
+uses	138	{name="next", index=559, line=91, column=9, role=Bound, code=Ordinary}
+uses	139	{name="stinger_next", index=563, line=91, column=24, role=Read, code=Ordinary}
+uses	140	{name="THE_PLAY", index=565, line=91, column=37, role=Read, code=Ordinary}
+uses	141	{name="wall", index=567, line=91, column=47, role=Read, code=Ordinary}
+uses	142	{name="reached", index=571, line=92, column=9, role=Bound, code=Ordinary}
+uses	143	{name="math_floor", index=575, line=92, column=27, role=Read, code=Ordinary}
+uses	144	{name="SLICES", index=577, line=92, column=38, role=Read, code=Ordinary}
+uses	145	{name="stinger_at", index=580, line=92, column=48, role=Read, code=Ordinary}
+uses	146	{name="THE_PLAY", index=582, line=92, column=59, role=Read, code=Ordinary}
+uses	147	{name="wall", index=584, line=92, column=69, role=Read, code=Ordinary}
+uses	148	{name="SLICE_FROM", index=587, line=92, column=77, role=Read, code=Ordinary}
+uses	149	{name="SLICE_TO", index=591, line=92, column=92, role=Read, code=Ordinary}
+uses	150	{name="SLICE_FROM", index=593, line=92, column=103, role=Read, code=Ordinary}
+uses	151	{name="share", index=598, line=93, column=9, role=Bound, code=Ordinary}
+uses	152	{name="reached", index=602, line=93, column=25, role=Read, code=Ordinary}
+uses	153	{name="SLICES", index=604, line=93, column=36, role=Read, code=Ordinary}
+uses	154	{name="reached", index=608, line=93, column=49, role=Read, code=Ordinary}
+uses	155	{name="SLICES", index=610, line=93, column=59, role=Read, code=Ordinary}
+uses	156	{name="next", index=614, line=94, column=7, role=Read, code=Ordinary}
+uses	157	{name="share", index=618, line=94, column=20, role=Read, code=Ordinary}
+uses	158	{name="fill_next", index=622, line=94, column=31, role=Read, code=Ordinary}
+uses	159	{name="next", index=624, line=94, column=41, role=Read, code=Ordinary}
+uses	160	{name="share", index=626, line=94, column=47, role=Read, code=Ordinary}
+uses	161	{name="n", index=628, line=94, column=54, role=Read, code=Ordinary}
+uses	162	{name="w", index=630, line=94, column=57, role=Read, code=Ordinary}
+uses	163	{name="h", index=632, line=94, column=60, role=Read, code=Ordinary}
+uses	164	{name="raster", index=636, line=95, column=10, role=Read, code=Ordinary}
+uses	165	{name="frame_over", index=638, line=95, column=17, role=Read, code=Ordinary}
+uses	166	{name="t", index=640, line=95, column=28, role=Read, code=Ordinary}
+uses	167	{name="w", index=643, line=95, column=32, role=Read, code=Ordinary}
+uses	168	{name="h", index=645, line=95, column=35, role=Read, code=Ordinary}
+uses	169	{name="px", index=648, line=95, column=44, role=Read, code=Ordinary}
+uses	170	{name="hold", index=654, line=97, column=6, role=Read, code=Ordinary}
+uses	171	{name="NEXT_AT", index=658, line=97, column=19, role=Read, code=Ordinary}
+uses	172	{name="hold", index=663, line=97, column=34, role=Read, code=Ordinary}
+uses	173	{name="NEXT_AT", index=665, line=97, column=42, role=Read, code=Ordinary}
+uses	174	{name="to_number", index=670, line=97, column=57, role=Read, code=Ordinary}
+uses	175	{name="n", index=672, line=97, column=67, role=Read, code=Ordinary}
+uses	176	{name="fill_next", index=676, line=98, column=3, role=Read, code=Ordinary}
+uses	177	{name="hold", index=678, line=98, column=13, role=Read, code=Ordinary}
+uses	178	{name="n", index=682, line=98, column=22, role=Read, code=Ordinary}
+uses	179	{name="w", index=684, line=98, column=25, role=Read, code=Ordinary}
+uses	180	{name="h", index=686, line=98, column=28, role=Read, code=Ordinary}
+uses	181	{name="i", index=692, line=99, column=12, role=Bound, code=Ordinary}
+uses	182	{name="i", index=698, line=99, column=24, role=Read, code=Ordinary}
+uses	183	{name="n", index=700, line=99, column=28, role=Read, code=Ordinary}
+uses	184	{name="i", index=703, line=99, column=33, role=Updated, code=Ordinary}
+uses	185	{name="HELD", index=706, line=100, column=4, role=Read, code=Ordinary}
+uses	186	{name="i", index=708, line=100, column=9, role=Read, code=Ordinary}
+uses	187	{name="NEXT", index=711, line=100, column=14, role=Read, code=Ordinary}
+uses	188	{name="i", index=713, line=100, column=19, role=Read, code=Ordinary}
+uses	189	{name="px", index=716, line=101, column=4, role=Read, code=Ordinary}
+uses	190	{name="i", index=718, line=101, column=7, role=Read, code=Ordinary}
+uses	191	{name="NEXT", index=721, line=101, column=12, role=Read, code=Ordinary}
+uses	192	{name="i", index=723, line=101, column=17, role=Read, code=Ordinary}
+uses	193	{name="HELD_AT", index=727, line=103, column=3, role=Read, code=Ordinary}
+uses	194	{name="hold", index=732, line=103, column=16, role=Read, code=Ordinary}
+uses	195	{name="HELD_AT", index=734, line=104, column=3, role=Read, code=Ordinary}
+uses	196	{name="to_number", index=739, line=104, column=16, role=Read, code=Ordinary}
+uses	197	{name="n", index=741, line=104, column=26, role=Read, code=Ordinary}
+uses	198	{name="raster", index=745, line=105, column=10, role=Read, code=Ordinary}
+uses	199	{name="frame_over", index=747, line=105, column=17, role=Read, code=Ordinary}
+uses	200	{name="t", index=749, line=105, column=28, role=Read, code=Ordinary}
+uses	201	{name="w", index=752, line=105, column=32, role=Read, code=Ordinary}
+uses	202	{name="h", index=754, line=105, column=35, role=Read, code=Ordinary}
+uses	203	{name="px", index=757, line=105, column=44, role=Read, code=Ordinary}
+uses	204	{name="black", index=762, line=107, column=8, role=Bound, code=Ordinary}
+uses	205	{name="pack", index=766, line=107, column=23, role=Read, code=Ordinary}
+uses	206	{name="i", index=780, line=108, column=11, role=Bound, code=Ordinary}
+uses	207	{name="i", index=786, line=108, column=23, role=Read, code=Ordinary}
+uses	208	{name="n", index=788, line=108, column=27, role=Read, code=Ordinary}
+uses	209	{name="i", index=791, line=108, column=32, role=Updated, code=Ordinary}
+uses	210	{name="px", index=793, line=108, column=35, role=Read, code=Ordinary}
+uses	211	{name="i", index=795, line=108, column=38, role=Read, code=Ordinary}
+uses	212	{name="black", index=798, line=108, column=43, role=Read, code=Ordinary}
+uses	213	{name="hold", index=802, line=109, column=6, role=Read, code=Ordinary}
+uses	214	{name="raster", index=807, line=109, column=23, role=Read, code=Ordinary}
+uses	215	{name="frame", index=809, line=109, column=30, role=Read, code=Ordinary}
+uses	216	{name="t", index=811, line=109, column=36, role=Read, code=Ordinary}
+uses	217	{name="w", index=814, line=109, column=40, role=Read, code=Ordinary}
+uses	218	{name="h", index=816, line=109, column=43, role=Read, code=Ordinary}
+uses	219	{name="px", index=819, line=109, column=52, role=Read, code=Ordinary}
+uses	220	{name="filled", index=823, line=110, column=8, role=Bound, code=Ordinary}
+uses	221	{name="raster", index=827, line=110, column=22, role=Read, code=Ordinary}
+uses	222	{name="frame_scene", index=829, line=110, column=29, role=Read, code=Ordinary}
+uses	223	{name="hold", index=831, line=110, column=41, role=Read, code=Ordinary}
+uses	224	{name="w", index=834, line=110, column=48, role=Read, code=Ordinary}
+uses	225	{name="h", index=836, line=110, column=51, role=Read, code=Ordinary}
+uses	226	{name="px", index=839, line=110, column=60, role=Read, code=Ordinary}
+uses	227	{name="i", index=845, line=111, column=11, role=Bound, code=Ordinary}
+uses	228	{name="i", index=851, line=111, column=23, role=Read, code=Ordinary}
+uses	229	{name="n", index=853, line=111, column=27, role=Read, code=Ordinary}
+uses	230	{name="i", index=856, line=111, column=32, role=Updated, code=Ordinary}
+uses	231	{name="HELD", index=858, line=111, column=35, role=Read, code=Ordinary}
+uses	232	{name="i", index=860, line=111, column=40, role=Read, code=Ordinary}
+uses	233	{name="px", index=863, line=111, column=45, role=Read, code=Ordinary}
+uses	234	{name="i", index=865, line=111, column=48, role=Read, code=Ordinary}
+uses	235	{name="HELD_AT", index=868, line=112, column=2, role=Read, code=Ordinary}
+uses	236	{name="hold", index=873, line=112, column=15, role=Read, code=Ordinary}
+uses	237	{name="HELD_AT", index=875, line=113, column=2, role=Read, code=Ordinary}
+uses	238	{name="to_number", index=880, line=113, column=15, role=Read, code=Ordinary}
+uses	239	{name="n", index=882, line=113, column=25, role=Read, code=Ordinary}
+uses	240	{name="filled", index=886, line=114, column=9, role=Read, code=Ordinary}
+uses	241	{name="raster", index=888, line=114, column=18, role=Read, code=Ordinary}
+uses	242	{name="frame_over", index=890, line=114, column=25, role=Read, code=Ordinary}
+uses	243	{name="t", index=892, line=114, column=36, role=Read, code=Ordinary}
+uses	244	{name="w", index=895, line=114, column=40, role=Read, code=Ordinary}
+uses	245	{name="h", index=897, line=114, column=43, role=Read, code=Ordinary}
+uses	246	{name="px", index=900, line=114, column=52, role=Read, code=Ordinary}
+uses	247	{name="warm", index=906, line=123, column=9, role=Bound, code=Ordinary}
+uses	248	{name="buffer", index=912, line=123, column=25, role=Read, code=Ordinary}
+uses	249	{name="warmed", index=920, line=124, column=7, role=Bound, code=Ordinary}
+uses	250	{name="draw", index=924, line=124, column=21, role=Read, code=Ordinary}
+uses	251	{name="warm", index=929, line=124, column=35, role=Read, code=Ordinary}
+uses	252	{name="draw", index=936, line=124, column=49, role=Read, code=Ordinary}
+uses	253	{name="warm", index=941, line=124, column=64, role=Read, code=Ordinary}
+uses	254	{name="draw", index=948, line=124, column=78, role=Read, code=Ordinary}
+uses	255	{name="warm", index=953, line=124, column=95, role=Read, code=Ordinary}
+uses	256	{name="draw", index=960, line=124, column=109, role=Read, code=Ordinary}
+uses	257	{name="warm", index=965, line=124, column=127, role=Read, code=Ordinary}
+uses	258	{name="draw", index=972, line=124, column=141, role=Read, code=Ordinary}
+uses	259	{name="warm", index=977, line=124, column=158, role=Read, code=Ordinary}
 constants	25
 constants	0	27
 constants	1	41
@@ -445,80 +442,77 @@ constants	9	251
 constants	10	326
 constants	11	338
 constants	12	350
-constants	13	367
-constants	14	387
-constants	15	406
-constants	16	478
-constants	17	487
-constants	18	501
-constants	19	563
-constants	20	575
-constants	21	604
-constants	22	768
-constants	23	829
-constants	24	926
+constants	13	365
+constants	14	383
+constants	15	402
+constants	16	474
+constants	17	483
+constants	18	497
+constants	19	559
+constants	20	571
+constants	21	598
+constants	22	762
+constants	23	823
+constants	24	920
 ghost_names	0
 ghost_fields	0
 loops	7
 loops	0	{first=121, past=199}
 loops	1	{first=266, past=289}
-loops	2	{first=403, past=432}
-loops	3	{first=536, past=562}
-loops	4	{first=695, past=733}
-loops	5	{first=783, past=806}
-loops	6	{first=848, past=874}
+loops	2	{first=399, past=428}
+loops	3	{first=532, past=558}
+loops	4	{first=689, past=727}
+loops	5	{first=777, past=800}
+loops	6	{first=842, past=868}
 bodies	4
 bodies	0	{first=17, past=25}
 bodies	1	{first=121, past=203}
-bodies	2	{first=230, past=451}
-bodies	3	{first=477, past=909}
+bodies	2	{first=230, past=447}
+bodies	3	{first=473, past=903}
 loop_bodies	7
 loop_bodies	0	{line=42, first=146, past=199}
 loop_bodies	1	{line=56, first=282, past=289}
-loop_bodies	2	{line=68, first=410, past=432}
-loop_bodies	3	{line=90, first=552, past=562}
-loop_bodies	4	{line=99, first=711, past=733}
-loop_bodies	5	{line=108, first=799, past=806}
-loop_bodies	6	{line=111, first=864, past=874}
-sites	4
-sites	0	{index=356, kind=Called("ceil")}
-sites	1	{index=379, kind=Called("ceil")}
-sites	2	{index=423, kind=Called("push")}
-sites	3	{index=581, kind=Called("floor")}
+loop_bodies	2	{line=68, first=406, past=428}
+loop_bodies	3	{line=90, first=548, past=558}
+loop_bodies	4	{line=99, first=705, past=727}
+loop_bodies	5	{line=108, first=793, past=800}
+loop_bodies	6	{line=111, first=858, past=868}
+sites	1
+sites	0	{index=419, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	4
 functions	0	{name="buffer", first=17, past=25}
 functions	1	{name="stinger_next", first=121, past=203}
-functions	2	{name="fill_next", first=230, past=451}
-functions	3	{name="draw", first=477, past=909}
+functions	2	{name="fill_next", first=230, past=447}
+functions	3	{name="draw", first=473, past=903}
 bodies_typed	4
 bodies_typed	0	{first=17, past=25, typed=true}
 bodies_typed	1	{first=121, past=203, typed=true}
-bodies_typed	2	{first=230, past=451, typed=true}
-bodies_typed	3	{first=477, past=909, typed=true}
+bodies_typed	2	{first=230, past=447, typed=true}
+bodies_typed	3	{first=473, past=903, typed=true}
 edge_guards	4
 edge_guards	0	{name="buffer", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=12}, {position=1, test="$kava_is_i64($kava_a[1])", what="type h: i64", line=12}]}
 edge_guards	1	{name="stinger_next", guards=[{position=0, test="$kava_a[0] instanceof Play", what="type S: Play", line=41}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type wall: number", line=41}]}
 edge_guards	2	{name="fill_next", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type hold: number", line=53}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type share: number", line=53}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=53}, {position=3, test="$kava_is_i64($kava_a[3])", what="type w: i64", line=53}, {position=4, test="$kava_is_i64($kava_a[4])", what="type h: i64", line=53}]}
 edge_guards	3	{name="draw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=85}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Pixel))", what="type px: Pixel[]", line=85}, {position=2, test="$kava_is_i64($kava_a[2])", what="type w: i64", line=85}, {position=3, test="$kava_is_i64($kava_a[3])", what="type h: i64", line=85}]}
 owned_declared	1
-owned_declared	0	{index=912, fixed=false}
+owned_declared	0	{index=906, fixed=false}
 parameter_holds	1
-parameter_holds	0	{site=452, holds=[{name="t", hold=Shared}, {name="px", hold=InOut}, {name="w", hold=Shared}, {name="h", hold=Shared}]}
+parameter_holds	0	{site=448, holds=[{name="t", hold=Shared}, {name="px", hold=InOut}, {name="w", hold=Shared}, {name="h", hold=Shared}]}
 argument_holds	11
-argument_holds	0	{index=448, hold=InOut}
-argument_holds	1	{index=654, hold=InOut}
-argument_holds	2	{index=763, hold=InOut}
-argument_holds	3	{index=825, hold=InOut}
-argument_holds	4	{index=845, hold=InOut}
-argument_holds	5	{index=906, hold=InOut}
-argument_holds	6	{index=935, hold=InOut}
-argument_holds	7	{index=947, hold=InOut}
-argument_holds	8	{index=959, hold=InOut}
-argument_holds	9	{index=971, hold=InOut}
-argument_holds	10	{index=983, hold=InOut}
+argument_holds	0	{index=444, hold=InOut}
+argument_holds	1	{index=648, hold=InOut}
+argument_holds	2	{index=757, hold=InOut}
+argument_holds	3	{index=819, hold=InOut}
+argument_holds	4	{index=839, hold=InOut}
+argument_holds	5	{index=900, hold=InOut}
+argument_holds	6	{index=929, hold=InOut}
+argument_holds	7	{index=941, hold=InOut}
+argument_holds	8	{index=953, hold=InOut}
+argument_holds	9	{index=965, hold=InOut}
+argument_holds	10	{index=977, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
@@ -538,28 +532,28 @@ typed_names	11	{index=269, shape=i64, text="i64"}
 typed_names	12	{index=326, shape=Items(Instance("Polygon")), text="Polygon[]"}
 typed_names	13	{index=338, shape=number, text="number"}
 typed_names	14	{index=350, shape=number, text="number"}
-typed_names	15	{index=367, shape=number, text="number"}
-typed_names	16	{index=387, shape=Items(Instance("Polygon")), text="Polygon[]"}
-typed_names	17	{index=397, shape=number, text="number"}
-typed_names	18	{index=478, shape=i64, text="i64"}
-typed_names	19	{index=487, shape=number, text="number"}
-typed_names	20	{index=501, shape=number, text="number"}
-typed_names	21	{index=539, shape=i64, text="i64"}
-typed_names	22	{index=563, shape=number, text="number"}
-typed_names	23	{index=575, shape=number, text="number"}
-typed_names	24	{index=604, shape=number, text="number"}
-typed_names	25	{index=698, shape=i64, text="i64"}
-typed_names	26	{index=768, shape=Instance("Pixel"), text="Pixel"}
-typed_names	27	{index=786, shape=i64, text="i64"}
-typed_names	28	{index=829, shape=i64, text="i64"}
-typed_names	29	{index=851, shape=i64, text="i64"}
-typed_names	30	{index=912, shape=Items(Instance("Pixel")), text="Pixel[]"}
-typed_names	31	{index=926, shape=i64, text="i64"}
+typed_names	15	{index=365, shape=number, text="number"}
+typed_names	16	{index=383, shape=Items(Instance("Polygon")), text="Polygon[]"}
+typed_names	17	{index=393, shape=number, text="number"}
+typed_names	18	{index=474, shape=i64, text="i64"}
+typed_names	19	{index=483, shape=number, text="number"}
+typed_names	20	{index=497, shape=number, text="number"}
+typed_names	21	{index=535, shape=i64, text="i64"}
+typed_names	22	{index=559, shape=number, text="number"}
+typed_names	23	{index=571, shape=number, text="number"}
+typed_names	24	{index=598, shape=number, text="number"}
+typed_names	25	{index=692, shape=i64, text="i64"}
+typed_names	26	{index=762, shape=Instance("Pixel"), text="Pixel"}
+typed_names	27	{index=780, shape=i64, text="i64"}
+typed_names	28	{index=823, shape=i64, text="i64"}
+typed_names	29	{index=845, shape=i64, text="i64"}
+typed_names	30	{index=906, shape=Items(Instance("Pixel")), text="Pixel[]"}
+typed_names	31	{index=920, shape=i64, text="i64"}
 signatures	4
 signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(Instance("Pixel")), "own Pixel[]")}
 signatures	1	{site=107, parameters=[{name="S", shape=Typed(Instance("Play"), "Play"), rest=false}, {name="wall", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
 signatures	2	{site=204, parameters=[{name="hold", shape=Typed(number, "number"), rest=false}, {name="share", shape=Typed(number, "number"), rest=false}, {name="n", shape=Typed(i64, "i64"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Void}
-signatures	3	{site=452, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=448, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
 typed_parameters	13
 typed_parameters	0	{index=3, shape=i64}
 typed_parameters	1	{index=7, shape=i64}
@@ -570,10 +564,10 @@ typed_parameters	5	{index=211, shape=number}
 typed_parameters	6	{index=215, shape=i64}
 typed_parameters	7	{index=219, shape=i64}
 typed_parameters	8	{index=223, shape=i64}
-typed_parameters	9	{index=455, shape=number}
-typed_parameters	10	{index=460, shape=Items(Instance("Pixel"))}
-typed_parameters	11	{index=466, shape=i64}
-typed_parameters	12	{index=470, shape=i64}
+typed_parameters	9	{index=451, shape=number}
+typed_parameters	10	{index=456, shape=Items(Instance("Pixel"))}
+typed_parameters	11	{index=462, shape=i64}
+typed_parameters	12	{index=466, shape=i64}
 typed_fields	0
 tree_cuts	0
 expects	0

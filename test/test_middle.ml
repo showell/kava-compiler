@@ -241,7 +241,7 @@ let () =
   check "a size's roots are its names" (roots "xs.length + ys.length" = Some [ "xs"; "ys" ]);
   check "a sum's roots" (roots "n + m" = Some [ "n"; "m" ]);
   check "a parameter called `length` is a name" (roots "length" = Some [ "length" ]);
-  check "a call is no sum" (Claim_sizes.parse "Math.min(xs.length, ys.length)" = None);
+  check "a call is no sum" (Claim_sizes.parse "math_min(xs.length, ys.length)" = None);
   same "spaces out" (Claim_sizes.without_spaces "0 <= k && k <= n") "0<=k&&k<=n";
   check "a difference's roots are both its names" (roots "n - k + xs.length" = Some [ "n"; "k"; "xs" ]);
   check "near miss: a difference's smaller side is one name" (Claim_sizes.parse "n - xs.length" = None);
@@ -971,17 +971,16 @@ let () =
 let fault_text outcome = match outcome with Ok () -> "<held>" | Error why -> why
 
 let () =
-  same "`Math`'s members, in the cost table's order" (String.concat " " Builtin_table.math_members)
-    "floor ceil round trunc abs sign sqrt min max random fround imul PI E";
-  check "near miss: `pow` has a signature but is no member of `Math`'s allow-list"
-    (Builtin_table.signature (Of_math "pow") = Some [ Number; Number ] && not (List.mem "pow" Builtin_table.math_members));
+  same "kava's math builtins, in the table's order" (String.concat " " Builtin_table.math_names)
+    "math_floor math_ceil math_round math_trunc math_abs math_sign math_sqrt math_min math_max math_fround math_imul math_pi math_e";
+  check "every math builtin is a global the front end resolves" (List.for_all (fun name -> List.mem name (Ast.global_names Core)) Builtin_table.math_names);
+  check "near miss: `math_pow` is the library's, no builtin" (Builtin_table.signature (Of_global "math_pow") = None && not (List.mem "math_pow" Builtin_table.math_names));
   check "the cost table names `includes`" (Builtin_table.cost_measure Array "includes" <> None);
   check "near miss: `flat_map` has a signature and no cost" (Builtin_table.cost_measure Array "flat_map" = None && Builtin_table.signature (Of_array "flat_map") = Some [ Passed ]);
   check "a Map's `get` costs one" (Builtin_table.cost_measure Map "get" = Some One);
   check "near miss: an array's `get` is no builtin" (Builtin_table.cost_measure Array "get" = None && Builtin_table.signature (Of_array "get") = None);
   check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);
   check "near miss: an array's `at` is costed but has no signature" (Builtin_table.signature (Of_array "at") = None && Builtin_table.cost_measure Array "at" = Some One);
-  check "every other member of `Math` takes one number" (Builtin_table.signature (Of_math "cos") = Some [ Number ]);
   check "near miss: a global of that name is unlisted" (Builtin_table.signature (Of_global "cos") = None);
   check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "index_of_from") = Some [ Text; Text; Index ])
 
@@ -991,8 +990,8 @@ let () =
     (fault_text (Coercions.arity_fault (Of_text "slice") (given 1 (Spelled "s"))))
     "arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, s.length)`";
   same "near miss: given two" (fault_text (Coercions.arity_fault (Of_text "slice") (given 2 (Spelled "s")))) "<held>";
-  same "a spread is refused whatever it passes" (fault_text (Coercions.arity_fault (Of_math "max") (given ~spread:true 2 Unspelled)))
-    "arity: `Math.max` takes exactly 2 arguments, and a spread passes any number: compare two at a time, `Math.max(a, Math.max(b, c))`";
+  same "a spread is refused whatever it passes" (fault_text (Coercions.arity_fault (Of_global "math_max") (given ~spread:true 2 Unspelled)))
+    "arity: `math_max` takes exactly 2 arguments, and a spread passes any number: compare two at a time, `math_max(a, math_max(b, c))`";
   same "an array's `pop` given one: no arguments, call it with none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 1 Unspelled)))
     "arity: `an array's pop` takes no arguments, and is given 1: call it with none";
   same "an unspelled array's `slice` names it `xs`" (fault_text (Coercions.arity_fault (Of_array "slice") (given 3 Unspelled)))
@@ -1083,8 +1082,8 @@ let () =
   same "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nprint_line(`${a}`);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
   same "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nprint_line(`${a}`);\n") "found";
-  let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
-  let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
+  let members = "`math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`" in
+  let math what = Printf.sprintf "math: %s, whose math builtins are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
   let library name library_name note =
     Printf.sprintf
       "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do"
@@ -1094,11 +1093,11 @@ let () =
   same "`Math.sin` is refused, naming the library's" (found_of_outcome "print_line(`${Math.sin(1)}`);\n") ("math 1:15 " ^ library "sin" "math_sin" "");
   same "`Math.atan2` is refused, naming the library's" (found_of_outcome "print_line(`${Math.atan2(1, 2)}`);\n") ("math 1:15 " ^ library "atan2" "math_atan2" "");
   same "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.hypot(3, 4)}`);\n")
-    ("math 1:15 " ^ math "`Math.hypot` isn't one of kava's `Math` members");
+    ("math 1:15 " ^ math "`Math.hypot` isn't in kava");
   same "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "print_line(`${Math.asin(1)}`);\n")
-    ("math 1:15 " ^ math "`Math.asin` isn't one of kava's `Math` members");
-  same "near miss: `Math.floor`" (found_of_outcome "print_line(`${Math.floor(2.5)}`);\n") "found";
-  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
+    ("math 1:15 " ^ math "`Math.asin` isn't in kava");
+  same "near miss: `math_floor`" (found_of_outcome "print_line(`${math_floor(2.5)}`);\n") "found";
+  same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("math 1:11 " ^ math "`Math` isn't in kava");
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
   same "`index_of_from` used as a value is refused" (found_of_outcome "const f = index_of_from;\nprint_line(`${f}`);\n")
     "calls-only 1:11 search: `index_of_from` is kava's own search from a position, written only as a call, `index_of_from(s, t, start)`: call it where the search is made";
@@ -1191,9 +1190,9 @@ let () =
   same "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  print_line(`${x}`);\n}\n")
     "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
   same "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  print_line(`${x}`);\n}\n") "read";
-  same "a `Math` member given no argument is refused" (ruled_outcome "print_line(`${Math.floor()}`);\n")
-    "typing 1:25 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
-  same "near miss: given one" (ruled_outcome "print_line(`${Math.floor(1)}`);\n") "read";
+  same "a `Math` member given no argument is refused" (ruled_outcome "print_line(`${math_floor()}`);\n")
+    "typing 1:25 arity: `math_floor` takes exactly 1 argument, and is given 0: pass exactly those";
+  same "near miss: given one" (ruled_outcome "print_line(`${math_floor(1)}`);\n") "read";
   same "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
     "typing 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
   same "a parameter's push given two is refused by its name alone" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n")
@@ -1383,7 +1382,8 @@ let () =
       ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
       ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ over "into `Object`");
       ("`Object.keys` as a destructuring target", "[Object.keys] = [1];\n", "builtins 1:1 " ^ over "over `Object.keys`");
-      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
+      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
+      ("`Math.floor` called names `math_floor`", "print_line(`${Math.floor(1.5)}`);\n", "math 1:15 builtins: kava spells `Math.floor` as `math_floor`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)");
       ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nprint_line(`${f()}`);\n", "found");
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
       ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nprint_line(`${o}`);\n", "found") ];
@@ -1399,15 +1399,15 @@ let () =
   same "near miss: a difference's smaller side a number"
     (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nprint_line(`${total(2, 1)}`);\n") "found";
   let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in
-  same "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
+  same "near miss: `math_max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_global "math_max") (given 2))) "<held>";
   same "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
   let parameters_count outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
   same "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parse_float") 1)) "1";
   same "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "to_lower_case") 0)) "0";
-  check "`Math.PI` is a constant with no signature" (Builtin_table.is_constant (Of_math "PI") && Builtin_table.signature (Of_math "PI") = None);
-  check "near miss: `Math.sqrt` is called with one number" (not (Builtin_table.is_constant (Of_math "sqrt")) && Builtin_table.signature (Of_math "sqrt") = Some [ Number ]);
-  same "a constant called is refused" (fault_text (Coercions.arity_fault (Of_math "E") (given 0))) "arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call";
-  check "both are still `Math`'s allow-listed members" (List.mem "PI" Builtin_table.math_members && List.mem "E" Builtin_table.math_members)
+  check "`math_pi` is a constant with no signature" (Builtin_table.is_constant (Of_global "math_pi") && Builtin_table.signature (Of_global "math_pi") = None);
+  check "near miss: `math_sqrt` is called with one number" (not (Builtin_table.is_constant (Of_global "math_sqrt")) && Builtin_table.signature (Of_global "math_sqrt") = Some [ Number ]);
+  same "a constant called is refused" (fault_text (Coercions.arity_fault (Of_global "math_e") (given 0))) "arity: `math_e` is a number, not a function: read it as `math_e`, with no call";
+  check "both are kava's math builtins" (List.mem "math_pi" Builtin_table.math_names && List.mem "math_e" Builtin_table.math_names)
 
 let () =
   let claimed n =
@@ -1640,7 +1640,7 @@ let () =
     "function h(n) { return ((n)); }\nconsole.log(`${h(7)}`);\n";
   same "near miss: an untyped value's div_trunc is refused, never left a call"
     (stripped "function h(n) { return div_trunc(n, 2); }\nprint_line(`${h(7)}`);\n")
-    "refused: type: `div_trunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
+    "refused: type: `div_trunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `math_floor(a / b)` on numbers";
   same "near miss: an object's property named div_trunc is no call of kava's"
     (stripped "const o = { div_trunc: (a, b) => a - b };\nprint_line(`${o.div_trunc(7, 2)}`);\n")
     "const o = { div_trunc: (a, b) => a - b };\nconsole.log(`${o.div_trunc(7, 2)}`);\n";
@@ -2526,7 +2526,7 @@ let () =
           match site.operation with Unary_operation -> rows ^ Printf.sprintf "%d:%d " site.position.line site.position.column | _ -> rows)
         typed.proved.typing.operation_shapes ""
   in
-  same "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nprint_line(`${Math.sqrt(-1)} ${n}`);\n") "2:25 ";
+  same "a negated literal in math_sqrt has its row" (unary_rows "const n: number = 2;\nprint_line(`${math_sqrt(-1)} ${n}`);\n") "2:25 ";
   same "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
     (unary_rows "const n: number = 2;\nprint_line(`${-1} ${n}`);\n") ""
 
@@ -2615,8 +2615,8 @@ let () =
 let () =
   let text =
     String.concat "\n"
-      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = Math.abs(n);";
-        "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
+      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  ++n;"; "  xs[i] = math_abs(n);";
+        "  const a: i32 = math_abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = div_trunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
         "  const g: i32 = to_i32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrap_i32(x);";
         "  return a + b;"; "}"; "print_line(`${f([1], 0, new Map(), 1.5)}`);"; "" ]
   in
@@ -2635,8 +2635,8 @@ let () =
     same "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
       (String.concat "\n"
          [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 3)";
-           "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
-           "kava: i32 overflow: `Math.abs` (t.kava, line 6, column 23)"; "kava: i32 remainder by zero: `%` (t.kava, line 7, column 20)";
+           "kava: i32 overflow: `math_abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
+           "kava: i32 overflow: `math_abs` (t.kava, line 6, column 18)"; "kava: i32 remainder by zero: `%` (t.kava, line 7, column 20)";
            "kava: i32 overflow: `div_trunc` (t.kava, line 8, column 18) / kava: i32 division by zero: `div_trunc` (t.kava, line 8, column 18)";
            "kava: i32 overflow: `**` (t.kava, line 9, column 20) / kava: i32 power with a negative exponent: `**` (t.kava, line 9, column 20)";
            "kava: i32 overflow: `-` (t.kava, line 10, column 18)"; "kava: to_i32 of <value> traps: no i32 holds it (t.kava, line 11, column 18)";

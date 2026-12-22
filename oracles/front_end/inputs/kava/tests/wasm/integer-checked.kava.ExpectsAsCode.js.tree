@@ -1753,112 +1753,106 @@ a	686	1
 a	686	1	 
 a	686	1	
 n	686	2	Call
-n	687	1	Member
-n	688	1	Name
-a	689	1	Math
-a	689	2	Global	1
-a	689	3	69	15
-a	688	2	min
-a	688	3	69	19
+n	687	1	Name
+a	688	1	math_min
+a	688	2	Global	27
+a	688	3	69	15
 n	687	2	Single
-n	690	1	Number
-a	691	1	0000000000000000
-a	691	2	Integer
+n	689	1	Number
+a	690	1	0000000000000000
+a	690	2	Integer
 n	687	2	Single
-n	692	1	Call
-n	693	1	Name
-a	694	1	rem
-a	694	2	Local	0	4
-a	694	3	69	27
-n	693	2	Single
-n	695	1	Unary
-a	696	1	Negate
-n	696	2	Number
-a	697	1	4018000000000000
-a	697	2	Integer
-a	696	3	69	31
-n	693	2	Single
-n	698	1	Number
-a	699	1	4008000000000000
-a	699	2	Integer
-a	693	3	69	30
+n	691	1	Call
+n	692	1	Name
+a	693	1	rem
+a	693	2	Local	0	4
+a	693	3	69	27
+n	692	2	Single
+n	694	1	Unary
+a	695	1	Negate
+n	695	2	Number
+a	696	1	4018000000000000
+a	696	2	Integer
+a	695	3	69	31
+n	692	2	Single
+n	697	1	Number
+a	698	1	4008000000000000
+a	698	2	Integer
+a	692	3	69	30
 a	687	3	69	23
 n	686	2	Call
-n	700	1	Member
-n	701	1	Name
-a	702	1	Math
-a	702	2	Global	1
-a	702	3	69	42
-a	701	2	max
-a	701	3	69	46
-n	700	2	Single
-n	703	1	Call
-n	704	1	Name
-a	705	1	rem
-a	705	2	Local	0	4
-a	705	3	69	51
-n	704	2	Single
-n	706	1	Unary
-a	707	1	Negate
-n	707	2	Number
-a	708	1	4010000000000000
+n	699	1	Name
+a	700	1	math_max
+a	700	2	Global	28
+a	700	3	69	42
+n	699	2	Single
+n	701	1	Call
+n	702	1	Name
+a	703	1	rem
+a	703	2	Local	0	4
+a	703	3	69	51
+n	702	2	Single
+n	704	1	Unary
+a	705	1	Negate
+n	705	2	Number
+a	706	1	4010000000000000
+a	706	2	Integer
+a	705	3	69	55
+n	702	2	Single
+n	707	1	Number
+a	708	1	4000000000000000
 a	708	2	Integer
-a	707	3	69	55
-n	704	2	Single
+a	702	3	69	54
+n	699	2	Single
 n	709	1	Number
-a	710	1	4000000000000000
+a	710	1	0000000000000000
 a	710	2	Integer
-a	704	3	69	54
-n	700	2	Single
-n	711	1	Number
-a	712	1	0000000000000000
-a	712	2	Integer
-a	700	3	69	50
+a	699	3	69	50
 n	686	2	Call
-n	713	1	Name
-a	714	1	div_trunc
-a	714	2	Undeclared
-a	714	3	69	69
-n	713	2	Single
-n	715	1	Binary
-a	716	1	Subtract
-n	716	2	Name
-a	717	1	walked
-a	717	2	Local	0	10
-a	717	3	69	79
-n	716	3	Name
-a	718	1	walked
-a	718	2	Local	0	10
-a	718	3	69	88
-a	716	4	69	86
-n	713	2	Single
-n	719	1	Unary
-a	720	1	Negate
-n	720	2	Number
-a	721	1	4008000000000000
-a	721	2	Integer
-a	720	3	69	96
-a	713	3	69	78
+n	711	1	Name
+a	712	1	div_trunc
+a	712	2	Undeclared
+a	712	3	69	69
+n	711	2	Single
+n	713	1	Binary
+a	714	1	Subtract
+n	714	2	Name
+a	715	1	walked
+a	715	2	Local	0	10
+a	715	3	69	79
+n	714	3	Name
+a	716	1	walked
+a	716	2	Local	0	10
+a	716	3	69	88
+a	714	4	69	86
+n	711	2	Single
+n	717	1	Unary
+a	718	1	Negate
+n	718	2	Number
+a	719	1	4008000000000000
+a	719	2	Integer
+a	718	3	69	96
+a	711	3	69	78
 a	686	3	69	13
 a	686	3	69	40
 a	686	3	69	67
 a	683	3	69	11
 n	1	scoping	Scoped
-a	722	1	wide
-a	722	1	lin
-a	722	1	trunc
-a	722	1	floor
-a	722	1	rem
-a	722	1	edges
-a	722	1	sum
-a	722	1	pairs
-a	722	1	near
-a	722	1	top
-a	722	1	walked
-a	722	1	negated
-a	722	1	negated32
-a	722	1	n
-a	722	1	x
-a	722	1	m
-a	722	1	r
+a	720	1	wide
+a	720	1	lin
+a	720	1	trunc
+a	720	1	floor
+a	720	1	rem
+a	720	1	edges
+a	720	1	sum
+a	720	1	pairs
+a	720	1	near
+a	720	1	top
+a	720	1	walked
+a	720	1	negated
+a	720	1	negated32
+a	720	1	n
+a	720	1	x
+a	720	1	m
+a	720	1	r
 a	1	capture	Captures

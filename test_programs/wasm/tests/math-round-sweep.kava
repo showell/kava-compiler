@@ -1,8 +1,8 @@
-// Math.round over 300 doubles, node's answers: quarters from -6 to 6,
+// math_round over 300 doubles, node's answers: quarters from -6 to 6,
 // each half and its neighbours one ulp away (2^52 - 0.5 among them),
 // the edges past 2^52, the extremes, and a fixed walk of bit patterns.
 // The doubles were listed once by a node script; the output is node's.
-function r(x: number): number { return Math.round(x); }
+function r(x: number): number { return math_round(x); }
 print_line(`${r(-6)} ${r(-5.75)} ${r(-5.5)} ${r(-5.25)} ${r(-5)} ${r(-4.75)} ${r(-4.5)} ${r(-4.25)} ${r(-4)} ${r(-3.75)}`);
 print_line(`${r(-3.5)} ${r(-3.25)} ${r(-3)} ${r(-2.75)} ${r(-2.5)} ${r(-2.25)} ${r(-2)} ${r(-1.75)} ${r(-1.5)} ${r(-1.25)}`);
 print_line(`${r(-1)} ${r(-0.75)} ${r(-0.5)} ${r(-0.25)} ${r(0)} ${r(0.25)} ${r(0.5)} ${r(0.75)} ${r(1)} ${r(1.25)}`);

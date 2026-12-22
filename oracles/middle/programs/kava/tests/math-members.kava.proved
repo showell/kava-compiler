@@ -3,11 +3,10 @@ traps	0
 declared-fields	0
 bindings	1
 binding	0	4	7	number
-expressions	4
+expressions	3
 expression	0	5	24	Call	number
 expression	1	5	41	Call	number
-expression	2	5	46	Member	number
-expression	3	5	62	Call	number
+expression	2	5	62	Call	number
 signatures	2
 signature	0	6	1	"ownMath"	Unknown	[]
 signature	1	7	23	"pow"	Unknown	[("a", Unknown), ("b", Unknown)]

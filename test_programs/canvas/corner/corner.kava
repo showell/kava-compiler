@@ -200,14 +200,14 @@ const SKY_KEY_COUNT: i64 = 5;
 // horizon.
 function sky_colour_at(down: number): Rgb {
 	const at: number = clamp01(down) * to_number(SKY_KEY_COUNT - 1);
-	const i: i64 = to_i64(Math.min(to_number(SKY_KEY_COUNT - 2), Math.floor(at)));
+	const i: i64 = to_i64(math_min(to_number(SKY_KEY_COUNT - 2), math_floor(at)));
 	const s: number = at - to_number(i);
 	const a: i64 = 3 * i;
 	const b: i64 = 3 * (i + 1);
 	return rgb(
-		Math.round(SKY_KEYS[a] + (SKY_KEYS[b] - SKY_KEYS[a]) * s),
-		Math.round(SKY_KEYS[a + 1] + (SKY_KEYS[b + 1] - SKY_KEYS[a + 1]) * s),
-		Math.round(SKY_KEYS[a + 2] + (SKY_KEYS[b + 2] - SKY_KEYS[a + 2]) * s));
+		math_round(SKY_KEYS[a] + (SKY_KEYS[b] - SKY_KEYS[a]) * s),
+		math_round(SKY_KEYS[a + 1] + (SKY_KEYS[b + 1] - SKY_KEYS[a + 1]) * s),
+		math_round(SKY_KEYS[a + 2] + (SKY_KEYS[b + 2] - SKY_KEYS[a + 2]) * s));
 }
 
 // ═══ Ours: the corner kick's own code ═══
@@ -226,7 +226,7 @@ const LIGHT: Light = { sun: SUN_DIR };
 // emit_draw's light, for a sunny pitch. `glow` is black for every draw here.
 function shade(tint: Rgb, glow: Rgb, n: V3, p: V3, light: Light, eye: V3): Rgb {
 	const sky: number = 0.45 + 0.25 * n.y;
-	const sun: number = Math.max(0, vec3_dot(n, light.sun));
+	const sun: number = math_max(0, vec3_dot(n, light.sun));
 	// The lit colour and the distance as scalars, so a call makes one record.
 	const cr: number = tint.r * (SKY_LIGHT.r * sky + SUNLIGHT.r * sun) + glow.r;
 	const cg: number = tint.g * (SKY_LIGHT.g * sky + SUNLIGHT.g * sun) + glow.g;
@@ -234,7 +234,7 @@ function shade(tint: Rgb, glow: Rgb, n: V3, p: V3, light: Light, eye: V3): Rgb {
 	const dx: number = p.x - eye.x;
 	const dy: number = p.y - eye.y;
 	const dz: number = p.z - eye.z;
-	const haze: number = 1 - math_exp(-Math.sqrt(dx * dx + dy * dy + dz * dz) / 600);
+	const haze: number = 1 - math_exp(-math_sqrt(dx * dx + dy * dy + dz * dz) / 600);
 	return rgb(cr + (HAZE.r - cr) * haze, cg + (HAZE.g - cg) * haze, cb + (HAZE.b - cb) * haze);
 }
 
@@ -384,7 +384,7 @@ function play(): Play {
 	s.goal_off = s.banner_at + s.announce.grow + s.announce.hold;
 	s.crowd_at = s.goal_off + s.announce.fade + s.announce.breathe;
 	s.cut_at = s.crowd_at + s.announce.crowd;
-	s.loop = Math.max(s.loop, s.cut_at + 0.1);
+	s.loop = math_max(s.loop, s.cut_at + 0.1);
 	lined_up(s);
 	const guess: V3 = path_at(player_named(s, s.scorer).path, s.header_at);
 	s.guess_contact = vec3(guess.x, 2.45, guess.z);
@@ -445,7 +445,7 @@ function timeline(S: Play, t: number): Timeline {
 	const w: number = cycle_time(t, S.cycle);
 	if (w < S.live_length) return { story: S.start + w, shot: "live", replay: false, wall: w };
 	const r: number = w - S.live_length;
-	const n: i64 = to_i64(Math.min(to_number(S.replay.shots.length - 1), Math.floor(r / S.replay_length)));
+	const n: i64 = to_i64(math_min(to_number(S.replay.shots.length - 1), math_floor(r / S.replay_length)));
 	const into: number = r - to_number(n) * S.replay_length;
 	return { story: S.replay.from + into / S.replay.slow, shot: S.replay.shots[n], replay: true, wall: w };
 }
@@ -488,12 +488,12 @@ function emit_stinger(u: number, width: number, height: number, out: Polygon[]):
 	const disc: number[] = [];
 	const patch: number[] = [];
 	for (let j: number = 0; j < 16; ++j) {
-		const a: number = spin + 2 * Math.PI * j / 16;
+		const a: number = spin + 2 * math_pi * j / 16;
 		disc.push(cx + r * math_cos(a));
 		disc.push(cy + r * math_sin(a));
 	}
 	for (let m: number = 0; m < 5; ++m) {
-		const b: number = spin + 2 * Math.PI * m / 5;
+		const b: number = spin + 2 * math_pi * m / 5;
 		patch.push(cx + 0.42 * r * math_cos(b));
 		patch.push(cy + 0.42 * r * math_sin(b));
 	}
@@ -517,7 +517,7 @@ function gfx_text(codes: i32[], x: number, y: number, size: number, slant: numbe
 function gfx_dot(cx: number, cy: number, radius: number, r: number, g: number, b: number, a: number, out: Polygon[]): void {
 	const pts: number[] = [];
 	for (let j: number = 0; j < 12; ++j) {
-		const angle: number = 2 * Math.PI * j / 12;
+		const angle: number = 2 * math_pi * j / 12;
 		pts.push(cx + radius * math_cos(angle));
 		pts.push(cy + radius * math_sin(angle));
 	}
@@ -526,7 +526,7 @@ function gfx_dot(cx: number, cy: number, radius: number, r: number, g: number, b
 
 // A whole number's digits onto `out`.
 function codes_digits(out: i32[], n: number): void {
-	if (n >= 10) codes_digits(out, Math.floor(n / 10));
+	if (n >= 10) codes_digits(out, math_floor(n / 10));
 	out.push(to_i32(48 + n % 10));
 }
 function codes_add(out: i32[], more: i32[]): void {
@@ -552,7 +552,7 @@ const BUG_HIGH: number = 31;
 const BUG_CAP: number = 12;
 const BUG_PAD: number = 9.2;
 const BUG_SPACING: number = 0.06;
-function bug_width(codes: i32[], least: number): number { return Math.max(least, font_codes_width(codes, BUG_CAP, BUG_SPACING) + 2 * BUG_PAD); }
+function bug_width(codes: i32[], least: number): number { return math_max(least, font_codes_width(codes, BUG_CAP, BUG_SPACING) + 2 * BUG_PAD); }
 // One part of the bug, its text centred in its box, scaled by `k` about
 // its middle (the score's flash).
 function bug_part(codes: i32[], x: number, w: number, k: number, br: number, bg: number, bb: number, tr: number, tg: number, tb: number, out: Polygon[]): void {
@@ -606,7 +606,7 @@ function emit_bug(clock: i32[], added: i32[], home: i32[], score: i32[], away: i
 	x += wh;
 	bug_part(away, x + ws, ww, 1, 179, 18, 27, 255, 255, 255, out);
 	// The score last, so its flash grows over its neighbours.
-	bug_part(score, x, ws, 1 + 0.12 * flash, 255, Math.round(242 - 32 * flash), Math.round(246 - 200 * flash), 16, 22, 31, out);
+	bug_part(score, x, ws, 1 + 0.12 * flash, 255, math_round(242 - 32 * flash), math_round(246 - 200 * flash), 16, 22, 31, out);
 }
 
 // GOAL: 3% from the left, its capitals 63 px high, italic gold with a
@@ -664,11 +664,11 @@ function header_speed(S: Play): number {
 	const crossing: V3 = ball_at(S, S.goal_at);
 	const metres: number = vec3_length(vec3_sub(crossing, S.contact));
 	const seconds: number = (S.goal_at - S.header_at) / S.flight_stretch;
-	return Math.round(metres / seconds * 3.6);
+	return math_round(metres / seconds * 3.6);
 }
 // The match minute at story time `at`, as "90+N'".
 function codes_minute(S: Play, out: i32[], at: number): void {
-	const m: number = Math.floor((S.bug.clock[0] * 60 + S.bug.clock[1] + Math.floor(at - S.start)) / 60) + 1;
+	const m: number = math_floor((S.bug.clock[0] * 60 + S.bug.clock[1] + math_floor(at - S.start)) / 60) + 1;
 	codes_add(out, [57, 48, 43]);
 	codes_digits(out, m - 90);
 	out.push(39);
@@ -683,17 +683,17 @@ function emit_graphics(S: Play, t: number, out: Polygon[]): void {
 	if (!tl.replay && since_banner >= 0) {
 		const going: number = smoothstep((pt - S.goal_off) / S.announce.fade);
 		if (going < 1) {
-			const ls: number = 1 + Math.min(GOAL_LS - 1, Math.floor(since_banner / S.announce.grow * (GOAL_LS - 1)));
+			const ls: number = 1 + math_min(GOAL_LS - 1, math_floor(since_banner / S.announce.grow * (GOAL_LS - 1)));
 			const goal: i32[] = [71, 79, 65];
 			for (let i: number = 0; i < ls; ++i) goal.push(76);
 			if (since_banner >= S.announce.grow) goal.push(33);
-			emit_goal(goal, Math.min(1, since_banner / 0.1) * (1 - going), out);
+			emit_goal(goal, math_min(1, since_banner / 0.1) * (1 - going), out);
 		}
 	}
-	const secs: number = S.bug.clock[0] * 60 + S.bug.clock[1] + Math.floor(tl.wall);
+	const secs: number = S.bug.clock[0] * 60 + S.bug.clock[1] + math_floor(tl.wall);
 	const ss: number = secs % 60;
 	const clock: i32[] = [];
-	codes_digits(clock, Math.floor(secs / 60));
+	codes_digits(clock, math_floor(secs / 60));
 	clock.push(58);
 	if (ss < 10) clock.push(48);
 	codes_digits(clock, ss);
@@ -780,8 +780,8 @@ function emit_pen(S: Play, cam: Cam, t: number, out: Polygon[]): void {
 }
 function pen_ring(cam: Cam, at: V3, radius: number, colour: Rgb, alpha: number, out: Polygon[]): void {
 	for (let k: number = 0; k < 20; ++k) {
-		const a: number = 2 * Math.PI * k / 20;
-		const b: number = 2 * Math.PI * (k + 1) / 20;
+		const a: number = 2 * math_pi * k / 20;
+		const b: number = 2 * math_pi * (k + 1) / 20;
 		emit_line(cam, vec3(at.x + radius * math_cos(a), 0.03, at.z + radius * math_sin(a)),
 			vec3(at.x + radius * math_cos(b), 0.03, at.z + radius * math_sin(b)), 3, colour, alpha, LAYER_SHADOW, out);
 	}
@@ -849,7 +849,7 @@ function path_slope(keys: number[], i: i64): V3 {
 }
 
 function flat_dir(v: V3, otherwise: V3): V3 {
-	const n: number = Math.sqrt(v.x * v.x + v.z * v.z);
+	const n: number = math_sqrt(v.x * v.x + v.z * v.z);
 	if (n < 0.000001) return otherwise;
 	return vec3(v.x / n, 0, v.z / n);
 }
@@ -905,7 +905,7 @@ function gait_table(S: Play, p: Player): number[] {
 	let phase: number = 0;
 	for (let k: number = 1; S.start + k * GAIT_STEP <= S.loop + GAIT_STEP; ++k) {
 		const now: V3 = player_pos(S, p, S.start + k * GAIT_STEP);
-		const dist: number = Math.sqrt((now.x - last.x) * (now.x - last.x) + (now.z - last.z) * (now.z - last.z));
+		const dist: number = math_sqrt((now.x - last.x) * (now.x - last.x) + (now.z - last.z) * (now.z - last.z));
 		phase += dist / gait_stride(dist / GAIT_STEP);
 		out.push(phase);
 		last = now;
@@ -913,8 +913,8 @@ function gait_table(S: Play, p: Player): number[] {
 	return out;
 }
 function gait_phase(S: Play, p: Player, t: number): number {
-	const at: number = Math.max(0, t - S.start) / GAIT_STEP;
-	const i: i64 = to_i64(Math.min(to_number(p.phases.length - 2), Math.floor(at)));
+	const at: number = math_max(0, t - S.start) / GAIT_STEP;
+	const i: i64 = to_i64(math_min(to_number(p.phases.length - 2), math_floor(at)));
 	const s: number = at - to_number(i);
 	return p.phases[i] + (p.phases[i + 1] - p.phases[i]) * s;
 }
@@ -928,8 +928,8 @@ function gait_foot(side: number, phase: number, sigma: number, stride: number, d
 	if (q < sigma) along = span * (0.5 - q / sigma);
 	else {
 		const k: number = (q - sigma) / (1 - sigma);
-		along = span * (smoothstep(k) - 0.5) - 0.1 * clamp01(speed / 7) * math_sin(Math.PI * k);
-		lift = (0.07 + 0.035 * speed) * math_sin(Math.PI * k);
+		along = span * (smoothstep(k) - 0.5) - 0.1 * clamp01(speed / 7) * math_sin(math_pi * k);
+		lift = (0.07 + 0.035 * speed) * math_sin(math_pi * k);
 	}
 	return vec3(0.1 * side + dir.x * along, 0.09 + lift, dir.z * along);
 }
@@ -941,7 +941,7 @@ function player_state(S: Play, p: Player, t: number): State {
 	const vel: V3 = vec3_scale(vec3_sub(player_pos(S, p, t + 0.04), player_pos(S, p, t - 0.04)), 1 / 0.08);
 	const acc: V3 = vec3_scale(vec3_add(vec3_sub(player_pos(S, p, t + 0.12), root), vec3_sub(player_pos(S, p, t - 0.12), root)), 1 / 0.0144);
 	const speed: number = vec3_length(vel);
-	const watch_at: number = p.does.dives ? Math.min(t, S.dive_at) : t;
+	const watch_at: number = p.does.dives ? math_min(t, S.dive_at) : t;
 	const to_ball: V3 = flat_dir(vec3_sub(ball_guess(S, watch_at), root), Z_AXIS);
 	let runs: number = smoothstep((speed - 1.2) / 2.5);
 	if (p.team === "keeper") runs = 0;
@@ -1013,19 +1013,19 @@ function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ba
 	const dir: V3 = flat_dir(st.vl, Z_AXIS);
 	const sigma: number = 0.62 - 0.22 * fast;
 	const stride: number = gait_stride(s);
-	const swing: number = math_cos(2 * Math.PI * st.phase);
+	const swing: number = math_cos(2 * math_pi * st.phase);
 	const amp: number = run * (0.06 + 0.24 * fast);
 	const pose: Pose = {
-		pelvis: vec3(0, 0.9 - 0.03 * run - (0.012 + 0.025 * fast) * run * math_cos(4 * Math.PI * (st.phase - sigma / 2)), 0),
-		stoop: 0.05 + 0.16 * fast + Math.max(-0.1, Math.min(0.12, 0.02 * st.al.z)),
-		roll: Math.max(-0.3, Math.min(0.3, -0.035 * st.al.x)),
+		pelvis: vec3(0, 0.9 - 0.03 * run - (0.012 + 0.025 * fast) * run * math_cos(4 * math_pi * (st.phase - sigma / 2)), 0),
+		stoop: 0.05 + 0.16 * fast + math_max(-0.1, math_min(0.12, 0.02 * st.al.z)),
+		roll: math_max(-0.3, math_min(0.3, -0.035 * st.al.x)),
 		twist: 0.2 * run * fast * swing,
 		tilt: 0,
 		head: { yaw: 0, pitch: 0 },
 		feet: { left: vec3(0, 0, 0), right: vec3(0, 0, 0) },
 		hands: {
-			left: vec3(LEFT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * Math.max(0, -swing) * run, 0.06 + amp * -swing),
-			right: vec3(RIGHT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * Math.max(0, swing) * run, 0.06 + amp * swing),
+			left: vec3(LEFT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * math_max(0, -swing) * run, 0.06 + amp * -swing),
+			right: vec3(RIGHT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * math_max(0, swing) * run, 0.06 + amp * swing),
 		},
 		reach: { left: NO_REACH, right: NO_REACH },
 		looks: 1,
@@ -1047,7 +1047,7 @@ function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ba
 		const sl: number = toward.x < 0 ? -1 : 1;
 		stepping *= 1 - d;
 		pose.tilt = -sl * 1.4 * d;
-		pose.pelvis = vec3(0, pose.pelvis.y + (0.26 - pose.pelvis.y) * d + (tau > 0 ? 0.45 * math_sin(Math.PI * clamp01(tau / (DIVE_TIME + 0.1))) : 0), 0);
+		pose.pelvis = vec3(0, pose.pelvis.y + (0.26 - pose.pelvis.y) * d + (tau > 0 ? 0.45 * math_sin(math_pi * clamp01(tau / (DIVE_TIME + 0.1))) : 0), 0);
 		pose.stoop = pose.stoop * (1 - d);
 		pose.hands = blend_hands(pose.hands, { left: vec3(sl * 0.1 + LEFT * 0.12, 0.98, 0.12), right: vec3(sl * 0.1 + RIGHT * 0.12, 0.98, 0.12) }, d);
 		idle_feet = {
@@ -1096,7 +1096,7 @@ function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ba
 			eased_window(tj, { from: JUMP_AIR, to: JUMP_AIR + 0.25, fade_in: 0.05, fade_out: 0.2 });
 		const aloft_now: boolean = tj > 0 && tj < JUMP_AIR;
 		const air: number = aloft_now ? 4.9 * JUMP_AIR * tj - 4.9 * tj * tj : 0;
-		const tuck: number = aloft_now ? math_sin(Math.PI * tj / JUMP_AIR) : 0;
+		const tuck: number = aloft_now ? math_sin(math_pi * tj / JUMP_AIR) : 0;
 		const aloft: number = eased_window(tj, { from: 0, to: JUMP_AIR, fade_in: 0.05, fade_out: 0.05 });
 		const near: number = eased_window(tj, { from: -0.3, to: JUMP_AIR + 0.15, fade_in: 0.12, fade_out: 0.2 });
 		pose.pelvis = vec3_add(pose.pelvis, vec3(0, -0.17 * crouch + air, 0));
@@ -1147,7 +1147,7 @@ function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ba
 			const off: V3 = flat_dir(in_frame(st, vec3_add(st.root, vec3_sub(st.root, player_base(S, player_named(S, e.from), t)))), Z_AXIS);
 			pose.stoop += 0.28 * knock * off.z;
 			pose.roll -= 0.28 * knock * off.x;
-			const flail: number = 0.18 * Math.abs(knock);
+			const flail: number = 0.18 * math_abs(knock);
 			pose.hands = { left: vec3_add(pose.hands.left, vec3(flail, flail, 0)), right: vec3_add(pose.hands.right, vec3(-flail, flail, 0)) };
 		}
 	}
@@ -1190,8 +1190,8 @@ function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ba
 	if (sees && pose.looks > 0) {
 		const seen: V3 = in_frame(st, ball);
 		const from: V3 = vec3(seen.x, seen.y - (pose.pelvis.y + 0.75), seen.z);
-		const yaw: number = Math.max(-1.2, Math.min(1.2, math_atan2(from.x, from.z)));
-		const pitch: number = Math.max(-0.9, Math.min(0.6, -math_atan2(from.y, Math.sqrt(from.x * from.x + from.z * from.z)) - pose.stoop));
+		const yaw: number = math_max(-1.2, math_min(1.2, math_atan2(from.x, from.z)));
+		const pitch: number = math_max(-0.9, math_min(0.6, -math_atan2(from.y, math_sqrt(from.x * from.x + from.z * from.z)) - pose.stoop));
 		pose.head = {
 			yaw: pose.head.yaw + (yaw - pose.head.yaw) * pose.looks,
 			pitch: pose.head.pitch + (pitch - pose.head.pitch) * pose.looks,
@@ -1337,7 +1337,7 @@ function human_parts(kit: Kit, skin: Rgb, pose: Pose, haired: boolean, hair: Rgb
 }
 
 function player_draws(p: Player, st: State, pose: Pose): Draw[] {
-	const skin: Rgb = p.does.has_looks ? p.does.skin : colour_at(SKINS, to_i64(Math.floor(hash01(p.index + 40) * to_number(SKINS.length))));
+	const skin: Rgb = p.does.has_looks ? p.does.skin : colour_at(SKINS, to_i64(math_floor(hash01(p.index + 40) * to_number(SKINS.length))));
 	let draws: Draw[] = human_parts(kit_of(p.team), skin, pose, p.does.has_looks, p.does.hair);
 	if (pose.tilt !== 0) draws = draws_turned_about(pose.pelvis, quat_from_axis_angle(Z_AXIS, pose.tilt), draws);
 	return draws_placed(st.root, st.turn, draws);
@@ -1370,7 +1370,7 @@ function ball_walked_up(S: Play, t: number): V3 {
 	const taker: Player = player_named(S, S.taker);
 	const down: number = taker.does.places;
 	if (t >= down + 0.55) return S.spot;
-	const root: V3 = player_pos(S, taker, Math.min(t, down));
+	const root: V3 = player_pos(S, taker, math_min(t, down));
 	const ahead: V3 = flat_dir(vec3_sub(S.spot, root), X_AXIS);
 	const held: V3 = vec3(root.x + 0.4 * ahead.x, 1.02, root.z + 0.4 * ahead.z);
 	return vec3_lerp(held, S.spot, smoothstep((t - down) / 0.55));
@@ -1388,7 +1388,7 @@ function ball_at(S: Play, t: number): V3 {
 		const chord: V3 = vec3_sub(hit, S.spot);
 		const inward: V3 = flat_dir(vec3(-chord.z, 0, chord.x), Z_AXIS);
 		return vec3_add(vec3_add(S.spot, vec3_scale(chord, s)),
-			vec3_add(vec3_scale(inward, S.ball.curl * math_sin(Math.PI * s)), vec3(0, S.ball.peak * 4 * s * (1 - s), 0)));
+			vec3_add(vec3_scale(inward, S.ball.curl * math_sin(math_pi * s)), vec3(0, S.ball.peak * 4 * s * (1 - s), 0)));
 	}
 	if (t <= S.goal_at) {
 		const v: number = (t - S.header_at) / (S.goal_at - S.header_at);
@@ -1398,9 +1398,9 @@ function ball_at(S: Play, t: number): V3 {
 	const on: V3 = flat_dir(vec3_sub(S.aim_at, hit), vec3(0, 0, -1));
 	const travel: number = 1.3 * (1 - math_exp(-7 * tau));
 	const fall: number = (S.aim_at.y - hit.y) / (S.goal_at - S.header_at);
-	const y: number = Math.max(BALL_SIZE / 2, S.aim_at.y + fall * 0.14 * (1 - math_exp(-7 * tau)) - 4.9 * tau * tau);
+	const y: number = math_max(BALL_SIZE / 2, S.aim_at.y + fall * 0.14 * (1 - math_exp(-7 * tau)) - 4.9 * tau * tau);
 	const at: V3 = vec3_add(S.aim_at, vec3_scale(on, travel));
-	return vec3(at.x, y, Math.max(-1.85, at.z));
+	return vec3(at.x, y, math_max(-1.85, at.z));
 }
 
 // ── The cameras ──
@@ -1450,7 +1450,7 @@ function camera_at(S: Play, t: number, width: number, height: number): Cam {
 	let fov: number = 0.46 + (WIDE_FIELD - 0.46) * out;
 	if (t > S.kick_at) {
 		let chase: V3 = vec3(0, 0, 0);
-		for (let k: number = 0; k < 5; ++k) chase = vec3_add(chase, vec3_scale(ball_at(S, Math.min(t, S.goal_at + 0.3) - 0.07 * k), 0.2));
+		for (let k: number = 0; k < 5; ++k) chase = vec3_add(chase, vec3_scale(ball_at(S, math_min(t, S.goal_at + 0.3) - 0.07 * k), 0.2));
 		const flight: number = clamp01((t - S.kick_at) / (S.header_at - S.kick_at));
 		const zoom: number = smootherstep(flight);
 		const mouth: V3 = vec3_lerp(S.contact, S.aim_at, 0.45);
@@ -1543,7 +1543,7 @@ function pitch_ground(cam: Cam, out: Polygon[]): void {
 function chalk_line(cam: Cam, ax: number, az: number, bx: number, bz: number, out: Polygon[]): void {
 	const dx: number = bx - ax;
 	const dz: number = bz - az;
-	const n: number = Math.sqrt(dx * dx + dz * dz);
+	const n: number = math_sqrt(dx * dx + dz * dz);
 	const px: number = -dz / n * 0.06;
 	const pz: number = dx / n * 0.06;
 	const world: V3[] = [vec3(ax + px, 0.01, az + pz), vec3(bx + px, 0.01, bz + pz), vec3(bx - px, 0.01, bz - pz), vec3(ax - px, 0.01, az - pz)];
@@ -1573,7 +1573,7 @@ function pitch_lines(cam: Cam, out: Polygon[]): void {
 	}
 	flat_quad(cam, -0.13, 10.87, 0.13, 11.13, 0.01, CHALK, LAYER_LINES, out);
 	chalk_arc(cam, 0, 11, 9.15, 0.6435, 3.1416 - 0.6435, 10, out);
-	chalk_arc(cam, 34, 0, 1, Math.PI / 2, Math.PI, 5, out);
+	chalk_arc(cam, 34, 0, 1, math_pi / 2, math_pi, 5, out);
 }
 
 const POST_WHITE: Rgb = rgb(0.85, 0.85, 0.85);
@@ -1620,11 +1620,11 @@ function emit_line(cam: Cam, a: V3, b: V3, px: number, colour: Rgb, alpha: numbe
 	const by: number = cam.height / 2 - vb.y * cam.focal / vb.z;
 	const dx: number = bx - ax;
 	const dy: number = by - ay;
-	const n: number = Math.sqrt(dx * dx + dy * dy);
+	const n: number = math_sqrt(dx * dx + dy * dy);
 	if (n < 0.01) return;
 	const nx: number = -dy / n * px / 2;
 	const ny: number = dx / n * px / 2;
-	if (Math.max(ax, bx) < 0 || Math.min(ax, bx) > cam.width || Math.max(ay, by) < 0 || Math.min(ay, by) > cam.height) return;
+	if (math_max(ax, bx) < 0 || math_min(ax, bx) > cam.width || math_max(ay, by) < 0 || math_min(ay, by) > cam.height) return;
 	out.push({ pts: [ax + nx, ay + ny, bx + nx, by + ny, bx - nx, by - ny, ax - nx, ay - ny],
 		r: tone(colour.r), g: tone(colour.g), b: tone(colour.b), a: alpha, add: 0, layer: layer, depth: (va.z + vb.z) / 2 });
 }
@@ -1639,7 +1639,7 @@ function net_point(u: number, v: number, ball: V3, bulge: number): V3 {
 	if (v < 0.35) { const a: number = v / 0.35; y = GOAL_HIGH + (2.25 - GOAL_HIGH) * a; z = -1.0 * a; }
 	else { const b: number = (v - 0.35) / 0.65; y = 2.25 * (1 - b); z = -1.0 - b; }
 	if (bulge > 0 && v > 0.3) {
-		const d: number = Math.sqrt((x - ball.x) * (x - ball.x) + (y - ball.y) * (y - ball.y));
+		const d: number = math_sqrt((x - ball.x) * (x - ball.x) + (y - ball.y) * (y - ball.y));
 		if (d < 1.4) { const k: number = 1 - (d / 1.4) * (d / 1.4); z -= bulge * k * k; }
 	}
 	return vec3(x, y, z);
@@ -1676,16 +1676,16 @@ function emit_net(S: Play, cam: Cam, t: number, ball: V3, out: Polygon[]): void 
 // A soft dark blob on the grass under a body at `height`, cast a little
 // away from the sun.
 function emit_blob(cam: Cam, at: V3, height: number, radius: number, out: Polygon[]): void {
-	const lift: number = Math.max(0, height);
+	const lift: number = math_max(0, height);
 	const cx: number = at.x - SUN_DIR.x / SUN_DIR.y * 0.5 * lift;
 	const cz: number = at.z - SUN_DIR.z / SUN_DIR.y * 0.5 * lift;
 	const r: number = radius * (1 + 0.15 * lift);
 	const world: V3[] = [];
 	for (let k: number = 0; k < 10; ++k) {
-		const a: number = 2 * Math.PI * k / 10;
+		const a: number = 2 * math_pi * k / 10;
 		world.push(vec3(cx + r * math_cos(a), 0.015, cz + 0.8 * r * math_sin(a)));
 	}
-	emit_polygon(cam, world, rgb(0, 0, 0), Math.max(0.05, 0.32 - 0.12 * lift), 0, LAYER_SHADOW, out);
+	emit_polygon(cam, world, rgb(0, 0, 0), math_max(0.05, 0.32 - 0.12 * lift), 0, LAYER_SHADOW, out);
 }
 
 // ── The stadium: two stands of tiers and a crowd, kept simple ──
@@ -1715,7 +1715,7 @@ function emit_stand(S: Play, cam: Cam, t: number, o: V3, along: V3, out_dir: V3,
 	const facing: V3 = vec3_scale(out_dir, -1);
 	const piece: number = 10;
 	for (let a: number = 0; a < length; a += piece) {
-		const b: number = Math.min(length, a + piece);
+		const b: number = math_min(length, a + piece);
 		for (let k: number = 0; k < TIERS; ++k) {
 			const y0: number = k === 0 ? 0 : 1.3 + 0.7 * (k - 1);
 			const y1: number = 1.3 + 0.7 * k;
@@ -1747,8 +1747,8 @@ function emit_stand(S: Play, cam: Cam, t: number, o: V3, along: V3, out_dir: V3,
 		for (let c: number = 0.2; c + 1.7 < length; c += 2) {
 			++n;
 			const h: number = hash01(seed + n);
-			const which: i64 = to_i64(Math.floor(h * to_number(CROWD_COLOURS.length)));
-			const hop: number = ROC_FANS[which] ? cheer * 0.3 * Math.max(0, math_sin(11 * t + 7 * h)) : 0;
+			const which: i64 = to_i64(math_floor(h * to_number(CROWD_COLOURS.length)));
+			const hop: number = ROC_FANS[which] ? cheer * 0.3 * math_max(0, math_sin(11 * t + 7 * h)) : 0;
 			const tall: number = 0.6 + 0.3 * hash01(seed + n + 5000) + hop;
 			const f: number = k2 + 0.45;
 			const x0: number = o.x + along.x * c + out_dir.x * f;
@@ -1863,7 +1863,7 @@ function frame_scene(t: number): Polygon[] {
 	emit_flag(cam, now, out);
 	emit_fan_flags(S, cam, now, out);
 	if (tl.shot === S.pen.shot) emit_pen(S, cam, now, out);
-	const fade: number = Math.max(1 - smoothstep(tl.wall / 0.35), smoothstep((tl.wall - (S.cycle - 0.45)) / 0.45));
-	if (fade > 0.004) out.push({ pts: [0, 0, width, 0, width, height, 0, height], r: 0, g: 0, b: 0, a: Math.min(1, fade), add: 0, layer: LAYER_FADE, depth: 0 });
+	const fade: number = math_max(1 - smoothstep(tl.wall / 0.35), smoothstep((tl.wall - (S.cycle - 0.45)) / 0.45));
+	if (fade > 0.004) out.push({ pts: [0, 0, width, 0, width, height, 0, height], r: 0, g: 0, b: 0, a: math_min(1, fade), add: 0, layer: LAYER_FADE, depth: 0 });
 	return painter_sort(out);
 }

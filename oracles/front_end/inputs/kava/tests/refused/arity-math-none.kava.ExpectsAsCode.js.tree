@@ -12,23 +12,17 @@ a	6	1
 a	6	1	 
 a	6	1	
 n	6	2	Call
-n	7	1	Member
-n	8	1	Name
-a	9	1	Math
-a	9	2	Global	1
-a	9	3	5	15
-a	8	2	floor
-a	8	3	5	19
+n	7	1	Name
+a	8	1	math_floor
+a	8	2	Global	20
+a	8	3	5	15
 a	7	3	5	25
 n	6	2	Call
-n	10	1	Member
-n	11	1	Name
-a	12	1	Math
-a	12	2	Global	1
-a	12	3	5	31
-a	11	2	fround
-a	11	3	5	35
-a	10	3	5	42
+n	9	1	Name
+a	10	1	math_fround
+a	10	2	Global	29
+a	10	3	5	31
+a	9	3	5	42
 a	6	3	5	13
 a	6	3	5	29
 a	3	3	5	11

@@ -1,16 +1,16 @@
 // kava/lib/hash.kava: the seeded hash, a scene's source of repeatable
-// randomness: Math.imul written out, lowbias32's mixing constants and the
+// randomness: math_imul written out, lowbias32's mixing constants and the
 // golden-ratio seed step.
 
-// Math.imul, written out: an i32 `*` traps past its range, so the 16-bit
+// math_imul, written out: an i32 `*` traps past its range, so the 16-bit
 // halves are multiplied in numbers (each product and sum exact below 2^53)
 // and wrapped by `wrapI32`.
 function imul(a     , b     )      {
 	const au         = to_number(a >>> 0);
 	const bu         = to_number(b >>> 0);
-	const ahi         = Math.floor(au / 65536);
+	const ahi         = math_floor(au / 65536);
 	const alo         = au - ahi * 65536;
-	const bhi         = Math.floor(bu / 65536);
+	const bhi         = math_floor(bu / 65536);
 	const blo         = bu - bhi * 65536;
 	return wrap_i32((ahi * blo + alo * bhi) * 65536 + alo * blo);
 }

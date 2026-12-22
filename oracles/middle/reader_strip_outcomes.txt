@@ -67,10 +67,10 @@ oracles/middle/programs/found-extra/try-move.kava	strip text but for lines calli
 oracles/middle/programs/found-extra/var-move-near-miss.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/found-extra/var-move.kava	refused at an earlier step
 oracles/middle/programs/kava/lib/digest.kava	refused at typing
-oracles/middle/programs/kava/lib/ease.kava	strip text
+oracles/middle/programs/kava/lib/ease.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/lib/font.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/lib/hash.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/kava/lib/math.kava	strip text
+oracles/middle/programs/kava/lib/math.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/lib/mesh.kava	the reader's refusal
 oracles/middle/programs/kava/lib/raster.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/lib/rig.kava	the reader's refusal
@@ -1193,7 +1193,7 @@ oracles/middle/programs/playground_kava_programs/garbage_collection_heard.kava	s
 oracles/middle/programs/playground_kava_programs/maps_patterns_and_errors.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/quicksort.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/shopping_cart_ownership.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/playground_kava_programs/starfield.kava	strip text
+oracles/middle/programs/playground_kava_programs/starfield.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/timers.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/turtle_spiral.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/playground_kava_programs/types_contracts_and_cost_claims.kava	strip text but for lines calling a later layer's edits
@@ -1277,7 +1277,7 @@ oracles/middle/programs/wasm/tests/refused/closure.kava	strip text but for lines
 oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/constant-changed.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/loop-bound-number-length.kava	refused at typing
-oracles/middle/programs/wasm/tests/refused/math-random.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/wasm/tests/refused/math-random.kava	refused at an earlier step
 oracles/middle/programs/wasm/tests/refused/named-function-expression.kava	refused at typing
 oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	strip text but for lines calling a later layer's edits

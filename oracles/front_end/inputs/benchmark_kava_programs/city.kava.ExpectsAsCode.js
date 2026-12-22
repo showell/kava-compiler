@@ -349,7 +349,7 @@ function day(seed     , talk         )          {
 
   // ── Stage 4: the shortest walk from city hall to each district ──
 
-  const WIDTH      = 4 + to_i32(Math.floor(size / 2));
+  const WIDTH      = 4 + to_i32(math_floor(size / 2));
       const streets                        = new Map();
       const closed              = new Set();
   for (let y      = 0; y < WIDTH; ++y) {
@@ -390,12 +390,12 @@ function day(seed     , talk         )          {
 
   let totalDistance      = 0;
   for (const d of walks.distance.values()) totalDistance += d;
-  const straight = Math.sqrt((WIDTH - 1) * (WIDTH - 1) * 2);
+  const straight = math_sqrt((WIDTH - 1) * (WIDTH - 1) * 2);
   add(      checksum, [String(walks.distance.size), String(totalDistance), String(walk.length), firstClosed]);
   sums.push(checksum.sum);
   if (talk) {
     print_line(`streets: ${WIDTH}x${WIDTH} corners, ${closed.size} closed (first ${firstClosed}), ${walks.distance.size} reachable`);
-    print_line(`  the far corner is ${walks.distance.has(far) ? String(walks.distance.get(far)) : "unreachable"} blocks away, ${Math.round(straight * 100)} hundredths as the crow flies, ${walk.length} corners on the way`);
+    print_line(`  the far corner is ${walks.distance.has(far) ? String(walks.distance.get(far)) : "unreachable"} blocks away, ${math_round(straight * 100)} hundredths as the crow flies, ${walk.length} corners on the way`);
     print_line(`  checksum ${checksum.sum}`);
   }
 
@@ -439,13 +439,13 @@ function day(seed     , talk         )          {
   ranked.sort((a, b) => (a.count !== b.count ? b.count - a.count : a.word < b.word ? -1 : 1));
   let longest = "";
   for (const word of counts.keys()) if (word.length > longest.length) longest = word;
-  for (let k      = 0; k < Math.min(10, ranked.length); ++k) add(      checksum, [ranked[k].word, String(ranked[k].count)]);
+  for (let k      = 0; k < math_min(10, ranked.length); ++k) add(      checksum, [ranked[k].word, String(ranked[k].count)]);
   add(      checksum, [longest]);
   sums.push(checksum.sum);
   if (talk) {
     print_line(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.sum}`);
     const most           = [];
-    for (let k      = 0; k < Math.min(4, ranked.length); ++k) most.push(laidOut([`'${ranked[k].word}'`, `${ranked[k].count}`], "[", "]", 2));
+    for (let k      = 0; k < math_min(4, ranked.length); ++k) most.push(laidOut([`'${ranked[k].word}'`, `${ranked[k].count}`], "[", "]", 2));
     print_line(`most used: ${laidOut(most, "[", "]", 0)}`);
     print_line(`${"headline:".pad_end(12, " ")}${newsletter.slice(0, newsletter.index_of(".") + 1)}`);
   }

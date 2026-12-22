@@ -66,4 +66,4 @@ m *= 0;
 let r      = -6;
 r %= 3;
 print_line(`${negated(0)} ${negated32(0)} ${x} ${m} ${r} ${to_i64(n)} ${to_i32(n)} ${to_i64(-0)}`);
-print_line(`${Math.min(0, rem(-6, 3))} ${Math.max(rem(-4, 2), 0)} ${div_trunc(walked - walked, -3)}`);
+print_line(`${math_min(0, rem(-6, 3))} ${math_max(rem(-4, 2), 0)} ${div_trunc(walked - walked, -3)}`);

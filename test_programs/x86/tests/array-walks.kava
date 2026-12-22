@@ -43,7 +43,7 @@ print_line(`${steps} ${growing.length} ${growing.join(",")}`);
 // The Nibble machine's lines read with a walk.
 function lines(program, at) {
   let out = 0;
-  for (const place of at) out = out * 4 + (Math.floor(program / place) % 4);
+  for (const place of at) out = out * 4 + (math_floor(program / place) % 4);
   return out;
 }
 print_line(`${lines(2730, places)} ${lines(4095, places)} ${lines(0, places)}`);

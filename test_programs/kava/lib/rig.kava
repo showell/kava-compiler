@@ -61,11 +61,11 @@ function join(lists: Draw[][]): Draw[] {
 // A two-bone limb from `from` toward `to`: its joint, bent toward `pole`.
 function limb_bend(from: V3, to: V3, bone: number, pole: V3): { joint: V3, end: V3 } {
 	const span: V3 = vec3_sub(to, from);
-	const reach: number = Math.min(vec3_length(span), 1.98 * bone);
+	const reach: number = math_min(vec3_length(span), 1.98 * bone);
 	const along: V3 = vec3_normalize(span);
 	const pole_along: V3 = vec3_scale(along, vec3_dot(pole, along));
 	const out: V3 = vec3_normalize(vec3_sub(pole, pole_along));
-	const rise: number = Math.sqrt(bone * bone - 0.25 * reach * reach);
+	const rise: number = math_sqrt(bone * bone - 0.25 * reach * reach);
 	const middle: V3 = vec3_add(from, vec3_scale(along, 0.5 * reach));
 	return { joint: vec3_add(middle, vec3_scale(out, rise)), end: vec3_add(from, vec3_scale(along, reach)) };
 }

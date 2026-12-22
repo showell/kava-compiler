@@ -71,13 +71,12 @@ and plain_expression w (e : expression) =
   match e with
   | Number _ | Boolean _ | Text _ | Null | Undefined -> ()
   | Name (_, Local _, _) -> ()
-  | Name (("NaN" | "Infinity"), Global _, _) -> ()
+  | Name (("NaN" | "Infinity" | "math_pi" | "math_e"), Global _, _) -> ()
   | Unary { operand; _ } -> expression w operand
   | Binary { left; right; _ } | Logical (_, left, right) -> each [ left; right ]
   | Conditional (a, b, c) -> each [ a; b; c ]
   | Template (_, items, _) -> each items
   | Member { receiver = Name ("process", _, _); key = "argv"; _ } -> met w Off_list
-  | Member { receiver = Name ("Math", Global _, _); _ } -> ()
   | Member { receiver; _ } -> expression w receiver
   | Index { receiver; key; _ } -> each [ receiver; key ]
   | Array_lit (items, _) -> elements items
@@ -87,9 +86,8 @@ and plain_expression w (e : expression) =
       met w (Call f.definition.name);
       elements arguments
   | Call { arguments; _ } when Option.is_some (Global_conversions.called e) -> elements arguments
-  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ }
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ } ->
-      elements arguments
+  | Call { callee = Name (("to_number" | "to_i32" | "to_i64" | "wrap_i32" | "div_trunc" | "div_floor" | "index_of_from"), (Global _ | Undeclared), _); arguments; _ } -> elements arguments
+  | Call { callee = Name (math_name, Global _, _); arguments; _ } when Builtin_table.is_math_function math_name -> elements arguments
   | Call { callee; arguments; _ } when Ast.is_print_line callee ->
       elements arguments
   | New _ when Map_forms.is_made e -> met w Off_list

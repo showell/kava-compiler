@@ -36,7 +36,7 @@ function before(to, width) {
   return fill(from, to, width);
 }
 
-// `Math.min` and `Math.max` relate their value to each argument.
+// `math_min` and `math_max` relate their value to each argument.
 function clipped(a, b, width) {
   const from = Math.max(0, Math.min(a, b));
   const to = Math.min(width, Math.max(a, b));

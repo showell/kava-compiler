@@ -64,7 +64,7 @@ function ceil_div(a     , b     )                     {
 
 // A coordinate in subpixels.
 function to_sub(v        )      {
-	const s         = Math.round(v * 16);
+	const s         = math_round(v * 16);
 	if (s > RASTER_FAR) return 16777216;
 	if (s < -RASTER_FAR) return -16777216;
 	return to_i64(s);
@@ -250,7 +250,7 @@ function fill_polygon(p      , w     , h     ,       px         )      {
 	let y1      = ceil_div(bottom - RASTER_HALF, RASTER_SUB);
 	if (y0 < 0) y0 = 0;
 	if (y1 > h) y1 = h;
-	const a         = Math.round(p.a * 255);
+	const a         = math_round(p.a * 255);
 	if (a <= 0) return 0;
 	const alpha       = byte_clamped(a > 255 ? 255 : to_i32(a));
 	const r       = byte_clamped(to_i32(p.r));

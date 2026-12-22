@@ -127,7 +127,6 @@ let facts (resolved : Resolve.resolved_program) =
   let builtin_called (callee : Ast.expression) (arguments : Ast.element list) position =
     let named =
       match callee with
-      | Member { receiver = Name ("Math", Global _, _); key; position = member_position; _ } -> Some (Math_named key, member_position)
       | Member { receiver = Name (_, (Global _ | Undeclared), _); _ } -> None
       | Member { receiver; key; position = member_position; _ } | Optional_member { receiver; key; position = member_position; _ } ->
         Some (Method_named { method_name = key; receiver = method_receiver receiver; spelled = Coercions.receiver_spelled receiver }, member_position)

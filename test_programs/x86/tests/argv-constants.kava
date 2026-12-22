@@ -5,7 +5,7 @@
 // beside `opening_numbers` hold that); every value must be node's.
 const ROUNDS = 3;
 const rounds = process.argv.length > 2 ? Number(process.argv[2]) | 0 : ROUNDS;
-const half = Math.floor(rounds / 2) + Math.max(Number("4"), -1);
+const half = math_floor(rounds / 2) + math_max(Number("4"), -1);
 const BASE = 7;
 function plusBase(x) {
   return x + BASE;

@@ -22,11 +22,11 @@ function mesh_cube(): V3[][] {
 function mesh_sphere(around: number, rings: number): V3[][] {
 	const faces: V3[][] = [];
 	for (let ring: number = 0; ring < rings; ++ring) {
-		const a0: number = Math.PI * ring / rings - Math.PI / 2;
-		const a1: number = Math.PI * (ring + 1) / rings - Math.PI / 2;
+		const a0: number = math_pi * ring / rings - math_pi / 2;
+		const a1: number = math_pi * (ring + 1) / rings - math_pi / 2;
 		for (let s: number = 0; s < around; ++s) {
-			const b0: number = 2 * Math.PI * s / around;
-			const b1: number = 2 * Math.PI * (s + 1) / around;
+			const b0: number = 2 * math_pi * s / around;
+			const b1: number = 2 * math_pi * (s + 1) / around;
 			const face: V3[] = [];
 			if (ring > 0) {
 				face.push(mesh_sphere_point(a0, b0));
@@ -53,8 +53,8 @@ function mesh_cylinder(around: number, top: number): V3[][] {
 	const cap_top: V3[] = [];
 	const cap_bottom: V3[] = [];
 	for (let s: number = 0; s < around; ++s) {
-		const b0: number = 2 * Math.PI * s / around;
-		const b1: number = 2 * Math.PI * (s + 1) / around;
+		const b0: number = 2 * math_pi * s / around;
+		const b1: number = 2 * math_pi * (s + 1) / around;
 		const x0: number = 0.5 * math_cos(b0);
 		const z0: number = 0.5 * math_sin(b0);
 		const x1: number = 0.5 * math_cos(b1);

@@ -881,7 +881,7 @@ and math ctx key (arguments : Counted_tree.integer list) (trapped : Counted_tree
           Int d
       | None -> Int d)
   | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
-  | _ -> refuse ("a call of Math." ^ key ^ " on integers") (Some position)
+  | _ -> refuse ("a call of " ^ Builtin_table.math_spelling key ^ " on integers") (Some position)
 
 and math_number ctx key (arguments : Counted_tree.number list) position : Ir.double =
   let values = evaluated_in_order ctx (Long_lists.map (fun a -> Counted_tree.Number a) arguments) in
@@ -937,7 +937,7 @@ and math_number ctx key (arguments : Counted_tree.number list) position : Ir.dou
   | "ceil", [ a ] -> ceiled a
   | "round", [ a ] -> rounded a
   | ("min" | "max"), first :: rest -> List.fold_left picked first rest
-  | _ -> refuse ("a call of Math." ^ key ^ " on numbers") (Some position)
+  | _ -> refuse ("a call of " ^ Builtin_table.math_spelling key ^ " on numbers") (Some position)
 
 and item_checked ctx (trapped : Counted_tree.trapped option) ~stored a i =
   match trapped with

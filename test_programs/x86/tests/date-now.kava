@@ -2,7 +2,7 @@
 // clock. No time is printed, so the output is node's whatever the clock
 // reads: the readings are whole, after 2020, and never go backwards.
 const start = Date.now();
-print_line(`${typeof start} ${typeof Date.now} ${Math.floor(start) === start}`);
+print_line(`${typeof start} ${typeof Date.now} ${math_floor(start) === start}`);
 print_line(`after 2020: ${start > 1577836800000}`);
 let last = start;
 let backwards = 0;

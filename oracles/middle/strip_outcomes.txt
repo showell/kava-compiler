@@ -1277,7 +1277,7 @@ oracles/middle/programs/wasm/tests/refused/closure.kava	strip text
 oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	strip text
 oracles/middle/programs/wasm/tests/refused/constant-changed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/loop-bound-number-length.kava	refused alike
-oracles/middle/programs/wasm/tests/refused/math-random.kava	strip text
+oracles/middle/programs/wasm/tests/refused/math-random.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/named-function-expression.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	strip text
 oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	strip text

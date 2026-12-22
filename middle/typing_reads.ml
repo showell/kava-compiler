@@ -107,7 +107,7 @@ let name_read (state : State.t) ~local ~(slot : Ast.slot) ~at ~want =
       | Local Unassigned -> unknown (Named local) Declared_valueless
       | Local (Unknown { subject = Unnamed; why }) -> unknown (Named local) why
       | Local known -> known))
-  | Global _ when local = "Infinity" || local = "NaN" -> Plain Number
+  | Global _ when local = "Infinity" || local = "NaN" || Builtin_table.is_constant (Of_global local) -> Plain Number
   | _ when (local = "globalThis" || local = "global") && State.is_typed_code state ->
     State.refused state at (Typing_texts.global_read_refusal local);
     unknown (Named local) Builtin

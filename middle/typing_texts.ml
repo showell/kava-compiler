@@ -76,7 +76,7 @@ let reason = function
   | Math_on_non_number -> "is `Math` on a value that isn't a number"
   | Math_on_spread -> "is `Math` on a spread, whose values' types aren't known"
   | Math_mixed_i64 -> rounded_i64_text "`Math` on an i64 and a number"
-  | Math_on_i64 method_name -> rounded_i64_text ("`Math." ^ method_name ^ "` on an i64")
+  | Math_on_i64 method_name -> rounded_i64_text ("`" ^ Builtin_table.math_spelling method_name ^ "` on an i64")
   | Loop_head_item -> "is an item of an array written in the loop's head, " ^ "which has no type"
   | Unknown_item -> "is an item of a value with no known type"
   | Loop_head_rows -> "is a part of a row written in the loop's head and taken apart, " ^ "which has no type"
@@ -112,7 +112,7 @@ let fraction_why = "a number may hold a fraction or NaN, so name the rounding"
 
 let rounding_fix ~text ~is_division ~convert =
   let divided = if is_division then ", or `div_trunc(a, b)` for a division rounded toward zero" else "" in
-  fraction_why ^ ": `" ^ convert ^ "(Math.floor(" ^ text ^ "))`" ^ divided
+  fraction_why ^ ": `" ^ convert ^ "(math_floor(" ^ text ^ "))`" ^ divided
 
 let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   match (found, fitting.shape) with
@@ -567,7 +567,7 @@ let wrap_i64_refusal =
 
 let two_values_refusal conversion = "`" ^ conversion ^ "` takes two values, `" ^ conversion ^ "(a, b)`"
 
-let integer_quotient_refusal ~text known = "`" ^ text ^ "` divides two i32s or two i64s, and " ^ known_text known ^ " isn't one: write `Math.floor(a / b)` on numbers"
+let integer_quotient_refusal ~text known = "`" ^ text ^ "` divides two i32s or two i64s, and " ^ known_text known ^ " isn't one: write `math_floor(a / b)` on numbers"
 
 let one_value_refusal conversion = "`" ^ conversion ^ "` takes one value: `" ^ conversion ^ "(x)`"
 

@@ -1,6 +1,6 @@
 // Integers through the operators wasm lowers as i64 where js-x86's facts
 // have them (wasm/roc/LowerOperators.roc, `binary_lowered`): counters, `+ - *`, `%`,
-// `Math.floor(a / b)`, the comparisons and `===`, an array's `.length`, a
+// `math_floor(a / b)`, the comparisons and `===`, an array's `.length`, a
 // function's whole-number parameter, and the edges around them (2^31, 2^53,
 // -0 from a product, `%` of negative dividends), held to node.
 //
@@ -9,7 +9,7 @@
 // make -0, is a number: an i32 on wasm has no -0 (whether kava's i32 may
 // hold -0 is an open question; js-x86 and node keep it, wasm can't).
 function digit(bits     , place     )         {
-  return Math.floor(to_number(bits) / to_number(place)) % 4;
+  return math_floor(to_number(bits) / to_number(place)) % 4;
 }
 function count_below(limit     )      {
   let n      = 0;
@@ -50,5 +50,5 @@ let r      = 0;
 for (let i      = -9; i < 10; i += 3) r = r + (i % 4);
 print_line(`${r} ${-9 % 4} ${-8 % 4} ${9 % -4}`);
 let q         = 0;
-for (let i      = -20; i < 21; i += 5) q = q + Math.floor(to_number(i) / 3);
-print_line(`${q} ${Math.floor(-7 / 2)} ${Math.floor(7 / -2)} ${Math.floor(-0 / 5)}`);
+for (let i      = -20; i < 21; i += 5) q = q + math_floor(to_number(i) / 3);
+print_line(`${q} ${math_floor(-7 / 2)} ${math_floor(7 / -2)} ${math_floor(-0 / 5)}`);

@@ -12,16 +12,15 @@ checked_edits	3	{start=270, end=270, text=" if (!($kava_is_i64(b))) $kava_fail(\
 checked_edits	4	{start=278, end=283, text=""}
 checked_edits	5	{start=288, end=288, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (arity-math-max-three.kava, line 6)\");"}
 body_wraps	0
-uses	9
+uses	8
 uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
 uses	1	{name="b", index=8, line=5, column=7, role=Bound, code=Ordinary}
 uses	2	{name="c", index=15, line=6, column=7, role=Bound, code=Ordinary}
 uses	3	{name="print_line", index=21, line=7, column=1, role=Read, code=Ordinary}
-uses	4	{name="Math", index=24, line=7, column=15, role=Read, code=Ordinary}
-uses	5	{name="max", index=26, line=7, column=20, role=Field, code=Ordinary}
-uses	6	{name="a", index=28, line=7, column=24, role=Read, code=Ordinary}
-uses	7	{name="b", index=30, line=7, column=27, role=Read, code=Ordinary}
-uses	8	{name="c", index=32, line=7, column=30, role=Read, code=Ordinary}
+uses	4	{name="math_max", index=24, line=7, column=15, role=Read, code=Ordinary}
+uses	5	{name="a", index=26, line=7, column=24, role=Read, code=Ordinary}
+uses	6	{name="b", index=28, line=7, column=27, role=Read, code=Ordinary}
+uses	7	{name="c", index=30, line=7, column=30, role=Read, code=Ordinary}
 constants	3
 constants	0	1
 constants	1	8
@@ -31,8 +30,7 @@ ghost_fields	0
 loops	0
 bodies	0
 loop_bodies	0
-sites	1
-sites	0	{index=26, kind=Called("max")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0

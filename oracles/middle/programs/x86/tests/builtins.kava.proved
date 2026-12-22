@@ -4,7 +4,7 @@ trap	0	12	36	Narrowed	number
 declared-fields	0
 bindings	1
 binding	0	11	5	number
-expressions	76
+expressions	73
 expression	0	3	25	Call	number
 expression	1	3	44	Call	number
 expression	2	3	45	Unary	number
@@ -53,32 +53,29 @@ expression	44	7	110	Unary	number
 expression	45	7	125	Call	number
 expression	46	7	126	Unary	number
 expression	47	8	25	Call	number
-expression	48	8	30	Member	number
-expression	49	8	48	Call	number
-expression	50	8	53	Member	number
-expression	51	8	56	Binary	number
-expression	52	8	76	Call	number
-expression	53	8	86	Call	number
-expression	54	8	90	Binary	number
-expression	55	8	109	Call	number
-expression	56	9	15	Unary	string
-expression	57	9	26	Member	number
-expression	58	9	36	Unary	string
-expression	59	9	53	Unary	string
-expression	60	9	70	Unary	string
-expression	61	11	12	Unary	number
-expression	62	14	21	Call	string
-expression	63	14	35	Call	string
-expression	64	14	58	Call	string
-expression	65	14	74	Call	string
-expression	66	14	88	Call	string
-expression	67	14	104	Call	string
-expression	68	15	21	Call	string
-expression	69	15	51	Call	string
-expression	70	15	78	Call	string
-expression	71	16	18	Binary	string
-expression	72	16	95	Binary	string
-expression	73	17	29	Binary	string
-expression	74	17	58	Binary	string
-expression	75	17	72	Call	string
+expression	48	8	48	Call	number
+expression	49	8	56	Binary	number
+expression	50	8	76	Call	number
+expression	51	8	86	Call	number
+expression	52	8	90	Binary	number
+expression	53	8	109	Call	number
+expression	54	9	15	Unary	string
+expression	55	9	36	Unary	string
+expression	56	9	53	Unary	string
+expression	57	9	70	Unary	string
+expression	58	11	12	Unary	number
+expression	59	14	21	Call	string
+expression	60	14	35	Call	string
+expression	61	14	58	Call	string
+expression	62	14	74	Call	string
+expression	63	14	88	Call	string
+expression	64	14	104	Call	string
+expression	65	15	21	Call	string
+expression	66	15	51	Call	string
+expression	67	15	78	Call	string
+expression	68	16	18	Binary	string
+expression	69	16	95	Binary	string
+expression	70	17	29	Binary	string
+expression	71	17	58	Binary	string
+expression	72	17	72	Call	string
 signatures	0

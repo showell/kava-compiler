@@ -50,33 +50,30 @@ n	23	1	Template
 a	24	1	
 a	24	1	
 n	24	2	Call
-n	25	1	Member
-n	26	1	Name
-a	27	1	Math
-a	27	2	Global	1
-a	27	3	7	15
-a	26	2	max
-a	26	3	7	19
+n	25	1	Name
+a	26	1	math_max
+a	26	2	Global	28
+a	26	3	7	15
 n	25	2	Single
-n	28	1	Name
-a	29	1	a
-a	29	2	Local	0	0
-a	29	3	7	24
+n	27	1	Name
+a	28	1	a
+a	28	2	Local	0	0
+a	28	3	7	24
 n	25	2	Single
-n	30	1	Name
-a	31	1	b
-a	31	2	Local	0	1
-a	31	3	7	27
+n	29	1	Name
+a	30	1	b
+a	30	2	Local	0	1
+a	30	3	7	27
 n	25	2	Single
-n	32	1	Name
-a	33	1	c
-a	33	2	Local	0	2
-a	33	3	7	30
+n	31	1	Name
+a	32	1	c
+a	32	2	Local	0	2
+a	32	3	7	30
 a	25	3	7	23
 a	24	3	7	13
 a	21	3	7	11
 n	1	scoping	Scoped
-a	34	1	a
-a	34	1	b
-a	34	1	c
+a	33	1	a
+a	33	1	b
+a	33	1	c
 a	1	capture	CapturesNothing

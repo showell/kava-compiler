@@ -23,8 +23,8 @@ function draw() {
 }
 
 onClick((x, y) => {
-  dots.push([Math.round(x), Math.round(y)]);
-  print_line(`dot ${dots.length} at ${Math.round(x)} ${Math.round(y)}`);
+  dots.push([math_round(x), math_round(y)]);
+  print_line(`dot ${dots.length} at ${math_round(x)} ${math_round(y)}`);
   draw();
 });
 draw();

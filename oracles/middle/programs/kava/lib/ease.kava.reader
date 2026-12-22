@@ -45,91 +45,83 @@ checked_edits	24	{start=810, end=818, text=""}
 checked_edits	25	{start=822, end=828, text="{ const result ="}
 checked_edits	26	{start=919, end=919, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (ease.kava, line 15)\"); return result; }"}
 body_wraps	0
-uses	51
+uses	47
 uses	0	{name="clamp01", index=22, line=7, column=10, role=Bound, code=Ordinary}
 uses	1	{name="t", index=24, line=7, column=18, role=Bound, code=Ordinary}
-uses	2	{name="Math", index=32, line=7, column=46, role=Read, code=Ordinary}
-uses	3	{name="max", index=34, line=7, column=51, role=Field, code=Ordinary}
-uses	4	{name="Math", index=38, line=7, column=58, role=Read, code=Ordinary}
-uses	5	{name="min", index=40, line=7, column=63, role=Field, code=Ordinary}
-uses	6	{name="t", index=44, line=7, column=70, role=Read, code=Ordinary}
-uses	7	{name="smoothstep", index=50, line=8, column=10, role=Bound, code=Ordinary}
-uses	8	{name="t", index=52, line=8, column=21, role=Bound, code=Ordinary}
-uses	9	{name="c", index=60, line=8, column=48, role=Bound, code=Ordinary}
-uses	10	{name="clamp01", index=64, line=8, column=60, role=Read, code=Ordinary}
-uses	11	{name="t", index=66, line=8, column=68, role=Read, code=Ordinary}
-uses	12	{name="c", index=70, line=8, column=79, role=Read, code=Ordinary}
-uses	13	{name="c", index=72, line=8, column=83, role=Read, code=Ordinary}
-uses	14	{name="c", index=79, line=8, column=96, role=Read, code=Ordinary}
-uses	15	{name="smootherstep", index=84, line=9, column=10, role=Bound, code=Ordinary}
-uses	16	{name="t", index=86, line=9, column=23, role=Bound, code=Ordinary}
-uses	17	{name="c", index=94, line=9, column=50, role=Bound, code=Ordinary}
-uses	18	{name="clamp01", index=98, line=9, column=62, role=Read, code=Ordinary}
-uses	19	{name="t", index=100, line=9, column=70, role=Read, code=Ordinary}
-uses	20	{name="c", index=104, line=9, column=81, role=Read, code=Ordinary}
-uses	21	{name="c", index=106, line=9, column=85, role=Read, code=Ordinary}
-uses	22	{name="c", index=108, line=9, column=89, role=Read, code=Ordinary}
-uses	23	{name="c", index=111, line=9, column=94, role=Read, code=Ordinary}
-uses	24	{name="c", index=114, line=9, column=99, role=Read, code=Ordinary}
-uses	25	{name="cycle_time", index=126, line=10, column=10, role=Bound, code=Ordinary}
-uses	26	{name="t", index=128, line=10, column=21, role=Bound, code=Ordinary}
-uses	27	{name="every", index=132, line=10, column=32, role=Bound, code=Ordinary}
-uses	28	{name="t", index=140, line=10, column=64, role=Read, code=Ordinary}
-uses	29	{name="every", index=142, line=10, column=68, role=Read, code=Ordinary}
-uses	30	{name="Math", index=144, line=10, column=76, role=Read, code=Ordinary}
-uses	31	{name="floor", index=146, line=10, column=81, role=Field, code=Ordinary}
-uses	32	{name="t", index=148, line=10, column=87, role=Read, code=Ordinary}
-uses	33	{name="every", index=150, line=10, column=91, role=Read, code=Ordinary}
-uses	34	{name="eased_window", index=155, line=15, column=10, role=Bound, code=Ordinary}
-uses	35	{name="into", index=157, line=15, column=23, role=Bound, code=Ordinary}
-uses	36	{name="w", index=161, line=15, column=37, role=Bound, code=Ordinary}
-uses	37	{name="Math", index=169, line=16, column=9, role=Read, code=Ordinary}
-uses	38	{name="min", index=171, line=16, column=14, role=Field, code=Ordinary}
-uses	39	{name="smoothstep", index=173, line=16, column=18, role=Read, code=Ordinary}
-uses	40	{name="into", index=176, line=16, column=30, role=Read, code=Ordinary}
-uses	41	{name="w", index=178, line=16, column=37, role=Read, code=Ordinary}
-uses	42	{name="from", index=180, line=16, column=39, role=Field, code=Ordinary}
-uses	43	{name="w", index=183, line=16, column=47, role=Read, code=Ordinary}
-uses	44	{name="fade_in", index=185, line=16, column=49, role=Field, code=Ordinary}
-uses	45	{name="smoothstep", index=188, line=16, column=59, role=Read, code=Ordinary}
-uses	46	{name="w", index=191, line=16, column=71, role=Read, code=Ordinary}
-uses	47	{name="to", index=193, line=16, column=73, role=Field, code=Ordinary}
-uses	48	{name="into", index=195, line=16, column=78, role=Read, code=Ordinary}
-uses	49	{name="w", index=198, line=16, column=86, role=Read, code=Ordinary}
-uses	50	{name="fade_out", index=200, line=16, column=88, role=Field, code=Ordinary}
+uses	2	{name="math_max", index=32, line=7, column=46, role=Read, code=Ordinary}
+uses	3	{name="math_min", index=36, line=7, column=58, role=Read, code=Ordinary}
+uses	4	{name="t", index=40, line=7, column=70, role=Read, code=Ordinary}
+uses	5	{name="smoothstep", index=46, line=8, column=10, role=Bound, code=Ordinary}
+uses	6	{name="t", index=48, line=8, column=21, role=Bound, code=Ordinary}
+uses	7	{name="c", index=56, line=8, column=48, role=Bound, code=Ordinary}
+uses	8	{name="clamp01", index=60, line=8, column=60, role=Read, code=Ordinary}
+uses	9	{name="t", index=62, line=8, column=68, role=Read, code=Ordinary}
+uses	10	{name="c", index=66, line=8, column=79, role=Read, code=Ordinary}
+uses	11	{name="c", index=68, line=8, column=83, role=Read, code=Ordinary}
+uses	12	{name="c", index=75, line=8, column=96, role=Read, code=Ordinary}
+uses	13	{name="smootherstep", index=80, line=9, column=10, role=Bound, code=Ordinary}
+uses	14	{name="t", index=82, line=9, column=23, role=Bound, code=Ordinary}
+uses	15	{name="c", index=90, line=9, column=50, role=Bound, code=Ordinary}
+uses	16	{name="clamp01", index=94, line=9, column=62, role=Read, code=Ordinary}
+uses	17	{name="t", index=96, line=9, column=70, role=Read, code=Ordinary}
+uses	18	{name="c", index=100, line=9, column=81, role=Read, code=Ordinary}
+uses	19	{name="c", index=102, line=9, column=85, role=Read, code=Ordinary}
+uses	20	{name="c", index=104, line=9, column=89, role=Read, code=Ordinary}
+uses	21	{name="c", index=107, line=9, column=94, role=Read, code=Ordinary}
+uses	22	{name="c", index=110, line=9, column=99, role=Read, code=Ordinary}
+uses	23	{name="cycle_time", index=122, line=10, column=10, role=Bound, code=Ordinary}
+uses	24	{name="t", index=124, line=10, column=21, role=Bound, code=Ordinary}
+uses	25	{name="every", index=128, line=10, column=32, role=Bound, code=Ordinary}
+uses	26	{name="t", index=136, line=10, column=64, role=Read, code=Ordinary}
+uses	27	{name="every", index=138, line=10, column=68, role=Read, code=Ordinary}
+uses	28	{name="math_floor", index=140, line=10, column=76, role=Read, code=Ordinary}
+uses	29	{name="t", index=142, line=10, column=87, role=Read, code=Ordinary}
+uses	30	{name="every", index=144, line=10, column=91, role=Read, code=Ordinary}
+uses	31	{name="eased_window", index=149, line=15, column=10, role=Bound, code=Ordinary}
+uses	32	{name="into", index=151, line=15, column=23, role=Bound, code=Ordinary}
+uses	33	{name="w", index=155, line=15, column=37, role=Bound, code=Ordinary}
+uses	34	{name="math_min", index=163, line=16, column=9, role=Read, code=Ordinary}
+uses	35	{name="smoothstep", index=165, line=16, column=18, role=Read, code=Ordinary}
+uses	36	{name="into", index=168, line=16, column=30, role=Read, code=Ordinary}
+uses	37	{name="w", index=170, line=16, column=37, role=Read, code=Ordinary}
+uses	38	{name="from", index=172, line=16, column=39, role=Field, code=Ordinary}
+uses	39	{name="w", index=175, line=16, column=47, role=Read, code=Ordinary}
+uses	40	{name="fade_in", index=177, line=16, column=49, role=Field, code=Ordinary}
+uses	41	{name="smoothstep", index=180, line=16, column=59, role=Read, code=Ordinary}
+uses	42	{name="w", index=183, line=16, column=71, role=Read, code=Ordinary}
+uses	43	{name="to", index=185, line=16, column=73, role=Field, code=Ordinary}
+uses	44	{name="into", index=187, line=16, column=78, role=Read, code=Ordinary}
+uses	45	{name="w", index=190, line=16, column=86, role=Read, code=Ordinary}
+uses	46	{name="fade_out", index=192, line=16, column=88, role=Field, code=Ordinary}
 constants	2
-constants	0	60
-constants	1	94
+constants	0	56
+constants	1	90
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	5
-bodies	0	{first=31, past=48}
-bodies	1	{first=59, past=82}
-bodies	2	{first=93, past=124}
-bodies	3	{first=139, past=153}
-bodies	4	{first=168, past=204}
+bodies	0	{first=31, past=44}
+bodies	1	{first=55, past=78}
+bodies	2	{first=89, past=120}
+bodies	3	{first=135, past=147}
+bodies	4	{first=162, past=196}
 loop_bodies	0
-sites	4
-sites	0	{index=34, kind=Called("max")}
-sites	1	{index=40, kind=Called("min")}
-sites	2	{index=146, kind=Called("floor")}
-sites	3	{index=171, kind=Called("min")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	5
-functions	0	{name="clamp01", first=31, past=48}
-functions	1	{name="smoothstep", first=59, past=82}
-functions	2	{name="smootherstep", first=93, past=124}
-functions	3	{name="cycle_time", first=139, past=153}
-functions	4	{name="eased_window", first=168, past=204}
+functions	0	{name="clamp01", first=31, past=44}
+functions	1	{name="smoothstep", first=55, past=78}
+functions	2	{name="smootherstep", first=89, past=120}
+functions	3	{name="cycle_time", first=135, past=147}
+functions	4	{name="eased_window", first=162, past=196}
 bodies_typed	5
-bodies_typed	0	{first=31, past=48, typed=true}
-bodies_typed	1	{first=59, past=82, typed=true}
-bodies_typed	2	{first=93, past=124, typed=true}
-bodies_typed	3	{first=139, past=153, typed=true}
-bodies_typed	4	{first=168, past=204, typed=true}
+bodies_typed	0	{first=31, past=44, typed=true}
+bodies_typed	1	{first=55, past=78, typed=true}
+bodies_typed	2	{first=89, past=120, typed=true}
+bodies_typed	3	{first=135, past=147, typed=true}
+bodies_typed	4	{first=162, past=196, typed=true}
 edge_guards	5
 edge_guards	0	{name="clamp01", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=7}]}
 edge_guards	1	{name="smoothstep", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=8}]}
@@ -143,22 +135,22 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	2
-typed_names	0	{index=60, shape=number, text="number"}
-typed_names	1	{index=94, shape=number, text="number"}
+typed_names	0	{index=56, shape=number, text="number"}
+typed_names	1	{index=90, shape=number, text="number"}
 signatures	5
 signatures	0	{site=21, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	1	{site=49, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	2	{site=83, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	3	{site=125, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="every", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
-signatures	4	{site=154, parameters=[{name="into", shape=Typed(number, "number"), rest=false}, {name="w", shape=Typed(Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)]), "Window"), rest=false}], result=Typed(number, "number")}
+signatures	1	{site=45, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	2	{site=79, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	3	{site=121, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="every", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	4	{site=148, parameters=[{name="into", shape=Typed(number, "number"), rest=false}, {name="w", shape=Typed(Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)]), "Window"), rest=false}], result=Typed(number, "number")}
 typed_parameters	7
 typed_parameters	0	{index=24, shape=number}
-typed_parameters	1	{index=52, shape=number}
-typed_parameters	2	{index=86, shape=number}
-typed_parameters	3	{index=128, shape=number}
-typed_parameters	4	{index=132, shape=number}
-typed_parameters	5	{index=157, shape=number}
-typed_parameters	6	{index=161, shape=Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)])}
+typed_parameters	1	{index=48, shape=number}
+typed_parameters	2	{index=82, shape=number}
+typed_parameters	3	{index=124, shape=number}
+typed_parameters	4	{index=128, shape=number}
+typed_parameters	5	{index=151, shape=number}
+typed_parameters	6	{index=155, shape=Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)])}
 typed_fields	0
 tree_cuts	0
 expects	0

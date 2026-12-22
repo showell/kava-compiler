@@ -18,23 +18,22 @@ let math_library_names =
   [ ("sin", "math_sin"); ("cos", "math_cos"); ("tan", "math_tan"); ("atan", "math_atan"); ("atan2", "math_atan2"); ("exp", "math_exp"); ("log", "math_log"); ("pow", "math_pow") ]
 
 let math_held (facts : Bindings_facts.t) =
-  let allowed = Hashtbl.create 16 in
-  List.iter (fun name -> Hashtbl.replace allowed name ()) Builtin_table.math_members;
-  let is_allowed (found : math_use) : bool = match found.reading with Read name -> Hashtbl.mem allowed name | Other -> false in
-  match List.find_opt (fun found -> not (is_allowed found)) facts.math_uses with
-  | None -> Ok ()
-  | Some found -> (
-    let listed = String.concat ", " (Long_lists.map (fun name -> "`" ^ name ^ "`") Builtin_table.math_members) in
+  match facts.math_uses with
+  | [] -> Ok ()
+  | found :: _ -> (
+    let listed = String.concat ", " (Long_lists.map (fun name -> "`" ^ name ^ "`") Builtin_table.math_names) in
+    let respelled = match found.reading with Read name when List.mem (Builtin_table.math_spelling name) Builtin_table.math_names -> Some name | _ -> None in
     let library_name = match found.reading with Read name -> List.assoc_opt name math_library_names | Other -> None in
-    match (found.reading, library_name) with
-    | Read name, Some library_name ->
+    match (found.reading, library_name, respelled) with
+    | _, _, Some name -> refused Math found.position (Builtin_spellings.respelled_text ("Math." ^ name) (Builtin_table.math_spelling name))
+    | Read name, Some library_name, None ->
       let power_note = if name = "pow" then " (`**` is the integer power)" else "" in
       refused Math found.position
         (Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do" name library_name power_note)
     | _ ->
-      let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't one of kava's `Math` members" name | Other -> "`Math` is read only as a member, `Math.<name>`" in
+      let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't in kava" name | Other -> "`Math` isn't in kava" in
       refused Math found.position
-        (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what listed))
+        (Printf.sprintf "math: %s, whose math builtins are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what listed))
 
 let own_calls (facts : Bindings_facts.t) =
   List.filter_map

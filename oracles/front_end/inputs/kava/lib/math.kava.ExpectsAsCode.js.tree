@@ -286,2371 +286,2356 @@ a	122	2	Local	0	2
 a	122	3	42	3
 a	121	2	Set
 n	121	3	Call
-n	123	1	Member
-n	124	1	Name
-a	125	1	Math
-a	125	2	Global	1
-a	125	3	42	7
-a	124	2	floor
-a	124	3	42	11
+n	123	1	Name
+a	124	1	math_floor
+a	124	2	Global	20
+a	124	3	42	7
 n	123	2	Single
-n	126	1	Binary
-a	127	1	Divide
-n	127	2	Name
-a	128	1	n
-a	128	2	Local	0	2
-a	128	3	42	18
-n	127	3	Number
-a	129	1	4000000000000000
-a	129	2	Integer
-a	127	4	42	20
+n	125	1	Binary
+a	126	1	Divide
+n	126	2	Name
+a	127	1	n
+a	127	2	Local	0	2
+a	127	3	42	18
+n	126	3	Number
+a	128	1	4000000000000000
+a	128	2	Integer
+a	126	4	42	20
 a	123	3	42	17
 a	121	4	42	3
 n	100	scoping	Unscoped
 a	100	capture	CapturesNothing
 a	95	order	TestFirst
 n	57	statements	Return
-n	131	1	Name
-a	132	1	out
-a	132	2	Local	0	3
-a	132	3	44	9
+n	130	1	Name
+a	131	1	out
+a	131	2	Local	0	3
+a	131	3	44	9
 a	57	capture	CapturesNothing
 a	57	form	Ordinary
 a	57	at	31	1
 a	56	2	Local	0	9
 n	1	statements	FunctionDeclaration
-n	133	1	FunctionDefinition
-a	134	name	math_exp
-a	134	parameters	x
-n	134	binding	Plain
-a	134	names	x
-a	134	names	k
-a	134	names	r
-a	134	names	term
-a	134	names	sum
-a	134	names	i
-n	134	statements	If
-n	136	1	Binary
-a	137	1	StrictNotEqual
-n	137	2	Name
+n	132	1	FunctionDefinition
+a	133	name	math_exp
+a	133	parameters	x
+n	133	binding	Plain
+a	133	names	x
+a	133	names	k
+a	133	names	r
+a	133	names	term
+a	133	names	sum
+a	133	names	i
+n	133	statements	If
+n	135	1	Binary
+a	136	1	StrictNotEqual
+n	136	2	Name
+a	137	1	x
+a	137	2	Local	0	0
+a	137	3	49	6
+n	136	3	Name
 a	138	1	x
 a	138	2	Local	0	0
-a	138	3	49	6
-n	137	3	Name
-a	139	1	x
-a	139	2	Local	0	0
-a	139	3	49	12
-a	137	4	49	8
-n	136	2	Return
-n	140	1	Name
-a	141	1	x
-a	141	2	Local	0	0
-a	141	3	49	22
-n	136	3	Empty
-n	134	statements	If
-n	143	1	Binary
-a	144	1	Greater
-n	144	2	Name
-a	145	1	x
-a	145	2	Local	0	0
-a	145	3	50	6
-n	144	3	Number
-a	146	1	40862e3d70a3d70a
-a	146	2	Decimal
-a	144	4	50	8
-n	143	2	Return
-n	147	1	Name
-a	148	1	Infinity
-a	148	2	Global	7
-a	148	3	50	25
-n	143	3	Empty
-n	134	statements	If
-n	150	1	Binary
-a	151	1	Less
-n	151	2	Name
-a	152	1	x
-a	152	2	Local	0	0
-a	152	3	51	6
-n	151	3	Unary
-a	153	1	Negate
-n	153	2	Number
-a	154	1	408749999999999a
-a	154	2	Decimal
-a	153	3	51	10
-a	151	4	51	8
-n	150	2	Return
-n	155	1	Number
-a	156	1	0000000000000000
-a	156	2	Integer
-n	150	3	Empty
-n	134	statements	Declare
-a	158	1	Const
-n	158	2	Declarator
-n	159	pattern	Leaf
-n	160	1	ToName
-a	161	1	k
-a	161	2	Local	0	1
-a	161	3	52	8
-n	159	init	Initialized
-n	162	1	Call
-n	163	1	Member
-n	164	1	Name
-a	165	1	Math
-a	165	2	Global	1
-a	165	3	52	20
-a	164	2	round
-a	164	3	52	24
-n	163	2	Single
-n	166	1	Binary
-a	167	1	Divide
-n	167	2	Name
-a	168	1	x
-a	168	2	Local	0	0
-a	168	3	52	31
-n	167	3	Name
-a	169	1	MATH_LN2
-a	169	2	Local	1	2
-a	169	3	52	35
-a	167	4	52	33
-a	163	3	52	30
-a	159	at	52	8
-n	134	statements	Declare
-a	170	1	Const
-n	170	2	Declarator
-n	171	pattern	Leaf
-n	172	1	ToName
-a	173	1	r
-a	173	2	Local	0	2
-a	173	3	53	8
-n	171	init	Initialized
-n	174	1	Binary
-a	175	1	Subtract
-n	175	2	Binary
-a	176	1	Subtract
+a	138	3	49	12
+a	136	4	49	8
+n	135	2	Return
+n	139	1	Name
+a	140	1	x
+a	140	2	Local	0	0
+a	140	3	49	22
+n	135	3	Empty
+n	133	statements	If
+n	142	1	Binary
+a	143	1	Greater
+n	143	2	Name
+a	144	1	x
+a	144	2	Local	0	0
+a	144	3	50	6
+n	143	3	Number
+a	145	1	40862e3d70a3d70a
+a	145	2	Decimal
+a	143	4	50	8
+n	142	2	Return
+n	146	1	Name
+a	147	1	Infinity
+a	147	2	Global	7
+a	147	3	50	25
+n	142	3	Empty
+n	133	statements	If
+n	149	1	Binary
+a	150	1	Less
+n	150	2	Name
+a	151	1	x
+a	151	2	Local	0	0
+a	151	3	51	6
+n	150	3	Unary
+a	152	1	Negate
+n	152	2	Number
+a	153	1	408749999999999a
+a	153	2	Decimal
+a	152	3	51	10
+a	150	4	51	8
+n	149	2	Return
+n	154	1	Number
+a	155	1	0000000000000000
+a	155	2	Integer
+n	149	3	Empty
+n	133	statements	Declare
+a	157	1	Const
+n	157	2	Declarator
+n	158	pattern	Leaf
+n	159	1	ToName
+a	160	1	k
+a	160	2	Local	0	1
+a	160	3	52	8
+n	158	init	Initialized
+n	161	1	Call
+n	162	1	Name
+a	163	1	math_round
+a	163	2	Global	22
+a	163	3	52	20
+n	162	2	Single
+n	164	1	Binary
+a	165	1	Divide
+n	165	2	Name
+a	166	1	x
+a	166	2	Local	0	0
+a	166	3	52	31
+n	165	3	Name
+a	167	1	MATH_LN2
+a	167	2	Local	1	2
+a	167	3	52	35
+a	165	4	52	33
+a	162	3	52	30
+a	158	at	52	8
+n	133	statements	Declare
+a	168	1	Const
+n	168	2	Declarator
+n	169	pattern	Leaf
+n	170	1	ToName
+a	171	1	r
+a	171	2	Local	0	2
+a	171	3	53	8
+n	169	init	Initialized
+n	172	1	Binary
+a	173	1	Subtract
+n	173	2	Binary
+a	174	1	Subtract
+n	174	2	Name
+a	175	1	x
+a	175	2	Local	0	0
+a	175	3	53	21
+n	174	3	Binary
+a	176	1	Multiply
 n	176	2	Name
-a	177	1	x
-a	177	2	Local	0	0
-a	177	3	53	21
-n	176	3	Binary
-a	178	1	Multiply
-n	178	2	Name
-a	179	1	k
-a	179	2	Local	0	1
-a	179	3	53	25
-n	178	3	Name
-a	180	1	MATH_LN2_HI
-a	180	2	Local	1	0
-a	180	3	53	29
-a	178	4	53	27
-a	176	4	53	23
-n	175	3	Binary
-a	181	1	Multiply
-n	181	2	Name
-a	182	1	k
-a	182	2	Local	0	1
-a	182	3	53	44
-n	181	3	Name
-a	183	1	MATH_LN2_LO
-a	183	2	Local	1	1
-a	183	3	53	48
-a	181	4	53	46
-a	175	4	53	42
-a	171	at	53	8
-n	134	statements	Declare
-a	184	1	Let
-n	184	2	Declarator
-n	185	pattern	Leaf
-n	186	1	ToName
-a	187	1	term
-a	187	2	Local	0	3
-a	187	3	54	6
-n	185	init	Initialized
-n	188	1	Number
-a	189	1	3ff0000000000000
-a	189	2	Integer
-a	185	at	54	6
-n	134	statements	Declare
-a	190	1	Let
-n	190	2	Declarator
-n	191	pattern	Leaf
-n	192	1	ToName
-a	193	1	sum
-a	193	2	Local	0	4
-a	193	3	55	6
-n	191	init	Initialized
-n	194	1	Number
-a	195	1	3ff0000000000000
-a	195	2	Integer
-a	191	at	55	6
-n	134	statements	Declare
-a	196	1	Let
-n	196	2	Declarator
-n	197	pattern	Leaf
-n	198	1	ToName
-a	199	1	i
-a	199	2	Local	0	5
-a	199	3	56	6
-n	197	init	Initialized
-n	200	1	Number
-a	201	1	3ff0000000000000
-a	201	2	Integer
-a	197	at	56	6
-n	134	statements	While
-n	202	1	WhileLoop
-n	203	test	Binary
-a	204	1	LessOrEqual
-n	204	2	Name
-a	205	1	i
-a	205	2	Local	0	5
-a	205	3	57	9
-n	204	3	Number
-a	206	1	402a000000000000
-a	206	2	Integer
-a	204	4	57	11
-n	203	body	BlockStatement
-n	207	1	Block
-n	208	statements	Expression
-n	209	1	Assign
-n	210	1	ToName
-a	211	1	term
-a	211	2	Local	0	3
-a	211	3	58	3
-a	210	2	Set
-n	210	3	Binary
-a	212	1	Divide
-n	212	2	Binary
-a	213	1	Multiply
-n	213	2	Name
-a	214	1	term
-a	214	2	Local	0	3
-a	214	3	58	10
-n	213	3	Name
-a	215	1	r
-a	215	2	Local	0	2
-a	215	3	58	17
-a	213	4	58	15
-n	212	3	Name
-a	216	1	i
-a	216	2	Local	0	5
-a	216	3	58	21
-a	212	4	58	19
-a	210	4	58	3
-n	208	statements	Expression
-n	217	1	Assign
-n	218	1	ToName
+a	177	1	k
+a	177	2	Local	0	1
+a	177	3	53	25
+n	176	3	Name
+a	178	1	MATH_LN2_HI
+a	178	2	Local	1	0
+a	178	3	53	29
+a	176	4	53	27
+a	174	4	53	23
+n	173	3	Binary
+a	179	1	Multiply
+n	179	2	Name
+a	180	1	k
+a	180	2	Local	0	1
+a	180	3	53	44
+n	179	3	Name
+a	181	1	MATH_LN2_LO
+a	181	2	Local	1	1
+a	181	3	53	48
+a	179	4	53	46
+a	173	4	53	42
+a	169	at	53	8
+n	133	statements	Declare
+a	182	1	Let
+n	182	2	Declarator
+n	183	pattern	Leaf
+n	184	1	ToName
+a	185	1	term
+a	185	2	Local	0	3
+a	185	3	54	6
+n	183	init	Initialized
+n	186	1	Number
+a	187	1	3ff0000000000000
+a	187	2	Integer
+a	183	at	54	6
+n	133	statements	Declare
+a	188	1	Let
+n	188	2	Declarator
+n	189	pattern	Leaf
+n	190	1	ToName
+a	191	1	sum
+a	191	2	Local	0	4
+a	191	3	55	6
+n	189	init	Initialized
+n	192	1	Number
+a	193	1	3ff0000000000000
+a	193	2	Integer
+a	189	at	55	6
+n	133	statements	Declare
+a	194	1	Let
+n	194	2	Declarator
+n	195	pattern	Leaf
+n	196	1	ToName
+a	197	1	i
+a	197	2	Local	0	5
+a	197	3	56	6
+n	195	init	Initialized
+n	198	1	Number
+a	199	1	3ff0000000000000
+a	199	2	Integer
+a	195	at	56	6
+n	133	statements	While
+n	200	1	WhileLoop
+n	201	test	Binary
+a	202	1	LessOrEqual
+n	202	2	Name
+a	203	1	i
+a	203	2	Local	0	5
+a	203	3	57	9
+n	202	3	Number
+a	204	1	402a000000000000
+a	204	2	Integer
+a	202	4	57	11
+n	201	body	BlockStatement
+n	205	1	Block
+n	206	statements	Expression
+n	207	1	Assign
+n	208	1	ToName
+a	209	1	term
+a	209	2	Local	0	3
+a	209	3	58	3
+a	208	2	Set
+n	208	3	Binary
+a	210	1	Divide
+n	210	2	Binary
+a	211	1	Multiply
+n	211	2	Name
+a	212	1	term
+a	212	2	Local	0	3
+a	212	3	58	10
+n	211	3	Name
+a	213	1	r
+a	213	2	Local	0	2
+a	213	3	58	17
+a	211	4	58	15
+n	210	3	Name
+a	214	1	i
+a	214	2	Local	0	5
+a	214	3	58	21
+a	210	4	58	19
+a	208	4	58	3
+n	206	statements	Expression
+n	215	1	Assign
+n	216	1	ToName
+a	217	1	sum
+a	217	2	Local	0	4
+a	217	3	59	3
+a	216	2	Set
+n	216	3	Binary
+a	218	1	Add
+n	218	2	Name
 a	219	1	sum
 a	219	2	Local	0	4
-a	219	3	59	3
-a	218	2	Set
-n	218	3	Binary
-a	220	1	Add
-n	220	2	Name
-a	221	1	sum
-a	221	2	Local	0	4
-a	221	3	59	9
-n	220	3	Name
-a	222	1	term
-a	222	2	Local	0	3
-a	222	3	59	15
-a	220	4	59	13
-a	218	4	59	3
-n	208	statements	Expression
-n	223	1	Assign
-n	224	1	ToName
+a	219	3	59	9
+n	218	3	Name
+a	220	1	term
+a	220	2	Local	0	3
+a	220	3	59	15
+a	218	4	59	13
+a	216	4	59	3
+n	206	statements	Expression
+n	221	1	Assign
+n	222	1	ToName
+a	223	1	i
+a	223	2	Local	0	5
+a	223	3	60	3
+a	222	2	Set
+n	222	3	Binary
+a	224	1	Add
+n	224	2	Name
 a	225	1	i
 a	225	2	Local	0	5
-a	225	3	60	3
-a	224	2	Set
-n	224	3	Binary
-a	226	1	Add
-n	226	2	Name
-a	227	1	i
-a	227	2	Local	0	5
-a	227	3	60	7
-n	226	3	Number
-a	228	1	3ff0000000000000
-a	228	2	Integer
-a	226	4	60	9
-a	224	4	60	3
-n	208	scoping	Unscoped
-a	208	capture	CapturesNothing
-a	203	order	TestFirst
-n	134	statements	Return
-n	230	1	Binary
-a	231	1	Multiply
-n	231	2	Name
-a	232	1	sum
-a	232	2	Local	0	4
-a	232	3	62	9
-n	231	3	Call
+a	225	3	60	7
+n	224	3	Number
+a	226	1	3ff0000000000000
+a	226	2	Integer
+a	224	4	60	9
+a	222	4	60	3
+n	206	scoping	Unscoped
+a	206	capture	CapturesNothing
+a	201	order	TestFirst
+n	133	statements	Return
+n	228	1	Binary
+a	229	1	Multiply
+n	229	2	Name
+a	230	1	sum
+a	230	2	Local	0	4
+a	230	3	62	9
+n	229	3	Call
+n	231	1	Name
+a	232	1	math_two_to
+a	232	2	Local	1	9
+a	232	3	62	15
+n	231	2	Single
 n	233	1	Name
-a	234	1	math_two_to
-a	234	2	Local	1	9
-a	234	3	62	15
-n	233	2	Single
-n	235	1	Name
-a	236	1	k
-a	236	2	Local	0	1
-a	236	3	62	27
-a	233	3	62	26
-a	231	4	62	13
-a	134	capture	CapturesNothing
-a	134	form	Ordinary
-a	134	at	48	1
-a	133	2	Local	0	10
+a	234	1	k
+a	234	2	Local	0	1
+a	234	3	62	27
+a	231	3	62	26
+a	229	4	62	13
+a	133	capture	CapturesNothing
+a	133	form	Ordinary
+a	133	at	48	1
+a	132	2	Local	0	10
 n	1	statements	FunctionDeclaration
-n	237	1	FunctionDefinition
-a	238	name	math_log
-a	238	parameters	x
-n	238	binding	Plain
-a	238	names	x
-a	238	names	m
-a	238	names	e
-a	238	names	s
-a	238	names	s2
-a	238	names	power
-a	238	names	sum
-a	238	names	n
-n	238	statements	If
-n	240	1	Binary
-a	241	1	StrictNotEqual
-n	241	2	Name
-a	242	1	x
-a	242	2	Local	0	0
-a	242	3	68	6
-n	241	3	Name
+n	235	1	FunctionDefinition
+a	236	name	math_log
+a	236	parameters	x
+n	236	binding	Plain
+a	236	names	x
+a	236	names	m
+a	236	names	e
+a	236	names	s
+a	236	names	s2
+a	236	names	power
+a	236	names	sum
+a	236	names	n
+n	236	statements	If
+n	238	1	Binary
+a	239	1	StrictNotEqual
+n	239	2	Name
+a	240	1	x
+a	240	2	Local	0	0
+a	240	3	68	6
+n	239	3	Name
+a	241	1	x
+a	241	2	Local	0	0
+a	241	3	68	12
+a	239	4	68	8
+n	238	2	Return
+n	242	1	Name
 a	243	1	x
 a	243	2	Local	0	0
-a	243	3	68	12
-a	241	4	68	8
-n	240	2	Return
-n	244	1	Name
-a	245	1	x
-a	245	2	Local	0	0
-a	245	3	68	22
-n	240	3	Empty
-n	238	statements	If
-n	247	1	Binary
-a	248	1	Less
-n	248	2	Name
-a	249	1	x
-a	249	2	Local	0	0
-a	249	3	69	6
-n	248	3	Number
-a	250	1	0000000000000000
-a	250	2	Integer
-a	248	4	69	8
-n	247	2	Return
-n	251	1	Name
-a	252	1	NaN
-a	252	2	Global	6
-a	252	3	69	20
-n	247	3	Empty
-n	238	statements	If
-n	254	1	Binary
-a	255	1	StrictEqual
-n	255	2	Name
-a	256	1	x
-a	256	2	Local	0	0
-a	256	3	70	6
-n	255	3	Number
-a	257	1	0000000000000000
-a	257	2	Integer
-a	255	4	70	8
-n	254	2	Return
-n	258	1	Unary
-a	259	1	Negate
-n	259	2	Name
-a	260	1	Infinity
-a	260	2	Global	7
-a	260	3	70	23
-a	259	3	70	22
-n	254	3	Empty
-n	238	statements	If
-n	262	1	Binary
-a	263	1	StrictEqual
-n	263	2	Name
-a	264	1	x
-a	264	2	Local	0	0
-a	264	3	71	6
-n	263	3	Name
+a	243	3	68	22
+n	238	3	Empty
+n	236	statements	If
+n	245	1	Binary
+a	246	1	Less
+n	246	2	Name
+a	247	1	x
+a	247	2	Local	0	0
+a	247	3	69	6
+n	246	3	Number
+a	248	1	0000000000000000
+a	248	2	Integer
+a	246	4	69	8
+n	245	2	Return
+n	249	1	Name
+a	250	1	NaN
+a	250	2	Global	6
+a	250	3	69	20
+n	245	3	Empty
+n	236	statements	If
+n	252	1	Binary
+a	253	1	StrictEqual
+n	253	2	Name
+a	254	1	x
+a	254	2	Local	0	0
+a	254	3	70	6
+n	253	3	Number
+a	255	1	0000000000000000
+a	255	2	Integer
+a	253	4	70	8
+n	252	2	Return
+n	256	1	Unary
+a	257	1	Negate
+n	257	2	Name
+a	258	1	Infinity
+a	258	2	Global	7
+a	258	3	70	23
+a	257	3	70	22
+n	252	3	Empty
+n	236	statements	If
+n	260	1	Binary
+a	261	1	StrictEqual
+n	261	2	Name
+a	262	1	x
+a	262	2	Local	0	0
+a	262	3	71	6
+n	261	3	Name
+a	263	1	Infinity
+a	263	2	Global	7
+a	263	3	71	12
+a	261	4	71	8
+n	260	2	Return
+n	264	1	Name
 a	265	1	Infinity
 a	265	2	Global	7
-a	265	3	71	12
-a	263	4	71	8
-n	262	2	Return
-n	266	1	Name
-a	267	1	Infinity
-a	267	2	Global	7
-a	267	3	71	29
-n	262	3	Empty
-n	238	statements	Declare
-a	269	1	Let
-n	269	2	Declarator
-n	270	pattern	Leaf
-n	271	1	ToName
-a	272	1	m
-a	272	2	Local	0	1
-a	272	3	72	6
-n	270	init	Initialized
-n	273	1	Name
-a	274	1	x
-a	274	2	Local	0	0
-a	274	3	72	18
-a	270	at	72	6
-n	238	statements	Declare
-a	275	1	Let
-n	275	2	Declarator
-n	276	pattern	Leaf
-n	277	1	ToName
-a	278	1	e
-a	278	2	Local	0	2
-a	278	3	73	6
-n	276	init	Initialized
-n	279	1	Number
-a	280	1	0000000000000000
-a	280	2	Integer
-a	276	at	73	6
-n	238	statements	While
-n	281	1	WhileLoop
-n	282	test	Binary
-a	283	1	GreaterOrEqual
-n	283	2	Name
-a	284	1	m
-a	284	2	Local	0	1
-a	284	3	74	9
-n	283	3	Number
-a	285	1	41f0000000000000
-a	285	2	Integer
-a	283	4	74	11
-n	282	body	BlockStatement
-n	286	1	Block
-n	287	statements	Expression
-n	288	1	Assign
-n	289	1	ToName
+a	265	3	71	29
+n	260	3	Empty
+n	236	statements	Declare
+a	267	1	Let
+n	267	2	Declarator
+n	268	pattern	Leaf
+n	269	1	ToName
+a	270	1	m
+a	270	2	Local	0	1
+a	270	3	72	6
+n	268	init	Initialized
+n	271	1	Name
+a	272	1	x
+a	272	2	Local	0	0
+a	272	3	72	18
+a	268	at	72	6
+n	236	statements	Declare
+a	273	1	Let
+n	273	2	Declarator
+n	274	pattern	Leaf
+n	275	1	ToName
+a	276	1	e
+a	276	2	Local	0	2
+a	276	3	73	6
+n	274	init	Initialized
+n	277	1	Number
+a	278	1	0000000000000000
+a	278	2	Integer
+a	274	at	73	6
+n	236	statements	While
+n	279	1	WhileLoop
+n	280	test	Binary
+a	281	1	GreaterOrEqual
+n	281	2	Name
+a	282	1	m
+a	282	2	Local	0	1
+a	282	3	74	9
+n	281	3	Number
+a	283	1	41f0000000000000
+a	283	2	Integer
+a	281	4	74	11
+n	280	body	BlockStatement
+n	284	1	Block
+n	285	statements	Expression
+n	286	1	Assign
+n	287	1	ToName
+a	288	1	m
+a	288	2	Local	0	1
+a	288	3	75	3
+a	287	2	Set
+n	287	3	Binary
+a	289	1	Divide
+n	289	2	Name
 a	290	1	m
 a	290	2	Local	0	1
-a	290	3	75	3
-a	289	2	Set
-n	289	3	Binary
-a	291	1	Divide
-n	291	2	Name
-a	292	1	m
-a	292	2	Local	0	1
-a	292	3	75	7
-n	291	3	Number
-a	293	1	41f0000000000000
-a	293	2	Integer
-a	291	4	75	9
-a	289	4	75	3
-n	287	statements	Expression
-n	294	1	Assign
-n	295	1	ToName
+a	290	3	75	7
+n	289	3	Number
+a	291	1	41f0000000000000
+a	291	2	Integer
+a	289	4	75	9
+a	287	4	75	3
+n	285	statements	Expression
+n	292	1	Assign
+n	293	1	ToName
+a	294	1	e
+a	294	2	Local	0	2
+a	294	3	76	3
+a	293	2	Set
+n	293	3	Binary
+a	295	1	Add
+n	295	2	Name
 a	296	1	e
 a	296	2	Local	0	2
-a	296	3	76	3
-a	295	2	Set
-n	295	3	Binary
-a	297	1	Add
-n	297	2	Name
-a	298	1	e
-a	298	2	Local	0	2
-a	298	3	76	7
-n	297	3	Number
-a	299	1	4040000000000000
-a	299	2	Integer
-a	297	4	76	9
-a	295	4	76	3
-n	287	scoping	Unscoped
-a	287	capture	CapturesNothing
-a	282	order	TestFirst
-n	238	statements	While
-n	301	1	WhileLoop
-n	302	test	Binary
-a	303	1	Less
-n	303	2	Name
-a	304	1	m
-a	304	2	Local	0	1
-a	304	3	78	9
-n	303	3	Number
-a	305	1	3df0000000000000
-a	305	2	Decimal
-a	303	4	78	11
-n	302	body	BlockStatement
-n	306	1	Block
-n	307	statements	Expression
-n	308	1	Assign
-n	309	1	ToName
+a	296	3	76	7
+n	295	3	Number
+a	297	1	4040000000000000
+a	297	2	Integer
+a	295	4	76	9
+a	293	4	76	3
+n	285	scoping	Unscoped
+a	285	capture	CapturesNothing
+a	280	order	TestFirst
+n	236	statements	While
+n	299	1	WhileLoop
+n	300	test	Binary
+a	301	1	Less
+n	301	2	Name
+a	302	1	m
+a	302	2	Local	0	1
+a	302	3	78	9
+n	301	3	Number
+a	303	1	3df0000000000000
+a	303	2	Decimal
+a	301	4	78	11
+n	300	body	BlockStatement
+n	304	1	Block
+n	305	statements	Expression
+n	306	1	Assign
+n	307	1	ToName
+a	308	1	m
+a	308	2	Local	0	1
+a	308	3	79	3
+a	307	2	Set
+n	307	3	Binary
+a	309	1	Multiply
+n	309	2	Name
 a	310	1	m
 a	310	2	Local	0	1
-a	310	3	79	3
-a	309	2	Set
-n	309	3	Binary
-a	311	1	Multiply
-n	311	2	Name
-a	312	1	m
-a	312	2	Local	0	1
-a	312	3	79	7
-n	311	3	Number
-a	313	1	41f0000000000000
-a	313	2	Integer
-a	311	4	79	9
-a	309	4	79	3
-n	307	statements	Expression
-n	314	1	Assign
-n	315	1	ToName
+a	310	3	79	7
+n	309	3	Number
+a	311	1	41f0000000000000
+a	311	2	Integer
+a	309	4	79	9
+a	307	4	79	3
+n	305	statements	Expression
+n	312	1	Assign
+n	313	1	ToName
+a	314	1	e
+a	314	2	Local	0	2
+a	314	3	80	3
+a	313	2	Set
+n	313	3	Binary
+a	315	1	Subtract
+n	315	2	Name
 a	316	1	e
 a	316	2	Local	0	2
-a	316	3	80	3
-a	315	2	Set
-n	315	3	Binary
-a	317	1	Subtract
-n	317	2	Name
-a	318	1	e
-a	318	2	Local	0	2
-a	318	3	80	7
-n	317	3	Number
-a	319	1	4040000000000000
-a	319	2	Integer
-a	317	4	80	9
-a	315	4	80	3
-n	307	scoping	Unscoped
-a	307	capture	CapturesNothing
-a	302	order	TestFirst
-n	238	statements	While
-n	321	1	WhileLoop
-n	322	test	Binary
-a	323	1	GreaterOrEqual
-n	323	2	Name
-a	324	1	m
-a	324	2	Local	0	1
-a	324	3	82	9
-n	323	3	Number
-a	325	1	3ff6a09e667f3bcd
-a	325	2	Decimal
-a	323	4	82	11
-n	322	body	BlockStatement
-n	326	1	Block
-n	327	statements	Expression
-n	328	1	Assign
-n	329	1	ToName
+a	316	3	80	7
+n	315	3	Number
+a	317	1	4040000000000000
+a	317	2	Integer
+a	315	4	80	9
+a	313	4	80	3
+n	305	scoping	Unscoped
+a	305	capture	CapturesNothing
+a	300	order	TestFirst
+n	236	statements	While
+n	319	1	WhileLoop
+n	320	test	Binary
+a	321	1	GreaterOrEqual
+n	321	2	Name
+a	322	1	m
+a	322	2	Local	0	1
+a	322	3	82	9
+n	321	3	Number
+a	323	1	3ff6a09e667f3bcd
+a	323	2	Decimal
+a	321	4	82	11
+n	320	body	BlockStatement
+n	324	1	Block
+n	325	statements	Expression
+n	326	1	Assign
+n	327	1	ToName
+a	328	1	m
+a	328	2	Local	0	1
+a	328	3	83	3
+a	327	2	Set
+n	327	3	Binary
+a	329	1	Divide
+n	329	2	Name
 a	330	1	m
 a	330	2	Local	0	1
-a	330	3	83	3
-a	329	2	Set
-n	329	3	Binary
-a	331	1	Divide
-n	331	2	Name
-a	332	1	m
-a	332	2	Local	0	1
-a	332	3	83	7
-n	331	3	Number
-a	333	1	4000000000000000
-a	333	2	Integer
-a	331	4	83	9
-a	329	4	83	3
-n	327	statements	Expression
-n	334	1	Assign
-n	335	1	ToName
+a	330	3	83	7
+n	329	3	Number
+a	331	1	4000000000000000
+a	331	2	Integer
+a	329	4	83	9
+a	327	4	83	3
+n	325	statements	Expression
+n	332	1	Assign
+n	333	1	ToName
+a	334	1	e
+a	334	2	Local	0	2
+a	334	3	84	3
+a	333	2	Set
+n	333	3	Binary
+a	335	1	Add
+n	335	2	Name
 a	336	1	e
 a	336	2	Local	0	2
-a	336	3	84	3
-a	335	2	Set
-n	335	3	Binary
-a	337	1	Add
-n	337	2	Name
-a	338	1	e
-a	338	2	Local	0	2
-a	338	3	84	7
-n	337	3	Number
-a	339	1	3ff0000000000000
-a	339	2	Integer
-a	337	4	84	9
-a	335	4	84	3
-n	327	scoping	Unscoped
-a	327	capture	CapturesNothing
-a	322	order	TestFirst
-n	238	statements	While
-n	341	1	WhileLoop
-n	342	test	Binary
-a	343	1	Less
-n	343	2	Name
-a	344	1	m
-a	344	2	Local	0	1
-a	344	3	86	9
-n	343	3	Number
-a	345	1	3fe6a09e667f3bcd
-a	345	2	Decimal
-a	343	4	86	11
-n	342	body	BlockStatement
-n	346	1	Block
-n	347	statements	Expression
-n	348	1	Assign
-n	349	1	ToName
+a	336	3	84	7
+n	335	3	Number
+a	337	1	3ff0000000000000
+a	337	2	Integer
+a	335	4	84	9
+a	333	4	84	3
+n	325	scoping	Unscoped
+a	325	capture	CapturesNothing
+a	320	order	TestFirst
+n	236	statements	While
+n	339	1	WhileLoop
+n	340	test	Binary
+a	341	1	Less
+n	341	2	Name
+a	342	1	m
+a	342	2	Local	0	1
+a	342	3	86	9
+n	341	3	Number
+a	343	1	3fe6a09e667f3bcd
+a	343	2	Decimal
+a	341	4	86	11
+n	340	body	BlockStatement
+n	344	1	Block
+n	345	statements	Expression
+n	346	1	Assign
+n	347	1	ToName
+a	348	1	m
+a	348	2	Local	0	1
+a	348	3	87	3
+a	347	2	Set
+n	347	3	Binary
+a	349	1	Multiply
+n	349	2	Name
 a	350	1	m
 a	350	2	Local	0	1
-a	350	3	87	3
-a	349	2	Set
-n	349	3	Binary
-a	351	1	Multiply
-n	351	2	Name
-a	352	1	m
-a	352	2	Local	0	1
-a	352	3	87	7
-n	351	3	Number
-a	353	1	4000000000000000
-a	353	2	Integer
-a	351	4	87	9
-a	349	4	87	3
-n	347	statements	Expression
-n	354	1	Assign
-n	355	1	ToName
+a	350	3	87	7
+n	349	3	Number
+a	351	1	4000000000000000
+a	351	2	Integer
+a	349	4	87	9
+a	347	4	87	3
+n	345	statements	Expression
+n	352	1	Assign
+n	353	1	ToName
+a	354	1	e
+a	354	2	Local	0	2
+a	354	3	88	3
+a	353	2	Set
+n	353	3	Binary
+a	355	1	Subtract
+n	355	2	Name
 a	356	1	e
 a	356	2	Local	0	2
-a	356	3	88	3
-a	355	2	Set
-n	355	3	Binary
-a	357	1	Subtract
-n	357	2	Name
-a	358	1	e
-a	358	2	Local	0	2
-a	358	3	88	7
-n	357	3	Number
-a	359	1	3ff0000000000000
-a	359	2	Integer
-a	357	4	88	9
-a	355	4	88	3
-n	347	scoping	Unscoped
-a	347	capture	CapturesNothing
-a	342	order	TestFirst
-n	238	statements	Declare
-a	361	1	Const
-n	361	2	Declarator
-n	362	pattern	Leaf
-n	363	1	ToName
-a	364	1	s
-a	364	2	Local	0	3
-a	364	3	90	8
-n	362	init	Initialized
-n	365	1	Binary
-a	366	1	Divide
-n	366	2	Binary
-a	367	1	Subtract
-n	367	2	Name
-a	368	1	m
-a	368	2	Local	0	1
-a	368	3	90	21
-n	367	3	Number
-a	369	1	3ff0000000000000
-a	369	2	Integer
-a	367	4	90	23
-n	366	3	Binary
-a	370	1	Add
-n	370	2	Name
-a	371	1	m
-a	371	2	Local	0	1
-a	371	3	90	31
-n	370	3	Number
-a	372	1	3ff0000000000000
-a	372	2	Integer
-a	370	4	90	33
-a	366	4	90	28
-a	362	at	90	8
-n	238	statements	Declare
-a	373	1	Const
-n	373	2	Declarator
-n	374	pattern	Leaf
-n	375	1	ToName
-a	376	1	s2
-a	376	2	Local	0	4
-a	376	3	91	8
-n	374	init	Initialized
-n	377	1	Binary
-a	378	1	Multiply
-n	378	2	Name
-a	379	1	s
-a	379	2	Local	0	3
-a	379	3	91	21
-n	378	3	Name
-a	380	1	s
-a	380	2	Local	0	3
-a	380	3	91	25
-a	378	4	91	23
-a	374	at	91	8
-n	238	statements	Declare
-a	381	1	Let
-n	381	2	Declarator
-n	382	pattern	Leaf
-n	383	1	ToName
-a	384	1	power
-a	384	2	Local	0	5
-a	384	3	92	6
-n	382	init	Initialized
-n	385	1	Name
-a	386	1	s
-a	386	2	Local	0	3
-a	386	3	92	22
-a	382	at	92	6
-n	238	statements	Declare
-a	387	1	Let
-n	387	2	Declarator
-n	388	pattern	Leaf
-n	389	1	ToName
-a	390	1	sum
-a	390	2	Local	0	6
-a	390	3	93	6
-n	388	init	Initialized
-n	391	1	Name
-a	392	1	s
-a	392	2	Local	0	3
-a	392	3	93	20
-a	388	at	93	6
-n	238	statements	Declare
-a	393	1	Let
-n	393	2	Declarator
-n	394	pattern	Leaf
-n	395	1	ToName
-a	396	1	n
-a	396	2	Local	0	7
-a	396	3	94	6
-n	394	init	Initialized
-n	397	1	Number
-a	398	1	4008000000000000
-a	398	2	Integer
-a	394	at	94	6
-n	238	statements	While
-n	399	1	WhileLoop
-n	400	test	Binary
-a	401	1	LessOrEqual
-n	401	2	Name
-a	402	1	n
-a	402	2	Local	0	7
-a	402	3	95	9
-n	401	3	Number
-a	403	1	4039000000000000
-a	403	2	Integer
-a	401	4	95	11
-n	400	body	BlockStatement
-n	404	1	Block
-n	405	statements	Expression
-n	406	1	Assign
-n	407	1	ToName
+a	356	3	88	7
+n	355	3	Number
+a	357	1	3ff0000000000000
+a	357	2	Integer
+a	355	4	88	9
+a	353	4	88	3
+n	345	scoping	Unscoped
+a	345	capture	CapturesNothing
+a	340	order	TestFirst
+n	236	statements	Declare
+a	359	1	Const
+n	359	2	Declarator
+n	360	pattern	Leaf
+n	361	1	ToName
+a	362	1	s
+a	362	2	Local	0	3
+a	362	3	90	8
+n	360	init	Initialized
+n	363	1	Binary
+a	364	1	Divide
+n	364	2	Binary
+a	365	1	Subtract
+n	365	2	Name
+a	366	1	m
+a	366	2	Local	0	1
+a	366	3	90	21
+n	365	3	Number
+a	367	1	3ff0000000000000
+a	367	2	Integer
+a	365	4	90	23
+n	364	3	Binary
+a	368	1	Add
+n	368	2	Name
+a	369	1	m
+a	369	2	Local	0	1
+a	369	3	90	31
+n	368	3	Number
+a	370	1	3ff0000000000000
+a	370	2	Integer
+a	368	4	90	33
+a	364	4	90	28
+a	360	at	90	8
+n	236	statements	Declare
+a	371	1	Const
+n	371	2	Declarator
+n	372	pattern	Leaf
+n	373	1	ToName
+a	374	1	s2
+a	374	2	Local	0	4
+a	374	3	91	8
+n	372	init	Initialized
+n	375	1	Binary
+a	376	1	Multiply
+n	376	2	Name
+a	377	1	s
+a	377	2	Local	0	3
+a	377	3	91	21
+n	376	3	Name
+a	378	1	s
+a	378	2	Local	0	3
+a	378	3	91	25
+a	376	4	91	23
+a	372	at	91	8
+n	236	statements	Declare
+a	379	1	Let
+n	379	2	Declarator
+n	380	pattern	Leaf
+n	381	1	ToName
+a	382	1	power
+a	382	2	Local	0	5
+a	382	3	92	6
+n	380	init	Initialized
+n	383	1	Name
+a	384	1	s
+a	384	2	Local	0	3
+a	384	3	92	22
+a	380	at	92	6
+n	236	statements	Declare
+a	385	1	Let
+n	385	2	Declarator
+n	386	pattern	Leaf
+n	387	1	ToName
+a	388	1	sum
+a	388	2	Local	0	6
+a	388	3	93	6
+n	386	init	Initialized
+n	389	1	Name
+a	390	1	s
+a	390	2	Local	0	3
+a	390	3	93	20
+a	386	at	93	6
+n	236	statements	Declare
+a	391	1	Let
+n	391	2	Declarator
+n	392	pattern	Leaf
+n	393	1	ToName
+a	394	1	n
+a	394	2	Local	0	7
+a	394	3	94	6
+n	392	init	Initialized
+n	395	1	Number
+a	396	1	4008000000000000
+a	396	2	Integer
+a	392	at	94	6
+n	236	statements	While
+n	397	1	WhileLoop
+n	398	test	Binary
+a	399	1	LessOrEqual
+n	399	2	Name
+a	400	1	n
+a	400	2	Local	0	7
+a	400	3	95	9
+n	399	3	Number
+a	401	1	4039000000000000
+a	401	2	Integer
+a	399	4	95	11
+n	398	body	BlockStatement
+n	402	1	Block
+n	403	statements	Expression
+n	404	1	Assign
+n	405	1	ToName
+a	406	1	power
+a	406	2	Local	0	5
+a	406	3	96	3
+a	405	2	Set
+n	405	3	Binary
+a	407	1	Multiply
+n	407	2	Name
 a	408	1	power
 a	408	2	Local	0	5
-a	408	3	96	3
-a	407	2	Set
-n	407	3	Binary
-a	409	1	Multiply
-n	409	2	Name
-a	410	1	power
-a	410	2	Local	0	5
-a	410	3	96	11
-n	409	3	Name
-a	411	1	s2
-a	411	2	Local	0	4
-a	411	3	96	19
-a	409	4	96	17
-a	407	4	96	3
-n	405	statements	Expression
-n	412	1	Assign
-n	413	1	ToName
+a	408	3	96	11
+n	407	3	Name
+a	409	1	s2
+a	409	2	Local	0	4
+a	409	3	96	19
+a	407	4	96	17
+a	405	4	96	3
+n	403	statements	Expression
+n	410	1	Assign
+n	411	1	ToName
+a	412	1	sum
+a	412	2	Local	0	6
+a	412	3	97	3
+a	411	2	Set
+n	411	3	Binary
+a	413	1	Add
+n	413	2	Name
 a	414	1	sum
 a	414	2	Local	0	6
-a	414	3	97	3
-a	413	2	Set
+a	414	3	97	9
 n	413	3	Binary
-a	415	1	Add
+a	415	1	Divide
 n	415	2	Name
-a	416	1	sum
-a	416	2	Local	0	6
-a	416	3	97	9
-n	415	3	Binary
-a	417	1	Divide
-n	417	2	Name
-a	418	1	power
-a	418	2	Local	0	5
-a	418	3	97	15
-n	417	3	Name
-a	419	1	n
-a	419	2	Local	0	7
-a	419	3	97	23
-a	417	4	97	21
-a	415	4	97	13
-a	413	4	97	3
-n	405	statements	Expression
-n	420	1	Assign
-n	421	1	ToName
+a	416	1	power
+a	416	2	Local	0	5
+a	416	3	97	15
+n	415	3	Name
+a	417	1	n
+a	417	2	Local	0	7
+a	417	3	97	23
+a	415	4	97	21
+a	413	4	97	13
+a	411	4	97	3
+n	403	statements	Expression
+n	418	1	Assign
+n	419	1	ToName
+a	420	1	n
+a	420	2	Local	0	7
+a	420	3	98	3
+a	419	2	Set
+n	419	3	Binary
+a	421	1	Add
+n	421	2	Name
 a	422	1	n
 a	422	2	Local	0	7
-a	422	3	98	3
-a	421	2	Set
-n	421	3	Binary
-a	423	1	Add
-n	423	2	Name
-a	424	1	n
-a	424	2	Local	0	7
-a	424	3	98	7
-n	423	3	Number
-a	425	1	4000000000000000
-a	425	2	Integer
-a	423	4	98	9
-a	421	4	98	3
-n	405	scoping	Unscoped
-a	405	capture	CapturesNothing
-a	400	order	TestFirst
-n	238	statements	Return
-n	427	1	Binary
-a	428	1	Add
-n	428	2	Binary
-a	429	1	Multiply
-n	429	2	Number
-a	430	1	4000000000000000
-a	430	2	Integer
-n	429	3	Name
-a	431	1	sum
-a	431	2	Local	0	6
-a	431	3	100	13
-a	429	4	100	11
-n	428	3	Binary
-a	432	1	Multiply
-n	432	2	Name
-a	433	1	e
-a	433	2	Local	0	2
-a	433	3	100	19
-n	432	3	Name
-a	434	1	MATH_LN2
-a	434	2	Local	1	2
-a	434	3	100	23
-a	432	4	100	21
-a	428	4	100	17
-a	238	capture	CapturesNothing
-a	238	form	Ordinary
-a	238	at	67	1
-a	237	2	Local	0	11
+a	422	3	98	7
+n	421	3	Number
+a	423	1	4000000000000000
+a	423	2	Integer
+a	421	4	98	9
+a	419	4	98	3
+n	403	scoping	Unscoped
+a	403	capture	CapturesNothing
+a	398	order	TestFirst
+n	236	statements	Return
+n	425	1	Binary
+a	426	1	Add
+n	426	2	Binary
+a	427	1	Multiply
+n	427	2	Number
+a	428	1	4000000000000000
+a	428	2	Integer
+n	427	3	Name
+a	429	1	sum
+a	429	2	Local	0	6
+a	429	3	100	13
+a	427	4	100	11
+n	426	3	Binary
+a	430	1	Multiply
+n	430	2	Name
+a	431	1	e
+a	431	2	Local	0	2
+a	431	3	100	19
+n	430	3	Name
+a	432	1	MATH_LN2
+a	432	2	Local	1	2
+a	432	3	100	23
+a	430	4	100	21
+a	426	4	100	17
+a	236	capture	CapturesNothing
+a	236	form	Ordinary
+a	236	at	67	1
+a	235	2	Local	0	11
 n	1	statements	FunctionDeclaration
-n	435	1	FunctionDefinition
-a	436	name	math_pow
-a	436	parameters	x
-a	436	parameters	y
-n	436	binding	Plain
-a	436	names	x
-a	436	names	y
-n	436	statements	If
-n	438	1	Binary
-a	439	1	StrictEqual
-n	439	2	Name
-a	440	1	y
-a	440	2	Local	0	1
-a	440	3	105	6
-n	439	3	Number
-a	441	1	0000000000000000
+n	433	1	FunctionDefinition
+a	434	name	math_pow
+a	434	parameters	x
+a	434	parameters	y
+n	434	binding	Plain
+a	434	names	x
+a	434	names	y
+n	434	statements	If
+n	436	1	Binary
+a	437	1	StrictEqual
+n	437	2	Name
+a	438	1	y
+a	438	2	Local	0	1
+a	438	3	105	6
+n	437	3	Number
+a	439	1	0000000000000000
+a	439	2	Integer
+a	437	4	105	8
+n	436	2	Return
+n	440	1	Number
+a	441	1	3ff0000000000000
 a	441	2	Integer
-a	439	4	105	8
-n	438	2	Return
-n	442	1	Number
-a	443	1	3ff0000000000000
-a	443	2	Integer
-n	438	3	Empty
-n	436	statements	If
-n	445	1	Logical
-a	446	1	Or
-n	446	2	Binary
-a	447	1	StrictNotEqual
-n	447	2	Name
-a	448	1	x
-a	448	2	Local	0	0
-a	448	3	106	6
-n	447	3	Name
-a	449	1	x
-a	449	2	Local	0	0
-a	449	3	106	12
-a	447	4	106	8
-n	446	3	Binary
-a	450	1	StrictNotEqual
-n	450	2	Name
-a	451	1	y
-a	451	2	Local	0	1
-a	451	3	106	17
-n	450	3	Name
-a	452	1	y
-a	452	2	Local	0	1
-a	452	3	106	23
-a	450	4	106	19
-n	445	2	Return
-n	453	1	Name
-a	454	1	NaN
-a	454	2	Global	6
-a	454	3	106	33
-n	445	3	Empty
-n	436	statements	If
-n	456	1	Binary
-a	457	1	StrictEqual
-n	457	2	Name
-a	458	1	x
-a	458	2	Local	0	0
-a	458	3	107	6
-n	457	3	Number
-a	459	1	0000000000000000
-a	459	2	Integer
-a	457	4	107	8
-n	456	2	BlockStatement
-n	460	1	Block
-n	461	statements	If
-n	462	1	Binary
-a	463	1	Greater
-n	463	2	Name
-a	464	1	y
-a	464	2	Local	0	1
-a	464	3	108	7
-n	463	3	Number
+n	436	3	Empty
+n	434	statements	If
+n	443	1	Logical
+a	444	1	Or
+n	444	2	Binary
+a	445	1	StrictNotEqual
+n	445	2	Name
+a	446	1	x
+a	446	2	Local	0	0
+a	446	3	106	6
+n	445	3	Name
+a	447	1	x
+a	447	2	Local	0	0
+a	447	3	106	12
+a	445	4	106	8
+n	444	3	Binary
+a	448	1	StrictNotEqual
+n	448	2	Name
+a	449	1	y
+a	449	2	Local	0	1
+a	449	3	106	17
+n	448	3	Name
+a	450	1	y
+a	450	2	Local	0	1
+a	450	3	106	23
+a	448	4	106	19
+n	443	2	Return
+n	451	1	Name
+a	452	1	NaN
+a	452	2	Global	6
+a	452	3	106	33
+n	443	3	Empty
+n	434	statements	If
+n	454	1	Binary
+a	455	1	StrictEqual
+n	455	2	Name
+a	456	1	x
+a	456	2	Local	0	0
+a	456	3	107	6
+n	455	3	Number
+a	457	1	0000000000000000
+a	457	2	Integer
+a	455	4	107	8
+n	454	2	BlockStatement
+n	458	1	Block
+n	459	statements	If
+n	460	1	Binary
+a	461	1	Greater
+n	461	2	Name
+a	462	1	y
+a	462	2	Local	0	1
+a	462	3	108	7
+n	461	3	Number
+a	463	1	0000000000000000
+a	463	2	Integer
+a	461	4	108	9
+n	460	2	Return
+n	464	1	Number
 a	465	1	0000000000000000
 a	465	2	Integer
-a	463	4	108	9
-n	462	2	Return
-n	466	1	Number
-a	467	1	0000000000000000
-a	467	2	Integer
-n	462	3	Empty
-n	461	statements	Return
-n	469	1	Name
-a	470	1	Infinity
-a	470	2	Global	7
-a	470	3	109	10
-n	461	scoping	Unscoped
-a	461	capture	CapturesNothing
-n	456	3	Empty
-n	436	statements	If
-n	473	1	Binary
-a	474	1	Less
-n	474	2	Name
-a	475	1	x
-a	475	2	Local	0	0
-a	475	3	111	6
-n	474	3	Number
-a	476	1	0000000000000000
-a	476	2	Integer
-a	474	4	111	8
-n	473	2	BlockStatement
-n	477	1	Block
-n	478	statements	If
-n	479	1	Binary
-a	480	1	StrictNotEqual
-n	480	2	Call
-n	481	1	Member
-n	482	1	Name
-a	483	1	Math
-a	483	2	Global	1
-a	483	3	112	7
-a	482	2	floor
-a	482	3	112	11
-n	481	2	Single
+n	460	3	Empty
+n	459	statements	Return
+n	467	1	Name
+a	468	1	Infinity
+a	468	2	Global	7
+a	468	3	109	10
+n	459	scoping	Unscoped
+a	459	capture	CapturesNothing
+n	454	3	Empty
+n	434	statements	If
+n	471	1	Binary
+a	472	1	Less
+n	472	2	Name
+a	473	1	x
+a	473	2	Local	0	0
+a	473	3	111	6
+n	472	3	Number
+a	474	1	0000000000000000
+a	474	2	Integer
+a	472	4	111	8
+n	471	2	BlockStatement
+n	475	1	Block
+n	476	statements	If
+n	477	1	Binary
+a	478	1	StrictNotEqual
+n	478	2	Call
+n	479	1	Name
+a	480	1	math_floor
+a	480	2	Global	20
+a	480	3	112	7
+n	479	2	Single
+n	481	1	Name
+a	482	1	y
+a	482	2	Local	1	1
+a	482	3	112	18
+a	479	3	112	17
+n	478	3	Name
+a	483	1	y
+a	483	2	Local	1	1
+a	483	3	112	25
+a	478	4	112	21
+n	477	2	Return
 n	484	1	Name
-a	485	1	y
-a	485	2	Local	1	1
-a	485	3	112	18
-a	481	3	112	17
-n	480	3	Name
-a	486	1	y
-a	486	2	Local	1	1
-a	486	3	112	25
-a	480	4	112	21
-n	479	2	Return
-n	487	1	Name
-a	488	1	NaN
-a	488	2	Global	6
-a	488	3	112	35
-n	479	3	Empty
-n	478	statements	Declare
-a	490	1	Const
-n	490	2	Declarator
-n	491	pattern	Leaf
-n	492	1	ToName
-a	493	1	magnitude
-a	493	2	Local	0	0
-a	493	3	113	9
-n	491	init	Initialized
-n	494	1	Call
-n	495	1	Name
-a	496	1	math_exp
-a	496	2	Local	2	10
-a	496	3	113	29
-n	495	2	Single
-n	497	1	Binary
-a	498	1	Multiply
-n	498	2	Name
-a	499	1	y
-a	499	2	Local	1	1
-a	499	3	113	38
-n	498	3	Call
-n	500	1	Name
-a	501	1	math_log
-a	501	2	Local	2	11
-a	501	3	113	42
-n	500	2	Single
-n	502	1	Unary
-a	503	1	Negate
-n	503	2	Name
-a	504	1	x
-a	504	2	Local	1	0
-a	504	3	113	52
-a	503	3	113	51
-a	500	3	113	50
-a	498	4	113	40
-a	495	3	113	37
-a	491	at	113	9
-n	478	statements	If
-n	505	1	Binary
-a	506	1	StrictEqual
-n	506	2	Binary
-a	507	1	Remainder
-n	507	2	Name
-a	508	1	y
-a	508	2	Local	1	1
-a	508	3	114	7
-n	507	3	Number
-a	509	1	4000000000000000
-a	509	2	Integer
-a	507	4	114	9
-n	506	3	Number
-a	510	1	0000000000000000
-a	510	2	Integer
-a	506	4	114	13
-n	505	2	Return
-n	511	1	Name
-a	512	1	magnitude
-a	512	2	Local	0	0
-a	512	3	114	27
-n	505	3	Empty
-n	478	statements	Return
-n	514	1	Unary
-a	515	1	Negate
-n	515	2	Name
-a	516	1	magnitude
-a	516	2	Local	0	0
-a	516	3	115	11
-a	515	3	115	10
-n	478	scoping	Scoped
-a	517	1	magnitude
-a	478	capture	CapturesNothing
-n	473	3	Empty
-n	436	statements	Return
-n	519	1	Call
-n	520	1	Name
-a	521	1	math_exp
-a	521	2	Local	1	10
-a	521	3	117	9
-n	520	2	Single
-n	522	1	Binary
-a	523	1	Multiply
-n	523	2	Name
-a	524	1	y
-a	524	2	Local	0	1
-a	524	3	117	18
-n	523	3	Call
-n	525	1	Name
-a	526	1	math_log
-a	526	2	Local	1	11
-a	526	3	117	22
-n	525	2	Single
-n	527	1	Name
-a	528	1	x
-a	528	2	Local	0	0
-a	528	3	117	31
-a	525	3	117	30
-a	523	4	117	20
-a	520	3	117	17
-a	436	capture	CapturesNothing
-a	436	form	Ordinary
-a	436	at	104	1
-a	435	2	Local	0	12
+a	485	1	NaN
+a	485	2	Global	6
+a	485	3	112	35
+n	477	3	Empty
+n	476	statements	Declare
+a	487	1	Const
+n	487	2	Declarator
+n	488	pattern	Leaf
+n	489	1	ToName
+a	490	1	magnitude
+a	490	2	Local	0	0
+a	490	3	113	9
+n	488	init	Initialized
+n	491	1	Call
+n	492	1	Name
+a	493	1	math_exp
+a	493	2	Local	2	10
+a	493	3	113	29
+n	492	2	Single
+n	494	1	Binary
+a	495	1	Multiply
+n	495	2	Name
+a	496	1	y
+a	496	2	Local	1	1
+a	496	3	113	38
+n	495	3	Call
+n	497	1	Name
+a	498	1	math_log
+a	498	2	Local	2	11
+a	498	3	113	42
+n	497	2	Single
+n	499	1	Unary
+a	500	1	Negate
+n	500	2	Name
+a	501	1	x
+a	501	2	Local	1	0
+a	501	3	113	52
+a	500	3	113	51
+a	497	3	113	50
+a	495	4	113	40
+a	492	3	113	37
+a	488	at	113	9
+n	476	statements	If
+n	502	1	Binary
+a	503	1	StrictEqual
+n	503	2	Binary
+a	504	1	Remainder
+n	504	2	Name
+a	505	1	y
+a	505	2	Local	1	1
+a	505	3	114	7
+n	504	3	Number
+a	506	1	4000000000000000
+a	506	2	Integer
+a	504	4	114	9
+n	503	3	Number
+a	507	1	0000000000000000
+a	507	2	Integer
+a	503	4	114	13
+n	502	2	Return
+n	508	1	Name
+a	509	1	magnitude
+a	509	2	Local	0	0
+a	509	3	114	27
+n	502	3	Empty
+n	476	statements	Return
+n	511	1	Unary
+a	512	1	Negate
+n	512	2	Name
+a	513	1	magnitude
+a	513	2	Local	0	0
+a	513	3	115	11
+a	512	3	115	10
+n	476	scoping	Scoped
+a	514	1	magnitude
+a	476	capture	CapturesNothing
+n	471	3	Empty
+n	434	statements	Return
+n	516	1	Call
+n	517	1	Name
+a	518	1	math_exp
+a	518	2	Local	1	10
+a	518	3	117	9
+n	517	2	Single
+n	519	1	Binary
+a	520	1	Multiply
+n	520	2	Name
+a	521	1	y
+a	521	2	Local	0	1
+a	521	3	117	18
+n	520	3	Call
+n	522	1	Name
+a	523	1	math_log
+a	523	2	Local	1	11
+a	523	3	117	22
+n	522	2	Single
+n	524	1	Name
+a	525	1	x
+a	525	2	Local	0	0
+a	525	3	117	31
+a	522	3	117	30
+a	520	4	117	20
+a	517	3	117	17
+a	434	capture	CapturesNothing
+a	434	form	Ordinary
+a	434	at	104	1
+a	433	2	Local	0	12
 n	1	statements	FunctionDeclaration
-n	529	1	FunctionDefinition
-a	530	name	math_sin_near
-a	530	parameters	r
-n	530	binding	Plain
-a	530	names	r
-a	530	names	r2
-a	530	names	term
-a	530	names	sum
-a	530	names	n
-n	530	statements	Declare
-a	532	1	Const
-n	532	2	Declarator
-n	533	pattern	Leaf
-n	534	1	ToName
-a	535	1	r2
-a	535	2	Local	0	1
-a	535	3	122	8
-n	533	init	Initialized
-n	536	1	Binary
-a	537	1	Multiply
-n	537	2	Name
-a	538	1	r
-a	538	2	Local	0	0
-a	538	3	122	21
-n	537	3	Name
-a	539	1	r
-a	539	2	Local	0	0
-a	539	3	122	25
-a	537	4	122	23
-a	533	at	122	8
-n	530	statements	Declare
-a	540	1	Let
-n	540	2	Declarator
-n	541	pattern	Leaf
-n	542	1	ToName
-a	543	1	term
-a	543	2	Local	0	2
-a	543	3	123	6
-n	541	init	Initialized
-n	544	1	Name
-a	545	1	r
-a	545	2	Local	0	0
-a	545	3	123	21
-a	541	at	123	6
-n	530	statements	Declare
-a	546	1	Let
-n	546	2	Declarator
-n	547	pattern	Leaf
-n	548	1	ToName
-a	549	1	sum
-a	549	2	Local	0	3
-a	549	3	124	6
-n	547	init	Initialized
-n	550	1	Name
-a	551	1	r
-a	551	2	Local	0	0
-a	551	3	124	20
-a	547	at	124	6
-n	530	statements	Declare
-a	552	1	Let
-n	552	2	Declarator
-n	553	pattern	Leaf
-n	554	1	ToName
-a	555	1	n
-a	555	2	Local	0	4
-a	555	3	125	6
-n	553	init	Initialized
-n	556	1	Number
-a	557	1	4000000000000000
-a	557	2	Integer
-a	553	at	125	6
-n	530	statements	While
-n	558	1	WhileLoop
-n	559	test	Binary
-a	560	1	LessOrEqual
-n	560	2	Name
-a	561	1	n
-a	561	2	Local	0	4
-a	561	3	126	9
-n	560	3	Number
-a	562	1	4030000000000000
-a	562	2	Integer
-a	560	4	126	11
-n	559	body	BlockStatement
-n	563	1	Block
-n	564	statements	Expression
-n	565	1	Assign
-n	566	1	ToName
-a	567	1	term
-a	567	2	Local	0	2
-a	567	3	127	3
-a	566	2	Set
-n	566	3	Binary
-a	568	1	Divide
-n	568	2	Binary
-a	569	1	Multiply
-n	569	2	Unary
-a	570	1	Negate
+n	526	1	FunctionDefinition
+a	527	name	math_sin_near
+a	527	parameters	r
+n	527	binding	Plain
+a	527	names	r
+a	527	names	r2
+a	527	names	term
+a	527	names	sum
+a	527	names	n
+n	527	statements	Declare
+a	529	1	Const
+n	529	2	Declarator
+n	530	pattern	Leaf
+n	531	1	ToName
+a	532	1	r2
+a	532	2	Local	0	1
+a	532	3	122	8
+n	530	init	Initialized
+n	533	1	Binary
+a	534	1	Multiply
+n	534	2	Name
+a	535	1	r
+a	535	2	Local	0	0
+a	535	3	122	21
+n	534	3	Name
+a	536	1	r
+a	536	2	Local	0	0
+a	536	3	122	25
+a	534	4	122	23
+a	530	at	122	8
+n	527	statements	Declare
+a	537	1	Let
+n	537	2	Declarator
+n	538	pattern	Leaf
+n	539	1	ToName
+a	540	1	term
+a	540	2	Local	0	2
+a	540	3	123	6
+n	538	init	Initialized
+n	541	1	Name
+a	542	1	r
+a	542	2	Local	0	0
+a	542	3	123	21
+a	538	at	123	6
+n	527	statements	Declare
+a	543	1	Let
+n	543	2	Declarator
+n	544	pattern	Leaf
+n	545	1	ToName
+a	546	1	sum
+a	546	2	Local	0	3
+a	546	3	124	6
+n	544	init	Initialized
+n	547	1	Name
+a	548	1	r
+a	548	2	Local	0	0
+a	548	3	124	20
+a	544	at	124	6
+n	527	statements	Declare
+a	549	1	Let
+n	549	2	Declarator
+n	550	pattern	Leaf
+n	551	1	ToName
+a	552	1	n
+a	552	2	Local	0	4
+a	552	3	125	6
+n	550	init	Initialized
+n	553	1	Number
+a	554	1	4000000000000000
+a	554	2	Integer
+a	550	at	125	6
+n	527	statements	While
+n	555	1	WhileLoop
+n	556	test	Binary
+a	557	1	LessOrEqual
+n	557	2	Name
+a	558	1	n
+a	558	2	Local	0	4
+a	558	3	126	9
+n	557	3	Number
+a	559	1	4030000000000000
+a	559	2	Integer
+a	557	4	126	11
+n	556	body	BlockStatement
+n	560	1	Block
+n	561	statements	Expression
+n	562	1	Assign
+n	563	1	ToName
+a	564	1	term
+a	564	2	Local	0	2
+a	564	3	127	3
+a	563	2	Set
+n	563	3	Binary
+a	565	1	Divide
+n	565	2	Binary
+a	566	1	Multiply
+n	566	2	Unary
+a	567	1	Negate
+n	567	2	Name
+a	568	1	term
+a	568	2	Local	0	2
+a	568	3	127	11
+a	567	3	127	10
+n	566	3	Name
+a	569	1	r2
+a	569	2	Local	0	1
+a	569	3	127	18
+a	566	4	127	16
+n	565	3	Binary
+a	570	1	Multiply
 n	570	2	Name
-a	571	1	term
-a	571	2	Local	0	2
-a	571	3	127	11
-a	570	3	127	10
-n	569	3	Name
-a	572	1	r2
-a	572	2	Local	0	1
-a	572	3	127	18
-a	569	4	127	16
-n	568	3	Binary
-a	573	1	Multiply
-n	573	2	Name
-a	574	1	n
-a	574	2	Local	0	4
-a	574	3	127	24
-n	573	3	Binary
-a	575	1	Add
-n	575	2	Name
-a	576	1	n
-a	576	2	Local	0	4
-a	576	3	127	29
-n	575	3	Number
-a	577	1	3ff0000000000000
-a	577	2	Integer
-a	575	4	127	31
-a	573	4	127	26
-a	568	4	127	21
-a	566	4	127	3
-n	564	statements	Expression
-n	578	1	Assign
-n	579	1	ToName
-a	580	1	sum
-a	580	2	Local	0	3
-a	580	3	128	3
-a	579	2	Set
-n	579	3	Binary
-a	581	1	Add
-n	581	2	Name
-a	582	1	sum
-a	582	2	Local	0	3
-a	582	3	128	9
-n	581	3	Name
-a	583	1	term
-a	583	2	Local	0	2
-a	583	3	128	15
-a	581	4	128	13
-a	579	4	128	3
-n	564	statements	Expression
-n	584	1	Assign
-n	585	1	ToName
-a	586	1	n
-a	586	2	Local	0	4
-a	586	3	129	3
-a	585	2	Set
-n	585	3	Binary
-a	587	1	Add
-n	587	2	Name
-a	588	1	n
-a	588	2	Local	0	4
-a	588	3	129	7
-n	587	3	Number
-a	589	1	4000000000000000
-a	589	2	Integer
-a	587	4	129	9
-a	585	4	129	3
-n	564	scoping	Unscoped
-a	564	capture	CapturesNothing
-a	559	order	TestFirst
-n	530	statements	Return
-n	591	1	Name
-a	592	1	sum
-a	592	2	Local	0	3
-a	592	3	131	9
-a	530	capture	CapturesNothing
-a	530	form	Ordinary
-a	530	at	121	1
-a	529	2	Local	0	13
+a	571	1	n
+a	571	2	Local	0	4
+a	571	3	127	24
+n	570	3	Binary
+a	572	1	Add
+n	572	2	Name
+a	573	1	n
+a	573	2	Local	0	4
+a	573	3	127	29
+n	572	3	Number
+a	574	1	3ff0000000000000
+a	574	2	Integer
+a	572	4	127	31
+a	570	4	127	26
+a	565	4	127	21
+a	563	4	127	3
+n	561	statements	Expression
+n	575	1	Assign
+n	576	1	ToName
+a	577	1	sum
+a	577	2	Local	0	3
+a	577	3	128	3
+a	576	2	Set
+n	576	3	Binary
+a	578	1	Add
+n	578	2	Name
+a	579	1	sum
+a	579	2	Local	0	3
+a	579	3	128	9
+n	578	3	Name
+a	580	1	term
+a	580	2	Local	0	2
+a	580	3	128	15
+a	578	4	128	13
+a	576	4	128	3
+n	561	statements	Expression
+n	581	1	Assign
+n	582	1	ToName
+a	583	1	n
+a	583	2	Local	0	4
+a	583	3	129	3
+a	582	2	Set
+n	582	3	Binary
+a	584	1	Add
+n	584	2	Name
+a	585	1	n
+a	585	2	Local	0	4
+a	585	3	129	7
+n	584	3	Number
+a	586	1	4000000000000000
+a	586	2	Integer
+a	584	4	129	9
+a	582	4	129	3
+n	561	scoping	Unscoped
+a	561	capture	CapturesNothing
+a	556	order	TestFirst
+n	527	statements	Return
+n	588	1	Name
+a	589	1	sum
+a	589	2	Local	0	3
+a	589	3	131	9
+a	527	capture	CapturesNothing
+a	527	form	Ordinary
+a	527	at	121	1
+a	526	2	Local	0	13
 n	1	statements	FunctionDeclaration
-n	593	1	FunctionDefinition
-a	594	name	math_cos_near
-a	594	parameters	r
-n	594	binding	Plain
-a	594	names	r
-a	594	names	r2
-a	594	names	term
-a	594	names	sum
-a	594	names	n
-n	594	statements	Declare
-a	596	1	Const
-n	596	2	Declarator
-n	597	pattern	Leaf
-n	598	1	ToName
-a	599	1	r2
-a	599	2	Local	0	1
-a	599	3	136	8
-n	597	init	Initialized
-n	600	1	Binary
-a	601	1	Multiply
-n	601	2	Name
-a	602	1	r
-a	602	2	Local	0	0
-a	602	3	136	21
-n	601	3	Name
-a	603	1	r
-a	603	2	Local	0	0
-a	603	3	136	25
-a	601	4	136	23
-a	597	at	136	8
-n	594	statements	Declare
-a	604	1	Let
-n	604	2	Declarator
-n	605	pattern	Leaf
-n	606	1	ToName
-a	607	1	term
-a	607	2	Local	0	2
-a	607	3	137	6
-n	605	init	Initialized
-n	608	1	Number
-a	609	1	3ff0000000000000
-a	609	2	Integer
-a	605	at	137	6
-n	594	statements	Declare
-a	610	1	Let
-n	610	2	Declarator
-n	611	pattern	Leaf
-n	612	1	ToName
-a	613	1	sum
-a	613	2	Local	0	3
-a	613	3	138	6
-n	611	init	Initialized
-n	614	1	Number
-a	615	1	3ff0000000000000
-a	615	2	Integer
-a	611	at	138	6
-n	594	statements	Declare
-a	616	1	Let
-n	616	2	Declarator
-n	617	pattern	Leaf
-n	618	1	ToName
-a	619	1	n
-a	619	2	Local	0	4
-a	619	3	139	6
-n	617	init	Initialized
-n	620	1	Number
-a	621	1	3ff0000000000000
-a	621	2	Integer
-a	617	at	139	6
-n	594	statements	While
-n	622	1	WhileLoop
-n	623	test	Binary
-a	624	1	LessOrEqual
-n	624	2	Name
-a	625	1	n
-a	625	2	Local	0	4
-a	625	3	140	9
-n	624	3	Number
-a	626	1	4031000000000000
-a	626	2	Integer
-a	624	4	140	11
-n	623	body	BlockStatement
-n	627	1	Block
-n	628	statements	Expression
-n	629	1	Assign
-n	630	1	ToName
-a	631	1	term
-a	631	2	Local	0	2
-a	631	3	141	3
-a	630	2	Set
-n	630	3	Binary
-a	632	1	Divide
-n	632	2	Binary
-a	633	1	Multiply
-n	633	2	Unary
-a	634	1	Negate
+n	590	1	FunctionDefinition
+a	591	name	math_cos_near
+a	591	parameters	r
+n	591	binding	Plain
+a	591	names	r
+a	591	names	r2
+a	591	names	term
+a	591	names	sum
+a	591	names	n
+n	591	statements	Declare
+a	593	1	Const
+n	593	2	Declarator
+n	594	pattern	Leaf
+n	595	1	ToName
+a	596	1	r2
+a	596	2	Local	0	1
+a	596	3	136	8
+n	594	init	Initialized
+n	597	1	Binary
+a	598	1	Multiply
+n	598	2	Name
+a	599	1	r
+a	599	2	Local	0	0
+a	599	3	136	21
+n	598	3	Name
+a	600	1	r
+a	600	2	Local	0	0
+a	600	3	136	25
+a	598	4	136	23
+a	594	at	136	8
+n	591	statements	Declare
+a	601	1	Let
+n	601	2	Declarator
+n	602	pattern	Leaf
+n	603	1	ToName
+a	604	1	term
+a	604	2	Local	0	2
+a	604	3	137	6
+n	602	init	Initialized
+n	605	1	Number
+a	606	1	3ff0000000000000
+a	606	2	Integer
+a	602	at	137	6
+n	591	statements	Declare
+a	607	1	Let
+n	607	2	Declarator
+n	608	pattern	Leaf
+n	609	1	ToName
+a	610	1	sum
+a	610	2	Local	0	3
+a	610	3	138	6
+n	608	init	Initialized
+n	611	1	Number
+a	612	1	3ff0000000000000
+a	612	2	Integer
+a	608	at	138	6
+n	591	statements	Declare
+a	613	1	Let
+n	613	2	Declarator
+n	614	pattern	Leaf
+n	615	1	ToName
+a	616	1	n
+a	616	2	Local	0	4
+a	616	3	139	6
+n	614	init	Initialized
+n	617	1	Number
+a	618	1	3ff0000000000000
+a	618	2	Integer
+a	614	at	139	6
+n	591	statements	While
+n	619	1	WhileLoop
+n	620	test	Binary
+a	621	1	LessOrEqual
+n	621	2	Name
+a	622	1	n
+a	622	2	Local	0	4
+a	622	3	140	9
+n	621	3	Number
+a	623	1	4031000000000000
+a	623	2	Integer
+a	621	4	140	11
+n	620	body	BlockStatement
+n	624	1	Block
+n	625	statements	Expression
+n	626	1	Assign
+n	627	1	ToName
+a	628	1	term
+a	628	2	Local	0	2
+a	628	3	141	3
+a	627	2	Set
+n	627	3	Binary
+a	629	1	Divide
+n	629	2	Binary
+a	630	1	Multiply
+n	630	2	Unary
+a	631	1	Negate
+n	631	2	Name
+a	632	1	term
+a	632	2	Local	0	2
+a	632	3	141	11
+a	631	3	141	10
+n	630	3	Name
+a	633	1	r2
+a	633	2	Local	0	1
+a	633	3	141	18
+a	630	4	141	16
+n	629	3	Binary
+a	634	1	Multiply
 n	634	2	Name
-a	635	1	term
-a	635	2	Local	0	2
-a	635	3	141	11
-a	634	3	141	10
-n	633	3	Name
-a	636	1	r2
-a	636	2	Local	0	1
-a	636	3	141	18
-a	633	4	141	16
-n	632	3	Binary
-a	637	1	Multiply
-n	637	2	Name
-a	638	1	n
-a	638	2	Local	0	4
-a	638	3	141	24
-n	637	3	Binary
-a	639	1	Add
-n	639	2	Name
-a	640	1	n
-a	640	2	Local	0	4
-a	640	3	141	29
-n	639	3	Number
-a	641	1	3ff0000000000000
-a	641	2	Integer
-a	639	4	141	31
-a	637	4	141	26
-a	632	4	141	21
-a	630	4	141	3
-n	628	statements	Expression
-n	642	1	Assign
-n	643	1	ToName
-a	644	1	sum
-a	644	2	Local	0	3
-a	644	3	142	3
-a	643	2	Set
-n	643	3	Binary
-a	645	1	Add
-n	645	2	Name
-a	646	1	sum
-a	646	2	Local	0	3
-a	646	3	142	9
-n	645	3	Name
-a	647	1	term
-a	647	2	Local	0	2
-a	647	3	142	15
-a	645	4	142	13
-a	643	4	142	3
-n	628	statements	Expression
-n	648	1	Assign
-n	649	1	ToName
-a	650	1	n
-a	650	2	Local	0	4
-a	650	3	143	3
-a	649	2	Set
-n	649	3	Binary
-a	651	1	Add
-n	651	2	Name
-a	652	1	n
-a	652	2	Local	0	4
-a	652	3	143	7
-n	651	3	Number
-a	653	1	4000000000000000
-a	653	2	Integer
-a	651	4	143	9
-a	649	4	143	3
-n	628	scoping	Unscoped
-a	628	capture	CapturesNothing
-a	623	order	TestFirst
-n	594	statements	Return
-n	655	1	Name
-a	656	1	sum
-a	656	2	Local	0	3
-a	656	3	145	9
-a	594	capture	CapturesNothing
-a	594	form	Ordinary
-a	594	at	135	1
-a	593	2	Local	0	14
+a	635	1	n
+a	635	2	Local	0	4
+a	635	3	141	24
+n	634	3	Binary
+a	636	1	Add
+n	636	2	Name
+a	637	1	n
+a	637	2	Local	0	4
+a	637	3	141	29
+n	636	3	Number
+a	638	1	3ff0000000000000
+a	638	2	Integer
+a	636	4	141	31
+a	634	4	141	26
+a	629	4	141	21
+a	627	4	141	3
+n	625	statements	Expression
+n	639	1	Assign
+n	640	1	ToName
+a	641	1	sum
+a	641	2	Local	0	3
+a	641	3	142	3
+a	640	2	Set
+n	640	3	Binary
+a	642	1	Add
+n	642	2	Name
+a	643	1	sum
+a	643	2	Local	0	3
+a	643	3	142	9
+n	642	3	Name
+a	644	1	term
+a	644	2	Local	0	2
+a	644	3	142	15
+a	642	4	142	13
+a	640	4	142	3
+n	625	statements	Expression
+n	645	1	Assign
+n	646	1	ToName
+a	647	1	n
+a	647	2	Local	0	4
+a	647	3	143	3
+a	646	2	Set
+n	646	3	Binary
+a	648	1	Add
+n	648	2	Name
+a	649	1	n
+a	649	2	Local	0	4
+a	649	3	143	7
+n	648	3	Number
+a	650	1	4000000000000000
+a	650	2	Integer
+a	648	4	143	9
+a	646	4	143	3
+n	625	scoping	Unscoped
+a	625	capture	CapturesNothing
+a	620	order	TestFirst
+n	591	statements	Return
+n	652	1	Name
+a	653	1	sum
+a	653	2	Local	0	3
+a	653	3	145	9
+a	591	capture	CapturesNothing
+a	591	form	Ordinary
+a	591	at	135	1
+a	590	2	Local	0	14
 n	1	statements	FunctionDeclaration
-n	657	1	FunctionDefinition
-a	658	name	math_turned
-a	658	parameters	x
-a	658	parameters	shift
-n	658	binding	Plain
-a	658	names	x
-a	658	names	shift
-a	658	names	k
-a	658	names	r
-a	658	names	turns
-a	658	names	quadrant
-n	658	statements	If
-n	660	1	Logical
-a	661	1	Or
-n	661	2	Logical
-a	662	1	Or
-n	662	2	Binary
-a	663	1	StrictNotEqual
+n	654	1	FunctionDefinition
+a	655	name	math_turned
+a	655	parameters	x
+a	655	parameters	shift
+n	655	binding	Plain
+a	655	names	x
+a	655	names	shift
+a	655	names	k
+a	655	names	r
+a	655	names	turns
+a	655	names	quadrant
+n	655	statements	If
+n	657	1	Logical
+a	658	1	Or
+n	658	2	Logical
+a	659	1	Or
+n	659	2	Binary
+a	660	1	StrictNotEqual
+n	660	2	Name
+a	661	1	x
+a	661	2	Local	0	0
+a	661	3	151	6
+n	660	3	Name
+a	662	1	x
+a	662	2	Local	0	0
+a	662	3	151	12
+a	660	4	151	8
+n	659	3	Binary
+a	663	1	StrictEqual
 n	663	2	Name
 a	664	1	x
 a	664	2	Local	0	0
-a	664	3	151	6
+a	664	3	151	17
 n	663	3	Name
-a	665	1	x
-a	665	2	Local	0	0
-a	665	3	151	12
-a	663	4	151	8
-n	662	3	Binary
+a	665	1	Infinity
+a	665	2	Global	7
+a	665	3	151	23
+a	663	4	151	19
+n	658	3	Binary
 a	666	1	StrictEqual
 n	666	2	Name
 a	667	1	x
 a	667	2	Local	0	0
-a	667	3	151	17
-n	666	3	Name
-a	668	1	Infinity
-a	668	2	Global	7
-a	668	3	151	23
-a	666	4	151	19
-n	661	3	Binary
-a	669	1	StrictEqual
-n	669	2	Name
-a	670	1	x
-a	670	2	Local	0	0
-a	670	3	151	35
-n	669	3	Unary
-a	671	1	Negate
-n	671	2	Name
-a	672	1	Infinity
-a	672	2	Global	7
-a	672	3	151	42
-a	671	3	151	41
-a	669	4	151	37
-n	660	2	Return
-n	673	1	Name
-a	674	1	NaN
-a	674	2	Global	6
-a	674	3	151	59
-n	660	3	Empty
-n	658	statements	Declare
-a	676	1	Const
-n	676	2	Declarator
-n	677	pattern	Leaf
-n	678	1	ToName
-a	679	1	k
-a	679	2	Local	0	2
-a	679	3	152	8
-n	677	init	Initialized
-n	680	1	Call
-n	681	1	Member
-n	682	1	Name
-a	683	1	Math
-a	683	2	Global	1
-a	683	3	152	20
-a	682	2	round
-a	682	3	152	24
-n	681	2	Single
-n	684	1	Binary
-a	685	1	Divide
-n	685	2	Name
-a	686	1	x
-a	686	2	Local	0	0
-a	686	3	152	31
-n	685	3	Name
-a	687	1	MATH_PIO2
-a	687	2	Local	1	6
-a	687	3	152	35
-a	685	4	152	33
-a	681	3	152	30
-a	677	at	152	8
-n	658	statements	Declare
-a	688	1	Const
-n	688	2	Declarator
-n	689	pattern	Leaf
-n	690	1	ToName
-a	691	1	r
-a	691	2	Local	0	3
-a	691	3	153	8
-n	689	init	Initialized
-n	692	1	Binary
-a	693	1	Subtract
-n	693	2	Binary
-a	694	1	Subtract
-n	694	2	Name
-a	695	1	x
-a	695	2	Local	0	0
-a	695	3	153	21
-n	694	3	Binary
-a	696	1	Multiply
-n	696	2	Name
-a	697	1	k
-a	697	2	Local	0	2
-a	697	3	153	25
-n	696	3	Name
-a	698	1	MATH_PIO2_HI
-a	698	2	Local	1	3
-a	698	3	153	29
-a	696	4	153	27
-a	694	4	153	23
-n	693	3	Binary
-a	699	1	Multiply
-n	699	2	Name
-a	700	1	k
-a	700	2	Local	0	2
-a	700	3	153	45
-n	699	3	Name
-a	701	1	MATH_PIO2_LO
-a	701	2	Local	1	4
-a	701	3	153	49
-a	699	4	153	47
-a	693	4	153	43
-a	689	at	153	8
-n	658	statements	Declare
-a	702	1	Const
-n	702	2	Declarator
-n	703	pattern	Leaf
-n	704	1	ToName
-a	705	1	turns
-a	705	2	Local	0	4
-a	705	3	154	8
-n	703	init	Initialized
-n	706	1	Binary
-a	707	1	Add
-n	707	2	Name
-a	708	1	k
-a	708	2	Local	0	2
-a	708	3	154	24
-n	707	3	Name
-a	709	1	shift
-a	709	2	Local	0	1
-a	709	3	154	28
-a	707	4	154	26
-a	703	at	154	8
-n	658	statements	Declare
-a	710	1	Const
-n	710	2	Declarator
-n	711	pattern	Leaf
-n	712	1	ToName
-a	713	1	quadrant
-a	713	2	Local	0	5
-a	713	3	155	8
-n	711	init	Initialized
-n	714	1	Binary
-a	715	1	Subtract
-n	715	2	Name
-a	716	1	turns
-a	716	2	Local	0	4
-a	716	3	155	27
-n	715	3	Binary
-a	717	1	Multiply
-n	717	2	Number
-a	718	1	4010000000000000
-a	718	2	Integer
-n	717	3	Call
-n	719	1	Member
-n	720	1	Name
-a	721	1	Math
-a	721	2	Global	1
-a	721	3	155	39
-a	720	2	floor
-a	720	3	155	43
-n	719	2	Single
-n	722	1	Binary
-a	723	1	Divide
-n	723	2	Name
-a	724	1	turns
-a	724	2	Local	0	4
-a	724	3	155	50
-n	723	3	Number
-a	725	1	4010000000000000
-a	725	2	Integer
-a	723	4	155	56
-a	719	3	155	49
-a	717	4	155	37
-a	715	4	155	33
-a	711	at	155	8
-n	658	statements	If
-n	726	1	Binary
-a	727	1	StrictEqual
-n	727	2	Name
-a	728	1	quadrant
-a	728	2	Local	0	5
-a	728	3	156	6
-n	727	3	Number
-a	729	1	0000000000000000
-a	729	2	Integer
-a	727	4	156	15
-n	726	2	Return
-n	730	1	Call
-n	731	1	Name
-a	732	1	math_sin_near
-a	732	2	Local	1	13
-a	732	3	156	29
-n	731	2	Single
-n	733	1	Name
-a	734	1	r
-a	734	2	Local	0	3
-a	734	3	156	43
-a	731	3	156	42
-n	726	3	Empty
-n	658	statements	If
-n	736	1	Binary
-a	737	1	StrictEqual
-n	737	2	Name
-a	738	1	quadrant
-a	738	2	Local	0	5
-a	738	3	157	6
-n	737	3	Number
-a	739	1	3ff0000000000000
-a	739	2	Integer
-a	737	4	157	15
-n	736	2	Return
-n	740	1	Call
-n	741	1	Name
-a	742	1	math_cos_near
-a	742	2	Local	1	14
-a	742	3	157	29
-n	741	2	Single
-n	743	1	Name
-a	744	1	r
-a	744	2	Local	0	3
-a	744	3	157	43
-a	741	3	157	42
-n	736	3	Empty
-n	658	statements	If
-n	746	1	Binary
-a	747	1	StrictEqual
-n	747	2	Name
-a	748	1	quadrant
-a	748	2	Local	0	5
-a	748	3	158	6
-n	747	3	Number
-a	749	1	4000000000000000
-a	749	2	Integer
-a	747	4	158	15
-n	746	2	Return
-n	750	1	Unary
-a	751	1	Negate
-n	751	2	Call
-n	752	1	Name
-a	753	1	math_sin_near
-a	753	2	Local	1	13
-a	753	3	158	30
-n	752	2	Single
+a	667	3	151	35
+n	666	3	Unary
+a	668	1	Negate
+n	668	2	Name
+a	669	1	Infinity
+a	669	2	Global	7
+a	669	3	151	42
+a	668	3	151	41
+a	666	4	151	37
+n	657	2	Return
+n	670	1	Name
+a	671	1	NaN
+a	671	2	Global	6
+a	671	3	151	59
+n	657	3	Empty
+n	655	statements	Declare
+a	673	1	Const
+n	673	2	Declarator
+n	674	pattern	Leaf
+n	675	1	ToName
+a	676	1	k
+a	676	2	Local	0	2
+a	676	3	152	8
+n	674	init	Initialized
+n	677	1	Call
+n	678	1	Name
+a	679	1	math_round
+a	679	2	Global	22
+a	679	3	152	20
+n	678	2	Single
+n	680	1	Binary
+a	681	1	Divide
+n	681	2	Name
+a	682	1	x
+a	682	2	Local	0	0
+a	682	3	152	31
+n	681	3	Name
+a	683	1	MATH_PIO2
+a	683	2	Local	1	6
+a	683	3	152	35
+a	681	4	152	33
+a	678	3	152	30
+a	674	at	152	8
+n	655	statements	Declare
+a	684	1	Const
+n	684	2	Declarator
+n	685	pattern	Leaf
+n	686	1	ToName
+a	687	1	r
+a	687	2	Local	0	3
+a	687	3	153	8
+n	685	init	Initialized
+n	688	1	Binary
+a	689	1	Subtract
+n	689	2	Binary
+a	690	1	Subtract
+n	690	2	Name
+a	691	1	x
+a	691	2	Local	0	0
+a	691	3	153	21
+n	690	3	Binary
+a	692	1	Multiply
+n	692	2	Name
+a	693	1	k
+a	693	2	Local	0	2
+a	693	3	153	25
+n	692	3	Name
+a	694	1	MATH_PIO2_HI
+a	694	2	Local	1	3
+a	694	3	153	29
+a	692	4	153	27
+a	690	4	153	23
+n	689	3	Binary
+a	695	1	Multiply
+n	695	2	Name
+a	696	1	k
+a	696	2	Local	0	2
+a	696	3	153	45
+n	695	3	Name
+a	697	1	MATH_PIO2_LO
+a	697	2	Local	1	4
+a	697	3	153	49
+a	695	4	153	47
+a	689	4	153	43
+a	685	at	153	8
+n	655	statements	Declare
+a	698	1	Const
+n	698	2	Declarator
+n	699	pattern	Leaf
+n	700	1	ToName
+a	701	1	turns
+a	701	2	Local	0	4
+a	701	3	154	8
+n	699	init	Initialized
+n	702	1	Binary
+a	703	1	Add
+n	703	2	Name
+a	704	1	k
+a	704	2	Local	0	2
+a	704	3	154	24
+n	703	3	Name
+a	705	1	shift
+a	705	2	Local	0	1
+a	705	3	154	28
+a	703	4	154	26
+a	699	at	154	8
+n	655	statements	Declare
+a	706	1	Const
+n	706	2	Declarator
+n	707	pattern	Leaf
+n	708	1	ToName
+a	709	1	quadrant
+a	709	2	Local	0	5
+a	709	3	155	8
+n	707	init	Initialized
+n	710	1	Binary
+a	711	1	Subtract
+n	711	2	Name
+a	712	1	turns
+a	712	2	Local	0	4
+a	712	3	155	27
+n	711	3	Binary
+a	713	1	Multiply
+n	713	2	Number
+a	714	1	4010000000000000
+a	714	2	Integer
+n	713	3	Call
+n	715	1	Name
+a	716	1	math_floor
+a	716	2	Global	20
+a	716	3	155	39
+n	715	2	Single
+n	717	1	Binary
+a	718	1	Divide
+n	718	2	Name
+a	719	1	turns
+a	719	2	Local	0	4
+a	719	3	155	50
+n	718	3	Number
+a	720	1	4010000000000000
+a	720	2	Integer
+a	718	4	155	56
+a	715	3	155	49
+a	713	4	155	37
+a	711	4	155	33
+a	707	at	155	8
+n	655	statements	If
+n	721	1	Binary
+a	722	1	StrictEqual
+n	722	2	Name
+a	723	1	quadrant
+a	723	2	Local	0	5
+a	723	3	156	6
+n	722	3	Number
+a	724	1	0000000000000000
+a	724	2	Integer
+a	722	4	156	15
+n	721	2	Return
+n	725	1	Call
+n	726	1	Name
+a	727	1	math_sin_near
+a	727	2	Local	1	13
+a	727	3	156	29
+n	726	2	Single
+n	728	1	Name
+a	729	1	r
+a	729	2	Local	0	3
+a	729	3	156	43
+a	726	3	156	42
+n	721	3	Empty
+n	655	statements	If
+n	731	1	Binary
+a	732	1	StrictEqual
+n	732	2	Name
+a	733	1	quadrant
+a	733	2	Local	0	5
+a	733	3	157	6
+n	732	3	Number
+a	734	1	3ff0000000000000
+a	734	2	Integer
+a	732	4	157	15
+n	731	2	Return
+n	735	1	Call
+n	736	1	Name
+a	737	1	math_cos_near
+a	737	2	Local	1	14
+a	737	3	157	29
+n	736	2	Single
+n	738	1	Name
+a	739	1	r
+a	739	2	Local	0	3
+a	739	3	157	43
+a	736	3	157	42
+n	731	3	Empty
+n	655	statements	If
+n	741	1	Binary
+a	742	1	StrictEqual
+n	742	2	Name
+a	743	1	quadrant
+a	743	2	Local	0	5
+a	743	3	158	6
+n	742	3	Number
+a	744	1	4000000000000000
+a	744	2	Integer
+a	742	4	158	15
+n	741	2	Return
+n	745	1	Unary
+a	746	1	Negate
+n	746	2	Call
+n	747	1	Name
+a	748	1	math_sin_near
+a	748	2	Local	1	13
+a	748	3	158	30
+n	747	2	Single
+n	749	1	Name
+a	750	1	r
+a	750	2	Local	0	3
+a	750	3	158	44
+a	747	3	158	43
+a	746	3	158	29
+n	741	3	Empty
+n	655	statements	Return
+n	752	1	Unary
+a	753	1	Negate
+n	753	2	Call
 n	754	1	Name
-a	755	1	r
-a	755	2	Local	0	3
-a	755	3	158	44
-a	752	3	158	43
-a	751	3	158	29
-n	746	3	Empty
-n	658	statements	Return
-n	757	1	Unary
-a	758	1	Negate
-n	758	2	Call
-n	759	1	Name
-a	760	1	math_cos_near
-a	760	2	Local	1	14
-a	760	3	159	10
-n	759	2	Single
-n	761	1	Name
-a	762	1	r
-a	762	2	Local	0	3
-a	762	3	159	24
-a	759	3	159	23
-a	758	3	159	9
-a	658	capture	CapturesNothing
-a	658	form	Ordinary
-a	658	at	150	1
-a	657	2	Local	0	15
+a	755	1	math_cos_near
+a	755	2	Local	1	14
+a	755	3	159	10
+n	754	2	Single
+n	756	1	Name
+a	757	1	r
+a	757	2	Local	0	3
+a	757	3	159	24
+a	754	3	159	23
+a	753	3	159	9
+a	655	capture	CapturesNothing
+a	655	form	Ordinary
+a	655	at	150	1
+a	654	2	Local	0	15
 n	1	statements	FunctionDeclaration
-n	763	1	FunctionDefinition
-a	764	name	math_sin
-a	764	parameters	x
-n	764	binding	Plain
-a	764	names	x
-n	764	statements	Return
-n	766	1	Call
-n	767	1	Name
-a	768	1	math_turned
-a	768	2	Local	1	15
-a	768	3	163	9
-n	767	2	Single
-n	769	1	Name
-a	770	1	x
-a	770	2	Local	0	0
-a	770	3	163	21
-n	767	2	Single
-n	771	1	Number
-a	772	1	0000000000000000
-a	772	2	Integer
-a	767	3	163	20
-a	764	capture	CapturesNothing
-a	764	form	Ordinary
-a	764	at	162	1
-a	763	2	Local	0	16
+n	758	1	FunctionDefinition
+a	759	name	math_sin
+a	759	parameters	x
+n	759	binding	Plain
+a	759	names	x
+n	759	statements	Return
+n	761	1	Call
+n	762	1	Name
+a	763	1	math_turned
+a	763	2	Local	1	15
+a	763	3	163	9
+n	762	2	Single
+n	764	1	Name
+a	765	1	x
+a	765	2	Local	0	0
+a	765	3	163	21
+n	762	2	Single
+n	766	1	Number
+a	767	1	0000000000000000
+a	767	2	Integer
+a	762	3	163	20
+a	759	capture	CapturesNothing
+a	759	form	Ordinary
+a	759	at	162	1
+a	758	2	Local	0	16
 n	1	statements	FunctionDeclaration
-n	773	1	FunctionDefinition
-a	774	name	math_cos
-a	774	parameters	x
-n	774	binding	Plain
-a	774	names	x
-n	774	statements	Return
-n	776	1	Call
-n	777	1	Name
-a	778	1	math_turned
-a	778	2	Local	1	15
-a	778	3	167	9
-n	777	2	Single
-n	779	1	Name
-a	780	1	x
-a	780	2	Local	0	0
-a	780	3	167	21
-n	777	2	Single
-n	781	1	Number
-a	782	1	3ff0000000000000
-a	782	2	Integer
-a	777	3	167	20
-a	774	capture	CapturesNothing
-a	774	form	Ordinary
-a	774	at	166	1
-a	773	2	Local	0	17
+n	768	1	FunctionDefinition
+a	769	name	math_cos
+a	769	parameters	x
+n	769	binding	Plain
+a	769	names	x
+n	769	statements	Return
+n	771	1	Call
+n	772	1	Name
+a	773	1	math_turned
+a	773	2	Local	1	15
+a	773	3	167	9
+n	772	2	Single
+n	774	1	Name
+a	775	1	x
+a	775	2	Local	0	0
+a	775	3	167	21
+n	772	2	Single
+n	776	1	Number
+a	777	1	3ff0000000000000
+a	777	2	Integer
+a	772	3	167	20
+a	769	capture	CapturesNothing
+a	769	form	Ordinary
+a	769	at	166	1
+a	768	2	Local	0	17
 n	1	statements	FunctionDeclaration
-n	783	1	FunctionDefinition
-a	784	name	math_tan
-a	784	parameters	x
-n	784	binding	Plain
-a	784	names	x
-n	784	statements	Return
-n	786	1	Binary
-a	787	1	Divide
-n	787	2	Call
-n	788	1	Name
-a	789	1	math_sin
-a	789	2	Local	1	16
-a	789	3	171	9
-n	788	2	Single
-n	790	1	Name
-a	791	1	x
-a	791	2	Local	0	0
-a	791	3	171	18
-a	788	3	171	17
-n	787	3	Call
-n	792	1	Name
-a	793	1	math_cos
-a	793	2	Local	1	17
-a	793	3	171	23
-n	792	2	Single
-n	794	1	Name
-a	795	1	x
-a	795	2	Local	0	0
-a	795	3	171	32
-a	792	3	171	31
-a	787	4	171	21
-a	784	capture	CapturesNothing
-a	784	form	Ordinary
-a	784	at	170	1
-a	783	2	Local	0	18
+n	778	1	FunctionDefinition
+a	779	name	math_tan
+a	779	parameters	x
+n	779	binding	Plain
+a	779	names	x
+n	779	statements	Return
+n	781	1	Binary
+a	782	1	Divide
+n	782	2	Call
+n	783	1	Name
+a	784	1	math_sin
+a	784	2	Local	1	16
+a	784	3	171	9
+n	783	2	Single
+n	785	1	Name
+a	786	1	x
+a	786	2	Local	0	0
+a	786	3	171	18
+a	783	3	171	17
+n	782	3	Call
+n	787	1	Name
+a	788	1	math_cos
+a	788	2	Local	1	17
+a	788	3	171	23
+n	787	2	Single
+n	789	1	Name
+a	790	1	x
+a	790	2	Local	0	0
+a	790	3	171	32
+a	787	3	171	31
+a	782	4	171	21
+a	779	capture	CapturesNothing
+a	779	form	Ordinary
+a	779	at	170	1
+a	778	2	Local	0	18
 n	1	statements	FunctionDeclaration
-n	796	1	FunctionDefinition
-a	797	name	math_atan
-a	797	parameters	x
-n	797	binding	Plain
-a	797	names	x
-a	797	names	x2
-a	797	names	power
-a	797	names	sum
-a	797	names	n
-a	797	names	sign
-n	797	statements	If
-n	799	1	Binary
-a	800	1	StrictNotEqual
-n	800	2	Name
-a	801	1	x
-a	801	2	Local	0	0
-a	801	3	177	6
-n	800	3	Name
-a	802	1	x
-a	802	2	Local	0	0
-a	802	3	177	12
-a	800	4	177	8
-n	799	2	Return
-n	803	1	Name
-a	804	1	x
-a	804	2	Local	0	0
-a	804	3	177	22
-n	799	3	Empty
-n	797	statements	If
-n	806	1	Binary
-a	807	1	Less
-n	807	2	Name
-a	808	1	x
-a	808	2	Local	0	0
-a	808	3	178	6
-n	807	3	Number
-a	809	1	0000000000000000
-a	809	2	Integer
-a	807	4	178	8
-n	806	2	Return
-n	810	1	Unary
-a	811	1	Negate
-n	811	2	Call
-n	812	1	Name
-a	813	1	math_atan
-a	813	2	Local	1	19
-a	813	3	178	21
-n	812	2	Single
-n	814	1	Unary
-a	815	1	Negate
-n	815	2	Name
-a	816	1	x
-a	816	2	Local	0	0
-a	816	3	178	32
-a	815	3	178	31
-a	812	3	178	30
-a	811	3	178	20
-n	806	3	Empty
-n	797	statements	If
-n	818	1	Binary
-a	819	1	Greater
-n	819	2	Name
-a	820	1	x
-a	820	2	Local	0	0
-a	820	3	179	6
-n	819	3	Number
-a	821	1	3ff0000000000000
-a	821	2	Integer
-a	819	4	179	8
-n	818	2	Return
+n	791	1	FunctionDefinition
+a	792	name	math_atan
+a	792	parameters	x
+n	792	binding	Plain
+a	792	names	x
+a	792	names	x2
+a	792	names	power
+a	792	names	sum
+a	792	names	n
+a	792	names	sign
+n	792	statements	If
+n	794	1	Binary
+a	795	1	StrictNotEqual
+n	795	2	Name
+a	796	1	x
+a	796	2	Local	0	0
+a	796	3	177	6
+n	795	3	Name
+a	797	1	x
+a	797	2	Local	0	0
+a	797	3	177	12
+a	795	4	177	8
+n	794	2	Return
+n	798	1	Name
+a	799	1	x
+a	799	2	Local	0	0
+a	799	3	177	22
+n	794	3	Empty
+n	792	statements	If
+n	801	1	Binary
+a	802	1	Less
+n	802	2	Name
+a	803	1	x
+a	803	2	Local	0	0
+a	803	3	178	6
+n	802	3	Number
+a	804	1	0000000000000000
+a	804	2	Integer
+a	802	4	178	8
+n	801	2	Return
+n	805	1	Unary
+a	806	1	Negate
+n	806	2	Call
+n	807	1	Name
+a	808	1	math_atan
+a	808	2	Local	1	19
+a	808	3	178	21
+n	807	2	Single
+n	809	1	Unary
+a	810	1	Negate
+n	810	2	Name
+a	811	1	x
+a	811	2	Local	0	0
+a	811	3	178	32
+a	810	3	178	31
+a	807	3	178	30
+a	806	3	178	20
+n	801	3	Empty
+n	792	statements	If
+n	813	1	Binary
+a	814	1	Greater
+n	814	2	Name
+a	815	1	x
+a	815	2	Local	0	0
+a	815	3	179	6
+n	814	3	Number
+a	816	1	3ff0000000000000
+a	816	2	Integer
+a	814	4	179	8
+n	813	2	Return
+n	817	1	Binary
+a	818	1	Subtract
+n	818	2	Name
+a	819	1	MATH_PIO2
+a	819	2	Local	1	6
+a	819	3	179	20
+n	818	3	Call
+n	820	1	Name
+a	821	1	math_atan
+a	821	2	Local	1	19
+a	821	3	179	32
+n	820	2	Single
 n	822	1	Binary
-a	823	1	Subtract
-n	823	2	Name
-a	824	1	MATH_PIO2
-a	824	2	Local	1	6
-a	824	3	179	20
-n	823	3	Call
-n	825	1	Name
-a	826	1	math_atan
-a	826	2	Local	1	19
-a	826	3	179	32
-n	825	2	Single
+a	823	1	Divide
+n	823	2	Number
+a	824	1	3ff0000000000000
+a	824	2	Integer
+n	823	3	Name
+a	825	1	x
+a	825	2	Local	0	0
+a	825	3	179	46
+a	823	4	179	44
+a	820	3	179	41
+a	818	4	179	30
+n	813	3	Empty
+n	792	statements	If
 n	827	1	Binary
-a	828	1	Divide
-n	828	2	Number
-a	829	1	3ff0000000000000
-a	829	2	Integer
-n	828	3	Name
-a	830	1	x
-a	830	2	Local	0	0
-a	830	3	179	46
-a	828	4	179	44
-a	825	3	179	41
-a	823	4	179	30
-n	818	3	Empty
-n	797	statements	If
-n	832	1	Binary
-a	833	1	Greater
-n	833	2	Name
-a	834	1	x
-a	834	2	Local	0	0
-a	834	3	180	6
-n	833	3	Number
-a	835	1	3fd126145e9ecd56
-a	835	2	Decimal
-a	833	4	180	8
-n	832	2	Return
+a	828	1	Greater
+n	828	2	Name
+a	829	1	x
+a	829	2	Local	0	0
+a	829	3	180	6
+n	828	3	Number
+a	830	1	3fd126145e9ecd56
+a	830	2	Decimal
+a	828	4	180	8
+n	827	2	Return
+n	831	1	Binary
+a	832	1	Add
+n	832	2	Name
+a	833	1	MATH_PIO6
+a	833	2	Local	1	7
+a	833	3	180	37
+n	832	3	Call
+n	834	1	Name
+a	835	1	math_atan
+a	835	2	Local	1	19
+a	835	3	180	49
+n	834	2	Single
 n	836	1	Binary
-a	837	1	Add
-n	837	2	Name
-a	838	1	MATH_PIO6
-a	838	2	Local	1	7
-a	838	3	180	37
-n	837	3	Call
-n	839	1	Name
-a	840	1	math_atan
-a	840	2	Local	1	19
-a	840	3	180	49
-n	839	2	Single
-n	841	1	Binary
-a	842	1	Divide
-n	842	2	Binary
-a	843	1	Subtract
-n	843	2	Binary
-a	844	1	Multiply
-n	844	2	Name
-a	845	1	x
-a	845	2	Local	0	0
-a	845	3	180	60
-n	844	3	Name
-a	846	1	MATH_SQRT3
-a	846	2	Local	1	8
-a	846	3	180	64
-a	844	4	180	62
-n	843	3	Number
-a	847	1	3ff0000000000000
-a	847	2	Integer
-a	843	4	180	75
-n	842	3	Binary
-a	848	1	Add
-n	848	2	Name
-a	849	1	x
-a	849	2	Local	0	0
-a	849	3	180	83
-n	848	3	Name
-a	850	1	MATH_SQRT3
-a	850	2	Local	1	8
-a	850	3	180	87
-a	848	4	180	85
-a	842	4	180	80
-a	839	3	180	58
-a	837	4	180	47
-n	832	3	Empty
-n	797	statements	Declare
-a	852	1	Const
-n	852	2	Declarator
-n	853	pattern	Leaf
-n	854	1	ToName
-a	855	1	x2
-a	855	2	Local	0	1
-a	855	3	181	8
-n	853	init	Initialized
-n	856	1	Binary
-a	857	1	Multiply
-n	857	2	Name
-a	858	1	x
-a	858	2	Local	0	0
-a	858	3	181	21
-n	857	3	Name
-a	859	1	x
-a	859	2	Local	0	0
-a	859	3	181	25
-a	857	4	181	23
-a	853	at	181	8
-n	797	statements	Declare
-a	860	1	Let
-n	860	2	Declarator
-n	861	pattern	Leaf
-n	862	1	ToName
-a	863	1	power
-a	863	2	Local	0	2
-a	863	3	182	6
-n	861	init	Initialized
-n	864	1	Name
-a	865	1	x
-a	865	2	Local	0	0
-a	865	3	182	22
-a	861	at	182	6
-n	797	statements	Declare
-a	866	1	Let
-n	866	2	Declarator
-n	867	pattern	Leaf
-n	868	1	ToName
-a	869	1	sum
-a	869	2	Local	0	3
-a	869	3	183	6
-n	867	init	Initialized
-n	870	1	Name
-a	871	1	x
-a	871	2	Local	0	0
-a	871	3	183	20
-a	867	at	183	6
-n	797	statements	Declare
-a	872	1	Let
-n	872	2	Declarator
-n	873	pattern	Leaf
-n	874	1	ToName
-a	875	1	n
-a	875	2	Local	0	4
-a	875	3	184	6
-n	873	init	Initialized
-n	876	1	Number
-a	877	1	4008000000000000
-a	877	2	Integer
-a	873	at	184	6
-n	797	statements	Declare
-a	878	1	Let
-n	878	2	Declarator
-n	879	pattern	Leaf
-n	880	1	ToName
-a	881	1	sign
-a	881	2	Local	0	5
-a	881	3	185	6
-n	879	init	Initialized
-n	882	1	Unary
-a	883	1	Negate
-n	883	2	Number
-a	884	1	3ff0000000000000
+a	837	1	Divide
+n	837	2	Binary
+a	838	1	Subtract
+n	838	2	Binary
+a	839	1	Multiply
+n	839	2	Name
+a	840	1	x
+a	840	2	Local	0	0
+a	840	3	180	60
+n	839	3	Name
+a	841	1	MATH_SQRT3
+a	841	2	Local	1	8
+a	841	3	180	64
+a	839	4	180	62
+n	838	3	Number
+a	842	1	3ff0000000000000
+a	842	2	Integer
+a	838	4	180	75
+n	837	3	Binary
+a	843	1	Add
+n	843	2	Name
+a	844	1	x
+a	844	2	Local	0	0
+a	844	3	180	83
+n	843	3	Name
+a	845	1	MATH_SQRT3
+a	845	2	Local	1	8
+a	845	3	180	87
+a	843	4	180	85
+a	837	4	180	80
+a	834	3	180	58
+a	832	4	180	47
+n	827	3	Empty
+n	792	statements	Declare
+a	847	1	Const
+n	847	2	Declarator
+n	848	pattern	Leaf
+n	849	1	ToName
+a	850	1	x2
+a	850	2	Local	0	1
+a	850	3	181	8
+n	848	init	Initialized
+n	851	1	Binary
+a	852	1	Multiply
+n	852	2	Name
+a	853	1	x
+a	853	2	Local	0	0
+a	853	3	181	21
+n	852	3	Name
+a	854	1	x
+a	854	2	Local	0	0
+a	854	3	181	25
+a	852	4	181	23
+a	848	at	181	8
+n	792	statements	Declare
+a	855	1	Let
+n	855	2	Declarator
+n	856	pattern	Leaf
+n	857	1	ToName
+a	858	1	power
+a	858	2	Local	0	2
+a	858	3	182	6
+n	856	init	Initialized
+n	859	1	Name
+a	860	1	x
+a	860	2	Local	0	0
+a	860	3	182	22
+a	856	at	182	6
+n	792	statements	Declare
+a	861	1	Let
+n	861	2	Declarator
+n	862	pattern	Leaf
+n	863	1	ToName
+a	864	1	sum
+a	864	2	Local	0	3
+a	864	3	183	6
+n	862	init	Initialized
+n	865	1	Name
+a	866	1	x
+a	866	2	Local	0	0
+a	866	3	183	20
+a	862	at	183	6
+n	792	statements	Declare
+a	867	1	Let
+n	867	2	Declarator
+n	868	pattern	Leaf
+n	869	1	ToName
+a	870	1	n
+a	870	2	Local	0	4
+a	870	3	184	6
+n	868	init	Initialized
+n	871	1	Number
+a	872	1	4008000000000000
+a	872	2	Integer
+a	868	at	184	6
+n	792	statements	Declare
+a	873	1	Let
+n	873	2	Declarator
+n	874	pattern	Leaf
+n	875	1	ToName
+a	876	1	sign
+a	876	2	Local	0	5
+a	876	3	185	6
+n	874	init	Initialized
+n	877	1	Unary
+a	878	1	Negate
+n	878	2	Number
+a	879	1	3ff0000000000000
+a	879	2	Integer
+a	878	3	185	21
+a	874	at	185	6
+n	792	statements	While
+n	880	1	WhileLoop
+n	881	test	Binary
+a	882	1	LessOrEqual
+n	882	2	Name
+a	883	1	n
+a	883	2	Local	0	4
+a	883	3	186	9
+n	882	3	Number
+a	884	1	4044800000000000
 a	884	2	Integer
-a	883	3	185	21
-a	879	at	185	6
-n	797	statements	While
-n	885	1	WhileLoop
-n	886	test	Binary
-a	887	1	LessOrEqual
-n	887	2	Name
-a	888	1	n
-a	888	2	Local	0	4
-a	888	3	186	9
-n	887	3	Number
-a	889	1	4044800000000000
-a	889	2	Integer
-a	887	4	186	11
-n	886	body	BlockStatement
-n	890	1	Block
-n	891	statements	Expression
-n	892	1	Assign
-n	893	1	ToName
-a	894	1	power
-a	894	2	Local	0	2
-a	894	3	187	3
-a	893	2	Set
-n	893	3	Binary
-a	895	1	Multiply
-n	895	2	Name
-a	896	1	power
-a	896	2	Local	0	2
-a	896	3	187	11
-n	895	3	Name
-a	897	1	x2
-a	897	2	Local	0	1
-a	897	3	187	19
-a	895	4	187	17
-a	893	4	187	3
-n	891	statements	Expression
-n	898	1	Assign
-n	899	1	ToName
-a	900	1	sum
-a	900	2	Local	0	3
-a	900	3	188	3
-a	899	2	Set
-n	899	3	Binary
-a	901	1	Add
-n	901	2	Name
-a	902	1	sum
-a	902	2	Local	0	3
-a	902	3	188	9
-n	901	3	Binary
-a	903	1	Divide
-n	903	2	Binary
-a	904	1	Multiply
-n	904	2	Name
+a	882	4	186	11
+n	881	body	BlockStatement
+n	885	1	Block
+n	886	statements	Expression
+n	887	1	Assign
+n	888	1	ToName
+a	889	1	power
+a	889	2	Local	0	2
+a	889	3	187	3
+a	888	2	Set
+n	888	3	Binary
+a	890	1	Multiply
+n	890	2	Name
+a	891	1	power
+a	891	2	Local	0	2
+a	891	3	187	11
+n	890	3	Name
+a	892	1	x2
+a	892	2	Local	0	1
+a	892	3	187	19
+a	890	4	187	17
+a	888	4	187	3
+n	886	statements	Expression
+n	893	1	Assign
+n	894	1	ToName
+a	895	1	sum
+a	895	2	Local	0	3
+a	895	3	188	3
+a	894	2	Set
+n	894	3	Binary
+a	896	1	Add
+n	896	2	Name
+a	897	1	sum
+a	897	2	Local	0	3
+a	897	3	188	9
+n	896	3	Binary
+a	898	1	Divide
+n	898	2	Binary
+a	899	1	Multiply
+n	899	2	Name
+a	900	1	sign
+a	900	2	Local	0	5
+a	900	3	188	15
+n	899	3	Name
+a	901	1	power
+a	901	2	Local	0	2
+a	901	3	188	22
+a	899	4	188	20
+n	898	3	Name
+a	902	1	n
+a	902	2	Local	0	4
+a	902	3	188	30
+a	898	4	188	28
+a	896	4	188	13
+a	894	4	188	3
+n	886	statements	Expression
+n	903	1	Assign
+n	904	1	ToName
 a	905	1	sign
 a	905	2	Local	0	5
-a	905	3	188	15
-n	904	3	Name
-a	906	1	power
-a	906	2	Local	0	2
-a	906	3	188	22
-a	904	4	188	20
-n	903	3	Name
-a	907	1	n
-a	907	2	Local	0	4
-a	907	3	188	30
-a	903	4	188	28
-a	901	4	188	13
-a	899	4	188	3
-n	891	statements	Expression
+a	905	3	189	3
+a	904	2	Set
+n	904	3	Unary
+a	906	1	Negate
+n	906	2	Name
+a	907	1	sign
+a	907	2	Local	0	5
+a	907	3	189	11
+a	906	3	189	10
+a	904	4	189	3
+n	886	statements	Expression
 n	908	1	Assign
 n	909	1	ToName
-a	910	1	sign
-a	910	2	Local	0	5
-a	910	3	189	3
+a	910	1	n
+a	910	2	Local	0	4
+a	910	3	190	3
 a	909	2	Set
-n	909	3	Unary
-a	911	1	Negate
+n	909	3	Binary
+a	911	1	Add
 n	911	2	Name
-a	912	1	sign
-a	912	2	Local	0	5
-a	912	3	189	11
-a	911	3	189	10
-a	909	4	189	3
-n	891	statements	Expression
-n	913	1	Assign
-n	914	1	ToName
-a	915	1	n
-a	915	2	Local	0	4
-a	915	3	190	3
-a	914	2	Set
-n	914	3	Binary
-a	916	1	Add
-n	916	2	Name
-a	917	1	n
-a	917	2	Local	0	4
-a	917	3	190	7
-n	916	3	Number
-a	918	1	4000000000000000
-a	918	2	Integer
-a	916	4	190	9
-a	914	4	190	3
-n	891	scoping	Unscoped
-a	891	capture	CapturesNothing
-a	886	order	TestFirst
-n	797	statements	Return
-n	920	1	Name
-a	921	1	sum
-a	921	2	Local	0	3
-a	921	3	192	9
-a	797	capture	CapturesNothing
-a	797	form	Ordinary
-a	797	at	176	1
-a	796	2	Local	0	19
+a	912	1	n
+a	912	2	Local	0	4
+a	912	3	190	7
+n	911	3	Number
+a	913	1	4000000000000000
+a	913	2	Integer
+a	911	4	190	9
+a	909	4	190	3
+n	886	scoping	Unscoped
+a	886	capture	CapturesNothing
+a	881	order	TestFirst
+n	792	statements	Return
+n	915	1	Name
+a	916	1	sum
+a	916	2	Local	0	3
+a	916	3	192	9
+a	792	capture	CapturesNothing
+a	792	form	Ordinary
+a	792	at	176	1
+a	791	2	Local	0	19
 n	1	statements	FunctionDeclaration
-n	922	1	FunctionDefinition
-a	923	name	math_atan2
-a	923	parameters	y
-a	923	parameters	x
-n	923	binding	Plain
-a	923	names	y
-a	923	names	x
-n	923	statements	If
-n	925	1	Logical
-a	926	1	Or
-n	926	2	Binary
-a	927	1	StrictNotEqual
-n	927	2	Name
-a	928	1	x
-a	928	2	Local	0	1
-a	928	3	197	6
-n	927	3	Name
-a	929	1	x
-a	929	2	Local	0	1
-a	929	3	197	12
-a	927	4	197	8
-n	926	3	Binary
-a	930	1	StrictNotEqual
-n	930	2	Name
-a	931	1	y
-a	931	2	Local	0	0
-a	931	3	197	17
-n	930	3	Name
-a	932	1	y
-a	932	2	Local	0	0
-a	932	3	197	23
-a	930	4	197	19
-n	925	2	Return
-n	933	1	Name
-a	934	1	NaN
-a	934	2	Global	6
-a	934	3	197	33
-n	925	3	Empty
-n	923	statements	If
-n	936	1	Binary
-a	937	1	Greater
-n	937	2	Name
-a	938	1	x
-a	938	2	Local	0	1
-a	938	3	198	6
-n	937	3	Number
-a	939	1	0000000000000000
-a	939	2	Integer
-a	937	4	198	8
-n	936	2	Return
-n	940	1	Call
-n	941	1	Name
-a	942	1	math_atan
-a	942	2	Local	1	19
-a	942	3	198	20
-n	941	2	Single
+n	917	1	FunctionDefinition
+a	918	name	math_atan2
+a	918	parameters	y
+a	918	parameters	x
+n	918	binding	Plain
+a	918	names	y
+a	918	names	x
+n	918	statements	If
+n	920	1	Logical
+a	921	1	Or
+n	921	2	Binary
+a	922	1	StrictNotEqual
+n	922	2	Name
+a	923	1	x
+a	923	2	Local	0	1
+a	923	3	197	6
+n	922	3	Name
+a	924	1	x
+a	924	2	Local	0	1
+a	924	3	197	12
+a	922	4	197	8
+n	921	3	Binary
+a	925	1	StrictNotEqual
+n	925	2	Name
+a	926	1	y
+a	926	2	Local	0	0
+a	926	3	197	17
+n	925	3	Name
+a	927	1	y
+a	927	2	Local	0	0
+a	927	3	197	23
+a	925	4	197	19
+n	920	2	Return
+n	928	1	Name
+a	929	1	NaN
+a	929	2	Global	6
+a	929	3	197	33
+n	920	3	Empty
+n	918	statements	If
+n	931	1	Binary
+a	932	1	Greater
+n	932	2	Name
+a	933	1	x
+a	933	2	Local	0	1
+a	933	3	198	6
+n	932	3	Number
+a	934	1	0000000000000000
+a	934	2	Integer
+a	932	4	198	8
+n	931	2	Return
+n	935	1	Call
+n	936	1	Name
+a	937	1	math_atan
+a	937	2	Local	1	19
+a	937	3	198	20
+n	936	2	Single
+n	938	1	Binary
+a	939	1	Divide
+n	939	2	Name
+a	940	1	y
+a	940	2	Local	0	0
+a	940	3	198	30
+n	939	3	Name
+a	941	1	x
+a	941	2	Local	0	1
+a	941	3	198	34
+a	939	4	198	32
+a	936	3	198	29
+n	931	3	Empty
+n	918	statements	If
 n	943	1	Binary
-a	944	1	Divide
+a	944	1	Less
 n	944	2	Name
-a	945	1	y
-a	945	2	Local	0	0
-a	945	3	198	30
-n	944	3	Name
-a	946	1	x
-a	946	2	Local	0	1
-a	946	3	198	34
-a	944	4	198	32
-a	941	3	198	29
-n	936	3	Empty
-n	923	statements	If
-n	948	1	Binary
-a	949	1	Less
-n	949	2	Name
-a	950	1	x
-a	950	2	Local	0	1
-a	950	3	199	6
-n	949	3	Number
-a	951	1	0000000000000000
-a	951	2	Integer
-a	949	4	199	8
-n	948	2	BlockStatement
-n	952	1	Block
-n	953	statements	If
-n	954	1	Binary
-a	955	1	GreaterOrEqual
-n	955	2	Name
-a	956	1	y
-a	956	2	Local	0	0
-a	956	3	200	7
-n	955	3	Number
-a	957	1	0000000000000000
-a	957	2	Integer
-a	955	4	200	9
-n	954	2	Return
-n	958	1	Binary
-a	959	1	Add
-n	959	2	Call
-n	960	1	Name
-a	961	1	math_atan
-a	961	2	Local	1	19
-a	961	3	200	22
-n	960	2	Single
-n	962	1	Binary
-a	963	1	Divide
-n	963	2	Name
-a	964	1	y
-a	964	2	Local	0	0
-a	964	3	200	32
-n	963	3	Name
-a	965	1	x
-a	965	2	Local	0	1
-a	965	3	200	36
-a	963	4	200	34
-a	960	3	200	31
-n	959	3	Name
-a	966	1	MATH_PI
-a	966	2	Local	1	5
-a	966	3	200	41
-a	959	4	200	39
-n	954	3	Empty
-n	953	statements	Return
-n	968	1	Binary
-a	969	1	Subtract
-n	969	2	Call
-n	970	1	Name
-a	971	1	math_atan
-a	971	2	Local	1	19
-a	971	3	201	10
-n	970	2	Single
-n	972	1	Binary
-a	973	1	Divide
-n	973	2	Name
-a	974	1	y
-a	974	2	Local	0	0
-a	974	3	201	20
-n	973	3	Name
-a	975	1	x
-a	975	2	Local	0	1
-a	975	3	201	24
-a	973	4	201	22
-a	970	3	201	19
-n	969	3	Name
-a	976	1	MATH_PI
-a	976	2	Local	1	5
-a	976	3	201	29
-a	969	4	201	27
-n	953	scoping	Unscoped
-a	953	capture	CapturesNothing
-n	948	3	Empty
-n	923	statements	If
-n	979	1	Binary
-a	980	1	Greater
-n	980	2	Name
-a	981	1	y
-a	981	2	Local	0	0
-a	981	3	203	6
-n	980	3	Number
-a	982	1	0000000000000000
-a	982	2	Integer
-a	980	4	203	8
-n	979	2	Return
-n	983	1	Name
-a	984	1	MATH_PIO2
-a	984	2	Local	1	6
-a	984	3	203	20
-n	979	3	Empty
-n	923	statements	If
-n	986	1	Binary
-a	987	1	Less
-n	987	2	Name
-a	988	1	y
-a	988	2	Local	0	0
-a	988	3	204	6
-n	987	3	Number
-a	989	1	0000000000000000
-a	989	2	Integer
-a	987	4	204	8
-n	986	2	Return
-n	990	1	Unary
-a	991	1	Negate
-n	991	2	Name
-a	992	1	MATH_PIO2
-a	992	2	Local	1	6
-a	992	3	204	21
-a	991	3	204	20
-n	986	3	Empty
-n	923	statements	Return
-n	994	1	Number
-a	995	1	0000000000000000
-a	995	2	Integer
-a	923	capture	CapturesNothing
-a	923	form	Ordinary
-a	923	at	196	1
-a	922	2	Local	0	20
+a	945	1	x
+a	945	2	Local	0	1
+a	945	3	199	6
+n	944	3	Number
+a	946	1	0000000000000000
+a	946	2	Integer
+a	944	4	199	8
+n	943	2	BlockStatement
+n	947	1	Block
+n	948	statements	If
+n	949	1	Binary
+a	950	1	GreaterOrEqual
+n	950	2	Name
+a	951	1	y
+a	951	2	Local	0	0
+a	951	3	200	7
+n	950	3	Number
+a	952	1	0000000000000000
+a	952	2	Integer
+a	950	4	200	9
+n	949	2	Return
+n	953	1	Binary
+a	954	1	Add
+n	954	2	Call
+n	955	1	Name
+a	956	1	math_atan
+a	956	2	Local	1	19
+a	956	3	200	22
+n	955	2	Single
+n	957	1	Binary
+a	958	1	Divide
+n	958	2	Name
+a	959	1	y
+a	959	2	Local	0	0
+a	959	3	200	32
+n	958	3	Name
+a	960	1	x
+a	960	2	Local	0	1
+a	960	3	200	36
+a	958	4	200	34
+a	955	3	200	31
+n	954	3	Name
+a	961	1	MATH_PI
+a	961	2	Local	1	5
+a	961	3	200	41
+a	954	4	200	39
+n	949	3	Empty
+n	948	statements	Return
+n	963	1	Binary
+a	964	1	Subtract
+n	964	2	Call
+n	965	1	Name
+a	966	1	math_atan
+a	966	2	Local	1	19
+a	966	3	201	10
+n	965	2	Single
+n	967	1	Binary
+a	968	1	Divide
+n	968	2	Name
+a	969	1	y
+a	969	2	Local	0	0
+a	969	3	201	20
+n	968	3	Name
+a	970	1	x
+a	970	2	Local	0	1
+a	970	3	201	24
+a	968	4	201	22
+a	965	3	201	19
+n	964	3	Name
+a	971	1	MATH_PI
+a	971	2	Local	1	5
+a	971	3	201	29
+a	964	4	201	27
+n	948	scoping	Unscoped
+a	948	capture	CapturesNothing
+n	943	3	Empty
+n	918	statements	If
+n	974	1	Binary
+a	975	1	Greater
+n	975	2	Name
+a	976	1	y
+a	976	2	Local	0	0
+a	976	3	203	6
+n	975	3	Number
+a	977	1	0000000000000000
+a	977	2	Integer
+a	975	4	203	8
+n	974	2	Return
+n	978	1	Name
+a	979	1	MATH_PIO2
+a	979	2	Local	1	6
+a	979	3	203	20
+n	974	3	Empty
+n	918	statements	If
+n	981	1	Binary
+a	982	1	Less
+n	982	2	Name
+a	983	1	y
+a	983	2	Local	0	0
+a	983	3	204	6
+n	982	3	Number
+a	984	1	0000000000000000
+a	984	2	Integer
+a	982	4	204	8
+n	981	2	Return
+n	985	1	Unary
+a	986	1	Negate
+n	986	2	Name
+a	987	1	MATH_PIO2
+a	987	2	Local	1	6
+a	987	3	204	21
+a	986	3	204	20
+n	981	3	Empty
+n	918	statements	Return
+n	989	1	Number
+a	990	1	0000000000000000
+a	990	2	Integer
+a	918	capture	CapturesNothing
+a	918	form	Ordinary
+a	918	at	196	1
+a	917	2	Local	0	20
 n	1	scoping	Scoped
-a	996	1	MATH_LN2_HI
-a	996	1	MATH_LN2_LO
-a	996	1	MATH_LN2
-a	996	1	MATH_PIO2_HI
-a	996	1	MATH_PIO2_LO
-a	996	1	MATH_PI
-a	996	1	MATH_PIO2
-a	996	1	MATH_PIO6
-a	996	1	MATH_SQRT3
-a	996	1	math_two_to
-a	996	1	math_exp
-a	996	1	math_log
-a	996	1	math_pow
-a	996	1	math_sin_near
-a	996	1	math_cos_near
-a	996	1	math_turned
-a	996	1	math_sin
-a	996	1	math_cos
-a	996	1	math_tan
-a	996	1	math_atan
-a	996	1	math_atan2
+a	991	1	MATH_LN2_HI
+a	991	1	MATH_LN2_LO
+a	991	1	MATH_LN2
+a	991	1	MATH_PIO2_HI
+a	991	1	MATH_PIO2_LO
+a	991	1	MATH_PI
+a	991	1	MATH_PIO2
+a	991	1	MATH_PIO6
+a	991	1	MATH_SQRT3
+a	991	1	math_two_to
+a	991	1	math_exp
+a	991	1	math_log
+a	991	1	math_pow
+a	991	1	math_sin_near
+a	991	1	math_cos_near
+a	991	1	math_turned
+a	991	1	math_sin
+a	991	1	math_cos
+a	991	1	math_tan
+a	991	1	math_atan
+a	991	1	math_atan2
 a	1	capture	Captures

@@ -44,7 +44,7 @@ function demo_box(x: number, y: number, w: number, h: number, c: DemoColour, a: 
 // least `least`. Gives the cell's width.
 function demo_cell(text: string, right: number, y: number, least: number, back: DemoColour, ink: DemoColour, out: FontPolygon[]): number {
 	const tw: number = font_width(text, CELL_CAP, CELL_SPACING);
-	const w: number = Math.max(least, tw + 2 * CELL_PAD);
+	const w: number = math_max(least, tw + 2 * CELL_PAD);
 	const x: number = right - w;
 	demo_box(x, y, w, CELL_HEIGHT, back, 1, out);
 	font_draw(text, x + (w - tw) / 2, y + (CELL_HEIGHT - CELL_CAP) / 2, demo_style(CELL_CAP, 0, CELL_SPACING, ink, 2), out);

@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	8	16	type: `Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(Infinity))`
+refused	typing	8	16	type: `Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(Infinity))`

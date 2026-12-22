@@ -1,5 +1,5 @@
 // refused: type: an i64 has no -0: write `0` (line 5, column 27)
-// An integer holds no -0 (kava/LANGUAGE.md, "No -0"): `Math.min`'s literal,
+// An integer holds no -0 (kava/LANGUAGE.md, "No -0"): `math_min`'s literal,
 // typed by its other argument.
 const x: i64 = 4;
-print_line(`${Math.min(x, -0)}`);
+print_line(`${math_min(x, -0)}`);

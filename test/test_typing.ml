@@ -171,9 +171,9 @@ let () =
   same_text "a subclass's instance in its parent's place, unless the walk fits it" (refusal ~text:"B()" (Declared (Instance "B")) "`a`" (Instance "A"))
     "`B()` is B, and `a` is A: type `a` as `B`";
   same_text "a number for an i32: the rounding named" (refusal ~text:"Infinity" (Declared Number) "`n`" (Whole I32))
-    "`Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(Infinity))`";
+    "`Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(Infinity))`";
   same_text "a division for an i32: div_trunc named too" (refusal ~is_division:true ~text:"n / 2" (Declared Number) "`half`'s result" (Whole I32))
-    "`n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(Math.floor(n / 2))`, or `div_trunc(a, b)` for a division rounded toward zero";
+    "`n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `to_i32(math_floor(n / 2))`, or `div_trunc(a, b)` for a division rounded toward zero";
   same_text "an i64 for a number: to_number" (refusal ~text:"n" (Declared (Whole I64)) "`x`" Number)
     "`n` is i64, and `x` is number: an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code: write `to_number(n)`";
   same_text "an array for an array of another item: exact" (refusal ~text:"a" (Declared (Array_of (Whole I32))) "`b`" (Array_of Number))
@@ -184,9 +184,9 @@ let () =
   let array_call = call (name "Array") [ integer 3.0 ] in
   same_text "a global with no known answer" (refusal ~text:(spelled array_call) (Known.unknown (Written array_call) (Unanswered "Array")) "`xs`" (Array_of (Whole I64)))
     "`Array(3)` has no known type (it has no known type: `Array` has no known answer), and `xs` is i64[]: make it filled, with its item type: `new Array<i64>(n).fill(v)`";
-  let sqrt_call = call (member (name "Math") "sqrt") [ name "n" ] in
+  let sqrt_call = call (name "math_sqrt") [ name "n" ] in
   same_text "Math on an i64, for a number place" (refusal ~text:(spelled sqrt_call) (Known.unknown (Written sqrt_call) (Math_on_i64 "sqrt")) "`r`" Number)
-    "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `to_number(...)` of a number, or annotate its source as `number`";
+    "`math_sqrt(n)` has no known type (it is `math_sqrt` on an i64, and an i64 becomes a number only by `to_number`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `to_number(...)` of a number, or annotate its source as `number`";
   same_text "a part taken apart, the subject the value itself" (refusal ~text:"a" (Known.unknown (Named "a") Taken_apart) "`first`'s result" (Whole I64))
     "`a` has no known type (it is a part of a typed value, taken apart), and `first`'s result is i64: a pattern's names have no type: read the part from the typed value itself, a field `<value>.a` or an item `<array>[i]`";
   let sum = binary Add (name "first") (member (name "rest") "length") in

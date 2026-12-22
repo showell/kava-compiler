@@ -1,4 +1,4 @@
-// `Math.floor(a / b)` of Integers, which wasm lowers to `i64.div_s` where
+// `math_floor(a / b)` of Integers, which wasm lowers to `i64.div_s` where
 // js-x86's facts fuse the `/` and the call (a divisor at least 1), rounded
 // down for a dividend below 0; and the pairs the facts leave to doubles, a
 // divisor that may be 0 or negative, whose floor is Infinity, NaN or -0 as
@@ -12,34 +12,34 @@
 // and the port is held to its checked build (integer-floor.checked.out).
 function floor_sum(from: i32, to: i32, by: i32): number {
   let s: number = 0;
-  for (let i: i32 = from; i < to; ++i) s = s + Math.floor(to_number(i - 50) / to_number(by));
+  for (let i: i32 = from; i < to; ++i) s = s + math_floor(to_number(i - 50) / to_number(by));
   return s;
 }
 let down: number = 0;
-for (let i: i32 = 0; i < 41; ++i) down = down + Math.floor(to_number(i - 20) / 3);
+for (let i: i32 = 0; i < 41; ++i) down = down + math_floor(to_number(i - 20) / 3);
 print_line(`${down} ${floor_sum(0, 50, 4)} ${floor_sum(40, 60, 7)} ${floor_sum(50, 100, 1)}`);
 let exact: number = 0;
-for (let i: i32 = 0; i < 25; i += 4) exact = exact + Math.floor(to_number(i - 12) / 4);
+for (let i: i32 = 0; i < 25; i += 4) exact = exact + math_floor(to_number(i - 12) / 4);
 print_line(`${exact}`);
 let odd: number = 0;
-for (let i: i32 = 0; i < 9; ++i) odd = odd + Math.floor(to_number(i - 4) / 2) * 10 + Math.floor(to_number(i - 4) / 9);
+for (let i: i32 = 0; i < 9; ++i) odd = odd + math_floor(to_number(i - 4) / 2) * 10 + math_floor(to_number(i - 4) / 9);
 print_line(`${odd}`);
 let big: number = 0;
-for (let i: i32 = 0; i < 3; ++i) big = big + Math.floor((9007199254740000 - to_number(i)) / 1000);
+for (let i: i32 = 0; i < 3; ++i) big = big + math_floor((9007199254740000 - to_number(i)) / 1000);
 print_line(`${big}`);
 let wide: number = 0;
-for (let i: i32 = 0; i < 3; ++i) wide = wide + Math.floor((to_number(i) - 9007199254740000) / 1000);
+for (let i: i32 = 0; i < 3; ++i) wide = wide + math_floor((to_number(i) - 9007199254740000) / 1000);
 print_line(`${wide}`);
 let by: number = 0;
-for (let i: i32 = 0; i < 7; ++i) by = by + Math.floor(17 / to_number(i + 1));
+for (let i: i32 = 0; i < 7; ++i) by = by + math_floor(17 / to_number(i + 1));
 print_line(`${by}`);
 for (let d: i32 = 0; d < 5; ++d) {
-  print_line(`${d - 2} ${Math.floor(5 / to_number(d - 2))} ${Math.floor((0 - 5) / to_number(d - 2))} ${Math.floor(0 / to_number(d - 2))}`);
+  print_line(`${d - 2} ${math_floor(5 / to_number(d - 2))} ${math_floor((0 - 5) / to_number(d - 2))} ${math_floor(0 / to_number(d - 2))}`);
 }
 for (let i: i32 = 0; i < 13; i += 3) {
   const n: i32 = i - 6;
-  print_line(`${n} ${n % 3} ${n % 4} ${n % (0 - 4)} ${Math.floor(to_number(n) / 2)} ${Math.floor(to_number(n) / 1)}`);
+  print_line(`${n} ${n % 3} ${n % 4} ${n % (0 - 4)} ${math_floor(to_number(n) / 2)} ${math_floor(to_number(n) / 1)}`);
 }
 let rem: i32 = 0;
 for (let i: i32 = 0; i < 30; ++i) rem = rem + (i % 7);
-print_line(`${rem} ${Math.floor(-7 / 2)} ${Math.floor(7 / -2)} ${Math.floor(-0 / 5)}`);
+print_line(`${rem} ${math_floor(-7 / 2)} ${math_floor(7 / -2)} ${math_floor(-0 / 5)}`);

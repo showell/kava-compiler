@@ -8,7 +8,7 @@ function k1(s: string, n: i32, f: number, b: boolean): i64 {
   switch (s) { case "hello": c += 1000; break; default: c += 5; }
   c += to_i64(s.char_code_at(1));
   c += `${s}!`.length;
-  const m: number = Math.sqrt(f) + Math.floor(f);
+  const m: number = math_sqrt(f) + math_floor(f);
   c += to_i64(m);
   if (b) c += 7;
   const q: i32 = n + 3;

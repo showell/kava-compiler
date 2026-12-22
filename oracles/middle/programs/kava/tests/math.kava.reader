@@ -34,91 +34,71 @@ checked_edits	17	{start=719, end=719, text=" if (!(typeof root === \"number\")) 
 checked_edits	18	{start=731, end=739, text=""}
 checked_edits	19	{start=772, end=772, text=" if (!(typeof least === \"number\")) $kava_fail(\"kava: type least: number failed (math.kava, line 18)\");"}
 body_wraps	0
-uses	51
+uses	41
 uses	0	{name="clamp", index=1, line=5, column=10, role=Bound, code=Ordinary}
 uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
 uses	2	{name="low", index=7, line=5, column=24, role=Bound, code=Ordinary}
 uses	3	{name="high", index=11, line=5, column=34, role=Bound, code=Ordinary}
-uses	4	{name="Math", index=19, line=6, column=10, role=Read, code=Ordinary}
-uses	5	{name="min", index=21, line=6, column=15, role=Field, code=Ordinary}
-uses	6	{name="Math", index=23, line=6, column=19, role=Read, code=Ordinary}
-uses	7	{name="max", index=25, line=6, column=24, role=Field, code=Ordinary}
-uses	8	{name="x", index=27, line=6, column=28, role=Read, code=Ordinary}
-uses	9	{name="low", index=29, line=6, column=31, role=Read, code=Ordinary}
-uses	10	{name="high", index=32, line=6, column=37, role=Read, code=Ordinary}
-uses	11	{name="rounded", index=37, line=9, column=10, role=Bound, code=Ordinary}
-uses	12	{name="x", index=39, line=9, column=18, role=Bound, code=Ordinary}
-uses	13	{name="Math", index=47, line=10, column=10, role=Read, code=Ordinary}
-uses	14	{name="floor", index=49, line=10, column=15, role=Field, code=Ordinary}
-uses	15	{name="x", index=51, line=10, column=21, role=Read, code=Ordinary}
-uses	16	{name="Math", index=54, line=10, column=26, role=Read, code=Ordinary}
-uses	17	{name="round", index=56, line=10, column=31, role=Field, code=Ordinary}
-uses	18	{name="x", index=58, line=10, column=37, role=Read, code=Ordinary}
-uses	19	{name="Math", index=61, line=10, column=42, role=Read, code=Ordinary}
-uses	20	{name="trunc", index=63, line=10, column=47, role=Field, code=Ordinary}
-uses	21	{name="x", index=65, line=10, column=53, role=Read, code=Ordinary}
-uses	22	{name="Math", index=68, line=10, column=58, role=Read, code=Ordinary}
-uses	23	{name="ceil", index=70, line=10, column=63, role=Field, code=Ordinary}
-uses	24	{name="x", index=72, line=10, column=68, role=Read, code=Ordinary}
-uses	25	{name="n", index=77, line=13, column=7, role=Bound, code=Ordinary}
-uses	26	{name="far", index=85, line=14, column=7, role=Bound, code=Ordinary}
-uses	27	{name="Math", index=89, line=14, column=18, role=Read, code=Ordinary}
-uses	28	{name="abs", index=91, line=14, column=23, role=Field, code=Ordinary}
-uses	29	{name="n", index=93, line=14, column=27, role=Read, code=Ordinary}
-uses	30	{name="high", index=97, line=15, column=7, role=Bound, code=Ordinary}
-uses	31	{name="Math", index=101, line=15, column=19, role=Read, code=Ordinary}
-uses	32	{name="max", index=103, line=15, column=24, role=Field, code=Ordinary}
-uses	33	{name="n", index=105, line=15, column=28, role=Read, code=Ordinary}
-uses	34	{name="print_line", index=110, line=16, column=1, role=Read, code=Ordinary}
-uses	35	{name="clamp", index=113, line=16, column=15, role=Read, code=Ordinary}
-uses	36	{name="clamp", index=122, line=16, column=35, role=Read, code=Ordinary}
-uses	37	{name="rounded", index=132, line=16, column=55, role=Read, code=Ordinary}
-uses	38	{name="far", index=137, line=16, column=69, role=Read, code=Ordinary}
-uses	39	{name="high", index=139, line=16, column=76, role=Read, code=Ordinary}
-uses	40	{name="root", index=144, line=17, column=7, role=Bound, code=Ordinary}
-uses	41	{name="Math", index=148, line=17, column=22, role=Read, code=Ordinary}
-uses	42	{name="sqrt", index=150, line=17, column=27, role=Field, code=Ordinary}
-uses	43	{name="clamp", index=152, line=17, column=32, role=Read, code=Ordinary}
-uses	44	{name="least", index=163, line=18, column=7, role=Bound, code=Ordinary}
-uses	45	{name="Math", index=167, line=18, column=23, role=Read, code=Ordinary}
-uses	46	{name="min", index=169, line=18, column=28, role=Field, code=Ordinary}
-uses	47	{name="clamp", index=171, line=18, column=32, role=Read, code=Ordinary}
-uses	48	{name="print_line", index=183, line=19, column=1, role=Read, code=Ordinary}
-uses	49	{name="root", index=186, line=19, column=15, role=Read, code=Ordinary}
-uses	50	{name="least", index=188, line=19, column=23, role=Read, code=Ordinary}
+uses	4	{name="math_min", index=19, line=6, column=10, role=Read, code=Ordinary}
+uses	5	{name="math_max", index=21, line=6, column=19, role=Read, code=Ordinary}
+uses	6	{name="x", index=23, line=6, column=28, role=Read, code=Ordinary}
+uses	7	{name="low", index=25, line=6, column=31, role=Read, code=Ordinary}
+uses	8	{name="high", index=28, line=6, column=37, role=Read, code=Ordinary}
+uses	9	{name="rounded", index=33, line=9, column=10, role=Bound, code=Ordinary}
+uses	10	{name="x", index=35, line=9, column=18, role=Bound, code=Ordinary}
+uses	11	{name="math_floor", index=43, line=10, column=10, role=Read, code=Ordinary}
+uses	12	{name="x", index=45, line=10, column=21, role=Read, code=Ordinary}
+uses	13	{name="math_round", index=48, line=10, column=26, role=Read, code=Ordinary}
+uses	14	{name="x", index=50, line=10, column=37, role=Read, code=Ordinary}
+uses	15	{name="math_trunc", index=53, line=10, column=42, role=Read, code=Ordinary}
+uses	16	{name="x", index=55, line=10, column=53, role=Read, code=Ordinary}
+uses	17	{name="math_ceil", index=58, line=10, column=58, role=Read, code=Ordinary}
+uses	18	{name="x", index=60, line=10, column=68, role=Read, code=Ordinary}
+uses	19	{name="n", index=65, line=13, column=7, role=Bound, code=Ordinary}
+uses	20	{name="far", index=73, line=14, column=7, role=Bound, code=Ordinary}
+uses	21	{name="math_abs", index=77, line=14, column=18, role=Read, code=Ordinary}
+uses	22	{name="n", index=79, line=14, column=27, role=Read, code=Ordinary}
+uses	23	{name="high", index=83, line=15, column=7, role=Bound, code=Ordinary}
+uses	24	{name="math_max", index=87, line=15, column=19, role=Read, code=Ordinary}
+uses	25	{name="n", index=89, line=15, column=28, role=Read, code=Ordinary}
+uses	26	{name="print_line", index=94, line=16, column=1, role=Read, code=Ordinary}
+uses	27	{name="clamp", index=97, line=16, column=15, role=Read, code=Ordinary}
+uses	28	{name="clamp", index=106, line=16, column=35, role=Read, code=Ordinary}
+uses	29	{name="rounded", index=116, line=16, column=55, role=Read, code=Ordinary}
+uses	30	{name="far", index=121, line=16, column=69, role=Read, code=Ordinary}
+uses	31	{name="high", index=123, line=16, column=76, role=Read, code=Ordinary}
+uses	32	{name="root", index=128, line=17, column=7, role=Bound, code=Ordinary}
+uses	33	{name="math_sqrt", index=132, line=17, column=22, role=Read, code=Ordinary}
+uses	34	{name="clamp", index=134, line=17, column=32, role=Read, code=Ordinary}
+uses	35	{name="least", index=145, line=18, column=7, role=Bound, code=Ordinary}
+uses	36	{name="math_min", index=149, line=18, column=23, role=Read, code=Ordinary}
+uses	37	{name="clamp", index=151, line=18, column=32, role=Read, code=Ordinary}
+uses	38	{name="print_line", index=163, line=19, column=1, role=Read, code=Ordinary}
+uses	39	{name="root", index=166, line=19, column=15, role=Read, code=Ordinary}
+uses	40	{name="least", index=168, line=19, column=23, role=Read, code=Ordinary}
 constants	5
-constants	0	77
-constants	1	85
-constants	2	97
-constants	3	144
-constants	4	163
+constants	0	65
+constants	1	73
+constants	2	83
+constants	3	128
+constants	4	145
 ghost_names	0
 ghost_fields	0
 loops	0
 bodies	2
-bodies	0	{first=18, past=35}
-bodies	1	{first=46, past=75}
+bodies	0	{first=18, past=31}
+bodies	1	{first=42, past=63}
 loop_bodies	0
-sites	10
-sites	0	{index=21, kind=Called("min")}
-sites	1	{index=25, kind=Called("max")}
-sites	2	{index=49, kind=Called("floor")}
-sites	3	{index=56, kind=Called("round")}
-sites	4	{index=63, kind=Called("trunc")}
-sites	5	{index=70, kind=Called("ceil")}
-sites	6	{index=91, kind=Called("abs")}
-sites	7	{index=103, kind=Called("max")}
-sites	8	{index=150, kind=Called("sqrt")}
-sites	9	{index=169, kind=Called("min")}
+sites	0
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	2
-functions	0	{name="clamp", first=18, past=35}
-functions	1	{name="rounded", first=46, past=75}
+functions	0	{name="clamp", first=18, past=31}
+functions	1	{name="rounded", first=42, past=63}
 bodies_typed	2
-bodies_typed	0	{first=18, past=35, typed=true}
-bodies_typed	1	{first=46, past=75, typed=true}
+bodies_typed	0	{first=18, past=31, typed=true}
+bodies_typed	1	{first=42, past=63, typed=true}
 edge_guards	2
 edge_guards	0	{name="clamp", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type low: i32", line=5}, {position=2, test="$kava_is_i32($kava_a[2])", what="type high: i32", line=5}]}
 edge_guards	1	{name="rounded", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=9}]}
@@ -129,19 +109,19 @@ drafted	0
 contracts	Proved
 contracted_functions	0
 typed_names	5
-typed_names	0	{index=77, shape=i64, text="i64"}
-typed_names	1	{index=85, shape=i64, text="i64"}
-typed_names	2	{index=97, shape=i64, text="i64"}
-typed_names	3	{index=144, shape=number, text="number"}
-typed_names	4	{index=163, shape=number, text="number"}
+typed_names	0	{index=65, shape=i64, text="i64"}
+typed_names	1	{index=73, shape=i64, text="i64"}
+typed_names	2	{index=83, shape=i64, text="i64"}
+typed_names	3	{index=128, shape=number, text="number"}
+typed_names	4	{index=145, shape=number, text="number"}
 signatures	2
 signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="low", shape=Typed(i32, "i32"), rest=false}, {name="high", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
-signatures	1	{site=36, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=32, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
 typed_parameters	4
 typed_parameters	0	{index=3, shape=i32}
 typed_parameters	1	{index=7, shape=i32}
 typed_parameters	2	{index=11, shape=i32}
-typed_parameters	3	{index=39, shape=i32}
+typed_parameters	3	{index=35, shape=i32}
 typed_fields	0
 tree_cuts	0
 expects	0

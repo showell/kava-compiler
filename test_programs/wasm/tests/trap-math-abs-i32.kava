@@ -1,6 +1,6 @@
-// trap: kava: i32 overflow: `Math.abs`
-// Math.abs of an i32 past its range traps; at -2^31 + 1 it fits.
+// trap: kava: i32 overflow: `math_abs`
+// math_abs of an i32 past its range traps; at -2^31 + 1 it fits.
 const x: i32 = -2147483647;
-print_line(`${Math.abs(x)}`);
+print_line(`${math_abs(x)}`);
 const y: i32 = x - 1;
-print_line(`${Math.abs(y)}`);
+print_line(`${math_abs(y)}`);

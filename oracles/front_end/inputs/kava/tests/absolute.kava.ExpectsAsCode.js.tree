@@ -8,73 +8,70 @@ n	3	binding	Plain
 a	3	names	x
 n	3	statements	Return
 n	5	1	Call
-n	6	1	Member
-n	7	1	Name
-a	8	1	Math
-a	8	2	Global	1
-a	8	3	6	10
-a	7	2	abs
-a	7	3	6	14
+n	6	1	Name
+a	7	1	math_abs
+a	7	2	Global	24
+a	7	3	6	10
 n	6	2	Single
-n	9	1	Name
-a	10	1	x
-a	10	2	Local	0	0
-a	10	3	6	19
+n	8	1	Name
+a	9	1	x
+a	9	2	Local	0	0
+a	9	3	6	19
 a	6	3	6	18
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	5	1
 a	2	2	Local	0	0
 n	1	statements	Expression
-n	11	1	Call
-n	12	1	Name
-a	13	1	print_line
-a	13	2	Global	19
-a	13	3	9	1
-n	12	2	Single
-n	14	1	Template
-a	15	1	
-a	15	1	
-n	15	2	Call
-n	16	1	Name
-a	17	1	size
-a	17	2	Local	0	0
-a	17	3	9	15
-n	16	2	Single
-n	18	1	Unary
-a	19	1	Negate
-n	19	2	Number
-a	20	1	4014000000000000
-a	20	2	Integer
-a	19	3	9	20
-a	16	3	9	19
-a	15	3	9	13
-a	12	3	9	11
+n	10	1	Call
+n	11	1	Name
+a	12	1	print_line
+a	12	2	Global	19
+a	12	3	9	1
+n	11	2	Single
+n	13	1	Template
+a	14	1	
+a	14	1	
+n	14	2	Call
+n	15	1	Name
+a	16	1	size
+a	16	2	Local	0	0
+a	16	3	9	15
+n	15	2	Single
+n	17	1	Unary
+a	18	1	Negate
+n	18	2	Number
+a	19	1	4014000000000000
+a	19	2	Integer
+a	18	3	9	20
+a	15	3	9	19
+a	14	3	9	13
+a	11	3	9	11
 n	1	statements	Expression
-n	21	1	Call
-n	22	1	Name
-a	23	1	print_line
-a	23	2	Global	19
-a	23	3	10	1
-n	22	2	Single
-n	24	1	Template
-a	25	1	
-a	25	1	
-n	25	2	Call
-n	26	1	Name
-a	27	1	size
-a	27	2	Local	0	0
-a	27	3	10	15
-n	26	2	Single
-n	28	1	Unary
-a	29	1	Negate
-n	29	2	Number
-a	30	1	41e0000000000000
-a	30	2	Integer
-a	29	3	10	20
-a	26	3	10	19
-a	25	3	10	13
-a	22	3	10	11
+n	20	1	Call
+n	21	1	Name
+a	22	1	print_line
+a	22	2	Global	19
+a	22	3	10	1
+n	21	2	Single
+n	23	1	Template
+a	24	1	
+a	24	1	
+n	24	2	Call
+n	25	1	Name
+a	26	1	size
+a	26	2	Local	0	0
+a	26	3	10	15
+n	25	2	Single
+n	27	1	Unary
+a	28	1	Negate
+n	28	2	Number
+a	29	1	41e0000000000000
+a	29	2	Integer
+a	28	3	10	20
+a	25	3	10	19
+a	24	3	10	13
+a	21	3	10	11
 n	1	scoping	Scoped
-a	31	1	size
+a	30	1	size
 a	1	capture	Captures

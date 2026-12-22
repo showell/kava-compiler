@@ -37,148 +37,142 @@ a	17	2	Undeclared
 a	17	3	4	17
 n	16	2	Single
 n	18	1	Call
-n	19	1	Member
-n	20	1	Name
-a	21	1	Math
-a	21	2	Global	1
-a	21	3	4	24
-a	20	2	floor
-a	20	3	4	28
+n	19	1	Name
+a	20	1	math_floor
+a	20	2	Global	20
+a	20	3	4	24
 n	19	2	Single
-n	22	1	Call
-n	23	1	Member
-n	24	1	Name
-a	25	1	Math
-a	25	2	Global	1
-a	25	3	4	35
-a	24	2	sqrt
-a	24	3	4	39
-n	23	2	Single
-n	26	1	Call
-n	27	1	Name
-a	28	1	to_number
-a	28	2	Undeclared
-a	28	3	4	45
-n	27	2	Single
-n	29	1	Member
-n	30	1	Name
-a	31	1	xs
-a	31	2	Local	0	0
-a	31	3	4	55
-a	30	2	length
-a	30	3	4	57
-a	27	3	4	54
-a	23	3	4	44
+n	21	1	Call
+n	22	1	Name
+a	23	1	math_sqrt
+a	23	2	Global	26
+a	23	3	4	35
+n	22	2	Single
+n	24	1	Call
+n	25	1	Name
+a	26	1	to_number
+a	26	2	Undeclared
+a	26	3	4	45
+n	25	2	Single
+n	27	1	Member
+n	28	1	Name
+a	29	1	xs
+a	29	2	Local	0	0
+a	29	3	4	55
+a	28	2	length
+a	28	3	4	57
+a	25	3	4	54
+a	22	3	4	44
 a	19	3	4	34
 a	16	3	4	23
 a	12	at	4	7
 n	3	statements	While
-n	32	1	WhileLoop
-n	33	test	Binary
-a	34	1	Less
-n	34	2	Name
-a	35	1	lo
-a	35	2	Local	0	1
-a	35	3	5	10
-n	34	3	Name
-a	36	1	hi
-a	36	2	Local	0	2
-a	36	3	5	15
-a	34	4	5	13
-n	33	body	BlockStatement
-n	37	1	Block
-n	38	statements	Declare
-a	39	1	Const
-n	39	2	Declarator
-n	40	pattern	Leaf
-n	41	1	ToName
-a	42	1	mid
-a	42	2	Local	0	0
-a	42	3	6	11
-n	40	init	Initialized
-n	43	1	Call
-n	44	1	Name
-a	45	1	div_trunc
-a	45	2	Undeclared
-a	45	3	6	17
-n	44	2	Single
-n	46	1	Binary
-a	47	1	Add
-n	47	2	Name
-a	48	1	lo
-a	48	2	Local	1	1
-a	48	3	6	27
-n	47	3	Name
-a	49	1	hi
-a	49	2	Local	1	2
-a	49	3	6	32
-a	47	4	6	30
-n	44	2	Single
-n	50	1	Number
-a	51	1	4000000000000000
-a	51	2	Integer
-a	44	3	6	26
-a	40	at	6	11
-n	38	statements	If
-n	52	1	Binary
-a	53	1	Less
-n	53	2	Name
-a	54	1	mid
-a	54	2	Local	0	0
-a	54	3	7	9
-n	53	3	Number
-a	55	1	0000000000000000
-a	55	2	Integer
-a	53	4	7	13
-n	52	2	Expression
-n	56	1	Assign
-n	57	1	ToName
-a	58	1	hi
-a	58	2	Local	1	2
-a	58	3	7	18
-a	57	2	Set
-n	57	3	Binary
-a	59	1	Subtract
-n	59	2	Name
-a	60	1	mid
-a	60	2	Local	0	0
-a	60	3	7	23
-n	59	3	Number
-a	61	1	3ff0000000000000
-a	61	2	Integer
-a	59	4	7	27
-a	57	4	7	18
-n	52	3	Expression
-n	62	1	Assign
-n	63	1	ToName
-a	64	1	lo
-a	64	2	Local	1	1
-a	64	3	7	37
-a	63	2	Set
-n	63	3	Binary
-a	65	1	Add
-n	65	2	Name
+n	30	1	WhileLoop
+n	31	test	Binary
+a	32	1	Less
+n	32	2	Name
+a	33	1	lo
+a	33	2	Local	0	1
+a	33	3	5	10
+n	32	3	Name
+a	34	1	hi
+a	34	2	Local	0	2
+a	34	3	5	15
+a	32	4	5	13
+n	31	body	BlockStatement
+n	35	1	Block
+n	36	statements	Declare
+a	37	1	Const
+n	37	2	Declarator
+n	38	pattern	Leaf
+n	39	1	ToName
+a	40	1	mid
+a	40	2	Local	0	0
+a	40	3	6	11
+n	38	init	Initialized
+n	41	1	Call
+n	42	1	Name
+a	43	1	div_trunc
+a	43	2	Undeclared
+a	43	3	6	17
+n	42	2	Single
+n	44	1	Binary
+a	45	1	Add
+n	45	2	Name
+a	46	1	lo
+a	46	2	Local	1	1
+a	46	3	6	27
+n	45	3	Name
+a	47	1	hi
+a	47	2	Local	1	2
+a	47	3	6	32
+a	45	4	6	30
+n	42	2	Single
+n	48	1	Number
+a	49	1	4000000000000000
+a	49	2	Integer
+a	42	3	6	26
+a	38	at	6	11
+n	36	statements	If
+n	50	1	Binary
+a	51	1	Less
+n	51	2	Name
+a	52	1	mid
+a	52	2	Local	0	0
+a	52	3	7	9
+n	51	3	Number
+a	53	1	0000000000000000
+a	53	2	Integer
+a	51	4	7	13
+n	50	2	Expression
+n	54	1	Assign
+n	55	1	ToName
+a	56	1	hi
+a	56	2	Local	1	2
+a	56	3	7	18
+a	55	2	Set
+n	55	3	Binary
+a	57	1	Subtract
+n	57	2	Name
+a	58	1	mid
+a	58	2	Local	0	0
+a	58	3	7	23
+n	57	3	Number
+a	59	1	3ff0000000000000
+a	59	2	Integer
+a	57	4	7	27
+a	55	4	7	18
+n	50	3	Expression
+n	60	1	Assign
+n	61	1	ToName
+a	62	1	lo
+a	62	2	Local	1	1
+a	62	3	7	37
+a	61	2	Set
+n	61	3	Binary
+a	63	1	Add
+n	63	2	Name
+a	64	1	mid
+a	64	2	Local	0	0
+a	64	3	7	42
+n	63	3	Number
+a	65	1	3ff0000000000000
+a	65	2	Integer
+a	63	4	7	46
+a	61	4	7	37
+n	36	scoping	Scoped
 a	66	1	mid
-a	66	2	Local	0	0
-a	66	3	7	42
-n	65	3	Number
-a	67	1	3ff0000000000000
-a	67	2	Integer
-a	65	4	7	46
-a	63	4	7	37
-n	38	scoping	Scoped
-a	68	1	mid
-a	38	capture	CapturesNothing
-a	33	order	TestFirst
+a	36	capture	CapturesNothing
+a	31	order	TestFirst
 n	3	statements	Return
-n	69	1	Name
-a	70	1	lo
-a	70	2	Local	0	1
-a	70	3	9	10
+n	67	1	Name
+a	68	1	lo
+a	68	2	Local	0	1
+a	68	3	9	10
 a	3	capture	CapturesNothing
 a	3	form	Ordinary
 a	3	at	2	1
 a	2	2	Local	0	0
 n	1	scoping	Scoped
-a	71	1	main
+a	69	1	main
 a	1	capture	Captures
