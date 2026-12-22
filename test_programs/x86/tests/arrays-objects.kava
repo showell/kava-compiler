@@ -13,7 +13,7 @@ print_line(`${ys} ${ys[0].length}`);
 const empty = [];
 print_line(`${empty.pop()} ${empty} ${[]}`);
 const o = { a: 1, b: "x", c: true, d: null, e: undefined };
-print_line(`${Object.keys(o)}`);
+print_line(`${o.a} ${o.b} ${o.c} ${o.d} ${o.e}`);
 o.a = o.a + 41;
 o.f = [1, 2];
 o["g h"] = "spaced";

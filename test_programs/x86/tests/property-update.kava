@@ -44,7 +44,7 @@ const big = {};
 for (let i = 0; i < 12; ++i) big[`k${i}`] = i;
 for (let i = 0; i < 3; ++i) ++big.k11;
 --big.k0;
-print_line(`${big.k11} ${big.k0} ${Object.keys(big).length}`);
+print_line(`${big.k11} ${big.k0} ${big.k5}`);
 
 const either = (i) => (i % 2 === 0 ? { v: i } : t);
 for (let i = 0; i < 4; ++i) {

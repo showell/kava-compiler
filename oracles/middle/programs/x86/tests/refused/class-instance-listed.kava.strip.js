@@ -4,4 +4,5 @@ class Point {
     this.x = x;
   }
 }
-console.log(`${Object.keys(new Point(1))}`);
+const copy = { ...new Point(1) };
+console.log(`${copy.x}`);

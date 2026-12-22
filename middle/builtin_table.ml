@@ -1,10 +1,10 @@
-type owner = Array | String | Map | Set | Object
+type owner = Array | String | Map | Set
 
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
 
 type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
-type builtin = Of_array of string | Of_text of string | Of_global of string | Of_object of string
+type builtin = Of_array of string | Of_text of string | Of_global of string
 
 type family = Unprefixed | Math
 
@@ -165,9 +165,6 @@ let rows =
     row ~answer:Boolean g "is_finite" None (Some [ Number ]);
     row g "index_of_from" None (Some [ Text; Text; Index ]);
     row g "print_line" None (Some [ Text ]);
-    row (Method_of Object) "keys" None (Some [ Passed ]);
-    row (Method_of Object) "values" None (Some [ Passed ]);
-    row (Method_of Object) "entries" None (Some [ Passed ]);
     canvas "background" [ Text ];
     canvas "fill" [ Text ];
     canvas "noFill" [];
@@ -218,7 +215,7 @@ let math_key name = match Hashtbl.find_opt math_table name with Some (r : row) -
 
 let is_math_function name : bool = match Hashtbl.find_opt math_table name with Some { usage = Called _; _ } -> true | Some { usage = Constant | Unlisted; _ } | None -> false
 
-let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set" | Object -> "Object"
+let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set"
 
 let builtin_globals =
   let table = Hashtbl.create 32 in
@@ -229,8 +226,6 @@ let builtin_globals =
 
 let is_builtin_global name : bool = Hashtbl.mem builtin_globals name
 
-let object_members = List.filter_map (fun r -> if r.row_owner = Method_of Object then Some r.name else None) rows
-
 let free_rows =
   let table = Hashtbl.create 64 in
   List.iter (fun r -> match r.row_owner with Global _ | Canvas_host -> Hashtbl.replace table r.name r | Method_of _ -> ()) rows;
@@ -240,7 +235,6 @@ let row_found builtin =
   match builtin with
   | Of_array name -> Hashtbl.find_opt by_key (Method_of Array, name)
   | Of_text name -> Hashtbl.find_opt by_key (Method_of String, name)
-  | Of_object name -> Hashtbl.find_opt by_key (Method_of Object, name)
   | Of_global name -> Hashtbl.find_opt free_rows name
 
 let signature builtin =

@@ -37,7 +37,7 @@ for (let i = 0; i < names.length; ++i) {
   s.add(k);
   o[k] = i * 10;
 }
-print_line(`${m.size} ${s.size} ${Object.keys(o).length}`);
+print_line(`${m.size} ${s.size}`);
 
 let found = 0;
 let missed = 0;
@@ -91,7 +91,7 @@ for (let i = 0; i < 500; ++i) {
 }
 let total = 0;
 for (let j = 0; j < 37; ++j) total += counts["" + j] + counts[String(j)];
-print_line(`${Object.keys(counts).length} ${total} ${counts["36"]} ${counts[String(3 * 12)]}`);
+print_line(`${total} ${counts["36"]} ${counts[String(3 * 12)]}`);
 
 // Repeats and pads of the same bytes.
 const pads = new Set();

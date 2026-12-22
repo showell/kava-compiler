@@ -1,12 +1,12 @@
-// Math's functions of numbers, String(x), Object.keys, values and entries,
-// and arrays and objects made strings.
+// Math's functions of numbers, String(x), and arrays and objects made
+// strings.
 print_line(`${math_floor(3.7)} ${math_floor(-3.2)} ${math_ceil(3.2)} ${math_ceil(-3.7)} ${math_ceil(-0.5)} ${math_floor(-0)}`);
 print_line(`${math_round(2.5)} ${math_round(-2.5)} ${math_round(0.49999999999999994)} ${math_round(-0.4)} ${math_round(7)}`);
 print_line(`${math_trunc(-4.7)} ${math_trunc(-0.2)} ${math_abs(-5)} ${math_abs(-0)} ${math_sign(-3)} ${math_sign(0)} ${math_sign(-0)} ${math_sign(9)}`);
 print_line(`${math_sqrt(16)} ${math_sqrt(-1)} ${math_floor(9007199254740992)} ${math_round(-4503599627370497)}`);
 print_line(`${math_max(1, math_max(5, 3))} ${math_min(4, math_min(-2, 8))} ${math_max(NaN, 1)} ${math_min(0, -0)} ${math_max(-0, 0)}`);
 print_line(`${math_floor(math_pi)} ${math_round(math_e * 100)} ${math_floor(math_sqrt(2) * 1000)} ${math_max(Infinity, 1)}`);
-print_line(`${typeof math_floor} ${typeof String} ${typeof Object} ${typeof Object.keys}`);
+print_line(`${typeof math_floor} ${typeof String}`);
 const xs = [3, -1, 7];
 let most = -Infinity;
 for (const x of xs) most = math_max(most, math_abs(x));
@@ -16,6 +16,4 @@ print_line(`${String(new Error("plain"))} ${String(new TypeError())} ${String(ne
 print_line(`${"" + [1, 2]} ${[1] + [2]} ${1 + [2]} ${[] + 1} ${{}} ${[1, 2]}|${[]} ${{ a: 1 } + "x"} ${null + [3]}`);
 print_line(`${[[1, 2], [3]] + ""} ${[null, undefined, 1] + ""} ${String([{}])}`);
 const o = { a: 1, b: "x", c: [1, 2] };
-print_line(`${Object.keys(o)} ${Object.values(o)} ${Object.entries(o)}`);
-print_line(`${Object.keys({})} ${Object.entries({ k: { n: 1 } })}`);
-for (const [k, v] of Object.entries({ one: 1, two: 2 })) print_line(`${k} ${v}`);
+print_line(`${o.a} ${o.b} ${o.c} ${o}`);

@@ -1317,7 +1317,7 @@ let () =
       ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nprint_line(`${o[k]}`);\n") ];
   let proto = "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else" in
   let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
-  let assign = "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`" in
+  let obj = "builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`" in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
     [ ("a write through `__proto__`", "[].__proto__.push = 1;\n", "builtins 1:3 " ^ proto);
@@ -1327,10 +1327,10 @@ let () =
       ("`__proto__` destructured", "const { __proto__: p } = {};\nprint_line(`${p}`);\n", "builtins 1:20 " ^ proto);
       ("`__proto__` as a shorthand key", "const __proto__ = 1;\nprint_line(`${{ __proto__ }}`);\n", "builtins 2:17 " ^ proto);
       ("near miss: a property named `proto`", "const o = { proto: 1 };\no.proto = 2;\nprint_line(`${o.proto} ${o[\"proto\"]}`);\n", "found");
-      ("`Object.assign` on a prototype", "Object.assign(Array.prototype, { push: 1 });\n", "builtins 1:7 " ^ assign);
-      ("`Object.assign` as a value", "const f = Object.assign;\n", "builtins 1:17 " ^ assign);
-      ("`Object[\"assign\"]` called", "Object[\"assign\"]({}, {});\n", "builtins 1:7 " ^ assign);
-      ("near miss: an object with an `assign` method", "const o = { assign: (a) => a };\nprint_line(`${o.assign(1)} ${Object.keys(o)}`);\n", "found");
+      ("`Object.assign` on a prototype", "Object.assign(Array.prototype, { push: 1 });\n", "builtins 1:1 " ^ obj);
+      ("`Object.assign` as a value", "const f = Object.assign;\n", "builtins 1:11 " ^ obj);
+      ("`Object[\"assign\"]` called", "Object[\"assign\"]({}, {});\n", "builtins 1:1 " ^ obj);
+      ("near miss: an object with an `assign` method", "const o = { assign: (a) => a };\nprint_line(`${o.assign(1)}`);\n", "found");
       ("a global's prototype reached through `globalThis`", "globalThis.Array.prototype.push = 1;\n", "builtins 1:1 " ^ global);
       ("`Math` reached through `globalThis`", "print_line(`${globalThis.Math.pow(2, 3)}`);\n", "builtins 1:15 " ^ global);
       ("`globalThis` declared as a local", "function f() {\n  const globalThis = 1;\n  return globalThis;\n}\nf();\n", "builtins 2:9 " ^ global);
@@ -1343,25 +1343,24 @@ let () =
       ("a function expression named `globalThis`", "const f = function globalThis() {\n  return 1;\n};\n", "builtins 1:11 " ^ global);
       ("`__proto__` read by a template key", "const o = {};\nprint_line(`${o[`__proto__`]}`);\n", "builtins 2:16 " ^ proto);
       ("`__proto__` written by a template key", "const o = {};\no[`__proto__`] = 1;\n", "builtins 2:1 " ^ proto);
-      ("`Object.assign` by a template key", "Object[`assign`]({}, {});\n", "builtins 1:7 " ^ assign);
-      ("`assign` destructured from `Object`", "const { assign } = Object;\n", "builtins 1:9 " ^ assign);
-      ("`assign` destructured from `Object` and renamed", "const { assign: a } = Object;\n", "builtins 1:17 " ^ assign);
-      ("near miss: `keys` destructured from `Object`", "const { keys } = Object;\nprint_line(`${keys({ a: 1 })}`);\n", "found");
+      ("`Object.assign` by a template key", "Object[`assign`]({}, {});\n", "builtins 1:1 " ^ obj);
+      ("`assign` destructured from `Object`", "const { assign } = Object;\n", "builtins 1:20 " ^ obj);
+      ("`assign` destructured from `Object` and renamed", "const { assign: a } = Object;\n", "builtins 1:23 " ^ obj);
+      ("`keys` destructured from `Object`", "const { keys } = Object;\nprint_line(`${keys({ a: 1 })}`);\n", "builtins 1:18 " ^ obj);
       ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nprint_line(`${assign}`);\n", "found") ];
-  let not_member name = Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins" name in
   let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
   let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
   let console_said = "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`" in
-  same "`Object`'s allow-list is the table's" (String.concat " " Builtin_table.object_members) "keys values entries";
-  check "an `Object` member takes the object it reads" (Builtin_table.signature (Of_object "keys") = Some [ Passed ] && Builtin_table.signature (Of_object "assign") = None);
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
-    [ ("`Object.defineProperty` called", "Object.defineProperty({}, \"a\", { value: 1 });\n", "builtins 1:7 " ^ not_member "defineProperty");
-      ("`Object.setPrototypeOf` called", "Object.setPrototypeOf({}, null);\n", "builtins 1:7 " ^ not_member "setPrototypeOf");
-      ("`Object.create` as a value", "const make = Object.create;\n", "builtins 1:20 " ^ not_member "create");
-      ("`Object.prototype` read", "print_line(`${Object.prototype}`);\n", "builtins 1:21 " ^ not_member "prototype");
-      ("`getPrototypeOf` destructured from `Object`", "const { getPrototypeOf } = Object;\n", "builtins 1:9 " ^ not_member "getPrototypeOf");
-      ("near miss: `Object.keys`, `values` and `entries`", "const o = { a: 1 };\nprint_line(`${Object.keys(o)} ${Object.values(o)} ${Object.entries(o)}`);\n", "found");
+    [ ("`Object.defineProperty` called", "Object.defineProperty({}, \"a\", { value: 1 });\n", "builtins 1:1 " ^ obj);
+      ("`Object.setPrototypeOf` called", "Object.setPrototypeOf({}, null);\n", "builtins 1:1 " ^ obj);
+      ("`Object.create` as a value", "const make = Object.create;\n", "builtins 1:14 " ^ obj);
+      ("`Object.prototype` read", "print_line(`${Object.prototype}`);\n", "builtins 1:15 " ^ obj);
+      ("`getPrototypeOf` destructured from `Object`", "const { getPrototypeOf } = Object;\n", "builtins 1:28 " ^ obj);
+      ("`Object.keys`, `values` and `entries` called", "const o = { a: 1 };\nprint_line(`${Object.keys(o)} ${Object.values(o)} ${Object.entries(o)}`);\n", "builtins 2:15 " ^ obj);
+      ("`Object` read by `typeof`", "print_line(`${typeof Object}`);\n", "builtins 1:22 " ^ obj);
+      ("near miss: a dictionary is a `Map`", "const m = new Map();\nm.set(\"a\", 1);\nprint_line(`${m.get(\"a\")} ${m.size}`);\n", "found");
       ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
       ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);
       ("near miss: a local named `Reflection`", "const Reflection = 1;\nprint_line(`${Reflection}`);\n", "found");
@@ -1374,14 +1373,14 @@ let () =
   let over said = Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said in
   List.iter
     (fun (said, text, expected) -> same said (found_of_outcome text) expected)
-    [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
+    [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ obj);
       ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
       ("`String.fromCharCode` written by a compound assignment", "String.fromCharCode += 1;\n", "builtins 1:1 " ^ over "over `String.fromCharCode`");
       ("`Number.x` stepped", "++Number.x;\n", "builtins 1:1 " ^ over "over `Number.x`");
-      ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
-      ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
-      ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ over "into `Object`");
-      ("`Object.keys` as a destructuring target", "[Object.keys] = [1];\n", "builtins 1:1 " ^ over "over `Object.keys`");
+      ("`Object.keys` written by a string key", "Object[\"keys\"] = 1;\n", "builtins 1:1 " ^ obj);
+      ("`Object.keys` written by a template key", "Object[`keys`] = 1;\n", "builtins 1:1 " ^ obj);
+      ("a member of `Object` written by a computed key", "const k = \"keys\";\nObject[k] = 1;\n", "builtins 2:1 " ^ obj);
+      ("`Object.keys` as a destructuring target", "[Object.keys] = [1];\n", "builtins 1:2 " ^ obj);
       ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` isn't in kava, whose math builtins are `math_floor`, `math_ceil`, `math_round`, `math_trunc`, `math_abs`, `math_sign`, `math_sqrt`, `math_min`, `math_max`, `math_fround`, `math_imul`, `math_pi`, `math_e`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
       ("`Math.floor` called names `math_floor`", "print_line(`${Math.floor(1.5)}`);\n", "math 1:15 builtins: kava spells `Math.floor` as `math_floor`: its builtins are snake_case, and a name of your own is spelled apart from them (section 2.19)");
       ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nprint_line(`${f()}`);\n", "found");

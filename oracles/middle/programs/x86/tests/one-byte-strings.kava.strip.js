@@ -57,7 +57,7 @@ console.log(`${s.size} ${[...s].join("")}`);
 
 const o = {};
 for (const ch of "banana") o[ch] = (o[ch] || 0) + 1;
-console.log(`${o} ${o.b} ${o["n"]} ${Object.keys(o).join("|")}`);
+console.log(`${o} ${o.b} ${o["n"]} ${o.a}`);
 
 // Digits.
 let digits = "";

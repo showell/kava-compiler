@@ -2,8 +2,7 @@
 // lookups of keys made at run time and of literals, keys missing, keys
 // written again, keys of the same length and the same start (so their
 // slots collide), the table grown past several doublings, an index key put
-// in among the entries after the table is made, and the order of the keys,
-// printed and listed.
+// in among the entries after the table is made, and every key found again.
 const big = {};
 let i = 0;
 while (i < 300) {
@@ -21,8 +20,7 @@ console.log(`${sum} ${big["key-0"]} ${big["key-299"]} ${big["key-300"]} ${big.mi
 // Written again: the value changes, the place and the count don't.
 big["key-7"] = "seven";
 big["key-150"] = -1;
-console.log(`${big["key-7"]} ${big["key-150"]} ${Object.keys(big).length}`);
-console.log(`${Object.keys(big).slice(0, 5).join(",")} ${Object.keys(big)[299]}`);
+console.log(`${big["key-7"]} ${big["key-150"]} ${big["key-8"]} ${big["key-299"]}`);
 
 // An object that grows past the threshold one key at a time, read between
 // every write.
@@ -35,12 +33,11 @@ for (const name of ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"])
 console.log(`${seen.join(" ")}`);
 console.log(`${grown}`);
 
-// Index keys put in among the entries after the table is made: node puts
-// them first, ascending, and every key is still found.
+// Index keys put in among the entries after the table is made: every key
+// is still found.
 grown[5] = "five";
 grown["2"] = "two";
 grown.z = "last";
-console.log(`${Object.keys(grown).join(",")}`);
 console.log(`${grown[5]} ${grown["2"]} ${grown.a} ${grown.l} ${grown.z} ${grown[3]}`);
 console.log(`${grown}`);
 
@@ -73,7 +70,6 @@ class Wide {
 const w = new Wide();
 console.log(`${w.total()} ${w.total()} ${w.f9}`);
 
-// A spread of a big object, and its entries.
+// A spread of a big object.
 const copy = { ...grown, extra: true };
-console.log(`${copy.extra} ${copy.k} ${copy[5]} ${Object.entries(copy).length}`);
-console.log(`${Object.values(copy).slice(0, 4).join("|")}`);
+console.log(`${copy.extra} ${copy.k} ${copy[5]} ${copy["2"]} ${copy.a}|${copy.b}|${copy.z}`);

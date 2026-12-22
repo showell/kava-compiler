@@ -4,7 +4,7 @@ scores.set("cy", 4);
 for (const [name, score] of scores) console.log(`${name} ${score}`);
 
 const { ann = 0, dee = 0, ...others } = { ann: scores.get("ann"), bob: 5, cy: 4 };
-console.log(`${ann} ${dee} ${Object.entries(others).map(([k, v]) => `${k}: ${v}`).join(", ")}`);
+console.log(`${ann} ${dee} bob: ${others.bob}, cy: ${others.cy}`);
 
 function best([first, ...rest], key) {
   return rest.reduce((top, x) => (key(x) > key(top) ? x : top), first);

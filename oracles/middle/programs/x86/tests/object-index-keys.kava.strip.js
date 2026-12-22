@@ -1,28 +1,18 @@
-// An object's keys in JavaScript's order: its index keys first, ascending,
-// then its other keys as they were added, whatever order the index keys
-// came in. Object.keys, values, entries, for...of over them and printing all
-// read it.
-function show(label, o) {
-  const ks = Object.keys(o);
-  console.log(`${label} ${ks} ${ks.length} ${Object.values(o)} ${Object.entries(o).length}`);
-  const seen = [];
-  for (const [k, v] of Object.entries(o)) seen.push(k + "=" + v);
-  console.log(`${label} ${seen.join(",")} ${o}`);
-}
-
-show("named", { a: 1, b: 2, c: 3 });
-
+// An object's index keys written among its named keys, in any order: every
+// key reads back by name and by index, past the count from which an
+// object's keys are hashed too, and a key written again keeps its last
+// value.
 const indexed = {};
 indexed[3] = "three";
 indexed[0] = "zero";
 indexed["1"] = "one";
-show("index", indexed);
+console.log(`index ${indexed[0]} ${indexed["0"]} ${indexed[1]} ${indexed[3]} ${indexed[2]}`);
 
 const mixed = { name: "m", kind: "k" };
 mixed[2] = "two";
 mixed["0"] = "zero";
 mixed.size = 5;
-show("mixed", mixed);
+console.log(`mixed ${mixed.name} ${mixed.kind} ${mixed[2]} ${mixed[0]} ${mixed.size}`);
 
 const late = {};
 late[7] = "seven";
@@ -31,7 +21,7 @@ late.y = 2;
 late[1] = "one";
 late.z = 3;
 late[4] = "four";
-show("late", late);
+console.log(`late ${late[7]} ${late.x} ${late.y} ${late[1]} ${late.z} ${late["4"]}`);
 
 // Past the count from which an object's keys are hashed, so the table is
 // rebuilt after each index key goes in among the entries.
@@ -41,19 +31,18 @@ big[5] = "five";
 big[2] = "two";
 big.last = true;
 big[9] = "nine";
-show("big", big);
 console.log(`${big.k0} ${big.k11} ${big[2]} ${big[5]} ${big[9]} ${big.last} ${big["5"]}`);
 big[5] = "FIVE";
 big.k3 = 33;
-console.log(`${Object.keys(big).length} ${big[5]} ${big.k3}`);
+console.log(`${big[5]} ${big.k3} ${big.k4}`);
 
-// A key written again stays where it was.
+// A key written again keeps its last value.
 const again = { a: 1 };
 again[1] = "one";
 again.a = 2;
 again[1] = "uno";
 again[0] = "zero";
-show("again", again);
+console.log(`again ${again.a} ${again[1]} ${again[0]}`);
 
 // An instance's index keys go after its hidden keys (its mark and its
 // classes'), so it stays an instance: its methods, instanceof and its fields

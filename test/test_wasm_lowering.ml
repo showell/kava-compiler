@@ -157,7 +157,7 @@ let () =
   refused "print_line(`${String(\"a\")}`);" "`String` of a value that is not a number or an integer";
   refused "print_line(`${String(true)}`);" "`String` of a value that is not a number or an integer";
   refused "print_line(`${Symbol(1)}`);" "a call of anything but a top-level function, Math's methods, to_number, to_i32, to_i64, wrap_i32, div_trunc, div_floor, index_of_from, Number or String of one value, or a string's methods";
-  refused "print_line(`${Object}`);" "the global `Object`";
+  refused "print_line(`${Array}`);" "the global `Array`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nprint_line(`${1}`);" "`new` (classes come at W9)";
   compiled "print_line(`${math_pi} ${math_e}`);";

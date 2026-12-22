@@ -13,10 +13,6 @@ function grown(own start, n) {
   return start;
 }
 
-function lengths(table) {
-  return Object.keys(table).map((k) => k.length).join(",");
-}
-
 function main() {
   own let s = "";
   const seen = {};
@@ -32,7 +28,6 @@ function main() {
   s += 7;
   s += "!";
   print_line(`${s.length} ${s[s.length - 2]} ${s[s.length - 1]} ${"s ends " + s[s.length - 1]}`);
-  print_line(`${lengths(seen)}`);
   print_line(`${seen["a"]} ${seen[s] === undefined} ${counts.size}`);
   const literal = "kept";
   own let t: string = literal;

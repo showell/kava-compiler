@@ -13,8 +13,9 @@ byNumber.name = "numbers";
 byNumber["1"] = "one";
 byNumber["01"] = "zero one";
 byNumber[0] = "zero";
-print_line(`${Object.keys(byNumber)}`);
-print_line(`${Object.keys({ z: 0, 2: "two", ...{ 1: "one", y: 9 } })} ${Object.keys({ ...[10, 20] })} ${Object.keys({ ..."hi" })}`);
+print_line(`${byNumber[1]} ${byNumber["01"]} ${byNumber["0"]}`);
+const spread = { z: 0, 2: "two", ...{ 1: "one", y: 9 } };
+print_line(`${spread[1]} ${spread["2"]} ${spread.y} ${{ ...[10, 20] }[1]} ${{ ..."hi" }[0]}`);
 
 print_line(`${["plain", "it's", 'say "hi"', `both ' and "`, "tab\there", "bell\x07", "del\x7f", "esc\x1b["]}`);
 print_line(`${["all ' \" `", "a ' \" ${", "back`tick"]}`);

@@ -3,7 +3,7 @@ traps	0
 declared-fields	0
 bindings	0
 expressions	1
-expression	0	26	39	Binary	boolean
+expression	0	26	37	Binary	boolean
 signatures	4
 signature	0	4	1	"sum"	Unknown	[("first", Unknown), ("rest", Unknown)]
 signature	1	9	14	"add3"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]

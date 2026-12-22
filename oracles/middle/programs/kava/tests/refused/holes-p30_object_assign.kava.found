@@ -1,2 +1,2 @@
 kava-found 1
-refused	builtins	4	9	builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`
+refused	builtins	4	3	builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`

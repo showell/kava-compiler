@@ -1,2 +1,2 @@
 kava-proved 1
-refused	builtins	4	9	builtins: `Object.defineProperty` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins
+refused	builtins	4	3	builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`

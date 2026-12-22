@@ -2,31 +2,35 @@ kava-proved 1
 traps	0
 declared-fields	0
 bindings	4
-binding	0	85	9	string
-binding	1	95	10	number
-binding	2	110	10	number
-binding	3	122	10	number
-expressions	16
-expression	0	10	55	Binary	string
-expression	1	10	61	Binary	string
-expression	2	85	17	Binary	string
-expression	3	87	13	Binary	string
-expression	4	89	40	Binary	string
-expression	5	91	12	Member	i32
-expression	6	95	19	Binary	boolean
-expression	7	95	25	Step	number
-expression	8	110	19	Binary	boolean
-expression	9	110	27	Step	number
-expression	10	111	33	Unary	number
-expression	11	119	9	Binary	boolean
-expression	12	119	38	Binary	string
-expression	13	122	19	Binary	boolean
-expression	14	122	24	Step	number
-expression	15	125	19	Binary	string
-signatures	6
-signature	0	7	1	"show"	Unknown	[("label", Unknown), ("o", Unknown)]
-signature	1	84	1	"made"	Unknown	[("n", Unknown)]
-signature	2	103	1	"add"	Unknown	[("a", Unknown), ("b", Unknown)]
-signature	3	106	1	"scale"	Unknown	[("v", Unknown), ("s", Unknown)]
-signature	4	118	1	"boom"	Unknown	[("n", Unknown)]
-signature	5	138	1	"pick"	Unknown	[("flag", Unknown)]
+binding	0	87	9	string
+binding	1	97	10	number
+binding	2	112	10	number
+binding	3	124	10	number
+expressions	17
+expression	0	8	44	Binary	string
+expression	1	8	50	Binary	string
+expression	2	12	50	Binary	string
+expression	3	87	17	Binary	string
+expression	4	89	13	Binary	string
+expression	5	91	40	Binary	string
+expression	6	93	12	Member	i32
+expression	7	97	19	Binary	boolean
+expression	8	97	25	Step	number
+expression	9	112	19	Binary	boolean
+expression	10	112	27	Step	number
+expression	11	113	33	Unary	number
+expression	12	121	9	Binary	boolean
+expression	13	121	38	Binary	string
+expression	14	124	19	Binary	boolean
+expression	15	124	24	Step	number
+expression	16	127	19	Binary	string
+signatures	9
+signature	0	7	1	"show"	Unknown	[("label", Unknown), ("o", Unknown), ("keys", Unknown)]
+signature	1	8	35	""	Unknown	[("k", Unknown)]
+signature	2	11	1	"named"	Unknown	[("n", Unknown)]
+signature	3	12	36	""	Unknown	[("_", Unknown), ("i", Unknown)]
+signature	4	86	1	"made"	Unknown	[("n", Unknown)]
+signature	5	105	1	"add"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	6	108	1	"scale"	Unknown	[("v", Unknown), ("s", Unknown)]
+signature	7	120	1	"boom"	Unknown	[("n", Unknown)]
+signature	8	140	1	"pick"	Unknown	[("flag", Unknown)]

@@ -13,7 +13,7 @@ console.log(`${ys} ${ys[0].length}`);
 const empty = [];
 console.log(`${empty.pop()} ${empty} ${[]}`);
 const o = { a: 1, b: "x", c: true, d: null, e: undefined };
-console.log(`${Object.keys(o)}`);
+console.log(`${o.a} ${o.b} ${o.c} ${o.d} ${o.e}`);
 o.a = o.a + 41;
 o.f = [1, 2];
 o["g h"] = "spaced";

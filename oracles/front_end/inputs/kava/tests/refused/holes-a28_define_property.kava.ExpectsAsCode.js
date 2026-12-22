@@ -1,4 +1,4 @@
-// refused: builtins: `Object.defineProperty` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins (line 4, column 9)
+// refused: builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map` (line 4, column 3)
 function g()      {
   const xs        = [];
   Object.defineProperty(xs, "length", { value: 4 });

@@ -1,4 +1,4 @@
-// refused: builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value` (line 4, column 9)
+// refused: builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map` (line 4, column 3)
 function g()      {
   const xs        = [];
   Object.assign(xs, { 3: 1 });

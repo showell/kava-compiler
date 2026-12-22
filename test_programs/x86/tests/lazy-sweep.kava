@@ -29,7 +29,7 @@ for (let n = 0; n < 70; n += 3) {
   const b = [];
   for (let i = 0; i < n; ++i) b.push(i);
   const o = {};
-  if (o.i === undefined && o.tag === undefined && Object.keys(o).length === 0) ++fresh;
+  if (o.i === undefined && o.tag === undefined) ++fresh;
   const c = [];
   let holes = 0;
   for (let i = 0; i < n; ++i) if (c[i] === undefined) ++holes;

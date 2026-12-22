@@ -1457,7 +1457,7 @@ oracles/middle/programs/x86/tests/number-reading.kava	refused alike
 oracles/middle/programs/x86/tests/number-text-many.kava	reads
 oracles/middle/programs/x86/tests/number-text.kava	reads
 oracles/middle/programs/x86/tests/numbers.kava	refused alike
-oracles/middle/programs/x86/tests/object-keys-order.kava	reads
+oracles/middle/programs/x86/tests/object-index-keys.kava	reads
 oracles/middle/programs/x86/tests/object-literals.kava	reads
 oracles/middle/programs/x86/tests/object-table.kava	reads
 oracles/middle/programs/x86/tests/odd-places.kava	reads

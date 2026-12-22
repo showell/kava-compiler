@@ -6,9 +6,6 @@ Map	has()	19 sites in 4 programs	first benchmark_kava_programs/city.kava:170:17	
 Map	keys()	5 sites in 4 programs	first benchmark_kava_programs/bank.kava:75:30	not in the table
 Map	set()	58 sites in 24 programs	first benchmark_kava_programs/bank.kava:130:13	in the table
 Map	values()	9 sites in 8 programs	first benchmark_kava_programs/city.kava:392:33	not in the table
-Object	entries()	no site	-	in the table
-Object	keys()	no site	-	in the table
-Object	values()	no site	-	in the table
 Set	.size	9 sites in 8 programs	first benchmark_kava_programs/city.kava:397:61	-
 Set	add()	16 sites in 10 programs	first benchmark_kava_programs/city.kava:188:9	in the table
 Set	delete()	5 sites in 5 programs	first benchmark_kava_programs/city.kava:360:9	in the table

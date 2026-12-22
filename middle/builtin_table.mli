@@ -1,10 +1,10 @@
-type owner = Array | String | Map | Set | Object
+type owner = Array | String | Map | Set
 
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
 
 type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
-type builtin = Of_array of string | Of_text of string | Of_global of string | Of_object of string
+type builtin = Of_array of string | Of_text of string | Of_global of string
 
 type text_method =
   | Char_at
@@ -78,8 +78,6 @@ val math_key : string -> string option
 val is_math_function : string -> bool
 
 val is_builtin_global : string -> bool
-
-val object_members : string list
 
 val signature : builtin -> argument_rule list option
 

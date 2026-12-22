@@ -50,7 +50,6 @@ let builtin_text builtin =
   | Of_array name -> "an array's " ^ name
   | Of_text name -> "a string's " ^ name
   | Of_global name -> name
-  | Of_object name -> "Object." ^ name
 
 let other_text found = Printf.sprintf "but it is %s, not a number, a boolean or a string: write the field or the text you mean" (Kava_types.spelling found)
 

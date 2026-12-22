@@ -74,12 +74,8 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
     | Global_object -> "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name"
     | Reflect_object -> "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name"
     | Function_maker -> "builtins: `Function` makes functions from text, past every rule: write the function out"
-    | Object_assign -> "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`"
     | Console_object -> "output: `console` is JavaScript's output, not kava's: print a line with `print_line(s)`, its text a template, `print_line(`n ${n}`)`"
-    | Object_member name ->
-      let listed = Long_lists.map (fun member -> "`" ^ member ^ "`") Builtin_table.object_members in
-      let said = match List.rev listed with last :: (_ :: _ as before) -> String.concat ", " (List.rev before) ^ " and " ^ last | _ -> String.concat ", " listed in
-      Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are %s: anything else reaches past the rules that hold the builtins" name said
+    | Object_global -> "builtins: `Object` isn't in kava: a record's fields are known by its type, so write each one, `o.key = value`, and a dictionary is a `Map`"
   in
   let reached = Long_lists.map (fun (found : reflective_use) -> (found.position, reached_why found.reached)) facts.reflective_uses in
   let writes =

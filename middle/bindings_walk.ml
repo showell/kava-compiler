@@ -97,31 +97,16 @@ let facts (resolved : Resolve.resolved_program) =
     match (name, slot) with
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
     | "console", Global _ -> reflective position Console_object
+    | "Object", Global _ -> reflective position Object_global
     | ("index_of_from" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
-  let object_key key position =
-    if key = "assign" then reflective position Object_assign
-    else if not (List.mem key Builtin_table.object_members) then reflective position (Object_member key)
-  in
-  let member_key (receiver : Ast.expression) key position =
-    if key = "__proto__" then reflective position Prototype_key
-    else match receiver with Name ("Object", slot, _) when is_global slot -> object_key key position | _ -> ()
-  in
+  let member_key key position = if key = "__proto__" then reflective position Prototype_key in
   let name_met name position =
     match name with
     | "globalThis" -> reflective position Global_object
     | "Reflect" -> reflective position Reflect_object
     | "Function" -> reflective position Function_maker
-    | _ -> ()
-  in
-  let object_destructured (bound : Ast.pattern) (value : Ast.expression) =
-    match (bound, value) with
-    | Object_pattern (properties, _), Name ("Object", slot, _) when is_global slot ->
-      List.iter
-        (fun (property : Ast.property_pattern) ->
-          object_key property.key (match first_place property.value.pattern with Some position -> position | None -> st.pattern_position))
-        properties
     | _ -> ()
   in
   let builtin_called (callee : Ast.expression) (arguments : Ast.element list) position =
@@ -159,9 +144,9 @@ let facts (resolved : Resolve.resolved_program) =
   let target (aimed : Ast.target) (write : write) position =
     match aimed with
     | To_name (name, slot, name_position) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
-    | To_member (receiver, named) -> member_key receiver named position; member_written aimed position; next [ Expression receiver ]
+    | To_member (receiver, named) -> member_key named position; member_written aimed position; next [ Expression receiver ]
     | To_index { receiver; key; _ } ->
-      (match constant_key key with Some named -> member_key receiver named position | None -> ());
+      (match constant_key key with Some named -> member_key named position | None -> ());
       member_written aimed position;
       next [ Expression receiver; Expression key ]
   in
@@ -176,8 +161,8 @@ let facts (resolved : Resolve.resolved_program) =
     | Leaf ((To_member (receiver, _) | To_index { receiver; _ }) as aimed) ->
       let position = st.pattern_position in
       (match aimed with
-       | To_member (_, named) -> member_key receiver named position
-       | To_index { key; _ } -> (match constant_key key with Some named -> member_key receiver named position | None -> ())
+       | To_member (_, named) -> member_key named position
+       | To_index { key; _ } -> (match constant_key key with Some named -> member_key named position | None -> ())
        | To_name _ -> ());
       member_written aimed position;
       next (Expression receiver :: (match aimed with To_index { key; _ } -> [ Expression key ] | _ -> []))
@@ -256,9 +241,9 @@ let facts (resolved : Resolve.resolved_program) =
     | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> next [ Expression left; Expression right ]
     | Conditional (test, yes, no) -> next [ Expression test; Expression yes; Expression no ]
     | Member { receiver = Name ("Math", Global _, position); key; _ } -> st.math_uses <- { position; reading = Read key } :: st.math_uses
-    | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key receiver key position; next [ Expression receiver ]
+    | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key key position; next [ Expression receiver ]
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
-      (match constant_key key with Some named -> member_key receiver named position | None -> ());
+      (match constant_key key with Some named -> member_key named position | None -> ());
       next [ Expression receiver; Expression key ]
     | Call { callee; arguments; position; _ } -> builtin_called callee arguments position; next (Expression callee :: elements arguments)
     | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> next (Expression callee :: elements arguments)
@@ -275,7 +260,6 @@ let facts (resolved : Resolve.resolved_program) =
     | Update { target = aimed; step; position; _ } -> target aimed (Writes (Stepped { step; position })) position
     | Destructure (bound, value, position) ->
       st.pattern_position <- position;
-      object_destructured bound value;
       next [ Expression value; Action (fun () -> pattern bound (Writes (Destructured position))) ]
   in
   let statement (s : Ast.statement) =
@@ -301,7 +285,6 @@ let facts (resolved : Resolve.resolved_program) =
                       match (declarator.pattern, declarator.init) with
                       | Leaf _, Some value -> [ value_walked value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
                       | _, Some value ->
-                        object_destructured declarator.pattern value;
                         [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Destructured declarator.position))) ]
                       | _, None -> [ Action (fun () -> pattern declarator.pattern Bare) ]
                     in

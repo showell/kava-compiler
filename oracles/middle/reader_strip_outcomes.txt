@@ -1457,7 +1457,7 @@ oracles/middle/programs/x86/tests/number-reading.kava	refused at typing
 oracles/middle/programs/x86/tests/number-text-many.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/number-text.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/numbers.kava	refused at typing
-oracles/middle/programs/x86/tests/object-keys-order.kava	strip text but for lines calling a later layer's edits
+oracles/middle/programs/x86/tests/object-index-keys.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/object-literals.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/object-table.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/x86/tests/odd-places.kava	strip text but for lines calling a later layer's edits
