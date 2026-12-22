@@ -155,7 +155,6 @@ let rows =
     row ~answer:Number g "parse_int" None (Some [ Text; Index ]);
     row ~answer:Number g "parse_float" None (Some [ Text ]);
     row ~answer:Boolean g "is_nan" None (Some [ Number ]);
-    row ~answer:Boolean g "is_finite" None (Some [ Number ]);
     row g "index_of_from" None (Some [ Text; Text; Index ]);
     row g "print_line" None (Some [ Text ]);
     canvas "background" [ Text ];
