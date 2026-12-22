@@ -16,7 +16,9 @@ let defaults_held (facts : Bindings_facts.t) =
 
 let own_calls (facts : Bindings_facts.t) =
   List.filter_map
-    (fun (site : builtin_call) -> match site.callee with Global_named (("index_of_starting_at" | "print_line" | "range") as name) -> Some (name, site.callee_position) | _ -> None)
+    (fun (site : builtin_call) -> match site.callee with
+      | Global_named name -> (match Builtin_table.written (Of_global name) with Only_called _ -> Some (name, site.callee_position) | As_value -> None)
+      | _ -> None)
     facts.builtin_calls
 
 let calls_held (facts : Bindings_facts.t) calls =
@@ -24,13 +26,8 @@ let calls_held (facts : Bindings_facts.t) calls =
   List.iter (fun (_, (position : Lexer.source_position)) -> Hashtbl.replace called position.offset ()) calls;
   match List.find_opt (fun (_, (position : Lexer.source_position)) -> not (Hashtbl.mem called position.offset)) facts.called_only with
   | None -> Ok ()
-  | Some ("print_line", position) ->
-    refused Calls_only position "output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed"
-  | Some ("range", position) ->
-    refused Calls_only position "range: `range` is kava's own array of the integers below a count, written only as a call, `range(n)`: call it where the array is made"
-  | Some (_, position) ->
-    refused Calls_only position
-      "search: `index_of_starting_at` is kava's own search from a position, written only as a call, `index_of_starting_at(s, t, start)`: call it where the search is made"
+  | Some (name, position) ->
+    refused Calls_only position (Printf.sprintf "calls: `%s` is kava's own builtin, written only as a call, `%s(...)`: call it where its answer is used" name name)
 
 let builtins_kept (facts : Bindings_facts.t) kinds =
   let replaced (member_write : member_write) =

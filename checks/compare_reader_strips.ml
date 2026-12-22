@@ -40,8 +40,13 @@ let middle_refusal ~file text =
     | Ok _ -> Ok None
   with e -> Error (Printexc.to_string e)
 
+let only_called =
+  List.filter_map
+    (fun name -> match Middle.Builtin_table.written (Of_global name) with Only_called _ -> Some (name ^ "(") | As_value -> None)
+    Middle.Builtin_table.global_names
+
 let later_edit_calls =
-  Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: "range(" :: Middle.Builtin_spellings.spelled_by_strip)
+  Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) (".take(" :: Long_lists.append only_called Middle.Builtin_spellings.spelled_by_strip)
 
 let conversions_erased text =
   let names = [ "to_i32("; "to_i64("; "to_number(" ] in

@@ -7,7 +7,7 @@ let tokens_span tokens ~first ~last : Edits.span = { start = Tokens.start_offset
 
 let token_span tokens index = tokens_span tokens ~first:index ~last:index
 
-type call_tokens = { opened : Tokens.index; first_comma : Tokens.index option; ending : Edits.span }
+type call_tokens = { opened : Tokens.index; commas : Tokens.index list; ending : Edits.span }
 
 let call_tokens tokens name =
   let opened = Tokens.next name in
@@ -22,14 +22,20 @@ let call_tokens tokens name =
       | Punct ("(" | "[" | "{") -> comma_after (Tokens.past_closing tokens at)
       | _ -> comma_after (Tokens.next at)
   in
-  let first_comma = match comma_after (Tokens.next opened) with Some comma when has_trailing_comma && comma = before_closed -> None | found -> found in
+  let rec commas_after (at : Tokens.index) found =
+    match comma_after at with
+    | Some comma when has_trailing_comma && comma = before_closed -> List.rev found
+    | Some comma -> commas_after (Tokens.next comma) (comma :: found)
+    | None -> List.rev found
+  in
+  let commas = commas_after (Tokens.next opened) [] in
   let ending = if has_trailing_comma then tokens_span tokens ~first:before_closed ~last:closed else token_span tokens closed in
-  { opened; first_comma; ending }
+  { opened; commas; ending }
 
 let comma_span tokens name call =
-  match call.first_comma with
-  | Some comma -> token_span tokens comma
-  | None -> invalid_arg (Printf.sprintf "Typed_edits: a call at byte %d with one argument where more are proved" (Tokens.start_offset tokens name))
+  match call.commas with
+  | comma :: _ -> token_span tokens comma
+  | [] -> invalid_arg (Printf.sprintf "Typed_edits: a call at byte %d with one argument where more are proved" (Tokens.start_offset tokens name))
 
 let division_edits tokens name ~rounding =
   let call = call_tokens tokens name in
@@ -61,12 +67,18 @@ let strip_edits tokens traps = Long_lists.concat_map (trap_edits tokens) traps
 let own_call_edits tokens calls =
   Long_lists.concat_map
     (fun (callee, position) ->
-      let name = token_index tokens position in
-      if callee = "print_line" then [ Edits.replacement (token_span tokens name) "console.log" ]
-      else if callee = "range" then
+      match Builtin_table.written (Of_global callee) with
+      | As_value -> invalid_arg ("Typed_edits: " ^ callee ^ " is written as a value, so no call of it is rewritten")
+      | Only_called { strip_pieces } ->
+        let name = token_index tokens position in
         let call = call_tokens tokens name in
-        [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "Array.from({ length: "; Edits.replacement call.ending " }, (_, i) => i)" ]
-      else
-        let call = call_tokens tokens name in
-        [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "("; Edits.replacement (comma_span tokens name call) ").indexOf(" ])
+        let rec between commas pieces =
+          match (commas, pieces) with
+          | [], [ last ] -> [ Edits.replacement call.ending last ]
+          | comma :: commas, piece :: pieces -> Edits.replacement (token_span tokens comma) piece :: between commas pieces
+          | _ -> invalid_arg ("Typed_edits: a call of " ^ callee ^ " whose arguments are not its parameters")
+        in
+        (match strip_pieces with
+        | opening :: rest -> Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) opening :: between call.commas rest
+        | [] -> invalid_arg ("Typed_edits: " ^ callee ^ " has no strip pieces")))
     calls

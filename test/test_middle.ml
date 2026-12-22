@@ -1087,7 +1087,7 @@ let () =
   same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nprint_line(`${m.floor(1)}`);\n") ("builtins 1:11 " ^ math);
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nprint_line(`${Math.pow}`);\n") "found";
   same "`index_of_starting_at` used as a value is refused" (found_of_outcome "const f = index_of_starting_at;\nprint_line(`${f}`);\n")
-    "calls-only 1:11 search: `index_of_starting_at` is kava's own search from a position, written only as a call, `index_of_starting_at(s, t, start)`: call it where the search is made";
+    "calls-only 1:11 calls: `index_of_starting_at` is kava's own builtin, written only as a call, `index_of_starting_at(...)`: call it where its answer is used";
   same "near miss: called" (found_of_outcome "print_line(`${index_of_starting_at(\"ab\", \"b\", 0)}`);\n") "found";
   same "near miss: an object's own `index_of_starting_at` property" (found_of_outcome "const o = { index_of_starting_at: 1 };\nprint_line(`${o.index_of_starting_at}`);\n") "found";
   same "the search calls, by their callee's place"
@@ -1622,9 +1622,9 @@ let () =
   same "a trailing comma goes from a division, a wrap and a conversion"
     (stripped "function h(n: i32, m: i64): i32 { return div_trunc(n, 2,) + to_i32_wrapped(n,) + to_i32(m,); }\nprint_line(`${h(7, 8)}`);\n")
     "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(`${h(7, 8)}`);\n";
-  same "near miss: a search's trailing comma stays, in JavaScript's own call"
+  same "near miss: a search's trailing comma is no argument, and the call's end replaces it"
     (stripped "print_line(`${index_of_starting_at(\"a,b\", \",\", 0,)}`);\n")
-    "console.log(`${(\"a,b\").indexOf( \",\", 0,)}`);\n";
+    "console.log(`${(\"a,b\").indexOf( \",\", 0)}`);\n";
   same "a narrowing to_i32 and a kept to_number lose their names"
     (stripped "function h(n: i64): number { return to_number(to_i32(n)); }\nprint_line(`${h(7)}`);\n")
     "function h(n) { return ((n)); }\nconsole.log(`${h(7)}`);\n";
@@ -1644,7 +1644,7 @@ let () =
   same "print_line of a number is refused in typed code" (stripped "function f(n: i32): void {\n  print_line(n);\n}\nf(4);\n")
     "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
   same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
-    "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
+    "refused: calls: `print_line` is kava's own builtin, written only as a call, `print_line(...)`: call it where its answer is used";
   same "near miss: an object's property named index_of_starting_at is left alone"
     (stripped "const o = { index_of_starting_at: (a, b) => a };\nprint_line(`${o.index_of_starting_at(1, 2)}`);\n")
     "const o = { index_of_starting_at: (a, b) => a };\nconsole.log(`${o.index_of_starting_at(1, 2)}`);\n";

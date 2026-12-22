@@ -85,6 +85,10 @@ val optional_count : builtin -> int
 
 val answer : builtin -> Kava_types.shape option
 
+type written = As_value | Only_called of { strip_pieces : string list }
+
+val written : builtin -> written
+
 val method_names : string list
 val is_method_name : string -> bool
 val global_names : string list

@@ -96,7 +96,8 @@ let facts (resolved : Resolve.resolved_program) =
     match (name, slot) with
     | "console", Global _ -> reflective position Console_object
     | ("Math" | "Object" | "JSON" | "String" | "Array"), (Global _ | Undeclared) -> reflective position (Javascript_global name)
-    | ("index_of_starting_at" | "print_line" | "range"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
+    | _, (Global _ | Undeclared) when (match Builtin_table.written (Of_global name) with Only_called _ -> true | As_value -> false) ->
+      st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
   let member_key key position = if key = "__proto__" then reflective position Prototype_key in
